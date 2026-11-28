@@ -903,21 +903,38 @@ internal sealed partial class BattleRenderer
         IReadOnlyList<SceneLight> shadowLights,
         Point footPoint)
     {
-        SceneLight? strongestLight = null;
-        double strongestFootLight = ShadowMinimumLight;
+        double weight = 0;
+        Point position = new(0, 0);
+        double radius = 0;
+        Vector3D radiance = new(0, 0, 0);
+        double power = 0;
+        Point foot = new(0, 0);
 
         foreach (SceneLight light in shadowLights)
         {
-            double footLight = GetFootLight(light);
-
-            if (GetGroundDistance(light.Foot, footPoint) >= ShadowMinimumDistance && footLight >= strongestFootLight)
+            if (GetGroundDistance(light.Foot, footPoint) >= ShadowMinimumDistance)
             {
-                strongestLight = light;
-                strongestFootLight = footLight;
+                double footLight = GetFootLight(light);
+
+                weight += footLight;
+                position += light.Position * footLight;
+                radius += light.Radius * footLight;
+                radiance += light.Radiance * footLight;
+                power += light.Power * footLight;
+                foot += light.Foot * footLight;
             }
         }
 
-        return strongestLight;
+        if (weight >= ShadowMinimumLight)
+        {
+            double scale = 1.0 / weight;
+
+            return new SceneLight(position * scale, radius * scale, radiance * scale, power * scale, foot * scale);
+        }
+        else
+        {
+            return null;
+        }
 
         double GetFootLight(SceneLight light)
         {
