@@ -1,0 +1,52 @@
+uniform shader thickness;
+uniform shader source;
+
+uniform float2 foot;
+uniform float height;
+
+const int SampleCount = 6;
+const int EdgeTapCount = 12;
+const float EdgeWidth = 10.0;
+
+float density(float altitude) {
+    float relative = clamp(altitude / height, 0.0, 1.0);
+
+    return 1.0 - smoothstep(0.0, 1.0, relative);
+}
+
+float interior(float2 coord) {
+    float sum = 0.0;
+
+    for (int index = 0; index < EdgeTapCount; index++) {
+        float angle = float(index) / float(EdgeTapCount) * 6.2831853;
+        float radius = EdgeWidth * (0.5 + (0.5 * mod(float(index), 2.0)));
+
+        sum += float(source.eval(coord + (radius * float2(cos(angle), sin(angle)))).a);
+    }
+
+    return smoothstep(0.5, 1.0, sum / float(EdgeTapCount));
+}
+
+half4 main(float2 coord) {
+    float coverage = float(source.eval(coord).a);
+    float altitude = max(foot.y - coord.y, 0.0);
+
+    if (coverage <= 0.0 || altitude >= height) {
+        return half4(0.0);
+    }
+
+    float depth = 0.0;
+    float weight = 0.0;
+
+    for (int index = 0; index < SampleCount; index++) {
+        float reach = (float(index) + 0.5) / float(SampleCount) * height;
+
+        depth += float(thickness.eval(float2(coord.x, foot.y + reach)).r) * density(reach + altitude);
+        weight += density(reach);
+    }
+
+    float front = depth / weight;
+    float backdrop = float(thickness.eval(coord).r) * density(altitude);
+
+    return half4(half(mix(backdrop, front, interior(coord))));
+}

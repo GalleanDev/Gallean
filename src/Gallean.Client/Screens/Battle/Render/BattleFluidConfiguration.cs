@@ -14,7 +14,8 @@ internal sealed record BattleFluidConfiguration(
     double PowderFloor,
     double BodyRamp,
     double PeakRamp,
-    double PeakOffset)
+    double PeakOffset,
+    double Height)
 {
     public static BattleFluidConfiguration MakeLava()
     {
@@ -30,7 +31,8 @@ internal sealed record BattleFluidConfiguration(
             PowderFloor: 1.0,
             BodyRamp: 1.1,
             PeakRamp: 0.7,
-            PeakOffset: 0.8);
+            PeakOffset: 0.8,
+            Height: 0);
     }
 
     public static BattleFluidConfiguration MakeVapor()
@@ -47,7 +49,8 @@ internal sealed record BattleFluidConfiguration(
             PowderFloor: 0.35,
             BodyRamp: 1.1,
             PeakRamp: 0.7,
-            PeakOffset: 0.8);
+            PeakOffset: 0.8,
+            Height: 76.0);
     }
 
     public static BattleFluidConfiguration MakeWater()
@@ -64,7 +67,8 @@ internal sealed record BattleFluidConfiguration(
             PowderFloor: 1.0,
             BodyRamp: 1.1,
             PeakRamp: 0.7,
-            PeakOffset: 0.8);
+            PeakOffset: 0.8,
+            Height: 0);
     }
 
     public static BattleFluidConfiguration MakeFog()
@@ -81,7 +85,8 @@ internal sealed record BattleFluidConfiguration(
             PowderFloor: 0.35,
             BodyRamp: 1.1,
             PeakRamp: 0.7,
-            PeakOffset: 0.8);
+            PeakOffset: 0.8,
+            Height: 90.0);
     }
 
     public static BattleFluidConfiguration MakeDust()
@@ -98,7 +103,8 @@ internal sealed record BattleFluidConfiguration(
             PowderFloor: 0.35,
             BodyRamp: 1.1,
             PeakRamp: 0.7,
-            PeakOffset: 0.8);
+            PeakOffset: 0.8,
+            Height: 64.0);
     }
 
     public static BattleFluidConfiguration MakeMiasma()
@@ -115,6 +121,7 @@ internal sealed record BattleFluidConfiguration(
             PowderFloor: 0.35,
             BodyRamp: 1.1,
             PeakRamp: 0.7,
-            PeakOffset: 0.8);
+            PeakOffset: 0.8,
+            Height: 90.0);
     }
 }

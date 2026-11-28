@@ -12,6 +12,7 @@ public sealed class ShaderLibraryTests
             new ShaderKey("AnimatedTextSmoke", "AnimatedTextSmoke.sksl"),
             new ShaderKey("BattleBackground", "BattleBackground.sksl"),
             new ShaderKey("BattleFluid", "BattleFluid.sksl"),
+            new ShaderKey("BattleFluidCover", "BattleFluidCover.sksl"),
             new ShaderKey("BattleRain", "BattleRain.sksl"),
             new ShaderKey("BattleShadow", "BattleShadow.sksl"),
             new ShaderKey("BattleSideSwitch", "BattleSideSwitch.sksl"),
