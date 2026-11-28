@@ -103,9 +103,9 @@ internal sealed partial class WorldAiPlanner(WorldAiContext context)
 
     private bool CanExecutePlan(WorldState state, WorldAiActionPlan plan)
     {
-        WorldCommandResult result = plan.Command.Execute(state, context.Engine);
+        WorldCommandResult commandResult = plan.Command.Execute(state, context.Engine);
 
-        return !result.Failed;
+        return !commandResult.Failed;
     }
 
     private int GetObjectiveStartTurn(WorldDifficulty difficulty)

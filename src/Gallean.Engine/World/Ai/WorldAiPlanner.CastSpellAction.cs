@@ -163,9 +163,9 @@ internal sealed partial class WorldAiPlanner
                 if (castSpell)
                 {
                     WorldCastSpellCommand command = new(spell.Id, Target: null);
-                    WorldCommandResult result = command.Execute(state, Context.Engine);
+                    WorldCommandResult commandResult = command.Execute(state, Context.Engine);
 
-                    if (!result.Failed)
+                    if (!commandResult.Failed)
                     {
                         return command;
                     }
