@@ -78,7 +78,7 @@ public closed record AssetSoundKey : AssetKey, IParsable<AssetSoundKey>
     {
         internal const string Category = "battle-music";
 
-        public const int VariantCount = 12;
+        public const int VariantCount = 6;
 
         public int Variant { get; } = Variant.Mod(VariantCount);
 

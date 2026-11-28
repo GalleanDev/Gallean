@@ -201,9 +201,9 @@ public sealed class AssetKeyTests
             Assert.That(new StackSummonDestroy().CanonicalId, Is.EqualTo("stack-summon-destroy"));
             Assert.That(new WorldSpellCast(new WorldSpellDefinitionId("G000SS0001")).CanonicalId, Is.EqualTo("world-spell-cast/g000ss0001"));
             Assert.That(new BattleMusic(1).CanonicalId, Is.EqualTo("battle-music/1"));
-            Assert.That(new BattleMusic(11).CanonicalId, Is.EqualTo("battle-music/11"));
-            Assert.That(new BattleMusic(13).CanonicalId, Is.EqualTo("battle-music/1"));
-            Assert.That(new BattleMusic(-1).CanonicalId, Is.EqualTo("battle-music/11"));
+            Assert.That(new BattleMusic(5).CanonicalId, Is.EqualTo("battle-music/5"));
+            Assert.That(new BattleMusic(7).CanonicalId, Is.EqualTo("battle-music/1"));
+            Assert.That(new BattleMusic(-1).CanonicalId, Is.EqualTo("battle-music/5"));
             Assert.That(new WorldMusic(10).CanonicalId, Is.EqualTo("world-music/10"));
             Assert.That(new WorldMusic(11).CanonicalId, Is.EqualTo("world-music/0"));
             Assert.That(new AmbientMusic(10).CanonicalId, Is.EqualTo("ambient-music/10"));

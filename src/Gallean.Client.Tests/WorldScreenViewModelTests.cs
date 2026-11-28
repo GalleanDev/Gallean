@@ -4703,7 +4703,7 @@ public sealed class WorldScreenViewModelTests
         Assert.That(gameViewModel.TopScreen, Is.InstanceOf<BattleScreenViewModel>());
         Assert.That(audioPlayer.Actions, Is.EqualTo([
             "Stop:ambient-music/3,world-music/7,ambient-music/5,world-music/9,ambient-music/7,world-music/8,ambient-music/6,world-music/0,ambient-music/10,world-music/5,ambient-music/1,world-music/2,ambient-music/4,world-music/10,ambient-music/0,world-music/4,ambient-music/2,world-music/6,ambient-music/9,world-music/1,ambient-music/8,world-music/3",
-            "Music:battle-music/8,battle-music/9,battle-music/1,battle-music/0,battle-music/5,battle-music/3,battle-music/11,battle-music/2,battle-music/6,battle-music/7,battle-music/10,battle-music/4"
+            "Music:battle-music/4,battle-music/5,battle-music/1,battle-music/0,battle-music/3,battle-music/2"
         ]));
     }
 
