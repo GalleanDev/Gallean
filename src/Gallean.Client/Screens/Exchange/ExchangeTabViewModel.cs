@@ -8,7 +8,6 @@ namespace Gallean.Client;
 internal sealed partial class ExchangeTabViewModel
     : ManagementTabViewModel, IUnitGridSelectionProvider, IInventoryTransferProvider, IInventoryProvider, IDragDropProvider, IDragDropHost
 {
-    private readonly ManagementScreenViewModel screen;
     private readonly WorldStackId stackId;
     private readonly UnitGridSelectionViewModel unitSelection;
     private WorldStack? stack;
@@ -20,7 +19,7 @@ internal sealed partial class ExchangeTabViewModel
     public ExchangeTabViewModel(GameModel gameModel, GameViewModel gameViewModel, ManagementScreenViewModel screen, WorldStackId stackId, WorldStackId otherStackId)
         : base(gameModel, gameViewModel)
     {
-        this.screen = screen;
+        Screen = screen;
         this.stackId = stackId;
         this.otherStackId = otherStackId;
 
@@ -35,6 +34,8 @@ internal sealed partial class ExchangeTabViewModel
 
         RegisterSnapshotGatedCommands(TransferAllCommand);
     }
+
+    public ManagementScreenViewModel Screen { get; }
 
     public override string TabHeader
     {
@@ -407,7 +408,7 @@ internal sealed partial class ExchangeTabViewModel
 
         if (stack is null || otherStack is null || !stack.Position.IsAdjacentTo(otherStack.Position))
         {
-            screen.Close();
+            Screen.Close();
 
             return;
         }

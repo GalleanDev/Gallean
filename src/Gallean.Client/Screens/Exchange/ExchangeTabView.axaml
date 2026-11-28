@@ -52,7 +52,7 @@
     </Style>
   </UserControl.Styles>
 
-  <Grid Background="Transparent">
+  <Grid Background="Transparent" local:Backdrop.CloseCommand="{Binding Screen.CloseCommand}">
     <Grid ColumnDefinitions="320,*,320" Margin="16,32,16,16">
 
       <ContentControl Grid.Column="0" Classes="ornament-panel" VerticalAlignment="Top">
