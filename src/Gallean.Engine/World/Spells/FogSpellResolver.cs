@@ -36,13 +36,6 @@ internal sealed class FogSpellResolver : IWorldSpellResolver<WorldFogSpellEffect
             }
         }
 
-        if (events.Count > 0)
-        {
-            return WorldCommandResult.Success(Empty.Value, events);
-        }
-        else
-        {
-            return WorldCommandResult.Fail(WorldCommandError.SpellTargetInvalid);
-        }
+        return WorldCommandResult.Success(Empty.Value, events);
     }
 }

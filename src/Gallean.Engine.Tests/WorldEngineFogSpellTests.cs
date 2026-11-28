@@ -270,8 +270,24 @@ public sealed class WorldEngineFogSpellTests
             .WithPlayer(enemy)
             .Build();
 
-        engine.CheckCommandError(
+        engine.CheckCommand(
             new WorldCastSpellCommand(FogSpellId, new WorldSpellTarget(new WorldPosition(0, 0), Radius: 0)),
-            WorldCommandError.SpellTargetInvalid);
+            [
+                new WorldSpellCastEvent(
+                    player.Id,
+                    FogSpellId,
+                    new WorldSpellTarget(new WorldPosition(0, 0), Radius: 0),
+                    WorldResourceSet.Empty,
+                    WorldSpellCastSource.Player)
+            ]);
+
+        Assert.That(TestHelpers.SerializeFogOfWar(engine.State.Players[player.Id].FogOfWar), Is.EqualTo([
+            "..",
+            ".."
+        ]));
+        Assert.That(TestHelpers.SerializeFogOfWar(engine.State.Players[enemy.Id].FogOfWar), Is.EqualTo([
+            "??",
+            "??"
+        ]));
     }
 }
