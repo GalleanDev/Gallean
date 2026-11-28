@@ -13,7 +13,8 @@ internal sealed partial class CityTabViewModel
     {
         Heal,
         Resurrect,
-        Dismiss
+        Dismiss,
+        LockType
     }
 
     private readonly WorldFortificationId fortificationId;
@@ -44,6 +45,7 @@ internal sealed partial class CityTabViewModel
             HealCommand,
             ResurrectCommand,
             DismissCommand,
+            LockTypeCommand,
             AutoFitCommand,
             ExitStackCommand,
             UpgradeCommand,
@@ -389,6 +391,12 @@ internal sealed partial class CityTabViewModel
         BeginTargeting(UnitActionType.Dismiss);
     }
 
+    [RelayCommand(CanExecute = nameof(CanTargetUnitAction))]
+    private void LockType()
+    {
+        BeginTargeting(UnitActionType.LockType);
+    }
+
     private bool CanTargetUnitAction()
     {
         if (IsBusy)
@@ -413,14 +421,16 @@ internal sealed partial class CityTabViewModel
             {
                 UnitActionType.Heal => IconMoniker.Heal,
                 UnitActionType.Resurrect => IconMoniker.Resurrect,
-                UnitActionType.Dismiss => IconMoniker.Delete
+                UnitActionType.Dismiss => IconMoniker.Delete,
+                UnitActionType.LockType => IconMoniker.Locked
             };
 
             string caption = type switch
             {
                 UnitActionType.Heal => Tr("No units can be healed"),
                 UnitActionType.Resurrect => Tr("No units can be resurrected"),
-                UnitActionType.Dismiss => Tr("No units can be dismissed")
+                UnitActionType.Dismiss => Tr("No units can be dismissed"),
+                UnitActionType.LockType => Tr("No units can have their type locked")
             };
 
             string? details = null;
@@ -482,7 +492,8 @@ internal sealed partial class CityTabViewModel
         {
             UnitActionType.Heal => Tr("Select a unit to heal it."),
             UnitActionType.Resurrect => Tr("Select a unit to resurrect it."),
-            UnitActionType.Dismiss => Tr("Select a unit to dismiss it.")
+            UnitActionType.Dismiss => Tr("Select a unit to dismiss it."),
+            UnitActionType.LockType => Tr("Select a unit to lock its type.")
         };
     }
 
@@ -512,7 +523,8 @@ internal sealed partial class CityTabViewModel
         {
             UnitActionType.Heal => city.HealError,
             UnitActionType.Resurrect => city.HealError,
-            UnitActionType.Dismiss => null
+            UnitActionType.Dismiss => null,
+            UnitActionType.LockType => null
         };
     }
 
@@ -522,7 +534,8 @@ internal sealed partial class CityTabViewModel
         {
             UnitActionType.Heal => unit.HealError,
             UnitActionType.Resurrect => unit.ResurrectError,
-            UnitActionType.Dismiss => unit.DisbandError
+            UnitActionType.Dismiss => unit.DisbandError,
+            UnitActionType.LockType => unit.LockTypeError
         };
     }
 
@@ -532,7 +545,8 @@ internal sealed partial class CityTabViewModel
         {
             UnitActionType.Heal => unit.HealCost,
             UnitActionType.Resurrect => unit.ResurrectCost,
-            UnitActionType.Dismiss => null
+            UnitActionType.Dismiss => null,
+            UnitActionType.LockType => null
         };
     }
 
@@ -562,7 +576,8 @@ internal sealed partial class CityTabViewModel
             {
                 UnitActionType.Heal => HealUnitAsync(group, unit),
                 UnitActionType.Resurrect => ResurrectUnitAsync(group, unit),
-                UnitActionType.Dismiss => DisbandAsync(gridType, group, unit)
+                UnitActionType.Dismiss => DisbandAsync(gridType, group, unit),
+                UnitActionType.LockType => LockTypeAsync(gridType, group, unit)
             };
 
             await action;
@@ -627,6 +642,31 @@ internal sealed partial class CityTabViewModel
             unitSelection.ClearSelection();
         }
 
+        RefreshView();
+    }
+
+    private async Task LockTypeAsync(CityUnitGridType gridType, WorldUnitGroup group, WorldUnit unit)
+    {
+        WorldLockUnitTypeCommand command = new(group, unit.Id);
+
+        if (IsActionTarget(UnitActionType.LockType, gridType, unit.Id))
+        {
+            Game.OpenScreen(new ConfirmPromptViewModel(
+                TrSpans("Lock unit type"),
+                TrSpans("Lock the type of {0:*}? It will never upgrade to another type and will gain levels instead. This cannot be undone.", UnitNameResolver.Resolve(unit, GameModel.Definitions, GameModel.Texts)),
+                Tr("Lock"),
+                ConfirmPromptType.Danger,
+                () => DispatchLockTypeAsync(command)));
+        }
+        else
+        {
+            await DispatchLockTypeAsync(command);
+        }
+    }
+
+    private async Task DispatchLockTypeAsync(WorldLockUnitTypeCommand command)
+    {
+        await TryDispatchWorldActionAsync(command);
         RefreshView();
     }
 

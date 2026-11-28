@@ -275,16 +275,22 @@
                 <TextBlock Grid.Column="1" Text="{local:Text 'Dismiss unit'}" />
               </Grid>
             </Button>
+            <Button Classes="pill action" local:PlateChrome.TextureSeed="6" Command="{Binding LockTypeCommand}">
+              <Grid ColumnDefinitions="Auto,*">
+                <local:IconVisual Grid.Column="0" Moniker="Locked" Foreground="{Binding $parent[Button].Foreground}" />
+                <TextBlock Grid.Column="1" Text="{local:Text 'Lock unit type'}" />
+              </Grid>
+            </Button>
 
             <local:OrnamentDivider Classes="section" />
 
-            <Button Classes="pill action" local:PlateChrome.TextureSeed="6" Command="{Binding AutoFitCommand}">
+            <Button Classes="pill action" local:PlateChrome.TextureSeed="7" Command="{Binding AutoFitCommand}">
               <Grid ColumnDefinitions="Auto,*">
                 <local:IconVisual Grid.Column="0" Moniker="Transform" Foreground="{Binding $parent[Button].Foreground}" />
                 <TextBlock Grid.Column="1" Text="{local:Text 'Auto-fit party'}" />
               </Grid>
             </Button>
-            <Button Classes="pill action" local:PlateChrome.TextureSeed="7" Command="{Binding ExitStackCommand}">
+            <Button Classes="pill action" local:PlateChrome.TextureSeed="8" Command="{Binding ExitStackCommand}">
               <Grid ColumnDefinitions="Auto,*">
                 <local:IconVisual Grid.Column="0" Moniker="Exit" Foreground="{Binding $parent[Button].Foreground}" />
                 <TextBlock Grid.Column="1" Text="{local:Text 'Exit city'}" />
