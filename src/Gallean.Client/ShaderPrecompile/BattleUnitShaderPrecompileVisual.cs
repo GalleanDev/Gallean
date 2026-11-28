@@ -6,7 +6,7 @@ namespace Gallean.Client;
 
 internal sealed class BattleUnitShaderPrecompileVisual : AbstractShaderPrecompileVisual
 {
-    private const int PixelsSize = 2;
+    private const int PixelSize = 2;
 
     protected override Action<ImmediateDrawingContext> BuildPrecompile()
     {
@@ -20,8 +20,8 @@ internal sealed class BattleUnitShaderPrecompileVisual : AbstractShaderPrecompil
         SKCanvas canvas = lease.SkCanvas;
         BattleUnitShaderProgram program = new();
         SKRect area = SKRect.Create((float)Extent, (float)Extent);
-        SKImageInfo spriteInfo = new(PixelsSize, PixelsSize, SKColorType.Bgra8888, SKAlphaType.Premul);
-        SKImageInfo mapInfo = new(PixelsSize, PixelsSize, SKColorType.Rgba8888, SKAlphaType.Premul);
+        SKImageInfo spriteInfo = new(PixelSize, PixelSize, SKColorType.Bgra8888, SKAlphaType.Premul);
+        SKImageInfo mapInfo = new(PixelSize, PixelSize, SKColorType.Rgba8888, SKAlphaType.Premul);
         byte[] pixels = new byte[spriteInfo.BytesSize];
         Array.Fill(pixels, byte.MaxValue);
 

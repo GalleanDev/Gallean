@@ -6,7 +6,7 @@ namespace Gallean.Client;
 
 internal sealed class VideoGrainShaderPrecompileVisual : AbstractShaderPrecompileVisual
 {
-    private const int PixelsSize = 2;
+    private const int PixelSize = 2;
 
     protected override Action<ImmediateDrawingContext> BuildPrecompile()
     {
@@ -20,7 +20,7 @@ internal sealed class VideoGrainShaderPrecompileVisual : AbstractShaderPrecompil
         SKCanvas canvas = lease.SkCanvas;
         VideoGrainShaderProgram program = new();
         SKRect area = SKRect.Create((float)Extent, (float)Extent);
-        SKImageInfo info = new(PixelsSize, PixelsSize, SKColorType.Bgra8888, SKAlphaType.Premul);
+        SKImageInfo info = new(PixelSize, PixelSize, SKColorType.Bgra8888, SKAlphaType.Premul);
         byte[] pixels = new byte[info.BytesSize];
         Array.Fill(pixels, byte.MaxValue);
 
