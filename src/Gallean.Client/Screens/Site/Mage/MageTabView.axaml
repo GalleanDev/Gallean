@@ -69,6 +69,7 @@
                              Foreground="{StaticResource SecondaryTextBrush}"
                              TextWrapping="Wrap"
                              TextAlignment="Center"
+                             VerticalAlignment="Center"
                              Margin="12,24" />
                 </local:Blankslate.Content>
               </ItemsControl>

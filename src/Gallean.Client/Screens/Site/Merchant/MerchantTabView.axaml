@@ -95,7 +95,9 @@
                            Classes="body"
                            Foreground="{StaticResource SecondaryTextBrush}"
                            TextWrapping="Wrap"
-                           Margin="4,8" />
+                           TextAlignment="Center"
+                           VerticalAlignment="Center"
+                           Margin="12,24" />
               </local:Blankslate.Content>
             </ItemsControl>
           </ScrollViewer>
@@ -134,6 +136,7 @@
                              Foreground="{StaticResource SecondaryTextBrush}"
                              TextWrapping="Wrap"
                              TextAlignment="Center"
+                             VerticalAlignment="Center"
                              Margin="12,24" />
                 </local:Blankslate.Content>
               </ItemsControl>
