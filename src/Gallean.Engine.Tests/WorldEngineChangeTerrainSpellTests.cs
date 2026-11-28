@@ -145,11 +145,11 @@ public sealed class WorldEngineChangeTerrainSpellTests
     }
 
     [Test]
-    public void StructuresTest()
+    public void ResourceNodeTest()
     {
-        WorldMap map = TestHelpers.SimpleMap(2, 2);
+        WorldMap map = TestHelpers.SimpleMap(5, 3);
 
-        WorldSpellDefinition spell = ChangeTerrainSpell(areaRadius: 1, WorldMapFeature.Forest);
+        WorldSpellDefinition spell = ChangeTerrainSpell(areaRadius: 2, WorldMapFeature.Forest);
 
         WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Elf, map) with
         {
@@ -170,11 +170,83 @@ public sealed class WorldEngineChangeTerrainSpellTests
             .WithResourceNode(node)
             .Build();
 
-        _ = engine.DispatchCommand(new WorldCastSpellCommand(ChangeTerrainSpellId, new WorldSpellTarget(new WorldPosition(0, 0), Radius: 0)));
+        engine.CheckCommand(
+            new WorldCastSpellCommand(ChangeTerrainSpellId, new WorldSpellTarget(new WorldPosition(2, 1), Radius: 0)),
+            [
+                new WorldSpellCastEvent(
+                    player.Id,
+                    ChangeTerrainSpellId,
+                    new WorldSpellTarget(new WorldPosition(2, 1), Radius: 0),
+                    WorldResourceSet.Empty,
+                    WorldSpellCastSource.Player),
+                new WorldMapFeatureChangedEvent(
+                    [
+                        new WorldPosition(3, 0),
+                        new WorldPosition(4, 0),
+                        new WorldPosition(3, 1),
+                        new WorldPosition(4, 1),
+                        new WorldPosition(3, 2),
+                        new WorldPosition(4, 2)
+                    ],
+                    WorldMapFeature.Forest)
+            ]);
 
         Assert.That(TestHelpers.SerializeMap(engine.State.Map), Is.EqualTo([
-            "++",
-            "+."
+            "...++",
+            "...++",
+            "...++"
+        ]));
+    }
+
+    [Test]
+    public void RodTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(3, 3);
+
+        WorldSpellDefinition spell = ChangeTerrainSpell(areaRadius: 1, WorldMapFeature.Forest);
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Elf, map) with
+        {
+            Spellbook = new WorldPlayerSpellbook([], [ChangeTerrainSpellId])
+        };
+
+        WorldRod rod = new(new WorldRodId("rod"), player.Id, new WorldPosition(1, 1));
+
+        WorldEngine engine = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(spell)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithRod(rod)
+            .Build();
+
+        engine.CheckCommand(
+            new WorldCastSpellCommand(ChangeTerrainSpellId, new WorldSpellTarget(new WorldPosition(1, 1), Radius: 0)),
+            [
+                new WorldSpellCastEvent(
+                    player.Id,
+                    ChangeTerrainSpellId,
+                    new WorldSpellTarget(new WorldPosition(1, 1), Radius: 0),
+                    WorldResourceSet.Empty,
+                    WorldSpellCastSource.Player),
+                new WorldMapFeatureChangedEvent(
+                    [
+                        new WorldPosition(0, 0),
+                        new WorldPosition(1, 0),
+                        new WorldPosition(2, 0),
+                        new WorldPosition(0, 1),
+                        new WorldPosition(2, 1),
+                        new WorldPosition(0, 2),
+                        new WorldPosition(1, 2),
+                        new WorldPosition(2, 2)
+                    ],
+                    WorldMapFeature.Forest)
+            ]);
+
+        Assert.That(TestHelpers.SerializeMap(engine.State.Map), Is.EqualTo([
+            "+++",
+            "+.+",
+            "+++"
         ]));
     }
 

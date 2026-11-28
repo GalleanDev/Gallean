@@ -18,7 +18,7 @@ internal sealed class ChangeTerrainSpellResolver : IWorldSpellResolver<WorldChan
 
         foreach (WorldPosition tile in SpellTargetCalculator.GetArea(state, target?.Center, spell.AreaRadius))
         {
-            if (CanChange(state.Map.GetCellAt(tile), effect) && !plan.HasStructureAt(tile))
+            if (CanChange(state, plan, tile, effect))
             {
                 changed.Add(tile);
             }
@@ -36,10 +36,15 @@ internal sealed class ChangeTerrainSpellResolver : IWorldSpellResolver<WorldChan
         }
     }
 
-    private static bool CanChange(WorldMapCell cell, WorldChangeTerrainSpellEffect effect)
+    private static bool CanChange(WorldState state, WorldPlan plan, WorldPosition tile, WorldChangeTerrainSpellEffect effect)
     {
-        return TerrainTransformCalculator.IsTransformable(cell) &&
-               cell.Feature != WorldMapFeature.Road &&
-               cell.Feature != effect.Feature;
+        WorldMapCell cell = state.Map.GetCellAt(tile);
+
+        return cell.Terrain != WorldMapTerrain.Water &&
+               cell.Feature is WorldMapFeature.None or WorldMapFeature.Forest &&
+               cell.Feature != effect.Feature &&
+               !plan.HasStructureAt(tile) &&
+               plan.GetRodAt(tile) is null &&
+               state.ResourceNodes.Values.All(node => node.Position.GetDistance(tile) > 1);
     }
 }
