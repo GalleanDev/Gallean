@@ -401,7 +401,7 @@ internal sealed class WorldEventActionBuilder(
     {
         WorldStack stack = bagPickUp.State.Stacks[bagPickUp.StackId];
 
-        if (stack.OwnerId == ViewPlayerId && bagPickUp.Items.Items.Length > 0)
+        if (stack.OwnerId == ViewPlayerId)
         {
             return new WorldEventAction.ItemsReceive(
                 [new AssetSoundKey.BagPickUp()],

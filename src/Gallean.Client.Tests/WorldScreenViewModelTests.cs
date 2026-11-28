@@ -10019,4 +10019,63 @@ public sealed class WorldScreenViewModelTests
             "..***"
         ]));
     }
+
+    [Test]
+    public async Task PickUpEmptyBagTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(3, 1);
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map);
+
+        UnitDefinition leader = TestHelpers.SimpleLeaderDefinition(
+            TestHelpers.SimpleUnitDefinition("Leader", maxHitpoints: 100, initiative: 50, damage: 10),
+            movementPoints: 6, leadership: 6);
+        IGameDefinitionProvider stackDefinitions = new TestGameDefinitionProviderBuilder()
+            .AddUnit(leader)
+            .Build();
+
+        WorldStack stack = TestHelpers.SimpleStack(
+            new WorldStackId("Stack1"),
+            player.Id,
+            new WorldPosition(0, 0),
+            TestHelpers.StackUnitGrid(
+                stackDefinitions,
+                [(new WorldUnit(new WorldUnitId("leader"), leader.Id, 100, 0, 1, [], null, false), GridPosition.FrontBottom)]),
+            movementPoints: 6);
+
+        WorldBag bag = new(
+            new WorldBagId("Bag1"),
+            new WorldPosition(1, 0),
+            new WorldObjectVariant(0),
+            WorldInventory.Empty,
+            AiPriority: 3);
+
+        (GameSession session, _) = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(leader)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithStack(stack)
+            .WithBag(bag)
+            .WithSubrace(TestHelpers.NeutralSubrace)
+            .BuildSession();
+
+        GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
+        GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
+        WorldScreenViewModel world = new(gameModel, gameViewModel, new RandomProvider(0));
+        gameViewModel.ShowScreen(world);
+        world.CompleteGameStart();
+
+        await world.HandleMapClickAsync(new WorldPosition(0, 0), null, 1);
+        await world.HandleMapClickAsync(new WorldPosition(1, 0), null, 1);
+        await world.HandleMapClickAsync(new WorldPosition(1, 0), null, 1);
+
+        Assert.That(gameModel.Snapshot.WorldState.Stacks[stack.Id].Inventory, Is.EqualTo(WorldInventory.Empty));
+        Assert.That(gameModel.Snapshot.WorldState.Bags, Is.Empty);
+
+        LootScreenViewModel loot = Assert.IsOfType<LootScreenViewModel>(gameViewModel.TopScreen);
+
+        Assert.That(loot.Title, Is.EqualTo(new TextSpans([new TextSpan("Treasure", TextStyle.None)])));
+        Assert.That(loot.Text, Is.EqualTo("You found nothing."));
+        Assert.That(loot.Items, Is.Empty);
+    }
 }

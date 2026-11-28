@@ -55,13 +55,17 @@ internal sealed class LootScreenViewModel : AbstractScreenViewModel
     {
         string text;
 
-        if (inventory.Items.Length == 1)
+        if (inventory.Items.Length > 1)
+        {
+            text = Tr("You received {0} items.", inventory.Items.Length);
+        }
+        else if (inventory.Items.Length == 1)
         {
             text = Tr("You received an item.");
         }
         else
         {
-            text = Tr("You received {0} items.", inventory.Items.Length);
+            text = Tr("You found nothing.");
         }
 
         return new LootScreenViewModel(TrSpans("Treasure"), text, null, CreateItems(gameModel, inventory.Items));
