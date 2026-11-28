@@ -580,6 +580,13 @@ internal sealed partial class WorldEventQueue
         return Empty.Value;
     }
 
+    Empty IWorldEventVisitor<EngineStep<WorldState, WorldEvent>, Empty>.Visit(WorldSpyDiscoveredEvent ev, EngineStep<WorldState, WorldEvent> step)
+    {
+        queue.Add(new Entry.SpyDiscovery(step.NewState, ev.PlayerId, ev.TargetPlayerId));
+
+        return Empty.Value;
+    }
+
     Empty IWorldEventVisitor<EngineStep<WorldState, WorldEvent>, Empty>.Visit(WorldSpyRemovedEvent ev, EngineStep<WorldState, WorldEvent> step)
     {
         return Empty.Value;

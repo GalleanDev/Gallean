@@ -68,6 +68,7 @@ public interface IWorldEventVisitor<in TContext, out TResult>
     TResult Visit(WorldSpellsReceivedEvent ev, TContext context);
     TResult Visit(WorldSpellStolenEvent ev, TContext context);
     TResult Visit(WorldSpyAddedEvent ev, TContext context);
+    TResult Visit(WorldSpyDiscoveredEvent ev, TContext context);
     TResult Visit(WorldSpyRemovedEvent ev, TContext context);
     TResult Visit(WorldStackAutoFittedEvent ev, TContext context);
     TResult Visit(WorldStackBattleStartedEvent ev, TContext context);

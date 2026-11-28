@@ -52,6 +52,28 @@ internal sealed class ThiefActionResultScreenViewModel : AbstractScreenViewModel
         return new ThiefActionResultScreenViewModel(title, text, type, actionName, isSuccess);
     }
 
+    public static ThiefActionResultScreenViewModel CreateMineSpyDiscovery(
+        string actionName,
+        string theirLordName,
+        string theirRaceName)
+    {
+        TextSpans title = TrSpans("Thief actions");
+        string text = Tr("{0}, Lord of the {1}, has discovered the spy you infiltrated in their army. The spy has been captured and executed!", theirLordName, theirRaceName);
+
+        return new ThiefActionResultScreenViewModel(title, text, WorldThiefActionType.Spy, actionName, isSuccess: false);
+    }
+
+    public static ThiefActionResultScreenViewModel CreateTheirSpyDiscovery(
+        string actionName,
+        string theirLordName,
+        string theirRaceName)
+    {
+        TextSpans title = TrSpans("Thief actions");
+        string text = Tr("{0}, Lord of the {1}, had infiltrated a spy in your army. The spy has been captured and executed!", theirLordName, theirRaceName);
+
+        return new ThiefActionResultScreenViewModel(title, text, WorldThiefActionType.Spy, actionName, isSuccess: false);
+    }
+
     protected override bool TryClose()
     {
         CloseSelf();

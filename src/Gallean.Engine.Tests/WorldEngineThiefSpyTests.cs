@@ -557,6 +557,7 @@ public sealed class WorldEngineThiefSpyTests
             new WorldRoundEndedEvent(),
             new WorldRoundStartedEvent(),
             new WorldTurnStartingEvent(player1.Id),
+            new WorldSpyDiscoveredEvent(player1.Id, player2.Id),
             new WorldSpyRemovedEvent(player1.Id, player2.Id),
             new WorldStackMovementRestoredEvent(stack1.Id, 6),
             new WorldTurnStartedEvent(player1.Id),

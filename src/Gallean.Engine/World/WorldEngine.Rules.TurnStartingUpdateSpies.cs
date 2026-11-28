@@ -13,6 +13,7 @@ internal partial class WorldEngine
                 if (DiplomacyCalculator.IsHostile(state, ev.PlayerId, targetPlayerId) &&
                     SpyCalculator.RollSpyDiscover(Context.Random, Context.Globals))
                 {
+                    events.Add(new WorldSpyDiscoveredEvent(ev.PlayerId, targetPlayerId));
                     events.Add(new WorldSpyRemovedEvent(ev.PlayerId, targetPlayerId));
                 }
             }

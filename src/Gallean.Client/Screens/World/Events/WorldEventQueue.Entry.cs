@@ -416,6 +416,17 @@ internal sealed partial class WorldEventQueue
             }
         }
 
+        public sealed record SpyDiscovery(
+            WorldState State,
+            WorldPlayerId PlayerId,
+            WorldPlayerId TargetPlayerId) : Entry(State)
+        {
+            public override WorldEventFocus? GetFocus()
+            {
+                return null;
+            }
+        }
+
         public sealed record StackIdle(WorldState State, WorldStackId StackId) : Entry(State)
         {
             public override WorldEventFocus? GetFocus()
