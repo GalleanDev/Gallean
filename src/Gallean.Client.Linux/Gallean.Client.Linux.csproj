@@ -3,6 +3,7 @@
   <PropertyGroup>
     <OutputType>Exe</OutputType>
     <AssemblyName>Gallean</AssemblyName>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <IsPublishable>$([MSBuild]::IsOSPlatform('Linux'))</IsPublishable>
     <PublishTrimmed>$(IsPublishable)</PublishTrimmed>
     <PublishAot>$(IsPublishable)</PublishAot>

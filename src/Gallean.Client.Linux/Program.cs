@@ -7,6 +7,8 @@ internal static class Program
     [STAThread]
     public static void Main(string[] args)
     {
+        PlatformMmapThreshold.Install();
+
         ClientApp
             .Configure(useDirectRendering: true)
             .UsePlatformDetect()
