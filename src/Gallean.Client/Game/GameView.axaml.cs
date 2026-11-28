@@ -6,6 +6,7 @@ using Avalonia.Data;
 using Avalonia.Data.Core;
 using Avalonia.Input;
 using Avalonia.Interactivity;
+using Avalonia.Layout;
 using Avalonia.LogicalTree;
 using Avalonia.Platform;
 using Avalonia.VisualTree;
@@ -165,6 +166,7 @@ internal sealed partial class GameView : Window
         else if (e.Property == LanguageProperty)
         {
             UpdateBindingTargets();
+            InvalidateLayout();
         }
         else if (e.Property == WindowStateProperty)
         {
@@ -224,6 +226,17 @@ internal sealed partial class GameView : Window
                         }
                     }
                 }
+            }
+        }
+    }
+
+    private void InvalidateLayout()
+    {
+        foreach (Visual visual in this.GetSelfAndVisualDescendants())
+        {
+            if (visual is Layoutable layoutable)
+            {
+                layoutable.InvalidateMeasure();
             }
         }
     }
