@@ -6,7 +6,7 @@ internal partial class WorldEngine
 {
     private sealed class TurnStartedGrantAiAutoExperienceRule(IEngineContext context) : WorldEventRule(context)
     {
-        private sealed record TargetLevels(int Leader, int Soldier);
+        private sealed record UnitLevels(int Leader, int Soldier);
 
         public override EventRuleResult<WorldEvent> Visit(WorldTurnStartedEvent ev, WorldState state)
         {
@@ -26,7 +26,7 @@ internal partial class WorldEngine
             WorldAiAttitudeDefinition attitude = Context.Definitions.GetAiAttitude(player.AiAttitude);
             int stackPercent = GetAutoExperiencePercent(attitude, state.Difficulty);
             int garrisonPercent = stackPercent * Context.Globals.AiAutoExperienceGarrisonMultiplier;
-            TargetLevels targetLevels = GetTargetLevels(player, state);
+            UnitLevels targetLevels = GetTargetLevels(player, state);
             List<WorldEvent> events = [];
 
             foreach (WorldStack stack in state.Stacks.Values)
@@ -109,10 +109,10 @@ internal partial class WorldEngine
             return events;
         }
 
-        private TargetLevels GetTargetLevels(WorldPlayer player, WorldState state)
+        private UnitLevels GetTargetLevels(WorldPlayer player, WorldState state)
         {
-            int leaderLevel = 0;
-            int soldierLevel = 0;
+            UnitLevels humanLevels = new(0, 0);
+            UnitLevels playerLevels = new(0, 0);
 
             foreach (WorldStack stack in state.Stacks.Values)
             {
@@ -120,23 +120,53 @@ internal partial class WorldEngine
 
                 if (!owner.IsAi)
                 {
-                    foreach ((WorldUnit unit, GridPosition _) in stack.Units.GetUnits())
-                    {
-                        if (IsLeader(unit))
-                        {
-                            leaderLevel = Math.Max(leaderLevel, unit.Level);
-                        }
-                        else
-                        {
-                            soldierLevel = Math.Max(soldierLevel, unit.Level);
-                        }
-                    }
+                    humanLevels = GetStackLevels(humanLevels, stack);
+                }
+                else if (owner.Id == player.Id)
+                {
+                    playerLevels = GetStackLevels(playerLevels, stack);
                 }
             }
 
             int percent = GetTargetLevelPercent(player, state.Difficulty);
+            int leaderLevel = GetTargetLevel(humanLevels.Leader, playerLevels.Leader, percent);
+            int soldierLevel = GetTargetLevel(humanLevels.Soldier, playerLevels.Soldier, percent);
 
-            return new TargetLevels(leaderLevel * percent / 100, soldierLevel * percent / 100);
+            return new UnitLevels(leaderLevel, soldierLevel);
+
+            static int GetTargetLevel(int humanLevel, int playerLevel, int percent)
+            {
+                int targetLevel = humanLevel * percent / 100;
+
+                if (playerLevel < targetLevel)
+                {
+                    return targetLevel;
+                }
+                else
+                {
+                    return 0;
+                }
+            }
+        }
+
+        private UnitLevels GetStackLevels(UnitLevels levels, WorldStack stack)
+        {
+            int leaderLevel = levels.Leader;
+            int soldierLevel = levels.Soldier;
+
+            foreach ((WorldUnit unit, GridPosition _) in stack.Units.GetUnits())
+            {
+                if (IsLeader(unit))
+                {
+                    leaderLevel = Math.Max(leaderLevel, unit.Level);
+                }
+                else
+                {
+                    soldierLevel = Math.Max(soldierLevel, unit.Level);
+                }
+            }
+
+            return new UnitLevels(leaderLevel, soldierLevel);
         }
 
         private int GetTargetLevelPercent(WorldPlayer player, WorldDifficulty difficulty)
@@ -167,7 +197,7 @@ internal partial class WorldEngine
         private UnitGrid<WorldUnit> TrainUnits(
             UnitGrid<WorldUnit> units,
             int percent,
-            TargetLevels targetLevels,
+            UnitLevels targetLevels,
             WorldPlayerBuildings buildings)
         {
             UnitGrid<WorldUnit> trainedUnits = units;
@@ -180,7 +210,7 @@ internal partial class WorldEngine
             return trainedUnits;
         }
 
-        private WorldUnit TrainUnit(WorldUnit unit, int percent, TargetLevels targetLevels, WorldPlayerBuildings buildings)
+        private WorldUnit TrainUnit(WorldUnit unit, int percent, UnitLevels targetLevels, WorldPlayerBuildings buildings)
         {
             UnitExperience experience = Context.UnitStats.GetWorldUnitExperience(unit);
 
