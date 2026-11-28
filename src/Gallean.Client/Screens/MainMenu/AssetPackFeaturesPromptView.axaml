@@ -1,0 +1,71 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:Gallean.Client"
+             x:Class="Gallean.Client.AssetPackFeaturesPromptView"
+             x:DataType="local:AssetPackFeaturesPromptViewModel">
+
+  <Border Background="{StaticResource ModalBackdropBrush}">
+    <local:ModalPanel Classes="accent" MinWidth="440" MaxWidth="620" Padding="28,24" Title="{local:Text 'Outdated asset pack'}" InitialFocus="{Binding #FindPackButton}">
+
+      <local:ModalPanel.Footer>
+        <Grid Classes="pill-group" ColumnDefinitions="*,Auto,Auto,*">
+          <local:LinkButton x:Name="FindPackButton"
+                            Grid.Column="1"
+                            Content="{local:Text 'Find pack'}"
+                            Classes="pill success default"
+                            local:PlateChrome.TextureSeed="1"
+                            NavigateUri="{Binding GetPackUri}"
+                            MinWidth="150" />
+          <Button Grid.Column="2"
+                  Content="{local:Text 'Later'}"
+                  Classes="pill"
+                  local:PlateChrome.TextureSeed="2"
+                  Command="{Binding CloseCommand}"
+                  MinWidth="150" />
+        </Grid>
+      </local:ModalPanel.Footer>
+
+      <StackPanel Spacing="16">
+        <TextBlock Text="{local:Text 'Your current asset pack does not include the new features:'}"
+                   Classes="body"
+                   Foreground="{StaticResource PrimaryTextBrush}"
+                   TextWrapping="Wrap"
+                   TextAlignment="Center" />
+        <ScrollViewer Classes="list" Padding="22,14" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Disabled">
+          <ItemsControl ItemsSource="{Binding MissingFeatures}">
+            <ItemsControl.ItemsPanel>
+              <ItemsPanelTemplate>
+                <UniformGrid Columns="2" ColumnSpacing="20" RowSpacing="10" />
+              </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="x:String">
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+                  <local:IconVisual Grid.Column="0"
+                                    Moniker="Close"
+                                    Foreground="{StaticResource ModalIconErrorInkBrush}"
+                                    Width="12"
+                                    Height="12"
+                                    VerticalAlignment="Center" />
+                  <TextBlock Grid.Column="1"
+                             Text="{Binding}"
+                             Classes="body"
+                             Foreground="{StaticResource PrimaryTextBrush}"
+                             TextWrapping="Wrap"
+                             VerticalAlignment="Center" />
+                </Grid>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </ScrollViewer>
+        <TextBlock Text="{local:Text 'The game is fully playable without them, but updating the asset pack is recommended.'}"
+                   Classes="caption"
+                   Foreground="{StaticResource SecondaryTextBrush}"
+                   TextWrapping="Wrap"
+                   TextAlignment="Center" />
+      </StackPanel>
+
+    </local:ModalPanel>
+  </Border>
+
+</UserControl>

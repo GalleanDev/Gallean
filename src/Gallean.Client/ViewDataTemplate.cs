@@ -10,6 +10,7 @@ internal sealed class ViewDataTemplate : IDataTemplate
         Control control = data switch
         {
             AlertViewModel => new AlertView(),
+            AssetPackFeaturesPromptViewModel => new AssetPackFeaturesPromptView(),
             AttackPromptViewModel => new AttackPromptView(),
             BattleLogPopupViewModel => new BattleLogPopupView(),
             BattleScreenViewModel => new BattleScreenView(),
