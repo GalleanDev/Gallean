@@ -1100,6 +1100,52 @@ public sealed class WorldEventQueueTests
     }
 
     [Test]
+    public void SpellFogRevealTest()
+    {
+        WorldPlayerId casterId = new(1);
+        WorldSpellDefinitionId spellId = new("G000SS0009");
+        WorldPosition target = new(1, 0);
+        WorldState state = BuildState();
+        WorldState revealedState = state with { Difficulty = WorldDifficulty.Hard };
+
+        Subject<EngineStep<WorldState, WorldEvent>> events = new();
+        WorldEventQueue queue = new(GameScenarioProvider.Empty, events);
+
+        events.OnNext(SpellCast(state, casterId, spellId, new WorldSpellTarget(target, Radius: 0)));
+        events.OnNext(FogRevealed(revealedState, casterId));
+
+        Entry? entry = queue.PlayNext();
+        Assert.That(entry, Is.EqualTo(new Entry.SpellCast(revealedState, casterId, spellId, target, Radius: 0, SummonedStackId: null)));
+
+        queue.Stop();
+
+        Assert.That(queue.IsIdle, Is.True);
+    }
+
+    [Test]
+    public void SpellOtherPlayerFogRevealTest()
+    {
+        WorldPlayerId casterId = new(1);
+        WorldSpellDefinitionId spellId = new("G000SS0009");
+        WorldPosition target = new(1, 0);
+        WorldState state = BuildState();
+        WorldState revealedState = state with { Difficulty = WorldDifficulty.Hard };
+
+        Subject<EngineStep<WorldState, WorldEvent>> events = new();
+        WorldEventQueue queue = new(GameScenarioProvider.Empty, events);
+
+        events.OnNext(SpellCast(state, casterId, spellId, new WorldSpellTarget(target, Radius: 0)));
+        events.OnNext(FogRevealed(revealedState, new WorldPlayerId(2)));
+
+        Entry? entry = queue.PlayNext();
+        Assert.That(entry, Is.EqualTo(new Entry.SpellCast(state, casterId, spellId, target, Radius: 0, SummonedStackId: null)));
+
+        queue.Stop();
+
+        Assert.That(queue.IsIdle, Is.True);
+    }
+
+    [Test]
     public void SummonAtOtherPositionTest()
     {
         WorldStackId stackId = new("Stack1");

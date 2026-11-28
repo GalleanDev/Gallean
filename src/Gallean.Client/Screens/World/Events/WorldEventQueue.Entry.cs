@@ -280,6 +280,7 @@ internal sealed partial class WorldEventQueue
 
                 return step.Event switch
                 {
+                    WorldFogRevealedEvent data when data.PlayerId == CasterId => this with { State = step.NewState },
                     WorldStackCreatedEvent data when data.Stack.Position.GetDistance(Position) <= Radius => this with
                     {
                         State = step.NewState,
