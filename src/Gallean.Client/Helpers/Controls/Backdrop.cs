@@ -31,6 +31,7 @@ internal sealed partial class Backdrop : AvaloniaObject
     {
         if (sender is Control control &&
             e.Source == control &&
+            e.ClickCount == 1 &&
             e.GetCurrentPoint(control).Properties.IsLeftButtonPressed &&
             !HasNearContent(control, e.GetPosition(control)))
         {
