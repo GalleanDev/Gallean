@@ -6,5 +6,5 @@ public closed record UnitUpgrade
 
     public sealed record DynamicUpgrade : UnitUpgrade;
 
-    public sealed record Blocked : UnitUpgrade;
+    public sealed record Blocked(UnitDefinitionId ToUnitId) : UnitUpgrade;
 }

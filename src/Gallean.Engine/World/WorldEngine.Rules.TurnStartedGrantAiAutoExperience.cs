@@ -6,6 +6,8 @@ internal partial class WorldEngine
 {
     private sealed class TurnStartedGrantAiAutoExperienceRule(IEngineContext context) : WorldEventRule(context)
     {
+        private sealed record TargetLevels(int Leader, int Soldier);
+
         public override EventRuleResult<WorldEvent> Visit(WorldTurnStartedEvent ev, WorldState state)
         {
             WorldPlayer player = state.Players[ev.PlayerId];
@@ -24,13 +26,17 @@ internal partial class WorldEngine
             WorldAiAttitudeDefinition attitude = Context.Definitions.GetAiAttitude(player.AiAttitude);
             int stackPercent = GetAutoExperiencePercent(attitude, state.Difficulty);
             int garrisonPercent = stackPercent * Context.Globals.AiAutoExperienceGarrisonMultiplier;
+            TargetLevels targetLevels = GetTargetLevels(player, state);
             List<WorldEvent> events = [];
 
             foreach (WorldStack stack in state.Stacks.Values)
             {
                 if (stack.OwnerId == ev.PlayerId && IsUnexplored(stack.Position, state))
                 {
-                    events.AddRange(CreateExperienceEvents(new WorldUnitGroup.Stack(stack.Id), stack.Units, stackPercent));
+                    UnitGrid<WorldUnit> trainedUnits = TrainUnits(stack.Units, stackPercent, targetLevels, player.Buildings);
+
+                    events.AddRange(CreateTrainingEvents(new WorldUnitGroup.Stack(stack.Id), stack.Units, trainedUnits));
+                    events.AddRange(LeaderUpgradeCalculator.CreateUpgradeEvents(stack, trainedUnits, Context.Definitions, Context.Globals));
                 }
             }
 
@@ -38,7 +44,9 @@ internal partial class WorldEngine
             {
                 if (fortification.Owner == ev.PlayerId && IsUnexplored(fortification.Entrance, state))
                 {
-                    events.AddRange(CreateExperienceEvents(new WorldUnitGroup.Fortification(fortification.Id), fortification.Garrison, garrisonPercent));
+                    UnitGrid<WorldUnit> trainedUnits = TrainUnits(fortification.Garrison, garrisonPercent, targetLevels, player.Buildings);
+
+                    events.AddRange(CreateTrainingEvents(new WorldUnitGroup.Fortification(fortification.Id), fortification.Garrison, trainedUnits));
                 }
             }
 
@@ -77,37 +85,154 @@ internal partial class WorldEngine
             return true;
         }
 
-        private List<WorldEvent> CreateExperienceEvents(WorldUnitGroup group, UnitGrid<WorldUnit> units, int percent)
+        private static List<WorldEvent> CreateTrainingEvents(
+            WorldUnitGroup group,
+            UnitGrid<WorldUnit> units,
+            UnitGrid<WorldUnit> trainedUnits)
         {
             List<WorldEvent> events = [];
 
             foreach ((WorldUnit unit, GridPosition _) in units.GetUnits())
             {
-                int experience = GetExperienceGained(unit, percent);
+                WorldUnit trainedUnit = trainedUnits.GetUnit(unit.Id);
 
-                if (experience > 0)
+                if (trainedUnit.DefinitionId != unit.DefinitionId || trainedUnit.Level != unit.Level)
                 {
-                    events.Add(new WorldUnitExperienceGainedEvent(group, unit.Id, experience));
+                    events.Add(new WorldUnitUpgradedEvent(group, unit.Id, trainedUnit.DefinitionId, trainedUnit.Level, trainedUnit.Hitpoints));
+                }
+                else if (trainedUnit.Experience != unit.Experience)
+                {
+                    events.Add(new WorldUnitExperienceGainedEvent(group, unit.Id, trainedUnit.Experience - unit.Experience));
                 }
             }
 
             return events;
         }
 
-        private int GetExperienceGained(WorldUnit unit, int percent)
+        private TargetLevels GetTargetLevels(WorldPlayer player, WorldState state)
         {
-            UnitExperience experience = Context.UnitStats.GetWorldUnitExperience(unit);
+            int leaderLevel = 0;
+            int soldierLevel = 0;
 
-            if (unit.IsAlive && !experience.IsMaximumLevel)
+            foreach (WorldStack stack in state.Stacks.Values)
             {
-                int gained = experience.NextLevel * percent / 100;
+                WorldPlayer owner = state.Players[stack.OwnerId];
 
-                return Math.Max(0, Math.Min(gained, experience.NextLevel - 1 - experience.Current));
+                if (!owner.IsAi)
+                {
+                    foreach ((WorldUnit unit, GridPosition _) in stack.Units.GetUnits())
+                    {
+                        if (IsLeader(unit))
+                        {
+                            leaderLevel = Math.Max(leaderLevel, unit.Level);
+                        }
+                        else
+                        {
+                            soldierLevel = Math.Max(soldierLevel, unit.Level);
+                        }
+                    }
+                }
+            }
+
+            int percent = GetTargetLevelPercent(player, state.Difficulty);
+
+            return new TargetLevels(leaderLevel * percent / 100, soldierLevel * percent / 100);
+        }
+
+        private int GetTargetLevelPercent(WorldPlayer player, WorldDifficulty difficulty)
+        {
+            if (player.Race != WorldRace.Neutral)
+            {
+                return difficulty switch
+                {
+                    WorldDifficulty.Easy => Context.Globals.AiAutoExperienceTargetLevelPercentEasy,
+                    WorldDifficulty.Average => Context.Globals.AiAutoExperienceTargetLevelPercentAverage,
+                    WorldDifficulty.Hard => Context.Globals.AiAutoExperienceTargetLevelPercentHard,
+                    WorldDifficulty.VeryHard => Context.Globals.AiAutoExperienceTargetLevelPercentVeryHard
+                };
             }
             else
             {
                 return 0;
             }
+        }
+
+        private bool IsLeader(WorldUnit unit)
+        {
+            UnitDefinition definition = Context.Definitions.GetUnit(unit.DefinitionId);
+
+            return definition.Leadership is > 0;
+        }
+
+        private UnitGrid<WorldUnit> TrainUnits(
+            UnitGrid<WorldUnit> units,
+            int percent,
+            TargetLevels targetLevels,
+            WorldPlayerBuildings buildings)
+        {
+            UnitGrid<WorldUnit> trainedUnits = units;
+
+            foreach ((WorldUnit unit, GridPosition _) in units.GetUnits())
+            {
+                trainedUnits = trainedUnits.Replace(unit, TrainUnit(unit, percent, targetLevels, buildings));
+            }
+
+            return trainedUnits;
+        }
+
+        private WorldUnit TrainUnit(WorldUnit unit, int percent, TargetLevels targetLevels, WorldPlayerBuildings buildings)
+        {
+            UnitExperience experience = Context.UnitStats.GetWorldUnitExperience(unit);
+
+            if (unit.IsAlive && !experience.IsMaximumLevel)
+            {
+                int targetLevel = IsLeader(unit) ? targetLevels.Leader : targetLevels.Soldier;
+                bool isBelowTargetLevel = unit.Level < targetLevel;
+                int unitPercent = isBelowTargetLevel ? percent * Context.Globals.AiAutoExperienceCatchUpMultiplier : percent;
+                int trainedExperience = experience.Current + (experience.NextLevel * unitPercent / 100);
+
+                if (isBelowTargetLevel && trainedExperience >= experience.NextLevel)
+                {
+                    return UpgradeUnit(unit, buildings);
+                }
+                else
+                {
+                    int cappedExperience = Math.Min(trainedExperience, experience.NextLevel - 1);
+
+                    return unit with { Experience = Math.Max(experience.Current, cappedExperience) };
+                }
+            }
+            else
+            {
+                return unit;
+            }
+        }
+
+        private WorldUnit UpgradeUnit(WorldUnit unit, WorldPlayerBuildings buildings)
+        {
+            UnitUpgrade upgrade = UnitUpgradeCalculator.GetUpgrade(unit.DefinitionId, unit.IsTypeLocked, buildings, Context.Definitions);
+
+            return upgrade switch
+            {
+                UnitUpgrade.TypeUpgrade typeUpgrade => CreateTypeUpgrade(unit, typeUpgrade.ToUnitId),
+                UnitUpgrade.DynamicUpgrade => CreateUpgradedUnit(unit, unit.DefinitionId, unit.Level + 1),
+                UnitUpgrade.Blocked blocked => CreateTypeUpgrade(unit, blocked.ToUnitId)
+            };
+        }
+
+        private WorldUnit CreateTypeUpgrade(WorldUnit unit, UnitDefinitionId definitionId)
+        {
+            UnitDefinition definition = Context.Definitions.GetUnit(definitionId);
+
+            return CreateUpgradedUnit(unit, definition.Id, definition.Level);
+        }
+
+        private WorldUnit CreateUpgradedUnit(WorldUnit unit, UnitDefinitionId definitionId, int level)
+        {
+            WorldUnit upgradedUnit = unit with { DefinitionId = definitionId, Level = level, Experience = 0 };
+            UnitStats stats = Context.UnitStats.GetWorldUnitStats(upgradedUnit);
+
+            return upgradedUnit with { Hitpoints = stats.MaxHitpoints };
         }
     }
 }

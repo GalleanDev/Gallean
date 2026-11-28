@@ -11,7 +11,7 @@ internal static class UnitUpgradeCalculator
         IGameDefinitionProvider definitions)
     {
         ImmutableArray<UnitUpgradeDefinition> upgrades = isTypeLocked ? [] : definitions.GetUnitUpgrades(unitId);
-        bool isBlocked = false;
+        UnitDefinitionId? blockedUnitId = null;
 
         foreach (UnitUpgradeDefinition upgrade in upgrades)
         {
@@ -28,17 +28,17 @@ internal static class UnitUpgradeCalculator
             }
             else if (info.Status == WorldPlayerBuildingStatus.Constructible)
             {
-                isBlocked = true;
+                blockedUnitId ??= upgrade.ToUnitId;
             }
             else if (info.Status == WorldPlayerBuildingStatus.MissingPrerequisite)
             {
-                isBlocked = true;
+                blockedUnitId ??= upgrade.ToUnitId;
             }
         }
 
-        if (isBlocked)
+        if (blockedUnitId is not null)
         {
-            return new UnitUpgrade.Blocked();
+            return new UnitUpgrade.Blocked(blockedUnitId.Value);
         }
         else
         {

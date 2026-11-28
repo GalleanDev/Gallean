@@ -15,8 +15,13 @@ public sealed record GlobalVariables
     internal WorldAiAttackPowerPercent AiAttackPowerPercentAverage { get; init; } = new(HumanTarget: 80, OtherTarget: 80);
     internal WorldAiAttackPowerPercent AiAttackPowerPercentHard { get; init; } = new(HumanTarget: 80, OtherTarget: 80);
     internal WorldAiAttackPowerPercent AiAttackPowerPercentVeryHard { get; init; } = new(HumanTarget: 80, OtherTarget: 80);
+    internal int AiAutoExperienceCatchUpMultiplier { get; init; } = 2;
     internal int AiAutoExperienceGarrisonMultiplier { get; init; } = 2;
     internal int AiAutoExperienceNeutralMaxSuggestedLevel { get; init; } = 9;
+    internal int AiAutoExperienceTargetLevelPercentEasy { get; init; } = 0;
+    internal int AiAutoExperienceTargetLevelPercentAverage { get; init; } = 50;
+    internal int AiAutoExperienceTargetLevelPercentHard { get; init; } = 75;
+    internal int AiAutoExperienceTargetLevelPercentVeryHard { get; init; } = 100;
     internal int AiBoostPotionMaxPowerPercent { get; init; } = 150;
     internal int AiGlobalSpellMinMana { get; init; } = 1000;
     internal int AiGlobalSpellMinStacks { get; init; } = 2;
