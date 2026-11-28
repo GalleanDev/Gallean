@@ -2,9 +2,9 @@ namespace Gallean.Engine;
 
 internal partial class WorldEngine
 {
-    private sealed class BattleEndedRetreatStackRule(IEngineContext context) : WorldEventRule(context)
+    private sealed class BattleEndingRetreatStackRule(IEngineContext context) : WorldEventRule(context)
     {
-        public override EventRuleResult<WorldEvent> Visit(WorldStackBattleEndedEvent ev, WorldState state)
+        public override EventRuleResult<WorldEvent> Visit(WorldStackBattleEndingEvent ev, WorldState state)
         {
             WorldStack attackerStack = state.Stacks[ev.AttackerStackId];
             WorldStack defenderStack = state.Stacks[ev.DefenderStackId];
@@ -19,7 +19,7 @@ internal partial class WorldEngine
             }
         }
 
-        public override EventRuleResult<WorldEvent> Visit(WorldFortificationBattleEndedEvent ev, WorldState state)
+        public override EventRuleResult<WorldEvent> Visit(WorldFortificationBattleEndingEvent ev, WorldState state)
         {
             if (ev.WinningSide == BattleSide.Attacker)
             {

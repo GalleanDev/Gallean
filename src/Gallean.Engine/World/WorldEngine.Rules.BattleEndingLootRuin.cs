@@ -2,9 +2,9 @@ namespace Gallean.Engine;
 
 internal partial class WorldEngine
 {
-    private sealed class BattleEndedLootRuinRule(IEngineContext context) : WorldEventRule(context)
+    private sealed class BattleEndingLootRuinRule(IEngineContext context) : WorldEventRule(context)
     {
-        public override EventRuleResult<WorldEvent> Visit(WorldFortificationBattleEndedEvent ev, WorldState state)
+        public override EventRuleResult<WorldEvent> Visit(WorldFortificationBattleEndingEvent ev, WorldState state)
         {
             if (ev.WinningSide != BattleSide.Attacker)
             {
@@ -22,7 +22,7 @@ internal partial class WorldEngine
             return new EventRuleResult<WorldEvent>(false, events);
         }
 
-        private WorldRuinLootedEvent LootRuin(WorldFortificationBattleEndedEvent ev, WorldState state, WorldRuin ruin)
+        private WorldRuinLootedEvent LootRuin(WorldFortificationBattleEndingEvent ev, WorldState state, WorldRuin ruin)
         {
             WorldItem? item;
             if (ev.SurvivingAttackerUnits.HasAliveUnits() && ruin.Item is { } itemId)

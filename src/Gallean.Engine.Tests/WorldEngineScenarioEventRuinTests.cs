@@ -73,7 +73,7 @@ public sealed class WorldEngineScenarioEventRuinTests
             };
 
         engine.CheckCommand(new WorldResolveFortificationBattleCommand(stack.Id, ruin.Id, finalBattleState), [
-            new WorldFortificationBattleEndedEvent(
+            new WorldFortificationBattleEndingEvent(
                 stack.Id,
                 ruin.Id,
                 BattleSide.Attacker,
@@ -83,7 +83,8 @@ public sealed class WorldEngineScenarioEventRuinTests
             new WorldScenarioEventTriggeringEvent(scenarioEvent.Id, player.Id, new ScenarioEventStackMovedTrigger(stack.Id)),
             new WorldScenarioPopupEvent(scenarioEvent.Id, new ScenarioTextId("The ruin gives up its treasure."), ScenarioEventPortraitId.Unit(leader.Id), PortraitName: null, IsPortraitLeft: true, player.Id, TriggererPosition: new WorldPosition(5, 5), [player.Id]),
             new WorldScenarioEventTriggeredEvent(scenarioEvent.Id, player.Id, new ScenarioEventStackMovedTrigger(stack.Id)),
-            new WorldRuinSpiedEvent(new WorldPlayerId(1), ruin.Id)
+            new WorldRuinSpiedEvent(new WorldPlayerId(1), ruin.Id),
+            new WorldFortificationBattleEndedEvent(stack.Id, ruin.Id, BattleSide.Attacker)
         ]);
 
         Assert.That(engine.State, Is.EqualTo(
@@ -476,14 +477,15 @@ public sealed class WorldEngineScenarioEventRuinTests
             };
 
         engine.CheckCommand(new WorldResolveFortificationBattleCommand(allyStack.Id, ruin.Id, finalBattleState), [
-            new WorldFortificationBattleEndedEvent(
+            new WorldFortificationBattleEndingEvent(
                 allyStack.Id,
                 ruin.Id,
                 BattleSide.Attacker,
                 TestHelpers.SingleUnitGrid(new WorldUnitId("leader"), leader),
                 UnitGrid<WorldUnit>.Empty),
             new WorldRuinLootedEvent(ruin.Id, allyStack.Id, new WorldResourceSet(200, 0, 0, 0, 0, 0), null),
-            new WorldRuinSpiedEvent(new WorldPlayerId(2), ruin.Id)
+            new WorldRuinSpiedEvent(new WorldPlayerId(2), ruin.Id),
+            new WorldFortificationBattleEndedEvent(allyStack.Id, ruin.Id, BattleSide.Attacker)
         ]);
 
         engine.CheckCommand(new WorldEndTurnCommand(), [

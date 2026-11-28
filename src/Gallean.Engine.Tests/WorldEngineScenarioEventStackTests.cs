@@ -751,16 +751,18 @@ public sealed class WorldEngineScenarioEventStackTests
             };
 
         engine.CheckCommand(new WorldResolveStackBattleCommand(stack.Id, boneLord.Id, finalBattleState, IsDuel: false), [
-            new WorldStackBattleEndedEvent(
+            new WorldStackBattleEndingEvent(
                 stack.Id,
                 boneLord.Id,
+                new WorldPosition(2, 0),
                 BattleSide.Attacker,
                 TestHelpers.SingleUnitGrid(new WorldUnitId("leader"), leader),
                 UnitGrid<WorldUnit>.Empty),
             new WorldStackDestroyedEvent(boneLord.Id, new WorldUnitGroup.Stack(stack.Id), stack.OwnerId),
             new WorldScenarioEventTriggeringEvent(scenarioEvent.Id, player.Id, new ScenarioEventStackDestroyedTrigger(new WorldUnitGroup.Stack(stack.Id))),
             new WorldScenarioPopupEvent(scenarioEvent.Id, new ScenarioTextId("The Bone Lord was destroyed."), ScenarioEventPortraitId.Unit(leader.Id), PortraitName: null, IsPortraitLeft: true, player.Id, TriggererPosition: new WorldPosition(0, 0), [player.Id]),
-            new WorldScenarioEventTriggeredEvent(scenarioEvent.Id, player.Id, new ScenarioEventStackDestroyedTrigger(new WorldUnitGroup.Stack(stack.Id)))
+            new WorldScenarioEventTriggeredEvent(scenarioEvent.Id, player.Id, new ScenarioEventStackDestroyedTrigger(new WorldUnitGroup.Stack(stack.Id))),
+            new WorldStackBattleEndedEvent(stack.Id, boneLord.Id, new WorldPosition(2, 0), BattleSide.Attacker)
         ]);
 
         Assert.That(engine.State, Is.EqualTo(
@@ -852,16 +854,18 @@ public sealed class WorldEngineScenarioEventStackTests
             };
 
         engine.CheckCommand(new WorldResolveStackBattleCommand(raider.Id, sentinel.Id, finalBattleState, IsDuel: false), [
-            new WorldStackBattleEndedEvent(
+            new WorldStackBattleEndingEvent(
                 raider.Id,
                 sentinel.Id,
+                new WorldPosition(2, 0),
                 BattleSide.Defender,
                 UnitGrid<WorldUnit>.Empty,
                 TestHelpers.SingleUnitGrid(new WorldUnitId("leader"), leader)),
             new WorldStackDestroyedEvent(raider.Id, new WorldUnitGroup.Stack(sentinel.Id), sentinel.OwnerId),
             new WorldScenarioEventTriggeringEvent(scenarioEvent.Id, enemy.Id, new ScenarioEventStackDestroyedTrigger(new WorldUnitGroup.Stack(sentinel.Id))),
             new WorldScenarioPopupEvent(scenarioEvent.Id, new ScenarioTextId("The raider was cut down."), ScenarioEventPortraitId.Unit(leader.Id), PortraitName: null, IsPortraitLeft: true, enemy.Id, TriggererPosition: new WorldPosition(2, 0), [enemy.Id]),
-            new WorldScenarioEventTriggeredEvent(scenarioEvent.Id, enemy.Id, new ScenarioEventStackDestroyedTrigger(new WorldUnitGroup.Stack(sentinel.Id)))
+            new WorldScenarioEventTriggeredEvent(scenarioEvent.Id, enemy.Id, new ScenarioEventStackDestroyedTrigger(new WorldUnitGroup.Stack(sentinel.Id))),
+            new WorldStackBattleEndedEvent(raider.Id, sentinel.Id, new WorldPosition(2, 0), BattleSide.Defender)
         ]);
 
         Assert.That(engine.State, Is.EqualTo(
@@ -950,14 +954,15 @@ public sealed class WorldEngineScenarioEventStackTests
             };
 
         engine.CheckCommand(new WorldResolveFortificationBattleCommand(dragon.Id, city.Id, finalBattleState), [
-            new WorldFortificationBattleEndedEvent(dragon.Id, city.Id, BattleSide.Defender, UnitGrid<WorldUnit>.Empty, TestHelpers.SingleUnitGrid(new WorldUnitId("leader"), leader)),
+            new WorldFortificationBattleEndingEvent(dragon.Id, city.Id, BattleSide.Defender, UnitGrid<WorldUnit>.Empty, TestHelpers.SingleUnitGrid(new WorldUnitId("leader"), leader)),
             new WorldStackDestroyedEvent(dragon.Id, new WorldUnitGroup.Fortification(city.Id), elf.Id),
             new WorldScenarioEventTriggeringEvent(scenarioEvent.Id, neutral.Id, new ScenarioEventStackDestroyedTrigger(new WorldUnitGroup.Fortification(city.Id))),
             new WorldScenarioPopupEvent(scenarioEvent.Id, new ScenarioTextId("The dragon is slain."), null, PortraitName: null, IsPortraitLeft: true, neutral.Id, TriggererPosition: null, [neutral.Id, elf.Id]),
             new WorldScenarioEventTriggeredEvent(scenarioEvent.Id, neutral.Id, new ScenarioEventStackDestroyedTrigger(new WorldUnitGroup.Fortification(city.Id))),
             new WorldScenarioEventTriggeringEvent(scenarioEvent.Id, elf.Id, new ScenarioEventStackDestroyedTrigger(new WorldUnitGroup.Fortification(city.Id))),
             new WorldScenarioPopupEvent(scenarioEvent.Id, new ScenarioTextId("The dragon is slain."), null, PortraitName: null, IsPortraitLeft: true, elf.Id, TriggererPosition: null, [neutral.Id, elf.Id]),
-            new WorldScenarioEventTriggeredEvent(scenarioEvent.Id, elf.Id, new ScenarioEventStackDestroyedTrigger(new WorldUnitGroup.Fortification(city.Id)))
+            new WorldScenarioEventTriggeredEvent(scenarioEvent.Id, elf.Id, new ScenarioEventStackDestroyedTrigger(new WorldUnitGroup.Fortification(city.Id))),
+            new WorldFortificationBattleEndedEvent(dragon.Id, city.Id, BattleSide.Defender)
         ]);
     }
 
@@ -1073,13 +1078,15 @@ public sealed class WorldEngineScenarioEventStackTests
             };
 
         engine.CheckCommand(new WorldResolveStackBattleCommand(stack.Id, firstGuard.Id, finalBattleState, IsDuel: false), [
-            new WorldStackBattleEndedEvent(
+            new WorldStackBattleEndingEvent(
                 stack.Id,
                 firstGuard.Id,
+                new WorldPosition(2, 0),
                 BattleSide.Attacker,
                 TestHelpers.SingleUnitGrid(new WorldUnitId("leader"), leader),
                 UnitGrid<WorldUnit>.Empty),
-            new WorldStackDestroyedEvent(firstGuard.Id, new WorldUnitGroup.Stack(stack.Id), stack.OwnerId)
+            new WorldStackDestroyedEvent(firstGuard.Id, new WorldUnitGroup.Stack(stack.Id), stack.OwnerId),
+            new WorldStackBattleEndedEvent(stack.Id, firstGuard.Id, new WorldPosition(2, 0), BattleSide.Attacker)
         ]);
 
         Assert.That(engine.State, Is.EqualTo(
@@ -1092,16 +1099,18 @@ public sealed class WorldEngineScenarioEventStackTests
             }));
 
         engine.CheckCommand(new WorldResolveStackBattleCommand(stack.Id, secondGuard.Id, finalBattleState, IsDuel: false), [
-            new WorldStackBattleEndedEvent(
+            new WorldStackBattleEndingEvent(
                 stack.Id,
                 secondGuard.Id,
+                new WorldPosition(2, 1),
                 BattleSide.Attacker,
                 TestHelpers.SingleUnitGrid(new WorldUnitId("leader"), leader),
                 UnitGrid<WorldUnit>.Empty),
             new WorldStackDestroyedEvent(secondGuard.Id, new WorldUnitGroup.Stack(stack.Id), stack.OwnerId),
             new WorldScenarioEventTriggeringEvent(scenarioEvent.Id, player.Id, new ScenarioEventStackDestroyedTrigger(new WorldUnitGroup.Stack(stack.Id))),
             new WorldScenarioPopupEvent(scenarioEvent.Id, new ScenarioTextId("Both guards were destroyed."), ScenarioEventPortraitId.Unit(leader.Id), PortraitName: null, IsPortraitLeft: true, player.Id, TriggererPosition: new WorldPosition(0, 0), [player.Id]),
-            new WorldScenarioEventTriggeredEvent(scenarioEvent.Id, player.Id, new ScenarioEventStackDestroyedTrigger(new WorldUnitGroup.Stack(stack.Id)))
+            new WorldScenarioEventTriggeredEvent(scenarioEvent.Id, player.Id, new ScenarioEventStackDestroyedTrigger(new WorldUnitGroup.Stack(stack.Id))),
+            new WorldStackBattleEndedEvent(stack.Id, secondGuard.Id, new WorldPosition(2, 1), BattleSide.Attacker)
         ]);
 
         Assert.That(engine.State, Is.EqualTo(
@@ -1349,16 +1358,18 @@ public sealed class WorldEngineScenarioEventStackTests
             };
 
         engine.CheckCommand(new WorldResolveStackBattleCommand(stack.Id, raider.Id, finalBattleState, IsDuel: false), [
-            new WorldStackBattleEndedEvent(
+            new WorldStackBattleEndingEvent(
                 stack.Id,
                 raider.Id,
+                new WorldPosition(1, 0),
                 BattleSide.Attacker,
                 TestHelpers.SingleUnitGrid(new WorldUnitId("leader"), leader),
                 UnitGrid<WorldUnit>.Empty),
             new WorldStackDestroyedEvent(raider.Id, new WorldUnitGroup.Stack(stack.Id), stack.OwnerId),
             new WorldScenarioEventTriggeringEvent(scenarioEvent.Id, player.Id, new ScenarioEventStackDestroyedTrigger(new WorldUnitGroup.Stack(stack.Id))),
             new WorldScenarioPopupEvent(scenarioEvent.Id, new ScenarioTextId("The raiders are gone."), ScenarioEventPortraitId.Unit(leader.Id), PortraitName: null, IsPortraitLeft: true, player.Id, TriggererPosition: new WorldPosition(0, 0), [player.Id]),
-            new WorldScenarioEventTriggeredEvent(scenarioEvent.Id, player.Id, new ScenarioEventStackDestroyedTrigger(new WorldUnitGroup.Stack(stack.Id)))
+            new WorldScenarioEventTriggeredEvent(scenarioEvent.Id, player.Id, new ScenarioEventStackDestroyedTrigger(new WorldUnitGroup.Stack(stack.Id))),
+            new WorldStackBattleEndedEvent(stack.Id, raider.Id, new WorldPosition(1, 0), BattleSide.Attacker)
         ]);
 
         Assert.That(engine.State, Is.EqualTo(
@@ -1761,16 +1772,18 @@ public sealed class WorldEngineScenarioEventStackTests
             };
 
         engine.CheckCommand(new WorldResolveStackBattleCommand(stack.Id, raider.Id, finalBattleState, IsDuel: false), [
-            new WorldStackBattleEndedEvent(
+            new WorldStackBattleEndingEvent(
                 stack.Id,
                 raider.Id,
+                new WorldPosition(1, 0),
                 BattleSide.Attacker,
                 TestHelpers.SingleUnitGrid(new WorldUnitId("leader"), leader),
                 UnitGrid<WorldUnit>.Empty),
             new WorldStackDestroyedEvent(raider.Id, new WorldUnitGroup.Stack(stack.Id), stack.OwnerId),
             new WorldScenarioEventTriggeringEvent(scenarioEvent.Id, player.Id, new ScenarioEventStackDestroyedTrigger(new WorldUnitGroup.Stack(stack.Id))),
             new WorldScenarioPopupEvent(scenarioEvent.Id, new ScenarioTextId("The raiders were slain."), ScenarioEventPortraitId.Unit(leader.Id), PortraitName: null, IsPortraitLeft: true, player.Id, TriggererPosition: new WorldPosition(0, 0), [player.Id]),
-            new WorldScenarioEventTriggeredEvent(scenarioEvent.Id, player.Id, new ScenarioEventStackDestroyedTrigger(new WorldUnitGroup.Stack(stack.Id)))
+            new WorldScenarioEventTriggeredEvent(scenarioEvent.Id, player.Id, new ScenarioEventStackDestroyedTrigger(new WorldUnitGroup.Stack(stack.Id))),
+            new WorldStackBattleEndedEvent(stack.Id, raider.Id, new WorldPosition(1, 0), BattleSide.Attacker)
         ]);
 
         Assert.That(engine.State, Is.EqualTo(
@@ -1896,16 +1909,18 @@ public sealed class WorldEngineScenarioEventStackTests
             };
 
         engine.CheckCommand(new WorldResolveStackBattleCommand(hero.Id, raider.Id, finalBattleState, IsDuel: false), [
-            new WorldStackBattleEndedEvent(
+            new WorldStackBattleEndingEvent(
                 hero.Id,
                 raider.Id,
+                new WorldPosition(1, 0),
                 BattleSide.Attacker,
                 TestHelpers.SingleUnitGrid(new WorldUnitId("leader"), leader),
                 UnitGrid<WorldUnit>.Empty),
             new WorldStackDestroyedEvent(raider.Id, new WorldUnitGroup.Stack(hero.Id), hero.OwnerId),
             new WorldScenarioEventTriggeringEvent(championEvent.Id, player.Id, new ScenarioEventStackDestroyedTrigger(new WorldUnitGroup.Stack(hero.Id))),
             new WorldStackCreatedEvent(championStack, WorldResourceSet.Empty),
-            new WorldScenarioEventTriggeredEvent(championEvent.Id, player.Id, new ScenarioEventStackDestroyedTrigger(new WorldUnitGroup.Stack(hero.Id)))
+            new WorldScenarioEventTriggeredEvent(championEvent.Id, player.Id, new ScenarioEventStackDestroyedTrigger(new WorldUnitGroup.Stack(hero.Id))),
+            new WorldStackBattleEndedEvent(hero.Id, raider.Id, new WorldPosition(1, 0), BattleSide.Attacker)
         ]);
 
         Assert.That(engine.State, Is.EqualTo(
@@ -2122,16 +2137,18 @@ public sealed class WorldEngineScenarioEventStackTests
             };
 
         engine.CheckCommand(new WorldResolveStackBattleCommand(stack.Id, boneLord.Id, finalBattleState, IsDuel: false), [
-            new WorldStackBattleEndedEvent(
+            new WorldStackBattleEndingEvent(
                 stack.Id,
                 boneLord.Id,
+                new WorldPosition(2, 0),
                 BattleSide.Attacker,
                 TestHelpers.SingleUnitGrid(new WorldUnitId("leader"), leader),
                 UnitGrid<WorldUnit>.Empty),
             new WorldStackDestroyedEvent(boneLord.Id, new WorldUnitGroup.Stack(stack.Id), stack.OwnerId),
             new WorldScenarioEventTriggeringEvent(scenarioEvent.Id, player.Id, new ScenarioEventStackDestroyedTrigger(new WorldUnitGroup.Stack(stack.Id))),
             new WorldScenarioPopupEvent(scenarioEvent.Id, new ScenarioTextId("The Bone Lord was destroyed."), ScenarioEventPortraitId.Unit(leader.Id), PortraitName: null, IsPortraitLeft: true, player.Id, TriggererPosition: new WorldPosition(0, 0), [player.Id]),
-            new WorldScenarioEventTriggeredEvent(scenarioEvent.Id, player.Id, new ScenarioEventStackDestroyedTrigger(new WorldUnitGroup.Stack(stack.Id)))
+            new WorldScenarioEventTriggeredEvent(scenarioEvent.Id, player.Id, new ScenarioEventStackDestroyedTrigger(new WorldUnitGroup.Stack(stack.Id))),
+            new WorldStackBattleEndedEvent(stack.Id, boneLord.Id, new WorldPosition(2, 0), BattleSide.Attacker)
         ]);
 
         Assert.That(engine.State, Is.EqualTo(
@@ -2406,6 +2423,123 @@ public sealed class WorldEngineScenarioEventStackTests
                             IsPortraitLeft: true,
                             player.Id,
                             [player.Id])
+                    ]
+                }
+            }));
+    }
+
+    [Test]
+    public void DestroyingStackKillsCaptorTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(7, 7);
+
+        UnitDefinition leader = TestHelpers.SimpleLeaderDefinition(
+            TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
+            movementPoints: 10, leadership: 6);
+
+        WorldPlayer player1 = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map);
+        WorldPlayer player2 = TestHelpers.SimplePlayer(new WorldPlayerId(2), WorldRace.Heretic, map);
+
+        WorldSpellDefinition spell = TestHelpers.SimpleSpellDefinition(new WorldSpellDefinitionId("attack"), new WorldAttackSpellEffect(UnitAttackSource.Fire, 100));
+
+        WorldStack attacker = TestHelpers.SimpleStack(
+            new WorldStackId("attacker"),
+            player1.Id,
+            new WorldPosition(4, 4),
+            TestHelpers.SingleUnitGrid(new WorldUnitId("attacker-leader"), leader),
+            movementPoints: 10);
+
+        WorldStack visitor = TestHelpers.SimpleStack(
+            new WorldStackId("visitor"),
+            player2.Id,
+            new WorldPosition(3, 3),
+            TestHelpers.SingleUnitGrid(new WorldUnitId("visitor-leader"), leader),
+            movementPoints: 10);
+
+        WorldCityDefinition cityDefinition = TestHelpers.SimpleCityDefinition(new WorldCityDefinitionId(WorldRace.Human, 1), WorldResourceSet.Empty);
+        WorldCity city = TestHelpers.SimpleCity(
+            new WorldFortificationId("city"),
+            cityDefinition,
+            player2.Id,
+            new WorldPosition(3, 3),
+            UnitGrid<WorldUnit>.Empty);
+
+        ScenarioEventDefinition scenarioEvent = new(
+            new ScenarioEventId("Event1"),
+            [WorldRace.Undead],
+            [WorldRace.Undead],
+            [new ScenarioEventDestroyingStackCondition(new ScenarioStackReference.Stack(visitor.Id))],
+            [new ScenarioEventCastSpellEffect(spell.Id, CasterId: null)],
+            Enabled: true,
+            OccurOnce: true,
+            Chance: 100,
+            Order: 0);
+
+        WorldEngine engine = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(leader)
+            .WithDefinition(spell)
+            .WithDefinition(cityDefinition)
+            .WithDefinition(TestHelpers.SimpleLord(player1.LordId, player1.Race, LordCategory.Warrior))
+            .WithPlayer(player1)
+            .WithDefinition(TestHelpers.SimpleLord(player2.LordId, player2.Race, LordCategory.Warrior))
+            .WithPlayer(player2)
+            .WithStack(attacker)
+            .WithStack(visitor)
+            .WithCity(city)
+            .WithScenarioEvent(scenarioEvent)
+            .Build();
+
+        _ = engine.DispatchCommand(new WorldStartGameCommand());
+
+        BattleState finalBattleState = new BattleStateBuilder(new TestGameDefinitionProviderBuilder().AddUnit(leader).Build())
+                .Add(TestHelpers.SimpleBattleUnit(new BattleUnitId(0), new WorldUnitId("attacker-leader"), leader.Id, BattleSide.Attacker, hitpoints: 40), GridPosition.FrontBottom)
+                .Add(TestHelpers.SimpleBattleUnit(new BattleUnitId(1), new WorldUnitId("visitor-leader"), leader.Id, BattleSide.Defender, hitpoints: 0), GridPosition.FrontBottom)
+                .Build(new BattleModifiers(
+                        Attacker: BattleSideModifiers.None,
+                        Defender: new BattleSideModifiers(ExperiencePercent: 0, AccuracyBonus: 0, RandomDamageBonus: 0, CanRetreat: false)),
+                    TestHelpers.SimpleBattleInfo()) with
+            {
+                Outcome = new BattleOutcome(BattleSide.Attacker)
+            };
+
+        UnitGrid<WorldUnit> expectedAttackerUnits = new UnitGrid<WorldUnit>.Builder()
+            .Place(TestHelpers.SimpleUnit(new WorldUnitId("attacker-leader"), leader) with { Hitpoints = 40 }, GridPosition.FrontBottom, false)
+            .Build();
+        UnitGrid<WorldUnit> expectedVisitorUnits = new UnitGrid<WorldUnit>.Builder()
+            .Place(TestHelpers.SimpleUnit(new WorldUnitId("visitor-leader"), leader) with { Hitpoints = 0 }, GridPosition.FrontBottom, false)
+            .Build();
+
+        engine.CheckCommand(
+            new WorldResolveStackBattleCommand(attacker.Id, visitor.Id, finalBattleState, IsDuel: false),
+            [
+                new WorldStackBattleEndingEvent(attacker.Id, visitor.Id, new WorldPosition(3, 3), BattleSide.Attacker, expectedAttackerUnits, expectedVisitorUnits),
+                new WorldStackDestroyedEvent(visitor.Id, new WorldUnitGroup.Stack(attacker.Id), player1.Id),
+                new WorldScenarioEventTriggeringEvent(scenarioEvent.Id, player1.Id, new ScenarioEventStackDestroyedTrigger(new WorldUnitGroup.Stack(attacker.Id))),
+                new WorldSpellCastEvent(
+                    CasterId: null,
+                    spell.Id,
+                    new WorldSpellTarget(new WorldPosition(4, 4), Radius: 0),
+                    WorldResourceSet.Empty,
+                    WorldSpellCastSource.Scenario),
+                new WorldUnitDamagedEvent(new WorldUnitGroup.Stack(attacker.Id), new WorldUnitId("attacker-leader"), 0, SourcePlayerId: null),
+                new WorldStackDestroyedEvent(attacker.Id, null, null),
+                new WorldScenarioEventTriggeredEvent(scenarioEvent.Id, player1.Id, new ScenarioEventStackDestroyedTrigger(new WorldUnitGroup.Stack(attacker.Id))),
+                new WorldStackBattleEndedEvent(attacker.Id, visitor.Id, new WorldPosition(3, 3), BattleSide.Attacker)
+            ]);
+
+        Assert.That(engine.State, Is.EqualTo(
+            engine.State with
+            {
+                Stacks = ImmutableSortedDictionary<WorldStackId, WorldStack>.Empty,
+                Fortifications = ImmutableSortedDictionary<WorldFortificationId, WorldFortification>.Empty.Add(city.Id, city),
+                ScenarioState = WorldScenarioState.Empty with
+                {
+                    EventStates = ImmutableSortedDictionary<ScenarioEventId, bool>.Empty.Add(scenarioEvent.Id, false),
+                    DestroyedStacks =
+                    [
+                        new ScenarioDestroyedStack(visitor.Id, player1.Id, SourceTemplateId: null),
+                        new ScenarioDestroyedStack(attacker.Id, DestroyerPlayerId: null, SourceTemplateId: null)
                     ]
                 }
             }));

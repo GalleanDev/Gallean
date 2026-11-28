@@ -6,12 +6,15 @@ internal partial class WorldEngine
     {
         public override EventRuleResult<WorldEvent> Visit(WorldFortificationBattleEndedEvent ev, WorldState state)
         {
-            if (ev.WinningSide != BattleSide.Attacker || !ev.SurvivingAttackerUnits.HasAliveUnits())
+            if (ev.WinningSide != BattleSide.Attacker)
             {
                 return EventRuleResult<WorldEvent>.Empty;
             }
-
-            WorldStack attackerStack = state.Stacks[ev.AttackerStackId];
+            
+            if (!state.Stacks.TryGetValue(ev.AttackerStackId, out WorldStack? attackerStack))
+            {
+                return EventRuleResult<WorldEvent>.Empty;
+            }
 
             if (!FortificationCalculator.CanCapture(attackerStack, Context.Definitions))
             {
@@ -48,17 +51,19 @@ internal partial class WorldEngine
                 return EventRuleResult<WorldEvent>.Empty;
             }
 
-            if (ev.SurvivingDefenderUnits.HasAliveUnits())
+            if (state.Stacks.ContainsKey(ev.DefenderStackId))
             {
                 return EventRuleResult<WorldEvent>.Empty;
             }
 
-            WorldStack attackerStack = state.Stacks[ev.AttackerStackId];
+            if (!state.Stacks.TryGetValue(ev.AttackerStackId, out WorldStack? attackerStack))
+            {
+                return EventRuleResult<WorldEvent>.Empty;
+            }
 
             if (FortificationCalculator.CanCapture(attackerStack, Context.Definitions))
             {
-                WorldStack defenderStack = state.Stacks[ev.DefenderStackId];
-                WorldFortification? fortification = plan.GetFortificationAt(defenderStack.Position);
+                WorldFortification? fortification = plan.GetFortificationAt(ev.Position);
 
                 if (fortification is not null && !fortification.Garrison.HasAliveUnits())
                 {

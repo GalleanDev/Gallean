@@ -242,12 +242,13 @@ public sealed class WorldEngineCapitalTests
         engine.CheckCommand(
             new WorldResolveFortificationBattleCommand(stack.Id, capital.Id, finalBattleState),
             [
-                new WorldFortificationBattleEndedEvent(
+                new WorldFortificationBattleEndingEvent(
                     stack.Id,
                     capital.Id,
                     BattleSide.Attacker,
                     expectedAttackerUnits,
                     UnitGrid<WorldUnit>.Empty),
+                new WorldFortificationBattleEndedEvent(stack.Id, capital.Id, BattleSide.Attacker),
                 new WorldStackMovingEvent(stack.Id, new WorldPosition(2, 2), capital.Entrance, WorldStackDirection.South, 2, [], null),
                 new WorldFortificationExitedEvent(new WorldStackId("stack"), new WorldFortificationId("capital")),
                 new WorldFortificationEnteredEvent(new WorldStackId("stack"), new WorldFortificationId("capital")),
@@ -349,13 +350,14 @@ public sealed class WorldEngineCapitalTests
         engine.CheckCommand(
             new WorldResolveFortificationBattleCommand(stack.Id, capital.Id, finalBattleState),
             [
-                new WorldFortificationBattleEndedEvent(
+                new WorldFortificationBattleEndingEvent(
                     stack.Id,
                     capital.Id,
                     BattleSide.Defender,
                     UnitGrid<WorldUnit>.Empty,
                     expectedDefenderUnits),
-                new WorldStackDestroyedEvent(stack.Id, new WorldUnitGroup.Fortification(capital.Id), defender.Id)
+                new WorldStackDestroyedEvent(stack.Id, new WorldUnitGroup.Fortification(capital.Id), defender.Id),
+                new WorldFortificationBattleEndedEvent(stack.Id, capital.Id, BattleSide.Defender)
             ]
         );
 

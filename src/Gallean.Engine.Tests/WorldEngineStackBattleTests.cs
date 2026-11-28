@@ -191,13 +191,15 @@ public sealed class WorldEngineStackBattleTests
         };
 
         engine.CheckCommand(new WorldResolveStackBattleCommand(stack1.Id, stack2.Id, finalState, IsDuel: false), [
-            new WorldStackBattleEndedEvent(
+            new WorldStackBattleEndingEvent(
                 stack1.Id,
                 stack2.Id,
+                new WorldPosition(2, 0),
                 BattleSide.Attacker,
                 new UnitGrid<WorldUnit>.Builder().Place(leader, GridPosition.FrontBottom, false).Build(),
                 UnitGrid<WorldUnit>.Empty),
-            new WorldStackDestroyedEvent(stack2.Id, new WorldUnitGroup.Stack(stack1.Id), stack1.OwnerId)
+            new WorldStackDestroyedEvent(stack2.Id, new WorldUnitGroup.Stack(stack1.Id), stack1.OwnerId),
+            new WorldStackBattleEndedEvent(stack1.Id, stack2.Id, new WorldPosition(2, 0), BattleSide.Attacker)
         ]);
 
         Assert.That(engine.State, Is.EqualTo(engine.State with
@@ -888,8 +890,9 @@ public sealed class WorldEngineStackBattleTests
             WorldCommandError.BattleNotFinished);
 
         engine.CheckCommand(new WorldResolveStackBattleCommand(stack1.Id, stack2.Id, finalBattleState, IsDuel: false), [
-            new WorldStackBattleEndedEvent(stack1.Id, stack2.Id, BattleSide.Attacker, expectedAttackerGrid, destroyedDefenderGrid),
-            new WorldStackDestroyedEvent(stack2.Id, new WorldUnitGroup.Stack(stack1.Id), stack1.OwnerId)
+            new WorldStackBattleEndingEvent(stack1.Id, stack2.Id, new WorldPosition(2, 0), BattleSide.Attacker, expectedAttackerGrid, destroyedDefenderGrid),
+            new WorldStackDestroyedEvent(stack2.Id, new WorldUnitGroup.Stack(stack1.Id), stack1.OwnerId),
+            new WorldStackBattleEndedEvent(stack1.Id, stack2.Id, new WorldPosition(2, 0), BattleSide.Attacker)
         ]);
 
         WorldStack expectedStack1 = stack1 with
@@ -989,8 +992,9 @@ public sealed class WorldEngineStackBattleTests
             .Build();
 
         engine.CheckCommand(new WorldResolveStackBattleCommand(stack1.Id, stack2.Id, finalBattleState, IsDuel: false), [
-            new WorldStackBattleEndedEvent(stack1.Id, stack2.Id, BattleSide.Attacker, expectedAttackerGrid, expectedDefenderGrid),
-            new WorldStackDestroyedEvent(stack2.Id, new WorldUnitGroup.Stack(stack1.Id), stack1.OwnerId)
+            new WorldStackBattleEndingEvent(stack1.Id, stack2.Id, new WorldPosition(2, 0), BattleSide.Attacker, expectedAttackerGrid, expectedDefenderGrid),
+            new WorldStackDestroyedEvent(stack2.Id, new WorldUnitGroup.Stack(stack1.Id), stack1.OwnerId),
+            new WorldStackBattleEndedEvent(stack1.Id, stack2.Id, new WorldPosition(2, 0), BattleSide.Attacker)
         ]);
 
         Assert.That(engine.State, Is.EqualTo(
@@ -1092,8 +1096,9 @@ public sealed class WorldEngineStackBattleTests
             .Build();
 
         engine.CheckCommand(new WorldResolveStackBattleCommand(stack1.Id, stack2.Id, finalBattleState, IsDuel: false), [
-            new WorldStackBattleEndedEvent(stack1.Id, stack2.Id, BattleSide.Attacker, expectedAttackerGrid, expectedDefenderGrid),
-            new WorldStackDestroyedEvent(stack2.Id, new WorldUnitGroup.Stack(stack1.Id), stack1.OwnerId)
+            new WorldStackBattleEndingEvent(stack1.Id, stack2.Id, new WorldPosition(2, 0), BattleSide.Attacker, expectedAttackerGrid, expectedDefenderGrid),
+            new WorldStackDestroyedEvent(stack2.Id, new WorldUnitGroup.Stack(stack1.Id), stack1.OwnerId),
+            new WorldStackBattleEndedEvent(stack1.Id, stack2.Id, new WorldPosition(2, 0), BattleSide.Attacker)
         ]);
 
         Assert.That(engine.State, Is.EqualTo(
@@ -1192,8 +1197,9 @@ public sealed class WorldEngineStackBattleTests
             .Build();
 
         engine.CheckCommand(new WorldResolveStackBattleCommand(stack1.Id, stack2.Id, finalBattleState, IsDuel: false), [
-            new WorldStackBattleEndedEvent(stack1.Id, stack2.Id, BattleSide.Attacker, expectedAttackerGrid, destroyedDefenderGrid),
-            new WorldStackDestroyedEvent(stack2.Id, new WorldUnitGroup.Stack(stack1.Id), stack1.OwnerId)
+            new WorldStackBattleEndingEvent(stack1.Id, stack2.Id, new WorldPosition(2, 0), BattleSide.Attacker, expectedAttackerGrid, destroyedDefenderGrid),
+            new WorldStackDestroyedEvent(stack2.Id, new WorldUnitGroup.Stack(stack1.Id), stack1.OwnerId),
+            new WorldStackBattleEndedEvent(stack1.Id, stack2.Id, new WorldPosition(2, 0), BattleSide.Attacker)
         ]);
 
         WorldStack expectedStack1 = stack1 with

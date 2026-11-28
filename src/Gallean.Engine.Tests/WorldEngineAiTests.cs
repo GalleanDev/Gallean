@@ -5408,6 +5408,7 @@ public sealed class WorldEngineAiTests
             .WithStack(mainStack)
             .WithStack(guardStack)
             .WithStack(enemyStack)
+            .WithSubrace(TestHelpers.NeutralSubrace)
             .BuildSession();
 
         _ = session.World.DispatchCommand(new WorldStartGameCommand());

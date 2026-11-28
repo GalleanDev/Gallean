@@ -3,9 +3,8 @@ namespace Gallean.Engine;
 public sealed record WorldStackBattleEndedEvent(
     WorldStackId AttackerStackId,
     WorldStackId DefenderStackId,
-    BattleSide WinningSide,
-    UnitGrid<WorldUnit> SurvivingAttackerUnits,
-    UnitGrid<WorldUnit> SurvivingDefenderUnits) : WorldEvent
+    WorldPosition Position,
+    BattleSide WinningSide) : WorldEvent, IScopeEndEvent
 {
     public override TResult Accept<TContext, TResult>(IWorldEventVisitor<TContext, TResult> visitor, TContext context)
     {

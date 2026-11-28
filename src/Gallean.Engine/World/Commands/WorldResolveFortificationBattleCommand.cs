@@ -35,7 +35,7 @@ public sealed record WorldResolveFortificationBattleCommand(
             duelStack: null,
             context);
 
-        WorldFortificationBattleEndedEvent endedEvent = new(
+        WorldFortificationBattleEndingEvent endingEvent = new(
             AttackerStackId,
             DefenderFortificationId,
             FinalBattleState.Outcome.WinningSide,
@@ -45,7 +45,7 @@ public sealed record WorldResolveFortificationBattleCommand(
         List<WorldEvent> events =
         [
             .. WorldCommandHelpers.CreateBattleItemEvents(FinalBattleState, BattleSide.Attacker, attackerStack, context.Definitions),
-            endedEvent,
+            endingEvent,
             .. LeaderUpgradeCalculator.CreateUpgradeEvents(attackerStack, survivingAttackerUnits, context.Definitions, context.Globals)
         ];
 

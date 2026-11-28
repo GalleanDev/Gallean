@@ -2009,11 +2009,12 @@ public sealed class WorldEngineScenarioEventItemTests
         engine.CheckCommand(
             new WorldResolveStackBattleCommand(stack.Id, enemyStack.Id, finalBattleState, IsDuel: false),
             [
-                new WorldStackBattleEndedEvent(stack.Id, enemyStack.Id, BattleSide.Attacker, expectedAttackerGrid, destroyedDefenderGrid),
+                new WorldStackBattleEndingEvent(stack.Id, enemyStack.Id, new WorldPosition(1, 0), BattleSide.Attacker, expectedAttackerGrid, destroyedDefenderGrid),
                 new WorldStackDestroyedEvent(enemyStack.Id, new WorldUnitGroup.Stack(stack.Id), stack.OwnerId),
                 new WorldScenarioEventTriggeringEvent(scenarioEvent.Id, player.Id, new ScenarioEventStackDestroyedTrigger(new WorldUnitGroup.Stack(stack.Id))),
                 new WorldScenarioPopupEvent(scenarioEvent.Id, new ScenarioTextId("The relic is ours."), ScenarioEventPortraitId.Unit(leader.Id), PortraitName: null, IsPortraitLeft: true, player.Id, TriggererPosition: new WorldPosition(0, 0), [player.Id]),
-                new WorldScenarioEventTriggeredEvent(scenarioEvent.Id, player.Id, new ScenarioEventStackDestroyedTrigger(new WorldUnitGroup.Stack(stack.Id)))
+                new WorldScenarioEventTriggeredEvent(scenarioEvent.Id, player.Id, new ScenarioEventStackDestroyedTrigger(new WorldUnitGroup.Stack(stack.Id))),
+                new WorldStackBattleEndedEvent(stack.Id, enemyStack.Id, new WorldPosition(1, 0), BattleSide.Attacker)
             ]);
 
         Assert.That(engine.State, Is.EqualTo(

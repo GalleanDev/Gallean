@@ -73,11 +73,13 @@ public sealed partial class GameSession
         public Empty Visit(WorldCityRiotTurnsDecreasedEvent ev, Empty context) => Empty.Value;
         public Empty Visit(WorldCityRiotEndedEvent ev, Empty context) => Empty.Value;
         public Empty Visit(WorldCityUpgradedEvent ev, Empty context) => Empty.Value;
+        public Empty Visit(WorldFortificationBattleEndingEvent ev, Empty context) => Empty.Value;
         public Empty Visit(WorldFortificationBattleEndedEvent ev, Empty context) => Empty.Value;
         public Empty Visit(WorldFortificationCapturingEvent ev, Empty context) => Empty.Value;
         public Empty Visit(WorldFortificationCapturedEvent ev, Empty context) => Empty.Value;
         public Empty Visit(WorldFortificationPoisonedEvent ev, Empty context) => Empty.Value;
         public Empty Visit(WorldTurnResourcesGeneratedEvent ev, Empty context) => Empty.Value;
+        public Empty Visit(WorldStackBattleEndingEvent ev, Empty context) => Empty.Value;
         public Empty Visit(WorldStackBattleEndedEvent ev, Empty context) => Empty.Value;
         public Empty Visit(WorldStackCreatedEvent ev, Empty context) => Empty.Value;
         public Empty Visit(WorldStackDestroyedEvent ev, Empty context) => Empty.Value;

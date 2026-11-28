@@ -2668,9 +2668,10 @@ public sealed class WorldEngineScenarioEventEffectTests
             };
 
         engine.CheckCommand(new WorldResolveStackBattleCommand(stack.Id, guardian.Id, finalBattleState, IsDuel: false), [
-            new WorldStackBattleEndedEvent(
+            new WorldStackBattleEndingEvent(
                 stack.Id,
                 guardian.Id,
+                new WorldPosition(2, 0),
                 BattleSide.Attacker,
                 TestHelpers.SingleUnitGrid(new WorldUnitId("leader"), leader),
                 UnitGrid<WorldUnit>.Empty),
@@ -2680,7 +2681,8 @@ public sealed class WorldEngineScenarioEventEffectTests
                 player.Id,
                 new WorldUnitGroup.Stack(stack.Id),
                 [new WorldItem(new WorldItemId("Item0001"), itemDefinition.Id, Charges: null)]),
-            new WorldScenarioEventTriggeredEvent(scenarioEvent.Id, player.Id, new ScenarioEventStackDestroyedTrigger(new WorldUnitGroup.Stack(stack.Id)))
+            new WorldScenarioEventTriggeredEvent(scenarioEvent.Id, player.Id, new ScenarioEventStackDestroyedTrigger(new WorldUnitGroup.Stack(stack.Id))),
+            new WorldStackBattleEndedEvent(stack.Id, guardian.Id, new WorldPosition(2, 0), BattleSide.Attacker)
         ]);
 
         Assert.That(engine.State, Is.EqualTo(
@@ -2832,14 +2834,15 @@ public sealed class WorldEngineScenarioEventEffectTests
             };
 
         engine.CheckCommand(new WorldResolveFortificationBattleCommand(queen.Id, city.Id, finalBattleState), [
-            new WorldFortificationBattleEndedEvent(queen.Id, city.Id, BattleSide.Defender, UnitGrid<WorldUnit>.Empty, TestHelpers.SingleUnitGrid(new WorldUnitId("leader"), leader)),
+            new WorldFortificationBattleEndingEvent(queen.Id, city.Id, BattleSide.Defender, UnitGrid<WorldUnit>.Empty, TestHelpers.SingleUnitGrid(new WorldUnitId("leader"), leader)),
             new WorldStackDestroyedEvent(queen.Id, new WorldUnitGroup.Fortification(city.Id), dwarf.Id),
             new WorldScenarioEventTriggeringEvent(scenarioEvent.Id, elf.Id, new ScenarioEventStackDestroyedTrigger(new WorldUnitGroup.Fortification(city.Id))),
             new WorldItemsReceivedEvent(
                 elf.Id,
                 new WorldUnitGroup.Fortification(capital.Id),
                 [new WorldItem(new WorldItemId("Item0001"), itemDefinition.Id, Charges: null)]),
-            new WorldScenarioEventTriggeredEvent(scenarioEvent.Id, elf.Id, new ScenarioEventStackDestroyedTrigger(new WorldUnitGroup.Fortification(city.Id)))
+            new WorldScenarioEventTriggeredEvent(scenarioEvent.Id, elf.Id, new ScenarioEventStackDestroyedTrigger(new WorldUnitGroup.Fortification(city.Id))),
+            new WorldFortificationBattleEndedEvent(queen.Id, city.Id, BattleSide.Defender)
         ]);
 
         Assert.That(engine.State, Is.EqualTo(
@@ -5097,13 +5100,15 @@ public sealed class WorldEngineScenarioEventEffectTests
             };
 
         engine.CheckCommand(new WorldResolveStackBattleCommand(ambush.Id, stack.Id, finalBattleState, IsDuel: false), [
-            new WorldStackBattleEndedEvent(
+            new WorldStackBattleEndingEvent(
                 ambush.Id,
                 stack.Id,
+                new WorldPosition(0, 1),
                 BattleSide.Defender,
                 UnitGrid<WorldUnit>.Empty,
                 TestHelpers.SingleUnitGrid(new WorldUnitId("leader"), leader)),
-            new WorldStackDestroyedEvent(ambush.Id, new WorldUnitGroup.Stack(stack.Id), stack.OwnerId)
+            new WorldStackDestroyedEvent(ambush.Id, new WorldUnitGroup.Stack(stack.Id), stack.OwnerId),
+            new WorldStackBattleEndedEvent(ambush.Id, stack.Id, new WorldPosition(0, 1), BattleSide.Defender)
         ]);
 
         Assert.That(engine.State, Is.EqualTo(
@@ -6202,16 +6207,18 @@ public sealed class WorldEngineScenarioEventEffectTests
             };
 
         engine.CheckCommand(new WorldResolveStackBattleCommand(escort.Id, sentinel.Id, finalBattleState, IsDuel: false), [
-            new WorldStackBattleEndedEvent(
+            new WorldStackBattleEndingEvent(
                 escort.Id,
                 sentinel.Id,
+                new WorldPosition(2, 0),
                 BattleSide.Defender,
                 UnitGrid<WorldUnit>.Empty,
                 TestHelpers.SingleUnitGrid(new WorldUnitId("leader"), leader)),
             new WorldStackDestroyedEvent(escort.Id, new WorldUnitGroup.Stack(sentinel.Id), sentinel.OwnerId),
             new WorldScenarioEventTriggeringEvent(scenarioEvent.Id, enemy.Id, new ScenarioEventStackDestroyedTrigger(new WorldUnitGroup.Stack(sentinel.Id))),
             new WorldScenarioEndedEvent(WinnerId: null),
-            new WorldScenarioEventTriggeredEvent(scenarioEvent.Id, enemy.Id, new ScenarioEventStackDestroyedTrigger(new WorldUnitGroup.Stack(sentinel.Id)))
+            new WorldScenarioEventTriggeredEvent(scenarioEvent.Id, enemy.Id, new ScenarioEventStackDestroyedTrigger(new WorldUnitGroup.Stack(sentinel.Id))),
+            new WorldStackBattleEndedEvent(escort.Id, sentinel.Id, new WorldPosition(2, 0), BattleSide.Defender)
         ]);
 
         Assert.That(engine.State, Is.EqualTo(

@@ -155,8 +155,9 @@ public sealed class GameSessionTests
 
         List<WorldEvent> expectedResolutionEvents =
         [
-            new WorldStackBattleEndedEvent(aiStack.Id, humanStack.Id, BattleSide.Attacker, survivingAttackerGrid, survivingDefenderGrid),
-            new WorldStackDestroyedEvent(humanStack.Id, new WorldUnitGroup.Stack(aiStack.Id), aiStack.OwnerId)
+            new WorldStackBattleEndingEvent(aiStack.Id, humanStack.Id, new WorldPosition(2, 0), BattleSide.Attacker, survivingAttackerGrid, survivingDefenderGrid),
+            new WorldStackDestroyedEvent(humanStack.Id, new WorldUnitGroup.Stack(aiStack.Id), aiStack.OwnerId),
+            new WorldStackBattleEndedEvent(aiStack.Id, humanStack.Id, new WorldPosition(2, 0), BattleSide.Attacker)
         ];
 
         Assert.That(session.Battle, Is.Null);

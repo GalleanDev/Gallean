@@ -2,9 +2,9 @@ namespace Gallean.Engine;
 
 internal partial class WorldEngine
 {
-    private sealed class BattleEndedRevealRuinRule(IEngineContext context) : WorldEventRule(context)
+    private sealed class BattleEndingRevealRuinRule(IEngineContext context) : WorldEventRule(context)
     {
-        public override EventRuleResult<WorldEvent> Visit(WorldFortificationBattleEndedEvent ev, WorldState state)
+        public override EventRuleResult<WorldEvent> Visit(WorldFortificationBattleEndingEvent ev, WorldState state)
         {
             WorldFortification fortification = state.Fortifications[ev.DefenderFortificationId];
             IReadOnlyList<WorldEvent> events = fortification switch
@@ -17,7 +17,7 @@ internal partial class WorldEngine
             return new EventRuleResult<WorldEvent>(false, events);
         }
 
-        private static IReadOnlyList<WorldEvent> RevealRuin(WorldFortificationBattleEndedEvent ev, WorldState state, WorldRuin ruin)
+        private static IReadOnlyList<WorldEvent> RevealRuin(WorldFortificationBattleEndingEvent ev, WorldState state, WorldRuin ruin)
         {
             WorldPlayerId ownerId = state.Stacks[ev.AttackerStackId].OwnerId;
 

@@ -8,10 +8,10 @@ internal sealed partial class WorldEngine(IEngineContext context, WorldState ini
     {
         return
         [
-            new BattleEndedLootRuinRule(context),
-            new BattleEndedRevealRuinRule(context),
-            new BattleEndedDestroyStackRule(context),
-            new BattleEndedRetreatStackRule(context),
+            new BattleEndingLootRuinRule(context),
+            new BattleEndingRevealRuinRule(context),
+            new BattleEndingDestroyStackRule(context),
+            new BattleEndingRetreatStackRule(context),
             new UnitDamagedDestroyStackRule(context),
             new BattleEndedCaptureFortificationRule(context),
             new FortificationCapturingCaptureResourcesRule(context),

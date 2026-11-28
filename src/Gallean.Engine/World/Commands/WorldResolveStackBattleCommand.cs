@@ -36,9 +36,10 @@ public sealed record WorldResolveStackBattleCommand(
             IsDuel ? defenderStack : null,
             context);
 
-        WorldStackBattleEndedEvent endedEvent = new(
+        WorldStackBattleEndingEvent endingEvent = new(
             AttackerStackId,
             DefenderStackId,
+            defenderStack.Position,
             FinalBattleState.Outcome.WinningSide,
             attackerUnits,
             defenderUnits);
@@ -47,7 +48,7 @@ public sealed record WorldResolveStackBattleCommand(
         [
             .. WorldCommandHelpers.CreateBattleItemEvents(FinalBattleState, BattleSide.Attacker, attackerStack, context.Definitions),
             .. WorldCommandHelpers.CreateBattleItemEvents(FinalBattleState, BattleSide.Defender, defenderStack, context.Definitions),
-            endedEvent,
+            endingEvent,
             .. LeaderUpgradeCalculator.CreateUpgradeEvents(attackerStack, attackerUnits, context.Definitions, context.Globals),
             .. LeaderUpgradeCalculator.CreateUpgradeEvents(defenderStack, defenderUnits, context.Definitions, context.Globals)
         ];

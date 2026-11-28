@@ -238,9 +238,10 @@ public sealed class WorldEngineThiefDuelTests
         engine.CheckCommand(
             new WorldResolveStackBattleCommand(thiefStack.Id, targetStack.Id, finalState, IsDuel: true),
             [
-                new WorldStackBattleEndedEvent(
+                new WorldStackBattleEndingEvent(
                     thiefStack.Id,
                     targetStack.Id,
+                    new WorldPosition(3, 2),
                     BattleSide.Attacker,
                     new UnitGrid<WorldUnit>.Builder()
                         .Place(TestHelpers.SimpleUnit(new WorldUnitId("thiefUnit"), thief) with { Hitpoints = 25, Experience = 37 }, GridPosition.FrontBottom, false)
@@ -249,7 +250,8 @@ public sealed class WorldEngineThiefDuelTests
                         .Place(TestHelpers.SimpleUnit(new WorldUnitId("warlordUnit"), warlord) with { Hitpoints = 0, Experience = 11 }, GridPosition.BackBottom, false)
                         .Place(soldierUnit, GridPosition.FrontTop, false)
                         .Build()),
-                new WorldStackRelocatedEvent(targetStack.Id, new WorldPosition(3, 2), new WorldPosition(4, 2), WorldStackDirection.SouthEast)
+                new WorldStackRelocatedEvent(targetStack.Id, new WorldPosition(3, 2), new WorldPosition(4, 2), WorldStackDirection.SouthEast),
+                new WorldStackBattleEndedEvent(thiefStack.Id, targetStack.Id, new WorldPosition(3, 2), BattleSide.Attacker)
             ]);
 
         Assert.That(engine.State, Is.EqualTo(
@@ -391,9 +393,10 @@ public sealed class WorldEngineThiefDuelTests
         engine.CheckCommand(
             new WorldResolveStackBattleCommand(thiefStack.Id, targetStack.Id, finalState, IsDuel: true),
             [
-                new WorldStackBattleEndedEvent(
+                new WorldStackBattleEndingEvent(
                     thiefStack.Id,
                     targetStack.Id,
+                    new WorldPosition(3, 2),
                     BattleSide.Defender,
                     new UnitGrid<WorldUnit>.Builder()
                         .Place(TestHelpers.SimpleUnit(new WorldUnitId("thiefUnit"), thief) with { Hitpoints = 0, Experience = 7 }, GridPosition.FrontBottom, false)
@@ -401,7 +404,8 @@ public sealed class WorldEngineThiefDuelTests
                     new UnitGrid<WorldUnit>.Builder()
                         .Place(TestHelpers.SimpleUnit(new WorldUnitId("warlordUnit"), warlord) with { Hitpoints = 55, Experience = 31 }, GridPosition.FrontBottom, false)
                         .Build()),
-                new WorldStackDestroyedEvent(thiefStack.Id, new WorldUnitGroup.Stack(targetStack.Id), targetStack.OwnerId)
+                new WorldStackDestroyedEvent(thiefStack.Id, new WorldUnitGroup.Stack(targetStack.Id), targetStack.OwnerId),
+                new WorldStackBattleEndedEvent(thiefStack.Id, targetStack.Id, new WorldPosition(3, 2), BattleSide.Defender)
             ]);
 
         Assert.That(engine.State, Is.EqualTo(

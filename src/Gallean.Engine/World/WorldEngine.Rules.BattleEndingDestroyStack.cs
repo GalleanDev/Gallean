@@ -2,9 +2,9 @@ namespace Gallean.Engine;
 
 internal partial class WorldEngine
 {
-    private sealed class BattleEndedDestroyStackRule(IEngineContext context) : WorldEventRule(context)
+    private sealed class BattleEndingDestroyStackRule(IEngineContext context) : WorldEventRule(context)
     {
-        public override EventRuleResult<WorldEvent> Visit(WorldFortificationBattleEndedEvent ev, WorldState state)
+        public override EventRuleResult<WorldEvent> Visit(WorldFortificationBattleEndingEvent ev, WorldState state)
         {
             if (ev.SurvivingAttackerUnits.HasAliveUnits())
             {
@@ -25,7 +25,7 @@ internal partial class WorldEngine
             }
         }
 
-        public override EventRuleResult<WorldEvent> Visit(WorldStackBattleEndedEvent ev, WorldState state)
+        public override EventRuleResult<WorldEvent> Visit(WorldStackBattleEndingEvent ev, WorldState state)
         {
             bool attackerSurvived = ev.SurvivingAttackerUnits.HasAliveUnits();
             bool defenderSurvived = ev.SurvivingDefenderUnits.HasAliveUnits();

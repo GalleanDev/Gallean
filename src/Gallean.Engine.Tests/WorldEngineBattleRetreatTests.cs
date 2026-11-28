@@ -80,8 +80,9 @@ public sealed class WorldEngineBattleRetreatTests
             .Build();
 
         engine.CheckCommand(new WorldResolveStackBattleCommand(stack1.Id, stack2.Id, finalBattleState, IsDuel: false), [
-            new WorldStackBattleEndedEvent(stack1.Id, stack2.Id, BattleSide.Defender, expectedAttackerUnits, expectedDefenderUnits),
-            new WorldStackRelocatedEvent(stack1.Id, new WorldPosition(1, 1), new WorldPosition(0, 1), WorldStackDirection.NorthWest)
+            new WorldStackBattleEndingEvent(stack1.Id, stack2.Id, new WorldPosition(2, 1), BattleSide.Defender, expectedAttackerUnits, expectedDefenderUnits),
+            new WorldStackRelocatedEvent(stack1.Id, new WorldPosition(1, 1), new WorldPosition(0, 1), WorldStackDirection.NorthWest),
+            new WorldStackBattleEndedEvent(stack1.Id, stack2.Id, new WorldPosition(2, 1), BattleSide.Defender)
         ]);
 
         Assert.That(engine.State, Is.EqualTo(engine.State with
@@ -181,7 +182,8 @@ public sealed class WorldEngineBattleRetreatTests
             .Build();
 
         engine.CheckCommand(new WorldResolveStackBattleCommand(stack1.Id, stack2.Id, finalBattleState, IsDuel: false), [
-            new WorldStackBattleEndedEvent(stack1.Id, stack2.Id, BattleSide.Defender, expectedAttackerUnits, expectedDefenderUnits)
+            new WorldStackBattleEndingEvent(stack1.Id, stack2.Id, new WorldPosition(2, 0), BattleSide.Defender, expectedAttackerUnits, expectedDefenderUnits),
+            new WorldStackBattleEndedEvent(stack1.Id, stack2.Id, new WorldPosition(2, 0), BattleSide.Defender)
         ]);
 
         Assert.That(engine.State, Is.EqualTo(engine.State with
@@ -268,8 +270,9 @@ public sealed class WorldEngineBattleRetreatTests
             .Build();
 
         engine.CheckCommand(new WorldResolveStackBattleCommand(stack1.Id, stack2.Id, finalBattleState, IsDuel: false), [
-            new WorldStackBattleEndedEvent(stack1.Id, stack2.Id, BattleSide.Defender, expectedAttackerUnits, expectedDefenderUnits),
-            new WorldStackRelocatedEvent(stack1.Id, new WorldPosition(0, 1), new WorldPosition(0, 2), WorldStackDirection.SouthWest)
+            new WorldStackBattleEndingEvent(stack1.Id, stack2.Id, new WorldPosition(3, 1), BattleSide.Defender, expectedAttackerUnits, expectedDefenderUnits),
+            new WorldStackRelocatedEvent(stack1.Id, new WorldPosition(0, 1), new WorldPosition(0, 2), WorldStackDirection.SouthWest),
+            new WorldStackBattleEndedEvent(stack1.Id, stack2.Id, new WorldPosition(3, 1), BattleSide.Defender)
         ]);
 
         Assert.That(engine.State, Is.EqualTo(engine.State with
@@ -381,8 +384,9 @@ public sealed class WorldEngineBattleRetreatTests
             .Build();
 
         engine.CheckCommand(new WorldResolveStackBattleCommand(stack1.Id, stack2.Id, finalBattleState, IsDuel: false), [
-            new WorldStackBattleEndedEvent(stack1.Id, stack2.Id, BattleSide.Defender, expectedAttackerUnits, expectedDefenderUnits),
-            new WorldStackRelocatedEvent(stack1.Id, new WorldPosition(1, 1), new WorldPosition(0, 2), WorldStackDirection.West)
+            new WorldStackBattleEndingEvent(stack1.Id, stack2.Id, new WorldPosition(2, 1), BattleSide.Defender, expectedAttackerUnits, expectedDefenderUnits),
+            new WorldStackRelocatedEvent(stack1.Id, new WorldPosition(1, 1), new WorldPosition(0, 2), WorldStackDirection.West),
+            new WorldStackBattleEndedEvent(stack1.Id, stack2.Id, new WorldPosition(2, 1), BattleSide.Defender)
         ]);
 
         Assert.That(engine.State, Is.EqualTo(engine.State with
@@ -483,8 +487,9 @@ public sealed class WorldEngineBattleRetreatTests
             .Build();
 
         engine.CheckCommand(new WorldResolveStackBattleCommand(stack1.Id, stack2.Id, finalBattleState, IsDuel: false), [
-            new WorldStackBattleEndedEvent(stack1.Id, stack2.Id, BattleSide.Defender, expectedAttackerUnits, expectedDefenderUnits),
-            new WorldStackRelocatedEvent(stack1.Id, new WorldPosition(1, 1), new WorldPosition(0, 1), WorldStackDirection.NorthWest)
+            new WorldStackBattleEndingEvent(stack1.Id, stack2.Id, new WorldPosition(2, 1), BattleSide.Defender, expectedAttackerUnits, expectedDefenderUnits),
+            new WorldStackRelocatedEvent(stack1.Id, new WorldPosition(1, 1), new WorldPosition(0, 1), WorldStackDirection.NorthWest),
+            new WorldStackBattleEndedEvent(stack1.Id, stack2.Id, new WorldPosition(2, 1), BattleSide.Defender)
         ]);
 
         Assert.That(engine.State, Is.EqualTo(engine.State with
@@ -585,8 +590,9 @@ public sealed class WorldEngineBattleRetreatTests
             .Build();
 
         engine.CheckCommand(new WorldResolveStackBattleCommand(stack1.Id, stack2.Id, finalBattleState, IsDuel: false), [
-            new WorldStackBattleEndedEvent(stack1.Id, stack2.Id, BattleSide.Defender, expectedAttackerUnits, expectedDefenderUnits),
-            new WorldStackRelocatedEvent(stack1.Id, new WorldPosition(1, 1), new WorldPosition(0, 1), WorldStackDirection.NorthWest)
+            new WorldStackBattleEndingEvent(stack1.Id, stack2.Id, new WorldPosition(2, 2), BattleSide.Defender, expectedAttackerUnits, expectedDefenderUnits),
+            new WorldStackRelocatedEvent(stack1.Id, new WorldPosition(1, 1), new WorldPosition(0, 1), WorldStackDirection.NorthWest),
+            new WorldStackBattleEndedEvent(stack1.Id, stack2.Id, new WorldPosition(2, 2), BattleSide.Defender)
         ]);
 
         Assert.That(engine.State, Is.EqualTo(engine.State with
@@ -682,8 +688,9 @@ public sealed class WorldEngineBattleRetreatTests
             .Build();
 
         engine.CheckCommand(new WorldResolveStackBattleCommand(stack1.Id, stack2.Id, finalBattleState, IsDuel: true), [
-            new WorldStackBattleEndedEvent(stack1.Id, stack2.Id, BattleSide.Attacker, expectedAttackerUnits, expectedDefenderUnits),
-            new WorldStackRelocatedEvent(stack2.Id, new WorldPosition(2, 1), new WorldPosition(3, 1), WorldStackDirection.SouthEast)
+            new WorldStackBattleEndingEvent(stack1.Id, stack2.Id, new WorldPosition(2, 1), BattleSide.Attacker, expectedAttackerUnits, expectedDefenderUnits),
+            new WorldStackRelocatedEvent(stack2.Id, new WorldPosition(2, 1), new WorldPosition(3, 1), WorldStackDirection.SouthEast),
+            new WorldStackBattleEndedEvent(stack1.Id, stack2.Id, new WorldPosition(2, 1), BattleSide.Attacker)
         ]);
 
         Assert.That(engine.State, Is.EqualTo(engine.State with
@@ -779,8 +786,9 @@ public sealed class WorldEngineBattleRetreatTests
             .Build();
 
         engine.CheckCommand(new WorldResolveFortificationBattleCommand(stack1.Id, city.Id, finalBattleState), [
-            new WorldFortificationBattleEndedEvent(stack1.Id, city.Id, BattleSide.Defender, expectedAttackerUnits, expectedGarrison),
-            new WorldStackRelocatedEvent(stack1.Id, new WorldPosition(4, 2), new WorldPosition(5, 3), WorldStackDirection.South)
+            new WorldFortificationBattleEndingEvent(stack1.Id, city.Id, BattleSide.Defender, expectedAttackerUnits, expectedGarrison),
+            new WorldStackRelocatedEvent(stack1.Id, new WorldPosition(4, 2), new WorldPosition(5, 3), WorldStackDirection.South),
+            new WorldFortificationBattleEndedEvent(stack1.Id, city.Id, BattleSide.Defender)
         ]);
 
         Assert.That(engine.State, Is.EqualTo(engine.State with
@@ -873,9 +881,10 @@ public sealed class WorldEngineBattleRetreatTests
             .Build();
 
         engine.CheckCommand(new WorldResolveFortificationBattleCommand(stack1.Id, ruin.Id, finalBattleState), [
-            new WorldFortificationBattleEndedEvent(stack1.Id, ruin.Id, BattleSide.Defender, expectedAttackerUnits, expectedGarrison),
+            new WorldFortificationBattleEndingEvent(stack1.Id, ruin.Id, BattleSide.Defender, expectedAttackerUnits, expectedGarrison),
             new WorldRuinSpiedEvent(new WorldPlayerId(1), ruin.Id),
-            new WorldStackRelocatedEvent(stack1.Id, new WorldPosition(2, 3), new WorldPosition(3, 4), WorldStackDirection.South)
+            new WorldStackRelocatedEvent(stack1.Id, new WorldPosition(2, 3), new WorldPosition(3, 4), WorldStackDirection.South),
+            new WorldFortificationBattleEndedEvent(stack1.Id, ruin.Id, BattleSide.Defender)
         ]);
 
         Assert.That(engine.State, Is.EqualTo(engine.State with
@@ -979,7 +988,8 @@ public sealed class WorldEngineBattleRetreatTests
             .Build();
 
         engine.CheckCommand(new WorldResolveStackBattleCommand(stack1.Id, stack2.Id, finalBattleState, IsDuel: false), [
-            new WorldStackBattleEndedEvent(stack1.Id, stack2.Id, BattleSide.Defender, expectedAttackerUnits, expectedDefenderUnits)
+            new WorldStackBattleEndingEvent(stack1.Id, stack2.Id, new WorldPosition(4, 3), BattleSide.Defender, expectedAttackerUnits, expectedDefenderUnits),
+            new WorldStackBattleEndedEvent(stack1.Id, stack2.Id, new WorldPosition(4, 3), BattleSide.Defender)
         ]);
 
         Assert.That(engine.State, Is.EqualTo(engine.State with
@@ -1080,8 +1090,9 @@ public sealed class WorldEngineBattleRetreatTests
             .Build();
 
         engine.CheckCommand(new WorldResolveStackBattleCommand(stack1.Id, stack2.Id, finalBattleState, IsDuel: false), [
-            new WorldStackBattleEndedEvent(stack1.Id, stack2.Id, BattleSide.Defender, expectedAttackerUnits, expectedDefenderUnits),
-            new WorldStackRelocatedEvent(stack1.Id, new WorldPosition(4, 2), new WorldPosition(5, 3), WorldStackDirection.South)
+            new WorldStackBattleEndingEvent(stack1.Id, stack2.Id, new WorldPosition(3, 3), BattleSide.Defender, expectedAttackerUnits, expectedDefenderUnits),
+            new WorldStackRelocatedEvent(stack1.Id, new WorldPosition(4, 2), new WorldPosition(5, 3), WorldStackDirection.South),
+            new WorldStackBattleEndedEvent(stack1.Id, stack2.Id, new WorldPosition(3, 3), BattleSide.Defender)
         ]);
 
         Assert.That(engine.State, Is.EqualTo(engine.State with
@@ -1183,8 +1194,9 @@ public sealed class WorldEngineBattleRetreatTests
             .Build();
 
         engine.CheckCommand(new WorldResolveStackBattleCommand(stack1.Id, stack2.Id, finalBattleState, IsDuel: false), [
-            new WorldStackBattleEndedEvent(stack1.Id, stack2.Id, BattleSide.Defender, expectedAttackerUnits, expectedDefenderUnits),
-            new WorldStackRelocatedEvent(stack1.Id, new WorldPosition(1, 1), new WorldPosition(0, 1), WorldStackDirection.NorthWest)
+            new WorldStackBattleEndingEvent(stack1.Id, stack2.Id, new WorldPosition(2, 1), BattleSide.Defender, expectedAttackerUnits, expectedDefenderUnits),
+            new WorldStackRelocatedEvent(stack1.Id, new WorldPosition(1, 1), new WorldPosition(0, 1), WorldStackDirection.NorthWest),
+            new WorldStackBattleEndedEvent(stack1.Id, stack2.Id, new WorldPosition(2, 1), BattleSide.Defender)
         ]);
 
         Assert.That(engine.State, Is.EqualTo(engine.State with
@@ -1283,8 +1295,9 @@ public sealed class WorldEngineBattleRetreatTests
             .Build();
 
         engine.CheckCommand(new WorldResolveStackBattleCommand(stack1.Id, stack2.Id, finalBattleState, IsDuel: false), [
-            new WorldStackBattleEndedEvent(stack1.Id, stack2.Id, BattleSide.Defender, expectedAttackerUnits, expectedDefenderUnits),
-            new WorldStackDestroyedEvent(stack1.Id, new WorldUnitGroup.Stack(stack2.Id), player2.Id)
+            new WorldStackBattleEndingEvent(stack1.Id, stack2.Id, new WorldPosition(2, 1), BattleSide.Defender, expectedAttackerUnits, expectedDefenderUnits),
+            new WorldStackDestroyedEvent(stack1.Id, new WorldUnitGroup.Stack(stack2.Id), player2.Id),
+            new WorldStackBattleEndedEvent(stack1.Id, stack2.Id, new WorldPosition(2, 1), BattleSide.Defender)
         ]);
 
         Assert.That(engine.State.Stacks.Keys, Is.EqualTo([stack2.Id]));
@@ -1366,8 +1379,9 @@ public sealed class WorldEngineBattleRetreatTests
             .Build();
 
         engine.CheckCommand(new WorldResolveStackBattleCommand(stack1.Id, stack2.Id, finalBattleState, IsDuel: false), [
-            new WorldStackBattleEndedEvent(stack1.Id, stack2.Id, BattleSide.Attacker, expectedAttackerUnits, expectedDefenderUnits),
-            new WorldStackRelocatedEvent(stack2.Id, new WorldPosition(2, 1), new WorldPosition(3, 1), WorldStackDirection.SouthEast)
+            new WorldStackBattleEndingEvent(stack1.Id, stack2.Id, new WorldPosition(2, 1), BattleSide.Attacker, expectedAttackerUnits, expectedDefenderUnits),
+            new WorldStackRelocatedEvent(stack2.Id, new WorldPosition(2, 1), new WorldPosition(3, 1), WorldStackDirection.SouthEast),
+            new WorldStackBattleEndedEvent(stack1.Id, stack2.Id, new WorldPosition(2, 1), BattleSide.Attacker)
         ]);
 
         Assert.That(engine.State, Is.EqualTo(engine.State with

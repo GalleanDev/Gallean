@@ -162,6 +162,11 @@ internal sealed partial class WorldEventQueue
         return Empty.Value;
     }
 
+    Empty IWorldEventVisitor<EngineStep<WorldState, WorldEvent>, Empty>.Visit(WorldFortificationBattleEndingEvent ev, EngineStep<WorldState, WorldEvent> step)
+    {
+        return Empty.Value;
+    }
+
     Empty IWorldEventVisitor<EngineStep<WorldState, WorldEvent>, Empty>.Visit(WorldFortificationBattleEndedEvent ev, EngineStep<WorldState, WorldEvent> step)
     {
         return Empty.Value;
@@ -193,6 +198,11 @@ internal sealed partial class WorldEventQueue
     }
 
     Empty IWorldEventVisitor<EngineStep<WorldState, WorldEvent>, Empty>.Visit(WorldTurnResourcesGeneratedEvent ev, EngineStep<WorldState, WorldEvent> step)
+    {
+        return Empty.Value;
+    }
+
+    Empty IWorldEventVisitor<EngineStep<WorldState, WorldEvent>, Empty>.Visit(WorldStackBattleEndingEvent ev, EngineStep<WorldState, WorldEvent> step)
     {
         return Empty.Value;
     }

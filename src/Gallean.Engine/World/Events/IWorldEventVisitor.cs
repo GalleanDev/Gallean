@@ -24,6 +24,7 @@ public interface IWorldEventVisitor<in TContext, out TResult>
     TResult Visit(WorldFortificationCapturingEvent ev, TContext context);
     TResult Visit(WorldFortificationCapturedEvent ev, TContext context);
     TResult Visit(WorldFortificationPoisonedEvent ev, TContext context);
+    TResult Visit(WorldFortificationBattleEndingEvent ev, TContext context);
     TResult Visit(WorldFortificationBattleEndedEvent ev, TContext context);
     TResult Visit(WorldGameResumedEvent ev, TContext context);
     TResult Visit(WorldInventoryItemTransferredEvent ev, TContext context);
@@ -70,6 +71,7 @@ public interface IWorldEventVisitor<in TContext, out TResult>
     TResult Visit(WorldSpyRemovedEvent ev, TContext context);
     TResult Visit(WorldStackAutoFittedEvent ev, TContext context);
     TResult Visit(WorldStackBattleStartedEvent ev, TContext context);
+    TResult Visit(WorldStackBattleEndingEvent ev, TContext context);
     TResult Visit(WorldStackBattleEndedEvent ev, TContext context);
     TResult Visit(WorldStackCreatedEvent ev, TContext context);
     TResult Visit(WorldStackDestroyedEvent ev, TContext context);
