@@ -445,6 +445,7 @@ internal sealed partial class WorldAiPlanner
                     Considerations.TargetPriority(priority),
                     Considerations.TargetMoveCost(targetPath.Path.Cost, stackStats.MaxMovementPoints * MoveTurnLimit),
                     Considerations.PowerPrefilter(battleInfo),
+                    Considerations.TargetBattleOutcome(Context.Estimator, battleInfo),
                     Considerations.TargetSurvival(Context.Estimator, context, battleInfo),
                     Considerations.VitalStackSurvival(Context, context, pathMap, targetPath),
                     Considerations.ScenarioObjectiveTarget(context, targetPath.Target),

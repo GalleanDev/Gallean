@@ -1656,15 +1656,60 @@ public sealed class WorldEngineAiTests
 
         TestWorldAiRunner runner = new(session, engine);
 
-        Assert.That(TestWorldAiTraceFormatter.Format(runner.PlayTurn()), Is.EqualTo(["[P1 333] Move Main -> (5, 0)"]));
         Assert.That(TestWorldAiTraceFormatter.Format(runner.PlayTurn()), Is.Empty);
         Assert.That(TestWorldAiTraceFormatter.Format(runner.PlayTurn()), Is.Empty);
         Assert.That(TestWorldAiTraceFormatter.Format(runner.PlayTurn()), Is.Empty);
         Assert.That(TestWorldAiTraceFormatter.Format(runner.PlayTurn()), Is.Empty);
+        Assert.That(TestWorldAiTraceFormatter.Format(runner.PlayTurn()), Is.Empty);
+        Assert.That(session.World.State.Stacks[mainStack.Id], Is.EqualTo(mainStack));
+    }
+
+    [Test]
+    public void UnwinnableNearestTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(12, 1);
+
+        UnitDefinition main = Leader("main", damage: 5, movementPoints: 6);
+        UnitDefinition strong = TestHelpers.SimpleLeaderDefinition(
+            TestHelpers.SimpleUnitDefinition("strong", maxHitpoints: 60, initiative: 60, damage: 10),
+            movementPoints: 6, leadership: 6);
+        UnitDefinition weak = TestHelpers.SimpleLeaderDefinition(
+            TestHelpers.SimpleUnitDefinition("weak", maxHitpoints: 10, initiative: 10, damage: 1),
+            movementPoints: 6, leadership: 6);
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map);
+        WorldPlayer neutral = TestHelpers.SimplePlayer(new WorldPlayerId(2), WorldRace.Neutral, map);
+
+        WorldStack mainStack = MyStack(new WorldUnitId("mainLeader"), "Main", player.Id, new WorldPosition(8, 0), main, 100, 6, WorldStackOrder.Normal.Instance);
+        WorldStack nearStack = EnemyStack(new WorldUnitId("nearUnit"), "Near", neutral.Id, new WorldPosition(11, 0), strong, 60) with { Order = WorldStackOrder.Stand.Instance };
+        WorldStack farStack = EnemyStack(new WorldUnitId("farUnit"), "Far", neutral.Id, new WorldPosition(0, 0), weak, 10) with { Order = WorldStackOrder.Stand.Instance };
+
+        (GameSession session, IEngineContext engine) = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDifficulty(WorldDifficulty.Hard)
+            .WithDefinition(main)
+            .WithDefinition(strong)
+            .WithDefinition(weak)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithDefinition(TestHelpers.SimpleLord(neutral.LordId, neutral.Race, LordCategory.Warrior))
+            .WithPlayer(neutral)
+            .WithSubrace(TestHelpers.NeutralSubrace)
+            .WithStack(mainStack)
+            .WithStack(nearStack)
+            .WithStack(farStack)
+            .BuildSession();
+
+        _ = session.World.DispatchCommand(new WorldStartGameCommand());
+
+        TestWorldAiRunner runner = new(session, engine);
+
+        Assert.That(TestWorldAiTraceFormatter.Format(runner.PlayTurn()), Is.EqualTo(["[P1 1000] Move Main -> (5, 0)"]));
         Assert.That(session.World.State.Stacks[mainStack.Id], Is.EqualTo(mainStack with
         {
             Position = new WorldPosition(5, 0),
-            Direction = WorldStackDirection.SouthEast
+            Direction = WorldStackDirection.NorthWest,
+            MovementPoints = 0
         }));
     }
 
@@ -5415,12 +5460,7 @@ public sealed class WorldEngineAiTests
 
         TestWorldAiRunner runner = new(session, engine);
 
-        Assert.That(TestWorldAiTraceFormatter.Format(runner.PlayTurn()), Is.EqualTo(["[P1 666] Move Main -> (2, 0)"]));
-        Assert.That(session.World.State.Stacks[mainStack.Id], Is.EqualTo(mainStack with
-        {
-            Position = new WorldPosition(2, 0),
-            Direction = WorldStackDirection.SouthEast,
-            MovementPoints = 2
-        }));
+        Assert.That(TestWorldAiTraceFormatter.Format(runner.PlayTurn()), Is.Empty);
+        Assert.That(session.World.State.Stacks[mainStack.Id], Is.EqualTo(mainStack));
     }
 }

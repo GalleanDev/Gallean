@@ -15,6 +15,15 @@ internal sealed partial class WorldAiPlanner
             ImmutableHashSet<WorldAiTarget> BlockedTargets,
             bool IsStackVital);
 
+        protected enum BattleScoringType
+        {
+            Ordered,
+            Roaming,
+            Prefiltered,
+            Simulated,
+            Summon
+        }
+
         protected sealed record BattleInfo(
             WorldAiTarget Target,
             WorldPosition TargetPosition,
@@ -23,7 +32,8 @@ internal sealed partial class WorldAiPlanner
             BattleState BattleState,
             WorldPlayerId? DefenderId,
             WorldAiEstimator.PowerEstimate Power,
-            int RequiredPowerPercent);
+            int RequiredPowerPercent,
+            BattleScoringType ScoringType);
 
         private sealed class BattleStateVisitor : PathTraversalCalculator.IEncounterVisitor<BattleStateVisitor.Context, BattleStateVisitor.Battle?>
         {
@@ -117,8 +127,36 @@ internal sealed partial class WorldAiPlanner
             WorldAiEstimator.PowerEstimate power = aiContext.Estimator.EstimatePower(battle.State);
             WorldAiAttackPowerPercent attackPowerPercent = GetAttackPowerPercent(state.Difficulty, aiContext.Engine.Globals);
             int requiredPowerPercent = IsHumanPlayer(state, battle.DefenderId) ? attackPowerPercent.HumanTarget : attackPowerPercent.OtherTarget;
+            BattleScoringType scoringType = GetScoringType(state, stack, leaderDefinition, battle.DefenderId);
 
-            return new BattleInfo(target, targetPosition, encounter.Position, battle.Target, battle.State, battle.DefenderId, power, requiredPowerPercent);
+            return new BattleInfo(target, targetPosition, encounter.Position, battle.Target, battle.State, battle.DefenderId, power, requiredPowerPercent, scoringType);
+        }
+
+        private static BattleScoringType GetScoringType(WorldState state, WorldStack stack, UnitDefinition leaderDefinition, WorldPlayerId? defenderId)
+        {
+            WorldPlayer owner = state.Players[stack.OwnerId];
+            BattleSideInfo defender = WorldBattleSideInfoCalculator.GetInfo(state, defenderId);
+
+            if (leaderDefinition.Category is UnitCategory.Summon)
+            {
+                return BattleScoringType.Summon;
+            }
+            else if (!WorldHelpers.IsRacePlayable(owner.Race))
+            {
+                return BattleScoringType.Roaming;
+            }
+            else if (defender.IsNeutral)
+            {
+                return BattleScoringType.Simulated;
+            }
+            else if (state.Difficulty is WorldDifficulty.Hard or WorldDifficulty.VeryHard)
+            {
+                return BattleScoringType.Simulated;
+            }
+            else
+            {
+                return BattleScoringType.Prefiltered;
+            }
         }
 
         private static WorldAiAttackPowerPercent GetAttackPowerPercent(WorldDifficulty difficulty, GlobalVariables globals)

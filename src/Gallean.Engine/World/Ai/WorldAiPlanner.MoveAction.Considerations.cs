@@ -8,6 +8,7 @@ internal sealed partial class WorldAiPlanner
         {
             private const int MaxInterest = 200;
             private const int MaxPriority = 6;
+            private const int UnitsLostDivisor = 2;
             private const int VitalPowerPercent = 140;
             private const int VitalThreatRadius = 3;
             private const int VitalThreatPowerPercent = 140;
@@ -49,6 +50,32 @@ internal sealed partial class WorldAiPlanner
                 else
                 {
                     return UtilityScore.Flag(battleInfo.Power.AtLeast(BattleSide.Attacker, battleInfo.RequiredPowerPercent));
+                }
+            }
+
+            public static UtilityScore.Consideration TargetBattleOutcome(WorldAiEstimator estimator, BattleInfo? battleInfo)
+            {
+                if (battleInfo is not null && battleInfo.ScoringType is BattleScoringType.Simulated)
+                {
+                    return UtilityScore.Flag(IsAcceptableBattle(battleInfo));
+                }
+                else
+                {
+                    return UtilityScore.Full;
+                }
+
+                bool IsAcceptableBattle(BattleInfo battle)
+                {
+                    if (battle.Power.AtLeast(BattleSide.Attacker, battle.RequiredPowerPercent))
+                    {
+                        WorldAiEstimator.BattleEstimate estimate = estimator.EstimateBattle(battle.BattleState);
+
+                        return estimate.IsWinner && estimate.UnitsLost * UnitsLostDivisor < estimate.UnitCountBefore;
+                    }
+                    else
+                    {
+                        return false;
+                    }
                 }
             }
 
