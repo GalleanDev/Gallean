@@ -628,4 +628,66 @@ public sealed class WorldEngineThiefSpyTests
                 })
             }));
     }
+
+    [Test]
+    public void AllySpiedAtTurnStartTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(8, 8);
+
+        UnitDefinition leader = TestHelpers.SimpleLeaderDefinition(
+            TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 40, damage: 5),
+            movementPoints: 6, leadership: 6);
+
+        WorldPlayer player1 = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Human, map);
+        WorldPlayer player2 = TestHelpers.SimplePlayer(new WorldPlayerId(2), WorldRace.Dwarf, map);
+
+        WorldRelation relation = new(
+            new WorldRelationId(WorldRace.Human, WorldRace.Dwarf),
+            Current: 100,
+            Previous: 0,
+            Alliance: true,
+            AllianceTurn: 0,
+            PermanentWar: false,
+            PermanentAlliance: false);
+
+        WorldStack stack1 = TestHelpers.SimpleStack(
+            new WorldStackId("stack1"),
+            player1.Id,
+            new WorldPosition(1, 1),
+            TestHelpers.SingleUnitGrid(new WorldUnitId("leader"), leader),
+            movementPoints: 6);
+
+        WorldEngine engine = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithTurnInfo(new WorldTurnInfo(1, player2.Id))
+            .WithDefinition(leader)
+            .WithDefinition(TestHelpers.SimpleLord(player1.LordId, player1.Race, LordCategory.Warrior))
+            .WithPlayer(player1)
+            .WithDefinition(TestHelpers.SimpleLord(player2.LordId, player2.Race, LordCategory.Warrior))
+            .WithPlayer(player2)
+            .WithRelation(relation)
+            .WithStack(stack1)
+            .Build();
+
+        engine.CheckCommand(new WorldEndTurnCommand(), [
+            new WorldTurnEndedEvent(player2.Id),
+            new WorldRoundEndedEvent(),
+            new WorldRoundStartedEvent(),
+            new WorldTurnStartingEvent(player1.Id),
+            new WorldSpyAddedEvent(player1.Id, player2.Id),
+            new WorldStackMovementRestoredEvent(stack1.Id, 6),
+            new WorldTurnStartedEvent(player1.Id),
+            new WorldTurnResourcesGeneratedEvent(player1.Id, new WorldResourceSet(100, 0, 0, 25, 0, 0))
+        ]);
+
+        Assert.That(engine.State, Is.EqualTo(
+            engine.State with
+            {
+                Players = engine.State.Players.SetItem(player1.Id, player1 with
+                {
+                    Resources = new WorldResourceSet(100, 0, 0, 25, 0, 0),
+                    SpiedPlayers = [player2.Id]
+                })
+            }));
+    }
 }

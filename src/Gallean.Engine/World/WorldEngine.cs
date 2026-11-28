@@ -36,7 +36,7 @@ internal sealed partial class WorldEngine(IEngineContext context, WorldState ini
             new ScenarioEventTriggeringEffectRule(context),
             new TurnEndedEndRoundRule(context),
             new RoundEndedStartRoundRule(context),
-            new TurnStartingDiscoverSpiesRule(context),
+            new TurnStartingUpdateSpiesRule(context),
             new TurnStartingRestoreMovementRule(context),
             new TurnStartingUnitModifierDurationRule(context),
             new TurnStartingStackExpirationRule(context),

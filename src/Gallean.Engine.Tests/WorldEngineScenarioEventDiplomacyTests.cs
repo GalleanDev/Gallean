@@ -213,6 +213,7 @@ public sealed class WorldEngineScenarioEventDiplomacyTests
 
         engine.CheckCommand(new WorldStartGameCommand(), [
             new WorldTurnStartingEvent(player.Id),
+            new WorldSpyAddedEvent(player.Id, otherPlayer.Id),
             new WorldTurnStartedEvent(player.Id),
             new WorldTurnResourcesGeneratedEvent(player.Id, new WorldResourceSet(100, 0, 0, 25, 0, 0)),
             new WorldScenarioEventTriggeringEvent(scenarioEvent.Id, player.Id, new ScenarioEventTurnStartedTrigger(player.Id)),
@@ -231,6 +232,11 @@ public sealed class WorldEngineScenarioEventDiplomacyTests
         Assert.That(engine.State, Is.EqualTo(
             engine.State with
             {
+                Players = engine.State.Players.SetItem(player.Id, player with
+                {
+                    Resources = new WorldResourceSet(100, 0, 0, 25, 0, 0),
+                    SpiedPlayers = [otherPlayer.Id]
+                }),
                 ScenarioState = WorldScenarioState.Empty with
                 {
                     EventStates = ImmutableSortedDictionary<ScenarioEventId, bool>.Empty.Add(scenarioEvent.Id, false),
@@ -451,6 +457,7 @@ public sealed class WorldEngineScenarioEventDiplomacyTests
 
         engine.CheckCommand(new WorldStartGameCommand(), [
             new WorldTurnStartingEvent(player.Id),
+            new WorldSpyAddedEvent(player.Id, otherPlayer.Id),
             new WorldTurnStartedEvent(player.Id),
             new WorldTurnResourcesGeneratedEvent(player.Id, new WorldResourceSet(100, 0, 0, 25, 0, 0)),
             new WorldScenarioEventTriggeringEvent(scenarioEvent.Id, player.Id, new ScenarioEventTurnStartedTrigger(player.Id)),
@@ -554,11 +561,13 @@ public sealed class WorldEngineScenarioEventDiplomacyTests
 
         engine.CheckCommand(new WorldStartGameCommand(), [
             new WorldTurnStartingEvent(player.Id),
+            new WorldSpyAddedEvent(player.Id, otherPlayer.Id),
             new WorldTurnStartedEvent(player.Id),
             new WorldTurnResourcesGeneratedEvent(player.Id, new WorldResourceSet(100, 0, 0, 25, 0, 0)),
             new WorldScenarioEventTriggeringEvent(scenarioEvent.Id, player.Id, new ScenarioEventTurnStartedTrigger(player.Id)),
             new WorldAllianceEndedEvent(player.Id, otherPlayer.Id),
             new WorldRelationChangedEvent(player.Id, otherPlayer.Id, 10),
+            new WorldSpyRemovedEvent(player.Id, otherPlayer.Id),
             new WorldRelationChangedEvent(player.Id, otherPlayer.Id, 0),
             new WorldScenarioEventTriggeredEvent(scenarioEvent.Id, player.Id, new ScenarioEventTurnStartedTrigger(player.Id))
         ]);
@@ -613,11 +622,13 @@ public sealed class WorldEngineScenarioEventDiplomacyTests
 
         engine.CheckCommand(new WorldStartGameCommand(), [
             new WorldTurnStartingEvent(player.Id),
+            new WorldSpyAddedEvent(player.Id, otherPlayer.Id),
             new WorldTurnStartedEvent(player.Id),
             new WorldTurnResourcesGeneratedEvent(player.Id, new WorldResourceSet(100, 0, 0, 25, 0, 0)),
             new WorldScenarioEventTriggeringEvent(scenarioEvent.Id, player.Id, new ScenarioEventTurnStartedTrigger(player.Id)),
             new WorldAllianceEndedEvent(player.Id, otherPlayer.Id),
             new WorldRelationChangedEvent(player.Id, otherPlayer.Id, 10),
+            new WorldSpyRemovedEvent(player.Id, otherPlayer.Id),
             new WorldRelationChangedEvent(player.Id, otherPlayer.Id, 66),
             new WorldScenarioEventTriggeredEvent(scenarioEvent.Id, player.Id, new ScenarioEventTurnStartedTrigger(player.Id))
         ]);
@@ -672,6 +683,7 @@ public sealed class WorldEngineScenarioEventDiplomacyTests
 
         engine.CheckCommand(new WorldStartGameCommand(), [
             new WorldTurnStartingEvent(player.Id),
+            new WorldSpyAddedEvent(player.Id, otherPlayer.Id),
             new WorldTurnStartedEvent(player.Id),
             new WorldTurnResourcesGeneratedEvent(player.Id, new WorldResourceSet(100, 0, 0, 25, 0, 0)),
             new WorldScenarioEventTriggeringEvent(scenarioEvent.Id, player.Id, new ScenarioEventTurnStartedTrigger(player.Id)),
