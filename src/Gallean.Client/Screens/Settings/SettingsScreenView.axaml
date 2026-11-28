@@ -155,7 +155,7 @@
             <local:OutlinedTextBlock Text="{local:Text 'Game'}" Classes="label" />
           </Border>
 
-          <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto" ColumnSpacing="16" RowSpacing="12">
+          <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto" ColumnSpacing="16" RowSpacing="12">
             <Grid.ColumnDefinitions>
               <ColumnDefinition Width="Auto" SharedSizeGroup="Label" />
               <ColumnDefinition Width="*" />
@@ -308,27 +308,11 @@
                 </DataTemplate>
               </ComboBox.ItemTemplate>
             </ComboBox>
-
-            <TextBlock Grid.Row="5"
-                       Grid.Column="0"
-                       Text="{local:Text 'Reach highlight'}"
-                       Classes="body"
-                       Foreground="{StaticResource PrimaryTextBrush}"
-                       VerticalAlignment="Center" />
-            <ComboBox Grid.Row="5"
-                      Grid.Column="1"
-                      ItemsSource="{Binding ReachHighlights}"
-                      SelectedItem="{Binding ReachHighlight}"
-                      ToolTip.Tip="{local:Text 'Highlight the selected party and where it can move.'}"
-                      MinWidth="120"
-                      VerticalAlignment="Center">
-              <ComboBox.ItemTemplate>
-                <DataTemplate x:DataType="sys:Boolean">
-                  <TextBlock Text="{Binding Converter={x:Static local:ReachHighlightConverter.Instance}}" Classes="body" />
-                </DataTemplate>
-              </ComboBox.ItemTemplate>
-            </ComboBox>
           </Grid>
+
+          <CheckBox IsChecked="{Binding ReachHighlight}" ToolTip.Tip="{local:Text 'Highlight the selected party and where it can move.'}">
+            <TextBlock Text="{local:Text 'Reach highlight'}" Classes="body" Foreground="{StaticResource PrimaryTextBrush}" />
+          </CheckBox>
         </StackPanel>
       </ScrollViewer>
 

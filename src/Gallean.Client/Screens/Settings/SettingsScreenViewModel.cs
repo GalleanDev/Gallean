@@ -52,7 +52,6 @@ internal sealed class SettingsScreenViewModel : AbstractScreenViewModel
     public IReadOnlyList<MovementSpeed> MovementSpeeds => Enum.GetValues<MovementSpeed>();
     public IReadOnlyList<Language> Languages { get; } = Enum.GetValues<Language>();
     public IReadOnlyList<BattlePosition> BattlePositions => Enum.GetValues<BattlePosition>();
-    public IReadOnlyList<bool> ReachHighlights { get; } = [true, false];
 
     public int SoundVolume
     {

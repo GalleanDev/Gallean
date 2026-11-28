@@ -191,7 +191,6 @@ public sealed class SettingsScreenViewModelTests
         SettingsScreenViewModel screen = Assert.IsOfType<SettingsScreenViewModel>(gameViewModel.TopScreen);
         screen.ReachHighlight = false;
 
-        Assert.That(screen.ReachHighlights, Is.EqualTo([true, false]));
         Assert.That(gameViewModel.Settings, Is.EqualTo(GameSettings.Create(70, 70, false, 100, 5, 10, BattleSpeed.Normal, UiSize.Normal, true, MovementSpeed.Normal, null, null, BattlePosition.Left, false)));
         Assert.That(
             await new GameSettingsStore(sb.GetPath("config")).TryLoadAsync(),
