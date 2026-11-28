@@ -423,7 +423,21 @@ internal sealed partial class CityTabViewModel
                 UnitActionType.Dismiss => Tr("No units can be dismissed")
             };
 
-            Game.ShowInfo(icon, caption, null);
+            string? details = null;
+
+            foreach (WorldUnitActionInfo unit in stackInfo.Units.Concat(garrisonInfo.Units))
+            {
+                WorldCommandError? unitError = GetActionError(type, unit);
+
+                if (unitError is WorldCommandError.InsufficientResources)
+                {
+                    details = WorldCommandErrorFormatter.Format(unitError.Value);
+
+                    break;
+                }
+            }
+
+            Game.ShowInfo(icon, caption, details);
         }
         else
         {
