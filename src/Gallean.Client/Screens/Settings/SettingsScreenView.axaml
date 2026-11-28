@@ -302,7 +302,7 @@
             </Grid>
           </Grid>
 
-          <CheckBox IsChecked="{Binding ReachHighlight}" Margin="0,8,0,0" ToolTip.Tip="{local:Text 'Highlight the selected party and where it can move.'}">
+          <CheckBox IsChecked="{Binding ReachHighlight}" Margin="0,8,0,0" ToolTip.Tip="{local:Text 'Highlight where the selected party can move.'}">
             <TextBlock Text="{local:Text 'Reach highlight'}" Classes="body" Foreground="{StaticResource PrimaryTextBrush}" />
           </CheckBox>
 

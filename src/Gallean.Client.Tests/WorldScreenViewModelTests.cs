@@ -9706,7 +9706,7 @@ public sealed class WorldScreenViewModelTests
 
         gameViewModel.UpdateSettings(GameSettings.Create(70, 70, false, 100, 5, 10, BattleSpeed.Normal, UiSize.Normal, true, MovementSpeed.Normal, null, null, BattlePosition.Left, false, true));
 
-        Assert.That(BuildWorldState(world), Is.EqualTo(highlighted with { Reach = null, Highlights = new WorldRenderState.HighlightOverlay([]) }));
+        Assert.That(BuildWorldState(world), Is.EqualTo(highlighted with { Reach = null }));
 
         gameViewModel.UpdateSettings(GameSettings.Create(70, 70, false, 100, 5, 10, BattleSpeed.Normal, UiSize.Normal, true, MovementSpeed.Normal, null, null, BattlePosition.Left, true, true));
 

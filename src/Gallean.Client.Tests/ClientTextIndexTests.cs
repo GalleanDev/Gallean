@@ -22,7 +22,7 @@ public sealed class ClientTextIndexTests
             "Display",
             "Sound effects",
             "Game",
-            "Highlight the selected party and where it can move.",
+            "Highlight where the selected party can move.",
             "Interface",
             "Interface size",
             "Interval",
