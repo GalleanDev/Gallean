@@ -165,19 +165,28 @@ internal sealed partial class WorldAiPlanner
                 return null;
             }
 
-            WorldAiActionPlan? best = null;
+            (int Score, BattleInfo Battle)? best = null;
 
-            foreach (IGrouping<ScoringType, WorldAiTarget> group in targets.GroupBy(target => GetScoringType(context, target)))
+            foreach (BattleInfo battle in EnumerateBattles(context, targets))
             {
-                WorldAiActionPlan? plan = PlanAttack(context, group, group.Key);
+                ScoringType scoring = GetScoringType(context, battle.BattleTarget);
+                int score = ScoreBattle(context, battle, scoring);
 
-                if (plan is not null && (best is null || plan.Value.Score > best.Value.Score))
+                if (score > 0)
                 {
-                    best = plan;
+                    if (best is null || score > best.Value.Score)
+                    {
+                        best = (score, battle);
+                    }
                 }
             }
 
-            return best;
+            if (best is null)
+            {
+                return null;
+            }
+
+            return MakeAttackPlan(context, best.Value.Battle, best.Value.Score);
         }
 
         private ScoringType GetScoringType(ActionContext context, WorldAiTarget target)
