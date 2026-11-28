@@ -32,21 +32,24 @@ internal sealed class WorldAiSpellcasting(IEngineContext engine)
         weakenSpells.Sort(CompareLevel);
         summonSpells.Sort(CompareLevel);
 
+        WorldPlayer targetOwner = state.Players[target.OwnerId];
+        (_, _, UnitDefinition targetLeaderDefinition) = target.GetLeader(engine.Definitions);
         WorldCastSpellCommand? command = null;
 
-        if (IsCastAllowed(player, WorldAiSpellEffectType.Weaken, GetWeakenCastLimit(state.Difficulty)))
+        if (targetLeaderDefinition.LeaderCategory is not (UnitLeaderCategory.Rod or UnitLeaderCategory.Thief))
         {
-            command = FindCast(state, weakenSpells, [target]);
-        }
+            if (IsCastAllowed(player, WorldAiSpellEffectType.Weaken, GetWeakenCastLimit(state.Difficulty)))
+            {
+                command = FindCast(state, weakenSpells, [target]);
+            }
 
-        WorldPlayer targetOwner = state.Players[target.OwnerId];
-
-        if (command is null &&
-            WorldHelpers.IsRacePlayable(targetOwner.Race) &&
-            !power.AtLeast(BattleSide.Attacker, engine.Globals.AiSummonMaxPowerPercent) &&
-            IsCastAllowed(player, WorldAiSpellEffectType.Summon, engine.Globals.AiSummonCastLimit))
-        {
-            command = FindSummonCast(state, summonSpells, stack, target);
+            if (command is null &&
+                WorldHelpers.IsRacePlayable(targetOwner.Race) &&
+                !power.AtLeast(BattleSide.Attacker, engine.Globals.AiSummonMaxPowerPercent) &&
+                IsCastAllowed(player, WorldAiSpellEffectType.Summon, engine.Globals.AiSummonCastLimit))
+            {
+                command = FindSummonCast(state, summonSpells, stack, target);
+            }
         }
 
         return command;

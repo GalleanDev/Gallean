@@ -185,7 +185,7 @@ internal sealed partial class WorldAiPlanner
             return right.Level.CompareTo(left.Level);
         }
 
-        private static IEnumerable<WorldStack> EnumerateCityThreats(WorldState state, WorldPlayerId playerId)
+        private IEnumerable<WorldStack> EnumerateCityThreats(WorldState state, WorldPlayerId playerId)
         {
             WorldPlan plan = WorldPlan.For(state);
 
@@ -197,9 +197,12 @@ internal sealed partial class WorldAiPlanner
                 {
                     foreach (WorldStack stack in state.Stacks.Values)
                     {
+                        (_, _, UnitDefinition leaderDefinition) = stack.GetLeader(Context.Engine.Definitions);
+
                         if (DiplomacyCalculator.IsHostile(state, playerId, stack.OwnerId) &&
                             stack.Order is WorldStackOrder.Normal &&
-                            entrance.GetDistance(stack.Position) <= CityThreatRange)
+                            entrance.GetDistance(stack.Position) <= CityThreatRange &&
+                            leaderDefinition.LeaderCategory is not (UnitLeaderCategory.Rod or UnitLeaderCategory.Thief))
                         {
                             yield return stack;
                         }
@@ -208,13 +211,16 @@ internal sealed partial class WorldAiPlanner
             }
         }
 
-        private static IEnumerable<WorldStack> EnumerateEnemyStacks(WorldState state, WorldPlayerId playerId)
+        private IEnumerable<WorldStack> EnumerateEnemyStacks(WorldState state, WorldPlayerId playerId)
         {
             foreach (WorldStack stack in state.Stacks.Values)
             {
                 WorldPlayer owner = state.Players[stack.OwnerId];
+                (_, _, UnitDefinition leaderDefinition) = stack.GetLeader(Context.Engine.Definitions);
 
-                if (DiplomacyCalculator.IsHostile(state, playerId, stack.OwnerId) && WorldHelpers.IsRacePlayable(owner.Race))
+                if (DiplomacyCalculator.IsHostile(state, playerId, stack.OwnerId) &&
+                    WorldHelpers.IsRacePlayable(owner.Race) &&
+                    leaderDefinition.LeaderCategory is not (UnitLeaderCategory.Rod or UnitLeaderCategory.Thief))
                 {
                     yield return stack;
                 }
