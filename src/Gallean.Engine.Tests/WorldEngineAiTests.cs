@@ -1842,7 +1842,7 @@ public sealed class WorldEngineAiTests
 
         Assert.That(plan, Is.EqualTo(new WorldAiActionPlan(
             new WorldAiActionScore(2, 852),
-            new WorldAiMoveStackCommand(mainStack.Id, new WorldPosition(2, 0)),
+            new WorldAiMoveStackCommand(mainStack.Id, new WorldPosition(2, 0), AvoidBattles: false),
             new WorldAiMemory(
                 new WorldAiTurnMemory(1, player1.Id, 1, 0, 0, []),
                 ImmutableSortedDictionary<WorldStackId, WorldAiStackMemory>.Empty.SetItem(
@@ -1894,7 +1894,7 @@ public sealed class WorldEngineAiTests
 
         Assert.That(plan, Is.EqualTo(new WorldAiActionPlan(
             new WorldAiActionScore(2, 205),
-            new WorldAiMoveStackCommand(stack.Id, new WorldPosition(2, 2)),
+            new WorldAiMoveStackCommand(stack.Id, new WorldPosition(2, 2), AvoidBattles: false),
             new WorldAiMemory(
                 new WorldAiTurnMemory(1, player.Id, 1, 0, 0, []),
                 ImmutableSortedDictionary<WorldStackId, WorldAiStackMemory>.Empty.SetItem(

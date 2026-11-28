@@ -3,7 +3,10 @@ using CommandResult = Gallean.Engine.ICommandResult<Gallean.Engine.WorldCommandE
 
 namespace Gallean.Engine;
 
-public sealed partial record WorldGetPathCommand(WorldStackId StackId, WorldPosition TargetPosition) : IWorldCommand<WorldGetPathCommand.Result>
+public sealed partial record WorldGetPathCommand(
+    WorldStackId StackId,
+    WorldPosition TargetPosition,
+    bool AvoidBattles) : IWorldCommand<WorldGetPathCommand.Result>
 {
     public sealed record Result(WorldPath Path, WorldPath Remainder, WorldPathEncounter? Encounter);
 
@@ -25,7 +28,18 @@ public sealed partial record WorldGetPathCommand(WorldStackId StackId, WorldPosi
         WorldMovementLimit limit = new(stack.MovementPoints, stackStats.MaxMovementPoints, TurnLimit: int.MaxValue);
 
         WorldPlayer player = state.Players[stack.OwnerId];
-        WorldPath? path = plan.GetPath(stack.Position, TargetPosition, player.FogOfWar, profile, limit);
+        ImmutableBitmap? interceptingCells;
+
+        if (AvoidBattles)
+        {
+            interceptingCells = plan.GetInterceptingCells(stack, profile, context.Definitions);
+        }
+        else
+        {
+            interceptingCells = null;
+        }
+
+        WorldPath? path = plan.GetPath(stack.Position, TargetPosition, player.FogOfWar, profile, limit, interceptingCells);
         if (path is null)
         {
             return CommandResult.Fail(WorldCommandError.PathNotFound);

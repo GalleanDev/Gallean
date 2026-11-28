@@ -39,12 +39,12 @@ public sealed class WorldEngineTests
         ]);
 
         engine.CheckCommandError(
-            new WorldMoveStackCommand(new WorldStackId("InvalidStack"), new WorldPosition(0, 1)),
+            new WorldMoveStackCommand(new WorldStackId("InvalidStack"), new WorldPosition(0, 1), AvoidBattles: false),
             WorldCommandError.StackNotFound
         );
 
         engine.CheckCommand(
-            new WorldMoveStackCommand(new WorldStackId("Stack1"), new WorldPosition(0, 1)),
+            new WorldMoveStackCommand(new WorldStackId("Stack1"), new WorldPosition(0, 1), AvoidBattles: false),
             [
                 new WorldStackMovingEvent(new WorldStackId("Stack1"), new WorldPosition(0, 0), new WorldPosition(0, 1), WorldStackDirection.SouthWest, 4, [], null),
                 new WorldStackMovedEvent(new WorldStackId("Stack1"), new WorldPosition(0, 0), new WorldPosition(0, 1), WorldStackDirection.SouthWest, 4, [], null)
@@ -117,7 +117,7 @@ public sealed class WorldEngineTests
         WorldState previousState = engine.State;
 
         engine.CheckCommand(
-            new WorldMoveStackCommand(new WorldStackId("Stack1"), new WorldPosition(0, 1)),
+            new WorldMoveStackCommand(new WorldStackId("Stack1"), new WorldPosition(0, 1), AvoidBattles: false),
             [
                 new WorldStackMovingEvent(new WorldStackId("Stack1"), new WorldPosition(0, 0), new WorldPosition(0, 1), WorldStackDirection.SouthWest, 4, [], null),
                 new WorldStackMovedEvent(new WorldStackId("Stack1"), new WorldPosition(0, 0), new WorldPosition(0, 1), WorldStackDirection.SouthWest, 4, [], null)

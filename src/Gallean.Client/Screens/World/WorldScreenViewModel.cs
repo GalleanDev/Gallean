@@ -18,7 +18,7 @@ internal sealed partial class WorldScreenViewModel :
 {
     private sealed record SelectedMove(WorldStack Stack, WorldPathSelection Selection);
 
-    private sealed record ActiveMove(WorldStackId StackId, WorldPosition Destination, TaskCompletionSource<bool> Completion);
+    private sealed record ActiveMove(WorldStackId StackId, WorldPathDestination Destination, TaskCompletionSource<bool> Completion);
 
     private static readonly TimeSpan StackIdleDelay = TimeSpan.FromMinutes(1);
     private static readonly TimeSpan StackIdleInterval = TimeSpan.FromMinutes(2);
@@ -30,7 +30,7 @@ internal sealed partial class WorldScreenViewModel :
     private readonly MusicQueue musicQueue;
     private readonly IRandomProvider random;
     private WorldCursor cursor = WorldCursor.Empty;
-    private ImmutableDictionary<WorldStackId, WorldPosition> stackDestinations = ImmutableDictionary<WorldStackId, WorldPosition>.Empty;
+    private ImmutableDictionary<WorldStackId, WorldPathDestination> stackDestinations = ImmutableDictionary<WorldStackId, WorldPathDestination>.Empty;
     private WorldPosition? infoTile;
     private WorldPosition? infoObject;
     private WorldStackId? infoStackId;
@@ -199,7 +199,8 @@ internal sealed partial class WorldScreenViewModel :
     public async Task HandleMapClickAsync(
         WorldPosition tile,
         WorldPosition? objectPosition,
-        int clickCount)
+        int clickCount,
+        bool avoidBattles)
     {
         if (activeMove is not null)
         {
@@ -227,7 +228,7 @@ internal sealed partial class WorldScreenViewModel :
             return;
         }
 
-        if (TryHandleInspectAction(tile, objectPosition, clickCount))
+        if (TryHandleInspectAction(tile, objectPosition, clickCount, avoidBattles))
         {
             return;
         }
@@ -244,7 +245,7 @@ internal sealed partial class WorldScreenViewModel :
             return;
         }
 
-        if (await TryHandleMoveActionAsync(position))
+        if (await TryHandleMoveActionAsync(position, avoidBattles))
         {
             return;
         }
@@ -257,7 +258,11 @@ internal sealed partial class WorldScreenViewModel :
         SelectStackAt(position);
     }
 
-    private bool TryHandleInspectAction(WorldPosition tile, WorldPosition? objectPosition, int clickCount)
+    private bool TryHandleInspectAction(
+        WorldPosition tile,
+        WorldPosition? objectPosition,
+        int clickCount,
+        bool avoidBattles)
     {
         WorldStack? selected = ResolveSelectedStack();
 
@@ -284,7 +289,7 @@ internal sealed partial class WorldScreenViewModel :
             }
             else if (selected.Position == objectPosition)
             {
-                WorldPathSelection? path = BuildPathSelection(selected, ResolveClickTarget(tile));
+                WorldPathSelection? path = BuildPathSelection(selected, new WorldPathDestination(ResolveClickTarget(tile), avoidBattles));
 
                 if (path is null)
                 {
@@ -340,7 +345,7 @@ internal sealed partial class WorldScreenViewModel :
             }
             else
             {
-                WorldPathSelection? path = BuildPathSelection(stack, stack.Position);
+                WorldPathSelection? path = BuildPathSelection(stack, new WorldPathDestination(stack.Position, AvoidBattles: false));
 
                 if (path is not null && path.Encounter is not null)
                 {
@@ -352,7 +357,7 @@ internal sealed partial class WorldScreenViewModel :
         return true;
     }
 
-    private async Task<bool> TryHandleMoveActionAsync(WorldPosition position)
+    private async Task<bool> TryHandleMoveActionAsync(WorldPosition position, bool avoidBattles)
     {
         WorldStack? selected = ResolveSelectedStack();
 
@@ -363,22 +368,24 @@ internal sealed partial class WorldScreenViewModel :
 
         WorldPathSelection? path = cursor.Path;
 
-        if (path is not null && path.Destination == position)
+        if (path is not null &&
+            path.Destination.Position == position &&
+            (path.Destination.AvoidBattles || !avoidBattles))
         {
             MoveSelectedStackAsync(selected, path).FileAndForget();
         }
         else
         {
-            SelectPath(selected, position);
+            SelectPath(selected, new WorldPathDestination(position, avoidBattles));
         }
 
         return true;
     }
 
-    private void SelectPath(WorldStack stack, WorldPosition target)
+    private void SelectPath(WorldStack stack, WorldPathDestination destination)
     {
         ICommandResult<WorldCommandError, WorldEvent, WorldGetPathCommand.Result> result =
-            GameModel.World.DryRunCommand(new WorldGetPathCommand(stack.Id, target));
+            GameModel.World.DryRunCommand(new WorldGetPathCommand(stack.Id, destination.Position, destination.AvoidBattles));
 
         if (result.Failed)
         {
@@ -387,7 +394,7 @@ internal sealed partial class WorldScreenViewModel :
 
             SetSelectedPath(stack, null);
 
-            if (visibility.IsRevealed(target) && !plan.IsObstacleAt(target))
+            if (visibility.IsRevealed(destination.Position) && !plan.IsObstacleAt(destination.Position))
             {
                 Game.ShowError(WorldCommandErrorFormatter.Format(result.Error.Value));
             }
@@ -395,7 +402,7 @@ internal sealed partial class WorldScreenViewModel :
         else
         {
             WorldGetPathCommand.Result data = result.Data;
-            WorldPathSelection path = new(target, data.Path, data.Remainder, data.Encounter);
+            WorldPathSelection path = new(destination, data.Path, data.Remainder, data.Encounter);
 
             SetSelectedPath(stack, path);
         }
@@ -1074,9 +1081,9 @@ internal sealed partial class WorldScreenViewModel :
         }
     }
 
-    private async Task<bool> MoveStackAsync(WorldStackId stackId, WorldPosition destination)
+    private async Task<bool> MoveStackAsync(WorldStackId stackId, WorldPathDestination destination)
     {
-        WorldStepStackCommand command = new(stackId, destination);
+        WorldStepStackCommand command = new(stackId, destination.Position, destination.AvoidBattles);
         WorldCommandResult? commandResult = await DispatchWorldActionAsync(command);
 
         if (commandResult is not null)
@@ -1095,7 +1102,7 @@ internal sealed partial class WorldScreenViewModel :
 
     private async Task StepMoveAsync(ActiveMove move)
     {
-        WorldStepStackCommand command = new(move.StackId, move.Destination);
+        WorldStepStackCommand command = new(move.StackId, move.Destination.Position, move.Destination.AvoidBattles);
         WorldCommandResult commandResult = await GameModel.World.DispatchCommandAsync(command);
 
         FinishMoveStep(move, commandResult);
@@ -1104,7 +1111,7 @@ internal sealed partial class WorldScreenViewModel :
     private void FinishMoveStep(ActiveMove move, WorldCommandResult commandResult)
     {
         WorldStack? stack = WorldState.Stacks.GetValueOrDefault(move.StackId);
-        bool complete = stack is not null && stack.Position == move.Destination;
+        bool complete = stack is not null && stack.Position == move.Destination.Position;
 
         if (complete)
         {
@@ -1158,7 +1165,7 @@ internal sealed partial class WorldScreenViewModel :
 
     async Task IWorldPathEncounterVisitor<SelectedMove, Task>.Visit(WorldPathEncounter.Battle encounter, SelectedMove move)
     {
-        if (encounter.TargetPosition == move.Selection.Destination)
+        if (encounter.TargetPosition == move.Selection.Destination.Position)
         {
             await MoveStackAsync(move.Stack.Id, move.Selection.Destination);
         }
@@ -1209,7 +1216,7 @@ internal sealed partial class WorldScreenViewModel :
             path = path[..^1];
         }
 
-        if (path.IsEmpty || await MoveStackAsync(move.Stack.Id, path[^1]))
+        if (path.IsEmpty || await MoveStackAsync(move.Stack.Id, move.Selection.Destination with { Position = path[^1] }))
         {
             EnqueueEntry(new Entry.ThiefAction(WorldState, move.Stack.Id, encounter.TargetPosition));
         }
@@ -1222,7 +1229,7 @@ internal sealed partial class WorldScreenViewModel :
 
     async Task IWorldPathEncounterVisitor<SelectedMove, Task>.Visit(WorldPathEncounter.Site encounter, SelectedMove move)
     {
-        if (move.Stack.Position != move.Selection.Destination)
+        if (move.Stack.Position != move.Selection.Destination.Position)
         {
             await MoveStackAsync(move.Stack.Id, move.Selection.Destination);
         }
@@ -2008,7 +2015,7 @@ internal sealed partial class WorldScreenViewModel :
         if (selected is not null && Snapshot.IsViewPlayerTurn)
         {
             ICommandResult<WorldCommandError, WorldEvent, WorldGetMoveInfoCommand.Result> result =
-                GameModel.World.DryRunCommand(new WorldGetMoveInfoCommand(selected.Id));
+                GameModel.World.DryRunCommand(new WorldGetMoveInfoCommand(selected.Id, AvoidBattles: false));
 
             if (!result.Failed)
             {
@@ -2030,9 +2037,9 @@ internal sealed partial class WorldScreenViewModel :
             return;
         }
 
-        if (stackDestinations.TryGetValue(selected.Id, out WorldPosition destination))
+        if (stackDestinations.TryGetValue(selected.Id, out WorldPathDestination? destination))
         {
-            if (selected.Position != destination)
+            if (selected.Position != destination.Position)
             {
                 SetCursor(cursor with { Path = BuildPathSelection(selected, destination) });
             }
@@ -2151,10 +2158,10 @@ internal sealed partial class WorldScreenViewModel :
         }
     }
 
-    private WorldPathSelection? BuildPathSelection(WorldStack stack, WorldPosition target)
+    private WorldPathSelection? BuildPathSelection(WorldStack stack, WorldPathDestination destination)
     {
         ICommandResult<WorldCommandError, WorldEvent, WorldGetPathCommand.Result> result =
-            GameModel.World.DryRunCommand(new WorldGetPathCommand(stack.Id, target));
+            GameModel.World.DryRunCommand(new WorldGetPathCommand(stack.Id, destination.Position, destination.AvoidBattles));
 
         if (result.Failed || result.Data is null)
         {
@@ -2163,7 +2170,7 @@ internal sealed partial class WorldScreenViewModel :
 
         WorldGetPathCommand.Result data = result.Data;
 
-        return new WorldPathSelection(target, data.Path, data.Remainder, data.Encounter);
+        return new WorldPathSelection(destination, data.Path, data.Remainder, data.Encounter);
     }
 
     private WorldStack? ResolveSelectedStack()

@@ -4,7 +4,7 @@ using CommandResult = Gallean.Engine.ICommandResult<Gallean.Engine.WorldCommandE
 
 namespace Gallean.Engine;
 
-public sealed record WorldGetMoveInfoCommand(WorldStackId StackId) : IWorldCommand<WorldGetMoveInfoCommand.Result>
+public sealed record WorldGetMoveInfoCommand(WorldStackId StackId, bool AvoidBattles) : IWorldCommand<WorldGetMoveInfoCommand.Result>
 {
     public sealed record Result(ImmutableArray<WorldPosition> ReachablePositions)
     {
@@ -43,7 +43,18 @@ public sealed record WorldGetMoveInfoCommand(WorldStackId StackId) : IWorldComma
         WorldPlan plan = WorldPlan.For(state);
         WorldMovementCalculator.MovementProfile profile = WorldMovementCalculator.GetMovementProfile(stack, context.Definitions);
         WorldPlayer player = state.Players[stack.OwnerId];
-        WorldPathMap? pathMap = plan.GetPathMap(stack.Position, player.FogOfWar, profile);
+        ImmutableBitmap? interceptingCells;
+
+        if (AvoidBattles)
+        {
+            interceptingCells = plan.GetInterceptingCells(stack, profile, context.Definitions);
+        }
+        else
+        {
+            interceptingCells = null;
+        }
+
+        WorldPathMap? pathMap = plan.GetPathMap(stack.Position, player.FogOfWar, profile, interceptingCells);
         ImmutableArray<WorldPosition>.Builder positions = ImmutableArray.CreateBuilder<WorldPosition>();
 
         if (pathMap is not null)
@@ -64,13 +75,13 @@ public sealed record WorldGetMoveInfoCommand(WorldStackId StackId) : IWorldComma
 
     private bool IsReachable(WorldState state, IEngineContext context, WorldPosition position)
     {
-        WorldCommandResult moveResult = new WorldMoveStackCommand(StackId, position).Execute(state, context);
+        WorldCommandResult moveResult = new WorldMoveStackCommand(StackId, position, AvoidBattles).Execute(state, context);
         if (moveResult.Error is null)
         {
             return true;
         }
 
-        WorldGetPathCommand pathCommand = new(StackId, position);
+        WorldGetPathCommand pathCommand = new(StackId, position, AvoidBattles);
         ICommandResult<WorldCommandError, WorldEvent, WorldGetPathCommand.Result> pathResult = pathCommand.Execute(state, context);
         if (pathResult.Data is not null)
         {

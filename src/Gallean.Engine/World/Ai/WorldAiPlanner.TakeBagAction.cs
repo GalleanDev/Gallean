@@ -113,7 +113,7 @@ internal sealed partial class WorldAiPlanner
                 return null;
             }
 
-            WorldPathMap? pathMap = Context.Pathfinding.GetPathMap(state, stack);
+            WorldPathMap? pathMap = Context.Pathfinding.GetPathMap(state, stack, avoidBattles: false);
 
             if (pathMap is null)
             {
@@ -153,7 +153,7 @@ internal sealed partial class WorldAiPlanner
                 return null;
             }
 
-            WorldAiMoveStackCommand command = new(stack.Id, best.Value.Position);
+            WorldAiMoveStackCommand command = new(stack.Id, best.Value.Position, AvoidBattles: false);
 
             return MakePlan(best.Value.Score, command, context.Memory);
         }

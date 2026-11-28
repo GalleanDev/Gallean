@@ -80,24 +80,30 @@ internal static partial class PathTraversalCalculator
         WorldPosition position,
         IGameDefinitionProvider definitions)
     {
-        if (profile.IsIllusion)
-        {
-            return null;
-        }
-
         foreach (WorldPosition adjacentPosition in position.GetAdjacentPositions())
         {
             WorldStack? adjacentStack = plan.GetStackAt(adjacentPosition);
 
-            if (adjacentStack is not null &&
-                plan.GetFortificationAt(adjacentPosition) is null &&
-                StackCalculator.IsHostile(stack, adjacentStack, state) &&
-                !StackCalculator.IsSameLeaderSubrace(stack, adjacentStack, definitions))
+            if (adjacentStack is not null && IsIntercepting(state, plan, stack, profile, adjacentStack, definitions))
             {
                 return adjacentStack;
             }
         }
 
         return null;
+    }
+
+    public static bool IsIntercepting(
+        WorldState state,
+        WorldPlan plan,
+        WorldStack stack,
+        WorldMovementCalculator.MovementProfile profile,
+        WorldStack other,
+        IGameDefinitionProvider definitions)
+    {
+        return !profile.IsIllusion &&
+               plan.GetFortificationAt(other.Position) is null &&
+               StackCalculator.IsHostile(stack, other, state) &&
+               !StackCalculator.IsSameLeaderSubrace(stack, other, definitions);
     }
 }

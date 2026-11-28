@@ -158,7 +158,7 @@ public sealed class WorldAiTargetTests
         WorldAiTarget target = new WorldAiTarget.Stack(stack.Id);
 
         _ = engine.DispatchCommand(new WorldStartGameCommand());
-        _ = engine.DispatchCommand(new WorldMoveStackCommand(stack.Id, new WorldPosition(2, 1)));
+        _ = engine.DispatchCommand(new WorldMoveStackCommand(stack.Id, new WorldPosition(2, 1), AvoidBattles: false));
 
         Assert.That(
             target.Accept(WorldAiTargetPositionVisitor.Instance, engine.State),

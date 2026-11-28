@@ -1235,7 +1235,7 @@ public sealed class VisualTests
         gameViewModel.ShowScreen(world);
         await WaitForWorldAsync(window);
 
-        await world.HandleMapClickAsync(new WorldPosition(10, 14), null, 1);
+        await world.HandleMapClickAsync(new WorldPosition(10, 14), null, 1, avoidBattles: false);
         world.UpdateHover(new WorldPosition(8, 4), null);
 
         await CaptureAsync(window);
@@ -1831,9 +1831,9 @@ public sealed class VisualTests
         gameViewModel.ShowScreen(world);
         await WaitForWorldAsync(window);
 
-        await world.HandleMapClickAsync(stack.Position, null, 1);
-        await world.HandleMapClickAsync(new WorldPosition(3, 3), null, 1);
-        await world.HandleMapClickAsync(new WorldPosition(3, 3), null, 1);
+        await world.HandleMapClickAsync(stack.Position, null, 1, avoidBattles: false);
+        await world.HandleMapClickAsync(new WorldPosition(3, 3), null, 1, avoidBattles: false);
+        await world.HandleMapClickAsync(new WorldPosition(3, 3), null, 1, avoidBattles: false);
 
         Assert.That(gameViewModel.TopScreen, Is.InstanceOf<AttackPromptViewModel>());
 
@@ -1901,9 +1901,9 @@ public sealed class VisualTests
         gameViewModel.ShowScreen(world);
         await WaitForWorldAsync(window);
 
-        await world.HandleMapClickAsync(stack.Position, null, 1);
-        await world.HandleMapClickAsync(new WorldPosition(3, 3), null, 1);
-        await world.HandleMapClickAsync(new WorldPosition(3, 3), null, 1);
+        await world.HandleMapClickAsync(stack.Position, null, 1, avoidBattles: false);
+        await world.HandleMapClickAsync(new WorldPosition(3, 3), null, 1, avoidBattles: false);
+        await world.HandleMapClickAsync(new WorldPosition(3, 3), null, 1, avoidBattles: false);
 
         Assert.That(gameViewModel.TopScreen, Is.InstanceOf<AttackPromptViewModel>());
 
@@ -2125,9 +2125,9 @@ public sealed class VisualTests
 
         await WaitForWorldAsync(window);
 
-        await viewModel.HandleMapClickAsync(new WorldPosition(10, 14), null, 1);
+        await viewModel.HandleMapClickAsync(new WorldPosition(10, 14), null, 1, avoidBattles: false);
         viewModel.UpdateHover(new WorldPosition(13, 18), null);
-        await viewModel.HandleMapClickAsync(new WorldPosition(13, 18), null, 1);
+        await viewModel.HandleMapClickAsync(new WorldPosition(13, 18), null, 1, avoidBattles: false);
 
         await CaptureAsync(window);
     }
@@ -2161,7 +2161,7 @@ public sealed class VisualTests
 
         await WaitForWorldAsync(window);
 
-        await viewModel.HandleMapClickAsync(new WorldPosition(10, 14), null, 1);
+        await viewModel.HandleMapClickAsync(new WorldPosition(10, 14), null, 1, avoidBattles: false);
 
         await CaptureAsync(window);
 
@@ -2196,7 +2196,7 @@ public sealed class VisualTests
 
         WorldScreenView view = await WaitForWorldAsync(window);
 
-        await viewModel.HandleMapClickAsync(new WorldPosition(13, 18), null, 1);
+        await viewModel.HandleMapClickAsync(new WorldPosition(13, 18), null, 1, avoidBattles: false);
         view.Camera.LookAt(WorldTransform.ToWorldPoint(new WorldPosition(13, 18)));
 
         await viewModel.ActivateStackActionCommand.ExecuteAsync(new WorldStackAction.CreateRod(planter.Id));
@@ -2256,7 +2256,7 @@ public sealed class VisualTests
 
         WorldScreenView view = await WaitForWorldAsync(window);
 
-        await viewModel.HandleMapClickAsync(new WorldPosition(10, 14), null, 1);
+        await viewModel.HandleMapClickAsync(new WorldPosition(10, 14), null, 1, avoidBattles: false);
         view.Camera.LookAt(WorldTransform.ToWorldPoint(new WorldPosition(4, 6)));
 
         await SkipFramesAsync(1);
@@ -2304,7 +2304,7 @@ public sealed class VisualTests
 
         WorldScreenView view = await WaitForWorldAsync(window);
 
-        await viewModel.HandleMapClickAsync(new WorldPosition(10, 14), null, 1);
+        await viewModel.HandleMapClickAsync(new WorldPosition(10, 14), null, 1, avoidBattles: false);
         view.Camera.LookAt(WorldTransform.ToWorldPoint(new WorldPosition(4, 6)));
 
         await SkipFramesAsync(1);
@@ -2337,7 +2337,7 @@ public sealed class VisualTests
 
         WorldPlan plan = WorldPlan.For(gameModel.World.State);
         WorldStack stack = Assert.NotNull(plan.GetStackAt(new WorldPosition(10, 14)));
-        await gameModel.World.DispatchCommandAsync(new WorldMoveStackCommand(stack.Id, new WorldPosition(11, 14)));
+        await gameModel.World.DispatchCommandAsync(new WorldMoveStackCommand(stack.Id, new WorldPosition(11, 14), AvoidBattles: false));
 
         WorldScreenViewModel viewModel = new(gameModel, gameViewModel, new RandomProvider(0));
         gameViewModel.ShowScreen(viewModel);
@@ -4651,7 +4651,7 @@ public sealed class VisualTests
         WorldCapital capital = gameModel.Snapshot.WorldState.Fortifications.Values.OfType<WorldCapital>().First();
         WorldPlan plan = WorldPlan.For(gameModel.World.State);
         WorldStack stack = Assert.NotNull(plan.GetStackAt(capital.Entrance));
-        await gameModel.World.DispatchCommandAsync(new WorldMoveStackCommand(stack.Id, new WorldPosition(11, 14)));
+        await gameModel.World.DispatchCommandAsync(new WorldMoveStackCommand(stack.Id, new WorldPosition(11, 14), AvoidBattles: false));
 
         ManagementScreenViewModel management = new(
             gameModel,

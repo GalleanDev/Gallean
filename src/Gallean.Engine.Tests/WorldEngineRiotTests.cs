@@ -172,7 +172,7 @@ public sealed class WorldEngineRiotTests
 
         _ = engine.DispatchCommand(new WorldStartGameCommand());
 
-        engine.CheckCommand(new WorldMoveStackCommand(stack.Id, city.Entrance), [
+        engine.CheckCommand(new WorldMoveStackCommand(stack.Id, city.Entrance, AvoidBattles: false), [
             new WorldStackMovingEvent(stack.Id, new WorldPosition(4, 3), city.Entrance, WorldStackDirection.NorthWest, 2, [], null),
             new WorldFortificationEnteredEvent(new WorldStackId("stack"), new WorldFortificationId("city")),
             new WorldFortificationCapturingEvent(city.Id, defender.Id, attacker.Id, stack.Id),
@@ -231,7 +231,7 @@ public sealed class WorldEngineRiotTests
 
         _ = engine.DispatchCommand(new WorldStartGameCommand());
 
-        engine.CheckCommand(new WorldMoveStackCommand(stack.Id, city.Entrance), [
+        engine.CheckCommand(new WorldMoveStackCommand(stack.Id, city.Entrance, AvoidBattles: false), [
             new WorldStackMovingEvent(stack.Id, new WorldPosition(4, 3), city.Entrance, WorldStackDirection.NorthWest, 2, [], null),
             new WorldFortificationEnteredEvent(new WorldStackId("stack"), new WorldFortificationId("city")),
             new WorldFortificationCapturingEvent(city.Id, defender.Id, attacker.Id, stack.Id),
@@ -438,7 +438,7 @@ public sealed class WorldEngineRiotTests
             WorldCommandError.CityRioting);
 
         engine.CheckCommandError(
-            new WorldMoveStackCommand(stack.Id, new WorldPosition(1, 1)),
+            new WorldMoveStackCommand(stack.Id, new WorldPosition(1, 1), AvoidBattles: false),
             WorldCommandError.CityRioting);
     }
 
@@ -482,7 +482,7 @@ public sealed class WorldEngineRiotTests
             .Build();
 
         engine.CheckCommandError(
-            new WorldMoveStackCommand(stack.Id, city.Entrance),
+            new WorldMoveStackCommand(stack.Id, city.Entrance, AvoidBattles: false),
             WorldCommandError.CityRioting);
     }
 

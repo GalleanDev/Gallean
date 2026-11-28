@@ -58,7 +58,7 @@ public sealed class WorldEngineIllusionTests
         WorldState before = engine.State;
 
         engine.CheckCommand(
-            new WorldMoveStackCommand(stack.Id, illusionStack.Position),
+            new WorldMoveStackCommand(stack.Id, illusionStack.Position, AvoidBattles: false),
             [
                 new WorldStackMovingEvent(stack.Id, new WorldPosition(0, 0), new WorldPosition(1, 0), WorldStackDirection.SouthEast, 9, [new WorldPosition(2, 0)], illusionStack.Position),
                 new WorldStackMovedEvent(stack.Id, new WorldPosition(0, 0), new WorldPosition(1, 0), WorldStackDirection.SouthEast, 9, [new WorldPosition(2, 0)], illusionStack.Position),
@@ -141,7 +141,7 @@ public sealed class WorldEngineIllusionTests
         WorldState before = engine.State;
 
         engine.CheckCommand(
-            new WorldMoveStackCommand(stack.Id, illusionStack.Position),
+            new WorldMoveStackCommand(stack.Id, illusionStack.Position, AvoidBattles: false),
             [
                 new WorldStackDestroyedEvent(illusionStack.Id, new WorldUnitGroup.Stack(stack.Id), player1.Id),
                 new WorldStackMovementConsumedEvent(stack.Id, 3)
@@ -212,7 +212,7 @@ public sealed class WorldEngineIllusionTests
         _ = engine.DispatchCommand(new WorldStartGameCommand());
 
         WorldGetPathCommand.Result result = engine.CheckCommand(
-            new WorldGetPathCommand(stack.Id, illusionStack.Position),
+            new WorldGetPathCommand(stack.Id, illusionStack.Position, AvoidBattles: false),
             []);
 
         Assert.That(result, Is.EqualTo(new WorldGetPathCommand.Result(
@@ -278,7 +278,7 @@ public sealed class WorldEngineIllusionTests
         _ = engine.DispatchCommand(new WorldStartGameCommand());
 
         WorldGetPathCommand.Result result = engine.CheckCommand(
-            new WorldGetPathCommand(thiefStack.Id, illusionStack.Position),
+            new WorldGetPathCommand(thiefStack.Id, illusionStack.Position, AvoidBattles: false),
             []);
 
         Assert.That(result, Is.EqualTo(new WorldGetPathCommand.Result(
@@ -346,7 +346,7 @@ public sealed class WorldEngineIllusionTests
         WorldState before = engine.State;
 
         engine.CheckCommand(
-            new WorldMoveStackCommand(thiefStack.Id, illusionStack.Position),
+            new WorldMoveStackCommand(thiefStack.Id, illusionStack.Position, AvoidBattles: false),
             [
                 new WorldStackMovingEvent(thiefStack.Id, new WorldPosition(0, 0), new WorldPosition(1, 0), WorldStackDirection.SouthEast, 18, [new WorldPosition(2, 0)], illusionStack.Position),
                 new WorldStackMovedEvent(thiefStack.Id, new WorldPosition(0, 0), new WorldPosition(1, 0), WorldStackDirection.SouthEast, 18, [new WorldPosition(2, 0)], illusionStack.Position),
@@ -426,7 +426,7 @@ public sealed class WorldEngineIllusionTests
         WorldState before = engine.State;
 
         engine.CheckCommand(
-            new WorldMoveStackCommand(thiefStack.Id, illusionStack.Position),
+            new WorldMoveStackCommand(thiefStack.Id, illusionStack.Position, AvoidBattles: false),
             [
                 new WorldStackDestroyedEvent(illusionStack.Id, new WorldUnitGroup.Stack(thiefStack.Id), player1.Id),
                 new WorldStackMovementConsumedEvent(thiefStack.Id, 10)
@@ -497,7 +497,7 @@ public sealed class WorldEngineIllusionTests
         WorldState before = engine.State;
 
         engine.CheckCommand(
-            new WorldMoveStackCommand(thiefStack.Id, new WorldPosition(3, 1)),
+            new WorldMoveStackCommand(thiefStack.Id, new WorldPosition(3, 1), AvoidBattles: false),
             [
                 new WorldStackMovingEvent(thiefStack.Id, new WorldPosition(0, 1), new WorldPosition(1, 1), WorldStackDirection.SouthEast, 18, [], new WorldPosition(2, 0)),
                 new WorldStackMovedEvent(thiefStack.Id, new WorldPosition(0, 1), new WorldPosition(1, 1), WorldStackDirection.SouthEast, 18, [], new WorldPosition(2, 0)),
@@ -689,7 +689,7 @@ public sealed class WorldEngineIllusionTests
         WorldState before = engine.State;
 
         engine.CheckCommandError(
-            new WorldMoveStackCommand(illusionStack.Id, enemyStack.Position),
+            new WorldMoveStackCommand(illusionStack.Id, enemyStack.Position, AvoidBattles: false),
             WorldCommandError.IllusionAttackForbidden);
 
         Assert.That(engine.State, Is.EqualTo(before));
@@ -748,7 +748,7 @@ public sealed class WorldEngineIllusionTests
         WorldState before = engine.State;
 
         WorldGetPathCommand.Result path = engine.CheckCommand(
-            new WorldGetPathCommand(illusionStack.Id, new WorldPosition(3, 0)),
+            new WorldGetPathCommand(illusionStack.Id, new WorldPosition(3, 0), AvoidBattles: false),
             []);
 
         Assert.That(path, Is.EqualTo(new WorldGetPathCommand.Result(
@@ -762,7 +762,7 @@ public sealed class WorldEngineIllusionTests
             Encounter: null)));
 
         engine.CheckCommand(
-            new WorldMoveStackCommand(illusionStack.Id, new WorldPosition(3, 0)),
+            new WorldMoveStackCommand(illusionStack.Id, new WorldPosition(3, 0), AvoidBattles: false),
             [
                 new WorldStackMovingEvent(illusionStack.Id, new WorldPosition(0, 0), new WorldPosition(1, 0), WorldStackDirection.SouthEast, 13, [new WorldPosition(2, 0), new WorldPosition(3, 0)], null),
                 new WorldStackMovedEvent(illusionStack.Id, new WorldPosition(0, 0), new WorldPosition(1, 0), WorldStackDirection.SouthEast, 13, [new WorldPosition(2, 0), new WorldPosition(3, 0)], null),
@@ -839,7 +839,7 @@ public sealed class WorldEngineIllusionTests
         WorldState before = engine.State;
 
         engine.CheckCommandError(
-            new WorldMoveStackCommand(stack.Id, city.Entrance),
+            new WorldMoveStackCommand(stack.Id, city.Entrance, AvoidBattles: false),
             WorldCommandError.IllusionAttackForbidden);
 
         Assert.That(engine.State, Is.EqualTo(before));
@@ -896,7 +896,7 @@ public sealed class WorldEngineIllusionTests
         _ = engine.DispatchCommand(new WorldStartGameCommand());
 
         engine.CheckCommandError(
-            new WorldMoveStackCommand(stack.Id, city.Entrance),
+            new WorldMoveStackCommand(stack.Id, city.Entrance, AvoidBattles: false),
             WorldCommandError.FortificationCaptureForbidden);
     }
 

@@ -47,7 +47,7 @@ public sealed class BattleSessionTests
             .WithStack(defenderStack)
             .BuildSession();
 
-        WorldCommandResult moveResult = session.World.DispatchCommand(new WorldMoveStackCommand(attackerStack.Id, defenderStack.Position));
+        WorldCommandResult moveResult = session.World.DispatchCommand(new WorldMoveStackCommand(attackerStack.Id, defenderStack.Position, AvoidBattles: false));
         Assert.That(moveResult.Error, Is.Null);
 
         BattleSession battle = Assert.NotNull(session.Battle);
@@ -100,7 +100,7 @@ public sealed class BattleSessionTests
             .WithStack(defenderStack)
             .BuildSession();
 
-        WorldCommandResult moveResult = session.World.DispatchCommand(new WorldMoveStackCommand(attackerStack.Id, defenderStack.Position));
+        WorldCommandResult moveResult = session.World.DispatchCommand(new WorldMoveStackCommand(attackerStack.Id, defenderStack.Position, AvoidBattles: false));
         Assert.That(moveResult.Error, Is.Null);
 
         BattleUnitId attackerUnitId = new(0);

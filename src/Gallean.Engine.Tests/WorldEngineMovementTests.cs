@@ -33,7 +33,7 @@ public sealed class WorldEngineMovementTests
         _ = engine.DispatchCommand(new WorldStartGameCommand());
 
         engine.CheckCommand(
-            new WorldMoveStackCommand(new WorldStackId("Stack1"), new WorldPosition(0, 1)),
+            new WorldMoveStackCommand(new WorldStackId("Stack1"), new WorldPosition(0, 1), AvoidBattles: false),
             [
                 new WorldStackMovingEvent(StackId: new WorldStackId("Stack1"), SourcePosition: new WorldPosition(0, 0), TargetPosition: new WorldPosition(0, 1), NewDirection: WorldStackDirection.SouthWest, NewMovementPoints: 4, RemainingPath: [], null),
                 new WorldStackMovedEvent(StackId: new WorldStackId("Stack1"), SourcePosition: new WorldPosition(0, 0), TargetPosition: new WorldPosition(0, 1), NewDirection: WorldStackDirection.SouthWest, NewMovementPoints: 4, RemainingPath: [], null)
@@ -85,7 +85,7 @@ public sealed class WorldEngineMovementTests
         _ = engine.DispatchCommand(new WorldStartGameCommand());
 
         engine.CheckCommand(
-            new WorldMoveStackCommand(new WorldStackId("Stack1"), new WorldPosition(0, 1)),
+            new WorldMoveStackCommand(new WorldStackId("Stack1"), new WorldPosition(0, 1), AvoidBattles: false),
             [
                 new WorldStackMovingEvent(StackId: new WorldStackId("Stack1"), SourcePosition: new WorldPosition(0, 0), TargetPosition: new WorldPosition(0, 1), NewDirection: WorldStackDirection.SouthWest, NewMovementPoints: 2, RemainingPath: [], null),
                 new WorldStackMovedEvent(StackId: new WorldStackId("Stack1"), SourcePosition: new WorldPosition(0, 0), TargetPosition: new WorldPosition(0, 1), NewDirection: WorldStackDirection.SouthWest, NewMovementPoints: 2, RemainingPath: [], null)
@@ -132,7 +132,7 @@ public sealed class WorldEngineMovementTests
         _ = engine.DispatchCommand(new WorldStartGameCommand());
 
         engine.CheckCommand(
-            new WorldMoveStackCommand(stack.Id, new WorldPosition(2, 2)),
+            new WorldMoveStackCommand(stack.Id, new WorldPosition(2, 2), AvoidBattles: false),
             [
                 new WorldStackMovingEvent(stack.Id, new WorldPosition(1, 1), new WorldPosition(2, 2), WorldStackDirection.South, 0, [], null),
                 new WorldStackMovedEvent(stack.Id, new WorldPosition(1, 1), new WorldPosition(2, 2), WorldStackDirection.South, 0, [], null)
@@ -179,7 +179,7 @@ public sealed class WorldEngineMovementTests
         _ = engine.DispatchCommand(new WorldStartGameCommand());
 
         engine.CheckCommand(
-            new WorldMoveStackCommand(new WorldStackId("Stack1"), new WorldPosition(1, 0)),
+            new WorldMoveStackCommand(new WorldStackId("Stack1"), new WorldPosition(1, 0), AvoidBattles: false),
             [
                 new WorldStackMovingEvent(StackId: new WorldStackId("Stack1"), SourcePosition: new WorldPosition(0, 0), TargetPosition: new WorldPosition(1, 0), NewDirection: WorldStackDirection.SouthEast, NewMovementPoints: 0, RemainingPath: [], null),
                 new WorldStackMovedEvent(StackId: new WorldStackId("Stack1"), SourcePosition: new WorldPosition(0, 0), TargetPosition: new WorldPosition(1, 0), NewDirection: WorldStackDirection.SouthEast, NewMovementPoints: 0, RemainingPath: [], null)
@@ -187,7 +187,7 @@ public sealed class WorldEngineMovementTests
         );
 
         engine.CheckCommandError(
-            new WorldMoveStackCommand(new WorldStackId("Stack1"), new WorldPosition(2, 0)),
+            new WorldMoveStackCommand(new WorldStackId("Stack1"), new WorldPosition(2, 0), AvoidBattles: false),
             WorldCommandError.InsufficientMovement
         );
     }
@@ -231,7 +231,7 @@ public sealed class WorldEngineMovementTests
 
         _ = engine.DispatchCommand(new WorldStartGameCommand());
 
-        _ = engine.DispatchCommand(new WorldMoveStackCommand(new WorldStackId("s1"), new WorldPosition(0, 1)));
+        _ = engine.DispatchCommand(new WorldMoveStackCommand(new WorldStackId("s1"), new WorldPosition(0, 1), AvoidBattles: false));
 
         Assert.That(TestHelpers.SerializeFogOfWar(engine.State.Players[new WorldPlayerId(1)].FogOfWar), Is.EqualTo([
             "....?",
@@ -273,7 +273,7 @@ public sealed class WorldEngineMovementTests
         _ = engine.DispatchCommand(new WorldStartGameCommand());
 
         engine.CheckCommand(
-            new WorldMoveStackCommand(new WorldStackId("Stack1"), new WorldPosition(0, 2)),
+            new WorldMoveStackCommand(new WorldStackId("Stack1"), new WorldPosition(0, 2), AvoidBattles: false),
             [
                 new WorldStackMovingEvent(new WorldStackId("Stack1"), new WorldPosition(0, 0), new WorldPosition(0, 1), WorldStackDirection.SouthWest, 2, [new WorldPosition(0, 2)], null),
                 new WorldStackMovedEvent(new WorldStackId("Stack1"), new WorldPosition(0, 0), new WorldPosition(0, 1), WorldStackDirection.SouthWest, 2, [new WorldPosition(0, 2)], null),
@@ -322,7 +322,7 @@ public sealed class WorldEngineMovementTests
         _ = engine.DispatchCommand(new WorldStartGameCommand());
 
         engine.CheckCommandError(
-            new WorldMoveStackCommand(new WorldStackId("Stack1"), new WorldPosition(0, 1)),
+            new WorldMoveStackCommand(new WorldStackId("Stack1"), new WorldPosition(0, 1), AvoidBattles: false),
             WorldCommandError.TargetOutOfBounds
         );
     }
@@ -363,7 +363,7 @@ public sealed class WorldEngineMovementTests
         _ = engine.DispatchCommand(new WorldStartGameCommand());
 
         engine.CheckCommand(
-            new WorldMoveStackCommand(new WorldStackId("Stack1"), new WorldPosition(2, 0)),
+            new WorldMoveStackCommand(new WorldStackId("Stack1"), new WorldPosition(2, 0), AvoidBattles: false),
             [
                 new WorldStackMovingEvent(new WorldStackId("Stack1"), new WorldPosition(0, 0), new WorldPosition(1, 1), WorldStackDirection.South, 2, [new WorldPosition(2, 0)], null),
                 new WorldStackMovedEvent(new WorldStackId("Stack1"), new WorldPosition(0, 0), new WorldPosition(1, 1), WorldStackDirection.South, 2, [new WorldPosition(2, 0)], null),
@@ -447,7 +447,7 @@ public sealed class WorldEngineMovementTests
                     Defender: new BattleSideModifiers(ExperiencePercent: 0, AccuracyBonus: 0, RandomDamageBonus: 0, CanRetreat: false)),
                 TestHelpers.SimpleBattleInfo());
 
-        engine.CheckCommand(new WorldMoveStackCommand(stack.Id, city.Entrance), [
+        engine.CheckCommand(new WorldMoveStackCommand(stack.Id, city.Entrance, AvoidBattles: false), [
             new WorldStackMovementConsumedEvent(stack.Id, 3),
             new WorldFortificationBattleStartedEvent(stack.Id, city.Id, city.Entrance, expectedBattleState)
         ]);
@@ -518,12 +518,12 @@ public sealed class WorldEngineMovementTests
         _ = engine.DispatchCommand(new WorldStartGameCommand());
 
         engine.CheckCommandError(
-            new WorldMoveStackCommand(new WorldStackId("Stack1"), new WorldPosition(1, 0)),
+            new WorldMoveStackCommand(new WorldStackId("Stack1"), new WorldPosition(1, 0), AvoidBattles: false),
             WorldCommandError.TargetOccupied
         );
 
         engine.CheckCommandError(
-            new WorldMoveStackCommand(new WorldStackId("Stack1"), new WorldPosition(0, 1)),
+            new WorldMoveStackCommand(new WorldStackId("Stack1"), new WorldPosition(0, 1), AvoidBattles: false),
             WorldCommandError.TargetOccupied
         );
     }
@@ -560,7 +560,7 @@ public sealed class WorldEngineMovementTests
         _ = engine.DispatchCommand(new WorldStartGameCommand());
 
         engine.CheckCommand(
-            new WorldMoveStackCommand(new WorldStackId("Stack1"), new WorldPosition(0, 2)),
+            new WorldMoveStackCommand(new WorldStackId("Stack1"), new WorldPosition(0, 2), AvoidBattles: false),
             [
                 new WorldStackMovingEvent(new WorldStackId("Stack1"), new WorldPosition(0, 0), new WorldPosition(0, 1), WorldStackDirection.SouthWest, 0, [], null),
                 new WorldStackMovedEvent(new WorldStackId("Stack1"), new WorldPosition(0, 0), new WorldPosition(0, 1), WorldStackDirection.SouthWest, 0, [], null)
@@ -611,7 +611,7 @@ public sealed class WorldEngineMovementTests
         _ = engine.DispatchCommand(new WorldStartGameCommand());
 
         engine.CheckCommandError(
-            new WorldMoveStackCommand(new WorldStackId("Stack1"), new WorldPosition(1, 0)),
+            new WorldMoveStackCommand(new WorldStackId("Stack1"), new WorldPosition(1, 0), AvoidBattles: false),
             WorldCommandError.TargetUnpassable
         );
     }
@@ -652,17 +652,17 @@ public sealed class WorldEngineMovementTests
         _ = engine.DispatchCommand(new WorldStartGameCommand());
 
         engine.CheckCommandError(
-            new WorldMoveStackCommand(new WorldStackId("Stack1"), new WorldPosition(3, 2)),
+            new WorldMoveStackCommand(new WorldStackId("Stack1"), new WorldPosition(3, 2), AvoidBattles: false),
             WorldCommandError.TargetUnpassable
         );
 
         engine.CheckCommandError(
-            new WorldMoveStackCommand(new WorldStackId("Stack1"), new WorldPosition(2, 1)),
+            new WorldMoveStackCommand(new WorldStackId("Stack1"), new WorldPosition(2, 1), AvoidBattles: false),
             WorldCommandError.TargetUnpassable
         );
 
         engine.CheckCommand(
-            new WorldMoveStackCommand(new WorldStackId("Stack1"), new WorldPosition(2, 0)),
+            new WorldMoveStackCommand(new WorldStackId("Stack1"), new WorldPosition(2, 0), AvoidBattles: false),
             [
                 new WorldStackMovingEvent(new WorldStackId("Stack1"), new WorldPosition(0, 0), new WorldPosition(1, 0), WorldStackDirection.SouthEast, 2, [new WorldPosition(2, 0)], null),
                 new WorldStackMovedEvent(new WorldStackId("Stack1"), new WorldPosition(0, 0), new WorldPosition(1, 0), WorldStackDirection.SouthEast, 2, [new WorldPosition(2, 0)], null),
@@ -741,7 +741,7 @@ public sealed class WorldEngineMovementTests
             .Build(BattleModifiers.None, TestHelpers.SimpleBattleInfo());
 
         engine.CheckCommand(
-            new WorldMoveStackCommand(stack.Id, enemyStack.Position),
+            new WorldMoveStackCommand(stack.Id, enemyStack.Position, AvoidBattles: false),
             [
                 new WorldStackMovementConsumedEvent(stack.Id, 3),
                 new WorldStackBattleStartedEvent(stack.Id, enemyStack.Id, enemyStack.Position, expectedBattleState, IsDuel: false)
@@ -790,7 +790,7 @@ public sealed class WorldEngineMovementTests
         _ = engine.DispatchCommand(new WorldStartGameCommand());
 
         WorldGetPathCommand.Result result = engine.CheckCommand(
-            new WorldGetPathCommand(new WorldStackId("Stack1"), new WorldPosition(0, 2)),
+            new WorldGetPathCommand(new WorldStackId("Stack1"), new WorldPosition(0, 2), AvoidBattles: false),
             []);
 
         Assert.That(result, Is.EqualTo(new WorldGetPathCommand.Result(
@@ -835,7 +835,7 @@ public sealed class WorldEngineMovementTests
         _ = engine.DispatchCommand(new WorldStartGameCommand());
 
         engine.CheckCommandError(
-            new WorldGetPathCommand(new WorldStackId("Stack1"), new WorldPosition(2, 1)),
+            new WorldGetPathCommand(new WorldStackId("Stack1"), new WorldPosition(2, 1), AvoidBattles: false),
             WorldCommandError.PathNotFound);
     }
 
@@ -877,7 +877,7 @@ public sealed class WorldEngineMovementTests
         _ = engine.DispatchCommand(new WorldStartGameCommand());
 
         WorldGetPathCommand.Result result = engine.CheckCommand(
-            new WorldGetPathCommand(stack.Id, enemyStack.Position),
+            new WorldGetPathCommand(stack.Id, enemyStack.Position, AvoidBattles: false),
             []);
 
         Assert.That(result, Is.EqualTo(new WorldGetPathCommand.Result(
@@ -928,7 +928,7 @@ public sealed class WorldEngineMovementTests
         _ = engine.DispatchCommand(new WorldStartGameCommand());
 
         WorldGetPathCommand.Result result = engine.CheckCommand(
-            new WorldGetPathCommand(stack.Id, enemyStack.Position),
+            new WorldGetPathCommand(stack.Id, enemyStack.Position, AvoidBattles: false),
             []);
 
         Assert.That(result, Is.EqualTo(new WorldGetPathCommand.Result(
@@ -992,7 +992,7 @@ public sealed class WorldEngineMovementTests
         _ = engine.DispatchCommand(new WorldStartGameCommand());
 
         WorldGetPathCommand.Result result = engine.CheckCommand(
-            new WorldGetPathCommand(stack.Id, city.Entrance),
+            new WorldGetPathCommand(stack.Id, city.Entrance, AvoidBattles: false),
             []);
 
         Assert.That(result, Is.EqualTo(new WorldGetPathCommand.Result(
@@ -1051,7 +1051,7 @@ public sealed class WorldEngineMovementTests
         _ = engine.DispatchCommand(new WorldStartGameCommand());
 
         WorldGetPathCommand.Result result = engine.CheckCommand(
-            new WorldGetPathCommand(stack.Id, capital.Entrance),
+            new WorldGetPathCommand(stack.Id, capital.Entrance, AvoidBattles: false),
             []);
 
         Assert.That(result, Is.EqualTo(new WorldGetPathCommand.Result(
@@ -1096,7 +1096,7 @@ public sealed class WorldEngineMovementTests
         _ = engine.DispatchCommand(new WorldStartGameCommand());
 
         engine.CheckCommandError(
-            new WorldMoveStackCommand(new WorldStackId("Stack1"), new WorldPosition(2, 1)),
+            new WorldMoveStackCommand(new WorldStackId("Stack1"), new WorldPosition(2, 1), AvoidBattles: false),
             WorldCommandError.PathNotFound
         );
     }
@@ -1136,11 +1136,11 @@ public sealed class WorldEngineMovementTests
         _ = engine.DispatchCommand(new WorldStartGameCommand());
 
         engine.CheckCommandError(
-            new WorldMoveStackCommand(stack.Id, new WorldPosition(2, 2)),
+            new WorldMoveStackCommand(stack.Id, new WorldPosition(2, 2), AvoidBattles: false),
             WorldCommandError.PathNotFound);
 
         engine.CheckCommand(
-            new WorldMoveStackCommand(stack.Id, capital.Entrance),
+            new WorldMoveStackCommand(stack.Id, capital.Entrance, AvoidBattles: false),
             [
                 new WorldStackMovingEvent(stack.Id, new WorldPosition(5, 5), capital.Entrance, WorldStackDirection.North, 10, [], null),
                 new WorldFortificationEnteredEvent(new WorldStackId("stack"), new WorldFortificationId("capital")),
@@ -1189,11 +1189,11 @@ public sealed class WorldEngineMovementTests
         _ = engine.DispatchCommand(new WorldStartGameCommand());
 
         engine.CheckCommandError(
-            new WorldMoveStackCommand(stack.Id, new WorldPosition(2, 2)),
+            new WorldMoveStackCommand(stack.Id, new WorldPosition(2, 2), AvoidBattles: false),
             WorldCommandError.PathNotFound);
 
         engine.CheckCommand(
-            new WorldMoveStackCommand(stack.Id, ruin.Entrance),
+            new WorldMoveStackCommand(stack.Id, ruin.Entrance, AvoidBattles: false),
             [
                 new WorldStackMovingEvent(stack.Id, new WorldPosition(5, 5), ruin.Entrance, WorldStackDirection.North, 8, [], null),
                 new WorldFortificationEnteredEvent(new WorldStackId("stack"), new WorldFortificationId("ruin")),
@@ -1240,7 +1240,7 @@ public sealed class WorldEngineMovementTests
         _ = engine.DispatchCommand(new WorldStartGameCommand());
 
         engine.CheckCommand(
-            new WorldMoveStackCommand(stack.Id, new WorldPosition(1, 3)),
+            new WorldMoveStackCommand(stack.Id, new WorldPosition(1, 3), AvoidBattles: false),
             [
                 new WorldStackMovingEvent(stack.Id, new WorldPosition(3, 1), new WorldPosition(3, 2), WorldStackDirection.SouthWest, 8, [new WorldPosition(2, 3), new WorldPosition(1, 3)], null),
                 new WorldStackMovedEvent(stack.Id, new WorldPosition(3, 1), new WorldPosition(3, 2), WorldStackDirection.SouthWest, 8, [new WorldPosition(2, 3), new WorldPosition(1, 3)], null),
@@ -1301,11 +1301,11 @@ public sealed class WorldEngineMovementTests
         _ = engine.DispatchCommand(new WorldStartGameCommand());
 
         engine.CheckCommandError(
-            new WorldMoveStackCommand(stack.Id, new WorldPosition(1, 1)),
+            new WorldMoveStackCommand(stack.Id, new WorldPosition(1, 1), AvoidBattles: false),
             WorldCommandError.PathNotFound);
 
         engine.CheckCommand(
-            new WorldMoveStackCommand(stack.Id, site.Entrance),
+            new WorldMoveStackCommand(stack.Id, site.Entrance, AvoidBattles: false),
             [
                 new WorldStackMovingEvent(stack.Id, new WorldPosition(4, 4), new WorldPosition(3, 3), WorldStackDirection.North, 8, [], site.Entrance),
                 new WorldStackMovedEvent(stack.Id, new WorldPosition(4, 4), new WorldPosition(3, 3), WorldStackDirection.North, 8, [], site.Entrance),
@@ -1364,7 +1364,7 @@ public sealed class WorldEngineMovementTests
         _ = engine.DispatchCommand(new WorldStartGameCommand());
 
         engine.CheckCommand(
-            new WorldMoveStackCommand(stack.Id, site.Entrance),
+            new WorldMoveStackCommand(stack.Id, site.Entrance, AvoidBattles: false),
             [
                 new WorldSiteVisitedEvent(stack.Id, site.Id)
             ]);
@@ -1415,7 +1415,7 @@ public sealed class WorldEngineMovementTests
         _ = engine.DispatchCommand(new WorldStartGameCommand());
 
         engine.CheckCommand(
-            new WorldMoveStackCommand(stack.Id, site.Entrance),
+            new WorldMoveStackCommand(stack.Id, site.Entrance, AvoidBattles: false),
             [
                 new WorldStackMovingEvent(stack.Id, new WorldPosition(4, 4), new WorldPosition(3, 3), WorldStackDirection.North, 0, [], site.Entrance),
                 new WorldStackMovedEvent(stack.Id, new WorldPosition(4, 4), new WorldPosition(3, 3), WorldStackDirection.North, 0, [], site.Entrance),
@@ -1476,7 +1476,7 @@ public sealed class WorldEngineMovementTests
         _ = engine.DispatchCommand(new WorldStartGameCommand());
 
         engine.CheckCommand(
-            new WorldMoveStackCommand(stack.Id, new WorldPosition(1, 3)),
+            new WorldMoveStackCommand(stack.Id, new WorldPosition(1, 3), AvoidBattles: false),
             [
                 new WorldStackMovingEvent(stack.Id, new WorldPosition(3, 1), new WorldPosition(3, 2), WorldStackDirection.SouthWest, 8, [new WorldPosition(2, 3), new WorldPosition(1, 3)], null),
                 new WorldStackMovedEvent(stack.Id, new WorldPosition(3, 1), new WorldPosition(3, 2), WorldStackDirection.SouthWest, 8, [new WorldPosition(2, 3), new WorldPosition(1, 3)], null),
@@ -1547,7 +1547,7 @@ public sealed class WorldEngineMovementTests
         _ = engine.DispatchCommand(new WorldStartGameCommand());
 
         engine.CheckCommand(
-            new WorldMoveStackCommand(stack.Id, new WorldPosition(1, 4)),
+            new WorldMoveStackCommand(stack.Id, new WorldPosition(1, 4), AvoidBattles: false),
             [
                 new WorldStackMovingEvent(stack.Id, new WorldPosition(0, 4), new WorldPosition(1, 4), WorldStackDirection.SouthEast, 8, [], null),
                 new WorldStackMovedEvent(stack.Id, new WorldPosition(0, 4), new WorldPosition(1, 4), WorldStackDirection.SouthEast, 8, [], null)
@@ -1562,14 +1562,14 @@ public sealed class WorldEngineMovementTests
                 TestHelpers.SimpleBattleInfo());
 
         engine.CheckCommand(
-            new WorldMoveStackCommand(stack.Id, new WorldPosition(2, 4)),
+            new WorldMoveStackCommand(stack.Id, new WorldPosition(2, 4), AvoidBattles: false),
             [
                 new WorldStackMovingEvent(stack.Id, new WorldPosition(1, 4), new WorldPosition(2, 4), WorldStackDirection.SouthEast, 6, [], null),
                 new WorldStackMovedEvent(stack.Id, new WorldPosition(1, 4), new WorldPosition(2, 4), WorldStackDirection.SouthEast, 6, [], null)
             ]);
 
         engine.CheckCommand(
-            new WorldMoveStackCommand(stack.Id, city.Entrance),
+            new WorldMoveStackCommand(stack.Id, city.Entrance, AvoidBattles: false),
             [
                 new WorldStackMovementConsumedEvent(stack.Id, 1),
                 new WorldFortificationBattleStartedEvent(stack.Id, city.Id, city.Entrance, expectedBattleState)
@@ -1618,7 +1618,7 @@ public sealed class WorldEngineMovementTests
         _ = engine.DispatchCommand(new WorldStartGameCommand());
 
         engine.CheckCommand(
-            new WorldMoveStackCommand(stack.Id, city.Entrance),
+            new WorldMoveStackCommand(stack.Id, city.Entrance, AvoidBattles: false),
             [
                 new WorldStackMovingEvent(stack.Id, new WorldPosition(5, 3), new WorldPosition(4, 2), WorldStackDirection.North, 4, [city.Entrance], null),
                 new WorldStackMovedEvent(stack.Id, new WorldPosition(5, 3), new WorldPosition(4, 2), WorldStackDirection.North, 4, [city.Entrance], null),
@@ -1674,7 +1674,7 @@ public sealed class WorldEngineMovementTests
         _ = engine.DispatchCommand(new WorldStartGameCommand());
 
         engine.CheckCommand(
-            new WorldMoveStackCommand(stack.Id, new WorldPosition(5, 2)),
+            new WorldMoveStackCommand(stack.Id, new WorldPosition(5, 2), AvoidBattles: false),
             [
                 new WorldStackMovingEvent(stack.Id, new WorldPosition(4, 4), new WorldPosition(5, 3), WorldStackDirection.East, 6, [new WorldPosition(5, 2)], null),
                 new WorldFortificationExitedEvent(new WorldStackId("stack"), new WorldFortificationId("capital")),
@@ -1735,7 +1735,7 @@ public sealed class WorldEngineMovementTests
             .Build();
 
         engine.CheckCommand(
-            new WorldMoveStackCommand(stack.Id, city.Entrance),
+            new WorldMoveStackCommand(stack.Id, city.Entrance, AvoidBattles: false),
             [
                 new WorldStackMovingEvent(stack.Id, new WorldPosition(3, 4), city.Entrance, WorldStackDirection.NorthEast, 0, [], null),
                 new WorldFortificationEnteredEvent(new WorldStackId("stack"), new WorldFortificationId("city")),
@@ -1794,7 +1794,7 @@ public sealed class WorldEngineMovementTests
             .Build();
 
         engine.CheckCommand(
-            new WorldMoveStackCommand(stack.Id, new WorldPosition(4, 4)),
+            new WorldMoveStackCommand(stack.Id, new WorldPosition(4, 4), AvoidBattles: false),
             [
                 new WorldStackMovingEvent(stack.Id, city.Entrance, new WorldPosition(4, 4), WorldStackDirection.South, 0, [], null),
                 new WorldFortificationExitedEvent(new WorldStackId("stack"), new WorldFortificationId("city")),
@@ -1860,7 +1860,7 @@ public sealed class WorldEngineMovementTests
             .Build();
 
         engine.CheckCommandError(
-            new WorldMoveStackCommand(stack.Id, city.Entrance),
+            new WorldMoveStackCommand(stack.Id, city.Entrance, AvoidBattles: false),
             WorldCommandError.InsufficientMovement);
     }
 
@@ -1903,7 +1903,7 @@ public sealed class WorldEngineMovementTests
         _ = engine.DispatchCommand(new WorldStartGameCommand());
 
         engine.CheckCommand(
-            new WorldMoveStackCommand(stack.Id, bag.Position),
+            new WorldMoveStackCommand(stack.Id, bag.Position, AvoidBattles: false),
             [
                 new WorldStackMovingEvent(stack.Id, new WorldPosition(0, 0), new WorldPosition(1, 0), WorldStackDirection.SouthEast, 4, [], bag.Position),
                 new WorldStackMovedEvent(stack.Id, new WorldPosition(0, 0), new WorldPosition(1, 0), WorldStackDirection.SouthEast, 4, [], bag.Position),
@@ -1963,7 +1963,7 @@ public sealed class WorldEngineMovementTests
         _ = engine.DispatchCommand(new WorldStartGameCommand());
 
         engine.CheckCommand(
-            new WorldMoveStackCommand(stack.Id, bag.Position),
+            new WorldMoveStackCommand(stack.Id, bag.Position, AvoidBattles: false),
             [
                 new WorldBagPickedUpEvent(stack.Id, bag.Id, new WorldInventory([bagItem]))
             ]);
@@ -2018,7 +2018,7 @@ public sealed class WorldEngineMovementTests
         _ = engine.DispatchCommand(new WorldStartGameCommand());
 
         engine.CheckCommand(
-            new WorldMoveStackCommand(stack.Id, new WorldPosition(2, 0)),
+            new WorldMoveStackCommand(stack.Id, new WorldPosition(2, 0), AvoidBattles: false),
             [
                 new WorldStackMovingEvent(stack.Id, new WorldPosition(0, 0), new WorldPosition(1, 1), WorldStackDirection.South, 4, [new WorldPosition(2, 0)], null),
                 new WorldStackMovedEvent(stack.Id, new WorldPosition(0, 0), new WorldPosition(1, 1), WorldStackDirection.South, 4, [new WorldPosition(2, 0)], null),
@@ -2088,7 +2088,7 @@ public sealed class WorldEngineMovementTests
         _ = engine.DispatchCommand(new WorldStartGameCommand());
 
         engine.CheckCommand(
-            new WorldMoveStackCommand(stack.Id, bag.Position),
+            new WorldMoveStackCommand(stack.Id, bag.Position, AvoidBattles: false),
             [
                 new WorldStackMovingEvent(stack.Id, new WorldPosition(0, 0), new WorldPosition(1, 0), WorldStackDirection.SouthEast, 4, [], bag.Position),
                 new WorldStackMovedEvent(stack.Id, new WorldPosition(0, 0), new WorldPosition(1, 0), WorldStackDirection.SouthEast, 4, [], bag.Position),
@@ -2165,7 +2165,7 @@ public sealed class WorldEngineMovementTests
             .Build(BattleModifiers.None, TestHelpers.SimpleBattleInfo());
 
         engine.CheckCommand(
-            new WorldMoveStackCommand(stack.Id, bag.Position),
+            new WorldMoveStackCommand(stack.Id, bag.Position, AvoidBattles: false),
             [
                 new WorldStackMovingEvent(stack.Id, new WorldPosition(0, 0), new WorldPosition(1, 0), WorldStackDirection.SouthEast, 4, [], enemyStack.Position),
                 new WorldStackMovedEvent(stack.Id, new WorldPosition(0, 0), new WorldPosition(1, 0), WorldStackDirection.SouthEast, 4, [], enemyStack.Position),
@@ -2221,11 +2221,11 @@ public sealed class WorldEngineMovementTests
         _ = engine.DispatchCommand(new WorldStartGameCommand());
 
         engine.CheckCommandError(
-            new WorldMoveStackCommand(stack.Id, rod.Position),
+            new WorldMoveStackCommand(stack.Id, rod.Position, AvoidBattles: false),
             WorldCommandError.PathNotFound);
 
         engine.CheckCommand(
-            new WorldMoveStackCommand(stack.Id, new WorldPosition(2, 0)),
+            new WorldMoveStackCommand(stack.Id, new WorldPosition(2, 0), AvoidBattles: false),
             [
                 new WorldStackMovingEvent(stack.Id, new WorldPosition(0, 0), new WorldPosition(1, 1), WorldStackDirection.South, 4, [new WorldPosition(2, 0)], null),
                 new WorldStackMovedEvent(stack.Id, new WorldPosition(0, 0), new WorldPosition(1, 1), WorldStackDirection.South, 4, [new WorldPosition(2, 0)], null),
@@ -2273,7 +2273,7 @@ public sealed class WorldEngineMovementTests
         _ = engine.DispatchCommand(new WorldStartGameCommand());
 
         engine.CheckCommand(
-            new WorldMoveStackCommand(stack.Id, new WorldPosition(0, 1)),
+            new WorldMoveStackCommand(stack.Id, new WorldPosition(0, 1), AvoidBattles: false),
             [
                 new WorldStackMovingEvent(stack.Id, new WorldPosition(0, 0), new WorldPosition(0, 1), WorldStackDirection.SouthWest, 4, [], null),
                 new WorldStackMovedEvent(stack.Id, new WorldPosition(0, 0), new WorldPosition(0, 1), WorldStackDirection.SouthWest, 4, [], null)
@@ -2355,7 +2355,7 @@ public sealed class WorldEngineMovementTests
         _ = engine.DispatchCommand(new WorldStartGameCommand());
 
         engine.CheckCommand(
-            new WorldMoveStackCommand(mover.Id, new WorldPosition(2, 0)),
+            new WorldMoveStackCommand(mover.Id, new WorldPosition(2, 0), AvoidBattles: false),
             [
                 new WorldStackMovingEvent(mover.Id, new WorldPosition(0, 0), new WorldPosition(1, 1), WorldStackDirection.South, 2, [new WorldPosition(2, 0)], null),
                 new WorldStackMovedEvent(mover.Id, new WorldPosition(0, 0), new WorldPosition(1, 1), WorldStackDirection.South, 2, [new WorldPosition(2, 0)], null),
@@ -2412,7 +2412,7 @@ public sealed class WorldEngineMovementTests
         _ = engine.DispatchCommand(new WorldStartGameCommand());
 
         engine.CheckCommandError(
-            new WorldMoveStackCommand(mover.Id, new WorldPosition(2, 0)),
+            new WorldMoveStackCommand(mover.Id, new WorldPosition(2, 0), AvoidBattles: false),
             WorldCommandError.PathNotFound
         );
     }
@@ -2456,7 +2456,7 @@ public sealed class WorldEngineMovementTests
         _ = engine.DispatchCommand(new WorldStartGameCommand());
 
         engine.CheckCommand(
-            new WorldMoveStackCommand(new WorldStackId("s1"), new WorldPosition(3, 1)),
+            new WorldMoveStackCommand(new WorldStackId("s1"), new WorldPosition(3, 1), AvoidBattles: false),
             [
                 new WorldStackMovingEvent(new WorldStackId("s1"), new WorldPosition(0, 1), new WorldPosition(1, 1), WorldStackDirection.SouthEast, 8, [new WorldPosition(2, 1), new WorldPosition(3, 1)], null),
                 new WorldFogRevealedEvent(new WorldPlayerId(1), [new WorldPosition(2, 0), new WorldPosition(2, 2)]),
@@ -2520,7 +2520,7 @@ public sealed class WorldEngineMovementTests
         _ = engine.DispatchCommand(new WorldStartGameCommand());
 
         WorldGetPathCommand.Result result = engine.CheckCommand(
-            new WorldGetPathCommand(stack.Id, new WorldPosition(4, 1)),
+            new WorldGetPathCommand(stack.Id, new WorldPosition(4, 1), AvoidBattles: false),
             []);
 
         Assert.That(result, Is.EqualTo(new WorldGetPathCommand.Result(
@@ -2571,10 +2571,10 @@ public sealed class WorldEngineMovementTests
             .Build();
 
         _ = engine.DispatchCommand(new WorldStartGameCommand());
-        _ = engine.DispatchCommand(new WorldMoveStackCommand(stack.Id, new WorldPosition(3, 0)));
+        _ = engine.DispatchCommand(new WorldMoveStackCommand(stack.Id, new WorldPosition(3, 0), AvoidBattles: false));
 
         WorldGetPathCommand.Result result = engine.CheckCommand(
-            new WorldGetPathCommand(stack.Id, enemyStack.Position),
+            new WorldGetPathCommand(stack.Id, enemyStack.Position, AvoidBattles: false),
             []);
 
         Assert.That(result, Is.EqualTo(new WorldGetPathCommand.Result(
@@ -2625,7 +2625,7 @@ public sealed class WorldEngineMovementTests
         _ = engine.DispatchCommand(new WorldStartGameCommand());
 
         WorldGetPathCommand.Result result = engine.CheckCommand(
-            new WorldGetPathCommand(stack.Id, enemyStack.Position),
+            new WorldGetPathCommand(stack.Id, enemyStack.Position, AvoidBattles: false),
             []);
 
         Assert.That(result, Is.EqualTo(new WorldGetPathCommand.Result(
@@ -2641,7 +2641,7 @@ public sealed class WorldEngineMovementTests
             null)));
 
         engine.CheckCommand(
-            new WorldMoveStackCommand(stack.Id, enemyStack.Position),
+            new WorldMoveStackCommand(stack.Id, enemyStack.Position, AvoidBattles: false),
             [
                 new WorldStackMovingEvent(stack.Id, new WorldPosition(0, 0), new WorldPosition(1, 0), WorldStackDirection.SouthEast, 0, [], null),
                 new WorldStackMovedEvent(stack.Id, new WorldPosition(0, 0), new WorldPosition(1, 0), WorldStackDirection.SouthEast, 0, [], null)
@@ -2684,12 +2684,12 @@ public sealed class WorldEngineMovementTests
 
         _ = engine.DispatchCommand(new WorldStartGameCommand());
 
-        engine.CheckCommandError(new WorldMoveStackCommand(otherStack.Id, new WorldPosition(2, 1)), WorldCommandError.StackNotFound);
+        engine.CheckCommandError(new WorldMoveStackCommand(otherStack.Id, new WorldPosition(2, 1), AvoidBattles: false), WorldCommandError.StackNotFound);
 
         _ = engine.DispatchCommand(new WorldEndTurnCommand());
 
         engine.CheckCommand(
-            new WorldMoveStackCommand(otherStack.Id, new WorldPosition(2, 1)),
+            new WorldMoveStackCommand(otherStack.Id, new WorldPosition(2, 1), AvoidBattles: false),
             [
                 new WorldStackMovingEvent(otherStack.Id, new WorldPosition(2, 2), new WorldPosition(2, 1), WorldStackDirection.NorthEast, 4, [], null),
                 new WorldStackMovedEvent(otherStack.Id, new WorldPosition(2, 2), new WorldPosition(2, 1), WorldStackDirection.NorthEast, 4, [], null)
@@ -2732,7 +2732,7 @@ public sealed class WorldEngineMovementTests
 
         _ = engine.DispatchCommand(new WorldStartGameCommand());
 
-        engine.CheckCommandError(new WorldGetPathCommand(otherStack.Id, new WorldPosition(2, 1)), WorldCommandError.StackNotFound);
+        engine.CheckCommandError(new WorldGetPathCommand(otherStack.Id, new WorldPosition(2, 1), AvoidBattles: false), WorldCommandError.StackNotFound);
     }
 
     [Test]
@@ -2767,7 +2767,7 @@ public sealed class WorldEngineMovementTests
             .WithStack(stack)
             .Build();
 
-        engine.CheckCommandError(new WorldMoveStackCommand(stack.Id, new WorldPosition(3, 0)), WorldCommandError.PathNotFound);
+        engine.CheckCommandError(new WorldMoveStackCommand(stack.Id, new WorldPosition(3, 0), AvoidBattles: false), WorldCommandError.PathNotFound);
     }
 
     [Test]
@@ -2803,7 +2803,7 @@ public sealed class WorldEngineMovementTests
             .WithStack(stack)
             .Build();
 
-        engine.CheckCommandError(new WorldAiMoveStackCommand(stack.Id, new WorldPosition(3, 0)), WorldCommandError.PathNotFound);
+        engine.CheckCommandError(new WorldAiMoveStackCommand(stack.Id, new WorldPosition(3, 0), AvoidBattles: false), WorldCommandError.PathNotFound);
     }
 
     [Test]
@@ -2843,7 +2843,7 @@ public sealed class WorldEngineMovementTests
             .Build();
 
         engine.CheckCommand(
-            new WorldAiMoveStackCommand(stack.Id, new WorldPosition(3, 0)),
+            new WorldAiMoveStackCommand(stack.Id, new WorldPosition(3, 0), AvoidBattles: false),
             [
                 new WorldStackMovingEvent(stack.Id, new WorldPosition(0, 0), new WorldPosition(1, 0), WorldStackDirection.SouthEast, 8, [new WorldPosition(2, 0), new WorldPosition(3, 0)], null),
                 new WorldFogRevealedEvent(player.Id, [new WorldPosition(2, 0)]),
@@ -2893,7 +2893,7 @@ public sealed class WorldEngineMovementTests
             .WithStack(stack)
             .Build();
 
-        engine.CheckCommandError(new WorldMoveStackCommand(stack.Id, new WorldPosition(3, 0)), WorldCommandError.PathNotFound);
+        engine.CheckCommandError(new WorldMoveStackCommand(stack.Id, new WorldPosition(3, 0), AvoidBattles: false), WorldCommandError.PathNotFound);
     }
 
     [Test]
@@ -2939,7 +2939,7 @@ public sealed class WorldEngineMovementTests
         _ = engine.DispatchCommand(new WorldStartGameCommand());
 
         engine.CheckCommand(
-            new WorldMoveStackCommand(thiefStack.Id, enemyStack.Position),
+            new WorldMoveStackCommand(thiefStack.Id, enemyStack.Position, AvoidBattles: false),
             [
                 new WorldStackMovingEvent(thiefStack.Id, new WorldPosition(0, 0), new WorldPosition(1, 0), WorldStackDirection.SouthEast, 18, [new WorldPosition(2, 0)], null),
                 new WorldStackMovedEvent(thiefStack.Id, new WorldPosition(0, 0), new WorldPosition(1, 0), WorldStackDirection.SouthEast, 18, [new WorldPosition(2, 0)], null),
@@ -3004,7 +3004,7 @@ public sealed class WorldEngineMovementTests
         WorldState before = engine.State;
 
         engine.CheckCommand(
-            new WorldMoveStackCommand(thiefStack.Id, new WorldPosition(4, 1)),
+            new WorldMoveStackCommand(thiefStack.Id, new WorldPosition(4, 1), AvoidBattles: false),
             [
                 new WorldStackMovingEvent(thiefStack.Id, new WorldPosition(0, 1), new WorldPosition(1, 1), WorldStackDirection.SouthEast, 18, [], null),
                 new WorldStackMovedEvent(thiefStack.Id, new WorldPosition(0, 1), new WorldPosition(1, 1), WorldStackDirection.SouthEast, 18, [], null)
@@ -3067,7 +3067,7 @@ public sealed class WorldEngineMovementTests
         WorldState before = engine.State;
 
         engine.CheckCommand(
-            new WorldMoveStackCommand(thiefStack.Id, new WorldPosition(3, 1)),
+            new WorldMoveStackCommand(thiefStack.Id, new WorldPosition(3, 1), AvoidBattles: false),
             [
                 new WorldStackMovingEvent(thiefStack.Id, new WorldPosition(1, 1), new WorldPosition(2, 1), WorldStackDirection.SouthEast, 18, [], null),
                 new WorldStackMovedEvent(thiefStack.Id, new WorldPosition(1, 1), new WorldPosition(2, 1), WorldStackDirection.SouthEast, 18, [], null),
@@ -3134,7 +3134,7 @@ public sealed class WorldEngineMovementTests
             .Build(BattleModifiers.None, TestHelpers.SimpleBattleInfo());
 
         engine.CheckCommand(
-            new WorldMoveStackCommand(thiefStack.Id, enemyStack.Position),
+            new WorldMoveStackCommand(thiefStack.Id, enemyStack.Position, AvoidBattles: false),
             [
                 new WorldStackMovementConsumedEvent(thiefStack.Id, 10),
                 new WorldStackBattleStartedEvent(thiefStack.Id, enemyStack.Id, enemyStack.Position, expectedBattleState, IsDuel: false)
@@ -3190,7 +3190,7 @@ public sealed class WorldEngineMovementTests
         _ = engine.DispatchCommand(new WorldStartGameCommand());
 
         WorldGetPathCommand.Result result = engine.CheckCommand(
-            new WorldGetPathCommand(thiefStack.Id, enemyStack.Position),
+            new WorldGetPathCommand(thiefStack.Id, enemyStack.Position, AvoidBattles: false),
             []);
 
         Assert.That(result, Is.EqualTo(new WorldGetPathCommand.Result(
@@ -3249,7 +3249,7 @@ public sealed class WorldEngineMovementTests
         _ = engine.DispatchCommand(new WorldStartGameCommand());
 
         WorldGetPathCommand.Result result = engine.CheckCommand(
-            new WorldGetPathCommand(thiefStack.Id, enemyStack.Position),
+            new WorldGetPathCommand(thiefStack.Id, enemyStack.Position, AvoidBattles: false),
             []);
 
         Assert.That(result, Is.EqualTo(new WorldGetPathCommand.Result(
@@ -3316,7 +3316,7 @@ public sealed class WorldEngineMovementTests
         _ = engine.DispatchCommand(new WorldStartGameCommand());
 
         WorldGetPathCommand.Result result = engine.CheckCommand(
-            new WorldGetPathCommand(thiefStack.Id, friendlyStack.Position),
+            new WorldGetPathCommand(thiefStack.Id, friendlyStack.Position, AvoidBattles: false),
             []);
 
         Assert.That(result, Is.EqualTo(new WorldGetPathCommand.Result(
@@ -3367,7 +3367,7 @@ public sealed class WorldEngineMovementTests
         _ = engine.DispatchCommand(new WorldStartGameCommand());
 
         WorldGetPathCommand.Result result = engine.CheckCommand(
-            new WorldGetPathCommand(stack.Id, bag.Position),
+            new WorldGetPathCommand(stack.Id, bag.Position, AvoidBattles: false),
             []);
 
         Assert.That(result, Is.EqualTo(new WorldGetPathCommand.Result(
@@ -3413,7 +3413,7 @@ public sealed class WorldEngineMovementTests
         _ = engine.DispatchCommand(new WorldStartGameCommand());
 
         WorldGetPathCommand.Result result = engine.CheckCommand(
-            new WorldGetPathCommand(stack.Id, bag.Position),
+            new WorldGetPathCommand(stack.Id, bag.Position, AvoidBattles: false),
             []);
 
         Assert.That(result, Is.EqualTo(new WorldGetPathCommand.Result(
@@ -3464,7 +3464,7 @@ public sealed class WorldEngineMovementTests
         _ = engine.DispatchCommand(new WorldStartGameCommand());
 
         WorldGetPathCommand.Result result = engine.CheckCommand(
-            new WorldGetPathCommand(stack.Id, site.Entrance),
+            new WorldGetPathCommand(stack.Id, site.Entrance, AvoidBattles: false),
             []);
 
         Assert.That(result, Is.EqualTo(new WorldGetPathCommand.Result(
@@ -3515,7 +3515,7 @@ public sealed class WorldEngineMovementTests
         _ = engine.DispatchCommand(new WorldStartGameCommand());
 
         WorldGetPathCommand.Result result = engine.CheckCommand(
-            new WorldGetPathCommand(stack.Id, site.Entrance),
+            new WorldGetPathCommand(stack.Id, site.Entrance, AvoidBattles: false),
             []);
 
         Assert.That(result, Is.EqualTo(new WorldGetPathCommand.Result(
@@ -3566,7 +3566,7 @@ public sealed class WorldEngineMovementTests
         _ = engine.DispatchCommand(new WorldStartGameCommand());
 
         WorldGetPathCommand.Result result = engine.CheckCommand(
-            new WorldGetPathCommand(stack.Id, site.Entrance),
+            new WorldGetPathCommand(stack.Id, site.Entrance, AvoidBattles: false),
             []);
 
         Assert.That(result, Is.EqualTo(new WorldGetPathCommand.Result(
@@ -3618,7 +3618,7 @@ public sealed class WorldEngineMovementTests
         _ = engine.DispatchCommand(new WorldStartGameCommand());
 
         WorldGetPathCommand.Result result = engine.CheckCommand(
-            new WorldGetPathCommand(stack.Id, city.Entrance),
+            new WorldGetPathCommand(stack.Id, city.Entrance, AvoidBattles: false),
             []);
 
         Assert.That(result, Is.EqualTo(new WorldGetPathCommand.Result(
@@ -3668,7 +3668,7 @@ public sealed class WorldEngineMovementTests
         _ = engine.DispatchCommand(new WorldStartGameCommand());
 
         WorldGetPathCommand.Result result = engine.CheckCommand(
-            new WorldGetPathCommand(stack.Id, city.Entrance),
+            new WorldGetPathCommand(stack.Id, city.Entrance, AvoidBattles: false),
             []);
 
         Assert.That(result, Is.EqualTo(new WorldGetPathCommand.Result(
@@ -3721,7 +3721,7 @@ public sealed class WorldEngineMovementTests
         _ = engine.DispatchCommand(new WorldStartGameCommand());
 
         WorldGetPathCommand.Result result = engine.CheckCommand(
-            new WorldGetPathCommand(stack.Id, city.Entrance),
+            new WorldGetPathCommand(stack.Id, city.Entrance, AvoidBattles: false),
             []);
 
         Assert.That(result, Is.EqualTo(new WorldGetPathCommand.Result(
@@ -3770,7 +3770,7 @@ public sealed class WorldEngineMovementTests
         _ = engine.DispatchCommand(new WorldStartGameCommand());
 
         WorldGetPathCommand.Result result = engine.CheckCommand(
-            new WorldGetPathCommand(stack.Id, ruin.Entrance),
+            new WorldGetPathCommand(stack.Id, ruin.Entrance, AvoidBattles: false),
             []);
 
         Assert.That(result, Is.EqualTo(new WorldGetPathCommand.Result(
@@ -3829,7 +3829,7 @@ public sealed class WorldEngineMovementTests
         _ = engine.DispatchCommand(new WorldStartGameCommand());
 
         WorldGetPathCommand.Result result = engine.CheckCommand(
-            new WorldGetPathCommand(stack.Id, city.Entrance),
+            new WorldGetPathCommand(stack.Id, city.Entrance, AvoidBattles: false),
             []);
 
         Assert.That(result, Is.EqualTo(new WorldGetPathCommand.Result(
@@ -3894,7 +3894,7 @@ public sealed class WorldEngineMovementTests
             .Build(BattleModifiers.None, TestHelpers.SimpleBattleInfo());
 
         engine.CheckCommand(
-            new WorldMoveStackCommand(stack.Id, enemyStack.Position),
+            new WorldMoveStackCommand(stack.Id, enemyStack.Position, AvoidBattles: false),
             [
                 new WorldStackMovementConsumedEvent(stack.Id, 3),
                 new WorldStackBattleStartedEvent(stack.Id, enemyStack.Id, enemyStack.Position, expectedBattleState, IsDuel: false)
@@ -3959,7 +3959,7 @@ public sealed class WorldEngineMovementTests
         WorldState before = engine.State;
 
         engine.CheckCommand(
-            new WorldMoveStackCommand(stack.Id, new WorldPosition(4, 5)),
+            new WorldMoveStackCommand(stack.Id, new WorldPosition(4, 5), AvoidBattles: false),
             [
                 new WorldStackMovingEvent(stack.Id, new WorldPosition(4, 0), new WorldPosition(4, 1), WorldStackDirection.SouthWest, 18, [new WorldPosition(4, 2), new WorldPosition(4, 3), new WorldPosition(4, 4), new WorldPosition(4, 5)], null),
                 new WorldStackMovedEvent(stack.Id, new WorldPosition(4, 0), new WorldPosition(4, 1), WorldStackDirection.SouthWest, 18, [new WorldPosition(4, 2), new WorldPosition(4, 3), new WorldPosition(4, 4), new WorldPosition(4, 5)], null),
@@ -4033,7 +4033,7 @@ public sealed class WorldEngineMovementTests
         _ = engine.DispatchCommand(new WorldStartGameCommand());
 
         WorldGetPathCommand.Result result = engine.CheckCommand(
-            new WorldGetPathCommand(stack.Id, new WorldPosition(4, 1)),
+            new WorldGetPathCommand(stack.Id, new WorldPosition(4, 1), AvoidBattles: false),
             []);
 
         Assert.That(result, Is.EqualTo(new WorldGetPathCommand.Result(
@@ -4095,7 +4095,7 @@ public sealed class WorldEngineMovementTests
         _ = engine.DispatchCommand(new WorldStartGameCommand());
 
         WorldGetPathCommand.Result result = engine.CheckCommand(
-            new WorldGetPathCommand(stack.Id, new WorldPosition(4, 1)),
+            new WorldGetPathCommand(stack.Id, new WorldPosition(4, 1), AvoidBattles: false),
             []);
 
         Assert.That(result, Is.EqualTo(new WorldGetPathCommand.Result(
@@ -4108,5 +4108,297 @@ public sealed class WorldEngineMovementTests
             ]),
             new WorldPath([]),
             null)));
+    }
+
+    [Test]
+    public void GetPathAvoidBattlesTest()
+    {
+        WorldMap map = TestHelpers.BuildMap([
+            ".....",
+            ".....",
+            ".....",
+            "....."
+        ]);
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map);
+        WorldPlayer enemyPlayer = TestHelpers.SimplePlayer(new WorldPlayerId(2), WorldRace.Heretic, map);
+        UnitDefinition leader = TestHelpers.SimpleLeaderDefinition(
+            TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
+            movementPoints: 20, leadership: 6);
+        WorldStack stack = TestHelpers.SimpleStack(
+            new WorldStackId("Stack1"),
+            player.Id,
+            new WorldPosition(0, 0),
+            TestHelpers.SingleUnitGrid(new WorldUnitId("leader"), leader),
+            movementPoints: 20);
+        WorldStack guard = TestHelpers.SimpleStack(
+            new WorldStackId("Stack2"),
+            enemyPlayer.Id,
+            new WorldPosition(2, 0),
+            TestHelpers.SingleUnitGrid(new WorldUnitId("leader2"), leader),
+            movementPoints: 20);
+
+        WorldEngine engine = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(leader)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithDefinition(TestHelpers.SimpleLord(enemyPlayer.LordId, enemyPlayer.Race, LordCategory.Warrior))
+            .WithPlayer(enemyPlayer)
+            .WithSubrace(TestHelpers.NeutralSubrace)
+            .WithStack(stack)
+            .WithStack(guard)
+            .Build();
+
+        _ = engine.DispatchCommand(new WorldStartGameCommand());
+
+        WorldGetPathCommand.Result result = engine.CheckCommand(
+            new WorldGetPathCommand(stack.Id, new WorldPosition(4, 0), AvoidBattles: true),
+            []);
+
+        Assert.That(result, Is.EqualTo(new WorldGetPathCommand.Result(
+            new WorldPath(
+            [
+                new WorldPathSegment(new WorldPosition(0, 0), new WorldPosition(0, 1), 2, Turn: 0),
+                new WorldPathSegment(new WorldPosition(0, 1), new WorldPosition(1, 2), 2, Turn: 0),
+                new WorldPathSegment(new WorldPosition(1, 2), new WorldPosition(2, 2), 2, Turn: 0),
+                new WorldPathSegment(new WorldPosition(2, 2), new WorldPosition(3, 2), 2, Turn: 0),
+                new WorldPathSegment(new WorldPosition(3, 2), new WorldPosition(4, 1), 2, Turn: 0),
+                new WorldPathSegment(new WorldPosition(4, 1), new WorldPosition(4, 0), 2, Turn: 0)
+            ]),
+            new WorldPath([]),
+            null)));
+    }
+
+    [Test]
+    public void GetPathAvoidBattlesNoPathTest()
+    {
+        WorldMap map = TestHelpers.BuildMap([
+            "^^^^^",
+            ".....",
+            ".....",
+            "^^^^^"
+        ]);
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map);
+        WorldPlayer enemyPlayer = TestHelpers.SimplePlayer(new WorldPlayerId(2), WorldRace.Heretic, map);
+        UnitDefinition leader = TestHelpers.SimpleLeaderDefinition(
+            TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
+            movementPoints: 20, leadership: 6);
+        WorldStack stack = TestHelpers.SimpleStack(
+            new WorldStackId("Stack1"),
+            player.Id,
+            new WorldPosition(0, 1),
+            TestHelpers.SingleUnitGrid(new WorldUnitId("leader"), leader),
+            movementPoints: 20);
+        WorldStack guard = TestHelpers.SimpleStack(
+            new WorldStackId("Stack2"),
+            enemyPlayer.Id,
+            new WorldPosition(2, 1),
+            TestHelpers.SingleUnitGrid(new WorldUnitId("leader2"), leader),
+            movementPoints: 20);
+
+        WorldEngine engine = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(leader)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithDefinition(TestHelpers.SimpleLord(enemyPlayer.LordId, enemyPlayer.Race, LordCategory.Warrior))
+            .WithPlayer(enemyPlayer)
+            .WithSubrace(TestHelpers.NeutralSubrace)
+            .WithStack(stack)
+            .WithStack(guard)
+            .Build();
+
+        _ = engine.DispatchCommand(new WorldStartGameCommand());
+
+        engine.CheckCommandError(
+            new WorldGetPathCommand(stack.Id, new WorldPosition(4, 1), AvoidBattles: true),
+            WorldCommandError.PathNotFound);
+    }
+
+    [Test]
+    public void GetPathAvoidBattlesToEnemyTest()
+    {
+        WorldMap map = TestHelpers.BuildMap([
+            ".....",
+            ".....",
+            ".....",
+            "....."
+        ]);
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map);
+        WorldPlayer enemyPlayer = TestHelpers.SimplePlayer(new WorldPlayerId(2), WorldRace.Heretic, map);
+        UnitDefinition leader = TestHelpers.SimpleLeaderDefinition(
+            TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
+            movementPoints: 20, leadership: 6);
+        WorldStack stack = TestHelpers.SimpleStack(
+            new WorldStackId("Stack1"),
+            player.Id,
+            new WorldPosition(0, 0),
+            TestHelpers.SingleUnitGrid(new WorldUnitId("leader"), leader),
+            movementPoints: 20);
+        WorldStack guard = TestHelpers.SimpleStack(
+            new WorldStackId("Stack2"),
+            enemyPlayer.Id,
+            new WorldPosition(2, 0),
+            TestHelpers.SingleUnitGrid(new WorldUnitId("leader2"), leader),
+            movementPoints: 20);
+        WorldStack enemy = TestHelpers.SimpleStack(
+            new WorldStackId("Stack3"),
+            enemyPlayer.Id,
+            new WorldPosition(4, 0),
+            TestHelpers.SingleUnitGrid(new WorldUnitId("leader3"), leader),
+            movementPoints: 20);
+
+        WorldEngine engine = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(leader)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithDefinition(TestHelpers.SimpleLord(enemyPlayer.LordId, enemyPlayer.Race, LordCategory.Warrior))
+            .WithPlayer(enemyPlayer)
+            .WithSubrace(TestHelpers.NeutralSubrace)
+            .WithStack(stack)
+            .WithStack(guard)
+            .WithStack(enemy)
+            .Build();
+
+        _ = engine.DispatchCommand(new WorldStartGameCommand());
+
+        WorldGetPathCommand.Result result = engine.CheckCommand(
+            new WorldGetPathCommand(stack.Id, enemy.Position, AvoidBattles: true),
+            []);
+
+        Assert.That(result, Is.EqualTo(new WorldGetPathCommand.Result(
+            new WorldPath(
+            [
+                new WorldPathSegment(new WorldPosition(0, 0), new WorldPosition(0, 1), 2, Turn: 0),
+                new WorldPathSegment(new WorldPosition(0, 1), new WorldPosition(1, 2), 2, Turn: 0),
+                new WorldPathSegment(new WorldPosition(1, 2), new WorldPosition(2, 2), 2, Turn: 0),
+                new WorldPathSegment(new WorldPosition(2, 2), new WorldPosition(3, 2), 2, Turn: 0),
+                new WorldPathSegment(new WorldPosition(3, 2), new WorldPosition(4, 1), 2, Turn: 0)
+            ]),
+            new WorldPath(
+                [new WorldPathSegment(new WorldPosition(4, 1), new WorldPosition(4, 0), 2, Turn: 0)]),
+            new WorldPathEncounter.Battle(new WorldPosition(4, 0)))));
+    }
+
+    [Test]
+    public void MoveAvoidBattlesTest()
+    {
+        WorldMap map = TestHelpers.BuildMap([
+            ".....",
+            ".....",
+            ".....",
+            "....."
+        ]);
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map);
+        WorldPlayer enemyPlayer = TestHelpers.SimplePlayer(new WorldPlayerId(2), WorldRace.Heretic, map);
+        UnitDefinition leader = TestHelpers.SimpleLeaderDefinition(
+            TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
+            movementPoints: 20, leadership: 6);
+        WorldStack stack = TestHelpers.SimpleStack(
+            new WorldStackId("Stack1"),
+            player.Id,
+            new WorldPosition(0, 0),
+            TestHelpers.SingleUnitGrid(new WorldUnitId("leader"), leader),
+            movementPoints: 20);
+        WorldStack guard = TestHelpers.SimpleStack(
+            new WorldStackId("Stack2"),
+            enemyPlayer.Id,
+            new WorldPosition(2, 0),
+            TestHelpers.SingleUnitGrid(new WorldUnitId("leader2"), leader),
+            movementPoints: 20);
+
+        WorldEngine engine = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(leader)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithDefinition(TestHelpers.SimpleLord(enemyPlayer.LordId, enemyPlayer.Race, LordCategory.Warrior))
+            .WithPlayer(enemyPlayer)
+            .WithSubrace(TestHelpers.NeutralSubrace)
+            .WithStack(stack)
+            .WithStack(guard)
+            .Build();
+
+        _ = engine.DispatchCommand(new WorldStartGameCommand());
+
+        engine.CheckCommand(
+            new WorldMoveStackCommand(stack.Id, new WorldPosition(4, 0), AvoidBattles: true),
+            [
+                new WorldStackMovingEvent(stack.Id, new WorldPosition(0, 0), new WorldPosition(0, 1), WorldStackDirection.SouthWest, 18, [new WorldPosition(1, 2), new WorldPosition(2, 2), new WorldPosition(3, 2), new WorldPosition(4, 1), new WorldPosition(4, 0)], null),
+                new WorldStackMovedEvent(stack.Id, new WorldPosition(0, 0), new WorldPosition(0, 1), WorldStackDirection.SouthWest, 18, [new WorldPosition(1, 2), new WorldPosition(2, 2), new WorldPosition(3, 2), new WorldPosition(4, 1), new WorldPosition(4, 0)], null),
+                new WorldStackMovingEvent(stack.Id, new WorldPosition(0, 1), new WorldPosition(1, 2), WorldStackDirection.South, 16, [new WorldPosition(2, 2), new WorldPosition(3, 2), new WorldPosition(4, 1), new WorldPosition(4, 0)], null),
+                new WorldStackMovedEvent(stack.Id, new WorldPosition(0, 1), new WorldPosition(1, 2), WorldStackDirection.South, 16, [new WorldPosition(2, 2), new WorldPosition(3, 2), new WorldPosition(4, 1), new WorldPosition(4, 0)], null),
+                new WorldStackMovingEvent(stack.Id, new WorldPosition(1, 2), new WorldPosition(2, 2), WorldStackDirection.SouthEast, 14, [new WorldPosition(3, 2), new WorldPosition(4, 1), new WorldPosition(4, 0)], null),
+                new WorldStackMovedEvent(stack.Id, new WorldPosition(1, 2), new WorldPosition(2, 2), WorldStackDirection.SouthEast, 14, [new WorldPosition(3, 2), new WorldPosition(4, 1), new WorldPosition(4, 0)], null),
+                new WorldStackMovingEvent(stack.Id, new WorldPosition(2, 2), new WorldPosition(3, 2), WorldStackDirection.SouthEast, 12, [new WorldPosition(4, 1), new WorldPosition(4, 0)], null),
+                new WorldStackMovedEvent(stack.Id, new WorldPosition(2, 2), new WorldPosition(3, 2), WorldStackDirection.SouthEast, 12, [new WorldPosition(4, 1), new WorldPosition(4, 0)], null),
+                new WorldStackMovingEvent(stack.Id, new WorldPosition(3, 2), new WorldPosition(4, 1), WorldStackDirection.East, 10, [new WorldPosition(4, 0)], null),
+                new WorldStackMovedEvent(stack.Id, new WorldPosition(3, 2), new WorldPosition(4, 1), WorldStackDirection.East, 10, [new WorldPosition(4, 0)], null),
+                new WorldStackMovingEvent(stack.Id, new WorldPosition(4, 1), new WorldPosition(4, 0), WorldStackDirection.NorthEast, 8, [], null),
+                new WorldStackMovedEvent(stack.Id, new WorldPosition(4, 1), new WorldPosition(4, 0), WorldStackDirection.NorthEast, 8, [], null)
+            ]);
+    }
+
+    [Test]
+    public void AiMoveAvoidBattlesTest()
+    {
+        WorldMap map = TestHelpers.BuildMap([
+            ".....",
+            ".....",
+            ".....",
+            "....."
+        ]);
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map) with { IsAi = true };
+        WorldPlayer enemyPlayer = TestHelpers.SimplePlayer(new WorldPlayerId(2), WorldRace.Heretic, map);
+        UnitDefinition leader = TestHelpers.SimpleLeaderDefinition(
+            TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
+            movementPoints: 20, leadership: 6);
+        WorldStack stack = TestHelpers.SimpleStack(
+            new WorldStackId("Stack1"),
+            player.Id,
+            new WorldPosition(0, 0),
+            TestHelpers.SingleUnitGrid(new WorldUnitId("leader"), leader),
+            movementPoints: 20);
+        WorldStack guard = TestHelpers.SimpleStack(
+            new WorldStackId("Stack2"),
+            enemyPlayer.Id,
+            new WorldPosition(2, 0),
+            TestHelpers.SingleUnitGrid(new WorldUnitId("leader2"), leader),
+            movementPoints: 20);
+
+        WorldEngine engine = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(leader)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithDefinition(TestHelpers.SimpleLord(enemyPlayer.LordId, enemyPlayer.Race, LordCategory.Warrior))
+            .WithPlayer(enemyPlayer)
+            .WithSubrace(TestHelpers.NeutralSubrace)
+            .WithStack(stack)
+            .WithStack(guard)
+            .Build();
+
+        engine.CheckCommand(
+            new WorldAiMoveStackCommand(stack.Id, new WorldPosition(4, 0), AvoidBattles: true),
+            [
+                new WorldStackMovingEvent(stack.Id, new WorldPosition(0, 0), new WorldPosition(0, 1), WorldStackDirection.SouthWest, 18, [new WorldPosition(1, 2), new WorldPosition(2, 2), new WorldPosition(3, 2), new WorldPosition(4, 1), new WorldPosition(4, 0)], null),
+                new WorldStackMovedEvent(stack.Id, new WorldPosition(0, 0), new WorldPosition(0, 1), WorldStackDirection.SouthWest, 18, [new WorldPosition(1, 2), new WorldPosition(2, 2), new WorldPosition(3, 2), new WorldPosition(4, 1), new WorldPosition(4, 0)], null),
+                new WorldStackMovingEvent(stack.Id, new WorldPosition(0, 1), new WorldPosition(1, 2), WorldStackDirection.South, 16, [new WorldPosition(2, 2), new WorldPosition(3, 2), new WorldPosition(4, 1), new WorldPosition(4, 0)], null),
+                new WorldStackMovedEvent(stack.Id, new WorldPosition(0, 1), new WorldPosition(1, 2), WorldStackDirection.South, 16, [new WorldPosition(2, 2), new WorldPosition(3, 2), new WorldPosition(4, 1), new WorldPosition(4, 0)], null),
+                new WorldStackMovingEvent(stack.Id, new WorldPosition(1, 2), new WorldPosition(2, 2), WorldStackDirection.SouthEast, 14, [new WorldPosition(3, 2), new WorldPosition(4, 1), new WorldPosition(4, 0)], null),
+                new WorldStackMovedEvent(stack.Id, new WorldPosition(1, 2), new WorldPosition(2, 2), WorldStackDirection.SouthEast, 14, [new WorldPosition(3, 2), new WorldPosition(4, 1), new WorldPosition(4, 0)], null),
+                new WorldStackMovingEvent(stack.Id, new WorldPosition(2, 2), new WorldPosition(3, 2), WorldStackDirection.SouthEast, 12, [new WorldPosition(4, 1), new WorldPosition(4, 0)], null),
+                new WorldStackMovedEvent(stack.Id, new WorldPosition(2, 2), new WorldPosition(3, 2), WorldStackDirection.SouthEast, 12, [new WorldPosition(4, 1), new WorldPosition(4, 0)], null),
+                new WorldStackMovingEvent(stack.Id, new WorldPosition(3, 2), new WorldPosition(4, 1), WorldStackDirection.East, 10, [new WorldPosition(4, 0)], null),
+                new WorldStackMovedEvent(stack.Id, new WorldPosition(3, 2), new WorldPosition(4, 1), WorldStackDirection.East, 10, [new WorldPosition(4, 0)], null),
+                new WorldStackMovingEvent(stack.Id, new WorldPosition(4, 1), new WorldPosition(4, 0), WorldStackDirection.NorthEast, 8, [], null),
+                new WorldStackMovedEvent(stack.Id, new WorldPosition(4, 1), new WorldPosition(4, 0), WorldStackDirection.NorthEast, 8, [], null)
+            ]);
     }
 }

@@ -52,7 +52,7 @@ public sealed class WorldEngineScenarioEventStackTests
         _ = engine.DispatchCommand(new WorldStartGameCommand());
 
         engine.CheckCommand(
-            new WorldMoveStackCommand(stack.Id, new WorldPosition(1, 1)),
+            new WorldMoveStackCommand(stack.Id, new WorldPosition(1, 1), AvoidBattles: false),
             [
                 new WorldStackMovingEvent(stack.Id, new WorldPosition(2, 2), new WorldPosition(1, 1), WorldStackDirection.North, 4, [], null),
                 new WorldStackMovedEvent(stack.Id, new WorldPosition(2, 2), new WorldPosition(1, 1), WorldStackDirection.North, 4, [], null)
@@ -112,7 +112,7 @@ public sealed class WorldEngineScenarioEventStackTests
         _ = engine.DispatchCommand(new WorldStartGameCommand());
 
         engine.CheckCommand(
-            new WorldMoveStackCommand(stack.Id, new WorldPosition(1, 1)),
+            new WorldMoveStackCommand(stack.Id, new WorldPosition(1, 1), AvoidBattles: false),
             [
                 new WorldStackMovingEvent(stack.Id, new WorldPosition(2, 2), new WorldPosition(1, 1), WorldStackDirection.North, 4, [], null),
                 new WorldStackMovedEvent(stack.Id, new WorldPosition(2, 2), new WorldPosition(1, 1), WorldStackDirection.North, 4, [], null),
@@ -196,7 +196,7 @@ public sealed class WorldEngineScenarioEventStackTests
             .Build();
 
         _ = engine.DispatchCommand(new WorldStartGameCommand());
-        _ = engine.DispatchCommand(new WorldMoveStackCommand(scout.Id, new WorldPosition(2, 1)));
+        _ = engine.DispatchCommand(new WorldMoveStackCommand(scout.Id, new WorldPosition(2, 1), AvoidBattles: false));
 
         Assert.That(engine.State, Is.EqualTo(
             engine.State with
@@ -277,7 +277,7 @@ public sealed class WorldEngineScenarioEventStackTests
             .Build();
 
         _ = engine.DispatchCommand(new WorldStartGameCommand());
-        _ = engine.DispatchCommand(new WorldMoveStackCommand(scout.Id, new WorldPosition(2, 1)));
+        _ = engine.DispatchCommand(new WorldMoveStackCommand(scout.Id, new WorldPosition(2, 1), AvoidBattles: false));
 
         Assert.That(engine.State, Is.EqualTo(
             engine.State with
@@ -361,7 +361,7 @@ public sealed class WorldEngineScenarioEventStackTests
             .Build();
 
         _ = engine.DispatchCommand(new WorldStartGameCommand());
-        _ = engine.DispatchCommand(new WorldMoveStackCommand(scout.Id, new WorldPosition(2, 1)));
+        _ = engine.DispatchCommand(new WorldMoveStackCommand(scout.Id, new WorldPosition(2, 1), AvoidBattles: false));
 
         Assert.That(engine.State, Is.EqualTo(
             engine.State with
@@ -2240,7 +2240,7 @@ public sealed class WorldEngineScenarioEventStackTests
             .Build();
 
         _ = engine.DispatchCommand(new WorldStartGameCommand());
-        _ = engine.DispatchCommand(new WorldMoveStackCommand(scout.Id, new WorldPosition(5, 4)));
+        _ = engine.DispatchCommand(new WorldMoveStackCommand(scout.Id, new WorldPosition(5, 4), AvoidBattles: false));
 
         Assert.That(engine.State, Is.EqualTo(
             engine.State with
@@ -2315,7 +2315,7 @@ public sealed class WorldEngineScenarioEventStackTests
             .Build();
 
         _ = engine.DispatchCommand(new WorldStartGameCommand());
-        _ = engine.DispatchCommand(new WorldMoveStackCommand(scout.Id, new WorldPosition(6, 5)));
+        _ = engine.DispatchCommand(new WorldMoveStackCommand(scout.Id, new WorldPosition(6, 5), AvoidBattles: false));
 
         Assert.That(engine.State, Is.EqualTo(
             engine.State with
@@ -2404,7 +2404,7 @@ public sealed class WorldEngineScenarioEventStackTests
             .Build();
 
         _ = engine.DispatchCommand(new WorldStartGameCommand());
-        _ = engine.DispatchCommand(new WorldMoveStackCommand(scout.Id, new WorldPosition(5, 4)));
+        _ = engine.DispatchCommand(new WorldMoveStackCommand(scout.Id, new WorldPosition(5, 4), AvoidBattles: false));
 
         Assert.That(engine.State, Is.EqualTo(
             engine.State with

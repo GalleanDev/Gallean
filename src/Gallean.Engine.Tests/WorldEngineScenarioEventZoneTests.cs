@@ -47,7 +47,7 @@ public sealed class WorldEngineScenarioEventZoneTests
         _ = engine.DispatchCommand(new WorldStartGameCommand());
 
         engine.CheckCommand(
-            new WorldMoveStackCommand(stack.Id, new WorldPosition(0, 1)),
+            new WorldMoveStackCommand(stack.Id, new WorldPosition(0, 1), AvoidBattles: false),
             [
                 new WorldStackMovingEvent(stack.Id, new WorldPosition(0, 0), new WorldPosition(0, 1), WorldStackDirection.SouthWest, 4, [], null),
                 new WorldStackMovedEvent(stack.Id, new WorldPosition(0, 0), new WorldPosition(0, 1), WorldStackDirection.SouthWest, 4, [], null),
@@ -121,7 +121,7 @@ public sealed class WorldEngineScenarioEventZoneTests
         _ = engine.DispatchCommand(new WorldStartGameCommand());
 
         engine.CheckCommand(
-            new WorldMoveStackCommand(stack.Id, new WorldPosition(1, 1)),
+            new WorldMoveStackCommand(stack.Id, new WorldPosition(1, 1), AvoidBattles: false),
             [
                 new WorldStackMovingEvent(stack.Id, new WorldPosition(2, 2), new WorldPosition(1, 1), WorldStackDirection.North, 4, [], null),
                 new WorldStackMovedEvent(stack.Id, new WorldPosition(2, 2), new WorldPosition(1, 1), WorldStackDirection.North, 4, [], null),
@@ -195,7 +195,7 @@ public sealed class WorldEngineScenarioEventZoneTests
         _ = engine.DispatchCommand(new WorldStartGameCommand());
 
         engine.CheckCommand(
-            new WorldMoveStackCommand(stack.Id, new WorldPosition(0, 1)),
+            new WorldMoveStackCommand(stack.Id, new WorldPosition(0, 1), AvoidBattles: false),
             [
                 new WorldStackMovingEvent(stack.Id, new WorldPosition(0, 0), new WorldPosition(0, 1), WorldStackDirection.SouthWest, 4, [], null),
                 new WorldStackMovedEvent(stack.Id, new WorldPosition(0, 0), new WorldPosition(0, 1), WorldStackDirection.SouthWest, 4, [], null)
@@ -251,7 +251,7 @@ public sealed class WorldEngineScenarioEventZoneTests
         _ = engine.DispatchCommand(new WorldStartGameCommand());
 
         engine.CheckCommand(
-            new WorldMoveStackCommand(stack.Id, new WorldPosition(4, 0)),
+            new WorldMoveStackCommand(stack.Id, new WorldPosition(4, 0), AvoidBattles: false),
             [
                 new WorldStackMovingEvent(stack.Id, new WorldPosition(0, 0), new WorldPosition(1, 0), WorldStackDirection.SouthEast, 8, [new WorldPosition(2, 0), new WorldPosition(3, 0), new WorldPosition(4, 0)], null),
                 new WorldStackMovedEvent(stack.Id, new WorldPosition(0, 0), new WorldPosition(1, 0), WorldStackDirection.SouthEast, 8, [new WorldPosition(2, 0), new WorldPosition(3, 0), new WorldPosition(4, 0)], null),
@@ -408,7 +408,7 @@ public sealed class WorldEngineScenarioEventZoneTests
             ]);
 
         engine.CheckCommand(
-            new WorldMoveStackCommand(stack.Id, new WorldPosition(0, 1)),
+            new WorldMoveStackCommand(stack.Id, new WorldPosition(0, 1), AvoidBattles: false),
             [
                 new WorldStackMovingEvent(stack.Id, new WorldPosition(0, 0), new WorldPosition(0, 1), WorldStackDirection.SouthWest, 4, [], null),
                 new WorldStackMovedEvent(stack.Id, new WorldPosition(0, 0), new WorldPosition(0, 1), WorldStackDirection.SouthWest, 4, [], null),
@@ -476,7 +476,7 @@ public sealed class WorldEngineScenarioEventZoneTests
         _ = engine.DispatchCommand(new WorldStartGameCommand());
 
         engine.CheckCommand(
-            new WorldMoveStackCommand(stack.Id, new WorldPosition(0, 1)),
+            new WorldMoveStackCommand(stack.Id, new WorldPosition(0, 1), AvoidBattles: false),
             [
                 new WorldStackMovingEvent(stack.Id, new WorldPosition(0, 0), new WorldPosition(0, 1), WorldStackDirection.SouthWest, 4, [], null),
                 new WorldStackMovedEvent(stack.Id, new WorldPosition(0, 0), new WorldPosition(0, 1), WorldStackDirection.SouthWest, 4, [], null)
@@ -535,7 +535,7 @@ public sealed class WorldEngineScenarioEventZoneTests
         _ = engine.DispatchCommand(new WorldStartGameCommand());
 
         engine.CheckCommand(
-            new WorldMoveStackCommand(stack.Id, new WorldPosition(0, 1)),
+            new WorldMoveStackCommand(stack.Id, new WorldPosition(0, 1), AvoidBattles: false),
             [
                 new WorldStackMovingEvent(stack.Id, new WorldPosition(0, 0), new WorldPosition(0, 1), WorldStackDirection.SouthWest, 4, [], null),
                 new WorldStackMovedEvent(stack.Id, new WorldPosition(0, 0), new WorldPosition(0, 1), WorldStackDirection.SouthWest, 4, [], null)
@@ -604,7 +604,7 @@ public sealed class WorldEngineScenarioEventZoneTests
         _ = engine.DispatchCommand(new WorldStartGameCommand());
 
         engine.CheckCommand(
-            new WorldMoveStackCommand(stack.Id, new WorldPosition(3, 3)),
+            new WorldMoveStackCommand(stack.Id, new WorldPosition(3, 3), AvoidBattles: false),
             [
                 new WorldStackMovingEvent(stack.Id, new WorldPosition(4, 3), new WorldPosition(3, 3), WorldStackDirection.NorthWest, 6, [], null),
                 new WorldFortificationEnteredEvent(stack.Id, city.Id),
@@ -674,7 +674,7 @@ public sealed class WorldEngineScenarioEventZoneTests
         _ = engine.DispatchCommand(new WorldStartGameCommand());
 
         engine.CheckCommand(
-            new WorldMoveStackCommand(stack.Id, new WorldPosition(4, 4)),
+            new WorldMoveStackCommand(stack.Id, new WorldPosition(4, 4), AvoidBattles: false),
             [
                 new WorldStackMovingEvent(stack.Id, new WorldPosition(3, 3), new WorldPosition(4, 4), WorldStackDirection.South, 6, [], null),
                 new WorldFortificationExitedEvent(stack.Id, city.Id),

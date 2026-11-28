@@ -164,7 +164,7 @@ internal partial class WorldAiOrderPlanner
             return null;
         }
 
-        WorldPathMap? pathMap = Context.Pathfinding.GetPathMap(state, stack);
+        WorldPathMap? pathMap = Context.Pathfinding.GetPathMap(state, stack, avoidBattles: false);
 
         if (pathMap is null)
         {

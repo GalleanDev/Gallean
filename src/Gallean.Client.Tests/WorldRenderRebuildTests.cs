@@ -129,7 +129,7 @@ public sealed class WorldRenderRebuildTests
         Fixture fixture = CreateWorld();
         RebuildProbe probe = new(fixture.World);
 
-        RebuildState rebuildState = await probe.MeasureAsync(() => fixture.World.HandleMapClickAsync(AlphaStart, null, 1));
+        RebuildState rebuildState = await probe.MeasureAsync(() => fixture.World.HandleMapClickAsync(AlphaStart, null, 1, avoidBattles: false));
 
         Assert.That(rebuildState, Is.EqualTo(new RebuildState(
             NewRequest: true,
@@ -163,10 +163,10 @@ public sealed class WorldRenderRebuildTests
     public async Task PathTest()
     {
         Fixture fixture = CreateWorld();
-        await fixture.World.HandleMapClickAsync(AlphaStart, null, 1);
+        await fixture.World.HandleMapClickAsync(AlphaStart, null, 1, avoidBattles: false);
         RebuildProbe probe = new(fixture.World);
 
-        RebuildState rebuildState = await probe.MeasureAsync(() => fixture.World.HandleMapClickAsync(NearTile, null, 1));
+        RebuildState rebuildState = await probe.MeasureAsync(() => fixture.World.HandleMapClickAsync(NearTile, null, 1, avoidBattles: false));
 
         Assert.That(rebuildState, Is.EqualTo(new RebuildState(
             NewRequest: true,
@@ -182,11 +182,11 @@ public sealed class WorldRenderRebuildTests
     public async Task MoveStackTest()
     {
         Fixture fixture = CreateWorld();
-        await fixture.World.HandleMapClickAsync(AlphaStart, null, 1);
-        await fixture.World.HandleMapClickAsync(NearTile, null, 1);
+        await fixture.World.HandleMapClickAsync(AlphaStart, null, 1, avoidBattles: false);
+        await fixture.World.HandleMapClickAsync(NearTile, null, 1, avoidBattles: false);
         RebuildProbe probe = new(fixture.World);
 
-        RebuildState rebuildState = await probe.MeasureAsync(() => fixture.World.HandleMapClickAsync(NearTile, null, 1));
+        RebuildState rebuildState = await probe.MeasureAsync(() => fixture.World.HandleMapClickAsync(NearTile, null, 1, avoidBattles: false));
 
         Assert.That(rebuildState, Is.EqualTo(new RebuildState(
             NewRequest: true,
@@ -202,9 +202,9 @@ public sealed class WorldRenderRebuildTests
     public async Task CompleteAnimationTest()
     {
         Fixture fixture = CreateWorld();
-        await fixture.World.HandleMapClickAsync(AlphaStart, null, 1);
-        await fixture.World.HandleMapClickAsync(NearTile, null, 1);
-        await fixture.World.HandleMapClickAsync(NearTile, null, 1);
+        await fixture.World.HandleMapClickAsync(AlphaStart, null, 1, avoidBattles: false);
+        await fixture.World.HandleMapClickAsync(NearTile, null, 1, avoidBattles: false);
+        await fixture.World.HandleMapClickAsync(NearTile, null, 1, avoidBattles: false);
         fixture.World.CompleteAnimation();
         RebuildProbe probe = new(fixture.World);
 
@@ -224,7 +224,7 @@ public sealed class WorldRenderRebuildTests
     public async Task HoverTest()
     {
         Fixture fixture = CreateWorld();
-        await fixture.World.HandleMapClickAsync(AlphaStart, null, 1);
+        await fixture.World.HandleMapClickAsync(AlphaStart, null, 1, avoidBattles: false);
         RebuildProbe probe = new(fixture.World);
 
         RebuildState rebuildState = probe.Measure(() => fixture.World.UpdateHover(NearTile, null));
@@ -243,7 +243,7 @@ public sealed class WorldRenderRebuildTests
     public async Task HoverUnchangedTest()
     {
         Fixture fixture = CreateWorld();
-        await fixture.World.HandleMapClickAsync(AlphaStart, null, 1);
+        await fixture.World.HandleMapClickAsync(AlphaStart, null, 1, avoidBattles: false);
         fixture.World.UpdateHover(NearTile, null);
         RebuildProbe probe = new(fixture.World);
 
@@ -281,7 +281,7 @@ public sealed class WorldRenderRebuildTests
     public async Task ClearHoverTest()
     {
         Fixture fixture = CreateWorld();
-        await fixture.World.HandleMapClickAsync(AlphaStart, null, 1);
+        await fixture.World.HandleMapClickAsync(AlphaStart, null, 1, avoidBattles: false);
         fixture.World.UpdateHover(NearTile, null);
         RebuildProbe probe = new(fixture.World);
 
@@ -358,7 +358,7 @@ public sealed class WorldRenderRebuildTests
         Fixture fixture = CreateWorld();
         RebuildProbe probe = new(fixture.World);
 
-        RebuildState rebuildState = await probe.MeasureAsync(() => fixture.World.HandleMapClickAsync(InvalidTile, null, 1));
+        RebuildState rebuildState = await probe.MeasureAsync(() => fixture.World.HandleMapClickAsync(InvalidTile, null, 1, avoidBattles: false));
 
         Assert.That(rebuildState, Is.EqualTo(new RebuildState(
             NewRequest: false,
@@ -376,7 +376,7 @@ public sealed class WorldRenderRebuildTests
         Fixture fixture = CreateWorld();
         RebuildProbe probe = new(fixture.World);
 
-        RebuildState rebuildState = await probe.MeasureAsync(() => fixture.World.HandleMapClickAsync(EmptyTile, null, 1));
+        RebuildState rebuildState = await probe.MeasureAsync(() => fixture.World.HandleMapClickAsync(EmptyTile, null, 1, avoidBattles: false));
 
         Assert.That(rebuildState, Is.EqualTo(new RebuildState(
             NewRequest: false,
@@ -433,15 +433,15 @@ public sealed class WorldRenderRebuildTests
 
         List<(string Action, RebuildState Outcome)> log =
         [
-            ("Click empty ground (no selection)", await probe.MeasureAsync(() => world.HandleMapClickAsync(EmptyTile, null, 1))),
-            ("Click invalid position", await probe.MeasureAsync(() => world.HandleMapClickAsync(InvalidTile, null, 1))),
+            ("Click empty ground (no selection)", await probe.MeasureAsync(() => world.HandleMapClickAsync(EmptyTile, null, 1, avoidBattles: false))),
+            ("Click invalid position", await probe.MeasureAsync(() => world.HandleMapClickAsync(InvalidTile, null, 1, avoidBattles: false))),
             ("Hover tile (no selection)", probe.Measure(() => world.UpdateHover(EmptyTile, null))),
-            ("Select own stack", await probe.MeasureAsync(() => world.HandleMapClickAsync(AlphaStart, null, 1))),
+            ("Select own stack", await probe.MeasureAsync(() => world.HandleMapClickAsync(AlphaStart, null, 1, avoidBattles: false))),
             ("Hover reachable tile (selected)", probe.Measure(() => world.UpdateHover(NearTile, null))),
             ("Hover same tile again", probe.Measure(() => world.UpdateHover(NearTile, null))),
             ("Clear hover", probe.Measure(world.ClearHover)),
-            ("Click reachable tile (build path)", await probe.MeasureAsync(() => world.HandleMapClickAsync(FarTile, null, 1))),
-            ("Click reachable tile (move stack)", await probe.MeasureAsync(() => world.HandleMapClickAsync(FarTile, null, 1))),
+            ("Click reachable tile (build path)", await probe.MeasureAsync(() => world.HandleMapClickAsync(FarTile, null, 1, avoidBattles: false))),
+            ("Click reachable tile (move stack)", await probe.MeasureAsync(() => world.HandleMapClickAsync(FarTile, null, 1, avoidBattles: false))),
             ("Complete first step animation", probe.Measure(world.CompleteAnimation)),
             ("Complete second step animation", probe.Measure(world.CompleteAnimation)),
             ("Complete movement animation", probe.Measure(world.CompleteAnimation)),

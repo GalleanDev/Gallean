@@ -78,7 +78,7 @@ public sealed class WorldEngineDiplomacyAttackTests
         WorldState before = engine.State;
 
         engine.CheckCommand(
-            new WorldMoveStackCommand(stack.Id, new WorldPosition(1, 0)),
+            new WorldMoveStackCommand(stack.Id, new WorldPosition(1, 0), AvoidBattles: false),
             [
                 new WorldStackMovementConsumedEvent(stack.Id, 3),
                 new WorldStackBattleStartedEvent(stack.Id, enemyStack.Id, enemyStack.Position, expectedBattleState, IsDuel: false),
@@ -157,7 +157,7 @@ public sealed class WorldEngineDiplomacyAttackTests
         WorldState before = engine.State;
 
         engine.CheckCommand(
-            new WorldMoveStackCommand(stack.Id, new WorldPosition(1, 0)),
+            new WorldMoveStackCommand(stack.Id, new WorldPosition(1, 0), AvoidBattles: false),
             [
                 new WorldStackMovementConsumedEvent(stack.Id, 3),
                 new WorldStackBattleStartedEvent(stack.Id, enemyStack.Id, enemyStack.Position, expectedBattleState, IsDuel: false),
@@ -236,7 +236,7 @@ public sealed class WorldEngineDiplomacyAttackTests
         WorldState before = engine.State;
 
         engine.CheckCommand(
-            new WorldMoveStackCommand(stack.Id, new WorldPosition(1, 0)),
+            new WorldMoveStackCommand(stack.Id, new WorldPosition(1, 0), AvoidBattles: false),
             [
                 new WorldStackMovementConsumedEvent(stack.Id, 3),
                 new WorldStackBattleStartedEvent(stack.Id, neutralStack.Id, neutralStack.Position, expectedBattleState, IsDuel: false)
@@ -313,7 +313,7 @@ public sealed class WorldEngineDiplomacyAttackTests
         WorldState before = engine.State;
 
         engine.CheckCommand(
-            new WorldMoveStackCommand(stack.Id, new WorldPosition(3, 3)),
+            new WorldMoveStackCommand(stack.Id, new WorldPosition(3, 3), AvoidBattles: false),
             [
                 new WorldStackMovementConsumedEvent(stack.Id, 5),
                 new WorldFortificationBattleStartedEvent(stack.Id, city.Id, city.Entrance, expectedBattleState),
@@ -399,7 +399,7 @@ public sealed class WorldEngineDiplomacyAttackTests
         WorldState before = engine.State;
 
         engine.CheckCommand(
-            new WorldMoveStackCommand(stack.Id, new WorldPosition(1, 0)),
+            new WorldMoveStackCommand(stack.Id, new WorldPosition(1, 0), AvoidBattles: false),
             [
                 new WorldStackMovementConsumedEvent(stack.Id, 3),
                 new WorldStackBattleStartedEvent(stack.Id, enemyStack.Id, enemyStack.Position, expectedBattleState, IsDuel: false),
@@ -488,7 +488,7 @@ public sealed class WorldEngineDiplomacyAttackTests
         WorldState before = engine.State;
 
         engine.CheckCommand(
-            new WorldMoveStackCommand(stack.Id, new WorldPosition(1, 0)),
+            new WorldMoveStackCommand(stack.Id, new WorldPosition(1, 0), AvoidBattles: false),
             [
                 new WorldStackMovementConsumedEvent(stack.Id, 3),
                 new WorldStackBattleStartedEvent(stack.Id, enemyStack.Id, enemyStack.Position, expectedBattleState, IsDuel: false),

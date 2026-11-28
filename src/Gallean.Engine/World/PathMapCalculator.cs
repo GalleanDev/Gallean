@@ -11,6 +11,7 @@ internal static class PathMapCalculator
         ImmutableBitmap? fogOfWar,
         ImmutableBitmap blockedCells,
         ImmutableBitmap terminalCells,
+        ImmutableBitmap? interceptingCells,
         Func<WorldPosition, WorldPosition, int> stepCost)
     {
         if (blockedCells.Get(start.X, start.Y))
@@ -57,7 +58,18 @@ internal static class PathMapCalculator
                 continue;
             }
 
-            int neighborCount = GetNeighbors(map, current, fogOfWar, blockedCells, neighbors);
+            WorldPosition? interceptingCell = FindInterceptingCell(map, current, start, interceptingCells);
+            int neighborCount;
+
+            if (interceptingCell is null)
+            {
+                neighborCount = GetNeighbors(map, current, fogOfWar, blockedCells, neighbors);
+            }
+            else
+            {
+                neighborCount = AddNeighbor(map, interceptingCell.Value, fogOfWar, blockedCells, neighbors, 0);
+            }
+
             for (int i = 0; i < neighborCount; i++)
             {
                 WorldPosition neighbor = neighbors[i];
@@ -99,6 +111,28 @@ internal static class PathMapCalculator
         ArrayPool<bool>.Shared.Return(closedSet);
 
         return new WorldPathMap(map, start, distanceScore, predecessors);
+    }
+
+    private static WorldPosition? FindInterceptingCell(
+        WorldMap map,
+        WorldPosition position,
+        WorldPosition start,
+        ImmutableBitmap? interceptingCells)
+    {
+        if (interceptingCells is null || position == start)
+        {
+            return null;
+        }
+
+        foreach (WorldPosition adjacentPosition in position.GetAdjacentPositions())
+        {
+            if (map.IsValidPosition(adjacentPosition) && interceptingCells.Get(adjacentPosition.X, adjacentPosition.Y))
+            {
+                return adjacentPosition;
+            }
+        }
+
+        return null;
     }
 
     private static int GetNeighbors(

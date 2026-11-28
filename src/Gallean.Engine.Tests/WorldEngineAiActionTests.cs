@@ -72,7 +72,7 @@ public sealed class WorldEngineAiActionTests
             .WithStackMemory(moverStack.Id, new WorldAiStackMemory(WorldStackOrder.Normal.Instance, null));
         WorldAiActionPlan plan = new(
             new WorldAiActionScore(1, 1000),
-            new WorldAiMoveStackCommand(moverStack.Id, new WorldPosition(2, 1)),
+            new WorldAiMoveStackCommand(moverStack.Id, new WorldPosition(2, 1), AvoidBattles: false),
             memory);
 
         engine.CheckCommand(new WorldAiActionCommand(), [
@@ -240,7 +240,7 @@ public sealed class WorldEngineAiActionTests
 
         WorldAiActionPlan plan = new(
             new WorldAiActionScore(1, 1000),
-            new WorldAiMoveStackCommand(moverStack.Id, new WorldPosition(4, 1)),
+            new WorldAiMoveStackCommand(moverStack.Id, new WorldPosition(4, 1), AvoidBattles: false),
             memory);
 
         engine.CheckCommand(new WorldAiActionCommand(), [
@@ -316,7 +316,7 @@ public sealed class WorldEngineAiActionTests
 
         WorldAiActionPlan plan = new(
             new WorldAiActionScore(1, 1000),
-            new WorldAiMoveStackCommand(moverStack.Id, new WorldPosition(6, 1)),
+            new WorldAiMoveStackCommand(moverStack.Id, new WorldPosition(6, 1), AvoidBattles: false),
             memory);
 
         engine.CheckCommand(new WorldAiActionCommand(), [
@@ -399,7 +399,7 @@ public sealed class WorldEngineAiActionTests
 
         WorldAiActionPlan plan = new(
             new WorldAiActionScore(1, 1000),
-            new WorldAiMoveStackCommand(moverStack.Id, new WorldPosition(4, 1)),
+            new WorldAiMoveStackCommand(moverStack.Id, new WorldPosition(4, 1), AvoidBattles: false),
             memory);
 
         engine.CheckCommand(new WorldAiActionCommand(), [
@@ -532,7 +532,7 @@ public sealed class WorldEngineAiActionTests
             .WithStackMemory(thiefStack.Id, new WorldAiStackMemory(WorldStackOrder.Normal.Instance, new WorldAiTarget.Stack(enemyStack.Id)));
         WorldAiActionPlan plan = new(
             new WorldAiActionScore(2, 941),
-            new WorldAiMoveStackCommand(thiefStack.Id, enemyStack.Position),
+            new WorldAiMoveStackCommand(thiefStack.Id, enemyStack.Position, AvoidBattles: false),
             memory);
 
         engine.CheckCommand(new WorldAiActionCommand(), [

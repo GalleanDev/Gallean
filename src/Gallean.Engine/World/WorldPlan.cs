@@ -13,7 +13,8 @@ public sealed class WorldPlan
     private readonly record struct PathMapKey(
         WorldPosition Start,
         ImmutableBitmap? FogOfWar,
-        WorldMovementCalculator.MovementProfile Profile);
+        WorldMovementCalculator.MovementProfile Profile,
+        ImmutableBitmap? InterceptingCells);
 
     private static readonly ConditionalWeakTable<WorldState, WorldPlan> Cache = [];
 
@@ -467,9 +468,10 @@ public sealed class WorldPlan
         WorldPosition end,
         ImmutableBitmap? fogOfWar,
         WorldMovementCalculator.MovementProfile profile,
-        WorldMovementLimit limit)
+        WorldMovementLimit limit,
+        ImmutableBitmap? interceptingCells)
     {
-        WorldPathMap? pathMap = GetPathMap(start, fogOfWar, profile);
+        WorldPathMap? pathMap = GetPathMap(start, fogOfWar, profile, interceptingCells);
 
         if (pathMap is null)
         {
@@ -482,9 +484,10 @@ public sealed class WorldPlan
     internal WorldPathMap? GetPathMap(
         WorldPosition start,
         ImmutableBitmap? fogOfWar,
-        WorldMovementCalculator.MovementProfile profile)
+        WorldMovementCalculator.MovementProfile profile,
+        ImmutableBitmap? interceptingCells)
     {
-        PathMapKey key = new(start, fogOfWar, profile);
+        PathMapKey key = new(start, fogOfWar, profile, interceptingCells);
 
         if (!pathMaps.TryGetValue(key, out WorldPathMap? pathMap))
         {
@@ -494,12 +497,31 @@ public sealed class WorldPlan
                 fogOfWar,
                 GetBlockedCells(profile),
                 terminalCells.Value,
+                interceptingCells,
                 (from, to) => GetStepCost(from, to, profile));
 
             pathMaps.Add(key, pathMap);
         }
 
         return pathMap;
+    }
+
+    internal ImmutableBitmap GetInterceptingCells(
+        WorldStack stack,
+        WorldMovementCalculator.MovementProfile profile,
+        IGameDefinitionProvider definitions)
+    {
+        ImmutableBitmap.Builder cells = ImmutableBitmap.Create(state.Map.Width, state.Map.Height).ToBuilder();
+
+        foreach (WorldStack other in state.Stacks.Values)
+        {
+            if (PathTraversalCalculator.IsIntercepting(state, this, stack, profile, other, definitions))
+            {
+                cells.Set(other.Position.X, other.Position.Y);
+            }
+        }
+
+        return cells.ToImmutable();
     }
 
     private ImmutableBitmap GetBlockedCells(WorldMovementCalculator.MovementProfile profile)

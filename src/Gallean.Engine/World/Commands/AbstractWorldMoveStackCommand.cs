@@ -3,7 +3,10 @@ using Gallean.Common;
 
 namespace Gallean.Engine;
 
-public closed partial record AbstractWorldMoveStackCommand(WorldStackId StackId, WorldPosition TargetPosition) : IWorldCommand<Empty>
+public closed partial record AbstractWorldMoveStackCommand(
+    WorldStackId StackId,
+    WorldPosition TargetPosition,
+    bool AvoidBattles) : IWorldCommand<Empty>
 {
     public WorldCommandResult Execute(WorldState state, IEngineContext context)
     {
@@ -56,7 +59,18 @@ public closed partial record AbstractWorldMoveStackCommand(WorldStackId StackId,
         WorldMovementLimit limit = new(stack.MovementPoints, stackStats.MaxMovementPoints, TurnLimit: 1);
 
         ImmutableBitmap? fogOfWar = GetFogOfWar(state, stack);
-        WorldPath? path = plan.GetPath(stack.Position, TargetPosition, fogOfWar, profile, limit);
+        ImmutableBitmap? interceptingCells;
+
+        if (AvoidBattles)
+        {
+            interceptingCells = plan.GetInterceptingCells(stack, profile, context.Definitions);
+        }
+        else
+        {
+            interceptingCells = null;
+        }
+
+        WorldPath? path = plan.GetPath(stack.Position, TargetPosition, fogOfWar, profile, limit, interceptingCells);
         if (path is null)
         {
             return WorldCommandResult.Fail(WorldCommandError.PathNotFound);

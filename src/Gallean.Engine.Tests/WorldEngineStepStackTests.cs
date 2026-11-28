@@ -32,7 +32,7 @@ public sealed class WorldEngineStepStackTests
         WorldState before = engine.State;
 
         engine.CheckCommand(
-            new WorldStepStackCommand(stack.Id, new WorldPosition(3, 0)),
+            new WorldStepStackCommand(stack.Id, new WorldPosition(3, 0), AvoidBattles: false),
             [
                 new WorldStackMovingEvent(stack.Id, new WorldPosition(0, 0), new WorldPosition(1, 0), WorldStackDirection.SouthEast, 4, [], null),
                 new WorldStackMovedEvent(stack.Id, new WorldPosition(0, 0), new WorldPosition(1, 0), WorldStackDirection.SouthEast, 4, [], null)
@@ -79,11 +79,11 @@ public sealed class WorldEngineStepStackTests
 
         WorldState before = engine.State;
 
-        _ = engine.DispatchCommand(new WorldStepStackCommand(stack.Id, new WorldPosition(3, 0)));
-        _ = engine.DispatchCommand(new WorldStepStackCommand(stack.Id, new WorldPosition(3, 0)));
+        _ = engine.DispatchCommand(new WorldStepStackCommand(stack.Id, new WorldPosition(3, 0), AvoidBattles: false));
+        _ = engine.DispatchCommand(new WorldStepStackCommand(stack.Id, new WorldPosition(3, 0), AvoidBattles: false));
 
         engine.CheckCommand(
-            new WorldStepStackCommand(stack.Id, new WorldPosition(3, 0)),
+            new WorldStepStackCommand(stack.Id, new WorldPosition(3, 0), AvoidBattles: false),
             [
                 new WorldStackMovingEvent(stack.Id, new WorldPosition(2, 0), new WorldPosition(3, 0), WorldStackDirection.SouthEast, 0, [], null),
                 new WorldStackMovedEvent(stack.Id, new WorldPosition(2, 0), new WorldPosition(3, 0), WorldStackDirection.SouthEast, 0, [], null)
@@ -142,14 +142,14 @@ public sealed class WorldEngineStepStackTests
         WorldState before = engine.State;
 
         engine.CheckCommand(
-            new WorldStepStackCommand(stack.Id, bag.Position),
+            new WorldStepStackCommand(stack.Id, bag.Position, AvoidBattles: false),
             [
                 new WorldStackMovingEvent(stack.Id, new WorldPosition(0, 0), new WorldPosition(1, 0), WorldStackDirection.SouthEast, 4, [], null),
                 new WorldStackMovedEvent(stack.Id, new WorldPosition(0, 0), new WorldPosition(1, 0), WorldStackDirection.SouthEast, 4, [], null)
             ]);
 
         engine.CheckCommand(
-            new WorldStepStackCommand(stack.Id, bag.Position),
+            new WorldStepStackCommand(stack.Id, bag.Position, AvoidBattles: false),
             [
                 new WorldStackMovingEvent(stack.Id, new WorldPosition(1, 0), new WorldPosition(2, 0), WorldStackDirection.SouthEast, 2, [], bag.Position),
                 new WorldStackMovedEvent(stack.Id, new WorldPosition(1, 0), new WorldPosition(2, 0), WorldStackDirection.SouthEast, 2, [], bag.Position),

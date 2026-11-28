@@ -678,7 +678,7 @@ public sealed class WorldEngineBannerTests
             Modifiers: BattleModifiers.None,
             Info: TestHelpers.SimpleBattleInfo());
 
-        engine.CheckCommand(new WorldMoveStackCommand(attackerStack.Id, defenderStack.Position), [
+        engine.CheckCommand(new WorldMoveStackCommand(attackerStack.Id, defenderStack.Position, AvoidBattles: false), [
             new WorldStackMovementConsumedEvent(attackerStack.Id, 3),
             new WorldStackBattleStartedEvent(attackerStack.Id, defenderStack.Id, defenderStack.Position, expectedBattleState, IsDuel: false)
         ]);

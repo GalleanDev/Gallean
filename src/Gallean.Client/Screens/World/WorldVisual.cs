@@ -320,7 +320,9 @@ internal sealed partial class WorldVisual : AbstractAnimatedVisual
         }
         else if (point.Properties.IsLeftButtonPressed)
         {
-            ViewModel.HandleMapClickAsync(WorldTransform.FromWorldPoint(worldPoint), hitPosition, e.ClickCount).FileAndForget();
+            bool avoidBattles = e.KeyModifiers.HasFlag(KeyModifiers.Control);
+
+            ViewModel.HandleMapClickAsync(WorldTransform.FromWorldPoint(worldPoint), hitPosition, e.ClickCount, avoidBattles).FileAndForget();
         }
         else if (point.Properties.IsMiddleButtonPressed)
         {

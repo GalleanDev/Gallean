@@ -229,7 +229,7 @@ public sealed class PerformanceTests
 
         RunBenchmark("Pathfinding", 10, () =>
         {
-            WorldPlan.For(state).GetPath(start, end, fogOfWar, profile, WorldMovementLimit.Unlimited);
+            WorldPlan.For(state).GetPath(start, end, fogOfWar, profile, WorldMovementLimit.Unlimited, interceptingCells: null);
         });
     }
 
@@ -254,7 +254,7 @@ public sealed class PerformanceTests
 
         RunBenchmark("Path map", 200, () =>
         {
-            _ = PathMapCalculator.Calculate(map, start, fogOfWar, blocked, terminalCells, stepCost);
+            _ = PathMapCalculator.Calculate(map, start, fogOfWar, blocked, terminalCells, interceptingCells: null, stepCost);
         });
     }
 
@@ -266,7 +266,7 @@ public sealed class PerformanceTests
         GlobalVariables globals = new();
         WorldEngine engine = new(new EngineContext(new TestSeedRandomProvider(), definitions, new UnitStatsProvider(definitions, globals, GameScenarioProvider.Empty.Definition), GameScenarioProvider.Empty, globals), state);
         WorldStack stack = state.Stacks.Values.First(item => item.OwnerId == state.TurnInfo.CurrentPlayerId);
-        WorldGetMoveInfoCommand command = new(stack.Id);
+        WorldGetMoveInfoCommand command = new(stack.Id, AvoidBattles: false);
 
         RunBenchmark("Move info", 10, () =>
         {

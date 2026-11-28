@@ -66,7 +66,7 @@ public sealed class WorldEngineGetMoveInfoTests
 
         _ = engine.DispatchCommand(new WorldStartGameCommand());
 
-        WorldGetMoveInfoCommand.Result result = engine.CheckCommand(new WorldGetMoveInfoCommand(stack.Id), []);
+        WorldGetMoveInfoCommand.Result result = engine.CheckCommand(new WorldGetMoveInfoCommand(stack.Id, AvoidBattles: false), []);
 
         Assert.That(FormatReachablePositions(map, stack, result), Is.EqualTo([
             ".......",
@@ -108,7 +108,7 @@ public sealed class WorldEngineGetMoveInfoTests
 
         _ = engine.DispatchCommand(new WorldStartGameCommand());
 
-        WorldGetMoveInfoCommand.Result result = engine.CheckCommand(new WorldGetMoveInfoCommand(stack.Id), []);
+        WorldGetMoveInfoCommand.Result result = engine.CheckCommand(new WorldGetMoveInfoCommand(stack.Id, AvoidBattles: false), []);
 
         Assert.That(result, Is.EqualTo(new WorldGetMoveInfoCommand.Result([])));
     }
@@ -145,7 +145,7 @@ public sealed class WorldEngineGetMoveInfoTests
 
         _ = engine.DispatchCommand(new WorldStartGameCommand());
 
-        WorldGetMoveInfoCommand.Result result = engine.CheckCommand(new WorldGetMoveInfoCommand(stack.Id), []);
+        WorldGetMoveInfoCommand.Result result = engine.CheckCommand(new WorldGetMoveInfoCommand(stack.Id, AvoidBattles: false), []);
 
         Assert.That(FormatReachablePositions(map, stack, result), Is.EqualTo([
             "S**...."
@@ -207,7 +207,7 @@ public sealed class WorldEngineGetMoveInfoTests
 
         _ = engine.DispatchCommand(new WorldStartGameCommand());
 
-        WorldGetMoveInfoCommand.Result result = engine.CheckCommand(new WorldGetMoveInfoCommand(stack.Id), []);
+        WorldGetMoveInfoCommand.Result result = engine.CheckCommand(new WorldGetMoveInfoCommand(stack.Id, AvoidBattles: false), []);
 
         Assert.That(FormatReachablePositions(map, stack, result), Is.EqualTo([
             "*.**..",
@@ -259,7 +259,7 @@ public sealed class WorldEngineGetMoveInfoTests
 
         _ = engine.DispatchCommand(new WorldStartGameCommand());
 
-        WorldGetMoveInfoCommand.Result result = engine.CheckCommand(new WorldGetMoveInfoCommand(stack.Id), []);
+        WorldGetMoveInfoCommand.Result result = engine.CheckCommand(new WorldGetMoveInfoCommand(stack.Id, AvoidBattles: false), []);
 
         Assert.That(FormatReachablePositions(map, stack, result), Is.EqualTo([
             "....****",
@@ -312,7 +312,7 @@ public sealed class WorldEngineGetMoveInfoTests
 
         _ = engine.DispatchCommand(new WorldStartGameCommand());
 
-        WorldGetMoveInfoCommand.Result result = engine.CheckCommand(new WorldGetMoveInfoCommand(stack.Id), []);
+        WorldGetMoveInfoCommand.Result result = engine.CheckCommand(new WorldGetMoveInfoCommand(stack.Id, AvoidBattles: false), []);
 
         Assert.That(FormatReachablePositions(map, stack, result), Is.EqualTo([
             ".......",
@@ -368,7 +368,7 @@ public sealed class WorldEngineGetMoveInfoTests
 
         _ = engine.DispatchCommand(new WorldStartGameCommand());
 
-        WorldGetMoveInfoCommand.Result result = engine.CheckCommand(new WorldGetMoveInfoCommand(stack.Id), []);
+        WorldGetMoveInfoCommand.Result result = engine.CheckCommand(new WorldGetMoveInfoCommand(stack.Id, AvoidBattles: false), []);
 
         Assert.That(FormatReachablePositions(map, stack, result), Is.EqualTo([
             ".......",
@@ -437,7 +437,7 @@ public sealed class WorldEngineGetMoveInfoTests
 
         _ = engine.DispatchCommand(new WorldStartGameCommand());
 
-        WorldGetMoveInfoCommand.Result result = engine.CheckCommand(new WorldGetMoveInfoCommand(stack.Id), []);
+        WorldGetMoveInfoCommand.Result result = engine.CheckCommand(new WorldGetMoveInfoCommand(stack.Id, AvoidBattles: false), []);
 
         Assert.That(FormatReachablePositions(map, stack, result), Is.EqualTo([
             "******.",
@@ -462,7 +462,66 @@ public sealed class WorldEngineGetMoveInfoTests
         _ = engine.DispatchCommand(new WorldStartGameCommand());
 
         engine.CheckCommandError(
-            new WorldGetMoveInfoCommand(new WorldStackId("Missing")),
+            new WorldGetMoveInfoCommand(new WorldStackId("Missing"), AvoidBattles: false),
             WorldCommandError.StackNotFound);
+    }
+
+    [Test]
+    public void AvoidBattlesTest()
+    {
+        WorldMap map = TestHelpers.BuildMap([
+            ".....",
+            ".....",
+            ".....",
+            "....."
+        ]);
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map);
+        WorldPlayer enemyPlayer = TestHelpers.SimplePlayer(new WorldPlayerId(2), WorldRace.Heretic, map);
+        UnitDefinition leader = TestHelpers.SimpleLeaderDefinition(
+            TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
+            movementPoints: 8, leadership: 6);
+        WorldStack stack = TestHelpers.SimpleStack(
+            new WorldStackId("Stack1"),
+            player.Id,
+            new WorldPosition(0, 0),
+            TestHelpers.SingleUnitGrid(new WorldUnitId("leader"), leader),
+            movementPoints: 8);
+        WorldStack guard = TestHelpers.SimpleStack(
+            new WorldStackId("Stack2"),
+            enemyPlayer.Id,
+            new WorldPosition(2, 0),
+            TestHelpers.SingleUnitGrid(new WorldUnitId("leader2"), leader),
+            movementPoints: 8);
+
+        WorldEngine engine = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(leader)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithDefinition(TestHelpers.SimpleLord(enemyPlayer.LordId, enemyPlayer.Race, LordCategory.Warrior))
+            .WithPlayer(enemyPlayer)
+            .WithSubrace(TestHelpers.NeutralSubrace)
+            .WithStack(stack)
+            .WithStack(guard)
+            .Build();
+
+        _ = engine.DispatchCommand(new WorldStartGameCommand());
+
+        WorldGetMoveInfoCommand.Result result = engine.CheckCommand(new WorldGetMoveInfoCommand(stack.Id, AvoidBattles: false), []);
+        WorldGetMoveInfoCommand.Result avoidBattlesResult = engine.CheckCommand(new WorldGetMoveInfoCommand(stack.Id, AvoidBattles: true), []);
+
+        Assert.That(FormatReachablePositions(map, stack, result), Is.EqualTo([
+            "S****",
+            "*****",
+            "*****",
+            "*****"
+        ]));
+        Assert.That(FormatReachablePositions(map, stack, avoidBattlesResult), Is.EqualTo([
+            "S**..",
+            "****.",
+            "****.",
+            "****."
+        ]));
     }
 }

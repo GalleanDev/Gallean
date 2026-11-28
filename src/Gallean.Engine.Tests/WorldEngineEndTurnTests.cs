@@ -329,6 +329,6 @@ public sealed class WorldEngineEndTurnTests
             .WithPlayer(player1)
             .Build();
 
-        engine.CheckCommandError(new WorldMoveStackCommand(new WorldStackId("FakeStack"), new WorldPosition(1, 1)), WorldCommandError.StackNotFound);
+        engine.CheckCommandError(new WorldMoveStackCommand(new WorldStackId("FakeStack"), new WorldPosition(1, 1), AvoidBattles: false), WorldCommandError.StackNotFound);
     }
 }

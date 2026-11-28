@@ -66,7 +66,7 @@ public sealed class WorldEngineRuinTests
                 new BattleInfo(new BattleSideInfo(IsNeutral: false), new BattleSideInfo(IsNeutral: true)));
 
         engine.CheckCommand(
-            new WorldMoveStackCommand(new WorldStackId("stack1"), new WorldPosition(2, 2)),
+            new WorldMoveStackCommand(new WorldStackId("stack1"), new WorldPosition(2, 2), AvoidBattles: false),
             [
                 new WorldStackMovingEvent(new WorldStackId("stack1"), new WorldPosition(4, 4), new WorldPosition(3, 3), WorldStackDirection.North, 8, [], ruin.Entrance),
                 new WorldStackMovedEvent(new WorldStackId("stack1"), new WorldPosition(4, 4), new WorldPosition(3, 3), WorldStackDirection.North, 8, [], ruin.Entrance),
@@ -633,7 +633,7 @@ public sealed class WorldEngineRuinTests
                 new BattleInfo(new BattleSideInfo(IsNeutral: false), new BattleSideInfo(IsNeutral: true)));
 
         engine.CheckCommand(
-            new WorldMoveStackCommand(new WorldStackId("Stack1"), new WorldPosition(2, 2)),
+            new WorldMoveStackCommand(new WorldStackId("Stack1"), new WorldPosition(2, 2), AvoidBattles: false),
             [
                 new WorldStackMovementConsumedEvent(new WorldStackId("Stack1"), 5),
                 new WorldFortificationBattleStartedEvent(new WorldStackId("Stack1"), new WorldFortificationId("Ruin1"), new WorldPosition(2, 2), expectedBattleState)

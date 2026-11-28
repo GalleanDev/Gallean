@@ -462,7 +462,7 @@ public sealed class WorldEventQueueTests
 
         queue.Stop();
 
-        session.World.DispatchCommand(new WorldMoveStackCommand(stack.Id, enemyStack.Position));
+        session.World.DispatchCommand(new WorldMoveStackCommand(stack.Id, enemyStack.Position, AvoidBattles: false));
         WorldState stateAfterMove = session.World.State;
 
         Entry? moveEntry = queue.PlayNext();
@@ -527,7 +527,7 @@ public sealed class WorldEventQueueTests
 
         queue.Stop();
 
-        session.World.DispatchCommand(new WorldMoveStackCommand(stack.Id, new WorldPosition(2, 0)));
+        session.World.DispatchCommand(new WorldMoveStackCommand(stack.Id, new WorldPosition(2, 0), AvoidBattles: false));
         WorldState stateAfterMove = session.World.State;
 
         Entry? entry = queue.PlayNext();
@@ -594,7 +594,7 @@ public sealed class WorldEventQueueTests
 
         queue.Stop();
 
-        session.World.DispatchCommand(new WorldMoveStackCommand(stack.Id, new WorldPosition(3, 0)));
+        session.World.DispatchCommand(new WorldMoveStackCommand(stack.Id, new WorldPosition(3, 0), AvoidBattles: false));
 
         Entry? entry = queue.PlayNext();
 

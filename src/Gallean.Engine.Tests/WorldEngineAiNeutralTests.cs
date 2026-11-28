@@ -496,7 +496,7 @@ public sealed class WorldEngineAiNeutralTests
             "[P1 1000] Move Berserk -> (22, 0)"
         ]));
 
-        WorldCommandResult approachResult = session.World.DispatchCommand(new WorldMoveStackCommand(nearStack.Id, new WorldPosition(16, 0)));
+        WorldCommandResult approachResult = session.World.DispatchCommand(new WorldMoveStackCommand(nearStack.Id, new WorldPosition(16, 0), AvoidBattles: false));
         Assert.That(approachResult.Error, Is.Null);
 
         WorldCommandResult endTurnResult = session.World.DispatchCommand(new WorldEndTurnCommand());
@@ -586,7 +586,7 @@ public sealed class WorldEngineAiNeutralTests
             "[P1 1000] Move Berserk -> (19, 0)"
         ]));
 
-        WorldCommandResult approachResult = session.World.DispatchCommand(new WorldMoveStackCommand(otherStack.Id, new WorldPosition(24, 0)));
+        WorldCommandResult approachResult = session.World.DispatchCommand(new WorldMoveStackCommand(otherStack.Id, new WorldPosition(24, 0), AvoidBattles: false));
         Assert.That(approachResult.Error, Is.Null);
 
         WorldCommandResult secondEndTurnResult = session.World.DispatchCommand(new WorldEndTurnCommand());

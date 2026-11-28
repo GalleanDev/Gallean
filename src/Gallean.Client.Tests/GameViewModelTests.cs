@@ -1166,7 +1166,7 @@ public sealed class GameViewModelTests
 
         Assert.That(gameViewModel.TopScreen, Is.SameAs(world));
 
-        await gameModel.World.DispatchCommandAsync(new WorldMoveStackCommand(stack.Id, capital.Entrance));
+        await gameModel.World.DispatchCommandAsync(new WorldMoveStackCommand(stack.Id, capital.Entrance, AvoidBattles: false));
 
         Assert.That(gameViewModel.TopScreen, Is.SameAs(world));
 
