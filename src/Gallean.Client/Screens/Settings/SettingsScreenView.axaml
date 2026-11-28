@@ -37,14 +37,14 @@
       </local:ModalPanel.Footer>
 
       <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
-        <StackPanel Margin="28,0" Spacing="16" Grid.IsSharedSizeScope="True">
+        <StackPanel Margin="28,0" Spacing="16">
           <Border Classes="heading" Margin="-28,0" Padding="28,8">
             <local:OutlinedTextBlock Text="{local:Text 'Sound and music'}" Classes="label" />
           </Border>
 
           <Grid RowDefinitions="Auto,Auto" ColumnSpacing="16" RowSpacing="12">
             <Grid.ColumnDefinitions>
-              <ColumnDefinition Width="Auto" SharedSizeGroup="Label" />
+              <ColumnDefinition Width="Auto" />
               <ColumnDefinition Width="*" />
               <ColumnDefinition Width="48" />
             </Grid.ColumnDefinitions>
@@ -108,7 +108,7 @@
 
           <Grid RowDefinitions="Auto,Auto" ColumnSpacing="16" RowSpacing="12">
             <Grid.ColumnDefinitions>
-              <ColumnDefinition Width="Auto" SharedSizeGroup="Label" />
+              <ColumnDefinition Width="Auto" />
               <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
 
@@ -157,7 +157,7 @@
 
           <Grid RowDefinitions="Auto,Auto,Auto" ColumnSpacing="16" RowSpacing="12">
             <Grid.ColumnDefinitions>
-              <ColumnDefinition Width="Auto" SharedSizeGroup="Label" />
+              <ColumnDefinition Width="Auto" />
               <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
 
