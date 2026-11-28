@@ -1945,6 +1945,7 @@ public sealed class WorldEngineAiSpellTests
             .WithDefinition(TestHelpers.SimpleLord(enemy.LordId, enemy.Race, LordCategory.Warrior))
             .WithPlayer(enemy)
             .WithCapital(capturedCapital)
+            .WithSubrace(TestHelpers.NeutralSubrace)
             .WithStack(attacker)
             .WithStack(far)
             .WithStack(target)
