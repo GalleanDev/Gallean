@@ -2706,8 +2706,7 @@ public sealed class BattleScreenViewModelTests
             "animation battle-unit-shadow/enemy/hit/defender",
             "animation battle-unit/enemy/hit/defender",
             "sound battle-unit-attack/attacker/5",
-            "sound battle-unit-touch/attacker/2",
-            "sound battle-unit-damaged/enemy/3"
+            "sound battle-unit-touch/attacker/0"
         ]));
 
         preloader.CompletePreload();

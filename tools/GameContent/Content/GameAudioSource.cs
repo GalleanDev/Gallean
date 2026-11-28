@@ -124,7 +124,7 @@ internal sealed partial class GameAudioSource(
         {
             AssetSoundKey.BattleMusic key = new(variant);
 
-            yield return OptionalSound(key, source => source.Audio.GetMusic(Audio.BattleMusic, key.Variant));
+            yield return OptionalSound(key, source => source.Audio.GetMusicTrack(Audio.BattleMusic, key.Variant));
         }
 
         for (int variant = 0; variant < AssetSoundKey.WorldMusic.VariantCount; variant++)
@@ -160,7 +160,7 @@ internal sealed partial class GameAudioSource(
             {
                 AssetSoundKey.CapitalMusic key = new(race, variant);
 
-                yield return OptionalSound(key, source => source.Audio.GetCapitalMusic(key));
+                yield return OptionalSound(key, source => source.Audio.GetMusicTrack(Audio.CapitalMusic(key.Race), key.Variant));
             }
         }
 
@@ -374,13 +374,11 @@ internal sealed partial class GameAudioSource(
         }
     }
 
-    private AssetSound? GetCapitalMusic(AssetSoundKey.CapitalMusic key)
+    private AssetSound? GetMusicTrack(IReadOnlyList<string> names, int variant)
     {
-        IReadOnlyList<string> names = Audio.CapitalMusic(key.Race);
-
-        if (key.Variant < names.Count)
+        if (variant < names.Count)
         {
-            return GetMusic([names[key.Variant]], variant: 0);
+            return GetMusic([names[variant]], variant: 0);
         }
         else
         {
