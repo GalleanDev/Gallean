@@ -47,6 +47,19 @@ internal sealed partial class WorldScreenView : UserControl
         }
     }
 
+    private void OnStackCardPointerEntered(object? sender, PointerEventArgs e)
+    {
+        if (sender is Button { DataContext: WorldStackItemViewModel item })
+        {
+            ViewModel.UpdateStackItemHover(item.StackId);
+        }
+    }
+
+    private void OnStackCardPointerExited(object? sender, PointerEventArgs e)
+    {
+        ViewModel.ClearStackItemHover();
+    }
+
     private void OnStackCardPointerPressed(object? sender, PointerPressedEventArgs e)
     {
         if (!ViewModel.IsActive)

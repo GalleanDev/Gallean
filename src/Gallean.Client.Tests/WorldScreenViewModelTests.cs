@@ -9530,4 +9530,73 @@ public sealed class WorldScreenViewModelTests
             "Bravo | unit-event-portrait/leader | name | level 1 | 10 / 10 | - | - | -"
         ]));
     }
+
+    [Test]
+    public void CastSpellOnStackItemTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(3, 1);
+        WorldSpellDefinitionId restoreId = new("restore");
+
+        WorldSpellDefinition restore = new(
+            restoreId,
+            new GlobalTextId("Restoration"),
+            new GlobalTextId("description"),
+            new GlobalTextId("effect"),
+            WorldRace.Undead,
+            Level: 1,
+            WorldResourceSet.Empty,
+            PurchaseCost: WorldResourceSet.Empty,
+            AreaRadius: 0,
+            new WorldRestoreMovementSpellEffect(10),
+            AiType: WorldAiSpellType.All);
+
+        UnitDefinition leaderDefinition = TestHelpers.SimpleLeaderDefinition(
+            TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
+            movementPoints: 10, leadership: 3);
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map) with
+        {
+            Spellbook = new WorldPlayerSpellbook([], [restoreId])
+        };
+
+        WorldStack alpha = TestHelpers.SimpleStack(
+            new WorldStackId("Alpha"),
+            player.Id,
+            new WorldPosition(0, 0),
+            TestHelpers.SingleUnitGrid(new WorldUnitId("leader"), leaderDefinition),
+            movementPoints: 2);
+        WorldStack bravo = TestHelpers.SimpleStack(
+            new WorldStackId("Bravo"),
+            player.Id,
+            new WorldPosition(2, 0),
+            TestHelpers.SingleUnitGrid(new WorldUnitId("leader2"), leaderDefinition),
+            movementPoints: 2);
+
+        (GameSession session, _) = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithDefinition(leaderDefinition)
+            .WithDefinition(restore)
+            .WithStack(alpha)
+            .WithStack(bravo)
+            .WithSubrace(TestHelpers.NeutralSubrace)
+            .BuildSession();
+
+        GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
+        using GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
+        WorldScreenViewModel world = new(gameModel, gameViewModel, new RandomProvider(0));
+        gameViewModel.ShowScreen(world);
+        world.CompleteGameStart();
+
+        world.SelectAction(new WorldCursorAction.CastSpell(restoreId));
+        world.SelectStackItemCommand.Execute(bravo.Id);
+
+        Assert.That(world.CameraFocus, Is.EqualTo(new WorldPosition(2, 0)));
+        Assert.That(world.HasSelectedAction, Is.False);
+        Assert.That(FormatStackItems(world.StackItems), Is.EqualTo([
+            "Alpha | unit-event-portrait/leader | name | level 1 | 2 / 10 | - | - | -",
+            "Bravo | unit-event-portrait/leader | name | level 1 | 3 / 10 | - | - | -"
+        ]));
+    }
 }

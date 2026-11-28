@@ -38,6 +38,7 @@ internal sealed partial class WorldScreenViewModel :
     private TimeSpan stackIdleRemaining;
     private WorldRenderRequest? renderRequest;
     private ActiveMove? activeMove;
+    private WorldStackId? hoveredStackItemId;
     private WorldGetPlayerInfoCommand.Result playerInfo;
 
     public WorldScreenViewModel(GameModel gameModel, GameViewModel gameViewModel, IRandomProvider random)
@@ -596,18 +597,50 @@ internal sealed partial class WorldScreenViewModel :
         SetCursor(cursor with { HoverTile = null, HoverTarget = null, HoverObject = null });
     }
 
+    public void UpdateStackItemHover(WorldStackId stackId)
+    {
+        hoveredStackItemId = stackId;
+        UpdateCursorType();
+    }
+
+    public void ClearStackItemHover()
+    {
+        hoveredStackItemId = null;
+        UpdateCursorType();
+    }
+
     [RelayCommand(CanExecute = nameof(CanSelectStackItem))]
-    private void SelectStackItem(WorldStackId stackId)
+    private async Task SelectStackItemAsync(WorldStackId stackId)
     {
         if (WorldState.Stacks.TryGetValue(stackId, out WorldStack? stack))
         {
-            if (cursor.StackId != stackId)
+            if (cursor.Action is not null && !IsBusy && TargetsStacks(cursor.Action))
             {
-                PlayStackResponseSound(stack);
+                FocusCamera(stack.Position, TimeSpan.Zero);
+                await DispatchSelectedActionAsync(cursor.Action, stack.Position);
             }
+            else
+            {
+                if (cursor.StackId != stackId)
+                {
+                    PlayStackResponseSound(stack);
+                }
 
-            FocusStack(stack);
+                FocusStack(stack);
+            }
         }
+    }
+
+    private static bool TargetsStacks(WorldCursorAction action)
+    {
+        return action switch
+        {
+            WorldCursorAction.CastSpell => true,
+            WorldCursorAction.UseItem => true,
+            WorldCursorAction.DropItem => false,
+            WorldCursorAction.CreateRod => false,
+            WorldCursorAction.DestroyRod => false
+        };
     }
 
     private bool CanSelectStackItem()
@@ -1638,6 +1671,10 @@ internal sealed partial class WorldScreenViewModel :
                 CursorType = AssetAnimationKey.CursorType.Wait;
             }
         }
+        else if (hoveredStackItemId is not null && cursor.Action is not null && TargetsStacks(cursor.Action))
+        {
+            CursorType = ResolveStackItemCursor(cursor.Action, hoveredStackItemId.Value);
+        }
         else if (cursor.HoverTile is null)
         {
             CursorType = AssetAnimationKey.CursorType.Default;
@@ -1649,6 +1686,18 @@ internal sealed partial class WorldScreenViewModel :
         else
         {
             CursorType = ResolveHoverCursor(cursor.HoverTile.Value);
+        }
+    }
+
+    private AssetAnimationKey.CursorType ResolveStackItemCursor(WorldCursorAction action, WorldStackId stackId)
+    {
+        if (WorldState.Stacks.TryGetValue(stackId, out WorldStack? stack))
+        {
+            return ResolveActionCursor(action, stack.Position);
+        }
+        else
+        {
+            return AssetAnimationKey.CursorType.Default;
         }
     }
 

@@ -315,6 +315,8 @@
                         Classes.finished="{Binding IsFinished}"
                         Command="{Binding #Screen.((local:WorldScreenViewModel)DataContext).SelectStackItemCommand}"
                         CommandParameter="{Binding StackId}"
+                        PointerEntered="OnStackCardPointerEntered"
+                        PointerExited="OnStackCardPointerExited"
                         PointerPressed="OnStackCardPointerPressed"
                         DoubleTapped="OnStackCardDoubleTapped"
                         PointerReleased="OnStackCardPointerReleased"
