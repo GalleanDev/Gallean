@@ -57,8 +57,8 @@ public sealed partial record WorldGetPathCommand(WorldStackId StackId, WorldPosi
         WorldSite? site = plan.GetSiteAt(TargetPosition);
 
         if (profile.IsThief &&
-            path.Segments is [.., { } targetStep] &&
-            path.Cost - targetStep.Cost < stack.MovementPoints &&
+            path.Segments is [.., { } endStep] &&
+            path.Cost - endStep.Cost < stack.MovementPoints &&
             ThiefCalculator.ResolveTarget(state, context, stack.OwnerId, TargetPosition) is not null)
         {
             return new WorldPathEncounter.Thief(TargetPosition);
