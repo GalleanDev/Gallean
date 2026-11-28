@@ -106,7 +106,8 @@ internal sealed partial class GameViewModel : ObservableObject, IDisposable
                     Settings.MovementSpeed,
                     Settings.InterfaceLanguage,
                     Settings.AudioLanguage,
-                    Settings.BattlePosition));
+                    Settings.BattlePosition,
+                    Settings.ReachHighlight));
             }
         }
     }

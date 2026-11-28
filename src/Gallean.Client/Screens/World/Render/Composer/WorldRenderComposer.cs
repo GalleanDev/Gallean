@@ -44,7 +44,8 @@ internal sealed partial class WorldRenderComposer(
         WorldVisibility visibility = WorldVisibility.Create(state, request.ViewPlayerId, request.FogEnabled);
         PlayerRaces playerRaces = PlayerRaces.Create(state.Players);
         ImmutableArray<WorldObjective> objectives = plan.GetObjectives(scenario, request.ViewPlayerId);
-        WorldAnimation? animation = ResolveAnimation(request, objectives);
+        WorldStackId? highlightedStackId = request.ReachHighlightEnabled ? request.Cursor.StackId : null;
+        WorldAnimation? animation = ResolveAnimation(request, objectives, highlightedStackId);
         WorldStackId? animatedStackId = animation?.Accept(WorldAnimationStackVisitor.Instance, Empty.Value);
 
         MapTerrain terrain = terrainPart.Resolve(new Terrain.Input(state.Map));
@@ -73,8 +74,8 @@ internal sealed partial class WorldRenderComposer(
 
         if (animation is not (StackBattle or BattleTransition))
         {
-            reach = BuildReachOverlay(request, animatedStackId);
-            highlights.AddRange(BuildCursorHighlights(request, plan, stacks, fortifications, animatedStackId));
+            reach = BuildReachOverlay(request, highlightedStackId, animatedStackId);
+            highlights.AddRange(BuildCursorHighlights(request, plan, stacks, fortifications, highlightedStackId, animatedStackId));
         }
 
         HighlightOverlay highlightOverlay = new(highlights);
@@ -157,7 +158,7 @@ internal sealed partial class WorldRenderComposer(
         }
     }
 
-    private WorldAnimation? ResolveAnimation(WorldRenderRequest request, ImmutableArray<WorldObjective> objectives)
+    private WorldAnimation? ResolveAnimation(WorldRenderRequest request, ImmutableArray<WorldObjective> objectives, WorldStackId? highlightedStackId)
     {
         if (request.Animation is null)
         {
@@ -181,7 +182,7 @@ internal sealed partial class WorldRenderComposer(
                     data.StackId,
                     data.Steps,
                     objectives.Any(objective => objective.StackId == data.StackId),
-                    request.Cursor.StackId == data.StackId ? Theme.World.Highlight.SelectedColor : null),
+                    highlightedStackId == data.StackId ? Theme.World.Highlight.SelectedColor : null),
                 WorldAnimationState.StackDestroy data => AnimationBuilder.BuildStackDestroy(definitions, assets, data.Position, data.LeaderDefinitionId),
                 WorldAnimationState.StackRemove data => AnimationBuilder.BuildStackRemove(definitions, assets, data.Position, data.LeaderDefinitionId),
                 WorldAnimationState.StackCreate data => AnimationBuilder.BuildStackCreate(assets, data.Position),
@@ -386,6 +387,7 @@ internal sealed partial class WorldRenderComposer(
         WorldPlan plan,
         IReadOnlyList<MapObject> stacks,
         IReadOnlyList<MapObject> fortifications,
+        WorldStackId? highlightedStackId,
         WorldStackId? animatedStackId)
     {
         WorldCursor cursor = request.Cursor;
@@ -393,10 +395,10 @@ internal sealed partial class WorldRenderComposer(
         WorldStack? selected = null;
 
         if (!request.IsPlayingEvent &&
-            cursor.StackId is not null &&
-            cursor.StackId != animatedStackId)
+            highlightedStackId is not null &&
+            highlightedStackId != animatedStackId)
         {
-            selected = request.State.Stacks.GetValueOrDefault(cursor.StackId.Value);
+            selected = request.State.Stacks.GetValueOrDefault(highlightedStackId.Value);
         }
 
         if (selected is not null)
@@ -462,7 +464,7 @@ internal sealed partial class WorldRenderComposer(
         }
     }
 
-    private static ReachOverlay? BuildReachOverlay(WorldRenderRequest request, WorldStackId? animatedStackId)
+    private static ReachOverlay? BuildReachOverlay(WorldRenderRequest request, WorldStackId? highlightedStackId, WorldStackId? animatedStackId)
     {
         WorldCursor cursor = request.Cursor;
 
@@ -472,12 +474,12 @@ internal sealed partial class WorldRenderComposer(
             return new ReachOverlay(cursor.Action.TargetPositions);
         }
         else if (!request.IsPlayingEvent &&
-                 cursor.StackId is not null &&
-                 cursor.StackId != animatedStackId &&
+                 highlightedStackId is not null &&
+                 highlightedStackId != animatedStackId &&
                  cursor.Action is null &&
                  cursor.ReachablePositions.Count > 0)
         {
-            WorldStack? stack = request.State.Stacks.GetValueOrDefault(cursor.StackId.Value);
+            WorldStack? stack = request.State.Stacks.GetValueOrDefault(highlightedStackId.Value);
 
             if (stack is not null)
             {

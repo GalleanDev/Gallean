@@ -29,7 +29,8 @@ public sealed class WorldScreenSnapshotWorkerTests
             Cursor: WorldCursor.Empty,
             FogEnabled: false,
             Animation: null,
-            IsPlayingEvent: false);
+            IsPlayingEvent: false,
+            ReachHighlightEnabled: true);
     }
 
     [Test]

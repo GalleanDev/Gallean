@@ -15,7 +15,8 @@ public sealed class WorldRenderComposerTests
             Cursor: cursor,
             FogEnabled: fogEnabled,
             Animation: null,
-            IsPlayingEvent: false);
+            IsPlayingEvent: false,
+            ReachHighlightEnabled: true);
     }
 
     private static WorldRenderState Compose(
@@ -4458,6 +4459,76 @@ public sealed class WorldRenderComposerTests
             Opacity: 1.0,
             IsObjective: false,
             Highlight: Theme.World.Highlight.SelectedColor)));
+    }
+
+    [Test]
+    public void MovingSelectedStackWithoutHighlightTest()
+    {
+        UnitDefinition leader = TestHelpers.SimpleLeaderDefinition(
+            TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
+            movementPoints: 5, leadership: 5);
+        IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder().AddUnit(leader).Build();
+
+        WorldMap map = TestHelpers.SimpleMap(3, 1);
+
+        WorldPlayer human = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Human, map);
+
+        WorldStack stack = TestHelpers.SimpleStack(
+            new WorldStackId("s1"),
+            human.Id,
+            new WorldPosition(1, 0),
+            TestHelpers.StackUnitGrid(
+                definitions,
+                [(TestHelpers.SimpleUnit(new WorldUnitId("leader"), leader), GridPosition.FrontBottom)]),
+            movementPoints: 5);
+
+        WorldState state = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(leader)
+            .WithDefinition(TestHelpers.SimpleLord(human.LordId, human.Race, LordCategory.Warrior))
+            .WithPlayer(human)
+            .WithSubrace(TestHelpers.NeutralSubrace)
+            .WithStack(stack)
+            .Build()
+            .State;
+
+        WorldRenderRequest request = MakeSceneRequest(state, fogEnabled: false, cursor: WorldCursor.Empty.SelectStack(stack.Id)) with
+        {
+            ReachHighlightEnabled = false,
+            Animation = new WorldAnimationState.StackMove(
+                stack.Id,
+                [
+                    new WorldAnimationState.StackMoveStep(new WorldPosition(0, 0), WorldStackDirection.SouthEast, TimeSpan.Zero),
+                    new WorldAnimationState.StackMoveStep(new WorldPosition(1, 0), WorldStackDirection.SouthEast, TimeSpan.FromMilliseconds(200))
+                ])
+        };
+
+        WorldRenderState renderState = new WorldRenderComposer(definitions, GameScenarioProvider.Empty, new TestMetadataProviderBuilder().Build()).Compose(request);
+
+        Assert.That(renderState.Cursors, Is.Empty);
+        Assert.That(renderState.Animation, Is.EqualTo(new StackMove(
+            stack.Id,
+            new AssetSoundKey.StackUnitMove(leader.Id, Variant: 1),
+            new AssetSpriteKey.StackBanner(TestHelpers.NeutralSubrace.BannerVariant.Value),
+            [
+                new StackMoveStep(
+                    new WorldPosition(0, 0),
+                    391,
+                    new AssetAnimationKey.StackUnit(leader.Id, AssetAnimationKey.StackUnitPose.Move, 6),
+                    ShadowKey: null,
+                    AuraKey: null,
+                    TimeSpan.Zero),
+                new StackMoveStep(
+                    new WorldPosition(1, 0),
+                    903,
+                    new AssetAnimationKey.StackUnit(leader.Id, AssetAnimationKey.StackUnitPose.Move, 6),
+                    ShadowKey: null,
+                    AuraKey: null,
+                    TimeSpan.FromMilliseconds(200))
+            ],
+            Opacity: 1.0,
+            IsObjective: false,
+            Highlight: null)));
     }
 
     [Test]

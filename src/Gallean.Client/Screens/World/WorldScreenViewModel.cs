@@ -973,7 +973,11 @@ internal sealed partial class WorldScreenViewModel :
 
     private void OnGamePropertyChanged(object? sender, PropertyChangedEventArgs e)
     {
-        if (e.PropertyName is nameof(GameViewModel.TopScreen))
+        if (e.PropertyName is nameof(GameViewModel.Settings))
+        {
+            RefreshRenderRequest();
+        }
+        else if (e.PropertyName is nameof(GameViewModel.TopScreen))
         {
             OnPropertyChanged(nameof(IsActive));
             FastForwardCommand.NotifyCanExecuteChanged();
@@ -2113,7 +2117,8 @@ internal sealed partial class WorldScreenViewModel :
             cursor,
             FogEnabled,
             eventActionPlayer.ActiveAnimation,
-            eventQueue.PlayingEntry is not null));
+            eventQueue.PlayingEntry is not null,
+            Game.Settings.ReachHighlight));
     }
 
     private void SetRenderRequest(WorldRenderRequest request)

@@ -1,4 +1,5 @@
-﻿using Gallean.Common;
+﻿using Gallean.Configuration;
+using Gallean.Common;
 using Gallean.Engine;
 using Gallean.Engine.Tests;
 using Gallean.Tests.Common;
@@ -102,6 +103,18 @@ public sealed class WorldScreenViewModelTests
             string finished = item.IsFinished ? "finished" : "-";
             string fortification = item.IsInFortification ? "fortification" : "-";
             rows.Add($"{item.StackId.Value} | {item.PortraitKey} | {item.LeaderName} | level {item.Level} | {item.MovementPoints} / {item.MaxMovementPoints} | {selection} | {finished} | {fortification}");
+        }
+
+        return rows;
+    }
+
+    private static List<string> FormatHighlights(WorldRenderState.HighlightOverlay overlay)
+    {
+        List<string> rows = [];
+
+        foreach (WorldRenderState.Highlight highlight in overlay.Items)
+        {
+            rows.Add($"{highlight.Target.GetType().Name} {highlight.Target.Position.X},{highlight.Target.Position.Y} | {highlight.Color}");
         }
 
         return rows;
@@ -9624,5 +9637,59 @@ public sealed class WorldScreenViewModelTests
             "Alpha | unit-event-portrait/leader | name | level 1 | 2 / 10 | - | - | -",
             "Bravo | unit-event-portrait/leader | name | level 1 | 3 / 10 | - | - | -"
         ]));
+    }
+
+    [Test]
+    public void ReachHighlightSettingTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(3, 1);
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map);
+
+        UnitDefinition leader = TestHelpers.SimpleLeaderDefinition(
+            TestHelpers.SimpleUnitDefinition("Leader", maxHitpoints: 100, initiative: 50, damage: 10),
+            movementPoints: 6, leadership: 6);
+        IGameDefinitionProvider stackDefinitions = new TestGameDefinitionProviderBuilder()
+            .AddUnit(leader)
+            .Build();
+
+        WorldStack stack = TestHelpers.SimpleStack(
+            new WorldStackId("Stack"),
+            player.Id,
+            new WorldPosition(0, 0),
+            TestHelpers.StackUnitGrid(
+                stackDefinitions,
+                [(new WorldUnit(new WorldUnitId("leader"), leader.Id, 100, 0, 1, [], null, false), GridPosition.FrontBottom)]),
+            movementPoints: 6);
+
+        (GameSession session, _) = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(leader)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithSubrace(TestHelpers.NeutralSubrace)
+            .WithStack(stack)
+            .BuildSession();
+
+        GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
+        using GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
+        WorldScreenViewModel world = new(gameModel, gameViewModel, new RandomProvider(0));
+        gameViewModel.ShowScreen(world);
+        world.CompleteGameStart();
+
+        world.SelectStackItemCommand.Execute(stack.Id);
+
+        WorldRenderState highlighted = BuildWorldState(world);
+
+        Assert.That(highlighted.Reach, Is.EqualTo(new WorldRenderState.ReachOverlay([new WorldPosition(0, 0), new WorldPosition(1, 0), new WorldPosition(2, 0)])));
+        Assert.That(FormatHighlights(highlighted.Highlights), Is.EqualTo(["Stack 0,0 | #ff74b0ff"]));
+
+        gameViewModel.UpdateSettings(GameSettings.Create(70, 70, false, 100, 5, 10, BattleSpeed.Normal, UiSize.Normal, true, MovementSpeed.Normal, null, null, BattlePosition.Left, false));
+
+        Assert.That(BuildWorldState(world), Is.EqualTo(highlighted with { Reach = null, Highlights = new WorldRenderState.HighlightOverlay([]) }));
+
+        gameViewModel.UpdateSettings(GameSettings.Create(70, 70, false, 100, 5, 10, BattleSpeed.Normal, UiSize.Normal, true, MovementSpeed.Normal, null, null, BattlePosition.Left, true));
+
+        Assert.That(BuildWorldState(world), Is.EqualTo(highlighted));
     }
 }

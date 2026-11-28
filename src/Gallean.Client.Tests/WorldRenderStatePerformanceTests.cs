@@ -27,7 +27,8 @@ public sealed class WorldRenderStatePerformanceTests
             Cursor: WorldCursor.Empty,
             FogEnabled: true,
             Animation: null,
-            IsPlayingEvent: false);
+            IsPlayingEvent: false,
+            ReachHighlightEnabled: true);
 
         PerformanceMeasurement measurement = PerformanceTestHelpers.Measure(() =>
         {
