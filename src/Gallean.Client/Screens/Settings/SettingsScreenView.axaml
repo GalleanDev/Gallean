@@ -306,14 +306,18 @@
             <TextBlock Text="{local:Text 'Reach highlight'}" Classes="body" Foreground="{StaticResource PrimaryTextBrush}" />
           </CheckBox>
 
-          <CheckBox IsChecked="{Binding AllowPathBattles}">
-            <StackPanel Orientation="Horizontal" Spacing="8">
-              <TextBlock Text="{local:Text 'Allow battles on the path'}" Classes="body" Foreground="{StaticResource PrimaryTextBrush}" VerticalAlignment="Center" />
+          <StackPanel Spacing="4">
+            <CheckBox IsChecked="{Binding AllowPathBattles}">
+              <TextBlock Text="{local:Text 'Allow battles on the path'}" Classes="body" Foreground="{StaticResource PrimaryTextBrush}" />
+            </CheckBox>
+            <StackPanel Orientation="Horizontal" Spacing="6" Margin="32,0,0,0">
+              <TextBlock Text="{local:Text 'Hold'}" Classes="caption" Foreground="{StaticResource SecondaryTextBrush}" VerticalAlignment="Center" />
               <Border Classes="keycap">
                 <TextBlock Text="{local:Text 'Ctrl'}" />
               </Border>
+              <TextBlock Text="{local:Text 'to alternate'}" Classes="caption" Foreground="{StaticResource SecondaryTextBrush}" VerticalAlignment="Center" />
             </StackPanel>
-          </CheckBox>
+          </StackPanel>
         </StackPanel>
       </ScrollViewer>
 

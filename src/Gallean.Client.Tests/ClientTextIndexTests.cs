@@ -13,6 +13,8 @@ public sealed class ClientTextIndexTests
         Assert.That(settings, Is.EquivalentTo([
             "Allow battles on the path",
             "Ctrl",
+            "Hold",
+            "to alternate",
             "Audio",
             "Autosave",
             "Battle",
