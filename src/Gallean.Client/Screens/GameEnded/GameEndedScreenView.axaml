@@ -80,6 +80,7 @@
                 IsVisible="{Binding CanContinueCampaign}" />
         <Button Content="{local:Text 'Export leader'}"
                 Classes="pill"
+                Classes.success="{Binding !CanContinueCampaign}"
                 local:PlateChrome.TextureSeed="3"
                 Command="{Binding Game.ExportLeaderCommand}"
                 Width="280"
