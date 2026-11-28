@@ -13,7 +13,8 @@ internal sealed partial class WorldAiPlanner
             WorldAiMemory Memory,
             ImmutableHashSet<WorldAiTarget> ObjectiveTargets,
             ImmutableHashSet<WorldAiTarget> BlockedTargets,
-            bool IsStackVital);
+            bool IsStackVital,
+            bool AvoidBattles);
 
         protected enum BattleScoringType
         {
@@ -99,7 +100,22 @@ internal sealed partial class WorldAiPlanner
             ImmutableHashSet<WorldAiTarget> blockedTargets,
             bool isVital)
         {
-            return order.Accept(this, new ActionContext(state, stack, memory, objectiveTargets, blockedTargets, isVital));
+            ActionContext context = new(state, stack, memory, objectiveTargets, blockedTargets, isVital, AvoidBattles: true);
+            WorldAiActionPlan? plan;
+
+            plan = order.Accept(this, context);
+            if (plan is not null)
+            {
+                return plan;
+            }
+
+            plan = order.Accept(this, context with { AvoidBattles = false });
+            if (plan is not null)
+            {
+                return plan;
+            }
+
+            return null;
         }
 
         protected static BattleInfo? GetBattleInfo(

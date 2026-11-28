@@ -52,7 +52,7 @@ public sealed class WorldEngineAiOrderTests
             .WithStackMemory(stack.Id, new WorldAiStackMemory(WorldStackOrder.Heal.Instance, null));
         WorldAiActionPlan plan = new(
             new WorldAiActionScore(1, 1000),
-            new WorldAiMoveStackCommand(stack.Id, new WorldPosition(1, 5), AvoidBattles: false),
+            new WorldAiMoveStackCommand(stack.Id, new WorldPosition(1, 5), AvoidBattles: true),
             memory);
 
         engine.CheckCommand(new WorldAiActionCommand(), [
@@ -591,7 +591,7 @@ public sealed class WorldEngineAiOrderTests
         WorldAiMemory memory = new(new WorldAiTurnMemory(1, aiPlayer.Id, 1, 0, 0, []));
         WorldAiActionPlan plan = new(
             new WorldAiActionScore(1, 666),
-            new WorldAiMoveStackCommand(stack.Id, new WorldPosition(2, 0), AvoidBattles: false),
+            new WorldAiMoveStackCommand(stack.Id, new WorldPosition(2, 0), AvoidBattles: true),
             memory);
 
         engine.CheckCommand(new WorldAiActionCommand(), [
@@ -673,7 +673,7 @@ public sealed class WorldEngineAiOrderTests
         WorldAiMemory memory = new(new WorldAiTurnMemory(1, neutralPlayer.Id, 1, 0, 0, []));
         WorldAiActionPlan plan = new(
             new WorldAiActionScore(1, 666),
-            new WorldAiMoveStackCommand(stack.Id, new WorldPosition(2, 0), AvoidBattles: false),
+            new WorldAiMoveStackCommand(stack.Id, new WorldPosition(2, 0), AvoidBattles: true),
             memory);
 
         engine.CheckCommand(new WorldAiActionCommand(), [

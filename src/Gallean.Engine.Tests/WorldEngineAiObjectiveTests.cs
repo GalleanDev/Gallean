@@ -75,7 +75,7 @@ public sealed class WorldEngineAiObjectiveTests
 
         WorldAiActionPlan plan = new(
             new WorldAiActionScore(1, 1000),
-            new WorldAiMoveStackCommand(moverStack.Id, new WorldPosition(4, 1), AvoidBattles: false),
+            new WorldAiMoveStackCommand(moverStack.Id, new WorldPosition(4, 1), AvoidBattles: true),
             memory);
 
         engine.CheckCommand(new WorldAiActionCommand(), [
@@ -157,7 +157,7 @@ public sealed class WorldEngineAiObjectiveTests
 
         WorldAiActionPlan plan = new(
             new WorldAiActionScore(1, 1000),
-            new WorldAiMoveStackCommand(moverStack.Id, new WorldPosition(6, 1), AvoidBattles: false),
+            new WorldAiMoveStackCommand(moverStack.Id, new WorldPosition(6, 1), AvoidBattles: true),
             memory);
 
         engine.CheckCommand(new WorldAiActionCommand(), [
@@ -239,7 +239,7 @@ public sealed class WorldEngineAiObjectiveTests
 
         WorldAiActionPlan plan = new(
             new WorldAiActionScore(1, 1000),
-            new WorldAiMoveStackCommand(moverStack.Id, new WorldPosition(4, 1), AvoidBattles: false),
+            new WorldAiMoveStackCommand(moverStack.Id, new WorldPosition(4, 1), AvoidBattles: true),
             memory);
 
         engine.CheckCommand(new WorldAiActionCommand(), [
@@ -321,7 +321,7 @@ public sealed class WorldEngineAiObjectiveTests
 
         WorldAiActionPlan plan = new(
             new WorldAiActionScore(1, 1000),
-            new WorldAiMoveStackCommand(moverStack.Id, new WorldPosition(6, 1), AvoidBattles: false),
+            new WorldAiMoveStackCommand(moverStack.Id, new WorldPosition(6, 1), AvoidBattles: true),
             memory);
 
         engine.CheckCommand(new WorldAiActionCommand(), [
@@ -403,7 +403,7 @@ public sealed class WorldEngineAiObjectiveTests
 
         WorldAiActionPlan plan = new(
             new WorldAiActionScore(1, 1000),
-            new WorldAiMoveStackCommand(moverStack.Id, new WorldPosition(6, 1), AvoidBattles: false),
+            new WorldAiMoveStackCommand(moverStack.Id, new WorldPosition(6, 1), AvoidBattles: true),
             memory);
 
         engine.CheckCommand(new WorldAiActionCommand(), [
@@ -485,7 +485,7 @@ public sealed class WorldEngineAiObjectiveTests
 
         WorldAiActionPlan plan = new(
             new WorldAiActionScore(1, 1000),
-            new WorldAiMoveStackCommand(moverStack.Id, new WorldPosition(4, 1), AvoidBattles: false),
+            new WorldAiMoveStackCommand(moverStack.Id, new WorldPosition(4, 1), AvoidBattles: true),
             memory);
 
         engine.CheckCommand(new WorldAiActionCommand(), [
@@ -567,7 +567,7 @@ public sealed class WorldEngineAiObjectiveTests
 
         WorldAiActionPlan plan = new(
             new WorldAiActionScore(1, 1000),
-            new WorldAiMoveStackCommand(moverStack.Id, new WorldPosition(6, 1), AvoidBattles: false),
+            new WorldAiMoveStackCommand(moverStack.Id, new WorldPosition(6, 1), AvoidBattles: true),
             memory);
 
         engine.CheckCommand(new WorldAiActionCommand(), [
@@ -649,7 +649,7 @@ public sealed class WorldEngineAiObjectiveTests
 
         WorldAiActionPlan plan = new(
             new WorldAiActionScore(1, 1000),
-            new WorldAiMoveStackCommand(moverStack.Id, new WorldPosition(4, 1), AvoidBattles: false),
+            new WorldAiMoveStackCommand(moverStack.Id, new WorldPosition(4, 1), AvoidBattles: true),
             memory);
 
         engine.CheckCommand(new WorldAiActionCommand(), [
@@ -731,7 +731,7 @@ public sealed class WorldEngineAiObjectiveTests
 
         WorldAiActionPlan plan = new(
             new WorldAiActionScore(1, 1000),
-            new WorldAiMoveStackCommand(moverStack.Id, new WorldPosition(6, 1), AvoidBattles: false),
+            new WorldAiMoveStackCommand(moverStack.Id, new WorldPosition(6, 1), AvoidBattles: true),
             memory);
 
         engine.CheckCommand(new WorldAiActionCommand(), [
@@ -823,7 +823,7 @@ public sealed class WorldEngineAiObjectiveTests
 
         WorldAiActionPlan plan = new(
             new WorldAiActionScore(1, 1000),
-            new WorldAiMoveStackCommand(moverStack.Id, new WorldPosition(4, 1), AvoidBattles: false),
+            new WorldAiMoveStackCommand(moverStack.Id, new WorldPosition(4, 1), AvoidBattles: true),
             memory);
 
         engine.CheckCommand(new WorldAiActionCommand(), [
@@ -914,7 +914,7 @@ public sealed class WorldEngineAiObjectiveTests
 
         WorldAiActionPlan plan = new(
             new WorldAiActionScore(1, 1000),
-            new WorldAiMoveStackCommand(moverStack.Id, new WorldPosition(5, 4), AvoidBattles: false),
+            new WorldAiMoveStackCommand(moverStack.Id, new WorldPosition(5, 4), AvoidBattles: true),
             memory);
 
         engine.CheckCommand(new WorldAiActionCommand(), [
@@ -1005,7 +1005,7 @@ public sealed class WorldEngineAiObjectiveTests
 
         WorldAiActionPlan plan = new(
             new WorldAiActionScore(1, 1000),
-            new WorldAiMoveStackCommand(moverStack.Id, new WorldPosition(7, 4), AvoidBattles: false),
+            new WorldAiMoveStackCommand(moverStack.Id, new WorldPosition(7, 4), AvoidBattles: true),
             memory);
 
         engine.CheckCommand(new WorldAiActionCommand(), [

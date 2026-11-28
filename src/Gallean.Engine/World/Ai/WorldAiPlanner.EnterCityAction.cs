@@ -140,7 +140,7 @@ internal sealed partial class WorldAiPlanner
             }
 
             WorldState state = context.State;
-            WorldPathMap? pathMap = Context.Pathfinding.GetPathMap(state, stack, avoidBattles: false);
+            WorldPathMap? pathMap = Context.Pathfinding.GetPathMap(state, stack, context.AvoidBattles);
 
             if (pathMap is null)
             {
@@ -218,13 +218,13 @@ internal sealed partial class WorldAiPlanner
         private WorldAiActionPlan? PlanMoveToward(ActionContext context, WorldPathMap pathMap, WorldPosition targetPosition)
         {
             WorldStack stack = context.Stack;
-            WorldPosition? movePosition = Context.Pathfinding.FindMoveTowardCell(context.State, stack, pathMap, targetPosition, avoidBattles: false);
+            WorldPosition? movePosition = Context.Pathfinding.FindMoveTowardCell(context.State, stack, pathMap, targetPosition, context.AvoidBattles);
 
             if (movePosition is not null)
             {
                 int score = UtilityScore.InverseRatio(stack.Position.GetDistance(targetPosition), MaxDistance).Score;
 
-                return MakePlan(score, new WorldAiMoveStackCommand(stack.Id, movePosition.Value, AvoidBattles: false), context.Memory);
+                return MakePlan(score, new WorldAiMoveStackCommand(stack.Id, movePosition.Value, context.AvoidBattles), context.Memory);
             }
             else
             {

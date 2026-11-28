@@ -113,11 +113,11 @@ internal sealed partial class WorldAiPlanner
             {
                 if (context.IsStackVital)
                 {
-                    WorldPosition? movePosition = aiContext.Pathfinding.FindMoveTowardCell(context.State, context.Stack, pathMap, targetPath.Position, avoidBattles: false);
+                    WorldPosition? movePosition = aiContext.Pathfinding.FindMoveTowardCell(context.State, context.Stack, pathMap, targetPath.Position, context.AvoidBattles);
 
                     if (movePosition is not null)
                     {
-                        WorldAiMoveStackCommand command = new(context.Stack.Id, movePosition.Value, AvoidBattles: false);
+                        WorldAiMoveStackCommand command = new(context.Stack.Id, movePosition.Value, context.AvoidBattles);
                         WorldState? newState = aiContext.Estimator.EstimateCommand(context.State, command);
 
                         if (newState is not null && newState.Stacks.TryGetValue(context.Stack.Id, out WorldStack? stack))

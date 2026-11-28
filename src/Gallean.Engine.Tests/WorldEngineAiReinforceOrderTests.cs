@@ -64,7 +64,7 @@ public sealed class WorldEngineAiReinforceOrderTests
             .WithStackMemory(stack.Id, new WorldAiStackMemory(new WorldStackOrder.Reinforce(new WorldFortificationId("cap")), null));
         WorldAiActionPlan plan = new(
             new WorldAiActionScore(1, 1000),
-            new WorldAiMoveStackCommand(stack.Id, new WorldPosition(1, 5), AvoidBattles: false),
+            new WorldAiMoveStackCommand(stack.Id, new WorldPosition(1, 5), AvoidBattles: true),
             memory);
 
         engine.CheckCommand(new WorldAiActionCommand(), [

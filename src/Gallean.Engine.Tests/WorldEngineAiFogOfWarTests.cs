@@ -122,7 +122,7 @@ public sealed class WorldEngineAiFogOfWarTests
             .WithStackMemory(aiStack.Id, new WorldAiStackMemory(WorldStackOrder.Normal.Instance, new WorldAiTarget.Stack(enemyStack.Id)));
         WorldAiActionPlan plan = new(
             new WorldAiActionScore(1, 1000),
-            new WorldAiMoveStackCommand(aiStack.Id, new WorldPosition(2, 0), AvoidBattles: false),
+            new WorldAiMoveStackCommand(aiStack.Id, new WorldPosition(2, 0), AvoidBattles: true),
             memory);
 
         engine.CheckCommand(new WorldAiActionCommand(), [
@@ -189,7 +189,7 @@ public sealed class WorldEngineAiFogOfWarTests
             .WithStackMemory(aiStack.Id, new WorldAiStackMemory(WorldStackOrder.Normal.Instance, new WorldAiTarget.Stack(enemyStack.Id)));
         WorldAiActionPlan plan = new(
             new WorldAiActionScore(1, 1000),
-            new WorldAiMoveStackCommand(aiStack.Id, new WorldPosition(2, 0), AvoidBattles: false),
+            new WorldAiMoveStackCommand(aiStack.Id, new WorldPosition(2, 0), AvoidBattles: true),
             memory);
 
         engine.CheckCommand(new WorldAiActionCommand(), [
@@ -254,7 +254,7 @@ public sealed class WorldEngineAiFogOfWarTests
         WorldAiMemory memory = new(new WorldAiTurnMemory(1, player1.Id, 1, 0, 0, []));
         WorldAiActionPlan plan = new(
             new WorldAiActionScore(1, 1000),
-            new WorldAiMoveStackCommand(aiStack.Id, new WorldPosition(2, 0), AvoidBattles: false),
+            new WorldAiMoveStackCommand(aiStack.Id, new WorldPosition(2, 0), AvoidBattles: true),
             memory);
 
         engine.CheckCommand(new WorldAiActionCommand(), [

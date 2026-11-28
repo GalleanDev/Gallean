@@ -628,6 +628,7 @@ public sealed class WorldEngineAiSpellTests
             .WithPlayer(player)
             .WithDefinition(TestHelpers.SimpleLord(enemy.LordId, enemy.Race, LordCategory.Warrior))
             .WithPlayer(enemy)
+            .WithSubrace(TestHelpers.NeutralSubrace)
             .WithStack(first)
             .WithStack(second)
             .BuildSession();
@@ -733,6 +734,7 @@ public sealed class WorldEngineAiSpellTests
             .WithPlayer(player)
             .WithDefinition(TestHelpers.SimpleLord(enemy.LordId, enemy.Race, LordCategory.Warrior))
             .WithPlayer(enemy)
+            .WithSubrace(TestHelpers.NeutralSubrace)
             .WithStack(first)
             .WithStack(second)
             .BuildSession();

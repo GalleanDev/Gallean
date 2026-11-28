@@ -995,6 +995,7 @@ public sealed class WorldEngineAiThiefTests
             IsAi = true,
             SpiedPlayers = [player2.Id]
         };
+        WorldSubrace subrace = new(new WorldSubraceId("heretic"), player2.Id, WorldSubraceType.Heretic, new WorldObjectVariant(1));
 
         WorldStack thiefStack = TestHelpers.SimpleStack(
             new WorldStackId("thief"),
@@ -1004,11 +1005,14 @@ public sealed class WorldEngineAiThiefTests
             movementPoints: 20);
 
         WorldStack nearStack = TestHelpers.SimpleStack(
-            new WorldStackId("near"),
-            player2.Id,
-            new WorldPosition(2, 0),
-            TestHelpers.SingleUnitGrid(new WorldUnitId("nearLeader"), leader),
-            movementPoints: 6);
+                new WorldStackId("near"),
+                player2.Id,
+                new WorldPosition(2, 0),
+                TestHelpers.SingleUnitGrid(new WorldUnitId("nearLeader"), leader),
+                movementPoints: 6) with
+            {
+                SubraceId = subrace.Id
+            };
 
         WorldStack farStack = TestHelpers.SimpleStack(
                 new WorldStackId("far"),
@@ -1017,6 +1021,7 @@ public sealed class WorldEngineAiThiefTests
                 TestHelpers.SingleUnitGrid(new WorldUnitId("farLeader"), leader),
                 movementPoints: 6) with
             {
+                SubraceId = subrace.Id,
                 Inventory = new WorldInventory([item])
             };
 
@@ -1037,6 +1042,7 @@ public sealed class WorldEngineAiThiefTests
             .WithDefinition(TestHelpers.SimpleLord(player2.LordId, player2.Race, LordCategory.Warrior))
             .WithPlayer(player2)
             .WithSubrace(TestHelpers.NeutralSubrace)
+            .WithSubrace(subrace)
             .WithStack(thiefStack)
             .WithStack(nearStack)
             .WithStack(farStack)
@@ -1046,21 +1052,19 @@ public sealed class WorldEngineAiThiefTests
 
         Assert.That(TestWorldAiTraceFormatter.Format(runner.PlayTurn()), Is.EqualTo([
             "[P2 203] Move thief -> (6, 2)",
-            "[P2 205] Move thief -> (6, 2)",
-            "[P2 207] Move thief -> (5, 1)"
+            "[P2 214] Steal dear thief -> (6, 2)"
         ]));
         Assert.That(TestWorldAiTraceFormatter.Format(runner.PlayTurn()), Is.Empty);
         Assert.That(TestWorldAiTraceFormatter.Format(runner.PlayTurn()), Is.EqualTo([
-            "[P2 210] Move thief -> (6, 2)",
-            "[P2 214] Steal dear thief -> (6, 2)",
-            "[P2 104] Assassinate thief -> (6, 2)"
+            "[P2 104] Assassinate thief -> (6, 2)",
+            "[P2 102] Move thief -> (2, 0)",
+            "[P2 104] Assassinate thief -> (2, 0)"
         ]));
-        Assert.That(session.World.State.Stacks.Keys, Is.EqualTo([nearStack.Id, thiefStack.Id]));
-        Assert.That(session.World.State.Stacks[nearStack.Id], Is.EqualTo(nearStack));
+        Assert.That(session.World.State.Stacks.Keys, Is.EqualTo([thiefStack.Id]));
         Assert.That(session.World.State.Stacks[thiefStack.Id], Is.EqualTo(thiefStack with
         {
-            Position = new WorldPosition(5, 1),
-            Direction = WorldStackDirection.SouthEast,
+            Position = new WorldPosition(3, 0),
+            Direction = WorldStackDirection.North,
             MovementPoints = 0,
             Inventory = new WorldInventory([item])
         }));

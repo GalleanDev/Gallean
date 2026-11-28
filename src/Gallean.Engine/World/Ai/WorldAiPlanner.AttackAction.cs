@@ -230,7 +230,7 @@ internal sealed partial class WorldAiPlanner
             }
             else if (attackSummon is not null)
             {
-                WorldAiMoveStackCommand moveCommand = new(attackSummon.Id, battle.BattlePosition, AvoidBattles: false);
+                WorldAiMoveStackCommand moveCommand = new(attackSummon.Id, battle.BattlePosition, context.AvoidBattles);
 
                 return MakePlan(score, moveCommand, context.Memory);
             }
@@ -242,7 +242,7 @@ internal sealed partial class WorldAiPlanner
             {
                 WorldAiStackMemory stackMemory = context.Memory.GetStackMemory(context.Stack);
                 WorldAiMemory memory = context.Memory.WithStackMemory(context.Stack.Id, stackMemory with { Target = battle.Target });
-                WorldAiMoveStackCommand moveCommand = new(context.Stack.Id, battle.TargetPosition, AvoidBattles: false);
+                WorldAiMoveStackCommand moveCommand = new(context.Stack.Id, battle.TargetPosition, context.AvoidBattles);
 
                 return MakePlan(score, moveCommand, memory);
             }
@@ -422,7 +422,7 @@ internal sealed partial class WorldAiPlanner
                 yield break;
             }
 
-            WorldPathMap? pathMap = Context.Pathfinding.GetPathMap(context.State, stack, avoidBattles: false);
+            WorldPathMap? pathMap = Context.Pathfinding.GetPathMap(context.State, stack, context.AvoidBattles);
 
             if (pathMap is null)
             {
@@ -433,7 +433,7 @@ internal sealed partial class WorldAiPlanner
 
             foreach (WorldAiPathfinding.TargetPath targetPath in targetPaths)
             {
-                WorldAiMoveStackCommand moveCommand = new(stack.Id, targetPath.Position, AvoidBattles: false);
+                WorldAiMoveStackCommand moveCommand = new(stack.Id, targetPath.Position, context.AvoidBattles);
                 WorldCommandResult moveResult = moveCommand.Execute(context.State, Context.Engine);
 
                 if (!moveResult.Failed)

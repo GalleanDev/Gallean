@@ -293,7 +293,7 @@ public sealed class WorldEngineAiMapObjectTests
 
         WorldAiActionPlan plan = new(
             new WorldAiActionScore(1, 1000),
-            new WorldAiMoveStackCommand(moverStack.Id, new WorldPosition(5, 7), AvoidBattles: false),
+            new WorldAiMoveStackCommand(moverStack.Id, new WorldPosition(5, 7), AvoidBattles: true),
             memory);
 
         engine.CheckCommand(new WorldAiActionCommand(), [

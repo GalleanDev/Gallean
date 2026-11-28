@@ -52,7 +52,7 @@ public sealed class WorldEngineAiBagTests
 
         WorldAiActionPlan plan = new(
             new WorldAiActionScore(2, 760),
-            new WorldAiMoveStackCommand(moverStack.Id, bag.Position, AvoidBattles: false),
+            new WorldAiMoveStackCommand(moverStack.Id, bag.Position, AvoidBattles: true),
             memory);
 
         engine.CheckCommand(new WorldAiActionCommand(), [
@@ -116,7 +116,7 @@ public sealed class WorldEngineAiBagTests
 
         WorldAiActionPlan plan = new(
             new WorldAiActionScore(2, 760),
-            new WorldAiMoveStackCommand(moverStack.Id, bag.Position, AvoidBattles: false),
+            new WorldAiMoveStackCommand(moverStack.Id, bag.Position, AvoidBattles: true),
             memory);
 
         engine.CheckCommand(new WorldAiActionCommand(), [
@@ -524,7 +524,7 @@ public sealed class WorldEngineAiBagTests
 
         WorldAiActionPlan plan = new(
             new WorldAiActionScore(2, 760),
-            new WorldAiMoveStackCommand(moverStack.Id, bag.Position, AvoidBattles: false),
+            new WorldAiMoveStackCommand(moverStack.Id, bag.Position, AvoidBattles: true),
             memory);
 
         engine.CheckCommand(new WorldAiActionCommand(), [

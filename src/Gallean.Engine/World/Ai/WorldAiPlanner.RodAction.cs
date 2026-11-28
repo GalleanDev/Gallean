@@ -104,7 +104,7 @@ internal sealed partial class WorldAiPlanner
                 return null;
             }
 
-            WorldPathMap? pathMap = Context.Pathfinding.GetPathMap(state, stack, avoidBattles: false);
+            WorldPathMap? pathMap = Context.Pathfinding.GetPathMap(state, stack, context.AvoidBattles);
 
             if (pathMap is null)
             {
@@ -254,11 +254,11 @@ internal sealed partial class WorldAiPlanner
         {
             WorldStack stack = context.Stack;
 
-            WorldPosition? movePosition = Context.Pathfinding.FindMoveTowardCell(context.State, stack, pathMap, candidate.Position, avoidBattles: false);
+            WorldPosition? movePosition = Context.Pathfinding.FindMoveTowardCell(context.State, stack, pathMap, candidate.Position, context.AvoidBattles);
 
             if (movePosition is not null)
             {
-                WorldAiMoveStackCommand command = new(stack.Id, movePosition.Value, AvoidBattles: false);
+                WorldAiMoveStackCommand command = new(stack.Id, movePosition.Value, context.AvoidBattles);
 
                 return MakePlan(candidate.Score, command, context.Memory);
             }

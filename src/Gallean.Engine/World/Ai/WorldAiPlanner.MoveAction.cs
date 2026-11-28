@@ -90,7 +90,7 @@ internal sealed partial class WorldAiPlanner
                 return null;
             }
 
-            WorldPathMap? pathMap = Context.Pathfinding.GetPathMap(context.State, stack, avoidBattles: false);
+            WorldPathMap? pathMap = Context.Pathfinding.GetPathMap(context.State, stack, context.AvoidBattles);
 
             if (pathMap is null)
             {
@@ -172,7 +172,7 @@ internal sealed partial class WorldAiPlanner
                 return null;
             }
 
-            WorldPathMap? pathMap = Context.Pathfinding.GetPathMap(state, stack, avoidBattles: false);
+            WorldPathMap? pathMap = Context.Pathfinding.GetPathMap(state, stack, context.AvoidBattles);
 
             if (pathMap is null)
             {
@@ -210,7 +210,7 @@ internal sealed partial class WorldAiPlanner
                 return null;
             }
 
-            WorldPathMap? pathMap = Context.Pathfinding.GetPathMap(state, stack, avoidBattles: false);
+            WorldPathMap? pathMap = Context.Pathfinding.GetPathMap(state, stack, context.AvoidBattles);
 
             if (pathMap is null)
             {
@@ -361,13 +361,13 @@ internal sealed partial class WorldAiPlanner
         {
             WorldStack stack = context.Stack;
 
-            WorldPosition? movePosition = Context.Pathfinding.FindMoveTowardCell(context.State, stack, pathMap, targetPosition, avoidBattles: false);
+            WorldPosition? movePosition = Context.Pathfinding.FindMoveTowardCell(context.State, stack, pathMap, targetPosition, context.AvoidBattles);
 
             if (movePosition is not null && pathMap.TryGetPath(movePosition.Value, WorldMovementLimit.Unlimited, out WorldPath? path))
             {
                 UtilityScore.Consideration consideration = UtilityScore.Ratio(path.Cost, stack.MovementPoints);
 
-                return MakePlan(consideration.Score, new WorldAiMoveStackCommand(stack.Id, movePosition.Value, AvoidBattles: false), memory);
+                return MakePlan(consideration.Score, new WorldAiMoveStackCommand(stack.Id, movePosition.Value, context.AvoidBattles), memory);
             }
 
             return null;
