@@ -214,16 +214,16 @@ internal sealed partial class BuildingTabViewModel : ManagementTabViewModel
 
     private WorldGetBuildingsInfoCommand.Result ResolveBuildingsInfo()
     {
-        ICommandResult<WorldCommandError, WorldEvent, WorldGetBuildingsInfoCommand.Result> result =
+        ICommandResult<WorldCommandError, WorldEvent, WorldGetBuildingsInfoCommand.Result> commandResult =
             GameModel.World.DryRunCommand(new WorldGetBuildingsInfoCommand(ViewPlayerId));
 
-        if (result.Failed)
+        if (commandResult.Failed)
         {
             return new WorldGetBuildingsInfoCommand.Result([]);
         }
         else
         {
-            return result.Data;
+            return commandResult.Data;
         }
     }
 }

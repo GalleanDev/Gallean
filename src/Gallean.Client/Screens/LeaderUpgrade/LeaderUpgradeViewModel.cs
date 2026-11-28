@@ -199,16 +199,16 @@ internal sealed partial class LeaderUpgradeViewModel : AbstractGameScreenViewMod
 
     private WorldGetLeaderUpgradeInfoCommand.Result ResolveLeaderUpgradeInfo()
     {
-        ICommandResult<WorldCommandError, WorldEvent, WorldGetLeaderUpgradeInfoCommand.Result> result =
+        ICommandResult<WorldCommandError, WorldEvent, WorldGetLeaderUpgradeInfoCommand.Result> commandResult =
             GameModel.World.DryRunCommand(new WorldGetLeaderUpgradeInfoCommand(stackId));
 
-        if (result.Failed)
+        if (commandResult.Failed)
         {
             return new WorldGetLeaderUpgradeInfoCommand.Result([]);
         }
         else
         {
-            return result.Data;
+            return commandResult.Data;
         }
     }
 }

@@ -316,9 +316,9 @@ internal sealed partial class ExchangeTabViewModel
         foreach (GridPosition position in GridPosition.All)
         {
             UnitGridSlotReference target = new(grid, position);
-            WorldCommandResult result = GameModel.World.DryRunCommand(BuildMove(unit, source, target));
+            WorldCommandResult commandResult = GameModel.World.DryRunCommand(BuildMove(unit, source, target));
 
-            if (target != source && !result.Failed)
+            if (target != source && !commandResult.Failed)
             {
                 positions.Add(position);
             }
@@ -497,16 +497,16 @@ internal sealed partial class ExchangeTabViewModel
 
     private WorldGetStackInfoCommand.Result ResolveStackInfo(WorldStack stack)
     {
-        ICommandResult<WorldCommandError, WorldEvent, WorldGetStackInfoCommand.Result> result =
+        ICommandResult<WorldCommandError, WorldEvent, WorldGetStackInfoCommand.Result> commandResult =
             GameModel.World.DryRunCommand(new WorldGetStackInfoCommand(stack.Id));
 
-        if (result.Failed)
+        if (commandResult.Failed)
         {
             return new WorldGetStackInfoCommand.Result([], OccupiedLeadership: 0, TotalLeadership: 0);
         }
         else
         {
-            return result.Data;
+            return commandResult.Data;
         }
     }
 

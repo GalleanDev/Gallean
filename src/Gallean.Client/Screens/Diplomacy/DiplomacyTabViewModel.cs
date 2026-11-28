@@ -261,16 +261,16 @@ internal sealed partial class DiplomacyTabViewModel : ManagementTabViewModel
             return [];
         }
 
-        ICommandResult<WorldCommandError, WorldEvent, WorldGetDiplomacyInfoCommand.Result> result =
+        ICommandResult<WorldCommandError, WorldEvent, WorldGetDiplomacyInfoCommand.Result> commandResult =
             GameModel.World.DryRunCommand(new WorldGetDiplomacyInfoCommand());
 
-        if (result.Failed)
+        if (commandResult.Failed)
         {
             return [];
         }
         else
         {
-            return result.Data.Players;
+            return commandResult.Data.Players;
         }
     }
 

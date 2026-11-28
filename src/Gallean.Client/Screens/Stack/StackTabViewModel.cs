@@ -329,16 +329,16 @@ internal abstract partial class StackTabViewModel
 
     private WorldGetStackInfoCommand.Result ResolveStackInfo(WorldStack stack)
     {
-        ICommandResult<WorldCommandError, WorldEvent, WorldGetStackInfoCommand.Result> result =
+        ICommandResult<WorldCommandError, WorldEvent, WorldGetStackInfoCommand.Result> commandResult =
             GameModel.World.DryRunCommand(new WorldGetStackInfoCommand(stack.Id));
 
-        if (result.Failed)
+        if (commandResult.Failed)
         {
             return new WorldGetStackInfoCommand.Result([], OccupiedLeadership: 0, TotalLeadership: 0);
         }
         else
         {
-            return result.Data;
+            return commandResult.Data;
         }
     }
 
@@ -384,9 +384,9 @@ internal abstract partial class StackTabViewModel
         foreach (GridPosition position in GridPosition.All)
         {
             WorldRepositionUnitCommand command = new(new WorldUnitGroup.Stack(stack.Id), unit.Id, position);
-            WorldCommandResult result = GameModel.World.DryRunCommand(command);
+            WorldCommandResult commandResult = GameModel.World.DryRunCommand(command);
 
-            if (position != source.Position && !result.Failed)
+            if (position != source.Position && !commandResult.Failed)
             {
                 positions.Add(position);
             }
@@ -422,9 +422,9 @@ internal abstract partial class StackTabViewModel
         foreach ((WorldUnit unit, GridPosition position) in stack.Units.GetUnits())
         {
             WorldUseItemCommand command = new(new WorldUnitGroup.Stack(stack.Id), item.Id, new WorldItemTarget.Unit(new WorldUnitGroup.Stack(stack.Id), unit.Id));
-            WorldCommandResult result = GameModel.World.DryRunCommand(command);
+            WorldCommandResult commandResult = GameModel.World.DryRunCommand(command);
 
-            if (!result.Failed)
+            if (!commandResult.Failed)
             {
                 positions.Add(position);
             }
@@ -468,9 +468,9 @@ internal abstract partial class StackTabViewModel
     {
         if (dragged is LeaderEquipmentSlotReference source)
         {
-            WorldCommandResult result = GameModel.World.DryRunCommand(new WorldUnequipItemCommand(stack.Id, source.Slot));
+            WorldCommandResult commandResult = GameModel.World.DryRunCommand(new WorldUnequipItemCommand(stack.Id, source.Slot));
 
-            return !result.Failed;
+            return !commandResult.Failed;
         }
         else
         {

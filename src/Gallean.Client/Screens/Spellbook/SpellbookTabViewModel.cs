@@ -326,16 +326,16 @@ internal sealed partial class SpellbookTabViewModel : ManagementTabViewModel
 
     private WorldGetSpellbookInfoCommand.Result ResolveSpellbookInfo()
     {
-        ICommandResult<WorldCommandError, WorldEvent, WorldGetSpellbookInfoCommand.Result> result =
+        ICommandResult<WorldCommandError, WorldEvent, WorldGetSpellbookInfoCommand.Result> commandResult =
             GameModel.World.DryRunCommand(new WorldGetSpellbookInfoCommand(ViewPlayerId));
 
-        if (result.Failed)
+        if (commandResult.Failed)
         {
             return new WorldGetSpellbookInfoCommand.Result([], [], [], RequiredBuildingId: null, RequiredBuildingError: null);
         }
         else
         {
-            return result.Data;
+            return commandResult.Data;
         }
     }
 

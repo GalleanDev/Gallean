@@ -1150,16 +1150,16 @@ internal sealed partial class CityTabViewModel
 
     private WorldGetCityInfoCommand.Result ResolveCityInfo()
     {
-        ICommandResult<WorldCommandError, WorldEvent, WorldGetCityInfoCommand.Result> result =
+        ICommandResult<WorldCommandError, WorldEvent, WorldGetCityInfoCommand.Result> commandResult =
             GameModel.World.DryRunCommand(new WorldGetCityInfoCommand(fortificationId));
 
-        if (result.Failed)
+        if (commandResult.Failed)
         {
             return new WorldGetCityInfoCommand.Result(Growth: null, HealError: null, ArmorBonus: 0, Regeneration: 0);
         }
         else
         {
-            return result.Data;
+            return commandResult.Data;
         }
     }
 
@@ -1167,16 +1167,16 @@ internal sealed partial class CityTabViewModel
     {
         if (stack is not null)
         {
-            ICommandResult<WorldCommandError, WorldEvent, WorldGetStackInfoCommand.Result> result =
+            ICommandResult<WorldCommandError, WorldEvent, WorldGetStackInfoCommand.Result> commandResult =
                 GameModel.World.DryRunCommand(new WorldGetStackInfoCommand(stack.Id));
 
-            if (result.Failed)
+            if (commandResult.Failed)
             {
                 return new WorldGetStackInfoCommand.Result([], OccupiedLeadership: 0, TotalLeadership: 0);
             }
             else
             {
-                return result.Data;
+                return commandResult.Data;
             }
         }
         else
@@ -1187,16 +1187,16 @@ internal sealed partial class CityTabViewModel
 
     private WorldGetGarrisonInfoCommand.Result ResolveGarrisonInfo()
     {
-        ICommandResult<WorldCommandError, WorldEvent, WorldGetGarrisonInfoCommand.Result> result =
+        ICommandResult<WorldCommandError, WorldEvent, WorldGetGarrisonInfoCommand.Result> commandResult =
             GameModel.World.DryRunCommand(new WorldGetGarrisonInfoCommand(fortificationId));
 
-        if (result.Failed)
+        if (commandResult.Failed)
         {
             return new WorldGetGarrisonInfoCommand.Result([], OccupiedCapacity: 0, TotalCapacity: 0);
         }
         else
         {
-            return result.Data;
+            return commandResult.Data;
         }
     }
 

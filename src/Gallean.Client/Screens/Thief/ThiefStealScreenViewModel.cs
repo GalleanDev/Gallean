@@ -58,16 +58,16 @@ internal sealed partial class ThiefStealScreenViewModel : AbstractGameScreenView
 
     private WorldGetThiefStealInfoCommand.Result ResolveStealInfo()
     {
-        ICommandResult<WorldCommandError, WorldEvent, WorldGetThiefStealInfoCommand.Result> result =
+        ICommandResult<WorldCommandError, WorldEvent, WorldGetThiefStealInfoCommand.Result> commandResult =
             GameModel.World.DryRunCommand(new WorldGetThiefStealInfoCommand(stackId, targetPosition));
 
-        if (result.Failed)
+        if (commandResult.Failed)
         {
             return new WorldGetThiefStealInfoCommand.Result([], []);
         }
         else
         {
-            return result.Data;
+            return commandResult.Data;
         }
     }
 

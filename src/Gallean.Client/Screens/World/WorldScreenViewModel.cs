@@ -381,10 +381,10 @@ internal sealed partial class WorldScreenViewModel :
 
     private void SelectPath(WorldStack stack, WorldPathDestination destination)
     {
-        ICommandResult<WorldCommandError, WorldEvent, WorldGetPathCommand.Result> result =
+        ICommandResult<WorldCommandError, WorldEvent, WorldGetPathCommand.Result> commandResult =
             GameModel.World.DryRunCommand(new WorldGetPathCommand(stack.Id, destination.Position, destination.AvoidBattles));
 
-        if (result.Failed)
+        if (commandResult.Failed)
         {
             WorldPlan plan = WorldPlan.For(WorldState);
             WorldVisibility visibility = WorldVisibility.Create(WorldState, ViewPlayerId, FogEnabled);
@@ -393,12 +393,12 @@ internal sealed partial class WorldScreenViewModel :
 
             if (visibility.IsRevealed(destination.Position) && !plan.IsObstacleAt(destination.Position))
             {
-                Game.ShowError(WorldCommandErrorFormatter.Format(result.Error.Value));
+                Game.ShowError(WorldCommandErrorFormatter.Format(commandResult.Error.Value));
             }
         }
         else
         {
-            WorldGetPathCommand.Result data = result.Data;
+            WorldGetPathCommand.Result data = commandResult.Data;
             WorldPathSelection path = new(destination, data.Path, data.Remainder, data.Encounter);
 
             SetSelectedPath(stack, path);
@@ -567,16 +567,16 @@ internal sealed partial class WorldScreenViewModel :
             return null;
         }
 
-        ICommandResult<WorldCommandError, WorldEvent, WorldGetResourceNodeInfoCommand.Result> result =
+        ICommandResult<WorldCommandError, WorldEvent, WorldGetResourceNodeInfoCommand.Result> commandResult =
             GameModel.World.DryRunCommand(new WorldGetResourceNodeInfoCommand(ViewPlayerId, position));
 
-        if (result.Failed)
+        if (commandResult.Failed)
         {
             return null;
         }
         else
         {
-            return result.Data;
+            return commandResult.Data;
         }
     }
 
@@ -1655,31 +1655,31 @@ internal sealed partial class WorldScreenViewModel :
 
     async Task IWorldStackActionVisitor<Task>.Visit(WorldStackAction.CreateRod action)
     {
-        ICommandResult<WorldCommandError, WorldEvent, WorldGetRodInfoCommand.Result> result =
+        ICommandResult<WorldCommandError, WorldEvent, WorldGetRodInfoCommand.Result> commandResult =
             GameModel.World.DryRunCommand(new WorldGetRodInfoCommand(action.StackId));
 
-        if (result.Failed)
+        if (commandResult.Failed)
         {
-            Game.ShowError(WorldCommandErrorFormatter.Format(result.Error.Value));
+            Game.ShowError(WorldCommandErrorFormatter.Format(commandResult.Error.Value));
         }
         else
         {
-            SelectAction(new WorldCursorAction.CreateRod(action.StackId, result.Data.Cost, result.Data.PlantPositions));
+            SelectAction(new WorldCursorAction.CreateRod(action.StackId, commandResult.Data.Cost, commandResult.Data.PlantPositions));
         }
     }
 
     async Task IWorldStackActionVisitor<Task>.Visit(WorldStackAction.DestroyRod action)
     {
-        ICommandResult<WorldCommandError, WorldEvent, WorldGetRodInfoCommand.Result> result =
+        ICommandResult<WorldCommandError, WorldEvent, WorldGetRodInfoCommand.Result> commandResult =
             GameModel.World.DryRunCommand(new WorldGetRodInfoCommand(action.StackId));
 
-        if (result.Failed)
+        if (commandResult.Failed)
         {
-            Game.ShowError(WorldCommandErrorFormatter.Format(result.Error.Value));
+            Game.ShowError(WorldCommandErrorFormatter.Format(commandResult.Error.Value));
         }
         else
         {
-            SelectAction(new WorldCursorAction.DestroyRod(action.StackId, result.Data.RemovePositions));
+            SelectAction(new WorldCursorAction.DestroyRod(action.StackId, commandResult.Data.RemovePositions));
         }
     }
 
@@ -1950,30 +1950,30 @@ internal sealed partial class WorldScreenViewModel :
 
     private WorldGetTerrainInfoCommand.Result ResolveTerrainInfo()
     {
-        ICommandResult<WorldCommandError, WorldEvent, WorldGetTerrainInfoCommand.Result> result =
+        ICommandResult<WorldCommandError, WorldEvent, WorldGetTerrainInfoCommand.Result> commandResult =
             GameModel.World.DryRunCommand(new WorldGetTerrainInfoCommand());
 
-        if (result.Failed)
+        if (commandResult.Failed)
         {
             return new WorldGetTerrainInfoCommand.Result([]);
         }
         else
         {
-            return result.Data;
+            return commandResult.Data;
         }
     }
 
     private WorldGetPlayerInfoCommand.Result ResolvePlayerInfo()
     {
-        ICommandResult<WorldCommandError, WorldEvent, WorldGetPlayerInfoCommand.Result> result =
+        ICommandResult<WorldCommandError, WorldEvent, WorldGetPlayerInfoCommand.Result> commandResult =
             GameModel.World.DryRunCommand(new WorldGetPlayerInfoCommand(ViewPlayerId));
 
-        if (result.Failed)
+        if (commandResult.Failed)
         {
             throw new InvalidOperationException("Player info is not available.");
         }
 
-        return result.Data;
+        return commandResult.Data;
     }
 
     private void UpdateObjective()
@@ -2047,12 +2047,12 @@ internal sealed partial class WorldScreenViewModel :
 
         if (selected is not null && Snapshot.IsViewPlayerTurn)
         {
-            ICommandResult<WorldCommandError, WorldEvent, WorldGetMoveInfoCommand.Result> result =
+            ICommandResult<WorldCommandError, WorldEvent, WorldGetMoveInfoCommand.Result> commandResult =
                 GameModel.World.DryRunCommand(new WorldGetMoveInfoCommand(selected.Id, ResolveAvoidBattles()));
 
-            if (!result.Failed)
+            if (!commandResult.Failed)
             {
-                WorldGetMoveInfoCommand.Result data = result.Data;
+                WorldGetMoveInfoCommand.Result data = commandResult.Data;
 
                 reachable = data.ReachablePositions;
             }
@@ -2193,15 +2193,15 @@ internal sealed partial class WorldScreenViewModel :
 
     private WorldPathSelection? BuildPathSelection(WorldStack stack, WorldPathDestination destination)
     {
-        ICommandResult<WorldCommandError, WorldEvent, WorldGetPathCommand.Result> result =
+        ICommandResult<WorldCommandError, WorldEvent, WorldGetPathCommand.Result> commandResult =
             GameModel.World.DryRunCommand(new WorldGetPathCommand(stack.Id, destination.Position, destination.AvoidBattles));
 
-        if (result.Failed || result.Data is null)
+        if (commandResult.Failed || commandResult.Data is null)
         {
             return null;
         }
 
-        WorldGetPathCommand.Result data = result.Data;
+        WorldGetPathCommand.Result data = commandResult.Data;
 
         return new WorldPathSelection(destination, data.Path, data.Remainder, data.Encounter);
     }

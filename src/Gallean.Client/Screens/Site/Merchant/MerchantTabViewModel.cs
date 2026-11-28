@@ -270,16 +270,16 @@ internal sealed partial class MerchantTabViewModel : ManagementTabViewModel, IDr
 
     private WorldGetMerchantInfoCommand.Result ResolveMerchantInfo()
     {
-        ICommandResult<WorldCommandError, WorldEvent, WorldGetMerchantInfoCommand.Result> result =
+        ICommandResult<WorldCommandError, WorldEvent, WorldGetMerchantInfoCommand.Result> commandResult =
             GameModel.World.DryRunCommand(new WorldGetMerchantInfoCommand(stackId, siteId));
 
-        if (result.Failed)
+        if (commandResult.Failed)
         {
             return new WorldGetMerchantInfoCommand.Result([], []);
         }
         else
         {
-            return result.Data;
+            return commandResult.Data;
         }
     }
 
@@ -393,11 +393,11 @@ internal sealed partial class MerchantTabViewModel : ManagementTabViewModel, IDr
 
     private string? FormatSellUnavailability(WorldItem item)
     {
-        WorldCommandResult result = GameModel.World.DryRunCommand(new WorldSellItemCommand(stackId, siteId, item.Id));
+        WorldCommandResult commandResult = GameModel.World.DryRunCommand(new WorldSellItemCommand(stackId, siteId, item.Id));
 
-        if (result.Failed)
+        if (commandResult.Failed)
         {
-            return WorldCommandErrorFormatter.Format(result.Error.Value);
+            return WorldCommandErrorFormatter.Format(commandResult.Error.Value);
         }
         else
         {
