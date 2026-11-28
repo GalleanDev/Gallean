@@ -20,6 +20,8 @@ internal sealed partial class WorldScreenViewModel :
 
     private sealed record ActiveMove(WorldStackId StackId, WorldPathDestination Destination, TaskCompletionSource<bool> Completion);
 
+    private const double BattleMusicShuffleChance = 0.25;
+
     private static readonly TimeSpan StackIdleDelay = TimeSpan.FromMinutes(1);
     private static readonly TimeSpan StackIdleInterval = TimeSpan.FromMinutes(2);
     private static readonly TimeSpan StackStepThreshold = TimeSpan.FromMilliseconds(100);
@@ -27,8 +29,9 @@ internal sealed partial class WorldScreenViewModel :
     private readonly EventActionPlayer eventActionPlayer;
     private readonly WorldEventQueue eventQueue;
     private readonly WorldFinishedStacks finishedStacks;
-    private readonly MusicQueue musicQueue;
+    private readonly MusicQueue worldMusicQueue;
     private readonly IRandomProvider random;
+    private MusicQueue battleMusicQueue;
     private WorldCursor cursor = WorldCursor.Empty;
     private bool useAlternatePathing;
     private ImmutableDictionary<WorldStackId, WorldPathDestination> stackDestinations = ImmutableDictionary<WorldStackId, WorldPathDestination>.Empty;
@@ -52,7 +55,8 @@ internal sealed partial class WorldScreenViewModel :
         eventQueue = new WorldEventQueue(gameModel.Scenario, gameModel.World.Events);
         eventQueue.EnqueueEntry(new Entry.GameStart(WorldState));
         finishedStacks = new WorldFinishedStacks(gameModel.World.Events);
-        musicQueue = BuildWorldMusicQueue(random);
+        worldMusicQueue = BuildWorldMusicQueue(random);
+        battleMusicQueue = BuildBattleMusicQueue(random);
         objectiveTextId = WorldState.ScenarioState.ObjectiveTextId;
 
         UpdateWorld();
@@ -144,7 +148,7 @@ internal sealed partial class WorldScreenViewModel :
 
     public override bool PaintsOwnBackground => true;
 
-    public override ScreenMusic Music => ScreenMusic.Tracks(musicQueue);
+    public override ScreenMusic Music => ScreenMusic.Tracks(worldMusicQueue);
 
     protected override bool IsBusy => base.IsBusy || !Snapshot.IsViewPlayerTurn || !eventQueue.IsIdle || activeMove is not null;
 
@@ -1463,6 +1467,16 @@ internal sealed partial class WorldScreenViewModel :
         UpdateSelectedPath();
     }
 
+    private async Task<BattleScreenViewModel?> ShowBattleAsync()
+    {
+        if (random.NextDouble() < BattleMusicShuffleChance)
+        {
+            battleMusicQueue = BuildBattleMusicQueue(random);
+        }
+
+        return await Game.ShowBattleAsync(this, battleMusicQueue);
+    }
+
     private void ShowGameEndedScreen()
     {
         WorldPlayerId? winnerId = WorldState.ScenarioState.Winner;
@@ -2162,6 +2176,19 @@ internal sealed partial class WorldScreenViewModel :
         return new MusicQueue.Builder(random)
             .AddShuffled(worldTracks)
             .AddShuffled(ambientTracks)
+            .Build();
+    }
+
+    private static MusicQueue BuildBattleMusicQueue(IRandomProvider random)
+    {
+        List<AssetSoundKey> battleTracks = [];
+        for (int variant = 0; variant < AssetSoundKey.BattleMusic.VariantCount; variant++)
+        {
+            battleTracks.Add(new AssetSoundKey.BattleMusic(variant));
+        }
+
+        return new MusicQueue.Builder(random)
+            .AddShuffled(battleTracks)
             .Build();
     }
 

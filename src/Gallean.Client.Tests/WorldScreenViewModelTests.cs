@@ -4533,13 +4533,13 @@ public sealed class WorldScreenViewModelTests
         await world.HandleMapClickAsync(new WorldPosition(1, 1), null, 1);
         world.SelectStackItemCommand.Execute(stack.Id);
 
-        Assert.That(audioPlayer.Actions, Is.EqualTo(["Sound:stack-unit-response/leader/3"]));
+        Assert.That(audioPlayer.Actions, Is.EqualTo(["Sound:stack-unit-response/leader/2"]));
 
         audioPlayer.Actions.Clear();
         world.Update(TimeSpan.FromSeconds(180), TimeSpan.Zero);
         world.Update(TimeSpan.FromSeconds(180), TimeSpan.Zero);
 
-        Assert.That(audioPlayer.Actions, Is.EqualTo(["Sound:stack-unit-idle/leader/0", "Sound:stack-unit-idle/leader/1"]));
+        Assert.That(audioPlayer.Actions, Is.EqualTo(["Sound:stack-unit-idle/leader/1", "Sound:stack-unit-idle/leader/0"]));
     }
 
     [Test]
@@ -4706,7 +4706,7 @@ public sealed class WorldScreenViewModelTests
         Assert.That(gameViewModel.TopScreen, Is.InstanceOf<BattleScreenViewModel>());
         Assert.That(audioPlayer.Actions, Is.EqualTo([
             "Stop:ambient-music/3,world-music/7,ambient-music/5,world-music/9,ambient-music/7,world-music/8,ambient-music/6,world-music/0,ambient-music/10,world-music/5,ambient-music/1,world-music/2,ambient-music/4,world-music/10,ambient-music/0,world-music/4,ambient-music/2,world-music/6,ambient-music/9,world-music/1,ambient-music/8,world-music/3",
-            "Music:battle-music/4,battle-music/5,battle-music/1,battle-music/0,battle-music/3,battle-music/2"
+            "Music:battle-music/5,battle-music/0,battle-music/2,battle-music/1,battle-music/3,battle-music/4"
         ]));
     }
 
@@ -8420,7 +8420,7 @@ public sealed class WorldScreenViewModelTests
         world.SelectStackItemCommand.Execute(second.Id);
         await world.HandleMapClickAsync(new WorldPosition(1, 1), null, 1);
 
-        Assert.That(audioPlayer.Actions, Is.EqualTo(["Sound:stack-unit-response/leader/3", "Sound:stack-unit-response/leader/0"]));
+        Assert.That(audioPlayer.Actions, Is.EqualTo(["Sound:stack-unit-response/leader/2", "Sound:stack-unit-response/leader/2"]));
     }
 
     [Test]

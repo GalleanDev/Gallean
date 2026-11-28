@@ -76,7 +76,7 @@ internal sealed partial class WorldScreenViewModel
 
         private async Task PlayBattleAsync(WorldPosition position)
         {
-            BattleScreenViewModel? screen = await parent.Game.ShowBattleAsync(parent);
+            BattleScreenViewModel? screen = await parent.ShowBattleAsync();
 
             if (screen is not null)
             {

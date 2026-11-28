@@ -1115,6 +1115,34 @@ public sealed class GameViewModelTests
     }
 
     [Test]
+    public void MusicReopenedTest()
+    {
+        TestAudioPlayer audioPlayer = new();
+        GameViewModel gameViewModel = new TestGameViewModelBuilder().WithAudioPlayer(audioPlayer).Build();
+        MusicScreen world = new(TrackMusic(new AssetSoundKey.WorldMusic(Variant: 0)));
+        MusicScreen capital = new(TrackMusic(new AssetSoundKey.CapitalMusic(WorldRace.Human, Variant: 0)));
+        MusicScreen reopenedCapital = new(TrackMusic(new AssetSoundKey.CapitalMusic(WorldRace.Human, Variant: 0)));
+
+        gameViewModel.ShowScreen(world);
+        gameViewModel.OpenScreen(capital);
+        gameViewModel.CloseScreen(capital);
+        gameViewModel.OpenScreen(reopenedCapital);
+
+        Assert.That(
+            audioPlayer.Actions,
+            Is.EqualTo(
+            [
+                "Music:world-music/0 from track 0",
+                "Stop:world-music/0",
+                "Music:capital-music/human/0 from track 0",
+                "Stop:capital-music/human/0",
+                "Music:world-music/0 from track 1 at 00:00:30",
+                "Stop:world-music/0",
+                "Music:capital-music/human/0 from track 1 at 00:00:30"
+            ]));
+    }
+
+    [Test]
     public async Task GameEndedVictoryTest()
     {
         using Sandbox sb = Sandbox.Create();

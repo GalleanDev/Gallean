@@ -165,7 +165,7 @@ internal sealed partial class GameViewModel : ObservableObject, IDisposable
         }
     }
 
-    public async Task<BattleScreenViewModel?> ShowBattleAsync(WorldScreenViewModel worldScreen)
+    public async Task<BattleScreenViewModel?> ShowBattleAsync(WorldScreenViewModel worldScreen, MusicQueue musicQueue)
     {
         GameModel gameModel = worldScreen.GameModel;
         BattleModel? battle = gameModel.ActiveBattle;
@@ -175,7 +175,7 @@ internal sealed partial class GameViewModel : ObservableObject, IDisposable
         BattleScreenViewModel? screen = null;
         try
         {
-            screen = new BattleScreenViewModel(gameModel, battle, this, assets, AssetPreloader, random);
+            screen = new BattleScreenViewModel(gameModel, battle, this, assets, AssetPreloader, musicQueue, random);
 
             await screen.LoadAsync();
 

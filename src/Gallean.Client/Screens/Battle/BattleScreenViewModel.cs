@@ -49,12 +49,14 @@ internal sealed partial class BattleScreenViewModel : AbstractGameScreenViewMode
         GameViewModel gameViewModel,
         IAssetMetadataProvider assets,
         IAssetPreloader assetPreloader,
+        MusicQueue musicQueue,
         IRandomProvider random)
         : base(gameModel, gameViewModel)
     {
         this.battle = battle;
         this.assets = assets;
         this.assetPreloader = assetPreloader;
+        this.musicQueue = musicQueue;
         this.random = random;
 
         AssetSpriteKey.BattleLocation location = ResolveBattleLocation(gameModel, battle.State, battle.Position);
@@ -64,14 +66,6 @@ internal sealed partial class BattleScreenViewModel : AbstractGameScreenViewMode
         LeftGrid = new BattleGridViewModel();
         RightGrid = new BattleGridViewModel();
 
-        List<AssetSoundKey> musicTracks = [];
-
-        for (int variant = 0; variant < AssetSoundKey.BattleMusic.VariantCount; variant++)
-        {
-            musicTracks.Add(new AssetSoundKey.BattleMusic(variant));
-        }
-
-        musicQueue = new MusicQueue.Builder(random).AddShuffled(musicTracks).Build();
         backgroundKey = new AssetSpriteKey.BattleBackground(location, SelectBackgroundVariant(battle.Position));
         environment = SelectEnvironment(random);
         assetLeases = new CleanupList();
