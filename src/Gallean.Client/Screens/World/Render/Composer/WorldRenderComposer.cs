@@ -471,6 +471,10 @@ internal sealed partial class WorldRenderComposer(
         {
             return new ReachOverlay(cursor.Action.TargetPositions);
         }
+        else if (cursor.HoverArea.Count > 0)
+        {
+            return new ReachOverlay(cursor.HoverArea);
+        }
         else if (request.ReachHighlightEnabled &&
                  !request.IsPlayingEvent &&
                  cursor.StackId is not null &&

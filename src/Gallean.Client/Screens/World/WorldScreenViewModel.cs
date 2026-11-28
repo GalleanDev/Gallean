@@ -586,11 +586,17 @@ internal sealed partial class WorldScreenViewModel :
 
         if (WorldState.Map.IsValidPosition(tile))
         {
-            SetCursor(cursor with { HoverTile = tile, HoverTarget = ResolveHoverTarget(tile), HoverObject = objectPosition });
+            SetCursor(cursor with
+            {
+                HoverTile = tile,
+                HoverTarget = ResolveHoverTarget(tile),
+                HoverObject = objectPosition,
+                HoverArea = ResolveHoverArea(cursor.Action, tile)
+            });
         }
         else
         {
-            SetCursor(cursor with { HoverTile = null, HoverTarget = null, HoverObject = objectPosition });
+            SetCursor(cursor with { HoverTile = null, HoverTarget = null, HoverObject = objectPosition, HoverArea = [] });
         }
     }
 
@@ -605,7 +611,7 @@ internal sealed partial class WorldScreenViewModel :
 
     public void ClearHover()
     {
-        SetCursor(cursor with { HoverTile = null, HoverTarget = null, HoverObject = null });
+        SetCursor(cursor with { HoverTile = null, HoverTarget = null, HoverObject = null, HoverArea = [] });
     }
 
     public void UpdateStackItemHover(WorldStackId stackId)
@@ -922,7 +928,11 @@ internal sealed partial class WorldScreenViewModel :
 
     public void SelectAction(WorldCursorAction action)
     {
-        SetCursor(cursor.SelectStack(action.SelectedStackId) with { Action = action });
+        SetCursor(cursor.SelectStack(action.SelectedStackId) with
+        {
+            Action = action,
+            HoverArea = ResolveHoverArea(action, cursor.HoverTile)
+        });
         UpdateReachablePositions();
     }
 
@@ -959,7 +969,7 @@ internal sealed partial class WorldScreenViewModel :
 
     private void ClearSelectedAction()
     {
-        SetCursor(cursor with { Action = null });
+        SetCursor(cursor with { Action = null, HoverArea = [] });
     }
 
     private async Task DispatchSelectedActionAsync(WorldCursorAction action, WorldPosition position)
@@ -1882,6 +1892,58 @@ internal sealed partial class WorldScreenViewModel :
         if (ResolveFortificationBodyAt(position) is null)
         {
             return position;
+        }
+        else
+        {
+            return null;
+        }
+    }
+
+    private IReadOnlyList<WorldPosition> ResolveHoverArea(WorldCursorAction? action, WorldPosition? tile)
+    {
+        WorldSpellDefinitionId? spellId = ResolveTargetSpell(action);
+
+        if (spellId is not null && tile is not null)
+        {
+            ICommandResult<WorldCommandError, WorldEvent, WorldGetSpellInfoCommand.Result> commandResult =
+                GameModel.World.DryRunCommand(new WorldGetSpellInfoCommand(spellId.Value, tile.Value));
+
+            if (!commandResult.Failed)
+            {
+                return commandResult.Data.Area;
+            }
+        }
+
+        return [];
+    }
+
+    private WorldSpellDefinitionId? ResolveTargetSpell(WorldCursorAction? action)
+    {
+        return action switch
+        {
+            WorldCursorAction.CastSpell data => data.SpellId,
+            WorldCursorAction.UseItem data => ResolveItemSpell(data),
+            WorldCursorAction.CreateRod or WorldCursorAction.DestroyRod or WorldCursorAction.DropItem or null => null
+        };
+    }
+
+    private WorldSpellDefinitionId? ResolveItemSpell(WorldCursorAction.UseItem action)
+    {
+        if (!WorldState.Stacks.TryGetValue(action.StackId, out WorldStack? stack))
+        {
+            return null;
+        }
+
+        if (!stack.Inventory.TryGetItem(action.ItemId, out WorldItem? item))
+        {
+            return null;
+        }
+
+        ItemDefinition definition = GameModel.Definitions.GetItem(item.DefinitionId);
+
+        if (definition.Effect is SpellItemEffect effect)
+        {
+            return effect.SpellId;
         }
         else
         {

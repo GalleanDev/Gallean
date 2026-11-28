@@ -4987,4 +4987,21 @@ public sealed class WorldRenderComposerTests
             new(new WorldPosition(5, 5), Theme.Minimap.InfernalManaColor, MinimapState.MarkerType.Resource)
         }));
     }
+
+    [Test]
+    public void SpellAreaTest()
+    {
+        (WorldState state, IGameDefinitionProvider definitions, WorldStackId _) = BuildStackWorld(new WorldUnitId("leader"));
+
+        WorldCursor cursor = WorldCursor.Empty with
+        {
+            Action = new WorldCursorAction.CastSpell(new WorldSpellDefinitionId("sp1")),
+            HoverTile = new WorldPosition(1, 0),
+            HoverArea = [new WorldPosition(0, 0), new WorldPosition(1, 0), new WorldPosition(2, 0)]
+        };
+
+        WorldRenderState renderState = Compose(state, definitions, fogEnabled: false, cursor: cursor);
+
+        Assert.That(renderState.Reach, Is.EqualTo(new ReachOverlay([new WorldPosition(0, 0), new WorldPosition(1, 0), new WorldPosition(2, 0)])));
+    }
 }

@@ -3873,9 +3873,11 @@ public sealed class WorldScreenViewModelTests
     {
         WorldMap map = TestHelpers.SimpleMap(3, 1);
         WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map);
+        WorldSpellDefinition restore = TestHelpers.SimpleSpellDefinition(new WorldSpellDefinitionId("restore"), new WorldRestoreMovementSpellEffect(50));
 
         (GameSession session, _) = new TestWorldEngineBuilder()
             .WithMap(map)
+            .WithDefinition(restore)
             .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
             .WithPlayer(player)
             .BuildSession();
@@ -3901,7 +3903,8 @@ public sealed class WorldScreenViewModelTests
             Cursors =
             [
                 new WorldRenderState.Cursor(new WorldPosition(2, 0), 1344, Theme.World.SpellCursorInnerColor, Theme.World.SpellCursorOuterColor, 1.0)
-            ]
+            ],
+            Reach = new WorldRenderState.ReachOverlay([new WorldPosition(2, 0)])
         }));
 
         world.CancelSelectedActionCommand.Execute(null);
@@ -9900,5 +9903,120 @@ public sealed class WorldScreenViewModelTests
         world.UpdateAlternatePathing(true);
 
         Assert.That(FormatReach(map, Assert.NotNull(BuildWorldState(world).Reach)), Is.EqualTo(["*****", "*****"]));
+    }
+
+    [Test]
+    public void SpellAreaTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(5, 3);
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map);
+        WorldSpellDefinition fog = TestHelpers.SimpleSpellDefinition(new WorldSpellDefinitionId("fog"), new WorldFogSpellEffect()) with
+        {
+            AreaRadius = 1
+        };
+
+        (GameSession session, _) = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(fog)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .BuildSession();
+
+        GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
+        GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
+        WorldScreenViewModel world = new(gameModel, gameViewModel, new RandomProvider(0));
+        gameViewModel.ShowScreen(world);
+        world.CompleteGameStart();
+
+        world.UpdateHover(new WorldPosition(2, 1), null);
+
+        Assert.That(BuildWorldState(world).Reach, Is.Null);
+
+        world.SelectAction(new WorldCursorAction.CastSpell(fog.Id));
+
+        Assert.That(FormatReach(map, Assert.NotNull(BuildWorldState(world).Reach)), Is.EqualTo([
+            ".***.",
+            ".***.",
+            ".***."
+        ]));
+
+        world.UpdateHover(new WorldPosition(0, 0), null);
+
+        Assert.That(FormatReach(map, Assert.NotNull(BuildWorldState(world).Reach)), Is.EqualTo([
+            "**...",
+            "**...",
+            "....."
+        ]));
+
+        world.ClearHover();
+
+        Assert.That(BuildWorldState(world).Reach, Is.Null);
+
+        world.UpdateHover(new WorldPosition(4, 2), null);
+
+        Assert.That(FormatReach(map, Assert.NotNull(BuildWorldState(world).Reach)), Is.EqualTo([
+            ".....",
+            "...**",
+            "...**"
+        ]));
+
+        world.CancelSelectedActionCommand.Execute(null);
+
+        Assert.That(BuildWorldState(world).Reach, Is.Null);
+    }
+
+    [Test]
+    public void SpellItemAreaTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(5, 3);
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map);
+        UnitDefinition leader = TestHelpers.SimpleLeaderDefinition(
+            TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
+            movementPoints: 6, leadership: 6);
+        WorldSpellDefinition fog = TestHelpers.SimpleSpellDefinition(new WorldSpellDefinitionId("fog"), new WorldFogSpellEffect()) with
+        {
+            AreaRadius = 1
+        };
+        ItemDefinition scroll = TestHelpers.SimpleItemDefinition(new ItemDefinitionId("scroll"), ItemCategory.Scroll) with
+        {
+            Effect = new SpellItemEffect(fog.Id, WorldResourceSet.Empty)
+        };
+        WorldItem scrollItem = new(new WorldItemId("Scroll"), scroll.Id, Charges: null);
+
+        WorldStack stack = TestHelpers.SimpleStack(
+                new WorldStackId("Stack1"),
+                player.Id,
+                new WorldPosition(0, 0),
+                TestHelpers.SingleUnitGrid(new WorldUnitId("leader"), leader),
+                movementPoints: 6) with
+            {
+                Inventory = new WorldInventory([scrollItem])
+            };
+
+        (GameSession session, _) = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(leader)
+            .WithDefinition(fog)
+            .WithDefinition(scroll)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithStack(stack)
+            .WithSubrace(TestHelpers.NeutralSubrace)
+            .BuildSession();
+
+        GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
+        GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
+        WorldScreenViewModel world = new(gameModel, gameViewModel, new RandomProvider(0));
+        gameViewModel.ShowScreen(world);
+        world.CompleteGameStart();
+
+        world.SelectAction(new WorldCursorAction.UseItem(stack.Id, scrollItem.Id));
+        world.UpdateHover(new WorldPosition(3, 1), null);
+
+        Assert.That(FormatReach(map, Assert.NotNull(BuildWorldState(world).Reach)), Is.EqualTo([
+            "..***",
+            "..***",
+            "..***"
+        ]));
     }
 }

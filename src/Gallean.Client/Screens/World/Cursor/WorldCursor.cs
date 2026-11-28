@@ -9,9 +9,10 @@ internal sealed record WorldCursor(
     WorldPosition? HoverTile,
     WorldPosition? HoverTarget,
     WorldPosition? HoverObject,
+    IReadOnlyList<WorldPosition> HoverArea,
     WorldCursorAction? Action)
 {
-    public static readonly WorldCursor Empty = new(null, [], null, null, null, null, null);
+    public static readonly WorldCursor Empty = new(null, [], null, null, null, null, [], null);
 
     public bool Equals(WorldCursor? other)
     {
@@ -31,6 +32,7 @@ internal sealed record WorldCursor(
                HoverTile == other.HoverTile &&
                HoverTarget == other.HoverTarget &&
                HoverObject == other.HoverObject &&
+               HoverArea.SequenceEqual(other.HoverArea) &&
                Action == other.Action;
     }
 
@@ -59,6 +61,7 @@ internal sealed record WorldCursor(
         hash.Add(HoverTile);
         hash.Add(HoverTarget);
         hash.Add(HoverObject);
+        hash.AddSequence(HoverArea);
         hash.Add(Action);
 
         return hash.ToHashCode();
