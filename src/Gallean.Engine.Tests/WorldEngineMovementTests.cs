@@ -3207,6 +3207,64 @@ public sealed class WorldEngineMovementTests
     }
 
     [Test]
+    public void GetPathToEnemyAsThiefSlowTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(4, 2);
+
+        UnitDefinition thief = TestHelpers.SimpleThiefDefinition() with { MovementPoints = 4 };
+        UnitDefinition leader = TestHelpers.SimpleLeaderDefinition(
+            TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
+            movementPoints: 6, leadership: 6);
+
+        WorldPlayer player1 = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map);
+        WorldPlayer player2 = TestHelpers.SimplePlayer(new WorldPlayerId(2), WorldRace.Human, map);
+
+        WorldStack thiefStack = TestHelpers.SimpleStack(
+            new WorldStackId("thief"),
+            player1.Id,
+            new WorldPosition(0, 0),
+            TestHelpers.SingleUnitGrid(new WorldUnitId("thief"), thief),
+            movementPoints: 4);
+
+        WorldStack enemyStack = TestHelpers.SimpleStack(
+            new WorldStackId("enemy"),
+            player2.Id,
+            new WorldPosition(3, 0),
+            TestHelpers.SingleUnitGrid(new WorldUnitId("leader"), leader),
+            movementPoints: 6);
+
+        WorldEngine engine = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(thief)
+            .WithDefinition(leader)
+            .WithDefinition(TestHelpers.SimpleLord(player1.LordId, player1.Race, LordCategory.Warrior))
+            .WithPlayer(player1)
+            .WithDefinition(TestHelpers.SimpleLord(player2.LordId, player2.Race, LordCategory.Warrior))
+            .WithPlayer(player2)
+            .WithStack(thiefStack)
+            .WithStack(enemyStack)
+            .Build();
+
+        _ = engine.DispatchCommand(new WorldStartGameCommand());
+
+        WorldGetPathCommand.Result result = engine.CheckCommand(
+            new WorldGetPathCommand(thiefStack.Id, enemyStack.Position),
+            []);
+
+        Assert.That(result, Is.EqualTo(new WorldGetPathCommand.Result(
+            new WorldPath(
+            [
+                new WorldPathSegment(new WorldPosition(0, 0), new WorldPosition(1, 0), 2, Turn: 0),
+                new WorldPathSegment(new WorldPosition(1, 0), new WorldPosition(2, 0), 2, Turn: 0)
+            ]),
+            new WorldPath(
+            [
+                new WorldPathSegment(new WorldPosition(2, 0), new WorldPosition(3, 0), 2, Turn: 1)
+            ]),
+            null)));
+    }
+
+    [Test]
     public void GetPathPastEnemyAsThiefTest()
     {
         WorldMap map = TestHelpers.SimpleMap(7, 3);
@@ -3472,6 +3530,57 @@ public sealed class WorldEngineMovementTests
     }
 
     [Test]
+    public void GetPathToSiteAsThiefSlowTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(7, 7);
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map);
+        UnitDefinition thief = TestHelpers.SimpleThiefDefinition() with { MovementPoints = 2 };
+        WorldStack stack = TestHelpers.SimpleStack(
+            new WorldStackId("thief"),
+            player.Id,
+            new WorldPosition(6, 4),
+            TestHelpers.SingleUnitGrid(new WorldUnitId("thief"), thief),
+            movementPoints: 2);
+        WorldMerchantSite site = new(
+            new WorldSiteId("site"),
+            new WorldFootprint(new WorldPosition(2, 2), 3, 3),
+            Variant: new WorldObjectVariant(0),
+            TitleTextId: new ScenarioTextId("Title"),
+            GreetingTextId: new ScenarioTextId("Greeting"),
+            Items: [],
+            VisitorIds: [],
+            AiPriority: 3);
+
+        WorldEngine engine = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(thief)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithSubrace(TestHelpers.NeutralSubrace)
+            .WithStack(stack)
+            .WithSite(site)
+            .Build();
+
+        _ = engine.DispatchCommand(new WorldStartGameCommand());
+
+        WorldGetPathCommand.Result result = engine.CheckCommand(
+            new WorldGetPathCommand(stack.Id, site.Entrance),
+            []);
+
+        Assert.That(result, Is.EqualTo(new WorldGetPathCommand.Result(
+            new WorldPath(
+            [
+                new WorldPathSegment(new WorldPosition(6, 4), new WorldPosition(5, 3), 2, Turn: 0)
+            ]),
+            new WorldPath(
+            [
+                new WorldPathSegment(new WorldPosition(5, 3), new WorldPosition(4, 4), 0, Turn: 0)
+            ]),
+            new WorldPathEncounter.Site(site.Id))));
+    }
+
+    [Test]
     public void GetPathToUngarrisonedEnemyCityAsThiefTest()
     {
         WorldMap map = TestHelpers.SimpleMap(8, 8);
@@ -3519,6 +3628,56 @@ public sealed class WorldEngineMovementTests
             ]),
             new WorldPath([]),
             new WorldPathEncounter.Thief(new WorldPosition(3, 3)))));
+    }
+
+    [Test]
+    public void GetPathToCityAsThiefSlowTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(8, 8);
+
+        WorldPlayer player1 = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map);
+        WorldPlayer player2 = TestHelpers.SimplePlayer(new WorldPlayerId(2), WorldRace.Heretic, map);
+        UnitDefinition thief = TestHelpers.SimpleThiefDefinition() with { MovementPoints = 2 };
+        WorldStack stack = TestHelpers.SimpleStack(
+            new WorldStackId("thief"),
+            player1.Id,
+            new WorldPosition(5, 3),
+            TestHelpers.SingleUnitGrid(new WorldUnitId("thief"), thief),
+            movementPoints: 2);
+        WorldCityDefinition cityDefinition = TestHelpers.SimpleCityDefinition(new WorldCityDefinitionId(WorldRace.Heretic, 1), WorldResourceSet.Empty);
+        WorldCity city = TestHelpers.SimpleCity(
+            new WorldFortificationId("city"),
+            cityDefinition,
+            player2.Id,
+            new WorldPosition(3, 3),
+            UnitGrid<WorldUnit>.Empty);
+
+        WorldEngine engine = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(thief)
+            .WithDefinition(cityDefinition)
+            .WithDefinition(TestHelpers.SimpleLord(player1.LordId, player1.Race, LordCategory.Warrior))
+            .WithPlayer(player1)
+            .WithDefinition(TestHelpers.SimpleLord(player2.LordId, player2.Race, LordCategory.Warrior))
+            .WithPlayer(player2)
+            .WithStack(stack)
+            .WithCity(city)
+            .Build();
+
+        _ = engine.DispatchCommand(new WorldStartGameCommand());
+
+        WorldGetPathCommand.Result result = engine.CheckCommand(
+            new WorldGetPathCommand(stack.Id, city.Entrance),
+            []);
+
+        Assert.That(result, Is.EqualTo(new WorldGetPathCommand.Result(
+            new WorldPath(
+            [
+                new WorldPathSegment(new WorldPosition(5, 3), new WorldPosition(4, 2), 2, Turn: 0),
+                new WorldPathSegment(new WorldPosition(4, 2), new WorldPosition(3, 3), 0, Turn: 0)
+            ]),
+            new WorldPath([]),
+            null)));
     }
 
     [Test]

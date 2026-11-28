@@ -36,7 +36,7 @@ public sealed partial record WorldGetPathCommand(WorldStackId StackId, WorldPosi
 
         if (traversal.Encounter is null)
         {
-            encounter = GetTargetEncounter(state, stack, plan, profile, context);
+            encounter = GetTargetEncounter(state, stack, traversal.Path, plan, profile, context);
         }
         else
         {
@@ -49,13 +49,17 @@ public sealed partial record WorldGetPathCommand(WorldStackId StackId, WorldPosi
     private WorldPathEncounter? GetTargetEncounter(
         WorldState state,
         WorldStack stack,
+        WorldPath path,
         WorldPlan plan,
         WorldMovementCalculator.MovementProfile profile,
         IEngineContext context)
     {
         WorldSite? site = plan.GetSiteAt(TargetPosition);
 
-        if (profile.IsThief && ThiefCalculator.ResolveTarget(state, context, stack.OwnerId, TargetPosition) is not null)
+        if (profile.IsThief &&
+            path.Segments is [.., { } targetStep] &&
+            path.Cost - targetStep.Cost < stack.MovementPoints &&
+            ThiefCalculator.ResolveTarget(state, context, stack.OwnerId, TargetPosition) is not null)
         {
             return new WorldPathEncounter.Thief(TargetPosition);
         }

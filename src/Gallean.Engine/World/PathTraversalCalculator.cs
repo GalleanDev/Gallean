@@ -56,7 +56,9 @@ internal static partial class PathTraversalCalculator
 
                 if (profile.IsThief && leaderDefinition.Category is not UnitCategory.Illusion)
                 {
-                    encounter = new Encounter.Thief(interceptingStack, canBegin);
+                    int totalCost = approachPath.Cost + path.Segments[i].Cost;
+
+                    encounter = new Encounter.Thief(interceptingStack, totalCost < stack.MovementPoints);
                 }
                 else
                 {
