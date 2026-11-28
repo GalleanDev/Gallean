@@ -219,11 +219,16 @@ internal sealed partial class WorldAiPlanner
                         {
                             foreach (WorldPosition position in ScenarioLocationCalculator.EnumerateTiles(node.Position, 1, state.Map))
                             {
-                                if (pathMap.TryGetPath(position, WorldMovementLimit.Unlimited, out WorldPath? _))
-                                {
-                                    WorldCreateRodCommand command = new(stack.Id, position);
+                                WorldMapCell cell = state.Map.GetCellAt(position);
 
-                                    yield return new Target(position, Context.Engine.Globals.RodPlantRange, attitude.CreateRodInterest, command);
+                                if (cell.Feature is not (WorldMapFeature.Forest or WorldMapFeature.Road))
+                                {
+                                    if (pathMap.TryGetPath(position, WorldMovementLimit.Unlimited, out WorldPath? _))
+                                    {
+                                        WorldCreateRodCommand command = new(stack.Id, position);
+
+                                        yield return new Target(position, Context.Engine.Globals.RodPlantRange, attitude.CreateRodInterest, command);
+                                    }
                                 }
                             }
                         }

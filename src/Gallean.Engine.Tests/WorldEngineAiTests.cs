@@ -4701,6 +4701,48 @@ public sealed class WorldEngineAiTests
     }
 
     [Test]
+    public void CreateRodRoadTest()
+    {
+        WorldMap map = TestHelpers.BuildMap([
+            "...===.",
+            "...===.",
+            "...==.."
+        ]);
+
+        UnitDefinition planterDefinition = TestHelpers.SimpleLeaderDefinition(
+                TestHelpers.SimpleUnitDefinition("planter", maxHitpoints: 100, initiative: 50, damage: 10),
+                movementPoints: 20, leadership: 2) with
+            {
+                LeaderCategory = UnitLeaderCategory.Rod,
+                LeaderAbilities = LeaderAbility.Rod
+            };
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map) with
+        {
+            Resources = new WorldResourceSet(150, 0, 0, 0, 0, 0)
+        };
+
+        WorldStack planterStack = MyStack(new WorldUnitId("planter"), "Planter", player.Id, new WorldPosition(0, 1), planterDefinition, 100, 20, WorldStackOrder.Normal.Instance);
+        WorldResourceNode node = new(new WorldResourceNodeId("node"), new WorldPosition(4, 1), WorldResourceType.Gold, AiPriority: 3);
+
+        (GameSession session, IEngineContext engine) = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(planterDefinition)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithStack(planterStack)
+            .WithResourceNode(node)
+            .BuildSession();
+
+        TestWorldAiRunner runner = new(session, engine);
+
+        Assert.That(TestWorldAiTraceFormatter.Format(runner.PlayTurn()), Is.EqualTo([
+            "[P2 582] Move Planter -> (4, 2)",
+            "[P2 600] Create rod Planter -> (5, 2)"
+        ]));
+    }
+
+    [Test]
     public void RemoveRodTest()
     {
         WorldMap map = TestHelpers.SimpleMap(8, 3);
