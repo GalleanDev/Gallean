@@ -155,7 +155,7 @@
             <local:OutlinedTextBlock Text="{local:Text 'Game'}" Classes="label" />
           </Border>
 
-          <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto" ColumnSpacing="16" RowSpacing="12">
+          <Grid RowDefinitions="Auto,Auto,Auto,Auto" ColumnSpacing="16" RowSpacing="12">
             <Grid.ColumnDefinitions>
               <ColumnDefinition Width="Auto" SharedSizeGroup="Label" />
               <ColumnDefinition Width="*" />
@@ -203,50 +203,62 @@
 
             <TextBlock Grid.Row="1"
                        Grid.Column="0"
-                       Text="{local:Text 'Autosave interval'}"
+                       Text="{local:Text 'Autosave'}"
                        Classes="body"
                        Foreground="{StaticResource PrimaryTextBrush}"
-                       VerticalAlignment="Center" />
-            <ComboBox Grid.Row="1"
-                      Grid.Column="1"
-                      ItemsSource="{Binding AutoSaveIntervals}"
-                      SelectedItem="{Binding AutoSaveInterval}"
-                      MinWidth="120"
-                      VerticalAlignment="Center">
-              <ComboBox.ItemTemplate>
-                <DataTemplate x:DataType="sys:Int32">
-                  <TextBlock Text="{Binding Converter={x:Static local:AutoSaveIntervalConverter.Instance}}" Classes="body" />
-                </DataTemplate>
-              </ComboBox.ItemTemplate>
-            </ComboBox>
+                       VerticalAlignment="Bottom"
+                       Margin="0,0,0,9" />
+            <Grid Grid.Row="1"
+                  Grid.Column="1"
+                  ColumnDefinitions="Auto,Auto"
+                  RowDefinitions="Auto,Auto"
+                  ColumnSpacing="12"
+                  RowSpacing="4"
+                  HorizontalAlignment="Left">
+              <TextBlock Grid.Row="0"
+                         Grid.Column="0"
+                         Text="{local:Text 'Interval'}"
+                         Classes="caption"
+                         Foreground="{StaticResource SecondaryTextBrush}"
+                         Margin="4,0,0,0" />
+              <TextBlock Grid.Row="0"
+                         Grid.Column="1"
+                         Text="{local:Text 'Limit'}"
+                         Classes="caption"
+                         Foreground="{StaticResource SecondaryTextBrush}"
+                         Margin="4,0,0,0" />
+              <ComboBox Grid.Row="1"
+                        Grid.Column="0"
+                        ItemsSource="{Binding AutoSaveIntervals}"
+                        SelectedItem="{Binding AutoSaveInterval}"
+                        MinWidth="120">
+                <ComboBox.ItemTemplate>
+                  <DataTemplate x:DataType="sys:Int32">
+                    <TextBlock Text="{Binding Converter={x:Static local:AutoSaveIntervalConverter.Instance}}" Classes="body" />
+                  </DataTemplate>
+                </ComboBox.ItemTemplate>
+              </ComboBox>
+              <ComboBox Grid.Row="1"
+                        Grid.Column="1"
+                        ItemsSource="{Binding AutoSaveLimits}"
+                        SelectedItem="{Binding AutoSaveLimit}"
+                        MinWidth="120">
+                <ComboBox.ItemTemplate>
+                  <DataTemplate x:DataType="sys:Int32">
+                    <TextBlock Text="{Binding}" Classes="body" />
+                  </DataTemplate>
+                </ComboBox.ItemTemplate>
+              </ComboBox>
+            </Grid>
 
             <TextBlock Grid.Row="2"
-                       Grid.Column="0"
-                       Text="{local:Text 'Autosave limit'}"
-                       Classes="body"
-                       Foreground="{StaticResource PrimaryTextBrush}"
-                       VerticalAlignment="Center" />
-            <ComboBox Grid.Row="2"
-                      Grid.Column="1"
-                      ItemsSource="{Binding AutoSaveLimits}"
-                      SelectedItem="{Binding AutoSaveLimit}"
-                      MinWidth="120"
-                      VerticalAlignment="Center">
-              <ComboBox.ItemTemplate>
-                <DataTemplate x:DataType="sys:Int32">
-                  <TextBlock Text="{Binding}" Classes="body" />
-                </DataTemplate>
-              </ComboBox.ItemTemplate>
-            </ComboBox>
-
-            <TextBlock Grid.Row="3"
                        Grid.Column="0"
                        Text="{local:Text 'Speed'}"
                        Classes="body"
                        Foreground="{StaticResource PrimaryTextBrush}"
                        VerticalAlignment="Bottom"
                        Margin="0,0,0,9" />
-            <Grid Grid.Row="3"
+            <Grid Grid.Row="2"
                   Grid.Column="1"
                   ColumnDefinitions="Auto,Auto"
                   RowDefinitions="Auto,Auto"
@@ -289,13 +301,13 @@
               </ComboBox>
             </Grid>
 
-            <TextBlock Grid.Row="4"
+            <TextBlock Grid.Row="3"
                        Grid.Column="0"
                        Text="{local:Text 'Battle position'}"
                        Classes="body"
                        Foreground="{StaticResource PrimaryTextBrush}"
                        VerticalAlignment="Center" />
-            <ComboBox Grid.Row="4"
+            <ComboBox Grid.Row="3"
                       Grid.Column="1"
                       ItemsSource="{Binding BattlePositions}"
                       SelectedItem="{Binding BattlePosition}"

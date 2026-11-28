@@ -12,8 +12,7 @@ public sealed class ClientTextIndexTests
 
         Assert.That(settings, Is.EquivalentTo([
             "Audio",
-            "Autosave limit",
-            "Autosave interval",
+            "Autosave",
             "Battle",
             "Battle position",
             "Close",
@@ -23,7 +22,9 @@ public sealed class ClientTextIndexTests
             "Highlight the selected party and where it can move.",
             "Interface",
             "Interface size",
+            "Interval",
             "Language",
+            "Limit",
             "Lock cursor to window",
             "Map",
             "Music",
