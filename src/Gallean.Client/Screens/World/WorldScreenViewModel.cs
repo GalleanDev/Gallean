@@ -599,7 +599,7 @@ internal sealed partial class WorldScreenViewModel :
         if (this.useAlternatePathing != useAlternatePathing)
         {
             this.useAlternatePathing = useAlternatePathing;
-            UpdateReachable();
+            UpdateReachablePositions();
         }
     }
 
@@ -923,7 +923,7 @@ internal sealed partial class WorldScreenViewModel :
     public void SelectAction(WorldCursorAction action)
     {
         SetCursor(cursor.SelectStack(action.SelectedStackId) with { Action = action });
-        UpdateReachable();
+        UpdateReachablePositions();
     }
 
     [RelayCommand(CanExecute = nameof(HasSelectedAction))]
@@ -988,7 +988,7 @@ internal sealed partial class WorldScreenViewModel :
     {
         if (e.PropertyName is nameof(GameViewModel.Settings))
         {
-            UpdateReachable();
+            UpdateReachablePositions();
             RefreshRenderRequest();
         }
         else if (e.PropertyName is nameof(GameViewModel.TopScreen))
@@ -1044,7 +1044,7 @@ internal sealed partial class WorldScreenViewModel :
     private void SelectStack(WorldStackId? stackId)
     {
         SetCursor(cursor.SelectStack(stackId));
-        UpdateReachable();
+        UpdateReachablePositions();
         UpdateSelectedPath();
     }
 
@@ -1449,7 +1449,7 @@ internal sealed partial class WorldScreenViewModel :
     private void OnActionFortificationExit(WorldEventAction.FortificationExit action)
     {
         SetCursor(cursor.SelectStack(action.StackId));
-        UpdateReachable();
+        UpdateReachablePositions();
         UpdateSelectedPath();
     }
 
@@ -1513,7 +1513,7 @@ internal sealed partial class WorldScreenViewModel :
         playerInfo = ResolvePlayerInfo();
 
         UpdateSelection();
-        UpdateReachable();
+        UpdateReachablePositions();
         UpdateSelectedPath();
         UpdateStatus();
         UpdatePositionInfo();
@@ -2023,7 +2023,7 @@ internal sealed partial class WorldScreenViewModel :
         return !allowBattles;
     }
 
-    private void UpdateReachable()
+    private void UpdateReachablePositions()
     {
         WorldStack? selected = ResolveSelectedStack();
         ImmutableArray<WorldPosition> reachable = [];
