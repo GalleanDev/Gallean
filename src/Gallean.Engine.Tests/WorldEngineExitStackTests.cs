@@ -120,6 +120,7 @@ public sealed class WorldEngineExitStackTests
     {
         WorldMap map = TestHelpers.SimpleMap(6, 6);
         WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map);
+        WorldSubrace subrace = new(new WorldSubraceId("undead"), player.Id, WorldSubraceType.Undead, new WorldObjectVariant(1));
         UnitDefinition leader = TestHelpers.SimpleLeaderDefinition(
             TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
             movementPoints: 6, leadership: 6);
@@ -133,17 +134,23 @@ public sealed class WorldEngineExitStackTests
             new WorldPosition(3, 3),
             UnitGrid<WorldUnit>.Empty);
         WorldStack stack = TestHelpers.SimpleStack(
-            new WorldStackId("stack"),
-            player.Id,
-            city.Entrance,
-            TestHelpers.SingleUnitGrid(new WorldUnitId("leader"), leader),
-            movementPoints: 6);
+                new WorldStackId("stack"),
+                player.Id,
+                city.Entrance,
+                TestHelpers.SingleUnitGrid(new WorldUnitId("leader"), leader),
+                movementPoints: 6) with
+            {
+                SubraceId = subrace.Id
+            };
         WorldStack guard = TestHelpers.SimpleStack(
-            new WorldStackId("guard"),
-            player.Id,
-            new WorldPosition(4, 4),
-            TestHelpers.SingleUnitGrid(new WorldUnitId("leader2"), leader),
-            movementPoints: 6);
+                new WorldStackId("guard"),
+                player.Id,
+                new WorldPosition(4, 4),
+                TestHelpers.SingleUnitGrid(new WorldUnitId("leader2"), leader),
+                movementPoints: 6) with
+            {
+                SubraceId = subrace.Id
+            };
 
         WorldEngine engine = new TestWorldEngineBuilder()
             .WithMap(map)
@@ -152,6 +159,7 @@ public sealed class WorldEngineExitStackTests
             .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
             .WithPlayer(player)
             .WithCity(city)
+            .WithSubrace(subrace)
             .WithStack(stack)
             .WithStack(guard)
             .Build();
@@ -394,6 +402,7 @@ public sealed class WorldEngineExitStackTests
             .WithPlayer(player)
             .WithPlayer(enemyPlayer)
             .WithCity(city)
+            .WithSubrace(TestHelpers.NeutralSubrace)
             .WithStack(stack)
             .WithStack(enemy)
             .Build();

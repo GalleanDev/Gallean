@@ -90,10 +90,10 @@ internal static class WorldAiTargetEnumerator
         foreach (WorldStack other in state.Stacks.Values)
         {
             if (other is { Concealed: false, AiPriority: > 0 } &&
-                DiplomacyCalculator.IsHostile(state, player.Id, other.OwnerId) &&
+                StackCalculator.IsHostile(stack, other, state) &&
                 IsExplored(player, other.Position) &&
                 IsWithinArea(other.Position, area) &&
-                !StackCalculator.IsSameSubrace(stack, other, definitions))
+                !StackCalculator.IsSameLeaderSubrace(stack, other, definitions))
             {
                 yield return new WorldAiTarget.Stack(other.Id);
             }

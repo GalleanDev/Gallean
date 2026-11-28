@@ -45,6 +45,7 @@ public sealed class WorldEngineStackBattleTests
             .WithPlayer(player1)
             .WithDefinition(TestHelpers.SimpleLord(player2.LordId, player2.Race, LordCategory.Warrior))
             .WithPlayer(player2)
+            .WithSubrace(TestHelpers.NeutralSubrace)
             .WithStack(stack1)
             .WithStack(stack2)
             .Build();
@@ -152,6 +153,7 @@ public sealed class WorldEngineStackBattleTests
             .WithPlayer(player1)
             .WithDefinition(TestHelpers.SimpleLord(player2.LordId, player2.Race, LordCategory.Warrior))
             .WithPlayer(player2)
+            .WithSubrace(TestHelpers.NeutralSubrace)
             .WithStack(stack1)
             .WithStack(stack2)
             .Build();
@@ -249,6 +251,7 @@ public sealed class WorldEngineStackBattleTests
             .WithPlayer(player1)
             .WithDefinition(TestHelpers.SimpleLord(player2.LordId, player2.Race, LordCategory.Warrior))
             .WithPlayer(player2)
+            .WithSubrace(TestHelpers.NeutralSubrace)
             .WithStack(stack1)
             .WithStack(stack2)
             .Build();
@@ -322,6 +325,7 @@ public sealed class WorldEngineStackBattleTests
             .WithPlayer(player1)
             .WithDefinition(TestHelpers.SimpleLord(player2.LordId, player2.Race, LordCategory.Warrior))
             .WithPlayer(player2)
+            .WithSubrace(TestHelpers.NeutralSubrace)
             .WithStack(stack1)
             .WithStack(stack2)
             .Build();
@@ -400,6 +404,7 @@ public sealed class WorldEngineStackBattleTests
             .WithPlayer(player1)
             .WithDefinition(TestHelpers.SimpleLord(player2.LordId, player2.Race, LordCategory.Warrior))
             .WithPlayer(player2)
+            .WithSubrace(TestHelpers.NeutralSubrace)
             .WithStack(stack1)
             .WithStack(stack2)
             .Build();
@@ -539,6 +544,7 @@ public sealed class WorldEngineStackBattleTests
             .WithPlayer(player1)
             .WithDefinition(TestHelpers.SimpleLord(player2.LordId, player2.Race, LordCategory.Warrior))
             .WithPlayer(player2)
+            .WithSubrace(TestHelpers.NeutralSubrace)
             .WithStack(stack1)
             .WithStack(stack2)
             .Build();
@@ -648,6 +654,7 @@ public sealed class WorldEngineStackBattleTests
             .WithPlayer(attacker)
             .WithDefinition(TestHelpers.SimpleLord(defender.LordId, defender.Race, LordCategory.Warrior))
             .WithPlayer(defender)
+            .WithSubrace(TestHelpers.NeutralSubrace)
             .WithStack(attackerStack)
             .WithStack(defenderStack)
             .WithCity(city)
@@ -699,6 +706,7 @@ public sealed class WorldEngineStackBattleTests
             .WithPlayer(attacker)
             .WithDefinition(TestHelpers.SimpleLord(defender.LordId, defender.Race, LordCategory.Warrior))
             .WithPlayer(defender)
+            .WithSubrace(TestHelpers.NeutralSubrace)
             .WithStack(attackerStack)
             .WithStack(defenderStack)
             .Build();
@@ -762,6 +770,7 @@ public sealed class WorldEngineStackBattleTests
             .WithPlayer(player1)
             .WithDefinition(TestHelpers.SimpleLord(player2.LordId, player2.Race, LordCategory.Warrior))
             .WithPlayer(player2)
+            .WithSubrace(TestHelpers.NeutralSubrace)
             .WithStack(stack1)
             .WithStack(stack2)
             .Build();

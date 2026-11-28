@@ -622,6 +622,7 @@ public sealed class WorldEngineBannerTests
             .WithPlayer(attacker)
             .WithDefinition(TestHelpers.SimpleLord(defender.LordId, defender.Race, LordCategory.Warrior))
             .WithPlayer(defender)
+            .WithSubrace(TestHelpers.NeutralSubrace)
             .WithStack(attackerStack)
             .WithStack(defenderStack)
             .BuildEngineWithContext();

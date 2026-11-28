@@ -1183,23 +1183,30 @@ public sealed class WorldEngineScenarioEventEffectTests
         WorldMap map = TestHelpers.SimpleMap(3, 3);
 
         WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Human, map);
+        WorldSubrace subrace = new(new WorldSubraceId("human"), player.Id, WorldSubraceType.Human, new WorldObjectVariant(1));
         UnitDefinition leader = TestHelpers.SimpleLeaderDefinition(
             TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
             movementPoints: 6, leadership: 6);
 
         WorldStack stack = TestHelpers.SimpleStack(
-            new WorldStackId("Stack1"),
-            player.Id,
-            new WorldPosition(0, 0),
-            TestHelpers.SingleUnitGrid(new WorldUnitId("leader"), leader),
-            movementPoints: 6);
+                new WorldStackId("Stack1"),
+                player.Id,
+                new WorldPosition(0, 0),
+                TestHelpers.SingleUnitGrid(new WorldUnitId("leader"), leader),
+                movementPoints: 6) with
+            {
+                SubraceId = subrace.Id
+            };
 
         WorldStack escort = TestHelpers.SimpleStack(
-            new WorldStackId("Escort"),
-            player.Id,
-            new WorldPosition(1, 1),
-            TestHelpers.SingleUnitGrid(new WorldUnitId("leader2"), leader),
-            movementPoints: 6);
+                new WorldStackId("Escort"),
+                player.Id,
+                new WorldPosition(1, 1),
+                TestHelpers.SingleUnitGrid(new WorldUnitId("leader2"), leader),
+                movementPoints: 6) with
+            {
+                SubraceId = subrace.Id
+            };
 
         ScenarioLocationDefinition zone = new(new ScenarioLocationId("Zone1"), new ScenarioTextId("Meeting"), new WorldPosition(0, 1), 0);
 
@@ -1219,6 +1226,7 @@ public sealed class WorldEngineScenarioEventEffectTests
             .WithDefinition(leader)
             .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
             .WithPlayer(player)
+            .WithSubrace(subrace)
             .WithStack(stack)
             .WithStack(escort)
             .WithScenarioLocation(zone)
@@ -4615,6 +4623,7 @@ public sealed class WorldEngineScenarioEventEffectTests
             .WithPlayer(player)
             .WithDefinition(TestHelpers.SimpleLord(enemy.LordId, enemy.Race, LordCategory.Warrior))
             .WithPlayer(enemy)
+            .WithSubrace(TestHelpers.NeutralSubrace)
             .WithStack(stack)
             .WithStack(ambush)
             .WithScenarioLocation(zone)
@@ -5044,6 +5053,7 @@ public sealed class WorldEngineScenarioEventEffectTests
             .WithPlayer(player)
             .WithDefinition(TestHelpers.SimpleLord(enemy.LordId, enemy.Race, LordCategory.Warrior))
             .WithPlayer(enemy)
+            .WithSubrace(TestHelpers.NeutralSubrace)
             .WithStack(stack)
             .WithStack(ambush)
             .WithScenarioLocation(zone)

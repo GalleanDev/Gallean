@@ -54,6 +54,7 @@ public sealed class GameModelTests
             .WithPlayer(ai)
             .WithDefinition(TestHelpers.SimpleLord(human.LordId, human.Race, LordCategory.Warrior))
             .WithPlayer(human)
+            .WithSubrace(TestHelpers.NeutralSubrace)
             .WithStack(aiStack)
             .WithStack(humanStack)
             .BuildSession();

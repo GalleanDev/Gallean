@@ -109,7 +109,7 @@ internal sealed partial class WorldAiPlanner
             {
                 foreach (WorldStack other in state.Stacks.Values)
                 {
-                    if (DiplomacyCalculator.IsHostile(state, stack.OwnerId, other.OwnerId) &&
+                    if (StackCalculator.IsHostile(stack, other, state) &&
                         other.Position.GetDistance(stack.Position) <= VitalThreatRadius)
                     {
                         PathTraversalCalculator.Encounter.StackBattle encounter = new(stack, true);

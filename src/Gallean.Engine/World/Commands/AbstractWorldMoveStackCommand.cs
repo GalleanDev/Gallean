@@ -47,7 +47,7 @@ public closed partial record AbstractWorldMoveStackCommand(WorldStackId StackId,
             return WorldCommandResult.Fail(WorldCommandError.CityRioting);
         }
 
-        if (targetStack is not null && !DiplomacyCalculator.IsHostile(state, stack.OwnerId, targetStack.OwnerId))
+        if (targetStack is not null && !StackCalculator.IsHostile(stack, targetStack, state))
         {
             return WorldCommandResult.Fail(WorldCommandError.TargetOccupied);
         }

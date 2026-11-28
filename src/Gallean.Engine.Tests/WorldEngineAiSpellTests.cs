@@ -205,6 +205,7 @@ public sealed class WorldEngineAiSpellTests
             .WithDefinition(TestHelpers.SimpleLord(enemy.LordId, enemy.Race, LordCategory.Warrior))
             .WithPlayer(enemy)
             .WithCapital(TestHelpers.SimpleCapital(new WorldFortificationId("Capital"), player.Id, new WorldPosition(5, 5), UnitGrid<WorldUnit>.Empty))
+            .WithSubrace(TestHelpers.NeutralSubrace)
             .WithStack(defender)
             .WithStack(near)
             .BuildSession();
@@ -295,6 +296,7 @@ public sealed class WorldEngineAiSpellTests
             .WithPlayer(player)
             .WithDefinition(TestHelpers.SimpleLord(enemy.LordId, enemy.Race, LordCategory.Warrior))
             .WithPlayer(enemy)
+            .WithSubrace(TestHelpers.NeutralSubrace)
             .WithStack(scratched)
             .WithStack(wounded)
             .BuildSession();
@@ -345,6 +347,7 @@ public sealed class WorldEngineAiSpellTests
             .WithDefinition(TestHelpers.SimpleLord(enemy.LordId, enemy.Race, LordCategory.Warrior))
             .WithPlayer(enemy)
             .WithCapital(TestHelpers.SimpleCapital(new WorldFortificationId("Capital"), player.Id, new WorldPosition(5, 5), UnitGrid<WorldUnit>.Empty))
+            .WithSubrace(TestHelpers.NeutralSubrace)
             .WithStack(own)
             .WithStack(near)
             .BuildSession();
@@ -578,6 +581,7 @@ public sealed class WorldEngineAiSpellTests
             .WithDefinition(TestHelpers.SimpleLord(enemy.LordId, enemy.Race, LordCategory.Warrior))
             .WithPlayer(enemy)
             .WithCapital(TestHelpers.SimpleCapital(new WorldFortificationId("Capital"), player.Id, new WorldPosition(5, 5), UnitGrid<WorldUnit>.Empty))
+            .WithSubrace(TestHelpers.NeutralSubrace)
             .WithStack(healthy)
             .WithStack(garrisoned)
             .BuildSession();
@@ -680,6 +684,7 @@ public sealed class WorldEngineAiSpellTests
             .WithDefinition(TestHelpers.SimpleLord(enemy.LordId, enemy.Race, LordCategory.Warrior))
             .WithPlayer(enemy)
             .WithCapital(TestHelpers.SimpleCapital(new WorldFortificationId("Capital"), player.Id, new WorldPosition(5, 5), UnitGrid<WorldUnit>.Empty))
+            .WithSubrace(TestHelpers.NeutralSubrace)
             .WithStack(field)
             .WithStack(garrisoned)
             .BuildSession();
@@ -825,6 +830,7 @@ public sealed class WorldEngineAiSpellTests
             .WithPlayer(player)
             .WithDefinition(TestHelpers.SimpleLord(enemy.LordId, enemy.Race, LordCategory.Warrior))
             .WithPlayer(enemy)
+            .WithSubrace(TestHelpers.NeutralSubrace)
             .WithStack(first)
             .WithStack(second)
             .BuildSession();
@@ -1012,6 +1018,7 @@ public sealed class WorldEngineAiSpellTests
             .WithPlayer(player)
             .WithDefinition(TestHelpers.SimpleLord(enemy.LordId, enemy.Race, LordCategory.Warrior))
             .WithPlayer(enemy)
+            .WithSubrace(TestHelpers.NeutralSubrace)
             .WithStack(attacker)
             .WithStack(far)
             .WithStack(target)
@@ -1095,9 +1102,16 @@ public sealed class WorldEngineAiSpellTests
             Spellbook = new WorldPlayerSpellbook([restore.Id], [restore.Id])
         };
         WorldPlayer enemy = TestHelpers.SimplePlayer(new WorldPlayerId(2), WorldRace.Human, map);
+        WorldSubrace subrace = new(new WorldSubraceId("undead"), player.Id, WorldSubraceType.Undead, new WorldObjectVariant(1));
 
-        WorldStack first = UnitStack(new WorldUnitId("firstLeader"), "First", player.Id, new WorldPosition(0, 5), leader, hitpoints: 100);
-        WorldStack second = UnitStack(new WorldUnitId("secondLeader"), "Second", player.Id, new WorldPosition(5, 5), leader, hitpoints: 100);
+        WorldStack first = UnitStack(new WorldUnitId("firstLeader"), "First", player.Id, new WorldPosition(0, 5), leader, hitpoints: 100) with
+        {
+            SubraceId = subrace.Id
+        };
+        WorldStack second = UnitStack(new WorldUnitId("secondLeader"), "Second", player.Id, new WorldPosition(5, 5), leader, hitpoints: 100) with
+        {
+            SubraceId = subrace.Id
+        };
 
         (GameSession session, IEngineContext engine) = new TestWorldEngineBuilder()
             .WithMap(map)
@@ -1108,6 +1122,7 @@ public sealed class WorldEngineAiSpellTests
             .WithPlayer(player)
             .WithDefinition(TestHelpers.SimpleLord(enemy.LordId, enemy.Race, LordCategory.Warrior))
             .WithPlayer(enemy)
+            .WithSubrace(subrace)
             .WithStack(first)
             .WithStack(second)
             .BuildSession();
@@ -1219,6 +1234,7 @@ public sealed class WorldEngineAiSpellTests
             .WithDefinition(TestHelpers.SimpleLord(enemy.LordId, enemy.Race, LordCategory.Warrior))
             .WithPlayer(enemy)
             .WithCapital(TestHelpers.SimpleCapital(new WorldFortificationId("Capital"), player.Id, new WorldPosition(5, 5), UnitGrid<WorldUnit>.Empty))
+            .WithSubrace(TestHelpers.NeutralSubrace)
             .WithStack(attacker)
             .WithStack(threat)
             .BuildSession();
@@ -1645,6 +1661,7 @@ public sealed class WorldEngineAiSpellTests
             .WithPlayer(player)
             .WithDefinition(TestHelpers.SimpleLord(enemy.LordId, enemy.Race, LordCategory.Warrior))
             .WithPlayer(enemy)
+            .WithSubrace(TestHelpers.NeutralSubrace)
             .WithStack(attacker)
             .WithStack(target)
             .BuildSession();
@@ -1713,6 +1730,7 @@ public sealed class WorldEngineAiSpellTests
             .WithPlayer(player)
             .WithDefinition(TestHelpers.SimpleLord(enemy.LordId, enemy.Race, LordCategory.Warrior))
             .WithPlayer(enemy)
+            .WithSubrace(TestHelpers.NeutralSubrace)
             .WithStack(attacker)
             .WithStack(target)
             .BuildSession();
@@ -1781,6 +1799,7 @@ public sealed class WorldEngineAiSpellTests
             .WithPlayer(player)
             .WithDefinition(TestHelpers.SimpleLord(enemy.LordId, enemy.Race, LordCategory.Warrior))
             .WithPlayer(enemy)
+            .WithSubrace(TestHelpers.NeutralSubrace)
             .WithStack(attacker)
             .WithStack(target)
             .BuildSession();
@@ -1852,6 +1871,7 @@ public sealed class WorldEngineAiSpellTests
             .WithPlayer(player)
             .WithDefinition(TestHelpers.SimpleLord(enemy.LordId, enemy.Race, LordCategory.Warrior))
             .WithPlayer(enemy)
+            .WithSubrace(TestHelpers.NeutralSubrace)
             .WithStack(attacker)
             .WithStack(target)
             .BuildSession();

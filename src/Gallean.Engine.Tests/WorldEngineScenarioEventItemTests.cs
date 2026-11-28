@@ -504,6 +504,7 @@ public sealed class WorldEngineScenarioEventItemTests
         WorldMap map = TestHelpers.SimpleMap(3, 3);
 
         WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Human, map);
+        WorldSubrace subrace = new(new WorldSubraceId("human"), player.Id, WorldSubraceType.Human, new WorldObjectVariant(1));
         UnitDefinition leader = TestHelpers.SimpleLeaderDefinition(
             TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
             movementPoints: 6, leadership: 6);
@@ -516,7 +517,8 @@ public sealed class WorldEngineScenarioEventItemTests
                 TestHelpers.SingleUnitGrid(new WorldUnitId("leader"), leader),
                 movementPoints: 6) with
             {
-                Inventory = new WorldInventory([new WorldItem(new WorldItemId("Relic"), item, Charges: null)])
+                Inventory = new WorldInventory([new WorldItem(new WorldItemId("Relic"), item, Charges: null)]),
+                SubraceId = subrace.Id
             };
 
         WorldStack otherStack = TestHelpers.SimpleStack(
@@ -526,7 +528,8 @@ public sealed class WorldEngineScenarioEventItemTests
                 TestHelpers.SingleUnitGrid(new WorldUnitId("leader2"), leader),
                 movementPoints: 6) with
             {
-                Inventory = new WorldInventory([new WorldItem(new WorldItemId("OtherRelic"), item, Charges: null)])
+                Inventory = new WorldInventory([new WorldItem(new WorldItemId("OtherRelic"), item, Charges: null)]),
+                SubraceId = subrace.Id
             };
 
         ScenarioLocationDefinition location = new(
@@ -551,6 +554,7 @@ public sealed class WorldEngineScenarioEventItemTests
             .WithDefinition(leader)
             .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
             .WithPlayer(player)
+            .WithSubrace(subrace)
             .WithStack(stack)
             .WithStack(otherStack)
             .WithScenarioLocation(location)

@@ -26,7 +26,7 @@ internal static partial class PathTraversalCalculator
             }
 
             WorldStack? traverseStack = plan.GetStackAt(position);
-            if (traverseStack is not null && DiplomacyCalculator.IsHostile(state, stack.OwnerId, traverseStack.OwnerId))
+            if (traverseStack is not null && StackCalculator.IsHostile(stack, traverseStack, state))
             {
                 return new TraversalInfo(approachPath, path.Skip(i), new Encounter.StackBattle(traverseStack, canBegin));
             }
@@ -89,8 +89,8 @@ internal static partial class PathTraversalCalculator
 
             if (adjacentStack is not null &&
                 plan.GetFortificationAt(adjacentPosition) is null &&
-                DiplomacyCalculator.IsHostile(state, stack.OwnerId, adjacentStack.OwnerId) &&
-                !StackCalculator.IsSameSubrace(stack, adjacentStack, definitions))
+                StackCalculator.IsHostile(stack, adjacentStack, state) &&
+                !StackCalculator.IsSameLeaderSubrace(stack, adjacentStack, definitions))
             {
                 return adjacentStack;
             }

@@ -2775,6 +2775,7 @@ public sealed class WorldScreenViewModelTests
 
         WorldPlayer player1 = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map);
         WorldPlayer player2 = TestHelpers.SimplePlayer(new WorldPlayerId(2), WorldRace.Heretic, map);
+        WorldSubrace subrace = new(new WorldSubraceId("undead"), player1.Id, WorldSubraceType.Undead, new WorldObjectVariant(1));
 
         UnitDefinition leader = TestHelpers.SimpleLeaderDefinition(
             TestHelpers.SimpleUnitDefinition("Leader", maxHitpoints: 100, initiative: 50, damage: 10),
@@ -2784,22 +2785,28 @@ public sealed class WorldScreenViewModelTests
             .Build();
 
         WorldStack stack = TestHelpers.SimpleStack(
-            new WorldStackId("Stack1"),
-            player1.Id,
-            new WorldPosition(0, 0),
-            TestHelpers.StackUnitGrid(
-                stackDefinitions,
-                [(new WorldUnit(new WorldUnitId("leader"), leader.Id, 100, 0, 1, [], null, false), GridPosition.FrontBottom)]),
-            movementPoints: 24);
+                new WorldStackId("Stack1"),
+                player1.Id,
+                new WorldPosition(0, 0),
+                TestHelpers.StackUnitGrid(
+                    stackDefinitions,
+                    [(new WorldUnit(new WorldUnitId("leader"), leader.Id, 100, 0, 1, [], null, false), GridPosition.FrontBottom)]),
+                movementPoints: 24) with
+            {
+                SubraceId = subrace.Id
+            };
 
         WorldStack other = TestHelpers.SimpleStack(
-            new WorldStackId("Other"),
-            player1.Id,
-            new WorldPosition(5, 1),
-            TestHelpers.StackUnitGrid(
-                stackDefinitions,
-                [(new WorldUnit(new WorldUnitId("leader2"), leader.Id, 100, 0, 1, [], null, false), GridPosition.FrontBottom)]),
-            movementPoints: 24);
+                new WorldStackId("Other"),
+                player1.Id,
+                new WorldPosition(5, 1),
+                TestHelpers.StackUnitGrid(
+                    stackDefinitions,
+                    [(new WorldUnit(new WorldUnitId("leader2"), leader.Id, 100, 0, 1, [], null, false), GridPosition.FrontBottom)]),
+                movementPoints: 24) with
+            {
+                SubraceId = subrace.Id
+            };
 
         (GameSession session, _) = new TestWorldEngineBuilder()
             .WithMap(map)
@@ -2809,7 +2816,7 @@ public sealed class WorldScreenViewModelTests
             .WithDefinition(TestHelpers.SimpleLord(player2.LordId, player2.Race, LordCategory.Warrior))
             .WithPlayer(player2)
             .WithStack(stack)
-            .WithSubrace(TestHelpers.NeutralSubrace)
+            .WithSubrace(subrace)
             .WithStack(other)
             .BuildSession();
 
@@ -2853,7 +2860,7 @@ public sealed class WorldScreenViewModelTests
                     AssetKey: new AssetAnimationKey.StackUnit(leader.Id, AssetAnimationKey.StackUnitPose.Stop, 7),
                     ShadowKey: null,
                     AuraKey: null,
-                    BannerKey: new AssetSpriteKey.StackBanner(TestHelpers.NeutralSubrace.BannerVariant.Value),
+                    BannerKey: new AssetSpriteKey.StackBanner(subrace.BannerVariant.Value),
                     Opacity: 1.0),
                 new WorldRenderState.Stack(
                     Position: new WorldPosition(2, 0),
@@ -2861,7 +2868,7 @@ public sealed class WorldScreenViewModelTests
                     AssetKey: new AssetAnimationKey.StackUnit(leader.Id, AssetAnimationKey.StackUnitPose.Stop, 2),
                     ShadowKey: null,
                     AuraKey: null,
-                    BannerKey: new AssetSpriteKey.StackBanner(TestHelpers.NeutralSubrace.BannerVariant.Value),
+                    BannerKey: new AssetSpriteKey.StackBanner(subrace.BannerVariant.Value),
                     Opacity: 1.0)
             ],
             Minimap = renderState.Minimap with
@@ -5136,6 +5143,7 @@ public sealed class WorldScreenViewModelTests
             .WithPlayer(human)
             .WithDefinition(TestHelpers.SimpleLord(enemy.LordId, enemy.Race, LordCategory.Warrior))
             .WithPlayer(enemy)
+            .WithSubrace(TestHelpers.NeutralSubrace)
             .WithStack(escortStack)
             .WithStack(slayerStack)
             .WithScenarioEvent(scenarioEvent)
@@ -6911,6 +6919,7 @@ public sealed class WorldScreenViewModelTests
         WorldMap map = TestHelpers.SimpleMap(3, 1);
 
         WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map);
+        WorldSubrace subrace = new(new WorldSubraceId("undead"), player.Id, WorldSubraceType.Undead, new WorldObjectVariant(1));
 
         UnitDefinition leader = TestHelpers.SimpleLeaderDefinition(
             TestHelpers.SimpleUnitDefinition("Leader", maxHitpoints: 100, initiative: 50, damage: 10),
@@ -6920,22 +6929,28 @@ public sealed class WorldScreenViewModelTests
             .Build();
 
         WorldStack ready = TestHelpers.SimpleStack(
-            new WorldStackId("Ready"),
-            player.Id,
-            new WorldPosition(0, 0),
-            TestHelpers.StackUnitGrid(
-                stackDefinitions,
-                [(new WorldUnit(new WorldUnitId("leader"), leader.Id, 100, 0, 1, [], null, false), GridPosition.FrontBottom)]),
-            movementPoints: 2);
+                new WorldStackId("Ready"),
+                player.Id,
+                new WorldPosition(0, 0),
+                TestHelpers.StackUnitGrid(
+                    stackDefinitions,
+                    [(new WorldUnit(new WorldUnitId("leader"), leader.Id, 100, 0, 1, [], null, false), GridPosition.FrontBottom)]),
+                movementPoints: 2) with
+            {
+                SubraceId = subrace.Id
+            };
 
         WorldStack exhausted = TestHelpers.SimpleStack(
-            new WorldStackId("Exhausted"),
-            player.Id,
-            new WorldPosition(2, 0),
-            TestHelpers.StackUnitGrid(
-                stackDefinitions,
-                [(new WorldUnit(new WorldUnitId("leader2"), leader.Id, 100, 0, 1, [], null, false), GridPosition.FrontBottom)]),
-            movementPoints: 0);
+                new WorldStackId("Exhausted"),
+                player.Id,
+                new WorldPosition(2, 0),
+                TestHelpers.StackUnitGrid(
+                    stackDefinitions,
+                    [(new WorldUnit(new WorldUnitId("leader2"), leader.Id, 100, 0, 1, [], null, false), GridPosition.FrontBottom)]),
+                movementPoints: 0) with
+            {
+                SubraceId = subrace.Id
+            };
 
         (GameSession session, _) = new TestWorldEngineBuilder()
             .WithMap(map)
@@ -6944,7 +6959,7 @@ public sealed class WorldScreenViewModelTests
             .WithPlayer(player)
             .WithStack(ready)
             .WithStack(exhausted)
-            .WithSubrace(TestHelpers.NeutralSubrace)
+            .WithSubrace(subrace)
             .BuildSession();
 
         GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
@@ -7901,28 +7916,38 @@ public sealed class WorldScreenViewModelTests
     {
         WorldMap map = TestHelpers.SimpleMap(5, 1);
         WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map);
+        WorldSubrace subrace = new(new WorldSubraceId("undead"), player.Id, WorldSubraceType.Undead, new WorldObjectVariant(1));
 
         UnitDefinition leader = TestHelpers.SimpleLeaderDefinition(
             TestHelpers.SimpleUnitDefinition("Leader", maxHitpoints: 100, initiative: 50, damage: 10),
             movementPoints: 6, leadership: 6);
         WorldStack alpha = TestHelpers.SimpleStack(
-            new WorldStackId("Alpha"),
-            player.Id,
-            new WorldPosition(0, 0),
-            TestHelpers.SingleUnitGrid(new WorldUnitId("leader"), leader),
-            movementPoints: 6);
+                new WorldStackId("Alpha"),
+                player.Id,
+                new WorldPosition(0, 0),
+                TestHelpers.SingleUnitGrid(new WorldUnitId("leader"), leader),
+                movementPoints: 6) with
+            {
+                SubraceId = subrace.Id
+            };
         WorldStack bravo = TestHelpers.SimpleStack(
-            new WorldStackId("Bravo"),
-            player.Id,
-            new WorldPosition(2, 0),
-            TestHelpers.SingleUnitGrid(new WorldUnitId("leader2"), leader),
-            movementPoints: 0);
+                new WorldStackId("Bravo"),
+                player.Id,
+                new WorldPosition(2, 0),
+                TestHelpers.SingleUnitGrid(new WorldUnitId("leader2"), leader),
+                movementPoints: 0) with
+            {
+                SubraceId = subrace.Id
+            };
         WorldStack charlie = TestHelpers.SimpleStack(
-            new WorldStackId("Charlie"),
-            player.Id,
-            new WorldPosition(4, 0),
-            TestHelpers.SingleUnitGrid(new WorldUnitId("leader3"), leader),
-            movementPoints: 6);
+                new WorldStackId("Charlie"),
+                player.Id,
+                new WorldPosition(4, 0),
+                TestHelpers.SingleUnitGrid(new WorldUnitId("leader3"), leader),
+                movementPoints: 6) with
+            {
+                SubraceId = subrace.Id
+            };
 
         (GameSession session, _) = new TestWorldEngineBuilder()
             .WithMap(map)
@@ -7932,7 +7957,7 @@ public sealed class WorldScreenViewModelTests
             .WithStack(alpha)
             .WithStack(bravo)
             .WithStack(charlie)
-            .WithSubrace(TestHelpers.NeutralSubrace)
+            .WithSubrace(subrace)
             .BuildSession();
 
         GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);

@@ -162,6 +162,7 @@ public sealed class WorldEngineAiEnterCityTests
             .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
             .WithPlayer(player)
             .WithCity(city)
+            .WithSubrace(TestHelpers.NeutralSubrace)
             .WithStack(roamStack)
             .WithStack(weakStack)
             .BuildSession();
@@ -229,6 +230,7 @@ public sealed class WorldEngineAiEnterCityTests
             .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
             .WithPlayer(player)
             .WithCity(city)
+            .WithSubrace(TestHelpers.NeutralSubrace)
             .WithStack(roamStack)
             .WithStack(weakStack)
             .BuildSession();
@@ -316,6 +318,7 @@ public sealed class WorldEngineAiEnterCityTests
             .WithCity(occupiedCity)
             .WithCity(riotingCity)
             .WithCity(freeCity)
+            .WithSubrace(TestHelpers.NeutralSubrace)
             .WithStack(roamStack)
             .WithStack(standStack)
             .BuildSession();
@@ -423,6 +426,7 @@ public sealed class WorldEngineAiEnterCityTests
             .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
             .WithPlayer(player)
             .WithCity(city)
+            .WithSubrace(TestHelpers.NeutralSubrace)
             .WithStack(roamStack)
             .WithStack(weakStack)
             .BuildSession();

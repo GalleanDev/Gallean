@@ -47,6 +47,7 @@ public sealed class WorldEngineDiplomacyAllianceTests
             .WithDefinition(TestHelpers.SimpleLord(otherPlayer.LordId, otherPlayer.Race, LordCategory.Warrior))
             .WithPlayer(otherPlayer)
             .WithRelation(BuildRelation(allied: true, current: 100))
+            .WithSubrace(TestHelpers.NeutralSubrace)
             .WithStack(stack)
             .WithStack(otherStack)
             .Build();
@@ -91,6 +92,7 @@ public sealed class WorldEngineDiplomacyAllianceTests
             .WithDefinition(TestHelpers.SimpleLord(otherPlayer.LordId, otherPlayer.Race, LordCategory.Warrior))
             .WithPlayer(otherPlayer)
             .WithRelation(BuildRelation(allied: true, current: 100))
+            .WithSubrace(TestHelpers.NeutralSubrace)
             .WithStack(stack)
             .WithStack(otherStack)
             .Build();
@@ -164,6 +166,7 @@ public sealed class WorldEngineDiplomacyAllianceTests
             .WithDefinition(TestHelpers.SimpleLord(otherPlayer.LordId, otherPlayer.Race, LordCategory.Warrior))
             .WithPlayer(otherPlayer)
             .WithRelation(BuildRelation(allied: false, current: 49))
+            .WithSubrace(TestHelpers.NeutralSubrace)
             .WithStack(stack)
             .WithStack(otherStack)
             .Build();

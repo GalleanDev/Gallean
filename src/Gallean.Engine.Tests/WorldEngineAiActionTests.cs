@@ -21,6 +21,7 @@ public sealed class WorldEngineAiActionTests
 
         WorldPlayer player1 = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map) with { IsAi = true };
         WorldPlayer player2 = TestHelpers.SimplePlayer(new WorldPlayerId(2), WorldRace.Heretic, map);
+        WorldSubrace subrace = new(new WorldSubraceId("undead"), player1.Id, WorldSubraceType.Undead, new WorldObjectVariant(1));
 
         WorldStack guardStack = TestHelpers.SimpleStack(
                 new WorldStackId("Guard"),
@@ -30,15 +31,19 @@ public sealed class WorldEngineAiActionTests
                 movementPoints: 4) with
             {
                 AiPriority = 4,
-                Order = WorldStackOrder.Guard.Instance
+                Order = WorldStackOrder.Guard.Instance,
+                SubraceId = subrace.Id
             };
 
         WorldStack moverStack = TestHelpers.SimpleStack(
-            new WorldStackId("Mover"),
-            player1.Id,
-            new WorldPosition(0, 1),
-            new UnitGrid<WorldUnit>.Builder().Place(TestHelpers.SimpleUnit(new WorldUnitId("mover2"), mover), GridPosition.FrontBottom, false).Build(),
-            movementPoints: 4);
+                new WorldStackId("Mover"),
+                player1.Id,
+                new WorldPosition(0, 1),
+                new UnitGrid<WorldUnit>.Builder().Place(TestHelpers.SimpleUnit(new WorldUnitId("mover2"), mover), GridPosition.FrontBottom, false).Build(),
+                movementPoints: 4) with
+            {
+                SubraceId = subrace.Id
+            };
 
         WorldStack enemyStack = TestHelpers.SimpleStack(
             new WorldStackId("Enemy"),
@@ -55,6 +60,8 @@ public sealed class WorldEngineAiActionTests
             .WithPlayer(player1)
             .WithDefinition(TestHelpers.SimpleLord(player2.LordId, player2.Race, LordCategory.Warrior))
             .WithPlayer(player2)
+            .WithSubrace(TestHelpers.NeutralSubrace)
+            .WithSubrace(subrace)
             .WithStack(guardStack)
             .WithStack(moverStack)
             .WithStack(enemyStack)
@@ -221,6 +228,7 @@ public sealed class WorldEngineAiActionTests
             .WithPlayer(player1)
             .WithDefinition(TestHelpers.SimpleLord(player2.LordId, player2.Race, LordCategory.Warrior))
             .WithPlayer(player2)
+            .WithSubrace(TestHelpers.NeutralSubrace)
             .WithStack(moverStack)
             .WithStack(westTarget)
             .WithStack(eastTarget)
@@ -296,6 +304,7 @@ public sealed class WorldEngineAiActionTests
             .WithPlayer(player1)
             .WithDefinition(TestHelpers.SimpleLord(player2.LordId, player2.Race, LordCategory.Warrior))
             .WithPlayer(player2)
+            .WithSubrace(TestHelpers.NeutralSubrace)
             .WithStack(moverStack)
             .WithStack(nearTarget)
             .WithStack(farTarget)
@@ -374,6 +383,7 @@ public sealed class WorldEngineAiActionTests
             .WithPlayer(player1)
             .WithDefinition(TestHelpers.SimpleLord(player2.LordId, player2.Race, LordCategory.Warrior))
             .WithPlayer(player2)
+            .WithSubrace(TestHelpers.NeutralSubrace)
             .WithStack(moverStack)
             .WithStack(nearTarget)
             .WithStack(farTarget)
@@ -446,6 +456,7 @@ public sealed class WorldEngineAiActionTests
             .WithPlayer(ai)
             .WithDefinition(TestHelpers.SimpleLord(human.LordId, human.Race, LordCategory.Warrior))
             .WithPlayer(human)
+            .WithSubrace(TestHelpers.NeutralSubrace)
             .WithStack(thiefStack)
             .WithStack(enemyStack)
             .Build();
@@ -506,6 +517,7 @@ public sealed class WorldEngineAiActionTests
             .WithPlayer(ai)
             .WithDefinition(TestHelpers.SimpleLord(human.LordId, human.Race, LordCategory.Warrior))
             .WithPlayer(human)
+            .WithSubrace(TestHelpers.NeutralSubrace)
             .WithStack(thiefStack)
             .WithStack(enemyStack)
             .Build();

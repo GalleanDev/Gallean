@@ -434,6 +434,7 @@ public sealed class WorldEngineAiOrderTests
             .WithPlayer(aiPlayer)
             .WithDefinition(TestHelpers.SimpleLord(humanPlayer.LordId, humanPlayer.Race, LordCategory.Warrior))
             .WithPlayer(humanPlayer)
+            .WithSubrace(TestHelpers.NeutralSubrace)
             .WithStack(stack)
             .WithStack(enemyStack)
             .Build();
@@ -495,6 +496,7 @@ public sealed class WorldEngineAiOrderTests
             .WithPlayer(neutralPlayer)
             .WithDefinition(TestHelpers.SimpleLord(humanPlayer.LordId, humanPlayer.Race, LordCategory.Warrior))
             .WithPlayer(humanPlayer)
+            .WithSubrace(TestHelpers.NeutralSubrace)
             .WithStack(stack)
             .WithStack(enemyStack)
             .Build();
@@ -580,6 +582,7 @@ public sealed class WorldEngineAiOrderTests
             .WithDefinition(TestHelpers.SimpleLord(enemyPlayer.LordId, enemyPlayer.Race, LordCategory.Warrior))
             .WithPlayer(enemyPlayer)
             .WithRelation(alliance)
+            .WithSubrace(TestHelpers.NeutralSubrace)
             .WithStack(targetStack)
             .WithStack(enemyStack)
             .WithStack(stack)
@@ -616,6 +619,7 @@ public sealed class WorldEngineAiOrderTests
             Resources = WorldResourceSet.Empty
         };
         WorldPlayer humanPlayer = TestHelpers.SimplePlayer(new WorldPlayerId(2), WorldRace.Heretic, map);
+        WorldSubrace subrace = new(new WorldSubraceId("custom"), neutralPlayer.Id, WorldSubraceType.Custom, new WorldObjectVariant(1));
 
         WorldStack targetStack = TestHelpers.SimpleStack(
                 new WorldStackId("Target"),
@@ -626,7 +630,8 @@ public sealed class WorldEngineAiOrderTests
                     .Build(),
                 movementPoints: 0) with
             {
-                Order = WorldStackOrder.Stand.Instance
+                Order = WorldStackOrder.Stand.Instance,
+                SubraceId = subrace.Id
             };
 
         WorldStack enemyStack = TestHelpers.SimpleStack(
@@ -647,7 +652,8 @@ public sealed class WorldEngineAiOrderTests
                     .Build(),
                 movementPoints: 6) with
             {
-                Order = new WorldStackOrder.AttackStack(targetStack.Id)
+                Order = new WorldStackOrder.AttackStack(targetStack.Id),
+                SubraceId = subrace.Id
             };
 
         WorldEngine engine = new TestWorldEngineBuilder()
@@ -657,6 +663,8 @@ public sealed class WorldEngineAiOrderTests
             .WithPlayer(neutralPlayer)
             .WithDefinition(TestHelpers.SimpleLord(humanPlayer.LordId, humanPlayer.Race, LordCategory.Warrior))
             .WithPlayer(humanPlayer)
+            .WithSubrace(TestHelpers.NeutralSubrace)
+            .WithSubrace(subrace)
             .WithStack(targetStack)
             .WithStack(enemyStack)
             .WithStack(stack)

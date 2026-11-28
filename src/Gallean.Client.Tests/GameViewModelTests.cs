@@ -1643,6 +1643,7 @@ public sealed class GameViewModelTests
             .WithPlayer(ai)
             .WithDefinition(TestHelpers.SimpleLord(human.LordId, human.Race, LordCategory.Warrior))
             .WithPlayer(human)
+            .WithSubrace(TestHelpers.NeutralSubrace)
             .WithStack(aiStack)
             .WithStack(humanStack)
             .BuildSession();
@@ -1730,6 +1731,7 @@ public sealed class GameViewModelTests
             .WithPlayer(ai)
             .WithDefinition(TestHelpers.SimpleLord(human.LordId, human.Race, LordCategory.Warrior))
             .WithPlayer(human)
+            .WithSubrace(TestHelpers.NeutralSubrace)
             .WithStack(aiStack)
             .WithStack(humanStack)
             .BuildSession();
@@ -1797,6 +1799,7 @@ public sealed class GameViewModelTests
             .WithPlayer(ai)
             .WithDefinition(TestHelpers.SimpleLord(human.LordId, human.Race, LordCategory.Warrior))
             .WithPlayer(human)
+            .WithSubrace(TestHelpers.NeutralSubrace)
             .WithStack(aiStack)
             .WithStack(humanStack)
             .BuildSession();
@@ -2040,6 +2043,7 @@ public sealed class GameViewModelTests
         WorldPlayer ai = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map) with { IsAi = true };
         WorldPlayer human = TestHelpers.SimplePlayer(new WorldPlayerId(2), WorldRace.Heretic, map);
         WorldPlayer neutral = TestHelpers.SimplePlayer(new WorldPlayerId(3), WorldRace.Neutral, map) with { IsAi = true };
+        WorldSubrace subrace = new(new WorldSubraceId("undead"), ai.Id, WorldSubraceType.Undead, new WorldObjectVariant(1));
 
         WorldStack humanStack = TestHelpers.SimpleStack(
             new WorldStackId("HumanStack"),
@@ -2049,18 +2053,24 @@ public sealed class GameViewModelTests
             movementPoints: 6);
 
         WorldStack nearAiStack = TestHelpers.SimpleStack(
-            new WorldStackId("NearAiStack"),
-            ai.Id,
-            new WorldPosition(1, 0),
-            new UnitGrid<WorldUnit>.Builder().Place(TestHelpers.SimpleUnit(new WorldUnitId("attacker"), attackerDefinition), GridPosition.FrontBottom, false).Build(),
-            movementPoints: 6);
+                new WorldStackId("NearAiStack"),
+                ai.Id,
+                new WorldPosition(1, 0),
+                new UnitGrid<WorldUnit>.Builder().Place(TestHelpers.SimpleUnit(new WorldUnitId("attacker"), attackerDefinition), GridPosition.FrontBottom, false).Build(),
+                movementPoints: 6) with
+            {
+                SubraceId = subrace.Id
+            };
 
         WorldStack farAiStack = TestHelpers.SimpleStack(
-            new WorldStackId("FarAiStack"),
-            ai.Id,
-            new WorldPosition(4, 0),
-            new UnitGrid<WorldUnit>.Builder().Place(TestHelpers.SimpleUnit(new WorldUnitId("attacker2"), attackerDefinition), GridPosition.FrontBottom, false).Build(),
-            movementPoints: 6);
+                new WorldStackId("FarAiStack"),
+                ai.Id,
+                new WorldPosition(4, 0),
+                new UnitGrid<WorldUnit>.Builder().Place(TestHelpers.SimpleUnit(new WorldUnitId("attacker2"), attackerDefinition), GridPosition.FrontBottom, false).Build(),
+                movementPoints: 6) with
+            {
+                SubraceId = subrace.Id
+            };
 
         WorldStack neutralStack = TestHelpers.SimpleStack(
             new WorldStackId("NeutralStack"),
@@ -2080,6 +2090,8 @@ public sealed class GameViewModelTests
             .WithPlayer(human)
             .WithDefinition(TestHelpers.SimpleLord(neutral.LordId, neutral.Race, LordCategory.Warrior))
             .WithPlayer(neutral)
+            .WithSubrace(TestHelpers.NeutralSubrace)
+            .WithSubrace(subrace)
             .WithStack(humanStack)
             .WithStack(nearAiStack)
             .WithStack(farAiStack)

@@ -42,6 +42,7 @@ public sealed class BattleSessionTests
             .WithPlayer(human)
             .WithDefinition(TestHelpers.SimpleLord(ai.LordId, ai.Race, LordCategory.Warrior))
             .WithPlayer(ai)
+            .WithSubrace(TestHelpers.NeutralSubrace)
             .WithStack(attackerStack)
             .WithStack(defenderStack)
             .BuildSession();
@@ -94,6 +95,7 @@ public sealed class BattleSessionTests
             .WithPlayer(human)
             .WithDefinition(TestHelpers.SimpleLord(ai.LordId, ai.Race, LordCategory.Warrior))
             .WithPlayer(ai)
+            .WithSubrace(TestHelpers.NeutralSubrace)
             .WithStack(attackerStack)
             .WithStack(defenderStack)
             .BuildSession();

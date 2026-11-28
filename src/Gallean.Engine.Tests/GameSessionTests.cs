@@ -45,6 +45,7 @@ public sealed class GameSessionTests
             .WithPlayer(ai)
             .WithDefinition(TestHelpers.SimpleLord(human.LordId, human.Race, LordCategory.Warrior))
             .WithPlayer(human)
+            .WithSubrace(TestHelpers.NeutralSubrace)
             .WithStack(aiStack)
             .WithStack(humanStack)
             .BuildSession();
@@ -131,6 +132,7 @@ public sealed class GameSessionTests
             .WithPlayer(ai)
             .WithDefinition(TestHelpers.SimpleLord(human.LordId, human.Race, LordCategory.Warrior))
             .WithPlayer(human)
+            .WithSubrace(TestHelpers.NeutralSubrace)
             .WithStack(aiStack)
             .WithStack(humanStack)
             .BuildSession();
@@ -203,6 +205,7 @@ public sealed class GameSessionTests
             .WithPlayer(aiDefender)
             .WithDefinition(TestHelpers.SimpleLord(human.LordId, human.Race, LordCategory.Warrior))
             .WithPlayer(human)
+            .WithSubrace(TestHelpers.NeutralSubrace)
             .WithStack(attackerStack)
             .WithStack(defenderStack)
             .BuildSession();
@@ -385,6 +388,7 @@ public sealed class GameSessionTests
             .WithPlayer(ai)
             .WithDefinition(TestHelpers.SimpleLord(human.LordId, human.Race, LordCategory.Warrior))
             .WithPlayer(human)
+            .WithSubrace(TestHelpers.NeutralSubrace)
             .WithStack(keyStack)
             .WithStack(humanStack)
             .BuildSession();
@@ -435,6 +439,7 @@ public sealed class GameSessionTests
             .WithPlayer(ai)
             .WithDefinition(TestHelpers.SimpleLord(human.LordId, human.Race, LordCategory.Warrior))
             .WithPlayer(human)
+            .WithSubrace(TestHelpers.NeutralSubrace)
             .WithStack(keyStack)
             .WithStack(humanStack)
             .BuildSession();

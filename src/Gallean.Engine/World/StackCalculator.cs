@@ -29,7 +29,27 @@ internal static class StackCalculator
         return result;
     }
 
-    public static bool IsSameSubrace(WorldStack stack, WorldStack other, IGameDefinitionProvider definitions)
+    public static bool IsHostile(WorldStack stack, WorldStack other, WorldState state)
+    {
+        WorldRelation relation = DiplomacyCalculator.GetRelation(state, stack.OwnerId, other.OwnerId);
+
+        if (stack.Id == other.Id || relation.Alliance)
+        {
+            return false;
+        }
+        else if (stack.SubraceId == other.SubraceId)
+        {
+            WorldSubrace subrace = state.Subraces[stack.SubraceId];
+
+            return subrace.Subrace is WorldSubraceType.Neutral;
+        }
+        else
+        {
+            return true;
+        }
+    }
+
+    public static bool IsSameLeaderSubrace(WorldStack stack, WorldStack other, IGameDefinitionProvider definitions)
     {
         (_, _, UnitDefinition leaderDefinition) = stack.GetLeader(definitions);
         (_, _, UnitDefinition otherLeaderDefinition) = other.GetLeader(definitions);

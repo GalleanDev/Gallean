@@ -469,36 +469,47 @@ public sealed class WorldEngineMovementTests
         WorldMap map = TestHelpers.SimpleMap(3, 3);
 
         WorldPlayer player1 = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map);
+        WorldSubrace subrace = new(new WorldSubraceId("undead"), player1.Id, WorldSubraceType.Undead, new WorldObjectVariant(1));
         UnitDefinition leader = TestHelpers.SimpleLeaderDefinition(
             TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
             movementPoints: 6, leadership: 6);
 
         WorldStack stack1 = TestHelpers.SimpleStack(
-            new WorldStackId("Stack1"),
-            new WorldPlayerId(1),
-            new WorldPosition(0, 0),
-            TestHelpers.SingleUnitGrid(new WorldUnitId("leader"), leader),
-            movementPoints: 6);
+                new WorldStackId("Stack1"),
+                new WorldPlayerId(1),
+                new WorldPosition(0, 0),
+                TestHelpers.SingleUnitGrid(new WorldUnitId("leader"), leader),
+                movementPoints: 6) with
+            {
+                SubraceId = subrace.Id
+            };
 
         WorldStack stack2 = TestHelpers.SimpleStack(
-            new WorldStackId("Stack2"),
-            new WorldPlayerId(1),
-            new WorldPosition(1, 0),
-            TestHelpers.SingleUnitGrid(new WorldUnitId("leader2"), leader),
-            movementPoints: 6);
+                new WorldStackId("Stack2"),
+                new WorldPlayerId(1),
+                new WorldPosition(1, 0),
+                TestHelpers.SingleUnitGrid(new WorldUnitId("leader2"), leader),
+                movementPoints: 6) with
+            {
+                SubraceId = subrace.Id
+            };
 
         WorldStack stack3 = TestHelpers.SimpleStack(
-            new WorldStackId("Stack3"),
-            new WorldPlayerId(1),
-            new WorldPosition(0, 1),
-            TestHelpers.SingleUnitGrid(new WorldUnitId("leader3"), leader),
-            movementPoints: 6);
+                new WorldStackId("Stack3"),
+                new WorldPlayerId(1),
+                new WorldPosition(0, 1),
+                TestHelpers.SingleUnitGrid(new WorldUnitId("leader3"), leader),
+                movementPoints: 6) with
+            {
+                SubraceId = subrace.Id
+            };
 
         WorldEngine engine = new TestWorldEngineBuilder()
             .WithMap(map)
             .WithDefinition(leader)
             .WithDefinition(TestHelpers.SimpleLord(player1.LordId, player1.Race, LordCategory.Warrior))
             .WithPlayer(player1)
+            .WithSubrace(subrace)
             .WithStack(stack1)
             .WithStack(stack2)
             .WithStack(stack3)
@@ -717,6 +728,7 @@ public sealed class WorldEngineMovementTests
             .WithPlayer(player1)
             .WithDefinition(TestHelpers.SimpleLord(player2.LordId, player2.Race, LordCategory.Warrior))
             .WithPlayer(player2)
+            .WithSubrace(TestHelpers.NeutralSubrace)
             .WithStack(stack)
             .WithStack(enemyStack)
             .Build();
@@ -857,6 +869,7 @@ public sealed class WorldEngineMovementTests
             .WithPlayer(player)
             .WithDefinition(TestHelpers.SimpleLord(enemyPlayer.LordId, enemyPlayer.Race, LordCategory.Warrior))
             .WithPlayer(enemyPlayer)
+            .WithSubrace(TestHelpers.NeutralSubrace)
             .WithStack(stack)
             .WithStack(enemyStack)
             .Build();
@@ -907,6 +920,7 @@ public sealed class WorldEngineMovementTests
             .WithPlayer(player)
             .WithDefinition(TestHelpers.SimpleLord(enemyPlayer.LordId, enemyPlayer.Race, LordCategory.Warrior))
             .WithPlayer(enemyPlayer)
+            .WithSubrace(TestHelpers.NeutralSubrace)
             .WithStack(stack)
             .WithStack(enemyStack)
             .Build();
@@ -2137,6 +2151,7 @@ public sealed class WorldEngineMovementTests
             .WithPlayer(player1)
             .WithDefinition(TestHelpers.SimpleLord(player2.LordId, player2.Race, LordCategory.Warrior))
             .WithPlayer(player2)
+            .WithSubrace(TestHelpers.NeutralSubrace)
             .WithStack(stack)
             .WithStack(enemyStack)
             .WithBag(bag)
@@ -2302,29 +2317,37 @@ public sealed class WorldEngineMovementTests
         WorldMap map = TestHelpers.SimpleMap(3, 3);
 
         WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map);
+        WorldSubrace subrace = new(new WorldSubraceId("undead"), player.Id, WorldSubraceType.Undead, new WorldObjectVariant(1));
         UnitDefinition leader = TestHelpers.SimpleLeaderDefinition(
             TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
             movementPoints: 4, leadership: 6);
 
         WorldStack mover = TestHelpers.SimpleStack(
-            new WorldStackId("Mover"),
-            player.Id,
-            new WorldPosition(0, 0),
-            TestHelpers.SingleUnitGrid(new WorldUnitId("leader"), leader),
-            movementPoints: 4);
+                new WorldStackId("Mover"),
+                player.Id,
+                new WorldPosition(0, 0),
+                TestHelpers.SingleUnitGrid(new WorldUnitId("leader"), leader),
+                movementPoints: 4) with
+            {
+                SubraceId = subrace.Id
+            };
 
         WorldStack blocker = TestHelpers.SimpleStack(
-            new WorldStackId("Blocker"),
-            player.Id,
-            new WorldPosition(1, 0),
-            TestHelpers.SingleUnitGrid(new WorldUnitId("leader2"), leader),
-            movementPoints: 6);
+                new WorldStackId("Blocker"),
+                player.Id,
+                new WorldPosition(1, 0),
+                TestHelpers.SingleUnitGrid(new WorldUnitId("leader2"), leader),
+                movementPoints: 6) with
+            {
+                SubraceId = subrace.Id
+            };
 
         WorldEngine engine = new TestWorldEngineBuilder()
             .WithMap(map)
             .WithDefinition(leader)
             .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
             .WithPlayer(player)
+            .WithSubrace(subrace)
             .WithStack(mover)
             .WithStack(blocker)
             .Build();
@@ -2489,6 +2512,7 @@ public sealed class WorldEngineMovementTests
             .WithPlayer(player)
             .WithDefinition(TestHelpers.SimpleLord(enemyPlayer.LordId, enemyPlayer.Race, LordCategory.Warrior))
             .WithPlayer(enemyPlayer)
+            .WithSubrace(TestHelpers.NeutralSubrace)
             .WithStack(stack)
             .WithStack(guard)
             .Build();
@@ -2541,6 +2565,7 @@ public sealed class WorldEngineMovementTests
             .WithPlayer(player)
             .WithDefinition(TestHelpers.SimpleLord(enemyPlayer.LordId, enemyPlayer.Race, LordCategory.Warrior))
             .WithPlayer(enemyPlayer)
+            .WithSubrace(TestHelpers.NeutralSubrace)
             .WithStack(stack)
             .WithStack(enemyStack)
             .Build();
@@ -2592,6 +2617,7 @@ public sealed class WorldEngineMovementTests
             .WithPlayer(player)
             .WithDefinition(TestHelpers.SimpleLord(enemyPlayer.LordId, enemyPlayer.Race, LordCategory.Warrior))
             .WithPlayer(enemyPlayer)
+            .WithSubrace(TestHelpers.NeutralSubrace)
             .WithStack(stack)
             .WithStack(enemyStack)
             .Build();
@@ -2905,6 +2931,7 @@ public sealed class WorldEngineMovementTests
             .WithPlayer(player1)
             .WithDefinition(TestHelpers.SimpleLord(player2.LordId, player2.Race, LordCategory.Warrior))
             .WithPlayer(player2)
+            .WithSubrace(TestHelpers.NeutralSubrace)
             .WithStack(thiefStack)
             .WithStack(enemyStack)
             .Build();
@@ -2967,6 +2994,7 @@ public sealed class WorldEngineMovementTests
             .WithPlayer(player1)
             .WithDefinition(TestHelpers.SimpleLord(player2.LordId, player2.Race, LordCategory.Warrior))
             .WithPlayer(player2)
+            .WithSubrace(TestHelpers.NeutralSubrace)
             .WithStack(thiefStack)
             .WithStack(enemyStack)
             .Build();
@@ -3029,6 +3057,7 @@ public sealed class WorldEngineMovementTests
             .WithPlayer(player1)
             .WithDefinition(TestHelpers.SimpleLord(player2.LordId, player2.Race, LordCategory.Warrior))
             .WithPlayer(player2)
+            .WithSubrace(TestHelpers.NeutralSubrace)
             .WithStack(thiefStack)
             .WithStack(enemyStack)
             .Build();
@@ -3092,6 +3121,7 @@ public sealed class WorldEngineMovementTests
             .WithPlayer(player1)
             .WithDefinition(TestHelpers.SimpleLord(player2.LordId, player2.Race, LordCategory.Warrior))
             .WithPlayer(player2)
+            .WithSubrace(TestHelpers.NeutralSubrace)
             .WithStack(thiefStack)
             .WithStack(enemyStack)
             .Build();
@@ -3152,6 +3182,7 @@ public sealed class WorldEngineMovementTests
             .WithPlayer(player1)
             .WithDefinition(TestHelpers.SimpleLord(player2.LordId, player2.Race, LordCategory.Warrior))
             .WithPlayer(player2)
+            .WithSubrace(TestHelpers.NeutralSubrace)
             .WithStack(thiefStack)
             .WithStack(enemyStack)
             .Build();
@@ -3217,6 +3248,7 @@ public sealed class WorldEngineMovementTests
             .WithPlayer(player1)
             .WithDefinition(TestHelpers.SimpleLord(player2.LordId, player2.Race, LordCategory.Warrior))
             .WithPlayer(player2)
+            .WithSubrace(TestHelpers.NeutralSubrace)
             .WithStack(thiefStack)
             .WithStack(friendlyStack)
             .WithStack(enemyStack)
@@ -3687,6 +3719,7 @@ public sealed class WorldEngineMovementTests
             .WithPlayer(player1)
             .WithDefinition(TestHelpers.SimpleLord(player2.LordId, player2.Race, LordCategory.Warrior))
             .WithPlayer(player2)
+            .WithSubrace(TestHelpers.NeutralSubrace)
             .WithStack(stack)
             .WithStack(enemyStack)
             .Build();
@@ -3790,5 +3823,130 @@ public sealed class WorldEngineMovementTests
                     MovementPoints = 10
                 })
             }));
+    }
+
+    [Test]
+    public void GetPathPastOtherSubraceStackTest()
+    {
+        WorldMap map = TestHelpers.BuildMap([
+            "^^^^^",
+            ".....",
+            ".....",
+            "^^^^^"
+        ]);
+
+        WorldPlayer neutral = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Neutral, map);
+        WorldSubrace dragonSubrace = new(new WorldSubraceId("dragons"), neutral.Id, WorldSubraceType.Custom, new WorldObjectVariant(8));
+        UnitDefinition leader = TestHelpers.SimpleLeaderDefinition(
+            TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
+            movementPoints: 10, leadership: 6);
+        WorldStack stack = TestHelpers.SimpleStack(
+                new WorldStackId("Stack1"),
+                neutral.Id,
+                new WorldPosition(0, 1),
+                TestHelpers.SingleUnitGrid(new WorldUnitId("leader"), leader),
+                movementPoints: 10) with
+            {
+                SubraceId = dragonSubrace.Id
+            };
+        WorldStack guard = TestHelpers.SimpleStack(
+                new WorldStackId("Stack2"),
+                neutral.Id,
+                new WorldPosition(2, 1),
+                TestHelpers.SingleUnitGrid(new WorldUnitId("leader2"), leader),
+                movementPoints: 10) with
+            {
+                SubraceId = TestHelpers.NeutralSubrace.Id
+            };
+
+        WorldEngine engine = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(leader)
+            .WithDefinition(TestHelpers.SimpleLord(neutral.LordId, neutral.Race, LordCategory.Warrior))
+            .WithPlayer(neutral)
+            .WithSubrace(TestHelpers.NeutralSubrace)
+            .WithSubrace(dragonSubrace)
+            .WithStack(stack)
+            .WithStack(guard)
+            .Build();
+
+        _ = engine.DispatchCommand(new WorldStartGameCommand());
+
+        WorldGetPathCommand.Result result = engine.CheckCommand(
+            new WorldGetPathCommand(stack.Id, new WorldPosition(4, 1)),
+            []);
+
+        Assert.That(result, Is.EqualTo(new WorldGetPathCommand.Result(
+            new WorldPath(
+                [new WorldPathSegment(new WorldPosition(0, 1), new WorldPosition(1, 1), 2, Turn: 0)]),
+            new WorldPath(
+            [
+                new WorldPathSegment(new WorldPosition(1, 1), new WorldPosition(2, 2), 2, Turn: 0),
+                new WorldPathSegment(new WorldPosition(2, 2), new WorldPosition(3, 1), 2, Turn: 0),
+                new WorldPathSegment(new WorldPosition(3, 1), new WorldPosition(4, 1), 2, Turn: 0)
+            ]),
+            new WorldPathEncounter.Battle(new WorldPosition(2, 1)))));
+    }
+
+    [Test]
+    public void GetPathPastSameSubraceStackTest()
+    {
+        WorldMap map = TestHelpers.BuildMap([
+            "^^^^^",
+            ".....",
+            ".....",
+            "^^^^^"
+        ]);
+
+        WorldPlayer neutral = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Neutral, map);
+        WorldSubrace dragonSubrace = new(new WorldSubraceId("dragons"), neutral.Id, WorldSubraceType.Custom, new WorldObjectVariant(8));
+        UnitDefinition leader = TestHelpers.SimpleLeaderDefinition(
+            TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
+            movementPoints: 10, leadership: 6);
+        WorldStack stack = TestHelpers.SimpleStack(
+                new WorldStackId("Stack1"),
+                neutral.Id,
+                new WorldPosition(0, 1),
+                TestHelpers.SingleUnitGrid(new WorldUnitId("leader"), leader),
+                movementPoints: 10) with
+            {
+                SubraceId = dragonSubrace.Id
+            };
+        WorldStack guard = TestHelpers.SimpleStack(
+                new WorldStackId("Stack2"),
+                neutral.Id,
+                new WorldPosition(2, 1),
+                TestHelpers.SingleUnitGrid(new WorldUnitId("leader2"), leader),
+                movementPoints: 10) with
+            {
+                SubraceId = dragonSubrace.Id
+            };
+
+        WorldEngine engine = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(leader)
+            .WithDefinition(TestHelpers.SimpleLord(neutral.LordId, neutral.Race, LordCategory.Warrior))
+            .WithPlayer(neutral)
+            .WithSubrace(dragonSubrace)
+            .WithStack(stack)
+            .WithStack(guard)
+            .Build();
+
+        _ = engine.DispatchCommand(new WorldStartGameCommand());
+
+        WorldGetPathCommand.Result result = engine.CheckCommand(
+            new WorldGetPathCommand(stack.Id, new WorldPosition(4, 1)),
+            []);
+
+        Assert.That(result, Is.EqualTo(new WorldGetPathCommand.Result(
+            new WorldPath(
+            [
+                new WorldPathSegment(new WorldPosition(0, 1), new WorldPosition(1, 1), 2, Turn: 0),
+                new WorldPathSegment(new WorldPosition(1, 1), new WorldPosition(2, 2), 2, Turn: 0),
+                new WorldPathSegment(new WorldPosition(2, 2), new WorldPosition(3, 1), 2, Turn: 0),
+                new WorldPathSegment(new WorldPosition(3, 1), new WorldPosition(4, 1), 2, Turn: 0)
+            ]),
+            new WorldPath([]),
+            null)));
     }
 }

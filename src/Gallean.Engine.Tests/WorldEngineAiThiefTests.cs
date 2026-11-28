@@ -217,6 +217,7 @@ public sealed class WorldEngineAiThiefTests
             .WithPlayer(player1)
             .WithDefinition(TestHelpers.SimpleLord(player2.LordId, player2.Race, LordCategory.Warrior))
             .WithPlayer(player2)
+            .WithSubrace(TestHelpers.NeutralSubrace)
             .WithStack(thiefStack)
             .WithStack(targetStack)
             .BuildSession();
@@ -275,6 +276,7 @@ public sealed class WorldEngineAiThiefTests
             .WithPlayer(player1)
             .WithDefinition(TestHelpers.SimpleLord(player2.LordId, player2.Race, LordCategory.Warrior))
             .WithPlayer(player2)
+            .WithSubrace(TestHelpers.NeutralSubrace)
             .WithStack(thiefStack)
             .WithStack(targetStack)
             .BuildSession();
@@ -340,6 +342,7 @@ public sealed class WorldEngineAiThiefTests
             .WithPlayer(player1)
             .WithDefinition(TestHelpers.SimpleLord(player2.LordId, player2.Race, LordCategory.Warrior))
             .WithPlayer(player2)
+            .WithSubrace(TestHelpers.NeutralSubrace)
             .WithStack(thiefStack)
             .WithStack(targetStack)
             .BuildSession();
@@ -534,6 +537,7 @@ public sealed class WorldEngineAiThiefTests
             .WithPlayer(player1)
             .WithDefinition(TestHelpers.SimpleLord(player2.LordId, player2.Race, LordCategory.Warrior))
             .WithPlayer(player2)
+            .WithSubrace(TestHelpers.NeutralSubrace)
             .WithStack(thiefStack)
             .WithStack(targetStack)
             .BuildSession();
@@ -604,6 +608,7 @@ public sealed class WorldEngineAiThiefTests
             .WithPlayer(player1)
             .WithDefinition(TestHelpers.SimpleLord(player2.LordId, player2.Race, LordCategory.Warrior))
             .WithPlayer(player2)
+            .WithSubrace(TestHelpers.NeutralSubrace)
             .WithStack(thiefStack)
             .WithStack(targetStack)
             .BuildSession();
@@ -678,6 +683,7 @@ public sealed class WorldEngineAiThiefTests
             .WithPlayer(player1)
             .WithDefinition(TestHelpers.SimpleLord(player2.LordId, player2.Race, LordCategory.Warrior))
             .WithPlayer(player2)
+            .WithSubrace(TestHelpers.NeutralSubrace)
             .WithStack(thiefStack)
             .WithStack(targetStack)
             .BuildSession();
@@ -880,6 +886,7 @@ public sealed class WorldEngineAiThiefTests
             .WithPlayer(player1)
             .WithDefinition(TestHelpers.SimpleLord(player2.LordId, player2.Race, LordCategory.Warrior))
             .WithPlayer(player2)
+            .WithSubrace(TestHelpers.NeutralSubrace)
             .WithStack(thiefStack)
             .WithStack(targetStack)
             .BuildSession();
@@ -1029,6 +1036,7 @@ public sealed class WorldEngineAiThiefTests
             .WithPlayer(player1)
             .WithDefinition(TestHelpers.SimpleLord(player2.LordId, player2.Race, LordCategory.Warrior))
             .WithPlayer(player2)
+            .WithSubrace(TestHelpers.NeutralSubrace)
             .WithStack(thiefStack)
             .WithStack(nearStack)
             .WithStack(farStack)
@@ -1105,6 +1113,7 @@ public sealed class WorldEngineAiThiefTests
             .WithPlayer(player1)
             .WithDefinition(TestHelpers.SimpleLord(player2.LordId, player2.Race, LordCategory.Warrior))
             .WithPlayer(player2)
+            .WithSubrace(TestHelpers.NeutralSubrace)
             .WithStack(thiefStack)
             .WithStack(targetStack)
             .BuildSession();
@@ -1174,6 +1183,7 @@ public sealed class WorldEngineAiThiefTests
             .WithPlayer(player1)
             .WithDefinition(TestHelpers.SimpleLord(player2.LordId, player2.Race, LordCategory.Warrior))
             .WithPlayer(player2)
+            .WithSubrace(TestHelpers.NeutralSubrace)
             .WithStack(thiefStack)
             .WithStack(targetStack)
             .BuildSession();
@@ -1494,6 +1504,7 @@ public sealed class WorldEngineAiThiefTests
             .WithPlayer(player1)
             .WithDefinition(TestHelpers.SimpleLord(player2.LordId, player2.Race, LordCategory.Warrior))
             .WithPlayer(player2)
+            .WithSubrace(TestHelpers.NeutralSubrace)
             .WithStack(thiefStack)
             .WithStack(targetStack)
             .BuildSession();
@@ -1562,6 +1573,7 @@ public sealed class WorldEngineAiThiefTests
             .WithPlayer(player1)
             .WithDefinition(TestHelpers.SimpleLord(player2.LordId, player2.Race, LordCategory.Warrior))
             .WithPlayer(player2)
+            .WithSubrace(TestHelpers.NeutralSubrace)
             .WithStack(thiefStack)
             .WithStack(targetStack)
             .BuildSession();
@@ -1626,6 +1638,7 @@ public sealed class WorldEngineAiThiefTests
             .WithPlayer(player1)
             .WithDefinition(TestHelpers.SimpleLord(player2.LordId, player2.Race, LordCategory.Warrior))
             .WithPlayer(player2)
+            .WithSubrace(TestHelpers.NeutralSubrace)
             .WithStack(thiefStack)
             .WithStack(targetStack)
             .BuildSession();
