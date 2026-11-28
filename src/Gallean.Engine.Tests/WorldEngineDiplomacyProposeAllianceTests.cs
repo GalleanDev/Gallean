@@ -337,6 +337,67 @@ public sealed class WorldEngineDiplomacyProposeAllianceTests
     }
 
     [Test]
+    public void HumanAtWarTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(6, 6);
+
+        WorldPlayer player1 = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map);
+        WorldPlayer player2 = TestHelpers.SimplePlayer(new WorldPlayerId(2), WorldRace.Heretic, map);
+
+        WorldRelation relation = new(
+            new WorldRelationId(WorldRace.Undead, WorldRace.Heretic),
+            Current: 0,
+            Previous: 0,
+            Alliance: false,
+            AllianceTurn: 0,
+            PermanentWar: false,
+            PermanentAlliance: false);
+
+        WorldEngine engine = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(TestHelpers.SimpleLord(player1.LordId, player1.Race, LordCategory.Warrior))
+            .WithPlayer(player1)
+            .WithDefinition(TestHelpers.SimpleLord(player2.LordId, player2.Race, LordCategory.Warrior))
+            .WithPlayer(player2)
+            .WithRelation(relation)
+            .Build();
+
+        WorldState before = engine.State;
+        WorldDiplomacyProposal proposal = new(player1.Id, player2.Id, new WorldDiplomacyProposeAllianceAction());
+
+        engine.CheckCommand(
+            new WorldDiplomacyActionCommand(player2.Id, new WorldDiplomacyProposeAllianceAction()),
+            [new WorldDiplomacyProposalSentEvent(proposal)]);
+
+        Assert.That(engine.State, Is.EqualTo(
+            before with
+            {
+                Players = before.Players.SetItem(player2.Id, player2 with { IncomingDiplomacyProposals = [proposal] })
+            }));
+
+        engine.CheckCommand(
+            new WorldAnswerDiplomacyProposalCommand(proposal, Accepted: true),
+            [
+                new WorldDiplomacyProposalAnsweredEvent(proposal, Accepted: true),
+                new WorldAllianceStartedEvent(player1.Id, player2.Id, Permanent: false),
+                new WorldSpyAddedEvent(player1.Id, player2.Id),
+                new WorldSpyAddedEvent(player2.Id, player1.Id),
+                new WorldRelationChangedEvent(player1.Id, player2.Id, 67)
+            ]);
+
+        Assert.That(engine.State, Is.EqualTo(
+            before with
+            {
+                Players = before.Players
+                    .SetItem(player1.Id, player1 with { SpiedPlayers = [player2.Id] })
+                    .SetItem(player2.Id, player2 with { SpiedPlayers = [player1.Id] }),
+                Relations = before.Relations.SetItem(
+                    relation.Id,
+                    relation with { Current = 67, Alliance = true, AllianceTurn = 1 })
+            }));
+    }
+
+    [Test]
     public void AlreadyAlliedTest()
     {
         WorldMap map = TestHelpers.SimpleMap(6, 6);

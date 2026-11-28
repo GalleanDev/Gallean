@@ -81,7 +81,16 @@ internal static partial class DiplomacyProposalCalculator
                 return new SendInfo(0, WorldCommandError.DiplomacyAlreadyAllied);
             }
 
-            return new SendInfo(0, GetPeaceError(relation, context.Context.Globals));
+            WorldPlayer targetPlayer = context.State.Players[context.Proposal.TargetPlayerId];
+
+            if (targetPlayer.IsAi)
+            {
+                return new SendInfo(0, GetPeaceError(relation, context.Context.Globals));
+            }
+            else
+            {
+                return new SendInfo(0, Error: null);
+            }
         }
 
         public SendInfo Visit(WorldDiplomacyExchangeMapAction action, ProposalContext context)
