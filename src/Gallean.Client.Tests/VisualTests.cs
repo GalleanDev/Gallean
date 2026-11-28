@@ -827,12 +827,12 @@ public sealed class VisualTests
 
         (GameViewModel gameViewModel, GameView window) = Initialize(sb, BaseWidth, BaseHeight);
 
-        gameViewModel.UpdateSettings(GameSettings.Create(100, 100, false, 100, 5, 10, BattleSpeed.Normal, UiSize.Normal, true, MovementSpeed.Normal, Language.Russian, null, BattlePosition.Left, true));
+        gameViewModel.UpdateSettings(GameSettings.Create(100, 100, false, 100, 5, 10, BattleSpeed.Normal, UiSize.Normal, true, MovementSpeed.Normal, Language.Russian, null, BattlePosition.Left, true, true));
         gameViewModel.ShowScreen(new ScenarioSelectScreenViewModel(gameViewModel, NullAssetPreloader.Instance, texts, definitions, campaigns, customScenarios: []));
 
         await CaptureAsync(window);
 
-        gameViewModel.UpdateSettings(GameSettings.Create(100, 100, false, 100, 5, 10, BattleSpeed.Normal, UiSize.Normal, true, MovementSpeed.Normal, Language.English, null, BattlePosition.Left, true));
+        gameViewModel.UpdateSettings(GameSettings.Create(100, 100, false, 100, 5, 10, BattleSpeed.Normal, UiSize.Normal, true, MovementSpeed.Normal, Language.English, null, BattlePosition.Left, true, true));
     }
 
     [AvaloniaTest]
@@ -1235,7 +1235,7 @@ public sealed class VisualTests
         gameViewModel.ShowScreen(world);
         await WaitForWorldAsync(window);
 
-        await world.HandleMapClickAsync(new WorldPosition(10, 14), null, 1, avoidBattles: false);
+        await world.HandleMapClickAsync(new WorldPosition(10, 14), null, 1);
         world.UpdateHover(new WorldPosition(8, 4), null);
 
         await CaptureAsync(window);
@@ -1831,9 +1831,9 @@ public sealed class VisualTests
         gameViewModel.ShowScreen(world);
         await WaitForWorldAsync(window);
 
-        await world.HandleMapClickAsync(stack.Position, null, 1, avoidBattles: false);
-        await world.HandleMapClickAsync(new WorldPosition(3, 3), null, 1, avoidBattles: false);
-        await world.HandleMapClickAsync(new WorldPosition(3, 3), null, 1, avoidBattles: false);
+        await world.HandleMapClickAsync(stack.Position, null, 1);
+        await world.HandleMapClickAsync(new WorldPosition(3, 3), null, 1);
+        await world.HandleMapClickAsync(new WorldPosition(3, 3), null, 1);
 
         Assert.That(gameViewModel.TopScreen, Is.InstanceOf<AttackPromptViewModel>());
 
@@ -1901,9 +1901,9 @@ public sealed class VisualTests
         gameViewModel.ShowScreen(world);
         await WaitForWorldAsync(window);
 
-        await world.HandleMapClickAsync(stack.Position, null, 1, avoidBattles: false);
-        await world.HandleMapClickAsync(new WorldPosition(3, 3), null, 1, avoidBattles: false);
-        await world.HandleMapClickAsync(new WorldPosition(3, 3), null, 1, avoidBattles: false);
+        await world.HandleMapClickAsync(stack.Position, null, 1);
+        await world.HandleMapClickAsync(new WorldPosition(3, 3), null, 1);
+        await world.HandleMapClickAsync(new WorldPosition(3, 3), null, 1);
 
         Assert.That(gameViewModel.TopScreen, Is.InstanceOf<AttackPromptViewModel>());
 
@@ -2125,9 +2125,9 @@ public sealed class VisualTests
 
         await WaitForWorldAsync(window);
 
-        await viewModel.HandleMapClickAsync(new WorldPosition(10, 14), null, 1, avoidBattles: false);
+        await viewModel.HandleMapClickAsync(new WorldPosition(10, 14), null, 1);
         viewModel.UpdateHover(new WorldPosition(13, 18), null);
-        await viewModel.HandleMapClickAsync(new WorldPosition(13, 18), null, 1, avoidBattles: false);
+        await viewModel.HandleMapClickAsync(new WorldPosition(13, 18), null, 1);
 
         await CaptureAsync(window);
     }
@@ -2161,7 +2161,7 @@ public sealed class VisualTests
 
         await WaitForWorldAsync(window);
 
-        await viewModel.HandleMapClickAsync(new WorldPosition(10, 14), null, 1, avoidBattles: false);
+        await viewModel.HandleMapClickAsync(new WorldPosition(10, 14), null, 1);
 
         await CaptureAsync(window);
 
@@ -2196,7 +2196,7 @@ public sealed class VisualTests
 
         WorldScreenView view = await WaitForWorldAsync(window);
 
-        await viewModel.HandleMapClickAsync(new WorldPosition(13, 18), null, 1, avoidBattles: false);
+        await viewModel.HandleMapClickAsync(new WorldPosition(13, 18), null, 1);
         view.Camera.LookAt(WorldTransform.ToWorldPoint(new WorldPosition(13, 18)));
 
         await viewModel.ActivateStackActionCommand.ExecuteAsync(new WorldStackAction.CreateRod(planter.Id));
@@ -2256,7 +2256,7 @@ public sealed class VisualTests
 
         WorldScreenView view = await WaitForWorldAsync(window);
 
-        await viewModel.HandleMapClickAsync(new WorldPosition(10, 14), null, 1, avoidBattles: false);
+        await viewModel.HandleMapClickAsync(new WorldPosition(10, 14), null, 1);
         view.Camera.LookAt(WorldTransform.ToWorldPoint(new WorldPosition(4, 6)));
 
         await SkipFramesAsync(1);
@@ -2304,7 +2304,7 @@ public sealed class VisualTests
 
         WorldScreenView view = await WaitForWorldAsync(window);
 
-        await viewModel.HandleMapClickAsync(new WorldPosition(10, 14), null, 1, avoidBattles: false);
+        await viewModel.HandleMapClickAsync(new WorldPosition(10, 14), null, 1);
         view.Camera.LookAt(WorldTransform.ToWorldPoint(new WorldPosition(4, 6)));
 
         await SkipFramesAsync(1);
@@ -5929,7 +5929,7 @@ public sealed class VisualTests
 
         (GameViewModel gameViewModel, GameView window) = Initialize(sb, BaseWidth, BaseHeight);
 
-        gameViewModel.UpdateSettings(GameSettings.Create(100, 100, false, 50, 5, 10, BattleSpeed.Normal, UiSize.Normal, true, MovementSpeed.Normal, Language.English, null, BattlePosition.Left, true));
+        gameViewModel.UpdateSettings(GameSettings.Create(100, 100, false, 50, 5, 10, BattleSpeed.Normal, UiSize.Normal, true, MovementSpeed.Normal, Language.English, null, BattlePosition.Left, true, true));
         gameViewModel.ShowScreen(new BattleScreenViewModel(gameModel, battle, gameViewModel, assets, NullAssetPreloader.Instance, new RandomProvider(0)));
 
         await WaitForBattleAsync(window);

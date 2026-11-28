@@ -305,6 +305,15 @@
           <CheckBox IsChecked="{Binding ReachHighlight}" ToolTip.Tip="{local:Text 'Highlight the selected party and where it can move.'}">
             <TextBlock Text="{local:Text 'Reach highlight'}" Classes="body" Foreground="{StaticResource PrimaryTextBrush}" />
           </CheckBox>
+
+          <CheckBox IsChecked="{Binding AllowPathBattles}">
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <TextBlock Text="{local:Text 'Allow battles on the path'}" Classes="body" Foreground="{StaticResource PrimaryTextBrush}" VerticalAlignment="Center" />
+              <Border Classes="keycap">
+                <TextBlock Text="{local:Text 'Ctrl'}" />
+              </Border>
+            </StackPanel>
+          </CheckBox>
         </StackPanel>
       </ScrollViewer>
 

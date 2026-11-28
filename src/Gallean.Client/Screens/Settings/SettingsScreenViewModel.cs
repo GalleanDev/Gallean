@@ -18,6 +18,7 @@ internal sealed class SettingsScreenViewModel : AbstractScreenViewModel
     private Language? interfaceLanguage;
     private Language? audioLanguage;
     private bool reachHighlight;
+    private bool allowPathBattles;
 
     public SettingsScreenViewModel(GameViewModel gameViewModel)
     {
@@ -35,6 +36,7 @@ internal sealed class SettingsScreenViewModel : AbstractScreenViewModel
         interfaceLanguage = gameViewModel.Settings.InterfaceLanguage;
         audioLanguage = gameViewModel.Settings.AudioLanguage;
         reachHighlight = gameViewModel.Settings.ReachHighlight;
+        allowPathBattles = gameViewModel.Settings.AllowPathBattles;
 
         gameViewModel.PropertyChanged += OnGamePropertyChanged;
     }
@@ -195,6 +197,18 @@ internal sealed class SettingsScreenViewModel : AbstractScreenViewModel
         }
     }
 
+    public bool AllowPathBattles
+    {
+        get => allowPathBattles;
+        set
+        {
+            if (SetProperty(ref allowPathBattles, value))
+            {
+                Apply();
+            }
+        }
+    }
+
     public bool Windowed
     {
         get => gameViewModel.IsWindowed;
@@ -217,7 +231,7 @@ internal sealed class SettingsScreenViewModel : AbstractScreenViewModel
 
     private void Apply()
     {
-        gameViewModel.UpdateSettings(GameSettings.Create(soundVolume, musicVolume, gameViewModel.IsWindowed, renderResolution, autoSaveInterval, autoSaveLimit, battleSpeed, uiSize, lockCursor, movementSpeed, interfaceLanguage, audioLanguage, gameViewModel.Settings.BattlePosition, reachHighlight));
+        gameViewModel.UpdateSettings(GameSettings.Create(soundVolume, musicVolume, gameViewModel.IsWindowed, renderResolution, autoSaveInterval, autoSaveLimit, battleSpeed, uiSize, lockCursor, movementSpeed, interfaceLanguage, audioLanguage, gameViewModel.Settings.BattlePosition, reachHighlight, allowPathBattles));
     }
 
     private void OnGamePropertyChanged(object? sender, PropertyChangedEventArgs e)

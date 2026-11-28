@@ -259,11 +259,18 @@ internal sealed partial class WorldVisual : AbstractAnimatedVisual
     private void OnTopLevelKeyDown(object? sender, KeyEventArgs e)
     {
         pressedKeys.Add(e.Key);
+        UpdateAlternatePathing();
     }
 
     private void OnTopLevelKeyUp(object? sender, KeyEventArgs e)
     {
         pressedKeys.Remove(e.Key);
+        UpdateAlternatePathing();
+    }
+
+    private void UpdateAlternatePathing()
+    {
+        ViewModel.UpdateAlternatePathing(pressedKeys.Contains(Key.LeftCtrl) || pressedKeys.Contains(Key.RightCtrl));
     }
 
     private void OnLostFocus(object? sender, RoutedEventArgs e)
@@ -282,6 +289,7 @@ internal sealed partial class WorldVisual : AbstractAnimatedVisual
         scrollHelper.HandleInputReleased();
         panAnchor = null;
 
+        ViewModel.UpdateAlternatePathing(false);
         ViewModel.HidePositionInfo();
     }
 
@@ -320,9 +328,8 @@ internal sealed partial class WorldVisual : AbstractAnimatedVisual
         }
         else if (point.Properties.IsLeftButtonPressed)
         {
-            bool avoidBattles = e.KeyModifiers.HasFlag(KeyModifiers.Control);
-
-            ViewModel.HandleMapClickAsync(WorldTransform.FromWorldPoint(worldPoint), hitPosition, e.ClickCount, avoidBattles).FileAndForget();
+            ViewModel.UpdateAlternatePathing(e.KeyModifiers.HasFlag(KeyModifiers.Control));
+            ViewModel.HandleMapClickAsync(WorldTransform.FromWorldPoint(worldPoint), hitPosition, e.ClickCount).FileAndForget();
         }
         else if (point.Properties.IsMiddleButtonPressed)
         {

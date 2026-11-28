@@ -30,6 +30,7 @@ internal sealed partial class WorldScreenViewModel :
     private readonly MusicQueue musicQueue;
     private readonly IRandomProvider random;
     private WorldCursor cursor = WorldCursor.Empty;
+    private bool useAlternatePathing;
     private ImmutableDictionary<WorldStackId, WorldPathDestination> stackDestinations = ImmutableDictionary<WorldStackId, WorldPathDestination>.Empty;
     private WorldPosition? infoTile;
     private WorldPosition? infoObject;
@@ -199,8 +200,7 @@ internal sealed partial class WorldScreenViewModel :
     public async Task HandleMapClickAsync(
         WorldPosition tile,
         WorldPosition? objectPosition,
-        int clickCount,
-        bool avoidBattles)
+        int clickCount)
     {
         if (activeMove is not null)
         {
@@ -228,7 +228,7 @@ internal sealed partial class WorldScreenViewModel :
             return;
         }
 
-        if (TryHandleInspectAction(tile, objectPosition, clickCount, avoidBattles))
+        if (TryHandleInspectAction(tile, objectPosition, clickCount))
         {
             return;
         }
@@ -245,7 +245,7 @@ internal sealed partial class WorldScreenViewModel :
             return;
         }
 
-        if (await TryHandleMoveActionAsync(position, avoidBattles))
+        if (await TryHandleMoveActionAsync(position))
         {
             return;
         }
@@ -258,11 +258,7 @@ internal sealed partial class WorldScreenViewModel :
         SelectStackAt(position);
     }
 
-    private bool TryHandleInspectAction(
-        WorldPosition tile,
-        WorldPosition? objectPosition,
-        int clickCount,
-        bool avoidBattles)
+    private bool TryHandleInspectAction(WorldPosition tile, WorldPosition? objectPosition, int clickCount)
     {
         WorldStack? selected = ResolveSelectedStack();
 
@@ -289,7 +285,7 @@ internal sealed partial class WorldScreenViewModel :
             }
             else if (selected.Position == objectPosition)
             {
-                WorldPathSelection? path = BuildPathSelection(selected, new WorldPathDestination(ResolveClickTarget(tile), avoidBattles));
+                WorldPathSelection? path = BuildPathSelection(selected, new WorldPathDestination(ResolveClickTarget(tile), ResolveAvoidBattles()));
 
                 if (path is null)
                 {
@@ -357,7 +353,7 @@ internal sealed partial class WorldScreenViewModel :
         return true;
     }
 
-    private async Task<bool> TryHandleMoveActionAsync(WorldPosition position, bool avoidBattles)
+    private async Task<bool> TryHandleMoveActionAsync(WorldPosition position)
     {
         WorldStack? selected = ResolveSelectedStack();
 
@@ -366,17 +362,18 @@ internal sealed partial class WorldScreenViewModel :
             return false;
         }
 
+        WorldPathDestination destination = new(position, ResolveAvoidBattles());
         WorldPathSelection? path = cursor.Path;
 
         if (path is not null &&
             path.Destination.Position == position &&
-            (path.Destination.AvoidBattles || !avoidBattles))
+            (path.Destination == destination || !useAlternatePathing))
         {
             MoveSelectedStackAsync(selected, path).FileAndForget();
         }
         else
         {
-            SelectPath(selected, new WorldPathDestination(position, avoidBattles));
+            SelectPath(selected, destination);
         }
 
         return true;
@@ -594,6 +591,15 @@ internal sealed partial class WorldScreenViewModel :
         else
         {
             SetCursor(cursor with { HoverTile = null, HoverTarget = null, HoverObject = objectPosition });
+        }
+    }
+
+    public void UpdateAlternatePathing(bool useAlternatePathing)
+    {
+        if (this.useAlternatePathing != useAlternatePathing)
+        {
+            this.useAlternatePathing = useAlternatePathing;
+            UpdateReachable();
         }
     }
 
@@ -982,6 +988,7 @@ internal sealed partial class WorldScreenViewModel :
     {
         if (e.PropertyName is nameof(GameViewModel.Settings))
         {
+            UpdateReachable();
             RefreshRenderRequest();
         }
         else if (e.PropertyName is nameof(GameViewModel.TopScreen))
@@ -2009,6 +2016,13 @@ internal sealed partial class WorldScreenViewModel :
         }
     }
 
+    private bool ResolveAvoidBattles()
+    {
+        bool allowBattles = Game.Settings.AllowPathBattles != useAlternatePathing;
+
+        return !allowBattles;
+    }
+
     private void UpdateReachable()
     {
         WorldStack? selected = ResolveSelectedStack();
@@ -2017,7 +2031,7 @@ internal sealed partial class WorldScreenViewModel :
         if (selected is not null && Snapshot.IsViewPlayerTurn)
         {
             ICommandResult<WorldCommandError, WorldEvent, WorldGetMoveInfoCommand.Result> result =
-                GameModel.World.DryRunCommand(new WorldGetMoveInfoCommand(selected.Id, AvoidBattles: false));
+                GameModel.World.DryRunCommand(new WorldGetMoveInfoCommand(selected.Id, ResolveAvoidBattles()));
 
             if (!result.Failed)
             {
