@@ -2133,7 +2133,7 @@ public sealed class VisualTests
     }
 
     [AvaloniaTest]
-    public async Task WorldActionWheelTest()
+    public async Task WorldStackActionsTest()
     {
         using Sandbox sb = Sandbox.Create();
 
@@ -2142,15 +2142,16 @@ public sealed class VisualTests
         WorldState state = scenario.World.State;
         WorldPlan plan = WorldPlan.For(state);
         WorldStack hero = Assert.NotNull(plan.GetStackAt(new WorldPosition(10, 14)));
-        WorldItem scroll = new(new WorldItemId("Scroll"), new ItemDefinitionId("G000IG5001"), Charges: null);
-        WorldStack upgraded = hero with
+        (WorldUnit heroLeader, _, _) = hero.GetLeader(scenario.Definitions);
+        WorldUnit rodLeader = heroLeader with { DefinitionId = new UnitDefinitionId("G000UU0022") };
+        WorldStack planter = hero with
         {
-            PendingLeaderUpgrades = 1,
-            Equipment = hero.Equipment.With(LeaderEquipmentSlot.Battle1, scroll)
+            Units = hero.Units.Replace(heroLeader, rodLeader),
+            PendingLeaderUpgrades = 1
         };
         WorldStack escort = hero with { Id = new WorldStackId("Escort"), Position = new WorldPosition(11, 14) };
 
-        GameModel gameModel = LoadScenario(state with { Stacks = state.Stacks.SetItem(hero.Id, upgraded).Add(escort.Id, escort) });
+        GameModel gameModel = LoadScenario(state with { Stacks = state.Stacks.SetItem(hero.Id, planter).Add(escort.Id, escort) });
 
         (GameViewModel gameViewModel, GameView window) = Initialize(sb, BaseWidth, BaseHeight);
 
@@ -2158,15 +2159,15 @@ public sealed class VisualTests
         WorldScreenViewModel viewModel = new(gameModel, gameViewModel, new RandomProvider(0));
         gameViewModel.ShowScreen(viewModel);
 
-        WorldScreenView view = await WaitForWorldAsync(window);
+        await WaitForWorldAsync(window);
 
         await viewModel.HandleMapClickAsync(new WorldPosition(10, 14), null, 1);
-        view.Camera.LookAt(WorldTransform.ToWorldPoint(new WorldPosition(4, 6)));
 
         await CaptureAsync(window);
 
-        Button socket = window.GetVisualDescendants().OfType<Button>().Where(button => button.Classes.Contains("wheel")).Skip(2).First();
-        window.MouseMove(Assert.NotNull(socket.TranslatePoint(new Point(23, 23), window)));
+        ItemsControl actions = window.GetVisualDescendants().OfType<ItemsControl>().First(control => control.Classes.Contains("world-stack-card-stack-actions") && control.IsEffectivelyVisible);
+        Button socket = actions.GetVisualDescendants().OfType<Button>().Skip(2).First();
+        window.MouseMove(Assert.NotNull(socket.TranslatePoint(new Point(19, 19), window)));
 
         await CaptureAsync(window, "hover");
     }

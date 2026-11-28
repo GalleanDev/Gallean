@@ -271,6 +271,9 @@
     <Style Selector="^ StackPanel.world-stack-card-actions">
       <Setter Property="Margin" Value="0,-15,0,0" />
     </Style>
+    <Style Selector="^ StackPanel.world-stack-card-actions.stack-actions">
+      <Setter Property="Margin" Value="0,-59,0,0" />
+    </Style>
   </Style>
 
   <Style Selector="Ellipse.plate-texture">
@@ -364,10 +367,20 @@
 
   <Style Selector="StackPanel.world-stack-card-actions">
     <Setter Property="Margin" Value="0,-24,0,0" />
-    <Setter Property="Orientation" Value="Horizontal" />
     <Setter Property="Spacing" Value="6" />
     <Setter Property="HorizontalAlignment" Value="Center" />
     <Setter Property="VerticalAlignment" Value="Top" />
+  </Style>
+  <Style Selector="StackPanel.world-stack-card-actions.stack-actions">
+    <Setter Property="Margin" Value="0,-68,0,0" />
+  </Style>
+  <Style Selector="StackPanel.world-stack-card-action-row">
+    <Setter Property="Orientation" Value="Horizontal" />
+    <Setter Property="Spacing" Value="6" />
+    <Setter Property="HorizontalAlignment" Value="Center" />
+  </Style>
+  <Style Selector="ItemsControl.world-stack-card-stack-actions">
+    <Setter Property="ClipToBounds" Value="False" />
   </Style>
   <Style Selector="Button.socket.world.card">
     <Setter Property="Width" Value="38" />
@@ -398,95 +411,6 @@
   <Style Selector="StackPanel.world-caption local|OutlinedTextBlock.world-caption">
     <Setter Property="Margin" Value="0" />
     <Setter Property="VerticalAlignment" Value="Center" />
-  </Style>
-
-  <Style Selector="local|HoverItemsControl.world-wheel">
-    <Setter Property="Margin" Value="0,0,0,96" />
-    <Setter Property="IsVisible" Value="False" />
-    <Setter Property="Opacity" Value="0" />
-    <Setter Property="ClipToBounds" Value="False" />
-    <Setter Property="Transitions">
-      <Transitions>
-        <DoubleTransition Property="Opacity" Duration="0:0:0.2" Easing="CubicEaseOut" />
-      </Transitions>
-    </Setter>
-    <Setter Property="ItemsPanel">
-      <ItemsPanelTemplate>
-        <local:ArcPanel />
-      </ItemsPanelTemplate>
-    </Setter>
-    <Setter Property="Template">
-      <ControlTemplate>
-        <Panel UseLayoutRounding="True">
-          <local:ArcTrack ItemCount="{TemplateBinding ItemCount}"
-                          Fill="{StaticResource HudPlateBrush}"
-                          Stroke="{StaticResource HudPlateBorderBrush}"
-                          Shadow="{StaticResource HudPlateShadowBrush}" />
-          <ItemsPresenter ItemsPanel="{TemplateBinding ItemsPanel}" />
-          <local:AnchorPanel Classes="world-caption-anchor">
-            <ContentControl Content="{TemplateBinding HoveredItem}">
-              <ContentControl.ContentTemplate>
-                <DataTemplate x:DataType="local:WorldActionWheelItemViewModel">
-                  <local:OutlinedTextBlock Classes="world-caption" Text="{Binding Label}" />
-                </DataTemplate>
-              </ContentControl.ContentTemplate>
-            </ContentControl>
-          </local:AnchorPanel>
-        </Panel>
-      </ControlTemplate>
-    </Setter>
-  </Style>
-  <Style Selector="local|HoverItemsControl.world-wheel.open">
-    <Setter Property="IsVisible" Value="True" />
-    <Setter Property="Opacity" Value="1" />
-  </Style>
-  <Style Selector="local|HoverItemsControl.world-wheel[ItemCount=0]">
-    <Setter Property="IsVisible" Value="False" />
-  </Style>
-  <Style Selector="local|HoverItemsControl.world-wheel /template/ local|ArcPanel">
-    <Setter Property="Radius" Value="96" />
-    <Setter Property="ItemAngle" Value="30" />
-    <Setter Property="Spread" Value="0" />
-    <Setter Property="Transitions">
-      <Transitions>
-        <DoubleTransition Property="Spread" Duration="0:0:0.28" Easing="CubicEaseOut" />
-      </Transitions>
-    </Setter>
-  </Style>
-  <Style Selector="local|HoverItemsControl.world-wheel.open /template/ local|ArcPanel">
-    <Setter Property="Spread" Value="1" />
-  </Style>
-  <Style Selector="local|HoverItemsControl.world-wheel /template/ local|ArcTrack">
-    <Setter Property="Padding" Value="5" />
-    <Setter Property="Radius" Value="96" />
-    <Setter Property="ItemAngle" Value="30" />
-    <Setter Property="Spread" Value="0" />
-    <Setter Property="Transitions">
-      <Transitions>
-        <DoubleTransition Property="Spread" Duration="0:0:0.28" Easing="CubicEaseOut" />
-      </Transitions>
-    </Setter>
-  </Style>
-  <Style Selector="local|HoverItemsControl.world-wheel.open /template/ local|ArcTrack">
-    <Setter Property="Spread" Value="1" />
-  </Style>
-
-  <Style Selector="Button.socket.world.wheel">
-    <Setter Property="Width" Value="46" />
-    <Setter Property="Height" Value="46" />
-    <Setter Property="RenderTransform" Value="none" />
-    <Setter Property="Transitions">
-      <Transitions>
-        <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.12" Easing="CubicEaseOut" />
-      </Transitions>
-    </Setter>
-  </Style>
-  <Style Selector="Button.socket.world.wheel:pointerover">
-    <Setter Property="RenderTransform" Value="scale(1.12)" />
-  </Style>
-  <Style Selector="Button.socket.world.wheel local|IconVisual">
-    <Setter Property="Width" Value="22" />
-    <Setter Property="Height" Value="22" />
   </Style>
 
   <Style Selector="Panel.world-minimap">

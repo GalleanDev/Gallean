@@ -121,10 +121,8 @@ internal sealed partial class WorldScreenViewModel :
     public partial bool IsFastForward { get; private set; }
 
     [ObservableProperty]
-    public partial WorldActionWheelViewModel? ActionWheel { get; private set; }
-
-    [ObservableProperty]
-    public partial bool IsActionWheelVisible { get; private set; }
+    [NotifyCanExecuteChangedFor(nameof(ActivateStackActionCommand))]
+    public partial WorldStackActionsViewModel? StackActions { get; private set; }
 
     [ObservableProperty]
     public partial bool IsInBattle { get; private set; }
@@ -1368,7 +1366,6 @@ internal sealed partial class WorldScreenViewModel :
         UpdateHoverTarget();
         UpdateCursorType();
         UpdateEndTurnHighlighted();
-        UpdateActionWheelVisible();
         OpenSpellbookCommand.NotifyCanExecuteChanged();
         SelectStackItemCommand.NotifyCanExecuteChanged();
         SelectPreviousStackCommand.NotifyCanExecuteChanged();
@@ -1522,20 +1519,17 @@ internal sealed partial class WorldScreenViewModel :
 
         if (selected is not null)
         {
-            ActionWheel = WorldActionWheelViewModel.TryCreate(WorldState, selected, GameModel.Definitions, GameModel.Stats);
+            ICommandResult<WorldCommandError, WorldEvent, WorldGetRodInfoCommand.Result> rodInfo =
+                GameModel.World.DryRunCommand(new WorldGetRodInfoCommand(selected.Id));
+
+            StackActions = WorldStackActionsViewModel.Create(WorldState, selected, GameModel.Definitions, GameModel.Stats, rodInfo.Data);
         }
         else
         {
-            ActionWheel = null;
+            StackActions = null;
         }
 
-        UpdateActionWheelVisible();
         UpdateStackItems(stacks);
-    }
-
-    private void UpdateActionWheelVisible()
-    {
-        IsActionWheelVisible = ActionWheel is not null && IsActive && !IsBusy;
     }
 
     private void UpdateEndTurnHighlighted()
@@ -1608,12 +1602,25 @@ internal sealed partial class WorldScreenViewModel :
         }
     }
 
-    [RelayCommand(CanExecute = nameof(CanDispatchCommand))]
+    [RelayCommand(CanExecute = nameof(CanActivateStackAction))]
     private async Task ActivateStackActionAsync(WorldStackAction action)
     {
         ClearSelectedAction();
 
         await action.Accept(this);
+    }
+
+    private bool CanActivateStackAction(WorldStackAction? action)
+    {
+        if (action is not null && StackActions is not null)
+        {
+            if (CanDispatchCommand())
+            {
+                return StackActions.Items.Any(item => item.Action == action && item.IsAvailable);
+            }
+        }
+
+        return false;
     }
 
     async Task IWorldStackActionVisitor<Task>.Visit(WorldStackAction.Exchange action)

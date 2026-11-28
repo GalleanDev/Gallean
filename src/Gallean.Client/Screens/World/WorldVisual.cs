@@ -173,6 +173,12 @@ internal sealed partial class WorldVisual : AbstractAnimatedVisual
 
                 e.Handled = true;
             }
+            else if (GetHotkeyStackAction(e.Key, e.KeyModifiers) is { } matches)
+            {
+                ActivateStackAction(matches);
+
+                e.Handled = true;
+            }
         }
     }
 
@@ -185,6 +191,22 @@ internal sealed partial class WorldVisual : AbstractAnimatedVisual
             if (ViewModel.SelectStackItemCommand.CanExecute(stackId))
             {
                 ViewModel.SelectStackItemCommand.Execute(stackId);
+            }
+        }
+    }
+
+    private void ActivateStackAction(Func<WorldStackAction, bool> matches)
+    {
+        WorldStackActionsViewModel? actions = ViewModel.StackActions;
+
+        if (actions is not null)
+        {
+            foreach (WorldStackActionItemViewModel item in actions.Items)
+            {
+                if (matches(item.Action) && ViewModel.ActivateStackActionCommand.CanExecute(item.Action))
+                {
+                    ViewModel.ActivateStackActionCommand.Execute(item.Action);
+                }
             }
         }
     }
@@ -206,6 +228,18 @@ internal sealed partial class WorldVisual : AbstractAnimatedVisual
             (Key.U or Key.J, KeyModifiers.None) => [ViewModel.OpenQuestCommand],
             (Key.P, KeyModifiers.None) => [ViewModel.OpenStackCommand],
             _ => []
+        };
+    }
+
+    private static Func<WorldStackAction, bool>? GetHotkeyStackAction(Key key, KeyModifiers modifiers)
+    {
+        return (key, modifiers) switch
+        {
+            (Key.X, KeyModifiers.None) => action => action is WorldStackAction.Exchange,
+            (Key.L, KeyModifiers.None) => action => action is WorldStackAction.LearnAbility,
+            (Key.R, KeyModifiers.None) => action => action is WorldStackAction.CreateRod,
+            (Key.R, KeyModifiers.Shift) => action => action is WorldStackAction.DestroyRod,
+            _ => null
         };
     }
 

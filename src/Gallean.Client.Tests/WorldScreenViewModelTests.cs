@@ -6690,7 +6690,7 @@ public sealed class WorldScreenViewModelTests
     }
 
     [Test]
-    public async Task ActionWheelTest()
+    public async Task StackActionsTest()
     {
         WorldMap map = TestHelpers.SimpleMap(8, 8);
 
@@ -6755,14 +6755,16 @@ public sealed class WorldScreenViewModelTests
         gameViewModel.ShowScreen(world);
         world.CompleteGameStart();
 
-        Assert.That(world.ActionWheel, Is.Null);
+        Assert.That(world.StackActions, Is.Null);
 
         await world.HandleMapClickAsync(new WorldPosition(5, 5), null, 1);
 
-        Assert.That(world.ActionWheel, Is.EqualTo(new WorldActionWheelViewModel(
-            new WorldPosition(5, 5),
-            [new WorldActionWheelItemViewModel("Learn a new ability (1)", IconMoniker.LearnAbility, IsHighlighted: true, new WorldStackAction.LearnAbility(stack.Id))])));
-        Assert.That(world.IsActionWheelVisible, Is.True);
+        Assert.That(world.StackActions, Is.EqualTo(new WorldStackActionsViewModel(
+            [
+                new WorldStackActionItemViewModel("Learn a new ability (1)", IconMoniker.LearnAbility, "L", IsAvailable: true, IsHighlighted: true, new WorldStackAction.LearnAbility(stack.Id)),
+                new WorldStackActionItemViewModel("Plant rod", IconMoniker.PlantRod, "R", IsAvailable: false, IsHighlighted: false, new WorldStackAction.CreateRod(stack.Id)),
+                new WorldStackActionItemViewModel("Destroy rod", IconMoniker.DestroyRod, "Shift+R", IsAvailable: false, IsHighlighted: false, new WorldStackAction.DestroyRod(stack.Id))
+            ])));
         Assert.That(world.InspectStackCommand.CanExecute(null), Is.True);
 
         await world.ActivateStackActionCommand.ExecuteAsync(new WorldStackAction.CreateRod(stack.Id));
@@ -6782,11 +6784,7 @@ public sealed class WorldScreenViewModelTests
 
         LeaderUpgradeViewModel upgradeScreen = Assert.IsOfType<LeaderUpgradeViewModel>(gameViewModel.TopScreen);
 
-        Assert.That(world.IsActionWheelVisible, Is.False);
-
         gameViewModel.CloseScreen(upgradeScreen);
-
-        Assert.That(world.IsActionWheelVisible, Is.True);
 
         world.InspectStackCommand.Execute(null);
 
@@ -6799,11 +6797,15 @@ public sealed class WorldScreenViewModelTests
     }
 
     [Test]
-    public async Task ActionWheelRodTest()
+    public async Task StackActionsRodTest()
     {
         WorldMap map = TestHelpers.SimpleMap(8, 8);
 
-        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Human, map);
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Human, map) with
+        {
+            Resources = new WorldResourceSet(150, 0, 0, 0, 0, 0)
+        };
+        WorldPlayer enemy = TestHelpers.SimplePlayer(new WorldPlayerId(2), WorldRace.Undead, map);
 
         UnitDefinition leaderDefinition = TestHelpers.SimpleLeaderDefinition(
                 TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
@@ -6834,6 +6836,14 @@ public sealed class WorldScreenViewModelTests
                 stackDefinitions,
                 [(new WorldUnit(new WorldUnitId("outside-leader"), leaderDefinition.Id, 100, 0, leaderDefinition.Level, [], null, false), GridPosition.FrontBottom)]),
             movementPoints: 20);
+        WorldStack nearRod = TestHelpers.SimpleStack(
+            new WorldStackId("NearRod"),
+            player.Id,
+            new WorldPosition(6, 2),
+            TestHelpers.StackUnitGrid(
+                stackDefinitions,
+                [(new WorldUnit(new WorldUnitId("rod-leader"), leaderDefinition.Id, 100, 0, leaderDefinition.Level, [], null, false), GridPosition.FrontBottom)]),
+            movementPoints: 20);
         WorldStack inCity = TestHelpers.SimpleStack(
             new WorldStackId("InCity"),
             player.Id,
@@ -6848,10 +6858,14 @@ public sealed class WorldScreenViewModelTests
             .WithDefinition(leaderDefinition)
             .WithDefinition(cityDefinition)
             .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithDefinition(TestHelpers.SimpleLord(enemy.LordId, enemy.Race, LordCategory.Warrior))
             .WithPlayer(player)
+            .WithPlayer(enemy)
             .WithCity(city)
+            .WithRod(new WorldRod(new WorldRodId("rod"), enemy.Id, new WorldPosition(6, 1)))
             .WithSubrace(TestHelpers.NeutralSubrace)
             .WithStack(outside)
+            .WithStack(nearRod)
             .WithStack(inCity)
             .BuildSession();
 
@@ -6863,20 +6877,34 @@ public sealed class WorldScreenViewModelTests
 
         await world.HandleMapClickAsync(new WorldPosition(1, 1), null, 1);
 
-        Assert.That(world.ActionWheel, Is.EqualTo(new WorldActionWheelViewModel(
-            new WorldPosition(1, 1),
+        Assert.That(world.StackActions, Is.EqualTo(new WorldStackActionsViewModel(
             [
-                new WorldActionWheelItemViewModel("Plant rod", IconMoniker.PlantRod, IsHighlighted: false, new WorldStackAction.CreateRod(outside.Id)),
-                new WorldActionWheelItemViewModel("Destroy rod", IconMoniker.DestroyRod, IsHighlighted: false, new WorldStackAction.DestroyRod(outside.Id))
+                new WorldStackActionItemViewModel("Plant rod", IconMoniker.PlantRod, "R", IsAvailable: true, IsHighlighted: false, new WorldStackAction.CreateRod(outside.Id)),
+                new WorldStackActionItemViewModel("Destroy rod", IconMoniker.DestroyRod, "Shift+R", IsAvailable: false, IsHighlighted: false, new WorldStackAction.DestroyRod(outside.Id))
+            ])));
+        Assert.That(world.ActivateStackActionCommand.CanExecute(new WorldStackAction.CreateRod(outside.Id)), Is.True);
+        Assert.That(world.ActivateStackActionCommand.CanExecute(new WorldStackAction.DestroyRod(outside.Id)), Is.False);
+        Assert.That(world.ActivateStackActionCommand.CanExecute(new WorldStackAction.Exchange(outside.Id)), Is.False);
+
+        await world.HandleMapClickAsync(new WorldPosition(6, 2), null, 1);
+
+        Assert.That(world.StackActions, Is.EqualTo(new WorldStackActionsViewModel(
+            [
+                new WorldStackActionItemViewModel("Plant rod", IconMoniker.PlantRod, "R", IsAvailable: false, IsHighlighted: false, new WorldStackAction.CreateRod(nearRod.Id)),
+                new WorldStackActionItemViewModel("Destroy rod", IconMoniker.DestroyRod, "Shift+R", IsAvailable: true, IsHighlighted: true, new WorldStackAction.DestroyRod(nearRod.Id))
             ])));
 
         await world.HandleMapClickAsync(new WorldPosition(5, 5), null, 1);
 
-        Assert.That(world.ActionWheel, Is.Null);
+        Assert.That(world.StackActions, Is.EqualTo(new WorldStackActionsViewModel(
+            [
+                new WorldStackActionItemViewModel("Plant rod", IconMoniker.PlantRod, "R", IsAvailable: false, IsHighlighted: false, new WorldStackAction.CreateRod(inCity.Id)),
+                new WorldStackActionItemViewModel("Destroy rod", IconMoniker.DestroyRod, "Shift+R", IsAvailable: false, IsHighlighted: false, new WorldStackAction.DestroyRod(inCity.Id))
+            ])));
     }
 
     [Test]
-    public async Task ActionWheelThiefTest()
+    public async Task StackActionsThiefTest()
     {
         WorldMap map = TestHelpers.SimpleMap(3, 3);
 
@@ -6908,8 +6936,7 @@ public sealed class WorldScreenViewModelTests
 
         await world.HandleMapClickAsync(thiefStack.Position, null, 1);
 
-        Assert.That(world.ActionWheel, Is.Null);
-        Assert.That(world.IsActionWheelVisible, Is.False);
+        Assert.That(world.StackActions, Is.EqualTo(new WorldStackActionsViewModel([])));
         Assert.That(world.InspectStackCommand.CanExecute(null), Is.True);
     }
 
@@ -6979,7 +7006,7 @@ public sealed class WorldScreenViewModelTests
 
         world.SelectStackItemCommand.Execute(ready.Id);
 
-        Assert.That(world.ActionWheel, Is.Null);
+        Assert.That(world.StackActions, Is.EqualTo(new WorldStackActionsViewModel([])));
 
         await world.HandleMapClickAsync(new WorldPosition(1, 0), null, 1);
         await world.HandleMapClickAsync(new WorldPosition(1, 0), null, 1);
@@ -6988,19 +7015,18 @@ public sealed class WorldScreenViewModelTests
             "Exhausted | unit-event-portrait/leader | name | level 1 | 0 / 2 | - | - | -",
             "Ready | unit-event-portrait/leader | name | level 1 | 0 / 2 | selected | - | -"
         ]));
-        Assert.That(world.ActionWheel, Is.EqualTo(new WorldActionWheelViewModel(
-            new WorldPosition(1, 0),
+        Assert.That(world.StackActions, Is.EqualTo(new WorldStackActionsViewModel(
             [
-                new WorldActionWheelItemViewModel("Exchange", IconMoniker.Exchange, IsHighlighted: false, new WorldStackAction.Exchange(ready.Id))
+                new WorldStackActionItemViewModel("Exchange", IconMoniker.Exchange, "X", IsAvailable: true, IsHighlighted: true, new WorldStackAction.Exchange(ready.Id))
             ])));
-        Assert.That(world.IsActionWheelVisible, Is.False);
+        Assert.That(world.ActivateStackActionCommand.CanExecute(new WorldStackAction.Exchange(ready.Id)), Is.False);
         Assert.That(world.StackItems, Is.EqualTo(items).Using<WorldStackItemViewModel>(ReferenceEquals));
         Assert.That(world.IsEndTurnHighlighted, Is.False);
 
         world.CompleteAnimation();
 
         Assert.That(world.IsEndTurnHighlighted, Is.True);
-        Assert.That(world.IsActionWheelVisible, Is.True);
+        Assert.That(world.ActivateStackActionCommand.CanExecute(new WorldStackAction.Exchange(ready.Id)), Is.True);
     }
 
     [Test]
@@ -7284,7 +7310,7 @@ public sealed class WorldScreenViewModelTests
 
         world.SelectStackItemCommand.Execute(stack.Id);
 
-        Assert.That(world.ActionWheel, Is.Null);
+        Assert.That(world.StackActions, Is.EqualTo(new WorldStackActionsViewModel([])));
 
         world.InspectStackCommand.Execute(null);
 

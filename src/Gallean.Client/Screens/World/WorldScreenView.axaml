@@ -82,23 +82,6 @@
     <local:WorldVisual x:Name="World" IsHitboxOverlayVisible="{Binding Game.DevTools.IsHitboxOverlayEnabled}" />
 
     <Panel Classes="hud" Classes.battle="{Binding IsInBattle}" Classes.inactive="{Binding !IsActive}">
-      <local:AnchorPanel x:Name="ActionWheelAnchor" UseLayoutRounding="False">
-        <local:HoverItemsControl Classes="world-wheel cached"
-                                 Classes.open="{Binding IsActionWheelVisible}"
-                                 ItemsSource="{Binding ActionWheel.Items}">
-          <local:HoverItemsControl.ItemTemplate>
-            <DataTemplate x:DataType="local:WorldActionWheelItemViewModel">
-              <Button Classes="socket world wheel"
-                      Classes.highlighted="{Binding IsHighlighted}"
-                      Command="{Binding #Screen.((local:WorldScreenViewModel)DataContext).ActivateStackActionCommand}"
-                      CommandParameter="{Binding Action}">
-                <local:IconVisual Moniker="{Binding Icon}" />
-              </Button>
-            </DataTemplate>
-          </local:HoverItemsControl.ItemTemplate>
-        </local:HoverItemsControl>
-      </local:AnchorPanel>
-
       <StackPanel x:Name="Nav"
                   Classes="cached pill-group"
                   Orientation="Horizontal"
@@ -338,52 +321,85 @@
                     </Border>
                   </Panel>
                 </Button>
-                <StackPanel Classes="world-stack-card-actions" IsVisible="{Binding IsSelected}">
-                  <Panel>
-                    <Button x:Name="InspectButton"
-                            Classes="socket world card"
-                            Command="{Binding #Screen.((local:WorldScreenViewModel)DataContext).InspectStackCommand}">
-                      <local:IconVisual Moniker="Stack" />
-                    </Button>
-                    <local:AnchorPanel Classes="world-caption-anchor" IsVisible="{Binding #InspectButton.IsPointerOver}">
-                      <StackPanel Classes="world-caption">
-                        <local:OutlinedTextBlock Classes="world-caption" Text="{local:Text 'Inspect'}" />
-                        <Border Classes="keycap">
-                          <TextBlock Text="{local:Text 'T'}" />
-                        </Border>
-                      </StackPanel>
-                    </local:AnchorPanel>
-                  </Panel>
-                  <Panel>
-                    <Button x:Name="ContinueButton"
-                            Classes="socket world card"
-                            Command="{Binding #Screen.((local:WorldScreenViewModel)DataContext).ContinuePathCommand}">
-                      <local:IconVisual Moniker="ChevronsRight" />
-                    </Button>
-                    <local:AnchorPanel Classes="world-caption-anchor" IsVisible="{Binding #ContinueButton.IsPointerOver}">
-                      <StackPanel Classes="world-caption">
-                        <local:OutlinedTextBlock Classes="world-caption" Text="{local:Text 'Continue'}" />
-                        <Border Classes="keycap">
-                          <TextBlock Text="{local:Text 'M'}" />
-                        </Border>
-                      </StackPanel>
-                    </local:AnchorPanel>
-                  </Panel>
-                  <Panel>
-                    <Button x:Name="FinishButton"
-                            Classes="socket world card"
-                            Command="{Binding #Screen.((local:WorldScreenViewModel)DataContext).FinishStackCommand}">
-                      <local:IconVisual Moniker="Check" />
-                    </Button>
-                    <local:AnchorPanel Classes="world-caption-anchor" IsVisible="{Binding #FinishButton.IsPointerOver}">
-                      <StackPanel Classes="world-caption">
-                        <local:OutlinedTextBlock Classes="world-caption" Text="{local:Text 'Done'}" />
-                        <Border Classes="keycap">
-                          <TextBlock Text="{local:Text 'Enter'}" />
-                        </Border>
-                      </StackPanel>
-                    </local:AnchorPanel>
-                  </Panel>
+                <StackPanel Classes="world-stack-card-actions"
+                            Classes.stack-actions="{Binding #Screen.((local:WorldScreenViewModel)DataContext).StackActions.HasItems, FallbackValue=False}"
+                            IsVisible="{Binding IsSelected}">
+                  <ItemsControl Classes="world-stack-card-stack-actions"
+                                IsVisible="{Binding #Screen.((local:WorldScreenViewModel)DataContext).StackActions.HasItems, FallbackValue=False}"
+                                ItemsSource="{Binding #Screen.((local:WorldScreenViewModel)DataContext).StackActions.Items}">
+                    <ItemsControl.ItemsPanel>
+                      <ItemsPanelTemplate>
+                        <StackPanel Classes="world-stack-card-action-row" />
+                      </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                      <DataTemplate x:DataType="local:WorldStackActionItemViewModel">
+                        <Panel x:Name="ActionSlot" Background="Transparent">
+                          <Button Classes="socket world card"
+                                  Classes.highlighted="{Binding IsHighlighted}"
+                                  Command="{Binding #Screen.((local:WorldScreenViewModel)DataContext).ActivateStackActionCommand}"
+                                  CommandParameter="{Binding Action}">
+                            <local:IconVisual Moniker="{Binding Icon}" />
+                          </Button>
+                          <local:AnchorPanel Classes="world-caption-anchor" IsVisible="{Binding #ActionSlot.IsPointerOver}">
+                            <StackPanel Classes="world-caption">
+                              <local:OutlinedTextBlock Classes="world-caption" Text="{Binding Label}" />
+                              <Border Classes="keycap">
+                                <TextBlock Text="{Binding Hotkey}" />
+                              </Border>
+                            </StackPanel>
+                          </local:AnchorPanel>
+                        </Panel>
+                      </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                  </ItemsControl>
+                  <StackPanel Classes="world-stack-card-action-row">
+                    <Panel>
+                      <Button x:Name="InspectButton"
+                              Classes="socket world card"
+                              Command="{Binding #Screen.((local:WorldScreenViewModel)DataContext).InspectStackCommand}">
+                        <local:IconVisual Moniker="Stack" />
+                      </Button>
+                      <local:AnchorPanel Classes="world-caption-anchor" IsVisible="{Binding #InspectButton.IsPointerOver}">
+                        <StackPanel Classes="world-caption">
+                          <local:OutlinedTextBlock Classes="world-caption" Text="{local:Text 'Inspect'}" />
+                          <Border Classes="keycap">
+                            <TextBlock Text="{local:Text 'T'}" />
+                          </Border>
+                        </StackPanel>
+                      </local:AnchorPanel>
+                    </Panel>
+                    <Panel>
+                      <Button x:Name="ContinueButton"
+                              Classes="socket world card"
+                              Command="{Binding #Screen.((local:WorldScreenViewModel)DataContext).ContinuePathCommand}">
+                        <local:IconVisual Moniker="ChevronsRight" />
+                      </Button>
+                      <local:AnchorPanel Classes="world-caption-anchor" IsVisible="{Binding #ContinueButton.IsPointerOver}">
+                        <StackPanel Classes="world-caption">
+                          <local:OutlinedTextBlock Classes="world-caption" Text="{local:Text 'Continue'}" />
+                          <Border Classes="keycap">
+                            <TextBlock Text="{local:Text 'M'}" />
+                          </Border>
+                        </StackPanel>
+                      </local:AnchorPanel>
+                    </Panel>
+                    <Panel>
+                      <Button x:Name="FinishButton"
+                              Classes="socket world card"
+                              Command="{Binding #Screen.((local:WorldScreenViewModel)DataContext).FinishStackCommand}">
+                        <local:IconVisual Moniker="Check" />
+                      </Button>
+                      <local:AnchorPanel Classes="world-caption-anchor" IsVisible="{Binding #FinishButton.IsPointerOver}">
+                        <StackPanel Classes="world-caption">
+                          <local:OutlinedTextBlock Classes="world-caption" Text="{local:Text 'Done'}" />
+                          <Border Classes="keycap">
+                            <TextBlock Text="{local:Text 'Enter'}" />
+                          </Border>
+                        </StackPanel>
+                      </local:AnchorPanel>
+                    </Panel>
+                  </StackPanel>
                 </StackPanel>
               </Panel>
             </DataTemplate>

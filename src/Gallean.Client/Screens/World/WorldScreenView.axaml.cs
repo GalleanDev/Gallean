@@ -1,4 +1,3 @@
-using System.ComponentModel;
 using Avalonia;
 using Avalonia.Animation;
 using Avalonia.Animation.Easings;
@@ -133,12 +132,6 @@ internal sealed partial class WorldScreenView : UserControl
         WorldScreenViewModel viewModel = ViewModel;
         viewModel.ObjectiveChanged += OnObjectiveChanged;
         cleanup.Add(new ActionDisposable(() => viewModel.ObjectiveChanged -= OnObjectiveChanged));
-        viewModel.PropertyChanged += OnViewModelPropertyChanged;
-        cleanup.Add(new ActionDisposable(() => viewModel.PropertyChanged -= OnViewModelPropertyChanged));
-        Camera.Changed += UpdateActionWheelAnchor;
-        cleanup.Add(new ActionDisposable(() => Camera.Changed -= UpdateActionWheelAnchor));
-
-        UpdateActionWheelAnchor();
     }
 
     protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
@@ -150,26 +143,6 @@ internal sealed partial class WorldScreenView : UserControl
 
         cleanupList?.Dispose();
         cleanupList = null;
-    }
-
-    private void OnViewModelPropertyChanged(object? sender, PropertyChangedEventArgs e)
-    {
-        if (e.PropertyName is nameof(WorldScreenViewModel.ActionWheel))
-        {
-            UpdateActionWheelAnchor();
-        }
-    }
-
-    private void UpdateActionWheelAnchor()
-    {
-        WorldActionWheelViewModel? wheel = ViewModel.ActionWheel;
-
-        if (wheel is not null)
-        {
-            Point point = WorldTransform.ToWorldPoint(wheel.Position).Transform(Camera.GetViewMatrix());
-
-            ActionWheelAnchor.Anchor = new RelativePoint(point, RelativeUnit.Absolute);
-        }
     }
 
     private void OnObjectiveChanged()
