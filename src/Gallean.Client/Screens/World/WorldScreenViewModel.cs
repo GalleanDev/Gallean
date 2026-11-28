@@ -596,7 +596,7 @@ internal sealed partial class WorldScreenViewModel :
         SetCursor(cursor with { HoverTile = null, HoverTarget = null, HoverObject = null });
     }
 
-    [RelayCommand(CanExecute = nameof(CanDispatchCommand))]
+    [RelayCommand(CanExecute = nameof(CanSelectStackItem))]
     private void SelectStackItem(WorldStackId stackId)
     {
         if (WorldState.Stacks.TryGetValue(stackId, out WorldStack? stack))
@@ -607,6 +607,18 @@ internal sealed partial class WorldScreenViewModel :
             }
 
             FocusStack(stack);
+        }
+    }
+
+    private bool CanSelectStackItem()
+    {
+        if (IsBusy)
+        {
+            return IsPlayingOwnSpellCast();
+        }
+        else
+        {
+            return true;
         }
     }
 
@@ -629,7 +641,7 @@ internal sealed partial class WorldScreenViewModel :
 
     private bool CanSelectPreviousStack()
     {
-        if (IsBusy)
+        if (!CanSelectStackItem())
         {
             return false;
         }
@@ -650,7 +662,7 @@ internal sealed partial class WorldScreenViewModel :
 
     private bool CanSelectNextStack()
     {
-        if (IsBusy)
+        if (!CanSelectStackItem())
         {
             return false;
         }
@@ -817,17 +829,22 @@ internal sealed partial class WorldScreenViewModel :
     {
         if (IsBusy)
         {
-            return eventQueue.PlayingEntry switch
-            {
-                Entry.SpellCast cast => cast.CasterId == ViewPlayerId,
-                Entry.GlobalSpellCast cast => cast.CasterId == ViewPlayerId,
-                _ => false
-            };
+            return IsPlayingOwnSpellCast();
         }
         else
         {
             return true;
         }
+    }
+
+    private bool IsPlayingOwnSpellCast()
+    {
+        return eventQueue.PlayingEntry switch
+        {
+            Entry.SpellCast cast => cast.CasterId == ViewPlayerId,
+            Entry.GlobalSpellCast cast => cast.CasterId == ViewPlayerId,
+            _ => false
+        };
     }
 
     [RelayCommand(CanExecute = nameof(CanDispatchCommand))]
@@ -1320,6 +1337,9 @@ internal sealed partial class WorldScreenViewModel :
         UpdateEndTurnHighlighted();
         UpdateActionWheelVisible();
         OpenSpellbookCommand.NotifyCanExecuteChanged();
+        SelectStackItemCommand.NotifyCanExecuteChanged();
+        SelectPreviousStackCommand.NotifyCanExecuteChanged();
+        SelectNextStackCommand.NotifyCanExecuteChanged();
 
         if (eventQueue.IsIdle)
         {
