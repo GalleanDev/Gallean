@@ -36,6 +36,7 @@ public sealed partial class AssetCache<TContent>(
     private readonly Lock locker = new();
     private readonly LinkedList<Entry> recent = [];
     private long evictableSize;
+    private long totalSize;
     private bool disposed;
 
     public int Count
@@ -64,6 +65,7 @@ public sealed partial class AssetCache<TContent>(
             entries.Clear();
             recent.Clear();
             evictableSize = 0;
+            totalSize = 0;
         }
     }
 
@@ -131,6 +133,7 @@ public sealed partial class AssetCache<TContent>(
             LinkedListNode<Entry> node = recent.AddFirst(entry);
             entries[key] = node;
             evictableSize += entrySize;
+            totalSize += entrySize;
 
             Lease? pinned = Pin(node);
             Evict();
@@ -161,7 +164,7 @@ public sealed partial class AssetCache<TContent>(
                 }
             }
 
-            if (evictableSize > sizeLimit)
+            if (totalSize > sizeLimit)
             {
                 Evict();
             }
@@ -191,7 +194,7 @@ public sealed partial class AssetCache<TContent>(
 
     private void Evict()
     {
-        while (evictableSize > sizeLimit)
+        while (totalSize > sizeLimit && evictableSize > 0)
         {
             LinkedListNode<Entry>? node = recent.Last;
 
@@ -208,6 +211,7 @@ public sealed partial class AssetCache<TContent>(
             recent.Remove(node);
             entries.Remove(node.Value.Key);
             evictableSize -= node.Value.Size;
+            totalSize -= node.Value.Size;
             DisposeContent(node.Value);
         }
     }

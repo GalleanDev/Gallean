@@ -87,13 +87,14 @@ public sealed class AssetCacheTests
         AcquireAndRelease(cache, 2);
         AcquireAndRelease(cache, 3);
 
-        Assert.That(cache.Count, Is.EqualTo(3));
+        Assert.That(cache.Count, Is.EqualTo(2));
 
+        AcquireAndRelease(cache, 1);
         AcquireAndRelease(cache, 2);
-        AcquireAndRelease(cache, 3);
 
-        Assert.That(loader.LoadCount(Key(2)), Is.EqualTo(1));
-        Assert.That(loader.LoadCount(Key(3)), Is.EqualTo(1));
+        Assert.That(loader.LoadCount(Key(1)), Is.EqualTo(1));
+        Assert.That(loader.LoadCount(Key(2)), Is.EqualTo(2));
+        Assert.That(held.Value.Disposed, Is.False);
 
         held.Dispose();
     }
@@ -114,8 +115,10 @@ public sealed class AssetCacheTests
         Assert.That(cache.Count, Is.EqualTo(2));
 
         AcquireAndRelease(cache, 1);
+        AcquireAndRelease(cache, 2);
 
-        Assert.That(loader.LoadCount(Key(1)), Is.EqualTo(2));
+        Assert.That(loader.LoadCount(Key(1)), Is.EqualTo(1));
+        Assert.That(loader.LoadCount(Key(2)), Is.EqualTo(2));
     }
 
     [Test]
@@ -130,14 +133,16 @@ public sealed class AssetCacheTests
 
         AcquireAndRelease(cache, 3);
 
-        Assert.That(cache.Count, Is.EqualTo(3));
+        Assert.That(cache.Count, Is.EqualTo(2));
 
         first.Dispose();
         second.Dispose();
 
         Assert.That(cache.Count, Is.EqualTo(1));
 
-        Assert.That(loader.LoadCount(Key(3)), Is.EqualTo(1));
+        AcquireAndRelease(cache, 2);
+
+        Assert.That(loader.LoadCount(Key(2)), Is.EqualTo(1));
     }
 
     [Test]
@@ -297,5 +302,31 @@ public sealed class AssetCacheTests
 
         Assert.That(heldContent.Disposed, Is.True);
         Assert.That(cache.Count, Is.EqualTo(2));
+    }
+
+    [Test]
+    public void PinEvictionTest()
+    {
+        TestLoader loader = new(contentSize: 100);
+        using AssetCache<TestContent> cache = new(sizeLimit: 200, loader.Load, Measure, Dispose);
+
+        AcquireAndRelease(cache, 1);
+        AcquireAndRelease(cache, 2);
+
+        AssetCache<TestContent>.Lease third = Assert.NotNull(cache.Acquire(Key(3)));
+        AssetCache<TestContent>.Lease fourth = Assert.NotNull(cache.Acquire(Key(4)));
+
+        Assert.That(cache.Count, Is.EqualTo(2));
+
+        third.Dispose();
+        fourth.Dispose();
+
+        AcquireAndRelease(cache, 3);
+        AcquireAndRelease(cache, 4);
+        AcquireAndRelease(cache, 1);
+
+        Assert.That(loader.LoadCount(Key(1)), Is.EqualTo(2));
+        Assert.That(loader.LoadCount(Key(3)), Is.EqualTo(1));
+        Assert.That(loader.LoadCount(Key(4)), Is.EqualTo(1));
     }
 }
