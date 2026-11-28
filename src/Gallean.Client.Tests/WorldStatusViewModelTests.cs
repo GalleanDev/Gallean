@@ -1,3 +1,4 @@
+using Gallean.Common;
 using Gallean.Engine;
 using Gallean.Engine.Tests;
 
@@ -38,14 +39,30 @@ public sealed class WorldStatusViewModelTests
             CapitalIncome: new WorldResourceSet(100, 0, 0, 50, 0, 0),
             ResourceNodesIncome: new WorldResourceSet(50, 0, 0, 0, 0, 0));
 
-        WorldStatusViewModel status = WorldStatusViewModel.Create(state, human.Id, playerInfo, null);
+        WorldGetTerrainInfoCommand.Result terrainInfo = new([
+            new WorldGetTerrainInfoCommand.PlayerTerrain(undead.Id, WorldRace.Undead, 12),
+            new WorldGetTerrainInfoCommand.PlayerTerrain(human.Id, WorldRace.Human, 40)
+        ]);
+
+        WorldStatusViewModel status = WorldStatusViewModel.Create(
+            state,
+            human.Id,
+            playerInfo,
+            terrainInfo,
+            TestGameDefinitionProvider.Empty,
+            TestGameTextProvider.Instance,
+            null);
 
         WorldStatusViewModel expected = new(
             human.Id,
             "Turn 7",
             new AssetSpriteKey.LordFace(WorldRace.Human, 0, IsLarge: false),
             new ResourceSetViewModel(new WorldResourceSet(250, 1, 2, 3, 4, 5), ResourceSetProjection.All),
-            new WorldIncomeViewModel(playerInfo));
+            new WorldIncomeViewModel(playerInfo),
+            new WorldTerrainViewModel([
+                new WorldTerrainRowViewModel(new AssetSpriteKey.CityShield(WorldRace.Undead, IsCapital: true), "Undead Hordes", 12, IsViewPlayer: false),
+                new WorldTerrainRowViewModel(new AssetSpriteKey.CityShield(WorldRace.Human, IsCapital: true), "Empire", 40, IsViewPlayer: true)
+            ]));
 
         Assert.That(status, Is.EqualTo(expected));
     }

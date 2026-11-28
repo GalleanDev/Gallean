@@ -7,12 +7,16 @@ internal sealed record WorldStatusViewModel(
     string TurnText,
     AssetSpriteKey.LordFace PortraitKey,
     ResourceSetViewModel Resources,
-    WorldIncomeViewModel Income)
+    WorldIncomeViewModel Income,
+    WorldTerrainViewModel Terrain)
 {
     public static WorldStatusViewModel Create(
         WorldState state,
         WorldPlayerId playerId,
         WorldGetPlayerInfoCommand.Result playerInfo,
+        WorldGetTerrainInfoCommand.Result terrainInfo,
+        IGameDefinitionProvider definitions,
+        IGameTextProvider texts,
         WorldStatusViewModel? previous)
     {
         WorldPlayer player = state.Players[playerId];
@@ -22,7 +26,8 @@ internal sealed record WorldStatusViewModel(
             Tr("Turn {0}", state.TurnInfo.TurnNumber),
             new AssetSpriteKey.LordFace(player.Race, player.FaceVariant.Value, false),
             CreateResources(player, previous),
-            new WorldIncomeViewModel(playerInfo));
+            new WorldIncomeViewModel(playerInfo),
+            WorldTerrainViewModel.Create(state, terrainInfo, playerId, definitions, texts));
     }
 
     private static ResourceSetViewModel CreateResources(WorldPlayer player, WorldStatusViewModel? previous)

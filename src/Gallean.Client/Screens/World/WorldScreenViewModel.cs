@@ -1943,7 +1943,24 @@ internal sealed partial class WorldScreenViewModel :
 
     private void UpdateStatus()
     {
-        Status = WorldStatusViewModel.Create(WorldState, ViewPlayerId, playerInfo, Status);
+        WorldGetTerrainInfoCommand.Result terrainInfo = ResolveTerrainInfo();
+
+        Status = WorldStatusViewModel.Create(WorldState, ViewPlayerId, playerInfo, terrainInfo, GameModel.Definitions, GameModel.Texts, Status);
+    }
+
+    private WorldGetTerrainInfoCommand.Result ResolveTerrainInfo()
+    {
+        ICommandResult<WorldCommandError, WorldEvent, WorldGetTerrainInfoCommand.Result> result =
+            GameModel.World.DryRunCommand(new WorldGetTerrainInfoCommand());
+
+        if (result.Failed)
+        {
+            return new WorldGetTerrainInfoCommand.Result([]);
+        }
+        else
+        {
+            return result.Data;
+        }
     }
 
     private WorldGetPlayerInfoCommand.Result ResolvePlayerInfo()
