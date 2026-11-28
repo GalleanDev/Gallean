@@ -69,6 +69,7 @@ internal sealed class ViewDataTemplate : IDataTemplate
             UnitDetailsViewModel => new UnitDetailsView(),
             UnitPurchaseViewModel => new UnitPurchaseView(),
             UpdatePromptViewModel => new UpdatePromptView(),
+            VictoryVideoScreenViewModel => new VictoryVideoScreenView(),
             WorldScreenViewModel world => new WorldScreenView(world.GameModel.Definitions, world.GameModel.Scenario, world.Game.DevTools.Diagnostics),
             _ => throw new NotSupportedException()
         };

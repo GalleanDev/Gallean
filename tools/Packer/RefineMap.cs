@@ -934,6 +934,7 @@ internal static class RefineMap
             AssetAnimationKey.BattleUnitAura aura => BattleUnitAuras.Contains(aura),
             AssetAnimationKey.BattleUnitShadow => true,
             AssetAnimationKey.BriefingVideo => false,
+            AssetAnimationKey.VictoryVideo => false,
             AssetAnimationKey.Capital => true,
             AssetAnimationKey.BattleBackgroundOverlay => true,
             AssetAnimationKey.CapitalBackgroundOverlay => true,

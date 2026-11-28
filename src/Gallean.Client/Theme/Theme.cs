@@ -279,6 +279,11 @@ internal static class Theme
         public static Color ObjectiveShadowColor { get; } = Color.FromArgb(150, 255, 176, 88);
     }
 
+    public static class VictoryVideo
+    {
+        public static Color BackdropColor { get; } = Color.FromRgb(0, 0, 0);
+    }
+
     public static class TabBar
     {
         public static Color BackgroundColor { get; } = Color.FromRgb(25, 21, 18);

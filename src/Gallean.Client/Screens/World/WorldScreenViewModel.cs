@@ -1467,7 +1467,7 @@ internal sealed partial class WorldScreenViewModel :
             music = new AssetSoundKey.BriefingMusic();
         }
 
-        Game.OpenScreen(new GameEndedScreenViewModel(
+        GameEndedScreenViewModel gameEnded = new(
             isVictory,
             GameModel.Texts.GetScenarioText(infoTexts.Name),
             GameModel.Texts.GetScenarioText(debriefingTextId),
@@ -1475,7 +1475,9 @@ internal sealed partial class WorldScreenViewModel :
             MenuBackgroundViewModel.TryCreateRaceSelection(race),
             ScreenMusic.Tracks(MusicQueue.Create([music], isLooping: false)),
             Game,
-            canContinueCampaign: isVictory && GameModel.Scenario.Definition.NextScenarioId is not null));
+            canContinueCampaign: isVictory && GameModel.Scenario.Definition.NextScenarioId is not null);
+
+        Game.OpenGameEndedScreen(gameEnded, new ScenarioId(GameModel.ScenarioId));
     }
 
     private bool CanDispatchCommand()

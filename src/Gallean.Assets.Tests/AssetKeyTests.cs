@@ -92,6 +92,7 @@ public sealed class AssetKeyTests
             Assert.That(new RaceSelectionBackground(WorldRace.Heretic).CanonicalId, Is.EqualTo("race-selection-background/heretic"));
             Assert.That(new RaceSelectionBackgroundOverlay(WorldRace.Undead, 1).CanonicalId, Is.EqualTo("race-selection-background-overlay/undead/1"));
             Assert.That(new BriefingVideo(new ScenarioId("S108SC0000")).CanonicalId, Is.EqualTo("briefing-video/s108sc0000"));
+            Assert.That(new VictoryVideo(new ScenarioId("S099SC0000")).CanonicalId, Is.EqualTo("victory-video/s099sc0000"));
             Assert.That(new CityShield(WorldRace.Undead, IsCapital: false).CanonicalId, Is.EqualTo("city-shield/city/undead"));
             Assert.That(new CityShield(WorldRace.Neutral, IsCapital: false).CanonicalId, Is.EqualTo("city-shield/city/neutral"));
             Assert.That(new CityShield(WorldRace.Elf, IsCapital: true).CanonicalId, Is.EqualTo("city-shield/capital/elf"));
@@ -255,6 +256,7 @@ public sealed class AssetKeyTests
     {
         Assert.That(new MenuMusic { Language = Language.German }.CanonicalId, Is.EqualTo("menu-music@de"));
         Assert.That(new BriefingVoice(new ScenarioId("S108SC0000")) { Language = Language.Russian }.CanonicalId, Is.EqualTo("briefing-voice/s108sc0000@ru"));
+        Assert.That(new VictoryVoice(new ScenarioId("S099SC0000")) { Language = Language.German }.CanonicalId, Is.EqualTo("victory-voice/s099sc0000@de"));
         Assert.That(new StackUnitResponse(new UnitDefinitionId("G000UU0001"), 2) { Language = Language.English }.CanonicalId, Is.EqualTo("stack-unit-response/g000uu0001/2@en"));
         Assert.That(new AssetSoundKey.BattleEffect.Heal { Language = Language.Czech }.CanonicalId, Is.EqualTo("battle-effect-sound-heal@cs"));
     }
@@ -323,6 +325,7 @@ public sealed class AssetKeyTests
             Assert.That(AssetAnimationKey.Parse("capital/captured/dwarf", null), Is.EqualTo(new Capital(WorldRace.Dwarf, IsCaptured: true)));
             Assert.That(AssetAnimationKey.Parse("capital-building/g000bb0023", null), Is.EqualTo(new CapitalBuilding(new WorldPlayerBuildingDefinitionId("G000BB0023"))));
             Assert.That(AssetAnimationKey.Parse("briefing-video/s108sc0000", null), Is.EqualTo(new BriefingVideo(new ScenarioId("S108SC0000"))));
+            Assert.That(AssetAnimationKey.Parse("victory-video/s099sc0000", null), Is.EqualTo(new VictoryVideo(new ScenarioId("S099SC0000"))));
             Assert.That(AssetAnimationKey.Parse("ruin/intact/4", null), Is.EqualTo(new Ruin(IsLooted: false, 4)));
             Assert.That(AssetAnimationKey.Parse("water-landmark/g000mg0004", null), Is.EqualTo(new WaterLandmark(new WorldLandmarkDefinitionId("G000MG0004"))));
             Assert.That(AssetAnimationKey.Parse("site-shadow/merchant/1", null), Is.EqualTo(new SiteShadow(SiteType.Merchant, 1)));
@@ -350,6 +353,7 @@ public sealed class AssetKeyTests
             Assert.That(AssetSoundKey.Parse("ambient-ruin/3", null), Is.EqualTo(new AmbientRuin(3)));
             Assert.That(AssetSoundKey.Parse("menu-music@de", null), Is.EqualTo(new MenuMusic { Language = Language.German }));
             Assert.That(AssetSoundKey.Parse("briefing-voice/s108sc0000@ru", null), Is.EqualTo(new BriefingVoice(new ScenarioId("S108SC0000")) { Language = Language.Russian }));
+            Assert.That(AssetSoundKey.Parse("victory-voice/s099sc0000", null), Is.EqualTo(new VictoryVoice(new ScenarioId("S099SC0000"))));
             Assert.That(AssetKey.Parse("stack-unit-response/g000uu0001/2@en", null), Is.EqualTo(new StackUnitResponse(new UnitDefinitionId("G000UU0001"), 2) { Language = Language.English }));
         }
     }

@@ -40,6 +40,7 @@ internal static class RefinePromptMap
             AssetAnimationKey.BattleUnitAura => null,
             AssetAnimationKey.BattleUnitShadow => null,
             AssetAnimationKey.BriefingVideo => null,
+            AssetAnimationKey.VictoryVideo => null,
             AssetAnimationKey.Capital => null,
             AssetAnimationKey.CapitalBackgroundOverlay => null,
             AssetAnimationKey.CapitalBuilding building when CapitalBuildings.Contains(building) => new RefinePrompt(new RefinePromptId(building.CanonicalId), []),

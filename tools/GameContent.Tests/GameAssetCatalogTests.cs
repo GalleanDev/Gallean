@@ -304,6 +304,7 @@ public sealed class GameAssetCatalogTests
             "sound turn-start optional 1",
             "sound unit-purchase optional 1",
             "sound victory-music optional 2",
+            "sound victory-voice optional 2",
             "sound world-battle-start optional 1",
             "sound world-music optional 11",
             "sound world-spell-cast optional 2",

@@ -57,4 +57,9 @@ internal abstract partial class AbstractScreenViewModel : ObservableObject, IDis
     {
         Host?.Close(this);
     }
+
+    protected void ReplaceSelf(AbstractScreenViewModel replacement)
+    {
+        Host?.Replace(this, replacement);
+    }
 }

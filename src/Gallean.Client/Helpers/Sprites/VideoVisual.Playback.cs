@@ -13,5 +13,6 @@ internal sealed partial class VideoVisual
         public int FrameIndex { get; set; } = -1;
         public PixelSize? FrameSize { get; set; }
         public bool IsLoading { get; set; }
+        public bool IsEnded { get; set; }
     }
 }

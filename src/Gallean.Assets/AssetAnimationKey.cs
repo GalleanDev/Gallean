@@ -582,6 +582,22 @@ public closed record AssetAnimationKey : AssetImageKey, IParsable<AssetAnimation
         }
     }
 
+    public sealed record VictoryVideo(ScenarioId ScenarioId) : AssetAnimationKey
+    {
+        internal const string Category = "victory-video";
+
+        public override string CanonicalId => $"{Category}/{Token(ScenarioId)}";
+
+        internal static VictoryVideo? Parse(IReadOnlyList<string> tokens)
+        {
+            return tokens switch
+            {
+                [string scenarioId] => new VictoryVideo(new ScenarioId(scenarioId)),
+                _ => null
+            };
+        }
+    }
+
     public sealed record CapitalBuilding(WorldPlayerBuildingDefinitionId BuildingId) : AssetAnimationKey
     {
         internal const string Category = "capital-building";
@@ -928,6 +944,7 @@ public closed record AssetAnimationKey : AssetImageKey, IParsable<AssetAnimation
             [MainMenuBackgroundOverlay.Category] = MainMenuBackgroundOverlay.Parse,
             [RaceSelectionBackgroundOverlay.Category] = RaceSelectionBackgroundOverlay.Parse,
             [BriefingVideo.Category] = BriefingVideo.Parse,
+            [VictoryVideo.Category] = VictoryVideo.Parse,
             [CapitalBuilding.Category] = CapitalBuilding.Parse,
             [Ruin.Category] = Ruin.Parse,
             [Landmark.Category] = Landmark.Parse,

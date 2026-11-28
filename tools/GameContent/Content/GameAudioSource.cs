@@ -8,6 +8,7 @@ namespace GameContent;
 internal sealed partial class GameAudioSource(
     GameMusicSource? music,
     GameMusicSource? briefingVoices,
+    GameMusicSource? videos,
     GameUnitSoundsSource? sounds,
     GameDatabase database)
 {
@@ -149,9 +150,11 @@ internal sealed partial class GameAudioSource(
         {
             AssetSoundKey.VictoryMusic victoryKey = new(scenarioId);
             AssetSoundKey.BriefingVoice voiceKey = new(scenarioId);
+            AssetSoundKey.VictoryVoice victoryVoiceKey = new(scenarioId);
 
             yield return OptionalSound(victoryKey, source => source.Audio.GetVictoryMusic(victoryKey.ScenarioId));
             yield return OptionalSound(voiceKey, source => source.Audio.GetBriefingVoice(voiceKey.ScenarioId));
+            yield return OptionalSound(victoryVoiceKey, source => source.Audio.GetVictoryVoice(victoryVoiceKey.ScenarioId));
         }
 
         foreach (WorldRace race in Enum.GetValues<WorldRace>())
@@ -336,8 +339,46 @@ internal sealed partial class GameAudioSource(
 
     private static AssetSound? GetBriefingVideoSound(GameMusicSource briefingVoices, string video)
     {
-        string name = Audio.BriefingVideo(video);
-        AssetSound? sound = PickVariant(briefingVoices.GetMusic([name]), variant: 0);
+        AssetSound? sound = GetVideoSound(briefingVoices, video);
+
+        if (sound is null)
+        {
+            return null;
+        }
+
+        return WithVoiceStartInfo(sound, Audio.Video(video));
+    }
+
+    private AssetSound? GetVictoryVoice(ScenarioId scenarioId)
+    {
+        AssetSound? winSound = GetVideoSound(briefingVoices, database.VictoryVideos, scenarioId);
+
+        if (winSound is not null)
+        {
+            return winSound;
+        }
+        else
+        {
+            return GetVideoSound(videos, database.ConclusionVideos, scenarioId);
+        }
+    }
+
+    private static AssetSound? GetVideoSound(
+        GameMusicSource? files,
+        IReadOnlyDictionary<ScenarioId, string> videos,
+        ScenarioId scenarioId)
+    {
+        if (files is null || !videos.TryGetValue(scenarioId, out string? video))
+        {
+            return null;
+        }
+
+        return GetVideoSound(files, video);
+    }
+
+    private static AssetSound? GetVideoSound(GameMusicSource files, string video)
+    {
+        AssetSound? sound = PickVariant(files.GetMusic([Audio.Video(video)]), variant: 0);
 
         if (sound is null)
         {
@@ -352,7 +393,7 @@ internal sealed partial class GameAudioSource(
             return null;
         }
 
-        return WithVoiceStartInfo(sound with { Data = AssetStream.FromBytes(wave) }, name);
+        return sound with { Data = AssetStream.FromBytes(wave) };
     }
 
     private static AssetSound WithVoiceStartInfo(AssetSound voice, string name)

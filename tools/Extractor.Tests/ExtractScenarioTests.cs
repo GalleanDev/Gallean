@@ -354,7 +354,7 @@ public sealed class ExtractScenarioTests
         CampaignDatabase campaignDb = CampaignDatabaseLoader.Load(Path.Combine(output, "Campaign"));
 
         Assert.That(campaignDb.Campaigns.Values, Is.EqualTo([
-            new Db.Campaign(new Db.Id("C000CC0200"), Db.RaceType.Undead, "X000TAE200", Skirmish: false, CanImport: true)
+            new Db.Campaign(new Db.Id("C000CC0200"), Db.RaceType.Undead, Conclusion: null, "X000TAE200", Skirmish: false, CanImport: true)
         ]));
         Assert.That(campaignDb.CampaignScenarios, Is.EqualTo([
             new Db.CampaignScenario(new Db.Id("C000CC0200"), 1, new Db.ScenarioId("S200SC0000"), "DEFAULT", "DEFWIN", "DEFLOSE", "GENBRIEF"),

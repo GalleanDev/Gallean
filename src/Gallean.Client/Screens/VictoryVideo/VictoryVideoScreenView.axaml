@@ -1,0 +1,21 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:Gallean.Client"
+             x:Class="Gallean.Client.VictoryVideoScreenView"
+             x:DataType="local:VictoryVideoScreenViewModel">
+
+  <UserControl.KeyBindings>
+    <KeyBinding Gesture="Enter" Command="{Binding ContinueCommand}" />
+    <KeyBinding Gesture="Space" Command="{Binding ContinueCommand}" />
+  </UserControl.KeyBindings>
+
+  <Grid Background="{StaticResource VictoryVideoBackdropBrush}" local:Backdrop.CloseCommand="{Binding ContinueCommand}">
+    <local:VideoVisual AnimationKey="{Binding Video}"
+                       Rate="{x:Static local:AnimationRate.Video}"
+                       EndedCommand="{Binding ContinueCommand}"
+                       Stretch="Uniform"
+                       Grain="0.05"
+                       IsHitTestVisible="False" />
+  </Grid>
+
+</UserControl>

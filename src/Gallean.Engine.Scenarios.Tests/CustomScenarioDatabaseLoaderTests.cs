@@ -8,7 +8,7 @@ public sealed class CustomScenarioDatabaseLoaderTests
     public void LoadScenarioTest()
     {
         CampaignDatabase campaignDatabase = CampaignDatabaseLoader.Create(
-            [new Db.Campaign(new Db.Id("C000CC0001"), Db.RaceType.Neutral, "X000TAE000", Skirmish: true, CanImport: true)],
+            [new Db.Campaign(new Db.Id("C000CC0001"), Db.RaceType.Neutral, Conclusion: null, "X000TAE000", Skirmish: true, CanImport: true)],
             [new Db.CampaignScenario(new Db.Id("C000CC0001"), 7, new Db.ScenarioId("S200SC0000"), "DEFAULT", "DEFWIN", "DEFLOSE", "GENBRIEF")]);
 
         using FileStream stream = File.OpenRead(TestScenarios.GreywaterCrossingPath);
@@ -66,7 +66,7 @@ public sealed class CustomScenarioDatabaseLoaderTests
                 O: false)
         ]));
         Assert.That(customCampaignDatabase.Campaigns.Values, Is.EqualTo([
-            new Db.Campaign(new Db.Id("C000CC0001"), Db.RaceType.Neutral, "X000TAE000", Skirmish: true, CanImport: true)
+            new Db.Campaign(new Db.Id("C000CC0001"), Db.RaceType.Neutral, Conclusion: null, "X000TAE000", Skirmish: true, CanImport: true)
         ]));
         Assert.That(customCampaignDatabase.CampaignScenarios, Is.EqualTo([
             new Db.CampaignScenario(new Db.Id("C000CC0001"), 7, new Db.ScenarioId("S200SC0000"), "DEFAULT", "DEFWIN", "DEFLOSE", "GENBRIEF"),
@@ -79,7 +79,7 @@ public sealed class CustomScenarioDatabaseLoaderTests
     {
         GlobalDatabaseIndex globalDatabase = GlobalDatabaseLoader.LoadIndex(RiseOfTheElves.GlobalDatabasePath);
         CampaignDatabase campaignDatabase = CampaignDatabaseLoader.Create(
-            [new Db.Campaign(new Db.Id("C000CC0001"), Db.RaceType.Neutral, "X000TAE000", Skirmish: true, CanImport: true)],
+            [new Db.Campaign(new Db.Id("C000CC0001"), Db.RaceType.Neutral, Conclusion: null, "X000TAE000", Skirmish: true, CanImport: true)],
             [new Db.CampaignScenario(new Db.Id("C000CC0001"), 7, new Db.ScenarioId("S200SC0000"), "DEFAULT", "DEFWIN", "DEFLOSE", "GENBRIEF")]);
 
         using MemoryStream stream = new(TestCampaignArchiveBuilder.Build("The Greywater Chronicle", "Gallean Contributors", new Db.Id("G000RR0003"), [
@@ -352,8 +352,8 @@ public sealed class CustomScenarioDatabaseLoaderTests
                 ExMapTurn3: 0)
         ]));
         Assert.That(customCampaignDatabase.Campaigns.Values, Is.EqualTo([
-            new Db.Campaign(new Db.Id("C000CC0001"), Db.RaceType.Neutral, "X000TAE000", Skirmish: true, CanImport: true),
-            new Db.Campaign(new Db.Id("C000CC0900"), Db.RaceType.Undead, "", Skirmish: false, CanImport: true)
+            new Db.Campaign(new Db.Id("C000CC0001"), Db.RaceType.Neutral, Conclusion: null, "X000TAE000", Skirmish: true, CanImport: true),
+            new Db.Campaign(new Db.Id("C000CC0900"), Db.RaceType.Undead, Conclusion: null, "", Skirmish: false, CanImport: true)
         ]));
         Assert.That(customCampaignDatabase.CampaignScenarios, Is.EqualTo([
             new Db.CampaignScenario(new Db.Id("C000CC0001"), 7, new Db.ScenarioId("S200SC0000"), "DEFAULT", "DEFWIN", "DEFLOSE", "GENBRIEF"),

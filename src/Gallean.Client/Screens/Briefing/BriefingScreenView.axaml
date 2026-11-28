@@ -45,7 +45,7 @@
     </ContentControl>
 
     <local:VideoVisual AnimationKey="{Binding Video}"
-                       Rate="{x:Static local:AnimationRate.BriefingVideo}"
+                       Rate="{x:Static local:AnimationRate.Video}"
                        StartTime="{Binding VideoStartTime}"
                        Stretch="UniformToFill"
                        Grain="0.05" />

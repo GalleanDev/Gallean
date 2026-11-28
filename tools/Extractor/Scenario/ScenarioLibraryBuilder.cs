@@ -158,7 +158,7 @@ internal sealed class ScenarioLibraryBuilder(
         Db.Id nameId = new($"X000TAE{campaignId.TypeIndex:X3}");
         Db.RaceType playRace = ReadRaceType(campaign.Header.PlayRaceId);
 
-        ScenarioTableWriter.AppendCampaigns(campaignDirectory, [new Db.Campaign(campaignId, playRace, nameId.Value, Skirmish: false, CanImport: true)]);
+        ScenarioTableWriter.AppendCampaigns(campaignDirectory, [new Db.Campaign(campaignId, playRace, Conclusion: null, nameId.Value, Skirmish: false, CanImport: true)]);
         ScenarioTableWriter.AppendTextGlobals(globalDirectory, [new Db.TextGlobal(nameId, campaign.Header.Name, Verified: false, Context: null)]);
 
         List<ScenarioLibraryEntry> entries = [];

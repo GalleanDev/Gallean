@@ -737,6 +737,36 @@ internal sealed partial class GameViewModel : ObservableObject, IDisposable
         }
     }
 
+    public void OpenGameEndedScreen(GameEndedScreenViewModel gameEnded, ScenarioId scenarioId)
+    {
+        AssetAnimationKey video = new AssetAnimationKey.VictoryVideo(scenarioId);
+
+        if (gameEnded.IsVictory && assets.GetOptionalAnimationMetadata(video) is not null)
+        {
+            AssetSoundKey? voice = TryGetVictoryVoice(scenarioId);
+
+            OpenScreen(new VictoryVideoScreenViewModel(video, voice, audioPlayer, gameEnded));
+        }
+        else
+        {
+            OpenScreen(gameEnded);
+        }
+    }
+
+    private AssetSoundKey? TryGetVictoryVoice(ScenarioId scenarioId)
+    {
+        AssetSoundKey key = new AssetSoundKey.VictoryVoice(scenarioId);
+
+        if (assets.GetOptionalStream(key) is not null)
+        {
+            return key;
+        }
+        else
+        {
+            return null;
+        }
+    }
+
     private AssetSoundKey? TryGetBriefingVoice(GameModel gameModel)
     {
         AssetSoundKey key = new AssetSoundKey.BriefingVoice(new ScenarioId(gameModel.ScenarioId));

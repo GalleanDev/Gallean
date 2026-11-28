@@ -282,6 +282,8 @@
     <GradientStop Offset="1" Color="{x:Static local:Theme+Briefing.BackdropFadeColor}" />
   </RadialGradientBrush>
 
+  <SolidColorBrush x:Key="VictoryVideoBackdropBrush" Color="{x:Static local:Theme+VictoryVideo.BackdropColor}" />
+
   <SolidColorBrush x:Key="TabBarBackgroundBrush" Color="{x:Static local:Theme+TabBar.BackgroundColor}" />
   <SolidColorBrush x:Key="TabBarBackgroundDarkBrush" Color="{x:Static local:Theme+TabBar.BackgroundDarkColor}" />
   <SolidColorBrush x:Key="TabBarTextBrush" Color="{x:Static local:Theme+TabBar.TextColor}" />

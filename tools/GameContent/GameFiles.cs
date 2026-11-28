@@ -11,5 +11,6 @@ public sealed record GameFiles(string Root)
     public string SoundsRoot => Path.Combine(Root, "Sounds");
     public string MusicRoot => Path.Combine(Root, "Music");
     public string BriefingRoot => Path.Combine(Root, "Briefing");
+    public string VideoRoot => Path.Combine(Root, "Video");
     public string ScenarioDataRoot => Path.Combine(Root, "ScenData");
 }

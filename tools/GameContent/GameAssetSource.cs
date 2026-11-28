@@ -43,6 +43,7 @@ public sealed class GameAssetSource : IAssetSource<ReadOnlyMemory<byte>>, IGameA
         GameGraphicsResolver graphicsResolver = new(database, units, battleUnits);
         GameMusicSource? musicSource = GameMusicSource.TryLoad(gameFiles.MusicRoot);
         GameMusicSource? briefingVoiceSource = GameMusicSource.TryLoad(gameFiles.BriefingRoot);
+        GameMusicSource? videoSource = GameMusicSource.TryLoad(gameFiles.VideoRoot);
         GameUnitSoundsSource? unitSoundsSource = GameUnitSoundsSource.TryLoad(gameFiles.SoundsRoot, cache);
 
         Terrain = new GameTerrainSource(ground, groundBorders, terrainObjects, animations, common);
@@ -56,7 +57,7 @@ public sealed class GameAssetSource : IAssetSource<ReadOnlyMemory<byte>>, IGameA
         Portraits = new GamePortraitSource(faces, events, lordFaces, thiefActions, graphicsResolver);
         Icons = new GameIconSource(iconSpells, iconBuildings, iconItems);
         Interfaces = new GameInterfaceSource(interfaceImages, SceneInterfaceExtractor.Load(Path.Combine(gameFiles.InterfaceRoot, "Interf.dlg")));
-        Audio = new GameAudioSource(musicSource, briefingVoiceSource, unitSoundsSource, database);
+        Audio = new GameAudioSource(musicSource, briefingVoiceSource, videoSource, unitSoundsSource, database);
 
         Descriptors = GameAssetCatalog.ListDescriptors(GameAssetInputs.Load(globalDatabase, scenarioDatabase));
 

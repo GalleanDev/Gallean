@@ -9,7 +9,7 @@ internal static class ScenarioRowWriter
         writer.WriteStartObject();
         writer.WriteString("CAMP_ID", row.CampaignId.Value);
         writer.WriteNumber("PLAY_RACE", (int)row.PlayRace);
-        writer.WriteNull("CONCLUSION");
+        writer.WriteString("CONCLUSION", row.Conclusion);
         writer.WriteString("NAME_ID", row.NameId);
         writer.WriteNull("DESC_ID");
         writer.WriteBoolean("SKIRMISH", row.Skirmish);

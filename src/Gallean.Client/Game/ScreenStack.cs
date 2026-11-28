@@ -83,6 +83,29 @@ internal sealed class ScreenStack(IAudioPlayer audioPlayer) : IDisposable
         }
     }
 
+    public void Replace(AbstractScreenViewModel screen, AbstractScreenViewModel replacement)
+    {
+        int index = screens.IndexOf(screen);
+
+        if (index >= 0)
+        {
+            using CleanupList removed = RemoveAbove(index, keep: null);
+
+            Attach(replacement);
+            PlayOpenSound(replacement);
+            OnChanged();
+        }
+        else
+        {
+            replacement.Dispose();
+
+            if (screen.Host is null)
+            {
+                screen.Dispose();
+            }
+        }
+    }
+
     private void Attach(AbstractScreenViewModel screen)
     {
         screen.AttachHost(this);

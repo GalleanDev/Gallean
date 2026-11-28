@@ -49,7 +49,7 @@ public static class CustomScenarioDatabaseLoader
 
         Db.Id campaignId = ScenarioSlots.GetCampaignId(ScenarioSlots.CampaignCustom);
         Db.RaceType playRace = GetRaceType(globalDatabase, campaign.Header.PlayRaceId);
-        Db.Campaign customCampaign = new(campaignId, playRace, NameId: string.Empty, Skirmish: false, CanImport: true);
+        Db.Campaign customCampaign = new(campaignId, playRace, Conclusion: null, NameId: string.Empty, Skirmish: false, CanImport: true);
 
         List<ScenarioFileTables> files = [];
         List<Db.CampaignScenario> campaignScenarios = [];

@@ -74,6 +74,7 @@ internal static class UpscaleMap
             AssetAnimationKey.BattleUnitAura => UpscalerType.Vsr,
             AssetAnimationKey.BattleUnitShadow => UpscalerType.Mosr,
             AssetAnimationKey.BriefingVideo => UpscalerType.Vsr,
+            AssetAnimationKey.VictoryVideo => UpscalerType.Vsr,
             AssetAnimationKey.Capital => UpscalerType.Mosr,
             AssetAnimationKey.BattleBackgroundOverlay => UpscalerType.Mosr,
             AssetAnimationKey.CapitalBackgroundOverlay => UpscalerType.Vsr,

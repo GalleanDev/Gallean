@@ -56,7 +56,8 @@ public sealed class UpscaleMapTests
             "LevelUp",
             "MainMenuBackgroundOverlay",
             "RaceSelectionBackgroundOverlay",
-            "Status"
+            "Status",
+            "VictoryVideo"
         ]));
     }
 

@@ -121,6 +121,7 @@ internal static class EnhancementMap
             AssetAnimationKey.BattleUnitAura => [EnhancementType.Upscale],
             AssetAnimationKey.BattleUnitShadow => [EnhancementType.Upscale],
             AssetAnimationKey.BriefingVideo => [EnhancementType.Upscale],
+            AssetAnimationKey.VictoryVideo => [EnhancementType.Upscale],
             AssetAnimationKey.Capital => [EnhancementType.Upscale],
             AssetAnimationKey.BattleBackgroundOverlay => [],
             AssetAnimationKey.CapitalBackgroundOverlay overlay when RefineMap.CanRefine(overlay) => [EnhancementType.Upscale, EnhancementType.Refine, EnhancementType.Alpha],

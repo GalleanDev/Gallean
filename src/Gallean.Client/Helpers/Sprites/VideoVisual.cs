@@ -1,3 +1,4 @@
+using System.Windows.Input;
 using Avalonia;
 using Avalonia.Media;
 
@@ -39,6 +40,9 @@ internal sealed partial class VideoVisual : AbstractAnimatedVisual
 
     [GeneratedStyledProperty]
     public partial double Grain { get; set; }
+
+    [GeneratedStyledProperty]
+    public partial ICommand? EndedCommand { get; set; }
 
     protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs e)
     {
@@ -112,6 +116,18 @@ internal sealed partial class VideoVisual : AbstractAnimatedVisual
         if (index != playback.FrameIndex && !playback.IsLoading)
         {
             LoadFrameAsync(playback, index).FileAndForget();
+        }
+
+        if (rateIndex >= playback.Metadata.FrameCount && !playback.IsEnded)
+        {
+            ICommand? command = EndedCommand;
+
+            playback.IsEnded = true;
+
+            if (command is not null && command.CanExecute(null))
+            {
+                command.Execute(null);
+            }
         }
     }
 

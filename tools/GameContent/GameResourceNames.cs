@@ -86,7 +86,7 @@ internal static class GameResourceNames
             return [$"{name}.WAV"];
         }
 
-        public static string BriefingVideo(string name)
+        public static string Video(string name)
         {
             return $"{name}.BIK";
         }
