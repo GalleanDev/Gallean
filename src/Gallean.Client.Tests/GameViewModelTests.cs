@@ -2752,6 +2752,13 @@ public sealed class GameViewModelTests
 
         VictoryVideoScreenViewModel victoryVideo = Assert.IsOfType<VictoryVideoScreenViewModel>(gameViewModel.TopScreen);
         Assert.That(victoryVideo.HasVoice, Is.False);
+        Assert.That(victoryVideo.IsSkipRequested, Is.False);
+
+        gameViewModel.EscapeCommand.Execute(null);
+
+        Assert.That(victoryVideo.IsSkipRequested, Is.True);
+        Assert.That(victoryVideo.IsOpen, Is.True);
+        Assert.That(gameViewModel.TopScreen, Is.SameAs(victoryVideo));
 
         gameViewModel.EscapeCommand.Execute(null);
 

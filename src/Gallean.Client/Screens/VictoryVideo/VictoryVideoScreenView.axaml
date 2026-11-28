@@ -5,17 +5,39 @@
              x:DataType="local:VictoryVideoScreenViewModel">
 
   <UserControl.KeyBindings>
-    <KeyBinding Gesture="Enter" Command="{Binding ContinueCommand}" />
-    <KeyBinding Gesture="Space" Command="{Binding ContinueCommand}" />
+    <KeyBinding Gesture="Enter" Command="{Binding SkipCommand}" />
+    <KeyBinding Gesture="Space" Command="{Binding SkipCommand}" />
   </UserControl.KeyBindings>
 
-  <Grid Background="{StaticResource VictoryVideoBackdropBrush}" local:Backdrop.CloseCommand="{Binding ContinueCommand}">
+  <UserControl.Styles>
+    <Style Selector="local|OutlinedTextBlock.skip-prompt">
+      <Setter Property="Opacity" Value="0" />
+      <Setter Property="Transitions">
+        <Transitions>
+          <DoubleTransition Property="Opacity" Duration="0:0:0.3" Easing="SineEaseInOut" />
+        </Transitions>
+      </Setter>
+    </Style>
+    <Style Selector="local|OutlinedTextBlock.skip-prompt.visible">
+      <Setter Property="Opacity" Value="0.8" />
+    </Style>
+  </UserControl.Styles>
+
+  <Grid Background="{StaticResource VictoryVideoBackdropBrush}" local:Backdrop.CloseCommand="{Binding SkipCommand}">
     <local:VideoVisual AnimationKey="{Binding Video}"
                        Rate="{x:Static local:AnimationRate.Video}"
                        EndedCommand="{Binding ContinueCommand}"
                        Stretch="Uniform"
                        Grain="0.05"
                        IsHitTestVisible="False" />
+
+    <local:OutlinedTextBlock Text="{local:Text 'Press again to skip'}"
+                             Classes="label skip-prompt"
+                             Classes.visible="{Binding IsSkipRequested}"
+                             HorizontalAlignment="Right"
+                             VerticalAlignment="Bottom"
+                             Margin="48,36"
+                             IsHitTestVisible="False" />
   </Grid>
 
 </UserControl>
