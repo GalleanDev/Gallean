@@ -198,27 +198,6 @@ public sealed class SettingsScreenViewModelTests
     }
 
     [Test]
-    public async Task ChangeBattlePositionTest()
-    {
-        using Sandbox sb = Sandbox.Create();
-
-        using GameViewModel gameViewModel = await CreateGameAsync(new TestAudioPlayer(), sb);
-
-        gameViewModel.OpenSettingsCommand.Execute(null);
-
-        SettingsScreenViewModel screen = Assert.IsOfType<SettingsScreenViewModel>(gameViewModel.TopScreen);
-        screen.BattlePosition = BattlePosition.Right;
-
-        gameViewModel.ToggleWindowedCommand.Execute(null);
-
-        Assert.That(screen.BattlePositions, Is.EqualTo([BattlePosition.Left, BattlePosition.Right]));
-        Assert.That(gameViewModel.Settings, Is.EqualTo(GameSettings.Create(70, 70, true, 100, 5, 10, BattleSpeed.Normal, UiSize.Normal, true, MovementSpeed.Normal, null, null, BattlePosition.Right, true)));
-        Assert.That(
-            await new GameSettingsStore(sb.GetPath("config")).TryLoadAsync(),
-            Is.EqualTo(GameSettings.Create(70, 70, true, 100, 5, 10, BattleSpeed.Normal, UiSize.Normal, true, MovementSpeed.Normal, null, null, BattlePosition.Right, true)));
-    }
-
-    [Test]
     public async Task ChangeAutoSaveLimitTest()
     {
         using Sandbox sb = Sandbox.Create();

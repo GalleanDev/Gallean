@@ -14,7 +14,6 @@ public sealed class ClientTextIndexTests
             "Audio",
             "Autosave",
             "Battle",
-            "Battle position",
             "Close",
             "Display",
             "Sound effects",
@@ -33,7 +32,6 @@ public sealed class ClientTextIndexTests
             "Settings",
             "Sound and music",
             "Speed",
-            "The side of the battlefield your units stand on.",
             "Windowed mode (F11)"
         ]));
     }
