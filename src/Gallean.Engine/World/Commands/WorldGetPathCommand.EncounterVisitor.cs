@@ -38,16 +38,7 @@ public sealed partial record WorldGetPathCommand
 
         public WorldPathEncounter? Visit(PathTraversalCalculator.Encounter.Site encounter, Context context)
         {
-            if (context.Profile.IsThief &&
-                encounter.CanBegin &&
-                ThiefCalculator.ResolveTarget(context.State, context.Engine, context.Stack.OwnerId, encounter.Position) is not null)
-            {
-                return new WorldPathEncounter.Thief(encounter.Position);
-            }
-            else
-            {
-                return new WorldPathEncounter.Site(encounter.Target.Id);
-            }
+            return new WorldPathEncounter.Site(encounter.Target.Id);
         }
 
         public WorldPathEncounter? Visit(PathTraversalCalculator.Encounter.StackBattle encounter, Context context)

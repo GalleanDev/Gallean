@@ -9,8 +9,9 @@ internal static partial class PathTraversalCalculator
         WorldStack stack,
         WorldPath path,
         WorldMovementCalculator.MovementProfile profile,
-        IGameDefinitionProvider definitions)
+        IEngineContext context)
     {
+        IGameDefinitionProvider definitions = context.Definitions;
         WorldPlan plan = WorldPlan.For(state);
 
         for (int i = 0; i < path.Positions.Length; i++)
@@ -45,7 +46,18 @@ internal static partial class PathTraversalCalculator
             WorldSite? traverseSite = plan.GetSiteAt(position);
             if (traverseSite is not null)
             {
-                return new TraversalInfo(approachPath, path.Skip(i), new Encounter.Site(traverseSite, canBegin));
+                Encounter encounter;
+
+                if (profile.IsThief && ThiefCalculator.ResolveTarget(state, context, stack.OwnerId, position) is not null)
+                {
+                    encounter = new Encounter.Thief(traverseSite.Entrance, canBegin);
+                }
+                else
+                {
+                    encounter = new Encounter.Site(traverseSite, canBegin);
+                }
+
+                return new TraversalInfo(approachPath, path.Skip(i), encounter);
             }
 
             WorldStack? interceptingStack = FindInterceptingStack(state, plan, stack, profile, position, definitions);
@@ -58,7 +70,7 @@ internal static partial class PathTraversalCalculator
                 {
                     int totalCost = approachPath.Cost + path.Segments[i].Cost;
 
-                    encounter = new Encounter.Thief(interceptingStack, totalCost < stack.MovementPoints);
+                    encounter = new Encounter.Thief(interceptingStack.Position, totalCost < stack.MovementPoints);
                 }
                 else
                 {

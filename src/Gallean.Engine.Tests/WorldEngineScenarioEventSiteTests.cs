@@ -657,8 +657,8 @@ public sealed class WorldEngineScenarioEventSiteTests
         engine.CheckCommand(
             new WorldMoveStackCommand(stack.Id, new WorldPosition(4, 4), AvoidBattles: false),
             [
-                new WorldStackMovingEvent(stack.Id, new WorldPosition(6, 6), new WorldPosition(5, 5), WorldStackDirection.North, 18, [], new WorldPosition(4, 4)),
-                new WorldStackMovedEvent(stack.Id, new WorldPosition(6, 6), new WorldPosition(5, 5), WorldStackDirection.North, 18, [], new WorldPosition(4, 4))
+                new WorldStackMovingEvent(stack.Id, new WorldPosition(6, 6), new WorldPosition(5, 5), WorldStackDirection.North, 18, [], null),
+                new WorldStackMovedEvent(stack.Id, new WorldPosition(6, 6), new WorldPosition(5, 5), WorldStackDirection.North, 18, [], null)
             ]);
 
         Assert.That(engine.State, Is.EqualTo(

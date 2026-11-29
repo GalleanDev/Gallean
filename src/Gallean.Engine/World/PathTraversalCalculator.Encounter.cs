@@ -12,7 +12,7 @@ internal static partial class PathTraversalCalculator
             }
         }
 
-        public sealed record Thief(WorldStack Stack, bool CanBegin) : Encounter(Stack.Position, CanBegin)
+        public sealed record Thief(WorldPosition Position, bool CanBegin) : Encounter(Position, CanBegin)
         {
             public override TResult Accept<TContext, TResult>(IEncounterVisitor<TContext, TResult> visitor, TContext context)
             {

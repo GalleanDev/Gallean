@@ -62,7 +62,7 @@ internal sealed partial class WorldAiPathfinding(IEngineContext context)
 
     public PathTraversalCalculator.TraversalInfo GetTraversalInfo(WorldState state, WorldStack stack, WorldPath path)
     {
-        return PathTraversalCalculator.Calculate(state, stack, path, GetMovementProfile(stack), context.Definitions);
+        return PathTraversalCalculator.Calculate(state, stack, path, GetMovementProfile(stack), context);
     }
 
     public IReadOnlyList<TargetPath> GetTargetPaths(WorldState state, WorldPathMap pathMap, IEnumerable<WorldAiTarget> targets)

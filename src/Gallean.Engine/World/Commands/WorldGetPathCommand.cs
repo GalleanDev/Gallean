@@ -45,7 +45,7 @@ public sealed partial record WorldGetPathCommand(
             return CommandResult.Fail(WorldCommandError.PathNotFound);
         }
 
-        PathTraversalCalculator.TraversalInfo traversal = PathTraversalCalculator.Calculate(state, stack, path, profile, context.Definitions);
+        PathTraversalCalculator.TraversalInfo traversal = PathTraversalCalculator.Calculate(state, stack, path, profile, context);
         WorldPathEncounter? encounter;
 
         if (traversal.Encounter is null)

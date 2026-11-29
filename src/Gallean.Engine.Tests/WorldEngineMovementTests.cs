@@ -3578,7 +3578,7 @@ public sealed class WorldEngineMovementTests
             [
                 new WorldPathSegment(new WorldPosition(5, 3), new WorldPosition(4, 4), 0, Turn: 0)
             ]),
-            new WorldPathEncounter.Site(site.Id))));
+            null)));
     }
 
     [Test]
@@ -4400,5 +4400,64 @@ public sealed class WorldEngineMovementTests
                 new WorldStackMovingEvent(stack.Id, new WorldPosition(4, 1), new WorldPosition(4, 0), WorldStackDirection.NorthEast, 8, [], null),
                 new WorldStackMovedEvent(stack.Id, new WorldPosition(4, 1), new WorldPosition(4, 0), WorldStackDirection.NorthEast, 8, [], null)
             ]);
+    }
+
+    [Test]
+    public void ThiefApproachSiteTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(7, 7);
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map);
+        UnitDefinition thief = TestHelpers.SimpleThiefDefinition();
+        WorldStack stack = TestHelpers.SimpleStack(
+            new WorldStackId("thief"),
+            player.Id,
+            new WorldPosition(6, 4),
+            TestHelpers.SingleUnitGrid(new WorldUnitId("thief"), thief),
+            movementPoints: 20);
+        WorldMerchantSite site = new(
+            new WorldSiteId("site"),
+            new WorldFootprint(new WorldPosition(2, 2), 3, 3),
+            Variant: new WorldObjectVariant(0),
+            TitleTextId: new ScenarioTextId("Title"),
+            GreetingTextId: new ScenarioTextId("Greeting"),
+            Items: [],
+            VisitorIds: [],
+            AiPriority: 3);
+
+        WorldEngine engine = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(thief)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithSubrace(TestHelpers.NeutralSubrace)
+            .WithStack(stack)
+            .WithSite(site)
+            .Build();
+
+        _ = engine.DispatchCommand(new WorldStartGameCommand());
+
+        engine.CheckCommand(
+            new WorldMoveStackCommand(stack.Id, site.Entrance, AvoidBattles: false),
+            [
+                new WorldStackMovingEvent(stack.Id, new WorldPosition(6, 4), new WorldPosition(5, 3), WorldStackDirection.North, 18, [], null),
+                new WorldStackMovedEvent(stack.Id, new WorldPosition(6, 4), new WorldPosition(5, 3), WorldStackDirection.North, 18, [], null)
+            ]);
+
+        Assert.That(engine.State, Is.EqualTo(
+            engine.State with
+            {
+                Stacks = engine.State.Stacks.SetItem(stack.Id, stack with
+                {
+                    Position = new WorldPosition(5, 3),
+                    Direction = WorldStackDirection.North,
+                    MovementPoints = 18
+                }),
+                Sites = ImmutableSortedDictionary<WorldSiteId, WorldSite>.Empty.Add(site.Id, site)
+            }));
+
+        engine.CheckCommand(
+            new WorldMoveStackCommand(stack.Id, site.Entrance, AvoidBattles: false),
+            []);
     }
 }

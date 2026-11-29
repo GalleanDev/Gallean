@@ -76,7 +76,7 @@ public closed partial record AbstractWorldMoveStackCommand(
             return WorldCommandResult.Fail(WorldCommandError.PathNotFound);
         }
 
-        PathTraversalCalculator.TraversalInfo traversal = PathTraversalCalculator.Calculate(state, stack, path, profile, context.Definitions);
+        PathTraversalCalculator.TraversalInfo traversal = PathTraversalCalculator.Calculate(state, stack, path, profile, context);
         ImmutableArray<WorldPosition> approach = traversal.Path.Positions;
 
         if (!approach.IsEmpty)
