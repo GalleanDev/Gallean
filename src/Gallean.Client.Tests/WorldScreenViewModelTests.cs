@@ -10202,4 +10202,211 @@ public sealed class WorldScreenViewModelTests
         Assert.That(loot.Text, Is.EqualTo("You found nothing."));
         Assert.That(loot.Items, Is.Empty);
     }
+
+    [Test]
+    public async Task HotseatAiBattleTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(3, 1);
+
+        UnitDefinition attackerDefinition = TestHelpers.SimpleUnitDefinition("attacker", maxHitpoints: 100, initiative: 50, damage: 50) with
+        {
+            Category = UnitCategory.Leader,
+            LeaderCategory = UnitLeaderCategory.Fighter,
+            Leadership = 6,
+            MovementPoints = 6
+        };
+        UnitDefinition defenderDefinition = TestHelpers.SimpleUnitDefinition("defender", maxHitpoints: 10, initiative: 60, damage: 5) with
+        {
+            Category = UnitCategory.Leader,
+            LeaderCategory = UnitLeaderCategory.Fighter,
+            Leadership = 6,
+            MovementPoints = 6
+        };
+        GlobalVariables globals = new() { BattleInitiativeVariance = 0, BattleDamageVariance = 0 };
+
+        WorldPlayer first = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Human, map);
+        WorldPlayer second = TestHelpers.SimplePlayer(new WorldPlayerId(2), WorldRace.Heretic, map);
+        WorldPlayer ai = TestHelpers.SimplePlayer(new WorldPlayerId(3), WorldRace.Undead, map) with { IsAi = true };
+
+        WorldStack aiStack = TestHelpers.SimpleStack(
+            new WorldStackId("AiStack"),
+            ai.Id,
+            new WorldPosition(1, 0),
+            new UnitGrid<WorldUnit>.Builder().Place(TestHelpers.SimpleUnit(new WorldUnitId("attacker"), attackerDefinition), GridPosition.FrontBottom, false).Build(),
+            movementPoints: 6);
+
+        WorldStack firstStack = TestHelpers.SimpleStack(
+            new WorldStackId("FirstStack"),
+            first.Id,
+            new WorldPosition(2, 0),
+            new UnitGrid<WorldUnit>.Builder().Place(TestHelpers.SimpleUnit(new WorldUnitId("defender"), defenderDefinition), GridPosition.FrontBottom, false).Build(),
+            movementPoints: 6);
+
+        (GameSession session, _) = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithGlobals(globals)
+            .WithTurnInfo(new WorldTurnInfo(1, second.Id))
+            .WithDefinition(attackerDefinition)
+            .WithDefinition(defenderDefinition)
+            .WithDefinition(TestHelpers.SimpleLord(first.LordId, first.Race, LordCategory.Warrior))
+            .WithPlayer(first)
+            .WithDefinition(TestHelpers.SimpleLord(second.LordId, second.Race, LordCategory.Warrior))
+            .WithPlayer(second)
+            .WithDefinition(TestHelpers.SimpleLord(ai.LordId, ai.Race, LordCategory.Warrior))
+            .WithPlayer(ai)
+            .WithSubrace(TestHelpers.NeutralSubrace)
+            .WithStack(aiStack)
+            .WithStack(firstStack)
+            .BuildSession();
+
+        GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
+
+        TestAssetProviderBuilder assetBuilder = new();
+        Sprite sprite = assetBuilder.CreateSprite(SKColors.Transparent, 80, 120);
+        Animation animation = assetBuilder.CreateAnimation(
+            new AssetAnimationMetadata(FrameCount: 1, Width: 80, Height: 120, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null),
+            [sprite]);
+        using TestAssetProvider assets = assetBuilder
+            .ResolveSprite(_ => sprite)
+            .ResolveAnimation(_ => animation)
+            .ResolveSound(_ => null)
+            .Build();
+
+        GameViewModel gameViewModel = new TestGameViewModelBuilder().WithAssets(assets).Build();
+        WorldScreenViewModel world = new(gameModel, gameViewModel, new RandomProvider(0));
+        gameViewModel.ShowScreen(world);
+        world.CompleteGameStart();
+
+        Assert.That(gameModel.Snapshot.ViewPlayerId, Is.EqualTo(second.Id));
+
+        Task endTurn = world.EndTurnCommand.ExecuteAsync(null);
+
+        HotseatTurnScreenViewModel defenderTurn = Assert.IsOfType<HotseatTurnScreenViewModel>(gameViewModel.TopScreen);
+
+        Assert.That(defenderTurn.Title, Is.EqualTo(new TextSpans([new TextSpan("Player1", TextStyle.None)])));
+        Assert.That(gameModel.Snapshot.ViewPlayerId, Is.EqualTo(second.Id));
+
+        defenderTurn.Close();
+
+        BattleScreenViewModel battleScreen = Assert.IsOfType<BattleScreenViewModel>(gameViewModel.TopScreen);
+
+        Assert.That(gameModel.Snapshot.ViewPlayerId, Is.EqualTo(first.Id));
+
+        await battleScreen.CompleteTransitionAsync();
+        battleScreen.AutoResolveCommand.Execute(null);
+
+        ConfirmPromptViewModel autoResolvePrompt = Assert.IsOfType<ConfirmPromptViewModel>(gameViewModel.TopScreen);
+        await autoResolvePrompt.ConfirmCommand.ExecuteAsync(null);
+
+        battleScreen.ExitBattleCommand.Execute(null);
+        await battleScreen.CompleteTransitionAsync();
+        world.CompleteAnimation();
+        world.CompleteAnimation();
+
+        HotseatTurnScreenViewModel turn = Assert.IsOfType<HotseatTurnScreenViewModel>(gameViewModel.TopScreen);
+
+        Assert.That(turn.Title, Is.EqualTo(new TextSpans([new TextSpan("Player1", TextStyle.None)])));
+        Assert.That(endTurn.IsCompleted, Is.True);
+        Assert.That(gameModel.Snapshot.ViewPlayerId, Is.EqualTo(first.Id));
+    }
+
+    [Test]
+    public async Task HotseatAiBattleSeatedTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(3, 1);
+
+        UnitDefinition attackerDefinition = TestHelpers.SimpleUnitDefinition("attacker", maxHitpoints: 100, initiative: 50, damage: 50) with
+        {
+            Category = UnitCategory.Leader,
+            LeaderCategory = UnitLeaderCategory.Fighter,
+            Leadership = 6,
+            MovementPoints = 6
+        };
+        UnitDefinition defenderDefinition = TestHelpers.SimpleUnitDefinition("defender", maxHitpoints: 10, initiative: 60, damage: 5) with
+        {
+            Category = UnitCategory.Leader,
+            LeaderCategory = UnitLeaderCategory.Fighter,
+            Leadership = 6,
+            MovementPoints = 6
+        };
+        GlobalVariables globals = new() { BattleInitiativeVariance = 0, BattleDamageVariance = 0 };
+
+        WorldPlayer first = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Human, map);
+        WorldPlayer second = TestHelpers.SimplePlayer(new WorldPlayerId(2), WorldRace.Heretic, map);
+        WorldPlayer ai = TestHelpers.SimplePlayer(new WorldPlayerId(3), WorldRace.Undead, map) with { IsAi = true };
+
+        WorldStack aiStack = TestHelpers.SimpleStack(
+            new WorldStackId("AiStack"),
+            ai.Id,
+            new WorldPosition(1, 0),
+            new UnitGrid<WorldUnit>.Builder().Place(TestHelpers.SimpleUnit(new WorldUnitId("attacker"), attackerDefinition), GridPosition.FrontBottom, false).Build(),
+            movementPoints: 6);
+
+        WorldStack secondStack = TestHelpers.SimpleStack(
+            new WorldStackId("SecondStack"),
+            second.Id,
+            new WorldPosition(2, 0),
+            new UnitGrid<WorldUnit>.Builder().Place(TestHelpers.SimpleUnit(new WorldUnitId("defender"), defenderDefinition), GridPosition.FrontBottom, false).Build(),
+            movementPoints: 6);
+
+        (GameSession session, _) = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithGlobals(globals)
+            .WithTurnInfo(new WorldTurnInfo(1, second.Id))
+            .WithDefinition(attackerDefinition)
+            .WithDefinition(defenderDefinition)
+            .WithDefinition(TestHelpers.SimpleLord(first.LordId, first.Race, LordCategory.Warrior))
+            .WithPlayer(first)
+            .WithDefinition(TestHelpers.SimpleLord(second.LordId, second.Race, LordCategory.Warrior))
+            .WithPlayer(second)
+            .WithDefinition(TestHelpers.SimpleLord(ai.LordId, ai.Race, LordCategory.Warrior))
+            .WithPlayer(ai)
+            .WithSubrace(TestHelpers.NeutralSubrace)
+            .WithStack(aiStack)
+            .WithStack(secondStack)
+            .BuildSession();
+
+        GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
+
+        TestAssetProviderBuilder assetBuilder = new();
+        Sprite sprite = assetBuilder.CreateSprite(SKColors.Transparent, 80, 120);
+        Animation animation = assetBuilder.CreateAnimation(
+            new AssetAnimationMetadata(FrameCount: 1, Width: 80, Height: 120, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null),
+            [sprite]);
+        using TestAssetProvider assets = assetBuilder
+            .ResolveSprite(_ => sprite)
+            .ResolveAnimation(_ => animation)
+            .ResolveSound(_ => null)
+            .Build();
+
+        GameViewModel gameViewModel = new TestGameViewModelBuilder().WithAssets(assets).Build();
+        WorldScreenViewModel world = new(gameModel, gameViewModel, new RandomProvider(0));
+        gameViewModel.ShowScreen(world);
+        world.CompleteGameStart();
+
+        Assert.That(gameModel.Snapshot.ViewPlayerId, Is.EqualTo(second.Id));
+
+        Task endTurn = world.EndTurnCommand.ExecuteAsync(null);
+
+        BattleScreenViewModel battleScreen = Assert.IsOfType<BattleScreenViewModel>(gameViewModel.TopScreen);
+
+        Assert.That(gameModel.Snapshot.ViewPlayerId, Is.EqualTo(second.Id));
+
+        await battleScreen.CompleteTransitionAsync();
+        battleScreen.AutoResolveCommand.Execute(null);
+
+        ConfirmPromptViewModel autoResolvePrompt = Assert.IsOfType<ConfirmPromptViewModel>(gameViewModel.TopScreen);
+        await autoResolvePrompt.ConfirmCommand.ExecuteAsync(null);
+
+        battleScreen.ExitBattleCommand.Execute(null);
+        await battleScreen.CompleteTransitionAsync();
+        world.CompleteAnimation();
+        world.CompleteAnimation();
+
+        HotseatTurnScreenViewModel turn = Assert.IsOfType<HotseatTurnScreenViewModel>(gameViewModel.TopScreen);
+
+        Assert.That(turn.Title, Is.EqualTo(new TextSpans([new TextSpan("Player1", TextStyle.None)])));
+        Assert.That(endTurn.IsCompleted, Is.True);
+        Assert.That(gameModel.Snapshot.ViewPlayerId, Is.EqualTo(first.Id));
+    }
 }

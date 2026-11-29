@@ -378,7 +378,7 @@ public sealed class WorldEventQueueTests
     [Test]
     public void BattleTest()
     {
-        WorldState state = BuildState();
+        WorldState state = BuildStateWithStack(new WorldUnitId("leader"), new WorldStackId("s2"), new WorldPlayerId(1), new WorldPlayerId(2));
         Subject<EngineStep<WorldState, WorldEvent>> events = new();
         WorldEventQueue queue = new(GameScenarioProvider.Empty, events);
 
@@ -1907,7 +1907,9 @@ public sealed class WorldEventQueueTests
     [Test]
     public void BattleStackExhaustTest()
     {
-        WorldState state = BuildStateWithStack(new WorldUnitId("leader"), new WorldStackId("s1"), new WorldPlayerId(1), new WorldPlayerId(2));
+        WorldState attackerState = BuildStateWithStack(new WorldUnitId("leader"), new WorldStackId("s1"), new WorldPlayerId(1), new WorldPlayerId(2));
+        WorldStack defender = attackerState.Stacks[new WorldStackId("s1")] with { Id = new WorldStackId("s2"), Position = new WorldPosition(2, 0) };
+        WorldState state = attackerState with { Stacks = attackerState.Stacks.Add(defender.Id, defender) };
         Subject<EngineStep<WorldState, WorldEvent>> events = new();
         WorldEventQueue queue = new(GameScenarioProvider.Empty, events);
 
@@ -2104,5 +2106,65 @@ public sealed class WorldEventQueueTests
         Entry entry = Assert.NotNull(queue.PlayNext());
         Assert.That(entry, Is.EqualTo(new Entry.ResourcesCapture(state, new WorldPlayerId(1), new WorldResourceSet(300, 0, 0, 0, 50, 0))));
         Assert.That(entry.GetFocusPosition(new WorldPlayerId(1)), Is.Null);
+    }
+
+    [Test]
+    public void HotseatBattleTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(3, 1);
+        WorldPlayer defender = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Human, map);
+        WorldPlayer other = TestHelpers.SimplePlayer(new WorldPlayerId(2), WorldRace.Heretic, map);
+        WorldPlayer ai = TestHelpers.SimplePlayer(new WorldPlayerId(3), WorldRace.Undead, map) with { IsAi = true };
+        UnitDefinition leader = TestHelpers.SimpleLeaderDefinition(
+            TestHelpers.SimpleUnitDefinition("Leader", maxHitpoints: 100, initiative: 50, damage: 10),
+            movementPoints: 6, leadership: 6);
+
+        IGameDefinitionProvider stackDefinitions = new TestGameDefinitionProviderBuilder()
+            .AddUnit(leader)
+            .Build();
+
+        WorldStack stack = TestHelpers.SimpleStack(
+            new WorldStackId("s2"),
+            defender.Id,
+            new WorldPosition(2, 0),
+            TestHelpers.StackUnitGrid(
+                stackDefinitions,
+                [(TestHelpers.SimpleUnit(new WorldUnitId("leader"), leader), GridPosition.FrontBottom)]),
+            movementPoints: 6);
+
+        (GameSession session, _) = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithTurnInfo(new WorldTurnInfo(1, ai.Id))
+            .WithDefinition(leader)
+            .WithDefinition(TestHelpers.SimpleLord(defender.LordId, defender.Race, LordCategory.Warrior))
+            .WithPlayer(defender)
+            .WithDefinition(TestHelpers.SimpleLord(other.LordId, other.Race, LordCategory.Warrior))
+            .WithPlayer(other)
+            .WithDefinition(TestHelpers.SimpleLord(ai.LordId, ai.Race, LordCategory.Warrior))
+            .WithPlayer(ai)
+            .WithStack(stack)
+            .WithSubrace(TestHelpers.NeutralSubrace)
+            .BuildSession();
+
+        WorldState state = session.World.State;
+        Subject<EngineStep<WorldState, WorldEvent>> events = new();
+        WorldEventQueue queue = new(GameScenarioProvider.Empty, events);
+
+        events.OnNext(BattleStarted(state));
+
+        Entry? first = queue.PlayNext();
+        Assert.That(first, Is.EqualTo(new Entry.HotseatTurn(state, new WorldPlayerId(1))));
+
+        queue.Stop();
+
+        Entry? second = queue.PlayNext();
+        Assert.That(second, Is.EqualTo(new Entry.Battle(
+            state,
+            new WorldStackId("s1"),
+            new WorldPosition(0, 2))));
+
+        queue.Stop();
+
+        Assert.That(queue.IsIdle, Is.True);
     }
 }

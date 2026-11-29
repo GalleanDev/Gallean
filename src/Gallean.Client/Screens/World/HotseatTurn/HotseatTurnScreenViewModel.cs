@@ -1,6 +1,8 @@
 namespace Gallean.Client;
 
 internal sealed class HotseatTurnScreenViewModel(
+    GameModel gameModel,
+    WorldPlayerId playerId,
     string lordName,
     string raceName,
     AssetSpriteKey.LordFace portraitKey) : AbstractScreenViewModel
@@ -14,6 +16,7 @@ internal sealed class HotseatTurnScreenViewModel(
 
     protected override bool TryClose()
     {
+        gameModel.SetViewPlayer(playerId);
         CloseSelf();
 
         return true;

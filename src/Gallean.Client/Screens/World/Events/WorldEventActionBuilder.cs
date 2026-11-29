@@ -313,12 +313,20 @@ internal sealed class WorldEventActionBuilder(
     {
         WorldPlayer player = hotseatTurn.State.Players[hotseatTurn.PlayerId];
 
-        return new WorldEventAction.HotseatTurn(
-            [],
-            FocusPosition: null,
-            WorldPlayerFormatter.FormatLordName(texts, player),
-            WorldPlayerFormatter.FormatRaceName(definitions, texts, player),
-            new AssetSpriteKey.LordFace(player.Race, player.FaceVariant.Value, IsLarge: true));
+        if (player.Id != ViewPlayerId || player.Id == hotseatTurn.State.TurnInfo.CurrentPlayerId)
+        {
+            return new WorldEventAction.HotseatTurn(
+                [],
+                FocusPosition: null,
+                player.Id,
+                WorldPlayerFormatter.FormatLordName(texts, player),
+                WorldPlayerFormatter.FormatRaceName(definitions, texts, player),
+                new AssetSpriteKey.LordFace(player.Race, player.FaceVariant.Value, IsLarge: true));
+        }
+        else
+        {
+            return WorldEventAction.None;
+        }
     }
 
     private WorldEventAction BuildScenarioEnd(Entry.ScenarioEnd scenarioEnd)

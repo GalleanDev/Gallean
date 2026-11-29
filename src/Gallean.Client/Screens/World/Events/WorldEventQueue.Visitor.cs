@@ -87,14 +87,18 @@ internal sealed partial class WorldEventQueue
 
     Empty IWorldEventVisitor<EngineStep<WorldState, WorldEvent>, Empty>.Visit(WorldStackBattleStartedEvent ev, EngineStep<WorldState, WorldEvent> step)
     {
-        queue.Add(new Entry.Battle(step.NewState, ev.AttackerStackId, ev.Position));
+        WorldStack defender = step.NewState.Stacks[ev.DefenderStackId];
+
+        AddBattle(step.NewState, ev.AttackerStackId, ev.Position, defender.OwnerId);
 
         return Empty.Value;
     }
 
     Empty IWorldEventVisitor<EngineStep<WorldState, WorldEvent>, Empty>.Visit(WorldFortificationBattleStartedEvent ev, EngineStep<WorldState, WorldEvent> step)
     {
-        queue.Add(new Entry.Battle(step.NewState, ev.AttackerStackId, ev.Position));
+        WorldFortification defender = step.NewState.Fortifications[ev.DefenderFortificationId];
+
+        AddBattle(step.NewState, ev.AttackerStackId, ev.Position, defender.Owner);
 
         return Empty.Value;
     }
@@ -785,6 +789,18 @@ internal sealed partial class WorldEventQueue
         {
             queue.Add(new Entry.HotseatTurn(state, playerId));
         }
+    }
+
+    private void AddBattle(WorldState state, WorldStackId attackerStackId, WorldPosition position, WorldPlayerId? defenderId)
+    {
+        WorldPlayer turnPlayer = state.Players[state.TurnInfo.CurrentPlayerId];
+
+        if (turnPlayer.IsAi && defenderId is not null && !state.Players[defenderId.Value].IsAi)
+        {
+            AddHotseatTurn(state, defenderId.Value);
+        }
+
+        queue.Add(new Entry.Battle(state, attackerStackId, position));
     }
 
     private void AddTurnPrompts(WorldState state, WorldPlayerId playerId)

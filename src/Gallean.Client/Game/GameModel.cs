@@ -80,6 +80,12 @@ internal sealed partial class GameModel : ObservableObject, IDisposable
         }
     }
 
+    public void SetViewPlayer(WorldPlayerId playerId)
+    {
+        viewPlayerId = playerId;
+        PublishSnapshot();
+    }
+
     internal async Task<TResult> RunAsync<TResult>(Func<TResult> dispatch)
     {
         using IDisposable action = BeginAction();
