@@ -164,7 +164,12 @@
               </Grid>
 
               <CheckBox IsChecked="{Binding Windowed}" Margin="0,8,0,0">
-                <TextBlock Text="{local:Text 'Windowed mode (F11)'}" Classes="body" Foreground="{StaticResource PrimaryTextBrush}" />
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                  <TextBlock Text="{local:Text 'Windowed mode'}" Classes="body" Foreground="{StaticResource PrimaryTextBrush}" VerticalAlignment="Center" />
+                  <Border Classes="keycap">
+                    <TextBlock Text="{local:Text 'F11'}" />
+                  </Border>
+                </StackPanel>
               </CheckBox>
 
               <CheckBox IsChecked="{Binding LockCursor}">

@@ -20,6 +20,7 @@ public sealed class ClientTextIndexTests
             "Battle",
             "Close",
             "Display",
+            "F11",
             "Sound effects",
             "Game",
             "Highlight where the selected party can move.",
@@ -36,7 +37,7 @@ public sealed class ClientTextIndexTests
             "Settings",
             "Sound and music",
             "Speed",
-            "Windowed mode (F11)"
+            "Windowed mode"
         ]));
     }
 
