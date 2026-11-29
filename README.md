@@ -14,7 +14,7 @@ Gallean is a full remake of Disciples II: Rise of the Elves and Gallean's Return
 
 <p align="center">
   <a href="https://gallean.org/media/brand/gallean-path-plan.webp"><img src="https://gallean.org/media/brand/gallean-path-plan-1920px.webp" alt="Overworld" width="49%" /></a>
-  <a href="https://gallean.org/media/brand/gallean-battle.webp"><img src="https://gallean.org/media/brand/gallean-battle-1920px.webp" alt="Battle" width="49%" /></a>
+  <a href="https://gallean.org/media/brand/gallean-battle-fog.webp"><img src="https://gallean.org/media/brand/gallean-battle-fog-1920px.webp" alt="Battle" width="49%" /></a>
   <br />
   <a href="https://gallean.org/media/brand/gallean-city.webp"><img src="https://gallean.org/media/brand/gallean-city-1920px.webp" alt="City" width="49%" /></a>
   <a href="https://gallean.org/media/brand/gallean-buildings.webp"><img src="https://gallean.org/media/brand/gallean-buildings-1920px.webp" alt="Buildings" width="49%" /></a>
