@@ -5519,4 +5519,50 @@ public sealed class WorldEngineAiTests
         Assert.That(session.World.State.Stacks[guardStack.Id], Is.EqualTo(guardStack with { MovementPoints = 6 }));
         Assert.That(session.Battle, Is.Null);
     }
+
+    [Test]
+    public void MoveToLocationBlockerDetourTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(7, 5);
+
+        UnitDefinition main = Leader("main", damage: 50, movementPoints: 12);
+        UnitDefinition weak = TestHelpers.SimpleLeaderDefinition(
+                TestHelpers.SimpleUnitDefinition("weak", maxHitpoints: 10, initiative: 40, damage: 5),
+                movementPoints: 6, leadership: 6) with
+            {
+                ExperienceKilled = 50
+            };
+
+        WorldPlayer player1 = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map);
+        WorldPlayer player2 = TestHelpers.SimplePlayer(new WorldPlayerId(2), WorldRace.Heretic, map);
+
+        WorldCanonicalStackOrder order = new WorldStackOrder.MoveToLocation(new ScenarioLocationId("loc"), new WorldPosition(6, 2), 0);
+        WorldStack mainStack = MyStack(new WorldUnitId("mainLeader"), "Main", player1.Id, new WorldPosition(0, 2), main, 100, 12, order);
+        WorldStack weakStack = EnemyStack(new WorldUnitId("weakUnit"), "Weak", player2.Id, new WorldPosition(2, 2), weak, 10);
+
+        (GameSession session, IEngineContext engine) = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(main)
+            .WithDefinition(weak)
+            .WithDefinition(TestHelpers.SimpleLord(player1.LordId, player1.Race, LordCategory.Warrior))
+            .WithPlayer(player1)
+            .WithDefinition(TestHelpers.SimpleLord(player2.LordId, player2.Race, LordCategory.Warrior))
+            .WithPlayer(player2)
+            .WithSubrace(TestHelpers.NeutralSubrace)
+            .WithStack(mainStack)
+            .WithStack(weakStack)
+            .BuildSession();
+
+        TestWorldAiRunner runner = new(session, engine);
+
+        Assert.That(TestWorldAiTraceFormatter.Format(runner.PlayTurn()), Is.EqualTo([
+            "[P1 1000] Move Main -> (5, 1)"
+        ]));
+        Assert.That(TestWorldAiTraceFormatter.Format(runner.PlayTurn()), Is.Empty);
+        Assert.That(TestWorldAiTraceFormatter.Format(runner.PlayTurn()), Is.EqualTo([
+            "[P1 166] Move Main -> (6, 2)"
+        ]));
+        Assert.That(session.World.State.Stacks.Keys, Is.EquivalentTo([mainStack.Id, weakStack.Id]));
+        Assert.That(session.Battle, Is.Null);
+    }
 }

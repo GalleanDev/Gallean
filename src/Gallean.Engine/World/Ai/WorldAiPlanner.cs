@@ -32,29 +32,25 @@ internal sealed partial class WorldAiPlanner(WorldAiContext context)
             objectiveTargets = [];
         }
 
-        ImmutableHashSet<WorldAiTarget> blockedTargets = context.Scenario.GetBlockedTargets(state, stack);
+        AbstractStackAction.ActionContext actionContext = new(
+            state,
+            stack,
+            memory,
+            objectiveTargets,
+            context.Scenario.GetBlockedTargets(state, stack),
+            context.Scenario.IsStackVital(state, stack),
+            true);
 
-        bool isStackVital = context.Scenario.IsStackVital(state, stack);
+        (AbstractStackAction Action, WorldAiActionPlan Plan)? result = null;
 
-        (AbstractStackAction Action, WorldAiActionPlan Plan)? best = null;
+        result ??= PlanStackAction(stackOrder, actionContext with { AvoidBattles = true });
+        result ??= PlanStackAction(stackOrder, actionContext with { AvoidBattles = false });
 
-        foreach (AbstractStackAction action in stackActions)
+        if (result is not null && CanExecutePlan(state, result.Value.Plan))
         {
-            WorldAiActionPlan? plan = action.Plan(state, stack, stackOrder, memory, objectiveTargets, blockedTargets, isStackVital);
+            context.Trace.SelectStackAction(stack, result.Value.Action, result.Value.Plan);
 
-            context.Trace.EvaluateStackAction(stack, action, plan);
-
-            if (plan is not null && (best is null || plan.Value.Score > best.Value.Plan.Score))
-            {
-                best = (action, plan.Value);
-            }
-        }
-
-        if (best is not null && CanExecutePlan(state, best.Value.Plan))
-        {
-            context.Trace.SelectStackAction(stack, best.Value.Action, best.Value.Plan);
-
-            return best.Value.Plan;
+            return result.Value.Plan;
         }
 
         return null;
@@ -99,6 +95,27 @@ internal sealed partial class WorldAiPlanner(WorldAiContext context)
         }
 
         return null;
+    }
+
+    private (AbstractStackAction Action, WorldAiActionPlan Plan)? PlanStackAction(
+        WorldStackOrder order,
+        AbstractStackAction.ActionContext actionContext)
+    {
+        (AbstractStackAction Action, WorldAiActionPlan Plan)? best = null;
+
+        foreach (AbstractStackAction action in stackActions)
+        {
+            WorldAiActionPlan? plan = order.Accept(action, actionContext);
+
+            context.Trace.EvaluateStackAction(actionContext.Stack, action, plan);
+
+            if (plan is not null && (best is null || plan.Value.Score > best.Value.Plan.Score))
+            {
+                best = (action, plan.Value);
+            }
+        }
+
+        return best;
     }
 
     private bool CanExecutePlan(WorldState state, WorldAiActionPlan plan)

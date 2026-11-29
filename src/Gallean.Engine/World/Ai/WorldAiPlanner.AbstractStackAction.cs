@@ -91,33 +91,6 @@ internal sealed partial class WorldAiPlanner
         public abstract WorldAiActionPlan? Visit(WorldStackOrder.Heal order, ActionContext context);
         public abstract WorldAiActionPlan? Visit(WorldStackOrder.Reinforce order, ActionContext context);
 
-        public WorldAiActionPlan? Plan(
-            WorldState state,
-            WorldStack stack,
-            WorldStackOrder order,
-            WorldAiMemory memory,
-            ImmutableHashSet<WorldAiTarget> objectiveTargets,
-            ImmutableHashSet<WorldAiTarget> blockedTargets,
-            bool isVital)
-        {
-            ActionContext context = new(state, stack, memory, objectiveTargets, blockedTargets, isVital, AvoidBattles: true);
-            WorldAiActionPlan? plan;
-
-            plan = order.Accept(this, context);
-            if (plan is not null)
-            {
-                return plan;
-            }
-
-            plan = order.Accept(this, context with { AvoidBattles = false });
-            if (plan is not null)
-            {
-                return plan;
-            }
-
-            return null;
-        }
-
         protected static BattleInfo? GetBattleInfo(
             WorldAiContext aiContext,
             WorldState state,
