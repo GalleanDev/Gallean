@@ -6,15 +6,18 @@
 
   <Grid Background="{StaticResource ScenarioSelectBackdropBrush}" ClipToBounds="True">
 
-    <ContentControl Content="{Binding Background}">
-      <ContentControl.ContentTemplate>
+    <TransitioningContentControl Content="{Binding Background}">
+      <TransitioningContentControl.PageTransition>
+        <local:CrossFadePageTransition Duration="0:0:0.6" />
+      </TransitioningContentControl.PageTransition>
+      <TransitioningContentControl.ContentTemplate>
         <DataTemplate x:DataType="local:MenuBackgroundViewModel">
           <local:CoverBoxDecorator Classes="menu-background">
             <local:MenuBackgroundView />
           </local:CoverBoxDecorator>
         </DataTemplate>
-      </ContentControl.ContentTemplate>
-    </ContentControl>
+      </TransitioningContentControl.ContentTemplate>
+    </TransitioningContentControl>
 
     <Border Background="{StaticResource ModalBackdropBrush}" IsHitTestVisible="False" />
 
