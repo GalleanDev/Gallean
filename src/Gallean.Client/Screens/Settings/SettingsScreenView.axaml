@@ -29,296 +29,318 @@
     </DataTemplate>
   </UserControl.Resources>
 
+  <UserControl.Styles>
+    <Style Selector="HeaderedContentControl.group">
+      <Setter Property="Padding" Value="20,14,20,18" />
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Panel>
+            <Border Background="{StaticResource ListBackgroundBrush}" CornerRadius="{StaticResource RadiusLg}" />
+            <Rectangle Stroke="{StaticResource ListBorderBrush}"
+                       StrokeThickness="1"
+                       StrokeDashArray="4,3"
+                       RadiusX="6"
+                       RadiusY="6"
+                       Margin="0.5"
+                       IsHitTestVisible="False" />
+            <StackPanel Margin="{TemplateBinding Padding}" Spacing="14">
+              <local:OutlinedTextBlock Text="{TemplateBinding Header}" Classes="label" />
+              <ContentPresenter x:Name="PART_ContentPresenter" Content="{TemplateBinding Content}" />
+            </StackPanel>
+          </Panel>
+        </ControlTemplate>
+      </Setter>
+    </Style>
+  </UserControl.Styles>
+
   <Border Background="{StaticResource ModalBackdropBrush}" local:Backdrop.CloseCommand="{Binding CloseCommand}">
-    <local:ModalPanel Classes="accent" Width="580" Padding="0,24" Title="{local:Text 'Settings'}" InitialFocus="{Binding #CloseButton}">
+    <local:ModalPanel Classes="accent" Width="1000" Padding="0,24" Title="{local:Text 'Settings'}" InitialFocus="{Binding #CloseButton}">
 
       <local:ModalPanel.Footer>
         <Button x:Name="CloseButton" Margin="0,24,28,0" HorizontalAlignment="Right" Content="{local:Text 'Close'}" Classes="pill" Command="{Binding CloseCommand}" MinWidth="150" />
       </local:ModalPanel.Footer>
 
       <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
-        <StackPanel Margin="28,0" Spacing="16">
-          <Border Classes="heading" Margin="-28,0" Padding="28,8">
-            <local:OutlinedTextBlock Text="{local:Text 'Sound and music'}" Classes="label" />
-          </Border>
+        <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,*" ColumnSpacing="16" RowSpacing="16" Margin="28,0">
+          <HeaderedContentControl Grid.Row="0" Grid.Column="0" Classes="group" Header="{local:Text 'Sound and music'}">
+            <Grid RowDefinitions="Auto,Auto" ColumnSpacing="16" RowSpacing="12">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="48" />
+              </Grid.ColumnDefinitions>
 
-          <Grid RowDefinitions="Auto,Auto" ColumnSpacing="16" RowSpacing="12">
-            <Grid.ColumnDefinitions>
-              <ColumnDefinition Width="Auto" />
-              <ColumnDefinition Width="*" />
-              <ColumnDefinition Width="48" />
-            </Grid.ColumnDefinitions>
-
-            <TextBlock Grid.Row="0"
-                       Grid.Column="0"
-                       Text="{local:Text 'Sound effects'}"
-                       Classes="body"
-                       Foreground="{StaticResource PrimaryTextBrush}"
-                       VerticalAlignment="Center" />
-            <Slider Grid.Row="0"
-                    Grid.Column="1"
-                    Minimum="{Binding MinVolume}"
-                    Maximum="{Binding MaxVolume}"
-                    TickFrequency="5"
-                    IsSnapToTickEnabled="True"
-                    Value="{Binding SoundVolume}"
-                    VerticalAlignment="Center" />
-            <TextBlock Grid.Row="0"
-                       Grid.Column="2"
-                       Text="{Binding SoundVolume}"
-                       Classes="body"
-                       Foreground="{StaticResource PrimaryTextBrush}"
-                       TextAlignment="Right"
-                       VerticalAlignment="Center" />
-
-            <TextBlock Grid.Row="1"
-                       Grid.Column="0"
-                       Text="{local:Text 'Music'}"
-                       Classes="body"
-                       Foreground="{StaticResource PrimaryTextBrush}"
-                       VerticalAlignment="Center" />
-            <Slider Grid.Row="1"
-                    Grid.Column="1"
-                    Minimum="{Binding MinVolume}"
-                    Maximum="{Binding MaxVolume}"
-                    TickFrequency="5"
-                    IsSnapToTickEnabled="True"
-                    Value="{Binding MusicVolume}"
-                    VerticalAlignment="Center" />
-            <TextBlock Grid.Row="1"
-                       Grid.Column="2"
-                       Text="{Binding MusicVolume}"
-                       Classes="body"
-                       Foreground="{StaticResource PrimaryTextBrush}"
-                       TextAlignment="Right"
-                       VerticalAlignment="Center" />
-          </Grid>
-
-          <Border Classes="heading" Margin="-28,0" Padding="28,8">
-            <local:OutlinedTextBlock Text="{local:Text 'Display'}" Classes="label" />
-          </Border>
-
-          <CheckBox IsChecked="{Binding Windowed}">
-            <TextBlock Text="{local:Text 'Windowed mode (F11)'}" Classes="body" Foreground="{StaticResource PrimaryTextBrush}" />
-          </CheckBox>
-
-          <CheckBox IsChecked="{Binding LockCursor}">
-            <TextBlock Text="{local:Text 'Lock cursor to window'}" Classes="body" Foreground="{StaticResource PrimaryTextBrush}" />
-          </CheckBox>
-
-          <Grid RowDefinitions="Auto,Auto" ColumnSpacing="16" RowSpacing="12">
-            <Grid.ColumnDefinitions>
-              <ColumnDefinition Width="Auto" />
-              <ColumnDefinition Width="*" />
-            </Grid.ColumnDefinitions>
-
-            <TextBlock Grid.Row="0"
-                       Grid.Column="0"
-                       Text="{local:Text 'Interface size'}"
-                       Classes="body"
-                       Foreground="{StaticResource PrimaryTextBrush}"
-                       VerticalAlignment="Center" />
-            <ComboBox Grid.Row="0"
+              <TextBlock Grid.Row="0"
+                         Grid.Column="0"
+                         Text="{local:Text 'Sound effects'}"
+                         Classes="body"
+                         Foreground="{StaticResource PrimaryTextBrush}"
+                         VerticalAlignment="Center" />
+              <Slider Grid.Row="0"
                       Grid.Column="1"
-                      ItemsSource="{Binding UiSizes}"
-                      SelectedItem="{Binding UiSize}"
-                      MinWidth="120"
-                      VerticalAlignment="Center">
-              <ComboBox.ItemTemplate>
-                <DataTemplate x:DataType="configuration:UiSize">
-                  <TextBlock Text="{Binding Converter={x:Static local:UiSizeConverter.Instance}}" Classes="body" />
-                </DataTemplate>
-              </ComboBox.ItemTemplate>
-            </ComboBox>
+                      Minimum="{Binding MinVolume}"
+                      Maximum="{Binding MaxVolume}"
+                      TickFrequency="5"
+                      IsSnapToTickEnabled="True"
+                      Value="{Binding SoundVolume}"
+                      VerticalAlignment="Center" />
+              <TextBlock Grid.Row="0"
+                         Grid.Column="2"
+                         Text="{Binding SoundVolume}"
+                         Classes="body"
+                         Foreground="{StaticResource PrimaryTextBrush}"
+                         TextAlignment="Right"
+                         VerticalAlignment="Center" />
 
-            <TextBlock Grid.Row="1"
-                       Grid.Column="0"
-                       Text="{local:Text 'Render resolution'}"
-                       Classes="body"
-                       Foreground="{StaticResource PrimaryTextBrush}"
-                       VerticalAlignment="Center" />
-            <ComboBox Grid.Row="1"
+              <TextBlock Grid.Row="1"
+                         Grid.Column="0"
+                         Text="{local:Text 'Music'}"
+                         Classes="body"
+                         Foreground="{StaticResource PrimaryTextBrush}"
+                         VerticalAlignment="Center" />
+              <Slider Grid.Row="1"
                       Grid.Column="1"
-                      ItemsSource="{Binding RenderResolutions}"
-                      SelectedItem="{Binding RenderResolution}"
-                      MinWidth="120"
-                      VerticalAlignment="Center">
-              <ComboBox.ItemTemplate>
-                <DataTemplate x:DataType="sys:Int32">
-                  <TextBlock Text="{Binding StringFormat={}{0}%}" Classes="body" />
-                </DataTemplate>
-              </ComboBox.ItemTemplate>
-            </ComboBox>
-          </Grid>
-
-          <Border Classes="heading" Margin="-28,0" Padding="28,8">
-            <local:OutlinedTextBlock Text="{local:Text 'Game'}" Classes="label" />
-          </Border>
-
-          <Grid RowDefinitions="Auto,Auto,Auto" ColumnSpacing="16" RowSpacing="12">
-            <Grid.ColumnDefinitions>
-              <ColumnDefinition Width="Auto" />
-              <ColumnDefinition Width="*" />
-            </Grid.ColumnDefinitions>
-
-            <TextBlock Grid.Row="0"
-                       Grid.Column="0"
-                       Text="{local:Text 'Language'}"
-                       Classes="body"
-                       Foreground="{StaticResource PrimaryTextBrush}"
-                       VerticalAlignment="Bottom"
-                       Margin="0,0,0,9" />
-            <Grid Grid.Row="0"
-                  Grid.Column="1"
-                  ColumnDefinitions="Auto,Auto"
-                  RowDefinitions="Auto,Auto"
-                  ColumnSpacing="12"
-                  RowSpacing="4"
-                  HorizontalAlignment="Left">
-              <TextBlock Grid.Row="0"
-                         Grid.Column="0"
-                         Text="{local:Text 'Interface'}"
-                         Classes="caption"
-                         Foreground="{StaticResource SecondaryTextBrush}"
-                         Margin="4,0,0,0" />
-              <TextBlock Grid.Row="0"
-                         Grid.Column="1"
-                         Text="{local:Text 'Audio'}"
-                         Classes="caption"
-                         Foreground="{StaticResource SecondaryTextBrush}"
-                         Margin="4,0,0,0" />
-              <ComboBox Grid.Row="1"
-                        Grid.Column="0"
-                        ItemsSource="{Binding Languages}"
-                        SelectedItem="{Binding InterfaceLanguage}"
-                        ItemTemplate="{StaticResource LanguageTemplate}"
-                        MinWidth="120" />
-              <ComboBox Grid.Row="1"
-                        Grid.Column="1"
-                        ItemsSource="{Binding Languages}"
-                        SelectedItem="{Binding AudioLanguage}"
-                        ItemTemplate="{StaticResource LanguageTemplate}"
-                        MinWidth="120" />
+                      Minimum="{Binding MinVolume}"
+                      Maximum="{Binding MaxVolume}"
+                      TickFrequency="5"
+                      IsSnapToTickEnabled="True"
+                      Value="{Binding MusicVolume}"
+                      VerticalAlignment="Center" />
+              <TextBlock Grid.Row="1"
+                         Grid.Column="2"
+                         Text="{Binding MusicVolume}"
+                         Classes="body"
+                         Foreground="{StaticResource PrimaryTextBrush}"
+                         TextAlignment="Right"
+                         VerticalAlignment="Center" />
             </Grid>
+          </HeaderedContentControl>
 
-            <TextBlock Grid.Row="1"
-                       Grid.Column="0"
-                       Text="{local:Text 'Autosave'}"
-                       Classes="body"
-                       Foreground="{StaticResource PrimaryTextBrush}"
-                       VerticalAlignment="Bottom"
-                       Margin="0,0,0,9" />
-            <Grid Grid.Row="1"
-                  Grid.Column="1"
-                  ColumnDefinitions="Auto,Auto"
-                  RowDefinitions="Auto,Auto"
-                  ColumnSpacing="12"
-                  RowSpacing="4"
-                  HorizontalAlignment="Left">
-              <TextBlock Grid.Row="0"
-                         Grid.Column="0"
-                         Text="{local:Text 'Interval'}"
-                         Classes="caption"
-                         Foreground="{StaticResource SecondaryTextBrush}"
-                         Margin="4,0,0,0" />
-              <TextBlock Grid.Row="0"
-                         Grid.Column="1"
-                         Text="{local:Text 'Limit'}"
-                         Classes="caption"
-                         Foreground="{StaticResource SecondaryTextBrush}"
-                         Margin="4,0,0,0" />
-              <ComboBox Grid.Row="1"
-                        Grid.Column="0"
-                        ItemsSource="{Binding AutoSaveIntervals}"
-                        SelectedItem="{Binding AutoSaveInterval}"
-                        MinWidth="120">
-                <ComboBox.ItemTemplate>
-                  <DataTemplate x:DataType="sys:Int32">
-                    <TextBlock Text="{Binding Converter={x:Static local:AutoSaveIntervalConverter.Instance}}" Classes="body" />
-                  </DataTemplate>
-                </ComboBox.ItemTemplate>
-              </ComboBox>
-              <ComboBox Grid.Row="1"
-                        Grid.Column="1"
-                        ItemsSource="{Binding AutoSaveLimits}"
-                        SelectedItem="{Binding AutoSaveLimit}"
-                        MinWidth="120">
-                <ComboBox.ItemTemplate>
-                  <DataTemplate x:DataType="sys:Int32">
-                    <TextBlock Text="{Binding}" Classes="body" />
-                  </DataTemplate>
-                </ComboBox.ItemTemplate>
-              </ComboBox>
-            </Grid>
+          <HeaderedContentControl Grid.Row="1" Grid.Column="0" Classes="group" Header="{local:Text 'Display'}">
+            <StackPanel Spacing="16">
+              <Grid RowDefinitions="Auto,Auto" ColumnSpacing="16" RowSpacing="12">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="Auto" />
+                  <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
 
-            <TextBlock Grid.Row="2"
-                       Grid.Column="0"
-                       Text="{local:Text 'Speed'}"
-                       Classes="body"
-                       Foreground="{StaticResource PrimaryTextBrush}"
-                       VerticalAlignment="Bottom"
-                       Margin="0,0,0,9" />
-            <Grid Grid.Row="2"
-                  Grid.Column="1"
-                  ColumnDefinitions="Auto,Auto"
-                  RowDefinitions="Auto,Auto"
-                  ColumnSpacing="12"
-                  RowSpacing="4"
-                  HorizontalAlignment="Left">
-              <TextBlock Grid.Row="0"
-                         Grid.Column="0"
-                         Text="{local:Text 'Battle'}"
-                         Classes="caption"
-                         Foreground="{StaticResource SecondaryTextBrush}"
-                         Margin="4,0,0,0" />
-              <TextBlock Grid.Row="0"
-                         Grid.Column="1"
-                         Text="{local:Text 'Map'}"
-                         Classes="caption"
-                         Foreground="{StaticResource SecondaryTextBrush}"
-                         Margin="4,0,0,0" />
-              <ComboBox Grid.Row="1"
-                        Grid.Column="0"
-                        ItemsSource="{Binding BattleSpeeds}"
-                        SelectedItem="{Binding BattleSpeed}"
-                        MinWidth="120">
-                <ComboBox.ItemTemplate>
-                  <DataTemplate x:DataType="configuration:BattleSpeed">
-                    <TextBlock Text="{Binding Converter={x:Static local:BattleSpeedConverter.Instance}}" Classes="body" />
-                  </DataTemplate>
-                </ComboBox.ItemTemplate>
-              </ComboBox>
-              <ComboBox Grid.Row="1"
-                        Grid.Column="1"
-                        ItemsSource="{Binding MovementSpeeds}"
-                        SelectedItem="{Binding MovementSpeed}"
-                        MinWidth="120">
-                <ComboBox.ItemTemplate>
-                  <DataTemplate x:DataType="configuration:MovementSpeed">
-                    <TextBlock Text="{Binding Converter={x:Static local:MovementSpeedConverter.Instance}}" Classes="body" />
-                  </DataTemplate>
-                </ComboBox.ItemTemplate>
-              </ComboBox>
-            </Grid>
-          </Grid>
+                <TextBlock Grid.Row="0"
+                           Grid.Column="0"
+                           Text="{local:Text 'Interface size'}"
+                           Classes="body"
+                           Foreground="{StaticResource PrimaryTextBrush}"
+                           VerticalAlignment="Center" />
+                <ComboBox Grid.Row="0"
+                          Grid.Column="1"
+                          ItemsSource="{Binding UiSizes}"
+                          SelectedItem="{Binding UiSize}"
+                          MinWidth="120"
+                          VerticalAlignment="Center">
+                  <ComboBox.ItemTemplate>
+                    <DataTemplate x:DataType="configuration:UiSize">
+                      <TextBlock Text="{Binding Converter={x:Static local:UiSizeConverter.Instance}}" Classes="body" />
+                    </DataTemplate>
+                  </ComboBox.ItemTemplate>
+                </ComboBox>
 
-          <CheckBox IsChecked="{Binding ReachHighlight}" Margin="0,8,0,0" ToolTip.Tip="{local:Text 'Highlight where the selected party can move.'}">
-            <TextBlock Text="{local:Text 'Reach highlight'}" Classes="body" Foreground="{StaticResource PrimaryTextBrush}" />
-          </CheckBox>
+                <TextBlock Grid.Row="1"
+                           Grid.Column="0"
+                           Text="{local:Text 'Render resolution'}"
+                           Classes="body"
+                           Foreground="{StaticResource PrimaryTextBrush}"
+                           VerticalAlignment="Center" />
+                <ComboBox Grid.Row="1"
+                          Grid.Column="1"
+                          ItemsSource="{Binding RenderResolutions}"
+                          SelectedItem="{Binding RenderResolution}"
+                          MinWidth="120"
+                          VerticalAlignment="Center">
+                  <ComboBox.ItemTemplate>
+                    <DataTemplate x:DataType="sys:Int32">
+                      <TextBlock Text="{Binding StringFormat={}{0}%}" Classes="body" />
+                    </DataTemplate>
+                  </ComboBox.ItemTemplate>
+                </ComboBox>
+              </Grid>
 
-          <StackPanel Spacing="4">
-            <CheckBox IsChecked="{Binding AllowPathBattles}">
-              <TextBlock Text="{local:Text 'Allow battles on the path'}" Classes="body" Foreground="{StaticResource PrimaryTextBrush}" />
-            </CheckBox>
-            <StackPanel Orientation="Horizontal" Spacing="6" Margin="32,0,0,0">
-              <TextBlock Text="{local:Text 'Hold'}" Classes="caption" Foreground="{StaticResource SecondaryTextBrush}" VerticalAlignment="Center" />
-              <Border Classes="keycap">
-                <TextBlock Text="{local:Text 'Ctrl'}" />
-              </Border>
-              <TextBlock Text="{local:Text 'to alternate'}" Classes="caption" Foreground="{StaticResource SecondaryTextBrush}" VerticalAlignment="Center" />
+              <CheckBox IsChecked="{Binding Windowed}" Margin="0,8,0,0">
+                <TextBlock Text="{local:Text 'Windowed mode (F11)'}" Classes="body" Foreground="{StaticResource PrimaryTextBrush}" />
+              </CheckBox>
+
+              <CheckBox IsChecked="{Binding LockCursor}">
+                <TextBlock Text="{local:Text 'Lock cursor to window'}" Classes="body" Foreground="{StaticResource PrimaryTextBrush}" />
+              </CheckBox>
             </StackPanel>
-          </StackPanel>
-        </StackPanel>
+          </HeaderedContentControl>
+
+          <HeaderedContentControl Grid.Row="0" Grid.RowSpan="2" Grid.Column="1" Classes="group" Header="{local:Text 'Game'}">
+            <StackPanel Spacing="16">
+              <Grid RowDefinitions="Auto,Auto,Auto" ColumnSpacing="16" RowSpacing="12">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="Auto" />
+                  <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Grid.Row="0"
+                           Grid.Column="0"
+                           Text="{local:Text 'Language'}"
+                           Classes="body"
+                           Foreground="{StaticResource PrimaryTextBrush}"
+                           VerticalAlignment="Bottom"
+                           Margin="0,0,0,9" />
+                <Grid Grid.Row="0"
+                      Grid.Column="1"
+                      ColumnDefinitions="Auto,Auto"
+                      RowDefinitions="Auto,Auto"
+                      ColumnSpacing="12"
+                      RowSpacing="4"
+                      HorizontalAlignment="Left">
+                  <TextBlock Grid.Row="0"
+                             Grid.Column="0"
+                             Text="{local:Text 'Interface'}"
+                             Classes="caption"
+                             Foreground="{StaticResource SecondaryTextBrush}"
+                             Margin="4,0,0,0" />
+                  <TextBlock Grid.Row="0"
+                             Grid.Column="1"
+                             Text="{local:Text 'Audio'}"
+                             Classes="caption"
+                             Foreground="{StaticResource SecondaryTextBrush}"
+                             Margin="4,0,0,0" />
+                  <ComboBox Grid.Row="1"
+                            Grid.Column="0"
+                            ItemsSource="{Binding Languages}"
+                            SelectedItem="{Binding InterfaceLanguage}"
+                            ItemTemplate="{StaticResource LanguageTemplate}"
+                            MinWidth="120" />
+                  <ComboBox Grid.Row="1"
+                            Grid.Column="1"
+                            ItemsSource="{Binding Languages}"
+                            SelectedItem="{Binding AudioLanguage}"
+                            ItemTemplate="{StaticResource LanguageTemplate}"
+                            MinWidth="120" />
+                </Grid>
+
+                <TextBlock Grid.Row="1"
+                           Grid.Column="0"
+                           Text="{local:Text 'Autosave'}"
+                           Classes="body"
+                           Foreground="{StaticResource PrimaryTextBrush}"
+                           VerticalAlignment="Bottom"
+                           Margin="0,0,0,9" />
+                <Grid Grid.Row="1"
+                      Grid.Column="1"
+                      ColumnDefinitions="Auto,Auto"
+                      RowDefinitions="Auto,Auto"
+                      ColumnSpacing="12"
+                      RowSpacing="4"
+                      HorizontalAlignment="Left">
+                  <TextBlock Grid.Row="0"
+                             Grid.Column="0"
+                             Text="{local:Text 'Interval'}"
+                             Classes="caption"
+                             Foreground="{StaticResource SecondaryTextBrush}"
+                             Margin="4,0,0,0" />
+                  <TextBlock Grid.Row="0"
+                             Grid.Column="1"
+                             Text="{local:Text 'Limit'}"
+                             Classes="caption"
+                             Foreground="{StaticResource SecondaryTextBrush}"
+                             Margin="4,0,0,0" />
+                  <ComboBox Grid.Row="1"
+                            Grid.Column="0"
+                            ItemsSource="{Binding AutoSaveIntervals}"
+                            SelectedItem="{Binding AutoSaveInterval}"
+                            MinWidth="120">
+                    <ComboBox.ItemTemplate>
+                      <DataTemplate x:DataType="sys:Int32">
+                        <TextBlock Text="{Binding Converter={x:Static local:AutoSaveIntervalConverter.Instance}}" Classes="body" />
+                      </DataTemplate>
+                    </ComboBox.ItemTemplate>
+                  </ComboBox>
+                  <ComboBox Grid.Row="1"
+                            Grid.Column="1"
+                            ItemsSource="{Binding AutoSaveLimits}"
+                            SelectedItem="{Binding AutoSaveLimit}"
+                            MinWidth="120">
+                    <ComboBox.ItemTemplate>
+                      <DataTemplate x:DataType="sys:Int32">
+                        <TextBlock Text="{Binding}" Classes="body" />
+                      </DataTemplate>
+                    </ComboBox.ItemTemplate>
+                  </ComboBox>
+                </Grid>
+
+                <TextBlock Grid.Row="2"
+                           Grid.Column="0"
+                           Text="{local:Text 'Speed'}"
+                           Classes="body"
+                           Foreground="{StaticResource PrimaryTextBrush}"
+                           VerticalAlignment="Bottom"
+                           Margin="0,0,0,9" />
+                <Grid Grid.Row="2"
+                      Grid.Column="1"
+                      ColumnDefinitions="Auto,Auto"
+                      RowDefinitions="Auto,Auto"
+                      ColumnSpacing="12"
+                      RowSpacing="4"
+                      HorizontalAlignment="Left">
+                  <TextBlock Grid.Row="0"
+                             Grid.Column="0"
+                             Text="{local:Text 'Battle'}"
+                             Classes="caption"
+                             Foreground="{StaticResource SecondaryTextBrush}"
+                             Margin="4,0,0,0" />
+                  <TextBlock Grid.Row="0"
+                             Grid.Column="1"
+                             Text="{local:Text 'Map'}"
+                             Classes="caption"
+                             Foreground="{StaticResource SecondaryTextBrush}"
+                             Margin="4,0,0,0" />
+                  <ComboBox Grid.Row="1"
+                            Grid.Column="0"
+                            ItemsSource="{Binding BattleSpeeds}"
+                            SelectedItem="{Binding BattleSpeed}"
+                            MinWidth="120">
+                    <ComboBox.ItemTemplate>
+                      <DataTemplate x:DataType="configuration:BattleSpeed">
+                        <TextBlock Text="{Binding Converter={x:Static local:BattleSpeedConverter.Instance}}" Classes="body" />
+                      </DataTemplate>
+                    </ComboBox.ItemTemplate>
+                  </ComboBox>
+                  <ComboBox Grid.Row="1"
+                            Grid.Column="1"
+                            ItemsSource="{Binding MovementSpeeds}"
+                            SelectedItem="{Binding MovementSpeed}"
+                            MinWidth="120">
+                    <ComboBox.ItemTemplate>
+                      <DataTemplate x:DataType="configuration:MovementSpeed">
+                        <TextBlock Text="{Binding Converter={x:Static local:MovementSpeedConverter.Instance}}" Classes="body" />
+                      </DataTemplate>
+                    </ComboBox.ItemTemplate>
+                  </ComboBox>
+                </Grid>
+              </Grid>
+
+              <CheckBox IsChecked="{Binding ReachHighlight}" Margin="0,8,0,0" ToolTip.Tip="{local:Text 'Highlight where the selected party can move.'}">
+                <TextBlock Text="{local:Text 'Reach highlight'}" Classes="body" Foreground="{StaticResource PrimaryTextBrush}" />
+              </CheckBox>
+
+              <StackPanel Spacing="4">
+                <CheckBox IsChecked="{Binding AllowPathBattles}">
+                  <TextBlock Text="{local:Text 'Allow battles on the path'}" Classes="body" Foreground="{StaticResource PrimaryTextBrush}" />
+                </CheckBox>
+                <StackPanel Orientation="Horizontal" Spacing="6" Margin="32,0,0,0">
+                  <TextBlock Text="{local:Text 'Hold'}" Classes="caption" Foreground="{StaticResource SecondaryTextBrush}" VerticalAlignment="Center" />
+                  <Border Classes="keycap">
+                    <TextBlock Text="{local:Text 'Ctrl'}" />
+                  </Border>
+                  <TextBlock Text="{local:Text 'to alternate'}" Classes="caption" Foreground="{StaticResource SecondaryTextBrush}" VerticalAlignment="Center" />
+                </StackPanel>
+              </StackPanel>
+            </StackPanel>
+          </HeaderedContentControl>
+        </Grid>
       </ScrollViewer>
 
     </local:ModalPanel>
