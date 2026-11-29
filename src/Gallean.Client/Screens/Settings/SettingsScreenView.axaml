@@ -332,7 +332,7 @@
               </CheckBox>
 
               <StackPanel Spacing="4">
-                <CheckBox IsChecked="{Binding AllowPathBattles}">
+                <CheckBox IsChecked="{Binding AllowPathBattles}" ToolTip.Tip="{local:Text 'When this option is off, you will not be allowed to make a path that leads to a battle. This can prevent you from reaching certain locations.'}">
                   <TextBlock Text="{local:Text 'Allow battles on the path'}" Classes="body" Foreground="{StaticResource PrimaryTextBrush}" />
                 </CheckBox>
                 <StackPanel Orientation="Horizontal" Spacing="6" Margin="32,0,0,0">

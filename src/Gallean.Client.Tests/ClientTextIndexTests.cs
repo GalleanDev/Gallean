@@ -37,6 +37,7 @@ public sealed class ClientTextIndexTests
             "Settings",
             "Sound and music",
             "Speed",
+            "When this option is off, you will not be allowed to make a path that leads to a battle. This can prevent you from reaching certain locations.",
             "Windowed mode"
         ]));
     }
