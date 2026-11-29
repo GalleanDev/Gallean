@@ -46,16 +46,22 @@ internal sealed partial class WorldAiEstimator(IEngineContext context)
             throw new InvalidOperationException("Auto-resolve completed without a battle outcome.");
         }
 
-        (int unitsBefore, int hitpointsBefore, int experienceBefore, int experienceDeadBefore, int _) = GetStats(initialState);
-        (int unitsAfter, int hitpointsAfter, int _, int experienceDeadAfter, int experienceGained) = GetStats(finalState);
+        (int unitsBefore, int experienceBefore, int experienceDeadBefore, int _) = GetStats(initialState);
+        (int unitsAfter, int _, int experienceDeadAfter, int experienceGained) = GetStats(finalState);
         int experienceLost = experienceDeadAfter - experienceDeadBefore;
+        int attackerHitpointsBefore = GetHitpoints(initialState.AttackerGrid);
+        int attackerHitpointsAfter = GetHitpoints(finalState.AttackerGrid);
+        int defenderHitpointsBefore = GetHitpoints(initialState.DefenderGrid);
+        int defenderHitpointsAfter = GetHitpoints(finalState.DefenderGrid);
 
         return new BattleEstimate(
             outcome,
             unitsBefore,
             unitsAfter,
-            hitpointsBefore,
-            hitpointsAfter,
+            attackerHitpointsBefore,
+            attackerHitpointsAfter,
+            defenderHitpointsBefore,
+            defenderHitpointsAfter,
             experienceBefore,
             experienceLost,
             experienceGained,
@@ -165,10 +171,24 @@ internal sealed partial class WorldAiEstimator(IEngineContext context)
         }
     }
 
-    private static (int Units, int Hitpoints, int Experience, int ExperienceLost, int ExperienceGained) GetStats(BattleState state)
+    private static int GetHitpoints(UnitGrid<BattleUnit> grid)
+    {
+        int hitpoints = 0;
+
+        foreach ((BattleUnit unit, _) in grid.GetUnits())
+        {
+            if (unit.IsAlive)
+            {
+                hitpoints += unit.Hitpoints;
+            }
+        }
+
+        return hitpoints;
+    }
+
+    private static (int Units, int Experience, int ExperienceLost, int ExperienceGained) GetStats(BattleState state)
     {
         int units = 0;
-        int hitpoints = 0;
         int experience = 0;
         int experienceLost = 0;
         int experienceGained = 0;
@@ -178,7 +198,6 @@ internal sealed partial class WorldAiEstimator(IEngineContext context)
             if (unit.IsAlive)
             {
                 units++;
-                hitpoints += unit.Hitpoints;
                 experience += unit.Experience;
                 experienceGained += unit.ExperienceGained;
             }
@@ -188,6 +207,6 @@ internal sealed partial class WorldAiEstimator(IEngineContext context)
             }
         }
 
-        return (units, hitpoints, experience, experienceLost, experienceGained);
+        return (units, experience, experienceLost, experienceGained);
     }
 }

@@ -6,8 +6,10 @@ internal sealed partial class WorldAiEstimator
         BattleOutcome Outcome,
         int UnitCountBefore,
         int UnitCountAfter,
-        int HitpointsBefore,
-        int HitpointsAfter,
+        int AttackerHitpointsBefore,
+        int AttackerHitpointsAfter,
+        int DefenderHitpointsBefore,
+        int DefenderHitpointsAfter,
         int ExperienceBefore,
         int ExperienceLost,
         int ExperienceGained,
@@ -15,6 +17,7 @@ internal sealed partial class WorldAiEstimator
     {
         public bool IsWinner => Outcome.WinningSide == BattleSide.Attacker;
         public int UnitsLost => Math.Max(0, UnitCountBefore - UnitCountAfter);
-        public int HitpointsLost => Math.Max(0, HitpointsBefore - HitpointsAfter);
+        public int AttackerHitpointsLost => Math.Max(0, AttackerHitpointsBefore - AttackerHitpointsAfter);
+        public int DefenderHitpointsLost => Math.Max(0, DefenderHitpointsBefore - DefenderHitpointsAfter);
     }
 }

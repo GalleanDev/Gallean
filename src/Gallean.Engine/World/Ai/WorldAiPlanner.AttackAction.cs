@@ -305,18 +305,26 @@ internal sealed partial class WorldAiPlanner
         {
             return scoring switch
             {
-                BattleScoringType.Ordered => UtilityScore.Combine(
-                [
-                    Considerations.PowerRatio(battle.Power),
-                    Considerations.ScenarioObjective(context, battle.Target),
-                    Considerations.ScenarioBlockedTarget(context, battle.BattleTarget),
-                    Considerations.Survival(Context.Estimator, context, battle)
-                ]),
+                BattleScoringType.Ordered => ScoreOrderedBattle(context, battle),
                 BattleScoringType.Roaming => ScoreRoamingBattle(context, battle),
                 BattleScoringType.Prefiltered => ScorePrefilteredBattle(context, battle),
                 BattleScoringType.Simulated => ScoreSimulatedBattle(context, battle),
                 BattleScoringType.Summon => ScoreSummonBattle(context, battle)
             };
+        }
+
+        private int ScoreOrderedBattle(ActionContext context, BattleInfo battle)
+        {
+            WorldAiEstimator.BattleEstimate estimate = Context.Estimator.EstimateBattle(battle.BattleState);
+
+            return UtilityScore.Combine(
+            [
+                Considerations.PowerRatio(battle.Power),
+                Considerations.Progress(estimate),
+                Considerations.ScenarioObjective(context, battle.Target),
+                Considerations.ScenarioBlockedTarget(context, battle.BattleTarget),
+                Considerations.Survival(Context.Estimator, context, battle)
+            ]);
         }
 
         private int ScoreSummonBattle(ActionContext context, BattleInfo battle)
@@ -342,11 +350,13 @@ internal sealed partial class WorldAiPlanner
             WorldAiTargetInterestVisitor interestVisitor = new(attitude);
             int interest = battle.Target.Accept(interestVisitor, new WorldAiTargetInterestVisitor.Context(state, context.Stack.OwnerId));
             int distance = context.Stack.Position.GetDistance(battle.TargetPosition);
+            WorldAiEstimator.BattleEstimate estimate = Context.Estimator.EstimateBattle(battle.BattleState);
 
             return UtilityScore.Combine(
             [
                 Considerations.PowerFilter(battle.Power),
                 Considerations.PowerRatio(battle.Power),
+                Considerations.Progress(estimate),
                 Considerations.Proximity(interest, distance),
                 Considerations.ScenarioObjective(context, battle.Target),
                 Considerations.ScenarioBlockedTarget(context, battle.BattleTarget),

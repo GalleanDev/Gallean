@@ -2669,6 +2669,48 @@ public sealed class WorldEngineAiTests
     }
 
     [Test]
+    public void StalemateTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(5, 1);
+
+        UnitWard weaponWard = new UnitAttackSourceWard(UnitAttackSource.Weapon, UnitWardCategory.Always);
+        UnitDefinition main = Leader("main", damage: 50, movementPoints: 6) with
+        {
+            Wards = [weaponWard]
+        };
+        UnitDefinition warded = TestHelpers.SimpleLeaderDefinition(
+                TestHelpers.SimpleUnitDefinition("warded", maxHitpoints: 100, initiative: 60, damage: 50),
+                movementPoints: 6, leadership: 6) with
+            {
+                Wards = [weaponWard]
+            };
+
+        WorldPlayer player1 = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map);
+        WorldPlayer player2 = TestHelpers.SimplePlayer(new WorldPlayerId(2), WorldRace.Heretic, map);
+
+        WorldStack wardedStack = EnemyStack(new WorldUnitId("wardedUnit"), "Warded", player2.Id, new WorldPosition(1, 0), warded, 20);
+        WorldStack mainStack = MyStack(new WorldUnitId("mainLeader"), "Main", player1.Id, new WorldPosition(0, 0), main, 100, 6, WorldStackOrder.Berserk.Instance);
+
+        (GameSession session, IEngineContext engine) = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(main)
+            .WithDefinition(warded)
+            .WithDefinition(TestHelpers.SimpleLord(player1.LordId, player1.Race, LordCategory.Warrior))
+            .WithPlayer(player1)
+            .WithDefinition(TestHelpers.SimpleLord(player2.LordId, player2.Race, LordCategory.Warrior))
+            .WithPlayer(player2)
+            .WithSubrace(TestHelpers.NeutralSubrace)
+            .WithStack(mainStack)
+            .WithStack(wardedStack)
+            .BuildSession();
+
+        TestWorldAiRunner runner = new(session, engine);
+
+        Assert.That(TestWorldAiTraceFormatter.Format(runner.PlayTurn()), Is.Empty);
+        Assert.That(session.World.State.Stacks[mainStack.Id], Is.EqualTo(mainStack));
+    }
+
+    [Test]
     public void AttackStackOrderHurtTest()
     {
         WorldMap map = TestHelpers.SimpleMap(5, 3);
