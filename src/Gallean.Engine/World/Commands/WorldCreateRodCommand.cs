@@ -86,7 +86,7 @@ public sealed record WorldCreateRodCommand(
 
         foreach (WorldPosition position in ScenarioLocationCalculator.EnumerateTiles(TargetPosition, 1, state.Map))
         {
-            if (plan.GetFortificationAt(position) is not null)
+            if (plan.GetFortificationAt(position) is WorldCity or WorldCapital)
             {
                 return WorldCommandResult.Fail(WorldCommandError.RodInvalidLocation);
             }

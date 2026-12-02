@@ -322,6 +322,54 @@ public sealed class WorldEngineCreateRodTests
     }
 
     [Test]
+    public void NearRuinTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(8, 4);
+
+        UnitDefinition rodLeaderDefinition = RodLeaderDefinition();
+        WorldPlayer player1 = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map) with
+        {
+            Resources = new WorldResourceSet(150, 0, 0, 0, 0, 0)
+        };
+
+        WorldRuin ruin = new(
+            Id: new WorldFortificationId("ruin"),
+            NameTextId: new ScenarioTextId("Ruin"),
+            Footprint: FortificationCalculator.CreateFootprint(new WorldPosition(2, 2), FortificationCalculator.RuinFootprint),
+            Variant: new WorldObjectVariant(0),
+            Garrison: UnitGrid<WorldUnit>.Empty,
+            Resources: WorldResourceSet.Empty,
+            Item: null,
+            LooterId: null,
+            AiPriority: 0);
+
+        WorldStack stack = TestHelpers.SimpleStack(
+            new WorldStackId("rod-leader"),
+            player1.Id,
+            new WorldPosition(4, 2),
+            new UnitGrid<WorldUnit>.Builder()
+                .Place(TestHelpers.SimpleUnit(new WorldUnitId("rodLeader"), rodLeaderDefinition), GridPosition.FrontBottom, false)
+                .Build(),
+            movementPoints: 20);
+
+        WorldEngine engine = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(rodLeaderDefinition)
+            .WithDefinition(TestHelpers.SimpleLord(player1.LordId, player1.Race, LordCategory.Warrior))
+            .WithPlayer(player1)
+            .WithRuin(ruin)
+            .WithStack(stack)
+            .Build();
+
+        engine.CheckCommand(
+            new WorldCreateRodCommand(stack.Id, new WorldPosition(3, 2)),
+            [
+                new WorldRodCreatedEvent(new WorldRodId("Rod0001"), player1.Id, new WorldPosition(3, 2)),
+                new WorldStackMovementConsumedEvent(stack.Id, 0)
+            ]);
+    }
+
+    [Test]
     public void TargetTooFarTest()
     {
         WorldMap map = TestHelpers.SimpleMap(6, 3);
