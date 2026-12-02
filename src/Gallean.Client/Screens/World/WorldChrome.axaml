@@ -423,6 +423,14 @@
     <Setter Property="Margin" Value="0" />
     <Setter Property="VerticalAlignment" Value="Center" />
   </Style>
+  <Style Selector="StackPanel.world-caption local|IconVisual">
+    <Setter Property="Width" Value="18" />
+    <Setter Property="Height" Value="18" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+    <Setter Property="Foreground" Value="{StaticResource WorldStackBarMovesBrush}" />
+    <Setter Property="Outline" Value="{StaticResource WorldStackBarTextOutlineBrush}" />
+    <Setter Property="OutlineThickness" Value="1" />
+  </Style>
 
   <Style Selector="Panel.world-minimap">
     <Setter Property="Width" Value="224" />

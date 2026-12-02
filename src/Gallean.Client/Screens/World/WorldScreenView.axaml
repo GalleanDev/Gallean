@@ -475,6 +475,18 @@
             </Border>
           </StackPanel>
         </local:AnchorPanel>
+        <local:AnchorPanel Classes="world-caption-anchor medallion" IsVisible="{Binding !IsViewPlayerTurn}">
+          <StackPanel Classes="world-caption" IsVisible="{Binding !IsFastForward}">
+            <local:OutlinedTextBlock Classes="world-caption" Text="{local:Text 'Speed up'}" />
+            <Border Classes="keycap">
+              <TextBlock Text="{local:Text 'Space'}" />
+            </Border>
+          </StackPanel>
+          <StackPanel Classes="world-caption" IsVisible="{Binding IsFastForward}">
+            <local:IconVisual Moniker="ChevronsRight" />
+            <local:OutlinedTextBlock Classes="world-caption" Text="{local:Text 'Fast forward'}" />
+          </StackPanel>
+        </local:AnchorPanel>
       </Panel>
     </Panel>
 
