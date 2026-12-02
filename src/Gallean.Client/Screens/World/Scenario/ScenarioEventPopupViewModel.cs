@@ -11,15 +11,12 @@ internal sealed class ScenarioEventPopupViewModel : AbstractLiveBackgroundScreen
     {
         this.messages = messages;
 
-        LeftPortrait = new ScenarioEventPopupPortraitViewModel(FindPortraitKey(messages, isPortraitLeft: true));
-        RightPortrait = new ScenarioEventPopupPortraitViewModel(FindPortraitKey(messages, isPortraitLeft: false));
-
         Reveal(messages[0]);
     }
 
     public ObservableCollection<ScenarioEventPopupMessageViewModel> Messages { get; } = [];
-    public ScenarioEventPopupPortraitViewModel LeftPortrait { get; }
-    public ScenarioEventPopupPortraitViewModel RightPortrait { get; }
+    public ScenarioEventPopupPortraitViewModel LeftPortrait { get; } = new();
+    public ScenarioEventPopupPortraitViewModel RightPortrait { get; } = new();
 
     public override TimeSpan RevealDuration => TimeSpan.FromMilliseconds(250);
     public override AssetSoundKey OpenSound => new AssetSoundKey.InterfaceOpen();
@@ -39,19 +36,6 @@ internal sealed class ScenarioEventPopupViewModel : AbstractLiveBackgroundScreen
 
             return true;
         }
-    }
-
-    private static AssetSpriteKey? FindPortraitKey(ImmutableArray<ScenarioEventPopupMessage> messages, bool isPortraitLeft)
-    {
-        foreach (ScenarioEventPopupMessage message in messages)
-        {
-            if (message.PortraitKey is not null && message.IsPortraitLeft == isPortraitLeft)
-            {
-                return message.PortraitKey;
-            }
-        }
-
-        return null;
     }
 
     private void Reveal(ScenarioEventPopupMessage message)

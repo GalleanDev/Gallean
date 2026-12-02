@@ -23,13 +23,15 @@ public sealed class ScenarioEventPopupViewModelTests
         Assert.That(popup.Messages, Is.EqualTo([new ScenarioEventPopupMessageViewModel(first)]));
         Assert.That(popup.LeftPortrait.PortraitKey, Is.EqualTo(first.PortraitKey));
         Assert.That(popup.LeftPortrait.IsActive, Is.True);
-        Assert.That(popup.RightPortrait.PortraitKey, Is.EqualTo(second.PortraitKey));
+        Assert.That(popup.RightPortrait.PortraitKey, Is.Null);
         Assert.That(popup.RightPortrait.IsActive, Is.False);
 
         popup.CloseCommand.Execute(null);
 
         Assert.That(popup.Messages, Is.EqualTo([new ScenarioEventPopupMessageViewModel(first), new ScenarioEventPopupMessageViewModel(second)]));
+        Assert.That(popup.LeftPortrait.PortraitKey, Is.EqualTo(first.PortraitKey));
         Assert.That(popup.LeftPortrait.IsActive, Is.False);
+        Assert.That(popup.RightPortrait.PortraitKey, Is.EqualTo(second.PortraitKey));
         Assert.That(popup.RightPortrait.IsActive, Is.True);
 
         popup.CloseCommand.Execute(null);
@@ -87,5 +89,22 @@ public sealed class ScenarioEventPopupViewModelTests
         Assert.That(popup.LeftPortrait.IsActive, Is.False);
         Assert.That(popup.RightPortrait.PortraitKey, Is.Null);
         Assert.That(popup.RightPortrait.IsActive, Is.False);
+    }
+
+    [Test]
+    public void RevealSpeakerTest()
+    {
+        ScenarioEventPopupMessage narration = new([new ScenarioTextSpan("THE SIEGE OF TEMPERANCE", ScenarioTextSpanType.Text)], "", PortraitKey: null, IsPortraitLeft: true);
+        ScenarioEventPopupMessage speaker = MakeMessage("g000uu0001", isPortraitLeft: true);
+
+        ScenarioEventPopupViewModel popup = new([narration, speaker]);
+
+        Assert.That(popup.LeftPortrait.PortraitKey, Is.Null);
+        Assert.That(popup.LeftPortrait.IsActive, Is.False);
+
+        popup.CloseCommand.Execute(null);
+
+        Assert.That(popup.LeftPortrait.PortraitKey, Is.EqualTo(speaker.PortraitKey));
+        Assert.That(popup.LeftPortrait.IsActive, Is.True);
     }
 }
