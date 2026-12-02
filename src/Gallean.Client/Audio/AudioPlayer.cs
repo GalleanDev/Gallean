@@ -7,6 +7,9 @@ internal sealed class AudioPlayer : IAudioPlayer
 {
     private const float MusicMixLevel = 0.8f;
 
+    private static readonly TimeSpan MusicFadeDuration = TimeSpan.FromSeconds(1);
+    private static readonly TimeSpan VoiceFadeDuration = TimeSpan.FromMilliseconds(150);
+
     private readonly IAssetProvider assets;
     private readonly ILog log;
     private readonly MixingSampleProvider sounds = CreateMixer();
@@ -66,7 +69,7 @@ internal sealed class AudioPlayer : IAudioPlayer
             return null;
         }
 
-        MusicSampleProvider samples = new(new MusicQueueSampleProvider(assets, queue, position));
+        MusicSampleProvider samples = new(new MusicQueueSampleProvider(assets, queue, position), MusicFadeDuration);
 
         if (TryAddMixerInput(music, samples))
         {
@@ -85,7 +88,8 @@ internal sealed class AudioPlayer : IAudioPlayer
             return null;
         }
 
-        MusicQueueSampleProvider samples = new(assets, MusicQueue.Create([key], isLooping: false), MusicPosition.Start);
+        MusicQueueSampleProvider voice = new(assets, MusicQueue.Create([key], isLooping: false), MusicPosition.Start);
+        MusicSampleProvider samples = new(voice, VoiceFadeDuration);
 
         if (TryAddMixerInput(music, samples))
         {
