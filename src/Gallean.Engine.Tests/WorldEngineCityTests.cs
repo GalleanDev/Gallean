@@ -63,8 +63,8 @@ public sealed class WorldEngineCityTests
         engine.CheckCommand(new WorldStartGameCommand(),
         [
             new WorldTurnStartingEvent(new WorldPlayerId(1)),
-            new WorldStackMovementRestoredEvent(new WorldStackId("stack1"), 10),
             new WorldTurnStartedEvent(new WorldPlayerId(1)),
+            new WorldStackMovementRestoredEvent(new WorldStackId("stack1"), 10),
             new WorldTurnResourcesGeneratedEvent(new WorldPlayerId(1), new WorldResourceSet(100, 25, 0, 0, 0, 0))
         ]);
 
@@ -144,8 +144,8 @@ public sealed class WorldEngineCityTests
         engine.CheckCommand(new WorldStartGameCommand(),
         [
             new WorldTurnStartingEvent(new WorldPlayerId(1)),
-            new WorldStackMovementRestoredEvent(new WorldStackId("Stack1"), 10),
             new WorldTurnStartedEvent(new WorldPlayerId(1)),
+            new WorldStackMovementRestoredEvent(new WorldStackId("Stack1"), 10),
             new WorldTurnResourcesGeneratedEvent(new WorldPlayerId(1), new WorldResourceSet(100, 25, 0, 0, 0, 0))
         ]);
 
@@ -449,9 +449,9 @@ public sealed class WorldEngineCityTests
         engine.CheckCommand(new WorldStartGameCommand(),
         [
             new WorldTurnStartingEvent(new WorldPlayerId(1)),
+            new WorldTurnStartedEvent(new WorldPlayerId(1)),
             new WorldStackMovementRestoredEvent(new WorldStackId("stack1"), 5),
             new WorldStackMovementRestoredEvent(new WorldStackId("stack2"), 5),
-            new WorldTurnStartedEvent(new WorldPlayerId(1)),
             new WorldTurnResourcesGeneratedEvent(new WorldPlayerId(1), new WorldResourceSet(100, 25, 0, 0, 0, 0))
         ]);
 
@@ -469,9 +469,9 @@ public sealed class WorldEngineCityTests
             new WorldRoundEndedEvent(),
             new WorldRoundStartedEvent(),
             new WorldTurnStartingEvent(new WorldPlayerId(1)),
+            new WorldTurnStartedEvent(new WorldPlayerId(1)),
             new WorldStackMovementRestoredEvent(new WorldStackId("stack1"), 5),
             new WorldStackMovementRestoredEvent(new WorldStackId("stack2"), 5),
-            new WorldTurnStartedEvent(new WorldPlayerId(1)),
             new WorldTurnResourcesGeneratedEvent(new WorldPlayerId(1), new WorldResourceSet(100, 25, 0, 0, 0, 0))
         ]);
 

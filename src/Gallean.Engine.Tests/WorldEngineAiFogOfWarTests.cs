@@ -61,8 +61,8 @@ public sealed class WorldEngineAiFogOfWarTests
             new WorldRoundEndedEvent(),
             new WorldRoundStartedEvent(),
             new WorldTurnStartingEvent(player2.Id),
-            new WorldStackMovementRestoredEvent(enemyStack.Id, 6),
             new WorldTurnStartedEvent(player2.Id),
+            new WorldStackMovementRestoredEvent(enemyStack.Id, 6),
             new WorldTurnResourcesGeneratedEvent(player2.Id, new WorldResourceSet(100, 0, 0, 0, 25, 0)),
             new WorldAiActionEndedEvent(player1.Id, memory)
         ]);

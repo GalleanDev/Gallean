@@ -243,8 +243,8 @@ public sealed class WorldEngineScenarioEventEffectTests
 
         engine.CheckCommand(new WorldStartGameCommand(), [
             new WorldTurnStartingEvent(player.Id),
-            new WorldStackMovementRestoredEvent(stack.Id, 10),
             new WorldTurnStartedEvent(player.Id),
+            new WorldStackMovementRestoredEvent(stack.Id, 10),
             new WorldTurnResourcesGeneratedEvent(player.Id, new WorldResourceSet(100, 0, 0, 25, 0, 0)),
             new WorldScenarioEventTriggeringEvent(scenarioEvent.Id, player.Id, new ScenarioEventTurnStartedTrigger(player.Id)),
             new WorldStackRelocatedEvent(stack.Id, new WorldPosition(0, 0), new WorldPosition(1, 0), WorldStackDirection.SouthEast),
@@ -622,8 +622,8 @@ public sealed class WorldEngineScenarioEventEffectTests
 
         engine.CheckCommand(new WorldStartGameCommand(), [
             new WorldTurnStartingEvent(player.Id),
-            new WorldStackMovementRestoredEvent(stack.Id, 10),
             new WorldTurnStartedEvent(player.Id),
+            new WorldStackMovementRestoredEvent(stack.Id, 10),
             new WorldTurnResourcesGeneratedEvent(player.Id, new WorldResourceSet(100, 0, 0, 25, 0, 0)),
             new WorldScenarioEventTriggeringEvent(moveEvent.Id, player.Id, new ScenarioEventTurnStartedTrigger(player.Id)),
             new WorldStackRelocatedEvent(stack.Id, new WorldPosition(0, 0), new WorldPosition(1, 0), WorldStackDirection.SouthEast),
@@ -694,8 +694,8 @@ public sealed class WorldEngineScenarioEventEffectTests
 
         engine.CheckCommand(new WorldStartGameCommand(), [
             new WorldTurnStartingEvent(player.Id),
-            new WorldStackMovementRestoredEvent(stack.Id, 10),
             new WorldTurnStartedEvent(player.Id),
+            new WorldStackMovementRestoredEvent(stack.Id, 10),
             new WorldTurnResourcesGeneratedEvent(player.Id, new WorldResourceSet(100, 0, 0, 25, 0, 0)),
             new WorldScenarioEventTriggeringEvent(scenarioEvent.Id, player.Id, new ScenarioEventTurnStartedTrigger(player.Id)),
             new WorldStackRelocatedEvent(stack.Id, new WorldPosition(0, 0), new WorldPosition(2, 0), WorldStackDirection.SouthEast),
@@ -761,8 +761,8 @@ public sealed class WorldEngineScenarioEventEffectTests
 
         engine.CheckCommand(new WorldStartGameCommand(), [
             new WorldTurnStartingEvent(player.Id),
-            new WorldStackMovementRestoredEvent(stack.Id, 10),
             new WorldTurnStartedEvent(player.Id),
+            new WorldStackMovementRestoredEvent(stack.Id, 10),
             new WorldTurnResourcesGeneratedEvent(player.Id, new WorldResourceSet(100, 0, 0, 25, 0, 0)),
             new WorldScenarioEventTriggeringEvent(scenarioEvent.Id, player.Id, new ScenarioEventTurnStartedTrigger(player.Id)),
             new WorldStackRelocatedEvent(stack.Id, new WorldPosition(0, 0), new WorldPosition(1, 0), WorldStackDirection.SouthEast),
@@ -924,8 +924,8 @@ public sealed class WorldEngineScenarioEventEffectTests
 
         engine.CheckCommand(new WorldStartGameCommand(), [
             new WorldTurnStartingEvent(player.Id),
-            new WorldStackMovementRestoredEvent(stack.Id, 10),
             new WorldTurnStartedEvent(player.Id),
+            new WorldStackMovementRestoredEvent(stack.Id, 10),
             new WorldTurnResourcesGeneratedEvent(player.Id, new WorldResourceSet(100, 0, 0, 25, 0, 0)),
             new WorldScenarioEventTriggeringEvent(scenarioEvent.Id, player.Id, new ScenarioEventTurnStartedTrigger(player.Id)),
             new WorldScenarioEventTriggeredEvent(scenarioEvent.Id, player.Id, new ScenarioEventTurnStartedTrigger(player.Id))
@@ -1169,8 +1169,8 @@ public sealed class WorldEngineScenarioEventEffectTests
 
         engine.CheckCommand(new WorldStartGameCommand(), [
             new WorldTurnStartingEvent(player.Id),
-            new WorldStackMovementRestoredEvent(ambush.Id, 6),
             new WorldTurnStartedEvent(player.Id),
+            new WorldStackMovementRestoredEvent(ambush.Id, 6),
             new WorldTurnResourcesGeneratedEvent(player.Id, new WorldResourceSet(100, 0, 0, 25, 0, 0)),
             new WorldScenarioEventTriggeringEvent(scenarioEvent.Id, player.Id, new ScenarioEventTurnStartedTrigger(player.Id)),
             new WorldScenarioEventTriggeredEvent(scenarioEvent.Id, player.Id, new ScenarioEventTurnStartedTrigger(player.Id))
@@ -1757,8 +1757,8 @@ public sealed class WorldEngineScenarioEventEffectTests
 
         engine.CheckCommand(new WorldStartGameCommand(), [
             new WorldTurnStartingEvent(player.Id),
-            new WorldStackMovementRestoredEvent(blocker.Id, 6),
             new WorldTurnStartedEvent(player.Id),
+            new WorldStackMovementRestoredEvent(blocker.Id, 6),
             new WorldTurnResourcesGeneratedEvent(player.Id, new WorldResourceSet(100, 0, 0, 25, 0, 0)),
             new WorldScenarioEventTriggeringEvent(scenarioEvent.Id, player.Id, new ScenarioEventTurnStartedTrigger(player.Id)),
             new WorldStackCreatedEvent(created, WorldResourceSet.Empty),
@@ -1845,8 +1845,8 @@ public sealed class WorldEngineScenarioEventEffectTests
 
         engine.CheckCommand(new WorldStartGameCommand(), [
             new WorldTurnStartingEvent(player.Id),
-            new WorldStackMovementRestoredEvent(blocker.Id, 6),
             new WorldTurnStartedEvent(player.Id),
+            new WorldStackMovementRestoredEvent(blocker.Id, 6),
             new WorldTurnResourcesGeneratedEvent(player.Id, new WorldResourceSet(100, 0, 0, 25, 0, 0)),
             new WorldScenarioEventTriggeringEvent(scenarioEvent.Id, player.Id, new ScenarioEventTurnStartedTrigger(player.Id)),
             new WorldStackCreatedEvent(created, WorldResourceSet.Empty),
@@ -1979,8 +1979,8 @@ public sealed class WorldEngineScenarioEventEffectTests
 
         engine.CheckCommand(new WorldStartGameCommand(), [
             new WorldTurnStartingEvent(player.Id),
-            new WorldStackMovementRestoredEvent(stack.Id, 6),
             new WorldTurnStartedEvent(player.Id),
+            new WorldStackMovementRestoredEvent(stack.Id, 6),
             new WorldTurnResourcesGeneratedEvent(player.Id, new WorldResourceSet(100, 0, 0, 25, 0, 0)),
             new WorldScenarioEventTriggeringEvent(scenarioEvent.Id, player.Id, new ScenarioEventTurnStartedTrigger(player.Id)),
             new WorldStackRemovedEvent(stack.Id),
@@ -2147,9 +2147,9 @@ public sealed class WorldEngineScenarioEventEffectTests
 
         engine.CheckCommand(new WorldStartGameCommand(), [
             new WorldTurnStartingEvent(player.Id),
+            new WorldTurnStartedEvent(player.Id),
             new WorldStackMovementRestoredEvent(first.Id, 6),
             new WorldStackMovementRestoredEvent(second.Id, 6),
-            new WorldTurnStartedEvent(player.Id),
             new WorldTurnResourcesGeneratedEvent(player.Id, new WorldResourceSet(100, 0, 0, 25, 0, 0)),
             new WorldScenarioEventTriggeringEvent(scenarioEvent.Id, player.Id, new ScenarioEventTurnStartedTrigger(player.Id)),
             new WorldStackRemovedEvent(first.Id),
@@ -3247,8 +3247,8 @@ public sealed class WorldEngineScenarioEventEffectTests
 
         engine.CheckCommand(new WorldStartGameCommand(), [
             new WorldTurnStartingEvent(player.Id),
-            new WorldStackMovementRestoredEvent(stack.Id, 6),
             new WorldTurnStartedEvent(player.Id),
+            new WorldStackMovementRestoredEvent(stack.Id, 6),
             new WorldTurnResourcesGeneratedEvent(player.Id, new WorldResourceSet(100, 0, 0, 25, 0, 0)),
             new WorldScenarioEventTriggeringEvent(scenarioEvent.Id, player.Id, new ScenarioEventTurnStartedTrigger(player.Id)),
             new WorldStackOwnerChangedEvent(stack.Id, newOwner.Id, newSubrace.Id, PlayAnimation: true),
@@ -3319,8 +3319,8 @@ public sealed class WorldEngineScenarioEventEffectTests
 
         engine.CheckCommand(new WorldStartGameCommand(), [
             new WorldTurnStartingEvent(player.Id),
-            new WorldStackMovementRestoredEvent(stack.Id, 6),
             new WorldTurnStartedEvent(player.Id),
+            new WorldStackMovementRestoredEvent(stack.Id, 6),
             new WorldTurnResourcesGeneratedEvent(player.Id, new WorldResourceSet(100, 0, 0, 25, 0, 0)),
             new WorldScenarioEventTriggeringEvent(scenarioEvent.Id, player.Id, new ScenarioEventTurnStartedTrigger(player.Id)),
             new WorldStackOwnerChangedEvent(stack.Id, newOwner.Id, newSubrace.Id, PlayAnimation: false),
@@ -3388,8 +3388,8 @@ public sealed class WorldEngineScenarioEventEffectTests
 
         engine.CheckCommand(new WorldStartGameCommand(), [
             new WorldTurnStartingEvent(player.Id),
-            new WorldStackMovementRestoredEvent(stack.Id, 6),
             new WorldTurnStartedEvent(player.Id),
+            new WorldStackMovementRestoredEvent(stack.Id, 6),
             new WorldTurnResourcesGeneratedEvent(player.Id, new WorldResourceSet(100, 0, 0, 25, 0, 0)),
             new WorldScenarioEventTriggeringEvent(scenarioEvent.Id, player.Id, new ScenarioEventTurnStartedTrigger(player.Id)),
             new WorldStackOwnerChangedEvent(stack.Id, player.Id, TestHelpers.NeutralSubrace.Id, PlayAnimation: true),
@@ -3474,9 +3474,9 @@ public sealed class WorldEngineScenarioEventEffectTests
 
         engine.CheckCommand(new WorldStartGameCommand(), [
             new WorldTurnStartingEvent(player.Id),
+            new WorldTurnStartedEvent(player.Id),
             new WorldStackMovementRestoredEvent(first.Id, 6),
             new WorldStackMovementRestoredEvent(second.Id, 6),
-            new WorldTurnStartedEvent(player.Id),
             new WorldTurnResourcesGeneratedEvent(player.Id, new WorldResourceSet(100, 0, 0, 25, 0, 0)),
             new WorldScenarioEventTriggeringEvent(scenarioEvent.Id, player.Id, new ScenarioEventTurnStartedTrigger(player.Id)),
             new WorldStackOwnerChangedEvent(first.Id, newOwner.Id, newSubrace.Id, PlayAnimation: true),
@@ -3635,8 +3635,8 @@ public sealed class WorldEngineScenarioEventEffectTests
 
         engine.CheckCommand(new WorldStartGameCommand(), [
             new WorldTurnStartingEvent(player.Id),
-            new WorldStackMovementRestoredEvent(stack.Id, 6),
             new WorldTurnStartedEvent(player.Id),
+            new WorldStackMovementRestoredEvent(stack.Id, 6),
             new WorldTurnResourcesGeneratedEvent(player.Id, new WorldResourceSet(100, 0, 0, 25, 0, 0)),
             new WorldScenarioEventTriggeringEvent(scenarioEvent.Id, player.Id, new ScenarioEventTurnStartedTrigger(player.Id)),
             new WorldStackRelocatedEvent(stack.Id, new WorldPosition(3, 3), new WorldPosition(4, 4), WorldStackDirection.South),
@@ -3725,8 +3725,8 @@ public sealed class WorldEngineScenarioEventEffectTests
 
         engine.CheckCommand(new WorldStartGameCommand(), [
             new WorldTurnStartingEvent(player.Id),
-            new WorldStackMovementRestoredEvent(stack.Id, 6),
             new WorldTurnStartedEvent(player.Id),
+            new WorldStackMovementRestoredEvent(stack.Id, 6),
             new WorldTurnResourcesGeneratedEvent(player.Id, new WorldResourceSet(100, 0, 0, 25, 0, 0)),
             new WorldScenarioEventTriggeringEvent(scenarioEvent.Id, player.Id, new ScenarioEventTurnStartedTrigger(player.Id)),
             new WorldStackOwnerChangedEvent(stack.Id, newOwner.Id, newSubrace.Id, PlayAnimation: true),
@@ -3812,8 +3812,8 @@ public sealed class WorldEngineScenarioEventEffectTests
 
         engine.CheckCommand(new WorldStartGameCommand(), [
             new WorldTurnStartingEvent(player.Id),
-            new WorldStackMovementRestoredEvent(stack.Id, 6),
             new WorldTurnStartedEvent(player.Id),
+            new WorldStackMovementRestoredEvent(stack.Id, 6),
             new WorldTurnResourcesGeneratedEvent(player.Id, new WorldResourceSet(100, 0, 0, 25, 0, 0)),
             new WorldScenarioEventTriggeringEvent(scenarioEvent.Id, player.Id, new ScenarioEventTurnStartedTrigger(player.Id)),
             new WorldStackRelocatedEvent(stack.Id, new WorldPosition(3, 3), new WorldPosition(3, 4), WorldStackDirection.SouthWest),
@@ -3897,8 +3897,8 @@ public sealed class WorldEngineScenarioEventEffectTests
 
         engine.CheckCommand(new WorldStartGameCommand(), [
             new WorldTurnStartingEvent(player.Id),
-            new WorldStackMovementRestoredEvent(stack.Id, 6),
             new WorldTurnStartedEvent(player.Id),
+            new WorldStackMovementRestoredEvent(stack.Id, 6),
             new WorldTurnResourcesGeneratedEvent(player.Id, new WorldResourceSet(100, 0, 0, 25, 0, 0)),
             new WorldScenarioEventTriggeringEvent(scenarioEvent.Id, player.Id, new ScenarioEventTurnStartedTrigger(player.Id)),
             new WorldStackRelocatedEvent(stack.Id, new WorldPosition(3, 3), new WorldPosition(4, 4), WorldStackDirection.South),
@@ -3978,8 +3978,8 @@ public sealed class WorldEngineScenarioEventEffectTests
 
         engine.CheckCommand(new WorldStartGameCommand(), [
             new WorldTurnStartingEvent(player.Id),
-            new WorldStackMovementRestoredEvent(stack.Id, 6),
             new WorldTurnStartedEvent(player.Id),
+            new WorldStackMovementRestoredEvent(stack.Id, 6),
             new WorldTurnResourcesGeneratedEvent(player.Id, new WorldResourceSet(100, 0, 0, 25, 0, 0)),
             new WorldScenarioEventTriggeringEvent(scenarioEvent.Id, player.Id, new ScenarioEventTurnStartedTrigger(player.Id)),
             new WorldStackRelocatedEvent(stack.Id, new WorldPosition(3, 3), new WorldPosition(4, 4), WorldStackDirection.South),
@@ -4046,8 +4046,8 @@ public sealed class WorldEngineScenarioEventEffectTests
 
         engine.CheckCommand(new WorldStartGameCommand(), [
             new WorldTurnStartingEvent(player.Id),
-            new WorldStackMovementRestoredEvent(stack.Id, 6),
             new WorldTurnStartedEvent(player.Id),
+            new WorldStackMovementRestoredEvent(stack.Id, 6),
             new WorldTurnResourcesGeneratedEvent(player.Id, new WorldResourceSet(100, 0, 0, 25, 0, 0)),
             new WorldScenarioEventTriggeringEvent(scenarioEvent.Id, player.Id, new ScenarioEventTurnStartedTrigger(player.Id)),
             new WorldStackOrderChangedEvent(stack.Id, WorldStackOrder.Berserk.Instance),
@@ -4117,9 +4117,9 @@ public sealed class WorldEngineScenarioEventEffectTests
 
         engine.CheckCommand(new WorldStartGameCommand(), [
             new WorldTurnStartingEvent(player.Id),
+            new WorldTurnStartedEvent(player.Id),
             new WorldStackMovementRestoredEvent(stack.Id, 6),
             new WorldStackMovementRestoredEvent(enemy.Id, 6),
-            new WorldTurnStartedEvent(player.Id),
             new WorldTurnResourcesGeneratedEvent(player.Id, new WorldResourceSet(100, 0, 0, 25, 0, 0)),
             new WorldScenarioEventTriggeringEvent(scenarioEvent.Id, player.Id, new ScenarioEventTurnStartedTrigger(player.Id)),
             new WorldStackOrderChangedEvent(stack.Id, order),
@@ -4241,9 +4241,9 @@ public sealed class WorldEngineScenarioEventEffectTests
 
         engine.CheckCommand(new WorldStartGameCommand(), [
             new WorldTurnStartingEvent(player.Id),
+            new WorldTurnStartedEvent(player.Id),
             new WorldStackMovementRestoredEvent(first.Id, 6),
             new WorldStackMovementRestoredEvent(second.Id, 6),
-            new WorldTurnStartedEvent(player.Id),
             new WorldTurnResourcesGeneratedEvent(player.Id, new WorldResourceSet(100, 0, 0, 25, 0, 0)),
             new WorldScenarioEventTriggeringEvent(scenarioEvent.Id, player.Id, new ScenarioEventTurnStartedTrigger(player.Id)),
             new WorldStackOrderChangedEvent(first.Id, WorldStackOrder.Berserk.Instance),
@@ -4320,9 +4320,9 @@ public sealed class WorldEngineScenarioEventEffectTests
 
         engine.CheckCommand(new WorldStartGameCommand(), [
             new WorldTurnStartingEvent(player.Id),
+            new WorldTurnStartedEvent(player.Id),
             new WorldStackMovementRestoredEvent(first.Id, 6),
             new WorldStackMovementRestoredEvent(second.Id, 6),
-            new WorldTurnStartedEvent(player.Id),
             new WorldTurnResourcesGeneratedEvent(player.Id, new WorldResourceSet(100, 0, 0, 25, 0, 0)),
             new WorldScenarioEventTriggeringEvent(scenarioEvent.Id, player.Id, new ScenarioEventTurnStartedTrigger(player.Id)),
             new WorldStackOrderChangedEvent(first.Id, WorldStackOrder.Berserk.Instance),
@@ -4716,8 +4716,8 @@ public sealed class WorldEngineScenarioEventEffectTests
 
         engine.CheckCommand(new WorldStartGameCommand(), [
             new WorldTurnStartingEvent(player.Id),
-            new WorldStackMovementRestoredEvent(ambush.Id, 6),
             new WorldTurnStartedEvent(player.Id),
+            new WorldStackMovementRestoredEvent(ambush.Id, 6),
             new WorldTurnResourcesGeneratedEvent(player.Id, new WorldResourceSet(100, 0, 0, 25, 0, 0)),
             new WorldScenarioEventTriggeringEvent(scenarioEvent.Id, player.Id, new ScenarioEventTurnStartedTrigger(player.Id)),
             new WorldScenarioEventTriggeredEvent(scenarioEvent.Id, player.Id, new ScenarioEventTurnStartedTrigger(player.Id))
@@ -5899,8 +5899,8 @@ public sealed class WorldEngineScenarioEventEffectTests
 
         engine.CheckCommand(new WorldStartGameCommand(), [
             new WorldTurnStartingEvent(player.Id),
-            new WorldStackMovementRestoredEvent(stack.Id, 6),
             new WorldTurnStartedEvent(player.Id),
+            new WorldStackMovementRestoredEvent(stack.Id, 6),
             new WorldTurnResourcesGeneratedEvent(player.Id, new WorldResourceSet(100, 0, 0, 25, 0, 0)),
             new WorldScenarioEventTriggeringEvent(scenarioEvent.Id, player.Id, new ScenarioEventTurnStartedTrigger(player.Id)),
             new WorldStackOwnerChangedEvent(stack.Id, newOwner.Id, newSubrace.Id, PlayAnimation: true),
@@ -5984,8 +5984,8 @@ public sealed class WorldEngineScenarioEventEffectTests
 
         engine.CheckCommand(new WorldStartGameCommand(), [
             new WorldTurnStartingEvent(player.Id),
-            new WorldStackMovementRestoredEvent(stack.Id, 6),
             new WorldTurnStartedEvent(player.Id),
+            new WorldStackMovementRestoredEvent(stack.Id, 6),
             new WorldTurnResourcesGeneratedEvent(player.Id, new WorldResourceSet(100, 0, 0, 25, 0, 0)),
             new WorldScenarioEventTriggeringEvent(scenarioEvent.Id, player.Id, new ScenarioEventTurnStartedTrigger(player.Id)),
             new WorldStackOwnerChangedEvent(stack.Id, newOwner.Id, newSubrace.Id, PlayAnimation: true),
@@ -6072,8 +6072,8 @@ public sealed class WorldEngineScenarioEventEffectTests
 
         engine.CheckCommand(new WorldStartGameCommand(), [
             new WorldTurnStartingEvent(player.Id),
-            new WorldStackMovementRestoredEvent(stack.Id, 6),
             new WorldTurnStartedEvent(player.Id),
+            new WorldStackMovementRestoredEvent(stack.Id, 6),
             new WorldTurnResourcesGeneratedEvent(player.Id, new WorldResourceSet(100, 0, 0, 25, 0, 0)),
             new WorldScenarioEventTriggeringEvent(scenarioEvent.Id, player.Id, new ScenarioEventTurnStartedTrigger(player.Id)),
             new WorldStackOwnerChangedEvent(stack.Id, player.Id, newSubrace.Id, PlayAnimation: true),
@@ -6665,8 +6665,8 @@ public sealed class WorldEngineScenarioEventEffectTests
 
         engine.CheckCommand(new WorldStartGameCommand(), [
             new WorldTurnStartingEvent(player.Id),
-            new WorldStackMovementRestoredEvent(stack.Id, 6),
             new WorldTurnStartedEvent(player.Id),
+            new WorldStackMovementRestoredEvent(stack.Id, 6),
             new WorldTurnResourcesGeneratedEvent(player.Id, new WorldResourceSet(100, 0, 0, 25, 0, 0)),
             new WorldScenarioEventTriggeringEvent(scenarioEvent.Id, player.Id, new ScenarioEventTurnStartedTrigger(player.Id)),
             new WorldStackRemovedEvent(stack.Id),

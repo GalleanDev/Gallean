@@ -147,7 +147,6 @@ public sealed class WorldEngineSummonSpellTests
             new WorldRoundEndedEvent(),
             new WorldRoundStartedEvent(),
             new WorldTurnStartingEvent(player1.Id),
-            new WorldStackMovementRestoredEvent(stackId, 20),
             new WorldStackDestroyedEvent(stackId, Destroyer: null, DestroyerPlayerId: null),
             new WorldTurnStartedEvent(player1.Id),
             new WorldTurnResourcesGeneratedEvent(player1.Id, new WorldResourceSet(100, 25, 0, 0, 0, 0))
@@ -209,8 +208,8 @@ public sealed class WorldEngineSummonSpellTests
             new WorldRoundEndedEvent(),
             new WorldRoundStartedEvent(),
             new WorldTurnStartingEvent(player1.Id),
-            new WorldStackMovementRestoredEvent(stackId, 20),
             new WorldTurnStartedEvent(player1.Id),
+            new WorldStackMovementRestoredEvent(stackId, 20),
             new WorldTurnResourcesGeneratedEvent(player1.Id, new WorldResourceSet(100, 25, 0, 0, 0, 0))
         ]);
 
@@ -473,7 +472,6 @@ public sealed class WorldEngineSummonSpellTests
 
         engine.CheckCommand(new WorldStartGameCommand(), [
             new WorldTurnStartingEvent(player.Id),
-            new WorldStackMovementRestoredEvent(stackId, 20),
             new WorldUnitModifierExpiredEvent(new WorldUnitGroup.Stack(stackId), new WorldUnitId("summon"), modifier.Id),
             new WorldStackDestroyedEvent(stackId, null, null),
             new WorldTurnStartedEvent(player.Id),
@@ -514,7 +512,6 @@ public sealed class WorldEngineSummonSpellTests
 
         engine.CheckCommand(new WorldStartGameCommand(), [
             new WorldTurnStartingEvent(player.Id),
-            new WorldStackMovementRestoredEvent(expired.Id, 20),
             new WorldStackDestroyedEvent(expired.Id, Destroyer: null, DestroyerPlayerId: null),
             new WorldTurnStartedEvent(player.Id),
             new WorldTurnResourcesGeneratedEvent(player.Id, new WorldResourceSet(100, 25, 0, 0, 0, 0))
@@ -740,8 +737,8 @@ public sealed class WorldEngineSummonSpellTests
         engine.CheckCommand(new WorldEndTurnCommand(), [
             new WorldTurnEndedEvent(player.Id),
             new WorldTurnStartingEvent(enemy.Id),
-            new WorldStackMovementRestoredEvent(stackId, 20),
             new WorldTurnStartedEvent(enemy.Id),
+            new WorldStackMovementRestoredEvent(stackId, 20),
             new WorldTurnResourcesGeneratedEvent(enemy.Id, new WorldResourceSet(100, 25, 0, 0, 0, 0))
         ]);
 
@@ -760,7 +757,6 @@ public sealed class WorldEngineSummonSpellTests
         engine.CheckCommand(new WorldEndTurnCommand(), [
             new WorldTurnEndedEvent(player.Id),
             new WorldTurnStartingEvent(enemy.Id),
-            new WorldStackMovementRestoredEvent(stackId, 20),
             new WorldStackDestroyedEvent(stackId, Destroyer: null, DestroyerPlayerId: null),
             new WorldTurnStartedEvent(enemy.Id),
             new WorldTurnResourcesGeneratedEvent(enemy.Id, new WorldResourceSet(100, 25, 0, 0, 0, 0))

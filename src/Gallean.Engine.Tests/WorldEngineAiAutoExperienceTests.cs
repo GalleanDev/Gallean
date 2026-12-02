@@ -46,8 +46,8 @@ public sealed class WorldEngineAiAutoExperienceTests
         engine.CheckCommand(new WorldEndTurnCommand(), [
             new WorldTurnEndedEvent(human.Id),
             new WorldTurnStartingEvent(ai.Id),
-            new WorldStackMovementRestoredEvent(aiStack.Id, 4),
             new WorldTurnStartedEvent(ai.Id),
+            new WorldStackMovementRestoredEvent(aiStack.Id, 4),
             new WorldTurnResourcesGeneratedEvent(ai.Id, new WorldResourceSet(100, 0, 0, 0, 25, 0)),
             new WorldUnitExperienceGainedEvent(new WorldUnitGroup.Stack(aiStack.Id), new WorldUnitId("leader"), 20),
             new WorldUnitExperienceGainedEvent(new WorldUnitGroup.Stack(aiStack.Id), new WorldUnitId("soldier"), 20)
@@ -100,8 +100,8 @@ public sealed class WorldEngineAiAutoExperienceTests
         engine.CheckCommand(new WorldEndTurnCommand(), [
             new WorldTurnEndedEvent(human.Id),
             new WorldTurnStartingEvent(ai.Id),
-            new WorldStackMovementRestoredEvent(aiStack.Id, 4),
             new WorldTurnStartedEvent(ai.Id),
+            new WorldStackMovementRestoredEvent(aiStack.Id, 4),
             new WorldTurnResourcesGeneratedEvent(ai.Id, new WorldResourceSet(100, 0, 0, 0, 25, 0))
         ]);
 
@@ -196,8 +196,8 @@ public sealed class WorldEngineAiAutoExperienceTests
         engine.CheckCommand(new WorldEndTurnCommand(), [
             new WorldTurnEndedEvent(human.Id),
             new WorldTurnStartingEvent(ai.Id),
-            new WorldStackMovementRestoredEvent(aiStack.Id, 4),
             new WorldTurnStartedEvent(ai.Id),
+            new WorldStackMovementRestoredEvent(aiStack.Id, 4),
             new WorldTurnResourcesGeneratedEvent(ai.Id, new WorldResourceSet(145, 0, 0, 0, 36, 0)),
             new WorldUnitExperienceGainedEvent(new WorldUnitGroup.Stack(aiStack.Id), new WorldUnitId("leader"), 60)
         ]);
@@ -248,8 +248,8 @@ public sealed class WorldEngineAiAutoExperienceTests
         engine.CheckCommand(new WorldEndTurnCommand(), [
             new WorldTurnEndedEvent(human.Id),
             new WorldTurnStartingEvent(neutral.Id),
-            new WorldStackMovementRestoredEvent(neutralStack.Id, 4),
             new WorldTurnStartedEvent(neutral.Id),
+            new WorldStackMovementRestoredEvent(neutralStack.Id, 4),
             new WorldTurnResourcesGeneratedEvent(neutral.Id, WorldResourceSet.Empty),
             new WorldUnitExperienceGainedEvent(new WorldUnitGroup.Stack(neutralStack.Id), new WorldUnitId("leader"), 20)
         ]);
@@ -378,8 +378,8 @@ public sealed class WorldEngineAiAutoExperienceTests
         engine.CheckCommand(new WorldEndTurnCommand(), [
             new WorldTurnEndedEvent(human.Id),
             new WorldTurnStartingEvent(ai.Id),
-            new WorldStackMovementRestoredEvent(aiStack.Id, 4),
             new WorldTurnStartedEvent(ai.Id),
+            new WorldStackMovementRestoredEvent(aiStack.Id, 4),
             new WorldTurnResourcesGeneratedEvent(ai.Id, new WorldResourceSet(100, 0, 0, 0, 25, 0)),
             new WorldUnitUpgradedEvent(new WorldUnitGroup.Stack(aiStack.Id), new WorldUnitId("leader"), leader.Id, 2, 120),
             new WorldUnitUpgradedEvent(new WorldUnitGroup.Stack(aiStack.Id), new WorldUnitId("soldier"), soldier.Id, 2, 60),
@@ -464,8 +464,8 @@ public sealed class WorldEngineAiAutoExperienceTests
         engine.CheckCommand(new WorldEndTurnCommand(), [
             new WorldTurnEndedEvent(human.Id),
             new WorldTurnStartingEvent(ai.Id),
-            new WorldStackMovementRestoredEvent(aiStack.Id, 4),
             new WorldTurnStartedEvent(ai.Id),
+            new WorldStackMovementRestoredEvent(aiStack.Id, 4),
             new WorldTurnResourcesGeneratedEvent(ai.Id, new WorldResourceSet(100, 0, 0, 0, 25, 0)),
             new WorldUnitExperienceGainedEvent(new WorldUnitGroup.Stack(aiStack.Id), new WorldUnitId("leader"), 20),
             new WorldUnitExperienceGainedEvent(new WorldUnitGroup.Stack(aiStack.Id), new WorldUnitId("soldier"), 9)
@@ -543,8 +543,8 @@ public sealed class WorldEngineAiAutoExperienceTests
         engine.CheckCommand(new WorldEndTurnCommand(), [
             new WorldTurnEndedEvent(human.Id),
             new WorldTurnStartingEvent(ai.Id),
-            new WorldStackMovementRestoredEvent(aiStack.Id, 4),
             new WorldTurnStartedEvent(ai.Id),
+            new WorldStackMovementRestoredEvent(aiStack.Id, 4),
             new WorldTurnResourcesGeneratedEvent(ai.Id, new WorldResourceSet(145, 0, 0, 0, 36, 0)),
             new WorldUnitUpgradedEvent(new WorldUnitGroup.Stack(aiStack.Id), new WorldUnitId("leader"), leader.Id, 2, 120),
             new WorldUnitUpgradedEvent(new WorldUnitGroup.Stack(aiStack.Id), new WorldUnitId("soldier"), soldier.Id, 2, 60),
@@ -624,8 +624,8 @@ public sealed class WorldEngineAiAutoExperienceTests
         engine.CheckCommand(new WorldEndTurnCommand(), [
             new WorldTurnEndedEvent(human.Id),
             new WorldTurnStartingEvent(ai.Id),
-            new WorldStackMovementRestoredEvent(aiStack.Id, 4),
             new WorldTurnStartedEvent(ai.Id),
+            new WorldStackMovementRestoredEvent(aiStack.Id, 4),
             new WorldTurnResourcesGeneratedEvent(ai.Id, WorldResourceSet.Empty),
             new WorldUnitUpgradedEvent(new WorldUnitGroup.Stack(aiStack.Id), new WorldUnitId("leader"), leader.Id, 2, 120),
             new WorldUnitUpgradedEvent(new WorldUnitGroup.Stack(aiStack.Id), new WorldUnitId("soldier"), soldier.Id, 2, 60),
@@ -704,8 +704,8 @@ public sealed class WorldEngineAiAutoExperienceTests
         engine.CheckCommand(new WorldEndTurnCommand(), [
             new WorldTurnEndedEvent(human.Id),
             new WorldTurnStartingEvent(ai.Id),
-            new WorldStackMovementRestoredEvent(aiStack.Id, 4),
             new WorldTurnStartedEvent(ai.Id),
+            new WorldStackMovementRestoredEvent(aiStack.Id, 4),
             new WorldTurnResourcesGeneratedEvent(ai.Id, new WorldResourceSet(100, 0, 0, 0, 25, 0)),
             new WorldUnitExperienceGainedEvent(new WorldUnitGroup.Stack(aiStack.Id), new WorldUnitId("leader"), 20),
             new WorldUnitExperienceGainedEvent(new WorldUnitGroup.Stack(aiStack.Id), new WorldUnitId("soldier"), 40)
@@ -789,8 +789,8 @@ public sealed class WorldEngineAiAutoExperienceTests
         engine.CheckCommand(new WorldEndTurnCommand(), [
             new WorldTurnEndedEvent(human.Id),
             new WorldTurnStartingEvent(ai.Id),
-            new WorldStackMovementRestoredEvent(aiStack.Id, 4),
             new WorldTurnStartedEvent(ai.Id),
+            new WorldStackMovementRestoredEvent(aiStack.Id, 4),
             new WorldTurnResourcesGeneratedEvent(ai.Id, new WorldResourceSet(100, 0, 0, 0, 25, 0)),
             new WorldUnitExperienceGainedEvent(new WorldUnitGroup.Stack(aiStack.Id), new WorldUnitId("leader"), 20),
             new WorldUnitUpgradedEvent(new WorldUnitGroup.Stack(aiStack.Id), new WorldUnitId("soldier"), knight.Id, 2, 80)
@@ -869,8 +869,8 @@ public sealed class WorldEngineAiAutoExperienceTests
         engine.CheckCommand(new WorldEndTurnCommand(), [
             new WorldTurnEndedEvent(human.Id),
             new WorldTurnStartingEvent(ai.Id),
-            new WorldStackMovementRestoredEvent(aiStack.Id, 4),
             new WorldTurnStartedEvent(ai.Id),
+            new WorldStackMovementRestoredEvent(aiStack.Id, 4),
             new WorldTurnResourcesGeneratedEvent(ai.Id, new WorldResourceSet(100, 0, 0, 0, 25, 0)),
             new WorldUnitExperienceGainedEvent(new WorldUnitGroup.Stack(aiStack.Id), new WorldUnitId("leader"), 20),
             new WorldUnitExperienceGainedEvent(new WorldUnitGroup.Stack(aiStack.Id), new WorldUnitId("soldier"), 22),

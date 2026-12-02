@@ -376,10 +376,10 @@ public sealed class WorldEngineUnitModifierTests
         engine.CheckCommand(new WorldEndTurnCommand(), [
             new WorldTurnEndedEvent(player1.Id),
             new WorldTurnStartingEvent(neutral.Id),
-            new WorldStackMovementRestoredEvent(stack.Id, 6),
             new WorldUnitModifierExpiredEvent(new WorldUnitGroup.Stack(stack.Id), new WorldUnitId("leader"), expiringDefinition.Id),
             new WorldUnitModifierDurationDecreasedEvent(new WorldUnitGroup.Stack(stack.Id), new WorldUnitId("leader"), lastingDefinition.Id, 2),
             new WorldTurnStartedEvent(neutral.Id),
+            new WorldStackMovementRestoredEvent(stack.Id, 6),
             new WorldTurnResourcesGeneratedEvent(neutral.Id, WorldResourceSet.Empty)
         ]);
 
@@ -444,9 +444,9 @@ public sealed class WorldEngineUnitModifierTests
         engine.CheckCommand(new WorldEndTurnCommand(), [
             new WorldTurnEndedEvent(player1.Id),
             new WorldTurnStartingEvent(neutral.Id),
-            new WorldStackMovementRestoredEvent(stack.Id, 6),
             new WorldUnitModifierExpiredEvent(new WorldUnitGroup.Stack(stack.Id), new WorldUnitId("leader"), boonDefinition.Id),
             new WorldTurnStartedEvent(neutral.Id),
+            new WorldStackMovementRestoredEvent(stack.Id, 6),
             new WorldTurnResourcesGeneratedEvent(neutral.Id, WorldResourceSet.Empty)
         ]);
 

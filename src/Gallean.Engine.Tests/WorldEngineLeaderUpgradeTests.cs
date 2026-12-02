@@ -514,8 +514,8 @@ public sealed class WorldEngineLeaderUpgradeTests
         engine.CheckCommand(new WorldEndTurnCommand(), [
             new WorldTurnEndedEvent(player1.Id),
             new WorldTurnStartingEvent(player2.Id),
-            new WorldStackMovementRestoredEvent(stack2.Id, 4),
             new WorldTurnStartedEvent(player2.Id),
+            new WorldStackMovementRestoredEvent(stack2.Id, 4),
             new WorldTurnResourcesGeneratedEvent(player2.Id, new WorldResourceSet(100, 0, 0, 0, 25, 0)),
             new WorldLeaderUpgradeSelectedEvent(stack2.Id, new UnitModifierDefinitionId("orb")),
             new WorldUnitModifierAppliedEvent(

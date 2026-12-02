@@ -50,8 +50,8 @@ public sealed class WorldEngineCapitalTests
 
         engine.CheckCommand(new WorldStartGameCommand(), [
             new WorldTurnStartingEvent(player.Id),
-            new WorldStackMovementRestoredEvent(stack.Id, 10),
             new WorldTurnStartedEvent(player.Id),
+            new WorldStackMovementRestoredEvent(stack.Id, 10),
             new WorldTurnResourcesGeneratedEvent(player.Id, new WorldResourceSet(100, 25, 0, 0, 0, 0))
         ]);
 
@@ -86,8 +86,8 @@ public sealed class WorldEngineCapitalTests
             new WorldRoundEndedEvent(),
             new WorldRoundStartedEvent(),
             new WorldTurnStartingEvent(player.Id),
-            new WorldStackMovementRestoredEvent(stack.Id, 10),
             new WorldTurnStartedEvent(player.Id),
+            new WorldStackMovementRestoredEvent(stack.Id, 10),
             new WorldTurnResourcesGeneratedEvent(player.Id, new WorldResourceSet(100, 25, 0, 0, 0, 0))
         ]);
 

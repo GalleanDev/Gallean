@@ -559,8 +559,8 @@ public sealed class WorldEngineThiefSpyTests
             new WorldTurnStartingEvent(player1.Id),
             new WorldSpyDiscoveredEvent(player1.Id, player2.Id),
             new WorldSpyRemovedEvent(player1.Id, player2.Id),
-            new WorldStackMovementRestoredEvent(stack1.Id, 6),
             new WorldTurnStartedEvent(player1.Id),
+            new WorldStackMovementRestoredEvent(stack1.Id, 6),
             new WorldTurnResourcesGeneratedEvent(player1.Id, new WorldResourceSet(100, 25, 0, 0, 0, 0))
         ]);
 
@@ -615,8 +615,8 @@ public sealed class WorldEngineThiefSpyTests
             new WorldRoundEndedEvent(),
             new WorldRoundStartedEvent(),
             new WorldTurnStartingEvent(player1.Id),
-            new WorldStackMovementRestoredEvent(stack1.Id, 6),
             new WorldTurnStartedEvent(player1.Id),
+            new WorldStackMovementRestoredEvent(stack1.Id, 6),
             new WorldTurnResourcesGeneratedEvent(player1.Id, new WorldResourceSet(100, 25, 0, 0, 0, 0))
         ]);
 
@@ -676,8 +676,8 @@ public sealed class WorldEngineThiefSpyTests
             new WorldRoundStartedEvent(),
             new WorldTurnStartingEvent(player1.Id),
             new WorldSpyAddedEvent(player1.Id, player2.Id),
-            new WorldStackMovementRestoredEvent(stack1.Id, 6),
             new WorldTurnStartedEvent(player1.Id),
+            new WorldStackMovementRestoredEvent(stack1.Id, 6),
             new WorldTurnResourcesGeneratedEvent(player1.Id, new WorldResourceSet(100, 0, 0, 25, 0, 0))
         ]);
 

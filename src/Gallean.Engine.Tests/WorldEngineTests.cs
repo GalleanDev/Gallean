@@ -33,8 +33,8 @@ public sealed class WorldEngineTests
         engine.CheckCommand(new WorldStartGameCommand(),
         [
             new WorldTurnStartingEvent(new WorldPlayerId(1)),
-            new WorldStackMovementRestoredEvent(new WorldStackId("Stack1"), 6),
             new WorldTurnStartedEvent(new WorldPlayerId(1)),
+            new WorldStackMovementRestoredEvent(new WorldStackId("Stack1"), 6),
             new WorldTurnResourcesGeneratedEvent(new WorldPlayerId(1), new WorldResourceSet(100, 25, 0, 0, 0, 0))
         ]);
 
@@ -109,8 +109,8 @@ public sealed class WorldEngineTests
         engine.CheckCommand(new WorldStartGameCommand(),
         [
             new WorldTurnStartingEvent(new WorldPlayerId(1)),
-            new WorldStackMovementRestoredEvent(new WorldStackId("Stack1"), 6),
             new WorldTurnStartedEvent(new WorldPlayerId(1)),
+            new WorldStackMovementRestoredEvent(new WorldStackId("Stack1"), 6),
             new WorldTurnResourcesGeneratedEvent(new WorldPlayerId(1), new WorldResourceSet(100, 25, 0, 0, 0, 0))
         ]);
 
@@ -196,16 +196,16 @@ public sealed class WorldEngineTests
 
         engine.CheckCommand(new WorldStartGameCommand(), [
             new WorldTurnStartingEvent(player1.Id),
-            new WorldStackMovementRestoredEvent(stack1.Id, 10),
             new WorldTurnStartedEvent(player1.Id),
+            new WorldStackMovementRestoredEvent(stack1.Id, 10),
             new WorldTurnResourcesGeneratedEvent(player1.Id, new WorldResourceSet(100, 25, 0, 0, 0, 0))
         ]);
 
         engine.CheckCommand(new WorldEndTurnCommand(), [
             new WorldTurnEndedEvent(player1.Id),
             new WorldTurnStartingEvent(player2.Id),
-            new WorldStackMovementRestoredEvent(stack2.Id, 10),
             new WorldTurnStartedEvent(player2.Id),
+            new WorldStackMovementRestoredEvent(stack2.Id, 10),
             new WorldTurnResourcesGeneratedEvent(player2.Id, new WorldResourceSet(100, 0, 0, 0, 25, 0))
         ]);
 
@@ -221,8 +221,8 @@ public sealed class WorldEngineTests
             new WorldRoundEndedEvent(),
             new WorldRoundStartedEvent(),
             new WorldTurnStartingEvent(player1.Id),
-            new WorldStackMovementRestoredEvent(stack1.Id, 10),
             new WorldTurnStartedEvent(player1.Id),
+            new WorldStackMovementRestoredEvent(stack1.Id, 10),
             new WorldTurnResourcesGeneratedEvent(player1.Id, new WorldResourceSet(150, 25, 0, 0, 0, 0))
         ]);
 
@@ -239,8 +239,8 @@ public sealed class WorldEngineTests
         engine.CheckCommand(new WorldEndTurnCommand(), [
             new WorldTurnEndedEvent(player1.Id),
             new WorldTurnStartingEvent(player2.Id),
-            new WorldStackMovementRestoredEvent(stack2.Id, 10),
             new WorldTurnStartedEvent(player2.Id),
+            new WorldStackMovementRestoredEvent(stack2.Id, 10),
             new WorldTurnResourcesGeneratedEvent(player2.Id, new WorldResourceSet(100, 0, 0, 0, 25, 0))
         ]);
 
@@ -256,8 +256,8 @@ public sealed class WorldEngineTests
             new WorldRoundEndedEvent(),
             new WorldRoundStartedEvent(),
             new WorldTurnStartingEvent(player1.Id),
-            new WorldStackMovementRestoredEvent(stack1.Id, 10),
             new WorldTurnStartedEvent(player1.Id),
+            new WorldStackMovementRestoredEvent(stack1.Id, 10),
             new WorldTurnResourcesGeneratedEvent(player1.Id, new WorldResourceSet(150, 25, 0, 0, 0, 0))
         ]);
 

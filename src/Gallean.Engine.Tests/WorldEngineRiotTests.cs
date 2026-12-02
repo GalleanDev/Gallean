@@ -107,8 +107,8 @@ public sealed class WorldEngineRiotTests
         engine.CheckCommand(new WorldStartGameCommand(),
         [
             new WorldTurnStartingEvent(player1.Id),
-            new WorldStackMovementRestoredEvent(stack.Id, 20),
             new WorldTurnStartedEvent(player1.Id),
+            new WorldStackMovementRestoredEvent(stack.Id, 20),
             new WorldCityRiotEndedEvent(city.Id),
             new WorldStackMovementConsumedEvent(stack.Id, 0),
             new WorldUnitDamagedEvent(new WorldUnitGroup.Stack(stack.Id), new WorldUnitId("leader"), 40, SourcePlayerId: null),
@@ -729,8 +729,8 @@ public sealed class WorldEngineRiotTests
         engine.CheckCommand(new WorldStartGameCommand(),
         [
             new WorldTurnStartingEvent(player1.Id),
-            new WorldStackMovementRestoredEvent(stack.Id, 20),
             new WorldTurnStartedEvent(player1.Id),
+            new WorldStackMovementRestoredEvent(stack.Id, 20),
             new WorldCityRiotTurnsDecreasedEvent(city.Id, 1),
             new WorldTurnResourcesGeneratedEvent(player1.Id, new WorldResourceSet(100, 0, 0, 25, 0, 0))
         ]);
@@ -940,7 +940,6 @@ public sealed class WorldEngineRiotTests
         engine.CheckCommand(new WorldStartGameCommand(),
         [
             new WorldTurnStartingEvent(player1.Id),
-            new WorldStackMovementRestoredEvent(stack.Id, 20),
             new WorldStackDestroyedEvent(stack.Id, Destroyer: null, DestroyerPlayerId: null),
             new WorldTurnStartedEvent(player1.Id),
             new WorldCityRiotEndedEvent(city.Id),

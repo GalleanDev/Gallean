@@ -613,8 +613,6 @@ public sealed class WorldEngineDestroyedStackItemsTests
 
         engine.CheckCommand(new WorldStartGameCommand(), [
             new WorldTurnStartingEvent(player.Id),
-            new WorldStackMovementRestoredEvent(firstStack.Id, 20),
-            new WorldStackMovementRestoredEvent(secondStack.Id, 20),
             new WorldStackDestroyedEvent(firstStack.Id, Destroyer: null, DestroyerPlayerId: null),
             new WorldStackDestroyedEvent(secondStack.Id, Destroyer: null, DestroyerPlayerId: null),
             new WorldTurnStartedEvent(player.Id),
@@ -692,8 +690,8 @@ public sealed class WorldEngineDestroyedStackItemsTests
 
         engine.CheckCommand(new WorldStartGameCommand(), [
             new WorldTurnStartingEvent(player.Id),
-            new WorldStackMovementRestoredEvent(stack.Id, 6),
             new WorldTurnStartedEvent(player.Id),
+            new WorldStackMovementRestoredEvent(stack.Id, 6),
             new WorldTurnResourcesGeneratedEvent(player.Id, new WorldResourceSet(100, 0, 0, 25, 0, 0)),
             new WorldScenarioEventTriggeringEvent(scenarioEvent.Id, player.Id, new ScenarioEventTurnStartedTrigger(player.Id)),
             new WorldStackRemovedEvent(stack.Id),

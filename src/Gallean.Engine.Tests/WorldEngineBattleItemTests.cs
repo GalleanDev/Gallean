@@ -525,9 +525,9 @@ public sealed class WorldEngineBattleItemTests
             new WorldRoundEndedEvent(),
             new WorldRoundStartedEvent(),
             new WorldTurnStartingEvent(player1.Id),
-            new WorldStackMovementRestoredEvent(stack1.Id, 6),
             new WorldUnitModifierExpiredEvent(new WorldUnitGroup.Stack(stack1.Id), new WorldUnitId("leader"), modifierDefinition.Id),
             new WorldTurnStartedEvent(player1.Id),
+            new WorldStackMovementRestoredEvent(stack1.Id, 6),
             new WorldTurnResourcesGeneratedEvent(player1.Id, new WorldResourceSet(100, 25, 0, 0, 0, 0))
         ]);
 

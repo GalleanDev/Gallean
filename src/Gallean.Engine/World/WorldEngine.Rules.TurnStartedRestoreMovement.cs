@@ -2,9 +2,9 @@ namespace Gallean.Engine;
 
 internal partial class WorldEngine
 {
-    private sealed class TurnStartingRestoreMovementRule(IEngineContext context) : WorldEventRule(context)
+    private sealed class TurnStartedRestoreMovementRule(IEngineContext context) : WorldEventRule(context)
     {
-        public override EventRuleResult<WorldEvent> Visit(WorldTurnStartingEvent ev, WorldState state)
+        public override EventRuleResult<WorldEvent> Visit(WorldTurnStartedEvent ev, WorldState state)
         {
             List<WorldEvent> events = [];
 

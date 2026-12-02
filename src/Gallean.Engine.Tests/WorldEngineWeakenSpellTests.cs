@@ -481,8 +481,8 @@ public sealed class WorldEngineWeakenSpellTests
         engine.CheckCommand(new WorldEndTurnCommand(), [
             new WorldTurnEndedEvent(player.Id),
             new WorldTurnStartingEvent(enemy.Id),
-            new WorldStackMovementRestoredEvent(theirs.Id, 0),
             new WorldTurnStartedEvent(enemy.Id),
+            new WorldStackMovementRestoredEvent(theirs.Id, 0),
             new WorldTurnResourcesGeneratedEvent(enemy.Id, new WorldResourceSet(100, 0, 0, 25, 0, 0))
         ]);
 
@@ -513,8 +513,8 @@ public sealed class WorldEngineWeakenSpellTests
         engine.CheckCommand(new WorldEndTurnCommand(), [
             new WorldTurnEndedEvent(player.Id),
             new WorldTurnStartingEvent(enemy.Id),
-            new WorldStackMovementRestoredEvent(theirs.Id, 6),
             new WorldTurnStartedEvent(enemy.Id),
+            new WorldStackMovementRestoredEvent(theirs.Id, 6),
             new WorldTurnResourcesGeneratedEvent(enemy.Id, new WorldResourceSet(100, 0, 0, 25, 0, 0))
         ]);
 

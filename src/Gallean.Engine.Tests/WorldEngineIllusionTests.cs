@@ -937,7 +937,6 @@ public sealed class WorldEngineIllusionTests
 
         engine.CheckCommand(new WorldStartGameCommand(), [
             new WorldTurnStartingEvent(player.Id),
-            new WorldStackMovementRestoredEvent(stack.Id, 20),
             new WorldStackDestroyedEvent(stack.Id, Destroyer: null, DestroyerPlayerId: null),
             new WorldTurnStartedEvent(player.Id),
             new WorldTurnResourcesGeneratedEvent(player.Id, new WorldResourceSet(100, 25, 0, 0, 0, 0))

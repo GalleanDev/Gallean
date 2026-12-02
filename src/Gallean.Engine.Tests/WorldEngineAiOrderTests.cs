@@ -448,8 +448,8 @@ public sealed class WorldEngineAiOrderTests
             new WorldRoundEndedEvent(),
             new WorldRoundStartedEvent(),
             new WorldTurnStartingEvent(humanPlayer.Id),
-            new WorldStackMovementRestoredEvent(enemyStack.Id, 6),
             new WorldTurnStartedEvent(humanPlayer.Id),
+            new WorldStackMovementRestoredEvent(enemyStack.Id, 6),
             new WorldTurnResourcesGeneratedEvent(humanPlayer.Id, new WorldResourceSet(100, 0, 0, 0, 25, 0)),
             new WorldAiActionEndedEvent(aiPlayer.Id, memory)
         ]);
@@ -509,8 +509,8 @@ public sealed class WorldEngineAiOrderTests
             new WorldRoundEndedEvent(),
             new WorldRoundStartedEvent(),
             new WorldTurnStartingEvent(humanPlayer.Id),
-            new WorldStackMovementRestoredEvent(enemyStack.Id, 6),
             new WorldTurnStartedEvent(humanPlayer.Id),
+            new WorldStackMovementRestoredEvent(enemyStack.Id, 6),
             new WorldTurnResourcesGeneratedEvent(humanPlayer.Id, new WorldResourceSet(100, 0, 0, 0, 25, 0)),
             new WorldAiActionEndedEvent(neutralPlayer.Id, memory)
         ]);
