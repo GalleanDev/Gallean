@@ -229,7 +229,16 @@ internal sealed class WorldEventActionBuilder(
         }
         else
         {
-            return WorldEventAction.None;
+            WorldVisibility visibility = WorldVisibility.Create(battle.State, ViewPlayerId, fogEnabled);
+
+            if (visibility.IsRevealed(battle.Position))
+            {
+                return Sound(new AssetSoundKey.WorldBattleStart());
+            }
+            else
+            {
+                return WorldEventAction.None;
+            }
         }
     }
 
