@@ -1566,7 +1566,7 @@ internal sealed partial class WorldScreenViewModel :
             ICommandResult<WorldCommandError, WorldEvent, WorldGetRodInfoCommand.Result> rodInfo =
                 GameModel.World.DryRunCommand(new WorldGetRodInfoCommand(selected.Id));
 
-            StackActions = WorldStackActionsViewModel.Create(WorldState, selected, GameModel.Definitions, GameModel.Stats, rodInfo.Data);
+            StackActions = WorldStackActionsViewModel.Create(WorldState, selected, GameModel.Definitions, GameModel.Stats, rodInfo.Data, CanUseSpellItems(selected));
         }
         else
         {
@@ -1574,6 +1574,29 @@ internal sealed partial class WorldScreenViewModel :
         }
 
         UpdateStackItems(stacks);
+    }
+
+    private bool CanUseSpellItems(WorldStack stack)
+    {
+        foreach (WorldItem item in stack.Equipment.Items.Values.Concat(stack.Inventory.Items))
+        {
+            ItemDefinition definition = GameModel.Definitions.GetItem(item.DefinitionId);
+
+            if (definition.Effect is SpellItemEffect && CanUseItem(stack, item))
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private bool CanUseItem(WorldStack stack, WorldItem item)
+    {
+        WorldUseItemCommand command = new(new WorldUnitGroup.Stack(stack.Id), item.Id, null);
+        WorldCommandResult commandResult = GameModel.World.DryRunCommand(command);
+
+        return commandResult.Error is not (WorldCommandError.MissingLeaderAbility or WorldCommandError.UnitDead);
     }
 
     private void UpdateEndTurnHighlighted()
@@ -1675,6 +1698,28 @@ internal sealed partial class WorldScreenViewModel :
     async Task IWorldStackActionVisitor<Task>.Visit(WorldStackAction.LearnAbility action)
     {
         Game.OpenScreen(new LeaderUpgradeViewModel(GameModel, Game, action.StackId));
+    }
+
+    async Task IWorldStackActionVisitor<Task>.Visit(WorldStackAction.SpellItems action)
+    {
+        Game.OpenScreen(new SpellItemsViewModel(GameModel, Game, action.StackId, item => UseSpellItemAsync(action.StackId, item)));
+    }
+
+    private async Task UseSpellItemAsync(WorldStackId stackId, WorldItem item)
+    {
+        WorldUseItemCommand command = new(new WorldUnitGroup.Stack(stackId), item.Id, Target: null);
+        WorldCommandResult commandResult = GameModel.World.DryRunCommand(command);
+
+        if (commandResult.Error is WorldCommandError.SpellTargetInvalid)
+        {
+            SelectAction(new WorldCursorAction.UseItem(stackId, item.Id));
+        }
+        else if (await TryDispatchWorldActionAsync(command))
+        {
+            ItemDefinition definition = GameModel.Definitions.GetItem(item.DefinitionId);
+
+            Game.PlaySound(ItemSoundResolver.ResolveWorld(definition.Category));
+        }
     }
 
     async Task IWorldStackActionVisitor<Task>.Visit(WorldStackAction.CreateRod action)

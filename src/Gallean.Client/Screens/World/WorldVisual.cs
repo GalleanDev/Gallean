@@ -239,6 +239,7 @@ internal sealed partial class WorldVisual : AbstractAnimatedVisual
         {
             (Key.X, KeyModifiers.None) => action => action is WorldStackAction.Exchange,
             (Key.L, KeyModifiers.None) => action => action is WorldStackAction.LearnAbility,
+            (Key.I, KeyModifiers.None) => action => action is WorldStackAction.SpellItems,
             (Key.R, KeyModifiers.None) => action => action is WorldStackAction.CreateRod,
             (Key.R, KeyModifiers.Shift) => action => action is WorldStackAction.DestroyRod,
             _ => null

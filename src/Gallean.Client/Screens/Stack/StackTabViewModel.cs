@@ -782,7 +782,9 @@ internal abstract partial class StackTabViewModel
     {
         if (currentStack is not null)
         {
-            Game.OpenScreen(new SpellItemsViewModel(GameModel, Game, Screen, currentStack.Id));
+            WorldStack stack = currentStack;
+
+            Game.OpenScreen(new SpellItemsViewModel(GameModel, Game, stack.Id, item => UseSpellItemAsync(stack, item)));
         }
     }
 

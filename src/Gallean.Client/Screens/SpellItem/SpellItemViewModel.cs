@@ -6,23 +6,20 @@ namespace Gallean.Client;
 internal sealed partial class SpellItemViewModel : ObservableObject, IDetailsSource
 {
     public SpellItemViewModel(
-        WorldItemId itemId,
-        ItemCategory category,
+        WorldItem item,
         InventoryItemType type,
         int count,
         OfferStatusViewModel status,
         ItemDetailsViewModel details)
     {
-        ItemId = itemId;
-        Category = category;
+        Item = item;
         Type = type;
         Count = count;
         Status = status;
         Details = details;
     }
 
-    public WorldItemId ItemId { get; }
-    public ItemCategory Category { get; }
+    public WorldItem Item { get; }
     public InventoryItemType Type { get; }
     public int Count { get; }
     public OfferStatusViewModel Status { get; }

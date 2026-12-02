@@ -7,15 +7,19 @@ namespace Gallean.Client;
 
 internal sealed partial class SpellItemsViewModel : AbstractGameScreenViewModel
 {
-    private readonly ManagementScreenViewModel screen;
     private readonly WorldStackId stackId;
+    private readonly Func<WorldItem, Task> useAction;
     private WorldItemId? selectedItemId;
 
-    public SpellItemsViewModel(GameModel gameModel, GameViewModel gameViewModel, ManagementScreenViewModel screen, WorldStackId stackId)
+    public SpellItemsViewModel(
+        GameModel gameModel,
+        GameViewModel gameViewModel,
+        WorldStackId stackId,
+        Func<WorldItem, Task> useAction)
         : base(gameModel, gameViewModel)
     {
-        this.screen = screen;
         this.stackId = stackId;
+        this.useAction = useAction;
 
         RefreshView();
     }
@@ -45,7 +49,7 @@ internal sealed partial class SpellItemsViewModel : AbstractGameScreenViewModel
     [RelayCommand]
     private void SelectItem(SpellItemViewModel item)
     {
-        selectedItemId = item.ItemId;
+        selectedItemId = item.Item.Id;
 
         ApplySelection();
     }
@@ -63,27 +67,11 @@ internal sealed partial class SpellItemsViewModel : AbstractGameScreenViewModel
     {
         if (SelectedItem is not null)
         {
-            SpellItemViewModel item = SelectedItem;
-            WorldUseItemCommand command = new(new WorldUnitGroup.Stack(stackId), item.ItemId, Target: null);
-            WorldCommandResult commandResult = GameModel.World.DryRunCommand(command);
+            WorldItem item = SelectedItem.Item;
 
-            if (commandResult.Error is WorldCommandError.SpellTargetInvalid)
-            {
-                if (Game.RootScreen is WorldScreenViewModel world)
-                {
-                    screen.Close();
-                    world.SelectAction(new WorldCursorAction.UseItem(stackId, item.ItemId));
-                }
-            }
-            else if (await TryDispatchWorldActionAsync(command))
-            {
-                Game.PlaySound(ItemSoundResolver.ResolveWorld(item.Category));
-                screen.Close();
-            }
-            else
-            {
-                RefreshView();
-            }
+            CloseSelf();
+
+            await useAction(item);
         }
     }
 
@@ -114,7 +102,7 @@ internal sealed partial class SpellItemsViewModel : AbstractGameScreenViewModel
         {
             foreach (SpellItemViewModel item in group.Items)
             {
-                item.IsSelected = item.ItemId == selectedItemId;
+                item.IsSelected = item.Item.Id == selectedItemId;
 
                 if (item.IsSelected)
                 {
@@ -124,7 +112,7 @@ internal sealed partial class SpellItemsViewModel : AbstractGameScreenViewModel
         }
 
         SelectedItem = selected;
-        selectedItemId = selected?.ItemId;
+        selectedItemId = selected?.Item.Id;
     }
 
     private IReadOnlyList<SpellItemGroupViewModel> BuildGroups(WorldStack stack)
@@ -150,8 +138,7 @@ internal sealed partial class SpellItemsViewModel : AbstractGameScreenViewModel
                     GameModel.Texts);
 
                 SpellItemViewModel viewModel = new(
-                    item.Id,
-                    definition.Category,
+                    item,
                     InventoryItemTypeResolver.Resolve(definition.Category),
                     itemGroup.Items.Length,
                     BuildStatus(stack, item, details),

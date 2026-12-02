@@ -27,7 +27,8 @@ internal sealed record WorldStackActionsViewModel(IReadOnlyList<WorldStackAction
         WorldStack stack,
         IGameDefinitionProvider definitions,
         IUnitStatsProvider stats,
-        WorldGetRodInfoCommand.Result? rodInfo)
+        WorldGetRodInfoCommand.Result? rodInfo,
+        bool canUseSpellItems)
     {
         (WorldUnit leader, GridPosition _, UnitDefinition _) = stack.GetLeader(definitions);
         LeaderAbility leaderAbilities = stats.GetWorldUnitAbilities(leader);
@@ -42,6 +43,11 @@ internal sealed record WorldStackActionsViewModel(IReadOnlyList<WorldStackAction
         if (stack.PendingLeaderUpgrades > 0)
         {
             items.Add(new WorldStackActionItemViewModel(Tr("Learn a new ability ({0})", stack.PendingLeaderUpgrades), IconMoniker.LearnAbility, Tr("L"), IsAvailable: true, IsHighlighted: true, new WorldStackAction.LearnAbility(stack.Id)));
+        }
+
+        if (canUseSpellItems)
+        {
+            items.Add(new WorldStackActionItemViewModel(Tr("Scrolls and staffs"), IconMoniker.Magic, Tr("I"), IsAvailable: true, IsHighlighted: false, new WorldStackAction.SpellItems(stack.Id)));
         }
 
         if (leaderAbilities.HasFlag(LeaderAbility.Rod))
