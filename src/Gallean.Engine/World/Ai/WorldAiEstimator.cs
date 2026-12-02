@@ -19,6 +19,32 @@ internal sealed partial class WorldAiEstimator(IEngineContext context)
         return new PowerEstimate(attackerPower, defenderPower);
     }
 
+    public ThreatEstimate EstimateThreat(WorldState state, WorldStack stack, int powerPercent)
+    {
+        ImmutableBitmap.Builder? cells = null;
+
+        foreach (WorldStack other in state.Stacks.Values)
+        {
+            if (!other.Concealed &&
+                StackCalculator.IsHostile(stack, other, state) &&
+                IsHumanStack(state, other) &&
+                IsOutmatched(state, stack, other, powerPercent))
+            {
+                cells ??= ImmutableBitmap.Create(state.Map.Width, state.Map.Height).ToBuilder();
+
+                foreach (WorldPosition position in EnumerateReach(state, other))
+                {
+                    foreach (WorldPosition cell in ScenarioLocationCalculator.EnumerateTiles(position, 1, state.Map))
+                    {
+                        cells.Set(cell.X, cell.Y);
+                    }
+                }
+            }
+        }
+
+        return new ThreatEstimate(cells?.ToImmutable());
+    }
+
     public WorldState? EstimateCommand(WorldState state, IWorldCommand<Empty> command)
     {
         WorldEngine engine = new(engineContext, state);
@@ -66,6 +92,40 @@ internal sealed partial class WorldAiEstimator(IEngineContext context)
             experienceLost,
             experienceGained,
             IsAttackerLeaderAlive(finalState));
+    }
+
+    private static bool IsHumanStack(WorldState state, WorldStack stack)
+    {
+        WorldPlayer owner = state.Players[stack.OwnerId];
+
+        return owner.Race != WorldRace.Neutral && !owner.IsAi;
+    }
+
+    private bool IsOutmatched(WorldState state, WorldStack stack, WorldStack other, int powerPercent)
+    {
+        BattleState battle = WorldCommandHelpers.CreateStackBattleState(state, stack, other, context);
+        PowerEstimate power = EstimatePower(battle);
+
+        return !power.AtLeast(BattleSide.Attacker, powerPercent);
+    }
+
+    private IEnumerable<WorldPosition> EnumerateReach(WorldState state, WorldStack stack)
+    {
+        WorldPlan plan = WorldPlan.For(state);
+        WorldMovementCalculator.MovementProfile profile = WorldMovementCalculator.GetMovementProfile(stack, context.Definitions);
+        WorldPathMap? pathMap = plan.GetPathMap(stack.Position, fogOfWar: null, profile, interceptingCells: null);
+
+        yield return stack.Position;
+
+        if (pathMap is not null)
+        {
+            StackStats stackStats = context.UnitStats.GetWorldStackStats(stack);
+
+            foreach (WorldPosition position in pathMap.GetReachablePositions(stackStats.MaxMovementPoints))
+            {
+                yield return position;
+            }
+        }
     }
 
     private bool IsAttackerLeaderAlive(BattleState state)

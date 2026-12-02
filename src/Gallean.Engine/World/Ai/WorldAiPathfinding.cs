@@ -65,15 +65,21 @@ internal sealed partial class WorldAiPathfinding(IEngineContext context)
         return PathTraversalCalculator.Calculate(state, stack, path, GetMovementProfile(stack), context);
     }
 
-    public IReadOnlyList<TargetPath> GetTargetPaths(WorldState state, WorldPathMap pathMap, IEnumerable<WorldAiTarget> targets)
+    public IReadOnlyList<TargetPath> GetTargetPaths(
+        WorldState state,
+        WorldStack stack,
+        WorldPathMap pathMap,
+        IEnumerable<WorldAiTarget> targets)
     {
+        StackStats stackStats = context.UnitStats.GetWorldStackStats(stack);
+        WorldMovementLimit movementLimit = new(stack.MovementPoints, stackStats.MaxMovementPoints, TurnLimit: int.MaxValue);
         List<TargetPath> result = [];
 
         foreach (WorldAiTarget target in targets)
         {
             WorldPosition? position = target.Accept(WorldAiTargetPositionVisitor.Instance, state);
 
-            if (position is not null && pathMap.TryGetPath(position.Value, WorldMovementLimit.Unlimited, out WorldPath? path))
+            if (position is not null && pathMap.TryGetPath(position.Value, movementLimit, out WorldPath? path))
             {
                 result.Add(new TargetPath(target, position.Value, path));
             }

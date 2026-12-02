@@ -177,7 +177,7 @@ internal partial class WorldAiOrderPlanner
             .Where(fortification => FortificationCalculator.GetOwner(fortification) == stack.OwnerId)
             .Select(fortification => new WorldAiTarget.Fortification(fortification.Id));
 
-        IReadOnlyList<WorldAiPathfinding.TargetPath> targetPaths = Context.Pathfinding.GetTargetPaths(state, pathMap, targets);
+        IReadOnlyList<WorldAiPathfinding.TargetPath> targetPaths = Context.Pathfinding.GetTargetPaths(state, stack, pathMap, targets);
 
         foreach (WorldAiPathfinding.TargetPath targetPath in targetPaths.OrderBy(targetPath => targetPath.Path.Cost))
         {

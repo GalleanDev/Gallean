@@ -156,7 +156,7 @@ internal sealed partial class WorldAiPlanner
                 .Where(city => worldPlan.GetStackAt(city.Entrance) is null)
                 .Select(city => new WorldAiTarget.Fortification(city.Id));
 
-            IReadOnlyList<WorldAiPathfinding.TargetPath> paths = Context.Pathfinding.GetTargetPaths(state, pathMap, cityTargets);
+            IReadOnlyList<WorldAiPathfinding.TargetPath> paths = Context.Pathfinding.GetTargetPaths(state, stack, pathMap, cityTargets);
 
             foreach (WorldAiPathfinding.TargetPath path in paths.OrderBy(path => stack.Position.GetDistance(path.Position)))
             {

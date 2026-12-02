@@ -14,6 +14,7 @@ internal sealed partial class WorldAiPlanner
             ImmutableHashSet<WorldAiTarget> ObjectiveTargets,
             ImmutableHashSet<WorldAiTarget> BlockedTargets,
             bool IsStackVital,
+            Lazy<WorldAiEstimator.ThreatEstimate> Threat,
             bool AvoidBattles);
 
         protected enum BattleScoringType
@@ -146,17 +147,6 @@ internal sealed partial class WorldAiPlanner
             {
                 return BattleScoringType.Prefiltered;
             }
-        }
-
-        private static WorldAiAttackPowerPercent GetAttackPowerPercent(WorldDifficulty difficulty, GlobalVariables globals)
-        {
-            return difficulty switch
-            {
-                WorldDifficulty.Easy => globals.AiAttackPowerPercentEasy,
-                WorldDifficulty.Average => globals.AiAttackPowerPercentAverage,
-                WorldDifficulty.Hard => globals.AiAttackPowerPercentHard,
-                WorldDifficulty.VeryHard => globals.AiAttackPowerPercentVeryHard
-            };
         }
 
         private static bool IsHumanPlayer(WorldState state, WorldPlayerId? playerId)

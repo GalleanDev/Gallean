@@ -13,13 +13,18 @@ internal sealed partial class WorldAiPlanner(WorldAiContext context)
         WorldStack stack = state.Stacks[stackId];
 
         WorldStackOrder stackOrder;
+        Lazy<WorldAiEstimator.ThreatEstimate> threat;
         if (stack.Order is WorldStackOrder.Normal)
         {
+            WorldAiAttackPowerPercent attackPowerPercent = GetAttackPowerPercent(state.Difficulty, context.Engine.Globals);
+
             stackOrder = memory.GetStackMemory(stack).Order;
+            threat = new(() => context.Estimator.EstimateThreat(state, stack, attackPowerPercent.HumanTarget));
         }
         else
         {
             stackOrder = stack.Order;
+            threat = new(WorldAiEstimator.ThreatEstimate.None);
         }
 
         ImmutableHashSet<WorldAiTarget> objectiveTargets;
@@ -39,6 +44,7 @@ internal sealed partial class WorldAiPlanner(WorldAiContext context)
             objectiveTargets,
             context.Scenario.GetBlockedTargets(state, stack),
             context.Scenario.IsStackVital(state, stack),
+            threat,
             true);
 
         (AbstractStackAction Action, WorldAiActionPlan Plan)? result = null;
@@ -133,6 +139,17 @@ internal sealed partial class WorldAiPlanner(WorldAiContext context)
             WorldDifficulty.Average => context.Engine.Globals.AiObjectiveTurnAverage,
             WorldDifficulty.Hard => context.Engine.Globals.AiObjectiveTurnHard,
             WorldDifficulty.VeryHard => context.Engine.Globals.AiObjectiveTurnVeryHard
+        };
+    }
+
+    private static WorldAiAttackPowerPercent GetAttackPowerPercent(WorldDifficulty difficulty, GlobalVariables globals)
+    {
+        return difficulty switch
+        {
+            WorldDifficulty.Easy => globals.AiAttackPowerPercentEasy,
+            WorldDifficulty.Average => globals.AiAttackPowerPercentAverage,
+            WorldDifficulty.Hard => globals.AiAttackPowerPercentHard,
+            WorldDifficulty.VeryHard => globals.AiAttackPowerPercentVeryHard
         };
     }
 

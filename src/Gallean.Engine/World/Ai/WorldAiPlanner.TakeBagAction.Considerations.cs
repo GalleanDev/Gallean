@@ -25,6 +25,11 @@ internal sealed partial class WorldAiPlanner
                 }
             }
 
+            public static UtilityScore.Consideration RouteSafety(ActionContext context, WorldPath path)
+            {
+                return UtilityScore.Flag(!context.Threat.Value.Threatens(path));
+            }
+
             public static UtilityScore.Consideration ScenarioObjectiveTarget(ActionContext context, WorldAiTarget target)
             {
                 bool isObjective = context.ObjectiveTargets.IsEmpty || context.ObjectiveTargets.Contains(target);

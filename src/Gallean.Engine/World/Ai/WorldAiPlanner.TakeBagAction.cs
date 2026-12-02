@@ -125,7 +125,7 @@ internal sealed partial class WorldAiPlanner
             IEnumerable<WorldAiTarget> targets = Enumerate(state, stack, TargetType.Bag, area, Context.Engine.Definitions);
             (int Score, WorldPosition Position)? best = null;
 
-            foreach (WorldAiPathfinding.TargetPath targetPath in Context.Pathfinding.GetTargetPaths(state, pathMap, targets))
+            foreach (WorldAiPathfinding.TargetPath targetPath in Context.Pathfinding.GetTargetPaths(state, stack, pathMap, targets))
             {
                 PathTraversalCalculator.TraversalInfo traversal = Context.Pathfinding.GetTraversalInfo(state, stack, targetPath.Path);
 
@@ -137,6 +137,7 @@ internal sealed partial class WorldAiPlanner
                     int score = UtilityScore.Combine(
                     [
                         Considerations.BagInterest(attitude.BagInterest, distance),
+                        Considerations.RouteSafety(context, targetPath.Path),
                         Considerations.ScenarioObjectiveTarget(context, targetPath.Target),
                         Considerations.ScenarioBlockedTarget(context, targetPath.Target)
                     ]);

@@ -17,6 +17,11 @@ internal sealed partial class WorldAiPlanner
             {
                 return UtilityScore.InverseRatio(cost, limit);
             }
+
+            public static UtilityScore.Consideration RouteSafety(ActionContext context, WorldPath path)
+            {
+                return UtilityScore.Flag(!context.Threat.Value.Threatens(path));
+            }
         }
     }
 }

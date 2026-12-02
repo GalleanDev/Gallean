@@ -439,7 +439,7 @@ internal sealed partial class WorldAiPlanner
                 yield break;
             }
 
-            IReadOnlyList<WorldAiPathfinding.TargetPath> targetPaths = Context.Pathfinding.GetTargetPaths(context.State, pathMap, targets);
+            IReadOnlyList<WorldAiPathfinding.TargetPath> targetPaths = Context.Pathfinding.GetTargetPaths(context.State, stack, pathMap, targets);
 
             foreach (WorldAiPathfinding.TargetPath targetPath in targetPaths)
             {
