@@ -8,6 +8,25 @@
     <KeyBinding Gesture="T" Command="{Binding Screen.CloseCommand}" />
     <KeyBinding Gesture="P" Command="{Binding Screen.CloseCommand}" />
     <KeyBinding Gesture="S" Command="{Binding OpenSpellItemsCommand}" />
+    <KeyBinding Gesture="OemTilde" Command="{Binding Inventory.SelectFilterCommand}" CommandParameter="{x:Static local:InventoryFilterType.All}" />
+    <KeyBinding Gesture="D1" Command="{Binding Inventory.SelectFilterCommand}" CommandParameter="{x:Static local:InventoryFilterType.Artifact}" />
+    <KeyBinding Gesture="NumPad1" Command="{Binding Inventory.SelectFilterCommand}" CommandParameter="{x:Static local:InventoryFilterType.Artifact}" />
+    <KeyBinding Gesture="D2" Command="{Binding Inventory.SelectFilterCommand}" CommandParameter="{x:Static local:InventoryFilterType.Tome}" />
+    <KeyBinding Gesture="NumPad2" Command="{Binding Inventory.SelectFilterCommand}" CommandParameter="{x:Static local:InventoryFilterType.Tome}" />
+    <KeyBinding Gesture="D3" Command="{Binding Inventory.SelectFilterCommand}" CommandParameter="{x:Static local:InventoryFilterType.Banner}" />
+    <KeyBinding Gesture="NumPad3" Command="{Binding Inventory.SelectFilterCommand}" CommandParameter="{x:Static local:InventoryFilterType.Banner}" />
+    <KeyBinding Gesture="D4" Command="{Binding Inventory.SelectFilterCommand}" CommandParameter="{x:Static local:InventoryFilterType.Boots}" />
+    <KeyBinding Gesture="NumPad4" Command="{Binding Inventory.SelectFilterCommand}" CommandParameter="{x:Static local:InventoryFilterType.Boots}" />
+    <KeyBinding Gesture="D5" Command="{Binding Inventory.SelectFilterCommand}" CommandParameter="{x:Static local:InventoryFilterType.Potion}" />
+    <KeyBinding Gesture="NumPad5" Command="{Binding Inventory.SelectFilterCommand}" CommandParameter="{x:Static local:InventoryFilterType.Potion}" />
+    <KeyBinding Gesture="D6" Command="{Binding Inventory.SelectFilterCommand}" CommandParameter="{x:Static local:InventoryFilterType.BattleItem}" />
+    <KeyBinding Gesture="NumPad6" Command="{Binding Inventory.SelectFilterCommand}" CommandParameter="{x:Static local:InventoryFilterType.BattleItem}" />
+    <KeyBinding Gesture="D7" Command="{Binding Inventory.SelectFilterCommand}" CommandParameter="{x:Static local:InventoryFilterType.SpellItem}" />
+    <KeyBinding Gesture="NumPad7" Command="{Binding Inventory.SelectFilterCommand}" CommandParameter="{x:Static local:InventoryFilterType.SpellItem}" />
+    <KeyBinding Gesture="D8" Command="{Binding Inventory.SelectFilterCommand}" CommandParameter="{x:Static local:InventoryFilterType.Valuable}" />
+    <KeyBinding Gesture="NumPad8" Command="{Binding Inventory.SelectFilterCommand}" CommandParameter="{x:Static local:InventoryFilterType.Valuable}" />
+    <KeyBinding Gesture="D9" Command="{Binding Inventory.SelectFilterCommand}" CommandParameter="{x:Static local:InventoryFilterType.Special}" />
+    <KeyBinding Gesture="NumPad9" Command="{Binding Inventory.SelectFilterCommand}" CommandParameter="{x:Static local:InventoryFilterType.Special}" />
   </UserControl.KeyBindings>
 
   <UserControl.Resources>
@@ -289,9 +308,22 @@
                         DataContext="{Binding Inventory}"
                         Classes.highlighted="{Binding IsHighlighted}"
                         Classes.inactive="{Binding $parent[local:StackTabView].((local:StackTabViewModel)DataContext).TargetedAction, Converter={x:Static ObjectConverters.IsNotNull}}">
-          <Grid RowDefinitions="Auto,*" Margin="6,2" x:DataType="local:InventoryViewModel">
-            <local:OutlinedTextBlock Grid.Row="0" Text="{local:Text 'Party inventory'}" Classes="panel-title" Height="40" />
+          <Grid RowDefinitions="Auto,*" ColumnDefinitions="*,Auto" Margin="6,2" x:DataType="local:InventoryViewModel">
+            <local:OutlinedTextBlock Grid.Row="0" Grid.Column="0" Text="{local:Text 'Party inventory'}" Classes="panel-title" Height="40" />
+            <Grid Grid.Row="0" Grid.Column="1" Classes="inventory-filter-box" RowDefinitions="Auto,0">
+              <ComboBox Grid.Row="0"
+                        Classes="inventory-filter"
+                        ItemsSource="{Binding Filters}"
+                        SelectedItem="{Binding SelectedFilter}"
+                        ItemTemplate="{StaticResource InventoryFilterTemplate}"
+                        KeyDown="OnInventoryFilterKeyDown" />
+              <ItemsControl Grid.Row="1"
+                            Classes="inventory-filter-width"
+                            ItemsSource="{Binding AllFilters}"
+                            ItemTemplate="{StaticResource InventoryFilterWidthTemplate}" />
+            </Grid>
             <local:PagedItemsControl Grid.Row="1"
+                                     Grid.ColumnSpan="2"
                                      Margin="0,8,0,0"
                                      ItemsSource="{Binding Items}"
                                      Classes="inventory"

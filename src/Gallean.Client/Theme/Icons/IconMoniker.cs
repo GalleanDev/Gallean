@@ -107,6 +107,7 @@ internal enum IconMoniker
     Spellbook,
     Stack,
     Target,
+    Tiles,
     ThiefAssassinate,
     ThiefBribe,
     ThiefCaptured,

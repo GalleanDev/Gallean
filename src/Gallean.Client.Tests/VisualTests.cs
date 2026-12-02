@@ -3738,6 +3738,137 @@ public sealed class VisualTests
     }
 
     [AvaloniaTest]
+    public async Task StackInventoryFilterTest()
+    {
+        using Sandbox sb = Sandbox.Create();
+
+        GameModel scenario = LoadScenario(null);
+
+        ItemDefinitionId[] itemIds =
+        [
+            new("G000IG0001"),
+            new("G000IG0002"),
+            new("G000IG0004"),
+            new("G000IG0005"),
+            new("G000IG1001"),
+            new("G000IG2001"),
+            new("G000IG3001"),
+            new("G000IG4001"),
+            new("G000IG7101"),
+            new("G000IG6001"),
+            new("G000IG7001"),
+            new("G000IG9001"),
+            new("G000IG0003"),
+            new("G000IG0006"),
+            new("G000IG1002"),
+            new("G000IG2002"),
+            new("G000IG3002"),
+            new("G000IG4002")
+        ];
+
+        List<WorldItem> items = [];
+
+        for (int index = 0; index < itemIds.Length; index++)
+        {
+            items.Add(new WorldItem(new WorldItemId($"Item{index:D3}"), itemIds[index], Charges: null));
+        }
+
+        WorldState state = scenario.World.State;
+        WorldStack hero = state.Stacks[new WorldStackId("S107KC0000")];
+        WorldStack loadedHero = hero with { Inventory = new WorldInventory([.. items]) };
+
+        GameModel gameModel = LoadScenario(state with { Stacks = state.Stacks.SetItem(hero.Id, loadedHero) });
+
+        (GameViewModel gameViewModel, GameView window) = Initialize(sb, BaseWidth, BaseHeight);
+
+        await gameModel.World.DispatchCommandAsync(new WorldStartGameCommand());
+
+        gameViewModel.OpenScreen(ManagementScreenViewModel.CreateForStack(gameModel, gameViewModel, hero.Id));
+
+        await SkipFramesAsync(5);
+
+        window.KeyPress(Key.D5, RawInputModifiers.None, PhysicalKey.Digit5, "5");
+
+        await CaptureAsync(window, "first-hotkey");
+
+        ComboBox comboBox = window.GetVisualDescendants().OfType<ComboBox>().First(candidate => candidate.Classes.Contains("inventory-filter"));
+        comboBox.IsDropDownOpen = true;
+
+        await CaptureAsync(window, "open");
+
+        window.KeyPress(Key.D2, RawInputModifiers.None, PhysicalKey.Digit2, "2");
+
+        await CaptureAsync(window, "selected");
+
+        window.KeyPress(Key.D5, RawInputModifiers.None, PhysicalKey.Digit5, "5");
+
+        await CaptureAsync(window, "hotkey");
+
+        window.KeyPress(Key.OemTilde, RawInputModifiers.None, PhysicalKey.Backquote, "`");
+
+        await CaptureAsync(window, "all-hotkey");
+    }
+
+    [AvaloniaTest]
+    public async Task StackInventoryFilterGermanTest()
+    {
+        using Sandbox sb = Sandbox.Create();
+
+        GameModel scenario = LoadScenario(null);
+
+        ItemDefinitionId[] itemIds =
+        [
+            new("G000IG0001"),
+            new("G000IG0002"),
+            new("G000IG0004"),
+            new("G000IG0005"),
+            new("G000IG1001"),
+            new("G000IG2001"),
+            new("G000IG3001"),
+            new("G000IG4001"),
+            new("G000IG7101"),
+            new("G000IG6001"),
+            new("G000IG7001"),
+            new("G000IG9001"),
+            new("G000IG0003"),
+            new("G000IG0006"),
+            new("G000IG1002"),
+            new("G000IG2002"),
+            new("G000IG3002"),
+            new("G000IG4002")
+        ];
+
+        List<WorldItem> items = [];
+
+        for (int index = 0; index < itemIds.Length; index++)
+        {
+            items.Add(new WorldItem(new WorldItemId($"Item{index:D3}"), itemIds[index], Charges: null));
+        }
+
+        WorldState state = scenario.World.State;
+        WorldStack hero = state.Stacks[new WorldStackId("S107KC0000")];
+        WorldStack loadedHero = hero with { Inventory = new WorldInventory([.. items]) };
+
+        GameModel gameModel = LoadScenario(state with { Stacks = state.Stacks.SetItem(hero.Id, loadedHero) });
+
+        (GameViewModel gameViewModel, GameView window) = Initialize(sb, BaseWidth, BaseHeight);
+
+        await gameModel.World.DispatchCommandAsync(new WorldStartGameCommand());
+
+        gameViewModel.UpdateSettings(GameSettings.Create(100, 100, false, 100, 5, 10, BattleSpeed.Normal, UiSize.Normal, true, MovementSpeed.Normal, Language.German, null, BattlePosition.Left, true, true));
+        gameViewModel.OpenScreen(ManagementScreenViewModel.CreateForStack(gameModel, gameViewModel, hero.Id));
+
+        await SkipFramesAsync(5);
+
+        ComboBox comboBox = window.GetVisualDescendants().OfType<ComboBox>().First(candidate => candidate.Classes.Contains("inventory-filter"));
+        comboBox.IsDropDownOpen = true;
+
+        await CaptureAsync(window);
+
+        gameViewModel.UpdateSettings(GameSettings.Create(100, 100, false, 100, 5, 10, BattleSpeed.Normal, UiSize.Normal, true, MovementSpeed.Normal, Language.English, null, BattlePosition.Left, true, true));
+    }
+
+    [AvaloniaTest]
     public async Task StackLeaderDetailsTest()
     {
         using Sandbox sb = Sandbox.Create();

@@ -38,6 +38,19 @@ internal sealed partial class StackTabView : UserControl
         }
     }
 
+    private void OnInventoryFilterKeyDown(object? sender, KeyEventArgs e)
+    {
+        if (sender is ComboBox { IsDropDownOpen: true } comboBox && IsFilterHotkey(e.Key))
+        {
+            comboBox.IsDropDownOpen = false;
+        }
+    }
+
+    private static bool IsFilterHotkey(Key key)
+    {
+        return key is Key.OemTilde or >= Key.D1 and <= Key.D9 or >= Key.NumPad1 and <= Key.NumPad9;
+    }
+
     private void OnItemPointerReleased(object? sender, PointerReleasedEventArgs e)
     {
         if (e.InitialPressMouseButton == MouseButton.Left &&

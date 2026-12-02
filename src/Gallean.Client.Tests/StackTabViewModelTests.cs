@@ -155,6 +155,38 @@ public sealed class StackTabViewModelTests
             AnimationUnitId: null);
     }
 
+    private static IReadOnlyList<string> FormatInventoryFilters(InventoryViewModel inventory)
+    {
+        List<string> rows = [];
+
+        foreach (InventoryFilterViewModel filter in inventory.Filters)
+        {
+            string content = $"[{filter.Hotkey}] {filter.Type}: {filter.Count}";
+
+            if (filter == inventory.SelectedFilter)
+            {
+                content = $"{content} (selected)";
+            }
+
+            rows.Add(content);
+        }
+
+        return rows;
+    }
+
+    private static InventoryFilterViewModel FindInventoryFilter(InventoryViewModel inventory, InventoryFilterType type)
+    {
+        foreach (InventoryFilterViewModel filter in inventory.Filters)
+        {
+            if (filter.Type == type)
+            {
+                return filter;
+            }
+        }
+
+        throw new InvalidOperationException($"Inventory filter {type} was not found.");
+    }
+
     [Test]
     public async Task RepositionsUnitTest()
     {
@@ -5315,6 +5347,138 @@ public sealed class StackTabViewModelTests
                 .With(LeaderEquipmentSlot.Battle1, secondCarriedPotionItem)
                 .With(LeaderEquipmentSlot.Battle2, firstCarriedPotionItem)
         }));
+        Assert.That(screen.Game.Alert.Current, Is.Null);
+    }
+
+    [Test]
+    public async Task InventoryFilterTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(8, 8);
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Human, map);
+
+        UnitDefinition leaderDefinition = TestHelpers.SimpleLeaderDefinition(
+            TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
+            movementPoints: 20, leadership: 3);
+
+        ItemDefinition sword = Item("Sword", ItemCategory.Weapon);
+        ItemDefinition healingPotion = Item("Healing potion", ItemCategory.PotionHeal);
+        ItemDefinition scroll = Item("Scroll", ItemCategory.Scroll);
+        ItemDefinition ruby = Item("Ruby", ItemCategory.Valuable);
+
+        WorldItem swordItem = new(new WorldItemId("Sword"), sword.Id, Charges: null);
+        WorldItem firstHealingPotionItem = new(new WorldItemId("FirstHealingPotion"), healingPotion.Id, Charges: null);
+        WorldItem secondHealingPotionItem = new(new WorldItemId("SecondHealingPotion"), healingPotion.Id, Charges: null);
+        WorldItem scrollItem = new(new WorldItemId("Scroll"), scroll.Id, Charges: null);
+        WorldItem rubyItem = new(new WorldItemId("Ruby"), ruby.Id, Charges: null);
+
+        WorldUnit leader = new(new WorldUnitId("leader"), leaderDefinition.Id, 100, 0, leaderDefinition.Level, [], null, false);
+
+        WorldStack stack = TestHelpers.SimpleStack(
+                new WorldStackId("Virgile"),
+                player.Id,
+                new WorldPosition(4, 4),
+                new UnitGrid<WorldUnit>.Builder()
+                    .Place(leader, GridPosition.FrontBottom, false)
+                    .Build(),
+                movementPoints: 20) with
+            {
+                Inventory = new WorldInventory([swordItem, firstHealingPotionItem, secondHealingPotionItem, scrollItem, rubyItem])
+            };
+
+        (GameSession session, _) = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithDefinition(leaderDefinition)
+            .WithDefinition(sword)
+            .WithDefinition(healingPotion)
+            .WithDefinition(scroll)
+            .WithDefinition(ruby)
+            .WithStack(stack)
+            .WithSubrace(TestHelpers.NeutralSubrace)
+            .BuildSession();
+
+        session.World.DispatchCommand(new WorldStartGameCommand());
+
+        GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
+        GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
+        ManagementScreenViewModel management = new(gameModel, gameViewModel, ScreenMusic.Keep, null, owner => [new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id)]);
+        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tabs[0]);
+
+        Assert.That(FormatInventoryFilters(screen.Inventory), Is.EqualTo([
+            "[`] All: 5 (selected)",
+            "[1] Artifact: 1",
+            "[5] Potion: 2",
+            "[7] SpellItem: 1",
+            "[8] Valuable: 1"
+        ]));
+        Assert.That(screen.Inventory.Items.Select(item => $"{item.Index}: {item.Name} x{item.Count}"), Is.EqualTo([
+            "0: Sword x1",
+            "1: Healing potion x2",
+            "2: Scroll x1",
+            "3: Ruby x1"
+        ]));
+
+        screen.Inventory.SelectedFilter = FindInventoryFilter(screen.Inventory, InventoryFilterType.Potion);
+
+        Assert.That(FormatInventoryFilters(screen.Inventory), Is.EqualTo([
+            "[`] All: 5",
+            "[1] Artifact: 1",
+            "[5] Potion: 2 (selected)",
+            "[7] SpellItem: 1",
+            "[8] Valuable: 1"
+        ]));
+        Assert.That(screen.Inventory.Items.Select(item => $"{item.Index}: {item.Name} x{item.Count}"), Is.EqualTo([
+            "1: Healing potion x2"
+        ]));
+
+        await screen.EquipItemAsync(screen.Inventory.Items[0].Reference);
+
+        Assert.That(FormatInventoryFilters(screen.Inventory), Is.EqualTo([
+            "[`] All: 4",
+            "[1] Artifact: 1",
+            "[5] Potion: 1 (selected)",
+            "[7] SpellItem: 1",
+            "[8] Valuable: 1"
+        ]));
+        Assert.That(screen.Inventory.Items.Select(item => $"{item.Index}: {item.Name} x{item.Count}"), Is.EqualTo([
+            "1: Healing potion x1"
+        ]));
+
+        await screen.EquipItemAsync(screen.Inventory.Items[0].Reference);
+
+        Assert.That(session.World.State.Stacks[stack.Id], Is.EqualTo(stack with
+        {
+            Inventory = new WorldInventory([swordItem, scrollItem, rubyItem]),
+            Equipment = LeaderEquipment.Empty
+                .With(LeaderEquipmentSlot.Battle1, secondHealingPotionItem)
+                .With(LeaderEquipmentSlot.Battle2, firstHealingPotionItem)
+        }));
+        Assert.That(FormatInventoryFilters(screen.Inventory), Is.EqualTo([
+            "[`] All: 3 (selected)",
+            "[1] Artifact: 1",
+            "[7] SpellItem: 1",
+            "[8] Valuable: 1"
+        ]));
+        Assert.That(screen.Inventory.Items.Select(item => $"{item.Index}: {item.Name} x{item.Count}"), Is.EqualTo([
+            "0: Sword x1",
+            "1: Scroll x1",
+            "2: Ruby x1"
+        ]));
+        Assert.That(screen.Inventory.SelectFilterCommand.CanExecute(InventoryFilterType.Potion), Is.False);
+
+        screen.Inventory.SelectFilterCommand.Execute(InventoryFilterType.Artifact);
+
+        Assert.That(FormatInventoryFilters(screen.Inventory), Is.EqualTo([
+            "[`] All: 3",
+            "[1] Artifact: 1 (selected)",
+            "[7] SpellItem: 1",
+            "[8] Valuable: 1"
+        ]));
+        Assert.That(screen.Inventory.Items.Select(item => $"{item.Index}: {item.Name} x{item.Count}"), Is.EqualTo([
+            "0: Sword x1"
+        ]));
         Assert.That(screen.Game.Alert.Current, Is.Null);
     }
 }

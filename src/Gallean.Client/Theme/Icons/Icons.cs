@@ -116,6 +116,7 @@ internal static partial class Icons
             IconMoniker.Spellbook => SpellbookIcon,
             IconMoniker.Stack => StackIcon,
             IconMoniker.Target => TargetIcon,
+            IconMoniker.Tiles => TilesIcon,
             IconMoniker.ThiefAssassinate => ThiefAssassinateIcon,
             IconMoniker.ThiefBribe => ThiefBribeIcon,
             IconMoniker.ThiefCaptured => ThiefCapturedIcon,

@@ -1,6 +1,7 @@
 using System.Collections.Immutable;
 using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
 using Gallean.Common;
 using Gallean.Engine;
 
@@ -8,14 +9,53 @@ namespace Gallean.Client;
 
 internal sealed partial class InventoryViewModel(GameModel gameModel, IInventoryProvider provider) : ObservableObject, IDropTarget
 {
+    private readonly ImmutableArray<InventoryFilterViewModel> allFilters =
+    [
+        new(InventoryFilterType.All),
+        new(InventoryFilterType.Artifact),
+        new(InventoryFilterType.Tome),
+        new(InventoryFilterType.Banner),
+        new(InventoryFilterType.Boots),
+        new(InventoryFilterType.Potion),
+        new(InventoryFilterType.BattleItem),
+        new(InventoryFilterType.SpellItem),
+        new(InventoryFilterType.Valuable),
+        new(InventoryFilterType.Special)
+    ];
+
     private ImmutableArray<ItemGroup> slots = [];
+    private ImmutableArray<(InventoryFilterType Type, InventoryItemViewModel Item)> allItems = [];
 
     public ObservableCollection<InventoryItemViewModel> Items { get; } = [];
+
+    public ObservableCollection<InventoryFilterViewModel> Filters { get; } = [];
+
+    public ImmutableArray<InventoryFilterViewModel> AllFilters => allFilters;
 
     public IDragTargetReference DropReference => new InventoryReference(this);
 
     [ObservableProperty]
     public partial bool IsHighlighted { get; private set; }
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(SelectedFilter))]
+    public partial InventoryFilterType Filter { get; private set; }
+
+    [ObservableProperty]
+    [NotifyCanExecuteChangedFor(nameof(SelectFilterCommand))]
+    public partial ImmutableHashSet<InventoryFilterType> AvailableFilters { get; private set; } = [InventoryFilterType.All];
+
+    public InventoryFilterViewModel SelectedFilter
+    {
+        get => GetFilter(Filter);
+        set
+        {
+            if (value is not null)
+            {
+                SelectFilter(value.Type);
+            }
+        }
+    }
 
     public WorldItem? GetItem(int index)
     {
@@ -54,7 +94,7 @@ internal sealed partial class InventoryViewModel(GameModel gameModel, IInventory
 
         slots = ItemGroup.Build(newInventory.Items);
 
-        List<InventoryItemViewModel> newItems = [];
+        List<(InventoryFilterType Type, InventoryItemViewModel Item)> newItems = [];
 
         for (int slotIndex = 0; slotIndex < slots.Length; slotIndex++)
         {
@@ -69,7 +109,7 @@ internal sealed partial class InventoryViewModel(GameModel gameModel, IInventory
                 gameModel.Definitions,
                 gameModel.Texts);
 
-            newItems.Add(new InventoryItemViewModel(
+            InventoryItemViewModel itemViewModel = new(
                 slotIndex,
                 item.Id,
                 slot.Items.Length,
@@ -78,25 +118,130 @@ internal sealed partial class InventoryViewModel(GameModel gameModel, IInventory
                 ItemFormatter.FormatName(gameModel.Definitions, gameModel.Texts, item.DefinitionId, item.Charges),
                 ItemFormatter.FormatDescription(gameModel.Definitions, gameModel.Texts, item.DefinitionId),
                 details,
-                this));
+                this);
+
+            newItems.Add((InventoryFilterTypeResolver.Resolve(definition.Category), itemViewModel));
         }
 
+        allItems = [.. newItems];
+
+        CountItems();
+
+        if (SelectedFilter.Count == 0)
+        {
+            Filter = InventoryFilterType.All;
+        }
+
+        ShowItems();
+    }
+
+    public void Reset()
+    {
+        slots = [];
+        allItems = [];
+        IsHighlighted = false;
+        Filter = InventoryFilterType.All;
+        CountItems();
+        ShowItems();
+    }
+
+    [RelayCommand(CanExecute = nameof(CanSelectFilter))]
+    private void SelectFilter(InventoryFilterType type)
+    {
+        Filter = type;
+        ShowItems();
+    }
+
+    private bool CanSelectFilter(InventoryFilterType type)
+    {
+        return AvailableFilters.Contains(type);
+    }
+
+    private static bool Matches(InventoryFilterType filter, InventoryFilterType type)
+    {
+        return filter == InventoryFilterType.All || type == filter;
+    }
+
+    private InventoryFilterViewModel GetFilter(InventoryFilterType type)
+    {
+        foreach (InventoryFilterViewModel filter in allFilters)
+        {
+            if (filter.Type == type)
+            {
+                return filter;
+            }
+        }
+
+        throw new InvalidOperationException($"Inventory filter {type} is missing.");
+    }
+
+    private void CountItems()
+    {
+        foreach (InventoryFilterViewModel filter in allFilters)
+        {
+            int count = 0;
+
+            foreach ((InventoryFilterType type, InventoryItemViewModel item) in allItems)
+            {
+                if (Matches(filter.Type, type))
+                {
+                    count += item.Count;
+                }
+            }
+
+            filter.Count = count;
+        }
+    }
+
+    private void ShowItems()
+    {
+        List<InventoryFilterViewModel> newFilters = [];
+        ImmutableHashSet<InventoryFilterType>.Builder availableFilters = ImmutableHashSet.CreateBuilder<InventoryFilterType>();
+
+        foreach (InventoryFilterViewModel filter in allFilters)
+        {
+            if (filter.Type == InventoryFilterType.All || filter.Count > 0)
+            {
+                newFilters.Add(filter);
+                availableFilters.Add(filter.Type);
+            }
+        }
+
+        List<InventoryItemViewModel> newItems = [];
+
+        foreach ((InventoryFilterType type, InventoryItemViewModel item) in allItems)
+        {
+            if (Matches(Filter, type))
+            {
+                newItems.Add(item);
+            }
+        }
+
+        AvailableFilters = availableFilters.ToImmutable();
+
+        Synchronize(Filters, newFilters, filter => (int)filter.Type);
+        Synchronize(Items, newItems, item => item.Index);
+    }
+
+    private static void Synchronize<TItem>(ObservableCollection<TItem> items, List<TItem> newItems, Func<TItem, int> keyFunc)
+        where TItem : class
+    {
         int itemIndex = 0;
 
-        foreach (CollectionJoin.Item<InventoryItemViewModel> item in CollectionJoin.Make(Items, newItems, slot => slot.Index))
+        foreach (CollectionJoin.Item<TItem> item in CollectionJoin.Make(items, newItems, keyFunc))
         {
             if (item.Right is null)
             {
-                Items.RemoveAt(itemIndex);
+                items.RemoveAt(itemIndex);
             }
             else if (item.Left is null)
             {
-                Items.Insert(itemIndex, item.Right);
+                items.Insert(itemIndex, item.Right);
                 itemIndex++;
             }
             else if (!Equals(item.Left, item.Right))
             {
-                Items[itemIndex] = item.Right;
+                items[itemIndex] = item.Right;
                 itemIndex++;
             }
             else
@@ -104,12 +249,5 @@ internal sealed partial class InventoryViewModel(GameModel gameModel, IInventory
                 itemIndex++;
             }
         }
-    }
-
-    public void Reset()
-    {
-        slots = [];
-        IsHighlighted = false;
-        Items.Clear();
     }
 }
