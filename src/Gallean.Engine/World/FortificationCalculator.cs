@@ -109,6 +109,16 @@ internal static partial class FortificationCalculator
         };
     }
 
+    public static bool CanEnter(WorldFortification fortification)
+    {
+        return fortification switch
+        {
+            WorldCapital capital => capital.CapturedById is null,
+            WorldCity => true,
+            WorldRuin => true
+        };
+    }
+
     public static int GetThiefProtection(WorldFortification fortification, GlobalVariables globals)
     {
         return fortification switch

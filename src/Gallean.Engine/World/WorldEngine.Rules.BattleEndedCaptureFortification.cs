@@ -26,15 +26,20 @@ internal partial class WorldEngine
 
             if (owner is not null)
             {
-                return EventRuleResult<WorldEvent>.Append(
-                    new WorldStackMovingEvent(
+                WorldEvent captureEvent = fortification switch
+                {
+                    WorldCapital => new WorldFortificationCapturingEvent(fortification.Id, owner.Value, attackerStack.OwnerId, attackerStack.Id),
+                    WorldCity or WorldRuin => new WorldStackMovingEvent(
                         attackerStack.Id,
                         attackerStack.Position,
                         fortification.Entrance,
                         StackStepCalculator.GetDirection(attackerStack.Position, fortification.Entrance),
                         attackerStack.MovementPoints,
                         [],
-                        null));
+                        null)
+                };
+
+                return EventRuleResult<WorldEvent>.Append(captureEvent);
             }
             else
             {
@@ -65,7 +70,9 @@ internal partial class WorldEngine
             {
                 WorldFortification? fortification = plan.GetFortificationAt(ev.Position);
 
-                if (fortification is not null && !fortification.Garrison.HasAliveUnits())
+                if (fortification is not null &&
+                    FortificationCalculator.CanEnter(fortification) &&
+                    !fortification.Garrison.HasAliveUnits())
                 {
                     return EventRuleResult<WorldEvent>.Append(
                         new WorldStackMovingEvent(

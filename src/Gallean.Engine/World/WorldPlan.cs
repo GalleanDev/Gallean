@@ -551,7 +551,14 @@ public sealed class WorldPlan
 
         foreach (WorldFortification fortification in state.Fortifications.Values)
         {
-            BlockFootprint(cells, fortification.Footprint, fortification.Entrance);
+            if (FortificationCalculator.CanEnter(fortification))
+            {
+                BlockFootprint(cells, fortification.Footprint, fortification.Entrance);
+            }
+            else
+            {
+                SetFootprint(cells, fortification.Footprint);
+            }
         }
 
         foreach (WorldSite site in state.Sites.Values)
@@ -594,7 +601,11 @@ public sealed class WorldPlan
                 WorldPosition position = new(x, y);
                 WorldStack? stack = GetStackAt(position);
 
-                if (stack is null && !WorldMovementCalculator.IsPassable(state.Map, position, profile))
+                if (stack is not null)
+                {
+                    cells.Clear(x, y);
+                }
+                else if (!WorldMovementCalculator.IsPassable(state.Map, position, profile))
                 {
                     cells.Set(x, y);
                 }
