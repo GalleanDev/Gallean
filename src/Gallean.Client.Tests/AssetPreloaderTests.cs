@@ -57,9 +57,9 @@ public sealed class AssetPreloaderTests
             [sprite]);
         RequestLatch latch = new();
         using TestAssetProvider assets = builder
-            .ResolveSprite(_ => sprite)
-            .ResolveAnimation(_ => animation)
-            .ResolveSound(_ => null)
+            .ResolveSprite(_ => sprite, long.MaxValue)
+            .ResolveAnimation(_ => animation, long.MaxValue)
+            .ResolveSound(_ => null, long.MaxValue)
             .OnRequest(latch.BlockOnFirstRequest)
             .Build();
         AssetPreloader preloader = new(assets);
@@ -94,14 +94,14 @@ public sealed class AssetPreloaderTests
         int resolvedCount = 0;
 
         using TestAssetProvider assets = builder
-            .ResolveSprite(_ => throw new KeyNotFoundException())
-            .ResolveAnimation(_ => throw new KeyNotFoundException())
+            .ResolveSprite(_ => throw new KeyNotFoundException(), long.MaxValue)
+            .ResolveAnimation(_ => throw new KeyNotFoundException(), long.MaxValue)
             .ResolveSound(_ =>
             {
                 resolvedCount++;
 
                 return data;
-            })
+            }, long.MaxValue)
             .Build();
         AssetPreloader preloader = new(assets);
 

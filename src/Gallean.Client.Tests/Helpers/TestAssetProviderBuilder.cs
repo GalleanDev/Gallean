@@ -7,25 +7,25 @@ internal sealed class TestAssetProviderBuilder
 {
     private readonly CleanupList cleanup = new();
     private Action<AssetKey>? onRequest;
-    private Func<AssetKey, Animation?>? resolveAnimation;
-    private Func<AssetKey, AssetSound?>? resolveSound;
-    private Func<AssetKey, Sprite?>? resolveSprite;
+    private TestAssetProvider.Source<Sprite>? sprites;
+    private TestAssetProvider.Source<Animation>? animations;
+    private TestAssetProvider.Source<AssetSound>? sounds;
 
-    public TestAssetProviderBuilder ResolveSprite(Func<AssetKey, Sprite?> resolver)
+    public TestAssetProviderBuilder ResolveSprite(Func<AssetKey, Sprite?> resolver, long cacheSizeLimit)
     {
-        resolveSprite = resolver;
+        sprites = new TestAssetProvider.Source<Sprite>(resolver, cacheSizeLimit);
         return this;
     }
 
-    public TestAssetProviderBuilder ResolveAnimation(Func<AssetKey, Animation?> resolver)
+    public TestAssetProviderBuilder ResolveAnimation(Func<AssetKey, Animation?> resolver, long cacheSizeLimit)
     {
-        resolveAnimation = resolver;
+        animations = new TestAssetProvider.Source<Animation>(resolver, cacheSizeLimit);
         return this;
     }
 
-    public TestAssetProviderBuilder ResolveSound(Func<AssetKey, AssetSound?> resolver)
+    public TestAssetProviderBuilder ResolveSound(Func<AssetKey, AssetSound?> resolver, long cacheSizeLimit)
     {
-        resolveSound = resolver;
+        sounds = new TestAssetProvider.Source<AssetSound>(resolver, cacheSizeLimit);
         return this;
     }
 
@@ -54,15 +54,6 @@ internal sealed class TestAssetProviderBuilder
         return sprite;
     }
 
-    public Sprite CreateSprite(AssetSpriteMetadata metadata, byte[] pixels)
-    {
-        SKImageInfo info = new(metadata.PixelWidth, metadata.PixelHeight, SKColorType.Bgra8888, SKAlphaType.Premul);
-        Sprite sprite = new(metadata, SKImage.FromPixelCopy(info, pixels), Normal: null, Depth: null, Albedo: null, Lights: []);
-        cleanup.Add(sprite.Image);
-
-        return sprite;
-    }
-
     public AssetSound CreateSound(params byte[] data)
     {
         return new AssetSound(new AssetSoundMetadata(AnimationFrame: null, StartTime: null), AssetStream.FromBytes(data));
@@ -76,9 +67,9 @@ internal sealed class TestAssetProviderBuilder
     public TestAssetProvider Build()
     {
         return new TestAssetProvider(
-            resolveSprite ?? throw new InvalidOperationException("A sprite resolver is required."),
-            resolveAnimation ?? throw new InvalidOperationException("An animation resolver is required."),
-            resolveSound ?? throw new InvalidOperationException("A sound resolver is required."),
+            sprites ?? throw new InvalidOperationException("A sprite resolver is required."),
+            animations ?? throw new InvalidOperationException("An animation resolver is required."),
+            sounds ?? throw new InvalidOperationException("A sound resolver is required."),
             onRequest,
             cleanup);
     }

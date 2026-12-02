@@ -132,9 +132,9 @@ public sealed class BriefingScreenViewModelTests
     {
         TestAssetProviderBuilder assetsBuilder = new();
         using TestAssetProvider assets = assetsBuilder
-            .ResolveSprite(_ => null)
-            .ResolveAnimation(_ => null)
-            .ResolveSound(key => key.CanonicalId == "briefing-voice/s108sc0000" ? assetsBuilder.CreateSound(1, 2, 3) : null)
+            .ResolveSprite(_ => null, long.MaxValue)
+            .ResolveAnimation(_ => null, long.MaxValue)
+            .ResolveSound(key => key.CanonicalId == "briefing-voice/s108sc0000" ? assetsBuilder.CreateSound(1, 2, 3) : null, long.MaxValue)
             .Build();
         TestAudioPlayer audioPlayer = new();
         GameViewModel gameViewModel = new TestGameViewModelBuilder()
@@ -162,9 +162,9 @@ public sealed class BriefingScreenViewModelTests
             Metadata = new AssetSoundMetadata(AnimationFrame: null, StartTime: TimeSpan.FromMilliseconds(12745.0))
         };
         using TestAssetProvider assets = assetsBuilder
-            .ResolveSprite(_ => null)
-            .ResolveAnimation(key => key.CanonicalId == "briefing-video/s108sc0000" ? video : null)
-            .ResolveSound(key => key.CanonicalId == "briefing-voice/s108sc0000" ? voice : null)
+            .ResolveSprite(_ => null, long.MaxValue)
+            .ResolveAnimation(key => key.CanonicalId == "briefing-video/s108sc0000" ? video : null, long.MaxValue)
+            .ResolveSound(key => key.CanonicalId == "briefing-voice/s108sc0000" ? voice : null, long.MaxValue)
             .Build();
         GameViewModel gameViewModel = new TestGameViewModelBuilder()
             .WithAssets(assets)
@@ -208,9 +208,9 @@ public sealed class BriefingScreenViewModelTests
     {
         TestAssetProviderBuilder assetsBuilder = new();
         using TestAssetProvider assets = assetsBuilder
-            .ResolveSprite(_ => null)
-            .ResolveAnimation(_ => null)
-            .ResolveSound(key => key.CanonicalId == "briefing-voice/s108sc0000" ? assetsBuilder.CreateSound(1, 2, 3) : null)
+            .ResolveSprite(_ => null, long.MaxValue)
+            .ResolveAnimation(_ => null, long.MaxValue)
+            .ResolveSound(key => key.CanonicalId == "briefing-voice/s108sc0000" ? assetsBuilder.CreateSound(1, 2, 3) : null, long.MaxValue)
             .Build();
         TestAudioPlayer audioPlayer = new();
         GameViewModel gameViewModel = new TestGameViewModelBuilder()

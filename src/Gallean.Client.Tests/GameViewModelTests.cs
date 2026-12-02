@@ -1682,9 +1682,9 @@ public sealed class GameViewModelTests
         Sprite sprite = assetBuilder.CreateSprite(SKColors.Transparent, 80, 120);
         Animation animation = assetBuilder.CreateAnimation(new AssetAnimationMetadata(FrameCount: 1, Width: 80, Height: 120, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null), [sprite]);
         using TestAssetProvider assets = assetBuilder
-            .ResolveSprite(_ => sprite)
-            .ResolveAnimation(_ => animation)
-            .ResolveSound(_ => null)
+            .ResolveSprite(_ => sprite, long.MaxValue)
+            .ResolveAnimation(_ => animation, long.MaxValue)
+            .ResolveSound(_ => null, long.MaxValue)
             .Build();
         using GameViewModel gameViewModel = new TestGameViewModelBuilder().WithAssets(assets).Build();
         WorldScreenViewModel world = new(gameModel, gameViewModel, new RandomProvider(0));
@@ -1838,9 +1838,9 @@ public sealed class GameViewModelTests
         Sprite sprite = assetBuilder.CreateSprite(SKColors.Transparent, 80, 120);
         Animation animation = assetBuilder.CreateAnimation(new AssetAnimationMetadata(FrameCount: 1, Width: 80, Height: 120, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null), [sprite]);
         using TestAssetProvider assets = assetBuilder
-            .ResolveSprite(_ => sprite)
-            .ResolveAnimation(_ => animation)
-            .ResolveSound(_ => null)
+            .ResolveSprite(_ => sprite, long.MaxValue)
+            .ResolveAnimation(_ => animation, long.MaxValue)
+            .ResolveSound(_ => null, long.MaxValue)
             .Build();
         using GameViewModel gameViewModel = new TestGameViewModelBuilder().WithAssets(assets).Build();
         WorldScreenViewModel world = new(gameModel, gameViewModel, new RandomProvider(0));
@@ -2132,9 +2132,9 @@ public sealed class GameViewModelTests
         Sprite sprite = assetBuilder.CreateSprite(SKColors.Transparent, 80, 120);
         Animation animation = assetBuilder.CreateAnimation(new AssetAnimationMetadata(FrameCount: 1, Width: 80, Height: 120, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null), [sprite]);
         using TestAssetProvider assets = assetBuilder
-            .ResolveSprite(_ => sprite)
-            .ResolveAnimation(_ => animation)
-            .ResolveSound(_ => null)
+            .ResolveSprite(_ => sprite, long.MaxValue)
+            .ResolveAnimation(_ => animation, long.MaxValue)
+            .ResolveSound(_ => null, long.MaxValue)
             .Build();
         using GameViewModel gameViewModel = new TestGameViewModelBuilder().WithAssets(assets).Build();
         WorldScreenViewModel world = new(gameModel, gameViewModel, new RandomProvider(0));
@@ -2707,9 +2707,9 @@ public sealed class GameViewModelTests
             new AssetAnimationMetadata(FrameCount: 1, Width: 640, Height: 360, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null),
             [assetsBuilder.CreateSprite(SKColors.Black, 640, 360)]);
         using TestAssetProvider assets = assetsBuilder
-            .ResolveSprite(_ => null)
-            .ResolveAnimation(key => key.CanonicalId == "victory-video/test-scenario" ? video : null)
-            .ResolveSound(key => key.CanonicalId == "victory-voice/test-scenario" ? assetsBuilder.CreateSound(1, 2, 3) : null)
+            .ResolveSprite(_ => null, long.MaxValue)
+            .ResolveAnimation(key => key.CanonicalId == "victory-video/test-scenario" ? video : null, long.MaxValue)
+            .ResolveSound(key => key.CanonicalId == "victory-voice/test-scenario" ? assetsBuilder.CreateSound(1, 2, 3) : null, long.MaxValue)
             .Build();
         TestAudioPlayer audioPlayer = new();
         GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
@@ -2765,9 +2765,9 @@ public sealed class GameViewModelTests
             new AssetAnimationMetadata(FrameCount: 1, Width: 640, Height: 360, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null),
             [assetsBuilder.CreateSprite(SKColors.Black, 640, 360)]);
         using TestAssetProvider assets = assetsBuilder
-            .ResolveSprite(_ => null)
-            .ResolveAnimation(key => key.CanonicalId == "victory-video/test-scenario" ? video : null)
-            .ResolveSound(_ => null)
+            .ResolveSprite(_ => null, long.MaxValue)
+            .ResolveAnimation(key => key.CanonicalId == "victory-video/test-scenario" ? video : null, long.MaxValue)
+            .ResolveSound(_ => null, long.MaxValue)
             .Build();
         TestAudioPlayer audioPlayer = new();
         GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);

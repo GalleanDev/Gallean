@@ -12,9 +12,9 @@ public sealed class MusicQueueSampleProviderTests
         AssetSound secondSound = builder.CreateSound(TestSounds.Create(SoundDecoder.MixerSampleRate, SoundDecoder.MixerChannels, 64));
 
         using TestAssetProvider assets = builder
-            .ResolveSprite(_ => throw new InvalidOperationException("No sprite expected."))
-            .ResolveAnimation(_ => throw new InvalidOperationException("No animation expected."))
-            .ResolveSound(key => key == first ? firstSound : secondSound)
+            .ResolveSprite(_ => throw new InvalidOperationException("No sprite expected."), long.MaxValue)
+            .ResolveAnimation(_ => throw new InvalidOperationException("No animation expected."), long.MaxValue)
+            .ResolveSound(key => key == first ? firstSound : secondSound, long.MaxValue)
             .Build();
         using MusicQueueSampleProvider provider = new(assets, MusicQueue.Create([first, second], isLooping: true), MusicPosition.Start);
         float[] samples = new float[384];
@@ -35,9 +35,9 @@ public sealed class MusicQueueSampleProviderTests
         AssetSound secondSound = builder.CreateSound(TestSounds.Create(SoundDecoder.MixerSampleRate, SoundDecoder.MixerChannels, 64));
 
         using TestAssetProvider assets = builder
-            .ResolveSprite(_ => throw new InvalidOperationException("No sprite expected."))
-            .ResolveAnimation(_ => throw new InvalidOperationException("No animation expected."))
-            .ResolveSound(key => key == first ? firstSound : secondSound)
+            .ResolveSprite(_ => throw new InvalidOperationException("No sprite expected."), long.MaxValue)
+            .ResolveAnimation(_ => throw new InvalidOperationException("No animation expected."), long.MaxValue)
+            .ResolveSound(key => key == first ? firstSound : secondSound, long.MaxValue)
             .Build();
         using MusicQueueSampleProvider provider = new(assets, MusicQueue.Create([first, second], isLooping: false), MusicPosition.Start);
         float[] samples = new float[384];
@@ -59,9 +59,9 @@ public sealed class MusicQueueSampleProviderTests
         AssetSound sound = builder.CreateSound(TestSounds.Create(SoundDecoder.MixerSampleRate, SoundDecoder.MixerChannels, 64));
 
         using TestAssetProvider assets = builder
-            .ResolveSprite(_ => throw new InvalidOperationException("No sprite expected."))
-            .ResolveAnimation(_ => throw new InvalidOperationException("No animation expected."))
-            .ResolveSound(key => key == available ? sound : null)
+            .ResolveSprite(_ => throw new InvalidOperationException("No sprite expected."), long.MaxValue)
+            .ResolveAnimation(_ => throw new InvalidOperationException("No animation expected."), long.MaxValue)
+            .ResolveSound(key => key == available ? sound : null, long.MaxValue)
             .Build();
         using MusicQueueSampleProvider provider = new(assets, MusicQueue.Create([missing, available], isLooping: true), MusicPosition.Start);
         float[] samples = new float[256];
@@ -80,9 +80,9 @@ public sealed class MusicQueueSampleProviderTests
         AssetSound sound = builder.CreateSound(1, 2, 3);
 
         using TestAssetProvider assets = builder
-            .ResolveSprite(_ => throw new InvalidOperationException("No sprite expected."))
-            .ResolveAnimation(_ => throw new InvalidOperationException("No animation expected."))
-            .ResolveSound(_ => sound)
+            .ResolveSprite(_ => throw new InvalidOperationException("No sprite expected."), long.MaxValue)
+            .ResolveAnimation(_ => throw new InvalidOperationException("No animation expected."), long.MaxValue)
+            .ResolveSound(_ => sound, long.MaxValue)
             .Build();
         using MusicQueueSampleProvider provider = new(assets, MusicQueue.Create([key], isLooping: true), MusicPosition.Start);
         float[] samples = new float[2];
@@ -114,9 +114,9 @@ public sealed class MusicQueueSampleProviderTests
         AssetSound secondSound = builder.CreateSound(TestSounds.Create(SoundDecoder.MixerSampleRate, SoundDecoder.MixerChannels, 4410));
 
         using TestAssetProvider assets = builder
-            .ResolveSprite(_ => throw new InvalidOperationException("No sprite expected."))
-            .ResolveAnimation(_ => throw new InvalidOperationException("No animation expected."))
-            .ResolveSound(key => key == first ? firstSound : secondSound)
+            .ResolveSprite(_ => throw new InvalidOperationException("No sprite expected."), long.MaxValue)
+            .ResolveAnimation(_ => throw new InvalidOperationException("No animation expected."), long.MaxValue)
+            .ResolveSound(key => key == first ? firstSound : secondSound, long.MaxValue)
             .Build();
         using MusicQueueSampleProvider provider = new(assets, MusicQueue.Create([first, second], isLooping: false), MusicPosition.Start);
         float[] samples = new float[1000];
@@ -139,9 +139,9 @@ public sealed class MusicQueueSampleProviderTests
         AssetSound secondSound = builder.CreateSound(TestSounds.Create(SoundDecoder.MixerSampleRate, SoundDecoder.MixerChannels, 64));
 
         using TestAssetProvider assets = builder
-            .ResolveSprite(_ => throw new InvalidOperationException("No sprite expected."))
-            .ResolveAnimation(_ => throw new InvalidOperationException("No animation expected."))
-            .ResolveSound(key => key == first ? firstSound : secondSound)
+            .ResolveSprite(_ => throw new InvalidOperationException("No sprite expected."), long.MaxValue)
+            .ResolveAnimation(_ => throw new InvalidOperationException("No animation expected."), long.MaxValue)
+            .ResolveSound(key => key == first ? firstSound : secondSound, long.MaxValue)
             .Build();
         using MusicQueueSampleProvider provider = new(assets, MusicQueue.Create([first, second], isLooping: false), MusicPosition.Start);
         float[] samples = new float[128];
@@ -161,9 +161,9 @@ public sealed class MusicQueueSampleProviderTests
         AssetSound secondSound = builder.CreateSound(TestSounds.Create(SoundDecoder.MixerSampleRate, SoundDecoder.MixerChannels, 4410));
 
         using TestAssetProvider assets = builder
-            .ResolveSprite(_ => throw new InvalidOperationException("No sprite expected."))
-            .ResolveAnimation(_ => throw new InvalidOperationException("No animation expected."))
-            .ResolveSound(key => key == first ? firstSound : secondSound)
+            .ResolveSprite(_ => throw new InvalidOperationException("No sprite expected."), long.MaxValue)
+            .ResolveAnimation(_ => throw new InvalidOperationException("No animation expected."), long.MaxValue)
+            .ResolveSound(key => key == first ? firstSound : secondSound, long.MaxValue)
             .Build();
         MusicPosition position = new(1, TimeSpan.FromMilliseconds(50.0));
         using MusicQueueSampleProvider provider = new(assets, MusicQueue.Create([first, second], isLooping: false), position);

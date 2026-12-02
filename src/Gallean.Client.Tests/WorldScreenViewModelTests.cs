@@ -218,9 +218,9 @@ public sealed class WorldScreenViewModelTests
             new AssetAnimationMetadata(FrameCount: 1, Width: 80, Height: 120, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null),
             [unitSprite]);
         using TestAssetProvider assets = assetBuilder
-            .ResolveSprite(_ => unitSprite)
-            .ResolveAnimation(_ => unitAnimation)
-            .ResolveSound(_ => null)
+            .ResolveSprite(_ => unitSprite, long.MaxValue)
+            .ResolveAnimation(_ => unitAnimation, long.MaxValue)
+            .ResolveSound(_ => null, long.MaxValue)
             .Build();
 
         GameViewModel gameViewModel = new TestGameViewModelBuilder().WithAssets(assets).WithAssetPreloader(preloader).Build();
@@ -460,9 +460,9 @@ public sealed class WorldScreenViewModelTests
             new AssetAnimationMetadata(FrameCount: 1, Width: 80, Height: 120, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null),
             [unitSprite]);
         using TestAssetProvider assets = assetBuilder
-            .ResolveSprite(_ => unitSprite)
-            .ResolveAnimation(_ => unitAnimation)
-            .ResolveSound(_ => null)
+            .ResolveSprite(_ => unitSprite, long.MaxValue)
+            .ResolveAnimation(_ => unitAnimation, long.MaxValue)
+            .ResolveSound(_ => null, long.MaxValue)
             .Build();
 
         GameViewModel gameViewModel = new TestGameViewModelBuilder().WithAssets(assets).Build();
@@ -594,9 +594,9 @@ public sealed class WorldScreenViewModelTests
             new AssetAnimationMetadata(FrameCount: 1, Width: 80, Height: 120, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null),
             [unitSprite]);
         using TestAssetProvider assets = assetBuilder
-            .ResolveSprite(_ => unitSprite)
-            .ResolveAnimation(_ => unitAnimation)
-            .ResolveSound(_ => null)
+            .ResolveSprite(_ => unitSprite, long.MaxValue)
+            .ResolveAnimation(_ => unitAnimation, long.MaxValue)
+            .ResolveSound(_ => null, long.MaxValue)
             .Build();
 
         GameViewModel gameViewModel = new TestGameViewModelBuilder().WithAssets(assets).Build();
@@ -718,9 +718,9 @@ public sealed class WorldScreenViewModelTests
             new AssetAnimationMetadata(FrameCount: 1, Width: 80, Height: 120, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null),
             [unitSprite]);
         using TestAssetProvider assets = assetBuilder
-            .ResolveSprite(_ => unitSprite)
-            .ResolveAnimation(_ => unitAnimation)
-            .ResolveSound(_ => null)
+            .ResolveSprite(_ => unitSprite, long.MaxValue)
+            .ResolveAnimation(_ => unitAnimation, long.MaxValue)
+            .ResolveSound(_ => null, long.MaxValue)
             .Build();
 
         GameViewModel gameViewModel = new TestGameViewModelBuilder().WithAssets(assets).Build();
@@ -829,9 +829,9 @@ public sealed class WorldScreenViewModelTests
             new AssetAnimationMetadata(FrameCount: 1, Width: 80, Height: 120, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null),
             [unitSprite]);
         using TestAssetProvider assets = assetBuilder
-            .ResolveSprite(_ => unitSprite)
-            .ResolveAnimation(_ => unitAnimation)
-            .ResolveSound(_ => null)
+            .ResolveSprite(_ => unitSprite, long.MaxValue)
+            .ResolveAnimation(_ => unitAnimation, long.MaxValue)
+            .ResolveSound(_ => null, long.MaxValue)
             .Build();
 
         GameViewModel gameViewModel = new TestGameViewModelBuilder().WithAssets(assets).Build();
@@ -3535,9 +3535,9 @@ public sealed class WorldScreenViewModelTests
             new AssetAnimationMetadata(FrameCount: 1, Width: 80, Height: 120, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null),
             [unitSprite]);
         using TestAssetProvider assets = assetBuilder
-            .ResolveSprite(_ => unitSprite)
-            .ResolveAnimation(_ => unitAnimation)
-            .ResolveSound(_ => null)
+            .ResolveSprite(_ => unitSprite, long.MaxValue)
+            .ResolveAnimation(_ => unitAnimation, long.MaxValue)
+            .ResolveSound(_ => null, long.MaxValue)
             .Build();
 
         GameViewModel gameViewModel = new TestGameViewModelBuilder().WithAssets(assets).Build();
@@ -4672,9 +4672,9 @@ public sealed class WorldScreenViewModelTests
             new AssetAnimationMetadata(FrameCount: 1, Width: 80, Height: 120, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null),
             [unitSprite]);
         using TestAssetProvider assets = assetBuilder
-            .ResolveSprite(_ => unitSprite)
-            .ResolveAnimation(_ => unitAnimation)
-            .ResolveSound(_ => null)
+            .ResolveSprite(_ => unitSprite, long.MaxValue)
+            .ResolveAnimation(_ => unitAnimation, long.MaxValue)
+            .ResolveSound(_ => null, long.MaxValue)
             .Build();
 
         GameViewModel gameViewModel = new TestGameViewModelBuilder()
@@ -5197,9 +5197,9 @@ public sealed class WorldScreenViewModelTests
             new AssetAnimationMetadata(FrameCount: 1, Width: 80, Height: 120, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null),
             [unitSprite]);
         using TestAssetProvider assets = assetBuilder
-            .ResolveSprite(_ => unitSprite)
-            .ResolveAnimation(_ => unitAnimation)
-            .ResolveSound(_ => null)
+            .ResolveSprite(_ => unitSprite, long.MaxValue)
+            .ResolveAnimation(_ => unitAnimation, long.MaxValue)
+            .ResolveSound(_ => null, long.MaxValue)
             .Build();
 
         GameViewModel gameViewModel = new TestGameViewModelBuilder().WithAssets(assets).Build();
@@ -6225,9 +6225,9 @@ public sealed class WorldScreenViewModelTests
             new AssetAnimationMetadata(FrameCount: 1, Width: 80, Height: 120, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null),
             [unitSprite]);
         using TestAssetProvider assets = assetBuilder
-            .ResolveSprite(_ => unitSprite)
-            .ResolveAnimation(_ => unitAnimation)
-            .ResolveSound(_ => null)
+            .ResolveSprite(_ => unitSprite, long.MaxValue)
+            .ResolveAnimation(_ => unitAnimation, long.MaxValue)
+            .ResolveSound(_ => null, long.MaxValue)
             .Build();
 
         GameViewModel gameViewModel = new TestGameViewModelBuilder().WithAssets(assets).Build();
@@ -10267,9 +10267,9 @@ public sealed class WorldScreenViewModelTests
             new AssetAnimationMetadata(FrameCount: 1, Width: 80, Height: 120, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null),
             [sprite]);
         using TestAssetProvider assets = assetBuilder
-            .ResolveSprite(_ => sprite)
-            .ResolveAnimation(_ => animation)
-            .ResolveSound(_ => null)
+            .ResolveSprite(_ => sprite, long.MaxValue)
+            .ResolveAnimation(_ => animation, long.MaxValue)
+            .ResolveSound(_ => null, long.MaxValue)
             .Build();
 
         GameViewModel gameViewModel = new TestGameViewModelBuilder().WithAssets(assets).Build();
@@ -10374,9 +10374,9 @@ public sealed class WorldScreenViewModelTests
             new AssetAnimationMetadata(FrameCount: 1, Width: 80, Height: 120, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null),
             [sprite]);
         using TestAssetProvider assets = assetBuilder
-            .ResolveSprite(_ => sprite)
-            .ResolveAnimation(_ => animation)
-            .ResolveSound(_ => null)
+            .ResolveSprite(_ => sprite, long.MaxValue)
+            .ResolveAnimation(_ => animation, long.MaxValue)
+            .ResolveSound(_ => null, long.MaxValue)
             .Build();
 
         GameViewModel gameViewModel = new TestGameViewModelBuilder().WithAssets(assets).Build();

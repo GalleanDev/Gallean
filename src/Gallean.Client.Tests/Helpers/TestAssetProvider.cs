@@ -2,34 +2,34 @@ using Gallean.Common;
 
 namespace Gallean.Client.Tests;
 
-internal sealed class TestAssetProvider : IAssetProvider, IDisposable
+internal sealed partial class TestAssetProvider : IAssetProvider, IDisposable
 {
-    private readonly Func<AssetKey, Sprite?> resolveSprite;
-    private readonly Func<AssetKey, Animation?> resolveAnimation;
-    private readonly Func<AssetKey, AssetSound?> resolveSound;
+    private readonly Lock requestLocker;
     private readonly Action<AssetKey>? onRequest;
     private readonly CleanupList cleanup;
+    private readonly Source<Sprite> sprites;
     private readonly AssetCache<Sprite> spriteCache;
+    private readonly Source<Animation> animations;
     private readonly AssetCache<Animation> animationCache;
     private readonly AssetCache<Sound> soundCache;
-    private readonly Lock requestLocker;
+    private readonly Source<AssetSound> sounds;
 
     internal TestAssetProvider(
-        Func<AssetKey, Sprite?> resolveSprite,
-        Func<AssetKey, Animation?> resolveAnimation,
-        Func<AssetKey, AssetSound?> resolveSound,
+        Source<Sprite> sprites,
+        Source<Animation> animations,
+        Source<AssetSound> sounds,
         Action<AssetKey>? onRequest,
         CleanupList cleanup)
     {
-        this.resolveSprite = resolveSprite;
-        this.resolveAnimation = resolveAnimation;
-        this.resolveSound = resolveSound;
+        this.sprites = sprites;
+        this.animations = animations;
+        this.sounds = sounds;
         this.onRequest = onRequest;
         this.cleanup = cleanup;
 
-        spriteCache = new AssetCache<Sprite>(long.MaxValue, LoadSprite, MeasureSprite, _ => { });
-        animationCache = new AssetCache<Animation>(long.MaxValue, LoadAnimation, MeasureAnimation, _ => { });
-        soundCache = new AssetCache<Sound>(long.MaxValue, LoadSound, MeasureSound, _ => { });
+        spriteCache = new AssetCache<Sprite>(sprites.CacheSizeLimit, LoadSprite, MeasureSprite, _ => { });
+        animationCache = new AssetCache<Animation>(animations.CacheSizeLimit, LoadAnimation, MeasureAnimation, _ => { });
+        soundCache = new AssetCache<Sound>(sounds.CacheSizeLimit, LoadSound, MeasureSound, _ => { });
 
         requestLocker = new Lock();
     }
@@ -100,7 +100,7 @@ internal sealed class TestAssetProvider : IAssetProvider, IDisposable
 
     public AssetSpriteMetadata? GetOptionalSpriteMetadata(AssetSpriteKey key)
     {
-        Sprite? sprite = resolveSprite(key);
+        Sprite? sprite = sprites.Resolve(key);
 
         if (sprite is null)
         {
@@ -112,7 +112,7 @@ internal sealed class TestAssetProvider : IAssetProvider, IDisposable
 
     public AssetAnimationMetadata? GetOptionalAnimationMetadata(AssetAnimationKey key)
     {
-        Animation? animation = resolveAnimation(key);
+        Animation? animation = animations.Resolve(key);
 
         if (animation is null)
         {
@@ -124,7 +124,7 @@ internal sealed class TestAssetProvider : IAssetProvider, IDisposable
 
     public AssetSoundMetadata? GetOptionalSoundMetadata(AssetSoundKey key)
     {
-        AssetSound? sound = resolveSound(key);
+        AssetSound? sound = sounds.Resolve(key);
 
         return sound?.Metadata;
     }
@@ -140,7 +140,7 @@ internal sealed class TestAssetProvider : IAssetProvider, IDisposable
     {
         Request(key, OptionalAssets);
 
-        AssetSound? sound = resolveSound(key);
+        AssetSound? sound = sounds.Resolve(key);
 
         return sound?.Data;
     }
@@ -159,17 +159,17 @@ internal sealed class TestAssetProvider : IAssetProvider, IDisposable
 
     private Sprite? LoadSprite(AssetKey key)
     {
-        return resolveSprite(key);
+        return sprites.Resolve(key);
     }
 
     private Animation? LoadAnimation(AssetKey key)
     {
-        return resolveAnimation(key);
+        return animations.Resolve(key);
     }
 
     private Sound? LoadSound(AssetKey key)
     {
-        AssetSound? sound = resolveSound(key);
+        AssetSound? sound = sounds.Resolve(key);
 
         if (sound is null)
         {

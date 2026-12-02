@@ -235,9 +235,9 @@ public sealed class BattleScreenViewModelTests
         Sprite sprite = assetBuilder.CreateSprite(SKColors.Transparent, 80, 120);
         Animation animation = assetBuilder.CreateAnimation(new AssetAnimationMetadata(FrameCount: 1, Width: 80, Height: 120, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null), [sprite]);
         using TestAssetProvider assets = assetBuilder
-            .ResolveSprite(_ => sprite)
-            .ResolveAnimation(_ => animation)
-            .ResolveSound(_ => null)
+            .ResolveSprite(_ => sprite, long.MaxValue)
+            .ResolveAnimation(_ => animation, long.MaxValue)
+            .ResolveSound(_ => null, long.MaxValue)
             .Build();
 
         GameViewModel gameViewModel = new TestGameViewModelBuilder().WithAssets(assets).Build();
@@ -405,9 +405,9 @@ public sealed class BattleScreenViewModelTests
         Sprite sprite = assetBuilder.CreateSprite(SKColors.Transparent, 80, 120);
         Animation animation = assetBuilder.CreateAnimation(new AssetAnimationMetadata(FrameCount: 1, Width: 80, Height: 120, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null), [sprite]);
         using TestAssetProvider assets = assetBuilder
-            .ResolveSprite(_ => sprite)
-            .ResolveAnimation(_ => animation)
-            .ResolveSound(_ => null)
+            .ResolveSprite(_ => sprite, long.MaxValue)
+            .ResolveAnimation(_ => animation, long.MaxValue)
+            .ResolveSound(_ => null, long.MaxValue)
             .Build();
 
         GameViewModel gameViewModel = new TestGameViewModelBuilder().WithAssets(assets).Build();
@@ -477,9 +477,9 @@ public sealed class BattleScreenViewModelTests
         Sprite sprite = assetBuilder.CreateSprite(SKColors.Transparent, 80, 120);
         Animation animation = assetBuilder.CreateAnimation(new AssetAnimationMetadata(FrameCount: 1, Width: 80, Height: 120, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null), [sprite]);
         using TestAssetProvider assets = assetBuilder
-            .ResolveSprite(_ => sprite)
-            .ResolveAnimation(_ => animation)
-            .ResolveSound(_ => null)
+            .ResolveSprite(_ => sprite, long.MaxValue)
+            .ResolveAnimation(_ => animation, long.MaxValue)
+            .ResolveSound(_ => null, long.MaxValue)
             .Build();
 
         GameViewModel gameViewModel = new TestGameViewModelBuilder().WithAssets(assets).Build();
@@ -641,9 +641,9 @@ public sealed class BattleScreenViewModelTests
         Sprite sprite = assetBuilder.CreateSprite(SKColors.Transparent, 80, 120);
         Animation animation = assetBuilder.CreateAnimation(new AssetAnimationMetadata(FrameCount: 1, Width: 80, Height: 120, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null), [sprite]);
         using TestAssetProvider assets = assetBuilder
-            .ResolveSprite(_ => sprite)
-            .ResolveAnimation(_ => animation)
-            .ResolveSound(_ => null)
+            .ResolveSprite(_ => sprite, long.MaxValue)
+            .ResolveAnimation(_ => animation, long.MaxValue)
+            .ResolveSound(_ => null, long.MaxValue)
             .Build();
 
         GameViewModel gameViewModel = new TestGameViewModelBuilder().WithAssets(assets).Build();
@@ -749,9 +749,9 @@ public sealed class BattleScreenViewModelTests
         Sprite sprite = assetBuilder.CreateSprite(SKColors.Transparent, 80, 120);
         Animation animation = assetBuilder.CreateAnimation(new AssetAnimationMetadata(FrameCount: 1, Width: 80, Height: 120, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null), [sprite]);
         using TestAssetProvider assets = assetBuilder
-            .ResolveSprite(_ => sprite)
-            .ResolveAnimation(_ => animation)
-            .ResolveSound(_ => null)
+            .ResolveSprite(_ => sprite, long.MaxValue)
+            .ResolveAnimation(_ => animation, long.MaxValue)
+            .ResolveSound(_ => null, long.MaxValue)
             .Build();
 
         GameViewModel gameViewModel = new TestGameViewModelBuilder().WithAssets(assets).Build();
@@ -855,9 +855,9 @@ public sealed class BattleScreenViewModelTests
         Sprite sprite = assetBuilder.CreateSprite(SKColors.Transparent, 80, 120);
         Animation animation = assetBuilder.CreateAnimation(new AssetAnimationMetadata(FrameCount: 1, Width: 80, Height: 120, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null), [sprite]);
         using TestAssetProvider assets = assetBuilder
-            .ResolveSprite(_ => sprite)
-            .ResolveAnimation(_ => animation)
-            .ResolveSound(_ => null)
+            .ResolveSprite(_ => sprite, long.MaxValue)
+            .ResolveAnimation(_ => animation, long.MaxValue)
+            .ResolveSound(_ => null, long.MaxValue)
             .Build();
 
         GameViewModel gameViewModel = new TestGameViewModelBuilder().WithAssets(assets).Build();
@@ -967,9 +967,9 @@ public sealed class BattleScreenViewModelTests
         Sprite sprite = assetBuilder.CreateSprite(SKColors.Transparent, 80, 120);
         Animation animation = assetBuilder.CreateAnimation(new AssetAnimationMetadata(FrameCount: 1, Width: 80, Height: 120, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null), [sprite]);
         using TestAssetProvider assets = assetBuilder
-            .ResolveSprite(_ => sprite)
-            .ResolveAnimation(_ => animation)
-            .ResolveSound(_ => null)
+            .ResolveSprite(_ => sprite, long.MaxValue)
+            .ResolveAnimation(_ => animation, long.MaxValue)
+            .ResolveSound(_ => null, long.MaxValue)
             .Build();
 
         GameViewModel gameViewModel = new TestGameViewModelBuilder().WithAssets(assets).Build();
@@ -1059,9 +1059,9 @@ public sealed class BattleScreenViewModelTests
         Sprite sprite = assetBuilder.CreateSprite(SKColors.Transparent, 80, 120);
         Animation animation = assetBuilder.CreateAnimation(new AssetAnimationMetadata(FrameCount: 1, Width: 80, Height: 120, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null), [sprite]);
         using TestAssetProvider assets = assetBuilder
-            .ResolveSprite(_ => sprite)
-            .ResolveAnimation(_ => animation)
-            .ResolveSound(_ => null)
+            .ResolveSprite(_ => sprite, long.MaxValue)
+            .ResolveAnimation(_ => animation, long.MaxValue)
+            .ResolveSound(_ => null, long.MaxValue)
             .Build();
 
         GameViewModel gameViewModel = new TestGameViewModelBuilder().WithAssets(assets).Build();
@@ -1122,9 +1122,9 @@ public sealed class BattleScreenViewModelTests
         Sprite sprite = assetBuilder.CreateSprite(SKColors.Transparent, 80, 120);
         Animation animation = assetBuilder.CreateAnimation(new AssetAnimationMetadata(FrameCount: 1, Width: 80, Height: 120, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null), [sprite]);
         using TestAssetProvider assets = assetBuilder
-            .ResolveSprite(_ => sprite)
-            .ResolveAnimation(_ => animation)
-            .ResolveSound(_ => null)
+            .ResolveSprite(_ => sprite, long.MaxValue)
+            .ResolveAnimation(_ => animation, long.MaxValue)
+            .ResolveSound(_ => null, long.MaxValue)
             .Build();
 
         GameViewModel gameViewModel = new TestGameViewModelBuilder().WithAssets(assets).Build();
@@ -1213,9 +1213,9 @@ public sealed class BattleScreenViewModelTests
         Sprite sprite = assetBuilder.CreateSprite(SKColors.Transparent, 80, 120);
         Animation animation = assetBuilder.CreateAnimation(new AssetAnimationMetadata(FrameCount: 1, Width: 80, Height: 120, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null), [sprite]);
         using TestAssetProvider assets = assetBuilder
-            .ResolveSprite(_ => sprite)
-            .ResolveAnimation(_ => animation)
-            .ResolveSound(_ => null)
+            .ResolveSprite(_ => sprite, long.MaxValue)
+            .ResolveAnimation(_ => animation, long.MaxValue)
+            .ResolveSound(_ => null, long.MaxValue)
             .Build();
 
         GameViewModel gameViewModel = new TestGameViewModelBuilder().WithAssets(assets).Build();
@@ -1343,9 +1343,9 @@ public sealed class BattleScreenViewModelTests
         Sprite sprite = assetBuilder.CreateSprite(SKColors.Transparent, 80, 120);
         Animation animation = assetBuilder.CreateAnimation(new AssetAnimationMetadata(FrameCount: 1, Width: 80, Height: 120, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null), [sprite]);
         using TestAssetProvider assets = assetBuilder
-            .ResolveSprite(_ => sprite)
-            .ResolveAnimation(_ => animation)
-            .ResolveSound(_ => null)
+            .ResolveSprite(_ => sprite, long.MaxValue)
+            .ResolveAnimation(_ => animation, long.MaxValue)
+            .ResolveSound(_ => null, long.MaxValue)
             .Build();
 
         GameViewModel gameViewModel = new TestGameViewModelBuilder()
@@ -1427,9 +1427,9 @@ public sealed class BattleScreenViewModelTests
         Sprite sprite = assetBuilder.CreateSprite(SKColors.Transparent, 80, 120);
         Animation animation = assetBuilder.CreateAnimation(new AssetAnimationMetadata(FrameCount: 1, Width: 80, Height: 120, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null), [sprite]);
         using TestAssetProvider assets = assetBuilder
-            .ResolveSprite(_ => sprite)
-            .ResolveAnimation(_ => animation)
-            .ResolveSound(_ => null)
+            .ResolveSprite(_ => sprite, long.MaxValue)
+            .ResolveAnimation(_ => animation, long.MaxValue)
+            .ResolveSound(_ => null, long.MaxValue)
             .Build();
 
         GameViewModel gameViewModel = new TestGameViewModelBuilder().WithAssets(assets).Build();
@@ -1513,9 +1513,9 @@ public sealed class BattleScreenViewModelTests
         Sprite sprite = assetBuilder.CreateSprite(SKColors.Transparent, 80, 120);
         Animation animation = assetBuilder.CreateAnimation(new AssetAnimationMetadata(FrameCount: 1, Width: 80, Height: 120, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null), [sprite]);
         using TestAssetProvider assets = assetBuilder
-            .ResolveSprite(_ => sprite)
-            .ResolveAnimation(_ => animation)
-            .ResolveSound(_ => null)
+            .ResolveSprite(_ => sprite, long.MaxValue)
+            .ResolveAnimation(_ => animation, long.MaxValue)
+            .ResolveSound(_ => null, long.MaxValue)
             .Build();
 
         GameViewModel gameViewModel = new TestGameViewModelBuilder().WithAssets(assets).Build();
@@ -1644,9 +1644,9 @@ public sealed class BattleScreenViewModelTests
         Sprite sprite = assetBuilder.CreateSprite(SKColors.Transparent, 80, 120);
         Animation animation = assetBuilder.CreateAnimation(new AssetAnimationMetadata(FrameCount: 1, Width: 80, Height: 120, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null), [sprite]);
         using TestAssetProvider assets = assetBuilder
-            .ResolveSprite(_ => sprite)
-            .ResolveAnimation(_ => animation)
-            .ResolveSound(_ => null)
+            .ResolveSprite(_ => sprite, long.MaxValue)
+            .ResolveAnimation(_ => animation, long.MaxValue)
+            .ResolveSound(_ => null, long.MaxValue)
             .Build();
 
         GameViewModel gameViewModel = new TestGameViewModelBuilder().WithAssets(assets).Build();
@@ -1772,9 +1772,9 @@ public sealed class BattleScreenViewModelTests
         Sprite sprite = assetBuilder.CreateSprite(SKColors.Transparent, 80, 120);
         Animation animation = assetBuilder.CreateAnimation(new AssetAnimationMetadata(FrameCount: 1, Width: 80, Height: 120, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null), [sprite]);
         using TestAssetProvider assets = assetBuilder
-            .ResolveSprite(_ => sprite)
-            .ResolveAnimation(_ => animation)
-            .ResolveSound(_ => null)
+            .ResolveSprite(_ => sprite, long.MaxValue)
+            .ResolveAnimation(_ => animation, long.MaxValue)
+            .ResolveSound(_ => null, long.MaxValue)
             .Build();
 
         GameViewModel gameViewModel = new TestGameViewModelBuilder().WithAssets(assets).Build();
@@ -1905,9 +1905,9 @@ public sealed class BattleScreenViewModelTests
         Sprite sprite = assetBuilder.CreateSprite(SKColors.Transparent, 80, 120);
         Animation animation = assetBuilder.CreateAnimation(new AssetAnimationMetadata(FrameCount: 1, Width: 80, Height: 120, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null), [sprite]);
         using TestAssetProvider assets = assetBuilder
-            .ResolveSprite(_ => sprite)
-            .ResolveAnimation(_ => animation)
-            .ResolveSound(_ => null)
+            .ResolveSprite(_ => sprite, long.MaxValue)
+            .ResolveAnimation(_ => animation, long.MaxValue)
+            .ResolveSound(_ => null, long.MaxValue)
             .Build();
 
         GameViewModel gameViewModel = new TestGameViewModelBuilder().WithAssets(assets).Build();
@@ -2023,9 +2023,9 @@ public sealed class BattleScreenViewModelTests
         Sprite sprite = assetBuilder.CreateSprite(SKColors.Transparent, 80, 120);
         Animation animation = assetBuilder.CreateAnimation(new AssetAnimationMetadata(FrameCount: 1, Width: 80, Height: 120, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null), [sprite]);
         using TestAssetProvider assets = assetBuilder
-            .ResolveSprite(_ => sprite)
-            .ResolveAnimation(_ => animation)
-            .ResolveSound(_ => null)
+            .ResolveSprite(_ => sprite, long.MaxValue)
+            .ResolveAnimation(_ => animation, long.MaxValue)
+            .ResolveSound(_ => null, long.MaxValue)
             .Build();
 
         GameViewModel gameViewModel = new TestGameViewModelBuilder().WithAssets(assets).Build();
@@ -2207,9 +2207,9 @@ public sealed class BattleScreenViewModelTests
         Sprite sprite = assetBuilder.CreateSprite(SKColors.Transparent, 80, 120);
         Animation animation = assetBuilder.CreateAnimation(new AssetAnimationMetadata(FrameCount: 1, Width: 80, Height: 120, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null), [sprite]);
         using TestAssetProvider assets = assetBuilder
-            .ResolveSprite(_ => sprite)
-            .ResolveAnimation(_ => animation)
-            .ResolveSound(_ => null)
+            .ResolveSprite(_ => sprite, long.MaxValue)
+            .ResolveAnimation(_ => animation, long.MaxValue)
+            .ResolveSound(_ => null, long.MaxValue)
             .Build();
 
         GameViewModel gameViewModel = new TestGameViewModelBuilder().WithAssets(assets).Build();
@@ -2303,9 +2303,9 @@ public sealed class BattleScreenViewModelTests
         Sprite sprite = assetBuilder.CreateSprite(SKColors.Transparent, 80, 120);
         Animation animation = assetBuilder.CreateAnimation(new AssetAnimationMetadata(FrameCount: 1, Width: 80, Height: 120, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null), [sprite]);
         using TestAssetProvider assets = assetBuilder
-            .ResolveSprite(_ => sprite)
-            .ResolveAnimation(_ => animation)
-            .ResolveSound(_ => null)
+            .ResolveSprite(_ => sprite, long.MaxValue)
+            .ResolveAnimation(_ => animation, long.MaxValue)
+            .ResolveSound(_ => null, long.MaxValue)
             .Build();
 
         GameViewModel gameViewModel = new TestGameViewModelBuilder().WithAssets(assets).Build();
@@ -2417,9 +2417,9 @@ public sealed class BattleScreenViewModelTests
         Sprite sprite = assetBuilder.CreateSprite(SKColors.Transparent, 80, 120);
         Animation animation = assetBuilder.CreateAnimation(new AssetAnimationMetadata(FrameCount: 1, Width: 80, Height: 120, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null), [sprite]);
         using TestAssetProvider assets = assetBuilder
-            .ResolveSprite(_ => sprite)
-            .ResolveAnimation(_ => animation)
-            .ResolveSound(_ => null)
+            .ResolveSprite(_ => sprite, long.MaxValue)
+            .ResolveAnimation(_ => animation, long.MaxValue)
+            .ResolveSound(_ => null, long.MaxValue)
             .Build();
 
         GameViewModel gameViewModel = new TestGameViewModelBuilder().WithAssets(assets).Build();
@@ -2512,9 +2512,9 @@ public sealed class BattleScreenViewModelTests
         Sprite sprite = assetBuilder.CreateSprite(SKColors.Transparent, 80, 120);
         Animation animation = assetBuilder.CreateAnimation(new AssetAnimationMetadata(FrameCount: 1, Width: 80, Height: 120, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null), [sprite]);
         using TestAssetProvider assets = assetBuilder
-            .ResolveSprite(_ => sprite)
-            .ResolveAnimation(_ => animation)
-            .ResolveSound(_ => null)
+            .ResolveSprite(_ => sprite, long.MaxValue)
+            .ResolveAnimation(_ => animation, long.MaxValue)
+            .ResolveSound(_ => null, long.MaxValue)
             .Build();
 
         GameViewModel gameViewModel = new TestGameViewModelBuilder().WithAssets(assets).Build();
@@ -2600,9 +2600,9 @@ public sealed class BattleScreenViewModelTests
         Sprite sprite = assetBuilder.CreateSprite(SKColors.Transparent, 80, 120);
         Animation animation = assetBuilder.CreateAnimation(new AssetAnimationMetadata(FrameCount: 1, Width: 80, Height: 120, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null), [sprite]);
         using TestAssetProvider assets = assetBuilder
-            .ResolveSprite(_ => sprite)
-            .ResolveAnimation(_ => animation)
-            .ResolveSound(_ => null)
+            .ResolveSprite(_ => sprite, long.MaxValue)
+            .ResolveAnimation(_ => animation, long.MaxValue)
+            .ResolveSound(_ => null, long.MaxValue)
             .Build();
 
         GameViewModel gameViewModel = new TestGameViewModelBuilder().WithAssets(assets).Build();
@@ -2675,9 +2675,9 @@ public sealed class BattleScreenViewModelTests
         Sprite sprite = assetBuilder.CreateSprite(SKColors.Transparent, 80, 120);
         Animation animation = assetBuilder.CreateAnimation(new AssetAnimationMetadata(FrameCount: 1, Width: 80, Height: 120, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null), [sprite]);
         using TestAssetProvider assets = assetBuilder
-            .ResolveSprite(_ => sprite)
-            .ResolveAnimation(_ => animation)
-            .ResolveSound(_ => null)
+            .ResolveSprite(_ => sprite, long.MaxValue)
+            .ResolveAnimation(_ => animation, long.MaxValue)
+            .ResolveSound(_ => null, long.MaxValue)
             .Build();
 
         GameViewModel gameViewModel = new TestGameViewModelBuilder().WithAssets(assets).Build();
@@ -2778,9 +2778,9 @@ public sealed class BattleScreenViewModelTests
         Sprite sprite = assetBuilder.CreateSprite(SKColors.Transparent, 80, 120);
         Animation animation = assetBuilder.CreateAnimation(new AssetAnimationMetadata(FrameCount: 1, Width: 80, Height: 120, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null), [sprite]);
         using TestAssetProvider assets = assetBuilder
-            .ResolveSprite(_ => sprite)
-            .ResolveAnimation(_ => animation)
-            .ResolveSound(_ => null)
+            .ResolveSprite(_ => sprite, long.MaxValue)
+            .ResolveAnimation(_ => animation, long.MaxValue)
+            .ResolveSound(_ => null, long.MaxValue)
             .Build();
 
         GameViewModel gameViewModel = new TestGameViewModelBuilder().WithAssets(assets).Build();
@@ -2910,9 +2910,9 @@ public sealed class BattleScreenViewModelTests
         Sprite sprite = assetBuilder.CreateSprite(SKColors.Transparent, 80, 120);
         Animation animation = assetBuilder.CreateAnimation(new AssetAnimationMetadata(FrameCount: 1, Width: 80, Height: 120, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null), [sprite]);
         using TestAssetProvider assets = assetBuilder
-            .ResolveSprite(_ => sprite)
-            .ResolveAnimation(_ => animation)
-            .ResolveSound(_ => null)
+            .ResolveSprite(_ => sprite, long.MaxValue)
+            .ResolveAnimation(_ => animation, long.MaxValue)
+            .ResolveSound(_ => null, long.MaxValue)
             .Build();
 
         GameViewModel gameViewModel = new TestGameViewModelBuilder().WithAssets(assets).Build();
@@ -3040,9 +3040,9 @@ public sealed class BattleScreenViewModelTests
         Sprite sprite = assetBuilder.CreateSprite(SKColors.Transparent, 80, 120);
         Animation animation = assetBuilder.CreateAnimation(new AssetAnimationMetadata(FrameCount: 1, Width: 80, Height: 120, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null), [sprite]);
         using TestAssetProvider assets = assetBuilder
-            .ResolveSprite(_ => sprite)
-            .ResolveAnimation(_ => animation)
-            .ResolveSound(_ => null)
+            .ResolveSprite(_ => sprite, long.MaxValue)
+            .ResolveAnimation(_ => animation, long.MaxValue)
+            .ResolveSound(_ => null, long.MaxValue)
             .Build();
 
         GameViewModel gameViewModel = new TestGameViewModelBuilder().WithAssets(assets).Build();
@@ -3138,9 +3138,9 @@ public sealed class BattleScreenViewModelTests
         Sprite sprite = assetBuilder.CreateSprite(SKColors.Transparent, 80, 120);
         Animation animation = assetBuilder.CreateAnimation(new AssetAnimationMetadata(FrameCount: 1, Width: 80, Height: 120, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null), [sprite]);
         using TestAssetProvider assets = assetBuilder
-            .ResolveSprite(_ => sprite)
-            .ResolveAnimation(_ => animation)
-            .ResolveSound(_ => null)
+            .ResolveSprite(_ => sprite, long.MaxValue)
+            .ResolveAnimation(_ => animation, long.MaxValue)
+            .ResolveSound(_ => null, long.MaxValue)
             .Build();
 
         GameViewModel gameViewModel = new TestGameViewModelBuilder().WithAssets(assets).Build();
@@ -3262,9 +3262,9 @@ public sealed class BattleScreenViewModelTests
         Sprite sprite = assetBuilder.CreateSprite(SKColors.Transparent, 80, 120);
         Animation animation = assetBuilder.CreateAnimation(new AssetAnimationMetadata(FrameCount: 1, Width: 80, Height: 120, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null), [sprite]);
         using TestAssetProvider assets = assetBuilder
-            .ResolveSprite(_ => sprite)
-            .ResolveAnimation(_ => animation)
-            .ResolveSound(_ => null)
+            .ResolveSprite(_ => sprite, long.MaxValue)
+            .ResolveAnimation(_ => animation, long.MaxValue)
+            .ResolveSound(_ => null, long.MaxValue)
             .Build();
 
         GameViewModel gameViewModel = new TestGameViewModelBuilder().WithAssets(assets).Build();
@@ -3339,9 +3339,9 @@ public sealed class BattleScreenViewModelTests
         Sprite sprite = assetBuilder.CreateSprite(SKColors.Transparent, 80, 120);
         Animation animation = assetBuilder.CreateAnimation(new AssetAnimationMetadata(FrameCount: 1, Width: 80, Height: 120, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null), [sprite]);
         using TestAssetProvider assets = assetBuilder
-            .ResolveSprite(_ => sprite)
-            .ResolveAnimation(_ => animation)
-            .ResolveSound(_ => null)
+            .ResolveSprite(_ => sprite, long.MaxValue)
+            .ResolveAnimation(_ => animation, long.MaxValue)
+            .ResolveSound(_ => null, long.MaxValue)
             .Build();
 
         GameViewModel gameViewModel = new TestGameViewModelBuilder().WithAssets(assets).Build();
@@ -3413,9 +3413,9 @@ public sealed class BattleScreenViewModelTests
         Sprite sprite = assetBuilder.CreateSprite(SKColors.Transparent, 80, 120);
         Animation animation = assetBuilder.CreateAnimation(new AssetAnimationMetadata(FrameCount: 1, Width: 80, Height: 120, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null), [sprite]);
         using TestAssetProvider assets = assetBuilder
-            .ResolveSprite(_ => sprite)
-            .ResolveAnimation(_ => animation)
-            .ResolveSound(_ => null)
+            .ResolveSprite(_ => sprite, long.MaxValue)
+            .ResolveAnimation(_ => animation, long.MaxValue)
+            .ResolveSound(_ => null, long.MaxValue)
             .Build();
 
         GameViewModel gameViewModel = new TestGameViewModelBuilder().WithAssets(assets).Build();
@@ -3507,9 +3507,9 @@ public sealed class BattleScreenViewModelTests
         Sprite sprite = assetBuilder.CreateSprite(SKColors.Transparent, 80, 120);
         Animation animation = assetBuilder.CreateAnimation(new AssetAnimationMetadata(FrameCount: 1, Width: 80, Height: 120, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null), [sprite]);
         using TestAssetProvider assets = assetBuilder
-            .ResolveSprite(_ => sprite)
-            .ResolveAnimation(_ => animation)
-            .ResolveSound(_ => null)
+            .ResolveSprite(_ => sprite, long.MaxValue)
+            .ResolveAnimation(_ => animation, long.MaxValue)
+            .ResolveSound(_ => null, long.MaxValue)
             .Build();
 
         GameViewModel gameViewModel = new TestGameViewModelBuilder().WithAssets(assets).Build();
@@ -3598,9 +3598,9 @@ public sealed class BattleScreenViewModelTests
         Sprite sprite = assetBuilder.CreateSprite(SKColors.Transparent, 80, 120);
         Animation animation = assetBuilder.CreateAnimation(new AssetAnimationMetadata(FrameCount: 1, Width: 80, Height: 120, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null), [sprite]);
         using TestAssetProvider assets = assetBuilder
-            .ResolveSprite(_ => sprite)
-            .ResolveAnimation(_ => animation)
-            .ResolveSound(_ => null)
+            .ResolveSprite(_ => sprite, long.MaxValue)
+            .ResolveAnimation(_ => animation, long.MaxValue)
+            .ResolveSound(_ => null, long.MaxValue)
             .Build();
 
         GameViewModel gameViewModel = new TestGameViewModelBuilder().WithAssets(assets).Build();
@@ -3680,9 +3680,9 @@ public sealed class BattleScreenViewModelTests
         Sprite sprite = assetBuilder.CreateSprite(SKColors.Transparent, 80, 120);
         Animation animation = assetBuilder.CreateAnimation(new AssetAnimationMetadata(FrameCount: 1, Width: 80, Height: 120, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null), [sprite]);
         using TestAssetProvider assets = assetBuilder
-            .ResolveSprite(_ => sprite)
-            .ResolveAnimation(_ => animation)
-            .ResolveSound(_ => null)
+            .ResolveSprite(_ => sprite, long.MaxValue)
+            .ResolveAnimation(_ => animation, long.MaxValue)
+            .ResolveSound(_ => null, long.MaxValue)
             .Build();
 
         GameViewModel gameViewModel = new TestGameViewModelBuilder().WithAssets(assets).Build();
@@ -3959,9 +3959,9 @@ public sealed class BattleScreenViewModelTests
         Sprite sprite = assetBuilder.CreateSprite(SKColors.Transparent, 80, 120);
         Animation animation = assetBuilder.CreateAnimation(new AssetAnimationMetadata(FrameCount: 1, Width: 80, Height: 120, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null), [sprite]);
         using TestAssetProvider assets = assetBuilder
-            .ResolveSprite(_ => sprite)
-            .ResolveAnimation(_ => animation)
-            .ResolveSound(_ => null)
+            .ResolveSprite(_ => sprite, long.MaxValue)
+            .ResolveAnimation(_ => animation, long.MaxValue)
+            .ResolveSound(_ => null, long.MaxValue)
             .Build();
 
         GameViewModel gameViewModel = new TestGameViewModelBuilder().WithAssets(assets).Build();
@@ -4180,9 +4180,9 @@ public sealed class BattleScreenViewModelTests
         Sprite sprite = assetBuilder.CreateSprite(SKColors.Transparent, 80, 120);
         Animation animation = assetBuilder.CreateAnimation(new AssetAnimationMetadata(FrameCount: 1, Width: 80, Height: 120, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null), [sprite]);
         using TestAssetProvider assets = assetBuilder
-            .ResolveSprite(_ => sprite)
-            .ResolveAnimation(_ => animation)
-            .ResolveSound(_ => null)
+            .ResolveSprite(_ => sprite, long.MaxValue)
+            .ResolveAnimation(_ => animation, long.MaxValue)
+            .ResolveSound(_ => null, long.MaxValue)
             .Build();
 
         GameViewModel gameViewModel = new TestGameViewModelBuilder().WithAssets(assets).Build();
@@ -4260,9 +4260,9 @@ public sealed class BattleScreenViewModelTests
         Sprite sprite = assetBuilder.CreateSprite(SKColors.Transparent, 80, 120);
         Animation animation = assetBuilder.CreateAnimation(new AssetAnimationMetadata(FrameCount: 1, Width: 80, Height: 120, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null), [sprite]);
         using TestAssetProvider assets = assetBuilder
-            .ResolveSprite(_ => sprite)
-            .ResolveAnimation(_ => animation)
-            .ResolveSound(_ => null)
+            .ResolveSprite(_ => sprite, long.MaxValue)
+            .ResolveAnimation(_ => animation, long.MaxValue)
+            .ResolveSound(_ => null, long.MaxValue)
             .Build();
 
         GameViewModel gameViewModel = new TestGameViewModelBuilder().WithAssets(assets).Build();
@@ -4347,9 +4347,9 @@ public sealed class BattleScreenViewModelTests
         Sprite sprite = assetBuilder.CreateSprite(SKColors.Transparent, 80, 120);
         Animation animation = assetBuilder.CreateAnimation(new AssetAnimationMetadata(FrameCount: 1, Width: 80, Height: 120, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null), [sprite]);
         using TestAssetProvider assets = assetBuilder
-            .ResolveSprite(_ => sprite)
-            .ResolveAnimation(_ => animation)
-            .ResolveSound(_ => null)
+            .ResolveSprite(_ => sprite, long.MaxValue)
+            .ResolveAnimation(_ => animation, long.MaxValue)
+            .ResolveSound(_ => null, long.MaxValue)
             .Build();
 
         GameViewModel gameViewModel = new TestGameViewModelBuilder().WithAssets(assets).Build();
@@ -4433,9 +4433,9 @@ public sealed class BattleScreenViewModelTests
         Sprite sprite = assetBuilder.CreateSprite(SKColors.Transparent, 80, 120);
         Animation animation = assetBuilder.CreateAnimation(new AssetAnimationMetadata(FrameCount: 1, Width: 80, Height: 120, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null), [sprite]);
         using TestAssetProvider assets = assetBuilder
-            .ResolveSprite(_ => sprite)
-            .ResolveAnimation(_ => animation)
-            .ResolveSound(_ => null)
+            .ResolveSprite(_ => sprite, long.MaxValue)
+            .ResolveAnimation(_ => animation, long.MaxValue)
+            .ResolveSound(_ => null, long.MaxValue)
             .Build();
 
         GameViewModel gameViewModel = new TestGameViewModelBuilder().WithAssets(assets).Build();
@@ -4514,9 +4514,9 @@ public sealed class BattleScreenViewModelTests
         Sprite sprite = assetBuilder.CreateSprite(SKColors.Transparent, 80, 120);
         Animation animation = assetBuilder.CreateAnimation(new AssetAnimationMetadata(FrameCount: 1, Width: 80, Height: 120, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null), [sprite]);
         using TestAssetProvider assets = assetBuilder
-            .ResolveSprite(_ => sprite)
-            .ResolveAnimation(_ => animation)
-            .ResolveSound(_ => null)
+            .ResolveSprite(_ => sprite, long.MaxValue)
+            .ResolveAnimation(_ => animation, long.MaxValue)
+            .ResolveSound(_ => null, long.MaxValue)
             .Build();
 
         GameViewModel gameViewModel = new TestGameViewModelBuilder()
@@ -4616,9 +4616,9 @@ public sealed class BattleScreenViewModelTests
         Sprite sprite = assetBuilder.CreateSprite(SKColors.Transparent, 80, 120);
         Animation animation = assetBuilder.CreateAnimation(new AssetAnimationMetadata(FrameCount: 1, Width: 80, Height: 120, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null), [sprite]);
         using TestAssetProvider assets = assetBuilder
-            .ResolveSprite(_ => sprite)
-            .ResolveAnimation(_ => animation)
-            .ResolveSound(_ => null)
+            .ResolveSprite(_ => sprite, long.MaxValue)
+            .ResolveAnimation(_ => animation, long.MaxValue)
+            .ResolveSound(_ => null, long.MaxValue)
             .Build();
 
         GameViewModel gameViewModel = new TestGameViewModelBuilder().WithAssets(assets).Build();
@@ -4714,9 +4714,9 @@ public sealed class BattleScreenViewModelTests
         Sprite sprite = assetBuilder.CreateSprite(SKColors.Transparent, 80, 120);
         Animation animation = assetBuilder.CreateAnimation(new AssetAnimationMetadata(FrameCount: 1, Width: 80, Height: 120, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null), [sprite]);
         using TestAssetProvider assets = assetBuilder
-            .ResolveSprite(_ => sprite)
-            .ResolveAnimation(_ => animation)
-            .ResolveSound(_ => null)
+            .ResolveSprite(_ => sprite, long.MaxValue)
+            .ResolveAnimation(_ => animation, long.MaxValue)
+            .ResolveSound(_ => null, long.MaxValue)
             .Build();
 
         GameViewModel gameViewModel = new TestGameViewModelBuilder().WithAssets(assets).Build();
@@ -4837,9 +4837,9 @@ public sealed class BattleScreenViewModelTests
         Sprite sprite = assetBuilder.CreateSprite(SKColors.Transparent, 80, 120);
         Animation animation = assetBuilder.CreateAnimation(new AssetAnimationMetadata(FrameCount: 1, Width: 80, Height: 120, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null), [sprite]);
         using TestAssetProvider assets = assetBuilder
-            .ResolveSprite(_ => sprite)
-            .ResolveAnimation(_ => animation)
-            .ResolveSound(_ => null)
+            .ResolveSprite(_ => sprite, long.MaxValue)
+            .ResolveAnimation(_ => animation, long.MaxValue)
+            .ResolveSound(_ => null, long.MaxValue)
             .Build();
 
         GameViewModel gameViewModel = new TestGameViewModelBuilder().WithAssets(assets).Build();
@@ -4997,9 +4997,9 @@ public sealed class BattleScreenViewModelTests
         Sprite sprite = assetBuilder.CreateSprite(SKColors.Transparent, 80, 120);
         Animation animation = assetBuilder.CreateAnimation(new AssetAnimationMetadata(FrameCount: 1, Width: 80, Height: 120, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null), [sprite]);
         using TestAssetProvider assets = assetBuilder
-            .ResolveSprite(_ => sprite)
-            .ResolveAnimation(_ => animation)
-            .ResolveSound(_ => null)
+            .ResolveSprite(_ => sprite, long.MaxValue)
+            .ResolveAnimation(_ => animation, long.MaxValue)
+            .ResolveSound(_ => null, long.MaxValue)
             .Build();
 
         GameViewModel gameViewModel = new TestGameViewModelBuilder().WithAssets(assets).Build();
@@ -5102,9 +5102,9 @@ public sealed class BattleScreenViewModelTests
         Sprite sprite = assetBuilder.CreateSprite(SKColors.Transparent, 80, 120);
         Animation animation = assetBuilder.CreateAnimation(new AssetAnimationMetadata(FrameCount: 1, Width: 80, Height: 120, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null), [sprite]);
         using TestAssetProvider assets = assetBuilder
-            .ResolveSprite(_ => sprite)
-            .ResolveAnimation(_ => animation)
-            .ResolveSound(_ => null)
+            .ResolveSprite(_ => sprite, long.MaxValue)
+            .ResolveAnimation(_ => animation, long.MaxValue)
+            .ResolveSound(_ => null, long.MaxValue)
             .Build();
 
         GameViewModel gameViewModel = new TestGameViewModelBuilder().WithAssets(assets).Build();
@@ -5199,9 +5199,9 @@ public sealed class BattleScreenViewModelTests
         Sprite sprite = assetBuilder.CreateSprite(SKColors.Transparent, 80, 120);
         Animation animation = assetBuilder.CreateAnimation(new AssetAnimationMetadata(FrameCount: 1, Width: 80, Height: 120, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null), [sprite]);
         using TestAssetProvider assets = assetBuilder
-            .ResolveSprite(_ => sprite)
-            .ResolveAnimation(_ => animation)
-            .ResolveSound(_ => null)
+            .ResolveSprite(_ => sprite, long.MaxValue)
+            .ResolveAnimation(_ => animation, long.MaxValue)
+            .ResolveSound(_ => null, long.MaxValue)
             .Build();
 
         GameViewModel gameViewModel = new TestGameViewModelBuilder().WithAssets(assets).Build();
@@ -5295,9 +5295,9 @@ public sealed class BattleScreenViewModelTests
         Sprite sprite = assetBuilder.CreateSprite(SKColors.Transparent, 80, 120);
         Animation animation = assetBuilder.CreateAnimation(new AssetAnimationMetadata(FrameCount: 1, Width: 80, Height: 120, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null), [sprite]);
         using TestAssetProvider assets = assetBuilder
-            .ResolveSprite(_ => sprite)
-            .ResolveAnimation(_ => animation)
-            .ResolveSound(_ => null)
+            .ResolveSprite(_ => sprite, long.MaxValue)
+            .ResolveAnimation(_ => animation, long.MaxValue)
+            .ResolveSound(_ => null, long.MaxValue)
             .Build();
 
         GameViewModel gameViewModel = new TestGameViewModelBuilder()
@@ -5411,9 +5411,9 @@ public sealed class BattleScreenViewModelTests
         Sprite sprite = assetBuilder.CreateSprite(SKColors.Transparent, 80, 120);
         Animation animation = assetBuilder.CreateAnimation(new AssetAnimationMetadata(FrameCount: 1, Width: 80, Height: 120, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null), [sprite]);
         using TestAssetProvider assets = assetBuilder
-            .ResolveSprite(_ => sprite)
-            .ResolveAnimation(_ => animation)
-            .ResolveSound(_ => null)
+            .ResolveSprite(_ => sprite, long.MaxValue)
+            .ResolveAnimation(_ => animation, long.MaxValue)
+            .ResolveSound(_ => null, long.MaxValue)
             .Build();
 
         GameViewModel gameViewModel = new TestGameViewModelBuilder()
@@ -5540,9 +5540,9 @@ public sealed class BattleScreenViewModelTests
         Sprite sprite = assetBuilder.CreateSprite(SKColors.Transparent, 80, 120);
         Animation animation = assetBuilder.CreateAnimation(new AssetAnimationMetadata(FrameCount: 1, Width: 80, Height: 120, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null), [sprite]);
         using TestAssetProvider assets = assetBuilder
-            .ResolveSprite(_ => sprite)
-            .ResolveAnimation(_ => animation)
-            .ResolveSound(_ => null)
+            .ResolveSprite(_ => sprite, long.MaxValue)
+            .ResolveAnimation(_ => animation, long.MaxValue)
+            .ResolveSound(_ => null, long.MaxValue)
             .Build();
 
         GameViewModel gameViewModel = new TestGameViewModelBuilder()

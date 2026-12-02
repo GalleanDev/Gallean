@@ -104,6 +104,60 @@ public sealed class WorldAssetPreloadPlanTests
     }
 
     [Test]
+    public void ObjectsPlanTest()
+    {
+        AssetSpriteKey.Tree tree = new(WorldMapTerrain.Human, 0);
+        AssetAnimationKey.Crystal crystal = new(WorldResourceType.Gold);
+        AssetAnimationKey.City city = new(1);
+        AssetAnimationKey.CityShadow cityShadow = new(2);
+        AssetAnimationKey.StackBoat boat = new(WorldRace.Neutral, AssetAnimationKey.StackUnitPose.Stop, 1);
+        AssetAnimationKey.StackBoatShadow boatShadowKey = new(WorldRace.Neutral, AssetAnimationKey.StackUnitPose.Stop, 1);
+        AssetSpriteKey.StackBanner banner = new(4);
+
+        AssetPreloadPlan plan = WorldAssetPreloadPlan.BuildObjects(
+        [
+            new WorldRenderState.MapTileFeature(new WorldPosition(0, 0), Depth: 0, tree),
+            new WorldRenderState.MapTileFeature(new WorldPosition(1, 0), Depth: 0, tree),
+            new WorldRenderState.ResourceNode(new WorldPosition(1, 0), Depth: 0, crystal),
+            new WorldRenderState.Fortification(new WorldPosition(2, 0), Depth: 0, new WorldFootprint(new WorldPosition(2, 0), 1, 1), city),
+            new WorldRenderState.ObjectShadow(new WorldPosition(2, 0), Depth: 0, new WorldFootprint(new WorldPosition(2, 0), 1, 1), cityShadow),
+            new WorldRenderState.Stack(new WorldPosition(1, 0), Depth: 0, boat, boatShadowKey, AuraKey: null, banner, Opacity: 1.0)
+        ]);
+
+        Assert.That(plan, Is.EqualTo(new AssetPreloadPlan(
+            [
+                new AssetPreloadItem.Sprite(tree),
+                new AssetPreloadItem.Animation(crystal),
+                new AssetPreloadItem.Animation(city),
+                new AssetPreloadItem.Animation(cityShadow),
+                new AssetPreloadItem.Animation(boat),
+                new AssetPreloadItem.Sprite(banner),
+                new AssetPreloadItem.Animation(boatShadowKey)
+            ],
+            [],
+            [])));
+    }
+
+    [Test]
+    public void CloudsPlanTest()
+    {
+        AssetPreloadPlan plan = WorldAssetPreloadPlan.BuildClouds(
+        [
+            new WorldRenderState.Cloud(new AssetAnimationKey.Cloud(1), FrameOffset: 0, HeightFraction: 0.25, PeriodSeconds: 60.0, Phase: 0.0, LeftToRight: true),
+            new WorldRenderState.Cloud(new AssetAnimationKey.Cloud(2), FrameOffset: 3, HeightFraction: 0.5, PeriodSeconds: 90.0, Phase: 0.5, LeftToRight: false),
+            new WorldRenderState.Cloud(new AssetAnimationKey.Cloud(1), FrameOffset: 5, HeightFraction: 0.75, PeriodSeconds: 120.0, Phase: 0.25, LeftToRight: true)
+        ]);
+
+        Assert.That(plan, Is.EqualTo(new AssetPreloadPlan(
+            [
+                new AssetPreloadItem.Animation(new AssetAnimationKey.Cloud(1)),
+                new AssetPreloadItem.Animation(new AssetAnimationKey.Cloud(2))
+            ],
+            [],
+            [])));
+    }
+
+    [Test]
     public void StackMovePlanTest()
     {
         AssetAnimationKey.StackUnit unit = new(new UnitDefinitionId("G000UU0001"), AssetAnimationKey.StackUnitPose.Move, Direction: 2);

@@ -26,9 +26,9 @@ public sealed class WorldObjectRenderTests
                 AssetSpriteKey.Ground => groundSprite,
                 AssetSpriteKey.StackBanner => bannerSprite,
                 _ => objectSprite
-            })
-            .ResolveAnimation(_ => animation)
-            .ResolveSound(_ => null)
+            }, long.MaxValue)
+            .ResolveAnimation(_ => animation, long.MaxValue)
+            .ResolveSound(_ => null, long.MaxValue)
             .Build();
     }
 
@@ -248,9 +248,9 @@ public sealed class WorldObjectRenderTests
             ]);
 
         using TestAssetProvider assets = builder
-            .ResolveSprite(_ => groundSprite)
-            .ResolveAnimation(_ => landmarkAnimation)
-            .ResolveSound(_ => null)
+            .ResolveSprite(_ => groundSprite, long.MaxValue)
+            .ResolveAnimation(_ => landmarkAnimation, long.MaxValue)
+            .ResolveSound(_ => null, long.MaxValue)
             .Build();
 
         WorldMap map = new(
@@ -311,9 +311,9 @@ public sealed class WorldObjectRenderTests
             ]);
 
         using TestAssetProvider assets = builder
-            .ResolveSprite(_ => groundSprite)
-            .ResolveAnimation(_ => landmarkAnimation)
-            .ResolveSound(_ => null)
+            .ResolveSprite(_ => groundSprite, long.MaxValue)
+            .ResolveAnimation(_ => landmarkAnimation, long.MaxValue)
+            .ResolveSound(_ => null, long.MaxValue)
             .Build();
 
         WorldMap map = new(
@@ -374,9 +374,9 @@ public sealed class WorldObjectRenderTests
             [builder.CreateSprite(SKColors.Blue, 4, 6, offsetX: -3, offsetY: -5)]);
 
         using TestAssetProvider assets = builder
-            .ResolveSprite(key => key is AssetSpriteKey.Ground ? groundSprite : bannerSprite)
-            .ResolveAnimation(_ => body)
-            .ResolveSound(_ => null)
+            .ResolveSprite(key => key is AssetSpriteKey.Ground ? groundSprite : bannerSprite, long.MaxValue)
+            .ResolveAnimation(_ => body, long.MaxValue)
+            .ResolveSound(_ => null, long.MaxValue)
             .Build();
 
         WorldMap map = new(
@@ -436,9 +436,9 @@ public sealed class WorldObjectRenderTests
             [builder.CreateSprite(SKColors.Lime, 10, 10, offsetX: -6, offsetY: -8)]);
 
         using TestAssetProvider assets = builder
-            .ResolveSprite(key => key is AssetSpriteKey.Ground ? groundSprite : bannerSprite)
-            .ResolveAnimation(key => key is AssetAnimationKey.StackUnitAura ? aura : body)
-            .ResolveSound(_ => null)
+            .ResolveSprite(key => key is AssetSpriteKey.Ground ? groundSprite : bannerSprite, long.MaxValue)
+            .ResolveAnimation(key => key is AssetAnimationKey.StackUnitAura ? aura : body, long.MaxValue)
+            .ResolveSound(_ => null, long.MaxValue)
             .Build();
 
         WorldMap map = new(
@@ -556,9 +556,9 @@ public sealed class WorldObjectRenderTests
             [builder.CreateSprite(SKColors.Blue, 4, 4), builder.CreateSprite(SKColors.Lime, 4, 4)]);
 
         using TestAssetProvider assets = builder
-            .ResolveSprite(key => key is AssetSpriteKey.StackBanner ? bannerSprite : groundSprite)
-            .ResolveAnimation(_ => body)
-            .ResolveSound(_ => null)
+            .ResolveSprite(key => key is AssetSpriteKey.StackBanner ? bannerSprite : groundSprite, long.MaxValue)
+            .ResolveAnimation(_ => body, long.MaxValue)
+            .ResolveSound(_ => null, long.MaxValue)
             .Build();
 
         WorldMap map = new(
@@ -640,9 +640,9 @@ public sealed class WorldObjectRenderTests
                 AssetSpriteKey.Ground => groundSprite,
                 AssetSpriteKey.StackBanner => bannerSprite,
                 _ => bagSprite
-            })
-            .ResolveAnimation(_ => body)
-            .ResolveSound(_ => null)
+            }, long.MaxValue)
+            .ResolveAnimation(_ => body, long.MaxValue)
+            .ResolveSound(_ => null, long.MaxValue)
             .Build();
 
         WorldMap map = new(
@@ -701,9 +701,9 @@ public sealed class WorldObjectRenderTests
                 AssetSpriteKey.Ground => groundSprite,
                 AssetSpriteKey.StackBanner => bannerSprite,
                 _ => bagSprite
-            })
-            .ResolveAnimation(_ => body)
-            .ResolveSound(_ => null)
+            }, long.MaxValue)
+            .ResolveAnimation(_ => body, long.MaxValue)
+            .ResolveSound(_ => null, long.MaxValue)
             .Build();
 
         WorldMap map = new(
@@ -740,9 +740,9 @@ public sealed class WorldObjectRenderTests
             [builder.CreateSprite(shadowColor, 40, 16, offsetX: -18, offsetY: 6)]);
 
         using TestAssetProvider assets = builder
-            .ResolveSprite(_ => groundSprite)
-            .ResolveAnimation(key => key is AssetAnimationKey.StackBoatShadow ? shadow : body)
-            .ResolveSound(_ => null)
+            .ResolveSprite(_ => groundSprite, long.MaxValue)
+            .ResolveAnimation(key => key is AssetAnimationKey.StackBoatShadow ? shadow : body, long.MaxValue)
+            .ResolveSound(_ => null, long.MaxValue)
             .Build();
 
         WorldMap map = new(
@@ -881,9 +881,9 @@ public sealed class WorldObjectRenderTests
             [builder.CreateSprite(SKColors.Blue, 4, 4), builder.CreateSprite(SKColors.Lime, 4, 4)]);
 
         using TestAssetProvider assets = builder
-            .ResolveSprite(key => key is AssetSpriteKey.Ground ? groundSprite : tallSprite)
-            .ResolveAnimation(_ => animation)
-            .ResolveSound(_ => null)
+            .ResolveSprite(key => key is AssetSpriteKey.Ground ? groundSprite : tallSprite, long.MaxValue)
+            .ResolveAnimation(_ => animation, long.MaxValue)
+            .ResolveSound(_ => null, long.MaxValue)
             .Build();
 
         WorldMap map = new(
@@ -963,9 +963,9 @@ public sealed class WorldObjectRenderTests
             [builder.CreateSprite(SKColors.Blue, 4, 4), builder.CreateSprite(SKColors.Lime, 4, 4)]);
 
         using TestAssetProvider assets = builder
-            .ResolveSprite(key => key is AssetSpriteKey.Ground ? groundSprite : tallSprite)
-            .ResolveAnimation(_ => animation)
-            .ResolveSound(_ => null)
+            .ResolveSprite(key => key is AssetSpriteKey.Ground ? groundSprite : tallSprite, long.MaxValue)
+            .ResolveAnimation(_ => animation, long.MaxValue)
+            .ResolveSound(_ => null, long.MaxValue)
             .Build();
 
         WorldMap map = new(
@@ -1032,9 +1032,9 @@ public sealed class WorldObjectRenderTests
             [builder.CreateSprite(SKColors.Blue, 4, 4), builder.CreateSprite(SKColors.Lime, 4, 4)]);
 
         using TestAssetProvider assets = builder
-            .ResolveSprite(key => key is AssetSpriteKey.Ground ? groundSprite : tallSprite)
-            .ResolveAnimation(_ => animation)
-            .ResolveSound(_ => null)
+            .ResolveSprite(key => key is AssetSpriteKey.Ground ? groundSprite : tallSprite, long.MaxValue)
+            .ResolveAnimation(_ => animation, long.MaxValue)
+            .ResolveSound(_ => null, long.MaxValue)
             .Build();
 
         WorldMap map = new(
@@ -1108,9 +1108,9 @@ public sealed class WorldObjectRenderTests
             ]);
 
         using TestAssetProvider assets = builder
-            .ResolveSprite(_ => groundSprite)
-            .ResolveAnimation(_ => landmarkAnimation)
-            .ResolveSound(_ => null)
+            .ResolveSprite(_ => groundSprite, long.MaxValue)
+            .ResolveAnimation(_ => landmarkAnimation, long.MaxValue)
+            .ResolveSound(_ => null, long.MaxValue)
             .Build();
 
         WorldMap map = new(
@@ -1180,9 +1180,9 @@ public sealed class WorldObjectRenderTests
             ]);
 
         using TestAssetProvider assets = builder
-            .ResolveSprite(key => key is AssetSpriteKey.Ground ? groundSprite : treeSprite)
-            .ResolveAnimation(_ => landmarkAnimation)
-            .ResolveSound(_ => null)
+            .ResolveSprite(key => key is AssetSpriteKey.Ground ? groundSprite : treeSprite, long.MaxValue)
+            .ResolveAnimation(_ => landmarkAnimation, long.MaxValue)
+            .ResolveSound(_ => null, long.MaxValue)
             .Build();
 
         WorldMap map = new(
@@ -1227,9 +1227,9 @@ public sealed class WorldObjectRenderTests
             ]);
 
         using TestAssetProvider assets = builder
-            .ResolveSprite(_ => groundSprite)
-            .ResolveAnimation(_ => deathAnimation)
-            .ResolveSound(_ => null)
+            .ResolveSprite(_ => groundSprite, long.MaxValue)
+            .ResolveAnimation(_ => deathAnimation, long.MaxValue)
+            .ResolveSound(_ => null, long.MaxValue)
             .Build();
 
         WorldPosition position = new(0, 0);
@@ -1294,9 +1294,9 @@ public sealed class WorldObjectRenderTests
             ]);
 
         using TestAssetProvider assets = builder
-            .ResolveSprite(_ => groundSprite)
-            .ResolveAnimation(_ => createAnimation)
-            .ResolveSound(_ => null)
+            .ResolveSprite(_ => groundSprite, long.MaxValue)
+            .ResolveAnimation(_ => createAnimation, long.MaxValue)
+            .ResolveSound(_ => null, long.MaxValue)
             .Build();
 
         WorldPosition position = new(0, 0);
@@ -1369,9 +1369,9 @@ public sealed class WorldObjectRenderTests
             [builder.CreateSprite(SKColors.Red, 8, 8, offsetX: 12, offsetY: -8)]);
 
         using TestAssetProvider assets = builder
-            .ResolveSprite(_ => groundSprite)
-            .ResolveAnimation(key => key.Equals(summonKey) ? summonAnimation : effectAnimation)
-            .ResolveSound(_ => null)
+            .ResolveSprite(_ => groundSprite, long.MaxValue)
+            .ResolveAnimation(key => key.Equals(summonKey) ? summonAnimation : effectAnimation, long.MaxValue)
+            .ResolveSound(_ => null, long.MaxValue)
             .Build();
 
         WorldPosition position = new(0, 0);
@@ -1450,9 +1450,9 @@ public sealed class WorldObjectRenderTests
             {
                 AssetSpriteKey.Bag => bagSprite,
                 _ => groundSprite
-            })
-            .ResolveAnimation(key => key.Equals(underKey) ? underAnimation : overAnimation)
-            .ResolveSound(_ => null)
+            }, long.MaxValue)
+            .ResolveAnimation(key => key.Equals(underKey) ? underAnimation : overAnimation, long.MaxValue)
+            .ResolveSound(_ => null, long.MaxValue)
             .Build();
 
         WorldPosition position = new(0, 0);
@@ -1504,9 +1504,9 @@ public sealed class WorldObjectRenderTests
             {
                 AssetSpriteKey.Bag => bagSprite,
                 _ => groundSprite
-            })
-            .ResolveAnimation(_ => effectAnimation)
-            .ResolveSound(_ => null)
+            }, long.MaxValue)
+            .ResolveAnimation(_ => effectAnimation, long.MaxValue)
+            .ResolveSound(_ => null, long.MaxValue)
             .Build();
 
         WorldPosition position = new(0, 0);
@@ -1570,9 +1570,9 @@ public sealed class WorldObjectRenderTests
             {
                 AssetSpriteKey.Bag => bagSprite,
                 _ => groundSprite
-            })
-            .ResolveAnimation(key => key.Equals(frontKey) ? frontAnimation : topAnimation)
-            .ResolveSound(_ => null)
+            }, long.MaxValue)
+            .ResolveAnimation(key => key.Equals(frontKey) ? frontAnimation : topAnimation, long.MaxValue)
+            .ResolveSound(_ => null, long.MaxValue)
             .Build();
 
         WorldPosition position = new(0, 0);
@@ -1621,9 +1621,9 @@ public sealed class WorldObjectRenderTests
             ]);
 
         using TestAssetProvider assets = builder
-            .ResolveSprite(_ => groundSprite)
-            .ResolveAnimation(_ => dustAnimation)
-            .ResolveSound(_ => null)
+            .ResolveSprite(_ => groundSprite, long.MaxValue)
+            .ResolveAnimation(_ => dustAnimation, long.MaxValue)
+            .ResolveSound(_ => null, long.MaxValue)
             .Build();
 
         WorldPosition position = new(0, 0);
@@ -1691,9 +1691,9 @@ public sealed class WorldObjectRenderTests
                 AssetSpriteKey.Ground => groundSprite,
                 AssetSpriteKey.StackBanner => bannerSprite,
                 _ => bagSprite
-            })
-            .ResolveAnimation(_ => body)
-            .ResolveSound(_ => null)
+            }, long.MaxValue)
+            .ResolveAnimation(_ => body, long.MaxValue)
+            .ResolveSound(_ => null, long.MaxValue)
             .Build();
 
         WorldMap map = new(
@@ -1753,9 +1753,9 @@ public sealed class WorldObjectRenderTests
                 AssetSpriteKey.Ground => groundSprite,
                 AssetSpriteKey.StackBanner => bannerSprite,
                 _ => bagSprite
-            })
-            .ResolveAnimation(_ => body)
-            .ResolveSound(_ => null)
+            }, long.MaxValue)
+            .ResolveAnimation(_ => body, long.MaxValue)
+            .ResolveSound(_ => null, long.MaxValue)
             .Build();
 
         WorldMap map = new(
@@ -1818,9 +1818,9 @@ public sealed class WorldObjectRenderTests
             [builder.CreateSprite(SKColors.Red, 128, 128, offsetX: -64, offsetY: -64)]);
 
         using TestAssetProvider assets = builder
-            .ResolveSprite(_ => groundSprite)
-            .ResolveAnimation(_ => landmarkAnimation)
-            .ResolveSound(_ => null)
+            .ResolveSprite(_ => groundSprite, long.MaxValue)
+            .ResolveAnimation(_ => landmarkAnimation, long.MaxValue)
+            .ResolveSound(_ => null, long.MaxValue)
             .Build();
 
         WorldMap map = new(
@@ -1876,13 +1876,13 @@ public sealed class WorldObjectRenderTests
             {
                 AssetSpriteKey.StackBanner => bannerSprite,
                 _ => groundSprite
-            })
+            }, long.MaxValue)
             .ResolveAnimation(key => key switch
             {
                 AssetAnimationKey.StackBoat { Race: WorldRace.Elf } => rearBody,
                 _ => frontBody
-            })
-            .ResolveSound(_ => null)
+            }, long.MaxValue)
+            .ResolveSound(_ => null, long.MaxValue)
             .Build();
 
         WorldMap map = new(

@@ -56,9 +56,9 @@ public sealed class WorldOverlayRenderTests
         Sprite groundSprite = builder.CreateSprite(SKColors.Black, 64, 32);
 
         using TestAssetProvider assets = builder
-            .ResolveSprite(_ => groundSprite)
-            .ResolveAnimation(_ => throw new InvalidOperationException("No animations."))
-            .ResolveSound(_ => null)
+            .ResolveSprite(_ => groundSprite, long.MaxValue)
+            .ResolveAnimation(_ => throw new InvalidOperationException("No animations."), long.MaxValue)
+            .ResolveSound(_ => null, long.MaxValue)
             .Build();
 
         List<WorldPosition> reach = [];
@@ -92,9 +92,9 @@ public sealed class WorldOverlayRenderTests
             [builder.CreateSprite(SKColors.White, 4, 6, offsetX: -3, offsetY: -5)]);
 
         using TestAssetProvider assets = builder
-            .ResolveSprite(key => key is AssetSpriteKey.Ground ? groundSprite : bannerSprite)
-            .ResolveAnimation(_ => body)
-            .ResolveSound(_ => null)
+            .ResolveSprite(key => key is AssetSpriteKey.Ground ? groundSprite : bannerSprite, long.MaxValue)
+            .ResolveAnimation(_ => body, long.MaxValue)
+            .ResolveSound(_ => null, long.MaxValue)
             .Build();
 
         Stack stack = new(
@@ -123,9 +123,9 @@ public sealed class WorldOverlayRenderTests
         Sprite groundSprite = builder.CreateSprite(SKColors.Black, 64, 32);
 
         using TestAssetProvider assets = builder
-            .ResolveSprite(_ => groundSprite)
-            .ResolveAnimation(_ => throw new InvalidOperationException("No animations."))
-            .ResolveSound(_ => null)
+            .ResolveSprite(_ => groundSprite, long.MaxValue)
+            .ResolveAnimation(_ => throw new InvalidOperationException("No animations."), long.MaxValue)
+            .ResolveSound(_ => null, long.MaxValue)
             .Build();
 
         WorldRenderState state = new(Terrain: BuildTerrain(), FogTiles: [], ObjectiveMarkers: [], AmbientSounds: [], MapObjects: [], Stacks: [], Minimap: new MinimapState(5, 5, [], []), Cursors: [], Reach: new ReachOverlay([new WorldPosition(2, 2)]), Highlights: new HighlightOverlay([]), SelectedPath: null, Animation: null, TerrainExpansion: null, Clouds: []);
@@ -148,9 +148,9 @@ public sealed class WorldOverlayRenderTests
             [builder.CreateSprite(SKColors.White, 4, 6, offsetX: -3, offsetY: -5)]);
 
         using TestAssetProvider assets = builder
-            .ResolveSprite(_ => groundSprite)
-            .ResolveAnimation(_ => body)
-            .ResolveSound(_ => null)
+            .ResolveSprite(_ => groundSprite, long.MaxValue)
+            .ResolveAnimation(_ => body, long.MaxValue)
+            .ResolveSound(_ => null, long.MaxValue)
             .Build();
 
         Fortification city = new(

@@ -11,16 +11,8 @@ internal static partial class WorldAssetPreloadPlan
         List<AssetPreloadItem> optional = [];
 
         AddTerrain(required, state.Terrain);
-
-        foreach (MapObject item in state.MapObjects)
-        {
-            AddObject(item);
-        }
-
-        foreach (MapObject item in state.Stacks)
-        {
-            AddObject(item);
-        }
+        AddObjects(required, state.MapObjects);
+        AddObjects(required, state.Stacks);
 
         if (state.Animation is not null)
         {
@@ -39,10 +31,7 @@ internal static partial class WorldAssetPreloadPlan
             }
         }
 
-        foreach (Cloud cloud in state.Clouds)
-        {
-            required.Add(new AssetPreloadItem.Animation(cloud.AssetKey));
-        }
+        AddClouds(required, state.Clouds);
 
         if (capitalScene is not null)
         {
@@ -61,8 +50,44 @@ internal static partial class WorldAssetPreloadPlan
         }
 
         return MakePlan(required, optional);
+    }
 
-        void AddObject(MapObject mapObject)
+    public static AssetPreloadPlan BuildObjects(IReadOnlyList<MapObject> objects)
+    {
+        List<AssetPreloadItem> required = [];
+
+        AddObjects(required, objects);
+
+        return MakePlan(required, []);
+    }
+
+    public static AssetPreloadPlan BuildClouds(IReadOnlyList<Cloud> clouds)
+    {
+        List<AssetPreloadItem> required = [];
+
+        AddClouds(required, clouds);
+
+        return MakePlan(required, []);
+    }
+
+    public static AssetPreloadPlan BuildAnimation(WorldAnimation animation)
+    {
+        List<AssetPreloadItem> required = [];
+        List<AssetPreloadItem> optional = [];
+
+        animation.Accept(new AnimationVisitor(required, optional), Empty.Value);
+
+        return MakePlan(required, optional);
+    }
+
+    private static AssetPreloadPlan MakePlan(List<AssetPreloadItem> required, List<AssetPreloadItem> optional)
+    {
+        return new AssetPreloadPlan([.. required.Distinct()], [.. optional.Distinct()], []);
+    }
+
+    private static void AddObjects(List<AssetPreloadItem> required, IReadOnlyList<MapObject> objects)
+    {
+        foreach (MapObject mapObject in objects)
         {
             switch (mapObject)
             {
@@ -121,38 +146,28 @@ internal static partial class WorldAssetPreloadPlan
                 case Stack stack:
                     required.Add(new AssetPreloadItem.Animation(stack.AssetKey));
                     required.Add(new AssetPreloadItem.Sprite(stack.BannerKey));
-                    AddStackLayers(stack.ShadowKey, stack.AuraKey);
+
+                    if (stack.ShadowKey is not null)
+                    {
+                        required.Add(new AssetPreloadItem.Animation(stack.ShadowKey));
+                    }
+
+                    if (stack.AuraKey is not null)
+                    {
+                        required.Add(new AssetPreloadItem.Animation(stack.AuraKey));
+                    }
+
                     break;
             }
         }
+    }
 
-        void AddStackLayers(AssetAnimationKey? shadowKey, AssetAnimationKey? auraKey)
+    private static void AddClouds(List<AssetPreloadItem> required, IReadOnlyList<Cloud> clouds)
+    {
+        foreach (Cloud cloud in clouds)
         {
-            if (shadowKey is not null)
-            {
-                required.Add(new AssetPreloadItem.Animation(shadowKey));
-            }
-
-            if (auraKey is not null)
-            {
-                required.Add(new AssetPreloadItem.Animation(auraKey));
-            }
+            required.Add(new AssetPreloadItem.Animation(cloud.AssetKey));
         }
-    }
-
-    public static AssetPreloadPlan BuildAnimation(WorldAnimation animation)
-    {
-        List<AssetPreloadItem> required = [];
-        List<AssetPreloadItem> optional = [];
-
-        animation.Accept(new AnimationVisitor(required, optional), Empty.Value);
-
-        return MakePlan(required, optional);
-    }
-
-    private static AssetPreloadPlan MakePlan(List<AssetPreloadItem> required, List<AssetPreloadItem> optional)
-    {
-        return new AssetPreloadPlan([.. required.Distinct()], [.. optional.Distinct()], []);
     }
 
     private static void AddTerrain(List<AssetPreloadItem> required, MapTerrain terrain)
