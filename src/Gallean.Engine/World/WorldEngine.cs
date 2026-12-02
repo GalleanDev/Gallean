@@ -27,7 +27,7 @@ internal sealed partial class WorldEngine(IEngineContext context, WorldState ini
             new StackMovingCaptureFortificationRule(context),
             new StackMovedStepRule(context),
             new StackActionRevealRule(context),
-            new ItemUnequippedLimitMovementRule(context),
+            new StackLimitMovementRule(context),
             new DiplomacyProposalSentAiAnswerRule(context),
             new DiplomacyProposalAcceptedRule(context),
             new DiplomacyRelationRule(context),

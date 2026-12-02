@@ -146,6 +146,11 @@ public sealed class WorldEngineLeaderUpgradeTests
         WorldEngine engine = new TestWorldEngineBuilder()
             .WithMap(map)
             .WithDefinition(leaderDefinition)
+            .WithUnitDynamicUpgrade(new UnitDynamicUpgradeDefinition(
+                leaderDefinition.Id,
+                UpgradeChangeLevel: 3,
+                UnitDynamicUpgrade.Empty,
+                UnitDynamicUpgrade.Empty))
             .WithDefinition(AbilityModifier("banner", LeaderAbility.BannerUse))
             .WithLeaderUpgrade(Upgrade(player.LordId, "banner", minLevel: 2, priority: 80))
             .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))

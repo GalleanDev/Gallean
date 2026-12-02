@@ -369,4 +369,75 @@ public sealed class WorldEngineWeakenSpellTests
                     })
             }));
     }
+
+    [Test]
+    public void MovementLimitTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(2, 2);
+
+        UnitDefinition leader = TestHelpers.SimpleLeaderDefinition(
+            TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
+            movementPoints: 6, leadership: 6);
+        WorldSpellDefinition spell = WeakenSpell(areaRadius: 0);
+
+        UnitModifierDefinition modifier = TestHelpers.SimpleModifier("modifier") with
+        {
+            MaxMovement = new UnitStatModifier(0, -100)
+        };
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map) with
+        {
+            Spellbook = new WorldPlayerSpellbook([], [WeakenSpellId])
+        };
+
+        WorldPlayer enemy = TestHelpers.SimplePlayer(new WorldPlayerId(2), WorldRace.Human, map);
+        WorldStack theirs = UnitStack(new WorldUnitId("theirsLeader"), new WorldStackId("Theirs"), enemy.Id, leader, new WorldPosition(0, 0), []);
+
+        WorldEngine engine = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(leader)
+            .WithDefinition(spell)
+            .WithDefinition(modifier)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithDefinition(TestHelpers.SimpleLord(enemy.LordId, enemy.Race, LordCategory.Warrior))
+            .WithPlayer(enemy)
+            .WithStack(theirs)
+            .Build();
+
+        engine.CheckCommand(
+            new WorldCastSpellCommand(WeakenSpellId, new WorldSpellTarget(new WorldPosition(0, 0), Radius: 0)),
+            [
+                new WorldSpellCastEvent(
+                    player.Id,
+                    WeakenSpellId,
+                    new WorldSpellTarget(new WorldPosition(0, 0), Radius: 0),
+                    WorldResourceSet.Empty,
+                    WorldSpellCastSource.Player),
+                new WorldUnitModifierAppliedEvent(
+                    new WorldUnitGroup.Stack(theirs.Id),
+                    new WorldUnitId("theirsLeader"),
+                    new UnitModifier(ModifierId, RemainingTurns: 1)),
+                new WorldStackMovementConsumedEvent(theirs.Id, 0)
+            ]);
+
+        Assert.That(engine.State, Is.EqualTo(
+            engine.State with
+            {
+                Players = engine.State.Players.SetItem(player.Id, player with
+                {
+                    TurnActions = new WorldPlayerTurnActions
+                    {
+                        SpellCasts = ImmutableSortedDictionary<WorldSpellDefinitionId, int>.Empty.Add(WeakenSpellId, 1)
+                    }
+                }),
+                Stacks = engine.State.Stacks.SetItem(theirs.Id, theirs with
+                {
+                    Units = new UnitGrid<WorldUnit>.Builder()
+                        .Place(TestHelpers.SimpleUnit(new WorldUnitId("theirsLeader"), leader) with { Modifiers = [new UnitModifier(ModifierId, RemainingTurns: 1)] }, GridPosition.BackBottom, false)
+                        .Build(),
+                    MovementPoints = 0
+                })
+            }));
+    }
 }
