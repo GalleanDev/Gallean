@@ -141,7 +141,7 @@ internal static partial class ItemStatRowBuilder
 
         if (modifier.PurchaseDiscountPercent != 0)
         {
-            yield return CreateRow(IconMoniker.Gold, Tr("{0}% lower prices", modifier.PurchaseDiscountPercent));
+            yield return CreateRow(IconMoniker.Coins, Tr("{0}% lower prices", modifier.PurchaseDiscountPercent));
         }
 
         foreach (LeaderAbility ability in Enum.GetValues<LeaderAbility>())

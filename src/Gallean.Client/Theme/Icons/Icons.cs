@@ -46,6 +46,7 @@ internal static partial class Icons
             IconMoniker.ChevronsLeft => ChevronsLeftIcon,
             IconMoniker.ChevronsRight => ChevronsRightIcon,
             IconMoniker.Close => CloseIcon,
+            IconMoniker.Coins => CoinsIcon,
             IconMoniker.Collapse => CollapseIcon,
             IconMoniker.Computer => ComputerIcon,
             IconMoniker.Cure => CureIcon,

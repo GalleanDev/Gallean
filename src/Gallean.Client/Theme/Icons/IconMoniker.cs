@@ -37,6 +37,7 @@ internal enum IconMoniker
     ChevronsLeft,
     ChevronsRight,
     Close,
+    Coins,
     Collapse,
     Computer,
     Cure,

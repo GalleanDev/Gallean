@@ -66,7 +66,7 @@ internal static class UnitModifierIconResolver
         }
         else if (modifier.PurchaseDiscountPercent > 0)
         {
-            return IconMoniker.Gold;
+            return IconMoniker.Coins;
         }
         else
         {
