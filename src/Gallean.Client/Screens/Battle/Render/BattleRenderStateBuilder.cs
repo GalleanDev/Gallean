@@ -72,7 +72,7 @@ internal sealed class BattleRenderStateBuilder(
         AnimationRate redrawRate = ComputeRedrawRate(fluids, rainConfiguration, units);
 
         IReadOnlyList<Placeholder> placeholders = BuildPlaceholders();
-        IReadOnlyList<HitTarget> hitTargets = BuildHitTargets(units, placeholders);
+        IReadOnlyList<HitTarget> hitTargets = BuildHitTargets(markerConfiguration, units, placeholders);
 
         return new BattleRenderState(
             background,
@@ -282,7 +282,10 @@ internal sealed class BattleRenderStateBuilder(
         return tiles;
     }
 
-    private IReadOnlyList<HitTarget> BuildHitTargets(IReadOnlyList<Unit> units, IReadOnlyList<Placeholder> placeholders)
+    private IReadOnlyList<HitTarget> BuildHitTargets(
+        BattleMarkerConfiguration markerConfiguration,
+        IReadOnlyList<Unit> units,
+        IReadOnlyList<Placeholder> placeholders)
     {
         List<HitTarget> targets = [];
 
@@ -294,7 +297,10 @@ internal sealed class BattleRenderStateBuilder(
                 BattleSide side = positions.GetSide(footprint.BattlePosition);
                 BattleGridTile tile = new(side, footprint.Position);
 
-                targets.Add(new HitTarget(tile, ResolveHitBounds(unit)));
+                Rect bodyBounds = ResolveHitBounds(unit);
+                Rect markerBounds = BattleRenderLayout.GetMarkerBounds(markerConfiguration, footprint);
+
+                targets.Add(new HitTarget(tile, bodyBounds, markerBounds));
             }
         }
 
@@ -304,7 +310,10 @@ internal sealed class BattleRenderStateBuilder(
             BattleSide side = positions.GetSide(footprint.BattlePosition);
             BattleGridTile tile = new(side, footprint.Position);
 
-            targets.Add(new HitTarget(tile, BattleRenderLayout.GetPlaceholderBounds(footprint)));
+            Rect bodyBounds = BattleRenderLayout.GetPlaceholderBounds(footprint);
+            Rect markerBounds = BattleRenderLayout.GetMarkerBounds(markerConfiguration, footprint);
+
+            targets.Add(new HitTarget(tile, bodyBounds, markerBounds));
         }
 
         return targets;

@@ -15,7 +15,7 @@ internal sealed record BattleRenderState(
     BattleRainConfiguration? RainConfiguration,
     AnimationRate RedrawRate)
 {
-    public sealed record HitTarget(BattleGridTile Tile, Rect Bounds);
+    public sealed record HitTarget(BattleGridTile Tile, Rect BodyBounds, Rect MarkerBounds);
 
     public sealed record Placeholder(BattleGridFootprint Footprint, Color? Marker);
 

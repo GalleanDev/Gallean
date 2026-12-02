@@ -4910,14 +4910,14 @@ public sealed class BattleScreenViewModelTests
             new Placeholder(new BattleGridFootprint(BattlePosition.Left, GridPosition.BackTop, IsLarge: false), Theme.Battle.GroundMarker.SummonReachableColor)
         ]));
         Assert.That(viewModel.RenderState.HitTargets, Is.EqualTo([
-            new HitTarget(new BattleGridTile(BattleSide.Attacker, GridPosition.FrontCenter), new Rect(335.336, 244.781, 89.76, 40.8)),
-            new HitTarget(new BattleGridTile(BattleSide.Attacker, GridPosition.FrontBottom), new Rect(259.281, 305.338, 84.16, 126.24)),
-            new HitTarget(new BattleGridTile(BattleSide.Defender, GridPosition.FrontBottom), new Rect(353.191, 377.566, 86.0, 129.0)),
-            new HitTarget(new BattleGridTile(BattleSide.Attacker, GridPosition.FrontCenter), new Rect(391.461, 232.498, 82.56, 82.56)),
-            new HitTarget(new BattleGridTile(BattleSide.Attacker, GridPosition.FrontTop), new Rect(502.141, 178.756, 81.2, 81.2)),
-            new HitTarget(new BattleGridTile(BattleSide.Attacker, GridPosition.BackBottom), new Rect(144.161, 216.368, 82.16, 82.16)),
-            new HitTarget(backCenter, new Rect(282.421, 158.374, 80.64, 80.64)),
-            new HitTarget(new BattleGridTile(BattleSide.Attacker, GridPosition.BackTop), new Rect(411.561, 122.888, 79.76, 79.76))
+            new HitTarget(new BattleGridTile(BattleSide.Attacker, GridPosition.FrontCenter), new Rect(335.336, 244.781, 89.76, 40.8), new Rect(305.192553327581, 265.84384653655195, 186.25689334483815, 78.54030692689605)),
+            new HitTarget(new BattleGridTile(BattleSide.Attacker, GridPosition.FrontBottom), new Rect(259.281, 305.338, 84.16, 126.24), new Rect(239.58685488892044, 364.2723217581967, 102.50829022215912, 46.243356483606604)),
+            new HitTarget(new BattleGridTile(BattleSide.Defender, GridPosition.FrontBottom), new Rect(353.191, 377.566, 86.0, 129.0), new Rect(333.0143744452029, 436.64316319631155, 104.85325110959413, 49.545673607376905)),
+            new HitTarget(new BattleGridTile(BattleSide.Attacker, GridPosition.FrontCenter), new Rect(391.461, 232.498, 82.56, 82.56), new Rect(382.49183812639257, 301.5768226271999, 100.49832374721481, 43.47435474560027)),
+            new HitTarget(new BattleGridTile(BattleSide.Attacker, GridPosition.FrontTop), new Rect(502.141, 178.756, 81.2, 81.2), new Rect(493.32932415761934, 247.49043281199226, 98.82335168476123, 41.171134376015544)),
+            new HitTarget(new BattleGridTile(BattleSide.Attacker, GridPosition.BackBottom), new Rect(144.161, 216.368, 82.16, 82.16), new Rect(135.15933533263797, 285.31928786274835, 100.1633293347241, 42.84942427450338)),
+            new HitTarget(backCenter, new Rect(282.421, 158.374, 80.64, 80.64), new Rect(273.6643185701101, 226.92990554715382, 98.1533628597798, 40.29618890569235)),
+            new HitTarget(new BattleGridTile(BattleSide.Attacker, GridPosition.BackTop), new Rect(411.561, 122.888, 79.76, 79.76), new Rect(402.86681018884616, 191.19432407553847, 97.14837962230764, 38.85935184892306))
         ]));
 
         viewModel.Hover(backCenter);

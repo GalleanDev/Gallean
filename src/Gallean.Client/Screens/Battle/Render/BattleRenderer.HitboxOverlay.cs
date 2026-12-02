@@ -1,3 +1,4 @@
+using Avalonia.Skia;
 using SkiaSharp;
 using static Gallean.Client.BattleRenderState;
 
@@ -12,14 +13,13 @@ internal sealed partial class BattleRenderer
 
         foreach (HitTarget target in state.HitTargets)
         {
-            SKRect rect = new(
-                (float)target.Bounds.Left,
-                (float)target.Bounds.Top,
-                (float)target.Bounds.Right,
-                (float)target.Bounds.Bottom);
+            SKRect bodyBounds = target.BodyBounds.ToSKRect();
+            SKRect markerBounds = target.MarkerBounds.ToSKRect();
 
-            canvas.DrawRect(rect, fillPaint);
-            canvas.DrawRect(rect, strokePaint);
+            canvas.DrawRect(bodyBounds, fillPaint);
+            canvas.DrawRect(bodyBounds, strokePaint);
+            canvas.DrawOval(markerBounds, fillPaint);
+            canvas.DrawOval(markerBounds, strokePaint);
         }
     }
 }

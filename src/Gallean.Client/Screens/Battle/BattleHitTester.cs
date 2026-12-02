@@ -7,23 +7,35 @@ internal static class BattleHitTester
 {
     public static BattleGridTile? HitTest(IReadOnlyList<HitTarget> targets, Point logical)
     {
-        HitTarget? best = null;
-        double bestArea = 0;
+        HitTarget? marker = null;
+        HitTarget? body = null;
+        double bodyArea = 0;
 
         foreach (HitTarget target in targets)
         {
-            if (target.Bounds.Contains(logical))
-            {
-                double area = target.Bounds.Width * target.Bounds.Height;
+            Vector offset = logical - target.MarkerBounds.Center;
+            double x = offset.X / (target.MarkerBounds.Width / 2.0);
+            double y = offset.Y / (target.MarkerBounds.Height / 2.0);
 
-                if (best is null || area <= bestArea)
+            if ((x * x) + (y * y) <= 1)
+            {
+                marker = target;
+            }
+
+            if (target.BodyBounds.Contains(logical))
+            {
+                double area = target.BodyBounds.Width * target.BodyBounds.Height;
+
+                if (body is null || area <= bodyArea)
                 {
-                    best = target;
-                    bestArea = area;
+                    body = target;
+                    bodyArea = area;
                 }
             }
         }
 
-        return best?.Tile;
+        HitTarget? hit = marker ?? body;
+
+        return hit?.Tile;
     }
 }
