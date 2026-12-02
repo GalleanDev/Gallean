@@ -936,4 +936,79 @@ public sealed class WorldEngineRuinTests
                 Fortifications = engine.State.Fortifications.SetItem(expectedRuin.Id, expectedRuin)
             }));
     }
+
+    [Test]
+    public void PlunderedGuardedRuinTest()
+    {
+        WorldMap map = TestHelpers.BuildMap([
+            "^^^^^",
+            "^^^^^",
+            "^^...",
+            "^^...",
+            "^^..U"
+        ]);
+
+        UnitDefinition unitDefinition = TestHelpers.SimpleLeaderDefinition(
+                TestHelpers.SimpleUnitDefinition("Unit1", maxHitpoints: 100, initiative: 50, damage: 10),
+                movementPoints: 10, leadership: 6) with
+            {
+                MaxHitpoints = 10,
+                VisionRadius = 3
+            };
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map);
+
+        WorldStack stack = TestHelpers.SimpleStack(
+            new WorldStackId("stack1"),
+            new WorldPlayerId(1),
+            new WorldPosition(4, 4),
+            TestHelpers.SingleUnitGrid(new WorldUnitId("unit"), unitDefinition),
+            movementPoints: 10);
+
+        WorldRuin ruin = new(
+            Id: new WorldFortificationId("ruin1"),
+            NameTextId: new ScenarioTextId("Ruin"),
+            Footprint: FortificationCalculator.CreateFootprint(new WorldPosition(2, 2), FortificationCalculator.RuinFootprint),
+            Variant: new WorldObjectVariant(0),
+            Garrison: TestHelpers.SingleUnitGrid(new WorldUnitId("unit2"), unitDefinition),
+            Resources: new WorldResourceSet(100, 0, 0, 0, 0, 0),
+            Item: null,
+            LooterId: new WorldPlayerId(1),
+            AiPriority: 3
+        );
+
+        WorldEngine engine = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(unitDefinition)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithStack(stack)
+            .WithRuin(ruin)
+            .Build();
+
+        _ = engine.DispatchCommand(new WorldStartGameCommand());
+
+        engine.CheckCommand(
+            new WorldMoveStackCommand(new WorldStackId("stack1"), new WorldPosition(2, 2), AvoidBattles: false),
+            [
+                new WorldStackMovingEvent(new WorldStackId("stack1"), new WorldPosition(4, 4), new WorldPosition(3, 3), WorldStackDirection.North, 8, [new WorldPosition(2, 2)], null),
+                new WorldStackMovedEvent(new WorldStackId("stack1"), new WorldPosition(4, 4), new WorldPosition(3, 3), WorldStackDirection.North, 8, [new WorldPosition(2, 2)], null),
+                new WorldStackMovingEvent(new WorldStackId("stack1"), new WorldPosition(3, 3), new WorldPosition(2, 2), WorldStackDirection.North, 6, [], null),
+                new WorldFortificationEnteredEvent(new WorldStackId("stack1"), new WorldFortificationId("ruin1")),
+                new WorldStackMovedEvent(new WorldStackId("stack1"), new WorldPosition(3, 3), new WorldPosition(2, 2), WorldStackDirection.North, 6, [], null)
+            ]);
+
+        WorldStack expectedStack = stack with
+        {
+            Position = new WorldPosition(2, 2),
+            Direction = WorldStackDirection.North,
+            MovementPoints = 6
+        };
+
+        Assert.That(engine.State, Is.EqualTo(
+            engine.State with
+            {
+                Stacks = engine.State.Stacks.SetItem(expectedStack.Id, expectedStack)
+            }));
+    }
 }

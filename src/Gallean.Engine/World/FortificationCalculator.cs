@@ -109,6 +109,24 @@ internal static partial class FortificationCalculator
         };
     }
 
+    public static bool IsHostile(WorldFortification fortification, WorldStack stack, WorldState state)
+    {
+        if (fortification.Garrison.HasAliveUnits())
+        {
+            return fortification switch
+            {
+                WorldCapital { CapturedById: null } capital => DiplomacyCalculator.IsHostile(state, stack.OwnerId, capital.OwnerId),
+                WorldCapital => true,
+                WorldCity city => DiplomacyCalculator.IsHostile(state, stack.OwnerId, city.OwnerId),
+                WorldRuin ruin => ruin.LooterId is null
+            };
+        }
+        else
+        {
+            return false;
+        }
+    }
+
     public static bool CanEnter(WorldFortification fortification)
     {
         return fortification switch

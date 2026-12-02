@@ -120,17 +120,12 @@ internal partial class WorldEngine
 
             WorldFortification? enemyFortification = plan.GetFortificationAt(position);
 
-            if (enemyFortification is not null && enemyFortification.Garrison.HasAliveUnits())
+            if (enemyFortification is not null && FortificationCalculator.IsHostile(enemyFortification, stack, state))
             {
-                WorldPlayerId? fortificationOwner = FortificationCalculator.GetOwner(enemyFortification);
+                List<WorldEvent> battleEvents = WorldCommandHelpers.CreateBattleStartEvents(
+                    state, stack, null, enemyFortification, Context);
 
-                if (fortificationOwner is null || DiplomacyCalculator.IsHostile(state, stack.OwnerId, fortificationOwner.Value))
-                {
-                    List<WorldEvent> battleEvents = WorldCommandHelpers.CreateBattleStartEvents(
-                        state, stack, null, enemyFortification, Context);
-
-                    return new EventRuleResult<WorldEvent>(false, battleEvents);
-                }
+                return new EventRuleResult<WorldEvent>(false, battleEvents);
             }
 
             WorldSite? site = plan.GetSiteAt(position);

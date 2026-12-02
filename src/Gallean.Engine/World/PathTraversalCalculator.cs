@@ -33,14 +33,9 @@ internal static partial class PathTraversalCalculator
             }
 
             WorldFortification? traverseFortification = plan.GetFortificationAt(position);
-            if (traverseFortification is not null && traverseFortification.Garrison.HasAliveUnits())
+            if (traverseFortification is not null && FortificationCalculator.IsHostile(traverseFortification, stack, state))
             {
-                WorldPlayerId? fortificationOwner = FortificationCalculator.GetOwner(traverseFortification);
-
-                if (fortificationOwner is null || DiplomacyCalculator.IsHostile(state, stack.OwnerId, fortificationOwner.Value))
-                {
-                    return new TraversalInfo(approachPath, path.Skip(i), new Encounter.FortificationBattle(traverseFortification, canBegin));
-                }
+                return new TraversalInfo(approachPath, path.Skip(i), new Encounter.FortificationBattle(traverseFortification, canBegin));
             }
 
             WorldSite? traverseSite = plan.GetSiteAt(position);
