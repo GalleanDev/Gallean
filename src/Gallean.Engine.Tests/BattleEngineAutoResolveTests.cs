@@ -456,7 +456,7 @@ public sealed class BattleEngineAutoResolveTests
 
         Assert.That(engine.State, Is.EqualTo(new BattleState(
             AttackerGrid: new UnitGrid<BattleUnit>.Builder()
-                .Place(warrior with { Hitpoints = 10, ExperienceGained = 1 }, new GridPosition(0, 0), false)
+                .Place(warrior with { Hitpoints = 13, ExperienceGained = 1 }, new GridPosition(0, 0), false)
                 .Place(healer with { ExperienceGained = 1 }, new GridPosition(1, 0), false)
                 .Build(),
             DefenderGrid: new UnitGrid<BattleUnit>.Builder()

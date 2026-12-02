@@ -25,12 +25,33 @@ internal sealed partial class BattleAiPlanner
             }
 
             BattleAiActionPlan? attackPlan = Attack.Plan(state, unit);
+            int score = ScoreWait(state, unit, attackPlan);
 
-            if (attackPlan?.Command is BattleAttackCommand { Target: BattleAttackUnitTarget attackTarget })
+            if (score > 0)
+            {
+                return MakePlan(score, command);
+            }
+            else
+            {
+                return null;
+            }
+        }
+
+        private int ScoreWait(BattleState state, BattleUnit unit, BattleAiActionPlan? attackPlan)
+        {
+            if (attackPlan is null)
+            {
+                return UtilityScore.Combine(
+                [
+                    Wounded(state, unit),
+                    Safe(state, unit)
+                ]);
+            }
+            else if (attackPlan.Value.Command is BattleAttackCommand { Target: BattleAttackUnitTarget attackTarget })
             {
                 BattleUnit target = state.GetUnit(attackTarget.UnitId);
 
-                int score = UtilityScore.Combine(
+                return UtilityScore.Combine(
                 [
                     Weakness(state, target),
                     Surviving(state, unit, target),
@@ -38,14 +59,11 @@ internal sealed partial class BattleAiPlanner
                     Healed(state, unit, target),
                     Safe(state, unit)
                 ]);
-
-                if (score > 0)
-                {
-                    return MakePlan(score, command);
-                }
             }
-
-            return null;
+            else
+            {
+                return 0;
+            }
         }
 
         private UtilityScore.Consideration Weakness(BattleState state, BattleUnit target)
@@ -86,6 +104,21 @@ internal sealed partial class BattleAiPlanner
             return UtilityScore.Flag(isHealed);
         }
 
+        private UtilityScore.Consideration Wounded(BattleState state, BattleUnit unit)
+        {
+            BattleState woundedState = EstimateWoundedState(state, unit.Side);
+            BattleAiActionPlan? attackPlan = Attack.Plan(woundedState, unit);
+
+            if (attackPlan is not null)
+            {
+                return UtilityScore.Of(attackPlan.Value.Score.Value);
+            }
+            else
+            {
+                return UtilityScore.None;
+            }
+        }
+
         private UtilityScore.Consideration Safe(BattleState state, BattleUnit unit)
         {
             int damage = EstimateRoundDamage(state, unit);
@@ -93,6 +126,24 @@ internal sealed partial class BattleAiPlanner
             bool isSafe = damage < hitpoints;
 
             return UtilityScore.Flag(isSafe);
+        }
+
+        private BattleState EstimateWoundedState(BattleState state, BattleSide side)
+        {
+            BattleState woundedState = state;
+
+            foreach ((BattleUnit unit, _) in state.GetGrid(side).GetUnits())
+            {
+                if (unit.IsActive())
+                {
+                    int damage = EstimateRoundDamage(state, unit);
+                    int hitpoints = Math.Max(unit.Hitpoints - damage, 1);
+
+                    woundedState = woundedState.WithUnit(unit with { Hitpoints = hitpoints });
+                }
+            }
+
+            return woundedState;
         }
 
         private int EstimateRoundHeal(BattleState state, BattleSide side)
