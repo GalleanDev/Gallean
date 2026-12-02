@@ -20,15 +20,28 @@ internal sealed partial class WorldAiEstimator
 
             for (int index = 0; index < segments.Length; index++)
             {
-                bool endsTurn = index == segments.Length - 1 || segments[index + 1].Turn != segments[index].Turn;
-
-                if (endsTurn && Threatens(segments[index].End))
+                if (EndsTurn(index) && Threatens(segments[index].End))
                 {
                     return true;
                 }
             }
 
             return false;
+
+            bool EndsTurn(int index)
+            {
+                if (index + 1 < segments.Length)
+                {
+                    WorldPathSegment segment = segments[index];
+                    WorldPathSegment next = segments[index + 1];
+
+                    return next.Turn != segment.Turn;
+                }
+                else
+                {
+                    return true;
+                }
+            }
         }
     }
 }
