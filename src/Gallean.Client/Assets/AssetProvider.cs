@@ -255,21 +255,11 @@ internal sealed partial class AssetProvider : IAssetProvider, IDisposable
 
     private static long MeasureSprite(Sprite sprite)
     {
-        long total = (long)sprite.Metadata.PixelWidth * sprite.Metadata.PixelHeight * 4;
+        long total = 0;
 
-        if (sprite.Normal is not null)
+        foreach (SKImage image in GetImages(sprite))
         {
-            total += (long)sprite.Normal.Width * sprite.Normal.Height * 4;
-        }
-
-        if (sprite.Depth is not null)
-        {
-            total += (long)sprite.Depth.Width * sprite.Depth.Height * 4;
-        }
-
-        if (sprite.Albedo is not null)
-        {
-            total += (long)sprite.Albedo.Width * sprite.Albedo.Height * 4;
+            total += image.Info.BytesSize64;
         }
 
         return total;
@@ -279,9 +269,9 @@ internal sealed partial class AssetProvider : IAssetProvider, IDisposable
     {
         long total = 0;
 
-        for (int index = 0; index < animation.Metadata.FrameCount; index++)
+        foreach (SKImage image in GetImages(animation))
         {
-            total += MeasureSprite(animation[index]);
+            total += image.Info.BytesSize64;
         }
 
         return total;
@@ -294,22 +284,58 @@ internal sealed partial class AssetProvider : IAssetProvider, IDisposable
 
     private static void DisposeSprite(Sprite sprite)
     {
-        sprite.Image.Dispose();
-        sprite.Normal?.Dispose();
-        sprite.Depth?.Dispose();
-        sprite.Albedo?.Dispose();
+        foreach (SKImage image in GetImages(sprite))
+        {
+            image.Dispose();
+        }
     }
 
     private static void DisposeAnimation(Animation animation)
     {
-        for (int index = 0; index < animation.Metadata.FrameCount; index++)
+        foreach (SKImage image in GetImages(animation))
         {
-            DisposeSprite(animation[index]);
+            image.Dispose();
         }
     }
 
     private static void DisposeSound(Sound sound)
     {
+    }
+
+    private static List<SKImage> GetImages(Sprite sprite)
+    {
+        List<SKImage> images = [sprite.Image];
+
+        if (sprite.Normal is not null)
+        {
+            images.Add(sprite.Normal);
+        }
+
+        if (sprite.Depth is not null)
+        {
+            images.Add(sprite.Depth);
+        }
+
+        if (sprite.Albedo is not null)
+        {
+            images.Add(sprite.Albedo);
+        }
+
+        return images;
+    }
+
+    private static HashSet<SKImage> GetImages(Animation animation)
+    {
+        HashSet<SKImage> images = [];
+
+        for (int index = 0; index < animation.Metadata.FrameCount; index++)
+        {
+            List<SKImage> frameImages = GetImages(animation[index]);
+
+            images.UnionWith(frameImages);
+        }
+
+        return images;
     }
 
     private static Sprite CreateSprite(

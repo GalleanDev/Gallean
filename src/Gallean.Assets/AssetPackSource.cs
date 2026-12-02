@@ -103,6 +103,7 @@ public sealed class AssetPackSource<TPixels> : IAssetSource<TPixels>
             return null;
         }
 
+        Dictionary<(AssetSpriteMetadata Frame, AssetManifestSpriteLayer Layer), AssetSpriteLayer<TPixels>> decoded = [];
         List<AssetSpriteLayer<TPixels>> frames = [];
 
         foreach (AssetManifestAnimationFrame frame in found.Animation.Frames)
@@ -114,7 +115,13 @@ public sealed class AssetPackSource<TPixels> : IAssetSource<TPixels>
                 return null;
             }
 
-            frames.Add(decoder.DecodeLayer(frame.Metadata, layer.PixelWidth, layer.PixelHeight, found.Pack.ReadSpriteLayer(layer)));
+            if (!decoded.TryGetValue((frame.Metadata, layer), out AssetSpriteLayer<TPixels>? decodedLayer))
+            {
+                decodedLayer = decoder.DecodeLayer(frame.Metadata, layer.PixelWidth, layer.PixelHeight, found.Pack.ReadSpriteLayer(layer));
+                decoded.Add((frame.Metadata, layer), decodedLayer);
+            }
+
+            frames.Add(decodedLayer);
         }
 
         return frames;
@@ -124,11 +131,18 @@ public sealed class AssetPackSource<TPixels> : IAssetSource<TPixels>
     {
         if (animations.TryGetValue(key.CanonicalId, out (AssetPack Pack, AssetManifestAnimation Animation) found))
         {
+            Dictionary<(AssetSpriteMetadata Metadata, long Offset, int Length), AssetSprite<TPixels>> decoded = [];
             List<AssetSprite<TPixels>> frames = [];
 
             foreach (AssetManifestAnimationFrame frame in found.Animation.Frames)
             {
-                frames.Add(decoder.DecodeFrame(frame.Metadata, found.Pack.ReadAnimationFrame(frame)));
+                if (!decoded.TryGetValue((frame.Metadata, frame.Offset, frame.Length), out AssetSprite<TPixels>? decodedFrame))
+                {
+                    decodedFrame = decoder.DecodeFrame(frame.Metadata, found.Pack.ReadAnimationFrame(frame));
+                    decoded.Add((frame.Metadata, frame.Offset, frame.Length), decodedFrame);
+                }
+
+                frames.Add(decodedFrame);
             }
 
             return new AssetAnimation<TPixels>(found.Animation.Metadata, frames);

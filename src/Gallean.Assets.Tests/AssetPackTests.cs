@@ -20,6 +20,21 @@ public sealed class AssetPackTests
         }
     }
 
+    private sealed class CountingDecoder : IAssetDecoder<int>
+    {
+        private int count;
+
+        public AssetSprite<int> DecodeFrame(AssetSpriteMetadata metadata, ReadOnlyMemory<byte> data)
+        {
+            return new AssetSprite<int>(metadata, count++);
+        }
+
+        public AssetSpriteLayer<int> DecodeLayer(AssetSpriteMetadata frame, int pixelWidth, int pixelHeight, ReadOnlyMemory<byte> data)
+        {
+            return new AssetSpriteLayer<int>(pixelWidth, pixelHeight, count++);
+        }
+    }
+
     private static string FormatSpriteMetadata(AssetSpriteMetadata metadata)
     {
         return $"{metadata.Width}x{metadata.Height} px {metadata.PixelWidth}x{metadata.PixelHeight} @{metadata.OffsetX},{metadata.OffsetY} {(metadata.Additive ? "additive" : "-")}";
@@ -780,5 +795,72 @@ public sealed class AssetPackTests
         Assert.That(ReadAll(Assert.NotNull(source.TryGetSound(voice with { Language = Language.Polish })).Data), Is.EqualTo(new byte[] { 1, 1 }));
         Assert.That(source.TryGetSoundMetadata(music with { Language = Language.German }), Is.EqualTo(new AssetSoundMetadata(null, null)));
         Assert.That(source.TryGetSoundMetadata(new AssetSoundKey.BriefingMusic { Language = Language.German }), Is.Null);
+    }
+
+    [Test]
+    public void SharedFramesTest()
+    {
+        using Sandbox sb = Sandbox.Create();
+
+        AssetAnimationKey key = new AssetAnimationKey.Water();
+        AssetSpriteMetadata metadata = new(4, 4, PixelWidth: 0, PixelHeight: 0, 1, 2, Additive: false);
+        AssetSpriteMetadata movedMetadata = new(4, 4, PixelWidth: 0, PixelHeight: 0, 3, 4, Additive: false);
+
+        using (AssetPack.Writer writer = AssetPack.Writer.Create(sb.GetPath("test.galleanpack"), sparse: false, new DateTimeOffset(2026, 1, 2, 3, 4, 5, TimeSpan.Zero), "0.1.0+2d40300"))
+        {
+            writer.AddAnimation(
+                key.CanonicalId,
+                new AssetAnimationMetadata(4, 4, 4, 0, 0, null, null),
+                [
+                    new AssetPack.Writer.EncodedFrame(metadata, MakeImage(4, 4, [1]), [
+                        new AssetPack.Writer.EncodedSpriteLayer(AssetSpriteLayerType.Normal, MakeImage(2, 2, [5]))
+                    ]),
+                    new AssetPack.Writer.EncodedFrame(metadata, MakeImage(4, 4, [2]), [
+                        new AssetPack.Writer.EncodedSpriteLayer(AssetSpriteLayerType.Normal, MakeImage(2, 2, [6]))
+                    ]),
+                    new AssetPack.Writer.EncodedFrame(metadata, MakeImage(4, 4, [1]), [
+                        new AssetPack.Writer.EncodedSpriteLayer(AssetSpriteLayerType.Normal, MakeImage(2, 2, [5]))
+                    ]),
+                    new AssetPack.Writer.EncodedFrame(movedMetadata, MakeImage(4, 4, [1]), [
+                        new AssetPack.Writer.EncodedSpriteLayer(AssetSpriteLayerType.Normal, MakeImage(2, 2, [5]))
+                    ])
+                ],
+                []);
+
+            writer.Complete();
+        }
+
+        using AssetPack pack = AssetPack.Read(sb.GetPath("test.galleanpack"));
+        AssetPackSource<int> source = new([pack], new CountingDecoder());
+
+        AssetAnimation<int> animation = Assert.NotNull(source.TryGetAnimation(key));
+        List<string> frameRows = [];
+
+        foreach (AssetSprite<int> frame in animation.Frames)
+        {
+            frameRows.Add($"{FormatSpriteMetadata(frame.Metadata)} decode {frame.Pixels}");
+        }
+
+        Assert.That(frameRows, Is.EqualTo([
+            "4x4 px 4x4 @1,2 - decode 0",
+            "4x4 px 4x4 @1,2 - decode 1",
+            "4x4 px 4x4 @1,2 - decode 0",
+            "4x4 px 4x4 @3,4 - decode 2"
+        ]));
+
+        IReadOnlyList<AssetSpriteLayer<int>> layers = Assert.NotNull(source.TryGetAnimationLayer(key, AssetSpriteLayerType.Normal));
+        List<string> layerRows = [];
+
+        foreach (AssetSpriteLayer<int> layer in layers)
+        {
+            layerRows.Add($"px {layer.PixelWidth}x{layer.PixelHeight} decode {layer.Pixels}");
+        }
+
+        Assert.That(layerRows, Is.EqualTo([
+            "px 2x2 decode 3",
+            "px 2x2 decode 4",
+            "px 2x2 decode 3",
+            "px 2x2 decode 5"
+        ]));
     }
 }
