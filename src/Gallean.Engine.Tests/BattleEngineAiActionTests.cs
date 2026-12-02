@@ -1658,4 +1658,37 @@ public sealed class BattleEngineAiActionTests
             new BattleUnitTurnStartedEvent(new BattleUnitTurn(summoner.Id, BattleUnitTurnType.Normal))
         ]);
     }
+
+    [Test]
+    public void StrongAttackBeforePotionTest()
+    {
+        UnitDefinition leaderDefinition = LeaderDefinition("leader", damage: 120);
+        UnitDefinition allyDefinition = TestHelpers.SimpleUnitDefinition("ally", maxHitpoints: 100, initiative: 30, damage: 10);
+        UnitDefinition defenderDefinition = TestHelpers.SimpleUnitDefinition("defender", maxHitpoints: 500, initiative: 40, damage: 5);
+        ItemDefinition potion = PotionDefinition("potion", ItemCategory.PotionHeal, new HealItemEffect(50));
+
+        BattleUnit leader = Unit(0, leaderDefinition.Id, BattleSide.Attacker, hitpoints: 100);
+        BattleUnit wounded = Unit(1, allyDefinition.Id, BattleSide.Attacker, hitpoints: 20);
+        BattleUnit defender = Unit(2, defenderDefinition.Id, BattleSide.Defender, hitpoints: 500);
+
+        BattleEngine engine = new TestBattleEngineBuilder()
+            .WithDefinition(leaderDefinition)
+            .WithDefinition(allyDefinition)
+            .WithDefinition(defenderDefinition)
+            .WithDefinition(potion)
+            .WithAttacker(leader, GridPosition.FrontBottom)
+            .WithAttacker(wounded, GridPosition.BackBottom)
+            .WithDefender(defender, GridPosition.FrontBottom)
+            .WithItem(new BattleItem(BattleSide.Attacker, LeaderEquipmentSlot.Battle1, potion.Id, Charges: null, Used: false))
+            .Build();
+
+        engine.CheckCommand(new BattleAiActionCommand(CanUseItems: true), [
+            new BattleUnitAttackEvent(leader.Id, new BattleAttackUnitTarget(defender.Id), [leaderDefinition.Attack.Id]),
+            new BattleUnitAttackedEvent(leader.Id, defender.Id, leaderDefinition.Attack.Id),
+            new BattleUnitAttackHitEvent(leader.Id, defender.Id, leaderDefinition.Attack.Id, 120),
+            new BattleUnitTurnEndingEvent(leader.Id),
+            new BattleUnitTurnEndedEvent(leader.Id),
+            new BattleUnitTurnStartedEvent(new BattleUnitTurn(defender.Id, BattleUnitTurnType.Normal))
+        ]);
+    }
 }

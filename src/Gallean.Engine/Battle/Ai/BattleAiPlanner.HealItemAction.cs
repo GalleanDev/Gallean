@@ -7,6 +7,8 @@ internal sealed partial class BattleAiPlanner
         private static readonly UtilityScore.ResponseCurve WoundedCurve =
             new UtilityScore.ResponseCurve.Polynomial(Slope: MaxScore, Exponent: 3, XShift: 0, YShift: 0);
 
+        private BattleAiEstimator Estimator { get; } = new(Context);
+
         public override BattleAiActionPlan? Plan(BattleState state, BattleUnit unit)
         {
             (int Score, BattleUseItemCommand Command)? best = null;
@@ -15,7 +17,7 @@ internal sealed partial class BattleAiPlanner
             {
                 ItemDefinition itemDefinition = Context.Definitions.GetItem(item.ItemId);
 
-                if (item.Side == unit.Side && itemDefinition.Category == ItemCategory.PotionHeal)
+                if (item.Side == unit.Side && itemDefinition.Effect is HealItemEffect effect)
                 {
                     foreach ((BattleUnit target, GridPosition _) in state.GetGrid(unit.Side).GetUnits())
                     {
@@ -26,7 +28,7 @@ internal sealed partial class BattleAiPlanner
 
                             if (!commandResult.Failed)
                             {
-                                int score = UtilityScore.Combine([Wounded(state, target)]);
+                                int score = UtilityScore.Combine([Wounded(state, target), Stronger(state, unit, target, effect)]);
 
                                 if (score > 0 && (best is null || score > best.Value.Score))
                                 {
@@ -50,9 +52,18 @@ internal sealed partial class BattleAiPlanner
 
         private UtilityScore.Consideration Wounded(BattleState state, BattleUnit target)
         {
-            int maxHitpoints = Context.UnitStats.GetBattleUnitStats(state, target.Id).MaxHitpoints;
+            UnitStats targetStats = Context.UnitStats.GetBattleUnitStats(state, target.Id);
 
-            return UtilityScore.Ratio(maxHitpoints - target.Hitpoints, maxHitpoints, WoundedCurve);
+            return UtilityScore.Ratio(targetStats.MaxHitpoints - target.Hitpoints, targetStats.MaxHitpoints, WoundedCurve);
+        }
+
+        private UtilityScore.Consideration Stronger(BattleState state, BattleUnit unit, BattleUnit target, HealItemEffect effect)
+        {
+            UnitStats targetStats = Context.UnitStats.GetBattleUnitStats(state, target.Id);
+            int heal = Math.Min(effect.Hitpoints, targetStats.MaxHitpoints - target.Hitpoints);
+            int power = Estimator.EstimateUnitPower(state, unit);
+
+            return UtilityScore.Flag(heal > power);
         }
     }
 }
