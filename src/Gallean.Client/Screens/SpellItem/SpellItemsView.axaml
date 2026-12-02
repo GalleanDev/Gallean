@@ -177,7 +177,7 @@
   </UserControl.Resources>
 
   <Border Background="{StaticResource ModalBackdropBrush}" local:Backdrop.CloseCommand="{Binding CloseCommand}">
-    <local:ModalPanel Width="560"
+    <local:ModalPanel Width="580"
                       MaxHeight="640"
                       Title="{local:Text 'Scrolls and staffs'}"
                       InitialFocus="{Binding #CloseButton}"
