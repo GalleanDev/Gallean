@@ -45,6 +45,61 @@ public sealed class MercenaryTabViewModelTests
         throw new InvalidOperationException($"Slot ({position.Line}, {position.Flank}) was not found.");
     }
 
+    private static IReadOnlyList<string> FormatUnitGrid(UnitGridViewModel grid)
+    {
+        List<string> rows = [];
+
+        for (int row = 0; row < GridPosition.FlankCount; row++)
+        {
+            List<string> slots = [];
+
+            for (int column = 0; column < GridPosition.LineCount; column++)
+            {
+                foreach (UnitGridSlotViewModel slot in grid.Slots)
+                {
+                    if (slot.IsVisible && slot.Row == row && slot.Column == column)
+                    {
+                        slots.Add(FormatSlot(slot));
+                    }
+                }
+            }
+
+            rows.Add(string.Join(" | ", slots));
+        }
+
+        return rows;
+    }
+
+    private static string FormatSlot(UnitGridSlotViewModel slot)
+    {
+        string content;
+
+        if (slot.UnitId is { } unitId)
+        {
+            content = unitId.Value;
+        }
+        else if (slot.ShowsPurchaseHint)
+        {
+            content = "purchase hint";
+        }
+        else
+        {
+            content = "empty";
+        }
+
+        if (slot.IsSelected)
+        {
+            content = $"{content} (selected)";
+        }
+
+        if (slot.IsHighlighted)
+        {
+            content = $"{content} (highlighted)";
+        }
+
+        return content;
+    }
+
     private static IReadOnlyList<string> FormatMercenaries(IReadOnlyList<MercenaryItemViewModel> mercenaries)
     {
         List<string> rows = [];
@@ -161,12 +216,19 @@ public sealed class MercenaryTabViewModelTests
         Assert.That(FormatMercenaries(screen.Mercenaries), Is.EqualTo([
             "merc | name | description | Level 1 | Cost: 50 gold | available | not selected"
         ]));
-        Assert.That(screen.Stack.UnitGrid.Slots.Select(slot => slot.IsHighlighted), Is.EqualTo([false, false, false, false, false, false]));
-        Assert.That(screen.Stack.UnitGrid.Slots.Select(slot => slot.ShowsPurchaseHint), Is.EqualTo([false, true, true, true, true, true]));
+        Assert.That(FormatUnitGrid(screen.Stack.UnitGrid), Is.EqualTo([
+            "purchase hint | purchase hint",
+            "purchase hint | purchase hint",
+            "purchase hint | leader2"
+        ]));
 
         screen.DragDrop.BeginDrag(screen.Mercenaries[0].Reference);
 
-        Assert.That(screen.Stack.UnitGrid.Slots.Select(slot => slot.IsHighlighted), Is.EqualTo([false, true, true, true, true, true]));
+        Assert.That(FormatUnitGrid(screen.Stack.UnitGrid), Is.EqualTo([
+            "purchase hint (highlighted) | purchase hint (highlighted)",
+            "purchase hint (highlighted) | purchase hint (highlighted)",
+            "purchase hint (highlighted) | leader2"
+        ]));
 
         await screen.DragDrop.DropAsync(FindSlot(screen.Stack.UnitGrid, GridPosition.FrontCenter).Reference);
 
@@ -288,7 +350,11 @@ public sealed class MercenaryTabViewModelTests
         Assert.That(FormatMercenaries(screen.Mercenaries), Is.EqualTo([
             "merc | name | description | Level 1 | Cost: 50 gold (unaffordable) | unavailable | not selected"
         ]));
-        Assert.That(screen.Stack.UnitGrid.Slots.Select(slot => slot.ShowsPurchaseHint), Is.EqualTo([false, false, false, false, false, false]));
+        Assert.That(FormatUnitGrid(screen.Stack.UnitGrid), Is.EqualTo([
+            "empty | empty",
+            "empty | empty",
+            "empty | leader"
+        ]));
 
         screen.DragDrop.BeginDrag(screen.Mercenaries[0].Reference);
         await screen.DragDrop.DropAsync(FindSlot(screen.Stack.UnitGrid, GridPosition.FrontCenter).Reference);
@@ -345,8 +411,11 @@ public sealed class MercenaryTabViewModelTests
         Assert.That(FormatMercenaries(screen.Mercenaries), Is.EqualTo([
             "merc | name | description | Level 1 | Cost: 50 gold | unavailable: The party does not have enough leadership | selected"
         ]));
-        Assert.That(screen.Stack.UnitGrid.Slots.Select(slot => slot.IsHighlighted), Is.EqualTo([false, false, false, false, false, false]));
-        Assert.That(screen.Stack.UnitGrid.Slots.Select(slot => slot.ShowsPurchaseHint), Is.EqualTo([false, false, false, false, false, false]));
+        Assert.That(FormatUnitGrid(screen.Stack.UnitGrid), Is.EqualTo([
+            "empty | empty",
+            "empty | empty",
+            "empty | leader"
+        ]));
 
         screen.DragDrop.BeginDrag(screen.Mercenaries[0].Reference);
         await screen.DragDrop.DropAsync(FindSlot(screen.Stack.UnitGrid, GridPosition.FrontCenter).Reference);
@@ -489,7 +558,11 @@ public sealed class MercenaryTabViewModelTests
             "merc | name | description | Level 1 | Cost: 50 gold | available | selected",
             "scout | name | description | Level 1 | Cost: 50 gold | available | not selected"
         ]));
-        Assert.That(screen.Stack.UnitGrid.Slots.Select(slot => slot.IsHighlighted), Is.EqualTo([false, false, false, false, false, false]));
+        Assert.That(FormatUnitGrid(screen.Stack.UnitGrid), Is.EqualTo([
+            "purchase hint | purchase hint",
+            "purchase hint | purchase hint",
+            "purchase hint | leader3"
+        ]));
 
         await Assert.NotNull(screen.Offer).ActCommand.ExecuteAsync(null);
 

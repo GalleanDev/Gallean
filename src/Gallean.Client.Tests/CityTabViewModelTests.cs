@@ -20,6 +20,61 @@ public sealed class CityTabViewModelTests
         throw new InvalidOperationException($"Slot ({position.Line}, {position.Flank}) was not found.");
     }
 
+    private static IReadOnlyList<string> FormatUnitGrid(UnitGridViewModel grid)
+    {
+        List<string> rows = [];
+
+        for (int row = 0; row < GridPosition.FlankCount; row++)
+        {
+            List<string> slots = [];
+
+            for (int column = 0; column < GridPosition.LineCount; column++)
+            {
+                foreach (UnitGridSlotViewModel slot in grid.Slots)
+                {
+                    if (slot.IsVisible && slot.Row == row && slot.Column == column)
+                    {
+                        slots.Add(FormatSlot(slot));
+                    }
+                }
+            }
+
+            rows.Add(string.Join(" | ", slots));
+        }
+
+        return rows;
+    }
+
+    private static string FormatSlot(UnitGridSlotViewModel slot)
+    {
+        string content;
+
+        if (slot.UnitId is { } unitId)
+        {
+            content = unitId.Value;
+        }
+        else if (slot.ShowsPurchaseHint)
+        {
+            content = "purchase hint";
+        }
+        else
+        {
+            content = "empty";
+        }
+
+        if (slot.IsSelected)
+        {
+            content = $"{content} (selected)";
+        }
+
+        if (slot.IsHighlighted)
+        {
+            content = $"{content} (highlighted)";
+        }
+
+        return content;
+    }
+
     private static IReadOnlyList<string> FormatPurchaseOptions(IReadOnlyList<UnitPurchaseItemViewModel> items)
     {
         List<string> rows = [];
@@ -150,8 +205,16 @@ public sealed class CityTabViewModelTests
 
         screen.DragDrop.BeginDrag(source.Reference);
 
-        Assert.That(screen.StackGrid.Slots.Select(slot => slot.IsHighlighted), Is.EqualTo([true, false, true, true, true, true]));
-        Assert.That(screen.GarrisonGrid.Slots.Select(slot => slot.IsHighlighted), Is.EqualTo([true, true, true, true, true, true]));
+        Assert.That(FormatUnitGrid(screen.StackGrid), Is.EqualTo([
+            "empty (highlighted) | empty (highlighted)",
+            "empty (highlighted) | soldier",
+            "empty (highlighted) | leader (highlighted)"
+        ]));
+        Assert.That(FormatUnitGrid(screen.GarrisonGrid), Is.EqualTo([
+            "purchase hint (highlighted) | purchase hint (highlighted)",
+            "purchase hint (highlighted) | purchase hint (highlighted)",
+            "purchase hint (highlighted) | purchase hint (highlighted)"
+        ]));
 
         await screen.DragDrop.DropAsync(target.Reference);
 
@@ -1500,8 +1563,16 @@ public sealed class CityTabViewModelTests
         {
             Assert.That(screen.TargetedAction, Is.EqualTo(CityTabViewModel.UnitActionType.Heal));
             Assert.That(screen.TargetingPromptText, Is.EqualTo("Select a unit to heal it."));
-            Assert.That(screen.StackGrid.Slots.Select(slot => slot.IsHighlighted), Is.EqualTo([false, true, false, false, false, false]));
-            Assert.That(screen.GarrisonGrid.Slots.Select(slot => slot.IsHighlighted), Is.EqualTo([false, false, false, false, false, false]));
+            Assert.That(FormatUnitGrid(screen.StackGrid), Is.EqualTo([
+                "empty | empty",
+                "empty | woundedSoldier (highlighted)",
+                "empty | leader"
+            ]));
+            Assert.That(FormatUnitGrid(screen.GarrisonGrid), Is.EqualTo([
+                "purchase hint | purchase hint",
+                "deadSoldier | purchase hint",
+                "purchase hint | purchase hint"
+            ]));
             Assert.That(screen.TargetPrices, Is.EqualTo(new Dictionary<WorldUnitId, ResourceSetViewModel>
             {
                 [new WorldUnitId("woundedSoldier")] = new(new WorldResourceSet(30, 0, 0, 0, 0, 0), ResourceSetProjection.All)
@@ -1515,7 +1586,11 @@ public sealed class CityTabViewModelTests
         {
             Assert.That(screen.TargetedAction, Is.EqualTo(CityTabViewModel.UnitActionType.Heal));
             Assert.That(screen.TargetingPromptText, Is.EqualTo("Select a unit to heal it."));
-            Assert.That(screen.StackGrid.Slots.Select(slot => slot.IsHighlighted), Is.EqualTo([false, false, false, false, false, false]));
+            Assert.That(FormatUnitGrid(screen.StackGrid), Is.EqualTo([
+                "empty | empty",
+                "empty | woundedSoldier",
+                "empty | leader"
+            ]));
             Assert.That(screen.TargetPrices, Is.Empty);
         }
 
@@ -1525,8 +1600,16 @@ public sealed class CityTabViewModelTests
         {
             Assert.That(screen.TargetedAction, Is.EqualTo(CityTabViewModel.UnitActionType.Resurrect));
             Assert.That(screen.TargetingPromptText, Is.EqualTo("Select a unit to resurrect it."));
-            Assert.That(screen.StackGrid.Slots.Select(slot => slot.IsHighlighted), Is.EqualTo([false, false, false, false, false, false]));
-            Assert.That(screen.GarrisonGrid.Slots.Select(slot => slot.IsHighlighted), Is.EqualTo([false, true, false, false, false, false]));
+            Assert.That(FormatUnitGrid(screen.StackGrid), Is.EqualTo([
+                "empty | empty",
+                "empty | woundedSoldier",
+                "empty | leader"
+            ]));
+            Assert.That(FormatUnitGrid(screen.GarrisonGrid), Is.EqualTo([
+                "purchase hint | purchase hint",
+                "deadSoldier (highlighted) | purchase hint",
+                "purchase hint | purchase hint"
+            ]));
             Assert.That(screen.TargetPrices, Is.EqualTo(new Dictionary<WorldUnitId, ResourceSetViewModel>
             {
                 [new WorldUnitId("deadSoldier")] = new(new WorldResourceSet(50, 0, 0, 0, 0, 0), ResourceSetProjection.All)
@@ -1542,7 +1625,11 @@ public sealed class CityTabViewModelTests
         {
             Assert.That(screen.TargetedAction, Is.Null);
             Assert.That(screen.TargetingPromptText, Is.Null);
-            Assert.That(screen.GarrisonGrid.Slots.Select(slot => slot.IsHighlighted), Is.EqualTo([false, false, false, false, false, false]));
+            Assert.That(FormatUnitGrid(screen.GarrisonGrid), Is.EqualTo([
+                "purchase hint | purchase hint",
+                "deadSoldier | purchase hint",
+                "purchase hint | purchase hint"
+            ]));
             Assert.That(screen.TargetPrices, Is.Empty);
         }
 
@@ -2320,7 +2407,11 @@ public sealed class CityTabViewModelTests
         {
             Assert.That(screen.TargetedAction, Is.Null);
             Assert.That(screen.TargetingPromptText, Is.Null);
-            Assert.That(screen.GarrisonGrid.Slots.Select(slot => slot.IsHighlighted), Is.EqualTo([false, false, false, false, false, false]));
+            Assert.That(FormatUnitGrid(screen.GarrisonGrid), Is.EqualTo([
+                "purchase hint | purchase hint",
+                "woundedSoldier | purchase hint",
+                "purchase hint | purchase hint"
+            ]));
             Assert.That(screen.Game.Alert.Current, Is.EqualTo(new Alert(AlertType.Error, IconMoniker.Warning, "Temple must be built in your capital", Details: null)));
         }
 
@@ -2383,7 +2474,11 @@ public sealed class CityTabViewModelTests
         {
             Assert.That(screen.TargetedAction, Is.EqualTo(CityTabViewModel.UnitActionType.Dismiss));
             Assert.That(screen.TargetingPromptText, Is.EqualTo("Select a unit to dismiss it."));
-            Assert.That(screen.GarrisonGrid.Slots.Select(slot => slot.IsHighlighted), Is.EqualTo([true, false, false, false, false, false]));
+            Assert.That(FormatUnitGrid(screen.GarrisonGrid), Is.EqualTo([
+                "purchase hint | purchase hint",
+                "guardian | purchase hint",
+                "squire (highlighted) | purchase hint"
+            ]));
         }
 
         await FindSlot(screen.GarrisonGrid, GridPosition.FrontCenter).SelectCommand.ExecuteAsync(null);
@@ -2427,7 +2522,11 @@ public sealed class CityTabViewModelTests
         {
             Assert.That(screen.TargetedAction, Is.EqualTo(CityTabViewModel.UnitActionType.Dismiss));
             Assert.That(screen.TargetingPromptText, Is.EqualTo("Select a unit to dismiss it."));
-            Assert.That(screen.GarrisonGrid.Slots.Select(slot => slot.IsHighlighted), Is.EqualTo([false, false, false, false, false, false]));
+            Assert.That(FormatUnitGrid(screen.GarrisonGrid), Is.EqualTo([
+                "purchase hint | purchase hint",
+                "guardian | purchase hint",
+                "purchase hint | purchase hint"
+            ]));
         }
 
         screen.CancelTargetingCommand.Execute(null);
@@ -2521,7 +2620,11 @@ public sealed class CityTabViewModelTests
         {
             Assert.That(screen.TargetedAction, Is.Null);
             Assert.That(screen.TargetingPromptText, Is.Null);
-            Assert.That(screen.GarrisonGrid.Slots.Select(slot => slot.IsHighlighted), Is.EqualTo([false, false, false, false, false, false]));
+            Assert.That(FormatUnitGrid(screen.GarrisonGrid), Is.EqualTo([
+                "purchase hint | purchase hint",
+                "woundedSoldier | purchase hint",
+                "purchase hint | purchase hint"
+            ]));
             Assert.That(screen.Game.Alert.Current, Is.EqualTo(new Alert(AlertType.Info, IconMoniker.Heal, "No units can be healed", Details: "Not enough resources")));
         }
 
@@ -2844,8 +2947,16 @@ public sealed class CityTabViewModelTests
 
         screen.DragDrop.BeginDrag(screen.InventoryTransfer.OtherInventory.Items[0].Reference);
 
-        Assert.That(screen.StackGrid.Slots.Select(slot => slot.IsHighlighted), Is.EqualTo([false, true, false, false, false, false]));
-        Assert.That(screen.GarrisonGrid.Slots.Select(slot => slot.IsHighlighted), Is.EqualTo([false, true, false, false, false, false]));
+        Assert.That(FormatUnitGrid(screen.StackGrid), Is.EqualTo([
+            "empty | empty",
+            "empty | soldier (highlighted)",
+            "empty | leader"
+        ]));
+        Assert.That(FormatUnitGrid(screen.GarrisonGrid), Is.EqualTo([
+            "purchase hint | purchase hint",
+            "garrisonSoldier (highlighted) | purchase hint",
+            "purchase hint | purchase hint"
+        ]));
 
         await screen.DragDrop.DropAsync(FindSlot(screen.GarrisonGrid, GridPosition.FrontCenter).Reference);
 
@@ -3012,7 +3123,11 @@ public sealed class CityTabViewModelTests
         {
             Assert.That(screen.TargetedAction, Is.EqualTo(CityTabViewModel.UnitActionType.LockType));
             Assert.That(screen.TargetingPromptText, Is.EqualTo("Select a unit to lock its type."));
-            Assert.That(screen.GarrisonGrid.Slots.Select(slot => slot.IsHighlighted), Is.EqualTo([true, false, false, false, false, false]));
+            Assert.That(FormatUnitGrid(screen.GarrisonGrid), Is.EqualTo([
+                "purchase hint | purchase hint",
+                "knight | purchase hint",
+                "squire (highlighted) | purchase hint"
+            ]));
         }
 
         await FindSlot(screen.GarrisonGrid, GridPosition.FrontCenter).SelectCommand.ExecuteAsync(null);
@@ -3061,7 +3176,11 @@ public sealed class CityTabViewModelTests
             Assert.That(gameViewModel.TopScreen, Is.Null);
             Assert.That(screen.TargetedAction, Is.EqualTo(CityTabViewModel.UnitActionType.LockType));
             Assert.That(screen.TargetingPromptText, Is.EqualTo("Select a unit to lock its type."));
-            Assert.That(screen.GarrisonGrid.Slots.Select(slot => slot.IsHighlighted), Is.EqualTo([false, false, false, false, false, false]));
+            Assert.That(FormatUnitGrid(screen.GarrisonGrid), Is.EqualTo([
+                "purchase hint | purchase hint",
+                "knight | purchase hint",
+                "squire | purchase hint"
+            ]));
         }
 
         screen.CancelTargetingCommand.Execute(null);

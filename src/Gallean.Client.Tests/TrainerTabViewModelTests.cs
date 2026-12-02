@@ -20,6 +20,61 @@ public sealed class TrainerTabViewModelTests
         throw new InvalidOperationException($"Slot ({position.Line}, {position.Flank}) was not found.");
     }
 
+    private static IReadOnlyList<string> FormatUnitGrid(UnitGridViewModel grid)
+    {
+        List<string> rows = [];
+
+        for (int row = 0; row < GridPosition.FlankCount; row++)
+        {
+            List<string> slots = [];
+
+            for (int column = 0; column < GridPosition.LineCount; column++)
+            {
+                foreach (UnitGridSlotViewModel slot in grid.Slots)
+                {
+                    if (slot.IsVisible && slot.Row == row && slot.Column == column)
+                    {
+                        slots.Add(FormatSlot(slot));
+                    }
+                }
+            }
+
+            rows.Add(string.Join(" | ", slots));
+        }
+
+        return rows;
+    }
+
+    private static string FormatSlot(UnitGridSlotViewModel slot)
+    {
+        string content;
+
+        if (slot.UnitId is { } unitId)
+        {
+            content = unitId.Value;
+        }
+        else if (slot.ShowsPurchaseHint)
+        {
+            content = "purchase hint";
+        }
+        else
+        {
+            content = "empty";
+        }
+
+        if (slot.IsSelected)
+        {
+            content = $"{content} (selected)";
+        }
+
+        if (slot.IsHighlighted)
+        {
+            content = $"{content} (highlighted)";
+        }
+
+        return content;
+    }
+
     private static string FormatPrice(OfferPriceViewModel price)
     {
         List<string> items = [];
@@ -138,7 +193,11 @@ public sealed class TrainerTabViewModelTests
         TrainerTabViewModel screen = Assert.IsOfType<TrainerTabViewModel>(management.Tabs[0]);
 
         Assert.That(screen.Offer, Is.Null);
-        Assert.That(screen.Stack.UnitGrid.Slots.Select(slot => slot.IsHighlighted), Is.EqualTo([false, true, false, false, false, false]));
+        Assert.That(FormatUnitGrid(screen.Stack.UnitGrid), Is.EqualTo([
+            "empty | empty",
+            "empty | soldier (highlighted)",
+            "empty | leader"
+        ]));
 
         await FindSlot(screen.Stack.UnitGrid, GridPosition.FrontCenter).SelectCommand.ExecuteAsync(null);
 
@@ -163,7 +222,11 @@ public sealed class TrainerTabViewModelTests
         Assert.That(FormatInspectedUnit(Assert.NotNull(screen.InspectedUnit)), Is.EqualTo("unit-event-portrait/soldier | name |  | 999 / 1000 + 0 | 999/1000 | maximum False | pending True"));
         Assert.That(management.PlayerResources, Is.EqualTo(new ResourceSetViewModel(new WorldResourceSet(605, 0, 0, 25, 0, 0), new WorldResourceSet(1100, 0, 0, 25, 0, 0), ResourceSetProjection.Gold)));
         Assert.That(FormatOffer(Assert.NotNull(screen.Offer)), Is.EqualTo("name | Level 1 |  | 0 gold | Train | unavailable: This unit is already trained and will upgrade at the end of its next battle. | disabled"));
-        Assert.That(screen.Stack.UnitGrid.Slots.Select(slot => slot.IsHighlighted), Is.EqualTo([false, false, false, false, false, false]));
+        Assert.That(FormatUnitGrid(screen.Stack.UnitGrid), Is.EqualTo([
+            "empty | empty",
+            "empty | soldier (selected)",
+            "empty | leader"
+        ]));
         Assert.That(screen.Game.Alert.Current, Is.EqualTo(new Alert(AlertType.Info, IconMoniker.Experience, "Unit trained", "name")));
     }
 

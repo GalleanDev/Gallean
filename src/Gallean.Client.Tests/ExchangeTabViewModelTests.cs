@@ -20,6 +20,61 @@ public sealed class ExchangeTabViewModelTests
         throw new InvalidOperationException($"Slot ({position.Line}, {position.Flank}) was not found.");
     }
 
+    private static IReadOnlyList<string> FormatUnitGrid(UnitGridViewModel grid)
+    {
+        List<string> rows = [];
+
+        for (int row = 0; row < GridPosition.FlankCount; row++)
+        {
+            List<string> slots = [];
+
+            for (int column = 0; column < GridPosition.LineCount; column++)
+            {
+                foreach (UnitGridSlotViewModel slot in grid.Slots)
+                {
+                    if (slot.IsVisible && slot.Row == row && slot.Column == column)
+                    {
+                        slots.Add(FormatSlot(slot));
+                    }
+                }
+            }
+
+            rows.Add(string.Join(" | ", slots));
+        }
+
+        return rows;
+    }
+
+    private static string FormatSlot(UnitGridSlotViewModel slot)
+    {
+        string content;
+
+        if (slot.UnitId is { } unitId)
+        {
+            content = unitId.Value;
+        }
+        else if (slot.ShowsPurchaseHint)
+        {
+            content = "purchase hint";
+        }
+        else
+        {
+            content = "empty";
+        }
+
+        if (slot.IsSelected)
+        {
+            content = $"{content} (selected)";
+        }
+
+        if (slot.IsHighlighted)
+        {
+            content = $"{content} (highlighted)";
+        }
+
+        return content;
+    }
+
     [Test]
     public async Task UnitToOtherStackTest()
     {
@@ -84,8 +139,16 @@ public sealed class ExchangeTabViewModelTests
 
         screen.DragDrop.BeginDrag(source.Reference);
 
-        Assert.That(screen.StackGrid.Slots.Select(slot => slot.IsHighlighted), Is.EqualTo([true, false, true, true, true, true]));
-        Assert.That(screen.OtherStackGrid.Slots.Select(slot => slot.IsHighlighted), Is.EqualTo([false, true, true, true, true, true]));
+        Assert.That(FormatUnitGrid(screen.StackGrid), Is.EqualTo([
+            "empty (highlighted) | empty (highlighted)",
+            "empty (highlighted) | soldier",
+            "empty (highlighted) | leader (highlighted)"
+        ]));
+        Assert.That(FormatUnitGrid(screen.OtherStackGrid), Is.EqualTo([
+            "empty (highlighted) | empty (highlighted)",
+            "empty (highlighted) | empty (highlighted)",
+            "otherLeader | empty (highlighted)"
+        ]));
 
         await screen.DragDrop.DropAsync(target.Reference);
 
@@ -925,8 +988,16 @@ public sealed class ExchangeTabViewModelTests
 
         screen.DragDrop.BeginDrag(screen.InventoryTransfer.OtherInventory.Items[0].Reference);
 
-        Assert.That(screen.StackGrid.Slots.Select(slot => slot.IsHighlighted), Is.EqualTo([false, false, false, false, false, false]));
-        Assert.That(screen.OtherStackGrid.Slots.Select(slot => slot.IsHighlighted), Is.EqualTo([false, true, false, false, false, false]));
+        Assert.That(FormatUnitGrid(screen.StackGrid), Is.EqualTo([
+            "empty | empty",
+            "empty | soldier",
+            "empty | leader"
+        ]));
+        Assert.That(FormatUnitGrid(screen.OtherStackGrid), Is.EqualTo([
+            "empty | empty",
+            "otherSoldier (highlighted) | empty",
+            "otherLeader | empty"
+        ]));
 
         await screen.DragDrop.DropAsync(FindSlot(screen.OtherStackGrid, GridPosition.FrontCenter).Reference);
 
@@ -1026,8 +1097,16 @@ public sealed class ExchangeTabViewModelTests
 
         screen.DragDrop.BeginDrag(screen.InventoryTransfer.OtherInventory.Items[0].Reference);
 
-        Assert.That(screen.StackGrid.Slots.Select(slot => slot.IsHighlighted), Is.EqualTo([false, true, false, false, false, false]));
-        Assert.That(screen.OtherStackGrid.Slots.Select(slot => slot.IsHighlighted), Is.EqualTo([false, false, false, false, false, false]));
+        Assert.That(FormatUnitGrid(screen.StackGrid), Is.EqualTo([
+            "empty | empty",
+            "empty | soldier (highlighted)",
+            "empty | leader"
+        ]));
+        Assert.That(FormatUnitGrid(screen.OtherStackGrid), Is.EqualTo([
+            "empty | empty",
+            "otherSoldier | empty",
+            "otherLeader | empty"
+        ]));
 
         await screen.DragDrop.DropAsync(FindSlot(screen.StackGrid, GridPosition.FrontCenter).Reference);
 

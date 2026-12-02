@@ -21,6 +21,61 @@ public sealed class StackTabViewModelTests
         throw new InvalidOperationException($"Slot ({position.Line}, {position.Flank}) was not found.");
     }
 
+    private static IReadOnlyList<string> FormatUnitGrid(UnitGridViewModel grid)
+    {
+        List<string> rows = [];
+
+        for (int row = 0; row < GridPosition.FlankCount; row++)
+        {
+            List<string> slots = [];
+
+            for (int column = 0; column < GridPosition.LineCount; column++)
+            {
+                foreach (UnitGridSlotViewModel slot in grid.Slots)
+                {
+                    if (slot.IsVisible && slot.Row == row && slot.Column == column)
+                    {
+                        slots.Add(FormatSlot(slot));
+                    }
+                }
+            }
+
+            rows.Add(string.Join(" | ", slots));
+        }
+
+        return rows;
+    }
+
+    private static string FormatSlot(UnitGridSlotViewModel slot)
+    {
+        string content;
+
+        if (slot.UnitId is { } unitId)
+        {
+            content = unitId.Value;
+        }
+        else if (slot.ShowsPurchaseHint)
+        {
+            content = "purchase hint";
+        }
+        else
+        {
+            content = "empty";
+        }
+
+        if (slot.IsSelected)
+        {
+            content = $"{content} (selected)";
+        }
+
+        if (slot.IsHighlighted)
+        {
+            content = $"{content} (highlighted)";
+        }
+
+        return content;
+    }
+
     private static LeaderEquipmentSlotViewModel FindEquipmentSlot(StackTabViewModel screen, LeaderEquipmentSlot slot)
     {
         foreach (LeaderEquipmentSlotViewModel candidate in screen.Equipment.Slots)
@@ -153,7 +208,11 @@ public sealed class StackTabViewModelTests
 
         screen.DragDrop.BeginDrag(source.Reference);
 
-        Assert.That(screen.UnitGrid.Slots.Select(slot => slot.IsHighlighted), Is.EqualTo([true, false, true, true, true, true]));
+        Assert.That(FormatUnitGrid(screen.UnitGrid), Is.EqualTo([
+            "empty (highlighted) | empty (highlighted)",
+            "empty (highlighted) | soldier",
+            "empty (highlighted) | leader (highlighted)"
+        ]));
 
         await screen.DragDrop.DropAsync(target.Reference);
 
@@ -1644,12 +1703,20 @@ public sealed class StackTabViewModelTests
 
         await FindSlot(screen.UnitGrid, GridPosition.FrontCenter).SelectCommand.ExecuteAsync(null);
 
-        Assert.That(screen.UnitGrid.Slots.Select(slot => slot.IsSelected), Is.EqualTo([false, true, false, false, false, false]));
+        Assert.That(FormatUnitGrid(screen.UnitGrid), Is.EqualTo([
+            "empty | empty",
+            "empty | soldier (selected)",
+            "empty | leader"
+        ]));
         Assert.That(changes, Is.Empty);
 
         await FindSlot(screen.UnitGrid, GridPosition.FrontCenter).SelectCommand.ExecuteAsync(null);
 
-        Assert.That(screen.UnitGrid.Slots.Select(slot => slot.IsSelected), Is.EqualTo([false, true, false, false, false, false]));
+        Assert.That(FormatUnitGrid(screen.UnitGrid), Is.EqualTo([
+            "empty | empty",
+            "empty | soldier (selected)",
+            "empty | leader"
+        ]));
         Assert.That(changes, Is.Empty);
     }
 
@@ -4740,7 +4807,11 @@ public sealed class StackTabViewModelTests
         {
             Assert.That(screen.TargetedAction, Is.EqualTo(StackTabViewModel.UnitActionType.Dismiss));
             Assert.That(screen.TargetingPromptText, Is.EqualTo("Select a unit to dismiss it."));
-            Assert.That(screen.UnitGrid.Slots.Select(slot => slot.IsHighlighted), Is.EqualTo([false, true, false, false, false, false]));
+            Assert.That(FormatUnitGrid(screen.UnitGrid), Is.EqualTo([
+                "empty | empty",
+                "empty | soldier (highlighted)",
+                "empty | leader"
+            ]));
         }
 
         await FindSlot(screen.UnitGrid, GridPosition.FrontBottom).SelectCommand.ExecuteAsync(null);
@@ -4778,7 +4849,11 @@ public sealed class StackTabViewModelTests
         {
             Assert.That(gameViewModel.TopScreen, Is.Null);
             Assert.That(screen.TargetedAction, Is.EqualTo(StackTabViewModel.UnitActionType.Dismiss));
-            Assert.That(screen.UnitGrid.Slots.Select(slot => slot.IsHighlighted), Is.EqualTo([false, false, false, false, false, false]));
+            Assert.That(FormatUnitGrid(screen.UnitGrid), Is.EqualTo([
+                "empty | empty",
+                "empty | empty",
+                "empty | leader"
+            ]));
         }
 
         screen.CancelTargetingCommand.Execute(null);
@@ -4857,7 +4932,11 @@ public sealed class StackTabViewModelTests
         {
             Assert.That(screen.TargetedAction, Is.EqualTo(StackTabViewModel.UnitActionType.LockType));
             Assert.That(screen.TargetingPromptText, Is.EqualTo("Select a unit to lock its type."));
-            Assert.That(screen.UnitGrid.Slots.Select(slot => slot.IsHighlighted), Is.EqualTo([false, true, false, false, false, false]));
+            Assert.That(FormatUnitGrid(screen.UnitGrid), Is.EqualTo([
+                "empty | empty",
+                "empty | squire (highlighted)",
+                "empty | leader"
+            ]));
         }
 
         await FindSlot(screen.UnitGrid, GridPosition.FrontBottom).SelectCommand.ExecuteAsync(null);
@@ -4904,7 +4983,11 @@ public sealed class StackTabViewModelTests
         {
             Assert.That(gameViewModel.TopScreen, Is.Null);
             Assert.That(screen.TargetedAction, Is.EqualTo(StackTabViewModel.UnitActionType.LockType));
-            Assert.That(screen.UnitGrid.Slots.Select(slot => slot.IsHighlighted), Is.EqualTo([false, false, false, false, false, false]));
+            Assert.That(FormatUnitGrid(screen.UnitGrid), Is.EqualTo([
+                "empty | empty",
+                "empty | squire",
+                "empty | leader"
+            ]));
         }
 
         screen.CancelTargetingCommand.Execute(null);
