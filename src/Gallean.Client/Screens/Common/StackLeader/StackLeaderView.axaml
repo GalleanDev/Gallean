@@ -20,7 +20,9 @@
       </Panel>
     </Viewbox>
 
-    <local:OutlinedTextBlock Grid.Row="1" Margin="0,6,0,0" Text="{Binding Title}" Classes="object-name title" TextTrimming="CharacterEllipsis" />
+    <Button Grid.Row="1" Margin="0,6,0,0" Classes="leader-name" Command="{Binding Screen.RenameLeaderCommand}" CommandParameter="{Binding}" HorizontalAlignment="Center">
+      <local:OutlinedTextBlock Text="{Binding Title}" Classes="object-name title" TextTrimming="CharacterEllipsis" />
+    </Button>
 
     <local:OrnamentDivider Grid.Row="2" Margin="0,6,0,0" Classes="section" />
 

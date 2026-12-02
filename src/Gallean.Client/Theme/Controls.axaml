@@ -694,6 +694,19 @@
     <Setter Property="Opacity" Value="0.9" />
   </Style>
 
+  <Style Selector="Button.leader-name">
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="FocusAdorner" Value="{x:Null}" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <ContentPresenter Background="Transparent" Content="{TemplateBinding Content}" Padding="{TemplateBinding Padding}" />
+      </ControlTemplate>
+    </Setter>
+  </Style>
+  <Style Selector="Button.leader-name:pointerover local|OutlinedTextBlock">
+    <Setter Property="Foreground" Value="{StaticResource AccentLightBrush}" />
+  </Style>
+
   <Style Selector="local|PlateChrome.icon-button">
     <Setter Property="Shape" Value="Octagon" />
     <Setter Property="Fill" Value="{StaticResource PlateFaceGradientBrush}" />

@@ -6,6 +6,8 @@ namespace Gallean.Client;
 
 internal sealed partial class ManagementScreenViewModel : AbstractGameScreenViewModel
 {
+    private const int MaxLeaderNameLength = 20;
+
     public ManagementScreenViewModel(
         GameModel gameModel,
         GameViewModel gameViewModel,
@@ -254,6 +256,28 @@ internal sealed partial class ManagementScreenViewModel : AbstractGameScreenView
         {
             exchange.IsHighlighted = isExchanging && !exchange.IsSelected;
         }
+    }
+
+    [RelayCommand]
+    private void RenameLeader(StackLeaderViewModel? leader)
+    {
+        if (leader is not null)
+        {
+            WorldStackId stackId = leader.StackId;
+
+            Game.OpenScreen(new TextPromptViewModel(
+                TrSpans("Hero name"),
+                Tr("Enter a new name for your hero."),
+                leader.Title,
+                Tr("Hero name"),
+                MaxLeaderNameLength,
+                name => RenameLeaderConfirmedAsync(stackId, name)));
+        }
+    }
+
+    private async Task RenameLeaderConfirmedAsync(WorldStackId stackId, string name)
+    {
+        await TryDispatchWorldActionAsync(new WorldRenameLeaderCommand(stackId, name));
     }
 
     [RelayCommand(CanExecute = nameof(CanSelectPreviousTab))]

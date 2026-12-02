@@ -4,6 +4,8 @@ using Gallean.Engine;
 namespace Gallean.Client;
 
 internal sealed record StackLeaderViewModel(
+    ManagementScreenViewModel Screen,
+    WorldStackId StackId,
     AssetSpriteKey.UnitEventPortrait PortraitKey,
     string Title,
     IReadOnlyList<StatRowViewModel> Stats,
@@ -23,13 +25,16 @@ internal sealed record StackLeaderViewModel(
             return true;
         }
 
-        return PortraitKey == other.PortraitKey &&
+        return ReferenceEquals(Screen, other.Screen) &&
+               StackId == other.StackId &&
+               PortraitKey == other.PortraitKey &&
                Title == other.Title &&
                Stats.SequenceEqual(other.Stats) &&
                Details == other.Details;
     }
 
     public static StackLeaderViewModel Create(
+        ManagementScreenViewModel screen,
         WorldStack stack,
         WorldGetStackInfoCommand.Result stackInfo,
         WorldPlayer owner,
@@ -50,6 +55,8 @@ internal sealed record StackLeaderViewModel(
         ];
 
         return new StackLeaderViewModel(
+            screen,
+            stack.Id,
             new AssetSpriteKey.UnitEventPortrait(ScenarioEventPortraitId.Unit(leader.Leader.DefinitionId)),
             UnitNameResolver.Resolve(leader.Leader, definitions, texts),
             rows,
@@ -60,6 +67,8 @@ internal sealed record StackLeaderViewModel(
     {
         HashCode hash = new();
 
+        hash.Add(Screen);
+        hash.Add(StackId);
         hash.Add(PortraitKey);
         hash.Add(Title);
         hash.AddSequence(Stats);

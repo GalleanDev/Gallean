@@ -411,6 +411,8 @@ public sealed class ExchangeTabViewModelTests
 
         Assert.That(screen.TabHeader, Is.EqualTo("Exchange: name"));
         Assert.That(screen.Leader, Is.EqualTo(new StackLeaderViewModel(
+            management,
+            stack.Id,
             new AssetSpriteKey.UnitEventPortrait(ScenarioEventPortraitId.Unit(leaderDefinition.Id)),
             "name",
             [
@@ -450,6 +452,8 @@ public sealed class ExchangeTabViewModelTests
                 Summons: null,
                 GrantedWards: null))));
         Assert.That(screen.OtherLeader, Is.EqualTo(new StackLeaderViewModel(
+            management,
+            otherStack.Id,
             new AssetSpriteKey.UnitEventPortrait(ScenarioEventPortraitId.Unit(leaderDefinition.Id)),
             "name",
             [
@@ -1038,5 +1042,83 @@ public sealed class ExchangeTabViewModelTests
         }));
         Assert.That(session.World.State.Stacks[otherStack.Id], Is.EqualTo(otherStack with { Inventory = WorldInventory.Empty }));
         Assert.That(screen.Game.Alert.Current, Is.Null);
+    }
+
+    [Test]
+    public async Task RenameOtherLeaderTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(8, 8);
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Human, map);
+
+        UnitDefinition leaderDefinition = TestHelpers.SimpleLeaderDefinition(
+            TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
+            movementPoints: 20, leadership: 3);
+
+        WorldUnit leader = new(new WorldUnitId("leader"), leaderDefinition.Id, 100, 0, leaderDefinition.Level, [], null, false);
+        WorldUnit otherLeader = new(new WorldUnitId("otherLeader"), leaderDefinition.Id, 100, 0, leaderDefinition.Level, [], null, false);
+        IGameDefinitionProvider stackDefinitions = new TestGameDefinitionProviderBuilder()
+            .AddUnit(leaderDefinition)
+            .Build();
+
+        WorldStack stack = TestHelpers.SimpleStack(
+            new WorldStackId("Virgile"),
+            player.Id,
+            new WorldPosition(4, 4),
+            TestHelpers.StackUnitGrid(stackDefinitions, [(leader, GridPosition.FrontBottom)]),
+            movementPoints: 20);
+
+        WorldStack otherStack = TestHelpers.SimpleStack(
+            new WorldStackId("Hugin"),
+            player.Id,
+            new WorldPosition(5, 4),
+            TestHelpers.StackUnitGrid(stackDefinitions, [(otherLeader, GridPosition.FrontBottom)]),
+            movementPoints: 20);
+
+        (GameSession session, _) = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithDefinition(leaderDefinition)
+            .WithStack(stack)
+            .WithStack(otherStack)
+            .WithSubrace(TestHelpers.NeutralSubrace)
+            .BuildSession();
+
+        session.World.DispatchCommand(new WorldStartGameCommand());
+
+        GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
+        GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
+        ManagementScreenViewModel management = new(gameModel, gameViewModel, ScreenMusic.Keep, null, owner => [new ExchangeTabViewModel(gameModel, gameViewModel, owner, stack.Id, otherStack.Id)]);
+        ExchangeTabViewModel screen = Assert.IsOfType<ExchangeTabViewModel>(management.Tabs[0]);
+
+        management.RenameLeaderCommand.Execute(screen.OtherLeader);
+
+        TextPromptViewModel prompt = Assert.IsOfType<TextPromptViewModel>(gameViewModel.TopScreen);
+
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(prompt.Title, Is.EqualTo(new TextSpans([new TextSpan("Hero name", TextStyle.None)])));
+            Assert.That(prompt.Message, Is.EqualTo("Enter a new name for your hero."));
+            Assert.That(prompt.Text, Is.EqualTo("name"));
+            Assert.That(prompt.MaxLength, Is.EqualTo(20));
+        }
+
+        prompt.Text = "Ardobert";
+
+        await prompt.ConfirmCommand.ExecuteAsync(null);
+
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(session.World.State.Stacks[stack.Id], Is.EqualTo(stack));
+            Assert.That(session.World.State.Stacks[otherStack.Id], Is.EqualTo(otherStack with
+            {
+                Units = TestHelpers.StackUnitGrid(stackDefinitions, [(otherLeader with { Name = new LiteralUnitName("Ardobert") }, GridPosition.FrontBottom)])
+            }));
+            Assert.That(gameViewModel.TopScreen, Is.Null);
+            Assert.That(screen.Game.Alert.Current, Is.Null);
+            Assert.That(screen.StackGridTitle, Is.EqualTo("name's party"));
+            Assert.That(screen.OtherStackGridTitle, Is.EqualTo("Ardobert's party"));
+        }
     }
 }

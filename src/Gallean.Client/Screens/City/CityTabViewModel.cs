@@ -967,7 +967,7 @@ internal sealed partial class CityTabViewModel
         if (visitingStack is not null)
         {
             StackLeaderViewModel leader = StackLeaderViewModel.Create(
-                visitingStack, stackInfo, WorldState.Players[visitingStack.OwnerId], GameModel.Definitions, GameModel.Texts, GameModel.Stats);
+                Screen, visitingStack, stackInfo, WorldState.Players[visitingStack.OwnerId], GameModel.Definitions, GameModel.Texts, GameModel.Stats);
 
             Leader = leader;
             StackGridTitle = Tr("{0}'s party", leader.Title);

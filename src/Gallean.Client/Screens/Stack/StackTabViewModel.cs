@@ -13,8 +13,6 @@ internal abstract partial class StackTabViewModel
         LockType
     }
 
-    private const int MaxLeaderNameLength = 20;
-
     private readonly UnitGridSelectionViewModel unitSelection;
     private WorldStack? currentStack;
     private WorldGetStackInfoCommand.Result stackInfo = new([], OccupiedLeadership: 0, TotalLeadership: 0);
@@ -297,7 +295,7 @@ internal abstract partial class StackTabViewModel
         Inventory.Update(stack.Inventory, WorldState.Players[ViewPlayerId].Resources, IsInventoryDropTarget(stack, dragged));
 
         StackLeaderViewModel leader = StackLeaderViewModel.Create(
-            stack, stackInfo, WorldState.Players[stack.OwnerId], GameModel.Definitions, GameModel.Texts, GameModel.Stats);
+            Screen, stack, stackInfo, WorldState.Players[stack.OwnerId], GameModel.Definitions, GameModel.Texts, GameModel.Stats);
 
         Leader = leader;
         StackGridTitle = Tr("{0}'s party", leader.Title);
@@ -732,28 +730,6 @@ internal abstract partial class StackTabViewModel
         }
 
         RefreshView();
-    }
-
-    [RelayCommand]
-    private void RenameLeader()
-    {
-        if (currentStack is not null && Leader is not null)
-        {
-            WorldStackId stackId = currentStack.Id;
-
-            Game.OpenScreen(new TextPromptViewModel(
-                TrSpans("Hero name"),
-                Tr("Enter a new name for your hero."),
-                Leader.Title,
-                Tr("Hero name"),
-                MaxLeaderNameLength,
-                name => RenameLeaderConfirmedAsync(stackId, name)));
-        }
-    }
-
-    private async Task RenameLeaderConfirmedAsync(WorldStackId stackId, string name)
-    {
-        await TryDispatchWorldActionAsync(new WorldRenameLeaderCommand(stackId, name));
     }
 
     [RelayCommand(CanExecute = nameof(CanOpenSpellItems))]

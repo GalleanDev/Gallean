@@ -771,6 +771,8 @@ public sealed class StackTabViewModelTests
         using (Assert.EnterMultipleScope())
         {
             Assert.That(screen.Leader, Is.EqualTo(new StackLeaderViewModel(
+                management,
+                stack.Id,
                 new AssetSpriteKey.UnitEventPortrait(new ScenarioEventPortraitId("leader")),
                 "name",
                 [
@@ -880,6 +882,8 @@ public sealed class StackTabViewModelTests
         MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tabs[0]);
 
         Assert.That(screen.Leader, Is.EqualTo(new StackLeaderViewModel(
+            management,
+            stack.Id,
             new AssetSpriteKey.UnitEventPortrait(new ScenarioEventPortraitId("leader")),
             "name",
             [
@@ -3970,6 +3974,8 @@ public sealed class StackTabViewModelTests
         MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tabs[0]);
 
         Assert.That(screen.Leader, Is.EqualTo(new StackLeaderViewModel(
+            management,
+            stack.Id,
             new AssetSpriteKey.UnitEventPortrait(new ScenarioEventPortraitId("leader")),
             "name",
             [
@@ -4286,7 +4292,7 @@ public sealed class StackTabViewModelTests
         ManagementScreenViewModel management = new(gameModel, gameViewModel, ScreenMusic.Keep, null, owner => [new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id)]);
         MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tabs[0]);
 
-        screen.RenameLeaderCommand.Execute(null);
+        management.RenameLeaderCommand.Execute(screen.Leader);
 
         TextPromptViewModel prompt = Assert.IsOfType<TextPromptViewModel>(gameViewModel.TopScreen);
 
@@ -4319,7 +4325,7 @@ public sealed class StackTabViewModelTests
             Assert.That(screen.StackGridTitle, Is.EqualTo("Ardobert's party"));
         }
 
-        screen.RenameLeaderCommand.Execute(null);
+        management.RenameLeaderCommand.Execute(screen.Leader);
 
         TextPromptViewModel emptyPrompt = Assert.IsOfType<TextPromptViewModel>(gameViewModel.TopScreen);
 
@@ -4377,7 +4383,7 @@ public sealed class StackTabViewModelTests
         ManagementScreenViewModel management = new(gameModel, gameViewModel, ScreenMusic.Keep, null, owner => [new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id)]);
         MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tabs[0]);
 
-        screen.RenameLeaderCommand.Execute(null);
+        management.RenameLeaderCommand.Execute(screen.Leader);
 
         TextPromptViewModel prompt = Assert.IsOfType<TextPromptViewModel>(gameViewModel.TopScreen);
 
@@ -4393,7 +4399,7 @@ public sealed class StackTabViewModelTests
             Assert.That(screen.StackGridTitle, Is.EqualTo("Guardian of the Lost Knowledge's party"));
         }
 
-        screen.RenameLeaderCommand.Execute(null);
+        management.RenameLeaderCommand.Execute(screen.Leader);
 
         TextPromptViewModel shortPrompt = Assert.IsOfType<TextPromptViewModel>(gameViewModel.TopScreen);
 
@@ -4965,6 +4971,8 @@ public sealed class StackTabViewModelTests
         MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tabs[0]);
 
         Assert.That(screen.Leader, Is.EqualTo(new StackLeaderViewModel(
+            management,
+            stack.Id,
             new AssetSpriteKey.UnitEventPortrait(new ScenarioEventPortraitId("leader")),
             "name",
             [
