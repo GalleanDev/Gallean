@@ -51,7 +51,16 @@
           ColumnDefinitions="440,56,440"
           RowDefinitions="Auto,Auto,Auto,*,Auto">
 
-      <local:OutlinedTextBlock Grid.Row="0" Grid.Column="0" Text="{local:Text 'New quest'}" Classes="h1" Foreground="{StaticResource ScenarioSelectAccentBrush}" />
+      <local:AnimatedTextBlock Grid.Row="0"
+                               Grid.Column="0"
+                               Text="{local:Text 'New quest'}"
+                               Classes="h1"
+                               Foreground="{StaticResource ScenarioSelectAccentBrush}"
+                               HorizontalAlignment="Left"
+                               Reveal="{x:Static local:AnimatedTextReveal.SmokeGlyphs}"
+                               SmokeColor="{x:Static local:Theme+ScenarioSelect.SmokeColor}"
+                               IsSkippable="False"
+                               RevealDelay="0:0:0.2" />
 
       <Border Grid.Row="1"
               Grid.Column="0"
