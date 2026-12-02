@@ -65,6 +65,11 @@ public sealed record WorldGetMercenaryInfoCommand(
             return CommandResult.Fail(WorldCommandError.StackNotAtSite);
         }
 
+        if (ThiefCalculator.IsThief(stack, context.Definitions))
+        {
+            return CommandResult.Fail(WorldCommandError.ThiefSiteVisitForbidden);
+        }
+
         ImmutableArray<Mercenary>.Builder mercenaries = ImmutableArray.CreateBuilder<Mercenary>(mercenarySite.Units.Length);
 
         foreach (WorldMercenaryUnit mercenaryUnit in mercenarySite.Units)

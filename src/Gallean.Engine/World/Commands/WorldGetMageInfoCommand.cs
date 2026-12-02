@@ -64,6 +64,11 @@ public sealed record WorldGetMageInfoCommand(
             return CommandResult.Fail(WorldCommandError.StackNotAtSite);
         }
 
+        if (ThiefCalculator.IsThief(stack, context.Definitions))
+        {
+            return CommandResult.Fail(WorldCommandError.ThiefSiteVisitForbidden);
+        }
+
         ImmutableArray<Spell>.Builder spells = ImmutableArray.CreateBuilder<Spell>(mageSite.Spells.Length);
 
         foreach (WorldSpellDefinitionId spellId in mageSite.Spells)

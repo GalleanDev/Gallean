@@ -58,6 +58,11 @@ public sealed record WorldGetTrainerInfoCommand(WorldStackId StackId) : IWorldCo
             return CommandResult.Fail(WorldCommandError.StackNotAtTrainer);
         }
 
+        if (ThiefCalculator.IsThief(stack, context.Definitions))
+        {
+            return CommandResult.Fail(WorldCommandError.ThiefSiteVisitForbidden);
+        }
+
         ImmutableArray<TrainingUnit>.Builder units = ImmutableArray.CreateBuilder<TrainingUnit>();
 
         foreach ((WorldUnit unit, GridPosition _) in stack.Units.GetUnits())

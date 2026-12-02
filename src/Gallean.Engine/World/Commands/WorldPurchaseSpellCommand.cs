@@ -33,6 +33,11 @@ public sealed record WorldPurchaseSpellCommand(
             return WorldCommandResult.Fail(WorldCommandError.StackNotAtSite);
         }
 
+        if (ThiefCalculator.IsThief(stack, context.Definitions))
+        {
+            return WorldCommandResult.Fail(WorldCommandError.ThiefSiteVisitForbidden);
+        }
+
         MageSiteCalculator.PurchaseInfo purchase =
             MageSiteCalculator.GetPurchaseInfo(mageSite, stack, player, SpellId, context);
 

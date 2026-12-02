@@ -43,9 +43,11 @@ internal static partial class PathTraversalCalculator
             {
                 Encounter encounter;
 
-                if (profile.IsThief && ThiefCalculator.ResolveTarget(state, context, stack.OwnerId, position) is not null)
+                if (profile.IsThief)
                 {
-                    encounter = new Encounter.Thief(traverseSite.Entrance, canBegin);
+                    ThiefTarget? target = ThiefCalculator.ResolveTarget(state, context, stack.OwnerId, position);
+
+                    encounter = new Encounter.Thief(traverseSite.Entrance, canBegin && target is not null);
                 }
                 else
                 {

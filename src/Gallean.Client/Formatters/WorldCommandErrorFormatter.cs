@@ -99,6 +99,7 @@ internal static class WorldCommandErrorFormatter
             WorldCommandError.ThiefActionNotAllowed => Tr("This thief action is not available to your lord"),
             WorldCommandError.ThiefLeaderRequired => Tr("Only a thief can perform this action"),
             WorldCommandError.ThiefNothingToSteal => Tr("There is nothing to steal"),
+            WorldCommandError.ThiefSiteVisitForbidden => Tr("No action can be performed against this site"),
             WorldCommandError.ThiefTargetAlreadyKnown => Tr("You already have information about this target"),
             WorldCommandError.ThiefTargetInvalid => Tr("This action cannot be performed on that target"),
             WorldCommandError.UnitAlreadyTrained => Tr("The unit is already trained and will upgrade at the end of its next battle"),

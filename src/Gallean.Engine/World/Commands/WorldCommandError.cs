@@ -93,6 +93,7 @@ public enum WorldCommandError
     ThiefActionNotAllowed,
     ThiefLeaderRequired,
     ThiefNothingToSteal,
+    ThiefSiteVisitForbidden,
     ThiefTargetAlreadyKnown,
     ThiefTargetInvalid,
     UnitAlreadyTrained,

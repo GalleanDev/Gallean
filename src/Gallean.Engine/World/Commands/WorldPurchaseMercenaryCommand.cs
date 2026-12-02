@@ -33,6 +33,11 @@ public sealed record WorldPurchaseMercenaryCommand(
             return WorldCommandResult.Fail(WorldCommandError.StackNotAtSite);
         }
 
+        if (ThiefCalculator.IsThief(stack, context.Definitions))
+        {
+            return WorldCommandResult.Fail(WorldCommandError.ThiefSiteVisitForbidden);
+        }
+
         if (!UnitGrid<WorldUnit>.IsValidPosition(Position))
         {
             return WorldCommandResult.Fail(WorldCommandError.InvalidUnitPosition);

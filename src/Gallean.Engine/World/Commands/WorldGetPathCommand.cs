@@ -77,7 +77,7 @@ public sealed partial record WorldGetPathCommand(
         {
             return new WorldPathEncounter.Thief(TargetPosition);
         }
-        else if (site is not null)
+        else if (site is not null && !profile.IsThief)
         {
             return new WorldPathEncounter.Site(site.Id);
         }

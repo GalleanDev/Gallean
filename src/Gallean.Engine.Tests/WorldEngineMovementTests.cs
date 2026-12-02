@@ -4515,4 +4515,156 @@ public sealed class WorldEngineMovementTests
             new WorldMoveStackCommand(stack.Id, site.Entrance, AvoidBattles: false),
             []);
     }
+
+    [Test]
+    public void GetPathToMercenarySiteAsThiefTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(7, 7);
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map);
+        UnitDefinition thief = TestHelpers.SimpleThiefDefinition();
+        WorldStack stack = TestHelpers.SimpleStack(
+            new WorldStackId("thief"),
+            player.Id,
+            new WorldPosition(6, 4),
+            TestHelpers.SingleUnitGrid(new WorldUnitId("thief"), thief),
+            movementPoints: 20);
+        WorldMercenarySite site = new(
+            new WorldSiteId("site"),
+            new WorldFootprint(new WorldPosition(2, 2), 3, 3),
+            Variant: new WorldObjectVariant(0),
+            TitleTextId: new ScenarioTextId("Title"),
+            GreetingTextId: new ScenarioTextId("Greeting"),
+            Units: [],
+            VisitorIds: [],
+            AiPriority: 3);
+
+        WorldEngine engine = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(thief)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithSubrace(TestHelpers.NeutralSubrace)
+            .WithStack(stack)
+            .WithSite(site)
+            .Build();
+
+        _ = engine.DispatchCommand(new WorldStartGameCommand());
+
+        WorldGetPathCommand.Result result = engine.CheckCommand(
+            new WorldGetPathCommand(stack.Id, site.Entrance, AvoidBattles: false),
+            []);
+
+        Assert.That(result, Is.EqualTo(new WorldGetPathCommand.Result(
+            new WorldPath(
+            [
+                new WorldPathSegment(new WorldPosition(6, 4), new WorldPosition(5, 3), 2, Turn: 0)
+            ]),
+            new WorldPath(
+            [
+                new WorldPathSegment(new WorldPosition(5, 3), new WorldPosition(4, 4), 0, Turn: 0)
+            ]),
+            null)));
+    }
+
+    [Test]
+    public void ThiefApproachMercenarySiteTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(7, 7);
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map);
+        UnitDefinition thief = TestHelpers.SimpleThiefDefinition();
+        WorldStack stack = TestHelpers.SimpleStack(
+            new WorldStackId("thief"),
+            player.Id,
+            new WorldPosition(6, 4),
+            TestHelpers.SingleUnitGrid(new WorldUnitId("thief"), thief),
+            movementPoints: 20);
+        WorldMercenarySite site = new(
+            new WorldSiteId("site"),
+            new WorldFootprint(new WorldPosition(2, 2), 3, 3),
+            Variant: new WorldObjectVariant(0),
+            TitleTextId: new ScenarioTextId("Title"),
+            GreetingTextId: new ScenarioTextId("Greeting"),
+            Units: [],
+            VisitorIds: [],
+            AiPriority: 3);
+
+        WorldEngine engine = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(thief)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithSubrace(TestHelpers.NeutralSubrace)
+            .WithStack(stack)
+            .WithSite(site)
+            .Build();
+
+        _ = engine.DispatchCommand(new WorldStartGameCommand());
+
+        engine.CheckCommand(
+            new WorldMoveStackCommand(stack.Id, site.Entrance, AvoidBattles: false),
+            [
+                new WorldStackMovingEvent(stack.Id, new WorldPosition(6, 4), new WorldPosition(5, 3), WorldStackDirection.North, 18, [], null),
+                new WorldStackMovedEvent(stack.Id, new WorldPosition(6, 4), new WorldPosition(5, 3), WorldStackDirection.North, 18, [], null)
+            ]);
+
+        Assert.That(engine.State, Is.EqualTo(
+            engine.State with
+            {
+                Stacks = engine.State.Stacks.SetItem(stack.Id, stack with
+                {
+                    Position = new WorldPosition(5, 3),
+                    Direction = WorldStackDirection.North,
+                    MovementPoints = 18
+                }),
+                Sites = ImmutableSortedDictionary<WorldSiteId, WorldSite>.Empty.Add(site.Id, site)
+            }));
+
+        engine.CheckCommand(
+            new WorldMoveStackCommand(stack.Id, site.Entrance, AvoidBattles: false),
+            []);
+    }
+
+    [Test]
+    public void GetPathAtMercenarySiteAsThiefTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(7, 7);
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map);
+        UnitDefinition thief = TestHelpers.SimpleThiefDefinition();
+        WorldStack stack = TestHelpers.SimpleStack(
+            new WorldStackId("thief"),
+            player.Id,
+            new WorldPosition(4, 4),
+            TestHelpers.SingleUnitGrid(new WorldUnitId("thief"), thief),
+            movementPoints: 20);
+        WorldMercenarySite site = new(
+            new WorldSiteId("site"),
+            new WorldFootprint(new WorldPosition(2, 2), 3, 3),
+            Variant: new WorldObjectVariant(0),
+            TitleTextId: new ScenarioTextId("Title"),
+            GreetingTextId: new ScenarioTextId("Greeting"),
+            Units: [],
+            VisitorIds: [],
+            AiPriority: 3);
+
+        WorldEngine engine = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(thief)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithSubrace(TestHelpers.NeutralSubrace)
+            .WithStack(stack)
+            .WithSite(site)
+            .Build();
+
+        _ = engine.DispatchCommand(new WorldStartGameCommand());
+
+        WorldGetPathCommand.Result result = engine.CheckCommand(
+            new WorldGetPathCommand(stack.Id, site.Entrance, AvoidBattles: false),
+            []);
+
+        Assert.That(result, Is.EqualTo(new WorldGetPathCommand.Result(new WorldPath([]), new WorldPath([]), null)));
+    }
 }

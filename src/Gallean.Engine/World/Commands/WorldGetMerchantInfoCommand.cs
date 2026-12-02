@@ -73,6 +73,11 @@ public sealed record WorldGetMerchantInfoCommand(
             return CommandResult.Fail(WorldCommandError.StackNotAtSite);
         }
 
+        if (ThiefCalculator.IsThief(stack, context.Definitions))
+        {
+            return CommandResult.Fail(WorldCommandError.ThiefSiteVisitForbidden);
+        }
+
         return CommandResult.Success(
             new Result(GetPurchaseItems(merchantSite, stack, player, context), GetSellItems(stack, context)),
             []);

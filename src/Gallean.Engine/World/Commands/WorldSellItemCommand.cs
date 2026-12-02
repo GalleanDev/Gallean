@@ -29,6 +29,11 @@ public sealed record WorldSellItemCommand(
             return WorldCommandResult.Fail(WorldCommandError.StackNotAtSite);
         }
 
+        if (ThiefCalculator.IsThief(stack, context.Definitions))
+        {
+            return WorldCommandResult.Fail(WorldCommandError.ThiefSiteVisitForbidden);
+        }
+
         if (!stack.Inventory.TryGetItem(ItemId, out WorldItem? item))
         {
             return WorldCommandResult.Fail(WorldCommandError.ItemNotFound);

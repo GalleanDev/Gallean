@@ -378,4 +378,40 @@ public sealed class WorldEnginePurchaseItemTests
                 })
             }));
     }
+
+    [Test]
+    public void ThiefTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(7, 7);
+
+        UnitDefinition thiefDefinition = TestHelpers.SimpleThiefDefinition();
+        ItemDefinition itemDefinition = Item("potion", new WorldResourceSet(50, 0, 0, 0, 0, 0));
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map) with
+        {
+            Resources = new WorldResourceSet(100, 0, 0, 0, 0, 0)
+        };
+
+        WorldStack stack = Stack(new WorldUnitId("thief"), player.Id, new WorldPosition(4, 4), thiefDefinition);
+        WorldMerchantSite site = Site([new WorldMerchantItem(itemDefinition.Id, 2)]);
+
+        WorldEngine engine = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(thiefDefinition)
+            .WithDefinition(itemDefinition)
+            .WithRace(TestHelpers.SimpleRace(WorldRace.Undead, new GlobalTextId("Undead Hordes"), WorldMapTerrain.Undead))
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithSubrace(TestHelpers.NeutralSubrace)
+            .WithStack(stack)
+            .WithSite(site)
+            .Build();
+
+        _ = engine.DispatchCommand(new WorldStartGameCommand());
+
+        engine.CheckCommandError(
+            new WorldPurchaseItemCommand(stack.Id, site.Id, itemDefinition.Id),
+            WorldCommandError.ThiefSiteVisitForbidden
+        );
+    }
 }

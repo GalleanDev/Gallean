@@ -20,6 +20,11 @@ public sealed record WorldTrainUnitCommand(
             return WorldCommandResult.Fail(WorldCommandError.StackNotAtTrainer);
         }
 
+        if (ThiefCalculator.IsThief(stack, context.Definitions))
+        {
+            return WorldCommandResult.Fail(WorldCommandError.ThiefSiteVisitForbidden);
+        }
+
         if (!stack.Units.TryGetUnit(UnitId, out (WorldUnit Unit, GridPosition Position) entry))
         {
             return WorldCommandResult.Fail(WorldCommandError.UnitNotFound);

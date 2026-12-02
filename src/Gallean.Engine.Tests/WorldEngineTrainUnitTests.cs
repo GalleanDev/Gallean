@@ -713,4 +713,61 @@ public sealed class WorldEngineTrainUnitTests
             new WorldTrainUnitCommand(stack.Id, new WorldUnitId("missing")),
             WorldCommandError.UnitNotFound);
     }
+
+    [Test]
+    public void ThiefTest()
+    {
+        WorldMap map = TestHelpers.BuildMap([
+            "^^^^^^^",
+            "^^^^^^^",
+            "^^^^^^^",
+            "^^^^^^^",
+            "^^^^...",
+            "^^^^...",
+            "^^^^..."
+        ]);
+
+        UnitDefinition thiefDefinition = TestHelpers.SimpleThiefDefinition() with
+        {
+            TrainingCost = new WorldResourceSet(5, 0, 0, 0, 0, 0)
+        };
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map) with
+        {
+            Resources = new WorldResourceSet(1000, 0, 0, 0, 0, 0)
+        };
+
+        WorldTrainerSite site = new(
+            Id: new WorldSiteId("trainer"),
+            Footprint: new WorldFootprint(new WorldPosition(2, 2), 3, 3),
+            Variant: new WorldObjectVariant(0),
+            TitleTextId: new ScenarioTextId("Title"),
+            GreetingTextId: new ScenarioTextId("Greeting"),
+            VisitorIds: [],
+            AiPriority: 3);
+
+        WorldStack stack = TestHelpers.SimpleStack(
+            new WorldStackId("Stack1"),
+            player.Id,
+            new WorldPosition(4, 4),
+            TestHelpers.SingleUnitGrid(new WorldUnitId("thief"), thiefDefinition),
+            movementPoints: 6);
+
+        WorldEngine engine = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(thiefDefinition)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithSite(site)
+            .WithStack(stack)
+            .Build();
+
+        engine.CheckCommandError(
+            new WorldTrainUnitCommand(stack.Id, new WorldUnitId("thief")),
+            WorldCommandError.ThiefSiteVisitForbidden);
+
+        engine.CheckCommandError(
+            new WorldGetTrainerInfoCommand(stack.Id),
+            WorldCommandError.ThiefSiteVisitForbidden);
+    }
 }

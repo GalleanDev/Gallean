@@ -1841,7 +1841,7 @@ internal sealed partial class WorldScreenViewModel :
             {
                 return AssetAnimationKey.CursorType.ViewCity;
             }
-            else if (site is not null)
+            else if (site is not null && !IsThief(stack))
             {
                 return AssetAnimationKey.CursorType.Visit;
             }
@@ -1905,6 +1905,10 @@ internal sealed partial class WorldScreenViewModel :
         else if (site is WorldMerchantSite or WorldMageSite && IsThief(selectedStack))
         {
             return AssetAnimationKey.CursorType.Negotiate;
+        }
+        else if (site is not null && IsThief(selectedStack))
+        {
+            return AssetAnimationKey.CursorType.Default;
         }
         else if (site is not null)
         {

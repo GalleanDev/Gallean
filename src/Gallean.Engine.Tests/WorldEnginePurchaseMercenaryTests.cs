@@ -519,4 +519,45 @@ public sealed class WorldEnginePurchaseMercenaryTests
             WorldCommandError.LeadershipExceeded
         );
     }
+
+    [Test]
+    public void ThiefTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(7, 7);
+
+        UnitDefinition thiefDefinition = TestHelpers.SimpleThiefDefinition() with { Leadership = 2 };
+        UnitDefinition mercenaryDefinition = TestHelpers.SimpleUnitDefinition("merc", maxHitpoints: 80, initiative: 40, damage: 15);
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map) with
+        {
+            Resources = new WorldResourceSet(100, 0, 0, 0, 0, 0)
+        };
+
+        WorldStack stack = Stack(new WorldUnitId("thief"), player.Id, new WorldPosition(4, 4), thiefDefinition);
+        WorldMercenarySite site = Site([new WorldMercenaryUnit(mercenaryDefinition.Id, 1, false)]);
+
+        WorldEngine engine = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(thiefDefinition)
+            .WithDefinition(mercenaryDefinition)
+            .WithRace(TestHelpers.SimpleRace(WorldRace.Undead, new GlobalTextId("Undead Hordes"), WorldMapTerrain.Undead))
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithSubrace(TestHelpers.NeutralSubrace)
+            .WithStack(stack)
+            .WithSite(site)
+            .Build();
+
+        _ = engine.DispatchCommand(new WorldStartGameCommand());
+
+        engine.CheckCommandError(
+            new WorldPurchaseMercenaryCommand(stack.Id, site.Id, mercenaryDefinition.Id, 1, GridPosition.FrontCenter),
+            WorldCommandError.ThiefSiteVisitForbidden
+        );
+
+        engine.CheckCommandError(
+            new WorldGetMercenaryInfoCommand(stack.Id, site.Id),
+            WorldCommandError.ThiefSiteVisitForbidden
+        );
+    }
 }
