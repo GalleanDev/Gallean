@@ -161,6 +161,7 @@ internal sealed partial class WorldRenderer
 
         DrawClouds(canvas, content, state, assets, frameIndex, loopTime, visible);
         DrawFog(canvas, content);
+        DrawFogReach(canvas, content);
 
         if (state.SelectedPath is not null)
         {
@@ -510,6 +511,29 @@ internal sealed partial class WorldRenderer
             using SKShader shader = BuildReachShader(content.ReachShaderProgram, content.Reach, canvas.TotalMatrix.ScaleX);
             using SKPaint edgePaint = SkiaHelpers.MakeImagePaint();
             edgePaint.Shader = shader;
+
+            if (content.Reach.InteriorMesh is not null)
+            {
+                canvas.DrawVertices(content.Reach.InteriorMesh, SKBlendMode.Modulate, fillPaint);
+            }
+
+            canvas.DrawVertices(content.Reach.EdgeMesh, SKBlendMode.Modulate, edgePaint);
+        }
+    }
+
+    private static void DrawFogReach(SKCanvas canvas, WorldRenderContent content)
+    {
+        if (content.Reach is not null && content.Fog is not null)
+        {
+            using SKShader fill = SKShader.CreateColor(Theme.World.Reach.FillColor.ToSKColor());
+            using SKShader fillOnFog = SKShader.CreateBlend(SKBlendMode.SrcIn, content.Fog.Shader, fill);
+            using SKPaint fillPaint = SkiaHelpers.MakeImagePaint();
+            fillPaint.Shader = fillOnFog;
+
+            using SKShader edge = BuildReachShader(content.ReachShaderProgram, content.Reach, canvas.TotalMatrix.ScaleX);
+            using SKShader edgeOnFog = SKShader.CreateBlend(SKBlendMode.SrcIn, content.Fog.Shader, edge);
+            using SKPaint edgePaint = SkiaHelpers.MakeImagePaint();
+            edgePaint.Shader = edgeOnFog;
 
             if (content.Reach.InteriorMesh is not null)
             {

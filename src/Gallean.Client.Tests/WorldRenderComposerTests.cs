@@ -5004,4 +5004,35 @@ public sealed class WorldRenderComposerTests
 
         Assert.That(renderState.Reach, Is.EqualTo(new ReachOverlay([new WorldPosition(0, 0), new WorldPosition(1, 0), new WorldPosition(2, 0)])));
     }
+
+    [Test]
+    public void SpellAreaFogTest()
+    {
+        IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder().Build();
+
+        WorldMap map = TestHelpers.SimpleMap(4, 1);
+
+        WorldPlayer human = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Human, map) with
+        {
+            FogOfWar = TestHelpers.BuildFogOfWar(["..??"])
+        };
+
+        WorldState state = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(TestHelpers.SimpleLord(human.LordId, human.Race, LordCategory.Warrior))
+            .WithPlayer(human)
+            .Build()
+            .State;
+
+        WorldCursor cursor = WorldCursor.Empty with
+        {
+            Action = new WorldCursorAction.CastSpell(new WorldSpellDefinitionId("sp1")),
+            HoverTile = new WorldPosition(2, 0),
+            HoverArea = [new WorldPosition(1, 0), new WorldPosition(2, 0), new WorldPosition(3, 0)]
+        };
+
+        WorldRenderState renderState = Compose(state, definitions, fogEnabled: true, cursor: cursor);
+
+        Assert.That(renderState.Reach, Is.EqualTo(new ReachOverlay([new WorldPosition(1, 0), new WorldPosition(2, 0), new WorldPosition(3, 0)])));
+    }
 }
