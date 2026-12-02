@@ -31,12 +31,14 @@ internal partial class WorldEngine
             ImmutableArray<WorldSpellDefinitionId> spells =
                 [.. capturedPlayer.Spellbook.Acquired.Except(capturingPlayer.Spellbook.Acquired)];
 
-            if (spells.IsEmpty)
+            if (!spells.IsEmpty)
+            {
+                return EventRuleResult<WorldEvent>.Append(new WorldSpellsReceivedEvent(capturingPlayer.Id, spells));
+            }
+            else
             {
                 return EventRuleResult<WorldEvent>.Empty;
             }
-
-            return EventRuleResult<WorldEvent>.Append(new WorldSpellsReceivedEvent(capturingPlayer.Id, spells));
         }
     }
 }
