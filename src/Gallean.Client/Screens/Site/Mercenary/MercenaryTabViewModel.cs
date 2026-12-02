@@ -168,14 +168,28 @@ internal sealed partial class MercenaryTabViewModel
 
         WorldGetMercenaryInfoCommand.Result info = ResolveMercenaryInfo();
 
-        if (selectedMercenary is { } mercenary && FindMercenary(info, mercenary) is null)
+        if (selectedMercenary is { } selected)
         {
-            selectedMercenary = null;
+            if (FindMercenary(info, selected) is null)
+            {
+                selectedMercenary = null;
+            }
         }
 
         SiteTitle = GameModel.Texts.GetScenarioText(site.TitleTextId);
         SiteGreeting = GameModel.Texts.GetScenarioText(site.GreetingTextId);
-        Stack.Update(stack, ResolveStackInfo(), showsPurchaseHints: true, BuildUnitHighlight(stack));
+
+        bool showsPurchaseHints = false;
+
+        foreach (WorldGetMercenaryInfoCommand.Mercenary mercenary in info.Mercenaries)
+        {
+            if (mercenary.Error is null)
+            {
+                showsPurchaseHints = true;
+            }
+        }
+
+        Stack.Update(stack, ResolveStackInfo(), showsPurchaseHints, BuildUnitHighlight(stack));
 
         Mercenaries = BuildMercenaries(info);
         Offer = BuildOffer(info);
