@@ -21,7 +21,7 @@ internal static class UnitAttackTypeExtensions
                 UnitAttackType.Frostbite => new UnitAttackTypeInfo(UnitAttackTargetType.Enemy, CanMiss: true, IsWardable: true, TargetsDead: false, IsRecovery: false),
                 UnitAttackType.Revive => new UnitAttackTypeInfo(UnitAttackTargetType.Ally, CanMiss: false, IsWardable: false, TargetsDead: true, IsRecovery: true),
                 UnitAttackType.DrainLifeOverflow => new UnitAttackTypeInfo(UnitAttackTargetType.Enemy, CanMiss: true, IsWardable: true, TargetsDead: false, IsRecovery: false),
-                UnitAttackType.Cure => new UnitAttackTypeInfo(UnitAttackTargetType.Ally, CanMiss: false, IsWardable: false, TargetsDead: false, IsRecovery: true),
+                UnitAttackType.Cure => new UnitAttackTypeInfo(UnitAttackTargetType.Ally, CanMiss: false, IsWardable: false, TargetsDead: false, IsRecovery: false),
                 UnitAttackType.Summon => new UnitAttackTypeInfo(UnitAttackTargetType.Tile, CanMiss: false, IsWardable: false, TargetsDead: false, IsRecovery: false),
                 UnitAttackType.ReduceLevel => new UnitAttackTypeInfo(UnitAttackTargetType.Enemy, CanMiss: true, IsWardable: true, TargetsDead: false, IsRecovery: false),
                 UnitAttackType.GiveAdditionalAttack => new UnitAttackTypeInfo(UnitAttackTargetType.Ally, CanMiss: false, IsWardable: false, TargetsDead: false, IsRecovery: false),

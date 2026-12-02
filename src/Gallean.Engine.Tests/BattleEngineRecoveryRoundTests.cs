@@ -480,7 +480,7 @@ public sealed class BattleEngineRecoveryRoundTests
     }
 
     [Test]
-    public void CuresFullHealthAfflictedAllyTest()
+    public void CurableEffectTest()
     {
         UnitDefinition warriorDefinition = TestHelpers.SimpleUnitDefinition("warrior", maxHitpoints: 100, initiative: 60, damage: 10);
         UnitDefinition afflictedDefinition = TestHelpers.SimpleUnitDefinition("afflicted", maxHitpoints: 100, initiative: 30, damage: 5);
@@ -510,18 +510,6 @@ public sealed class BattleEngineRecoveryRoundTests
             new BattleUnitDiedEvent(defender.Id),
             new BattleUnitTurnEndingEvent(warrior.Id),
             new BattleRoundEndedEvent(),
-            new BattleRoundStartedEvent(BattleRound.Recovery(1), [new BattleUnitTurn(curer.Id, BattleUnitTurnType.Normal)]),
-            new BattleUnitTurnEndedEvent(warrior.Id),
-            new BattleUnitTurnStartedEvent(new BattleUnitTurn(curer.Id, BattleUnitTurnType.Normal))
-        ]);
-
-        engine.CheckCommand(new BattleAttackCommand(curer.Id, new BattleAttackUnitTarget(afflicted.Id)), [
-            new BattleUnitAttackEvent(curer.Id, new BattleAttackUnitTarget(afflicted.Id), [new UnitAttackDefinitionId("curer")]),
-            new BattleUnitAttackedEvent(curer.Id, afflicted.Id, new UnitAttackDefinitionId("curer")),
-            new BattleUnitAttackHitEvent(curer.Id, afflicted.Id, new UnitAttackDefinitionId("curer"), 0),
-            new BattleUnitCuredEvent(afflicted.Id),
-            new BattleUnitTurnEndingEvent(curer.Id),
-            new BattleRoundEndedEvent(),
             new BattleEndedEvent(BattleSide.Attacker),
             new BattleUnitExperienceGainedEvent(warrior.Id, 1),
             new BattleUnitExperienceGainedEvent(afflicted.Id, 1),
@@ -537,11 +525,11 @@ public sealed class BattleEngineRecoveryRoundTests
             DefenderGrid: new UnitGrid<BattleUnit>.Builder()
                 .Place(defender with { Hitpoints = 0 }, GridPosition.FrontBottom, false)
                 .Build(),
-            CurrentUnitTurn: new BattleUnitTurn(curer.Id, BattleUnitTurnType.Normal),
-            TurnQueue: [],
+            CurrentUnitTurn: new BattleUnitTurn(warrior.Id, BattleUnitTurnType.Normal),
+            TurnQueue: [new BattleUnitTurn(curer.Id, BattleUnitTurnType.Normal), new BattleUnitTurn(afflicted.Id, BattleUnitTurnType.Normal)],
             WaitingQueue: [],
             Items: [],
-            CurrentRound: BattleRound.Recovery(1),
+            CurrentRound: BattleRound.Normal(1),
             Outcome: new BattleOutcome(BattleSide.Attacker),
             Modifiers: BattleModifiers.None,
             Info: TestHelpers.SimpleBattleInfo())));
