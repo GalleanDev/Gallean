@@ -110,6 +110,7 @@ internal static partial class PathTraversalCalculator
     {
         return !profile.IsIllusion &&
                plan.GetFortificationAt(other.Position) is null &&
+               WorldMovementCalculator.IsPassable(state.Map, other.Position, profile) &&
                StackCalculator.IsHostile(stack, other, state) &&
                !StackCalculator.IsSameLeaderSubrace(stack, other, definitions);
     }

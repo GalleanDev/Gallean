@@ -24,7 +24,7 @@ public closed partial record AbstractWorldMoveStackCommand(
         WorldPlan plan = WorldPlan.For(state);
         WorldStack? targetStack = plan.GetStackAt(TargetPosition);
 
-        if (targetStack is null && !WorldMovementCalculator.IsPassable(state.Map, TargetPosition, profile))
+        if (!WorldMovementCalculator.IsPassable(state.Map, TargetPosition, profile))
         {
             return WorldCommandResult.Fail(WorldCommandError.TargetUnpassable);
         }
