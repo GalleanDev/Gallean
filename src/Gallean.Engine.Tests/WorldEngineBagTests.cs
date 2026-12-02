@@ -597,4 +597,97 @@ public sealed class WorldEngineBagTests
                 Tombs = ImmutableSortedDictionary<WorldTombId, WorldTomb>.Empty.Add(tomb.Id, tomb)
             }));
     }
+
+    [Test]
+    public void DropItemInCityTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(6, 6);
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Human, map);
+        UnitDefinition leader = TestHelpers.SimpleLeaderDefinition(
+            TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
+            movementPoints: 6, leadership: 6);
+        WorldCityDefinition cityDefinition = TestHelpers.SimpleCityDefinition(new WorldCityDefinitionId(WorldRace.Human, 1), WorldResourceSet.Empty);
+        ItemDefinition item = Item("item");
+        WorldItem worldItem = new(new WorldItemId("Item"), item.Id, Charges: null);
+
+        WorldCity city = TestHelpers.SimpleCity(
+            new WorldFortificationId("city"),
+            cityDefinition,
+            player.Id,
+            new WorldPosition(3, 3),
+            UnitGrid<WorldUnit>.Empty);
+
+        WorldStack stack = TestHelpers.SimpleStack(
+                new WorldStackId("Stack1"),
+                player.Id,
+                new WorldPosition(3, 3),
+                TestHelpers.SingleUnitGrid(new WorldUnitId("leader"), leader),
+                movementPoints: 6) with
+            {
+                Inventory = new WorldInventory([worldItem])
+            };
+
+        WorldEngine engine = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(leader)
+            .WithDefinition(cityDefinition)
+            .WithDefinition(item)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithCity(city)
+            .WithStack(stack)
+            .Build();
+
+        _ = engine.DispatchCommand(new WorldStartGameCommand());
+
+        engine.CheckCommandError(
+            new WorldDropItemCommand(stack.Id, new WorldPosition(4, 4), worldItem.Id),
+            WorldCommandError.ItemDropInCity);
+    }
+
+    [Test]
+    public void DropItemInCapitalTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(6, 6);
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Human, map);
+        UnitDefinition leader = TestHelpers.SimpleLeaderDefinition(
+            TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
+            movementPoints: 6, leadership: 6);
+        ItemDefinition item = Item("item");
+        WorldItem worldItem = new(new WorldItemId("Item"), item.Id, Charges: null);
+
+        WorldCapital capital = TestHelpers.SimpleCapital(
+            new WorldFortificationId("capital"),
+            player.Id,
+            new WorldPosition(4, 4),
+            UnitGrid<WorldUnit>.Empty);
+
+        WorldStack stack = TestHelpers.SimpleStack(
+                new WorldStackId("Stack1"),
+                player.Id,
+                new WorldPosition(4, 4),
+                TestHelpers.SingleUnitGrid(new WorldUnitId("leader"), leader),
+                movementPoints: 6) with
+            {
+                Inventory = new WorldInventory([worldItem])
+            };
+
+        WorldEngine engine = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(leader)
+            .WithDefinition(item)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithCapital(capital)
+            .WithStack(stack)
+            .Build();
+
+        _ = engine.DispatchCommand(new WorldStartGameCommand());
+
+        engine.CheckCommandError(
+            new WorldDropItemCommand(stack.Id, new WorldPosition(5, 5), worldItem.Id),
+            WorldCommandError.ItemDropInCity);
+    }
 }

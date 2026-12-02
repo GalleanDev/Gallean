@@ -39,6 +39,7 @@ public enum WorldCommandError
     InsufficientResources,
     InvalidUnitPosition,
     ItemAlreadyUsedThisTurn,
+    ItemDropInCity,
     ItemNotAvailable,
     ItemNotFound,
     ItemNotSellable,

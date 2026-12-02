@@ -497,10 +497,14 @@ internal abstract partial class StackTabViewModel
             return;
         }
 
+        WorldPlan plan = WorldPlan.For(WorldState);
+        WorldFortification? fortification = plan.GetFortificationAt(stack.Position);
         ItemDefinition definition = GameModel.Definitions.GetItem(item.DefinitionId);
         string name = GameModel.Texts.GetGlobalText(definition.NameTextId).Text;
 
-        if (dragged is InventorySlotReference && Game.RootScreen is WorldScreenViewModel)
+        if (dragged is InventorySlotReference &&
+            Game.RootScreen is WorldScreenViewModel &&
+            fortification is null)
         {
             GroundDropZone.Show(Tr("Drop {0}", name));
         }

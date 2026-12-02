@@ -16,11 +16,10 @@ public sealed record WorldDropItemCommand(
         }
 
         WorldPlan plan = WorldPlan.For(state);
-        WorldFortification? fortification = plan.GetFortificationAt(stack.Position);
 
-        if (fortification is not null && FortificationCalculator.IsRioting(fortification))
+        if (plan.GetFortificationAt(stack.Position) is not null)
         {
-            return WorldCommandResult.Fail(WorldCommandError.CityRioting);
+            return WorldCommandResult.Fail(WorldCommandError.ItemDropInCity);
         }
 
         if (!stack.Inventory.TryGetItem(ItemId, out WorldItem? item))
