@@ -1856,11 +1856,7 @@ internal sealed partial class WorldScreenViewModel :
             {
                 if (selectedStack is not null)
                 {
-                    if (fortification is WorldRuin { LooterId: not null })
-                    {
-                        return AssetAnimationKey.CursorType.Move;
-                    }
-                    else if (plan.IsObstacleAt(position))
+                    if (plan.IsObstacleAt(position))
                     {
                         return AssetAnimationKey.CursorType.Default;
                     }

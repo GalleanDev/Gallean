@@ -988,27 +988,8 @@ public sealed class WorldEngineRuinTests
 
         _ = engine.DispatchCommand(new WorldStartGameCommand());
 
-        engine.CheckCommand(
+        engine.CheckCommandError(
             new WorldMoveStackCommand(new WorldStackId("stack1"), new WorldPosition(2, 2), AvoidBattles: false),
-            [
-                new WorldStackMovingEvent(new WorldStackId("stack1"), new WorldPosition(4, 4), new WorldPosition(3, 3), WorldStackDirection.North, 8, [new WorldPosition(2, 2)], null),
-                new WorldStackMovedEvent(new WorldStackId("stack1"), new WorldPosition(4, 4), new WorldPosition(3, 3), WorldStackDirection.North, 8, [new WorldPosition(2, 2)], null),
-                new WorldStackMovingEvent(new WorldStackId("stack1"), new WorldPosition(3, 3), new WorldPosition(2, 2), WorldStackDirection.North, 6, [], null),
-                new WorldFortificationEnteredEvent(new WorldStackId("stack1"), new WorldFortificationId("ruin1")),
-                new WorldStackMovedEvent(new WorldStackId("stack1"), new WorldPosition(3, 3), new WorldPosition(2, 2), WorldStackDirection.North, 6, [], null)
-            ]);
-
-        WorldStack expectedStack = stack with
-        {
-            Position = new WorldPosition(2, 2),
-            Direction = WorldStackDirection.North,
-            MovementPoints = 6
-        };
-
-        Assert.That(engine.State, Is.EqualTo(
-            engine.State with
-            {
-                Stacks = engine.State.Stacks.SetItem(expectedStack.Id, expectedStack)
-            }));
+            WorldCommandError.PathNotFound);
     }
 }

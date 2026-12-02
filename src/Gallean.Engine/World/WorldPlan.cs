@@ -343,10 +343,7 @@ public sealed class WorldPlan
 
         foreach (WorldFortification fortification in state.Fortifications.Values)
         {
-            if (fortification is WorldCapital or WorldCity)
-            {
-                entrances.Set(fortification.Entrance.X, fortification.Entrance.Y);
-            }
+            entrances.Set(fortification.Entrance.X, fortification.Entrance.Y);
         }
 
         foreach (WorldSite site in state.Sites.Values)
@@ -541,7 +538,7 @@ public sealed class WorldPlan
 
         foreach (WorldFortification fortification in state.Fortifications.Values)
         {
-            if (FortificationCalculator.CanEnter(fortification))
+            if (FortificationCalculator.CanEnter(fortification) || FortificationCalculator.IsDefended(fortification))
             {
                 BlockFootprint(cells, fortification.Footprint, fortification.Entrance);
             }

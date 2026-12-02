@@ -1247,13 +1247,9 @@ public sealed class WorldEngineMovementTests
             new WorldMoveStackCommand(stack.Id, new WorldPosition(2, 2), AvoidBattles: false),
             WorldCommandError.PathNotFound);
 
-        engine.CheckCommand(
+        engine.CheckCommandError(
             new WorldMoveStackCommand(stack.Id, ruin.Entrance, AvoidBattles: false),
-            [
-                new WorldStackMovingEvent(stack.Id, new WorldPosition(5, 5), ruin.Entrance, WorldStackDirection.North, 8, [], null),
-                new WorldFortificationEnteredEvent(new WorldStackId("stack"), new WorldFortificationId("ruin")),
-                new WorldStackMovedEvent(stack.Id, new WorldPosition(5, 5), ruin.Entrance, WorldStackDirection.North, 8, [], null)
-            ]);
+            WorldCommandError.PathNotFound);
     }
 
     [Test]
@@ -3796,6 +3792,7 @@ public sealed class WorldEngineMovementTests
 
         WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map);
         UnitDefinition thief = TestHelpers.SimpleThiefDefinition();
+        UnitDefinition guard = TestHelpers.SimpleUnitDefinition("guard", maxHitpoints: 100, initiative: 50, damage: 10);
         WorldStack stack = TestHelpers.SimpleStack(
             new WorldStackId("thief"),
             player.Id,
@@ -3807,7 +3804,7 @@ public sealed class WorldEngineMovementTests
             new ScenarioTextId("Ruin"),
             new WorldFootprint(new WorldPosition(2, 2), 3, 3),
             new WorldObjectVariant(0),
-            UnitGrid<WorldUnit>.Empty,
+            TestHelpers.SingleUnitGrid(new WorldUnitId("guard"), guard),
             new WorldResourceSet(300, 0, 0, 0, 0, 0),
             Item: null,
             LooterId: null,
@@ -3816,6 +3813,7 @@ public sealed class WorldEngineMovementTests
         WorldEngine engine = new TestWorldEngineBuilder()
             .WithMap(map)
             .WithDefinition(thief)
+            .WithDefinition(guard)
             .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
             .WithPlayer(player)
             .WithStack(stack)
@@ -3831,10 +3829,12 @@ public sealed class WorldEngineMovementTests
         Assert.That(result, Is.EqualTo(new WorldGetPathCommand.Result(
             new WorldPath(
             [
-                new WorldPathSegment(new WorldPosition(6, 4), new WorldPosition(5, 4), 2, Turn: 0),
-                new WorldPathSegment(new WorldPosition(5, 4), new WorldPosition(4, 4), 2, Turn: 0)
+                new WorldPathSegment(new WorldPosition(6, 4), new WorldPosition(5, 3), 2, Turn: 0)
             ]),
-            new WorldPath([]),
+            new WorldPath(
+            [
+                new WorldPathSegment(new WorldPosition(5, 3), new WorldPosition(4, 4), 0, Turn: 0)
+            ]),
             new WorldPathEncounter.Thief(new WorldPosition(4, 4)))));
     }
 
