@@ -80,7 +80,7 @@
                 VerticalAlignment="Bottom" />
         <Button Grid.Column="2"
                 Classes="link"
-                Content="{local:Text 'Import'}"
+                Content="{local:Text 'Import custom quest'}"
                 Click="OnImportClick"
                 VerticalAlignment="Bottom" />
       </Grid>

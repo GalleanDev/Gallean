@@ -4,6 +4,20 @@
              x:Class="Gallean.Client.CampaignSelectScreenView"
              x:DataType="local:CampaignSelectScreenViewModel">
 
+  <UserControl.Resources>
+    <DataTemplate x:Key="CampaignRowTemplate" x:DataType="local:CampaignSelectItemViewModel">
+      <Border Classes="row campaign">
+        <Grid ColumnDefinitions="Auto,*">
+          <local:UnitIcon Grid.Column="0" Classes="campaign-leader" SpriteKey="{Binding PortraitKey}" />
+          <StackPanel Grid.Column="1" VerticalAlignment="Center">
+            <TextBlock Text="{Binding RaceName}" Classes="h4 campaign-name" TextTrimming="CharacterEllipsis" />
+            <TextBlock Text="{Binding Subtitle}" Classes="caption campaign-subtitle" TextTrimming="CharacterEllipsis" />
+          </StackPanel>
+        </Grid>
+      </Border>
+    </DataTemplate>
+  </UserControl.Resources>
+
   <UserControl.Styles>
     <Style Selector="Grid.entrance">
       <Style.Animations>
@@ -47,10 +61,33 @@
     </Style>
 
     <Style Selector="ListBox.select-list ListBoxItem Border.row.campaign">
-      <Setter Property="Padding" Value="16,3" />
+      <Setter Property="Padding" Value="16,2" />
+    </Style>
+    <Style Selector="ContentControl.group">
+      <Setter Property="Padding" Value="6,12,6,8" />
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Panel>
+            <Border Background="{StaticResource ListBackgroundBrush}" CornerRadius="{StaticResource RadiusLg}" />
+            <Rectangle Stroke="{StaticResource ListBorderBrush}"
+                       StrokeThickness="1"
+                       StrokeDashArray="4,3"
+                       RadiusX="6"
+                       RadiusY="6"
+                       Margin="0.5"
+                       IsHitTestVisible="False" />
+            <ContentPresenter Margin="{TemplateBinding Padding}" Content="{TemplateBinding Content}" />
+          </Panel>
+        </ControlTemplate>
+      </Setter>
     </Style>
     <Style Selector=":is(TextBlock).section-title">
-      <Setter Property="Margin" Value="18,12,0,6" />
+      <Setter Property="Margin" Value="18,0,0,4" />
+    </Style>
+    <Style Selector="TextBlock.section-description">
+      <Setter Property="Margin" Value="18,0,16,6" />
+      <Setter Property="Foreground" Value="{StaticResource SecondaryTextBrush}" />
+      <Setter Property="TextWrapping" Value="Wrap" />
     </Style>
     <Style Selector="TextBlock.campaign-subtitle">
       <Setter Property="Foreground" Value="{StaticResource SecondaryTextBrush}" />
@@ -60,17 +97,6 @@
       <Setter Property="Height" Value="38" />
       <Setter Property="Margin" Value="0,0,12,0" />
       <Setter Property="VerticalAlignment" Value="Center" />
-    </Style>
-    <Style Selector="ListBox.select-list ListBoxItem Border.row.campaign.expansion > Grid">
-      <Setter Property="Opacity" Value="0.5" />
-      <Setter Property="Transitions">
-        <Transitions>
-          <DoubleTransition Property="Opacity" Duration="0:0:0.12" />
-        </Transitions>
-      </Setter>
-    </Style>
-    <Style Selector="ListBox.select-list ListBoxItem:pointerover Border.row.campaign.expansion > Grid, ListBox.select-list ListBoxItem:selected Border.row.campaign.expansion > Grid">
-      <Setter Property="Opacity" Value="1" />
     </Style>
     <Style Selector="ListBox.select-list ListBoxItem :is(TextBlock).campaign-name">
       <Setter Property="Foreground" Value="{StaticResource PrimaryTextBrush}" />
@@ -100,20 +126,21 @@
       </TransitioningContentControl.ContentTemplate>
     </TransitioningContentControl>
 
-    <Border Classes="menu-overlay" />
+    <Border Classes="menu-overlay" Width="1700" />
 
     <Grid Classes="entrance"
-          Width="380"
           MaxHeight="820"
           Margin="56,32,0,32"
           HorizontalAlignment="Left"
           VerticalAlignment="Center"
-          RowDefinitions="Auto,Auto,*,Auto,Auto">
+          ColumnDefinitions="340,16,340,16,340"
+          RowDefinitions="Auto,Auto,*,Auto">
       <Grid.RenderTransform>
         <TranslateTransform />
       </Grid.RenderTransform>
 
       <local:AnimatedTextBlock Grid.Row="0"
+                               Grid.ColumnSpan="5"
                                Text="{local:Text 'New saga'}"
                                Classes="h1"
                                Foreground="{StaticResource ScenarioSelectAccentBrush}"
@@ -129,47 +156,59 @@
               Height="1"
               HorizontalAlignment="Left"
               Background="{StaticResource ScenarioSelectDividerBrush}"
-              Margin="0,10,0,20" />
+              Margin="0,10,0,16" />
 
-      <ListBox Grid.Row="2"
-               Classes="select-list entrance-late"
-               ItemsSource="{Binding Campaigns}"
-               SelectedItem="{Binding SelectedCampaign}"
-               DoubleTapped="OnCampaignDoubleTapped">
-        <ListBox.ItemTemplate>
-          <DataTemplate x:DataType="local:CampaignSelectItemViewModel">
-            <StackPanel>
-              <local:OutlinedTextBlock Text="{Binding SectionTitle}"
-                                       Classes="label section-title"
-                                       IsVisible="{Binding SectionTitle, Converter={x:Static ObjectConverters.IsNotNull}}" />
-              <Border Classes="row campaign" Classes.expansion="{Binding IsExpansion}">
-                <Grid ColumnDefinitions="Auto,*">
-                  <local:UnitIcon Grid.Column="0" Classes="campaign-leader" SpriteKey="{Binding PortraitKey}" />
-                  <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                    <TextBlock Text="{Binding RaceName}" Classes="h4 campaign-name" TextTrimming="CharacterEllipsis" />
-                    <TextBlock Classes="caption campaign-subtitle" TextTrimming="CharacterEllipsis"><Run Text="{Binding Subtitle}" /><InlineUIContainer BaselineAlignment="Baseline"><Border Classes="row-tag" IsVisible="{Binding Campaign.CustomScenarioId, Converter={x:Static ObjectConverters.IsNotNull}}"><TextBlock Text="{local:Text 'Custom'}" /></Border></InlineUIContainer></TextBlock>
-                  </StackPanel>
-                </Grid>
-              </Border>
-            </StackPanel>
-          </DataTemplate>
-        </ListBox.ItemTemplate>
-      </ListBox>
+      <ContentControl Grid.Row="2" Grid.Column="0" Classes="group entrance-late">
+        <Grid RowDefinitions="Auto,Auto,*">
+          <local:OutlinedTextBlock Grid.Row="0" Text="{local:Text 'Sagas'}" Classes="label section-title" />
+          <TextBlock Grid.Row="1" Text="{local:Text 'The main story of each race.'}" Classes="caption section-description" />
+          <ListBox Grid.Row="2"
+                   Classes="select-list"
+                   ItemsSource="{Binding MainCampaigns}"
+                   SelectedItem="{Binding SelectedMainCampaign}"
+                   ItemTemplate="{StaticResource CampaignRowTemplate}"
+                   DoubleTapped="OnCampaignDoubleTapped" />
+        </Grid>
+      </ContentControl>
 
-      <StackPanel Grid.Row="3"
-                  Classes="entrance-late"
-                  Orientation="Horizontal"
-                  HorizontalAlignment="Right"
-                  Spacing="16"
-                  Margin="0,8,16,0">
-        <Button Classes="link"
-                Content="{local:Text 'Delete'}"
-                Command="{Binding DeleteCommand}"
-                IsVisible="{Binding IsCustomCampaignSelected}" />
-        <Button Classes="link" Content="{local:Text 'Import'}" Click="OnImportClick" />
-      </StackPanel>
+      <ContentControl Grid.Row="2" Grid.Column="2" Classes="group entrance-late">
+        <Grid RowDefinitions="Auto,Auto,*">
+          <local:OutlinedTextBlock Grid.Row="0" Text="{local:Text 'Expansions'}" Classes="label section-title" />
+          <TextBlock Grid.Row="1" Text="{local:Text 'High-level sagas that continue the story.'}" Classes="caption section-description" />
+          <ListBox Grid.Row="2"
+                   Classes="select-list"
+                   ItemsSource="{Binding ExpansionCampaigns}"
+                   SelectedItem="{Binding SelectedExpansionCampaign}"
+                   ItemTemplate="{StaticResource CampaignRowTemplate}"
+                   DoubleTapped="OnCampaignDoubleTapped" />
+        </Grid>
+      </ContentControl>
 
-      <Grid Grid.Row="4" Classes="focus-group entrance-late pill-group" ColumnDefinitions="*,*" Margin="0,20,0,0">
+      <ContentControl Grid.Row="2" Grid.Column="4" Classes="group entrance-late">
+        <Grid RowDefinitions="Auto,Auto,*,Auto">
+          <local:OutlinedTextBlock Grid.Row="0" Text="{local:Text 'Custom'}" Classes="label section-title" />
+          <TextBlock Grid.Row="1" Text="{local:Text 'Player-made custom sagas.'}" Classes="caption section-description" />
+          <ListBox Grid.Row="2"
+                   Classes="select-list"
+                   ItemsSource="{Binding CustomCampaigns}"
+                   SelectedItem="{Binding SelectedCustomCampaign}"
+                   ItemTemplate="{StaticResource CampaignRowTemplate}"
+                   DoubleTapped="OnCampaignDoubleTapped" />
+          <StackPanel Grid.Row="3"
+                      Orientation="Horizontal"
+                      HorizontalAlignment="Right"
+                      Spacing="16"
+                      Margin="0,8,12,4">
+            <Button Classes="link"
+                    Content="{local:Text 'Delete'}"
+                    Command="{Binding DeleteCommand}"
+                    IsVisible="{Binding IsCustomCampaignSelected}" />
+            <Button Classes="link" Content="{local:Text 'Import custom saga'}" Click="OnImportClick" />
+          </StackPanel>
+        </Grid>
+      </ContentControl>
+
+      <Grid Grid.Row="3" Grid.Column="0" Classes="focus-group entrance-late pill-group" ColumnDefinitions="*,*" Margin="0,20,0,0">
         <Button Grid.Column="0"
                 Classes="pill"
                 local:PlateChrome.TextureSeed="1"

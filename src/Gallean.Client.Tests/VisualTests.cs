@@ -796,7 +796,7 @@ public sealed class VisualTests
         (GameViewModel gameViewModel, GameView window) = Initialize(sb, BaseWidth, BaseHeight);
 
         CampaignSelectScreenViewModel screen = new(gameViewModel, NullAssetPreloader.Instance, texts, definitions, campaigns, customCampaigns: []);
-        screen.SelectedCampaign = screen.Campaigns.First(item => item.Campaign.PlayRace.Race == WorldRace.Undead);
+        screen.SelectedCampaign = screen.MainCampaigns.First(item => item.Campaign.PlayRace.Race == WorldRace.Undead);
         gameViewModel.ShowScreen(screen);
 
         await CaptureAsync(window);
@@ -812,7 +812,7 @@ public sealed class VisualTests
         (GameViewModel gameViewModel, GameView window) = Initialize(sb, BaseWidth, BaseHeight);
 
         CampaignSelectScreenViewModel screen = new(gameViewModel, NullAssetPreloader.Instance, texts, definitions, campaigns, customCampaigns: []);
-        screen.SelectedCampaign = screen.Campaigns.First(item => item.Campaign.PlayRace.Race == WorldRace.Elf);
+        screen.SelectedCampaign = screen.MainCampaigns.First(item => item.Campaign.PlayRace.Race == WorldRace.Elf);
         gameViewModel.ShowScreen(screen);
 
         await CaptureAsync(window);

@@ -20,16 +20,13 @@ public sealed class CampaignSelectScreenViewModelTests
         }
     }
 
-    private static IReadOnlyList<string> FormatCustomItems(IReadOnlyList<CampaignSelectItemViewModel> items)
+    private static IReadOnlyList<string> FormatItems(IReadOnlyList<CampaignSelectItemViewModel> items)
     {
         List<string> rows = [];
 
         foreach (CampaignSelectItemViewModel item in items)
         {
-            if (item.Campaign.CustomScenarioId is not null)
-            {
-                rows.Add($"{item.SectionTitle} | {item.RaceName} | {item.Subtitle} | {item.Campaign.CustomScenarioId}");
-            }
+            rows.Add($"{item.Campaign.Id} {item.RaceName} | {item.Subtitle} | {item.Campaign.CustomScenarioId}");
         }
 
         return rows;
@@ -109,12 +106,15 @@ public sealed class CampaignSelectScreenViewModelTests
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
         CampaignSelectScreenViewModel viewModel = new(gameViewModel, NullAssetPreloader.Instance, texts, definitions, [expansionCampaign, elvenCampaign, skirmish, campaign], customCampaigns: []);
 
-        Assert.That(viewModel.Campaigns, Is.EqualTo([
-            new CampaignSelectItemViewModel(campaign, new AssetSpriteKey.UnitPortrait(new UnitDefinitionId("G000UU0019")), "Empire", "Campaign", IsExpansion: false, SectionTitle: null),
-            new CampaignSelectItemViewModel(elvenCampaign, new AssetSpriteKey.UnitPortrait(new UnitDefinitionId("G000UU8009")), "Elven Alliance", "Elven campaign", IsExpansion: false, SectionTitle: null),
-            new CampaignSelectItemViewModel(expansionCampaign, new AssetSpriteKey.UnitPortrait(new UnitDefinitionId("G000UU0021")), "Empire", "Expansion campaign (Level 2+)", IsExpansion: true, "Expansions")
+        Assert.That(viewModel.MainCampaigns, Is.EqualTo([
+            new CampaignSelectItemViewModel(campaign, new AssetSpriteKey.UnitPortrait(new UnitDefinitionId("G000UU0019")), "Empire", "Campaign"),
+            new CampaignSelectItemViewModel(elvenCampaign, new AssetSpriteKey.UnitPortrait(new UnitDefinitionId("G000UU8009")), "Elven Alliance", "Elven campaign")
         ]));
-        Assert.That(viewModel.SelectedCampaign, Is.EqualTo(new CampaignSelectItemViewModel(campaign, new AssetSpriteKey.UnitPortrait(new UnitDefinitionId("G000UU0019")), "Empire", "Campaign", IsExpansion: false, SectionTitle: null)));
+        Assert.That(viewModel.ExpansionCampaigns, Is.EqualTo([
+            new CampaignSelectItemViewModel(expansionCampaign, new AssetSpriteKey.UnitPortrait(new UnitDefinitionId("G000UU0021")), "Empire", "Expansion campaign (Level 2+)")
+        ]));
+        Assert.That(viewModel.CustomCampaigns, Is.Empty);
+        Assert.That(viewModel.SelectedCampaign, Is.EqualTo(new CampaignSelectItemViewModel(campaign, new AssetSpriteKey.UnitPortrait(new UnitDefinitionId("G000UU0019")), "Empire", "Campaign")));
         Assert.That(viewModel.FirstScenario, Is.EqualTo(firstScenario));
         Assert.That(viewModel.MainMenuBackground, Is.EqualTo(new MainMenuBackgroundViewModel(new AssetSpriteKey.MainMenuBackgroundV2(), new AssetAnimationKey.MainMenuBackgroundOverlay(1))));
         Assert.That(viewModel.Background, Is.Null);
@@ -128,12 +128,26 @@ public sealed class CampaignSelectScreenViewModelTests
             new AssetAnimationKey.RaceSelectionBackgroundOverlay(WorldRace.Human, 1)
         ]));
 
-        viewModel.SelectedCampaign = viewModel.Campaigns[1];
+        viewModel.SelectedCampaign = viewModel.MainCampaigns[1];
 
-        Assert.That(viewModel.SelectedCampaign, Is.EqualTo(new CampaignSelectItemViewModel(elvenCampaign, new AssetSpriteKey.UnitPortrait(new UnitDefinitionId("G000UU8009")), "Elven Alliance", "Elven campaign", IsExpansion: false, SectionTitle: null)));
+        Assert.That(viewModel.SelectedCampaign, Is.EqualTo(new CampaignSelectItemViewModel(elvenCampaign, new AssetSpriteKey.UnitPortrait(new UnitDefinitionId("G000UU8009")), "Elven Alliance", "Elven campaign")));
         Assert.That(viewModel.FirstScenario, Is.EqualTo(elvenScenario));
         MenuBackgroundViewModel elvenBackground = Assert.NotNull(viewModel.Background);
         Assert.That(elvenBackground.SpriteKey, Is.EqualTo(new AssetSpriteKey.RaceSelectionBackground(WorldRace.Elf)));
+        Assert.That(viewModel.SelectedMainCampaign, Is.EqualTo(new CampaignSelectItemViewModel(elvenCampaign, new AssetSpriteKey.UnitPortrait(new UnitDefinitionId("G000UU8009")), "Elven Alliance", "Elven campaign")));
+        Assert.That(viewModel.SelectedExpansionCampaign, Is.Null);
+        Assert.That(viewModel.SelectedCustomCampaign, Is.Null);
+
+        viewModel.SelectedExpansionCampaign = viewModel.ExpansionCampaigns[0];
+
+        Assert.That(viewModel.SelectedCampaign, Is.EqualTo(new CampaignSelectItemViewModel(expansionCampaign, new AssetSpriteKey.UnitPortrait(new UnitDefinitionId("G000UU0021")), "Empire", "Expansion campaign (Level 2+)")));
+        Assert.That(viewModel.SelectedMainCampaign, Is.Null);
+        Assert.That(viewModel.SelectedExpansionCampaign, Is.EqualTo(new CampaignSelectItemViewModel(expansionCampaign, new AssetSpriteKey.UnitPortrait(new UnitDefinitionId("G000UU0021")), "Empire", "Expansion campaign (Level 2+)")));
+        Assert.That(viewModel.SelectedCustomCampaign, Is.Null);
+
+        viewModel.SelectedMainCampaign = null;
+
+        Assert.That(viewModel.SelectedCampaign, Is.EqualTo(new CampaignSelectItemViewModel(expansionCampaign, new AssetSpriteKey.UnitPortrait(new UnitDefinitionId("G000UU0021")), "Empire", "Expansion campaign (Level 2+)")));
     }
 
     [Test]
@@ -145,18 +159,21 @@ public sealed class CampaignSelectScreenViewModelTests
 
         CampaignSelectScreenViewModel viewModel = Assert.IsOfType<CampaignSelectScreenViewModel>(gameViewModel.RootScreen);
 
-        Assert.That(viewModel.Campaigns.Select(item => $"{item.Campaign.Id} {item.RaceName} | {item.Subtitle}"), Is.EqualTo([
-            "C000CC0005 Undead Hordes | Dark Prophecy",
-            "C000CC0002 Empire | Dark Prophecy",
-            "C000CC0004 Legions of the Damned | Dark Prophecy",
-            "C000CC0003 Mountain Clans | Dark Prophecy",
-            "C000CC0006 Elven Alliance | Rise of the Elves",
-            "C000CC0015 Undead Hordes | Servants of the Dark (Level 12+)",
-            "C000CC0012 Empire | Guardians of the Light (Level 12+)",
-            "C000CC0014 Legions of the Damned | Servants of the Dark (Level 12+)",
-            "C000CC0013 Mountain Clans | Guardians of the Light (Level 12+)",
-            "C000CC0200 Elven Alliance | The Alliance Crusade (Level 8+)"
+        Assert.That(FormatItems(viewModel.MainCampaigns), Is.EqualTo([
+            "C000CC0005 Undead Hordes | Dark Prophecy | ",
+            "C000CC0002 Empire | Dark Prophecy | ",
+            "C000CC0004 Legions of the Damned | Dark Prophecy | ",
+            "C000CC0003 Mountain Clans | Dark Prophecy | ",
+            "C000CC0006 Elven Alliance | Rise of the Elves | "
         ]));
+        Assert.That(FormatItems(viewModel.ExpansionCampaigns), Is.EqualTo([
+            "C000CC0015 Undead Hordes | Servants of the Dark (Level 12+) | ",
+            "C000CC0012 Empire | Guardians of the Light (Level 12+) | ",
+            "C000CC0014 Legions of the Damned | Servants of the Dark (Level 12+) | ",
+            "C000CC0013 Mountain Clans | Guardians of the Light (Level 12+) | ",
+            "C000CC0200 Elven Alliance | The Alliance Crusade (Level 8+) | "
+        ]));
+        Assert.That(viewModel.CustomCampaigns, Is.Empty);
     }
 
     [Test]
@@ -212,8 +229,8 @@ public sealed class CampaignSelectScreenViewModelTests
 
         CampaignSelectScreenViewModel viewModel = Assert.IsOfType<CampaignSelectScreenViewModel>(gameViewModel.RootScreen);
 
-        Assert.That(FormatCustomItems(viewModel.Campaigns), Is.EqualTo([
-            "Custom | Undead Hordes | The Greywater Chronicle | c0d20b970c9606c338078e40bc9403902b08394516ce4f4c76284f93c9df3ad2"
+        Assert.That(FormatItems(viewModel.CustomCampaigns), Is.EqualTo([
+            "C000CC0900 Undead Hordes | The Greywater Chronicle | c0d20b970c9606c338078e40bc9403902b08394516ce4f4c76284f93c9df3ad2"
         ]));
         Assert.That(viewModel.IsCustomCampaignSelected, Is.False);
     }
@@ -237,11 +254,11 @@ public sealed class CampaignSelectScreenViewModelTests
         CampaignSelectItemViewModel selected = Assert.NotNull(viewModel.SelectedCampaign);
         GameScenario firstScenario = Assert.NotNull(viewModel.FirstScenario);
 
-        Assert.That(FormatCustomItems(viewModel.Campaigns), Is.EqualTo([
-            "Custom | Undead Hordes | The Greywater Chronicle | c0d20b970c9606c338078e40bc9403902b08394516ce4f4c76284f93c9df3ad2"
+        Assert.That(FormatItems(viewModel.CustomCampaigns), Is.EqualTo([
+            "C000CC0900 Undead Hordes | The Greywater Chronicle | c0d20b970c9606c338078e40bc9403902b08394516ce4f4c76284f93c9df3ad2"
         ]));
-        Assert.That(FormatCustomItems([selected]), Is.EqualTo([
-            "Custom | Undead Hordes | The Greywater Chronicle | c0d20b970c9606c338078e40bc9403902b08394516ce4f4c76284f93c9df3ad2"
+        Assert.That(FormatItems([selected]), Is.EqualTo([
+            "C000CC0900 Undead Hordes | The Greywater Chronicle | c0d20b970c9606c338078e40bc9403902b08394516ce4f4c76284f93c9df3ad2"
         ]));
         Assert.That(selected.PortraitKey, Is.EqualTo(new AssetSpriteKey.UnitPortrait(new UnitDefinitionId("G000UU0097"))));
         Assert.That(
@@ -321,15 +338,15 @@ public sealed class CampaignSelectScreenViewModelTests
 
         Assert.That(viewModel.DeleteCommand.CanExecute(null), Is.False);
 
-        viewModel.SelectedCampaign = viewModel.Campaigns.First(item => item.Campaign.CustomScenarioId is not null);
+        viewModel.SelectedCampaign = viewModel.CustomCampaigns[0];
         viewModel.DeleteCommand.Execute(null);
 
         ConfirmPromptViewModel prompt = Assert.IsOfType<ConfirmPromptViewModel>(gameViewModel.TopScreen);
 
         await prompt.ConfirmCommand.ExecuteAsync(null);
 
-        Assert.That(FormatCustomItems(viewModel.Campaigns), Is.Empty);
-        Assert.That(viewModel.SelectedCampaign, Is.SameAs(viewModel.Campaigns[0]));
+        Assert.That(FormatItems(viewModel.CustomCampaigns), Is.Empty);
+        Assert.That(viewModel.SelectedCampaign, Is.SameAs(viewModel.MainCampaigns[0]));
         Assert.That(gameViewModel.Screens, Is.EqualTo([viewModel]));
         Assert.That(sb.GetTree(), Is.EqualTo(["scenarios/"]));
     }

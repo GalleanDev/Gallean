@@ -186,7 +186,7 @@ public sealed class ScenarioConfigurationScreenViewModelTests
 
         CampaignSelectScreenViewModel campaignSelect = Assert.IsOfType<CampaignSelectScreenViewModel>(gameViewModel.RootScreen);
 
-        campaignSelect.SelectedCampaign = campaignSelect.Campaigns[1];
+        campaignSelect.SelectedCampaign = campaignSelect.MainCampaigns[1];
 
         campaignSelect.StartCommand.Execute(null);
 
