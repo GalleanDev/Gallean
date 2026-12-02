@@ -34,12 +34,9 @@ internal static partial class UtilityScore
 
     public static Consideration Ratio(int part, int whole, ResponseCurve curve)
     {
-        if (whole <= 0)
-        {
-            return Full;
-        }
+        int ratio = GetRatio(part, whole);
 
-        return Of(part * MaxScore / whole, curve);
+        return Of(ratio, curve);
     }
 
     public static Consideration InverseRatio(int part, int whole)
@@ -49,11 +46,24 @@ internal static partial class UtilityScore
 
     public static Consideration InverseRatio(int part, int whole, ResponseCurve curve)
     {
-        if (whole <= 0)
-        {
-            return Full;
-        }
+        int ratio = GetRatio(part, whole);
 
-        return Of(MaxScore - part * MaxScore / whole, curve);
+        return Of(MaxScore - ratio, curve);
+    }
+
+    private static int GetRatio(int part, int whole)
+    {
+        if (whole > 0)
+        {
+            return part * MaxScore / whole;
+        }
+        else if (part > 0)
+        {
+            return MaxScore;
+        }
+        else
+        {
+            return 0;
+        }
     }
 }

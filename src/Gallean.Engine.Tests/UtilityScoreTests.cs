@@ -57,7 +57,8 @@ public sealed class UtilityScoreTests
     [Test]
     public void RatioZeroWholeTest()
     {
-        Assert.That(UtilityScore.Ratio(0, 0).Score, Is.EqualTo(1000));
+        Assert.That(UtilityScore.Ratio(0, 0).Score, Is.EqualTo(0));
+        Assert.That(UtilityScore.Ratio(5, 0).Score, Is.EqualTo(1000));
     }
 
     [Test]
@@ -70,7 +71,8 @@ public sealed class UtilityScoreTests
     [Test]
     public void InverseRatioZeroWholeTest()
     {
-        Assert.That(UtilityScore.InverseRatio(5, 0).Score, Is.EqualTo(1000));
+        Assert.That(UtilityScore.InverseRatio(0, 0).Score, Is.EqualTo(1000));
+        Assert.That(UtilityScore.InverseRatio(5, 0).Score, Is.EqualTo(0));
     }
 
     [Test]
@@ -102,6 +104,7 @@ public sealed class UtilityScoreTests
     {
         UtilityScore.ResponseCurve curve = new UtilityScore.ResponseCurve.Polynomial(Slope: 300, Exponent: 1, XShift: 0, YShift: 700);
 
+        Assert.That(UtilityScore.Ratio(0, 0, curve).Score, Is.EqualTo(700));
         Assert.That(UtilityScore.Ratio(5, 0, curve).Score, Is.EqualTo(1000));
     }
 
