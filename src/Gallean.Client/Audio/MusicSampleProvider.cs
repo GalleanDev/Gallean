@@ -4,7 +4,7 @@ namespace Gallean.Client;
 
 internal sealed class MusicSampleProvider(MusicQueueSampleProvider source) : ISampleProvider, IMusicPlayback
 {
-    private static readonly TimeSpan FadeDuration = TimeSpan.FromSeconds(1.0);
+    private static readonly TimeSpan FadeDuration = TimeSpan.FromSeconds(1);
 
     private readonly float gainPerFrame = 1.0f / (float)(source.WaveFormat.SampleRate * FadeDuration.TotalSeconds);
     private volatile float targetGain = 1;
