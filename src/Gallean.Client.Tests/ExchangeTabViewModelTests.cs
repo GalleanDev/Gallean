@@ -513,7 +513,8 @@ public sealed class ExchangeTabViewModelTests
                 [],
                 [],
                 Summons: null,
-                GrantedWards: null))));
+                GrantedWards: null,
+                BattleItems: []))));
         Assert.That(screen.OtherLeader, Is.EqualTo(new StackLeaderViewModel(
             management,
             otherStack.Id,
@@ -554,7 +555,8 @@ public sealed class ExchangeTabViewModelTests
                 [],
                 [],
                 Summons: null,
-                GrantedWards: null))));
+                GrantedWards: null,
+                BattleItems: []))));
         Assert.That(FindSlot(screen.StackGrid, GridPosition.FrontBottom).HasUnit, Is.True);
         Assert.That(FindSlot(screen.StackGrid, GridPosition.FrontCenter).HasUnit, Is.True);
         Assert.That(FindSlot(screen.OtherStackGrid, GridPosition.FrontBottom).HasUnit, Is.True);

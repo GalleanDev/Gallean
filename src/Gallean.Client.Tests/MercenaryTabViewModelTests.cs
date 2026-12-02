@@ -659,6 +659,7 @@ public sealed class MercenaryTabViewModelTests
             [],
             [],
             Summons: null,
-            GrantedWards: null)));
+            GrantedWards: null,
+            BattleItems: [])));
     }
 }

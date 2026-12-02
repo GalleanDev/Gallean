@@ -901,7 +901,8 @@ public sealed class StackTabViewModelTests
                     [],
                     [],
                     Summons: null,
-                    GrantedWards: null))));
+                    GrantedWards: null,
+                    BattleItems: []))));
             Assert.That(screen.StackGridTitle, Is.EqualTo("name's party"));
             Assert.That(screen.StackLeadership, Is.EqualTo("2 / 3"));
         }
@@ -1017,7 +1018,8 @@ public sealed class StackTabViewModelTests
                     new UnitPermanentModifierViewModel(UnitPermanentModifierType.Common, IconMoniker.Armor, "+10 armor", "Permanent", null, 1, [])
                 ],
                 Summons: null,
-                GrantedWards: null))));
+                GrantedWards: null,
+                BattleItems: []))));
     }
 
     [Test]
@@ -1293,7 +1295,8 @@ public sealed class StackTabViewModelTests
                 [],
                 [],
                 Summons: null,
-                GrantedWards: null)));
+                GrantedWards: null,
+                BattleItems: [])));
             Assert.That(soldierDetails, Is.EqualTo(new UnitDetailsViewModel(
                 new AssetSpriteKey.UnitEventPortrait(ScenarioEventPortraitId.Unit(soldierDefinition.Id)),
                 "name",
@@ -1323,7 +1326,8 @@ public sealed class StackTabViewModelTests
                 [],
                 [],
                 Summons: null,
-                GrantedWards: null)));
+                GrantedWards: null,
+                BattleItems: [])));
             Assert.That(details.Content, Is.EqualTo(leaderDetails));
             Assert.That(gameViewModel.TopScreen, Is.Null);
         }
@@ -2305,7 +2309,8 @@ public sealed class StackTabViewModelTests
             [],
             [],
             Summons: null,
-            GrantedWards: null)));
+            GrantedWards: null,
+            BattleItems: [])));
     }
 
     [Test]
@@ -2486,7 +2491,8 @@ public sealed class StackTabViewModelTests
                 new UnitPermanentModifierViewModel(UnitPermanentModifierType.Common, IconMoniker.Initiative, "+10% initiative", "Permanent", null, 1, [])
             ],
             Summons: null,
-            GrantedWards: null)));
+            GrantedWards: null,
+            BattleItems: [])));
     }
 
     [Test]
@@ -2566,7 +2572,8 @@ public sealed class StackTabViewModelTests
             [],
             [new UnitPermanentModifierViewModel(UnitPermanentModifierType.Common, IconMoniker.LearnAbility, "-10 accuracy", "Permanent", null, 1, [])],
             Summons: null,
-            GrantedWards: null)));
+            GrantedWards: null,
+            BattleItems: [])));
     }
 
     [Test]
@@ -2641,7 +2648,8 @@ public sealed class StackTabViewModelTests
             [],
             [],
             Summons: null,
-            GrantedWards: null)));
+            GrantedWards: null,
+            BattleItems: [])));
     }
 
     [Test]
@@ -2772,7 +2780,8 @@ public sealed class StackTabViewModelTests
                 new UnitPermanentModifierViewModel(UnitPermanentModifierType.Common, IconMoniker.Armor, "+25 armor", null, null, 1, [new UnitPermanentModifierSourceViewModel("Permanent", "+10"), new UnitPermanentModifierSourceViewModel("From equipment", "+15")])
             ],
             Summons: null,
-            GrantedWards: null)));
+            GrantedWards: null,
+            BattleItems: [])));
     }
 
     [Test]
@@ -3311,7 +3320,8 @@ public sealed class StackTabViewModelTests
             [],
             [],
             Summons: null,
-            GrantedWards: null)));
+            GrantedWards: null,
+            BattleItems: [])));
     }
 
     [Test]
@@ -3422,7 +3432,8 @@ public sealed class StackTabViewModelTests
                             new StatRowViewModel(IconMoniker.Initiative, "Initiative", new StatValueViewModel(TextSpans.FromText("50"), 0), null, null)
                         ])
                 ]),
-            GrantedWards: null)));
+            GrantedWards: null,
+            BattleItems: [])));
     }
 
     [Test]
@@ -3533,7 +3544,8 @@ public sealed class StackTabViewModelTests
                             new StatRowViewModel(IconMoniker.Initiative, "Initiative", new StatValueViewModel(TextSpans.FromText("60"), 0), null, null)
                         ])
                 ]),
-            GrantedWards: null)));
+            GrantedWards: null,
+            BattleItems: [])));
     }
 
     [Test]
@@ -3662,7 +3674,8 @@ public sealed class StackTabViewModelTests
                             new StatRowViewModel(IconMoniker.Initiative, "Initiative", new StatValueViewModel(TextSpans.FromText("20"), 0), null, null)
                         ])
                 ]),
-            GrantedWards: null)));
+            GrantedWards: null,
+            BattleItems: [])));
     }
 
     [Test]
@@ -3767,7 +3780,8 @@ public sealed class StackTabViewModelTests
                 [],
                 [],
                 Summons: null,
-                GrantedWards: null)));
+                GrantedWards: null,
+                BattleItems: [])));
             Assert.That(squireSlot.IsPendingUpgrade, Is.True);
         }
     }
@@ -3954,7 +3968,8 @@ public sealed class StackTabViewModelTests
             [],
             [],
             Summons: null,
-            GrantedWards: null)));
+            GrantedWards: null,
+            BattleItems: [])));
     }
 
     [Test]
@@ -4112,7 +4127,8 @@ public sealed class StackTabViewModelTests
                 [],
                 [new UnitPermanentModifierViewModel(UnitPermanentModifierType.Skill, IconMoniker.MoveAbilityFlying, "Flight", "The leader will suffer no move penalty in forests or on water, but moves no faster on roads", "Innate", 1, [])],
                 Summons: null,
-                GrantedWards: null))));
+                GrantedWards: null,
+                BattleItems: []))));
     }
 
     [Test]
@@ -4600,7 +4616,8 @@ public sealed class StackTabViewModelTests
             [],
             [],
             Summons: null,
-            GrantedWards: null)));
+            GrantedWards: null,
+            BattleItems: [])));
     }
 
     [Test]
@@ -4695,7 +4712,8 @@ public sealed class StackTabViewModelTests
                 new UnitWardItemViewModel(IconMoniker.AttackSourceAir, "Air", Theme.AttackSource.AirColor, true),
                 new UnitWardItemViewModel(IconMoniker.Poison, "Poison", Theme.Battle.StatusEffect.PoisonColor, false),
                 new UnitWardItemViewModel(IconMoniker.ShatterArmor, "Shatter", Theme.Battle.StatusEffect.ShatterArmorColor, false)
-            ]))));
+            ]),
+            BattleItems: [])));
     }
 
     [Test]
@@ -4782,7 +4800,8 @@ public sealed class StackTabViewModelTests
             [],
             [new UnitPermanentModifierViewModel(UnitPermanentModifierType.Skill, IconMoniker.AbilityCriticalHit, "X160TGC253", "X160TGC261", "Innate", 1, [])],
             Summons: null,
-            GrantedWards: null)));
+            GrantedWards: null,
+            BattleItems: [])));
     }
 
     [Test]
@@ -5125,7 +5144,8 @@ public sealed class StackTabViewModelTests
                 [],
                 [],
                 Summons: null,
-                GrantedWards: null))));
+                GrantedWards: null,
+                BattleItems: []))));
     }
 
     [Test]

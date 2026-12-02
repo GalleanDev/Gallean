@@ -28,7 +28,8 @@ internal sealed record UnitDetailsViewModel(
     IReadOnlyList<UnitStatusViewModel> Statuses,
     IReadOnlyList<UnitPermanentModifierViewModel> PermanentModifiers,
     UnitSummonsViewModel? Summons,
-    UnitWardGridViewModel? GrantedWards)
+    UnitWardGridViewModel? GrantedWards,
+    IReadOnlyList<UnitBattleItemViewModel> BattleItems)
 {
     private sealed record AttackDetails(UnitAttackDefinition Attack, UnitAttackStats BaseStats, UnitAttackStats Stats);
 
@@ -85,7 +86,8 @@ internal sealed record UnitDetailsViewModel(
                Statuses.SequenceEqual(other.Statuses) &&
                PermanentModifiers.SequenceEqual(other.PermanentModifiers) &&
                Summons == other.Summons &&
-               GrantedWards == other.GrantedWards;
+               GrantedWards == other.GrantedWards &&
+               BattleItems.SequenceEqual(other.BattleItems);
     }
 
     public static UnitDetailsViewModel CreateFromBattle(
@@ -167,7 +169,8 @@ internal sealed record UnitDetailsViewModel(
             unit.Wards,
             stats.GetBattleUnitLeadership(state, unitId),
             statuses,
-            permanentModifiers);
+            permanentModifiers,
+            CreateBattleItems(state, unit, definition, definitions, texts));
     }
 
     public static UnitDetailsViewModel CreateFromWorld(
@@ -230,7 +233,8 @@ internal sealed record UnitDetailsViewModel(
             stats.GetWorldUnitWards(unit),
             stats.GetWorldUnitLeadership(unit),
             statuses,
-            permanentModifiers);
+            permanentModifiers,
+            []);
     }
 
     private static ImmutableArray<LeaderUpgradeDefinition> GetLeaderUpgrades(WorldPlayer? owner, IGameDefinitionProvider definitions)
@@ -268,7 +272,8 @@ internal sealed record UnitDetailsViewModel(
         ImmutableArray<UnitWard> wards,
         int leadership,
         IReadOnlyList<UnitStatusViewModel> statuses,
-        IReadOnlyList<UnitPermanentModifierViewModel> permanentModifiers)
+        IReadOnlyList<UnitPermanentModifierViewModel> permanentModifiers,
+        IReadOnlyList<UnitBattleItemViewModel> battleItems)
     {
         StatValueViewModel damage;
         if (attackDetails.BaseStats.Heal > 0)
@@ -372,7 +377,36 @@ internal sealed record UnitDetailsViewModel(
             statuses,
             permanentModifiers,
             UnitSummonsViewModel.Create(attackDetails.Attack, definitions, texts),
-            CreateWardGrid(GetGrantedWards(attackDetails.Attack, definitions), UnitWardCategory.Once));
+            CreateWardGrid(GetGrantedWards(attackDetails.Attack, definitions), UnitWardCategory.Once),
+            battleItems);
+    }
+
+    private static IReadOnlyList<UnitBattleItemViewModel> CreateBattleItems(
+        BattleState state,
+        BattleUnit unit,
+        UnitDefinition definition,
+        IGameDefinitionProvider definitions,
+        IGameTextProvider texts)
+    {
+        List<UnitBattleItemViewModel> items = [];
+
+        if (unit.SummonerId is null && definition.LeaderCategory is not null)
+        {
+            foreach (BattleItem item in state.Items)
+            {
+                if (item.Side == unit.Side && !item.Used)
+                {
+                    ItemDefinition itemDefinition = definitions.GetItem(item.ItemId);
+
+                    items.Add(new UnitBattleItemViewModel(
+                        ItemIconResolver.Resolve(definitions, item.ItemId),
+                        ItemFormatter.FormatName(definitions, texts, item.ItemId, item.Charges),
+                        ItemFormatter.FormatCategory(itemDefinition.Category)));
+                }
+            }
+        }
+
+        return items;
     }
 
     private static ImmutableArray<UnitWard> GetGrantedWards(UnitAttackDefinition attack, IGameDefinitionProvider definitions)
@@ -486,6 +520,7 @@ internal sealed record UnitDetailsViewModel(
         hash.AddSequence(PermanentModifiers);
         hash.Add(Summons);
         hash.Add(GrantedWards);
+        hash.AddSequence(BattleItems);
 
         return hash.ToHashCode();
     }

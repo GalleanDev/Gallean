@@ -166,6 +166,15 @@
       <Setter Property="StrokeThickness" Value="1" />
       <Setter Property="StrokeDashArray" Value="4,3" />
     </Style>
+
+    <Style Selector="Grid.battle-item > Panel.inventory-slot">
+      <Setter Property="Margin" Value="0" />
+    </Style>
+    <Style Selector="Grid.battle-item > StackPanel">
+      <Setter Property="Margin" Value="16,0,0,0" />
+      <Setter Property="Spacing" Value="2" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
   </UserControl.Styles>
 
   <StackPanel Orientation="Horizontal" Spacing="16" Margin="60,76,0,0">
@@ -391,6 +400,35 @@
               <UniformGrid Columns="5" />
             </ItemsPanelTemplate>
           </ItemsControl.ItemsPanel>
+        </ItemsControl>
+      </StackPanel>
+    </local:ModalFrameDecorator>
+
+    <local:ModalFrameDecorator Width="400"
+                               VerticalAlignment="Top"
+                               IsVisible="{Binding BattleItems.Count, Converter={x:Static local:GreaterThanConverter.Instance}, ConverterParameter=0}">
+      <StackPanel Margin="22,20,22,22" Spacing="14">
+        <local:OutlinedTextBlock Text="{local:Text 'Battle items'}" Classes="label details-category" />
+        <ItemsControl ItemsSource="{Binding BattleItems}">
+          <ItemsControl.ItemsPanel>
+            <ItemsPanelTemplate>
+              <StackPanel Spacing="10" />
+            </ItemsPanelTemplate>
+          </ItemsControl.ItemsPanel>
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="local:UnitBattleItemViewModel">
+              <Grid Classes="battle-item" ColumnDefinitions="Auto,*">
+                <Panel Grid.Column="0" Classes="inventory-slot">
+                  <local:PlateChrome Classes="socket" />
+                  <local:SpriteVisual SpriteKey="{Binding IconKey}" Stretch="Uniform" />
+                </Panel>
+                <StackPanel Grid.Column="1">
+                  <TextBlock Classes="body" Text="{Binding Name}" Foreground="{StaticResource PrimaryTextBrush}" TextWrapping="Wrap" />
+                  <TextBlock Classes="caption" Text="{Binding CategoryText}" Foreground="{StaticResource SecondaryTextBrush}" />
+                </StackPanel>
+              </Grid>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
         </ItemsControl>
       </StackPanel>
     </local:ModalFrameDecorator>
