@@ -5160,4 +5160,78 @@ public sealed class StackTabViewModelTests
             (GridPosition.BackTop, HighLevelRank: 0)
         ]));
     }
+
+    [Test]
+    public async Task EquipSlotItemTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(8, 8);
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Human, map);
+
+        UnitDefinition leaderDefinition = TestHelpers.SimpleLeaderDefinition(
+            TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
+            movementPoints: 20, leadership: 3);
+
+        ItemDefinition equippedPotion = HealingPotion(new ItemDefinitionId("potion1"), 50);
+        ItemDefinition firstCarriedPotion = HealingPotion(new ItemDefinitionId("potion2"), 20);
+        ItemDefinition secondCarriedPotion = HealingPotion(new ItemDefinitionId("potion3"), 30);
+        WorldItem equippedPotionItem = new(new WorldItemId("EquippedPotion"), equippedPotion.Id, Charges: null);
+        WorldItem firstCarriedPotionItem = new(new WorldItemId("FirstCarriedPotion"), firstCarriedPotion.Id, Charges: null);
+        WorldItem secondCarriedPotionItem = new(new WorldItemId("SecondCarriedPotion"), secondCarriedPotion.Id, Charges: null);
+
+        WorldUnit leader = new(new WorldUnitId("leader"), leaderDefinition.Id, 100, 0, leaderDefinition.Level, [], null, false);
+
+        WorldStack stack = TestHelpers.SimpleStack(
+                new WorldStackId("Virgile"),
+                player.Id,
+                new WorldPosition(4, 4),
+                new UnitGrid<WorldUnit>.Builder()
+                    .Place(leader, GridPosition.FrontBottom, false)
+                    .Build(),
+                movementPoints: 20) with
+            {
+                Inventory = new WorldInventory([firstCarriedPotionItem, secondCarriedPotionItem]),
+                Equipment = LeaderEquipment.Empty.With(LeaderEquipmentSlot.Battle1, equippedPotionItem)
+            };
+
+        (GameSession session, _) = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithDefinition(leaderDefinition)
+            .WithDefinition(equippedPotion)
+            .WithDefinition(firstCarriedPotion)
+            .WithDefinition(secondCarriedPotion)
+            .WithStack(stack)
+            .WithSubrace(TestHelpers.NeutralSubrace)
+            .BuildSession();
+
+        session.World.DispatchCommand(new WorldStartGameCommand());
+
+        GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
+        GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
+        ManagementScreenViewModel management = new(gameModel, gameViewModel, ScreenMusic.Keep, null, owner => [new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id)]);
+        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tabs[0]);
+
+        await screen.EquipItemAsync(screen.Inventory.Items[0].Reference);
+
+        Assert.That(session.World.State.Stacks[stack.Id], Is.EqualTo(stack with
+        {
+            Inventory = new WorldInventory([secondCarriedPotionItem]),
+            Equipment = LeaderEquipment.Empty
+                .With(LeaderEquipmentSlot.Battle1, equippedPotionItem)
+                .With(LeaderEquipmentSlot.Battle2, firstCarriedPotionItem)
+        }));
+
+        await screen.EquipItemAsync(screen.Inventory.Items[0].Reference);
+
+        Assert.That(session.World.State.Stacks[stack.Id], Is.EqualTo(stack with
+        {
+            Inventory = new WorldInventory([equippedPotionItem]),
+            Equipment = LeaderEquipment.Empty
+                .With(LeaderEquipmentSlot.Battle1, secondCarriedPotionItem)
+                .With(LeaderEquipmentSlot.Battle2, firstCarriedPotionItem)
+        }));
+        Assert.That(screen.Game.Alert.Current, Is.Null);
+    }
 }

@@ -158,6 +158,51 @@ internal abstract partial class StackTabViewModel
         RefreshView();
     }
 
+    public async Task EquipItemAsync(InventorySlotReference source)
+    {
+        if (currentStack is null)
+        {
+            return;
+        }
+
+        WorldItem? item = source.Inventory.GetItem(source.Index);
+
+        if (item is null)
+        {
+            return;
+        }
+
+        List<LeaderEquipmentSlot> emptySlots = [];
+        List<LeaderEquipmentSlot> occupiedSlots = [];
+
+        foreach (LeaderEquipmentSlot slot in Enum.GetValues<LeaderEquipmentSlot>())
+        {
+            WorldEquipItemCommand command = new(currentStack.Id, item.Id, slot);
+            WorldCommandResult commandResult = GameModel.World.DryRunCommand(command);
+
+            if (commandResult.Error is not WorldCommandError.ItemSlotMismatch)
+            {
+                if (currentStack.Equipment[slot] is null)
+                {
+                    emptySlots.Add(slot);
+                }
+                else
+                {
+                    occupiedSlots.Add(slot);
+                }
+            }
+        }
+
+        List<LeaderEquipmentSlot> slots = [.. emptySlots, .. occupiedSlots];
+
+        if (slots.Count > 0)
+        {
+            WorldEquipItemCommand command = new(currentStack.Id, item.Id, slots[0]);
+            await TryDispatchWorldActionAsync(command);
+            RefreshView();
+        }
+    }
+
     private async Task UseItemOnUnitAsync(WorldStack stack, WorldItem item, GridPosition position)
     {
         WorldUnit? unit = stack.Units[position];
