@@ -1,6 +1,7 @@
 using Avalonia;
 using Avalonia.Animation;
 using Avalonia.Animation.Easings;
+using Avalonia.Data;
 using Avalonia.Styling;
 using AvaloniaAnimation = Avalonia.Animation.Animation;
 
@@ -37,6 +38,9 @@ internal sealed class AnimationPropertyPlayer
     public void Start(Animatable target, AvaloniaProperty property, IReadOnlyList<AnimationProperty> properties)
     {
         Stop();
+
+        BindingExpressionBase? binding = BindingOperations.GetBindingExpressionBase(target, property);
+        binding?.UpdateTarget();
 
         if (properties.Count > 0)
         {
