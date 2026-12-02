@@ -55,11 +55,20 @@ internal sealed partial class StackTabView : UserControl
     {
         if (e.InitialPressMouseButton == MouseButton.Left &&
             e.KeyModifiers.HasFlag(KeyModifiers.Control) &&
-            e.Source is StyledElement { DataContext: InventoryItemViewModel item })
+            e.Source is StyledElement element)
         {
-            e.Handled = true;
+            switch (element.DataContext)
+            {
+                case InventoryItemViewModel item:
+                    e.Handled = true;
+                    ViewModel.EquipItemAsync(item.Reference).FileAndForget();
+                    break;
 
-            ViewModel.EquipItemAsync(item.Reference).FileAndForget();
+                case LeaderEquipmentSlotViewModel slot:
+                    e.Handled = true;
+                    ViewModel.UnequipItemAsync(slot.Reference).FileAndForget();
+                    break;
+            }
         }
     }
 }

@@ -203,6 +203,15 @@ internal abstract partial class StackTabViewModel
         }
     }
 
+    public async Task UnequipItemAsync(LeaderEquipmentSlotReference source)
+    {
+        if (currentStack?.Equipment[source.Slot] != null)
+        {
+            await TryDispatchWorldActionAsync(new WorldUnequipItemCommand(currentStack.Id, source.Slot));
+            RefreshView();
+        }
+    }
+
     private async Task UseItemOnUnitAsync(WorldStack stack, WorldItem item, GridPosition position)
     {
         WorldUnit? unit = stack.Units[position];
