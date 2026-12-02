@@ -56,7 +56,7 @@ public sealed class WorldEngineDiplomacyAllianceTests
 
         engine.CheckCommandError(
             new WorldMoveStackCommand(stack.Id, new WorldPosition(1, 0), AvoidBattles: false),
-            WorldCommandError.TargetOccupied);
+            WorldCommandError.StackAllied);
     }
 
     [Test]

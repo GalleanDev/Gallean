@@ -85,6 +85,7 @@ internal static class WorldCommandErrorFormatter
             WorldCommandError.SpellTargetImmune => Tr("The target is immune to this spell"),
             WorldCommandError.SpellTargetInCity => Tr("This spell cannot target units inside a city"),
             WorldCommandError.SpellTargetInvalid => Tr("This spell cannot be cast on that target"),
+            WorldCommandError.StackAllied => Tr("The alliance treaty must be broken before attacking an ally"),
             WorldCommandError.StackNotAdjacent => Tr("The parties are not adjacent"),
             WorldCommandError.StackNotAtSite => Tr("The party is not at this site"),
             WorldCommandError.StackNotAtTrainer => Tr("The party is not at a training camp"),

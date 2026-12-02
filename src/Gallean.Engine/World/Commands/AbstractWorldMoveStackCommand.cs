@@ -52,7 +52,14 @@ public closed partial record AbstractWorldMoveStackCommand(
 
         if (targetStack is not null && !StackCalculator.IsHostile(stack, targetStack, state))
         {
-            return WorldCommandResult.Fail(WorldCommandError.TargetOccupied);
+            if (targetStack.OwnerId == stack.OwnerId)
+            {
+                return WorldCommandResult.Fail(WorldCommandError.TargetOccupied);
+            }
+            else
+            {
+                return WorldCommandResult.Fail(WorldCommandError.StackAllied);
+            }
         }
 
         StackStats stackStats = context.UnitStats.GetWorldStackStats(stack);

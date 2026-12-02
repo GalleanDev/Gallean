@@ -79,6 +79,7 @@ public enum WorldCommandError
     SpellTargetImmune,
     SpellTargetInCity,
     SpellTargetInvalid,
+    StackAllied,
     StackNotAdjacent,
     StackNotAtSite,
     StackNotAtTrainer,
