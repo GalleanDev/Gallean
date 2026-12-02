@@ -40,6 +40,10 @@
                    Foreground="{StaticResource PrimaryTextBrush}"
                    TextWrapping="Wrap"
                    TextAlignment="Center" />
+        <local:LinkButton Content="{local:Text 'Changelog'}"
+                          Classes="link"
+                          NavigateUri="{Binding ChangelogUri}"
+                          HorizontalAlignment="Center" />
         <ProgressBar Minimum="0"
                      Maximum="1"
                      Value="{Binding DownloadProgress}"

@@ -32,6 +32,8 @@ internal sealed partial class UpdatePromptViewModel(
 
     public Uri ReleaseUri { get; } = update.ReleaseUri;
 
+    public Uri ChangelogUri { get; } = new($"https://gallean.org/go/6/{update.Version.Version}");
+
     public string CloseText
     {
         get
