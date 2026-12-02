@@ -214,22 +214,29 @@ internal partial class WorldEngine
         {
             UnitExperience experience = Context.UnitStats.GetWorldUnitExperience(unit);
 
-            if (unit.IsAlive && !experience.IsMaximumLevel)
+            if (CanGainExperience(unit, experience))
             {
                 int targetLevel = IsLeader(unit) ? targetLevels.Leader : targetLevels.Soldier;
                 bool isBelowTargetLevel = unit.Level < targetLevel;
                 int unitPercent = isBelowTargetLevel ? percent * Context.Globals.AiAutoExperienceCatchUpMultiplier : percent;
                 int trainedExperience = experience.Current + (experience.NextLevel * unitPercent / 100);
 
-                if (isBelowTargetLevel && trainedExperience >= experience.NextLevel)
+                if (trainedExperience < experience.NextLevel)
                 {
-                    return UpgradeUnit(unit, buildings);
+                    return unit with { Experience = trainedExperience };
                 }
                 else
                 {
-                    int cappedExperience = Math.Min(trainedExperience, experience.NextLevel - 1);
+                    UnitUpgrade upgrade = UnitUpgradeCalculator.GetUpgrade(unit.DefinitionId, unit.IsTypeLocked, buildings, Context.Definitions);
 
-                    return unit with { Experience = Math.Max(experience.Current, cappedExperience) };
+                    if (CanUpgrade(upgrade) || isBelowTargetLevel)
+                    {
+                        return UpgradeUnit(unit, upgrade);
+                    }
+                    else
+                    {
+                        return unit with { Experience = Math.Max(experience.Current, experience.NextLevel - 1) };
+                    }
                 }
             }
             else
@@ -238,10 +245,23 @@ internal partial class WorldEngine
             }
         }
 
-        private WorldUnit UpgradeUnit(WorldUnit unit, WorldPlayerBuildings buildings)
+        private static bool CanGainExperience(WorldUnit unit, UnitExperience experience)
         {
-            UnitUpgrade upgrade = UnitUpgradeCalculator.GetUpgrade(unit.DefinitionId, unit.IsTypeLocked, buildings, Context.Definitions);
+            return unit.IsAlive && !experience.IsMaximumLevel;
+        }
 
+        private static bool CanUpgrade(UnitUpgrade upgrade)
+        {
+            return upgrade switch
+            {
+                UnitUpgrade.TypeUpgrade => true,
+                UnitUpgrade.DynamicUpgrade => true,
+                UnitUpgrade.Blocked => false
+            };
+        }
+
+        private WorldUnit UpgradeUnit(WorldUnit unit, UnitUpgrade upgrade)
+        {
             return upgrade switch
             {
                 UnitUpgrade.TypeUpgrade typeUpgrade => CreateTypeUpgrade(unit, typeUpgrade.ToUnitId),

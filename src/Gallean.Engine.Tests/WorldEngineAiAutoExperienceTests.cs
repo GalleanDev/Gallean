@@ -381,20 +381,21 @@ public sealed class WorldEngineAiAutoExperienceTests
             new WorldStackMovementRestoredEvent(aiStack.Id, 4),
             new WorldTurnStartedEvent(ai.Id),
             new WorldTurnResourcesGeneratedEvent(ai.Id, new WorldResourceSet(100, 0, 0, 0, 25, 0)),
-            new WorldUnitExperienceGainedEvent(new WorldUnitGroup.Stack(aiStack.Id), new WorldUnitId("leader"), 9),
-            new WorldUnitUpgradedEvent(new WorldUnitGroup.Stack(aiStack.Id), new WorldUnitId("soldier"), soldier.Id, 2, 60)
+            new WorldUnitUpgradedEvent(new WorldUnitGroup.Stack(aiStack.Id), new WorldUnitId("leader"), leader.Id, 2, 120),
+            new WorldUnitUpgradedEvent(new WorldUnitGroup.Stack(aiStack.Id), new WorldUnitId("soldier"), soldier.Id, 2, 60),
+            new WorldLeaderUpgradeGrantedEvent(aiStack.Id)
         ]);
 
         UnitGrid<WorldUnit> expectedUnits = new UnitGrid<WorldUnit>.Builder()
-            .Place(TestHelpers.SimpleUnit(new WorldUnitId("leader"), leader) with { Experience = 999 }, GridPosition.FrontBottom, false)
+            .Place(TestHelpers.SimpleUnit(new WorldUnitId("leader"), leader) with { Hitpoints = 120, Level = 2 }, GridPosition.FrontBottom, false)
             .Place(TestHelpers.SimpleUnit(new WorldUnitId("soldier"), soldier) with { Hitpoints = 60, Level = 2 }, GridPosition.FrontTop, false)
             .Build();
 
-        Assert.That(engine.State.Stacks[aiStack.Id], Is.EqualTo(aiStack with { Units = expectedUnits }));
+        Assert.That(engine.State.Stacks[aiStack.Id], Is.EqualTo(aiStack with { Units = expectedUnits, PendingLeaderUpgrades = 1 }));
     }
 
     [Test]
-    public void UpgradeLimitTest()
+    public void UpgradeBlockedTest()
     {
         WorldMap map = TestHelpers.SimpleMap(8, 1);
 
@@ -402,6 +403,8 @@ public sealed class WorldEngineAiAutoExperienceTests
             TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
             movementPoints: 4, leadership: 6);
         UnitDefinition soldier = TestHelpers.SimpleUnitDefinition("soldier", maxHitpoints: 50, initiative: 40, damage: 5);
+        UnitDefinition knight = TestHelpers.SimpleUnitDefinition("knight", maxHitpoints: 80, initiative: 60, damage: 10) with { Level = 2 };
+        WorldPlayerBuildingDefinitionId barracksId = new("barracks");
 
         WorldPlayer human = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map) with
         {
@@ -409,7 +412,8 @@ public sealed class WorldEngineAiAutoExperienceTests
         };
         WorldPlayer ai = TestHelpers.SimplePlayer(new WorldPlayerId(2), WorldRace.Heretic, map) with
         {
-            IsAi = true
+            IsAi = true,
+            Buildings = new WorldPlayerBuildings([barracksId], [])
         };
 
         WorldStack humanStack = TestHelpers.SimpleStack(
@@ -418,7 +422,7 @@ public sealed class WorldEngineAiAutoExperienceTests
             new WorldPosition(0, 0),
             new UnitGrid<WorldUnit>.Builder()
                 .Place(TestHelpers.SimpleUnit(new WorldUnitId("humanLeader"), leader), GridPosition.FrontBottom, false)
-                .Place(TestHelpers.SimpleUnit(new WorldUnitId("humanSoldier"), soldier) with { Level = 4 }, GridPosition.FrontTop, false)
+                .Place(TestHelpers.SimpleUnit(new WorldUnitId("humanSoldier"), soldier), GridPosition.FrontTop, false)
                 .Build(),
             movementPoints: 4);
         WorldStack aiStack = TestHelpers.SimpleStack(
@@ -427,7 +431,7 @@ public sealed class WorldEngineAiAutoExperienceTests
             new WorldPosition(7, 0),
             new UnitGrid<WorldUnit>.Builder()
                 .Place(TestHelpers.SimpleUnit(new WorldUnitId("leader"), leader), GridPosition.FrontBottom, false)
-                .Place(TestHelpers.SimpleUnit(new WorldUnitId("soldier"), soldier) with { Hitpoints = 60, Level = 2, Experience = 1090 }, GridPosition.FrontTop, false)
+                .Place(TestHelpers.SimpleUnit(new WorldUnitId("soldier"), soldier) with { Experience = 990 }, GridPosition.FrontTop, false)
                 .Build(),
             movementPoints: 4);
 
@@ -436,6 +440,9 @@ public sealed class WorldEngineAiAutoExperienceTests
             .WithDifficulty(WorldDifficulty.Average)
             .WithDefinition(leader)
             .WithDefinition(soldier)
+            .WithDefinition(knight)
+            .WithUnitUpgrade(new UnitUpgradeDefinition(soldier.Id, knight.Id, barracksId))
+            .WithDefinition(TestHelpers.SimpleBuildingDefinition(barracksId, WorldPlayerBuildingCategory.Unit))
             .WithUnitDynamicUpgrade(new UnitDynamicUpgradeDefinition(
                 leader.Id,
                 UpgradeChangeLevel: 3,
@@ -466,7 +473,7 @@ public sealed class WorldEngineAiAutoExperienceTests
 
         UnitGrid<WorldUnit> expectedUnits = new UnitGrid<WorldUnit>.Builder()
             .Place(TestHelpers.SimpleUnit(new WorldUnitId("leader"), leader) with { Experience = 20 }, GridPosition.FrontBottom, false)
-            .Place(TestHelpers.SimpleUnit(new WorldUnitId("soldier"), soldier) with { Hitpoints = 60, Level = 2, Experience = 1099 }, GridPosition.FrontTop, false)
+            .Place(TestHelpers.SimpleUnit(new WorldUnitId("soldier"), soldier) with { Experience = 999 }, GridPosition.FrontTop, false)
             .Build();
 
         Assert.That(engine.State.Stacks[aiStack.Id], Is.EqualTo(aiStack with { Units = expectedUnits }));
@@ -540,13 +547,13 @@ public sealed class WorldEngineAiAutoExperienceTests
             new WorldTurnStartedEvent(ai.Id),
             new WorldTurnResourcesGeneratedEvent(ai.Id, new WorldResourceSet(145, 0, 0, 0, 36, 0)),
             new WorldUnitUpgradedEvent(new WorldUnitGroup.Stack(aiStack.Id), new WorldUnitId("leader"), leader.Id, 2, 120),
-            new WorldUnitExperienceGainedEvent(new WorldUnitGroup.Stack(aiStack.Id), new WorldUnitId("soldier"), 9),
+            new WorldUnitUpgradedEvent(new WorldUnitGroup.Stack(aiStack.Id), new WorldUnitId("soldier"), soldier.Id, 2, 60),
             new WorldLeaderUpgradeGrantedEvent(aiStack.Id)
         ]);
 
         UnitGrid<WorldUnit> expectedUnits = new UnitGrid<WorldUnit>.Builder()
             .Place(TestHelpers.SimpleUnit(new WorldUnitId("leader"), leader) with { Hitpoints = 120, Level = 2 }, GridPosition.FrontBottom, false)
-            .Place(TestHelpers.SimpleUnit(new WorldUnitId("soldier"), soldier) with { Experience = 999 }, GridPosition.FrontTop, false)
+            .Place(TestHelpers.SimpleUnit(new WorldUnitId("soldier"), soldier) with { Hitpoints = 60, Level = 2 }, GridPosition.FrontTop, false)
             .Build();
 
         Assert.That(engine.State.Stacks[aiStack.Id], Is.EqualTo(aiStack with { Units = expectedUnits, PendingLeaderUpgrades = 1 }));
@@ -620,16 +627,17 @@ public sealed class WorldEngineAiAutoExperienceTests
             new WorldStackMovementRestoredEvent(aiStack.Id, 4),
             new WorldTurnStartedEvent(ai.Id),
             new WorldTurnResourcesGeneratedEvent(ai.Id, WorldResourceSet.Empty),
-            new WorldUnitExperienceGainedEvent(new WorldUnitGroup.Stack(aiStack.Id), new WorldUnitId("leader"), 9),
-            new WorldUnitExperienceGainedEvent(new WorldUnitGroup.Stack(aiStack.Id), new WorldUnitId("soldier"), 9)
+            new WorldUnitUpgradedEvent(new WorldUnitGroup.Stack(aiStack.Id), new WorldUnitId("leader"), leader.Id, 2, 120),
+            new WorldUnitUpgradedEvent(new WorldUnitGroup.Stack(aiStack.Id), new WorldUnitId("soldier"), soldier.Id, 2, 60),
+            new WorldLeaderUpgradeGrantedEvent(aiStack.Id)
         ]);
 
         UnitGrid<WorldUnit> expectedUnits = new UnitGrid<WorldUnit>.Builder()
-            .Place(TestHelpers.SimpleUnit(new WorldUnitId("leader"), leader) with { Experience = 999 }, GridPosition.FrontBottom, false)
-            .Place(TestHelpers.SimpleUnit(new WorldUnitId("soldier"), soldier) with { Experience = 999 }, GridPosition.FrontTop, false)
+            .Place(TestHelpers.SimpleUnit(new WorldUnitId("leader"), leader) with { Hitpoints = 120, Level = 2 }, GridPosition.FrontBottom, false)
+            .Place(TestHelpers.SimpleUnit(new WorldUnitId("soldier"), soldier) with { Hitpoints = 60, Level = 2 }, GridPosition.FrontTop, false)
             .Build();
 
-        Assert.That(engine.State.Stacks[aiStack.Id], Is.EqualTo(aiStack with { Units = expectedUnits }));
+        Assert.That(engine.State.Stacks[aiStack.Id], Is.EqualTo(aiStack with { Units = expectedUnits, PendingLeaderUpgrades = 1 }));
     }
 
     [Test]
@@ -747,7 +755,7 @@ public sealed class WorldEngineAiAutoExperienceTests
             ai.Id,
             new WorldPosition(7, 0),
             new UnitGrid<WorldUnit>.Builder()
-                .Place(TestHelpers.SimpleUnit(new WorldUnitId("leader"), leader) with { Experience = 990 }, GridPosition.FrontBottom, false)
+                .Place(TestHelpers.SimpleUnit(new WorldUnitId("leader"), leader), GridPosition.FrontBottom, false)
                 .Place(TestHelpers.SimpleUnit(new WorldUnitId("soldier"), soldier) with { Hitpoints = 20, Experience = 990 }, GridPosition.FrontTop, false)
                 .Build(),
             movementPoints: 4);
@@ -784,12 +792,12 @@ public sealed class WorldEngineAiAutoExperienceTests
             new WorldStackMovementRestoredEvent(aiStack.Id, 4),
             new WorldTurnStartedEvent(ai.Id),
             new WorldTurnResourcesGeneratedEvent(ai.Id, new WorldResourceSet(100, 0, 0, 0, 25, 0)),
-            new WorldUnitExperienceGainedEvent(new WorldUnitGroup.Stack(aiStack.Id), new WorldUnitId("leader"), 9),
+            new WorldUnitExperienceGainedEvent(new WorldUnitGroup.Stack(aiStack.Id), new WorldUnitId("leader"), 20),
             new WorldUnitUpgradedEvent(new WorldUnitGroup.Stack(aiStack.Id), new WorldUnitId("soldier"), knight.Id, 2, 80)
         ]);
 
         UnitGrid<WorldUnit> expectedUnits = new UnitGrid<WorldUnit>.Builder()
-            .Place(TestHelpers.SimpleUnit(new WorldUnitId("leader"), leader) with { Experience = 999 }, GridPosition.FrontBottom, false)
+            .Place(TestHelpers.SimpleUnit(new WorldUnitId("leader"), leader) with { Experience = 20 }, GridPosition.FrontBottom, false)
             .Place(TestHelpers.SimpleUnit(new WorldUnitId("soldier"), knight), GridPosition.FrontTop, false)
             .Build();
 
@@ -830,8 +838,8 @@ public sealed class WorldEngineAiAutoExperienceTests
             new WorldPosition(7, 0),
             new UnitGrid<WorldUnit>.Builder()
                 .Place(TestHelpers.SimpleUnit(new WorldUnitId("leader"), leader), GridPosition.FrontBottom, false)
-                .Place(TestHelpers.SimpleUnit(new WorldUnitId("soldier"), soldier) with { Hitpoints = 60, Level = 2, Experience = 1090 }, GridPosition.FrontTop, false)
-                .Place(TestHelpers.SimpleUnit(new WorldUnitId("recruit"), soldier) with { Experience = 990 }, GridPosition.BackTop, false)
+                .Place(TestHelpers.SimpleUnit(new WorldUnitId("soldier"), soldier) with { Hitpoints = 60, Level = 2, Experience = 1000 }, GridPosition.FrontTop, false)
+                .Place(TestHelpers.SimpleUnit(new WorldUnitId("recruit"), soldier) with { Experience = 900 }, GridPosition.BackTop, false)
                 .Build(),
             movementPoints: 4);
 
@@ -865,14 +873,14 @@ public sealed class WorldEngineAiAutoExperienceTests
             new WorldTurnStartedEvent(ai.Id),
             new WorldTurnResourcesGeneratedEvent(ai.Id, new WorldResourceSet(100, 0, 0, 0, 25, 0)),
             new WorldUnitExperienceGainedEvent(new WorldUnitGroup.Stack(aiStack.Id), new WorldUnitId("leader"), 20),
-            new WorldUnitExperienceGainedEvent(new WorldUnitGroup.Stack(aiStack.Id), new WorldUnitId("soldier"), 9),
-            new WorldUnitExperienceGainedEvent(new WorldUnitGroup.Stack(aiStack.Id), new WorldUnitId("recruit"), 9)
+            new WorldUnitExperienceGainedEvent(new WorldUnitGroup.Stack(aiStack.Id), new WorldUnitId("soldier"), 22),
+            new WorldUnitExperienceGainedEvent(new WorldUnitGroup.Stack(aiStack.Id), new WorldUnitId("recruit"), 20)
         ]);
 
         UnitGrid<WorldUnit> expectedUnits = new UnitGrid<WorldUnit>.Builder()
             .Place(TestHelpers.SimpleUnit(new WorldUnitId("leader"), leader) with { Experience = 20 }, GridPosition.FrontBottom, false)
-            .Place(TestHelpers.SimpleUnit(new WorldUnitId("soldier"), soldier) with { Hitpoints = 60, Level = 2, Experience = 1099 }, GridPosition.FrontTop, false)
-            .Place(TestHelpers.SimpleUnit(new WorldUnitId("recruit"), soldier) with { Experience = 999 }, GridPosition.BackTop, false)
+            .Place(TestHelpers.SimpleUnit(new WorldUnitId("soldier"), soldier) with { Hitpoints = 60, Level = 2, Experience = 1022 }, GridPosition.FrontTop, false)
+            .Place(TestHelpers.SimpleUnit(new WorldUnitId("recruit"), soldier) with { Experience = 920 }, GridPosition.BackTop, false)
             .Build();
 
         Assert.That(engine.State.Stacks[aiStack.Id], Is.EqualTo(aiStack with { Units = expectedUnits }));
