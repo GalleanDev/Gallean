@@ -7,7 +7,7 @@ internal sealed partial class BattleAiPlanner
         private const int MaxHitpointsLimit = 500;
 
         private static readonly UtilityScore.ResponseCurve PowerRatioCurve =
-            new UtilityScore.ResponseCurve.Polynomial(Slope: -7 * MaxScore, Exponent: 1, XShift: 250, YShift: 0);
+            new UtilityScore.ResponseCurve.Polynomial(Slope: 7 * MaxScore, Exponent: 1, XShift: 750, YShift: 0);
 
         private static readonly UtilityScore.ResponseCurve MaxHitpointsCurve =
             new UtilityScore.ResponseCurve.Polynomial(Slope: MaxScore - UtilityScore.MinScore, Exponent: 1, XShift: 0, YShift: UtilityScore.MinScore);
@@ -99,7 +99,7 @@ internal sealed partial class BattleAiPlanner
             int power = CanDamage(state, side) ? estimate.GetPower(side) : 0;
             int enemyPower = estimate.GetPower(side.GetOpposite());
 
-            return UtilityScore.Ratio(power, power + enemyPower, PowerRatioCurve);
+            return UtilityScore.Ratio(enemyPower, power + enemyPower, PowerRatioCurve);
         }
 
         private int EstimateDamage(BattleState state, BattleUnit target)
