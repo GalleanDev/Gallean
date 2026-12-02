@@ -10409,4 +10409,68 @@ public sealed class WorldScreenViewModelTests
         Assert.That(endTurn.IsCompleted, Is.True);
         Assert.That(gameModel.Snapshot.ViewPlayerId, Is.EqualTo(first.Id));
     }
+
+    [Test]
+    public async Task CapturedCapitalCursorTypeTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(16, 10);
+
+        WorldPlayer player1 = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map);
+        WorldPlayer player2 = TestHelpers.SimplePlayer(new WorldPlayerId(2), WorldRace.Heretic, map);
+        WorldPlayer player3 = TestHelpers.SimplePlayer(new WorldPlayerId(3), WorldRace.Human, map);
+
+        UnitDefinition leader = TestHelpers.SimpleLeaderDefinition(
+            TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
+            movementPoints: 20,
+            leadership: 3);
+
+        WorldStack stack = TestHelpers.SimpleStack(
+            new WorldStackId("Stack"),
+            player1.Id,
+            new WorldPosition(8, 8),
+            TestHelpers.SingleUnitGrid(new WorldUnitId("leader"), leader),
+            movementPoints: 20);
+
+        WorldCapital capturedCapital = TestHelpers.SimpleCapital(
+            new WorldFortificationId("Captured"),
+            player2.Id,
+            new WorldPosition(4, 4),
+            UnitGrid<WorldUnit>.Empty) with { CapturedById = player1.Id };
+
+        WorldCapital capital = TestHelpers.SimpleCapital(
+            new WorldFortificationId("Capital"),
+            player3.Id,
+            new WorldPosition(12, 4),
+            UnitGrid<WorldUnit>.Empty);
+
+        (GameSession session, _) = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(leader)
+            .WithDefinition(TestHelpers.SimpleLord(player1.LordId, player1.Race, LordCategory.Warrior))
+            .WithDefinition(TestHelpers.SimpleLord(player2.LordId, player2.Race, LordCategory.Warrior))
+            .WithDefinition(TestHelpers.SimpleLord(player3.LordId, player3.Race, LordCategory.Warrior))
+            .WithPlayer(player1)
+            .WithPlayer(player2)
+            .WithPlayer(player3)
+            .WithStack(stack)
+            .WithSubrace(TestHelpers.NeutralSubrace)
+            .WithCapital(capturedCapital)
+            .WithCapital(capital)
+            .BuildSession();
+
+        GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
+        GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
+        WorldScreenViewModel world = new(gameModel, gameViewModel, new RandomProvider(0));
+        gameViewModel.ShowScreen(world);
+        world.CompleteGameStart();
+
+        await world.HandleMapClickAsync(stack.Position, null, 1);
+        world.UpdateHover(new WorldPosition(4, 4), null);
+
+        Assert.That(world.CursorType, Is.EqualTo(AssetAnimationKey.CursorType.Default));
+
+        world.UpdateHover(new WorldPosition(12, 4), null);
+
+        Assert.That(world.CursorType, Is.EqualTo(AssetAnimationKey.CursorType.CastSpell));
+    }
 }

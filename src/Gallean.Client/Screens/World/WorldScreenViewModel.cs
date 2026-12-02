@@ -1815,6 +1815,10 @@ internal sealed partial class WorldScreenViewModel :
                     {
                         return AssetAnimationKey.CursorType.Move;
                     }
+                    else if (plan.IsObstacleAt(position))
+                    {
+                        return AssetAnimationKey.CursorType.Default;
+                    }
                     else if (IsThief(selectedStack))
                     {
                         return AssetAnimationKey.CursorType.Negotiate;
