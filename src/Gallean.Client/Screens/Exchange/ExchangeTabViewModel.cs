@@ -211,11 +211,6 @@ internal sealed partial class ExchangeTabViewModel
 
     private bool CanTransferAll(InventoryTransferDirection direction)
     {
-        if (IsBusy)
-        {
-            return false;
-        }
-
         WorldCommandResult commandResult = GameModel.World.DryRunCommand(BuildTransferAllCommand(direction));
 
         return !commandResult.Failed;

@@ -15,8 +15,6 @@ internal sealed partial class LeaderUpgradeViewModel : AbstractGameScreenViewMod
         this.stackId = stackId;
 
         RefreshView();
-
-        RegisterSnapshotGatedCommands(LearnCommand);
     }
 
     [ObservableProperty]
@@ -53,7 +51,7 @@ internal sealed partial class LeaderUpgradeViewModel : AbstractGameScreenViewMod
         ApplySelection();
     }
 
-    [RelayCommand(CanExecute = nameof(CanLearn))]
+    [RelayCommand(CanExecute = nameof(HasSelectedUpgrade))]
     private async Task LearnAsync()
     {
         if (selectedModifierId is null)
@@ -90,16 +88,6 @@ internal sealed partial class LeaderUpgradeViewModel : AbstractGameScreenViewMod
         }
 
         CloseSelf();
-    }
-
-    private bool CanLearn()
-    {
-        if (IsBusy)
-        {
-            return false;
-        }
-
-        return HasSelectedUpgrade;
     }
 
     private void RefreshView()

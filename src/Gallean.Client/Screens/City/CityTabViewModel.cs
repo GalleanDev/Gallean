@@ -42,10 +42,6 @@ internal sealed partial class CityTabViewModel
         RefreshView();
 
         RegisterSnapshotGatedCommands(
-            HealCommand,
-            ResurrectCommand,
-            DismissCommand,
-            LockTypeCommand,
             AutoFitCommand,
             ExitStackCommand,
             UpgradeCommand,
@@ -303,11 +299,6 @@ internal sealed partial class CityTabViewModel
 
     private bool CanTransferAll(InventoryTransferDirection direction)
     {
-        if (IsBusy)
-        {
-            return false;
-        }
-
         WorldTransferInventoryCommand? command = BuildTransferAllCommand(direction);
 
         if (command is not null)
@@ -335,11 +326,6 @@ internal sealed partial class CityTabViewModel
 
     private bool CanAutoFit()
     {
-        if (IsBusy)
-        {
-            return false;
-        }
-
         return visitingStack is not null;
     }
 
@@ -359,11 +345,6 @@ internal sealed partial class CityTabViewModel
 
     private bool CanExitStack()
     {
-        if (IsBusy)
-        {
-            return false;
-        }
-
         return visitingStack is not null;
     }
 
@@ -373,38 +354,28 @@ internal sealed partial class CityTabViewModel
         IsUiVisible = !IsUiVisible;
     }
 
-    [RelayCommand(CanExecute = nameof(CanTargetUnitAction))]
+    [RelayCommand]
     private void Heal()
     {
         BeginTargeting(UnitActionType.Heal);
     }
 
-    [RelayCommand(CanExecute = nameof(CanTargetUnitAction))]
+    [RelayCommand]
     private void Resurrect()
     {
         BeginTargeting(UnitActionType.Resurrect);
     }
 
-    [RelayCommand(CanExecute = nameof(CanTargetUnitAction))]
+    [RelayCommand]
     private void Dismiss()
     {
         BeginTargeting(UnitActionType.Dismiss);
     }
 
-    [RelayCommand(CanExecute = nameof(CanTargetUnitAction))]
+    [RelayCommand]
     private void LockType()
     {
         BeginTargeting(UnitActionType.LockType);
-    }
-
-    private bool CanTargetUnitAction()
-    {
-        if (IsBusy)
-        {
-            return false;
-        }
-
-        return true;
     }
 
     private void BeginTargeting(UnitActionType type)
@@ -711,11 +682,6 @@ internal sealed partial class CityTabViewModel
 
     private bool CanUpgrade()
     {
-        if (IsBusy)
-        {
-            return false;
-        }
-
         return cityInfo.Growth is not null && cityInfo.Growth.Error is null;
     }
 

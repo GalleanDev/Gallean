@@ -36,7 +36,7 @@ internal abstract partial class StackTabViewModel
         DragDrop = new DragDropViewModel(gameModel, this);
         DropZones = [SpellDropZone, GroundDropZone, DismissDropZone];
 
-        RegisterSnapshotGatedCommands(DismissCommand, LockTypeCommand, OpenSpellItemsCommand);
+        RegisterSnapshotGatedCommands(OpenSpellItemsCommand);
     }
 
     public ManagementScreenViewModel Screen { get; }
@@ -550,26 +550,16 @@ internal abstract partial class StackTabViewModel
         StackLeadership = string.Empty;
     }
 
-    [RelayCommand(CanExecute = nameof(CanTargetUnitAction))]
+    [RelayCommand]
     private void Dismiss()
     {
         BeginTargeting(UnitActionType.Dismiss);
     }
 
-    [RelayCommand(CanExecute = nameof(CanTargetUnitAction))]
+    [RelayCommand]
     private void LockType()
     {
         BeginTargeting(UnitActionType.LockType);
-    }
-
-    private bool CanTargetUnitAction()
-    {
-        if (IsBusy)
-        {
-            return false;
-        }
-
-        return true;
     }
 
     private void BeginTargeting(UnitActionType type)
