@@ -72,7 +72,7 @@ public sealed class WorldEngineBoostSpellTests
                 new WorldUnitModifierAppliedEvent(
                     new WorldUnitGroup.Stack(stack.Id),
                     new WorldUnitId("stack1Leader"),
-                    new UnitModifier(ModifierId, RemainingTurns: 1))
+                    UnitModifier.FromSpell(ModifierId, 1, player.Id))
             ]);
     }
 
@@ -97,7 +97,7 @@ public sealed class WorldEngineBoostSpellTests
             player.Id,
             leader,
             new WorldPosition(0, 0),
-            [new UnitModifier(ModifierId, RemainingTurns: 1)]);
+            [UnitModifier.FromSpell(ModifierId, 1, player.Id)]);
 
         WorldEngine engine = new TestWorldEngineBuilder()
             .WithMap(map)
@@ -159,11 +159,11 @@ public sealed class WorldEngineBoostSpellTests
                 new WorldUnitModifierAppliedEvent(
                     new WorldUnitGroup.Stack(own.Id),
                     new WorldUnitId("ownLeader"),
-                    new UnitModifier(ModifierId, RemainingTurns: 1)),
+                    UnitModifier.FromSpell(ModifierId, 1, player.Id)),
                 new WorldUnitModifierAppliedEvent(
                     new WorldUnitGroup.Stack(theirs.Id),
                     new WorldUnitId("theirsLeader"),
-                    new UnitModifier(ModifierId, RemainingTurns: 1))
+                    UnitModifier.FromSpell(ModifierId, 1, player.Id))
             ]);
     }
 
@@ -203,11 +203,11 @@ public sealed class WorldEngineBoostSpellTests
                 new WorldUnitModifierAppliedEvent(
                     new WorldUnitGroup.Stack(near.Id),
                     new WorldUnitId("nearLeader"),
-                    new UnitModifier(ModifierId, RemainingTurns: 1)),
+                    UnitModifier.FromSpell(ModifierId, 1, player.Id)),
                 new WorldUnitModifierAppliedEvent(
                     new WorldUnitGroup.Stack(far.Id),
                     new WorldUnitId("farLeader"),
-                    new UnitModifier(ModifierId, RemainingTurns: 1))
+                    UnitModifier.FromSpell(ModifierId, 1, player.Id))
             ]);
     }
 
@@ -261,7 +261,7 @@ public sealed class WorldEngineBoostSpellTests
                 new WorldUnitModifierAppliedEvent(
                     new WorldUnitGroup.Stack(stack.Id),
                     new WorldUnitId("leader"),
-                    new UnitModifier(ModifierId, RemainingTurns: 1))
+                    UnitModifier.FromSpell(ModifierId, 1, player.Id))
             ]);
 
         Assert.That(engine.State, Is.EqualTo(
@@ -277,7 +277,7 @@ public sealed class WorldEngineBoostSpellTests
                 Stacks = engine.State.Stacks.SetItem(stack.Id, stack with
                 {
                     Units = new UnitGrid<WorldUnit>.Builder()
-                        .Place(TestHelpers.SimpleUnit(new WorldUnitId("leader"), leader) with { Modifiers = [new UnitModifier(ModifierId, RemainingTurns: 1)] }, GridPosition.FrontBottom, true)
+                        .Place(TestHelpers.SimpleUnit(new WorldUnitId("leader"), leader) with { Modifiers = [UnitModifier.FromSpell(ModifierId, 1, player.Id)] }, GridPosition.FrontBottom, true)
                         .Build()
                 })
             }));
@@ -345,7 +345,7 @@ public sealed class WorldEngineBoostSpellTests
                 new WorldUnitModifierAppliedEvent(
                     new WorldUnitGroup.Stack(stack.Id),
                     new WorldUnitId("stack1Leader"),
-                    new UnitModifier(ModifierId, RemainingTurns: 1))
+                    UnitModifier.FromSpell(ModifierId, 1, player.Id))
             ]);
 
         Assert.That(engine.State, Is.EqualTo(
@@ -374,7 +374,7 @@ public sealed class WorldEngineBoostSpellTests
                                     UnitModifier.Permanent(new UnitModifierDefinitionId("carried6")),
                                     UnitModifier.Permanent(new UnitModifierDefinitionId("carried7")),
                                     UnitModifier.Permanent(new UnitModifierDefinitionId("carried8")),
-                                    new UnitModifier(ModifierId, RemainingTurns: 1)
+                                    UnitModifier.FromSpell(ModifierId, 1, player.Id)
                                 ]
                             },
                             GridPosition.BackBottom,
@@ -439,7 +439,7 @@ public sealed class WorldEngineBoostSpellTests
                 new WorldUnitModifierAppliedEvent(
                     new WorldUnitGroup.Stack(allied.Id),
                     new WorldUnitId("alliedLeader"),
-                    new UnitModifier(ModifierId, RemainingTurns: 1))
+                    UnitModifier.FromSpell(ModifierId, 1, player.Id))
             ]);
     }
 
@@ -493,7 +493,7 @@ public sealed class WorldEngineBoostSpellTests
                 new WorldUnitModifierAppliedEvent(
                     new WorldUnitGroup.Stack(own.Id),
                     new WorldUnitId("ownLeader"),
-                    new UnitModifier(ModifierId, RemainingTurns: 1))
+                    UnitModifier.FromSpell(ModifierId, 1, player.Id))
             ]);
     }
 
@@ -583,7 +583,7 @@ public sealed class WorldEngineBoostSpellTests
                             TestHelpers.SimpleUnit(new WorldUnitId("leader"), leader) with
                             {
                                 Hitpoints = 110,
-                                Modifiers = [new UnitModifier(ModifierId, RemainingTurns: 1)]
+                                Modifiers = [UnitModifier.FromSpell(ModifierId, 1, player.Id)]
                             },
                             GridPosition.BackBottom,
                             false)
@@ -645,7 +645,7 @@ public sealed class WorldEngineBoostSpellTests
                             TestHelpers.SimpleUnit(new WorldUnitId("leader"), leader) with
                             {
                                 Hitpoints = 60,
-                                Modifiers = [new UnitModifier(ModifierId, RemainingTurns: 1)]
+                                Modifiers = [UnitModifier.FromSpell(ModifierId, 1, player.Id)]
                             },
                             GridPosition.BackBottom,
                             false)

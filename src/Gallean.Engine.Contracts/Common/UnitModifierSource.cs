@@ -6,5 +6,6 @@ public enum UnitModifierSource
     Equipment,
     Scenario,
     Fortification,
-    Potion
+    Potion,
+    Spell
 }

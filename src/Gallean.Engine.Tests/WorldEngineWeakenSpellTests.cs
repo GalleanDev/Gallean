@@ -75,7 +75,7 @@ public sealed class WorldEngineWeakenSpellTests
                 new WorldUnitModifierAppliedEvent(
                     new WorldUnitGroup.Stack(theirs.Id),
                     new WorldUnitId("theirsLeader"),
-                    new UnitModifier(ModifierId, RemainingTurns: 1))
+                    UnitModifier.FromSpell(ModifierId, 1, player.Id))
             ]);
 
         Assert.That(engine.State, Is.EqualTo(
@@ -91,7 +91,7 @@ public sealed class WorldEngineWeakenSpellTests
                 Stacks = engine.State.Stacks.SetItem(theirs.Id, theirs with
                 {
                     Units = new UnitGrid<WorldUnit>.Builder()
-                        .Place(TestHelpers.SimpleUnit(new WorldUnitId("theirsLeader"), leader) with { Modifiers = [new UnitModifier(ModifierId, RemainingTurns: 1)] }, GridPosition.BackBottom, false)
+                        .Place(TestHelpers.SimpleUnit(new WorldUnitId("theirsLeader"), leader) with { Modifiers = [UnitModifier.FromSpell(ModifierId, 1, player.Id)] }, GridPosition.BackBottom, false)
                         .Build()
                 })
             }));
@@ -120,7 +120,7 @@ public sealed class WorldEngineWeakenSpellTests
             enemy.Id,
             leader,
             new WorldPosition(0, 0),
-            [new UnitModifier(ModifierId, RemainingTurns: 1)]);
+            [UnitModifier.FromSpell(ModifierId, 1, player.Id)]);
 
         WorldEngine engine = new TestWorldEngineBuilder()
             .WithMap(map)
@@ -184,11 +184,11 @@ public sealed class WorldEngineWeakenSpellTests
                 new WorldUnitModifierAppliedEvent(
                     new WorldUnitGroup.Stack(own.Id),
                     new WorldUnitId("ownLeader"),
-                    new UnitModifier(ModifierId, RemainingTurns: 1)),
+                    UnitModifier.FromSpell(ModifierId, 1, player.Id)),
                 new WorldUnitModifierAppliedEvent(
                     new WorldUnitGroup.Stack(theirs.Id),
                     new WorldUnitId("theirsLeader"),
-                    new UnitModifier(ModifierId, RemainingTurns: 1))
+                    UnitModifier.FromSpell(ModifierId, 1, player.Id))
             ]);
 
         Assert.That(engine.State, Is.EqualTo(
@@ -202,8 +202,8 @@ public sealed class WorldEngineWeakenSpellTests
                     }
                 }),
                 Stacks = engine.State.Stacks
-                    .SetItem(own.Id, UnitStack(new WorldUnitId("ownLeader"), own.Id, player.Id, leader, new WorldPosition(0, 0), [new UnitModifier(ModifierId, RemainingTurns: 1)]))
-                    .SetItem(theirs.Id, UnitStack(new WorldUnitId("theirsLeader"), theirs.Id, enemy.Id, leader, new WorldPosition(1, 1), [new UnitModifier(ModifierId, RemainingTurns: 1)]))
+                    .SetItem(own.Id, UnitStack(new WorldUnitId("ownLeader"), own.Id, player.Id, leader, new WorldPosition(0, 0), [UnitModifier.FromSpell(ModifierId, 1, player.Id)]))
+                    .SetItem(theirs.Id, UnitStack(new WorldUnitId("theirsLeader"), theirs.Id, enemy.Id, leader, new WorldPosition(1, 1), [UnitModifier.FromSpell(ModifierId, 1, player.Id)]))
             }));
     }
 
@@ -267,15 +267,15 @@ public sealed class WorldEngineWeakenSpellTests
                 new WorldUnitModifierAppliedEvent(
                     new WorldUnitGroup.Stack(own.Id),
                     new WorldUnitId("ownLeader"),
-                    new UnitModifier(ModifierId, RemainingTurns: 1)),
+                    UnitModifier.FromSpell(ModifierId, 1, player.Id)),
                 new WorldUnitModifierAppliedEvent(
                     new WorldUnitGroup.Stack(allied.Id),
                     new WorldUnitId("alliedLeader"),
-                    new UnitModifier(ModifierId, RemainingTurns: 1)),
+                    UnitModifier.FromSpell(ModifierId, 1, player.Id)),
                 new WorldUnitModifierAppliedEvent(
                     new WorldUnitGroup.Stack(theirs.Id),
                     new WorldUnitId("theirsLeader"),
-                    new UnitModifier(ModifierId, RemainingTurns: 1))
+                    UnitModifier.FromSpell(ModifierId, 1, player.Id))
             ]);
 
         Assert.That(engine.State, Is.EqualTo(
@@ -289,9 +289,9 @@ public sealed class WorldEngineWeakenSpellTests
                     }
                 }),
                 Stacks = engine.State.Stacks
-                    .SetItem(own.Id, UnitStack(new WorldUnitId("ownLeader"), own.Id, player.Id, leader, new WorldPosition(0, 0), [new UnitModifier(ModifierId, RemainingTurns: 1)]))
-                    .SetItem(allied.Id, UnitStack(new WorldUnitId("alliedLeader"), allied.Id, ally.Id, leader, new WorldPosition(1, 0), [new UnitModifier(ModifierId, RemainingTurns: 1)]))
-                    .SetItem(theirs.Id, UnitStack(new WorldUnitId("theirsLeader"), theirs.Id, enemy.Id, leader, new WorldPosition(1, 1), [new UnitModifier(ModifierId, RemainingTurns: 1)]))
+                    .SetItem(own.Id, UnitStack(new WorldUnitId("ownLeader"), own.Id, player.Id, leader, new WorldPosition(0, 0), [UnitModifier.FromSpell(ModifierId, 1, player.Id)]))
+                    .SetItem(allied.Id, UnitStack(new WorldUnitId("alliedLeader"), allied.Id, ally.Id, leader, new WorldPosition(1, 0), [UnitModifier.FromSpell(ModifierId, 1, player.Id)]))
+                    .SetItem(theirs.Id, UnitStack(new WorldUnitId("theirsLeader"), theirs.Id, enemy.Id, leader, new WorldPosition(1, 1), [UnitModifier.FromSpell(ModifierId, 1, player.Id)]))
             }));
     }
 
@@ -337,11 +337,11 @@ public sealed class WorldEngineWeakenSpellTests
                 new WorldUnitModifierAppliedEvent(
                     new WorldUnitGroup.Stack(near.Id),
                     new WorldUnitId("nearLeader"),
-                    new UnitModifier(ModifierId, RemainingTurns: 1)),
+                    UnitModifier.FromSpell(ModifierId, 1, player.Id)),
                 new WorldUnitModifierAppliedEvent(
                     new WorldUnitGroup.Stack(far.Id),
                     new WorldUnitId("farLeader"),
-                    new UnitModifier(ModifierId, RemainingTurns: 1))
+                    UnitModifier.FromSpell(ModifierId, 1, player.Id))
             ]);
 
         Assert.That(engine.State, Is.EqualTo(
@@ -358,13 +358,13 @@ public sealed class WorldEngineWeakenSpellTests
                     .SetItem(near.Id, near with
                     {
                         Units = new UnitGrid<WorldUnit>.Builder()
-                            .Place(TestHelpers.SimpleUnit(new WorldUnitId("nearLeader"), leader) with { Modifiers = [new UnitModifier(ModifierId, RemainingTurns: 1)] }, GridPosition.BackBottom, false)
+                            .Place(TestHelpers.SimpleUnit(new WorldUnitId("nearLeader"), leader) with { Modifiers = [UnitModifier.FromSpell(ModifierId, 1, player.Id)] }, GridPosition.BackBottom, false)
                             .Build()
                     })
                     .SetItem(far.Id, far with
                     {
                         Units = new UnitGrid<WorldUnit>.Builder()
-                            .Place(TestHelpers.SimpleUnit(new WorldUnitId("farLeader"), leader) with { Modifiers = [new UnitModifier(ModifierId, RemainingTurns: 1)] }, GridPosition.BackBottom, false)
+                            .Place(TestHelpers.SimpleUnit(new WorldUnitId("farLeader"), leader) with { Modifiers = [UnitModifier.FromSpell(ModifierId, 1, player.Id)] }, GridPosition.BackBottom, false)
                             .Build()
                     })
             }));
@@ -417,7 +417,7 @@ public sealed class WorldEngineWeakenSpellTests
                 new WorldUnitModifierAppliedEvent(
                     new WorldUnitGroup.Stack(theirs.Id),
                     new WorldUnitId("theirsLeader"),
-                    new UnitModifier(ModifierId, RemainingTurns: 1)),
+                    UnitModifier.FromSpell(ModifierId, 1, player.Id)),
                 new WorldStackMovementConsumedEvent(theirs.Id, 0)
             ]);
 
@@ -434,10 +434,90 @@ public sealed class WorldEngineWeakenSpellTests
                 Stacks = engine.State.Stacks.SetItem(theirs.Id, theirs with
                 {
                     Units = new UnitGrid<WorldUnit>.Builder()
-                        .Place(TestHelpers.SimpleUnit(new WorldUnitId("theirsLeader"), leader) with { Modifiers = [new UnitModifier(ModifierId, RemainingTurns: 1)] }, GridPosition.BackBottom, false)
+                        .Place(TestHelpers.SimpleUnit(new WorldUnitId("theirsLeader"), leader) with { Modifiers = [UnitModifier.FromSpell(ModifierId, 1, player.Id)] }, GridPosition.BackBottom, false)
                         .Build(),
                     MovementPoints = 0
                 })
             }));
+    }
+
+    [Test]
+    public void DurationTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(2, 2);
+
+        UnitDefinition leader = TestHelpers.SimpleLeaderDefinition(
+            TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
+            movementPoints: 6, leadership: 6);
+        WorldSpellDefinition spell = WeakenSpell(areaRadius: 0);
+
+        UnitModifierDefinition modifier = TestHelpers.SimpleModifier("modifier") with
+        {
+            MaxMovement = new UnitStatModifier(0, -100)
+        };
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map) with
+        {
+            Spellbook = new WorldPlayerSpellbook([], [WeakenSpellId])
+        };
+
+        WorldPlayer enemy = TestHelpers.SimplePlayer(new WorldPlayerId(2), WorldRace.Human, map);
+        WorldStack theirs = UnitStack(new WorldUnitId("theirsLeader"), new WorldStackId("Theirs"), enemy.Id, leader, new WorldPosition(0, 0), []);
+
+        WorldEngine engine = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(leader)
+            .WithDefinition(spell)
+            .WithDefinition(modifier)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithDefinition(TestHelpers.SimpleLord(enemy.LordId, enemy.Race, LordCategory.Warrior))
+            .WithPlayer(enemy)
+            .WithStack(theirs)
+            .Build();
+
+        engine.DispatchCommand(new WorldCastSpellCommand(WeakenSpellId, new WorldSpellTarget(new WorldPosition(0, 0), Radius: 0)));
+
+        engine.CheckCommand(new WorldEndTurnCommand(), [
+            new WorldTurnEndedEvent(player.Id),
+            new WorldTurnStartingEvent(enemy.Id),
+            new WorldStackMovementRestoredEvent(theirs.Id, 0),
+            new WorldTurnStartedEvent(enemy.Id),
+            new WorldTurnResourcesGeneratedEvent(enemy.Id, new WorldResourceSet(100, 0, 0, 25, 0, 0))
+        ]);
+
+        Assert.That(engine.State.Stacks[theirs.Id], Is.EqualTo(theirs with
+        {
+            Units = new UnitGrid<WorldUnit>.Builder()
+                .Place(
+                    TestHelpers.SimpleUnit(new WorldUnitId("theirsLeader"), leader) with
+                    {
+                        Modifiers = [UnitModifier.FromSpell(ModifierId, 1, player.Id)]
+                    },
+                    GridPosition.BackBottom,
+                    false)
+                .Build(),
+            MovementPoints = 0
+        }));
+
+        engine.CheckCommand(new WorldEndTurnCommand(), [
+            new WorldTurnEndedEvent(enemy.Id),
+            new WorldRoundEndedEvent(),
+            new WorldRoundStartedEvent(),
+            new WorldTurnStartingEvent(player.Id),
+            new WorldUnitModifierExpiredEvent(new WorldUnitGroup.Stack(theirs.Id), new WorldUnitId("theirsLeader"), ModifierId),
+            new WorldTurnStartedEvent(player.Id),
+            new WorldTurnResourcesGeneratedEvent(player.Id, new WorldResourceSet(100, 25, 0, 0, 0, 0))
+        ]);
+
+        engine.CheckCommand(new WorldEndTurnCommand(), [
+            new WorldTurnEndedEvent(player.Id),
+            new WorldTurnStartingEvent(enemy.Id),
+            new WorldStackMovementRestoredEvent(theirs.Id, 6),
+            new WorldTurnStartedEvent(enemy.Id),
+            new WorldTurnResourcesGeneratedEvent(enemy.Id, new WorldResourceSet(100, 0, 0, 25, 0, 0))
+        ]);
+
+        Assert.That(engine.State.Stacks[theirs.Id], Is.EqualTo(theirs));
     }
 }

@@ -313,7 +313,8 @@ internal static class UnitPermanentModifierBuilder
             UnitModifierSource.Equipment => Tr("From equipment"),
             UnitModifierSource.Scenario => Tr("Permanent"),
             UnitModifierSource.Fortification => Tr("From city"),
-            UnitModifierSource.Potion => Tr("Potion")
+            UnitModifierSource.Potion => Tr("Potion"),
+            UnitModifierSource.Spell => Tr("Spell")
         };
     }
 }

@@ -22,7 +22,7 @@ internal abstract class WorldAbstractModifierSpellResolver<TEffect> : WorldAbstr
                 events.Add(new WorldUnitModifierAppliedEvent(
                     new WorldUnitGroup.Stack(stack.Id),
                     unit.Id,
-                    new UnitModifier(modifier, context.Globals.SpellModifierDurationTurns)));
+                    UnitModifier.FromSpell(modifier, context.Globals.SpellModifierDurationTurns, casterId)));
             }
         }
 
