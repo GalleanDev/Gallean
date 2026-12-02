@@ -554,16 +554,11 @@ internal sealed partial class BattleScreenViewModel : AbstractGameScreenViewMode
         }
     }
 
-    private BattlePositions ResolvePositions(BattlePosition position)
+    private static BattlePositions ResolvePositions(BattlePosition position)
     {
         BattlePosition opposite = position.GetOpposite();
 
-        return battle.ViewerSide switch
-        {
-            BattleViewerSide.Attacker => new BattlePositions(Attacker: position, Defender: opposite),
-            BattleViewerSide.Defender => new BattlePositions(Attacker: opposite, Defender: position),
-            BattleViewerSide.None => new BattlePositions(Attacker: position, Defender: opposite)
-        };
+        return new BattlePositions(Attacker: position, Defender: opposite);
     }
 
     private async Task UpdateSidesAsync()

@@ -1350,7 +1350,7 @@ public sealed class BattleScreenViewModelTests
 
         GameViewModel gameViewModel = new TestGameViewModelBuilder()
             .WithAssets(assets)
-            .WithSettings(GameSettings.Create(100, 100, false, 100, 5, 10, BattleSpeed.Normal, UiSize.Normal, true, MovementSpeed.Normal, null, null, BattlePosition.Right, true, true))
+            .WithSettings(GameSettings.Create(100, 100, false, 100, 5, 10, BattleSpeed.Normal, UiSize.Normal, true, MovementSpeed.Normal, null, null, BattlePosition.Left, true, true))
             .Build();
         IAssetMetadataProvider assetMetadata = new TestMetadataProviderBuilder()
             .WithAnimation(new AssetAnimationKey.BattleUnit(new UnitDefinitionId("attacker"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker), new AssetAnimationMetadata(FrameCount: 1, Width: 80, Height: 120, OffsetX: 375, OffsetY: 420, TriggerFrame: 1, SecondTriggerFrame: 0))
@@ -4521,7 +4521,7 @@ public sealed class BattleScreenViewModelTests
 
         GameViewModel gameViewModel = new TestGameViewModelBuilder()
             .WithAssets(assets)
-            .WithSettings(GameSettings.Create(100, 100, false, 100, 5, 10, BattleSpeed.Normal, UiSize.Normal, true, MovementSpeed.Normal, null, null, BattlePosition.Right, true, true))
+            .WithSettings(GameSettings.Create(100, 100, false, 100, 5, 10, BattleSpeed.Normal, UiSize.Normal, true, MovementSpeed.Normal, null, null, BattlePosition.Left, true, true))
             .Build();
         IAssetMetadataProvider assetMetadata = new TestMetadataProviderBuilder()
             .WithAnimation(new AssetAnimationKey.BattleUnit(new UnitDefinitionId("attacker"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker), new AssetAnimationMetadata(FrameCount: 1, Width: 80, Height: 120, OffsetX: 375, OffsetY: 420, TriggerFrame: 1, SecondTriggerFrame: 0))
@@ -5550,40 +5550,20 @@ public sealed class BattleScreenViewModelTests
             .WithSettings(GameSettings.Create(100, 100, false, 100, 5, 10, BattleSpeed.Normal, UiSize.Normal, true, MovementSpeed.Normal, null, null, BattlePosition.Left, true, true))
             .Build();
         IAssetMetadataProvider assetMetadata = new TestMetadataProviderBuilder()
-            .WithAnimation(new AssetAnimationKey.BattleUnit(new UnitDefinitionId("attacker"), AssetAnimationKey.BattleUnitPose.Idle, BattleSide.Defender), new AssetAnimationMetadata(FrameCount: 1, Width: 80, Height: 120, OffsetX: 375, OffsetY: 420, TriggerFrame: null, SecondTriggerFrame: null))
-            .WithAnimation(new AssetAnimationKey.BattleUnit(new UnitDefinitionId("enemy"), AssetAnimationKey.BattleUnitPose.Idle, BattleSide.Attacker), new AssetAnimationMetadata(FrameCount: 1, Width: 80, Height: 120, OffsetX: 375, OffsetY: 420, TriggerFrame: null, SecondTriggerFrame: null))
+            .WithAnimation(new AssetAnimationKey.BattleUnit(new UnitDefinitionId("attacker"), AssetAnimationKey.BattleUnitPose.Idle, BattleSide.Attacker), new AssetAnimationMetadata(FrameCount: 1, Width: 80, Height: 120, OffsetX: 375, OffsetY: 420, TriggerFrame: null, SecondTriggerFrame: null))
+            .WithAnimation(new AssetAnimationKey.BattleUnit(new UnitDefinitionId("enemy"), AssetAnimationKey.BattleUnitPose.Idle, BattleSide.Defender), new AssetAnimationMetadata(FrameCount: 1, Width: 80, Height: 120, OffsetX: 375, OffsetY: 420, TriggerFrame: null, SecondTriggerFrame: null))
             .Build();
         BattleScreenViewModel viewModel = new(gameModel, battle, gameViewModel, assetMetadata, NullAssetPreloader.Instance, MusicQueue.Create([new AssetSoundKey.BattleMusic(Variant: 0)], isLooping: true), new RandomProvider(0));
         await viewModel.CompleteTransitionAsync();
 
         Assert.That(viewModel.LeftGrid.Units, Is.EqualTo([
             new BattleGridUnitViewModel(
-                enemyId,
-                new BattleGridTile(BattleSide.Defender, GridPosition.FrontBottom),
-                new AssetSpriteKey.UnitFace(enemyDefinition.Id),
-                facing: BattleSide.Attacker,
-                row: 2,
-                column: 1,
-                columnSpan: 1,
-                hitpoints: 30,
-                maxHitpoints: 30,
-                BattleUnitState.Presence.Alive,
-                isPendingUpgrade: false,
-                highLevelRank: 0,
-                isCurrent: true,
-                marker: null,
-                feedback: [],
-                statuses: [],
-                hitpointsAnimation: AnimationRange.None)
-        ]));
-        Assert.That(viewModel.RightGrid.Units, Is.EqualTo([
-            new BattleGridUnitViewModel(
                 attackerId,
                 new BattleGridTile(BattleSide.Attacker, GridPosition.FrontBottom),
                 new AssetSpriteKey.UnitFace(attackerDefinition.Id),
-                facing: BattleSide.Defender,
+                facing: BattleSide.Attacker,
                 row: 2,
-                column: 0,
+                column: 1,
                 columnSpan: 1,
                 hitpoints: 100,
                 maxHitpoints: 100,
@@ -5596,9 +5576,29 @@ public sealed class BattleScreenViewModelTests
                 statuses: [],
                 hitpointsAnimation: AnimationRange.None)
         ]));
-        Assert.That(viewModel.RightUnit, Is.Null);
+        Assert.That(viewModel.RightGrid.Units, Is.EqualTo([
+            new BattleGridUnitViewModel(
+                enemyId,
+                new BattleGridTile(BattleSide.Defender, GridPosition.FrontBottom),
+                new AssetSpriteKey.UnitFace(enemyDefinition.Id),
+                facing: BattleSide.Defender,
+                row: 2,
+                column: 0,
+                columnSpan: 1,
+                hitpoints: 30,
+                maxHitpoints: 30,
+                BattleUnitState.Presence.Alive,
+                isPendingUpgrade: false,
+                highLevelRank: 0,
+                isCurrent: true,
+                marker: null,
+                feedback: [],
+                statuses: [],
+                hitpointsAnimation: AnimationRange.None)
+        ]));
+        Assert.That(viewModel.LeftUnit, Is.Null);
 
-        BattleUnitCardViewModel enemyCard = Assert.NotNull(viewModel.LeftUnit);
+        BattleUnitCardViewModel enemyCard = Assert.NotNull(viewModel.RightUnit);
 
         Assert.That(enemyCard.UnitId, Is.EqualTo(enemyId));
     }
