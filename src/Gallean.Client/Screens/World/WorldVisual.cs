@@ -148,7 +148,9 @@ internal sealed partial class WorldVisual : AbstractAnimatedVisual
 
     private void OnTopLevelPointerPressed(object? sender, PointerPressedEventArgs e)
     {
-        if (ViewModel.FastForwardCommand.CanExecute(null))
+        PointerPoint point = e.GetCurrentPoint(this);
+
+        if (point.Properties.IsLeftButtonPressed && ViewModel.FastForwardCommand.CanExecute(null))
         {
             ViewModel.FastForwardCommand.Execute(null);
         }
