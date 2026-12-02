@@ -52,20 +52,25 @@ public sealed record WorldEquipItemCommand(
             return WorldCommandResult.Fail(WorldCommandError.MissingLeaderAbility);
         }
 
-        if (stack.Equipment[Slot] is not null)
+        if (sourceSlot == Slot)
         {
             return WorldCommandResult.Fail(WorldCommandError.EquipmentSlotOccupied);
         }
 
-        WorldItemEquippedEvent equipped = new(StackId, worldItem, Slot);
+        List<WorldEvent> events = [];
+
+        if (stack.Equipment[Slot] is not null)
+        {
+            events.Add(new WorldItemUnequippedEvent(StackId, Slot));
+        }
 
         if (sourceSlot is not null)
         {
-            return WorldCommandResult.Success(Empty.Value, [new WorldItemUnequippedEvent(StackId, sourceSlot.Value), equipped]);
+            events.Add(new WorldItemUnequippedEvent(StackId, sourceSlot.Value));
         }
-        else
-        {
-            return WorldCommandResult.Success(Empty.Value, [equipped]);
-        }
+
+        events.Add(new WorldItemEquippedEvent(StackId, worldItem, Slot));
+
+        return WorldCommandResult.Success(Empty.Value, events);
     }
 }

@@ -137,7 +137,7 @@ internal abstract partial class StackTabViewModel
         switch (source, target)
         {
             case (_, LeaderEquipmentSlotReference targetSlot) when !source.Equals(targetSlot):
-                await TryEquipItemAsync(stack.Id, item.Id, targetSlot.Slot);
+                await TryDispatchWorldActionAsync(new WorldEquipItemCommand(stack.Id, item.Id, targetSlot.Slot));
                 break;
 
             case (_, UnitGridSlotReference targetSlot):
@@ -178,22 +178,6 @@ internal abstract partial class StackTabViewModel
 
             Game.PlaySound(ItemSoundResolver.ResolveWorld(definition.Category));
         }
-    }
-
-    private async Task<bool> TryEquipItemAsync(WorldStackId stackId, WorldItemId itemId, LeaderEquipmentSlot slot)
-    {
-        WorldEquipItemCommand command = new(stackId, itemId, slot);
-        WorldCommandResult commandResult = GameModel.World.DryRunCommand(command);
-
-        if (commandResult.Error is WorldCommandError.EquipmentSlotOccupied)
-        {
-            if (!await TryDispatchWorldActionAsync(new WorldUnequipItemCommand(stackId, slot)))
-            {
-                return false;
-            }
-        }
-
-        return await TryDispatchWorldActionAsync(command);
     }
 
     private void DropOnGround(WorldStack stack, WorldItem item)
@@ -454,8 +438,7 @@ internal abstract partial class StackTabViewModel
             WorldEquipItemCommand command = new(stack.Id, item.Id, slot);
             WorldCommandResult commandResult = GameModel.World.DryRunCommand(command);
 
-            if (!source.Equals(new LeaderEquipmentSlotReference(Equipment, slot)) &&
-                commandResult.Error is null or WorldCommandError.EquipmentSlotOccupied)
+            if (!commandResult.Failed)
             {
                 slots.Add(slot);
             }

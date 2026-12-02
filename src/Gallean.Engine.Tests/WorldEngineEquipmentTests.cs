@@ -285,7 +285,7 @@ public sealed class WorldEngineEquipmentTests
     }
 
     [Test]
-    public void EquipItemToOccupiedSlotTest()
+    public void SwapItemTest()
     {
         WorldMap map = TestHelpers.SimpleMap(2, 2);
 
@@ -348,9 +348,22 @@ public sealed class WorldEngineEquipmentTests
 
         _ = engine.DispatchCommand(new WorldStartGameCommand());
 
-        engine.CheckCommandError(
+        engine.CheckCommand(
             new WorldEquipItemCommand(stack.Id, spareWeaponItem.Id, LeaderEquipmentSlot.Artifact1),
-            WorldCommandError.EquipmentSlotOccupied);
+            [
+                new WorldItemUnequippedEvent(stack.Id, LeaderEquipmentSlot.Artifact1),
+                new WorldItemEquippedEvent(stack.Id, spareWeaponItem, LeaderEquipmentSlot.Artifact1)
+            ]);
+
+        Assert.That(engine.State, Is.EqualTo(
+            engine.State with
+            {
+                Stacks = engine.State.Stacks.SetItem(stack.Id, stack with
+                {
+                    Inventory = new WorldInventory([equippedWeaponItem]),
+                    Equipment = LeaderEquipment.Empty.With(LeaderEquipmentSlot.Artifact1, spareWeaponItem)
+                })
+            }));
     }
 
     [Test]
