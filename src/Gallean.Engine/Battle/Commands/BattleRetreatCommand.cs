@@ -24,6 +24,11 @@ public sealed record BattleRetreatCommand(BattleUnitId UnitId) : IBattleCommand<
             return BattleCommandResult.Fail(BattleCommandError.UnitRetreatNotAllowed);
         }
 
+        if (!IsAvailableInRound(state.CurrentRound.Type))
+        {
+            return BattleCommandResult.Fail(BattleCommandError.ActionNotAvailable);
+        }
+
         if (!IsAvailableInTurn(state.CurrentUnitTurn.Type))
         {
             return BattleCommandResult.Fail(BattleCommandError.ActionNotAvailable);
@@ -53,6 +58,16 @@ public sealed record BattleRetreatCommand(BattleUnitId UnitId) : IBattleCommand<
                 Empty.Value,
                 [new BattleUnitRetreatingEvent(UnitId, remainingTurns), new BattleUnitTurnEndingEvent(UnitId)]);
         }
+    }
+
+    private static bool IsAvailableInRound(BattleRoundType type)
+    {
+        return type switch
+        {
+            BattleRoundType.Opening => true,
+            BattleRoundType.Normal => true,
+            BattleRoundType.Recovery => false
+        };
     }
 
     private static bool IsAvailableInTurn(BattleUnitTurnType type)

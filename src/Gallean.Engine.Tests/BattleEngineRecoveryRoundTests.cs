@@ -1208,4 +1208,56 @@ public sealed class BattleEngineRecoveryRoundTests
             Modifiers: BattleModifiers.None,
             Info: TestHelpers.SimpleBattleInfo())));
     }
+
+    [Test]
+    public void RetreatTest()
+    {
+        UnitDefinition warriorDefinition = TestHelpers.SimpleUnitDefinition("warrior", maxHitpoints: 100, initiative: 60, damage: 10);
+        UnitDefinition archangelDefinition = HealerDefinition("archangel", maxHitpoints: 100, initiative: 40, heal: 40, UnitAttackReach.All) with
+        {
+            Category = UnitCategory.Leader,
+            LeaderCategory = UnitLeaderCategory.Rod,
+            Leadership = 1
+        };
+        UnitDefinition defenderDefinition = TestHelpers.SimpleUnitDefinition("defender", maxHitpoints: 10, initiative: 20, damage: 5);
+
+        BattleUnit warrior = TestHelpers.SimpleBattleUnit(new BattleUnitId(0), null, warriorDefinition.Id, BattleSide.Attacker, hitpoints: 50);
+        BattleUnit archangel = TestHelpers.SimpleBattleUnit(new BattleUnitId(1), null, archangelDefinition.Id, BattleSide.Attacker, hitpoints: 100);
+        BattleUnit defender = TestHelpers.SimpleBattleUnit(new BattleUnitId(2), null, defenderDefinition.Id, BattleSide.Defender, hitpoints: 10);
+
+        BattleEngine engine = new TestBattleEngineBuilder()
+            .WithDefinition(warriorDefinition)
+            .WithDefinition(archangelDefinition)
+            .WithDefinition(defenderDefinition)
+            .WithAttacker(warrior, GridPosition.FrontBottom)
+            .WithAttacker(archangel, GridPosition.BackBottom)
+            .WithDefender(defender, GridPosition.FrontBottom)
+            .Build();
+
+        engine.CheckCommand(new BattleAttackCommand(warrior.Id, new BattleAttackUnitTarget(defender.Id)), [
+            new BattleUnitAttackEvent(warrior.Id, new BattleAttackUnitTarget(defender.Id), [new UnitAttackDefinitionId("warrior")]),
+            new BattleUnitAttackedEvent(warrior.Id, defender.Id, new UnitAttackDefinitionId("warrior")),
+            new BattleUnitAttackHitEvent(warrior.Id, defender.Id, new UnitAttackDefinitionId("warrior"), 10),
+            new BattleUnitDiedEvent(defender.Id),
+            new BattleUnitTurnEndingEvent(warrior.Id),
+            new BattleRoundEndedEvent(),
+            new BattleRoundStartedEvent(BattleRound.Recovery(1), [new BattleUnitTurn(archangel.Id, BattleUnitTurnType.Normal)]),
+            new BattleUnitTurnEndedEvent(warrior.Id),
+            new BattleUnitTurnStartedEvent(new BattleUnitTurn(archangel.Id, BattleUnitTurnType.Normal))
+        ]);
+
+        engine.CheckCommandError(new BattleRetreatCommand(archangel.Id), BattleCommandError.ActionNotAvailable);
+
+        engine.CheckCommand(new BattleAiActionCommand(CanUseItems: true), [
+            new BattleUnitAttackEvent(archangel.Id, new BattleAttackUnitTarget(warrior.Id), [new UnitAttackDefinitionId("archangel")]),
+            new BattleUnitAttackedEvent(archangel.Id, warrior.Id, new UnitAttackDefinitionId("archangel")),
+            new BattleUnitAttackHitEvent(archangel.Id, warrior.Id, new UnitAttackDefinitionId("archangel"), 0),
+            new BattleUnitHealedEvent(warrior.Id, 90),
+            new BattleUnitTurnEndingEvent(archangel.Id),
+            new BattleRoundEndedEvent(),
+            new BattleEndedEvent(BattleSide.Attacker),
+            new BattleUnitExperienceGainedEvent(warrior.Id, 1),
+            new BattleUnitExperienceGainedEvent(archangel.Id, 1)
+        ]);
+    }
 }
