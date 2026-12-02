@@ -31,6 +31,7 @@ internal sealed record StackLeaderViewModel(
 
     public static StackLeaderViewModel Create(
         WorldStack stack,
+        WorldGetStackInfoCommand.Result stackInfo,
         WorldPlayer owner,
         IGameDefinitionProvider definitions,
         IGameTextProvider texts,
@@ -44,7 +45,7 @@ internal sealed record StackLeaderViewModel(
         [
             new(IconMoniker.Hitpoint, Tr("Hit points"), new StatValueViewModel(TextSpans.FromText($"{leader.Leader.Hitpoints} / {leaderStats.MaxHitpoints}"), 0), null, null),
             new(IconMoniker.Movement, Tr("Movement"), new StatValueViewModel(TextSpans.FromText($"{stack.MovementPoints} / {stackStats.MaxMovementPoints}"), 0), null, null),
-            new(IconMoniker.Stack, Tr("Units"), new StatValueViewModel(TextSpans.FromText($"{stack.Units.GetUnits().Count()} / {GridPosition.Count}"), 0), null, null),
+            new(IconMoniker.Stack, Tr("Units"), new StatValueViewModel(TextSpans.FromText($"{stackInfo.OccupiedLeadership} / {stackInfo.TotalLeadership}"), 0), null, null),
             new(IconMoniker.Leadership, Tr("Leadership"), new StatValueViewModel(TextSpans.FromText($"{stackStats.Leadership}"), 0), null, null)
         ];
 

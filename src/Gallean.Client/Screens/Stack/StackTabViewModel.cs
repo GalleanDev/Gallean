@@ -297,7 +297,7 @@ internal abstract partial class StackTabViewModel
         Inventory.Update(stack.Inventory, WorldState.Players[ViewPlayerId].Resources, IsInventoryDropTarget(stack, dragged));
 
         StackLeaderViewModel leader = StackLeaderViewModel.Create(
-            stack, WorldState.Players[stack.OwnerId], GameModel.Definitions, GameModel.Texts, GameModel.Stats);
+            stack, stackInfo, WorldState.Players[stack.OwnerId], GameModel.Definitions, GameModel.Texts, GameModel.Stats);
 
         Leader = leader;
         StackGridTitle = Tr("{0}'s party", leader.Title);

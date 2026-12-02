@@ -420,9 +420,9 @@ internal sealed partial class ExchangeTabViewModel
         TransferAllCommand.NotifyCanExecuteChanged();
 
         StackLeaderViewModel leader = StackLeaderViewModel.Create(
-            stack, WorldState.Players[stack.OwnerId], GameModel.Definitions, GameModel.Texts, GameModel.Stats);
+            stack, stackInfo, WorldState.Players[stack.OwnerId], GameModel.Definitions, GameModel.Texts, GameModel.Stats);
         StackLeaderViewModel otherLeader = StackLeaderViewModel.Create(
-            otherStack, WorldState.Players[otherStack.OwnerId], GameModel.Definitions, GameModel.Texts, GameModel.Stats);
+            otherStack, otherStackInfo, WorldState.Players[otherStack.OwnerId], GameModel.Definitions, GameModel.Texts, GameModel.Stats);
 
         Leader = leader;
         OtherLeader = otherLeader;
