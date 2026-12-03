@@ -31,7 +31,7 @@ internal partial class BattleEngine
 
                 if (unit.SummonerId is null &&
                     unit.IsAlive &&
-                    !unitExperience.IsMaximumLevel)
+                    !unitExperience.IsMaxLevel)
                 {
                     int experience = GetExperienceGained(unit, isWinner, leaderBonusPercent, sideBonusPercent);
 

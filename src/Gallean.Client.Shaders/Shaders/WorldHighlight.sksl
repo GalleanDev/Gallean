@@ -14,11 +14,11 @@ const float OutlineWidth = 1.4;
 const float GlowBrightness = 0.65;
 const int Octaves = 2;
 const float NoiseScale = 0.055;
-const float MinimumStrength = 0.12;
+const float MinStrength = 0.12;
 const float HeatStart = 0.55;
 const float WhiteAmount = 0.65;
-const float GlowMinimumGain = 0.15;
-const float GlowMaximumGain = 2.0;
+const float GlowMinGain = 0.15;
+const float GlowMaxGain = 2.0;
 
 float hash(float2 point) {
     float3 seed = fract(point.xyx * 0.1031);
@@ -95,10 +95,10 @@ half4 main(float2 coord) {
     }
 
     float grain = fractalNoise(coord * NoiseScale);
-    float strength = mix(MinimumStrength, 1.0, smoothstep(0.3, 0.65, grain));
+    float strength = mix(MinStrength, 1.0, smoothstep(0.3, 0.65, grain));
     float heat = smoothstep(HeatStart, 1.0, grain);
     float outline = dilateOutline(coord) * strength;
-    float glow = min(blurGlow(coord) * GlowGain * mix(GlowMinimumGain, GlowMaximumGain, grain), 1.0);
+    float glow = min(blurGlow(coord) * GlowGain * mix(GlowMinGain, GlowMaxGain, grain), 1.0);
     float3 outlineColor = mix(color.rgb, float3(1.0), heat * WhiteAmount);
     float3 rgb = mix(color.rgb * GlowBrightness, outlineColor, outline);
     float alpha = max(outline, glow) * (1.0 - coverage) * color.a;

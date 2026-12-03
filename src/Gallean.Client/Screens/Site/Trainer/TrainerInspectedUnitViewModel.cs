@@ -8,7 +8,7 @@ internal sealed record TrainerInspectedUnitViewModel(
     int NextLevelExperience,
     int TrainableExperience,
     string ExperienceText,
-    bool IsMaximumLevel,
+    bool IsMaxLevel,
     bool IsPendingUpgrade)
 {
     public bool HasTrainableExperience => TrainableExperience > 0;

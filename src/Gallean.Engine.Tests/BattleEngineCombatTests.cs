@@ -156,7 +156,7 @@ public sealed class BattleEngineCombatTests
     }
 
     [Test]
-    public void MinimumOneDamageTest()
+    public void MinOneDamageTest()
     {
         UnitDefinition attackerDefinition = TestHelpers.SimpleUnitDefinition("unit0", maxHitpoints: 20, initiative: 50, damage: 1);
 

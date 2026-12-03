@@ -2,8 +2,8 @@ namespace Gallean.Engine;
 
 internal static class DiplomacyCalculator
 {
-    public const int RelationMinimum = 0;
-    public const int RelationMaximum = 100;
+    public const int RelationMin = 0;
+    public const int RelationMax = 100;
 
     public static WorldRelation GetRelation(WorldState state, WorldPlayerId playerId, WorldPlayerId otherPlayerId)
     {
@@ -19,8 +19,8 @@ internal static class DiplomacyCalculator
         {
             return new WorldRelation(
                 relationId,
-                RelationMinimum,
-                RelationMinimum,
+                RelationMin,
+                RelationMin,
                 Alliance: false,
                 AllianceTurn: 0,
                 PermanentWar: false,

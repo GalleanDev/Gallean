@@ -2,7 +2,7 @@ namespace Gallean.Client;
 
 internal sealed record DiagnosticsReport
 {
-    public readonly record struct Timing(TimeSpan Last, TimeSpan Average, TimeSpan Maximum);
+    public readonly record struct Timing(TimeSpan Last, TimeSpan Average, TimeSpan Max);
 
     public static TimeSpan DefaultBudget { get; } = TimeSpan.FromSeconds(1.0 / 60.0);
     public static DiagnosticsReport Empty { get; } = new();

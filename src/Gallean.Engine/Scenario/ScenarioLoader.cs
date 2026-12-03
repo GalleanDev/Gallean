@@ -1144,7 +1144,7 @@ public static class ScenarioLoader
                 MapVariableRange(condition.MiscInt4, condition.MiscInt5, condition.MiscInt6));
         }
 
-        ScenarioVariableRange MapVariableRange(int? variableValue, int? minimum, int? maximum)
+        ScenarioVariableRange MapVariableRange(int? variableValue, int? min, int? max)
         {
             ScenarioVariableId variable = new(RequireInt(variableValue, condition));
 
@@ -1155,8 +1155,8 @@ public static class ScenarioLoader
 
             return new ScenarioVariableRange(
                 variable,
-                RequireInt(minimum, condition),
-                RequireInt(maximum, condition));
+                RequireInt(min, condition),
+                RequireInt(max, condition));
         }
 
         ScenarioStackReference RequireStackReference()

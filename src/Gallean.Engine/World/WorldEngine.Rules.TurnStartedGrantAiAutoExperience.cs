@@ -247,7 +247,7 @@ internal partial class WorldEngine
 
         private static bool CanGainExperience(WorldUnit unit, UnitExperience experience)
         {
-            return unit.IsAlive && !experience.IsMaximumLevel;
+            return unit.IsAlive && !experience.IsMaxLevel;
         }
 
         private static bool CanUpgrade(UnitUpgrade upgrade)

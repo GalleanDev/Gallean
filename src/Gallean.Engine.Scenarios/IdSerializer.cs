@@ -4,11 +4,11 @@ internal static class IdSerializer
 {
     private readonly record struct Field(int Offset, int Width)
     {
-        private int Maximum => (1 << Width) - 1;
+        private int Max => (1 << Width) - 1;
 
         public int Read(uint value)
         {
-            return (int)(value >> Offset) & Maximum;
+            return (int)(value >> Offset) & Max;
         }
 
         public uint Write(int field)
@@ -18,7 +18,7 @@ internal static class IdSerializer
 
         public bool Fits(int field)
         {
-            return field >= 0 && field <= Maximum;
+            return field >= 0 && field <= Max;
         }
     }
 

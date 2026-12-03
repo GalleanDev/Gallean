@@ -153,7 +153,7 @@
     <Style Selector="local|BarVisual.details-bar">
       <Setter Property="Height" Value="20" />
     </Style>
-    <Style Selector="local|BarVisual.details-bar.maximum">
+    <Style Selector="local|BarVisual.details-bar.max">
       <Setter Property="Text" Value="{local:Text 'Max'}" />
     </Style>
 
@@ -194,7 +194,7 @@
             <StackPanel>
               <local:OutlinedTextBlock Classes="label bar-label" Text="{local:Text 'Experience'}" />
               <local:BarVisual Classes="details-bar experience"
-                               Classes.maximum="{Binding IsMaximumLevel}"
+                               Classes.max="{Binding IsMaxLevel}"
                                Classes.pending="{Binding IsPendingUpgrade}"
                                Current="{Binding Experience}"
                                Maximum="{Binding NextLevelExperience}" />

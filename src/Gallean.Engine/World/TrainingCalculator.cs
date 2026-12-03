@@ -50,7 +50,7 @@ internal static class TrainingCalculator
 
         UnitExperience unitExperience = context.UnitStats.GetWorldUnitExperience(unit);
 
-        if (unitExperience.IsMaximumLevel)
+        if (unitExperience.IsMaxLevel)
         {
             return WorldCommandError.UnitFullyTrained;
         }

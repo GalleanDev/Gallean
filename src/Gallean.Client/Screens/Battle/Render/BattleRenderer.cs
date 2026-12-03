@@ -49,10 +49,10 @@ internal sealed partial class BattleRenderer
     private const int SpriteLightLimit = 16;
     private const int ShadowSmoothingFrames = 4;
     private const int ShadowFadeFrames = 6;
-    private const double LightMinimumHeight = 24.0;
-    private const double ShadowMaximumSlope = 1.2;
-    private const double ShadowMinimumDistance = 30.0;
-    private const double ShadowMinimumLight = 0.01;
+    private const double LightMinHeight = 24.0;
+    private const double ShadowMaxSlope = 1.2;
+    private const double ShadowMinDistance = 30.0;
+    private const double ShadowMinLight = 0.01;
     private const double TransitionScale = 0.5;
     private const double TransitionRadius = 1.25;
     private const double TransitionRadiusPower = 1.6;
@@ -609,7 +609,7 @@ internal sealed partial class BattleRenderer
 
     private static double GetLightHeight(SceneLight light)
     {
-        return Math.Max(light.Foot.Y - light.Position.Y + light.Radius, LightMinimumHeight);
+        return Math.Max(light.Foot.Y - light.Position.Y + light.Radius, LightMinHeight);
     }
 
     private static Vector3D GetGroundLightPosition(BattleGround ground, SceneLight light)
@@ -622,7 +622,7 @@ internal sealed partial class BattleRenderer
 
     private static double GetSpriteLightRange(BattleLightConfiguration lightConfiguration, double radius)
     {
-        return Math.Max(radius * lightConfiguration.SpriteLightReach, lightConfiguration.SpriteLightMinimumRange);
+        return Math.Max(radius * lightConfiguration.SpriteLightReach, lightConfiguration.SpriteLightMinRange);
     }
 
     private static double GetBackgroundSpriteLightRange(BattleLightConfiguration lightConfiguration, double radius)
@@ -938,7 +938,7 @@ internal sealed partial class BattleRenderer
 
         foreach (SceneLight light in shadowLights)
         {
-            if (GetGroundDistance(light.Foot, footPoint) >= ShadowMinimumDistance)
+            if (GetGroundDistance(light.Foot, footPoint) >= ShadowMinDistance)
             {
                 double footLight = GetFootLight(light);
 
@@ -951,7 +951,7 @@ internal sealed partial class BattleRenderer
             }
         }
 
-        if (weight >= ShadowMinimumLight)
+        if (weight >= ShadowMinLight)
         {
             double scale = 1.0 / weight;
 
@@ -1084,7 +1084,7 @@ internal sealed partial class BattleRenderer
     private static double GetShadowLightHeight(SceneLight light, Point foot)
     {
         Point ground = new(light.Position.X, light.Foot.Y);
-        double reach = GetGroundDistance(foot, ground) / ShadowMaximumSlope / BattleRenderLayout.HeightPerPixel;
+        double reach = GetGroundDistance(foot, ground) / ShadowMaxSlope / BattleRenderLayout.HeightPerPixel;
 
         return Math.Max(GetLightHeight(light), reach);
     }

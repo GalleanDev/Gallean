@@ -19,7 +19,7 @@ public enum BattleCommandError
     SummonTargetInvalid,
     SummonTargetOccupied,
     TargetAlreadyRevived,
-    TargetAtMinimumLevel,
+    TargetAtMinLevel,
     TargetDead,
     TargetIncorrect,
     TargetNotCurable,

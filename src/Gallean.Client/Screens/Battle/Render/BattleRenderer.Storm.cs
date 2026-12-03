@@ -7,8 +7,8 @@ internal sealed partial class BattleRenderer
 {
     private readonly record struct StormFlash(Point Position, double Intensity);
 
-    private const double StormPulseGapMinimum = 0.4;
-    private const double StormRestrikeMinimum = 0.3;
+    private const double StormPulseGapMin = 0.4;
+    private const double StormRestrikeMin = 0.3;
     private const double StormAfterglowSpan = 4.0;
     private const double StormIntensityLimit = 1.5;
 
@@ -18,7 +18,7 @@ internal sealed partial class BattleRenderer
 
         if (GetStormRoll(slot, 0) < storm.StrikeChance)
         {
-            TimeSpan strikeSpan = (storm.PulseGap * storm.MaximumPulses) + (storm.AfterglowDecay * StormAfterglowSpan);
+            TimeSpan strikeSpan = (storm.PulseGap * storm.MaxPulses) + (storm.AfterglowDecay * StormAfterglowSpan);
             TimeSpan slack = storm.StrikeInterval - strikeSpan;
             TimeSpan start = (storm.StrikeInterval * slot) + (slack * GetStormRoll(slot, 1));
             double x = storm.Left + ((storm.Right - storm.Left) * GetStormRoll(slot, 2));
@@ -34,7 +34,7 @@ internal sealed partial class BattleRenderer
 
     private static double GetStormIntensity(BattleStormConfiguration storm, int slot, TimeSpan elapsed)
     {
-        int pulses = 1 + (int)(GetStormRoll(slot, 3) * storm.MaximumPulses);
+        int pulses = 1 + (int)(GetStormRoll(slot, 3) * storm.MaxPulses);
         double intensity = 0;
         TimeSpan offset = TimeSpan.Zero;
 
@@ -52,7 +52,7 @@ internal sealed partial class BattleRenderer
                 intensity += GetStormPulseLevel(slot, pulse) * Math.Exp(-(since / storm.PulseDecay));
             }
 
-            offset += storm.PulseGap * (StormPulseGapMinimum + ((1 - StormPulseGapMinimum) * GetStormRoll(slot, 4 + (2 * pulse))));
+            offset += storm.PulseGap * (StormPulseGapMin + ((1 - StormPulseGapMin) * GetStormRoll(slot, 4 + (2 * pulse))));
         }
 
         return intensity;
@@ -66,7 +66,7 @@ internal sealed partial class BattleRenderer
         }
         else
         {
-            return StormRestrikeMinimum + ((1 - StormRestrikeMinimum) * GetStormRoll(slot, 5 + (2 * pulse)));
+            return StormRestrikeMin + ((1 - StormRestrikeMin) * GetStormRoll(slot, 5 + (2 * pulse)));
         }
     }
 

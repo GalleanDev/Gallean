@@ -591,7 +591,7 @@ public sealed class WorldEngineTrainUnitTests
     }
 
     [Test]
-    public void MaximumLeaderLevelTest()
+    public void MaxLeaderLevelTest()
     {
         WorldMap map = TestHelpers.BuildMap([
             "^^^^^^",

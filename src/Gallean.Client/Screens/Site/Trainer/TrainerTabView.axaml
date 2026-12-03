@@ -69,7 +69,7 @@
                                HorizontalAlignment="Center"
                                local:TextLines.MinLines="1" />
                     <local:BarVisual Classes="trainer-experience experience"
-                                     Classes.maximum="{Binding IsMaximumLevel}"
+                                     Classes.max="{Binding IsMaxLevel}"
                                      Classes.pending="{Binding IsPendingUpgrade}"
                                      Classes.gain="{Binding HasTrainableExperience}"
                                      Current="{Binding Experience}"

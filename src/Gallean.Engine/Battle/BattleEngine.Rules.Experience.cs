@@ -45,7 +45,7 @@ internal partial class BattleEngine
             {
                 UnitExperience receiverExperience = Context.UnitStats.GetBattleUnitExperience(state, receiver.Id);
 
-                if (!receiverExperience.IsMaximumLevel)
+                if (!receiverExperience.IsMaxLevel)
                 {
                     events.Add(new BattleUnitExperienceGainedEvent(receiver.Id, receiver.ExperienceGained + experience));
                 }

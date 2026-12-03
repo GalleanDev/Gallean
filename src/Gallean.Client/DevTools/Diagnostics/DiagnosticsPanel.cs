@@ -21,7 +21,7 @@ internal sealed class DiagnosticsPanel
     private const float LineHeight = 16;
     private const float LineBaseline = 11;
 
-    private const double MinimumLiveFramesPerSecond = 1;
+    private const double MinLiveFramesPerSecond = 1;
     private const double BudgetWarningFactor = 1.25;
     private const double BudgetCriticalFactor = 2;
     private const int FrameTimingsAlignment = -18;
@@ -73,7 +73,7 @@ internal sealed class DiagnosticsPanel
         {
             string text = string.Create(CultureInfo.InvariantCulture, $"{report.PresentedFramesPerSecond:0} FPS");
 
-            return new Line(text, FrameColor(report.Frame.Maximum, report.Budget));
+            return new Line(text, FrameColor(report.Frame.Max, report.Budget));
         }
         else
         {
@@ -131,7 +131,7 @@ internal sealed class DiagnosticsPanel
 
     private static bool IsLive(DiagnosticsReport report)
     {
-        return report.PresentedFramesPerSecond >= MinimumLiveFramesPerSecond;
+        return report.PresentedFramesPerSecond >= MinLiveFramesPerSecond;
     }
 
     public static SKColor FrameColor(TimeSpan interval, TimeSpan budget)
@@ -193,9 +193,9 @@ internal sealed class DiagnosticsPanel
             Timing frame = report.Frame;
             string timings = string.Create(
                 CultureInfo.InvariantCulture,
-                $"{frame.Last.TotalMilliseconds,4:0.0}/{frame.Average.TotalMilliseconds,4:0.0}/{frame.Maximum.TotalMilliseconds,5:0.0} ms");
+                $"{frame.Last.TotalMilliseconds,4:0.0}/{frame.Average.TotalMilliseconds,4:0.0}/{frame.Max.TotalMilliseconds,5:0.0} ms");
 
-            return new Line(FormatFrameLine(timings, report.LoopFramesPerSecond), FrameColor(frame.Maximum, report.Budget));
+            return new Line(FormatFrameLine(timings, report.LoopFramesPerSecond), FrameColor(frame.Max, report.Budget));
         }
         else
         {
@@ -215,7 +215,7 @@ internal sealed class DiagnosticsPanel
         Timing draw = report.Draw;
         string text = string.Create(
             CultureInfo.InvariantCulture,
-            $"draw    {draw.Average.TotalMilliseconds,4:0.0}/{draw.Maximum.TotalMilliseconds,5:0.0} ms   draws {report.DrawsPerSecond,3:0}   budget {report.Budget.TotalMilliseconds,4:0.0} ms");
+            $"draw    {draw.Average.TotalMilliseconds,4:0.0}/{draw.Max.TotalMilliseconds,5:0.0} ms   draws {report.DrawsPerSecond,3:0}   budget {report.Budget.TotalMilliseconds,4:0.0} ms");
 
         return new Line(text, TextColor);
     }
@@ -225,9 +225,9 @@ internal sealed class DiagnosticsPanel
         Timing loop = report.Loop;
         string text = string.Create(
             CultureInfo.InvariantCulture,
-            $"ui loop {loop.Average.TotalMilliseconds,4:0.00}/{loop.Maximum.TotalMilliseconds,5:0.0} ms");
+            $"ui loop {loop.Average.TotalMilliseconds,4:0.00}/{loop.Max.TotalMilliseconds,5:0.0} ms");
 
-        return new Line(text, ThresholdColor(loop.Maximum, LoopWarning, LoopCritical));
+        return new Line(text, ThresholdColor(loop.Max, LoopWarning, LoopCritical));
     }
 
     private static Line FormatPointer(DiagnosticsReport report)
@@ -235,9 +235,9 @@ internal sealed class DiagnosticsPanel
         Timing pointer = report.Pointer;
         string text = string.Create(
             CultureInfo.InvariantCulture,
-            $"pointer {pointer.Average.TotalMilliseconds,4:0.00}/{pointer.Maximum.TotalMilliseconds,5:0.0} ms   {report.HitTargets,3} targets");
+            $"pointer {pointer.Average.TotalMilliseconds,4:0.00}/{pointer.Max.TotalMilliseconds,5:0.0} ms   {report.HitTargets,3} targets");
 
-        return new Line(text, ThresholdColor(pointer.Maximum, PointerWarning, PointerCritical));
+        return new Line(text, ThresholdColor(pointer.Max, PointerWarning, PointerCritical));
     }
 
     private static Line FormatInput(DiagnosticsReport report)
@@ -254,9 +254,9 @@ internal sealed class DiagnosticsPanel
         Timing build = report.Build;
         string text = string.Create(
             CultureInfo.InvariantCulture,
-            $"builds {report.BuildsPerSecond,3:0}   build {build.Average.TotalMilliseconds,4:0.0}/{build.Maximum.TotalMilliseconds,5:0.0} ms");
+            $"builds {report.BuildsPerSecond,3:0}   build {build.Average.TotalMilliseconds,4:0.0}/{build.Max.TotalMilliseconds,5:0.0} ms");
 
-        return new Line(text, ThresholdColor(build.Maximum, BuildWarning, BuildCritical));
+        return new Line(text, ThresholdColor(build.Max, BuildWarning, BuildCritical));
     }
 
     private static Line FormatCollections(DiagnosticsReport report)

@@ -16,12 +16,12 @@ const float CornerRadius = 0.45;
 const float Inset = 0.16;
 const int Octaves = 2;
 const float NoiseScale = 0.055;
-const float MinimumStrength = 0.2;
+const float MinStrength = 0.2;
 const float HeatStart = 0.55;
 const float WhiteAmount = 0.75;
 const float HeatBoost = 0.8;
-const float FeatherMinimumGain = 0.35;
-const float FeatherMaximumGain = 1.0;
+const float FeatherMinGain = 0.35;
+const float FeatherMaxGain = 1.0;
 
 float hash(float2 point) {
     float3 seed = fract(point.xyx * 0.1031);
@@ -104,9 +104,9 @@ half4 main(float2 coord) {
 
     float coverage = clamp((distance + OutlineWidth) / pixelWidth, 0.0, 1.0);
     float grain = fractalNoise(coord * NoiseScale);
-    float strength = mix(MinimumStrength, 1.0, smoothstep(0.3, 0.65, grain));
+    float strength = mix(MinStrength, 1.0, smoothstep(0.3, 0.65, grain));
     float heat = smoothstep(HeatStart, 1.0, grain);
-    float featherSteps = FeatherSteps * mix(FeatherMinimumGain, FeatherMaximumGain, grain);
+    float featherSteps = FeatherSteps * mix(FeatherMinGain, FeatherMaxGain, grain);
     float featherLayers = clamp(featherSteps - distance / FeatherStep, 0.0, featherSteps);
     float featherAlpha = 1.0 - pow(1.0 - featherColor.a, featherLayers);
     float edgeAlpha = min(edgeColor.a * strength * (1.0 + heat * HeatBoost), 1.0) * clamp((EdgeWidth - distance) / pixelWidth + 0.5, 0.0, 1.0);

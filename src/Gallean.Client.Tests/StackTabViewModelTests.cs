@@ -2228,7 +2228,7 @@ public sealed class StackTabViewModelTests
     }
 
     [Test]
-    public void InspectMaximumLevelUnitTest()
+    public void InspectMaxLevelUnitTest()
     {
         WorldMap map = TestHelpers.SimpleMap(8, 8);
 

@@ -135,17 +135,17 @@ internal partial class WorldAiOrderPlanner
     private int GetHitpointsRatio(WorldStack stack)
     {
         int current = 0;
-        int maximum = 0;
+        int max = 0;
 
         foreach ((WorldUnit unit, _) in stack.Units.GetUnits())
         {
             current += unit.Hitpoints;
-            maximum += Context.Engine.UnitStats.GetWorldUnitStats(unit).MaxHitpoints;
+            max += Context.Engine.UnitStats.GetWorldUnitStats(unit).MaxHitpoints;
         }
 
-        if (maximum > 0)
+        if (max > 0)
         {
-            return current * HitpointsScale / maximum;
+            return current * HitpointsScale / max;
         }
         else
         {

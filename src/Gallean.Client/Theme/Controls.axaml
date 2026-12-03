@@ -1619,9 +1619,9 @@
       </Animation>
     </Style.Animations>
   </Style>
-  <Style Selector="local|BarVisual.experience.maximum">
-    <Setter Property="Fill" Value="{StaticResource BarMaximumExperienceFillBrush}" />
-    <Setter Property="Track" Value="{StaticResource BarMaximumExperienceTrackBrush}" />
+  <Style Selector="local|BarVisual.experience.max">
+    <Setter Property="Fill" Value="{StaticResource BarMaxExperienceFillBrush}" />
+    <Setter Property="Track" Value="{StaticResource BarMaxExperienceTrackBrush}" />
   </Style>
   <Style Selector="local|BarVisual.experience.pending">
     <Setter Property="Fill" Value="{StaticResource BarPendingExperienceFillBrush}" />

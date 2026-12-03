@@ -361,7 +361,7 @@ public sealed class BattleEngineExperienceTests
     }
 
     [Test]
-    public void MaximumLevelLeaderTest()
+    public void MaxLevelLeaderTest()
     {
         UnitDefinition leaderDefinition = Fighter("leader", maxHitpoints: 100, initiative: 50, damage: 10, experienceNextLevel: 1000, experienceKilled: 0) with
         {

@@ -13,7 +13,7 @@ internal sealed class WorldBattleUnitUpgradeResolver(
         UnitStats stats = UnitStatsCalculator.GetStats(definition, unit.Level, unit.Modifiers, context.Definitions, context.Globals);
         UnitExperience experience = UnitExperienceCalculator.GetExperience(definition, unit.Level, unit.Experience, stats, context.Scenario.Definition);
 
-        if (experience.IsMaximumLevel)
+        if (experience.IsMaxLevel)
         {
             return null;
         }

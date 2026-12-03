@@ -167,7 +167,7 @@ public sealed class BattleEngineReduceLevelAttackTests
     }
 
     [Test]
-    public void MinimumLevelTargetTest()
+    public void MinLevelTargetTest()
     {
         UnitDefinition attackerDefinition = AttackerDefinition(isInfinite: true);
         UnitDefinition recruitDefinition = TestHelpers.SimpleUnitDefinition("recruit", maxHitpoints: 100, initiative: 50, damage: 10);
@@ -184,7 +184,7 @@ public sealed class BattleEngineReduceLevelAttackTests
 
         engine.CheckCommandError(
             new BattleAttackCommand(attacker.Id, new BattleAttackUnitTarget(recruit.Id)),
-            BattleCommandError.TargetAtMinimumLevel);
+            BattleCommandError.TargetAtMinLevel);
     }
 
     [Test]
@@ -208,7 +208,7 @@ public sealed class BattleEngineReduceLevelAttackTests
 
         engine.CheckCommandError(
             new BattleAttackCommand(attacker.Id, new BattleAttackUnitTarget(veteran.Id)),
-            BattleCommandError.TargetAtMinimumLevel);
+            BattleCommandError.TargetAtMinLevel);
     }
 
     [Test]

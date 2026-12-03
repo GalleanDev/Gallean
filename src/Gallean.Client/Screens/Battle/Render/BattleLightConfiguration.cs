@@ -12,7 +12,7 @@ internal sealed record BattleLightConfiguration(
     IReadOnlyList<BattleLight> RigLights,
     double SpriteLightStandoff,
     double SpriteLightReach,
-    double SpriteLightMinimumRange,
+    double SpriteLightMinRange,
     double SpriteLightGain,
     double ShadowContrast,
     double ShadowRiseLimit,
@@ -45,7 +45,7 @@ internal sealed record BattleLightConfiguration(
                RigLights.SequenceEqual(other.RigLights) &&
                SpriteLightStandoff.Equals(other.SpriteLightStandoff) &&
                SpriteLightReach.Equals(other.SpriteLightReach) &&
-               SpriteLightMinimumRange.Equals(other.SpriteLightMinimumRange) &&
+               SpriteLightMinRange.Equals(other.SpriteLightMinRange) &&
                SpriteLightGain.Equals(other.SpriteLightGain) &&
                ShadowContrast.Equals(other.ShadowContrast) &&
                ShadowRiseLimit.Equals(other.ShadowRiseLimit) &&
@@ -71,7 +71,7 @@ internal sealed record BattleLightConfiguration(
         hash.AddSequence(RigLights);
         hash.Add(SpriteLightStandoff);
         hash.Add(SpriteLightReach);
-        hash.Add(SpriteLightMinimumRange);
+        hash.Add(SpriteLightMinRange);
         hash.Add(SpriteLightGain);
         hash.Add(ShadowContrast);
         hash.Add(ShadowRiseLimit);
@@ -125,7 +125,7 @@ internal sealed record BattleLightConfiguration(
             RigLights: [.. MakeFillLights(), .. lights],
             SpriteLightStandoff: 10.0,
             SpriteLightReach: 4.0,
-            SpriteLightMinimumRange: 40.0,
+            SpriteLightMinRange: 40.0,
             SpriteLightGain: 2.25,
             ShadowContrast: 2.2,
             ShadowRiseLimit: 0.5,

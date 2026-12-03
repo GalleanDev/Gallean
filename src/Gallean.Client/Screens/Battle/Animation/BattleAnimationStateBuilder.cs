@@ -1025,22 +1025,22 @@ internal sealed partial class BattleAnimationStateBuilder(
         }
     }
 
-    private Step OpenStep(TimeSpan minimumDuration)
+    private Step OpenStep(TimeSpan minDuration)
     {
         CloseStep();
 
-        Step step = new(sequenceEnd, minimumDuration);
+        Step step = new(sequenceEnd, minDuration);
 
         currentStep = step;
 
         return step;
     }
 
-    private Step EnsureStep(TimeSpan minimumDuration)
+    private Step EnsureStep(TimeSpan minDuration)
     {
         if (currentStep is null)
         {
-            return OpenStep(minimumDuration);
+            return OpenStep(minDuration);
         }
         else
         {

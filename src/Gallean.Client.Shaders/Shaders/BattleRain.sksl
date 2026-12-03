@@ -38,7 +38,7 @@ uniform float groundFacing;
 
 uniform float haze;
 
-const float MinimumHalfWidth = 0.5;
+const float MinHalfWidth = 0.5;
 const float ColumnPeriod = 71.0;
 const float RowPeriod = 89.0;
 const float CyclePeriod = 64.0;
@@ -93,7 +93,7 @@ float streak(float2 coord, float depth) {
 
     float span = streakLength * perspective * mix(0.75, 1.25, dropHash.y);
     float wanted = streakWidth * perspective;
-    float halfWidth = max(wanted, MinimumHalfWidth);
+    float halfWidth = max(wanted, MinHalfWidth);
     float2 offset = float2(
         (grid.x - column - mix(0.25, 0.75, dropHash.x)) * cell.x,
         (1.0 - (run - row)) * cell.y);

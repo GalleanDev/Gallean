@@ -9,14 +9,14 @@ internal static class UnitExperienceCalculator
         UnitStats stats,
         ScenarioDefinition scenario)
     {
-        bool isMaximumLevel;
+        bool isMaxLevel;
         bool isPendingUpgrade;
 
         if (CanGainExperience(definition.Category))
         {
-            isMaximumLevel = definition.Leadership is > 0 && level >= scenario.MaxLeaderLevel;
+            isMaxLevel = definition.Leadership is > 0 && level >= scenario.MaxLeaderLevel;
 
-            if (isMaximumLevel)
+            if (isMaxLevel)
             {
                 isPendingUpgrade = false;
             }
@@ -27,11 +27,11 @@ internal static class UnitExperienceCalculator
         }
         else
         {
-            isMaximumLevel = true;
+            isMaxLevel = true;
             isPendingUpgrade = false;
         }
 
-        return new UnitExperience(experience, stats.ExperienceNextLevel, isMaximumLevel, isPendingUpgrade);
+        return new UnitExperience(experience, stats.ExperienceNextLevel, isMaxLevel, isPendingUpgrade);
     }
 
     private static bool CanGainExperience(UnitCategory category)

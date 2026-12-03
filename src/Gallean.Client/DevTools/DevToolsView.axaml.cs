@@ -40,12 +40,12 @@ internal sealed partial class DevToolsView : UserControl
         {
             Point position = e.GetPosition(this);
             Rect bounds = Frame.Bounds;
-            double minimumX = -bounds.X;
-            double minimumY = -bounds.Y;
-            double maximumX = Math.Max(minimumX, Bounds.Width - bounds.Right);
-            double maximumY = Math.Max(minimumY, Bounds.Height - bounds.Bottom);
-            offset.X = Math.Clamp(position.X - anchor.X, minimumX, maximumX);
-            offset.Y = Math.Clamp(position.Y - anchor.Y, minimumY, maximumY);
+            double minX = -bounds.X;
+            double minY = -bounds.Y;
+            double maxX = Math.Max(minX, Bounds.Width - bounds.Right);
+            double maxY = Math.Max(minY, Bounds.Height - bounds.Bottom);
+            offset.X = Math.Clamp(position.X - anchor.X, minX, maxX);
+            offset.Y = Math.Clamp(position.Y - anchor.Y, minY, maxY);
             e.Handled = true;
         }
     }

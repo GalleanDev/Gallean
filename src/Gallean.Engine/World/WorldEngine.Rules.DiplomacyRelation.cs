@@ -228,7 +228,7 @@ internal partial class WorldEngine
             int newValue,
             [NotNullWhen(true)] out WorldRelationChangedEvent? ev)
         {
-            newValue = Math.Clamp(newValue, DiplomacyCalculator.RelationMinimum, DiplomacyCalculator.RelationMaximum);
+            newValue = Math.Clamp(newValue, DiplomacyCalculator.RelationMin, DiplomacyCalculator.RelationMax);
 
             WorldRelation oldRelation = DiplomacyCalculator.GetRelation(state, playerId, otherPlayerId);
 

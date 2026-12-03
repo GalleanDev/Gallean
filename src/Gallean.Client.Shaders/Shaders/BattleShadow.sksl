@@ -18,7 +18,7 @@ const float Pi = 3.14159265;
 const float GoldenAngle = 2.39996323;
 const int SampleCount = 24;
 const float PenumbraBase = 3.0;
-const float MaximumDarkness = 0.675;
+const float MaxDarkness = 0.675;
 const float TintAmount = 0.25;
 
 float sampleCoverage(float2 coord, float spread) {
@@ -53,7 +53,7 @@ half4 main(float2 coord) {
     float lightDot = toLight.z / max(distance, 1e-4);
 
     float blocked = lightPower * attenuation * lightDot / Pi;
-    float darkness = MaximumDarkness * (1.0 - exp(-contrast * blocked / groundLight));
+    float darkness = MaxDarkness * (1.0 - exp(-contrast * blocked / groundLight));
 
     float fade = 1.0 - smoothstep(0.5, 1.0, rise / riseLimit);
     float occlusion = coverage * opacity * fade;

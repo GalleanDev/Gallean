@@ -2,5 +2,5 @@ namespace Gallean.Engine;
 
 public sealed record ScenarioVariableRange(
     ScenarioVariableId Variable,
-    int Minimum,
-    int Maximum);
+    int Min,
+    int Max);

@@ -495,8 +495,8 @@
   <SolidColorBrush x:Key="BarExperienceFillBrush" Color="{x:Static local:Theme+Bar.ExperienceFillColor}" />
   <SolidColorBrush x:Key="BarExperienceTrackBrush" Color="{x:Static local:Theme+Bar.ExperienceTrackColor}" />
   <SolidColorBrush x:Key="BarExperienceGainFillBrush" Color="{x:Static local:Theme+Bar.ExperienceGainFillColor}" />
-  <SolidColorBrush x:Key="BarMaximumExperienceFillBrush" Color="{x:Static local:Theme+Bar.MaximumExperienceFillColor}" />
-  <SolidColorBrush x:Key="BarMaximumExperienceTrackBrush" Color="{x:Static local:Theme+Bar.MaximumExperienceTrackColor}" />
+  <SolidColorBrush x:Key="BarMaxExperienceFillBrush" Color="{x:Static local:Theme+Bar.MaxExperienceFillColor}" />
+  <SolidColorBrush x:Key="BarMaxExperienceTrackBrush" Color="{x:Static local:Theme+Bar.MaxExperienceTrackColor}" />
   <SolidColorBrush x:Key="BarPendingExperienceFillBrush" Color="{x:Static local:Theme+Bar.PendingExperienceFillColor}" />
   <SolidColorBrush x:Key="BarPendingExperienceTrackBrush" Color="{x:Static local:Theme+Bar.PendingExperienceTrackColor}" />
   <LinearGradientBrush x:Key="BarRelightGradientBrush" StartPoint="50%,0%" EndPoint="50%,100%">

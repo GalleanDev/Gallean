@@ -308,7 +308,7 @@ internal sealed partial class TrainerTabViewModel
             experience.NextLevel,
             trainingUnit.TrainableExperience,
             FormatExperience(experience, trainingUnit.TrainableExperience),
-            experience.IsMaximumLevel,
+            experience.IsMaxLevel,
             experience.IsPendingUpgrade);
     }
 
@@ -362,7 +362,7 @@ internal sealed partial class TrainerTabViewModel
 
     private static int ResolveBarExperience(UnitExperience experience)
     {
-        if (experience.IsMaximumLevel)
+        if (experience.IsMaxLevel)
         {
             return experience.NextLevel;
         }
@@ -374,7 +374,7 @@ internal sealed partial class TrainerTabViewModel
 
     private static string FormatExperience(UnitExperience experience, int trainableExperience)
     {
-        if (experience.IsMaximumLevel)
+        if (experience.IsMaxLevel)
         {
             return Tr("Max");
         }

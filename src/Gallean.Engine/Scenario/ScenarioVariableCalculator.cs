@@ -51,6 +51,6 @@ internal static class ScenarioVariableCalculator
     {
         int value = GetValue(range.Variable, state, scenario);
 
-        return value >= range.Minimum && value <= range.Maximum;
+        return value >= range.Min && value <= range.Max;
     }
 }

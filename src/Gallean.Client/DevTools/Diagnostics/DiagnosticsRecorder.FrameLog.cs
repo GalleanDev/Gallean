@@ -4,11 +4,11 @@ internal sealed partial class DiagnosticsRecorder
 {
     private sealed class FrameLog
     {
-        private const int BudgetSampleMinimum = 8;
+        private const int BudgetSampleMin = 8;
         private const int BudgetPercentileDivisor = 8;
 
-        private static readonly TimeSpan MinimumBudget = TimeSpan.FromSeconds(1.0 / 165.0);
-        private static readonly TimeSpan MaximumBudget = TimeSpan.FromSeconds(1.0 / 58.0);
+        private static readonly TimeSpan MinBudget = TimeSpan.FromSeconds(1.0 / 165.0);
+        private static readonly TimeSpan MaxBudget = TimeSpan.FromSeconds(1.0 / 58.0);
 
         private readonly Frame[] frames = new Frame[FrameCapacity];
         private int count;
@@ -56,7 +56,7 @@ internal sealed partial class DiagnosticsRecorder
                 }
             }
 
-            if (continuousCount < BudgetSampleMinimum)
+            if (continuousCount < BudgetSampleMin)
             {
                 return current;
             }
@@ -65,7 +65,7 @@ internal sealed partial class DiagnosticsRecorder
 
             long floorTicks = continuousTicks[continuousCount / BudgetPercentileDivisor];
 
-            return TimeSpan.FromTicks(Math.Clamp(floorTicks, MinimumBudget.Ticks, MaximumBudget.Ticks));
+            return TimeSpan.FromTicks(Math.Clamp(floorTicks, MinBudget.Ticks, MaxBudget.Ticks));
         }
     }
 }

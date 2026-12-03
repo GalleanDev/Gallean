@@ -13,7 +13,7 @@ internal sealed record UnitDetailsViewModel(
     int MaxHitpoints,
     int Experience,
     int NextLevelExperience,
-    bool IsMaximumLevel,
+    bool IsMaxLevel,
     bool IsPendingUpgrade,
     bool IsUpgradeBlocked,
     bool IsTypeLocked,
@@ -71,7 +71,7 @@ internal sealed record UnitDetailsViewModel(
                MaxHitpoints == other.MaxHitpoints &&
                Experience == other.Experience &&
                NextLevelExperience == other.NextLevelExperience &&
-               IsMaximumLevel == other.IsMaximumLevel &&
+               IsMaxLevel == other.IsMaxLevel &&
                IsPendingUpgrade == other.IsPendingUpgrade &&
                IsUpgradeBlocked == other.IsUpgradeBlocked &&
                IsTypeLocked == other.IsTypeLocked &&
@@ -314,7 +314,7 @@ internal sealed record UnitDetailsViewModel(
         }
 
         int currentExperience;
-        if (experience.IsMaximumLevel)
+        if (experience.IsMaxLevel)
         {
             currentExperience = experience.NextLevel;
         }
@@ -363,7 +363,7 @@ internal sealed record UnitDetailsViewModel(
             unitStats.MaxHitpoints,
             currentExperience,
             experience.NextLevel,
-            experience.IsMaximumLevel,
+            experience.IsMaxLevel,
             experience.IsPendingUpgrade && !isUpgradeBlocked,
             isUpgradeBlocked,
             isTypeLocked,
@@ -461,7 +461,7 @@ internal sealed record UnitDetailsViewModel(
     {
         if (owner is not null)
         {
-            if (experience.IsMaximumLevel)
+            if (experience.IsMaxLevel)
             {
                 return false;
             }
@@ -505,7 +505,7 @@ internal sealed record UnitDetailsViewModel(
         hash.Add(MaxHitpoints);
         hash.Add(Experience);
         hash.Add(NextLevelExperience);
-        hash.Add(IsMaximumLevel);
+        hash.Add(IsMaxLevel);
         hash.Add(IsPendingUpgrade);
         hash.Add(IsUpgradeBlocked);
         hash.Add(IsTypeLocked);

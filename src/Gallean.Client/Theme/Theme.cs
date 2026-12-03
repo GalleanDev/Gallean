@@ -460,8 +460,8 @@ internal static class Theme
         public static Color ExperienceFillColor { get; } = Color.FromRgb(52, 118, 206);
         public static Color ExperienceTrackColor { get; } = Color.FromRgb(16, 28, 48);
         public static Color ExperienceGainFillColor { get; } = Color.FromRgb(132, 196, 255);
-        public static Color MaximumExperienceFillColor { get; } = Color.FromRgb(166, 120, 62);
-        public static Color MaximumExperienceTrackColor { get; } = Color.FromRgb(44, 30, 16);
+        public static Color MaxExperienceFillColor { get; } = Color.FromRgb(166, 120, 62);
+        public static Color MaxExperienceTrackColor { get; } = Color.FromRgb(44, 30, 16);
         public static Color PendingExperienceFillColor { get; } = Color.FromRgb(220, 168, 60);
         public static Color PendingExperienceTrackColor { get; } = Color.FromRgb(50, 36, 12);
     }

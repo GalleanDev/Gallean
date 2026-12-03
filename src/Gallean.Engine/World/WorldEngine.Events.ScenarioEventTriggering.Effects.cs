@@ -122,8 +122,8 @@ internal partial class WorldEngine
 
             int value = Math.Clamp(
                 effect.Relation,
-                DiplomacyCalculator.RelationMinimum,
-                DiplomacyCalculator.RelationMaximum);
+                DiplomacyCalculator.RelationMin,
+                DiplomacyCalculator.RelationMax);
 
             WorldRelation updatedRelation = relation with
             {

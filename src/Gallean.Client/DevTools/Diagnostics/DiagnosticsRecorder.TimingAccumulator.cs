@@ -6,7 +6,7 @@ internal sealed partial class DiagnosticsRecorder
     {
         private TimeSpan last;
         private TimeSpan total;
-        private TimeSpan maximum;
+        private TimeSpan max;
         private long count;
 
         public void Add(TimeSpan value)
@@ -15,9 +15,9 @@ internal sealed partial class DiagnosticsRecorder
             total += value;
             count++;
 
-            if (value > maximum)
+            if (value > max)
             {
-                maximum = value;
+                max = value;
             }
         }
 
@@ -25,18 +25,18 @@ internal sealed partial class DiagnosticsRecorder
         {
             if (count > 0)
             {
-                return new DiagnosticsReport.Timing(last, total / count, maximum);
+                return new DiagnosticsReport.Timing(last, total / count, max);
             }
             else
             {
-                return new DiagnosticsReport.Timing(last, TimeSpan.Zero, maximum);
+                return new DiagnosticsReport.Timing(last, TimeSpan.Zero, max);
             }
         }
 
         public void Reset()
         {
             total = TimeSpan.Zero;
-            maximum = TimeSpan.Zero;
+            max = TimeSpan.Zero;
             count = 0;
         }
     }

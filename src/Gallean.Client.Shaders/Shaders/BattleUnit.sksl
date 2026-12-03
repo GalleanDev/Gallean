@@ -23,7 +23,7 @@ const float CoverageThreshold = 0.06;
 const float EdgeInsetAlpha = 0.5;
 const float EdgeDamping = 0.55;
 const float Roughness = 0.6;
-const float MinimumSteeperDot = 0.0709;
+const float MinSteeperDot = 0.0709;
 const float EnvironmentGain = 1.2;
 const float FacingReflectance = 0.04;
 const float GrazingReflectanceGain = 3.9;
@@ -53,7 +53,7 @@ float orenNayar(float3 normal, float3 toLight) {
     float b = 0.45 * sigmaSquared / (sigmaSquared + 0.09);
 
     float tangentDot = max(dot(View, toLight) - lightDot * viewFacing, 0.0);
-    float steeperDot = max(max(lightDot, viewDot), MinimumSteeperDot);
+    float steeperDot = max(max(lightDot, viewDot), MinSteeperDot);
 
     return lightDot / Pi * (a + b * tangentDot / steeperDot);
 }

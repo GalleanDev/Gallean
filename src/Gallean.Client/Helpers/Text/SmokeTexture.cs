@@ -26,12 +26,12 @@ internal static class SmokeTexture
         for (int channel = 0; channel < Channels; channel++)
         {
             double[] values = BuildChannel(channel);
-            double minimum = values.Min();
-            double maximum = values.Max();
+            double min = values.Min();
+            double max = values.Max();
 
             for (int index = 0; index < values.Length; index++)
             {
-                double normalized = (values[index] - minimum) / (maximum - minimum);
+                double normalized = (values[index] - min) / (max - min);
 
                 pixels[(index * PixelStride) + channel] = (byte)Math.Round(normalized * byte.MaxValue);
             }

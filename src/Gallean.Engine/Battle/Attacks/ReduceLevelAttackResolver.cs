@@ -19,7 +19,7 @@ internal sealed class ReduceLevelAttackResolver : BattleAbstractAttackResolver, 
 
         if (GetReducedUnit(context, target) is null)
         {
-            return BattleCommandError.TargetAtMinimumLevel;
+            return BattleCommandError.TargetAtMinLevel;
         }
 
         return null;
