@@ -13,29 +13,29 @@ internal static partial class PathTraversalCalculator
     {
         IGameDefinitionProvider definitions = context.Definitions;
         WorldPlan plan = WorldPlan.For(state);
+        int approachCost = 0;
 
         for (int i = 0; i < path.Positions.Length; i++)
         {
             WorldPosition position = path.Positions[i];
-            WorldPath approachPath = path.Truncate(i);
-            bool canBegin = approachPath.Cost < stack.MovementPoints;
+            bool canBegin = approachCost < stack.MovementPoints;
 
             WorldBag? traverseBag = plan.GetBagAt(position);
             if (traverseBag is not null)
             {
-                return new TraversalInfo(approachPath, path.Skip(i), new Encounter.Bag(traverseBag, canBegin));
+                return new TraversalInfo(path.Truncate(i), path.Skip(i), new Encounter.Bag(traverseBag, canBegin));
             }
 
             WorldStack? traverseStack = plan.GetStackAt(position);
             if (traverseStack is not null && StackCalculator.IsHostile(stack, traverseStack, state))
             {
-                return new TraversalInfo(approachPath, path.Skip(i), new Encounter.StackBattle(traverseStack, canBegin));
+                return new TraversalInfo(path.Truncate(i), path.Skip(i), new Encounter.StackBattle(traverseStack, canBegin));
             }
 
             WorldFortification? traverseFortification = plan.GetFortificationAt(position);
             if (traverseFortification is not null && FortificationCalculator.IsHostile(traverseFortification, stack, state))
             {
-                return new TraversalInfo(approachPath, path.Skip(i), new Encounter.FortificationBattle(traverseFortification, canBegin));
+                return new TraversalInfo(path.Truncate(i), path.Skip(i), new Encounter.FortificationBattle(traverseFortification, canBegin));
             }
 
             WorldSite? traverseSite = plan.GetSiteAt(position);
@@ -54,13 +54,13 @@ internal static partial class PathTraversalCalculator
                     encounter = new Encounter.Site(traverseSite, canBegin);
                 }
 
-                return new TraversalInfo(approachPath, path.Skip(i), encounter);
+                return new TraversalInfo(path.Truncate(i), path.Skip(i), encounter);
             }
 
             WorldRod? traverseRod = plan.GetRodAt(position);
             if (traverseRod is not null)
             {
-                return new TraversalInfo(approachPath, path.Skip(i), new Encounter.Rod(traverseRod, canBegin));
+                return new TraversalInfo(path.Truncate(i), path.Skip(i), new Encounter.Rod(traverseRod, canBegin));
             }
 
             WorldStack? interceptingStack = FindInterceptingStack(state, plan, stack, profile, position, definitions);
@@ -71,7 +71,7 @@ internal static partial class PathTraversalCalculator
 
                 if (profile.IsThief && leaderDefinition.Category is not UnitCategory.Illusion)
                 {
-                    int totalCost = approachPath.Cost + path.Segments[i].Cost;
+                    int totalCost = approachCost + path.Segments[i].Cost;
 
                     encounter = new Encounter.Thief(interceptingStack.Position, totalCost < stack.MovementPoints);
                 }
@@ -82,6 +82,8 @@ internal static partial class PathTraversalCalculator
 
                 return new TraversalInfo(path.Truncate(i + 1), path.Skip(i + 1), encounter);
             }
+
+            approachCost += path.Segments[i].Cost;
         }
 
         return new TraversalInfo(path, new WorldPath([]), null);
