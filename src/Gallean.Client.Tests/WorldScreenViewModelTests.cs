@@ -5519,7 +5519,7 @@ public sealed class WorldScreenViewModelTests
         gameViewModel.ShowScreen(world);
         world.CompleteGameStart();
 
-        world.ShowPositionInfo(new WorldPosition(0, 0), null);
+        world.HandleMapRightClick(new WorldPosition(0, 0), null);
 
         WorldFortificationInfoViewModel info = Assert.IsOfType<WorldFortificationInfoViewModel>(world.PositionInfo);
 
@@ -5569,7 +5569,7 @@ public sealed class WorldScreenViewModelTests
         gameViewModel.ShowScreen(world);
         world.CompleteGameStart();
 
-        world.ShowPositionInfo(new WorldPosition(0, 0), null);
+        world.HandleMapRightClick(new WorldPosition(0, 0), null);
 
         Assert.That(world.PositionInfo, Is.Null);
     }
@@ -5606,7 +5606,7 @@ public sealed class WorldScreenViewModelTests
         gameViewModel.ShowScreen(world);
         world.CompleteGameStart();
 
-        world.ShowPositionInfo(new WorldPosition(0, 1), null);
+        world.HandleMapRightClick(new WorldPosition(0, 1), null);
 
         WorldTileInfoViewModel info = Assert.IsOfType<WorldTileInfoViewModel>(world.PositionInfo);
 
@@ -5661,7 +5661,7 @@ public sealed class WorldScreenViewModelTests
         gameViewModel.ShowScreen(world);
         world.CompleteGameStart();
 
-        world.ShowPositionInfo(new WorldPosition(3, 3), null);
+        world.HandleMapRightClick(new WorldPosition(3, 3), null);
 
         WorldFortificationInfoViewModel info = Assert.IsOfType<WorldFortificationInfoViewModel>(world.PositionInfo);
 
@@ -6305,7 +6305,7 @@ public sealed class WorldScreenViewModelTests
         gameViewModel.ShowScreen(world);
         world.CompleteGameStart();
 
-        world.ShowPositionInfo(new WorldPosition(1, 1), new WorldPosition(3, 1));
+        world.HandleMapRightClick(new WorldPosition(1, 1), new WorldPosition(3, 1));
 
         WorldStackInfoViewModel info = Assert.IsOfType<WorldStackInfoViewModel>(world.PositionInfo);
 
@@ -6346,7 +6346,7 @@ public sealed class WorldScreenViewModelTests
         gameViewModel.ShowScreen(world);
         world.CompleteGameStart();
 
-        world.ShowPositionInfo(new WorldPosition(2, 1), new WorldPosition(3, 1));
+        world.HandleMapRightClick(new WorldPosition(2, 1), new WorldPosition(3, 1));
 
         WorldStackInfoViewModel info = Assert.IsOfType<WorldStackInfoViewModel>(world.PositionInfo);
 

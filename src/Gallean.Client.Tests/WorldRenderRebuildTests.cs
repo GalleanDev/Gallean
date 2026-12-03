@@ -321,7 +321,7 @@ public sealed class WorldRenderRebuildTests
         Fixture fixture = CreateWorld();
         RebuildProbe probe = new(fixture.World);
 
-        RebuildState rebuildState = probe.Measure(() => fixture.World.ShowPositionInfo(AlphaStart, null));
+        RebuildState rebuildState = probe.Measure(() => fixture.World.HandleMapRightClick(AlphaStart, null));
 
         Assert.That(rebuildState, Is.EqualTo(new RebuildState(
             NewRequest: false,
@@ -337,7 +337,7 @@ public sealed class WorldRenderRebuildTests
     public void HidePositionInfoTest()
     {
         Fixture fixture = CreateWorld();
-        fixture.World.ShowPositionInfo(AlphaStart, null);
+        fixture.World.HandleMapRightClick(AlphaStart, null);
         RebuildProbe probe = new(fixture.World);
 
         RebuildState rebuildState = probe.Measure(fixture.World.HidePositionInfo);
@@ -446,7 +446,7 @@ public sealed class WorldRenderRebuildTests
             ("Complete second step animation", probe.Measure(world.CompleteAnimation)),
             ("Complete movement animation", probe.Measure(world.CompleteAnimation)),
             ("Select stack item", probe.Measure(() => world.SelectStackItemCommand.Execute(new WorldStackId("Bravo")))),
-            ("Show info", probe.Measure(() => world.ShowPositionInfo(BravoStart, null))),
+            ("Show info", probe.Measure(() => world.HandleMapRightClick(BravoStart, null))),
             ("Hide info", probe.Measure(world.HidePositionInfo)),
             ("Toggle fog off", probe.Measure(() => world.Game.DevTools.IsFogEnabled = false)),
             ("Toggle fog on", probe.Measure(() => world.Game.DevTools.IsFogEnabled = true)),

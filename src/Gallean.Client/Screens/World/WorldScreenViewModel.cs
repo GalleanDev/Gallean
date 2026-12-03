@@ -201,10 +201,20 @@ internal sealed partial class WorldScreenViewModel :
         IsObjectiveExpanded = !IsObjectiveExpanded;
     }
 
-    public async Task HandleMapClickAsync(
-        WorldPosition tile,
-        WorldPosition? objectPosition,
-        int clickCount)
+    public void HandleMapRightClick(WorldPosition tile, WorldPosition? objectPosition)
+    {
+        ShowPositionInfo(tile, objectPosition);
+
+        if (cursor.Action is not null)
+        {
+            if (PositionInfo is not (WorldStackInfoViewModel or WorldFortificationInfoViewModel))
+            {
+                ClearSelectedAction();
+            }
+        }
+    }
+
+    public async Task HandleMapClickAsync(WorldPosition tile, WorldPosition? objectPosition, int clickCount)
     {
         if (activeMove is not null)
         {
@@ -441,7 +451,7 @@ internal sealed partial class WorldScreenViewModel :
         }
     }
 
-    public void ShowPositionInfo(WorldPosition tile, WorldPosition? objectPosition)
+    private void ShowPositionInfo(WorldPosition tile, WorldPosition? objectPosition)
     {
         infoTile = tile;
         infoObject = objectPosition;

@@ -318,15 +318,7 @@ internal sealed partial class WorldVisual : AbstractAnimatedVisual
 
         if (point.Properties.IsRightButtonPressed)
         {
-            if (ViewModel.CancelSelectedActionCommand.CanExecute(null))
-            {
-                ViewModel.CancelSelectedActionCommand.Execute(null);
-            }
-            else
-            {
-                ViewModel.ShowPositionInfo(WorldTransform.FromWorldPoint(worldPoint), hitPosition);
-            }
-
+            ViewModel.HandleMapRightClick(WorldTransform.FromWorldPoint(worldPoint), hitPosition);
             e.Handled = true;
         }
         else if (point.Properties.IsLeftButtonPressed)
