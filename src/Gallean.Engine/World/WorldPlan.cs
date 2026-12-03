@@ -6,6 +6,10 @@ namespace Gallean.Engine;
 
 public sealed class WorldPlan
 {
+    private readonly record struct InterceptingCellsKey(
+        WorldStackId StackId,
+        WorldMovementCalculator.MovementProfile Profile);
+
     private readonly record struct ObjectiveKey(
         IGameScenarioProvider Scenario,
         WorldPlayerId PlayerId);
@@ -23,6 +27,7 @@ public sealed class WorldPlan
     private readonly Lazy<Dictionary<WorldPlayerId, WorldCapital>> capitals;
     private readonly Lazy<HashSet<WorldPlayerId>> defeatedPlayers;
     private readonly Lazy<Dictionary<WorldPosition, WorldFortification>> fortifications;
+    private readonly Dictionary<InterceptingCellsKey, ImmutableBitmap> interceptingCells;
     private readonly Lazy<Dictionary<WorldPosition, WorldLandmark>> landmarks;
     private readonly Lazy<ImmutableBitmap> obstacleCells;
     private readonly Dictionary<ObjectiveKey, ImmutableArray<WorldObjective>> objectives;
@@ -46,6 +51,7 @@ public sealed class WorldPlan
         capitals = new Lazy<Dictionary<WorldPlayerId, WorldCapital>>(BuildCapitals);
         defeatedPlayers = new Lazy<HashSet<WorldPlayerId>>(BuildDefeatedPlayers);
         fortifications = new Lazy<Dictionary<WorldPosition, WorldFortification>>(BuildFortifications);
+        interceptingCells = [];
         landmarks = new Lazy<Dictionary<WorldPosition, WorldLandmark>>(BuildLandmarks);
         objectives = [];
         obstacleCells = new Lazy<ImmutableBitmap>(BuildObstacleCells);
@@ -503,17 +509,15 @@ public sealed class WorldPlan
         WorldMovementCalculator.MovementProfile profile,
         IGameDefinitionProvider definitions)
     {
-        ImmutableBitmap.Builder cells = ImmutableBitmap.Create(state.Map.Width, state.Map.Height).ToBuilder();
+        InterceptingCellsKey key = new(stack.Id, profile);
 
-        foreach (WorldStack other in state.Stacks.Values)
+        if (!interceptingCells.TryGetValue(key, out ImmutableBitmap? cells))
         {
-            if (PathTraversalCalculator.IsIntercepting(state, this, stack, profile, other, definitions))
-            {
-                cells.Set(other.Position.X, other.Position.Y);
-            }
+            cells = BuildInterceptingCells(stack, profile, definitions);
+            interceptingCells.Add(key, cells);
         }
 
-        return cells.ToImmutable();
+        return cells;
     }
 
     private ImmutableBitmap GetBlockedCells(WorldMovementCalculator.MovementProfile profile)
@@ -525,6 +529,24 @@ public sealed class WorldPlan
         }
 
         return cells;
+    }
+
+    private ImmutableBitmap BuildInterceptingCells(
+        WorldStack stack,
+        WorldMovementCalculator.MovementProfile profile,
+        IGameDefinitionProvider definitions)
+    {
+        ImmutableBitmap.Builder cells = ImmutableBitmap.Create(state.Map.Width, state.Map.Height).ToBuilder();
+
+        foreach (WorldStack other in state.Stacks.Values)
+        {
+            if (PathTraversalCalculator.IsIntercepting(state, this, stack, profile, other, definitions))
+            {
+                cells.Set(other.Position.X, other.Position.Y);
+            }
+        }
+
+        return cells.ToImmutable();
     }
 
     private ImmutableBitmap BuildObstacleCells()
