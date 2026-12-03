@@ -596,7 +596,7 @@ public sealed class WorldEngineRemoveRodTests
             ]),
             new WorldPath(
             [
-                new WorldPathSegment(new WorldPosition(2, 1), new WorldPosition(3, 1), 2, Turn: 0)
+                new WorldPathSegment(new WorldPosition(2, 1), new WorldPosition(3, 1), 16, Turn: 0)
             ]),
             new WorldPathEncounter.Rod(rod.Id))));
     }

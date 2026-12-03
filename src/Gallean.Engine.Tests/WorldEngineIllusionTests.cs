@@ -223,7 +223,7 @@ public sealed class WorldEngineIllusionTests
             ]),
             new WorldPath(
             [
-                new WorldPathSegment(new WorldPosition(2, 0), new WorldPosition(3, 0), 2, Turn: 0)
+                new WorldPathSegment(new WorldPosition(2, 0), new WorldPosition(3, 0), 6, Turn: 0)
             ]),
             new WorldPathEncounter.Battle(new WorldPosition(3, 0)))));
     }
@@ -289,7 +289,7 @@ public sealed class WorldEngineIllusionTests
             ]),
             new WorldPath(
             [
-                new WorldPathSegment(new WorldPosition(2, 0), new WorldPosition(3, 0), 2, Turn: 0)
+                new WorldPathSegment(new WorldPosition(2, 0), new WorldPosition(3, 0), 10, Turn: 0)
             ]),
             new WorldPathEncounter.Battle(new WorldPosition(3, 0)))));
     }

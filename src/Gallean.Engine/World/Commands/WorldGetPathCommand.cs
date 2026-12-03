@@ -57,7 +57,42 @@ public sealed partial record WorldGetPathCommand(
             encounter = traversal.Encounter.Accept(EncounterVisitor.Instance, new EncounterVisitor.Context(state, stack, profile, context));
         }
 
-        return CommandResult.Success(new Result(traversal.Path, traversal.Remainder, encounter), []);
+        WorldPath remainder = GetRemainder(traversal, encounter, stack, stackStats, context);
+
+        return CommandResult.Success(new Result(traversal.Path, remainder, encounter), []);
+    }
+
+    private WorldPath GetRemainder(
+        PathTraversalCalculator.TraversalInfo traversal,
+        WorldPathEncounter? encounter,
+        WorldStack stack,
+        StackStats stackStats,
+        IEngineContext context)
+    {
+        int movementPoints = Math.Max(0, stack.MovementPoints - traversal.Path.Cost);
+
+        if (encounter is WorldPathEncounter.Rod)
+        {
+            return WithFinalStep(traversal.Remainder, movementPoints);
+        }
+        else if (encounter == new WorldPathEncounter.Battle(TargetPosition))
+        {
+            int actionCost = WorldMovementCalculator.GetActionCost(stackStats, context.Globals);
+
+            return WithFinalStep(traversal.Remainder, Math.Min(actionCost, movementPoints));
+        }
+        else
+        {
+            return traversal.Remainder;
+        }
+
+        static WorldPath WithFinalStep(WorldPath path, int cost)
+        {
+            int index = path.Segments.Length - 1;
+            WorldPathSegment step = path.Segments[index];
+
+            return new WorldPath(path.Segments.SetItem(index, step with { Cost = cost }));
+        }
     }
 
     private WorldPathEncounter? GetTargetEncounter(

@@ -264,7 +264,7 @@ public sealed class WorldScreenViewModelTests
             SelectedPath = new WorldRenderState.PathOverlay(new WorldPosition(0, 0),
             [
                 new WorldRenderState.PathStep(new WorldPosition(1, 0), Theme.World.Path.AttackInnerColor, Theme.World.Path.AttackOuterColor, "2"),
-                new WorldRenderState.PathStep(new WorldPosition(2, 0), Theme.World.Path.AttackInnerColor, Theme.World.Path.AttackOuterColor, "4")
+                new WorldRenderState.PathStep(new WorldPosition(2, 0), Theme.World.Path.AttackInnerColor, Theme.World.Path.AttackOuterColor, "5")
             ])
         }));
         Assert.That(gameModel.Snapshot.BattleState, Is.Null);
@@ -297,7 +297,7 @@ public sealed class WorldScreenViewModelTests
             Cursors = [new WorldRenderState.Cursor(new WorldPosition(2, 0), 1054, Theme.World.Path.AttackInnerColor, Theme.World.Path.AttackOuterColor, 1.0)],
             SelectedPath = new WorldRenderState.PathOverlay(new WorldPosition(1, 0),
             [
-                new WorldRenderState.PathStep(new WorldPosition(2, 0), Theme.World.Path.AttackInnerColor, Theme.World.Path.AttackOuterColor, "2")
+                new WorldRenderState.PathStep(new WorldPosition(2, 0), Theme.World.Path.AttackInnerColor, Theme.World.Path.AttackOuterColor, "1")
             ]),
             Animation = new WorldRenderState.StackMove(
                 stack1.Id,

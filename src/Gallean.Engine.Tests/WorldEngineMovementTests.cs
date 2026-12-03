@@ -940,7 +940,7 @@ public sealed class WorldEngineMovementTests
                 [new WorldPathSegment(new WorldPosition(0, 0), new WorldPosition(1, 0), 2, Turn: 0)]),
             new WorldPath(
             [
-                new WorldPathSegment(new WorldPosition(1, 0), new WorldPosition(2, 0), 2, Turn: 0)
+                new WorldPathSegment(new WorldPosition(1, 0), new WorldPosition(2, 0), 3, Turn: 0)
             ]),
             new WorldPathEncounter.Battle(new WorldPosition(2, 0)))));
     }
@@ -991,7 +991,7 @@ public sealed class WorldEngineMovementTests
                 [new WorldPathSegment(new WorldPosition(0, 0), new WorldPosition(1, 0), 2, Turn: 0)]),
             new WorldPath(
             [
-                new WorldPathSegment(new WorldPosition(1, 0), new WorldPosition(2, 0), 2, Turn: 1)
+                new WorldPathSegment(new WorldPosition(1, 0), new WorldPosition(2, 0), 0, Turn: 1)
             ]),
             new WorldPathEncounter.Battle(new WorldPosition(2, 0)))));
     }
@@ -1055,7 +1055,7 @@ public sealed class WorldEngineMovementTests
                 [new WorldPathSegment(new WorldPosition(5, 3), new WorldPosition(4, 3), 2, Turn: 0)]),
             new WorldPath(
             [
-                new WorldPathSegment(new WorldPosition(4, 3), new WorldPosition(3, 3), 0, Turn: 0)
+                new WorldPathSegment(new WorldPosition(4, 3), new WorldPosition(3, 3), 3, Turn: 0)
             ]),
             new WorldPathEncounter.Battle(city.Entrance))));
     }
@@ -1114,7 +1114,7 @@ public sealed class WorldEngineMovementTests
                 [new WorldPathSegment(new WorldPosition(6, 4), new WorldPosition(5, 4), 2, Turn: 0)]),
             new WorldPath(
             [
-                new WorldPathSegment(new WorldPosition(5, 4), new WorldPosition(4, 4), 0, Turn: 0)
+                new WorldPathSegment(new WorldPosition(5, 4), new WorldPosition(4, 4), 3, Turn: 0)
             ]),
             new WorldPathEncounter.Battle(capital.Entrance))));
     }
@@ -4335,7 +4335,7 @@ public sealed class WorldEngineMovementTests
                 new WorldPathSegment(new WorldPosition(3, 2), new WorldPosition(4, 1), 2, Turn: 0)
             ]),
             new WorldPath(
-                [new WorldPathSegment(new WorldPosition(4, 1), new WorldPosition(4, 0), 2, Turn: 0)]),
+                [new WorldPathSegment(new WorldPosition(4, 1), new WorldPosition(4, 0), 10, Turn: 0)]),
             new WorldPathEncounter.Battle(new WorldPosition(4, 0)))));
     }
 
