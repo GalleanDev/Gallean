@@ -59,8 +59,10 @@ public sealed class WorldEngineTransferInventoryTests
         engine.CheckCommand(
             new WorldTransferInventoryCommand(new WorldUnitGroup.Stack(sourceStack.Id), new WorldUnitGroup.Stack(targetStack.Id)),
             [
-                new WorldInventoryItemTransferredEvent(new WorldUnitGroup.Stack(sourceStack.Id), new WorldUnitGroup.Stack(targetStack.Id), potionItem),
-                new WorldInventoryItemTransferredEvent(new WorldUnitGroup.Stack(sourceStack.Id), new WorldUnitGroup.Stack(targetStack.Id), scrollItem)
+                new WorldInventoryTransferredEvent(
+                    new WorldUnitGroup.Stack(sourceStack.Id),
+                    new WorldUnitGroup.Stack(targetStack.Id),
+                    new WorldInventory([potionItem, scrollItem]))
             ]);
 
         Assert.That(engine.State, Is.EqualTo(
@@ -129,8 +131,10 @@ public sealed class WorldEngineTransferInventoryTests
         engine.CheckCommand(
             new WorldTransferInventoryCommand(new WorldUnitGroup.Fortification(city.Id), new WorldUnitGroup.Stack(stack.Id)),
             [
-                new WorldInventoryItemTransferredEvent(new WorldUnitGroup.Fortification(city.Id), new WorldUnitGroup.Stack(stack.Id), potionItem),
-                new WorldInventoryItemTransferredEvent(new WorldUnitGroup.Fortification(city.Id), new WorldUnitGroup.Stack(stack.Id), scrollItem)
+                new WorldInventoryTransferredEvent(
+                    new WorldUnitGroup.Fortification(city.Id),
+                    new WorldUnitGroup.Stack(stack.Id),
+                    new WorldInventory([potionItem, scrollItem]))
             ]);
 
         Assert.That(engine.State, Is.EqualTo(

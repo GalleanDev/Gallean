@@ -19,13 +19,8 @@ public sealed record WorldTransferInventoryCommand(
             return WorldCommandResult.Fail(error.Value);
         }
 
-        List<WorldEvent> events = [];
-
-        foreach (WorldItem item in items)
-        {
-            events.Add(new WorldInventoryItemTransferredEvent(Source, Target, item));
-        }
-
-        return WorldCommandResult.Success(Empty.Value, events);
+        return WorldCommandResult.Success(
+            Empty.Value,
+            [new WorldInventoryTransferredEvent(Source, Target, new WorldInventory(items))]);
     }
 }

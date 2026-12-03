@@ -56,6 +56,11 @@ internal partial class WorldEngine
             return Check(new ScenarioEventItemGainedTrigger(ev.Target));
         }
 
+        public override EventRuleResult<WorldEvent> Visit(WorldInventoryTransferredEvent ev, WorldState state)
+        {
+            return Check(new ScenarioEventItemGainedTrigger(ev.Target));
+        }
+
         public override EventRuleResult<WorldEvent> Visit(WorldDiplomacyItemTradedEvent ev, WorldState state)
         {
             WorldPlan plan = WorldPlan.For(state);

@@ -28,6 +28,7 @@ public interface IWorldEventVisitor<in TContext, out TResult>
     TResult Visit(WorldFortificationBattleEndedEvent ev, TContext context);
     TResult Visit(WorldGameResumedEvent ev, TContext context);
     TResult Visit(WorldInventoryItemTransferredEvent ev, TContext context);
+    TResult Visit(WorldInventoryTransferredEvent ev, TContext context);
     TResult Visit(WorldInventoryReorderedEvent ev, TContext context);
     TResult Visit(WorldItemEquippedEvent ev, TContext context);
     TResult Visit(WorldItemsReceivedEvent ev, TContext context);
