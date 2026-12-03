@@ -14,6 +14,50 @@ const float OutlineWidth = 1.0;
 const float FarDistance = 1000.0;
 const float CornerRadius = 0.45;
 const float Inset = 0.16;
+const int Octaves = 2;
+const float NoiseScale = 0.055;
+const float MinimumStrength = 0.2;
+const float HeatStart = 0.55;
+const float WhiteAmount = 0.75;
+const float HeatBoost = 0.8;
+const float FeatherMinimumGain = 0.35;
+const float FeatherMaximumGain = 1.0;
+
+float hash(float2 point) {
+    float3 seed = fract(point.xyx * 0.1031);
+
+    seed += dot(seed, seed.yzx + 33.33);
+
+    return fract((seed.x + seed.y) * seed.z);
+}
+
+float noise(float2 point) {
+    float2 cell = floor(point);
+    float2 offset = fract(point);
+    float2 blend = offset * offset * (3.0 - 2.0 * offset);
+
+    float topLeft = hash(cell);
+    float topRight = hash(cell + float2(1.0, 0.0));
+    float bottomLeft = hash(cell + float2(0.0, 1.0));
+    float bottomRight = hash(cell + float2(1.0, 1.0));
+
+    return mix(mix(topLeft, topRight, blend.x), mix(bottomLeft, bottomRight, blend.x), blend.y);
+}
+
+float fractalNoise(float2 point) {
+    float sum = 0.0;
+    float amplitude = 0.5;
+    float total = 0.0;
+
+    for (int octave = 0; octave < Octaves; octave++) {
+        sum += noise(point) * amplitude;
+        total += amplitude;
+        point = point * 2.03 + float2(17.0, 31.0);
+        amplitude *= 0.5;
+    }
+
+    return sum / total;
+}
 
 bool isReachable(float2 tile) {
     return tiles.eval(tile + 0.5).a > 0.5;
@@ -59,15 +103,20 @@ half4 main(float2 coord) {
     float distance = (quadrantDistance(tile, side, (cell - tile) * side) - Inset) * pixelsPerCell;
 
     float coverage = clamp((distance + OutlineWidth) / pixelWidth, 0.0, 1.0);
-    float featherLayers = clamp(FeatherSteps - distance / FeatherStep, 0.0, FeatherSteps);
+    float grain = fractalNoise(coord * NoiseScale);
+    float strength = mix(MinimumStrength, 1.0, smoothstep(0.3, 0.65, grain));
+    float heat = smoothstep(HeatStart, 1.0, grain);
+    float featherSteps = FeatherSteps * mix(FeatherMinimumGain, FeatherMaximumGain, grain);
+    float featherLayers = clamp(featherSteps - distance / FeatherStep, 0.0, featherSteps);
     float featherAlpha = 1.0 - pow(1.0 - featherColor.a, featherLayers);
-    float edgeAlpha = edgeColor.a * clamp((EdgeWidth - distance) / pixelWidth + 0.5, 0.0, 1.0);
+    float edgeAlpha = min(edgeColor.a * strength * (1.0 + heat * HeatBoost), 1.0) * clamp((EdgeWidth - distance) / pixelWidth + 0.5, 0.0, 1.0);
+    float4 heatedEdgeColor = float4(mix(edgeColor.rgb, float3(1.0), heat * WhiteAmount), edgeColor.a);
     float outlineAlpha = outlineColor.a * clamp(0.5 - distance / pixelWidth, 0.0, 1.0);
 
     float4 color = float4(fillColor.rgb * fillColor.a, fillColor.a);
 
     color = blend(featherColor, featherAlpha, color);
-    color = blend(edgeColor, edgeAlpha, color);
+    color = blend(heatedEdgeColor, edgeAlpha, color);
     color = blend(outlineColor, outlineAlpha, color);
 
     return half4(color * coverage);

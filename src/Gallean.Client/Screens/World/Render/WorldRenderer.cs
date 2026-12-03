@@ -16,7 +16,7 @@ internal sealed partial class WorldRenderer
     private const double CursorRuneOpacity = 0.8;
     private const double CursorGhostOpacity = 0.3;
     private const double StackGhostOpacity = 0.5;
-    private const float HighlightGlowRadius = 12.0f;
+    private const float HighlightGlowRadius = 9.0f;
     private const double BattleTransitionZoom = 4.5;
     private const double BattleTransitionFocalLength = 1.2;
     private const double BattleTransitionCentering = 0.6;
@@ -475,7 +475,7 @@ internal sealed partial class WorldRenderer
 
         using SKPicture body = RecordBody(area, drawBodyFunc);
         using SKShader bodyShader = body.ToShader(SKShaderTileMode.Decal, SKShaderTileMode.Decal, SKFilterMode.Linear, transform, area);
-        using SKShader shader = BuildHighlightShader(program, bodyShader, color);
+        using SKShader shader = BuildHighlightShader(program, bodyShader, color, canvas.TotalMatrix.ScaleX);
         using SKPaint paint = new() { Shader = shader };
 
         canvas.DrawRect(area, paint);
@@ -492,13 +492,14 @@ internal sealed partial class WorldRenderer
         return recorder.EndRecording();
     }
 
-    private static SKShader BuildHighlightShader(WorldHighlightShaderProgram program, SKShader body, Color color)
+    private static SKShader BuildHighlightShader(WorldHighlightShaderProgram program, SKShader body, Color color, float zoom)
     {
         using WorldHighlightShaderProgram.Editor editor = program.Edit();
 
         editor.SetBody(body);
         editor.SetColor(color.ToSKColorF());
         editor.SetGlowRadius(HighlightGlowRadius);
+        editor.SetPixelWidth(1.0f / zoom);
 
         return editor.Build();
     }

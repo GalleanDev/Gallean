@@ -2,50 +2,89 @@ uniform shader body;
 
 uniform float4 color;
 uniform float glowRadius;
+uniform float pixelWidth;
 
 const float GoldenAngle = 2.39996323;
+const float Pi = 3.14159265;
 const float SigmaRange = 3.0;
-const int GlowSampleCount = 32;
-const float GlowGain = 1.2;
-const int CoreSampleCount = 12;
-const float CoreSigma = 1.2;
-const float DilationRadius = 1.5;
-const float LogisticScale = 1.702;
+const int GlowSampleCount = 24;
+const float GlowGain = 1.8;
+const int OutlineSampleCount = 16;
+const float OutlineWidth = 1.4;
+const float GlowBrightness = 0.65;
+const int Octaves = 2;
+const float NoiseScale = 0.055;
+const float MinimumStrength = 0.12;
+const float HeatStart = 0.55;
+const float WhiteAmount = 0.65;
+const float GlowMinimumGain = 0.15;
+const float GlowMaximumGain = 2.0;
 
-float2 sampleTap(float2 coord, float radius, int index, int count) {
-    float sigma = radius / SigmaRange;
-    float distance = radius * sqrt((float(index) + 0.5) / float(count));
-    float angle = float(index) * GoldenAngle;
-    float weight = exp(-0.5 * distance * distance / (sigma * sigma));
-    float coverage = float(body.eval(coord + distance * float2(cos(angle), sin(angle))).a);
+float hash(float2 point) {
+    float3 seed = fract(point.xyx * 0.1031);
 
-    return float2(coverage, 1.0) * weight;
+    seed += dot(seed, seed.yzx + 33.33);
+
+    return fract((seed.x + seed.y) * seed.z);
 }
 
-float dilate(float coverage, float sigma) {
-    float gain = exp(LogisticScale * DilationRadius / sigma);
+float noise(float2 point) {
+    float2 cell = floor(point);
+    float2 offset = fract(point);
+    float2 blend = offset * offset * (3.0 - 2.0 * offset);
 
-    return coverage * gain / (1.0 + coverage * (gain - 1.0));
+    float topLeft = hash(cell);
+    float topRight = hash(cell + float2(1.0, 0.0));
+    float bottomLeft = hash(cell + float2(0.0, 1.0));
+    float bottomRight = hash(cell + float2(1.0, 1.0));
+
+    return mix(mix(topLeft, topRight, blend.x), mix(bottomLeft, bottomRight, blend.x), blend.y);
+}
+
+float fractalNoise(float2 point) {
+    float sum = 0.0;
+    float amplitude = 0.5;
+    float total = 0.0;
+
+    for (int octave = 0; octave < Octaves; octave++) {
+        sum += noise(point) * amplitude;
+        total += amplitude;
+        point = point * 2.03 + float2(17.0, 31.0);
+        amplitude *= 0.5;
+    }
+
+    return sum / total;
 }
 
 float blurGlow(float2 coord) {
+    float sigma = glowRadius / SigmaRange;
     float2 sum = float2(0.0);
 
     for (int index = 0; index < GlowSampleCount; index++) {
-        sum += sampleTap(coord, glowRadius, index, GlowSampleCount);
+        float distance = glowRadius * sqrt((float(index) + 0.5) / float(GlowSampleCount));
+        float angle = float(index) * GoldenAngle;
+        float weight = exp(-0.5 * distance * distance / (sigma * sigma));
+        float coverage = float(body.eval(coord + distance * float2(cos(angle), sin(angle))).a);
+
+        sum += float2(coverage, 1.0) * weight;
     }
 
-    return dilate(sum.x / sum.y, glowRadius / SigmaRange);
+    return sum.x / sum.y;
 }
 
-float blurCore(float2 coord) {
-    float2 sum = float2(0.0);
+float dilateOutline(float2 coord) {
+    float radius = OutlineWidth * pixelWidth;
+    float coverage = 0.0;
 
-    for (int index = 0; index < CoreSampleCount; index++) {
-        sum += sampleTap(coord, CoreSigma * SigmaRange, index, CoreSampleCount);
+    for (int index = 0; index < OutlineSampleCount; index++) {
+        float angle = float(index) * 2.0 * Pi / float(OutlineSampleCount);
+        float2 direction = float2(cos(angle), sin(angle));
+
+        coverage = max(coverage, float(body.eval(coord + direction * radius).a));
+        coverage = max(coverage, float(body.eval(coord + direction * radius * 0.5).a));
     }
 
-    return dilate(sum.x / sum.y, CoreSigma);
+    return coverage;
 }
 
 half4 main(float2 coord) {
@@ -55,10 +94,14 @@ half4 main(float2 coord) {
         return half4(0.0);
     }
 
-    float glow = min(blurGlow(coord) * GlowGain, 1.0);
-    float core = blurCore(coord);
-    float halo = core + glow * (1.0 - core);
-    float alpha = halo * (1.0 - coverage) * color.a;
+    float grain = fractalNoise(coord * NoiseScale);
+    float strength = mix(MinimumStrength, 1.0, smoothstep(0.3, 0.65, grain));
+    float heat = smoothstep(HeatStart, 1.0, grain);
+    float outline = dilateOutline(coord) * strength;
+    float glow = min(blurGlow(coord) * GlowGain * mix(GlowMinimumGain, GlowMaximumGain, grain), 1.0);
+    float3 outlineColor = mix(color.rgb, float3(1.0), heat * WhiteAmount);
+    float3 rgb = mix(color.rgb * GlowBrightness, outlineColor, outline);
+    float alpha = max(outline, glow) * (1.0 - coverage) * color.a;
 
-    return half4(half3(color.rgb * alpha), half(alpha));
+    return half4(half3(rgb * alpha), half(alpha));
 }
