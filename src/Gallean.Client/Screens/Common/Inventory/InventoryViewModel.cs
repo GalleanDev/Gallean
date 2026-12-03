@@ -230,6 +230,11 @@ internal sealed partial class InventoryViewModel(GameModel gameModel, IInventory
             }
         }
 
+        foreach (InventoryFilterViewModel filter in newFilters)
+        {
+            filter.IsHotkeyVisible = newFilters.Count > 1;
+        }
+
         List<InventoryItemViewModel> newItems = [];
 
         foreach ((InventoryFilterType type, InventoryItemViewModel item) in allItems)

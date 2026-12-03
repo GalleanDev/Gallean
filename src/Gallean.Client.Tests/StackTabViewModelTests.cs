@@ -161,7 +161,12 @@ public sealed class StackTabViewModelTests
 
         foreach (InventoryFilterViewModel filter in inventory.Filters)
         {
-            string content = $"[{filter.Hotkey}] {filter.Type}: {filter.Count}";
+            string content = $"{filter.Type}: {filter.Count}";
+
+            if (filter.IsHotkeyVisible)
+            {
+                content = $"[{filter.Hotkey}] {content}";
+            }
 
             if (filter == inventory.SelectedFilter)
             {
@@ -5567,6 +5572,49 @@ public sealed class StackTabViewModelTests
             "0: Sword x1"
         ]));
         Assert.That(screen.Game.Alert.Current, Is.Null);
+    }
+
+    [Test]
+    public void EmptyInventoryFilterTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(8, 8);
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Human, map);
+
+        UnitDefinition leaderDefinition = TestHelpers.SimpleLeaderDefinition(
+            TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
+            movementPoints: 20, leadership: 3);
+
+        WorldUnit leader = new(new WorldUnitId("leader"), leaderDefinition.Id, 100, 0, leaderDefinition.Level, [], null, false);
+
+        WorldStack stack = TestHelpers.SimpleStack(
+            new WorldStackId("Virgile"),
+            player.Id,
+            new WorldPosition(4, 4),
+            new UnitGrid<WorldUnit>.Builder()
+                .Place(leader, GridPosition.FrontBottom, false)
+                .Build(),
+            movementPoints: 20);
+
+        (GameSession session, _) = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithDefinition(leaderDefinition)
+            .WithStack(stack)
+            .WithSubrace(TestHelpers.NeutralSubrace)
+            .BuildSession();
+
+        session.World.DispatchCommand(new WorldStartGameCommand());
+
+        GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
+        GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
+        ManagementScreenViewModel management = new(gameModel, gameViewModel, ScreenMusic.Keep, null, owner => [new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id)]);
+        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tabs[0]);
+
+        Assert.That(FormatInventoryFilters(screen.Inventory), Is.EqualTo([
+            "All: 0 (selected)"
+        ]));
     }
 
     [Test]

@@ -38,4 +38,7 @@ internal sealed partial class InventoryFilterViewModel(InventoryFilterType type)
 
     [ObservableProperty]
     public partial int Count { get; set; }
+
+    [ObservableProperty]
+    public partial bool IsHotkeyVisible { get; set; }
 }
