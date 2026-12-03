@@ -475,7 +475,9 @@
             </Border>
           </StackPanel>
         </local:AnchorPanel>
-        <local:AnchorPanel Classes="world-caption-anchor medallion" IsVisible="{Binding !IsViewPlayerTurn}">
+        <local:AnchorPanel Classes="world-caption-anchor medallion delayed"
+                           Classes.shown="{Binding !IsViewPlayerTurn}"
+                           IsVisible="{Binding !IsViewPlayerTurn}">
           <StackPanel Classes="world-caption" IsVisible="{Binding !IsFastForward}">
             <local:OutlinedTextBlock Classes="world-caption" Text="{local:Text 'Speed up'}" />
             <Border Classes="keycap">

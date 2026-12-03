@@ -298,6 +298,17 @@
   <Style Selector="local|AnchorPanel.world-caption-anchor.medallion">
     <Setter Property="Margin" Value="0,8,8,6" />
   </Style>
+  <Style Selector="local|AnchorPanel.world-caption-anchor.delayed">
+    <Setter Property="Opacity" Value="0" />
+    <Setter Property="Transitions">
+      <Transitions>
+        <DoubleTransition Property="Opacity" Delay="0:0:0.5" Duration="0:0:0.3" Easing="CubicEaseOut" />
+      </Transitions>
+    </Setter>
+  </Style>
+  <Style Selector="local|AnchorPanel.world-caption-anchor.delayed.shown">
+    <Setter Property="Opacity" Value="1" />
+  </Style>
   <Style Selector="Button.world-medallion">
     <Setter Property="Width" Value="{x:Static local:MedallionTexture.Size}" />
     <Setter Property="Height" Value="{x:Static local:MedallionTexture.Size}" />
