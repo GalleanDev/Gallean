@@ -471,25 +471,33 @@ internal sealed partial class WorldRenderer
         Action<SKCanvas, SKPaint> drawBodyFunc)
     {
         SKRect area = bounds.ToSKRect();
-        SKMatrix transform = SKMatrix.CreateTranslation(area.Left, area.Top);
+        float zoom = canvas.TotalMatrix.ScaleX;
+        SKMatrix transform = SKMatrix.CreateScaleTranslation(1.0f / zoom, 1.0f / zoom, area.Left, area.Top);
 
-        using SKPicture body = RecordBody(area, drawBodyFunc);
-        using SKShader bodyShader = body.ToShader(SKShaderTileMode.Decal, SKShaderTileMode.Decal, SKFilterMode.Linear, transform, area);
-        using SKShader shader = BuildHighlightShader(program, bodyShader, color, canvas.TotalMatrix.ScaleX);
+        using SKImage body = RenderBody(canvas.Context, area, zoom, drawBodyFunc);
+        using SKShader bodyShader = body.ToShader(SKShaderTileMode.Decal, SKShaderTileMode.Decal, RenderSamplingOptions.Linear, transform);
+        using SKShader shader = BuildHighlightShader(program, bodyShader, color, zoom);
         using SKPaint paint = new() { Shader = shader };
 
         canvas.DrawRect(area, paint);
     }
 
-    private static SKPicture RecordBody(SKRect area, Action<SKCanvas, SKPaint> drawBodyFunc)
+    private static SKImage RenderBody(GRRecordingContext? context, SKRect area, float zoom, Action<SKCanvas, SKPaint> drawBodyFunc)
     {
-        using SKPictureRecorder recorder = new();
+        int width = Math.Max((int)Math.Ceiling(area.Width * zoom), 1);
+        int height = Math.Max((int)Math.Ceiling(area.Height * zoom), 1);
+        SKImageInfo info = new(width, height, SKImageInfo.PlatformColorType, SKAlphaType.Premul);
+
+        using SKSurface surface = context is not null ? SKSurface.Create(context, true, info) : SKSurface.Create(info);
         using SKPaint paint = SkiaHelpers.MakeImagePaint();
 
-        SKCanvas canvas = recorder.BeginRecording(area);
+        SKCanvas canvas = surface.Canvas;
+        canvas.Clear(SKColors.Transparent);
+        canvas.Scale(zoom);
+        canvas.Translate(-area.Left, -area.Top);
         drawBodyFunc(canvas, paint);
 
-        return recorder.EndRecording();
+        return surface.Snapshot();
     }
 
     private static SKShader BuildHighlightShader(WorldHighlightShaderProgram program, SKShader body, Color color, float zoom)
