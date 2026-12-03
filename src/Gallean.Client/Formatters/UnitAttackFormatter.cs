@@ -18,7 +18,7 @@ internal static class UnitAttackFormatter
             UnitAttackType.Poison => Tr("Poison"),
             UnitAttackType.Frostbite => Tr("Frostbite"),
             UnitAttackType.Revive => Tr("Revive"),
-            UnitAttackType.DrainLifeOverflow => Tr("Drain life"),
+            UnitAttackType.DrainLifeOverflow => Tr("Drain overflow"),
             UnitAttackType.Cure => Tr("Cure"),
             UnitAttackType.Summon => Tr("Summon"),
             UnitAttackType.ReduceLevel => Tr("Reduce level"),
