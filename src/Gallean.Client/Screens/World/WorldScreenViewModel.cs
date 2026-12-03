@@ -1189,6 +1189,7 @@ internal sealed partial class WorldScreenViewModel :
         if (ReferenceEquals(activeMove, current))
         {
             activeMove = null;
+            UpdateReachablePositions();
             ProcessEventQueue();
             current.Completion.SetResult(arrived);
         }
@@ -2206,7 +2207,7 @@ internal sealed partial class WorldScreenViewModel :
         WorldStack? selected = ResolveSelectedStack();
         ImmutableArray<WorldPosition> reachable = [];
 
-        if (selected is not null && Snapshot.IsViewPlayerTurn)
+        if (selected is not null && Snapshot.IsViewPlayerTurn && activeMove is null)
         {
             ICommandResult<WorldCommandError, WorldEvent, WorldGetMoveInfoCommand.Result> commandResult =
                 GameModel.World.DryRunCommand(new WorldGetMoveInfoCommand(selected.Id, ResolveAvoidBattles()));
