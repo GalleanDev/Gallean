@@ -180,7 +180,7 @@ public sealed class PerformanceTests
             ImmutableSortedDictionary<WorldLandmarkId, WorldLandmark>.Empty,
             ImmutableSortedDictionary<WorldMountainId, WorldMountain>.Empty,
             ImmutableSortedDictionary<WorldSiteId, WorldSite>.Empty,
-            ImmutableSortedDictionary<WorldSubraceId, WorldSubrace>.Empty,
+            ImmutableSortedDictionary<WorldSubraceId, WorldSubrace>.Empty.Add(TestHelpers.NeutralSubrace.Id, TestHelpers.NeutralSubrace),
             WorldScenarioState.Empty,
             ImmutableSortedDictionary<WorldPlayerId, WorldAiMemory>.Empty);
 
