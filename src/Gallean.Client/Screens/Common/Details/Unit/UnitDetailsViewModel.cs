@@ -302,7 +302,7 @@ internal sealed record UnitDetailsViewModel(
         UnitDamageOverTimeViewModel? damageOverTime;
         if (secondaryAttackDetails is not null)
         {
-            secondaryAttack = UnitAttackViewModel.Create(secondaryAttackDetails.Attack, attacksTwice: false);
+            secondaryAttack = UnitAttackViewModel.Create(secondaryAttackDetails.Attack, attacksTwice: false, CreateDrain(secondaryAttackDetails));
             secondaryAccuracy = CreateAccuracy(secondaryAttackDetails);
             damageOverTime = UnitDamageOverTimeViewModel.Create(secondaryAttackDetails.Attack, secondaryAttackDetails.Stats.Damage);
         }
@@ -353,6 +353,8 @@ internal sealed record UnitDetailsViewModel(
 
         GlobalText description = texts.GetGlobalText(definition.DescriptionTextId);
         GlobalText attackName = texts.GetGlobalText(attackDetails.Attack.NameTextId);
+        UnitAttackSourceViewModel attackSourceViewModel = UnitAttackSourceViewModel.Create(attackDetails.Attack.Source);
+        UnitAttackViewModel attackViewModel = new(attackName.Text, attackSourceViewModel, definition.AttacksTwice, CreateDrain(attackDetails));
 
         return new UnitDetailsViewModel(
             new AssetSpriteKey.UnitEventPortrait(ScenarioEventPortraitId.Unit(definitionId)),
@@ -367,7 +369,7 @@ internal sealed record UnitDetailsViewModel(
             experience.IsPendingUpgrade && !isUpgradeBlocked,
             isUpgradeBlocked,
             isTypeLocked,
-            new UnitAttackViewModel(attackName.Text, UnitAttackSourceViewModel.Create(attackDetails.Attack.Source), definition.AttacksTwice),
+            attackViewModel,
             damage,
             damageOverTime,
             secondaryAttack,
@@ -480,7 +482,23 @@ internal sealed record UnitDetailsViewModel(
 
     private static StatValueViewModel CreateAccuracy(AttackDetails attackDetails)
     {
-        return new StatValueViewModel(TextSpans.FromText($"{attackDetails.BaseStats.Accuracy}%"), attackDetails.Stats.Accuracy - attackDetails.BaseStats.Accuracy);
+        return new StatValueViewModel(
+            TextSpans.FromText($"{attackDetails.BaseStats.Accuracy}%"),
+            attackDetails.Stats.Accuracy - attackDetails.BaseStats.Accuracy);
+    }
+
+    private static StatValueViewModel? CreateDrain(AttackDetails attackDetails)
+    {
+        if (attackDetails.Stats.DrainPercent > 0)
+        {
+            return new StatValueViewModel(
+                TextSpans.FromText(Tr("{0}% Drain", attackDetails.Stats.DrainPercent)),
+                attackDetails.Stats.DrainPercent - attackDetails.BaseStats.DrainPercent);
+        }
+        else
+        {
+            return null;
+        }
     }
 
     private static StatValueViewModel CreateTargets(UnitAttackReach reach)

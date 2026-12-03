@@ -2,10 +2,10 @@ using Gallean.Engine;
 
 namespace Gallean.Client;
 
-internal sealed record UnitAttackViewModel(string Text, UnitAttackSourceViewModel Source, bool AttacksTwice)
+internal sealed record UnitAttackViewModel(string Text, UnitAttackSourceViewModel Source, bool AttacksTwice, StatValueViewModel? Drain)
 {
-    public static UnitAttackViewModel Create(UnitAttackDefinition attack, bool attacksTwice)
+    public static UnitAttackViewModel Create(UnitAttackDefinition attack, bool attacksTwice, StatValueViewModel? drain)
     {
-        return new UnitAttackViewModel(UnitAttackFormatter.FormatType(attack.Type), UnitAttackSourceViewModel.Create(attack.Source), attacksTwice);
+        return new UnitAttackViewModel(UnitAttackFormatter.FormatType(attack.Type), UnitAttackSourceViewModel.Create(attack.Source), attacksTwice, drain);
     }
 }

@@ -21,6 +21,6 @@ internal sealed record ItemAttackViewModel(string? Amount, UnitAttackViewModel A
             amount = null;
         }
 
-        return new ItemAttackViewModel(amount, UnitAttackViewModel.Create(attack, attacksTwice));
+        return new ItemAttackViewModel(amount, UnitAttackViewModel.Create(attack, attacksTwice, drain: null));
     }
 }
