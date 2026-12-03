@@ -262,13 +262,47 @@ public sealed class PerformanceTests
     public void MoveInfoTest()
     {
         IGameDefinitionProvider definitions = CreateDefinitions(4);
+
         WorldState state = CreateWorldState(80, 80, 4, 200, 500, definitions);
+        WorldStack stack = state.Stacks[new WorldStackId("Stack0")] with { Position = new WorldPosition(39, 40), MovementPoints = 91 };
+        state = state with { Stacks = state.Stacks.SetItem(stack.Id, stack) };
+        TestWorldStateValidator.Validate(state, definitions);
+
         GlobalVariables globals = new();
         WorldEngine engine = new(new EngineContext(new TestSeedRandomProvider(), definitions, new UnitStatsProvider(definitions, globals, GameScenarioProvider.Empty.Definition), GameScenarioProvider.Empty, globals), state);
-        WorldStack stack = state.Stacks.Values.First(item => item.OwnerId == state.TurnInfo.CurrentPlayerId);
-        WorldGetMoveInfoCommand command = new(stack.Id, AvoidBattles: false);
 
-        RunBenchmark("Move info", 10, () =>
+        WorldGetMoveInfoCommand command = new(stack.Id, AvoidBattles: false);
+        ICommandResult<WorldCommandError, WorldEvent, WorldGetMoveInfoCommand.Result> result = engine.DispatchCommand(command, dryRun: true);
+        WorldGetMoveInfoCommand.Result info = Assert.NotNull(result.Data);
+
+        Assert.That(info.ReachablePositions, Has.Length.EqualTo(5762));
+
+        RunBenchmark($"Move info ({info.ReachablePositions.Length:N0} tiles)", 10, () =>
+        {
+            engine.DispatchCommand(command, dryRun: true);
+        });
+    }
+
+    [Test]
+    public void MoveInfoAvoidBattlesTest()
+    {
+        IGameDefinitionProvider definitions = CreateDefinitions(4);
+
+        WorldState state = CreateWorldState(80, 80, 4, 12, 20, definitions);
+        WorldStack stack = state.Stacks[new WorldStackId("Stack0")] with { Position = new WorldPosition(39, 40), MovementPoints = 91 };
+        state = state with { Stacks = state.Stacks.SetItem(stack.Id, stack) };
+        TestWorldStateValidator.Validate(state, definitions);
+
+        GlobalVariables globals = new();
+        WorldEngine engine = new(new EngineContext(new TestSeedRandomProvider(), definitions, new UnitStatsProvider(definitions, globals, GameScenarioProvider.Empty.Definition), GameScenarioProvider.Empty, globals), state);
+
+        WorldGetMoveInfoCommand command = new(stack.Id, AvoidBattles: true);
+        ICommandResult<WorldCommandError, WorldEvent, WorldGetMoveInfoCommand.Result> result = engine.DispatchCommand(command, dryRun: true);
+        WorldGetMoveInfoCommand.Result info = Assert.NotNull(result.Data);
+
+        Assert.That(info.ReachablePositions, Has.Length.EqualTo(6378));
+
+        RunBenchmark($"Move info avoid battles ({info.ReachablePositions.Length:N0} tiles)", 10, () =>
         {
             engine.DispatchCommand(command, dryRun: true);
         });
