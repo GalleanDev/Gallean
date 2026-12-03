@@ -1268,6 +1268,19 @@ internal sealed partial class WorldScreenViewModel :
         EnqueueEntry(new Entry.SiteEnter(WorldState, move.Stack.Id, encounter.SiteId));
     }
 
+    async Task IWorldPathEncounterVisitor<SelectedMove, Task>.Visit(WorldPathEncounter.Rod encounter, SelectedMove move)
+    {
+        Game.OpenScreen(new ConfirmPromptViewModel(
+            TrSpans("Destroy rod"),
+            TrSpans("Do you want to destroy this rod?"),
+            Tr("Destroy"),
+            ConfirmPromptType.Danger,
+            async () =>
+            {
+                MoveStackAsync(move.Stack.Id, move.Selection.Destination).FileAndForget();
+            }));
+    }
+
     public void Update(TimeSpan delta, TimeSpan animationElapsed)
     {
         if (IsActive)
@@ -1840,6 +1853,7 @@ internal sealed partial class WorldScreenViewModel :
         WorldFortification? fortification = visibility.GetFortificationAt(plan, position);
         WorldBag? bag = visibility.GetBagAt(plan, position);
         WorldSite? site = visibility.GetSiteAt(plan, position);
+        WorldRod? rod = visibility.GetRodAt(plan, position);
 
         if (stack is not null && stack.OwnerId == ViewPlayerId)
         {
@@ -1924,6 +1938,10 @@ internal sealed partial class WorldScreenViewModel :
         {
             return AssetAnimationKey.CursorType.Visit;
         }
+        else if (rod is not null && IsRodPlanter(selectedStack))
+        {
+            return AssetAnimationKey.CursorType.DestroyRod;
+        }
         else if (visibility.IsRevealed(position) && plan.IsObstacleAt(position))
         {
             return AssetAnimationKey.CursorType.Default;
@@ -1938,6 +1956,14 @@ internal sealed partial class WorldScreenViewModel :
             (WorldUnit _, GridPosition _, UnitDefinition leaderDefinition) = targetStack.GetLeader(GameModel.Definitions);
 
             return leaderDefinition.LeaderCategory == UnitLeaderCategory.Thief;
+        }
+
+        bool IsRodPlanter(WorldStack targetStack)
+        {
+            (WorldUnit leader, GridPosition _, UnitDefinition _) = targetStack.GetLeader(GameModel.Definitions);
+            LeaderAbility abilities = GameModel.Stats.GetWorldUnitAbilities(leader);
+
+            return abilities.HasFlag(LeaderAbility.Rod);
         }
     }
 

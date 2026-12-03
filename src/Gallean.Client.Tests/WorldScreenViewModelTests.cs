@@ -10473,4 +10473,130 @@ public sealed class WorldScreenViewModelTests
 
         Assert.That(world.CursorType, Is.EqualTo(AssetAnimationKey.CursorType.CastSpell));
     }
+
+    [Test]
+    public async Task DestroyRodPromptTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(5, 1);
+        WorldPlayer player1 = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map);
+        WorldPlayer player2 = TestHelpers.SimplePlayer(new WorldPlayerId(2), WorldRace.Heretic, map);
+
+        UnitDefinition leader = TestHelpers.SimpleLeaderDefinition(
+                TestHelpers.SimpleUnitDefinition("Leader", maxHitpoints: 10, initiative: 50, damage: 5),
+                movementPoints: 10, leadership: 6) with
+            {
+                LeaderAbilities = LeaderAbility.Rod
+            };
+        WorldStack stack = TestHelpers.SimpleStack(
+            new WorldStackId("Stack"),
+            player1.Id,
+            new WorldPosition(0, 0),
+            TestHelpers.SingleUnitGrid(new WorldUnitId("leader"), leader),
+            movementPoints: 10);
+        WorldRod rod = new(new WorldRodId("Rod"), player2.Id, new WorldPosition(3, 0));
+
+        (GameSession session, _) = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(leader)
+            .WithDefinition(TestHelpers.SimpleLord(player1.LordId, player1.Race, LordCategory.Warrior))
+            .WithPlayer(player1)
+            .WithDefinition(TestHelpers.SimpleLord(player2.LordId, player2.Race, LordCategory.Warrior))
+            .WithPlayer(player2)
+            .WithStack(stack)
+            .WithRod(rod)
+            .WithSubrace(TestHelpers.NeutralSubrace)
+            .BuildSession();
+
+        GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
+        GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
+        WorldScreenViewModel world = new(gameModel, gameViewModel, new RandomProvider(0));
+        gameViewModel.ShowScreen(world);
+        world.CompleteGameStart();
+
+        await world.HandleMapClickAsync(new WorldPosition(0, 0), null, 1);
+        await world.HandleMapClickAsync(new WorldPosition(3, 0), null, 1);
+        await world.HandleMapClickAsync(new WorldPosition(3, 0), null, 1);
+
+        ConfirmPromptViewModel prompt = Assert.IsOfType<ConfirmPromptViewModel>(gameViewModel.TopScreen);
+
+        Assert.That(prompt.Message.Text, Is.EqualTo("Do you want to destroy this rod?"));
+
+        prompt.CloseCommand.Execute(null);
+
+        Assert.That(gameViewModel.Screens, Is.EqualTo([world]));
+        Assert.That(gameModel.Snapshot.WorldState.Stacks[stack.Id].Position, Is.EqualTo(new WorldPosition(0, 0)));
+
+        await world.HandleMapClickAsync(new WorldPosition(3, 0), null, 1);
+
+        ConfirmPromptViewModel reopenedPrompt = Assert.IsOfType<ConfirmPromptViewModel>(gameViewModel.TopScreen);
+
+        await reopenedPrompt.ConfirmCommand.ExecuteAsync(null);
+        world.CompleteAnimation();
+        world.CompleteAnimation();
+
+        Assert.That(gameViewModel.Screens, Is.EqualTo([world]));
+        Assert.That(gameModel.Snapshot.WorldState.Stacks[stack.Id].Position, Is.EqualTo(new WorldPosition(2, 0)));
+        Assert.That(gameModel.Snapshot.WorldState.Rods, Is.Empty);
+    }
+
+    [Test]
+    public async Task RodCursorTypeTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(5, 3);
+        WorldPlayer player1 = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map);
+        WorldPlayer player2 = TestHelpers.SimplePlayer(new WorldPlayerId(2), WorldRace.Heretic, map);
+
+        UnitDefinition rodLeader = TestHelpers.SimpleLeaderDefinition(
+                TestHelpers.SimpleUnitDefinition("RodLeader", maxHitpoints: 10, initiative: 50, damage: 5),
+                movementPoints: 10, leadership: 6) with
+            {
+                LeaderAbilities = LeaderAbility.Rod
+            };
+        UnitDefinition leader = TestHelpers.SimpleLeaderDefinition(
+            TestHelpers.SimpleUnitDefinition("Leader", maxHitpoints: 10, initiative: 50, damage: 5),
+            movementPoints: 10, leadership: 6);
+        WorldStack rodStack = TestHelpers.SimpleStack(
+            new WorldStackId("RodStack"),
+            player1.Id,
+            new WorldPosition(0, 0),
+            TestHelpers.SingleUnitGrid(new WorldUnitId("rodLeader"), rodLeader),
+            movementPoints: 10);
+        WorldStack stack = TestHelpers.SimpleStack(
+            new WorldStackId("Stack"),
+            player1.Id,
+            new WorldPosition(0, 2),
+            TestHelpers.SingleUnitGrid(new WorldUnitId("leader"), leader),
+            movementPoints: 10);
+        WorldRod rod = new(new WorldRodId("Rod"), player2.Id, new WorldPosition(3, 1));
+
+        (GameSession session, _) = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(rodLeader)
+            .WithDefinition(leader)
+            .WithDefinition(TestHelpers.SimpleLord(player1.LordId, player1.Race, LordCategory.Warrior))
+            .WithPlayer(player1)
+            .WithDefinition(TestHelpers.SimpleLord(player2.LordId, player2.Race, LordCategory.Warrior))
+            .WithPlayer(player2)
+            .WithStack(rodStack)
+            .WithStack(stack)
+            .WithRod(rod)
+            .WithSubrace(TestHelpers.NeutralSubrace)
+            .BuildSession();
+
+        GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
+        GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
+        WorldScreenViewModel world = new(gameModel, gameViewModel, new RandomProvider(0));
+        gameViewModel.ShowScreen(world);
+        world.CompleteGameStart();
+
+        await world.HandleMapClickAsync(new WorldPosition(0, 0), null, 1);
+        world.UpdateHover(new WorldPosition(3, 1), null);
+
+        Assert.That(world.CursorType, Is.EqualTo(AssetAnimationKey.CursorType.DestroyRod));
+
+        await world.HandleMapClickAsync(new WorldPosition(0, 2), null, 1);
+        world.UpdateHover(new WorldPosition(3, 1), null);
+
+        Assert.That(world.CursorType, Is.EqualTo(AssetAnimationKey.CursorType.Default));
+    }
 }

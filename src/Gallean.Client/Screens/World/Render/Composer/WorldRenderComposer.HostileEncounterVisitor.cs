@@ -28,5 +28,10 @@ internal sealed partial class WorldRenderComposer
         {
             return null;
         }
+
+        public WorldPosition? Visit(WorldPathEncounter.Rod encounter, Empty context)
+        {
+            return null;
+        }
     }
 }

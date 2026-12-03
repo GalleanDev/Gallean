@@ -67,6 +67,18 @@ internal readonly record struct WorldVisibility(int Width, int Height, Immutable
         }
     }
 
+    public WorldRod? GetRodAt(WorldPlan plan, WorldPosition position)
+    {
+        if (IsRevealed(position))
+        {
+            return plan.GetRodAt(position);
+        }
+        else
+        {
+            return null;
+        }
+    }
+
     public bool IsStackVisible(WorldStack stack, WorldPlayerId viewPlayerId)
     {
         if (IsRevealed(stack.Position))

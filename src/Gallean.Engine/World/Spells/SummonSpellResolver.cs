@@ -27,7 +27,8 @@ internal sealed class SummonSpellResolver : IWorldSpellResolver<WorldSummonStack
                 unitDefinition.IsWaterOnly,
                 IsLeaderDead: false,
                 IsThief: false,
-                IsIllusion: unitDefinition.Category == UnitCategory.Illusion);
+                IsIllusion: unitDefinition.Category == UnitCategory.Illusion,
+                IsRodPlanter: false);
 
             if (state.Map.IsValidPosition(target.Center) &&
                 WorldMovementCalculator.IsPassable(state.Map, target.Center, movementProfile))

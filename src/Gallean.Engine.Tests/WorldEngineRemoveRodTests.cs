@@ -554,4 +554,101 @@ public sealed class WorldEngineRemoveRodTests
             new WorldRemoveRodCommand(stack.Id, new WorldPosition(3, 2)),
             WorldCommandError.RodAllied);
     }
+
+    [Test]
+    public void PathTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(6, 3);
+
+        UnitDefinition rodLeaderDefinition = RodLeaderDefinition();
+        WorldPlayer player1 = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map);
+        WorldPlayer player2 = TestHelpers.SimplePlayer(new WorldPlayerId(2), WorldRace.Heretic, map);
+
+        WorldStack stack = TestHelpers.SimpleStack(
+            new WorldStackId("rod-leader"),
+            player1.Id,
+            new WorldPosition(0, 1),
+            TestHelpers.SingleUnitGrid(new WorldUnitId("rodLeader"), rodLeaderDefinition),
+            movementPoints: 20);
+
+        WorldRod rod = new(new WorldRodId("Rod0001"), player2.Id, new WorldPosition(3, 1));
+
+        WorldEngine engine = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(rodLeaderDefinition)
+            .WithDefinition(TestHelpers.SimpleLord(player1.LordId, player1.Race, LordCategory.Warrior))
+            .WithPlayer(player1)
+            .WithDefinition(TestHelpers.SimpleLord(player2.LordId, player2.Race, LordCategory.Warrior))
+            .WithPlayer(player2)
+            .WithStack(stack)
+            .WithRod(rod)
+            .Build();
+
+        WorldGetPathCommand.Result result = engine.CheckCommand(
+            new WorldGetPathCommand(stack.Id, rod.Position, AvoidBattles: false),
+            []);
+
+        Assert.That(result, Is.EqualTo(new WorldGetPathCommand.Result(
+            new WorldPath(
+            [
+                new WorldPathSegment(new WorldPosition(0, 1), new WorldPosition(1, 1), 2, Turn: 0),
+                new WorldPathSegment(new WorldPosition(1, 1), new WorldPosition(2, 1), 2, Turn: 0)
+            ]),
+            new WorldPath(
+            [
+                new WorldPathSegment(new WorldPosition(2, 1), new WorldPosition(3, 1), 2, Turn: 0)
+            ]),
+            new WorldPathEncounter.Rod(rod.Id))));
+    }
+
+    [Test]
+    public void MoveTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(6, 3);
+
+        UnitDefinition rodLeaderDefinition = RodLeaderDefinition();
+        WorldPlayer player1 = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map);
+        WorldPlayer player2 = TestHelpers.SimplePlayer(new WorldPlayerId(2), WorldRace.Heretic, map);
+
+        WorldStack stack = TestHelpers.SimpleStack(
+            new WorldStackId("rod-leader"),
+            player1.Id,
+            new WorldPosition(0, 1),
+            TestHelpers.SingleUnitGrid(new WorldUnitId("rodLeader"), rodLeaderDefinition),
+            movementPoints: 20);
+
+        WorldRod rod = new(new WorldRodId("Rod0001"), player2.Id, new WorldPosition(3, 1));
+
+        WorldEngine engine = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(rodLeaderDefinition)
+            .WithDefinition(TestHelpers.SimpleLord(player1.LordId, player1.Race, LordCategory.Warrior))
+            .WithPlayer(player1)
+            .WithDefinition(TestHelpers.SimpleLord(player2.LordId, player2.Race, LordCategory.Warrior))
+            .WithPlayer(player2)
+            .WithStack(stack)
+            .WithRod(rod)
+            .Build();
+
+        engine.CheckCommand(
+            new WorldStepStackCommand(stack.Id, rod.Position, AvoidBattles: false),
+            [
+                new WorldStackMovingEvent(stack.Id, new WorldPosition(0, 1), new WorldPosition(1, 1), WorldStackDirection.SouthEast, NewMovementPoints: 18, RemainingPath: [], null),
+                new WorldStackMovedEvent(stack.Id, new WorldPosition(0, 1), new WorldPosition(1, 1), WorldStackDirection.SouthEast, NewMovementPoints: 18, RemainingPath: [], null)
+            ]);
+        engine.CheckCommand(
+            new WorldStepStackCommand(stack.Id, rod.Position, AvoidBattles: false),
+            [
+                new WorldStackMovingEvent(stack.Id, new WorldPosition(1, 1), new WorldPosition(2, 1), WorldStackDirection.SouthEast, NewMovementPoints: 16, RemainingPath: [], null),
+                new WorldStackMovedEvent(stack.Id, new WorldPosition(1, 1), new WorldPosition(2, 1), WorldStackDirection.SouthEast, NewMovementPoints: 16, RemainingPath: [], null)
+            ]);
+        engine.CheckCommand(
+            new WorldStepStackCommand(stack.Id, rod.Position, AvoidBattles: false),
+            [
+                new WorldRodDestroyedEvent(rod.Id, player1.Id, player2.Id, rod.Position),
+                new WorldStackMovementConsumedEvent(stack.Id, 0)
+            ]);
+
+        Assert.That(engine.State.Rods, Is.Empty);
+    }
 }

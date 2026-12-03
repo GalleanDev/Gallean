@@ -41,6 +41,18 @@ public sealed partial record WorldGetPathCommand
             return new WorldPathEncounter.Site(encounter.Target.Id);
         }
 
+        public WorldPathEncounter? Visit(PathTraversalCalculator.Encounter.Rod encounter, Context context)
+        {
+            if (encounter.CanBegin)
+            {
+                return new WorldPathEncounter.Rod(encounter.Target.Id);
+            }
+            else
+            {
+                return null;
+            }
+        }
+
         public WorldPathEncounter? Visit(PathTraversalCalculator.Encounter.StackBattle encounter, Context context)
         {
             return GetBattleEncounter(encounter, context);

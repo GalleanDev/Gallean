@@ -7,11 +7,13 @@ internal static class WorldMovementCalculator
         bool IsWaterOnly,
         bool IsLeaderDead,
         bool IsThief,
-        bool IsIllusion);
+        bool IsIllusion,
+        bool IsRodPlanter);
 
     public static MovementProfile GetMovementProfile(WorldStack stack, IGameDefinitionProvider definitions)
     {
         (WorldUnit leader, GridPosition _, UnitDefinition leaderDefinition) = stack.GetLeader(definitions);
+        LeaderAbility leaderAbilities = UnitStatsCalculator.GetLeaderAbilities(leaderDefinition, leader.Modifiers, definitions);
 
         UnitMoveAbility moveAbility = leaderDefinition.MoveAbility;
 
@@ -26,8 +28,9 @@ internal static class WorldMovementCalculator
         bool leaderDead = !leader.IsAlive;
         bool isThief = leaderDefinition.LeaderCategory == UnitLeaderCategory.Thief;
         bool isIllusion = leaderDefinition.Category == UnitCategory.Illusion;
+        bool isRodPlanter = leaderAbilities.HasFlag(LeaderAbility.Rod);
 
-        return new MovementProfile(moveAbility, isWaterOnly, leaderDead, isThief, isIllusion);
+        return new MovementProfile(moveAbility, isWaterOnly, leaderDead, isThief, isIllusion, isRodPlanter);
     }
 
     public static int GetMovementCost(WorldMap map, WorldPosition position, MovementProfile profile)

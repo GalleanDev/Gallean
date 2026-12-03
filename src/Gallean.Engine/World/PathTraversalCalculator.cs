@@ -57,6 +57,12 @@ internal static partial class PathTraversalCalculator
                 return new TraversalInfo(approachPath, path.Skip(i), encounter);
             }
 
+            WorldRod? traverseRod = plan.GetRodAt(position);
+            if (traverseRod is not null)
+            {
+                return new TraversalInfo(approachPath, path.Skip(i), new Encounter.Rod(traverseRod, canBegin));
+            }
+
             WorldStack? interceptingStack = FindInterceptingStack(state, plan, stack, profile, position, definitions);
             if (interceptingStack is not null)
             {

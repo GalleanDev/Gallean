@@ -56,7 +56,8 @@ internal static class SpellTargetCalculator
             unit.IsWaterOnly,
             IsLeaderDead: false,
             IsThief: false,
-            IsIllusion: unit.Category == UnitCategory.Illusion);
+            IsIllusion: unit.Category == UnitCategory.Illusion,
+            IsRodPlanter: false);
 
         foreach (WorldPosition position in EnumerateTarget(state, target))
         {

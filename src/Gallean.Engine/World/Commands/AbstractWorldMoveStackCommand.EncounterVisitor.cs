@@ -55,6 +55,20 @@ public closed partial record AbstractWorldMoveStackCommand
             }
         }
 
+        public WorldCommandResult Visit(PathTraversalCalculator.Encounter.Rod encounter, Context context)
+        {
+            if (context.Approach.IsEmpty)
+            {
+                WorldRemoveRodCommand removeCommand = new(context.Stack.Id, encounter.Position);
+
+                return removeCommand.Execute(context.State, context.Engine);
+            }
+            else
+            {
+                return Approach(context, null);
+            }
+        }
+
         public WorldCommandResult Visit(PathTraversalCalculator.Encounter.StackBattle encounter, Context context)
         {
             if (context.Profile.IsIllusion)

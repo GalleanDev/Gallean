@@ -378,6 +378,11 @@ public sealed class WorldPlan
             terminals.Set(bag.Position.X, bag.Position.Y);
         }
 
+        foreach (WorldRod rod in state.Rods.Values)
+        {
+            terminals.Set(rod.Position.X, rod.Position.Y);
+        }
+
         return terminals.ToImmutable();
     }
 
@@ -592,6 +597,10 @@ public sealed class WorldPlan
                     cells.Set(x, y);
                 }
                 else if (GetStackAt(position) is not null)
+                {
+                    cells.Clear(x, y);
+                }
+                else if (profile.IsRodPlanter && GetRodAt(position) is not null)
                 {
                     cells.Clear(x, y);
                 }
