@@ -939,4 +939,36 @@ public sealed class UnitStatsCalculatorTests
 
         Assert.That(attackStats, Is.EqualTo(new UnitAttackStats(Accuracy: 0, AccuracyReductionPerTarget: 0, Damage: 0, Heal: 0, DrainPercent: 0, IncreaseDamagePercent: 0)));
     }
+
+    [Test]
+    public void DrainAttackTest()
+    {
+        UnitDefinition definition = BaseUnit() with
+        {
+            Attack = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("unit"), initiative: 50, damage: 40, accuracy: 100, reach: UnitAttackReach.Any) with
+            {
+                Type = UnitAttackType.DrainLifeOverflow
+            }
+        };
+
+        UnitModifierDefinition amuletDrain = TestHelpers.SimpleModifier("amuletdrain") with
+        {
+            DrainPercent = 10
+        };
+
+        IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()
+            .AddUnit(definition)
+            .AddUnitModifier(amuletDrain)
+            .Build();
+
+        UnitAttackStats attackStats = UnitAttackStatsCalculator.CalculateForUnit(
+            definition,
+            definition.Attack,
+            definition.Level,
+            [UnitModifier.Permanent(amuletDrain.Id)],
+            definitions,
+            new GlobalVariables());
+
+        Assert.That(attackStats, Is.EqualTo(new UnitAttackStats(Accuracy: 100, AccuracyReductionPerTarget: 0, Damage: 40, Heal: 0, DrainPercent: 60, IncreaseDamagePercent: 0)));
+    }
 }

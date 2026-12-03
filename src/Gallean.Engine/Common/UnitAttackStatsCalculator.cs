@@ -17,7 +17,7 @@ internal static class UnitAttackStatsCalculator
         int accuracy = attack.Accuracy > 0 ? attack.Accuracy + upgrade.Accuracy : attack.Accuracy;
         int damage = attack.Damage > 0 ? attack.Damage + upgrade.Damage : attack.Damage;
         int heal = attack.Heal > 0 ? attack.Heal + upgrade.Heal : 0;
-        int drainPercent = 0;
+        int modifierDrainPercent = 0;
 
         foreach (UnitModifier modifier in modifiers)
         {
@@ -33,10 +33,13 @@ internal static class UnitAttackStatsCalculator
                 damage = UnitStatsCalculator.ApplyStat(damage, modifierDefinition.Damage, globals.MinAttackDamage, globals.MaxModifiedAttackDamage);
             }
 
-            drainPercent += modifierDefinition.DrainPercent;
+            if (attack.Type is UnitAttackType.Damage or UnitAttackType.DrainLife or UnitAttackType.DrainLifeOverflow)
+            {
+                modifierDrainPercent += modifierDefinition.DrainPercent;
+            }
         }
 
-        return WithGlobalLimits(definition, attack, accuracy, damage, heal, drainPercent, definitions, globals);
+        return WithGlobalLimits(definition, attack, accuracy, damage, heal, modifierDrainPercent, definitions, globals);
     }
 
     public static UnitAttackStats CalculateForItem(
@@ -45,7 +48,7 @@ internal static class UnitAttackStatsCalculator
         IGameDefinitionProvider definitions,
         GlobalVariables globals)
     {
-        return WithGlobalLimits(definition, attack, attack.Accuracy, attack.Damage, attack.Heal, drainPercent: 0, definitions, globals);
+        return WithGlobalLimits(definition, attack, attack.Accuracy, attack.Damage, attack.Heal, modifierDrainPercent: 0, definitions, globals);
     }
 
     private static int GetAccuracyReductionPerTarget(UnitDefinition definition, IGameDefinitionProvider definitions, GlobalVariables globals)
@@ -75,7 +78,7 @@ internal static class UnitAttackStatsCalculator
         int accuracy,
         int damage,
         int heal,
-        int drainPercent,
+        int modifierDrainPercent,
         IGameDefinitionProvider definitions,
         GlobalVariables globals)
     {
@@ -84,8 +87,38 @@ internal static class UnitAttackStatsCalculator
             GetAccuracyReductionPerTarget(definition, definitions, globals),
             Math.Min(damage, globals.MaxAttackDamage),
             heal,
-            drainPercent,
+            GetAttackDrainPercent(attack, globals) + modifierDrainPercent,
             GetIncreaseDamagePercent(attack, globals));
+    }
+
+    private static int GetAttackDrainPercent(UnitAttackDefinition attack, GlobalVariables globals)
+    {
+        return attack.Type switch
+        {
+            UnitAttackType.DrainLife => globals.DrainHealPercent,
+            UnitAttackType.DrainLifeOverflow => globals.DrainOverflowHealPercent,
+            UnitAttackType.Damage => 0,
+            UnitAttackType.Paralyze => 0,
+            UnitAttackType.Heal => 0,
+            UnitAttackType.Fear => 0,
+            UnitAttackType.IncreaseDamage => 0,
+            UnitAttackType.Petrify => 0,
+            UnitAttackType.ReduceDamage => 0,
+            UnitAttackType.ReduceInitiative => 0,
+            UnitAttackType.Poison => 0,
+            UnitAttackType.Frostbite => 0,
+            UnitAttackType.Revive => 0,
+            UnitAttackType.Cure => 0,
+            UnitAttackType.Summon => 0,
+            UnitAttackType.ReduceLevel => 0,
+            UnitAttackType.GiveAdditionalAttack => 0,
+            UnitAttackType.Doppelganger => 0,
+            UnitAttackType.TransformSelf => 0,
+            UnitAttackType.TransformEnemy => 0,
+            UnitAttackType.Blister => 0,
+            UnitAttackType.GiveProtection => 0,
+            UnitAttackType.ReduceArmor => 0
+        };
     }
 
     private static int GetIncreaseDamagePercent(UnitAttackDefinition attack, GlobalVariables globals)
