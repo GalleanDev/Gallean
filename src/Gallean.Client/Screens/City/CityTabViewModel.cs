@@ -128,6 +128,16 @@ internal sealed partial class CityTabViewModel
         return await TryDispatchWorldActionAsync(command);
     }
 
+    async Task IInventoryProvider.ReorderItemsAsync(InventoryViewModel inventory, ImmutableArray<WorldItemId> itemIds)
+    {
+        WorldUnitGroup? group = ResolveInventoryGroup(inventory);
+
+        if (group is not null)
+        {
+            await TryDispatchWorldActionAsync(new WorldReorderInventoryCommand(group, itemIds));
+        }
+    }
+
     async Task IInventoryProvider.InvokeItemAsync(InventorySlotReference source)
     {
         WorldItem? item = GetStackItem(source);
@@ -155,6 +165,10 @@ internal sealed partial class CityTabViewModel
                 await InventoryTransfer.DropItemAsync(sourceSlot, targetInventory);
                 break;
 
+            case (InventorySlotReference sourceSlot, InventorySlotReference targetSlot):
+                await InventoryTransfer.DropItemAsync(sourceSlot, targetSlot);
+                break;
+
             case (InventorySlotReference sourceSlot, UnitGridSlotReference targetSlot):
                 await UseItemAsync(sourceSlot, targetSlot);
                 break;
@@ -172,6 +186,22 @@ internal sealed partial class CityTabViewModel
     void IDragDropProvider.OnDragChanged()
     {
         RefreshView();
+    }
+
+    private WorldUnitGroup? ResolveInventoryGroup(InventoryViewModel inventory)
+    {
+        if (inventory == InventoryTransfer.Inventory && visitingStack is not null)
+        {
+            return new WorldUnitGroup.Stack(visitingStack.Id);
+        }
+        else if (inventory == InventoryTransfer.OtherInventory)
+        {
+            return new WorldUnitGroup.Fortification(fortificationId);
+        }
+        else
+        {
+            return null;
+        }
     }
 
     private WorldTransferInventoryItemCommand? BuildTransferCommand(WorldItemId itemId, InventoryTransferDirection direction)

@@ -34,6 +34,18 @@ internal sealed class InventoryTransferViewModel(
         }
     }
 
+    public async Task DropItemAsync(InventorySlotReference source, InventorySlotReference target)
+    {
+        if (target.Inventory != source.Inventory)
+        {
+            await TransferItemAsync(source);
+        }
+        else
+        {
+            await source.Inventory.SwapItemsAsync(source, target);
+        }
+    }
+
     public async Task TransferItemAsync(InventorySlotReference source)
     {
         ImmutableArray<WorldItem> items = source.Inventory.GetItems(source.Index, source.Count);

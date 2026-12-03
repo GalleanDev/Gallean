@@ -3299,4 +3299,115 @@ public sealed class CityTabViewModelTests
             Assert.That(screen.StackGridTitle, Is.EqualTo("Ardobert's party"));
         }
     }
+
+    [Test]
+    public async Task SwapItemsTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(8, 8);
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Human, map);
+
+        UnitDefinition leaderDefinition = TestHelpers.SimpleLeaderDefinition(
+            TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
+            movementPoints: 20, leadership: 3);
+        WorldUnit leader = new(new WorldUnitId("leader"), leaderDefinition.Id, 100, 0, leaderDefinition.Level, [], null, false);
+        IGameDefinitionProvider stackDefinitions = new TestGameDefinitionProviderBuilder()
+            .AddUnit(leaderDefinition)
+            .Build();
+
+        ItemDefinition potionDefinition = new(
+            new ItemDefinitionId("potion"),
+            new GlobalTextId("Potion"),
+            new GlobalTextId("Potion description"),
+            ItemCategory.PotionHeal,
+            WorldResourceSet.Empty,
+            EquipmentModifierId: null,
+            EquipmentAttackId: null,
+            Effect: null,
+            AnimationUnitId: null);
+
+        ItemDefinition rubyDefinition = new(
+            new ItemDefinitionId("ruby"),
+            new GlobalTextId("Ruby"),
+            new GlobalTextId("Ruby description"),
+            ItemCategory.Valuable,
+            WorldResourceSet.Empty,
+            EquipmentModifierId: null,
+            EquipmentAttackId: null,
+            Effect: null,
+            AnimationUnitId: null);
+
+        WorldItem potionItem = new(new WorldItemId("Potion"), potionDefinition.Id, Charges: null);
+        WorldItem cityPotionItem = new(new WorldItemId("CityPotion"), potionDefinition.Id, Charges: null);
+        WorldItem rubyItem = new(new WorldItemId("Ruby"), rubyDefinition.Id, Charges: null);
+
+        WorldCityDefinition cityDefinition = TestHelpers.SimpleCityDefinition(
+                new WorldCityDefinitionId(WorldRace.Human, 3),
+                WorldResourceSet.Empty) with
+            {
+                VisionRadius = 5
+            };
+
+        WorldCity city = TestHelpers.SimpleCity(
+                new WorldFortificationId("Milonia"),
+                cityDefinition,
+                player.Id,
+                new WorldPosition(4, 4),
+                UnitGrid<WorldUnit>.Empty) with
+            {
+                Inventory = new WorldInventory([cityPotionItem, rubyItem])
+            };
+
+        WorldStack stack = TestHelpers.SimpleStack(
+                new WorldStackId("Virgile"),
+                player.Id,
+                city.Entrance,
+                TestHelpers.StackUnitGrid(stackDefinitions, [(leader, GridPosition.FrontBottom)]),
+                movementPoints: 20) with
+            {
+                Inventory = new WorldInventory([potionItem])
+            };
+
+        (GameSession session, _) = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithDefinition(leaderDefinition)
+            .WithDefinition(potionDefinition)
+            .WithDefinition(rubyDefinition)
+            .WithDefinition(cityDefinition)
+            .WithCity(city)
+            .WithStack(stack)
+            .WithSubrace(TestHelpers.NeutralSubrace)
+            .BuildSession();
+
+        session.World.DispatchCommand(new WorldStartGameCommand());
+
+        GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
+        GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
+        ManagementScreenViewModel management = new(gameModel, gameViewModel, ScreenMusic.Keep, null, owner => [new CityTabViewModel(gameModel, gameViewModel, owner, city.Id)]);
+        CityTabViewModel screen = Assert.IsOfType<CityTabViewModel>(management.Tabs[0]);
+
+        screen.DragDrop.BeginDrag(screen.InventoryTransfer.OtherInventory.Items[1].Reference);
+        await screen.DragDrop.DropAsync(screen.InventoryTransfer.OtherInventory.Items[0].Reference);
+
+        Assert.That(session.World.State.Fortifications[city.Id], Is.EqualTo(city with
+        {
+            Inventory = new WorldInventory([rubyItem, cityPotionItem])
+        }));
+
+        screen.DragDrop.BeginDrag(screen.InventoryTransfer.Inventory.Items[0].Reference);
+        await screen.DragDrop.DropAsync(screen.InventoryTransfer.OtherInventory.Items[0].Reference);
+
+        Assert.That(session.World.State.Stacks[stack.Id], Is.EqualTo(stack with { Inventory = WorldInventory.Empty }));
+        Assert.That(session.World.State.Fortifications[city.Id], Is.EqualTo(city with
+        {
+            Inventory = new WorldInventory([rubyItem, cityPotionItem, potionItem])
+        }));
+        Assert.That(screen.InventoryTransfer.OtherInventory.Items.Select(item => $"{item.Index}: {item.Name} x{item.Count}"), Is.EqualTo([
+            "0: Ruby x1",
+            "1: Potion x2"
+        ]));
+        Assert.That(screen.Game.Alert.Current, Is.Null);
+    }
 }

@@ -1,3 +1,4 @@
+using System.Collections.Immutable;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Gallean.Engine;
@@ -78,6 +79,14 @@ internal abstract partial class StackTabViewModel
         }
     }
 
+    async Task IInventoryProvider.ReorderItemsAsync(InventoryViewModel inventory, ImmutableArray<WorldItemId> itemIds)
+    {
+        if (currentStack is not null)
+        {
+            await TryDispatchWorldActionAsync(new WorldReorderInventoryCommand(new WorldUnitGroup.Stack(currentStack.Id), itemIds));
+        }
+    }
+
     async Task IDragDropProvider.DropAsync(IDragSourceReference source, IDragTargetReference target)
     {
         if (currentStack is null)
@@ -142,8 +151,12 @@ internal abstract partial class StackTabViewModel
                 await UseItemOnUnitAsync(stack, item, targetSlot.Position);
                 break;
 
-            case (LeaderEquipmentSlotReference sourceSlot, InventoryReference):
+            case (LeaderEquipmentSlotReference sourceSlot, InventoryReference or InventorySlotReference):
                 await TryDispatchWorldActionAsync(new WorldUnequipItemCommand(stack.Id, sourceSlot.Slot));
+                break;
+
+            case (InventorySlotReference sourceSlot, InventorySlotReference targetSlot):
+                await Inventory.SwapItemsAsync(sourceSlot, targetSlot);
                 break;
 
             case (_, DropZoneReference zone) when zone.Zone == GroundDropZone:

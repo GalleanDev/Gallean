@@ -1,3 +1,4 @@
+using System.Collections.Immutable;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Gallean.Common;
@@ -88,6 +89,16 @@ internal sealed partial class ExchangeTabViewModel
         return await TryDispatchWorldActionAsync(BuildTransferCommand(itemId, direction));
     }
 
+    async Task IInventoryProvider.ReorderItemsAsync(InventoryViewModel inventory, ImmutableArray<WorldItemId> itemIds)
+    {
+        WorldUnitGroup? group = ResolveInventoryGroup(inventory);
+
+        if (group is not null)
+        {
+            await TryDispatchWorldActionAsync(new WorldReorderInventoryCommand(group, itemIds));
+        }
+    }
+
     async Task IDragDropProvider.DropAsync(IDragSourceReference source, IDragTargetReference target)
     {
         switch (source, target)
@@ -98,6 +109,10 @@ internal sealed partial class ExchangeTabViewModel
 
             case (InventorySlotReference sourceSlot, InventoryReference targetInventory):
                 await InventoryTransfer.DropItemAsync(sourceSlot, targetInventory);
+                break;
+
+            case (InventorySlotReference sourceSlot, InventorySlotReference targetSlot):
+                await InventoryTransfer.DropItemAsync(sourceSlot, targetSlot);
                 break;
 
             case (InventorySlotReference sourceSlot, UnitGridSlotReference targetSlot):
@@ -261,6 +276,22 @@ internal sealed partial class ExchangeTabViewModel
             {
                 return new WorldTransferUnitCommand(otherStackTarget, stackTarget, unit.Id, target.Position);
             }
+        }
+    }
+
+    private WorldUnitGroup? ResolveInventoryGroup(InventoryViewModel inventory)
+    {
+        if (inventory == InventoryTransfer.Inventory)
+        {
+            return new WorldUnitGroup.Stack(stackId);
+        }
+        else if (inventory == InventoryTransfer.OtherInventory)
+        {
+            return new WorldUnitGroup.Stack(otherStackId);
+        }
+        else
+        {
+            return null;
         }
     }
 

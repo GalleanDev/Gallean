@@ -125,6 +125,7 @@ public sealed partial class GameSession
         public Empty Visit(WorldItemUnequippedEvent ev, Empty context) => Empty.Value;
         public Empty Visit(WorldItemUsedEvent ev, Empty context) => Empty.Value;
         public Empty Visit(WorldInventoryItemTransferredEvent ev, Empty context) => Empty.Value;
+        public Empty Visit(WorldInventoryReorderedEvent ev, Empty context) => Empty.Value;
         public Empty Visit(WorldMercenaryPurchasedEvent ev, Empty context) => Empty.Value;
         public Empty Visit(WorldMountainsRemovedEvent ev, Empty context) => Empty.Value;
         public Empty Visit(WorldMapFeatureChangedEvent ev, Empty context) => Empty.Value;

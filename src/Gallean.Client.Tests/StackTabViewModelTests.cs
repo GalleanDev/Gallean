@@ -5568,4 +5568,95 @@ public sealed class StackTabViewModelTests
         ]));
         Assert.That(screen.Game.Alert.Current, Is.Null);
     }
+
+    [Test]
+    public async Task SwapItemsTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(8, 8);
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Human, map);
+
+        UnitDefinition leaderDefinition = TestHelpers.SimpleLeaderDefinition(
+            TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
+            movementPoints: 20, leadership: 3);
+
+        ItemDefinition sword = Item("Sword", ItemCategory.Weapon);
+        ItemDefinition healingPotion = Item("Healing potion", ItemCategory.PotionHeal);
+        ItemDefinition scroll = Item("Scroll", ItemCategory.Scroll);
+        ItemDefinition ruby = Item("Ruby", ItemCategory.Valuable);
+
+        WorldItem swordItem = new(new WorldItemId("Sword"), sword.Id, Charges: null);
+        WorldItem firstHealingPotionItem = new(new WorldItemId("FirstHealingPotion"), healingPotion.Id, Charges: null);
+        WorldItem secondHealingPotionItem = new(new WorldItemId("SecondHealingPotion"), healingPotion.Id, Charges: null);
+        WorldItem scrollItem = new(new WorldItemId("Scroll"), scroll.Id, Charges: null);
+        WorldItem rubyItem = new(new WorldItemId("Ruby"), ruby.Id, Charges: null);
+
+        WorldUnit leader = new(new WorldUnitId("leader"), leaderDefinition.Id, 100, 0, leaderDefinition.Level, [], null, false);
+
+        WorldStack stack = TestHelpers.SimpleStack(
+                new WorldStackId("Virgile"),
+                player.Id,
+                new WorldPosition(4, 4),
+                new UnitGrid<WorldUnit>.Builder()
+                    .Place(leader, GridPosition.FrontBottom, false)
+                    .Build(),
+                movementPoints: 20) with
+            {
+                Inventory = new WorldInventory([swordItem, firstHealingPotionItem, scrollItem, secondHealingPotionItem, rubyItem])
+            };
+
+        (GameSession session, _) = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithDefinition(leaderDefinition)
+            .WithDefinition(sword)
+            .WithDefinition(healingPotion)
+            .WithDefinition(scroll)
+            .WithDefinition(ruby)
+            .WithStack(stack)
+            .WithSubrace(TestHelpers.NeutralSubrace)
+            .BuildSession();
+
+        session.World.DispatchCommand(new WorldStartGameCommand());
+
+        GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
+        GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
+        ManagementScreenViewModel management = new(gameModel, gameViewModel, ScreenMusic.Keep, null, owner => [new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id)]);
+        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tabs[0]);
+
+        Assert.That(screen.Inventory.Items.Select(item => $"{item.Index}: {item.Name} x{item.Count}"), Is.EqualTo([
+            "0: Sword x1",
+            "1: Healing potion x2",
+            "2: Scroll x1",
+            "3: Ruby x1"
+        ]));
+
+        screen.DragDrop.BeginDrag(screen.Inventory.Items[0].Reference);
+        await screen.DragDrop.DropAsync(screen.Inventory.Items[3].Reference);
+
+        Assert.That(session.World.State.Stacks[stack.Id], Is.EqualTo(stack with
+        {
+            Inventory = new WorldInventory([rubyItem, firstHealingPotionItem, secondHealingPotionItem, scrollItem, swordItem])
+        }));
+        Assert.That(screen.Inventory.Items.Select(item => $"{item.Index}: {item.Name} x{item.Count}"), Is.EqualTo([
+            "0: Ruby x1",
+            "1: Healing potion x2",
+            "2: Scroll x1",
+            "3: Sword x1"
+        ]));
+
+        screen.Inventory.SelectedFilter = FindInventoryFilter(screen.Inventory, InventoryFilterType.Potion);
+        screen.DragDrop.BeginDrag(screen.Inventory.Items[0].Reference);
+        await screen.DragDrop.DropAsync(screen.Inventory.Items[0].Reference);
+
+        screen.DragDrop.BeginDrag(screen.Inventory.Items[0].Reference);
+        await screen.DragDrop.DropAsync(screen.Inventory.DropReference);
+
+        Assert.That(session.World.State.Stacks[stack.Id], Is.EqualTo(stack with
+        {
+            Inventory = new WorldInventory([rubyItem, firstHealingPotionItem, secondHealingPotionItem, scrollItem, swordItem])
+        }));
+        Assert.That(screen.Game.Alert.Current, Is.Null);
+    }
 }

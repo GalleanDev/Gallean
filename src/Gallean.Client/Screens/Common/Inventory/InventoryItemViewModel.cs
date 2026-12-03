@@ -1,6 +1,6 @@
 namespace Gallean.Client;
 
-internal sealed record InventoryItemViewModel : IGroupDragSource, IDetailsSource
+internal sealed record InventoryItemViewModel : IGroupDragSource, IDropTarget, IDetailsSource
 {
     public InventoryItemViewModel(
         int index,
@@ -57,6 +57,8 @@ internal sealed record InventoryItemViewModel : IGroupDragSource, IDetailsSource
     IDragSourceReference IDragSource.DragReference => Reference;
 
     IDragSourceReference IGroupDragSource.GroupDragReference => GroupReference;
+
+    IDragTargetReference IDropTarget.DropReference => Reference;
 
     object? IDetailsSource.DetailsContent => Details;
 

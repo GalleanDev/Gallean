@@ -88,6 +88,29 @@ internal sealed partial class InventoryViewModel(GameModel gameModel, IInventory
         await provider.InvokeItemAsync(source);
     }
 
+    public async Task SwapItemsAsync(InventorySlotReference source, InventorySlotReference target)
+    {
+        if (source.Index != target.Index && source.Index < slots.Length && target.Index < slots.Length)
+        {
+            ImmutableArray<ItemGroup> newSlots = slots;
+
+            newSlots = newSlots.SetItem(source.Index, slots[target.Index]);
+            newSlots = newSlots.SetItem(target.Index, slots[source.Index]);
+
+            List<WorldItemId> itemIds = [];
+
+            foreach (ItemGroup slot in newSlots)
+            {
+                foreach (WorldItem item in slot.Items)
+                {
+                    itemIds.Add(item.Id);
+                }
+            }
+
+            await provider.ReorderItemsAsync(this, [.. itemIds]);
+        }
+    }
+
     public void Update(WorldInventory newInventory, WorldResourceSet resources, bool isHighlighted)
     {
         IsHighlighted = isHighlighted;
