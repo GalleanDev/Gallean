@@ -1083,6 +1083,7 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
 
         return new UnitAttackDefinition(
             new UnitAttackDefinitionId(attack.AttackId.Value),
+            new GlobalTextId(attack.NameText),
             type,
             ConvertAttackSource(attack.Source),
             attack.Initiative,

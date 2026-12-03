@@ -5,6 +5,7 @@ namespace Gallean.Engine;
 
 public sealed record UnitAttackDefinition(
     UnitAttackDefinitionId Id,
+    GlobalTextId NameTextId,
     UnitAttackType Type,
     UnitAttackSource Source,
     int Initiative,
@@ -34,6 +35,7 @@ public sealed record UnitAttackDefinition(
         }
 
         return Id == other.Id &&
+               NameTextId == other.NameTextId &&
                Type == other.Type &&
                Source == other.Source &&
                Initiative == other.Initiative &&
@@ -56,6 +58,7 @@ public sealed record UnitAttackDefinition(
         HashCode hash = new();
 
         hash.Add(Id);
+        hash.Add(NameTextId);
         hash.Add(Type);
         hash.Add(Source);
         hash.Add(Initiative);

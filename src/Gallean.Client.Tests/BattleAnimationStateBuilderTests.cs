@@ -289,6 +289,7 @@ public sealed class BattleAnimationStateBuilderTests
     {
         return new UnitAttackDefinition(
             Id: new UnitAttackDefinitionId(id),
+            NameTextId: new GlobalTextId("attack"),
             Type: type,
             Source: UnitAttackSource.Life,
             Initiative: 50,

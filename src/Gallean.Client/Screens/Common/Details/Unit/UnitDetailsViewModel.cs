@@ -352,6 +352,7 @@ internal sealed record UnitDetailsViewModel(
         }
 
         GlobalText description = texts.GetGlobalText(definition.DescriptionTextId);
+        GlobalText attackName = texts.GetGlobalText(attackDetails.Attack.NameTextId);
 
         return new UnitDetailsViewModel(
             new AssetSpriteKey.UnitEventPortrait(ScenarioEventPortraitId.Unit(definitionId)),
@@ -366,7 +367,7 @@ internal sealed record UnitDetailsViewModel(
             experience.IsPendingUpgrade && !isUpgradeBlocked,
             isUpgradeBlocked,
             isTypeLocked,
-            UnitAttackViewModel.Create(attackDetails.Attack, definition.AttacksTwice),
+            new UnitAttackViewModel(attackName.Text, UnitAttackSourceViewModel.Create(attackDetails.Attack.Source), definition.AttacksTwice),
             damage,
             damageOverTime,
             secondaryAttack,

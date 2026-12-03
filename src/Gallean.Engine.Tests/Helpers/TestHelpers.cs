@@ -177,6 +177,7 @@ internal static class TestHelpers
     {
         return new UnitAttackDefinition(
             Id: id,
+            NameTextId: new GlobalTextId("attack"),
             Type: UnitAttackType.Damage,
             Source: UnitAttackSource.Weapon,
             Initiative: initiative,
