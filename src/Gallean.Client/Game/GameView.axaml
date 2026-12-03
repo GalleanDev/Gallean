@@ -28,6 +28,7 @@
         <local:BattleRainShaderPrecompileVisual />
         <local:BattleShadowShaderPrecompileVisual />
         <local:BattleSideSwitchShaderPrecompileVisual />
+        <local:BattleSnowShaderPrecompileVisual />
         <local:BattleUnitShaderPrecompileVisual />
         <local:BattleWorldTransitionShaderPrecompileVisual />
         <local:WorldBattleTransitionShaderPrecompileVisual />

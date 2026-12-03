@@ -7,6 +7,7 @@ internal sealed record BattleRenderContent(
     IReadOnlyList<BattleFluidShaderProgram> FluidShaderPrograms,
     BattleFluidCoverShaderProgram FluidCoverShaderProgram,
     BattleRainShaderProgram RainShaderProgram,
+    BattleSnowShaderProgram SnowShaderProgram,
     BattleShadowShaderProgram ShadowShaderProgram,
     BattleWorldTransitionShaderProgram TransitionShaderProgram,
     BattleSideSwitchShaderProgram SideSwitchShaderProgram,

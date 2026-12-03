@@ -256,7 +256,7 @@ internal sealed partial class BattleRenderer
         (IReadOnlyList<SceneLight> spriteLights, IReadOnlyList<SceneLight> shadowLights) = ResolveLights(assets, lightSources);
         Vector shake = ResolveShake(animation?.Shakes ?? [], sequenceTime);
 
-        ConfigureLighting(content, state.LightConfiguration, state.RainConfiguration, spriteLights, loopTime);
+        ConfigureLighting(content, state.LightConfiguration, state.RainConfiguration, state.SnowConfiguration, spriteLights, loopTime);
 
         DrawBackdrop(canvas);
 
@@ -271,6 +271,11 @@ internal sealed partial class BattleRenderer
         if (state.RainConfiguration is not null)
         {
             DrawRain(canvas, content, state.RainConfiguration.Backdrop, loopTime);
+        }
+
+        if (state.SnowConfiguration is not null)
+        {
+            DrawSnow(canvas, content, state.SnowConfiguration, state.SnowConfiguration.Backdrop, loopTime);
         }
 
         for (int index = 0; index < state.FluidConfigurations.Count; index++)
@@ -303,6 +308,11 @@ internal sealed partial class BattleRenderer
         if (state.RainConfiguration is not null)
         {
             DrawRain(canvas, content, state.RainConfiguration.Overlay, loopTime);
+        }
+
+        if (state.SnowConfiguration is not null)
+        {
+            DrawSnow(canvas, content, state.SnowConfiguration, state.SnowConfiguration.Overlay, loopTime);
         }
 
         canvas.Restore();
@@ -719,6 +729,7 @@ internal sealed partial class BattleRenderer
         BattleRenderContent content,
         BattleLightConfiguration lightConfiguration,
         BattleRainConfiguration? rainConfiguration,
+        BattleSnowConfiguration? snowConfiguration,
         IReadOnlyList<SceneLight> spriteLights,
         TimeSpan loopTime)
     {
@@ -849,6 +860,20 @@ internal sealed partial class BattleRenderer
             rainEditor.SetStreakRadiance(GetRadiance(rainConfiguration.StreakColor, 1));
             rainEditor.SetSplashRadiance(GetRadiance(rainConfiguration.SplashColor, 1));
             rainEditor.SetHazeRadiance(GetRadiance(rainConfiguration.HazeColor, 1));
+        }
+
+        using BattleSnowShaderProgram.Editor snowEditor = content.SnowShaderProgram.Edit();
+
+        snowEditor.SetRigLightPositions(groundRigLightPositions);
+        snowEditor.SetRigLightRadiances(rigLightRadiances);
+        snowEditor.SetDepthScale((float)content.Ground.DepthScale);
+
+        if (snowConfiguration is not null)
+        {
+            snowEditor.SetSkyRadiance(GetSkyRadiance(sunRadiance, lightConfiguration.BackgroundAmbient, snowConfiguration.SkyGain));
+            snowEditor.SetFlakeRadiance(GetRadiance(snowConfiguration.FlakeColor, snowConfiguration.Exposure));
+            snowEditor.SetDriftRadiance(GetRadiance(snowConfiguration.DriftColor, snowConfiguration.Exposure));
+            snowEditor.SetHazeRadiance(GetRadiance(snowConfiguration.HazeColor, snowConfiguration.Exposure));
         }
     }
 
@@ -1467,6 +1492,41 @@ internal sealed partial class BattleRenderer
         editor.SetNearDepth((float)layer.NearDepth);
         editor.SetFarDepth((float)layer.FarDepth);
         editor.SetSplashOpacity((float)layer.SplashOpacity);
+
+        return editor.Build();
+    }
+
+    private static void DrawSnow(
+        SKCanvas canvas,
+        BattleRenderContent content,
+        BattleSnowConfiguration configuration,
+        BattleSnowLayer layer,
+        TimeSpan loopTime)
+    {
+        using ScaledSurface surface = ScaledSurface.Create(canvas, (float)configuration.Resolution, SKMatrix.Identity);
+
+        SKMatrix sceneToSurface = surface.Canvas.TotalMatrix;
+
+        using SKShader shader = BuildSnowShader(content, layer, loopTime, 1.0f / sceneToSurface.ScaleX);
+        using SKPaint paint = new() { Shader = shader };
+
+        surface.Canvas.DrawRect(surface.Canvas.LocalClipBounds, paint);
+        surface.DrawTo(canvas);
+    }
+
+    private static SKShader BuildSnowShader(
+        BattleRenderContent content,
+        BattleSnowLayer layer,
+        TimeSpan loopTime,
+        float pixelSize)
+    {
+        using BattleSnowShaderProgram.Editor editor = content.SnowShaderProgram.Edit();
+
+        editor.SetTime((float)loopTime.TotalSeconds);
+        editor.SetPixelSize(pixelSize);
+        editor.SetNearDepth((float)layer.NearDepth);
+        editor.SetFarDepth((float)layer.FarDepth);
+        editor.SetDriftOpacity((float)layer.DriftOpacity);
 
         return editor.Build();
     }

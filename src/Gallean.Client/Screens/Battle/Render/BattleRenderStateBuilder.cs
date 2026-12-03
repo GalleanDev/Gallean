@@ -50,6 +50,8 @@ internal sealed class BattleRenderStateBuilder(
     private static readonly BattleFluidConfiguration FluidVaporConfiguration = BattleFluidConfiguration.MakeVapor();
     private static readonly BattleFluidConfiguration FluidWaterConfiguration = BattleFluidConfiguration.MakeWater();
     private static readonly BattleRainConfiguration RainConfiguration = BattleRainConfiguration.MakeDefault();
+    private static readonly BattleSnowConfiguration SnowRightToLeftConfiguration = BattleSnowConfiguration.MakeRightToLeft();
+    private static readonly BattleSnowConfiguration SnowLeftToRightConfiguration = BattleSnowConfiguration.MakeLeftToRight();
     private static readonly BattleStormConfiguration StormConfiguration = BattleStormConfiguration.MakeDefault();
     private static readonly AnimationRate HighlightRate = new(60);
 
@@ -57,6 +59,7 @@ internal sealed class BattleRenderStateBuilder(
     {
         BattleMarkerConfiguration markerConfiguration = ResolveMarkerConfiguration(background);
         BattleRainConfiguration? rainConfiguration = ResolveRainConfiguration(background, environment);
+        BattleSnowConfiguration? snowConfiguration = ResolveSnowConfiguration(background, environment);
         BattleLightConfiguration lightConfiguration = ResolveLightConfiguration(background, environment, rainConfiguration);
         IReadOnlyList<BattleFluidConfiguration> fluids = ResolveFluidConfiguration(background);
 
@@ -69,7 +72,7 @@ internal sealed class BattleRenderStateBuilder(
 
         units.Sort((left, right) => GetDepth(left).CompareTo(GetDepth(right)));
 
-        AnimationRate redrawRate = ComputeRedrawRate(fluids, rainConfiguration, units);
+        AnimationRate redrawRate = ComputeRedrawRate(fluids, rainConfiguration, snowConfiguration, units);
 
         IReadOnlyList<Placeholder> placeholders = BuildPlaceholders();
         IReadOnlyList<HitTarget> hitTargets = BuildHitTargets(markerConfiguration, units, placeholders);
@@ -83,6 +86,7 @@ internal sealed class BattleRenderStateBuilder(
             lightConfiguration,
             fluids,
             rainConfiguration,
+            snowConfiguration,
             redrawRate);
     }
 
@@ -584,6 +588,7 @@ internal sealed class BattleRenderStateBuilder(
     private static AnimationRate ComputeRedrawRate(
         IReadOnlyList<BattleFluidConfiguration> fluids,
         BattleRainConfiguration? rainConfiguration,
+        BattleSnowConfiguration? snowConfiguration,
         IReadOnlyList<Unit> units)
     {
         AnimationRate rate = AnimationRate.Sprites;
@@ -599,6 +604,11 @@ internal sealed class BattleRenderStateBuilder(
         if (rainConfiguration is not null && rainConfiguration.Rate.FramesPerSecond > rate.FramesPerSecond)
         {
             rate = rainConfiguration.Rate;
+        }
+
+        if (snowConfiguration is not null && snowConfiguration.Rate.FramesPerSecond > rate.FramesPerSecond)
+        {
+            rate = snowConfiguration.Rate;
         }
 
         foreach (Unit unit in units)
@@ -778,6 +788,25 @@ internal sealed class BattleRenderStateBuilder(
             RainType.Allowed when environment.Rain => RainConfiguration,
             RainType.Allowed => null,
             RainType.Always => RainConfiguration
+        };
+    }
+
+    private static BattleSnowConfiguration? ResolveSnowConfiguration(AssetSpriteKey.BattleBackground background, BattleEnvironment environment)
+    {
+        BattleSnowConfiguration configuration = environment.WindDirection switch
+        {
+            BattleWindDirection.RightToLeft => SnowRightToLeftConfiguration,
+            BattleWindDirection.LeftToRight => SnowLeftToRightConfiguration
+        };
+
+        return (background.Location, background.Variant) switch
+        {
+            (AssetSpriteKey.BattleLocation.Terrain { Value: WorldMapTerrain.Dwarf }, _) when environment.Snow => configuration,
+            (AssetSpriteKey.BattleLocation.Terrain, _) => null,
+            (AssetSpriteKey.BattleLocation.City, _) => null,
+            (AssetSpriteKey.BattleLocation.Ruin, _) => null,
+            (AssetSpriteKey.BattleLocation.Capital, _) => null,
+            (AssetSpriteKey.BattleLocation.Boat, _) => null
         };
     }
 

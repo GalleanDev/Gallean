@@ -807,6 +807,13 @@ internal static class Theme
             public static Color HazeColor { get; } = Color.FromRgb(120, 140, 162);
         }
 
+        public static class Snow
+        {
+            public static Color FlakeColor { get; } = Color.FromRgb(244, 248, 253);
+            public static Color DriftColor { get; } = Color.FromRgb(232, 240, 250);
+            public static Color HazeColor { get; } = Color.FromRgb(196, 210, 228);
+        }
+
         public static class Light
         {
             public static Color SunDawnColor { get; } = Color.FromRgb(255, 226, 178);

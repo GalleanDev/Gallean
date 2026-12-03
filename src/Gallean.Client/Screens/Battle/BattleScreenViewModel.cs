@@ -1506,8 +1506,11 @@ internal sealed partial class BattleScreenViewModel : AbstractGameScreenViewMode
         BattleTimeOfDay timeOfDay = timesOfDay[random.Next(timesOfDay.Length)];
         bool rain = random.Next(2) != 0;
         bool storm = random.Next(2) != 0;
+        bool snow = random.Next(2) != 0;
+        BattleWindDirection[] windDirections = Enum.GetValues<BattleWindDirection>();
+        BattleWindDirection windDirection = windDirections[random.Next(windDirections.Length)];
 
-        return new BattleEnvironment(timeOfDay, rain, storm);
+        return new BattleEnvironment(timeOfDay, rain, storm, snow, windDirection);
     }
 
     private static string? ResolveFortificationName(GameModel gameModel, WorldPosition position)

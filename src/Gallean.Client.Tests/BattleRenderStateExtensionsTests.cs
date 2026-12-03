@@ -69,6 +69,7 @@ public sealed class BattleRenderStateExtensionsTests
             BattleLightConfiguration.MakeMidday([]),
             FluidConfigurations: [],
             RainConfiguration: null,
+            SnowConfiguration: null,
             AnimationRate.Sprites);
 
         BattleRenderState complete = state.WithFinishedAnimation(Animation(unitId: 2, idleAt: 1.2, duration: 2.0), TimeSpan.FromSeconds(100));
@@ -83,6 +84,7 @@ public sealed class BattleRenderStateExtensionsTests
             BattleLightConfiguration.MakeMidday([]),
             FluidConfigurations: [],
             RainConfiguration: null,
+            SnowConfiguration: null,
             AnimationRate.Sprites)));
     }
 
@@ -99,6 +101,7 @@ public sealed class BattleRenderStateExtensionsTests
             BattleLightConfiguration.MakeMidday([]),
             FluidConfigurations: [],
             RainConfiguration: null,
+            SnowConfiguration: null,
             AnimationRate.Sprites);
 
         BattleRenderState complete = state.WithFinishedAnimation(Animation(unitId: 9, idleAt: 1.2, duration: 2.0), TimeSpan.FromSeconds(100));
@@ -113,6 +116,7 @@ public sealed class BattleRenderStateExtensionsTests
             BattleLightConfiguration.MakeMidday([]),
             FluidConfigurations: [],
             RainConfiguration: null,
+            SnowConfiguration: null,
             AnimationRate.Sprites)));
     }
 }

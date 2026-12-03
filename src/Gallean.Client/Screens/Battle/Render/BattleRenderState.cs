@@ -13,6 +13,7 @@ internal sealed record BattleRenderState(
     BattleLightConfiguration LightConfiguration,
     IReadOnlyList<BattleFluidConfiguration> FluidConfigurations,
     BattleRainConfiguration? RainConfiguration,
+    BattleSnowConfiguration? SnowConfiguration,
     AnimationRate RedrawRate)
 {
     public sealed record HitTarget(BattleGridTile Tile, Rect BodyBounds, Rect MarkerBounds);
@@ -109,6 +110,7 @@ internal sealed record BattleRenderState(
                LightConfiguration == other.LightConfiguration &&
                FluidConfigurations.SequenceEqual(other.FluidConfigurations) &&
                RainConfiguration == other.RainConfiguration &&
+               SnowConfiguration == other.SnowConfiguration &&
                RedrawRate == other.RedrawRate;
     }
 
@@ -124,6 +126,7 @@ internal sealed record BattleRenderState(
         hash.Add(LightConfiguration);
         hash.AddSequence(FluidConfigurations);
         hash.Add(RainConfiguration);
+        hash.Add(SnowConfiguration);
         hash.Add(RedrawRate);
 
         return hash.ToHashCode();

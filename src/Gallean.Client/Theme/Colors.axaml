@@ -1004,6 +1004,9 @@
   <SolidColorBrush x:Key="BattleRainStreakBrush" Color="{x:Static local:Theme+Battle+Rain.StreakColor}" />
   <SolidColorBrush x:Key="BattleRainSplashBrush" Color="{x:Static local:Theme+Battle+Rain.SplashColor}" />
   <SolidColorBrush x:Key="BattleRainHazeBrush" Color="{x:Static local:Theme+Battle+Rain.HazeColor}" />
+  <SolidColorBrush x:Key="BattleSnowFlakeBrush" Color="{x:Static local:Theme+Battle+Snow.FlakeColor}" />
+  <SolidColorBrush x:Key="BattleSnowDriftBrush" Color="{x:Static local:Theme+Battle+Snow.DriftColor}" />
+  <SolidColorBrush x:Key="BattleSnowHazeBrush" Color="{x:Static local:Theme+Battle+Snow.HazeColor}" />
   <SolidColorBrush x:Key="BattleLightSunDawnBrush" Color="{x:Static local:Theme+Battle+Light.SunDawnColor}" />
   <SolidColorBrush x:Key="BattleLightSunMiddayBrush" Color="{x:Static local:Theme+Battle+Light.SunMiddayColor}" />
   <SolidColorBrush x:Key="BattleLightSunEveningBrush" Color="{x:Static local:Theme+Battle+Light.SunEveningColor}" />

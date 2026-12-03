@@ -138,6 +138,7 @@ public sealed class BattleAssetPreloadPlanBuilderTests
             BattleLightConfiguration.MakeMidday([]),
             [BattleFluidConfiguration.MakeLava(), BattleFluidConfiguration.MakeFog()],
             RainConfiguration: null,
+            SnowConfiguration: null,
             AnimationRate.Sprites);
 
         AssetPreloadPlan plan = new BattleAssetPreloadPlanBuilder(state, BattleState(attackerDefinition, defenderDefinition), definitions, assets).Build();
@@ -272,6 +273,7 @@ public sealed class BattleAssetPreloadPlanBuilderTests
             BattleLightConfiguration.MakeMidday([]),
             FluidConfigurations: [],
             RainConfiguration: null,
+            SnowConfiguration: null,
             AnimationRate.Sprites);
 
         AssetPreloadPlan plan = new BattleAssetPreloadPlanBuilder(state, BattleState(attackerDefinition, defenderDefinition), definitions, assets).Build();
@@ -421,6 +423,7 @@ public sealed class BattleAssetPreloadPlanBuilderTests
             BattleLightConfiguration.MakeMidday([]),
             FluidConfigurations: [],
             RainConfiguration: null,
+            SnowConfiguration: null,
             AnimationRate.Sprites);
 
         AssetPreloadPlan plan = new BattleAssetPreloadPlanBuilder(state, BattleState(attackerDefinition, defenderDefinition), definitions, assets).Build();
@@ -538,6 +541,7 @@ public sealed class BattleAssetPreloadPlanBuilderTests
             BattleLightConfiguration.MakeMidday([]),
             FluidConfigurations: [],
             RainConfiguration: null,
+            SnowConfiguration: null,
             AnimationRate.Sprites);
 
         AssetPreloadPlan plan = new BattleAssetPreloadPlanBuilder(state, BattleState(attackerDefinition, defenderDefinition), definitions, assets).Build();
@@ -709,6 +713,7 @@ public sealed class BattleAssetPreloadPlanBuilderTests
             BattleLightConfiguration.MakeMidday([]),
             FluidConfigurations: [],
             RainConfiguration: null,
+            SnowConfiguration: null,
             AnimationRate.Sprites);
 
         BattleState battle = BattleState(attackerDefinition, defenderDefinition) with

@@ -55,6 +55,7 @@ public sealed class BattleRendererTests
             ]),
             FluidConfigurations: [],
             RainConfiguration: null,
+            SnowConfiguration: null,
             AnimationRate.Sprites);
 
         BattleRenderContent content = new BattleRenderContentProvider().Get(state, assets);
@@ -109,6 +110,7 @@ public sealed class BattleRendererTests
             BattleLightConfiguration.MakeMidday([]),
             FluidConfigurations: [],
             RainConfiguration: null,
+            SnowConfiguration: null,
             AnimationRate.Sprites);
 
         BattleRenderContent content = new BattleRenderContentProvider().Get(state, assets);

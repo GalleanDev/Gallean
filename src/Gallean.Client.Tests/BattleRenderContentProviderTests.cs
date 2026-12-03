@@ -51,6 +51,7 @@ public sealed class BattleRenderContentProviderTests
             BattleLightConfiguration.MakeMidday([]),
             FluidConfigurations: [],
             RainConfiguration: null,
+            SnowConfiguration: null,
             AnimationRate.Sprites);
 
         BattleGround ground = new BattleRenderContentProvider().Get(state, assets).Ground;

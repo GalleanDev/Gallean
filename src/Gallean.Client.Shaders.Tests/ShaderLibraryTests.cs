@@ -16,6 +16,7 @@ public sealed class ShaderLibraryTests
             new ShaderKey("BattleRain", "BattleRain.sksl"),
             new ShaderKey("BattleShadow", "BattleShadow.sksl"),
             new ShaderKey("BattleSideSwitch", "BattleSideSwitch.sksl"),
+            new ShaderKey("BattleSnow", "BattleSnow.sksl"),
             new ShaderKey("BattleUnit", "BattleUnit.sksl"),
             new ShaderKey("BattleWorldTransition", "BattleWorldTransition.sksl"),
             new ShaderKey("GalleanLogo", "GalleanLogo.sksl"),
@@ -214,6 +215,72 @@ public sealed class ShaderLibraryTests
         editor.SetSplashOpacity(0.7f);
         editor.SetGroundFacing(0.35f);
         editor.SetHaze(0.18f);
+
+        using SKShader shader = editor.Build();
+    }
+
+    [Test]
+    public void BattleSnowUniformsTest()
+    {
+        BattleSnowShaderProgram program = new();
+
+        using BattleSnowShaderProgram.Editor editor = program.Edit();
+
+        editor.SetNormals(SKShader.CreateColor(SKColors.Blue));
+        editor.SetHeightField(SKShader.CreateColor(SKColors.Black));
+        editor.SetRigLightPositions([
+            new SKColorF(900.0f, -260.0f, 820.0f, 1400.0f),
+            new SKColorF(100.0f, 100.0f, 600.0f, 1200.0f),
+            new SKColorF(0.0f, 0.0f, 0.0f, 0.0f),
+            new SKColorF(0.0f, 0.0f, 0.0f, 0.0f),
+            new SKColorF(0.0f, 0.0f, 0.0f, 0.0f),
+            new SKColorF(0.0f, 0.0f, 0.0f, 0.0f),
+            new SKColorF(0.0f, 0.0f, 0.0f, 0.0f),
+            new SKColorF(0.0f, 0.0f, 0.0f, 0.0f)
+        ]);
+        editor.SetRigLightRadiances([
+            new SKColorF(0.91f, 1.27f, 2.6f, 0.0f),
+            new SKColorF(0.12f, 0.24f, 0.7f, 0.0f),
+            new SKColorF(0.0f, 0.0f, 0.0f, 0.0f),
+            new SKColorF(0.0f, 0.0f, 0.0f, 0.0f),
+            new SKColorF(0.0f, 0.0f, 0.0f, 0.0f),
+            new SKColorF(0.0f, 0.0f, 0.0f, 0.0f),
+            new SKColorF(0.0f, 0.0f, 0.0f, 0.0f),
+            new SKColorF(0.0f, 0.0f, 0.0f, 0.0f)
+        ]);
+        editor.SetSkyRadiance(new SKPoint3(2.42f, 2.18f, 1.71f));
+        editor.SetGroundNormal(new SKPoint3(0.0f, -0.812f, 0.584f));
+        editor.SetSceneToGround(new SKColorF(0.0053f, -0.0074f, 0.0044f, 0.0092f));
+        editor.SetGroundOffset(new SKPoint(0.0f, 0.0f));
+        editor.SetDepthScale(830.0f);
+        editor.SetTime(3.5f);
+        editor.SetPixelSize(0.56f);
+        editor.SetNearDepth(0.5f);
+        editor.SetFarDepth(1.0f);
+        editor.SetFlakeRadiance(new SKPoint3(0.270f, 0.280f, 0.295f));
+        editor.SetDriftRadiance(new SKPoint3(0.242f, 0.260f, 0.287f));
+        editor.SetHazeRadiance(new SKPoint3(0.166f, 0.194f, 0.232f));
+        editor.SetFlakeSpacing(new SKPoint(70.0f, 80.0f));
+        editor.SetFlakeFall(260.0f);
+        editor.SetFlakeRadius(4.0f);
+        editor.SetFlakeStretch(2.0f);
+        editor.SetFlakeChance(0.85f);
+        editor.SetFlakeOpacity(0.85f);
+        editor.SetWindSpeed(338.0f);
+        editor.SetWindSpread(0.25f);
+        editor.SetGust(600.0f);
+        editor.SetGustRate(0.2f);
+        editor.SetTurbulence(6.0f);
+        editor.SetTurbulenceRate(3.0f);
+        editor.SetDepthSpread(4.0f);
+        editor.SetDepthFade(0.6f);
+        editor.SetDriftSpacing(0.14f);
+        editor.SetDriftStretch(8.0f);
+        editor.SetDriftSpeed(2.6f);
+        editor.SetDriftCoverage(0.75f);
+        editor.SetDriftOpacity(0.6f);
+        editor.SetGroundFacing(0.6f);
+        editor.SetHaze(0.3f);
 
         using SKShader shader = editor.Build();
     }

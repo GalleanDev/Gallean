@@ -1,0 +1,201 @@
+uniform shader normals;
+uniform shader heightField;
+
+uniform float4 rigLightPositions[8];
+uniform float4 rigLightRadiances[8];
+uniform float3 skyRadiance;
+uniform float3 groundNormal;
+uniform float4 sceneToGround;
+uniform float2 groundOffset;
+uniform float depthScale;
+uniform float time;
+uniform float pixelSize;
+uniform float nearDepth;
+uniform float farDepth;
+
+uniform float3 flakeRadiance;
+uniform float3 driftRadiance;
+uniform float3 hazeRadiance;
+
+uniform float2 flakeSpacing;
+uniform float flakeFall;
+uniform float flakeRadius;
+uniform float flakeStretch;
+uniform float flakeChance;
+uniform float flakeOpacity;
+uniform float windSpeed;
+uniform float windSpread;
+uniform float gust;
+uniform float gustRate;
+uniform float turbulence;
+uniform float turbulenceRate;
+uniform float depthSpread;
+uniform float depthFade;
+
+uniform float driftSpacing;
+uniform float driftStretch;
+uniform float driftSpeed;
+uniform float driftCoverage;
+uniform float driftOpacity;
+uniform float groundFacing;
+
+uniform float haze;
+
+const float MinPixelRadius = 0.7;
+const float ColumnPeriod = 71.0;
+const float RowPeriod = 89.0;
+const float NoisePeriod = 64.0;
+const float GustLag = 0.35;
+const float Pi = 3.14159265;
+
+float3 linearToSrgb(float3 color) {
+    return pow(max(color, 0.0), float3(1.0 / 2.2));
+}
+
+float4 hash(float2 point) {
+    float4 seed = fract(point.xyxy * float4(0.1031, 0.1030, 0.0973, 0.1099));
+
+    seed += dot(seed, seed.wzxy + 33.33);
+
+    return fract((seed.xxyz + seed.yzzw) * seed.zywx);
+}
+
+float3 sceneLight(float3 position) {
+    float3 light = skyRadiance;
+
+    for (int index = 0; index < 8; index++) {
+        if (rigLightPositions[index].w > 0.0) {
+            float3 delta = rigLightPositions[index].xyz - position;
+            float distance = length(delta);
+            float relative = distance / rigLightPositions[index].w;
+
+            light += rigLightRadiances[index].rgb / (1.0 + relative * relative);
+        }
+        else {
+            break;
+        }
+    }
+
+    return light;
+}
+
+float flake(float2 coord, float depth) {
+    float perspective = 1.0 / (1.0 + depth * depthSpread);
+    float2 cell = flakeSpacing * perspective;
+    float3 layerSeed = fract(depth * float3(7.31, 13.7, 3.17));
+    float slant = windSpeed / flakeFall * mix(1.0 - windSpread, 1.0 + windSpread, layerSeed.y);
+    float swing = time * gustRate + layerSeed.x * GustLag;
+    float carry = gust * perspective * (sin(swing) + 0.5 * sin(swing * 2.3));
+    float carrySpeed = gust * gustRate * (cos(swing) + 1.15 * cos(swing * 2.3));
+    float2 grid = float2(coord.x + coord.y * slant + carry + layerSeed.z * cell.x, coord.y) / cell;
+    float column = floor(grid.x);
+    float4 columnHash = hash(float2(column, depth * 128.0));
+    float fall = flakeFall * mix(0.7, 1.3, columnHash.x);
+    float speed = fall * perspective / cell.y;
+    float run = grid.y - time * speed + columnHash.y * ColumnPeriod;
+    float row = floor(run);
+    float4 flakeHash = hash(float2(columnHash.z * 512.0, mod(row, RowPeriod)));
+
+    if (flakeHash.z > flakeChance) {
+        return 0.0;
+    }
+
+    float wanted = flakeRadius * perspective * mix(0.6, 1.4, flakeHash.w);
+    float radius = max(wanted, MinPixelRadius * pixelSize);
+    float reach = flakeRadius * 1.4 + MinPixelRadius * pixelSize;
+    float2 margin = min(float2(turbulence + reach * flakeStretch, reach * flakeStretch) / flakeSpacing, 0.5);
+    float flutter = time * turbulenceRate * mix(0.7, 1.3, flakeHash.x) + flakeHash.y * 2.0 * Pi;
+    float2 center = float2(
+        mix(margin.x, 1.0 - margin.x, flakeHash.x) * cell.x + turbulence * perspective * sin(flutter),
+        mix(margin.y, 1.0 - margin.y, flakeHash.y) * cell.y);
+    float2 skewed = float2(grid.x - column, run - row) * cell - center;
+    float2 offset = float2(skewed.x - skewed.y * slant, skewed.y);
+    float2 heading = normalize(float2(-slant * fall - carrySpeed, fall));
+    float along = dot(offset, heading) / flakeStretch;
+    float across = dot(offset, float2(heading.y, -heading.x));
+    float distance = length(float2(along, across));
+    float core = mix(0.1, 0.55, depth);
+    float body = 1.0 - smoothstep(radius * core, radius, distance);
+    float cover = wanted / radius;
+    float fade = mix(1.0, depthFade, depth) * cover * cover;
+
+    return body * fade * mix(0.7, 1.0, flakeHash.w);
+}
+
+float flakes(float2 coord) {
+    float total = 0.0;
+
+    for (int index = 0; index < 3; index++) {
+        total += flake(coord, mix(nearDepth, farDepth, (float(index) + 0.5) / 3.0));
+    }
+
+    return total;
+}
+
+float noise(float2 point) {
+    float2 cell = floor(point);
+    float2 local = point - cell;
+    float2 blend = local * local * (3.0 - 2.0 * local);
+    float2 low = mod(cell, NoisePeriod);
+    float2 high = mod(cell + 1.0, NoisePeriod);
+    float bottom = mix(hash(low).x, hash(float2(high.x, low.y)).x, blend.x);
+    float top = mix(hash(float2(low.x, high.y)).x, hash(high).x, blend.x);
+
+    return mix(bottom, top, blend.y);
+}
+
+float drift(float2 coord) {
+    float2 plane = float2(
+        dot(sceneToGround.xy, coord) + groundOffset.x,
+        dot(sceneToGround.zw, coord) + groundOffset.y);
+    float2 windAxis = normalize(float2(sceneToGround.x, sceneToGround.z));
+    float2 flow = float2(
+        (dot(plane, windAxis) + time * driftSpeed) / driftStretch,
+        dot(plane, float2(-windAxis.y, windAxis.x))) / driftSpacing;
+    float pace = time * driftSpeed / (driftStretch * driftSpacing);
+    float snake = (noise(float2(flow.x * 0.4 + 17.0, flow.y * 0.3)) - 0.5) * 2.4;
+    float strands = smoothstep(0.3, 0.9, noise(float2(flow.x, flow.y + snake)));
+    float surge = noise(float2(flow.x * 0.2 + pace * 0.25, flow.y * 0.25 + 53.1));
+
+    return strands * smoothstep(1.0 - driftCoverage, 1.3 - driftCoverage, surge);
+}
+
+float groundCoverage(float2 coord) {
+    float3 encoded = float3(normals.eval(coord).rgb);
+    float3 normal = normalize(encoded * 2.0 - 1.0);
+
+    return smoothstep(groundFacing, 1.0, dot(normal, groundNormal));
+}
+
+half4 main(float2 coord) {
+    float height = float(heightField.eval(coord).r);
+    float3 light = sceneLight(float3(coord, -height * depthScale));
+
+    float flakeAlpha = clamp(flakes(coord) * flakeOpacity, 0.0, 1.0);
+    float driftAlpha = 0.0;
+
+    if (driftOpacity > 0.0) {
+        float ground = groundCoverage(coord);
+
+        if (ground > 0.0) {
+            driftAlpha = clamp(drift(coord) * driftOpacity * ground, 0.0, 1.0);
+        }
+    }
+
+    float hazeAlpha = clamp(haze * (farDepth - nearDepth) * height, 0.0, 1.0);
+    float coverage = flakeAlpha + driftAlpha + hazeAlpha;
+
+    if (coverage <= 0.0) {
+        return half4(0.0);
+    }
+
+    float3 scattered =
+        flakeRadiance * flakeAlpha +
+        driftRadiance * driftAlpha +
+        hazeRadiance * hazeAlpha;
+
+    float3 lit = min(linearToSrgb(scattered * light / coverage), 1.0);
+    float alpha = min(coverage, 1.0);
+
+    return half4(half3(lit * alpha), half(alpha));
+}
