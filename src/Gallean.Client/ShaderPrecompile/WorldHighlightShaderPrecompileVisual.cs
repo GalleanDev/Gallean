@@ -28,10 +28,16 @@ internal sealed class WorldHighlightShaderPrecompileVisual : AbstractShaderPreco
         surface.Canvas.DrawRect(area, bodyPaint);
 
         using SKImage image = surface.Snapshot();
+        using SKImageFilter blurFilter = SKImageFilter.CreateBlur(2.0f, 2.0f);
+        using SKPaint blurPaint = new() { ImageFilter = blurFilter };
+
+        surface.Canvas.DrawImage(image, 0, 0, RenderSamplingOptions.Linear, blurPaint);
+
         using SKShader body = image.ToShader(SKShaderTileMode.Decal, SKShaderTileMode.Decal, RenderSamplingOptions.Linear);
         using WorldHighlightShaderProgram.Editor editor = program.Edit();
 
         editor.SetBody(body);
+        editor.SetBodyBlur(body);
 
         using SKShader shader = editor.Build();
         using SKPaint paint = new() { Shader = shader };

@@ -42,7 +42,7 @@ internal sealed partial class WorldRenderer
                         canvas,
                         highlightShaderProgram,
                         Highlight.Value,
-                        body.Inflate(HighlightGlowRadius),
+                        [body.Inflate(HighlightGlowRadius)],
                         (bodyCanvas, paint) =>
                         {
                             DrawStackBody(

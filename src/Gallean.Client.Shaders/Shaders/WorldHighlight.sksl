@@ -1,13 +1,10 @@
 uniform shader body;
+uniform shader bodyBlur;
 
 uniform float4 color;
-uniform float glowRadius;
 uniform float pixelWidth;
 
-const float GoldenAngle = 2.39996323;
 const float Pi = 3.14159265;
-const float SigmaRange = 3.0;
-const int GlowSampleCount = 24;
 const float GlowGain = 1.8;
 const int OutlineSampleCount = 16;
 const float OutlineWidth = 1.4;
@@ -56,22 +53,6 @@ float fractalNoise(float2 point) {
     return sum / total;
 }
 
-float blurGlow(float2 coord) {
-    float sigma = glowRadius / SigmaRange;
-    float2 sum = float2(0.0);
-
-    for (int index = 0; index < GlowSampleCount; index++) {
-        float distance = glowRadius * sqrt((float(index) + 0.5) / float(GlowSampleCount));
-        float angle = float(index) * GoldenAngle;
-        float weight = exp(-0.5 * distance * distance / (sigma * sigma));
-        float coverage = float(body.eval(coord + distance * float2(cos(angle), sin(angle))).a);
-
-        sum += float2(coverage, 1.0) * weight;
-    }
-
-    return sum.x / sum.y;
-}
-
 float dilateOutline(float2 coord) {
     float radius = OutlineWidth * pixelWidth;
     float coverage = 0.0;
@@ -98,7 +79,7 @@ half4 main(float2 coord) {
     float strength = mix(MinStrength, 1.0, smoothstep(0.3, 0.65, grain));
     float heat = smoothstep(HeatStart, 1.0, grain);
     float outline = dilateOutline(coord) * strength;
-    float glow = min(blurGlow(coord) * GlowGain * mix(GlowMinGain, GlowMaxGain, grain), 1.0);
+    float glow = min(float(bodyBlur.eval(coord).a) * GlowGain * mix(GlowMinGain, GlowMaxGain, grain), 1.0);
     float3 outlineColor = mix(color.rgb, float3(1.0), heat * WhiteAmount);
     float3 rgb = mix(color.rgb * GlowBrightness, outlineColor, outline);
     float alpha = max(outline, glow) * (1.0 - coverage) * color.a;

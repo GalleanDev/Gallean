@@ -17,6 +17,7 @@ internal sealed partial class WorldRenderer
     private const double CursorGhostOpacity = 0.3;
     private const double StackGhostOpacity = 0.5;
     private const float HighlightGlowRadius = 9.0f;
+    private const float HighlightGlowZoom = 2.0f / 3.0f;
     private const double BattleTransitionZoom = 4.5;
     private const double BattleTransitionFocalLength = 1.2;
     private const double BattleTransitionCentering = 0.6;
@@ -446,20 +447,41 @@ internal sealed partial class WorldRenderer
 
     private static void DrawHighlights(SKCanvas canvas, WorldRenderContent content, IAssetProvider assets, int frameIndex, Rect visible)
     {
+        Dictionary<Color, List<HighlightLayer>> groups = [];
+
         foreach (HighlightLayer highlight in content.Highlights)
         {
-            Rect bounds = highlight.Bounds.Inflate(HighlightGlowRadius);
-
-            if (visible.Intersects(bounds))
+            if (visible.Intersects(highlight.Bounds.Inflate(HighlightGlowRadius)))
             {
-                DrawHighlight(canvas, content.HighlightShaderProgram, highlight.Color, bounds, (bodyCanvas, paint) =>
+                if (!groups.TryGetValue(highlight.Color, out List<HighlightLayer>? highlights))
+                {
+                    highlights = [];
+                    groups[highlight.Color] = highlights;
+                }
+
+                highlights.Add(highlight);
+            }
+        }
+
+        foreach ((Color color, List<HighlightLayer> highlights) in groups)
+        {
+            List<Rect> bounds = [];
+
+            foreach (HighlightLayer highlight in highlights)
+            {
+                bounds.Add(highlight.Bounds.Inflate(HighlightGlowRadius));
+            }
+
+            DrawHighlight(canvas, content.HighlightShaderProgram, color, bounds, (bodyCanvas, paint) =>
+            {
+                foreach (HighlightLayer highlight in highlights)
                 {
                     foreach (DirectSprite sprite in highlight.Sprites)
                     {
                         WorldDirectSpriteRenderer.Draw(bodyCanvas, paint, assets, sprite, frameIndex);
                     }
-                });
-            }
+                }
+            });
         }
     }
 
@@ -467,19 +489,27 @@ internal sealed partial class WorldRenderer
         SKCanvas canvas,
         WorldHighlightShaderProgram program,
         Color color,
-        Rect bounds,
+        IReadOnlyList<Rect> bounds,
         Action<SKCanvas, SKPaint> drawBodyFunc)
     {
-        SKRect area = bounds.ToSKRect();
+        using SKRegion region = new();
+
+        foreach (Rect rect in bounds)
+        {
+            region.Op(SKRectI.Ceiling(rect.ToSKRect(), outwards: true), SKRegionOperation.Union);
+        }
+
+        SKRect area = region.Bounds;
         float zoom = canvas.TotalMatrix.ScaleX;
-        SKMatrix transform = SKMatrix.CreateScaleTranslation(1.0f / zoom, 1.0f / zoom, area.Left, area.Top);
 
         using SKImage body = RenderBody(canvas.Context, area, zoom, drawBodyFunc);
-        using SKShader bodyShader = body.ToShader(SKShaderTileMode.Decal, SKShaderTileMode.Decal, RenderSamplingOptions.Linear, transform);
-        using SKShader shader = BuildHighlightShader(program, bodyShader, color, zoom);
+        using SKImage bodyBlur = BlurBody(canvas.Context, body, zoom);
+        using SKShader bodyShader = BuildBodyShader(body, area, zoom);
+        using SKShader bodyBlurShader = BuildBodyShader(bodyBlur, area, HighlightGlowZoom);
+        using SKShader shader = BuildHighlightShader(program, bodyShader, bodyBlurShader, color, zoom);
         using SKPaint paint = new() { Shader = shader };
 
-        canvas.DrawRect(area, paint);
+        canvas.DrawRegion(region, paint);
     }
 
     private static SKImage RenderBody(GRRecordingContext? context, SKRect area, float zoom, Action<SKCanvas, SKPaint> drawBodyFunc)
@@ -500,13 +530,40 @@ internal sealed partial class WorldRenderer
         return surface.Snapshot();
     }
 
-    private static SKShader BuildHighlightShader(WorldHighlightShaderProgram program, SKShader body, Color color, float zoom)
+    private static SKImage BlurBody(GRRecordingContext? context, SKImage body, float zoom)
+    {
+        float scale = HighlightGlowZoom / zoom;
+        float blur = HighlightGlowRadius * HighlightGlowZoom / 3.0f;
+        SKRect destination = SKRect.Create(body.Width * scale, body.Height * scale);
+        int width = (int)Math.Ceiling(destination.Width);
+        int height = (int)Math.Ceiling(destination.Height);
+        SKImageInfo info = new(width, height, SKImageInfo.PlatformColorType, SKAlphaType.Premul);
+
+        using SKSurface surface = context is not null ? SKSurface.Create(context, true, info) : SKSurface.Create(info);
+        using SKImageFilter blurFilter = SKImageFilter.CreateBlur(blur, blur);
+        using SKPaint blurPaint = new() { ImageFilter = blurFilter };
+
+        SKCanvas canvas = surface.Canvas;
+        canvas.Clear(SKColors.Transparent);
+        canvas.DrawImage(body, destination, RenderSamplingOptions.Linear, blurPaint);
+
+        return surface.Snapshot();
+    }
+
+    private static SKShader BuildBodyShader(SKImage body, SKRect area, float zoom)
+    {
+        SKMatrix transform = SKMatrix.CreateScaleTranslation(1.0f / zoom, 1.0f / zoom, area.Left, area.Top);
+
+        return body.ToShader(SKShaderTileMode.Decal, SKShaderTileMode.Decal, RenderSamplingOptions.Linear, transform);
+    }
+
+    private static SKShader BuildHighlightShader(WorldHighlightShaderProgram program, SKShader body, SKShader bodyBlur, Color color, float zoom)
     {
         using WorldHighlightShaderProgram.Editor editor = program.Edit();
 
         editor.SetBody(body);
+        editor.SetBodyBlur(bodyBlur);
         editor.SetColor(color.ToSKColorF());
-        editor.SetGlowRadius(HighlightGlowRadius);
         editor.SetPixelWidth(1.0f / zoom);
 
         return editor.Build();

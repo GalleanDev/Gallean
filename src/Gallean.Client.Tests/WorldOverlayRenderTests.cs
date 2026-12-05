@@ -112,7 +112,7 @@ public sealed class WorldOverlayRenderTests
 
         Assert.That(colors, Is.EqualTo(new SKColor[]
         {
-            new(255, 255, 255, 255), new(124, 180, 254, 255), new(13, 19, 28, 255), new(0, 0, 0, 255), new(0, 0, 0, 255)
+            new(255, 255, 255, 255), new(124, 180, 254, 255), new(11, 17, 25, 255), new(0, 0, 0, 255), new(0, 0, 0, 255)
         }));
     }
 
@@ -165,7 +165,7 @@ public sealed class WorldOverlayRenderTests
 
         Assert.That(colors, Is.EqualTo(new SKColor[]
         {
-            new(255, 255, 255, 255), new(127, 78, 27, 255), new(14, 8, 2, 255), new(0, 0, 0, 255), new(0, 0, 0, 255)
+            new(255, 255, 255, 255), new(127, 78, 27, 255), new(12, 7, 2, 255), new(0, 0, 0, 255), new(0, 0, 0, 255)
         }));
     }
 }
