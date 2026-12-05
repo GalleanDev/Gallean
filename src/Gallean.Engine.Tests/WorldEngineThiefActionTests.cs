@@ -722,4 +722,46 @@ public sealed class WorldEngineThiefActionTests
                     .SetItem(thiefStack.Id, thiefStack with { MovementPoints = 0 })
             }));
     }
+
+    [Test]
+    public void CancelTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(6, 6);
+
+        UnitDefinition thief = TestHelpers.SimpleThiefDefinition() with
+        {
+            MovementPoints = 15
+        };
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map);
+
+        WorldStack thiefStack = TestHelpers.SimpleStack(
+            new WorldStackId("thief"),
+            player.Id,
+            new WorldPosition(2, 2),
+            new UnitGrid<WorldUnit>.Builder()
+                .Place(TestHelpers.SimpleUnit(new WorldUnitId("thief"), thief), GridPosition.FrontBottom, false)
+                .Build(),
+            movementPoints: 15);
+
+        WorldEngine engine = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(thief)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithStack(thiefStack)
+            .Build();
+
+        engine.CheckCommand(
+            new WorldCancelThiefActionCommand(thiefStack.Id),
+            [
+                new WorldStackMovementConsumedEvent(thiefStack.Id, 7)
+            ]);
+
+        Assert.That(engine.State, Is.EqualTo(
+            engine.State with
+            {
+                Stacks = engine.State.Stacks.SetItem(thiefStack.Id, thiefStack with { MovementPoints = 7 })
+            }));
+    }
 }

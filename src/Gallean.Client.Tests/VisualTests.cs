@@ -4579,6 +4579,78 @@ public sealed class VisualTests
     }
 
     [AvaloniaTest]
+    public async Task ThiefActionCancelTest()
+    {
+        using Sandbox sb = Sandbox.Create();
+
+        GameModel scenarioModel = LoadScenario(null);
+        WorldRaceDefinition humans = scenarioModel.Definitions.GetRace(WorldRace.Human);
+        WorldRaceDefinition undead = scenarioModel.Definitions.GetRace(WorldRace.Undead);
+        UnitDefinition thiefDefinition = humans.Leaders
+            .Select(scenarioModel.Definitions.GetUnit)
+            .First(definition => definition.LeaderCategory == UnitLeaderCategory.Thief);
+        UnitDefinition enemyDefinition = scenarioModel.Definitions.GetUnit(undead.Leaders[0]);
+
+        WorldMap map = TestHelpers.SimpleMap(8, 8);
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Human, map);
+        WorldPlayer enemy = TestHelpers.SimplePlayer(new WorldPlayerId(2), WorldRace.Undead, map);
+
+        WorldUnit thief = new(new WorldUnitId("thief"), thiefDefinition.Id, thiefDefinition.MaxHitpoints, 0, thiefDefinition.Level, [], null, false);
+        WorldUnit enemyLeader = new(new WorldUnitId("enemyLeader"), enemyDefinition.Id, enemyDefinition.MaxHitpoints, 0, enemyDefinition.Level, [], null, false);
+
+        WorldStack thiefStack = TestHelpers.SimpleStack(
+            new WorldStackId("thief"),
+            player.Id,
+            new WorldPosition(3, 3),
+            new UnitGrid<WorldUnit>.Builder()
+                .Place(thief, GridPosition.FrontBottom, false)
+                .Build(),
+            movementPoints: 20);
+
+        WorldStack enemyStack = TestHelpers.SimpleStack(
+            new WorldStackId("enemy"),
+            enemy.Id,
+            new WorldPosition(4, 3),
+            new UnitGrid<WorldUnit>.Builder()
+                .Place(enemyLeader, GridPosition.FrontBottom, false)
+                .Build(),
+            movementPoints: 20);
+
+        TestWorldEngineBuilder builder = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithDefinition(TestHelpers.SimpleLord(enemy.LordId, enemy.Race, LordCategory.Warrior))
+            .WithPlayer(enemy)
+            .WithDefinition(thiefDefinition)
+            .WithDefinition(enemyDefinition)
+            .WithStack(thiefStack)
+            .WithStack(enemyStack)
+            .WithSubrace(TestHelpers.NeutralSubrace);
+
+        foreach (WorldThiefActionType type in Enum.GetValues<WorldThiefActionType>())
+        {
+            builder.WithDefinition(scenarioModel.Definitions.GetThiefAction(type));
+        }
+
+        (GameSession session, _) = builder.BuildSession();
+
+        session.World.DispatchCommand(new WorldStartGameCommand());
+
+        GameModel gameModel = new(session, scenarioModel.Texts, NullLog.Instance, SynchronousTaskScheduler.Instance);
+        (GameViewModel gameViewModel, GameView window) = Initialize(sb, BaseWidth, BaseHeight);
+        ThiefActionScreenViewModel actions = new(gameModel, gameViewModel, thiefStack.Id, enemyStack.Position);
+        gameViewModel.OpenScreen(actions);
+
+        actions.CloseCommand.Execute(null);
+
+        Assert.That(gameViewModel.TopScreen, Is.InstanceOf<ConfirmPromptViewModel>());
+
+        await CaptureAsync(window);
+    }
+
+    [AvaloniaTest]
     public async Task ThiefStealTest()
     {
         using Sandbox sb = Sandbox.Create();

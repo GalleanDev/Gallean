@@ -43,7 +43,12 @@ internal sealed partial class ThiefActionScreenViewModel : AbstractGameScreenVie
 
     protected override bool TryClose()
     {
-        CloseSelf();
+        Game.OpenScreen(new ConfirmPromptViewModel(
+            TrSpans("Thief actions"),
+            TrSpans("Cancelling the action will spend movement points anyway. Continue?"),
+            Tr("Continue"),
+            ConfirmPromptType.Primary,
+            CancelConfirmedAsync));
 
         return true;
     }
@@ -51,6 +56,14 @@ internal sealed partial class ThiefActionScreenViewModel : AbstractGameScreenVie
     protected override void OnSnapshotChanged(GameSnapshot current)
     {
         RefreshView();
+    }
+
+    private async Task CancelConfirmedAsync()
+    {
+        if (await TryDispatchWorldActionAsync(new WorldCancelThiefActionCommand(stackId)))
+        {
+            CloseSelf();
+        }
     }
 
     private async Task DispatchActionAsync(WorldThiefAction action)

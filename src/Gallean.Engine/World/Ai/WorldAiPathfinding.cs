@@ -50,7 +50,7 @@ internal sealed partial class WorldAiPathfinding(IEngineContext context)
             {
                 PathTraversalCalculator.TraversalInfo traversal = GetTraversalInfo(state, stack, path.Truncate(count));
 
-                if (traversal.Encounter is not PathTraversalCalculator.Encounter.Battle)
+                if (CanEndMove(traversal.Encounter, target))
                 {
                     return candidate;
                 }
@@ -86,6 +86,19 @@ internal sealed partial class WorldAiPathfinding(IEngineContext context)
         }
 
         return result;
+    }
+
+    private static bool CanEndMove(PathTraversalCalculator.Encounter? encounter, WorldPosition target)
+    {
+        return encounter switch
+        {
+            null => true,
+            PathTraversalCalculator.Encounter.Bag => true,
+            PathTraversalCalculator.Encounter.Thief => encounter.Position == target,
+            PathTraversalCalculator.Encounter.Site => true,
+            PathTraversalCalculator.Encounter.Rod => true,
+            PathTraversalCalculator.Encounter.Battle => false
+        };
     }
 
     private WorldMovementCalculator.MovementProfile GetMovementProfile(WorldStack stack)

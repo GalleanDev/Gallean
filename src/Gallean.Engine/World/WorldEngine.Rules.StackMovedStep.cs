@@ -29,17 +29,12 @@ internal partial class WorldEngine
             }
 
             WorldPlan plan = WorldPlan.For(state);
-            WorldMovementCalculator.MovementProfile profile = WorldMovementCalculator.GetMovementProfile(stack, Context.Definitions);
 
             if (ev.RemainingPath.IsEmpty)
             {
                 if (ev.EncounterPosition is not null)
                 {
                     return TryResolveEncounter(state, stack, plan, ev.EncounterPosition.Value) ?? EventRuleResult<WorldEvent>.Empty;
-                }
-                else if (profile.IsThief)
-                {
-                    return VisitThief(ev, state, stack, plan, profile);
                 }
                 else
                 {
@@ -61,33 +56,10 @@ internal partial class WorldEngine
                 return encounter.Value;
             }
 
+            WorldMovementCalculator.MovementProfile profile = WorldMovementCalculator.GetMovementProfile(stack, Context.Definitions);
             WorldStackMovingEvent nextStep = WorldCommandHelpers.CreateMoveStepEvent(stack, plan, profile, ev.RemainingPath, ev.EncounterPosition);
 
             return EventRuleResult<WorldEvent>.Append(nextStep);
-        }
-
-        private EventRuleResult<WorldEvent> VisitThief(
-            WorldStackMovedEvent ev,
-            WorldState state,
-            WorldStack stack,
-            WorldPlan plan,
-            WorldMovementCalculator.MovementProfile profile)
-        {
-            WorldStack? sourceStack = PathTraversalCalculator.FindInterceptingStack(state, plan, stack, profile, ev.SourcePosition, Context.Definitions);
-            WorldStack? targetStack = PathTraversalCalculator.FindInterceptingStack(state, plan, stack, profile, ev.TargetPosition, Context.Definitions);
-
-            if (sourceStack is not null && targetStack is not null)
-            {
-                StackStats stackStats = Context.UnitStats.GetWorldStackStats(stack);
-                int actionCost = WorldMovementCalculator.GetActionCost(stackStats, Context.Globals);
-                int movementPoints = Math.Max(0, stack.MovementPoints - actionCost);
-
-                return EventRuleResult<WorldEvent>.Append(new WorldStackMovementConsumedEvent(stack.Id, movementPoints));
-            }
-            else
-            {
-                return EventRuleResult<WorldEvent>.Empty;
-            }
         }
 
         private EventRuleResult<WorldEvent>? TryResolveEncounter(WorldState state, WorldStack stack, WorldPlan plan, WorldPosition position)
