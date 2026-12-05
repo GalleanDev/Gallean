@@ -337,18 +337,20 @@
                   <Panel>
                     <local:SpriteVisual SpriteKey="{Binding PortraitKey}" />
                     <Image Classes="overlay" Source="{x:Static local:SolidTexture.Black}" Stretch="Fill" RenderOptions.BitmapBlendingMode="SourceAtop" />
-                    <local:OutlinedTextBlock Classes="moves">
-                      <local:OutlinedTextBlock.Text>
-                        <MultiBinding StringFormat="{}{0}/{1}">
-                          <Binding Path="MovementPoints" />
-                          <Binding Path="MaxMovementPoints" />
-                        </MultiBinding>
-                      </local:OutlinedTextBlock.Text>
-                    </local:OutlinedTextBlock>
+                    <Grid Classes="world-stack-card-moves" ColumnDefinitions="*,Auto,*">
+                      <local:OutlinedTextBlock Grid.Column="1" Classes="moves">
+                        <local:OutlinedTextBlock.Text>
+                          <MultiBinding StringFormat="{}{0}/{1}">
+                            <Binding Path="MovementPoints" />
+                            <Binding Path="MaxMovementPoints" />
+                          </MultiBinding>
+                        </local:OutlinedTextBlock.Text>
+                      </local:OutlinedTextBlock>
+                      <Border Grid.Column="2" Classes="world-stack-card-badge" IsVisible="{Binding IsInFortification}">
+                        <local:IconVisual Moniker="Fortification" />
+                      </Border>
+                    </Grid>
                     <local:OutlinedTextBlock Classes="object-name compact name" Text="{Binding LeaderName}" />
-                    <Border Classes="world-stack-card-badge" IsVisible="{Binding IsInFortification}">
-                      <local:IconVisual Moniker="Fortification" />
-                    </Border>
                   </Panel>
                 </Button>
                 <StackPanel Classes="world-stack-card-actions"

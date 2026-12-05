@@ -175,11 +175,20 @@
   <Style Selector="Button.world-stack-card.exhausted Image.overlay, Button.world-stack-card.finished Image.overlay">
     <Setter Property="Opacity" Value="0.6" />
   </Style>
-  <Style Selector="Button.world-stack-card local|OutlinedTextBlock.moves">
+  <Style Selector="Button.world-stack-card Grid.world-stack-card-moves">
     <Setter Property="Margin" Value="0,36,0,0" />
-    <Setter Property="HorizontalAlignment" Value="Center" />
     <Setter Property="VerticalAlignment" Value="Top" />
     <Setter Property="IsHitTestVisible" Value="False" />
+    <Setter Property="Transitions">
+      <Transitions>
+        <ThicknessTransition Property="Margin" Duration="0:0:0.18" Easing="CubicEaseOut" />
+      </Transitions>
+    </Setter>
+  </Style>
+  <Style Selector="Button.world-stack-card.selected Grid.world-stack-card-moves">
+    <Setter Property="Margin" Value="0,43,0,0" />
+  </Style>
+  <Style Selector="Button.world-stack-card local|OutlinedTextBlock.moves">
     <Setter Property="Foreground" Value="{StaticResource WorldStackBarMovesBrush}" />
     <Setter Property="FontFamily" Value="{StaticResource FontFamilySerif}" />
     <Setter Property="FontSize" Value="{StaticResource FontSizeLg}" />
@@ -187,13 +196,11 @@
     <Setter Property="OutlineThickness" Value="1" />
     <Setter Property="Transitions">
       <Transitions>
-        <ThicknessTransition Property="Margin" Duration="0:0:0.18" Easing="CubicEaseOut" />
         <DoubleTransition Property="FontSize" Duration="0:0:0.18" Easing="CubicEaseOut" />
       </Transitions>
     </Setter>
   </Style>
   <Style Selector="Button.world-stack-card.selected local|OutlinedTextBlock.moves">
-    <Setter Property="Margin" Value="0,43,0,0" />
     <Setter Property="FontSize" Value="{StaticResource FontSizeXl}" />
   </Style>
   <Style Selector="Button.world-stack-card.exhausted local|OutlinedTextBlock.moves">
@@ -219,22 +226,13 @@
   <Style Selector="Button.world-stack-card Border.world-stack-card-badge">
     <Setter Property="Width" Value="18" />
     <Setter Property="Height" Value="18" />
-    <Setter Property="Margin" Value="0,40,30,0" />
-    <Setter Property="HorizontalAlignment" Value="Right" />
-    <Setter Property="VerticalAlignment" Value="Top" />
-    <Setter Property="IsHitTestVisible" Value="False" />
+    <Setter Property="Margin" Value="4,0,0,0" />
+    <Setter Property="HorizontalAlignment" Value="Left" />
+    <Setter Property="VerticalAlignment" Value="Center" />
     <Setter Property="Background" Value="{StaticResource BadgeBackgroundBrush}" />
     <Setter Property="BorderBrush" Value="{StaticResource BadgeBorderBrush}" />
     <Setter Property="BorderThickness" Value="1" />
     <Setter Property="CornerRadius" Value="9" />
-    <Setter Property="Transitions">
-      <Transitions>
-        <ThicknessTransition Property="Margin" Duration="0:0:0.18" Easing="CubicEaseOut" />
-      </Transitions>
-    </Setter>
-  </Style>
-  <Style Selector="Button.world-stack-card.selected Border.world-stack-card-badge">
-    <Setter Property="Margin" Value="0,48,38,0" />
   </Style>
   <Style Selector="Button.world-stack-card Border.world-stack-card-badge > local|IconVisual">
     <Setter Property="Width" Value="11" />
@@ -264,20 +262,14 @@
       <Setter Property="Width" Value="195" />
       <Setter Property="Height" Value="255" />
     </Style>
-    <Style Selector="^ Button.world-stack-card local|OutlinedTextBlock.moves">
+    <Style Selector="^ Button.world-stack-card Grid.world-stack-card-moves">
       <Setter Property="Margin" Value="0,45,0,0" />
     </Style>
-    <Style Selector="^ Button.world-stack-card.selected local|OutlinedTextBlock.moves">
+    <Style Selector="^ Button.world-stack-card.selected Grid.world-stack-card-moves">
       <Setter Property="Margin" Value="0,54,0,0" />
     </Style>
     <Style Selector="^ Button.world-stack-card local|OutlinedTextBlock.name">
       <Setter Property="Margin" Value="4,0,4,96" />
-    </Style>
-    <Style Selector="^ Button.world-stack-card Border.world-stack-card-badge">
-      <Setter Property="Margin" Value="0,49,38,0" />
-    </Style>
-    <Style Selector="^ Button.world-stack-card.selected Border.world-stack-card-badge">
-      <Setter Property="Margin" Value="0,59,47,0" />
     </Style>
     <Style Selector="^ StackPanel.world-stack-card-actions">
       <Setter Property="Margin" Value="0,-15,0,0" />
