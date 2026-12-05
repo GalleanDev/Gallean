@@ -2058,7 +2058,7 @@ internal sealed partial class WorldScreenViewModel :
             WorldPlan plan = WorldPlan.For(WorldState);
             WorldStack? stack = plan.GetStackAt(objectPosition.Value);
 
-            if (stack is not null && stack.OwnerId == ViewPlayerId && stack.Id != cursor.StackId)
+            if (stack is not null && stack.Id != cursor.StackId)
             {
                 return stack.Position;
             }

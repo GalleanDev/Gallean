@@ -7723,6 +7723,84 @@ public sealed class WorldScreenViewModelTests
     }
 
     [Test]
+    public async Task AdjacentEnemyStacksTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(3, 1);
+        WorldPlayer player1 = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map);
+        WorldPlayer player2 = TestHelpers.SimplePlayer(new WorldPlayerId(2), WorldRace.Heretic, map);
+
+        UnitDefinition leader = TestHelpers.SimpleLeaderDefinition(
+            TestHelpers.SimpleUnitDefinition("Leader", maxHitpoints: 10, initiative: 50, damage: 5),
+            movementPoints: 10, leadership: 6);
+        WorldStack stack = TestHelpers.SimpleStack(
+            new WorldStackId("Stack"),
+            player1.Id,
+            new WorldPosition(1, 0),
+            TestHelpers.SingleUnitGrid(new WorldUnitId("leader"), leader),
+            movementPoints: 10);
+        WorldStack left = TestHelpers.SimpleStack(
+            new WorldStackId("Left"),
+            player2.Id,
+            new WorldPosition(0, 0),
+            TestHelpers.SingleUnitGrid(new WorldUnitId("leader2"), leader),
+            movementPoints: 10);
+        WorldStack right = TestHelpers.SimpleStack(
+            new WorldStackId("Right"),
+            player2.Id,
+            new WorldPosition(2, 0),
+            TestHelpers.SingleUnitGrid(new WorldUnitId("leader3"), leader),
+            movementPoints: 10);
+
+        (GameSession session, _) = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(leader)
+            .WithDefinition(TestHelpers.SimpleLord(player1.LordId, player1.Race, LordCategory.Warrior))
+            .WithPlayer(player1)
+            .WithDefinition(TestHelpers.SimpleLord(player2.LordId, player2.Race, LordCategory.Warrior))
+            .WithPlayer(player2)
+            .WithStack(stack)
+            .WithStack(left)
+            .WithStack(right)
+            .WithSubrace(TestHelpers.NeutralSubrace)
+            .BuildSession();
+
+        GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
+        GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
+        WorldScreenViewModel world = new(gameModel, gameViewModel, new RandomProvider(0));
+        gameViewModel.ShowScreen(world);
+        world.CompleteGameStart();
+
+        await world.HandleMapClickAsync(new WorldPosition(1, 0), null, 1);
+        world.UpdateHover(new WorldPosition(0, 0), new WorldPosition(2, 0));
+
+        WorldRenderState renderState = BuildWorldState(world);
+
+        Assert.That(renderState, Is.EqualTo(renderState with
+        {
+            Cursors =
+            [
+                new WorldRenderState.Cursor(new WorldPosition(2, 0), 1054, Theme.World.HoverCursorInnerColor, Theme.World.HoverCursorOuterColor, 1.0)
+            ]
+        }));
+
+        await world.HandleMapClickAsync(new WorldPosition(0, 0), new WorldPosition(2, 0), 1);
+
+        renderState = BuildWorldState(world);
+
+        Assert.That(renderState, Is.EqualTo(renderState with
+        {
+            Cursors =
+            [
+                new WorldRenderState.Cursor(new WorldPosition(2, 0), 1054, Theme.World.Path.AttackInnerColor, Theme.World.Path.AttackOuterColor, 1.0)
+            ],
+            SelectedPath = new WorldRenderState.PathOverlay(new WorldPosition(1, 0),
+            [
+                new WorldRenderState.PathStep(new WorldPosition(2, 0), Theme.World.Path.AttackInnerColor, Theme.World.Path.AttackOuterColor, "5")
+            ])
+        }));
+    }
+
+    [Test]
     public async Task AttackPromptTest()
     {
         WorldMap map = TestHelpers.SimpleMap(5, 1);
