@@ -48,11 +48,12 @@ internal sealed partial class WorldRenderComposer
                     moveStep.Start));
             }
 
+            StackMoveStep sourceStep = steps[0];
             StackMoveStep destinationStep = steps[^1];
 
             return new StackMove(
                 stackId,
-                GetMoveSoundKey(destinationStep, leader.DefinitionId),
+                GetMoveSoundKey(sourceStep, destinationStep.Position, leader.DefinitionId),
                 new AssetSpriteKey.StackBanner(subraces[stack.SubraceId].BannerVariant.Value),
                 steps,
                 StackSpriteBuilder.GetOpacity(stack),
@@ -206,15 +207,14 @@ internal sealed partial class WorldRenderComposer
                 frameCount);
         }
 
-        private static AssetSoundKey GetMoveSoundKey(StackMoveStep destinationStep, UnitDefinitionId leaderDefinitionId)
+        private static AssetSoundKey GetMoveSoundKey(StackMoveStep sourceStep, WorldPosition destination, UnitDefinitionId leaderDefinitionId)
         {
-            if (destinationStep.AssetKey is AssetAnimationKey.StackBoat)
+            if (sourceStep.AssetKey is AssetAnimationKey.StackBoat)
             {
                 return new AssetSoundKey.StackBoatMove();
             }
             else
             {
-                WorldPosition destination = destinationStep.Position;
                 int variant = StableHash.Combine(destination.X, destination.Y).Mod(AssetSoundKey.StackUnitMove.VariantCount);
 
                 return new AssetSoundKey.StackUnitMove(leaderDefinitionId, variant);

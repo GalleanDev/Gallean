@@ -1647,7 +1647,7 @@ public sealed class WorldRenderComposerTests
 
         Assert.That(renderState.Animation, Is.EqualTo(new StackMove(
             waterStack.Id,
-            new AssetSoundKey.StackUnitMove(leader.Id, Variant: 1),
+            new AssetSoundKey.StackBoatMove(),
             new AssetSpriteKey.StackBanner(TestHelpers.NeutralSubrace.BannerVariant.Value),
             [
                 new StackMoveStep(
