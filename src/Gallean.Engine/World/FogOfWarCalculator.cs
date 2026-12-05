@@ -23,6 +23,29 @@ internal static class FogOfWarCalculator
         return revealed.ToImmutable();
     }
 
+    public static ImmutableBitmap UpdatePlayer(WorldState state, WorldPlayerId playerId, IEngineContext context)
+    {
+        ImmutableBitmap fog = state.Players[playerId].FogOfWar;
+
+        foreach (WorldStack stack in state.Stacks.Values)
+        {
+            if (stack.OwnerId == playerId)
+            {
+                fog = UpdateStack(fog, stack, context);
+            }
+        }
+
+        foreach (WorldFortification fortification in state.Fortifications.Values)
+        {
+            if (FortificationCalculator.GetOwner(fortification) == playerId)
+            {
+                fog = UpdateFortification(fog, fortification, context);
+            }
+        }
+
+        return fog;
+    }
+
     public static ImmutableBitmap UpdateStack(ImmutableBitmap fog, WorldStack stack, IEngineContext context)
     {
         ImmutableBitmap.Builder builder = fog.ToBuilder();

@@ -11,24 +11,7 @@ public sealed record WorldStartGameCommand : IWorldCommand<Empty>
 
         foreach (WorldPlayer player in state.Players.Values)
         {
-            ImmutableBitmap fog = player.FogOfWar;
-
-            foreach (WorldStack stack in state.Stacks.Values)
-            {
-                if (stack.OwnerId == player.Id)
-                {
-                    fog = FogOfWarCalculator.UpdateStack(fog, stack, context);
-                }
-            }
-
-            foreach (WorldFortification fortification in state.Fortifications.Values)
-            {
-                if (FortificationCalculator.GetOwner(fortification) == player.Id)
-                {
-                    fog = FogOfWarCalculator.UpdateFortification(fog, fortification, context);
-                }
-            }
-
+            ImmutableBitmap fog = FogOfWarCalculator.UpdatePlayer(state, player.Id, context);
             ImmutableArray<WorldPosition> revealed = FogOfWarCalculator.Diff(player.FogOfWar, fog);
 
             if (!revealed.IsEmpty)

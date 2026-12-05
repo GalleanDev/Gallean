@@ -158,13 +158,24 @@ public sealed class WorldEngineFogSpellTests
                     new WorldPosition(2, 2),
                     new WorldPosition(3, 2),
                     new WorldPosition(4, 2)
+                ]),
+                new WorldFogRevealedEvent(enemy.Id, [
+                    new WorldPosition(0, 0),
+                    new WorldPosition(1, 0),
+                    new WorldPosition(2, 0),
+                    new WorldPosition(0, 1),
+                    new WorldPosition(1, 1),
+                    new WorldPosition(2, 1),
+                    new WorldPosition(0, 2),
+                    new WorldPosition(1, 2),
+                    new WorldPosition(2, 2)
                 ])
             ]);
 
         Assert.That(TestHelpers.SerializeFogOfWar(engine.State.Players[enemy.Id].FogOfWar), Is.EqualTo([
-            "?????",
-            "?????",
-            "?????"
+            "...??",
+            "...??",
+            "...??"
         ]));
     }
 
