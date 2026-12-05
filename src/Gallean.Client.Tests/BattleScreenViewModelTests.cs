@@ -674,6 +674,7 @@ public sealed class BattleScreenViewModelTests
             new StatValueViewModel(TextSpans.FromText("5"), 0),
             null,
             null,
+            null,
             [
                 new StatRowViewModel(IconMoniker.Target, "Targets", new StatValueViewModel(new TextSpans([new TextSpan("1", TextStyle.Bold), new TextSpan(" ", TextStyle.None), new TextSpan("(Ranged)", TextStyle.Italic)]), 0), null, null),
                 new StatRowViewModel(IconMoniker.Armor, "Armor", new StatValueViewModel(TextSpans.FromText("0"), 0), null, null),
@@ -779,6 +780,7 @@ public sealed class BattleScreenViewModelTests
             false,
             new UnitAttackViewModel("attack", new UnitAttackSourceViewModel(IconMoniker.AttackSourceWeapon, "Weapon", Theme.AttackSource.WeaponColor), false, null),
             new StatValueViewModel(TextSpans.FromText("50"), 25),
+            null,
             null,
             null,
             [
@@ -898,6 +900,7 @@ public sealed class BattleScreenViewModelTests
             false,
             new UnitAttackViewModel("attack", new UnitAttackSourceViewModel(IconMoniker.AttackSourceWeapon, "Weapon", Theme.AttackSource.WeaponColor), false, null),
             new StatValueViewModel(TextSpans.FromText("50"), 0),
+            null,
             null,
             null,
             [
@@ -4023,6 +4026,7 @@ public sealed class BattleScreenViewModelTests
             new StatValueViewModel(TextSpans.FromText("50"), 15),
             null,
             null,
+            null,
             [
                 new StatRowViewModel(IconMoniker.Target, "Targets", new StatValueViewModel(new TextSpans([new TextSpan("1", TextStyle.Bold), new TextSpan(" ", TextStyle.None), new TextSpan("(Ranged)", TextStyle.Italic)]), 0), null, null),
                 new StatRowViewModel(IconMoniker.Armor, "Armor", new StatValueViewModel(TextSpans.FromText("0"), 10), null, null),
@@ -4649,6 +4653,7 @@ public sealed class BattleScreenViewModelTests
             false,
             new UnitAttackViewModel("attack", new UnitAttackSourceViewModel(IconMoniker.AttackSourceWeapon, "Weapon", Theme.AttackSource.WeaponColor), false, null),
             new StatValueViewModel(TextSpans.FromText("5"), 0),
+            null,
             null,
             null,
             [
@@ -5721,6 +5726,7 @@ public sealed class BattleScreenViewModelTests
             false,
             new UnitAttackViewModel("attack", new UnitAttackSourceViewModel(IconMoniker.AttackSourceWeapon, "Weapon", Theme.AttackSource.WeaponColor), false, null),
             new StatValueViewModel(TextSpans.FromText("5"), 0),
+            null,
             null,
             null,
             [

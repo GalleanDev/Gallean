@@ -306,6 +306,23 @@
                            IsVisible="{Binding SecondaryAttack.Drain, Converter={x:Static ObjectConverters.IsNotNull}}" />
                 <TextBlock Text=")" Classes="caption attack-source close" />
               </StackPanel>
+              <StackPanel Classes="attack-line secondary" IsVisible="{Binding AlternativeAttack, Converter={x:Static ObjectConverters.IsNotNull}}">
+                <TextBlock Text="{Binding AlternativeAttack.Text}" Classes="caption attack-type" Foreground="{StaticResource SecondaryTextBrush}" />
+                <TextBlock Text="(" Classes="caption attack-source open" />
+                <local:IconVisual Classes="attack-source"
+                                  Moniker="{Binding AlternativeAttack.Source.Icon}"
+                                  Foreground="{Binding AlternativeAttack.Source.Color, Converter={x:Static local:ColorToBrushConverter.Instance}}" />
+                <TextBlock Text="{Binding AlternativeAttack.Source.Text}"
+                           Classes="caption attack-source"
+                           Foreground="{Binding AlternativeAttack.Source.Color, Converter={x:Static local:ColorToBrushConverter.Instance}}" />
+                <TextBlock Text="," Classes="caption attack-source" IsVisible="{Binding AlternativeAttack.Drain, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                <TextBlock Text="{Binding AlternativeAttack.Drain.Text.Text}"
+                           Classes="caption attack-source drain"
+                           Classes.increase="{Binding AlternativeAttack.Drain.Change, Converter={x:Static local:GreaterThanConverter.Instance}, ConverterParameter=0}"
+                           Classes.decrease="{Binding AlternativeAttack.Drain.Change, Converter={x:Static local:LessThanConverter.Instance}, ConverterParameter=0}"
+                           IsVisible="{Binding AlternativeAttack.Drain, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                <TextBlock Text=")" Classes="caption attack-source close" />
+              </StackPanel>
             </StackPanel>
           </Grid>
 

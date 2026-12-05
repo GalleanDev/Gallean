@@ -894,6 +894,7 @@ public sealed class StackTabViewModelTests
                     new StatValueViewModel(TextSpans.FromText("10"), 0),
                     null,
                     null,
+                    null,
                     [
                         new StatRowViewModel(IconMoniker.Target, "Targets", new StatValueViewModel(new TextSpans([new TextSpan("1", TextStyle.Bold), new TextSpan(" ", TextStyle.None), new TextSpan("(Ranged)", TextStyle.Italic)]), 0), null, null),
                         new StatRowViewModel(IconMoniker.Armor, "Armor", new StatValueViewModel(TextSpans.FromText("0"), 0), null, null),
@@ -1004,6 +1005,7 @@ public sealed class StackTabViewModelTests
                 false,
                 new UnitAttackViewModel("attack", new UnitAttackSourceViewModel(IconMoniker.AttackSourceWeapon, "Weapon", Theme.AttackSource.WeaponColor), false, null),
                 new StatValueViewModel(TextSpans.FromText("10"), 0),
+                null,
                 null,
                 null,
                 [
@@ -1288,6 +1290,7 @@ public sealed class StackTabViewModelTests
                 new StatValueViewModel(TextSpans.FromText("10"), 0),
                 null,
                 null,
+                null,
                 [
                     new StatRowViewModel(IconMoniker.Target, "Targets", new StatValueViewModel(new TextSpans([new TextSpan("1", TextStyle.Bold), new TextSpan(" ", TextStyle.None), new TextSpan("(Ranged)", TextStyle.Italic)]), 0), null, null),
                     new StatRowViewModel(IconMoniker.Armor, "Armor", new StatValueViewModel(TextSpans.FromText("0"), 0), null, null),
@@ -1317,6 +1320,7 @@ public sealed class StackTabViewModelTests
                 false,
                 new UnitAttackViewModel("attack", new UnitAttackSourceViewModel(IconMoniker.AttackSourceWeapon, "Weapon", Theme.AttackSource.WeaponColor), false, null),
                 new StatValueViewModel(TextSpans.FromText("10"), 0),
+                null,
                 null,
                 null,
                 [
@@ -2302,6 +2306,7 @@ public sealed class StackTabViewModelTests
             new StatValueViewModel(TextSpans.FromText("10"), 0),
             null,
             null,
+            null,
             [
                 new StatRowViewModel(IconMoniker.Target, "Targets", new StatValueViewModel(new TextSpans([new TextSpan("1", TextStyle.Bold), new TextSpan(" ", TextStyle.None), new TextSpan("(Ranged)", TextStyle.Italic)]), 0), null, null),
                 new StatRowViewModel(IconMoniker.Armor, "Armor", new StatValueViewModel(TextSpans.FromText("0"), 0), null, null),
@@ -2478,6 +2483,7 @@ public sealed class StackTabViewModelTests
             new StatValueViewModel(TextSpans.FromText("10"), 5),
             null,
             null,
+            null,
             [
                 new StatRowViewModel(IconMoniker.Target, "Targets", new StatValueViewModel(new TextSpans([new TextSpan("1", TextStyle.Bold), new TextSpan(" ", TextStyle.None), new TextSpan("(Ranged)", TextStyle.Italic)]), 0), null, null),
                 new StatRowViewModel(IconMoniker.Armor, "Armor", new StatValueViewModel(TextSpans.FromText("0"), 15), null, null),
@@ -2565,6 +2571,7 @@ public sealed class StackTabViewModelTests
             new StatValueViewModel(TextSpans.FromText("10"), 0),
             null,
             new UnitAttackViewModel("Paralyze", new UnitAttackSourceViewModel(IconMoniker.AttackSourceMind, "Mind", Theme.AttackSource.MindColor), false, null),
+            null,
             [
                 new StatRowViewModel(IconMoniker.Target, "Targets", new StatValueViewModel(new TextSpans([new TextSpan("1", TextStyle.Bold), new TextSpan(" ", TextStyle.None), new TextSpan("(Ranged)", TextStyle.Italic)]), 0), null, null),
                 new StatRowViewModel(IconMoniker.Armor, "Armor", new StatValueViewModel(TextSpans.FromText("0"), 0), null, null),
@@ -2641,10 +2648,95 @@ public sealed class StackTabViewModelTests
             new StatValueViewModel(TextSpans.FromText("50"), 0),
             null,
             new UnitAttackViewModel("Heal", new UnitAttackSourceViewModel(IconMoniker.AttackSourceLife, "Life", Theme.AttackSource.LifeColor), false, null),
+            null,
             [
                 new StatRowViewModel(IconMoniker.Target, "Targets", new StatValueViewModel(new TextSpans([new TextSpan("1", TextStyle.Bold), new TextSpan(" ", TextStyle.None), new TextSpan("(Ranged)", TextStyle.Italic)]), 0), null, null),
                 new StatRowViewModel(IconMoniker.Armor, "Armor", new StatValueViewModel(TextSpans.FromText("0"), 0), null, null),
                 new StatRowViewModel(IconMoniker.Accuracy, "Accuracy", new StatValueViewModel(TextSpans.FromText("100%"), 0), new StatValueViewModel(TextSpans.FromText("100%"), 0), null),
+                new StatRowViewModel(IconMoniker.Initiative, "Initiative", new StatValueViewModel(TextSpans.FromText("50"), 0), null, null)
+            ],
+            null,
+            null,
+            new StatRowViewModel(IconMoniker.Leadership, "Leadership", new StatValueViewModel(TextSpans.FromText("3"), 0), null, null),
+            [],
+            [],
+            Summons: null,
+            GrantedWards: null,
+            BattleItems: [])));
+    }
+
+    [Test]
+    public void InspectAlternativeAttackTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(8, 8);
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Human, map);
+
+        UnitAttackDefinition alternativeAttack = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("slash"), initiative: 50, damage: 30, accuracy: 80, reach: UnitAttackReach.Adjacent) with { NameTextId = new GlobalTextId("slash") };
+        UnitAttackDefinition attack = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("doppelganger"), initiative: 50, damage: 0, accuracy: 100, reach: UnitAttackReach.Any) with
+        {
+            Type = UnitAttackType.Doppelganger,
+            Source = UnitAttackSource.Mind,
+            AlternativeAttackId = alternativeAttack.Id
+        };
+        UnitDefinition leaderDefinition = TestHelpers.SimpleLeaderDefinition(
+            TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 0) with { Attack = attack },
+            movementPoints: 20, leadership: 3);
+
+        WorldUnit leader = new(new WorldUnitId("leader"), leaderDefinition.Id, 100, 0, leaderDefinition.Level, [], null, false);
+        IGameDefinitionProvider stackDefinitions = new TestGameDefinitionProviderBuilder()
+            .AddUnit(leaderDefinition)
+            .AddAttack(alternativeAttack)
+            .Build();
+
+        WorldStack stack = TestHelpers.SimpleStack(
+            new WorldStackId("Virgile"),
+            player.Id,
+            new WorldPosition(4, 4),
+            TestHelpers.StackUnitGrid(stackDefinitions, [(leader, GridPosition.FrontBottom)]),
+            movementPoints: 20);
+
+        (GameSession session, _) = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithDefinition(leaderDefinition)
+            .WithDefinition(alternativeAttack)
+            .WithStack(stack)
+            .WithSubrace(TestHelpers.NeutralSubrace)
+            .BuildSession();
+
+        session.World.DispatchCommand(new WorldStartGameCommand());
+
+        GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
+        GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
+        ManagementScreenViewModel management = new(gameModel, gameViewModel, ScreenMusic.Keep, null, owner => [new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id)]);
+        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tabs[0]);
+
+        UnitDetailsViewModel leaderDetails = Assert.NotNull(FindSlot(screen.UnitGrid, GridPosition.FrontBottom).Details);
+
+        Assert.That(leaderDetails, Is.EqualTo(new UnitDetailsViewModel(
+            new AssetSpriteKey.UnitEventPortrait(ScenarioEventPortraitId.Unit(leaderDefinition.Id)),
+            "name",
+            "description",
+            1,
+            100,
+            100,
+            0,
+            1000,
+            false,
+            false,
+            false,
+            false,
+            new UnitAttackViewModel("attack", new UnitAttackSourceViewModel(IconMoniker.AttackSourceMind, "Mind", Theme.AttackSource.MindColor), false, null),
+            new StatValueViewModel(TextSpans.FromText("30"), 0),
+            null,
+            null,
+            new UnitAttackViewModel("or slash", new UnitAttackSourceViewModel(IconMoniker.AttackSourceWeapon, "Weapon", Theme.AttackSource.WeaponColor), false, null),
+            [
+                new StatRowViewModel(IconMoniker.Target, "Targets", new StatValueViewModel(new TextSpans([new TextSpan("1", TextStyle.Bold), new TextSpan(" ", TextStyle.None), new TextSpan("(Ranged)", TextStyle.Italic)]), 0), new StatValueViewModel(new TextSpans([new TextSpan("1", TextStyle.Bold), new TextSpan(" ", TextStyle.None), new TextSpan("(Melee)", TextStyle.Italic)]), 0), null),
+                new StatRowViewModel(IconMoniker.Armor, "Armor", new StatValueViewModel(TextSpans.FromText("0"), 0), null, null),
+                new StatRowViewModel(IconMoniker.Accuracy, "Accuracy", new StatValueViewModel(TextSpans.FromText("100%"), 0), new StatValueViewModel(TextSpans.FromText("80%"), 0), null),
                 new StatRowViewModel(IconMoniker.Initiative, "Initiative", new StatValueViewModel(TextSpans.FromText("50"), 0), null, null)
             ],
             null,
@@ -2767,6 +2859,7 @@ public sealed class StackTabViewModelTests
             false,
             new UnitAttackViewModel("attack", new UnitAttackSourceViewModel(IconMoniker.AttackSourceWeapon, "Weapon", Theme.AttackSource.WeaponColor), false, null),
             new StatValueViewModel(TextSpans.FromText("10"), 0),
+            null,
             null,
             null,
             [
@@ -3313,6 +3406,7 @@ public sealed class StackTabViewModelTests
             new StatValueViewModel(TextSpans.FromText("15"), 0),
             null,
             null,
+            null,
             [
                 new StatRowViewModel(IconMoniker.Target, "Targets", new StatValueViewModel(new TextSpans([new TextSpan("1", TextStyle.Bold), new TextSpan(" ", TextStyle.None), new TextSpan("(Ranged)", TextStyle.Italic)]), 0), null, null),
                 new StatRowViewModel(IconMoniker.Armor, "Armor", new StatValueViewModel(TextSpans.FromText("15"), 0), null, null),
@@ -3408,6 +3502,7 @@ public sealed class StackTabViewModelTests
             false,
             new UnitAttackViewModel("attack", new UnitAttackSourceViewModel(IconMoniker.AttackSourceDeath, "Death", Theme.AttackSource.DeathColor), false, null),
             new StatValueViewModel(TextSpans.FromText("—"), 0),
+            null,
             null,
             null,
             [
@@ -3520,6 +3615,7 @@ public sealed class StackTabViewModelTests
             false,
             new UnitAttackViewModel("attack", new UnitAttackSourceViewModel(IconMoniker.AttackSourceWater, "Water", Theme.AttackSource.WaterColor), false, null),
             new StatValueViewModel(TextSpans.FromText("—"), 0),
+            null,
             null,
             null,
             [
@@ -3638,6 +3734,7 @@ public sealed class StackTabViewModelTests
             false,
             new UnitAttackViewModel("attack", new UnitAttackSourceViewModel(IconMoniker.AttackSourceWater, "Water", Theme.AttackSource.WaterColor), false, null),
             new StatValueViewModel(TextSpans.FromText("—"), 0),
+            null,
             null,
             null,
             [
@@ -3771,6 +3868,7 @@ public sealed class StackTabViewModelTests
                 false,
                 new UnitAttackViewModel("attack", new UnitAttackSourceViewModel(IconMoniker.AttackSourceWeapon, "Weapon", Theme.AttackSource.WeaponColor), false, null),
                 new StatValueViewModel(TextSpans.FromText("10"), 0),
+                null,
                 null,
                 null,
                 [
@@ -3935,6 +4033,7 @@ public sealed class StackTabViewModelTests
             false,
             new UnitAttackViewModel("attack", new UnitAttackSourceViewModel(IconMoniker.AttackSourceFire, "Fire", Theme.AttackSource.FireColor), false, null),
             new StatValueViewModel(TextSpans.FromText("10"), 0),
+            null,
             null,
             null,
             [
@@ -4118,6 +4217,7 @@ public sealed class StackTabViewModelTests
                 false,
                 new UnitAttackViewModel("attack", new UnitAttackSourceViewModel(IconMoniker.AttackSourceWeapon, "Weapon", Theme.AttackSource.WeaponColor), false, null),
                 new StatValueViewModel(TextSpans.FromText("10"), 0),
+                null,
                 null,
                 null,
                 [
@@ -4609,6 +4709,7 @@ public sealed class StackTabViewModelTests
             new StatValueViewModel(TextSpans.FromText("+50%"), 0),
             null,
             null,
+            null,
             [
                 new StatRowViewModel(IconMoniker.Target, "Targets", new StatValueViewModel(new TextSpans([new TextSpan("1", TextStyle.Bold), new TextSpan(" ", TextStyle.None), new TextSpan("(Ranged)", TextStyle.Italic)]), 0), null, null),
                 new StatRowViewModel(IconMoniker.Armor, "Armor", new StatValueViewModel(TextSpans.FromText("0"), 0), null, null),
@@ -4691,6 +4792,7 @@ public sealed class StackTabViewModelTests
             false,
             new UnitAttackViewModel("attack", new UnitAttackSourceViewModel(IconMoniker.AttackSourceLife, "Life", Theme.AttackSource.LifeColor), false, null),
             new StatValueViewModel(TextSpans.FromText("—"), 0),
+            null,
             null,
             null,
             [
@@ -4791,6 +4893,7 @@ public sealed class StackTabViewModelTests
             false,
             new UnitAttackViewModel("attack", new UnitAttackSourceViewModel(IconMoniker.AttackSourceWeapon, "Weapon", Theme.AttackSource.WeaponColor), false, null),
             new StatValueViewModel(TextSpans.FromText("100"), 0),
+            null,
             null,
             null,
             [
@@ -5135,6 +5238,7 @@ public sealed class StackTabViewModelTests
                 false,
                 new UnitAttackViewModel("attack", new UnitAttackSourceViewModel(IconMoniker.AttackSourceWeapon, "Weapon", Theme.AttackSource.WeaponColor), false, null),
                 new StatValueViewModel(TextSpans.FromText("10"), 0),
+                null,
                 null,
                 null,
                 [
