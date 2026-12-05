@@ -133,7 +133,6 @@ internal sealed record UnitDetailsViewModel(
         IReadOnlyList<UnitPermanentModifierViewModel> permanentModifiers = UnitPermanentModifierBuilder.Build(
             stats.GetWorldUnitAbilities(baseUnit),
             definition.MoveAbility,
-            definition.Attack,
             unit.Modifiers,
             GetLeaderUpgrades(owner, definitions),
             definitions,
@@ -214,7 +213,6 @@ internal sealed record UnitDetailsViewModel(
         IReadOnlyList<UnitPermanentModifierViewModel> permanentModifiers = UnitPermanentModifierBuilder.Build(
             stats.GetWorldUnitAbilities(baseUnit),
             definition.MoveAbility,
-            definition.Attack,
             unit.Modifiers,
             GetLeaderUpgrades(owner, definitions),
             definitions,
@@ -363,7 +361,8 @@ internal sealed record UnitDetailsViewModel(
                 Tr("or {0}", alternativeAttackName.Text),
                 UnitAttackSourceViewModel.Create(alternativeAttackDetails.Attack.Source),
                 false,
-                CreateDrain(alternativeAttackDetails));
+                CreateDrain(alternativeAttackDetails),
+                CreateCriticalHit(alternativeAttackDetails));
             alternativeTargets = CreateTargets(alternativeAttackDetails.Attack.Reach);
             alternativeAccuracy = CreateAccuracy(alternativeAttackDetails);
         }
@@ -415,7 +414,7 @@ internal sealed record UnitDetailsViewModel(
         GlobalText description = texts.GetGlobalText(definition.DescriptionTextId);
         GlobalText attackName = texts.GetGlobalText(attackDetails.Attack.NameTextId);
         UnitAttackSourceViewModel attackSourceViewModel = UnitAttackSourceViewModel.Create(attackDetails.Attack.Source);
-        UnitAttackViewModel attackViewModel = new(attackName.Text, attackSourceViewModel, definition.AttacksTwice, CreateDrain(attackDetails));
+        UnitAttackViewModel attackViewModel = new(attackName.Text, attackSourceViewModel, definition.AttacksTwice, CreateDrain(attackDetails), CreateCriticalHit(attackDetails));
 
         return new UnitDetailsViewModel(
             new AssetSpriteKey.UnitEventPortrait(ScenarioEventPortraitId.Unit(definitionId)),
@@ -547,6 +546,21 @@ internal sealed record UnitDetailsViewModel(
         return new StatValueViewModel(
             TextSpans.FromText($"{attackDetails.BaseStats.Accuracy}%"),
             attackDetails.Stats.Accuracy - attackDetails.BaseStats.Accuracy);
+    }
+
+    private static StatValueViewModel? CreateCriticalHit(AttackDetails attackDetails)
+    {
+        if (attackDetails.Stats.CriticalHitDamagePercent > 0)
+        {
+            int damage = attackDetails.Stats.Damage * attackDetails.Stats.CriticalHitDamagePercent / 100;
+            int baseDamage = attackDetails.BaseStats.Damage * attackDetails.BaseStats.CriticalHitDamagePercent / 100;
+
+            return new StatValueViewModel(TextSpans.FromText(Tr("+{0} Critical damage", damage)), damage - baseDamage);
+        }
+        else
+        {
+            return null;
+        }
     }
 
     private static StatValueViewModel? CreateDrain(AttackDetails attackDetails)

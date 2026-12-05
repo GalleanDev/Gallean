@@ -9,6 +9,7 @@ internal static class UnitAttackStatsCalculator
         UnitAttackDefinition attack,
         int level,
         ImmutableArray<UnitModifier> modifiers,
+        LeaderAbility abilities,
         IGameDefinitionProvider definitions,
         GlobalVariables globals)
     {
@@ -39,16 +40,17 @@ internal static class UnitAttackStatsCalculator
             }
         }
 
-        return WithGlobalLimits(definition, attack, accuracy, damage, heal, modifierDrainPercent, definitions, globals);
+        return WithGlobalLimits(definition, attack, accuracy, damage, heal, modifierDrainPercent, abilities, definitions, globals);
     }
 
     public static UnitAttackStats CalculateForItem(
         UnitDefinition definition,
         UnitAttackDefinition attack,
+        LeaderAbility abilities,
         IGameDefinitionProvider definitions,
         GlobalVariables globals)
     {
-        return WithGlobalLimits(definition, attack, attack.Accuracy, attack.Damage, attack.Heal, modifierDrainPercent: 0, definitions, globals);
+        return WithGlobalLimits(definition, attack, attack.Accuracy, attack.Damage, attack.Heal, modifierDrainPercent: 0, abilities, definitions, globals);
     }
 
     private static int GetAccuracyReductionPerTarget(UnitDefinition definition, IGameDefinitionProvider definitions, GlobalVariables globals)
@@ -79,6 +81,7 @@ internal static class UnitAttackStatsCalculator
         int damage,
         int heal,
         int modifierDrainPercent,
+        LeaderAbility abilities,
         IGameDefinitionProvider definitions,
         GlobalVariables globals)
     {
@@ -88,7 +91,8 @@ internal static class UnitAttackStatsCalculator
             Math.Min(damage, globals.MaxAttackDamage),
             heal,
             GetAttackDrainPercent(attack, globals) + modifierDrainPercent,
-            GetIncreaseDamagePercent(attack, globals));
+            GetIncreaseDamagePercent(attack, globals),
+            GetCriticalHitDamagePercent(attack, abilities, globals));
     }
 
     private static int GetAttackDrainPercent(UnitAttackDefinition attack, GlobalVariables globals)
@@ -119,6 +123,18 @@ internal static class UnitAttackStatsCalculator
             UnitAttackType.GiveProtection => 0,
             UnitAttackType.ReduceArmor => 0
         };
+    }
+
+    private static int GetCriticalHitDamagePercent(UnitAttackDefinition attack, LeaderAbility abilities, GlobalVariables globals)
+    {
+        if (attack.Type is UnitAttackType.Damage && (attack.HasCriticalHit || abilities.HasFlag(LeaderAbility.CriticalHit)))
+        {
+            return globals.CriticalHitDamagePercent;
+        }
+        else
+        {
+            return 0;
+        }
     }
 
     private static int GetIncreaseDamagePercent(UnitAttackDefinition attack, GlobalVariables globals)

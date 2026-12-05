@@ -6,4 +6,5 @@ public sealed record UnitAttackStats(
     int Damage,
     int Heal,
     int DrainPercent,
-    int IncreaseDamagePercent);
+    int IncreaseDamagePercent,
+    int CriticalHitDamagePercent);
