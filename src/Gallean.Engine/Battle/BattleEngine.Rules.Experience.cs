@@ -7,12 +7,6 @@ internal partial class BattleEngine
         public override EventRuleResult<BattleEvent> Visit(BattleUnitDiedEvent ev, BattleState state)
         {
             BattleUnit deadUnit = state.GetUnit(ev.UnitId);
-
-            if (deadUnit.SummonerId is not null)
-            {
-                return EventRuleResult<BattleEvent>.Empty;
-            }
-
             List<BattleUnit> receivers = [];
 
             foreach (BattleUnitId unitId in state.GetAllUnitIds())

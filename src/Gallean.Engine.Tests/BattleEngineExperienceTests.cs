@@ -286,6 +286,72 @@ public sealed class BattleEngineExperienceTests
     }
 
     [Test]
+    public void SummonKillTest()
+    {
+        UnitDefinition impDefinition = Fighter("imp", maxHitpoints: 10, initiative: 35, damage: 1, experienceNextLevel: 1000, experienceKilled: 6);
+        UnitDefinition summonerDefinition = Fighter("summoner", maxHitpoints: 30, initiative: 50, damage: 5, experienceNextLevel: 1000, experienceKilled: 0) with
+        {
+            Attack = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("summoner"), initiative: 50, damage: 5, accuracy: 100, reach: UnitAttackReach.Any) with
+            {
+                Type = UnitAttackType.Summon,
+                SummonUnitIds = [impDefinition.Id]
+            }
+        };
+        UnitDefinition slayerDefinition = Fighter("slayer", maxHitpoints: 100, initiative: 40, damage: 10, experienceNextLevel: 1000, experienceKilled: 0) with
+        {
+            Attack = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("slayer"), initiative: 40, damage: 10, accuracy: 100, reach: UnitAttackReach.Any)
+        };
+
+        BattleUnit slayer = TestHelpers.SimpleBattleUnit(new BattleUnitId(0), null, slayerDefinition.Id, BattleSide.Attacker, hitpoints: 100);
+        BattleUnit summoner = TestHelpers.SimpleBattleUnit(new BattleUnitId(1), null, summonerDefinition.Id, BattleSide.Defender, hitpoints: 30);
+
+        BattleEngine engine = new TestBattleEngineBuilder()
+            .WithDefinition(impDefinition)
+            .WithDefinition(summonerDefinition)
+            .WithDefinition(slayerDefinition)
+            .WithAttacker(slayer, GridPosition.FrontBottom)
+            .WithDefender(summoner, GridPosition.FrontBottom)
+            .Build();
+
+        BattleUnitId impId = new(2);
+
+        _ = engine.DispatchCommand(new BattleAttackCommand(summoner.Id, new BattleAttackTileTarget(BattleSide.Defender, GridPosition.FrontCenter)));
+
+        engine.CheckCommand(new BattleAttackCommand(slayer.Id, new BattleAttackUnitTarget(impId)), [
+            new BattleUnitAttackEvent(slayer.Id, new BattleAttackUnitTarget(impId), [new UnitAttackDefinitionId("slayer")]),
+            new BattleUnitAttackedEvent(slayer.Id, impId, new UnitAttackDefinitionId("slayer")),
+            new BattleUnitAttackHitEvent(slayer.Id, impId, new UnitAttackDefinitionId("slayer"), 10),
+            new BattleUnitDiedEvent(impId),
+            new BattleUnitExperienceGainedEvent(slayer.Id, 6),
+            new BattleUnitTurnEndingEvent(slayer.Id),
+            new BattleUnitUnsummonedEvent(impId),
+            new BattleUnitTurnEndedEvent(slayer.Id),
+            new BattleRoundEndedEvent(),
+            new BattleRoundStartedEvent(BattleRound.Normal(2), [new BattleUnitTurn(summoner.Id, BattleUnitTurnType.Normal), new BattleUnitTurn(slayer.Id, BattleUnitTurnType.Normal)]),
+            new BattleUnitTurnStartedEvent(new BattleUnitTurn(summoner.Id, BattleUnitTurnType.Normal))
+        ]);
+
+        UnitGrid<BattleUnit> expectedAttackerGrid = new UnitGrid<BattleUnit>.Builder()
+            .Place(slayer with { ExperienceGained = 6 }, GridPosition.FrontBottom, false)
+            .Build();
+        UnitGrid<BattleUnit> expectedDefenderGrid = new UnitGrid<BattleUnit>.Builder()
+            .Place(summoner, GridPosition.FrontBottom, false)
+            .Build();
+
+        Assert.That(engine.State, Is.EqualTo(new BattleState(
+            expectedAttackerGrid,
+            expectedDefenderGrid,
+            new BattleUnitTurn(summoner.Id, BattleUnitTurnType.Normal),
+            [new BattleUnitTurn(slayer.Id, BattleUnitTurnType.Normal)],
+            [],
+            [],
+            BattleRound.Normal(2),
+            null,
+            BattleModifiers.None,
+            TestHelpers.SimpleBattleInfo())));
+    }
+
+    [Test]
     public void ExperienceBonusesCompoundTest()
     {
         UnitDefinition leaderDefinition = Fighter("leader", maxHitpoints: 100, initiative: 50, damage: 10, experienceNextLevel: 1000, experienceKilled: 0) with
