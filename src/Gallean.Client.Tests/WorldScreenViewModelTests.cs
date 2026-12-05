@@ -4545,7 +4545,7 @@ public sealed class WorldScreenViewModelTests
         world.Update(TimeSpan.FromSeconds(180), TimeSpan.Zero);
         world.Update(TimeSpan.FromSeconds(180), TimeSpan.Zero);
 
-        Assert.That(audioPlayer.Actions, Is.EqualTo(["Sound:stack-unit-idle/leader/1", "Sound:stack-unit-idle/leader/0"]));
+        Assert.That(audioPlayer.Actions, Is.EqualTo(["Sound:stack-unit-idle/leader/0", "Sound:stack-unit-idle/leader/0"]));
     }
 
     [Test]
@@ -10726,17 +10726,17 @@ public sealed class WorldScreenViewModelTests
         await world.HandleMapClickAsync(new WorldPosition(1, 1), null, 1);
         world.SelectStackItemCommand.Execute(stack.Id);
         audioPlayer.Actions.Clear();
-        world.Update(TimeSpan.FromSeconds(59.0), TimeSpan.Zero);
+        world.Update(TimeSpan.FromSeconds(19.0), TimeSpan.Zero);
         world.UpdateHover(new WorldPosition(2, 0), null);
-        world.Update(TimeSpan.FromSeconds(59.0), TimeSpan.Zero);
+        world.Update(TimeSpan.FromSeconds(19.0), TimeSpan.Zero);
         world.UpdateHover(new WorldPosition(0, 2), null);
-        world.Update(TimeSpan.FromSeconds(59.0), TimeSpan.Zero);
+        world.Update(TimeSpan.FromSeconds(19.0), TimeSpan.Zero);
         world.UpdateHover(new WorldPosition(2, 2), null);
-        world.Update(TimeSpan.FromSeconds(59.0), TimeSpan.Zero);
+        world.Update(TimeSpan.FromSeconds(19.0), TimeSpan.Zero);
 
         Assert.That(audioPlayer.Actions, Is.Empty);
 
-        world.Update(TimeSpan.FromSeconds(180.0), TimeSpan.Zero);
+        world.Update(TimeSpan.FromSeconds(60.0), TimeSpan.Zero);
 
         Assert.That(audioPlayer.Actions, Is.EqualTo(["Sound:stack-unit-idle/leader/1"]));
     }

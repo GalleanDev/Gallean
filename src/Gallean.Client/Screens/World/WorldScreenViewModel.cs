@@ -22,8 +22,8 @@ internal sealed partial class WorldScreenViewModel :
 
     private const double BattleMusicShuffleChance = 0.25;
 
-    private static readonly TimeSpan StackIdleDelay = TimeSpan.FromMinutes(1);
-    private static readonly TimeSpan StackIdleInterval = TimeSpan.FromMinutes(2);
+    private static readonly TimeSpan StackIdleDelay = TimeSpan.FromSeconds(20);
+    private static readonly TimeSpan StackIdleInterval = TimeSpan.FromSeconds(40);
     private static readonly TimeSpan StackStepThreshold = TimeSpan.FromMilliseconds(100);
 
     private readonly EventActionPlayer eventActionPlayer;
