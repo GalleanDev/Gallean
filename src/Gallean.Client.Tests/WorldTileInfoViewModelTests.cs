@@ -576,4 +576,35 @@ public sealed class WorldTileInfoViewModelTests
 
         Assert.That(FormatTileInfo(info), Is.EqualTo(["Bag", "Unknown treasure"]));
     }
+
+    [Test]
+    public void LandmarkNameTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(4, 3);
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Human, map);
+
+        (GameSession session, IEngineContext engine) = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithDefinition(new WorldLandmarkDefinition(
+                new WorldLandmarkDefinitionId("landmark"),
+                new GlobalTextId("Cemetery"),
+                new GlobalTextId("desc"),
+                WorldLandmarkType.Structure,
+                false,
+                2,
+                2))
+            .WithLandmark(new WorldLandmark(
+                Id: new WorldLandmarkId("landmark1"),
+                DefinitionId: new WorldLandmarkDefinitionId("landmark"),
+                Footprint: new WorldFootprint(new WorldPosition(1, 1), 2, 2),
+                NameTextId: new ScenarioTextId("Grave of Hapless Warriors")))
+            .BuildSession();
+
+        WorldTileInfoViewModel info = CreateInfo(session, engine, new WorldPosition(2, 2));
+
+        Assert.That(FormatTileInfo(info), Is.EqualTo(["Grave of Hapless Warriors"]));
+    }
 }

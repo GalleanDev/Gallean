@@ -353,4 +353,24 @@ public sealed class ScenarioFileDatabaseLoaderTests
             "S200KC0006 Undead G000UU0097 level 1 hp 90 xp 0 upgrades 0"
         ]));
     }
+
+    [Test]
+    public void LoadLandmarksTest()
+    {
+        using FileStream stream = File.OpenRead(TestScenarios.GreywaterCrossingPath);
+
+        ScenarioFile file = ScenarioFileLoader.Load(stream, TestScenarios.Encoding, new Db.ScenarioId("S200SC0000"));
+
+        GlobalDatabase globalDb = GlobalDatabaseLoader.Load(RiseOfTheElves.GlobalDatabasePath);
+        CampaignDatabase campaignDb = CampaignDatabaseLoader.Load(RiseOfTheElves.CampaignDatabasePath);
+        ScenarioDatabase scenarioDb = ScenarioFileDatabaseLoader.Load([file.Tables]);
+        IGameDefinitionProvider definitions = new GameDefinitionProvider(globalDb);
+        WorldState state = ScenarioLoader.Load(globalDb, scenarioDb, campaignDb, new ScenarioId("S200SC0000"), definitions, new GlobalVariables()).State;
+
+        Assert.That(state.Landmarks.Values, Is.EqualTo([
+            new WorldLandmark(new WorldLandmarkId("S200MM0000"), new WorldLandmarkDefinitionId("G000MG0004"), new WorldFootprint(new WorldPosition(24, 14), 1, 1), new ScenarioTextId("S200MM0000:DESC_TXT:0")),
+            new WorldLandmark(new WorldLandmarkId("S200MM0001"), new WorldLandmarkDefinitionId("G000MG0008"), new WorldFootprint(new WorldPosition(28, 4), 3, 3), new ScenarioTextId("S200MM0001:DESC_TXT:0")),
+            new WorldLandmark(new WorldLandmarkId("S200MM0002"), new WorldLandmarkDefinitionId("G000MG0046"), new WorldFootprint(new WorldPosition(12, 22), 2, 2), NameTextId: null)
+        ]));
+    }
 }

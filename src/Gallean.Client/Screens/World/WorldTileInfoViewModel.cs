@@ -63,9 +63,7 @@ internal sealed record WorldTileInfoViewModel(
         {
             if (visibility.IsAnyRevealed(landmark.Footprint))
             {
-                WorldLandmarkDefinition definition = definitions.GetLandmark(landmark.DefinitionId);
-
-                return new WorldTileInfoViewModel(texts.GetGlobalText(definition.NameTextId).Text, []);
+                return new WorldTileInfoViewModel(FormatLandmarkName(landmark, definitions, texts), []);
             }
             else
             {
@@ -109,6 +107,20 @@ internal sealed record WorldTileInfoViewModel(
         }
 
         return null;
+    }
+
+    private static string FormatLandmarkName(WorldLandmark landmark, IGameDefinitionProvider definitions, IGameTextProvider texts)
+    {
+        if (landmark.NameTextId is not null)
+        {
+            return texts.GetScenarioText(landmark.NameTextId.Value);
+        }
+        else
+        {
+            WorldLandmarkDefinition definition = definitions.GetLandmark(landmark.DefinitionId);
+
+            return texts.GetGlobalText(definition.NameTextId).Text;
+        }
     }
 
     private static WorldTileInfoViewModel CreateResourceNodeInfo(

@@ -2199,6 +2199,8 @@ public static class ScenarioLoader
 
         IReadOnlyDictionary<Db.Id, Db.ScenarioLandmark> landmarks =
             GetScenarioObjects(scenarioDb.ScenarioLandmarksByScenarioAndLandmarkId, scenarioId);
+        ILookup<Db.Id, Db.TextScenario> landmarkNames =
+            GetScenarioTextsLookup(scenarioDb, scenarioId, Db.TextScenario.DescriptionTextId);
 
         foreach (Db.ScenarioLandmark landmark in landmarks.Values)
         {
@@ -2210,12 +2212,26 @@ public static class ScenarioLoader
             WorldLandmark worldLandmark = new(
                 landmarkId,
                 definitionId,
-                new WorldFootprint(landmarkPosition, definition.Width, definition.Height));
+                new WorldFootprint(landmarkPosition, definition.Width, definition.Height),
+                LoadLandmarkName(landmarkNames, landmark.LandmarkId));
 
             result.Add(landmarkId, worldLandmark);
         }
 
         return result.ToImmutable();
+    }
+
+    private static ScenarioTextId? LoadLandmarkName(ILookup<Db.Id, Db.TextScenario> landmarkNames, Db.Id landmarkId)
+    {
+        foreach (Db.TextScenario text in landmarkNames[landmarkId])
+        {
+            if (text.Text is not null && !IsEmptyText(text.Text))
+            {
+                return ScenarioTextId.MakeInternal(text.IdObject, text.IdString, text.SeqNum);
+            }
+        }
+
+        return null;
     }
 
     private static ImmutableSortedDictionary<WorldMountainId, WorldMountain> LoadMountains(
