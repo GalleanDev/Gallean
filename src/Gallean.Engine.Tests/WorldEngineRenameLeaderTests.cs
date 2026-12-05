@@ -98,4 +98,54 @@ public sealed class WorldEngineRenameLeaderTests
         engine.CheckCommandError(new WorldRenameLeaderCommand(stack.Id, "   "), WorldCommandError.LeaderNameEmpty);
         engine.CheckCommandError(new WorldRenameLeaderCommand(stack.Id, "Arthas the Unyielding"), WorldCommandError.LeaderNameTooLong);
     }
+
+    [Test]
+    public void ThiefTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(2, 1);
+
+        UnitDefinition thiefDefinition = TestHelpers.SimpleLeaderDefinition(
+                TestHelpers.SimpleUnitDefinition("thief", maxHitpoints: 100, initiative: 50, damage: 10),
+                movementPoints: 20, leadership: 1) with
+            {
+                Category = UnitCategory.Thief,
+                LeaderCategory = UnitLeaderCategory.Thief
+            };
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map);
+
+        WorldStack stack = TestHelpers.SimpleStack(
+            new WorldStackId("Stack1"),
+            player.Id,
+            new WorldPosition(0, 0),
+            new UnitGrid<WorldUnit>.Builder()
+                .Place(TestHelpers.SimpleUnit(new WorldUnitId("thief"), thiefDefinition), GridPosition.BackBottom, false)
+                .Build(),
+            movementPoints: 20);
+
+        WorldEngine engine = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(thiefDefinition)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithStack(stack)
+            .Build();
+
+        engine.CheckCommand(
+            new WorldRenameLeaderCommand(stack.Id, "Rainon"),
+            [
+                new WorldLeaderRenamedEvent(stack.Id, new WorldUnitId("thief"), new LiteralUnitName("Rainon"))
+            ]);
+
+        Assert.That(engine.State, Is.EqualTo(
+            engine.State with
+            {
+                Stacks = engine.State.Stacks.SetItem(stack.Id, stack with
+                {
+                    Units = new UnitGrid<WorldUnit>.Builder()
+                        .Place(TestHelpers.SimpleUnit(new WorldUnitId("thief"), thiefDefinition) with { Name = new LiteralUnitName("Rainon") }, GridPosition.BackBottom, false)
+                        .Build()
+                })
+            }));
+    }
 }
