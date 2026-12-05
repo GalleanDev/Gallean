@@ -158,24 +158,123 @@ public sealed class WorldEngineFogSpellTests
                     new WorldPosition(2, 2),
                     new WorldPosition(3, 2),
                     new WorldPosition(4, 2)
+                ])
+            ]);
+
+        Assert.That(TestHelpers.SerializeFogOfWar(engine.State.Players[enemy.Id].FogOfWar), Is.EqualTo([
+            "?????",
+            "?????",
+            "?????"
+        ]));
+    }
+
+    [Test]
+    public void FortificationVisionTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(6, 5);
+
+        WorldSpellDefinition spell = FogSpell(areaRadius: null);
+        WorldCityDefinition cityDefinition = TestHelpers.SimpleCityDefinition(new WorldCityDefinitionId(WorldRace.Neutral, 1), WorldResourceSet.Empty) with
+        {
+            VisionRadius = 1
+        };
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map) with
+        {
+            Spellbook = new WorldPlayerSpellbook([], [FogSpellId])
+        };
+
+        WorldPlayer enemy = TestHelpers.SimplePlayer(new WorldPlayerId(2), WorldRace.Human, map);
+
+        WorldCity enemyCity = TestHelpers.SimpleCity(
+            new WorldFortificationId("EnemyCity"),
+            cityDefinition,
+            enemy.Id,
+            new WorldPosition(3, 3),
+            UnitGrid<WorldUnit>.Empty);
+
+        WorldEngine engine = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(spell)
+            .WithDefinition(cityDefinition)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithDefinition(TestHelpers.SimpleLord(enemy.LordId, enemy.Race, LordCategory.Warrior))
+            .WithPlayer(enemy)
+            .WithCity(enemyCity)
+            .Build();
+
+        engine.CheckCommand(
+            new WorldCastSpellCommand(FogSpellId, Target: null),
+            [
+                new WorldSpellCastEvent(player.Id, FogSpellId, Target: null, WorldResourceSet.Empty, WorldSpellCastSource.Player),
+                new WorldFogConcealedEvent(enemy.Id, [
+                    new WorldPosition(0, 0),
+                    new WorldPosition(1, 0),
+                    new WorldPosition(2, 0),
+                    new WorldPosition(3, 0),
+                    new WorldPosition(4, 0),
+                    new WorldPosition(5, 0),
+                    new WorldPosition(0, 1),
+                    new WorldPosition(1, 1),
+                    new WorldPosition(2, 1),
+                    new WorldPosition(3, 1),
+                    new WorldPosition(4, 1),
+                    new WorldPosition(5, 1),
+                    new WorldPosition(0, 2),
+                    new WorldPosition(1, 2),
+                    new WorldPosition(2, 2),
+                    new WorldPosition(3, 2),
+                    new WorldPosition(4, 2),
+                    new WorldPosition(5, 2),
+                    new WorldPosition(0, 3),
+                    new WorldPosition(1, 3),
+                    new WorldPosition(2, 3),
+                    new WorldPosition(3, 3),
+                    new WorldPosition(4, 3),
+                    new WorldPosition(5, 3),
+                    new WorldPosition(0, 4),
+                    new WorldPosition(1, 4),
+                    new WorldPosition(2, 4),
+                    new WorldPosition(3, 4),
+                    new WorldPosition(4, 4),
+                    new WorldPosition(5, 4)
                 ]),
                 new WorldFogRevealedEvent(enemy.Id, [
                     new WorldPosition(0, 0),
                     new WorldPosition(1, 0),
                     new WorldPosition(2, 0),
+                    new WorldPosition(3, 0),
+                    new WorldPosition(4, 0),
                     new WorldPosition(0, 1),
                     new WorldPosition(1, 1),
                     new WorldPosition(2, 1),
+                    new WorldPosition(3, 1),
+                    new WorldPosition(4, 1),
                     new WorldPosition(0, 2),
                     new WorldPosition(1, 2),
-                    new WorldPosition(2, 2)
+                    new WorldPosition(2, 2),
+                    new WorldPosition(3, 2),
+                    new WorldPosition(4, 2),
+                    new WorldPosition(0, 3),
+                    new WorldPosition(1, 3),
+                    new WorldPosition(2, 3),
+                    new WorldPosition(3, 3),
+                    new WorldPosition(4, 3),
+                    new WorldPosition(0, 4),
+                    new WorldPosition(1, 4),
+                    new WorldPosition(2, 4),
+                    new WorldPosition(3, 4),
+                    new WorldPosition(4, 4)
                 ])
             ]);
 
         Assert.That(TestHelpers.SerializeFogOfWar(engine.State.Players[enemy.Id].FogOfWar), Is.EqualTo([
-            "...??",
-            "...??",
-            "...??"
+            ".....?",
+            ".....?",
+            ".....?",
+            ".....?",
+            ".....?"
         ]));
     }
 

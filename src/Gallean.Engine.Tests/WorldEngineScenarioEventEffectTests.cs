@@ -2544,18 +2544,68 @@ public sealed class WorldEngineScenarioEventEffectTests
                 new WorldPosition(3, 2),
                 new WorldPosition(4, 2)
             ]),
-            new WorldFogRevealedEvent(player.Id, [
-                new WorldPosition(2, 0),
-                new WorldPosition(2, 1),
-                new WorldPosition(2, 2)
-            ]),
             new WorldScenarioEventTriggeredEvent(scenarioEvent.Id, player.Id, new ScenarioEventTurnStartedTrigger(player.Id))
         ]);
 
         Assert.That(TestHelpers.SerializeFogOfWar(engine.State.Players[player.Id].FogOfWar), Is.EqualTo([
-            "...??",
-            "...??",
-            "...??"
+            "..???",
+            "..???",
+            "..???"
+        ]));
+    }
+
+    [Test]
+    public void FogEffectNextTurnTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(5, 3);
+
+        UnitDefinition leaderDefinition = TestHelpers.SimpleLeaderDefinition(
+            TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
+            movementPoints: 3,
+            leadership: 1);
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Human, map);
+
+        WorldStack stack = TestHelpers.SimpleStack(
+            new WorldStackId("Stack1"),
+            player.Id,
+            new WorldPosition(1, 1),
+            new UnitGrid<WorldUnit>.Builder()
+                .Place(TestHelpers.SimpleUnit(new WorldUnitId("leader"), leaderDefinition), GridPosition.FrontBottom, false)
+                .Build(),
+            movementPoints: 3);
+
+        ScenarioLocationDefinition zone = new(new ScenarioLocationId("Zone1"), new ScenarioTextId("Watchtower"), new WorldPosition(3, 1), 1);
+
+        ScenarioEventDefinition scenarioEvent = new(
+            new ScenarioEventId("Event1"),
+            [WorldRace.Human],
+            [WorldRace.Human],
+            [new ScenarioEventFrequencyCondition(1)],
+            [new ScenarioEventUnfogEffect(zone.Id, Reveal: false, Radius: null, [player.Id])],
+            Enabled: true,
+            OccurOnce: true,
+            Chance: 100,
+            Order: 0);
+
+        WorldEngine engine = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(leaderDefinition)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithStack(stack)
+            .WithScenarioLocation(zone)
+            .WithScenarioEvent(scenarioEvent)
+            .Build();
+
+        engine.DispatchCommand(new WorldStartGameCommand(), dryRun: false);
+        engine.DispatchCommand(new WorldEndTurnCommand(), dryRun: false);
+
+        Assert.That(engine.State.TurnInfo, Is.EqualTo(new WorldTurnInfo(2, player.Id)));
+        Assert.That(TestHelpers.SerializeFogOfWar(engine.State.Players[player.Id].FogOfWar), Is.EqualTo([
+            "..???",
+            "..???",
+            "..???"
         ]));
     }
 

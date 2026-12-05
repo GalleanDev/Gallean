@@ -25,7 +25,8 @@ internal partial class WorldEngine
         };
 
         WorldPlayer updatedOwner = state.Players[city.OwnerId];
-        ImmutableBitmap updatedFog = FogOfWarCalculator.Update(state, updatedOwner.Id, Context);
+        WorldFortification updatedCity = state.Fortifications[ev.CityId];
+        ImmutableBitmap updatedFog = FogOfWarCalculator.UpdateFortification(updatedOwner.FogOfWar, updatedCity, Context);
 
         WorldState updatedState = state with
         {

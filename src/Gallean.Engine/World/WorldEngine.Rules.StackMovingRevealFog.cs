@@ -25,7 +25,7 @@ internal partial class WorldEngine
             }
 
             ImmutableBitmap before = state.Players[stack.OwnerId].FogOfWar;
-            ImmutableBitmap after = FogOfWarCalculator.Update(state, stack.OwnerId, Context);
+            ImmutableBitmap after = FogOfWarCalculator.UpdateStack(before, stack, Context);
             ImmutableArray<WorldPosition> revealed = FogOfWarCalculator.Diff(before, after);
 
             if (revealed.IsEmpty)
