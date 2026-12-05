@@ -233,12 +233,17 @@
                                      Classes.known="{Binding Type, Converter={x:Static local:EnumEqualsConverter.Instance}, ConverterParameter={x:Static local:SpellbookItemType.Known}}"
                                      Classes.locked="{Binding Type, Converter={x:Static local:EnumEqualsConverter.Instance}, ConverterParameter={x:Static local:SpellbookItemType.Locked}}">
             <StackPanel Margin="18,16,18,18" Spacing="10">
-              <local:PriceButton Classes="pill"
-                                 local:PlateChrome.TextureSeed="1"
-                                 Content="{Binding ActionText}"
-                                 Status="{Binding Status}"
-                                 Command="{Binding #Screen.((local:SpellbookTabViewModel)DataContext).ActivateCommand}"
-                                 IsVisible="{Binding ActionText, Converter={x:Static ObjectConverters.IsNotNull}}" />
+              <Border Margin="-18,-16,-18,-10"
+                      Padding="18,16,18,10"
+                      Background="Transparent"
+                      IsVisible="{Binding ActionText, Converter={x:Static ObjectConverters.IsNotNull}}"
+                      PointerPressed="OnActionZonePointerPressed">
+                <local:PriceButton Classes="pill"
+                                   local:PlateChrome.TextureSeed="1"
+                                   Content="{Binding ActionText}"
+                                   Status="{Binding Status}"
+                                   Command="{Binding #Screen.((local:SpellbookTabViewModel)DataContext).ActivateCommand}" />
+              </Border>
               <ContentControl Content="{Binding Status}"
                               Classes="caption"
                               HorizontalAlignment="Center"

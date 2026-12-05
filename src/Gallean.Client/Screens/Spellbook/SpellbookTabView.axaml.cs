@@ -21,6 +21,11 @@ internal sealed partial class SpellbookTabView : UserControl
         }
     }
 
+    private void OnActionZonePointerPressed(object? sender, PointerPressedEventArgs e)
+    {
+        e.Handled = true;
+    }
+
     private void OnSpellDoubleTapped(object? sender, TappedEventArgs e)
     {
         if (ViewModel.CastSelectedCommand.CanExecute(null))

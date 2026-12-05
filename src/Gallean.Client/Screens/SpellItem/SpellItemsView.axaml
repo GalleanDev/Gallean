@@ -117,11 +117,16 @@
                IsOpen="{Binding IsSelected}">
           <local:ModalFrameDecorator Width="340" Background="{StaticResource ModalAccentBodyGradientBrush}">
             <StackPanel Margin="18,16,18,18" Spacing="10">
-              <local:PriceButton Classes="pill"
-                                 local:PlateChrome.TextureSeed="1"
-                                 Content="{local:Text 'Cast'}"
-                                 Status="{Binding Status}"
-                                 Command="{Binding #Screen.((local:SpellItemsViewModel)DataContext).UseSelectedCommand}" />
+              <Border Margin="-18,-16,-18,-10"
+                      Padding="18,16,18,10"
+                      Background="Transparent"
+                      PointerPressed="OnActionZonePointerPressed">
+                <local:PriceButton Classes="pill"
+                                   local:PlateChrome.TextureSeed="1"
+                                   Content="{local:Text 'Cast'}"
+                                   Status="{Binding Status}"
+                                   Command="{Binding #Screen.((local:SpellItemsViewModel)DataContext).UseSelectedCommand}" />
+              </Border>
               <ContentControl Content="{Binding Status}"
                               Classes="caption"
                               HorizontalAlignment="Center"

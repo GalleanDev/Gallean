@@ -21,6 +21,11 @@ internal sealed partial class SpellItemsView : UserControl
         }
     }
 
+    private void OnActionZonePointerPressed(object? sender, PointerPressedEventArgs e)
+    {
+        e.Handled = true;
+    }
+
     private void OnItemDoubleTapped(object? sender, TappedEventArgs e)
     {
         if (ViewModel.UseSelectedCommand.CanExecute(null))
