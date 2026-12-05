@@ -419,4 +419,62 @@ public sealed class BattleEngineExperienceTests
             BattleModifiers.None,
             TestHelpers.SimpleBattleInfo())));
     }
+
+    [Test]
+    public void ThiefTest()
+    {
+        UnitDefinition thiefDefinition = Fighter("thief", maxHitpoints: 100, initiative: 50, damage: 10, experienceNextLevel: 1000, experienceKilled: 0) with
+        {
+            Category = UnitCategory.Thief,
+            LeaderCategory = UnitLeaderCategory.Thief,
+            Leadership = 1
+        };
+        UnitDefinition allyDefinition = Fighter("ally", maxHitpoints: 10, initiative: 30, damage: 1, experienceNextLevel: 1000, experienceKilled: 0);
+        UnitDefinition defenderDefinition = Fighter("defender", maxHitpoints: 10, initiative: 40, damage: 1, experienceNextLevel: 10, experienceKilled: 10);
+
+        BattleUnit thief = TestHelpers.SimpleBattleUnit(new BattleUnitId(0), null, thiefDefinition.Id, BattleSide.Attacker, hitpoints: 100);
+        BattleUnit ally = TestHelpers.SimpleBattleUnit(new BattleUnitId(1), null, allyDefinition.Id, BattleSide.Attacker, hitpoints: 10);
+        BattleUnit defender = TestHelpers.SimpleBattleUnit(new BattleUnitId(2), null, defenderDefinition.Id, BattleSide.Defender, hitpoints: 10);
+
+        BattleEngine engine = new TestBattleEngineBuilder()
+            .WithDefinition(thiefDefinition)
+            .WithDefinition(allyDefinition)
+            .WithDefinition(defenderDefinition)
+            .WithAttacker(thief, GridPosition.FrontBottom)
+            .WithAttacker(ally, GridPosition.FrontTop)
+            .WithDefender(defender, GridPosition.FrontBottom)
+            .Build();
+
+        engine.CheckCommand(new BattleAttackCommand(thief.Id, new BattleAttackUnitTarget(defender.Id)), [
+            new BattleUnitAttackEvent(thief.Id, new BattleAttackUnitTarget(defender.Id), [new UnitAttackDefinitionId("thief")]),
+            new BattleUnitAttackedEvent(thief.Id, defender.Id, new UnitAttackDefinitionId("thief")),
+            new BattleUnitAttackHitEvent(thief.Id, defender.Id, new UnitAttackDefinitionId("thief"), 10),
+            new BattleUnitDiedEvent(defender.Id),
+            new BattleUnitExperienceGainedEvent(ally.Id, 5),
+            new BattleUnitTurnEndingEvent(thief.Id),
+            new BattleRoundEndedEvent(),
+            new BattleEndedEvent(BattleSide.Attacker),
+            new BattleUnitExperienceGainedEvent(ally.Id, 5)
+        ]);
+
+        UnitGrid<BattleUnit> expectedAttackerGrid = new UnitGrid<BattleUnit>.Builder()
+            .Place(thief, GridPosition.FrontBottom, false)
+            .Place(ally with { ExperienceGained = 5 }, GridPosition.FrontTop, false)
+            .Build();
+        UnitGrid<BattleUnit> expectedDefenderGrid = new UnitGrid<BattleUnit>.Builder()
+            .Place(defender with { Hitpoints = 0 }, GridPosition.FrontBottom, false)
+            .Build();
+
+        Assert.That(engine.State, Is.EqualTo(new BattleState(
+            expectedAttackerGrid,
+            expectedDefenderGrid,
+            new BattleUnitTurn(thief.Id, BattleUnitTurnType.Normal),
+            [new BattleUnitTurn(ally.Id, BattleUnitTurnType.Normal)],
+            [],
+            [],
+            BattleRound.Normal(1),
+            new BattleOutcome(BattleSide.Attacker),
+            BattleModifiers.None,
+            TestHelpers.SimpleBattleInfo())));
+    }
 }

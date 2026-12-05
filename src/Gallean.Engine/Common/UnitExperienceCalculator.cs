@@ -39,7 +39,7 @@ internal static class UnitExperienceCalculator
         return category switch
         {
             UnitCategory.Soldier => true,
-            UnitCategory.Thief => true,
+            UnitCategory.Thief => false,
             UnitCategory.Leader => true,
             UnitCategory.Summon => false,
             UnitCategory.Illusion => false,
