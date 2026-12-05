@@ -2046,8 +2046,7 @@ public static class ScenarioLoader
 
         foreach (Db.ScenarioStackTemplate template in scenarioDb.ScenarioStackTemplatesByScenario[scenarioId])
         {
-            UnitName? leaderName = LoadUnitName(templateNames, template.Id);
-            UnitGrid<ScenarioStackTemplateUnit> units = LoadStackTemplateUnits(template, templateModifiers[template.Id], leaderName, definitions, globals);
+            UnitGrid<ScenarioStackTemplateUnit> units = LoadStackTemplateUnits(template, templateModifiers[template.Id], templateNames, definitions, globals);
 
             WorldStackDirection? direction = null;
             if (template.UseFacing)
@@ -2071,7 +2070,7 @@ public static class ScenarioLoader
     private static UnitGrid<ScenarioStackTemplateUnit> LoadStackTemplateUnits(
         Db.ScenarioStackTemplate template,
         IEnumerable<Db.ScenarioStackTemplateModifier> templateModifiers,
-        UnitName? leaderName,
+        ILookup<Db.Id, Db.TextScenario> templateNames,
         IGameDefinitionProvider definitions,
         GlobalVariables globals)
     {
@@ -2102,7 +2101,7 @@ public static class ScenarioLoader
                     ImmutableArray<UnitModifier> modifiers = LoadStackTemplateUnitModifiers(modifiersByPosition[position], definitions);
                     int level = unitLevels[unitIndex];
                     int hitpoints = UnitStatsCalculator.GetStats(definition, level, modifiers, definitions, globals).MaxHitpoints;
-                    UnitName? name = unitIndex == leaderIndex ? leaderName : null;
+                    UnitName? name = unitIndex == leaderIndex ? LoadUnitName(templateNames, template.Id, definition) : null;
                     ScenarioStackTemplateUnit templateUnit = new(definitionId, hitpoints, level, modifiers, name);
 
                     builder.Place(templateUnit, gridPosition, definition.IsLarge);
@@ -2634,7 +2633,7 @@ public static class ScenarioLoader
             scenarioUnit.Xp,
             scenarioUnit.Level,
             LoadUnitModifiers(unitId.Value, scenarioUnitModifiers, definitions),
-            LoadUnitName(unitNamesByUnit, unitId.Value),
+            LoadUnitName(unitNamesByUnit, unitId.Value, definition),
             IsTypeLocked: false);
 
         if (position < 0 || position > 5)
@@ -2648,13 +2647,16 @@ public static class ScenarioLoader
         return true;
     }
 
-    private static UnitName? LoadUnitName(ILookup<Db.Id, Db.TextScenario> unitNamesByUnit, Db.Id unitId)
+    private static UnitName? LoadUnitName(ILookup<Db.Id, Db.TextScenario> unitNamesByUnit, Db.Id unitId, UnitDefinition definition)
     {
-        foreach (Db.TextScenario text in unitNamesByUnit[unitId])
+        if (definition.Category is UnitCategory.Leader or UnitCategory.NeutralLeader)
         {
-            if (!string.IsNullOrEmpty(text.Text))
+            foreach (Db.TextScenario text in unitNamesByUnit[unitId])
             {
-                return new ScenarioUnitName(ScenarioTextId.MakeInternal(text.IdObject, text.IdString, text.SeqNum));
+                if (!string.IsNullOrEmpty(text.Text))
+                {
+                    return new ScenarioUnitName(ScenarioTextId.MakeInternal(text.IdObject, text.IdString, text.SeqNum));
+                }
             }
         }
 
