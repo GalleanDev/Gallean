@@ -138,7 +138,7 @@ public sealed class WorldEngineAiVitalStackTests
     }
 
     [Test]
-    public void UnsafeOrderedAttackTest()
+    public void OrderedAttackTest()
     {
         WorldMap map = TestHelpers.SimpleMap(3, 1);
 
@@ -167,7 +167,7 @@ public sealed class WorldEngineAiVitalStackTests
 
         TestWorldAiRunner runner = new(session, engine);
 
-        Assert.That(TestWorldAiTraceFormatter.Format(runner.PlayTurn()), Is.Empty);
+        Assert.That(TestWorldAiTraceFormatter.Format(runner.PlayTurn()), Is.EqualTo(["[P2 500] Move Vital -> (1, 0) (Attacker wins)"]));
     }
 
     [Test]
@@ -354,5 +354,43 @@ public sealed class WorldEngineAiVitalStackTests
         TestWorldAiRunner runner = new(session, engine);
 
         Assert.That(TestWorldAiTraceFormatter.Format(runner.PlayTurn()), Is.EqualTo(["[P1 1000] Move Vital -> (3, 0)"]));
+    }
+
+    [Test]
+    public void SecureCityTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(8, 6);
+
+        UnitDefinition main = Leader("main", hitpoints: 100, damage: 50);
+        UnitDefinition rival = Leader("rival", hitpoints: 100, damage: 50);
+
+        WorldPlayer player1 = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map);
+        WorldPlayer player2 = TestHelpers.SimplePlayer(new WorldPlayerId(2), WorldRace.Heretic, map);
+
+        WorldCapital capital = TestHelpers.SimpleCapital(
+            new WorldFortificationId("Capital"),
+            player2.Id,
+            new WorldPosition(6, 4),
+            new UnitGrid<WorldUnit>.Builder().Place(TestHelpers.SimpleUnit(new WorldUnitId("rivalLeader"), rival), GridPosition.FrontBottom, false).Build());
+
+        WorldStack vitalStack = LeaderStack(new WorldUnitId("vitalLeader"), "Vital", player1.Id, new WorldPosition(4, 5), main, new WorldStackOrder.SecureCity(capital.Id));
+
+        (GameSession session, IEngineContext engine) = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(main)
+            .WithDefinition(rival)
+            .WithDefinition(TestHelpers.SimpleLord(player1.LordId, player1.Race, LordCategory.Warrior))
+            .WithPlayer(player1)
+            .WithDefinition(TestHelpers.SimpleLord(player2.LordId, player2.Race, LordCategory.Warrior))
+            .WithPlayer(player2)
+            .WithSubrace(TestHelpers.NeutralSubrace)
+            .WithCapital(capital)
+            .WithStack(vitalStack)
+            .WithScenarioEvent(DefeatEvent(vitalStack.Id, player2.Id, enabled: true))
+            .BuildSession();
+
+        TestWorldAiRunner runner = new(session, engine);
+
+        Assert.That(TestWorldAiTraceFormatter.Format(runner.PlayTurn()), Is.EqualTo(["[P2 500] Move Vital -> (6, 4) (Attacker wins)"]));
     }
 }

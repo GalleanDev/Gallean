@@ -322,8 +322,7 @@ internal sealed partial class WorldAiPlanner
                 Considerations.PowerRatio(battle.Power),
                 Considerations.Progress(estimate),
                 Considerations.ScenarioObjective(context, battle.Target),
-                Considerations.ScenarioBlockedTarget(context, battle.BattleTarget),
-                Considerations.Survival(Context.Estimator, context, battle)
+                Considerations.ScenarioBlockedTarget(context, battle.BattleTarget)
             ]);
         }
 
