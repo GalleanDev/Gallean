@@ -4,7 +4,7 @@ using NAudio.Wave.SampleProviders;
 
 namespace Gallean.Client;
 
-internal static class SoundDecoder
+internal static partial class SoundDecoder
 {
     public sealed class SampleProvider(ISampleProvider samples, IDisposable source, VorbisSampleProvider decoder) : ISampleProvider, IDisposable
     {

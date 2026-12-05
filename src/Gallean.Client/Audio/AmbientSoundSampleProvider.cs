@@ -6,14 +6,14 @@ internal sealed class AmbientSoundSampleProvider : ISampleProvider, IAmbientAudi
 {
     private static readonly TimeSpan FadeDuration = TimeSpan.FromMilliseconds(250);
 
-    private readonly MusicQueueSampleProvider source;
+    private readonly SoundLoopSampleProvider source;
     private readonly float gainPerFrame;
     private volatile float targetLeftGain;
     private volatile float targetRightGain;
     private float leftGain;
     private float rightGain;
 
-    public AmbientSoundSampleProvider(MusicQueueSampleProvider source, float volume, float pan)
+    public AmbientSoundSampleProvider(SoundLoopSampleProvider source, float volume, float pan)
     {
         this.source = source;
 

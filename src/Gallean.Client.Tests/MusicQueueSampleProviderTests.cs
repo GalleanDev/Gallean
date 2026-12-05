@@ -3,7 +3,7 @@ namespace Gallean.Client.Tests;
 public sealed class MusicQueueSampleProviderTests
 {
     [Test]
-    public void LoopingTest()
+    public void LoopTest()
     {
         AssetSoundKey first = new AssetSoundKey.MenuMusic();
         AssetSoundKey second = new AssetSoundKey.BattleMusic(0);
