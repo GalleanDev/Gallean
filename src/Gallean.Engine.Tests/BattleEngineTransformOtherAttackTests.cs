@@ -694,6 +694,7 @@ public sealed class BattleEngineTransformOtherAttackTests
             new BattleRoundEndedEvent(),
             new BattleUnitTransformRestoredEvent(transformed.Id, BattleTransformType.Transform, originalDefinition.Id, 0, 100),
             new BattleEndedEvent(BattleSide.Defender),
+            new BattleUnitExperienceGainedEvent(summoner.Id, 1),
             new BattleUnitExperienceGainedEvent(banshee.Id, 1)
         ]);
 
@@ -708,7 +709,7 @@ public sealed class BattleEngineTransformOtherAttackTests
             engine.State with
             {
                 AttackerGrid = new UnitGrid<BattleUnit>.Builder()
-                    .Place(summoner with { StatusEffects = [new BattleRetreatedStatusEffect()] }, GridPosition.FrontBottom, false)
+                    .Place(summoner with { ExperienceGained = 1, StatusEffects = [new BattleRetreatedStatusEffect()] }, GridPosition.FrontBottom, false)
                     .Place(restored, GridPosition.FrontCenter, false)
                     .Build(),
                 DefenderGrid = new UnitGrid<BattleUnit>.Builder()

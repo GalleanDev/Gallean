@@ -8,22 +8,16 @@ internal partial class BattleEngine
         {
             return EventRuleResult<BattleEvent>.Append(
             [
-                .. ProcessSide(state, BattleSide.Attacker, ev.WinningSide == BattleSide.Attacker),
-                .. ProcessSide(state, BattleSide.Defender, ev.WinningSide == BattleSide.Defender)
+                .. ProcessSide(state, BattleSide.Attacker),
+                .. ProcessSide(state, BattleSide.Defender)
             ]);
         }
 
-        private IEnumerable<BattleEvent> ProcessSide(BattleState state, BattleSide side, bool isWinner)
+        private IEnumerable<BattleEvent> ProcessSide(BattleState state, BattleSide side)
         {
             UnitGrid<BattleUnit> grid = state.GetGrid(side);
             int sideBonusPercent = state.Modifiers.GetModifiers(side).ExperiencePercent;
-
-            int leaderBonusPercent = 0;
-
-            if (isWinner)
-            {
-                leaderBonusPercent = GetExperienceBonusPercent(state, grid);
-            }
+            int leaderBonusPercent = GetExperienceBonusPercent(state, grid);
 
             foreach ((BattleUnit unit, _) in grid.GetUnits())
             {
@@ -33,31 +27,20 @@ internal partial class BattleEngine
                     unit.IsAlive &&
                     !unitExperience.IsMaxLevel)
                 {
-                    int experience = GetExperienceGained(unit, isWinner, leaderBonusPercent, sideBonusPercent);
+                    int experience = GetExperienceGained(unit, leaderBonusPercent, sideBonusPercent);
 
-                    if (experience > 0)
-                    {
-                        yield return CreateExperienceGainedEvent(unit, unitExperience, experience);
-                    }
+                    yield return CreateExperienceGainedEvent(unit, unitExperience, experience);
                 }
             }
         }
 
-        private static int GetExperienceGained(BattleUnit unit, bool isWinner, int leaderBonusPercent, int sideBonusPercent)
+        private static int GetExperienceGained(BattleUnit unit, int leaderBonusPercent, int sideBonusPercent)
         {
             int experience = unit.ExperienceGained;
+            experience += experience * leaderBonusPercent / 100;
+            experience += experience * sideBonusPercent / 100;
 
-            if (isWinner && unit.IsActive())
-            {
-                experience += experience * leaderBonusPercent / 100;
-                experience += experience * sideBonusPercent / 100;
-
-                return Math.Max(1, experience);
-            }
-            else
-            {
-                return experience;
-            }
+            return Math.Max(1, experience);
         }
 
         private BattleEvent CreateExperienceGainedEvent(BattleUnit unit, UnitExperience unitExperience, int experience)

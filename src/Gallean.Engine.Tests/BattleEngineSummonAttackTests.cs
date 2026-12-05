@@ -1287,12 +1287,13 @@ public sealed class BattleEngineSummonAttackTests
             new BattleUnitUnsummonedEvent(summonId),
             new BattleRoundEndedEvent(),
             new BattleEndedEvent(BattleSide.Defender),
+            new BattleUnitExperienceGainedEvent(summoner.Id, 1),
             new BattleUnitExperienceGainedEvent(defender.Id, 1)
         ]);
 
         Assert.That(engine.State, Is.EqualTo(new BattleState(
             AttackerGrid: new UnitGrid<BattleUnit>.Builder()
-                .Place(summoner with { StatusEffects = [new BattleRetreatedStatusEffect()] }, GridPosition.FrontBottom, false)
+                .Place(summoner with { ExperienceGained = 1, StatusEffects = [new BattleRetreatedStatusEffect()] }, GridPosition.FrontBottom, false)
                 .Build(),
             DefenderGrid: new UnitGrid<BattleUnit>.Builder()
                 .Place(defender with { ExperienceGained = 1 }, GridPosition.FrontBottom, false)

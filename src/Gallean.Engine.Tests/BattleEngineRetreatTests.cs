@@ -65,11 +65,12 @@ public sealed class BattleEngineRetreatTests
             new BattleUnitTurnEndingEvent(retreating.Id),
             new BattleRoundEndedEvent(),
             new BattleEndedEvent(BattleSide.Defender),
+            new BattleUnitExperienceGainedEvent(retreating.Id, 1),
             new BattleUnitExperienceGainedEvent(enemy.Id, 1)
         ]);
 
         BattleState expected = engine.State
-                .WithUnit(retreating with { StatusEffects = [new BattleRetreatedStatusEffect()] })
+                .WithUnit(retreating with { ExperienceGained = 1, StatusEffects = [new BattleRetreatedStatusEffect()] })
                 .WithUnit(enemy with { ExperienceGained = 1 })
             with
             {
@@ -115,11 +116,12 @@ public sealed class BattleEngineRetreatTests
             new BattleUnitTurnEndingEvent(retreating.Id),
             new BattleRoundEndedEvent(),
             new BattleEndedEvent(BattleSide.Defender),
+            new BattleUnitExperienceGainedEvent(retreating.Id, 1),
             new BattleUnitExperienceGainedEvent(enemy.Id, 1)
         ]);
 
         BattleState expected = engine.State
-                .WithUnit(retreating with { Hitpoints = 96, StatusEffects = [new BattleRetreatedStatusEffect()] })
+                .WithUnit(retreating with { Hitpoints = 96, ExperienceGained = 1, StatusEffects = [new BattleRetreatedStatusEffect()] })
                 .WithUnit(enemy with { ExperienceGained = 1 })
             with
             {
@@ -251,11 +253,12 @@ public sealed class BattleEngineRetreatTests
             new BattleUnitTurnEndingEvent(retreating.Id),
             new BattleRoundEndedEvent(),
             new BattleEndedEvent(BattleSide.Defender),
+            new BattleUnitExperienceGainedEvent(retreating.Id, 1),
             new BattleUnitExperienceGainedEvent(enemy.Id, 1)
         ]);
 
         BattleState expected = engine.State
-                .WithUnit(retreating with { Hitpoints = 80, StatusEffects = [new BattleRetreatedStatusEffect()] })
+                .WithUnit(retreating with { Hitpoints = 80, ExperienceGained = 1, StatusEffects = [new BattleRetreatedStatusEffect()] })
             with
             {
                 CurrentRound = BattleRound.Normal(2),
@@ -333,11 +336,12 @@ public sealed class BattleEngineRetreatTests
             new BattleUnitTurnEndingEvent(retreating.Id),
             new BattleRoundEndedEvent(),
             new BattleEndedEvent(BattleSide.Defender),
+            new BattleUnitExperienceGainedEvent(retreating.Id, 1),
             new BattleUnitExperienceGainedEvent(enemy.Id, 1)
         ]);
 
         BattleState expected = engine.State
-                .WithUnit(retreating with { StatusEffects = [new BattleRetreatedStatusEffect()] })
+                .WithUnit(retreating with { ExperienceGained = 1, StatusEffects = [new BattleRetreatedStatusEffect()] })
             with
             {
                 Outcome = new BattleOutcome(BattleSide.Defender)
@@ -520,6 +524,7 @@ public sealed class BattleEngineRetreatTests
             new BattleUnitTurnEndingEvent(retreating.Id),
             new BattleRoundEndedEvent(),
             new BattleEndedEvent(BattleSide.Defender),
+            new BattleUnitExperienceGainedEvent(retreating.Id, 1),
             new BattleUnitExperienceGainedEvent(enemy.Id, 1)
         ]);
     }

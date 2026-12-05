@@ -543,4 +543,64 @@ public sealed class BattleEngineExperienceTests
             BattleModifiers.None,
             TestHelpers.SimpleBattleInfo())));
     }
+
+    [Test]
+    public void RetreatedLeaderTest()
+    {
+        UnitDefinition leaderDefinition = Fighter("leader", maxHitpoints: 100, initiative: 50, damage: 10, experienceNextLevel: 1000, experienceKilled: 0) with
+        {
+            Category = UnitCategory.Leader,
+            LeaderCategory = UnitLeaderCategory.Fighter,
+            Leadership = 6,
+            LeaderAbilities = LeaderAbility.WeaponMaster
+        };
+        UnitDefinition enemyDefinition = Fighter("enemy", maxHitpoints: 100, initiative: 30, damage: 20, experienceNextLevel: 1000, experienceKilled: 0);
+
+        BattleUnit leader = new(new BattleUnitId(0), null, leaderDefinition.Id, BattleSide.Attacker, 100, 3, 10, 1, [], [], null, [], null, false);
+        BattleUnit enemy = TestHelpers.SimpleBattleUnit(new BattleUnitId(1), null, enemyDefinition.Id, BattleSide.Defender, hitpoints: 100);
+
+        BattleEngine engine = new TestBattleEngineBuilder()
+            .WithDefinition(leaderDefinition)
+            .WithDefinition(enemyDefinition)
+            .WithModifiers(new BattleModifiers(new BattleSideModifiers(ExperiencePercent: 20, AccuracyBonus: 0, RandomDamageBonus: 0, CanRetreat: true), BattleSideModifiers.None))
+            .WithAttacker(leader, GridPosition.FrontBottom)
+            .WithDefender(enemy, GridPosition.FrontBottom)
+            .Build();
+
+        _ = engine.DispatchCommand(new BattleRetreatCommand(leader.Id));
+
+        engine.CheckCommand(new BattleSkipCommand(enemy.Id), [
+            new BattleUnitTurnSkippedEvent(enemy.Id),
+            new BattleUnitTurnEndingEvent(enemy.Id),
+            new BattleUnitTurnEndedEvent(enemy.Id),
+            new BattleRoundEndedEvent(),
+            new BattleRoundStartedEvent(BattleRound.Normal(2), [new BattleUnitTurn(leader.Id, BattleUnitTurnType.Normal), new BattleUnitTurn(enemy.Id, BattleUnitTurnType.Normal)]),
+            new BattleUnitTurnStartedEvent(new BattleUnitTurn(leader.Id, BattleUnitTurnType.Normal)),
+            new BattleUnitRetreatedEvent(leader.Id),
+            new BattleUnitTurnEndingEvent(leader.Id),
+            new BattleRoundEndedEvent(),
+            new BattleEndedEvent(BattleSide.Defender),
+            new BattleUnitExperienceGainedEvent(leader.Id, 14),
+            new BattleUnitExperienceGainedEvent(enemy.Id, 1)
+        ]);
+
+        UnitGrid<BattleUnit> expectedAttackerGrid = new UnitGrid<BattleUnit>.Builder()
+            .Place(leader with { ExperienceGained = 14, StatusEffects = [new BattleRetreatedStatusEffect()] }, GridPosition.FrontBottom, false)
+            .Build();
+        UnitGrid<BattleUnit> expectedDefenderGrid = new UnitGrid<BattleUnit>.Builder()
+            .Place(enemy with { ExperienceGained = 1 }, GridPosition.FrontBottom, false)
+            .Build();
+
+        Assert.That(engine.State, Is.EqualTo(new BattleState(
+            expectedAttackerGrid,
+            expectedDefenderGrid,
+            new BattleUnitTurn(leader.Id, BattleUnitTurnType.Normal),
+            [new BattleUnitTurn(enemy.Id, BattleUnitTurnType.Normal)],
+            [],
+            [],
+            BattleRound.Normal(2),
+            new BattleOutcome(BattleSide.Defender),
+            new BattleModifiers(new BattleSideModifiers(ExperiencePercent: 20, AccuracyBonus: 0, RandomDamageBonus: 0, CanRetreat: true), BattleSideModifiers.None),
+            TestHelpers.SimpleBattleInfo())));
+    }
 }

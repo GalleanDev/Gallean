@@ -45,11 +45,12 @@ public sealed class BattleEngineFearAttackTests
             new BattleUnitTurnEndingEvent(warrior.Id),
             new BattleRoundEndedEvent(),
             new BattleEndedEvent(BattleSide.Defender),
+            new BattleUnitExperienceGainedEvent(warrior.Id, 1),
             new BattleUnitExperienceGainedEvent(banshee.Id, 1)
         ]);
 
         BattleState expected = engine.State
-                .WithUnit(warrior with { StatusEffects = [new BattleRetreatedStatusEffect()] })
+                .WithUnit(warrior with { ExperienceGained = 1, StatusEffects = [new BattleRetreatedStatusEffect()] })
                 .WithUnit(banshee with { Hitpoints = 95, ExperienceGained = 1 })
             with
             {
@@ -88,11 +89,12 @@ public sealed class BattleEngineFearAttackTests
             new BattleUnitTurnEndingEvent(golem.Id),
             new BattleRoundEndedEvent(),
             new BattleEndedEvent(BattleSide.Attacker),
-            new BattleUnitExperienceGainedEvent(dreadlord.Id, 1)
+            new BattleUnitExperienceGainedEvent(dreadlord.Id, 1),
+            new BattleUnitExperienceGainedEvent(golem.Id, 1)
         ]);
 
         BattleState expected = engine.State
-                .WithUnit(golem with { StatusEffects = [new BattleRetreatedStatusEffect()] })
+                .WithUnit(golem with { ExperienceGained = 1, StatusEffects = [new BattleRetreatedStatusEffect()] })
                 .WithUnit(dreadlord with { ExperienceGained = 1 })
             with
             {
