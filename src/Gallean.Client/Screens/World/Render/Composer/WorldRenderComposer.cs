@@ -75,6 +75,7 @@ internal sealed partial class WorldRenderComposer(
         {
             reach = BuildReachOverlay(request, animatedStackId);
             highlights.AddRange(BuildCursorHighlights(request, plan, stacks, fortifications, animatedStackId));
+            highlights.AddRange(BuildObjectHighlights(request, plan, mapObjects, stacks, highlights));
         }
 
         HighlightOverlay highlightOverlay = new(highlights);
@@ -460,6 +461,66 @@ internal sealed partial class WorldRenderComposer(
 
             return null;
         }
+    }
+
+    private static IReadOnlyList<Highlight> BuildObjectHighlights(
+        WorldRenderRequest request,
+        WorldPlan plan,
+        IReadOnlyList<MapObject> mapObjects,
+        IReadOnlyList<MapObject> stacks,
+        IReadOnlyList<Highlight> otherHighlights)
+    {
+        List<Highlight> highlights = [];
+
+        if (request.ObjectHighlightEnabled)
+        {
+            IReadOnlyList<MapObject> items = [.. mapObjects, .. stacks];
+
+            foreach (MapObject item in items)
+            {
+                if (HasObjectHighlight(item, plan) && !IsHighlighted(item))
+                {
+                    highlights.Add(new Highlight(item, Theme.World.Highlight.ObjectColor));
+                }
+            }
+        }
+
+        return highlights;
+
+        bool IsHighlighted(MapObject item)
+        {
+            foreach (Highlight highlight in otherHighlights)
+            {
+                if (highlight.Target == item)
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+    }
+
+    private static bool HasObjectHighlight(MapObject item, WorldPlan plan)
+    {
+        return item switch
+        {
+            Fortification fortification => !plan.IsObstacleAt(fortification.Position),
+            Site => true,
+            ResourceNode => true,
+            Bag => true,
+            Stack => true,
+            CityShield => true,
+            MapTileFeature => false,
+            Landmark => false,
+            ObjectShadow => false,
+            Mountain => false,
+            MountainCloud => false,
+            LocationBanner => false,
+            RuinBanner => false,
+            Rod => false,
+            Tomb => false
+        };
     }
 
     private static ReachOverlay? BuildReachOverlay(WorldRenderRequest request, WorldStackId? animatedStackId)

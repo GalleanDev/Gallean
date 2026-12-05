@@ -263,17 +263,24 @@ internal sealed partial class WorldVisual : AbstractAnimatedVisual
     {
         pressedKeys.Add(e.Key);
         UpdateAlternatePathing();
+        UpdateObjectHighlight();
     }
 
     private void OnTopLevelKeyUp(object? sender, KeyEventArgs e)
     {
         pressedKeys.Remove(e.Key);
         UpdateAlternatePathing();
+        UpdateObjectHighlight();
     }
 
     private void UpdateAlternatePathing()
     {
         ViewModel.UpdateAlternatePathing(pressedKeys.Contains(Key.LeftCtrl) || pressedKeys.Contains(Key.RightCtrl));
+    }
+
+    private void UpdateObjectHighlight()
+    {
+        ViewModel.UpdateObjectHighlight(pressedKeys.Contains(Key.LeftAlt) || pressedKeys.Contains(Key.RightAlt));
     }
 
     private void OnLostFocus(object? sender, RoutedEventArgs e)
@@ -293,6 +300,7 @@ internal sealed partial class WorldVisual : AbstractAnimatedVisual
         panAnchor = null;
 
         ViewModel.UpdateAlternatePathing(false);
+        ViewModel.UpdateObjectHighlight(false);
         ViewModel.HidePositionInfo();
     }
 

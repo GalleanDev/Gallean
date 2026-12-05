@@ -16,7 +16,8 @@ public sealed class WorldRenderComposerTests
             FogEnabled: fogEnabled,
             Animation: null,
             IsPlayingEvent: false,
-            ReachHighlightEnabled: true);
+            ReachHighlightEnabled: true,
+            ObjectHighlightEnabled: false);
     }
 
     private static WorldRenderState Compose(
@@ -5034,5 +5035,147 @@ public sealed class WorldRenderComposerTests
         WorldRenderState renderState = Compose(state, definitions, fogEnabled: true, cursor: cursor);
 
         Assert.That(renderState.Reach, Is.EqualTo(new ReachOverlay([new WorldPosition(1, 0), new WorldPosition(2, 0), new WorldPosition(3, 0)])));
+    }
+
+    [Test]
+    public void ObjectHighlightTest()
+    {
+        UnitDefinition leader = TestHelpers.SimpleLeaderDefinition(
+            TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
+            movementPoints: 5, leadership: 5);
+        UnitDefinition guard = TestHelpers.SimpleUnitDefinition("guard", maxHitpoints: 100, initiative: 50, damage: 10);
+        IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder().AddUnit(leader).AddUnit(guard).Build();
+
+        WorldMap map = TestHelpers.SimpleMap(10, 6);
+
+        WorldPlayer human = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Human, map);
+
+        WorldStack stack = TestHelpers.SimpleStack(
+            new WorldStackId("s1"),
+            human.Id,
+            new WorldPosition(1, 1),
+            TestHelpers.StackUnitGrid(
+                definitions,
+                [(TestHelpers.SimpleUnit(new WorldUnitId("leader"), leader), GridPosition.FrontBottom)]),
+            movementPoints: 0);
+
+        WorldBag bag = new(
+            Id: new WorldBagId("b1"),
+            Position: new WorldPosition(0, 4),
+            Variant: new WorldObjectVariant(2),
+            Inventory: WorldInventory.Empty,
+            AiPriority: 3);
+
+        WorldResourceNode node = new(
+            Id: new WorldResourceNodeId("r1"),
+            Position: new WorldPosition(2, 4),
+            ResourceType: WorldResourceType.Gold,
+            AiPriority: 3);
+
+        WorldMageSite site = new(
+            Id: new WorldSiteId("ms1"),
+            Footprint: new WorldFootprint(new WorldPosition(4, 0), 3, 3),
+            Variant: new WorldObjectVariant(2),
+            TitleTextId: new ScenarioTextId("Title"),
+            GreetingTextId: new ScenarioTextId("Greeting"),
+            Spells: [],
+            VisitorIds: [],
+            AiPriority: 3);
+
+        WorldRuin ruin = new(
+            Id: new WorldFortificationId("ru1"),
+            NameTextId: new ScenarioTextId("Ruin"),
+            Footprint: new WorldFootprint(new WorldPosition(4, 3), 3, 3),
+            Variant: new WorldObjectVariant(1),
+            Garrison: TestHelpers.SingleUnitGrid(new WorldUnitId("guard"), guard),
+            Resources: WorldResourceSet.Empty,
+            Item: null,
+            LooterId: null,
+            AiPriority: 3);
+
+        WorldRuin lootedRuin = new(
+            Id: new WorldFortificationId("ru2"),
+            NameTextId: new ScenarioTextId("Ruin"),
+            Footprint: new WorldFootprint(new WorldPosition(7, 0), 3, 3),
+            Variant: new WorldObjectVariant(2),
+            Garrison: UnitGrid<WorldUnit>.Empty,
+            Resources: WorldResourceSet.Empty,
+            Item: null,
+            LooterId: human.Id,
+            AiPriority: 3);
+
+        WorldLandmark landmark = new(
+            Id: new WorldLandmarkId("lm1"),
+            DefinitionId: new WorldLandmarkDefinitionId("lmark1"),
+            Footprint: new WorldFootprint(new WorldPosition(7, 4), 2, 2));
+
+        WorldState state = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(leader)
+            .WithDefinition(guard)
+            .WithDefinition(TestHelpers.SimpleLord(human.LordId, human.Race, LordCategory.Warrior))
+            .WithPlayer(human)
+            .WithSubrace(TestHelpers.NeutralSubrace)
+            .WithStack(stack)
+            .WithBag(bag)
+            .WithResourceNode(node)
+            .WithSite(site)
+            .WithRuin(ruin)
+            .WithRuin(lootedRuin)
+            .WithLandmark(landmark)
+            .Build()
+            .State;
+
+        WorldRenderRequest request = new(
+            state,
+            human.Id,
+            Cursor: WorldCursor.Empty.SelectStack(stack.Id),
+            FogEnabled: false,
+            Animation: null,
+            IsPlayingEvent: false,
+            ReachHighlightEnabled: true,
+            ObjectHighlightEnabled: true);
+
+        WorldRenderState renderState = new WorldRenderComposer(definitions, GameScenarioProvider.Empty, new TestMetadataProviderBuilder().Build()).Compose(request);
+
+        Assert.That(renderState.Highlights, Is.EqualTo(new HighlightOverlay(
+        [
+            new Highlight(
+                new Stack(
+                    Position: new WorldPosition(1, 1),
+                    Depth: 1415,
+                    AssetKey: new AssetAnimationKey.StackUnit(new UnitDefinitionId("leader"), AssetAnimationKey.StackUnitPose.Stop, 7),
+                    ShadowKey: null,
+                    AuraKey: null,
+                    BannerKey: new AssetSpriteKey.StackBanner(TestHelpers.NeutralSubrace.BannerVariant.Value),
+                    Opacity: 1.0),
+                Theme.World.Highlight.ExhaustedColor),
+            new Highlight(
+                new Bag(
+                    Position: new WorldPosition(0, 4),
+                    Depth: 2441,
+                    AssetKey: new AssetSpriteKey.Bag(IsWater: false, 2)),
+                Theme.World.Highlight.ObjectColor),
+            new Highlight(
+                new Site(
+                    Position: new WorldPosition(6, 2),
+                    Depth: 3470,
+                    Footprint: site.Footprint,
+                    AssetKey: new AssetAnimationKey.Site(AssetAnimationKey.SiteType.Mage, 2)),
+                Theme.World.Highlight.ObjectColor),
+            new Highlight(
+                new ResourceNode(
+                    Position: new WorldPosition(2, 4),
+                    Depth: 3475,
+                    AssetKey: new AssetAnimationKey.Crystal(WorldResourceType.Gold)),
+                Theme.World.Highlight.ObjectColor),
+            new Highlight(
+                new Fortification(
+                    Position: new WorldPosition(6, 5),
+                    Depth: 5007,
+                    Footprint: ruin.Footprint,
+                    AssetKey: new AssetAnimationKey.Ruin(IsLooted: false, 1)),
+                Theme.World.Highlight.ObjectColor)
+        ])));
     }
 }

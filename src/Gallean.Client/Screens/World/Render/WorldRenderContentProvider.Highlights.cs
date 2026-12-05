@@ -87,8 +87,51 @@ internal sealed partial class WorldRenderContentProvider
                             Opacity: 1.0)
                     ];
 
+                case Site site:
+                    Animation siteAnimation = leases.Add(assets.GetRequiredAnimation(site.AssetKey)).Value;
+                    Point siteOrigin = Footprint.GetAnchor(site.Footprint);
+                    Point siteAnchor = Footprint.GetAnchor(site.Footprint, siteAnimation.Metadata);
+
+                    return
+                    [
+                        new DirectSprite.Animation(
+                            site.AssetKey,
+                            siteAnchor,
+                            site.Depth,
+                            GetFrameBounds(siteOrigin, siteAnimation.Metadata),
+                            Opacity: 1.0)
+                    ];
+
+                case ResourceNode resource:
+                    Animation resourceAnimation = leases.Add(assets.GetRequiredAnimation(resource.AssetKey)).Value;
+                    Point resourceCenter = WorldTransform.ToWorldPoint(resource.Position);
+
+                    return
+                    [
+                        new DirectSprite.Animation(
+                            resource.AssetKey,
+                            Tile.GetAnchor(resource.Position, resourceAnimation.Metadata),
+                            resource.Depth,
+                            GetFrameBounds(resourceCenter, resourceAnimation.Metadata),
+                            Opacity: 1.0)
+                    ];
+
+                case Bag bag:
+                    Sprite bagSprite = leases.Add(assets.GetRequiredSprite(bag.AssetKey)).Value;
+                    Point bagCenter = WorldTransform.ToWorldPoint(bag.Position);
+
+                    return
+                    [
+                        new DirectSprite.Sprite(
+                            bag.AssetKey,
+                            bagCenter,
+                            bag.Depth,
+                            GetSpriteBounds(bagCenter, bagSprite),
+                            Opacity: 1.0)
+                    ];
+
                 default:
-                    throw new ArgumentOutOfRangeException(nameof(target), target, "Only stacks, city shields and fortifications carry a highlight.");
+                    throw new ArgumentOutOfRangeException(nameof(target), target, null);
             }
         }
     }

@@ -30,7 +30,8 @@ public sealed class WorldScreenSnapshotWorkerTests
             FogEnabled: false,
             Animation: null,
             IsPlayingEvent: false,
-            ReachHighlightEnabled: true);
+            ReachHighlightEnabled: true,
+            ObjectHighlightEnabled: false);
     }
 
     [Test]

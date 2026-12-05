@@ -34,6 +34,7 @@ internal sealed partial class WorldScreenViewModel :
     private MusicQueue battleMusicQueue;
     private WorldCursor cursor = WorldCursor.Empty;
     private bool useAlternatePathing;
+    private bool objectHighlightEnabled;
     private ImmutableDictionary<WorldStackId, WorldPathDestination> stackDestinations = ImmutableDictionary<WorldStackId, WorldPathDestination>.Empty;
     private WorldPosition? infoTile;
     private WorldPosition? infoObject;
@@ -620,6 +621,15 @@ internal sealed partial class WorldScreenViewModel :
         {
             this.useAlternatePathing = useAlternatePathing;
             UpdateReachablePositions();
+        }
+    }
+
+    public void UpdateObjectHighlight(bool objectHighlightEnabled)
+    {
+        if (this.objectHighlightEnabled != objectHighlightEnabled)
+        {
+            this.objectHighlightEnabled = objectHighlightEnabled;
+            RefreshRenderRequest();
         }
     }
 
@@ -2333,7 +2343,8 @@ internal sealed partial class WorldScreenViewModel :
             FogEnabled,
             eventActionPlayer.ActiveAnimation,
             eventQueue.PlayingEntry is not null,
-            Game.Settings.ReachHighlight));
+            Game.Settings.ReachHighlight,
+            objectHighlightEnabled));
     }
 
     private void SetRenderRequest(WorldRenderRequest request)
