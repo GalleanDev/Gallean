@@ -158,7 +158,7 @@ internal sealed class ThiefActionResultScreenViewModel : AbstractScreenViewModel
             WorldThiefActionType.StealGold => Tr("{0} has stolen gold from you.", theirLordName),
             WorldThiefActionType.RiotCity => Tr("A riot has been provoked inside the city!"),
             WorldThiefActionType.StealMerchant or WorldThiefActionType.StealMage or WorldThiefActionType.SpyRuin =>
-                throw new ArgumentOutOfRangeException(nameof(type), type, "A thief action on a site or a ruin has no target player.")
+                throw new ArgumentOutOfRangeException(nameof(type), type, null)
         };
     }
 
