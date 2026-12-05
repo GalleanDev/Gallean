@@ -43,23 +43,31 @@ internal sealed class AudioPlayer : IAudioPlayer
         set => musicVolume.Volume = value;
     }
 
-    public void PlaySound(AssetSoundKey key)
+    public IAudioPlayback? PlaySound(AssetSoundKey key)
     {
         if (!output.IsOpen)
         {
-            return;
+            return null;
         }
 
         using AssetCache<Sound>.Lease? lease = assets.GetOptionalSound(key);
 
         if (lease is null)
         {
-            return;
+            return null;
         }
 
         Sound sound = lease;
+        SoundSampleProvider samples = SoundSampleProvider.Single(sound, sounds.WaveFormat);
 
-        TryAddMixerInput(sounds, SoundSampleProvider.Single(sound, sounds.WaveFormat));
+        if (TryAddMixerInput(sounds, samples))
+        {
+            return samples;
+        }
+        else
+        {
+            return null;
+        }
     }
 
     public IMusicPlayback? PlayMusic(MusicQueue queue, MusicPosition position)

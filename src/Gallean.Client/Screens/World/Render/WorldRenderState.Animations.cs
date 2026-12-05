@@ -9,6 +9,8 @@ internal sealed partial record WorldRenderState
     {
         public abstract TimeSpan Duration { get; }
 
+        public virtual bool StopsSoundOnCompletion => false;
+
         public abstract TResult Accept<TContext, TResult>(IWorldAnimationVisitor<TContext, TResult> visitor, TContext context);
 
         public virtual bool Continues(WorldAnimation previous)
@@ -35,6 +37,8 @@ internal sealed partial record WorldRenderState
         Color? Highlight) : WorldAnimation
     {
         public override TimeSpan Duration => Steps[^1].Start;
+
+        public override bool StopsSoundOnCompletion => true;
 
         public override TResult Accept<TContext, TResult>(IWorldAnimationVisitor<TContext, TResult> visitor, TContext context)
         {

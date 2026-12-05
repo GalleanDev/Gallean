@@ -12,8 +12,9 @@ public sealed class WorldAmbientSoundControllerTests
         public float SoundVolume { get; set; }
         public float MusicVolume { get; set; }
 
-        public void PlaySound(AssetSoundKey key)
+        public IAudioPlayback? PlaySound(AssetSoundKey key)
         {
+            return null;
         }
 
         public IMusicPlayback? PlayMusic(MusicQueue queue, MusicPosition position)

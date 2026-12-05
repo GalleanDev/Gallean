@@ -62,9 +62,11 @@ public sealed class GameViewModelTests
         public float SoundVolume { get; set; }
         public float MusicVolume { get; set; }
 
-        public void PlaySound(AssetSoundKey key)
+        public IAudioPlayback? PlaySound(AssetSoundKey key)
         {
             Actions.Add($"Sound:{key.CanonicalId}");
+
+            return null;
         }
 
         public IMusicPlayback? PlayMusic(MusicQueue queue, MusicPosition position)

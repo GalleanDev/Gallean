@@ -38,6 +38,7 @@ internal sealed partial class WorldVisual : AbstractAnimatedVisual
     private int lastFrameIndex = -1;
     private long lastFrameTimestamp;
     private WorldRenderState? lastWorldState;
+    private IAudioPlayback? animationSound;
 
     static WorldVisual()
     {
@@ -484,6 +485,9 @@ internal sealed partial class WorldVisual : AbstractAnimatedVisual
             {
                 if (animationPlayback.TryComplete(now))
                 {
+                    animationSound?.Stop();
+                    animationSound = null;
+
                     ViewModel.CompleteAnimation();
                 }
             }
@@ -689,7 +693,12 @@ internal sealed partial class WorldVisual : AbstractAnimatedVisual
         {
             if (animation.Accept(WorldAnimationSoundVisitor.Instance, Empty.Value) is { } soundKey)
             {
-                Audio.PlaySound(soundKey);
+                IAudioPlayback? playback = Audio.PlaySound(soundKey);
+
+                if (animation.StopsSoundOnCompletion)
+                {
+                    animationSound = playback;
+                }
             }
         }
     }
