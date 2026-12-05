@@ -20,6 +20,7 @@
           <local:IconVisual Moniker="{Binding Icon}"
                             Width="{Binding #Root.IconSize}"
                             Height="{Binding #Root.IconSize}"
+                            Margin="{Binding #Root.IconMargin}"
                             VerticalAlignment="Center" />
         </StackPanel>
       </DataTemplate>

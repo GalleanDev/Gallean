@@ -11,11 +11,14 @@ internal sealed partial class ResourceSetView : UserControl
     public ResourceSetView()
     {
         AvaloniaXamlLoader.Load(this);
-        UpdateIconSize();
+        UpdateIconLayout();
     }
 
     [GeneratedDirectProperty]
     public partial double IconSize { get; private set; }
+
+    [GeneratedDirectProperty]
+    public partial Thickness IconMargin { get; private set; }
 
     protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs e)
     {
@@ -23,12 +26,13 @@ internal sealed partial class ResourceSetView : UserControl
 
         if (e.Property == FontSizeProperty)
         {
-            UpdateIconSize();
+            UpdateIconLayout();
         }
     }
 
-    private void UpdateIconSize()
+    private void UpdateIconLayout()
     {
         IconSize = Math.Round(FontSize * IconScale);
+        IconMargin = new Thickness(0, -IconSize / 2.0);
     }
 }
