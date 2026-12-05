@@ -21,7 +21,6 @@
   </ItemGroup>
 
   <Import Project="..\..\Publish.targets" />
-  <!-- Native AOT targets run only in the per-runtime builds. -->
   <PropertyGroup Condition="'$(_PublishAllRuntimeIdentifiers)' == 'true'">
     <ILCompilerTargetsPath />
     <CreatePackage>false</CreatePackage>
