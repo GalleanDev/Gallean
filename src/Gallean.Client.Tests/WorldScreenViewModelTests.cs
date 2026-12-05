@@ -10683,4 +10683,61 @@ public sealed class WorldScreenViewModelTests
 
         Assert.That(world.CursorType, Is.EqualTo(AssetAnimationKey.CursorType.Default));
     }
+
+    [Test]
+    public async Task StackIdleResetTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(4, 4);
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Human, map);
+
+        UnitDefinition leaderDefinition = TestHelpers.SimpleLeaderDefinition(
+            TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
+            movementPoints: 20, leadership: 3);
+        IGameDefinitionProvider stackDefinitions = new TestGameDefinitionProviderBuilder()
+            .AddUnit(leaderDefinition)
+            .Build();
+
+        WorldStack stack = TestHelpers.SimpleStack(
+            new WorldStackId("Stack"),
+            player.Id,
+            new WorldPosition(1, 1),
+            TestHelpers.StackUnitGrid(
+                stackDefinitions,
+                [(TestHelpers.SimpleUnit(new WorldUnitId("leader"), leaderDefinition), GridPosition.FrontBottom)]),
+            movementPoints: 20);
+
+        (GameSession session, _) = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(leaderDefinition)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithSubrace(TestHelpers.NeutralSubrace)
+            .WithStack(stack)
+            .BuildSession();
+
+        GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
+        TestAudioPlayer audioPlayer = new();
+        GameViewModel gameViewModel = new TestGameViewModelBuilder().WithAudioPlayer(audioPlayer).Build();
+
+        WorldScreenViewModel world = new(gameModel, gameViewModel, new RandomProvider(0));
+        gameViewModel.ShowScreen(world);
+        world.CompleteGameStart();
+        await world.HandleMapClickAsync(new WorldPosition(1, 1), null, 1);
+        world.SelectStackItemCommand.Execute(stack.Id);
+        audioPlayer.Actions.Clear();
+        world.Update(TimeSpan.FromSeconds(59.0), TimeSpan.Zero);
+        world.UpdateHover(new WorldPosition(2, 0), null);
+        world.Update(TimeSpan.FromSeconds(59.0), TimeSpan.Zero);
+        world.UpdateHover(new WorldPosition(0, 2), null);
+        world.Update(TimeSpan.FromSeconds(59.0), TimeSpan.Zero);
+        world.UpdateHover(new WorldPosition(2, 2), null);
+        world.Update(TimeSpan.FromSeconds(59.0), TimeSpan.Zero);
+
+        Assert.That(audioPlayer.Actions, Is.Empty);
+
+        world.Update(TimeSpan.FromSeconds(180.0), TimeSpan.Zero);
+
+        Assert.That(audioPlayer.Actions, Is.EqualTo(["Sound:stack-unit-idle/leader/1"]));
+    }
 }

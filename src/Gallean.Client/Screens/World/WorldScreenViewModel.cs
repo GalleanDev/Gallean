@@ -40,7 +40,8 @@ internal sealed partial class WorldScreenViewModel :
     private WorldPosition? infoObject;
     private WorldStackId? infoStackId;
     private ScenarioTextId? objectiveTextId;
-    private TimeSpan stackIdleRemaining;
+    private TimeSpan stackIdleTimeout;
+    private TimeSpan stackIdleElapsed;
     private WorldRenderRequest? renderRequest;
     private ActiveMove? activeMove;
     private WorldStackId? hoveredStackItemId;
@@ -1057,6 +1058,7 @@ internal sealed partial class WorldScreenViewModel :
             bool pathChanged = newCursor.Path != cursor.Path;
 
             cursor = newCursor;
+            stackIdleElapsed = TimeSpan.Zero;
             ActionPromptText = newCursor.Action?.SelectionText;
             ActionPromptCost = newCursor.Action?.SelectionCost;
             HasSelectedAction = newCursor.Action is not null;
@@ -1303,9 +1305,10 @@ internal sealed partial class WorldScreenViewModel :
                 FocusCamera(value.Position, value.Duration);
             }
 
-            UpdateStackIdleTimer(delta);
             UpdateMove(animationElapsed);
         }
+
+        UpdateStackIdleTimer(delta);
     }
 
     private void UpdateMove(TimeSpan animationElapsed)
@@ -1326,9 +1329,16 @@ internal sealed partial class WorldScreenViewModel :
 
     private void UpdateStackIdleTimer(TimeSpan delta)
     {
-        stackIdleRemaining -= delta;
+        if (IsActive && !IsBusy)
+        {
+            stackIdleElapsed += delta;
+        }
+        else
+        {
+            stackIdleElapsed = TimeSpan.Zero;
+        }
 
-        if (stackIdleRemaining <= TimeSpan.Zero)
+        if (stackIdleElapsed >= stackIdleTimeout)
         {
             WorldStack? stack = ResolveSelectedStack();
 
@@ -1343,7 +1353,8 @@ internal sealed partial class WorldScreenViewModel :
 
     private void RestartStackIdleTimer()
     {
-        stackIdleRemaining = StackIdleDelay + (StackIdleInterval * random.NextDouble());
+        stackIdleTimeout = StackIdleDelay + (StackIdleInterval * random.NextDouble());
+        stackIdleElapsed = TimeSpan.Zero;
     }
 
     public void CompleteAnimation()
