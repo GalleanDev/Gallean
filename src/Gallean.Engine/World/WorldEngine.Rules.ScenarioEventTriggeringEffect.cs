@@ -515,6 +515,8 @@ internal partial class WorldEngine
                         }
                     }
 
+                    events.Add(new WorldScenarioUnfogEvent(effect.Location, playerId, effect.Reveal));
+
                     if (positions.Count > 0)
                     {
                         events.Add(CreateFogEvent(playerId, effect.Reveal, positions.ToImmutable()));

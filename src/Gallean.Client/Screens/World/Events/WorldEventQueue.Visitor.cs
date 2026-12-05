@@ -507,19 +507,6 @@ internal sealed partial class WorldEventQueue
             queue.Add(new Entry.ObjectiveChange(step.NewState, textId));
         }
 
-        foreach (ScenarioEventEffect effect in definition.Effects)
-        {
-            if (effect is ScenarioEventUnfogEffect { Reveal: true } unfog)
-            {
-                ScenarioLocationDefinition location = scenario.GetLocation(unfog.Location);
-
-                foreach (WorldPlayerId playerId in unfog.Players)
-                {
-                    queue.Add(new Entry.Unfog(step.NewState, location.Position, playerId));
-                }
-            }
-        }
-
         return Empty.Value;
     }
 
@@ -541,6 +528,15 @@ internal sealed partial class WorldEventQueue
         }
 
         queue.Add(new Entry.ScenarioPopup(step.NewState, [step.NewState.ScenarioState.Messages[^1]]));
+
+        return Empty.Value;
+    }
+
+    Empty IWorldEventVisitor<EngineStep<WorldState, WorldEvent>, Empty>.Visit(WorldScenarioUnfogEvent ev, EngineStep<WorldState, WorldEvent> step)
+    {
+        ScenarioLocationDefinition location = scenario.GetLocation(ev.Location);
+
+        queue.Add(new Entry.Unfog(step.NewState, location.Position, ev.PlayerId));
 
         return Empty.Value;
     }

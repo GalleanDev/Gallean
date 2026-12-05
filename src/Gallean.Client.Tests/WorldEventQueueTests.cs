@@ -1,4 +1,5 @@
 using System.Reactive.Subjects;
+using Gallean.Common;
 using Gallean.Configuration;
 using Gallean.Engine;
 using Gallean.Engine.Tests;
@@ -91,6 +92,42 @@ public sealed class WorldEventQueueTests
             state,
             state,
             new WorldFogRevealedEvent(playerId, []));
+    }
+
+    private static EngineStep<WorldState, WorldEvent> FogRevealed(WorldState state, WorldPlayerId playerId, WorldPosition position)
+    {
+        WorldPlayer player = state.Players[playerId];
+        ImmutableBitmap.Builder fog = player.FogOfWar.ToBuilder();
+        fog.Set(position.X, position.Y);
+
+        return new EngineStep<WorldState, WorldEvent>(
+            state,
+            state with { Players = state.Players.SetItem(playerId, player with { FogOfWar = fog.ToImmutable() }) },
+            new WorldFogRevealedEvent(playerId, [position]));
+    }
+
+    private static EngineStep<WorldState, WorldEvent> FogConcealed(WorldState state, WorldPlayerId playerId, WorldPosition position)
+    {
+        WorldPlayer player = state.Players[playerId];
+        ImmutableBitmap.Builder fog = player.FogOfWar.ToBuilder();
+        fog.Clear(position.X, position.Y);
+
+        return new EngineStep<WorldState, WorldEvent>(
+            state,
+            state with { Players = state.Players.SetItem(playerId, player with { FogOfWar = fog.ToImmutable() }) },
+            new WorldFogConcealedEvent(playerId, [position]));
+    }
+
+    private static EngineStep<WorldState, WorldEvent> ScenarioUnfog(
+        WorldState state,
+        ScenarioLocationId location,
+        WorldPlayerId playerId,
+        bool reveal)
+    {
+        return new EngineStep<WorldState, WorldEvent>(
+            state,
+            state,
+            new WorldScenarioUnfogEvent(location, playerId, reveal));
     }
 
     private static EngineStep<WorldState, WorldEvent> UpgradeGranted(WorldState state, WorldStackId stackId)
@@ -1582,7 +1619,10 @@ public sealed class WorldEventQueueTests
     public void ScenarioUnfogTest()
     {
         WorldMap map = TestHelpers.SimpleMap(3, 1);
-        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map);
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map) with
+        {
+            FogOfWar = TestHelpers.BuildFogOfWar(["..?"])
+        };
         WorldPlayer other = TestHelpers.SimplePlayer(new WorldPlayerId(2), WorldRace.Heretic, map);
 
         ScenarioLocationDefinition watchtower = new(
@@ -1597,21 +1637,6 @@ public sealed class WorldEventQueueTests
             new WorldPosition(0, 0),
             Radius: 1);
 
-        ScenarioEventDefinition scenarioEvent = new(
-            Id: new ScenarioEventId("Event1"),
-            AffectedRaces: [WorldRace.Undead],
-            VerifiedRaces: [WorldRace.Undead],
-            Conditions: [new ScenarioEventFrequencyCondition(1)],
-            Effects:
-            [
-                new ScenarioEventUnfogEffect(watchtower.Id, Reveal: true, Radius: null, [player.Id, other.Id]),
-                new ScenarioEventUnfogEffect(crypt.Id, Reveal: false, Radius: null, [player.Id])
-            ],
-            Enabled: true,
-            OccurOnce: true,
-            Chance: 100,
-            Order: 0);
-
         (GameSession session, IEngineContext engine) = new TestWorldEngineBuilder()
             .WithMap(map)
             .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
@@ -1620,28 +1645,37 @@ public sealed class WorldEventQueueTests
             .WithPlayer(other)
             .WithScenarioLocation(watchtower)
             .WithScenarioLocation(crypt)
-            .WithScenarioEvent(scenarioEvent)
             .BuildSession();
 
         WorldState state = session.World.State;
         Subject<EngineStep<WorldState, WorldEvent>> events = new();
         WorldEventQueue queue = new(engine.Scenario, events);
+        EngineStep<WorldState, WorldEvent> reveal = FogRevealed(state, player.Id, new WorldPosition(2, 0));
+        EngineStep<WorldState, WorldEvent> conceal = FogConcealed(reveal.NewState, player.Id, new WorldPosition(0, 0));
 
-        events.OnNext(new EngineStep<WorldState, WorldEvent>(
-            state,
-            state,
-            new WorldScenarioEventTriggeredEvent(scenarioEvent.Id, player.Id, new ScenarioEventTurnStartedTrigger(player.Id))));
+        events.OnNext(ScenarioUnfog(state, watchtower.Id, player.Id, reveal: true));
+        events.OnNext(reveal);
+        events.OnNext(ScenarioUnfog(reveal.NewState, watchtower.Id, other.Id, reveal: true));
+        events.OnNext(ScenarioUnfog(reveal.NewState, crypt.Id, player.Id, reveal: false));
+        events.OnNext(conceal);
 
         Entry playerEntry = Assert.NotNull(queue.PlayNext());
 
-        Assert.That(playerEntry, Is.EqualTo(new Entry.Unfog(state, new WorldPosition(2, 0), player.Id)));
+        Assert.That(playerEntry, Is.EqualTo(new Entry.Unfog(reveal.NewState, new WorldPosition(2, 0), player.Id)));
         Assert.That(playerEntry.GetFocusPosition(player.Id), Is.EqualTo(new WorldPosition(2, 0)));
 
         queue.Stop();
 
         Entry otherEntry = Assert.NotNull(queue.PlayNext());
 
-        Assert.That(otherEntry, Is.EqualTo(new Entry.Unfog(state, new WorldPosition(2, 0), other.Id)));
+        Assert.That(otherEntry, Is.EqualTo(new Entry.Unfog(reveal.NewState, new WorldPosition(2, 0), other.Id)));
+
+        queue.Stop();
+
+        Entry fogEntry = Assert.NotNull(queue.PlayNext());
+
+        Assert.That(fogEntry, Is.EqualTo(new Entry.Unfog(conceal.NewState, new WorldPosition(0, 0), player.Id)));
+        Assert.That(fogEntry.GetFocusPosition(player.Id), Is.EqualTo(new WorldPosition(0, 0)));
 
         queue.Stop();
 

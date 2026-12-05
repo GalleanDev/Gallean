@@ -3789,6 +3789,15 @@ public sealed class WorldScreenViewModelTests
         await gameModel.World.DispatchCommandAsync(new WorldMoveStackCommand(stack.Id, zone.Position, AvoidBattles: false));
 
         world.CompleteAnimation();
+
+        Assert.That(world.RenderRequest.Animation, Is.EqualTo(new WorldAnimationState.Pause(TimeSpan.FromSeconds(0.75))));
+        Assert.That(world.CameraFocus, Is.EqualTo(new WorldPosition(1, 2)));
+
+        world.CompleteAnimation();
+
+        Assert.That(world.RenderRequest.Animation, Is.EqualTo(new WorldAnimationState.Pause(TimeSpan.FromSeconds(0.25))));
+        Assert.That(world.CameraFocus, Is.EqualTo(new WorldPosition(6, 6)));
+
         world.CompleteAnimation();
 
         Assert.That(gameViewModel.TopScreen, Is.InstanceOf<ScenarioEventPopupViewModel>());
@@ -3797,13 +3806,8 @@ public sealed class WorldScreenViewModelTests
         gameViewModel.EscapeCommand.Execute(null);
 
         Assert.That(gameViewModel.TopScreen, Is.SameAs(world));
-        Assert.That(world.RenderRequest.Animation, Is.EqualTo(new WorldAnimationState.Pause(TimeSpan.FromSeconds(0.75))));
-        Assert.That(world.CameraFocus, Is.EqualTo(new WorldPosition(1, 2)));
-
-        world.CompleteAnimation();
-
         Assert.That(world.RenderRequest.Animation, Is.Null);
-        Assert.That(world.CameraFocus, Is.EqualTo(new WorldPosition(1, 2)));
+        Assert.That(world.CameraFocus, Is.EqualTo(new WorldPosition(6, 6)));
     }
 
     [Test]

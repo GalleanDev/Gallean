@@ -2213,6 +2213,7 @@ public sealed class WorldEngineScenarioEventEffectTests
             new WorldTurnStartedEvent(player.Id),
             new WorldTurnResourcesGeneratedEvent(player.Id, new WorldResourceSet(100, 0, 0, 25, 0, 0)),
             new WorldScenarioEventTriggeringEvent(scenarioEvent.Id, player.Id, new ScenarioEventTurnStartedTrigger(player.Id)),
+            new WorldScenarioUnfogEvent(zone.Id, player.Id, Reveal: true),
             new WorldFogRevealedEvent(player.Id, [
                 new WorldPosition(0, 0),
                 new WorldPosition(1, 0),
@@ -2279,6 +2280,7 @@ public sealed class WorldEngineScenarioEventEffectTests
             new WorldTurnStartedEvent(player.Id),
             new WorldTurnResourcesGeneratedEvent(player.Id, new WorldResourceSet(100, 0, 0, 25, 0, 0)),
             new WorldScenarioEventTriggeringEvent(scenarioEvent.Id, player.Id, new ScenarioEventTurnStartedTrigger(player.Id)),
+            new WorldScenarioUnfogEvent(zone.Id, player.Id, Reveal: true),
             new WorldFogRevealedEvent(player.Id, [new WorldPosition(2, 2)]),
             new WorldScenarioEventTriggeredEvent(scenarioEvent.Id, player.Id, new ScenarioEventTurnStartedTrigger(player.Id))
         ]);
@@ -2334,6 +2336,7 @@ public sealed class WorldEngineScenarioEventEffectTests
             new WorldTurnStartedEvent(player.Id),
             new WorldTurnResourcesGeneratedEvent(player.Id, new WorldResourceSet(100, 0, 0, 25, 0, 0)),
             new WorldScenarioEventTriggeringEvent(scenarioEvent.Id, player.Id, new ScenarioEventTurnStartedTrigger(player.Id)),
+            new WorldScenarioUnfogEvent(zone.Id, player.Id, Reveal: true),
             new WorldFogRevealedEvent(player.Id, [
                 new WorldPosition(0, 0),
                 new WorldPosition(1, 0),
@@ -2424,6 +2427,7 @@ public sealed class WorldEngineScenarioEventEffectTests
             new WorldTurnStartedEvent(triggerer.Id),
             new WorldTurnResourcesGeneratedEvent(triggerer.Id, new WorldResourceSet(100, 0, 0, 25, 0, 0)),
             new WorldScenarioEventTriggeringEvent(scenarioEvent.Id, triggerer.Id, new ScenarioEventTurnStartedTrigger(triggerer.Id)),
+            new WorldScenarioUnfogEvent(zone.Id, ally.Id, Reveal: true),
             new WorldFogRevealedEvent(ally.Id, [new WorldPosition(1, 1)]),
             new WorldScenarioEventTriggeredEvent(scenarioEvent.Id, triggerer.Id, new ScenarioEventTurnStartedTrigger(triggerer.Id))
         ]);
@@ -2473,6 +2477,7 @@ public sealed class WorldEngineScenarioEventEffectTests
             new WorldTurnStartedEvent(player.Id),
             new WorldTurnResourcesGeneratedEvent(player.Id, new WorldResourceSet(100, 0, 0, 25, 0, 0)),
             new WorldScenarioEventTriggeringEvent(scenarioEvent.Id, player.Id, new ScenarioEventTurnStartedTrigger(player.Id)),
+            new WorldScenarioUnfogEvent(zone.Id, player.Id, Reveal: true),
             new WorldScenarioEventTriggeredEvent(scenarioEvent.Id, player.Id, new ScenarioEventTurnStartedTrigger(player.Id))
         ]);
     }
@@ -2527,6 +2532,7 @@ public sealed class WorldEngineScenarioEventEffectTests
             new WorldStackMovementRestoredEvent(stack.Id, NewMovementPoints: 3),
             new WorldTurnResourcesGeneratedEvent(player.Id, new WorldResourceSet(100, 0, 0, 25, 0, 0)),
             new WorldScenarioEventTriggeringEvent(scenarioEvent.Id, player.Id, new ScenarioEventTurnStartedTrigger(player.Id)),
+            new WorldScenarioUnfogEvent(zone.Id, player.Id, Reveal: false),
             new WorldFogConcealedEvent(player.Id, [
                 new WorldPosition(2, 0),
                 new WorldPosition(3, 0),
@@ -2551,6 +2557,70 @@ public sealed class WorldEngineScenarioEventEffectTests
             "...??",
             "...??"
         ]));
+    }
+
+    [Test]
+    public void UnfogEffectBeforePopupTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(3, 3);
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Human, map) with
+        {
+            FogOfWar = TestHelpers.BuildFogOfWar([
+                "???",
+                "???",
+                "???"
+            ])
+        };
+
+        ScenarioLocationDefinition zone = new(new ScenarioLocationId("Zone1"), new ScenarioTextId("Watchtower"), new WorldPosition(1, 1), 0);
+        ScenarioEventPopupEffect popup = new(
+            new ScenarioTextId("The watchtower is in sight."),
+            ScenarioEventPopupAudience.Triggerer,
+            null,
+            IsPortraitLeft: false,
+            IsPortraitTriggerer: false);
+
+        ScenarioEventDefinition scenarioEvent = new(
+            new ScenarioEventId("Event1"),
+            [WorldRace.Human],
+            [WorldRace.Human],
+            [new ScenarioEventFrequencyCondition(1)],
+            [
+                new ScenarioEventUnfogEffect(zone.Id, Reveal: true, Radius: null, [player.Id]),
+                popup
+            ],
+            Enabled: true,
+            OccurOnce: true,
+            Chance: 100,
+            Order: 0);
+
+        WorldEngine engine = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithScenarioLocation(zone)
+            .WithScenarioEvent(scenarioEvent)
+            .Build();
+
+        engine.CheckCommand(new WorldStartGameCommand(), [
+            new WorldTurnStartingEvent(player.Id),
+            new WorldTurnStartedEvent(player.Id),
+            new WorldTurnResourcesGeneratedEvent(player.Id, new WorldResourceSet(100, 0, 0, 25, 0, 0)),
+            new WorldScenarioEventTriggeringEvent(scenarioEvent.Id, player.Id, new ScenarioEventTurnStartedTrigger(player.Id)),
+            new WorldScenarioUnfogEvent(zone.Id, player.Id, Reveal: true),
+            new WorldFogRevealedEvent(player.Id, [new WorldPosition(1, 1)]),
+            new WorldScenarioPopupEvent(
+                scenarioEvent.Id,
+                popup.TextId,
+                PortraitId: null,
+                PortraitName: null,
+                IsPortraitLeft: false,
+                player.Id,
+                TriggererPosition: null,
+                [player.Id]),
+            new WorldScenarioEventTriggeredEvent(scenarioEvent.Id, player.Id, new ScenarioEventTurnStartedTrigger(player.Id))
+        ]);
     }
 
     [Test]

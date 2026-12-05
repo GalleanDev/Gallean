@@ -55,6 +55,7 @@ public interface IWorldEventVisitor<in TContext, out TResult>
     TResult Visit(WorldRoundEndedEvent ev, TContext context);
     TResult Visit(WorldScenarioEndedEvent ev, TContext context);
     TResult Visit(WorldScenarioPopupEvent ev, TContext context);
+    TResult Visit(WorldScenarioUnfogEvent ev, TContext context);
     TResult Visit(WorldScenarioEventTriggeringEvent ev, TContext context);
     TResult Visit(WorldScenarioEventTriggeredEvent ev, TContext context);
     TResult Visit(WorldScenarioCheckEvent ev, TContext context);
