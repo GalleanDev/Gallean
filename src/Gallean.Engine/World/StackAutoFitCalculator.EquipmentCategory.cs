@@ -6,7 +6,6 @@ internal static partial class StackAutoFitCalculator
     {
         Active,
         Healing,
-        Revive,
         Other
     }
 }
