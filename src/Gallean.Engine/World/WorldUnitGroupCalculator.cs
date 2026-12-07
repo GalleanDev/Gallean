@@ -39,12 +39,6 @@ internal static class WorldUnitGroupCalculator
             return false;
         }
 
-        if (IsLeaderDead(state, definitions, source) || IsLeaderDead(state, definitions, target))
-        {
-            error = WorldCommandError.LeaderDead;
-            return false;
-        }
-
         ImmutableArray<UnitPlacement> placements = PlanSwap(
             definitions,
             source,
@@ -154,21 +148,6 @@ internal static class WorldUnitGroupCalculator
             WorldUnitGroup.Stack data => state.Stacks[data.StackId].Units,
             WorldUnitGroup.Fortification data => state.Fortifications[data.FortificationId].Garrison
         };
-    }
-
-    public static bool IsLeaderDead(WorldState state, IGameDefinitionProvider definitions, WorldUnitGroup group)
-    {
-        if (group is WorldUnitGroup.Stack data)
-        {
-            WorldStack stack = state.Stacks[data.StackId];
-            (WorldUnit leader, GridPosition _, UnitDefinition _) = stack.GetLeader(definitions);
-
-            return !leader.IsAlive;
-        }
-        else
-        {
-            return false;
-        }
     }
 
     public static LeaderEquipment GetEquipment(WorldState state, WorldUnitGroup group)

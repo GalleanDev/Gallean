@@ -45,6 +45,20 @@ public sealed record WorldTransferUnitCommand(
                         return WorldCommandResult.Fail(WorldCommandError.CityRioting);
                     }
 
+                    (WorldUnit sourceLeader, _, _) = sourceStack.GetLeader(context.Definitions);
+
+                    if (!sourceLeader.IsAlive)
+                    {
+                        return WorldCommandResult.Fail(WorldCommandError.LeaderDead);
+                    }
+
+                    (WorldUnit targetLeader, _, _) = targetStack.GetLeader(context.Definitions);
+
+                    if (!targetLeader.IsAlive)
+                    {
+                        return WorldCommandResult.Fail(WorldCommandError.LeaderDead);
+                    }
+
                     break;
                 }
 
@@ -72,6 +86,13 @@ public sealed record WorldTransferUnitCommand(
                         return WorldCommandResult.Fail(WorldCommandError.CityRioting);
                     }
 
+                    (WorldUnit leader, _, _) = visitingStack.GetLeader(context.Definitions);
+
+                    if (!leader.IsAlive)
+                    {
+                        return WorldCommandResult.Fail(WorldCommandError.LeaderDead);
+                    }
+
                     break;
                 }
 
@@ -97,6 +118,13 @@ public sealed record WorldTransferUnitCommand(
                     if (FortificationCalculator.IsRioting(fortification))
                     {
                         return WorldCommandResult.Fail(WorldCommandError.CityRioting);
+                    }
+
+                    (WorldUnit leader, _, _) = visitingStack.GetLeader(context.Definitions);
+
+                    if (!leader.IsAlive)
+                    {
+                        return WorldCommandResult.Fail(WorldCommandError.LeaderDead);
                     }
 
                     break;
