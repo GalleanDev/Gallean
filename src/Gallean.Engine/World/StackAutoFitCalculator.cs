@@ -246,8 +246,8 @@ internal static partial class StackAutoFitCalculator
     {
         return category switch
         {
-            ItemCategory.Orb => EquipmentCategory.Active,
-            ItemCategory.Talisman => EquipmentCategory.Active,
+            ItemCategory.Orb => EquipmentCategory.Other,
+            ItemCategory.Talisman => EquipmentCategory.Other,
             ItemCategory.PotionHeal => EquipmentCategory.Healing,
             ItemCategory.Armor => EquipmentCategory.Other,
             ItemCategory.Jewel => EquipmentCategory.Other,
@@ -268,9 +268,8 @@ internal static partial class StackAutoFitCalculator
     {
         return category switch
         {
-            EquipmentCategory.Active => 0,
-            EquipmentCategory.Healing => 1,
-            EquipmentCategory.Other => 2
+            EquipmentCategory.Healing => 0,
+            EquipmentCategory.Other => 1
         };
     }
 

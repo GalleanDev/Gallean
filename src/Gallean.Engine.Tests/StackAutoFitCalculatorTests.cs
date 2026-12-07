@@ -1065,11 +1065,11 @@ public sealed class StackAutoFitCalculatorTests
                 .Place(leader, GridPosition.FrontCenter, false)
                 .Build(),
             GarrisonUnits: UnitGrid<WorldUnit>.Empty,
-            StackInventory: new WorldInventory([revivePotionItem, boostPotionItem, healPotionItem]),
+            StackInventory: new WorldInventory([talismanItem, revivePotionItem, orbItem]),
             GarrisonInventory: WorldInventory.Empty,
             Equipment: LeaderEquipment.Empty
-                .With(LeaderEquipmentSlot.Battle1, talismanItem)
-                .With(LeaderEquipmentSlot.Battle2, orbItem)
+                .With(LeaderEquipmentSlot.Battle1, healPotionItem)
+                .With(LeaderEquipmentSlot.Battle2, boostPotionItem)
         )));
     }
 
