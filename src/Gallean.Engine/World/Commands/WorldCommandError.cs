@@ -46,6 +46,7 @@ public enum WorldCommandError
     ItemNotUsable,
     ItemSlotMismatch,
     ItemTargetInvalid,
+    LeaderDead,
     LeaderDisbandForbidden,
     LeaderNameEmpty,
     LeaderNameTooLong,

@@ -52,6 +52,7 @@ internal static class WorldCommandErrorFormatter
             WorldCommandError.ItemNotUsable => Tr("The item cannot be used"),
             WorldCommandError.ItemSlotMismatch => Tr("The item cannot go in that slot"),
             WorldCommandError.ItemTargetInvalid => Tr("This item cannot be used on that target"),
+            WorldCommandError.LeaderDead => Tr("The party leader is dead"),
             WorldCommandError.LeaderDisbandForbidden => Tr("The party leader cannot be disbanded"),
             WorldCommandError.LeaderNameEmpty => Tr("The hero name cannot be empty"),
             WorldCommandError.LeaderNameTooLong => Tr("The hero name is too long"),

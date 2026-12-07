@@ -30,6 +30,11 @@ public sealed record WorldDisbandUnitCommand(
             return WorldCommandResult.Fail(WorldCommandError.CityRioting);
         }
 
+        if (WorldUnitGroupCalculator.IsLeaderDead(state, context.Definitions, stackGroup))
+        {
+            return WorldCommandResult.Fail(WorldCommandError.LeaderDead);
+        }
+
         return Disband(state, context);
     }
 

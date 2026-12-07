@@ -605,4 +605,62 @@ public sealed class WorldEngineTransferUnitStackTests
                     })
             }));
     }
+
+    [Test]
+    public void LeaderDeadTest()
+    {
+        WorldMap map = TestHelpers.BuildMap([
+            "^^^^^^",
+            "^^^^^^",
+            "^^^^^^",
+            "^^^..."
+        ]);
+
+        UnitDefinition leaderDefinition = TestHelpers.SimpleLeaderDefinition(
+            TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
+            movementPoints: 10, leadership: 3);
+        UnitDefinition soldierDefinition = TestHelpers.SimpleUnitDefinition("soldier", maxHitpoints: 50, initiative: 40, damage: 5);
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map);
+
+        WorldStack deadLeaderStack = TestHelpers.SimpleStack(
+            new WorldStackId("stack1"),
+            player.Id,
+            new WorldPosition(3, 3),
+            new UnitGrid<WorldUnit>.Builder()
+                .Place(TestHelpers.SimpleUnit(new WorldUnitId("leader"), leaderDefinition) with { Hitpoints = 0 }, new GridPosition(0, 0), false)
+                .Place(TestHelpers.SimpleUnit(new WorldUnitId("soldier"), soldierDefinition), new GridPosition(0, 1), false)
+                .Build(),
+            movementPoints: 20);
+
+        WorldStack aliveLeaderStack = TestHelpers.SimpleStack(
+            new WorldStackId("stack2"),
+            player.Id,
+            new WorldPosition(4, 3),
+            new UnitGrid<WorldUnit>.Builder()
+                .Place(TestHelpers.SimpleUnit(new WorldUnitId("leader2"), leaderDefinition), new GridPosition(0, 0), false)
+                .Place(TestHelpers.SimpleUnit(new WorldUnitId("soldier2"), soldierDefinition), new GridPosition(0, 1), false)
+                .Build(),
+            movementPoints: 20);
+
+        WorldEngine engine = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(leaderDefinition)
+            .WithDefinition(soldierDefinition)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithStack(deadLeaderStack)
+            .WithStack(aliveLeaderStack)
+            .Build();
+
+        _ = engine.DispatchCommand(new WorldStartGameCommand());
+
+        engine.CheckCommandError(
+            new WorldTransferUnitCommand(new WorldUnitGroup.Stack(deadLeaderStack.Id), new WorldUnitGroup.Stack(aliveLeaderStack.Id), new WorldUnitId("soldier"), new GridPosition(1, 0)),
+            WorldCommandError.LeaderDead);
+
+        engine.CheckCommandError(
+            new WorldTransferUnitCommand(new WorldUnitGroup.Stack(aliveLeaderStack.Id), new WorldUnitGroup.Stack(deadLeaderStack.Id), new WorldUnitId("soldier2"), new GridPosition(1, 0)),
+            WorldCommandError.LeaderDead);
+    }
 }

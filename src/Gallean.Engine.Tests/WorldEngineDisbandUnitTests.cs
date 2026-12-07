@@ -242,4 +242,40 @@ public sealed class WorldEngineDisbandUnitTests
             new WorldDisbandUnitCommand(new WorldUnitGroup.Fortification(capital.Id), new WorldUnitId("guardian")),
             WorldCommandError.GuardianDisbandForbidden);
     }
+
+    [Test]
+    public void LeaderDeadTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(2, 1);
+
+        UnitDefinition leaderDefinition = TestHelpers.SimpleLeaderDefinition(
+            TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
+            movementPoints: 6, leadership: 3);
+        UnitDefinition soldierDefinition = TestHelpers.SimpleUnitDefinition("soldier", maxHitpoints: 100, initiative: 40, damage: 10);
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map);
+
+        WorldStack stack = TestHelpers.SimpleStack(
+            new WorldStackId("Stack1"),
+            player.Id,
+            new WorldPosition(0, 0),
+            new UnitGrid<WorldUnit>.Builder()
+                .Place(TestHelpers.SimpleUnit(new WorldUnitId("leader"), leaderDefinition) with { Hitpoints = 0 }, GridPosition.BackBottom, false)
+                .Place(TestHelpers.SimpleUnit(new WorldUnitId("soldier"), soldierDefinition), GridPosition.FrontBottom, false)
+                .Build(),
+            movementPoints: 6);
+
+        WorldEngine engine = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(leaderDefinition)
+            .WithDefinition(soldierDefinition)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithStack(stack)
+            .Build();
+
+        engine.CheckCommandError(
+            new WorldDisbandUnitCommand(new WorldUnitGroup.Stack(stack.Id), new WorldUnitId("soldier")),
+            WorldCommandError.LeaderDead);
+    }
 }
