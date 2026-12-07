@@ -228,9 +228,7 @@ internal sealed partial class WorldAiPlanner
                         {
                             foreach (WorldPosition position in ScenarioLocationCalculator.EnumerateTiles(node.Position, 1, state.Map))
                             {
-                                WorldMapCell cell = state.Map.GetCellAt(position);
-
-                                if (cell.Feature is not (WorldMapFeature.Forest or WorldMapFeature.Road))
+                                if (plan.CanPlaceRodAt(position))
                                 {
                                     if (pathMap.TryGetPath(position, WorldMovementLimit.Unlimited, out WorldPath? _))
                                     {

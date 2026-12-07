@@ -5644,8 +5644,7 @@ public sealed class WorldEngineAiTests
         TestWorldAiRunner runner = new(session, engine);
 
         Assert.That(TestWorldAiTraceFormatter.Format(runner.PlayTurn()), Is.EqualTo([
-            "[P2 564] Move Planter -> (4, 3)",
-            "[P2 588] Move Planter -> (3, 4)",
+            "[P2 552] Move Planter -> (3, 4)",
             "[P2 600] Create rod Planter -> (2, 5)"
         ]));
         Assert.That(session.World.State.Rods.Values, Is.EqualTo([

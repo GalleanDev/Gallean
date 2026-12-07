@@ -198,6 +198,23 @@ public sealed class WorldPlan
                WorldMovementCalculator.IsPassable(state.Map, position, profile);
     }
 
+    internal bool CanPlaceRodAt(WorldPosition position)
+    {
+        if (!state.Map.IsValidPosition(position))
+        {
+            return false;
+        }
+
+        WorldMapCell cell = state.Map.GetCellAt(position);
+
+        return cell.Terrain != WorldMapTerrain.Water &&
+               cell.Feature is not (WorldMapFeature.Mountain or WorldMapFeature.Forest or WorldMapFeature.Road) &&
+               !HasStructureAt(position) &&
+               GetStackAt(position) is null &&
+               GetBagAt(position) is null &&
+               !IsNextToCity(position);
+    }
+
     internal int GetStepCost(WorldPosition from, WorldPosition to, WorldMovementCalculator.MovementProfile profile)
     {
         int cost = WorldMovementCalculator.GetMovementCost(state.Map, to, profile);
@@ -518,6 +535,19 @@ public sealed class WorldPlan
         }
 
         return cells;
+    }
+
+    private bool IsNextToCity(WorldPosition position)
+    {
+        foreach (WorldPosition tile in ScenarioLocationCalculator.EnumerateTiles(position, 1, state.Map))
+        {
+            if (GetFortificationAt(tile) is WorldCity or WorldCapital)
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     private ImmutableBitmap GetBlockedCells(WorldMovementCalculator.MovementProfile profile)

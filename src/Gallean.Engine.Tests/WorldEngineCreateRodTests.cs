@@ -439,7 +439,7 @@ public sealed class WorldEngineCreateRodTests
 
         engine.CheckCommandError(
             new WorldCreateRodCommand(stack.Id, new WorldPosition(2, 2)),
-            WorldCommandError.TargetOccupied);
+            WorldCommandError.RodInvalidLocation);
     }
 
     [Test]
@@ -624,7 +624,7 @@ public sealed class WorldEngineCreateRodTests
 
         engine.CheckCommandError(
             new WorldCreateRodCommand(stack.Id, new WorldPosition(3, 1)),
-            WorldCommandError.TargetUnpassable);
+            WorldCommandError.RodInvalidLocation);
     }
 
     [Test]
