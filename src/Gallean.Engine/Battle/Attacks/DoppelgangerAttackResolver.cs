@@ -85,7 +85,7 @@ internal sealed class DoppelgangerAttackResolver : IBattleAttackResolver, IStati
     {
         UnitDefinition targetDefinition = context.Definitions.GetUnit(target.DefinitionId);
 
-        if (context.Globals.DoppelgangerBlockList.Contains(targetDefinition.Id))
+        if (context.Globals.DoppelgangerBlockedUnits.Contains(targetDefinition.Id))
         {
             return false;
         }

@@ -85,7 +85,7 @@ public sealed record GlobalVariables
     internal int DisableEffectMinDurationTurns { get; init; } = 1;
     internal int DisableEffectMaxDurationTurns { get; init; } = 3;
     internal int DoppelgangerEffectDurationTurns { get; init; } = 1;
-    internal ImmutableArray<UnitDefinitionId> DoppelgangerBlockList { get; init; } =
+    internal ImmutableArray<UnitDefinitionId> DoppelgangerBlockedUnits { get; init; } =
     [
         new("G000UU8003"),
         new("G000UU8006"),
