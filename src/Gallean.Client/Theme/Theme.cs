@@ -178,6 +178,11 @@ internal static class Theme
         public static Color DecreaseColor { get; } = Color.FromRgb(244, 122, 112);
     }
 
+    public static class UnitDetails
+    {
+        public static Color MaxDamageColor { get; } = Color.FromRgb(176, 98, 88);
+    }
+
     public static class AttackSource
     {
         public static Color WeaponColor { get; } = Color.FromRgb(206, 208, 216);

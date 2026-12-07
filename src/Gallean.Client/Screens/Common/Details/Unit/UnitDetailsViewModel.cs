@@ -19,6 +19,7 @@ internal sealed record UnitDetailsViewModel(
     bool IsTypeLocked,
     UnitAttackViewModel Attack,
     StatValueViewModel Damage,
+    bool IsMaxDamage,
     UnitDamageOverTimeViewModel? DamageOverTime,
     UnitAttackViewModel? SecondaryAttack,
     UnitAttackViewModel? AlternativeAttack,
@@ -78,6 +79,7 @@ internal sealed record UnitDetailsViewModel(
                IsTypeLocked == other.IsTypeLocked &&
                Attack == other.Attack &&
                Damage == other.Damage &&
+               IsMaxDamage == other.IsMaxDamage &&
                DamageOverTime == other.DamageOverTime &&
                SecondaryAttack == other.SecondaryAttack &&
                AlternativeAttack == other.AlternativeAttack &&
@@ -309,29 +311,36 @@ internal sealed record UnitDetailsViewModel(
         IReadOnlyList<UnitBattleItemViewModel> battleItems)
     {
         StatValueViewModel damage;
+        bool isMaxDamage;
         if (attackDetails.BaseStats.Heal > 0)
         {
             damage = new StatValueViewModel(TextSpans.FromText(attackDetails.BaseStats.Heal.ToString()), attackDetails.Stats.Heal - attackDetails.BaseStats.Heal);
+            isMaxDamage = false;
         }
         else if (attackDetails.BaseStats.Damage > 0 && attackDetails.Stats.Damage > 0)
         {
             damage = new StatValueViewModel(TextSpans.FromText(attackDetails.BaseStats.Damage.ToString()), attackDetails.Stats.Damage - attackDetails.BaseStats.Damage);
+            isMaxDamage = attackDetails.Stats.Damage >= attackDetails.Stats.MaxDamage;
         }
         else if (attackDetails.BaseStats.IncreaseDamagePercent > 0)
         {
             damage = new StatValueViewModel(TextSpans.FromText($"+{attackDetails.BaseStats.IncreaseDamagePercent}%"), attackDetails.Stats.IncreaseDamagePercent - attackDetails.BaseStats.IncreaseDamagePercent);
+            isMaxDamage = false;
         }
         else if (alternativeAttackDetails is not null && alternativeAttackDetails.BaseStats.Damage > 0 && alternativeAttackDetails.Stats.Damage > 0)
         {
             damage = new StatValueViewModel(TextSpans.FromText(alternativeAttackDetails.BaseStats.Damage.ToString()), alternativeAttackDetails.Stats.Damage - alternativeAttackDetails.BaseStats.Damage);
+            isMaxDamage = alternativeAttackDetails.Stats.Damage >= alternativeAttackDetails.Stats.MaxDamage;
         }
         else if (secondaryAttackDetails is not null && secondaryAttackDetails.BaseStats.Heal > 0)
         {
             damage = new StatValueViewModel(TextSpans.FromText(secondaryAttackDetails.BaseStats.Heal.ToString()), secondaryAttackDetails.Stats.Heal - secondaryAttackDetails.BaseStats.Heal);
+            isMaxDamage = false;
         }
         else
         {
             damage = new StatValueViewModel(TextSpans.FromText("—"), 0);
+            isMaxDamage = false;
         }
 
         UnitAttackViewModel? secondaryAttack;
@@ -431,6 +440,7 @@ internal sealed record UnitDetailsViewModel(
             isTypeLocked,
             attackViewModel,
             damage,
+            isMaxDamage,
             damageOverTime,
             secondaryAttack,
             alternativeAttack,
@@ -605,6 +615,7 @@ internal sealed record UnitDetailsViewModel(
         hash.Add(IsTypeLocked);
         hash.Add(Attack);
         hash.Add(Damage);
+        hash.Add(IsMaxDamage);
         hash.Add(DamageOverTime);
         hash.Add(SecondaryAttack);
         hash.Add(AlternativeAttack);

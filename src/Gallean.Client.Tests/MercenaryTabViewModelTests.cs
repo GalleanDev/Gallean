@@ -645,6 +645,7 @@ public sealed class MercenaryTabViewModelTests
             false,
             new UnitAttackViewModel("attack", new UnitAttackSourceViewModel(IconMoniker.AttackSourceWeapon, "Weapon", Theme.AttackSource.WeaponColor), false, null, null),
             new StatValueViewModel(TextSpans.FromText("21"), 0),
+            false,
             null,
             null,
             null,

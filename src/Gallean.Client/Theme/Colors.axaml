@@ -214,6 +214,7 @@
   </LinearGradientBrush>
   <SolidColorBrush x:Key="UnitDetailsPrimaryStatBrush" Color="{DynamicResource AccentColor}" />
   <SolidColorBrush x:Key="UnitDetailsWarningBrush" Color="{x:Static local:Theme+OfferStatus.ReasonColor}" />
+  <SolidColorBrush x:Key="UnitDetailsMaxDamageBrush" Color="{x:Static local:Theme+UnitDetails.MaxDamageColor}" />
 
   <SolidColorBrush x:Key="MainMenuBackdropBrush" Color="{x:Static local:Theme+MainMenu.BackdropColor}" />
   <SolidColorBrush x:Key="MainMenuDividerBrush" Color="{DynamicResource AccentColor}" Opacity="0.37" />

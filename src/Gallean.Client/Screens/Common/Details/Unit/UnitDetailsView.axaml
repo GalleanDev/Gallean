@@ -33,6 +33,10 @@
     <Style Selector=":is(TextBlock).primary-stat-change.decrease">
       <Setter Property="Foreground" Value="{StaticResource StatRowDecreaseBrush}" />
     </Style>
+    <Style Selector=":is(TextBlock).max-damage">
+      <Setter Property="Margin" Value="4,0,0,0" />
+      <Setter Property="Foreground" Value="{StaticResource UnitDetailsMaxDamageBrush}" />
+    </Style>
 
     <Style Selector="Border.ward-block">
       <Setter Property="Padding" Value="10,5,10,8" />
@@ -247,7 +251,7 @@
 
           <Rectangle Classes="details-rule" />
 
-          <Grid ColumnDefinitions="Auto,Auto,Auto,Auto,*">
+          <Grid ColumnDefinitions="Auto,Auto,Auto,Auto,Auto,*">
             <local:OutlinedTextBlock Grid.Column="0"
                                      Classes="h1 primary-stat"
                                      Text="{Binding Damage.Text.Text}"
@@ -258,11 +262,16 @@
                                      Text="{Binding Damage.ChangeText}"
                                      VerticalAlignment="Center" />
             <local:OutlinedTextBlock Grid.Column="2"
+                                     Classes="caption max-damage"
+                                     Text="{local:Text '(Max)'}"
+                                     VerticalAlignment="Center"
+                                     IsVisible="{Binding IsMaxDamage}" />
+            <local:OutlinedTextBlock Grid.Column="3"
                                      Classes="h4 attack-count"
                                      Text="×2"
                                      VerticalAlignment="Center"
                                      IsVisible="{Binding Attack.AttacksTwice}" />
-            <StackPanel Grid.Column="3"
+            <StackPanel Grid.Column="4"
                         Classes="damage-over-time"
                         ToolTip.Tip="{Binding DamageOverTime.Text}"
                         IsVisible="{Binding DamageOverTime, Converter={x:Static ObjectConverters.IsNotNull}}">
@@ -271,7 +280,7 @@
                                        Text="{Binding DamageOverTime.Damage}"
                                        Foreground="{Binding DamageOverTime.Status.Color, Converter={x:Static local:ColorToBrushConverter.Instance}}" />
             </StackPanel>
-            <StackPanel Grid.Column="4" Margin="14,0,0,0" VerticalAlignment="Center" Spacing="2">
+            <StackPanel Grid.Column="5" Margin="14,0,0,0" VerticalAlignment="Center" Spacing="2">
               <StackPanel Classes="attack-line">
                 <TextBlock Text="{Binding Attack.Text}" Classes="body attack-type" Foreground="{StaticResource PrimaryTextBrush}" />
                 <TextBlock Text="(" Classes="caption attack-source open" />
