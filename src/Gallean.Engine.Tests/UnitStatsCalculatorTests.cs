@@ -111,7 +111,7 @@ public sealed class UnitStatsCalculatorTests
 
         UnitAttackStats stats = statsProvider.GetWorldAttackStats(unit, definition.Attack);
 
-        Assert.That(stats, Is.EqualTo(new UnitAttackStats(Accuracy: 100, AccuracyReductionPerTarget: 0, Damage: 60, Heal: 0, DrainPercent: 0, IncreaseDamagePercent: 0, CriticalHitDamagePercent: 0)));
+        Assert.That(stats, Is.EqualTo(new UnitAttackStats(Accuracy: 100, AccuracyReductionPerTarget: 0, Damage: 60, MaxDamage: 300, Heal: 0, DrainPercent: 0, IncreaseDamagePercent: 0, CriticalHitDamagePercent: 0)));
     }
 
     [Test]
@@ -183,7 +183,7 @@ public sealed class UnitStatsCalculatorTests
 
         UnitAttackStats attackStats = UnitAttackStatsCalculator.CalculateForUnit(definition, definition.Attack, definition.Level, [UnitModifier.Permanent(damageBonus.Id)], LeaderAbility.None, definitions, new GlobalVariables());
 
-        Assert.That(attackStats, Is.EqualTo(new UnitAttackStats(Accuracy: 100, AccuracyReductionPerTarget: 0, Damage: 300, Heal: 0, DrainPercent: 0, IncreaseDamagePercent: 0, CriticalHitDamagePercent: 0)));
+        Assert.That(attackStats, Is.EqualTo(new UnitAttackStats(Accuracy: 100, AccuracyReductionPerTarget: 0, Damage: 300, MaxDamage: 300, Heal: 0, DrainPercent: 0, IncreaseDamagePercent: 0, CriticalHitDamagePercent: 0)));
     }
 
     [Test]
@@ -203,7 +203,7 @@ public sealed class UnitStatsCalculatorTests
 
         UnitAttackStats attackStats = UnitAttackStatsCalculator.CalculateForUnit(definition, definition.Attack, definition.Level, [UnitModifier.Permanent(damageBonus.Id)], LeaderAbility.None, definitions, new GlobalVariables());
 
-        Assert.That(attackStats, Is.EqualTo(new UnitAttackStats(Accuracy: 100, AccuracyReductionPerTarget: 0, Damage: 299, Heal: 0, DrainPercent: 0, IncreaseDamagePercent: 0, CriticalHitDamagePercent: 0)));
+        Assert.That(attackStats, Is.EqualTo(new UnitAttackStats(Accuracy: 100, AccuracyReductionPerTarget: 0, Damage: 299, MaxDamage: 300, Heal: 0, DrainPercent: 0, IncreaseDamagePercent: 0, CriticalHitDamagePercent: 0)));
     }
 
     [Test]
@@ -379,7 +379,7 @@ public sealed class UnitStatsCalculatorTests
             ExperienceKilled: 0,
             ExperienceNextLevel: 1000)));
 
-        Assert.That(attackStats, Is.EqualTo(new UnitAttackStats(100, 0, 40, 0, 0, 0, 0)));
+        Assert.That(attackStats, Is.EqualTo(new UnitAttackStats(100, 0, 40, 300, 0, 0, 0, 0)));
     }
 
     [Test]
@@ -411,7 +411,7 @@ public sealed class UnitStatsCalculatorTests
             ExperienceKilled: 0,
             ExperienceNextLevel: 1000)));
 
-        Assert.That(attackStats, Is.EqualTo(new UnitAttackStats(99, 0, 40, 0, 0, 0, 0)));
+        Assert.That(attackStats, Is.EqualTo(new UnitAttackStats(99, 0, 40, 300, 0, 0, 0, 0)));
     }
 
     [Test]
@@ -444,7 +444,7 @@ public sealed class UnitStatsCalculatorTests
             definitions,
             new GlobalVariables());
 
-        Assert.That(attackStats, Is.EqualTo(new UnitAttackStats(100, 0, 40, 0, 35, 0, 0)));
+        Assert.That(attackStats, Is.EqualTo(new UnitAttackStats(100, 0, 40, 300, 0, 35, 0, 0)));
     }
 
     [Test]
@@ -851,7 +851,7 @@ public sealed class UnitStatsCalculatorTests
 
         UnitAttackStats attackStats = UnitAttackStatsCalculator.CalculateForUnit(definition, definition.Attack, definition.Level + 3, [], LeaderAbility.None, definitions, new GlobalVariables());
 
-        Assert.That(attackStats, Is.EqualTo(new UnitAttackStats(Accuracy: 100, AccuracyReductionPerTarget: 0, Damage: 0, Heal: 42, DrainPercent: 0, IncreaseDamagePercent: 0, CriticalHitDamagePercent: 0)));
+        Assert.That(attackStats, Is.EqualTo(new UnitAttackStats(Accuracy: 100, AccuracyReductionPerTarget: 0, Damage: 0, MaxDamage: 300, Heal: 42, DrainPercent: 0, IncreaseDamagePercent: 0, CriticalHitDamagePercent: 0)));
     }
 
     [Test]
@@ -872,7 +872,7 @@ public sealed class UnitStatsCalculatorTests
 
         UnitAttackStats attackStats = UnitAttackStatsCalculator.CalculateForUnit(definition, definition.Attack, definition.Level + 2, [], LeaderAbility.None, definitions, new GlobalVariables());
 
-        Assert.That(attackStats, Is.EqualTo(new UnitAttackStats(Accuracy: 100, AccuracyReductionPerTarget: 0, Damage: 40, Heal: 0, DrainPercent: 0, IncreaseDamagePercent: 0, CriticalHitDamagePercent: 0)));
+        Assert.That(attackStats, Is.EqualTo(new UnitAttackStats(Accuracy: 100, AccuracyReductionPerTarget: 0, Damage: 40, MaxDamage: 300, Heal: 0, DrainPercent: 0, IncreaseDamagePercent: 0, CriticalHitDamagePercent: 0)));
     }
 
     [Test]
@@ -899,7 +899,7 @@ public sealed class UnitStatsCalculatorTests
 
         UnitAttackStats attackStats = UnitAttackStatsCalculator.CalculateForUnit(definition, definition.Attack, definition.Level + 2, [], LeaderAbility.None, definitions, new GlobalVariables());
 
-        Assert.That(attackStats, Is.EqualTo(new UnitAttackStats(Accuracy: 0, AccuracyReductionPerTarget: 0, Damage: 0, Heal: 0, DrainPercent: 0, IncreaseDamagePercent: 0, CriticalHitDamagePercent: 0)));
+        Assert.That(attackStats, Is.EqualTo(new UnitAttackStats(Accuracy: 0, AccuracyReductionPerTarget: 0, Damage: 0, MaxDamage: 300, Heal: 0, DrainPercent: 0, IncreaseDamagePercent: 0, CriticalHitDamagePercent: 0)));
     }
 
     [Test]
@@ -939,7 +939,7 @@ public sealed class UnitStatsCalculatorTests
             definitions,
             new GlobalVariables());
 
-        Assert.That(attackStats, Is.EqualTo(new UnitAttackStats(Accuracy: 0, AccuracyReductionPerTarget: 0, Damage: 0, Heal: 0, DrainPercent: 0, IncreaseDamagePercent: 0, CriticalHitDamagePercent: 0)));
+        Assert.That(attackStats, Is.EqualTo(new UnitAttackStats(Accuracy: 0, AccuracyReductionPerTarget: 0, Damage: 0, MaxDamage: 300, Heal: 0, DrainPercent: 0, IncreaseDamagePercent: 0, CriticalHitDamagePercent: 0)));
     }
 
     [Test]
@@ -972,6 +972,6 @@ public sealed class UnitStatsCalculatorTests
             definitions,
             new GlobalVariables());
 
-        Assert.That(attackStats, Is.EqualTo(new UnitAttackStats(Accuracy: 100, AccuracyReductionPerTarget: 0, Damage: 40, Heal: 0, DrainPercent: 60, IncreaseDamagePercent: 0, CriticalHitDamagePercent: 0)));
+        Assert.That(attackStats, Is.EqualTo(new UnitAttackStats(Accuracy: 100, AccuracyReductionPerTarget: 0, Damage: 40, MaxDamage: 300, Heal: 0, DrainPercent: 60, IncreaseDamagePercent: 0, CriticalHitDamagePercent: 0)));
     }
 }

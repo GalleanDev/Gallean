@@ -212,7 +212,7 @@ public sealed class UnitStatsProviderTests
 
         UnitAttackStats stats = new UnitStatsProvider(definitions, globals, GameScenarioProvider.Empty.Definition).GetBattleAttackStats(state, unit.Id, definition.Attack);
 
-        Assert.That(stats, Is.EqualTo(new UnitAttackStats(Accuracy: 100, AccuracyReductionPerTarget: 0, Damage: 76, Heal: 0, DrainPercent: 0, IncreaseDamagePercent: 0, CriticalHitDamagePercent: 0)));
+        Assert.That(stats, Is.EqualTo(new UnitAttackStats(Accuracy: 100, AccuracyReductionPerTarget: 0, Damage: 76, MaxDamage: 300, Heal: 0, DrainPercent: 0, IncreaseDamagePercent: 0, CriticalHitDamagePercent: 0)));
     }
 
     [Test]
@@ -243,7 +243,7 @@ public sealed class UnitStatsProviderTests
 
         UnitAttackStats stats = new UnitStatsProvider(definitions, globals, GameScenarioProvider.Empty.Definition).GetBattleAttackStats(state, unit.Id, weapon);
 
-        Assert.That(stats, Is.EqualTo(new UnitAttackStats(Accuracy: 80, AccuracyReductionPerTarget: 0, Damage: 61, Heal: 0, DrainPercent: 0, IncreaseDamagePercent: 0, CriticalHitDamagePercent: 0)));
+        Assert.That(stats, Is.EqualTo(new UnitAttackStats(Accuracy: 80, AccuracyReductionPerTarget: 0, Damage: 61, MaxDamage: 300, Heal: 0, DrainPercent: 0, IncreaseDamagePercent: 0, CriticalHitDamagePercent: 0)));
     }
 
     [Test]
@@ -259,7 +259,7 @@ public sealed class UnitStatsProviderTests
 
         UnitAttackStats stats = new UnitStatsProvider(definitions, globals, GameScenarioProvider.Empty.Definition).GetBattleAttackStats(state, unit.Id, weapon);
 
-        Assert.That(stats, Is.EqualTo(new UnitAttackStats(Accuracy: 80, AccuracyReductionPerTarget: 0, Damage: 61, Heal: 0, DrainPercent: 0, IncreaseDamagePercent: 0, CriticalHitDamagePercent: 0)));
+        Assert.That(stats, Is.EqualTo(new UnitAttackStats(Accuracy: 80, AccuracyReductionPerTarget: 0, Damage: 61, MaxDamage: 300, Heal: 0, DrainPercent: 0, IncreaseDamagePercent: 0, CriticalHitDamagePercent: 0)));
     }
 
     [Test]
@@ -290,8 +290,8 @@ public sealed class UnitStatsProviderTests
         WorldUnit unit = TestHelpers.SimpleUnit(new WorldUnitId("unit"), definition) with { Modifiers = [UnitModifier.Permanent(might.Id)] };
         UnitStatsProvider provider = new(definitions, globals, GameScenarioProvider.Empty.Definition);
 
-        Assert.That(provider.GetWorldAttackStats(unit, definition.Attack), Is.EqualTo(new UnitAttackStats(Accuracy: 100, AccuracyReductionPerTarget: 0, Damage: 50, Heal: 0, DrainPercent: 0, IncreaseDamagePercent: 0, CriticalHitDamagePercent: 0)));
-        Assert.That(provider.GetWorldAttackStats(unit, poison), Is.EqualTo(new UnitAttackStats(Accuracy: 80, AccuracyReductionPerTarget: 0, Damage: 10, Heal: 0, DrainPercent: 0, IncreaseDamagePercent: 0, CriticalHitDamagePercent: 0)));
+        Assert.That(provider.GetWorldAttackStats(unit, definition.Attack), Is.EqualTo(new UnitAttackStats(Accuracy: 100, AccuracyReductionPerTarget: 0, Damage: 50, MaxDamage: 300, Heal: 0, DrainPercent: 0, IncreaseDamagePercent: 0, CriticalHitDamagePercent: 0)));
+        Assert.That(provider.GetWorldAttackStats(unit, poison), Is.EqualTo(new UnitAttackStats(Accuracy: 80, AccuracyReductionPerTarget: 0, Damage: 10, MaxDamage: 300, Heal: 0, DrainPercent: 0, IncreaseDamagePercent: 0, CriticalHitDamagePercent: 0)));
     }
 
     [Test]
@@ -309,7 +309,7 @@ public sealed class UnitStatsProviderTests
         WorldUnit unit = TestHelpers.SimpleUnit(new WorldUnitId("booster"), definition);
         UnitStatsProvider provider = new(definitions, globals, GameScenarioProvider.Empty.Definition);
 
-        Assert.That(provider.GetWorldAttackStats(unit, boost), Is.EqualTo(new UnitAttackStats(Accuracy: 100, AccuracyReductionPerTarget: 0, Damage: 0, Heal: 0, DrainPercent: 0, IncreaseDamagePercent: 75, CriticalHitDamagePercent: 0)));
+        Assert.That(provider.GetWorldAttackStats(unit, boost), Is.EqualTo(new UnitAttackStats(Accuracy: 100, AccuracyReductionPerTarget: 0, Damage: 0, MaxDamage: 300, Heal: 0, DrainPercent: 0, IncreaseDamagePercent: 75, CriticalHitDamagePercent: 0)));
     }
 
     [Test]
@@ -346,9 +346,9 @@ public sealed class UnitStatsProviderTests
         WorldUnit mageUnit = TestHelpers.SimpleUnit(new WorldUnitId("mage"), mage);
         UnitStatsProvider provider = new(definitions, globals, GameScenarioProvider.Empty.Definition);
 
-        Assert.That(provider.GetWorldAttackStats(archmageUnit, archmage.Attack), Is.EqualTo(new UnitAttackStats(Accuracy: 90, AccuracyReductionPerTarget: 10, Damage: 5, Heal: 0, DrainPercent: 0, IncreaseDamagePercent: 0, CriticalHitDamagePercent: 0)));
-        Assert.That(provider.GetWorldAttackStats(archmageUnit, crystal), Is.EqualTo(new UnitAttackStats(Accuracy: 80, AccuracyReductionPerTarget: 10, Damage: 0, Heal: 0, DrainPercent: 0, IncreaseDamagePercent: 0, CriticalHitDamagePercent: 0)));
-        Assert.That(provider.GetWorldAttackStats(mageUnit, mage.Attack), Is.EqualTo(new UnitAttackStats(Accuracy: 90, AccuracyReductionPerTarget: 0, Damage: 5, Heal: 0, DrainPercent: 0, IncreaseDamagePercent: 0, CriticalHitDamagePercent: 0)));
+        Assert.That(provider.GetWorldAttackStats(archmageUnit, archmage.Attack), Is.EqualTo(new UnitAttackStats(Accuracy: 90, AccuracyReductionPerTarget: 10, Damage: 5, MaxDamage: 300, Heal: 0, DrainPercent: 0, IncreaseDamagePercent: 0, CriticalHitDamagePercent: 0)));
+        Assert.That(provider.GetWorldAttackStats(archmageUnit, crystal), Is.EqualTo(new UnitAttackStats(Accuracy: 80, AccuracyReductionPerTarget: 10, Damage: 0, MaxDamage: 300, Heal: 0, DrainPercent: 0, IncreaseDamagePercent: 0, CriticalHitDamagePercent: 0)));
+        Assert.That(provider.GetWorldAttackStats(mageUnit, mage.Attack), Is.EqualTo(new UnitAttackStats(Accuracy: 90, AccuracyReductionPerTarget: 0, Damage: 5, MaxDamage: 300, Heal: 0, DrainPercent: 0, IncreaseDamagePercent: 0, CriticalHitDamagePercent: 0)));
     }
 
     [Test]
@@ -369,8 +369,8 @@ public sealed class UnitStatsProviderTests
 
         UnitStatsProvider provider = new(definitions, globals, GameScenarioProvider.Empty.Definition);
 
-        Assert.That(provider.GetWorldAttackStats(TestHelpers.SimpleUnit(new WorldUnitId("savage"), savage), savage.Attack), Is.EqualTo(new UnitAttackStats(Accuracy: 80, AccuracyReductionPerTarget: 0, Damage: 100, Heal: 0, DrainPercent: 0, IncreaseDamagePercent: 0, CriticalHitDamagePercent: 5)));
-        Assert.That(provider.GetWorldAttackStats(TestHelpers.SimpleUnit(new WorldUnitId("vampire"), vampire), drain), Is.EqualTo(new UnitAttackStats(Accuracy: 80, AccuracyReductionPerTarget: 0, Damage: 40, Heal: 0, DrainPercent: 50, IncreaseDamagePercent: 0, CriticalHitDamagePercent: 0)));
+        Assert.That(provider.GetWorldAttackStats(TestHelpers.SimpleUnit(new WorldUnitId("savage"), savage), savage.Attack), Is.EqualTo(new UnitAttackStats(Accuracy: 80, AccuracyReductionPerTarget: 0, Damage: 100, MaxDamage: 300, Heal: 0, DrainPercent: 0, IncreaseDamagePercent: 0, CriticalHitDamagePercent: 5)));
+        Assert.That(provider.GetWorldAttackStats(TestHelpers.SimpleUnit(new WorldUnitId("vampire"), vampire), drain), Is.EqualTo(new UnitAttackStats(Accuracy: 80, AccuracyReductionPerTarget: 0, Damage: 40, MaxDamage: 300, Heal: 0, DrainPercent: 50, IncreaseDamagePercent: 0, CriticalHitDamagePercent: 0)));
     }
 
     [Test]
@@ -385,7 +385,7 @@ public sealed class UnitStatsProviderTests
         WorldUnit unit = TestHelpers.SimpleUnit(new WorldUnitId("unit"), definition) with { Modifiers = [UnitModifier.Permanent(criticalHit.Id)] };
         UnitStatsProvider provider = new(definitions, globals, GameScenarioProvider.Empty.Definition);
 
-        Assert.That(provider.GetWorldAttackStats(unit, definition.Attack), Is.EqualTo(new UnitAttackStats(Accuracy: 100, AccuracyReductionPerTarget: 0, Damage: 60, Heal: 0, DrainPercent: 0, IncreaseDamagePercent: 0, CriticalHitDamagePercent: 5)));
-        Assert.That(provider.GetWorldAttackStats(unit, talisman), Is.EqualTo(new UnitAttackStats(Accuracy: 80, AccuracyReductionPerTarget: 0, Damage: 40, Heal: 0, DrainPercent: 0, IncreaseDamagePercent: 0, CriticalHitDamagePercent: 5)));
+        Assert.That(provider.GetWorldAttackStats(unit, definition.Attack), Is.EqualTo(new UnitAttackStats(Accuracy: 100, AccuracyReductionPerTarget: 0, Damage: 60, MaxDamage: 300, Heal: 0, DrainPercent: 0, IncreaseDamagePercent: 0, CriticalHitDamagePercent: 5)));
+        Assert.That(provider.GetWorldAttackStats(unit, talisman), Is.EqualTo(new UnitAttackStats(Accuracy: 80, AccuracyReductionPerTarget: 0, Damage: 40, MaxDamage: 300, Heal: 0, DrainPercent: 0, IncreaseDamagePercent: 0, CriticalHitDamagePercent: 5)));
     }
 }

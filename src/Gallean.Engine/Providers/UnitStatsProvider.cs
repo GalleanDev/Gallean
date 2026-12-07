@@ -150,7 +150,7 @@ public sealed class UnitStatsProvider(
             }
         }
 
-        return stats with { Damage = Math.Min(stats.Damage + damageChange, globals.MaxAttackDamage) };
+        return stats with { Damage = Math.Min(stats.Damage + damageChange, stats.MaxDamage) };
     }
 
     private static int GetDamageChange(BattleAbstractStatusEffect effect, int damage)

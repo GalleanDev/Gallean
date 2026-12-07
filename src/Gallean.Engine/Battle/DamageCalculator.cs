@@ -15,7 +15,7 @@ internal static class DamageCalculator
         BattleUnit attacker = state.GetUnit(attackerId);
         BattleSideModifiers attackerModifiers = state.Modifiers.GetModifiers(attacker.Side);
         int damageVariance = context.Globals.BattleDamageVariance + attackerModifiers.RandomDamageBonus;
-        int rawDamage = Math.Min(RollDamage(attackStats.Damage, damageVariance, context.Random), context.Globals.MaxAttackDamage);
+        int rawDamage = Math.Min(RollDamage(attackStats.Damage, damageVariance, context.Random), attackStats.MaxDamage);
         int damage = ApplyArmor(rawDamage, targetStats.Armor, context.Globals.MaxArmor, context.Globals.MinAttackDamage);
 
         if (attackStats.CriticalHitDamagePercent == 0)

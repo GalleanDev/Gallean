@@ -14,6 +14,7 @@ internal static class UnitAttackStatsCalculator
         GlobalVariables globals)
     {
         UnitDynamicUpgrade upgrade = UnitDynamicUpgradeCalculator.Calculate(definition, level, definitions);
+        int maxDamage = GetMaxDamage(definition, globals);
 
         int accuracy = attack.Accuracy > 0 ? attack.Accuracy + upgrade.Accuracy : attack.Accuracy;
         int damage = attack.Damage > 0 ? attack.Damage + upgrade.Damage : attack.Damage;
@@ -31,7 +32,7 @@ internal static class UnitAttackStatsCalculator
 
             if (attack.Damage > 0)
             {
-                damage = UnitStatsCalculator.ApplyStat(damage, modifierDefinition.Damage, globals.MinAttackDamage, globals.MaxModifiedAttackDamage);
+                damage = UnitStatsCalculator.ApplyStat(damage, modifierDefinition.Damage, globals.MinAttackDamage, maxDamage);
             }
 
             if (attack.Type is UnitAttackType.Damage or UnitAttackType.DrainLife or UnitAttackType.DrainLifeOverflow)
@@ -51,6 +52,18 @@ internal static class UnitAttackStatsCalculator
         GlobalVariables globals)
     {
         return WithGlobalLimits(definition, attack, attack.Accuracy, attack.Damage, attack.Heal, modifierDrainPercent: 0, abilities, definitions, globals);
+    }
+
+    private static int GetMaxDamage(UnitDefinition definition, GlobalVariables globals)
+    {
+        if (globals.MaxCustomAttackDamageUnits.Contains(definition.Id))
+        {
+            return globals.MaxCustomAttackDamage;
+        }
+        else
+        {
+            return globals.MaxAttackDamage;
+        }
     }
 
     private static int GetAccuracyReductionPerTarget(UnitDefinition definition, IGameDefinitionProvider definitions, GlobalVariables globals)
@@ -85,10 +98,13 @@ internal static class UnitAttackStatsCalculator
         IGameDefinitionProvider definitions,
         GlobalVariables globals)
     {
+        int maxDamage = GetMaxDamage(definition, globals);
+
         return new UnitAttackStats(
             Math.Min(accuracy, globals.MaxAttackAccuracy),
             GetAccuracyReductionPerTarget(definition, definitions, globals),
-            Math.Min(damage, globals.MaxAttackDamage),
+            Math.Min(damage, maxDamage),
+            maxDamage,
             heal,
             GetAttackDrainPercent(attack, globals) + modifierDrainPercent,
             GetIncreaseDamagePercent(attack, globals),
