@@ -681,7 +681,8 @@ internal sealed partial class BattleAnimationStateBuilder(
 
     Empty IBattleEventVisitor<Empty, Empty>.Visit(BattleUnitTurnSkippedEvent ev, Empty context)
     {
-        if (timelines.ContainsKey(ev.UnitId))
+        if (timelines.TryGetValue(ev.UnitId, out UnitTimeline? timeline) &&
+            timeline.Status is not [.., { Frozen: false }])
         {
             OpenStep(rate.GetDuration(ActionGapFrames));
         }

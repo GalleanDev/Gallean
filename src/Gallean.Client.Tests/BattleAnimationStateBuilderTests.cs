@@ -5101,7 +5101,7 @@ public sealed class BattleAnimationStateBuilderTests
                 new BattleUnitTurnStartedEvent(new BattleUnitTurn(new BattleUnitId(1), BattleUnitTurnType.Normal))
             ]);
         Assert.That(FormatAnimation(Assert.NotNull(animation)), Is.EqualTo([
-            "sequence 57 frames",
+            "sequence 45 frames",
             "@0 unit 1 body Attack Alive for 16 frames",
             "@0 sound battle-unit-attack/atk/4",
             "@7 unit 2 feedback +15 Effect Paralyzed",
