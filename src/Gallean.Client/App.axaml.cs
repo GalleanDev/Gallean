@@ -142,7 +142,7 @@ internal sealed class App(ILog log, GCMemoryInfo memoryInfo) : Application
     {
         if (processPath is not null)
         {
-            Process.StartAndForget(processPath, desktop.Args ?? []);
+            using Process process = Process.Start(processPath, desktop.Args ?? []);
         }
 
         desktop.Shutdown();
