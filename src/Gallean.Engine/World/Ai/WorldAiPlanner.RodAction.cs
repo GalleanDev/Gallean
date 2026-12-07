@@ -161,12 +161,16 @@ internal sealed partial class WorldAiPlanner
                 return null;
             }
 
+            WorldPlan plan = WorldPlan.For(state);
             WorldMovementLimit movementLimit = new(stack.MovementPoints, stackStats.MaxMovementPoints, TurnLimit: int.MaxValue);
+            WorldMovementCalculator.MovementProfile profile = WorldMovementCalculator.GetMovementProfile(stack, Context.Engine.Definitions);
             Candidate? best = null;
 
             foreach (WorldPosition position in ScenarioLocationCalculator.EnumerateTiles(target.Position, target.Range, state.Map))
             {
-                if (position != target.Position && pathMap.TryGetPath(position, movementLimit, out WorldPath? path))
+                if (position != target.Position &&
+                    plan.CanPlaceStackAt(position, profile) &&
+                    pathMap.TryGetPath(position, movementLimit, out WorldPath? path))
                 {
                     int score = Score(context, stackStats, target, path);
 

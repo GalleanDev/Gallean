@@ -5607,4 +5607,49 @@ public sealed class WorldEngineAiTests
         Assert.That(session.World.State.Stacks.Keys, Is.EquivalentTo([mainStack.Id, weakStack.Id]));
         Assert.That(session.Battle, Is.Null);
     }
+    [Test]
+    public void CreateRodCityTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(7, 7);
+
+        UnitDefinition planterDefinition = TestHelpers.SimpleLeaderDefinition(
+                TestHelpers.SimpleUnitDefinition("planter", maxHitpoints: 100, initiative: 50, damage: 10),
+                movementPoints: 10, leadership: 1) with
+            {
+                LeaderCategory = UnitLeaderCategory.Rod,
+                LeaderAbilities = LeaderAbility.Rod
+            };
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map) with
+        {
+            Resources = new WorldResourceSet(150, 0, 0, 0, 0, 0)
+        };
+
+        WorldCityDefinition cityDefinition = TestHelpers.SimpleCityDefinition(new WorldCityDefinitionId(WorldRace.Undead, 1), WorldResourceSet.Empty);
+        WorldCity city = TestHelpers.SimpleCity(new WorldFortificationId("City"), cityDefinition, player.Id, new WorldPosition(3, 3), UnitGrid<WorldUnit>.Empty);
+        WorldStack planterStack = MyStack(new WorldUnitId("planter"), "Planter", player.Id, new WorldPosition(6, 0), planterDefinition, 100, 10, WorldStackOrder.Normal.Instance);
+        WorldResourceNode node = new(new WorldResourceNodeId("node"), new WorldPosition(3, 5), WorldResourceType.Gold, AiPriority: 3);
+
+        (GameSession session, IEngineContext engine) = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(planterDefinition)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithDefinition(cityDefinition)
+            .WithCity(city)
+            .WithStack(planterStack)
+            .WithResourceNode(node)
+            .BuildSession();
+
+        TestWorldAiRunner runner = new(session, engine);
+
+        Assert.That(TestWorldAiTraceFormatter.Format(runner.PlayTurn()), Is.EqualTo([
+            "[P2 564] Move Planter -> (4, 3)",
+            "[P2 588] Move Planter -> (3, 4)",
+            "[P2 600] Create rod Planter -> (2, 5)"
+        ]));
+        Assert.That(session.World.State.Rods.Values, Is.EqualTo([
+            new WorldRod(new WorldRodId("Rod0001"), player.Id, new WorldPosition(2, 5))
+        ]));
+    }
 }
