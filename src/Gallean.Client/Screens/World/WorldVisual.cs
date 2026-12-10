@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using System.Diagnostics;
 using Avalonia;
 using Avalonia.Controls;
@@ -98,6 +99,8 @@ internal sealed partial class WorldVisual : AbstractAnimatedVisual
         WorldScreenViewModel viewModel = ViewModel;
         viewModel.CameraFocusRequested += OnCameraFocusRequested;
         cleanup.Add(new ActionDisposable(() => viewModel.CameraFocusRequested -= OnCameraFocusRequested));
+        viewModel.PropertyChanged += OnViewModelPropertyChanged;
+        cleanup.Add(new ActionDisposable(() => viewModel.PropertyChanged -= OnViewModelPropertyChanged));
 
         UpdateCameraBounds();
 
@@ -262,9 +265,12 @@ internal sealed partial class WorldVisual : AbstractAnimatedVisual
 
     private void OnTopLevelKeyDown(object? sender, KeyEventArgs e)
     {
-        pressedKeys.Add(e.Key);
-        UpdateAlternatePathing();
-        UpdateObjectHighlight();
+        if (ViewModel.IsActive)
+        {
+            pressedKeys.Add(e.Key);
+            UpdateAlternatePathing();
+            UpdateObjectHighlight();
+        }
     }
 
     private void OnTopLevelKeyUp(object? sender, KeyEventArgs e)
@@ -292,6 +298,14 @@ internal sealed partial class WorldVisual : AbstractAnimatedVisual
     private void OnWindowDeactivated(object? sender, EventArgs e)
     {
         ReleaseInput();
+    }
+
+    private void OnViewModelPropertyChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName is nameof(WorldScreenViewModel.IsActive) && !ViewModel.IsActive)
+        {
+            ReleaseInput();
+        }
     }
 
     private void ReleaseInput()
