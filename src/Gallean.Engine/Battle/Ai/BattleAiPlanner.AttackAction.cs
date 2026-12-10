@@ -14,7 +14,7 @@ internal sealed partial class BattleAiPlanner
             BattleAttackTarget? bestTarget = null;
             int bestScore = 0;
 
-            foreach ((BattleAttackTarget target, ImmutableArray<UnitAttackDefinition> attacks) in TargetProvider.GetAttackTargets(state, unit))
+            foreach ((BattleAttackTarget target, ImmutableArray<UnitAttackDefinition> attacks) in TargetProvider.GetUnitTargets(state, unit))
             {
                 int score = ScoreTarget(state, unit, target, attacks);
 
@@ -50,18 +50,18 @@ internal sealed partial class BattleAiPlanner
 
                 foreach (UnitAttackDefinition attack in attacks)
                 {
-                    Scorer.Context scorerContext = new(Context, Estimator, state, unit, attack);
+                    AttackScorer.Context scorerContext = new(Context, Estimator, state, unit, attack);
 
-                    score += Scorer.Score(target, scorerContext);
+                    score += AttackScorer.Score(target, scorerContext);
                 }
 
                 return score;
             }
             else
             {
-                Scorer.Context scorerContext = new(Context, Estimator, state, unit, primaryAttack);
+                AttackScorer.Context scorerContext = new(Context, Estimator, state, unit, primaryAttack);
 
-                return Scorer.Score(target, scorerContext);
+                return AttackScorer.Score(target, scorerContext);
             }
         }
     }
