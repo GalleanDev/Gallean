@@ -355,7 +355,7 @@ public sealed class WorldEngineAiUseItemActionTests
             MovementPoints = 6,
             Inventory = new WorldInventory([potionItem])
         };
-        WorldStack target = UnitStack(new WorldUnitId("targetLeader"), "Target", enemy.Id, new WorldPosition(6, 6), leader, hitpoints: 100);
+        WorldStack target = UnitStack(new WorldUnitId("targetLeader"), "Target", enemy.Id, new WorldPosition(6, 6), leader, hitpoints: 80);
 
         (GameSession session, IEngineContext engine) = new TestWorldEngineBuilder()
             .WithMap(map)
@@ -376,7 +376,7 @@ public sealed class WorldEngineAiUseItemActionTests
         IReadOnlyList<TestWorldAiRunner.Trace> report = runner.PlayTurn();
 
         Assert.That(TestWorldAiTraceFormatter.Format(report), Is.EqualTo([
-            "[P2 16] Move Attacker -> (6, 6) (Attacker wins)"
+            "[P2 34] Move Attacker -> (6, 6) (Attacker wins)"
         ]));
     }
 }

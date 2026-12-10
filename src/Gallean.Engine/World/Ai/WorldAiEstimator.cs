@@ -4,7 +4,7 @@ namespace Gallean.Engine;
 
 internal sealed partial class WorldAiEstimator(IEngineContext context)
 {
-    private readonly IEngineContext engineContext = new EngineContext(
+    private readonly EngineContext engineContext = new(
         new FixedRandomProvider(),
         context.Definitions,
         context.UnitStats,
@@ -60,7 +60,10 @@ internal sealed partial class WorldAiEstimator(IEngineContext context)
 
     public BattleEstimate EstimateBattle(BattleState initialState)
     {
-        BattleEngine engine = new(engineContext, initialState, NullBattleUnitUpgradeResolver.Instance);
+        BattleEngine engine = new(
+            engineContext with { Random = new QuasiRandomProvider() },
+            initialState,
+            NullBattleUnitUpgradeResolver.Instance);
 
         engine.DispatchCommand(new BattleStartCommand());
         engine.DispatchCommand(new BattleAutoResolveCommand());
