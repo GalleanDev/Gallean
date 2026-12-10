@@ -1,3 +1,4 @@
+using System.Collections.Immutable;
 using static Gallean.Engine.WorldAiTargetEnumerator;
 
 namespace Gallean.Engine;
@@ -184,6 +185,7 @@ internal sealed partial class WorldAiPlanner
             int interest = targetPath.Target.Accept(new WorldAiThiefTargetInterestVisitor(attitude), new WorldAiTargetInterestVisitor.Context(state, thief.OwnerId));
             int priority = targetPath.Target.Accept(new WorldAiTargetPriorityVisitor(), new WorldAiTargetPriorityVisitor.Context(state));
             StackStats stackStats = Context.Engine.UnitStats.GetWorldStackStats(thief);
+            int thiefValue = GetThiefValue(thief);
 
             List<UtilityScore.Consideration> considerations =
             [
@@ -212,6 +214,7 @@ internal sealed partial class WorldAiPlanner
                             value,
                             Considerations.Difficulty(type, state.Difficulty, Context.Engine.Globals),
                             Considerations.SuccessChance(chance),
+                            Considerations.TradeValue(chance, value, thiefValue),
                             .. considerations
                         ]);
 
@@ -224,6 +227,28 @@ internal sealed partial class WorldAiPlanner
             }
 
             return best;
+        }
+
+        private int GetThiefValue(WorldStack thief)
+        {
+            ImmutableArray<WorldItem> items = [.. thief.Inventory.Items, .. thief.Equipment.Items.Values];
+            int value = 0;
+
+            foreach ((WorldUnit unit, GridPosition _) in thief.Units.GetUnits())
+            {
+                UnitDefinition definition = Context.Engine.Definitions.GetUnit(unit.DefinitionId);
+
+                value += definition.PurchaseCost.Gold;
+            }
+
+            foreach (WorldItem item in items)
+            {
+                ItemDefinition definition = Context.Engine.Definitions.GetItem(item.DefinitionId);
+
+                value += definition.Value.Gold;
+            }
+
+            return value;
         }
 
         private IEnumerable<(WorldThiefAction Action, UtilityScore.Consideration Value)> CreateActions(WorldThiefActionType type, Approach approach)
