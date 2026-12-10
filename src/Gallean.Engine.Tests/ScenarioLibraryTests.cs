@@ -37,7 +37,9 @@ public sealed class ScenarioLibraryTests
         {
             string name = texts.GetScenarioText(scenario.InfoTexts.Name);
 
-            rows.Add($"{scenario.Id} | {name} | {scenario.SuggestedLevel} | {scenario.MapSize} | {scenario.CityCount} | {scenario.Difficulty}");
+            string races = string.Join(", ", scenario.PlayableRaces.Select(race => race.Race));
+
+            rows.Add($"{scenario.Id} | {name} | {scenario.SuggestedLevel} | {scenario.MapSize} | {scenario.CityCount} | {scenario.Difficulty} | {races}");
         }
 
         return rows;
@@ -157,7 +159,7 @@ public sealed class ScenarioLibraryTests
         Assert.That(file.Name, Is.EqualTo("Greywater Crossing"));
         Assert.That(FormatCampaign(campaign, texts), Is.EqualTo([
             "C000CC0001 | Neutral | True | True",
-            "S900SC0000 | Greywater Crossing | 2 | 48 | 3 | Average"
+            "S900SC0000 | Greywater Crossing | 2 | 48 | 3 | Average | Dwarf, Undead"
         ]));
         Assert.That(session.EngineContext.Scenario.Definition.NextScenarioId, Is.Null);
         Assert.That(FormatPlayers(session.World.State), Is.EqualTo([
@@ -179,8 +181,8 @@ public sealed class ScenarioLibraryTests
         Assert.That(file.Name, Is.EqualTo("The Greywater Chronicle"));
         Assert.That(FormatCampaign(campaign, texts), Is.EqualTo([
             "C000CC0900 | Undead | False | True",
-            "S900SC0000 | Greywater Crossing | 2 | 48 | 3 | Average",
-            "S901SC0000 | Greywater Siege | 2 | 48 | 3 | Average"
+            "S900SC0000 | Greywater Crossing | 2 | 48 | 3 | Average | Dwarf, Undead",
+            "S901SC0000 | Greywater Siege | 2 | 48 | 3 | Average | Dwarf, Undead"
         ]));
         Assert.That(session.EngineContext.Scenario.Definition.NextScenarioId, Is.EqualTo(new ScenarioId("S901SC0000")));
         Assert.That(FormatPlayers(session.World.State), Is.EqualTo([

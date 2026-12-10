@@ -192,6 +192,7 @@ public sealed class DatabaseTests
         ScenarioDatabaseIndex index = ScenarioDatabaseLoader.LoadIndex(RiseOfTheElves.ScenarioDatabasePath);
 
         Assert.That(index.ScenarioInfos, Is.EquivalentTo(db.ScenarioInfos));
+        Assert.That(index.ScenarioPlayers, Is.EquivalentTo(db.ScenarioPlayers));
     }
 
     [Test]

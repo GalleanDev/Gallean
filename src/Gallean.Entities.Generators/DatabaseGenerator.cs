@@ -22,10 +22,7 @@ public class DatabaseGenerator : IIncrementalGenerator
         string? ScenarioKeyProperty,
         string? LookupKeyProperty,
         string? LookupKeyType,
-        IReadOnlyList<DiagnosticInfo> Diagnostics)
-    {
-        public bool HasIndexRows => IsIndex && !IsPerScenario;
-    }
+        IReadOnlyList<DiagnosticInfo> Diagnostics);
 
     private static readonly DiagnosticDescriptor MultipleKeyPropertiesDescriptor = new(
         "GALENT001",
@@ -197,8 +194,8 @@ public class DatabaseGenerator : IIncrementalGenerator
         string indexClassName = $"{databaseType}DatabaseIndex";
         string contextName = "DbJsonSerializerContext";
 
-        List<EntityMetadata> indexEntities = [.. entities.Where(entity => entity.HasIndexRows)];
-        List<EntityMetadata> ownEntities = [.. entities.Where(entity => !entity.HasIndexRows)];
+        List<EntityMetadata> indexEntities = [.. entities.Where(entity => entity.IsIndex)];
+        List<EntityMetadata> ownEntities = [.. entities.Where(entity => !entity.IsIndex)];
         bool hasIndex = indexEntities.Count > 0;
         bool hasPerScenarioFiles = entities.Any(entity => entity.IsPerScenario);
         bool hasKeys = entities.Any(entity => entity.KeyProperty is not null);
@@ -392,6 +389,12 @@ public class DatabaseGenerator : IIncrementalGenerator
 
                 using (cw.Block($"public static {indexClassName} LoadIndex(string directory)"))
                 {
+                    if (indexEntities.Any(entity => entity.IsPerScenario))
+                    {
+                        cw.AppendLine("IReadOnlyList<string> scenarioDirectories = GetScenarioDirectories(directory);");
+                        cw.AppendLine();
+                    }
+
                     EmitCreateBody(cw, indexEntities, databaseType, indexClassName, isIndex: true, GetFileRowsExpression);
                 }
             }
