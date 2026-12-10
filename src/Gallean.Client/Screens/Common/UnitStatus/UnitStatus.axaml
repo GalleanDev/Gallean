@@ -145,12 +145,10 @@
     <Setter Property="CornerRadius" Value="5.5" />
   </Style>
   <Style Selector="Panel.status-badge > Border.status-counter > TextBlock">
-    <Setter Property="HorizontalAlignment" Value="Center" />
-    <Setter Property="VerticalAlignment" Value="Center" />
+    <Setter Property="TextAlignment" Value="Center" />
     <Setter Property="Foreground" Value="{StaticResource BattleStatusEffectCounterTextBrush}" />
     <Setter Property="FontSize" Value="8" />
     <Setter Property="FontWeight" Value="Bold" />
-    <Setter Property="LineHeight" Value="9" />
   </Style>
 
   <Style Selector=".status-large Panel.status-badge">
@@ -177,7 +175,6 @@
   </Style>
   <Style Selector=".status-large Panel.status-badge > Border.status-counter > TextBlock">
     <Setter Property="FontSize" Value="10" />
-    <Setter Property="LineHeight" Value="11" />
   </Style>
 
   <Style Selector="StackPanel.status-tooltip">
