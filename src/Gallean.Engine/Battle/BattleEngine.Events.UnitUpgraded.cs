@@ -10,7 +10,7 @@ internal partial class BattleEngine
             DefinitionId = ev.ToDefinitionId,
             Level = ev.Level,
             Hitpoints = ev.Hitpoints,
-            Experience = 0,
+            Experience = ev.Experience,
             ExperienceGained = 0
         };
 

@@ -39,7 +39,7 @@ public sealed class BattleEngineUnitUpgradeTests
             new BattleUnitTurnEndingEvent(squire.Id),
             new BattleRoundEndedEvent(),
             new BattleEndedEvent(BattleSide.Attacker),
-            new BattleUnitUpgradedEvent(squire.Id, squireDefinition.Id, knightDefinition.Id, 1, 20, 20)
+            new BattleUnitUpgradedEvent(squire.Id, squireDefinition.Id, knightDefinition.Id, 1, 20, 20, 0)
         ]);
 
         Assert.That(engine.State.GetUnit(squire.Id), Is.EqualTo(
@@ -72,7 +72,7 @@ public sealed class BattleEngineUnitUpgradeTests
             new BattleUnitTurnEndingEvent(squire.Id),
             new BattleRoundEndedEvent(),
             new BattleEndedEvent(BattleSide.Attacker),
-            new BattleUnitUpgradedEvent(squire.Id, squireDefinition.Id, squireDefinition.Id, 2, 20, 20)
+            new BattleUnitUpgradedEvent(squire.Id, squireDefinition.Id, squireDefinition.Id, 2, 20, 20, 0)
         ]);
 
         Assert.That(engine.State.GetUnit(squire.Id), Is.EqualTo(
@@ -110,7 +110,7 @@ public sealed class BattleEngineUnitUpgradeTests
             new BattleUnitTurnEndingEvent(guard.Id),
             new BattleRoundEndedEvent(),
             new BattleEndedEvent(BattleSide.Defender),
-            new BattleUnitUpgradedEvent(guard.Id, guardDefinition.Id, veteranDefinition.Id, 2, 20, 20)
+            new BattleUnitUpgradedEvent(guard.Id, guardDefinition.Id, veteranDefinition.Id, 2, 20, 20, 0)
         ]);
 
         Assert.That(engine.State.GetUnit(guard.Id), Is.EqualTo(
@@ -248,5 +248,41 @@ public sealed class BattleEngineUnitUpgradeTests
 
         Assert.That(engine.State.GetUnit(squire.Id), Is.EqualTo(
             squire with { ExperienceGained = 2, StatusEffects = [new BattleRetreatedStatusEffect()] }));
+    }
+
+    [Test]
+    public void KeepExperienceTest()
+    {
+        UnitDefinition squireDefinition = Fighter("squire", maxHitpoints: 10, initiative: 50, damage: 10, experienceNextLevel: 10, experienceKilled: 0);
+        UnitDefinition knightDefinition = Fighter("knight", maxHitpoints: 20, initiative: 60, damage: 15, experienceNextLevel: 10, experienceKilled: 0);
+        UnitDefinition defenderDefinition = Fighter("defender", maxHitpoints: 10, initiative: 40, damage: 1, experienceNextLevel: 10, experienceKilled: 8);
+
+        BattleUnit squire = new(new BattleUnitId(0), null, squireDefinition.Id, BattleSide.Attacker, 10, 7, 0, 1, [], [], null, [], null, false);
+        BattleUnit defender = TestHelpers.SimpleBattleUnit(new BattleUnitId(1), null, defenderDefinition.Id, BattleSide.Defender, hitpoints: 10);
+
+        BattleEngine engine = new TestBattleEngineBuilder()
+            .WithGlobals(new GlobalVariables { BattleInitiativeVariance = 0, BattleDamageVariance = 0, KeepExperienceAfterUpgrade = true })
+            .WithDefinition(squireDefinition)
+            .WithDefinition(knightDefinition)
+            .WithDefinition(defenderDefinition)
+            .WithUpgradeResolver(new TestBattleUnitUpgradeResolver().WithUpgrade(squireDefinition.Id, new BattleUnitUpgrade(knightDefinition.Id, 1, 20, 20)))
+            .WithAttacker(squire, GridPosition.FrontBottom)
+            .WithDefender(defender, GridPosition.FrontBottom)
+            .Build();
+
+        engine.CheckCommand(new BattleAttackCommand(squire.Id, new BattleAttackUnitTarget(defender.Id)), [
+            new BattleUnitAttackEvent(squire.Id, new BattleAttackUnitTarget(defender.Id), [new UnitAttackDefinitionId("squire")]),
+            new BattleUnitAttackedEvent(squire.Id, defender.Id, new UnitAttackDefinitionId("squire")),
+            new BattleUnitAttackHitEvent(squire.Id, defender.Id, new UnitAttackDefinitionId("squire"), 10),
+            new BattleUnitDiedEvent(defender.Id),
+            new BattleUnitExperienceGainedEvent(squire.Id, 8),
+            new BattleUnitTurnEndingEvent(squire.Id),
+            new BattleRoundEndedEvent(),
+            new BattleEndedEvent(BattleSide.Attacker),
+            new BattleUnitUpgradedEvent(squire.Id, squireDefinition.Id, knightDefinition.Id, 1, 20, 20, 5)
+        ]);
+
+        Assert.That(engine.State.GetUnit(squire.Id), Is.EqualTo(
+            squire with { DefinitionId = knightDefinition.Id, Hitpoints = 20, Experience = 5, ExperienceGained = 0, Level = 1 }));
     }
 }

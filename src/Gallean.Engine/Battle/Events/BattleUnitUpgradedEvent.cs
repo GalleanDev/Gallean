@@ -6,7 +6,8 @@ public sealed record BattleUnitUpgradedEvent(
     UnitDefinitionId ToDefinitionId,
     int Level,
     int Hitpoints,
-    int MaxHitpoints) : BattleEvent
+    int MaxHitpoints,
+    int Experience) : BattleEvent
 {
     public override TResult Accept<TContext, TResult>(IBattleEventVisitor<TContext, TResult> visitor, TContext context)
     {

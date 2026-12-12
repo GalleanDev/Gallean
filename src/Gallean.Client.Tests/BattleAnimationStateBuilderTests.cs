@@ -7896,7 +7896,7 @@ public sealed class BattleAnimationStateBuilderTests
         BattleAnimationState? animation = builder.Build(
             baseState,
             [
-                new BattleUnitUpgradedEvent(new BattleUnitId(1), new UnitDefinitionId("SQUIRE"), new UnitDefinitionId("KNIGHT"), Level: 1, Hitpoints: 150, MaxHitpoints: 150)
+                new BattleUnitUpgradedEvent(new BattleUnitId(1), new UnitDefinitionId("SQUIRE"), new UnitDefinitionId("KNIGHT"), Level: 1, Hitpoints: 150, MaxHitpoints: 150, Experience: 0)
             ]);
         Assert.That(FormatAnimation(Assert.NotNull(animation)), Is.EqualTo([
             "sequence 22 frames",
@@ -7985,9 +7985,9 @@ public sealed class BattleAnimationStateBuilderTests
             baseState,
             [
                 new BattleEndedEvent(BattleSide.Attacker),
-                new BattleUnitUpgradedEvent(new BattleUnitId(1), new UnitDefinitionId("SQUIRE"), new UnitDefinitionId("KNIGHT"), Level: 1, Hitpoints: 150, MaxHitpoints: 150),
+                new BattleUnitUpgradedEvent(new BattleUnitId(1), new UnitDefinitionId("SQUIRE"), new UnitDefinitionId("KNIGHT"), Level: 1, Hitpoints: 150, MaxHitpoints: 150, Experience: 0),
                 new BattleUnitExperienceGainedEvent(new BattleUnitId(3), ExperienceGained: 30),
-                new BattleUnitUpgradedEvent(new BattleUnitId(2), new UnitDefinitionId("ARCHER"), new UnitDefinitionId("MARKSMAN"), Level: 1, Hitpoints: 65, MaxHitpoints: 65)
+                new BattleUnitUpgradedEvent(new BattleUnitId(2), new UnitDefinitionId("ARCHER"), new UnitDefinitionId("MARKSMAN"), Level: 1, Hitpoints: 65, MaxHitpoints: 65, Experience: 0)
             ]);
         Assert.That(FormatAnimation(Assert.NotNull(animation)), Is.EqualTo([
             "sequence 22 frames",
