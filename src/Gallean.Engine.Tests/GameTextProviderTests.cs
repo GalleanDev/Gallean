@@ -187,12 +187,12 @@ public sealed class GameTextProviderTests
     [Test]
     public void ParagraphBreakTextTest()
     {
-        ScenarioDatabase scenarioDb = ScenarioDatabaseLoader.Load(GameDataCommon.Path, "S101SC0000");
+        ScenarioDatabase scenarioDb = ScenarioDatabaseLoader.Load(GameDataCommon.Path, "S137SC0000");
         GameTextProvider provider = GameTextProvider.CreateScenario(LoadGlobalDatabase(), scenarioDb, LanguageDatabase.Empty);
 
-        string actual = provider.GetScenarioText(new ScenarioTextId("S101EV000a:POPUP_TXT:0"));
+        string actual = provider.GetScenarioText(new ScenarioTextId("S137EV0004:OBJECT_TXT:0"));
 
-        Assert.That(actual, Is.EqualTo("A phantom appears before you...\n\nSpecter\n\"All who enter Mortisss' terrritory... ssshall feel her powersss.\""));
+        Assert.That(actual, Is.EqualTo("Objective: Destroy Tairenn Gull.\n\nObjective: Destroy all Empire Generals before reinforcements arrive."));
     }
 
     [Test]
