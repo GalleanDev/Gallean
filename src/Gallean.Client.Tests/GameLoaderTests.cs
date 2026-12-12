@@ -59,7 +59,7 @@ public sealed class GameLoaderTests
     [Test]
     public void LoadCampaignsEnglishTest()
     {
-        (IReadOnlyList<GameCampaign> campaigns, _, _) = new GameLoader(new RandomProvider(0), GameDataCommon.Path, modId: null).LoadCampaigns(Language.English);
+        (IReadOnlyList<GameCampaign> campaigns, _, _, _) = new GameLoader(new RandomProvider(0), GameDataCommon.Path, modId: null).LoadCampaigns(Language.English);
 
         GameScenario tutorial = FindScenario(campaigns, GameLoader.TutorialScenarioId);
 
@@ -71,7 +71,7 @@ public sealed class GameLoaderTests
     [Test]
     public void LoadCampaignsRussianTest()
     {
-        (IReadOnlyList<GameCampaign> campaigns, _, _) = new GameLoader(new RandomProvider(0), GameDataCommon.Path, modId: null).LoadCampaigns(Language.Russian);
+        (IReadOnlyList<GameCampaign> campaigns, _, _, _) = new GameLoader(new RandomProvider(0), GameDataCommon.Path, modId: null).LoadCampaigns(Language.Russian);
 
         GameScenario antagonists = FindScenario(campaigns, "S095SC0000");
         GameScenario tutorial = FindScenario(campaigns, GameLoader.TutorialScenarioId);
@@ -146,8 +146,8 @@ public sealed class GameLoaderTests
         GameLoader gameLoader = new(new RandomProvider(0), GameDataCommon.Path, modId: null);
         GameLoader modGameLoader = new(new RandomProvider(0), sb.GetPath("Data.galleandata"), new ModId("nevendaar"));
 
-        (IReadOnlyList<GameCampaign> campaigns, _, _) = gameLoader.LoadCampaigns(Language.English);
-        (IReadOnlyList<GameCampaign> modCampaigns, _, _) = modGameLoader.LoadCampaigns(Language.English);
+        (IReadOnlyList<GameCampaign> campaigns, _, _, _) = gameLoader.LoadCampaigns(Language.English);
+        (IReadOnlyList<GameCampaign> modCampaigns, _, _, _) = modGameLoader.LoadCampaigns(Language.English);
         (GameSession session, _) = gameLoader.LoadScenario("S095SC0000", customScenario: null, worldState: null, Language.English);
         (GameSession modSession, _) = modGameLoader.LoadScenario("S095SC0000", customScenario: null, worldState: null, Language.English);
 

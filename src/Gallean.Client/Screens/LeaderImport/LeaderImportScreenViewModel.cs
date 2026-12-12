@@ -10,23 +10,24 @@ internal sealed partial class LeaderImportScreenViewModel : AbstractScreenViewMo
     private readonly ScenarioConfigurationScreenViewModel owner;
     private readonly IGameTextProvider texts;
     private readonly IGameDefinitionProvider definitions;
-    private readonly WorldRace race;
     private readonly IUnitStatsProvider stats;
+    private readonly WorldRace race;
 
     public LeaderImportScreenViewModel(
         GameViewModel gameViewModel,
         ScenarioConfigurationScreenViewModel owner,
         IGameTextProvider texts,
         IGameDefinitionProvider definitions,
+        IUnitStatsProvider stats,
         WorldRace race,
         IReadOnlyList<LeaderEntry> entries)
     {
         this.owner = owner;
         this.texts = texts;
         this.definitions = definitions;
+        this.stats = stats;
         this.race = race;
 
-        stats = new UnitStatsProvider(definitions, new GlobalVariables(), ScenarioDefinition.Empty);
         Game = gameViewModel;
         Leaders = BuildLeaders(entries);
         SelectedLeader = ResolveSelection();

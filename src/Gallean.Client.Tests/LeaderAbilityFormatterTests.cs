@@ -10,7 +10,7 @@ public sealed class LeaderAbilityFormatterTests
     public void OriginalNamesTest()
     {
         GameLoader gameLoader = new(new RandomProvider(0), GameDataCommon.Path, modId: null);
-        (_, IGameTextProvider texts, _) = gameLoader.LoadCampaigns(Language.English);
+        (_, IGameTextProvider texts, _, _) = gameLoader.LoadCampaigns(Language.English);
 
         LeaderAbility abilities =
             LeaderAbility.Incorruptible |

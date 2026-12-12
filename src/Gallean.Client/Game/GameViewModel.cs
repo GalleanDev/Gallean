@@ -341,15 +341,15 @@ internal sealed partial class GameViewModel : ObservableObject, IDisposable
 
     private async Task ShowModCampaignSelectAsync(ModId? modId)
     {
-        (IReadOnlyList<GameCampaign> Campaigns, IGameTextProvider Texts, IGameDefinitionProvider Definitions)? data = await TryLoadCampaignsAsync(modId);
+        (IReadOnlyList<GameCampaign> Campaigns, IGameTextProvider Texts, IGameDefinitionProvider Definitions, IUnitStatsProvider Stats)? data = await TryLoadCampaignsAsync(modId);
 
         if (data is not null)
         {
-            (IReadOnlyList<GameCampaign> campaigns, IGameTextProvider texts, IGameDefinitionProvider definitions) = data.Value;
+            (IReadOnlyList<GameCampaign> campaigns, IGameTextProvider texts, IGameDefinitionProvider definitions, IUnitStatsProvider stats) = data.Value;
 
             IReadOnlyList<GameCampaign> customCampaigns = await LoadCustomCampaignsAsync(modId);
 
-            ShowScreen(new CampaignSelectScreenViewModel(this, AssetPreloader, texts, definitions, campaigns, customCampaigns));
+            ShowScreen(new CampaignSelectScreenViewModel(this, AssetPreloader, texts, definitions, stats, campaigns, customCampaigns));
         }
     }
 
@@ -368,15 +368,15 @@ internal sealed partial class GameViewModel : ObservableObject, IDisposable
 
     private async Task ShowModScenarioSelectAsync(ModId? modId)
     {
-        (IReadOnlyList<GameCampaign> Campaigns, IGameTextProvider Texts, IGameDefinitionProvider Definitions)? data = await TryLoadCampaignsAsync(modId);
+        (IReadOnlyList<GameCampaign> Campaigns, IGameTextProvider Texts, IGameDefinitionProvider Definitions, IUnitStatsProvider Stats)? data = await TryLoadCampaignsAsync(modId);
 
         if (data is not null)
         {
-            (IReadOnlyList<GameCampaign> campaigns, IGameTextProvider texts, IGameDefinitionProvider definitions) = data.Value;
+            (IReadOnlyList<GameCampaign> campaigns, IGameTextProvider texts, IGameDefinitionProvider definitions, IUnitStatsProvider stats) = data.Value;
 
             IReadOnlyList<GameScenario> customScenarios = await LoadCustomScenariosAsync(modId);
 
-            ShowScreen(new ScenarioSelectScreenViewModel(this, AssetPreloader, texts, definitions, campaigns, customScenarios));
+            ShowScreen(new ScenarioSelectScreenViewModel(this, AssetPreloader, texts, definitions, stats, campaigns, customScenarios));
         }
     }
 
@@ -1188,7 +1188,7 @@ internal sealed partial class GameViewModel : ObservableObject, IDisposable
         }
     }
 
-    private async Task<(IReadOnlyList<GameCampaign> Campaigns, IGameTextProvider Texts, IGameDefinitionProvider Definitions)?> TryLoadCampaignsAsync(ModId? modId)
+    private async Task<(IReadOnlyList<GameCampaign> Campaigns, IGameTextProvider Texts, IGameDefinitionProvider Definitions, IUnitStatsProvider Stats)?> TryLoadCampaignsAsync(ModId? modId)
     {
         OpenScreen(new LoadingScreenViewModel(Tr("Loading data…")));
 

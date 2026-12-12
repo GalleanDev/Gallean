@@ -12,6 +12,7 @@ internal sealed partial class RaceSelectScreenViewModel : AbstractScreenViewMode
     private readonly IAssetPreloader assetPreloader;
     private readonly IGameTextProvider texts;
     private readonly IGameDefinitionProvider definitions;
+    private readonly IUnitStatsProvider stats;
     private readonly GameScenario scenario;
     private readonly CleanupList assetLeases = new();
 
@@ -20,12 +21,14 @@ internal sealed partial class RaceSelectScreenViewModel : AbstractScreenViewMode
         IAssetPreloader assetPreloader,
         IGameTextProvider texts,
         IGameDefinitionProvider definitions,
+        IUnitStatsProvider stats,
         GameScenario scenario)
     {
         this.gameViewModel = gameViewModel;
         this.assetPreloader = assetPreloader;
         this.texts = texts;
         this.definitions = definitions;
+        this.stats = stats;
         this.scenario = scenario;
 
         List<RaceSelectItemViewModel> races = [];
@@ -112,7 +115,7 @@ internal sealed partial class RaceSelectScreenViewModel : AbstractScreenViewMode
             }
         }
 
-        ScenarioConfigurationScreenViewModel configurationScreen = new(gameViewModel, texts, definitions, scenario, humanRaces.ToImmutable());
+        ScenarioConfigurationScreenViewModel configurationScreen = new(gameViewModel, texts, definitions, stats, scenario, humanRaces.ToImmutable());
         gameViewModel.OpenScreen(configurationScreen);
     }
 

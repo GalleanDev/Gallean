@@ -12,9 +12,9 @@ internal sealed class GameLoader(IRandomProvider random, string gameDataPath, Mo
 
     public ModId? ModId => modId;
 
-    public (IReadOnlyList<GameCampaign> Campaigns, IGameTextProvider Texts, IGameDefinitionProvider Definitions) LoadCampaigns(Language language)
+    public (IReadOnlyList<GameCampaign> Campaigns, IGameTextProvider Texts, IGameDefinitionProvider Definitions, IUnitStatsProvider Stats) LoadCampaigns(Language language)
     {
-        (IReadOnlyList<ScenarioCampaign> campaigns, IGameTextProvider texts, IGameDefinitionProvider definitions) = library.LoadCampaigns(language);
+        (IReadOnlyList<ScenarioCampaign> campaigns, IGameTextProvider texts, IGameDefinitionProvider definitions, IUnitStatsProvider stats) = library.LoadCampaigns(language);
 
         List<GameCampaign> result = [];
 
@@ -36,7 +36,7 @@ internal sealed class GameLoader(IRandomProvider random, string gameDataPath, Mo
                 scenarios));
         }
 
-        return (result, texts, definitions);
+        return (result, texts, definitions, stats);
     }
 
     public GameScenario LoadCustomScenario(CustomScenarioFile customScenario, Language language)

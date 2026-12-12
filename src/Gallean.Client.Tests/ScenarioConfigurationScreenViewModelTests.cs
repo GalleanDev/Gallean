@@ -98,12 +98,13 @@ public sealed class ScenarioConfigurationScreenViewModelTests
             IsSkirmish: false,
             CanImportLeader: false,
             []);
-        (_, IGameTextProvider texts, IGameDefinitionProvider definitions) = new GameLoader(new RandomProvider(0), GameDataCommon.Path, modId: null).LoadCampaigns(Language.English);
+        (_, IGameTextProvider texts, IGameDefinitionProvider definitions, IUnitStatsProvider stats) = new GameLoader(new RandomProvider(0), GameDataCommon.Path, modId: null).LoadCampaigns(Language.English);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
         ScenarioConfigurationScreenViewModel viewModel = new(
             gameViewModel,
             texts,
             definitions,
+            stats,
             scenario,
             [new ScenarioRace(WorldRace.Human, new GlobalTextId("X000TG0000"))]);
 
@@ -292,12 +293,13 @@ public sealed class ScenarioConfigurationScreenViewModelTests
         await store.SaveAsync(modId: null, Uther, new DateTimeOffset(2001, 2, 3, 4, 5, 6, TimeSpan.Zero), null);
 
         GameScenario scenario = new(ModId: null, CustomScenarioId: null, "S202SC0000", "Quest", null, null, 1, 48, 5, null, IsSkirmish: true, CanImportLeader: true, []);
-        (_, IGameTextProvider texts, IGameDefinitionProvider definitions) = new GameLoader(new RandomProvider(0), GameDataCommon.Path, modId: null).LoadCampaigns(Language.English);
+        (_, IGameTextProvider texts, IGameDefinitionProvider definitions, IUnitStatsProvider stats) = new GameLoader(new RandomProvider(0), GameDataCommon.Path, modId: null).LoadCampaigns(Language.English);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().WithLeaderStore(store).Build();
         ScenarioConfigurationScreenViewModel viewModel = new(
             gameViewModel,
             texts,
             definitions,
+            stats,
             scenario,
             [new ScenarioRace(WorldRace.Human, new GlobalTextId("X000TG0000"))]);
 
@@ -382,12 +384,13 @@ public sealed class ScenarioConfigurationScreenViewModelTests
         await store.SaveAsync(modId: null, Uther, new DateTimeOffset(2001, 2, 3, 4, 5, 6, TimeSpan.Zero), null);
 
         GameScenario scenario = new(ModId: null, CustomScenarioId: null, "S202SC0000", "Quest", null, null, 1, 48, 5, null, IsSkirmish: true, CanImportLeader: true, []);
-        (_, IGameTextProvider texts, IGameDefinitionProvider definitions) = new GameLoader(new RandomProvider(0), GameDataCommon.Path, modId: null).LoadCampaigns(Language.English);
+        (_, IGameTextProvider texts, IGameDefinitionProvider definitions, IUnitStatsProvider stats) = new GameLoader(new RandomProvider(0), GameDataCommon.Path, modId: null).LoadCampaigns(Language.English);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().WithLeaderStore(store).Build();
         ScenarioConfigurationScreenViewModel viewModel = new(
             gameViewModel,
             texts,
             definitions,
+            stats,
             scenario,
             [new ScenarioRace(WorldRace.Human, new GlobalTextId("X000TG0000"))]);
 
@@ -408,12 +411,13 @@ public sealed class ScenarioConfigurationScreenViewModelTests
     public void HotseatImportLeaderTest()
     {
         GameScenario scenario = new(ModId: null, CustomScenarioId: null, "S202SC0000", "Quest", null, null, 1, 48, 5, null, IsSkirmish: true, CanImportLeader: true, []);
-        (_, IGameTextProvider texts, IGameDefinitionProvider definitions) = new GameLoader(new RandomProvider(0), GameDataCommon.Path, modId: null).LoadCampaigns(Language.English);
+        (_, IGameTextProvider texts, IGameDefinitionProvider definitions, IUnitStatsProvider stats) = new GameLoader(new RandomProvider(0), GameDataCommon.Path, modId: null).LoadCampaigns(Language.English);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
         ScenarioConfigurationScreenViewModel viewModel = new(
             gameViewModel,
             texts,
             definitions,
+            stats,
             scenario,
             [
                 new ScenarioRace(WorldRace.Human, new GlobalTextId("X000TG0000")),
@@ -428,12 +432,13 @@ public sealed class ScenarioConfigurationScreenViewModelTests
     public void SagaImportLeaderTest()
     {
         GameScenario scenario = new(ModId: null, CustomScenarioId: null, "S107SC0000", "Saga", null, null, 1, 48, 5, null, IsSkirmish: false, CanImportLeader: false, []);
-        (_, IGameTextProvider texts, IGameDefinitionProvider definitions) = new GameLoader(new RandomProvider(0), GameDataCommon.Path, modId: null).LoadCampaigns(Language.English);
+        (_, IGameTextProvider texts, IGameDefinitionProvider definitions, IUnitStatsProvider stats) = new GameLoader(new RandomProvider(0), GameDataCommon.Path, modId: null).LoadCampaigns(Language.English);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
         ScenarioConfigurationScreenViewModel viewModel = new(
             gameViewModel,
             texts,
             definitions,
+            stats,
             scenario,
             [new ScenarioRace(WorldRace.Human, new GlobalTextId("X000TG0000"))]);
 
@@ -445,12 +450,13 @@ public sealed class ScenarioConfigurationScreenViewModelTests
     public void MiniCampaignImportLeaderTest()
     {
         GameScenario scenario = new(ModId: null, CustomScenarioId: null, "S123SC0000", "A Light in the Forest", null, null, 12, 72, 10, null, IsSkirmish: false, CanImportLeader: true, []);
-        (_, IGameTextProvider texts, IGameDefinitionProvider definitions) = new GameLoader(new RandomProvider(0), GameDataCommon.Path, modId: null).LoadCampaigns(Language.English);
+        (_, IGameTextProvider texts, IGameDefinitionProvider definitions, IUnitStatsProvider stats) = new GameLoader(new RandomProvider(0), GameDataCommon.Path, modId: null).LoadCampaigns(Language.English);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
         ScenarioConfigurationScreenViewModel viewModel = new(
             gameViewModel,
             texts,
             definitions,
+            stats,
             scenario,
             [new ScenarioRace(WorldRace.Human, new GlobalTextId("X000TG0000"))]);
 
@@ -468,12 +474,13 @@ public sealed class ScenarioConfigurationScreenViewModelTests
         await store.SaveAsync(modId: null, Uther, new DateTimeOffset(2001, 2, 3, 4, 5, 6, TimeSpan.Zero), null);
 
         GameScenario scenario = new(ModId: null, CustomScenarioId: null, "S202SC0000", "Quest", null, null, 1, 48, 5, null, IsSkirmish: true, CanImportLeader: true, []);
-        (_, IGameTextProvider texts, IGameDefinitionProvider definitions) = new GameLoader(new RandomProvider(0), GameDataCommon.Path, modId: null).LoadCampaigns(Language.English);
+        (_, IGameTextProvider texts, IGameDefinitionProvider definitions, IUnitStatsProvider stats) = new GameLoader(new RandomProvider(0), GameDataCommon.Path, modId: null).LoadCampaigns(Language.English);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().WithLeaderStore(store).Build();
         ScenarioConfigurationScreenViewModel viewModel = new(
             gameViewModel,
             texts,
             definitions,
+            stats,
             scenario,
             [new ScenarioRace(WorldRace.Human, new GlobalTextId("X000TG0000"))]);
 
@@ -531,12 +538,13 @@ public sealed class ScenarioConfigurationScreenViewModelTests
         await store.SaveAsync(new ModId("nevendaar"), Uther, new DateTimeOffset(2001, 2, 3, 4, 5, 6, TimeSpan.Zero), null);
 
         GameScenario scenario = new(ModId: null, CustomScenarioId: null, "S202SC0000", "Quest", null, null, 1, 48, 5, null, IsSkirmish: true, CanImportLeader: true, []);
-        (_, IGameTextProvider texts, IGameDefinitionProvider definitions) = new GameLoader(new RandomProvider(0), GameDataCommon.Path, modId: null).LoadCampaigns(Language.English);
+        (_, IGameTextProvider texts, IGameDefinitionProvider definitions, IUnitStatsProvider stats) = new GameLoader(new RandomProvider(0), GameDataCommon.Path, modId: null).LoadCampaigns(Language.English);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().WithLeaderStore(store).Build();
         ScenarioConfigurationScreenViewModel viewModel = new(
             gameViewModel,
             texts,
             definitions,
+            stats,
             scenario,
             [new ScenarioRace(WorldRace.Human, new GlobalTextId("X000TG0000"))]);
 

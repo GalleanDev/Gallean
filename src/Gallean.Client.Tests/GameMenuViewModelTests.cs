@@ -163,10 +163,10 @@ public sealed class GameMenuViewModelTests
 
         await exportPicker.ExportCommand.ExecuteAsync(null);
 
-        (IReadOnlyList<GameCampaign> campaigns, IGameTextProvider menuTexts, IGameDefinitionProvider definitions) = gameLoader.LoadCampaigns(Language.English);
+        (IReadOnlyList<GameCampaign> campaigns, IGameTextProvider menuTexts, IGameDefinitionProvider definitions, IUnitStatsProvider stats) = gameLoader.LoadCampaigns(Language.English);
         GameScenario quest = campaigns[0].Scenarios[2];
         ScenarioRace human = quest.PlayableRaces[0];
-        ScenarioConfigurationScreenViewModel lordScreen = new(gameViewModel, menuTexts, definitions, quest, [human]);
+        ScenarioConfigurationScreenViewModel lordScreen = new(gameViewModel, menuTexts, definitions, stats, quest, [human]);
         gameViewModel.ShowScreen(lordScreen);
 
         Assert.That(quest.IsSkirmish, Is.True);

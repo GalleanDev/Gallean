@@ -23,7 +23,7 @@ public sealed class ScenarioLibrary(IRandomProvider random, string gameDataPath,
         return modIds;
     }
 
-    public (IReadOnlyList<ScenarioCampaign> Campaigns, IGameTextProvider Texts, IGameDefinitionProvider Definitions) LoadCampaigns(Language language)
+    public (IReadOnlyList<ScenarioCampaign> Campaigns, IGameTextProvider Texts, IGameDefinitionProvider Definitions, IUnitStatsProvider Stats) LoadCampaigns(Language language)
     {
         IReadOnlyList<ScenarioCampaign> campaigns = ScenarioLoader.EnumerateCampaigns(
             globalDatabaseIndex.Value,
@@ -31,8 +31,9 @@ public sealed class ScenarioLibrary(IRandomProvider random, string gameDataPath,
             campaignDatabase.Value);
         IGameTextProvider texts = CreateCatalogTextProvider(scenarioDatabaseIndex.Value, language);
         IGameDefinitionProvider definitions = new GameDefinitionProvider(globalDatabase.Value, modId);
+        IUnitStatsProvider stats = new UnitStatsProvider(definitions, globalVariables.Value, ScenarioDefinition.Empty);
 
-        return (campaigns, texts, definitions);
+        return (campaigns, texts, definitions, stats);
     }
 
     public (ScenarioCampaign Campaign, IGameTextProvider Texts) LoadCampaign(ScenarioLibraryFile file, Language language)

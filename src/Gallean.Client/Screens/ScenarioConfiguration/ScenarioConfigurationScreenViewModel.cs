@@ -13,6 +13,7 @@ internal sealed partial class ScenarioConfigurationScreenViewModel : AbstractScr
 
     private readonly IGameTextProvider texts;
     private readonly IGameDefinitionProvider definitions;
+    private readonly IUnitStatsProvider stats;
     private readonly GameScenario scenario;
     private readonly ImmutableArray<ScenarioRace> humanRaces;
     private readonly ScenarioConfiguration configuration;
@@ -23,9 +24,10 @@ internal sealed partial class ScenarioConfigurationScreenViewModel : AbstractScr
         GameViewModel gameViewModel,
         IGameTextProvider texts,
         IGameDefinitionProvider definitions,
+        IUnitStatsProvider stats,
         GameScenario scenario,
         ImmutableArray<ScenarioRace> humanRaces)
-        : this(gameViewModel, texts, definitions, scenario, humanRaces, CreateConfiguration(humanRaces), 0)
+        : this(gameViewModel, texts, definitions, stats, scenario, humanRaces, CreateConfiguration(humanRaces), 0)
     {
     }
 
@@ -33,6 +35,7 @@ internal sealed partial class ScenarioConfigurationScreenViewModel : AbstractScr
         GameViewModel gameViewModel,
         IGameTextProvider texts,
         IGameDefinitionProvider definitions,
+        IUnitStatsProvider stats,
         GameScenario scenario,
         ImmutableArray<ScenarioRace> humanRaces,
         ScenarioConfiguration configuration,
@@ -40,6 +43,7 @@ internal sealed partial class ScenarioConfigurationScreenViewModel : AbstractScr
     {
         this.texts = texts;
         this.definitions = definitions;
+        this.stats = stats;
         this.scenario = scenario;
         this.humanRaces = humanRaces;
         this.configuration = configuration;
@@ -255,7 +259,7 @@ internal sealed partial class ScenarioConfigurationScreenViewModel : AbstractScr
     [RelayCommand]
     private void Next()
     {
-        Game.OpenScreen(new ScenarioConfigurationScreenViewModel(Game, texts, definitions, scenario, humanRaces, BuildConfiguration(), playerIndex + 1));
+        Game.OpenScreen(new ScenarioConfigurationScreenViewModel(Game, texts, definitions, stats, scenario, humanRaces, BuildConfiguration(), playerIndex + 1));
     }
 
     [RelayCommand(CanExecute = nameof(CanImportLeader))]
@@ -263,7 +267,7 @@ internal sealed partial class ScenarioConfigurationScreenViewModel : AbstractScr
     {
         IReadOnlyList<LeaderEntry> entries = await Game.EnumerateLeadersAsync(definitions.ModId);
 
-        Game.OpenScreen(new LeaderImportScreenViewModel(Game, this, texts, definitions, race, entries));
+        Game.OpenScreen(new LeaderImportScreenViewModel(Game, this, texts, definitions, stats, race, entries));
     }
 
     protected override bool TryClose()

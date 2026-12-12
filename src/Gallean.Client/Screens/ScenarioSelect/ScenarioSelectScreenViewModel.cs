@@ -10,6 +10,7 @@ internal sealed partial class ScenarioSelectScreenViewModel : AbstractScreenView
     private readonly IAssetPreloader assetPreloader;
     private readonly IGameTextProvider texts;
     private readonly IGameDefinitionProvider definitions;
+    private readonly IUnitStatsProvider stats;
     private readonly MusicQueue musicQueue;
 
     public ScenarioSelectScreenViewModel(
@@ -17,12 +18,14 @@ internal sealed partial class ScenarioSelectScreenViewModel : AbstractScreenView
         IAssetPreloader assetPreloader,
         IGameTextProvider texts,
         IGameDefinitionProvider definitions,
+        IUnitStatsProvider stats,
         IReadOnlyList<GameCampaign> campaigns,
         IReadOnlyList<GameScenario> customScenarios)
     {
         this.assetPreloader = assetPreloader;
         this.texts = texts;
         this.definitions = definitions;
+        this.stats = stats;
         musicQueue = MusicQueue.Create([new AssetSoundKey.MenuMusic { ModId = definitions.ModId }], isLooping: true);
 
         Game = gameViewModel;
@@ -162,7 +165,7 @@ internal sealed partial class ScenarioSelectScreenViewModel : AbstractScreenView
             return;
         }
 
-        Game.OpenScreen(new RaceSelectScreenViewModel(Game, assetPreloader, texts, definitions, SelectedScenario));
+        Game.OpenScreen(new RaceSelectScreenViewModel(Game, assetPreloader, texts, definitions, stats, SelectedScenario));
     }
 
     private bool CanStart()
