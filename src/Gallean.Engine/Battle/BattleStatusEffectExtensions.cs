@@ -18,8 +18,8 @@ internal static class BattleStatusEffectExtensions
                 BattleRetreatedStatusEffect => false,
                 BattleFortificationStatusEffect => false,
                 BattleIncreaseDamageStatusEffect => false,
-                BattleReduceDamageStatusEffect => true,
-                BattleReduceInitiativeStatusEffect => true,
+                BattleReduceDamageStatusEffect => false,
+                BattleReduceInitiativeStatusEffect => false,
                 BattleShatterArmorStatusEffect => false,
                 BattleCureStatusEffect => false,
                 BattleTransformStatusEffect transform => IsCurableTransform(transform.Type)
