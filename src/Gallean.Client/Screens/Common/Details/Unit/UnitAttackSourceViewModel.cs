@@ -1,12 +1,13 @@
 using Avalonia.Media;
+using Gallean.Engine;
 
 namespace Gallean.Client;
 
 internal sealed record UnitAttackSourceViewModel(IconMoniker Icon, string Text, Color Color)
 {
-    public static UnitAttackSourceViewModel Create(UnitAttackSource source)
+    public static UnitAttackSourceViewModel Create(UnitAttackSource source, IGameDefinitionProvider definitions, IGameTextProvider texts)
     {
-        string text = UnitAttackFormatter.FormatSource(source);
+        string text = UnitAttackFormatter.FormatSource(source, definitions, texts);
 
         if (source == UnitAttackSource.Weapon)
         {

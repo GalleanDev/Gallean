@@ -117,7 +117,7 @@ internal static class UnitPermanentModifierBuilder
                     UnitModifierIconResolver.Resolve(definition),
                     group.Key.Name,
                     group.Key.Description,
-                    FormatEffects(definition, texts),
+                    FormatEffects(definition, definitions, texts),
                     group.Count(),
                     []);
             }
@@ -130,7 +130,7 @@ internal static class UnitPermanentModifierBuilder
         IGameTextProvider texts)
     {
         ILookup<(string Effects, UnitModifierSource Source), UnitModifierDefinition> groups = modifiers.ToLookup(
-            modifier => (FormatEffects(WithoutStats(definitions.GetUnitModifier(modifier.DefinitionId)), texts), modifier.Source),
+            modifier => (FormatEffects(WithoutStats(definitions.GetUnitModifier(modifier.DefinitionId)), definitions, texts), modifier.Source),
             modifier => WithoutStats(definitions.GetUnitModifier(modifier.DefinitionId)));
 
         foreach (IGrouping<(string Effects, UnitModifierSource Source), UnitModifierDefinition> group in groups)
@@ -142,7 +142,7 @@ internal static class UnitPermanentModifierBuilder
                 yield return new UnitPermanentModifierViewModel(
                     ResolveType(definition),
                     UnitModifierIconResolver.Resolve(definition),
-                    FormatEffects(definition, texts),
+                    FormatEffects(definition, definitions, texts),
                     FormatSource(group.Key.Source),
                     null,
                     group.Count(),
@@ -169,7 +169,7 @@ internal static class UnitPermanentModifierBuilder
 
             if (builder.TryBuild(out UnitModifierDefinition? total) && stat.Get(total) != default)
             {
-                yield return BuildStat(total, BuildSources(stat, modifiers, definitions), texts);
+                yield return BuildStat(total, BuildSources(stat, modifiers, definitions), definitions, texts);
             }
         }
     }
@@ -177,11 +177,12 @@ internal static class UnitPermanentModifierBuilder
     private static UnitPermanentModifierViewModel BuildStat(
         UnitModifierDefinition definition,
         IReadOnlyList<UnitPermanentModifierSourceViewModel> sources,
+        IGameDefinitionProvider definitions,
         IGameTextProvider texts)
     {
         UnitPermanentModifierType type = ResolveType(definition);
         IconMoniker icon = UnitModifierIconResolver.Resolve(definition);
-        string name = FormatEffects(definition, texts);
+        string name = FormatEffects(definition, definitions, texts);
 
         if (sources.Count > 1)
         {
@@ -287,9 +288,9 @@ internal static class UnitPermanentModifierBuilder
         return (name.Text, description.Text);
     }
 
-    private static string FormatEffects(UnitModifierDefinition modifier, IGameTextProvider texts)
+    private static string FormatEffects(UnitModifierDefinition modifier, IGameDefinitionProvider definitions, IGameTextProvider texts)
     {
-        return string.Join(", ", UnitModifierFormatter.FormatEffects(modifier, texts));
+        return string.Join(", ", UnitModifierFormatter.FormatEffects(modifier, definitions, texts));
     }
 
     private static string FormatSource(UnitModifierSource source)

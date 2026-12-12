@@ -4,7 +4,7 @@ namespace Gallean.Client;
 
 internal sealed record ItemAttackViewModel(string? Amount, UnitAttackViewModel Attack)
 {
-    public static ItemAttackViewModel Create(UnitAttackDefinition attack, bool attacksTwice)
+    public static ItemAttackViewModel Create(UnitAttackDefinition attack, bool attacksTwice, IGameDefinitionProvider definitions, IGameTextProvider texts)
     {
         string? amount;
 
@@ -21,6 +21,6 @@ internal sealed record ItemAttackViewModel(string? Amount, UnitAttackViewModel A
             amount = null;
         }
 
-        return new ItemAttackViewModel(amount, UnitAttackViewModel.Create(attack, attacksTwice, drain: null));
+        return new ItemAttackViewModel(amount, UnitAttackViewModel.Create(attack, attacksTwice, drain: null, definitions, texts));
     }
 }

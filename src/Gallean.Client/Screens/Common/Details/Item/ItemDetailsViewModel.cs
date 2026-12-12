@@ -78,7 +78,7 @@ internal sealed record ItemDetailsViewModel(
             ItemFormatter.FormatName(definitions, texts, definitionId, charges),
             ItemFormatter.FormatCategory(definition.Category),
             ItemFormatter.FormatDescription(definitions, texts, definitionId),
-            CreateAttack(attack),
+            CreateAttack(attack, definitions, texts),
             CreateSummons(definition, attack, definitions, texts),
             stats,
             GetSpellEffect(definition, definitions, texts),
@@ -152,11 +152,11 @@ internal sealed record ItemDetailsViewModel(
         }
     }
 
-    private static ItemAttackViewModel? CreateAttack(UnitAttackDefinition? attack)
+    private static ItemAttackViewModel? CreateAttack(UnitAttackDefinition? attack, IGameDefinitionProvider definitions, IGameTextProvider texts)
     {
         if (attack is not null && attack.SummonUnitIds.IsEmpty)
         {
-            return ItemAttackViewModel.Create(attack, attacksTwice: false);
+            return ItemAttackViewModel.Create(attack, attacksTwice: false, definitions, texts);
         }
         else
         {
@@ -176,7 +176,7 @@ internal sealed record ItemDetailsViewModel(
         {
             UnitDefinition unit = definitions.GetUnit(unitId);
 
-            summons.Add(SummonViewModel.Create(unit, texts, definitions.ModId));
+            summons.Add(SummonViewModel.Create(unit, definitions, texts));
         }
 
         return summons;

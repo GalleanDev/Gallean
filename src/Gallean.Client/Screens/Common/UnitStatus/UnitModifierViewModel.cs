@@ -23,6 +23,7 @@ internal sealed record UnitModifierViewModel(string Effects, TextSpans? Duration
                     definitions.GetUnitModifier(modifier.DefinitionId),
                     TrSpans("Turns left: {0:*}", remainingTurns),
                     ResolveCategory(modifier),
+                    definitions,
                     texts));
             }
         }
@@ -38,22 +39,27 @@ internal sealed record UnitModifierViewModel(string Effects, TextSpans? Duration
         {
             if (modifier.RemainingTurns is not null)
             {
-                result.Add(Create(definitions.GetUnitModifier(modifier.DefinitionId), null, ResolveCategory(modifier), texts));
+                result.Add(Create(definitions.GetUnitModifier(modifier.DefinitionId), null, ResolveCategory(modifier), definitions, texts));
             }
         }
 
         foreach (BattleUnitWardModifier wardModifier in unit.WardModifiers)
         {
-            result.Add(Create(definitions.GetUnitModifier(wardModifier.ModifierId), TrSpans("Until the caster's next turn"), UnitModifierCategory.Magic, texts));
+            result.Add(Create(definitions.GetUnitModifier(wardModifier.ModifierId), TrSpans("Until the caster's next turn"), UnitModifierCategory.Magic, definitions, texts));
         }
 
         return result;
     }
 
-    private static UnitModifierViewModel Create(UnitModifierDefinition definition, TextSpans? duration, UnitModifierCategory category, IGameTextProvider texts)
+    private static UnitModifierViewModel Create(
+        UnitModifierDefinition definition,
+        TextSpans? duration,
+        UnitModifierCategory category,
+        IGameDefinitionProvider definitions,
+        IGameTextProvider texts)
     {
         return new UnitModifierViewModel(
-            string.Join(", ", UnitModifierFormatter.FormatEffects(definition, texts)),
+            string.Join(", ", UnitModifierFormatter.FormatEffects(definition, definitions, texts)),
             duration,
             category,
             ResolveType(definition));

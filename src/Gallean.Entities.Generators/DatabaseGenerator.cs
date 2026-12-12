@@ -284,11 +284,11 @@ public class DatabaseGenerator : IIncrementalGenerator
             }
             cw.AppendLine();
 
-            using (cw.Block("private static DbArchive.File GetFile(IReadOnlyList<DbArchive.Directory> dataDirectories, string fileName)"))
+            using (cw.Block("private static DbArchive.File GetFile(IReadOnlyList<DbArchive.Directory> dataDirectories, string directoryName, string fileName)"))
             {
                 using (cw.Block("foreach (DbArchive.Directory dataDirectory in dataDirectories)"))
                 {
-                    cw.AppendLine("DbArchive.Directory directory = dataDirectory.GetDirectory(DirectoryName);");
+                    cw.AppendLine("DbArchive.Directory directory = dataDirectory.GetDirectory(directoryName);");
                     cw.AppendLine("DbArchive.File file = directory.GetFile(fileName);");
                     cw.AppendLine();
 
@@ -299,7 +299,7 @@ public class DatabaseGenerator : IIncrementalGenerator
                 }
                 cw.AppendLine();
                 cw.AppendLine("DbArchive.Directory originalDataDirectory = dataDirectories[^1];");
-                cw.AppendLine("DbArchive.Directory originalDirectory = originalDataDirectory.GetDirectory(DirectoryName);");
+                cw.AppendLine("DbArchive.Directory originalDirectory = originalDataDirectory.GetDirectory(directoryName);");
                 cw.AppendLine();
                 cw.AppendLine("return originalDirectory.GetFile(fileName);");
             }
@@ -633,7 +633,19 @@ public class DatabaseGenerator : IIncrementalGenerator
 
     private static string GetFileRowsExpression(EntityMetadata entity)
     {
-        string fileName = entity.FileName.Split('/').Last();
+        int separatorIndex = entity.FileName.LastIndexOf('/');
+        string fileName = entity.FileName.Substring(separatorIndex + 1);
+        string directoryExpression;
+
+        if (separatorIndex >= 0)
+        {
+            directoryExpression = $"\"{entity.FileName.Substring(0, separatorIndex)}\"";
+        }
+        else
+        {
+            directoryExpression = "DirectoryName";
+        }
+
         string deserializeExpression;
 
         if (entity.IsPerScenario)
@@ -642,11 +654,11 @@ public class DatabaseGenerator : IIncrementalGenerator
         }
         else if (entity.IsOptional)
         {
-            deserializeExpression = $"DeserializeOptionalList<{entity.FullyQualifiedName}>(GetFile(dataDirectories, \"{fileName}\"), Context.{entity.ClassName}ListInfo)";
+            deserializeExpression = $"DeserializeOptionalList<{entity.FullyQualifiedName}>(GetFile(dataDirectories, {directoryExpression}, \"{fileName}\"), Context.{entity.ClassName}ListInfo)";
         }
         else
         {
-            deserializeExpression = $"DeserializeList<{entity.FullyQualifiedName}>(GetFile(dataDirectories, \"{fileName}\"), Context.{entity.ClassName}ListInfo)";
+            deserializeExpression = $"DeserializeList<{entity.FullyQualifiedName}>(GetFile(dataDirectories, {directoryExpression}, \"{fileName}\"), Context.{entity.ClassName}ListInfo)";
         }
 
         if (entity.KeyProperty is not null)
@@ -665,7 +677,7 @@ public class DatabaseGenerator : IIncrementalGenerator
 
         if (databaseType == "Global")
         {
-            arguments.Add("DeserializeList<Db.GlobalVariables>(GetFile(dataDirectories, \"GVars.json\"), Context.GlobalVariablesListInfo).Single()");
+            arguments.Add("DeserializeList<Db.GlobalVariables>(GetFile(dataDirectories, DirectoryName, \"GVars.json\"), Context.GlobalVariablesListInfo).Single()");
         }
 
         foreach (EntityMetadata entity in entities)

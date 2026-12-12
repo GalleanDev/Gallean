@@ -31,20 +31,22 @@ internal sealed record SummonViewModel(
                Stats.SequenceEqual(other.Stats);
     }
 
-    public static SummonViewModel Create(UnitDefinition definition, IGameTextProvider texts, ModId? modId)
+    public static SummonViewModel Create(UnitDefinition definition, IGameDefinitionProvider definitions, IGameTextProvider texts)
     {
         GlobalText name = texts.GetGlobalText(definition.NameTextId);
         UnitAttackDefinition attack = definition.Attack;
+        StatValueViewModel targets = new(UnitAttackFormatter.FormatTargets(attack.Reach, texts), 0);
+        string? reachName = UnitAttackFormatter.FormatReachName(attack.Reach, texts);
 
         return new SummonViewModel(
-            new AssetSpriteKey.UnitPortrait(definition.Id) { ModId = modId },
+            new AssetSpriteKey.UnitPortrait(definition.Id) { ModId = definitions.ModId },
             name.Text,
             definition.Level,
-            ItemAttackViewModel.Create(attack, definition.AttacksTwice),
+            ItemAttackViewModel.Create(attack, definition.AttacksTwice, definitions, texts),
             [
                 new StatRowViewModel(IconMoniker.Hitpoint, Tr("Hit points"), CreateValue(definition.MaxHitpoints.ToString()), null, null),
                 new StatRowViewModel(IconMoniker.Armor, Tr("Armor"), CreateValue(definition.Armor.ToString()), null, null),
-                new StatRowViewModel(IconMoniker.Target, Tr("Targets"), CreateTargets(attack.Reach), null, null),
+                new StatRowViewModel(IconMoniker.Target, Tr("Targets"), targets, null, reachName),
                 new StatRowViewModel(IconMoniker.Accuracy, Tr("Accuracy"), CreateValue($"{attack.Accuracy}%"), null, null),
                 new StatRowViewModel(IconMoniker.Initiative, Tr("Initiative"), CreateValue(attack.Initiative.ToString()), null, null)
             ]);
@@ -66,15 +68,5 @@ internal sealed record SummonViewModel(
     private static StatValueViewModel CreateValue(string text)
     {
         return new StatValueViewModel(TextSpans.FromText(text), 0);
-    }
-
-    private static StatValueViewModel CreateTargets(UnitAttackReach reach)
-    {
-        return reach switch
-        {
-            { Area: UnitAttackArea.All } => new StatValueViewModel(TrSpans("{0:b} {1:i}", GridPosition.Count, Tr("(All)")), 0),
-            { Area: UnitAttackArea.Pattern pattern, IsMelee: false } => new StatValueViewModel(TrSpans("{0:b} {1:i}", pattern.MaxTargets, Tr("(Ranged)")), 0),
-            { Area: UnitAttackArea.Pattern pattern, IsMelee: true } => new StatValueViewModel(TrSpans("{0:b} {1:i}", pattern.MaxTargets, Tr("(Melee)")), 0)
-        };
     }
 }

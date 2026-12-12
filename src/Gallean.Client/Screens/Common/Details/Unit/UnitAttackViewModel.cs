@@ -9,8 +9,15 @@ internal sealed record UnitAttackViewModel(
     StatValueViewModel? Drain,
     StatValueViewModel? CriticalHit)
 {
-    public static UnitAttackViewModel Create(UnitAttackDefinition attack, bool attacksTwice, StatValueViewModel? drain)
+    public static UnitAttackViewModel Create(
+        UnitAttackDefinition attack,
+        bool attacksTwice,
+        StatValueViewModel? drain,
+        IGameDefinitionProvider definitions,
+        IGameTextProvider texts)
     {
-        return new UnitAttackViewModel(UnitAttackFormatter.FormatType(attack.Type), UnitAttackSourceViewModel.Create(attack.Source), attacksTwice, drain, CriticalHit: null);
+        UnitAttackSourceViewModel source = UnitAttackSourceViewModel.Create(attack.Source, definitions, texts);
+
+        return new UnitAttackViewModel(UnitAttackFormatter.FormatType(attack.Type), source, attacksTwice, drain, null);
     }
 }

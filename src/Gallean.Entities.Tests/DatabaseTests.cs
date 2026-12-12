@@ -107,6 +107,7 @@ public sealed class DatabaseTests
         {
             Assert.That(index.Races, Is.EquivalentTo(db.Races));
             Assert.That(index.TextGlobals, Is.EquivalentTo(db.TextGlobals));
+            Assert.That(index.TextInterfaces, Is.EquivalentTo(db.TextInterfaces));
         }
     }
 
@@ -300,6 +301,36 @@ public sealed class DatabaseTests
         Assert.That(modDb.ScenarioRods, Is.Empty);
         Assert.That(modScenarioDb.ScenarioVariables, Is.EqualTo([new Db.ScenarioVariable("S002SC0000", 5, "TOWERS", 4)]));
         Assert.That(modScenarioDb.ScenarioRods, Is.Empty);
+    }
+
+    [Test]
+    public void ModInterfaceTextTest()
+    {
+        using Sandbox sb = Sandbox.Create();
+
+        sb.CreateDirectory("Data/Globals");
+        sb.CreateDirectory("Data/Interf");
+        sb.CreateDirectory("Data/Mods/nevendaar/Interf");
+        sb.WriteTextFile("Data/Globals/Gunits.json", """{"formatVersion":1,"rows":[]}""");
+        sb.WriteTextFile("Data/Globals/GItem.json", """{"formatVersion":1,"rows":[]}""");
+        sb.WriteTextFile("Data/Globals/Grace.json", """{"formatVersion":1,"rows":[]}""");
+        sb.WriteTextFile("Data/Globals/Tglobal.json", """{"formatVersion":1,"rows":[]}""");
+        sb.WriteTextFile("Data/Globals/Tleader.json", """{"formatVersion":1,"rows":[]}""");
+        sb.WriteTextFile("Data/Interf/TApp.json", """{"formatVersion":1,"rows":[{"TXT_ID":"X005TA0145","TEXT":"Weapon","VERIFIED":true,"CONTEXT":null},{"TXT_ID":"X005TA0201","TEXT":"Adjacent units","VERIFIED":false,"CONTEXT":null}]}""");
+        sb.WriteTextFile("Data/Mods/nevendaar/Interf/TApp.json", """{"formatVersion":1,"rows":[{"TXT_ID":"X005TA0145","TEXT":"Blade","VERIFIED":null,"CONTEXT":null},{"TXT_ID":"X150TA0622","TEXT":"Magic","VERIFIED":null,"CONTEXT":"source"}]}""");
+        ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"));
+
+        GlobalDatabaseIndex index = GlobalDatabaseLoader.LoadIndex(sb.GetPath("Data.galleandata"));
+        GlobalDatabaseIndex modIndex = GlobalDatabaseLoader.LoadIndex(sb.GetPath("Data.galleandata"), new Db.ModId("nevendaar"));
+
+        Assert.That(index.TextInterfaces.Values, Is.EqualTo([
+            new Db.TextInterface(new Db.Id("X005TA0145"), "Weapon", true, null),
+            new Db.TextInterface(new Db.Id("X005TA0201"), "Adjacent units", false, null)
+        ]));
+        Assert.That(modIndex.TextInterfaces.Values, Is.EqualTo([
+            new Db.TextInterface(new Db.Id("X005TA0145"), "Blade", null, null),
+            new Db.TextInterface(new Db.Id("X150TA0622"), "Magic", null, "source")
+        ]));
     }
 
     [Test]

@@ -12,7 +12,7 @@ public sealed class BattleEngineDamageRatioTests
                 initiative: 50,
                 damage: 100,
                 accuracy: 100,
-                reach: new UnitAttackReach(false, UnitAttackRange.Any, new UnitAttackArea.Pattern([new UnitAttackAreaCell(0, 1), new UnitAttackAreaCell(0, 2)], 3))) with
+                reach: new UnitAttackReach(false, UnitAttackRange.Any, new UnitAttackArea.Pattern([new UnitAttackAreaCell(0, 1), new UnitAttackAreaCell(0, 2)], 3), null, null)) with
             {
                 DamageRatio = new UnitAttackDamageRatio.Additional(50)
             }
@@ -84,7 +84,7 @@ public sealed class BattleEngineDamageRatioTests
                 initiative: 50,
                 damage: 100,
                 accuracy: 100,
-                reach: new UnitAttackReach(false, UnitAttackRange.Any, new UnitAttackArea.Pattern([new UnitAttackAreaCell(0, 1), new UnitAttackAreaCell(0, 2)], 3))) with
+                reach: new UnitAttackReach(false, UnitAttackRange.Any, new UnitAttackArea.Pattern([new UnitAttackAreaCell(0, 1), new UnitAttackAreaCell(0, 2)], 3), null, null)) with
             {
                 DamageRatio = new UnitAttackDamageRatio.Repeat(50)
             }
@@ -216,7 +216,7 @@ public sealed class BattleEngineDamageRatioTests
                 initiative: 50,
                 damage: 30,
                 accuracy: 100,
-                reach: new UnitAttackReach(false, UnitAttackRange.Any, new UnitAttackArea.Pattern([new UnitAttackAreaCell(1, 0)], 2))) with
+                reach: new UnitAttackReach(false, UnitAttackRange.Any, new UnitAttackArea.Pattern([new UnitAttackAreaCell(1, 0)], 2), null, null)) with
             {
                 HasCriticalHit = true,
                 DamageRatio = new UnitAttackDamageRatio.Additional(25)
@@ -282,7 +282,7 @@ public sealed class BattleEngineDamageRatioTests
                 initiative: 50,
                 damage: 40,
                 accuracy: 100,
-                reach: new UnitAttackReach(false, UnitAttackRange.Any, new UnitAttackArea.Pattern([new UnitAttackAreaCell(1, 0)], 2))) with
+                reach: new UnitAttackReach(false, UnitAttackRange.Any, new UnitAttackArea.Pattern([new UnitAttackAreaCell(1, 0)], 2), null, null)) with
             {
                 Type = UnitAttackType.DrainLife,
                 DamageRatio = new UnitAttackDamageRatio.Additional(50)
@@ -350,7 +350,7 @@ public sealed class BattleEngineDamageRatioTests
                 initiative: 50,
                 damage: 100,
                 accuracy: 100,
-                reach: new UnitAttackReach(false, UnitAttackRange.Any, new UnitAttackArea.Pattern([new UnitAttackAreaCell(1, 0)], 2))),
+                reach: new UnitAttackReach(false, UnitAttackRange.Any, new UnitAttackArea.Pattern([new UnitAttackAreaCell(1, 0)], 2), null, null)),
             SecondaryAttack = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("attacker-secondary"), initiative: 50, damage: 20, accuracy: 100, reach: UnitAttackReach.Any) with
             {
                 DamageRatio = new UnitAttackDamageRatio.Additional(50)
@@ -420,7 +420,7 @@ public sealed class BattleEngineDamageRatioTests
                 initiative: 50,
                 damage: 100,
                 accuracy: 100,
-                reach: new UnitAttackReach(false, UnitAttackRange.Any, new UnitAttackArea.Pattern([new UnitAttackAreaCell(0, 1), new UnitAttackAreaCell(0, 2)], 3))) with
+                reach: new UnitAttackReach(false, UnitAttackRange.Any, new UnitAttackArea.Pattern([new UnitAttackAreaCell(0, 1), new UnitAttackAreaCell(0, 2)], 3), null, null)) with
             {
                 DamageRatio = new UnitAttackDamageRatio.Split()
             }
@@ -492,7 +492,7 @@ public sealed class BattleEngineDamageRatioTests
                 initiative: 50,
                 damage: 100,
                 accuracy: 100,
-                reach: new UnitAttackReach(false, UnitAttackRange.Any, new UnitAttackArea.Pattern([new UnitAttackAreaCell(0, 1), new UnitAttackAreaCell(0, 2)], 3))) with
+                reach: new UnitAttackReach(false, UnitAttackRange.Any, new UnitAttackArea.Pattern([new UnitAttackAreaCell(0, 1), new UnitAttackAreaCell(0, 2)], 3), null, null)) with
             {
                 DamageRatio = new UnitAttackDamageRatio.Split()
             }

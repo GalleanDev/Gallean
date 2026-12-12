@@ -75,6 +75,7 @@ namespace Gallean.Entities;
 [JsonSerializable(typeof(List<Db.SpellResearch>), TypeInfoPropertyName = "SpellResearchListInfo")]
 [JsonSerializable(typeof(List<Db.Subrace>), TypeInfoPropertyName = "SubraceListInfo")]
 [JsonSerializable(typeof(List<Db.TextGlobal>), TypeInfoPropertyName = "TextGlobalListInfo")]
+[JsonSerializable(typeof(List<Db.TextInterface>), TypeInfoPropertyName = "TextInterfaceListInfo")]
 [JsonSerializable(typeof(List<Db.TextLeader>), TypeInfoPropertyName = "TextLeaderListInfo")]
 [JsonSerializable(typeof(List<Db.TextPlayer>), TypeInfoPropertyName = "TextPlayerListInfo")]
 [JsonSerializable(typeof(List<Db.TextScenario>), TypeInfoPropertyName = "TextScenarioListInfo")]

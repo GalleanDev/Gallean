@@ -348,7 +348,7 @@ internal sealed record UnitDetailsViewModel(
         UnitDamageOverTimeViewModel? damageOverTime;
         if (secondaryAttackDetails is not null)
         {
-            secondaryAttack = UnitAttackViewModel.Create(secondaryAttackDetails.Attack, attacksTwice: false, CreateDrain(secondaryAttackDetails));
+            secondaryAttack = UnitAttackViewModel.Create(secondaryAttackDetails.Attack, attacksTwice: false, CreateDrain(secondaryAttackDetails), definitions, texts);
             secondaryAccuracy = CreateAccuracy(secondaryAttackDetails);
             damageOverTime = UnitDamageOverTimeViewModel.Create(secondaryAttackDetails.Attack, secondaryAttackDetails.Stats.Damage);
         }
@@ -362,24 +362,27 @@ internal sealed record UnitDetailsViewModel(
         UnitAttackViewModel? alternativeAttack;
         StatValueViewModel? alternativeTargets;
         StatValueViewModel? alternativeAccuracy;
+        string? targetsNote;
         if (alternativeAttackDetails is not null)
         {
             GlobalText alternativeAttackName = texts.GetGlobalText(alternativeAttackDetails.Attack.NameTextId);
 
             alternativeAttack = new UnitAttackViewModel(
                 Tr("or {0}", alternativeAttackName.Text),
-                UnitAttackSourceViewModel.Create(alternativeAttackDetails.Attack.Source),
+                UnitAttackSourceViewModel.Create(alternativeAttackDetails.Attack.Source, definitions, texts),
                 false,
                 CreateDrain(alternativeAttackDetails),
                 CreateCriticalHit(alternativeAttackDetails));
-            alternativeTargets = CreateTargets(alternativeAttackDetails.Attack.Reach);
+            alternativeTargets = new StatValueViewModel(UnitAttackFormatter.FormatTargets(alternativeAttackDetails.Attack.Reach, texts), 0);
             alternativeAccuracy = CreateAccuracy(alternativeAttackDetails);
+            targetsNote = FormatReachNames(attackDetails.Attack.Reach, alternativeAttackDetails.Attack.Reach, texts);
         }
         else
         {
             alternativeAttack = null;
             alternativeTargets = null;
             alternativeAccuracy = null;
+            targetsNote = UnitAttackFormatter.FormatReachName(attackDetails.Attack.Reach, texts);
         }
 
         int currentExperience;
@@ -402,9 +405,11 @@ internal sealed record UnitDetailsViewModel(
             accuracyNote = null;
         }
 
+        StatValueViewModel targets = new(UnitAttackFormatter.FormatTargets(attackDetails.Attack.Reach, texts), 0);
+
         List<StatRowViewModel> rows =
         [
-            new(IconMoniker.Target, Tr("Targets"), CreateTargets(attackDetails.Attack.Reach), alternativeTargets, null),
+            new(IconMoniker.Target, Tr("Targets"), targets, alternativeTargets, targetsNote),
             new(IconMoniker.Armor, Tr("Armor"), new StatValueViewModel(TextSpans.FromText(baseStats.Armor.ToString()), unitStats.Armor - baseStats.Armor), null, null),
             new(IconMoniker.Accuracy, Tr("Accuracy"), CreateAccuracy(attackDetails), secondaryAccuracy ?? alternativeAccuracy, accuracyNote),
             new(IconMoniker.Initiative, Tr("Initiative"), new StatValueViewModel(TextSpans.FromText(baseStats.Initiative.ToString()), unitStats.Initiative - baseStats.Initiative), null, null)
@@ -422,7 +427,7 @@ internal sealed record UnitDetailsViewModel(
 
         GlobalText description = texts.GetGlobalText(definition.DescriptionTextId);
         GlobalText attackName = texts.GetGlobalText(attackDetails.Attack.NameTextId);
-        UnitAttackSourceViewModel attackSourceViewModel = UnitAttackSourceViewModel.Create(attackDetails.Attack.Source);
+        UnitAttackSourceViewModel attackSourceViewModel = UnitAttackSourceViewModel.Create(attackDetails.Attack.Source, definitions, texts);
         UnitAttackViewModel attackViewModel = new(attackName.Text, attackSourceViewModel, definition.AttacksTwice, CreateDrain(attackDetails), CreateCriticalHit(attackDetails));
 
         return new UnitDetailsViewModel(
@@ -445,13 +450,13 @@ internal sealed record UnitDetailsViewModel(
             secondaryAttack,
             alternativeAttack,
             rows,
-            CreateWardGrid(wards, UnitWardCategory.Always),
-            CreateWardGrid(wards, UnitWardCategory.Once),
+            CreateWardGrid(wards, UnitWardCategory.Always, definitions, texts),
+            CreateWardGrid(wards, UnitWardCategory.Once, definitions, texts),
             leadershipRow,
             statuses,
             permanentModifiers,
             UnitSummonsViewModel.Create(attackDetails.Attack, definitions, texts),
-            CreateWardGrid(GetGrantedWards(attackDetails.Attack, definitions), UnitWardCategory.Once),
+            CreateWardGrid(GetGrantedWards(attackDetails.Attack, definitions), UnitWardCategory.Once, definitions, texts),
             battleItems);
     }
 
@@ -497,7 +502,11 @@ internal sealed record UnitDetailsViewModel(
         return wards.ToImmutable();
     }
 
-    private static UnitWardGridViewModel? CreateWardGrid(ImmutableArray<UnitWard> wards, UnitWardCategory category)
+    private static UnitWardGridViewModel? CreateWardGrid(
+        ImmutableArray<UnitWard> wards,
+        UnitWardCategory category,
+        IGameDefinitionProvider definitions,
+        IGameTextProvider texts)
     {
         List<UnitWardItemViewModel> items = [];
         bool hasActive = false;
@@ -507,7 +516,7 @@ internal sealed record UnitDetailsViewModel(
             UnitWard ward = type(category);
             bool isActive = wards.Contains(ward);
 
-            items.Add(UnitWardItemBuilder.Build(ward, isActive));
+            items.Add(UnitWardItemBuilder.Build(ward, isActive, definitions, texts));
 
             if (isActive)
             {
@@ -587,14 +596,29 @@ internal sealed record UnitDetailsViewModel(
         }
     }
 
-    private static StatValueViewModel CreateTargets(UnitAttackReach reach)
+    private static string? FormatReachNames(UnitAttackReach reach, UnitAttackReach alternativeReach, IGameTextProvider texts)
     {
-        return reach switch
+        string? name = UnitAttackFormatter.FormatReachName(reach, texts);
+        string? alternativeName = UnitAttackFormatter.FormatReachName(alternativeReach, texts);
+
+        if (name == alternativeName)
         {
-            { Area: UnitAttackArea.All } => new StatValueViewModel(TrSpans("{0:b} {1:i}", GridPosition.Count, Tr("(All)")), 0),
-            { Area: UnitAttackArea.Pattern pattern, IsMelee: false } => new StatValueViewModel(TrSpans("{0:b} {1:i}", pattern.MaxTargets, Tr("(Ranged)")), 0),
-            { Area: UnitAttackArea.Pattern pattern, IsMelee: true } => new StatValueViewModel(TrSpans("{0:b} {1:i}", pattern.MaxTargets, Tr("(Melee)")), 0)
-        };
+            return name;
+        }
+        else
+        {
+            if (name is null)
+            {
+                name = "—";
+            }
+
+            if (alternativeName is null)
+            {
+                alternativeName = "—";
+            }
+
+            return $"{name} / {alternativeName}";
+        }
     }
 
     public override int GetHashCode()

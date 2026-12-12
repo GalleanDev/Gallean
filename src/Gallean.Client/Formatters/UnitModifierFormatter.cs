@@ -4,7 +4,7 @@ namespace Gallean.Client;
 
 internal static class UnitModifierFormatter
 {
-    public static IEnumerable<string> FormatEffects(UnitModifierDefinition modifier, IGameTextProvider texts)
+    public static IEnumerable<string> FormatEffects(UnitModifierDefinition modifier, IGameDefinitionProvider definitions, IGameTextProvider texts)
     {
         foreach (string value in FormatValues(modifier.Hitpoints))
         {
@@ -60,7 +60,7 @@ internal static class UnitModifierFormatter
 
         foreach (UnitWard ward in modifier.Wards)
         {
-            yield return FormatWard(ward);
+            yield return FormatWard(ward, definitions, texts);
         }
 
         if (modifier.DrainPercent != 0)
@@ -97,9 +97,9 @@ internal static class UnitModifierFormatter
         }
     }
 
-    private static string FormatWard(UnitWard ward)
+    private static string FormatWard(UnitWard ward, IGameDefinitionProvider definitions, IGameTextProvider texts)
     {
-        string name = UnitWardFormatter.FormatName(ward);
+        string name = UnitWardFormatter.FormatName(ward, definitions, texts);
 
         return ward.Category switch
         {

@@ -325,7 +325,7 @@ public sealed class BattleEngineGetAttackInfoTests
                 60,
                 5,
                 accuracy: 100,
-                reach: new UnitAttackReach(false, UnitAttackRange.Any, new UnitAttackArea.Pattern([new UnitAttackAreaCell(0, -2), new UnitAttackAreaCell(0, -1), new UnitAttackAreaCell(0, 1), new UnitAttackAreaCell(0, 2)], 3)))
+                reach: new UnitAttackReach(false, UnitAttackRange.Any, new UnitAttackArea.Pattern([new UnitAttackAreaCell(0, -2), new UnitAttackAreaCell(0, -1), new UnitAttackAreaCell(0, 1), new UnitAttackAreaCell(0, 2)], 3), null, null))
         };
         UnitDefinition firstDefenderDefinition = TestHelpers.SimpleUnitDefinition("first", maxHitpoints: 10, initiative: 40, damage: 5);
         UnitDefinition secondDefenderDefinition = TestHelpers.SimpleUnitDefinition("second", maxHitpoints: 10, initiative: 30, damage: 5);
@@ -380,7 +380,7 @@ public sealed class BattleEngineGetAttackInfoTests
                 60,
                 5,
                 accuracy: 100,
-                reach: new UnitAttackReach(false, UnitAttackRange.Any, new UnitAttackArea.Pattern([new UnitAttackAreaCell(0, -1), new UnitAttackAreaCell(0, 1)], 3)))
+                reach: new UnitAttackReach(false, UnitAttackRange.Any, new UnitAttackArea.Pattern([new UnitAttackAreaCell(0, -1), new UnitAttackAreaCell(0, 1)], 3), null, null))
         };
         UnitDefinition giantDefinition = TestHelpers.SimpleUnitDefinition("giant", maxHitpoints: 300, initiative: 30, damage: 40) with
         {

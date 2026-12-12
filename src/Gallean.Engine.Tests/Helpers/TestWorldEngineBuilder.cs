@@ -235,6 +235,12 @@ internal sealed class TestWorldEngineBuilder
         return this;
     }
 
+    public TestWorldEngineBuilder WithDefinition(UnitAttackSourceDefinition definition)
+    {
+        definitionsBuilder.AddAttackSource(definition);
+        return this;
+    }
+
     public TestWorldEngineBuilder WithUnitUpgrade(UnitUpgradeDefinition upgrade)
     {
         definitionsBuilder.AddUnitUpgrade(upgrade);

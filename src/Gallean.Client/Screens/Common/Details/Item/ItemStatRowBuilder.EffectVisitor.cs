@@ -18,7 +18,7 @@ internal static partial class ItemStatRowBuilder
         {
             UnitAttackDefinition attack = context.Definitions.GetAttack(effect.AttackId);
 
-            return BuildAttackRows(attack, null);
+            return BuildAttackRows(attack, null, context.Texts);
         }
 
         public IEnumerable<StatRowViewModel> Visit(ReviveItemEffect effect, Context context)
@@ -30,14 +30,14 @@ internal static partial class ItemStatRowBuilder
         {
             UnitModifierDefinition modifier = context.Definitions.GetUnitModifier(effect.ModifierId);
 
-            return BuildModifierRows(modifier, context.Texts);
+            return BuildModifierRows(modifier, context.Definitions, context.Texts);
         }
 
         public IEnumerable<StatRowViewModel> Visit(PermanentBoostItemEffect effect, Context context)
         {
             UnitModifierDefinition modifier = context.Definitions.GetUnitModifier(effect.ModifierId);
 
-            return BuildModifierRows(modifier, context.Texts);
+            return BuildModifierRows(modifier, context.Definitions, context.Texts);
         }
 
         public IEnumerable<StatRowViewModel> Visit(SpellItemEffect effect, Context context)

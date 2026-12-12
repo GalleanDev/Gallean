@@ -9,6 +9,7 @@ public interface IGameDefinitionProvider
     UnitDefinition GetUnit(UnitDefinitionId id);
     UnitDefinition? TryGetUnit(UnitDefinitionId id);
     UnitAttackDefinition GetAttack(UnitAttackDefinitionId id);
+    UnitAttackSourceDefinition GetAttackSource(UnitAttackSource source);
     ImmutableArray<UnitUpgradeDefinition> GetUnitUpgrades(UnitDefinitionId id);
     UnitDynamicUpgradeDefinition GetUnitDynamicUpgrade(UnitDefinitionId id);
     LordDefinition GetLord(LordDefinitionId id);

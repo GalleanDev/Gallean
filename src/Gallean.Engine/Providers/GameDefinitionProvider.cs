@@ -9,6 +9,7 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
 
     private readonly FrozenDictionary<WorldAiAttitudeType, WorldAiAttitudeDefinition> aiAttitudes;
     private readonly FrozenDictionary<UnitAttackDefinitionId, UnitAttackDefinition> attacks;
+    private readonly FrozenDictionary<UnitAttackSource, UnitAttackSourceDefinition> attackSources;
     private readonly FrozenDictionary<WorldCityDefinitionId, WorldCityDefinition> cities;
     private readonly FrozenDictionary<UnitDefinitionId, UnitDynamicUpgradeDefinition> dynamicUpgrades;
     private readonly FrozenDictionary<ItemDefinitionId, ItemDefinition> items;
@@ -35,6 +36,7 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
 
         aiAttitudes = LoadAiAttitudes(globalDb).ToFrozenDictionary(a => a.Type);
         attacks = LoadAttacks(globalDb).ToFrozenDictionary(attack => attack.Id);
+        attackSources = LoadAttackSources(globalDb).ToFrozenDictionary(source => source.Source);
         cities = cityDefinitions.ToFrozenDictionary(c => c.Id);
         dynamicUpgrades = LoadDynamicUpgrades(globalDb).ToFrozenDictionary(upgrade => upgrade.UnitDefinitionId);
         items = LoadItems(globalDb).ToFrozenDictionary(item => item.Id);
@@ -79,6 +81,16 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
         }
 
         throw new GameDefinitionNotFoundException(id.ToString(), $"Attack definition '{id}' was not found.");
+    }
+
+    public UnitAttackSourceDefinition GetAttackSource(UnitAttackSource source)
+    {
+        if (attackSources.TryGetValue(source, out UnitAttackSourceDefinition? definition))
+        {
+            return definition;
+        }
+
+        throw new GameDefinitionNotFoundException(source.ToString(), $"Attack source definition '{source}' was not found.");
     }
 
     public ImmutableArray<UnitUpgradeDefinition> GetUnitUpgrades(UnitDefinitionId id)
@@ -335,6 +347,16 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
         foreach (Db.Attack attack in globalDb.Attacks.Values)
         {
             yield return ConvertAttack(globalDb, attack);
+        }
+    }
+
+    private static IEnumerable<UnitAttackSourceDefinition> LoadAttackSources(GlobalDatabase globalDb)
+    {
+        foreach (Db.AttackSource source in globalDb.AttackSources.Values)
+        {
+            yield return new UnitAttackSourceDefinition(
+                new UnitAttackSource(source.Id),
+                ConvertOptionalId(source.NameText, static id => new GlobalTextId(id)));
         }
     }
 
@@ -1367,8 +1389,10 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
         bool isMelee = RequiredField(reach.Melee);
         UnitAttackRange range = ConvertAttackRange(RequiredField(reach.Range));
         UnitAttackArea area = ConvertAttackArea(globalDb, reach);
+        GlobalTextId? nameTextId = ConvertOptionalId(reach.ReachText, static id => new GlobalTextId(id));
+        GlobalTextId? targetsTextId = ConvertOptionalId(reach.TargetText, static id => new GlobalTextId(id));
 
-        return new UnitAttackReach(isMelee, range, area);
+        return new UnitAttackReach(isMelee, range, area, nameTextId, targetsTextId);
     }
 
     private static UnitAttackRange ConvertAttackRange(Db.AttackRangeType range)

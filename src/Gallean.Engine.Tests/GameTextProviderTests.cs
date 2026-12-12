@@ -471,4 +471,28 @@ public sealed class GameTextProviderTests
         Assert.That(provider.GetUnitName(new ScenarioUnitName(new ScenarioTextId("S095LO0000:NAME_TXT:0"))), Is.EqualTo("Dragon Guard"));
         Assert.That(provider.GetUnitName(new LeaderUnitName(new LeaderNameId(WorldRace.Human, true, 0))), Is.EqualTo("Konrad"));
     }
+
+    [Test]
+    public void InterfaceTextTest()
+    {
+        ScenarioDatabase scenarioDb = LoadScenarioDatabase();
+        GameTextProvider provider = new(LoadGlobalDatabase(), scenarioDb, scenarioDb.TextScenarios, LanguageDatabase.Empty);
+
+        GlobalText actual = provider.GetGlobalText(new GlobalTextId("X005TA0201"));
+
+        Assert.That(actual, Is.EqualTo(new GlobalText(
+            new GlobalTextId("x005ta0201"),
+            "Adjacent units",
+            false,
+            null)));
+    }
+
+    [Test]
+    public void EmptyInterfaceTextTest()
+    {
+        ScenarioDatabase scenarioDb = LoadScenarioDatabase();
+        GameTextProvider provider = new(LoadGlobalDatabase(), scenarioDb, scenarioDb.TextScenarios, LanguageDatabase.Empty);
+
+        Assert.Throws<InvalidDataException>(() => provider.GetGlobalText(new GlobalTextId("X120TA0013")));
+    }
 }

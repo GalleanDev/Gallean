@@ -31,7 +31,7 @@ internal sealed record SpellDetailsViewModel(
         {
             UnitDefinition unit = definitions.GetUnit(effect.Unit);
 
-            return SummonViewModel.Create(unit, texts, definitions.ModId);
+            return SummonViewModel.Create(unit, definitions, texts);
         }
         else
         {

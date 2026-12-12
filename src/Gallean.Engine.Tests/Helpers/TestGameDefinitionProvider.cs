@@ -5,6 +5,7 @@ namespace Gallean.Engine.Tests;
 internal sealed class TestGameDefinitionProvider : IGameDefinitionProvider
 {
     private readonly ImmutableDictionary<UnitAttackDefinitionId, UnitAttackDefinition> attacks;
+    private readonly ImmutableDictionary<UnitAttackSource, UnitAttackSourceDefinition> attackSources;
     private readonly ImmutableDictionary<WorldCityDefinitionId, WorldCityDefinition> cities;
     private readonly ImmutableDictionary<ItemDefinitionId, ItemDefinition> items;
     private readonly ImmutableDictionary<WorldLandmarkDefinitionId, WorldLandmarkDefinition> landmarks;
@@ -24,6 +25,7 @@ internal sealed class TestGameDefinitionProvider : IGameDefinitionProvider
     public TestGameDefinitionProvider(
         IEnumerable<UnitDefinition> units,
         IEnumerable<UnitAttackDefinition> attacks,
+        IEnumerable<UnitAttackSourceDefinition> attackSources,
         IEnumerable<UnitUpgradeDefinition> unitUpgrades,
         IEnumerable<UnitDynamicUpgradeDefinition> unitDynamicUpgrades,
         IEnumerable<UnitModifierDefinition> unitModifiers,
@@ -41,6 +43,7 @@ internal sealed class TestGameDefinitionProvider : IGameDefinitionProvider
     {
         this.units = units.ToImmutableDictionary(u => u.Id);
         this.attacks = attacks.ToImmutableDictionary(a => a.Id);
+        this.attackSources = attackSources.ToImmutableDictionary(s => s.Source);
         this.unitUpgrades = unitUpgrades.ToImmutableList();
         this.unitDynamicUpgrades = unitDynamicUpgrades.ToImmutableDictionary(l => l.UnitDefinitionId);
         this.unitModifiers = unitModifiers.ToImmutableDictionary(m => m.Id);
@@ -58,7 +61,7 @@ internal sealed class TestGameDefinitionProvider : IGameDefinitionProvider
         this.aiAttitudes = aiAttitudes.ToImmutableDictionary(a => a.Type);
     }
 
-    public static IGameDefinitionProvider Empty { get; } = new TestGameDefinitionProvider([], [], [], [], [], [], [], [], [], [], [], CreateDefaultRaces(), [], [], [], CreateDefaultAiAttitudes());
+    public static IGameDefinitionProvider Empty { get; } = new TestGameDefinitionProvider([], [], [], [], [], [], [], [], [], [], [], [], CreateDefaultRaces(), [], [], [], CreateDefaultAiAttitudes());
 
     public ModId? ModId => null;
 
@@ -85,6 +88,16 @@ internal sealed class TestGameDefinitionProvider : IGameDefinitionProvider
         }
 
         throw new KeyNotFoundException($"Attack definition '{id}' was not found.");
+    }
+
+    public UnitAttackSourceDefinition GetAttackSource(UnitAttackSource source)
+    {
+        if (attackSources.TryGetValue(source, out UnitAttackSourceDefinition? definition))
+        {
+            return definition;
+        }
+
+        throw new KeyNotFoundException($"Attack source definition '{source}' was not found.");
     }
 
     public ImmutableArray<UnitUpgradeDefinition> GetUnitUpgrades(UnitDefinitionId id)

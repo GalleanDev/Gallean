@@ -11,7 +11,7 @@ internal static partial class ItemStatRowBuilder
         {
             UnitModifierDefinition modifier = definitions.GetUnitModifier(modifierId);
 
-            foreach (StatRowViewModel row in BuildModifierRows(modifier, texts))
+            foreach (StatRowViewModel row in BuildModifierRows(modifier, definitions, texts))
             {
                 yield return row;
             }
@@ -21,7 +21,7 @@ internal static partial class ItemStatRowBuilder
         {
             UnitAttackDefinition attack = definitions.GetAttack(attackId);
 
-            foreach (StatRowViewModel row in BuildAttackRows(attack, Tr("Reduced based on the number of targets")))
+            foreach (StatRowViewModel row in BuildAttackRows(attack, Tr("Reduced based on the number of targets"), texts))
             {
                 yield return row;
             }
@@ -48,23 +48,19 @@ internal static partial class ItemStatRowBuilder
         return new StatRowViewModel(icon, label, new StatValueViewModel(TextSpans.FromText(value), 0), null, null);
     }
 
-    private static IEnumerable<StatRowViewModel> BuildAttackRows(UnitAttackDefinition attack, string? accuracyNote)
+    private static IEnumerable<StatRowViewModel> BuildAttackRows(UnitAttackDefinition attack, string? accuracyNote, IGameTextProvider texts)
     {
         if (attack.SummonUnitIds.IsEmpty)
         {
-            StatValueViewModel targets = attack.Reach switch
-            {
-                { Area: UnitAttackArea.All } => new StatValueViewModel(TrSpans("{0:b} {1:i}", GridPosition.Count, Tr("(All)")), 0),
-                { Area: UnitAttackArea.Pattern pattern, IsMelee: false } => new StatValueViewModel(TrSpans("{0:b} {1:i}", pattern.MaxTargets, Tr("(Ranged)")), 0),
-                { Area: UnitAttackArea.Pattern pattern, IsMelee: true } => new StatValueViewModel(TrSpans("{0:b} {1:i}", pattern.MaxTargets, Tr("(Melee)")), 0)
-            };
+            StatValueViewModel targets = new(UnitAttackFormatter.FormatTargets(attack.Reach, texts), 0);
+            string? reachName = UnitAttackFormatter.FormatReachName(attack.Reach, texts);
 
-            yield return new StatRowViewModel(IconMoniker.Target, Tr("Targets"), targets, null, null);
+            yield return new StatRowViewModel(IconMoniker.Target, Tr("Targets"), targets, null, reachName);
             yield return new StatRowViewModel(IconMoniker.Accuracy, Tr("Accuracy"), new StatValueViewModel(TextSpans.FromText($"{attack.Accuracy}%"), 0), null, accuracyNote);
         }
     }
 
-    private static IEnumerable<StatRowViewModel> BuildModifierRows(UnitModifierDefinition modifier, IGameTextProvider texts)
+    private static IEnumerable<StatRowViewModel> BuildModifierRows(UnitModifierDefinition modifier, IGameDefinitionProvider definitions, IGameTextProvider texts)
     {
         foreach (string value in UnitModifierFormatter.FormatValues(modifier.Hitpoints))
         {
@@ -120,7 +116,7 @@ internal static partial class ItemStatRowBuilder
 
         foreach (UnitWard ward in modifier.Wards)
         {
-            UnitWardItemViewModel item = UnitWardItemBuilder.Build(ward, isActive: true);
+            UnitWardItemViewModel item = UnitWardItemBuilder.Build(ward, isActive: true, definitions, texts);
 
             yield return ward.Category switch
             {

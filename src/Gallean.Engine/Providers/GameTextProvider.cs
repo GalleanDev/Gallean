@@ -132,6 +132,20 @@ public sealed class GameTextProvider : IGameTextProvider
             result.Add(id, new GlobalText(id, text.Text ?? string.Empty, text.Verified, text.Context));
         }
 
+        foreach (Db.TextInterface text in globalDb.TextInterfaces.Values)
+        {
+            GlobalTextId id = new(text.TextId);
+
+            if (text.Text is null)
+            {
+                result.Add(id, new GlobalText(id, string.Empty, text.Verified, text.Context));
+            }
+            else
+            {
+                result.Add(id, new GlobalText(id, text.Text.Replace("\\n", "\n"), text.Verified, text.Context));
+            }
+        }
+
         foreach (Db.TextGlobal text in languageTexts)
         {
             if (!string.IsNullOrEmpty(text.Text))

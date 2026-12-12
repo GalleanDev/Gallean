@@ -1,3 +1,5 @@
+using Gallean.Engine;
+
 namespace Gallean.Client;
 
 internal static class UnitAttackFormatter
@@ -32,7 +34,7 @@ internal static class UnitAttackFormatter
         };
     }
 
-    public static string FormatSource(UnitAttackSource source)
+    public static string FormatSource(UnitAttackSource source, IGameDefinitionProvider definitions, IGameTextProvider texts)
     {
         if (source == UnitAttackSource.Weapon)
         {
@@ -68,7 +70,68 @@ internal static class UnitAttackFormatter
         }
         else
         {
+            return FormatCustomSource(source, definitions, texts);
+        }
+    }
+
+    public static TextSpans FormatTargets(UnitAttackReach reach, IGameTextProvider texts)
+    {
+        string count = FormatTargetCount(reach, texts);
+        string qualifier = reach switch
+        {
+            { Area: UnitAttackArea.All } => Tr("(All)"),
+            { IsMelee: false } => Tr("(Ranged)"),
+            { IsMelee: true } => Tr("(Melee)")
+        };
+
+        return TrSpans("{0:b} {1:i}", count, qualifier);
+    }
+
+    public static string? FormatReachName(UnitAttackReach reach, IGameTextProvider texts)
+    {
+        if (reach.NameTextId is { } nameTextId)
+        {
+            GlobalText name = texts.GetGlobalText(nameTextId);
+
+            return name.Text;
+        }
+        else
+        {
+            return null;
+        }
+    }
+
+    private static string FormatCustomSource(UnitAttackSource source, IGameDefinitionProvider definitions, IGameTextProvider texts)
+    {
+        UnitAttackSourceDefinition definition = definitions.GetAttackSource(source);
+
+        if (definition.NameTextId is { } nameTextId)
+        {
+            GlobalText name = texts.GetGlobalText(nameTextId);
+
+            return name.Text;
+        }
+        else
+        {
             return Tr("Source {0}", source.Value);
+        }
+    }
+
+    private static string FormatTargetCount(UnitAttackReach reach, IGameTextProvider texts)
+    {
+        if (reach.TargetsTextId is { } textId)
+        {
+            GlobalText targets = texts.GetGlobalText(textId);
+
+            return targets.Text;
+        }
+        else
+        {
+            return reach.Area switch
+            {
+                UnitAttackArea.All => GridPosition.Count.ToString(),
+                UnitAttackArea.Pattern pattern => pattern.MaxTargets.ToString()
+            };
         }
     }
 }
