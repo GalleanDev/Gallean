@@ -4,6 +4,11 @@ namespace Gallean.Engine;
 
 internal sealed class ShatterAttackResolver : BattleAbstractAttackResolver, IStaticInstance<ShatterAttackResolver>
 {
+    protected override bool CanMiss(UnitAttackTypeInfo info, GlobalVariables globals)
+    {
+        return globals.ShatterAttackCanMiss;
+    }
+
     protected override BattleCommandError? ValidateTarget(
         BattleState state,
         IEngineContext context,

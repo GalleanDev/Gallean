@@ -42,7 +42,7 @@ internal abstract class BattleAbstractAttackResolver : IBattleAttackResolver
         List<BattleEvent> events = [new BattleUnitAttackedEvent(attackerId, targetId, attack.Id)];
         bool didHit;
 
-        if (!info.CanMiss || HitCalculator.RollHit(attackStats.Accuracy, context.Random))
+        if (!CanMiss(info, context.Globals) || HitCalculator.RollHit(attackStats.Accuracy, context.Random))
         {
             UnitWard? ward;
 
@@ -89,6 +89,11 @@ internal abstract class BattleAbstractAttackResolver : IBattleAttackResolver
         }
 
         return new BattleAttackResult(events, didHit, Error: null);
+    }
+
+    protected virtual bool CanMiss(UnitAttackTypeInfo info, GlobalVariables globals)
+    {
+        return info.CanMiss;
     }
 
     protected virtual int GetAttackDrainPercent(GlobalVariables globals)

@@ -493,4 +493,158 @@ public sealed class BattleEngineShatterAttackTests
             new BattleAttackCommand(shatterer.Id, new BattleAttackUnitTarget(golem.Id)),
             BattleCommandError.TargetIncorrect);
     }
+
+    [Test]
+    public void CanMissHitTest()
+    {
+        UnitDefinition shattererDefinition = TestHelpers.SimpleUnitDefinition("shatterer", maxHitpoints: 50, initiative: 60, damage: 20) with
+        {
+            Attack = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("shatterer"), initiative: 60, damage: 20, accuracy: 50, reach: UnitAttackReach.Any) with
+            {
+                Type = UnitAttackType.ReduceArmor
+            }
+        };
+        UnitDefinition golemDefinition = TestHelpers.SimpleUnitDefinition("golem", maxHitpoints: 100, initiative: 40, damage: 2) with
+        {
+            Armor = 50
+        };
+
+        BattleUnit shatterer = TestHelpers.SimpleBattleUnit(new BattleUnitId(0), null, shattererDefinition.Id, BattleSide.Attacker, hitpoints: 50);
+        BattleUnit golem = TestHelpers.SimpleBattleUnit(new BattleUnitId(1), null, golemDefinition.Id, BattleSide.Defender, hitpoints: 100);
+
+        BattleEngine engine = new TestBattleEngineBuilder()
+            .WithDefinition(shattererDefinition)
+            .WithDefinition(golemDefinition)
+            .WithGlobals(new GlobalVariables { BattleInitiativeVariance = 0, BattleDamageVariance = 0, ShatterAttackCanMiss = true })
+            .WithRandom(new TestSequenceRandomProvider(40, 40, 40, 40))
+            .WithAttacker(shatterer, GridPosition.FrontBottom)
+            .WithDefender(golem, GridPosition.FrontBottom)
+            .Build();
+
+        engine.CheckCommand(new BattleAttackCommand(shatterer.Id, new BattleAttackUnitTarget(golem.Id)), [
+            new BattleUnitAttackEvent(shatterer.Id, new BattleAttackUnitTarget(golem.Id), [new UnitAttackDefinitionId("shatterer")]),
+            new BattleUnitAttackedEvent(shatterer.Id, golem.Id, new UnitAttackDefinitionId("shatterer")),
+            new BattleUnitAttackHitEvent(shatterer.Id, golem.Id, new UnitAttackDefinitionId("shatterer"), 0),
+            new BattleUnitEffectAppliedEvent(shatterer.Id, golem.Id, new BattleShatterArmorStatusEffect(20)),
+            new BattleUnitTurnEndingEvent(shatterer.Id),
+            new BattleUnitTurnEndedEvent(shatterer.Id),
+            new BattleUnitTurnStartedEvent(new BattleUnitTurn(golem.Id, BattleUnitTurnType.Normal))
+        ]);
+
+        Assert.That(engine.State, Is.EqualTo(
+            engine.State with
+            {
+                AttackerGrid = new UnitGrid<BattleUnit>.Builder()
+                    .Place(shatterer, GridPosition.FrontBottom, false)
+                    .Build(),
+                DefenderGrid = new UnitGrid<BattleUnit>.Builder()
+                    .Place(golem with { StatusEffects = [new BattleShatterArmorStatusEffect(20)] }, GridPosition.FrontBottom, false)
+                    .Build(),
+                CurrentUnitTurn = new BattleUnitTurn(golem.Id, BattleUnitTurnType.Normal),
+                CurrentRound = BattleRound.Normal(1)
+            }));
+    }
+
+    [Test]
+    public void CanMissMissTest()
+    {
+        UnitDefinition shattererDefinition = TestHelpers.SimpleUnitDefinition("shatterer", maxHitpoints: 50, initiative: 60, damage: 20) with
+        {
+            Attack = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("shatterer"), initiative: 60, damage: 20, accuracy: 50, reach: UnitAttackReach.Any) with
+            {
+                Type = UnitAttackType.ReduceArmor
+            }
+        };
+        UnitDefinition golemDefinition = TestHelpers.SimpleUnitDefinition("golem", maxHitpoints: 100, initiative: 40, damage: 2) with
+        {
+            Armor = 50
+        };
+
+        BattleUnit shatterer = TestHelpers.SimpleBattleUnit(new BattleUnitId(0), null, shattererDefinition.Id, BattleSide.Attacker, hitpoints: 50);
+        BattleUnit golem = TestHelpers.SimpleBattleUnit(new BattleUnitId(1), null, golemDefinition.Id, BattleSide.Defender, hitpoints: 100);
+
+        BattleEngine engine = new TestBattleEngineBuilder()
+            .WithDefinition(shattererDefinition)
+            .WithDefinition(golemDefinition)
+            .WithGlobals(new GlobalVariables { BattleInitiativeVariance = 0, BattleDamageVariance = 0, ShatterAttackCanMiss = true })
+            .WithRandom(new TestSequenceRandomProvider(60, 60, 60, 60))
+            .WithAttacker(shatterer, GridPosition.FrontBottom)
+            .WithDefender(golem, GridPosition.FrontBottom)
+            .Build();
+
+        engine.CheckCommand(new BattleAttackCommand(shatterer.Id, new BattleAttackUnitTarget(golem.Id)), [
+            new BattleUnitAttackEvent(shatterer.Id, new BattleAttackUnitTarget(golem.Id), [new UnitAttackDefinitionId("shatterer")]),
+            new BattleUnitAttackedEvent(shatterer.Id, golem.Id, new UnitAttackDefinitionId("shatterer")),
+            new BattleUnitAttackMissedEvent(shatterer.Id, golem.Id, new UnitAttackDefinitionId("shatterer")),
+            new BattleUnitTurnEndingEvent(shatterer.Id),
+            new BattleUnitTurnEndedEvent(shatterer.Id),
+            new BattleUnitTurnStartedEvent(new BattleUnitTurn(golem.Id, BattleUnitTurnType.Normal))
+        ]);
+
+        Assert.That(engine.State, Is.EqualTo(
+            engine.State with
+            {
+                AttackerGrid = new UnitGrid<BattleUnit>.Builder()
+                    .Place(shatterer, GridPosition.FrontBottom, false)
+                    .Build(),
+                DefenderGrid = new UnitGrid<BattleUnit>.Builder()
+                    .Place(golem, GridPosition.FrontBottom, false)
+                    .Build(),
+                CurrentUnitTurn = new BattleUnitTurn(golem.Id, BattleUnitTurnType.Normal),
+                CurrentRound = BattleRound.Normal(1)
+            }));
+    }
+
+    [Test]
+    public void CanMissSecondaryTest()
+    {
+        UnitDefinition attackerDefinition = TestHelpers.SimpleUnitDefinition("crusher", maxHitpoints: 50, initiative: 60, damage: 10) with
+        {
+            Attack = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("crusher-blow"), initiative: 60, damage: 10, accuracy: 100, reach: UnitAttackReach.Any),
+            SecondaryAttack = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("crusher-shatter"), initiative: 60, damage: 20, accuracy: 50, reach: UnitAttackReach.Any) with
+            {
+                Type = UnitAttackType.ReduceArmor
+            }
+        };
+        UnitDefinition golemDefinition = TestHelpers.SimpleUnitDefinition("golem", maxHitpoints: 100, initiative: 40, damage: 2) with
+        {
+            Armor = 50
+        };
+
+        BattleUnit attacker = TestHelpers.SimpleBattleUnit(new BattleUnitId(0), null, attackerDefinition.Id, BattleSide.Attacker, hitpoints: 50);
+        BattleUnit golem = TestHelpers.SimpleBattleUnit(new BattleUnitId(1), null, golemDefinition.Id, BattleSide.Defender, hitpoints: 100);
+
+        BattleEngine engine = new TestBattleEngineBuilder()
+            .WithDefinition(attackerDefinition)
+            .WithDefinition(golemDefinition)
+            .WithGlobals(new GlobalVariables { BattleInitiativeVariance = 0, BattleDamageVariance = 0, ShatterAttackCanMiss = true })
+            .WithRandom(new TestSequenceRandomProvider(40, 40, 40, 40, 60, 60))
+            .WithAttacker(attacker, GridPosition.FrontBottom)
+            .WithDefender(golem, GridPosition.FrontBottom)
+            .Build();
+
+        engine.CheckCommand(new BattleAttackCommand(attacker.Id, new BattleAttackUnitTarget(golem.Id)), [
+            new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(golem.Id), [new UnitAttackDefinitionId("crusher-blow"), new UnitAttackDefinitionId("crusher-shatter")]),
+            new BattleUnitAttackedEvent(attacker.Id, golem.Id, new UnitAttackDefinitionId("crusher-blow")),
+            new BattleUnitAttackHitEvent(attacker.Id, golem.Id, new UnitAttackDefinitionId("crusher-blow"), 5),
+            new BattleUnitAttackedEvent(attacker.Id, golem.Id, new UnitAttackDefinitionId("crusher-shatter")),
+            new BattleUnitAttackMissedEvent(attacker.Id, golem.Id, new UnitAttackDefinitionId("crusher-shatter")),
+            new BattleUnitTurnEndingEvent(attacker.Id),
+            new BattleUnitTurnEndedEvent(attacker.Id),
+            new BattleUnitTurnStartedEvent(new BattleUnitTurn(golem.Id, BattleUnitTurnType.Normal))
+        ]);
+
+        Assert.That(engine.State, Is.EqualTo(
+            engine.State with
+            {
+                AttackerGrid = new UnitGrid<BattleUnit>.Builder()
+                    .Place(attacker, GridPosition.FrontBottom, false)
+                    .Build(),
+                DefenderGrid = new UnitGrid<BattleUnit>.Builder()
+                    .Place(golem with { Hitpoints = 95 }, GridPosition.FrontBottom, false)
+                    .Build(),
+                CurrentUnitTurn = new BattleUnitTurn(golem.Id, BattleUnitTurnType.Normal),
+                CurrentRound = BattleRound.Normal(1)
+            }));
+    }
 }
