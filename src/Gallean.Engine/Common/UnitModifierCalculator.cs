@@ -18,22 +18,23 @@ internal static class UnitModifierCalculator
         {
             int maxHitpoints = UnitStatsCalculator.GetMaxHitpoints(definition, level, modifiers, definitions, globals);
 
-            return GetEffects(modifierDefinitions, condition => Check(condition, level, hitpoints, maxHitpoints));
+            return GetEffects(modifierDefinitions, condition => Check(condition, modifiers, definition, level, hitpoints, maxHitpoints));
         }
         else
         {
-            return GetEffects(modifierDefinitions, condition => CheckAtAnyHitpoints(condition, level));
+            return GetEffects(modifierDefinitions, condition => CheckAtAnyHitpoints(condition, modifiers, definition, level));
         }
     }
 
     public static ImmutableArray<UnitModifierEffects> GetEffectsAtAnyHitpoints(
         ImmutableArray<UnitModifier> modifiers,
+        UnitDefinition definition,
         int level,
         IGameDefinitionProvider definitions)
     {
         ImmutableArray<UnitModifierDefinition> modifierDefinitions = [.. modifiers.Select(modifier => definitions.GetUnitModifier(modifier.DefinitionId))];
 
-        return GetEffects(modifierDefinitions, condition => CheckAtAnyHitpoints(condition, level));
+        return GetEffects(modifierDefinitions, condition => CheckAtAnyHitpoints(condition, modifiers, definition, level));
     }
 
     private static ImmutableArray<UnitModifierEffects> GetEffects(
@@ -60,24 +61,44 @@ internal static class UnitModifierCalculator
 
     private static bool ReadsHitpoints(UnitModifierDefinition modifierDefinition)
     {
-        return modifierDefinition.ConditionalEffects.Any(conditionalEffects => conditionalEffects.Conditions.Any(condition => condition is UnitModifierCondition.HitpointsPercent));
+        return modifierDefinition.ConditionalEffects.Any(conditionalEffects => conditionalEffects.Conditions.Any(condition => condition is UnitModifierCondition.HitpointsPercent or UnitModifierCondition.Hitpoints));
     }
 
-    private static bool Check(UnitModifierCondition condition, int level, int hitpoints, int maxHitpoints)
+    private static bool Check(
+        UnitModifierCondition condition,
+        ImmutableArray<UnitModifier> modifiers,
+        UnitDefinition definition,
+        int level,
+        int hitpoints,
+        int maxHitpoints)
     {
         return condition switch
         {
             UnitModifierCondition.HitpointsPercent hitpointsPercent => Compare(hitpoints * 100, hitpointsPercent.Percent * maxHitpoints, hitpointsPercent.Comparison),
-            UnitModifierCondition.Level levelCondition => Compare(level, levelCondition.Value, levelCondition.Comparison)
+            UnitModifierCondition.Hitpoints hitpointsCondition => Compare(hitpoints, hitpointsCondition.Value, hitpointsCondition.Comparison),
+            UnitModifierCondition.Level levelCondition => Compare(level, levelCondition.Value, levelCondition.Comparison),
+            UnitModifierCondition.Size size => definition.IsLarge == size.IsLarge,
+            UnitModifierCondition.LeaderCategory leaderCategory => definition.LeaderCategory == leaderCategory.Category,
+            UnitModifierCondition.Unit unit => definition.Id == unit.UnitId,
+            UnitModifierCondition.Modifier modifierCondition => modifiers.Any(modifier => modifier.DefinitionId == modifierCondition.ModifierId)
         };
     }
 
-    private static bool CheckAtAnyHitpoints(UnitModifierCondition condition, int level)
+    private static bool CheckAtAnyHitpoints(
+        UnitModifierCondition condition,
+        ImmutableArray<UnitModifier> modifiers,
+        UnitDefinition definition,
+        int level)
     {
         return condition switch
         {
             UnitModifierCondition.HitpointsPercent => false,
-            UnitModifierCondition.Level levelCondition => Compare(level, levelCondition.Value, levelCondition.Comparison)
+            UnitModifierCondition.Hitpoints => false,
+            UnitModifierCondition.Level levelCondition => Compare(level, levelCondition.Value, levelCondition.Comparison),
+            UnitModifierCondition.Size size => definition.IsLarge == size.IsLarge,
+            UnitModifierCondition.LeaderCategory leaderCategory => definition.LeaderCategory == leaderCategory.Category,
+            UnitModifierCondition.Unit unit => definition.Id == unit.UnitId,
+            UnitModifierCondition.Modifier modifierCondition => modifiers.Any(modifier => modifier.DefinitionId == modifierCondition.ModifierId)
         };
     }
 

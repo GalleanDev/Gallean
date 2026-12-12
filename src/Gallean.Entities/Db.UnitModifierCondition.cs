@@ -6,7 +6,10 @@ public static partial class Db
 {
     public record UnitModifierCondition(
         [property: JsonPropertyName("TYPE")] UnitModifierConditionType Type,
-        [property: JsonPropertyName("COMPARE")] UnitModifierComparisonType Comparison,
-        [property: JsonPropertyName("VALUE")] int Value
+        [property: JsonPropertyName("COMPARE")] UnitModifierComparisonType? Comparison = null,
+        [property: JsonPropertyName("VALUE")] int? Value = null,
+        [property: JsonPropertyName("LEADER_CAT")] LeaderType? LeaderCategory = null,
+        [property: JsonPropertyName("UNIT_ID")] Id? UnitId = null,
+        [property: JsonPropertyName("MODIF_ID")] Id? ModifierId = null
     );
 }

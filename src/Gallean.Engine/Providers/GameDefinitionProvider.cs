@@ -428,7 +428,7 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
                 throw new InvalidDataException($"Unit modifier conditional effect '{effect.Type}' is not supported.");
             }
 
-            if (effect.Type is Db.UnitModifierItemType.Hitpoints && conditions.Any(condition => condition is UnitModifierCondition.HitpointsPercent))
+            if (effect.Type is Db.UnitModifierItemType.Hitpoints && conditions.Any(condition => condition is UnitModifierCondition.HitpointsPercent or UnitModifierCondition.Hitpoints))
             {
                 throw new InvalidDataException("Unit modifier conditional effect is invalid.");
             }
@@ -474,12 +474,25 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
 
     private static UnitModifierCondition ConvertUnitModifierCondition(Db.UnitModifierCondition condition)
     {
-        UnitModifierCondition.ComparisonType comparison = ConvertUnitModifierComparisonType(condition.Comparison);
-
         return condition.Type switch
         {
-            Db.UnitModifierConditionType.HitpointsPercent => new UnitModifierCondition.HitpointsPercent(comparison, condition.Value),
-            Db.UnitModifierConditionType.Level => new UnitModifierCondition.Level(comparison, condition.Value)
+            Db.UnitModifierConditionType.HitpointsPercent => new UnitModifierCondition.HitpointsPercent(
+                ConvertUnitModifierComparisonType(RequiredField(condition.Comparison)),
+                RequiredField(condition.Value)),
+            Db.UnitModifierConditionType.Hitpoints => new UnitModifierCondition.Hitpoints(
+                ConvertUnitModifierComparisonType(RequiredField(condition.Comparison)),
+                RequiredField(condition.Value)),
+            Db.UnitModifierConditionType.Level => new UnitModifierCondition.Level(
+                ConvertUnitModifierComparisonType(RequiredField(condition.Comparison)),
+                RequiredField(condition.Value)),
+            Db.UnitModifierConditionType.Small => new UnitModifierCondition.Size(IsLarge: false),
+            Db.UnitModifierConditionType.Large => new UnitModifierCondition.Size(IsLarge: true),
+            Db.UnitModifierConditionType.LeaderCategory => new UnitModifierCondition.LeaderCategory(
+                RequiredField(ConvertLeaderType(condition.LeaderCategory))),
+            Db.UnitModifierConditionType.Unit => new UnitModifierCondition.Unit(
+                new UnitDefinitionId(RequiredField(condition.UnitId))),
+            Db.UnitModifierConditionType.Modifier => new UnitModifierCondition.Modifier(
+                new UnitModifierDefinitionId(RequiredField(condition.ModifierId)))
         };
     }
 

@@ -1214,7 +1214,10 @@ public sealed class UnitStatsCalculatorTests
                     TestHelpers.SimpleModifierEffects() with { Hitpoints = new UnitStatModifier(40, 0) }),
                 new UnitModifierConditionalEffects(
                     [new UnitModifierCondition.HitpointsPercent(UnitModifierCondition.ComparisonType.GreaterOrEqual, 0)],
-                    TestHelpers.SimpleModifierEffects() with { Hitpoints = new UnitStatModifier(50, 0) })
+                    TestHelpers.SimpleModifierEffects() with { Hitpoints = new UnitStatModifier(50, 0) }),
+                new UnitModifierConditionalEffects(
+                    [new UnitModifierCondition.Hitpoints(UnitModifierCondition.ComparisonType.GreaterOrEqual, 0)],
+                    TestHelpers.SimpleModifierEffects() with { Hitpoints = new UnitStatModifier(60, 0) })
             ]
         };
         IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder().AddUnit(definition).AddUnitModifier(modifier).Build();

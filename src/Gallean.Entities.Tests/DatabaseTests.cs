@@ -354,7 +354,7 @@ public sealed class DatabaseTests
 
         ZipFile.ExtractToDirectory(GameDataCommon.Path, sb.GetPath("Data"));
         sb.CreateDirectory("Data/Mods/nevendaar/Globals");
-        sb.WriteTextFile("Data/Mods/nevendaar/Globals/GmodifA.json", """{"formatVersion":1,"rows":[{"BELONGS_TO":"G000UM9036","CONDITIONS":[{"TYPE":"HitpointsPercent","COMPARE":"Less","VALUE":35},{"TYPE":"Level","COMPARE":"GreaterOrEqual","VALUE":3}],"EFFECTS":[{"TYPE":"Armor","NUMBER":10},{"TYPE":"Hitpoints","PERCENT":5,"NUMBER":1}]},{"BELONGS_TO":"G000UM9037","CONDITIONS":[],"EFFECTS":[]}]}""");
+        sb.WriteTextFile("Data/Mods/nevendaar/Globals/GmodifA.json", """{"formatVersion":1,"rows":[{"BELONGS_TO":"G000UM9036","CONDITIONS":[{"TYPE":"HitpointsPercent","COMPARE":"Less","VALUE":35},{"TYPE":"Level","COMPARE":"GreaterOrEqual","VALUE":3}],"EFFECTS":[{"TYPE":"Armor","NUMBER":10},{"TYPE":"Hitpoints","PERCENT":5,"NUMBER":1}]},{"BELONGS_TO":"G000UM9037","CONDITIONS":[{"TYPE":"Hitpoints","COMPARE":"Less","VALUE":150},{"TYPE":"Small"},{"TYPE":"Large"},{"TYPE":"LeaderCategory","LEADER_CAT":"Explorer"},{"TYPE":"Unit","UNIT_ID":"g000uu0001"},{"TYPE":"Modifier","MODIF_ID":"g000um9036"}],"EFFECTS":[]}]}""");
         ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"));
 
         GlobalDatabase db = GlobalDatabaseLoader.Load(sb.GetPath("Data.galleandata"));
@@ -368,7 +368,14 @@ public sealed class DatabaseTests
                 new Db.UnitModifierCondition(Db.UnitModifierConditionType.HitpointsPercent, Db.UnitModifierComparisonType.Less, 35),
                 new Db.UnitModifierCondition(Db.UnitModifierConditionType.Level, Db.UnitModifierComparisonType.GreaterOrEqual, 3)
             ],
-            []
+            [
+                new Db.UnitModifierCondition(Db.UnitModifierConditionType.Hitpoints, Db.UnitModifierComparisonType.Less, 150),
+                new Db.UnitModifierCondition(Db.UnitModifierConditionType.Small),
+                new Db.UnitModifierCondition(Db.UnitModifierConditionType.Large),
+                new Db.UnitModifierCondition(Db.UnitModifierConditionType.LeaderCategory, LeaderCategory: Db.LeaderType.Explorer),
+                new Db.UnitModifierCondition(Db.UnitModifierConditionType.Unit, UnitId: new Db.Id("g000uu0001")),
+                new Db.UnitModifierCondition(Db.UnitModifierConditionType.Modifier, ModifierId: new Db.Id("g000um9036"))
+            ]
         }));
         Assert.That(modDb.UnitModifierConditionalEffects.Select(entry => entry.Effects), Is.EqualTo(new Db.UnitModifierConditionalEffect[][]
         {

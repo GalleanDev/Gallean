@@ -33,7 +33,7 @@ internal static class UnitStatsCalculator
         IGameDefinitionProvider definitions,
         GlobalVariables globals)
     {
-        ImmutableArray<UnitModifierEffects> effects = UnitModifierCalculator.GetEffectsAtAnyHitpoints(modifiers, level, definitions);
+        ImmutableArray<UnitModifierEffects> effects = UnitModifierCalculator.GetEffectsAtAnyHitpoints(modifiers, definition, level, definitions);
         UnitStats stats = GetStatsInternal(definition, level, effects, definitions, globals);
 
         return stats.MaxHitpoints;

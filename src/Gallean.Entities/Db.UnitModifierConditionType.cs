@@ -5,6 +5,12 @@ public static partial class Db
     public enum UnitModifierConditionType
     {
         HitpointsPercent,
-        Level
+        Level,
+        Hitpoints,
+        Small,
+        Large,
+        LeaderCategory,
+        Unit,
+        Modifier
     }
 }
