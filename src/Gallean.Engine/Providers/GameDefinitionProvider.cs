@@ -1270,6 +1270,8 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
         AddIfPresent(raceInfo.Soldier3Id);
         AddIfPresent(raceInfo.Soldier4Id);
         AddIfPresent(raceInfo.Soldier5Id);
+        AddIfPresent(raceInfo.Soldier6Id);
+        AddIfPresent(raceInfo.Soldier7Id);
 
         return units;
 
