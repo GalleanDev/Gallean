@@ -45,7 +45,7 @@ public sealed class UpdateInstallerTests
     }
 
     [Test]
-    public void InstallInterrupTest()
+    public void InstallInterruptTest()
     {
         using Sandbox sb = Sandbox.Create();
 
