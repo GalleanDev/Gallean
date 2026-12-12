@@ -182,6 +182,16 @@ internal static partial class ItemStatRowBuilder
             yield return CreateRow(IconMoniker.Damage, UnitModifierFormatter.FormatAttacksTwice(modifier.Effects.AttacksTwice.Value));
         }
 
+        if (modifier.Effects.AttackProtectionPercent != 0)
+        {
+            yield return CreateRow(IconMoniker.Armor, Tr("{0}% chance to cover the unit behind", $"{modifier.Effects.AttackProtectionPercent:+0;-0}"));
+        }
+
+        if (modifier.Effects.IgnoresAttackProtection)
+        {
+            yield return CreateRow(IconMoniker.Target, Tr("Attacks ignore cover"));
+        }
+
         if (modifier.Effects.SummonLevelBonus != 0)
         {
             yield return CreateRow(IconMoniker.Experience, Tr("{0} to summon level", $"{modifier.Effects.SummonLevelBonus:+0;-0}"));

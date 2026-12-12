@@ -35,6 +35,8 @@ public static partial class Db
         AttackDamageRatio = 29,
         AttackInfinite = 30,
         AttackTwice = 31,
-        SummonLevel = 32
+        SummonLevel = 32,
+        AttackProtection = 33,
+        IgnoreAttackProtection = 34
     }
 }

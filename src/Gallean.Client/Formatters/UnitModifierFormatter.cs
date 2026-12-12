@@ -120,6 +120,16 @@ internal static class UnitModifierFormatter
             yield return FormatAttacksTwice(modifier.Effects.AttacksTwice.Value);
         }
 
+        if (modifier.Effects.AttackProtectionPercent != 0)
+        {
+            yield return Tr("{0}% chance to cover the unit behind", $"{modifier.Effects.AttackProtectionPercent:+0;-0}");
+        }
+
+        if (modifier.Effects.IgnoresAttackProtection)
+        {
+            yield return Tr("Attacks ignore cover");
+        }
+
         if (modifier.Effects.SummonLevelBonus != 0)
         {
             yield return Tr("{0} to summon level", $"{modifier.Effects.SummonLevelBonus:+0;-0}");

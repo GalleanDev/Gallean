@@ -274,6 +274,8 @@ public sealed class MageTabViewModelTests
                 AttackDamageRatioPercent: null,
                 AttackIsInfinite: null,
                 AttacksTwice: null,
+                AttackProtectionPercent: 0,
+                IgnoresAttackProtection: false,
                 SummonLevelBonus: 0,
                 FastRetreat: false,
                 PurchaseDiscountPercent: 10,

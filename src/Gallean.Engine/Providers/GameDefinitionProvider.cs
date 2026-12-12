@@ -572,6 +572,8 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
             Db.UnitModifierItemType.AttackDamageRatio => true,
             Db.UnitModifierItemType.AttackInfinite => true,
             Db.UnitModifierItemType.AttackTwice => true,
+            Db.UnitModifierItemType.AttackProtection => true,
+            Db.UnitModifierItemType.IgnoreAttackProtection => true,
             Db.UnitModifierItemType.SummonLevel => true
         };
     }
@@ -639,6 +641,8 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
             AttackDamageRatioPercent: null,
             AttackIsInfinite: null,
             AttacksTwice: null,
+            AttackProtectionPercent: 0,
+            IgnoresAttackProtection: false,
             SummonLevelBonus: 0,
             FastRetreat: false,
             PurchaseDiscountPercent: 0,
@@ -680,6 +684,8 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
                 Db.UnitModifierItemType.AttackDamageRatio => SetAttackDamageRatio(effects, item),
                 Db.UnitModifierItemType.AttackInfinite => SetAttackInfinite(effects, item),
                 Db.UnitModifierItemType.AttackTwice => SetAttackTwice(effects, item),
+                Db.UnitModifierItemType.AttackProtection => effects with { AttackProtectionPercent = effects.AttackProtectionPercent + (item.Percent ?? 0) },
+                Db.UnitModifierItemType.IgnoreAttackProtection => effects with { IgnoresAttackProtection = true },
                 Db.UnitModifierItemType.SummonLevel => effects with { SummonLevelBonus = effects.SummonLevelBonus + (item.Number ?? 0) }
             };
         }

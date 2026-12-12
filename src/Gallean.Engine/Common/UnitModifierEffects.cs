@@ -28,6 +28,8 @@ public sealed record UnitModifierEffects(
     int? AttackDamageRatioPercent,
     bool? AttackIsInfinite,
     bool? AttacksTwice,
+    int AttackProtectionPercent,
+    bool IgnoresAttackProtection,
     int SummonLevelBonus,
     bool FastRetreat,
     int PurchaseDiscountPercent,

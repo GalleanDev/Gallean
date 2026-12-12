@@ -84,6 +84,14 @@ internal static class UnitModifierIconResolver
         {
             return IconMoniker.Damage;
         }
+        else if (modifier.Effects.AttackProtectionPercent != 0)
+        {
+            return IconMoniker.Armor;
+        }
+        else if (modifier.Effects.IgnoresAttackProtection)
+        {
+            return IconMoniker.Target;
+        }
         else if (modifier.Effects.SummonLevelBonus != 0)
         {
             return IconMoniker.Experience;

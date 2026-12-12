@@ -196,8 +196,9 @@ internal static partial class BattleAttackCalculator
         BattleUnit attacker = state.GetUnit(attackerId);
         TargetResolver.Context resolverContext = new(state, context, attacker, attack, attackStats);
         ImmutableArray<BattleUnitId> rolledIds = TargetResolver.RollUnitIds(target, hitIds, resolverContext, context.Random);
+        BattleUnitId[] targetIds = [.. hitIds, .. rolledIds];
 
-        return [.. hitIds, .. rolledIds];
+        return TargetResolver.RollProtectorIds(targetIds, resolverContext, context.Random);
     }
 
     public static BattleAttackResult ResolveAttackStep(BattleState state, IEngineContext context, BattleUnitAttackStepEvent step)

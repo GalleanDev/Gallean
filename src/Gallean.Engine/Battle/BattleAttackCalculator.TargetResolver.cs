@@ -43,6 +43,78 @@ internal static partial class BattleAttackCalculator
             return RollAreaUnitIds(context.AttackStats.Reach.Area, targetUnit, hitIds, context, random);
         }
 
+        public static BattleUnitId[] RollProtectorIds(IReadOnlyList<BattleUnitId> targetIds, Context context, IRandomProvider random)
+        {
+            ImmutableArray<UnitModifierEffects> attackerEffects = GetEffects(context.Attacker, context);
+            bool ignoresProtection = attackerEffects.Any(modifierEffects => modifierEffects.IgnoresAttackProtection);
+
+            if (!ignoresProtection)
+            {
+                List<BattleUnitId> unitIds = [];
+
+                foreach (BattleUnitId targetId in targetIds)
+                {
+                    BattleUnit? protector = FindProtector(targetId, targetIds, context);
+
+                    if (protector is not null && RollProtection(protector, context, random))
+                    {
+                        unitIds.Add(protector.Id);
+                    }
+                    else
+                    {
+                        unitIds.Add(targetId);
+                    }
+                }
+
+                return [.. unitIds];
+            }
+            else
+            {
+                return [.. targetIds];
+            }
+        }
+
+        private static BattleUnit? FindProtector(BattleUnitId targetId, IReadOnlyList<BattleUnitId> targetIds, Context context)
+        {
+            BattleUnit target = context.State.GetUnit(targetId);
+            GridPosition position = context.State.GetUnitPosition(targetId);
+
+            if (target.Side == context.Attacker.Side || !position.IsBackLine)
+            {
+                return null;
+            }
+
+            BattleUnit? protector = GetPositionUnit(target.Side, GridPosition.AtFrontLine(position.Flank), context);
+
+            if (protector is null || protector.Id == targetId || targetIds.Contains(protector.Id))
+            {
+                return null;
+            }
+
+            return protector;
+        }
+
+        private static bool RollProtection(BattleUnit protector, Context context, IRandomProvider random)
+        {
+            ImmutableArray<UnitModifierEffects> effects = GetEffects(protector, context);
+            int percent = effects.Sum(modifierEffects => modifierEffects.AttackProtectionPercent);
+
+            return percent > 0 && random.Next(PercentMax) < percent;
+        }
+
+        private static ImmutableArray<UnitModifierEffects> GetEffects(BattleUnit unit, Context context)
+        {
+            UnitDefinition definition = context.Engine.Definitions.GetUnit(unit.DefinitionId);
+
+            return UnitModifierCalculator.GetEffects(
+                unit.Modifiers,
+                definition,
+                unit.Level,
+                unit.Hitpoints,
+                context.Engine.Definitions,
+                context.Engine.Globals);
+        }
+
         private static TargetInfo ResolveUnit(BattleAttackUnitTarget target, Context context)
         {
             BattleUnit targetUnit = context.State.GetUnit(target.UnitId);
