@@ -70,7 +70,9 @@ internal sealed class ScenarioLibraryBuilder(
     {
         if (File.Exists(path))
         {
-            return DbFileReader.Read(path);
+            using FileStream stream = File.OpenRead(path);
+
+            return DbFileReader.Read(stream);
         }
         else
         {

@@ -1,3 +1,4 @@
+using System.IO.Compression;
 using System.Text.Json;
 using Gallean.Tests.Common;
 
@@ -10,12 +11,14 @@ public sealed class DbFileReaderTests
     {
         using Sandbox sb = Sandbox.Create();
 
-        string path = sb.WriteTextFile("CCamp.json", """{"formatVersion":0,"rows":[]}""");
+        sb.CreateDirectory("Data/Campaign");
+        sb.WriteTextFile("Data/Campaign/CCamp.json", """{"formatVersion":0,"rows":[]}""");
+        ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"));
 
         Assert.That(
-            () => CampaignDatabaseLoader.Load(sb.RootPath),
+            () => CampaignDatabaseLoader.Load(sb.GetPath("Data.galleandata")),
             Throws.TypeOf<InvalidDataException>()
-                .With.Message.EqualTo($"The data file '{path}' has unsupported format version '0'."));
+                .With.Message.EqualTo("The data file has unsupported format version '0'."));
     }
 
     [Test]
@@ -23,12 +26,14 @@ public sealed class DbFileReaderTests
     {
         using Sandbox sb = Sandbox.Create();
 
-        string path = sb.WriteTextFile("CCamp.json", "[]");
+        sb.CreateDirectory("Data/Campaign");
+        sb.WriteTextFile("Data/Campaign/CCamp.json", "[]");
+        ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"));
 
         Assert.That(
-            () => CampaignDatabaseLoader.Load(sb.RootPath),
+            () => CampaignDatabaseLoader.Load(sb.GetPath("Data.galleandata")),
             Throws.TypeOf<JsonException>()
-                .With.Message.EqualTo($"The data file '{path}' is invalid."));
+                .With.Message.EqualTo("The data file is invalid."));
     }
 
     [Test]
@@ -36,12 +41,14 @@ public sealed class DbFileReaderTests
     {
         using Sandbox sb = Sandbox.Create();
 
-        string path = sb.WriteTextFile("CCamp.json", """{"rows":[]}""");
+        sb.CreateDirectory("Data/Campaign");
+        sb.WriteTextFile("Data/Campaign/CCamp.json", """{"rows":[]}""");
+        ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"));
 
         Assert.That(
-            () => CampaignDatabaseLoader.Load(sb.RootPath),
+            () => CampaignDatabaseLoader.Load(sb.GetPath("Data.galleandata")),
             Throws.TypeOf<JsonException>()
-                .With.Message.EqualTo($"The data file '{path}' does not specify a format version."));
+                .With.Message.EqualTo("The data file does not specify a format version."));
     }
 
     [Test]
@@ -49,12 +56,14 @@ public sealed class DbFileReaderTests
     {
         using Sandbox sb = Sandbox.Create();
 
-        string path = sb.WriteTextFile("CCamp.json", """{"formatVersion":"1","rows":[]}""");
+        sb.CreateDirectory("Data/Campaign");
+        sb.WriteTextFile("Data/Campaign/CCamp.json", """{"formatVersion":"1","rows":[]}""");
+        ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"));
 
         Assert.That(
-            () => CampaignDatabaseLoader.Load(sb.RootPath),
+            () => CampaignDatabaseLoader.Load(sb.GetPath("Data.galleandata")),
             Throws.TypeOf<JsonException>()
-                .With.Message.EqualTo($"The data file '{path}' has an invalid format version."));
+                .With.Message.EqualTo("The data file has an invalid format version."));
     }
 
     [Test]
@@ -62,11 +71,30 @@ public sealed class DbFileReaderTests
     {
         using Sandbox sb = Sandbox.Create();
 
-        string path = sb.WriteTextFile("CCamp.json", """{"formatVersion":1}""");
+        sb.CreateDirectory("Data/Campaign");
+        sb.WriteTextFile("Data/Campaign/CCamp.json", """{"formatVersion":1}""");
+        ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"));
 
         Assert.That(
-            () => CampaignDatabaseLoader.Load(sb.RootPath),
+            () => CampaignDatabaseLoader.Load(sb.GetPath("Data.galleandata")),
             Throws.TypeOf<JsonException>()
-                .With.Message.EqualTo($"The data file '{path}' has no data."));
+                .With.Message.EqualTo("The data file has no data."));
+    }
+
+    [Test]
+    public void NoFileTest()
+    {
+        using Sandbox sb = Sandbox.Create();
+
+        sb.CreateDirectory("Data/Campaign");
+        sb.WriteTextFile("Data/Campaign/CScen.json", """{"formatVersion":1,"rows":[]}""");
+        ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"));
+
+        string path = Path.Combine(sb.GetPath("Data.galleandata"), "Campaign", "CCamp.json");
+
+        Assert.That(
+            () => CampaignDatabaseLoader.Load(sb.GetPath("Data.galleandata")),
+            Throws.TypeOf<FileNotFoundException>()
+                .With.Message.EqualTo($"The data file '{path}' was not found."));
     }
 }

@@ -75,7 +75,9 @@ internal static class ScenarioTableWriter
 
             if (File.Exists(path))
             {
-                existing = DbFileReader.Read(path);
+                using FileStream stream = File.OpenRead(path);
+
+                existing = DbFileReader.Read(stream);
             }
 
             Write(path, existing, rows, writeRow);

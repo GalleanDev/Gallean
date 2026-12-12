@@ -3,12 +3,12 @@ using Gallean.Engine.Scenarios;
 
 namespace Gallean.Engine;
 
-public sealed class ScenarioLibrary(IRandomProvider random, ScenarioLibraryConfiguration configuration)
+public sealed class ScenarioLibrary(IRandomProvider random, string gameDataPath)
 {
-    private readonly Lazy<CampaignDatabase> campaignDatabase = new(() => CampaignDatabaseLoader.Load(configuration.CampaignDatabasePath));
-    private readonly Lazy<GlobalDatabase> globalDatabase = new(() => GlobalDatabaseLoader.Load(configuration.GlobalDatabasePath));
-    private readonly Lazy<GlobalDatabaseIndex> globalDatabaseIndex = new(() => GlobalDatabaseLoader.LoadIndex(configuration.GlobalDatabasePath));
-    private readonly Lazy<ScenarioDatabaseIndex> scenarioDatabaseIndex = new(() => ScenarioDatabaseLoader.LoadIndex(configuration.ScenarioDatabasePath));
+    private readonly Lazy<CampaignDatabase> campaignDatabase = new(() => CampaignDatabaseLoader.Load(gameDataPath));
+    private readonly Lazy<GlobalDatabase> globalDatabase = new(() => GlobalDatabaseLoader.Load(gameDataPath));
+    private readonly Lazy<GlobalDatabaseIndex> globalDatabaseIndex = new(() => GlobalDatabaseLoader.LoadIndex(gameDataPath));
+    private readonly Lazy<ScenarioDatabaseIndex> scenarioDatabaseIndex = new(() => ScenarioDatabaseLoader.LoadIndex(gameDataPath));
 
     public (IReadOnlyList<ScenarioCampaign> Campaigns, IGameTextProvider Texts, IGameDefinitionProvider Definitions) LoadCampaigns(Language language)
     {
@@ -134,7 +134,7 @@ public sealed class ScenarioLibrary(IRandomProvider random, ScenarioLibraryConfi
         }
         else
         {
-            ScenarioDatabase scenarioDatabase = ScenarioDatabaseLoader.Load(configuration.ScenarioDatabasePath, scenarioId.Value);
+            ScenarioDatabase scenarioDatabase = ScenarioDatabaseLoader.Load(gameDataPath, scenarioId.Value);
 
             return (scenarioDatabase, campaignDatabase.Value);
         }
@@ -142,21 +142,14 @@ public sealed class ScenarioLibrary(IRandomProvider random, ScenarioLibraryConfi
 
     private IGameTextProvider CreateCatalogTextProvider(IScenarioDatabaseIndex scenarioDatabase, Language language)
     {
-        ScenarioLibraryLanguageConfiguration languageConfiguration = configuration.Languages[language];
-        LanguageDatabase languageDatabase = LanguageDatabaseLoader.LoadIndex(
-            languageConfiguration.GlobalDatabasePath,
-            languageConfiguration.ScenarioDatabasePath);
+        LanguageDatabase languageDatabase = LanguageDatabaseLoader.LoadIndex(gameDataPath, language.Code);
 
         return new GameTextProvider(globalDatabaseIndex.Value, scenarioDatabase, [], languageDatabase);
     }
 
     private IGameTextProvider CreateTextProvider(ScenarioDatabase scenarioDatabase, ScenarioId scenarioId, Language language)
     {
-        ScenarioLibraryLanguageConfiguration languageConfiguration = configuration.Languages[language];
-        LanguageDatabase languageDatabase = LanguageDatabaseLoader.Load(
-            languageConfiguration.GlobalDatabasePath,
-            languageConfiguration.ScenarioDatabasePath,
-            scenarioId.Value);
+        LanguageDatabase languageDatabase = LanguageDatabaseLoader.Load(gameDataPath, language.Code, scenarioId.Value);
 
         return new GameTextProvider(globalDatabase.Value, scenarioDatabase, scenarioDatabase.TextScenarios, languageDatabase);
     }

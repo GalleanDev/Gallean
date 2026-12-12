@@ -5,23 +5,46 @@ namespace Gallean.Entities;
 
 public static class LanguageDatabaseLoader
 {
+    private const string LanguagesDirectoryName = "Languages";
+
     private static readonly DbJsonSerializerContext Context = CreateContext();
 
-    public static LanguageDatabase LoadIndex(string globalsDirectory, string scenariosDirectory)
+    public static LanguageDatabase LoadIndex(string archivePath, string languageCode)
     {
-        return new LanguageDatabase(
-            ReadOptional(Path.Combine(globalsDirectory, "Tglobal.json"), Context.TextGlobalListInfo),
-            ReadOptional(Path.Combine(globalsDirectory, "Tleader.json"), Context.TextLeaderListInfo),
-            ReadOptional(Path.Combine(scenariosDirectory, "Sinfo.json"), Context.ScenarioInfoListInfo),
-            []);
+        using DbArchive archive = DbArchive.Open(archivePath);
+
+        return LoadIndex(GetLanguageDirectory(archive, languageCode));
     }
 
-    public static LanguageDatabase Load(string globalsDirectory, string scenariosDirectory, Db.ScenarioId scenarioId)
+    public static LanguageDatabase Load(string archivePath, string languageCode, Db.ScenarioId scenarioId)
     {
-        LanguageDatabase index = LoadIndex(globalsDirectory, scenariosDirectory);
-        string scenarioTextsPath = Path.Combine(scenariosDirectory, scenarioId.Value, "Tscen.json");
+        using DbArchive archive = DbArchive.Open(archivePath);
 
-        return index with { TextScenarios = ReadOptional(scenarioTextsPath, Context.TextScenarioListInfo) };
+        DbArchive.Directory languageDirectory = GetLanguageDirectory(archive, languageCode);
+        DbArchive.Directory scenariosDirectory = languageDirectory.GetDirectory(ScenarioDatabaseLoader.DirectoryName);
+        DbArchive.Directory scenarioDirectory = scenariosDirectory.GetDirectory(scenarioId.Value);
+        LanguageDatabase index = LoadIndex(languageDirectory);
+
+        return index with { TextScenarios = ReadOptional(scenarioDirectory.GetFile("Tscen.json"), Context.TextScenarioListInfo) };
+    }
+
+    private static DbArchive.Directory GetLanguageDirectory(DbArchive archive, string languageCode)
+    {
+        DbArchive.Directory languagesDirectory = archive.Root.GetDirectory(LanguagesDirectoryName);
+
+        return languagesDirectory.GetDirectory(languageCode);
+    }
+
+    private static LanguageDatabase LoadIndex(DbArchive.Directory languageDirectory)
+    {
+        DbArchive.Directory globalsDirectory = languageDirectory.GetDirectory(GlobalDatabaseLoader.DirectoryName);
+        DbArchive.Directory scenariosDirectory = languageDirectory.GetDirectory(ScenarioDatabaseLoader.DirectoryName);
+
+        return new LanguageDatabase(
+            ReadOptional(globalsDirectory.GetFile("Tglobal.json"), Context.TextGlobalListInfo),
+            ReadOptional(globalsDirectory.GetFile("Tleader.json"), Context.TextLeaderListInfo),
+            ReadOptional(scenariosDirectory.GetFile("Sinfo.json"), Context.ScenarioInfoListInfo),
+            []);
     }
 
     private static DbJsonSerializerContext CreateContext()
@@ -32,11 +55,13 @@ public static class LanguageDatabaseLoader
         return new DbJsonSerializerContext(options);
     }
 
-    private static List<T> ReadOptional<T>(string path, JsonTypeInfo<List<T>> typeInfo)
+    private static List<T> ReadOptional<T>(DbArchive.File file, JsonTypeInfo<List<T>> typeInfo)
     {
-        if (File.Exists(path))
+        if (file.Exists)
         {
-            return DbFileReader.Read(path, typeInfo);
+            using Stream stream = file.OpenRead();
+
+            return DbFileReader.Read(stream, typeInfo);
         }
         else
         {

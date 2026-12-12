@@ -38,9 +38,9 @@ public sealed class ScenarioKeyStacksTests
     [Test]
     public void ReferencesExistTest()
     {
-        GlobalDatabase globalDb = GlobalDatabaseLoader.Load(RiseOfTheElves.GlobalDatabasePath);
-        ScenarioDatabase scenarioDb = ScenarioDatabaseLoader.Load(RiseOfTheElves.ScenarioDatabasePath);
-        CampaignDatabase campaignDb = CampaignDatabaseLoader.Load(RiseOfTheElves.CampaignDatabasePath);
+        GlobalDatabase globalDb = GlobalDatabaseLoader.Load(RiseOfTheElves.Path);
+        ScenarioDatabase scenarioDb = ScenarioDatabaseLoader.Load(RiseOfTheElves.Path);
+        CampaignDatabase campaignDb = CampaignDatabaseLoader.Load(RiseOfTheElves.Path);
         GameDefinitionProvider definitions = new(globalDb);
         GlobalVariables globals = new();
         List<string> missing = [];

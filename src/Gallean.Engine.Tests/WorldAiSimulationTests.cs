@@ -511,15 +511,15 @@ public sealed class WorldAiSimulationTests
     [OneTimeSetUp]
     public void SetUp()
     {
-        globalDb = GlobalDatabaseLoader.Load(RiseOfTheElves.GlobalDatabasePath);
-        scenarioDb = ScenarioDatabaseLoader.Load(RiseOfTheElves.ScenarioDatabasePath);
-        campaignDb = CampaignDatabaseLoader.Load(RiseOfTheElves.CampaignDatabasePath);
+        globalDb = GlobalDatabaseLoader.Load(RiseOfTheElves.Path);
+        scenarioDb = ScenarioDatabaseLoader.Load(RiseOfTheElves.Path);
+        campaignDb = CampaignDatabaseLoader.Load(RiseOfTheElves.Path);
         definitions = new GameDefinitionProvider(globalDb);
     }
 
     private static IEnumerable<TestCaseData> GetSmokeCheckScenarioCases()
     {
-        ScenarioDatabaseIndex index = ScenarioDatabaseLoader.LoadIndex(RiseOfTheElves.ScenarioDatabasePath);
+        ScenarioDatabaseIndex index = ScenarioDatabaseLoader.LoadIndex(RiseOfTheElves.Path);
 
         foreach (Db.ScenarioInfo scenarioInfo in index.ScenarioInfos.OrderBy(info => info.ScenarioId.Value))
         {

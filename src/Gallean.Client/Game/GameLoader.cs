@@ -1,4 +1,3 @@
-using System.Collections.Immutable;
 using Gallean.Common;
 using Gallean.Configuration;
 using Gallean.Engine;
@@ -10,7 +9,7 @@ internal sealed class GameLoader(IRandomProvider random)
 {
     public const string TutorialScenarioId = "S253SC0000";
 
-    private readonly ScenarioLibrary library = new(random, CreateLibraryConfiguration());
+    private readonly ScenarioLibrary library = new(random, RiseOfTheElves.Path);
 
     public (IReadOnlyList<GameCampaign> Campaigns, IGameTextProvider Texts, IGameDefinitionProvider Definitions) LoadCampaigns(Language language)
     {
@@ -65,24 +64,6 @@ internal sealed class GameLoader(IRandomProvider random)
         }
 
         return new GameCampaign(customScenario.Id, campaign.Id.Value, file.Name, campaign.PlayRace, campaign.IsSkirmish, scenarios);
-    }
-
-    private static ScenarioLibraryConfiguration CreateLibraryConfiguration()
-    {
-        Dictionary<Language, ScenarioLibraryLanguageConfiguration> languages = [];
-
-        foreach (Language language in Enum.GetValues<Language>())
-        {
-            languages.Add(language, new ScenarioLibraryLanguageConfiguration(
-                RiseOfTheElves.GetLanguageGlobalDatabasePath(language.Code),
-                RiseOfTheElves.GetLanguageScenarioDatabasePath(language.Code)));
-        }
-
-        return new ScenarioLibraryConfiguration(
-            RiseOfTheElves.GlobalDatabasePath,
-            RiseOfTheElves.ScenarioDatabasePath,
-            RiseOfTheElves.CampaignDatabasePath,
-            languages.ToImmutableDictionary());
     }
 
     private static GameScenario CreateScenario(

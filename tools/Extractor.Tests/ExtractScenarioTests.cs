@@ -1,3 +1,4 @@
+using System.IO.Compression;
 using System.Text.Json;
 using Gallean.Engine;
 using Gallean.Entities.GameData;
@@ -16,7 +17,9 @@ public sealed class ExtractScenarioTests
     {
         List<string> rows = [];
 
-        foreach (JsonElement row in DbFileReader.Read(path))
+        using FileStream stream = File.OpenRead(path);
+
+        foreach (JsonElement row in DbFileReader.Read(stream))
         {
             JsonElement id = row.GetProperty("TXT_ID");
             JsonElement text = row.GetProperty("TEXT");
@@ -31,7 +34,9 @@ public sealed class ExtractScenarioTests
     {
         List<string> rows = [];
 
-        foreach (JsonElement row in DbFileReader.Read(path))
+        using FileStream stream = File.OpenRead(path);
+
+        foreach (JsonElement row in DbFileReader.Read(stream))
         {
             JsonElement scenarioId = row.GetProperty("NO_SCEN");
             JsonElement campaignId = row.GetProperty("CAMPAIGN");
@@ -225,9 +230,11 @@ public sealed class ExtractScenarioTests
 
         ExtractScenarioCommand.Execute(input, output, TestScenarios.Encoding);
 
-        GlobalDatabase globalDb = GlobalDatabaseLoader.Load(RiseOfTheElves.GlobalDatabasePath);
-        CampaignDatabase campaignDb = CampaignDatabaseLoader.Load(RiseOfTheElves.CampaignDatabasePath);
-        ScenarioDatabase scenarioDb = ScenarioDatabaseLoader.Load(Path.Combine(output, "Scens"), new Db.ScenarioId("S200SC0000"));
+        ZipFile.CreateFromDirectory(output, sb.GetPath("Output.galleandata"));
+
+        GlobalDatabase globalDb = GlobalDatabaseLoader.Load(RiseOfTheElves.Path);
+        CampaignDatabase campaignDb = CampaignDatabaseLoader.Load(RiseOfTheElves.Path);
+        ScenarioDatabase scenarioDb = ScenarioDatabaseLoader.Load(sb.GetPath("Output.galleandata"), new Db.ScenarioId("S200SC0000"));
         IGameDefinitionProvider definitions = new GameDefinitionProvider(globalDb);
         WorldState state = ScenarioLoader.Load(globalDb, scenarioDb, campaignDb, new ScenarioId("S200SC0000"), definitions, new GlobalVariables()).State;
 
@@ -253,9 +260,11 @@ public sealed class ExtractScenarioTests
 
         ExtractScenarioCommand.Execute(input, output, TestScenarios.Encoding);
 
-        GlobalDatabase globalDb = GlobalDatabaseLoader.Load(RiseOfTheElves.GlobalDatabasePath);
-        CampaignDatabase campaignDb = CampaignDatabaseLoader.Load(RiseOfTheElves.CampaignDatabasePath);
-        ScenarioDatabase scenarioDb = ScenarioDatabaseLoader.Load(Path.Combine(output, "Scens"), new Db.ScenarioId("S200SC0000"));
+        ZipFile.CreateFromDirectory(output, sb.GetPath("Output.galleandata"));
+
+        GlobalDatabase globalDb = GlobalDatabaseLoader.Load(RiseOfTheElves.Path);
+        CampaignDatabase campaignDb = CampaignDatabaseLoader.Load(RiseOfTheElves.Path);
+        ScenarioDatabase scenarioDb = ScenarioDatabaseLoader.Load(sb.GetPath("Output.galleandata"), new Db.ScenarioId("S200SC0000"));
         IGameDefinitionProvider definitions = new GameDefinitionProvider(globalDb);
         IGameTextProvider texts = new GameTextProvider(globalDb, scenarioDb, scenarioDb.TextScenarios, LanguageDatabase.Empty);
         WorldState state = ScenarioLoader.Load(globalDb, scenarioDb, campaignDb, new ScenarioId("S200SC0000"), definitions, new GlobalVariables()).State;
@@ -283,9 +292,11 @@ public sealed class ExtractScenarioTests
 
         ExtractScenarioCommand.Execute(input, output, TestScenarios.Encoding);
 
-        GlobalDatabase globalDb = GlobalDatabaseLoader.Load(RiseOfTheElves.GlobalDatabasePath);
-        CampaignDatabase campaignDb = CampaignDatabaseLoader.Load(RiseOfTheElves.CampaignDatabasePath);
-        ScenarioDatabase scenarioDb = ScenarioDatabaseLoader.Load(Path.Combine(output, "Scens"), new Db.ScenarioId("S200SC0000"));
+        ZipFile.CreateFromDirectory(output, sb.GetPath("Output.galleandata"));
+
+        GlobalDatabase globalDb = GlobalDatabaseLoader.Load(RiseOfTheElves.Path);
+        CampaignDatabase campaignDb = CampaignDatabaseLoader.Load(RiseOfTheElves.Path);
+        ScenarioDatabase scenarioDb = ScenarioDatabaseLoader.Load(sb.GetPath("Output.galleandata"), new Db.ScenarioId("S200SC0000"));
         IGameDefinitionProvider definitions = new GameDefinitionProvider(globalDb);
         WorldState state = ScenarioLoader.Load(globalDb, scenarioDb, campaignDb, new ScenarioId("S200SC0000"), definitions, new GlobalVariables()).State;
 
@@ -313,9 +324,11 @@ public sealed class ExtractScenarioTests
 
         ExtractScenarioCommand.Execute(input, output, TestScenarios.Encoding);
 
-        GlobalDatabase globalDb = GlobalDatabaseLoader.Load(RiseOfTheElves.GlobalDatabasePath);
-        CampaignDatabase campaignDb = CampaignDatabaseLoader.Load(RiseOfTheElves.CampaignDatabasePath);
-        ScenarioDatabase scenarioDb = ScenarioDatabaseLoader.Load(Path.Combine(output, "Scens"), new Db.ScenarioId("S200SC0000"));
+        ZipFile.CreateFromDirectory(output, sb.GetPath("Output.galleandata"));
+
+        GlobalDatabase globalDb = GlobalDatabaseLoader.Load(RiseOfTheElves.Path);
+        CampaignDatabase campaignDb = CampaignDatabaseLoader.Load(RiseOfTheElves.Path);
+        ScenarioDatabase scenarioDb = ScenarioDatabaseLoader.Load(sb.GetPath("Output.galleandata"), new Db.ScenarioId("S200SC0000"));
         IGameDefinitionProvider definitions = new GameDefinitionProvider(globalDb);
         WorldState state = ScenarioLoader.Load(globalDb, scenarioDb, campaignDb, new ScenarioId("S200SC0000"), definitions, new GlobalVariables()).State;
 
@@ -335,7 +348,12 @@ public sealed class ExtractScenarioTests
         string output = sb.CreateDirectory("Output");
         string globals = sb.CreateDirectory("Output/Globals");
 
-        File.Copy(Path.Combine(RiseOfTheElves.GlobalDatabasePath, "Grace.json"), Path.Combine(globals, "Grace.json"));
+        using (ZipArchive archive = ZipFile.OpenRead(RiseOfTheElves.Path))
+        {
+            ZipArchiveEntry races = Assert.NotNull(archive.GetEntry("Globals/Grace.json"));
+
+            races.ExtractToFile(Path.Combine(globals, "Grace.json"));
+        }
 
         File.WriteAllBytes(
             Path.Combine(input, "The Greywater Chronicle.csg"),
@@ -351,7 +369,9 @@ public sealed class ExtractScenarioTests
             "The Greywater Chronicle.csg!SIEGE.SG -> S201SC0000 (Greywater Siege)"
         ]));
 
-        CampaignDatabase campaignDb = CampaignDatabaseLoader.Load(Path.Combine(output, "Campaign"));
+        ZipFile.CreateFromDirectory(output, sb.GetPath("Output.galleandata"));
+
+        CampaignDatabase campaignDb = CampaignDatabaseLoader.Load(sb.GetPath("Output.galleandata"));
 
         Assert.That(campaignDb.Campaigns.Values, Is.EqualTo([
             new Db.Campaign(new Db.Id("C000CC0200"), Db.RaceType.Undead, Conclusion: null, "X000TAE200", Skirmish: false, CanImport: true)
@@ -378,7 +398,12 @@ public sealed class ExtractScenarioTests
         string output = sb.CreateDirectory("Output");
         string globals = sb.CreateDirectory("Output/Globals");
 
-        File.Copy(Path.Combine(RiseOfTheElves.GlobalDatabasePath, "Grace.json"), Path.Combine(globals, "Grace.json"));
+        using (ZipArchive archive = ZipFile.OpenRead(RiseOfTheElves.Path))
+        {
+            ZipArchiveEntry races = Assert.NotNull(archive.GetEntry("Globals/Grace.json"));
+
+            races.ExtractToFile(Path.Combine(globals, "Grace.json"));
+        }
 
         File.WriteAllBytes(
             Path.Combine(input, "The Greywater Chronicle.csg"),
@@ -389,9 +414,11 @@ public sealed class ExtractScenarioTests
 
         ExtractScenarioCommand.Execute(input, output, TestScenarios.Encoding);
 
-        GlobalDatabase globalDb = GlobalDatabaseLoader.Load(RiseOfTheElves.GlobalDatabasePath);
-        CampaignDatabase campaignDb = CampaignDatabaseLoader.Load(Path.Combine(output, "Campaign"));
-        ScenarioDatabase scenarioDb = ScenarioDatabaseLoader.Load(Path.Combine(output, "Scens"), new Db.ScenarioId("S201SC0000"));
+        ZipFile.CreateFromDirectory(output, sb.GetPath("Output.galleandata"));
+
+        GlobalDatabase globalDb = GlobalDatabaseLoader.Load(RiseOfTheElves.Path);
+        CampaignDatabase campaignDb = CampaignDatabaseLoader.Load(sb.GetPath("Output.galleandata"));
+        ScenarioDatabase scenarioDb = ScenarioDatabaseLoader.Load(sb.GetPath("Output.galleandata"), new Db.ScenarioId("S201SC0000"));
         IGameDefinitionProvider definitions = new GameDefinitionProvider(globalDb);
         WorldState state = ScenarioLoader.Load(globalDb, scenarioDb, campaignDb, new ScenarioId("S201SC0000"), definitions, new GlobalVariables()).State;
 

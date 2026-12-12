@@ -1,9 +1,27 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
+  <PropertyGroup>
+    <_GameDataDirectory>RiseOfTheElves</_GameDataDirectory>
+    <_GameDataArchiveName>RiseOfTheElves.galleandata</_GameDataArchiveName>
+    <_GameDataArchivePath>$(MSBuildProjectDirectory)\$(BaseIntermediateOutputPath)$(_GameDataArchiveName)</_GameDataArchivePath>
+    <_GameDataFileListPath>$(MSBuildProjectDirectory)\$(BaseIntermediateOutputPath)$(_GameDataArchiveName).files</_GameDataFileListPath>
+  </PropertyGroup>
+
   <ItemGroup>
-    <Content Include="RiseOfTheElves\**\*.*">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Content>
+    <None Remove="$(_GameDataDirectory)\**" />
+    <_GameDataFile Include="$(_GameDataDirectory)\**\*.*" />
+    <Content Include="$(_GameDataArchivePath)" Link="$(_GameDataArchiveName)" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
+
+  <Target Name="WriteGameDataFileList">
+    <WriteLinesToFile File="$(_GameDataFileListPath)" Lines="@(_GameDataFile)" Overwrite="true" WriteOnlyWhenDifferent="true" />
+  </Target>
+
+  <Target Name="PackGameData" BeforeTargets="AssignTargetPaths" DependsOnTargets="WriteGameDataFileList" Inputs="@(_GameDataFile);$(_GameDataFileListPath)" Outputs="$(_GameDataArchivePath)">
+    <ZipDirectory SourceDirectory="$(_GameDataDirectory)" DestinationFile="$(_GameDataArchivePath)" Overwrite="true" />
+    <ItemGroup>
+      <FileWrites Include="$(_GameDataArchivePath);$(_GameDataFileListPath)" />
+    </ItemGroup>
+  </Target>
 
 </Project>

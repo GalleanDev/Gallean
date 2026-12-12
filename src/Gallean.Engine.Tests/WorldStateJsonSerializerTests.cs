@@ -13,9 +13,9 @@ public sealed class WorldStateJsonSerializerTests
     [Test]
     public async Task ScenarioRoundTripTest()
     {
-        GlobalDatabase globalDb = GlobalDatabaseLoader.Load(RiseOfTheElves.GlobalDatabasePath);
-        ScenarioDatabase scenarioDb = ScenarioDatabaseLoader.Load(RiseOfTheElves.ScenarioDatabasePath);
-        CampaignDatabase campaignDb = CampaignDatabaseLoader.Load(RiseOfTheElves.CampaignDatabasePath);
+        GlobalDatabase globalDb = GlobalDatabaseLoader.Load(RiseOfTheElves.Path);
+        ScenarioDatabase scenarioDb = ScenarioDatabaseLoader.Load(RiseOfTheElves.Path);
+        CampaignDatabase campaignDb = CampaignDatabaseLoader.Load(RiseOfTheElves.Path);
         Scenario scenario = ScenarioLoader.Load(
             globalDb,
             scenarioDb,

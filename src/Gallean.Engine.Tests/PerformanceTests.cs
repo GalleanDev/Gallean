@@ -366,17 +366,17 @@ public sealed class PerformanceTests
     {
         RunBenchmark("Scenario database load (all scenarios)", 3, () =>
         {
-            _ = ScenarioDatabaseLoader.Load(RiseOfTheElves.ScenarioDatabasePath);
+            _ = ScenarioDatabaseLoader.Load(RiseOfTheElves.Path);
         });
 
         RunBenchmark("Scenario database load (single scenario)", 10, () =>
         {
-            _ = ScenarioDatabaseLoader.Load(RiseOfTheElves.ScenarioDatabasePath, new Db.ScenarioId("S095SC0000"));
+            _ = ScenarioDatabaseLoader.Load(RiseOfTheElves.Path, new Db.ScenarioId("S095SC0000"));
         });
 
         RunBenchmark("Scenario database index load", 10, () =>
         {
-            _ = ScenarioDatabaseLoader.LoadIndex(RiseOfTheElves.ScenarioDatabasePath);
+            _ = ScenarioDatabaseLoader.LoadIndex(RiseOfTheElves.Path);
         });
     }
 
@@ -385,22 +385,22 @@ public sealed class PerformanceTests
     {
         RunBenchmark("Global database load", 5, () =>
         {
-            _ = GlobalDatabaseLoader.Load(RiseOfTheElves.GlobalDatabasePath);
+            _ = GlobalDatabaseLoader.Load(RiseOfTheElves.Path);
         });
 
         RunBenchmark("Global database index load", 10, () =>
         {
-            _ = GlobalDatabaseLoader.LoadIndex(RiseOfTheElves.GlobalDatabasePath);
+            _ = GlobalDatabaseLoader.LoadIndex(RiseOfTheElves.Path);
         });
 
         RunBenchmark("Campaign database load", 10, () =>
         {
-            _ = CampaignDatabaseLoader.Load(RiseOfTheElves.CampaignDatabasePath);
+            _ = CampaignDatabaseLoader.Load(RiseOfTheElves.Path);
         });
 
-        GlobalDatabaseIndex globalIndex = GlobalDatabaseLoader.LoadIndex(RiseOfTheElves.GlobalDatabasePath);
-        CampaignDatabase campaignDb = CampaignDatabaseLoader.Load(RiseOfTheElves.CampaignDatabasePath);
-        ScenarioDatabaseIndex scenarioIndex = ScenarioDatabaseLoader.LoadIndex(RiseOfTheElves.ScenarioDatabasePath);
+        GlobalDatabaseIndex globalIndex = GlobalDatabaseLoader.LoadIndex(RiseOfTheElves.Path);
+        CampaignDatabase campaignDb = CampaignDatabaseLoader.Load(RiseOfTheElves.Path);
+        ScenarioDatabaseIndex scenarioIndex = ScenarioDatabaseLoader.LoadIndex(RiseOfTheElves.Path);
 
         RunBenchmark("Enumerate campaigns", 10, () =>
         {
@@ -409,9 +409,9 @@ public sealed class PerformanceTests
 
         RunBenchmark("Campaign select (cold)", 5, () =>
         {
-            GlobalDatabaseIndex globals = GlobalDatabaseLoader.LoadIndex(RiseOfTheElves.GlobalDatabasePath);
-            CampaignDatabase campaigns = CampaignDatabaseLoader.Load(RiseOfTheElves.CampaignDatabasePath);
-            ScenarioDatabaseIndex scenarios = ScenarioDatabaseLoader.LoadIndex(RiseOfTheElves.ScenarioDatabasePath);
+            GlobalDatabaseIndex globals = GlobalDatabaseLoader.LoadIndex(RiseOfTheElves.Path);
+            CampaignDatabase campaigns = CampaignDatabaseLoader.Load(RiseOfTheElves.Path);
+            ScenarioDatabaseIndex scenarios = ScenarioDatabaseLoader.LoadIndex(RiseOfTheElves.Path);
 
             _ = ScenarioLoader.EnumerateCampaigns(globals, scenarios, campaigns);
         });
@@ -422,9 +422,9 @@ public sealed class PerformanceTests
     [TestCase("S099SC0000", 8)]
     public void WorldAiTest(string scenarioId, int turns)
     {
-        GlobalDatabase globalDb = GlobalDatabaseLoader.Load(RiseOfTheElves.GlobalDatabasePath);
-        ScenarioDatabase scenarioDb = ScenarioDatabaseLoader.Load(RiseOfTheElves.ScenarioDatabasePath);
-        CampaignDatabase campaignDb = CampaignDatabaseLoader.Load(RiseOfTheElves.CampaignDatabasePath);
+        GlobalDatabase globalDb = GlobalDatabaseLoader.Load(RiseOfTheElves.Path);
+        ScenarioDatabase scenarioDb = ScenarioDatabaseLoader.Load(RiseOfTheElves.Path);
+        CampaignDatabase campaignDb = CampaignDatabaseLoader.Load(RiseOfTheElves.Path);
         IGameDefinitionProvider definitions = new GameDefinitionProvider(globalDb);
         GlobalVariables globals = new();
         Scenario scenario = ScenarioLoader.Load(globalDb, scenarioDb, campaignDb, new ScenarioId(scenarioId), definitions, globals);

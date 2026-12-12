@@ -1,3 +1,4 @@
+using System.IO.Compression;
 using Gallean.Entities.GameData;
 using Gallean.Tests.Common;
 
@@ -10,15 +11,16 @@ public sealed class LanguageDatabaseLoaderTests
     {
         using Sandbox sb = Sandbox.Create();
 
-        sb.CreateDirectory("Globals");
-        sb.CreateDirectory("Scens/S253SC0000");
-        sb.WriteTextFile("Globals/Tglobal.json", "{\"formatVersion\": 1, \"rows\": [{\"TXT_ID\": \"x000tg0000\", \"TEXT\": \"Империя\", \"VERIFIED\": false, \"CONTEXT\": \"Race name\"}]}");
-        sb.WriteTextFile("Globals/Tleader.json", "{\"formatVersion\": 1, \"rows\": [{\"RACE_ID\": \"g000rr0000\", \"SEX_M\": true, \"TEXT\": \"Конрад\", \"VERIFIED\": false, \"CONTEXT\": null}]}");
-        sb.WriteTextFile("Scens/S253SC0000/Tscen.json", "{\"formatVersion\": 1, \"rows\": [{\"NO_SCEN\": \"S253SC0000\", \"ID_OBJECT\": \"S253FT0003\", \"ID_STRING\": \"NAME_TXT\", \"TEXT\": \"Неферис\", \"SEQ_NUM\": 0}]}");
+        sb.CreateDirectory("Data/Languages/ru/Globals");
+        sb.CreateDirectory("Data/Languages/ru/Scens/S253SC0000");
+        sb.WriteTextFile("Data/Languages/ru/Globals/Tglobal.json", "{\"formatVersion\": 1, \"rows\": [{\"TXT_ID\": \"x000tg0000\", \"TEXT\": \"Империя\", \"VERIFIED\": false, \"CONTEXT\": \"Race name\"}]}");
+        sb.WriteTextFile("Data/Languages/ru/Globals/Tleader.json", "{\"formatVersion\": 1, \"rows\": [{\"RACE_ID\": \"g000rr0000\", \"SEX_M\": true, \"TEXT\": \"Конрад\", \"VERIFIED\": false, \"CONTEXT\": null}]}");
+        sb.WriteTextFile("Data/Languages/ru/Scens/S253SC0000/Tscen.json", "{\"formatVersion\": 1, \"rows\": [{\"NO_SCEN\": \"S253SC0000\", \"ID_OBJECT\": \"S253FT0003\", \"ID_STRING\": \"NAME_TXT\", \"TEXT\": \"Неферис\", \"SEQ_NUM\": 0}]}");
+        ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"));
 
-        LanguageDatabase index = LanguageDatabaseLoader.LoadIndex(sb.GetPath("Globals"), sb.GetPath("Scens"));
-        LanguageDatabase tutorial = LanguageDatabaseLoader.Load(sb.GetPath("Globals"), sb.GetPath("Scens"), new Db.ScenarioId("S253SC0000"));
-        LanguageDatabase other = LanguageDatabaseLoader.Load(sb.GetPath("Globals"), sb.GetPath("Scens"), new Db.ScenarioId("S095SC0000"));
+        LanguageDatabase index = LanguageDatabaseLoader.LoadIndex(sb.GetPath("Data.galleandata"), "ru");
+        LanguageDatabase tutorial = LanguageDatabaseLoader.Load(sb.GetPath("Data.galleandata"), "ru", new Db.ScenarioId("S253SC0000"));
+        LanguageDatabase other = LanguageDatabaseLoader.Load(sb.GetPath("Data.galleandata"), "ru", new Db.ScenarioId("S095SC0000"));
 
         Assert.That(index.TextGlobals, Is.EqualTo([new Db.TextGlobal(new Db.Id("x000tg0000"), "Империя", false, "Race name")]));
         Assert.That(index.TextLeaders, Is.EqualTo([new Db.TextLeader(new Db.Id("g000rr0000"), true, "Конрад", false, null)]));
@@ -43,8 +45,8 @@ public sealed class LanguageDatabaseLoaderTests
     [TestCase("ru", 2293, 251, 111)]
     public void LanguagesTest(string code, int textGlobals, int textLeaders, int scenarioInfos)
     {
-        GlobalDatabaseIndex globalDb = GlobalDatabaseLoader.LoadIndex(RiseOfTheElves.GlobalDatabasePath);
-        ScenarioDatabaseIndex scenarioDb = ScenarioDatabaseLoader.LoadIndex(RiseOfTheElves.ScenarioDatabasePath);
+        GlobalDatabaseIndex globalDb = GlobalDatabaseLoader.LoadIndex(RiseOfTheElves.Path);
+        ScenarioDatabaseIndex scenarioDb = ScenarioDatabaseLoader.LoadIndex(RiseOfTheElves.Path);
         HashSet<string> globalTextIds = [with(StringComparer.OrdinalIgnoreCase)];
         HashSet<string> scenarioInfoIds = [with(StringComparer.OrdinalIgnoreCase)];
 
@@ -58,9 +60,7 @@ public sealed class LanguageDatabaseLoaderTests
             scenarioInfoIds.Add(info.InfoId.Value);
         }
 
-        LanguageDatabase db = LanguageDatabaseLoader.LoadIndex(
-            RiseOfTheElves.GetLanguageGlobalDatabasePath(code),
-            RiseOfTheElves.GetLanguageScenarioDatabasePath(code));
+        LanguageDatabase db = LanguageDatabaseLoader.LoadIndex(RiseOfTheElves.Path, code);
 
         foreach (Db.TextGlobal text in db.TextGlobals)
         {

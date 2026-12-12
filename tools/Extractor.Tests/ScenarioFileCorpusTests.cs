@@ -1,3 +1,4 @@
+using System.IO.Compression;
 using System.Text;
 using Gallean.Engine;
 using Gallean.Entities.GameData;
@@ -111,10 +112,11 @@ public sealed class ScenarioFileCorpusTests
 
         IReadOnlyList<ScenarioLibraryEntry> entries = ExtractScenarioCommand.Execute(exports, output, TestScenarios.Encoding);
 
-        GlobalDatabase globalDb = GlobalDatabaseLoader.Load(RiseOfTheElves.GlobalDatabasePath);
-        CampaignDatabase campaignDb = CampaignDatabaseLoader.Load(RiseOfTheElves.CampaignDatabasePath);
+        ZipFile.CreateFromDirectory(output, sb.GetPath("Output.galleandata"));
+
+        GlobalDatabase globalDb = GlobalDatabaseLoader.Load(RiseOfTheElves.Path);
+        CampaignDatabase campaignDb = CampaignDatabaseLoader.Load(RiseOfTheElves.Path);
         IGameDefinitionProvider definitions = new GameDefinitionProvider(globalDb);
-        string scenarioDirectory = Path.Combine(output, "Scens");
 
         StringBuilder report = new();
         int loaded = 0;
@@ -123,7 +125,7 @@ public sealed class ScenarioFileCorpusTests
         {
             try
             {
-                ScenarioDatabase scenarioDb = ScenarioDatabaseLoader.Load(scenarioDirectory, entry.ScenarioId);
+                ScenarioDatabase scenarioDb = ScenarioDatabaseLoader.Load(sb.GetPath("Output.galleandata"), entry.ScenarioId);
                 Scenario scenario = ScenarioLoader.Load(globalDb, scenarioDb, campaignDb, new ScenarioId(entry.ScenarioId.Value), definitions, new GlobalVariables());
                 loaded++;
                 report.AppendLine($"OK   {entry.ScenarioId} {entry.Name} " +

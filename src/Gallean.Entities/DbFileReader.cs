@@ -6,40 +6,45 @@ namespace Gallean.Entities;
 
 public static class DbFileReader
 {
-    public static List<JsonElement> Read(string path)
+    public static List<JsonElement> Read(Stream stream)
     {
-        return Read(path, DbJsonSerializerContext.Default.JsonElementListInfo);
+        return Read(stream, DbJsonSerializerContext.Default.JsonElementListInfo);
     }
 
-    public static List<T> Read<T>(string path, JsonTypeInfo<List<T>> typeInfo)
+    public static List<T> Read<T>(Stream stream, JsonTypeInfo<List<T>> typeInfo)
     {
-        Utf8JsonReader reader = new(File.ReadAllBytes(path));
+        using MemoryStream buffer = new();
+
+        stream.CopyTo(buffer);
+
+        ReadOnlySpan<byte> data = buffer.GetBuffer();
+        Utf8JsonReader reader = new(data[..(int)buffer.Length]);
 
         if (!TryRead(ref reader, JsonTokenType.StartObject))
         {
-            throw new JsonException($"The data file '{path}' is invalid.");
+            throw new JsonException("The data file is invalid.");
         }
 
         if (!TryReadPropertyName(ref reader, "formatVersion"))
         {
-            throw new JsonException($"The data file '{path}' does not specify a format version.");
+            throw new JsonException("The data file does not specify a format version.");
         }
 
         if (!TryRead(ref reader, JsonTokenType.Number))
         {
-            throw new JsonException($"The data file '{path}' has an invalid format version.");
+            throw new JsonException("The data file has an invalid format version.");
         }
 
         int formatVersion = reader.GetRequiredInt32();
 
         if (formatVersion != DbFile.CurrentFormatVersion)
         {
-            throw new InvalidDataException($"The data file '{path}' has unsupported format version '{formatVersion}'.");
+            throw new InvalidDataException($"The data file has unsupported format version '{formatVersion}'.");
         }
 
         if (!TryReadPropertyName(ref reader, "rows"))
         {
-            throw new JsonException($"The data file '{path}' has no data.");
+            throw new JsonException("The data file has no data.");
         }
 
         return typeInfo.DeserializeRequired(ref reader);

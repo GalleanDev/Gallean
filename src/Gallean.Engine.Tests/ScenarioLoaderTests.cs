@@ -78,9 +78,9 @@ public sealed class ScenarioLoaderTests
     [OneTimeSetUp]
     public void SetUp()
     {
-        globalDb = GlobalDatabaseLoader.Load(RiseOfTheElves.GlobalDatabasePath);
-        scenarioDb = ScenarioDatabaseLoader.Load(RiseOfTheElves.ScenarioDatabasePath);
-        campaignDb = CampaignDatabaseLoader.Load(RiseOfTheElves.CampaignDatabasePath);
+        globalDb = GlobalDatabaseLoader.Load(RiseOfTheElves.Path);
+        scenarioDb = ScenarioDatabaseLoader.Load(RiseOfTheElves.Path);
+        campaignDb = CampaignDatabaseLoader.Load(RiseOfTheElves.Path);
         definitions = new GameDefinitionProvider(globalDb);
     }
 
@@ -169,7 +169,7 @@ public sealed class ScenarioLoaderTests
 
     private static IEnumerable<string> GetScenarios()
     {
-        ScenarioDatabaseIndex index = ScenarioDatabaseLoader.LoadIndex(RiseOfTheElves.ScenarioDatabasePath);
+        ScenarioDatabaseIndex index = ScenarioDatabaseLoader.LoadIndex(RiseOfTheElves.Path);
 
         return index.ScenarioInfos.Select(info => info.ScenarioId.Value);
     }
@@ -3542,7 +3542,7 @@ public sealed class ScenarioLoaderTests
     [Test]
     public void LoadNamesTest()
     {
-        ScenarioDatabase scenarioTextsDb = ScenarioDatabaseLoader.Load(RiseOfTheElves.ScenarioDatabasePath, "S135SC0000");
+        ScenarioDatabase scenarioTextsDb = ScenarioDatabaseLoader.Load(RiseOfTheElves.Path, "S135SC0000");
         GameTextProvider texts = new(globalDb, scenarioTextsDb, scenarioTextsDb.TextScenarios, LanguageDatabase.Empty);
 
         Assert.That(

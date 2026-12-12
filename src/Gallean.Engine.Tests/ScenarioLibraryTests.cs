@@ -1,4 +1,3 @@
-using System.Collections.Immutable;
 using Gallean.Common;
 using Gallean.Entities.GameData;
 
@@ -11,22 +10,7 @@ public sealed class ScenarioLibraryTests
     [SetUp]
     public void SetUp()
     {
-        Dictionary<Language, ScenarioLibraryLanguageConfiguration> languages = [];
-
-        foreach (Language language in Enum.GetValues<Language>())
-        {
-            languages.Add(language, new ScenarioLibraryLanguageConfiguration(
-                RiseOfTheElves.GetLanguageGlobalDatabasePath(language.Code),
-                RiseOfTheElves.GetLanguageScenarioDatabasePath(language.Code)));
-        }
-
-        library = new ScenarioLibrary(
-            new RandomProvider(0),
-            new ScenarioLibraryConfiguration(
-                RiseOfTheElves.GlobalDatabasePath,
-                RiseOfTheElves.ScenarioDatabasePath,
-                RiseOfTheElves.CampaignDatabasePath,
-                languages.ToImmutableDictionary()));
+        library = new ScenarioLibrary(new RandomProvider(0), RiseOfTheElves.Path);
     }
 
     private static IReadOnlyList<string> FormatCampaign(ScenarioCampaign campaign, IGameTextProvider texts)

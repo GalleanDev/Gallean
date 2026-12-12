@@ -10,8 +10,8 @@ public sealed class GameDatabaseTests
     public void BriefingVideosTest()
     {
         GameDatabase database = new(
-            GlobalDatabaseLoader.Load(RiseOfTheElves.GlobalDatabasePath),
-            CampaignDatabaseLoader.Load(RiseOfTheElves.CampaignDatabasePath));
+            GlobalDatabaseLoader.Load(RiseOfTheElves.Path),
+            CampaignDatabaseLoader.Load(RiseOfTheElves.Path));
 
         Assert.That(database.BriefingVideos[new ScenarioId("S100SC0000")], Is.EqualTo("BRIEFL01"));
         Assert.That(database.BriefingVideos[new ScenarioId("S107SC0000")], Is.EqualTo("BRIEFH01"));
@@ -24,8 +24,8 @@ public sealed class GameDatabaseTests
     public void VictoryMusicTest()
     {
         GameDatabase database = new(
-            GlobalDatabaseLoader.Load(RiseOfTheElves.GlobalDatabasePath),
-            CampaignDatabaseLoader.Load(RiseOfTheElves.CampaignDatabasePath));
+            GlobalDatabaseLoader.Load(RiseOfTheElves.Path),
+            CampaignDatabaseLoader.Load(RiseOfTheElves.Path));
 
         Assert.That(database.VictoryMusic[new ScenarioId("S095SC0000")], Is.EqualTo("WINH03"));
         Assert.That(database.VictoryMusic[new ScenarioId("S141SC0000")], Is.EqualTo("WINFGEN"));
@@ -37,8 +37,8 @@ public sealed class GameDatabaseTests
     public void VictoryVideosTest()
     {
         GameDatabase database = new(
-            GlobalDatabaseLoader.Load(RiseOfTheElves.GlobalDatabasePath),
-            CampaignDatabaseLoader.Load(RiseOfTheElves.CampaignDatabasePath));
+            GlobalDatabaseLoader.Load(RiseOfTheElves.Path),
+            CampaignDatabaseLoader.Load(RiseOfTheElves.Path));
 
         Assert.That(database.VictoryVideos[new ScenarioId("S099SC0000")], Is.EqualTo("DEFWIN"));
         Assert.That(database.VictoryVideos[new ScenarioId("S125SC0000")], Is.EqualTo("CMP2HU"));
@@ -50,8 +50,8 @@ public sealed class GameDatabaseTests
     public void ConclusionVideosTest()
     {
         GameDatabase database = new(
-            GlobalDatabaseLoader.Load(RiseOfTheElves.GlobalDatabasePath),
-            CampaignDatabaseLoader.Load(RiseOfTheElves.CampaignDatabasePath));
+            GlobalDatabaseLoader.Load(RiseOfTheElves.Path),
+            CampaignDatabaseLoader.Load(RiseOfTheElves.Path));
 
         Assert.That(database.ConclusionVideos, Is.EquivalentTo(new Dictionary<ScenarioId, string>
         {
