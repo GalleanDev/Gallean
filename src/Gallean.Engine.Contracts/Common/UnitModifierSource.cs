@@ -10,5 +10,6 @@ public enum UnitModifierSource
     Spell,
     Native,
     Attack,
-    Group
+    Group,
+    World
 }

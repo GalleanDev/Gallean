@@ -116,7 +116,7 @@ internal static class UnitGroupModifierCalculator
 
         foreach (UnitModifier modifier in modifiers)
         {
-            if (modifier.Source is not UnitModifierSource.Group)
+            if (modifier.Source is not (UnitModifierSource.Group or UnitModifierSource.World))
             {
                 UnitModifierDefinition definition = definitions.GetUnitModifier(modifier.DefinitionId);
 

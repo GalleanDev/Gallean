@@ -500,7 +500,8 @@ public sealed class GameDefinitionProviderTests
                 LeaderAbilities: LeaderAbility.None,
                 Wards: []),
             ConditionalEffects: [],
-            GroupModifierIds: [])));
+            GroupModifierIds: [],
+            WorldModifiers: [])));
 
         Assert.That(provider.GetUnitModifier(new UnitModifierDefinitionId("G000UM9037")), Is.EqualTo(new UnitModifierDefinition(
             new UnitModifierDefinitionId("G000UM9037"),
@@ -532,7 +533,8 @@ public sealed class GameDefinitionProviderTests
                 LeaderAbilities: LeaderAbility.None,
                 Wards: []),
             ConditionalEffects: [],
-            GroupModifierIds: [])));
+            GroupModifierIds: [],
+            WorldModifiers: [])));
 
         Assert.That(provider.GetUnitModifier(new UnitModifierDefinitionId("G000UM9032")), Is.EqualTo(new UnitModifierDefinition(
             new UnitModifierDefinitionId("G000UM9032"),
@@ -564,7 +566,8 @@ public sealed class GameDefinitionProviderTests
                 LeaderAbilities: LeaderAbility.None,
                 Wards: []),
             ConditionalEffects: [],
-            GroupModifierIds: [])));
+            GroupModifierIds: [],
+            WorldModifiers: [])));
     }
 
     [Test]
@@ -602,7 +605,8 @@ public sealed class GameDefinitionProviderTests
                 LeaderAbilities: LeaderAbility.None,
                 Wards: []),
             ConditionalEffects: [],
-            GroupModifierIds: [])));
+            GroupModifierIds: [],
+            WorldModifiers: [])));
 
         Assert.That(provider.GetUnitModifier(new UnitModifierDefinitionId("G000UM2007")), Is.EqualTo(new UnitModifierDefinition(
             new UnitModifierDefinitionId("G000UM2007"),
@@ -634,7 +638,8 @@ public sealed class GameDefinitionProviderTests
                 LeaderAbilities: LeaderAbility.None,
                 Wards: []),
             ConditionalEffects: [],
-            GroupModifierIds: [])));
+            GroupModifierIds: [],
+            WorldModifiers: [])));
 
         Assert.That(provider.GetUnitModifier(new UnitModifierDefinitionId("G000UM0003")), Is.EqualTo(new UnitModifierDefinition(
             new UnitModifierDefinitionId("G000UM0003"),
@@ -666,7 +671,8 @@ public sealed class GameDefinitionProviderTests
                 LeaderAbilities: LeaderAbility.None,
                 Wards: []),
             ConditionalEffects: [],
-            GroupModifierIds: [])));
+            GroupModifierIds: [],
+            WorldModifiers: [])));
 
         Assert.That(provider.GetUnitModifier(new UnitModifierDefinitionId("G000UM0002")), Is.EqualTo(new UnitModifierDefinition(
             new UnitModifierDefinitionId("G000UM0002"),
@@ -698,7 +704,8 @@ public sealed class GameDefinitionProviderTests
                 LeaderAbilities: LeaderAbility.None,
                 Wards: []),
             ConditionalEffects: [],
-            GroupModifierIds: [])));
+            GroupModifierIds: [],
+            WorldModifiers: [])));
 
         Assert.That(provider.GetUnitModifier(new UnitModifierDefinitionId("G000UM0036")), Is.EqualTo(new UnitModifierDefinition(
             new UnitModifierDefinitionId("G000UM0036"),
@@ -730,7 +737,8 @@ public sealed class GameDefinitionProviderTests
                 LeaderAbilities: LeaderAbility.None,
                 Wards: []),
             ConditionalEffects: [],
-            GroupModifierIds: [])));
+            GroupModifierIds: [],
+            WorldModifiers: [])));
 
         Assert.That(provider.GetUnitModifier(new UnitModifierDefinitionId("G000UM2503")), Is.EqualTo(new UnitModifierDefinition(
             new UnitModifierDefinitionId("G000UM2503"),
@@ -762,7 +770,8 @@ public sealed class GameDefinitionProviderTests
                 LeaderAbilities: LeaderAbility.None,
                 Wards: []),
             ConditionalEffects: [],
-            GroupModifierIds: [])));
+            GroupModifierIds: [],
+            WorldModifiers: [])));
 
         Assert.That(provider.GetUnitModifier(new UnitModifierDefinitionId("G000UM7546")), Is.EqualTo(new UnitModifierDefinition(
             new UnitModifierDefinitionId("G000UM7546"),
@@ -794,7 +803,8 @@ public sealed class GameDefinitionProviderTests
                 LeaderAbilities: LeaderAbility.None,
                 Wards: []),
             ConditionalEffects: [],
-            GroupModifierIds: [])));
+            GroupModifierIds: [],
+            WorldModifiers: [])));
 
         Assert.That(provider.GetUnitModifier(new UnitModifierDefinitionId("G000UM7548")), Is.EqualTo(new UnitModifierDefinition(
             new UnitModifierDefinitionId("G000UM7548"),
@@ -826,7 +836,8 @@ public sealed class GameDefinitionProviderTests
                 LeaderAbilities: LeaderAbility.None,
                 Wards: []),
             ConditionalEffects: [],
-            GroupModifierIds: [])));
+            GroupModifierIds: [],
+            WorldModifiers: [])));
 
         Assert.That(provider.GetUnitModifier(new UnitModifierDefinitionId("G000UM9031")), Is.EqualTo(new UnitModifierDefinition(
             new UnitModifierDefinitionId("G000UM9031"),
@@ -858,7 +869,8 @@ public sealed class GameDefinitionProviderTests
                 LeaderAbilities: LeaderAbility.None,
                 Wards: []),
             ConditionalEffects: [],
-            GroupModifierIds: [])));
+            GroupModifierIds: [],
+            WorldModifiers: [])));
 
         Assert.That(provider.GetUnitModifier(new UnitModifierDefinitionId("G000UM4015")), Is.EqualTo(new UnitModifierDefinition(
             new UnitModifierDefinitionId("G000UM4015"),
@@ -890,7 +902,8 @@ public sealed class GameDefinitionProviderTests
                 LeaderAbilities: LeaderAbility.None,
                 Wards: []),
             ConditionalEffects: [],
-            GroupModifierIds: [])));
+            GroupModifierIds: [],
+            WorldModifiers: [])));
 
         Assert.That(provider.GetUnitModifier(new UnitModifierDefinitionId("G000UM9035")), Is.EqualTo(new UnitModifierDefinition(
             new UnitModifierDefinitionId("G000UM9035"),
@@ -922,7 +935,8 @@ public sealed class GameDefinitionProviderTests
                 LeaderAbilities: LeaderAbility.None,
                 Wards: []),
             ConditionalEffects: [],
-            GroupModifierIds: [])));
+            GroupModifierIds: [],
+            WorldModifiers: [])));
     }
 
     [Test]
@@ -960,7 +974,8 @@ public sealed class GameDefinitionProviderTests
                 LeaderAbilities: LeaderAbility.None,
                 Wards: []),
             ConditionalEffects: [],
-            GroupModifierIds: [])));
+            GroupModifierIds: [],
+            WorldModifiers: [])));
     }
 
     [Test]
@@ -998,7 +1013,8 @@ public sealed class GameDefinitionProviderTests
                 LeaderAbilities: LeaderAbility.None,
                 Wards: []),
             ConditionalEffects: [],
-            GroupModifierIds: [])));
+            GroupModifierIds: [],
+            WorldModifiers: [])));
     }
 
     [Test]
@@ -1036,7 +1052,8 @@ public sealed class GameDefinitionProviderTests
                 LeaderAbilities: LeaderAbility.None,
                 Wards: []),
             ConditionalEffects: [],
-            GroupModifierIds: [])));
+            GroupModifierIds: [],
+            WorldModifiers: [])));
 
         Assert.That(provider.GetUnitModifier(new UnitModifierDefinitionId("G000UM9002")), Is.EqualTo(new UnitModifierDefinition(
             new UnitModifierDefinitionId("G000UM9002"),
@@ -1068,7 +1085,8 @@ public sealed class GameDefinitionProviderTests
                 LeaderAbilities: LeaderAbility.None,
                 Wards: []),
             ConditionalEffects: [],
-            GroupModifierIds: [])));
+            GroupModifierIds: [],
+            WorldModifiers: [])));
 
         Assert.That(provider.GetUnitModifier(new UnitModifierDefinitionId("G000UM7545")), Is.EqualTo(new UnitModifierDefinition(
             new UnitModifierDefinitionId("G000UM7545"),
@@ -1100,7 +1118,8 @@ public sealed class GameDefinitionProviderTests
                 LeaderAbilities: LeaderAbility.None,
                 Wards: []),
             ConditionalEffects: [],
-            GroupModifierIds: [])));
+            GroupModifierIds: [],
+            WorldModifiers: [])));
     }
 
     [Test]
@@ -1745,7 +1764,8 @@ public sealed class GameDefinitionProviderTests
                 LeaderAbilities: LeaderAbility.WeaponArmorUse,
                 Wards: []),
             ConditionalEffects: [],
-            GroupModifierIds: [])));
+            GroupModifierIds: [],
+            WorldModifiers: [])));
     }
 
     [Test]
@@ -2637,7 +2657,8 @@ public sealed class GameDefinitionProviderTests
                 LeaderAbilities: LeaderAbility.None,
                 Wards: []),
             ConditionalEffects: [],
-            GroupModifierIds: [])));
+            GroupModifierIds: [],
+            WorldModifiers: [])));
     }
 
     [Test]
@@ -3267,5 +3288,62 @@ public sealed class GameDefinitionProviderTests
                 new GlobalTextId("x000tga009"),
                 new GlobalTextId("x000tga109"))
         ]));
+    }
+
+    [Test]
+    public void WorldModifiersTest()
+    {
+        GlobalDatabase commonDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
+
+        List<Db.UnitWorldModifier> worldModifiers =
+        [
+            new Db.UnitWorldModifier(new Db.Id("g000um0001"), Db.UnitWorldModifierConditionType.Lord, new Db.Id("g000um0002"), LordCategory: Db.LordType.Diplomat),
+            new Db.UnitWorldModifier(new Db.Id("g000um0003"), Db.UnitWorldModifierConditionType.Fortification, new Db.Id("g000um0005")),
+            new Db.UnitWorldModifier(new Db.Id("g000um0001"), Db.UnitWorldModifierConditionType.Terrain, new Db.Id("g000um0003"), Terrain: Db.TerrainType.Undead),
+            new Db.UnitWorldModifier(new Db.Id("g000um0001"), Db.UnitWorldModifierConditionType.Ground, new Db.Id("g000um0003"), Ground: Db.GroundType.Forest),
+            new Db.UnitWorldModifier(new Db.Id("g000um0001"), Db.UnitWorldModifierConditionType.Ground, new Db.Id("g000um0005"), Ground: Db.GroundType.Water),
+            new Db.UnitWorldModifier(new Db.Id("g000um0001"), Db.UnitWorldModifierConditionType.Fortification, new Db.Id("g000um0005"))
+        ];
+
+        GlobalDatabase globalDb = commonDb with
+        {
+            UnitWorldModifiers = worldModifiers,
+            UnitWorldModifiersByBelongsToId = worldModifiers.ToLookup(entry => entry.BelongsToId)
+        };
+
+        GameDefinitionProvider provider = new(globalDb, modId: null);
+
+        UnitModifierDefinition modifier = provider.GetUnitModifier(new UnitModifierDefinitionId("g000um0001"));
+        UnitModifierDefinition otherModifier = provider.GetUnitModifier(new UnitModifierDefinitionId("g000um0002"));
+
+        Assert.That(modifier.WorldModifiers, Is.EqualTo([
+            new UnitWorldModifier(new UnitWorldModifierCondition.Lord(LordCategory.Guildmaster), new UnitModifierDefinitionId("g000um0002")),
+            new UnitWorldModifier(new UnitWorldModifierCondition.Terrain(WorldMapTerrain.Undead), new UnitModifierDefinitionId("g000um0003")),
+            new UnitWorldModifier(new UnitWorldModifierCondition.Feature(WorldMapFeature.Forest), new UnitModifierDefinitionId("g000um0003")),
+            new UnitWorldModifier(new UnitWorldModifierCondition.Terrain(WorldMapTerrain.Water), new UnitModifierDefinitionId("g000um0005")),
+            new UnitWorldModifier(new UnitWorldModifierCondition.Fortification(), new UnitModifierDefinitionId("g000um0005"))
+        ]));
+        Assert.That(otherModifier.WorldModifiers, Is.Empty);
+    }
+
+    [Test]
+    public void UnknownWorldModifierTest()
+    {
+        GlobalDatabase commonDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
+
+        List<Db.UnitWorldModifier> worldModifiers =
+        [
+            new Db.UnitWorldModifier(new Db.Id("g000um0001"), Db.UnitWorldModifierConditionType.Fortification, new Db.Id("g000um9999"))
+        ];
+
+        GlobalDatabase globalDb = commonDb with
+        {
+            UnitWorldModifiers = worldModifiers,
+            UnitWorldModifiersByBelongsToId = worldModifiers.ToLookup(entry => entry.BelongsToId)
+        };
+
+        Assert.That(
+            () => new GameDefinitionProvider(globalDb, modId: null),
+            Throws.TypeOf<InvalidDataException>().With.Message.EqualTo("World unit modifier 'g000um9999' was not found."));
     }
 }

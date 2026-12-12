@@ -18,6 +18,8 @@ internal partial class WorldEngine
             }
         });
 
-        return state with { Map = map };
+        WorldState updatedState = state with { Map = map };
+
+        return UnitWorldModifierCalculator.UpdateUnitModifiers(updatedState, Context.Definitions);
     }
 }

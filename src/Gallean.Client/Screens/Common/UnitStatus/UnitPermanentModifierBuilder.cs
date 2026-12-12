@@ -319,7 +319,8 @@ internal static class UnitPermanentModifierBuilder
             UnitModifierSource.Spell => Tr("Spell"),
             UnitModifierSource.Native => Tr("Innate"),
             UnitModifierSource.Attack => Tr("Until the caster's next turn"),
-            UnitModifierSource.Group => Tr("From the party")
+            UnitModifierSource.Group => Tr("From the party"),
+            UnitModifierSource.World => Tr("Conditional")
         };
     }
 }

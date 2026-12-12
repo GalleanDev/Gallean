@@ -1,0 +1,12 @@
+namespace Gallean.Engine;
+
+public closed record UnitWorldModifierCondition
+{
+    public sealed record Lord(LordCategory Category) : UnitWorldModifierCondition;
+
+    public sealed record Terrain(WorldMapTerrain Value) : UnitWorldModifierCondition;
+
+    public sealed record Feature(WorldMapFeature Value) : UnitWorldModifierCondition;
+
+    public sealed record Fortification : UnitWorldModifierCondition;
+}

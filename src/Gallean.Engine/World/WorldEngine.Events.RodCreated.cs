@@ -21,9 +21,11 @@ internal partial class WorldEngine
             Rods = state.Rods.Add(ev.RodId, rod)
         };
 
-        return plantedState with
+        WorldState expandedState = plantedState with
         {
             Map = ExpansionCalculator.ExpandRodTerrain(plantedState, Context, rod, terrain)
         };
+
+        return UnitWorldModifierCalculator.UpdateUnitModifiers(expandedState, Context.Definitions);
     }
 }

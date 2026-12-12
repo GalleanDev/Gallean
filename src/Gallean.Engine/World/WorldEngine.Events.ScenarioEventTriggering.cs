@@ -25,6 +25,9 @@ internal partial class WorldEngine
             state = effect.Accept(ScenarioEventEffectStateVisitor.Instance, context);
         }
 
-        return UnitGroupModifierCalculator.UpdateUnitModifiers(state, Context.Definitions);
+        state = UnitWorldModifierCalculator.UpdateUnitModifiers(state, Context.Definitions);
+        state = UnitGroupModifierCalculator.UpdateUnitModifiers(state, Context.Definitions);
+
+        return state;
     }
 }

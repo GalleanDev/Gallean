@@ -417,7 +417,51 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
             groupModifierIds.Add(GetGroupModifierId(globalDb, entry));
         }
 
-        return new UnitModifierDefinition(id, descriptionTextId, effects, conditionalEffects.ToImmutable(), groupModifierIds.ToImmutable());
+        ImmutableArray<UnitWorldModifier>.Builder worldModifiers = ImmutableArray.CreateBuilder<UnitWorldModifier>();
+
+        foreach (Db.UnitWorldModifier entry in globalDb.UnitWorldModifiersByBelongsToId[globalModifierId])
+        {
+            worldModifiers.Add(CreateUnitWorldModifier(globalDb, entry));
+        }
+
+        return new UnitModifierDefinition(
+            id,
+            descriptionTextId,
+            effects,
+            conditionalEffects.ToImmutable(),
+            groupModifierIds.ToImmutable(),
+            worldModifiers.ToImmutable());
+    }
+
+    private static UnitWorldModifier CreateUnitWorldModifier(GlobalDatabase globalDb, Db.UnitWorldModifier worldModifier)
+    {
+        if (!globalDb.UnitModifiers.ContainsKey(worldModifier.ModifierId))
+        {
+            throw new InvalidDataException($"World unit modifier '{worldModifier.ModifierId}' was not found.");
+        }
+
+        UnitWorldModifierCondition condition = worldModifier.Type switch
+        {
+            Db.UnitWorldModifierConditionType.Lord => new UnitWorldModifierCondition.Lord(
+                ConvertLordCategory(RequiredField(worldModifier.LordCategory))),
+            Db.UnitWorldModifierConditionType.Terrain => new UnitWorldModifierCondition.Terrain(
+                ConvertTerrain(RequiredField(worldModifier.Terrain))),
+            Db.UnitWorldModifierConditionType.Ground => ConvertGroundCondition(RequiredField(worldModifier.Ground)),
+            Db.UnitWorldModifierConditionType.Fortification => new UnitWorldModifierCondition.Fortification()
+        };
+
+        return new UnitWorldModifier(condition, new UnitModifierDefinitionId(worldModifier.ModifierId));
+    }
+
+    private static UnitWorldModifierCondition ConvertGroundCondition(Db.GroundType ground)
+    {
+        return ground switch
+        {
+            Db.GroundType.Forest => new UnitWorldModifierCondition.Feature(WorldMapFeature.Forest),
+            Db.GroundType.Mountain => new UnitWorldModifierCondition.Feature(WorldMapFeature.Mountain),
+            Db.GroundType.Water => new UnitWorldModifierCondition.Terrain(WorldMapTerrain.Water),
+            Db.GroundType.Plain => throw new InvalidDataException("World unit modifier ground 'Plain' is not supported.")
+        };
     }
 
     private static UnitModifierDefinitionId GetGroupModifierId(GlobalDatabase globalDb, Db.UnitGroupModifier groupModifier)
@@ -1714,6 +1758,19 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
             Db.UnitCategoryType.NeutralLeader => UnitCategory.NeutralLeader,
             Db.UnitCategoryType.NeutralSoldier => UnitCategory.NeutralSoldier,
             Db.UnitCategoryType.Guardian => UnitCategory.Guardian
+        };
+    }
+
+    private static WorldMapTerrain ConvertTerrain(Db.TerrainType terrain)
+    {
+        return terrain switch
+        {
+            Db.TerrainType.Human => WorldMapTerrain.Human,
+            Db.TerrainType.Dwarf => WorldMapTerrain.Dwarf,
+            Db.TerrainType.Heretic => WorldMapTerrain.Heretic,
+            Db.TerrainType.Undead => WorldMapTerrain.Undead,
+            Db.TerrainType.Neutral => WorldMapTerrain.Neutral,
+            Db.TerrainType.Elf => WorldMapTerrain.Elf
         };
     }
 

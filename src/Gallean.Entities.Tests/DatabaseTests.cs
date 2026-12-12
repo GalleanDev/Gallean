@@ -98,7 +98,9 @@ public sealed class DatabaseTests
             "UnitGroupModifiersByBelongsToId",
             "UnitModifierConditionalEffects",
             "UnitModifierConditionalEffectsByBelongsToId",
-            "UnitNativeModifiers"
+            "UnitNativeModifiers",
+            "UnitWorldModifiers",
+            "UnitWorldModifiersByBelongsToId"
         ]));
     }
 
@@ -640,6 +642,28 @@ public sealed class DatabaseTests
         Assert.That(modDb.LeaderUpgrades, Is.EqualTo([
             new Db.LeaderUpgrade(new Db.Id("g000LR0001"), new Db.Id("g000um4008"), 4, "x000tga008", "x000tga108", 80),
             new Db.LeaderUpgrade(new Db.Id("g000LR0001"), new Db.Id("g000um4009"), 6, "x000tga009", "x000tga109", 85, LeaderCategory: Db.LeaderType.Rod)
+        ]));
+    }
+
+    [Test]
+    public void WorldModifiersTest()
+    {
+        using Sandbox sb = Sandbox.Create();
+
+        ZipFile.ExtractToDirectory(GameDataCommon.Path, sb.GetPath("Data"));
+        sb.CreateDirectory("Data/Mods/nevendaar/Globals");
+        sb.WriteTextFile("Data/Mods/nevendaar/Globals/GmodifW.json", """{"formatVersion":1,"rows":[{"BELONGS_TO":"g000um0001","TYPE":"Lord","LORD_CAT":"Warrior","MODIF_ID":"g000um0002"},{"BELONGS_TO":"g000um0001","TYPE":"Terrain","TERRAIN":"Undead","MODIF_ID":"g000um0003"},{"BELONGS_TO":"g000um0001","TYPE":"Ground","GROUND":"Forest","MODIF_ID":"g000um0005"},{"BELONGS_TO":"g000um0002","TYPE":"Fortification","MODIF_ID":"g000um0003"}]}""");
+        ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"));
+
+        GlobalDatabase db = GlobalDatabaseLoader.Load(sb.GetPath("Data.galleandata"));
+        GlobalDatabase modDb = GlobalDatabaseLoader.Load(sb.GetPath("Data.galleandata"), new Db.ModId("nevendaar"));
+
+        Assert.That(db.UnitWorldModifiers, Is.Empty);
+        Assert.That(modDb.UnitWorldModifiers, Is.EqualTo([
+            new Db.UnitWorldModifier(new Db.Id("g000um0001"), Db.UnitWorldModifierConditionType.Lord, new Db.Id("g000um0002"), LordCategory: Db.LordType.Warrior),
+            new Db.UnitWorldModifier(new Db.Id("g000um0001"), Db.UnitWorldModifierConditionType.Terrain, new Db.Id("g000um0003"), Terrain: Db.TerrainType.Undead),
+            new Db.UnitWorldModifier(new Db.Id("g000um0001"), Db.UnitWorldModifierConditionType.Ground, new Db.Id("g000um0005"), Ground: Db.GroundType.Forest),
+            new Db.UnitWorldModifier(new Db.Id("g000um0002"), Db.UnitWorldModifierConditionType.Fortification, new Db.Id("g000um0003"))
         ]));
     }
 }

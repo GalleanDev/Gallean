@@ -126,7 +126,8 @@ internal static class LeaderUpgradeCalculator
             UnitModifierSource.Potion => false,
             UnitModifierSource.Spell => false,
             UnitModifierSource.Attack => false,
-            UnitModifierSource.Group => false
+            UnitModifierSource.Group => false,
+            UnitModifierSource.World => false
         };
     }
 
