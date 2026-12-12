@@ -3,11 +3,12 @@ using Gallean.Common;
 
 namespace Gallean.Engine;
 
-public sealed record WorldMapFeatureChangedEvent(
+public sealed record WorldMapChangedEvent(
     ImmutableArray<WorldPosition> Positions,
+    WorldMapTerrain? Terrain,
     WorldMapFeature Feature) : WorldEvent
 {
-    public bool Equals(WorldMapFeatureChangedEvent? other)
+    public bool Equals(WorldMapChangedEvent? other)
     {
         if (other is null)
         {
@@ -20,6 +21,7 @@ public sealed record WorldMapFeatureChangedEvent(
         }
 
         return Positions.SequenceEqual(other.Positions) &&
+               Terrain == other.Terrain &&
                Feature == other.Feature;
     }
 
@@ -33,6 +35,7 @@ public sealed record WorldMapFeatureChangedEvent(
         HashCode hash = new();
 
         hash.AddSequence(Positions);
+        hash.Add(Terrain);
         hash.Add(Feature);
 
         return hash.ToHashCode();

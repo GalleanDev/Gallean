@@ -28,7 +28,7 @@ internal sealed class ChangeTerrainSpellResolver : IWorldSpellResolver<WorldChan
         {
             return WorldCommandResult.Success(
                 Empty.Value,
-                [new WorldMapFeatureChangedEvent(changed.ToImmutable(), effect.Feature)]);
+                [new WorldMapChangedEvent(changed.ToImmutable(), effect.Terrain, effect.Feature)]);
         }
         else
         {
@@ -42,7 +42,7 @@ internal sealed class ChangeTerrainSpellResolver : IWorldSpellResolver<WorldChan
 
         return cell.Terrain != WorldMapTerrain.Water &&
                cell.Feature is WorldMapFeature.None or WorldMapFeature.Forest &&
-               cell.Feature != effect.Feature &&
+               (cell.Feature != effect.Feature || effect.Terrain is not null) &&
                !plan.HasStructureAt(tile) &&
                plan.GetRodAt(tile) is null &&
                state.ResourceNodes.Values.All(node => node.Position.GetDistance(tile) > 1);

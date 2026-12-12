@@ -4,9 +4,9 @@ public sealed class WorldEngineChangeTerrainSpellTests
 {
     private static readonly WorldSpellDefinitionId ChangeTerrainSpellId = new("change-terrain");
 
-    private static WorldSpellDefinition ChangeTerrainSpell(int? areaRadius, WorldMapFeature feature)
+    private static WorldSpellDefinition ChangeTerrainSpell(int? areaRadius, WorldChangeTerrainSpellEffect effect)
     {
-        return TestHelpers.SimpleSpellDefinition(ChangeTerrainSpellId, new WorldChangeTerrainSpellEffect(feature)) with
+        return TestHelpers.SimpleSpellDefinition(ChangeTerrainSpellId, effect) with
         {
             AreaRadius = areaRadius
         };
@@ -17,7 +17,7 @@ public sealed class WorldEngineChangeTerrainSpellTests
     {
         WorldMap map = TestHelpers.SimpleMap(5, 3);
 
-        WorldSpellDefinition spell = ChangeTerrainSpell(areaRadius: 1, WorldMapFeature.Forest);
+        WorldSpellDefinition spell = ChangeTerrainSpell(areaRadius: 1, new WorldChangeTerrainSpellEffect(Terrain: null, WorldMapFeature.Forest));
 
         WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Elf, map) with
         {
@@ -40,7 +40,7 @@ public sealed class WorldEngineChangeTerrainSpellTests
                     new WorldSpellTarget(new WorldPosition(1, 1), Radius: 0),
                     WorldResourceSet.Empty,
                     WorldSpellCastSource.Player),
-                new WorldMapFeatureChangedEvent(
+                new WorldMapChangedEvent(
                     [
                         new WorldPosition(0, 0),
                         new WorldPosition(1, 0),
@@ -52,6 +52,7 @@ public sealed class WorldEngineChangeTerrainSpellTests
                         new WorldPosition(1, 2),
                         new WorldPosition(2, 2)
                     ],
+                    Terrain: null,
                     WorldMapFeature.Forest)
             ]);
 
@@ -67,7 +68,7 @@ public sealed class WorldEngineChangeTerrainSpellTests
     {
         WorldMap map = TestHelpers.SimpleMap(3, 2);
 
-        WorldSpellDefinition spell = ChangeTerrainSpell(areaRadius: 0, WorldMapFeature.Forest);
+        WorldSpellDefinition spell = ChangeTerrainSpell(areaRadius: 0, new WorldChangeTerrainSpellEffect(Terrain: null, WorldMapFeature.Forest));
 
         WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Elf, map) with
         {
@@ -90,7 +91,7 @@ public sealed class WorldEngineChangeTerrainSpellTests
                     new WorldSpellTarget(new WorldPosition(1, 0), Radius: 0),
                     WorldResourceSet.Empty,
                     WorldSpellCastSource.Player),
-                new WorldMapFeatureChangedEvent([new WorldPosition(1, 0)], WorldMapFeature.Forest)
+                new WorldMapChangedEvent([new WorldPosition(1, 0)], Terrain: null, WorldMapFeature.Forest)
             ]);
 
         Assert.That(engine.State.Map, Is.EqualTo(map with
@@ -107,7 +108,7 @@ public sealed class WorldEngineChangeTerrainSpellTests
             "..+"
         ]);
 
-        WorldSpellDefinition spell = ChangeTerrainSpell(areaRadius: 2, WorldMapFeature.Forest);
+        WorldSpellDefinition spell = ChangeTerrainSpell(areaRadius: 2, new WorldChangeTerrainSpellEffect(Terrain: null, WorldMapFeature.Forest));
 
         WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Elf, map) with
         {
@@ -130,11 +131,12 @@ public sealed class WorldEngineChangeTerrainSpellTests
                     new WorldSpellTarget(new WorldPosition(1, 1), Radius: 0),
                     WorldResourceSet.Empty,
                     WorldSpellCastSource.Player),
-                new WorldMapFeatureChangedEvent(
+                new WorldMapChangedEvent(
                     [
                         new WorldPosition(0, 1),
                         new WorldPosition(1, 1)
                     ],
+                    Terrain: null,
                     WorldMapFeature.Forest)
             ]);
 
@@ -149,7 +151,7 @@ public sealed class WorldEngineChangeTerrainSpellTests
     {
         WorldMap map = TestHelpers.SimpleMap(5, 3);
 
-        WorldSpellDefinition spell = ChangeTerrainSpell(areaRadius: 2, WorldMapFeature.Forest);
+        WorldSpellDefinition spell = ChangeTerrainSpell(areaRadius: 2, new WorldChangeTerrainSpellEffect(Terrain: null, WorldMapFeature.Forest));
 
         WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Elf, map) with
         {
@@ -179,7 +181,7 @@ public sealed class WorldEngineChangeTerrainSpellTests
                     new WorldSpellTarget(new WorldPosition(2, 1), Radius: 0),
                     WorldResourceSet.Empty,
                     WorldSpellCastSource.Player),
-                new WorldMapFeatureChangedEvent(
+                new WorldMapChangedEvent(
                     [
                         new WorldPosition(3, 0),
                         new WorldPosition(4, 0),
@@ -188,6 +190,7 @@ public sealed class WorldEngineChangeTerrainSpellTests
                         new WorldPosition(3, 2),
                         new WorldPosition(4, 2)
                     ],
+                    Terrain: null,
                     WorldMapFeature.Forest)
             ]);
 
@@ -203,7 +206,7 @@ public sealed class WorldEngineChangeTerrainSpellTests
     {
         WorldMap map = TestHelpers.SimpleMap(3, 3);
 
-        WorldSpellDefinition spell = ChangeTerrainSpell(areaRadius: 1, WorldMapFeature.Forest);
+        WorldSpellDefinition spell = ChangeTerrainSpell(areaRadius: 1, new WorldChangeTerrainSpellEffect(Terrain: null, WorldMapFeature.Forest));
 
         WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Elf, map) with
         {
@@ -229,7 +232,7 @@ public sealed class WorldEngineChangeTerrainSpellTests
                     new WorldSpellTarget(new WorldPosition(1, 1), Radius: 0),
                     WorldResourceSet.Empty,
                     WorldSpellCastSource.Player),
-                new WorldMapFeatureChangedEvent(
+                new WorldMapChangedEvent(
                     [
                         new WorldPosition(0, 0),
                         new WorldPosition(1, 0),
@@ -240,6 +243,7 @@ public sealed class WorldEngineChangeTerrainSpellTests
                         new WorldPosition(1, 2),
                         new WorldPosition(2, 2)
                     ],
+                    Terrain: null,
                     WorldMapFeature.Forest)
             ]);
 
@@ -258,7 +262,7 @@ public sealed class WorldEngineChangeTerrainSpellTests
             ".+."
         ]);
 
-        WorldSpellDefinition spell = ChangeTerrainSpell(areaRadius: null, WorldMapFeature.Forest);
+        WorldSpellDefinition spell = ChangeTerrainSpell(areaRadius: null, new WorldChangeTerrainSpellEffect(Terrain: null, WorldMapFeature.Forest));
 
         WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Elf, map) with
         {
@@ -288,7 +292,7 @@ public sealed class WorldEngineChangeTerrainSpellTests
             "+."
         ]);
 
-        WorldSpellDefinition spell = ChangeTerrainSpell(areaRadius: 1, WorldMapFeature.None);
+        WorldSpellDefinition spell = ChangeTerrainSpell(areaRadius: 1, new WorldChangeTerrainSpellEffect(Terrain: null, WorldMapFeature.None));
 
         WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Elf, map) with
         {
@@ -315,7 +319,7 @@ public sealed class WorldEngineChangeTerrainSpellTests
     {
         WorldMap map = TestHelpers.SimpleMap(2, 2, '+');
 
-        WorldSpellDefinition spell = ChangeTerrainSpell(areaRadius: 1, WorldMapFeature.Forest);
+        WorldSpellDefinition spell = ChangeTerrainSpell(areaRadius: 1, new WorldChangeTerrainSpellEffect(Terrain: null, WorldMapFeature.Forest));
 
         WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Elf, map) with
         {
@@ -332,5 +336,52 @@ public sealed class WorldEngineChangeTerrainSpellTests
         engine.CheckCommandError(
             new WorldCastSpellCommand(ChangeTerrainSpellId, new WorldSpellTarget(new WorldPosition(0, 0), Radius: 0)),
             WorldCommandError.SpellTargetInvalid);
+    }
+
+    [Test]
+    public void WaterTest()
+    {
+        WorldMap map = TestHelpers.BuildMap([
+            "+.^",
+            ".~="
+        ]);
+
+        WorldSpellDefinition spell = ChangeTerrainSpell(areaRadius: 1, new WorldChangeTerrainSpellEffect(WorldMapTerrain.Water, WorldMapFeature.None));
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Elf, map) with
+        {
+            Spellbook = new WorldPlayerSpellbook([], [ChangeTerrainSpellId])
+        };
+
+        WorldEngine engine = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(spell)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .Build();
+
+        engine.CheckCommand(
+            new WorldCastSpellCommand(ChangeTerrainSpellId, new WorldSpellTarget(new WorldPosition(1, 0), Radius: 0)),
+            [
+                new WorldSpellCastEvent(
+                    player.Id,
+                    ChangeTerrainSpellId,
+                    new WorldSpellTarget(new WorldPosition(1, 0), Radius: 0),
+                    WorldResourceSet.Empty,
+                    WorldSpellCastSource.Player),
+                new WorldMapChangedEvent(
+                    [
+                        new WorldPosition(0, 0),
+                        new WorldPosition(1, 0),
+                        new WorldPosition(0, 1)
+                    ],
+                    WorldMapTerrain.Water,
+                    WorldMapFeature.None)
+            ]);
+
+        Assert.That(TestHelpers.SerializeMap(engine.State.Map), Is.EqualTo([
+            "~~^",
+            "~~="
+        ]));
     }
 }

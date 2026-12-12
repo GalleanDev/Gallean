@@ -672,20 +672,20 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
             Db.SpellType.RestoreMovement => new WorldRestoreMovementSpellEffect(RequiredField(spell.RestoreMovement)),
             Db.SpellType.Invisibility => new WorldInvisibilitySpellEffect(),
             Db.SpellType.RemoveRod => new WorldRemoveRodSpellEffect(),
-            Db.SpellType.ChangeTerrain => new WorldChangeTerrainSpellEffect(MapGroundFeature(RequiredField(spell.GroundCategory))),
+            Db.SpellType.ChangeTerrain => ConvertChangeTerrainEffect(RequiredField(spell.GroundCategory)),
             Db.SpellType.GiveWards => throw new NotSupportedException($"Spell '{spell.SpellId}' has an unsupported category.")
         };
+    }
 
-        WorldMapFeature MapGroundFeature(Db.GroundType ground)
+    private static WorldChangeTerrainSpellEffect ConvertChangeTerrainEffect(Db.GroundType ground)
+    {
+        return ground switch
         {
-            return ground switch
-            {
-                Db.GroundType.Plain => WorldMapFeature.None,
-                Db.GroundType.Forest => WorldMapFeature.Forest,
-                Db.GroundType.Mountain => WorldMapFeature.Mountain,
-                Db.GroundType.Water => throw new NotSupportedException($"Spell '{spell.SpellId}' has an unsupported ground type.")
-            };
-        }
+            Db.GroundType.Plain => new WorldChangeTerrainSpellEffect(Terrain: null, WorldMapFeature.None),
+            Db.GroundType.Forest => new WorldChangeTerrainSpellEffect(Terrain: null, WorldMapFeature.Forest),
+            Db.GroundType.Mountain => new WorldChangeTerrainSpellEffect(Terrain: null, WorldMapFeature.Mountain),
+            Db.GroundType.Water => new WorldChangeTerrainSpellEffect(WorldMapTerrain.Water, WorldMapFeature.None)
+        };
     }
 
     private static WorldAiSpellType ConvertAiSpellType(Db.AiSpellType type)

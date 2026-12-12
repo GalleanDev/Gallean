@@ -2,7 +2,7 @@ namespace Gallean.Engine;
 
 internal partial class WorldEngine
 {
-    WorldState IWorldEventVisitor<WorldState, WorldState>.Visit(WorldMapFeatureChangedEvent ev, WorldState state)
+    WorldState IWorldEventVisitor<WorldState, WorldState>.Visit(WorldMapChangedEvent ev, WorldState state)
     {
         int width = state.Map.Width;
 
@@ -12,7 +12,9 @@ internal partial class WorldEngine
             {
                 int index = position.Y * width + position.X;
 
-                cells[index] = cells[index] with { Feature = ev.Feature };
+                WorldMapCell cell = cells[index];
+
+                cells[index] = cell with { Terrain = ev.Terrain ?? cell.Terrain, Feature = ev.Feature };
             }
         });
 
