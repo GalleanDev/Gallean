@@ -2033,7 +2033,7 @@ public sealed class GameDefinitionProviderTests
         {
             AttackReaches = new Dictionary<int, Db.AttackReach>(commonDb.AttackReaches)
             {
-                [4] = new(4, "L_NEIGHBOURS", new Db.Id("X005TA1003"), new Db.Id("X005TA1103"), true, 3, Db.AttackRangeType.Adjacent, Db.AttackAreaType.Pattern)
+                [4] = new(4, "L_NEIGHBORS", new Db.Id("X005TA1003"), new Db.Id("X005TA1103"), true, 3, Db.AttackRangeType.Adjacent, Db.AttackAreaType.Pattern)
             },
             AttackReachOffsets = offsets,
             AttackReachOffsetsByReachId = offsets.ToLookup(offset => offset.ReachId),
@@ -2067,7 +2067,7 @@ public sealed class GameDefinitionProviderTests
         {
             AttackReaches = new Dictionary<int, Db.AttackReach>(commonDb.AttackReaches)
             {
-                [4] = new(4, "L_NEIGHBOURS")
+                [4] = new(4, "L_NEIGHBORS")
             },
             Attacks = new Dictionary<Db.Id, Db.Attack>(commonDb.Attacks)
             {
