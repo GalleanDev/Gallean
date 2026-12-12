@@ -49,6 +49,7 @@ internal sealed class UnitModifierBuilder
                     AttacksTwice = other.AttacksTwice ?? effects.AttacksTwice,
                     AttackProtectionPercent = effects.AttackProtectionPercent + other.AttackProtectionPercent,
                     IgnoresAttackProtection = effects.IgnoresAttackProtection || other.IgnoresAttackProtection,
+                    CanBeIntimidated = effects.CanBeIntimidated || other.CanBeIntimidated,
                     SummonLevelBonus = effects.SummonLevelBonus + other.SummonLevelBonus,
                     FastRetreat = effects.FastRetreat || other.FastRetreat,
                     PurchaseDiscountPercent = effects.PurchaseDiscountPercent + other.PurchaseDiscountPercent,

@@ -1,3 +1,5 @@
+using System.Collections.Immutable;
+
 namespace Gallean.Engine;
 
 internal static partial class ReachCalculator
@@ -9,7 +11,7 @@ internal static partial class ReachCalculator
         BattleUnit target,
         UnitAttackReach reach)
     {
-        return reach.Range switch
+        bool inRange = reach.Range switch
         {
             UnitAttackRange.Any => true,
             UnitAttackRange.Adjacent => IsTargetAdjacent(state, attacker, target),
@@ -24,6 +26,45 @@ internal static partial class ReachCalculator
             UnitAttackRange.AdjacentAndBehind => IsTargetAdjacent(state, attacker, target) || IsTargetBehindAdjacent(state, attacker, target),
             UnitAttackRange.None => false
         };
+
+        return inRange && !IsIntimidated(state, context, attacker);
+    }
+
+    private static bool IsIntimidated(BattleState state, IEngineContext context, BattleUnit attacker)
+    {
+        GridPosition position = state.GetUnitPosition(attacker.Id);
+        GridPosition oppositePosition = GridPosition.AtFrontLine(position.Flank);
+        UnitGrid<BattleUnit> oppositeGrid = state.GetGrid(attacker.Side.GetOpposite());
+        BattleUnit? opposite = oppositeGrid[oppositePosition];
+
+        if (opposite is not null &&
+            opposite.IsActive() &&
+            oppositeGrid.IsLargeAt(oppositePosition) &&
+            CanBeIntimidated(attacker, context))
+        {
+            UnitGrid<BattleUnit> grid = state.GetGrid(attacker.Side);
+
+            return !grid.IsLargeAt(position) || !CanBeIntimidated(opposite, context);
+        }
+        else
+        {
+            return false;
+        }
+    }
+
+    private static bool CanBeIntimidated(BattleUnit unit, IEngineContext context)
+    {
+        UnitDefinition definition = context.Definitions.GetUnit(unit.DefinitionId);
+
+        ImmutableArray<UnitModifierEffects> effects = UnitModifierCalculator.GetEffects(
+            unit.Modifiers,
+            definition,
+            unit.Level,
+            unit.Hitpoints,
+            context.Definitions,
+            context.Globals);
+
+        return effects.Any(modifierEffects => modifierEffects.CanBeIntimidated);
     }
 
     public static bool IsInNearestLine(BattleState state, BattleUnit unit)

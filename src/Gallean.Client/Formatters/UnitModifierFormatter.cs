@@ -130,6 +130,11 @@ internal static class UnitModifierFormatter
             yield return Tr("Attacks ignore cover");
         }
 
+        if (modifier.Effects.CanBeIntimidated)
+        {
+            yield return Tr("Cannot attack while a large unit stands opposite");
+        }
+
         if (modifier.Effects.SummonLevelBonus != 0)
         {
             yield return Tr("{0} to summon level", $"{modifier.Effects.SummonLevelBonus:+0;-0}");

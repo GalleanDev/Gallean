@@ -30,6 +30,7 @@ public sealed record UnitModifierEffects(
     bool? AttacksTwice,
     int AttackProtectionPercent,
     bool IgnoresAttackProtection,
+    bool CanBeIntimidated,
     int SummonLevelBonus,
     bool FastRetreat,
     int PurchaseDiscountPercent,

@@ -469,6 +469,7 @@ public sealed class MercenaryTabViewModelTests
                 AttacksTwice: null,
                 AttackProtectionPercent: 0,
                 IgnoresAttackProtection: false,
+                CanBeIntimidated: false,
                 SummonLevelBonus: 0,
                 FastRetreat: false,
                 PurchaseDiscountPercent: 10,

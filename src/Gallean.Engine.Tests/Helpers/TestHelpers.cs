@@ -94,6 +94,7 @@ internal static class TestHelpers
             AttacksTwice: null,
             AttackProtectionPercent: 0,
             IgnoresAttackProtection: false,
+            CanBeIntimidated: false,
             SummonLevelBonus: 0,
             FastRetreat: false,
             PurchaseDiscountPercent: 0,

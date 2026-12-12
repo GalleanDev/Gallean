@@ -37,6 +37,7 @@ public static partial class Db
         AttackTwice = 31,
         SummonLevel = 32,
         AttackProtection = 33,
-        IgnoreAttackProtection = 34
+        IgnoreAttackProtection = 34,
+        Intimidation = 35
     }
 }

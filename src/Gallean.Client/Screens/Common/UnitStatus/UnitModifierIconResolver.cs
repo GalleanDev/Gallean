@@ -92,6 +92,10 @@ internal static class UnitModifierIconResolver
         {
             return IconMoniker.Target;
         }
+        else if (modifier.Effects.CanBeIntimidated)
+        {
+            return IconMoniker.Target;
+        }
         else if (modifier.Effects.SummonLevelBonus != 0)
         {
             return IconMoniker.Experience;

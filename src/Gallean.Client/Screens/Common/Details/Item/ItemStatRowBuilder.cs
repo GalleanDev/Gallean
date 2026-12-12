@@ -192,6 +192,11 @@ internal static partial class ItemStatRowBuilder
             yield return CreateRow(IconMoniker.Target, Tr("Attacks ignore cover"));
         }
 
+        if (modifier.Effects.CanBeIntimidated)
+        {
+            yield return CreateRow(IconMoniker.Target, Tr("Cannot attack while a large unit stands opposite"));
+        }
+
         if (modifier.Effects.SummonLevelBonus != 0)
         {
             yield return CreateRow(IconMoniker.Experience, Tr("{0} to summon level", $"{modifier.Effects.SummonLevelBonus:+0;-0}"));

@@ -574,6 +574,7 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
             Db.UnitModifierItemType.AttackTwice => true,
             Db.UnitModifierItemType.AttackProtection => true,
             Db.UnitModifierItemType.IgnoreAttackProtection => true,
+            Db.UnitModifierItemType.Intimidation => true,
             Db.UnitModifierItemType.SummonLevel => true
         };
     }
@@ -643,6 +644,7 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
             AttacksTwice: null,
             AttackProtectionPercent: 0,
             IgnoresAttackProtection: false,
+            CanBeIntimidated: false,
             SummonLevelBonus: 0,
             FastRetreat: false,
             PurchaseDiscountPercent: 0,
@@ -686,6 +688,7 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
                 Db.UnitModifierItemType.AttackTwice => SetAttackTwice(effects, item),
                 Db.UnitModifierItemType.AttackProtection => effects with { AttackProtectionPercent = effects.AttackProtectionPercent + (item.Percent ?? 0) },
                 Db.UnitModifierItemType.IgnoreAttackProtection => effects with { IgnoresAttackProtection = true },
+                Db.UnitModifierItemType.Intimidation => effects with { CanBeIntimidated = true },
                 Db.UnitModifierItemType.SummonLevel => effects with { SummonLevelBonus = effects.SummonLevelBonus + (item.Number ?? 0) }
             };
         }
