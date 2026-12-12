@@ -60,7 +60,6 @@ public sealed class BattleEngineGiveProtectionAttackTests
                 .WithUnit(ally with
                 {
                     Modifiers = [UnitModifier.FromAttack(fireWardModifier.Id)],
-                    Wards = [FireWard],
                     WardModifiers = [new BattleUnitWardModifier(protector.Id, fireWardModifier.Id, FireWard)]
                 })
             with
@@ -117,7 +116,8 @@ public sealed class BattleEngineGiveProtectionAttackTests
                 .WithUnit(ally with
                 {
                     Modifiers = [UnitModifier.FromAttack(fireWardModifier.Id)],
-                    WardModifiers = [new BattleUnitWardModifier(protector.Id, fireWardModifier.Id, FireWard)]
+                    WardModifiers = [new BattleUnitWardModifier(protector.Id, fireWardModifier.Id, FireWard)],
+                    ConsumedWards = [FireWard]
                 })
                 .WithUnit(enemy)
             with
@@ -170,7 +170,6 @@ public sealed class BattleEngineGiveProtectionAttackTests
                 .WithUnit(ally with
                 {
                     Modifiers = [UnitModifier.FromAttack(airWardModifier.Id)],
-                    Wards = [FireWard, AirWard],
                     WardModifiers = [new BattleUnitWardModifier(protector.Id, airWardModifier.Id, AirWard)]
                 })
             with
@@ -214,7 +213,6 @@ public sealed class BattleEngineGiveProtectionAttackTests
                 .WithUnit(protector with
                 {
                     Modifiers = [UnitModifier.FromAttack(fireWardModifier.Id)],
-                    Wards = [FireWard],
                     WardModifiers = [new BattleUnitWardModifier(protector.Id, fireWardModifier.Id, FireWard)]
                 })
             with
@@ -265,13 +263,11 @@ public sealed class BattleEngineGiveProtectionAttackTests
                 .WithUnit(protector with
                 {
                     Modifiers = [UnitModifier.FromAttack(fireWardModifier.Id)],
-                    Wards = [FireWard],
                     WardModifiers = [new BattleUnitWardModifier(protector.Id, fireWardModifier.Id, FireWard)]
                 })
                 .WithUnit(ally with
                 {
                     Modifiers = [UnitModifier.FromAttack(fireWardModifier.Id)],
-                    Wards = [FireWard],
                     WardModifiers = [new BattleUnitWardModifier(protector.Id, fireWardModifier.Id, FireWard)]
                 })
                 .WithUnit(enemy) with
@@ -459,7 +455,7 @@ public sealed class BattleEngineGiveProtectionAttackTests
 
         BattleState expected = engine.State
                 .WithUnit(protector)
-                .WithUnit(ally)
+                .WithUnit(ally with { ConsumedWards = [FireWard] })
                 .WithUnit(enemy with { Hitpoints = 95 })
             with
             {
@@ -510,7 +506,6 @@ public sealed class BattleEngineGiveProtectionAttackTests
                 .WithUnit(ally with
                 {
                     Modifiers = [UnitModifier.FromAttack(fireWardModifier.Id)],
-                    Wards = [FireWard],
                     WardModifiers = [new BattleUnitWardModifier(protector.Id, fireWardModifier.Id, FireWard)]
                 })
             with
@@ -606,7 +601,6 @@ public sealed class BattleEngineGiveProtectionAttackTests
                 .WithUnit(ally with
                 {
                     Modifiers = [UnitModifier.FromAttack(fireWardModifier.Id)],
-                    Wards = [FireWard],
                     WardModifiers = [new BattleUnitWardModifier(protector.Id, fireWardModifier.Id, FireWard)]
                 })
             with
@@ -629,17 +623,6 @@ public sealed class BattleEngineGiveProtectionAttackTests
         BattleUnit protector = TestHelpers.SimpleBattleUnit(new BattleUnitId(0), null, protectorDefinition.Id, BattleSide.Attacker, hitpoints: 100);
         BattleUnit ally = TestHelpers.SimpleBattleUnit(new BattleUnitId(1), null, allyDefinition.Id, BattleSide.Attacker, hitpoints: 100) with
         {
-            Wards =
-            [
-                new UnitAttackSourceWard(UnitAttackSource.Weapon, UnitWardCategory.Once),
-                new UnitAttackSourceWard(UnitAttackSource.Mind, UnitWardCategory.Once),
-                new UnitAttackSourceWard(UnitAttackSource.Life, UnitWardCategory.Once),
-                new UnitAttackSourceWard(UnitAttackSource.Death, UnitWardCategory.Once),
-                new UnitAttackSourceWard(UnitAttackSource.Water, UnitWardCategory.Once),
-                new UnitAttackSourceWard(UnitAttackSource.Earth, UnitWardCategory.Once),
-                new UnitAttackSourceWard(UnitAttackSource.Air, UnitWardCategory.Once),
-                new UnitAttackClassWard(UnitAttackType.Paralyze, UnitWardCategory.Once)
-            ],
             WardModifiers =
             [
                 new BattleUnitWardModifier(new BattleUnitId(1), new UnitModifierDefinitionId("weaponward"), new UnitAttackSourceWard(UnitAttackSource.Weapon, UnitWardCategory.Once)),
@@ -679,18 +662,6 @@ public sealed class BattleEngineGiveProtectionAttackTests
                 .WithUnit(ally with
                 {
                     Modifiers = [UnitModifier.FromAttack(fireWardModifier.Id)],
-                    Wards =
-                    [
-                        new UnitAttackSourceWard(UnitAttackSource.Weapon, UnitWardCategory.Once),
-                        new UnitAttackSourceWard(UnitAttackSource.Mind, UnitWardCategory.Once),
-                        new UnitAttackSourceWard(UnitAttackSource.Life, UnitWardCategory.Once),
-                        new UnitAttackSourceWard(UnitAttackSource.Death, UnitWardCategory.Once),
-                        new UnitAttackSourceWard(UnitAttackSource.Water, UnitWardCategory.Once),
-                        new UnitAttackSourceWard(UnitAttackSource.Earth, UnitWardCategory.Once),
-                        new UnitAttackSourceWard(UnitAttackSource.Air, UnitWardCategory.Once),
-                        new UnitAttackClassWard(UnitAttackType.Paralyze, UnitWardCategory.Once),
-                        FireWard
-                    ],
                     WardModifiers =
                     [
                         new BattleUnitWardModifier(new BattleUnitId(1), new UnitModifierDefinitionId("weaponward"), new UnitAttackSourceWard(UnitAttackSource.Weapon, UnitWardCategory.Once)),
@@ -767,7 +738,8 @@ public sealed class BattleEngineGiveProtectionAttackTests
                 .WithUnit(ally with
                 {
                     Modifiers = [UnitModifier.FromAttack(fireWardModifier.Id)],
-                    WardModifiers = [new BattleUnitWardModifier(firstProtector.Id, fireWardModifier.Id, FireWard)]
+                    WardModifiers = [new BattleUnitWardModifier(firstProtector.Id, fireWardModifier.Id, FireWard)],
+                    ConsumedWards = [FireWard]
                 })
                 .WithUnit(enemy)
             with
@@ -866,7 +838,6 @@ public sealed class BattleEngineGiveProtectionAttackTests
                         UnitModifier.Permanent(modifier8.Id),
                         UnitModifier.FromAttack(fireWardModifier.Id)
                     ],
-                    Wards = [FireWard],
                     WardModifiers = [new BattleUnitWardModifier(protector.Id, fireWardModifier.Id, FireWard)]
                 })
                 .WithUnit(enemy)
@@ -957,7 +928,6 @@ public sealed class BattleEngineGiveProtectionAttackTests
                 .WithUnit(ally with
                 {
                     Modifiers = [UnitModifier.Permanent(fireWardModifier.Id), UnitModifier.FromAttack(fireWardModifier.Id)],
-                    Wards = [FireWard],
                     WardModifiers = [new BattleUnitWardModifier(protector.Id, fireWardModifier.Id, FireWard)]
                 })
                 .WithUnit(enemy)
@@ -1016,8 +986,7 @@ public sealed class BattleEngineGiveProtectionAttackTests
         BattleState expected = engine.State
                 .WithUnit(ally with
                 {
-                    Hitpoints = 80,
-                    Wards = [FireWard]
+                    Hitpoints = 80
                 })
             with
             {
@@ -1297,7 +1266,6 @@ public sealed class BattleEngineGiveProtectionAttackTests
                 .WithUnit(ally with
                 {
                     Modifiers = [UnitModifier.FromAttack(fireWardModifier.Id)],
-                    Wards = [FireWard],
                     WardModifiers = [new BattleUnitWardModifier(protector.Id, fireWardModifier.Id, FireWard)]
                 })
                 .WithUnit(enemy)

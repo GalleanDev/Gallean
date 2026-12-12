@@ -18,7 +18,7 @@ internal sealed class GiveProtectionAttackResolver : BattleAbstractAttackResolve
         }
 
         IReadOnlyList<BattleUnitWardModifier> modifiers =
-            BattleUnitWardCalculator.GetGrantableModifiers(target, attackerId, attack, context.Definitions);
+            BattleUnitWardCalculator.GetGrantableModifiers(target, attackerId, attack, context.Definitions, context.Globals);
 
         if (modifiers.Count > 0)
         {
@@ -41,7 +41,7 @@ internal sealed class GiveProtectionAttackResolver : BattleAbstractAttackResolve
         BattleUnit target = state.GetUnit(targetId);
         List<BattleEvent> events = [];
 
-        foreach (BattleUnitWardModifier modifier in BattleUnitWardCalculator.GetGrantableModifiers(target, attackerId, attack, context.Definitions))
+        foreach (BattleUnitWardModifier modifier in BattleUnitWardCalculator.GetGrantableModifiers(target, attackerId, attack, context.Definitions, context.Globals))
         {
             events.Add(new BattleUnitWardGrantedEvent(targetId, modifier));
         }

@@ -63,7 +63,7 @@ public sealed class BattleEngineReduceLevelAttackTests
         {
             Hitpoints = 110,
             Level = 3,
-            StatusEffects = [new BattleTransformStatusEffect(BattleTransformType.LevelDrain, veteranDefinition.Id, 4, [], null)]
+            StatusEffects = [new BattleTransformStatusEffect(BattleTransformType.LevelDrain, veteranDefinition.Id, 4, null)]
         };
 
         Assert.That(engine.State, Is.EqualTo(
@@ -149,8 +149,7 @@ public sealed class BattleEngineReduceLevelAttackTests
             DefinitionId = recruitDefinition.Id,
             Hitpoints = 30,
             Level = 1,
-            StatusEffects = [new BattleTransformStatusEffect(BattleTransformType.LevelDrain, veteranDefinition.Id, 2, [veteranWard], null)],
-            Wards = [recruitWard]
+            StatusEffects = [new BattleTransformStatusEffect(BattleTransformType.LevelDrain, veteranDefinition.Id, 2, null)]
         };
 
         Assert.That(engine.State, Is.EqualTo(
@@ -303,7 +302,7 @@ public sealed class BattleEngineReduceLevelAttackTests
         };
         UnitDefinition enemyDefinition = TestHelpers.SimpleUnitDefinition("enemy", maxHitpoints: 100, initiative: 30, damage: 2);
 
-        BattleTransformStatusEffect drainEffect = new(BattleTransformType.LevelDrain, veteranDefinition.Id, 4, [], null);
+        BattleTransformStatusEffect drainEffect = new(BattleTransformType.LevelDrain, veteranDefinition.Id, 4, null);
         BattleUnit cure = TestHelpers.SimpleBattleUnit(new BattleUnitId(0), null, cureDefinition.Id, BattleSide.Attacker, hitpoints: 10);
         BattleUnit reduced = new(
             new BattleUnitId(1),
@@ -466,7 +465,7 @@ public sealed class BattleEngineReduceLevelAttackTests
         {
             Hitpoints = 110,
             Level = 3,
-            StatusEffects = [new BattleTransformStatusEffect(BattleTransformType.LevelDrain, veteranDefinition.Id, 6, [], null)]
+            StatusEffects = [new BattleTransformStatusEffect(BattleTransformType.LevelDrain, veteranDefinition.Id, 6, null)]
         };
 
         Assert.That(engine.State, Is.EqualTo(
@@ -582,7 +581,7 @@ public sealed class BattleEngineReduceLevelAttackTests
         {
             Hitpoints = 130,
             Level = 5,
-            StatusEffects = [new BattleTransformStatusEffect(BattleTransformType.LevelDrain, veteranDefinition.Id, 6, [], null)]
+            StatusEffects = [new BattleTransformStatusEffect(BattleTransformType.LevelDrain, veteranDefinition.Id, 6, null)]
         };
 
         Assert.That(engine.State, Is.EqualTo(

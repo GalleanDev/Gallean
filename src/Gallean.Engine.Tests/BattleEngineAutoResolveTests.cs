@@ -645,7 +645,7 @@ public sealed class BattleEngineAutoResolveTests
             0,
             1,
             [],
-            [new BattleTransformStatusEffect(BattleTransformType.Transform, originalDefinition.Id, 1, [originalWard], null)],
+            [new BattleTransformStatusEffect(BattleTransformType.Transform, originalDefinition.Id, 1, null)],
             null,
             [],
             Name: null,
@@ -695,8 +695,7 @@ public sealed class BattleEngineAutoResolveTests
         BattleUnit restored = transformed with
         {
             DefinitionId = originalDefinition.Id,
-            StatusEffects = [],
-            Wards = [originalWard]
+            StatusEffects = []
         };
 
         Assert.That(engine.State, Is.EqualTo(new BattleState(

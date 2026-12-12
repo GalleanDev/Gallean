@@ -16,7 +16,7 @@ internal static class BattleTransformationCalculator
     {
         state = Restore(state, context, targetId);
         BattleUnit target = state.GetUnit(targetId);
-        BattleTransformStatusEffect effect = new(type, target.DefinitionId, target.Level, target.Wards, remainingTurns);
+        BattleTransformStatusEffect effect = new(type, target.DefinitionId, target.Level, remainingTurns);
 
         return Apply(state, context, targetId, definitionId, level, hitpointsAfter, effect);
     }
@@ -55,8 +55,7 @@ internal static class BattleTransformationCalculator
             DefinitionId = effect.RestoreDefinitionId,
             Level = effect.RestoreLevel,
             Modifiers = UnitNativeModifierCalculator.GetModifiers(restoredDefinition, unit.Modifiers),
-            StatusEffects = unit.StatusEffects.Remove(effect),
-            Wards = effect.RestoreWards
+            StatusEffects = unit.StatusEffects.Remove(effect)
         };
 
         restoredUnit = restoredUnit with { Hitpoints = GetScaledHitpoints(state, context, restoredUnit) };
@@ -134,7 +133,7 @@ internal static class BattleTransformationCalculator
     {
         BattleState restoredState = Restore(state, context, targetId);
         BattleUnit target = restoredState.GetUnit(targetId);
-        BattleTransformStatusEffect effect = new(type, target.DefinitionId, target.Level, target.Wards, null);
+        BattleTransformStatusEffect effect = new(type, target.DefinitionId, target.Level, null);
 
         UnitDefinition definition = context.Definitions.GetUnit(definitionId);
         BattleUnit transformed = target with
@@ -194,19 +193,13 @@ internal static class BattleTransformationCalculator
         BattleUnit target = state.GetUnit(targetId);
         UnitDefinition definition = context.Definitions.GetUnit(definitionId);
 
-        BattleUnit transformedWithoutWards = target with
+        BattleUnit transformedUnit = target with
         {
             DefinitionId = definitionId,
             Level = level,
             Hitpoints = hitpointsAfter,
             Modifiers = UnitNativeModifierCalculator.GetModifiers(definition, target.Modifiers),
-            StatusEffects = target.StatusEffects.Add(effect),
-            Wards = []
-        };
-
-        BattleUnit transformedUnit = transformedWithoutWards with
-        {
-            Wards = BattleUnitWardCalculator.GetInitialWards(transformedWithoutWards, context.Definitions)
+            StatusEffects = target.StatusEffects.Add(effect)
         };
 
         return state.WithUnit(transformedUnit);

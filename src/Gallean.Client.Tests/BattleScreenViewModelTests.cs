@@ -3929,7 +3929,8 @@ public sealed class BattleScreenViewModelTests
                 UnitModifier.FromEquipment(banner.Id),
                 UnitModifier.FromPotion(potion.Id, 3),
                 UnitModifier.FromPotion(elixir.Id, 1),
-                new UnitModifier(curse.Id, RemainingTurns: 2)
+                new UnitModifier(curse.Id, RemainingTurns: 2),
+                UnitModifier.FromAttack(protection.Id)
             ],
             [],
             null,
@@ -4038,7 +4039,19 @@ public sealed class BattleScreenViewModelTests
                 new StatRowViewModel(IconMoniker.Initiative, "Initiative", new StatValueViewModel(TextSpans.FromText("50"), -10), null, null)
             ],
             null,
-            null,
+            new UnitWardGridViewModel(
+            [
+                new UnitWardItemViewModel(IconMoniker.AttackSourceWeapon, "Weapon", Theme.AttackSource.WeaponColor, false),
+                new UnitWardItemViewModel(IconMoniker.AttackSourceMind, "Mind", Theme.AttackSource.MindColor, false),
+                new UnitWardItemViewModel(IconMoniker.AttackSourceLife, "Life", Theme.AttackSource.LifeColor, false),
+                new UnitWardItemViewModel(IconMoniker.AttackSourceDeath, "Death", Theme.AttackSource.DeathColor, false),
+                new UnitWardItemViewModel(IconMoniker.AttackSourceFire, "Fire", Theme.AttackSource.FireColor, true),
+                new UnitWardItemViewModel(IconMoniker.AttackSourceWater, "Water", Theme.AttackSource.WaterColor, false),
+                new UnitWardItemViewModel(IconMoniker.AttackSourceEarth, "Earth", Theme.AttackSource.EarthColor, false),
+                new UnitWardItemViewModel(IconMoniker.AttackSourceAir, "Air", Theme.AttackSource.AirColor, false),
+                new UnitWardItemViewModel(IconMoniker.Poison, "Poison", Theme.Battle.StatusEffect.PoisonColor, false),
+                new UnitWardItemViewModel(IconMoniker.ShatterArmor, "Shatter", Theme.Battle.StatusEffect.ShatterArmorColor, false)
+            ]),
             null,
             [
                 new UnitModifierStatusViewModel(UnitModifierCategory.Magic, UnitModifierType.Weaken, [new UnitModifierViewModel("-20% initiative", null, UnitModifierCategory.Magic, UnitModifierType.Weaken)]),

@@ -440,9 +440,11 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
                 effect.Percent,
                 effect.Number,
                 Ability: null,
-                Immunity: null,
-                ImmunityType: null,
-                Move: null));
+                effect.Immunity,
+                effect.ImmunityType,
+                Move: null,
+                effect.ImmunityClass,
+                effect.ImmunityClassType));
         }
 
         return new UnitModifierConditionalEffects(conditions, CreateUnitModifierEffects(globalDb, items));
@@ -465,8 +467,8 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
             Db.UnitModifierItemType.Leadership => false,
             Db.UnitModifierItemType.MoveAllowance => false,
             Db.UnitModifierItemType.LeaderAbility => false,
-            Db.UnitModifierItemType.Immunity => false,
-            Db.UnitModifierItemType.ImmunityClass => false,
+            Db.UnitModifierItemType.Immunity => true,
+            Db.UnitModifierItemType.ImmunityClass => true,
             Db.UnitModifierItemType.FastRetreat => false,
             Db.UnitModifierItemType.LowerCost => false
         };

@@ -790,7 +790,7 @@ public sealed class BattleEngineAiActionTests
         BattleUnit transformer = Unit(0, transformerDefinition.Id, BattleSide.Attacker, hitpoints: 30);
         BattleUnit strong = Unit(1, beastDefinition.Id, BattleSide.Defender, hitpoints: 50) with
         {
-            StatusEffects = [new BattleTransformStatusEffect(BattleTransformType.Transform, strongDefinition.Id, 1, [], null)]
+            StatusEffects = [new BattleTransformStatusEffect(BattleTransformType.Transform, strongDefinition.Id, 1, null)]
         };
         BattleUnit weak = Unit(2, weakDefinition.Id, BattleSide.Defender, hitpoints: 10);
 
@@ -827,7 +827,7 @@ public sealed class BattleEngineAiActionTests
         BattleUnit transformer = Unit(0, transformerDefinition.Id, BattleSide.Attacker, hitpoints: 30);
         BattleUnit strong = Unit(1, strongDefinition.Id, BattleSide.Defender, hitpoints: 50) with
         {
-            StatusEffects = [new BattleTransformStatusEffect(BattleTransformType.LevelDrain, veteranDefinition.Id, 1, [], null)]
+            StatusEffects = [new BattleTransformStatusEffect(BattleTransformType.LevelDrain, veteranDefinition.Id, 1, null)]
         };
         BattleUnit weak = Unit(2, weakDefinition.Id, BattleSide.Defender, hitpoints: 10);
 
@@ -2138,7 +2138,7 @@ public sealed class BattleEngineAiActionTests
 
         BattleUnit attacker = Unit(0, wolfDefinition.Id, BattleSide.Attacker, hitpoints: 50) with
         {
-            StatusEffects = [new BattleTransformStatusEffect(BattleTransformType.TransformSelf, humanDefinition.Id, 1, [], null)]
+            StatusEffects = [new BattleTransformStatusEffect(BattleTransformType.TransformSelf, humanDefinition.Id, 1, null)]
         };
         BattleUnit defender = Unit(1, defenderDefinition.Id, BattleSide.Defender, hitpoints: 20);
 

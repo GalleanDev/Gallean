@@ -9,6 +9,7 @@ public interface IUnitStatsProvider
     UnitAttackStats GetBattleAttackStats(BattleState state, BattleUnitId unitId, UnitAttackDefinition attack);
     LeaderAbility GetBattleUnitAbilities(BattleState state, BattleUnitId unitId);
     int GetBattleUnitLeadership(BattleState state, BattleUnitId unitId);
+    ImmutableArray<UnitWard> GetBattleUnitWards(BattleState state, BattleUnitId unitId);
     UnitExperience GetBattleUnitExperience(BattleState state, BattleUnitId unitId);
 
     StackStats GetWorldStackStats(WorldStack stack);

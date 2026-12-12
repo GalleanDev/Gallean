@@ -116,7 +116,7 @@ internal sealed class DoppelgangerAttackResolver : IBattleAttackResolver, IStati
             return false;
         }
 
-        UnitWard? blockingWard = BattleUnitWardCalculator.FindBlockingWard(target, attack);
+        UnitWard? blockingWard = BattleUnitWardCalculator.FindBlockingWard(target, attack, context.Definitions, context.Globals);
 
         return !targetDefinition.IsLarge &&
                BattleTransformationCalculator.IsTransformableCategory(targetDefinition.Category) &&

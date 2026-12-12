@@ -192,8 +192,7 @@ public sealed class BattleEngineTransformOtherAttackTests
         {
             DefinitionId = largeTransformDefinition.Id,
             Hitpoints = 100,
-            StatusEffects = [new BattleTransformStatusEffect(BattleTransformType.Transform, defenderDefinition.Id, 1, [originalWard], null)],
-            Wards = [transformedWard]
+            StatusEffects = [new BattleTransformStatusEffect(BattleTransformType.Transform, defenderDefinition.Id, 1, null)]
         };
 
         Assert.That(engine.State, Is.EqualTo(
@@ -247,7 +246,7 @@ public sealed class BattleEngineTransformOtherAttackTests
             0,
             1,
             [],
-            [new BattleTransformStatusEffect(BattleTransformType.Transform, originalDefinition.Id, 1, [originalWard], null)],
+            [new BattleTransformStatusEffect(BattleTransformType.Transform, originalDefinition.Id, 1, null)],
             null,
             [],
             Name: null,
@@ -280,8 +279,7 @@ public sealed class BattleEngineTransformOtherAttackTests
         {
             DefinitionId = originalDefinition.Id,
             Hitpoints = 80,
-            StatusEffects = [new BattleCureStatusEffect()],
-            Wards = [originalWard]
+            StatusEffects = [new BattleCureStatusEffect()]
         };
 
         Assert.That(engine.State, Is.EqualTo(
@@ -337,7 +335,7 @@ public sealed class BattleEngineTransformOtherAttackTests
         {
             DefinitionId = transformedDefinition.Id,
             Hitpoints = 80,
-            StatusEffects = [new BattleTransformStatusEffect(BattleTransformType.Transform, defenderDefinition.Id, 1, [], null)]
+            StatusEffects = [new BattleTransformStatusEffect(BattleTransformType.Transform, defenderDefinition.Id, 1, null)]
         };
 
         Assert.That(engine.State, Is.EqualTo(
@@ -386,7 +384,7 @@ public sealed class BattleEngineTransformOtherAttackTests
             0,
             1,
             [],
-            [new BattleTransformStatusEffect(BattleTransformType.Transform, originalDefinition.Id, 1, [originalWard], null)],
+            [new BattleTransformStatusEffect(BattleTransformType.Transform, originalDefinition.Id, 1, null)],
             null,
             [],
             Name: null,
@@ -418,8 +416,7 @@ public sealed class BattleEngineTransformOtherAttackTests
         {
             DefinitionId = secondTransformDefinition.Id,
             Hitpoints = 80,
-            StatusEffects = [new BattleTransformStatusEffect(BattleTransformType.Transform, originalDefinition.Id, 1, [originalWard], 1)],
-            Wards = [secondTransformWard]
+            StatusEffects = [new BattleTransformStatusEffect(BattleTransformType.Transform, originalDefinition.Id, 1, 1)]
         };
 
         Assert.That(engine.State, Is.EqualTo(
@@ -450,8 +447,7 @@ public sealed class BattleEngineTransformOtherAttackTests
         {
             DefinitionId = originalDefinition.Id,
             Hitpoints = 80,
-            StatusEffects = [],
-            Wards = [originalWard]
+            StatusEffects = []
         };
 
         Assert.That(engine.State, Is.EqualTo(
@@ -493,7 +489,7 @@ public sealed class BattleEngineTransformOtherAttackTests
             0,
             1,
             [],
-            [new BattleTransformStatusEffect(BattleTransformType.Transform, originalDefinition.Id, 1, [originalWard], null)],
+            [new BattleTransformStatusEffect(BattleTransformType.Transform, originalDefinition.Id, 1, null)],
             null,
             [],
             Name: null,
@@ -526,7 +522,6 @@ public sealed class BattleEngineTransformOtherAttackTests
             DefinitionId = originalDefinition.Id,
             Hitpoints = 80,
             StatusEffects = [],
-            Wards = [originalWard],
             ExperienceGained = 1
         };
 
@@ -565,7 +560,7 @@ public sealed class BattleEngineTransformOtherAttackTests
             0,
             1,
             [],
-            [new BattleTransformStatusEffect(BattleTransformType.Transform, originalDefinition.Id, 1, [originalWard], null)],
+            [new BattleTransformStatusEffect(BattleTransformType.Transform, originalDefinition.Id, 1, null)],
             null,
             [],
             Name: null,
@@ -596,8 +591,7 @@ public sealed class BattleEngineTransformOtherAttackTests
         {
             DefinitionId = originalDefinition.Id,
             Hitpoints = 0,
-            StatusEffects = [],
-            Wards = [originalWard]
+            StatusEffects = []
         };
 
         Assert.That(engine.State, Is.EqualTo(
@@ -650,7 +644,7 @@ public sealed class BattleEngineTransformOtherAttackTests
             0,
             1,
             [],
-            [new BattleTransformStatusEffect(BattleTransformType.Transform, originalDefinition.Id, 1, [originalWard], null)],
+            [new BattleTransformStatusEffect(BattleTransformType.Transform, originalDefinition.Id, 1, null)],
             null,
             [],
             Name: null,
@@ -700,8 +694,7 @@ public sealed class BattleEngineTransformOtherAttackTests
         BattleUnit restored = transformed with
         {
             DefinitionId = originalDefinition.Id,
-            StatusEffects = [],
-            Wards = [originalWard]
+            StatusEffects = []
         };
 
         Assert.That(engine.State, Is.EqualTo(
@@ -789,7 +782,7 @@ public sealed class BattleEngineTransformOtherAttackTests
         {
             DefinitionId = transformedDefinition.Id,
             Level = 1,
-            StatusEffects = [new BattleTransformStatusEffect(BattleTransformType.Transform, defenderDefinition.Id, 3, [], null)]
+            StatusEffects = [new BattleTransformStatusEffect(BattleTransformType.Transform, defenderDefinition.Id, 3, null)]
         };
 
         Assert.That(engine.State, Is.EqualTo(
@@ -823,7 +816,7 @@ public sealed class BattleEngineTransformOtherAttackTests
         BattleUnit cleric = TestHelpers.SimpleBattleUnit(new BattleUnitId(0), null, clericDefinition.Id, BattleSide.Attacker, hitpoints: 100);
         BattleUnit transformed = TestHelpers.SimpleBattleUnit(new BattleUnitId(1), null, transformedDefinition.Id, BattleSide.Attacker, hitpoints: 60) with
         {
-            StatusEffects = [new BattleTransformStatusEffect(BattleTransformType.Transform, originalDefinition.Id, 1, [], null)]
+            StatusEffects = [new BattleTransformStatusEffect(BattleTransformType.Transform, originalDefinition.Id, 1, null)]
         };
         BattleUnit enemy = TestHelpers.SimpleBattleUnit(new BattleUnitId(2), null, enemyDefinition.Id, BattleSide.Defender, hitpoints: 10);
 
@@ -945,7 +938,7 @@ public sealed class BattleEngineTransformOtherAttackTests
         {
             DefinitionId = transformedDefinition.Id,
             Modifiers = [UnitModifier.Native(transformedModifier.Id), UnitModifier.Permanent(potionModifier.Id)],
-            StatusEffects = [new BattleTransformStatusEffect(BattleTransformType.Transform, defenderDefinition.Id, 1, [], 1)]
+            StatusEffects = [new BattleTransformStatusEffect(BattleTransformType.Transform, defenderDefinition.Id, 1, 1)]
         }));
 
         _ = engine.DispatchCommand(new BattleSkipCommand(defender.Id));
@@ -971,6 +964,65 @@ public sealed class BattleEngineTransformOtherAttackTests
                     .Build(),
                 CurrentUnitTurn = new BattleUnitTurn(defender.Id, BattleUnitTurnType.Normal),
                 CurrentRound = BattleRound.Normal(2)
+            }));
+    }
+
+    [Test]
+    public void ConsumedWardTest()
+    {
+        UnitWard ward = new UnitAttackSourceWard(UnitAttackSource.Fire, UnitWardCategory.Once);
+        UnitDefinition transformedDefinition = TestHelpers.SimpleUnitDefinition("transformed", maxHitpoints: 100, initiative: 30, damage: 2) with
+        {
+            Wards = [ward]
+        };
+        UnitDefinition attackerDefinition = TransformAttackerDefinition(false, [transformedDefinition.Id]);
+        UnitDefinition defenderDefinition = TestHelpers.SimpleUnitDefinition("defender", maxHitpoints: 100, initiative: 40, damage: 5) with
+        {
+            Wards = [ward]
+        };
+
+        BattleUnit attacker = TestHelpers.SimpleBattleUnit(new BattleUnitId(0), null, attackerDefinition.Id, BattleSide.Attacker, hitpoints: 10);
+        BattleUnit defender = TestHelpers.SimpleBattleUnit(new BattleUnitId(1), null, defenderDefinition.Id, BattleSide.Defender, hitpoints: 100) with
+        {
+            ConsumedWards = [ward]
+        };
+
+        BattleEngine engine = new TestBattleEngineBuilder()
+            .WithDefinition(attackerDefinition)
+            .WithDefinition(defenderDefinition)
+            .WithDefinition(transformedDefinition)
+            .WithAttacker(attacker, GridPosition.FrontBottom)
+            .WithDefender(defender, GridPosition.FrontBottom)
+            .Build();
+
+        engine.CheckCommand(new BattleAttackCommand(attacker.Id, new BattleAttackUnitTarget(defender.Id)),
+        [
+            new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(defender.Id), [attackerDefinition.Attack.Id]),
+            new BattleUnitAttackedEvent(attacker.Id, defender.Id, attackerDefinition.Attack.Id),
+            new BattleUnitAttackHitEvent(attacker.Id, defender.Id, attackerDefinition.Attack.Id, 0),
+            new BattleUnitTransformAppliedEvent(attacker.Id, defender.Id, BattleTransformType.Transform, transformedDefinition.Id, 1, 100, 100, null),
+            new BattleUnitTurnEndingEvent(attacker.Id),
+            new BattleUnitTurnEndedEvent(attacker.Id),
+            new BattleUnitTurnStartedEvent(new BattleUnitTurn(defender.Id, BattleUnitTurnType.Normal))
+        ]);
+
+        BattleUnit transformed = defender with
+        {
+            DefinitionId = transformedDefinition.Id,
+            StatusEffects = [new BattleTransformStatusEffect(BattleTransformType.Transform, defenderDefinition.Id, 1, null)],
+            ConsumedWards = [ward]
+        };
+
+        Assert.That(engine.State, Is.EqualTo(
+            engine.State with
+            {
+                AttackerGrid = new UnitGrid<BattleUnit>.Builder()
+                    .Place(attacker, GridPosition.FrontBottom, false)
+                    .Build(),
+                DefenderGrid = new UnitGrid<BattleUnit>.Builder()
+                    .Place(transformed, GridPosition.FrontBottom, false)
+                    .Build(),
+                CurrentUnitTurn = new BattleUnitTurn(defender.Id, BattleUnitTurnType.Normal)
             }));
     }
 }

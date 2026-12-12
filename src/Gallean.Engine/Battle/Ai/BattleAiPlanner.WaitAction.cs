@@ -216,7 +216,7 @@ internal sealed partial class BattleAiPlanner
         private int GetUnitDamage(BattleState state, BattleUnit unit, BattleUnit target)
         {
             UnitDefinition definition = Context.Definitions.GetUnit(unit.DefinitionId);
-            UnitWard? ward = BattleUnitWardCalculator.FindBlockingWard(target, definition.Attack);
+            UnitWard? ward = BattleUnitWardCalculator.FindBlockingWard(target, definition.Attack, Context.Definitions, Context.Globals);
 
             if (ward is null && definition.HasAnyAttackType(UnitAttackType.Damage, UnitAttackType.DrainLife, UnitAttackType.DrainLifeOverflow))
             {

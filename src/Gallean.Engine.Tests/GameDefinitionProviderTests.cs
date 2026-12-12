@@ -2862,4 +2862,62 @@ public sealed class GameDefinitionProviderTests
                 new UnitModifierDefinitionId("g000um0006")
             ])));
     }
+
+    [Test]
+    public void UnitModifierConditionalWardsTest()
+    {
+        GlobalDatabase commonDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
+
+        List<Db.UnitModifierConditionalEffects> conditionalEffects =
+        [
+            new Db.UnitModifierConditionalEffects(
+                new Db.Id("G000UM9036"),
+                [new Db.UnitModifierCondition(Db.UnitModifierConditionType.HitpointsPercent, Db.UnitModifierComparisonType.Less, 35)],
+                [
+                    new Db.UnitModifierConditionalEffect(Db.UnitModifierItemType.Immunity, Immunity: 4, ImmunityType: Db.ImmunityType.Once),
+                    new Db.UnitModifierConditionalEffect(Db.UnitModifierItemType.ImmunityClass, ImmunityClass: Db.AttackType.Paralyze, ImmunityClassType: Db.ImmunityType.Always)
+                ])
+        ];
+
+        GlobalDatabase globalDb = commonDb with
+        {
+            UnitModifierConditionalEffects = conditionalEffects,
+            UnitModifierConditionalEffectsByBelongsToId = conditionalEffects.ToLookup(entry => entry.BelongsToId)
+        };
+
+        GameDefinitionProvider provider = new(globalDb, modId: null);
+        UnitModifierDefinition modifier = provider.GetUnitModifier(new UnitModifierDefinitionId("G000UM9036"));
+
+        Assert.That(modifier.ConditionalEffects.Select(entry => entry.Effects.Wards), Is.EqualTo(new UnitWard[][]
+        {
+            [
+                new UnitAttackSourceWard(UnitAttackSource.Fire, UnitWardCategory.Once),
+                new UnitAttackClassWard(UnitAttackType.Paralyze, UnitWardCategory.Always)
+            ]
+        }));
+    }
+
+    [Test]
+    public void IncompleteUnitModifierConditionalWardTest()
+    {
+        GlobalDatabase commonDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
+
+        List<Db.UnitModifierConditionalEffects> conditionalEffects =
+        [
+            new Db.UnitModifierConditionalEffects(
+                new Db.Id("G000UM9036"),
+                [new Db.UnitModifierCondition(Db.UnitModifierConditionType.HitpointsPercent, Db.UnitModifierComparisonType.Less, 35)],
+                [new Db.UnitModifierConditionalEffect(Db.UnitModifierItemType.Immunity, Immunity: 4)])
+        ];
+
+        GlobalDatabase globalDb = commonDb with
+        {
+            UnitModifierConditionalEffects = conditionalEffects,
+            UnitModifierConditionalEffectsByBelongsToId = conditionalEffects.ToLookup(entry => entry.BelongsToId)
+        };
+
+        Assert.That(
+            () => new GameDefinitionProvider(globalDb, modId: null),
+            Throws.InstanceOf<InvalidDataException>().With.Message.EqualTo("Unit modifier source immunity is incomplete."));
+    }
 }

@@ -69,7 +69,7 @@ public sealed class BattleEngineDoppelgangerAttackTests
             DefinitionId = knightDefinition.Id,
             Hitpoints = 60,
             Level = 2,
-            StatusEffects = [new BattleTransformStatusEffect(BattleTransformType.Doppelganger, doppelgangerDefinition.Id, 3, [], null)]
+            StatusEffects = [new BattleTransformStatusEffect(BattleTransformType.Doppelganger, doppelgangerDefinition.Id, 3, null)]
         };
 
         Assert.That(engine.State, Is.EqualTo(
@@ -134,7 +134,7 @@ public sealed class BattleEngineDoppelgangerAttackTests
             DefinitionId = healerDefinition.Id,
             Hitpoints = 40,
             Level = 2,
-            StatusEffects = [new BattleTransformStatusEffect(BattleTransformType.Doppelganger, doppelgangerDefinition.Id, 3, [], null)]
+            StatusEffects = [new BattleTransformStatusEffect(BattleTransformType.Doppelganger, doppelgangerDefinition.Id, 3, null)]
         };
 
         Assert.That(engine.State, Is.EqualTo(
@@ -584,7 +584,7 @@ public sealed class BattleEngineDoppelgangerAttackTests
         };
         UnitDefinition enemyDefinition = TestHelpers.SimpleUnitDefinition("enemy", maxHitpoints: 100, initiative: 20, damage: 5);
 
-        BattleTransformStatusEffect transformEffect = new(BattleTransformType.Doppelganger, doppelgangerDefinition.Id, 3, [], null);
+        BattleTransformStatusEffect transformEffect = new(BattleTransformType.Doppelganger, doppelgangerDefinition.Id, 3, null);
         BattleUnit cure = TestHelpers.SimpleBattleUnit(new BattleUnitId(0), null, cureDefinition.Id, BattleSide.Attacker, hitpoints: 10);
         BattleUnit doppelganger = new(
             new BattleUnitId(1),
@@ -689,7 +689,7 @@ public sealed class BattleEngineDoppelgangerAttackTests
             DefinitionId = knightDefinition.Id,
             Hitpoints = 140,
             Level = 4,
-            StatusEffects = [new BattleTransformStatusEffect(BattleTransformType.Doppelganger, doppelgangerDefinition.Id, 4, [], null)]
+            StatusEffects = [new BattleTransformStatusEffect(BattleTransformType.Doppelganger, doppelgangerDefinition.Id, 4, null)]
         };
 
         Assert.That(engine.State, Is.EqualTo(new BattleState(
@@ -756,7 +756,7 @@ public sealed class BattleEngineDoppelgangerAttackTests
             DefinitionId = knightDefinition.Id,
             Hitpoints = 130,
             Level = 3,
-            StatusEffects = [new BattleTransformStatusEffect(BattleTransformType.Doppelganger, doppelgangerDefinition.Id, 5, [], null)]
+            StatusEffects = [new BattleTransformStatusEffect(BattleTransformType.Doppelganger, doppelgangerDefinition.Id, 5, null)]
         };
 
         Assert.That(engine.State, Is.EqualTo(new BattleState(
@@ -827,7 +827,7 @@ public sealed class BattleEngineDoppelgangerAttackTests
             DefinitionId = knightDefinition.Id,
             Hitpoints = 140,
             Level = 4,
-            StatusEffects = [new BattleTransformStatusEffect(BattleTransformType.Doppelganger, doppelgangerDefinition.Id, 5, [], null)]
+            StatusEffects = [new BattleTransformStatusEffect(BattleTransformType.Doppelganger, doppelgangerDefinition.Id, 5, null)]
         };
 
         Assert.That(engine.State, Is.EqualTo(new BattleState(
@@ -900,7 +900,7 @@ public sealed class BattleEngineDoppelgangerAttackTests
             DefinitionId = golemDefinition.Id,
             Hitpoints = 120,
             Level = 2,
-            StatusEffects = [new BattleTransformStatusEffect(BattleTransformType.Doppelganger, doppelgangerDefinition.Id, 5, [], null)]
+            StatusEffects = [new BattleTransformStatusEffect(BattleTransformType.Doppelganger, doppelgangerDefinition.Id, 5, null)]
         };
 
         Assert.That(engine.State, Is.EqualTo(new BattleState(
@@ -966,7 +966,7 @@ public sealed class BattleEngineDoppelgangerAttackTests
             Hitpoints = 75,
             Level = 2,
             Modifiers = [UnitModifier.Native(knightModifier.Id), UnitModifier.Permanent(potionModifier.Id)],
-            StatusEffects = [new BattleTransformStatusEffect(BattleTransformType.Doppelganger, doppelgangerDefinition.Id, 3, [], null)]
+            StatusEffects = [new BattleTransformStatusEffect(BattleTransformType.Doppelganger, doppelgangerDefinition.Id, 3, null)]
         };
 
         Assert.That(engine.State, Is.EqualTo(

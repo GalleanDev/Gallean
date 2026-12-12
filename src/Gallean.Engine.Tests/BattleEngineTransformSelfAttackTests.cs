@@ -49,7 +49,7 @@ public sealed class BattleEngineTransformSelfAttackTests
         {
             DefinitionId = beastDefinition.Id,
             Hitpoints = 40,
-            StatusEffects = [new BattleTransformStatusEffect(BattleTransformType.TransformSelf, attackerDefinition.Id, 1, [], null)]
+            StatusEffects = [new BattleTransformStatusEffect(BattleTransformType.TransformSelf, attackerDefinition.Id, 1, null)]
         };
 
         Assert.That(engine.State, Is.EqualTo(
@@ -154,7 +154,7 @@ public sealed class BattleEngineTransformSelfAttackTests
         {
             DefinitionId = beastDefinition.Id,
             Hitpoints = 40,
-            StatusEffects = [new BattleTransformStatusEffect(BattleTransformType.TransformSelf, attackerDefinition.Id, 1, [], null)]
+            StatusEffects = [new BattleTransformStatusEffect(BattleTransformType.TransformSelf, attackerDefinition.Id, 1, null)]
         };
 
         Assert.That(engine.State, Is.EqualTo(
@@ -205,7 +205,7 @@ public sealed class BattleEngineTransformSelfAttackTests
         {
             DefinitionId = beastDefinition.Id,
             Hitpoints = 20,
-            StatusEffects = [new BattleTransformStatusEffect(BattleTransformType.TransformSelf, attackerDefinition.Id, 1, [], null)]
+            StatusEffects = [new BattleTransformStatusEffect(BattleTransformType.TransformSelf, attackerDefinition.Id, 1, null)]
         };
 
         Assert.That(engine.State, Is.EqualTo(
@@ -272,7 +272,7 @@ public sealed class BattleEngineTransformSelfAttackTests
         {
             DefinitionId = beastDefinition.Id,
             Hitpoints = 20,
-            StatusEffects = [new BattleTransformStatusEffect(BattleTransformType.TransformSelf, attackerDefinition.Id, 1, [], null)]
+            StatusEffects = [new BattleTransformStatusEffect(BattleTransformType.TransformSelf, attackerDefinition.Id, 1, null)]
         };
 
         Assert.That(engine.State, Is.EqualTo(
@@ -329,7 +329,7 @@ public sealed class BattleEngineTransformSelfAttackTests
         {
             DefinitionId = largeBeastDefinition.Id,
             Hitpoints = 120,
-            StatusEffects = [new BattleTransformStatusEffect(BattleTransformType.TransformSelf, attackerDefinition.Id, 1, [], null)]
+            StatusEffects = [new BattleTransformStatusEffect(BattleTransformType.TransformSelf, attackerDefinition.Id, 1, null)]
         };
 
         Assert.That(engine.State, Is.EqualTo(
@@ -469,7 +469,7 @@ public sealed class BattleEngineTransformSelfAttackTests
         {
             DefinitionId = greaterBeastDefinition.Id,
             Hitpoints = 56,
-            StatusEffects = [new BattleTransformStatusEffect(BattleTransformType.TransformSelf, attackerDefinition.Id, 1, [], null)]
+            StatusEffects = [new BattleTransformStatusEffect(BattleTransformType.TransformSelf, attackerDefinition.Id, 1, null)]
         };
 
         Assert.That(engine.State, Is.EqualTo(new BattleState(
@@ -508,7 +508,7 @@ public sealed class BattleEngineTransformSelfAttackTests
         UnitDefinition attackerDefinition = TransformSelfDefinition("attacker", maxHitpoints: 100, [beastDefinition.Id]);
         UnitDefinition defenderDefinition = TestHelpers.SimpleUnitDefinition("defender", maxHitpoints: 100, initiative: 40, damage: 5);
 
-        BattleTransformStatusEffect transformEffect = new(BattleTransformType.TransformSelf, attackerDefinition.Id, 1, [], null);
+        BattleTransformStatusEffect transformEffect = new(BattleTransformType.TransformSelf, attackerDefinition.Id, 1, null);
         BattleUnit cure = TestHelpers.SimpleBattleUnit(new BattleUnitId(0), null, cureDefinition.Id, BattleSide.Attacker, hitpoints: 10);
         BattleUnit transformed = new(
             new BattleUnitId(1),
@@ -603,7 +603,7 @@ public sealed class BattleEngineTransformSelfAttackTests
             DefinitionId = beastDefinition.Id,
             Level = 1,
             Hitpoints = 37,
-            StatusEffects = [new BattleTransformStatusEffect(BattleTransformType.TransformSelf, attackerDefinition.Id, 3, [], null)]
+            StatusEffects = [new BattleTransformStatusEffect(BattleTransformType.TransformSelf, attackerDefinition.Id, 3, null)]
         };
 
         Assert.That(engine.State, Is.EqualTo(
@@ -770,7 +770,7 @@ public sealed class BattleEngineTransformSelfAttackTests
             DefinitionId = beastDefinition.Id,
             Level = 3,
             Hitpoints = 52,
-            StatusEffects = [new BattleTransformStatusEffect(BattleTransformType.TransformSelf, attackerDefinition.Id, 3, [], null)]
+            StatusEffects = [new BattleTransformStatusEffect(BattleTransformType.TransformSelf, attackerDefinition.Id, 3, null)]
         };
 
         Assert.That(engine.State, Is.EqualTo(

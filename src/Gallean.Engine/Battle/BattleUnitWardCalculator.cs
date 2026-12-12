@@ -4,21 +4,22 @@ namespace Gallean.Engine;
 
 internal static class BattleUnitWardCalculator
 {
-    public static ImmutableArray<UnitWard> GetInitialWards(BattleUnit unit, IGameDefinitionProvider definitions)
+    public static ImmutableArray<UnitWard> GetWards(BattleUnit unit, IGameDefinitionProvider definitions, GlobalVariables globals)
     {
-        ImmutableArray<UnitWard>.Builder wards = unit.Wards.ToBuilder();
+        UnitDefinition definition = definitions.GetUnit(unit.DefinitionId);
+        ImmutableArray<UnitWard> wards = UnitStatsCalculator.GetWards(definition, unit.Level, unit.Hitpoints, unit.Modifiers, definitions, globals);
 
-        wards.AddRange(UnitStatsCalculator.GetWards(definitions.GetUnit(unit.DefinitionId), unit.Modifiers, definitions));
-
-        return wards.ToImmutable();
+        return wards.RemoveAll(ward => unit.ConsumedWards.Contains(ward));
     }
 
     public static IReadOnlyList<BattleUnitWardModifier> GetGrantableModifiers(
         BattleUnit unit,
         BattleUnitId casterId,
         UnitAttackDefinition attack,
-        IGameDefinitionProvider definitions)
+        IGameDefinitionProvider definitions,
+        GlobalVariables globals)
     {
+        ImmutableArray<UnitWard> wards = GetWards(unit, definitions, globals);
         List<BattleUnitWardModifier> grants = [];
 
         foreach (UnitModifierDefinitionId modifierId in attack.WardModifierIds)
@@ -26,7 +27,7 @@ internal static class BattleUnitWardCalculator
             if (unit.WardModifiers.All(existing => existing.ModifierId != modifierId))
             {
                 UnitModifierDefinition modifier = definitions.GetUnitModifier(modifierId);
-                UnitWard? ward = FindGrantableWard(unit, modifier, grants);
+                UnitWard? ward = FindGrantableWard(wards, modifier, grants);
 
                 if (ward is not null || !RequiresWard(modifier))
                 {
@@ -38,52 +39,22 @@ internal static class BattleUnitWardCalculator
         return grants;
     }
 
-    public static BattleUnit AddWard(BattleUnit unit, UnitWard ward)
+    public static UnitWard? FindBlockingWard(
+        BattleUnit target,
+        UnitAttackDefinition attack,
+        IGameDefinitionProvider definitions,
+        GlobalVariables globals)
     {
-        BattleUnit wardedUnit = unit with { Wards = unit.Wards.Add(ward) };
-        BattleTransformStatusEffect? transformEffect = BattleTransformationCalculator.GetTransformEffect(unit);
-
-        if (transformEffect is not null)
-        {
-            BattleTransformStatusEffect wardedEffect = transformEffect with { RestoreWards = transformEffect.RestoreWards.Add(ward) };
-
-            return wardedUnit with { StatusEffects = unit.StatusEffects.Replace(transformEffect, wardedEffect) };
-        }
-        else
-        {
-            return wardedUnit;
-        }
-    }
-
-    public static BattleUnit RemoveWard(BattleUnit unit, UnitWard ward)
-    {
-        BattleUnit unwardedUnit = unit with { Wards = unit.Wards.Remove(ward) };
-
-        BattleTransformStatusEffect? transformEffect = BattleTransformationCalculator.GetTransformEffect(unit);
-
-        if (transformEffect is not null)
-        {
-            BattleTransformStatusEffect unwardedEffect = transformEffect with { RestoreWards = transformEffect.RestoreWards.Remove(ward) };
-
-            return unwardedUnit with { StatusEffects = unit.StatusEffects.Replace(transformEffect, unwardedEffect) };
-        }
-        else
-        {
-            return unwardedUnit;
-        }
-    }
-
-    public static UnitWard? FindBlockingWard(BattleUnit target, UnitAttackDefinition attack)
-    {
+        ImmutableArray<UnitWard> wards = GetWards(target, definitions, globals);
         UnitWard? ward;
 
-        ward = FindWardByCategory(target, attack, UnitWardCategory.Always);
+        ward = FindWardByCategory(wards, attack, UnitWardCategory.Always);
         if (ward is not null)
         {
             return ward;
         }
 
-        ward = FindWardByCategory(target, attack, UnitWardCategory.Once);
+        ward = FindWardByCategory(wards, attack, UnitWardCategory.Once);
         if (ward is not null)
         {
             return ward;
@@ -92,11 +63,11 @@ internal static class BattleUnitWardCalculator
         return null;
     }
 
-    private static UnitWard? FindGrantableWard(BattleUnit unit, UnitModifierDefinition modifier, IReadOnlyList<BattleUnitWardModifier> grants)
+    private static UnitWard? FindGrantableWard(ImmutableArray<UnitWard> wards, UnitModifierDefinition modifier, IReadOnlyList<BattleUnitWardModifier> grants)
     {
         foreach (UnitWard ward in modifier.Effects.Wards)
         {
-            if (!HasWard(unit, ward) && grants.All(grant => grant.Ward != ward))
+            if (!HasWard(wards, ward) && grants.All(grant => grant.Ward != ward))
             {
                 return ward;
             }
@@ -104,11 +75,11 @@ internal static class BattleUnitWardCalculator
 
         return null;
 
-        static bool HasWard(BattleUnit unit, UnitWard ward)
+        static bool HasWard(ImmutableArray<UnitWard> wards, UnitWard ward)
         {
             UnitWard alwaysWard = ward with { Category = UnitWardCategory.Always };
 
-            foreach (UnitWard unitWard in unit.Wards)
+            foreach (UnitWard unitWard in wards)
             {
                 if (unitWard == ward || unitWard == alwaysWard)
                 {
@@ -129,9 +100,9 @@ internal static class BattleUnitWardCalculator
                modifier.Effects.Armor == default;
     }
 
-    private static UnitWard? FindWardByCategory(BattleUnit target, UnitAttackDefinition attack, UnitWardCategory category)
+    private static UnitWard? FindWardByCategory(ImmutableArray<UnitWard> wards, UnitAttackDefinition attack, UnitWardCategory category)
     {
-        foreach (UnitWard ward in target.Wards)
+        foreach (UnitWard ward in wards)
         {
             if (ward.Category == category && BlocksAttack(ward, attack))
             {

@@ -21,11 +21,6 @@ internal partial class BattleEngine
             Name: null,
             IsTypeLocked: false);
 
-        summon = summon with
-        {
-            Wards = BattleUnitWardCalculator.GetInitialWards(summon, Context.Definitions)
-        };
-
         UnitGrid<BattleUnit> grid = new UnitGrid<BattleUnit>.Builder(state.GetGrid(ev.Side))
             .PlaceOverlay(summon, ev.Position, definition.IsLarge)
             .Build();

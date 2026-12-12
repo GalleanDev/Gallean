@@ -212,6 +212,13 @@ public sealed class UnitStatsProvider(
         return UnitStatsCalculator.GetLeadership(definitions.GetUnit(unit.DefinitionId), unit.Modifiers, definitions);
     }
 
+    public ImmutableArray<UnitWard> GetBattleUnitWards(BattleState state, BattleUnitId unitId)
+    {
+        BattleUnit unit = state.GetUnit(unitId);
+
+        return BattleUnitWardCalculator.GetWards(unit, definitions, globals);
+    }
+
     public UnitExperience GetBattleUnitExperience(BattleState state, BattleUnitId unitId)
     {
         BattleUnit unit = state.GetUnit(unitId);
@@ -252,7 +259,7 @@ public sealed class UnitStatsProvider(
 
     public ImmutableArray<UnitWard> GetWorldUnitWards(WorldUnit unit)
     {
-        return UnitStatsCalculator.GetWards(definitions.GetUnit(unit.DefinitionId), unit.Modifiers, definitions);
+        return WorldUnitWardCalculator.GetWards(unit, definitions, globals);
     }
 
     public UnitExperience GetWorldUnitExperience(WorldUnit unit)

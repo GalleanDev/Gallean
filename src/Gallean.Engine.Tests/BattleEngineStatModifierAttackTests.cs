@@ -508,7 +508,7 @@ public sealed class BattleEngineStatModifierAttackTests
             StatusEffects =
             [
                 new BattleIncreaseDamageStatusEffect(25, true),
-                new BattleTransformStatusEffect(BattleTransformType.TransformSelf, wolfDefinition.Id, 1, [], null)
+                new BattleTransformStatusEffect(BattleTransformType.TransformSelf, wolfDefinition.Id, 1, null)
             ]
         };
 

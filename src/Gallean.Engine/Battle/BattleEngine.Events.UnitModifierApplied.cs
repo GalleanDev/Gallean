@@ -10,7 +10,7 @@ internal partial class BattleEngine
         return state.WithUnit(unit with
         {
             Modifiers = unit.Modifiers.Add(ev.Modifier),
-            Wards = unit.Wards.AddRange(modifier.Effects.Wards)
+            ConsumedWards = unit.ConsumedWards.RemoveRange(modifier.Effects.Wards)
         });
     }
 }

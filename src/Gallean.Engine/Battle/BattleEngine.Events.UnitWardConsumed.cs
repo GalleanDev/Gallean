@@ -6,6 +6,6 @@ internal partial class BattleEngine
     {
         BattleUnit unit = state.GetUnit(ev.UnitId);
 
-        return state.WithUnit(unit with { Wards = unit.Wards.Remove(ev.Ward) });
+        return state.WithUnit(unit with { ConsumedWards = unit.ConsumedWards.Add(ev.Ward) });
     }
 }

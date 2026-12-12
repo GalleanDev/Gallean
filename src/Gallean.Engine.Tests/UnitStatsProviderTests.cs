@@ -270,7 +270,7 @@ public sealed class UnitStatsProviderTests
         IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder().AddUnit(originalDefinition).AddUnit(transformedDefinition).Build();
         GlobalVariables globals = new();
 
-        BattleUnit unit = new(new BattleUnitId(0), null, transformedDefinition.Id, BattleSide.Defender, 30, 500, 0, 1, [], [new BattleTransformStatusEffect(BattleTransformType.Transform, originalDefinition.Id, 1, [], null)], null, [], null, false);
+        BattleUnit unit = new(new BattleUnitId(0), null, transformedDefinition.Id, BattleSide.Defender, 30, 500, 0, 1, [], [new BattleTransformStatusEffect(BattleTransformType.Transform, originalDefinition.Id, 1, null)], null, [], null, false);
         BattleState state = new BattleStateBuilder(definitions).Add(unit, GridPosition.FrontBottom).Build(BattleModifiers.None, TestHelpers.SimpleBattleInfo());
 
         UnitExperience experience = new UnitStatsProvider(definitions, globals, GameScenarioProvider.Empty.Definition).GetBattleUnitExperience(state, unit.Id);
@@ -830,5 +830,177 @@ public sealed class UnitStatsProviderTests
 
         Assert.That(provider.GetWorldUnitStats(paired), Is.EqualTo(new UnitStats(MaxHitpoints: 100, Armor: 10, Regeneration: 5, Initiative: 50, ExperienceKilled: 0, ExperienceNextLevel: 1000)));
         Assert.That(provider.GetWorldUnitStats(alone), Is.EqualTo(new UnitStats(MaxHitpoints: 100, Armor: 0, Regeneration: 5, Initiative: 50, ExperienceKilled: 0, ExperienceNextLevel: 1000)));
+    }
+
+    [Test]
+    public void WorldConditionalWardsTest()
+    {
+        UnitDefinition definition = TestHelpers.SimpleUnitDefinition("unit", maxHitpoints: 100, initiative: 50, damage: 25) with
+        {
+            Wards = [new UnitAttackSourceWard(UnitAttackSource.Death, UnitWardCategory.Always)]
+        };
+        UnitModifierDefinition modifier = TestHelpers.SimpleModifier("modifier") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                Wards = [new UnitAttackSourceWard(UnitAttackSource.Fire, UnitWardCategory.Once)]
+            },
+            ConditionalEffects =
+            [
+                new UnitModifierConditionalEffects(
+                    [new UnitModifierCondition.HitpointsPercent(UnitModifierCondition.ComparisonType.Less, 50)],
+                    TestHelpers.SimpleModifierEffects() with
+                    {
+                        Wards =
+                        [
+                            new UnitAttackSourceWard(UnitAttackSource.Water, UnitWardCategory.Once),
+                            new UnitAttackClassWard(UnitAttackType.Poison, UnitWardCategory.Always)
+                        ]
+                    })
+            ]
+        };
+        IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder().AddUnit(definition).AddUnitModifier(modifier).Build();
+        GlobalVariables globals = new();
+
+        WorldUnit wounded = TestHelpers.SimpleUnit(new WorldUnitId("wounded"), definition) with { Hitpoints = 40, Modifiers = [UnitModifier.Permanent(modifier.Id)] };
+        WorldUnit healthy = TestHelpers.SimpleUnit(new WorldUnitId("healthy"), definition) with { Hitpoints = 60, Modifiers = [UnitModifier.Permanent(modifier.Id)] };
+        UnitStatsProvider provider = new(definitions, globals, GameScenarioProvider.Empty.Definition);
+
+        Assert.That(provider.GetWorldUnitWards(wounded), Is.EqualTo(new UnitWard[]
+        {
+            new UnitAttackSourceWard(UnitAttackSource.Death, UnitWardCategory.Always),
+            new UnitAttackSourceWard(UnitAttackSource.Fire, UnitWardCategory.Once),
+            new UnitAttackSourceWard(UnitAttackSource.Water, UnitWardCategory.Once),
+            new UnitAttackClassWard(UnitAttackType.Poison, UnitWardCategory.Always)
+        }));
+        Assert.That(provider.GetWorldUnitWards(healthy), Is.EqualTo(new UnitWard[]
+        {
+            new UnitAttackSourceWard(UnitAttackSource.Death, UnitWardCategory.Always),
+            new UnitAttackSourceWard(UnitAttackSource.Fire, UnitWardCategory.Once)
+        }));
+    }
+
+    [Test]
+    public void BattleConditionalWardsTest()
+    {
+        UnitDefinition definition = TestHelpers.SimpleUnitDefinition("unit", maxHitpoints: 100, initiative: 50, damage: 25) with
+        {
+            Wards = [new UnitAttackSourceWard(UnitAttackSource.Death, UnitWardCategory.Always)]
+        };
+        UnitModifierDefinition modifier = TestHelpers.SimpleModifier("modifier") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                Wards = [new UnitAttackSourceWard(UnitAttackSource.Fire, UnitWardCategory.Once)]
+            },
+            ConditionalEffects =
+            [
+                new UnitModifierConditionalEffects(
+                    [new UnitModifierCondition.HitpointsPercent(UnitModifierCondition.ComparisonType.Less, 50)],
+                    TestHelpers.SimpleModifierEffects() with
+                    {
+                        Wards =
+                        [
+                            new UnitAttackSourceWard(UnitAttackSource.Water, UnitWardCategory.Once),
+                            new UnitAttackClassWard(UnitAttackType.Poison, UnitWardCategory.Always)
+                        ]
+                    })
+            ]
+        };
+        IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder().AddUnit(definition).AddUnitModifier(modifier).Build();
+        GlobalVariables globals = new();
+
+        BattleUnit wounded = new(new BattleUnitId(0), null, definition.Id, BattleSide.Defender, 40, 0, 0, 1, [UnitModifier.Permanent(modifier.Id)], [], null, [], null, false);
+        BattleUnit healthy = new(new BattleUnitId(1), null, definition.Id, BattleSide.Defender, 60, 0, 0, 1, [UnitModifier.Permanent(modifier.Id)], [], null, [], null, false);
+        BattleUnit spent = new(new BattleUnitId(2), null, definition.Id, BattleSide.Defender, 40, 0, 0, 1, [UnitModifier.Permanent(modifier.Id)], [], null, [], null, false)
+        {
+            ConsumedWards = [new UnitAttackSourceWard(UnitAttackSource.Water, UnitWardCategory.Once)]
+        };
+        BattleState state = new BattleStateBuilder(definitions)
+            .Add(wounded, GridPosition.FrontBottom)
+            .Add(healthy, GridPosition.FrontCenter)
+            .Add(spent, GridPosition.FrontTop)
+            .Build(BattleModifiers.None, TestHelpers.SimpleBattleInfo());
+
+        UnitStatsProvider provider = new(definitions, globals, GameScenarioProvider.Empty.Definition);
+
+        Assert.That(provider.GetBattleUnitWards(state, wounded.Id), Is.EqualTo(new UnitWard[]
+        {
+            new UnitAttackSourceWard(UnitAttackSource.Death, UnitWardCategory.Always),
+            new UnitAttackSourceWard(UnitAttackSource.Fire, UnitWardCategory.Once),
+            new UnitAttackSourceWard(UnitAttackSource.Water, UnitWardCategory.Once),
+            new UnitAttackClassWard(UnitAttackType.Poison, UnitWardCategory.Always)
+        }));
+        Assert.That(provider.GetBattleUnitWards(state, healthy.Id), Is.EqualTo(new UnitWard[]
+        {
+            new UnitAttackSourceWard(UnitAttackSource.Death, UnitWardCategory.Always),
+            new UnitAttackSourceWard(UnitAttackSource.Fire, UnitWardCategory.Once)
+        }));
+        Assert.That(provider.GetBattleUnitWards(state, spent.Id), Is.EqualTo(new UnitWard[]
+        {
+            new UnitAttackSourceWard(UnitAttackSource.Death, UnitWardCategory.Always),
+            new UnitAttackSourceWard(UnitAttackSource.Fire, UnitWardCategory.Once),
+            new UnitAttackClassWard(UnitAttackType.Poison, UnitWardCategory.Always)
+        }));
+    }
+
+    [Test]
+    public void BattleGrantedWardsTest()
+    {
+        UnitDefinition definition = TestHelpers.SimpleUnitDefinition("unit", maxHitpoints: 100, initiative: 50, damage: 25) with
+        {
+            Wards = [new UnitAttackSourceWard(UnitAttackSource.Fire, UnitWardCategory.Once)]
+        };
+        UnitModifierDefinition modifier = TestHelpers.SimpleModifier("modifier") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                Wards = [new UnitAttackSourceWard(UnitAttackSource.Fire, UnitWardCategory.Once)]
+            }
+        };
+        UnitModifierDefinition airWardModifier = TestHelpers.SimpleModifier("airward") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                Wards = [new UnitAttackSourceWard(UnitAttackSource.Air, UnitWardCategory.Once)]
+            }
+        };
+        IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()
+            .AddUnit(definition)
+            .AddUnitModifier(modifier)
+            .AddUnitModifier(airWardModifier)
+            .Build();
+        GlobalVariables globals = new();
+        BattleUnitWardModifier granted = new(
+            new BattleUnitId(9),
+            airWardModifier.Id,
+            new UnitAttackSourceWard(UnitAttackSource.Air, UnitWardCategory.Once));
+
+        BattleUnit warded = new(new BattleUnitId(0), null, definition.Id, BattleSide.Defender, 100, 0, 0, 1, [UnitModifier.Permanent(modifier.Id), UnitModifier.FromAttack(airWardModifier.Id)], [], null, [], null, false)
+        {
+            WardModifiers = [granted]
+        };
+        BattleUnit spent = new(new BattleUnitId(1), null, definition.Id, BattleSide.Defender, 100, 0, 0, 1, [UnitModifier.Permanent(modifier.Id), UnitModifier.FromAttack(airWardModifier.Id)], [], null, [], null, false)
+        {
+            ConsumedWards = [new UnitAttackSourceWard(UnitAttackSource.Fire, UnitWardCategory.Once)],
+            WardModifiers = [granted]
+        };
+        BattleState state = new BattleStateBuilder(definitions)
+            .Add(warded, GridPosition.FrontBottom)
+            .Add(spent, GridPosition.FrontCenter)
+            .Build(BattleModifiers.None, TestHelpers.SimpleBattleInfo());
+
+        UnitStatsProvider provider = new(definitions, globals, GameScenarioProvider.Empty.Definition);
+
+        Assert.That(provider.GetBattleUnitWards(state, warded.Id), Is.EqualTo(new UnitWard[]
+        {
+            new UnitAttackSourceWard(UnitAttackSource.Fire, UnitWardCategory.Once),
+            new UnitAttackSourceWard(UnitAttackSource.Fire, UnitWardCategory.Once),
+            new UnitAttackSourceWard(UnitAttackSource.Air, UnitWardCategory.Once)
+        }));
+        Assert.That(provider.GetBattleUnitWards(state, spent.Id), Is.EqualTo(new UnitWard[]
+        {
+            new UnitAttackSourceWard(UnitAttackSource.Air, UnitWardCategory.Once)
+        }));
     }
 }

@@ -1038,8 +1038,7 @@ public sealed class BattleEngineUseItemTests
 
         BattleUnit warded = leader with
         {
-            Modifiers = [UnitModifier.FromPotion(modifier.Id, 1)],
-            Wards = [ward]
+            Modifiers = [UnitModifier.FromPotion(modifier.Id, 1)]
         };
 
         Assert.That(engine.State, Is.EqualTo(new BattleState(
@@ -1162,7 +1161,6 @@ public sealed class BattleEngineUseItemTests
         BattleUnit leader = TestHelpers.SimpleBattleUnit(new BattleUnitId(0), null, leaderDefinition.Id, BattleSide.Attacker, hitpoints: 100) with
         {
             Modifiers = [UnitModifier.Permanent(permanentModifier.Id)],
-            Wards = [fireWard],
             WardModifiers = [new BattleUnitWardModifier(new BattleUnitId(2), wardModifier.Id, fireWard)]
         };
         BattleUnit defender = TestHelpers.SimpleBattleUnit(new BattleUnitId(1), null, defenderDefinition.Id, BattleSide.Defender, hitpoints: 10);
@@ -1785,7 +1783,7 @@ public sealed class BattleEngineUseItemTests
 
         BattleUnit leader = TestHelpers.SimpleBattleUnit(new BattleUnitId(0), null, formDefinition.Id, BattleSide.Attacker, hitpoints: 40) with
         {
-            StatusEffects = [new BattleTransformStatusEffect(BattleTransformType.Transform, leaderDefinition.Id, 1, [], null)]
+            StatusEffects = [new BattleTransformStatusEffect(BattleTransformType.Transform, leaderDefinition.Id, 1, null)]
         };
         BattleUnit defender = TestHelpers.SimpleBattleUnit(new BattleUnitId(1), null, defenderDefinition.Id, BattleSide.Defender, hitpoints: 10);
 
@@ -1982,7 +1980,7 @@ public sealed class BattleEngineUseItemTests
         {
             DefinitionId = formDefinition.Id,
             Hitpoints = 40,
-            StatusEffects = [new BattleTransformStatusEffect(BattleTransformType.TransformSelf, leaderDefinition.Id, 1, [], null)]
+            StatusEffects = [new BattleTransformStatusEffect(BattleTransformType.TransformSelf, leaderDefinition.Id, 1, null)]
         };
 
         Assert.That(engine.State, Is.EqualTo(new BattleState(
@@ -2080,7 +2078,7 @@ public sealed class BattleEngineUseItemTests
 
         BattleUnit leader = TestHelpers.SimpleBattleUnit(new BattleUnitId(0), null, formDefinition.Id, BattleSide.Attacker, hitpoints: 100) with
         {
-            StatusEffects = [new BattleTransformStatusEffect(BattleTransformType.TransformSelf, leaderDefinition.Id, 1, [], null)]
+            StatusEffects = [new BattleTransformStatusEffect(BattleTransformType.TransformSelf, leaderDefinition.Id, 1, null)]
         };
         BattleUnit ally = TestHelpers.SimpleBattleUnit(new BattleUnitId(1), null, allyDefinition.Id, BattleSide.Attacker, hitpoints: 30);
         BattleUnit defender = TestHelpers.SimpleBattleUnit(new BattleUnitId(2), null, defenderDefinition.Id, BattleSide.Defender, hitpoints: 10);
@@ -2119,6 +2117,79 @@ public sealed class BattleEngineUseItemTests
             TurnQueue: [new BattleUnitTurn(ally.Id, BattleUnitTurnType.Normal)],
             WaitingQueue: [],
             Items: [new BattleItem(BattleSide.Attacker, LeaderEquipmentSlot.Battle1, orb.Id, Charges: null, Used: true)],
+            CurrentRound: BattleRound.Normal(1),
+            Outcome: null,
+            Modifiers: BattleModifiers.None,
+            Info: TestHelpers.SimpleBattleInfo())));
+    }
+
+    [Test]
+    public void WardingPotionConsumedWardTest()
+    {
+        UnitWard ward = new UnitAttackSourceWard(UnitAttackSource.Fire, UnitWardCategory.Once);
+        UnitDefinition leaderDefinition = TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10) with
+        {
+            Category = UnitCategory.Leader,
+            LeaderCategory = UnitLeaderCategory.Fighter,
+            Leadership = 1,
+            Wards = [ward]
+        };
+        UnitDefinition defenderDefinition = TestHelpers.SimpleUnitDefinition("defender", maxHitpoints: 10, initiative: 40, damage: 5);
+        UnitModifierDefinition modifier = TestHelpers.SimpleModifier("fire-ward") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                Wards = [ward]
+            }
+        };
+        ItemDefinition potion = new(
+            new ItemDefinitionId("potion"),
+            new GlobalTextId("name"),
+            new GlobalTextId("desc"),
+            ItemCategory.PotionTemporaryBoost,
+            WorldResourceSet.Empty,
+            EquipmentModifierId: null,
+            EquipmentAttackId: null,
+            Effect: new TemporaryBoostItemEffect(modifier.Id),
+            AnimationUnitId: null);
+
+        BattleUnit leader = TestHelpers.SimpleBattleUnit(new BattleUnitId(0), null, leaderDefinition.Id, BattleSide.Attacker, hitpoints: 100) with
+        {
+            ConsumedWards = [ward]
+        };
+        BattleUnit defender = TestHelpers.SimpleBattleUnit(new BattleUnitId(1), null, defenderDefinition.Id, BattleSide.Defender, hitpoints: 10);
+
+        BattleEngine engine = new TestBattleEngineBuilder()
+            .WithDefinition(leaderDefinition)
+            .WithDefinition(defenderDefinition)
+            .WithDefinition(modifier)
+            .WithDefinition(potion)
+            .WithAttacker(leader, GridPosition.FrontBottom)
+            .WithDefender(defender, GridPosition.FrontBottom)
+            .WithItem(new BattleItem(BattleSide.Attacker, LeaderEquipmentSlot.Battle1, potion.Id, Charges: null, Used: false))
+            .Build();
+
+        engine.CheckCommand(new BattleUseItemCommand(leader.Id, LeaderEquipmentSlot.Battle1, new BattleAttackUnitTarget(leader.Id)), [
+            new BattleItemUsedEvent(BattleSide.Attacker, LeaderEquipmentSlot.Battle1, potion.Id, leader.Id, new BattleAttackUnitTarget(leader.Id)),
+            new BattleUnitModifierAppliedEvent(leader.Id, UnitModifier.FromPotion(modifier.Id, 1)),
+            new BattleUnitTurnEndingEvent(leader.Id),
+            new BattleUnitTurnEndedEvent(leader.Id),
+            new BattleUnitTurnStartedEvent(new BattleUnitTurn(defender.Id, BattleUnitTurnType.Normal))
+        ]);
+
+        BattleUnit warded = leader with
+        {
+            Modifiers = [UnitModifier.FromPotion(modifier.Id, 1)],
+            ConsumedWards = []
+        };
+
+        Assert.That(engine.State, Is.EqualTo(new BattleState(
+            AttackerGrid: new UnitGrid<BattleUnit>.Builder().Place(warded, GridPosition.FrontBottom, false).Build(),
+            DefenderGrid: new UnitGrid<BattleUnit>.Builder().Place(defender, GridPosition.FrontBottom, false).Build(),
+            CurrentUnitTurn: new BattleUnitTurn(defender.Id, BattleUnitTurnType.Normal),
+            TurnQueue: [],
+            WaitingQueue: [],
+            Items: [new BattleItem(BattleSide.Attacker, LeaderEquipmentSlot.Battle1, potion.Id, Charges: null, Used: true)],
             CurrentRound: BattleRound.Normal(1),
             Outcome: null,
             Modifiers: BattleModifiers.None,

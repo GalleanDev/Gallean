@@ -61,12 +61,8 @@ internal sealed class BattleStateBuilder(IGameDefinitionProvider definitions)
             if (unit.Side == side)
             {
                 UnitDefinition definition = definitions.GetUnit(unit.DefinitionId);
-                BattleUnit unitWithWards = unit with
-                {
-                    Wards = BattleUnitWardCalculator.GetInitialWards(unit, definitions)
-                };
 
-                builder.Place(unitWithWards, position, definition.IsLarge);
+                builder.Place(unit, position, definition.IsLarge);
             }
         }
 

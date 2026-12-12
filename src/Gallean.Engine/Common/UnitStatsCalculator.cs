@@ -154,17 +154,20 @@ internal static class UnitStatsCalculator
 
     public static ImmutableArray<UnitWard> GetWards(
         UnitDefinition definition,
+        int level,
+        int hitpoints,
         ImmutableArray<UnitModifier> modifiers,
-        IGameDefinitionProvider definitions)
+        IGameDefinitionProvider definitions,
+        GlobalVariables globals)
     {
+        ImmutableArray<UnitModifierEffects> effects = UnitModifierCalculator.GetEffects(modifiers, definition, level, hitpoints, definitions, globals);
         ImmutableArray<UnitWard>.Builder wards = ImmutableArray.CreateBuilder<UnitWard>();
 
         wards.AddRange(definition.Wards);
 
-        foreach (UnitModifier modifier in modifiers)
+        foreach (UnitModifierEffects modifierEffects in effects)
         {
-            UnitModifierDefinition modifierDefinition = definitions.GetUnitModifier(modifier.DefinitionId);
-            wards.AddRange(modifierDefinition.Effects.Wards);
+            wards.AddRange(modifierEffects.Wards);
         }
 
         return wards.ToImmutable();

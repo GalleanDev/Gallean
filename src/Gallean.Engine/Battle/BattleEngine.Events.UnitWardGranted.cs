@@ -5,20 +5,12 @@ internal partial class BattleEngine
     BattleState IBattleEventVisitor<BattleState, BattleState>.Visit(BattleUnitWardGrantedEvent ev, BattleState state)
     {
         BattleUnit unit = state.GetUnit(ev.UnitId);
-        BattleUnit wardedUnit;
+        UnitModifierDefinition modifier = Context.Definitions.GetUnitModifier(ev.Modifier.ModifierId);
 
-        if (ev.Modifier.Ward is not null)
-        {
-            wardedUnit = BattleUnitWardCalculator.AddWard(unit, ev.Modifier.Ward);
-        }
-        else
-        {
-            wardedUnit = unit;
-        }
-
-        return state.WithUnit(wardedUnit with
+        return state.WithUnit(unit with
         {
             Modifiers = unit.Modifiers.Add(UnitModifier.FromAttack(ev.Modifier.ModifierId)),
+            ConsumedWards = unit.ConsumedWards.RemoveRange(modifier.Effects.Wards),
             WardModifiers = unit.WardModifiers.Add(ev.Modifier)
         });
     }

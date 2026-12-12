@@ -7190,7 +7190,7 @@ public sealed class VisualTests
             [
                 new BattleReduceDamageStatusEffect(Percent: 50, IsInfinite: true),
                 new BattleCureStatusEffect(),
-                new BattleTransformStatusEffect(BattleTransformType.LevelDrain, defenders.Units[1], RestoreLevel: 2, RestoreWards: [], RemainingTurns: 3)
+                new BattleTransformStatusEffect(BattleTransformType.LevelDrain, defenders.Units[1], RestoreLevel: 2, RemainingTurns: 3)
             ]
         });
 
@@ -7248,7 +7248,8 @@ public sealed class VisualTests
                 UnitModifier.FromEquipment(new UnitModifierDefinitionId("g000um2111")),
                 new UnitModifier(new UnitModifierDefinitionId("g000um2015"), RemainingTurns: 3),
                 UnitModifier.Permanent(new UnitModifierDefinitionId("g000um2007")),
-                new UnitModifier(new UnitModifierDefinitionId("g000um9002"), RemainingTurns: 2)
+                new UnitModifier(new UnitModifierDefinitionId("g000um9002"), RemainingTurns: 2),
+                UnitModifier.FromAttack(new UnitModifierDefinitionId("g000um2401"))
             ],
             WardModifiers = [new BattleUnitWardModifier(new BattleUnitId(1), new UnitModifierDefinitionId("g000um2401"), new UnitAttackSourceWard(UnitAttackSource.Air, UnitWardCategory.Once))]
         });

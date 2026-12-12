@@ -19,8 +19,8 @@ public sealed record BattleUnit(
     UnitName? Name,
     bool IsTypeLocked)
 {
-    public ImmutableArray<UnitWard> Wards { get; init; } = [];
     public ImmutableArray<BattleUnitWardModifier> WardModifiers { get; init; } = [];
+    public ImmutableArray<UnitWard> ConsumedWards { get; init; } = [];
     public bool IsRevived { get; init; }
     public bool IsAlive => Hitpoints > 0;
 
@@ -49,8 +49,8 @@ public sealed record BattleUnit(
                SummonerId == other.SummonerId &&
                EquipmentAttackIds.SequenceEqual(other.EquipmentAttackIds) &&
                Name == other.Name &&
-               Wards.SequenceEqual(other.Wards) &&
                WardModifiers.SequenceEqual(other.WardModifiers) &&
+               ConsumedWards.SequenceEqual(other.ConsumedWards) &&
                IsRevived == other.IsRevived &&
                IsTypeLocked == other.IsTypeLocked;
     }
@@ -72,8 +72,8 @@ public sealed record BattleUnit(
         hash.Add(SummonerId);
         hash.AddSequence(EquipmentAttackIds);
         hash.Add(Name);
-        hash.AddSequence(Wards);
         hash.AddSequence(WardModifiers);
+        hash.AddSequence(ConsumedWards);
         hash.Add(IsRevived);
         hash.Add(IsTypeLocked);
 

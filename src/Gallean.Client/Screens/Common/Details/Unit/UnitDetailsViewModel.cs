@@ -185,7 +185,7 @@ internal sealed record UnitDetailsViewModel(
             unit.IsTypeLocked,
             definitions,
             texts,
-            unit.Wards,
+            stats.GetBattleUnitWards(state, unitId),
             stats.GetBattleUnitLeadership(state, unitId),
             statuses,
             permanentModifiers,

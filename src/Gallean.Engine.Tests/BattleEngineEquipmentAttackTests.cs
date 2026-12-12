@@ -445,7 +445,7 @@ public sealed class BattleEngineEquipmentAttackTests
                     .Place(leader, GridPosition.FrontBottom, false)
                     .Build(),
                 DefenderGrid = new UnitGrid<BattleUnit>.Builder()
-                    .Place(defender with { Hitpoints = 90, Wards = [ward] }, GridPosition.FrontBottom, false)
+                    .Place(defender with { Hitpoints = 90 }, GridPosition.FrontBottom, false)
                     .Build(),
                 CurrentUnitTurn = new BattleUnitTurn(leader.Id, BattleUnitTurnType.Normal),
                 CurrentRound = BattleRound.Normal(2)

@@ -83,7 +83,7 @@ internal sealed partial class BattleAiPlanner
 
         private static UtilityScore.Consideration Valuable(Context context, BattleUnit target)
         {
-            UnitWard? ward = BattleUnitWardCalculator.FindBlockingWard(target, context.Attack);
+            UnitWard? ward = BattleUnitWardCalculator.FindBlockingWard(target, context.Attack, context.EngineContext.Definitions, context.EngineContext.Globals);
             UnitAttackStats attackStats = context.EngineContext.UnitStats.GetBattleAttackStats(context.State, context.Unit.Id, context.Attack);
             int hitpoints = BattleAiStatCalculator.GetEffectiveHitpoints(context.EngineContext, context.State, target);
             bool isLethal = ward is null && attackStats.Damage >= hitpoints;
@@ -95,7 +95,7 @@ internal sealed partial class BattleAiPlanner
 
         private static UtilityScore.Consideration Unwarded(Context context, BattleUnit target)
         {
-            UnitWard? ward = BattleUnitWardCalculator.FindBlockingWard(target, context.Attack);
+            UnitWard? ward = BattleUnitWardCalculator.FindBlockingWard(target, context.Attack, context.EngineContext.Definitions, context.EngineContext.Globals);
 
             if (ward is not null)
             {
@@ -170,7 +170,7 @@ internal sealed partial class BattleAiPlanner
         private static UtilityScore.Consideration Protectable(Context context, BattleUnit target)
         {
             IReadOnlyList<BattleUnitWardModifier> modifiers = BattleUnitWardCalculator.GetGrantableModifiers(
-                target, context.Unit.Id, context.Attack, context.EngineContext.Definitions);
+                target, context.Unit.Id, context.Attack, context.EngineContext.Definitions, context.EngineContext.Globals);
 
             return UtilityScore.Of(modifiers.Count, CountCurve);
         }

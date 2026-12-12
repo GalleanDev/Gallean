@@ -29,7 +29,7 @@ internal sealed class AttackSpellResolver : WorldAbstractUnitSpellResolver<World
         {
             foreach ((WorldUnit unit, GridPosition _) in stack.Units.GetUnits())
             {
-                if (unit.IsAlive && !IsUnitImmune(unit, context.Definitions, effect))
+                if (unit.IsAlive && !IsUnitImmune(unit, context, effect))
                 {
                     events.Add(new WorldUnitDamagedEvent(
                         new WorldUnitGroup.Stack(stack.Id),
@@ -50,9 +50,9 @@ internal sealed class AttackSpellResolver : WorldAbstractUnitSpellResolver<World
         }
     }
 
-    private static bool IsUnitImmune(WorldUnit unit, IGameDefinitionProvider definitions, WorldAttackSpellEffect effect)
+    private static bool IsUnitImmune(WorldUnit unit, IEngineContext context, WorldAttackSpellEffect effect)
     {
-        foreach (UnitWard unitWard in WorldUnitWardCalculator.GetWards(unit, definitions))
+        foreach (UnitWard unitWard in WorldUnitWardCalculator.GetWards(unit, context.Definitions, context.Globals))
         {
             if (unitWard is UnitAttackSourceWard { Category: UnitWardCategory.Always } ward &&
                 ward.Source == effect.Source)
