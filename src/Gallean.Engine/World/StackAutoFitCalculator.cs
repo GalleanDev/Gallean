@@ -139,15 +139,33 @@ internal static partial class StackAutoFitCalculator
 
         LeaderEquipment updatedEquipment = LeaderEquipment.Empty;
         HashSet<int> equippedIndexes = [];
+        HashSet<EquipmentCategory> equippedCategories = [];
+
+        foreach ((ItemDefinition item, int poolIndex, EquipmentCategory category, _) in equippableItems)
+        {
+            if (category != EquipmentCategory.Other && equippedCategories.Add(category))
+            {
+                LeaderEquipmentSlot? slot = FindEquipmentSlot(updatedEquipment, item.Category);
+
+                if (slot is not null)
+                {
+                    updatedEquipment = updatedEquipment.With(slot.Value, pool[poolIndex]);
+                    equippedIndexes.Add(poolIndex);
+                }
+            }
+        }
 
         foreach ((ItemDefinition item, int poolIndex, _, _) in equippableItems)
         {
-            LeaderEquipmentSlot? slot = FindEquipmentSlot(updatedEquipment, item.Category);
-
-            if (slot is not null)
+            if (!equippedIndexes.Contains(poolIndex))
             {
-                updatedEquipment = updatedEquipment.With(slot.Value, pool[poolIndex]);
-                equippedIndexes.Add(poolIndex);
+                LeaderEquipmentSlot? slot = FindEquipmentSlot(updatedEquipment, item.Category);
+
+                if (slot is not null)
+                {
+                    updatedEquipment = updatedEquipment.With(slot.Value, pool[poolIndex]);
+                    equippedIndexes.Add(poolIndex);
+                }
             }
         }
 
@@ -246,8 +264,8 @@ internal static partial class StackAutoFitCalculator
     {
         return category switch
         {
-            ItemCategory.Orb => EquipmentCategory.Other,
-            ItemCategory.Talisman => EquipmentCategory.Other,
+            ItemCategory.Orb => EquipmentCategory.Active,
+            ItemCategory.Talisman => EquipmentCategory.Active,
             ItemCategory.PotionHeal => EquipmentCategory.Healing,
             ItemCategory.Armor => EquipmentCategory.Other,
             ItemCategory.Jewel => EquipmentCategory.Other,
@@ -269,7 +287,8 @@ internal static partial class StackAutoFitCalculator
         return category switch
         {
             EquipmentCategory.Healing => 0,
-            EquipmentCategory.Other => 1
+            EquipmentCategory.Active => 1,
+            EquipmentCategory.Other => 2
         };
     }
 
