@@ -515,7 +515,7 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
             Leadership: default,
             VisionRadius: default,
             Hitpoints: default,
-            RegenerationPercent: default,
+            RegenerationPercent: 0,
             Armor: default,
             Initiative: default,
             Damage: default,
