@@ -2,11 +2,6 @@ namespace Gallean.Engine.Tests;
 
 public sealed class WorldEngineGetMercenaryInfoTests
 {
-    private static UnitModifierDefinition DiscountModifier(string id, int percent)
-    {
-        return TestHelpers.SimpleModifier(id) with { Effects = TestHelpers.SimpleModifierEffects() with { PurchaseDiscountPercent = percent } };
-    }
-
     private static WorldStack StackWithModifiers(
         WorldUnitId leaderUnitId,
         WorldPlayerId ownerId,
@@ -42,7 +37,7 @@ public sealed class WorldEngineGetMercenaryInfoTests
         UnitDefinition leaderDefinition = TestHelpers.SimpleLeaderDefinition(
             TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
             movementPoints: 6, leadership: 4);
-        UnitModifierDefinition discount = DiscountModifier("discount", 10);
+        UnitModifierDefinition discount = TestHelpers.SimpleModifier("discount") with { Effects = TestHelpers.SimpleModifierEffects() with { PurchaseDiscountPercent = 10 } };
         UnitDefinition scoutDefinition = TestHelpers.SimpleUnitDefinition("scout", maxHitpoints: 80, initiative: 40, damage: 15);
         UnitDefinition knightDefinition = TestHelpers.SimpleUnitDefinition("knight", maxHitpoints: 200, initiative: 40, damage: 40) with
         {

@@ -623,14 +623,6 @@ public sealed class WorldAiSimulationTests
         };
     }
 
-    private static UnitDefinition SummonDefinition()
-    {
-        return TestHelpers.SimpleUnitDefinition("summon", maxHitpoints: 100, initiative: 50, damage: 10) with
-        {
-            Category = UnitCategory.Summon
-        };
-    }
-
     private static WorldState BuildAnalyzerState(WorldPlayerId playerId, WorldResourceSet resources, WorldStack stack)
     {
         WorldMap map = TestHelpers.SimpleMap(3, 1);
@@ -804,9 +796,14 @@ public sealed class WorldAiSimulationTests
             new WorldAiMoveStackCommand(stackId, new WorldPosition(1, 0), AvoidBattles: false),
             new WorldAiMemory(new WorldAiTurnMemory(1, playerId)));
 
+        UnitDefinition summonDefinition = TestHelpers.SimpleUnitDefinition("summon", maxHitpoints: 100, initiative: 50, damage: 10) with
+        {
+            Category = UnitCategory.Summon
+        };
+
         IReadOnlyList<TestWorldAiRunner.Trace> traces =
         [
-            new(plan, new TestWorldAiRunner.BattleTrace(stackId, SummonDefinition(), new BattleOutcome(BattleSide.Defender)), null)
+            new(plan, new TestWorldAiRunner.BattleTrace(stackId, summonDefinition, new BattleOutcome(BattleSide.Defender)), null)
         ];
 
         IEnumerable<SimulationIssue> issues = analyzer.AnalyzeTurn("Synthetic", 1, state, new WorldTurnInfo(1, playerId), traces);

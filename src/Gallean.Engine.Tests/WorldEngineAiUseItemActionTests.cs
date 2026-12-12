@@ -9,22 +9,6 @@ public sealed class WorldEngineAiUseItemActionTests
         return TestHelpers.SimpleBuildingDefinition(new WorldPlayerBuildingDefinitionId("temple"), WorldPlayerBuildingCategory.Heal);
     }
 
-    private static ItemDefinition HealingPotion()
-    {
-        return TestHelpers.SimpleItemDefinition(new ItemDefinitionId("potion"), ItemCategory.PotionHeal) with
-        {
-            Effect = new HealItemEffect(50)
-        };
-    }
-
-    private static ItemDefinition PermanentPotion(UnitModifierDefinitionId modifierId)
-    {
-        return TestHelpers.SimpleItemDefinition(new ItemDefinitionId("elixir"), ItemCategory.PotionPermanentBoost) with
-        {
-            Effect = new PermanentBoostItemEffect(modifierId)
-        };
-    }
-
     private static ItemDefinition BoostPotion(UnitModifierDefinitionId modifierId)
     {
         return TestHelpers.SimpleItemDefinition(new ItemDefinitionId("tonic"), ItemCategory.PotionTemporaryBoost) with
@@ -61,7 +45,10 @@ public sealed class WorldEngineAiUseItemActionTests
             TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
             movementPoints: 6, leadership: 3);
         UnitDefinition soldierDefinition = TestHelpers.SimpleUnitDefinition("soldier", maxHitpoints: 100, initiative: 40, damage: 10);
-        ItemDefinition potion = HealingPotion();
+        ItemDefinition potion = TestHelpers.SimpleItemDefinition(new ItemDefinitionId("potion"), ItemCategory.PotionHeal) with
+        {
+            Effect = new HealItemEffect(50)
+        };
         WorldItem potionItem = new(new WorldItemId("Potion"), potion.Id, Charges: null);
 
         WorldPlayer aiPlayer = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map) with
@@ -197,7 +184,10 @@ public sealed class WorldEngineAiUseItemActionTests
             movementPoints: 6, leadership: 3);
         UnitDefinition soldierDefinition = TestHelpers.SimpleUnitDefinition("soldier", maxHitpoints: 100, initiative: 40, damage: 10);
         UnitModifierDefinition modifier = TestHelpers.SimpleModifier("boost") with { Effects = TestHelpers.SimpleModifierEffects() with { Damage = new UnitStatModifier(0, 20) } };
-        ItemDefinition potion = PermanentPotion(modifier.Id);
+        ItemDefinition potion = TestHelpers.SimpleItemDefinition(new ItemDefinitionId("elixir"), ItemCategory.PotionPermanentBoost) with
+        {
+            Effect = new PermanentBoostItemEffect(modifier.Id)
+        };
         WorldItem potionItem = new(new WorldItemId("Elixir"), potion.Id, Charges: null);
 
         WorldPlayer aiPlayer = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map) with { IsAi = true };

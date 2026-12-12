@@ -2,11 +2,6 @@ namespace Gallean.Engine.Tests;
 
 public sealed class WorldEngineGetMerchantInfoTests
 {
-    private static UnitModifierDefinition DiscountModifier(string id, int percent)
-    {
-        return TestHelpers.SimpleModifier(id) with { Effects = TestHelpers.SimpleModifierEffects() with { PurchaseDiscountPercent = percent } };
-    }
-
     private static ItemDefinition Item(string id, WorldResourceSet value)
     {
         return TestHelpers.SimpleItemDefinition(new ItemDefinitionId(id), ItemCategory.PotionHeal) with
@@ -51,7 +46,7 @@ public sealed class WorldEngineGetMerchantInfoTests
         UnitDefinition leaderDefinition = TestHelpers.SimpleLeaderDefinition(
             TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
             movementPoints: 6, leadership: 4);
-        UnitModifierDefinition discount = DiscountModifier("discount", 10);
+        UnitModifierDefinition discount = TestHelpers.SimpleModifier("discount") with { Effects = TestHelpers.SimpleModifierEffects() with { PurchaseDiscountPercent = 10 } };
         ItemDefinition potionDefinition = Item("potion", new WorldResourceSet(50, 0, 0, 0, 0, 0));
         ItemDefinition crownDefinition = Item("crown", new WorldResourceSet(500, 0, 0, 0, 0, 0));
         ItemDefinition talismanDefinition = Item("talisman", new WorldResourceSet(100, 0, 0, 0, 0, 0)) with

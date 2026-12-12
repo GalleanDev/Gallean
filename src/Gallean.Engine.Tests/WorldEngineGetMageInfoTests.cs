@@ -2,11 +2,6 @@ namespace Gallean.Engine.Tests;
 
 public sealed class WorldEngineGetMageInfoTests
 {
-    private static UnitModifierDefinition DiscountModifier(string id, int percent)
-    {
-        return TestHelpers.SimpleModifier(id) with { Effects = TestHelpers.SimpleModifierEffects() with { PurchaseDiscountPercent = percent } };
-    }
-
     private static WorldSpellDefinition Spell(string id, WorldResourceSet purchaseCost)
     {
         return TestHelpers.SimpleSpellDefinition(new WorldSpellDefinitionId(id), new WorldFogSpellEffect()) with
@@ -14,33 +9,6 @@ public sealed class WorldEngineGetMageInfoTests
             CastingCost = new WorldResourceSet(10, 0, 0, 0, 0, 0),
             PurchaseCost = purchaseCost
         };
-    }
-
-    private static WorldStack StackWithModifiers(
-        WorldUnitId leaderUnitId,
-        WorldPlayerId ownerId,
-        WorldPosition position,
-        UnitDefinition leader,
-        IReadOnlyList<UnitModifierDefinitionId> modifierIds)
-    {
-        WorldUnit leaderUnit = new(
-            leaderUnitId,
-            leader.Id,
-            leader.MaxHitpoints,
-            0,
-            1,
-            [.. modifierIds.Select(UnitModifier.Permanent)],
-            Name: null,
-            IsTypeLocked: false);
-
-        return TestHelpers.SimpleStack(
-            new WorldStackId("stack"),
-            ownerId,
-            position,
-            new UnitGrid<WorldUnit>.Builder()
-                .Place(leaderUnit, GridPosition.FrontBottom, false)
-                .Build(),
-            movementPoints: 6);
     }
 
     [Test]
@@ -51,7 +19,7 @@ public sealed class WorldEngineGetMageInfoTests
         UnitDefinition leaderDefinition = TestHelpers.SimpleLeaderDefinition(
             TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
             movementPoints: 6, leadership: 4);
-        UnitModifierDefinition discount = DiscountModifier("discount", 10);
+        UnitModifierDefinition discount = TestHelpers.SimpleModifier("discount") with { Effects = TestHelpers.SimpleModifierEffects() with { PurchaseDiscountPercent = 10 } };
         WorldSpellDefinition fogSpell = Spell("fog", new WorldResourceSet(200, 0, 0, 0, 0, 0));
         WorldSpellDefinition knownSpell = Spell("known", new WorldResourceSet(100, 0, 0, 0, 0, 0));
         WorldSpellDefinition costlySpell = Spell("costly", new WorldResourceSet(1000, 0, 0, 0, 0, 0));
@@ -62,7 +30,24 @@ public sealed class WorldEngineGetMageInfoTests
             Spellbook = new WorldPlayerSpellbook([], [knownSpell.Id])
         };
 
-        WorldStack stack = StackWithModifiers(new WorldUnitId("leaderUnit"), player.Id, new WorldPosition(4, 4), leaderDefinition, [discount.Id]);
+        WorldUnit leaderUnit = new(
+            new WorldUnitId("leaderUnit"),
+            leaderDefinition.Id,
+            leaderDefinition.MaxHitpoints,
+            0,
+            1,
+            [UnitModifier.Permanent(discount.Id)],
+            Name: null,
+            IsTypeLocked: false);
+
+        WorldStack stack = TestHelpers.SimpleStack(
+            new WorldStackId("stack"),
+            player.Id,
+            new WorldPosition(4, 4),
+            new UnitGrid<WorldUnit>.Builder()
+                .Place(leaderUnit, GridPosition.FrontBottom, false)
+                .Build(),
+            movementPoints: 6);
 
         WorldMageSite site = new(
             new WorldSiteId("site"),
