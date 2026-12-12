@@ -70,6 +70,7 @@ internal sealed partial class WorldRenderComposer(
         List<Highlight> highlights = [];
 
         highlights.AddRange(BuildRiotHighlights(state.Fortifications, fortifications));
+        highlights.AddRange(BuildSabotageHighlights(state.Sites, sites));
 
         if (animation is not (StackBattle or BattleTransition))
         {
@@ -372,6 +373,29 @@ internal sealed partial class WorldRenderComposer(
                 foreach (MapObject item in fortificationObjects)
                 {
                     if (item is Fortification target && target.Footprint == fortification.Footprint)
+                    {
+                        highlights.Add(new Highlight(target, Theme.World.Highlight.RiotColor));
+                    }
+                }
+            }
+        }
+
+        return highlights;
+    }
+
+    private static IReadOnlyList<Highlight> BuildSabotageHighlights(
+        ImmutableSortedDictionary<WorldSiteId, WorldSite> sites,
+        IReadOnlyList<MapObject> siteObjects)
+    {
+        List<Highlight> highlights = [];
+
+        foreach (WorldSite site in sites.Values)
+        {
+            if (site is WorldMarketSite { SabotageTurns: > 0 })
+            {
+                foreach (MapObject item in siteObjects)
+                {
+                    if (item is Site target && target.Footprint == site.Footprint)
                     {
                         highlights.Add(new Highlight(target, Theme.World.Highlight.RiotColor));
                     }

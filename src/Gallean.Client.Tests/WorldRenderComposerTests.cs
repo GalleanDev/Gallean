@@ -5358,4 +5358,87 @@ public sealed class WorldRenderComposerTests
                 Theme.World.Highlight.HostileColor)
         ])));
     }
+
+    [Test]
+    public void SabotageHighlightsTest()
+    {
+        IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder().Build();
+
+        WorldMap map = TestHelpers.SimpleMap(10, 10);
+
+        WorldPlayer human = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Human, map) with
+        {
+            FogOfWar = TestHelpers.BuildFogOfWar([
+                "..........",
+                "..........",
+                "..........",
+                "..........",
+                "..........",
+                "??????????",
+                "??????????",
+                "??????????",
+                "??????????",
+                "??????????"
+            ])
+        };
+
+        WorldMarketSite sabotagedMarket = new(
+            Id: new WorldSiteId("s1"),
+            Footprint: new WorldFootprint(new WorldPosition(0, 0), 3, 3),
+            Variant: new WorldObjectVariant(2),
+            TitleTextId: new ScenarioTextId("Title"),
+            GreetingTextId: new ScenarioTextId("Greeting"),
+            Resources: new WorldResourceSet(500, 0, 0, 100, 0, 0),
+            InfiniteResources: [],
+            VisitorIds: [],
+            AiPriority: 3,
+            SabotageTurns: 2);
+
+        WorldMarketSite openMarket = new(
+            Id: new WorldSiteId("s2"),
+            Footprint: new WorldFootprint(new WorldPosition(5, 0), 3, 3),
+            Variant: new WorldObjectVariant(2),
+            TitleTextId: new ScenarioTextId("Title"),
+            GreetingTextId: new ScenarioTextId("Greeting"),
+            Resources: new WorldResourceSet(500, 0, 0, 100, 0, 0),
+            InfiniteResources: [],
+            VisitorIds: [],
+            AiPriority: 3,
+            SabotageTurns: 0);
+
+        WorldMarketSite foggedSabotagedMarket = new(
+            Id: new WorldSiteId("s3"),
+            Footprint: new WorldFootprint(new WorldPosition(5, 5), 3, 3),
+            Variant: new WorldObjectVariant(2),
+            TitleTextId: new ScenarioTextId("Title"),
+            GreetingTextId: new ScenarioTextId("Greeting"),
+            Resources: new WorldResourceSet(500, 0, 0, 100, 0, 0),
+            InfiniteResources: [],
+            VisitorIds: [],
+            AiPriority: 3,
+            SabotageTurns: 3);
+
+        WorldState state = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(TestHelpers.SimpleLord(human.LordId, human.Race, LordCategory.Warrior))
+            .WithPlayer(human)
+            .WithSite(sabotagedMarket)
+            .WithSite(openMarket)
+            .WithSite(foggedSabotagedMarket)
+            .Build()
+            .State;
+
+        WorldRenderState renderState = Compose(state, definitions, fogEnabled: true, cursor: WorldCursor.Empty);
+
+        Assert.That(renderState.Highlights, Is.EqualTo(new HighlightOverlay(
+        [
+            new Highlight(
+                new Site(
+                    Position: new WorldPosition(2, 2),
+                    Depth: 1422,
+                    Footprint: sabotagedMarket.Footprint,
+                    AssetKey: new AssetAnimationKey.Site(AssetAnimationKey.SiteType.Merchant, 2) { ModId = null }),
+                Theme.World.Highlight.RiotColor)
+        ])));
+    }
 }
