@@ -98,7 +98,7 @@
             </Panel>
             <TextBlock Grid.Row="1"
                        Classes="caption spell-item-name"
-                       Text="{Binding Details.Name}"
+                       local:TextRuns.Spans="{Binding Details.Name}"
                        Foreground="{StaticResource PrimaryTextBrush}"
                        TextAlignment="Center"
                        TextWrapping="Wrap" />
@@ -144,12 +144,12 @@
                   <local:SpriteVisual SpriteKey="{Binding Details.IconKey}" Stretch="Uniform" />
                 </Panel>
                 <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center">
-                  <local:OutlinedTextBlock Text="{Binding Details.Name}" Classes="object-name row" TextWrapping="Wrap" />
+                  <local:OutlinedTextBlock local:TextRuns.Spans="{Binding Details.Name}" Classes="object-name row" TextWrapping="Wrap" />
                   <TextBlock Text="{Binding Details.CategoryText}" Classes="caption" Foreground="{StaticResource SecondaryTextBrush}" />
                 </StackPanel>
               </Grid>
 
-              <TextBlock Text="{Binding Details.Description}"
+              <TextBlock local:TextRuns.Spans="{Binding Details.Description}"
                          Classes="body"
                          Foreground="{StaticResource PrimaryTextBrush}"
                          TextWrapping="Wrap" />

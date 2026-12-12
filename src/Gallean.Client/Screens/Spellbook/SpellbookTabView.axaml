@@ -207,7 +207,7 @@
             </Panel>
             <TextBlock Grid.Row="1"
                        Classes="caption spell-name"
-                       Text="{Binding Details.Name}"
+                       local:TextRuns.Spans="{Binding Details.Name}"
                        Foreground="{StaticResource PrimaryTextBrush}"
                        TextAlignment="Center"
                        TextWrapping="Wrap" />
@@ -259,20 +259,20 @@
                   </Panel>
                 </Border>
                 <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center">
-                  <local:OutlinedTextBlock Text="{Binding Details.Name}" Classes="object-name row" TextWrapping="Wrap" />
+                  <local:OutlinedTextBlock local:TextRuns.Spans="{Binding Details.Name}" Classes="object-name row" TextWrapping="Wrap" />
                   <TextBlock Text="{Binding Details.LevelText}" Classes="caption" Foreground="{StaticResource SecondaryTextBrush}" />
                 </StackPanel>
               </Grid>
 
-              <TextBlock Text="{Binding Details.Description}"
+              <TextBlock local:TextRuns.Spans="{Binding Details.Description}"
                          Classes="body"
                          Foreground="{StaticResource PrimaryTextBrush}"
                          TextWrapping="Wrap" />
-              <TextBlock Text="{Binding Details.EffectText}"
+              <TextBlock local:TextRuns.Spans="{Binding Details.EffectText}"
                          Classes="body"
                          Foreground="{StaticResource AccentBrush}"
                          TextWrapping="Wrap"
-                         IsVisible="{Binding Details.EffectText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                         IsVisible="{Binding Details.EffectText.Text, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
             </StackPanel>
           </local:ModalFrameDecorator>
         </Popup>
