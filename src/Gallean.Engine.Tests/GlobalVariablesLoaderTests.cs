@@ -66,6 +66,9 @@ public sealed class GlobalVariablesLoaderTests
             PoisonStackDamagePercent: 23,
             ReduceDamagePercentLevel1: 24,
             ReduceDamagePercentLevel2: 25,
+            ReduceLevelAttackerExperiencePercent: 40,
+            ReduceLevelKeepTypeUnits: [new Db.Id("g000uu0042"), new Db.Id("g000uu0043")],
+            ReduceLevelPerHitLimit: 41,
             RodCost: new Db.ResourceSet(26, 27, 28, 29, 30, 31),
             ShatterArmorPerHitLimit: 32,
             ShatterAttackCanMiss: true,
@@ -83,6 +86,7 @@ public sealed class GlobalVariablesLoaderTests
         {
             DoppelgangerBlockedUnits = [],
             MaxCustomAttackDamageUnits = [],
+            ReduceLevelKeepTypeUnits = [],
             ScenarioKeyStacks = []
         };
 
@@ -131,6 +135,8 @@ public sealed class GlobalVariablesLoaderTests
             PoisonStackDamagePercent = 23,
             ReduceDamagePercentLevel1 = 24,
             ReduceDamagePercentLevel2 = 25,
+            ReduceLevelAttackerExperiencePercent = 40,
+            ReduceLevelPerHitLimit = 41,
             RodCost = new WorldResourceSet(Gold: 26, DeathMana: 27, RuneMana: 28, LifeMana: 29, InfernalMana: 30, GroveMana: 31),
             ShatterArmorPerHitLimit = 32,
             ShatterAttackCanMiss = true,
@@ -142,5 +148,6 @@ public sealed class GlobalVariablesLoaderTests
             SummonExperienceSource = new SummonExperienceSource.Summoner(Percent: 37, MaxLevel: 38),
             ThiefProtectionCityLevel1 = 39
         }));
+        Assert.That(loaded.ReduceLevelKeepTypeUnits, Is.EqualTo([new UnitDefinitionId("G000UU0042"), new UnitDefinitionId("G000UU0043")]));
     }
 }

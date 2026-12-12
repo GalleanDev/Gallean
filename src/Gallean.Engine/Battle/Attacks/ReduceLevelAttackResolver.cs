@@ -17,7 +17,7 @@ internal sealed class ReduceLevelAttackResolver : BattleAbstractAttackResolver, 
             return BattleCommandError.TargetIncorrect;
         }
 
-        if (GetReducedUnit(context, target) is null)
+        if (GetReducedUnit(state, context, attackerId, target) is null)
         {
             return BattleCommandError.TargetAtMinLevel;
         }
@@ -35,7 +35,7 @@ internal sealed class ReduceLevelAttackResolver : BattleAbstractAttackResolver, 
     {
         BattleUnit target = state.GetUnit(targetId);
 
-        (UnitDefinitionId DefinitionId, int Level)? unit = GetReducedUnit(context, target);
+        (UnitDefinitionId DefinitionId, int Level)? unit = GetReducedUnit(state, context, attackerId, target);
 
         if (unit is not null)
         {
@@ -71,7 +71,11 @@ internal sealed class ReduceLevelAttackResolver : BattleAbstractAttackResolver, 
         return [];
     }
 
-    private static (UnitDefinitionId DefinitionId, int Level)? GetReducedUnit(IEngineContext context, BattleUnit target)
+    private static (UnitDefinitionId DefinitionId, int Level)? GetReducedUnit(
+        BattleState state,
+        IEngineContext context,
+        BattleUnitId attackerId,
+        BattleUnit target)
     {
         if (target.Level <= 1)
         {
@@ -82,10 +86,18 @@ internal sealed class ReduceLevelAttackResolver : BattleAbstractAttackResolver, 
 
         if (target.Level > definition.Level)
         {
-            return (target.DefinitionId, target.Level - 1);
+            int level = BattleUnitExperienceCalculator.GetDrainedLevel(
+                state,
+                context,
+                target.Id,
+                attackerId,
+                context.Globals.ReduceLevelAttackerExperiencePercent,
+                context.Globals.ReduceLevelPerHitLimit);
+
+            return (target.DefinitionId, level);
         }
 
-        if (definition.PreviousUnitId is null)
+        if (definition.PreviousUnitId is null || context.Globals.ReduceLevelKeepTypeUnits.Contains(definition.Id))
         {
             return null;
         }

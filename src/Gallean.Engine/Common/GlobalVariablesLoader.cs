@@ -1,3 +1,5 @@
+using System.Collections.Immutable;
+
 namespace Gallean.Engine;
 
 internal static class GlobalVariablesLoader
@@ -28,6 +30,9 @@ internal static class GlobalVariablesLoader
             PoisonStackDamagePercent = globals.PoisonStackDamagePercent ?? original.PoisonStackDamagePercent,
             ReduceDamagePercentLevel1 = globals.ReduceDamagePercentLevel1 ?? original.ReduceDamagePercentLevel1,
             ReduceDamagePercentLevel2 = globals.ReduceDamagePercentLevel2 ?? original.ReduceDamagePercentLevel2,
+            ReduceLevelAttackerExperiencePercent = globals.ReduceLevelAttackerExperiencePercent ?? original.ReduceLevelAttackerExperiencePercent,
+            ReduceLevelKeepTypeUnits = LoadReduceLevelKeepTypeUnits(globals.ReduceLevelKeepTypeUnits, original.ReduceLevelKeepTypeUnits),
+            ReduceLevelPerHitLimit = globals.ReduceLevelPerHitLimit ?? original.ReduceLevelPerHitLimit,
             RodCost = LoadRodCost(globals.RodCost, original.RodCost),
             ShatterArmorPerHitLimit = globals.ShatterArmorPerHitLimit ?? original.ShatterArmorPerHitLimit,
             ShatterAttackCanMiss = globals.ShatterAttackCanMiss ?? original.ShatterAttackCanMiss,
@@ -88,6 +93,25 @@ internal static class GlobalVariablesLoader
                 WaterLeaderDead: value.WaterLeaderDead,
                 WaterWithAbility: value.WaterWithAbility,
                 WaterOnly: value.WaterOnly);
+        }
+        else
+        {
+            return original;
+        }
+    }
+
+    private static ImmutableArray<UnitDefinitionId> LoadReduceLevelKeepTypeUnits(ImmutableArray<Db.Id>? value, ImmutableArray<UnitDefinitionId> original)
+    {
+        if (value is not null)
+        {
+            ImmutableArray<UnitDefinitionId>.Builder unitIds = ImmutableArray.CreateBuilder<UnitDefinitionId>();
+
+            foreach (Db.Id id in value.Value)
+            {
+                unitIds.Add(new UnitDefinitionId(id.Value));
+            }
+
+            return unitIds.ToImmutable();
         }
         else
         {

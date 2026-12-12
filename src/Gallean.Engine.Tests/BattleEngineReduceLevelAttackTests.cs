@@ -419,4 +419,99 @@ public sealed class BattleEngineReduceLevelAttackTests
                 Outcome = new BattleOutcome(BattleSide.Defender)
             }));
     }
+
+    [Test]
+    public void AttackerExperiencePercentTest()
+    {
+        UnitDefinition attackerDefinition = AttackerDefinition(isInfinite: true) with
+        {
+            ExperienceNextLevel = 5000
+        };
+        UnitDefinition veteranDefinition = TestHelpers.SimpleUnitDefinition("veteran", maxHitpoints: 100, initiative: 50, damage: 10) with
+        {
+            Level = 2,
+            ExperienceNextLevel = 200
+        };
+
+        BattleUnit attacker = new(new BattleUnitId(0), null, attackerDefinition.Id, BattleSide.Attacker, 50, 2101, 0, 1, [], [], null, [], null, false);
+        BattleUnit veteran = new(new BattleUnitId(1), null, veteranDefinition.Id, BattleSide.Defender, 140, 20, 0, 6, [], [], null, [], null, false);
+
+        BattleEngine engine = new TestBattleEngineBuilder()
+            .WithGlobals(new GlobalVariables
+            {
+                BattleInitiativeVariance = 0,
+                BattleDamageVariance = 0,
+                ReduceLevelAttackerExperiencePercent = 20,
+                ReduceLevelPerHitLimit = 5
+            })
+            .WithDefinition(attackerDefinition)
+            .WithDefinition(veteranDefinition)
+            .WithDefinition(VeteranUpgrade())
+            .WithAttacker(attacker, GridPosition.FrontBottom)
+            .WithDefender(veteran, GridPosition.FrontBottom)
+            .Build();
+
+        engine.CheckCommand(new BattleAttackCommand(attacker.Id, new BattleAttackUnitTarget(veteran.Id)),
+        [
+            new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(veteran.Id), [attackerDefinition.Attack.Id]),
+            new BattleUnitAttackedEvent(attacker.Id, veteran.Id, attackerDefinition.Attack.Id),
+            new BattleUnitAttackHitEvent(attacker.Id, veteran.Id, attackerDefinition.Attack.Id, 0),
+            new BattleUnitTransformAppliedEvent(attacker.Id, veteran.Id, BattleTransformType.LevelDrain, veteranDefinition.Id, 3, 110, 110, null),
+            new BattleUnitTurnEndingEvent(attacker.Id),
+            new BattleUnitTurnEndedEvent(attacker.Id),
+            new BattleUnitTurnStartedEvent(new BattleUnitTurn(veteran.Id, BattleUnitTurnType.Normal))
+        ]);
+
+        BattleUnit reduced = veteran with
+        {
+            Hitpoints = 110,
+            Level = 3,
+            StatusEffects = [new BattleTransformStatusEffect(BattleTransformType.LevelDrain, veteranDefinition.Id, 6, [], null)]
+        };
+
+        Assert.That(engine.State, Is.EqualTo(
+            engine.State with
+            {
+                AttackerGrid = new UnitGrid<BattleUnit>.Builder()
+                    .Place(attacker, GridPosition.FrontBottom, false)
+                    .Build(),
+                DefenderGrid = new UnitGrid<BattleUnit>.Builder()
+                    .Place(reduced, GridPosition.FrontBottom, false)
+                    .Build(),
+                CurrentUnitTurn = new BattleUnitTurn(veteran.Id, BattleUnitTurnType.Normal)
+            }));
+    }
+
+    [Test]
+    public void KeepTypeTest()
+    {
+        UnitDefinition attackerDefinition = AttackerDefinition(isInfinite: true);
+        UnitDefinition recruitDefinition = TestHelpers.SimpleUnitDefinition("recruit", maxHitpoints: 60, initiative: 30, damage: 4);
+        UnitDefinition veteranDefinition = TestHelpers.SimpleUnitDefinition("veteran", maxHitpoints: 100, initiative: 50, damage: 10) with
+        {
+            Level = 2,
+            PreviousUnitId = recruitDefinition.Id
+        };
+
+        BattleUnit attacker = TestHelpers.SimpleBattleUnit(new BattleUnitId(0), null, attackerDefinition.Id, BattleSide.Attacker, hitpoints: 50);
+        BattleUnit veteran = new(new BattleUnitId(1), null, veteranDefinition.Id, BattleSide.Defender, 100, 0, 0, 2, [], [], null, [], null, false);
+
+        BattleEngine engine = new TestBattleEngineBuilder()
+            .WithGlobals(new GlobalVariables
+            {
+                BattleInitiativeVariance = 0,
+                BattleDamageVariance = 0,
+                ReduceLevelKeepTypeUnits = [veteranDefinition.Id]
+            })
+            .WithDefinition(attackerDefinition)
+            .WithDefinition(recruitDefinition)
+            .WithDefinition(veteranDefinition)
+            .WithAttacker(attacker, GridPosition.FrontBottom)
+            .WithDefender(veteran, GridPosition.FrontBottom)
+            .Build();
+
+        engine.CheckCommandError(
+            new BattleAttackCommand(attacker.Id, new BattleAttackUnitTarget(veteran.Id)),
+            BattleCommandError.TargetAtMinLevel);
+    }
 }

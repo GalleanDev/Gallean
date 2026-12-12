@@ -187,7 +187,10 @@ public sealed record GlobalVariables
     internal int ReduceDamagePercentLevel1 { get; init; } = 50;
     internal int ReduceDamagePercentLevel2 { get; init; } = 33;
     internal int ReduceInitiativePercent { get; init; } = 50;
+    internal int ReduceLevelAttackerExperiencePercent { get; init; } = 0;
     internal int ReduceLevelEffectDurationTurns { get; init; } = 1;
+    internal ImmutableArray<UnitDefinitionId> ReduceLevelKeepTypeUnits { get; init; } = [];
+    internal int ReduceLevelPerHitLimit { get; init; } = 1;
     internal int ResourceNodeIncome { get; init; } = 50;
     internal int ResurrectionHitpoints { get; init; } = 1;
     internal int RetreatDurationTurns { get; init; } = 1;

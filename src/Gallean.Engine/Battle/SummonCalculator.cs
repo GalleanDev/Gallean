@@ -93,51 +93,14 @@ internal static class SummonCalculator
         return context.Globals.SummonExperienceSource switch
         {
             SummonExperienceSource.Definition => summonDefinition.Level,
-            SummonExperienceSource.Summoner source => GetSummonerExperienceLevel(state, summonerId, summonDefinition, source, context)
+            SummonExperienceSource.Summoner source => BattleUnitExperienceCalculator.GetSummonedLevel(
+                state,
+                context,
+                summonDefinition,
+                summonerId,
+                source.Percent,
+                source.MaxLevel)
         };
-    }
-
-    private static int GetSummonerExperienceLevel(
-        BattleState state,
-        BattleUnitId summonerId,
-        UnitDefinition summonDefinition,
-        SummonExperienceSource.Summoner source,
-        IEngineContext context)
-    {
-        int experience = GetTotalExperience(state, summonerId, context) * source.Percent / 100;
-        int level = summonDefinition.Level;
-        int nextLevel = GetExperienceNextLevel(summonDefinition, level, context);
-
-        while (level < source.MaxLevel && nextLevel > 0 && experience >= nextLevel)
-        {
-            experience -= nextLevel;
-            level++;
-            nextLevel = GetExperienceNextLevel(summonDefinition, level, context);
-        }
-
-        return level;
-    }
-
-    private static int GetTotalExperience(BattleState state, BattleUnitId unitId, IEngineContext context)
-    {
-        BattleUnit unit = state.GetUnit(unitId);
-        UnitDefinition definition = context.Definitions.GetUnit(unit.DefinitionId);
-        UnitExperience experience = context.UnitStats.GetBattleUnitExperience(state, unitId);
-        int total = experience.Current;
-
-        for (int level = definition.Level; level < unit.Level; level++)
-        {
-            total += GetExperienceNextLevel(definition, level, context);
-        }
-
-        return total;
-    }
-
-    private static int GetExperienceNextLevel(UnitDefinition definition, int level, IEngineContext context)
-    {
-        UnitStats stats = UnitStatsCalculator.GetStats(definition, level, [], context.Definitions, context.Globals);
-
-        return stats.ExperienceNextLevel;
     }
 
     private static UnitDefinitionId? SelectSummon(

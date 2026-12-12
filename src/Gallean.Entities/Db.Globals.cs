@@ -1,3 +1,5 @@
+using System.Collections.Immutable;
+
 namespace Gallean.Entities;
 
 public static partial class Db
@@ -23,6 +25,9 @@ public static partial class Db
         int? PoisonStackDamagePercent = null,
         int? ReduceDamagePercentLevel1 = null,
         int? ReduceDamagePercentLevel2 = null,
+        int? ReduceLevelAttackerExperiencePercent = null,
+        ImmutableArray<Id>? ReduceLevelKeepTypeUnits = null,
+        int? ReduceLevelPerHitLimit = null,
         ResourceSet? RodCost = null,
         int? ShatterArmorPerHitLimit = null,
         bool? ShatterAttackCanMiss = null,
