@@ -1541,7 +1541,23 @@ public static class ScenarioLoader
                 .Select(spell => new WorldSpellDefinitionId(spell.SpellId))
                 .ToImmutableSortedSet();
 
-            WorldPlayerBuildings buildings = new(availableBuildings, []);
+            ImmutableSortedSet<WorldPlayerBuildingDefinitionId> acquiredBuildings;
+
+            if (globals.EnableScenarioBuildings)
+            {
+                ILookup<Db.Id, Db.ScenarioBuilding> acquiredBuildingsByGroup =
+                    GetScenarioObjectsLookup(scenarioDb.ScenarioBuildingsByScenarioAndBuildsId, scenarioId);
+
+                acquiredBuildings = acquiredBuildingsByGroup[player.BuildsId]
+                    .Select(building => new WorldPlayerBuildingDefinitionId(building.BuildingId))
+                    .ToImmutableSortedSet();
+            }
+            else
+            {
+                acquiredBuildings = [];
+            }
+
+            WorldPlayerBuildings buildings = new(availableBuildings, acquiredBuildings);
             WorldPlayerSpellbook spellbook = new(availableSpells, knownSpells);
 
             WorldResourceSet resources = ResourceSetCalculator.Add(MapResourceSet(player.Bank), MapResourceSet(player.SpellBank));

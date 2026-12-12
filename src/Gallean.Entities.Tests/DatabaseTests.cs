@@ -135,6 +135,9 @@ public sealed class DatabaseTests
         ScenarioDatabase db = ScenarioDatabaseLoader.Load(GameDataCommon.Path);
 
         Assert.That(FindEmptyTables(db), Is.EqualTo([
+            "ScenarioBuildings",
+            "ScenarioBuildingsByScenario",
+            "ScenarioBuildingsByScenarioAndBuildsId",
             "ScenarioRods",
             "ScenarioRodsByScenario",
             "ScenarioRodsByScenarioAndRodId"

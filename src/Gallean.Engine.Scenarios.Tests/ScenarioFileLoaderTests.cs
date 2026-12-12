@@ -2525,4 +2525,14 @@ public sealed class ScenarioFileLoaderTests
             () => ScenarioFileLoader.Load(stream, TestScenarios.Encoding),
             Throws.TypeOf<InvalidDataException>().With.Message.EqualTo("Site 'S417SI0004' is not supported."));
     }
+
+    [Test]
+    public void LoadSaveBuildingsTest()
+    {
+        ScenarioFile file = ScenarioFileLoader.Load(TestScenarios.GreywaterSiegePath, TestScenarios.Encoding);
+
+        Assert.That(file.Tables.ScenarioBuildings, Is.EqualTo([
+            new Db.ScenarioBuilding(new Db.ScenarioId("S418SC0000"), new Db.Id("S418PB0001"), new Db.Id("G000BB0026"))
+        ]));
+    }
 }

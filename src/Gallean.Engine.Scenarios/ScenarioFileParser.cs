@@ -70,6 +70,7 @@ internal sealed class ScenarioFileParser(ScenarioRecordReader reader, ScenarioFi
     private const int MapBlockByteCount = 128;
 
     private readonly List<Db.ScenarioBag> bags = [];
+    private readonly List<Db.ScenarioBuilding> buildings = [];
     private readonly List<Db.ScenarioCrystal> crystals = [];
     private readonly List<Db.ScenarioEventCondition> eventConditions = [];
     private readonly List<Db.ScenarioEventEffect> eventEffects = [];
@@ -132,6 +133,7 @@ internal sealed class ScenarioFileParser(ScenarioRecordReader reader, ScenarioFi
         return new ScenarioFileTables
         {
             ScenarioBags = bags,
+            ScenarioBuildings = buildings,
             ScenarioCrystals = crystals,
             ScenarioEvents = events,
             ScenarioEventConditions = eventConditions,
@@ -182,7 +184,7 @@ internal sealed class ScenarioFileParser(ScenarioRecordReader reader, ScenarioFi
                 ReadPlayer();
                 break;
             case PlayerBuildingsObject:
-                ReadPlayerBuildings();
+                ReadPlayerBuildings(objectId);
                 break;
             case PlayerKnownSpellsObject:
                 ReadPlayerKnownSpells(objectId);
@@ -451,13 +453,13 @@ internal sealed class ScenarioFileParser(ScenarioRecordReader reader, ScenarioFi
             exchangeMapTurns[2]));
     }
 
-    private void ReadPlayerBuildings()
+    private void ReadPlayerBuildings(Db.Id objectId)
     {
         int count = reader.ReadUnnamedCount(UnnamedCountNameLength);
 
         for (int i = 0; i < count; i++)
         {
-            reader.ReadString("BUILD_ID");
+            buildings.Add(new Db.ScenarioBuilding(scenarioId, objectId, reader.ReadId("BUILD_ID")));
         }
     }
 

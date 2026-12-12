@@ -35,6 +35,7 @@ namespace Gallean.Entities;
 [JsonSerializable(typeof(List<Db.MoveAbility>), TypeInfoPropertyName = "MoveAbilityListInfo")]
 [JsonSerializable(typeof(List<Db.Race>), TypeInfoPropertyName = "RaceListInfo")]
 [JsonSerializable(typeof(List<Db.ScenarioBag>), TypeInfoPropertyName = "ScenarioBagListInfo")]
+[JsonSerializable(typeof(List<Db.ScenarioBuilding>), TypeInfoPropertyName = "ScenarioBuildingListInfo")]
 [JsonSerializable(typeof(List<Db.ScenarioCount>), TypeInfoPropertyName = "ScenarioCountListInfo")]
 [JsonSerializable(typeof(List<Db.ScenarioCrystal>), TypeInfoPropertyName = "ScenarioCrystalListInfo")]
 [JsonSerializable(typeof(List<Db.ScenarioEvent>), TypeInfoPropertyName = "ScenarioEventListInfo")]

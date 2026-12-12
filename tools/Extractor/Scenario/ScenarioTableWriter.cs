@@ -9,6 +9,7 @@ internal static class ScenarioTableWriter
         Directory.CreateDirectory(scenarioDirectory);
 
         Write(scenarioDirectory, "SBag.json", tables.ScenarioBags, ScenarioRowWriter.Write);
+        Write(scenarioDirectory, "Sbuild.json", tables.ScenarioBuildings, ScenarioRowWriter.Write);
         Write(scenarioDirectory, "SCrys.json", tables.ScenarioCrystals, ScenarioRowWriter.Write);
         Write(scenarioDirectory, "SEvCond.json", tables.ScenarioEventConditions, ScenarioRowWriter.Write);
         Write(scenarioDirectory, "SEvEffec.json", tables.ScenarioEventEffects, ScenarioRowWriter.Write);

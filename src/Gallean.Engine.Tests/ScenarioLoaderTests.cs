@@ -4318,4 +4318,110 @@ public sealed class ScenarioLoaderTests
             "S095KC001e Heretic G000UU0072 level 3 hp 85 xp 0 upgrades 2"
         ]));
     }
+
+    [Test]
+    public void BuildingsTest()
+    {
+        ScenarioId scenarioId = new("S201SC0000");
+        Db.ScenarioId dbScenarioId = new("S201SC0000");
+
+        List<Db.ScenarioBuilding> buildings =
+        [
+            new Db.ScenarioBuilding(dbScenarioId, new Db.Id("S201PB0001"), new Db.Id("G000BB0001")),
+            new Db.ScenarioBuilding(dbScenarioId, new Db.Id("S201PB0002"), new Db.Id("G000BB0026"))
+        ];
+
+        ScenarioDatabase prebuiltDb = scenarioDb with
+        {
+            ScenarioBuildingsByScenarioAndBuildsId = new Dictionary<Db.ScenarioId, ILookup<Db.Id, Db.ScenarioBuilding>>
+            {
+                [dbScenarioId] = buildings.ToLookup(row => row.BuildsId)
+            }
+        };
+
+        Scenario scenario = ScenarioLoader.Load(globalDb, prebuiltDb, campaignDb, scenarioId, definitions, globals);
+
+        Assert.That(scenario.State.Players[new WorldPlayerId(2)].Buildings, Is.EqualTo(new WorldPlayerBuildings(
+            [
+                new WorldPlayerBuildingDefinitionId("G000BB0001"),
+                new WorldPlayerBuildingDefinitionId("G000BB0002"),
+                new WorldPlayerBuildingDefinitionId("G000BB0003"),
+                new WorldPlayerBuildingDefinitionId("G000BB0004"),
+                new WorldPlayerBuildingDefinitionId("G000BB0005"),
+                new WorldPlayerBuildingDefinitionId("G000BB0006"),
+                new WorldPlayerBuildingDefinitionId("G000BB0007"),
+                new WorldPlayerBuildingDefinitionId("G000BB0008"),
+                new WorldPlayerBuildingDefinitionId("G000BB0009"),
+                new WorldPlayerBuildingDefinitionId("G000BB0010"),
+                new WorldPlayerBuildingDefinitionId("G000BB0011"),
+                new WorldPlayerBuildingDefinitionId("G000BB0012"),
+                new WorldPlayerBuildingDefinitionId("G000BB0013"),
+                new WorldPlayerBuildingDefinitionId("G000BB0014"),
+                new WorldPlayerBuildingDefinitionId("G000BB0015"),
+                new WorldPlayerBuildingDefinitionId("G000BB0016"),
+                new WorldPlayerBuildingDefinitionId("G000BB0017"),
+                new WorldPlayerBuildingDefinitionId("G000BB0018"),
+                new WorldPlayerBuildingDefinitionId("G000BB0019"),
+                new WorldPlayerBuildingDefinitionId("G000BB0020"),
+                new WorldPlayerBuildingDefinitionId("G000BB0021"),
+                new WorldPlayerBuildingDefinitionId("G000BB0022"),
+                new WorldPlayerBuildingDefinitionId("G000BB0023"),
+                new WorldPlayerBuildingDefinitionId("G000BB0024"),
+                new WorldPlayerBuildingDefinitionId("G000BB0025")
+            ],
+            [])));
+    }
+
+    [Test]
+    public void EnableBuildingsTest()
+    {
+        ScenarioId scenarioId = new("S201SC0000");
+        Db.ScenarioId dbScenarioId = new("S201SC0000");
+
+        List<Db.ScenarioBuilding> buildings =
+        [
+            new Db.ScenarioBuilding(dbScenarioId, new Db.Id("S201PB0001"), new Db.Id("G000BB0001")),
+            new Db.ScenarioBuilding(dbScenarioId, new Db.Id("S201PB0002"), new Db.Id("G000BB0026"))
+        ];
+
+        ScenarioDatabase prebuiltDb = scenarioDb with
+        {
+            ScenarioBuildingsByScenarioAndBuildsId = new Dictionary<Db.ScenarioId, ILookup<Db.Id, Db.ScenarioBuilding>>
+            {
+                [dbScenarioId] = buildings.ToLookup(row => row.BuildsId)
+            }
+        };
+
+        Scenario scenario = ScenarioLoader.Load(globalDb, prebuiltDb, campaignDb, scenarioId, definitions, new GlobalVariables { EnableScenarioBuildings = true });
+
+        Assert.That(scenario.State.Players[new WorldPlayerId(2)].Buildings, Is.EqualTo(new WorldPlayerBuildings(
+            [
+                new WorldPlayerBuildingDefinitionId("G000BB0001"),
+                new WorldPlayerBuildingDefinitionId("G000BB0002"),
+                new WorldPlayerBuildingDefinitionId("G000BB0003"),
+                new WorldPlayerBuildingDefinitionId("G000BB0004"),
+                new WorldPlayerBuildingDefinitionId("G000BB0005"),
+                new WorldPlayerBuildingDefinitionId("G000BB0006"),
+                new WorldPlayerBuildingDefinitionId("G000BB0007"),
+                new WorldPlayerBuildingDefinitionId("G000BB0008"),
+                new WorldPlayerBuildingDefinitionId("G000BB0009"),
+                new WorldPlayerBuildingDefinitionId("G000BB0010"),
+                new WorldPlayerBuildingDefinitionId("G000BB0011"),
+                new WorldPlayerBuildingDefinitionId("G000BB0012"),
+                new WorldPlayerBuildingDefinitionId("G000BB0013"),
+                new WorldPlayerBuildingDefinitionId("G000BB0014"),
+                new WorldPlayerBuildingDefinitionId("G000BB0015"),
+                new WorldPlayerBuildingDefinitionId("G000BB0016"),
+                new WorldPlayerBuildingDefinitionId("G000BB0017"),
+                new WorldPlayerBuildingDefinitionId("G000BB0018"),
+                new WorldPlayerBuildingDefinitionId("G000BB0019"),
+                new WorldPlayerBuildingDefinitionId("G000BB0020"),
+                new WorldPlayerBuildingDefinitionId("G000BB0021"),
+                new WorldPlayerBuildingDefinitionId("G000BB0022"),
+                new WorldPlayerBuildingDefinitionId("G000BB0023"),
+                new WorldPlayerBuildingDefinitionId("G000BB0024"),
+                new WorldPlayerBuildingDefinitionId("G000BB0025")
+            ],
+            [new WorldPlayerBuildingDefinitionId("G000BB0001")])));
+    }
 }

@@ -3,6 +3,7 @@ namespace Gallean.Engine.Scenarios;
 public sealed record ScenarioFileTables
 {
     public IReadOnlyList<Db.ScenarioBag> ScenarioBags { get; init; } = [];
+    public IReadOnlyList<Db.ScenarioBuilding> ScenarioBuildings { get; init; } = [];
     public IReadOnlyList<Db.ScenarioCrystal> ScenarioCrystals { get; init; } = [];
     public IReadOnlyList<Db.ScenarioEvent> ScenarioEvents { get; init; } = [];
     public IReadOnlyList<Db.ScenarioEventCondition> ScenarioEventConditions { get; init; } = [];

@@ -53,6 +53,15 @@ internal static class ScenarioRowWriter
         writer.WriteEndObject();
     }
 
+    public static void Write(Utf8JsonWriter writer, Db.ScenarioBuilding row)
+    {
+        writer.WriteStartObject();
+        writer.WriteString("NO_SCEN", row.ScenarioId.Value);
+        writer.WriteString("BUILDS_ID", row.BuildsId.Value);
+        writer.WriteString("BUILD_ID", row.BuildingId.Value);
+        writer.WriteEndObject();
+    }
+
     public static void Write(Utf8JsonWriter writer, Db.ScenarioCrystal row)
     {
         writer.WriteStartObject();

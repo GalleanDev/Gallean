@@ -6,6 +6,7 @@ public static class ScenarioFileDatabaseLoader
     {
         return ScenarioDatabaseLoader.Create(
             scenarioBagRows: [.. files.SelectMany(file => file.ScenarioBags)],
+            scenarioBuildingRows: [.. files.SelectMany(file => file.ScenarioBuildings)],
             scenarioCountRows: [],
             scenarioCrystalRows: [.. files.SelectMany(file => file.ScenarioCrystals)],
             scenarioEventRows: [.. files.SelectMany(file => file.ScenarioEvents)],
