@@ -42,19 +42,20 @@ internal static class BattleUnitWardCalculator
     public static UnitWard? FindBlockingWard(
         BattleUnit target,
         UnitAttackDefinition attack,
+        UnitAttackStats attackStats,
         IGameDefinitionProvider definitions,
         GlobalVariables globals)
     {
         ImmutableArray<UnitWard> wards = GetWards(target, definitions, globals);
         UnitWard? ward;
 
-        ward = FindWardByCategory(wards, attack, UnitWardCategory.Always);
+        ward = FindWardByCategory(wards, attack, attackStats, UnitWardCategory.Always);
         if (ward is not null)
         {
             return ward;
         }
 
-        ward = FindWardByCategory(wards, attack, UnitWardCategory.Once);
+        ward = FindWardByCategory(wards, attack, attackStats, UnitWardCategory.Once);
         if (ward is not null)
         {
             return ward;
@@ -100,11 +101,15 @@ internal static class BattleUnitWardCalculator
                modifier.Effects.Armor == default;
     }
 
-    private static UnitWard? FindWardByCategory(ImmutableArray<UnitWard> wards, UnitAttackDefinition attack, UnitWardCategory category)
+    private static UnitWard? FindWardByCategory(
+        ImmutableArray<UnitWard> wards,
+        UnitAttackDefinition attack,
+        UnitAttackStats attackStats,
+        UnitWardCategory category)
     {
         foreach (UnitWard ward in wards)
         {
-            if (ward.Category == category && BlocksAttack(ward, attack))
+            if (ward.Category == category && BlocksAttack(ward, attack, attackStats))
             {
                 return ward;
             }
@@ -113,12 +118,12 @@ internal static class BattleUnitWardCalculator
         return null;
     }
 
-    private static bool BlocksAttack(UnitWard ward, UnitAttackDefinition attack)
+    private static bool BlocksAttack(UnitWard ward, UnitAttackDefinition attack, UnitAttackStats attackStats)
     {
         return ward switch
         {
             UnitAttackClassWard classWard => classWard.AttackType == attack.Type,
-            UnitAttackSourceWard sourceWard => sourceWard.Source == attack.Source
+            UnitAttackSourceWard sourceWard => sourceWard.Source == attackStats.Source
         };
     }
 }

@@ -48,7 +48,7 @@ internal abstract class BattleAbstractAttackResolver : IBattleAttackResolver
 
             if (info.IsWardable)
             {
-                ward = BattleUnitWardCalculator.FindBlockingWard(targetUnit, attack, context.Definitions, context.Globals);
+                ward = BattleUnitWardCalculator.FindBlockingWard(targetUnit, attack, attackStats, context.Definitions, context.Globals);
             }
             else
             {

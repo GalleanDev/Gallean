@@ -26,12 +26,12 @@ internal sealed class DoppelgangerAttackResolver : IBattleAttackResolver, IStati
             return BattleAttackResult.Fail(BattleCommandError.TargetDead);
         }
 
-        if (!CanTransformInto(context, targetUnit, attack))
+        if (!CanTransformInto(context, targetUnit, attack, attackStats))
         {
             return BattleAttackResult.Fail(BattleCommandError.DoppelgangerTargetInvalid);
         }
 
-        UnitWard? ward = BattleUnitWardCalculator.FindBlockingWard(targetUnit, attack, context.Definitions, context.Globals);
+        UnitWard? ward = BattleUnitWardCalculator.FindBlockingWard(targetUnit, attack, attackStats, context.Definitions, context.Globals);
 
         if (ward is null)
         {
@@ -90,11 +90,13 @@ internal sealed class DoppelgangerAttackResolver : IBattleAttackResolver, IStati
         BattleUnitId attackerId,
         UnitAttackDefinition attack)
     {
+        UnitAttackStats attackStats = context.UnitStats.GetBattleAttackStats(state, attackerId, attack);
+
         foreach (BattleUnitId unitId in state.GetAllUnitIds())
         {
             BattleUnit unit = state.GetUnit(unitId);
 
-            if (unit.IsActive() && CanTransformInto(context, unit, attack))
+            if (unit.IsActive() && CanTransformInto(context, unit, attack, attackStats))
             {
                 return false;
             }
@@ -128,7 +130,7 @@ internal sealed class DoppelgangerAttackResolver : IBattleAttackResolver, IStati
         }
     }
 
-    private static bool CanTransformInto(IEngineContext context, BattleUnit target, UnitAttackDefinition attack)
+    private static bool CanTransformInto(IEngineContext context, BattleUnit target, UnitAttackDefinition attack, UnitAttackStats attackStats)
     {
         UnitDefinition targetDefinition = context.Definitions.GetUnit(target.DefinitionId);
 
@@ -137,7 +139,7 @@ internal sealed class DoppelgangerAttackResolver : IBattleAttackResolver, IStati
             return false;
         }
 
-        UnitWard? blockingWard = BattleUnitWardCalculator.FindBlockingWard(target, attack, context.Definitions, context.Globals);
+        UnitWard? blockingWard = BattleUnitWardCalculator.FindBlockingWard(target, attack, attackStats, context.Definitions, context.Globals);
         bool isImmune = blockingWard is not null && blockingWard.Category == UnitWardCategory.Always;
 
         return !targetDefinition.IsLarge &&

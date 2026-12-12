@@ -155,6 +155,13 @@ internal static partial class ItemStatRowBuilder
             yield return CreateRow(IconMoniker.ReduceLevel, reduceLevel);
         }
 
+        if (modifier.Effects.AttackSource is not null)
+        {
+            UnitAttackSourceViewModel source = UnitAttackSourceViewModel.Create(modifier.Effects.AttackSource.Value, definitions, texts);
+
+            yield return CreateRow(source.Icon, Tr("Attack source: {0}", source.Text));
+        }
+
         if (modifier.Effects.FastRetreat)
         {
             yield return CreateRow(IconMoniker.Retreat, Tr("Instant retreat"));

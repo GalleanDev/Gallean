@@ -13,6 +13,7 @@ public static partial class Db
         [property: JsonPropertyName("IMMUNITYC")] AttackType? ImmunityClass = null,
         [property: JsonPropertyName("IMMUNECATC")] ImmunityType? ImmunityClassType = null,
         [property: JsonPropertyName("CRIT_DAM")] int? CriticalHitDamage = null,
-        [property: JsonPropertyName("CRIT_POWER")] int? CriticalHitPower = null
+        [property: JsonPropertyName("CRIT_POWER")] int? CriticalHitPower = null,
+        [property: JsonPropertyName("SOURCE")] int? AttackSource = null
     );
 }

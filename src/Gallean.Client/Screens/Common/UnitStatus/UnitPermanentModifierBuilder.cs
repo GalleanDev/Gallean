@@ -251,6 +251,7 @@ internal static class UnitPermanentModifierBuilder
                 ReduceLevelExperience = 0,
                 ReduceLevelCount = 0,
                 ReduceLevelResistancePercent = 0,
+                AttackSource = null,
                 FastRetreat = false,
                 PurchaseDiscountPercent = 0,
                 LeaderAbilities = LeaderAbility.None,

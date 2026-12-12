@@ -483,4 +483,66 @@ public sealed class BattleEngineWardTests
                 CurrentRound = BattleRound.Normal(1)
             }));
     }
+
+    [Test]
+    public void AttackSourceModifierTest()
+    {
+        UnitWard ward = new UnitAttackSourceWard(UnitAttackSource.Fire, UnitWardCategory.Once);
+        UnitModifierDefinition modifier = TestHelpers.SimpleModifier("fire") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with { AttackSource = UnitAttackSource.Fire }
+        };
+        UnitDefinition attackerDefinition = TestHelpers.SimpleUnitDefinition("attacker", maxHitpoints: 10, initiative: 50, damage: 5) with
+        {
+            Attack = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("sword"), initiative: 50, damage: 5, accuracy: 100, reach: UnitAttackReach.Any)
+        };
+        UnitDefinition defenderDefinition = TestHelpers.SimpleUnitDefinition("defender", maxHitpoints: 10, initiative: 40, damage: 5) with
+        {
+            Wards = [ward]
+        };
+
+        BattleUnit attacker = TestHelpers.SimpleBattleUnit(new BattleUnitId(0), null, attackerDefinition.Id, BattleSide.Attacker, hitpoints: 10) with
+        {
+            Modifiers = [UnitModifier.Permanent(modifier.Id)]
+        };
+
+        BattleUnit defender = TestHelpers.SimpleBattleUnit(new BattleUnitId(1), null, defenderDefinition.Id, BattleSide.Defender, hitpoints: 10);
+
+        BattleEngine engine = new TestBattleEngineBuilder()
+            .WithDefinition(attackerDefinition)
+            .WithDefinition(defenderDefinition)
+            .WithDefinition(modifier)
+            .WithAttacker(attacker, new GridPosition(0, 0))
+            .WithDefender(defender, new GridPosition(0, 0))
+            .Build();
+
+        engine.CheckCommand(
+            new BattleAttackCommand(new BattleUnitId(0), new BattleAttackUnitTarget(new BattleUnitId(1))),
+            [
+                new BattleUnitAttackEvent(new BattleUnitId(0), new BattleAttackUnitTarget(new BattleUnitId(1)), [new UnitAttackDefinitionId("sword")]),
+                new BattleUnitAttackedEvent(new BattleUnitId(0), new BattleUnitId(1), new UnitAttackDefinitionId("sword")),
+                new BattleUnitAttackBlockedEvent(new BattleUnitId(0), new BattleUnitId(1), new UnitAttackDefinitionId("sword"), ward),
+                new BattleUnitWardConsumedEvent(new BattleUnitId(1), ward),
+                new BattleUnitTurnEndingEvent(new BattleUnitId(0)),
+                new BattleUnitTurnEndedEvent(new BattleUnitId(0)),
+                new BattleUnitTurnStartedEvent(new BattleUnitTurn(new BattleUnitId(1), BattleUnitTurnType.Normal))
+            ]);
+
+        UnitGrid<BattleUnit> expectedAttackerGrid = new UnitGrid<BattleUnit>.Builder()
+            .Place(attacker, new GridPosition(0, 0), false)
+            .Build();
+
+        UnitGrid<BattleUnit> expectedDefenderGrid = new UnitGrid<BattleUnit>.Builder()
+            .Place(defender with { ConsumedWards = [ward] }, new GridPosition(0, 0), false)
+            .Build();
+
+        Assert.That(engine.State, Is.EqualTo(
+            engine.State with
+            {
+                AttackerGrid = expectedAttackerGrid,
+                DefenderGrid = expectedDefenderGrid,
+                CurrentUnitTurn = new BattleUnitTurn(new BattleUnitId(1), BattleUnitTurnType.Normal),
+                CurrentRound = BattleRound.Normal(1)
+            }));
+    }
 }

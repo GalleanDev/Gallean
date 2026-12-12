@@ -89,8 +89,13 @@ internal sealed partial class BattleAiPlanner
 
         private static UtilityScore.Consideration Valuable(Context context, BattleUnit target)
         {
-            UnitWard? ward = BattleUnitWardCalculator.FindBlockingWard(target, context.Attack, context.EngineContext.Definitions, context.EngineContext.Globals);
             UnitAttackStats attackStats = context.EngineContext.UnitStats.GetBattleAttackStats(context.State, context.Unit.Id, context.Attack);
+            UnitWard? ward = BattleUnitWardCalculator.FindBlockingWard(
+                target,
+                context.Attack,
+                attackStats,
+                context.EngineContext.Definitions,
+                context.EngineContext.Globals);
             int hitpoints = BattleAiStatCalculator.GetEffectiveHitpoints(context.EngineContext, context.State, target);
             bool isLethal = ward is null && attackStats.Damage >= hitpoints;
             UnitDefinition targetDefinition = context.EngineContext.Definitions.GetUnit(target.DefinitionId);
@@ -101,7 +106,13 @@ internal sealed partial class BattleAiPlanner
 
         private static UtilityScore.Consideration Unwarded(Context context, BattleUnit target)
         {
-            UnitWard? ward = BattleUnitWardCalculator.FindBlockingWard(target, context.Attack, context.EngineContext.Definitions, context.EngineContext.Globals);
+            UnitAttackStats attackStats = context.EngineContext.UnitStats.GetBattleAttackStats(context.State, context.Unit.Id, context.Attack);
+            UnitWard? ward = BattleUnitWardCalculator.FindBlockingWard(
+                target,
+                context.Attack,
+                attackStats,
+                context.EngineContext.Definitions,
+                context.EngineContext.Globals);
 
             if (ward is not null)
             {

@@ -29,6 +29,7 @@ public static partial class Db
         CriticalHitPower = 23,
         ReduceLevelExperience = 24,
         ReduceLevelCount = 25,
-        ReduceLevelResistance = 26
+        ReduceLevelResistance = 26,
+        AttackSource = 27
     }
 }

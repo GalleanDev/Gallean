@@ -93,6 +93,13 @@ internal static class UnitModifierFormatter
             yield return reduceLevel;
         }
 
+        if (modifier.Effects.AttackSource is not null)
+        {
+            string source = UnitAttackFormatter.FormatSource(modifier.Effects.AttackSource.Value, definitions, texts);
+
+            yield return Tr("Attack source: {0}", source);
+        }
+
         if (modifier.Effects.FastRetreat)
         {
             yield return Tr("Instant retreat");

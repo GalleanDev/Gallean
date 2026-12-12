@@ -108,6 +108,7 @@ public sealed class WorldEngineBoostPotionTests
             ExperienceNextLevel: 1000)));
 
         Assert.That(context.UnitStats.GetWorldAttackStats(boosted, soldierDefinition.Attack), Is.EqualTo(new UnitAttackStats(
+            Source: UnitAttackSource.Weapon,
             Accuracy: 100,
             AccuracyReductionPerTarget: 0,
             Damage: 13,
@@ -259,6 +260,7 @@ public sealed class WorldEngineBoostPotionTests
             ExperienceNextLevel: 1000)));
 
         Assert.That(context.UnitStats.GetWorldAttackStats(soldier, soldierDefinition.Attack), Is.EqualTo(new UnitAttackStats(
+            Source: UnitAttackSource.Weapon,
             Accuracy: 100,
             AccuracyReductionPerTarget: 0,
             Damage: 11,

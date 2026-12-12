@@ -128,6 +128,7 @@ internal static class UnitAttackStatsCalculator
         int maxDamage = GetMaxDamage(definition, globals);
 
         return new UnitAttackStats(
+            GetSource(attack, effects),
             Math.Min(accuracy, globals.MaxAttackAccuracy),
             GetAccuracyReductionPerTarget(definition, definitions, globals),
             Math.Min(damage, maxDamage),
@@ -140,6 +141,18 @@ internal static class UnitAttackStatsCalculator
             GetCriticalHitDamagePercent(attack, abilities, effects, globals),
             GetCriticalHitAccuracy(attack, abilities, effects, globals),
             1.0);
+    }
+
+    private static UnitAttackSource GetSource(UnitAttackDefinition attack, ImmutableArray<UnitModifierEffects> effects)
+    {
+        UnitAttackSource source = attack.Source;
+
+        foreach (UnitModifierEffects modifierEffects in effects)
+        {
+            source = modifierEffects.AttackSource ?? source;
+        }
+
+        return source;
     }
 
     private static int GetAttackDrainPercent(UnitAttackDefinition attack, GlobalVariables globals)

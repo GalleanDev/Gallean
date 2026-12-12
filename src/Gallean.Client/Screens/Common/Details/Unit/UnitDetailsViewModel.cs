@@ -360,7 +360,7 @@ internal sealed record UnitDetailsViewModel(
         {
             secondaryAttack = new UnitAttackViewModel(
                 FormatSecondaryAttack(secondaryAttackDetails),
-                UnitAttackSourceViewModel.Create(secondaryAttackDetails.Attack.Source, definitions, texts),
+                UnitAttackSourceViewModel.Create(secondaryAttackDetails.Stats.Source, definitions, texts),
                 false,
                 CreateDrain(secondaryAttackDetails),
                 null);
@@ -384,7 +384,7 @@ internal sealed record UnitDetailsViewModel(
 
             alternativeAttack = new UnitAttackViewModel(
                 Tr("or {0}", alternativeAttackName.Text),
-                UnitAttackSourceViewModel.Create(alternativeAttackDetails.Attack.Source, definitions, texts),
+                UnitAttackSourceViewModel.Create(alternativeAttackDetails.Stats.Source, definitions, texts),
                 false,
                 CreateDrain(alternativeAttackDetails),
                 CreateCriticalHit(alternativeAttackDetails));
@@ -442,7 +442,7 @@ internal sealed record UnitDetailsViewModel(
 
         GlobalText description = texts.GetGlobalText(definition.DescriptionTextId);
         GlobalText attackName = texts.GetGlobalText(attackDetails.Attack.NameTextId);
-        UnitAttackSourceViewModel attackSourceViewModel = UnitAttackSourceViewModel.Create(attackDetails.Attack.Source, definitions, texts);
+        UnitAttackSourceViewModel attackSourceViewModel = UnitAttackSourceViewModel.Create(attackDetails.Stats.Source, definitions, texts);
         UnitAttackViewModel attackViewModel = new(attackName.Text, attackSourceViewModel, definition.AttacksTwice, CreateDrain(attackDetails), CreateCriticalHit(attackDetails));
 
         return new UnitDetailsViewModel(

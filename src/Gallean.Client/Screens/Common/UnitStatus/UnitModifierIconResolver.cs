@@ -68,6 +68,10 @@ internal static class UnitModifierIconResolver
         {
             return IconMoniker.ReduceLevel;
         }
+        else if (modifier.Effects.AttackSource is not null)
+        {
+            return IconMoniker.Damage;
+        }
         else if (HasValue(modifier.Effects.Initiative))
         {
             return IconMoniker.Initiative;

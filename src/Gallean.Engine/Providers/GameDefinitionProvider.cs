@@ -464,7 +464,8 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
                 effect.ImmunityClass,
                 effect.ImmunityClassType,
                 effect.CriticalHitDamage,
-                effect.CriticalHitPower));
+                effect.CriticalHitPower,
+                effect.AttackSource));
         }
 
         return new UnitModifierConditionalEffects(conditions, CreateUnitModifierEffects(globalDb, items));
@@ -499,7 +500,8 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
             Db.UnitModifierItemType.CriticalHitPower => true,
             Db.UnitModifierItemType.ReduceLevelExperience => true,
             Db.UnitModifierItemType.ReduceLevelCount => true,
-            Db.UnitModifierItemType.ReduceLevelResistance => true
+            Db.UnitModifierItemType.ReduceLevelResistance => true,
+            Db.UnitModifierItemType.AttackSource => true
         };
     }
 
@@ -561,6 +563,7 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
             ReduceLevelExperience: 0,
             ReduceLevelCount: 0,
             ReduceLevelResistancePercent: 0,
+            AttackSource: null,
             FastRetreat: false,
             PurchaseDiscountPercent: 0,
             LeaderAbilities: LeaderAbility.None,
@@ -595,7 +598,8 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
                 Db.UnitModifierItemType.CriticalHitPower => effects with { CriticalHitAccuracy = effects.CriticalHitAccuracy + (item.Number ?? 0) },
                 Db.UnitModifierItemType.ReduceLevelExperience => effects with { ReduceLevelExperience = effects.ReduceLevelExperience + (item.Number ?? 0) },
                 Db.UnitModifierItemType.ReduceLevelCount => effects with { ReduceLevelCount = effects.ReduceLevelCount + (item.Number ?? 0) },
-                Db.UnitModifierItemType.ReduceLevelResistance => effects with { ReduceLevelResistancePercent = effects.ReduceLevelResistancePercent + (item.Percent ?? 0) }
+                Db.UnitModifierItemType.ReduceLevelResistance => effects with { ReduceLevelResistancePercent = effects.ReduceLevelResistancePercent + (item.Percent ?? 0) },
+                Db.UnitModifierItemType.AttackSource => SetAttackSource(globalDb, effects, item)
             };
         }
 
@@ -665,6 +669,18 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
                 ConvertWardCategory(item.ImmunityType.Value));
 
             return effects with { Wards = effects.Wards.Add(ward) };
+        }
+
+        static UnitModifierEffects SetAttackSource(GlobalDatabase globalDb, UnitModifierEffects effects, Db.UnitModifierItem item)
+        {
+            if (item.AttackSource is null)
+            {
+                throw new InvalidDataException("Unit modifier attack source is missing.");
+            }
+
+            Db.AttackSource source = globalDb.AttackSources[item.AttackSource.Value];
+
+            return effects with { AttackSource = new UnitAttackSource(source.Id) };
         }
 
         static UnitModifierEffects AddClassWard(UnitModifierEffects effects, Db.UnitModifierItem item)

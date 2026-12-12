@@ -23,6 +23,7 @@ public sealed record UnitModifierEffects(
     int ReduceLevelExperience,
     int ReduceLevelCount,
     int ReduceLevelResistancePercent,
+    UnitAttackSource? AttackSource,
     bool FastRetreat,
     int PurchaseDiscountPercent,
     LeaderAbility LeaderAbilities,
