@@ -224,4 +224,46 @@ public sealed class WorldBattleUnitUpgradeResolverTests
         BattleUnit unit = TestHelpers.SimpleBattleUnit(new BattleUnitId(0), null, guardianDefinition.Id, BattleSide.Defender, hitpoints: 10);
         Assert.That(resolver.UpgradeUnit(unit), Is.Null);
     }
+
+    [Test]
+    public void NativeModifiersTest()
+    {
+        UnitModifierDefinition squireModifier = TestHelpers.SimpleModifier("squire-native") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with { Hitpoints = new UnitStatModifier(5, 0) }
+        };
+        UnitModifierDefinition knightModifier = TestHelpers.SimpleModifier("knight-native") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with { Hitpoints = new UnitStatModifier(10, 0) }
+        };
+
+        UnitDefinition squireDefinition = TestHelpers.SimpleUnitDefinition("squire", maxHitpoints: 10, initiative: 50, damage: 5) with
+        {
+            NativeModifierIds = [squireModifier.Id]
+        };
+        UnitDefinition knightDefinition = TestHelpers.SimpleUnitDefinition("knight", maxHitpoints: 20, initiative: 60, damage: 10) with
+        {
+            NativeModifierIds = [knightModifier.Id]
+        };
+        WorldPlayer human = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, TestHelpers.SimpleMap(1, 1));
+
+        IEngineContext context = new TestWorldEngineBuilder()
+            .WithMap(TestHelpers.SimpleMap(1, 1))
+            .WithDefinition(squireDefinition)
+            .WithDefinition(knightDefinition)
+            .WithDefinition(squireModifier)
+            .WithDefinition(knightModifier)
+            .WithUnitUpgrade(new UnitUpgradeDefinition(squireDefinition.Id, knightDefinition.Id, RequiredBuildingId: null))
+            .WithDefinition(TestHelpers.SimpleLord(human.LordId, human.Race, LordCategory.Warrior))
+            .WithPlayer(human)
+            .BuildContext();
+
+        WorldBattleUnitUpgradeResolver resolver = new(new WorldPlayerBuildings([], []), new WorldPlayerBuildings([], []), context);
+
+        BattleUnit unit = TestHelpers.SimpleBattleUnit(new BattleUnitId(0), null, squireDefinition.Id, BattleSide.Attacker, hitpoints: 15) with
+        {
+            Modifiers = [UnitModifier.Native(squireModifier.Id)]
+        };
+        Assert.That(resolver.UpgradeUnit(unit), Is.EqualTo(new BattleUnitUpgrade(knightDefinition.Id, 1, 30, 30)));
+    }
 }

@@ -4,6 +4,7 @@ internal partial class BattleEngine
 {
     BattleState IBattleEventVisitor<BattleState, BattleState>.Visit(BattleUnitSummonedEvent ev, BattleState state)
     {
+        UnitDefinition definition = Context.Definitions.GetUnit(ev.DefinitionId);
         BattleUnit summon = new(
             ev.UnitId,
             null,
@@ -13,7 +14,7 @@ internal partial class BattleEngine
             0,
             0,
             ev.Level,
-            [],
+            UnitNativeModifierCalculator.GetModifiers(definition, []),
             [],
             ev.SummonerId,
             [],
@@ -25,10 +26,8 @@ internal partial class BattleEngine
             Wards = BattleUnitWardCalculator.GetInitialWards(summon, Context.Definitions)
         };
 
-        bool isLarge = Context.Definitions.GetUnit(ev.DefinitionId).IsLarge;
-
         UnitGrid<BattleUnit> grid = new UnitGrid<BattleUnit>.Builder(state.GetGrid(ev.Side))
-            .PlaceOverlay(summon, ev.Position, isLarge)
+            .PlaceOverlay(summon, ev.Position, definition.IsLarge)
             .Build();
 
         if (ev.Side == BattleSide.Attacker)

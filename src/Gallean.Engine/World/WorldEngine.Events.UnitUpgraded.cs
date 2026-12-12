@@ -15,6 +15,8 @@ internal partial class WorldEngine
             Experience = 0
         });
 
-        return WorldUnitGroupCalculator.WithUnits(state, ev.Group, updatedUnits);
+        WorldState updatedState = WorldUnitGroupCalculator.WithUnits(state, ev.Group, updatedUnits);
+
+        return UnitNativeModifierCalculator.UpdateUnitModifiers(updatedState, Context.Definitions);
     }
 }

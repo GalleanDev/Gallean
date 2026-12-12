@@ -513,4 +513,106 @@ public sealed class WorldEngineTests
 
         Assert.That(engine.State, Is.SameAs(initialState));
     }
+
+    [Test]
+    public void ResumeGameNativeModifiersTest()
+    {
+        WorldMap map = TestHelpers.BuildMap([
+            ".^^^^^^",
+            "^^^^^^^",
+            "^^^^^^^",
+            "^^^^^^^",
+            "^^^^..."
+        ]);
+
+        UnitModifierDefinition leaderModifier = TestHelpers.SimpleModifier("leader-native");
+        UnitModifierDefinition soldierModifier = TestHelpers.SimpleModifier("soldier-native");
+        UnitModifierDefinition staleModifier = TestHelpers.SimpleModifier("stale-native");
+        UnitModifierDefinition potionModifier = TestHelpers.SimpleModifier("potion");
+
+        UnitDefinition leader = TestHelpers.SimpleLeaderDefinition(
+            TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
+            movementPoints: 4, leadership: 6) with
+        {
+            NativeModifierIds = [leaderModifier.Id]
+        };
+        UnitDefinition soldier = TestHelpers.SimpleUnitDefinition("soldier", maxHitpoints: 50, initiative: 40, damage: 5) with
+        {
+            NativeModifierIds = [soldierModifier.Id]
+        };
+        UnitDefinition militia = TestHelpers.SimpleUnitDefinition("militia", maxHitpoints: 30, initiative: 30, damage: 5);
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map);
+
+        WorldUnit stackLeader = TestHelpers.SimpleUnit(new WorldUnitId("leader"), leader);
+        WorldUnit stackSoldier = TestHelpers.SimpleUnit(new WorldUnitId("soldier"), soldier) with
+        {
+            Modifiers = [UnitModifier.Native(staleModifier.Id), UnitModifier.Permanent(potionModifier.Id)]
+        };
+        WorldUnit garrisonSoldier = TestHelpers.SimpleUnit(new WorldUnitId("garrisonSoldier"), soldier) with
+        {
+            Modifiers = [UnitModifier.Permanent(potionModifier.Id), UnitModifier.Native(soldierModifier.Id)]
+        };
+        WorldUnit garrisonMilitia = TestHelpers.SimpleUnit(new WorldUnitId("garrisonMilitia"), militia) with
+        {
+            Modifiers = [UnitModifier.Native(staleModifier.Id)]
+        };
+
+        WorldStack stack = TestHelpers.SimpleStack(
+            new WorldStackId("Stack"),
+            player.Id,
+            new WorldPosition(0, 0),
+            new UnitGrid<WorldUnit>.Builder()
+                .Place(stackLeader, GridPosition.FrontBottom, false)
+                .Place(stackSoldier, GridPosition.FrontTop, false)
+                .Build(),
+            movementPoints: 4);
+        WorldCapital capital = TestHelpers.SimpleCapital(
+            new WorldFortificationId("cap"),
+            player.Id,
+            new WorldPosition(4, 4),
+            new UnitGrid<WorldUnit>.Builder()
+                .Place(garrisonSoldier, GridPosition.FrontBottom, false)
+                .Place(garrisonMilitia, GridPosition.FrontTop, false)
+                .Build());
+
+        WorldEngine engine = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(leader)
+            .WithDefinition(soldier)
+            .WithDefinition(militia)
+            .WithDefinition(leaderModifier)
+            .WithDefinition(soldierModifier)
+            .WithDefinition(staleModifier)
+            .WithDefinition(potionModifier)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithStack(stack)
+            .WithCapital(capital)
+            .Build();
+
+        WorldState initialState = engine.State;
+
+        engine.CheckCommand(new WorldResumeGameCommand(), [
+            new WorldGameResumedEvent(player.Id)
+        ]);
+
+        Assert.That(engine.State, Is.EqualTo(initialState with
+        {
+            Stacks = initialState.Stacks.SetItem(stack.Id, stack with
+            {
+                Units = new UnitGrid<WorldUnit>.Builder()
+                    .Place(stackLeader with { Modifiers = [UnitModifier.Native(leaderModifier.Id)] }, GridPosition.FrontBottom, false)
+                    .Place(stackSoldier with { Modifiers = [UnitModifier.Native(soldierModifier.Id), UnitModifier.Permanent(potionModifier.Id)] }, GridPosition.FrontTop, false)
+                    .Build()
+            }),
+            Fortifications = initialState.Fortifications.SetItem(capital.Id, capital with
+            {
+                Garrison = new UnitGrid<WorldUnit>.Builder()
+                    .Place(garrisonSoldier with { Modifiers = [UnitModifier.Native(soldierModifier.Id), UnitModifier.Permanent(potionModifier.Id)] }, GridPosition.FrontBottom, false)
+                    .Place(garrisonMilitia with { Modifiers = [] }, GridPosition.FrontTop, false)
+                    .Build()
+            })
+        }));
+    }
 }

@@ -887,4 +887,90 @@ public sealed class BattleEngineTransformOtherAttackTests
             new BattleAttackCommand(attacker.Id, new BattleAttackUnitTarget(defender.Id)),
             BattleCommandError.TargetIncorrect);
     }
+
+    [Test]
+    public void NativeModifiersTest()
+    {
+        UnitModifierDefinition defenderModifier = TestHelpers.SimpleModifier("defender-native") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with { Hitpoints = new UnitStatModifier(20, 0) }
+        };
+        UnitModifierDefinition transformedModifier = TestHelpers.SimpleModifier("transformed-native") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with { Hitpoints = new UnitStatModifier(7, 0) }
+        };
+        UnitModifierDefinition potionModifier = TestHelpers.SimpleModifier("potion");
+
+        UnitDefinition transformedDefinition = TestHelpers.SimpleUnitDefinition("transformed", maxHitpoints: 50, initiative: 40, damage: 2) with
+        {
+            NativeModifierIds = [transformedModifier.Id]
+        };
+        UnitDefinition attackerDefinition = TransformAttackerDefinition(true, [transformedDefinition.Id]);
+        UnitDefinition defenderDefinition = TestHelpers.SimpleUnitDefinition("defender", maxHitpoints: 100, initiative: 40, damage: 5) with
+        {
+            NativeModifierIds = [defenderModifier.Id]
+        };
+
+        BattleUnit attacker = TestHelpers.SimpleBattleUnit(new BattleUnitId(0), null, attackerDefinition.Id, BattleSide.Attacker, hitpoints: 10);
+        BattleUnit defender = TestHelpers.SimpleBattleUnit(new BattleUnitId(1), null, defenderDefinition.Id, BattleSide.Defender, hitpoints: 80) with
+        {
+            Modifiers = [UnitModifier.Native(defenderModifier.Id), UnitModifier.Permanent(potionModifier.Id)]
+        };
+
+        BattleEngine engine = new TestBattleEngineBuilder()
+            .WithDefinition(attackerDefinition)
+            .WithDefinition(defenderDefinition)
+            .WithDefinition(transformedDefinition)
+            .WithDefinition(defenderModifier)
+            .WithDefinition(transformedModifier)
+            .WithDefinition(potionModifier)
+            .WithAttacker(attacker, GridPosition.FrontBottom)
+            .WithDefender(defender, GridPosition.FrontBottom)
+            .WithRandom(new TestSequenceRandomProvider(1, 1, 2, 1, 1, 2))
+            .Build();
+
+        engine.CheckCommand(new BattleAttackCommand(attacker.Id, new BattleAttackUnitTarget(defender.Id)),
+        [
+            new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(defender.Id), [attackerDefinition.Attack.Id]),
+            new BattleUnitAttackedEvent(attacker.Id, defender.Id, attackerDefinition.Attack.Id),
+            new BattleUnitAttackHitEvent(attacker.Id, defender.Id, attackerDefinition.Attack.Id, 0),
+            new BattleUnitTransformAppliedEvent(attacker.Id, defender.Id, BattleTransformType.Transform, transformedDefinition.Id, 1, 80, 120, 2),
+            new BattleUnitTurnEndingEvent(attacker.Id),
+            new BattleUnitTurnEndedEvent(attacker.Id),
+            new BattleUnitTurnStartedEvent(new BattleUnitTurn(defender.Id, BattleUnitTurnType.Normal)),
+            new BattleUnitEffectDurationDecreasedEvent(defender.Id)
+        ]);
+
+        Assert.That(engine.State.GetUnit(defender.Id), Is.EqualTo(defender with
+        {
+            DefinitionId = transformedDefinition.Id,
+            Modifiers = [UnitModifier.Native(transformedModifier.Id), UnitModifier.Permanent(potionModifier.Id)],
+            StatusEffects = [new BattleTransformStatusEffect(BattleTransformType.Transform, defenderDefinition.Id, 1, [], 1)]
+        }));
+
+        _ = engine.DispatchCommand(new BattleSkipCommand(defender.Id));
+
+        engine.CheckCommand(new BattleSkipCommand(attacker.Id),
+        [
+            new BattleUnitTurnSkippedEvent(attacker.Id),
+            new BattleUnitTurnEndingEvent(attacker.Id),
+            new BattleUnitTurnEndedEvent(attacker.Id),
+            new BattleUnitTurnStartedEvent(new BattleUnitTurn(defender.Id, BattleUnitTurnType.Normal)),
+            new BattleUnitTransformRestoredEvent(defender.Id, BattleTransformType.Transform, defenderDefinition.Id, 80, 120),
+            new BattleUnitEffectDurationDecreasedEvent(defender.Id)
+        ]);
+
+        Assert.That(engine.State, Is.EqualTo(
+            engine.State with
+            {
+                AttackerGrid = new UnitGrid<BattleUnit>.Builder()
+                    .Place(attacker, GridPosition.FrontBottom, false)
+                    .Build(),
+                DefenderGrid = new UnitGrid<BattleUnit>.Builder()
+                    .Place(defender, GridPosition.FrontBottom, false)
+                    .Build(),
+                CurrentUnitTurn = new BattleUnitTurn(defender.Id, BattleUnitTurnType.Normal),
+                CurrentRound = BattleRound.Normal(2)
+            }));
+    }
 }

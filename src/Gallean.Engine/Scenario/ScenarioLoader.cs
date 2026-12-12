@@ -242,6 +242,7 @@ public static class ScenarioLoader
 
         ValidateMapPositions(state);
 
+        state = UnitNativeModifierCalculator.UpdateUnitModifiers(state, definitions);
         state = FortificationCalculator.UpdateUnitModifiers(state, definitions);
 
         return new Scenario(state, scenarioProvider);

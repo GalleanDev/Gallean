@@ -1013,4 +1013,109 @@ public sealed class WorldEnginePurchaseLeaderTests
             [new WorldStackCreatedEvent(purchasedStack, new WorldResourceSet(100, 0, 0, 0, 0, 0))]
         );
     }
+
+    [Test]
+    public void NativeModifiersTest()
+    {
+        WorldMap map = TestHelpers.BuildMap([
+            "^^^^^^",
+            "^^^^^^",
+            "^^^^^^",
+            "^^^...",
+            "^^^...",
+            "^^^..."
+        ]);
+
+        UnitModifierDefinition nativeModifier = TestHelpers.SimpleModifier("native");
+
+        UnitDefinition leaderDefinition = TestHelpers.SimpleLeaderDefinition(
+                TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 150, initiative: 50, damage: 10),
+                movementPoints: 20, leadership: 5) with
+            {
+                Race = WorldRace.Undead,
+                PurchaseCost = new WorldResourceSet(100, 0, 0, 0, 0, 0),
+                NativeModifierIds = [nativeModifier.Id]
+            };
+
+        WorldRaceDefinition raceDefinition = new(
+            Race: WorldRace.Undead,
+            NameTextId: new GlobalTextId("Undead"),
+            Income: WorldResourceSet.Empty,
+            NativeTerrain: WorldMapTerrain.Undead,
+            IsPlayable: true,
+            CapitalRegeneration: 35,
+            CapitalProtectionModifierId: null,
+            Cities: [],
+            Leaders: [leaderDefinition.Id],
+            Units: [],
+            MaleLeaderNameCount: 1,
+            FemaleLeaderNameCount: 1);
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map) with
+        {
+            Resources = new WorldResourceSet(150, 0, 0, 0, 0, 0)
+        };
+
+        WorldCapital capital = TestHelpers.SimpleCapital(
+            new WorldFortificationId("cap"),
+            player.Id,
+            new WorldPosition(4, 4),
+            UnitGrid<WorldUnit>.Empty);
+
+        WorldSubrace subrace = new(
+            Id: new WorldSubraceId("Subrace1"),
+            PlayerId: player.Id,
+            Subrace: WorldSubraceType.Undead,
+            BannerVariant: new WorldObjectVariant(1));
+
+        WorldEngine engine = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(leaderDefinition)
+            .WithDefinition(nativeModifier)
+            .WithRace(raceDefinition)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithCapital(capital)
+            .WithSubrace(subrace)
+            .Build();
+
+        _ = engine.DispatchCommand(new WorldStartGameCommand());
+
+        WorldUnit purchasedLeader = TestHelpers.SimpleUnit(new WorldUnitId("Unit0001"), leaderDefinition) with
+        {
+            Name = new LeaderUnitName(new LeaderNameId(WorldRace.Undead, true, 0))
+        };
+
+        WorldStack purchasedStack = TestHelpers.SimpleStack(
+                new WorldStackId("Stack0001"),
+                player.Id,
+                new WorldPosition(4, 4),
+                new UnitGrid<WorldUnit>.Builder()
+                    .Place(purchasedLeader, GridPosition.FrontCenter, leaderDefinition.IsLarge)
+                    .Build(),
+                movementPoints: 20) with
+            {
+                SubraceId = subrace.Id
+            };
+
+        engine.CheckCommand(
+            new WorldPurchaseLeaderCommand(capital.Id, leaderDefinition.Id),
+            [new WorldStackCreatedEvent(purchasedStack, new WorldResourceSet(100, 0, 0, 0, 0, 0))]
+        );
+
+        Assert.That(engine.State, Is.EqualTo(
+            engine.State with
+            {
+                Players = engine.State.Players.SetItem(player.Id, player with
+                {
+                    Resources = new WorldResourceSet(50, 0, 0, 0, 0, 0)
+                }),
+                Stacks = engine.State.Stacks.SetItem(purchasedStack.Id, purchasedStack with
+                {
+                    Units = new UnitGrid<WorldUnit>.Builder()
+                        .Place(purchasedLeader with { Modifiers = [UnitModifier.Native(nativeModifier.Id)] }, GridPosition.FrontCenter, leaderDefinition.IsLarge)
+                        .Build()
+                })
+            }));
+    }
 }

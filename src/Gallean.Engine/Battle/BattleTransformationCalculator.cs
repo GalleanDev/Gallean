@@ -49,10 +49,12 @@ internal static class BattleTransformationCalculator
             return state;
         }
 
+        UnitDefinition restoredDefinition = context.Definitions.GetUnit(effect.RestoreDefinitionId);
         BattleUnit restoredUnit = unit with
         {
             DefinitionId = effect.RestoreDefinitionId,
             Level = effect.RestoreLevel,
+            Modifiers = UnitNativeModifierCalculator.GetModifiers(restoredDefinition, unit.Modifiers),
             StatusEffects = unit.StatusEffects.Remove(effect),
             Wards = effect.RestoreWards
         };
@@ -134,10 +136,12 @@ internal static class BattleTransformationCalculator
         BattleUnit target = restoredState.GetUnit(targetId);
         BattleTransformStatusEffect effect = new(type, target.DefinitionId, target.Level, target.Wards, null);
 
+        UnitDefinition definition = context.Definitions.GetUnit(definitionId);
         BattleUnit transformed = target with
         {
             DefinitionId = definitionId,
             Level = level,
+            Modifiers = UnitNativeModifierCalculator.GetModifiers(definition, target.Modifiers),
             StatusEffects = target.StatusEffects.Add(effect)
         };
 
@@ -188,12 +192,14 @@ internal static class BattleTransformationCalculator
         BattleTransformStatusEffect effect)
     {
         BattleUnit target = state.GetUnit(targetId);
+        UnitDefinition definition = context.Definitions.GetUnit(definitionId);
 
         BattleUnit transformedWithoutWards = target with
         {
             DefinitionId = definitionId,
             Level = level,
             Hitpoints = hitpointsAfter,
+            Modifiers = UnitNativeModifierCalculator.GetModifiers(definition, target.Modifiers),
             StatusEffects = target.StatusEffects.Add(effect),
             Wards = []
         };

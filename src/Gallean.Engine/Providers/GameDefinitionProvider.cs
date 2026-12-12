@@ -18,6 +18,7 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
     private readonly FrozenDictionary<LordDefinitionId, ImmutableArray<LeaderUpgradeDefinition>> leaderUpgrades;
     private readonly FrozenDictionary<LordDefinitionId, LordDefinition> lords;
     private readonly FrozenDictionary<UnitDefinitionId, UnitMoveAbility> moveAbilities;
+    private readonly FrozenDictionary<UnitDefinitionId, ImmutableArray<UnitModifierDefinitionId>> nativeModifiers;
     private readonly FrozenDictionary<WorldPlayerBuildingDefinitionId, WorldPlayerBuildingDefinition> playerBuildings;
     private readonly FrozenDictionary<WorldRace, WorldRaceDefinition> races;
     private readonly WorldSpellResearchCosts spellResearchCosts;
@@ -45,6 +46,7 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
         leaderUpgrades = LoadLeaderUpgrades(globalDb);
         lords = LoadLords(globalDb).ToFrozenDictionary(lord => lord.Id);
         moveAbilities = LoadMoveAbilities(globalDb);
+        nativeModifiers = LoadNativeModifiers(globalDb);
         playerBuildings = LoadPlayerBuildings(globalDb).ToFrozenDictionary(building => building.Id);
         races = LoadRaces(globalDb, cityDefinitions).ToFrozenDictionary(r => r.Race);
         spellResearchCosts = new WorldSpellResearchCosts(LoadSpellResearchCosts(globalDb));
@@ -339,7 +341,8 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
             unit.Lifetime,
             leaderAbilities.GetValueOrDefault(id),
             ConvertOptionalId(unit.PreviousId, static id => new UnitDefinitionId(id)),
-            wards);
+            wards,
+            nativeModifiers[id]);
     }
 
     private static IEnumerable<UnitAttackDefinition> LoadAttacks(GlobalDatabase globalDb)
@@ -1040,6 +1043,44 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
         }
 
         return moveAbilities.ToFrozenDictionary();
+    }
+
+    private static FrozenDictionary<UnitDefinitionId, ImmutableArray<UnitModifierDefinitionId>> LoadNativeModifiers(GlobalDatabase globalDb)
+    {
+        ILookup<Db.Id?, Db.UnitNativeModifier> rows = globalDb.UnitNativeModifiers.ToLookup(row => row.UnitId);
+        ImmutableArray<UnitModifierDefinitionId> everyUnitModifierIds = [.. rows[null].SelectMany(row => GetNativeModifierIds(globalDb, row))];
+        Dictionary<UnitDefinitionId, ImmutableArray<UnitModifierDefinitionId>> result = [];
+
+        foreach (Db.Unit unit in globalDb.Units.Values)
+        {
+            result[new UnitDefinitionId(unit.UnitId)] =
+            [
+                .. everyUnitModifierIds,
+                .. rows[unit.UnitId].SelectMany(row => GetNativeModifierIds(globalDb, row))
+            ];
+        }
+
+        return result.ToFrozenDictionary();
+    }
+
+    private static IEnumerable<UnitModifierDefinitionId> GetNativeModifierIds(GlobalDatabase globalDb, Db.UnitNativeModifier row)
+    {
+        ImmutableArray<Db.Id?> columns = [row.Modifier1Id, row.Modifier2Id, row.Modifier3Id, row.Modifier4Id, row.Modifier5Id, row.Modifier6Id];
+
+        foreach (Db.Id? column in columns)
+        {
+            if (column is null)
+            {
+                yield break;
+            }
+
+            if (!globalDb.UnitModifiers.ContainsKey(column.Value))
+            {
+                throw new InvalidDataException($"Native unit modifier '{column.Value}' was not found.");
+            }
+
+            yield return new UnitModifierDefinitionId(column.Value);
+        }
     }
 
     private static UnitMoveAbility ConvertMoveAbility(Db.GroundType ground)

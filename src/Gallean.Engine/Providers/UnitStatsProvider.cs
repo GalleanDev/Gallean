@@ -51,8 +51,9 @@ public sealed class UnitStatsProvider(
     private int GetRestoredMaxHitpoints(BattleUnit unit, BattleTransformStatusEffect transform)
     {
         UnitDefinition definition = definitions.GetUnit(transform.RestoreDefinitionId);
+        ImmutableArray<UnitModifier> modifiers = UnitNativeModifierCalculator.GetModifiers(definition, unit.Modifiers);
 
-        return UnitStatsCalculator.GetMaxHitpoints(definition, transform.RestoreLevel, unit.Modifiers, definitions, globals);
+        return UnitStatsCalculator.GetMaxHitpoints(definition, transform.RestoreLevel, modifiers, definitions, globals);
     }
 
     public int GetBattleUnitInitiative(BattleState state, BattleUnitId unitId, int roll)

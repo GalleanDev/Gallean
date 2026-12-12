@@ -47,11 +47,13 @@ internal partial class WorldEngine
             updatedSite = site with { Units = site.Units.RemoveAt(targetIndex) };
         }
 
-        return state with
+        WorldState updatedState = state with
         {
             Players = state.Players.SetItem(player.Id, player with { Resources = updatedResources }),
             Stacks = state.Stacks.SetItem(updatedStack.Id, updatedStack),
             Sites = state.Sites.SetItem(updatedSite.Id, updatedSite)
         };
+
+        return UnitNativeModifierCalculator.UpdateUnitModifiers(updatedState, Context.Definitions);
     }
 }

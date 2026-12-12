@@ -915,4 +915,70 @@ public sealed class BattleEngineDoppelgangerAttackTests
             Modifiers: BattleModifiers.None,
             Info: TestHelpers.SimpleBattleInfo())));
     }
+
+    [Test]
+    public void NativeModifiersTest()
+    {
+        UnitModifierDefinition doppelgangerModifier = TestHelpers.SimpleModifier("doppelganger-native");
+        UnitModifierDefinition knightModifier = TestHelpers.SimpleModifier("knight-native") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with { Hitpoints = new UnitStatModifier(30, 0) }
+        };
+        UnitModifierDefinition potionModifier = TestHelpers.SimpleModifier("potion");
+
+        UnitDefinition doppelgangerDefinition = DoppelgangerDefinition() with
+        {
+            NativeModifierIds = [doppelgangerModifier.Id]
+        };
+        UnitDefinition knightDefinition = TestHelpers.SimpleUnitDefinition("knight", maxHitpoints: 120, initiative: 40, damage: 25) with
+        {
+            Level = 2,
+            NativeModifierIds = [knightModifier.Id]
+        };
+
+        BattleUnit doppelganger = new(new BattleUnitId(0), null, doppelgangerDefinition.Id, BattleSide.Attacker, 30, 0, 0, 3, [UnitModifier.Native(doppelgangerModifier.Id), UnitModifier.Permanent(potionModifier.Id)], [], null, [], null, false);
+        BattleUnit knight = new(new BattleUnitId(1), null, knightDefinition.Id, BattleSide.Defender, 150, 0, 0, 2, [UnitModifier.Native(knightModifier.Id)], [], null, [], null, false);
+
+        BattleEngine engine = new TestBattleEngineBuilder()
+            .WithDefinition(doppelgangerDefinition)
+            .WithDefinition(knightDefinition)
+            .WithDefinition(doppelgangerModifier)
+            .WithDefinition(knightModifier)
+            .WithDefinition(potionModifier)
+            .WithAttacker(doppelganger, GridPosition.FrontBottom)
+            .WithDefender(knight, GridPosition.FrontBottom)
+            .Build();
+
+        engine.CheckCommand(new BattleAttackCommand(doppelganger.Id, new BattleAttackUnitTarget(knight.Id)),
+        [
+            new BattleUnitAttackEvent(doppelganger.Id, new BattleAttackUnitTarget(knight.Id), [doppelgangerDefinition.Attack.Id]),
+            new BattleUnitTransformAppliedEvent(doppelganger.Id, doppelganger.Id, BattleTransformType.Doppelganger, knightDefinition.Id, 2, 75, 150, null),
+            new BattleUnitTurnEndingEvent(doppelganger.Id),
+            new BattleUnitTurnEndedEvent(doppelganger.Id),
+            new BattleRoundEndedEvent(),
+            new BattleRoundStartedEvent(BattleRound.Normal(1), [new BattleUnitTurn(doppelganger.Id, BattleUnitTurnType.Normal), new BattleUnitTurn(knight.Id, BattleUnitTurnType.Normal)]),
+            new BattleUnitTurnStartedEvent(new BattleUnitTurn(doppelganger.Id, BattleUnitTurnType.Normal))
+        ]);
+
+        BattleUnit transformed = doppelganger with
+        {
+            DefinitionId = knightDefinition.Id,
+            Hitpoints = 75,
+            Level = 2,
+            Modifiers = [UnitModifier.Native(knightModifier.Id), UnitModifier.Permanent(potionModifier.Id)],
+            StatusEffects = [new BattleTransformStatusEffect(BattleTransformType.Doppelganger, doppelgangerDefinition.Id, 3, [], null)]
+        };
+
+        Assert.That(engine.State, Is.EqualTo(
+            engine.State with
+            {
+                AttackerGrid = new UnitGrid<BattleUnit>.Builder()
+                    .Place(transformed, GridPosition.FrontBottom, false)
+                    .Build(),
+                DefenderGrid = new UnitGrid<BattleUnit>.Builder()
+                    .Place(knight, GridPosition.FrontBottom, false)
+                    .Build(),
+                CurrentUnitTurn = new BattleUnitTurn(doppelganger.Id, BattleUnitTurnType.Normal)
+            }));
+    }
 }

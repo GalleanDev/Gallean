@@ -560,4 +560,71 @@ public sealed class WorldEnginePurchaseMercenaryTests
             WorldCommandError.ThiefSiteVisitForbidden
         );
     }
+
+    [Test]
+    public void NativeModifiersTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(7, 7);
+
+        UnitModifierDefinition nativeModifier = TestHelpers.SimpleModifier("native");
+
+        UnitDefinition leaderDefinition = TestHelpers.SimpleLeaderDefinition(
+            TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
+            movementPoints: 6, leadership: 4);
+        UnitDefinition mercenaryDefinition = TestHelpers.SimpleUnitDefinition("merc", maxHitpoints: 80, initiative: 40, damage: 15) with
+        {
+            NativeModifierIds = [nativeModifier.Id]
+        };
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map) with
+        {
+            Resources = new WorldResourceSet(100, 0, 0, 0, 0, 0)
+        };
+
+        WorldStack stack = Stack(new WorldUnitId("leader2"), player.Id, new WorldPosition(4, 4), leaderDefinition);
+        WorldMercenarySite site = Site([new WorldMercenaryUnit(mercenaryDefinition.Id, 1, false)]);
+
+        WorldEngine engine = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(leaderDefinition)
+            .WithDefinition(mercenaryDefinition)
+            .WithDefinition(nativeModifier)
+            .WithRace(TestHelpers.SimpleRace(WorldRace.Undead, new GlobalTextId("Undead Hordes"), WorldMapTerrain.Undead))
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithSubrace(TestHelpers.NeutralSubrace)
+            .WithStack(stack)
+            .WithSite(site)
+            .Build();
+
+        _ = engine.DispatchCommand(new WorldStartGameCommand());
+
+        engine.CheckCommand(
+            new WorldPurchaseMercenaryCommand(stack.Id, site.Id, mercenaryDefinition.Id, 1, GridPosition.FrontCenter),
+            [
+                new WorldMercenaryPurchasedEvent(
+                    site.Id,
+                    stack.Id,
+                    TestHelpers.SimpleUnit(new WorldUnitId("Unit0001"), mercenaryDefinition),
+                    GridPosition.FrontCenter,
+                    new WorldResourceSet(50, 0, 0, 0, 0, 0))
+            ]
+        );
+
+        Assert.That(engine.State, Is.EqualTo(
+            engine.State with
+            {
+                Players = engine.State.Players.SetItem(player.Id, player with
+                {
+                    Resources = new WorldResourceSet(50, 0, 0, 0, 0, 0)
+                }),
+                Stacks = engine.State.Stacks.SetItem(stack.Id, stack with
+                {
+                    Units = new UnitGrid<WorldUnit>.Builder()
+                        .Place(TestHelpers.SimpleUnit(new WorldUnitId("leader2"), leaderDefinition), GridPosition.FrontBottom, false)
+                        .Place(TestHelpers.SimpleUnit(new WorldUnitId("Unit0001"), mercenaryDefinition) with { Modifiers = [UnitModifier.Native(nativeModifier.Id)] }, GridPosition.FrontCenter, false)
+                        .Build()
+                })
+            }));
+    }
 }

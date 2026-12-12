@@ -330,4 +330,59 @@ public sealed class BattleEngineUnitUpgradeTests
         Assert.That(engine.State.GetUnit(squire.Id), Is.EqualTo(
             squire with { DefinitionId = knightDefinition.Id, Hitpoints = 20, Experience = 0, ExperienceGained = 0, Level = 1, StatusEffects = [new BattleRetreatedStatusEffect()] }));
     }
+
+    [Test]
+    public void NativeModifiersTest()
+    {
+        UnitModifierDefinition squireModifier = TestHelpers.SimpleModifier("squire-native");
+        UnitModifierDefinition knightModifier = TestHelpers.SimpleModifier("knight-native");
+        UnitModifierDefinition potionModifier = TestHelpers.SimpleModifier("potion");
+
+        UnitDefinition squireDefinition = Fighter("squire", maxHitpoints: 10, initiative: 50, damage: 10, experienceNextLevel: 10, experienceKilled: 0) with
+        {
+            NativeModifierIds = [squireModifier.Id]
+        };
+        UnitDefinition knightDefinition = Fighter("knight", maxHitpoints: 20, initiative: 60, damage: 15, experienceNextLevel: 10, experienceKilled: 0) with
+        {
+            NativeModifierIds = [knightModifier.Id]
+        };
+        UnitDefinition defenderDefinition = Fighter("defender", maxHitpoints: 10, initiative: 40, damage: 1, experienceNextLevel: 10, experienceKilled: 5);
+
+        BattleUnit squire = new(new BattleUnitId(0), null, squireDefinition.Id, BattleSide.Attacker, 10, 7, 0, 1, [UnitModifier.Native(squireModifier.Id), UnitModifier.Permanent(potionModifier.Id)], [], null, [], null, false);
+        BattleUnit defender = TestHelpers.SimpleBattleUnit(new BattleUnitId(1), null, defenderDefinition.Id, BattleSide.Defender, hitpoints: 10);
+
+        BattleEngine engine = new TestBattleEngineBuilder()
+            .WithDefinition(squireDefinition)
+            .WithDefinition(knightDefinition)
+            .WithDefinition(defenderDefinition)
+            .WithDefinition(squireModifier)
+            .WithDefinition(knightModifier)
+            .WithDefinition(potionModifier)
+            .WithUpgradeResolver(new TestBattleUnitUpgradeResolver().WithUpgrade(squireDefinition.Id, new BattleUnitUpgrade(knightDefinition.Id, 1, 20, 20)))
+            .WithAttacker(squire, GridPosition.FrontBottom)
+            .WithDefender(defender, GridPosition.FrontBottom)
+            .Build();
+
+        engine.CheckCommand(new BattleAttackCommand(squire.Id, new BattleAttackUnitTarget(defender.Id)), [
+            new BattleUnitAttackEvent(squire.Id, new BattleAttackUnitTarget(defender.Id), [new UnitAttackDefinitionId("squire")]),
+            new BattleUnitAttackedEvent(squire.Id, defender.Id, new UnitAttackDefinitionId("squire")),
+            new BattleUnitAttackHitEvent(squire.Id, defender.Id, new UnitAttackDefinitionId("squire"), 10),
+            new BattleUnitDiedEvent(defender.Id),
+            new BattleUnitExperienceGainedEvent(squire.Id, 5),
+            new BattleUnitTurnEndingEvent(squire.Id),
+            new BattleRoundEndedEvent(),
+            new BattleEndedEvent(BattleSide.Attacker),
+            new BattleUnitUpgradedEvent(squire.Id, squireDefinition.Id, knightDefinition.Id, 1, 20, 20, 0)
+        ]);
+
+        Assert.That(engine.State.GetUnit(squire.Id), Is.EqualTo(squire with
+        {
+            DefinitionId = knightDefinition.Id,
+            Hitpoints = 20,
+            Experience = 0,
+            ExperienceGained = 0,
+            Level = 1,
+            Modifiers = [UnitModifier.Native(knightModifier.Id), UnitModifier.Permanent(potionModifier.Id)]
+        }));
+    }
 }

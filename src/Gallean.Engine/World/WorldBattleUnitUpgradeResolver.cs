@@ -32,7 +32,8 @@ internal sealed class WorldBattleUnitUpgradeResolver(
     private BattleUnitUpgrade CreateTypeUpgrade(UnitDefinitionId targetId, ImmutableArray<UnitModifier> modifiers)
     {
         UnitDefinition target = context.Definitions.GetUnit(targetId);
-        int maxHitpoints = UnitStatsCalculator.GetMaxHitpoints(target, target.Level, modifiers, context.Definitions, context.Globals);
+        ImmutableArray<UnitModifier> targetModifiers = UnitNativeModifierCalculator.GetModifiers(target, modifiers);
+        int maxHitpoints = UnitStatsCalculator.GetMaxHitpoints(target, target.Level, targetModifiers, context.Definitions, context.Globals);
 
         return new BattleUnitUpgrade(target.Id, target.Level, maxHitpoints, maxHitpoints);
     }

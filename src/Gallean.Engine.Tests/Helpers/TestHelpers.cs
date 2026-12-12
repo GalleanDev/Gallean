@@ -48,7 +48,8 @@ internal static class TestHelpers
             Lifetime: null,
             LeaderAbilities: LeaderAbility.None,
             PreviousUnitId: null,
-            Wards: []
+            Wards: [],
+            NativeModifierIds: []
         );
     }
 

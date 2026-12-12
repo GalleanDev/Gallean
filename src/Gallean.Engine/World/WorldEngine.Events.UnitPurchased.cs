@@ -29,6 +29,8 @@ internal partial class WorldEngine
             Fortifications = state.Fortifications.SetItem(updatedFortification.Id, updatedFortification)
         };
 
-        return FortificationCalculator.UpdateUnitModifiers(updatedState, Context.Definitions);
+        WorldState nativeState = UnitNativeModifierCalculator.UpdateUnitModifiers(updatedState, Context.Definitions);
+
+        return FortificationCalculator.UpdateUnitModifiers(nativeState, Context.Definitions);
     }
 }

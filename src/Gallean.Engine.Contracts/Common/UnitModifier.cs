@@ -14,6 +14,11 @@ public sealed record UnitModifier(UnitModifierDefinitionId DefinitionId, int? Re
         return new UnitModifier(definitionId, RemainingTurns: null);
     }
 
+    public static UnitModifier Native(UnitModifierDefinitionId definitionId)
+    {
+        return new UnitModifier(definitionId, RemainingTurns: null) { Source = UnitModifierSource.Native };
+    }
+
     public static UnitModifier FromEquipment(UnitModifierDefinitionId definitionId)
     {
         return new UnitModifier(definitionId, RemainingTurns: null) { Source = UnitModifierSource.Equipment };

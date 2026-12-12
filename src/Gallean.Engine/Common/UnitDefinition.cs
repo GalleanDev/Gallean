@@ -38,7 +38,8 @@ public sealed record UnitDefinition(
     int? Lifetime,
     LeaderAbility LeaderAbilities,
     UnitDefinitionId? PreviousUnitId,
-    ImmutableArray<UnitWard> Wards)
+    ImmutableArray<UnitWard> Wards,
+    ImmutableArray<UnitModifierDefinitionId> NativeModifierIds)
 {
     public bool Equals(UnitDefinition? other)
     {
@@ -86,7 +87,8 @@ public sealed record UnitDefinition(
                Lifetime == other.Lifetime &&
                LeaderAbilities == other.LeaderAbilities &&
                PreviousUnitId == other.PreviousUnitId &&
-               Wards.SequenceEqual(other.Wards);
+               Wards.SequenceEqual(other.Wards) &&
+               NativeModifierIds.SequenceEqual(other.NativeModifierIds);
     }
 
     public override int GetHashCode()
@@ -128,6 +130,7 @@ public sealed record UnitDefinition(
         hash.Add(LeaderAbilities);
         hash.Add(PreviousUnitId);
         hash.AddSequence(Wards);
+        hash.AddSequence(NativeModifierIds);
 
         return hash.ToHashCode();
     }

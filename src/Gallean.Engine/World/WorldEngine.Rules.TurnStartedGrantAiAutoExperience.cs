@@ -279,7 +279,14 @@ internal partial class WorldEngine
 
         private WorldUnit CreateUpgradedUnit(WorldUnit unit, UnitDefinitionId definitionId, int level)
         {
-            WorldUnit upgradedUnit = unit with { DefinitionId = definitionId, Level = level, Experience = 0 };
+            UnitDefinition definition = Context.Definitions.GetUnit(definitionId);
+            WorldUnit upgradedUnit = unit with
+            {
+                DefinitionId = definitionId,
+                Level = level,
+                Experience = 0,
+                Modifiers = UnitNativeModifierCalculator.GetModifiers(definition, unit.Modifiers)
+            };
             UnitStats stats = Context.UnitStats.GetWorldUnitStats(upgradedUnit);
 
             return upgradedUnit with { Hitpoints = stats.MaxHitpoints };

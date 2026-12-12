@@ -59,7 +59,13 @@ internal partial class BattleEngine
                     {
                         if (Context.Globals.KeepExperienceAfterUpgrade)
                         {
-                            BattleUnit upgradedUnit = unit with { DefinitionId = upgrade.DefinitionId, Level = upgrade.Level };
+                            UnitDefinition upgradedDefinition = Context.Definitions.GetUnit(upgrade.DefinitionId);
+                            BattleUnit upgradedUnit = unit with
+                            {
+                                DefinitionId = upgrade.DefinitionId,
+                                Level = upgrade.Level,
+                                Modifiers = UnitNativeModifierCalculator.GetModifiers(upgradedDefinition, unit.Modifiers)
+                            };
                             UnitExperience upgradedExperience = Context.UnitStats.GetBattleUnitExperience(state.WithUnit(upgradedUnit), unit.Id);
                             int overflow = unitExperience.Current + experience - unitExperience.NextLevel;
                             int newExperience = Math.Clamp(overflow, 0, Math.Max(0, upgradedExperience.NextLevel - 1));

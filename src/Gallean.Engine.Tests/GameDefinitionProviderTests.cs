@@ -205,7 +205,8 @@ public sealed class GameDefinitionProviderTests
             Lifetime: null,
             LeaderAbilities: LeaderAbility.None,
             PreviousUnitId: null,
-            Wards: [])));
+            Wards: [],
+            NativeModifierIds: [])));
     }
 
     [Test]
@@ -2417,5 +2418,50 @@ public sealed class GameDefinitionProviderTests
         Assert.That(
             () => new GameDefinitionProvider(globalDb, modId: null),
             Throws.InstanceOf<InvalidDataException>().With.Message.EqualTo("Unit modifier conditional effect is invalid."));
+    }
+
+    [Test]
+    public void NativeModifiersTest()
+    {
+        GlobalDatabase commonDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
+
+        GlobalDatabase globalDb = commonDb with
+        {
+            UnitNativeModifiers =
+            [
+                new Db.UnitNativeModifier(new Db.Id("g000uu0001"), new Db.Id("g000um0002"), new Db.Id("g000um0003")),
+                new Db.UnitNativeModifier(null, new Db.Id("g000um0001")),
+                new Db.UnitNativeModifier(new Db.Id("g000uu0001"), new Db.Id("g000um0005"), null, new Db.Id("g000um0011")),
+                new Db.UnitNativeModifier(new Db.Id("g000uu9999"), new Db.Id("g000um0012"))
+            ]
+        };
+
+        GameDefinitionProvider provider = new(globalDb, modId: null);
+
+        UnitDefinition unit = provider.GetUnit(new UnitDefinitionId("g000uu0001"));
+        UnitDefinition otherUnit = provider.GetUnit(new UnitDefinitionId("g000uu0002"));
+
+        Assert.That(unit.NativeModifierIds, Is.EqualTo([
+            new UnitModifierDefinitionId("g000um0001"),
+            new UnitModifierDefinitionId("g000um0002"),
+            new UnitModifierDefinitionId("g000um0003"),
+            new UnitModifierDefinitionId("g000um0005")
+        ]));
+        Assert.That(otherUnit.NativeModifierIds, Is.EqualTo([new UnitModifierDefinitionId("g000um0001")]));
+    }
+
+    [Test]
+    public void UnknownNativeModifierTest()
+    {
+        GlobalDatabase commonDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
+
+        GlobalDatabase globalDb = commonDb with
+        {
+            UnitNativeModifiers = [new Db.UnitNativeModifier(new Db.Id("g000uu0001"), new Db.Id("g000um9999"))]
+        };
+
+        Assert.That(
+            () => new GameDefinitionProvider(globalDb, modId: null),
+            Throws.TypeOf<InvalidDataException>().With.Message.EqualTo("Native unit modifier 'g000um9999' was not found."));
     }
 }

@@ -95,7 +95,8 @@ public sealed class DatabaseTests
             "AttackReachCells",
             "AttackReachCellsByReachId",
             "UnitModifierConditionalEffects",
-            "UnitModifierConditionalEffectsByBelongsToId"
+            "UnitModifierConditionalEffectsByBelongsToId",
+            "UnitNativeModifiers"
         ]));
     }
 
@@ -377,5 +378,40 @@ public sealed class DatabaseTests
             ],
             []
         }));
+    }
+
+    [Test]
+    public void NativeModifiersTest()
+    {
+        using Sandbox sb = Sandbox.Create();
+
+        ZipFile.ExtractToDirectory(GameDataCommon.Path, sb.GetPath("Data"));
+        sb.CreateDirectory("Data/Mods/nevendaar/Globals");
+        sb.WriteTextFile("Data/Mods/nevendaar/Globals/GUmodif.json", """{"formatVersion":1,"rows":[{"UNIT_ID":"g000000000","MODIF_1":"g000um0001","MODIF_2":null},{"UNIT_ID":"g000uu0001","MODIF_1":"g000um0002","MODIF_2":"g000um0003","MODIF_3":null,"MODIF_4":null,"MODIF_5":null,"MODIF_6":null}]}""");
+        ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"));
+
+        GlobalDatabase db = GlobalDatabaseLoader.Load(sb.GetPath("Data.galleandata"));
+        GlobalDatabase modDb = GlobalDatabaseLoader.Load(sb.GetPath("Data.galleandata"), new Db.ModId("nevendaar"));
+
+        Assert.That(db.UnitNativeModifiers, Is.Empty);
+        Assert.That(modDb.UnitNativeModifiers, Is.EqualTo([
+            new Db.UnitNativeModifier(null, new Db.Id("g000um0001")),
+            new Db.UnitNativeModifier(new Db.Id("g000uu0001"), new Db.Id("g000um0002"), new Db.Id("g000um0003"))
+        ]));
+    }
+
+    [Test]
+    public void NativeModifiersUnknownColumnTest()
+    {
+        using Sandbox sb = Sandbox.Create();
+
+        ZipFile.ExtractToDirectory(GameDataCommon.Path, sb.GetPath("Data"));
+        sb.CreateDirectory("Data/Mods/nevendaar/Globals");
+        sb.WriteTextFile("Data/Mods/nevendaar/Globals/GUmodif.json", """{"formatVersion":1,"rows":[{"UNIT_ID":"g000uu0001","MODIF_1":"g000um0001","MODIF_7":"g000um0002"}]}""");
+        ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"));
+
+        Assert.That(
+            () => GlobalDatabaseLoader.Load(sb.GetPath("Data.galleandata"), new Db.ModId("nevendaar")),
+            Throws.TypeOf<JsonException>().With.Message.EqualTo("The JSON property 'MODIF_7' could not be mapped to any .NET member contained in type 'Gallean.Entities.Db+UnitNativeModifier'."));
     }
 }

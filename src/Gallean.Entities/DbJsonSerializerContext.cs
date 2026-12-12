@@ -87,4 +87,5 @@ namespace Gallean.Entities;
 [JsonSerializable(typeof(List<Db.UnitModifier>), TypeInfoPropertyName = "UnitModifierListInfo")]
 [JsonSerializable(typeof(List<Db.UnitModifierConditionalEffects>), TypeInfoPropertyName = "UnitModifierConditionalEffectsListInfo")]
 [JsonSerializable(typeof(List<Db.UnitModifierItem>), TypeInfoPropertyName = "UnitModifierItemListInfo")]
+[JsonSerializable(typeof(List<Db.UnitNativeModifier>), TypeInfoPropertyName = "UnitNativeModifierListInfo")]
 internal sealed partial class DbJsonSerializerContext : JsonSerializerContext;

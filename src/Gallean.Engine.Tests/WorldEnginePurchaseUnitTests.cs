@@ -862,4 +862,82 @@ public sealed class WorldEnginePurchaseUnitTests
             WorldCommandError.UnitMissingPrerequisite
         );
     }
+
+    [Test]
+    public void NativeModifiersTest()
+    {
+        WorldMap map = TestHelpers.BuildMap([
+            "^^^^^^^",
+            "^^^^^^^",
+            "^^^^^^^",
+            "^^^^^^^",
+            "^^^^..."
+        ]);
+
+        UnitModifierDefinition nativeModifier = TestHelpers.SimpleModifier("native");
+
+        UnitDefinition unitDefinition = TestHelpers.SimpleUnitDefinition("unit", maxHitpoints: 100, initiative: 50, damage: 10) with
+        {
+            NativeModifierIds = [nativeModifier.Id]
+        };
+
+        WorldRaceDefinition raceDefinition = new(
+            Race: WorldRace.Undead,
+            NameTextId: new GlobalTextId("Undead"),
+            Income: WorldResourceSet.Empty,
+            NativeTerrain: WorldMapTerrain.Undead,
+            IsPlayable: true,
+            CapitalRegeneration: 35,
+            CapitalProtectionModifierId: null,
+            Cities: [],
+            Leaders: [],
+            Units: [unitDefinition.Id],
+            MaleLeaderNameCount: 0,
+            FemaleLeaderNameCount: 0);
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map) with
+        {
+            Resources = new WorldResourceSet(100, 0, 0, 0, 0, 0)
+        };
+
+        WorldCapital capital = TestHelpers.SimpleCapital(
+            new WorldFortificationId("cap"),
+            player.Id,
+            new WorldPosition(4, 4),
+            UnitGrid<WorldUnit>.Empty);
+
+        WorldEngine engine = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(unitDefinition)
+            .WithDefinition(nativeModifier)
+            .WithRace(raceDefinition)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithCapital(capital)
+            .Build();
+
+        _ = engine.DispatchCommand(new WorldStartGameCommand());
+
+        engine.CheckCommand(
+            new WorldPurchaseUnitCommand(capital.Id, unitDefinition.Id, GridPosition.FrontBottom),
+            [
+                new WorldUnitPurchasedEvent(capital.Id, TestHelpers.SimpleUnit(new WorldUnitId("Unit0001"), unitDefinition), GridPosition.FrontBottom, new WorldResourceSet(50, 0, 0, 0, 0, 0))
+            ]
+        );
+
+        Assert.That(engine.State, Is.EqualTo(
+            engine.State with
+            {
+                Players = engine.State.Players.SetItem(player.Id, player with
+                {
+                    Resources = new WorldResourceSet(50, 0, 0, 0, 0, 0)
+                }),
+                Fortifications = engine.State.Fortifications.SetItem(capital.Id, capital with
+                {
+                    Garrison = new UnitGrid<WorldUnit>.Builder()
+                        .Place(TestHelpers.SimpleUnit(new WorldUnitId("Unit0001"), unitDefinition) with { Modifiers = [UnitModifier.Native(nativeModifier.Id)] }, GridPosition.FrontBottom, false)
+                        .Build()
+                })
+            }));
+    }
 }
