@@ -16,7 +16,7 @@ public sealed class ScenarioCampaignTests
         globalDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
         scenarioDb = ScenarioDatabaseLoader.Load(GameDataCommon.Path);
         campaignDb = CampaignDatabaseLoader.Load(GameDataCommon.Path);
-        texts = new GameTextProvider(globalDb, scenarioDb, scenarioDb.TextScenarios, LanguageDatabase.Empty);
+        texts = GameTextProvider.CreateScenario(globalDb, scenarioDb, LanguageDatabase.Empty);
     }
 
     private static IReadOnlyList<string> FormatCampaigns(IReadOnlyList<ScenarioCampaign> campaigns, IGameTextProvider texts)

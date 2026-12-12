@@ -194,7 +194,7 @@ public sealed class ScenarioLoaderTests
         ScenarioId scenarioId = new(id);
         Scenario scenario = ScenarioLoader.Load(globalDb, scenarioDb, campaignDb, scenarioId, definitions, globals);
 
-        GameTextProvider texts = new(globalDb, scenarioDb, scenarioDb.TextScenarios, LanguageDatabase.Empty);
+        GameTextProvider texts = GameTextProvider.CreateScenario(globalDb, scenarioDb, LanguageDatabase.Empty);
 
         IEnumerable<string> popupTexts = scenario.Provider.Events
             .SelectMany(scenarioEvent => scenarioEvent.Effects)
@@ -219,7 +219,7 @@ public sealed class ScenarioLoaderTests
     {
         ScenarioId scenarioId = new(id);
         Scenario scenario = ScenarioLoader.Load(globalDb, scenarioDb, campaignDb, scenarioId, definitions, globals);
-        GameTextProvider texts = new(globalDb, scenarioDb, scenarioDb.TextScenarios, LanguageDatabase.Empty);
+        GameTextProvider texts = GameTextProvider.CreateScenario(globalDb, scenarioDb, LanguageDatabase.Empty);
 
         List<ScenarioTextId> textIds = [];
 
@@ -2201,7 +2201,7 @@ public sealed class ScenarioLoaderTests
     {
         ScenarioId scenarioId = new("S112SC0000");
         Scenario scenario = ScenarioLoader.Load(globalDb, scenarioDb, campaignDb, scenarioId, definitions, globals);
-        GameTextProvider texts = new(globalDb, scenarioDb, scenarioDb.TextScenarios, LanguageDatabase.Empty);
+        GameTextProvider texts = GameTextProvider.CreateScenario(globalDb, scenarioDb, LanguageDatabase.Empty);
 
         List<string> rows = [];
 
@@ -3543,7 +3543,7 @@ public sealed class ScenarioLoaderTests
     public void LoadNamesTest()
     {
         ScenarioDatabase scenarioTextsDb = ScenarioDatabaseLoader.Load(GameDataCommon.Path, "S135SC0000");
-        GameTextProvider texts = new(globalDb, scenarioTextsDb, scenarioTextsDb.TextScenarios, LanguageDatabase.Empty);
+        GameTextProvider texts = GameTextProvider.CreateScenario(globalDb, scenarioTextsDb, LanguageDatabase.Empty);
 
         Assert.That(
             FormatNames(texts.Names),

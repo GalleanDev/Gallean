@@ -266,7 +266,7 @@ public sealed class ExtractScenarioTests
         CampaignDatabase campaignDb = CampaignDatabaseLoader.Load(GameDataCommon.Path);
         ScenarioDatabase scenarioDb = ScenarioDatabaseLoader.Load(sb.GetPath("Output.galleandata"), new Db.ScenarioId("S200SC0000"));
         IGameDefinitionProvider definitions = new GameDefinitionProvider(globalDb, modId: null);
-        IGameTextProvider texts = new GameTextProvider(globalDb, scenarioDb, scenarioDb.TextScenarios, LanguageDatabase.Empty);
+        IGameTextProvider texts = GameTextProvider.CreateScenario(globalDb, scenarioDb, LanguageDatabase.Empty);
         WorldState state = ScenarioLoader.Load(globalDb, scenarioDb, campaignDb, new ScenarioId("S200SC0000"), definitions, new GlobalVariables()).State;
 
         Assert.That(FormatStackLeaders(state, definitions, texts), Is.EqualTo([

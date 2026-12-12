@@ -91,7 +91,7 @@ public sealed class ScenarioLibrary(IRandomProvider random, string gameDataPath,
             definitions,
             globals);
         GameSession session = CreateSession(scenario, worldState ?? scenario.State, definitions, globals);
-        IGameTextProvider texts = CreateTextProvider(scenarioDatabase, scenarioId, language);
+        IGameTextProvider texts = CreateScenarioTextProvider(scenarioDatabase, scenarioId, language);
 
         return (session, texts);
     }
@@ -114,7 +114,7 @@ public sealed class ScenarioLibrary(IRandomProvider random, string gameDataPath,
             globals,
             scenarioConfiguration);
         GameSession session = CreateSession(scenario, scenario.State, definitions, globals);
-        IGameTextProvider texts = CreateTextProvider(scenarioDatabase, scenarioId, language);
+        IGameTextProvider texts = CreateScenarioTextProvider(scenarioDatabase, scenarioId, language);
 
         return (session, texts);
     }
@@ -123,7 +123,7 @@ public sealed class ScenarioLibrary(IRandomProvider random, string gameDataPath,
     {
         (ScenarioDatabase scenarioDatabase, _) = LoadDatabases(scenarioId, file);
 
-        return CreateTextProvider(scenarioDatabase, scenarioId, language);
+        return CreateScenarioTextProvider(scenarioDatabase, scenarioId, language);
     }
 
     private static GlobalVariables LoadGlobalVariables(string gameDataPath, ModId? modId)
@@ -177,13 +177,13 @@ public sealed class ScenarioLibrary(IRandomProvider random, string gameDataPath,
     {
         LanguageDatabase languageDatabase = LanguageDatabaseLoader.LoadIndex(gameDataPath, ConvertModId(modId), language.Code);
 
-        return new GameTextProvider(globalDatabaseIndex.Value, scenarioDatabase, [], languageDatabase);
+        return GameTextProvider.CreateCatalog(globalDatabaseIndex.Value, scenarioDatabase, languageDatabase);
     }
 
-    private IGameTextProvider CreateTextProvider(ScenarioDatabase scenarioDatabase, ScenarioId scenarioId, Language language)
+    private IGameTextProvider CreateScenarioTextProvider(ScenarioDatabase scenarioDatabase, ScenarioId scenarioId, Language language)
     {
         LanguageDatabase languageDatabase = LanguageDatabaseLoader.Load(gameDataPath, ConvertModId(modId), language.Code, scenarioId.Value);
 
-        return new GameTextProvider(globalDatabase.Value, scenarioDatabase, scenarioDatabase.TextScenarios, languageDatabase);
+        return GameTextProvider.CreateScenario(globalDatabase.Value, scenarioDatabase, languageDatabase);
     }
 }
