@@ -25,6 +25,9 @@ internal static class GlobalVariablesLoader
             ItemSummonLevelInheritance = LoadLevelInheritance(globals.ItemSummonLevelInheritance, original.ItemSummonLevelInheritance),
             KeepExperienceAfterUpgrade = globals.KeepExperienceAfterUpgrade ?? original.KeepExperienceAfterUpgrade,
             LeaderExportItemLimit = globals.LeaderExportItemLimit ?? original.LeaderExportItemLimit,
+            LordGuildmasterBuildingCategory = LoadBuildingCategory(globals.LordGuildmasterBuildingCategory, original.LordGuildmasterBuildingCategory),
+            LordMageBuildingCategory = LoadBuildingCategory(globals.LordMageBuildingCategory, original.LordMageBuildingCategory),
+            LordWarriorBuildingCategory = LoadBuildingCategory(globals.LordWarriorBuildingCategory, original.LordWarriorBuildingCategory),
             MarketExchangeRates = LoadMarketExchangeRates(globals.MarketExchangeRates, original.MarketExchangeRates),
             MaxArmor = globals.MaxArmor ?? original.MaxArmor,
             MaxAttackDamage = globals.MaxAttackDamage ?? original.MaxAttackDamage,
@@ -98,6 +101,34 @@ internal static class GlobalVariablesLoader
             Db.TransformType.TransformSelf => BattleTransformType.TransformSelf,
             Db.TransformType.Doppelganger => BattleTransformType.Doppelganger,
             Db.TransformType.LevelDrain => BattleTransformType.LevelDrain
+        };
+    }
+
+    private static WorldPlayerBuildingCategory? LoadBuildingCategory(Db.BuildingType? value, WorldPlayerBuildingCategory? original)
+    {
+        if (value is not null)
+        {
+            return ConvertBuildingCategory(value.Value);
+        }
+        else
+        {
+            return original;
+        }
+    }
+
+    private static WorldPlayerBuildingCategory ConvertBuildingCategory(Db.BuildingType type)
+    {
+        return type switch
+        {
+            Db.BuildingType.Guild => WorldPlayerBuildingCategory.Guild,
+            Db.BuildingType.Heal => WorldPlayerBuildingCategory.Heal,
+            Db.BuildingType.Magic => WorldPlayerBuildingCategory.Spell,
+            Db.BuildingType.Unit => WorldPlayerBuildingCategory.Unit,
+            Db.BuildingType.Fighter => WorldPlayerBuildingCategory.Unit,
+            Db.BuildingType.Mage => WorldPlayerBuildingCategory.Unit,
+            Db.BuildingType.Archer => WorldPlayerBuildingCategory.Unit,
+            Db.BuildingType.Special => WorldPlayerBuildingCategory.Unit,
+            Db.BuildingType.Custom => WorldPlayerBuildingCategory.Unit
         };
     }
 

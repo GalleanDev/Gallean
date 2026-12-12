@@ -105,9 +105,9 @@ internal partial class WorldEngine
 
         WorldPlayerBuildingCategory? category = lord.Category switch
         {
-            LordCategory.Warrior => null,
-            LordCategory.Mage => WorldPlayerBuildingCategory.Spell,
-            LordCategory.Guildmaster => WorldPlayerBuildingCategory.Guild
+            LordCategory.Warrior => Context.Globals.LordWarriorBuildingCategory,
+            LordCategory.Mage => Context.Globals.LordMageBuildingCategory,
+            LordCategory.Guildmaster => Context.Globals.LordGuildmasterBuildingCategory
         };
 
         if (category is null)

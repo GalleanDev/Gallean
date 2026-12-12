@@ -121,12 +121,15 @@ public sealed record GlobalVariables
     internal BattleUnitLevelInheritance ItemSummonLevelInheritance { get; init; } = new BattleUnitLevelInheritance.None();
     internal bool KeepExperienceAfterUpgrade { get; init; } = false;
     internal int LeaderExportItemLimit { get; init; } = 5;
+    internal WorldPlayerBuildingCategory? LordGuildmasterBuildingCategory { get; init; } = WorldPlayerBuildingCategory.Guild;
     internal int LordGuildmasterCityGrowthDiscountPercent { get; init; } = 50;
     internal int LordGuildmasterSpellCastsPerTurn { get; init; } = 1;
     internal int LordGuildmasterSpellResearchLevelLimit { get; init; } = 4;
+    internal WorldPlayerBuildingCategory? LordMageBuildingCategory { get; init; } = WorldPlayerBuildingCategory.Spell;
     internal int LordMageSpellCastsPerTurn { get; init; } = 2;
     internal int LordMageSpellResearchDiscountPercent { get; init; } = 50;
     internal int LordMageSpellResearchLevelLimit { get; init; } = 5;
+    internal WorldPlayerBuildingCategory? LordWarriorBuildingCategory { get; init; } = null;
     internal int LordWarriorRegeneration { get; init; } = 15;
     internal int LordWarriorSpellCastsPerTurn { get; init; } = 1;
     internal int LordWarriorSpellResearchLevelLimit { get; init; } = 4;
