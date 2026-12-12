@@ -74,7 +74,7 @@ public sealed class ShadowBlurFilterTests
             -1, 255, -1,
             -1, -1, -1);
 
-        AssetAnimationKey.CityShadow key = new(2);
+        AssetAnimationKey.CityShadow key = new(2) { ModId = null };
         SpriteFilterContext context = new(key, new TestSpriteFilterSource([]));
 
         IReadOnlyList<AssetSprite> blurred = new ShadowBlurFilter(1.0).Apply([sprite], context);
@@ -97,7 +97,7 @@ public sealed class ShadowBlurFilterTests
             -1, 255, -1,
             -1, -1, -1);
 
-        AssetAnimationKey.CityShadow key = new(2);
+        AssetAnimationKey.CityShadow key = new(2) { ModId = null };
         SpriteFilterContext context = new(key, new TestSpriteFilterSource([]));
 
         IReadOnlyList<AssetSprite> blurred = new ShadowBlurFilter(0.7).Apply([sprite], context);
@@ -114,7 +114,7 @@ public sealed class ShadowBlurFilterTests
             -1, 255, -1,
             -1, -1, -1);
 
-        AssetAnimationKey.CityShadow key = new(2);
+        AssetAnimationKey.CityShadow key = new(2) { ModId = null };
         SpriteFilterContext context = new(key, new TestSpriteFilterSource([]));
 
         IReadOnlyList<AssetSprite> blurred = new ShadowBlurFilter(0.7).Apply([sprite], context);
@@ -130,7 +130,7 @@ public sealed class ShadowBlurFilterTests
             -1, -1,
             -1, -1);
 
-        AssetAnimationKey.CityShadow key = new(2);
+        AssetAnimationKey.CityShadow key = new(2) { ModId = null };
         SpriteFilterContext context = new(key, new TestSpriteFilterSource([]));
 
         IReadOnlyList<AssetSprite> blurred = new ShadowBlurFilter(0.7).Apply([sprite], context);
@@ -148,7 +148,7 @@ public sealed class ShadowBlurFilterTests
             -1, 255, 255, -1,
             -1, -1, -1, -1);
 
-        AssetAnimationKey.CityShadow key = new(2);
+        AssetAnimationKey.CityShadow key = new(2) { ModId = null };
         SpriteFilterContext context = new(key, new TestSpriteFilterSource([]));
 
         IReadOnlyList<AssetSprite> blurred = new ShadowBlurFilter(0.7).Apply([sprite], context);

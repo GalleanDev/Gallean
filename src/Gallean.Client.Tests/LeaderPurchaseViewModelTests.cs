@@ -114,7 +114,7 @@ public sealed class LeaderPurchaseViewModelTests
         ManagementScreenViewModel management = new(gameModel, gameViewModel, ScreenMusic.Keep, null, owner => [new CityTabViewModel(gameModel, gameViewModel, owner, capital.Id)]);
         CityTabViewModel city = Assert.IsOfType<CityTabViewModel>(management.Tabs[0]);
 
-        Assert.That(city.CityImageKey, Is.EqualTo(new AssetSpriteKey.CapitalImage(WorldRace.Human)));
+        Assert.That(city.CityImageKey, Is.EqualTo(new AssetSpriteKey.CapitalImage(WorldRace.Human) { ModId = null }));
         Assert.That(city.HasStack, Is.False);
 
         city.LeaderBlankslate.HireCommand.Execute(null);
@@ -307,7 +307,7 @@ public sealed class LeaderPurchaseViewModelTests
         ManagementScreenViewModel management = new(gameModel, gameViewModel, ScreenMusic.Keep, null, owner => [new CityTabViewModel(gameModel, gameViewModel, owner, city.Id)]);
         CityTabViewModel cityTab = Assert.IsOfType<CityTabViewModel>(management.Tabs[0]);
 
-        Assert.That(cityTab.CityImageKey, Is.EqualTo(new AssetSpriteKey.CityImage(3)));
+        Assert.That(cityTab.CityImageKey, Is.EqualTo(new AssetSpriteKey.CityImage(3) { ModId = null }));
         Assert.That(cityTab.HasStack, Is.False);
 
         cityTab.LeaderBlankslate.HireCommand.Execute(null);

@@ -36,7 +36,7 @@ public sealed class MarginFilterTests
         ];
 
         AssetSprite sprite = new(new AssetSpriteMetadata(2, 2, 2, 2, -7, -9, Additive: false), pixels);
-        AssetAnimationKey.Cursor key = new(AssetAnimationKey.CursorType.Default);
+        AssetAnimationKey.Cursor key = new(AssetAnimationKey.CursorType.Default) { ModId = null };
         SpriteFilterContext context = new(key, new TestSpriteFilterSource([]));
 
         IReadOnlyList<AssetSprite> expanded = new MarginFilter(margin: 1).Apply([sprite], context);

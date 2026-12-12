@@ -20,6 +20,6 @@ internal static class ItemIconResolver
             source = new AssetSpriteKey.ItemIconSource.Item(definitionId);
         }
 
-        return new AssetSpriteKey.ItemIcon(source);
+        return new AssetSpriteKey.ItemIcon(source) { ModId = definitions.ModId };
     }
 }

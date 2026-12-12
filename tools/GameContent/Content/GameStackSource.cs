@@ -10,23 +10,23 @@ internal sealed class GameStackSource(GameImages units, GameImages common, GameG
     public static IEnumerable<GameAssetDescriptor> ListDescriptors(IReadOnlyCollection<UnitDefinitionId> unitIds)
     {
         yield return RequiredAnimation(
-            new AssetAnimationKey.StackDestroyEffect(),
+            new AssetAnimationKey.StackDestroyEffect { ModId = null },
             source => AnimationOperations.TryCreate(source.Stacks.GetDestroyFrames()));
 
         yield return RequiredAnimation(
-            new AssetAnimationKey.StackSummonDestroyEffect(),
+            new AssetAnimationKey.StackSummonDestroyEffect { ModId = null },
             source => AnimationOperations.TryCreate(source.Stacks.GetSummonDestroyFrames()));
 
         yield return RequiredAnimation(
-            new AssetAnimationKey.StackCreateEffect(),
+            new AssetAnimationKey.StackCreateEffect { ModId = null },
             source => AnimationOperations.TryCreate(source.Stacks.GetCreateFrames()));
 
         yield return RequiredAnimation(
-            new AssetAnimationKey.StackOwnerChangeEffect(),
+            new AssetAnimationKey.StackOwnerChangeEffect { ModId = null },
             source => AnimationOperations.TryCreate(source.Stacks.GetChangeOwnerFrames()));
 
         yield return RequiredAnimation(
-            new AssetAnimationKey.StackBattleEffect(),
+            new AssetAnimationKey.StackBattleEffect { ModId = null },
             source => AnimationOperations.TryCreate(source.Stacks.GetBattleFrames()));
 
         foreach (WorldRace race in Enum.GetValues<WorldRace>())
@@ -35,8 +35,8 @@ internal sealed class GameStackSource(GameImages units, GameImages common, GameG
             {
                 for (int direction = 0; direction < AssetAnimationKey.DirectionCount; direction++)
                 {
-                    AssetAnimationKey.StackBoat boat = new(race, pose, direction);
-                    AssetAnimationKey.StackBoatShadow shadow = new(race, pose, direction);
+                    AssetAnimationKey.StackBoat boat = new(race, pose, direction) { ModId = null };
+                    AssetAnimationKey.StackBoatShadow shadow = new(race, pose, direction) { ModId = null };
 
                     yield return RequiredAnimation(
                         boat,
@@ -55,9 +55,9 @@ internal sealed class GameStackSource(GameImages units, GameImages common, GameG
             {
                 for (int direction = 0; direction < AssetAnimationKey.DirectionCount; direction++)
                 {
-                    AssetAnimationKey.StackUnit unit = new(unitId, pose, direction);
-                    AssetAnimationKey.StackUnitAura aura = new(unitId, pose, direction);
-                    AssetAnimationKey.StackUnitShadow shadow = new(unitId, pose, direction);
+                    AssetAnimationKey.StackUnit unit = new(unitId, pose, direction) { ModId = null };
+                    AssetAnimationKey.StackUnitAura aura = new(unitId, pose, direction) { ModId = null };
+                    AssetAnimationKey.StackUnitShadow shadow = new(unitId, pose, direction) { ModId = null };
 
                     yield return OptionalAnimation(
                         unit,

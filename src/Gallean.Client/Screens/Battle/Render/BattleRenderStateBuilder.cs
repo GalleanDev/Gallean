@@ -78,6 +78,7 @@ internal sealed class BattleRenderStateBuilder(
         IReadOnlyList<HitTarget> hitTargets = BuildHitTargets(markerConfiguration, units, placeholders);
 
         return new BattleRenderState(
+            definitions.ModId,
             background,
             markerConfiguration,
             units,
@@ -117,7 +118,7 @@ internal sealed class BattleRenderStateBuilder(
             units.Add(new BattleGridUnitViewModel(
                 unit.Id,
                 tile,
-                new AssetSpriteKey.UnitFace(unit.DefinitionId),
+                new AssetSpriteKey.UnitFace(unit.DefinitionId) { ModId = definitions.ModId },
                 facing,
                 row,
                 column,
@@ -337,7 +338,7 @@ internal sealed class BattleRenderStateBuilder(
 
     private Rect ResolveBodyBounds(Unit unit)
     {
-        AssetAnimationKey.BattleUnit bodyKey = new(unit.DefinitionId, AssetAnimationKey.BattleUnitPose.Idle, unit.Facing);
+        AssetAnimationKey.BattleUnit bodyKey = new(unit.DefinitionId, AssetAnimationKey.BattleUnitPose.Idle, unit.Facing) { ModId = definitions.ModId };
         AssetAnimationMetadata bodyMetadata = assets.GetRequiredAnimationMetadata(bodyKey);
         Rect content = new(bodyMetadata.OffsetX, bodyMetadata.OffsetY, bodyMetadata.Width, bodyMetadata.Height);
 
@@ -355,7 +356,7 @@ internal sealed class BattleRenderStateBuilder(
 
     private Rect ResolveCorpseBounds(Unit unit)
     {
-        AssetSpriteKey.BattleCorpse key = new(unit.Footprint.IsLarge, unit.CorpseVariant);
+        AssetSpriteKey.BattleCorpse key = new(unit.Footprint.IsLarge, unit.CorpseVariant) { ModId = definitions.ModId };
         AssetSpriteMetadata metadata = assets.GetRequiredSpriteMetadata(key);
         Rect content = new(metadata.OffsetX, metadata.OffsetY, metadata.Width, metadata.Height);
 
@@ -380,7 +381,7 @@ internal sealed class BattleRenderStateBuilder(
             HighlightType highlightType = ResolveUnitHighlightType(tile);
             Color? marker = ResolveGroundMarker(highlightType);
             Color? highlight = ResolveHighlight(highlightType);
-            Auras auras = Auras.Resolve(assets, definitionId, facing);
+            Auras auras = Auras.Resolve(assets, definitionId, facing, definitions.ModId);
             TimeSpan idleOffset = ResolveIdleOffset(unit.Id, footprint);
             bool frozen = unit.HasStatusEffect<BattleAbstractDisableEffect>();
             UnitStats unitStats = stats.GetBattleUnitStats(state, unit.Id);

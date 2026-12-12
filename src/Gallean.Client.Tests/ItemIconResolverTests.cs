@@ -47,7 +47,7 @@ public sealed class ItemIconResolverTests
             .Build();
 
         Assert.That(ItemIconResolver.Resolve(definitions, scroll.Id), Is.EqualTo(
-            new AssetSpriteKey.ItemIcon(new AssetSpriteKey.ItemIconSource.Scroll(WorldRace.Elf))));
+            new AssetSpriteKey.ItemIcon(new AssetSpriteKey.ItemIconSource.Scroll(WorldRace.Elf)) { ModId = null }));
     }
 
     [Test]
@@ -62,7 +62,7 @@ public sealed class ItemIconResolverTests
             .Build();
 
         Assert.That(ItemIconResolver.Resolve(definitions, wand.Id), Is.EqualTo(
-            new AssetSpriteKey.ItemIcon(new AssetSpriteKey.ItemIconSource.Item(wand.Id))));
+            new AssetSpriteKey.ItemIcon(new AssetSpriteKey.ItemIconSource.Item(wand.Id)) { ModId = null }));
     }
 
     [Test]
@@ -75,6 +75,6 @@ public sealed class ItemIconResolverTests
             .Build();
 
         Assert.That(ItemIconResolver.Resolve(definitions, potion.Id), Is.EqualTo(
-            new AssetSpriteKey.ItemIcon(new AssetSpriteKey.ItemIconSource.Item(potion.Id))));
+            new AssetSpriteKey.ItemIcon(new AssetSpriteKey.ItemIconSource.Item(potion.Id)) { ModId = null }));
     }
 }

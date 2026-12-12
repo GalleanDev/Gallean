@@ -660,7 +660,7 @@ public sealed class MerchantTabViewModelTests
         MerchantTabViewModel screen = BuildScreen(session, engine, site.Id, stack.Id);
 
         Assert.That(screen.PurchaseItems[0].Details, Is.EqualTo(new ItemDetailsViewModel(
-            new AssetSpriteKey.ItemIcon(new AssetSpriteKey.ItemIconSource.Item(stockDefinition.Id)),
+            new AssetSpriteKey.ItemIcon(new AssetSpriteKey.ItemIconSource.Item(stockDefinition.Id)) { ModId = null },
             "name",
             "Healing potion",
             "desc",
@@ -671,7 +671,7 @@ public sealed class MerchantTabViewModelTests
             CastingCost: null,
             new ResourceSetViewModel(new WorldResourceSet(50, 0, 0, 0, 0, 0), ResourceSetProjection.All))));
         Assert.That(screen.SellItems[0].Details, Is.EqualTo(new ItemDetailsViewModel(
-            new AssetSpriteKey.ItemIcon(new AssetSpriteKey.ItemIconSource.Item(ownedDefinition.Id)),
+            new AssetSpriteKey.ItemIcon(new AssetSpriteKey.ItemIconSource.Item(ownedDefinition.Id)) { ModId = null },
             "name",
             "Healing potion",
             "desc",

@@ -7,20 +7,20 @@ internal static class RefinePromptMap
 {
     private static readonly FrozenSet<AssetAnimationKey.BattleUnitAura> BattleUnitAuras =
     [
-        new(new UnitDefinitionId("g000uu8004"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker)
+        new(new UnitDefinitionId("g000uu8004"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker) { ModId = null }
     ];
 
     private static readonly FrozenSet<AssetAnimationKey.CapitalBuilding> CapitalBuildings =
     [
-        new(new WorldPlayerBuildingDefinitionId("g000bb0004")),
-        new(new WorldPlayerBuildingDefinitionId("g000bb0063")),
-        new(new WorldPlayerBuildingDefinitionId("g000bb0072")),
-        new(new WorldPlayerBuildingDefinitionId("g000bb0100")),
-        new(new WorldPlayerBuildingDefinitionId("g000bb0101")),
-        new(new WorldPlayerBuildingDefinitionId("g000bb0103")),
-        new(new WorldPlayerBuildingDefinitionId("g000bb0109")),
-        new(new WorldPlayerBuildingDefinitionId("g000bb0116")),
-        new(new WorldPlayerBuildingDefinitionId("g000bb0120"))
+        new(new WorldPlayerBuildingDefinitionId("g000bb0004")) { ModId = null },
+        new(new WorldPlayerBuildingDefinitionId("g000bb0063")) { ModId = null },
+        new(new WorldPlayerBuildingDefinitionId("g000bb0072")) { ModId = null },
+        new(new WorldPlayerBuildingDefinitionId("g000bb0100")) { ModId = null },
+        new(new WorldPlayerBuildingDefinitionId("g000bb0101")) { ModId = null },
+        new(new WorldPlayerBuildingDefinitionId("g000bb0103")) { ModId = null },
+        new(new WorldPlayerBuildingDefinitionId("g000bb0109")) { ModId = null },
+        new(new WorldPlayerBuildingDefinitionId("g000bb0116")) { ModId = null },
+        new(new WorldPlayerBuildingDefinitionId("g000bb0120")) { ModId = null }
     ];
 
     public static RefinePrompt? GetPrompt(AssetImageKey key)

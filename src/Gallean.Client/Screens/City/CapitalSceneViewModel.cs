@@ -27,7 +27,7 @@ internal sealed record CapitalSceneViewModel(
                 {
                     case CapitalSceneLayerDefinition.Background background:
                         layers.Add(new CapitalSceneLayerViewModel(
-                            GetBackgroundKey(assets, race, background.Index),
+                            GetBackgroundKey(assets, race, background.Index, definitions.ModId),
                             AnimationKey: null,
                             Building: null,
                             IsConstructed: false));
@@ -35,14 +35,14 @@ internal sealed record CapitalSceneViewModel(
                     case CapitalSceneLayerDefinition.Animation animation:
                         layers.Add(new CapitalSceneLayerViewModel(
                             SpriteKey: null,
-                            AnimationKey: new AssetAnimationKey.CapitalBackgroundOverlay(race, animation.Index),
+                            AnimationKey: new AssetAnimationKey.CapitalBackgroundOverlay(race, animation.Index) { ModId = definitions.ModId },
                             Building: null,
                             IsConstructed: false));
                         break;
                     case CapitalSceneLayerDefinition.Building building when acquiredBuildings.Contains(building.BuildingId):
                         layers.Add(new CapitalSceneLayerViewModel(
                             SpriteKey: null,
-                            AnimationKey: new AssetAnimationKey.CapitalBuilding(building.BuildingId),
+                            AnimationKey: new AssetAnimationKey.CapitalBuilding(building.BuildingId) { ModId = definitions.ModId },
                             CapitalBuildingViewModel.Create(building.BuildingId, definitions, texts),
                             IsConstructed: building.BuildingId == constructedBuildingId));
                         break;
@@ -51,7 +51,7 @@ internal sealed record CapitalSceneViewModel(
                 }
             }
 
-            return new CapitalSceneViewModel(GetBackgroundKey(assets, race, 0), layers);
+            return new CapitalSceneViewModel(GetBackgroundKey(assets, race, 0, definitions.ModId), layers);
         }
         else
         {
@@ -59,16 +59,16 @@ internal sealed record CapitalSceneViewModel(
         }
     }
 
-    private static AssetSpriteKey GetBackgroundKey(IAssetMetadataProvider assets, WorldRace race, int variant)
+    private static AssetSpriteKey GetBackgroundKey(IAssetMetadataProvider assets, WorldRace race, int variant, ModId? modId)
     {
-        AssetSpriteKey.CapitalBackgroundV2 key = new(race, variant);
+        AssetSpriteKey.CapitalBackgroundV2 key = new(race, variant) { ModId = modId };
 
         if (assets.GetOptionalSpriteMetadata(key) is not null)
         {
             return key;
         }
 
-        return new AssetSpriteKey.CapitalBackground(race, variant);
+        return new AssetSpriteKey.CapitalBackground(race, variant) { ModId = modId };
     }
 
     public bool Equals(CapitalSceneViewModel? other)

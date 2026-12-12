@@ -4,7 +4,7 @@ internal sealed record MenuBackgroundViewModel(
     AssetSpriteKey SpriteKey,
     IReadOnlyList<AssetAnimationKey> OverlayKeys)
 {
-    public static MenuBackgroundViewModel? TryCreateRaceSelection(WorldRace race)
+    public static MenuBackgroundViewModel? TryCreateRaceSelection(WorldRace race, ModId? modId)
     {
         if (race == WorldRace.Neutral)
         {
@@ -12,7 +12,7 @@ internal sealed record MenuBackgroundViewModel(
         }
         else
         {
-            return CreateRaceSelection(race);
+            return CreateRaceSelection(race, modId);
         }
     }
 
@@ -26,15 +26,15 @@ internal sealed record MenuBackgroundViewModel(
         }
     }
 
-    private static MenuBackgroundViewModel CreateRaceSelection(WorldRace race)
+    private static MenuBackgroundViewModel CreateRaceSelection(WorldRace race, ModId? modId)
     {
         List<AssetAnimationKey> overlayKeys = [];
 
         for (int variant = 0; variant < AssetAnimationKey.RaceSelectionBackgroundOverlay.VariantCount; variant++)
         {
-            overlayKeys.Add(new AssetAnimationKey.RaceSelectionBackgroundOverlay(race, variant));
+            overlayKeys.Add(new AssetAnimationKey.RaceSelectionBackgroundOverlay(race, variant) { ModId = modId });
         }
 
-        return new MenuBackgroundViewModel(new AssetSpriteKey.RaceSelectionBackground(race), overlayKeys);
+        return new MenuBackgroundViewModel(new AssetSpriteKey.RaceSelectionBackground(race) { ModId = modId }, overlayKeys);
     }
 }

@@ -5,6 +5,7 @@ using Gallean.Common;
 namespace Gallean.Client;
 
 internal sealed record BattleRenderState(
+    ModId? ModId,
     AssetSpriteKey.BattleBackground Background,
     BattleMarkerConfiguration MarkerConfiguration,
     IReadOnlyList<BattleRenderState.Unit> Units,

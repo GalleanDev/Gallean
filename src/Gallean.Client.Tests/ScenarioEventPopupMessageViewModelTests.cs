@@ -32,7 +32,7 @@ public sealed class ScenarioEventPopupMessageViewModelTests
     [Test]
     public void PortraitTest()
     {
-        ScenarioEventPopupMessageViewModel message = new(new ScenarioEventPopupMessage([new ScenarioTextSpan("Well met.", ScenarioTextSpanType.Text)], "Scout", new AssetSpriteKey.UnitEventPortrait(new ScenarioEventPortraitId("speaker")), IsPortraitLeft: true));
+        ScenarioEventPopupMessageViewModel message = new(new ScenarioEventPopupMessage([new ScenarioTextSpan("Well met.", ScenarioTextSpanType.Text)], "Scout", new AssetSpriteKey.UnitEventPortrait(new ScenarioEventPortraitId("speaker")) { ModId = null }, IsPortraitLeft: true));
 
         Assert.That(message.IsNarration, Is.False);
         Assert.That(message.IsShortNarration, Is.False);

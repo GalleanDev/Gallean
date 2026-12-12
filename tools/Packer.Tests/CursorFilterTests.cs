@@ -58,8 +58,8 @@ public sealed class CursorFilterTests
     [Test]
     public void EraseTest()
     {
-        AssetAnimationKey.Cursor key = new(AssetAnimationKey.CursorType.EnterCity);
-        AssetAnimationKey.Cursor arrowKey = new(AssetAnimationKey.CursorType.Default);
+        AssetAnimationKey.Cursor key = new(AssetAnimationKey.CursorType.EnterCity) { ModId = null };
+        AssetAnimationKey.Cursor arrowKey = new(AssetAnimationKey.CursorType.Default) { ModId = null };
 
         TestSpriteFilterSource source = new(new Dictionary<AssetKey, IReadOnlyList<AssetSprite>>
         {
@@ -92,7 +92,7 @@ public sealed class CursorFilterTests
     [Test]
     public void OwnArtTest()
     {
-        AssetAnimationKey.Cursor key = new(AssetAnimationKey.CursorType.BattleAttack);
+        AssetAnimationKey.Cursor key = new(AssetAnimationKey.CursorType.BattleAttack) { ModId = null };
         TestSpriteFilterSource source = new([]);
         AssetSprite frame = MakeSprite(0, 0, "ss", "ss");
 
@@ -104,7 +104,7 @@ public sealed class CursorFilterTests
     [Test]
     public void MissingArrowTest()
     {
-        AssetAnimationKey.Cursor key = new(AssetAnimationKey.CursorType.EnterCity);
+        AssetAnimationKey.Cursor key = new(AssetAnimationKey.CursorType.EnterCity) { ModId = null };
         TestSpriteFilterSource source = new([]);
         AssetSprite frame = MakeSprite(0, 0, "ss", "ss");
         CursorFilter filter = new();

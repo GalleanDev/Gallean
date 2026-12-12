@@ -869,7 +869,7 @@ public sealed class StackTabViewModelTests
             Assert.That(screen.Leader, Is.EqualTo(new StackLeaderViewModel(
                 management,
                 stack.Id,
-                new AssetSpriteKey.UnitEventPortrait(new ScenarioEventPortraitId("leader")),
+                new AssetSpriteKey.UnitEventPortrait(new ScenarioEventPortraitId("leader")) { ModId = null },
                 "name",
                 [
                     new StatRowViewModel(IconMoniker.Hitpoint, "Hit points", new StatValueViewModel(TextSpans.FromText("100 / 100"), 0), null, null),
@@ -878,7 +878,7 @@ public sealed class StackTabViewModelTests
                     new StatRowViewModel(IconMoniker.Leadership, "Leadership", new StatValueViewModel(TextSpans.FromText("3"), 0), null, null)
                 ],
                 new UnitDetailsViewModel(
-                    new AssetSpriteKey.UnitEventPortrait(new ScenarioEventPortraitId("leader")),
+                    new AssetSpriteKey.UnitEventPortrait(new ScenarioEventPortraitId("leader")) { ModId = null },
                     "name",
                     "description",
                     1,
@@ -983,7 +983,7 @@ public sealed class StackTabViewModelTests
         Assert.That(screen.Leader, Is.EqualTo(new StackLeaderViewModel(
             management,
             stack.Id,
-            new AssetSpriteKey.UnitEventPortrait(new ScenarioEventPortraitId("leader")),
+            new AssetSpriteKey.UnitEventPortrait(new ScenarioEventPortraitId("leader")) { ModId = null },
             "name",
             [
                 new StatRowViewModel(IconMoniker.Hitpoint, "Hit points", new StatValueViewModel(TextSpans.FromText("100 / 100"), 0), null, null),
@@ -992,7 +992,7 @@ public sealed class StackTabViewModelTests
                 new StatRowViewModel(IconMoniker.Leadership, "Leadership", new StatValueViewModel(TextSpans.FromText("3"), 0), null, null)
             ],
             new UnitDetailsViewModel(
-                new AssetSpriteKey.UnitEventPortrait(new ScenarioEventPortraitId("leader")),
+                new AssetSpriteKey.UnitEventPortrait(new ScenarioEventPortraitId("leader")) { ModId = null },
                 "name",
                 "description",
                 1,
@@ -1276,7 +1276,7 @@ public sealed class StackTabViewModelTests
         {
             Assert.That(emptySlot.Details, Is.Null);
             Assert.That(leaderDetails, Is.EqualTo(new UnitDetailsViewModel(
-                new AssetSpriteKey.UnitEventPortrait(ScenarioEventPortraitId.Unit(leaderDefinition.Id)),
+                new AssetSpriteKey.UnitEventPortrait(ScenarioEventPortraitId.Unit(leaderDefinition.Id)) { ModId = null },
                 "name",
                 "description",
                 1,
@@ -1309,7 +1309,7 @@ public sealed class StackTabViewModelTests
                 GrantedWards: null,
                 BattleItems: [])));
             Assert.That(soldierDetails, Is.EqualTo(new UnitDetailsViewModel(
-                new AssetSpriteKey.UnitEventPortrait(ScenarioEventPortraitId.Unit(soldierDefinition.Id)),
+                new AssetSpriteKey.UnitEventPortrait(ScenarioEventPortraitId.Unit(soldierDefinition.Id)) { ModId = null },
                 "name",
                 "description",
                 1,
@@ -2294,7 +2294,7 @@ public sealed class StackTabViewModelTests
         UnitDetailsViewModel summonDetails = Assert.NotNull(FindSlot(screen.UnitGrid, GridPosition.FrontCenter).Details);
 
         Assert.That(summonDetails, Is.EqualTo(new UnitDetailsViewModel(
-            new AssetSpriteKey.UnitEventPortrait(ScenarioEventPortraitId.Unit(summonDefinition.Id)),
+            new AssetSpriteKey.UnitEventPortrait(ScenarioEventPortraitId.Unit(summonDefinition.Id)) { ModId = null },
             "name",
             "description",
             1,
@@ -2472,7 +2472,7 @@ public sealed class StackTabViewModelTests
         UnitDetailsViewModel leaderDetails = Assert.NotNull(FindSlot(screen.UnitGrid, GridPosition.FrontBottom).Details);
 
         Assert.That(leaderDetails, Is.EqualTo(new UnitDetailsViewModel(
-            new AssetSpriteKey.UnitEventPortrait(ScenarioEventPortraitId.Unit(leaderDefinition.Id)),
+            new AssetSpriteKey.UnitEventPortrait(ScenarioEventPortraitId.Unit(leaderDefinition.Id)) { ModId = null },
             "name",
             "description",
             1,
@@ -2561,7 +2561,7 @@ public sealed class StackTabViewModelTests
         UnitDetailsViewModel leaderDetails = Assert.NotNull(FindSlot(screen.UnitGrid, GridPosition.FrontBottom).Details);
 
         Assert.That(leaderDetails, Is.EqualTo(new UnitDetailsViewModel(
-            new AssetSpriteKey.UnitEventPortrait(ScenarioEventPortraitId.Unit(leaderDefinition.Id)),
+            new AssetSpriteKey.UnitEventPortrait(ScenarioEventPortraitId.Unit(leaderDefinition.Id)) { ModId = null },
             "name",
             "description",
             1,
@@ -2639,7 +2639,7 @@ public sealed class StackTabViewModelTests
         UnitDetailsViewModel leaderDetails = Assert.NotNull(FindSlot(screen.UnitGrid, GridPosition.FrontBottom).Details);
 
         Assert.That(leaderDetails, Is.EqualTo(new UnitDetailsViewModel(
-            new AssetSpriteKey.UnitEventPortrait(ScenarioEventPortraitId.Unit(leaderDefinition.Id)),
+            new AssetSpriteKey.UnitEventPortrait(ScenarioEventPortraitId.Unit(leaderDefinition.Id)) { ModId = null },
             "name",
             "description",
             1,
@@ -2724,7 +2724,7 @@ public sealed class StackTabViewModelTests
         UnitDetailsViewModel leaderDetails = Assert.NotNull(FindSlot(screen.UnitGrid, GridPosition.FrontBottom).Details);
 
         Assert.That(leaderDetails, Is.EqualTo(new UnitDetailsViewModel(
-            new AssetSpriteKey.UnitEventPortrait(ScenarioEventPortraitId.Unit(leaderDefinition.Id)),
+            new AssetSpriteKey.UnitEventPortrait(ScenarioEventPortraitId.Unit(leaderDefinition.Id)) { ModId = null },
             "name",
             "description",
             1,
@@ -2854,7 +2854,7 @@ public sealed class StackTabViewModelTests
         UnitDetailsViewModel leaderDetails = Assert.NotNull(FindSlot(screen.UnitGrid, GridPosition.FrontBottom).Details);
 
         Assert.That(leaderDetails, Is.EqualTo(new UnitDetailsViewModel(
-            new AssetSpriteKey.UnitEventPortrait(ScenarioEventPortraitId.Unit(leaderDefinition.Id)),
+            new AssetSpriteKey.UnitEventPortrait(ScenarioEventPortraitId.Unit(leaderDefinition.Id)) { ModId = null },
             "name",
             "description",
             1,
@@ -3041,7 +3041,7 @@ public sealed class StackTabViewModelTests
         {
             Assert.That(FindEquipmentSlot(screen, LeaderEquipmentSlot.Battle2).Details, Is.Null);
             Assert.That(weaponDetails, Is.EqualTo(new ItemDetailsViewModel(
-                new AssetSpriteKey.ItemIcon(new AssetSpriteKey.ItemIconSource.Item(weapon.Id)),
+                new AssetSpriteKey.ItemIcon(new AssetSpriteKey.ItemIconSource.Item(weapon.Id)) { ModId = null },
                 "name",
                 "Weapon",
                 "desc",
@@ -3052,7 +3052,7 @@ public sealed class StackTabViewModelTests
                 CastingCost: null,
                 new ResourceSetViewModel(WorldResourceSet.Empty with { Gold = 150 }, ResourceSetProjection.All))));
             Assert.That(talismanDetails, Is.EqualTo(new ItemDetailsViewModel(
-                new AssetSpriteKey.ItemIcon(new AssetSpriteKey.ItemIconSource.Item(talisman.Id)),
+                new AssetSpriteKey.ItemIcon(new AssetSpriteKey.ItemIconSource.Item(talisman.Id)) { ModId = null },
                 "Talisman of Fire (2)",
                 "Talisman",
                 "desc",
@@ -3139,7 +3139,7 @@ public sealed class StackTabViewModelTests
         using (Assert.EnterMultipleScope())
         {
             Assert.That(details, Is.EqualTo(new ItemDetailsViewModel(
-                new AssetSpriteKey.ItemIcon(new AssetSpriteKey.ItemIconSource.Item(staff.Id)),
+                new AssetSpriteKey.ItemIcon(new AssetSpriteKey.ItemIconSource.Item(staff.Id)) { ModId = null },
                 "Staff of Thunder",
                 "Staff",
                 "desc",
@@ -3228,14 +3228,14 @@ public sealed class StackTabViewModelTests
         ItemDetailsViewModel details = screen.Inventory.Items[0].Details;
 
         Assert.That(details, Is.EqualTo(new ItemDetailsViewModel(
-            new AssetSpriteKey.ItemIcon(new AssetSpriteKey.ItemIconSource.Item(orb.Id)),
+            new AssetSpriteKey.ItemIcon(new AssetSpriteKey.ItemIconSource.Item(orb.Id)) { ModId = null },
             "Squire Orb",
             "Orb",
             "desc",
             Attack: null,
             [
                 new SummonViewModel(
-                    new AssetSpriteKey.UnitPortrait(squireDefinition.Id),
+                    new AssetSpriteKey.UnitPortrait(squireDefinition.Id) { ModId = null },
                     "Squire",
                     1,
                     new ItemAttackViewModel("25", new UnitAttackViewModel("Damage", new UnitAttackSourceViewModel(IconMoniker.AttackSourceWeapon, "Weapon", Theme.AttackSource.WeaponColor), false, null, null)),
@@ -3323,14 +3323,14 @@ public sealed class StackTabViewModelTests
         ItemDetailsViewModel details = screen.Inventory.Items[0].Details;
 
         Assert.That(details, Is.EqualTo(new ItemDetailsViewModel(
-            new AssetSpriteKey.ItemIcon(new AssetSpriteKey.ItemIconSource.Scroll(WorldRace.Human)),
+            new AssetSpriteKey.ItemIcon(new AssetSpriteKey.ItemIconSource.Scroll(WorldRace.Human)) { ModId = null },
             "Hound Scroll",
             "Scroll",
             "desc",
             Attack: null,
             [
                 new SummonViewModel(
-                    new AssetSpriteKey.UnitPortrait(houndDefinition.Id),
+                    new AssetSpriteKey.UnitPortrait(houndDefinition.Id) { ModId = null },
                     "Hound",
                     1,
                     new ItemAttackViewModel("25", new UnitAttackViewModel("Damage", new UnitAttackSourceViewModel(IconMoniker.AttackSourceWeapon, "Weapon", Theme.AttackSource.WeaponColor), false, null, null)),
@@ -3400,7 +3400,7 @@ public sealed class StackTabViewModelTests
         UnitDetailsViewModel leaderDetails = Assert.NotNull(FindSlot(screen.UnitGrid, GridPosition.FrontBottom).Details);
 
         Assert.That(leaderDetails, Is.EqualTo(new UnitDetailsViewModel(
-            new AssetSpriteKey.UnitEventPortrait(ScenarioEventPortraitId.Unit(leaderDefinition.Id)),
+            new AssetSpriteKey.UnitEventPortrait(ScenarioEventPortraitId.Unit(leaderDefinition.Id)) { ModId = null },
             "name",
             "description",
             1,
@@ -3499,7 +3499,7 @@ public sealed class StackTabViewModelTests
         UnitDetailsViewModel summonerDetails = Assert.NotNull(FindSlot(screen.UnitGrid, GridPosition.BackCenter).Details);
 
         Assert.That(summonerDetails, Is.EqualTo(new UnitDetailsViewModel(
-            new AssetSpriteKey.UnitEventPortrait(ScenarioEventPortraitId.Unit(summonerDefinition.Id)),
+            new AssetSpriteKey.UnitEventPortrait(ScenarioEventPortraitId.Unit(summonerDefinition.Id)) { ModId = null },
             "name",
             "description",
             1,
@@ -3532,7 +3532,7 @@ public sealed class StackTabViewModelTests
                 "Summons",
                 [
                     new SummonViewModel(
-                        new AssetSpriteKey.UnitPortrait(houndDefinition.Id),
+                        new AssetSpriteKey.UnitPortrait(houndDefinition.Id) { ModId = null },
                         "Hound",
                         1,
                         new ItemAttackViewModel("25", new UnitAttackViewModel("Damage", new UnitAttackSourceViewModel(IconMoniker.AttackSourceWeapon, "Weapon", Theme.AttackSource.WeaponColor), false, null, null)),
@@ -3613,7 +3613,7 @@ public sealed class StackTabViewModelTests
         UnitDetailsViewModel transformerDetails = Assert.NotNull(FindSlot(screen.UnitGrid, GridPosition.BackCenter).Details);
 
         Assert.That(transformerDetails, Is.EqualTo(new UnitDetailsViewModel(
-            new AssetSpriteKey.UnitEventPortrait(ScenarioEventPortraitId.Unit(transformerDefinition.Id)),
+            new AssetSpriteKey.UnitEventPortrait(ScenarioEventPortraitId.Unit(transformerDefinition.Id)) { ModId = null },
             "name",
             "description",
             1,
@@ -3646,7 +3646,7 @@ public sealed class StackTabViewModelTests
                 "Transforms into",
                 [
                     new SummonViewModel(
-                        new AssetSpriteKey.UnitPortrait(beastDefinition.Id),
+                        new AssetSpriteKey.UnitPortrait(beastDefinition.Id) { ModId = null },
                         "Beast",
                         1,
                         new ItemAttackViewModel("40", new UnitAttackViewModel("Damage", new UnitAttackSourceViewModel(IconMoniker.AttackSourceWeapon, "Weapon", Theme.AttackSource.WeaponColor), false, null, null)),
@@ -3732,7 +3732,7 @@ public sealed class StackTabViewModelTests
         UnitDetailsViewModel transformerDetails = Assert.NotNull(FindSlot(screen.UnitGrid, GridPosition.BackCenter).Details);
 
         Assert.That(transformerDetails, Is.EqualTo(new UnitDetailsViewModel(
-            new AssetSpriteKey.UnitEventPortrait(ScenarioEventPortraitId.Unit(transformerDefinition.Id)),
+            new AssetSpriteKey.UnitEventPortrait(ScenarioEventPortraitId.Unit(transformerDefinition.Id)) { ModId = null },
             "name",
             "description",
             1,
@@ -3765,7 +3765,7 @@ public sealed class StackTabViewModelTests
                 "Transforms enemies into",
                 [
                     new SummonViewModel(
-                        new AssetSpriteKey.UnitPortrait(frogDefinition.Id),
+                        new AssetSpriteKey.UnitPortrait(frogDefinition.Id) { ModId = null },
                         "Frog",
                         1,
                         new ItemAttackViewModel("5", new UnitAttackViewModel("Damage", new UnitAttackSourceViewModel(IconMoniker.AttackSourceWeapon, "Weapon", Theme.AttackSource.WeaponColor), false, null, null)),
@@ -3777,7 +3777,7 @@ public sealed class StackTabViewModelTests
                             new StatRowViewModel(IconMoniker.Initiative, "Initiative", new StatValueViewModel(TextSpans.FromText("30"), 0), null, null)
                         ]),
                     new SummonViewModel(
-                        new AssetSpriteKey.UnitPortrait(toadDefinition.Id),
+                        new AssetSpriteKey.UnitPortrait(toadDefinition.Id) { ModId = null },
                         "Toad",
                         1,
                         new ItemAttackViewModel("15", new UnitAttackViewModel("Damage", new UnitAttackSourceViewModel(IconMoniker.AttackSourceWeapon, "Weapon", Theme.AttackSource.WeaponColor), false, null, null)),
@@ -3867,7 +3867,7 @@ public sealed class StackTabViewModelTests
         {
             Assert.That(leaderDetails.IsUpgradeBlocked, Is.False);
             Assert.That(squireDetails, Is.EqualTo(new UnitDetailsViewModel(
-                new AssetSpriteKey.UnitEventPortrait(ScenarioEventPortraitId.Unit(squireDefinition.Id)),
+                new AssetSpriteKey.UnitEventPortrait(ScenarioEventPortraitId.Unit(squireDefinition.Id)) { ModId = null },
                 "name",
                 "description",
                 1,
@@ -4033,7 +4033,7 @@ public sealed class StackTabViewModelTests
         UnitDetailsViewModel wardedDetails = Assert.NotNull(FindSlot(screen.UnitGrid, GridPosition.FrontCenter).Details);
 
         Assert.That(wardedDetails, Is.EqualTo(new UnitDetailsViewModel(
-            new AssetSpriteKey.UnitEventPortrait(ScenarioEventPortraitId.Unit(wardedDefinition.Id)),
+            new AssetSpriteKey.UnitEventPortrait(ScenarioEventPortraitId.Unit(wardedDefinition.Id)) { ModId = null },
             "name",
             "description",
             1,
@@ -4209,7 +4209,7 @@ public sealed class StackTabViewModelTests
         Assert.That(screen.Leader, Is.EqualTo(new StackLeaderViewModel(
             management,
             stack.Id,
-            new AssetSpriteKey.UnitEventPortrait(new ScenarioEventPortraitId("leader")),
+            new AssetSpriteKey.UnitEventPortrait(new ScenarioEventPortraitId("leader")) { ModId = null },
             "name",
             [
                 new StatRowViewModel(IconMoniker.Hitpoint, "Hit points", new StatValueViewModel(TextSpans.FromText("100 / 100"), 0), null, null),
@@ -4218,7 +4218,7 @@ public sealed class StackTabViewModelTests
                 new StatRowViewModel(IconMoniker.Leadership, "Leadership", new StatValueViewModel(TextSpans.FromText("3"), 0), null, null)
             ],
             new UnitDetailsViewModel(
-                new AssetSpriteKey.UnitEventPortrait(new ScenarioEventPortraitId("leader")),
+                new AssetSpriteKey.UnitEventPortrait(new ScenarioEventPortraitId("leader")) { ModId = null },
                 "name",
                 "description",
                 1,
@@ -4709,7 +4709,7 @@ public sealed class StackTabViewModelTests
         UnitDetailsViewModel boosterDetails = Assert.NotNull(FindSlot(screen.UnitGrid, GridPosition.BackBottom).Details);
 
         Assert.That(boosterDetails, Is.EqualTo(new UnitDetailsViewModel(
-            new AssetSpriteKey.UnitEventPortrait(ScenarioEventPortraitId.Unit(boosterDefinition.Id)),
+            new AssetSpriteKey.UnitEventPortrait(ScenarioEventPortraitId.Unit(boosterDefinition.Id)) { ModId = null },
             "name",
             "description",
             1,
@@ -4795,7 +4795,7 @@ public sealed class StackTabViewModelTests
         UnitDetailsViewModel leaderDetails = Assert.NotNull(FindSlot(screen.UnitGrid, GridPosition.FrontBottom).Details);
 
         Assert.That(leaderDetails, Is.EqualTo(new UnitDetailsViewModel(
-            new AssetSpriteKey.UnitEventPortrait(ScenarioEventPortraitId.Unit(leaderDefinition.Id)),
+            new AssetSpriteKey.UnitEventPortrait(ScenarioEventPortraitId.Unit(leaderDefinition.Id)) { ModId = null },
             "name",
             "description",
             1,
@@ -4897,7 +4897,7 @@ public sealed class StackTabViewModelTests
         UnitDetailsViewModel savageDetails = Assert.NotNull(FindSlot(screen.UnitGrid, GridPosition.FrontCenter).Details);
 
         Assert.That(savageDetails, Is.EqualTo(new UnitDetailsViewModel(
-            new AssetSpriteKey.UnitEventPortrait(ScenarioEventPortraitId.Unit(savageDefinition.Id)),
+            new AssetSpriteKey.UnitEventPortrait(ScenarioEventPortraitId.Unit(savageDefinition.Id)) { ModId = null },
             "name",
             "description",
             1,
@@ -5234,7 +5234,7 @@ public sealed class StackTabViewModelTests
         Assert.That(screen.Leader, Is.EqualTo(new StackLeaderViewModel(
             management,
             stack.Id,
-            new AssetSpriteKey.UnitEventPortrait(new ScenarioEventPortraitId("leader")),
+            new AssetSpriteKey.UnitEventPortrait(new ScenarioEventPortraitId("leader")) { ModId = null },
             "name",
             [
                 new StatRowViewModel(IconMoniker.Hitpoint, "Hit points", new StatValueViewModel(TextSpans.FromText("100 / 100"), 0), null, null),
@@ -5243,7 +5243,7 @@ public sealed class StackTabViewModelTests
                 new StatRowViewModel(IconMoniker.Leadership, "Leadership", new StatValueViewModel(TextSpans.FromText("3"), 0), null, null)
             ],
             new UnitDetailsViewModel(
-                new AssetSpriteKey.UnitEventPortrait(new ScenarioEventPortraitId("leader")),
+                new AssetSpriteKey.UnitEventPortrait(new ScenarioEventPortraitId("leader")) { ModId = null },
                 "name",
                 "description",
                 1,
@@ -5338,7 +5338,7 @@ public sealed class StackTabViewModelTests
         MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tabs[0]);
 
         Assert.That(screen.Inventory.Items[0].Details, Is.EqualTo(new ItemDetailsViewModel(
-            new AssetSpriteKey.ItemIcon(new AssetSpriteKey.ItemIconSource.Item(crystal.Id)),
+            new AssetSpriteKey.ItemIcon(new AssetSpriteKey.ItemIconSource.Item(crystal.Id)) { ModId = null },
             "Soul Crystal",
             "Weapon",
             "desc",
@@ -5882,7 +5882,7 @@ public sealed class StackTabViewModelTests
         UnitDetailsViewModel giantDetails = Assert.NotNull(FindSlot(screen.UnitGrid, GridPosition.FrontCenter).Details);
 
         Assert.That(giantDetails, Is.EqualTo(new UnitDetailsViewModel(
-            new AssetSpriteKey.UnitEventPortrait(ScenarioEventPortraitId.Unit(giantDefinition.Id)),
+            new AssetSpriteKey.UnitEventPortrait(ScenarioEventPortraitId.Unit(giantDefinition.Id)) { ModId = null },
             "name",
             "description",
             1,

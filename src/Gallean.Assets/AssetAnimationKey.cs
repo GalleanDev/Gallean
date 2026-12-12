@@ -12,7 +12,7 @@ public closed record AssetAnimationKey : AssetImageKey, IParsable<AssetAnimation
     {
         internal const string Category = "water";
 
-        public override string CanonicalId => Category;
+        protected override string NeutralId => Category;
     }
 
     public sealed record StackUnit(UnitDefinitionId DefinitionId, StackUnitPose Pose, int Direction) : AssetAnimationKey
@@ -21,7 +21,7 @@ public closed record AssetAnimationKey : AssetImageKey, IParsable<AssetAnimation
 
         public int Direction { get; } = Direction.Mod(DirectionCount);
 
-        public override string CanonicalId => $"{Category}/{Token(DefinitionId)}/{Token(Pose)}/{Direction}";
+        protected override string NeutralId => $"{Category}/{Token(DefinitionId)}/{Token(Pose)}/{Direction}";
 
         internal static StackUnit? Parse(IReadOnlyList<string> tokens)
         {
@@ -30,7 +30,7 @@ public closed record AssetAnimationKey : AssetImageKey, IParsable<AssetAnimation
                 [string unitId, string pose, string direction] => new StackUnit(
                     new UnitDefinitionId(unitId),
                     ParseEnum<StackUnitPose>(pose),
-                    ParseInt(direction)),
+                    ParseInt(direction)) { ModId = null },
                 _ => null
             };
         }
@@ -42,7 +42,7 @@ public closed record AssetAnimationKey : AssetImageKey, IParsable<AssetAnimation
 
         public int Direction { get; } = Direction.Mod(DirectionCount);
 
-        public override string CanonicalId => $"{Category}/{Token(DefinitionId)}/{Token(Pose)}/{Direction}";
+        protected override string NeutralId => $"{Category}/{Token(DefinitionId)}/{Token(Pose)}/{Direction}";
 
         internal static StackUnitShadow? Parse(IReadOnlyList<string> tokens)
         {
@@ -51,7 +51,7 @@ public closed record AssetAnimationKey : AssetImageKey, IParsable<AssetAnimation
                 [string unitId, string pose, string direction] => new StackUnitShadow(
                     new UnitDefinitionId(unitId),
                     ParseEnum<StackUnitPose>(pose),
-                    ParseInt(direction)),
+                    ParseInt(direction)) { ModId = null },
                 _ => null
             };
         }
@@ -63,7 +63,7 @@ public closed record AssetAnimationKey : AssetImageKey, IParsable<AssetAnimation
 
         public int Direction { get; } = Direction.Mod(DirectionCount);
 
-        public override string CanonicalId => $"{Category}/{Token(DefinitionId)}/{Token(Pose)}/{Direction}";
+        protected override string NeutralId => $"{Category}/{Token(DefinitionId)}/{Token(Pose)}/{Direction}";
 
         internal static StackUnitAura? Parse(IReadOnlyList<string> tokens)
         {
@@ -72,7 +72,7 @@ public closed record AssetAnimationKey : AssetImageKey, IParsable<AssetAnimation
                 [string unitId, string pose, string direction] => new StackUnitAura(
                     new UnitDefinitionId(unitId),
                     ParseEnum<StackUnitPose>(pose),
-                    ParseInt(direction)),
+                    ParseInt(direction)) { ModId = null },
                 _ => null
             };
         }
@@ -84,7 +84,7 @@ public closed record AssetAnimationKey : AssetImageKey, IParsable<AssetAnimation
 
         public int Direction { get; } = Direction.Mod(DirectionCount);
 
-        public override string CanonicalId => $"{Category}/{Token(Race)}/{Token(Pose)}/{Direction}";
+        protected override string NeutralId => $"{Category}/{Token(Race)}/{Token(Pose)}/{Direction}";
 
         internal static StackBoat? Parse(IReadOnlyList<string> tokens)
         {
@@ -93,7 +93,7 @@ public closed record AssetAnimationKey : AssetImageKey, IParsable<AssetAnimation
                 [string race, string pose, string direction] => new StackBoat(
                     ParseEnum<WorldRace>(race),
                     ParseEnum<StackUnitPose>(pose),
-                    ParseInt(direction)),
+                    ParseInt(direction)) { ModId = null },
                 _ => null
             };
         }
@@ -105,7 +105,7 @@ public closed record AssetAnimationKey : AssetImageKey, IParsable<AssetAnimation
 
         public int Direction { get; } = Direction.Mod(DirectionCount);
 
-        public override string CanonicalId => $"{Category}/{Token(Race)}/{Token(Pose)}/{Direction}";
+        protected override string NeutralId => $"{Category}/{Token(Race)}/{Token(Pose)}/{Direction}";
 
         internal static StackBoatShadow? Parse(IReadOnlyList<string> tokens)
         {
@@ -114,7 +114,7 @@ public closed record AssetAnimationKey : AssetImageKey, IParsable<AssetAnimation
                 [string race, string pose, string direction] => new StackBoatShadow(
                     ParseEnum<WorldRace>(race),
                     ParseEnum<StackUnitPose>(pose),
-                    ParseInt(direction)),
+                    ParseInt(direction)) { ModId = null },
                 _ => null
             };
         }
@@ -124,35 +124,35 @@ public closed record AssetAnimationKey : AssetImageKey, IParsable<AssetAnimation
     {
         internal const string Category = "stack-destroy-effect";
 
-        public override string CanonicalId => Category;
+        protected override string NeutralId => Category;
     }
 
     public sealed record StackSummonDestroyEffect : AssetAnimationKey
     {
         internal const string Category = "stack-summon-destroy-effect";
 
-        public override string CanonicalId => Category;
+        protected override string NeutralId => Category;
     }
 
     public sealed record StackCreateEffect : AssetAnimationKey
     {
         internal const string Category = "stack-create-effect";
 
-        public override string CanonicalId => Category;
+        protected override string NeutralId => Category;
     }
 
     public sealed record StackOwnerChangeEffect : AssetAnimationKey
     {
         internal const string Category = "stack-owner-change-effect";
 
-        public override string CanonicalId => Category;
+        protected override string NeutralId => Category;
     }
 
     public sealed record StackBattleEffect : AssetAnimationKey
     {
         internal const string Category = "stack-battle-effect";
 
-        public override string CanonicalId => Category;
+        protected override string NeutralId => Category;
     }
 
     public sealed record MountainRemoveEffect(int Size) : AssetAnimationKey
@@ -163,13 +163,13 @@ public closed record AssetAnimationKey : AssetImageKey, IParsable<AssetAnimation
 
         public int Size { get; } = SnapSize(Size);
 
-        public override string CanonicalId => $"{Category}/{Size}";
+        protected override string NeutralId => $"{Category}/{Size}";
 
         internal static MountainRemoveEffect? Parse(IReadOnlyList<string> tokens)
         {
             return tokens switch
             {
-                [string size] => new MountainRemoveEffect(ParseInt(size)),
+                [string size] => new MountainRemoveEffect(ParseInt(size)) { ModId = null },
                 _ => null
             };
         }
@@ -194,7 +194,7 @@ public closed record AssetAnimationKey : AssetImageKey, IParsable<AssetAnimation
     {
         internal const string Category = "battle-unit";
 
-        public override string CanonicalId => $"{Category}/{Token(DefinitionId)}/{Token(Pose)}/{Token(Side)}";
+        protected override string NeutralId => $"{Category}/{Token(DefinitionId)}/{Token(Pose)}/{Token(Side)}";
 
         internal static BattleUnit? Parse(IReadOnlyList<string> tokens)
         {
@@ -203,7 +203,7 @@ public closed record AssetAnimationKey : AssetImageKey, IParsable<AssetAnimation
                 [string unitId, string pose, string side] => new BattleUnit(
                     new UnitDefinitionId(unitId),
                     ParseEnum<BattleUnitPose>(pose),
-                    ParseEnum<BattleSide>(side)),
+                    ParseEnum<BattleSide>(side)) { ModId = null },
                 _ => null
             };
         }
@@ -213,7 +213,7 @@ public closed record AssetAnimationKey : AssetImageKey, IParsable<AssetAnimation
     {
         internal const string Category = "battle-unit-shadow";
 
-        public override string CanonicalId => $"{Category}/{Token(DefinitionId)}/{Token(Pose)}/{Token(Side)}";
+        protected override string NeutralId => $"{Category}/{Token(DefinitionId)}/{Token(Pose)}/{Token(Side)}";
 
         internal static BattleUnitShadow? Parse(IReadOnlyList<string> tokens)
         {
@@ -222,7 +222,7 @@ public closed record AssetAnimationKey : AssetImageKey, IParsable<AssetAnimation
                 [string unitId, string pose, string side] => new BattleUnitShadow(
                     new UnitDefinitionId(unitId),
                     ParseEnum<BattleUnitPose>(pose),
-                    ParseEnum<BattleSide>(side)),
+                    ParseEnum<BattleSide>(side)) { ModId = null },
                 _ => null
             };
         }
@@ -232,7 +232,7 @@ public closed record AssetAnimationKey : AssetImageKey, IParsable<AssetAnimation
     {
         internal const string Category = "battle-unit-aura";
 
-        public override string CanonicalId => $"{Category}/{Token(DefinitionId)}/{Token(Pose)}/{Token(Side)}";
+        protected override string NeutralId => $"{Category}/{Token(DefinitionId)}/{Token(Pose)}/{Token(Side)}";
 
         internal static BattleUnitAura? Parse(IReadOnlyList<string> tokens)
         {
@@ -241,7 +241,7 @@ public closed record AssetAnimationKey : AssetImageKey, IParsable<AssetAnimation
                 [string unitId, string pose, string side] => new BattleUnitAura(
                     new UnitDefinitionId(unitId),
                     ParseEnum<BattleUnitPose>(pose),
-                    ParseEnum<BattleSide>(side)),
+                    ParseEnum<BattleSide>(side)) { ModId = null },
                 _ => null
             };
         }
@@ -262,7 +262,7 @@ public closed record AssetAnimationKey : AssetImageKey, IParsable<AssetAnimation
 
             public int Variant { get; } = Variant.Mod(VariantCount);
 
-            public override string CanonicalId => $"{Category}/{Token(AttackerUnitId)}/{Token(Type)}/{Token(Layer)}/{Token(Side)}/{Variant}";
+            protected override string NeutralId => $"{Category}/{Token(AttackerUnitId)}/{Token(Type)}/{Token(Layer)}/{Token(Side)}/{Variant}";
 
             internal static Attack? Parse(IReadOnlyList<string> tokens)
             {
@@ -273,7 +273,7 @@ public closed record AssetAnimationKey : AssetImageKey, IParsable<AssetAnimation
                         ParseEnum<AttackType>(type),
                         ParseEnum<BattleLayer>(layer),
                         ParseEnum<AttackSide>(side),
-                        ParseInt(variant)),
+                        ParseInt(variant)) { ModId = null },
                     _ => null
                 };
             }
@@ -283,27 +283,27 @@ public closed record AssetAnimationKey : AssetImageKey, IParsable<AssetAnimation
         {
             internal const string Category = "battle-effect-heal";
 
-            public override string CanonicalId => Category;
+            protected override string NeutralId => Category;
         }
 
         public sealed record Blister : BattleEffect
         {
             internal const string Category = "battle-effect-blister";
 
-            public override string CanonicalId => Category;
+            protected override string NeutralId => Category;
         }
 
         public sealed record Item(ItemType Type) : BattleEffect
         {
             internal const string Category = "battle-effect-item";
 
-            public override string CanonicalId => $"{Category}/{Token(Type)}";
+            protected override string NeutralId => $"{Category}/{Token(Type)}";
 
             internal static Item? Parse(IReadOnlyList<string> tokens)
             {
                 return tokens switch
                 {
-                    [string type] => new Item(ParseEnum<ItemType>(type)),
+                    [string type] => new Item(ParseEnum<ItemType>(type)) { ModId = null },
                     _ => null
                 };
             }
@@ -313,14 +313,14 @@ public closed record AssetAnimationKey : AssetImageKey, IParsable<AssetAnimation
         {
             internal const string Category = "battle-effect-death";
 
-            public override string CanonicalId => $"{Category}/{Token(Animation)}/{(IsLarge ? "large" : "small")}";
+            protected override string NeutralId => $"{Category}/{Token(Animation)}/{(IsLarge ? "large" : "small")}";
 
             internal static Death? Parse(IReadOnlyList<string> tokens)
             {
                 return tokens switch
                 {
-                    [string animation, "large"] => new Death(ParseEnum<UnitDeathAnimation>(animation), IsLarge: true),
-                    [string animation, "small"] => new Death(ParseEnum<UnitDeathAnimation>(animation), IsLarge: false),
+                    [string animation, "large"] => new Death(ParseEnum<UnitDeathAnimation>(animation), IsLarge: true) { ModId = null },
+                    [string animation, "small"] => new Death(ParseEnum<UnitDeathAnimation>(animation), IsLarge: false) { ModId = null },
                     _ => null
                 };
             }
@@ -330,14 +330,14 @@ public closed record AssetAnimationKey : AssetImageKey, IParsable<AssetAnimation
         {
             internal const string Category = "battle-effect-level-up";
 
-            public override string CanonicalId => $"{Category}/{Token(Race)}/{(IsLarge ? "large" : "small")}";
+            protected override string NeutralId => $"{Category}/{Token(Race)}/{(IsLarge ? "large" : "small")}";
 
             internal static LevelUp? Parse(IReadOnlyList<string> tokens)
             {
                 return tokens switch
                 {
-                    [string race, "large"] => new LevelUp(ParseEnum<WorldRace>(race), IsLarge: true),
-                    [string race, "small"] => new LevelUp(ParseEnum<WorldRace>(race), IsLarge: false),
+                    [string race, "large"] => new LevelUp(ParseEnum<WorldRace>(race), IsLarge: true) { ModId = null },
+                    [string race, "small"] => new LevelUp(ParseEnum<WorldRace>(race), IsLarge: false) { ModId = null },
                     _ => null
                 };
             }
@@ -347,14 +347,14 @@ public closed record AssetAnimationKey : AssetImageKey, IParsable<AssetAnimation
         {
             internal const string Category = "battle-effect-status";
 
-            public override string CanonicalId => $"{Category}/{Token(Type)}/{(IsLarge ? "large" : "small")}";
+            protected override string NeutralId => $"{Category}/{Token(Type)}/{(IsLarge ? "large" : "small")}";
 
             internal static Status? Parse(IReadOnlyList<string> tokens)
             {
                 return tokens switch
                 {
-                    [string type, "large"] => new Status(ParseEnum<StatusType>(type), IsLarge: true),
-                    [string type, "small"] => new Status(ParseEnum<StatusType>(type), IsLarge: false),
+                    [string type, "large"] => new Status(ParseEnum<StatusType>(type), IsLarge: true) { ModId = null },
+                    [string type, "small"] => new Status(ParseEnum<StatusType>(type), IsLarge: false) { ModId = null },
                     _ => null
                 };
             }
@@ -400,13 +400,13 @@ public closed record AssetAnimationKey : AssetImageKey, IParsable<AssetAnimation
     {
         internal const string Category = "crystal";
 
-        public override string CanonicalId => $"{Category}/{Token(ResourceType)}";
+        protected override string NeutralId => $"{Category}/{Token(ResourceType)}";
 
         internal static Crystal? Parse(IReadOnlyList<string> tokens)
         {
             return tokens switch
             {
-                [string resourceType] => new Crystal(ParseEnum<WorldResourceType>(resourceType)),
+                [string resourceType] => new Crystal(ParseEnum<WorldResourceType>(resourceType)) { ModId = null },
                 _ => null
             };
         }
@@ -421,13 +421,13 @@ public closed record AssetAnimationKey : AssetImageKey, IParsable<AssetAnimation
 
         public int Level { get; } = Math.Clamp(Level, MinLevel, MaxLevel);
 
-        public override string CanonicalId => $"{Category}/{Level}";
+        protected override string NeutralId => $"{Category}/{Level}";
 
         internal static City? Parse(IReadOnlyList<string> tokens)
         {
             return tokens switch
             {
-                [string level] => new City(ParseInt(level)),
+                [string level] => new City(ParseInt(level)) { ModId = null },
                 _ => null
             };
         }
@@ -439,13 +439,13 @@ public closed record AssetAnimationKey : AssetImageKey, IParsable<AssetAnimation
 
         public int Level { get; } = Math.Clamp(Level, City.MinLevel, City.MaxLevel);
 
-        public override string CanonicalId => $"{Category}/{Level}";
+        protected override string NeutralId => $"{Category}/{Level}";
 
         internal static CityShadow? Parse(IReadOnlyList<string> tokens)
         {
             return tokens switch
             {
-                [string level] => new CityShadow(ParseInt(level)),
+                [string level] => new CityShadow(ParseInt(level)) { ModId = null },
                 _ => null
             };
         }
@@ -455,14 +455,14 @@ public closed record AssetAnimationKey : AssetImageKey, IParsable<AssetAnimation
     {
         internal const string Category = "capital";
 
-        public override string CanonicalId => IsCaptured ? $"{Category}/captured/{Token(Race)}" : $"{Category}/{Token(Race)}";
+        protected override string NeutralId => IsCaptured ? $"{Category}/captured/{Token(Race)}" : $"{Category}/{Token(Race)}";
 
         internal static Capital? Parse(IReadOnlyList<string> tokens)
         {
             return tokens switch
             {
-                ["captured", string race] => new Capital(ParseEnum<WorldRace>(race), IsCaptured: true),
-                [string race] => new Capital(ParseEnum<WorldRace>(race), IsCaptured: false),
+                ["captured", string race] => new Capital(ParseEnum<WorldRace>(race), IsCaptured: true) { ModId = null },
+                [string race] => new Capital(ParseEnum<WorldRace>(race), IsCaptured: false) { ModId = null },
                 _ => null
             };
         }
@@ -474,7 +474,7 @@ public closed record AssetAnimationKey : AssetImageKey, IParsable<AssetAnimation
 
         public int Variant { get; } = Variant.Mod(AssetSpriteKey.BattleBackground.GetVariantCount(Location));
 
-        public override string CanonicalId => Location switch
+        protected override string NeutralId => Location switch
         {
             AssetSpriteKey.BattleLocation.Terrain terrain => $"{Category}/terrain/{Token(terrain.Value)}/{Variant}/{Layer}",
             AssetSpriteKey.BattleLocation.Boat => $"{Category}/boat/{Variant}/{Layer}",
@@ -488,15 +488,15 @@ public closed record AssetAnimationKey : AssetImageKey, IParsable<AssetAnimation
             return tokens switch
             {
                 ["terrain", string terrain, string variant, string layer] => new BattleBackgroundOverlay(
-                    new AssetSpriteKey.BattleLocation.Terrain(ParseEnum<WorldMapTerrain>(terrain)), ParseInt(variant), ParseInt(layer)),
+                    new AssetSpriteKey.BattleLocation.Terrain(ParseEnum<WorldMapTerrain>(terrain)), ParseInt(variant), ParseInt(layer)) { ModId = null },
                 ["boat", string variant, string layer] => new BattleBackgroundOverlay(
-                    new AssetSpriteKey.BattleLocation.Boat(), ParseInt(variant), ParseInt(layer)),
+                    new AssetSpriteKey.BattleLocation.Boat(), ParseInt(variant), ParseInt(layer)) { ModId = null },
                 ["city", string variant, string layer] => new BattleBackgroundOverlay(
-                    new AssetSpriteKey.BattleLocation.City(), ParseInt(variant), ParseInt(layer)),
+                    new AssetSpriteKey.BattleLocation.City(), ParseInt(variant), ParseInt(layer)) { ModId = null },
                 ["ruin", string variant, string layer] => new BattleBackgroundOverlay(
-                    new AssetSpriteKey.BattleLocation.Ruin(), ParseInt(variant), ParseInt(layer)),
+                    new AssetSpriteKey.BattleLocation.Ruin(), ParseInt(variant), ParseInt(layer)) { ModId = null },
                 ["capital", string race, string layer] => new BattleBackgroundOverlay(
-                    new AssetSpriteKey.BattleLocation.Capital(ParseEnum<WorldRace>(race)), 0, ParseInt(layer)),
+                    new AssetSpriteKey.BattleLocation.Capital(ParseEnum<WorldRace>(race)), 0, ParseInt(layer)) { ModId = null },
                 _ => null
             };
         }
@@ -510,7 +510,7 @@ public closed record AssetAnimationKey : AssetImageKey, IParsable<AssetAnimation
 
         public int Variant { get; } = Variant.Mod(VariantCount);
 
-        public override string CanonicalId => $"{Category}/{Token(Race)}/{Variant}";
+        protected override string NeutralId => $"{Category}/{Token(Race)}/{Variant}";
 
         internal static CapitalBackgroundOverlay? Parse(IReadOnlyList<string> tokens)
         {
@@ -518,7 +518,7 @@ public closed record AssetAnimationKey : AssetImageKey, IParsable<AssetAnimation
             {
                 [string race, string variant] => new CapitalBackgroundOverlay(
                     ParseEnum<WorldRace>(race),
-                    ParseInt(variant)),
+                    ParseInt(variant)) { ModId = null },
                 _ => null
             };
         }
@@ -532,13 +532,13 @@ public closed record AssetAnimationKey : AssetImageKey, IParsable<AssetAnimation
 
         public int Variant { get; } = Variant.Mod(VariantCount);
 
-        public override string CanonicalId => $"{Category}/{Variant}";
+        protected override string NeutralId => $"{Category}/{Variant}";
 
         internal static MainMenuBackgroundOverlay? Parse(IReadOnlyList<string> tokens)
         {
             return tokens switch
             {
-                [string variant] => new MainMenuBackgroundOverlay(ParseInt(variant)),
+                [string variant] => new MainMenuBackgroundOverlay(ParseInt(variant)) { ModId = null },
                 _ => null
             };
         }
@@ -552,7 +552,7 @@ public closed record AssetAnimationKey : AssetImageKey, IParsable<AssetAnimation
 
         public int Variant { get; } = Variant.Mod(VariantCount);
 
-        public override string CanonicalId => $"{Category}/{Token(Race)}/{Variant}";
+        protected override string NeutralId => $"{Category}/{Token(Race)}/{Variant}";
 
         internal static RaceSelectionBackgroundOverlay? Parse(IReadOnlyList<string> tokens)
         {
@@ -560,7 +560,7 @@ public closed record AssetAnimationKey : AssetImageKey, IParsable<AssetAnimation
             {
                 [string race, string variant] => new RaceSelectionBackgroundOverlay(
                     ParseEnum<WorldRace>(race),
-                    ParseInt(variant)),
+                    ParseInt(variant)) { ModId = null },
                 _ => null
             };
         }
@@ -570,13 +570,13 @@ public closed record AssetAnimationKey : AssetImageKey, IParsable<AssetAnimation
     {
         internal const string Category = "briefing-video";
 
-        public override string CanonicalId => $"{Category}/{Token(ScenarioId)}";
+        protected override string NeutralId => $"{Category}/{Token(ScenarioId)}";
 
         internal static BriefingVideo? Parse(IReadOnlyList<string> tokens)
         {
             return tokens switch
             {
-                [string scenarioId] => new BriefingVideo(new ScenarioId(scenarioId)),
+                [string scenarioId] => new BriefingVideo(new ScenarioId(scenarioId)) { ModId = null },
                 _ => null
             };
         }
@@ -586,13 +586,13 @@ public closed record AssetAnimationKey : AssetImageKey, IParsable<AssetAnimation
     {
         internal const string Category = "victory-video";
 
-        public override string CanonicalId => $"{Category}/{Token(ScenarioId)}";
+        protected override string NeutralId => $"{Category}/{Token(ScenarioId)}";
 
         internal static VictoryVideo? Parse(IReadOnlyList<string> tokens)
         {
             return tokens switch
             {
-                [string scenarioId] => new VictoryVideo(new ScenarioId(scenarioId)),
+                [string scenarioId] => new VictoryVideo(new ScenarioId(scenarioId)) { ModId = null },
                 _ => null
             };
         }
@@ -602,13 +602,13 @@ public closed record AssetAnimationKey : AssetImageKey, IParsable<AssetAnimation
     {
         internal const string Category = "capital-building";
 
-        public override string CanonicalId => $"{Category}/{Token(BuildingId)}";
+        protected override string NeutralId => $"{Category}/{Token(BuildingId)}";
 
         internal static CapitalBuilding? Parse(IReadOnlyList<string> tokens)
         {
             return tokens switch
             {
-                [string buildingId] => new CapitalBuilding(new WorldPlayerBuildingDefinitionId(buildingId)),
+                [string buildingId] => new CapitalBuilding(new WorldPlayerBuildingDefinitionId(buildingId)) { ModId = null },
                 _ => null
             };
         }
@@ -622,14 +622,14 @@ public closed record AssetAnimationKey : AssetImageKey, IParsable<AssetAnimation
 
         public int Variant { get; } = Variant.Mod(VariantCount);
 
-        public override string CanonicalId => IsLooted ? $"{Category}/looted/{Variant}" : $"{Category}/intact/{Variant}";
+        protected override string NeutralId => IsLooted ? $"{Category}/looted/{Variant}" : $"{Category}/intact/{Variant}";
 
         internal static Ruin? Parse(IReadOnlyList<string> tokens)
         {
             return tokens switch
             {
-                ["looted", string variant] => new Ruin(IsLooted: true, ParseInt(variant)),
-                ["intact", string variant] => new Ruin(IsLooted: false, ParseInt(variant)),
+                ["looted", string variant] => new Ruin(IsLooted: true, ParseInt(variant)) { ModId = null },
+                ["intact", string variant] => new Ruin(IsLooted: false, ParseInt(variant)) { ModId = null },
                 _ => null
             };
         }
@@ -639,13 +639,13 @@ public closed record AssetAnimationKey : AssetImageKey, IParsable<AssetAnimation
     {
         internal const string Category = "landmark";
 
-        public override string CanonicalId => $"{Category}/{Token(LandmarkId)}";
+        protected override string NeutralId => $"{Category}/{Token(LandmarkId)}";
 
         internal static Landmark? Parse(IReadOnlyList<string> tokens)
         {
             return tokens switch
             {
-                [string landmarkId] => new Landmark(new WorldLandmarkDefinitionId(landmarkId)),
+                [string landmarkId] => new Landmark(new WorldLandmarkDefinitionId(landmarkId)) { ModId = null },
                 _ => null
             };
         }
@@ -655,13 +655,13 @@ public closed record AssetAnimationKey : AssetImageKey, IParsable<AssetAnimation
     {
         internal const string Category = "water-landmark";
 
-        public override string CanonicalId => $"{Category}/{Token(LandmarkId)}";
+        protected override string NeutralId => $"{Category}/{Token(LandmarkId)}";
 
         internal static WaterLandmark? Parse(IReadOnlyList<string> tokens)
         {
             return tokens switch
             {
-                [string landmarkId] => new WaterLandmark(new WorldLandmarkDefinitionId(landmarkId)),
+                [string landmarkId] => new WaterLandmark(new WorldLandmarkDefinitionId(landmarkId)) { ModId = null },
                 _ => null
             };
         }
@@ -673,13 +673,13 @@ public closed record AssetAnimationKey : AssetImageKey, IParsable<AssetAnimation
 
         public int Variant { get; } = Variant.Mod(GetVariantCount(Type));
 
-        public override string CanonicalId => $"{Category}/{Token(Type)}/{Variant}";
+        protected override string NeutralId => $"{Category}/{Token(Type)}/{Variant}";
 
         internal static Site? Parse(IReadOnlyList<string> tokens)
         {
             return tokens switch
             {
-                [string type, string variant] => new Site(ParseEnum<SiteType>(type), ParseInt(variant)),
+                [string type, string variant] => new Site(ParseEnum<SiteType>(type), ParseInt(variant)) { ModId = null },
                 _ => null
             };
         }
@@ -702,13 +702,13 @@ public closed record AssetAnimationKey : AssetImageKey, IParsable<AssetAnimation
 
         public int Variant { get; } = Variant.Mod(Site.GetVariantCount(Type));
 
-        public override string CanonicalId => $"{Category}/{Token(Type)}/{Variant}";
+        protected override string NeutralId => $"{Category}/{Token(Type)}/{Variant}";
 
         internal static SiteShadow? Parse(IReadOnlyList<string> tokens)
         {
             return tokens switch
             {
-                [string type, string variant] => new SiteShadow(ParseEnum<SiteType>(type), ParseInt(variant)),
+                [string type, string variant] => new SiteShadow(ParseEnum<SiteType>(type), ParseInt(variant)) { ModId = null },
                 _ => null
             };
         }
@@ -718,13 +718,13 @@ public closed record AssetAnimationKey : AssetImageKey, IParsable<AssetAnimation
     {
         internal const string Category = "site-banner";
 
-        public override string CanonicalId => $"{Category}/{Token(Type)}";
+        protected override string NeutralId => $"{Category}/{Token(Type)}";
 
         internal static SiteBanner? Parse(IReadOnlyList<string> tokens)
         {
             return tokens switch
             {
-                [string type] => new SiteBanner(ParseEnum<SiteType>(type)),
+                [string type] => new SiteBanner(ParseEnum<SiteType>(type)) { ModId = null },
                 _ => null
             };
         }
@@ -738,13 +738,13 @@ public closed record AssetAnimationKey : AssetImageKey, IParsable<AssetAnimation
 
         public int Variant { get; } = Variant.Mod(VariantCount);
 
-        public override string CanonicalId => $"{Category}/{Variant}";
+        protected override string NeutralId => $"{Category}/{Variant}";
 
         internal static Cloud? Parse(IReadOnlyList<string> tokens)
         {
             return tokens switch
             {
-                [string variant] => new Cloud(ParseInt(variant)),
+                [string variant] => new Cloud(ParseInt(variant)) { ModId = null },
                 _ => null
             };
         }
@@ -754,9 +754,9 @@ public closed record AssetAnimationKey : AssetImageKey, IParsable<AssetAnimation
     {
         internal const string Category = "cursor";
 
-        public override string CanonicalId => $"{Category}/{Token(Type)}";
+        protected override string NeutralId => $"{Category}/{Token(Type)}";
 
-        public Cursor Arrow => new(GetArrow(Type));
+        public Cursor Arrow => new(GetArrow(Type)) { ModId = ModId };
         public Cursor? Overlay => HasOverlay(Type) ? this : null;
 
         private static CursorType GetArrow(CursorType type)
@@ -797,7 +797,7 @@ public closed record AssetAnimationKey : AssetImageKey, IParsable<AssetAnimation
         {
             return tokens switch
             {
-                [string type] => new Cursor(ParseEnum<CursorType>(type)),
+                [string type] => new Cursor(ParseEnum<CursorType>(type)) { ModId = null },
                 _ => null
             };
         }
@@ -814,7 +814,7 @@ public closed record AssetAnimationKey : AssetImageKey, IParsable<AssetAnimation
 
         public int Sublayer { get; } = Sublayer.Mod(SublayerCount);
 
-        public override string CanonicalId => $"{Category}/{Token(SpellId)}/{Token(Layer)}/{Sublayer}";
+        protected override string NeutralId => $"{Category}/{Token(SpellId)}/{Token(Layer)}/{Sublayer}";
 
         internal static WorldSpellEffect? Parse(IReadOnlyList<string> tokens)
         {
@@ -823,7 +823,7 @@ public closed record AssetAnimationKey : AssetImageKey, IParsable<AssetAnimation
                 [string spellId, string layer, string sublayer] => new WorldSpellEffect(
                     new WorldSpellDefinitionId(spellId),
                     ParseEnum<WorldSpellEffectLayer>(layer),
-                    ParseInt(sublayer)),
+                    ParseInt(sublayer)) { ModId = null },
                 _ => null
             };
         }
@@ -913,24 +913,24 @@ public closed record AssetAnimationKey : AssetImageKey, IParsable<AssetAnimation
     private static readonly FrozenDictionary<string, Func<IReadOnlyList<string>, AssetAnimationKey?>> Parsers =
         new Dictionary<string, Func<IReadOnlyList<string>, AssetAnimationKey?>>(StringComparer.Ordinal)
         {
-            [Water.Category] = _ => new Water(),
+            [Water.Category] = _ => new Water { ModId = null },
             [StackUnit.Category] = StackUnit.Parse,
             [StackUnitShadow.Category] = StackUnitShadow.Parse,
             [StackUnitAura.Category] = StackUnitAura.Parse,
             [StackBoat.Category] = StackBoat.Parse,
             [StackBoatShadow.Category] = StackBoatShadow.Parse,
-            [StackDestroyEffect.Category] = _ => new StackDestroyEffect(),
-            [StackSummonDestroyEffect.Category] = _ => new StackSummonDestroyEffect(),
-            [StackCreateEffect.Category] = _ => new StackCreateEffect(),
-            [StackOwnerChangeEffect.Category] = _ => new StackOwnerChangeEffect(),
-            [StackBattleEffect.Category] = _ => new StackBattleEffect(),
+            [StackDestroyEffect.Category] = _ => new StackDestroyEffect { ModId = null },
+            [StackSummonDestroyEffect.Category] = _ => new StackSummonDestroyEffect { ModId = null },
+            [StackCreateEffect.Category] = _ => new StackCreateEffect { ModId = null },
+            [StackOwnerChangeEffect.Category] = _ => new StackOwnerChangeEffect { ModId = null },
+            [StackBattleEffect.Category] = _ => new StackBattleEffect { ModId = null },
             [MountainRemoveEffect.Category] = MountainRemoveEffect.Parse,
             [BattleUnit.Category] = BattleUnit.Parse,
             [BattleUnitShadow.Category] = BattleUnitShadow.Parse,
             [BattleUnitAura.Category] = BattleUnitAura.Parse,
             [BattleEffect.Attack.Category] = BattleEffect.Attack.Parse,
-            [BattleEffect.Heal.Category] = _ => new BattleEffect.Heal(),
-            [BattleEffect.Blister.Category] = _ => new BattleEffect.Blister(),
+            [BattleEffect.Heal.Category] = _ => new BattleEffect.Heal { ModId = null },
+            [BattleEffect.Blister.Category] = _ => new BattleEffect.Blister { ModId = null },
             [BattleEffect.Item.Category] = BattleEffect.Item.Parse,
             [BattleEffect.Death.Category] = BattleEffect.Death.Parse,
             [BattleEffect.LevelUp.Category] = BattleEffect.LevelUp.Parse,
@@ -999,6 +999,19 @@ public closed record AssetAnimationKey : AssetImageKey, IParsable<AssetAnimation
             return null;
         }
 
+        (string neutralId, ModId? modId) = ParseModId(id);
+        AssetAnimationKey? key = ParseNeutralKey(neutralId);
+
+        if (key is null)
+        {
+            return null;
+        }
+
+        return key with { ModId = modId };
+    }
+
+    private static AssetAnimationKey? ParseNeutralKey(string id)
+    {
         string[] tokens = id.Split('/');
 
         if (Parsers.TryGetValue(tokens[0], out Func<IReadOnlyList<string>, AssetAnimationKey?>? parse))

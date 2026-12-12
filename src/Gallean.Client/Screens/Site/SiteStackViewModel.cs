@@ -27,7 +27,7 @@ internal sealed partial class SiteStackViewModel(GameModel gameModel, UnitGridSe
         (WorldUnit Leader, GridPosition Position, UnitDefinition Definition) leader = stack.GetLeader(gameModel.Definitions);
         StackStats stats = gameModel.Stats.GetWorldStackStats(stack);
 
-        LeaderPortraitKey = new AssetSpriteKey.UnitPortrait(leader.Leader.DefinitionId);
+        LeaderPortraitKey = new AssetSpriteKey.UnitPortrait(leader.Leader.DefinitionId) { ModId = gameModel.ModId };
         LeaderName = UnitNameResolver.Resolve(leader.Leader, gameModel.Definitions, gameModel.Texts);
         Summary = TrSpans(
             "Move: {0:*} / {1:*}\nLeadership: {2:*} / {3:*}",

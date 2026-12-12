@@ -52,7 +52,7 @@ internal sealed partial class ScenarioConfigurationScreenViewModel : AbstractScr
         Game = gameViewModel;
         LordCategories = Enum.GetValues<LordCategory>();
         Difficulties = Enum.GetValues<WorldDifficulty>();
-        Background = MenuBackgroundViewModel.TryCreateRaceSelection(race);
+        Background = MenuBackgroundViewModel.TryCreateRaceSelection(race, definitions.ModId);
         PlayerCaption = FormatPlayerCaption(raceName.Text, playerIndex, humanRaces.Length);
         IsLastPlayer = playerIndex == humanRaces.Length - 1;
         CanImportLeader = scenario.CanImportLeader && humanRaces.Length == 1;
@@ -97,7 +97,7 @@ internal sealed partial class ScenarioConfigurationScreenViewModel : AbstractScr
     public bool CanImportLeader { get; }
 
     public string SelectedLordDescription => LordCategoryFormatter.FormatDescription(SelectedLordCategory);
-    public AssetSpriteKey.LordFace PortraitKey => new(race, LordFaceVariant, IsLarge: true);
+    public AssetSpriteKey.LordFace PortraitKey => new(race, LordFaceVariant, IsLarge: true) { ModId = definitions.ModId };
 
     public GameConfiguration GameConfiguration => new(scenario.Id, BuildConfiguration(), scenario.CustomScenarioId);
 
@@ -242,14 +242,14 @@ internal sealed partial class ScenarioConfigurationScreenViewModel : AbstractScr
     private void PreviousLordFace()
     {
         LordFaceVariant = (LordFaceVariant - 1).Mod(AssetSpriteKey.LordFace.GetVariantCount(race));
-        Game.PlaySound(new AssetSoundKey.BookOpen());
+        Game.PlaySound(new AssetSoundKey.BookOpen { ModId = definitions.ModId });
     }
 
     [RelayCommand]
     private void NextLordFace()
     {
         LordFaceVariant = (LordFaceVariant + 1).Mod(AssetSpriteKey.LordFace.GetVariantCount(race));
-        Game.PlaySound(new AssetSoundKey.BookOpen());
+        Game.PlaySound(new AssetSoundKey.BookOpen { ModId = definitions.ModId });
     }
 
     [RelayCommand]

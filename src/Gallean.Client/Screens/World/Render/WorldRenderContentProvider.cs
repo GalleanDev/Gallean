@@ -131,7 +131,7 @@ internal sealed partial class WorldRenderContentProvider
 
         foreach (WorldMapTerrain terrain in terrains.Values)
         {
-            textures[terrain] = BuildTerrainTexture(terrain, assets, leases);
+            textures[terrain] = BuildTerrainTexture(terrains.ModId, terrain, assets, leases);
         }
 
         return textures;
@@ -212,9 +212,9 @@ internal sealed partial class WorldRenderContentProvider
         }
     }
 
-    private static TerrainTexture BuildTerrainTexture(WorldMapTerrain terrain, IAssetProvider assets, CleanupList leases)
+    private static TerrainTexture BuildTerrainTexture(ModId? modId, WorldMapTerrain terrain, IAssetProvider assets, CleanupList leases)
     {
-        Sprite ground = leases.Add(assets.GetRequiredSprite(new AssetSpriteKey.Ground(terrain))).Value;
+        Sprite ground = leases.Add(assets.GetRequiredSprite(new AssetSpriteKey.Ground(terrain) { ModId = modId })).Value;
         int scale = ground.Metadata.PixelScale;
 
         SKImageInfo info = new(ground.Metadata.PixelWidth, ground.Metadata.PixelHeight, SKColorType.Bgra8888, SKAlphaType.Premul);

@@ -5,6 +5,7 @@ namespace Gallean.Client;
 internal sealed partial record WorldRenderState
 {
     public sealed record MapTerrain(
+        ModId? ModId,
         WorldMap Map,
         IReadOnlyList<MapTile> MapTiles,
         IReadOnlyList<WorldMapTerrain> GroundTerrains,
@@ -22,7 +23,8 @@ internal sealed partial record WorldRenderState
                 return true;
             }
 
-            return Map == other.Map &&
+            return ModId == other.ModId &&
+                   Map == other.Map &&
                    MapTiles.SequenceEqual(other.MapTiles) &&
                    GroundTerrains.SequenceEqual(other.GroundTerrains) &&
                    Borders.SequenceEqual(other.Borders);
@@ -32,6 +34,7 @@ internal sealed partial record WorldRenderState
         {
             HashCode hash = new();
 
+            hash.Add(ModId);
             hash.Add(Map);
             hash.AddSequence(MapTiles);
             hash.AddSequence(GroundTerrains);

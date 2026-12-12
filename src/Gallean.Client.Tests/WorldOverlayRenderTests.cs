@@ -21,7 +21,7 @@ public sealed class WorldOverlayRenderTests
             }
         }
 
-        return new MapTerrain(new WorldMap(side, side, cells.MoveToImmutable()), tiles, [WorldMapTerrain.Human], []);
+        return new MapTerrain(ModId: null, new WorldMap(side, side, cells.MoveToImmutable()), tiles, [WorldMapTerrain.Human], []);
     }
 
     private static IReadOnlyList<SKColor> RenderColors(TestAssetProvider assets, WorldRenderState state, IReadOnlyList<SKPointI> points)
@@ -100,10 +100,10 @@ public sealed class WorldOverlayRenderTests
         Stack stack = new(
             new WorldPosition(2, 2),
             Depth: 0,
-            new AssetAnimationKey.StackUnit(new UnitDefinitionId("g000uu0019"), AssetAnimationKey.StackUnitPose.Stop, 0),
+            new AssetAnimationKey.StackUnit(new UnitDefinitionId("g000uu0019"), AssetAnimationKey.StackUnitPose.Stop, 0) { ModId = null },
             ShadowKey: null,
             AuraKey: null,
-            new AssetSpriteKey.StackBanner(0),
+            new AssetSpriteKey.StackBanner(0) { ModId = null },
             Opacity: 1.0);
 
         WorldRenderState state = new(Terrain: BuildTerrain(), FogTiles: [], ObjectiveMarkers: [], AmbientSounds: [], MapObjects: [], Stacks: [stack], Minimap: new MinimapState(5, 5, [], []), Cursors: [], Reach: null, Highlights: new HighlightOverlay([new Highlight(stack, Theme.World.Highlight.SelectedColor)]), SelectedPath: null, Animation: null, TerrainExpansion: null, Clouds: []);
@@ -157,7 +157,7 @@ public sealed class WorldOverlayRenderTests
             new WorldPosition(2, 2),
             Depth: 0,
             new WorldFootprint(new WorldPosition(2, 2), 1, 1),
-            new AssetAnimationKey.City(2));
+            new AssetAnimationKey.City(2) { ModId = null });
 
         WorldRenderState state = new(Terrain: BuildTerrain(), FogTiles: [], ObjectiveMarkers: [], AmbientSounds: [], MapObjects: [city], Stacks: [], Minimap: new MinimapState(5, 5, [], []), Cursors: [], Reach: null, Highlights: new HighlightOverlay([new Highlight(city, Theme.World.Highlight.RiotColor)]), SelectedPath: null, Animation: null, TerrainExpansion: null, Clouds: []);
 

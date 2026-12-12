@@ -40,8 +40,8 @@ internal sealed class UnitShadowFilter : ISpriteFilter
     {
         return key switch
         {
-            AssetAnimationKey.BattleUnitShadow shadow => new AssetAnimationKey.BattleUnit(shadow.DefinitionId, shadow.Pose, shadow.Side),
-            AssetAnimationKey.StackUnitShadow shadow => new AssetAnimationKey.StackUnit(shadow.DefinitionId, shadow.Pose, shadow.Direction),
+            AssetAnimationKey.BattleUnitShadow shadow => new AssetAnimationKey.BattleUnit(shadow.DefinitionId, shadow.Pose, shadow.Side) { ModId = null },
+            AssetAnimationKey.StackUnitShadow shadow => new AssetAnimationKey.StackUnit(shadow.DefinitionId, shadow.Pose, shadow.Direction) { ModId = null },
             _ => throw new ArgumentOutOfRangeException(nameof(key), key, null)
         };
     }

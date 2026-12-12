@@ -31,7 +31,7 @@ internal sealed partial class MercenaryTabViewModel
 
     public ManagementScreenViewModel Screen { get; }
     public override string TabHeader => Tr("Mercenaries");
-    public override AssetSpriteKey.SiteImage SiteImageKey { get; } = new(AssetAnimationKey.SiteType.Mercenary);
+    public override AssetSpriteKey.SiteImage SiteImageKey => new(AssetAnimationKey.SiteType.Mercenary) { ModId = GameModel.ModId };
 
     public SiteStackViewModel Stack { get; }
     public DragDropViewModel DragDrop { get; }
@@ -111,7 +111,7 @@ internal sealed partial class MercenaryTabViewModel
     {
         if (await TryDispatchWorldActionAsync(new WorldPurchaseMercenaryCommand(stackId, siteId, mercenary.UnitDefinitionId, mercenary.Level, position)))
         {
-            Game.PlaySound(new AssetSoundKey.SitePurchase());
+            Game.PlaySound(new AssetSoundKey.SitePurchase { ModId = GameModel.ModId });
         }
 
         RefreshView();
@@ -336,6 +336,7 @@ internal sealed partial class MercenaryTabViewModel
             MercenaryItemViewModel item = new(
                 this,
                 mercenary.DefinitionId,
+                GameModel.ModId,
                 mercenary.Level,
                 definition.IsLarge,
                 name,
@@ -392,7 +393,7 @@ internal sealed partial class MercenaryTabViewModel
             }
 
             return new SiteOfferViewModel(
-                new IconViewModel.Unit(new AssetSpriteKey.UnitPortrait(mercenary.DefinitionId)),
+                new IconViewModel.Unit(new AssetSpriteKey.UnitPortrait(mercenary.DefinitionId) { ModId = GameModel.ModId }),
                 BuildMercenaryDetails(mercenary),
                 GameModel.Texts.GetGlobalText(definition.NameTextId).Text,
                 TrSpans("Level {0:*}", mercenary.Level),

@@ -9,7 +9,7 @@ internal sealed partial class BattleAssetPreloadPlanBuilder(
     IGameDefinitionProvider definitions,
     IAssetMetadataProvider assets)
 {
-    private readonly BattleAnimationResolver animationResolver = new(assets);
+    private readonly BattleAnimationResolver animationResolver = new(assets, definitions.ModId);
     private readonly HashSet<AssetKey> keys = [];
 
     public AssetPreloadPlan Build()
@@ -37,14 +37,14 @@ internal sealed partial class BattleAssetPreloadPlanBuilder(
 
         for (int layer = 0; layer < state.FluidConfigurations.Count; layer++)
         {
-            AddAnimation(initialOptional, new AssetAnimationKey.BattleBackgroundOverlay(state.Background.Location, state.Background.Variant, layer));
+            AddAnimation(initialOptional, new AssetAnimationKey.BattleBackgroundOverlay(state.Background.Location, state.Background.Variant, layer) { ModId = definitions.ModId });
         }
 
         foreach (UnitForm form in present)
         {
-            AddSprite(initialOptional, new AssetSpriteKey.UnitFace(form.DefinitionId));
-            AddSprite(initialOptional, new AssetSpriteKey.UnitPortrait(form.DefinitionId));
-            AddSprite(initialOptional, new AssetSpriteKey.UnitEventPortrait(ScenarioEventPortraitId.Unit(form.DefinitionId)));
+            AddSprite(initialOptional, new AssetSpriteKey.UnitFace(form.DefinitionId) { ModId = definitions.ModId });
+            AddSprite(initialOptional, new AssetSpriteKey.UnitPortrait(form.DefinitionId) { ModId = definitions.ModId });
+            AddSprite(initialOptional, new AssetSpriteKey.UnitEventPortrait(ScenarioEventPortraitId.Unit(form.DefinitionId)) { ModId = definitions.ModId });
         }
 
         foreach (UnitForm form in present)
@@ -61,15 +61,15 @@ internal sealed partial class BattleAssetPreloadPlanBuilder(
 
         AddCorpses(shared);
         AddStatusEffects(shared, statusTypes);
-        AddAnimation(shared, new AssetAnimationKey.BattleEffect.Heal());
-        AddAnimation(shared, new AssetAnimationKey.BattleEffect.Blister());
+        AddAnimation(shared, new AssetAnimationKey.BattleEffect.Heal { ModId = definitions.ModId });
+        AddAnimation(shared, new AssetAnimationKey.BattleEffect.Blister { ModId = definitions.ModId });
         AddItemEffects(shared);
 
         foreach (UnitForm form in derived)
         {
-            AddSprite(summoned, new AssetSpriteKey.UnitFace(form.DefinitionId));
-            AddSprite(summoned, new AssetSpriteKey.UnitPortrait(form.DefinitionId));
-            AddSprite(summoned, new AssetSpriteKey.UnitEventPortrait(ScenarioEventPortraitId.Unit(form.DefinitionId)));
+            AddSprite(summoned, new AssetSpriteKey.UnitFace(form.DefinitionId) { ModId = definitions.ModId });
+            AddSprite(summoned, new AssetSpriteKey.UnitPortrait(form.DefinitionId) { ModId = definitions.ModId });
+            AddSprite(summoned, new AssetSpriteKey.UnitEventPortrait(ScenarioEventPortraitId.Unit(form.DefinitionId)) { ModId = definitions.ModId });
             AddUnitSounds(summoned, form.DefinitionId);
             AddActionAnimations(summoned, form);
         }
@@ -81,14 +81,14 @@ internal sealed partial class BattleAssetPreloadPlanBuilder(
 
         foreach (BattleRenderState.Unit unit in state.Units)
         {
-            AddAnimation(resolved, new AssetAnimationKey.BattleEffect.LevelUp(unit.Race, unit.Footprint.IsLarge));
+            AddAnimation(resolved, new AssetAnimationKey.BattleEffect.LevelUp(unit.Race, unit.Footprint.IsLarge) { ModId = definitions.ModId });
         }
 
         foreach (UnitForm form in upgrades)
         {
-            AddSprite(resolved, new AssetSpriteKey.UnitFace(form.DefinitionId));
-            AddSprite(resolved, new AssetSpriteKey.UnitPortrait(form.DefinitionId));
-            AddSprite(resolved, new AssetSpriteKey.UnitEventPortrait(ScenarioEventPortraitId.Unit(form.DefinitionId)));
+            AddSprite(resolved, new AssetSpriteKey.UnitFace(form.DefinitionId) { ModId = definitions.ModId });
+            AddSprite(resolved, new AssetSpriteKey.UnitPortrait(form.DefinitionId) { ModId = definitions.ModId });
+            AddSprite(resolved, new AssetSpriteKey.UnitEventPortrait(ScenarioEventPortraitId.Unit(form.DefinitionId)) { ModId = definitions.ModId });
             AddUnitSounds(resolved, form.DefinitionId);
             AddActionAnimations(resolved, form);
         }
@@ -122,10 +122,10 @@ internal sealed partial class BattleAssetPreloadPlanBuilder(
         AssetAnimationKey.BattleUnitPose pose,
         BattleSide facing)
     {
-        AddAnimation(items, new AssetAnimationKey.BattleUnitShadow(definitionId, pose, facing));
-        AddAnimation(items, new AssetAnimationKey.BattleUnit(definitionId, pose, facing));
+        AddAnimation(items, new AssetAnimationKey.BattleUnitShadow(definitionId, pose, facing) { ModId = definitions.ModId });
+        AddAnimation(items, new AssetAnimationKey.BattleUnit(definitionId, pose, facing) { ModId = definitions.ModId });
 
-        AssetAnimationKey.BattleUnitAura aura = new(definitionId, pose, facing);
+        AssetAnimationKey.BattleUnitAura aura = new(definitionId, pose, facing) { ModId = definitions.ModId };
 
         if (assets.GetOptionalAnimationMetadata(aura) is not null)
         {
@@ -171,7 +171,7 @@ internal sealed partial class BattleAssetPreloadPlanBuilder(
                 AddAnimation(items, effect);
             }
 
-            if (ItemSoundResolver.ResolveBattle(category) is { } sound)
+            if (ItemSoundResolver.ResolveBattle(category, definitions.ModId) is { } sound)
             {
                 AddSound(items, sound);
             }
@@ -188,12 +188,12 @@ internal sealed partial class BattleAssetPreloadPlanBuilder(
     {
         for (int variant = 0; variant < AssetSoundKey.BattleUnitHit.VariantCount; variant++)
         {
-            AddSound(items, new AssetSoundKey.BattleUnitHit(definitionId, variant));
+            AddSound(items, new AssetSoundKey.BattleUnitHit(definitionId, variant) { ModId = definitions.ModId });
         }
 
         for (int variant = 0; variant < AssetSoundKey.BattleUnitTouch.VariantCount; variant++)
         {
-            AddSound(items, new AssetSoundKey.BattleUnitTouch(definitionId, variant));
+            AddSound(items, new AssetSoundKey.BattleUnitTouch(definitionId, variant) { ModId = definitions.ModId });
         }
     }
 
@@ -203,7 +203,7 @@ internal sealed partial class BattleAssetPreloadPlanBuilder(
         {
             foreach (AssetAnimationKey.BattleEffect.StatusType type in types)
             {
-                AddAnimation(items, new AssetAnimationKey.BattleEffect.Status(type, isLarge));
+                AddAnimation(items, new AssetAnimationKey.BattleEffect.Status(type, isLarge) { ModId = definitions.ModId });
             }
         }
     }
@@ -212,33 +212,33 @@ internal sealed partial class BattleAssetPreloadPlanBuilder(
     {
         for (int variant = 0; variant < AssetSoundKey.BattleUnitAttack.VariantCount; variant++)
         {
-            AddSound(items, new AssetSoundKey.BattleUnitAttack(definitionId, variant));
+            AddSound(items, new AssetSoundKey.BattleUnitAttack(definitionId, variant) { ModId = definitions.ModId });
         }
 
         for (int variant = 0; variant < AssetSoundKey.BattleUnitHit.VariantCount; variant++)
         {
-            AddSound(items, new AssetSoundKey.BattleUnitHit(definitionId, variant));
+            AddSound(items, new AssetSoundKey.BattleUnitHit(definitionId, variant) { ModId = definitions.ModId });
         }
 
         for (int variant = 0; variant < AssetSoundKey.BattleUnitTouch.VariantCount; variant++)
         {
-            AddSound(items, new AssetSoundKey.BattleUnitTouch(definitionId, variant));
+            AddSound(items, new AssetSoundKey.BattleUnitTouch(definitionId, variant) { ModId = definitions.ModId });
         }
 
         for (int variant = 0; variant < AssetSoundKey.BattleUnitDamaged.VariantCount; variant++)
         {
-            AddSound(items, new AssetSoundKey.BattleUnitDamaged(definitionId, variant));
+            AddSound(items, new AssetSoundKey.BattleUnitDamaged(definitionId, variant) { ModId = definitions.ModId });
         }
     }
 
     private void AddBattleEffectSounds(List<AssetPreloadItem> items)
     {
-        AddSound(items, new AssetSoundKey.BattleEffect.Heal());
-        AddSound(items, new AssetSoundKey.BattleEffect.Death());
+        AddSound(items, new AssetSoundKey.BattleEffect.Heal { ModId = definitions.ModId });
+        AddSound(items, new AssetSoundKey.BattleEffect.Death { ModId = definitions.ModId });
 
         foreach (AssetSoundKey.BattleEffect.StatusType status in Enum.GetValues<AssetSoundKey.BattleEffect.StatusType>())
         {
-            AddSound(items, new AssetSoundKey.BattleEffect.Status(status));
+            AddSound(items, new AssetSoundKey.BattleEffect.Status(status) { ModId = definitions.ModId });
         }
     }
 
@@ -248,7 +248,7 @@ internal sealed partial class BattleAssetPreloadPlanBuilder(
         {
             for (int variant = 0; variant < AssetSpriteKey.BattleCorpse.VariantCount; variant++)
             {
-                AddSprite(items, new AssetSpriteKey.BattleCorpse(isLarge, variant));
+                AddSprite(items, new AssetSpriteKey.BattleCorpse(isLarge, variant) { ModId = definitions.ModId });
             }
         }
     }

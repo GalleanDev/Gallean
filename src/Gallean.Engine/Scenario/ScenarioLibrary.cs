@@ -17,7 +17,7 @@ public sealed class ScenarioLibrary(IRandomProvider random, string gameDataPath)
             scenarioDatabaseIndex.Value,
             campaignDatabase.Value);
         IGameTextProvider texts = CreateCatalogTextProvider(scenarioDatabaseIndex.Value, language);
-        IGameDefinitionProvider definitions = new GameDefinitionProvider(globalDatabase.Value);
+        IGameDefinitionProvider definitions = new GameDefinitionProvider(globalDatabase.Value, modId: null);
 
         return (campaigns, texts, definitions);
     }
@@ -67,7 +67,7 @@ public sealed class ScenarioLibrary(IRandomProvider random, string gameDataPath)
         Language language)
     {
         (ScenarioDatabase scenarioDatabase, CampaignDatabase scenarioCampaignDatabase) = LoadDatabases(scenarioId, file);
-        IGameDefinitionProvider definitions = new GameDefinitionProvider(globalDatabase.Value);
+        IGameDefinitionProvider definitions = new GameDefinitionProvider(globalDatabase.Value, modId: null);
         GlobalVariables globals = new();
         Scenario scenario = ScenarioLoader.Load(
             globalDatabase.Value,
@@ -89,7 +89,7 @@ public sealed class ScenarioLibrary(IRandomProvider random, string gameDataPath)
         Language language)
     {
         (ScenarioDatabase scenarioDatabase, CampaignDatabase scenarioCampaignDatabase) = LoadDatabases(scenarioId, file);
-        IGameDefinitionProvider definitions = new GameDefinitionProvider(globalDatabase.Value);
+        IGameDefinitionProvider definitions = new GameDefinitionProvider(globalDatabase.Value, modId: null);
         GlobalVariables globals = new();
         Scenario scenario = ScenarioLoader.Create(
             globalDatabase.Value,

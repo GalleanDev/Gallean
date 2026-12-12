@@ -514,7 +514,7 @@ public sealed class WorldAiSimulationTests
         globalDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
         scenarioDb = ScenarioDatabaseLoader.Load(GameDataCommon.Path);
         campaignDb = CampaignDatabaseLoader.Load(GameDataCommon.Path);
-        definitions = new GameDefinitionProvider(globalDb);
+        definitions = new GameDefinitionProvider(globalDb, modId: null);
     }
 
     private static IEnumerable<TestCaseData> GetSmokeCheckScenarioCases()

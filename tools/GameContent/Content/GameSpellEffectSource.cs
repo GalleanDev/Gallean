@@ -20,7 +20,7 @@ internal sealed class GameSpellEffectSource(GameImages spellImages)
             {
                 for (int sublayer = 0; sublayer < AssetAnimationKey.WorldSpellEffect.SublayerCount; sublayer++)
                 {
-                    AssetAnimationKey.WorldSpellEffect key = new(spellId, layer, sublayer);
+                    AssetAnimationKey.WorldSpellEffect key = new(spellId, layer, sublayer) { ModId = null };
 
                     yield return OptionalAnimation(key, source => source.SpellEffects.GetEffect(key.SpellId, key.Layer, key.Sublayer));
                 }

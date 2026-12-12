@@ -12,7 +12,7 @@ public sealed class SpriteVisualTests
     {
         SpriteVisual sprite = new();
 
-        Assert.DoesNotThrow(() => sprite.SpriteKey = new AssetSpriteKey.Tree(WorldMapTerrain.Neutral, 0));
+        Assert.DoesNotThrow(() => sprite.SpriteKey = new AssetSpriteKey.Tree(WorldMapTerrain.Neutral, 0) { ModId = null });
     }
 
     [AvaloniaTest]
@@ -20,7 +20,7 @@ public sealed class SpriteVisualTests
     {
         SpriteVisual sprite = new()
         {
-            SpriteKey = new AssetSpriteKey.Tree(WorldMapTerrain.Neutral, 0)
+            SpriteKey = new AssetSpriteKey.Tree(WorldMapTerrain.Neutral, 0) { ModId = null }
         };
 
         Panel panel = new();

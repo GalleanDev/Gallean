@@ -6,10 +6,12 @@ namespace Gallean.Client;
 internal sealed partial class MercenaryItemViewModel : ObservableObject, IDragSource, IDetailsSource
 {
     private readonly bool isLarge;
+    private readonly ModId? modId;
 
     public MercenaryItemViewModel(
         MercenaryTabViewModel owner,
         UnitDefinitionId unitDefinitionId,
+        ModId? modId,
         int level,
         bool isLarge,
         string name,
@@ -19,10 +21,11 @@ internal sealed partial class MercenaryItemViewModel : ObservableObject, IDragSo
         UnitDetailsViewModel details)
     {
         this.isLarge = isLarge;
+        this.modId = modId;
 
         UnitDefinitionId = unitDefinitionId;
         Level = level;
-        PortraitKey = new AssetSpriteKey.UnitPortrait(unitDefinitionId);
+        PortraitKey = new AssetSpriteKey.UnitPortrait(unitDefinitionId) { ModId = modId };
         Name = name;
         Description = description;
         LevelText = levelText;
@@ -49,7 +52,7 @@ internal sealed partial class MercenaryItemViewModel : ObservableObject, IDragSo
     {
         get
         {
-            AssetSpriteKey.UnitFace faceKey = new(UnitDefinitionId);
+            AssetSpriteKey.UnitFace faceKey = new(UnitDefinitionId) { ModId = modId };
 
             if (isLarge)
             {

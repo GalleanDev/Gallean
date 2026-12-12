@@ -23,7 +23,7 @@ internal sealed partial class ScenarioSelectScreenViewModel : AbstractScreenView
         this.assetPreloader = assetPreloader;
         this.texts = texts;
         this.definitions = definitions;
-        musicQueue = MusicQueue.Create([new AssetSoundKey.MenuMusic()], isLooping: true);
+        musicQueue = MusicQueue.Create([new AssetSoundKey.MenuMusic { ModId = definitions.ModId }], isLooping: true);
 
         Game = gameViewModel;
 
@@ -73,7 +73,7 @@ internal sealed partial class ScenarioSelectScreenViewModel : AbstractScreenView
     public string? SelectedScenarioCreator => SelectedScenario?.Creator;
 
     public override ScreenMusic Music => ScreenMusic.Tracks(musicQueue);
-    public override AssetSoundKey OpenSound => new AssetSoundKey.InterfaceOpen();
+    public override AssetSoundKey OpenSound => new AssetSoundKey.InterfaceOpen { ModId = definitions.ModId };
 
     private static IReadOnlyList<GameScenario> OrderScenarios(IEnumerable<GameScenario> scenarios)
     {

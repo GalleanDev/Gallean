@@ -120,7 +120,7 @@ internal static class SpriteFilters
             "main-menu-background-overlay"
         ]),
 
-        new(new CapitalBuildingFilter(new AssetSpriteKey.CapitalBackground(WorldRace.Elf, 0)),
+        new(new CapitalBuildingFilter(new AssetSpriteKey.CapitalBackground(WorldRace.Elf, 0) { ModId = null }),
         [
             "capital-building/g000bb01*"
         ]),

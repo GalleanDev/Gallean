@@ -108,7 +108,7 @@ internal sealed partial class LeaderUpgradeViewModel : AbstractGameScreenViewMod
         string name = UnitNameResolver.Resolve(leader, GameModel.Definitions, GameModel.Texts);
 
         Header = new LeaderUpgradeHeaderViewModel(
-            new AssetSpriteKey.UnitFace(leader.DefinitionId),
+            new AssetSpriteKey.UnitFace(leader.DefinitionId) { ModId = GameModel.ModId },
             Tr("{0} reached level {1}", name, leader.Level),
             TrSpans("Upgrades to select: {0:*}", stack.PendingLeaderUpgrades),
             UnitDetailsViewModel.CreateFromWorld(leader, owner, GameModel.Definitions, GameModel.Texts, GameModel.Stats));

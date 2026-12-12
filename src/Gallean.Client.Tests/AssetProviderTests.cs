@@ -63,10 +63,10 @@ public sealed class AssetProviderTests
 
     private void CheckUnitAnimationStates(UnitDefinitionId unitId)
     {
-        AssetAnimationKey.BattleUnit attack = new(unitId, AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker);
+        AssetAnimationKey.BattleUnit attack = new(unitId, AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker) { ModId = null };
 
         CheckAnimation(attack);
-        CheckAnimation(new AssetAnimationKey.BattleUnit(unitId, AssetAnimationKey.BattleUnitPose.Hit, BattleSide.Defender));
+        CheckAnimation(new AssetAnimationKey.BattleUnit(unitId, AssetAnimationKey.BattleUnitPose.Hit, BattleSide.Defender) { ModId = null });
 
         AssetAnimationMetadata attackMetadata = provider.GetRequiredAnimationMetadata(attack);
 
@@ -111,14 +111,14 @@ public sealed class AssetProviderTests
     {
         for (int variant = 0; variant < AssetSpriteKey.GroundBorder.GetVariantCount(set, shape); variant++)
         {
-            CheckSprite(new AssetSpriteKey.GroundBorder(set, shape, variant));
+            CheckSprite(new AssetSpriteKey.GroundBorder(set, shape, variant) { ModId = null });
         }
     }
 
     [Test]
     public void GroundSpriteTest([Values] WorldMapTerrain terrain)
     {
-        CheckSprite(new AssetSpriteKey.Ground(terrain));
+        CheckSprite(new AssetSpriteKey.Ground(terrain) { ModId = null });
     }
 
     [Test]
@@ -139,7 +139,7 @@ public sealed class AssetProviderTests
     public void TreeSpriteTest(
         [Values(WorldMapTerrain.Human, WorldMapTerrain.Undead, WorldMapTerrain.Heretic, WorldMapTerrain.Dwarf, WorldMapTerrain.Neutral, WorldMapTerrain.Elf)] WorldMapTerrain terrain)
     {
-        CheckSprite(new AssetSpriteKey.Tree(terrain, Variant: 0));
+        CheckSprite(new AssetSpriteKey.Tree(terrain, Variant: 0) { ModId = null });
     }
 
     [Test]
@@ -149,7 +149,7 @@ public sealed class AssetProviderTests
         {
             for (int image = 0; image < AssetSpriteKey.Mountain.GetVariantCount(size); image++)
             {
-                CheckSprite(new AssetSpriteKey.Mountain(race, size, image));
+                CheckSprite(new AssetSpriteKey.Mountain(race, size, image) { ModId = null });
             }
         }
     }
@@ -157,19 +157,19 @@ public sealed class AssetProviderTests
     [Test]
     public void CrystalAnimationTest([Values] WorldResourceType resourceType)
     {
-        CheckAnimation(new AssetAnimationKey.Crystal(resourceType));
+        CheckAnimation(new AssetAnimationKey.Crystal(resourceType) { ModId = null });
     }
 
     [Test]
     public void CityAnimationTest([Values(1, 2, 3, 4, 5)] int level)
     {
-        CheckAnimation(new AssetAnimationKey.City(level));
+        CheckAnimation(new AssetAnimationKey.City(level) { ModId = null });
     }
 
     [Test]
     public void CapitalAnimationTest([Values] WorldRace race)
     {
-        CheckAnimation(new AssetAnimationKey.Capital(race, IsCaptured: false));
+        CheckAnimation(new AssetAnimationKey.Capital(race, IsCaptured: false) { ModId = null });
     }
 
     [TestCase(WorldRace.Human, 0)]
@@ -181,7 +181,7 @@ public sealed class AssetProviderTests
     [TestCase(WorldRace.Elf, 0)]
     public void CapitalBackgroundSpriteTest(WorldRace race, int variant)
     {
-        using AssetCache<Sprite>.Lease lease = provider.GetRequiredSprite(new AssetSpriteKey.CapitalBackground(race, variant));
+        using AssetCache<Sprite>.Lease lease = provider.GetRequiredSprite(new AssetSpriteKey.CapitalBackground(race, variant) { ModId = null });
 
         CheckSpriteMetadata(lease.Value.Metadata, width: 640, height: 600);
     }
@@ -193,7 +193,7 @@ public sealed class AssetProviderTests
     [TestCase(WorldRace.Dwarf, 0)]
     public void CapitalBackgroundOverlayTest(WorldRace race, int variant)
     {
-        CheckAnimation(new AssetAnimationKey.CapitalBackgroundOverlay(race, variant));
+        CheckAnimation(new AssetAnimationKey.CapitalBackgroundOverlay(race, variant) { ModId = null });
     }
 
     [TestCase("G000BB0001")]
@@ -203,119 +203,119 @@ public sealed class AssetProviderTests
     [TestCase("G000BB0100")]
     public void CapitalBuildingAnimationTest(string buildingId)
     {
-        CheckAnimation(new AssetAnimationKey.CapitalBuilding(new WorldPlayerBuildingDefinitionId(buildingId)));
+        CheckAnimation(new AssetAnimationKey.CapitalBuilding(new WorldPlayerBuildingDefinitionId(buildingId)) { ModId = null });
     }
 
     [Test]
     public void CityShieldSpriteTest([Values] WorldRace race)
     {
-        CheckSprite(new AssetSpriteKey.CityShield(race, IsCapital: false));
+        CheckSprite(new AssetSpriteKey.CityShield(race, IsCapital: false) { ModId = null });
     }
 
     [Test]
     public void CityImageSpriteTest([Values(1, 2, 3, 4, 5)] int level)
     {
-        CheckSprite(new AssetSpriteKey.CityImage(level));
+        CheckSprite(new AssetSpriteKey.CityImage(level) { ModId = null });
     }
 
     [Test]
     public void CapitalImageSpriteTest([Values(WorldRace.Human, WorldRace.Undead, WorldRace.Heretic, WorldRace.Dwarf, WorldRace.Elf)] WorldRace race)
     {
-        CheckSprite(new AssetSpriteKey.CapitalImage(race));
+        CheckSprite(new AssetSpriteKey.CapitalImage(race) { ModId = null });
     }
 
     [Test]
     public void CapitalShieldSpriteTest([Values(WorldRace.Human, WorldRace.Undead, WorldRace.Heretic, WorldRace.Dwarf, WorldRace.Elf)] WorldRace race)
     {
-        CheckSprite(new AssetSpriteKey.CityShield(race, IsCapital: true));
+        CheckSprite(new AssetSpriteKey.CityShield(race, IsCapital: true) { ModId = null });
     }
 
     [Test]
     public void RodSpriteTest([Values(WorldRace.Human, WorldRace.Undead, WorldRace.Heretic, WorldRace.Dwarf, WorldRace.Elf)] WorldRace race)
     {
-        CheckSprite(new AssetSpriteKey.Rod(race));
+        CheckSprite(new AssetSpriteKey.Rod(race) { ModId = null });
     }
 
     [Test]
     public void RaceSelectionBackgroundSpriteTest([Values(WorldRace.Human, WorldRace.Undead, WorldRace.Heretic, WorldRace.Dwarf, WorldRace.Elf)] WorldRace race)
     {
-        CheckSprite(new AssetSpriteKey.RaceSelectionBackground(race));
+        CheckSprite(new AssetSpriteKey.RaceSelectionBackground(race) { ModId = null });
     }
 
     [Test]
     public void RaceSelectionBackgroundOverlayTest()
     {
-        CheckAnimation(new AssetAnimationKey.RaceSelectionBackgroundOverlay(WorldRace.Human, 0));
-        CheckAnimation(new AssetAnimationKey.RaceSelectionBackgroundOverlay(WorldRace.Human, 1));
-        CheckAnimation(new AssetAnimationKey.RaceSelectionBackgroundOverlay(WorldRace.Undead, 1));
-        CheckAnimation(new AssetAnimationKey.RaceSelectionBackgroundOverlay(WorldRace.Heretic, 1));
+        CheckAnimation(new AssetAnimationKey.RaceSelectionBackgroundOverlay(WorldRace.Human, 0) { ModId = null });
+        CheckAnimation(new AssetAnimationKey.RaceSelectionBackgroundOverlay(WorldRace.Human, 1) { ModId = null });
+        CheckAnimation(new AssetAnimationKey.RaceSelectionBackgroundOverlay(WorldRace.Undead, 1) { ModId = null });
+        CheckAnimation(new AssetAnimationKey.RaceSelectionBackgroundOverlay(WorldRace.Heretic, 1) { ModId = null });
     }
 
     [Test]
     public void RuinAnimationTest([Range(0, 10)] int variant, [Values] bool isLooted)
     {
-        CheckAnimation(new AssetAnimationKey.Ruin(isLooted, variant));
+        CheckAnimation(new AssetAnimationKey.Ruin(isLooted, variant) { ModId = null });
     }
 
     [Test]
     public void RuinBannerSpriteTest([Values] bool isLooted)
     {
-        CheckSprite(new AssetSpriteKey.RuinBanner(isLooted));
+        CheckSprite(new AssetSpriteKey.RuinBanner(isLooted) { ModId = null });
     }
 
     [Test]
     public void SiteBannerAnimationTest([Values] AssetAnimationKey.SiteType type)
     {
-        CheckAnimation(new AssetAnimationKey.SiteBanner(type));
+        CheckAnimation(new AssetAnimationKey.SiteBanner(type) { ModId = null });
     }
 
     [Test]
     public void BagLandSpriteTest([Range(0, 7)] int variant)
     {
-        CheckSprite(new AssetSpriteKey.Bag(IsWater: false, variant));
+        CheckSprite(new AssetSpriteKey.Bag(IsWater: false, variant) { ModId = null });
     }
 
     [Test]
     public void BagWaterSpriteTest([Range(0, 3)] int variant)
     {
-        CheckSprite(new AssetSpriteKey.Bag(IsWater: true, variant));
+        CheckSprite(new AssetSpriteKey.Bag(IsWater: true, variant) { ModId = null });
     }
 
     [Test]
     public void BattleBackgroundSpriteTest([Values] WorldMapTerrain terrain, [Values(0, 1, 2)] int variant)
     {
-        CheckSprite(new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(terrain), variant));
+        CheckSprite(new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(terrain), variant) { ModId = null });
     }
 
     [Test]
     public void CityBattleBackgroundSpriteTest([Values(0, 1, 2)] int variant)
     {
-        CheckSprite(new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.City(), variant));
+        CheckSprite(new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.City(), variant) { ModId = null });
     }
 
     [Test]
     public void RuinBattleBackgroundSpriteTest([Values(0, 1, 2)] int variant)
     {
-        CheckSprite(new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Ruin(), variant));
+        CheckSprite(new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Ruin(), variant) { ModId = null });
     }
 
     [Test]
     public void CapitalBattleBackgroundSpriteTest(
         [Values(WorldRace.Human, WorldRace.Undead, WorldRace.Heretic, WorldRace.Dwarf, WorldRace.Elf)] WorldRace race)
     {
-        CheckSprite(new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Capital(race), Variant: 0));
+        CheckSprite(new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Capital(race), Variant: 0) { ModId = null });
     }
 
     [Test]
     public void WaterAnimationTest()
     {
-        CheckAnimation(new AssetAnimationKey.Water());
+        CheckAnimation(new AssetAnimationKey.Water { ModId = null });
     }
 
     [Test]
     public void BoatAnimationTest([Values] WorldRace race, [Values] AssetAnimationKey.StackUnitPose pose, [Range(0, 7)] int direction)
     {
-        CheckAnimation(new AssetAnimationKey.StackBoat(race, pose, direction));
+        CheckAnimation(new AssetAnimationKey.StackBoat(race, pose, direction) { ModId = null });
     }
 
     [Test]
@@ -327,7 +327,7 @@ public sealed class AssetProviderTests
         {
             foreach (AssetAnimationKey.StackUnitPose pose in Enum.GetValues<AssetAnimationKey.StackUnitPose>())
             {
-                CheckAnimation(new AssetAnimationKey.StackUnit(unitId, pose, 1));
+                CheckAnimation(new AssetAnimationKey.StackUnit(unitId, pose, 1) { ModId = null });
             }
         }
     }
@@ -339,16 +339,16 @@ public sealed class AssetProviderTests
 
         foreach (UnitDefinitionId unitId in definition.Leaders)
         {
-            CheckAnimation(new AssetAnimationKey.BattleUnit(unitId, AssetAnimationKey.BattleUnitPose.Idle, BattleSide.Attacker));
-            CheckSprite(new AssetSpriteKey.UnitFace(unitId));
-            CheckSprite(new AssetSpriteKey.UnitPortrait(unitId));
+            CheckAnimation(new AssetAnimationKey.BattleUnit(unitId, AssetAnimationKey.BattleUnitPose.Idle, BattleSide.Attacker) { ModId = null });
+            CheckSprite(new AssetSpriteKey.UnitFace(unitId) { ModId = null });
+            CheckSprite(new AssetSpriteKey.UnitPortrait(unitId) { ModId = null });
         }
 
         foreach (UnitDefinitionId unitId in definition.Units)
         {
-            CheckAnimation(new AssetAnimationKey.BattleUnit(unitId, AssetAnimationKey.BattleUnitPose.Idle, BattleSide.Attacker));
-            CheckSprite(new AssetSpriteKey.UnitFace(unitId));
-            CheckSprite(new AssetSpriteKey.UnitPortrait(unitId));
+            CheckAnimation(new AssetAnimationKey.BattleUnit(unitId, AssetAnimationKey.BattleUnitPose.Idle, BattleSide.Attacker) { ModId = null });
+            CheckSprite(new AssetSpriteKey.UnitFace(unitId) { ModId = null });
+            CheckSprite(new AssetSpriteKey.UnitPortrait(unitId) { ModId = null });
         }
     }
 
@@ -371,44 +371,44 @@ public sealed class AssetProviderTests
     [Test]
     public void DeathEffectTest([Values] UnitDeathAnimation type)
     {
-        CheckAnimation(new AssetAnimationKey.BattleEffect.Death(type, IsLarge: false));
+        CheckAnimation(new AssetAnimationKey.BattleEffect.Death(type, IsLarge: false) { ModId = null });
 
         if (type is UnitDeathAnimation.Elf)
         {
-            CheckAnimation(new AssetAnimationKey.BattleEffect.Death(type, IsLarge: true));
+            CheckAnimation(new AssetAnimationKey.BattleEffect.Death(type, IsLarge: true) { ModId = null });
         }
     }
 
     [Test]
     public void LevelUpEffectTest([Values] WorldRace race)
     {
-        CheckAnimation(new AssetAnimationKey.BattleEffect.LevelUp(race, IsLarge: false));
-        CheckAnimation(new AssetAnimationKey.BattleEffect.LevelUp(race, IsLarge: true));
+        CheckAnimation(new AssetAnimationKey.BattleEffect.LevelUp(race, IsLarge: false) { ModId = null });
+        CheckAnimation(new AssetAnimationKey.BattleEffect.LevelUp(race, IsLarge: true) { ModId = null });
     }
 
     [Test]
     public void StatusEffectTest([Values] AssetAnimationKey.BattleEffect.StatusType type)
     {
-        CheckAnimation(new AssetAnimationKey.BattleEffect.Status(type, IsLarge: false));
-        CheckAnimation(new AssetAnimationKey.BattleEffect.Status(type, IsLarge: true));
+        CheckAnimation(new AssetAnimationKey.BattleEffect.Status(type, IsLarge: false) { ModId = null });
+        CheckAnimation(new AssetAnimationKey.BattleEffect.Status(type, IsLarge: true) { ModId = null });
     }
 
     [Test]
     public void HealEffectTest()
     {
-        CheckAnimation(new AssetAnimationKey.BattleEffect.Heal());
+        CheckAnimation(new AssetAnimationKey.BattleEffect.Heal { ModId = null });
     }
 
     [Test]
     public void BlisterEffectTest()
     {
-        CheckAnimation(new AssetAnimationKey.BattleEffect.Blister());
+        CheckAnimation(new AssetAnimationKey.BattleEffect.Blister { ModId = null });
     }
 
     [Test]
     public void BattleEffectHealSoundTest()
     {
-        int found = CheckSoundVariants(1, variant => new AssetSoundKey.BattleEffect.Heal());
+        int found = CheckSoundVariants(1, variant => new AssetSoundKey.BattleEffect.Heal { ModId = null });
 
         Assert.That(found, Is.EqualTo(1));
     }
@@ -416,7 +416,7 @@ public sealed class AssetProviderTests
     [Test]
     public void BattleEffectDeathSoundTest()
     {
-        int found = CheckSoundVariants(1, variant => new AssetSoundKey.BattleEffect.Death());
+        int found = CheckSoundVariants(1, variant => new AssetSoundKey.BattleEffect.Death { ModId = null });
 
         Assert.That(found, Is.EqualTo(1));
     }
@@ -424,7 +424,7 @@ public sealed class AssetProviderTests
     [Test]
     public void BattleEffectStatusSoundTest([Values] AssetSoundKey.BattleEffect.StatusType type)
     {
-        int found = CheckSoundVariants(1, variant => new AssetSoundKey.BattleEffect.Status(type));
+        int found = CheckSoundVariants(1, variant => new AssetSoundKey.BattleEffect.Status(type) { ModId = null });
 
         Assert.That(found, Is.EqualTo(1));
     }
@@ -437,11 +437,11 @@ public sealed class AssetProviderTests
 
         foreach (UnitDefinitionId unitId in definition.Leaders.Concat(definition.Units))
         {
-            found += CheckSoundVariants(AssetSoundKey.BattleUnitAttack.VariantCount, variant => new AssetSoundKey.BattleUnitAttack(unitId, variant));
-            found += CheckSoundVariants(AssetSoundKey.BattleUnitHit.VariantCount, variant => new AssetSoundKey.BattleUnitHit(unitId, variant));
-            found += CheckSoundVariants(AssetSoundKey.BattleUnitTouch.VariantCount, variant => new AssetSoundKey.BattleUnitTouch(unitId, variant));
-            found += CheckSoundVariants(AssetSoundKey.BattleUnitDamaged.VariantCount, variant => new AssetSoundKey.BattleUnitDamaged(unitId, variant));
-            found += CheckSoundVariants(AssetSoundKey.StackUnitMove.VariantCount, variant => new AssetSoundKey.StackUnitMove(unitId, variant));
+            found += CheckSoundVariants(AssetSoundKey.BattleUnitAttack.VariantCount, variant => new AssetSoundKey.BattleUnitAttack(unitId, variant) { ModId = null });
+            found += CheckSoundVariants(AssetSoundKey.BattleUnitHit.VariantCount, variant => new AssetSoundKey.BattleUnitHit(unitId, variant) { ModId = null });
+            found += CheckSoundVariants(AssetSoundKey.BattleUnitTouch.VariantCount, variant => new AssetSoundKey.BattleUnitTouch(unitId, variant) { ModId = null });
+            found += CheckSoundVariants(AssetSoundKey.BattleUnitDamaged.VariantCount, variant => new AssetSoundKey.BattleUnitDamaged(unitId, variant) { ModId = null });
+            found += CheckSoundVariants(AssetSoundKey.StackUnitMove.VariantCount, variant => new AssetSoundKey.StackUnitMove(unitId, variant) { ModId = null });
         }
 
         if (definition.Leaders.Length + definition.Units.Length > 0)
@@ -457,7 +457,7 @@ public sealed class AssetProviderTests
 
         foreach (UnitDefinitionId unitId in definition.Leaders.Concat(definition.Units))
         {
-            CheckSoundVariants(AssetSoundKey.BattleUnitAttack.VariantCount, variant => new AssetSoundKey.BattleUnitAttack(unitId, variant));
+            CheckSoundVariants(AssetSoundKey.BattleUnitAttack.VariantCount, variant => new AssetSoundKey.BattleUnitAttack(unitId, variant) { ModId = null });
         }
     }
 
@@ -474,7 +474,7 @@ public sealed class AssetProviderTests
 
         foreach (WorldPlayerBuildingDefinitionId buildingId in buildingIds)
         {
-            CheckSprite(new AssetSpriteKey.BuildingIcon(buildingId));
+            CheckSprite(new AssetSpriteKey.BuildingIcon(buildingId) { ModId = null });
         }
     }
 }

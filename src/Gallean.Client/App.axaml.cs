@@ -150,7 +150,7 @@ internal sealed class App(ILog log, GCMemoryInfo memoryInfo) : Application
 
     private static void CheckAssetPack(IAssetMetadataProvider assets)
     {
-        AssetSpriteMetadata metadata = assets.GetRequiredSpriteMetadata(new AssetSpriteKey.MainMenuBackground());
+        AssetSpriteMetadata metadata = assets.GetRequiredSpriteMetadata(new AssetSpriteKey.MainMenuBackground { ModId = null });
 
         if (metadata.PixelScale == 1)
         {

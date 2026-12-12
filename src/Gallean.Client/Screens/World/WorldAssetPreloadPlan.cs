@@ -174,10 +174,10 @@ internal static partial class WorldAssetPreloadPlan
     {
         foreach (WorldMapTerrain groundTerrain in GroundTerrains(terrain.MapTiles))
         {
-            required.Add(new AssetPreloadItem.Sprite(new AssetSpriteKey.Ground(groundTerrain)));
+            required.Add(new AssetPreloadItem.Sprite(new AssetSpriteKey.Ground(groundTerrain) { ModId = terrain.ModId }));
         }
 
-        required.Add(new AssetPreloadItem.Animation(new AssetAnimationKey.Water()));
+        required.Add(new AssetPreloadItem.Animation(new AssetAnimationKey.Water { ModId = terrain.ModId }));
 
         foreach (MapTile tile in terrain.MapTiles)
         {

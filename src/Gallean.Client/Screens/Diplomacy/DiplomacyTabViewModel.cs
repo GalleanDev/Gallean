@@ -287,8 +287,8 @@ internal sealed partial class DiplomacyTabViewModel : ManagementTabViewModel
                 info,
                 WorldPlayerFormatter.FormatLordName(GameModel.Texts, player),
                 WorldPlayerFormatter.FormatRaceName(GameModel.Definitions, GameModel.Texts, player),
-                new AssetSpriteKey.LordFace(player.Race, player.FaceVariant.Value, IsLarge: false),
-                new AssetSpriteKey.LordFace(player.Race, player.FaceVariant.Value, IsLarge: true)));
+                new AssetSpriteKey.LordFace(player.Race, player.FaceVariant.Value, IsLarge: false) { ModId = GameModel.ModId },
+                new AssetSpriteKey.LordFace(player.Race, player.FaceVariant.Value, IsLarge: true) { ModId = GameModel.ModId }));
         }
 
         return players;

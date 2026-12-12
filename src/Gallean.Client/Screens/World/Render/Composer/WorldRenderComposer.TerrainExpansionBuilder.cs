@@ -5,7 +5,7 @@ namespace Gallean.Client;
 
 internal sealed partial class WorldRenderComposer
 {
-    private sealed class TerrainExpansionBuilder(WorldMap oldMap, WorldMap map)
+    private sealed class TerrainExpansionBuilder(WorldMap oldMap, WorldMap map, ModId? modId)
     {
         private readonly record struct TileDiff(WorldMapCell OldCell, WorldMapCell NewCell)
         {
@@ -68,7 +68,7 @@ internal sealed partial class WorldRenderComposer
             }
 
             Dictionary<Corner, TimeSpan> starts = ComputeStarts(diff);
-            MapTerrain oldTerrain = Terrain.Build(new Terrain.Input(oldMap));
+            MapTerrain oldTerrain = Terrain.Build(new Terrain.Input(oldMap), modId);
 
             List<TerrainExpansionTile> tiles = [];
             List<TerrainExpansionTree> trees = [];
@@ -90,7 +90,7 @@ internal sealed partial class WorldRenderComposer
                     trees.Add(new TerrainExpansionTree(
                         position,
                         GetDepth(position, Layer.Trees),
-                        new AssetSpriteKey.Tree(tile.OldCell.Terrain, tile.OldCell.FeatureVariant.Value),
+                        new AssetSpriteKey.Tree(tile.OldCell.Terrain, tile.OldCell.FeatureVariant.Value) { ModId = modId },
                         (topStart + rightStart + bottomStart + leftStart) / 4.0));
                 }
             }
@@ -134,8 +134,8 @@ internal sealed partial class WorldRenderComposer
             }
 
             return new TerrainExpansionAnimation(
-                new AssetSoundKey.Occupy(),
-                new MapTerrain(oldMap, oldTiles, oldGroundTerrains, oldBorders),
+                new AssetSoundKey.Occupy { ModId = modId },
+                new MapTerrain(modId, oldMap, oldTiles, oldGroundTerrains, oldBorders),
                 tiles,
                 trees,
                 FadeDuration,

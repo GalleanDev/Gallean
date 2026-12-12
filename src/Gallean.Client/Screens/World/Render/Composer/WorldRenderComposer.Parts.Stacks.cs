@@ -40,8 +40,8 @@ internal sealed partial class WorldRenderComposer
                 WorldFortification? fortification = FindFortificationAt(input.Fortifications, stack.Position);
                 MapObject item = fortification switch
                 {
-                    WorldCity city => CreateCityShield(stack, city, input.PlayerRaces[city.OwnerId], false),
-                    WorldCapital { CapturedById: null } capital => CreateCityShield(stack, capital, input.PlayerRaces[capital.OwnerId], true),
+                    WorldCity city => CreateCityShield(stack, city, input.PlayerRaces[city.OwnerId], false, definitions.ModId),
+                    WorldCapital { CapturedById: null } capital => CreateCityShield(stack, capital, input.PlayerRaces[capital.OwnerId], true, definitions.ModId),
                     WorldCapital or WorldRuin or null => CreateStack(input, stack, definitions, assets)
                 };
 
@@ -66,13 +66,13 @@ internal sealed partial class WorldRenderComposer
             return null;
         }
 
-        private static CityShield CreateCityShield(WorldStack stack, WorldFortification fortification, WorldRace race, bool isCapital)
+        private static CityShield CreateCityShield(WorldStack stack, WorldFortification fortification, WorldRace race, bool isCapital, ModId? modId)
         {
             return new CityShield(
                 stack.Position,
                 GetDepth(stack.Position, Layer.Shields),
                 fortification.Footprint,
-                new AssetSpriteKey.CityShield(race, isCapital));
+                new AssetSpriteKey.CityShield(race, isCapital) { ModId = modId });
         }
 
         private static Stack CreateStack(
@@ -90,7 +90,7 @@ internal sealed partial class WorldRenderComposer
                 sprite.SpriteKey,
                 sprite.ShadowKey,
                 sprite.AuraKey,
-                new AssetSpriteKey.StackBanner(input.Subraces[stack.SubraceId].BannerVariant.Value),
+                new AssetSpriteKey.StackBanner(input.Subraces[stack.SubraceId].BannerVariant.Value) { ModId = definitions.ModId },
                 StackSpriteBuilder.GetOpacity(stack));
         }
     }

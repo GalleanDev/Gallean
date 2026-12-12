@@ -17,7 +17,7 @@ internal sealed class GameTerrainSource(
     {
         foreach (WorldMapTerrain terrainType in Enum.GetValues<WorldMapTerrain>())
         {
-            AssetSpriteKey.Ground key = new(terrainType);
+            AssetSpriteKey.Ground key = new(terrainType) { ModId = null };
 
             yield return RequiredSprite(
                 key,
@@ -25,7 +25,7 @@ internal sealed class GameTerrainSource(
         }
 
         yield return RequiredAnimation(
-            new AssetAnimationKey.Water(),
+            new AssetAnimationKey.Water { ModId = null },
             source => AnimationOperations.TryCreate(source.Terrain.GetWaterFrames()));
 
         foreach (AssetSpriteKey.GroundBorderSet set in Enum.GetValues<AssetSpriteKey.GroundBorderSet>())
@@ -57,7 +57,7 @@ internal sealed class GameTerrainSource(
             {
                 for (int variant = 0; variant < AssetSpriteKey.Tree.GetVariantCount(terrainType); variant++)
                 {
-                    AssetSpriteKey.Tree key = new(terrainType, variant);
+                    AssetSpriteKey.Tree key = new(terrainType, variant) { ModId = null };
 
                     yield return RequiredSprite(key, source => source.Terrain.GetTree(key.Terrain, key.Variant));
                 }
@@ -70,7 +70,7 @@ internal sealed class GameTerrainSource(
             {
                 for (int variant = 0; variant < AssetSpriteKey.Mountain.GetVariantCount(size); variant++)
                 {
-                    AssetSpriteKey.Mountain key = new(race, size, variant);
+                    AssetSpriteKey.Mountain key = new(race, size, variant) { ModId = null };
 
                     yield return RequiredSprite(key, source => source.Terrain.GetMountain(key.Race, key.Size, key.Variant));
                 }
@@ -79,14 +79,14 @@ internal sealed class GameTerrainSource(
 
         foreach (int size in AssetAnimationKey.MountainRemoveEffect.Sizes)
         {
-            AssetAnimationKey.MountainRemoveEffect key = new(size);
+            AssetAnimationKey.MountainRemoveEffect key = new(size) { ModId = null };
 
             yield return RequiredAnimation(key, source => AnimationOperations.TryCreate(source.Terrain.GetMountainRemoveFrames(key.Size)));
         }
 
         for (int connections = 0; connections <= (int)All; connections++)
         {
-            AssetSpriteKey.Road key = new((AssetSpriteKey.RoadConnections)connections);
+            AssetSpriteKey.Road key = new((AssetSpriteKey.RoadConnections)connections) { ModId = null };
 
             yield return RequiredSprite(key, source => source.Terrain.GetRoad(key.Connections));
         }
@@ -98,7 +98,7 @@ internal sealed class GameTerrainSource(
     {
         for (int variant = 0; variant < AssetSpriteKey.GroundBorder.GetVariantCount(set, shape); variant++)
         {
-            AssetSpriteKey.GroundBorder key = new(set, shape, variant);
+            AssetSpriteKey.GroundBorder key = new(set, shape, variant) { ModId = null };
 
             yield return RequiredSprite(key, source => source.Terrain.GetGroundBorder(key.Set, key.Shape, key.Variant));
         }

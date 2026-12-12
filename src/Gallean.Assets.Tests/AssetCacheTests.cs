@@ -45,7 +45,7 @@ public sealed class AssetCacheTests
 
     private static AssetKey Key(int variant)
     {
-        return new AssetSpriteKey.Bag(IsWater: false, variant);
+        return new AssetSpriteKey.Bag(IsWater: false, variant) { ModId = null };
     }
 
     private static void AcquireAndRelease(AssetCache<TestContent> cache, int variant)
@@ -151,7 +151,7 @@ public sealed class AssetCacheTests
         TestLoader loader = new(contentSize: 0);
         using AssetCache<TestContent> cache = new(sizeLimit: long.MaxValue, loader.Load, Measure, Dispose);
 
-        AssetKey missing = new AssetSpriteKey.Tree(WorldMapTerrain.Human, 0);
+        AssetKey missing = new AssetSpriteKey.Tree(WorldMapTerrain.Human, 0) { ModId = null };
 
         Assert.That(cache.Acquire(missing), Is.Null);
         Assert.That(cache.Acquire(missing), Is.Null);

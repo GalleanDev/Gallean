@@ -9,7 +9,7 @@ internal sealed class GameCursorSource(GameImages cursors, GameImages battleImag
     {
         foreach (AssetAnimationKey.CursorType type in Enum.GetValues<AssetAnimationKey.CursorType>())
         {
-            AssetAnimationKey.Cursor key = new(type);
+            AssetAnimationKey.Cursor key = new(type) { ModId = null };
 
             if (key.Arrow == key || key.Overlay == key)
             {

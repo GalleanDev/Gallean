@@ -5,7 +5,7 @@ public sealed class SoundLoopSampleProviderTests
     [Test]
     public void LoopingTest()
     {
-        AssetSoundKey key = new AssetSoundKey.Ambient(AssetSoundKey.AmbientSoundType.City);
+        AssetSoundKey key = new AssetSoundKey.Ambient(AssetSoundKey.AmbientSoundType.City) { ModId = null };
         TestAssetProviderBuilder builder = new();
         AssetSound sound = builder.CreateSound(TestSounds.Create(SoundDecoder.MixerSampleRate, SoundDecoder.MixerChannels, 64));
 
@@ -27,7 +27,7 @@ public sealed class SoundLoopSampleProviderTests
     [Test]
     public void ReuseTest()
     {
-        AssetSoundKey key = new AssetSoundKey.Ambient(AssetSoundKey.AmbientSoundType.City);
+        AssetSoundKey key = new AssetSoundKey.Ambient(AssetSoundKey.AmbientSoundType.City) { ModId = null };
         TestAssetProviderBuilder builder = new();
         AssetSound sound = builder.CreateSound(TestSounds.Create(SoundDecoder.MixerSampleRate, SoundDecoder.MixerChannels, 64));
 
@@ -52,7 +52,7 @@ public sealed class SoundLoopSampleProviderTests
     [Test]
     public void SizeLimitTest()
     {
-        AssetSoundKey key = new AssetSoundKey.Ambient(AssetSoundKey.AmbientSoundType.City);
+        AssetSoundKey key = new AssetSoundKey.Ambient(AssetSoundKey.AmbientSoundType.City) { ModId = null };
         TestAssetProviderBuilder builder = new();
         AssetSound sound = builder.CreateSound(TestSounds.Create(SoundDecoder.MixerSampleRate, SoundDecoder.MixerChannels, 64));
 

@@ -18,6 +18,6 @@ internal static class SpellIconResolver
             WorldRace.Neutral => IconViewModel.Spell.BackgroundType.Light
         };
 
-        return new IconViewModel.Spell(new AssetSpriteKey.SpellIcon(spellId), background);
+        return new IconViewModel.Spell(new AssetSpriteKey.SpellIcon(spellId) { ModId = definitions.ModId }, background);
     }
 }

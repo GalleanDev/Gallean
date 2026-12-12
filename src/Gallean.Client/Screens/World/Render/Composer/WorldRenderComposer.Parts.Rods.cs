@@ -12,7 +12,7 @@ internal sealed partial class WorldRenderComposer
             PlayerRaces PlayerRaces,
             WorldVisibility Visibility);
 
-        public static IReadOnlyList<MapObject> Build(Input input)
+        public static IReadOnlyList<MapObject> Build(Input input, ModId? modId)
         {
             List<MapObject> objects = [];
 
@@ -23,7 +23,7 @@ internal sealed partial class WorldRenderComposer
                     objects.Add(new Rod(
                         rod.Position,
                         GetDepth(rod.Position, Layer.Rods),
-                        new AssetSpriteKey.Rod(input.PlayerRaces[rod.OwnerId])));
+                        new AssetSpriteKey.Rod(input.PlayerRaces[rod.OwnerId]) { ModId = modId }));
                 }
             }
 

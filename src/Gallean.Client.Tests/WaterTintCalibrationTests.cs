@@ -37,7 +37,7 @@ public sealed class WaterTintCalibrationTests
             }
         }
 
-        return new WorldRenderContentProvider.WaterTiles(MapSize, MapSize, tiles);
+        return new WorldRenderContentProvider.WaterTiles(ModId: null, MapSize, MapSize, tiles);
     }
 
     private static SKColor MeasureMeanColor(IReadOnlyList<SKImage> images)
@@ -78,7 +78,7 @@ public sealed class WaterTintCalibrationTests
     {
         using CleanupList leases = new();
 
-        AssetCache<Animation>.Lease lease = leases.Add(assets.GetRequiredAnimation(new AssetAnimationKey.Water()));
+        AssetCache<Animation>.Lease lease = leases.Add(assets.GetRequiredAnimation(new AssetAnimationKey.Water { ModId = null }));
         Animation water = lease.Value;
         Sprite frame = water.FrameByIndex(SampleFrame, looping: true);
 

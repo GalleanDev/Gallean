@@ -71,7 +71,7 @@ internal sealed partial class RaceSelectScreenViewModel : AbstractScreenViewMode
 
         foreach (RaceSelectItemViewModel race in Races)
         {
-            MenuBackgroundViewModel? viewModel = MenuBackgroundViewModel.TryCreateRaceSelection(race.Race);
+            MenuBackgroundViewModel? viewModel = MenuBackgroundViewModel.TryCreateRaceSelection(race.Race, definitions.ModId);
 
             if (viewModel is not null)
             {
@@ -90,7 +90,7 @@ internal sealed partial class RaceSelectScreenViewModel : AbstractScreenViewMode
         }
         else
         {
-            MenuBackgroundViewModel? viewModel = MenuBackgroundViewModel.TryCreateRaceSelection(value.Race);
+            MenuBackgroundViewModel? viewModel = MenuBackgroundViewModel.TryCreateRaceSelection(value.Race, definitions.ModId);
 
             if (Background?.SpriteKey != viewModel?.SpriteKey)
             {

@@ -4,27 +4,27 @@ namespace Gallean.Client;
 
 internal static class ItemSoundResolver
 {
-    public static AssetSoundKey ResolveWorld(ItemCategory category)
+    public static AssetSoundKey ResolveWorld(ItemCategory category, ModId? modId)
     {
         AssetSoundKey.BattleEffect.PotionType? potion = GetPotionType(category);
 
         if (potion is not null)
         {
-            return new AssetSoundKey.BattleEffect.Potion(potion.Value);
+            return new AssetSoundKey.BattleEffect.Potion(potion.Value) { ModId = modId };
         }
         else
         {
-            return new AssetSoundKey.ItemUse();
+            return new AssetSoundKey.ItemUse { ModId = modId };
         }
     }
 
-    public static AssetSoundKey.BattleEffect.Potion? ResolveBattle(ItemCategory category)
+    public static AssetSoundKey.BattleEffect.Potion? ResolveBattle(ItemCategory category, ModId? modId)
     {
         AssetSoundKey.BattleEffect.PotionType? potion = GetPotionType(category);
 
         if (potion is not null)
         {
-            return new AssetSoundKey.BattleEffect.Potion(potion.Value);
+            return new AssetSoundKey.BattleEffect.Potion(potion.Value) { ModId = modId };
         }
         else
         {

@@ -40,7 +40,7 @@ internal sealed partial class BattleAnimationStateBuilder(
     private const int DamagedSoundChance = 30;
 
     private readonly AnimationRate rate = AnimationRate.Sprites.Scaled(speedFactor);
-    private readonly BattleAnimationResolver resolver = new(assets);
+    private readonly BattleAnimationResolver resolver = new(assets, definitions.ModId);
     private readonly List<AnimationClip> clips = [];
     private readonly List<BattleAnimationState.EffectEntry> effects = [];
     private readonly List<AnimationSound> sounds = [];
@@ -296,7 +296,7 @@ internal sealed partial class BattleAnimationStateBuilder(
 
             if (soundRoll < DamagedSoundChance)
             {
-                AddSound(attack.Strike, new AssetSoundKey.BattleUnitDamaged(target.Unit.DefinitionId, soundVariant));
+                AddSound(attack.Strike, new AssetSoundKey.BattleUnitDamaged(target.Unit.DefinitionId, soundVariant) { ModId = definitions.ModId });
             }
         }
 
@@ -372,7 +372,7 @@ internal sealed partial class BattleAnimationStateBuilder(
             if (soundKey is null)
             {
                 int variant = random.Next(AssetSoundKey.BattleUnitDamaged.VariantCount);
-                soundKey = new AssetSoundKey.BattleUnitDamaged(timeline.Unit.DefinitionId, variant);
+                soundKey = new AssetSoundKey.BattleUnitDamaged(timeline.Unit.DefinitionId, variant) { ModId = definitions.ModId };
             }
 
             AddRecoil(timeline, start);
@@ -430,7 +430,7 @@ internal sealed partial class BattleAnimationStateBuilder(
             TimeSpan corpseStart = deathStart + ResolveRevealOffset(deathKey);
             TimeSpan corpseDuration = deathStart + deathDuration - corpseStart;
 
-            AddSound(deathStart, new AssetSoundKey.BattleEffect.Death());
+            AddSound(deathStart, new AssetSoundKey.BattleEffect.Death { ModId = definitions.ModId });
 
             if (unsummonedUnitIds.Contains(ev.UnitId))
             {
@@ -464,7 +464,7 @@ internal sealed partial class BattleAnimationStateBuilder(
 
                 if (ev.Effect is BattleBlisterStatusEffect)
                 {
-                    AddEffectClip(timeline.Unit.Footprint, strike, new AssetAnimationKey.BattleEffect.Blister());
+                    AddEffectClip(timeline.Unit.Footprint, strike, new AssetAnimationKey.BattleEffect.Blister { ModId = definitions.ModId });
                 }
 
                 if (resolver.ResolveStatusSound(ev.Effect) is { } sound)
@@ -530,17 +530,17 @@ internal sealed partial class BattleAnimationStateBuilder(
 
                     if (attack.EffectUnitId is null)
                     {
-                        AddSound(attack.Strike, new AssetSoundKey.BattleEffect.Heal());
+                        AddSound(attack.Strike, new AssetSoundKey.BattleEffect.Heal { ModId = definitions.ModId });
                     }
                 }
                 else
                 {
-                    AddEffectClip(timeline.Unit.Footprint, attack.Strike, new AssetAnimationKey.BattleEffect.Heal());
+                    AddEffectClip(timeline.Unit.Footprint, attack.Strike, new AssetAnimationKey.BattleEffect.Heal { ModId = definitions.ModId });
                 }
             }
             else
             {
-                AddSound(strike, new AssetSoundKey.BattleEffect.Heal());
+                AddSound(strike, new AssetSoundKey.BattleEffect.Heal { ModId = definitions.ModId });
             }
 
             AddHitpoints(timeline, strike, ev.HitpointsAfter);
@@ -594,7 +594,7 @@ internal sealed partial class BattleAnimationStateBuilder(
 
             AssetAnimationKey.BattleEffect.Status effectKey = new(
                 AssetAnimationKey.BattleEffect.StatusType.Revive,
-                timeline.Unit.Footprint.IsLarge);
+                timeline.Unit.Footprint.IsLarge) { ModId = definitions.ModId };
 
             AddStrike(timeline);
             AddEffectClip(timeline.Unit.Footprint, strike, effectKey);
@@ -627,10 +627,10 @@ internal sealed partial class BattleAnimationStateBuilder(
             TimeSpan start = timeline.BodyEnd > at ? timeline.BodyEnd : at;
 
             AssetAnimationKey.BattleEffect.Status effectKey =
-                new(AssetAnimationKey.BattleEffect.StatusType.Unsummon, timeline.Unit.Footprint.IsLarge);
+                new(AssetAnimationKey.BattleEffect.StatusType.Unsummon, timeline.Unit.Footprint.IsLarge) { ModId = definitions.ModId };
             AddEffectClip(timeline.Unit.Footprint, start, effectKey);
             AddBody(timeline, start + ResolveRevealOffset(effectKey), TimeSpan.Zero, AssetAnimationKey.BattleUnitPose.Idle, Presence.Absent);
-            AddSound(start, new AssetSoundKey.BattleEffect.Status(AssetSoundKey.BattleEffect.StatusType.Unsummon));
+            AddSound(start, new AssetSoundKey.BattleEffect.Status(AssetSoundKey.BattleEffect.StatusType.Unsummon) { ModId = definitions.ModId });
         }
 
         return Empty.Value;
@@ -708,7 +708,7 @@ internal sealed partial class BattleAnimationStateBuilder(
     {
         if (timelines.TryGetValue(ev.UnitId, out UnitTimeline? timeline))
         {
-            AssetAnimationKey.BattleEffect effectKey = new AssetAnimationKey.BattleEffect.LevelUp(timeline.Unit.Race, timeline.Unit.Footprint.IsLarge);
+            AssetAnimationKey.BattleEffect effectKey = new AssetAnimationKey.BattleEffect.LevelUp(timeline.Unit.Race, timeline.Unit.Footprint.IsLarge) { ModId = definitions.ModId };
             AssetAnimationMetadata effectMetadata = assets.GetRequiredAnimationMetadata(effectKey);
             TimeSpan duration = rate.GetDuration(effectMetadata.FrameCount);
             Step step = EnsureStep(duration);
@@ -803,9 +803,9 @@ internal sealed partial class BattleAnimationStateBuilder(
         UnitDefinitionId attackerId = attacker.Unit.DefinitionId;
         BattleSide facing = attacker.Unit.Footprint.BattlePosition.GetFacing();
         BattleSide targetSide = targetPosition.GetFacing();
-        AssetAnimationKey poseKey = new AssetAnimationKey.BattleUnit(attackerId, AssetAnimationKey.BattleUnitPose.Attack, facing);
+        AssetAnimationKey poseKey = new AssetAnimationKey.BattleUnit(attackerId, AssetAnimationKey.BattleUnitPose.Attack, facing) { ModId = definitions.ModId };
         AssetAnimationMetadata poseMetadata = assets.GetRequiredAnimationMetadata(poseKey);
-        TimeSpan soundOffset = GetSoundOffset(new AssetSoundKey.BattleUnitAttack(attackerId, Variant: 0));
+        TimeSpan soundOffset = GetSoundOffset(new AssetSoundKey.BattleUnitAttack(attackerId, Variant: 0) { ModId = definitions.ModId });
         Step step = OpenStep(TimeSpan.Zero);
         TimeSpan start = step.Start;
 
@@ -830,7 +830,7 @@ internal sealed partial class BattleAnimationStateBuilder(
 
         AddBody(attacker, start, rate.GetDuration(poseMetadata.FrameCount), AssetAnimationKey.BattleUnitPose.Attack, Presence.Alive);
         int soundVariant = random.Next(AssetSoundKey.BattleUnitAttack.VariantCount);
-        AddSound(start + soundOffset, new AssetSoundKey.BattleUnitAttack(attackerId, soundVariant));
+        AddSound(start + soundOffset, new AssetSoundKey.BattleUnitAttack(attackerId, soundVariant) { ModId = definitions.ModId });
 
         return currentAttack;
     }
@@ -855,7 +855,7 @@ internal sealed partial class BattleAnimationStateBuilder(
             }
 
             int soundVariant = random.Next(AssetSoundKey.BattleUnitHit.VariantCount);
-            AddSound(at, new AssetSoundKey.BattleUnitHit(attackerId, soundVariant));
+            AddSound(at, new AssetSoundKey.BattleUnitHit(attackerId, soundVariant) { ModId = definitions.ModId });
         }
     }
 
@@ -954,7 +954,7 @@ internal sealed partial class BattleAnimationStateBuilder(
             AddEffectClip(user.Unit.Footprint, start, effect);
         }
 
-        if (ItemSoundResolver.ResolveBattle(item.Category) is { } sound)
+        if (ItemSoundResolver.ResolveBattle(item.Category, definitions.ModId) is { } sound)
         {
             AddSound(start, sound);
         }
@@ -1082,7 +1082,7 @@ internal sealed partial class BattleAnimationStateBuilder(
             if (attack.StrikeTargets.Count == 1)
             {
                 int soundVariant = random.Next(AssetSoundKey.BattleUnitTouch.VariantCount);
-                AddSound(attack.Touch, new AssetSoundKey.BattleUnitTouch(effectUnitId, soundVariant));
+                AddSound(attack.Touch, new AssetSoundKey.BattleUnitTouch(effectUnitId, soundVariant) { ModId = definitions.ModId });
             }
 
             AddUnitImpactEffects(attack, effectUnitId, footprint);
@@ -1236,7 +1236,7 @@ internal sealed partial class BattleAnimationStateBuilder(
         TimeSpan swap = at + ResolveRevealOffset(effect);
 
         AddEffectClip(timeline.Unit.Footprint, at, effect);
-        AddSound(at, new AssetSoundKey.BattleEffect.Status(AssetSoundKey.BattleEffect.StatusType.Transform));
+        AddSound(at, new AssetSoundKey.BattleEffect.Status(AssetSoundKey.BattleEffect.StatusType.Transform) { ModId = definitions.ModId });
         AddFormHitpoints(timeline, swap, hitpoints, maxHitpoints);
         AddForm(timeline, swap, definitionId, timeline.CurrentFacing);
     }
@@ -1314,8 +1314,8 @@ internal sealed partial class BattleAnimationStateBuilder(
         BattleSide facing,
         Auras auras)
     {
-        animations.Add(new AssetAnimationKey.BattleUnitShadow(definitionId, pose, facing));
-        animations.Add(new AssetAnimationKey.BattleUnit(definitionId, pose, facing));
+        animations.Add(new AssetAnimationKey.BattleUnitShadow(definitionId, pose, facing) { ModId = definitions.ModId });
+        animations.Add(new AssetAnimationKey.BattleUnit(definitionId, pose, facing) { ModId = definitions.ModId });
 
         AssetAnimationKey.BattleUnitAura? aura = auras.Get(pose);
 
@@ -1388,7 +1388,7 @@ internal sealed partial class BattleAnimationStateBuilder(
 
     private void AddForm(UnitTimeline timeline, TimeSpan at, UnitDefinitionId definitionId, BattleSide facing)
     {
-        timeline.Form.Add(new BattleAnimationState.FormEntry(at, definitionId, facing, Auras.Resolve(assets, definitionId, facing)));
+        timeline.Form.Add(new BattleAnimationState.FormEntry(at, definitionId, facing, Auras.Resolve(assets, definitionId, facing, definitions.ModId)));
         AddPoseAnimations(definitionId, AssetAnimationKey.BattleUnitPose.Idle, facing, timeline.CurrentAuras);
 
         RequireStep().ExtendTo(at);
@@ -1455,7 +1455,7 @@ internal sealed partial class BattleAnimationStateBuilder(
     private TimeSpan GetPoseDuration(Unit unit, AssetAnimationKey.BattleUnitPose pose)
     {
         BattleSide facing = unit.Footprint.BattlePosition.GetFacing();
-        AssetAnimationKey key = new AssetAnimationKey.BattleUnit(unit.DefinitionId, pose, facing);
+        AssetAnimationKey key = new AssetAnimationKey.BattleUnit(unit.DefinitionId, pose, facing) { ModId = definitions.ModId };
         AssetAnimationMetadata metadata = assets.GetRequiredAnimationMetadata(key);
 
         return rate.GetDuration(metadata.FrameCount);

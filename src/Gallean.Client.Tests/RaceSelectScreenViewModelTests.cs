@@ -47,13 +47,13 @@ public sealed class RaceSelectScreenViewModelTests
         ]));
         Assert.That(viewModel.SelectedRace, Is.SameAs(viewModel.Races[0]));
         MenuBackgroundViewModel elvenBackground = Assert.NotNull(viewModel.Background);
-        Assert.That(elvenBackground.SpriteKey, Is.EqualTo(new AssetSpriteKey.RaceSelectionBackground(WorldRace.Elf)));
+        Assert.That(elvenBackground.SpriteKey, Is.EqualTo(new AssetSpriteKey.RaceSelectionBackground(WorldRace.Elf) { ModId = null }));
 
         viewModel.SelectedRace = viewModel.Races[1];
 
         Assert.That(viewModel.SelectedRace, Is.SameAs(viewModel.Races[1]));
         MenuBackgroundViewModel humanBackground = Assert.NotNull(viewModel.Background);
-        Assert.That(humanBackground.SpriteKey, Is.EqualTo(new AssetSpriteKey.RaceSelectionBackground(WorldRace.Human)));
+        Assert.That(humanBackground.SpriteKey, Is.EqualTo(new AssetSpriteKey.RaceSelectionBackground(WorldRace.Human) { ModId = null }));
     }
 
     [Test]
@@ -129,7 +129,7 @@ public sealed class RaceSelectScreenViewModelTests
         Assert.That(
             scenarioConfiguration.GameConfiguration,
             Is.EqualTo(new GameConfiguration("S200SC0000", new ScenarioConfiguration([new ScenarioPlayerConfiguration(WorldRace.Elf, LordCategory.Warrior, new WorldObjectVariant(0), new UnitDefinitionId("G000UU8009"), LeaderName: "")], WorldDifficulty.Average, Leader: null), CustomScenarioId: null)));
-        Assert.That(scenarioConfiguration.PortraitKey, Is.EqualTo(new AssetSpriteKey.LordFace(WorldRace.Elf, 0, IsLarge: true)));
+        Assert.That(scenarioConfiguration.PortraitKey, Is.EqualTo(new AssetSpriteKey.LordFace(WorldRace.Elf, 0, IsLarge: true) { ModId = null }));
     }
 
     [Test]
@@ -152,7 +152,7 @@ public sealed class RaceSelectScreenViewModelTests
 
         Assert.That(firstPlayer.PlayerCaption, Is.EqualTo("Player 1 of 2 · Undead Hordes"));
         Assert.That(firstPlayer.IsLastPlayer, Is.False);
-        Assert.That(firstPlayer.PortraitKey, Is.EqualTo(new AssetSpriteKey.LordFace(WorldRace.Undead, 0, IsLarge: true)));
+        Assert.That(firstPlayer.PortraitKey, Is.EqualTo(new AssetSpriteKey.LordFace(WorldRace.Undead, 0, IsLarge: true) { ModId = null }));
 
         firstPlayer.SelectedLordCategory = LordCategory.Mage;
         firstPlayer.SelectedDifficulty = WorldDifficulty.Hard;
@@ -165,7 +165,7 @@ public sealed class RaceSelectScreenViewModelTests
         Assert.That(secondPlayer.PlayerCaption, Is.EqualTo("Player 2 of 2 · Elven Alliance"));
         Assert.That(secondPlayer.IsLastPlayer, Is.True);
         Assert.That(secondPlayer.SelectedDifficulty, Is.EqualTo(WorldDifficulty.Hard));
-        Assert.That(secondPlayer.PortraitKey, Is.EqualTo(new AssetSpriteKey.LordFace(WorldRace.Elf, 0, IsLarge: true)));
+        Assert.That(secondPlayer.PortraitKey, Is.EqualTo(new AssetSpriteKey.LordFace(WorldRace.Elf, 0, IsLarge: true) { ModId = null }));
 
         secondPlayer.SelectedLordCategory = LordCategory.Guildmaster;
 

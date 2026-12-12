@@ -42,7 +42,8 @@ public sealed class BattleRendererTests
             .Build();
 
         BattleRenderState state = new(
-            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Capital(WorldRace.Undead), 0),
+            ModId: null,
+            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Capital(WorldRace.Undead), 0) { ModId = null },
             new BattleMarkerConfiguration(0.5, 0.5),
             Units: [],
             Placeholders: [],
@@ -102,7 +103,8 @@ public sealed class BattleRendererTests
             .Build();
 
         BattleRenderState state = new(
-            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Capital(WorldRace.Undead), 0),
+            ModId: null,
+            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Capital(WorldRace.Undead), 0) { ModId = null },
             new BattleMarkerConfiguration(0.5, 0.5),
             Units: [],
             Placeholders: [],

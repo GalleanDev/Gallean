@@ -28,7 +28,7 @@ public closed record AssetSoundKey : AssetKey, IParsable<AssetSoundKey>
         {
             return tokens switch
             {
-                [string variant] => new WorldMusic(ParseInt(variant)),
+                [string variant] => new WorldMusic(ParseInt(variant)) { ModId = null },
                 _ => null
             };
         }
@@ -48,7 +48,7 @@ public closed record AssetSoundKey : AssetKey, IParsable<AssetSoundKey>
         {
             return tokens switch
             {
-                [string variant] => new AmbientMusic(ParseInt(variant)),
+                [string variant] => new AmbientMusic(ParseInt(variant)) { ModId = null },
                 _ => null
             };
         }
@@ -68,7 +68,7 @@ public closed record AssetSoundKey : AssetKey, IParsable<AssetSoundKey>
         {
             return tokens switch
             {
-                [string race, string variant] => new CapitalMusic(ParseEnum<WorldRace>(race), ParseInt(variant)),
+                [string race, string variant] => new CapitalMusic(ParseEnum<WorldRace>(race), ParseInt(variant)) { ModId = null },
                 _ => null
             };
         }
@@ -88,7 +88,7 @@ public closed record AssetSoundKey : AssetKey, IParsable<AssetSoundKey>
         {
             return tokens switch
             {
-                [string variant] => new BattleMusic(ParseInt(variant)),
+                [string variant] => new BattleMusic(ParseInt(variant)) { ModId = null },
                 _ => null
             };
         }
@@ -111,7 +111,7 @@ public closed record AssetSoundKey : AssetKey, IParsable<AssetSoundKey>
         {
             return tokens switch
             {
-                [string scenarioId] => new VictoryMusic(new ScenarioId(scenarioId)),
+                [string scenarioId] => new VictoryMusic(new ScenarioId(scenarioId)) { ModId = null },
                 _ => null
             };
         }
@@ -127,7 +127,7 @@ public closed record AssetSoundKey : AssetKey, IParsable<AssetSoundKey>
         {
             return tokens switch
             {
-                [string scenarioId] => new BriefingVoice(new ScenarioId(scenarioId)),
+                [string scenarioId] => new BriefingVoice(new ScenarioId(scenarioId)) { ModId = null },
                 _ => null
             };
         }
@@ -143,7 +143,7 @@ public closed record AssetSoundKey : AssetKey, IParsable<AssetSoundKey>
         {
             return tokens switch
             {
-                [string scenarioId] => new VictoryVoice(new ScenarioId(scenarioId)),
+                [string scenarioId] => new VictoryVoice(new ScenarioId(scenarioId)) { ModId = null },
                 _ => null
             };
         }
@@ -312,7 +312,7 @@ public closed record AssetSoundKey : AssetKey, IParsable<AssetSoundKey>
             {
                 [string unitId, string variant] => new BattleUnitAttack(
                     new UnitDefinitionId(unitId),
-                    ParseInt(variant)),
+                    ParseInt(variant)) { ModId = null },
                 _ => null
             };
         }
@@ -334,7 +334,7 @@ public closed record AssetSoundKey : AssetKey, IParsable<AssetSoundKey>
             {
                 [string unitId, string variant] => new BattleUnitHit(
                     new UnitDefinitionId(unitId),
-                    ParseInt(variant)),
+                    ParseInt(variant)) { ModId = null },
                 _ => null
             };
         }
@@ -356,7 +356,7 @@ public closed record AssetSoundKey : AssetKey, IParsable<AssetSoundKey>
             {
                 [string unitId, string variant] => new BattleUnitTouch(
                     new UnitDefinitionId(unitId),
-                    ParseInt(variant)),
+                    ParseInt(variant)) { ModId = null },
                 _ => null
             };
         }
@@ -378,7 +378,7 @@ public closed record AssetSoundKey : AssetKey, IParsable<AssetSoundKey>
             {
                 [string unitId, string variant] => new BattleUnitDamaged(
                     new UnitDefinitionId(unitId),
-                    ParseInt(variant)),
+                    ParseInt(variant)) { ModId = null },
                 _ => null
             };
         }
@@ -410,7 +410,7 @@ public closed record AssetSoundKey : AssetKey, IParsable<AssetSoundKey>
             {
                 return tokens switch
                 {
-                    [string type] => new Status(ParseEnum<StatusType>(type)),
+                    [string type] => new Status(ParseEnum<StatusType>(type)) { ModId = null },
                     _ => null
                 };
             }
@@ -426,7 +426,7 @@ public closed record AssetSoundKey : AssetKey, IParsable<AssetSoundKey>
             {
                 return tokens switch
                 {
-                    [string type] => new Potion(ParseEnum<PotionType>(type)),
+                    [string type] => new Potion(ParseEnum<PotionType>(type)) { ModId = null },
                     _ => null
                 };
             }
@@ -466,7 +466,7 @@ public closed record AssetSoundKey : AssetKey, IParsable<AssetSoundKey>
             {
                 [string unitId, string variant] => new StackUnitMove(
                     new UnitDefinitionId(unitId),
-                    ParseInt(variant)),
+                    ParseInt(variant)) { ModId = null },
                 _ => null
             };
         }
@@ -495,7 +495,7 @@ public closed record AssetSoundKey : AssetKey, IParsable<AssetSoundKey>
             {
                 [string unitId, string variant] => new StackUnitResponse(
                     new UnitDefinitionId(unitId),
-                    ParseInt(variant)),
+                    ParseInt(variant)) { ModId = null },
                 _ => null
             };
         }
@@ -511,7 +511,7 @@ public closed record AssetSoundKey : AssetKey, IParsable<AssetSoundKey>
         {
             return tokens switch
             {
-                [string unitId] => new StackUnitAttack(new UnitDefinitionId(unitId)),
+                [string unitId] => new StackUnitAttack(new UnitDefinitionId(unitId)) { ModId = null },
                 _ => null
             };
         }
@@ -533,7 +533,7 @@ public closed record AssetSoundKey : AssetKey, IParsable<AssetSoundKey>
             {
                 [string unitId, string variant] => new StackUnitIdle(
                     new UnitDefinitionId(unitId),
-                    ParseInt(variant)),
+                    ParseInt(variant)) { ModId = null },
                 _ => null
             };
         }
@@ -549,7 +549,7 @@ public closed record AssetSoundKey : AssetKey, IParsable<AssetSoundKey>
         {
             return tokens switch
             {
-                [string unitId] => new StackUnitDeath(new UnitDefinitionId(unitId)),
+                [string unitId] => new StackUnitDeath(new UnitDefinitionId(unitId)) { ModId = null },
                 _ => null
             };
         }
@@ -586,7 +586,7 @@ public closed record AssetSoundKey : AssetKey, IParsable<AssetSoundKey>
         {
             return tokens switch
             {
-                [string spellId] => new WorldSpellCast(new WorldSpellDefinitionId(spellId)),
+                [string spellId] => new WorldSpellCast(new WorldSpellDefinitionId(spellId)) { ModId = null },
                 _ => null
             };
         }
@@ -602,7 +602,7 @@ public closed record AssetSoundKey : AssetKey, IParsable<AssetSoundKey>
         {
             return tokens switch
             {
-                [string type] => new Ambient(ParseEnum<AmbientSoundType>(type)),
+                [string type] => new Ambient(ParseEnum<AmbientSoundType>(type)) { ModId = null },
                 _ => null
             };
         }
@@ -618,7 +618,7 @@ public closed record AssetSoundKey : AssetKey, IParsable<AssetSoundKey>
         {
             return tokens switch
             {
-                [string race] => new AmbientCapital(ParseEnum<WorldRace>(race)),
+                [string race] => new AmbientCapital(ParseEnum<WorldRace>(race)) { ModId = null },
                 _ => null
             };
         }
@@ -638,7 +638,7 @@ public closed record AssetSoundKey : AssetKey, IParsable<AssetSoundKey>
         {
             return tokens switch
             {
-                [string variant] => new AmbientRuin(ParseInt(variant)),
+                [string variant] => new AmbientRuin(ParseInt(variant)) { ModId = null },
                 _ => null
             };
         }
@@ -665,53 +665,53 @@ public closed record AssetSoundKey : AssetKey, IParsable<AssetSoundKey>
     private static readonly FrozenDictionary<string, Func<IReadOnlyList<string>, AssetSoundKey?>> Parsers =
         new Dictionary<string, Func<IReadOnlyList<string>, AssetSoundKey?>>(StringComparer.Ordinal)
         {
-            [MenuMusic.Category] = _ => new MenuMusic(),
+            [MenuMusic.Category] = _ => new MenuMusic { ModId = null },
             [WorldMusic.Category] = WorldMusic.Parse,
             [AmbientMusic.Category] = AmbientMusic.Parse,
             [CapitalMusic.Category] = CapitalMusic.Parse,
             [BattleMusic.Category] = BattleMusic.Parse,
-            [BriefingMusic.Category] = _ => new BriefingMusic(),
+            [BriefingMusic.Category] = _ => new BriefingMusic { ModId = null },
             [VictoryMusic.Category] = VictoryMusic.Parse,
             [BriefingVoice.Category] = BriefingVoice.Parse,
             [VictoryVoice.Category] = VictoryVoice.Parse,
-            [InterfaceOpen.Category] = _ => new InterfaceOpen(),
-            [Beep.Category] = _ => new Beep(),
-            [BookOpen.Category] = _ => new BookOpen(),
-            [BookClose.Category] = _ => new BookClose(),
-            [TurnStart.Category] = _ => new TurnStart(),
-            [WorldBattleStart.Category] = _ => new WorldBattleStart(),
-            [Occupy.Category] = _ => new Occupy(),
-            [RuinEnter.Category] = _ => new RuinEnter(),
-            [CityEnter.Category] = _ => new CityEnter(),
-            [CityExit.Category] = _ => new CityExit(),
-            [RuinLoot.Category] = _ => new RuinLoot(),
-            [BuildingConstruct.Category] = _ => new BuildingConstruct(),
-            [CityGrow.Category] = _ => new CityGrow(),
-            [CityRiotEnd.Category] = _ => new CityRiotEnd(),
-            [BagPickUp.Category] = _ => new BagPickUp(),
-            [UnitPurchase.Category] = _ => new UnitPurchase(),
-            [SitePurchase.Category] = _ => new SitePurchase(),
-            [SiteEnter.Category] = _ => new SiteEnter(),
-            [ItemUse.Category] = _ => new ItemUse(),
-            [SpellResearch.Category] = _ => new SpellResearch(),
-            [ThiefAction.Category] = _ => new ThiefAction(),
+            [InterfaceOpen.Category] = _ => new InterfaceOpen { ModId = null },
+            [Beep.Category] = _ => new Beep { ModId = null },
+            [BookOpen.Category] = _ => new BookOpen { ModId = null },
+            [BookClose.Category] = _ => new BookClose { ModId = null },
+            [TurnStart.Category] = _ => new TurnStart { ModId = null },
+            [WorldBattleStart.Category] = _ => new WorldBattleStart { ModId = null },
+            [Occupy.Category] = _ => new Occupy { ModId = null },
+            [RuinEnter.Category] = _ => new RuinEnter { ModId = null },
+            [CityEnter.Category] = _ => new CityEnter { ModId = null },
+            [CityExit.Category] = _ => new CityExit { ModId = null },
+            [RuinLoot.Category] = _ => new RuinLoot { ModId = null },
+            [BuildingConstruct.Category] = _ => new BuildingConstruct { ModId = null },
+            [CityGrow.Category] = _ => new CityGrow { ModId = null },
+            [CityRiotEnd.Category] = _ => new CityRiotEnd { ModId = null },
+            [BagPickUp.Category] = _ => new BagPickUp { ModId = null },
+            [UnitPurchase.Category] = _ => new UnitPurchase { ModId = null },
+            [SitePurchase.Category] = _ => new SitePurchase { ModId = null },
+            [SiteEnter.Category] = _ => new SiteEnter { ModId = null },
+            [ItemUse.Category] = _ => new ItemUse { ModId = null },
+            [SpellResearch.Category] = _ => new SpellResearch { ModId = null },
+            [ThiefAction.Category] = _ => new ThiefAction { ModId = null },
             [BattleUnitAttack.Category] = BattleUnitAttack.Parse,
             [BattleUnitHit.Category] = BattleUnitHit.Parse,
             [BattleUnitTouch.Category] = BattleUnitTouch.Parse,
             [BattleUnitDamaged.Category] = BattleUnitDamaged.Parse,
-            [BattleEffect.Heal.Category] = _ => new BattleEffect.Heal(),
-            [BattleEffect.Death.Category] = _ => new BattleEffect.Death(),
+            [BattleEffect.Heal.Category] = _ => new BattleEffect.Heal { ModId = null },
+            [BattleEffect.Death.Category] = _ => new BattleEffect.Death { ModId = null },
             [BattleEffect.Status.Category] = BattleEffect.Status.Parse,
             [BattleEffect.Potion.Category] = BattleEffect.Potion.Parse,
             [StackUnitMove.Category] = StackUnitMove.Parse,
-            [StackBoatMove.Category] = _ => new StackBoatMove(),
+            [StackBoatMove.Category] = _ => new StackBoatMove { ModId = null },
             [StackUnitResponse.Category] = StackUnitResponse.Parse,
             [StackUnitAttack.Category] = StackUnitAttack.Parse,
             [StackUnitIdle.Category] = StackUnitIdle.Parse,
             [StackUnitDeath.Category] = StackUnitDeath.Parse,
-            [StackDestroy.Category] = _ => new StackDestroy(),
-            [StackSummonDestroy.Category] = _ => new StackSummonDestroy(),
-            [StackCreate.Category] = _ => new StackCreate(),
+            [StackDestroy.Category] = _ => new StackDestroy { ModId = null },
+            [StackSummonDestroy.Category] = _ => new StackSummonDestroy { ModId = null },
+            [StackCreate.Category] = _ => new StackCreate { ModId = null },
             [WorldSpellCast.Category] = WorldSpellCast.Parse,
             [Ambient.Category] = Ambient.Parse,
             [AmbientCapital.Category] = AmbientCapital.Parse,
@@ -726,16 +726,14 @@ public closed record AssetSoundKey : AssetKey, IParsable<AssetSoundKey>
         {
             if (Language is not null)
             {
-                return $"{NeutralId}{LanguageSeparator}{Language.Value.Code}";
+                return $"{base.CanonicalId}{LanguageSeparator}{Language.Value.Code}";
             }
             else
             {
-                return NeutralId;
+                return base.CanonicalId;
             }
         }
     }
-
-    protected abstract string NeutralId { get; }
 
     internal static IReadOnlyCollection<string> Categories => Parsers.Keys;
 
@@ -783,7 +781,7 @@ public closed record AssetSoundKey : AssetKey, IParsable<AssetSoundKey>
 
         if (separator >= 0)
         {
-            AssetSoundKey? key = ParseNeutralKey(id[..separator]);
+            AssetSoundKey? key = ParseModKey(id[..separator]);
 
             if (key is null)
             {
@@ -794,8 +792,21 @@ public closed record AssetSoundKey : AssetKey, IParsable<AssetSoundKey>
         }
         else
         {
-            return ParseNeutralKey(id);
+            return ParseModKey(id);
         }
+    }
+
+    private static AssetSoundKey? ParseModKey(string id)
+    {
+        (string neutralId, ModId? modId) = ParseModId(id);
+        AssetSoundKey? key = ParseNeutralKey(neutralId);
+
+        if (key is null)
+        {
+            return null;
+        }
+
+        return key with { ModId = modId };
     }
 
     private static Language ParseLanguage(string token)

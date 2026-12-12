@@ -164,7 +164,7 @@ internal sealed partial class LeaderExportScreenViewModel : AbstractGameScreenVi
 
             result.Add(new LeaderExportLeaderViewModel(
                 stack.Id,
-                new AssetSpriteKey.UnitPortrait(leader.DefinitionId),
+                new AssetSpriteKey.UnitPortrait(leader.DefinitionId) { ModId = GameModel.ModId },
                 UnitNameResolver.Resolve(leader, GameModel.Definitions, GameModel.Texts),
                 LeaderFormatter.FormatLevel(leader.Level),
                 LeaderFormatter.FormatBattlesWon(stack.BattlesWon),

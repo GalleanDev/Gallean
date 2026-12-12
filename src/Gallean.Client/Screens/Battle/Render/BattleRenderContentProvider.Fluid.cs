@@ -61,7 +61,7 @@ internal sealed partial class BattleRenderContentProvider
 
             for (int layer = 0; layer < configurations.Count; layer++)
             {
-                AssetAnimationKey.BattleBackgroundOverlay overlayKey = new(background.Location, background.Variant, layer);
+                AssetAnimationKey.BattleBackgroundOverlay overlayKey = new(background.Location, background.Variant, layer) { ModId = background.ModId };
                 using AssetCache<Animation>.Lease? overlay = assets.GetOptionalAnimation(overlayKey);
 
                 if (overlay is not null)

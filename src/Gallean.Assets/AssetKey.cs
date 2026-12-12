@@ -7,7 +7,24 @@ namespace Gallean.Assets;
 
 public closed record AssetKey : IFormattable, IParsable<AssetKey>
 {
-    public abstract string CanonicalId { get; }
+    public required ModId? ModId { get; init; }
+
+    public virtual string CanonicalId
+    {
+        get
+        {
+            if (ModId is not null)
+            {
+                return $"{NeutralId}#{ModId}";
+            }
+            else
+            {
+                return NeutralId;
+            }
+        }
+    }
+
+    protected abstract string NeutralId { get; }
 
     public static AssetKey Parse(string s, IFormatProvider? provider)
     {
@@ -56,6 +73,20 @@ public closed record AssetKey : IFormattable, IParsable<AssetKey>
     public string ToString(string? format, IFormatProvider? formatProvider)
     {
         return CanonicalId;
+    }
+
+    protected static (string NeutralId, ModId? ModId) ParseModId(string id)
+    {
+        int index = id.LastIndexOf('#');
+
+        if (index >= 0)
+        {
+            return (id[..index], new ModId(id[(index + 1)..]));
+        }
+        else
+        {
+            return (id, null);
+        }
     }
 
     protected static string Token(ScenarioId scenarioId)

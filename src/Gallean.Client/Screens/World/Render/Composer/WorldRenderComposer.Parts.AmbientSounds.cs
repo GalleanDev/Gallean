@@ -39,7 +39,7 @@ internal sealed partial class WorldRenderComposer
                 [new WorldLandmarkDefinitionId("G000MG0082")] = AssetSoundKey.AmbientSoundType.Waterfall
             }.ToFrozenDictionary();
 
-        public static IReadOnlyList<AmbientSound> Build(Input input)
+        public static IReadOnlyList<AmbientSound> Build(Input input, ModId? modId)
         {
             List<AmbientSound> sounds = [];
 
@@ -48,7 +48,7 @@ internal sealed partial class WorldRenderComposer
                 if (IsObjectVisible(input.Visibility, fortification.Footprint))
                 {
                     sounds.Add(new AmbientSound(
-                        GetFortificationSound(input.PlayerRaces, fortification),
+                        GetFortificationSound(input.PlayerRaces, fortification, modId),
                         fortification.Footprint));
                 }
             }
@@ -59,7 +59,7 @@ internal sealed partial class WorldRenderComposer
                 {
                     if (LandmarkSounds.TryGetValue(landmark.DefinitionId, out AssetSoundKey.AmbientSoundType type))
                     {
-                        sounds.Add(new AmbientSound(new AssetSoundKey.Ambient(type), landmark.Footprint));
+                        sounds.Add(new AmbientSound(new AssetSoundKey.Ambient(type) { ModId = modId }, landmark.Footprint));
                     }
                 }
             }
@@ -68,7 +68,7 @@ internal sealed partial class WorldRenderComposer
             {
                 if (IsObjectVisible(input.Visibility, site.Footprint))
                 {
-                    AssetSoundKey? siteSound = GetSiteSound(site);
+                    AssetSoundKey? siteSound = GetSiteSound(site, modId);
 
                     if (siteSound is not null)
                     {
@@ -84,7 +84,7 @@ internal sealed partial class WorldRenderComposer
                     if (node.ResourceType == WorldResourceType.Gold)
                     {
                         sounds.Add(new AmbientSound(
-                            new AssetSoundKey.Ambient(AssetSoundKey.AmbientSoundType.GoldMine),
+                            new AssetSoundKey.Ambient(AssetSoundKey.AmbientSoundType.GoldMine) { ModId = modId },
                             new WorldFootprint(node.Position, 1, 1)));
                     }
                 }
@@ -93,13 +93,13 @@ internal sealed partial class WorldRenderComposer
             return sounds;
         }
 
-        private static AssetSoundKey GetFortificationSound(PlayerRaces playerRaces, WorldFortification fortification)
+        private static AssetSoundKey GetFortificationSound(PlayerRaces playerRaces, WorldFortification fortification, ModId? modId)
         {
             return fortification switch
             {
-                WorldCity => new AssetSoundKey.Ambient(AssetSoundKey.AmbientSoundType.City),
-                WorldCapital capital => new AssetSoundKey.AmbientCapital(playerRaces[capital.OwnerId]),
-                WorldRuin ruin => new AssetSoundKey.AmbientRuin(GetRuinVariant(ruin))
+                WorldCity => new AssetSoundKey.Ambient(AssetSoundKey.AmbientSoundType.City) { ModId = modId },
+                WorldCapital capital => new AssetSoundKey.AmbientCapital(playerRaces[capital.OwnerId]) { ModId = modId },
+                WorldRuin ruin => new AssetSoundKey.AmbientRuin(GetRuinVariant(ruin)) { ModId = modId }
             };
         }
 
@@ -110,12 +110,12 @@ internal sealed partial class WorldRenderComposer
             return StableHash.Combine(topLeft.X, topLeft.Y).Mod(AssetSoundKey.AmbientRuin.VariantCount);
         }
 
-        private static AssetSoundKey? GetSiteSound(WorldSite site)
+        private static AssetSoundKey? GetSiteSound(WorldSite site, ModId? modId)
         {
             return site switch
             {
-                WorldMageSite => new AssetSoundKey.Ambient(AssetSoundKey.AmbientSoundType.MagicTower),
-                WorldMerchantSite when site.Variant.Value == 0 => new AssetSoundKey.Ambient(AssetSoundKey.AmbientSoundType.Windmill),
+                WorldMageSite => new AssetSoundKey.Ambient(AssetSoundKey.AmbientSoundType.MagicTower) { ModId = modId },
+                WorldMerchantSite when site.Variant.Value == 0 => new AssetSoundKey.Ambient(AssetSoundKey.AmbientSoundType.Windmill) { ModId = modId },
                 WorldMerchantSite => null,
                 WorldMercenarySite => null,
                 WorldTrainerSite => null

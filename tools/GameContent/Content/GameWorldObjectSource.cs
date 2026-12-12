@@ -10,29 +10,29 @@ internal sealed class GameWorldObjectSource(GameImages still, GameImages common,
     {
         foreach (WorldResourceType resourceType in Enum.GetValues<WorldResourceType>())
         {
-            AssetAnimationKey.Crystal key = new(resourceType);
+            AssetAnimationKey.Crystal key = new(resourceType) { ModId = null };
 
             yield return RequiredAnimation(key, source => AnimationOperations.TryCreate(source.WorldObjects.GetCrystalFrames(key.ResourceType)));
         }
 
         for (int level = AssetAnimationKey.City.MinLevel; level <= AssetAnimationKey.City.MaxLevel; level++)
         {
-            AssetAnimationKey.City key = new(level);
+            AssetAnimationKey.City key = new(level) { ModId = null };
 
             yield return RequiredAnimation(key, source => AnimationOperations.TryCreate(source.WorldObjects.GetCityFrames(key.Level)));
         }
 
         for (int level = AssetAnimationKey.City.MinLevel; level <= AssetAnimationKey.City.MaxLevel; level++)
         {
-            AssetAnimationKey.CityShadow key = new(level);
+            AssetAnimationKey.CityShadow key = new(level) { ModId = null };
 
             yield return OptionalAnimation(key, source => AnimationOperations.TryCreate(source.WorldObjects.GetCityShadowFrames(key.Level)));
         }
 
         foreach (WorldRace race in Enum.GetValues<WorldRace>())
         {
-            AssetAnimationKey.Capital intact = new(race, IsCaptured: false);
-            AssetAnimationKey.Capital captured = new(race, IsCaptured: true);
+            AssetAnimationKey.Capital intact = new(race, IsCaptured: false) { ModId = null };
+            AssetAnimationKey.Capital captured = new(race, IsCaptured: true) { ModId = null };
 
             yield return RequiredAnimation(intact, source => AnimationOperations.TryCreate(source.WorldObjects.GetCapitalFrames(intact.Race, intact.IsCaptured)));
             yield return RequiredAnimation(captured, source => AnimationOperations.TryCreate(source.WorldObjects.GetCapitalFrames(captured.Race, captured.IsCaptured)));
@@ -41,13 +41,13 @@ internal sealed class GameWorldObjectSource(GameImages still, GameImages common,
         foreach (WorldRace race in Enum.GetValues<WorldRace>())
         {
             yield return RequiredSprite(
-                new AssetSpriteKey.CityShield(race, IsCapital: false),
+                new AssetSpriteKey.CityShield(race, IsCapital: false) { ModId = null },
                 source => source.WorldObjects.GetCityShield(race, isCapital: false));
 
             if (race != WorldRace.Neutral)
             {
                 yield return RequiredSprite(
-                    new AssetSpriteKey.CityShield(race, IsCapital: true),
+                    new AssetSpriteKey.CityShield(race, IsCapital: true) { ModId = null },
                     source => source.WorldObjects.GetCityShield(race, isCapital: true));
             }
         }
@@ -56,14 +56,14 @@ internal sealed class GameWorldObjectSource(GameImages still, GameImages common,
         {
             if (race != WorldRace.Neutral)
             {
-                yield return RequiredSprite(new AssetSpriteKey.Rod(race), source => source.WorldObjects.GetRod(race));
+                yield return RequiredSprite(new AssetSpriteKey.Rod(race) { ModId = null }, source => source.WorldObjects.GetRod(race));
             }
         }
 
         for (int variant = 0; variant < AssetAnimationKey.Ruin.VariantCount; variant++)
         {
-            AssetAnimationKey.Ruin intact = new(IsLooted: false, variant);
-            AssetAnimationKey.Ruin looted = new(IsLooted: true, variant);
+            AssetAnimationKey.Ruin intact = new(IsLooted: false, variant) { ModId = null };
+            AssetAnimationKey.Ruin looted = new(IsLooted: true, variant) { ModId = null };
 
             yield return RequiredAnimation(intact, source => AnimationOperations.TryCreate(source.WorldObjects.GetRuinFrames(intact.IsLooted, intact.Variant)));
             yield return RequiredAnimation(looted, source => AnimationOperations.TryCreate(source.WorldObjects.GetRuinFrames(looted.IsLooted, looted.Variant)));
@@ -71,45 +71,45 @@ internal sealed class GameWorldObjectSource(GameImages still, GameImages common,
 
         for (int variant = 0; variant < AssetSpriteKey.Bag.GetVariantCount(isWater: false); variant++)
         {
-            AssetSpriteKey.Bag key = new(IsWater: false, variant);
+            AssetSpriteKey.Bag key = new(IsWater: false, variant) { ModId = null };
 
             yield return RequiredSprite(key, source => source.WorldObjects.GetBag(key.IsWater, key.Variant));
         }
 
         for (int variant = 0; variant < AssetSpriteKey.Bag.GetVariantCount(isWater: true); variant++)
         {
-            AssetSpriteKey.Bag key = new(IsWater: true, variant);
+            AssetSpriteKey.Bag key = new(IsWater: true, variant) { ModId = null };
 
             yield return RequiredSprite(key, source => source.WorldObjects.GetBag(key.IsWater, key.Variant));
         }
 
         yield return RequiredSprite(
-            new AssetSpriteKey.Tombstone(IsWater: false),
+            new AssetSpriteKey.Tombstone(IsWater: false) { ModId = null },
             source => source.WorldObjects.GetTombstone(isWater: false));
 
         yield return RequiredSprite(
-            new AssetSpriteKey.Tombstone(IsWater: true),
+            new AssetSpriteKey.Tombstone(IsWater: true) { ModId = null },
             source => source.WorldObjects.GetTombstone(isWater: true));
 
         for (int variant = 0; variant < AssetSpriteKey.StackBanner.VariantCount; variant++)
         {
-            AssetSpriteKey.StackBanner key = new(variant);
+            AssetSpriteKey.StackBanner key = new(variant) { ModId = null };
 
             yield return RequiredSprite(key, source => source.WorldObjects.GetBanner(key.Variant));
         }
 
         yield return RequiredSprite(
-            new AssetSpriteKey.RuinBanner(IsLooted: false),
+            new AssetSpriteKey.RuinBanner(IsLooted: false) { ModId = null },
             source => source.WorldObjects.GetRuinBanner(isLooted: false));
 
         yield return RequiredSprite(
-            new AssetSpriteKey.RuinBanner(IsLooted: true),
+            new AssetSpriteKey.RuinBanner(IsLooted: true) { ModId = null },
             source => source.WorldObjects.GetRuinBanner(isLooted: true));
 
         foreach (AssetAnimationKey.SiteType type in Enum.GetValues<AssetAnimationKey.SiteType>())
         {
             yield return RequiredAnimation(
-                new AssetAnimationKey.SiteBanner(type),
+                new AssetAnimationKey.SiteBanner(type) { ModId = null },
                 source => AnimationOperations.TryCreate(source.WorldObjects.GetSiteBannerFrames(type)));
         }
 
@@ -117,7 +117,7 @@ internal sealed class GameWorldObjectSource(GameImages still, GameImages common,
         {
             for (int variant = 0; variant < AssetAnimationKey.Site.GetVariantCount(type); variant++)
             {
-                AssetAnimationKey.Site key = new(type, variant);
+                AssetAnimationKey.Site key = new(type, variant) { ModId = null };
 
                 yield return RequiredAnimation(key, source => AnimationOperations.TryCreate(source.WorldObjects.GetSiteFrames(key.Type, key.Variant)));
             }
@@ -127,7 +127,7 @@ internal sealed class GameWorldObjectSource(GameImages still, GameImages common,
         {
             for (int variant = 0; variant < AssetAnimationKey.Site.GetVariantCount(type); variant++)
             {
-                AssetAnimationKey.SiteShadow key = new(type, variant);
+                AssetAnimationKey.SiteShadow key = new(type, variant) { ModId = null };
 
                 yield return OptionalAnimation(key, source => AnimationOperations.TryCreate(source.WorldObjects.GetSiteShadowFrames(key.Type, key.Variant)));
             }
@@ -135,21 +135,21 @@ internal sealed class GameWorldObjectSource(GameImages still, GameImages common,
 
         for (int variant = 0; variant < AssetAnimationKey.Cloud.VariantCount; variant++)
         {
-            AssetAnimationKey.Cloud key = new(variant);
+            AssetAnimationKey.Cloud key = new(variant) { ModId = null };
 
             yield return RequiredAnimation(key, source => AnimationOperations.TryCreate(source.WorldObjects.GetCloudFrames(key.Variant)));
         }
 
         foreach (WorldLandmarkDefinitionId landmarkId in landmarkIds)
         {
-            AssetAnimationKey.Landmark key = new(landmarkId);
+            AssetAnimationKey.Landmark key = new(landmarkId) { ModId = null };
 
             yield return RequiredAnimation(key, source => AnimationOperations.TryCreate(source.WorldObjects.GetLandmarkFrames(key.LandmarkId)));
         }
 
         foreach (WorldLandmarkDefinitionId landmarkId in landmarkIds)
         {
-            AssetAnimationKey.WaterLandmark key = new(landmarkId);
+            AssetAnimationKey.WaterLandmark key = new(landmarkId) { ModId = null };
 
             yield return RequiredAnimation(key, source => AnimationOperations.TryCreate(source.WorldObjects.GetLandmarkFrames(key.LandmarkId)));
         }

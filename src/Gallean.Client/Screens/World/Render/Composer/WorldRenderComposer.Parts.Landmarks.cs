@@ -12,7 +12,7 @@ internal sealed partial class WorldRenderComposer
             WorldMap Map,
             WorldVisibility Visibility);
 
-        public static IReadOnlyList<MapObject> Build(Input input)
+        public static IReadOnlyList<MapObject> Build(Input input, ModId? modId)
         {
             List<MapObject> objects = [];
 
@@ -24,22 +24,22 @@ internal sealed partial class WorldRenderComposer
                         landmark.Footprint.TopLeft,
                         GetFootprintDepth(landmark.Footprint, Layer.Landmarks),
                         landmark.Footprint,
-                        GetAssetKey(input.Map, landmark)));
+                        GetAssetKey(input.Map, landmark, modId)));
                 }
             }
 
             return objects;
         }
 
-        private static AssetAnimationKey GetAssetKey(WorldMap map, WorldLandmark landmark)
+        private static AssetAnimationKey GetAssetKey(WorldMap map, WorldLandmark landmark, ModId? modId)
         {
             if (IsInWater(map, landmark.Footprint))
             {
-                return new AssetAnimationKey.WaterLandmark(landmark.DefinitionId);
+                return new AssetAnimationKey.WaterLandmark(landmark.DefinitionId) { ModId = modId };
             }
             else
             {
-                return new AssetAnimationKey.Landmark(landmark.DefinitionId);
+                return new AssetAnimationKey.Landmark(landmark.DefinitionId) { ModId = modId };
             }
         }
 

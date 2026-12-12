@@ -79,7 +79,7 @@ public sealed class WorldStackInfoViewModelTests
         List<WorldUnitGroupInfoUnitViewModel> expectedUnits =
         [
             new(
-                new AssetSpriteKey.UnitFace(leaderDefinition.Id),
+                new AssetSpriteKey.UnitFace(leaderDefinition.Id) { ModId = null },
                 "Ardobert",
                 100,
                 100,
@@ -90,7 +90,7 @@ public sealed class WorldStackInfoViewModelTests
                 ColumnSpan: 1,
                 Statuses: []),
             new(
-                new AssetSpriteKey.UnitFace(soldierDefinition.Id),
+                new AssetSpriteKey.UnitFace(soldierDefinition.Id) { ModId = null },
                 "Squire",
                 30,
                 35,
@@ -104,7 +104,7 @@ public sealed class WorldStackInfoViewModelTests
 
         using (Assert.EnterMultipleScope())
         {
-            Assert.That(info.LeaderPortraitKey, Is.EqualTo(new AssetSpriteKey.UnitEventPortrait(ScenarioEventPortraitId.Unit(leaderDefinition.Id))));
+            Assert.That(info.LeaderPortraitKey, Is.EqualTo(new AssetSpriteKey.UnitEventPortrait(ScenarioEventPortraitId.Unit(leaderDefinition.Id)) { ModId = null }));
             Assert.That(info.LeaderName, Is.EqualTo("Ardobert"));
             Assert.That(info.RaceName, Is.EqualTo("Empire"));
             Assert.That(FormatLines(info.Lines), Is.EqualTo(["Battles won: 2"]));
@@ -217,7 +217,7 @@ public sealed class WorldStackInfoViewModelTests
             Assert.That(info.Grid.Units, Is.EqualTo(new List<WorldUnitGroupInfoUnitViewModel>
             {
                 new(
-                    new AssetSpriteKey.UnitFace(leaderDefinition.Id),
+                    new AssetSpriteKey.UnitFace(leaderDefinition.Id) { ModId = null },
                     "Knight",
                     100,
                     100,
@@ -298,7 +298,7 @@ public sealed class WorldStackInfoViewModelTests
         Assert.That(info.Grid.Units, Is.EqualTo(new List<WorldUnitGroupInfoUnitViewModel>
         {
             new(
-                new AssetSpriteKey.UnitFace(leaderDefinition.Id),
+                new AssetSpriteKey.UnitFace(leaderDefinition.Id) { ModId = null },
                 "Knight",
                 100,
                 100,
@@ -377,7 +377,7 @@ public sealed class WorldStackInfoViewModelTests
         Assert.That(info.Grid.Units, Is.EqualTo(new List<WorldUnitGroupInfoUnitViewModel>
         {
             new(
-                new AssetSpriteKey.UnitFace(leaderDefinition.Id),
+                new AssetSpriteKey.UnitFace(leaderDefinition.Id) { ModId = null },
                 "Knight",
                 100,
                 100,
@@ -388,7 +388,7 @@ public sealed class WorldStackInfoViewModelTests
                 ColumnSpan: 1,
                 Statuses: []),
             new(
-                new AssetSpriteKey.UnitFace(soldierDefinition.Id),
+                new AssetSpriteKey.UnitFace(soldierDefinition.Id) { ModId = null },
                 "Squire",
                 35,
                 35,

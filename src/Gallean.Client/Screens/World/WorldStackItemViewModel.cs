@@ -48,7 +48,7 @@ internal sealed partial class WorldStackItemViewModel(WorldStackId stackId) : Ob
         WorldFortification? fortification = plan.GetFortificationAt(stack.Position);
 
         Position = stack.Position;
-        PortraitKey = new AssetSpriteKey.UnitEventPortrait(ScenarioEventPortraitId.Unit(leader.DefinitionId));
+        PortraitKey = new AssetSpriteKey.UnitEventPortrait(ScenarioEventPortraitId.Unit(leader.DefinitionId)) { ModId = definitions.ModId };
         LeaderName = UnitNameResolver.Resolve(leader, definitions, texts);
         Level = leader.Level;
         MovementPoints = stack.MovementPoints;

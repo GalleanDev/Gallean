@@ -10,7 +10,7 @@ internal sealed class GameCitySource(GameImages images)
     {
         for (int level = AssetAnimationKey.City.MinLevel; level <= AssetAnimationKey.City.MaxLevel; level++)
         {
-            AssetSpriteKey.CityImage key = new(level);
+            AssetSpriteKey.CityImage key = new(level) { ModId = null };
 
             yield return RequiredSprite(key, source => source.Cities.GetCityImage(key.Level));
         }
@@ -19,7 +19,7 @@ internal sealed class GameCitySource(GameImages images)
         {
             if (race != WorldRace.Neutral)
             {
-                AssetSpriteKey.CapitalImage key = new(race);
+                AssetSpriteKey.CapitalImage key = new(race) { ModId = null };
 
                 yield return RequiredSprite(key, source => source.Cities.GetCapitalImage(key.Race));
             }

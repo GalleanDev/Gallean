@@ -5,7 +5,7 @@ namespace Gallean.Client;
 
 internal sealed partial class WorldRenderContentProvider
 {
-    public sealed record WaterTiles(int MapWidth, int MapHeight, IReadOnlyList<WorldPosition> Tiles)
+    public sealed record WaterTiles(ModId? ModId, int MapWidth, int MapHeight, IReadOnlyList<WorldPosition> Tiles)
     {
         public static WaterTiles Build(MapTerrain terrain)
         {
@@ -19,7 +19,7 @@ internal sealed partial class WorldRenderContentProvider
                 }
             }
 
-            return new WaterTiles(terrain.Map.Width, terrain.Map.Height, tiles);
+            return new WaterTiles(terrain.ModId, terrain.Map.Width, terrain.Map.Height, tiles);
         }
 
         public bool Equals(WaterTiles? other)
@@ -34,7 +34,8 @@ internal sealed partial class WorldRenderContentProvider
                 return true;
             }
 
-            return MapWidth == other.MapWidth &&
+            return ModId == other.ModId &&
+                   MapWidth == other.MapWidth &&
                    MapHeight == other.MapHeight &&
                    Tiles.SequenceEqual(other.Tiles);
         }
@@ -43,6 +44,7 @@ internal sealed partial class WorldRenderContentProvider
         {
             HashCode hash = new();
 
+            hash.Add(ModId);
             hash.Add(MapWidth);
             hash.Add(MapHeight);
             hash.AddSequence(Tiles);

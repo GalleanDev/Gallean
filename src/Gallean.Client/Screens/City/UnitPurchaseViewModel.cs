@@ -81,6 +81,7 @@ internal sealed partial class UnitPurchaseViewModel : AbstractGameScreenViewMode
             result.Add(new UnitPurchaseItemViewModel(
                 this,
                 unitDefinitionId,
+                GameModel.ModId,
                 name,
                 description,
                 new OfferStatusViewModel(new OfferPriceViewModel(definition.PurchaseCost, player.Resources), unavailableReason),

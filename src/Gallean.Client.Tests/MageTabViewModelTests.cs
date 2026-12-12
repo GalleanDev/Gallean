@@ -338,7 +338,7 @@ public sealed class MageTabViewModelTests
         MageTabViewModel screen = BuildScreen(session, engine, site.Id, stack.Id);
 
         Assert.That(screen.Spells[0].Details, Is.EqualTo(new SpellDetailsViewModel(
-            new IconViewModel.Spell(new AssetSpriteKey.SpellIcon(spellDefinition.Id), IconViewModel.Spell.BackgroundType.Light),
+            new IconViewModel.Spell(new AssetSpriteKey.SpellIcon(spellDefinition.Id) { ModId = null }, IconViewModel.Spell.BackgroundType.Light),
             "name",
             "Level 2",
             "desc",
@@ -389,12 +389,12 @@ public sealed class MageTabViewModelTests
         MageTabViewModel screen = BuildScreen(session, engine, site.Id, stack.Id);
 
         Assert.That(screen.Spells[0].Details, Is.EqualTo(new SpellDetailsViewModel(
-            new IconViewModel.Spell(new AssetSpriteKey.SpellIcon(spellDefinition.Id), IconViewModel.Spell.BackgroundType.Light),
+            new IconViewModel.Spell(new AssetSpriteKey.SpellIcon(spellDefinition.Id) { ModId = null }, IconViewModel.Spell.BackgroundType.Light),
             "name",
             "Level 2",
             "desc",
             new SummonViewModel(
-                new AssetSpriteKey.UnitPortrait(houndDefinition.Id),
+                new AssetSpriteKey.UnitPortrait(houndDefinition.Id) { ModId = null },
                 "Hound",
                 1,
                 new ItemAttackViewModel("25", new UnitAttackViewModel("Damage", new UnitAttackSourceViewModel(IconMoniker.AttackSourceWeapon, "Weapon", Theme.AttackSource.WeaponColor), false, null, null)),

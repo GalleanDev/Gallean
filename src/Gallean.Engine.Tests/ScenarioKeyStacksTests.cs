@@ -41,7 +41,7 @@ public sealed class ScenarioKeyStacksTests
         GlobalDatabase globalDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
         ScenarioDatabase scenarioDb = ScenarioDatabaseLoader.Load(GameDataCommon.Path);
         CampaignDatabase campaignDb = CampaignDatabaseLoader.Load(GameDataCommon.Path);
-        GameDefinitionProvider definitions = new(globalDb);
+        GameDefinitionProvider definitions = new(globalDb, modId: null);
         GlobalVariables globals = new();
         List<string> missing = [];
 

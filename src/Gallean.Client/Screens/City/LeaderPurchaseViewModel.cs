@@ -78,6 +78,7 @@ internal sealed partial class LeaderPurchaseViewModel : AbstractGameScreenViewMo
             result.Add(new LeaderPurchaseItemViewModel(
                 this,
                 leaderId,
+                GameModel.ModId,
                 name,
                 description,
                 new OfferStatusViewModel(new OfferPriceViewModel(definition.PurchaseCost, player.Resources), unavailableReason),

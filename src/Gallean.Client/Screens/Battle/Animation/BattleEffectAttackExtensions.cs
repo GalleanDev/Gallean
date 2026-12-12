@@ -6,7 +6,7 @@ internal static class BattleEffectAttackExtensions
     {
         public AssetAnimationKey.BattleEffect.Attack WithVariant(int variant)
         {
-            return new AssetAnimationKey.BattleEffect.Attack(key.AttackerUnitId, key.Type, key.Layer, key.Side, variant);
+            return new AssetAnimationKey.BattleEffect.Attack(key.AttackerUnitId, key.Type, key.Layer, key.Side, variant) { ModId = key.ModId };
         }
     }
 }

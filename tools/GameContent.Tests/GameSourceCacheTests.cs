@@ -21,14 +21,14 @@ public sealed class GameSourceCacheTests
         AssetSprite sprite = CreateSprite();
         int builds = 0;
 
-        AssetSprite? first = cache.GetOrAddSprite(new AssetSpriteKey.Tree(WorldMapTerrain.Neutral, 1), _ =>
+        AssetSprite? first = cache.GetOrAddSprite(new AssetSpriteKey.Tree(WorldMapTerrain.Neutral, 1) { ModId = null }, _ =>
         {
             builds++;
 
             return sprite;
         });
 
-        AssetSprite? second = cache.GetOrAddSprite(new AssetSpriteKey.Tree(WorldMapTerrain.Neutral, 1), _ =>
+        AssetSprite? second = cache.GetOrAddSprite(new AssetSpriteKey.Tree(WorldMapTerrain.Neutral, 1) { ModId = null }, _ =>
         {
             builds++;
 
@@ -46,14 +46,14 @@ public sealed class GameSourceCacheTests
         GameSourceCache cache = new();
         int builds = 0;
 
-        AssetSprite? first = cache.GetOrAddSprite(new AssetSpriteKey.Tree(WorldMapTerrain.Neutral, 1), _ =>
+        AssetSprite? first = cache.GetOrAddSprite(new AssetSpriteKey.Tree(WorldMapTerrain.Neutral, 1) { ModId = null }, _ =>
         {
             builds++;
 
             return null;
         });
 
-        AssetSprite? second = cache.GetOrAddSprite(new AssetSpriteKey.Tree(WorldMapTerrain.Neutral, 1), _ =>
+        AssetSprite? second = cache.GetOrAddSprite(new AssetSpriteKey.Tree(WorldMapTerrain.Neutral, 1) { ModId = null }, _ =>
         {
             builds++;
 
@@ -71,14 +71,14 @@ public sealed class GameSourceCacheTests
         GameSourceCache cache = new();
         int builds = 0;
 
-        cache.GetOrAddSprite(new AssetSpriteKey.Tree(WorldMapTerrain.Neutral, 1), _ =>
+        cache.GetOrAddSprite(new AssetSpriteKey.Tree(WorldMapTerrain.Neutral, 1) { ModId = null }, _ =>
         {
             builds++;
 
             return CreateSprite();
         });
 
-        cache.GetOrAddSprite(new AssetSpriteKey.Tree(WorldMapTerrain.Neutral, 2), _ =>
+        cache.GetOrAddSprite(new AssetSpriteKey.Tree(WorldMapTerrain.Neutral, 2) { ModId = null }, _ =>
         {
             builds++;
 
@@ -95,14 +95,14 @@ public sealed class GameSourceCacheTests
         AssetSound sound = new(new AssetSoundMetadata(), AssetStream.FromBytes(new byte[4]));
         int builds = 0;
 
-        AssetSound? first = cache.GetOrAddSound(new AssetSoundKey.MenuMusic(), _ =>
+        AssetSound? first = cache.GetOrAddSound(new AssetSoundKey.MenuMusic { ModId = null }, _ =>
         {
             builds++;
 
             return sound;
         });
 
-        AssetSound? second = cache.GetOrAddSound(new AssetSoundKey.MenuMusic(), _ =>
+        AssetSound? second = cache.GetOrAddSound(new AssetSoundKey.MenuMusic { ModId = null }, _ =>
         {
             builds++;
 
@@ -181,14 +181,14 @@ public sealed class GameSourceCacheTests
         AssetAnimation animation = CreateAnimation();
         int builds = 0;
 
-        AssetAnimation? first = cache.GetOrAddAnimation(new AssetAnimationKey.City(1), _ =>
+        AssetAnimation? first = cache.GetOrAddAnimation(new AssetAnimationKey.City(1) { ModId = null }, _ =>
         {
             builds++;
 
             return animation;
         });
 
-        AssetAnimation? second = cache.GetOrAddAnimation(new AssetAnimationKey.City(1), _ =>
+        AssetAnimation? second = cache.GetOrAddAnimation(new AssetAnimationKey.City(1) { ModId = null }, _ =>
         {
             builds++;
 
@@ -206,14 +206,14 @@ public sealed class GameSourceCacheTests
         GameSourceCache cache = new();
         int builds = 0;
 
-        AssetAnimation? first = cache.GetOrAddAnimation(new AssetAnimationKey.City(1), _ =>
+        AssetAnimation? first = cache.GetOrAddAnimation(new AssetAnimationKey.City(1) { ModId = null }, _ =>
         {
             builds++;
 
             return null;
         });
 
-        AssetAnimation? second = cache.GetOrAddAnimation(new AssetAnimationKey.City(1), _ =>
+        AssetAnimation? second = cache.GetOrAddAnimation(new AssetAnimationKey.City(1) { ModId = null }, _ =>
         {
             builds++;
 

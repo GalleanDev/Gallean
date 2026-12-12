@@ -30,7 +30,7 @@ internal sealed partial class MageTabViewModel
 
     public ManagementScreenViewModel Screen { get; }
     public override string TabHeader => Tr("Mage tower");
-    public override AssetSpriteKey.SiteImage SiteImageKey { get; } = new(AssetAnimationKey.SiteType.Mage);
+    public override AssetSpriteKey.SiteImage SiteImageKey => new(AssetAnimationKey.SiteType.Mage) { ModId = GameModel.ModId };
 
     public SiteStackViewModel Stack { get; }
     public DragDropViewModel DragDrop { get; }
@@ -118,7 +118,7 @@ internal sealed partial class MageTabViewModel
             {
                 WorldSpellDefinition definition = GameModel.Definitions.GetSpell(spellId);
 
-                Game.PlaySound(new AssetSoundKey.SitePurchase());
+                Game.PlaySound(new AssetSoundKey.SitePurchase { ModId = GameModel.ModId });
                 Game.ShowInfo(IconMoniker.Spellbook, Tr("Spell learned"), GameModel.Texts.GetGlobalText(definition.NameTextId).Text);
                 selectedSpellId = null;
             }

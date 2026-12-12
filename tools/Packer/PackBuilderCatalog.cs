@@ -37,7 +37,7 @@ internal static class PackBuilderCatalog
             entries.Add(entry);
         }
 
-        foreach (AssetSpriteKey.BattleBackground background in AssetSpriteKey.BattleBackground.ListAll())
+        foreach (AssetSpriteKey.BattleBackground background in AssetSpriteKey.BattleBackground.ListAll(modId: null))
         {
             entries.Add(new PackBuilderEntry.Background(background, BackgroundBuilder.BattleSceneWidth));
 
@@ -49,7 +49,7 @@ internal static class PackBuilderCatalog
             }
         }
 
-        entries.Add(new PackBuilderEntry.Background(new AssetSpriteKey.MainMenuBackgroundV2(), BackgroundBuilder.MainMenuSceneWidth));
+        entries.Add(new PackBuilderEntry.Background(new AssetSpriteKey.MainMenuBackgroundV2() { ModId = null }, BackgroundBuilder.MainMenuSceneWidth));
 
         return entries;
     }

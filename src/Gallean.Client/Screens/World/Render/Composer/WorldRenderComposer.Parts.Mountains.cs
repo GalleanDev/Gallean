@@ -16,7 +16,7 @@ internal sealed partial class WorldRenderComposer
         private const int CloudSize = 5;
         private const double CloudShare = 0.4;
 
-        public static IReadOnlyList<MapObject> Build(Input input)
+        public static IReadOnlyList<MapObject> Build(Input input, ModId? modId)
         {
             List<MapObject> objects = [];
 
@@ -25,7 +25,7 @@ internal sealed partial class WorldRenderComposer
                 if (IsObjectVisible(input.Visibility, mountain.Footprint))
                 {
                     int size = Math.Max(mountain.Footprint.Width, mountain.Footprint.Height);
-                    AssetSpriteKey.Mountain mountainKey = new(mountain.Race, size, mountain.Variant.Value);
+                    AssetSpriteKey.Mountain mountainKey = new(mountain.Race, size, mountain.Variant.Value) { ModId = modId };
                     double phase = GetFraction(mountain.Footprint.TopLeft, PhaseSalt);
                     bool hasCloud;
 

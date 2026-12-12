@@ -4,7 +4,7 @@ namespace Gallean.Client;
 
 internal sealed class MainMenuScreenViewModel : AbstractScreenViewModel
 {
-    private readonly MusicQueue musicQueue = MusicQueue.Create([new AssetSoundKey.MenuMusic()], isLooping: true);
+    private readonly MusicQueue musicQueue = MusicQueue.Create([new AssetSoundKey.MenuMusic { ModId = null }], isLooping: true);
 
     public MainMenuScreenViewModel(GameViewModel gameViewModel, IReadOnlyList<GameSaveEntry> saves)
     {

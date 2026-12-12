@@ -19,7 +19,7 @@ internal sealed record WorldStackInfoViewModel(
         IUnitStatsProvider stats)
     {
         (WorldUnit leader, GridPosition _, UnitDefinition _) = stack.GetLeader(definitions);
-        AssetSpriteKey.UnitEventPortrait portraitKey = new(ScenarioEventPortraitId.Unit(leader.DefinitionId));
+        AssetSpriteKey.UnitEventPortrait portraitKey = new(ScenarioEventPortraitId.Unit(leader.DefinitionId)) { ModId = definitions.ModId };
         string leaderName = UnitNameResolver.Resolve(leader, definitions, texts);
         WorldPlayer owner = world.Players[stack.OwnerId];
         string raceName = WorldPlayerFormatter.FormatRaceName(definitions, texts, owner);

@@ -426,7 +426,7 @@ internal sealed record UnitDetailsViewModel(
         UnitAttackViewModel attackViewModel = new(attackName.Text, attackSourceViewModel, definition.AttacksTwice, CreateDrain(attackDetails), CreateCriticalHit(attackDetails));
 
         return new UnitDetailsViewModel(
-            new AssetSpriteKey.UnitEventPortrait(ScenarioEventPortraitId.Unit(definitionId)),
+            new AssetSpriteKey.UnitEventPortrait(ScenarioEventPortraitId.Unit(definitionId)) { ModId = definitions.ModId },
             name,
             description.Text,
             level,

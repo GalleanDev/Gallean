@@ -24,8 +24,8 @@ internal sealed partial class SpellItemsViewModel : AbstractGameScreenViewModel
         RefreshView();
     }
 
-    public override AssetSoundKey OpenSound => new AssetSoundKey.BookOpen();
-    public override AssetSoundKey CloseSound => new AssetSoundKey.BookClose();
+    public override AssetSoundKey OpenSound => new AssetSoundKey.BookOpen { ModId = GameModel.ModId };
+    public override AssetSoundKey CloseSound => new AssetSoundKey.BookClose { ModId = GameModel.ModId };
 
     [ObservableProperty]
     public partial IReadOnlyList<SpellItemGroupViewModel> Groups { get; private set; } = [];

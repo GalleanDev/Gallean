@@ -5,7 +5,7 @@ internal sealed record MainMenuBackgroundViewModel(AssetSpriteKey SpriteKey, Ass
     public static MainMenuBackgroundViewModel Create()
     {
         return new MainMenuBackgroundViewModel(
-            new AssetSpriteKey.MainMenuBackgroundV2(),
-            new AssetAnimationKey.MainMenuBackgroundOverlay(1));
+            new AssetSpriteKey.MainMenuBackgroundV2() { ModId = null },
+            new AssetAnimationKey.MainMenuBackgroundOverlay(1) { ModId = null });
     }
 }

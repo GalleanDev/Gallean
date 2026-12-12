@@ -26,13 +26,13 @@ internal sealed record CapitalBuildingViewModel(
             if (unit is not null)
             {
                 units.Add(new CapitalBuildingUnitViewModel(
-                    new AssetSpriteKey.UnitPortrait(unit.Id),
+                    new AssetSpriteKey.UnitPortrait(unit.Id) { ModId = definitions.ModId },
                     texts.GetGlobalText(unit.NameTextId).Text));
             }
         }
 
         return new CapitalBuildingViewModel(
-            new AssetSpriteKey.BuildingIcon(buildingId),
+            new AssetSpriteKey.BuildingIcon(buildingId) { ModId = definitions.ModId },
             texts.GetGlobalText(building.NameTextId).Text,
             texts.GetGlobalText(building.DescriptionTextId).Text,
             units);

@@ -125,7 +125,7 @@ internal sealed partial class GameViewModel : ObservableObject, IDisposable
 
     public void ShowError(string caption)
     {
-        audioPlayer.PlaySound(new AssetSoundKey.Beep());
+        audioPlayer.PlaySound(new AssetSoundKey.Beep { ModId = null });
         Alert.Show(new Alert(AlertType.Error, IconMoniker.Warning, caption, Details: null));
     }
 
@@ -389,7 +389,7 @@ internal sealed partial class GameViewModel : ObservableObject, IDisposable
 
             if (video is null)
             {
-                background = MenuBackgroundViewModel.TryCreateRaceSelection(GetViewPlayerRace(gameModel));
+                background = MenuBackgroundViewModel.TryCreateRaceSelection(GetViewPlayerRace(gameModel), gameModel.ModId);
             }
             else
             {
@@ -404,6 +404,7 @@ internal sealed partial class GameViewModel : ObservableObject, IDisposable
                 background,
                 video,
                 voice,
+                gameModel.ModId,
                 audioPlayer,
                 () => BeginGameAsync(gameModel, worldScreen));
 
@@ -726,7 +727,7 @@ internal sealed partial class GameViewModel : ObservableObject, IDisposable
 
     private AssetAnimationKey? TryGetBriefingVideo(GameModel gameModel)
     {
-        AssetAnimationKey key = new AssetAnimationKey.BriefingVideo(new ScenarioId(gameModel.ScenarioId));
+        AssetAnimationKey key = new AssetAnimationKey.BriefingVideo(new ScenarioId(gameModel.ScenarioId)) { ModId = gameModel.ModId };
 
         if (assets.GetOptionalAnimationMetadata(key) is not null)
         {
@@ -738,13 +739,13 @@ internal sealed partial class GameViewModel : ObservableObject, IDisposable
         }
     }
 
-    public void OpenGameEndedScreen(GameEndedScreenViewModel gameEnded, ScenarioId scenarioId)
+    public void OpenGameEndedScreen(GameEndedScreenViewModel gameEnded, ScenarioId scenarioId, ModId? modId)
     {
-        AssetAnimationKey video = new AssetAnimationKey.VictoryVideo(scenarioId);
+        AssetAnimationKey video = new AssetAnimationKey.VictoryVideo(scenarioId) { ModId = modId };
 
         if (gameEnded.IsVictory && assets.GetOptionalAnimationMetadata(video) is not null)
         {
-            AssetSoundKey? voice = TryGetVictoryVoice(scenarioId);
+            AssetSoundKey? voice = TryGetVictoryVoice(scenarioId, modId);
 
             OpenScreen(new VictoryVideoScreenViewModel(video, voice, audioPlayer, gameEnded));
         }
@@ -754,9 +755,9 @@ internal sealed partial class GameViewModel : ObservableObject, IDisposable
         }
     }
 
-    private AssetSoundKey? TryGetVictoryVoice(ScenarioId scenarioId)
+    private AssetSoundKey? TryGetVictoryVoice(ScenarioId scenarioId, ModId? modId)
     {
-        AssetSoundKey key = new AssetSoundKey.VictoryVoice(scenarioId);
+        AssetSoundKey key = new AssetSoundKey.VictoryVoice(scenarioId) { ModId = modId };
 
         if (assets.GetOptionalStream(key) is not null)
         {
@@ -770,7 +771,7 @@ internal sealed partial class GameViewModel : ObservableObject, IDisposable
 
     private AssetSoundKey? TryGetBriefingVoice(GameModel gameModel)
     {
-        AssetSoundKey key = new AssetSoundKey.BriefingVoice(new ScenarioId(gameModel.ScenarioId));
+        AssetSoundKey key = new AssetSoundKey.BriefingVoice(new ScenarioId(gameModel.ScenarioId)) { ModId = gameModel.ModId };
 
         if (assets.GetOptionalStream(key) is not null)
         {
@@ -998,7 +999,7 @@ internal sealed partial class GameViewModel : ObservableObject, IDisposable
         }
         else
         {
-            audioPlayer.PlaySound(new AssetSoundKey.Beep());
+            audioPlayer.PlaySound(new AssetSoundKey.Beep { ModId = null });
         }
     }
 
@@ -1022,7 +1023,7 @@ internal sealed partial class GameViewModel : ObservableObject, IDisposable
             }
             else
             {
-                audioPlayer.PlaySound(new AssetSoundKey.Beep());
+                audioPlayer.PlaySound(new AssetSoundKey.Beep { ModId = null });
             }
         }
     }

@@ -47,7 +47,7 @@ public sealed class WorldRenderContentProviderTests
                 {
                     tiles.Add(new MapTile(position, new MapTileSurface.Ground(WorldMapTerrain.Human), RoadKey: null));
                     cells.Add(new WorldMapCell(WorldMapTerrain.Human, WorldMapFeature.None, new WorldObjectVariant(0)));
-                    objects.Add(new MapTileFeature(position, position.X + position.Y, new AssetSpriteKey.Tree(WorldMapTerrain.Neutral, 0)));
+                    objects.Add(new MapTileFeature(position, position.X + position.Y, new AssetSpriteKey.Tree(WorldMapTerrain.Neutral, 0) { ModId = null }));
                 }
 
                 fogTiles.Add(new FogTile(position));
@@ -57,7 +57,7 @@ public sealed class WorldRenderContentProviderTests
         WorldMap map = new(side, side, cells.MoveToImmutable());
 
         return new WorldRenderState(
-            Terrain: new MapTerrain(map, tiles, [WorldMapTerrain.Human], []),
+            Terrain: new MapTerrain(ModId: null, map, tiles, [WorldMapTerrain.Human], []),
             ObjectiveMarkers: [], AmbientSounds: [],
             MapObjects: [.. objects.OrderBy(item => item.Depth)],
             Stacks: [],
@@ -132,10 +132,10 @@ public sealed class WorldRenderContentProviderTests
                     new Stack(
                         Position: new WorldPosition(2, 2),
                         Depth: 2439,
-                        AssetKey: new AssetAnimationKey.StackUnit(new UnitDefinitionId("leader"), AssetAnimationKey.StackUnitPose.Stop, 7),
+                        AssetKey: new AssetAnimationKey.StackUnit(new UnitDefinitionId("leader"), AssetAnimationKey.StackUnitPose.Stop, 7) { ModId = null },
                         ShadowKey: null,
                         AuraKey: null,
-                        BannerKey: new AssetSpriteKey.StackBanner(0),
+                        BannerKey: new AssetSpriteKey.StackBanner(0) { ModId = null },
                         Opacity: 1.0),
                     Theme.World.Highlight.SelectedColor)
             ])
@@ -182,7 +182,7 @@ public sealed class WorldRenderContentProviderTests
                         new AssetSpriteKey.GroundBorder(
                             AssetSpriteKey.GroundBorderSet.Mask,
                             new AssetSpriteKey.GroundBorderShape.Edges(AssetSpriteKey.GroundBorderEdges.North),
-                            Variant: 0),
+                            Variant: 0) { ModId = null },
                         WorldMapTerrain.Human)
                 ]
             }
@@ -192,11 +192,11 @@ public sealed class WorldRenderContentProviderTests
         Assert.That(second.GroundLayers, Is.Not.SameAs(first.GroundLayers));
         Assert.That(second.BorderAtlas, Is.Not.SameAs(first.BorderAtlas));
         Assert.That(assets.RequiredAssets, Is.EqualTo<IReadOnlyList<AssetKey>>([
-            new AssetAnimationKey.Water(),
+            new AssetAnimationKey.Water { ModId = null },
             new AssetSpriteKey.GroundBorder(
                 AssetSpriteKey.GroundBorderSet.Mask,
                 new AssetSpriteKey.GroundBorderShape.Edges(AssetSpriteKey.GroundBorderEdges.North),
-                Variant: 0)
+                Variant: 0) { ModId = null }
         ]));
     }
 
@@ -209,8 +209,9 @@ public sealed class WorldRenderContentProviderTests
         WorldRenderState state = plain with
         {
             TerrainExpansion = new TerrainExpansionAnimation(
-                new AssetSoundKey.Occupy(),
+                new AssetSoundKey.Occupy { ModId = null },
                 new MapTerrain(
+                    ModId: null,
                     plain.Terrain.Map,
                     [new MapTile(new WorldPosition(2, 1), new MapTileSurface.Ground(WorldMapTerrain.Neutral), RoadKey: null)],
                     [WorldMapTerrain.Neutral],

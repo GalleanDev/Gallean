@@ -31,13 +31,13 @@ internal sealed record SummonViewModel(
                Stats.SequenceEqual(other.Stats);
     }
 
-    public static SummonViewModel Create(UnitDefinition definition, IGameTextProvider texts)
+    public static SummonViewModel Create(UnitDefinition definition, IGameTextProvider texts, ModId? modId)
     {
         GlobalText name = texts.GetGlobalText(definition.NameTextId);
         UnitAttackDefinition attack = definition.Attack;
 
         return new SummonViewModel(
-            new AssetSpriteKey.UnitPortrait(definition.Id),
+            new AssetSpriteKey.UnitPortrait(definition.Id) { ModId = modId },
             name.Text,
             definition.Level,
             ItemAttackViewModel.Create(attack, definition.AttacksTwice),

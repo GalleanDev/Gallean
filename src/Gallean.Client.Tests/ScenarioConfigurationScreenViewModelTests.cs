@@ -130,8 +130,8 @@ public sealed class ScenarioConfigurationScreenViewModelTests
         Assert.That(
             viewModel.SelectedLordDescription,
             Is.EqualTo("The Warrior Lord's units recover 15% of their lost hit points each day, but spell research is limited to level four."));
-        Assert.That(viewModel.PortraitKey, Is.EqualTo(new AssetSpriteKey.LordFace(WorldRace.Human, 0, IsLarge: true)));
-        Assert.That(viewModel.Background?.SpriteKey, Is.EqualTo(new AssetSpriteKey.RaceSelectionBackground(WorldRace.Human)));
+        Assert.That(viewModel.PortraitKey, Is.EqualTo(new AssetSpriteKey.LordFace(WorldRace.Human, 0, IsLarge: true) { ModId = null }));
+        Assert.That(viewModel.Background?.SpriteKey, Is.EqualTo(new AssetSpriteKey.RaceSelectionBackground(WorldRace.Human) { ModId = null }));
         Assert.That(
             viewModel.GameConfiguration,
             Is.EqualTo(new GameConfiguration("S107SC0000", new ScenarioConfiguration([new ScenarioPlayerConfiguration(WorldRace.Human, LordCategory.Warrior, new WorldObjectVariant(0), new UnitDefinitionId("G000UU0019"), LeaderName: "")], WorldDifficulty.Average, Leader: null), CustomScenarioId: null)));
@@ -144,7 +144,7 @@ public sealed class ScenarioConfigurationScreenViewModelTests
         Assert.That(
             viewModel.SelectedLordDescription,
             Is.EqualTo("The Mage Lord can research every spell at half cost and cast spells twice per day."));
-        Assert.That(viewModel.PortraitKey, Is.EqualTo(new AssetSpriteKey.LordFace(WorldRace.Human, 3, IsLarge: true)));
+        Assert.That(viewModel.PortraitKey, Is.EqualTo(new AssetSpriteKey.LordFace(WorldRace.Human, 3, IsLarge: true) { ModId = null }));
         Assert.That(
             viewModel.GameConfiguration,
             Is.EqualTo(new GameConfiguration("S107SC0000", new ScenarioConfiguration([new ScenarioPlayerConfiguration(WorldRace.Human, LordCategory.Mage, new WorldObjectVariant(3), new UnitDefinitionId("G000UU0021"), LeaderName: "")], WorldDifficulty.Hard, Leader: null), CustomScenarioId: null)));
@@ -171,7 +171,7 @@ public sealed class ScenarioConfigurationScreenViewModelTests
             Is.EqualTo("The Guildmaster's spell research is limited to level four, but thieves can perform more actions and cities cost 50% less to upgrade."));
         Assert.That(viewModel.LeaderName, Is.EqualTo("  Aldric "));
         Assert.That(prompt.IsOpen, Is.False);
-        Assert.That(viewModel.PortraitKey, Is.EqualTo(new AssetSpriteKey.LordFace(WorldRace.Human, 1, IsLarge: true)));
+        Assert.That(viewModel.PortraitKey, Is.EqualTo(new AssetSpriteKey.LordFace(WorldRace.Human, 1, IsLarge: true) { ModId = null }));
         Assert.That(
             viewModel.GameConfiguration,
             Is.EqualTo(new GameConfiguration("S107SC0000", new ScenarioConfiguration([new ScenarioPlayerConfiguration(WorldRace.Human, LordCategory.Guildmaster, new WorldObjectVariant(1), new UnitDefinitionId("G000UU0020"), "  Aldric ")], WorldDifficulty.Hard, Leader: null), CustomScenarioId: null)));

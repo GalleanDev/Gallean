@@ -433,6 +433,7 @@ internal sealed class BuildingGraphBuilder(
 
         return new BuildingNodeViewModel(
             building.Id,
+            definitions.ModId,
             name,
             texts.GetGlobalText(building.DescriptionTextId).Text,
             branch is null ? Tr("Building") : Tr("Tier {0}", building.Level),
@@ -456,6 +457,7 @@ internal sealed class BuildingGraphBuilder(
     {
         return new BuildingNodeViewModel(
             null,
+            definitions.ModId,
             texts.GetGlobalText(unitDefinition.NameTextId).Text,
             texts.GetGlobalText(unitDefinition.DescriptionTextId).Text,
             Tr("Level {0}", unitDefinition.Level),
@@ -571,8 +573,8 @@ internal sealed class BuildingGraphBuilder(
         WorldUnit unit = new(UnitDetailsViewModel.PreviewUnitId, unitDefinition.Id, unitDefinition.MaxHitpoints, Experience: 0, unitDefinition.Level, [], null, false);
 
         return new BuildingUnitViewModel(
-            new AssetSpriteKey.UnitFace(unitDefinition.Id),
-            new AssetSpriteKey.UnitPortrait(unitDefinition.Id),
+            new AssetSpriteKey.UnitFace(unitDefinition.Id) { ModId = definitions.ModId },
+            new AssetSpriteKey.UnitPortrait(unitDefinition.Id) { ModId = definitions.ModId },
             texts.GetGlobalText(unitDefinition.NameTextId).Text,
             UnitDetailsViewModel.CreateFromWorld(unit, null, definitions, texts, stats));
     }

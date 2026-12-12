@@ -12,10 +12,11 @@ internal sealed partial class BriefingScreenViewModel(
     MenuBackgroundViewModel? background,
     AssetAnimationKey? video,
     AssetSoundKey? voice,
+    ModId? modId,
     IAudioPlayer audioPlayer,
     Func<Task> continueAction) : AbstractScreenViewModel
 {
-    private readonly MusicQueue musicQueue = MusicQueue.Create([new AssetSoundKey.BriefingMusic()], isLooping: true);
+    private readonly MusicQueue musicQueue = MusicQueue.Create([new AssetSoundKey.BriefingMusic { ModId = modId }], isLooping: true);
     private IAudioPlayback? voicePlayback;
 
     [ObservableProperty]

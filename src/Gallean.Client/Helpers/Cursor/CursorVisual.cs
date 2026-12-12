@@ -142,7 +142,7 @@ internal sealed partial class CursorVisual : Control
 
         if (!cache.TryGetValue(type, out CursorAnimation? current))
         {
-            AssetAnimationKey.Cursor key = new(type);
+            AssetAnimationKey.Cursor key = new(type) { ModId = null };
 
             using AssetCache<Animation>.Lease arrow = assets.GetRequiredAnimation(key.Arrow);
             using AssetCache<Animation>.Lease? overlay = key.Overlay is null ? null : assets.GetRequiredAnimation(key.Overlay);

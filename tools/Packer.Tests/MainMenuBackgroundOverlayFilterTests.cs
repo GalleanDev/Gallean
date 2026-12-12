@@ -42,7 +42,7 @@ public sealed class MainMenuBackgroundOverlayFilterTests
     {
         AssetSprite sprite = MakeOpaqueSprite(new AssetSpriteMetadata(30, 30, 60, 60, 100, 100, Additive: false));
 
-        SpriteFilterContext context = new(new AssetAnimationKey.MainMenuBackgroundOverlay(0), new TestSpriteFilterSource([]));
+        SpriteFilterContext context = new(new AssetAnimationKey.MainMenuBackgroundOverlay(0) { ModId = null }, new TestSpriteFilterSource([]));
 
         IReadOnlyList<AssetSprite> frames = new MainMenuBackgroundOverlayFilter().Apply([sprite], context);
 
@@ -61,7 +61,7 @@ public sealed class MainMenuBackgroundOverlayFilterTests
     {
         AssetSprite sprite = MakeOpaqueSprite(new AssetSpriteMetadata(30, 30, 60, 60, 770, 570, Additive: false));
 
-        SpriteFilterContext context = new(new AssetAnimationKey.MainMenuBackgroundOverlay(1), new TestSpriteFilterSource([]));
+        SpriteFilterContext context = new(new AssetAnimationKey.MainMenuBackgroundOverlay(1) { ModId = null }, new TestSpriteFilterSource([]));
 
         IReadOnlyList<AssetSprite> frames = new MainMenuBackgroundOverlayFilter().Apply([sprite], context);
 

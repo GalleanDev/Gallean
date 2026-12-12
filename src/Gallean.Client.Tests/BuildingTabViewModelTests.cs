@@ -621,39 +621,39 @@ public sealed class BuildingTabViewModelTests
 
         Assert.That(scene.Layers, Is.EqualTo([
             new CapitalSceneLayerViewModel(
-                new AssetSpriteKey.CapitalBackground(WorldRace.Human, 0),
+                new AssetSpriteKey.CapitalBackground(WorldRace.Human, 0) { ModId = null },
                 AnimationKey: null,
                 Building: null,
                 IsConstructed: false),
             new CapitalSceneLayerViewModel(
-                new AssetSpriteKey.CapitalBackground(WorldRace.Human, 1),
+                new AssetSpriteKey.CapitalBackground(WorldRace.Human, 1) { ModId = null },
                 AnimationKey: null,
                 Building: null,
                 IsConstructed: false),
             new CapitalSceneLayerViewModel(
                 SpriteKey: null,
-                AnimationKey: new AssetAnimationKey.CapitalBackgroundOverlay(WorldRace.Human, 0),
+                AnimationKey: new AssetAnimationKey.CapitalBackgroundOverlay(WorldRace.Human, 0) { ModId = null },
                 Building: null,
                 IsConstructed: false),
             new CapitalSceneLayerViewModel(
                 SpriteKey: null,
-                AnimationKey: new AssetAnimationKey.CapitalBuilding(towerId),
-                Building: new CapitalBuildingViewModel(new AssetSpriteKey.BuildingIcon(towerId), "Tower", "description", []),
+                AnimationKey: new AssetAnimationKey.CapitalBuilding(towerId) { ModId = null },
+                Building: new CapitalBuildingViewModel(new AssetSpriteKey.BuildingIcon(towerId) { ModId = null }, "Tower", "description", []),
                 IsConstructed: true),
             new CapitalSceneLayerViewModel(
-                new AssetSpriteKey.CapitalBackground(WorldRace.Human, 2),
+                new AssetSpriteKey.CapitalBackground(WorldRace.Human, 2) { ModId = null },
                 AnimationKey: null,
                 Building: null,
                 IsConstructed: false),
             new CapitalSceneLayerViewModel(
                 SpriteKey: null,
-                AnimationKey: new AssetAnimationKey.CapitalBackgroundOverlay(WorldRace.Human, 1),
+                AnimationKey: new AssetAnimationKey.CapitalBackgroundOverlay(WorldRace.Human, 1) { ModId = null },
                 Building: null,
                 IsConstructed: false),
             new CapitalSceneLayerViewModel(
                 SpriteKey: null,
-                AnimationKey: new AssetAnimationKey.CapitalBuilding(hallId),
-                Building: new CapitalBuildingViewModel(new AssetSpriteKey.BuildingIcon(hallId), "Hall", "description", []),
+                AnimationKey: new AssetAnimationKey.CapitalBuilding(hallId) { ModId = null },
+                Building: new CapitalBuildingViewModel(new AssetSpriteKey.BuildingIcon(hallId) { ModId = null }, "Hall", "description", []),
                 IsConstructed: false)
         ]));
 
@@ -661,39 +661,39 @@ public sealed class BuildingTabViewModelTests
 
         Assert.That(cityScene.Layers, Is.EqualTo([
             new CapitalSceneLayerViewModel(
-                new AssetSpriteKey.CapitalBackground(WorldRace.Human, 0),
+                new AssetSpriteKey.CapitalBackground(WorldRace.Human, 0) { ModId = null },
                 AnimationKey: null,
                 Building: null,
                 IsConstructed: false),
             new CapitalSceneLayerViewModel(
-                new AssetSpriteKey.CapitalBackground(WorldRace.Human, 1),
-                AnimationKey: null,
-                Building: null,
-                IsConstructed: false),
-            new CapitalSceneLayerViewModel(
-                SpriteKey: null,
-                AnimationKey: new AssetAnimationKey.CapitalBackgroundOverlay(WorldRace.Human, 0),
-                Building: null,
-                IsConstructed: false),
-            new CapitalSceneLayerViewModel(
-                SpriteKey: null,
-                AnimationKey: new AssetAnimationKey.CapitalBuilding(towerId),
-                Building: new CapitalBuildingViewModel(new AssetSpriteKey.BuildingIcon(towerId), "Tower", "description", []),
-                IsConstructed: false),
-            new CapitalSceneLayerViewModel(
-                new AssetSpriteKey.CapitalBackground(WorldRace.Human, 2),
+                new AssetSpriteKey.CapitalBackground(WorldRace.Human, 1) { ModId = null },
                 AnimationKey: null,
                 Building: null,
                 IsConstructed: false),
             new CapitalSceneLayerViewModel(
                 SpriteKey: null,
-                AnimationKey: new AssetAnimationKey.CapitalBackgroundOverlay(WorldRace.Human, 1),
+                AnimationKey: new AssetAnimationKey.CapitalBackgroundOverlay(WorldRace.Human, 0) { ModId = null },
                 Building: null,
                 IsConstructed: false),
             new CapitalSceneLayerViewModel(
                 SpriteKey: null,
-                AnimationKey: new AssetAnimationKey.CapitalBuilding(hallId),
-                Building: new CapitalBuildingViewModel(new AssetSpriteKey.BuildingIcon(hallId), "Hall", "description", []),
+                AnimationKey: new AssetAnimationKey.CapitalBuilding(towerId) { ModId = null },
+                Building: new CapitalBuildingViewModel(new AssetSpriteKey.BuildingIcon(towerId) { ModId = null }, "Tower", "description", []),
+                IsConstructed: false),
+            new CapitalSceneLayerViewModel(
+                new AssetSpriteKey.CapitalBackground(WorldRace.Human, 2) { ModId = null },
+                AnimationKey: null,
+                Building: null,
+                IsConstructed: false),
+            new CapitalSceneLayerViewModel(
+                SpriteKey: null,
+                AnimationKey: new AssetAnimationKey.CapitalBackgroundOverlay(WorldRace.Human, 1) { ModId = null },
+                Building: null,
+                IsConstructed: false),
+            new CapitalSceneLayerViewModel(
+                SpriteKey: null,
+                AnimationKey: new AssetAnimationKey.CapitalBuilding(hallId) { ModId = null },
+                Building: new CapitalBuildingViewModel(new AssetSpriteKey.BuildingIcon(hallId) { ModId = null }, "Hall", "description", []),
                 IsConstructed: false)
         ]));
 
@@ -707,39 +707,39 @@ public sealed class BuildingTabViewModelTests
 
         Assert.That(settledScene.Layers, Is.EqualTo([
             new CapitalSceneLayerViewModel(
-                new AssetSpriteKey.CapitalBackground(WorldRace.Human, 0),
+                new AssetSpriteKey.CapitalBackground(WorldRace.Human, 0) { ModId = null },
                 AnimationKey: null,
                 Building: null,
                 IsConstructed: false),
             new CapitalSceneLayerViewModel(
-                new AssetSpriteKey.CapitalBackground(WorldRace.Human, 1),
-                AnimationKey: null,
-                Building: null,
-                IsConstructed: false),
-            new CapitalSceneLayerViewModel(
-                SpriteKey: null,
-                AnimationKey: new AssetAnimationKey.CapitalBackgroundOverlay(WorldRace.Human, 0),
-                Building: null,
-                IsConstructed: false),
-            new CapitalSceneLayerViewModel(
-                SpriteKey: null,
-                AnimationKey: new AssetAnimationKey.CapitalBuilding(towerId),
-                Building: new CapitalBuildingViewModel(new AssetSpriteKey.BuildingIcon(towerId), "Tower", "description", []),
-                IsConstructed: false),
-            new CapitalSceneLayerViewModel(
-                new AssetSpriteKey.CapitalBackground(WorldRace.Human, 2),
+                new AssetSpriteKey.CapitalBackground(WorldRace.Human, 1) { ModId = null },
                 AnimationKey: null,
                 Building: null,
                 IsConstructed: false),
             new CapitalSceneLayerViewModel(
                 SpriteKey: null,
-                AnimationKey: new AssetAnimationKey.CapitalBackgroundOverlay(WorldRace.Human, 1),
+                AnimationKey: new AssetAnimationKey.CapitalBackgroundOverlay(WorldRace.Human, 0) { ModId = null },
                 Building: null,
                 IsConstructed: false),
             new CapitalSceneLayerViewModel(
                 SpriteKey: null,
-                AnimationKey: new AssetAnimationKey.CapitalBuilding(hallId),
-                Building: new CapitalBuildingViewModel(new AssetSpriteKey.BuildingIcon(hallId), "Hall", "description", []),
+                AnimationKey: new AssetAnimationKey.CapitalBuilding(towerId) { ModId = null },
+                Building: new CapitalBuildingViewModel(new AssetSpriteKey.BuildingIcon(towerId) { ModId = null }, "Tower", "description", []),
+                IsConstructed: false),
+            new CapitalSceneLayerViewModel(
+                new AssetSpriteKey.CapitalBackground(WorldRace.Human, 2) { ModId = null },
+                AnimationKey: null,
+                Building: null,
+                IsConstructed: false),
+            new CapitalSceneLayerViewModel(
+                SpriteKey: null,
+                AnimationKey: new AssetAnimationKey.CapitalBackgroundOverlay(WorldRace.Human, 1) { ModId = null },
+                Building: null,
+                IsConstructed: false),
+            new CapitalSceneLayerViewModel(
+                SpriteKey: null,
+                AnimationKey: new AssetAnimationKey.CapitalBuilding(hallId) { ModId = null },
+                Building: new CapitalBuildingViewModel(new AssetSpriteKey.BuildingIcon(hallId) { ModId = null }, "Hall", "description", []),
                 IsConstructed: false)
         ]));
     }

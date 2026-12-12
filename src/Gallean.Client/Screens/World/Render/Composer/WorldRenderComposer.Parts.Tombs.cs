@@ -12,7 +12,7 @@ internal sealed partial class WorldRenderComposer
             WorldMap Map,
             WorldVisibility Visibility);
 
-        public static IReadOnlyList<MapObject> Build(Input input)
+        public static IReadOnlyList<MapObject> Build(Input input, ModId? modId)
         {
             List<MapObject> objects = [];
             HashSet<WorldPosition> positions = [];
@@ -27,7 +27,7 @@ internal sealed partial class WorldRenderComposer
                     objects.Add(new Tomb(
                         tomb.Position,
                         GetDepth(tomb.Position, Layer.Tombs),
-                        new AssetSpriteKey.Tombstone(isWater)));
+                        new AssetSpriteKey.Tombstone(isWater) { ModId = modId }));
                 }
             }
 

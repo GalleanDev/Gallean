@@ -9,14 +9,15 @@ internal sealed class ThiefActionResultScreenViewModel : AbstractScreenViewModel
         string text,
         WorldThiefActionType type,
         string actionName,
-        bool isSuccess)
+        bool isSuccess,
+        ModId? modId)
     {
         IsSuccess = isSuccess;
         Title = title;
         Text = text;
         ActionName = actionName;
         ActionIcon = ThiefActionIconResolver.Resolve(type);
-        ImageKey = new AssetSpriteKey.ThiefActionImage(type, IsLarge: true);
+        ImageKey = new AssetSpriteKey.ThiefActionImage(type, IsLarge: true) { ModId = modId };
     }
 
     public bool IsSuccess { get; }
@@ -31,12 +32,13 @@ internal sealed class ThiefActionResultScreenViewModel : AbstractScreenViewModel
     public static ThiefActionResultScreenViewModel CreateMineResult(
         WorldThiefActionType type,
         string actionName,
-        bool isSuccess)
+        bool isSuccess,
+        ModId? modId)
     {
         TextSpans title = FormatMineTitle(isSuccess);
         string text = FormatMineText(type, isSuccess);
 
-        return new ThiefActionResultScreenViewModel(title, text, type, actionName, isSuccess);
+        return new ThiefActionResultScreenViewModel(title, text, type, actionName, isSuccess, modId);
     }
 
     public static ThiefActionResultScreenViewModel CreateTheirResult(
@@ -44,34 +46,37 @@ internal sealed class ThiefActionResultScreenViewModel : AbstractScreenViewModel
         string actionName,
         WorldUnitGroup target,
         bool isSuccess,
-        string theirLordName)
+        string theirLordName,
+        ModId? modId)
     {
         TextSpans title = TrSpans("Thief actions");
         string text = FormatTheirText(type, target, isSuccess, theirLordName);
 
-        return new ThiefActionResultScreenViewModel(title, text, type, actionName, isSuccess);
+        return new ThiefActionResultScreenViewModel(title, text, type, actionName, isSuccess, modId);
     }
 
     public static ThiefActionResultScreenViewModel CreateMineSpyDiscovery(
         string actionName,
         string theirLordName,
-        string theirRaceName)
+        string theirRaceName,
+        ModId? modId)
     {
         TextSpans title = TrSpans("Thief actions");
         string text = Tr("{0}, Lord of the {1}, has discovered the spy you infiltrated in their army. The spy has been captured and executed!", theirLordName, theirRaceName);
 
-        return new ThiefActionResultScreenViewModel(title, text, WorldThiefActionType.Spy, actionName, isSuccess: false);
+        return new ThiefActionResultScreenViewModel(title, text, WorldThiefActionType.Spy, actionName, isSuccess: false, modId);
     }
 
     public static ThiefActionResultScreenViewModel CreateTheirSpyDiscovery(
         string actionName,
         string theirLordName,
-        string theirRaceName)
+        string theirRaceName,
+        ModId? modId)
     {
         TextSpans title = TrSpans("Thief actions");
         string text = Tr("{0}, Lord of the {1}, had infiltrated a spy in your army. The spy has been captured and executed!", theirLordName, theirRaceName);
 
-        return new ThiefActionResultScreenViewModel(title, text, WorldThiefActionType.Spy, actionName, isSuccess: false);
+        return new ThiefActionResultScreenViewModel(title, text, WorldThiefActionType.Spy, actionName, isSuccess: false, modId);
     }
 
     protected override bool TryClose()

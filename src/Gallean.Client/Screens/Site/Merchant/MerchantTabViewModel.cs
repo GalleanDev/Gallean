@@ -32,7 +32,7 @@ internal sealed partial class MerchantTabViewModel : ManagementTabViewModel, IDr
 
     public ManagementScreenViewModel Screen { get; }
     public override string TabHeader => Tr("Merchant");
-    public override AssetSpriteKey.SiteImage SiteImageKey { get; } = new(AssetAnimationKey.SiteType.Merchant);
+    public override AssetSpriteKey.SiteImage SiteImageKey => new(AssetAnimationKey.SiteType.Merchant) { ModId = GameModel.ModId };
 
     public DragDropViewModel DragDrop { get; }
     public DropZoneViewModel BuyZone { get; } = new();
@@ -191,7 +191,7 @@ internal sealed partial class MerchantTabViewModel : ManagementTabViewModel, IDr
     {
         if (await TryDispatchWorldActionAsync(new WorldPurchaseItemCommand(stackId, siteId, itemId)))
         {
-            Game.PlaySound(new AssetSoundKey.SitePurchase());
+            Game.PlaySound(new AssetSoundKey.SitePurchase { ModId = GameModel.ModId });
         }
 
         RefreshView();
@@ -203,7 +203,7 @@ internal sealed partial class MerchantTabViewModel : ManagementTabViewModel, IDr
 
         if (sellItem is not null && await TryDispatchWorldActionAsync(new WorldSellItemCommand(stackId, siteId, sellItem.Item.Id)))
         {
-            Game.PlaySound(new AssetSoundKey.SitePurchase());
+            Game.PlaySound(new AssetSoundKey.SitePurchase { ModId = GameModel.ModId });
         }
 
         RefreshView();
@@ -216,7 +216,7 @@ internal sealed partial class MerchantTabViewModel : ManagementTabViewModel, IDr
             await TryDispatchWorldActionAsync(new WorldSellItemCommand(stackId, siteId, sellItem.Item.Id));
         }
 
-        Game.PlaySound(new AssetSoundKey.SitePurchase());
+        Game.PlaySound(new AssetSoundKey.SitePurchase { ModId = GameModel.ModId });
         RefreshView();
     }
 

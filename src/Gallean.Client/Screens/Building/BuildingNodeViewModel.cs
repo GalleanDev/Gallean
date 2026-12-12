@@ -7,6 +7,7 @@ internal sealed partial class BuildingNodeViewModel : ObservableObject, Building
 {
     public BuildingNodeViewModel(
         WorldPlayerBuildingDefinitionId? buildingId,
+        ModId? modId,
         string name,
         string description,
         string levelText,
@@ -22,7 +23,7 @@ internal sealed partial class BuildingNodeViewModel : ObservableObject, Building
         IReadOnlyList<WorldPlayerBuildingDefinitionId> lockedIds)
     {
         BuildingId = buildingId;
-        IconKey = buildingId is null ? null : new AssetSpriteKey.BuildingIcon(buildingId.Value);
+        IconKey = buildingId is null ? null : new AssetSpriteKey.BuildingIcon(buildingId.Value) { ModId = modId };
         Name = name;
         Description = description;
         LevelText = levelText;

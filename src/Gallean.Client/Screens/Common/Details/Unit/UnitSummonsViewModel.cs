@@ -74,7 +74,7 @@ internal sealed record UnitSummonsViewModel(string Title, IReadOnlyList<SummonVi
         {
             UnitDefinition unit = definitions.GetUnit(unitId);
 
-            items.Add(SummonViewModel.Create(unit, texts));
+            items.Add(SummonViewModel.Create(unit, texts, definitions.ModId));
         }
 
         return items;

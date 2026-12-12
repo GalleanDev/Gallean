@@ -98,7 +98,7 @@ public sealed class ScenarioEventPopupMessageTests
     {
         Assert.That(
             Create("\"Well met.\"", new ScenarioEventPortraitId("speaker"), portraitName: null, names: []),
-            Is.EqualTo(new ScenarioEventPopupMessage([new ScenarioTextSpan("Well met.", ScenarioTextSpanType.Text)], "name", new AssetSpriteKey.UnitEventPortrait(new ScenarioEventPortraitId("speaker")), IsPortraitLeft: true)));
+            Is.EqualTo(new ScenarioEventPopupMessage([new ScenarioTextSpan("Well met.", ScenarioTextSpanType.Text)], "name", new AssetSpriteKey.UnitEventPortrait(new ScenarioEventPortraitId("speaker")) { ModId = null }, IsPortraitLeft: true)));
     }
 
     [Test]
@@ -106,7 +106,7 @@ public sealed class ScenarioEventPopupMessageTests
     {
         Assert.That(
             Create("\"Well met.\"", new ScenarioEventPortraitId("FYRWENN"), portraitName: null, names: []),
-            Is.EqualTo(new ScenarioEventPopupMessage([new ScenarioTextSpan("Well met.", ScenarioTextSpanType.Text)], "", new AssetSpriteKey.UnitEventPortrait(new ScenarioEventPortraitId("FYRWENN")), IsPortraitLeft: true)));
+            Is.EqualTo(new ScenarioEventPopupMessage([new ScenarioTextSpan("Well met.", ScenarioTextSpanType.Text)], "", new AssetSpriteKey.UnitEventPortrait(new ScenarioEventPortraitId("FYRWENN")) { ModId = null }, IsPortraitLeft: true)));
     }
 
     [Test]
@@ -114,7 +114,7 @@ public sealed class ScenarioEventPopupMessageTests
     {
         Assert.That(
             Create("\"Well met.\"", new ScenarioEventPortraitId("speaker"), new LiteralUnitName("Konrad"), names: []),
-            Is.EqualTo(new ScenarioEventPopupMessage([new ScenarioTextSpan("Well met.", ScenarioTextSpanType.Text)], "Konrad", new AssetSpriteKey.UnitEventPortrait(new ScenarioEventPortraitId("speaker")), IsPortraitLeft: true)));
+            Is.EqualTo(new ScenarioEventPopupMessage([new ScenarioTextSpan("Well met.", ScenarioTextSpanType.Text)], "Konrad", new AssetSpriteKey.UnitEventPortrait(new ScenarioEventPortraitId("speaker")) { ModId = null }, IsPortraitLeft: true)));
     }
 
     [Test]
@@ -122,7 +122,7 @@ public sealed class ScenarioEventPopupMessageTests
     {
         Assert.That(
             Create("Scout \n\"Well met.\"", new ScenarioEventPortraitId("speaker"), new LiteralUnitName("Konrad"), names: []),
-            Is.EqualTo(new ScenarioEventPopupMessage([new ScenarioTextSpan("Well met.", ScenarioTextSpanType.Text)], "Scout", new AssetSpriteKey.UnitEventPortrait(new ScenarioEventPortraitId("speaker")), IsPortraitLeft: true)));
+            Is.EqualTo(new ScenarioEventPopupMessage([new ScenarioTextSpan("Well met.", ScenarioTextSpanType.Text)], "Scout", new AssetSpriteKey.UnitEventPortrait(new ScenarioEventPortraitId("speaker")) { ModId = null }, IsPortraitLeft: true)));
     }
 
     [Test]

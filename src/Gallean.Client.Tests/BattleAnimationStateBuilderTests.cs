@@ -385,7 +385,8 @@ public sealed class BattleAnimationStateBuilderTests
             Frozen: false);
 
         BattleRenderState baseState = new(
-            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0),
+            ModId: null,
+            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0) { ModId = null },
             new BattleMarkerConfiguration(0.5, 0.5),
             [attacker, defender],
             Placeholders: [],
@@ -398,12 +399,12 @@ public sealed class BattleAnimationStateBuilderTests
 
         IAssetMetadataProvider assets = new TestMetadataProviderBuilder()
             .WithAnimation(
-                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker),
+                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 16, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: 2, SecondTriggerFrame: 0))
             .WithAnimation(
-                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("DEF"), AssetAnimationKey.BattleUnitPose.Hit, BattleSide.Defender),
+                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("DEF"), AssetAnimationKey.BattleUnitPose.Hit, BattleSide.Defender) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 9, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null))
-            .WithSound(new AssetSoundKey.BattleUnitAttack(new UnitDefinitionId("ATK"), Variant: 0), new AssetSoundMetadata(AnimationFrame: 6, StartTime: null))
+            .WithSound(new AssetSoundKey.BattleUnitAttack(new UnitDefinitionId("ATK"), Variant: 0) { ModId = null }, new AssetSoundMetadata(AnimationFrame: 6, StartTime: null))
             .Build();
 
         IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()
@@ -469,7 +470,8 @@ public sealed class BattleAnimationStateBuilderTests
             Frozen: false);
 
         BattleRenderState baseState = new(
-            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0),
+            ModId: null,
+            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0) { ModId = null },
             new BattleMarkerConfiguration(0.5, 0.5),
             [attacker, defender],
             Placeholders: [],
@@ -482,12 +484,12 @@ public sealed class BattleAnimationStateBuilderTests
 
         IAssetMetadataProvider assets = new TestMetadataProviderBuilder()
             .WithAnimation(
-                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker),
+                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 16, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: 20, SecondTriggerFrame: 0))
             .WithAnimation(
-                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("DEF"), AssetAnimationKey.BattleUnitPose.Hit, BattleSide.Defender),
+                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("DEF"), AssetAnimationKey.BattleUnitPose.Hit, BattleSide.Defender) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 9, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null))
-            .WithSound(new AssetSoundKey.BattleUnitAttack(new UnitDefinitionId("ATK"), Variant: 0), new AssetSoundMetadata(AnimationFrame: 6, StartTime: null))
+            .WithSound(new AssetSoundKey.BattleUnitAttack(new UnitDefinitionId("ATK"), Variant: 0) { ModId = null }, new AssetSoundMetadata(AnimationFrame: 6, StartTime: null))
             .Build();
 
         IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()
@@ -553,7 +555,8 @@ public sealed class BattleAnimationStateBuilderTests
             Frozen: false);
 
         BattleRenderState baseState = new(
-            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0),
+            ModId: null,
+            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0) { ModId = null },
             new BattleMarkerConfiguration(0.5, 0.5),
             [attacker, defender],
             Placeholders: [],
@@ -566,12 +569,12 @@ public sealed class BattleAnimationStateBuilderTests
 
         IAssetMetadataProvider assets = new TestMetadataProviderBuilder()
             .WithAnimation(
-                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker),
+                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 25, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: 3, SecondTriggerFrame: 18))
             .WithAnimation(
-                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("DEF"), AssetAnimationKey.BattleUnitPose.Hit, BattleSide.Defender),
+                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("DEF"), AssetAnimationKey.BattleUnitPose.Hit, BattleSide.Defender) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 10, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null))
-            .WithSound(new AssetSoundKey.BattleUnitAttack(new UnitDefinitionId("ATK"), Variant: 0), new AssetSoundMetadata(AnimationFrame: 0, StartTime: null))
+            .WithSound(new AssetSoundKey.BattleUnitAttack(new UnitDefinitionId("ATK"), Variant: 0) { ModId = null }, new AssetSoundMetadata(AnimationFrame: 0, StartTime: null))
             .Build();
 
         IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()
@@ -639,7 +642,8 @@ public sealed class BattleAnimationStateBuilderTests
             Frozen: false);
 
         BattleRenderState baseState = new(
-            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0),
+            ModId: null,
+            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0) { ModId = null },
             new BattleMarkerConfiguration(0.5, 0.5),
             [attacker, defender],
             Placeholders: [],
@@ -652,12 +656,12 @@ public sealed class BattleAnimationStateBuilderTests
 
         IAssetMetadataProvider assets = new TestMetadataProviderBuilder()
             .WithAnimation(
-                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker),
+                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 25, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: 3, SecondTriggerFrame: 8))
             .WithAnimation(
-                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("DEF"), AssetAnimationKey.BattleUnitPose.Hit, BattleSide.Defender),
+                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("DEF"), AssetAnimationKey.BattleUnitPose.Hit, BattleSide.Defender) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 10, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null))
-            .WithSound(new AssetSoundKey.BattleUnitAttack(new UnitDefinitionId("ATK"), Variant: 0), new AssetSoundMetadata(AnimationFrame: 0, StartTime: null))
+            .WithSound(new AssetSoundKey.BattleUnitAttack(new UnitDefinitionId("ATK"), Variant: 0) { ModId = null }, new AssetSoundMetadata(AnimationFrame: 0, StartTime: null))
             .Build();
 
         IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()
@@ -724,7 +728,8 @@ public sealed class BattleAnimationStateBuilderTests
             Frozen: false);
 
         BattleRenderState baseState = new(
-            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0),
+            ModId: null,
+            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0) { ModId = null },
             new BattleMarkerConfiguration(0.5, 0.5),
             [attacker, defender],
             Placeholders: [],
@@ -737,12 +742,12 @@ public sealed class BattleAnimationStateBuilderTests
 
         IAssetMetadataProvider assets = new TestMetadataProviderBuilder()
             .WithAnimation(
-                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker),
+                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 25, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: 3, SecondTriggerFrame: 13))
             .WithAnimation(
-                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("DEF"), AssetAnimationKey.BattleUnitPose.Hit, BattleSide.Defender),
+                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("DEF"), AssetAnimationKey.BattleUnitPose.Hit, BattleSide.Defender) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 10, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null))
-            .WithSound(new AssetSoundKey.BattleUnitAttack(new UnitDefinitionId("ATK"), Variant: 0), new AssetSoundMetadata(AnimationFrame: 0, StartTime: null))
+            .WithSound(new AssetSoundKey.BattleUnitAttack(new UnitDefinitionId("ATK"), Variant: 0) { ModId = null }, new AssetSoundMetadata(AnimationFrame: 0, StartTime: null))
             .Build();
 
         IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()
@@ -809,7 +814,8 @@ public sealed class BattleAnimationStateBuilderTests
             Frozen: false);
 
         BattleRenderState baseState = new(
-            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0),
+            ModId: null,
+            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0) { ModId = null },
             new BattleMarkerConfiguration(0.5, 0.5),
             [attacker, defender],
             Placeholders: [],
@@ -822,12 +828,12 @@ public sealed class BattleAnimationStateBuilderTests
 
         IAssetMetadataProvider assets = new TestMetadataProviderBuilder()
             .WithAnimation(
-                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker),
+                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 26, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: 3, SecondTriggerFrame: 0))
             .WithAnimation(
-                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("DEF"), AssetAnimationKey.BattleUnitPose.Hit, BattleSide.Defender),
+                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("DEF"), AssetAnimationKey.BattleUnitPose.Hit, BattleSide.Defender) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 26, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null))
-            .WithSound(new AssetSoundKey.BattleUnitAttack(new UnitDefinitionId("ATK"), Variant: 0), new AssetSoundMetadata(AnimationFrame: 0, StartTime: null))
+            .WithSound(new AssetSoundKey.BattleUnitAttack(new UnitDefinitionId("ATK"), Variant: 0) { ModId = null }, new AssetSoundMetadata(AnimationFrame: 0, StartTime: null))
             .Build();
 
         IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()
@@ -893,7 +899,8 @@ public sealed class BattleAnimationStateBuilderTests
             Frozen: false);
 
         BattleRenderState baseState = new(
-            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0),
+            ModId: null,
+            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0) { ModId = null },
             new BattleMarkerConfiguration(0.5, 0.5),
             [attacker, defender],
             Placeholders: [],
@@ -906,9 +913,9 @@ public sealed class BattleAnimationStateBuilderTests
 
         IAssetMetadataProvider assets = new TestMetadataProviderBuilder()
             .WithAnimation(
-                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker),
+                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 16, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: 7, SecondTriggerFrame: 0))
-            .WithSound(new AssetSoundKey.BattleUnitAttack(new UnitDefinitionId("ATK"), Variant: 0), new AssetSoundMetadata())
+            .WithSound(new AssetSoundKey.BattleUnitAttack(new UnitDefinitionId("ATK"), Variant: 0) { ModId = null }, new AssetSoundMetadata())
             .Build();
 
         IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()
@@ -965,7 +972,8 @@ public sealed class BattleAnimationStateBuilderTests
             Frozen: false);
 
         BattleRenderState baseState = new(
-            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0),
+            ModId: null,
+            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0) { ModId = null },
             new BattleMarkerConfiguration(0.5, 0.5),
             [attacker, defender],
             Placeholders: [],
@@ -978,9 +986,9 @@ public sealed class BattleAnimationStateBuilderTests
 
         IAssetMetadataProvider assets = new TestMetadataProviderBuilder()
             .WithAnimation(
-                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker),
+                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 16, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null))
-            .WithSound(new AssetSoundKey.BattleUnitAttack(new UnitDefinitionId("ATK"), Variant: 0), new AssetSoundMetadata(AnimationFrame: 0, StartTime: null))
+            .WithSound(new AssetSoundKey.BattleUnitAttack(new UnitDefinitionId("ATK"), Variant: 0) { ModId = null }, new AssetSoundMetadata(AnimationFrame: 0, StartTime: null))
             .Build();
 
         IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()
@@ -1037,7 +1045,8 @@ public sealed class BattleAnimationStateBuilderTests
             Frozen: false);
 
         BattleRenderState baseState = new(
-            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0),
+            ModId: null,
+            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0) { ModId = null },
             new BattleMarkerConfiguration(0.5, 0.5),
             [attacker, defender],
             Placeholders: [],
@@ -1050,10 +1059,10 @@ public sealed class BattleAnimationStateBuilderTests
 
         IAssetMetadataProvider assets = new TestMetadataProviderBuilder()
             .WithAnimation(
-                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker),
+                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 16, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: 7, SecondTriggerFrame: 0))
             .WithAnimation(
-                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("DEF"), AssetAnimationKey.BattleUnitPose.Hit, BattleSide.Defender),
+                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("DEF"), AssetAnimationKey.BattleUnitPose.Hit, BattleSide.Defender) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 9, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null))
             .Build();
 
@@ -1120,7 +1129,8 @@ public sealed class BattleAnimationStateBuilderTests
             Frozen: false);
 
         BattleRenderState baseState = new(
-            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0),
+            ModId: null,
+            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0) { ModId = null },
             new BattleMarkerConfiguration(0.5, 0.5),
             [attacker, defender],
             Placeholders: [],
@@ -1133,13 +1143,13 @@ public sealed class BattleAnimationStateBuilderTests
 
         IAssetMetadataProvider assets = new TestMetadataProviderBuilder()
             .WithAnimation(
-                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker),
+                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 16, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: 7, SecondTriggerFrame: 0))
             .WithAnimation(
-                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("DEF"), AssetAnimationKey.BattleUnitPose.Hit, BattleSide.Defender),
+                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("DEF"), AssetAnimationKey.BattleUnitPose.Hit, BattleSide.Defender) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 9, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null))
             .WithAnimation(
-                new AssetAnimationKey.BattleEffect.Death(UnitDeathAnimation.Human, IsLarge: false),
+                new AssetAnimationKey.BattleEffect.Death(UnitDeathAnimation.Human, IsLarge: false) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 12, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: 6, SecondTriggerFrame: null))
             .Build();
 
@@ -1211,7 +1221,8 @@ public sealed class BattleAnimationStateBuilderTests
             Frozen: false);
 
         BattleRenderState baseState = new(
-            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0),
+            ModId: null,
+            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0) { ModId = null },
             new BattleMarkerConfiguration(0.5, 0.5),
             [attacker, defender],
             Placeholders: [],
@@ -1224,13 +1235,13 @@ public sealed class BattleAnimationStateBuilderTests
 
         IAssetMetadataProvider assets = new TestMetadataProviderBuilder()
             .WithAnimation(
-                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker),
+                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 16, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: 7, SecondTriggerFrame: 0))
             .WithAnimation(
-                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("DEF"), AssetAnimationKey.BattleUnitPose.Hit, BattleSide.Defender),
+                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("DEF"), AssetAnimationKey.BattleUnitPose.Hit, BattleSide.Defender) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 9, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null))
             .WithAnimation(
-                new AssetAnimationKey.BattleEffect.Death(UnitDeathAnimation.Dwarf, IsLarge: false),
+                new AssetAnimationKey.BattleEffect.Death(UnitDeathAnimation.Dwarf, IsLarge: false) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 12, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: 10, SecondTriggerFrame: null))
             .Build();
 
@@ -1302,7 +1313,8 @@ public sealed class BattleAnimationStateBuilderTests
             Frozen: false);
 
         BattleRenderState baseState = new(
-            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0),
+            ModId: null,
+            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0) { ModId = null },
             new BattleMarkerConfiguration(0.5, 0.5),
             [attacker, defender],
             Placeholders: [],
@@ -1315,7 +1327,7 @@ public sealed class BattleAnimationStateBuilderTests
 
         IAssetMetadataProvider assets = new TestMetadataProviderBuilder()
             .WithAnimation(
-                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker),
+                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 16, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: 7, SecondTriggerFrame: 0))
             .Build();
 
@@ -1380,7 +1392,8 @@ public sealed class BattleAnimationStateBuilderTests
             Frozen: false);
 
         BattleRenderState baseState = new(
-            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0),
+            ModId: null,
+            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0) { ModId = null },
             new BattleMarkerConfiguration(0.5, 0.5),
             [summoner, summon],
             Placeholders: [],
@@ -1393,7 +1406,7 @@ public sealed class BattleAnimationStateBuilderTests
 
         IAssetMetadataProvider assets = new TestMetadataProviderBuilder()
             .WithAnimation(
-                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker),
+                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 16, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: 7, SecondTriggerFrame: 0))
             .WithAnimation(
                 new AssetAnimationKey.BattleEffect.Attack(
@@ -1401,7 +1414,7 @@ public sealed class BattleAnimationStateBuilderTests
                     AssetAnimationKey.BattleEffect.AttackType.Touch,
                     AssetAnimationKey.BattleLayer.Body,
                     AssetAnimationKey.BattleEffect.AttackSide.Attack,
-                    Variant: 0),
+                    Variant: 0) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 10, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: 1, SecondTriggerFrame: 0))
             .Build();
 
@@ -1496,7 +1509,8 @@ public sealed class BattleAnimationStateBuilderTests
             Frozen: false);
 
         BattleRenderState baseState = new(
-            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0),
+            ModId: null,
+            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0) { ModId = null },
             new BattleMarkerConfiguration(0.5, 0.5),
             [summoner, enemy, summon],
             Placeholders: [],
@@ -1509,10 +1523,10 @@ public sealed class BattleAnimationStateBuilderTests
 
         IAssetMetadataProvider assets = new TestMetadataProviderBuilder()
             .WithAnimation(
-                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker),
+                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 16, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: 7, SecondTriggerFrame: 0))
             .WithAnimation(
-                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("DEF"), AssetAnimationKey.BattleUnitPose.Hit, BattleSide.Defender),
+                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("DEF"), AssetAnimationKey.BattleUnitPose.Hit, BattleSide.Defender) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 9, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null))
             .WithAnimation(
                 new AssetAnimationKey.BattleEffect.Attack(
@@ -1520,10 +1534,10 @@ public sealed class BattleAnimationStateBuilderTests
                     AssetAnimationKey.BattleEffect.AttackType.Touch,
                     AssetAnimationKey.BattleLayer.Body,
                     AssetAnimationKey.BattleEffect.AttackSide.Attack,
-                    Variant: 0),
+                    Variant: 0) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 10, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: 1, SecondTriggerFrame: 0))
             .WithAnimation(
-                new AssetAnimationKey.BattleEffect.Status(AssetAnimationKey.BattleEffect.StatusType.Blister, IsLarge: false),
+                new AssetAnimationKey.BattleEffect.Status(AssetAnimationKey.BattleEffect.StatusType.Blister, IsLarge: false) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 14, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null))
             .Build();
 
@@ -1614,7 +1628,8 @@ public sealed class BattleAnimationStateBuilderTests
             Frozen: false);
 
         BattleRenderState baseState = new(
-            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0),
+            ModId: null,
+            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0) { ModId = null },
             new BattleMarkerConfiguration(0.5, 0.5),
             [attacker, veteran],
             Placeholders: [],
@@ -1627,7 +1642,7 @@ public sealed class BattleAnimationStateBuilderTests
 
         IAssetMetadataProvider assets = new TestMetadataProviderBuilder()
             .WithAnimation(
-                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker),
+                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 16, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: 7, SecondTriggerFrame: 0))
             .WithAnimation(
                 new AssetAnimationKey.BattleEffect.Attack(
@@ -1635,10 +1650,10 @@ public sealed class BattleAnimationStateBuilderTests
                     AssetAnimationKey.BattleEffect.AttackType.Touch,
                     AssetAnimationKey.BattleLayer.Body,
                     AssetAnimationKey.BattleEffect.AttackSide.Defend,
-                    Variant: 0),
+                    Variant: 0) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 12, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: 1, SecondTriggerFrame: 0))
             .WithAnimation(
-                new AssetAnimationKey.BattleEffect.Status(AssetAnimationKey.BattleEffect.StatusType.ReduceLevel, IsLarge: false),
+                new AssetAnimationKey.BattleEffect.Status(AssetAnimationKey.BattleEffect.StatusType.ReduceLevel, IsLarge: false) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 20, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null))
             .Build();
 
@@ -1716,7 +1731,8 @@ public sealed class BattleAnimationStateBuilderTests
             Frozen: false);
 
         BattleRenderState baseState = new(
-            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0),
+            ModId: null,
+            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0) { ModId = null },
             new BattleMarkerConfiguration(0.5, 0.5),
             [attacker, defender],
             Placeholders: [],
@@ -1729,7 +1745,7 @@ public sealed class BattleAnimationStateBuilderTests
 
         IAssetMetadataProvider assets = new TestMetadataProviderBuilder()
             .WithAnimation(
-                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker),
+                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 16, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: 7, SecondTriggerFrame: 0))
             .WithAnimation(
                 new AssetAnimationKey.BattleEffect.Attack(
@@ -1737,13 +1753,13 @@ public sealed class BattleAnimationStateBuilderTests
                     AssetAnimationKey.BattleEffect.AttackType.Touch,
                     AssetAnimationKey.BattleLayer.Body,
                     AssetAnimationKey.BattleEffect.AttackSide.Defend,
-                    Variant: 0),
+                    Variant: 0) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 12, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: 1, SecondTriggerFrame: 0))
             .WithAnimation(
-                new AssetAnimationKey.BattleUnitAura(new UnitDefinitionId("NEW"), AssetAnimationKey.BattleUnitPose.Idle, BattleSide.Defender),
+                new AssetAnimationKey.BattleUnitAura(new UnitDefinitionId("NEW"), AssetAnimationKey.BattleUnitPose.Idle, BattleSide.Defender) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 4, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null))
             .WithAnimation(
-                new AssetAnimationKey.BattleEffect.Status(AssetAnimationKey.BattleEffect.StatusType.Transform, IsLarge: false),
+                new AssetAnimationKey.BattleEffect.Status(AssetAnimationKey.BattleEffect.StatusType.Transform, IsLarge: false) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 20, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null))
             .Build();
 
@@ -1821,7 +1837,8 @@ public sealed class BattleAnimationStateBuilderTests
             Frozen: false);
 
         BattleRenderState baseState = new(
-            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0),
+            ModId: null,
+            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0) { ModId = null },
             new BattleMarkerConfiguration(0.5, 0.5),
             [attacker, defender],
             Placeholders: [],
@@ -1834,10 +1851,10 @@ public sealed class BattleAnimationStateBuilderTests
 
         IAssetMetadataProvider assets = new TestMetadataProviderBuilder()
             .WithAnimation(
-                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker),
+                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 16, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: 7, SecondTriggerFrame: 0))
             .WithAnimation(
-                new AssetAnimationKey.BattleEffect.Status(AssetAnimationKey.BattleEffect.StatusType.Doppelganger, IsLarge: false),
+                new AssetAnimationKey.BattleEffect.Status(AssetAnimationKey.BattleEffect.StatusType.Doppelganger, IsLarge: false) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 20, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null))
             .Build();
 
@@ -1913,7 +1930,8 @@ public sealed class BattleAnimationStateBuilderTests
             Frozen: false);
 
         BattleRenderState baseState = new(
-            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0),
+            ModId: null,
+            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0) { ModId = null },
             new BattleMarkerConfiguration(0.5, 0.5),
             [attacker, defender],
             Placeholders: [],
@@ -1926,7 +1944,7 @@ public sealed class BattleAnimationStateBuilderTests
 
         IAssetMetadataProvider assets = new TestMetadataProviderBuilder()
             .WithAnimation(
-                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker),
+                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 16, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: 7, SecondTriggerFrame: 0))
             .WithAnimation(
                 new AssetAnimationKey.BattleEffect.Attack(
@@ -1934,10 +1952,10 @@ public sealed class BattleAnimationStateBuilderTests
                     AssetAnimationKey.BattleEffect.AttackType.Touch,
                     AssetAnimationKey.BattleLayer.Body,
                     AssetAnimationKey.BattleEffect.AttackSide.Attack,
-                    Variant: 0),
+                    Variant: 0) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 12, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: 1, SecondTriggerFrame: 0))
             .WithAnimation(
-                new AssetAnimationKey.BattleEffect.Status(AssetAnimationKey.BattleEffect.StatusType.Transform, IsLarge: false),
+                new AssetAnimationKey.BattleEffect.Status(AssetAnimationKey.BattleEffect.StatusType.Transform, IsLarge: false) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 20, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null))
             .Build();
 
@@ -2015,7 +2033,8 @@ public sealed class BattleAnimationStateBuilderTests
             Frozen: false);
 
         BattleRenderState baseState = new(
-            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0),
+            ModId: null,
+            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0) { ModId = null },
             new BattleMarkerConfiguration(0.5, 0.5),
             [attacker, transformed],
             Placeholders: [],
@@ -2028,10 +2047,10 @@ public sealed class BattleAnimationStateBuilderTests
 
         IAssetMetadataProvider assets = new TestMetadataProviderBuilder()
             .WithAnimation(
-                new AssetAnimationKey.BattleUnitAura(new UnitDefinitionId("ORIG"), AssetAnimationKey.BattleUnitPose.Idle, BattleSide.Defender),
+                new AssetAnimationKey.BattleUnitAura(new UnitDefinitionId("ORIG"), AssetAnimationKey.BattleUnitPose.Idle, BattleSide.Defender) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 4, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null))
             .WithAnimation(
-                new AssetAnimationKey.BattleEffect.Status(AssetAnimationKey.BattleEffect.StatusType.Untransform, IsLarge: false),
+                new AssetAnimationKey.BattleEffect.Status(AssetAnimationKey.BattleEffect.StatusType.Untransform, IsLarge: false) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 20, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null))
             .Build();
 
@@ -2092,7 +2111,8 @@ public sealed class BattleAnimationStateBuilderTests
             Frozen: false);
 
         BattleRenderState baseState = new(
-            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0),
+            ModId: null,
+            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0) { ModId = null },
             new BattleMarkerConfiguration(0.5, 0.5),
             [healer, transformed],
             Placeholders: [],
@@ -2105,7 +2125,7 @@ public sealed class BattleAnimationStateBuilderTests
 
         IAssetMetadataProvider assets = new TestMetadataProviderBuilder()
             .WithAnimation(
-                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker),
+                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 16, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: 7, SecondTriggerFrame: 0))
             .WithAnimation(
                 new AssetAnimationKey.BattleEffect.Attack(
@@ -2113,10 +2133,10 @@ public sealed class BattleAnimationStateBuilderTests
                     AssetAnimationKey.BattleEffect.AttackType.Touch,
                     AssetAnimationKey.BattleLayer.Body,
                     AssetAnimationKey.BattleEffect.AttackSide.Attack,
-                    Variant: 0),
+                    Variant: 0) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 10, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: 1, SecondTriggerFrame: 0))
             .WithAnimation(
-                new AssetAnimationKey.BattleEffect.Status(AssetAnimationKey.BattleEffect.StatusType.Untransform, IsLarge: false),
+                new AssetAnimationKey.BattleEffect.Status(AssetAnimationKey.BattleEffect.StatusType.Untransform, IsLarge: false) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 20, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null))
             .Build();
 
@@ -2171,7 +2191,8 @@ public sealed class BattleAnimationStateBuilderTests
             Frozen: false);
 
         BattleRenderState baseState = new(
-            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0),
+            ModId: null,
+            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0) { ModId = null },
             new BattleMarkerConfiguration(0.5, 0.5),
             [reduced],
             Placeholders: [],
@@ -2184,7 +2205,7 @@ public sealed class BattleAnimationStateBuilderTests
 
         IAssetMetadataProvider assets = new TestMetadataProviderBuilder()
             .WithAnimation(
-                new AssetAnimationKey.BattleEffect.Status(AssetAnimationKey.BattleEffect.StatusType.RestoreLevel, IsLarge: false),
+                new AssetAnimationKey.BattleEffect.Status(AssetAnimationKey.BattleEffect.StatusType.RestoreLevel, IsLarge: false) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 24, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null))
             .Build();
 
@@ -2228,7 +2249,8 @@ public sealed class BattleAnimationStateBuilderTests
             Frozen: false);
 
         BattleRenderState baseState = new(
-            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0),
+            ModId: null,
+            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0) { ModId = null },
             new BattleMarkerConfiguration(0.5, 0.5),
             [doppelganger],
             Placeholders: [],
@@ -2241,7 +2263,7 @@ public sealed class BattleAnimationStateBuilderTests
 
         IAssetMetadataProvider assets = new TestMetadataProviderBuilder()
             .WithAnimation(
-                new AssetAnimationKey.BattleEffect.Status(AssetAnimationKey.BattleEffect.StatusType.Undoppelganger, IsLarge: false),
+                new AssetAnimationKey.BattleEffect.Status(AssetAnimationKey.BattleEffect.StatusType.Undoppelganger, IsLarge: false) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 20, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null))
             .Build();
 
@@ -2302,7 +2324,8 @@ public sealed class BattleAnimationStateBuilderTests
             Frozen: false);
 
         BattleRenderState baseState = new(
-            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0),
+            ModId: null,
+            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0) { ModId = null },
             new BattleMarkerConfiguration(0.5, 0.5),
             [attacker, defender],
             Placeholders: [],
@@ -2315,7 +2338,7 @@ public sealed class BattleAnimationStateBuilderTests
 
         IAssetMetadataProvider assets = new TestMetadataProviderBuilder()
             .WithAnimation(
-                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker),
+                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 16, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: 7, SecondTriggerFrame: 0))
             .Build();
 
@@ -2383,7 +2406,8 @@ public sealed class BattleAnimationStateBuilderTests
             Frozen: false);
 
         BattleRenderState baseState = new(
-            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0),
+            ModId: null,
+            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0) { ModId = null },
             new BattleMarkerConfiguration(0.5, 0.5),
             [booster, ally],
             Placeholders: [],
@@ -2396,7 +2420,7 @@ public sealed class BattleAnimationStateBuilderTests
 
         IAssetMetadataProvider assets = new TestMetadataProviderBuilder()
             .WithAnimation(
-                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker),
+                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 16, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: 7, SecondTriggerFrame: 0))
             .Build();
 
@@ -2466,7 +2490,8 @@ public sealed class BattleAnimationStateBuilderTests
             Frozen: false);
 
         BattleRenderState baseState = new(
-            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0),
+            ModId: null,
+            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0) { ModId = null },
             new BattleMarkerConfiguration(0.5, 0.5),
             [protector, ally],
             Placeholders: [],
@@ -2479,7 +2504,7 @@ public sealed class BattleAnimationStateBuilderTests
 
         IAssetMetadataProvider assets = new TestMetadataProviderBuilder()
             .WithAnimation(
-                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker),
+                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 16, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: 7, SecondTriggerFrame: 0))
             .Build();
 
@@ -2555,7 +2580,8 @@ public sealed class BattleAnimationStateBuilderTests
             Frozen: false);
 
         BattleRenderState baseState = new(
-            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0),
+            ModId: null,
+            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0) { ModId = null },
             new BattleMarkerConfiguration(0.5, 0.5),
             [alchemist, ally],
             Placeholders: [],
@@ -2568,7 +2594,7 @@ public sealed class BattleAnimationStateBuilderTests
 
         IAssetMetadataProvider assets = new TestMetadataProviderBuilder()
             .WithAnimation(
-                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker),
+                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 16, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: 7, SecondTriggerFrame: 0))
             .Build();
 
@@ -2632,7 +2658,8 @@ public sealed class BattleAnimationStateBuilderTests
             Frozen: false);
 
         BattleRenderState baseState = new(
-            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0),
+            ModId: null,
+            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0) { ModId = null },
             new BattleMarkerConfiguration(0.5, 0.5),
             [attacker, defender],
             Placeholders: [],
@@ -2645,10 +2672,10 @@ public sealed class BattleAnimationStateBuilderTests
 
         IAssetMetadataProvider assets = new TestMetadataProviderBuilder()
             .WithAnimation(
-                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker),
+                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 16, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: 7, SecondTriggerFrame: 0))
             .WithAnimation(
-                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("DEF"), AssetAnimationKey.BattleUnitPose.Hit, BattleSide.Defender),
+                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("DEF"), AssetAnimationKey.BattleUnitPose.Hit, BattleSide.Defender) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 9, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null))
             .Build();
 
@@ -2728,7 +2755,8 @@ public sealed class BattleAnimationStateBuilderTests
             Frozen: false);
 
         BattleRenderState baseState = new(
-            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0),
+            ModId: null,
+            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0) { ModId = null },
             new BattleMarkerConfiguration(0.5, 0.5),
             [attacker, defender],
             Placeholders: [],
@@ -2741,10 +2769,10 @@ public sealed class BattleAnimationStateBuilderTests
 
         IAssetMetadataProvider assets = new TestMetadataProviderBuilder()
             .WithAnimation(
-                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker),
+                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 16, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: 7, SecondTriggerFrame: 0))
             .WithAnimation(
-                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("DEF"), AssetAnimationKey.BattleUnitPose.Hit, BattleSide.Defender),
+                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("DEF"), AssetAnimationKey.BattleUnitPose.Hit, BattleSide.Defender) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 9, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null))
             .Build();
 
@@ -2822,7 +2850,8 @@ public sealed class BattleAnimationStateBuilderTests
             Frozen: false);
 
         BattleRenderState baseState = new(
-            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0),
+            ModId: null,
+            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0) { ModId = null },
             new BattleMarkerConfiguration(0.5, 0.5),
             [attacker, defender],
             Placeholders: [],
@@ -2835,10 +2864,10 @@ public sealed class BattleAnimationStateBuilderTests
 
         IAssetMetadataProvider assets = new TestMetadataProviderBuilder()
             .WithAnimation(
-                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker),
+                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 16, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: 7, SecondTriggerFrame: 0))
             .WithAnimation(
-                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("DEF"), AssetAnimationKey.BattleUnitPose.Hit, BattleSide.Defender),
+                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("DEF"), AssetAnimationKey.BattleUnitPose.Hit, BattleSide.Defender) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 9, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null))
             .Build();
 
@@ -2912,7 +2941,8 @@ public sealed class BattleAnimationStateBuilderTests
             Frozen: false);
 
         BattleRenderState baseState = new(
-            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0),
+            ModId: null,
+            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0) { ModId = null },
             new BattleMarkerConfiguration(0.5, 0.5),
             [healer, ally],
             Placeholders: [],
@@ -2925,7 +2955,7 @@ public sealed class BattleAnimationStateBuilderTests
 
         IAssetMetadataProvider assets = new TestMetadataProviderBuilder()
             .WithAnimation(
-                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker),
+                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 16, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: 7, SecondTriggerFrame: 0))
             .Build();
 
@@ -2990,7 +3020,8 @@ public sealed class BattleAnimationStateBuilderTests
             Frozen: false);
 
         BattleRenderState baseState = new(
-            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0),
+            ModId: null,
+            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0) { ModId = null },
             new BattleMarkerConfiguration(0.5, 0.5),
             [attacker, defender],
             Placeholders: [],
@@ -3003,13 +3034,13 @@ public sealed class BattleAnimationStateBuilderTests
 
         IAssetMetadataProvider assets = new TestMetadataProviderBuilder()
             .WithAnimation(
-                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker),
+                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 16, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: 7, SecondTriggerFrame: 0))
             .WithAnimation(
-                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("DEF"), AssetAnimationKey.BattleUnitPose.Hit, BattleSide.Defender),
+                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("DEF"), AssetAnimationKey.BattleUnitPose.Hit, BattleSide.Defender) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 9, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null))
             .WithAnimation(
-                new AssetAnimationKey.BattleEffect.Heal(),
+                new AssetAnimationKey.BattleEffect.Heal { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 14, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null))
             .Build();
 
@@ -3084,7 +3115,8 @@ public sealed class BattleAnimationStateBuilderTests
             Frozen: false);
 
         BattleRenderState baseState = new(
-            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0),
+            ModId: null,
+            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0) { ModId = null },
             new BattleMarkerConfiguration(0.5, 0.5),
             [healer, ally],
             Placeholders: [],
@@ -3097,7 +3129,7 @@ public sealed class BattleAnimationStateBuilderTests
 
         IAssetMetadataProvider assets = new TestMetadataProviderBuilder()
             .WithAnimation(
-                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker),
+                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 16, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: 7, SecondTriggerFrame: 0))
             .Build();
 
@@ -3161,7 +3193,8 @@ public sealed class BattleAnimationStateBuilderTests
             Frozen: false);
 
         BattleRenderState baseState = new(
-            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0),
+            ModId: null,
+            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0) { ModId = null },
             new BattleMarkerConfiguration(0.5, 0.5),
             [healer, ally],
             Placeholders: [],
@@ -3174,10 +3207,10 @@ public sealed class BattleAnimationStateBuilderTests
 
         IAssetMetadataProvider assets = new TestMetadataProviderBuilder()
             .WithAnimation(
-                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker),
+                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 16, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: 7, SecondTriggerFrame: 0))
             .WithAnimation(
-                new AssetAnimationKey.BattleEffect.Status(AssetAnimationKey.BattleEffect.StatusType.Revive, IsLarge: false),
+                new AssetAnimationKey.BattleEffect.Status(AssetAnimationKey.BattleEffect.StatusType.Revive, IsLarge: false) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 18, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null))
             .Build();
 
@@ -3230,7 +3263,8 @@ public sealed class BattleAnimationStateBuilderTests
             Frozen: false);
 
         BattleRenderState baseState = new(
-            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0),
+            ModId: null,
+            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0) { ModId = null },
             new BattleMarkerConfiguration(0.5, 0.5),
             [leader],
             Placeholders: [],
@@ -3243,7 +3277,7 @@ public sealed class BattleAnimationStateBuilderTests
 
         IAssetMetadataProvider assets = new TestMetadataProviderBuilder()
             .WithAnimation(
-                new AssetAnimationKey.BattleEffect.Item(AssetAnimationKey.BattleEffect.ItemType.Potion),
+                new AssetAnimationKey.BattleEffect.Item(AssetAnimationKey.BattleEffect.ItemType.Potion) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 31, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null))
             .Build();
 
@@ -3313,7 +3347,8 @@ public sealed class BattleAnimationStateBuilderTests
             Frozen: false);
 
         BattleRenderState baseState = new(
-            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0),
+            ModId: null,
+            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0) { ModId = null },
             new BattleMarkerConfiguration(0.5, 0.5),
             [leader, ally],
             Placeholders: [],
@@ -3326,10 +3361,10 @@ public sealed class BattleAnimationStateBuilderTests
 
         IAssetMetadataProvider assets = new TestMetadataProviderBuilder()
             .WithAnimation(
-                new AssetAnimationKey.BattleEffect.Status(AssetAnimationKey.BattleEffect.StatusType.Revive, IsLarge: false),
+                new AssetAnimationKey.BattleEffect.Status(AssetAnimationKey.BattleEffect.StatusType.Revive, IsLarge: false) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 18, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null))
             .WithAnimation(
-                new AssetAnimationKey.BattleEffect.Item(AssetAnimationKey.BattleEffect.ItemType.Potion),
+                new AssetAnimationKey.BattleEffect.Item(AssetAnimationKey.BattleEffect.ItemType.Potion) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 31, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null))
             .Build();
 
@@ -3383,7 +3418,8 @@ public sealed class BattleAnimationStateBuilderTests
             Frozen: false);
 
         BattleRenderState baseState = new(
-            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0),
+            ModId: null,
+            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0) { ModId = null },
             new BattleMarkerConfiguration(0.5, 0.5),
             [leader],
             Placeholders: [],
@@ -3396,7 +3432,7 @@ public sealed class BattleAnimationStateBuilderTests
 
         IAssetMetadataProvider assets = new TestMetadataProviderBuilder()
             .WithAnimation(
-                new AssetAnimationKey.BattleEffect.Item(AssetAnimationKey.BattleEffect.ItemType.Potion),
+                new AssetAnimationKey.BattleEffect.Item(AssetAnimationKey.BattleEffect.ItemType.Potion) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 31, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null))
             .Build();
 
@@ -3474,7 +3510,8 @@ public sealed class BattleAnimationStateBuilderTests
             Frozen: false);
 
         BattleRenderState baseState = new(
-            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0),
+            ModId: null,
+            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0) { ModId = null },
             new BattleMarkerConfiguration(0.5, 0.5),
             [leader, ally],
             Placeholders: [],
@@ -3487,7 +3524,7 @@ public sealed class BattleAnimationStateBuilderTests
 
         IAssetMetadataProvider assets = new TestMetadataProviderBuilder()
             .WithAnimation(
-                new AssetAnimationKey.BattleEffect.Item(AssetAnimationKey.BattleEffect.ItemType.Potion),
+                new AssetAnimationKey.BattleEffect.Item(AssetAnimationKey.BattleEffect.ItemType.Potion) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 31, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null))
             .WithAnimation(
                 new AssetAnimationKey.BattleEffect.Attack(
@@ -3495,7 +3532,7 @@ public sealed class BattleAnimationStateBuilderTests
                     AssetAnimationKey.BattleEffect.AttackType.Touch,
                     AssetAnimationKey.BattleLayer.Body,
                     AssetAnimationKey.BattleEffect.AttackSide.Attack,
-                    Variant: 0),
+                    Variant: 0) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 10, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: 1, SecondTriggerFrame: 0))
             .Build();
 
@@ -3566,7 +3603,8 @@ public sealed class BattleAnimationStateBuilderTests
             Frozen: false);
 
         BattleRenderState baseState = new(
-            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0),
+            ModId: null,
+            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0) { ModId = null },
             new BattleMarkerConfiguration(0.5, 0.5),
             [leader, defender],
             Placeholders: [],
@@ -3579,7 +3617,7 @@ public sealed class BattleAnimationStateBuilderTests
 
         IAssetMetadataProvider assets = new TestMetadataProviderBuilder()
             .WithAnimation(
-                new AssetAnimationKey.BattleEffect.Item(AssetAnimationKey.BattleEffect.ItemType.Talisman),
+                new AssetAnimationKey.BattleEffect.Item(AssetAnimationKey.BattleEffect.ItemType.Talisman) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 31, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null))
             .Build();
 
@@ -3644,7 +3682,8 @@ public sealed class BattleAnimationStateBuilderTests
             Frozen: false);
 
         BattleRenderState baseState = new(
-            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0),
+            ModId: null,
+            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0) { ModId = null },
             new BattleMarkerConfiguration(0.5, 0.5),
             [leader, defender],
             Placeholders: [],
@@ -3657,7 +3696,7 @@ public sealed class BattleAnimationStateBuilderTests
 
         IAssetMetadataProvider assets = new TestMetadataProviderBuilder()
             .WithAnimation(
-                new AssetAnimationKey.BattleEffect.Item(AssetAnimationKey.BattleEffect.ItemType.Orb),
+                new AssetAnimationKey.BattleEffect.Item(AssetAnimationKey.BattleEffect.ItemType.Orb) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 31, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null))
             .WithAnimation(
                 new AssetAnimationKey.BattleEffect.Attack(
@@ -3665,7 +3704,7 @@ public sealed class BattleAnimationStateBuilderTests
                     AssetAnimationKey.BattleEffect.AttackType.Hit,
                     AssetAnimationKey.BattleLayer.Body,
                     AssetAnimationKey.BattleEffect.AttackSide.Both,
-                    Variant: 0),
+                    Variant: 0) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 20, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: 6, SecondTriggerFrame: 0))
             .WithAnimation(
                 new AssetAnimationKey.BattleEffect.Attack(
@@ -3673,10 +3712,10 @@ public sealed class BattleAnimationStateBuilderTests
                     AssetAnimationKey.BattleEffect.AttackType.Touch,
                     AssetAnimationKey.BattleLayer.Body,
                     AssetAnimationKey.BattleEffect.AttackSide.Defend,
-                    Variant: 0),
+                    Variant: 0) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 10, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: 1, SecondTriggerFrame: 0))
             .WithAnimation(
-                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("DEF"), AssetAnimationKey.BattleUnitPose.Hit, BattleSide.Defender),
+                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("DEF"), AssetAnimationKey.BattleUnitPose.Hit, BattleSide.Defender) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 9, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null))
             .Build();
 
@@ -3753,7 +3792,8 @@ public sealed class BattleAnimationStateBuilderTests
             Frozen: false);
 
         BattleRenderState baseState = new(
-            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0),
+            ModId: null,
+            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0) { ModId = null },
             new BattleMarkerConfiguration(0.5, 0.5),
             [leader, defender],
             Placeholders: [],
@@ -3766,7 +3806,7 @@ public sealed class BattleAnimationStateBuilderTests
 
         IAssetMetadataProvider assets = new TestMetadataProviderBuilder()
             .WithAnimation(
-                new AssetAnimationKey.BattleEffect.Item(AssetAnimationKey.BattleEffect.ItemType.Orb),
+                new AssetAnimationKey.BattleEffect.Item(AssetAnimationKey.BattleEffect.ItemType.Orb) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 31, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null))
             .WithAnimation(
                 new AssetAnimationKey.BattleEffect.Attack(
@@ -3774,7 +3814,7 @@ public sealed class BattleAnimationStateBuilderTests
                     AssetAnimationKey.BattleEffect.AttackType.Touch,
                     AssetAnimationKey.BattleLayer.Body,
                     AssetAnimationKey.BattleEffect.AttackSide.Both,
-                    Variant: 0),
+                    Variant: 0) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 12, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: 4, SecondTriggerFrame: 0))
             .Build();
 
@@ -3829,7 +3869,8 @@ public sealed class BattleAnimationStateBuilderTests
             Frozen: false);
 
         BattleRenderState baseState = new(
-            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0),
+            ModId: null,
+            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0) { ModId = null },
             new BattleMarkerConfiguration(0.5, 0.5),
             [unit],
             Placeholders: [],
@@ -3881,7 +3922,8 @@ public sealed class BattleAnimationStateBuilderTests
             Frozen: false);
 
         BattleRenderState baseState = new(
-            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0),
+            ModId: null,
+            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0) { ModId = null },
             new BattleMarkerConfiguration(0.5, 0.5),
             [unit],
             Placeholders: [],
@@ -3949,7 +3991,8 @@ public sealed class BattleAnimationStateBuilderTests
             Frozen: false);
 
         BattleRenderState baseState = new(
-            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0),
+            ModId: null,
+            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0) { ModId = null },
             new BattleMarkerConfiguration(0.5, 0.5),
             [target, caster],
             Placeholders: [],
@@ -3962,7 +4005,7 @@ public sealed class BattleAnimationStateBuilderTests
 
         IAssetMetadataProvider assets = new TestMetadataProviderBuilder()
             .WithAnimation(
-                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("DEF"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Defender),
+                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("DEF"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Defender) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 16, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: 7, SecondTriggerFrame: 0))
             .Build();
 
@@ -4010,7 +4053,8 @@ public sealed class BattleAnimationStateBuilderTests
             Frozen: false);
 
         BattleRenderState baseState = new(
-            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0),
+            ModId: null,
+            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0) { ModId = null },
             new BattleMarkerConfiguration(0.5, 0.5),
             [unit],
             Placeholders: [],
@@ -4023,10 +4067,10 @@ public sealed class BattleAnimationStateBuilderTests
 
         IAssetMetadataProvider assets = new TestMetadataProviderBuilder()
             .WithAnimation(
-                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("DEF"), AssetAnimationKey.BattleUnitPose.Hit, BattleSide.Defender),
+                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("DEF"), AssetAnimationKey.BattleUnitPose.Hit, BattleSide.Defender) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 9, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null))
             .WithAnimation(
-                new AssetAnimationKey.BattleEffect.Status(AssetAnimationKey.BattleEffect.StatusType.Poison, IsLarge: false),
+                new AssetAnimationKey.BattleEffect.Status(AssetAnimationKey.BattleEffect.StatusType.Poison, IsLarge: false) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 15, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null))
             .Build();
 
@@ -4073,7 +4117,8 @@ public sealed class BattleAnimationStateBuilderTests
             Frozen: false);
 
         BattleRenderState baseState = new(
-            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0),
+            ModId: null,
+            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0) { ModId = null },
             new BattleMarkerConfiguration(0.5, 0.5),
             [unit],
             Placeholders: [],
@@ -4121,7 +4166,8 @@ public sealed class BattleAnimationStateBuilderTests
             Frozen: false);
 
         BattleRenderState baseState = new(
-            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0),
+            ModId: null,
+            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0) { ModId = null },
             new BattleMarkerConfiguration(0.5, 0.5),
             [unit],
             Placeholders: [],
@@ -4172,7 +4218,8 @@ public sealed class BattleAnimationStateBuilderTests
             Frozen: false);
 
         BattleRenderState baseState = new(
-            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0),
+            ModId: null,
+            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0) { ModId = null },
             new BattleMarkerConfiguration(0.5, 0.5),
             [unit],
             Placeholders: [],
@@ -4223,7 +4270,8 @@ public sealed class BattleAnimationStateBuilderTests
             Frozen: false);
 
         BattleRenderState baseState = new(
-            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0),
+            ModId: null,
+            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0) { ModId = null },
             new BattleMarkerConfiguration(0.5, 0.5),
             [unit],
             Placeholders: [],
@@ -4274,7 +4322,8 @@ public sealed class BattleAnimationStateBuilderTests
             Frozen: false);
 
         BattleRenderState baseState = new(
-            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0),
+            ModId: null,
+            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0) { ModId = null },
             new BattleMarkerConfiguration(0.5, 0.5),
             [unit],
             Placeholders: [],
@@ -4341,7 +4390,8 @@ public sealed class BattleAnimationStateBuilderTests
             Frozen: false);
 
         BattleRenderState baseState = new(
-            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0),
+            ModId: null,
+            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0) { ModId = null },
             new BattleMarkerConfiguration(0.5, 0.5),
             [attacker, defender],
             Placeholders: [],
@@ -4354,13 +4404,13 @@ public sealed class BattleAnimationStateBuilderTests
 
         IAssetMetadataProvider assets = new TestMetadataProviderBuilder()
             .WithAnimation(
-                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker),
+                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 16, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: 7, SecondTriggerFrame: 0))
             .WithAnimation(
-                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("DEF"), AssetAnimationKey.BattleUnitPose.Hit, BattleSide.Defender),
+                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("DEF"), AssetAnimationKey.BattleUnitPose.Hit, BattleSide.Defender) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 9, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null))
             .WithAnimation(
-                new AssetAnimationKey.BattleEffect.Death(UnitDeathAnimation.Human, IsLarge: false),
+                new AssetAnimationKey.BattleEffect.Death(UnitDeathAnimation.Human, IsLarge: false) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 12, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: 6, SecondTriggerFrame: null))
             .Build();
 
@@ -4433,7 +4483,8 @@ public sealed class BattleAnimationStateBuilderTests
             Frozen: false);
 
         BattleRenderState baseState = new(
-            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0),
+            ModId: null,
+            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0) { ModId = null },
             new BattleMarkerConfiguration(0.5, 0.5),
             [attacker, defender],
             Placeholders: [],
@@ -4446,13 +4497,13 @@ public sealed class BattleAnimationStateBuilderTests
 
         IAssetMetadataProvider assets = new TestMetadataProviderBuilder()
             .WithAnimation(
-                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker),
+                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 16, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: 7, SecondTriggerFrame: 0))
             .WithAnimation(
-                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("DEF"), AssetAnimationKey.BattleUnitPose.Hit, BattleSide.Defender),
+                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("DEF"), AssetAnimationKey.BattleUnitPose.Hit, BattleSide.Defender) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 9, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null))
             .WithAnimation(
-                new AssetAnimationKey.BattleEffect.Death(UnitDeathAnimation.Human, IsLarge: false),
+                new AssetAnimationKey.BattleEffect.Death(UnitDeathAnimation.Human, IsLarge: false) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 12, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: 6, SecondTriggerFrame: null))
             .Build();
 
@@ -4528,7 +4579,8 @@ public sealed class BattleAnimationStateBuilderTests
             Frozen: false);
 
         BattleRenderState baseState = new(
-            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0),
+            ModId: null,
+            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0) { ModId = null },
             new BattleMarkerConfiguration(0.5, 0.5),
             [attacker, defender],
             Placeholders: [],
@@ -4541,16 +4593,16 @@ public sealed class BattleAnimationStateBuilderTests
 
         IAssetMetadataProvider assets = new TestMetadataProviderBuilder()
             .WithAnimation(
-                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker),
+                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 16, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: 7, SecondTriggerFrame: 0))
             .WithAnimation(
-                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("DEF"), AssetAnimationKey.BattleUnitPose.Hit, BattleSide.Defender),
+                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("DEF"), AssetAnimationKey.BattleUnitPose.Hit, BattleSide.Defender) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 9, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null))
             .WithAnimation(
-                new AssetAnimationKey.BattleEffect.Death(UnitDeathAnimation.Human, IsLarge: false),
+                new AssetAnimationKey.BattleEffect.Death(UnitDeathAnimation.Human, IsLarge: false) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 12, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: 6, SecondTriggerFrame: null))
             .WithAnimation(
-                new AssetAnimationKey.BattleEffect.Status(AssetAnimationKey.BattleEffect.StatusType.Untransform, IsLarge: false),
+                new AssetAnimationKey.BattleEffect.Status(AssetAnimationKey.BattleEffect.StatusType.Untransform, IsLarge: false) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 20, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null))
             .Build();
 
@@ -4614,7 +4666,8 @@ public sealed class BattleAnimationStateBuilderTests
             Frozen: false);
 
         BattleRenderState baseState = new(
-            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0),
+            ModId: null,
+            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0) { ModId = null },
             new BattleMarkerConfiguration(0.5, 0.5),
             [unit],
             Placeholders: [],
@@ -4627,13 +4680,13 @@ public sealed class BattleAnimationStateBuilderTests
 
         IAssetMetadataProvider assets = new TestMetadataProviderBuilder()
             .WithAnimation(
-                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("DEF"), AssetAnimationKey.BattleUnitPose.Hit, BattleSide.Defender),
+                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("DEF"), AssetAnimationKey.BattleUnitPose.Hit, BattleSide.Defender) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 9, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null))
             .WithAnimation(
-                new AssetAnimationKey.BattleEffect.Status(AssetAnimationKey.BattleEffect.StatusType.Poison, IsLarge: false),
+                new AssetAnimationKey.BattleEffect.Status(AssetAnimationKey.BattleEffect.StatusType.Poison, IsLarge: false) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 15, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null))
             .WithAnimation(
-                new AssetAnimationKey.BattleEffect.Status(AssetAnimationKey.BattleEffect.StatusType.Frostbite, IsLarge: false),
+                new AssetAnimationKey.BattleEffect.Status(AssetAnimationKey.BattleEffect.StatusType.Frostbite, IsLarge: false) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 12, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null))
             .Build();
 
@@ -4708,7 +4761,8 @@ public sealed class BattleAnimationStateBuilderTests
             Frozen: false);
 
         BattleRenderState baseState = new(
-            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0),
+            ModId: null,
+            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0) { ModId = null },
             new BattleMarkerConfiguration(0.5, 0.5),
             [attacker, defender],
             Placeholders: [],
@@ -4721,13 +4775,13 @@ public sealed class BattleAnimationStateBuilderTests
 
         IAssetMetadataProvider assets = new TestMetadataProviderBuilder()
             .WithAnimation(
-                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker),
+                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 16, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: 7, SecondTriggerFrame: 0))
             .WithAnimation(
-                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("DEF"), AssetAnimationKey.BattleUnitPose.Hit, BattleSide.Defender),
+                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("DEF"), AssetAnimationKey.BattleUnitPose.Hit, BattleSide.Defender) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 9, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null))
             .WithAnimation(
-                new AssetAnimationKey.BattleEffect.Status(AssetAnimationKey.BattleEffect.StatusType.Poison, IsLarge: false),
+                new AssetAnimationKey.BattleEffect.Status(AssetAnimationKey.BattleEffect.StatusType.Poison, IsLarge: false) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 15, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null))
             .Build();
 
@@ -4805,7 +4859,8 @@ public sealed class BattleAnimationStateBuilderTests
             Frozen: false);
 
         BattleRenderState baseState = new(
-            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0),
+            ModId: null,
+            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0) { ModId = null },
             new BattleMarkerConfiguration(0.5, 0.5),
             [attacker, defender],
             Placeholders: [],
@@ -4818,10 +4873,10 @@ public sealed class BattleAnimationStateBuilderTests
 
         IAssetMetadataProvider assets = new TestMetadataProviderBuilder()
             .WithAnimation(
-                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker),
+                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 16, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: 7, SecondTriggerFrame: 0))
             .WithAnimation(
-                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("DEF"), AssetAnimationKey.BattleUnitPose.Hit, BattleSide.Defender),
+                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("DEF"), AssetAnimationKey.BattleUnitPose.Hit, BattleSide.Defender) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 9, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null))
             .WithAnimation(
                 new AssetAnimationKey.BattleEffect.Attack(
@@ -4829,10 +4884,10 @@ public sealed class BattleAnimationStateBuilderTests
                     AssetAnimationKey.BattleEffect.AttackType.Touch,
                     AssetAnimationKey.BattleLayer.Body,
                     AssetAnimationKey.BattleEffect.AttackSide.Defend,
-                    Variant: 0),
+                    Variant: 0) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 6, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: 1, SecondTriggerFrame: 0))
             .WithAnimation(
-                new AssetAnimationKey.BattleEffect.Death(UnitDeathAnimation.Human, IsLarge: false),
+                new AssetAnimationKey.BattleEffect.Death(UnitDeathAnimation.Human, IsLarge: false) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 12, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: 6, SecondTriggerFrame: null))
             .Build();
 
@@ -4905,7 +4960,8 @@ public sealed class BattleAnimationStateBuilderTests
             Frozen: false);
 
         BattleRenderState baseState = new(
-            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0),
+            ModId: null,
+            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0) { ModId = null },
             new BattleMarkerConfiguration(0.5, 0.5),
             [leader, summon],
             Placeholders: [],
@@ -4984,7 +5040,8 @@ public sealed class BattleAnimationStateBuilderTests
             Frozen: false);
 
         BattleRenderState baseState = new(
-            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0),
+            ModId: null,
+            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0) { ModId = null },
             new BattleMarkerConfiguration(0.5, 0.5),
             [unit, ally],
             Placeholders: [],
@@ -4997,10 +5054,10 @@ public sealed class BattleAnimationStateBuilderTests
 
         IAssetMetadataProvider assets = new TestMetadataProviderBuilder()
             .WithAnimation(
-                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("DEF"), AssetAnimationKey.BattleUnitPose.Hit, BattleSide.Defender),
+                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("DEF"), AssetAnimationKey.BattleUnitPose.Hit, BattleSide.Defender) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 9, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null))
             .WithAnimation(
-                new AssetAnimationKey.BattleEffect.Death(UnitDeathAnimation.Human, IsLarge: false),
+                new AssetAnimationKey.BattleEffect.Death(UnitDeathAnimation.Human, IsLarge: false) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 12, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: 6, SecondTriggerFrame: null))
             .Build();
 
@@ -5062,7 +5119,8 @@ public sealed class BattleAnimationStateBuilderTests
             Frozen: false);
 
         BattleRenderState baseState = new(
-            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0),
+            ModId: null,
+            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0) { ModId = null },
             new BattleMarkerConfiguration(0.5, 0.5),
             [attacker, defender],
             Placeholders: [],
@@ -5075,7 +5133,7 @@ public sealed class BattleAnimationStateBuilderTests
 
         IAssetMetadataProvider assets = new TestMetadataProviderBuilder()
             .WithAnimation(
-                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker),
+                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 16, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: 7, SecondTriggerFrame: 0))
             .Build();
 
@@ -5150,7 +5208,8 @@ public sealed class BattleAnimationStateBuilderTests
             Frozen: false);
 
         BattleRenderState baseState = new(
-            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0),
+            ModId: null,
+            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0) { ModId = null },
             new BattleMarkerConfiguration(0.5, 0.5),
             [attacker, defender],
             Placeholders: [],
@@ -5163,10 +5222,10 @@ public sealed class BattleAnimationStateBuilderTests
 
         IAssetMetadataProvider assets = new TestMetadataProviderBuilder()
             .WithAnimation(
-                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker),
+                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 16, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: 7, SecondTriggerFrame: 0))
             .WithAnimation(
-                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("DEF"), AssetAnimationKey.BattleUnitPose.Hit, BattleSide.Defender),
+                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("DEF"), AssetAnimationKey.BattleUnitPose.Hit, BattleSide.Defender) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 9, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null))
             .WithAnimation(
                 new AssetAnimationKey.BattleEffect.Attack(
@@ -5174,7 +5233,7 @@ public sealed class BattleAnimationStateBuilderTests
                     AssetAnimationKey.BattleEffect.AttackType.Touch,
                     AssetAnimationKey.BattleLayer.Shadow,
                     AssetAnimationKey.BattleEffect.AttackSide.Defend,
-                    Variant: 0),
+                    Variant: 0) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 8, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null))
             .WithAnimation(
                 new AssetAnimationKey.BattleEffect.Attack(
@@ -5182,7 +5241,7 @@ public sealed class BattleAnimationStateBuilderTests
                     AssetAnimationKey.BattleEffect.AttackType.Touch,
                     AssetAnimationKey.BattleLayer.Body,
                     AssetAnimationKey.BattleEffect.AttackSide.Defend,
-                    Variant: 0),
+                    Variant: 0) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 10, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: 1, SecondTriggerFrame: 0))
             .WithAnimation(
                 new AssetAnimationKey.BattleEffect.Attack(
@@ -5190,7 +5249,7 @@ public sealed class BattleAnimationStateBuilderTests
                     AssetAnimationKey.BattleEffect.AttackType.Touch,
                     AssetAnimationKey.BattleLayer.Aura,
                     AssetAnimationKey.BattleEffect.AttackSide.Both,
-                    Variant: 0),
+                    Variant: 0) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 12, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null))
             .Build();
 
@@ -5262,7 +5321,8 @@ public sealed class BattleAnimationStateBuilderTests
             Frozen: false);
 
         BattleRenderState baseState = new(
-            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0),
+            ModId: null,
+            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0) { ModId = null },
             new BattleMarkerConfiguration(0.5, 0.5),
             [attacker, defender],
             Placeholders: [],
@@ -5275,10 +5335,10 @@ public sealed class BattleAnimationStateBuilderTests
 
         IAssetMetadataProvider assets = new TestMetadataProviderBuilder()
             .WithAnimation(
-                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker),
+                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 16, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: 7, SecondTriggerFrame: 0))
             .WithAnimation(
-                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("DEF"), AssetAnimationKey.BattleUnitPose.Hit, BattleSide.Defender),
+                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("DEF"), AssetAnimationKey.BattleUnitPose.Hit, BattleSide.Defender) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 9, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null))
             .WithAnimation(
                 new AssetAnimationKey.BattleEffect.Attack(
@@ -5286,7 +5346,7 @@ public sealed class BattleAnimationStateBuilderTests
                     AssetAnimationKey.BattleEffect.AttackType.Touch,
                     AssetAnimationKey.BattleLayer.Shadow,
                     AssetAnimationKey.BattleEffect.AttackSide.Defend,
-                    Variant: 0),
+                    Variant: 0) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 8, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null))
             .WithAnimation(
                 new AssetAnimationKey.BattleEffect.Attack(
@@ -5294,7 +5354,7 @@ public sealed class BattleAnimationStateBuilderTests
                     AssetAnimationKey.BattleEffect.AttackType.Touch,
                     AssetAnimationKey.BattleLayer.Shadow,
                     AssetAnimationKey.BattleEffect.AttackSide.Defend,
-                    Variant: 1),
+                    Variant: 1) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 8, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null))
             .WithAnimation(
                 new AssetAnimationKey.BattleEffect.Attack(
@@ -5302,7 +5362,7 @@ public sealed class BattleAnimationStateBuilderTests
                     AssetAnimationKey.BattleEffect.AttackType.Touch,
                     AssetAnimationKey.BattleLayer.Shadow,
                     AssetAnimationKey.BattleEffect.AttackSide.Defend,
-                    Variant: 2),
+                    Variant: 2) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 8, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null))
             .WithAnimation(
                 new AssetAnimationKey.BattleEffect.Attack(
@@ -5310,7 +5370,7 @@ public sealed class BattleAnimationStateBuilderTests
                     AssetAnimationKey.BattleEffect.AttackType.Touch,
                     AssetAnimationKey.BattleLayer.Body,
                     AssetAnimationKey.BattleEffect.AttackSide.Defend,
-                    Variant: 0),
+                    Variant: 0) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 10, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: 1, SecondTriggerFrame: 0))
             .WithAnimation(
                 new AssetAnimationKey.BattleEffect.Attack(
@@ -5318,7 +5378,7 @@ public sealed class BattleAnimationStateBuilderTests
                     AssetAnimationKey.BattleEffect.AttackType.Touch,
                     AssetAnimationKey.BattleLayer.Body,
                     AssetAnimationKey.BattleEffect.AttackSide.Defend,
-                    Variant: 1),
+                    Variant: 1) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 10, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: 1, SecondTriggerFrame: 0))
             .WithAnimation(
                 new AssetAnimationKey.BattleEffect.Attack(
@@ -5326,7 +5386,7 @@ public sealed class BattleAnimationStateBuilderTests
                     AssetAnimationKey.BattleEffect.AttackType.Touch,
                     AssetAnimationKey.BattleLayer.Body,
                     AssetAnimationKey.BattleEffect.AttackSide.Defend,
-                    Variant: 2),
+                    Variant: 2) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 10, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: 1, SecondTriggerFrame: 0))
             .Build();
 
@@ -5389,7 +5449,8 @@ public sealed class BattleAnimationStateBuilderTests
             Frozen: false);
 
         BattleRenderState baseState = new(
-            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0),
+            ModId: null,
+            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0) { ModId = null },
             new BattleMarkerConfiguration(0.5, 0.5),
             [attacker, defender],
             Placeholders: [],
@@ -5402,10 +5463,10 @@ public sealed class BattleAnimationStateBuilderTests
 
         IAssetMetadataProvider assets = new TestMetadataProviderBuilder()
             .WithAnimation(
-                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker),
+                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 16, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: 7, SecondTriggerFrame: 0))
             .WithAnimation(
-                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("DEF"), AssetAnimationKey.BattleUnitPose.Hit, BattleSide.Defender),
+                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("DEF"), AssetAnimationKey.BattleUnitPose.Hit, BattleSide.Defender) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 9, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null))
             .WithAnimation(
                 new AssetAnimationKey.BattleEffect.Attack(
@@ -5413,7 +5474,7 @@ public sealed class BattleAnimationStateBuilderTests
                     AssetAnimationKey.BattleEffect.AttackType.Touch,
                     AssetAnimationKey.BattleLayer.Body,
                     AssetAnimationKey.BattleEffect.AttackSide.Defend,
-                    Variant: 0),
+                    Variant: 0) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 10, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: 1, SecondTriggerFrame: 0))
             .WithAnimation(
                 new AssetAnimationKey.BattleEffect.Attack(
@@ -5421,7 +5482,7 @@ public sealed class BattleAnimationStateBuilderTests
                     AssetAnimationKey.BattleEffect.AttackType.Touch,
                     AssetAnimationKey.BattleLayer.Body,
                     AssetAnimationKey.BattleEffect.AttackSide.Defend,
-                    Variant: 1),
+                    Variant: 1) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 10, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: 1, SecondTriggerFrame: 0))
             .Build();
 
@@ -5483,7 +5544,8 @@ public sealed class BattleAnimationStateBuilderTests
             Frozen: false);
 
         BattleRenderState baseState = new(
-            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0),
+            ModId: null,
+            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0) { ModId = null },
             new BattleMarkerConfiguration(0.5, 0.5),
             [attacker, defender],
             Placeholders: [],
@@ -5496,10 +5558,10 @@ public sealed class BattleAnimationStateBuilderTests
 
         IAssetMetadataProvider assets = new TestMetadataProviderBuilder()
             .WithAnimation(
-                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker),
+                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 16, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: 7, SecondTriggerFrame: 0))
             .WithAnimation(
-                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("DEF"), AssetAnimationKey.BattleUnitPose.Hit, BattleSide.Defender),
+                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("DEF"), AssetAnimationKey.BattleUnitPose.Hit, BattleSide.Defender) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 9, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null))
             .WithAnimation(
                 new AssetAnimationKey.BattleEffect.Attack(
@@ -5507,7 +5569,7 @@ public sealed class BattleAnimationStateBuilderTests
                     AssetAnimationKey.BattleEffect.AttackType.Touch,
                     AssetAnimationKey.BattleLayer.Shadow,
                     AssetAnimationKey.BattleEffect.AttackSide.Defend,
-                    Variant: 0),
+                    Variant: 0) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 8, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null))
             .WithAnimation(
                 new AssetAnimationKey.BattleEffect.Attack(
@@ -5515,7 +5577,7 @@ public sealed class BattleAnimationStateBuilderTests
                     AssetAnimationKey.BattleEffect.AttackType.Touch,
                     AssetAnimationKey.BattleLayer.Body,
                     AssetAnimationKey.BattleEffect.AttackSide.Defend,
-                    Variant: 0),
+                    Variant: 0) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 10, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: 1, SecondTriggerFrame: 0))
             .WithAnimation(
                 new AssetAnimationKey.BattleEffect.Attack(
@@ -5523,7 +5585,7 @@ public sealed class BattleAnimationStateBuilderTests
                     AssetAnimationKey.BattleEffect.AttackType.Touch,
                     AssetAnimationKey.BattleLayer.Body,
                     AssetAnimationKey.BattleEffect.AttackSide.Defend,
-                    Variant: 1),
+                    Variant: 1) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 10, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: 1, SecondTriggerFrame: 0))
             .WithAnimation(
                 new AssetAnimationKey.BattleEffect.Attack(
@@ -5531,7 +5593,7 @@ public sealed class BattleAnimationStateBuilderTests
                     AssetAnimationKey.BattleEffect.AttackType.Touch,
                     AssetAnimationKey.BattleLayer.Body,
                     AssetAnimationKey.BattleEffect.AttackSide.Defend,
-                    Variant: 2),
+                    Variant: 2) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 10, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: 1, SecondTriggerFrame: 0))
             .Build();
 
@@ -5592,7 +5654,8 @@ public sealed class BattleAnimationStateBuilderTests
             Frozen: false);
 
         BattleRenderState baseState = new(
-            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0),
+            ModId: null,
+            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0) { ModId = null },
             new BattleMarkerConfiguration(0.5, 0.5),
             [attacker, defender],
             Placeholders: [],
@@ -5605,10 +5668,10 @@ public sealed class BattleAnimationStateBuilderTests
 
         IAssetMetadataProvider assets = new TestMetadataProviderBuilder()
             .WithAnimation(
-                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker),
+                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 16, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: 7, SecondTriggerFrame: 0))
             .WithAnimation(
-                new AssetAnimationKey.BattleEffect.Blister(),
+                new AssetAnimationKey.BattleEffect.Blister { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 14, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null))
             .Build();
 
@@ -5677,7 +5740,8 @@ public sealed class BattleAnimationStateBuilderTests
             Frozen: false);
 
         BattleRenderState baseState = new(
-            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0),
+            ModId: null,
+            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0) { ModId = null },
             new BattleMarkerConfiguration(0.5, 0.5),
             [attacker, defender],
             Placeholders: [],
@@ -5690,10 +5754,10 @@ public sealed class BattleAnimationStateBuilderTests
 
         IAssetMetadataProvider assets = new TestMetadataProviderBuilder()
             .WithAnimation(
-                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker),
+                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 16, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: 7, SecondTriggerFrame: 0))
             .WithAnimation(
-                new AssetAnimationKey.BattleEffect.Status(AssetAnimationKey.BattleEffect.StatusType.Transform, IsLarge: true),
+                new AssetAnimationKey.BattleEffect.Status(AssetAnimationKey.BattleEffect.StatusType.Transform, IsLarge: true) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 20, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null))
             .Build();
 
@@ -5770,7 +5834,8 @@ public sealed class BattleAnimationStateBuilderTests
             Frozen: false);
 
         BattleRenderState baseState = new(
-            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0),
+            ModId: null,
+            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0) { ModId = null },
             new BattleMarkerConfiguration(0.5, 0.5),
             [attacker, summon],
             Placeholders: [],
@@ -5783,16 +5848,16 @@ public sealed class BattleAnimationStateBuilderTests
 
         IAssetMetadataProvider assets = new TestMetadataProviderBuilder()
             .WithAnimation(
-                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker),
+                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 16, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: 7, SecondTriggerFrame: 0))
             .WithAnimation(
-                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("IMP"), AssetAnimationKey.BattleUnitPose.Hit, BattleSide.Defender),
+                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("IMP"), AssetAnimationKey.BattleUnitPose.Hit, BattleSide.Defender) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 9, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null))
             .WithAnimation(
-                new AssetAnimationKey.BattleEffect.Death(UnitDeathAnimation.Heretic, IsLarge: false),
+                new AssetAnimationKey.BattleEffect.Death(UnitDeathAnimation.Heretic, IsLarge: false) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 12, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: 6, SecondTriggerFrame: null))
             .WithAnimation(
-                new AssetAnimationKey.BattleEffect.Status(AssetAnimationKey.BattleEffect.StatusType.Unsummon, IsLarge: false),
+                new AssetAnimationKey.BattleEffect.Status(AssetAnimationKey.BattleEffect.StatusType.Unsummon, IsLarge: false) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 16, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null))
             .Build();
 
@@ -5846,7 +5911,8 @@ public sealed class BattleAnimationStateBuilderTests
             Frozen: false);
 
         BattleRenderState baseState = new(
-            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0),
+            ModId: null,
+            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0) { ModId = null },
             new BattleMarkerConfiguration(0.5, 0.5),
             [summon],
             Placeholders: [],
@@ -5859,7 +5925,7 @@ public sealed class BattleAnimationStateBuilderTests
 
         IAssetMetadataProvider assets = new TestMetadataProviderBuilder()
             .WithAnimation(
-                new AssetAnimationKey.BattleEffect.Status(AssetAnimationKey.BattleEffect.StatusType.Unsummon, IsLarge: false),
+                new AssetAnimationKey.BattleEffect.Status(AssetAnimationKey.BattleEffect.StatusType.Unsummon, IsLarge: false) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 16, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null))
             .Build();
 
@@ -5932,7 +5998,8 @@ public sealed class BattleAnimationStateBuilderTests
             Frozen: false);
 
         BattleRenderState baseState = new(
-            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0),
+            ModId: null,
+            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0) { ModId = null },
             new BattleMarkerConfiguration(0.5, 0.5),
             [attacker, firstDefender, secondDefender],
             Placeholders: [],
@@ -5945,10 +6012,10 @@ public sealed class BattleAnimationStateBuilderTests
 
         IAssetMetadataProvider assets = new TestMetadataProviderBuilder()
             .WithAnimation(
-                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker),
+                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 16, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: 7, SecondTriggerFrame: 0))
             .WithAnimation(
-                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("DEF"), AssetAnimationKey.BattleUnitPose.Hit, BattleSide.Defender),
+                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("DEF"), AssetAnimationKey.BattleUnitPose.Hit, BattleSide.Defender) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 9, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null))
             .WithAnimation(
                 new AssetAnimationKey.BattleEffect.Attack(
@@ -5956,7 +6023,7 @@ public sealed class BattleAnimationStateBuilderTests
                     AssetAnimationKey.BattleEffect.AttackType.Hit,
                     AssetAnimationKey.BattleLayer.Body,
                     AssetAnimationKey.BattleEffect.AttackSide.Both,
-                    Variant: 0),
+                    Variant: 0) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 20, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: 5, SecondTriggerFrame: 0))
             .Build();
 
@@ -6049,7 +6116,8 @@ public sealed class BattleAnimationStateBuilderTests
             Frozen: false);
 
         BattleRenderState baseState = new(
-            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0),
+            ModId: null,
+            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0) { ModId = null },
             new BattleMarkerConfiguration(0.5, 0.5),
             [attacker, firstDefender, secondDefender],
             Placeholders: [],
@@ -6062,10 +6130,10 @@ public sealed class BattleAnimationStateBuilderTests
 
         IAssetMetadataProvider assets = new TestMetadataProviderBuilder()
             .WithAnimation(
-                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker),
+                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 16, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: 7, SecondTriggerFrame: 0))
             .WithAnimation(
-                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("DEF"), AssetAnimationKey.BattleUnitPose.Hit, BattleSide.Defender),
+                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("DEF"), AssetAnimationKey.BattleUnitPose.Hit, BattleSide.Defender) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 9, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null))
             .WithAnimation(
                 new AssetAnimationKey.BattleEffect.Attack(
@@ -6073,7 +6141,7 @@ public sealed class BattleAnimationStateBuilderTests
                     AssetAnimationKey.BattleEffect.AttackType.Hit,
                     AssetAnimationKey.BattleLayer.Body,
                     AssetAnimationKey.BattleEffect.AttackSide.Defend,
-                    Variant: 0),
+                    Variant: 0) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 20, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: 5, SecondTriggerFrame: 0))
             .WithAnimation(
                 new AssetAnimationKey.BattleEffect.Attack(
@@ -6081,7 +6149,7 @@ public sealed class BattleAnimationStateBuilderTests
                     AssetAnimationKey.BattleEffect.AttackType.Touch,
                     AssetAnimationKey.BattleLayer.Body,
                     AssetAnimationKey.BattleEffect.AttackSide.Defend,
-                    Variant: 0),
+                    Variant: 0) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 10, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: 1, SecondTriggerFrame: 0))
             .Build();
 
@@ -6160,7 +6228,8 @@ public sealed class BattleAnimationStateBuilderTests
             Frozen: false);
 
         BattleRenderState baseState = new(
-            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0),
+            ModId: null,
+            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0) { ModId = null },
             new BattleMarkerConfiguration(0.5, 0.5),
             [attacker, defender],
             Placeholders: [],
@@ -6173,7 +6242,7 @@ public sealed class BattleAnimationStateBuilderTests
 
         IAssetMetadataProvider assets = new TestMetadataProviderBuilder()
             .WithAnimation(
-                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker),
+                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 16, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: 7, SecondTriggerFrame: 0))
             .Build();
 
@@ -6240,7 +6309,8 @@ public sealed class BattleAnimationStateBuilderTests
             Frozen: false);
 
         BattleRenderState baseState = new(
-            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0),
+            ModId: null,
+            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0) { ModId = null },
             new BattleMarkerConfiguration(0.5, 0.5),
             [attacker, defender],
             Placeholders: [],
@@ -6253,7 +6323,7 @@ public sealed class BattleAnimationStateBuilderTests
 
         IAssetMetadataProvider assets = new TestMetadataProviderBuilder()
             .WithAnimation(
-                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker),
+                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 16, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: 7, SecondTriggerFrame: 0))
             .Build();
 
@@ -6319,7 +6389,8 @@ public sealed class BattleAnimationStateBuilderTests
             Frozen: false);
 
         BattleRenderState baseState = new(
-            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0),
+            ModId: null,
+            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0) { ModId = null },
             new BattleMarkerConfiguration(0.5, 0.5),
             [attacker, defender],
             Placeholders: [],
@@ -6332,12 +6403,12 @@ public sealed class BattleAnimationStateBuilderTests
 
         IAssetMetadataProvider assets = new TestMetadataProviderBuilder()
             .WithAnimation(
-                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker),
+                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 25, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: 3, SecondTriggerFrame: 18))
             .WithAnimation(
-                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("DEF"), AssetAnimationKey.BattleUnitPose.Hit, BattleSide.Defender),
+                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("DEF"), AssetAnimationKey.BattleUnitPose.Hit, BattleSide.Defender) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 10, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null))
-            .WithSound(new AssetSoundKey.BattleUnitAttack(new UnitDefinitionId("ATK"), Variant: 0), new AssetSoundMetadata(AnimationFrame: 0, StartTime: null))
+            .WithSound(new AssetSoundKey.BattleUnitAttack(new UnitDefinitionId("ATK"), Variant: 0) { ModId = null }, new AssetSoundMetadata(AnimationFrame: 0, StartTime: null))
             .Build();
 
         IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()
@@ -6403,7 +6474,8 @@ public sealed class BattleAnimationStateBuilderTests
             Frozen: false);
 
         BattleRenderState baseState = new(
-            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0),
+            ModId: null,
+            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0) { ModId = null },
             new BattleMarkerConfiguration(0.5, 0.5),
             [attacker, defender],
             Placeholders: [],
@@ -6416,13 +6488,13 @@ public sealed class BattleAnimationStateBuilderTests
 
         IAssetMetadataProvider assets = new TestMetadataProviderBuilder()
             .WithAnimation(
-                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker),
+                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 16, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: 7, SecondTriggerFrame: 0))
             .WithAnimation(
-                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("DEF"), AssetAnimationKey.BattleUnitPose.Hit, BattleSide.Defender),
+                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("DEF"), AssetAnimationKey.BattleUnitPose.Hit, BattleSide.Defender) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 9, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null))
             .WithAnimation(
-                new AssetAnimationKey.BattleEffect.Death(UnitDeathAnimation.Human, IsLarge: false),
+                new AssetAnimationKey.BattleEffect.Death(UnitDeathAnimation.Human, IsLarge: false) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 12, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: 6, SecondTriggerFrame: null))
             .Build();
 
@@ -6486,7 +6558,8 @@ public sealed class BattleAnimationStateBuilderTests
             Frozen: false);
 
         BattleRenderState baseState = new(
-            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0),
+            ModId: null,
+            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0) { ModId = null },
             new BattleMarkerConfiguration(0.5, 0.5),
             [attacker, defender],
             Placeholders: [],
@@ -6499,10 +6572,10 @@ public sealed class BattleAnimationStateBuilderTests
 
         IAssetMetadataProvider assets = new TestMetadataProviderBuilder()
             .WithAnimation(
-                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker),
+                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 16, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: 7, SecondTriggerFrame: 0))
             .WithAnimation(
-                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("DEF"), AssetAnimationKey.BattleUnitPose.Hit, BattleSide.Defender),
+                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("DEF"), AssetAnimationKey.BattleUnitPose.Hit, BattleSide.Defender) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 9, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null))
             .Build();
 
@@ -6565,7 +6638,8 @@ public sealed class BattleAnimationStateBuilderTests
             Frozen: false);
 
         BattleRenderState baseState = new(
-            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0),
+            ModId: null,
+            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0) { ModId = null },
             new BattleMarkerConfiguration(0.5, 0.5),
             [attacker, defender],
             Placeholders: [],
@@ -6578,12 +6652,12 @@ public sealed class BattleAnimationStateBuilderTests
 
         IAssetMetadataProvider assets = new TestMetadataProviderBuilder()
             .WithAnimation(
-                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker),
+                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 16, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: 2, SecondTriggerFrame: 0))
             .WithAnimation(
-                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("DEF"), AssetAnimationKey.BattleUnitPose.Hit, BattleSide.Defender),
+                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("DEF"), AssetAnimationKey.BattleUnitPose.Hit, BattleSide.Defender) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 9, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null))
-            .WithSound(new AssetSoundKey.BattleUnitAttack(new UnitDefinitionId("ATK"), Variant: 0), new AssetSoundMetadata(AnimationFrame: 6, StartTime: null))
+            .WithSound(new AssetSoundKey.BattleUnitAttack(new UnitDefinitionId("ATK"), Variant: 0) { ModId = null }, new AssetSoundMetadata(AnimationFrame: 6, StartTime: null))
             .Build();
 
         IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()
@@ -6645,7 +6719,8 @@ public sealed class BattleAnimationStateBuilderTests
             Frozen: false);
 
         BattleRenderState baseState = new(
-            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0),
+            ModId: null,
+            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0) { ModId = null },
             new BattleMarkerConfiguration(0.5, 0.5),
             [attacker, defender],
             Placeholders: [],
@@ -6658,12 +6733,12 @@ public sealed class BattleAnimationStateBuilderTests
 
         IAssetMetadataProvider assets = new TestMetadataProviderBuilder()
             .WithAnimation(
-                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker),
+                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 25, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: 3, SecondTriggerFrame: 18))
             .WithAnimation(
-                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("DEF"), AssetAnimationKey.BattleUnitPose.Hit, BattleSide.Defender),
+                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("DEF"), AssetAnimationKey.BattleUnitPose.Hit, BattleSide.Defender) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 10, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null))
-            .WithSound(new AssetSoundKey.BattleUnitAttack(new UnitDefinitionId("ATK"), Variant: 0), new AssetSoundMetadata(AnimationFrame: 0, StartTime: null))
+            .WithSound(new AssetSoundKey.BattleUnitAttack(new UnitDefinitionId("ATK"), Variant: 0) { ModId = null }, new AssetSoundMetadata(AnimationFrame: 0, StartTime: null))
             .Build();
 
         IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()
@@ -6726,7 +6801,8 @@ public sealed class BattleAnimationStateBuilderTests
             Frozen: false);
 
         BattleRenderState baseState = new(
-            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0),
+            ModId: null,
+            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0) { ModId = null },
             new BattleMarkerConfiguration(0.5, 0.5),
             [attacker, defender],
             Placeholders: [],
@@ -6739,12 +6815,12 @@ public sealed class BattleAnimationStateBuilderTests
 
         IAssetMetadataProvider assets = new TestMetadataProviderBuilder()
             .WithAnimation(
-                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker),
+                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 25, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: 3, SecondTriggerFrame: 8))
             .WithAnimation(
-                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("DEF"), AssetAnimationKey.BattleUnitPose.Hit, BattleSide.Defender),
+                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("DEF"), AssetAnimationKey.BattleUnitPose.Hit, BattleSide.Defender) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 10, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null))
-            .WithSound(new AssetSoundKey.BattleUnitAttack(new UnitDefinitionId("ATK"), Variant: 0), new AssetSoundMetadata(AnimationFrame: 0, StartTime: null))
+            .WithSound(new AssetSoundKey.BattleUnitAttack(new UnitDefinitionId("ATK"), Variant: 0) { ModId = null }, new AssetSoundMetadata(AnimationFrame: 0, StartTime: null))
             .Build();
 
         IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()
@@ -6813,7 +6889,8 @@ public sealed class BattleAnimationStateBuilderTests
             Frozen: false);
 
         BattleRenderState baseState = new(
-            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0),
+            ModId: null,
+            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0) { ModId = null },
             new BattleMarkerConfiguration(0.5, 0.5),
             [attacker, defender],
             Placeholders: [],
@@ -6826,10 +6903,10 @@ public sealed class BattleAnimationStateBuilderTests
 
         IAssetMetadataProvider assets = new TestMetadataProviderBuilder()
             .WithAnimation(
-                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker),
+                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 16, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: 7, SecondTriggerFrame: 0))
             .WithAnimation(
-                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("DEF"), AssetAnimationKey.BattleUnitPose.Hit, BattleSide.Defender),
+                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("DEF"), AssetAnimationKey.BattleUnitPose.Hit, BattleSide.Defender) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 9, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null))
             .Build();
 
@@ -6893,7 +6970,8 @@ public sealed class BattleAnimationStateBuilderTests
             Frozen: false);
 
         BattleRenderState baseState = new(
-            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0),
+            ModId: null,
+            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0) { ModId = null },
             new BattleMarkerConfiguration(0.5, 0.5),
             [attacker, defender],
             Placeholders: [],
@@ -6906,10 +6984,10 @@ public sealed class BattleAnimationStateBuilderTests
 
         IAssetMetadataProvider assets = new TestMetadataProviderBuilder()
             .WithAnimation(
-                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker),
+                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 16, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: 7, SecondTriggerFrame: 0))
             .WithAnimation(
-                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("DEF"), AssetAnimationKey.BattleUnitPose.Hit, BattleSide.Defender),
+                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("DEF"), AssetAnimationKey.BattleUnitPose.Hit, BattleSide.Defender) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 9, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null))
             .Build();
 
@@ -6972,7 +7050,8 @@ public sealed class BattleAnimationStateBuilderTests
             Frozen: false);
 
         BattleRenderState baseState = new(
-            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0),
+            ModId: null,
+            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0) { ModId = null },
             new BattleMarkerConfiguration(0.5, 0.5),
             [attacker, defender],
             Placeholders: [],
@@ -6985,10 +7064,10 @@ public sealed class BattleAnimationStateBuilderTests
 
         IAssetMetadataProvider assets = new TestMetadataProviderBuilder()
             .WithAnimation(
-                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker),
+                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 16, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: 7, SecondTriggerFrame: 0))
             .WithAnimation(
-                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("DEF"), AssetAnimationKey.BattleUnitPose.Hit, BattleSide.Defender),
+                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("DEF"), AssetAnimationKey.BattleUnitPose.Hit, BattleSide.Defender) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 9, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null))
             .Build();
 
@@ -7049,7 +7128,8 @@ public sealed class BattleAnimationStateBuilderTests
             Frozen: false);
 
         BattleRenderState baseState = new(
-            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0),
+            ModId: null,
+            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0) { ModId = null },
             new BattleMarkerConfiguration(0.5, 0.5),
             [attacker, defender],
             Placeholders: [],
@@ -7062,10 +7142,10 @@ public sealed class BattleAnimationStateBuilderTests
 
         IAssetMetadataProvider assets = new TestMetadataProviderBuilder()
             .WithAnimation(
-                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker),
+                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 16, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: 7, SecondTriggerFrame: 0))
             .WithAnimation(
-                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("DEF"), AssetAnimationKey.BattleUnitPose.Hit, BattleSide.Defender),
+                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("DEF"), AssetAnimationKey.BattleUnitPose.Hit, BattleSide.Defender) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 9, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null))
             .Build();
 
@@ -7129,7 +7209,8 @@ public sealed class BattleAnimationStateBuilderTests
             Frozen: false);
 
         BattleRenderState baseState = new(
-            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0),
+            ModId: null,
+            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0) { ModId = null },
             new BattleMarkerConfiguration(0.5, 0.5),
             [attacker, defender],
             Placeholders: [],
@@ -7142,7 +7223,7 @@ public sealed class BattleAnimationStateBuilderTests
 
         IAssetMetadataProvider assets = new TestMetadataProviderBuilder()
             .WithAnimation(
-                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker),
+                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 16, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: 7, SecondTriggerFrame: 0))
             .Build();
 
@@ -7202,7 +7283,8 @@ public sealed class BattleAnimationStateBuilderTests
             Frozen: false);
 
         BattleRenderState baseState = new(
-            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0),
+            ModId: null,
+            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0) { ModId = null },
             new BattleMarkerConfiguration(0.5, 0.5),
             [attacker, defender],
             Placeholders: [],
@@ -7215,12 +7297,12 @@ public sealed class BattleAnimationStateBuilderTests
 
         IAssetMetadataProvider assets = new TestMetadataProviderBuilder()
             .WithAnimation(
-                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker),
+                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 16, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: 2, SecondTriggerFrame: 0))
             .WithAnimation(
-                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("DEF"), AssetAnimationKey.BattleUnitPose.Hit, BattleSide.Defender),
+                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("DEF"), AssetAnimationKey.BattleUnitPose.Hit, BattleSide.Defender) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 9, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null))
-            .WithSound(new AssetSoundKey.BattleUnitAttack(new UnitDefinitionId("ATK"), Variant: 0), new AssetSoundMetadata(AnimationFrame: 6, StartTime: null))
+            .WithSound(new AssetSoundKey.BattleUnitAttack(new UnitDefinitionId("ATK"), Variant: 0) { ModId = null }, new AssetSoundMetadata(AnimationFrame: 6, StartTime: null))
             .Build();
 
         IReadOnlyList<BattleEvent> events =
@@ -7320,7 +7402,8 @@ public sealed class BattleAnimationStateBuilderTests
             Frozen: false);
 
         BattleRenderState baseState = new(
-            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0),
+            ModId: null,
+            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0) { ModId = null },
             new BattleMarkerConfiguration(0.5, 0.5),
             [attacker, defender, neighbor],
             Placeholders: [],
@@ -7333,10 +7416,10 @@ public sealed class BattleAnimationStateBuilderTests
 
         IAssetMetadataProvider assets = new TestMetadataProviderBuilder()
             .WithAnimation(
-                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker),
+                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 16, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: 7, SecondTriggerFrame: 0))
             .WithAnimation(
-                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("DEF"), AssetAnimationKey.BattleUnitPose.Hit, BattleSide.Defender),
+                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("DEF"), AssetAnimationKey.BattleUnitPose.Hit, BattleSide.Defender) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 9, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null))
             .Build();
 
@@ -7429,7 +7512,8 @@ public sealed class BattleAnimationStateBuilderTests
             Frozen: false);
 
         BattleRenderState baseState = new(
-            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0),
+            ModId: null,
+            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0) { ModId = null },
             new BattleMarkerConfiguration(0.5, 0.5),
             [attacker, defender],
             Placeholders: [],
@@ -7442,10 +7526,10 @@ public sealed class BattleAnimationStateBuilderTests
 
         IAssetMetadataProvider assets = new TestMetadataProviderBuilder()
             .WithAnimation(
-                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker),
+                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 16, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: 7, SecondTriggerFrame: 0))
             .WithAnimation(
-                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("DEF"), AssetAnimationKey.BattleUnitPose.Hit, BattleSide.Defender),
+                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("DEF"), AssetAnimationKey.BattleUnitPose.Hit, BattleSide.Defender) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 9, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null))
             .Build();
 
@@ -7508,7 +7592,8 @@ public sealed class BattleAnimationStateBuilderTests
             Frozen: false);
 
         BattleRenderState baseState = new(
-            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0),
+            ModId: null,
+            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0) { ModId = null },
             new BattleMarkerConfiguration(0.5, 0.5),
             [attacker, defender],
             Placeholders: [],
@@ -7521,10 +7606,10 @@ public sealed class BattleAnimationStateBuilderTests
 
         IAssetMetadataProvider assets = new TestMetadataProviderBuilder()
             .WithAnimation(
-                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker),
+                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 16, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: 7, SecondTriggerFrame: 0))
             .WithAnimation(
-                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("DEF"), AssetAnimationKey.BattleUnitPose.Hit, BattleSide.Defender),
+                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("DEF"), AssetAnimationKey.BattleUnitPose.Hit, BattleSide.Defender) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 9, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null))
             .Build();
 
@@ -7585,7 +7670,8 @@ public sealed class BattleAnimationStateBuilderTests
             Frozen: false);
 
         BattleRenderState baseState = new(
-            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0),
+            ModId: null,
+            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0) { ModId = null },
             new BattleMarkerConfiguration(0.5, 0.5),
             [leader, ally],
             Placeholders: [],
@@ -7598,7 +7684,7 @@ public sealed class BattleAnimationStateBuilderTests
 
         IAssetMetadataProvider assets = new TestMetadataProviderBuilder()
             .WithAnimation(
-                new AssetAnimationKey.BattleEffect.Item(AssetAnimationKey.BattleEffect.ItemType.Potion),
+                new AssetAnimationKey.BattleEffect.Item(AssetAnimationKey.BattleEffect.ItemType.Potion) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 31, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null))
             .WithAnimation(
                 new AssetAnimationKey.BattleEffect.Attack(
@@ -7606,7 +7692,7 @@ public sealed class BattleAnimationStateBuilderTests
                     AssetAnimationKey.BattleEffect.AttackType.Touch,
                     AssetAnimationKey.BattleLayer.Body,
                     AssetAnimationKey.BattleEffect.AttackSide.Attack,
-                    Variant: 0),
+                    Variant: 0) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 12, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: 2, SecondTriggerFrame: 0))
             .Build();
 
@@ -7675,7 +7761,8 @@ public sealed class BattleAnimationStateBuilderTests
             Frozen: false);
 
         BattleRenderState baseState = new(
-            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0),
+            ModId: null,
+            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0) { ModId = null },
             new BattleMarkerConfiguration(0.5, 0.5),
             [attacker, defender],
             Placeholders: [],
@@ -7688,10 +7775,10 @@ public sealed class BattleAnimationStateBuilderTests
 
         IAssetMetadataProvider assets = new TestMetadataProviderBuilder()
             .WithAnimation(
-                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker),
+                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 16, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: 7, SecondTriggerFrame: 0))
             .WithAnimation(
-                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("DEF"), AssetAnimationKey.BattleUnitPose.Hit, BattleSide.Defender),
+                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("DEF"), AssetAnimationKey.BattleUnitPose.Hit, BattleSide.Defender) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 9, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null))
             .Build();
 
@@ -7788,7 +7875,8 @@ public sealed class BattleAnimationStateBuilderTests
             Frozen: false);
 
         BattleRenderState baseState = new(
-            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0),
+            ModId: null,
+            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0) { ModId = null },
             new BattleMarkerConfiguration(0.5, 0.5),
             [attacker, defender, neighbor],
             Placeholders: [],
@@ -7801,13 +7889,13 @@ public sealed class BattleAnimationStateBuilderTests
 
         IAssetMetadataProvider assets = new TestMetadataProviderBuilder()
             .WithAnimation(
-                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker),
+                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 16, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: 7, SecondTriggerFrame: 0))
             .WithAnimation(
-                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("DEF"), AssetAnimationKey.BattleUnitPose.Hit, BattleSide.Defender),
+                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("DEF"), AssetAnimationKey.BattleUnitPose.Hit, BattleSide.Defender) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 9, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null))
             .WithAnimation(
-                new AssetAnimationKey.BattleEffect.Heal(),
+                new AssetAnimationKey.BattleEffect.Heal { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 14, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null))
             .Build();
 
@@ -7874,7 +7962,8 @@ public sealed class BattleAnimationStateBuilderTests
             Frozen: false);
 
         BattleRenderState baseState = new(
-            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0),
+            ModId: null,
+            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0) { ModId = null },
             new BattleMarkerConfiguration(0.5, 0.5),
             [squire],
             Placeholders: [],
@@ -7887,7 +7976,7 @@ public sealed class BattleAnimationStateBuilderTests
 
         IAssetMetadataProvider assets = new TestMetadataProviderBuilder()
             .WithAnimation(
-                new AssetAnimationKey.BattleEffect.LevelUp(WorldRace.Human, IsLarge: false),
+                new AssetAnimationKey.BattleEffect.LevelUp(WorldRace.Human, IsLarge: false) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 20, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null))
             .Build();
 
@@ -7962,7 +8051,8 @@ public sealed class BattleAnimationStateBuilderTests
             Frozen: false);
 
         BattleRenderState baseState = new(
-            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0),
+            ModId: null,
+            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0) { ModId = null },
             new BattleMarkerConfiguration(0.5, 0.5),
             [squire, archer, acolyte],
             Placeholders: [],
@@ -7975,7 +8065,7 @@ public sealed class BattleAnimationStateBuilderTests
 
         IAssetMetadataProvider assets = new TestMetadataProviderBuilder()
             .WithAnimation(
-                new AssetAnimationKey.BattleEffect.LevelUp(WorldRace.Human, IsLarge: false),
+                new AssetAnimationKey.BattleEffect.LevelUp(WorldRace.Human, IsLarge: false) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 20, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null))
             .Build();
 
@@ -8059,7 +8149,8 @@ public sealed class BattleAnimationStateBuilderTests
             Frozen: false);
 
         BattleRenderState baseState = new(
-            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0),
+            ModId: null,
+            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0) { ModId = null },
             new BattleMarkerConfiguration(0.5, 0.5),
             [healer, ally, secondAlly],
             Placeholders: [],
@@ -8072,7 +8163,7 @@ public sealed class BattleAnimationStateBuilderTests
 
         IAssetMetadataProvider assets = new TestMetadataProviderBuilder()
             .WithAnimation(
-                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker),
+                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 16, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: 7, SecondTriggerFrame: 0))
             .Build();
 
@@ -8140,7 +8231,8 @@ public sealed class BattleAnimationStateBuilderTests
             Frozen: false);
 
         BattleRenderState baseState = new(
-            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0),
+            ModId: null,
+            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0) { ModId = null },
             new BattleMarkerConfiguration(0.5, 0.5),
             [attacker, defender],
             Placeholders: [],
@@ -8153,13 +8245,13 @@ public sealed class BattleAnimationStateBuilderTests
 
         IAssetMetadataProvider assets = new TestMetadataProviderBuilder()
             .WithAnimation(
-                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker),
+                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 16, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: 7, SecondTriggerFrame: 0))
             .WithAnimation(
-                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("DEF"), AssetAnimationKey.BattleUnitPose.Hit, BattleSide.Defender),
+                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("DEF"), AssetAnimationKey.BattleUnitPose.Hit, BattleSide.Defender) { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 9, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null))
             .WithAnimation(
-                new AssetAnimationKey.BattleEffect.Heal(),
+                new AssetAnimationKey.BattleEffect.Heal { ModId = null },
                 new AssetAnimationMetadata(FrameCount: 14, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null))
             .Build();
 

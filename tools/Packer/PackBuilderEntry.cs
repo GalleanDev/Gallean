@@ -17,5 +17,5 @@ internal closed record PackBuilderEntry(AssetKey Key, bool Required)
         : PackBuilderEntry(BackgroundKey, Required: true);
 
     public sealed record BackgroundOverlay(AssetSpriteKey.BattleBackground BackgroundKey, int Layer)
-        : PackBuilderEntry(new AssetAnimationKey.BattleBackgroundOverlay(BackgroundKey.Location, BackgroundKey.Variant, Layer), false);
+        : PackBuilderEntry(new AssetAnimationKey.BattleBackgroundOverlay(BackgroundKey.Location, BackgroundKey.Variant, Layer) { ModId = null }, false);
 }

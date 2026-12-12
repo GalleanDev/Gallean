@@ -14,8 +14,8 @@ internal sealed class GameBattleSource(
     {
         for (int variant = 0; variant < AssetSpriteKey.BattleCorpse.VariantCount; variant++)
         {
-            AssetSpriteKey.BattleCorpse small = new(IsLarge: false, variant);
-            AssetSpriteKey.BattleCorpse large = new(IsLarge: true, variant);
+            AssetSpriteKey.BattleCorpse small = new(IsLarge: false, variant) { ModId = null };
+            AssetSpriteKey.BattleCorpse large = new(IsLarge: true, variant) { ModId = null };
 
             yield return RequiredSprite(small, source => source.Battle.GetCorpse(small.IsLarge, small.Variant));
             yield return RequiredSprite(large, source => source.Battle.GetCorpse(large.IsLarge, large.Variant));
@@ -24,29 +24,29 @@ internal sealed class GameBattleSource(
         foreach (UnitDeathAnimation animation in Enum.GetValues<UnitDeathAnimation>())
         {
             yield return RequiredAnimation(
-                new AssetAnimationKey.BattleEffect.Death(animation, IsLarge: false),
+                new AssetAnimationKey.BattleEffect.Death(animation, IsLarge: false) { ModId = null },
                 source => source.Battle.GetDeathEffect(animation, isLarge: false));
 
             yield return OptionalAnimation(
-                new AssetAnimationKey.BattleEffect.Death(animation, IsLarge: true),
+                new AssetAnimationKey.BattleEffect.Death(animation, IsLarge: true) { ModId = null },
                 source => source.Battle.GetDeathEffect(animation, isLarge: true));
         }
 
         foreach (WorldRace race in Enum.GetValues<WorldRace>())
         {
             yield return RequiredAnimation(
-                new AssetAnimationKey.BattleEffect.LevelUp(race, IsLarge: false),
+                new AssetAnimationKey.BattleEffect.LevelUp(race, IsLarge: false) { ModId = null },
                 source => AnimationOperations.TryCreate(source.Battle.GetLevelUpEffectFrames(race, isLarge: false)));
 
             yield return RequiredAnimation(
-                new AssetAnimationKey.BattleEffect.LevelUp(race, IsLarge: true),
+                new AssetAnimationKey.BattleEffect.LevelUp(race, IsLarge: true) { ModId = null },
                 source => AnimationOperations.TryCreate(source.Battle.GetLevelUpEffectFrames(race, isLarge: true)));
         }
 
         foreach (AssetAnimationKey.BattleEffect.StatusType type in Enum.GetValues<AssetAnimationKey.BattleEffect.StatusType>())
         {
-            AssetAnimationKey.BattleEffect.Status small = new(type, IsLarge: false);
-            AssetAnimationKey.BattleEffect.Status large = new(type, IsLarge: true);
+            AssetAnimationKey.BattleEffect.Status small = new(type, IsLarge: false) { ModId = null };
+            AssetAnimationKey.BattleEffect.Status large = new(type, IsLarge: true) { ModId = null };
 
             yield return RequiredAnimation(
                 small,
@@ -58,16 +58,16 @@ internal sealed class GameBattleSource(
         }
 
         yield return RequiredAnimation(
-            new AssetAnimationKey.BattleEffect.Heal(),
+            new AssetAnimationKey.BattleEffect.Heal { ModId = null },
             source => AnimationOperations.TryCreate(source.Battle.GetHealEffectFrames()));
 
         yield return RequiredAnimation(
-            new AssetAnimationKey.BattleEffect.Blister(),
+            new AssetAnimationKey.BattleEffect.Blister { ModId = null },
             source => AnimationOperations.TryCreate(source.Battle.GetBlisterEffectFrames()));
 
         foreach (AssetAnimationKey.BattleEffect.ItemType type in Enum.GetValues<AssetAnimationKey.BattleEffect.ItemType>())
         {
-            AssetAnimationKey.BattleEffect.Item item = new(type);
+            AssetAnimationKey.BattleEffect.Item item = new(type) { ModId = null };
 
             yield return RequiredAnimation(
                 item,
@@ -80,9 +80,9 @@ internal sealed class GameBattleSource(
             {
                 foreach (AssetAnimationKey.BattleUnitPose pose in Enum.GetValues<AssetAnimationKey.BattleUnitPose>())
                 {
-                    AssetAnimationKey.BattleUnit unit = new(unitId, pose, side);
-                    AssetAnimationKey.BattleUnitShadow shadow = new(unitId, pose, side);
-                    AssetAnimationKey.BattleUnitAura aura = new(unitId, pose, side);
+                    AssetAnimationKey.BattleUnit unit = new(unitId, pose, side) { ModId = null };
+                    AssetAnimationKey.BattleUnitShadow shadow = new(unitId, pose, side) { ModId = null };
+                    AssetAnimationKey.BattleUnitAura aura = new(unitId, pose, side) { ModId = null };
 
                     yield return RequiredAnimation(
                         unit,
@@ -106,7 +106,7 @@ internal sealed class GameBattleSource(
                     {
                         for (int variant = 0; variant < AssetAnimationKey.BattleEffect.Attack.VariantCount; variant++)
                         {
-                            AssetAnimationKey.BattleEffect.Attack key = new(unitId, effectType, effectLayer, effectSide, variant);
+                            AssetAnimationKey.BattleEffect.Attack key = new(unitId, effectType, effectLayer, effectSide, variant) { ModId = null };
 
                             yield return OptionalAnimation(
                                 key,

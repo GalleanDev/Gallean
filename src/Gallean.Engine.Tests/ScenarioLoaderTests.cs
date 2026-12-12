@@ -81,7 +81,7 @@ public sealed class ScenarioLoaderTests
         globalDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
         scenarioDb = ScenarioDatabaseLoader.Load(GameDataCommon.Path);
         campaignDb = CampaignDatabaseLoader.Load(GameDataCommon.Path);
-        definitions = new GameDefinitionProvider(globalDb);
+        definitions = new GameDefinitionProvider(globalDb, modId: null);
     }
 
     private static IReadOnlyList<string> FormatRaceLeaders(WorldState state, IGameDefinitionProvider definitions)

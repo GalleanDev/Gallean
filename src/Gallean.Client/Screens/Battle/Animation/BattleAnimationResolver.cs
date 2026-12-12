@@ -2,7 +2,7 @@ using Gallean.Engine;
 
 namespace Gallean.Client;
 
-internal sealed class BattleAnimationResolver(IAssetMetadataProvider assets)
+internal sealed class BattleAnimationResolver(IAssetMetadataProvider assets, ModId? modId)
 {
     public IReadOnlyList<AssetAnimationKey.BattleEffect.Attack> ResolveAttackLayers(
         UnitDefinitionId attackerId,
@@ -44,7 +44,7 @@ internal sealed class BattleAnimationResolver(IAssetMetadataProvider assets)
 
     public AssetAnimationKey.BattleEffect.Death ResolveDeath(UnitDeathAnimation animation, bool isLarge)
     {
-        AssetAnimationKey.BattleEffect.Death key = new(animation, isLarge);
+        AssetAnimationKey.BattleEffect.Death key = new(animation, isLarge) { ModId = modId };
 
         if (assets.GetOptionalAnimationMetadata(key) is not null)
         {
@@ -52,7 +52,7 @@ internal sealed class BattleAnimationResolver(IAssetMetadataProvider assets)
         }
         else
         {
-            return new AssetAnimationKey.BattleEffect.Death(animation, IsLarge: false);
+            return new AssetAnimationKey.BattleEffect.Death(animation, IsLarge: false) { ModId = modId };
         }
     }
 
@@ -60,7 +60,7 @@ internal sealed class BattleAnimationResolver(IAssetMetadataProvider assets)
     {
         if (GetItemType(category) is { } type)
         {
-            return new AssetAnimationKey.BattleEffect.Item(type);
+            return new AssetAnimationKey.BattleEffect.Item(type) { ModId = modId };
         }
         else
         {
@@ -72,7 +72,7 @@ internal sealed class BattleAnimationResolver(IAssetMetadataProvider assets)
     {
         if (GetStatusType(effect) is { } type)
         {
-            return new AssetAnimationKey.BattleEffect.Status(type, isLarge);
+            return new AssetAnimationKey.BattleEffect.Status(type, isLarge) { ModId = modId };
         }
         else
         {
@@ -84,7 +84,7 @@ internal sealed class BattleAnimationResolver(IAssetMetadataProvider assets)
     {
         if (GetStatusSoundType(effect) is { } type)
         {
-            return new AssetSoundKey.BattleEffect.Status(type);
+            return new AssetSoundKey.BattleEffect.Status(type) { ModId = modId };
         }
         else
         {
@@ -102,7 +102,7 @@ internal sealed class BattleAnimationResolver(IAssetMetadataProvider assets)
             BattleTransformType.LevelDrain => AssetAnimationKey.BattleEffect.StatusType.ReduceLevel
         };
 
-        return new AssetAnimationKey.BattleEffect.Status(statusType, isLarge);
+        return new AssetAnimationKey.BattleEffect.Status(statusType, isLarge) { ModId = modId };
     }
 
     public AssetAnimationKey.BattleEffect.Status ResolveTransformRestore(BattleTransformType type, bool isLarge)
@@ -115,7 +115,7 @@ internal sealed class BattleAnimationResolver(IAssetMetadataProvider assets)
             BattleTransformType.LevelDrain => AssetAnimationKey.BattleEffect.StatusType.RestoreLevel
         };
 
-        return new AssetAnimationKey.BattleEffect.Status(statusType, isLarge);
+        return new AssetAnimationKey.BattleEffect.Status(statusType, isLarge) { ModId = modId };
     }
 
     private static AssetAnimationKey.BattleEffect.ItemType? GetItemType(ItemCategory category)
@@ -171,7 +171,7 @@ internal sealed class BattleAnimationResolver(IAssetMetadataProvider assets)
     {
         foreach (AssetAnimationKey.BattleEffect.AttackSide side in SideOrder(targetSide))
         {
-            AssetAnimationKey.BattleEffect.Attack key = new(attackerId, type, layer, side, Variant: 0);
+            AssetAnimationKey.BattleEffect.Attack key = new(attackerId, type, layer, side, Variant: 0) { ModId = modId };
 
             if (assets.GetOptionalAnimationMetadata(key) is not null)
             {

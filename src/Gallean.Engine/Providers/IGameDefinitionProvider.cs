@@ -4,6 +4,8 @@ namespace Gallean.Engine;
 
 public interface IGameDefinitionProvider
 {
+    ModId? ModId { get; }
+
     UnitDefinition GetUnit(UnitDefinitionId id);
     UnitDefinition? TryGetUnit(UnitDefinitionId id);
     UnitAttackDefinition GetAttack(UnitAttackDefinitionId id);

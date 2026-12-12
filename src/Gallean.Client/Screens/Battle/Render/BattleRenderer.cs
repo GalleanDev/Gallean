@@ -265,8 +265,8 @@ internal sealed partial class BattleRenderer
         canvas.Translate((float)shake.X, (float)shake.Y);
 
         DrawBackground(canvas, content);
-        DrawUnitShadows(canvas, content, state.LightConfiguration, assets, frames, shadowLights);
-        DrawUnitShadowSprites(canvas, content, assets, frames);
+        DrawUnitShadows(canvas, content, state.LightConfiguration, assets, frames, shadowLights, state.ModId);
+        DrawUnitShadowSprites(canvas, content, assets, frames, state.ModId);
 
         if (state.RainConfiguration is not null)
         {
@@ -280,7 +280,7 @@ internal sealed partial class BattleRenderer
 
         for (int index = 0; index < state.FluidConfigurations.Count; index++)
         {
-            AssetAnimationKey.BattleBackgroundOverlay key = new(state.Background.Location, state.Background.Variant, index);
+            AssetAnimationKey.BattleBackgroundOverlay key = new(state.Background.Location, state.Background.Variant, index) { ModId = state.ModId };
 
             DrawFluid(canvas, content.FluidShaderPrograms[index], assets, key, state.FluidConfigurations[index], loopTime);
         }
@@ -906,7 +906,8 @@ internal sealed partial class BattleRenderer
         BattleLightConfiguration lightConfiguration,
         IAssetProvider assets,
         IReadOnlyList<UnitFrame> frames,
-        IReadOnlyList<SceneLight> shadowLights)
+        IReadOnlyList<SceneLight> shadowLights,
+        ModId? modId)
     {
         foreach (UnitFrame frame in frames)
         {
@@ -918,7 +919,7 @@ internal sealed partial class BattleRenderer
 
                 if (light is not null)
                 {
-                    DrawUnitShadow(canvas, content, lightConfiguration, assets, frame, footPoint, light);
+                    DrawUnitShadow(canvas, content, lightConfiguration, assets, frame, footPoint, light, modId);
                 }
             }
         }
@@ -928,7 +929,8 @@ internal sealed partial class BattleRenderer
         SKCanvas canvas,
         BattleRenderContent content,
         IAssetProvider assets,
-        IReadOnlyList<UnitFrame> frames)
+        IReadOnlyList<UnitFrame> frames,
+        ModId? modId)
     {
         double shadowOpacity = Math.Min(content.ShadowStrength, 1);
 
@@ -939,7 +941,7 @@ internal sealed partial class BattleRenderer
             if (body.Presence == Presence.Alive)
             {
                 using AssetCache<Animation>.Lease shadow = assets.GetRequiredAnimation(
-                    new AssetAnimationKey.BattleUnitShadow(frame.DefinitionId, body.State, frame.Facing));
+                    new AssetAnimationKey.BattleUnitShadow(frame.DefinitionId, body.State, frame.Facing) { ModId = modId });
 
                 canvas.Save();
                 canvas.Translate((float)frame.Motion.X, (float)frame.Motion.Y);
@@ -1014,10 +1016,11 @@ internal sealed partial class BattleRenderer
         IAssetProvider assets,
         UnitFrame frame,
         Point foot,
-        SceneLight light)
+        SceneLight light,
+        ModId? modId)
     {
         using AssetCache<Animation>.Lease body = assets.GetRequiredAnimation(
-            new AssetAnimationKey.BattleUnit(frame.DefinitionId, frame.Body.State, frame.Facing));
+            new AssetAnimationKey.BattleUnit(frame.DefinitionId, frame.Body.State, frame.Facing) { ModId = modId });
 
         Animation animation = body.Value;
         Sprite sprite = animation[ResolveFrameIndex(animation.Metadata, frame.Body, frame.IdleTime, frame.Unit)];
@@ -1153,7 +1156,7 @@ internal sealed partial class BattleRenderer
         BodyFrame body = frame.Body;
 
         using AssetCache<Animation>.Lease sprite = assets.GetRequiredAnimation(
-            new AssetAnimationKey.BattleUnit(frame.DefinitionId, body.State, frame.Facing));
+            new AssetAnimationKey.BattleUnit(frame.DefinitionId, body.State, frame.Facing) { ModId = state.ModId });
 
         Animation animation = sprite;
         int frameIndex = ResolveFrameIndex(animation.Metadata, body, frame.IdleTime, unit);
@@ -1191,7 +1194,7 @@ internal sealed partial class BattleRenderer
         double opacity,
         TimeSpan loopTime)
     {
-        AssetSpriteKey.BattleCorpse corpseKey = new(unit.Footprint.IsLarge, unit.CorpseVariant);
+        AssetSpriteKey.BattleCorpse corpseKey = new(unit.Footprint.IsLarge, unit.CorpseVariant) { ModId = state.ModId };
         using AssetCache<Sprite>.Lease corpse = assets.GetRequiredSprite(corpseKey);
 
         Sprite sprite = corpse.Value;
@@ -1417,7 +1420,7 @@ internal sealed partial class BattleRenderer
 
             if (configuration.Height > 0)
             {
-                AssetAnimationKey.BattleBackgroundOverlay key = new(state.Background.Location, state.Background.Variant, index);
+                AssetAnimationKey.BattleBackgroundOverlay key = new(state.Background.Location, state.Background.Variant, index) { ModId = state.ModId };
                 using AssetCache<Animation>.Lease? overlay = assets.GetOptionalAnimation(key);
 
                 if (overlay is not null)

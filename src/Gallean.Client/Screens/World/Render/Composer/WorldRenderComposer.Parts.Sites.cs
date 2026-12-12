@@ -12,7 +12,7 @@ internal sealed partial class WorldRenderComposer
             ImmutableSortedDictionary<WorldSiteId, WorldSite> Sites,
             WorldVisibility Visibility);
 
-        public static IReadOnlyList<MapObject> Build(Input input, IAssetMetadataProvider assets)
+        public static IReadOnlyList<MapObject> Build(Input input, IAssetMetadataProvider assets, ModId? modId)
         {
             List<MapObject> objects = [];
 
@@ -26,9 +26,9 @@ internal sealed partial class WorldRenderComposer
                         site.Entrance,
                         GetFootprintDepth(site.Footprint, Layer.Sites),
                         site.Footprint,
-                        new AssetAnimationKey.Site(type, site.Variant.Value)));
+                        new AssetAnimationKey.Site(type, site.Variant.Value) { ModId = modId }));
 
-                    AssetAnimationKey.SiteShadow shadowKey = new(type, site.Variant.Value);
+                    AssetAnimationKey.SiteShadow shadowKey = new(type, site.Variant.Value) { ModId = modId };
 
                     if (assets.GetOptionalAnimationMetadata(shadowKey) is not null)
                     {
@@ -43,7 +43,7 @@ internal sealed partial class WorldRenderComposer
                         site.Entrance,
                         GetDepth(site.Entrance, Layer.Banners),
                         site.Footprint,
-                        new AssetAnimationKey.SiteBanner(type)));
+                        new AssetAnimationKey.SiteBanner(type) { ModId = modId }));
                 }
             }
 

@@ -25,28 +25,28 @@ internal sealed class GameIconSource(
     {
         foreach (WorldSpellDefinitionId spellId in spellIds)
         {
-            AssetSpriteKey.SpellIcon key = new(spellId);
+            AssetSpriteKey.SpellIcon key = new(spellId) { ModId = null };
 
             yield return RequiredSprite(key, source => source.Icons.GetSpellIcon(key.SpellId));
         }
 
         foreach (WorldPlayerBuildingDefinitionId buildingId in buildingIds)
         {
-            AssetSpriteKey.BuildingIcon key = new(buildingId);
+            AssetSpriteKey.BuildingIcon key = new(buildingId) { ModId = null };
 
             yield return RequiredSprite(key, source => source.Icons.GetBuildingIcon(key.BuildingId));
         }
 
         foreach (ItemDefinitionId itemId in itemIds)
         {
-            AssetSpriteKey.ItemIcon key = new(new AssetSpriteKey.ItemIconSource.Item(itemId));
+            AssetSpriteKey.ItemIcon key = new(new AssetSpriteKey.ItemIconSource.Item(itemId)) { ModId = null };
 
             yield return OptionalSprite(key, source => source.Icons.GetItemIcon(key.Source));
         }
 
         foreach (WorldRace race in ScrollRaces)
         {
-            AssetSpriteKey.ItemIcon key = new(new AssetSpriteKey.ItemIconSource.Scroll(race));
+            AssetSpriteKey.ItemIcon key = new(new AssetSpriteKey.ItemIconSource.Scroll(race)) { ModId = null };
 
             yield return RequiredSprite(key, source => source.Icons.GetItemIcon(key.Source));
         }

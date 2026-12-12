@@ -74,7 +74,7 @@ public sealed class AlphaContourFilterTests
             "#############.......",
             "#############.......");
 
-        AssetAnimationKey.BattleUnit key = new(new UnitDefinitionId("g000uu0001"), AssetAnimationKey.BattleUnitPose.Idle, BattleSide.Attacker);
+        AssetAnimationKey.BattleUnit key = new(new UnitDefinitionId("g000uu0001"), AssetAnimationKey.BattleUnitPose.Idle, BattleSide.Attacker) { ModId = null };
         SpriteFilterContext context = new(key, new TestSpriteFilterSource([]));
 
         IReadOnlyList<AssetSprite> filtered = new AlphaContourFilter().Apply([sprite], context);
@@ -138,7 +138,7 @@ public sealed class AlphaContourFilterTests
             ".........####.......",
             ".........####.......");
 
-        AssetAnimationKey.BattleUnit key = new(new UnitDefinitionId("g000uu0001"), AssetAnimationKey.BattleUnitPose.Idle, BattleSide.Attacker);
+        AssetAnimationKey.BattleUnit key = new(new UnitDefinitionId("g000uu0001"), AssetAnimationKey.BattleUnitPose.Idle, BattleSide.Attacker) { ModId = null };
         SpriteFilterContext context = new(key, new TestSpriteFilterSource([]));
 
         IReadOnlyList<AssetSprite> filtered = new AlphaContourFilter().Apply([sprite], context);

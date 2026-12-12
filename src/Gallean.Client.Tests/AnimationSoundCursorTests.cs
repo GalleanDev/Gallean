@@ -34,8 +34,8 @@ public sealed class AnimationSoundCursorTests
     [Test]
     public void PlayTest()
     {
-        AssetSoundKey first = new AssetSoundKey.BattleUnitAttack(new UnitDefinitionId("ATK"), Variant: 3);
-        AssetSoundKey second = new AssetSoundKey.BattleUnitHit(new UnitDefinitionId("ATK"), Variant: 2);
+        AssetSoundKey first = new AssetSoundKey.BattleUnitAttack(new UnitDefinitionId("ATK"), Variant: 3) { ModId = null };
+        AssetSoundKey second = new AssetSoundKey.BattleUnitHit(new UnitDefinitionId("ATK"), Variant: 2) { ModId = null };
 
         List<AnimationSound> sounds =
         [
@@ -62,7 +62,7 @@ public sealed class AnimationSoundCursorTests
     [Test]
     public void PlayRestartTest()
     {
-        AssetSoundKey sound = new AssetSoundKey.BattleUnitAttack(new UnitDefinitionId("ATK"), Variant: 3);
+        AssetSoundKey sound = new AssetSoundKey.BattleUnitAttack(new UnitDefinitionId("ATK"), Variant: 3) { ModId = null };
         List<AnimationSound> sounds = [new(TimeSpan.Zero, sound)];
 
         TestSoundPlayer player = new();

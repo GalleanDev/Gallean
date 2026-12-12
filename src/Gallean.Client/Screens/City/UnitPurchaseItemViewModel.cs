@@ -7,13 +7,14 @@ internal sealed class UnitPurchaseItemViewModel : IDetailsSource
     public UnitPurchaseItemViewModel(
         UnitPurchaseViewModel owner,
         UnitDefinitionId unitDefinitionId,
+        ModId? modId,
         string name,
         string description,
         OfferStatusViewModel status,
         UnitDetailsViewModel details)
     {
         UnitDefinitionId = unitDefinitionId;
-        PortraitKey = new AssetSpriteKey.UnitPortrait(unitDefinitionId);
+        PortraitKey = new AssetSpriteKey.UnitPortrait(unitDefinitionId) { ModId = modId };
         Name = name;
         Description = description;
         Status = status;

@@ -631,7 +631,7 @@ public sealed class MercenaryTabViewModelTests
         MercenaryTabViewModel screen = Assert.IsOfType<MercenaryTabViewModel>(management.Tabs[0]);
 
         Assert.That(screen.Mercenaries[0].Details, Is.EqualTo(new UnitDetailsViewModel(
-            new AssetSpriteKey.UnitEventPortrait(ScenarioEventPortraitId.Unit(mercenaryDefinition.Id)),
+            new AssetSpriteKey.UnitEventPortrait(ScenarioEventPortraitId.Unit(mercenaryDefinition.Id)) { ModId = null },
             "name",
             "description",
             3,

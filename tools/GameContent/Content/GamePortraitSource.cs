@@ -24,9 +24,9 @@ internal sealed class GamePortraitSource(
 
         foreach (UnitDefinitionId unitId in unitIds)
         {
-            AssetSpriteKey.UnitFace face = new(unitId);
-            AssetSpriteKey.UnitPortrait portrait = new(unitId);
-            AssetSpriteKey.UnitEventPortrait eventPortrait = new(ScenarioEventPortraitId.Unit(unitId));
+            AssetSpriteKey.UnitFace face = new(unitId) { ModId = null };
+            AssetSpriteKey.UnitPortrait portrait = new(unitId) { ModId = null };
+            AssetSpriteKey.UnitEventPortrait eventPortrait = new(ScenarioEventPortraitId.Unit(unitId)) { ModId = null };
 
             yield return RequiredSprite(face, source => source.Portraits.GetUnitFace(face.DefinitionId));
             yield return RequiredSprite(portrait, source => source.Portraits.GetUnitPortrait(portrait.DefinitionId));
@@ -37,7 +37,7 @@ internal sealed class GamePortraitSource(
         {
             if (portraitIds.Add(portraitId))
             {
-                AssetSpriteKey.UnitEventPortrait key = new(portraitId);
+                AssetSpriteKey.UnitEventPortrait key = new(portraitId) { ModId = null };
 
                 yield return OptionalSprite(key, source => source.Portraits.GetUnitEventPortrait(key.PortraitId));
             }
@@ -47,8 +47,8 @@ internal sealed class GamePortraitSource(
         {
             for (int variant = 0; variant < AssetSpriteKey.LordFace.GetVariantCount(race); variant++)
             {
-                AssetSpriteKey.LordFace small = new(race, variant, IsLarge: false);
-                AssetSpriteKey.LordFace large = new(race, variant, IsLarge: true);
+                AssetSpriteKey.LordFace small = new(race, variant, IsLarge: false) { ModId = null };
+                AssetSpriteKey.LordFace large = new(race, variant, IsLarge: true) { ModId = null };
 
                 yield return OptionalSprite(small, source => source.Portraits.GetLordFace(small.Race, small.Variant, small.IsLarge));
                 yield return OptionalSprite(large, source => source.Portraits.GetLordFace(large.Race, large.Variant, large.IsLarge));
@@ -57,8 +57,8 @@ internal sealed class GamePortraitSource(
 
         foreach (WorldThiefActionType type in Enum.GetValues<WorldThiefActionType>())
         {
-            AssetSpriteKey.ThiefActionImage small = new(type, IsLarge: false);
-            AssetSpriteKey.ThiefActionImage large = new(type, IsLarge: true);
+            AssetSpriteKey.ThiefActionImage small = new(type, IsLarge: false) { ModId = null };
+            AssetSpriteKey.ThiefActionImage large = new(type, IsLarge: true) { ModId = null };
 
             yield return RequiredSprite(small, source => source.Portraits.GetThiefActionImage(small.Type, small.IsLarge));
             yield return RequiredSprite(large, source => source.Portraits.GetThiefActionImage(large.Type, large.IsLarge));

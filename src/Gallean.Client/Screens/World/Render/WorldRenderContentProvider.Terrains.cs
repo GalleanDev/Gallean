@@ -5,7 +5,7 @@ namespace Gallean.Client;
 
 internal sealed partial class WorldRenderContentProvider
 {
-    public sealed record Terrains(IReadOnlyList<WorldMapTerrain> Values)
+    public sealed record Terrains(ModId? ModId, IReadOnlyList<WorldMapTerrain> Values)
     {
         public static Terrains Build(WorldRenderState state)
         {
@@ -18,7 +18,7 @@ internal sealed partial class WorldRenderContentProvider
                 Add(terrains, state.TerrainExpansion.OldTerrain);
             }
 
-            return new Terrains(terrains);
+            return new Terrains(state.Terrain.ModId, terrains);
         }
 
         private static void Add(List<WorldMapTerrain> terrains, MapTerrain terrain)
@@ -52,13 +52,15 @@ internal sealed partial class WorldRenderContentProvider
                 return true;
             }
 
-            return Values.SequenceEqual(other.Values);
+            return ModId == other.ModId &&
+                   Values.SequenceEqual(other.Values);
         }
 
         public override int GetHashCode()
         {
             HashCode hash = new();
 
+            hash.Add(ModId);
             hash.AddSequence(Values);
 
             return hash.ToHashCode();

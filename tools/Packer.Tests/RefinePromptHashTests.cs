@@ -27,7 +27,7 @@ public sealed class RefinePromptHashTests
     [Test]
     public void BriefingVideoTest()
     {
-        AssetAnimationKey key = new AssetAnimationKey.BriefingVideo(new ScenarioId("S100SC0000"));
+        AssetAnimationKey key = new AssetAnimationKey.BriefingVideo(new ScenarioId("S100SC0000")) { ModId = null };
 
         Assert.That(RefinePromptHash.Get(key).ToString(), Is.EqualTo("e3b0c44298fc1c149afbf4c8"));
     }

@@ -34,7 +34,7 @@ internal sealed record WorldTerrainViewModel(IReadOnlyList<WorldTerrainRowViewMo
             WorldPlayer player = state.Players[terrain.PlayerId];
 
             rows.Add(new WorldTerrainRowViewModel(
-                new AssetSpriteKey.CityShield(player.Race, IsCapital: true),
+                new AssetSpriteKey.CityShield(player.Race, IsCapital: true) { ModId = definitions.ModId },
                 WorldPlayerFormatter.FormatRaceName(definitions, texts, player),
                 terrain.Percentage,
                 terrain.PlayerId == viewPlayerId));

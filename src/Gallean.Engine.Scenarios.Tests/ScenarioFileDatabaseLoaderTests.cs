@@ -34,7 +34,7 @@ public sealed class ScenarioFileDatabaseLoaderTests
         GlobalDatabase globalDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
         CampaignDatabase campaignDb = CampaignDatabaseLoader.Load(GameDataCommon.Path);
         ScenarioDatabase scenarioDb = ScenarioFileDatabaseLoader.Load([file.Tables]);
-        IGameDefinitionProvider definitions = new GameDefinitionProvider(globalDb);
+        IGameDefinitionProvider definitions = new GameDefinitionProvider(globalDb, modId: null);
         WorldState state = ScenarioLoader.Load(globalDb, scenarioDb, campaignDb, new ScenarioId("S200SC0000"), definitions, new GlobalVariables()).State;
 
         Assert.That(state.Map.Width, Is.EqualTo(48));
@@ -71,7 +71,7 @@ public sealed class ScenarioFileDatabaseLoaderTests
         GlobalDatabase globalDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
         CampaignDatabase campaignDb = CampaignDatabaseLoader.Load(GameDataCommon.Path);
         ScenarioDatabase scenarioDb = ScenarioFileDatabaseLoader.Load([file.Tables]);
-        IGameDefinitionProvider definitions = new GameDefinitionProvider(globalDb);
+        IGameDefinitionProvider definitions = new GameDefinitionProvider(globalDb, modId: null);
         WorldState state = ScenarioLoader.Load(globalDb, scenarioDb, campaignDb, new ScenarioId("S200SC0000"), definitions, new GlobalVariables()).State;
 
         Assert.That(state.Map.Width, Is.EqualTo(48));
@@ -114,7 +114,7 @@ public sealed class ScenarioFileDatabaseLoaderTests
         GlobalDatabase globalDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
         CampaignDatabase campaignDb = CampaignDatabaseLoader.Load(GameDataCommon.Path);
         ScenarioDatabase scenarioDb = ScenarioFileDatabaseLoader.Load([tables]);
-        IGameDefinitionProvider definitions = new GameDefinitionProvider(globalDb);
+        IGameDefinitionProvider definitions = new GameDefinitionProvider(globalDb, modId: null);
 
         GameDefinitionNotFoundException ex = Assert.Throws<GameDefinitionNotFoundException>(
             () => ScenarioLoader.Load(globalDb, scenarioDb, campaignDb, new ScenarioId("S200SC0000"), definitions, new GlobalVariables()));
@@ -137,7 +137,7 @@ public sealed class ScenarioFileDatabaseLoaderTests
         GlobalDatabase globalDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
         CampaignDatabase campaignDb = CampaignDatabaseLoader.Load(GameDataCommon.Path);
         ScenarioDatabase scenarioDb = ScenarioFileDatabaseLoader.Load([tables]);
-        IGameDefinitionProvider definitions = new GameDefinitionProvider(globalDb);
+        IGameDefinitionProvider definitions = new GameDefinitionProvider(globalDb, modId: null);
 
         GameDefinitionNotFoundException ex = Assert.Throws<GameDefinitionNotFoundException>(
             () => ScenarioLoader.Load(globalDb, scenarioDb, campaignDb, new ScenarioId("S200SC0000"), definitions, new GlobalVariables()));
@@ -163,7 +163,7 @@ public sealed class ScenarioFileDatabaseLoaderTests
         GlobalDatabase globalDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
         CampaignDatabase campaignDb = CampaignDatabaseLoader.Load(GameDataCommon.Path);
         ScenarioDatabase scenarioDb = ScenarioFileDatabaseLoader.Load([tables]);
-        IGameDefinitionProvider definitions = new GameDefinitionProvider(globalDb);
+        IGameDefinitionProvider definitions = new GameDefinitionProvider(globalDb, modId: null);
         Scenario scenario = ScenarioLoader.Load(globalDb, scenarioDb, campaignDb, new ScenarioId("S200SC0000"), definitions, new GlobalVariables());
 
         UnitGrid<ScenarioStackTemplateUnit> expectedUnits = new UnitGrid<ScenarioStackTemplateUnit>.Builder()
@@ -199,7 +199,7 @@ public sealed class ScenarioFileDatabaseLoaderTests
         GlobalDatabase globalDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
         CampaignDatabase campaignDb = CampaignDatabaseLoader.Load(GameDataCommon.Path);
         ScenarioDatabase scenarioDb = ScenarioFileDatabaseLoader.Load([tables]);
-        IGameDefinitionProvider definitions = new GameDefinitionProvider(globalDb);
+        IGameDefinitionProvider definitions = new GameDefinitionProvider(globalDb, modId: null);
         Scenario scenario = ScenarioLoader.Load(globalDb, scenarioDb, campaignDb, new ScenarioId("S200SC0000"), definitions, new GlobalVariables());
 
         UnitGrid<ScenarioStackTemplateUnit> expectedUnits = new UnitGrid<ScenarioStackTemplateUnit>.Builder()
@@ -235,7 +235,7 @@ public sealed class ScenarioFileDatabaseLoaderTests
         GlobalDatabase globalDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
         CampaignDatabase campaignDb = CampaignDatabaseLoader.Load(GameDataCommon.Path);
         ScenarioDatabase scenarioDb = ScenarioFileDatabaseLoader.Load([tables]);
-        IGameDefinitionProvider definitions = new GameDefinitionProvider(globalDb);
+        IGameDefinitionProvider definitions = new GameDefinitionProvider(globalDb, modId: null);
         Scenario scenario = ScenarioLoader.Load(globalDb, scenarioDb, campaignDb, new ScenarioId("S200SC0000"), definitions, new GlobalVariables());
 
         UnitGrid<ScenarioStackTemplateUnit> expectedUnits = new UnitGrid<ScenarioStackTemplateUnit>.Builder()
@@ -271,7 +271,7 @@ public sealed class ScenarioFileDatabaseLoaderTests
         GlobalDatabase globalDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
         CampaignDatabase campaignDb = CampaignDatabaseLoader.Load(GameDataCommon.Path);
         ScenarioDatabase scenarioDb = ScenarioFileDatabaseLoader.Load([tables]);
-        IGameDefinitionProvider definitions = new GameDefinitionProvider(globalDb);
+        IGameDefinitionProvider definitions = new GameDefinitionProvider(globalDb, modId: null);
         Scenario scenario = ScenarioLoader.Load(globalDb, scenarioDb, campaignDb, new ScenarioId("S200SC0000"), definitions, new GlobalVariables());
 
         UnitGrid<ScenarioStackTemplateUnit> expectedUnits = new UnitGrid<ScenarioStackTemplateUnit>.Builder()
@@ -308,7 +308,7 @@ public sealed class ScenarioFileDatabaseLoaderTests
         GlobalDatabase globalDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
         CampaignDatabase campaignDb = CampaignDatabaseLoader.Load(GameDataCommon.Path);
         ScenarioDatabase scenarioDb = ScenarioFileDatabaseLoader.Load([file.Tables]);
-        IGameDefinitionProvider definitions = new GameDefinitionProvider(globalDb);
+        IGameDefinitionProvider definitions = new GameDefinitionProvider(globalDb, modId: null);
         Scenario scenario = ScenarioLoader.Create(globalDb, scenarioDb, campaignDb, new ScenarioId("S200SC0000"), definitions, new GlobalVariables(), configuration);
 
         Assert.That(FormatRaceLeaders(scenario.State, definitions), Is.EqualTo([
@@ -344,7 +344,7 @@ public sealed class ScenarioFileDatabaseLoaderTests
         GlobalDatabase globalDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
         CampaignDatabase campaignDb = CampaignDatabaseLoader.Load(GameDataCommon.Path);
         ScenarioDatabase scenarioDb = ScenarioFileDatabaseLoader.Load([tables]);
-        IGameDefinitionProvider definitions = new GameDefinitionProvider(globalDb);
+        IGameDefinitionProvider definitions = new GameDefinitionProvider(globalDb, modId: null);
         Scenario scenario = ScenarioLoader.Create(globalDb, scenarioDb, campaignDb, new ScenarioId("S200SC0000"), definitions, new GlobalVariables(), configuration);
 
         Assert.That(FormatRaceLeaders(scenario.State, definitions), Is.EqualTo([
@@ -364,7 +364,7 @@ public sealed class ScenarioFileDatabaseLoaderTests
         GlobalDatabase globalDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
         CampaignDatabase campaignDb = CampaignDatabaseLoader.Load(GameDataCommon.Path);
         ScenarioDatabase scenarioDb = ScenarioFileDatabaseLoader.Load([file.Tables]);
-        IGameDefinitionProvider definitions = new GameDefinitionProvider(globalDb);
+        IGameDefinitionProvider definitions = new GameDefinitionProvider(globalDb, modId: null);
         WorldState state = ScenarioLoader.Load(globalDb, scenarioDb, campaignDb, new ScenarioId("S200SC0000"), definitions, new GlobalVariables()).State;
 
         Assert.That(state.Landmarks.Values, Is.EqualTo([

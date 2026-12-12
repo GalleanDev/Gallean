@@ -117,7 +117,7 @@ public sealed class WorldFortificationInfoViewModelTests
             Assert.That(info.Defenses.Units, Is.EqualTo(new List<WorldUnitGroupInfoUnitViewModel>
             {
                 new(
-                    new AssetSpriteKey.UnitFace(soldierDefinition.Id),
+                    new AssetSpriteKey.UnitFace(soldierDefinition.Id) { ModId = null },
                     "Squire",
                     20,
                     35,
@@ -296,7 +296,7 @@ public sealed class WorldFortificationInfoViewModelTests
             Assert.That(info.Defenses.Units, Is.EqualTo(new List<WorldUnitGroupInfoUnitViewModel>
             {
                 new(
-                    new AssetSpriteKey.UnitFace(soldierDefinition.Id),
+                    new AssetSpriteKey.UnitFace(soldierDefinition.Id) { ModId = null },
                     "Squire",
                     35,
                     35,

@@ -84,12 +84,12 @@ public sealed class PackEnhancerTests
         using (AssetPack.Writer writer = AssetPack.Writer.Create(path, sparse: false, new DateTimeOffset(2026, 1, 2, 3, 4, 5, TimeSpan.Zero), "0.0.9+1c2b3a4"))
         {
             writer.AddSprite(
-                new AssetSpriteKey.UnitFace(unitDefinitionId).CanonicalId,
+                new AssetSpriteKey.UnitFace(unitDefinitionId) { ModId = null }.CanonicalId,
                 new AssetPack.Writer.EncodedFrame(metadata, first, []),
                 []);
 
             writer.AddAnimation(
-                new AssetAnimationKey.BattleUnit(unitDefinitionId, AssetAnimationKey.BattleUnitPose.Idle, BattleSide.Attacker).CanonicalId,
+                new AssetAnimationKey.BattleUnit(unitDefinitionId, AssetAnimationKey.BattleUnitPose.Idle, BattleSide.Attacker) { ModId = null }.CanonicalId,
                 new AssetAnimationMetadata(2, 2, 2, 0, 0, TriggerFrame: null, SecondTriggerFrame: null),
                 [
                     new AssetPack.Writer.EncodedFrame(metadata, first, []),
@@ -98,7 +98,7 @@ public sealed class PackEnhancerTests
                 []);
 
             writer.AddAnimation(
-                new AssetAnimationKey.BattleUnitShadow(unitDefinitionId, AssetAnimationKey.BattleUnitPose.Idle, BattleSide.Attacker).CanonicalId,
+                new AssetAnimationKey.BattleUnitShadow(unitDefinitionId, AssetAnimationKey.BattleUnitPose.Idle, BattleSide.Attacker) { ModId = null }.CanonicalId,
                 new AssetAnimationMetadata(2, 2, 2, 0, 0, TriggerFrame: null, SecondTriggerFrame: null),
                 [
                     new AssetPack.Writer.EncodedFrame(metadata, shadowFirst, []),
@@ -107,7 +107,7 @@ public sealed class PackEnhancerTests
                 []);
 
             writer.AddSound(
-                new AssetSoundKey.BattleUnitAttack(unitDefinitionId, Variant: 0).CanonicalId,
+                new AssetSoundKey.BattleUnitAttack(unitDefinitionId, Variant: 0) { ModId = null }.CanonicalId,
                 new AssetSound(new AssetSoundMetadata(), AssetStream.FromBytes(new byte[] { 1, 2, 3 })));
 
             writer.Complete();
@@ -497,12 +497,12 @@ public sealed class PackEnhancerTests
                     2, 2, MakePixels(2, 2, [(byte)(index * 2 + 1), 20, 30, 255]));
 
                 writer.AddSprite(
-                    new AssetSpriteKey.UnitFace(unitDefinitionId).CanonicalId,
+                    new AssetSpriteKey.UnitFace(unitDefinitionId) { ModId = null }.CanonicalId,
                     new AssetPack.Writer.EncodedFrame(metadata, sprite, []),
                     []);
 
                 writer.AddAnimation(
-                    new AssetAnimationKey.BattleUnitShadow(unitDefinitionId, AssetAnimationKey.BattleUnitPose.Idle, BattleSide.Attacker).CanonicalId,
+                    new AssetAnimationKey.BattleUnitShadow(unitDefinitionId, AssetAnimationKey.BattleUnitPose.Idle, BattleSide.Attacker) { ModId = null }.CanonicalId,
                     new AssetAnimationMetadata(1, 2, 2, 0, 0, TriggerFrame: null, SecondTriggerFrame: null),
                     [new AssetPack.Writer.EncodedFrame(metadata, frame, [])],
                     []);
@@ -688,7 +688,7 @@ public sealed class PackEnhancerTests
         using (AssetPack.Writer writer = AssetPack.Writer.Create(packPath, sparse: false, new DateTimeOffset(2026, 1, 2, 3, 4, 5, TimeSpan.Zero), "0.0.9+1c2b3a4"))
         {
             writer.AddAnimation(
-                new AssetAnimationKey.Water().CanonicalId,
+                new AssetAnimationKey.Water { ModId = null }.CanonicalId,
                 new AssetAnimationMetadata(1, 2, 2, 0, 0, TriggerFrame: null, SecondTriggerFrame: null),
                 [new AssetPack.Writer.EncodedFrame(metadata, frame, [])],
                 []);
@@ -819,7 +819,7 @@ public sealed class PackEnhancerTests
         using (AssetPack.Writer writer = AssetPack.Writer.Create(packPath, sparse: false, new DateTimeOffset(2026, 1, 2, 3, 4, 5, TimeSpan.Zero), "0.0.9+1c2b3a4"))
         {
             writer.AddSprite(
-                new AssetSpriteKey.Tree(WorldMapTerrain.Human, Variant: 0).CanonicalId,
+                new AssetSpriteKey.Tree(WorldMapTerrain.Human, Variant: 0) { ModId = null }.CanonicalId,
                 new AssetPack.Writer.EncodedFrame(
                     metadata, EncodePng(6, 6, MakePixels(6, 6, [90, 120, 60, 255])), []),
                 []);

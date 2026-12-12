@@ -48,7 +48,7 @@ internal sealed record WorldUnitGroupInfoUnitViewModel(
         IReadOnlyList<UnitStatusViewModel> statuses = UnitStatusViewModel.CreateAll([], modifiers);
 
         return new WorldUnitGroupInfoUnitViewModel(
-            new AssetSpriteKey.UnitFace(unit.DefinitionId),
+            new AssetSpriteKey.UnitFace(unit.DefinitionId) { ModId = definitions.ModId },
             UnitNameResolver.Resolve(unit, definitions, texts),
             unit.Hitpoints,
             unitStats.MaxHitpoints,

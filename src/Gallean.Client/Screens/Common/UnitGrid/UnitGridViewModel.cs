@@ -102,7 +102,7 @@ internal sealed class UnitGridViewModel(GameModel gameModel, UnitGridSelectionVi
 
         UnitStats stats = gameModel.Stats.GetWorldUnitStats(unit);
         UnitExperience experience = gameModel.Stats.GetWorldUnitExperience(unit);
-        AssetSpriteKey.UnitFace faceKey = new(unit.DefinitionId);
+        AssetSpriteKey.UnitFace faceKey = new(unit.DefinitionId) { ModId = gameModel.ModId };
         GameSnapshot snapshot = gameModel.Snapshot;
         WorldPlayer owner = snapshot.WorldState.Players[snapshot.ViewPlayerId];
         UnitDefinition definition = gameModel.Definitions.GetUnit(unit.DefinitionId);

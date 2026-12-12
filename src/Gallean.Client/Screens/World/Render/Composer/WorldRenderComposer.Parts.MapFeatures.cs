@@ -8,7 +8,7 @@ internal sealed partial class WorldRenderComposer
     {
         public readonly record struct Input(WorldMap Map, WorldVisibility Visibility);
 
-        public static IReadOnlyList<MapObject> Build(Input input)
+        public static IReadOnlyList<MapObject> Build(Input input, ModId? modId)
         {
             WorldMap map = input.Map;
             List<MapObject> objects = [];
@@ -28,7 +28,7 @@ internal sealed partial class WorldRenderComposer
                             WorldMapFeature.Forest => new MapTileFeature(
                                 position,
                                 GetDepth(position, Layer.Trees),
-                                new AssetSpriteKey.Tree(cell.Terrain, cell.FeatureVariant.Value)),
+                                new AssetSpriteKey.Tree(cell.Terrain, cell.FeatureVariant.Value) { ModId = modId }),
                             WorldMapFeature.None => null,
                             WorldMapFeature.Mountain => null,
                             WorldMapFeature.Road => null

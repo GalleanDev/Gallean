@@ -56,12 +56,12 @@ public sealed class WorldStatusViewModelTests
         WorldStatusViewModel expected = new(
             human.Id,
             "Turn 7",
-            new AssetSpriteKey.LordFace(WorldRace.Human, 0, IsLarge: false),
+            new AssetSpriteKey.LordFace(WorldRace.Human, 0, IsLarge: false) { ModId = null },
             new ResourceSetViewModel(new WorldResourceSet(250, 1, 2, 3, 4, 5), ResourceSetProjection.All),
             new WorldIncomeViewModel(playerInfo),
             new WorldTerrainViewModel([
-                new WorldTerrainRowViewModel(new AssetSpriteKey.CityShield(WorldRace.Undead, IsCapital: true), "Undead Hordes", 12, IsViewPlayer: false),
-                new WorldTerrainRowViewModel(new AssetSpriteKey.CityShield(WorldRace.Human, IsCapital: true), "Empire", 40, IsViewPlayer: true)
+                new WorldTerrainRowViewModel(new AssetSpriteKey.CityShield(WorldRace.Undead, IsCapital: true) { ModId = null }, "Undead Hordes", 12, IsViewPlayer: false),
+                new WorldTerrainRowViewModel(new AssetSpriteKey.CityShield(WorldRace.Human, IsCapital: true) { ModId = null }, "Empire", 40, IsViewPlayer: true)
             ]));
 
         Assert.That(status, Is.EqualTo(expected));

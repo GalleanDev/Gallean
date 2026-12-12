@@ -5,8 +5,8 @@ public sealed class MusicQueueSampleProviderTests
     [Test]
     public void LoopTest()
     {
-        AssetSoundKey first = new AssetSoundKey.MenuMusic();
-        AssetSoundKey second = new AssetSoundKey.BattleMusic(0);
+        AssetSoundKey first = new AssetSoundKey.MenuMusic { ModId = null };
+        AssetSoundKey second = new AssetSoundKey.BattleMusic(0) { ModId = null };
         TestAssetProviderBuilder builder = new();
         AssetSound firstSound = builder.CreateSound(TestSounds.Create(SoundDecoder.MixerSampleRate, SoundDecoder.MixerChannels, 64));
         AssetSound secondSound = builder.CreateSound(TestSounds.Create(SoundDecoder.MixerSampleRate, SoundDecoder.MixerChannels, 64));
@@ -28,8 +28,8 @@ public sealed class MusicQueueSampleProviderTests
     [Test]
     public void NonLoopingTest()
     {
-        AssetSoundKey first = new AssetSoundKey.MenuMusic();
-        AssetSoundKey second = new AssetSoundKey.BattleMusic(0);
+        AssetSoundKey first = new AssetSoundKey.MenuMusic { ModId = null };
+        AssetSoundKey second = new AssetSoundKey.BattleMusic(0) { ModId = null };
         TestAssetProviderBuilder builder = new();
         AssetSound firstSound = builder.CreateSound(TestSounds.Create(SoundDecoder.MixerSampleRate, SoundDecoder.MixerChannels, 64));
         AssetSound secondSound = builder.CreateSound(TestSounds.Create(SoundDecoder.MixerSampleRate, SoundDecoder.MixerChannels, 64));
@@ -53,8 +53,8 @@ public sealed class MusicQueueSampleProviderTests
     [Test]
     public void MissingTrackTest()
     {
-        AssetSoundKey missing = new AssetSoundKey.MenuMusic();
-        AssetSoundKey available = new AssetSoundKey.BattleMusic(0);
+        AssetSoundKey missing = new AssetSoundKey.MenuMusic { ModId = null };
+        AssetSoundKey available = new AssetSoundKey.BattleMusic(0) { ModId = null };
         TestAssetProviderBuilder builder = new();
         AssetSound sound = builder.CreateSound(TestSounds.Create(SoundDecoder.MixerSampleRate, SoundDecoder.MixerChannels, 64));
 
@@ -75,7 +75,7 @@ public sealed class MusicQueueSampleProviderTests
     [Test]
     public void DecodeFailureTest()
     {
-        AssetSoundKey key = new AssetSoundKey.MenuMusic();
+        AssetSoundKey key = new AssetSoundKey.MenuMusic { ModId = null };
         TestAssetProviderBuilder builder = new();
         AssetSound sound = builder.CreateSound(1, 2, 3);
 
@@ -107,8 +107,8 @@ public sealed class MusicQueueSampleProviderTests
     [Test]
     public void PositionTest()
     {
-        AssetSoundKey first = new AssetSoundKey.MenuMusic();
-        AssetSoundKey second = new AssetSoundKey.BattleMusic(0);
+        AssetSoundKey first = new AssetSoundKey.MenuMusic { ModId = null };
+        AssetSoundKey second = new AssetSoundKey.BattleMusic(0) { ModId = null };
         TestAssetProviderBuilder builder = new();
         AssetSound firstSound = builder.CreateSound(TestSounds.Create(SoundDecoder.MixerSampleRate, SoundDecoder.MixerChannels, 4410));
         AssetSound secondSound = builder.CreateSound(TestSounds.Create(SoundDecoder.MixerSampleRate, SoundDecoder.MixerChannels, 4410));
@@ -132,8 +132,8 @@ public sealed class MusicQueueSampleProviderTests
     [Test]
     public void FinishedTrackPositionTest()
     {
-        AssetSoundKey first = new AssetSoundKey.MenuMusic();
-        AssetSoundKey second = new AssetSoundKey.BattleMusic(0);
+        AssetSoundKey first = new AssetSoundKey.MenuMusic { ModId = null };
+        AssetSoundKey second = new AssetSoundKey.BattleMusic(0) { ModId = null };
         TestAssetProviderBuilder builder = new();
         AssetSound firstSound = builder.CreateSound(TestSounds.Create(SoundDecoder.MixerSampleRate, SoundDecoder.MixerChannels, 64));
         AssetSound secondSound = builder.CreateSound(TestSounds.Create(SoundDecoder.MixerSampleRate, SoundDecoder.MixerChannels, 64));
@@ -154,8 +154,8 @@ public sealed class MusicQueueSampleProviderTests
     [Test]
     public void ResumeTest()
     {
-        AssetSoundKey first = new AssetSoundKey.MenuMusic();
-        AssetSoundKey second = new AssetSoundKey.BattleMusic(0);
+        AssetSoundKey first = new AssetSoundKey.MenuMusic { ModId = null };
+        AssetSoundKey second = new AssetSoundKey.BattleMusic(0) { ModId = null };
         TestAssetProviderBuilder builder = new();
         AssetSound firstSound = builder.CreateSound(TestSounds.Create(SoundDecoder.MixerSampleRate, SoundDecoder.MixerChannels, 4410));
         AssetSound secondSound = builder.CreateSound(TestSounds.Create(SoundDecoder.MixerSampleRate, SoundDecoder.MixerChannels, 4410));

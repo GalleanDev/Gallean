@@ -47,7 +47,7 @@ public sealed class WaterTintFilterTests
         ];
 
         AssetSprite sprite = MakeSprite(pixels);
-        AssetAnimationKey.WaterLandmark key = new(new WorldLandmarkDefinitionId("g000mg0004"));
+        AssetAnimationKey.WaterLandmark key = new(new WorldLandmarkDefinitionId("g000mg0004")) { ModId = null };
         SpriteFilterContext context = new(key, new TestSpriteFilterSource([]));
 
         IReadOnlyList<AssetSprite> tinted = new WaterTintFilter().Apply([sprite], context);
@@ -74,7 +74,7 @@ public sealed class WaterTintFilterTests
             0xff, 0xff, 0xff, 255
         ];
 
-        AssetAnimationKey.WaterLandmark key = new(new WorldLandmarkDefinitionId("g000mg0004"));
+        AssetAnimationKey.WaterLandmark key = new(new WorldLandmarkDefinitionId("g000mg0004")) { ModId = null };
         SpriteFilterContext context = new(key, new TestSpriteFilterSource([]));
 
         IReadOnlyList<AssetSprite> tinted = new WaterTintFilter().Apply([MakeSprite(pixels)], context);
@@ -92,7 +92,7 @@ public sealed class WaterTintFilterTests
     [Test]
     public void ShoreColorTest()
     {
-        AssetAnimationKey.WaterLandmark key = new(new WorldLandmarkDefinitionId("g000mg0004"));
+        AssetAnimationKey.WaterLandmark key = new(new WorldLandmarkDefinitionId("g000mg0004")) { ModId = null };
         SpriteFilterContext context = new(key, new TestSpriteFilterSource([]));
 
         IReadOnlyList<AssetSprite> tinted = new WaterTintFilter().Apply([MakeSprite([0x1d, 0x49, 0x4d, 255])], context);
@@ -103,7 +103,7 @@ public sealed class WaterTintFilterTests
     [Test]
     public void WhiteTest()
     {
-        AssetAnimationKey.WaterLandmark key = new(new WorldLandmarkDefinitionId("g000mg0004"));
+        AssetAnimationKey.WaterLandmark key = new(new WorldLandmarkDefinitionId("g000mg0004")) { ModId = null };
         SpriteFilterContext context = new(key, new TestSpriteFilterSource([]));
 
         IReadOnlyList<AssetSprite> tinted = new WaterTintFilter().Apply([MakeSprite([0xff, 0xff, 0xff, 255])], context);

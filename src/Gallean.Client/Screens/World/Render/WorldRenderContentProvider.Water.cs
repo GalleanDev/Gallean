@@ -56,7 +56,7 @@ internal sealed partial class WorldRenderContentProvider
                 return new WaterLayer(
                     BuildTileMesh(tiles, TerrainTileBleed),
                     BuildProgram(shore),
-                    BuildAlbedo(assets));
+                    BuildAlbedo(waterTiles.ModId, assets));
             }
             else
             {
@@ -204,11 +204,11 @@ internal sealed partial class WorldRenderContentProvider
             return program;
         }
 
-        private static List<SKShader> BuildAlbedo(IAssetProvider assets)
+        private static List<SKShader> BuildAlbedo(ModId? modId, IAssetProvider assets)
         {
             using CleanupList leases = new();
 
-            AssetCache<Animation>.Lease lease = leases.Add(assets.GetRequiredAnimation(new AssetAnimationKey.Water()));
+            AssetCache<Animation>.Lease lease = leases.Add(assets.GetRequiredAnimation(new AssetAnimationKey.Water { ModId = modId }));
             Animation water = lease.Value;
             int frameCount = water.Metadata.FrameCount;
             List<SKShader> result = [with(frameCount)];

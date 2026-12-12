@@ -102,7 +102,7 @@ internal sealed partial class LeaderImportScreenViewModel : AbstractScreenViewMo
 
             result.Add(new LeaderImportLeaderViewModel(
                 entry,
-                new AssetSpriteKey.UnitPortrait(leader.Unit.DefinitionId),
+                new AssetSpriteKey.UnitPortrait(leader.Unit.DefinitionId) { ModId = definitions.ModId },
                 UnitNameResolver.Resolve(leader.Unit, definitions, texts),
                 LeaderFormatter.FormatLevel(leader.Unit.Level),
                 LeaderFormatter.FormatBattlesWon(leader.BattlesWon),

@@ -60,6 +60,8 @@ internal sealed class TestGameDefinitionProvider : IGameDefinitionProvider
 
     public static IGameDefinitionProvider Empty { get; } = new TestGameDefinitionProvider([], [], [], [], [], [], [], [], [], [], [], CreateDefaultRaces(), [], [], [], CreateDefaultAiAttitudes());
 
+    public ModId? ModId => null;
+
     public UnitDefinition GetUnit(UnitDefinitionId id)
     {
         if (units.TryGetValue(id, out UnitDefinition? unit))

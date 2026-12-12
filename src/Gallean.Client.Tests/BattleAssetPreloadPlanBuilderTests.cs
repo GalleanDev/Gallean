@@ -97,7 +97,7 @@ public sealed class BattleAssetPreloadPlanBuilderTests
             IsLarge = true
         };
 
-        AssetAnimationKey.BattleUnitAura attackerAura = new(attackerDefinition.Id, AssetAnimationKey.BattleUnitPose.Idle, BattleSide.Attacker);
+        AssetAnimationKey.BattleUnitAura attackerAura = new(attackerDefinition.Id, AssetAnimationKey.BattleUnitPose.Idle, BattleSide.Attacker) { ModId = null };
 
         IAssetMetadataProvider assets = new TestMetadataProviderBuilder()
             .WithAnimation(attackerAura, AnimationMetadata)
@@ -107,7 +107,7 @@ public sealed class BattleAssetPreloadPlanBuilderTests
                     AssetAnimationKey.BattleEffect.AttackType.Touch,
                     AssetAnimationKey.BattleLayer.Body,
                     AssetAnimationKey.BattleEffect.AttackSide.Attack,
-                    Variant: 0),
+                    Variant: 0) { ModId = null },
                 AnimationMetadata)
             .WithAnimation(
                 new AssetAnimationKey.BattleEffect.Attack(
@@ -115,10 +115,10 @@ public sealed class BattleAssetPreloadPlanBuilderTests
                     AssetAnimationKey.BattleEffect.AttackType.Touch,
                     AssetAnimationKey.BattleLayer.Body,
                     AssetAnimationKey.BattleEffect.AttackSide.Attack,
-                    Variant: 1),
+                    Variant: 1) { ModId = null },
                 AnimationMetadata)
-            .WithAnimation(new AssetAnimationKey.BattleEffect.Death(UnitDeathAnimation.Human, IsLarge: false), AnimationMetadata)
-            .WithAnimation(new AssetAnimationKey.BattleEffect.Death(UnitDeathAnimation.Human, IsLarge: true), AnimationMetadata)
+            .WithAnimation(new AssetAnimationKey.BattleEffect.Death(UnitDeathAnimation.Human, IsLarge: false) { ModId = null }, AnimationMetadata)
+            .WithAnimation(new AssetAnimationKey.BattleEffect.Death(UnitDeathAnimation.Human, IsLarge: true) { ModId = null }, AnimationMetadata)
             .Build();
 
         IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()
@@ -127,7 +127,8 @@ public sealed class BattleAssetPreloadPlanBuilderTests
             .Build();
 
         BattleRenderState state = new(
-            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 1),
+            ModId: null,
+            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 1) { ModId = null },
             new BattleMarkerConfiguration(0.5, 0.5),
             [
                 RenderUnit(attackerDefinition, 1, BattlePosition.Left, BattleSide.Attacker, new BattleUnitState.Auras(attackerAura, Attack: null, Hit: null)),
@@ -262,7 +263,8 @@ public sealed class BattleAssetPreloadPlanBuilderTests
             .Build();
 
         BattleRenderState state = new(
-            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 1),
+            ModId: null,
+            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 1) { ModId = null },
             new BattleMarkerConfiguration(0.5, 0.5),
             [
                 RenderUnit(attackerDefinition, 1, BattlePosition.Left, BattleSide.Attacker, BattleUnitState.Auras.None),
@@ -412,7 +414,8 @@ public sealed class BattleAssetPreloadPlanBuilderTests
             .Build();
 
         BattleRenderState state = new(
-            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 1),
+            ModId: null,
+            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 1) { ModId = null },
             new BattleMarkerConfiguration(0.5, 0.5),
             [
                 RenderUnit(attackerDefinition, 1, BattlePosition.Left, BattleSide.Attacker, BattleUnitState.Auras.None),
@@ -530,7 +533,8 @@ public sealed class BattleAssetPreloadPlanBuilderTests
             .Build();
 
         BattleRenderState state = new(
-            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 1),
+            ModId: null,
+            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 1) { ModId = null },
             new BattleMarkerConfiguration(0.5, 0.5),
             [
                 RenderUnit(attackerDefinition, 1, BattlePosition.Left, BattleSide.Attacker, BattleUnitState.Auras.None),
@@ -667,14 +671,14 @@ public sealed class BattleAssetPreloadPlanBuilderTests
         UnitDefinition defenderDefinition = TestHelpers.SimpleUnitDefinition("DEF", maxHitpoints: 40, initiative: 50, damage: 10);
 
         IAssetMetadataProvider assets = new TestMetadataProviderBuilder()
-            .WithAnimation(new AssetAnimationKey.BattleEffect.Item(AssetAnimationKey.BattleEffect.ItemType.Orb), AnimationMetadata)
+            .WithAnimation(new AssetAnimationKey.BattleEffect.Item(AssetAnimationKey.BattleEffect.ItemType.Orb) { ModId = null }, AnimationMetadata)
             .WithAnimation(
                 new AssetAnimationKey.BattleEffect.Attack(
                     new UnitDefinitionId("MAGE"),
                     AssetAnimationKey.BattleEffect.AttackType.Hit,
                     AssetAnimationKey.BattleLayer.Body,
                     AssetAnimationKey.BattleEffect.AttackSide.Both,
-                    Variant: 0),
+                    Variant: 0) { ModId = null },
                 AnimationMetadata)
             .WithAnimation(
                 new AssetAnimationKey.BattleEffect.Attack(
@@ -682,7 +686,7 @@ public sealed class BattleAssetPreloadPlanBuilderTests
                     AssetAnimationKey.BattleEffect.AttackType.Touch,
                     AssetAnimationKey.BattleLayer.Body,
                     AssetAnimationKey.BattleEffect.AttackSide.Defend,
-                    Variant: 0),
+                    Variant: 0) { ModId = null },
                 AnimationMetadata)
             .Build();
 
@@ -702,7 +706,8 @@ public sealed class BattleAssetPreloadPlanBuilderTests
             .Build();
 
         BattleRenderState state = new(
-            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 1),
+            ModId: null,
+            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 1) { ModId = null },
             new BattleMarkerConfiguration(0.5, 0.5),
             [
                 RenderUnit(attackerDefinition, 1, BattlePosition.Left, BattleSide.Attacker, BattleUnitState.Auras.None),

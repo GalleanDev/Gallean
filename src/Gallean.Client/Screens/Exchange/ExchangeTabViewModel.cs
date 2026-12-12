@@ -201,7 +201,7 @@ internal sealed partial class ExchangeTabViewModel
             {
                 ItemDefinition definition = GameModel.Definitions.GetItem(item.DefinitionId);
 
-                Game.PlaySound(ItemSoundResolver.ResolveWorld(definition.Category));
+                Game.PlaySound(ItemSoundResolver.ResolveWorld(definition.Category, GameModel.ModId));
             }
 
             RefreshView();

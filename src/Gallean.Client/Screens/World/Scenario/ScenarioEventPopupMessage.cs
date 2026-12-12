@@ -37,7 +37,7 @@ internal sealed record ScenarioEventPopupMessage(
                 speakerName = ResolveUnitName(message.PortraitId.Value, definitions, texts);
             }
 
-            return new ScenarioEventPopupMessage(spans, speakerName, new AssetSpriteKey.UnitEventPortrait(message.PortraitId.Value), message.IsPortraitLeft);
+            return new ScenarioEventPopupMessage(spans, speakerName, new AssetSpriteKey.UnitEventPortrait(message.PortraitId.Value) { ModId = definitions.ModId }, message.IsPortraitLeft);
         }
         else
         {

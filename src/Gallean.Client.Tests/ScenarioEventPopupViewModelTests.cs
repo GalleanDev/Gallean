@@ -7,7 +7,7 @@ public sealed class ScenarioEventPopupViewModelTests
         return new ScenarioEventPopupMessage(
             [new ScenarioTextSpan(text, ScenarioTextSpanType.Text)],
             $"Speaker of {text}",
-            new AssetSpriteKey.UnitEventPortrait(new ScenarioEventPortraitId(text)),
+            new AssetSpriteKey.UnitEventPortrait(new ScenarioEventPortraitId(text)) { ModId = null },
             isPortraitLeft);
     }
 
@@ -18,7 +18,7 @@ public sealed class ScenarioEventPopupViewModelTests
         ScenarioEventPopupMessage second = MakeMessage("g000uu0002", isPortraitLeft: false);
         ScenarioEventPopupMessage third = MakeMessage("g000uu0003", isPortraitLeft: true);
 
-        ScenarioEventPopupViewModel popup = new([first, second, third]);
+        ScenarioEventPopupViewModel popup = new([first, second, third], modId: null);
 
         Assert.That(popup.Messages, Is.EqualTo([new ScenarioEventPopupMessageViewModel(first)]));
         Assert.That(popup.LeftPortrait.PortraitKey, Is.EqualTo(first.PortraitKey));
@@ -48,7 +48,7 @@ public sealed class ScenarioEventPopupViewModelTests
         ScenarioEventPopupMessage first = MakeMessage("g000uu0001", isPortraitLeft: true);
         ScenarioEventPopupMessage second = MakeMessage("g000uu0002", isPortraitLeft: true);
 
-        ScenarioEventPopupViewModel popup = new([first, second]);
+        ScenarioEventPopupViewModel popup = new([first, second], modId: null);
 
         Assert.That(popup.LeftPortrait.PortraitKey, Is.EqualTo(first.PortraitKey));
         Assert.That(popup.LeftPortrait.IsActive, Is.True);
@@ -62,7 +62,7 @@ public sealed class ScenarioEventPopupViewModelTests
         ScenarioEventPopupMessage first = MakeMessage("g000uu0001", isPortraitLeft: true);
         ScenarioEventPopupMessage narration = new([new ScenarioTextSpan("THE SIEGE OF TEMPERANCE", ScenarioTextSpanType.Text)], "", PortraitKey: null, IsPortraitLeft: true);
 
-        ScenarioEventPopupViewModel popup = new([first, narration]);
+        ScenarioEventPopupViewModel popup = new([first, narration], modId: null);
 
         Assert.That(popup.LeftPortrait.PortraitKey, Is.EqualTo(first.PortraitKey));
         Assert.That(popup.LeftPortrait.IsActive, Is.True);
@@ -82,7 +82,7 @@ public sealed class ScenarioEventPopupViewModelTests
     {
         ScenarioEventPopupMessage narration = new([new ScenarioTextSpan("THE SIEGE OF TEMPERANCE", ScenarioTextSpanType.Text)], "", PortraitKey: null, IsPortraitLeft: true);
 
-        ScenarioEventPopupViewModel popup = new([narration]);
+        ScenarioEventPopupViewModel popup = new([narration], modId: null);
 
         Assert.That(popup.Messages, Is.EqualTo([new ScenarioEventPopupMessageViewModel(narration)]));
         Assert.That(popup.LeftPortrait.PortraitKey, Is.Null);
@@ -97,7 +97,7 @@ public sealed class ScenarioEventPopupViewModelTests
         ScenarioEventPopupMessage narration = new([new ScenarioTextSpan("THE SIEGE OF TEMPERANCE", ScenarioTextSpanType.Text)], "", PortraitKey: null, IsPortraitLeft: true);
         ScenarioEventPopupMessage speaker = MakeMessage("g000uu0001", isPortraitLeft: true);
 
-        ScenarioEventPopupViewModel popup = new([narration, speaker]);
+        ScenarioEventPopupViewModel popup = new([narration, speaker], modId: null);
 
         Assert.That(popup.LeftPortrait.PortraitKey, Is.Null);
         Assert.That(popup.LeftPortrait.IsActive, Is.False);

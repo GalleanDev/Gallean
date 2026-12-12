@@ -18,7 +18,7 @@ public sealed class WorldObjectiveTests
         globalDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
         scenarioDb = ScenarioDatabaseLoader.Load(GameDataCommon.Path);
         campaignDb = CampaignDatabaseLoader.Load(GameDataCommon.Path);
-        definitions = new GameDefinitionProvider(globalDb);
+        definitions = new GameDefinitionProvider(globalDb, modId: null);
     }
 
     private static string FormatTarget(WorldPlan plan, WorldObjective objective)

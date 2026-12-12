@@ -25,8 +25,10 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
     private readonly FrozenDictionary<UnitDefinitionId, ImmutableArray<UnitUpgradeDefinition>> unitUpgrades;
     private readonly FrozenDictionary<UnitDefinitionId, ImmutableArray<UnitWard>> unitWards;
 
-    public GameDefinitionProvider(GlobalDatabase globalDb)
+    public GameDefinitionProvider(GlobalDatabase globalDb, ModId? modId)
     {
+        ModId = modId;
+
         ImmutableArray<WorldCityDefinition> cityDefinitions = [.. LoadCities(globalDb)];
 
         aiAttitudes = LoadAiAttitudes(globalDb).ToFrozenDictionary(a => a.Type);
@@ -49,6 +51,8 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
         unitWards = LoadUnitWards(globalDb);
         units = LoadUnits(globalDb).ToFrozenDictionary(unit => unit.Id);
     }
+
+    public ModId? ModId { get; }
 
     public UnitDefinition GetUnit(UnitDefinitionId id)
     {

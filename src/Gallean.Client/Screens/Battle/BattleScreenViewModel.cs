@@ -66,7 +66,7 @@ internal sealed partial class BattleScreenViewModel : AbstractGameScreenViewMode
         LeftGrid = new BattleGridViewModel();
         RightGrid = new BattleGridViewModel();
 
-        backgroundKey = new AssetSpriteKey.BattleBackground(location, SelectBackgroundVariant(battle.Position));
+        backgroundKey = new AssetSpriteKey.BattleBackground(location, SelectBackgroundVariant(battle.Position)) { ModId = GameModel.ModId };
         environment = SelectEnvironment(random);
         assetLeases = new CleanupList();
 
@@ -596,7 +596,7 @@ internal sealed partial class BattleScreenViewModel : AbstractGameScreenViewMode
         }
 
         Game.CloseScreen(loadingScreen);
-        Game.PlaySound(new AssetSoundKey.InterfaceOpen());
+        Game.PlaySound(new AssetSoundKey.InterfaceOpen { ModId = GameModel.ModId });
 
         SideSwitchState = new BattleSideSwitchState(RenderState, position);
         Positions = positions;
@@ -1331,8 +1331,8 @@ internal sealed partial class BattleScreenViewModel : AbstractGameScreenViewMode
         return new BattleUnitCardViewModel(
             unit.Id,
             unit.Side,
-            new AssetSpriteKey.UnitEventPortrait(ScenarioEventPortraitId.Unit(unit.DefinitionId)),
-            new AssetSpriteKey.UnitPortrait(unit.DefinitionId),
+            new AssetSpriteKey.UnitEventPortrait(ScenarioEventPortraitId.Unit(unit.DefinitionId)) { ModId = GameModel.ModId },
+            new AssetSpriteKey.UnitPortrait(unit.DefinitionId) { ModId = GameModel.ModId },
             FormatUnitName(unit.Id),
             unit.Level,
             unit.Hitpoints,

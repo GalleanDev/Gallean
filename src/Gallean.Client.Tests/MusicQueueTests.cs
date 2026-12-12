@@ -10,7 +10,7 @@ public sealed class MusicQueueTests
 
         for (int variant = 0; variant < count; variant++)
         {
-            tracks.Add(new AssetSoundKey.WorldMusic(variant));
+            tracks.Add(new AssetSoundKey.WorldMusic(variant) { ModId = null });
         }
 
         return tracks;
@@ -22,7 +22,7 @@ public sealed class MusicQueueTests
 
         for (int variant = 0; variant < count; variant++)
         {
-            tracks.Add(new AssetSoundKey.AmbientMusic(variant));
+            tracks.Add(new AssetSoundKey.AmbientMusic(variant) { ModId = null });
         }
 
         return tracks;
@@ -35,10 +35,10 @@ public sealed class MusicQueueTests
 
         IReadOnlyList<AssetSoundKey> expected =
         [
-            new AssetSoundKey.WorldMusic(0),
-            new AssetSoundKey.WorldMusic(1),
-            new AssetSoundKey.WorldMusic(2),
-            new AssetSoundKey.WorldMusic(3)
+            new AssetSoundKey.WorldMusic(0) { ModId = null },
+            new AssetSoundKey.WorldMusic(1) { ModId = null },
+            new AssetSoundKey.WorldMusic(2) { ModId = null },
+            new AssetSoundKey.WorldMusic(3) { ModId = null }
         ];
 
         Assert.That(queue.Tracks, Is.EqualTo(expected));
@@ -53,10 +53,10 @@ public sealed class MusicQueueTests
 
         IReadOnlyList<AssetSoundKey> expected =
         [
-            new AssetSoundKey.WorldMusic(2),
-            new AssetSoundKey.WorldMusic(3),
-            new AssetSoundKey.WorldMusic(1),
-            new AssetSoundKey.WorldMusic(0)
+            new AssetSoundKey.WorldMusic(2) { ModId = null },
+            new AssetSoundKey.WorldMusic(3) { ModId = null },
+            new AssetSoundKey.WorldMusic(1) { ModId = null },
+            new AssetSoundKey.WorldMusic(0) { ModId = null }
         ];
 
         Assert.That(queue.Tracks, Is.EqualTo(expected));
@@ -72,14 +72,14 @@ public sealed class MusicQueueTests
 
         IReadOnlyList<AssetSoundKey> expected =
         [
-            new AssetSoundKey.AmbientMusic(2),
-            new AssetSoundKey.WorldMusic(2),
-            new AssetSoundKey.AmbientMusic(1),
-            new AssetSoundKey.WorldMusic(3),
-            new AssetSoundKey.AmbientMusic(3),
-            new AssetSoundKey.WorldMusic(1),
-            new AssetSoundKey.AmbientMusic(0),
-            new AssetSoundKey.WorldMusic(0)
+            new AssetSoundKey.AmbientMusic(2) { ModId = null },
+            new AssetSoundKey.WorldMusic(2) { ModId = null },
+            new AssetSoundKey.AmbientMusic(1) { ModId = null },
+            new AssetSoundKey.WorldMusic(3) { ModId = null },
+            new AssetSoundKey.AmbientMusic(3) { ModId = null },
+            new AssetSoundKey.WorldMusic(1) { ModId = null },
+            new AssetSoundKey.AmbientMusic(0) { ModId = null },
+            new AssetSoundKey.WorldMusic(0) { ModId = null }
         ];
 
         Assert.That(queue.Tracks, Is.EqualTo(expected));
@@ -95,12 +95,12 @@ public sealed class MusicQueueTests
 
         IReadOnlyList<AssetSoundKey> expected =
         [
-            new AssetSoundKey.WorldMusic(2),
-            new AssetSoundKey.AmbientMusic(1),
-            new AssetSoundKey.WorldMusic(3),
-            new AssetSoundKey.AmbientMusic(0),
-            new AssetSoundKey.WorldMusic(1),
-            new AssetSoundKey.WorldMusic(0)
+            new AssetSoundKey.WorldMusic(2) { ModId = null },
+            new AssetSoundKey.AmbientMusic(1) { ModId = null },
+            new AssetSoundKey.WorldMusic(3) { ModId = null },
+            new AssetSoundKey.AmbientMusic(0) { ModId = null },
+            new AssetSoundKey.WorldMusic(1) { ModId = null },
+            new AssetSoundKey.WorldMusic(0) { ModId = null }
         ];
 
         Assert.That(queue.Tracks, Is.EqualTo(expected));

@@ -7,7 +7,7 @@ public sealed class RefineConfigurationMapTests
     [Test]
     public void BattleUnitTest()
     {
-        AssetAnimationKey.BattleUnit key = new(new UnitDefinitionId("g000uu0001"), AssetAnimationKey.BattleUnitPose.Idle, BattleSide.Attacker);
+        AssetAnimationKey.BattleUnit key = new(new UnitDefinitionId("g000uu0001"), AssetAnimationKey.BattleUnitPose.Idle, BattleSide.Attacker) { ModId = null };
 
         Assert.That(RefineConfigurationMap.GetConfiguration(key), Is.EqualTo(new RefineConfiguration(MinClipDimension: 90)));
     }
@@ -15,7 +15,7 @@ public sealed class RefineConfigurationMapTests
     [Test]
     public void CursorTest()
     {
-        AssetAnimationKey.Cursor key = new(AssetAnimationKey.CursorType.Default);
+        AssetAnimationKey.Cursor key = new(AssetAnimationKey.CursorType.Default) { ModId = null };
 
         Assert.That(RefineConfigurationMap.GetConfiguration(key), Is.EqualTo(new RefineConfiguration(MinClipDimension: 128)));
     }

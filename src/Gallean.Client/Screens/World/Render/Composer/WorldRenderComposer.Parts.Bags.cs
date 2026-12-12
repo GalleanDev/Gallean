@@ -12,7 +12,7 @@ internal sealed partial class WorldRenderComposer
             WorldMap Map,
             WorldVisibility Visibility);
 
-        public static IReadOnlyList<MapObject> Build(Input input)
+        public static IReadOnlyList<MapObject> Build(Input input, ModId? modId)
         {
             List<MapObject> objects = [];
 
@@ -26,7 +26,7 @@ internal sealed partial class WorldRenderComposer
                     objects.Add(new Bag(
                         bag.Position,
                         GetDepth(bag.Position, Layer.Bags),
-                        new AssetSpriteKey.Bag(isWater, bag.Variant.Value)));
+                        new AssetSpriteKey.Bag(isWater, bag.Variant.Value) { ModId = modId }));
                 }
             }
 

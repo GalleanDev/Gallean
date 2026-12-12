@@ -53,8 +53,8 @@ internal sealed partial class WorldRenderComposer
 
             return new StackMove(
                 stackId,
-                GetMoveSoundKey(sourceStep, destinationStep.Position, leader.DefinitionId),
-                new AssetSpriteKey.StackBanner(subraces[stack.SubraceId].BannerVariant.Value),
+                GetMoveSoundKey(sourceStep, destinationStep.Position, leader.DefinitionId, definitions.ModId),
+                new AssetSpriteKey.StackBanner(subraces[stack.SubraceId].BannerVariant.Value) { ModId = definitions.ModId },
                 steps,
                 StackSpriteBuilder.GetOpacity(stack),
                 isObjective,
@@ -97,13 +97,14 @@ internal sealed partial class WorldRenderComposer
 
         public static WorldRenderState.Effect BuildStackCreate(
             IAssetMetadataProvider assets,
-            WorldPosition position)
+            WorldPosition position,
+            ModId? modId)
         {
-            AssetAnimationKey.StackCreateEffect effectKey = new();
+            AssetAnimationKey.StackCreateEffect effectKey = new() { ModId = modId };
             AssetAnimationMetadata metadata = assets.GetRequiredAnimationMetadata(effectKey);
 
             return new WorldRenderState.Effect(
-                new AssetSoundKey.StackCreate(),
+                new AssetSoundKey.StackCreate { ModId = modId },
                 position,
                 GetDepth(position, Layer.StackCreate),
                 effectKey,
@@ -112,9 +113,10 @@ internal sealed partial class WorldRenderComposer
 
         public static WorldRenderState.Effect BuildStackOwnerChange(
             IAssetMetadataProvider assets,
-            WorldPosition position)
+            WorldPosition position,
+            ModId? modId)
         {
-            AssetAnimationKey.StackOwnerChangeEffect effectKey = new();
+            AssetAnimationKey.StackOwnerChangeEffect effectKey = new() { ModId = modId };
             AssetAnimationMetadata metadata = assets.GetRequiredAnimationMetadata(effectKey);
 
             return new WorldRenderState.Effect(
@@ -125,14 +127,14 @@ internal sealed partial class WorldRenderComposer
                 metadata.FrameCount);
         }
 
-        public static WorldRenderState.Effect BuildMountainRemove(IAssetMetadataProvider assets, WorldPosition center, int radius)
+        public static WorldRenderState.Effect BuildMountainRemove(IAssetMetadataProvider assets, WorldPosition center, int radius, ModId? modId)
         {
             int size = (2 * radius) + 1;
-            AssetAnimationKey.MountainRemoveEffect effectKey = new(size);
+            AssetAnimationKey.MountainRemoveEffect effectKey = new(size) { ModId = modId };
             AssetAnimationMetadata metadata = assets.GetRequiredAnimationMetadata(effectKey);
 
             return new WorldRenderState.Effect(
-                new AssetSoundKey.Occupy(),
+                new AssetSoundKey.Occupy { ModId = modId },
                 center,
                 GetDepth(center, Layer.MountainRemove),
                 effectKey,
@@ -141,9 +143,10 @@ internal sealed partial class WorldRenderComposer
 
         public static StackBattle BuildStackBattle(
             IAssetMetadataProvider assets,
-            WorldPosition position)
+            WorldPosition position,
+            ModId? modId)
         {
-            AssetAnimationKey.StackBattleEffect effectKey = new();
+            AssetAnimationKey.StackBattleEffect effectKey = new() { ModId = modId };
             AssetAnimationMetadata metadata = assets.GetRequiredAnimationMetadata(effectKey);
 
             return new StackBattle(
@@ -171,7 +174,7 @@ internal sealed partial class WorldRenderComposer
             {
                 for (int sublayer = 0; sublayer < AssetAnimationKey.WorldSpellEffect.SublayerCount; sublayer++)
                 {
-                    AssetAnimationKey.WorldSpellEffect key = new(spellId, effectLayer, sublayer);
+                    AssetAnimationKey.WorldSpellEffect key = new(spellId, effectLayer, sublayer) { ModId = definitions.ModId };
                     AssetAnimationMetadata? metadata = assets.GetOptionalAnimationMetadata(key);
 
                     if (metadata is not null)
@@ -200,24 +203,24 @@ internal sealed partial class WorldRenderComposer
             }
 
             return new SpellCast(
-                new AssetSoundKey.WorldSpellCast(spellId),
+                new AssetSoundKey.WorldSpellCast(spellId) { ModId = definitions.ModId },
                 position,
                 [.. layers.OrderBy(layer => layer.Depth)],
                 summonedStack?.Id,
                 frameCount);
         }
 
-        private static AssetSoundKey GetMoveSoundKey(StackMoveStep sourceStep, WorldPosition destination, UnitDefinitionId leaderDefinitionId)
+        private static AssetSoundKey GetMoveSoundKey(StackMoveStep sourceStep, WorldPosition destination, UnitDefinitionId leaderDefinitionId, ModId? modId)
         {
             if (sourceStep.AssetKey is AssetAnimationKey.StackBoat)
             {
-                return new AssetSoundKey.StackBoatMove();
+                return new AssetSoundKey.StackBoatMove { ModId = modId };
             }
             else
             {
                 int variant = StableHash.Combine(destination.X, destination.Y).Mod(AssetSoundKey.StackUnitMove.VariantCount);
 
-                return new AssetSoundKey.StackUnitMove(leaderDefinitionId, variant);
+                return new AssetSoundKey.StackUnitMove(leaderDefinitionId, variant) { ModId = modId };
             }
         }
 
@@ -225,11 +228,11 @@ internal sealed partial class WorldRenderComposer
         {
             if (definitions.GetUnit(leaderDefinitionId).Category == UnitCategory.Summon)
             {
-                return new AssetAnimationKey.StackSummonDestroyEffect();
+                return new AssetAnimationKey.StackSummonDestroyEffect { ModId = definitions.ModId };
             }
             else
             {
-                return new AssetAnimationKey.StackDestroyEffect();
+                return new AssetAnimationKey.StackDestroyEffect { ModId = definitions.ModId };
             }
         }
 
@@ -237,11 +240,11 @@ internal sealed partial class WorldRenderComposer
         {
             if (definitions.GetUnit(leaderDefinitionId).Category == UnitCategory.Summon)
             {
-                return new AssetSoundKey.StackSummonDestroy();
+                return new AssetSoundKey.StackSummonDestroy { ModId = definitions.ModId };
             }
             else
             {
-                return new AssetSoundKey.StackDestroy();
+                return new AssetSoundKey.StackDestroy { ModId = definitions.ModId };
             }
         }
 
@@ -288,7 +291,7 @@ internal sealed partial class WorldRenderComposer
                 sprite.SpriteKey,
                 sprite.ShadowKey,
                 sprite.AuraKey,
-                new AssetSpriteKey.StackBanner(subraces[stack.SubraceId].BannerVariant.Value),
+                new AssetSpriteKey.StackBanner(subraces[stack.SubraceId].BannerVariant.Value) { ModId = definitions.ModId },
                 StackSpriteBuilder.GetOpacity(stack));
 
             return new SpellCastLayer.Summon(summoned, revealFrame);

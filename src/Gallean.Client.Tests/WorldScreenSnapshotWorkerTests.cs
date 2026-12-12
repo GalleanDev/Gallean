@@ -374,8 +374,8 @@ public sealed class WorldScreenSnapshotWorkerTests
             animationLoads.Clear();
         }
 
-        using AssetCache<Animation>.Lease firstLease = assets.GetRequiredAnimation(new AssetAnimationKey.StackUnit(firstLeader.Id, AssetAnimationKey.StackUnitPose.Stop, (int)WorldStackDirection.South));
-        using AssetCache<Animation>.Lease secondLease = assets.GetRequiredAnimation(new AssetAnimationKey.StackUnit(secondLeader.Id, AssetAnimationKey.StackUnitPose.Stop, (int)WorldStackDirection.South));
+        using AssetCache<Animation>.Lease firstLease = assets.GetRequiredAnimation(new AssetAnimationKey.StackUnit(firstLeader.Id, AssetAnimationKey.StackUnitPose.Stop, (int)WorldStackDirection.South) { ModId = null });
+        using AssetCache<Animation>.Lease secondLease = assets.GetRequiredAnimation(new AssetAnimationKey.StackUnit(secondLeader.Id, AssetAnimationKey.StackUnitPose.Stop, (int)WorldStackDirection.South) { ModId = null });
 
         Assert.That(animationLoads, Is.Empty);
     }
@@ -465,8 +465,8 @@ public sealed class WorldScreenSnapshotWorkerTests
             animationLoads.Clear();
         }
 
-        AssetAnimationKey.StackUnit firstKey = new(firstLeader.Id, AssetAnimationKey.StackUnitPose.Stop, (int)WorldStackDirection.South);
-        AssetAnimationKey.StackUnit secondKey = new(secondLeader.Id, AssetAnimationKey.StackUnitPose.Stop, (int)WorldStackDirection.South);
+        AssetAnimationKey.StackUnit firstKey = new(firstLeader.Id, AssetAnimationKey.StackUnitPose.Stop, (int)WorldStackDirection.South) { ModId = null };
+        AssetAnimationKey.StackUnit secondKey = new(secondLeader.Id, AssetAnimationKey.StackUnitPose.Stop, (int)WorldStackDirection.South) { ModId = null };
 
         using (assets.GetRequiredAnimation(firstKey))
         {

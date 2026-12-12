@@ -17,16 +17,16 @@ internal sealed class GameCapitalSource(GameImages images, CapitalSceneExtractor
         {
             if (race != WorldRace.Neutral)
             {
-                AssetSpriteKey.CapitalBackground background = new(race, 0);
-                AssetSpriteKey.CapitalBackgroundV2 backgroundV2 = new(race, 0);
+                AssetSpriteKey.CapitalBackground background = new(race, 0) { ModId = null };
+                AssetSpriteKey.CapitalBackgroundV2 backgroundV2 = new(race, 0) { ModId = null };
 
                 yield return RequiredSprite(background, source => source.Capitals.GetBackground(background.Race, background.Variant));
                 yield return RequiredSprite(backgroundV2, source => source.Capitals.GetBackground(backgroundV2.Race, backgroundV2.Variant));
 
                 for (int variant = 1; variant < AssetSpriteKey.CapitalBackground.VariantCount; variant++)
                 {
-                    AssetSpriteKey.CapitalBackground key = new(race, variant);
-                    AssetSpriteKey.CapitalBackgroundV2 keyV2 = new(race, variant);
+                    AssetSpriteKey.CapitalBackground key = new(race, variant) { ModId = null };
+                    AssetSpriteKey.CapitalBackgroundV2 keyV2 = new(race, variant) { ModId = null };
 
                     yield return OptionalSprite(key, source => source.Capitals.GetBackground(key.Race, key.Variant));
                     yield return OptionalSprite(keyV2, source => source.Capitals.GetBackground(keyV2.Race, keyV2.Variant));
@@ -34,7 +34,7 @@ internal sealed class GameCapitalSource(GameImages images, CapitalSceneExtractor
 
                 for (int variant = 0; variant < AssetAnimationKey.CapitalBackgroundOverlay.VariantCount; variant++)
                 {
-                    AssetAnimationKey.CapitalBackgroundOverlay key = new(race, variant);
+                    AssetAnimationKey.CapitalBackgroundOverlay key = new(race, variant) { ModId = null };
 
                     yield return OptionalAnimation(key, source => source.Capitals.GetSceneAnimation(key.Race, key.Variant));
                 }
@@ -43,7 +43,7 @@ internal sealed class GameCapitalSource(GameImages images, CapitalSceneExtractor
 
         foreach (WorldPlayerBuildingDefinitionId buildingId in buildingIds)
         {
-            AssetAnimationKey.CapitalBuilding key = new(buildingId);
+            AssetAnimationKey.CapitalBuilding key = new(buildingId) { ModId = null };
 
             yield return RequiredAnimation(key, source => source.Capitals.GetBuildingAnimation(key));
         }

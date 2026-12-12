@@ -22,12 +22,12 @@ internal sealed class GameInterfaceSource
     public static IEnumerable<GameAssetDescriptor> ListDescriptors()
     {
         yield return RequiredSprite(
-            new AssetSpriteKey.MainMenuBackground(),
+            new AssetSpriteKey.MainMenuBackground { ModId = null },
             source => source.Interfaces.GetMainMenuBackground());
 
         for (int variant = 0; variant < AssetAnimationKey.MainMenuBackgroundOverlay.VariantCount; variant++)
         {
-            AssetAnimationKey.MainMenuBackgroundOverlay key = new(variant);
+            AssetAnimationKey.MainMenuBackgroundOverlay key = new(variant) { ModId = null };
 
             yield return RequiredAnimation(key, source => source.Interfaces.GetMainMenuAnimation(key.Variant));
         }
@@ -37,12 +37,12 @@ internal sealed class GameInterfaceSource
             if (race != WorldRace.Neutral)
             {
                 yield return RequiredSprite(
-                    new AssetSpriteKey.RaceSelectionBackground(race),
+                    new AssetSpriteKey.RaceSelectionBackground(race) { ModId = null },
                     source => source.Interfaces.GetRaceSelectionBackground(race));
 
                 for (int variant = 0; variant < AssetAnimationKey.RaceSelectionBackgroundOverlay.VariantCount; variant++)
                 {
-                    AssetAnimationKey.RaceSelectionBackgroundOverlay key = new(race, variant);
+                    AssetAnimationKey.RaceSelectionBackgroundOverlay key = new(race, variant) { ModId = null };
 
                     yield return OptionalAnimation(key, source => source.Interfaces.GetRaceSelectionAnimation(key.Race, key.Variant));
                 }
@@ -51,7 +51,7 @@ internal sealed class GameInterfaceSource
 
         foreach (AssetAnimationKey.SiteType type in Enum.GetValues<AssetAnimationKey.SiteType>())
         {
-            yield return RequiredSprite(new AssetSpriteKey.SiteImage(type), source => source.Interfaces.GetSiteImage(type));
+            yield return RequiredSprite(new AssetSpriteKey.SiteImage(type) { ModId = null }, source => source.Interfaces.GetSiteImage(type));
         }
     }
 

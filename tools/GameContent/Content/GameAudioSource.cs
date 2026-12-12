@@ -18,139 +18,139 @@ internal sealed partial class GameAudioSource(
         IReadOnlyCollection<ScenarioId> scenarioIds)
     {
         yield return OptionalSound(
-            new AssetSoundKey.StackDestroy(),
+            new AssetSoundKey.StackDestroy { ModId = null },
             source => source.Audio.GetBankSound(Audio.StackDestroySounds, variant: 0));
 
         yield return OptionalSound(
-            new AssetSoundKey.StackSummonDestroy(),
+            new AssetSoundKey.StackSummonDestroy { ModId = null },
             source => source.Audio.GetBankSound(Audio.StackSummonDestroySounds, variant: 0));
 
         yield return OptionalSound(
-            new AssetSoundKey.StackCreate(),
+            new AssetSoundKey.StackCreate { ModId = null },
             source => source.Audio.GetBankSound(Audio.StackCreateSounds, variant: 0));
 
         yield return OptionalSound(
-            new AssetSoundKey.StackBoatMove(),
+            new AssetSoundKey.StackBoatMove { ModId = null },
             source => source.Audio.GetBankSound(Audio.StackBoatMoveSounds, variant: 0));
 
         yield return OptionalSound(
-            new AssetSoundKey.InterfaceOpen(),
+            new AssetSoundKey.InterfaceOpen { ModId = null },
             source => source.Audio.GetBankSound(Audio.InterfaceOpenSounds, variant: 0));
 
         yield return OptionalSound(
-            new AssetSoundKey.Beep(),
+            new AssetSoundKey.Beep { ModId = null },
             source => source.Audio.GetBankSound(Audio.BeepSounds, variant: 0));
 
         yield return OptionalSound(
-            new AssetSoundKey.BookOpen(),
+            new AssetSoundKey.BookOpen { ModId = null },
             source => source.Audio.GetBankSound(Audio.BookOpenSounds, variant: 0));
 
         yield return OptionalSound(
-            new AssetSoundKey.BookClose(),
+            new AssetSoundKey.BookClose { ModId = null },
             source => source.Audio.GetBankSound(Audio.BookCloseSounds, variant: 0));
 
         yield return OptionalSound(
-            new AssetSoundKey.TurnStart(),
+            new AssetSoundKey.TurnStart { ModId = null },
             source => source.Audio.GetBankSound(Audio.TurnStartSounds, variant: 0));
 
         yield return OptionalSound(
-            new AssetSoundKey.WorldBattleStart(),
+            new AssetSoundKey.WorldBattleStart { ModId = null },
             source => source.Audio.GetBankSound(Audio.WorldBattleStartSounds, variant: 0));
 
         yield return OptionalSound(
-            new AssetSoundKey.Occupy(),
+            new AssetSoundKey.Occupy { ModId = null },
             source => source.Audio.GetBankSound(Audio.OccupySounds, variant: 0));
 
         yield return OptionalSound(
-            new AssetSoundKey.RuinEnter(),
+            new AssetSoundKey.RuinEnter { ModId = null },
             source => source.Audio.GetBankSound(Audio.RuinEnterSounds, variant: 0));
 
         yield return OptionalSound(
-            new AssetSoundKey.CityEnter(),
+            new AssetSoundKey.CityEnter { ModId = null },
             source => source.Audio.GetBankSound(Audio.CityEnterSounds, variant: 0));
 
         yield return OptionalSound(
-            new AssetSoundKey.CityExit(),
+            new AssetSoundKey.CityExit { ModId = null },
             source => source.Audio.GetBankSound(Audio.CityExitSounds, variant: 0));
 
         yield return OptionalSound(
-            new AssetSoundKey.RuinLoot(),
+            new AssetSoundKey.RuinLoot { ModId = null },
             source => source.Audio.GetBankSound(Audio.RuinLootSounds, variant: 0));
 
         yield return OptionalSound(
-            new AssetSoundKey.BuildingConstruct(),
+            new AssetSoundKey.BuildingConstruct { ModId = null },
             source => source.Audio.GetBankSound(Audio.BuildingConstructSounds, variant: 0));
 
         yield return OptionalSound(
-            new AssetSoundKey.CityGrow(),
+            new AssetSoundKey.CityGrow { ModId = null },
             source => source.Audio.GetBankSound(Audio.CityGrowSounds, variant: 0));
 
         yield return OptionalSound(
-            new AssetSoundKey.CityRiotEnd(),
+            new AssetSoundKey.CityRiotEnd { ModId = null },
             source => source.Audio.GetBankSound(Audio.CityRiotEndSounds, variant: 0));
 
         yield return OptionalSound(
-            new AssetSoundKey.BagPickUp(),
+            new AssetSoundKey.BagPickUp { ModId = null },
             source => source.Audio.GetBankSound(Audio.BagPickUpSounds, variant: 0));
 
         yield return OptionalSound(
-            new AssetSoundKey.UnitPurchase(),
+            new AssetSoundKey.UnitPurchase { ModId = null },
             source => source.Audio.GetBankSound(Audio.UnitPurchaseSounds, variant: 0));
 
         yield return OptionalSound(
-            new AssetSoundKey.SitePurchase(),
+            new AssetSoundKey.SitePurchase { ModId = null },
             source => source.Audio.GetBankSound(Audio.SitePurchaseSounds, variant: 0));
 
         yield return OptionalSound(
-            new AssetSoundKey.SiteEnter(),
+            new AssetSoundKey.SiteEnter { ModId = null },
             source => source.Audio.GetBankSound(Audio.SiteEnterSounds, variant: 0));
 
         yield return OptionalSound(
-            new AssetSoundKey.ItemUse(),
+            new AssetSoundKey.ItemUse { ModId = null },
             source => source.Audio.GetBankSound(Audio.ItemUseSounds, variant: 0));
 
         yield return OptionalSound(
-            new AssetSoundKey.SpellResearch(),
+            new AssetSoundKey.SpellResearch { ModId = null },
             source => source.Audio.GetBankSound(Audio.SpellResearchSounds, variant: 0));
 
         yield return OptionalSound(
-            new AssetSoundKey.ThiefAction(),
+            new AssetSoundKey.ThiefAction { ModId = null },
             source => source.Audio.GetBankSound(Audio.ThiefActionSounds, variant: 0));
 
         yield return OptionalSound(
-            new AssetSoundKey.MenuMusic(),
+            new AssetSoundKey.MenuMusic { ModId = null },
             source => source.Audio.GetMusic(Audio.MenuMusic, variant: 0));
 
         for (int variant = 0; variant < AssetSoundKey.BattleMusic.VariantCount; variant++)
         {
-            AssetSoundKey.BattleMusic key = new(variant);
+            AssetSoundKey.BattleMusic key = new(variant) { ModId = null };
 
             yield return OptionalSound(key, source => source.Audio.GetMusicTrack(Audio.BattleMusic, key.Variant));
         }
 
         for (int variant = 0; variant < AssetSoundKey.WorldMusic.VariantCount; variant++)
         {
-            AssetSoundKey.WorldMusic key = new(variant);
+            AssetSoundKey.WorldMusic key = new(variant) { ModId = null };
 
             yield return OptionalSound(key, source => source.Audio.GetMusic(Audio.WorldMusic, key.Variant));
         }
 
         for (int variant = 0; variant < AssetSoundKey.AmbientMusic.VariantCount; variant++)
         {
-            AssetSoundKey.AmbientMusic key = new(variant);
+            AssetSoundKey.AmbientMusic key = new(variant) { ModId = null };
 
             yield return OptionalSound(key, source => source.Audio.GetMusic(Audio.AmbientMusic, key.Variant));
         }
 
         yield return OptionalSound(
-            new AssetSoundKey.BriefingMusic(),
+            new AssetSoundKey.BriefingMusic { ModId = null },
             source => source.Audio.GetMusic(Audio.BriefingMusic, variant: 0));
 
         foreach (ScenarioId scenarioId in scenarioIds)
         {
-            AssetSoundKey.VictoryMusic victoryKey = new(scenarioId);
-            AssetSoundKey.BriefingVoice voiceKey = new(scenarioId);
-            AssetSoundKey.VictoryVoice victoryVoiceKey = new(scenarioId);
+            AssetSoundKey.VictoryMusic victoryKey = new(scenarioId) { ModId = null };
+            AssetSoundKey.BriefingVoice voiceKey = new(scenarioId) { ModId = null };
+            AssetSoundKey.VictoryVoice victoryVoiceKey = new(scenarioId) { ModId = null };
 
             yield return OptionalSound(victoryKey, source => source.Audio.GetVictoryMusic(victoryKey.ScenarioId));
             yield return OptionalSound(voiceKey, source => source.Audio.GetBriefingVoice(voiceKey.ScenarioId));
@@ -161,30 +161,30 @@ internal sealed partial class GameAudioSource(
         {
             for (int variant = 0; variant < AssetSoundKey.CapitalMusic.VariantCount; variant++)
             {
-                AssetSoundKey.CapitalMusic key = new(race, variant);
+                AssetSoundKey.CapitalMusic key = new(race, variant) { ModId = null };
 
                 yield return OptionalSound(key, source => source.Audio.GetMusicTrack(Audio.CapitalMusic(key.Race), key.Variant));
             }
         }
 
         yield return OptionalSound(
-            new AssetSoundKey.BattleEffect.Heal(),
+            new AssetSoundKey.BattleEffect.Heal { ModId = null },
             source => source.Audio.GetBankSound(Audio.BattleHealSounds, variant: 0));
 
         yield return OptionalSound(
-            new AssetSoundKey.BattleEffect.Death(),
+            new AssetSoundKey.BattleEffect.Death { ModId = null },
             source => source.Audio.GetBankSound(Audio.BattleDeathSounds, variant: 0));
 
         foreach (AssetSoundKey.BattleEffect.StatusType status in Enum.GetValues<AssetSoundKey.BattleEffect.StatusType>())
         {
-            AssetSoundKey.BattleEffect.Status key = new(status);
+            AssetSoundKey.BattleEffect.Status key = new(status) { ModId = null };
 
             yield return OptionalSound(key, source => source.Audio.GetBankSound(Audio.BattleStatusSounds(key.Type), variant: 0));
         }
 
         foreach (AssetSoundKey.BattleEffect.PotionType potion in Enum.GetValues<AssetSoundKey.BattleEffect.PotionType>())
         {
-            AssetSoundKey.BattleEffect.Potion key = new(potion);
+            AssetSoundKey.BattleEffect.Potion key = new(potion) { ModId = null };
 
             yield return OptionalSound(key, source => source.Audio.GetBankSound(Audio.BattlePotionSounds(key.Type), variant: 0));
         }
@@ -193,7 +193,7 @@ internal sealed partial class GameAudioSource(
         {
             for (int variant = 0; variant < AssetSoundKey.BattleUnitAttack.VariantCount; variant++)
             {
-                AssetSoundKey.BattleUnitAttack key = new(unitId, variant);
+                AssetSoundKey.BattleUnitAttack key = new(unitId, variant) { ModId = null };
 
                 yield return OptionalSound(
                     key,
@@ -202,7 +202,7 @@ internal sealed partial class GameAudioSource(
 
             for (int variant = 0; variant < AssetSoundKey.BattleUnitHit.VariantCount; variant++)
             {
-                AssetSoundKey.BattleUnitHit key = new(unitId, variant);
+                AssetSoundKey.BattleUnitHit key = new(unitId, variant) { ModId = null };
 
                 yield return OptionalSound(
                     key,
@@ -211,7 +211,7 @@ internal sealed partial class GameAudioSource(
 
             for (int variant = 0; variant < AssetSoundKey.BattleUnitTouch.VariantCount; variant++)
             {
-                AssetSoundKey.BattleUnitTouch key = new(unitId, variant);
+                AssetSoundKey.BattleUnitTouch key = new(unitId, variant) { ModId = null };
 
                 yield return OptionalSound(
                     key,
@@ -220,7 +220,7 @@ internal sealed partial class GameAudioSource(
 
             for (int variant = 0; variant < AssetSoundKey.BattleUnitDamaged.VariantCount; variant++)
             {
-                AssetSoundKey.BattleUnitDamaged key = new(unitId, variant);
+                AssetSoundKey.BattleUnitDamaged key = new(unitId, variant) { ModId = null };
 
                 yield return OptionalSound(
                     key,
@@ -229,7 +229,7 @@ internal sealed partial class GameAudioSource(
 
             for (int variant = 0; variant < AssetSoundKey.StackUnitMove.VariantCount; variant++)
             {
-                AssetSoundKey.StackUnitMove key = new(unitId, variant);
+                AssetSoundKey.StackUnitMove key = new(unitId, variant) { ModId = null };
 
                 yield return OptionalSound(
                     key,
@@ -238,12 +238,12 @@ internal sealed partial class GameAudioSource(
 
             for (int variant = 0; variant < AssetSoundKey.StackUnitResponse.VariantCount; variant++)
             {
-                AssetSoundKey.StackUnitResponse key = new(unitId, variant);
+                AssetSoundKey.StackUnitResponse key = new(unitId, variant) { ModId = null };
 
                 yield return OptionalSound(key, source => source.Audio.GetBankSound(Audio.StackUnitResponseSounds(key.DefinitionId), key.Variant));
             }
 
-            AssetSoundKey.StackUnitAttack attackKey = new(unitId);
+            AssetSoundKey.StackUnitAttack attackKey = new(unitId) { ModId = null };
 
             yield return OptionalSound(
                 attackKey,
@@ -251,12 +251,12 @@ internal sealed partial class GameAudioSource(
 
             for (int variant = 0; variant < AssetSoundKey.StackUnitIdle.VariantCount; variant++)
             {
-                AssetSoundKey.StackUnitIdle key = new(unitId, variant);
+                AssetSoundKey.StackUnitIdle key = new(unitId, variant) { ModId = null };
 
                 yield return OptionalSound(key, source => source.Audio.GetBankSound(Audio.StackUnitIdleSounds(key.DefinitionId), key.Variant));
             }
 
-            AssetSoundKey.StackUnitDeath deathKey = new(unitId);
+            AssetSoundKey.StackUnitDeath deathKey = new(unitId) { ModId = null };
 
             yield return OptionalSound(
                 deathKey,
@@ -265,28 +265,28 @@ internal sealed partial class GameAudioSource(
 
         foreach (WorldSpellDefinitionId spellId in spellIds)
         {
-            AssetSoundKey.WorldSpellCast key = new(spellId);
+            AssetSoundKey.WorldSpellCast key = new(spellId) { ModId = null };
 
             yield return OptionalSound(key, source => source.Audio.GetBankSound(Spells.CastSounds(key.SpellId), variant: 0));
         }
 
         foreach (AssetSoundKey.AmbientSoundType ambient in Enum.GetValues<AssetSoundKey.AmbientSoundType>())
         {
-            AssetSoundKey.Ambient key = new(ambient);
+            AssetSoundKey.Ambient key = new(ambient) { ModId = null };
 
             yield return OptionalSound(key, source => source.Audio.GetBankSound(Audio.AmbientSounds(key.Type), variant: 0));
         }
 
         foreach (WorldRace race in Enum.GetValues<WorldRace>())
         {
-            AssetSoundKey.AmbientCapital key = new(race);
+            AssetSoundKey.AmbientCapital key = new(race) { ModId = null };
 
             yield return OptionalSound(key, source => source.Audio.GetBankSound(Audio.AmbientCapitalSounds(key.Race), variant: 0));
         }
 
         for (int variant = 0; variant < AssetSoundKey.AmbientRuin.VariantCount; variant++)
         {
-            AssetSoundKey.AmbientRuin key = new(variant);
+            AssetSoundKey.AmbientRuin key = new(variant) { ModId = null };
 
             yield return OptionalSound(key, source => source.Audio.GetBankSound(Audio.AmbientRuinSounds, key.Variant));
         }

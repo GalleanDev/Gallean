@@ -147,7 +147,7 @@ internal sealed partial class ManagementScreenViewModel : AbstractGameScreenView
             gameModel,
             gameViewModel,
             ScreenMusic.Keep,
-            new AssetSoundKey.BookOpen(),
+            new AssetSoundKey.BookOpen { ModId = gameModel.ModId },
             screen => [new SpellbookTabViewModel(gameModel, gameViewModel, screen)]);
     }
 
@@ -157,7 +157,7 @@ internal sealed partial class ManagementScreenViewModel : AbstractGameScreenView
             gameModel,
             gameViewModel,
             ScreenMusic.Keep,
-            new AssetSoundKey.BookOpen(),
+            new AssetSoundKey.BookOpen { ModId = gameModel.ModId },
             screen => [new QuestTabViewModel(gameModel, gameViewModel, screen)]);
     }
 
@@ -182,7 +182,7 @@ internal sealed partial class ManagementScreenViewModel : AbstractGameScreenView
 
             for (int variant = 0; variant < AssetSoundKey.CapitalMusic.VariantCount; variant++)
             {
-                tracks.Add(new AssetSoundKey.CapitalMusic(race, variant));
+                tracks.Add(new AssetSoundKey.CapitalMusic(race, variant) { ModId = gameModel.ModId });
             }
 
             return ScreenMusic.Tracks(MusicQueue.Create(tracks, isLooping: true));
@@ -199,7 +199,7 @@ internal sealed partial class ManagementScreenViewModel : AbstractGameScreenView
 
         if (fortification is WorldCapital)
         {
-            return new AssetSoundKey.InterfaceOpen();
+            return new AssetSoundKey.InterfaceOpen { ModId = gameModel.ModId };
         }
         else
         {

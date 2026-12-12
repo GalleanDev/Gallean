@@ -235,7 +235,7 @@ public sealed class ExtractScenarioTests
         GlobalDatabase globalDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
         CampaignDatabase campaignDb = CampaignDatabaseLoader.Load(GameDataCommon.Path);
         ScenarioDatabase scenarioDb = ScenarioDatabaseLoader.Load(sb.GetPath("Output.galleandata"), new Db.ScenarioId("S200SC0000"));
-        IGameDefinitionProvider definitions = new GameDefinitionProvider(globalDb);
+        IGameDefinitionProvider definitions = new GameDefinitionProvider(globalDb, modId: null);
         WorldState state = ScenarioLoader.Load(globalDb, scenarioDb, campaignDb, new ScenarioId("S200SC0000"), definitions, new GlobalVariables()).State;
 
         Assert.That(FormatFortifications(state), Is.EqualTo([
@@ -265,7 +265,7 @@ public sealed class ExtractScenarioTests
         GlobalDatabase globalDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
         CampaignDatabase campaignDb = CampaignDatabaseLoader.Load(GameDataCommon.Path);
         ScenarioDatabase scenarioDb = ScenarioDatabaseLoader.Load(sb.GetPath("Output.galleandata"), new Db.ScenarioId("S200SC0000"));
-        IGameDefinitionProvider definitions = new GameDefinitionProvider(globalDb);
+        IGameDefinitionProvider definitions = new GameDefinitionProvider(globalDb, modId: null);
         IGameTextProvider texts = new GameTextProvider(globalDb, scenarioDb, scenarioDb.TextScenarios, LanguageDatabase.Empty);
         WorldState state = ScenarioLoader.Load(globalDb, scenarioDb, campaignDb, new ScenarioId("S200SC0000"), definitions, new GlobalVariables()).State;
 
@@ -297,7 +297,7 @@ public sealed class ExtractScenarioTests
         GlobalDatabase globalDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
         CampaignDatabase campaignDb = CampaignDatabaseLoader.Load(GameDataCommon.Path);
         ScenarioDatabase scenarioDb = ScenarioDatabaseLoader.Load(sb.GetPath("Output.galleandata"), new Db.ScenarioId("S200SC0000"));
-        IGameDefinitionProvider definitions = new GameDefinitionProvider(globalDb);
+        IGameDefinitionProvider definitions = new GameDefinitionProvider(globalDb, modId: null);
         WorldState state = ScenarioLoader.Load(globalDb, scenarioDb, campaignDb, new ScenarioId("S200SC0000"), definitions, new GlobalVariables()).State;
 
         Assert.That(state.Map.Width, Is.EqualTo(48));
@@ -329,7 +329,7 @@ public sealed class ExtractScenarioTests
         GlobalDatabase globalDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
         CampaignDatabase campaignDb = CampaignDatabaseLoader.Load(GameDataCommon.Path);
         ScenarioDatabase scenarioDb = ScenarioDatabaseLoader.Load(sb.GetPath("Output.galleandata"), new Db.ScenarioId("S200SC0000"));
-        IGameDefinitionProvider definitions = new GameDefinitionProvider(globalDb);
+        IGameDefinitionProvider definitions = new GameDefinitionProvider(globalDb, modId: null);
         WorldState state = ScenarioLoader.Load(globalDb, scenarioDb, campaignDb, new ScenarioId("S200SC0000"), definitions, new GlobalVariables()).State;
 
         Assert.That(state.Players.Values.Select(player => $"{player.Id.Value} {player.Race} gold={player.Resources.Gold}"), Is.EqualTo([
@@ -419,7 +419,7 @@ public sealed class ExtractScenarioTests
         GlobalDatabase globalDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
         CampaignDatabase campaignDb = CampaignDatabaseLoader.Load(sb.GetPath("Output.galleandata"));
         ScenarioDatabase scenarioDb = ScenarioDatabaseLoader.Load(sb.GetPath("Output.galleandata"), new Db.ScenarioId("S201SC0000"));
-        IGameDefinitionProvider definitions = new GameDefinitionProvider(globalDb);
+        IGameDefinitionProvider definitions = new GameDefinitionProvider(globalDb, modId: null);
         WorldState state = ScenarioLoader.Load(globalDb, scenarioDb, campaignDb, new ScenarioId("S201SC0000"), definitions, new GlobalVariables()).State;
 
         Assert.That(FormatPlayers(state), Is.EqualTo([

@@ -33,7 +33,7 @@ internal sealed partial class TrainerTabViewModel
 
     public ManagementScreenViewModel Screen { get; }
     public override string TabHeader => Tr("Trainer");
-    public override AssetSpriteKey.SiteImage SiteImageKey { get; } = new(AssetAnimationKey.SiteType.Trainer);
+    public override AssetSpriteKey.SiteImage SiteImageKey => new(AssetAnimationKey.SiteType.Trainer) { ModId = GameModel.ModId };
 
     public SiteStackViewModel Stack { get; }
     public DragDropViewModel DragDrop { get; }
@@ -301,7 +301,7 @@ internal sealed partial class TrainerTabViewModel
         UnitExperience experience = GameModel.Stats.GetWorldUnitExperience(unit);
 
         return new TrainerInspectedUnitViewModel(
-            new AssetSpriteKey.UnitEventPortrait(ScenarioEventPortraitId.Unit(unit.DefinitionId)),
+            new AssetSpriteKey.UnitEventPortrait(ScenarioEventPortraitId.Unit(unit.DefinitionId)) { ModId = GameModel.ModId },
             UnitNameResolver.Resolve(unit, GameModel.Definitions, GameModel.Texts),
             ResolveTrainingGain(trainingUnit, trainingUnit.TrainableExperience),
             ResolveBarExperience(experience),
@@ -334,7 +334,7 @@ internal sealed partial class TrainerTabViewModel
             GameModel.Stats);
 
         return new SiteOfferViewModel(
-            new IconViewModel.Unit(new AssetSpriteKey.UnitPortrait(unit.DefinitionId)),
+            new IconViewModel.Unit(new AssetSpriteKey.UnitPortrait(unit.DefinitionId) { ModId = GameModel.ModId }),
             details,
             UnitNameResolver.Resolve(unit, GameModel.Definitions, GameModel.Texts),
             TrSpans("Level {0:*}", unit.Level),

@@ -13,7 +13,7 @@ internal sealed partial class WorldRenderComposer
             PlayerRaces PlayerRaces,
             WorldVisibility Visibility);
 
-        public static IReadOnlyList<MapObject> Build(Input input, IAssetMetadataProvider assets)
+        public static IReadOnlyList<MapObject> Build(Input input, IAssetMetadataProvider assets, ModId? modId)
         {
             List<MapObject> objects = [];
 
@@ -27,11 +27,11 @@ internal sealed partial class WorldRenderComposer
                         fortification.Entrance,
                         depth,
                         fortification.Footprint,
-                        GetFortificationSprite(input.PlayerRaces, fortification)));
+                        GetFortificationSprite(input.PlayerRaces, fortification, modId)));
 
                     if (fortification is WorldCity city)
                     {
-                        AssetAnimationKey.CityShadow shadowKey = new(city.DefinitionId.Level);
+                        AssetAnimationKey.CityShadow shadowKey = new(city.DefinitionId.Level) { ModId = modId };
 
                         if (assets.GetOptionalAnimationMetadata(shadowKey) is not null)
                         {
@@ -48,7 +48,7 @@ internal sealed partial class WorldRenderComposer
                             ruin.Entrance,
                             GetDepth(ruin.Entrance, Layer.Banners),
                             ruin.Footprint,
-                            new AssetSpriteKey.RuinBanner(IsLooted: false)));
+                            new AssetSpriteKey.RuinBanner(IsLooted: false) { ModId = modId }));
                     }
                 }
             }
@@ -68,13 +68,14 @@ internal sealed partial class WorldRenderComposer
 
         private static AssetAnimationKey GetFortificationSprite(
             PlayerRaces playerRaces,
-            WorldFortification fortification)
+            WorldFortification fortification,
+            ModId? modId)
         {
             return fortification switch
             {
-                WorldCity city => new AssetAnimationKey.City(city.DefinitionId.Level),
-                WorldCapital capital => new AssetAnimationKey.Capital(playerRaces[capital.OwnerId], capital.CapturedById is not null),
-                WorldRuin ruin => new AssetAnimationKey.Ruin(ruin.LooterId is not null, ruin.Variant.Value)
+                WorldCity city => new AssetAnimationKey.City(city.DefinitionId.Level) { ModId = modId },
+                WorldCapital capital => new AssetAnimationKey.Capital(playerRaces[capital.OwnerId], capital.CapturedById is not null) { ModId = modId },
+                WorldRuin ruin => new AssetAnimationKey.Ruin(ruin.LooterId is not null, ruin.Variant.Value) { ModId = modId }
             };
         }
     }

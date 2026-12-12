@@ -116,7 +116,7 @@ public sealed class ScenarioFileCorpusTests
 
         GlobalDatabase globalDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
         CampaignDatabase campaignDb = CampaignDatabaseLoader.Load(GameDataCommon.Path);
-        IGameDefinitionProvider definitions = new GameDefinitionProvider(globalDb);
+        IGameDefinitionProvider definitions = new GameDefinitionProvider(globalDb, modId: null);
 
         StringBuilder report = new();
         int loaded = 0;

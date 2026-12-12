@@ -38,13 +38,13 @@ public sealed class AssetPreloaderTests
     public async Task PreloadInitialTest()
     {
         UnitDefinitionId definitionId = new("ATK");
-        AssetSpriteKey.BattleBackground background = new(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 1);
-        AssetAnimationKey.BattleUnitAura aura = new(definitionId, AssetAnimationKey.BattleUnitPose.Idle, BattleSide.Attacker);
+        AssetSpriteKey.BattleBackground background = new(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 1) { ModId = null };
+        AssetAnimationKey.BattleUnitAura aura = new(definitionId, AssetAnimationKey.BattleUnitPose.Idle, BattleSide.Attacker) { ModId = null };
         AssetPreloadPlan plan = new(
             [
                 new AssetPreloadItem.Sprite(background),
-                new AssetPreloadItem.Animation(new AssetAnimationKey.BattleUnitShadow(definitionId, AssetAnimationKey.BattleUnitPose.Idle, BattleSide.Attacker)),
-                new AssetPreloadItem.Animation(new AssetAnimationKey.BattleUnit(definitionId, AssetAnimationKey.BattleUnitPose.Idle, BattleSide.Attacker)),
+                new AssetPreloadItem.Animation(new AssetAnimationKey.BattleUnitShadow(definitionId, AssetAnimationKey.BattleUnitPose.Idle, BattleSide.Attacker) { ModId = null }),
+                new AssetPreloadItem.Animation(new AssetAnimationKey.BattleUnit(definitionId, AssetAnimationKey.BattleUnitPose.Idle, BattleSide.Attacker) { ModId = null }),
                 new AssetPreloadItem.Animation(aura)
             ],
             [],
@@ -76,8 +76,8 @@ public sealed class AssetPreloaderTests
         AssetKey[] preloadedAssets =
         [
             background,
-            new AssetAnimationKey.BattleUnitShadow(definitionId, AssetAnimationKey.BattleUnitPose.Idle, BattleSide.Attacker),
-            new AssetAnimationKey.BattleUnit(definitionId, AssetAnimationKey.BattleUnitPose.Idle, BattleSide.Attacker),
+            new AssetAnimationKey.BattleUnitShadow(definitionId, AssetAnimationKey.BattleUnitPose.Idle, BattleSide.Attacker) { ModId = null },
+            new AssetAnimationKey.BattleUnit(definitionId, AssetAnimationKey.BattleUnitPose.Idle, BattleSide.Attacker) { ModId = null },
             aura
         ];
 
@@ -88,7 +88,7 @@ public sealed class AssetPreloaderTests
     [Test]
     public async Task PreloadSoundTest()
     {
-        AssetSoundKey key = new AssetSoundKey.BattleEffect.Heal();
+        AssetSoundKey key = new AssetSoundKey.BattleEffect.Heal { ModId = null };
         TestAssetProviderBuilder builder = new();
         AssetSound data = builder.CreateSound(TestSounds.Create(SoundDecoder.MixerSampleRate, SoundDecoder.MixerChannels, 64));
         int resolvedCount = 0;

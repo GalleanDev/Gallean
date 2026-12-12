@@ -62,7 +62,7 @@ public sealed class WorldAmbientSoundControllerTests
 
     private static AmbientSound Sound(AssetSoundKey.AmbientSoundType type, int x, int y)
     {
-        return new AmbientSound(new AssetSoundKey.Ambient(type), new WorldFootprint(new WorldPosition(x, y), 1, 1));
+        return new AmbientSound(new AssetSoundKey.Ambient(type) { ModId = null }, new WorldFootprint(new WorldPosition(x, y), 1, 1));
     }
 
     [Test]

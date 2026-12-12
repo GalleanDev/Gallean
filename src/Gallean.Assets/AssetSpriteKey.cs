@@ -12,13 +12,13 @@ public closed record AssetSpriteKey : AssetImageKey, IParsable<AssetSpriteKey>
     {
         internal const string Category = "ground";
 
-        public override string CanonicalId => $"{Category}/{Token(Terrain)}";
+        protected override string NeutralId => $"{Category}/{Token(Terrain)}";
 
         internal static Ground? Parse(IReadOnlyList<string> tokens)
         {
             return tokens switch
             {
-                [string terrain] => new Ground(ParseEnum<WorldMapTerrain>(terrain)),
+                [string terrain] => new Ground(ParseEnum<WorldMapTerrain>(terrain)) { ModId = null },
                 _ => null
             };
         }
@@ -37,16 +37,16 @@ public closed record AssetSpriteKey : AssetImageKey, IParsable<AssetSpriteKey>
 
         public int Variant { get; } = Variant.Mod(GetVariantCount(Set, Shape));
 
-        public override string CanonicalId => $"{Category}/{SetToken()}/{ShapeToken()}/{Variant}";
+        protected override string NeutralId => $"{Category}/{SetToken()}/{ShapeToken()}/{Variant}";
 
         internal static GroundBorder? Parse(IReadOnlyList<string> tokens)
         {
             return tokens switch
             {
                 [string set, "edge", string edges, string variant] => new GroundBorder(
-                    ParseEnum<GroundBorderSet>(set), new GroundBorderShape.Edges(ParseEdges(edges)), ParseInt(variant)),
+                    ParseEnum<GroundBorderSet>(set), new GroundBorderShape.Edges(ParseEdges(edges)), ParseInt(variant)) { ModId = null },
                 [string set, "corner", string corners, string variant] => new GroundBorder(
-                    ParseEnum<GroundBorderSet>(set), new GroundBorderShape.Corners(ParseCorners(corners)), ParseInt(variant)),
+                    ParseEnum<GroundBorderSet>(set), new GroundBorderShape.Corners(ParseCorners(corners)), ParseInt(variant)) { ModId = null },
                 _ => null
             };
         }
@@ -223,7 +223,7 @@ public closed record AssetSpriteKey : AssetImageKey, IParsable<AssetSpriteKey>
 
         public int Variant { get; } = Variant.Mod(GetVariantCount(Terrain));
 
-        public override string CanonicalId => $"{Category}/{Token(Terrain)}/{Variant}";
+        protected override string NeutralId => $"{Category}/{Token(Terrain)}/{Variant}";
 
         internal static Tree? Parse(IReadOnlyList<string> tokens)
         {
@@ -239,7 +239,7 @@ public closed record AssetSpriteKey : AssetImageKey, IParsable<AssetSpriteKey>
                 return null;
             }
 
-            return new Tree(parsed, ParseInt(variant));
+            return new Tree(parsed, ParseInt(variant)) { ModId = null };
         }
 
         public static int GetVariantCount(WorldMapTerrain terrain)
@@ -266,7 +266,7 @@ public closed record AssetSpriteKey : AssetImageKey, IParsable<AssetSpriteKey>
         public int Size { get; } = SnapSize(Size);
         public int Variant { get; } = Variant.Mod(GetVariantCount(SnapSize(Size)));
 
-        public override string CanonicalId => $"{Category}/{Token(Race)}/{Size}/{Variant}";
+        protected override string NeutralId => $"{Category}/{Token(Race)}/{Size}/{Variant}";
 
         internal static Mountain? Parse(IReadOnlyList<string> tokens)
         {
@@ -275,7 +275,7 @@ public closed record AssetSpriteKey : AssetImageKey, IParsable<AssetSpriteKey>
                 [string race, string size, string variant] => new Mountain(
                     ParseEnum<WorldRace>(race),
                     ParseInt(size),
-                    ParseInt(variant)),
+                    ParseInt(variant)) { ModId = null },
                 _ => null
             };
         }
@@ -317,14 +317,14 @@ public closed record AssetSpriteKey : AssetImageKey, IParsable<AssetSpriteKey>
 
         public int Variant { get; } = Variant.Mod(GetVariantCount(IsWater));
 
-        public override string CanonicalId => IsWater ? $"{Category}/water/{Variant}" : $"{Category}/land/{Variant}";
+        protected override string NeutralId => IsWater ? $"{Category}/water/{Variant}" : $"{Category}/land/{Variant}";
 
         internal static Bag? Parse(IReadOnlyList<string> tokens)
         {
             return tokens switch
             {
-                ["water", string variant] => new Bag(IsWater: true, ParseInt(variant)),
-                ["land", string variant] => new Bag(IsWater: false, ParseInt(variant)),
+                ["water", string variant] => new Bag(IsWater: true, ParseInt(variant)) { ModId = null },
+                ["land", string variant] => new Bag(IsWater: false, ParseInt(variant)) { ModId = null },
                 _ => null
             };
         }
@@ -336,14 +336,14 @@ public closed record AssetSpriteKey : AssetImageKey, IParsable<AssetSpriteKey>
     {
         internal const string Category = "tombstone";
 
-        public override string CanonicalId => IsWater ? $"{Category}/water" : $"{Category}/land";
+        protected override string NeutralId => IsWater ? $"{Category}/water" : $"{Category}/land";
 
         internal static Tombstone? Parse(IReadOnlyList<string> tokens)
         {
             return tokens switch
             {
-                ["water"] => new Tombstone(IsWater: true),
-                ["land"] => new Tombstone(IsWater: false),
+                ["water"] => new Tombstone(IsWater: true) { ModId = null },
+                ["land"] => new Tombstone(IsWater: false) { ModId = null },
                 _ => null
             };
         }
@@ -357,7 +357,7 @@ public closed record AssetSpriteKey : AssetImageKey, IParsable<AssetSpriteKey>
 
         public int Variant { get; } = Variant.Mod(VariantCount);
 
-        public override string CanonicalId => $"{Category}/{Token(Race)}/{Variant}";
+        protected override string NeutralId => $"{Category}/{Token(Race)}/{Variant}";
 
         internal static CapitalBackground? Parse(IReadOnlyList<string> tokens)
         {
@@ -365,7 +365,7 @@ public closed record AssetSpriteKey : AssetImageKey, IParsable<AssetSpriteKey>
             {
                 [string race, string variant] => new CapitalBackground(
                     ParseEnum<WorldRace>(race),
-                    ParseInt(variant)),
+                    ParseInt(variant)) { ModId = null },
                 _ => null
             };
         }
@@ -377,7 +377,7 @@ public closed record AssetSpriteKey : AssetImageKey, IParsable<AssetSpriteKey>
 
         public int Variant { get; } = Variant.Mod(CapitalBackground.VariantCount);
 
-        public override string CanonicalId => $"{Category}/{Token(Race)}/{Variant}";
+        protected override string NeutralId => $"{Category}/{Token(Race)}/{Variant}";
 
         internal static CapitalBackgroundV2? Parse(IReadOnlyList<string> tokens)
         {
@@ -385,7 +385,7 @@ public closed record AssetSpriteKey : AssetImageKey, IParsable<AssetSpriteKey>
             {
                 [string race, string variant] => new CapitalBackgroundV2(
                     ParseEnum<WorldRace>(race),
-                    ParseInt(variant)),
+                    ParseInt(variant)) { ModId = null },
                 _ => null
             };
         }
@@ -395,27 +395,27 @@ public closed record AssetSpriteKey : AssetImageKey, IParsable<AssetSpriteKey>
     {
         internal const string Category = "main-menu-background";
 
-        public override string CanonicalId => Category;
+        protected override string NeutralId => Category;
     }
 
     public sealed record MainMenuBackgroundV2 : AssetSpriteKey
     {
         internal const string Category = "main-menu-background-v2";
 
-        public override string CanonicalId => Category;
+        protected override string NeutralId => Category;
     }
 
     public sealed record RaceSelectionBackground(WorldRace Race) : AssetSpriteKey
     {
         internal const string Category = "race-selection-background";
 
-        public override string CanonicalId => $"{Category}/{Token(Race)}";
+        protected override string NeutralId => $"{Category}/{Token(Race)}";
 
         internal static RaceSelectionBackground? Parse(IReadOnlyList<string> tokens)
         {
             return tokens switch
             {
-                [string race] => new RaceSelectionBackground(ParseEnum<WorldRace>(race)),
+                [string race] => new RaceSelectionBackground(ParseEnum<WorldRace>(race)) { ModId = null },
                 _ => null
             };
         }
@@ -440,7 +440,7 @@ public closed record AssetSpriteKey : AssetImageKey, IParsable<AssetSpriteKey>
 
         public int Variant { get; } = Variant.Mod(GetVariantCount(Location));
 
-        public override string CanonicalId => Location switch
+        protected override string NeutralId => Location switch
         {
             BattleLocation.Terrain terrain => $"{Category}/terrain/{Token(terrain.Value)}/{Variant}",
             BattleLocation.Boat => $"{Category}/boat/{Variant}",
@@ -454,22 +454,22 @@ public closed record AssetSpriteKey : AssetImageKey, IParsable<AssetSpriteKey>
             return tokens switch
             {
                 ["terrain", string terrain, string variant] => new BattleBackground(
-                    new BattleLocation.Terrain(ParseEnum<WorldMapTerrain>(terrain)), ParseInt(variant)),
-                ["boat", string variant] => new BattleBackground(new BattleLocation.Boat(), ParseInt(variant)),
-                ["city", string variant] => new BattleBackground(new BattleLocation.City(), ParseInt(variant)),
-                ["ruin", string variant] => new BattleBackground(new BattleLocation.Ruin(), ParseInt(variant)),
-                ["capital", string race] => new BattleBackground(new BattleLocation.Capital(ParseEnum<WorldRace>(race)), 0),
+                    new BattleLocation.Terrain(ParseEnum<WorldMapTerrain>(terrain)), ParseInt(variant)) { ModId = null },
+                ["boat", string variant] => new BattleBackground(new BattleLocation.Boat(), ParseInt(variant)) { ModId = null },
+                ["city", string variant] => new BattleBackground(new BattleLocation.City(), ParseInt(variant)) { ModId = null },
+                ["ruin", string variant] => new BattleBackground(new BattleLocation.Ruin(), ParseInt(variant)) { ModId = null },
+                ["capital", string race] => new BattleBackground(new BattleLocation.Capital(ParseEnum<WorldRace>(race)), 0) { ModId = null },
                 _ => null
             };
         }
 
-        public static IEnumerable<BattleBackground> ListAll()
+        public static IEnumerable<BattleBackground> ListAll(ModId? modId)
         {
             foreach (BattleLocation location in ListLocations())
             {
                 for (int variant = 0; variant < GetVariantCount(location); variant++)
                 {
-                    yield return new BattleBackground(location, variant);
+                    yield return new BattleBackground(location, variant) { ModId = modId };
                 }
             }
         }
@@ -524,14 +524,14 @@ public closed record AssetSpriteKey : AssetImageKey, IParsable<AssetSpriteKey>
 
         public int Variant { get; } = Variant.Mod(VariantCount);
 
-        public override string CanonicalId => IsLarge ? $"{Category}/large/{Variant}" : $"{Category}/small/{Variant}";
+        protected override string NeutralId => IsLarge ? $"{Category}/large/{Variant}" : $"{Category}/small/{Variant}";
 
         internal static BattleCorpse? Parse(IReadOnlyList<string> tokens)
         {
             return tokens switch
             {
-                ["large", string variant] => new BattleCorpse(IsLarge: true, ParseInt(variant)),
-                ["small", string variant] => new BattleCorpse(IsLarge: false, ParseInt(variant)),
+                ["large", string variant] => new BattleCorpse(IsLarge: true, ParseInt(variant)) { ModId = null },
+                ["small", string variant] => new BattleCorpse(IsLarge: false, ParseInt(variant)) { ModId = null },
                 _ => null
             };
         }
@@ -541,13 +541,13 @@ public closed record AssetSpriteKey : AssetImageKey, IParsable<AssetSpriteKey>
     {
         internal const string Category = "unit-face";
 
-        public override string CanonicalId => $"{Category}/{Token(DefinitionId)}";
+        protected override string NeutralId => $"{Category}/{Token(DefinitionId)}";
 
         internal static UnitFace? Parse(IReadOnlyList<string> tokens)
         {
             return tokens switch
             {
-                [string unitId] => new UnitFace(new UnitDefinitionId(unitId)),
+                [string unitId] => new UnitFace(new UnitDefinitionId(unitId)) { ModId = null },
                 _ => null
             };
         }
@@ -557,13 +557,13 @@ public closed record AssetSpriteKey : AssetImageKey, IParsable<AssetSpriteKey>
     {
         internal const string Category = "unit-portrait";
 
-        public override string CanonicalId => $"{Category}/{Token(DefinitionId)}";
+        protected override string NeutralId => $"{Category}/{Token(DefinitionId)}";
 
         internal static UnitPortrait? Parse(IReadOnlyList<string> tokens)
         {
             return tokens switch
             {
-                [string unitId] => new UnitPortrait(new UnitDefinitionId(unitId)),
+                [string unitId] => new UnitPortrait(new UnitDefinitionId(unitId)) { ModId = null },
                 _ => null
             };
         }
@@ -573,13 +573,13 @@ public closed record AssetSpriteKey : AssetImageKey, IParsable<AssetSpriteKey>
     {
         internal const string Category = "unit-event-portrait";
 
-        public override string CanonicalId => $"{Category}/{Token(PortraitId)}";
+        protected override string NeutralId => $"{Category}/{Token(PortraitId)}";
 
         internal static UnitEventPortrait? Parse(IReadOnlyList<string> tokens)
         {
             return tokens switch
             {
-                [string portraitId] => new UnitEventPortrait(new ScenarioEventPortraitId(portraitId)),
+                [string portraitId] => new UnitEventPortrait(new ScenarioEventPortraitId(portraitId)) { ModId = null },
                 _ => null
             };
         }
@@ -589,13 +589,13 @@ public closed record AssetSpriteKey : AssetImageKey, IParsable<AssetSpriteKey>
     {
         internal const string Category = "spell-icon";
 
-        public override string CanonicalId => $"{Category}/{Token(SpellId)}";
+        protected override string NeutralId => $"{Category}/{Token(SpellId)}";
 
         internal static SpellIcon? Parse(IReadOnlyList<string> tokens)
         {
             return tokens switch
             {
-                [string spellId] => new SpellIcon(new WorldSpellDefinitionId(spellId)),
+                [string spellId] => new SpellIcon(new WorldSpellDefinitionId(spellId)) { ModId = null },
                 _ => null
             };
         }
@@ -605,13 +605,13 @@ public closed record AssetSpriteKey : AssetImageKey, IParsable<AssetSpriteKey>
     {
         internal const string Category = "building-icon";
 
-        public override string CanonicalId => $"{Category}/{Token(BuildingId)}";
+        protected override string NeutralId => $"{Category}/{Token(BuildingId)}";
 
         internal static BuildingIcon? Parse(IReadOnlyList<string> tokens)
         {
             return tokens switch
             {
-                [string buildingId] => new BuildingIcon(new WorldPlayerBuildingDefinitionId(buildingId)),
+                [string buildingId] => new BuildingIcon(new WorldPlayerBuildingDefinitionId(buildingId)) { ModId = null },
                 _ => null
             };
         }
@@ -628,7 +628,7 @@ public closed record AssetSpriteKey : AssetImageKey, IParsable<AssetSpriteKey>
     {
         internal const string Category = "item-icon";
 
-        public override string CanonicalId => Source switch
+        protected override string NeutralId => Source switch
         {
             ItemIconSource.Item item => $"{Category}/{Token(item.ItemId)}",
             ItemIconSource.Scroll scroll => $"{Category}/scroll/{Token(scroll.Race)}"
@@ -638,8 +638,8 @@ public closed record AssetSpriteKey : AssetImageKey, IParsable<AssetSpriteKey>
         {
             return tokens switch
             {
-                ["scroll", string race] => new ItemIcon(new ItemIconSource.Scroll(ParseEnum<WorldRace>(race))),
-                [string item] => new ItemIcon(new ItemIconSource.Item(new ItemDefinitionId(item))),
+                ["scroll", string race] => new ItemIcon(new ItemIconSource.Scroll(ParseEnum<WorldRace>(race))) { ModId = null },
+                [string item] => new ItemIcon(new ItemIconSource.Item(new ItemDefinitionId(item))) { ModId = null },
                 _ => null
             };
         }
@@ -649,14 +649,14 @@ public closed record AssetSpriteKey : AssetImageKey, IParsable<AssetSpriteKey>
     {
         internal const string Category = "thief-action-image";
 
-        public override string CanonicalId => $"{Category}/{Token(Type)}/{(IsLarge ? "large" : "small")}";
+        protected override string NeutralId => $"{Category}/{Token(Type)}/{(IsLarge ? "large" : "small")}";
 
         internal static ThiefActionImage? Parse(IReadOnlyList<string> tokens)
         {
             return tokens switch
             {
-                [string type, "large"] => new ThiefActionImage(ParseEnum<WorldThiefActionType>(type), IsLarge: true),
-                [string type, "small"] => new ThiefActionImage(ParseEnum<WorldThiefActionType>(type), IsLarge: false),
+                [string type, "large"] => new ThiefActionImage(ParseEnum<WorldThiefActionType>(type), IsLarge: true) { ModId = null },
+                [string type, "small"] => new ThiefActionImage(ParseEnum<WorldThiefActionType>(type), IsLarge: false) { ModId = null },
                 _ => null
             };
         }
@@ -666,13 +666,13 @@ public closed record AssetSpriteKey : AssetImageKey, IParsable<AssetSpriteKey>
     {
         internal const string Category = "site-image";
 
-        public override string CanonicalId => $"{Category}/{Token(Type)}";
+        protected override string NeutralId => $"{Category}/{Token(Type)}";
 
         internal static SiteImage? Parse(IReadOnlyList<string> tokens)
         {
             return tokens switch
             {
-                [string type] => new SiteImage(ParseEnum<AssetAnimationKey.SiteType>(type)),
+                [string type] => new SiteImage(ParseEnum<AssetAnimationKey.SiteType>(type)) { ModId = null },
                 _ => null
             };
         }
@@ -684,13 +684,13 @@ public closed record AssetSpriteKey : AssetImageKey, IParsable<AssetSpriteKey>
 
         public int Level { get; } = Math.Clamp(Level, AssetAnimationKey.City.MinLevel, AssetAnimationKey.City.MaxLevel);
 
-        public override string CanonicalId => $"{Category}/{Level}";
+        protected override string NeutralId => $"{Category}/{Level}";
 
         internal static CityImage? Parse(IReadOnlyList<string> tokens)
         {
             return tokens switch
             {
-                [string level] => new CityImage(ParseInt(level)),
+                [string level] => new CityImage(ParseInt(level)) { ModId = null },
                 _ => null
             };
         }
@@ -700,13 +700,13 @@ public closed record AssetSpriteKey : AssetImageKey, IParsable<AssetSpriteKey>
     {
         internal const string Category = "capital-image";
 
-        public override string CanonicalId => $"{Category}/{Token(Race)}";
+        protected override string NeutralId => $"{Category}/{Token(Race)}";
 
         internal static CapitalImage? Parse(IReadOnlyList<string> tokens)
         {
             return tokens switch
             {
-                [string race] => new CapitalImage(ParseEnum<WorldRace>(race)),
+                [string race] => new CapitalImage(ParseEnum<WorldRace>(race)) { ModId = null },
                 _ => null
             };
         }
@@ -718,14 +718,14 @@ public closed record AssetSpriteKey : AssetImageKey, IParsable<AssetSpriteKey>
 
         public int Variant { get; } = Variant.Mod(GetVariantCount(Race));
 
-        public override string CanonicalId => $"{Category}/{Token(Race)}/{Variant}/{(IsLarge ? "large" : "small")}";
+        protected override string NeutralId => $"{Category}/{Token(Race)}/{Variant}/{(IsLarge ? "large" : "small")}";
 
         internal static LordFace? Parse(IReadOnlyList<string> tokens)
         {
             return tokens switch
             {
-                [string race, string variant, "large"] => new LordFace(ParseEnum<WorldRace>(race), ParseInt(variant), IsLarge: true),
-                [string race, string variant, "small"] => new LordFace(ParseEnum<WorldRace>(race), ParseInt(variant), IsLarge: false),
+                [string race, string variant, "large"] => new LordFace(ParseEnum<WorldRace>(race), ParseInt(variant), IsLarge: true) { ModId = null },
+                [string race, string variant, "small"] => new LordFace(ParseEnum<WorldRace>(race), ParseInt(variant), IsLarge: false) { ModId = null },
                 _ => null
             };
         }
@@ -741,13 +741,13 @@ public closed record AssetSpriteKey : AssetImageKey, IParsable<AssetSpriteKey>
 
         public int Variant { get; } = Variant.Mod(VariantCount);
 
-        public override string CanonicalId => $"{Category}/{Variant}";
+        protected override string NeutralId => $"{Category}/{Variant}";
 
         internal static StackBanner? Parse(IReadOnlyList<string> tokens)
         {
             return tokens switch
             {
-                [string variant] => new StackBanner(ParseInt(variant)),
+                [string variant] => new StackBanner(ParseInt(variant)) { ModId = null },
                 _ => null
             };
         }
@@ -757,14 +757,14 @@ public closed record AssetSpriteKey : AssetImageKey, IParsable<AssetSpriteKey>
     {
         internal const string Category = "city-shield";
 
-        public override string CanonicalId => IsCapital ? $"{Category}/capital/{Token(Race)}" : $"{Category}/city/{Token(Race)}";
+        protected override string NeutralId => IsCapital ? $"{Category}/capital/{Token(Race)}" : $"{Category}/city/{Token(Race)}";
 
         internal static CityShield? Parse(IReadOnlyList<string> tokens)
         {
             return tokens switch
             {
-                ["capital", string race] => new CityShield(ParseEnum<WorldRace>(race), IsCapital: true),
-                ["city", string race] => new CityShield(ParseEnum<WorldRace>(race), IsCapital: false),
+                ["capital", string race] => new CityShield(ParseEnum<WorldRace>(race), IsCapital: true) { ModId = null },
+                ["city", string race] => new CityShield(ParseEnum<WorldRace>(race), IsCapital: false) { ModId = null },
                 _ => null
             };
         }
@@ -774,14 +774,14 @@ public closed record AssetSpriteKey : AssetImageKey, IParsable<AssetSpriteKey>
     {
         internal const string Category = "ruin-banner";
 
-        public override string CanonicalId => IsLooted ? $"{Category}/looted" : $"{Category}/intact";
+        protected override string NeutralId => IsLooted ? $"{Category}/looted" : $"{Category}/intact";
 
         internal static RuinBanner? Parse(IReadOnlyList<string> tokens)
         {
             return tokens switch
             {
-                ["looted"] => new RuinBanner(IsLooted: true),
-                ["intact"] => new RuinBanner(IsLooted: false),
+                ["looted"] => new RuinBanner(IsLooted: true) { ModId = null },
+                ["intact"] => new RuinBanner(IsLooted: false) { ModId = null },
                 _ => null
             };
         }
@@ -791,13 +791,13 @@ public closed record AssetSpriteKey : AssetImageKey, IParsable<AssetSpriteKey>
     {
         internal const string Category = "rod";
 
-        public override string CanonicalId => $"{Category}/{Token(Race)}";
+        protected override string NeutralId => $"{Category}/{Token(Race)}";
 
         internal static Rod? Parse(IReadOnlyList<string> tokens)
         {
             return tokens switch
             {
-                [string race] => new Rod(ParseEnum<WorldRace>(race)),
+                [string race] => new Rod(ParseEnum<WorldRace>(race)) { ModId = null },
                 _ => null
             };
         }
@@ -807,14 +807,14 @@ public closed record AssetSpriteKey : AssetImageKey, IParsable<AssetSpriteKey>
     {
         internal const string Category = "road";
 
-        public override string CanonicalId => $"{Category}/{ConnectionsToken()}";
+        protected override string NeutralId => $"{Category}/{ConnectionsToken()}";
 
         internal static Road? Parse(IReadOnlyList<string> tokens)
         {
             return tokens switch
             {
-                ["none"] => new Road(RoadConnections.None),
-                [string connections] => new Road(ParseConnections(connections)),
+                ["none"] => new Road(RoadConnections.None) { ModId = null },
+                [string connections] => new Road(ParseConnections(connections)) { ModId = null },
                 _ => null
             };
         }
@@ -921,8 +921,8 @@ public closed record AssetSpriteKey : AssetImageKey, IParsable<AssetSpriteKey>
             [Tombstone.Category] = Tombstone.Parse,
             [CapitalBackground.Category] = CapitalBackground.Parse,
             [CapitalBackgroundV2.Category] = CapitalBackgroundV2.Parse,
-            [MainMenuBackground.Category] = _ => new MainMenuBackground(),
-            [MainMenuBackgroundV2.Category] = _ => new MainMenuBackgroundV2(),
+            [MainMenuBackground.Category] = _ => new MainMenuBackground { ModId = null },
+            [MainMenuBackgroundV2.Category] = _ => new MainMenuBackgroundV2() { ModId = null },
             [RaceSelectionBackground.Category] = RaceSelectionBackground.Parse,
             [BattleBackground.Category] = BattleBackground.Parse,
             [BattleCorpse.Category] = BattleCorpse.Parse,
@@ -986,6 +986,19 @@ public closed record AssetSpriteKey : AssetImageKey, IParsable<AssetSpriteKey>
             return null;
         }
 
+        (string neutralId, ModId? modId) = ParseModId(id);
+        AssetSpriteKey? key = ParseNeutralKey(neutralId);
+
+        if (key is null)
+        {
+            return null;
+        }
+
+        return key with { ModId = modId };
+    }
+
+    private static AssetSpriteKey? ParseNeutralKey(string id)
+    {
         string[] tokens = id.Split('/');
 
         if (Parsers.TryGetValue(tokens[0], out Func<IReadOnlyList<string>, AssetSpriteKey?>? parse))

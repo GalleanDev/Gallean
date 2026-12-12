@@ -10,7 +10,7 @@ internal sealed partial class WorldRenderComposer
 
         private static readonly WorldMapTerrain[] TerrainsByBlendOrder = [.. Enum.GetValues<WorldMapTerrain>().OrderBy(GetBlendOrder)];
 
-        public static MapTerrain Build(Input input)
+        public static MapTerrain Build(Input input, ModId? modId)
         {
             WorldMap map = input.Map;
             List<MapTile> mapTiles = [with(map.Width * map.Height)];
@@ -30,17 +30,17 @@ internal sealed partial class WorldRenderComposer
                     {
                         surface = new MapTileSurface.Water();
                         roadKey = null;
-                        AddCoastBorders(map, borders, position);
+                        AddCoastBorders(map, borders, position, modId);
                     }
                     else
                     {
                         surface = new MapTileSurface.Ground(cell.Terrain);
                         groundTerrains.Add(cell.Terrain);
-                        AddBlendBorders(map, borders, position, cell.Terrain);
+                        AddBlendBorders(map, borders, position, cell.Terrain, modId);
 
                         if (cell.Feature == WorldMapFeature.Road)
                         {
-                            roadKey = new AssetSpriteKey.Road(GetRoadConnections(map, position));
+                            roadKey = new AssetSpriteKey.Road(GetRoadConnections(map, position)) { ModId = modId };
                         }
                         else
                         {
@@ -62,7 +62,7 @@ internal sealed partial class WorldRenderComposer
                 }
             }
 
-            return new MapTerrain(map, mapTiles, groundTerrainsByBlendOrder, borders);
+            return new MapTerrain(modId, map, mapTiles, groundTerrainsByBlendOrder, borders);
         }
 
         private static int SelectBorderVariant(WorldPosition position)
@@ -70,7 +70,7 @@ internal sealed partial class WorldRenderComposer
             return StableHash.Combine(position.X, position.Y);
         }
 
-        private static void AddCoastBorders(WorldMap map, List<MapTileBorder> borders, WorldPosition position)
+        private static void AddCoastBorders(WorldMap map, List<MapTileBorder> borders, WorldPosition position, ModId? modId)
         {
             (_, AssetSpriteKey.GroundBorderCorners coastCorners) =
                 GetBorderConnections(map, position, matchTerrain: null);
@@ -91,12 +91,12 @@ internal sealed partial class WorldRenderComposer
                             new AssetSpriteKey.GroundBorder(
                                 AssetSpriteKey.GroundBorderSet.Coast,
                                 new AssetSpriteKey.GroundBorderShape.Edges(edges),
-                                SelectBorderVariant(position)),
+                                SelectBorderVariant(position)) { ModId = modId },
                             terrain,
                             new AssetSpriteKey.GroundBorder(
                                 AssetSpriteKey.GroundBorderSet.Mask,
                                 new AssetSpriteKey.GroundBorderShape.Edges(edges),
-                                SelectBorderVariant(position))));
+                                SelectBorderVariant(position)) { ModId = modId }));
                     }
 
                     if (corners != AssetSpriteKey.GroundBorderCorners.None)
@@ -106,18 +106,18 @@ internal sealed partial class WorldRenderComposer
                             new AssetSpriteKey.GroundBorder(
                                 AssetSpriteKey.GroundBorderSet.Coast,
                                 new AssetSpriteKey.GroundBorderShape.Corners(corners),
-                                SelectBorderVariant(position)),
+                                SelectBorderVariant(position)) { ModId = modId },
                             terrain,
                             new AssetSpriteKey.GroundBorder(
                                 AssetSpriteKey.GroundBorderSet.Mask,
                                 new AssetSpriteKey.GroundBorderShape.Corners(corners),
-                                SelectBorderVariant(position))));
+                                SelectBorderVariant(position)) { ModId = modId }));
                     }
                 }
             }
         }
 
-        private static void AddBlendBorders(WorldMap map, List<MapTileBorder> borders, WorldPosition position, WorldMapTerrain terrain)
+        private static void AddBlendBorders(WorldMap map, List<MapTileBorder> borders, WorldPosition position, WorldMapTerrain terrain, ModId? modId)
         {
             foreach (WorldMapTerrain neighborTerrain in TerrainsByBlendOrder)
             {
@@ -135,7 +135,7 @@ internal sealed partial class WorldRenderComposer
                             new AssetSpriteKey.GroundBorder(
                                 AssetSpriteKey.GroundBorderSet.Mask,
                                 new AssetSpriteKey.GroundBorderShape.Edges(edges),
-                                SelectBorderVariant(position)),
+                                SelectBorderVariant(position)) { ModId = modId },
                             neighborTerrain));
                     }
 
@@ -146,7 +146,7 @@ internal sealed partial class WorldRenderComposer
                             new AssetSpriteKey.GroundBorder(
                                 AssetSpriteKey.GroundBorderSet.Mask,
                                 new AssetSpriteKey.GroundBorderShape.Corners(corners),
-                                SelectBorderVariant(position)),
+                                SelectBorderVariant(position)) { ModId = modId },
                             neighborTerrain));
                     }
                 }

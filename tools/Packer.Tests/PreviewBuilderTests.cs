@@ -142,7 +142,7 @@ public sealed class PreviewBuilderTests
         AssetAnimationKey.BattleUnit key = new(
             new UnitDefinitionId("G000UU0001"),
             AssetAnimationKey.BattleUnitPose.Idle,
-            BattleSide.Attacker);
+            BattleSide.Attacker) { ModId = null };
 
         WritePack(sb.GetPath("base.galleanpack"), key, [sprite]);
 
@@ -191,7 +191,7 @@ public sealed class PreviewBuilderTests
         AssetAnimationKey.BattleUnit key = new(
             new UnitDefinitionId("G000UU0001"),
             AssetAnimationKey.BattleUnitPose.Idle,
-            BattleSide.Attacker);
+            BattleSide.Attacker) { ModId = null };
 
         WritePack(sb.GetPath("base.galleanpack"), key, [first, second]);
 
@@ -258,7 +258,7 @@ public sealed class PreviewBuilderTests
         AssetAnimationKey.BattleUnit key = new(
             new UnitDefinitionId("G000UU0001"),
             AssetAnimationKey.BattleUnitPose.Idle,
-            BattleSide.Attacker);
+            BattleSide.Attacker) { ModId = null };
 
         WritePack(sb.GetPath("base.galleanpack"), key, [first, second]);
 
@@ -321,7 +321,7 @@ public sealed class PreviewBuilderTests
         AssetAnimationKey.BattleUnit key = new(
             new UnitDefinitionId("G000UU0001"),
             AssetAnimationKey.BattleUnitPose.Idle,
-            BattleSide.Attacker);
+            BattleSide.Attacker) { ModId = null };
 
         WritePack(sb.GetPath("base.galleanpack"), key, [first, second]);
 
@@ -361,7 +361,7 @@ public sealed class PreviewBuilderTests
         AssetAnimationKey.BattleUnit key = new(
             new UnitDefinitionId("G000UU0001"),
             AssetAnimationKey.BattleUnitPose.Idle,
-            BattleSide.Attacker);
+            BattleSide.Attacker) { ModId = null };
 
         WritePack(sb.GetPath("base.galleanpack"), key, [sprite]);
 
@@ -416,7 +416,7 @@ public sealed class PreviewBuilderTests
         AssetAnimationKey.BattleUnitShadow key = new(
             new UnitDefinitionId("G000UU0001"),
             AssetAnimationKey.BattleUnitPose.Idle,
-            BattleSide.Attacker);
+            BattleSide.Attacker) { ModId = null };
 
         WritePack(sb.GetPath("base.galleanpack"), key, [sprite]);
 

@@ -16,7 +16,7 @@ public sealed class WorldAiEstimatorScenarioTests
         GlobalDatabase globalDatabase = GlobalDatabaseLoader.Load(GameDataCommon.Path);
         ScenarioDatabase scenarioDatabase = ScenarioDatabaseLoader.Load(GameDataCommon.Path);
         CampaignDatabase campaignDatabase = CampaignDatabaseLoader.Load(GameDataCommon.Path);
-        IGameDefinitionProvider definitions = new GameDefinitionProvider(globalDatabase);
+        IGameDefinitionProvider definitions = new GameDefinitionProvider(globalDatabase, modId: null);
 
         foreach (string scenarioId in ScenarioIds)
         {

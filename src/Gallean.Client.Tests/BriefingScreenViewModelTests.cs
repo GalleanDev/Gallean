@@ -80,11 +80,11 @@ public sealed class BriefingScreenViewModelTests
                 new ScenarioTextSpan(" emissaries were urged to seek Slookarijj Darkstone, member of the Clans counsel and friend of high king Morok Cloudkeeper.", ScenarioTextSpanType.Text)
             ]));
         Assert.That(briefing.Objective, Is.EqualTo("Find the Mountain Clans Diplomat Slookarijj"));
-        Assert.That(briefing.Background?.SpriteKey, Is.EqualTo(new AssetSpriteKey.RaceSelectionBackground(WorldRace.Human)));
+        Assert.That(briefing.Background?.SpriteKey, Is.EqualTo(new AssetSpriteKey.RaceSelectionBackground(WorldRace.Human) { ModId = null }));
         Assert.That(briefing.Video, Is.Null);
         Assert.That(briefing.HasVideo, Is.False);
         Assert.That(briefing.HasVoice, Is.False);
-        Assert.That(briefing.Music.Queue?.Tracks, Is.EqualTo([new AssetSoundKey.BriefingMusic()]));
+        Assert.That(briefing.Music.Queue?.Tracks, Is.EqualTo([new AssetSoundKey.BriefingMusic { ModId = null }]));
         Assert.That(briefing.Music.Queue?.IsLooping, Is.True);
     }
 
@@ -175,7 +175,7 @@ public sealed class BriefingScreenViewModelTests
 
         BriefingScreenViewModel briefing = Assert.IsOfType<BriefingScreenViewModel>(gameViewModel.TopScreen);
 
-        Assert.That(briefing.Video, Is.EqualTo(new AssetAnimationKey.BriefingVideo(new ScenarioId("S108SC0000"))));
+        Assert.That(briefing.Video, Is.EqualTo(new AssetAnimationKey.BriefingVideo(new ScenarioId("S108SC0000")) { ModId = null }));
         Assert.That(briefing.HasVideo, Is.True);
         Assert.That(briefing.VideoStartTime, Is.EqualTo(TimeSpan.FromSeconds(13.5)));
         Assert.That(briefing.Background, Is.Null);

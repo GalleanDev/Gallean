@@ -39,7 +39,7 @@ internal sealed partial class WorldRenderComposer
 
             if (leaderDefinition.IsWaterOnly)
             {
-                return new AssetAnimationKey.StackUnit(leader.DefinitionId, pose, (int)direction);
+                return new AssetAnimationKey.StackUnit(leader.DefinitionId, pose, (int)direction) { ModId = definitions.ModId };
             }
             else
             {
@@ -48,7 +48,7 @@ internal sealed partial class WorldRenderComposer
 
                 if (cell.Terrain == WorldMapTerrain.Water && !isFlying)
                 {
-                    return new AssetAnimationKey.StackBoat(FixupBoatRace(leaderDefinition.Race), pose, (int)direction);
+                    return new AssetAnimationKey.StackBoat(FixupBoatRace(leaderDefinition.Race), pose, (int)direction) { ModId = definitions.ModId };
 
                     static WorldRace FixupBoatRace(WorldRace race)
                     {
@@ -76,7 +76,7 @@ internal sealed partial class WorldRenderComposer
                         resolvedPose = pose;
                     }
 
-                    return new AssetAnimationKey.StackUnit(leader.DefinitionId, resolvedPose, (int)direction);
+                    return new AssetAnimationKey.StackUnit(leader.DefinitionId, resolvedPose, (int)direction) { ModId = definitions.ModId };
                 }
             }
         }
@@ -85,8 +85,8 @@ internal sealed partial class WorldRenderComposer
         {
             AssetAnimationKey? shadowKey = spriteKey switch
             {
-                AssetAnimationKey.StackUnit unit => new AssetAnimationKey.StackUnitShadow(unit.DefinitionId, unit.Pose, unit.Direction),
-                AssetAnimationKey.StackBoat boat => new AssetAnimationKey.StackBoatShadow(boat.Race, boat.Pose, boat.Direction),
+                AssetAnimationKey.StackUnit unit => new AssetAnimationKey.StackUnitShadow(unit.DefinitionId, unit.Pose, unit.Direction) { ModId = unit.ModId },
+                AssetAnimationKey.StackBoat boat => new AssetAnimationKey.StackBoatShadow(boat.Race, boat.Pose, boat.Direction) { ModId = boat.ModId },
                 _ => null
             };
 
@@ -104,7 +104,7 @@ internal sealed partial class WorldRenderComposer
         {
             AssetAnimationKey? auraKey = spriteKey switch
             {
-                AssetAnimationKey.StackUnit unit => new AssetAnimationKey.StackUnitAura(unit.DefinitionId, unit.Pose, unit.Direction),
+                AssetAnimationKey.StackUnit unit => new AssetAnimationKey.StackUnitAura(unit.DefinitionId, unit.Pose, unit.Direction) { ModId = unit.ModId },
                 _ => null
             };
 

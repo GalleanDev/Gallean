@@ -68,7 +68,7 @@ public sealed class WorldObjectRenderTests
 
     private static SKColor RenderMoveOverBag(TestAssetProvider assets, MapTerrain terrain, StackMove stackMove, int bagDepth)
     {
-        Bag bag = new(new WorldPosition(0, 0), bagDepth, new AssetSpriteKey.Bag(IsWater: false, 0));
+        Bag bag = new(new WorldPosition(0, 0), bagDepth, new AssetSpriteKey.Bag(IsWater: false, 0) { ModId = null });
 
         WorldRenderState state = new(Terrain: terrain, FogTiles: [], ObjectiveMarkers: [], AmbientSounds: [], MapObjects: [bag], Stacks: [], Minimap: new MinimapState(1, 1, [], []), Cursors: [], Reach: null, Highlights: new HighlightOverlay([]), SelectedPath: null, Animation: stackMove, TerrainExpansion: null, Clouds: []);
         WorldRenderContentProvider provider = new();
@@ -89,7 +89,7 @@ public sealed class WorldObjectRenderTests
 
     private static SKColor RenderEffectOverBag(TestAssetProvider assets, MapTerrain terrain, WorldAnimation animation, int bagDepth)
     {
-        Bag bag = new(new WorldPosition(0, 0), bagDepth, new AssetSpriteKey.Bag(IsWater: false, 0));
+        Bag bag = new(new WorldPosition(0, 0), bagDepth, new AssetSpriteKey.Bag(IsWater: false, 0) { ModId = null });
 
         WorldRenderState state = new(Terrain: terrain, FogTiles: [], ObjectiveMarkers: [], AmbientSounds: [], MapObjects: [bag], Stacks: [], Minimap: new MinimapState(1, 1, [], []), Cursors: [], Reach: null, Highlights: new HighlightOverlay([]), SelectedPath: null, Animation: animation, TerrainExpansion: null, Clouds: []);
         WorldRenderContentProvider provider = new();
@@ -110,8 +110,8 @@ public sealed class WorldObjectRenderTests
 
     private static SKColor RenderStackOverBag(TestAssetProvider assets, MapTerrain terrain, int stackDepth, int bagDepth)
     {
-        Bag bag = new(new WorldPosition(0, 0), bagDepth, new AssetSpriteKey.Bag(IsWater: false, 0));
-        Stack stack = new(new WorldPosition(0, 0), stackDepth, new AssetAnimationKey.StackBoat(WorldRace.Human, AssetAnimationKey.StackUnitPose.Stop, 0), ShadowKey: null, AuraKey: null, new AssetSpriteKey.StackBanner(4), Opacity: 1.0);
+        Bag bag = new(new WorldPosition(0, 0), bagDepth, new AssetSpriteKey.Bag(IsWater: false, 0) { ModId = null });
+        Stack stack = new(new WorldPosition(0, 0), stackDepth, new AssetAnimationKey.StackBoat(WorldRace.Human, AssetAnimationKey.StackUnitPose.Stop, 0) { ModId = null }, ShadowKey: null, AuraKey: null, new AssetSpriteKey.StackBanner(4) { ModId = null }, Opacity: 1.0);
 
         WorldRenderState state = new(Terrain: terrain, FogTiles: [], ObjectiveMarkers: [], AmbientSounds: [], MapObjects: [bag], Stacks: [stack], Minimap: new MinimapState(1, 1, [], []), Cursors: [], Reach: null, Highlights: new HighlightOverlay([]), SelectedPath: null, Animation: null, TerrainExpansion: null, Clouds: []);
         WorldRenderContentProvider provider = new();
@@ -177,21 +177,21 @@ public sealed class WorldObjectRenderTests
             new MapTileFeature(
                 new WorldPosition(6, 2),
                 Depth: 8,
-                new AssetSpriteKey.Tree(WorldMapTerrain.Human, 0)),
+                new AssetSpriteKey.Tree(WorldMapTerrain.Human, 0) { ModId = null }),
             new ResourceNode(
                 new WorldPosition(8, 2),
                 Depth: 10,
-                new AssetAnimationKey.Crystal(WorldResourceType.Gold))
+                new AssetAnimationKey.Crystal(WorldResourceType.Gold) { ModId = null })
         ];
         IReadOnlyList<MapObject> stacks =
         [
             new Stack(
                 new WorldPosition(7, 2),
                 Depth: 9,
-                new AssetAnimationKey.StackBoat(WorldRace.Human, AssetAnimationKey.StackUnitPose.Stop, 0),
+                new AssetAnimationKey.StackBoat(WorldRace.Human, AssetAnimationKey.StackUnitPose.Stop, 0) { ModId = null },
                 ShadowKey: null,
                 AuraKey: null,
-                new AssetSpriteKey.StackBanner(4),
+                new AssetSpriteKey.StackBanner(4) { ModId = null },
                 Opacity: 1.0)
         ];
 
@@ -203,6 +203,7 @@ public sealed class WorldObjectRenderTests
             Cells: [new WorldMapCell(WorldMapTerrain.Human, WorldMapFeature.None, new WorldObjectVariant(0))]);
 
         MapTerrain terrain = new(
+            ModId: null,
             map,
             [
                 new MapTile(
@@ -261,6 +262,7 @@ public sealed class WorldObjectRenderTests
         WorldPosition position = new(0, 0);
 
         MapTerrain terrain = new(
+            ModId: null,
             map,
             [
                 new MapTile(
@@ -273,7 +275,7 @@ public sealed class WorldObjectRenderTests
             position,
             Depth: 0,
             new WorldFootprint(position, 1, 1),
-            new AssetAnimationKey.Landmark(new WorldLandmarkDefinitionId("lmark1")));
+            new AssetAnimationKey.Landmark(new WorldLandmarkDefinitionId("lmark1")) { ModId = null });
 
         WorldRenderState state = new(Terrain: terrain, FogTiles: [], ObjectiveMarkers: [], AmbientSounds: [], MapObjects: [landmark], Stacks: [], Minimap: new MinimapState(1, 1, [], []), Cursors: [], Reach: null, Highlights: new HighlightOverlay([]), SelectedPath: null, Animation: null, TerrainExpansion: null, Clouds: []);
         WorldRenderContentProvider provider = new();
@@ -324,6 +326,7 @@ public sealed class WorldObjectRenderTests
         WorldPosition position = new(0, 0);
 
         MapTerrain terrain = new(
+            ModId: null,
             map,
             [
                 new MapTile(
@@ -336,7 +339,7 @@ public sealed class WorldObjectRenderTests
             position,
             Depth: 0,
             new WorldFootprint(position, 1, 1),
-            new AssetAnimationKey.Landmark(new WorldLandmarkDefinitionId("lmark1")));
+            new AssetAnimationKey.Landmark(new WorldLandmarkDefinitionId("lmark1")) { ModId = null });
 
         WorldRenderState state = new(Terrain: terrain, FogTiles: [], ObjectiveMarkers: [], AmbientSounds: [], MapObjects: [landmark], Stacks: [], Minimap: new MinimapState(1, 1, [], []), Cursors: [], Reach: null, Highlights: new HighlightOverlay([]), SelectedPath: null, Animation: null, TerrainExpansion: null, Clouds: []);
         WorldRenderContentProvider provider = new();
@@ -388,6 +391,7 @@ public sealed class WorldObjectRenderTests
         WorldPosition stackPosition = new(7, 2);
 
         MapTerrain terrain = new(
+            ModId: null,
             map,
             [
                 new MapTile(
@@ -399,10 +403,10 @@ public sealed class WorldObjectRenderTests
         Stack stack = new(
             stackPosition,
             Depth: 0,
-            new AssetAnimationKey.StackBoat(WorldRace.Human, AssetAnimationKey.StackUnitPose.Stop, 0),
+            new AssetAnimationKey.StackBoat(WorldRace.Human, AssetAnimationKey.StackUnitPose.Stop, 0) { ModId = null },
             ShadowKey: null,
             AuraKey: null,
-            new AssetSpriteKey.StackBanner(4),
+            new AssetSpriteKey.StackBanner(4) { ModId = null },
             Opacity: 1.0);
 
         WorldRenderState state = new(Terrain: terrain, FogTiles: [], ObjectiveMarkers: [], AmbientSounds: [], MapObjects: [], Stacks: [stack], Minimap: new MinimapState(1, 1, [], []), Cursors: [], Reach: null, Highlights: new HighlightOverlay([]), SelectedPath: null, Animation: null, TerrainExpansion: null, Clouds: []);
@@ -450,6 +454,7 @@ public sealed class WorldObjectRenderTests
         WorldPosition stackPosition = new(7, 2);
 
         MapTerrain terrain = new(
+            ModId: null,
             map,
             [
                 new MapTile(
@@ -463,10 +468,10 @@ public sealed class WorldObjectRenderTests
         Stack stack = new(
             stackPosition,
             Depth: 0,
-            new AssetAnimationKey.StackUnit(unitDefinitionId, AssetAnimationKey.StackUnitPose.Stop, 0),
-            new AssetAnimationKey.StackUnitShadow(unitDefinitionId, AssetAnimationKey.StackUnitPose.Stop, 0),
-            new AssetAnimationKey.StackUnitAura(unitDefinitionId, AssetAnimationKey.StackUnitPose.Stop, 0),
-            new AssetSpriteKey.StackBanner(4),
+            new AssetAnimationKey.StackUnit(unitDefinitionId, AssetAnimationKey.StackUnitPose.Stop, 0) { ModId = null },
+            new AssetAnimationKey.StackUnitShadow(unitDefinitionId, AssetAnimationKey.StackUnitPose.Stop, 0) { ModId = null },
+            new AssetAnimationKey.StackUnitAura(unitDefinitionId, AssetAnimationKey.StackUnitPose.Stop, 0) { ModId = null },
+            new AssetSpriteKey.StackBanner(4) { ModId = null },
             Opacity: 1.0);
 
         WorldRenderState state = new(Terrain: terrain, FogTiles: [], ObjectiveMarkers: [], AmbientSounds: [], MapObjects: [], Stacks: [stack], Minimap: new MinimapState(1, 1, [], []), Cursors: [], Reach: null, Highlights: new HighlightOverlay([]), SelectedPath: null, Animation: null, TerrainExpansion: null, Clouds: []);
@@ -493,6 +498,7 @@ public sealed class WorldObjectRenderTests
             ]);
 
         MapTerrain terrain = new(
+            ModId: null,
             map,
             [
                 new MapTile(
@@ -507,11 +513,11 @@ public sealed class WorldObjectRenderTests
 
         StackMove stackMove = new(
             new WorldStackId("Stack1"),
-            new AssetSoundKey.StackUnitMove(new UnitDefinitionId("Leader"), Variant: 0),
-            new AssetSpriteKey.StackBanner(4),
+            new AssetSoundKey.StackUnitMove(new UnitDefinitionId("Leader"), Variant: 0) { ModId = null },
+            new AssetSpriteKey.StackBanner(4) { ModId = null },
             [
-                new StackMoveStep(new WorldPosition(0, 0), 3, new AssetAnimationKey.StackBoat(WorldRace.Human, AssetAnimationKey.StackUnitPose.Move, 0), ShadowKey: null, AuraKey: null, TimeSpan.Zero),
-                new StackMoveStep(new WorldPosition(1, 0), 4, new AssetAnimationKey.StackBoat(WorldRace.Human, AssetAnimationKey.StackUnitPose.Move, 0), ShadowKey: null, AuraKey: null, TimeSpan.FromMilliseconds(200))
+                new StackMoveStep(new WorldPosition(0, 0), 3, new AssetAnimationKey.StackBoat(WorldRace.Human, AssetAnimationKey.StackUnitPose.Move, 0) { ModId = null }, ShadowKey: null, AuraKey: null, TimeSpan.Zero),
+                new StackMoveStep(new WorldPosition(1, 0), 4, new AssetAnimationKey.StackBoat(WorldRace.Human, AssetAnimationKey.StackUnitPose.Move, 0) { ModId = null }, ShadowKey: null, AuraKey: null, TimeSpan.FromMilliseconds(200))
             ],
             Opacity: 1.0,
             IsObjective: false,
@@ -571,6 +577,7 @@ public sealed class WorldObjectRenderTests
             ]);
 
         MapTerrain terrain = new(
+            ModId: null,
             map,
             [
                 new MapTile(
@@ -585,11 +592,11 @@ public sealed class WorldObjectRenderTests
 
         StackMove stackMove = new(
             new WorldStackId("Stack1"),
-            new AssetSoundKey.StackUnitMove(new UnitDefinitionId("Leader"), Variant: 0),
-            new AssetSpriteKey.StackBanner(4),
+            new AssetSoundKey.StackUnitMove(new UnitDefinitionId("Leader"), Variant: 0) { ModId = null },
+            new AssetSpriteKey.StackBanner(4) { ModId = null },
             [
-                new StackMoveStep(new WorldPosition(0, 0), 3, new AssetAnimationKey.StackBoat(WorldRace.Human, AssetAnimationKey.StackUnitPose.Move, 0), ShadowKey: null, AuraKey: null, TimeSpan.Zero),
-                new StackMoveStep(new WorldPosition(1, 0), 4, new AssetAnimationKey.StackBoat(WorldRace.Human, AssetAnimationKey.StackUnitPose.Move, 0), ShadowKey: null, AuraKey: null, TimeSpan.FromMilliseconds(200))
+                new StackMoveStep(new WorldPosition(0, 0), 3, new AssetAnimationKey.StackBoat(WorldRace.Human, AssetAnimationKey.StackUnitPose.Move, 0) { ModId = null }, ShadowKey: null, AuraKey: null, TimeSpan.Zero),
+                new StackMoveStep(new WorldPosition(1, 0), 4, new AssetAnimationKey.StackBoat(WorldRace.Human, AssetAnimationKey.StackUnitPose.Move, 0) { ModId = null }, ShadowKey: null, AuraKey: null, TimeSpan.FromMilliseconds(200))
             ],
             Opacity: 1.0,
             IsObjective: false,
@@ -655,6 +662,7 @@ public sealed class WorldObjectRenderTests
             ]);
 
         MapTerrain terrain = new(
+            ModId: null,
             map,
             [
                 new MapTile(
@@ -669,11 +677,11 @@ public sealed class WorldObjectRenderTests
 
         StackMove stackMove = new(
             new WorldStackId("Stack1"),
-            new AssetSoundKey.StackUnitMove(new UnitDefinitionId("Leader"), Variant: 0),
-            new AssetSpriteKey.StackBanner(4),
+            new AssetSoundKey.StackUnitMove(new UnitDefinitionId("Leader"), Variant: 0) { ModId = null },
+            new AssetSpriteKey.StackBanner(4) { ModId = null },
             [
-                new StackMoveStep(new WorldPosition(0, 0), 3, new AssetAnimationKey.StackBoat(WorldRace.Human, AssetAnimationKey.StackUnitPose.Move, 0), ShadowKey: null, AuraKey: null, TimeSpan.Zero),
-                new StackMoveStep(new WorldPosition(1, 0), 4, new AssetAnimationKey.StackBoat(WorldRace.Human, AssetAnimationKey.StackUnitPose.Move, 0), ShadowKey: null, AuraKey: null, TimeSpan.FromMilliseconds(200))
+                new StackMoveStep(new WorldPosition(0, 0), 3, new AssetAnimationKey.StackBoat(WorldRace.Human, AssetAnimationKey.StackUnitPose.Move, 0) { ModId = null }, ShadowKey: null, AuraKey: null, TimeSpan.Zero),
+                new StackMoveStep(new WorldPosition(1, 0), 4, new AssetAnimationKey.StackBoat(WorldRace.Human, AssetAnimationKey.StackUnitPose.Move, 0) { ModId = null }, ShadowKey: null, AuraKey: null, TimeSpan.FromMilliseconds(200))
             ],
             Opacity: 1.0,
             IsObjective: false,
@@ -712,6 +720,7 @@ public sealed class WorldObjectRenderTests
             Cells: [new WorldMapCell(WorldMapTerrain.Human, WorldMapFeature.None, new WorldObjectVariant(0))]);
 
         MapTerrain terrain = new(
+            ModId: null,
             map,
             [
                 new MapTile(
@@ -728,7 +737,7 @@ public sealed class WorldObjectRenderTests
     public void MovingStackShadowTest()
     {
         SKColor shadowColor = new(64, 64, 64);
-        AssetAnimationKey boatShadowKey = new AssetAnimationKey.StackBoatShadow(WorldRace.Human, AssetAnimationKey.StackUnitPose.Move, 0);
+        AssetAnimationKey boatShadowKey = new AssetAnimationKey.StackBoatShadow(WorldRace.Human, AssetAnimationKey.StackUnitPose.Move, 0) { ModId = null };
 
         TestAssetProviderBuilder builder = new();
         Sprite groundSprite = builder.CreateSprite(SKColors.Transparent, 64, 32);
@@ -755,6 +764,7 @@ public sealed class WorldObjectRenderTests
             ]);
 
         MapTerrain terrain = new(
+            ModId: null,
             map,
             [
                 new MapTile(
@@ -769,11 +779,11 @@ public sealed class WorldObjectRenderTests
 
         StackMove stackMove = new(
             new WorldStackId("Stack1"),
-            new AssetSoundKey.StackUnitMove(new UnitDefinitionId("Leader"), Variant: 0),
-            new AssetSpriteKey.StackBanner(4),
+            new AssetSoundKey.StackUnitMove(new UnitDefinitionId("Leader"), Variant: 0) { ModId = null },
+            new AssetSpriteKey.StackBanner(4) { ModId = null },
             [
-                new StackMoveStep(new WorldPosition(0, 0), 3, new AssetAnimationKey.StackBoat(WorldRace.Human, AssetAnimationKey.StackUnitPose.Move, 0), boatShadowKey, AuraKey: null, TimeSpan.Zero),
-                new StackMoveStep(new WorldPosition(1, 0), 4, new AssetAnimationKey.StackBoat(WorldRace.Human, AssetAnimationKey.StackUnitPose.Move, 0), boatShadowKey, AuraKey: null, TimeSpan.FromMilliseconds(200))
+                new StackMoveStep(new WorldPosition(0, 0), 3, new AssetAnimationKey.StackBoat(WorldRace.Human, AssetAnimationKey.StackUnitPose.Move, 0) { ModId = null }, boatShadowKey, AuraKey: null, TimeSpan.Zero),
+                new StackMoveStep(new WorldPosition(1, 0), 4, new AssetAnimationKey.StackBoat(WorldRace.Human, AssetAnimationKey.StackUnitPose.Move, 0) { ModId = null }, boatShadowKey, AuraKey: null, TimeSpan.FromMilliseconds(200))
             ],
             Opacity: 1.0,
             IsObjective: false,
@@ -814,6 +824,7 @@ public sealed class WorldObjectRenderTests
             ]);
 
         MapTerrain terrain = new(
+            ModId: null,
             map,
             [
                 new MapTile(
@@ -832,8 +843,8 @@ public sealed class WorldObjectRenderTests
 
         IReadOnlyList<MapObject> objects =
         [
-            new MapTileFeature(new WorldPosition(0, 0), Depth: 0, new AssetSpriteKey.Tree(WorldMapTerrain.Human, 0)),
-            new MapTileFeature(new WorldPosition(2, 0), Depth: 1, new AssetSpriteKey.Tree(WorldMapTerrain.Human, 0))
+            new MapTileFeature(new WorldPosition(0, 0), Depth: 0, new AssetSpriteKey.Tree(WorldMapTerrain.Human, 0) { ModId = null }),
+            new MapTileFeature(new WorldPosition(2, 0), Depth: 1, new AssetSpriteKey.Tree(WorldMapTerrain.Human, 0) { ModId = null })
         ];
 
         WorldRenderState state = new(
@@ -892,6 +903,7 @@ public sealed class WorldObjectRenderTests
             Cells: [new WorldMapCell(WorldMapTerrain.Human, WorldMapFeature.None, new WorldObjectVariant(0))]);
 
         MapTerrain terrain = new(
+            ModId: null,
             map,
             [
                 new MapTile(
@@ -902,7 +914,7 @@ public sealed class WorldObjectRenderTests
 
         IReadOnlyList<MapObject> objects =
         [
-            new MapTileFeature(new WorldPosition(0, 0), Depth: 0, new AssetSpriteKey.Tree(WorldMapTerrain.Human, 0))
+            new MapTileFeature(new WorldPosition(0, 0), Depth: 0, new AssetSpriteKey.Tree(WorldMapTerrain.Human, 0) { ModId = null })
         ];
 
         WorldRenderState foggedState = new(
@@ -978,6 +990,7 @@ public sealed class WorldObjectRenderTests
             ]);
 
         MapTerrain terrain = new(
+            ModId: null,
             map,
             [
                 new MapTile(
@@ -992,7 +1005,7 @@ public sealed class WorldObjectRenderTests
 
         IReadOnlyList<MapObject> objects =
         [
-            new MapTileFeature(new WorldPosition(0, 0), Depth: 0, new AssetSpriteKey.Tree(WorldMapTerrain.Human, 0))
+            new MapTileFeature(new WorldPosition(0, 0), Depth: 0, new AssetSpriteKey.Tree(WorldMapTerrain.Human, 0) { ModId = null })
         ];
 
         WorldRenderState state = new(
@@ -1048,6 +1061,7 @@ public sealed class WorldObjectRenderTests
             ]);
 
         MapTerrain terrain = new(
+            ModId: null,
             map,
             [
                 new MapTile(
@@ -1066,7 +1080,7 @@ public sealed class WorldObjectRenderTests
 
         IReadOnlyList<MapObject> objects =
         [
-            new MapTileFeature(new WorldPosition(0, 0), Depth: 0, new AssetSpriteKey.Tree(WorldMapTerrain.Human, 0))
+            new MapTileFeature(new WorldPosition(0, 0), Depth: 0, new AssetSpriteKey.Tree(WorldMapTerrain.Human, 0) { ModId = null })
         ];
 
         WorldRenderState state = new(
@@ -1121,6 +1135,7 @@ public sealed class WorldObjectRenderTests
         WorldPosition position = new(0, 0);
 
         MapTerrain terrain = new(
+            ModId: null,
             map,
             [
                 new MapTile(
@@ -1133,7 +1148,7 @@ public sealed class WorldObjectRenderTests
             position,
             Depth: 7,
             new WorldFootprint(position, 1, 1),
-            new AssetAnimationKey.Landmark(new WorldLandmarkDefinitionId("lmark1")));
+            new AssetAnimationKey.Landmark(new WorldLandmarkDefinitionId("lmark1")) { ModId = null });
 
         WorldRenderState state = new(Terrain: terrain, FogTiles: [], ObjectiveMarkers: [], AmbientSounds: [], MapObjects: [landmark], Stacks: [], Minimap: new MinimapState(1, 1, [], []), Cursors: [], Reach: null, Highlights: new HighlightOverlay([]), SelectedPath: null, Animation: null, TerrainExpansion: null, Clouds: []);
         WorldRenderContentProvider provider = new();
@@ -1193,6 +1208,7 @@ public sealed class WorldObjectRenderTests
         WorldPosition position = new(0, 0);
 
         MapTerrain terrain = new(
+            ModId: null,
             map,
             [
                 new MapTile(
@@ -1201,13 +1217,13 @@ public sealed class WorldObjectRenderTests
                     RoadKey: null)
             ], [WorldMapTerrain.Human], []);
 
-        MapTileFeature treeBelow = new(position, Depth: 3, new AssetSpriteKey.Tree(WorldMapTerrain.Neutral, 0));
-        MapTileFeature treeAbove = new(position, Depth: 9, new AssetSpriteKey.Tree(WorldMapTerrain.Neutral, 0));
+        MapTileFeature treeBelow = new(position, Depth: 3, new AssetSpriteKey.Tree(WorldMapTerrain.Neutral, 0) { ModId = null });
+        MapTileFeature treeAbove = new(position, Depth: 9, new AssetSpriteKey.Tree(WorldMapTerrain.Neutral, 0) { ModId = null });
         Landmark landmark = new(
             position,
             Depth: 6,
             new WorldFootprint(position, 1, 1),
-            new AssetAnimationKey.Landmark(new WorldLandmarkDefinitionId("lmark1")));
+            new AssetAnimationKey.Landmark(new WorldLandmarkDefinitionId("lmark1")) { ModId = null });
 
         Assert.That(RenderObjectsOverTile(assets, terrain, [treeBelow, landmark]), Is.EqualTo(SKColors.Blue));
         Assert.That(RenderObjectsOverTile(assets, terrain, [landmark, treeAbove]), Is.EqualTo(SKColors.Red));
@@ -1240,6 +1256,7 @@ public sealed class WorldObjectRenderTests
             Cells: [new WorldMapCell(WorldMapTerrain.Human, WorldMapFeature.None, new WorldObjectVariant(0))]);
 
         MapTerrain terrain = new(
+            ModId: null,
             map,
             [
                 new MapTile(
@@ -1249,10 +1266,10 @@ public sealed class WorldObjectRenderTests
             ], [WorldMapTerrain.Human], []);
 
         Effect stackDestroy = new(
-            new AssetSoundKey.StackDestroy(),
+            new AssetSoundKey.StackDestroy { ModId = null },
             position,
             Depth: 6,
-            new AssetAnimationKey.StackDestroyEffect(),
+            new AssetAnimationKey.StackDestroyEffect { ModId = null },
             FrameCount: 3);
 
         WorldRenderState state = new(Terrain: terrain, FogTiles: [], ObjectiveMarkers: [], AmbientSounds: [], MapObjects: [], Stacks: [], Minimap: new MinimapState(1, 1, [], []), Cursors: [], Reach: null, Highlights: new HighlightOverlay([]), SelectedPath: null, Animation: stackDestroy, TerrainExpansion: null, Clouds: []);
@@ -1307,6 +1324,7 @@ public sealed class WorldObjectRenderTests
             Cells: [new WorldMapCell(WorldMapTerrain.Human, WorldMapFeature.None, new WorldObjectVariant(0))]);
 
         MapTerrain terrain = new(
+            ModId: null,
             map,
             [
                 new MapTile(
@@ -1316,10 +1334,10 @@ public sealed class WorldObjectRenderTests
             ], [WorldMapTerrain.Human], []);
 
         Effect stackCreate = new(
-            new AssetSoundKey.StackCreate(),
+            new AssetSoundKey.StackCreate { ModId = null },
             position,
             Depth: 6,
-            new AssetAnimationKey.StackCreateEffect(),
+            new AssetAnimationKey.StackCreateEffect { ModId = null },
             FrameCount: 3);
 
         WorldRenderState state = new(Terrain: terrain, FogTiles: [], ObjectiveMarkers: [], AmbientSounds: [], MapObjects: [], Stacks: [], Minimap: new MinimapState(1, 1, [], []), Cursors: [], Reach: null, Highlights: new HighlightOverlay([]), SelectedPath: null, Animation: stackCreate, TerrainExpansion: null, Clouds: []);
@@ -1351,8 +1369,8 @@ public sealed class WorldObjectRenderTests
     public void SummonSpellRevealTest()
     {
         WorldSpellDefinitionId spellId = new("G000SS0008");
-        AssetAnimationKey.WorldSpellEffect overKey = new(spellId, AssetAnimationKey.WorldSpellEffectLayer.Over, Sublayer: 0);
-        AssetAnimationKey.StackUnit summonKey = new(new UnitDefinitionId("summoned"), AssetAnimationKey.StackUnitPose.Stop, Direction: 0);
+        AssetAnimationKey.WorldSpellEffect overKey = new(spellId, AssetAnimationKey.WorldSpellEffectLayer.Over, Sublayer: 0) { ModId = null };
+        AssetAnimationKey.StackUnit summonKey = new(new UnitDefinitionId("summoned"), AssetAnimationKey.StackUnitPose.Stop, Direction: 0) { ModId = null };
 
         TestAssetProviderBuilder builder = new();
         Sprite groundSprite = builder.CreateSprite(SKColors.Transparent, 64, 32);
@@ -1382,6 +1400,7 @@ public sealed class WorldObjectRenderTests
             Cells: [new WorldMapCell(WorldMapTerrain.Human, WorldMapFeature.None, new WorldObjectVariant(0))]);
 
         MapTerrain terrain = new(
+            ModId: null,
             map,
             [
                 new MapTile(
@@ -1391,10 +1410,10 @@ public sealed class WorldObjectRenderTests
             ], [WorldMapTerrain.Human], []);
 
         SpellCast spellCast = new(
-            new AssetSoundKey.WorldSpellCast(spellId),
+            new AssetSoundKey.WorldSpellCast(spellId) { ModId = null },
             position,
             [
-                new SpellCastLayer.Summon(new Stack(position, Depth: 4, summonKey, ShadowKey: null, AuraKey: null, new AssetSpriteKey.StackBanner(0), Opacity: 1.0), RevealFrame: 2),
+                new SpellCastLayer.Summon(new Stack(position, Depth: 4, summonKey, ShadowKey: null, AuraKey: null, new AssetSpriteKey.StackBanner(0) { ModId = null }, Opacity: 1.0), RevealFrame: 2),
                 new SpellCastLayer.Effect(overKey, Depth: 100, FrameCount: 4)
             ],
             new WorldStackId("summoned"),
@@ -1432,8 +1451,8 @@ public sealed class WorldObjectRenderTests
     public void SpellCastLayersTest()
     {
         WorldSpellDefinitionId spellId = new("G000SS0008");
-        AssetAnimationKey.WorldSpellEffect underKey = new(spellId, AssetAnimationKey.WorldSpellEffectLayer.Under, Sublayer: 0);
-        AssetAnimationKey.WorldSpellEffect overKey = new(spellId, AssetAnimationKey.WorldSpellEffectLayer.Over, Sublayer: 0);
+        AssetAnimationKey.WorldSpellEffect underKey = new(spellId, AssetAnimationKey.WorldSpellEffectLayer.Under, Sublayer: 0) { ModId = null };
+        AssetAnimationKey.WorldSpellEffect overKey = new(spellId, AssetAnimationKey.WorldSpellEffectLayer.Over, Sublayer: 0) { ModId = null };
 
         TestAssetProviderBuilder builder = new();
         Sprite groundSprite = builder.CreateSprite(SKColors.Transparent, 64, 32);
@@ -1463,6 +1482,7 @@ public sealed class WorldObjectRenderTests
             Cells: [new WorldMapCell(WorldMapTerrain.Human, WorldMapFeature.None, new WorldObjectVariant(0))]);
 
         MapTerrain terrain = new(
+            ModId: null,
             map,
             [
                 new MapTile(
@@ -1471,10 +1491,10 @@ public sealed class WorldObjectRenderTests
                     RoadKey: null)
             ], [WorldMapTerrain.Human], []);
 
-        Bag bag = new(position, Depth: 5, new AssetSpriteKey.Bag(IsWater: false, 0));
+        Bag bag = new(position, Depth: 5, new AssetSpriteKey.Bag(IsWater: false, 0) { ModId = null });
 
         SpellCast underOnly = new(
-            new AssetSoundKey.WorldSpellCast(spellId),
+            new AssetSoundKey.WorldSpellCast(spellId) { ModId = null },
             position,
             [new SpellCastLayer.Effect(underKey, Depth: 1, FrameCount: 1)],
             SummonedStackId: null,
@@ -1517,6 +1537,7 @@ public sealed class WorldObjectRenderTests
             Cells: [new WorldMapCell(WorldMapTerrain.Human, WorldMapFeature.None, new WorldObjectVariant(0))]);
 
         MapTerrain terrain = new(
+            ModId: null,
             map,
             [
                 new MapTile(
@@ -1526,17 +1547,17 @@ public sealed class WorldObjectRenderTests
             ], [WorldMapTerrain.Human], []);
 
         Effect stackCreate = new(
-            new AssetSoundKey.StackCreate(),
+            new AssetSoundKey.StackCreate { ModId = null },
             position,
             Depth: 131648,
-            new AssetAnimationKey.StackCreateEffect(),
+            new AssetAnimationKey.StackCreateEffect { ModId = null },
             FrameCount: 1);
 
         Effect stackDestroy = new(
-            new AssetSoundKey.StackDestroy(),
+            new AssetSoundKey.StackDestroy { ModId = null },
             position,
             Depth: 131647,
-            new AssetAnimationKey.StackDestroyEffect(),
+            new AssetAnimationKey.StackDestroyEffect { ModId = null },
             FrameCount: 1);
 
         int belowEffects = 393;
@@ -1552,8 +1573,8 @@ public sealed class WorldObjectRenderTests
     public void SpellCastLayersAcrossTilesTest()
     {
         WorldSpellDefinitionId spellId = new("G000SS0008");
-        AssetAnimationKey.WorldSpellEffect frontKey = new(spellId, AssetAnimationKey.WorldSpellEffectLayer.Front, Sublayer: 0);
-        AssetAnimationKey.WorldSpellEffect topKey = new(spellId, AssetAnimationKey.WorldSpellEffectLayer.Top, Sublayer: 0);
+        AssetAnimationKey.WorldSpellEffect frontKey = new(spellId, AssetAnimationKey.WorldSpellEffectLayer.Front, Sublayer: 0) { ModId = null };
+        AssetAnimationKey.WorldSpellEffect topKey = new(spellId, AssetAnimationKey.WorldSpellEffectLayer.Top, Sublayer: 0) { ModId = null };
 
         TestAssetProviderBuilder builder = new();
         Sprite groundSprite = builder.CreateSprite(SKColors.Transparent, 64, 32);
@@ -1583,16 +1604,17 @@ public sealed class WorldObjectRenderTests
         WorldMap map = new(Width: 2, Height: 1, Cells: [cell, cell]);
 
         MapTerrain terrain = new(
+            ModId: null,
             map,
             [
                 new MapTile(position, new MapTileSurface.Ground(WorldMapTerrain.Human), RoadKey: null),
                 new MapTile(inFront, new MapTileSurface.Ground(WorldMapTerrain.Human), RoadKey: null)
             ], [WorldMapTerrain.Human], []);
 
-        Bag bag = new(inFront, Depth: 905, new AssetSpriteKey.Bag(IsWater: false, 0));
+        Bag bag = new(inFront, Depth: 905, new AssetSpriteKey.Bag(IsWater: false, 0) { ModId = null });
 
         SpellCast frontOnly = new(
-            new AssetSoundKey.WorldSpellCast(spellId),
+            new AssetSoundKey.WorldSpellCast(spellId) { ModId = null },
             position,
             [new SpellCastLayer.Effect(frontKey, Depth: 488, FrameCount: 1)],
             SummonedStackId: null,
@@ -1634,6 +1656,7 @@ public sealed class WorldObjectRenderTests
             Cells: [new WorldMapCell(WorldMapTerrain.Human, WorldMapFeature.None, new WorldObjectVariant(0))]);
 
         MapTerrain terrain = new(
+            ModId: null,
             map,
             [
                 new MapTile(
@@ -1646,7 +1669,7 @@ public sealed class WorldObjectRenderTests
             SoundKey: null,
             position,
             Depth: 6,
-            new AssetAnimationKey.MountainRemoveEffect(5),
+            new AssetAnimationKey.MountainRemoveEffect(5) { ModId = null },
             FrameCount: 3);
 
         WorldRenderState state = new(Terrain: terrain, FogTiles: [], ObjectiveMarkers: [], AmbientSounds: [], MapObjects: [], Stacks: [], Minimap: new MinimapState(1, 1, [], []), Cursors: [], Reach: null, Highlights: new HighlightOverlay([]), SelectedPath: null, Animation: mountainRemove, TerrainExpansion: null, Clouds: []);
@@ -1702,6 +1725,7 @@ public sealed class WorldObjectRenderTests
             Cells: [new WorldMapCell(WorldMapTerrain.Human, WorldMapFeature.None, new WorldObjectVariant(0))]);
 
         MapTerrain terrain = new(
+            ModId: null,
             map,
             [
                 new MapTile(
@@ -1711,14 +1735,14 @@ public sealed class WorldObjectRenderTests
             ], [WorldMapTerrain.Human], []);
 
         UnitDefinitionId unitDefinitionId = new("g000uu5130");
-        Bag bag = new(new WorldPosition(0, 0), Depth: 3, new AssetSpriteKey.Bag(IsWater: false, 0));
+        Bag bag = new(new WorldPosition(0, 0), Depth: 3, new AssetSpriteKey.Bag(IsWater: false, 0) { ModId = null });
         Stack stack = new(
             new WorldPosition(0, 0),
             Depth: 5,
-            new AssetAnimationKey.StackUnit(unitDefinitionId, AssetAnimationKey.StackUnitPose.Stop, 0),
+            new AssetAnimationKey.StackUnit(unitDefinitionId, AssetAnimationKey.StackUnitPose.Stop, 0) { ModId = null },
             ShadowKey: null,
             AuraKey: null,
-            new AssetSpriteKey.StackBanner(4),
+            new AssetSpriteKey.StackBanner(4) { ModId = null },
             Opacity: 0.5);
 
         WorldRenderState state = new(Terrain: terrain, FogTiles: [], ObjectiveMarkers: [], AmbientSounds: [], MapObjects: [bag], Stacks: [stack], Minimap: new MinimapState(1, 1, [], []), Cursors: [], Reach: null, Highlights: new HighlightOverlay([]), SelectedPath: null, Animation: null, TerrainExpansion: null, Clouds: []);
@@ -1768,6 +1792,7 @@ public sealed class WorldObjectRenderTests
             ]);
 
         MapTerrain terrain = new(
+            ModId: null,
             map,
             [
                 new MapTile(
@@ -1783,20 +1808,20 @@ public sealed class WorldObjectRenderTests
         UnitDefinitionId unitDefinitionId = new("g000uu5130");
         StackMove stackMove = new(
             new WorldStackId("Stack1"),
-            new AssetSoundKey.StackUnitMove(unitDefinitionId, Variant: 0),
-            new AssetSpriteKey.StackBanner(4),
+            new AssetSoundKey.StackUnitMove(unitDefinitionId, Variant: 0) { ModId = null },
+            new AssetSpriteKey.StackBanner(4) { ModId = null },
             [
                 new StackMoveStep(
                     new WorldPosition(0, 0),
                     3,
-                    new AssetAnimationKey.StackUnit(unitDefinitionId, AssetAnimationKey.StackUnitPose.Move, 0),
+                    new AssetAnimationKey.StackUnit(unitDefinitionId, AssetAnimationKey.StackUnitPose.Move, 0) { ModId = null },
                     ShadowKey: null,
                     AuraKey: null,
                     TimeSpan.Zero),
                 new StackMoveStep(
                     new WorldPosition(1, 0),
                     4,
-                    new AssetAnimationKey.StackUnit(unitDefinitionId, AssetAnimationKey.StackUnitPose.Move, 0),
+                    new AssetAnimationKey.StackUnit(unitDefinitionId, AssetAnimationKey.StackUnitPose.Move, 0) { ModId = null },
                     ShadowKey: null,
                     AuraKey: null,
                     TimeSpan.FromMilliseconds(200))
@@ -1831,6 +1856,7 @@ public sealed class WorldObjectRenderTests
         WorldPosition position = new(0, 0);
 
         MapTerrain terrain = new(
+            ModId: null,
             map,
             [
                 new MapTile(
@@ -1843,7 +1869,7 @@ public sealed class WorldObjectRenderTests
             position,
             Depth: 1,
             new WorldFootprint(position, 1, 1),
-            new AssetAnimationKey.Landmark(new WorldLandmarkDefinitionId("lmark1")));
+            new AssetAnimationKey.Landmark(new WorldLandmarkDefinitionId("lmark1")) { ModId = null });
 
         Cursor cursor = new(position, Depth: 0, Theme.World.HoverCursorInnerColor, Theme.World.HoverCursorOuterColor, Scale: 1.0);
 
@@ -1891,6 +1917,7 @@ public sealed class WorldObjectRenderTests
             Cells: [new WorldMapCell(WorldMapTerrain.Human, WorldMapFeature.None, new WorldObjectVariant(0))]);
 
         MapTerrain terrain = new(
+            ModId: null,
             map,
             [
                 new MapTile(
@@ -1899,8 +1926,8 @@ public sealed class WorldObjectRenderTests
                     RoadKey: null)
             ], [WorldMapTerrain.Human], []);
 
-        Stack rear = new(new WorldPosition(0, 0), 3, new AssetAnimationKey.StackBoat(WorldRace.Elf, AssetAnimationKey.StackUnitPose.Stop, 0), ShadowKey: null, AuraKey: null, new AssetSpriteKey.StackBanner(4), Opacity: 1.0);
-        Stack front = new(new WorldPosition(0, 0), 5, new AssetAnimationKey.StackBoat(WorldRace.Human, AssetAnimationKey.StackUnitPose.Stop, 0), ShadowKey: null, AuraKey: null, new AssetSpriteKey.StackBanner(4), Opacity: 1.0);
+        Stack rear = new(new WorldPosition(0, 0), 3, new AssetAnimationKey.StackBoat(WorldRace.Elf, AssetAnimationKey.StackUnitPose.Stop, 0) { ModId = null }, ShadowKey: null, AuraKey: null, new AssetSpriteKey.StackBanner(4) { ModId = null }, Opacity: 1.0);
+        Stack front = new(new WorldPosition(0, 0), 5, new AssetAnimationKey.StackBoat(WorldRace.Human, AssetAnimationKey.StackUnitPose.Stop, 0) { ModId = null }, ShadowKey: null, AuraKey: null, new AssetSpriteKey.StackBanner(4) { ModId = null }, Opacity: 1.0);
 
         WorldRenderState state = new(Terrain: terrain, FogTiles: [], ObjectiveMarkers: [], AmbientSounds: [], MapObjects: [], Stacks: [rear, front], Minimap: new MinimapState(1, 1, [], []), Cursors: [], Reach: null, Highlights: new HighlightOverlay([]), SelectedPath: null, Animation: null, TerrainExpansion: null, Clouds: []);
         WorldRenderContentProvider provider = new();

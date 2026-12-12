@@ -425,7 +425,7 @@ public sealed class PerformanceTests
         GlobalDatabase globalDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
         ScenarioDatabase scenarioDb = ScenarioDatabaseLoader.Load(GameDataCommon.Path);
         CampaignDatabase campaignDb = CampaignDatabaseLoader.Load(GameDataCommon.Path);
-        IGameDefinitionProvider definitions = new GameDefinitionProvider(globalDb);
+        IGameDefinitionProvider definitions = new GameDefinitionProvider(globalDb, modId: null);
         GlobalVariables globals = new();
         Scenario scenario = ScenarioLoader.Load(globalDb, scenarioDb, campaignDb, new ScenarioId(scenarioId), definitions, globals);
 

@@ -57,7 +57,7 @@ internal sealed record StackLeaderViewModel(
         return new StackLeaderViewModel(
             screen,
             stack.Id,
-            new AssetSpriteKey.UnitEventPortrait(ScenarioEventPortraitId.Unit(leader.Leader.DefinitionId)),
+            new AssetSpriteKey.UnitEventPortrait(ScenarioEventPortraitId.Unit(leader.Leader.DefinitionId)) { ModId = definitions.ModId },
             UnitNameResolver.Resolve(leader.Leader, definitions, texts),
             rows,
             UnitDetailsViewModel.CreateFromWorld(leader.Leader, owner, definitions, texts, stats));

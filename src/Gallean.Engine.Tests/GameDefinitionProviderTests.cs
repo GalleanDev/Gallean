@@ -8,7 +8,7 @@ public sealed class GameDefinitionProviderTests
     {
         GlobalDatabase globalDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
 
-        return new GameDefinitionProvider(globalDb);
+        return new GameDefinitionProvider(globalDb, modId: null);
     }
 
     private static IReadOnlyList<string> FormatSpellResearchCosts(IReadOnlyDictionary<WorldSpellDefinitionId, WorldResourceSet> costs)
@@ -1610,7 +1610,7 @@ public sealed class GameDefinitionProviderTests
     public void GetSpellEffectsTest()
     {
         GlobalDatabase globalDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
-        GameDefinitionProvider provider = new(globalDb);
+        GameDefinitionProvider provider = new(globalDb, modId: null);
 
         Dictionary<string, int> countsByEffect = [];
 
@@ -1642,7 +1642,7 @@ public sealed class GameDefinitionProviderTests
     public void GetSpellAreasTest()
     {
         GlobalDatabase globalDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
-        GameDefinitionProvider provider = new(globalDb);
+        GameDefinitionProvider provider = new(globalDb, modId: null);
 
         List<string> radiusRows = [];
         List<Db.Id> allegianceScopedSpells = [];
@@ -1785,7 +1785,7 @@ public sealed class GameDefinitionProviderTests
             AttackSummonTransformsByAttackId = transforms.ToLookup(transform => transform.AttackId)
         };
 
-        GameDefinitionProvider provider = new(globalDb);
+        GameDefinitionProvider provider = new(globalDb, modId: null);
 
         Assert.That(provider.GetAttack(new UnitAttackDefinitionId("g000aa9140")).TransformUnitIds, Is.EqualTo([
             new UnitDefinitionId("g000uu5034"),

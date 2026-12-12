@@ -378,9 +378,9 @@ public sealed class GameAssetCatalogTests
 
         Assert.That(duplicates, Is.Empty);
         Assert.That(eventPortraits, Is.EqualTo([
-            new AssetSpriteKey.UnitEventPortrait(ScenarioEventPortraitId.Unit(firstUnitId)),
-            new AssetSpriteKey.UnitEventPortrait(ScenarioEventPortraitId.Unit(secondUnitId)),
-            new AssetSpriteKey.UnitEventPortrait(namedPortraitId)
+            new AssetSpriteKey.UnitEventPortrait(ScenarioEventPortraitId.Unit(firstUnitId)) { ModId = null },
+            new AssetSpriteKey.UnitEventPortrait(ScenarioEventPortraitId.Unit(secondUnitId)) { ModId = null },
+            new AssetSpriteKey.UnitEventPortrait(namedPortraitId) { ModId = null }
         ]));
     }
 

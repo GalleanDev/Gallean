@@ -9,7 +9,7 @@ public sealed class ItemDefinitionTests
     {
         GlobalDatabase globalDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
 
-        return new GameDefinitionProvider(globalDb);
+        return new GameDefinitionProvider(globalDb, modId: null);
     }
 
     [Test]

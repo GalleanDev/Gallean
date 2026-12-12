@@ -1023,14 +1023,14 @@ public sealed class GameViewModelTests
     {
         TestAudioPlayer audioPlayer = new();
         GameViewModel gameViewModel = new TestGameViewModelBuilder().WithAudioPlayer(audioPlayer).Build();
-        MusicScreen current = new(TrackMusic(new AssetSoundKey.MenuMusic()));
+        MusicScreen current = new(TrackMusic(new AssetSoundKey.MenuMusic { ModId = null }));
         MusicScreen overlay = new(ScreenMusic.Keep);
         MusicScreen modal = new(ScreenMusic.Keep);
 
         gameViewModel.ShowScreen(current);
         gameViewModel.OpenScreen(overlay);
         gameViewModel.OpenScreen(modal);
-        modal.SetMusic(TrackMusic(new AssetSoundKey.BattleMusic(Variant: 0)));
+        modal.SetMusic(TrackMusic(new AssetSoundKey.BattleMusic(Variant: 0) { ModId = null }));
         modal.SetMusic(ScreenMusic.Keep);
 
         Assert.That(
@@ -1050,7 +1050,7 @@ public sealed class GameViewModelTests
     {
         TestAudioPlayer audioPlayer = new();
         GameViewModel gameViewModel = new TestGameViewModelBuilder().WithAudioPlayer(audioPlayer).Build();
-        MusicScreen current = new(TrackMusic(new AssetSoundKey.WorldMusic(Variant: 0)));
+        MusicScreen current = new(TrackMusic(new AssetSoundKey.WorldMusic(Variant: 0) { ModId = null }));
         MusicScreen overlay = new(ScreenMusic.None);
 
         gameViewModel.ShowScreen(current);
@@ -1072,8 +1072,8 @@ public sealed class GameViewModelTests
     {
         TestAudioPlayer audioPlayer = new();
         GameViewModel gameViewModel = new TestGameViewModelBuilder().WithAudioPlayer(audioPlayer).Build();
-        MusicScreen current = new(TrackMusic(new AssetSoundKey.WorldMusic(Variant: 0)));
-        MusicScreen above = new(TrackMusic(new AssetSoundKey.CapitalMusic(WorldRace.Human, Variant: 0)));
+        MusicScreen current = new(TrackMusic(new AssetSoundKey.WorldMusic(Variant: 0) { ModId = null }));
+        MusicScreen above = new(TrackMusic(new AssetSoundKey.CapitalMusic(WorldRace.Human, Variant: 0) { ModId = null }));
 
         gameViewModel.ShowScreen(current);
         gameViewModel.OpenScreen(above);
@@ -1096,9 +1096,9 @@ public sealed class GameViewModelTests
     {
         TestAudioPlayer audioPlayer = new();
         GameViewModel gameViewModel = new TestGameViewModelBuilder().WithAudioPlayer(audioPlayer).Build();
-        MusicScreen menu = new(TrackMusic(new AssetSoundKey.MenuMusic()));
-        MusicScreen world = new(TrackMusic(new AssetSoundKey.WorldMusic(Variant: 0)));
-        MusicScreen returnedMenu = new(TrackMusic(new AssetSoundKey.MenuMusic()));
+        MusicScreen menu = new(TrackMusic(new AssetSoundKey.MenuMusic { ModId = null }));
+        MusicScreen world = new(TrackMusic(new AssetSoundKey.WorldMusic(Variant: 0) { ModId = null }));
+        MusicScreen returnedMenu = new(TrackMusic(new AssetSoundKey.MenuMusic { ModId = null }));
 
         gameViewModel.ShowScreen(menu);
         gameViewModel.ShowScreen(world);
@@ -1121,9 +1121,9 @@ public sealed class GameViewModelTests
     {
         TestAudioPlayer audioPlayer = new();
         GameViewModel gameViewModel = new TestGameViewModelBuilder().WithAudioPlayer(audioPlayer).Build();
-        MusicScreen world = new(TrackMusic(new AssetSoundKey.WorldMusic(Variant: 0)));
-        MusicScreen capital = new(TrackMusic(new AssetSoundKey.CapitalMusic(WorldRace.Human, Variant: 0)));
-        MusicScreen reopenedCapital = new(TrackMusic(new AssetSoundKey.CapitalMusic(WorldRace.Human, Variant: 0)));
+        MusicScreen world = new(TrackMusic(new AssetSoundKey.WorldMusic(Variant: 0) { ModId = null }));
+        MusicScreen capital = new(TrackMusic(new AssetSoundKey.CapitalMusic(WorldRace.Human, Variant: 0) { ModId = null }));
+        MusicScreen reopenedCapital = new(TrackMusic(new AssetSoundKey.CapitalMusic(WorldRace.Human, Variant: 0) { ModId = null }));
 
         gameViewModel.ShowScreen(world);
         gameViewModel.OpenScreen(capital);
@@ -1207,7 +1207,7 @@ public sealed class GameViewModelTests
         Assert.That(gameEnded.Title, Is.EqualTo("Victory"));
         Assert.That(gameEnded.ScenarioName, Is.EqualTo("test-scenario:NAME:0"));
         Assert.That(gameEnded.Debriefing, Is.EqualTo([new ScenarioTextSpan("test-scenario:DEBUNKW:0", ScenarioTextSpanType.Text)]));
-        Assert.That(gameEnded.Music.Queue?.Tracks, Is.EqualTo([new AssetSoundKey.VictoryMusic(new ScenarioId("test-scenario"))]));
+        Assert.That(gameEnded.Music.Queue?.Tracks, Is.EqualTo([new AssetSoundKey.VictoryMusic(new ScenarioId("test-scenario")) { ModId = null }]));
         Assert.That(gameEnded.Music.Queue?.IsLooping, Is.False);
         Assert.That(gameEnded.CanContinueCampaign, Is.False);
 
@@ -1261,7 +1261,7 @@ public sealed class GameViewModelTests
         Assert.That(gameEnded.IsVictory, Is.False);
         Assert.That(gameEnded.Title, Is.EqualTo("Defeat"));
         Assert.That(gameEnded.Debriefing, Is.EqualTo([new ScenarioTextSpan("test-scenario:DEBUNKL:0", ScenarioTextSpanType.Text)]));
-        Assert.That(gameEnded.Music.Queue?.Tracks, Is.EqualTo([new AssetSoundKey.BriefingMusic()]));
+        Assert.That(gameEnded.Music.Queue?.Tracks, Is.EqualTo([new AssetSoundKey.BriefingMusic { ModId = null }]));
         Assert.That(gameEnded.Music.Queue?.IsLooping, Is.False);
     }
 
@@ -1865,9 +1865,9 @@ public sealed class GameViewModelTests
     {
         TestAudioPlayer audioPlayer = new();
         GameViewModel gameViewModel = new TestGameViewModelBuilder().WithAudioPlayer(audioPlayer).Build();
-        OpenSoundScreen root = new(new AssetSoundKey.InterfaceOpen());
+        OpenSoundScreen root = new(new AssetSoundKey.InterfaceOpen { ModId = null });
         OpenSoundScreen silent = new(null);
-        OpenSoundScreen opened = new(new AssetSoundKey.BookOpen());
+        OpenSoundScreen opened = new(new AssetSoundKey.BookOpen { ModId = null });
         OpenSoundScreen replaced = new(null);
 
         gameViewModel.ShowScreen(root);
@@ -2723,7 +2723,7 @@ public sealed class GameViewModelTests
         await gameModel.World.DispatchCommandAsync(new WorldStartGameCommand());
 
         VictoryVideoScreenViewModel victoryVideo = Assert.IsOfType<VictoryVideoScreenViewModel>(gameViewModel.TopScreen);
-        Assert.That(victoryVideo.Video, Is.EqualTo(new AssetAnimationKey.VictoryVideo(new ScenarioId("test-scenario"))));
+        Assert.That(victoryVideo.Video, Is.EqualTo(new AssetAnimationKey.VictoryVideo(new ScenarioId("test-scenario")) { ModId = null }));
         Assert.That(victoryVideo.HasVoice, Is.True);
         Assert.That(victoryVideo.Music, Is.EqualTo(ScreenMusic.None));
 

@@ -16,7 +16,7 @@ internal sealed partial class WorldRenderComposer
         private const double MaxPeriodSeconds = 95;
         private const int FrameOffsetCount = 64;
 
-        public static IReadOnlyList<Cloud> Build(Input input)
+        public static IReadOnlyList<Cloud> Build(Input input, ModId? modId)
         {
             int larger = Math.Max(input.MapWidth, input.MapHeight);
             int count = Math.Clamp((larger - MinSize) / SizePerCloud, 0, MaxCount);
@@ -32,7 +32,7 @@ internal sealed partial class WorldRenderComposer
                 bool leftToRight = GetFraction(index, 4) < 0.5;
 
                 clouds.Add(new Cloud(
-                    new AssetAnimationKey.Cloud(variant),
+                    new AssetAnimationKey.Cloud(variant) { ModId = modId },
                     FrameOffset: StableHash.Combine(index, 5).Mod(FrameOffsetCount),
                     heightFraction,
                     period,

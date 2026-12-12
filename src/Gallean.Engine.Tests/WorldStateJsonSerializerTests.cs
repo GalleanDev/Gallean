@@ -21,7 +21,7 @@ public sealed class WorldStateJsonSerializerTests
             scenarioDb,
             campaignDb,
             new ScenarioId("S137SC0000"),
-            new GameDefinitionProvider(globalDb),
+            new GameDefinitionProvider(globalDb, modId: null),
             new GlobalVariables());
         using MemoryStream stream = new();
 

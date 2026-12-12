@@ -241,7 +241,7 @@ internal abstract partial class StackTabViewModel
         {
             ItemDefinition definition = GameModel.Definitions.GetItem(item.DefinitionId);
 
-            Game.PlaySound(ItemSoundResolver.ResolveWorld(definition.Category));
+            Game.PlaySound(ItemSoundResolver.ResolveWorld(definition.Category, GameModel.ModId));
         }
     }
 
@@ -271,7 +271,7 @@ internal abstract partial class StackTabViewModel
         {
             ItemDefinition definition = GameModel.Definitions.GetItem(item.DefinitionId);
 
-            Game.PlaySound(ItemSoundResolver.ResolveWorld(definition.Category));
+            Game.PlaySound(ItemSoundResolver.ResolveWorld(definition.Category, GameModel.ModId));
             Screen.Close();
         }
     }

@@ -121,7 +121,7 @@ internal sealed partial class WorldScreenViewModel
             {
                 WorldEventAction.Loading => new LoadingScreenViewModel(Tr("Loading world…"), TimeSpan.Zero, TimeSpan.Zero),
                 WorldEventAction.HotseatTurn hotseatTurn => new HotseatTurnScreenViewModel(parent.GameModel, hotseatTurn.PlayerId, hotseatTurn.LordName, hotseatTurn.RaceName, hotseatTurn.PortraitKey),
-                WorldEventAction.ScenarioPopup popup => new ScenarioEventPopupViewModel(popup.Messages),
+                WorldEventAction.ScenarioPopup popup => new ScenarioEventPopupViewModel(popup.Messages, parent.GameModel.ModId),
                 WorldEventAction.RuinLoot loot => LootScreenViewModel.CreateForRuin(parent.GameModel, loot.Resources, loot.Item),
                 WorldEventAction.ItemsReceive items => LootScreenViewModel.CreateForItems(parent.GameModel, items.Items),
                 WorldEventAction.SpellsReceive spells => LootScreenViewModel.CreateForSpells(parent.GameModel, spells.Spells),
@@ -129,10 +129,10 @@ internal sealed partial class WorldScreenViewModel
                 WorldEventAction.LeaderUpgrade upgrade => new LeaderUpgradeViewModel(parent.GameModel, parent.Game, upgrade.StackId),
                 WorldEventAction.DiplomacyProposal diplomacy => new DiplomacyProposalViewModel(parent.GameModel, parent.Game, diplomacy.Proposal),
                 WorldEventAction.ThiefAction thief => new ThiefActionScreenViewModel(parent.GameModel, parent.Game, thief.StackId, thief.TargetPosition),
-                WorldEventAction.ThiefActionMineResult mine => ThiefActionResultScreenViewModel.CreateMineResult(mine.Type, mine.ActionName, mine.IsSuccess),
-                WorldEventAction.ThiefActionTheirResult their => ThiefActionResultScreenViewModel.CreateTheirResult(their.Type, their.ActionName, their.Target, their.IsSuccess, their.TheirLordName),
-                WorldEventAction.SpyDiscoveryMine mine => ThiefActionResultScreenViewModel.CreateMineSpyDiscovery(mine.ActionName, mine.TheirLordName, mine.TheirRaceName),
-                WorldEventAction.SpyDiscoveryTheir their => ThiefActionResultScreenViewModel.CreateTheirSpyDiscovery(their.ActionName, their.TheirLordName, their.TheirRaceName),
+                WorldEventAction.ThiefActionMineResult mine => ThiefActionResultScreenViewModel.CreateMineResult(mine.Type, mine.ActionName, mine.IsSuccess, parent.GameModel.ModId),
+                WorldEventAction.ThiefActionTheirResult their => ThiefActionResultScreenViewModel.CreateTheirResult(their.Type, their.ActionName, their.Target, their.IsSuccess, their.TheirLordName, parent.GameModel.ModId),
+                WorldEventAction.SpyDiscoveryMine mine => ThiefActionResultScreenViewModel.CreateMineSpyDiscovery(mine.ActionName, mine.TheirLordName, mine.TheirRaceName, parent.GameModel.ModId),
+                WorldEventAction.SpyDiscoveryTheir their => ThiefActionResultScreenViewModel.CreateTheirSpyDiscovery(their.ActionName, their.TheirLordName, their.TheirRaceName, parent.GameModel.ModId),
                 WorldEventAction.SiteEnter site => ManagementScreenViewModel.CreateForSite(parent.GameModel, parent.Game, site.StackId)
             };
         }

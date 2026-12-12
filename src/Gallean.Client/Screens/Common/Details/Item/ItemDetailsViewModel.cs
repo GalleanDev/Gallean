@@ -176,7 +176,7 @@ internal sealed record ItemDetailsViewModel(
         {
             UnitDefinition unit = definitions.GetUnit(unitId);
 
-            summons.Add(SummonViewModel.Create(unit, texts));
+            summons.Add(SummonViewModel.Create(unit, texts, definitions.ModId));
         }
 
         return summons;

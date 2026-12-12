@@ -15,23 +15,23 @@ internal sealed partial class WorldRenderComposer(
     private const double CursorScaleSmall = 1.0;
     private const double CursorScaleLarge = 1.3;
 
-    private readonly Part<AmbientSounds.Input, IReadOnlyList<AmbientSound>> ambientSoundsPart = new(AmbientSounds.Build);
-    private readonly Part<Bags.Input, IReadOnlyList<MapObject>> bagsPart = new(Bags.Build);
-    private readonly Part<Clouds.Input, IReadOnlyList<Cloud>> cloudsPart = new(Clouds.Build);
+    private readonly Part<AmbientSounds.Input, IReadOnlyList<AmbientSound>> ambientSoundsPart = new(input => AmbientSounds.Build(input, definitions.ModId));
+    private readonly Part<Bags.Input, IReadOnlyList<MapObject>> bagsPart = new(input => Bags.Build(input, definitions.ModId));
+    private readonly Part<Clouds.Input, IReadOnlyList<Cloud>> cloudsPart = new(input => Clouds.Build(input, definitions.ModId));
     private readonly Part<Fog.Input, IReadOnlyList<FogTile>> fogPart = new(Fog.Build);
-    private readonly Part<Fortifications.Input, IReadOnlyList<MapObject>> fortificationsPart = new(input => Fortifications.Build(input, assets));
-    private readonly Part<Landmarks.Input, IReadOnlyList<MapObject>> landmarksPart = new(Landmarks.Build);
-    private readonly Part<MapFeatures.Input, IReadOnlyList<MapObject>> mapFeaturesPart = new(MapFeatures.Build);
+    private readonly Part<Fortifications.Input, IReadOnlyList<MapObject>> fortificationsPart = new(input => Fortifications.Build(input, assets, definitions.ModId));
+    private readonly Part<Landmarks.Input, IReadOnlyList<MapObject>> landmarksPart = new(input => Landmarks.Build(input, definitions.ModId));
+    private readonly Part<MapFeatures.Input, IReadOnlyList<MapObject>> mapFeaturesPart = new(input => MapFeatures.Build(input, definitions.ModId));
     private readonly Part<MapObjects.Input, IReadOnlyList<MapObject>> mapObjectsPart = new(MapObjects.Build);
     private readonly Part<Minimap.Input, MinimapState> minimapPart = new(Minimap.Build);
-    private readonly Part<Mountains.Input, IReadOnlyList<MapObject>> mountainsPart = new(Mountains.Build);
+    private readonly Part<Mountains.Input, IReadOnlyList<MapObject>> mountainsPart = new(input => Mountains.Build(input, definitions.ModId));
     private readonly Part<Objectives.Input, IReadOnlyList<ObjectiveMarker>> objectivesPart = new(Objectives.Build);
-    private readonly Part<ResourceNodes.Input, IReadOnlyList<MapObject>> resourceNodesPart = new(ResourceNodes.Build);
-    private readonly Part<Rods.Input, IReadOnlyList<MapObject>> rodsPart = new(Rods.Build);
-    private readonly Part<Sites.Input, IReadOnlyList<MapObject>> sitesPart = new(input => Sites.Build(input, assets));
+    private readonly Part<ResourceNodes.Input, IReadOnlyList<MapObject>> resourceNodesPart = new(input => ResourceNodes.Build(input, definitions.ModId));
+    private readonly Part<Rods.Input, IReadOnlyList<MapObject>> rodsPart = new(input => Rods.Build(input, definitions.ModId));
+    private readonly Part<Sites.Input, IReadOnlyList<MapObject>> sitesPart = new(input => Sites.Build(input, assets, definitions.ModId));
     private readonly Part<Stacks.Input, IReadOnlyList<MapObject>> stacksPart = new(input => Stacks.Build(input, definitions, assets));
-    private readonly Part<Terrain.Input, MapTerrain> terrainPart = new(Terrain.Build);
-    private readonly Part<Tombs.Input, IReadOnlyList<MapObject>> tombsPart = new(Tombs.Build);
+    private readonly Part<Terrain.Input, MapTerrain> terrainPart = new(input => Terrain.Build(input, definitions.ModId));
+    private readonly Part<Tombs.Input, IReadOnlyList<MapObject>> tombsPart = new(input => Tombs.Build(input, definitions.ModId));
 
     private WorldAnimation? currentAnimation;
     private WorldAnimationState? currentAnimationState;
@@ -185,11 +185,11 @@ internal sealed partial class WorldRenderComposer(
                     request.Cursor.StackId == data.StackId ? Theme.World.Highlight.SelectedColor : null),
                 WorldAnimationState.StackDestroy data => AnimationBuilder.BuildStackDestroy(definitions, assets, data.Position, data.LeaderDefinitionId),
                 WorldAnimationState.StackRemove data => AnimationBuilder.BuildStackRemove(definitions, assets, data.Position, data.LeaderDefinitionId),
-                WorldAnimationState.StackCreate data => AnimationBuilder.BuildStackCreate(assets, data.Position),
-                WorldAnimationState.StackOwnerChange data => AnimationBuilder.BuildStackOwnerChange(assets, data.Position),
-                WorldAnimationState.MountainRemove data => AnimationBuilder.BuildMountainRemove(assets, data.Center, data.Radius),
+                WorldAnimationState.StackCreate data => AnimationBuilder.BuildStackCreate(assets, data.Position, definitions.ModId),
+                WorldAnimationState.StackOwnerChange data => AnimationBuilder.BuildStackOwnerChange(assets, data.Position, definitions.ModId),
+                WorldAnimationState.MountainRemove data => AnimationBuilder.BuildMountainRemove(assets, data.Center, data.Radius, definitions.ModId),
                 WorldAnimationState.Pause data => new Pause(data.Duration),
-                WorldAnimationState.StackBattle data => AnimationBuilder.BuildStackBattle(assets, data.Position),
+                WorldAnimationState.StackBattle data => AnimationBuilder.BuildStackBattle(assets, data.Position, definitions.ModId),
                 WorldAnimationState.BattleStart data => new BattleTransition(data.Position, BattleTransitionType.In),
                 WorldAnimationState.BattleEnd data => new BattleTransition(data.Position, BattleTransitionType.Out),
                 WorldAnimationState.SpellCast data => AnimationBuilder.BuildSpellCast(
@@ -213,7 +213,7 @@ internal sealed partial class WorldRenderComposer(
 
         if (previousState is not null && !ReferenceEquals(previousState.Terrain, terrain))
         {
-            TerrainExpansionBuilder builder = new(previousState.Terrain.Map, terrain.Map);
+            TerrainExpansionBuilder builder = new(previousState.Terrain.Map, terrain.Map, definitions.ModId);
 
             return builder.Build() ?? previous;
         }

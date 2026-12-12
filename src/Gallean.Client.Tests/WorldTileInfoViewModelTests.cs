@@ -487,7 +487,7 @@ public sealed class WorldTileInfoViewModelTests
         List<WorldUnitGroupInfoUnitViewModel> expectedGarrison =
         [
             new(
-                new AssetSpriteKey.UnitFace(guardDefinition.Id),
+                new AssetSpriteKey.UnitFace(guardDefinition.Id) { ModId = null },
                 "Wyvern",
                 100,
                 100,
