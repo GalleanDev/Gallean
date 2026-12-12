@@ -269,6 +269,11 @@ internal static class UnitModifierFormatter
         {
             yield return Tr("{0} critical chance", $"{effects.CriticalHitAccuracy:+0;-0}%");
         }
+
+        if (effects.MaxCriticalHitDamagePercent != 0)
+        {
+            yield return Tr("{0} maximum critical damage", $"{effects.MaxCriticalHitDamagePercent:+0;-0}%");
+        }
     }
 
     public static IEnumerable<string> FormatReduceLevel(UnitModifierEffects effects)

@@ -123,6 +123,7 @@ public sealed class WorldEngineBoostPotionTests
             ReduceInitiativePercent: 0,
             CriticalHitDamagePercent: 0,
             CriticalHitAccuracy: 0,
+            CriticalHitDamage: 0,
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
             DamageShare: 1.0)));
     }
@@ -279,6 +280,7 @@ public sealed class WorldEngineBoostPotionTests
             ReduceInitiativePercent: 0,
             CriticalHitDamagePercent: 0,
             CriticalHitAccuracy: 0,
+            CriticalHitDamage: 0,
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
             DamageShare: 1.0)));
     }

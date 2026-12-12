@@ -67,6 +67,7 @@ public sealed record GlobalVariables
     internal int CityTerrainTilesPerTurnLevel5 { get; init; } = 25;
     internal int CriticalHitAccuracy { get; init; } = 100;
     internal int CriticalHitDamagePercent { get; init; } = 5;
+    internal bool CriticalHitIgnoresDamageModifiers { get; init; } = false;
     internal int DamageOverTimeMaxDurationTurns { get; init; } = 4;
     internal int DamageOverTimeMinDurationTurns { get; init; } = 2;
     internal int DefendArmorBonus { get; init; } = 50;

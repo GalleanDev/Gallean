@@ -84,6 +84,7 @@ internal static class TestHelpers
             CriticalHit: null,
             CriticalHitDamagePercent: 0,
             CriticalHitAccuracy: 0,
+            MaxCriticalHitDamagePercent: 0,
             ReduceLevelExperience: 0,
             ReduceLevelCount: 0,
             ReduceLevelResistancePercent: 0,

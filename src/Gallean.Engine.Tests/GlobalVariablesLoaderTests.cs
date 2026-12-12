@@ -44,6 +44,7 @@ public sealed class GlobalVariablesLoaderTests
             CityTerrainTilesPerTurnLevel1: 4,
             CriticalHitAccuracy: 5,
             CriticalHitDamagePercent: 6,
+            CriticalHitIgnoresDamageModifiers: true,
             DoppelgangerDefinitionLevelCategories:
             [
                 Db.UnitCategoryType.Soldier,
@@ -70,6 +71,7 @@ public sealed class GlobalVariablesLoaderTests
             MaxArmor: 8,
             MaxAttackDamage: 9,
             MaxAttackHealPercent: 51,
+            MaxCriticalHitDamagePercent: 58,
             MaxCustomAttackDamageUnits: [new Db.Id("g000uu0044"), new Db.Id("g001uu0044")],
             MaxLeaderAbilities: 10,
             MaxStackVisionRadius: 11,
@@ -155,6 +157,7 @@ public sealed class GlobalVariablesLoaderTests
             CityTerrainTilesPerTurnLevel1 = 4,
             CriticalHitAccuracy = 5,
             CriticalHitDamagePercent = 6,
+            CriticalHitIgnoresDamageModifiers = true,
             DoppelgangerLevelInheritance = new BattleUnitLevelInheritance.Experience(Percent: 42, MaxLevel: 43),
             EnableDrainCriticalHit = true,
             EnableGiveAdditionalAttackToRetreating = true,
@@ -169,6 +172,7 @@ public sealed class GlobalVariablesLoaderTests
             MaxArmor = 8,
             MaxAttackDamage = 9,
             MaxAttackHealPercent = 51,
+            MaxCriticalHitDamagePercent = 58,
             MaxLeaderAbilities = 10,
             MaxStackVisionRadius = 11,
             ModifierStacking = new UnitModifierStacking(

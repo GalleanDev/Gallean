@@ -53,6 +53,7 @@ public sealed class ItemDefinitionTests
             ReduceInitiativePercent: 0,
             CriticalHitDamagePercent: 0,
             CriticalHitAccuracy: 0,
+            CriticalHitDamage: 0,
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
             DamageShare: 1.0)));
         Assert.That(statsProvider.GetWorldAttackStats(equippedLeader, leaderDefinition.Attack), Is.EqualTo(new UnitAttackStats(
@@ -70,6 +71,7 @@ public sealed class ItemDefinitionTests
             ReduceInitiativePercent: 0,
             CriticalHitDamagePercent: 0,
             CriticalHitAccuracy: 0,
+            CriticalHitDamage: 0,
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
             DamageShare: 1.0)));
 
@@ -106,6 +108,7 @@ public sealed class ItemDefinitionTests
             ReduceInitiativePercent: 0,
             CriticalHitDamagePercent: 0,
             CriticalHitAccuracy: 0,
+            CriticalHitDamage: 0,
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
             DamageShare: 1.0)));
     }
@@ -168,6 +171,7 @@ public sealed class ItemDefinitionTests
             0,
             0,
             0,
+            0,
             new UnitAttackDamageRatio.Additional(100),
             1.0)));
         Assert.That(statsProvider.GetBattleAttackStats(battleState, equippedBattleLeader.Id, leaderDefinition.Attack), Is.EqualTo(new UnitAttackStats(
@@ -180,6 +184,7 @@ public sealed class ItemDefinitionTests
             400,
             0,
             25,
+            0,
             0,
             0,
             0,
@@ -259,6 +264,7 @@ public sealed class ItemDefinitionTests
                 CriticalHit: null,
                 CriticalHitDamagePercent: 0,
                 CriticalHitAccuracy: 0,
+                MaxCriticalHitDamagePercent: 0,
                 ReduceLevelExperience: 0,
                 ReduceLevelCount: 0,
                 ReduceLevelResistancePercent: 0,
@@ -317,6 +323,7 @@ public sealed class ItemDefinitionTests
                 CriticalHit: null,
                 CriticalHitDamagePercent: 0,
                 CriticalHitAccuracy: 0,
+                MaxCriticalHitDamagePercent: 0,
                 ReduceLevelExperience: 0,
                 ReduceLevelCount: 0,
                 ReduceLevelResistancePercent: 0,
@@ -376,6 +383,7 @@ public sealed class ItemDefinitionTests
                 CriticalHit: null,
                 CriticalHitDamagePercent: 0,
                 CriticalHitAccuracy: 0,
+                MaxCriticalHitDamagePercent: 0,
                 ReduceLevelExperience: 0,
                 ReduceLevelCount: 0,
                 ReduceLevelResistancePercent: 0,

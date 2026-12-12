@@ -17,7 +17,7 @@ internal static class DamageCalculator
         int damageVariance = context.Globals.BattleDamageVariance + attackerModifiers.RandomDamageBonus;
         int rawDamage = Math.Min(RollDamage(attackStats.Damage, damageVariance, context.Random), attackStats.MaxDamage);
         int damage = ApplyArmor(rawDamage, targetStats.Armor, context.Globals.MaxArmor, context.Globals.MinAttackDamage);
-        int criticalDamage = RollCriticalDamage(rawDamage, attackStats, context.Random);
+        int criticalDamage = RollCriticalDamage(rawDamage, attackStats, context);
 
         return ApplyDamageShare(damage, attackStats.DamageShare) + ApplyDamageShare(criticalDamage, attackStats.DamageShare);
     }
@@ -42,15 +42,27 @@ internal static class DamageCalculator
         return Math.Max(minDamage, damage);
     }
 
-    private static int RollCriticalDamage(int rawDamage, UnitAttackStats attackStats, IRandomProvider random)
+    private static int RollCriticalDamage(int rawDamage, UnitAttackStats attackStats, IEngineContext context)
     {
-        if (attackStats.CriticalHitDamagePercent > 0 && HitCalculator.RollHit(attackStats.CriticalHitAccuracy, random))
+        if (attackStats.CriticalHitDamagePercent > 0 && HitCalculator.RollHit(attackStats.CriticalHitAccuracy, context.Random))
         {
-            return rawDamage * attackStats.CriticalHitDamagePercent / 100;
+            return GetCriticalDamage(rawDamage, attackStats, context.Globals);
         }
         else
         {
             return 0;
+        }
+    }
+
+    private static int GetCriticalDamage(int rawDamage, UnitAttackStats attackStats, GlobalVariables globals)
+    {
+        if (globals.CriticalHitIgnoresDamageModifiers)
+        {
+            return attackStats.CriticalHitDamage;
+        }
+        else
+        {
+            return rawDamage * attackStats.CriticalHitDamagePercent / 100;
         }
     }
 

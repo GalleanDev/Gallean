@@ -48,7 +48,8 @@ internal static class UnitAttackStatsCalculator
         int maxHeal = GetMaxHeal(maxDamage, globals);
 
         int accuracy = attack.Accuracy > 0 ? attack.Accuracy + upgrade.Accuracy : attack.Accuracy;
-        int damage = attack.Damage > 0 ? attack.Damage + GetDamageUpgrade(attack, upgrade, globals) : attack.Damage;
+        int unmodifiedDamage = attack.Damage > 0 ? attack.Damage + GetDamageUpgrade(attack, upgrade, globals) : attack.Damage;
+        int damage = unmodifiedDamage;
         int heal = attack.Heal > 0 ? Math.Min(attack.Heal + upgrade.Heal, maxHeal) : 0;
         int modifierDrainPercent = 0;
 
@@ -81,6 +82,7 @@ internal static class UnitAttackStatsCalculator
             attack,
             accuracy,
             damage,
+            unmodifiedDamage,
             heal,
             modifierDrainPercent,
             effects,
@@ -100,6 +102,7 @@ internal static class UnitAttackStatsCalculator
             definition,
             attack,
             attack.Accuracy,
+            attack.Damage,
             attack.Damage,
             attack.Heal,
             modifierDrainPercent: 0,
@@ -159,6 +162,7 @@ internal static class UnitAttackStatsCalculator
         UnitAttackDefinition attack,
         int accuracy,
         int damage,
+        int unmodifiedDamage,
         int heal,
         int modifierDrainPercent,
         ImmutableArray<UnitModifierEffects> effects,
@@ -167,6 +171,7 @@ internal static class UnitAttackStatsCalculator
         GlobalVariables globals)
     {
         int maxDamage = GetMaxDamage(definition, globals);
+        int criticalHitDamagePercent = GetCriticalHitDamagePercent(attack, abilities, effects, globals);
 
         return new UnitAttackStats(
             GetSource(attack, effects),
@@ -181,8 +186,9 @@ internal static class UnitAttackStatsCalculator
             GetIncreaseDamagePercent(attack, globals),
             GetReduceDamagePercent(attack, globals),
             GetReduceInitiativePercent(attack, globals),
-            GetCriticalHitDamagePercent(attack, abilities, effects, globals),
+            criticalHitDamagePercent,
             GetCriticalHitAccuracy(attack, abilities, effects, globals),
+            GetCriticalHitDamage(Math.Min(damage, maxDamage), Math.Min(unmodifiedDamage, maxDamage), criticalHitDamagePercent, globals),
             GetDamageRatio(attack, effects),
             1.0);
     }
@@ -381,12 +387,25 @@ internal static class UnitAttackStatsCalculator
         {
             int damagePercent = criticalHit.DamagePercent ?? globals.CriticalHitDamagePercent;
             int bonus = effects.Sum(modifierEffects => modifierEffects.CriticalHitDamagePercent);
+            int maxBonus = effects.Sum(modifierEffects => modifierEffects.MaxCriticalHitDamagePercent);
 
-            return Math.Clamp(damagePercent + bonus, globals.MinCriticalHitDamagePercent, globals.MaxCriticalHitDamagePercent);
+            return Math.Clamp(damagePercent + bonus, globals.MinCriticalHitDamagePercent, globals.MaxCriticalHitDamagePercent + maxBonus);
         }
         else
         {
             return 0;
+        }
+    }
+
+    private static int GetCriticalHitDamage(int damage, int unmodifiedDamage, int damagePercent, GlobalVariables globals)
+    {
+        if (globals.CriticalHitIgnoresDamageModifiers)
+        {
+            return unmodifiedDamage * damagePercent / 100;
+        }
+        else
+        {
+            return damage * damagePercent / 100;
         }
     }
 

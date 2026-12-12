@@ -586,8 +586,8 @@ internal sealed record UnitDetailsViewModel(
     {
         if (attackDetails.Stats.CriticalHitDamagePercent > 0)
         {
-            int damage = attackDetails.Stats.Damage * attackDetails.Stats.CriticalHitDamagePercent / 100;
-            int baseDamage = attackDetails.BaseStats.Damage * attackDetails.BaseStats.CriticalHitDamagePercent / 100;
+            int damage = attackDetails.Stats.CriticalHitDamage;
+            int baseDamage = attackDetails.BaseStats.CriticalHitDamage;
 
             return new StatValueViewModel(TextSpans.FromText(Tr("+{0} Critical damage", damage)), damage - baseDamage);
         }

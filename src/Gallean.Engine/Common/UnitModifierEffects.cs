@@ -20,6 +20,7 @@ public sealed record UnitModifierEffects(
     UnitCriticalHit? CriticalHit,
     int CriticalHitDamagePercent,
     int CriticalHitAccuracy,
+    int MaxCriticalHitDamagePercent,
     int ReduceLevelExperience,
     int ReduceLevelCount,
     int ReduceLevelResistancePercent,

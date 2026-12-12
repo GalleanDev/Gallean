@@ -142,6 +142,7 @@ public sealed class UnitStatsCalculatorTests
             ReduceInitiativePercent: 0,
             CriticalHitDamagePercent: 0,
             CriticalHitAccuracy: 0,
+            CriticalHitDamage: 0,
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
             DamageShare: 1.0)));
     }
@@ -241,6 +242,7 @@ public sealed class UnitStatsCalculatorTests
             ReduceInitiativePercent: 0,
             CriticalHitDamagePercent: 0,
             CriticalHitAccuracy: 0,
+            CriticalHitDamage: 0,
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
             DamageShare: 1.0)));
     }
@@ -280,6 +282,7 @@ public sealed class UnitStatsCalculatorTests
             ReduceInitiativePercent: 0,
             CriticalHitDamagePercent: 0,
             CriticalHitAccuracy: 0,
+            CriticalHitDamage: 0,
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
             DamageShare: 1.0)));
     }
@@ -498,6 +501,7 @@ public sealed class UnitStatsCalculatorTests
             0,
             0,
             0,
+            0,
             new UnitAttackDamageRatio.Additional(100),
             1.0)));
     }
@@ -543,6 +547,7 @@ public sealed class UnitStatsCalculatorTests
             0,
             40,
             300,
+            0,
             0,
             0,
             0,
@@ -601,6 +606,7 @@ public sealed class UnitStatsCalculatorTests
             300,
             0,
             35,
+            0,
             0,
             0,
             0,
@@ -1072,6 +1078,7 @@ public sealed class UnitStatsCalculatorTests
             ReduceInitiativePercent: 0,
             CriticalHitDamagePercent: 0,
             CriticalHitAccuracy: 0,
+            CriticalHitDamage: 0,
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
             DamageShare: 1.0)));
     }
@@ -1109,6 +1116,7 @@ public sealed class UnitStatsCalculatorTests
             ReduceInitiativePercent: 0,
             CriticalHitDamagePercent: 0,
             CriticalHitAccuracy: 0,
+            CriticalHitDamage: 0,
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
             DamageShare: 1.0)));
     }
@@ -1152,6 +1160,7 @@ public sealed class UnitStatsCalculatorTests
             ReduceInitiativePercent: 0,
             CriticalHitDamagePercent: 0,
             CriticalHitAccuracy: 0,
+            CriticalHitDamage: 0,
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
             DamageShare: 1.0)));
     }
@@ -1215,6 +1224,7 @@ public sealed class UnitStatsCalculatorTests
             ReduceInitiativePercent: 0,
             CriticalHitDamagePercent: 0,
             CriticalHitAccuracy: 0,
+            CriticalHitDamage: 0,
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
             DamageShare: 1.0)));
     }
@@ -1268,6 +1278,7 @@ public sealed class UnitStatsCalculatorTests
             ReduceInitiativePercent: 0,
             CriticalHitDamagePercent: 0,
             CriticalHitAccuracy: 0,
+            CriticalHitDamage: 0,
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
             DamageShare: 1.0)));
     }
@@ -1405,6 +1416,7 @@ public sealed class UnitStatsCalculatorTests
             ReduceInitiativePercent: 0,
             CriticalHitDamagePercent: 0,
             CriticalHitAccuracy: 0,
+            CriticalHitDamage: 0,
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
             DamageShare: 1.0)));
     }
@@ -1496,6 +1508,7 @@ public sealed class UnitStatsCalculatorTests
             ReduceInitiativePercent: 0,
             CriticalHitDamagePercent: 0,
             CriticalHitAccuracy: 0,
+            CriticalHitDamage: 0,
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
             DamageShare: 1.0)));
     }
@@ -1593,6 +1606,7 @@ public sealed class UnitStatsCalculatorTests
             ReduceInitiativePercent: 0,
             CriticalHitDamagePercent: 5,
             CriticalHitAccuracy: 100,
+            CriticalHitDamage: 2,
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
             DamageShare: 1.0)));
     }
@@ -1684,6 +1698,7 @@ public sealed class UnitStatsCalculatorTests
             ReduceInitiativePercent: 0,
             CriticalHitDamagePercent: 35,
             CriticalHitAccuracy: 50,
+            CriticalHitDamage: 14,
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
             DamageShare: 1.0)));
         Assert.That(replacedAttackStats, Is.EqualTo(new UnitAttackStats(
@@ -1701,6 +1716,7 @@ public sealed class UnitStatsCalculatorTests
             ReduceInitiativePercent: 0,
             CriticalHitDamagePercent: 50,
             CriticalHitAccuracy: 70,
+            CriticalHitDamage: 20,
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
             DamageShare: 1.0)));
         Assert.That(criticalAttackStats, Is.EqualTo(new UnitAttackStats(
@@ -1718,6 +1734,7 @@ public sealed class UnitStatsCalculatorTests
             ReduceInitiativePercent: 0,
             CriticalHitDamagePercent: 30,
             CriticalHitAccuracy: 40,
+            CriticalHitDamage: 12,
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
             DamageShare: 1.0)));
     }
@@ -1784,6 +1801,7 @@ public sealed class UnitStatsCalculatorTests
             ReduceInitiativePercent: 0,
             CriticalHitDamagePercent: 0,
             CriticalHitAccuracy: 0,
+            CriticalHitDamage: 0,
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
             DamageShare: 1.0)));
         Assert.That(criticalAttackStats, Is.EqualTo(new UnitAttackStats(
@@ -1801,6 +1819,7 @@ public sealed class UnitStatsCalculatorTests
             ReduceInitiativePercent: 0,
             CriticalHitDamagePercent: 50,
             CriticalHitAccuracy: 100,
+            CriticalHitDamage: 20,
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
             DamageShare: 1.0)));
     }
@@ -1874,6 +1893,7 @@ public sealed class UnitStatsCalculatorTests
             ReduceInitiativePercent: 0,
             CriticalHitDamagePercent: 0,
             CriticalHitAccuracy: 0,
+            CriticalHitDamage: 0,
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
             DamageShare: 1.0)));
         Assert.That(woundedAttackStats, Is.EqualTo(new UnitAttackStats(
@@ -1891,6 +1911,7 @@ public sealed class UnitStatsCalculatorTests
             ReduceInitiativePercent: 0,
             CriticalHitDamagePercent: 30,
             CriticalHitAccuracy: 60,
+            CriticalHitDamage: 12,
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
             DamageShare: 1.0)));
         Assert.That(woundedHealStats, Is.EqualTo(new UnitAttackStats(
@@ -1908,6 +1929,7 @@ public sealed class UnitStatsCalculatorTests
             ReduceInitiativePercent: 0,
             CriticalHitDamagePercent: 0,
             CriticalHitAccuracy: 0,
+            CriticalHitDamage: 0,
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
             DamageShare: 1.0)));
     }
@@ -1971,6 +1993,7 @@ public sealed class UnitStatsCalculatorTests
             ReduceInitiativePercent: 0,
             CriticalHitDamagePercent: 0,
             CriticalHitAccuracy: 0,
+            CriticalHitDamage: 0,
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
             DamageShare: 1.0)));
         Assert.That(waterStats, Is.EqualTo(new UnitAttackStats(
@@ -1988,6 +2011,7 @@ public sealed class UnitStatsCalculatorTests
             ReduceInitiativePercent: 0,
             CriticalHitDamagePercent: 0,
             CriticalHitAccuracy: 0,
+            CriticalHitDamage: 0,
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
             DamageShare: 1.0)));
     }
@@ -2047,6 +2071,7 @@ public sealed class UnitStatsCalculatorTests
             ReduceInitiativePercent: 0,
             CriticalHitDamagePercent: 0,
             CriticalHitAccuracy: 0,
+            CriticalHitDamage: 0,
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
             DamageShare: 1.0)));
         Assert.That(woundedAttackStats, Is.EqualTo(new UnitAttackStats(
@@ -2064,6 +2089,7 @@ public sealed class UnitStatsCalculatorTests
             ReduceInitiativePercent: 0,
             CriticalHitDamagePercent: 0,
             CriticalHitAccuracy: 0,
+            CriticalHitDamage: 0,
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
             DamageShare: 1.0)));
     }
@@ -2128,6 +2154,7 @@ public sealed class UnitStatsCalculatorTests
             ReduceInitiativePercent: 0,
             CriticalHitDamagePercent: 0,
             CriticalHitAccuracy: 0,
+            CriticalHitDamage: 0,
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
             DamageShare: 1.0)));
         Assert.That(woundedAttackStats, Is.EqualTo(new UnitAttackStats(
@@ -2145,6 +2172,7 @@ public sealed class UnitStatsCalculatorTests
             ReduceInitiativePercent: 0,
             CriticalHitDamagePercent: 0,
             CriticalHitAccuracy: 0,
+            CriticalHitDamage: 0,
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
             DamageShare: 1.0)));
     }
@@ -2213,6 +2241,7 @@ public sealed class UnitStatsCalculatorTests
             ReduceInitiativePercent: 0,
             CriticalHitDamagePercent: 0,
             CriticalHitAccuracy: 0,
+            CriticalHitDamage: 0,
             DamageRatio: new UnitAttackDamageRatio.Additional(50),
             DamageShare: 1.0)));
         Assert.That(repeatStats, Is.EqualTo(new UnitAttackStats(
@@ -2230,6 +2259,7 @@ public sealed class UnitStatsCalculatorTests
             ReduceInitiativePercent: 0,
             CriticalHitDamagePercent: 0,
             CriticalHitAccuracy: 0,
+            CriticalHitDamage: 0,
             DamageRatio: new UnitAttackDamageRatio.Repeat(50),
             DamageShare: 1.0)));
         Assert.That(splitStats, Is.EqualTo(new UnitAttackStats(
@@ -2247,6 +2277,7 @@ public sealed class UnitStatsCalculatorTests
             ReduceInitiativePercent: 0,
             CriticalHitDamagePercent: 0,
             CriticalHitAccuracy: 0,
+            CriticalHitDamage: 0,
             DamageRatio: new UnitAttackDamageRatio.Split(),
             DamageShare: 1.0)));
     }
@@ -2370,6 +2401,7 @@ public sealed class UnitStatsCalculatorTests
             ReduceInitiativePercent: 0,
             CriticalHitDamagePercent: 0,
             CriticalHitAccuracy: 0,
+            CriticalHitDamage: 0,
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
             DamageShare: 1.0)));
         Assert.That(woundedAttackStats, Is.EqualTo(new UnitAttackStats(
@@ -2387,6 +2419,7 @@ public sealed class UnitStatsCalculatorTests
             ReduceInitiativePercent: 0,
             CriticalHitDamagePercent: 0,
             CriticalHitAccuracy: 0,
+            CriticalHitDamage: 0,
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
             DamageShare: 1.0)));
     }
@@ -2445,6 +2478,7 @@ public sealed class UnitStatsCalculatorTests
             ReduceInitiativePercent: 0,
             CriticalHitDamagePercent: 0,
             CriticalHitAccuracy: 0,
+            CriticalHitDamage: 0,
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
             DamageShare: 1.0)));
         Assert.That(upgradedAttackStats, Is.EqualTo(new UnitAttackStats(
@@ -2462,6 +2496,7 @@ public sealed class UnitStatsCalculatorTests
             ReduceInitiativePercent: 0,
             CriticalHitDamagePercent: 0,
             CriticalHitAccuracy: 0,
+            CriticalHitDamage: 0,
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
             DamageShare: 1.0)));
         Assert.That(modifiedAttackStats, Is.EqualTo(new UnitAttackStats(
@@ -2479,6 +2514,7 @@ public sealed class UnitStatsCalculatorTests
             ReduceInitiativePercent: 0,
             CriticalHitDamagePercent: 0,
             CriticalHitAccuracy: 0,
+            CriticalHitDamage: 0,
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
             DamageShare: 1.0)));
         Assert.That(itemAttackStats, Is.EqualTo(new UnitAttackStats(
@@ -2496,6 +2532,7 @@ public sealed class UnitStatsCalculatorTests
             ReduceInitiativePercent: 0,
             CriticalHitDamagePercent: 0,
             CriticalHitAccuracy: 0,
+            CriticalHitDamage: 0,
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
             DamageShare: 1.0)));
     }
@@ -2618,5 +2655,185 @@ public sealed class UnitStatsCalculatorTests
         Assert.That(UnitStatsCalculator.GetMaxMovementPoints(definition, 1, [UnitModifier.FromWeakenSpell(weaken.Id, 2, null), UnitModifier.Permanent(resistance.Id)], definitions, new GlobalVariables()), Is.EqualTo(15));
         Assert.That(UnitStatsCalculator.GetVisionRadius(definition, 1, [UnitModifier.FromWeakenSpell(weaken.Id, 2, null)], definitions, new GlobalVariables()), Is.EqualTo(4));
         Assert.That(UnitStatsCalculator.GetVisionRadius(definition, 1, [UnitModifier.FromWeakenSpell(weaken.Id, 2, null), UnitModifier.Permanent(resistance.Id)], definitions, new GlobalVariables()), Is.EqualTo(6));
+    }
+    [Test]
+    public void MaxCriticalHitDamageTest()
+    {
+        UnitDefinition definition = BaseUnit() with
+        {
+            Attack = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("unit"), initiative: 50, damage: 40, accuracy: 100, reach: UnitAttackReach.Any) with
+            {
+                HasCriticalHit = true,
+                CriticalHitDamagePercent = 20,
+                CriticalHitAccuracy = 70
+            }
+        };
+
+        UnitModifierDefinition bonus = TestHelpers.SimpleModifier("bonus") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                CriticalHitDamagePercent = 40
+            }
+        };
+        UnitModifierDefinition limit = TestHelpers.SimpleModifier("limit") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                MaxCriticalHitDamagePercent = 25
+            }
+        };
+
+        IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()
+            .AddUnit(definition)
+            .AddUnitModifier(bonus)
+            .AddUnitModifier(limit)
+            .Build();
+        GlobalVariables globals = new()
+        {
+            MaxCriticalHitDamagePercent = 30
+        };
+
+        UnitAttackStats attackStats = UnitAttackStatsCalculator.CalculateForUnit(
+            definition,
+            definition.Attack,
+            definition.Level,
+            definition.MaxHitpoints,
+            [UnitModifier.Permanent(bonus.Id)],
+            LeaderAbility.None,
+            definitions,
+            globals);
+        UnitAttackStats limitAttackStats = UnitAttackStatsCalculator.CalculateForUnit(
+            definition,
+            definition.Attack,
+            definition.Level,
+            definition.MaxHitpoints,
+            [UnitModifier.Permanent(bonus.Id), UnitModifier.Permanent(limit.Id)],
+            LeaderAbility.None,
+            definitions,
+            globals);
+
+        Assert.That(attackStats, Is.EqualTo(new UnitAttackStats(
+            Source: UnitAttackSource.Weapon,
+            Reach: UnitAttackReach.Any,
+            IsInfinite: false,
+            Accuracy: 100,
+            AccuracyReductionPerTarget: 0,
+            Damage: 40,
+            MaxDamage: 300,
+            Heal: 0,
+            DrainPercent: 0,
+            IncreaseDamagePercent: 0,
+            ReduceDamagePercent: 0,
+            ReduceInitiativePercent: 0,
+            CriticalHitDamagePercent: 30,
+            CriticalHitAccuracy: 70,
+            CriticalHitDamage: 12,
+            DamageRatio: new UnitAttackDamageRatio.Additional(100),
+            DamageShare: 1.0)));
+        Assert.That(limitAttackStats, Is.EqualTo(new UnitAttackStats(
+            Source: UnitAttackSource.Weapon,
+            Reach: UnitAttackReach.Any,
+            IsInfinite: false,
+            Accuracy: 100,
+            AccuracyReductionPerTarget: 0,
+            Damage: 40,
+            MaxDamage: 300,
+            Heal: 0,
+            DrainPercent: 0,
+            IncreaseDamagePercent: 0,
+            ReduceDamagePercent: 0,
+            ReduceInitiativePercent: 0,
+            CriticalHitDamagePercent: 55,
+            CriticalHitAccuracy: 70,
+            CriticalHitDamage: 22,
+            DamageRatio: new UnitAttackDamageRatio.Additional(100),
+            DamageShare: 1.0)));
+    }
+
+    [Test]
+    public void CriticalHitIgnoresDamageModifiersTest()
+    {
+        UnitDefinition definition = BaseUnit() with
+        {
+            Attack = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("unit"), initiative: 50, damage: 40, accuracy: 100, reach: UnitAttackReach.Any) with
+            {
+                HasCriticalHit = true,
+                CriticalHitDamagePercent = 50,
+                CriticalHitAccuracy = 70
+            }
+        };
+
+        UnitModifierDefinition bonus = TestHelpers.SimpleModifier("bonus") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                Damage = new UnitStatModifier(0, 50)
+            }
+        };
+
+        IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()
+            .AddUnit(definition)
+            .AddUnitModifier(bonus)
+            .Build();
+
+        UnitAttackStats attackStats = UnitAttackStatsCalculator.CalculateForUnit(
+            definition,
+            definition.Attack,
+            definition.Level,
+            definition.MaxHitpoints,
+            [UnitModifier.Permanent(bonus.Id)],
+            LeaderAbility.None,
+            definitions,
+            new GlobalVariables());
+        UnitAttackStats unmodifiedAttackStats = UnitAttackStatsCalculator.CalculateForUnit(
+            definition,
+            definition.Attack,
+            definition.Level,
+            definition.MaxHitpoints,
+            [UnitModifier.Permanent(bonus.Id)],
+            LeaderAbility.None,
+            definitions,
+            new GlobalVariables
+            {
+                CriticalHitIgnoresDamageModifiers = true
+            });
+
+        Assert.That(attackStats, Is.EqualTo(new UnitAttackStats(
+            Source: UnitAttackSource.Weapon,
+            Reach: UnitAttackReach.Any,
+            IsInfinite: false,
+            Accuracy: 100,
+            AccuracyReductionPerTarget: 0,
+            Damage: 60,
+            MaxDamage: 300,
+            Heal: 0,
+            DrainPercent: 0,
+            IncreaseDamagePercent: 0,
+            ReduceDamagePercent: 0,
+            ReduceInitiativePercent: 0,
+            CriticalHitDamagePercent: 50,
+            CriticalHitAccuracy: 70,
+            CriticalHitDamage: 30,
+            DamageRatio: new UnitAttackDamageRatio.Additional(100),
+            DamageShare: 1.0)));
+        Assert.That(unmodifiedAttackStats, Is.EqualTo(new UnitAttackStats(
+            Source: UnitAttackSource.Weapon,
+            Reach: UnitAttackReach.Any,
+            IsInfinite: false,
+            Accuracy: 100,
+            AccuracyReductionPerTarget: 0,
+            Damage: 60,
+            MaxDamage: 300,
+            Heal: 0,
+            DrainPercent: 0,
+            IncreaseDamagePercent: 0,
+            ReduceDamagePercent: 0,
+            ReduceInitiativePercent: 0,
+            CriticalHitDamagePercent: 50,
+            CriticalHitAccuracy: 70,
+            CriticalHitDamage: 20,
+            DamageRatio: new UnitAttackDamageRatio.Additional(100),
+            DamageShare: 1.0)));
     }
 }

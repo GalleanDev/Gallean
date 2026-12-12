@@ -318,6 +318,7 @@ public sealed class UnitStatsProviderTests
             ReduceInitiativePercent: 0,
             CriticalHitDamagePercent: 0,
             CriticalHitAccuracy: 0,
+            CriticalHitDamage: 0,
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
             DamageShare: 1.0)));
     }
@@ -365,6 +366,7 @@ public sealed class UnitStatsProviderTests
             ReduceInitiativePercent: 0,
             CriticalHitDamagePercent: 0,
             CriticalHitAccuracy: 0,
+            CriticalHitDamage: 0,
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
             DamageShare: 1.0)));
     }
@@ -397,6 +399,7 @@ public sealed class UnitStatsProviderTests
             ReduceInitiativePercent: 0,
             CriticalHitDamagePercent: 0,
             CriticalHitAccuracy: 0,
+            CriticalHitDamage: 0,
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
             DamageShare: 1.0)));
     }
@@ -444,6 +447,7 @@ public sealed class UnitStatsProviderTests
             ReduceInitiativePercent: 0,
             CriticalHitDamagePercent: 0,
             CriticalHitAccuracy: 0,
+            CriticalHitDamage: 0,
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
             DamageShare: 1.0)));
         Assert.That(provider.GetWorldAttackStats(unit, poison), Is.EqualTo(new UnitAttackStats(
@@ -461,6 +465,7 @@ public sealed class UnitStatsProviderTests
             ReduceInitiativePercent: 0,
             CriticalHitDamagePercent: 0,
             CriticalHitAccuracy: 0,
+            CriticalHitDamage: 0,
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
             DamageShare: 1.0)));
     }
@@ -495,6 +500,7 @@ public sealed class UnitStatsProviderTests
             ReduceInitiativePercent: 0,
             CriticalHitDamagePercent: 0,
             CriticalHitAccuracy: 0,
+            CriticalHitDamage: 0,
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
             DamageShare: 1.0)));
     }
@@ -529,6 +535,7 @@ public sealed class UnitStatsProviderTests
             ReduceInitiativePercent: 0,
             CriticalHitDamagePercent: 0,
             CriticalHitAccuracy: 0,
+            CriticalHitDamage: 0,
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
             DamageShare: 1.0)));
     }
@@ -563,6 +570,7 @@ public sealed class UnitStatsProviderTests
             ReduceInitiativePercent: 50,
             CriticalHitDamagePercent: 0,
             CriticalHitAccuracy: 0,
+            CriticalHitDamage: 0,
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
             DamageShare: 1.0)));
     }
@@ -616,6 +624,7 @@ public sealed class UnitStatsProviderTests
             ReduceInitiativePercent: 0,
             CriticalHitDamagePercent: 0,
             CriticalHitAccuracy: 0,
+            CriticalHitDamage: 0,
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
             DamageShare: 1.0)));
         Assert.That(provider.GetWorldAttackStats(archmageUnit, crystal), Is.EqualTo(new UnitAttackStats(
@@ -633,6 +642,7 @@ public sealed class UnitStatsProviderTests
             ReduceInitiativePercent: 0,
             CriticalHitDamagePercent: 0,
             CriticalHitAccuracy: 0,
+            CriticalHitDamage: 0,
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
             DamageShare: 1.0)));
         Assert.That(provider.GetWorldAttackStats(mageUnit, mage.Attack), Is.EqualTo(new UnitAttackStats(
@@ -650,6 +660,7 @@ public sealed class UnitStatsProviderTests
             ReduceInitiativePercent: 0,
             CriticalHitDamagePercent: 0,
             CriticalHitAccuracy: 0,
+            CriticalHitDamage: 0,
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
             DamageShare: 1.0)));
     }
@@ -687,6 +698,7 @@ public sealed class UnitStatsProviderTests
             ReduceInitiativePercent: 0,
             CriticalHitDamagePercent: 5,
             CriticalHitAccuracy: 100,
+            CriticalHitDamage: 5,
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
             DamageShare: 1.0)));
         Assert.That(provider.GetWorldAttackStats(TestHelpers.SimpleUnit(new WorldUnitId("vampire"), vampire), drain), Is.EqualTo(new UnitAttackStats(
@@ -704,6 +716,7 @@ public sealed class UnitStatsProviderTests
             ReduceInitiativePercent: 0,
             CriticalHitDamagePercent: 0,
             CriticalHitAccuracy: 0,
+            CriticalHitDamage: 0,
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
             DamageShare: 1.0)));
     }
@@ -735,6 +748,7 @@ public sealed class UnitStatsProviderTests
             ReduceInitiativePercent: 0,
             CriticalHitDamagePercent: 5,
             CriticalHitAccuracy: 100,
+            CriticalHitDamage: 3,
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
             DamageShare: 1.0)));
         Assert.That(provider.GetWorldAttackStats(unit, talisman), Is.EqualTo(new UnitAttackStats(
@@ -752,6 +766,7 @@ public sealed class UnitStatsProviderTests
             ReduceInitiativePercent: 0,
             CriticalHitDamagePercent: 5,
             CriticalHitAccuracy: 100,
+            CriticalHitDamage: 2,
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
             DamageShare: 1.0)));
     }
@@ -794,6 +809,7 @@ public sealed class UnitStatsProviderTests
             ReduceInitiativePercent: 0,
             CriticalHitDamagePercent: 50,
             CriticalHitAccuracy: 60,
+            CriticalHitDamage: 30,
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
             DamageShare: 1.0)));
         Assert.That(provider.GetWorldAttackStats(unit, talisman), Is.EqualTo(new UnitAttackStats(
@@ -811,6 +827,7 @@ public sealed class UnitStatsProviderTests
             ReduceInitiativePercent: 0,
             CriticalHitDamagePercent: 0,
             CriticalHitAccuracy: 0,
+            CriticalHitDamage: 0,
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
             DamageShare: 1.0)));
     }
@@ -1078,6 +1095,7 @@ public sealed class UnitStatsProviderTests
             ReduceInitiativePercent: 0,
             CriticalHitDamagePercent: 0,
             CriticalHitAccuracy: 0,
+            CriticalHitDamage: 0,
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
             DamageShare: 1.0)));
         Assert.That(provider.GetBattleAttackStats(state, healthy.Id, definition.Attack), Is.EqualTo(new UnitAttackStats(
@@ -1095,6 +1113,7 @@ public sealed class UnitStatsProviderTests
             ReduceInitiativePercent: 0,
             CriticalHitDamagePercent: 0,
             CriticalHitAccuracy: 0,
+            CriticalHitDamage: 0,
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
             DamageShare: 1.0)));
     }
@@ -1151,6 +1170,7 @@ public sealed class UnitStatsProviderTests
             ReduceInitiativePercent: 0,
             CriticalHitDamagePercent: 0,
             CriticalHitAccuracy: 0,
+            CriticalHitDamage: 0,
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
             DamageShare: 1.0)));
         Assert.That(provider.GetWorldAttackStats(healthy, definition.Attack), Is.EqualTo(new UnitAttackStats(
@@ -1168,6 +1188,7 @@ public sealed class UnitStatsProviderTests
             ReduceInitiativePercent: 0,
             CriticalHitDamagePercent: 0,
             CriticalHitAccuracy: 0,
+            CriticalHitDamage: 0,
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
             DamageShare: 1.0)));
     }
@@ -1731,6 +1752,7 @@ public sealed class UnitStatsProviderTests
             ReduceInitiativePercent: 0,
             CriticalHitDamagePercent: 0,
             CriticalHitAccuracy: 0,
+            CriticalHitDamage: 0,
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
             DamageShare: 1.0)));
         Assert.That(provider.GetBattleAttackStats(state, wounded.Id, poison), Is.EqualTo(new UnitAttackStats(
@@ -1748,6 +1770,7 @@ public sealed class UnitStatsProviderTests
             ReduceInitiativePercent: 0,
             CriticalHitDamagePercent: 0,
             CriticalHitAccuracy: 0,
+            CriticalHitDamage: 0,
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
             DamageShare: 1.0)));
         Assert.That(provider.GetBattleAttackStats(state, healthy.Id, definition.Attack), Is.EqualTo(new UnitAttackStats(
@@ -1765,6 +1788,7 @@ public sealed class UnitStatsProviderTests
             ReduceInitiativePercent: 0,
             CriticalHitDamagePercent: 0,
             CriticalHitAccuracy: 0,
+            CriticalHitDamage: 0,
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
             DamageShare: 1.0)));
         Assert.That(provider.GetBattleAttackStats(state, healthy.Id, poison), Is.EqualTo(new UnitAttackStats(
@@ -1782,6 +1806,7 @@ public sealed class UnitStatsProviderTests
             ReduceInitiativePercent: 0,
             CriticalHitDamagePercent: 0,
             CriticalHitAccuracy: 0,
+            CriticalHitDamage: 0,
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
             DamageShare: 1.0)));
     }

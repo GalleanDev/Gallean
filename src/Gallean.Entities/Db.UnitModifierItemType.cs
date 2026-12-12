@@ -42,6 +42,7 @@ public static partial class Db
         WeakenSpellResistance = 36,
         AttackStatusUnits = 37,
         AttackChancePick = 38,
-        AttackWoundChancePick = 39
+        AttackWoundChancePick = 39,
+        MaxCriticalHitDamage = 40
     }
 }

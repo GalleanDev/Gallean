@@ -39,6 +39,7 @@ internal sealed class UnitModifierBuilder
                     CriticalHit = other.CriticalHit ?? effects.CriticalHit,
                     CriticalHitDamagePercent = effects.CriticalHitDamagePercent + other.CriticalHitDamagePercent,
                     CriticalHitAccuracy = effects.CriticalHitAccuracy + other.CriticalHitAccuracy,
+                    MaxCriticalHitDamagePercent = effects.MaxCriticalHitDamagePercent + other.MaxCriticalHitDamagePercent,
                     ReduceLevelExperience = effects.ReduceLevelExperience + other.ReduceLevelExperience,
                     ReduceLevelCount = effects.ReduceLevelCount + other.ReduceLevelCount,
                     ReduceLevelResistancePercent = effects.ReduceLevelResistancePercent + other.ReduceLevelResistancePercent,

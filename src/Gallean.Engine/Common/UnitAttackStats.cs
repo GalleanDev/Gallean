@@ -15,5 +15,6 @@ public sealed record UnitAttackStats(
     int ReduceInitiativePercent,
     int CriticalHitDamagePercent,
     int CriticalHitAccuracy,
+    int CriticalHitDamage,
     UnitAttackDamageRatio DamageRatio,
     double DamageShare);
