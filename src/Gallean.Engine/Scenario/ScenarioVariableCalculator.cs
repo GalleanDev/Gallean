@@ -35,6 +35,25 @@ internal static class ScenarioVariableCalculator
         };
     }
 
+    public static bool Compare(
+        ScenarioEventVariableComparisonCondition condition,
+        WorldState state,
+        IGameScenarioProvider scenario)
+    {
+        int value1 = GetValue(condition.Variable1, state, scenario);
+        int value2 = GetValue(condition.Variable2, state, scenario);
+
+        return condition.Comparison switch
+        {
+            ScenarioVariableComparisonType.Equal => value1 == value2,
+            ScenarioVariableComparisonType.NotEqual => value1 != value2,
+            ScenarioVariableComparisonType.Greater => value1 > value2,
+            ScenarioVariableComparisonType.GreaterOrEqual => value1 >= value2,
+            ScenarioVariableComparisonType.Less => value1 < value2,
+            ScenarioVariableComparisonType.LessOrEqual => value1 <= value2
+        };
+    }
+
     public static int Modify(int value, ScenarioVariableOperation operation, int operand)
     {
         return operation switch

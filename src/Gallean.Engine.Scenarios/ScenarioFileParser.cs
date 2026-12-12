@@ -1311,6 +1311,27 @@ internal sealed class ScenarioFileParser(ScenarioRecordReader reader, ScenarioFi
                     MiscInt7 = reader.ReadInt("MISC_INT7")
                 };
                 break;
+            case Db.ScenarioEventConditionType.OwningResource:
+                condition = condition with
+                {
+                    Bank = reader.ReadBank("BANK"),
+                    GreaterOrEqual = reader.ReadBool("GRE")
+                };
+                break;
+            case Db.ScenarioEventConditionType.GameMode:
+                condition = condition with { Mode = reader.ReadInt("MODE") };
+                break;
+            case Db.ScenarioEventConditionType.PlayerType:
+                condition = condition with { Ai = reader.ReadBool("AI") };
+                break;
+            case Db.ScenarioEventConditionType.VariableComparison:
+                condition = condition with
+                {
+                    Variable1 = reader.ReadInt("VAR1"),
+                    Variable2 = reader.ReadInt("VAR2"),
+                    Comparison = reader.ReadInt("CMP")
+                };
+                break;
             default:
                 throw new InvalidDataException($"Unknown event condition category '{(int)category}' at offset {reader.Position}.");
         }

@@ -1120,7 +1120,18 @@ public static class ScenarioLoader
             Db.ScenarioEventConditionType.StackExistence => new ScenarioEventStackExistenceCondition(
                 RequireStackReference(),
                 RequireExistence(condition.MiscInt, condition)),
-            Db.ScenarioEventConditionType.VariableInRange => MapVariableInRange()
+            Db.ScenarioEventConditionType.VariableInRange => MapVariableInRange(),
+            Db.ScenarioEventConditionType.OwningResource => new ScenarioEventOwningResourceCondition(
+                MapResourceSet(RequireResourceSet(condition.Bank, condition)),
+                RequireBool(condition.GreaterOrEqual, condition)),
+            Db.ScenarioEventConditionType.GameMode => new ScenarioEventGameModeCondition(
+                RequireGameMode(condition.Mode, condition)),
+            Db.ScenarioEventConditionType.PlayerType => new ScenarioEventPlayerTypeCondition(
+                RequireBool(condition.Ai, condition)),
+            Db.ScenarioEventConditionType.VariableComparison => new ScenarioEventVariableComparisonCondition(
+                RequireVariable(condition.Variable1),
+                RequireVariable(condition.Variable2),
+                RequireComparison(condition.Comparison, condition))
         };
 
         ScenarioEventVariableInRangeCondition MapVariableInRange()
@@ -1147,17 +1158,22 @@ public static class ScenarioLoader
 
         ScenarioVariableRange MapVariableRange(int? variableValue, int? min, int? max)
         {
-            ScenarioVariableId variable = new(RequireInt(variableValue, condition));
+            return new ScenarioVariableRange(
+                RequireVariable(variableValue),
+                RequireInt(min, condition),
+                RequireInt(max, condition));
+        }
+
+        ScenarioVariableId RequireVariable(int? value)
+        {
+            ScenarioVariableId variable = new(RequireInt(value, condition));
 
             if (!variableIds.Contains(variable))
             {
                 throw new InvalidDataException($"Event condition '{condition.Id}' ({condition.Category}) has an unexpected variable.");
             }
 
-            return new ScenarioVariableRange(
-                variable,
-                RequireInt(min, condition),
-                RequireInt(max, condition));
+            return variable;
         }
 
         ScenarioStackReference RequireStackReference()
@@ -1182,6 +1198,16 @@ public static class ScenarioLoader
             return value ?? throw MakeMissingFieldError(condition);
         }
 
+        static bool RequireBool(bool? value, Db.ScenarioEventCondition condition)
+        {
+            return value ?? throw MakeMissingFieldError(condition);
+        }
+
+        static Db.ResourceSet RequireResourceSet(Db.ResourceSet? resources, Db.ScenarioEventCondition condition)
+        {
+            return resources ?? throw MakeMissingFieldError(condition);
+        }
+
         static bool RequireExistence(int? value, Db.ScenarioEventCondition condition)
         {
             return RequireInt(value, condition) switch
@@ -1189,6 +1215,30 @@ public static class ScenarioLoader
                 0 => true,
                 1 => false,
                 _ => throw new InvalidDataException($"Event condition '{condition.Id}' ({condition.Category}) has an unexpected existence value.")
+            };
+        }
+
+        static ScenarioEventGameMode RequireGameMode(int? value, Db.ScenarioEventCondition condition)
+        {
+            return RequireInt(value, condition) switch
+            {
+                0 => ScenarioEventGameMode.SinglePlayer,
+                1 => ScenarioEventGameMode.Hotseat,
+                _ => throw new InvalidDataException($"Event condition '{condition.Id}' ({condition.Category}) has an unsupported game mode.")
+            };
+        }
+
+        static ScenarioVariableComparisonType RequireComparison(int? value, Db.ScenarioEventCondition condition)
+        {
+            return RequireInt(value, condition) switch
+            {
+                0 => ScenarioVariableComparisonType.Equal,
+                1 => ScenarioVariableComparisonType.NotEqual,
+                2 => ScenarioVariableComparisonType.Greater,
+                3 => ScenarioVariableComparisonType.GreaterOrEqual,
+                4 => ScenarioVariableComparisonType.Less,
+                5 => ScenarioVariableComparisonType.LessOrEqual,
+                _ => throw new InvalidDataException($"Event condition '{condition.Id}' ({condition.Category}) has an unexpected comparison.")
             };
         }
 

@@ -628,4 +628,118 @@ public sealed class WorldEngineScenarioEventVariableTests
                 }
             }));
     }
+
+    [TestCase(ScenarioVariableComparisonType.Equal, 3, 3)]
+    [TestCase(ScenarioVariableComparisonType.NotEqual, 3, 4)]
+    [TestCase(ScenarioVariableComparisonType.NotEqual, 4, 3)]
+    [TestCase(ScenarioVariableComparisonType.Greater, 4, 3)]
+    [TestCase(ScenarioVariableComparisonType.GreaterOrEqual, 4, 3)]
+    [TestCase(ScenarioVariableComparisonType.GreaterOrEqual, 3, 3)]
+    [TestCase(ScenarioVariableComparisonType.Less, 3, 4)]
+    [TestCase(ScenarioVariableComparisonType.LessOrEqual, 3, 4)]
+    [TestCase(ScenarioVariableComparisonType.LessOrEqual, 3, 3)]
+    public void ComparisonTest(ScenarioVariableComparisonType comparison, int seal, int ward)
+    {
+        WorldMap map = TestHelpers.SimpleMap(2, 1);
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Human, map);
+
+        ScenarioEventDefinition scenarioEvent = new(
+            new ScenarioEventId("Event1"),
+            [WorldRace.Human],
+            [WorldRace.Human],
+            [new ScenarioEventVariableComparisonCondition(new ScenarioVariableId(1), new ScenarioVariableId(2), comparison)],
+            [new ScenarioEventPopupEffect(new ScenarioTextId("The seal is weighed."), ScenarioEventPopupAudience.Triggerer, null, IsPortraitLeft: true, IsPortraitTriggerer: false)],
+            Enabled: true,
+            OccurOnce: true,
+            Chance: 100,
+            Order: 0);
+
+        WorldEngine engine = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithScenarioVariable(new ScenarioVariableDefinition(new ScenarioVariableId(1), "SEAL", seal))
+            .WithScenarioVariable(new ScenarioVariableDefinition(new ScenarioVariableId(2), "WARD", ward))
+            .WithScenarioEvent(scenarioEvent)
+            .Build();
+
+        engine.CheckCommand(new WorldStartGameCommand(), [
+            new WorldTurnStartingEvent(player.Id),
+            new WorldTurnStartedEvent(player.Id),
+            new WorldTurnResourcesGeneratedEvent(player.Id, new WorldResourceSet(100, 0, 0, 25, 0, 0)),
+            new WorldScenarioEventTriggeringEvent(scenarioEvent.Id, player.Id, new ScenarioEventTurnStartedTrigger(player.Id)),
+            new WorldScenarioPopupEvent(scenarioEvent.Id, new ScenarioTextId("The seal is weighed."), PortraitId: null, PortraitName: null, IsPortraitLeft: true, player.Id, TriggererPosition: null, [player.Id]),
+            new WorldScenarioEventTriggeredEvent(scenarioEvent.Id, player.Id, new ScenarioEventTurnStartedTrigger(player.Id))
+        ]);
+
+        Assert.That(engine.State, Is.EqualTo(
+            engine.State with
+            {
+                ScenarioState = WorldScenarioState.Empty with
+                {
+                    EventStates = ImmutableSortedDictionary<ScenarioEventId, bool>.Empty.Add(scenarioEvent.Id, false),
+                    Messages =
+                    [
+                        new WorldScenarioMessage(
+                            TurnNumber: 1,
+                            scenarioEvent.Id,
+                            new ScenarioTextId("The seal is weighed."),
+                            PortraitId: null,
+                            PortraitName: null,
+                            IsPortraitLeft: true,
+                            player.Id,
+                            [player.Id])
+                    ]
+                }
+            }));
+    }
+
+    [TestCase(ScenarioVariableComparisonType.Equal, 3, 4)]
+    [TestCase(ScenarioVariableComparisonType.Equal, 4, 3)]
+    [TestCase(ScenarioVariableComparisonType.NotEqual, 3, 3)]
+    [TestCase(ScenarioVariableComparisonType.Greater, 3, 3)]
+    [TestCase(ScenarioVariableComparisonType.Greater, 3, 4)]
+    [TestCase(ScenarioVariableComparisonType.GreaterOrEqual, 3, 4)]
+    [TestCase(ScenarioVariableComparisonType.Less, 3, 3)]
+    [TestCase(ScenarioVariableComparisonType.Less, 4, 3)]
+    [TestCase(ScenarioVariableComparisonType.LessOrEqual, 4, 3)]
+    public void ComparisonMismatchTest(ScenarioVariableComparisonType comparison, int seal, int ward)
+    {
+        WorldMap map = TestHelpers.SimpleMap(2, 1);
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Human, map);
+
+        ScenarioEventDefinition scenarioEvent = new(
+            new ScenarioEventId("Event1"),
+            [WorldRace.Human],
+            [WorldRace.Human],
+            [new ScenarioEventVariableComparisonCondition(new ScenarioVariableId(1), new ScenarioVariableId(2), comparison)],
+            [new ScenarioEventPopupEffect(new ScenarioTextId("The seal is weighed."), ScenarioEventPopupAudience.Triggerer, null, IsPortraitLeft: true, IsPortraitTriggerer: false)],
+            Enabled: true,
+            OccurOnce: true,
+            Chance: 100,
+            Order: 0);
+
+        WorldEngine engine = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithScenarioVariable(new ScenarioVariableDefinition(new ScenarioVariableId(1), "SEAL", seal))
+            .WithScenarioVariable(new ScenarioVariableDefinition(new ScenarioVariableId(2), "WARD", ward))
+            .WithScenarioEvent(scenarioEvent)
+            .Build();
+
+        engine.CheckCommand(new WorldStartGameCommand(), [
+            new WorldTurnStartingEvent(player.Id),
+            new WorldTurnStartedEvent(player.Id),
+            new WorldTurnResourcesGeneratedEvent(player.Id, new WorldResourceSet(100, 0, 0, 25, 0, 0))
+        ]);
+
+        Assert.That(engine.State, Is.EqualTo(
+            engine.State with
+            {
+                ScenarioState = WorldScenarioState.Empty
+            }));
+    }
 }

@@ -117,6 +117,13 @@ internal static class ScenarioRowWriter
         WriteNumber(writer, "MISC_INT5", row.MiscInt5);
         WriteNumber(writer, "MISC_INT6", row.MiscInt6);
         WriteNumber(writer, "MISC_INT7", row.MiscInt7);
+        writer.WriteString("BANK", row.Bank?.Value);
+        WriteBoolean(writer, "GRE", row.GreaterOrEqual);
+        WriteNumber(writer, "MODE", row.Mode);
+        WriteBoolean(writer, "AI", row.Ai);
+        WriteNumber(writer, "VAR1", row.Variable1);
+        WriteNumber(writer, "VAR2", row.Variable2);
+        WriteNumber(writer, "CMP", row.Comparison);
         writer.WriteEndObject();
     }
 

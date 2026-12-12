@@ -2563,7 +2563,7 @@ public sealed class GameViewModelTests
 
         Assert.That(
             $"{saved.Metadata.Name} | {saved.Metadata.ScenarioId} | {saved.Metadata.ScenarioName} | {saved.Metadata.CustomScenarioId}",
-            Is.EqualTo("My save | S900SC0000 | Greywater Crossing | dee0b652a712113aaf70b7d58a97e6c864236f628c05a16014b9ec6d4ee4d9e7"));
+            Is.EqualTo("My save | S900SC0000 | Greywater Crossing | 9075635ff584da78ed8209bdd79132092ac2931a05b39c2013c5aff712c3d5dd"));
     }
 
     [Test]
@@ -2590,7 +2590,7 @@ public sealed class GameViewModelTests
             10,
             new DateTimeOffset(2026, 1, 2, 3, 4, 5, TimeSpan.Zero),
             "0.1.0+2d40300",
-            "dee0b652a712113aaf70b7d58a97e6c864236f628c05a16014b9ec6d4ee4d9e7");
+            "9075635ff584da78ed8209bdd79132092ac2931a05b39c2013c5aff712c3d5dd");
 
         await customScenarioStore.SaveAsync(customScenario);
         await saveStore.SaveAsync(new GameSaveId(1), metadata, savedState);
@@ -2612,7 +2612,7 @@ public sealed class GameViewModelTests
         world.CompleteGameStart();
 
         Assert.That(world.GameModel.ScenarioId, Is.EqualTo("S900SC0000"));
-        Assert.That(world.GameModel.CustomScenarioId, Is.EqualTo(new CustomScenarioId("dee0b652a712113aaf70b7d58a97e6c864236f628c05a16014b9ec6d4ee4d9e7")));
+        Assert.That(world.GameModel.CustomScenarioId, Is.EqualTo(new CustomScenarioId("9075635ff584da78ed8209bdd79132092ac2931a05b39c2013c5aff712c3d5dd")));
         Assert.That(world.GameModel.Snapshot, Is.EqualTo(
             new GameSnapshot(savedState, BattleState: null, ActiveActions: 0, ViewPlayerId: new WorldPlayerId(2))));
     }
@@ -2636,7 +2636,7 @@ public sealed class GameViewModelTests
             1,
             new DateTimeOffset(2026, 1, 2, 3, 4, 5, TimeSpan.Zero),
             "0.1.0+2d40300",
-            "dee0b652a712113aaf70b7d58a97e6c864236f628c05a16014b9ec6d4ee4d9e7");
+            "9075635ff584da78ed8209bdd79132092ac2931a05b39c2013c5aff712c3d5dd");
 
         await saveStore.SaveAsync(new GameSaveId(1), metadata, session.World.State);
 

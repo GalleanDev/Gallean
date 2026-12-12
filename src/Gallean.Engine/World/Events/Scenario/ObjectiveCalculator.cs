@@ -108,7 +108,11 @@ internal static class ObjectiveCalculator
             ScenarioEventStackToCityCondition stackToCity => [.. ForStacks(stackToCity.Stack, context), .. ForFortification(stackToCity.Fortification, context)],
             ScenarioEventItemToLocationCondition itemToLocation => ForZone(itemToLocation.Location, context),
             ScenarioEventStackExistenceCondition stackExistence => ForStacks(stackExistence.Stack, context),
-            ScenarioEventVariableInRangeCondition => []
+            ScenarioEventVariableInRangeCondition => [],
+            ScenarioEventOwningResourceCondition => [],
+            ScenarioEventGameModeCondition => [],
+            ScenarioEventPlayerTypeCondition => [],
+            ScenarioEventVariableComparisonCondition => []
         };
     }
 

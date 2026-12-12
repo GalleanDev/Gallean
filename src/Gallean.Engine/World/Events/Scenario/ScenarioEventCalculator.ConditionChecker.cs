@@ -24,7 +24,11 @@ internal static partial class ScenarioEventCalculator
                 ScenarioEventStackToCityCondition stackToCity => AnyReferencedStackAt(stackToCity.Stack, stackToCity.Fortification, context),
                 ScenarioEventItemToLocationCondition itemToLocation => CheckItemAtLocation(itemToLocation, context),
                 ScenarioEventStackExistenceCondition stackExistence => ScenarioStackReferenceCalculator.CheckExistence(stackExistence.Stack, stackExistence.MustExist, context.State),
-                ScenarioEventVariableInRangeCondition variableInRange => ScenarioVariableCalculator.IsInRange(variableInRange, context.State, context.Scenario)
+                ScenarioEventVariableInRangeCondition variableInRange => ScenarioVariableCalculator.IsInRange(variableInRange, context.State, context.Scenario),
+                ScenarioEventOwningResourceCondition owningResource => CheckResourceOwned(owningResource, context),
+                ScenarioEventGameModeCondition gameMode => CheckGameMode(gameMode, context),
+                ScenarioEventPlayerTypeCondition playerType => CheckPlayerType(playerType, context),
+                ScenarioEventVariableComparisonCondition variableComparison => ScenarioVariableCalculator.Compare(variableComparison, context.State, context.Scenario)
             };
         }
 

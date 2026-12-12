@@ -373,4 +373,180 @@ public sealed class ScenarioFileDatabaseLoaderTests
             new WorldLandmark(new WorldLandmarkId("S200MM0002"), new WorldLandmarkDefinitionId("G000MG0046"), new WorldFootprint(new WorldPosition(12, 22), 2, 2), NameTextId: null)
         ]));
     }
+
+    [Test]
+    public void LoadToolsetEventConditionsTest()
+    {
+        using FileStream stream = File.OpenRead(TestScenarios.GreywaterCrossingPath);
+
+        ScenarioFile file = ScenarioFileLoader.Load(stream, TestScenarios.Encoding, new Db.ScenarioId("S200SC0000"));
+
+        GlobalDatabase globalDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
+        CampaignDatabase campaignDb = CampaignDatabaseLoader.Load(GameDataCommon.Path);
+        ScenarioDatabase scenarioDb = ScenarioFileDatabaseLoader.Load([file.Tables]);
+        IGameDefinitionProvider definitions = new GameDefinitionProvider(globalDb, modId: null);
+        Scenario scenario = ScenarioLoader.Load(globalDb, scenarioDb, campaignDb, new ScenarioId("S200SC0000"), definitions, new GlobalVariables());
+
+        Assert.That(scenario.Provider.GetEvent(new ScenarioEventId("S200EV0009")), Is.EqualTo(new ScenarioEventDefinition(
+            new ScenarioEventId("S200EV0009"),
+            [WorldRace.Dwarf, WorldRace.Undead],
+            [WorldRace.Human],
+            [
+                new ScenarioEventFrequencyCondition(2),
+                new ScenarioEventVariableInRangeCondition(
+                    new ScenarioVariableRange(new ScenarioVariableId(1), Min: 0, Max: 10),
+                    new ScenarioVariableClause(ScenarioVariableOperator.And, new ScenarioVariableRange(new ScenarioVariableId(0), Min: 1, Max: 3))),
+                new ScenarioEventTransformingLandCondition(60),
+                new ScenarioEventDiplomacyRelationsCondition(new WorldPlayerId(2), new WorldPlayerId(3), WorldRelationLevel.Neutral),
+                new ScenarioEventAllianceCondition(new WorldPlayerId(2), new WorldPlayerId(3)),
+                new ScenarioEventOwningResourceCondition(new WorldResourceSet(300, 0, 0, 50, 0, 0), AtLeast: true),
+                new ScenarioEventGameModeCondition(ScenarioEventGameMode.SinglePlayer),
+                new ScenarioEventPlayerTypeCondition(IsAi: false),
+                new ScenarioEventVariableComparisonCondition(new ScenarioVariableId(0), new ScenarioVariableId(1), ScenarioVariableComparisonType.LessOrEqual)
+            ],
+            [
+                new ScenarioEventPopupEffect(
+                    new ScenarioTextId("S200EV0009:POPUP_TXT:0"),
+                    ScenarioEventPopupAudience.AllPlayers,
+                    PortraitId: null,
+                    IsPortraitLeft: false,
+                    IsPortraitTriggerer: false)
+            ],
+            Enabled: false,
+            OccurOnce: false,
+            Chance: 50,
+            Order: 2)));
+    }
+
+    [Test]
+    public void LoadHotseatGameModeTest()
+    {
+        using FileStream stream = File.OpenRead(TestScenarios.GreywaterCrossingPath);
+
+        ScenarioFile file = ScenarioFileLoader.Load(stream, TestScenarios.Encoding, new Db.ScenarioId("S200SC0000"));
+        ScenarioFileTables tables = file.Tables with
+        {
+            ScenarioEventConditions = [.. file.Tables.ScenarioEventConditions.Select(condition => condition with { Mode = 1 })]
+        };
+
+        GlobalDatabase globalDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
+        CampaignDatabase campaignDb = CampaignDatabaseLoader.Load(GameDataCommon.Path);
+        ScenarioDatabase scenarioDb = ScenarioFileDatabaseLoader.Load([tables]);
+        IGameDefinitionProvider definitions = new GameDefinitionProvider(globalDb, modId: null);
+        Scenario scenario = ScenarioLoader.Load(globalDb, scenarioDb, campaignDb, new ScenarioId("S200SC0000"), definitions, new GlobalVariables());
+
+        Assert.That(scenario.Provider.GetEvent(new ScenarioEventId("S200EV0009")), Is.EqualTo(new ScenarioEventDefinition(
+            new ScenarioEventId("S200EV0009"),
+            [WorldRace.Dwarf, WorldRace.Undead],
+            [WorldRace.Human],
+            [
+                new ScenarioEventFrequencyCondition(2),
+                new ScenarioEventVariableInRangeCondition(
+                    new ScenarioVariableRange(new ScenarioVariableId(1), Min: 0, Max: 10),
+                    new ScenarioVariableClause(ScenarioVariableOperator.And, new ScenarioVariableRange(new ScenarioVariableId(0), Min: 1, Max: 3))),
+                new ScenarioEventTransformingLandCondition(60),
+                new ScenarioEventDiplomacyRelationsCondition(new WorldPlayerId(2), new WorldPlayerId(3), WorldRelationLevel.Neutral),
+                new ScenarioEventAllianceCondition(new WorldPlayerId(2), new WorldPlayerId(3)),
+                new ScenarioEventOwningResourceCondition(new WorldResourceSet(300, 0, 0, 50, 0, 0), AtLeast: true),
+                new ScenarioEventGameModeCondition(ScenarioEventGameMode.Hotseat),
+                new ScenarioEventPlayerTypeCondition(IsAi: false),
+                new ScenarioEventVariableComparisonCondition(new ScenarioVariableId(0), new ScenarioVariableId(1), ScenarioVariableComparisonType.LessOrEqual)
+            ],
+            [
+                new ScenarioEventPopupEffect(
+                    new ScenarioTextId("S200EV0009:POPUP_TXT:0"),
+                    ScenarioEventPopupAudience.AllPlayers,
+                    PortraitId: null,
+                    IsPortraitLeft: false,
+                    IsPortraitTriggerer: false)
+            ],
+            Enabled: false,
+            OccurOnce: false,
+            Chance: 50,
+            Order: 2)));
+    }
+
+    [Test]
+    public void LoadOnlineGameModeTest()
+    {
+        using FileStream stream = File.OpenRead(TestScenarios.GreywaterCrossingPath);
+
+        ScenarioFile file = ScenarioFileLoader.Load(stream, TestScenarios.Encoding, new Db.ScenarioId("S200SC0000"));
+        ScenarioFileTables tables = file.Tables with
+        {
+            ScenarioEventConditions = [.. file.Tables.ScenarioEventConditions.Select(condition => condition with { Mode = 2 })]
+        };
+
+        GlobalDatabase globalDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
+        CampaignDatabase campaignDb = CampaignDatabaseLoader.Load(GameDataCommon.Path);
+        ScenarioDatabase scenarioDb = ScenarioFileDatabaseLoader.Load([tables]);
+        IGameDefinitionProvider definitions = new GameDefinitionProvider(globalDb, modId: null);
+
+        Assert.That(
+            () => ScenarioLoader.Load(globalDb, scenarioDb, campaignDb, new ScenarioId("S200SC0000"), definitions, new GlobalVariables()),
+            Throws.TypeOf<InvalidDataException>().With.Message.EqualTo("Event condition 'S200EV0009' (GameMode) has an unsupported game mode."));
+    }
+
+    [Test]
+    public void LoadUnknownVariableComparisonTest()
+    {
+        using FileStream stream = File.OpenRead(TestScenarios.GreywaterCrossingPath);
+
+        ScenarioFile file = ScenarioFileLoader.Load(stream, TestScenarios.Encoding, new Db.ScenarioId("S200SC0000"));
+        ScenarioFileTables tables = file.Tables with
+        {
+            ScenarioEventConditions = [.. file.Tables.ScenarioEventConditions.Select(condition => condition with { Comparison = 6 })]
+        };
+
+        GlobalDatabase globalDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
+        CampaignDatabase campaignDb = CampaignDatabaseLoader.Load(GameDataCommon.Path);
+        ScenarioDatabase scenarioDb = ScenarioFileDatabaseLoader.Load([tables]);
+        IGameDefinitionProvider definitions = new GameDefinitionProvider(globalDb, modId: null);
+
+        Assert.That(
+            () => ScenarioLoader.Load(globalDb, scenarioDb, campaignDb, new ScenarioId("S200SC0000"), definitions, new GlobalVariables()),
+            Throws.TypeOf<InvalidDataException>().With.Message.EqualTo("Event condition 'S200EV0009' (VariableComparison) has an unexpected comparison."));
+    }
+
+    [Test]
+    public void LoadUnknownComparedVariableTest()
+    {
+        using FileStream stream = File.OpenRead(TestScenarios.GreywaterCrossingPath);
+
+        ScenarioFile file = ScenarioFileLoader.Load(stream, TestScenarios.Encoding, new Db.ScenarioId("S200SC0000"));
+        ScenarioFileTables tables = file.Tables with
+        {
+            ScenarioEventConditions = [.. file.Tables.ScenarioEventConditions.Select(condition => condition with { Variable2 = 2 })]
+        };
+
+        GlobalDatabase globalDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
+        CampaignDatabase campaignDb = CampaignDatabaseLoader.Load(GameDataCommon.Path);
+        ScenarioDatabase scenarioDb = ScenarioFileDatabaseLoader.Load([tables]);
+        IGameDefinitionProvider definitions = new GameDefinitionProvider(globalDb, modId: null);
+
+        Assert.That(
+            () => ScenarioLoader.Load(globalDb, scenarioDb, campaignDb, new ScenarioId("S200SC0000"), definitions, new GlobalVariables()),
+            Throws.TypeOf<InvalidDataException>().With.Message.EqualTo("Event condition 'S200EV0009' (VariableComparison) has an unexpected variable."));
+    }
+
+    [Test]
+    public void LoadMissingResourceTest()
+    {
+        using FileStream stream = File.OpenRead(TestScenarios.GreywaterCrossingPath);
+
+        ScenarioFile file = ScenarioFileLoader.Load(stream, TestScenarios.Encoding, new Db.ScenarioId("S200SC0000"));
+        ScenarioFileTables tables = file.Tables with
+        {
+            ScenarioEventConditions = [.. file.Tables.ScenarioEventConditions.Select(condition => condition with { Bank = null })]
+        };
+
+        GlobalDatabase globalDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
+        CampaignDatabase campaignDb = CampaignDatabaseLoader.Load(GameDataCommon.Path);
+        ScenarioDatabase scenarioDb = ScenarioFileDatabaseLoader.Load([tables]);
+        IGameDefinitionProvider definitions = new GameDefinitionProvider(globalDb, modId: null);
+
+        Assert.That(
+            () => ScenarioLoader.Load(globalDb, scenarioDb, campaignDb, new ScenarioId("S200SC0000"), definitions, new GlobalVariables()),
+            Throws.TypeOf<InvalidDataException>().With.Message.EqualTo("Event condition 'S200EV0009' (OwningResource) is missing a required field."));
+    }
 }

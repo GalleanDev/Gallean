@@ -28,6 +28,13 @@ public static partial class Db
         [property: JsonPropertyName("MISC_INT4")] int? MiscInt4,
         [property: JsonPropertyName("MISC_INT5")] int? MiscInt5,
         [property: JsonPropertyName("MISC_INT6")] int? MiscInt6,
-        [property: JsonPropertyName("MISC_INT7")] int? MiscInt7
+        [property: JsonPropertyName("MISC_INT7")] int? MiscInt7,
+        [property: JsonPropertyName("BANK")] ResourceSet? Bank = null,
+        [property: JsonPropertyName("GRE")] bool? GreaterOrEqual = null,
+        [property: JsonPropertyName("MODE")] int? Mode = null,
+        [property: JsonPropertyName("AI")] bool? Ai = null,
+        [property: JsonPropertyName("VAR1")] int? Variable1 = null,
+        [property: JsonPropertyName("VAR2")] int? Variable2 = null,
+        [property: JsonPropertyName("CMP")] int? Comparison = null
     );
 }
