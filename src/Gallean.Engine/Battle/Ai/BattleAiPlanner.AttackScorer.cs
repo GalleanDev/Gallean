@@ -53,7 +53,7 @@ internal sealed partial class BattleAiPlanner
                 UnitAttackType.ReduceInitiative => [Weakness(context, target), Unwarded(context, target), Permanent(target)],
                 UnitAttackType.ReduceLevel => [Weakness(context, target), Unwarded(context, target), Permanent(target)],
                 UnitAttackType.ReduceArmor => [Weakness(context, target), Unwarded(context, target), Permanent(target)],
-                UnitAttackType.Doppelganger => [Power(context, target)],
+                UnitAttackType.Doppelganger => [Power(context, target), Unwarded(context, target)],
                 UnitAttackType.Paralyze => [Power(context, target), Unwarded(context, target), Controllable(target), Permanent(target)],
                 UnitAttackType.Petrify => [Power(context, target), Unwarded(context, target), Controllable(target), Permanent(target)],
                 UnitAttackType.Fear => [Power(context, target), Unwarded(context, target), Controllable(target), Permanent(target)],

@@ -31,36 +31,57 @@ internal sealed class DoppelgangerAttackResolver : IBattleAttackResolver, IStati
             return BattleAttackResult.Fail(BattleCommandError.DoppelgangerTargetInvalid);
         }
 
-        UnitDefinition transformDefinition = context.Definitions.GetUnit(targetUnit.DefinitionId);
-        int level = GetLevel(state, context, attacker, targetUnit, transformDefinition);
-        (int hitpointsAfter, int maxHitpointsAfter) = BattleTransformationCalculator.GetTransformedHitpoints(
-            state,
-            context,
-            attackerId,
-            BattleTransformType.Doppelganger,
-            transformDefinition.Id,
-            level);
+        UnitWard? ward = BattleUnitWardCalculator.FindBlockingWard(targetUnit, attack, context.Definitions, context.Globals);
 
-        int? remainingTurns = null;
-        if (!attack.IsInfinite)
+        if (ward is null)
         {
-            remainingTurns = context.Globals.DoppelgangerEffectDurationTurns;
-        }
+            UnitDefinition transformDefinition = context.Definitions.GetUnit(targetUnit.DefinitionId);
+            int level = GetLevel(state, context, attacker, targetUnit, transformDefinition);
 
-        return new BattleAttackResult(
-            [
-                new BattleUnitTransformAppliedEvent(
-                    attackerId,
-                    attackerId,
-                    BattleTransformType.Doppelganger,
-                    transformDefinition.Id,
-                    level,
-                    hitpointsAfter,
-                    maxHitpointsAfter,
-                    remainingTurns)
-            ],
-            DidHit: false,
-            Error: null);
+            (int hitpointsAfter, int maxHitpointsAfter) = BattleTransformationCalculator.GetTransformedHitpoints(
+                state,
+                context,
+                attackerId,
+                BattleTransformType.Doppelganger,
+                transformDefinition.Id,
+                level);
+
+            int? remainingTurns;
+            if (!attack.IsInfinite)
+            {
+                remainingTurns = null;
+            }
+            else
+            {
+                remainingTurns = context.Globals.DoppelgangerEffectDurationTurns;
+            }
+
+            return new BattleAttackResult(
+                [
+                    new BattleUnitTransformAppliedEvent(
+                        attackerId,
+                        attackerId,
+                        BattleTransformType.Doppelganger,
+                        transformDefinition.Id,
+                        level,
+                        hitpointsAfter,
+                        maxHitpointsAfter,
+                        remainingTurns)
+                ],
+                DidHit: false,
+                Error: null);
+        }
+        else
+        {
+            return new BattleAttackResult(
+                [
+                    new BattleUnitAttackedEvent(attackerId, targetUnit.Id, attack.Id),
+                    new BattleUnitAttackBlockedEvent(attackerId, targetUnit.Id, attack.Id, ward),
+                    new BattleUnitWardConsumedEvent(targetUnit.Id, ward)
+                ],
+                DidHit: false,
+                Error: null);
+        }
     }
 
     public bool CanUseAlternativeAttack(
@@ -117,10 +138,11 @@ internal sealed class DoppelgangerAttackResolver : IBattleAttackResolver, IStati
         }
 
         UnitWard? blockingWard = BattleUnitWardCalculator.FindBlockingWard(target, attack, context.Definitions, context.Globals);
+        bool isImmune = blockingWard is not null && blockingWard.Category == UnitWardCategory.Always;
 
         return !targetDefinition.IsLarge &&
                BattleTransformationCalculator.IsTransformableCategory(targetDefinition.Category) &&
                targetDefinition.Attack.Type != UnitAttackType.Doppelganger &&
-               blockingWard is null;
+               !isImmune;
     }
 }
