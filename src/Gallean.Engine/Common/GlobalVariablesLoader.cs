@@ -36,6 +36,7 @@ internal static class GlobalVariablesLoader
             MarketExchangeRates = LoadMarketExchangeRates(globals.MarketExchangeRates, original.MarketExchangeRates),
             MaxArmor = globals.MaxArmor ?? original.MaxArmor,
             MaxAttackDamage = globals.MaxAttackDamage ?? original.MaxAttackDamage,
+            MaxAttackHealPercent = globals.MaxAttackHealPercent ?? original.MaxAttackHealPercent,
             MaxCustomAttackDamageUnits = LoadUnits(globals.MaxCustomAttackDamageUnits, original.MaxCustomAttackDamageUnits),
             MaxLeaderAbilities = globals.MaxLeaderAbilities ?? original.MaxLeaderAbilities,
             MaxStackVisionRadius = globals.MaxStackVisionRadius ?? original.MaxStackVisionRadius,

@@ -142,6 +142,7 @@ public sealed record GlobalVariables
     internal int MaxArmor { get; init; } = 90;
     internal int MaxAttackAccuracy { get; init; } = 100;
     internal int MaxAttackDamage { get; init; } = 300;
+    internal int? MaxAttackHealPercent { get; init; } = null;
     internal int MaxAttackInitiative { get; init; } = 150;
     internal int MaxCriticalHitDamagePercent { get; init; } = 255;
     internal int MaxCustomAttackDamage { get; init; } = 400;

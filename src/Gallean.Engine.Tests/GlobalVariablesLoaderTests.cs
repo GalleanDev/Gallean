@@ -69,6 +69,7 @@ public sealed class GlobalVariablesLoaderTests
             LordWarriorBuildingCategory: Db.BuildingType.Magic,
             MaxArmor: 8,
             MaxAttackDamage: 9,
+            MaxAttackHealPercent: 51,
             MaxCustomAttackDamageUnits: [new Db.Id("g000uu0044"), new Db.Id("g001uu0044")],
             MaxLeaderAbilities: 10,
             MaxStackVisionRadius: 11,
@@ -167,6 +168,7 @@ public sealed class GlobalVariablesLoaderTests
             LordWarriorBuildingCategory = WorldPlayerBuildingCategory.Spell,
             MaxArmor = 8,
             MaxAttackDamage = 9,
+            MaxAttackHealPercent = 51,
             MaxLeaderAbilities = 10,
             MaxStackVisionRadius = 11,
             ModifierStacking = new UnitModifierStacking(

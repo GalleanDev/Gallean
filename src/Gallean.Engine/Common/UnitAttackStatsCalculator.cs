@@ -17,10 +17,11 @@ internal static class UnitAttackStatsCalculator
         ImmutableArray<UnitModifierEffects> effects = UnitModifierCalculator.GetEffects(modifiers, definition, level, hitpoints, definitions, globals);
         UnitDynamicUpgrade upgrade = UnitDynamicUpgradeCalculator.Calculate(definition, level, definitions);
         int maxDamage = GetMaxDamage(definition, globals);
+        int maxHeal = GetMaxHeal(maxDamage, globals);
 
         int accuracy = attack.Accuracy > 0 ? attack.Accuracy + upgrade.Accuracy : attack.Accuracy;
         int damage = attack.Damage > 0 ? attack.Damage + GetDamageUpgrade(attack, upgrade, globals) : attack.Damage;
-        int heal = attack.Heal > 0 ? attack.Heal + upgrade.Heal : 0;
+        int heal = attack.Heal > 0 ? Math.Min(attack.Heal + upgrade.Heal, maxHeal) : 0;
         int modifierDrainPercent = 0;
 
         if (attack.Accuracy > 0)
@@ -38,7 +39,7 @@ internal static class UnitAttackStatsCalculator
         if (attack.Heal > 0)
         {
             ImmutableArray<UnitStatModifier> healModifiers = [.. effects.Select(modifierEffects => modifierEffects.Heal)];
-            heal = UnitStatModifierCalculator.ApplyStat(healModifiers, heal, globals.MinAttackHeal, int.MaxValue, globals.ModifierStacking.Heal);
+            heal = UnitStatModifierCalculator.ApplyStat(healModifiers, heal, globals.MinAttackHeal, maxHeal, globals.ModifierStacking.Heal);
         }
 
         if (attack.Type is UnitAttackType.Damage or UnitAttackType.DrainLife or UnitAttackType.DrainLifeOverflow)
@@ -89,6 +90,18 @@ internal static class UnitAttackStatsCalculator
         else
         {
             return globals.MaxAttackDamage;
+        }
+    }
+
+    private static int GetMaxHeal(int maxDamage, GlobalVariables globals)
+    {
+        if (globals.MaxAttackHealPercent is { } percent)
+        {
+            return maxDamage * percent / 100;
+        }
+        else
+        {
+            return int.MaxValue;
         }
     }
 

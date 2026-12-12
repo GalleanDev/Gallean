@@ -2381,4 +2381,113 @@ public sealed class UnitStatsCalculatorTests
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
             DamageShare: 1.0)));
     }
+
+    [Test]
+    public void HealLimitTest()
+    {
+        UnitDefinition definition = BaseUnit() with
+        {
+            Attack = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("unit"), initiative: 50, damage: 0, accuracy: 100, reach: UnitAttackReach.Any) with
+            {
+                Type = UnitAttackType.Heal,
+                Heal = 220
+            }
+        };
+
+        UnitDynamicUpgradeDefinition dynamicUpgrade = new(
+            definition.Id,
+            UpgradeChangeLevel: 10,
+            LowLevelUpgrade: UnitDynamicUpgrade.Empty with { Heal = 10 },
+            HighLevelUpgrade: UnitDynamicUpgrade.Empty);
+
+        UnitModifierDefinition healBonus = TestHelpers.SimpleModifier("healBonus") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                Heal = new UnitStatModifier(10, 0)
+            }
+        };
+
+        IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()
+            .AddUnit(definition)
+            .AddUnitDynamicUpgrade(dynamicUpgrade)
+            .AddUnitModifier(healBonus)
+            .Build();
+
+        GlobalVariables globals = new() { MaxAttackHealPercent = 75 };
+
+        UnitAttackStats attackStats = UnitAttackStatsCalculator.CalculateForUnit(definition, definition.Attack, definition.Level, definition.MaxHitpoints, [], LeaderAbility.None, definitions, globals);
+        UnitAttackStats upgradedAttackStats = UnitAttackStatsCalculator.CalculateForUnit(definition, definition.Attack, definition.Level + 1, definition.MaxHitpoints, [], LeaderAbility.None, definitions, globals);
+        UnitAttackStats modifiedAttackStats = UnitAttackStatsCalculator.CalculateForUnit(definition, definition.Attack, definition.Level, definition.MaxHitpoints, [UnitModifier.Permanent(healBonus.Id)], LeaderAbility.None, definitions, globals);
+        UnitAttackStats itemAttackStats = UnitAttackStatsCalculator.CalculateForItem(definition, definition.Attack with { Heal = 450 }, LeaderAbility.None, definitions, globals);
+
+        Assert.That(attackStats, Is.EqualTo(new UnitAttackStats(
+            Source: UnitAttackSource.Weapon,
+            Reach: UnitAttackReach.Any,
+            IsInfinite: false,
+            Accuracy: 100,
+            AccuracyReductionPerTarget: 0,
+            Damage: 0,
+            MaxDamage: 300,
+            Heal: 220,
+            DrainPercent: 0,
+            IncreaseDamagePercent: 0,
+            ReduceDamagePercent: 0,
+            ReduceInitiativePercent: 0,
+            CriticalHitDamagePercent: 0,
+            CriticalHitAccuracy: 0,
+            DamageRatio: new UnitAttackDamageRatio.Additional(100),
+            DamageShare: 1.0)));
+        Assert.That(upgradedAttackStats, Is.EqualTo(new UnitAttackStats(
+            Source: UnitAttackSource.Weapon,
+            Reach: UnitAttackReach.Any,
+            IsInfinite: false,
+            Accuracy: 100,
+            AccuracyReductionPerTarget: 0,
+            Damage: 0,
+            MaxDamage: 300,
+            Heal: 225,
+            DrainPercent: 0,
+            IncreaseDamagePercent: 0,
+            ReduceDamagePercent: 0,
+            ReduceInitiativePercent: 0,
+            CriticalHitDamagePercent: 0,
+            CriticalHitAccuracy: 0,
+            DamageRatio: new UnitAttackDamageRatio.Additional(100),
+            DamageShare: 1.0)));
+        Assert.That(modifiedAttackStats, Is.EqualTo(new UnitAttackStats(
+            Source: UnitAttackSource.Weapon,
+            Reach: UnitAttackReach.Any,
+            IsInfinite: false,
+            Accuracy: 100,
+            AccuracyReductionPerTarget: 0,
+            Damage: 0,
+            MaxDamage: 300,
+            Heal: 225,
+            DrainPercent: 0,
+            IncreaseDamagePercent: 0,
+            ReduceDamagePercent: 0,
+            ReduceInitiativePercent: 0,
+            CriticalHitDamagePercent: 0,
+            CriticalHitAccuracy: 0,
+            DamageRatio: new UnitAttackDamageRatio.Additional(100),
+            DamageShare: 1.0)));
+        Assert.That(itemAttackStats, Is.EqualTo(new UnitAttackStats(
+            Source: UnitAttackSource.Weapon,
+            Reach: UnitAttackReach.Any,
+            IsInfinite: false,
+            Accuracy: 100,
+            AccuracyReductionPerTarget: 0,
+            Damage: 0,
+            MaxDamage: 300,
+            Heal: 450,
+            DrainPercent: 0,
+            IncreaseDamagePercent: 0,
+            ReduceDamagePercent: 0,
+            ReduceInitiativePercent: 0,
+            CriticalHitDamagePercent: 0,
+            CriticalHitAccuracy: 0,
+            DamageRatio: new UnitAttackDamageRatio.Additional(100),
+            DamageShare: 1.0)));
+    }
 }
