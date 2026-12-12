@@ -480,7 +480,7 @@ internal sealed partial class WorldRenderComposer(
             {
                 if (HasObjectHighlight(item, plan) && !IsHighlighted(item))
                 {
-                    highlights.Add(new Highlight(item, Theme.World.Highlight.ObjectColor));
+                    highlights.Add(new Highlight(item, GetObjectHighlightColor(item, request.ViewPlayerId, plan)));
                 }
             }
         }
@@ -498,6 +498,29 @@ internal sealed partial class WorldRenderComposer(
             }
 
             return false;
+        }
+    }
+
+    private static Color GetObjectHighlightColor(MapObject item, WorldPlayerId viewPlayerId, WorldPlan plan)
+    {
+        WorldStack? stack = null;
+
+        if (item is Stack or CityShield)
+        {
+            stack = plan.GetStackAt(item.Position);
+        }
+
+        if (stack is null)
+        {
+            return Theme.World.Highlight.ObjectColor;
+        }
+        else if (stack.OwnerId == viewPlayerId)
+        {
+            return Theme.World.Highlight.OwnedColor;
+        }
+        else
+        {
+            return Theme.World.Highlight.HostileColor;
         }
     }
 
