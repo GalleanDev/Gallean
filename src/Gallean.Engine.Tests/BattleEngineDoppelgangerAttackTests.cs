@@ -655,7 +655,7 @@ public sealed class BattleEngineDoppelgangerAttackTests
             {
                 BattleInitiativeVariance = 0,
                 BattleDamageVariance = 0,
-                DoppelgangerLevelInheritance = new LevelInheritance.Level()
+                DoppelgangerLevelInheritance = new BattleLevelInheritance.Level()
             })
             .WithDefinition(doppelgangerDefinition)
             .WithDefinition(new UnitDynamicUpgradeDefinition(
@@ -722,7 +722,7 @@ public sealed class BattleEngineDoppelgangerAttackTests
             {
                 BattleInitiativeVariance = 0,
                 BattleDamageVariance = 0,
-                DoppelgangerLevelInheritance = new LevelInheritance.Level()
+                DoppelgangerLevelInheritance = new BattleLevelInheritance.Level()
             })
             .WithDefinition(doppelgangerDefinition)
             .WithDefinition(new UnitDynamicUpgradeDefinition(
@@ -793,7 +793,7 @@ public sealed class BattleEngineDoppelgangerAttackTests
             {
                 BattleInitiativeVariance = 0,
                 BattleDamageVariance = 0,
-                DoppelgangerLevelInheritance = new LevelInheritance.Experience(Percent: 75, MaxLevel: 76)
+                DoppelgangerLevelInheritance = new BattleLevelInheritance.Experience(Percent: 75, MaxLevel: 76)
             })
             .WithDefinition(doppelgangerDefinition)
             .WithDefinition(new UnitDynamicUpgradeDefinition(
@@ -866,7 +866,7 @@ public sealed class BattleEngineDoppelgangerAttackTests
                 BattleInitiativeVariance = 0,
                 BattleDamageVariance = 0,
                 DoppelgangerDefinitionLevelCategories = [UnitCategory.Thief, UnitCategory.Summon, UnitCategory.Guardian],
-                DoppelgangerLevelInheritance = new LevelInheritance.Experience(Percent: 75, MaxLevel: 76)
+                DoppelgangerLevelInheritance = new BattleLevelInheritance.Experience(Percent: 75, MaxLevel: 76)
             })
             .WithDefinition(doppelgangerDefinition)
             .WithDefinition(new UnitDynamicUpgradeDefinition(

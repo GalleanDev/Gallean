@@ -93,7 +93,7 @@ internal sealed class DoppelgangerAttackResolver : IBattleAttackResolver, IStati
         {
             int unitLevel = Math.Min(attacker.Level, target.Level);
 
-            return LevelInheritanceCalculator.GetLevel(
+            return BattleLevelInheritanceCalculator.GetLevel(
                 context.Globals.DoppelgangerLevelInheritance,
                 state,
                 context,

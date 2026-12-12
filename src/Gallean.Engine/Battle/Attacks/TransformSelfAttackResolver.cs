@@ -46,7 +46,7 @@ internal sealed class TransformSelfAttackResolver : IBattleAttackResolver, IStat
         }
 
         UnitDefinition transformDefinition = BattleTransformationCalculator.SelectForm(state, context, attacker, forms);
-        int level = LevelInheritanceCalculator.GetLevel(
+        int level = BattleLevelInheritanceCalculator.GetLevel(
             context.Globals.TransformSelfLevelInheritance,
             state,
             context,

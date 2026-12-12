@@ -1853,7 +1853,7 @@ public sealed class BattleEngineSummonAttackTests
             {
                 BattleInitiativeVariance = 0,
                 BattleDamageVariance = 0,
-                SummonLevelInheritance = new LevelInheritance.Experience(Percent: 75, MaxLevel: 76)
+                SummonLevelInheritance = new BattleLevelInheritance.Experience(Percent: 75, MaxLevel: 76)
             })
             .WithDefinition(summonerDefinition)
             .WithDefinition(new UnitDynamicUpgradeDefinition(
