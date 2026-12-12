@@ -26,6 +26,7 @@ public sealed record UnitModifierEffects(
     int ReduceLevelCount,
     int ReduceLevelResistancePercent,
     UnitAttackDefinitionId? AttackId,
+    bool RemoveSecondaryAttack,
     UnitAttackConversionType? AttackConversion,
     UnitAttackSource? AttackSource,
     UnitAttackReach? AttackReach,

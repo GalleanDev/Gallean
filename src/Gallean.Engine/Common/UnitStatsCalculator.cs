@@ -89,16 +89,21 @@ internal static class UnitStatsCalculator
         ImmutableArray<UnitModifierEffects> effects,
         IGameDefinitionProvider definitions)
     {
-        UnitAttackDefinitionId? attackId = GetAttackId(effects);
+        UnitAttackDefinition? attack = definition.SecondaryAttack;
 
-        if (attackId is not null)
+        foreach (UnitModifierEffects modifierEffects in effects)
         {
-            return definitions.GetAttack(attackId.Value);
+            if (modifierEffects.AttackId is not null)
+            {
+                attack = definitions.GetAttack(modifierEffects.AttackId.Value);
+            }
+            else if (modifierEffects.RemoveSecondaryAttack)
+            {
+                attack = null;
+            }
         }
-        else
-        {
-            return definition.SecondaryAttack;
-        }
+
+        return attack;
     }
 
     private static UnitAttackDefinitionId? GetAttackId(ImmutableArray<UnitModifierEffects> effects)

@@ -3501,4 +3501,145 @@ public sealed class UnitStatsCalculatorTests
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
             DamageShare: 1.0)));
     }
+
+    [Test]
+    public void SecondaryAttackConditionModifierTest()
+    {
+        UnitAttackDefinition poison = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("poison"), initiative: 50, damage: 10, accuracy: 60, reach: UnitAttackReach.Any) with
+        {
+            Type = UnitAttackType.Poison
+        };
+        UnitAttackDefinition frostbite = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("frostbite"), initiative: 50, damage: 15, accuracy: 70, reach: UnitAttackReach.Any) with
+        {
+            Type = UnitAttackType.Frostbite
+        };
+        UnitDefinition definition = BaseUnit();
+
+        UnitModifierDefinition chill = TestHelpers.SimpleModifier("chill") with
+        {
+            ConditionalEffects =
+            [
+                new UnitModifierConditionalEffects(
+                    [],
+                    TestHelpers.SimpleModifierEffects() with { AttackId = frostbite.Id },
+                    IsSecondaryAttack: true,
+                    IsWoundScaled: false)
+            ]
+        };
+
+        UnitModifierDefinition veteran = TestHelpers.SimpleModifier("veteran") with
+        {
+            ConditionalEffects =
+            [
+                new UnitModifierConditionalEffects(
+                    [new UnitModifierCondition.NoSecondaryAttack()],
+                    TestHelpers.SimpleModifierEffects() with { AttackId = poison.Id },
+                    IsSecondaryAttack: true,
+                    IsWoundScaled: false),
+                new UnitModifierConditionalEffects(
+                    [new UnitModifierCondition.NoSecondaryAttack()],
+                    TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(5, 0, 0) },
+                    IsSecondaryAttack: false,
+                    IsWoundScaled: false),
+                new UnitModifierConditionalEffects(
+                    [new UnitModifierCondition.SecondaryAttackClass(UnitAttackType.Frostbite)],
+                    TestHelpers.SimpleModifierEffects() with { Initiative = new UnitStatModifier(10, 0, 0) },
+                    IsSecondaryAttack: false,
+                    IsWoundScaled: false),
+                new UnitModifierConditionalEffects(
+                    [new UnitModifierCondition.SecondaryAttackClass(UnitAttackType.Poison)],
+                    TestHelpers.SimpleModifierEffects() with { Initiative = new UnitStatModifier(100, 0, 0) },
+                    IsSecondaryAttack: false,
+                    IsWoundScaled: false)
+            ]
+        };
+
+        IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()
+            .AddUnit(definition)
+            .AddAttack(poison)
+            .AddAttack(frostbite)
+            .AddUnitModifier(chill)
+            .AddUnitModifier(veteran)
+            .Build();
+
+        UnitAttacks attacks = UnitStatsCalculator.GetAttacks(definition, definition.Level, definition.MaxHitpoints, [UnitModifier.Permanent(veteran.Id)], definitions, new GlobalVariables());
+        UnitAttacks chillAttacks = UnitStatsCalculator.GetAttacks(definition, definition.Level, definition.MaxHitpoints, [UnitModifier.Permanent(chill.Id), UnitModifier.Permanent(veteran.Id)], definitions, new GlobalVariables());
+        UnitStats stats = UnitStatsCalculator.GetStats(definition, definition.Level, definition.MaxHitpoints, [UnitModifier.Permanent(veteran.Id)], definitions, new GlobalVariables());
+        UnitStats chillStats = UnitStatsCalculator.GetStats(definition, definition.Level, definition.MaxHitpoints, [UnitModifier.Permanent(chill.Id), UnitModifier.Permanent(veteran.Id)], definitions, new GlobalVariables());
+
+        Assert.That(attacks, Is.EqualTo(new UnitAttacks(definition.Attack, poison)));
+        Assert.That(chillAttacks, Is.EqualTo(new UnitAttacks(definition.Attack, frostbite)));
+        Assert.That(stats, Is.EqualTo(new UnitStats(
+            MaxHitpoints: 100,
+            Armor: 15,
+            Regeneration: 5,
+            Initiative: 50,
+            ExperienceKilled: 0,
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
+        Assert.That(chillStats, Is.EqualTo(new UnitStats(
+            MaxHitpoints: 100,
+            Armor: 10,
+            Regeneration: 5,
+            Initiative: 60,
+            ExperienceKilled: 0,
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
+    }
+
+    [Test]
+    public void SecondaryAttackRemovalTest()
+    {
+        UnitAttackDefinition poison = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("poison"), initiative: 50, damage: 10, accuracy: 60, reach: UnitAttackReach.Any) with
+        {
+            Type = UnitAttackType.Poison
+        };
+        UnitAttackDefinition frostbite = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("frostbite"), initiative: 50, damage: 15, accuracy: 70, reach: UnitAttackReach.Any) with
+        {
+            Type = UnitAttackType.Frostbite
+        };
+        UnitDefinition definition = BaseUnit() with { SecondaryAttack = poison };
+
+        UnitModifierDefinition weary = TestHelpers.SimpleModifier("weary") with
+        {
+            ConditionalEffects =
+            [
+                new UnitModifierConditionalEffects(
+                    [new UnitModifierCondition.Hitpoints(UnitModifierCondition.ComparisonType.Less, 50)],
+                    TestHelpers.SimpleModifierEffects() with { RemoveSecondaryAttack = true },
+                    IsSecondaryAttack: true,
+                    IsWoundScaled: false)
+            ]
+        };
+
+        UnitModifierDefinition chill = TestHelpers.SimpleModifier("chill") with
+        {
+            ConditionalEffects =
+            [
+                new UnitModifierConditionalEffects(
+                    [],
+                    TestHelpers.SimpleModifierEffects() with { AttackId = frostbite.Id },
+                    IsSecondaryAttack: true,
+                    IsWoundScaled: false)
+            ]
+        };
+
+        IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()
+            .AddUnit(definition)
+            .AddAttack(poison)
+            .AddAttack(frostbite)
+            .AddUnitModifier(weary)
+            .AddUnitModifier(chill)
+            .Build();
+
+        UnitAttacks attacks = UnitStatsCalculator.GetAttacks(definition, definition.Level, 100, [UnitModifier.Permanent(weary.Id)], definitions, new GlobalVariables());
+        UnitAttacks woundedAttacks = UnitStatsCalculator.GetAttacks(definition, definition.Level, 40, [UnitModifier.Permanent(weary.Id)], definitions, new GlobalVariables());
+        UnitAttacks givenThenRemovedAttacks = UnitStatsCalculator.GetAttacks(definition, definition.Level, 40, [UnitModifier.Permanent(chill.Id), UnitModifier.Permanent(weary.Id)], definitions, new GlobalVariables());
+        UnitAttacks removedThenGivenAttacks = UnitStatsCalculator.GetAttacks(definition, definition.Level, 40, [UnitModifier.Permanent(weary.Id), UnitModifier.Permanent(chill.Id)], definitions, new GlobalVariables());
+
+        Assert.That(attacks, Is.EqualTo(new UnitAttacks(definition.Attack, poison)));
+        Assert.That(woundedAttacks, Is.EqualTo(new UnitAttacks(definition.Attack, null)));
+        Assert.That(givenThenRemovedAttacks, Is.EqualTo(new UnitAttacks(definition.Attack, null)));
+        Assert.That(removedThenGivenAttacks, Is.EqualTo(new UnitAttacks(definition.Attack, frostbite)));
+    }
 }

@@ -39,4 +39,8 @@ public closed record UnitModifierCondition
     public sealed record AttackReach(UnitAttackReach Reach) : UnitModifierCondition;
 
     public sealed record AttackSource(UnitAttackSource Source) : UnitModifierCondition;
+
+    public sealed record SecondaryAttackClass(UnitAttackType Type) : UnitModifierCondition;
+
+    public sealed record NoSecondaryAttack : UnitModifierCondition;
 }

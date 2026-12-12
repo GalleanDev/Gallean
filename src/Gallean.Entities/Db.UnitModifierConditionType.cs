@@ -19,6 +19,8 @@ public static partial class Db
         NoModifier,
         AttackClass,
         AttackReach,
-        AttackSource
+        AttackSource,
+        SecondaryAttackClass,
+        NoSecondaryAttack
     }
 }

@@ -72,7 +72,7 @@ internal static class UnitModifierCalculator
             return GetEffects(
                 modifiers,
                 modifierDefinitions,
-                condition => Check(condition, modifiers, definition, level, hitpoints, maxHitpoints, stats, attacks.Attack, attackStats),
+                condition => Check(condition, modifiers, definition, level, hitpoints, maxHitpoints, stats, attacks, attackStats),
                 woundPercent,
                 isSecondaryAttack);
         }
@@ -121,6 +121,8 @@ internal static class UnitModifierCalculator
                 UnitModifierCondition.AttackClass => true,
                 UnitModifierCondition.AttackReach => true,
                 UnitModifierCondition.AttackSource => true,
+                UnitModifierCondition.SecondaryAttackClass => true,
+                UnitModifierCondition.NoSecondaryAttack => true,
                 UnitModifierCondition.Hitpoints => false,
                 UnitModifierCondition.HitpointsPercent => false,
                 UnitModifierCondition.Size => false,
@@ -150,6 +152,8 @@ internal static class UnitModifierCalculator
                 UnitModifierCondition.AttackClass => true,
                 UnitModifierCondition.AttackReach => true,
                 UnitModifierCondition.AttackSource => true,
+                UnitModifierCondition.SecondaryAttackClass => true,
+                UnitModifierCondition.NoSecondaryAttack => true,
                 UnitModifierCondition.Size => false,
                 UnitModifierCondition.LeaderCategory => false,
                 UnitModifierCondition.Unit => false,
@@ -277,7 +281,7 @@ internal static class UnitModifierCalculator
         int hitpoints,
         int maxHitpoints,
         UnitStats stats,
-        UnitAttackDefinition attack,
+        UnitAttacks attacks,
         UnitAttackStats attackStats)
     {
         return condition switch
@@ -294,9 +298,11 @@ internal static class UnitModifierCalculator
             UnitModifierCondition.Initiative initiative => Compare(stats.Initiative, initiative.Value, initiative.Comparison),
             UnitModifierCondition.Damage damage => Compare(attackStats.Damage, damage.Value, damage.Comparison),
             UnitModifierCondition.Accuracy accuracy => Compare(attackStats.Accuracy, accuracy.Value, accuracy.Comparison),
-            UnitModifierCondition.AttackClass attackClass => attack.Type == attackClass.Type,
+            UnitModifierCondition.AttackClass attackClass => attacks.Attack.Type == attackClass.Type,
             UnitModifierCondition.AttackReach attackReach => attackStats.Reach == attackReach.Reach,
-            UnitModifierCondition.AttackSource attackSource => attackStats.Source == attackSource.Source
+            UnitModifierCondition.AttackSource attackSource => attackStats.Source == attackSource.Source,
+            UnitModifierCondition.SecondaryAttackClass secondaryAttackClass => attacks.SecondaryAttack?.Type == secondaryAttackClass.Type,
+            UnitModifierCondition.NoSecondaryAttack => attacks.SecondaryAttack is null
         };
     }
 
@@ -324,7 +330,9 @@ internal static class UnitModifierCalculator
             UnitModifierCondition.Accuracy => false,
             UnitModifierCondition.AttackClass => false,
             UnitModifierCondition.AttackReach => false,
-            UnitModifierCondition.AttackSource => false
+            UnitModifierCondition.AttackSource => false,
+            UnitModifierCondition.SecondaryAttackClass => false,
+            UnitModifierCondition.NoSecondaryAttack => false
         };
     }
 
@@ -350,7 +358,9 @@ internal static class UnitModifierCalculator
             UnitModifierCondition.Accuracy => false,
             UnitModifierCondition.AttackClass => false,
             UnitModifierCondition.AttackReach => false,
-            UnitModifierCondition.AttackSource => false
+            UnitModifierCondition.AttackSource => false,
+            UnitModifierCondition.SecondaryAttackClass => false,
+            UnitModifierCondition.NoSecondaryAttack => false
         };
     }
 

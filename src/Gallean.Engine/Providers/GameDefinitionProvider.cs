@@ -402,6 +402,11 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
             .Distinct()
             .Single();
 
+        if (items.Any(item => item.Type is Db.UnitModifierItemType.AttackRemoval))
+        {
+            throw new InvalidDataException("Unit modifier attack removal is invalid.");
+        }
+
         UnitModifierEffects effects = CreateUnitModifierEffects(globalDb, items);
         ImmutableArray<UnitModifierConditionalEffects>.Builder conditionalEffects = ImmutableArray.CreateBuilder<UnitModifierConditionalEffects>();
 
@@ -569,6 +574,11 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
                 throw new InvalidDataException($"Unit modifier wound scaled effect '{effect.Type}' is not supported.");
             }
 
+            if (effect.Type is Db.UnitModifierItemType.AttackRemoval && !conditionalEffects.IsSecondaryAttack)
+            {
+                throw new InvalidDataException("Unit modifier attack removal is invalid.");
+            }
+
             if (effect.Type is Db.UnitModifierItemType.Leadership && conditions.Any(DependsOnHitpoints))
             {
                 throw new InvalidDataException("Unit modifier conditional effect is invalid.");
@@ -618,6 +628,8 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
             UnitModifierCondition.AttackClass => true,
             UnitModifierCondition.AttackReach => true,
             UnitModifierCondition.AttackSource => true,
+            UnitModifierCondition.SecondaryAttackClass => true,
+            UnitModifierCondition.NoSecondaryAttack => true,
             UnitModifierCondition.Level => false,
             UnitModifierCondition.Size => false,
             UnitModifierCondition.LeaderCategory => false,
@@ -664,6 +676,7 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
             Db.UnitModifierItemType.AttackDamageRatio => true,
             Db.UnitModifierItemType.AttackInfinite => true,
             Db.UnitModifierItemType.AttackInfiniteChance => true,
+            Db.UnitModifierItemType.AttackRemoval => true,
             Db.UnitModifierItemType.AttackTwice => true,
             Db.UnitModifierItemType.AttackProtection => true,
             Db.UnitModifierItemType.IgnoreAttackProtection => true,
@@ -720,6 +733,7 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
             Db.UnitModifierItemType.AttackDamageRatio => false,
             Db.UnitModifierItemType.AttackInfinite => true,
             Db.UnitModifierItemType.AttackInfiniteChance => true,
+            Db.UnitModifierItemType.AttackRemoval => true,
             Db.UnitModifierItemType.AttackTwice => false,
             Db.UnitModifierItemType.AttackProtection => false,
             Db.UnitModifierItemType.IgnoreAttackProtection => false,
@@ -776,6 +790,7 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
             Db.UnitModifierItemType.AttackDamageRatio => false,
             Db.UnitModifierItemType.AttackInfinite => false,
             Db.UnitModifierItemType.AttackInfiniteChance => false,
+            Db.UnitModifierItemType.AttackRemoval => false,
             Db.UnitModifierItemType.AttackTwice => false,
             Db.UnitModifierItemType.AttackProtection => true,
             Db.UnitModifierItemType.IgnoreAttackProtection => false,
@@ -834,7 +849,10 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
                 ConvertAttackType(RequiredField(condition.AttackClass))),
             Db.UnitModifierConditionType.AttackReach => new UnitModifierCondition.AttackReach(
                 ConvertAttackReach(globalDb, RequiredField(condition.AttackReach))),
-            Db.UnitModifierConditionType.AttackSource => ConvertUnitModifierAttackSourceCondition(globalDb, RequiredField(condition.AttackSource))
+            Db.UnitModifierConditionType.AttackSource => ConvertUnitModifierAttackSourceCondition(globalDb, RequiredField(condition.AttackSource)),
+            Db.UnitModifierConditionType.SecondaryAttackClass => new UnitModifierCondition.SecondaryAttackClass(
+                ConvertAttackType(RequiredField(condition.AttackClass))),
+            Db.UnitModifierConditionType.NoSecondaryAttack => new UnitModifierCondition.NoSecondaryAttack()
         };
     }
 
@@ -882,6 +900,7 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
             ReduceLevelCount: 0,
             ReduceLevelResistancePercent: 0,
             AttackId: null,
+            RemoveSecondaryAttack: false,
             AttackConversion: null,
             AttackSource: null,
             AttackReach: null,
@@ -954,6 +973,7 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
                 Db.UnitModifierItemType.SummonLevel => effects with { SummonLevelBonus = effects.SummonLevelBonus + (item.Number ?? 0) },
                 Db.UnitModifierItemType.WeakenSpellResistance => effects with { WeakenSpellResistancePercent = effects.WeakenSpellResistancePercent + GetWholePercent(item) },
                 Db.UnitModifierItemType.Attack => SetAttack(globalDb, effects, item),
+                Db.UnitModifierItemType.AttackRemoval => effects with { AttackId = null, RemoveSecondaryAttack = true },
                 Db.UnitModifierItemType.AttackConversion => SetAttackConversion(effects, item),
                 Db.UnitModifierItemType.DoppelgangerLevel => effects with { DoppelgangerLevelBonus = effects.DoppelgangerLevelBonus + (item.Number ?? 0) },
                 Db.UnitModifierItemType.TransformSelfLevel => effects with { TransformSelfLevelBonus = effects.TransformSelfLevelBonus + (item.Number ?? 0) },
@@ -1081,7 +1101,7 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
                 throw new InvalidDataException($"Unit modifier attack '{item.AttackId.Value}' was not found.");
             }
 
-            return effects with { AttackId = new UnitAttackDefinitionId(item.AttackId.Value) };
+            return effects with { AttackId = new UnitAttackDefinitionId(item.AttackId.Value), RemoveSecondaryAttack = false };
         }
 
         static UnitModifierEffects SetAttackConversion(UnitModifierEffects effects, Db.UnitModifierItem item)
