@@ -105,13 +105,28 @@ internal static class BattleUnitWardCalculator
     {
         foreach (UnitWard ward in modifier.Effects.Wards)
         {
-            if (!unit.Wards.Contains(ward) && grants.All(grant => grant.Ward != ward))
+            if (!HasWard(unit, ward) && grants.All(grant => grant.Ward != ward))
             {
                 return ward;
             }
         }
 
         return null;
+
+        static bool HasWard(BattleUnit unit, UnitWard ward)
+        {
+            UnitWard alwaysWard = ward with { Category = UnitWardCategory.Always };
+
+            foreach (UnitWard unitWard in unit.Wards)
+            {
+                if (unitWard == ward || unitWard == alwaysWard)
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
     }
 
     private static bool RequiresWard(UnitModifierDefinition modifier)
