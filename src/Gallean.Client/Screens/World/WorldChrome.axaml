@@ -242,6 +242,12 @@
     <Setter Property="Foreground" Value="{StaticResource BadgeTextBrush}" />
   </Style>
 
+  <Style Selector="Grid.world-stack-card-moves local|HotkeyHint /template/ Panel#PART_Hint">
+    <Setter Property="Margin" Value="0,0,4,0" />
+    <Setter Property="HorizontalAlignment" Value="Right" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+
   <Style Selector="ItemsControl.world-stack-bar">
     <Setter Property="Margin" Value="0,0,0,-64" />
     <Setter Property="ClipToBounds" Value="False" />
@@ -300,6 +306,10 @@
   </Style>
   <Style Selector="local|AnchorPanel.world-caption-anchor.delayed.shown">
     <Setter Property="Opacity" Value="1" />
+  </Style>
+  <Style Selector="local|HotkeyHint.medallion /template/ Panel#PART_Hint">
+    <Setter Property="Margin" Value="0,-10,0,0" />
+    <Setter Property="VerticalAlignment" Value="Top" />
   </Style>
   <Style Selector="Button.world-medallion">
     <Setter Property="Width" Value="{x:Static local:MedallionTexture.Size}" />
