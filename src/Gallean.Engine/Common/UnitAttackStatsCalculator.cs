@@ -108,6 +108,8 @@ internal static class UnitAttackStatsCalculator
             heal,
             GetAttackDrainPercent(attack, globals) + modifierDrainPercent,
             GetIncreaseDamagePercent(attack, globals),
+            GetReduceDamagePercent(attack, globals),
+            GetReduceInitiativePercent(attack, globals),
             GetCriticalHitDamagePercent(attack, abilities, globals),
             GetCriticalHitAccuracy(attack, abilities, globals),
             1.0);
@@ -208,6 +210,35 @@ internal static class UnitAttackStatsCalculator
                 4 => globals.IncreaseDamagePercentLevel4,
                 _ => throw new ArgumentOutOfRangeException(nameof(attack), attack, null)
             };
+        }
+        else
+        {
+            return 0;
+        }
+    }
+
+    private static int GetReduceDamagePercent(UnitAttackDefinition attack, GlobalVariables globals)
+    {
+        if (attack.Type is UnitAttackType.ReduceDamage)
+        {
+            return attack.Level switch
+            {
+                1 => globals.ReduceDamagePercentLevel1,
+                2 => globals.ReduceDamagePercentLevel2,
+                _ => throw new ArgumentOutOfRangeException(nameof(attack), attack, null)
+            };
+        }
+        else
+        {
+            return 0;
+        }
+    }
+
+    private static int GetReduceInitiativePercent(UnitAttackDefinition attack, GlobalVariables globals)
+    {
+        if (attack.Type is UnitAttackType.ReduceInitiative)
+        {
+            return globals.ReduceInitiativePercent;
         }
         else
         {

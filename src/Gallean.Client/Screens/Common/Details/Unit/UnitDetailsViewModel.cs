@@ -327,6 +327,16 @@ internal sealed record UnitDetailsViewModel(
             damage = new StatValueViewModel(TextSpans.FromText($"+{attackDetails.BaseStats.IncreaseDamagePercent}%"), attackDetails.Stats.IncreaseDamagePercent - attackDetails.BaseStats.IncreaseDamagePercent);
             isMaxDamage = false;
         }
+        else if (attackDetails.BaseStats.ReduceDamagePercent > 0)
+        {
+            damage = new StatValueViewModel(TextSpans.FromText($"-{attackDetails.BaseStats.ReduceDamagePercent}%"), 0);
+            isMaxDamage = false;
+        }
+        else if (attackDetails.BaseStats.ReduceInitiativePercent > 0)
+        {
+            damage = new StatValueViewModel(TextSpans.FromText($"-{attackDetails.BaseStats.ReduceInitiativePercent}%"), 0);
+            isMaxDamage = false;
+        }
         else if (alternativeAttackDetails is not null && alternativeAttackDetails.BaseStats.Damage > 0 && alternativeAttackDetails.Stats.Damage > 0)
         {
             damage = new StatValueViewModel(TextSpans.FromText(alternativeAttackDetails.BaseStats.Damage.ToString()), alternativeAttackDetails.Stats.Damage - alternativeAttackDetails.BaseStats.Damage);
@@ -348,7 +358,12 @@ internal sealed record UnitDetailsViewModel(
         UnitDamageOverTimeViewModel? damageOverTime;
         if (secondaryAttackDetails is not null)
         {
-            secondaryAttack = UnitAttackViewModel.Create(secondaryAttackDetails.Attack, attacksTwice: false, CreateDrain(secondaryAttackDetails), definitions, texts);
+            secondaryAttack = new UnitAttackViewModel(
+                FormatSecondaryAttack(secondaryAttackDetails),
+                UnitAttackSourceViewModel.Create(secondaryAttackDetails.Attack.Source, definitions, texts),
+                false,
+                CreateDrain(secondaryAttackDetails),
+                null);
             secondaryAccuracy = CreateAccuracy(secondaryAttackDetails);
             damageOverTime = UnitDamageOverTimeViewModel.Create(secondaryAttackDetails.Attack, secondaryAttackDetails.Stats.Damage);
         }
@@ -593,6 +608,22 @@ internal sealed record UnitDetailsViewModel(
         else
         {
             return null;
+        }
+    }
+
+    private static string FormatSecondaryAttack(AttackDetails attackDetails)
+    {
+        if (attackDetails.Stats.ReduceDamagePercent > 0)
+        {
+            return Tr("Reduce damage by {0}%", attackDetails.Stats.ReduceDamagePercent);
+        }
+        else if (attackDetails.Stats.ReduceInitiativePercent > 0)
+        {
+            return Tr("Reduce initiative by {0}%", attackDetails.Stats.ReduceInitiativePercent);
+        }
+        else
+        {
+            return UnitAttackFormatter.FormatType(attackDetails.Attack.Type);
         }
     }
 

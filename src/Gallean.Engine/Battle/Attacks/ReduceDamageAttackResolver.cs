@@ -17,7 +17,7 @@ internal sealed class ReduceDamageAttackResolver : BattleAbstractAttackResolver,
             return BattleCommandError.TargetIncorrect;
         }
 
-        if (IsDamageReduced(target, GetPercent(context, attack)))
+        if (IsDamageReduced(target, attackStats.ReduceDamagePercent))
         {
             return BattleCommandError.TargetIncorrect;
         }
@@ -54,7 +54,7 @@ internal sealed class ReduceDamageAttackResolver : BattleAbstractAttackResolver,
         UnitAttackDefinition attack,
         UnitAttackStats attackStats)
     {
-        BattleReduceDamageStatusEffect statusEffect = new(GetPercent(context, attack), attack.IsInfinite);
+        BattleReduceDamageStatusEffect statusEffect = new(attackStats.ReduceDamagePercent, attack.IsInfinite);
 
         return [new BattleUnitEffectAppliedEvent(attackerId, targetId, statusEffect)];
     }
@@ -62,15 +62,5 @@ internal sealed class ReduceDamageAttackResolver : BattleAbstractAttackResolver,
     private static bool IsDamageReduced(BattleUnit target, int percent)
     {
         return target.StatusEffects.OfType<BattleReduceDamageStatusEffect>().Any(effect => effect.Percent >= percent);
-    }
-
-    private static int GetPercent(IEngineContext context, UnitAttackDefinition attack)
-    {
-        return attack.Level switch
-        {
-            1 => context.Globals.ReduceDamagePercentLevel1,
-            2 => context.Globals.ReduceDamagePercentLevel2,
-            _ => throw new ArgumentOutOfRangeException(nameof(attack), attack, null)
-        };
     }
 }
