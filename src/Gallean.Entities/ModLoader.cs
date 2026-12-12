@@ -2,11 +2,13 @@ namespace Gallean.Entities;
 
 public static class ModLoader
 {
+    private const string ModsDirectoryName = "Mod";
+
     public static IReadOnlyList<Db.ModId> LoadModIds(string archivePath)
     {
         using DbArchive archive = DbArchive.Open(archivePath);
 
-        DbArchive.Directory modsDirectory = archive.Root.GetDirectory("Mods");
+        DbArchive.Directory modsDirectory = archive.Root.GetDirectory(ModsDirectoryName);
         List<string> names = [];
 
         if (modsDirectory.Exists)
