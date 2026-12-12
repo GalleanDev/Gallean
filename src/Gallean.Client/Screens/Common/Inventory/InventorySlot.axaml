@@ -52,7 +52,7 @@
         <local:IconVisual Grid.Column="0" Moniker="{Binding Icon}" />
         <DockPanel Grid.Column="1" LastChildFill="False">
           <TextBlock DockPanel.Dock="Left" Text="{Binding Name}" Classes="body" TextTrimming="CharacterEllipsis" />
-          <Border DockPanel.Dock="Left" Classes="keycap" IsVisible="{Binding IsHotkeyVisible}">
+          <Border DockPanel.Dock="Left" Classes="keycap" Classes.hidden="{Binding !IsHotkeyVisible}">
             <TextBlock Text="{Binding Hotkey}" />
           </Border>
         </DockPanel>
@@ -135,7 +135,7 @@
   </Style>
   <Style Selector="ItemsControl.inventory-filter-width TextBlock">
     <Setter Property="FontSize" Value="{StaticResource FontSizeSm}" />
-    <Setter Property="Margin" Value="0,0,70,0" />
+    <Setter Property="Margin" Value="0,0,73,0" />
   </Style>
   <Style Selector="ComboBox.inventory-filter">
     <Setter Property="Height" Value="28" />
@@ -162,6 +162,9 @@
     <Setter Property="MinWidth" Value="20" />
     <Setter Property="Padding" Value="4,0" />
     <Setter Property="Margin" Value="8,0,0,0" />
+  </Style>
+  <Style Selector="Grid.inventory-filter Border.keycap.hidden">
+    <Setter Property="IsVisible" Value="False" />
   </Style>
   <Style Selector="ComboBox.inventory-filter /template/ ContentControl#ContentPresenter Grid.inventory-filter">
     <Setter Property="ColumnSpacing" Value="6" />
