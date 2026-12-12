@@ -767,11 +767,13 @@ public sealed class BattleEngineSecondaryAttackTests
                 new UnitModifierConditionalEffects(
                     [new UnitModifierCondition.HitpointsPercent(UnitModifierCondition.ComparisonType.Less, 50)],
                     TestHelpers.SimpleModifierEffects() with { AttackId = rage.Id },
-                    IsSecondaryAttack: false),
+                    IsSecondaryAttack: false,
+                    IsWoundScaled: false),
                 new UnitModifierConditionalEffects(
                     [],
                     TestHelpers.SimpleModifierEffects() with { AttackId = poison.Id },
-                    IsSecondaryAttack: true)
+                    IsSecondaryAttack: true,
+                    IsWoundScaled: false)
             ]
         };
 

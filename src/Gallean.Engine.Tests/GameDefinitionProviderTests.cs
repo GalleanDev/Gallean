@@ -3980,7 +3980,8 @@ public sealed class GameDefinitionProviderTests
                 new Db.Id("G000UM9036"),
                 [],
                 [new Db.UnitModifierConditionalEffect(Db.UnitModifierItemType.Power, Number: 10)],
-                IsSecondaryAttack: true),
+                IsSecondaryAttack: true,
+                IsWoundScaled: false),
             new(
                 new Db.Id("G000UM9036"),
                 [new Db.UnitModifierCondition(Db.UnitModifierConditionType.Level, Db.UnitModifierComparisonType.GreaterOrEqual, 3)],
@@ -4011,7 +4012,8 @@ public sealed class GameDefinitionProviderTests
                 new Db.Id("G000UM9036"),
                 [],
                 [new Db.UnitModifierConditionalEffect(Db.UnitModifierItemType.Armor, Number: 10)],
-                IsSecondaryAttack: true)
+                IsSecondaryAttack: true,
+                IsWoundScaled: false)
         ];
 
         GlobalDatabase globalDb = commonDb with
@@ -4061,7 +4063,8 @@ public sealed class GameDefinitionProviderTests
                 new Db.Id("G000UM9036"),
                 [],
                 [new Db.UnitModifierConditionalEffect(Db.UnitModifierItemType.Attack, AttackId: new Db.Id("g000aa0002"))],
-                IsSecondaryAttack: true)
+                IsSecondaryAttack: true,
+                IsWoundScaled: false)
         ];
 
         GlobalDatabase globalDb = commonDb with
@@ -4472,5 +4475,69 @@ public sealed class GameDefinitionProviderTests
         Assert.That(
             () => new GameDefinitionProvider(globalDb, modId: null),
             Throws.TypeOf<InvalidDataException>().With.Message.EqualTo("Required game data field is missing."));
+    }
+
+    [Test]
+    public void UnitModifierWoundScaledEffectsTest()
+    {
+        GlobalDatabase commonDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
+
+        List<Db.UnitModifierConditionalEffects> conditionalEffects =
+        [
+            new(
+                new Db.Id("G000UM9036"),
+                [],
+                [new Db.UnitModifierConditionalEffect(Db.UnitModifierItemType.Power, Number: 100)],
+                IsSecondaryAttack: true,
+                IsWoundScaled: true),
+            new(
+                new Db.Id("G000UM9036"),
+                [],
+                [new Db.UnitModifierConditionalEffect(Db.UnitModifierItemType.CriticalHitDamage, Percent: 50)],
+                IsWoundScaled: true),
+            new(
+                new Db.Id("G000UM9036"),
+                [],
+                [new Db.UnitModifierConditionalEffect(Db.UnitModifierItemType.CriticalHitDamage, Percent: 5)])
+        ];
+
+        GlobalDatabase globalDb = commonDb with
+        {
+            UnitModifierConditionalEffects = conditionalEffects,
+            UnitModifierConditionalEffectsByBelongsToId = conditionalEffects.ToLookup(entry => entry.BelongsToId)
+        };
+
+        GameDefinitionProvider provider = new(globalDb, modId: null);
+        UnitModifierDefinition modifier = provider.GetUnitModifier(new UnitModifierDefinitionId("G000UM9036"));
+
+        Assert.That(modifier.ConditionalEffects.Select(entry => entry.IsWoundScaled), Is.EqualTo([true, true, false]));
+        Assert.That(modifier.ConditionalEffects.Select(entry => entry.IsSecondaryAttack), Is.EqualTo([true, false, false]));
+        Assert.That(modifier.ConditionalEffects.Select(entry => entry.Effects.Accuracy), Is.EqualTo([new UnitStatModifier(100, 0, 0), new UnitStatModifier(0, 0, 0), new UnitStatModifier(0, 0, 0)]));
+        Assert.That(modifier.ConditionalEffects.Select(entry => entry.Effects.CriticalHitDamagePercent), Is.EqualTo([0, 50, 5]));
+    }
+
+    [Test]
+    public void UnsupportedUnitModifierWoundScaledEffectTest()
+    {
+        GlobalDatabase commonDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
+
+        List<Db.UnitModifierConditionalEffects> conditionalEffects =
+        [
+            new(
+                new Db.Id("G000UM9036"),
+                [],
+                [new Db.UnitModifierConditionalEffect(Db.UnitModifierItemType.Hitpoints, Percent: 10)],
+                IsWoundScaled: true)
+        ];
+
+        GlobalDatabase globalDb = commonDb with
+        {
+            UnitModifierConditionalEffects = conditionalEffects,
+            UnitModifierConditionalEffectsByBelongsToId = conditionalEffects.ToLookup(entry => entry.BelongsToId)
+        };
+
+        Assert.That(
+            () => new GameDefinitionProvider(globalDb, modId: null),
+            Throws.InstanceOf<InvalidDataException>().With.Message.EqualTo("Unit modifier wound scaled effect 'Hitpoints' is not supported."));
     }
 }

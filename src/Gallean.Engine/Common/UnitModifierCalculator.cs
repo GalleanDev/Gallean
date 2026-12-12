@@ -25,7 +25,7 @@ internal static class UnitModifierCalculator
     {
         ImmutableArray<UnitModifierDefinition> modifierDefinitions = [.. modifiers.Select(modifier => definitions.GetUnitModifier(modifier.DefinitionId))];
 
-        return GetEffects(modifiers, modifierDefinitions, condition => CheckAtAnyHitpoints(condition, modifiers, definition, level), false);
+        return GetEffects(modifiers, modifierDefinitions, condition => CheckAtAnyHitpoints(condition, modifiers, definition, level), 0, false);
     }
 
     public static ImmutableArray<UnitModifierEffects> GetSecondaryAttackEffects(
@@ -50,14 +50,16 @@ internal static class UnitModifierCalculator
     {
         ImmutableArray<UnitModifierDefinition> modifierDefinitions = [.. modifiers.Select(modifier => definitions.GetUnitModifier(modifier.DefinitionId))];
 
-        if (modifierDefinitions.Any(modifier => modifier.ConditionalEffects.Any(effects => effects.Conditions.Any(AffectsHitpoints))))
+        if (modifierDefinitions.Any(modifier => modifier.ConditionalEffects.Any(DependsOnHitpoints)))
         {
             int maxHitpoints = UnitStatsCalculator.GetMaxHitpoints(definition, level, modifiers, definitions, globals);
+            int woundPercent = (maxHitpoints - Math.Min(hitpoints, maxHitpoints)) * PercentMax / maxHitpoints;
 
             return GetEffects(
                 modifiers,
                 modifierDefinitions,
                 condition => Check(condition, modifiers, definition, level, hitpoints, maxHitpoints),
+                woundPercent,
                 isSecondaryAttack);
         }
         else
@@ -66,7 +68,13 @@ internal static class UnitModifierCalculator
                 modifiers,
                 modifierDefinitions,
                 condition => CheckAtAnyHitpoints(condition, modifiers, definition, level),
+                0,
                 isSecondaryAttack);
+        }
+
+        static bool DependsOnHitpoints(UnitModifierConditionalEffects effects)
+        {
+            return effects.IsWoundScaled || effects.Conditions.Any(AffectsHitpoints);
         }
 
         static bool AffectsHitpoints(UnitModifierCondition condition)
@@ -88,6 +96,7 @@ internal static class UnitModifierCalculator
         ImmutableArray<UnitModifier> modifiers,
         ImmutableArray<UnitModifierDefinition> modifierDefinitions,
         Func<UnitModifierCondition, bool> conditionFunc,
+        int woundPercent,
         bool isSecondaryAttack)
     {
         int resistancePercent = GetWeakenSpellResistancePercent(modifierDefinitions);
@@ -104,7 +113,7 @@ internal static class UnitModifierCalculator
             {
                 if (conditionalEffects.IsSecondaryAttack == isSecondaryAttack && conditionalEffects.Conditions.All(conditionFunc))
                 {
-                    effects.Add(ApplyWeakenSpellResistance(modifier, conditionalEffects.Effects, resistancePercent));
+                    effects.Add(ApplyWeakenSpellResistance(modifier, ApplyWounds(conditionalEffects, woundPercent), resistancePercent));
                 }
             }
         }
@@ -119,47 +128,62 @@ internal static class UnitModifierCalculator
         return Math.Clamp(resistancePercent, 0, PercentMax);
     }
 
+    private static UnitModifierEffects ApplyWounds(UnitModifierConditionalEffects conditionalEffects, int woundPercent)
+    {
+        if (conditionalEffects.IsWoundScaled)
+        {
+            return Scale(conditionalEffects.Effects, woundPercent);
+        }
+        else
+        {
+            return conditionalEffects.Effects;
+        }
+    }
+
     private static UnitModifierEffects ApplyWeakenSpellResistance(UnitModifier modifier, UnitModifierEffects effects, int resistancePercent)
     {
         if (modifier.Source == UnitModifierSource.WeakenSpell && resistancePercent > 0)
         {
-            int percent = PercentMax - resistancePercent;
-
-            return effects with
-            {
-                MaxMovement = ScaleStat(effects.MaxMovement, percent),
-                Leadership = ScaleStat(effects.Leadership, percent),
-                VisionRadius = ScaleStat(effects.VisionRadius, percent),
-                Negotiate = ScaleStat(effects.Negotiate, percent),
-                Hitpoints = ScaleStat(effects.Hitpoints, percent),
-                RegenerationPercent = ScaleValue(effects.RegenerationPercent, percent),
-                Armor = ScaleStat(effects.Armor, percent),
-                Initiative = ScaleStat(effects.Initiative, percent),
-                ExperienceKilled = ScaleStat(effects.ExperienceKilled, percent),
-                ExperienceNextLevel = ScaleStat(effects.ExperienceNextLevel, percent),
-                Damage = ScaleStat(effects.Damage, percent),
-                Accuracy = ScaleStat(effects.Accuracy, percent),
-                Heal = ScaleStat(effects.Heal, percent),
-                DrainPercent = ScaleValue(effects.DrainPercent, percent),
-                CriticalHitDamagePercent = ScaleValue(effects.CriticalHitDamagePercent, percent),
-                CriticalHitAccuracy = ScaleValue(effects.CriticalHitAccuracy, percent),
-                ReduceLevelExperience = ScaleValue(effects.ReduceLevelExperience, percent),
-                ReduceLevelCount = ScaleValue(effects.ReduceLevelCount, percent),
-                ReduceLevelResistancePercent = ScaleValue(effects.ReduceLevelResistancePercent, percent),
-                AttackProtectionPercent = ScaleValue(effects.AttackProtectionPercent, percent),
-                SummonLevelBonus = ScaleValue(effects.SummonLevelBonus, percent),
-                DoppelgangerLevelBonus = ScaleValue(effects.DoppelgangerLevelBonus, percent),
-                TransformSelfLevelBonus = ScaleValue(effects.TransformSelfLevelBonus, percent),
-                SummonExperiencePercent = ScaleValue(effects.SummonExperiencePercent, percent),
-                DoppelgangerExperiencePercent = ScaleValue(effects.DoppelgangerExperiencePercent, percent),
-                TransformSelfExperiencePercent = ScaleValue(effects.TransformSelfExperiencePercent, percent),
-                PurchaseDiscountPercent = ScaleValue(effects.PurchaseDiscountPercent, percent)
-            };
+            return Scale(effects, PercentMax - resistancePercent);
         }
         else
         {
             return effects;
         }
+    }
+
+    private static UnitModifierEffects Scale(UnitModifierEffects effects, int percent)
+    {
+        return effects with
+        {
+            MaxMovement = ScaleStat(effects.MaxMovement, percent),
+            Leadership = ScaleStat(effects.Leadership, percent),
+            VisionRadius = ScaleStat(effects.VisionRadius, percent),
+            Negotiate = ScaleStat(effects.Negotiate, percent),
+            Hitpoints = ScaleStat(effects.Hitpoints, percent),
+            RegenerationPercent = ScaleValue(effects.RegenerationPercent, percent),
+            Armor = ScaleStat(effects.Armor, percent),
+            Initiative = ScaleStat(effects.Initiative, percent),
+            ExperienceKilled = ScaleStat(effects.ExperienceKilled, percent),
+            ExperienceNextLevel = ScaleStat(effects.ExperienceNextLevel, percent),
+            Damage = ScaleStat(effects.Damage, percent),
+            Accuracy = ScaleStat(effects.Accuracy, percent),
+            Heal = ScaleStat(effects.Heal, percent),
+            DrainPercent = ScaleValue(effects.DrainPercent, percent),
+            CriticalHitDamagePercent = ScaleValue(effects.CriticalHitDamagePercent, percent),
+            CriticalHitAccuracy = ScaleValue(effects.CriticalHitAccuracy, percent),
+            ReduceLevelExperience = ScaleValue(effects.ReduceLevelExperience, percent),
+            ReduceLevelCount = ScaleValue(effects.ReduceLevelCount, percent),
+            ReduceLevelResistancePercent = ScaleValue(effects.ReduceLevelResistancePercent, percent),
+            AttackProtectionPercent = ScaleValue(effects.AttackProtectionPercent, percent),
+            SummonLevelBonus = ScaleValue(effects.SummonLevelBonus, percent),
+            DoppelgangerLevelBonus = ScaleValue(effects.DoppelgangerLevelBonus, percent),
+            TransformSelfLevelBonus = ScaleValue(effects.TransformSelfLevelBonus, percent),
+            SummonExperiencePercent = ScaleValue(effects.SummonExperiencePercent, percent),
+            DoppelgangerExperiencePercent = ScaleValue(effects.DoppelgangerExperiencePercent, percent),
+            TransformSelfExperiencePercent = ScaleValue(effects.TransformSelfExperiencePercent, percent),
+            PurchaseDiscountPercent = ScaleValue(effects.PurchaseDiscountPercent, percent)
+        };
     }
 
     private static UnitStatModifier ScaleStat(UnitStatModifier modifier, int percent)

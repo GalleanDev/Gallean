@@ -260,7 +260,8 @@ public sealed class BattleEngineWardTests
                 new UnitModifierConditionalEffects(
                     [new UnitModifierCondition.HitpointsPercent(UnitModifierCondition.ComparisonType.Less, 50)],
                     TestHelpers.SimpleModifierEffects() with { Wards = [ward] },
-                    IsSecondaryAttack: false)
+                    IsSecondaryAttack: false,
+                    IsWoundScaled: false)
             ]
         };
         UnitDefinition attackerDefinition = TestHelpers.SimpleUnitDefinition("attacker", maxHitpoints: 100, initiative: 50, damage: 5) with
@@ -339,7 +340,8 @@ public sealed class BattleEngineWardTests
                 new UnitModifierConditionalEffects(
                     [new UnitModifierCondition.HitpointsPercent(UnitModifierCondition.ComparisonType.Less, 50)],
                     TestHelpers.SimpleModifierEffects() with { Wards = [ward] },
-                    IsSecondaryAttack: false)
+                    IsSecondaryAttack: false,
+                    IsWoundScaled: false)
             ]
         };
         UnitDefinition attackerDefinition = TestHelpers.SimpleUnitDefinition("attacker", maxHitpoints: 100, initiative: 50, damage: 5) with
@@ -417,7 +419,8 @@ public sealed class BattleEngineWardTests
                 new UnitModifierConditionalEffects(
                     [new UnitModifierCondition.HitpointsPercent(UnitModifierCondition.ComparisonType.Less, 50)],
                     TestHelpers.SimpleModifierEffects() with { Wards = [ward] },
-                    IsSecondaryAttack: false)
+                    IsSecondaryAttack: false,
+                    IsWoundScaled: false)
             ]
         };
         UnitDefinition attackerDefinition = TestHelpers.SimpleUnitDefinition("attacker", maxHitpoints: 100, initiative: 50, damage: 5) with

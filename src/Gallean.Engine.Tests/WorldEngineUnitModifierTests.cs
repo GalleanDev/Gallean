@@ -512,7 +512,8 @@ public sealed class WorldEngineUnitModifierTests
                 new UnitModifierConditionalEffects(
                     [new UnitModifierCondition.Level(UnitModifierCondition.ComparisonType.Greater, 2)],
                     TestHelpers.SimpleModifierEffects() with { Leadership = new UnitStatModifier(1, 0, 0) },
-                    IsSecondaryAttack: false)
+                    IsSecondaryAttack: false,
+                    IsWoundScaled: false)
             ]
         };
 

@@ -860,19 +860,23 @@ public sealed class UnitStatsProviderTests
                 new UnitModifierConditionalEffects(
                     [new UnitModifierCondition.HitpointsPercent(UnitModifierCondition.ComparisonType.Less, 50)],
                     TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(1, 0, 0) },
-                    IsSecondaryAttack: false),
+                    IsSecondaryAttack: false,
+                    IsWoundScaled: false),
                 new UnitModifierConditionalEffects(
                     [new UnitModifierCondition.HitpointsPercent(UnitModifierCondition.ComparisonType.LessOrEqual, 50)],
                     TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(2, 0, 0) },
-                    IsSecondaryAttack: false),
+                    IsSecondaryAttack: false,
+                    IsWoundScaled: false),
                 new UnitModifierConditionalEffects(
                     [new UnitModifierCondition.HitpointsPercent(UnitModifierCondition.ComparisonType.Greater, 50)],
                     TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(4, 0, 0) },
-                    IsSecondaryAttack: false),
+                    IsSecondaryAttack: false,
+                    IsWoundScaled: false),
                 new UnitModifierConditionalEffects(
                     [new UnitModifierCondition.HitpointsPercent(UnitModifierCondition.ComparisonType.GreaterOrEqual, 50)],
                     TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(8, 0, 0) },
-                    IsSecondaryAttack: false)
+                    IsSecondaryAttack: false,
+                    IsWoundScaled: false)
             ]
         };
         IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder().AddUnit(definition).AddUnitModifier(modifier).Build();
@@ -927,7 +931,8 @@ public sealed class UnitStatsProviderTests
                 new UnitModifierConditionalEffects(
                     [new UnitModifierCondition.HitpointsPercent(UnitModifierCondition.ComparisonType.Less, 50)],
                     TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(10, 0, 0) },
-                    IsSecondaryAttack: false)
+                    IsSecondaryAttack: false,
+                    IsWoundScaled: false)
             ]
         };
         IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder().AddUnit(definition).AddUnitModifier(modifier).Build();
@@ -972,7 +977,8 @@ public sealed class UnitStatsProviderTests
                 new UnitModifierConditionalEffects(
                     [new UnitModifierCondition.Level(UnitModifierCondition.ComparisonType.GreaterOrEqual, 3)],
                     TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(10, 0, 0) },
-                    IsSecondaryAttack: false)
+                    IsSecondaryAttack: false,
+                    IsWoundScaled: false)
             ]
         };
         IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()
@@ -1024,7 +1030,8 @@ public sealed class UnitStatsProviderTests
                         new UnitModifierCondition.Level(UnitModifierCondition.ComparisonType.GreaterOrEqual, 3)
                     ],
                     TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(10, 0, 0) },
-                    IsSecondaryAttack: false)
+                    IsSecondaryAttack: false,
+                    IsWoundScaled: false)
             ]
         };
         IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()
@@ -1082,7 +1089,8 @@ public sealed class UnitStatsProviderTests
                 new UnitModifierConditionalEffects(
                     [new UnitModifierCondition.HitpointsPercent(UnitModifierCondition.ComparisonType.Less, 50)],
                     TestHelpers.SimpleModifierEffects() with { Damage = new UnitStatModifier(0, 50, 0), Accuracy = new UnitStatModifier(-20, 0, 0), DrainPercent = 25 },
-                    IsSecondaryAttack: false)
+                    IsSecondaryAttack: false,
+                    IsWoundScaled: false)
             ]
         };
         IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder().AddUnit(definition).AddUnitModifier(modifier).Build();
@@ -1148,7 +1156,8 @@ public sealed class UnitStatsProviderTests
                 new UnitModifierConditionalEffects(
                     [new UnitModifierCondition.HitpointsPercent(UnitModifierCondition.ComparisonType.Less, 50)],
                     TestHelpers.SimpleModifierEffects() with { RegenerationPercent = 20, Damage = new UnitStatModifier(10, 0, 0) },
-                    IsSecondaryAttack: false)
+                    IsSecondaryAttack: false,
+                    IsWoundScaled: false)
             ]
         };
         IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder().AddUnit(definition).AddUnitModifier(modifier).Build();
@@ -1225,11 +1234,13 @@ public sealed class UnitStatsProviderTests
                 new UnitModifierConditionalEffects(
                     [new UnitModifierCondition.Level(UnitModifierCondition.ComparisonType.GreaterOrEqual, 3)],
                     TestHelpers.SimpleModifierEffects() with { Hitpoints = new UnitStatModifier(0, 100, 0) },
-                    IsSecondaryAttack: false),
+                    IsSecondaryAttack: false,
+                    IsWoundScaled: false),
                 new UnitModifierConditionalEffects(
                     [new UnitModifierCondition.HitpointsPercent(UnitModifierCondition.ComparisonType.Less, 50)],
                     TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(10, 0, 0) },
-                    IsSecondaryAttack: false)
+                    IsSecondaryAttack: false,
+                    IsWoundScaled: false)
             ]
         };
         IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder().AddUnit(definition).AddUnitModifier(modifier).Build();
@@ -1274,7 +1285,8 @@ public sealed class UnitStatsProviderTests
                 new UnitModifierConditionalEffects(
                     [new UnitModifierCondition.Hitpoints(UnitModifierCondition.ComparisonType.Less, 50)],
                     TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(10, 0, 0) },
-                    IsSecondaryAttack: false)
+                    IsSecondaryAttack: false,
+                    IsWoundScaled: false)
             ]
         };
         IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder().AddUnit(definition).AddUnitModifier(modifier).Build();
@@ -1314,11 +1326,13 @@ public sealed class UnitStatsProviderTests
                 new UnitModifierConditionalEffects(
                     [new UnitModifierCondition.Size(IsLarge: false)],
                     TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(10, 0, 0) },
-                    IsSecondaryAttack: false),
+                    IsSecondaryAttack: false,
+                    IsWoundScaled: false),
                 new UnitModifierConditionalEffects(
                     [new UnitModifierCondition.Size(IsLarge: true)],
                     TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(20, 0, 0) },
-                    IsSecondaryAttack: false)
+                    IsSecondaryAttack: false,
+                    IsWoundScaled: false)
             ]
         };
         IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()
@@ -1363,7 +1377,8 @@ public sealed class UnitStatsProviderTests
                 new UnitModifierConditionalEffects(
                     [new UnitModifierCondition.LeaderCategory(UnitLeaderCategory.Explorer)],
                     TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(10, 0, 0) },
-                    IsSecondaryAttack: false)
+                    IsSecondaryAttack: false,
+                    IsWoundScaled: false)
             ]
         };
         IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()
@@ -1417,7 +1432,8 @@ public sealed class UnitStatsProviderTests
                 new UnitModifierConditionalEffects(
                     [new UnitModifierCondition.Unit(namedDefinition.Id)],
                     TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(10, 0, 0) },
-                    IsSecondaryAttack: false)
+                    IsSecondaryAttack: false,
+                    IsWoundScaled: false)
             ]
         };
         IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()
@@ -1461,7 +1477,8 @@ public sealed class UnitStatsProviderTests
                 new UnitModifierConditionalEffects(
                     [new UnitModifierCondition.Modifier(companion.Id)],
                     TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(10, 0, 0) },
-                    IsSecondaryAttack: false)
+                    IsSecondaryAttack: false,
+                    IsWoundScaled: false)
             ]
         };
         IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()
@@ -1518,7 +1535,8 @@ public sealed class UnitStatsProviderTests
                             new UnitAttackClassWard(UnitAttackType.Poison, UnitWardCategory.Always)
                         ]
                     },
-                    IsSecondaryAttack: false)
+                    IsSecondaryAttack: false,
+                    IsWoundScaled: false)
             ]
         };
         IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder().AddUnit(definition).AddUnitModifier(modifier).Build();
@@ -1567,7 +1585,8 @@ public sealed class UnitStatsProviderTests
                             new UnitAttackClassWard(UnitAttackType.Poison, UnitWardCategory.Always)
                         ]
                     },
-                    IsSecondaryAttack: false)
+                    IsSecondaryAttack: false,
+                    IsWoundScaled: false)
             ]
         };
         IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder().AddUnit(definition).AddUnitModifier(modifier).Build();
@@ -1679,7 +1698,8 @@ public sealed class UnitStatsProviderTests
                 new UnitModifierConditionalEffects(
                     [new UnitModifierCondition.HitpointsPercent(UnitModifierCondition.ComparisonType.Less, 30)],
                     TestHelpers.SimpleModifierEffects() with { Hitpoints = new UnitStatModifier(0, 15, 0) },
-                    IsSecondaryAttack: false)
+                    IsSecondaryAttack: false,
+                    IsWoundScaled: false)
             ]
         };
         IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder().AddUnit(definition).AddUnitModifier(modifier).Build();
@@ -1735,15 +1755,18 @@ public sealed class UnitStatsProviderTests
                         AttackSource = UnitAttackSource.Fire,
                         AttackIsInfinite = true
                     },
-                    IsSecondaryAttack: true),
+                    IsSecondaryAttack: true,
+                    IsWoundScaled: false),
                 new UnitModifierConditionalEffects(
                     [new UnitModifierCondition.HitpointsPercent(UnitModifierCondition.ComparisonType.Less, 50)],
                     TestHelpers.SimpleModifierEffects() with { Damage = new UnitStatModifier(0, 100, 0) },
-                    IsSecondaryAttack: true),
+                    IsSecondaryAttack: true,
+                    IsWoundScaled: false),
                 new UnitModifierConditionalEffects(
                     [new UnitModifierCondition.HitpointsPercent(UnitModifierCondition.ComparisonType.Less, 50)],
                     TestHelpers.SimpleModifierEffects() with { Accuracy = new UnitStatModifier(-30, 0, 0) },
-                    IsSecondaryAttack: false)
+                    IsSecondaryAttack: false,
+                    IsWoundScaled: false)
             ]
         };
         IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder().AddUnit(definition).AddUnitModifier(modifier).Build();
@@ -1859,11 +1882,13 @@ public sealed class UnitStatsProviderTests
                 new UnitModifierConditionalEffects(
                     [new UnitModifierCondition.HitpointsPercent(UnitModifierCondition.ComparisonType.Less, 50)],
                     TestHelpers.SimpleModifierEffects() with { AttackId = rage.Id },
-                    IsSecondaryAttack: false),
+                    IsSecondaryAttack: false,
+                    IsWoundScaled: false),
                 new UnitModifierConditionalEffects(
                     [],
                     TestHelpers.SimpleModifierEffects() with { AttackId = poison.Id },
-                    IsSecondaryAttack: true)
+                    IsSecondaryAttack: true,
+                    IsWoundScaled: false)
             ]
         };
         IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()

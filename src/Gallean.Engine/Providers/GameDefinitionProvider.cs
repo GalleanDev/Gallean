@@ -564,6 +564,11 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
                 throw new InvalidDataException($"Unit modifier secondary attack effect '{effect.Type}' is not supported.");
             }
 
+            if (conditionalEffects.IsWoundScaled && !IsUnitModifierWoundScaledEffect(effect.Type))
+            {
+                throw new InvalidDataException($"Unit modifier wound scaled effect '{effect.Type}' is not supported.");
+            }
+
             if (effect.Type is Db.UnitModifierItemType.Leadership &&
                 conditions.Any(condition => condition is UnitModifierCondition.HitpointsPercent or UnitModifierCondition.Hitpoints))
             {
@@ -594,7 +599,11 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
                 effect.Compound));
         }
 
-        return new UnitModifierConditionalEffects(conditions, CreateUnitModifierEffects(globalDb, items), conditionalEffects.IsSecondaryAttack);
+        return new UnitModifierConditionalEffects(
+            conditions,
+            CreateUnitModifierEffects(globalDb, items),
+            conditionalEffects.IsSecondaryAttack,
+            conditionalEffects.IsWoundScaled);
     }
 
     private static bool IsUnitModifierConditionalEffect(Db.UnitModifierItemType type)
@@ -706,6 +715,62 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
             Db.UnitModifierItemType.SummonExperience => false,
             Db.UnitModifierItemType.DoppelgangerExperience => false,
             Db.UnitModifierItemType.TransformSelfExperience => false
+        };
+    }
+
+    private static bool IsUnitModifierWoundScaledEffect(Db.UnitModifierItemType type)
+    {
+        return type switch
+        {
+            Db.UnitModifierItemType.Hitpoints => false,
+            Db.UnitModifierItemType.Armor => true,
+            Db.UnitModifierItemType.Initiative => true,
+            Db.UnitModifierItemType.QuantityDamage => true,
+            Db.UnitModifierItemType.Power => true,
+            Db.UnitModifierItemType.Regeneration => true,
+            Db.UnitModifierItemType.AttackDrain => true,
+            Db.UnitModifierItemType.MoveAbility => false,
+            Db.UnitModifierItemType.QuantityTarget => false,
+            Db.UnitModifierItemType.VisionRadius => false,
+            Db.UnitModifierItemType.Leadership => false,
+            Db.UnitModifierItemType.MoveAllowance => false,
+            Db.UnitModifierItemType.LeaderAbility => false,
+            Db.UnitModifierItemType.Immunity => false,
+            Db.UnitModifierItemType.ImmunityClass => false,
+            Db.UnitModifierItemType.FastRetreat => false,
+            Db.UnitModifierItemType.LowerCost => false,
+            Db.UnitModifierItemType.QuantityHeal => true,
+            Db.UnitModifierItemType.ExperienceKilled => true,
+            Db.UnitModifierItemType.ExperienceNextLevel => true,
+            Db.UnitModifierItemType.CriticalHit => false,
+            Db.UnitModifierItemType.CriticalHitDamage => true,
+            Db.UnitModifierItemType.CriticalHitPower => true,
+            Db.UnitModifierItemType.MaxCriticalHitDamage => false,
+            Db.UnitModifierItemType.Negotiate => false,
+            Db.UnitModifierItemType.ReduceLevelExperience => true,
+            Db.UnitModifierItemType.ReduceLevelCount => true,
+            Db.UnitModifierItemType.ReduceLevelResistance => true,
+            Db.UnitModifierItemType.AttackSource => false,
+            Db.UnitModifierItemType.AttackReach => false,
+            Db.UnitModifierItemType.AttackDamageRatio => false,
+            Db.UnitModifierItemType.AttackInfinite => false,
+            Db.UnitModifierItemType.AttackInfiniteChance => false,
+            Db.UnitModifierItemType.AttackTwice => false,
+            Db.UnitModifierItemType.AttackProtection => true,
+            Db.UnitModifierItemType.IgnoreAttackProtection => false,
+            Db.UnitModifierItemType.Intimidation => false,
+            Db.UnitModifierItemType.AttackStatusUnits => false,
+            Db.UnitModifierItemType.AttackChancePick => false,
+            Db.UnitModifierItemType.AttackWoundChancePick => false,
+            Db.UnitModifierItemType.SummonLevel => true,
+            Db.UnitModifierItemType.WeakenSpellResistance => false,
+            Db.UnitModifierItemType.Attack => false,
+            Db.UnitModifierItemType.AttackConversion => false,
+            Db.UnitModifierItemType.DoppelgangerLevel => true,
+            Db.UnitModifierItemType.TransformSelfLevel => true,
+            Db.UnitModifierItemType.SummonExperience => true,
+            Db.UnitModifierItemType.DoppelgangerExperience => true,
+            Db.UnitModifierItemType.TransformSelfExperience => true
         };
     }
 

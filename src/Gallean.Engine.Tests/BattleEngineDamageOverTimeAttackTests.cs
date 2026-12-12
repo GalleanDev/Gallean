@@ -868,7 +868,8 @@ public sealed class BattleEngineDamageOverTimeAttackTests
                 new UnitModifierConditionalEffects(
                     [],
                     TestHelpers.SimpleModifierEffects() with { Damage = new UnitStatModifier(0, 100, 0) },
-                    IsSecondaryAttack: true)
+                    IsSecondaryAttack: true,
+                    IsWoundScaled: false)
             ]
         };
 

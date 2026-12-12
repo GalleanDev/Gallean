@@ -1445,19 +1445,23 @@ public sealed class UnitStatsCalculatorTests
                 new UnitModifierConditionalEffects(
                     [new UnitModifierCondition.Level(UnitModifierCondition.ComparisonType.GreaterOrEqual, 3)],
                     TestHelpers.SimpleModifierEffects() with { Hitpoints = new UnitStatModifier(30, 0, 0) },
-                    IsSecondaryAttack: false),
+                    IsSecondaryAttack: false,
+                    IsWoundScaled: false),
                 new UnitModifierConditionalEffects(
                     [new UnitModifierCondition.Level(UnitModifierCondition.ComparisonType.Less, 3)],
                     TestHelpers.SimpleModifierEffects() with { Hitpoints = new UnitStatModifier(40, 0, 0) },
-                    IsSecondaryAttack: false),
+                    IsSecondaryAttack: false,
+                    IsWoundScaled: false),
                 new UnitModifierConditionalEffects(
                     [new UnitModifierCondition.HitpointsPercent(UnitModifierCondition.ComparisonType.GreaterOrEqual, 0)],
                     TestHelpers.SimpleModifierEffects() with { Hitpoints = new UnitStatModifier(50, 0, 0) },
-                    IsSecondaryAttack: false),
+                    IsSecondaryAttack: false,
+                    IsWoundScaled: false),
                 new UnitModifierConditionalEffects(
                     [new UnitModifierCondition.Hitpoints(UnitModifierCondition.ComparisonType.GreaterOrEqual, 0)],
                     TestHelpers.SimpleModifierEffects() with { Hitpoints = new UnitStatModifier(60, 0, 0) },
-                    IsSecondaryAttack: false)
+                    IsSecondaryAttack: false,
+                    IsWoundScaled: false)
             ]
         };
         IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder().AddUnit(definition).AddUnitModifier(modifier).Build();
@@ -1860,7 +1864,8 @@ public sealed class UnitStatsCalculatorTests
                 new UnitModifierConditionalEffects(
                     [new UnitModifierCondition.HitpointsPercent(UnitModifierCondition.ComparisonType.Less, 50)],
                     TestHelpers.SimpleModifierEffects() with { CriticalHit = new UnitCriticalHit(DamagePercent: 30, Accuracy: 60) },
-                    IsSecondaryAttack: false)
+                    IsSecondaryAttack: false,
+                    IsWoundScaled: false)
             ]
         };
 
@@ -2052,7 +2057,8 @@ public sealed class UnitStatsCalculatorTests
                 new UnitModifierConditionalEffects(
                     [new UnitModifierCondition.HitpointsPercent(UnitModifierCondition.ComparisonType.Less, 50)],
                     TestHelpers.SimpleModifierEffects() with { AttackSource = UnitAttackSource.Fire },
-                    IsSecondaryAttack: false)
+                    IsSecondaryAttack: false,
+                    IsWoundScaled: false)
             ]
         };
 
@@ -2136,7 +2142,8 @@ public sealed class UnitStatsCalculatorTests
                 new UnitModifierConditionalEffects(
                     [new UnitModifierCondition.HitpointsPercent(UnitModifierCondition.ComparisonType.Less, 50)],
                     TestHelpers.SimpleModifierEffects() with { AttackReach = UnitAttackReach.All },
-                    IsSecondaryAttack: false)
+                    IsSecondaryAttack: false,
+                    IsWoundScaled: false)
             ]
         };
 
@@ -2329,7 +2336,8 @@ public sealed class UnitStatsCalculatorTests
                 new UnitModifierConditionalEffects(
                     [new UnitModifierCondition.HitpointsPercent(UnitModifierCondition.ComparisonType.Less, 50)],
                     TestHelpers.SimpleModifierEffects() with { AttacksTwice = false },
-                    IsSecondaryAttack: false)
+                    IsSecondaryAttack: false,
+                    IsWoundScaled: false)
             ]
         };
 
@@ -2388,7 +2396,8 @@ public sealed class UnitStatsCalculatorTests
                 new UnitModifierConditionalEffects(
                     [new UnitModifierCondition.HitpointsPercent(UnitModifierCondition.ComparisonType.Less, 50)],
                     TestHelpers.SimpleModifierEffects() with { AttackIsInfinite = false },
-                    IsSecondaryAttack: false)
+                    IsSecondaryAttack: false,
+                    IsWoundScaled: false)
             ]
         };
 
@@ -2967,7 +2976,8 @@ public sealed class UnitStatsCalculatorTests
                 new UnitModifierConditionalEffects(
                     [new UnitModifierCondition.HitpointsPercent(UnitModifierCondition.ComparisonType.Less, 50)],
                     TestHelpers.SimpleModifierEffects() with { AttackInfiniteChancePercent = 25 },
-                    IsSecondaryAttack: false)
+                    IsSecondaryAttack: false,
+                    IsWoundScaled: false)
             ]
         };
 
@@ -3026,6 +3036,110 @@ public sealed class UnitStatsCalculatorTests
             MaxDamage: 300,
             Heal: 0,
             DrainPercent: 0,
+            IncreaseDamagePercent: 0,
+            ReduceDamagePercent: 0,
+            ReduceInitiativePercent: 0,
+            CriticalHitDamagePercent: 0,
+            CriticalHitAccuracy: 0,
+            CriticalHitDamage: 0,
+            DamageRatio: new UnitAttackDamageRatio.Additional(100),
+            DamageShare: 1.0)));
+    }
+
+    [Test]
+    public void WoundScaledModifierTest()
+    {
+        UnitDefinition definition = BaseUnit();
+
+        UnitModifierDefinition rage = TestHelpers.SimpleModifier("rage") with
+        {
+            ConditionalEffects =
+            [
+                new UnitModifierConditionalEffects(
+                    [],
+                    TestHelpers.SimpleModifierEffects() with
+                    {
+                        Armor = new UnitStatModifier(20, 0, 0),
+                        Damage = new UnitStatModifier(50, 0, 0),
+                        DrainPercent = 30
+                    },
+                    IsSecondaryAttack: false,
+                    IsWoundScaled: true)
+            ]
+        };
+
+        IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()
+            .AddUnit(definition)
+            .AddUnitModifier(rage)
+            .Build();
+
+        UnitStats stats = UnitStatsCalculator.GetStats(definition, definition.Level, definition.MaxHitpoints, [UnitModifier.Permanent(rage.Id)], definitions, new GlobalVariables());
+        UnitStats woundedStats = UnitStatsCalculator.GetStats(definition, definition.Level, 35, [UnitModifier.Permanent(rage.Id)], definitions, new GlobalVariables());
+        UnitAttackStats attackStats = UnitAttackStatsCalculator.CalculateForUnit(
+            definition,
+            definition.Attack,
+            definition.Level,
+            definition.MaxHitpoints,
+            [UnitModifier.Permanent(rage.Id)],
+            LeaderAbility.None,
+            definitions,
+            new GlobalVariables());
+        UnitAttackStats woundedAttackStats = UnitAttackStatsCalculator.CalculateForUnit(
+            definition,
+            definition.Attack,
+            definition.Level,
+            35,
+            [UnitModifier.Permanent(rage.Id)],
+            LeaderAbility.None,
+            definitions,
+            new GlobalVariables());
+
+        Assert.That(stats, Is.EqualTo(new UnitStats(
+            MaxHitpoints: 100,
+            Armor: 10,
+            Regeneration: 5,
+            Initiative: 50,
+            ExperienceKilled: 0,
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
+        Assert.That(woundedStats, Is.EqualTo(new UnitStats(
+            MaxHitpoints: 100,
+            Armor: 23,
+            Regeneration: 5,
+            Initiative: 50,
+            ExperienceKilled: 0,
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
+        Assert.That(attackStats, Is.EqualTo(new UnitAttackStats(
+            Source: UnitAttackSource.Weapon,
+            Reach: UnitAttackReach.Any,
+            IsInfinite: false,
+            InfiniteChancePercent: 0,
+            Accuracy: 100,
+            AccuracyReductionPerTarget: 0,
+            Damage: 40,
+            MaxDamage: 300,
+            Heal: 0,
+            DrainPercent: 0,
+            IncreaseDamagePercent: 0,
+            ReduceDamagePercent: 0,
+            ReduceInitiativePercent: 0,
+            CriticalHitDamagePercent: 0,
+            CriticalHitAccuracy: 0,
+            CriticalHitDamage: 0,
+            DamageRatio: new UnitAttackDamageRatio.Additional(100),
+            DamageShare: 1.0)));
+        Assert.That(woundedAttackStats, Is.EqualTo(new UnitAttackStats(
+            Source: UnitAttackSource.Weapon,
+            Reach: UnitAttackReach.Any,
+            IsInfinite: false,
+            InfiniteChancePercent: 0,
+            Accuracy: 100,
+            AccuracyReductionPerTarget: 0,
+            Damage: 72,
+            MaxDamage: 300,
+            Heal: 0,
+            DrainPercent: 19,
             IncreaseDamagePercent: 0,
             ReduceDamagePercent: 0,
             ReduceInitiativePercent: 0,
