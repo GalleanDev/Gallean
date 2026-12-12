@@ -8,9 +8,9 @@ internal static class UnitNativeModifierCalculator
     {
         ImmutableArray<UnitModifier>.Builder result = ImmutableArray.CreateBuilder<UnitModifier>();
 
-        foreach (UnitModifierDefinitionId nativeModifierId in definition.NativeModifierIds)
+        foreach (UnitModifierDefinitionId modifierId in definition.NativeModifierIds)
         {
-            result.Add(UnitModifier.Native(nativeModifierId));
+            result.Add(UnitModifier.Native(modifierId));
         }
 
         foreach (UnitModifier modifier in modifiers)
