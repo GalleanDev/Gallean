@@ -7,7 +7,7 @@ public sealed class ItemDefinitionTests
 {
     private static GameDefinitionProvider CreateProvider()
     {
-        GlobalDatabase globalDb = GlobalDatabaseLoader.Load(RiseOfTheElves.Path);
+        GlobalDatabase globalDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
 
         return new GameDefinitionProvider(globalDb);
     }

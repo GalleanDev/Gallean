@@ -77,7 +77,7 @@ public sealed class CustomScenarioDatabaseLoaderTests
     [Test]
     public void LoadCampaignTest()
     {
-        GlobalDatabaseIndex globalDatabase = GlobalDatabaseLoader.LoadIndex(RiseOfTheElves.Path);
+        GlobalDatabaseIndex globalDatabase = GlobalDatabaseLoader.LoadIndex(GameDataCommon.Path);
         CampaignDatabase campaignDatabase = CampaignDatabaseLoader.Create(
             [new Db.Campaign(new Db.Id("C000CC0001"), Db.RaceType.Neutral, Conclusion: null, "X000TAE000", Skirmish: true, CanImport: true)],
             [new Db.CampaignScenario(new Db.Id("C000CC0001"), 7, new Db.ScenarioId("S200SC0000"), "DEFAULT", "DEFWIN", "DEFLOSE", "GENBRIEF")]);

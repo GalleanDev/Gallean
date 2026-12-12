@@ -13,9 +13,9 @@ public sealed class WorldAiEstimatorScenarioTests
     [OneTimeSetUp]
     public void SetUp()
     {
-        GlobalDatabase globalDatabase = GlobalDatabaseLoader.Load(RiseOfTheElves.Path);
-        ScenarioDatabase scenarioDatabase = ScenarioDatabaseLoader.Load(RiseOfTheElves.Path);
-        CampaignDatabase campaignDatabase = CampaignDatabaseLoader.Load(RiseOfTheElves.Path);
+        GlobalDatabase globalDatabase = GlobalDatabaseLoader.Load(GameDataCommon.Path);
+        ScenarioDatabase scenarioDatabase = ScenarioDatabaseLoader.Load(GameDataCommon.Path);
+        CampaignDatabase campaignDatabase = CampaignDatabaseLoader.Load(GameDataCommon.Path);
         IGameDefinitionProvider definitions = new GameDefinitionProvider(globalDatabase);
 
         foreach (string scenarioId in ScenarioIds)

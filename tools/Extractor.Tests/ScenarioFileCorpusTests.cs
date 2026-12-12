@@ -114,8 +114,8 @@ public sealed class ScenarioFileCorpusTests
 
         ZipFile.CreateFromDirectory(output, sb.GetPath("Output.galleandata"));
 
-        GlobalDatabase globalDb = GlobalDatabaseLoader.Load(RiseOfTheElves.Path);
-        CampaignDatabase campaignDb = CampaignDatabaseLoader.Load(RiseOfTheElves.Path);
+        GlobalDatabase globalDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
+        CampaignDatabase campaignDb = CampaignDatabaseLoader.Load(GameDataCommon.Path);
         IGameDefinitionProvider definitions = new GameDefinitionProvider(globalDb);
 
         StringBuilder report = new();

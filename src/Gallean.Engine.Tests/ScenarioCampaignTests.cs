@@ -13,9 +13,9 @@ public sealed class ScenarioCampaignTests
     [OneTimeSetUp]
     public void SetUp()
     {
-        globalDb = GlobalDatabaseLoader.Load(RiseOfTheElves.Path);
-        scenarioDb = ScenarioDatabaseLoader.Load(RiseOfTheElves.Path);
-        campaignDb = CampaignDatabaseLoader.Load(RiseOfTheElves.Path);
+        globalDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
+        scenarioDb = ScenarioDatabaseLoader.Load(GameDataCommon.Path);
+        campaignDb = CampaignDatabaseLoader.Load(GameDataCommon.Path);
         texts = new GameTextProvider(globalDb, scenarioDb, scenarioDb.TextScenarios, LanguageDatabase.Empty);
     }
 
@@ -190,8 +190,8 @@ public sealed class ScenarioCampaignTests
     [Test]
     public void CampaignCatalogFromIndexTest()
     {
-        GlobalDatabaseIndex globalIndex = GlobalDatabaseLoader.LoadIndex(RiseOfTheElves.Path);
-        ScenarioDatabaseIndex scenarioIndex = ScenarioDatabaseLoader.LoadIndex(RiseOfTheElves.Path);
+        GlobalDatabaseIndex globalIndex = GlobalDatabaseLoader.LoadIndex(GameDataCommon.Path);
+        ScenarioDatabaseIndex scenarioIndex = ScenarioDatabaseLoader.LoadIndex(GameDataCommon.Path);
 
         IReadOnlyList<ScenarioCampaign> fromIndex = ScenarioLoader.EnumerateCampaigns(globalIndex, scenarioIndex, campaignDb);
         IReadOnlyList<ScenarioCampaign> fromDatabase = ScenarioLoader.EnumerateCampaigns(globalDb, scenarioDb, campaignDb);

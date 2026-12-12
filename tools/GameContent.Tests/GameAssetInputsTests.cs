@@ -10,8 +10,8 @@ public sealed class GameAssetInputsTests
     public void EventPortraitsTest()
     {
         GameAssetInputs inputs = GameAssetInputs.Load(
-            GlobalDatabaseLoader.Load(RiseOfTheElves.Path),
-            ScenarioDatabaseLoader.Load(RiseOfTheElves.Path, "S095SC0000"));
+            GlobalDatabaseLoader.Load(GameDataCommon.Path),
+            ScenarioDatabaseLoader.Load(GameDataCommon.Path, "S095SC0000"));
 
         Assert.That(inputs.EventPortraitIds, Is.EqualTo([
             new ScenarioEventPortraitId("CENTAUR"),
@@ -43,8 +43,8 @@ public sealed class GameAssetInputsTests
     public void ScenarioIdsTest()
     {
         GameAssetInputs inputs = GameAssetInputs.Load(
-            GlobalDatabaseLoader.Load(RiseOfTheElves.Path),
-            ScenarioDatabaseLoader.Load(RiseOfTheElves.Path, "S095SC0000"));
+            GlobalDatabaseLoader.Load(GameDataCommon.Path),
+            ScenarioDatabaseLoader.Load(GameDataCommon.Path, "S095SC0000"));
 
         Assert.That(inputs.ScenarioIds, Is.EqualTo([
             new ScenarioId("S095SC0000"),

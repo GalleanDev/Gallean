@@ -6,7 +6,7 @@ public sealed class GameDefinitionProviderTests
 {
     private static GameDefinitionProvider CreateProvider()
     {
-        GlobalDatabase globalDb = GlobalDatabaseLoader.Load(RiseOfTheElves.Path);
+        GlobalDatabase globalDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
 
         return new GameDefinitionProvider(globalDb);
     }
@@ -1619,7 +1619,7 @@ public sealed class GameDefinitionProviderTests
     [Test]
     public void GetSpellEffectsTest()
     {
-        GlobalDatabase globalDb = GlobalDatabaseLoader.Load(RiseOfTheElves.Path);
+        GlobalDatabase globalDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
         GameDefinitionProvider provider = new(globalDb);
 
         Dictionary<string, int> countsByEffect = [];
@@ -1651,7 +1651,7 @@ public sealed class GameDefinitionProviderTests
     [Test]
     public void GetSpellAreasTest()
     {
-        GlobalDatabase globalDb = GlobalDatabaseLoader.Load(RiseOfTheElves.Path);
+        GlobalDatabase globalDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
         GameDefinitionProvider provider = new(globalDb);
 
         List<string> radiusRows = [];

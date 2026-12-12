@@ -15,9 +15,9 @@ public sealed class WorldObjectiveTests
     [OneTimeSetUp]
     public void SetUp()
     {
-        globalDb = GlobalDatabaseLoader.Load(RiseOfTheElves.Path);
-        scenarioDb = ScenarioDatabaseLoader.Load(RiseOfTheElves.Path);
-        campaignDb = CampaignDatabaseLoader.Load(RiseOfTheElves.Path);
+        globalDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
+        scenarioDb = ScenarioDatabaseLoader.Load(GameDataCommon.Path);
+        campaignDb = CampaignDatabaseLoader.Load(GameDataCommon.Path);
         definitions = new GameDefinitionProvider(globalDb);
     }
 

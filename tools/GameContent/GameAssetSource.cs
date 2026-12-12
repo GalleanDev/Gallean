@@ -36,9 +36,9 @@ public sealed class GameAssetSource : IAssetSource<ReadOnlyMemory<byte>>, IGameA
         GameImages units = GameImages.Load(gameFiles.ImagesRoot, "IsoUnit.ff", cache);
         GameImages interfaceImages = GameImages.Load(gameFiles.InterfaceRoot, "Interf.ff", cache);
 
-        GlobalDatabase globalDatabase = GlobalDatabaseLoader.Load(RiseOfTheElves.Path);
-        ScenarioDatabase scenarioDatabase = ScenarioDatabaseLoader.Load(RiseOfTheElves.Path);
-        CampaignDatabase campaignDatabase = CampaignDatabaseLoader.Load(RiseOfTheElves.Path);
+        GlobalDatabase globalDatabase = GlobalDatabaseLoader.Load(GameDataCommon.Path);
+        ScenarioDatabase scenarioDatabase = ScenarioDatabaseLoader.Load(GameDataCommon.Path);
+        CampaignDatabase campaignDatabase = CampaignDatabaseLoader.Load(GameDataCommon.Path);
         GameDatabase database = new(globalDatabase, campaignDatabase);
         GameGraphicsResolver graphicsResolver = new(database, units, battleUnits);
         GameMusicSource? musicSource = GameMusicSource.TryLoad(gameFiles.MusicRoot);

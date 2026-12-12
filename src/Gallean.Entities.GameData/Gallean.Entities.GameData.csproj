@@ -1,8 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <_GameDataDirectory>RiseOfTheElves</_GameDataDirectory>
-    <_GameDataArchiveName>RiseOfTheElves.galleandata</_GameDataArchiveName>
+    <_GameDataDirectory>Common</_GameDataDirectory>
+    <_GameDataArchiveName>Common.galleandata</_GameDataArchiveName>
     <_GameDataArchivePath>$(MSBuildProjectDirectory)\$(BaseIntermediateOutputPath)$(_GameDataArchiveName)</_GameDataArchivePath>
     <_GameDataFileListPath>$(MSBuildProjectDirectory)\$(BaseIntermediateOutputPath)$(_GameDataArchiveName).files</_GameDataFileListPath>
   </PropertyGroup>

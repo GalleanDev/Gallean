@@ -9,7 +9,7 @@ internal sealed class GameLoader(IRandomProvider random)
 {
     public const string TutorialScenarioId = "S253SC0000";
 
-    private readonly ScenarioLibrary library = new(random, RiseOfTheElves.Path);
+    private readonly ScenarioLibrary library = new(random, GameDataCommon.Path);
 
     public (IReadOnlyList<GameCampaign> Campaigns, IGameTextProvider Texts, IGameDefinitionProvider Definitions) LoadCampaigns(Language language)
     {

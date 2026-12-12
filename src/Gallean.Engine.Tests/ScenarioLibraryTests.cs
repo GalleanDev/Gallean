@@ -10,7 +10,7 @@ public sealed class ScenarioLibraryTests
     [SetUp]
     public void SetUp()
     {
-        library = new ScenarioLibrary(new RandomProvider(0), RiseOfTheElves.Path);
+        library = new ScenarioLibrary(new RandomProvider(0), GameDataCommon.Path);
     }
 
     private static IReadOnlyList<string> FormatCampaign(ScenarioCampaign campaign, IGameTextProvider texts)

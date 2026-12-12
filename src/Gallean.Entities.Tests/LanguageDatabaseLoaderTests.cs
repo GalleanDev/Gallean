@@ -45,8 +45,8 @@ public sealed class LanguageDatabaseLoaderTests
     [TestCase("ru", 2293, 251, 111)]
     public void LanguagesTest(string code, int textGlobals, int textLeaders, int scenarioInfos)
     {
-        GlobalDatabaseIndex globalDb = GlobalDatabaseLoader.LoadIndex(RiseOfTheElves.Path);
-        ScenarioDatabaseIndex scenarioDb = ScenarioDatabaseLoader.LoadIndex(RiseOfTheElves.Path);
+        GlobalDatabaseIndex globalDb = GlobalDatabaseLoader.LoadIndex(GameDataCommon.Path);
+        ScenarioDatabaseIndex scenarioDb = ScenarioDatabaseLoader.LoadIndex(GameDataCommon.Path);
         HashSet<string> globalTextIds = [with(StringComparer.OrdinalIgnoreCase)];
         HashSet<string> scenarioInfoIds = [with(StringComparer.OrdinalIgnoreCase)];
 
@@ -60,7 +60,7 @@ public sealed class LanguageDatabaseLoaderTests
             scenarioInfoIds.Add(info.InfoId.Value);
         }
 
-        LanguageDatabase db = LanguageDatabaseLoader.LoadIndex(RiseOfTheElves.Path, code);
+        LanguageDatabase db = LanguageDatabaseLoader.LoadIndex(GameDataCommon.Path, code);
 
         foreach (Db.TextGlobal text in db.TextGlobals)
         {

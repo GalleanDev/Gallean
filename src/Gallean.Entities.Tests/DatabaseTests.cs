@@ -62,7 +62,7 @@ public sealed class DatabaseTests
     {
         using Sandbox sb = Sandbox.Create();
 
-        ZipFile.ExtractToDirectory(RiseOfTheElves.Path, sb.RootPath);
+        ZipFile.ExtractToDirectory(GameDataCommon.Path, sb.RootPath);
 
         Assert.That(FindEmptyTableFiles(sb.RootPath), Is.Empty);
     }
@@ -70,7 +70,7 @@ public sealed class DatabaseTests
     [Test]
     public void GlobalDatabaseLoadTest()
     {
-        GlobalDatabase db = GlobalDatabaseLoader.Load(RiseOfTheElves.Path);
+        GlobalDatabase db = GlobalDatabaseLoader.Load(GameDataCommon.Path);
 
         using (Assert.EnterMultipleScope())
         {
@@ -93,8 +93,8 @@ public sealed class DatabaseTests
     [Test]
     public void GlobalDatabaseIndexTest()
     {
-        GlobalDatabase db = GlobalDatabaseLoader.Load(RiseOfTheElves.Path);
-        GlobalDatabaseIndex index = GlobalDatabaseLoader.LoadIndex(RiseOfTheElves.Path);
+        GlobalDatabase db = GlobalDatabaseLoader.Load(GameDataCommon.Path);
+        GlobalDatabaseIndex index = GlobalDatabaseLoader.LoadIndex(GameDataCommon.Path);
 
         using (Assert.EnterMultipleScope())
         {
@@ -106,7 +106,7 @@ public sealed class DatabaseTests
     [Test]
     public void EmptyIdTest()
     {
-        GlobalDatabase db = GlobalDatabaseLoader.Load(RiseOfTheElves.Path);
+        GlobalDatabase db = GlobalDatabaseLoader.Load(GameDataCommon.Path);
 
         Db.Unit baseUnit = db.Units[new Db.Id("g000uu0001")];
         Db.Unit upgradedUnit = db.Units[new Db.Id("g000uu0002")];
@@ -121,7 +121,7 @@ public sealed class DatabaseTests
     [Test]
     public void ScenarioDatabaseLoadTest()
     {
-        ScenarioDatabase db = ScenarioDatabaseLoader.Load(RiseOfTheElves.Path);
+        ScenarioDatabase db = ScenarioDatabaseLoader.Load(GameDataCommon.Path);
 
         Assert.That(FindEmptyTables(db), Is.EqualTo([
             "ScenarioRods",
@@ -133,7 +133,7 @@ public sealed class DatabaseTests
     [Test]
     public void ByScenarioLookupTest()
     {
-        ScenarioDatabase db = ScenarioDatabaseLoader.Load(RiseOfTheElves.Path);
+        ScenarioDatabase db = ScenarioDatabaseLoader.Load(GameDataCommon.Path);
 
         using (Assert.EnterMultipleScope())
         {
@@ -164,7 +164,7 @@ public sealed class DatabaseTests
     [Test]
     public void UnitsByScenarioAndUnitIdTest()
     {
-        ScenarioDatabase db = ScenarioDatabaseLoader.Load(RiseOfTheElves.Path);
+        ScenarioDatabase db = ScenarioDatabaseLoader.Load(GameDataCommon.Path);
         Db.ScenarioId scenarioId = new("S095SC0000");
         Db.Id unitId = new("S095UN0012");
 
@@ -177,7 +177,7 @@ public sealed class DatabaseTests
     [Test]
     public void UnitModifiersByScenarioAndUnitIdTest()
     {
-        ScenarioDatabase db = ScenarioDatabaseLoader.Load(RiseOfTheElves.Path);
+        ScenarioDatabase db = ScenarioDatabaseLoader.Load(GameDataCommon.Path);
         Db.ScenarioId scenarioId = new("S113SC0000");
         Db.Id unitId = new("S113UN00D7");
 
@@ -196,8 +196,8 @@ public sealed class DatabaseTests
     [Test]
     public void ScenarioDatabaseIndexTest()
     {
-        ScenarioDatabase db = ScenarioDatabaseLoader.Load(RiseOfTheElves.Path);
-        ScenarioDatabaseIndex index = ScenarioDatabaseLoader.LoadIndex(RiseOfTheElves.Path);
+        ScenarioDatabase db = ScenarioDatabaseLoader.Load(GameDataCommon.Path);
+        ScenarioDatabaseIndex index = ScenarioDatabaseLoader.LoadIndex(GameDataCommon.Path);
 
         Assert.That(index.ScenarioInfos, Is.EquivalentTo(db.ScenarioInfos));
     }
@@ -207,8 +207,8 @@ public sealed class DatabaseTests
     {
         Db.ScenarioId scenarioId = new("S095SC0000");
 
-        ScenarioDatabase db = ScenarioDatabaseLoader.Load(RiseOfTheElves.Path);
-        ScenarioDatabase single = ScenarioDatabaseLoader.Load(RiseOfTheElves.Path, scenarioId);
+        ScenarioDatabase db = ScenarioDatabaseLoader.Load(GameDataCommon.Path);
+        ScenarioDatabase single = ScenarioDatabaseLoader.Load(GameDataCommon.Path, scenarioId);
 
         using (Assert.EnterMultipleScope())
         {
@@ -225,10 +225,10 @@ public sealed class DatabaseTests
     [Test]
     public void NoScenarioTest()
     {
-        string path = Path.Combine(RiseOfTheElves.Path, "Scens", "S999SC0000");
+        string path = Path.Combine(GameDataCommon.Path, "Scens", "S999SC0000");
 
         Assert.That(
-            () => ScenarioDatabaseLoader.Load(RiseOfTheElves.Path, new Db.ScenarioId("S999SC0000")),
+            () => ScenarioDatabaseLoader.Load(GameDataCommon.Path, new Db.ScenarioId("S999SC0000")),
             Throws.TypeOf<DirectoryNotFoundException>()
                 .With.Message.EqualTo($"Scenario directory '{path}' was not found."));
     }

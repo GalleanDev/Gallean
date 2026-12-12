@@ -8,12 +8,12 @@ public sealed class GameTextProviderTests
 
     private static GlobalDatabase LoadGlobalDatabase()
     {
-        return GlobalDatabaseLoader.Load(RiseOfTheElves.Path);
+        return GlobalDatabaseLoader.Load(GameDataCommon.Path);
     }
 
     private static ScenarioDatabase LoadScenarioDatabase()
     {
-        return ScenarioDatabaseLoader.Load(RiseOfTheElves.Path, ScenarioId);
+        return ScenarioDatabaseLoader.Load(GameDataCommon.Path, ScenarioId);
     }
 
     [Test]
@@ -175,8 +175,8 @@ public sealed class GameTextProviderTests
     public void DatabaseIndexTest()
     {
         GameTextProvider provider = new(
-            GlobalDatabaseLoader.LoadIndex(RiseOfTheElves.Path),
-            ScenarioDatabaseLoader.LoadIndex(RiseOfTheElves.Path),
+            GlobalDatabaseLoader.LoadIndex(GameDataCommon.Path),
+            ScenarioDatabaseLoader.LoadIndex(GameDataCommon.Path),
             [], LanguageDatabase.Empty);
 
         string actual = provider.GetScenarioText(new ScenarioTextId("S095IF0000:BRIEFING:0"));
@@ -187,7 +187,7 @@ public sealed class GameTextProviderTests
     [Test]
     public void ParagraphBreakTextTest()
     {
-        ScenarioDatabase scenarioDb = ScenarioDatabaseLoader.Load(RiseOfTheElves.Path, "S101SC0000");
+        ScenarioDatabase scenarioDb = ScenarioDatabaseLoader.Load(GameDataCommon.Path, "S101SC0000");
         GameTextProvider provider = new(LoadGlobalDatabase(), scenarioDb, scenarioDb.TextScenarios, LanguageDatabase.Empty);
 
         string actual = provider.GetScenarioText(new ScenarioTextId("S101EV000a:POPUP_TXT:0"));

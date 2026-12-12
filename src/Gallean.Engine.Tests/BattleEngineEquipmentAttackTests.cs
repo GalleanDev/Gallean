@@ -313,7 +313,7 @@ public sealed class BattleEngineEquipmentAttackTests
     [Test]
     public void HornOfIncubusTest()
     {
-        GameDefinitionProvider gameDefinitions = new(GlobalDatabaseLoader.Load(RiseOfTheElves.Path));
+        GameDefinitionProvider gameDefinitions = new(GlobalDatabaseLoader.Load(GameDataCommon.Path));
         ItemDefinition horn = gameDefinitions.GetItem(new ItemDefinitionId("G000IG3016"));
         UnitAttackDefinitionId hornAttackId = Assert.NotNull(horn.EquipmentAttackId);
         UnitAttackDefinition hornAttack = gameDefinitions.GetAttack(hornAttackId);
