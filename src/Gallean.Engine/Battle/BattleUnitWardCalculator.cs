@@ -38,6 +38,50 @@ internal static class BattleUnitWardCalculator
         return grants;
     }
 
+    public static BattleUnit AddWard(BattleUnit unit, UnitWard ward)
+    {
+        BattleUnit wardedUnit = unit with { Wards = unit.Wards.Add(ward) };
+        BattleTransformStatusEffect? transformEffect = BattleTransformationCalculator.GetTransformEffect(unit);
+
+        if (transformEffect is not null)
+        {
+            BattleTransformStatusEffect wardedEffect = transformEffect with { RestoreWards = transformEffect.RestoreWards.Add(ward) };
+
+            return wardedUnit with { StatusEffects = unit.StatusEffects.Replace(transformEffect, wardedEffect) };
+        }
+        else
+        {
+            return wardedUnit;
+        }
+    }
+
+    public static BattleUnit RemoveWard(BattleUnit unit, UnitWard ward)
+    {
+        BattleUnit unwardedUnit;
+
+        if (unit.Wards.Contains(ward))
+        {
+            unwardedUnit = unit with { Wards = unit.Wards.Remove(ward) };
+        }
+        else
+        {
+            unwardedUnit = unit with { ConsumedWards = unit.ConsumedWards.Remove(ward) };
+        }
+
+        BattleTransformStatusEffect? transformEffect = BattleTransformationCalculator.GetTransformEffect(unit);
+
+        if (transformEffect is not null)
+        {
+            BattleTransformStatusEffect unwardedEffect = transformEffect with { RestoreWards = transformEffect.RestoreWards.Remove(ward) };
+
+            return unwardedUnit with { StatusEffects = unit.StatusEffects.Replace(transformEffect, unwardedEffect) };
+        }
+        else
+        {
+            return unwardedUnit;
+        }
+    }
+
     public static UnitWard? FindBlockingWard(BattleUnit target, UnitAttackDefinition attack)
     {
         UnitWard? ward;

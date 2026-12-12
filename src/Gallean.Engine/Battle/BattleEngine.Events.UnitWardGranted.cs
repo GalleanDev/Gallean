@@ -1,5 +1,3 @@
-using System.Collections.Immutable;
-
 namespace Gallean.Engine;
 
 internal partial class BattleEngine
@@ -7,21 +5,20 @@ internal partial class BattleEngine
     BattleState IBattleEventVisitor<BattleState, BattleState>.Visit(BattleUnitWardGrantedEvent ev, BattleState state)
     {
         BattleUnit unit = state.GetUnit(ev.UnitId);
-        ImmutableArray<UnitWard> wards;
+        BattleUnit wardedUnit;
 
         if (ev.Modifier.Ward is not null)
         {
-            wards = unit.Wards.Add(ev.Modifier.Ward);
+            wardedUnit = BattleUnitWardCalculator.AddWard(unit, ev.Modifier.Ward);
         }
         else
         {
-            wards = unit.Wards;
+            wardedUnit = unit;
         }
 
-        return state.WithUnit(unit with
+        return state.WithUnit(wardedUnit with
         {
             Modifiers = unit.Modifiers.Add(UnitModifier.FromAttack(ev.Modifier.ModifierId)),
-            Wards = wards,
             WardModifiers = unit.WardModifiers.Add(ev.Modifier)
         });
     }

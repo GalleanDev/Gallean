@@ -1,5 +1,3 @@
-using System.Collections.Immutable;
-
 namespace Gallean.Engine;
 
 internal partial class BattleEngine
@@ -7,30 +5,20 @@ internal partial class BattleEngine
     BattleState IBattleEventVisitor<BattleState, BattleState>.Visit(BattleUnitWardExpiredEvent ev, BattleState state)
     {
         BattleUnit unit = state.GetUnit(ev.UnitId);
-        ImmutableArray<UnitWard> wards;
-        ImmutableArray<UnitWard> consumedWards;
+        BattleUnit unwardedUnit;
 
-        if (ev.Modifier.Ward is null)
+        if (ev.Modifier.Ward is not null)
         {
-            wards = unit.Wards;
-            consumedWards = unit.ConsumedWards;
-        }
-        else if (unit.Wards.Contains(ev.Modifier.Ward))
-        {
-            wards = unit.Wards.Remove(ev.Modifier.Ward);
-            consumedWards = unit.ConsumedWards;
+            unwardedUnit = BattleUnitWardCalculator.RemoveWard(unit, ev.Modifier.Ward);
         }
         else
         {
-            wards = unit.Wards;
-            consumedWards = unit.ConsumedWards.Remove(ev.Modifier.Ward);
+            unwardedUnit = unit;
         }
 
-        BattleUnit unmodifiedUnit = unit with
+        BattleUnit unmodifiedUnit = unwardedUnit with
         {
             Modifiers = unit.Modifiers.Remove(UnitModifier.FromAttack(ev.Modifier.ModifierId)),
-            Wards = wards,
-            ConsumedWards = consumedWards,
             WardModifiers = unit.WardModifiers.Remove(ev.Modifier)
         };
 
