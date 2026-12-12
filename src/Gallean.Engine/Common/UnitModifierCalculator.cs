@@ -50,7 +50,33 @@ internal static class UnitModifierCalculator
     {
         ImmutableArray<UnitModifierDefinition> modifierDefinitions = [.. modifiers.Select(modifier => definitions.GetUnitModifier(modifier.DefinitionId))];
 
-        if (modifierDefinitions.Any(modifier => modifier.ConditionalEffects.Any(DependsOnHitpoints)))
+        if (modifiers.Any(HasStatCondition))
+        {
+            int maxHitpoints = UnitStatsCalculator.GetMaxHitpoints(definition, level, modifiers, definitions, globals);
+            int woundPercent = (maxHitpoints - Math.Min(hitpoints, maxHitpoints)) * PercentMax / maxHitpoints;
+
+            ImmutableArray<UnitModifier> otherModifiers = [.. modifiers.Where(modifier => !HasStatCondition(modifier))];
+            UnitStats stats = UnitStatsCalculator.GetStats(definition, level, hitpoints, otherModifiers, definitions, globals);
+            UnitAttacks attacks = UnitStatsCalculator.GetAttacks(definition, level, hitpoints, otherModifiers, definitions, globals);
+            LeaderAbility abilities = UnitStatsCalculator.GetLeaderAbilities(definition, otherModifiers, definitions);
+            UnitAttackStats attackStats = UnitAttackStatsCalculator.CalculateForUnit(
+                definition,
+                attacks.Attack,
+                level,
+                hitpoints,
+                otherModifiers,
+                abilities,
+                definitions,
+                globals);
+
+            return GetEffects(
+                modifiers,
+                modifierDefinitions,
+                condition => Check(condition, modifiers, definition, level, hitpoints, maxHitpoints, stats, attackStats),
+                woundPercent,
+                isSecondaryAttack);
+        }
+        else if (modifierDefinitions.Any(modifier => modifier.ConditionalEffects.Any(DependsOnHitpoints)))
         {
             int maxHitpoints = UnitStatsCalculator.GetMaxHitpoints(definition, level, modifiers, definitions, globals);
             int woundPercent = (maxHitpoints - Math.Min(hitpoints, maxHitpoints)) * PercentMax / maxHitpoints;
@@ -58,7 +84,7 @@ internal static class UnitModifierCalculator
             return GetEffects(
                 modifiers,
                 modifierDefinitions,
-                condition => Check(condition, modifiers, definition, level, hitpoints, maxHitpoints),
+                condition => CheckAtAnyStats(condition, modifiers, definition, level, hitpoints, maxHitpoints),
                 woundPercent,
                 isSecondaryAttack);
         }
@@ -72,6 +98,36 @@ internal static class UnitModifierCalculator
                 isSecondaryAttack);
         }
 
+        bool HasStatCondition(UnitModifier modifier)
+        {
+            UnitModifierDefinition modifierDefinition = definitions.GetUnitModifier(modifier.DefinitionId);
+
+            return modifierDefinition.ConditionalEffects.Any(DependsOnStats);
+        }
+
+        static bool DependsOnStats(UnitModifierConditionalEffects effects)
+        {
+            return effects.Conditions.Any(AffectsStats);
+        }
+
+        static bool AffectsStats(UnitModifierCondition condition)
+        {
+            return condition switch
+            {
+                UnitModifierCondition.Armor => true,
+                UnitModifierCondition.Initiative => true,
+                UnitModifierCondition.Damage => true,
+                UnitModifierCondition.Accuracy => true,
+                UnitModifierCondition.Hitpoints => false,
+                UnitModifierCondition.HitpointsPercent => false,
+                UnitModifierCondition.Size => false,
+                UnitModifierCondition.LeaderCategory => false,
+                UnitModifierCondition.Unit => false,
+                UnitModifierCondition.Modifier => false,
+                UnitModifierCondition.Level => false
+            };
+        }
+
         static bool DependsOnHitpoints(UnitModifierConditionalEffects effects)
         {
             return effects.IsWoundScaled || effects.Conditions.Any(AffectsHitpoints);
@@ -83,6 +139,10 @@ internal static class UnitModifierCalculator
             {
                 UnitModifierCondition.Hitpoints => true,
                 UnitModifierCondition.HitpointsPercent => true,
+                UnitModifierCondition.Armor => true,
+                UnitModifierCondition.Initiative => true,
+                UnitModifierCondition.Damage => true,
+                UnitModifierCondition.Accuracy => true,
                 UnitModifierCondition.Size => false,
                 UnitModifierCondition.LeaderCategory => false,
                 UnitModifierCondition.Unit => false,
@@ -207,6 +267,32 @@ internal static class UnitModifierCalculator
         UnitDefinition definition,
         int level,
         int hitpoints,
+        int maxHitpoints,
+        UnitStats stats,
+        UnitAttackStats attackStats)
+    {
+        return condition switch
+        {
+            UnitModifierCondition.HitpointsPercent hitpointsPercent => Compare(hitpoints * 100, hitpointsPercent.Percent * maxHitpoints, hitpointsPercent.Comparison),
+            UnitModifierCondition.Hitpoints hitpointsCondition => Compare(hitpoints, hitpointsCondition.Value, hitpointsCondition.Comparison),
+            UnitModifierCondition.Level levelCondition => Compare(level, levelCondition.Value, levelCondition.Comparison),
+            UnitModifierCondition.Size size => definition.IsLarge == size.IsLarge,
+            UnitModifierCondition.LeaderCategory leaderCategory => definition.LeaderCategory == leaderCategory.Category,
+            UnitModifierCondition.Unit unit => definition.Id == unit.UnitId,
+            UnitModifierCondition.Modifier modifierCondition => modifiers.Any(modifier => modifier.DefinitionId == modifierCondition.ModifierId),
+            UnitModifierCondition.Armor armor => Compare(stats.Armor, armor.Value, armor.Comparison),
+            UnitModifierCondition.Initiative initiative => Compare(stats.Initiative, initiative.Value, initiative.Comparison),
+            UnitModifierCondition.Damage damage => Compare(attackStats.Damage, damage.Value, damage.Comparison),
+            UnitModifierCondition.Accuracy accuracy => Compare(attackStats.Accuracy, accuracy.Value, accuracy.Comparison)
+        };
+    }
+
+    private static bool CheckAtAnyStats(
+        UnitModifierCondition condition,
+        ImmutableArray<UnitModifier> modifiers,
+        UnitDefinition definition,
+        int level,
+        int hitpoints,
         int maxHitpoints)
     {
         return condition switch
@@ -217,7 +303,11 @@ internal static class UnitModifierCalculator
             UnitModifierCondition.Size size => definition.IsLarge == size.IsLarge,
             UnitModifierCondition.LeaderCategory leaderCategory => definition.LeaderCategory == leaderCategory.Category,
             UnitModifierCondition.Unit unit => definition.Id == unit.UnitId,
-            UnitModifierCondition.Modifier modifierCondition => modifiers.Any(modifier => modifier.DefinitionId == modifierCondition.ModifierId)
+            UnitModifierCondition.Modifier modifierCondition => modifiers.Any(modifier => modifier.DefinitionId == modifierCondition.ModifierId),
+            UnitModifierCondition.Armor => false,
+            UnitModifierCondition.Initiative => false,
+            UnitModifierCondition.Damage => false,
+            UnitModifierCondition.Accuracy => false
         };
     }
 
@@ -235,7 +325,11 @@ internal static class UnitModifierCalculator
             UnitModifierCondition.Size size => definition.IsLarge == size.IsLarge,
             UnitModifierCondition.LeaderCategory leaderCategory => definition.LeaderCategory == leaderCategory.Category,
             UnitModifierCondition.Unit unit => definition.Id == unit.UnitId,
-            UnitModifierCondition.Modifier modifierCondition => modifiers.Any(modifier => modifier.DefinitionId == modifierCondition.ModifierId)
+            UnitModifierCondition.Modifier modifierCondition => modifiers.Any(modifier => modifier.DefinitionId == modifierCondition.ModifierId),
+            UnitModifierCondition.Armor => false,
+            UnitModifierCondition.Initiative => false,
+            UnitModifierCondition.Damage => false,
+            UnitModifierCondition.Accuracy => false
         };
     }
 

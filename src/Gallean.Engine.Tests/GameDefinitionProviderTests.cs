@@ -4571,4 +4571,71 @@ public sealed class GameDefinitionProviderTests
         Assert.That(modifier.ConditionalEffects.Select(entry => entry.IsWoundScaled), Is.EqualTo([false, true]));
         Assert.That(modifier.ConditionalEffects.Select(entry => entry.Effects.MaxMovement), Is.EqualTo([new UnitStatModifier(4, 0, 0), new UnitStatModifier(10, 0, 0)]));
     }
+
+    [Test]
+    public void UnitModifierStatConditionsTest()
+    {
+        GlobalDatabase commonDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
+
+        List<Db.UnitModifierConditionalEffects> conditionalEffects =
+        [
+            new(
+                new Db.Id("G000UM9036"),
+                [
+                    new Db.UnitModifierCondition(Db.UnitModifierConditionType.Armor, Db.UnitModifierComparisonType.Greater, 20),
+                    new Db.UnitModifierCondition(Db.UnitModifierConditionType.Initiative, Db.UnitModifierComparisonType.Less, 60)
+                ],
+                [new Db.UnitModifierConditionalEffect(Db.UnitModifierItemType.QuantityDamage, Percent: 15)]),
+            new(
+                new Db.Id("G000UM9036"),
+                [
+                    new Db.UnitModifierCondition(Db.UnitModifierConditionType.QuantityDamage, Db.UnitModifierComparisonType.GreaterOrEqual, 70),
+                    new Db.UnitModifierCondition(Db.UnitModifierConditionType.Power, Db.UnitModifierComparisonType.LessOrEqual, 80)
+                ],
+                [new Db.UnitModifierConditionalEffect(Db.UnitModifierItemType.Initiative, Number: 10)])
+        ];
+
+        GlobalDatabase globalDb = commonDb with
+        {
+            UnitModifierConditionalEffects = conditionalEffects,
+            UnitModifierConditionalEffectsByBelongsToId = conditionalEffects.ToLookup(entry => entry.BelongsToId)
+        };
+
+        GameDefinitionProvider provider = new(globalDb, modId: null);
+        UnitModifierDefinition modifier = provider.GetUnitModifier(new UnitModifierDefinitionId("G000UM9036"));
+
+        Assert.That(modifier.ConditionalEffects.SelectMany(entry => entry.Conditions), Is.EqualTo(new UnitModifierCondition[]
+        {
+            new UnitModifierCondition.Armor(UnitModifierCondition.ComparisonType.Greater, 20),
+            new UnitModifierCondition.Initiative(UnitModifierCondition.ComparisonType.Less, 60),
+            new UnitModifierCondition.Damage(UnitModifierCondition.ComparisonType.GreaterOrEqual, 70),
+            new UnitModifierCondition.Accuracy(UnitModifierCondition.ComparisonType.LessOrEqual, 80)
+        }));
+        Assert.That(modifier.ConditionalEffects.Select(entry => entry.Effects.Damage), Is.EqualTo([new UnitStatModifier(0, 15, 0), new UnitStatModifier(0, 0, 0)]));
+        Assert.That(modifier.ConditionalEffects.Select(entry => entry.Effects.Initiative), Is.EqualTo([new UnitStatModifier(0, 0, 0), new UnitStatModifier(10, 0, 0)]));
+    }
+
+    [Test]
+    public void LeadershipUnderStatConditionTest()
+    {
+        GlobalDatabase commonDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
+
+        List<Db.UnitModifierConditionalEffects> conditionalEffects =
+        [
+            new(
+                new Db.Id("G000UM9036"),
+                [new Db.UnitModifierCondition(Db.UnitModifierConditionType.Armor, Db.UnitModifierComparisonType.Greater, 20)],
+                [new Db.UnitModifierConditionalEffect(Db.UnitModifierItemType.Leadership, Number: 1)])
+        ];
+
+        GlobalDatabase globalDb = commonDb with
+        {
+            UnitModifierConditionalEffects = conditionalEffects,
+            UnitModifierConditionalEffectsByBelongsToId = conditionalEffects.ToLookup(entry => entry.BelongsToId)
+        };
+
+        Assert.That(
+            () => new GameDefinitionProvider(globalDb, modId: null),
+            Throws.InstanceOf<InvalidDataException>().With.Message.EqualTo("Unit modifier conditional effect is invalid."));
+    }
 }

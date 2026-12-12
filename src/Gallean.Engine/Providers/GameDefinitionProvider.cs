@@ -569,8 +569,7 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
                 throw new InvalidDataException($"Unit modifier wound scaled effect '{effect.Type}' is not supported.");
             }
 
-            if (effect.Type is Db.UnitModifierItemType.Leadership &&
-                conditions.Any(condition => condition is UnitModifierCondition.HitpointsPercent or UnitModifierCondition.Hitpoints))
+            if (effect.Type is Db.UnitModifierItemType.Leadership && conditions.Any(DependsOnHitpoints))
             {
                 throw new InvalidDataException("Unit modifier conditional effect is invalid.");
             }
@@ -604,6 +603,24 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
             CreateUnitModifierEffects(globalDb, items),
             conditionalEffects.IsSecondaryAttack,
             conditionalEffects.IsWoundScaled);
+    }
+
+    private static bool DependsOnHitpoints(UnitModifierCondition condition)
+    {
+        return condition switch
+        {
+            UnitModifierCondition.HitpointsPercent => true,
+            UnitModifierCondition.Hitpoints => true,
+            UnitModifierCondition.Armor => true,
+            UnitModifierCondition.Initiative => true,
+            UnitModifierCondition.Damage => true,
+            UnitModifierCondition.Accuracy => true,
+            UnitModifierCondition.Level => false,
+            UnitModifierCondition.Size => false,
+            UnitModifierCondition.LeaderCategory => false,
+            UnitModifierCondition.Unit => false,
+            UnitModifierCondition.Modifier => false
+        };
     }
 
     private static bool IsUnitModifierConditionalEffect(Db.UnitModifierItemType type)
@@ -794,7 +811,19 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
             Db.UnitModifierConditionType.Unit => new UnitModifierCondition.Unit(
                 new UnitDefinitionId(RequiredField(condition.UnitId))),
             Db.UnitModifierConditionType.Modifier => new UnitModifierCondition.Modifier(
-                new UnitModifierDefinitionId(RequiredField(condition.ModifierId)))
+                new UnitModifierDefinitionId(RequiredField(condition.ModifierId))),
+            Db.UnitModifierConditionType.Armor => new UnitModifierCondition.Armor(
+                ConvertUnitModifierComparisonType(RequiredField(condition.Comparison)),
+                RequiredField(condition.Value)),
+            Db.UnitModifierConditionType.Initiative => new UnitModifierCondition.Initiative(
+                ConvertUnitModifierComparisonType(RequiredField(condition.Comparison)),
+                RequiredField(condition.Value)),
+            Db.UnitModifierConditionType.QuantityDamage => new UnitModifierCondition.Damage(
+                ConvertUnitModifierComparisonType(RequiredField(condition.Comparison)),
+                RequiredField(condition.Value)),
+            Db.UnitModifierConditionType.Power => new UnitModifierCondition.Accuracy(
+                ConvertUnitModifierComparisonType(RequiredField(condition.Comparison)),
+                RequiredField(condition.Value))
         };
     }
 

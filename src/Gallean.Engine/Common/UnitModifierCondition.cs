@@ -23,4 +23,12 @@ public closed record UnitModifierCondition
     public sealed record Unit(UnitDefinitionId UnitId) : UnitModifierCondition;
 
     public sealed record Modifier(UnitModifierDefinitionId ModifierId) : UnitModifierCondition;
+
+    public sealed record Armor(ComparisonType Comparison, int Value) : UnitModifierCondition;
+
+    public sealed record Initiative(ComparisonType Comparison, int Value) : UnitModifierCondition;
+
+    public sealed record Damage(ComparisonType Comparison, int Value) : UnitModifierCondition;
+
+    public sealed record Accuracy(ComparisonType Comparison, int Value) : UnitModifierCondition;
 }
