@@ -136,6 +136,7 @@ public sealed class VisualTests
             RequiredId: null,
             Category: WorldPlayerBuildingCategory.Unit,
             UnitBranch: null,
+            IsSideshow: false,
             Level: 1,
             Cost: WorldResourceSet.Empty,
             UnitIds: []);

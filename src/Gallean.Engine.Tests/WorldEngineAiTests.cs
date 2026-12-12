@@ -2823,6 +2823,7 @@ public sealed class WorldEngineAiTests
             RequiredId: null,
             Category: WorldPlayerBuildingCategory.Heal,
             UnitBranch: null,
+            IsSideshow: false,
             Level: 1,
             Cost: WorldResourceSet.Empty,
             UnitIds: []);
@@ -2884,6 +2885,7 @@ public sealed class WorldEngineAiTests
             RequiredId: null,
             Category: WorldPlayerBuildingCategory.Heal,
             UnitBranch: null,
+            IsSideshow: false,
             Level: 1,
             Cost: new WorldResourceSet(100, 0, 0, 0, 0, 0),
             UnitIds: []);
@@ -2940,6 +2942,7 @@ public sealed class WorldEngineAiTests
             RequiredId: null,
             Category: WorldPlayerBuildingCategory.Unit,
             UnitBranch: null,
+            IsSideshow: false,
             Level: 1,
             Cost: new WorldResourceSet(50, 0, 0, 0, 0, 0),
             UnitIds: []);
@@ -2950,6 +2953,7 @@ public sealed class WorldEngineAiTests
             RequiredId: null,
             Category: WorldPlayerBuildingCategory.Heal,
             UnitBranch: null,
+            IsSideshow: false,
             Level: 1,
             Cost: new WorldResourceSet(100, 0, 0, 0, 0, 0),
             UnitIds: []);

@@ -143,6 +143,7 @@ internal static partial class PlayerBuildingsCalculator
         return building.Id != other.Id &&
                building.UnitBranch is not null &&
                building.UnitBranch == other.UnitBranch &&
+               building.IsSideshow == other.IsSideshow &&
                building.Level == other.Level;
     }
 }

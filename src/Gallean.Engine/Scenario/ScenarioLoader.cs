@@ -116,7 +116,7 @@ public static class ScenarioLoader
         WorldMap worldMap =
             LoadMap(scenarioDb, scenarioId, scenarioInfo, definitions);
         ImmutableSortedDictionary<WorldPlayerId, WorldPlayer> players =
-            LoadPlayers(globalDb, scenarioDb, campaignDb, scenarioId, scenarioInfo, playerIds, globals, difficulty, configuration);
+            LoadPlayers(globalDb, scenarioDb, campaignDb, scenarioId, scenarioInfo, playerIds, definitions, globals, difficulty, configuration);
         WorldTurnInfo turnInfo =
             LoadTurnInfo(scenarioInfo, players);
         ImmutableSortedDictionary<WorldRelationId, WorldRelation> relations =
@@ -1425,6 +1425,7 @@ public static class ScenarioLoader
         Db.ScenarioId scenarioId,
         Db.ScenarioInfo scenarioInfo,
         IReadOnlyDictionary<Db.Id, WorldPlayerId> playerIds,
+        IGameDefinitionProvider definitions,
         GlobalVariables globals,
         WorldDifficulty difficulty,
         ScenarioConfiguration? configuration)
@@ -1453,9 +1454,9 @@ public static class ScenarioLoader
                 .Where(building => building.LordId == lordId)
                 .Where(building =>
                 {
-                    Db.Building definition = globalDb.Buildings[building.BuildingId];
+                    WorldPlayerBuildingDefinition definition = definitions.GetPlayerBuilding(new WorldPlayerBuildingDefinitionId(building.BuildingId));
 
-                    if (definition.Category == Db.BuildingType.Unit &&
+                    if (definition.Category == WorldPlayerBuildingCategory.Unit &&
                         definition.Level > scenarioInfo.MaxUnit)
                     {
                         return false;

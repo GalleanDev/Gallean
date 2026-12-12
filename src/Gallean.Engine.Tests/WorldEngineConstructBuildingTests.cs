@@ -20,6 +20,7 @@ public sealed class WorldEngineConstructBuildingTests
             RequiredId: null,
             Category: WorldPlayerBuildingCategory.Unit,
             UnitBranch: UnitBranch.Mage,
+            IsSideshow: false,
             Level: 1,
             Cost: new WorldResourceSet(100, 0, 0, 0, 0, 0),
             UnitIds: []);
@@ -31,6 +32,7 @@ public sealed class WorldEngineConstructBuildingTests
             RequiredId: mageLevel1Id,
             Category: WorldPlayerBuildingCategory.Unit,
             UnitBranch: UnitBranch.Mage,
+            IsSideshow: false,
             Level: 2,
             Cost: new WorldResourceSet(200, 0, 0, 0, 0, 0),
             UnitIds: []);
@@ -42,6 +44,7 @@ public sealed class WorldEngineConstructBuildingTests
             RequiredId: null,
             Category: WorldPlayerBuildingCategory.Unit,
             UnitBranch: UnitBranch.Fighter,
+            IsSideshow: false,
             Level: 2,
             Cost: new WorldResourceSet(200, 0, 0, 0, 0, 0),
             UnitIds: []);
@@ -178,6 +181,7 @@ public sealed class WorldEngineConstructBuildingTests
             RequiredId: null,
             Category: WorldPlayerBuildingCategory.Unit,
             UnitBranch: UnitBranch.Mage,
+            IsSideshow: false,
             Level: 1,
             Cost: WorldResourceSet.Empty,
             UnitIds: []);
@@ -226,6 +230,7 @@ public sealed class WorldEngineConstructBuildingTests
             RequiredId: null,
             Category: WorldPlayerBuildingCategory.Unit,
             UnitBranch: UnitBranch.Mage,
+            IsSideshow: false,
             Level: 2,
             Cost: WorldResourceSet.Empty,
             UnitIds: []);
@@ -237,6 +242,7 @@ public sealed class WorldEngineConstructBuildingTests
             RequiredId: null,
             Category: WorldPlayerBuildingCategory.Unit,
             UnitBranch: UnitBranch.Mage,
+            IsSideshow: false,
             Level: 2,
             Cost: WorldResourceSet.Empty,
             UnitIds: []);
@@ -286,6 +292,7 @@ public sealed class WorldEngineConstructBuildingTests
             RequiredId: null,
             Category: WorldPlayerBuildingCategory.Unit,
             UnitBranch: UnitBranch.Special,
+            IsSideshow: false,
             Level: 3,
             Cost: WorldResourceSet.Empty,
             UnitIds: []);
@@ -296,7 +303,8 @@ public sealed class WorldEngineConstructBuildingTests
             DescriptionTextId: new GlobalTextId("description"),
             RequiredId: null,
             Category: WorldPlayerBuildingCategory.Unit,
-            UnitBranch: UnitBranch.Sideshow,
+            UnitBranch: null,
+            IsSideshow: true,
             Level: 3,
             Cost: WorldResourceSet.Empty,
             UnitIds: []);
@@ -345,6 +353,7 @@ public sealed class WorldEngineConstructBuildingTests
             RequiredId: null,
             Category: WorldPlayerBuildingCategory.Unit,
             UnitBranch: UnitBranch.Mage,
+            IsSideshow: false,
             Level: 1,
             Cost: new WorldResourceSet(100, 0, 0, 0, 0, 0),
             UnitIds: []);
@@ -393,6 +402,7 @@ public sealed class WorldEngineConstructBuildingTests
             RequiredId: null,
             Category: WorldPlayerBuildingCategory.Unit,
             UnitBranch: UnitBranch.Mage,
+            IsSideshow: false,
             Level: 1,
             Cost: WorldResourceSet.Empty,
             UnitIds: []);
@@ -404,6 +414,7 @@ public sealed class WorldEngineConstructBuildingTests
             RequiredId: prerequisiteId,
             Category: WorldPlayerBuildingCategory.Unit,
             UnitBranch: UnitBranch.Mage,
+            IsSideshow: false,
             Level: 2,
             Cost: WorldResourceSet.Empty,
             UnitIds: []);
@@ -454,6 +465,7 @@ public sealed class WorldEngineConstructBuildingTests
             RequiredId: null,
             Category: WorldPlayerBuildingCategory.Unit,
             UnitBranch: UnitBranch.Fighter,
+            IsSideshow: false,
             Level: 2,
             Cost: WorldResourceSet.Empty,
             UnitIds: []);
@@ -465,6 +477,7 @@ public sealed class WorldEngineConstructBuildingTests
             RequiredId: null,
             Category: WorldPlayerBuildingCategory.Unit,
             UnitBranch: UnitBranch.Fighter,
+            IsSideshow: false,
             Level: 2,
             Cost: WorldResourceSet.Empty,
             UnitIds: []);
@@ -476,6 +489,7 @@ public sealed class WorldEngineConstructBuildingTests
             RequiredId: prerequisiteId,
             Category: WorldPlayerBuildingCategory.Unit,
             UnitBranch: UnitBranch.Fighter,
+            IsSideshow: false,
             Level: 3,
             Cost: WorldResourceSet.Empty,
             UnitIds: []);
@@ -526,6 +540,7 @@ public sealed class WorldEngineConstructBuildingTests
             RequiredId: null,
             Category: WorldPlayerBuildingCategory.Unit,
             UnitBranch: UnitBranch.Mage,
+            IsSideshow: false,
             Level: 1,
             Cost: new WorldResourceSet(100, 0, 0, 0, 0, 0),
             UnitIds: []);
@@ -537,6 +552,7 @@ public sealed class WorldEngineConstructBuildingTests
             RequiredId: prerequisiteId,
             Category: WorldPlayerBuildingCategory.Unit,
             UnitBranch: UnitBranch.Mage,
+            IsSideshow: false,
             Level: 2,
             Cost: new WorldResourceSet(100, 0, 0, 0, 0, 0),
             UnitIds: []);

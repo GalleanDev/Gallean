@@ -20,6 +20,7 @@ public sealed class WorldEngineLordBuildingTests
             RequiredId: null,
             Category: WorldPlayerBuildingCategory.Guild,
             UnitBranch: null,
+            IsSideshow: false,
             Level: 1,
             Cost: new WorldResourceSet(150, 0, 0, 0, 0, 0),
             UnitIds: []);
@@ -31,6 +32,7 @@ public sealed class WorldEngineLordBuildingTests
             RequiredId: null,
             Category: WorldPlayerBuildingCategory.Spell,
             UnitBranch: null,
+            IsSideshow: false,
             Level: 1,
             Cost: new WorldResourceSet(150, 0, 0, 0, 0, 0),
             UnitIds: []);
@@ -42,6 +44,7 @@ public sealed class WorldEngineLordBuildingTests
             RequiredId: null,
             Category: WorldPlayerBuildingCategory.Heal,
             UnitBranch: null,
+            IsSideshow: false,
             Level: 1,
             Cost: new WorldResourceSet(300, 0, 0, 0, 0, 0),
             UnitIds: []);
@@ -112,6 +115,7 @@ public sealed class WorldEngineLordBuildingTests
             RequiredId: null,
             Category: WorldPlayerBuildingCategory.Guild,
             UnitBranch: null,
+            IsSideshow: false,
             Level: 1,
             Cost: new WorldResourceSet(150, 0, 0, 0, 0, 0),
             UnitIds: []);
@@ -123,6 +127,7 @@ public sealed class WorldEngineLordBuildingTests
             RequiredId: null,
             Category: WorldPlayerBuildingCategory.Spell,
             UnitBranch: null,
+            IsSideshow: false,
             Level: 1,
             Cost: new WorldResourceSet(150, 0, 0, 0, 0, 0),
             UnitIds: []);
@@ -134,6 +139,7 @@ public sealed class WorldEngineLordBuildingTests
             RequiredId: null,
             Category: WorldPlayerBuildingCategory.Heal,
             UnitBranch: null,
+            IsSideshow: false,
             Level: 1,
             Cost: new WorldResourceSet(300, 0, 0, 0, 0, 0),
             UnitIds: []);
@@ -204,6 +210,7 @@ public sealed class WorldEngineLordBuildingTests
             RequiredId: null,
             Category: WorldPlayerBuildingCategory.Guild,
             UnitBranch: null,
+            IsSideshow: false,
             Level: 1,
             Cost: new WorldResourceSet(150, 0, 0, 0, 0, 0),
             UnitIds: []);
@@ -215,6 +222,7 @@ public sealed class WorldEngineLordBuildingTests
             RequiredId: null,
             Category: WorldPlayerBuildingCategory.Spell,
             UnitBranch: null,
+            IsSideshow: false,
             Level: 1,
             Cost: new WorldResourceSet(150, 0, 0, 0, 0, 0),
             UnitIds: []);
@@ -226,6 +234,7 @@ public sealed class WorldEngineLordBuildingTests
             RequiredId: null,
             Category: WorldPlayerBuildingCategory.Heal,
             UnitBranch: null,
+            IsSideshow: false,
             Level: 1,
             Cost: new WorldResourceSet(300, 0, 0, 0, 0, 0),
             UnitIds: []);
@@ -295,6 +304,7 @@ public sealed class WorldEngineLordBuildingTests
             RequiredId: null,
             Category: WorldPlayerBuildingCategory.Guild,
             UnitBranch: null,
+            IsSideshow: false,
             Level: 1,
             Cost: new WorldResourceSet(150, 0, 0, 0, 0, 0),
             UnitIds: []);
@@ -306,6 +316,7 @@ public sealed class WorldEngineLordBuildingTests
             RequiredId: null,
             Category: WorldPlayerBuildingCategory.Heal,
             UnitBranch: null,
+            IsSideshow: false,
             Level: 1,
             Cost: new WorldResourceSet(300, 0, 0, 0, 0, 0),
             UnitIds: []);
@@ -378,6 +389,7 @@ public sealed class WorldEngineLordBuildingTests
             RequiredId: null,
             Category: WorldPlayerBuildingCategory.Spell,
             UnitBranch: null,
+            IsSideshow: false,
             Level: 1,
             Cost: new WorldResourceSet(150, 0, 0, 0, 0, 0),
             UnitIds: []);
@@ -389,6 +401,7 @@ public sealed class WorldEngineLordBuildingTests
             RequiredId: null,
             Category: WorldPlayerBuildingCategory.Heal,
             UnitBranch: null,
+            IsSideshow: false,
             Level: 1,
             Cost: new WorldResourceSet(300, 0, 0, 0, 0, 0),
             UnitIds: []);
@@ -465,6 +478,7 @@ public sealed class WorldEngineLordBuildingTests
             RequiredId: null,
             Category: WorldPlayerBuildingCategory.Heal,
             UnitBranch: null,
+            IsSideshow: false,
             Level: 1,
             Cost: new WorldResourceSet(300, 0, 0, 0, 0, 0),
             UnitIds: []);

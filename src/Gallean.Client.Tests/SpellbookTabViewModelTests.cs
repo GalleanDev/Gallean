@@ -80,6 +80,7 @@ public sealed class SpellbookTabViewModelTests
             RequiredId: null,
             Category: WorldPlayerBuildingCategory.Spell,
             UnitBranch: null,
+            IsSideshow: false,
             Level: 2,
             Cost: WorldResourceSet.Empty,
             UnitIds: []);
@@ -235,6 +236,7 @@ public sealed class SpellbookTabViewModelTests
             RequiredId: null,
             Category: WorldPlayerBuildingCategory.Spell,
             UnitBranch: null,
+            IsSideshow: false,
             Level: 1,
             Cost: new WorldResourceSet(200, 0, 0, 0, 0, 0),
             UnitIds: []);
@@ -877,6 +879,7 @@ public sealed class SpellbookTabViewModelTests
             RequiredId: null,
             Category: WorldPlayerBuildingCategory.Spell,
             UnitBranch: null,
+            IsSideshow: false,
             Level: 2,
             Cost: WorldResourceSet.Empty,
             UnitIds: []);
@@ -947,6 +950,7 @@ public sealed class SpellbookTabViewModelTests
             RequiredId: null,
             Category: WorldPlayerBuildingCategory.Spell,
             UnitBranch: null,
+            IsSideshow: false,
             Level: 2,
             Cost: WorldResourceSet.Empty,
             UnitIds: []);
@@ -1068,6 +1072,7 @@ public sealed class SpellbookTabViewModelTests
             RequiredId: null,
             Category: WorldPlayerBuildingCategory.Spell,
             UnitBranch: null,
+            IsSideshow: false,
             Level: 1,
             Cost: new WorldResourceSet(200, 0, 0, 0, 0, 0),
             UnitIds: []);
@@ -1079,6 +1084,7 @@ public sealed class SpellbookTabViewModelTests
             RequiredId: null,
             Category: WorldPlayerBuildingCategory.Heal,
             UnitBranch: null,
+            IsSideshow: false,
             Level: 1,
             Cost: new WorldResourceSet(100, 0, 0, 0, 0, 0),
             UnitIds: []);
@@ -1127,6 +1133,7 @@ public sealed class SpellbookTabViewModelTests
             RequiredId: null,
             Category: WorldPlayerBuildingCategory.Spell,
             UnitBranch: null,
+            IsSideshow: false,
             Level: 1,
             Cost: WorldResourceSet.Empty,
             UnitIds: []);

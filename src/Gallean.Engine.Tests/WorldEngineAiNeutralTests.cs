@@ -26,6 +26,7 @@ public sealed class WorldEngineAiNeutralTests
             RequiredId: null,
             Category: WorldPlayerBuildingCategory.Guild,
             UnitBranch: null,
+            IsSideshow: false,
             Level: 1,
             Cost: WorldResourceSet.Empty,
             UnitIds: []);

@@ -263,6 +263,7 @@ internal static class TestHelpers
             RequiredId: null,
             Category: category,
             UnitBranch: null,
+            IsSideshow: false,
             Level: 1,
             Cost: WorldResourceSet.Empty,
             UnitIds: []);

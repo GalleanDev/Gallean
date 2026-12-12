@@ -12,7 +12,7 @@ public static partial class Db
         [property: JsonPropertyName("REQUIRED")] Id? RequiredId,
         [property: JsonPropertyName("COST")] ResourceSet Cost,
         [property: JsonPropertyName("LEVEL")] int Level,
-        [property: JsonPropertyName("CATEGORY")] BuildingType Category,
+        [property: JsonPropertyName("CATEGORY")] int Category,
         [property: JsonPropertyName("BRANCH")] UnitBranchType? Branch,
         [property: JsonPropertyName("PIC_1")] string? Picture1,
         [property: JsonPropertyName("FRAME_1")] int? Frame1,

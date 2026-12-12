@@ -548,14 +548,16 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
         foreach (Db.Building building in globalDb.Buildings.Values)
         {
             WorldPlayerBuildingDefinitionId id = new(building.BuildingId);
+            Db.BuildingCategory category = globalDb.BuildingCategories[building.Category];
 
             yield return new WorldPlayerBuildingDefinition(
                 id,
                 new GlobalTextId(building.NameText),
                 new GlobalTextId(building.DescriptionText),
                 ConvertOptionalId(building.RequiredId, static id => new WorldPlayerBuildingDefinitionId(id)),
-                ConvertBuildingType(building.Category),
-                ConvertUnitBranch(building.Branch),
+                ConvertBuildingCategory(category.Type),
+                ConvertBuildingBranch(globalDb, building),
+                IsSideshowBuilding(globalDb, building),
                 building.Level,
                 ConvertResourceSet(building.Cost),
                 [.. units[id]]);
@@ -1510,34 +1512,85 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
         };
     }
 
-    private static WorldPlayerBuildingCategory ConvertBuildingType(Db.BuildingType category)
+    private static WorldPlayerBuildingCategory ConvertBuildingCategory(Db.BuildingType type)
     {
-        return category switch
+        return type switch
         {
             Db.BuildingType.Guild => WorldPlayerBuildingCategory.Guild,
             Db.BuildingType.Heal => WorldPlayerBuildingCategory.Heal,
             Db.BuildingType.Magic => WorldPlayerBuildingCategory.Spell,
-            Db.BuildingType.Unit => WorldPlayerBuildingCategory.Unit
+            Db.BuildingType.Unit => WorldPlayerBuildingCategory.Unit,
+            Db.BuildingType.Fighter => WorldPlayerBuildingCategory.Unit,
+            Db.BuildingType.Mage => WorldPlayerBuildingCategory.Unit,
+            Db.BuildingType.Archer => WorldPlayerBuildingCategory.Unit,
+            Db.BuildingType.Special => WorldPlayerBuildingCategory.Unit,
+            Db.BuildingType.Custom => WorldPlayerBuildingCategory.Unit
         };
     }
 
-    private static UnitBranch? ConvertUnitBranch(Db.UnitBranchType? branch)
+    private static UnitBranch? ConvertBuildingBranch(GlobalDatabase globalDb, Db.Building building)
     {
-        if (branch is null)
-        {
-            return null;
-        }
+        Db.BuildingCategory category = globalDb.BuildingCategories[building.Category];
 
-        return branch.Value switch
+        return category.Type switch
+        {
+            Db.BuildingType.Guild => null,
+            Db.BuildingType.Heal => null,
+            Db.BuildingType.Magic => null,
+            Db.BuildingType.Unit => ConvertUnitBuildingBranch(globalDb, building),
+            Db.BuildingType.Fighter => UnitBranch.Fighter,
+            Db.BuildingType.Mage => UnitBranch.Mage,
+            Db.BuildingType.Archer => UnitBranch.Ranger,
+            Db.BuildingType.Special => UnitBranch.Special,
+            Db.BuildingType.Custom => null
+        };
+    }
+
+    private static UnitBranch? ConvertUnitBuildingBranch(GlobalDatabase globalDb, Db.Building building)
+    {
+        Db.UnitBranchType branch = RequiredField(building.Branch);
+
+        return branch switch
         {
             Db.UnitBranchType.Fighter => UnitBranch.Fighter,
             Db.UnitBranchType.Mage => UnitBranch.Mage,
             Db.UnitBranchType.Archer => UnitBranch.Ranger,
             Db.UnitBranchType.Special => UnitBranch.Special,
-            Db.UnitBranchType.Sideshow => UnitBranch.Sideshow,
-            Db.UnitBranchType.Hero => UnitBranch.Leader,
-            Db.UnitBranchType.Noble => UnitBranch.Leader,
-            Db.UnitBranchType.Summon => UnitBranch.Special
+            Db.UnitBranchType.Sideshow => ConvertSideshowBuildingBranch(globalDb, building),
+            Db.UnitBranchType.Hero or Db.UnitBranchType.Noble or Db.UnitBranchType.Summon =>
+                throw new InvalidDataException($"Building '{building.BuildingId}' has an unexpected branch value '{branch}'.")
+        };
+    }
+
+    private static UnitBranch? ConvertSideshowBuildingBranch(GlobalDatabase globalDb, Db.Building building)
+    {
+        if (building.RequiredId is null)
+        {
+            return null;
+        }
+        else
+        {
+            Db.Building required = globalDb.Buildings[building.RequiredId.Value];
+
+            return ConvertBuildingBranch(globalDb, required);
+        }
+    }
+
+    private static bool IsSideshowBuilding(GlobalDatabase globalDb, Db.Building building)
+    {
+        Db.BuildingCategory category = globalDb.BuildingCategories[building.Category];
+
+        return category.Type switch
+        {
+            Db.BuildingType.Guild => false,
+            Db.BuildingType.Heal => false,
+            Db.BuildingType.Magic => false,
+            Db.BuildingType.Unit => building.Branch == Db.UnitBranchType.Sideshow,
+            Db.BuildingType.Fighter => true,
+            Db.BuildingType.Mage => true,
+            Db.BuildingType.Archer => true,
+            Db.BuildingType.Special => true,
+            Db.BuildingType.Custom => true
         };
     }
 

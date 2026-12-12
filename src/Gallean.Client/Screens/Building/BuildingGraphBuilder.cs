@@ -199,39 +199,30 @@ internal sealed class BuildingGraphBuilder(
         return false;
     }
 
+    private static BuildingBranchType? ConvertBranch(UnitBranch? branch)
+    {
+        return branch switch
+        {
+            UnitBranch.Fighter => BuildingBranchType.Fighter,
+            UnitBranch.Ranger => BuildingBranchType.Ranger,
+            UnitBranch.Mage => BuildingBranchType.Mage,
+            UnitBranch.Special => BuildingBranchType.Special,
+            UnitBranch.Sideshow => null,
+            UnitBranch.Leader => null,
+            null => null
+        };
+    }
+
     private IReadOnlyDictionary<WorldPlayerBuildingDefinitionId, BuildingBranchType?> ResolveBranches()
     {
         Dictionary<WorldPlayerBuildingDefinitionId, BuildingBranchType?> branches = [];
 
         foreach (WorldPlayerBuildingDefinition building in available)
         {
-            branches.Add(building.Id, ResolveBranch(building));
+            branches.Add(building.Id, ConvertBranch(building.UnitBranch));
         }
 
         return branches;
-    }
-
-    private BuildingBranchType? ResolveBranch(WorldPlayerBuildingDefinition building)
-    {
-        if (IsSideshow(building) && building.RequiredId is not null)
-        {
-            WorldPlayerBuildingDefinition prerequisite = definitions.GetPlayerBuilding(building.RequiredId.Value);
-
-            return ResolveBranch(prerequisite);
-        }
-        else
-        {
-            return building.UnitBranch switch
-            {
-                UnitBranch.Fighter => BuildingBranchType.Fighter,
-                UnitBranch.Ranger => BuildingBranchType.Ranger,
-                UnitBranch.Mage => BuildingBranchType.Mage,
-                UnitBranch.Special => BuildingBranchType.Special,
-                UnitBranch.Sideshow => null,
-                UnitBranch.Leader => null,
-                null => null
-            };
-        }
     }
 
     private List<int> CollectLevels(IReadOnlyDictionary<WorldPlayerBuildingDefinitionId, BuildingBranchType?> branches)
@@ -579,16 +570,11 @@ internal sealed class BuildingGraphBuilder(
             UnitDetailsViewModel.CreateFromWorld(unit, null, definitions, texts, stats));
     }
 
-    private static bool IsSideshow(WorldPlayerBuildingDefinition building)
-    {
-        return building.UnitBranch is UnitBranch.Sideshow or UnitBranch.Leader;
-    }
-
     private static int CompareBuildings(WorldPlayerBuildingDefinition left, WorldPlayerBuildingDefinition right)
     {
         int rv;
 
-        rv = IsSideshow(left).CompareTo(IsSideshow(right));
+        rv = left.IsSideshow.CompareTo(right.IsSideshow);
         if (rv != 0)
         {
             return rv;

@@ -24,6 +24,7 @@ public sealed class BuildingTabViewModelTests
             RequiredId: requiredId,
             Category: WorldPlayerBuildingCategory.Unit,
             UnitBranch: unitBranch,
+            IsSideshow: false,
             Level: level,
             Cost: cost,
             UnitIds: unitIds);
@@ -251,7 +252,7 @@ public sealed class BuildingTabViewModelTests
             .WithDefinition(BuildingDefinition(tortureChamberId, "Torture Chamber", dungeonId, UnitBranch.Fighter, 3, cost, []))
             .WithDefinition(BuildingDefinition(magistrateId, "Magistrate", tortureChamberId, UnitBranch.Fighter, 4, cost, []))
             .WithDefinition(BuildingDefinition(libraryId, "Library", null, UnitBranch.Mage, 2, cost, [mage.Id]))
-            .WithDefinition(BuildingDefinition(ruinedTempleId, "Ruined Temple", libraryId, UnitBranch.Sideshow, 3, cost, [titan.Id]))
+            .WithDefinition(BuildingDefinition(ruinedTempleId, "Ruined Temple", libraryId, UnitBranch.Mage, 3, cost, [titan.Id]) with { IsSideshow = true })
             .WithDefinition(BuildingDefinition(templeId, "Temple", null, null, 2, cost, []))
             .WithDefinition(squire)
             .WithDefinition(knight)
@@ -742,5 +743,75 @@ public sealed class BuildingTabViewModelTests
                 Building: new CapitalBuildingViewModel(new AssetSpriteKey.BuildingIcon(hallId) { ModId = null }, "Hall", "description", []),
                 IsConstructed: false)
         ]));
+    }
+
+    [Test]
+    public void RootSideshowTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(1, 1);
+        WorldResourceSet cost = new(100, 0, 0, 0, 0, 0);
+        WorldPlayerBuildingDefinitionId libraryId = new("bb12");
+        WorldPlayerBuildingDefinitionId oldTempleId = new("bb22");
+        WorldPlayerBuildingDefinitionId trainingGroundId = new("bb84");
+
+        UnitDefinition apprentice = TestHelpers.SimpleUnitDefinition("Apprentice", maxHitpoints: 35, initiative: 40, damage: 15) with
+        {
+            NameTextId = new GlobalTextId("Apprentice")
+        };
+
+        UnitDefinition mage = TestHelpers.SimpleUnitDefinition("Mage", maxHitpoints: 65, initiative: 40, damage: 30) with
+        {
+            NameTextId = new GlobalTextId("Mage"),
+            PreviousUnitId = apprentice.Id
+        };
+
+        UnitDefinition titan = TestHelpers.SimpleUnitDefinition("Titan", maxHitpoints: 300, initiative: 40, damage: 75) with
+        {
+            NameTextId = new GlobalTextId("Titan"),
+            RequiredBuildingId = oldTempleId
+        };
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Human, map) with
+        {
+            Resources = new WorldResourceSet(5000, 0, 0, 0, 0, 0),
+            Buildings = new WorldPlayerBuildings([libraryId, oldTempleId, trainingGroundId], [])
+        };
+
+        (GameSession session, _) = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior) with
+            {
+                BuildingIds = [libraryId, oldTempleId, trainingGroundId]
+            })
+            .WithPlayer(player)
+            .WithDefinition(BuildingDefinition(libraryId, "Library", null, UnitBranch.Mage, 2, cost, [mage.Id]))
+            .WithDefinition(BuildingDefinition(oldTempleId, "Old Temple", null, UnitBranch.Mage, 2, cost, [titan.Id]) with { IsSideshow = true })
+            .WithDefinition(BuildingDefinition(trainingGroundId, "Training Ground", null, null, 2, cost, []) with { IsSideshow = true })
+            .WithDefinition(apprentice)
+            .WithDefinition(mage)
+            .WithDefinition(titan)
+            .BuildSession();
+
+        session.World.DispatchCommand(new WorldStartGameCommand());
+
+        GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
+        GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
+        ManagementScreenViewModel management = new(gameModel, gameViewModel, ScreenMusic.Keep, null, owner => [new BuildingTabViewModel(gameModel, gameViewModel, owner)]);
+        BuildingTabViewModel screen = Assert.IsOfType<BuildingTabViewModel>(management.Tabs[0]);
+
+        Assert.That(
+            FormatGraph(screen),
+            Is.EqualTo([
+                "hub 1.70x1.90 size 0.00 projection 0.80 | extent 4.50x3.72",
+                "legend Mage: Mages Spellbook",
+                "ring Tier 1 2.65",
+                "ring Tier 2 3.90",
+                "Common (0.00, 0.00): Training Ground | constructible |  | 100 gold",
+                "Mage root (-1.77, 1.58): Apprentice | built | Apprentice | 0 gold",
+                "Mage (-1.52, 2.87): Library | constructible | Mage | 100 gold",
+                "Mage (-3.41, 1.51): Old Temple | constructible | Titan | 100 gold",
+                "Apprentice -> Library | Upgrade",
+                "Apprentice -> Old Temple | Requirement"
+            ]));
     }
 }

@@ -609,6 +609,7 @@ public sealed class CityTabViewModelTests
             RequiredId: null,
             Category: WorldPlayerBuildingCategory.Unit,
             UnitBranch: UnitBranch.Fighter,
+            IsSideshow: false,
             Level: 1,
             Cost: new WorldResourceSet(100, 0, 0, 0, 0, 0),
             UnitIds: []);
@@ -1150,6 +1151,7 @@ public sealed class CityTabViewModelTests
             RequiredId: null,
             Category: WorldPlayerBuildingCategory.Guild,
             UnitBranch: null,
+            IsSideshow: false,
             Level: 1,
             Cost: WorldResourceSet.Empty,
             UnitIds: []);
@@ -1160,6 +1162,7 @@ public sealed class CityTabViewModelTests
             RequiredId: null,
             Category: WorldPlayerBuildingCategory.Guild,
             UnitBranch: null,
+            IsSideshow: false,
             Level: 1,
             Cost: WorldResourceSet.Empty,
             UnitIds: [soldierDefinition.Id]);
@@ -1495,6 +1498,7 @@ public sealed class CityTabViewModelTests
             RequiredId: null,
             Category: WorldPlayerBuildingCategory.Heal,
             UnitBranch: null,
+            IsSideshow: false,
             Level: 1,
             Cost: WorldResourceSet.Empty,
             UnitIds: []);
@@ -2569,6 +2573,7 @@ public sealed class CityTabViewModelTests
             RequiredId: null,
             Category: WorldPlayerBuildingCategory.Heal,
             UnitBranch: null,
+            IsSideshow: false,
             Level: 1,
             Cost: WorldResourceSet.Empty,
             UnitIds: []);

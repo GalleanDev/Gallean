@@ -10,6 +10,7 @@ public sealed record WorldPlayerBuildingDefinition(
     WorldPlayerBuildingDefinitionId? RequiredId,
     WorldPlayerBuildingCategory Category,
     UnitBranch? UnitBranch,
+    bool IsSideshow,
     int Level,
     WorldResourceSet Cost,
     ImmutableArray<UnitDefinitionId> UnitIds)
@@ -32,6 +33,7 @@ public sealed record WorldPlayerBuildingDefinition(
                RequiredId == other.RequiredId &&
                Category == other.Category &&
                UnitBranch == other.UnitBranch &&
+               IsSideshow == other.IsSideshow &&
                Level == other.Level &&
                Cost == other.Cost &&
                UnitIds.SequenceEqual(other.UnitIds);
@@ -47,6 +49,7 @@ public sealed record WorldPlayerBuildingDefinition(
         hash.Add(RequiredId);
         hash.Add(Category);
         hash.Add(UnitBranch);
+        hash.Add(IsSideshow);
         hash.Add(Level);
         hash.Add(Cost);
         hash.AddSequence(UnitIds);

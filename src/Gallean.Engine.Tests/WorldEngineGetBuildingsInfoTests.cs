@@ -80,4 +80,38 @@ public sealed class WorldEngineGetBuildingsInfoTests
 
         engine.CheckCommandError(new WorldGetBuildingsInfoCommand(new WorldPlayerId(2)), WorldCommandError.NotPlayerTurn);
     }
+
+    [Test]
+    public void SideshowTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(1, 1);
+        WorldPlayerBuildingDefinitionId stableId = new("Stable");
+        WorldPlayerBuildingDefinitionId dungeonId = new("Dungeon");
+        WorldPlayerBuildingDefinitionId trainingGroundId = new("TrainingGround");
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Human, map) with
+        {
+            Resources = new WorldResourceSet(Gold: 500, DeathMana: 0, RuneMana: 0, LifeMana: 0, InfernalMana: 0, GroveMana: 0),
+            Buildings = new WorldPlayerBuildings([stableId, dungeonId, trainingGroundId], [stableId])
+        };
+
+        WorldEngine engine = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithDefinition(BuildingDefinition(stableId, null, UnitBranch.Fighter, 2))
+            .WithDefinition(BuildingDefinition(dungeonId, null, UnitBranch.Fighter, 2))
+            .WithDefinition(BuildingDefinition(trainingGroundId, null, UnitBranch.Fighter, 2) with { IsSideshow = true })
+            .WithPlayer(player)
+            .Build();
+
+        WorldGetBuildingsInfoCommand.Result result = engine.CheckCommand(
+            new WorldGetBuildingsInfoCommand(player.Id),
+            []);
+
+        Assert.That(result, Is.EqualTo(new WorldGetBuildingsInfoCommand.Result([
+            new WorldGetBuildingsInfoCommand.Building(dungeonId, WorldCommandError.BuildingBranchLocked, []),
+            new WorldGetBuildingsInfoCommand.Building(stableId, WorldCommandError.BuildingAlreadyExists, []),
+            new WorldGetBuildingsInfoCommand.Building(trainingGroundId, null, [])
+        ])));
+    }
 }

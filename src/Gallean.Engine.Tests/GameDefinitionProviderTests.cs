@@ -1128,6 +1128,7 @@ public sealed class GameDefinitionProviderTests
             RequiredId: null,
             Category: WorldPlayerBuildingCategory.Unit,
             UnitBranch: UnitBranch.Fighter,
+            IsSideshow: false,
             Level: 2,
             Cost: new WorldResourceSet(200, 0, 0, 0, 0, 0),
             UnitIds: [new UnitDefinitionId("g000uu0002")]
@@ -1148,6 +1149,7 @@ public sealed class GameDefinitionProviderTests
             RequiredId: null,
             Category: WorldPlayerBuildingCategory.Guild,
             UnitBranch: null,
+            IsSideshow: false,
             Level: 2,
             Cost: new WorldResourceSet(150, 0, 0, 0, 0, 0),
             UnitIds: []
@@ -1168,6 +1170,7 @@ public sealed class GameDefinitionProviderTests
             RequiredId: null,
             Category: WorldPlayerBuildingCategory.Spell,
             UnitBranch: null,
+            IsSideshow: false,
             Level: 2,
             Cost: new WorldResourceSet(150, 0, 0, 0, 0, 0),
             UnitIds: []
@@ -1199,7 +1202,8 @@ public sealed class GameDefinitionProviderTests
             DescriptionTextId: new GlobalTextId("x000tg1122"),
             RequiredId: new WorldPlayerBuildingDefinitionId("g000bb0012"),
             Category: WorldPlayerBuildingCategory.Unit,
-            UnitBranch: UnitBranch.Sideshow,
+            UnitBranch: UnitBranch.Mage,
+            IsSideshow: true,
             Level: 3,
             Cost: new WorldResourceSet(750, 0, 0, 0, 0, 0),
             UnitIds: [new UnitDefinitionId("g000uu0018")]
@@ -1928,5 +1932,33 @@ public sealed class GameDefinitionProviderTests
         };
 
         Assert.That(() => new GameDefinitionProvider(globalDb, modId: null), Throws.InstanceOf<InvalidDataException>());
+    }
+
+    [Test]
+    public void BuildingCategoryTest()
+    {
+        GlobalDatabase commonDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
+
+        Db.Id buildingId = new("g000bb0001");
+
+        GlobalDatabase globalDb = commonDb with
+        {
+            BuildingCategories = new Dictionary<int, Db.BuildingCategory>(commonDb.BuildingCategories)
+            {
+                [5] = new Db.BuildingCategory(5, Db.BuildingType.Mage)
+            },
+            Buildings = new Dictionary<Db.Id, Db.Building>(commonDb.Buildings)
+            {
+                [buildingId] = commonDb.Buildings[buildingId] with { Category = 5 }
+            }
+        };
+
+        GameDefinitionProvider provider = new(globalDb, modId: null);
+
+        WorldPlayerBuildingDefinition building = provider.GetPlayerBuilding(new WorldPlayerBuildingDefinitionId("g000bb0001"));
+
+        Assert.That(building.Category, Is.EqualTo(WorldPlayerBuildingCategory.Unit));
+        Assert.That(building.UnitBranch, Is.EqualTo(UnitBranch.Mage));
+        Assert.That(building.IsSideshow, Is.True);
     }
 }
