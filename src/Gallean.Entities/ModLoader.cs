@@ -2,7 +2,7 @@ namespace Gallean.Entities;
 
 public static class ModLoader
 {
-    private const string ModsDirectoryName = "Mod";
+    private const string ModsDirectoryName = "Mods";
 
     public static IReadOnlyList<Db.ModId> LoadModIds(string archivePath)
     {
