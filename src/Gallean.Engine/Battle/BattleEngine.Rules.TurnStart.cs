@@ -95,7 +95,7 @@ internal partial class BattleEngine
             {
                 BattleUnitTurnType.Normal => true,
                 BattleUnitTurnType.SecondAttack => true,
-                BattleUnitTurnType.GrantedAttack => false,
+                BattleUnitTurnType.GrantedAttack => Context.Globals.EnableGiveAdditionalAttackToRetreating,
                 BattleUnitTurnType.Resumed => true,
                 BattleUnitTurnType.Doppelganger => true
             };

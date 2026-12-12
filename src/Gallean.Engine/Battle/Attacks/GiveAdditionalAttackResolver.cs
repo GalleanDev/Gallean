@@ -17,7 +17,7 @@ internal sealed class GiveAdditionalAttackResolver : BattleAbstractAttackResolve
             return BattleCommandError.CannotGiveAttackToSelf;
         }
 
-        if (target.IsRetreating())
+        if (target.IsRetreating() && !context.Globals.EnableGiveAdditionalAttackToRetreating)
         {
             return BattleCommandError.TargetIncorrect;
         }

@@ -417,4 +417,50 @@ public sealed class BattleEngineGiveAdditionalAttackTests
 
         Assert.That(engine.State, Is.EqualTo(expected));
     }
+
+    [Test]
+    public void EnableGiveAdditionalAttackToRetreatingTest()
+    {
+        UnitDefinition alchemistDefinition = AlchemistDefinition(UnitAttackReach.Any);
+        UnitDefinition allyDefinition = TestHelpers.SimpleUnitDefinition("ally", maxHitpoints: 100, initiative: 20, damage: 5);
+        UnitDefinition enemyDefinition = TestHelpers.SimpleUnitDefinition("enemy", maxHitpoints: 100, initiative: 40, damage: 5);
+
+        BattleUnit alchemist = TestHelpers.SimpleBattleUnit(new BattleUnitId(0), null, alchemistDefinition.Id, BattleSide.Attacker, hitpoints: 100);
+        BattleUnit ally = new(new BattleUnitId(1), null, allyDefinition.Id, BattleSide.Attacker, 100, 0, 0, 1, [], [new BattleRetreatStatusEffect(1)], null, [], null, false);
+        BattleUnit enemy = TestHelpers.SimpleBattleUnit(new BattleUnitId(2), null, enemyDefinition.Id, BattleSide.Defender, hitpoints: 100);
+
+        BattleEngine engine = new TestBattleEngineBuilder()
+            .WithGlobals(new GlobalVariables { EnableGiveAdditionalAttackToRetreating = true, BattleInitiativeVariance = 0, BattleDamageVariance = 0 })
+            .WithDefinition(alchemistDefinition)
+            .WithDefinition(allyDefinition)
+            .WithDefinition(enemyDefinition)
+            .WithAttacker(alchemist, GridPosition.FrontBottom)
+            .WithAttacker(ally, GridPosition.BackBottom)
+            .WithDefender(enemy, GridPosition.FrontBottom)
+            .Build();
+
+        engine.CheckCommand(new BattleAttackCommand(alchemist.Id, new BattleAttackUnitTarget(ally.Id)), [
+            new BattleUnitAttackEvent(alchemist.Id, new BattleAttackUnitTarget(ally.Id), [new UnitAttackDefinitionId("alchemist")]),
+            new BattleUnitAttackedEvent(alchemist.Id, ally.Id, new UnitAttackDefinitionId("alchemist")),
+            new BattleUnitAttackHitEvent(alchemist.Id, ally.Id, new UnitAttackDefinitionId("alchemist"), 0),
+            new BattleUnitAttackGrantedEvent(ally.Id),
+            new BattleUnitTurnEndingEvent(alchemist.Id),
+            new BattleUnitTurnEndedEvent(alchemist.Id),
+            new BattleUnitTurnStartedEvent(new BattleUnitTurn(ally.Id, BattleUnitTurnType.GrantedAttack)),
+            new BattleUnitRetreatedEvent(ally.Id),
+            new BattleUnitTurnEndingEvent(ally.Id),
+            new BattleUnitTurnEndedEvent(ally.Id),
+            new BattleUnitTurnStartedEvent(new BattleUnitTurn(enemy.Id, BattleUnitTurnType.Normal))
+        ]);
+
+        BattleState expected = engine.State
+                .WithUnit(ally with { StatusEffects = [new BattleRetreatedStatusEffect()] })
+            with
+            {
+                CurrentUnitTurn = new BattleUnitTurn(enemy.Id, BattleUnitTurnType.Normal),
+                TurnQueue = [new BattleUnitTurn(ally.Id, BattleUnitTurnType.Normal)]
+            };
+
+        Assert.That(engine.State, Is.EqualTo(expected));
+    }
 }

@@ -22,6 +22,7 @@ internal static class GlobalVariablesLoader
             DoppelgangerDefinitionLevelCategories = LoadDoppelgangerDefinitionLevelCategories(globals.DoppelgangerDefinitionLevelCategories, original.DoppelgangerDefinitionLevelCategories),
             DoppelgangerLevelInheritance = LoadLevelInheritance(globals.DoppelgangerLevelInheritance, original.DoppelgangerLevelInheritance),
             EnableDrainCriticalHit = globals.EnableDrainCriticalHit ?? original.EnableDrainCriticalHit,
+            EnableGiveAdditionalAttackToRetreating = globals.EnableGiveAdditionalAttackToRetreating ?? original.EnableGiveAdditionalAttackToRetreating,
             EnableScenarioBuildings = globals.EnableScenarioBuildings ?? original.EnableScenarioBuildings,
             ExperienceBonusWeaponMaster = globals.ExperienceBonusWeaponMaster ?? original.ExperienceBonusWeaponMaster,
             ItemSummonLevelInheritance = LoadLevelInheritance(globals.ItemSummonLevelInheritance, original.ItemSummonLevelInheritance),

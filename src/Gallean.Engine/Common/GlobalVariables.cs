@@ -101,6 +101,7 @@ public sealed record GlobalVariables
     internal int DrainHealPercent { get; init; } = 50;
     internal int DrainOverflowHealPercent { get; init; } = 50;
     internal bool EnableDrainCriticalHit { get; init; } = false;
+    internal bool EnableGiveAdditionalAttackToRetreating { get; init; } = false;
     internal bool EnableScenarioBuildings { get; init; } = false;
     internal int ExperienceBonusAiEasy { get; init; } = 0;
     internal int ExperienceBonusAiAverage { get; init; } = 25;
