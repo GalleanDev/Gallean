@@ -1,33 +1,49 @@
+using Avalonia.Media;
+using Avalonia.Skia;
 using SkiaSharp;
+using static Gallean.Client.WorldRenderContent;
+using static Gallean.Client.WorldRenderState;
 
 namespace Gallean.Client;
 
 internal sealed partial class WorldRenderContentProvider
 {
+    private sealed record MapGridContent(IReadOnlyList<MapGridLayer> Layers);
+
     private static class MapGrid
     {
         private const int TextureScale = 4;
         private const float LineWidth = 1.0f;
-        private const float ShadowOffset = 1.0f;
 
         private static readonly SKSamplingOptions Sampling = new(SKFilterMode.Linear, SKMipmapMode.Linear);
 
-        public static SKShader BuildShader()
+        public static MapGridContent Build(MapGridOverlay? overlay, SKShader mask)
+        {
+            List<MapGridLayer> layers = [];
+
+            if (overlay is not null)
+            {
+                foreach (MapGridArea area in overlay.Areas)
+                {
+                    using SKColorFilter tint = SKColorFilter.CreateBlendMode(area.Color.ToSKColor(), SKBlendMode.SrcIn);
+
+                    layers.Add(new MapGridLayer(BuildTileMesh(area.Tiles, 0), mask.WithColorFilter(tint)));
+                }
+            }
+
+            return new MapGridContent(layers);
+        }
+
+        public static SKShader BuildMask()
         {
             SKImageInfo info = new(WorldTransform.TileWidth * TextureScale, WorldTransform.TileHeight * TextureScale, SKColorType.Bgra8888, SKAlphaType.Premul);
             using SKSurface surface = SKSurface.Create(info);
             SKCanvas canvas = surface.Canvas;
             using SKPath outline = BuildOutline();
-            using SKPaint shadowPaint = SkiaHelpers.MakeAntialiasStrokePaint(Theme.World.MapGrid.ShadowColor, LineWidth);
-            using SKPaint linePaint = SkiaHelpers.MakeAntialiasStrokePaint(Theme.World.MapGrid.LineColor, LineWidth);
+            using SKPaint linePaint = SkiaHelpers.MakeAntialiasStrokePaint(Colors.White, LineWidth);
 
             canvas.Clear(SKColors.Transparent);
             canvas.Scale(TextureScale);
-
-            canvas.Save();
-            canvas.Translate(0, ShadowOffset);
-            canvas.DrawPath(outline, shadowPaint);
-            canvas.Restore();
 
             canvas.DrawPath(outline, linePaint);
 

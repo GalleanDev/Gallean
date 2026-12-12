@@ -13,7 +13,7 @@ internal sealed partial record WorldRenderState(
     IReadOnlyList<WorldRenderState.ObjectiveMarker> ObjectiveMarkers,
     IReadOnlyList<WorldRenderState.AmbientSound> AmbientSounds,
     IReadOnlyList<WorldRenderState.Cursor> Cursors,
-    bool MapGrid,
+    WorldRenderState.MapGridOverlay? MapGrid,
     WorldRenderState.ReachOverlay? Reach,
     WorldRenderState.HighlightOverlay Highlights,
     WorldRenderState.PathOverlay? SelectedPath,

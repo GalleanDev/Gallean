@@ -67,7 +67,7 @@ public sealed class WorldRenderContentProviderTests
             FogTiles: fogTiles,
             SelectedPath: null,
             Cursors: [],
-            MapGrid: false,
+            MapGrid: null,
             Reach: null,
             Highlights: new HighlightOverlay([]),
             Minimap: new MinimapState(side, side, [], []));

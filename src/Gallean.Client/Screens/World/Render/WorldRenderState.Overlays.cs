@@ -23,6 +23,62 @@ internal sealed partial record WorldRenderState
         Color OuterColor,
         string CostLabel);
 
+    public sealed record MapGridArea(Color Color, IReadOnlyList<WorldPosition> Tiles)
+    {
+        public bool Equals(MapGridArea? other)
+        {
+            if (other is null)
+            {
+                return false;
+            }
+
+            if (ReferenceEquals(this, other))
+            {
+                return true;
+            }
+
+            return Color == other.Color &&
+                   Tiles.SequenceEqual(other.Tiles);
+        }
+
+        public override int GetHashCode()
+        {
+            HashCode hash = new();
+
+            hash.Add(Color);
+            hash.AddSequence(Tiles);
+
+            return hash.ToHashCode();
+        }
+    }
+
+    public sealed record MapGridOverlay(IReadOnlyList<MapGridArea> Areas)
+    {
+        public bool Equals(MapGridOverlay? other)
+        {
+            if (other is null)
+            {
+                return false;
+            }
+
+            if (ReferenceEquals(this, other))
+            {
+                return true;
+            }
+
+            return Areas.SequenceEqual(other.Areas);
+        }
+
+        public override int GetHashCode()
+        {
+            HashCode hash = new();
+
+            hash.AddSequence(Areas);
+
+            return hash.ToHashCode();
+        }
+    }
+
     public sealed record ReachOverlay(IReadOnlyList<WorldPosition> Tiles)
     {
         public bool Equals(ReachOverlay? other)

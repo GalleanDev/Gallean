@@ -1322,7 +1322,7 @@ public sealed class WorldScreenViewModelTests
             ObjectiveMarkers: [], AmbientSounds: [],
             SelectedPath: null,
             Cursors: [],
-            MapGrid: false,
+            MapGrid: null,
             Reach: null,
             Highlights: new WorldRenderState.HighlightOverlay([]),
             Minimap: new MinimapState(
@@ -10897,11 +10897,11 @@ public sealed class WorldScreenViewModelTests
 
         WorldRenderState plain = BuildWorldState(world);
 
-        Assert.That(plain.MapGrid, Is.False);
+        Assert.That(plain.MapGrid, Is.Null);
 
         gameViewModel.UpdateSettings(GameSettings.Create(70, 70, false, 100, 5, 10, BattleSpeed.Normal, UiSize.Normal, true, MovementSpeed.Normal, null, null, BattlePosition.Left, true, true, true));
 
-        Assert.That(BuildWorldState(world), Is.EqualTo(plain with { MapGrid = true }));
+        Assert.That(BuildWorldState(world), Is.EqualTo(plain with { MapGrid = new WorldRenderState.MapGridOverlay([new WorldRenderState.MapGridArea(Theme.World.MapGrid.LightLineColor, [new WorldPosition(0, 0), new WorldPosition(1, 0), new WorldPosition(2, 0)])]) }));
 
         gameViewModel.UpdateSettings(GameSettings.Create(70, 70, false, 100, 5, 10, BattleSpeed.Normal, UiSize.Normal, true, MovementSpeed.Normal, null, null, BattlePosition.Left, true, true, false));
 

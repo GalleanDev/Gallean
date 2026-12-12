@@ -1043,8 +1043,8 @@
   <SolidColorBrush x:Key="WorldHighlightObjectBrush" Color="{x:Static local:Theme+World+Highlight.ObjectColor}" />
   <SolidColorBrush x:Key="WorldHighlightOwnedBrush" Color="{x:Static local:Theme+World+Highlight.OwnedColor}" />
 
-  <SolidColorBrush x:Key="WorldMapGridLineBrush" Color="{x:Static local:Theme+World+MapGrid.LineColor}" />
-  <SolidColorBrush x:Key="WorldMapGridShadowBrush" Color="{x:Static local:Theme+World+MapGrid.ShadowColor}" />
+  <SolidColorBrush x:Key="WorldMapGridLightLineBrush" Color="{x:Static local:Theme+World+MapGrid.LightLineColor}" />
+  <SolidColorBrush x:Key="WorldMapGridDarkLineBrush" Color="{x:Static local:Theme+World+MapGrid.DarkLineColor}" />
 
   <SolidColorBrush x:Key="WorldReachFillBrush" Color="{x:Static local:Theme+World+Reach.FillColor}" />
   <SolidColorBrush x:Key="WorldReachFeatherBrush" Color="{x:Static local:Theme+World+Reach.FeatherColor}" />
