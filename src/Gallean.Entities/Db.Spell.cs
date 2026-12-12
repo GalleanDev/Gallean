@@ -23,7 +23,7 @@ public static partial class Db
         [property: JsonPropertyName("HEAL_QTY")] int? HealQuantity,
         [property: JsonPropertyName("AI_CAT")] AiSpellType AiCategory,
         [property: JsonPropertyName("GROUND_CAT")] GroundType? GroundCategory,
-        [property: JsonPropertyName("CHNGTERCAT")] int? ChangeTerrainCategory,
+        [property: JsonPropertyName("CHNGTERCAT")] bool? ChangeTerrainCategory,
         [property: JsonPropertyName("QTY_WARDS")] int? QuantityWards,
         [property: JsonPropertyName("WARD1")] Id? Ward1,
         [property: JsonPropertyName("WARD2")] Id? Ward2,
