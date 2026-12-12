@@ -155,6 +155,9 @@ public sealed class GameDefinitionProviderTests
                 SummonUnitIds: [],
                 TransformUnitIds: [],
                 HasCriticalHit: false,
+                CriticalHitDamagePercent: null,
+                CriticalHitAccuracy: null,
+                DamageRatio: new UnitAttackDamageRatio.Additional(100),
                 AlternativeAttackId: null,
                 WardModifierIds: []),
             SecondaryAttack: new UnitAttackDefinition(
@@ -172,6 +175,9 @@ public sealed class GameDefinitionProviderTests
                 SummonUnitIds: [],
                 TransformUnitIds: [],
                 HasCriticalHit: false,
+                CriticalHitDamagePercent: null,
+                CriticalHitAccuracy: null,
+                DamageRatio: new UnitAttackDamageRatio.Additional(100),
                 AlternativeAttackId: null,
                 WardModifierIds: []),
             AttacksTwice: false,
@@ -224,6 +230,9 @@ public sealed class GameDefinitionProviderTests
             SummonUnitIds: [new UnitDefinitionId("g000uu6103")],
             TransformUnitIds: [],
             HasCriticalHit: false,
+            CriticalHitDamagePercent: null,
+            CriticalHitAccuracy: null,
+            DamageRatio: new UnitAttackDamageRatio.Additional(100),
             AlternativeAttackId: null,
             WardModifierIds: [])));
     }
@@ -259,6 +268,9 @@ public sealed class GameDefinitionProviderTests
             ],
             TransformUnitIds: [],
             HasCriticalHit: false,
+            CriticalHitDamagePercent: null,
+            CriticalHitAccuracy: null,
+            DamageRatio: new UnitAttackDamageRatio.Additional(100),
             AlternativeAttackId: null,
             WardModifierIds: [])));
     }
@@ -285,6 +297,9 @@ public sealed class GameDefinitionProviderTests
             SummonUnitIds: [],
             TransformUnitIds: [],
             HasCriticalHit: false,
+            CriticalHitDamagePercent: null,
+            CriticalHitAccuracy: null,
+            DamageRatio: new UnitAttackDamageRatio.Additional(100),
             AlternativeAttackId: null,
             WardModifierIds:
             [
@@ -317,6 +332,9 @@ public sealed class GameDefinitionProviderTests
             SummonUnitIds: [],
             TransformUnitIds: [],
             HasCriticalHit: true,
+            CriticalHitDamagePercent: null,
+            CriticalHitAccuracy: null,
+            DamageRatio: new UnitAttackDamageRatio.Additional(100),
             AlternativeAttackId: null,
             WardModifierIds: [])));
     }
@@ -343,6 +361,9 @@ public sealed class GameDefinitionProviderTests
             SummonUnitIds: [],
             TransformUnitIds: [new UnitDefinitionId("g000uu5034"), new UnitDefinitionId("g000uu6104")],
             HasCriticalHit: false,
+            CriticalHitDamagePercent: null,
+            CriticalHitAccuracy: null,
+            DamageRatio: new UnitAttackDamageRatio.Additional(100),
             AlternativeAttackId: null,
             WardModifierIds: [])));
     }
@@ -892,6 +913,9 @@ public sealed class GameDefinitionProviderTests
             SummonUnitIds: [],
             TransformUnitIds: [],
             HasCriticalHit: false,
+            CriticalHitDamagePercent: null,
+            CriticalHitAccuracy: null,
+            DamageRatio: new UnitAttackDamageRatio.Additional(100),
             AlternativeAttackId: null,
             WardModifierIds: [])));
     }
@@ -931,6 +955,9 @@ public sealed class GameDefinitionProviderTests
             SummonUnitIds: [new UnitDefinitionId("g000uu0001")],
             TransformUnitIds: [],
             HasCriticalHit: false,
+            CriticalHitDamagePercent: null,
+            CriticalHitAccuracy: null,
+            DamageRatio: new UnitAttackDamageRatio.Additional(100),
             AlternativeAttackId: null,
             WardModifierIds: [])));
     }
@@ -1025,6 +1052,9 @@ public sealed class GameDefinitionProviderTests
             SummonUnitIds: [],
             TransformUnitIds: [],
             HasCriticalHit: false,
+            CriticalHitDamagePercent: null,
+            CriticalHitAccuracy: null,
+            DamageRatio: new UnitAttackDamageRatio.Additional(100),
             AlternativeAttackId: null,
             WardModifierIds: [])));
     }
@@ -1829,6 +1859,9 @@ public sealed class GameDefinitionProviderTests
             SummonUnitIds: [],
             TransformUnitIds: [new UnitDefinitionId("g000uu0092")],
             HasCriticalHit: false,
+            CriticalHitDamagePercent: null,
+            CriticalHitAccuracy: null,
+            DamageRatio: new UnitAttackDamageRatio.Additional(100),
             AlternativeAttackId: null,
             WardModifierIds: [])));
     }
@@ -1960,5 +1993,169 @@ public sealed class GameDefinitionProviderTests
         Assert.That(building.Category, Is.EqualTo(WorldPlayerBuildingCategory.Unit));
         Assert.That(building.UnitBranch, Is.EqualTo(UnitBranch.Mage));
         Assert.That(building.IsSideshow, Is.True);
+    }
+
+    [Test]
+    public void AttackCriticalHitColumnsTest()
+    {
+        GlobalDatabase commonDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
+
+        Db.Id attackId = new("g000aa0069");
+
+        GlobalDatabase globalDb = commonDb with
+        {
+            Attacks = new Dictionary<Db.Id, Db.Attack>(commonDb.Attacks)
+            {
+                [attackId] = commonDb.Attacks[attackId] with { CritHit = true, CritDamage = 255, CritPower = 75 }
+            }
+        };
+
+        GameDefinitionProvider provider = new(globalDb, modId: null);
+
+        Assert.That(provider.GetAttack(new UnitAttackDefinitionId("g000aa0069")), Is.EqualTo(new UnitAttackDefinition(
+            Id: new UnitAttackDefinitionId("g000aa0069"),
+            NameTextId: new GlobalTextId("x000tg5069"),
+            Type: UnitAttackType.Damage,
+            Source: UnitAttackSource.Weapon,
+            Initiative: 50,
+            Accuracy: 80,
+            Reach: UnitAttackReach.Adjacent,
+            Damage: 60,
+            Heal: 0,
+            Level: 0,
+            IsInfinite: false,
+            SummonUnitIds: [],
+            TransformUnitIds: [],
+            HasCriticalHit: true,
+            CriticalHitDamagePercent: 255,
+            CriticalHitAccuracy: 75,
+            DamageRatio: new UnitAttackDamageRatio.Additional(100),
+            AlternativeAttackId: null,
+            WardModifierIds: [])));
+    }
+
+    [Test]
+    public void AttackDamageRatioColumnsTest()
+    {
+        GlobalDatabase commonDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
+
+        Db.Id additionalAttackId = new("g000aa0001");
+        Db.Id repeatAttackId = new("g000aa0002");
+        Db.Id splitAttackId = new("g000aa0069");
+
+        GlobalDatabase globalDb = commonDb with
+        {
+            Attacks = new Dictionary<Db.Id, Db.Attack>(commonDb.Attacks)
+            {
+                [additionalAttackId] = commonDb.Attacks[additionalAttackId] with { DamageRatio = 50 },
+                [repeatAttackId] = commonDb.Attacks[repeatAttackId] with { DamageRatio = 50, DamageRatioRepeat = true },
+                [splitAttackId] = commonDb.Attacks[splitAttackId] with { DamageSplit = true }
+            }
+        };
+
+        GameDefinitionProvider provider = new(globalDb, modId: null);
+
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(provider.GetAttack(new UnitAttackDefinitionId("g000aa0001")), Is.EqualTo(new UnitAttackDefinition(
+                Id: new UnitAttackDefinitionId("g000aa0001"),
+                NameTextId: new GlobalTextId("x000tg5001"),
+                Type: UnitAttackType.Damage,
+                Source: UnitAttackSource.Weapon,
+                Initiative: 50,
+                Accuracy: 80,
+                Reach: UnitAttackReach.Adjacent,
+                Damage: 25,
+                Heal: 0,
+                Level: 0,
+                IsInfinite: false,
+                SummonUnitIds: [],
+                TransformUnitIds: [],
+                HasCriticalHit: false,
+                CriticalHitDamagePercent: null,
+                CriticalHitAccuracy: null,
+                DamageRatio: new UnitAttackDamageRatio.Additional(50),
+                AlternativeAttackId: null,
+                WardModifierIds: [])));
+            Assert.That(provider.GetAttack(new UnitAttackDefinitionId("g000aa0002")), Is.EqualTo(new UnitAttackDefinition(
+                Id: new UnitAttackDefinitionId("g000aa0002"),
+                NameTextId: new GlobalTextId("x000tg5002"),
+                Type: UnitAttackType.Damage,
+                Source: UnitAttackSource.Weapon,
+                Initiative: 50,
+                Accuracy: 80,
+                Reach: UnitAttackReach.Adjacent,
+                Damage: 50,
+                Heal: 0,
+                Level: 0,
+                IsInfinite: false,
+                SummonUnitIds: [],
+                TransformUnitIds: [],
+                HasCriticalHit: false,
+                CriticalHitDamagePercent: null,
+                CriticalHitAccuracy: null,
+                DamageRatio: new UnitAttackDamageRatio.Repeat(50),
+                AlternativeAttackId: null,
+                WardModifierIds: [])));
+            Assert.That(provider.GetAttack(new UnitAttackDefinitionId("g000aa0069")), Is.EqualTo(new UnitAttackDefinition(
+                Id: new UnitAttackDefinitionId("g000aa0069"),
+                NameTextId: new GlobalTextId("x000tg5069"),
+                Type: UnitAttackType.Damage,
+                Source: UnitAttackSource.Weapon,
+                Initiative: 50,
+                Accuracy: 80,
+                Reach: UnitAttackReach.Adjacent,
+                Damage: 60,
+                Heal: 0,
+                Level: 0,
+                IsInfinite: false,
+                SummonUnitIds: [],
+                TransformUnitIds: [],
+                HasCriticalHit: false,
+                CriticalHitDamagePercent: null,
+                CriticalHitAccuracy: null,
+                DamageRatio: new UnitAttackDamageRatio.Split(),
+                AlternativeAttackId: null,
+                WardModifierIds: [])));
+        }
+    }
+
+    [Test]
+    public void AttackEmptyDamageColumnsTest()
+    {
+        GlobalDatabase commonDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
+
+        Db.Id attackId = new("g000aa0069");
+
+        GlobalDatabase globalDb = commonDb with
+        {
+            Attacks = new Dictionary<Db.Id, Db.Attack>(commonDb.Attacks)
+            {
+                [attackId] = commonDb.Attacks[attackId] with { CritHit = true, CritDamage = 0, CritPower = 0, DamageRatio = 0 }
+            }
+        };
+
+        GameDefinitionProvider provider = new(globalDb, modId: null);
+
+        Assert.That(provider.GetAttack(new UnitAttackDefinitionId("g000aa0069")), Is.EqualTo(new UnitAttackDefinition(
+            Id: new UnitAttackDefinitionId("g000aa0069"),
+            NameTextId: new GlobalTextId("x000tg5069"),
+            Type: UnitAttackType.Damage,
+            Source: UnitAttackSource.Weapon,
+            Initiative: 50,
+            Accuracy: 80,
+            Reach: UnitAttackReach.Adjacent,
+            Damage: 60,
+            Heal: 0,
+            Level: 0,
+            IsInfinite: false,
+            SummonUnitIds: [],
+            TransformUnitIds: [],
+            HasCriticalHit: true,
+            CriticalHitDamagePercent: null,
+            CriticalHitAccuracy: null,
+            DamageRatio: new UnitAttackDamageRatio.Additional(100),
+            AlternativeAttackId: null,
+            WardModifierIds: [])));
     }
 }

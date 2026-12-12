@@ -18,6 +18,9 @@ public sealed record UnitAttackDefinition(
     ImmutableArray<UnitDefinitionId> SummonUnitIds,
     ImmutableArray<UnitDefinitionId> TransformUnitIds,
     bool HasCriticalHit,
+    int? CriticalHitDamagePercent,
+    int? CriticalHitAccuracy,
+    UnitAttackDamageRatio DamageRatio,
     UnitAttackDefinitionId? AlternativeAttackId,
     ImmutableArray<UnitModifierDefinitionId> WardModifierIds)
 {
@@ -47,6 +50,9 @@ public sealed record UnitAttackDefinition(
                SummonUnitIds.SequenceEqual(other.SummonUnitIds) &&
                TransformUnitIds.SequenceEqual(other.TransformUnitIds) &&
                HasCriticalHit == other.HasCriticalHit &&
+               CriticalHitDamagePercent == other.CriticalHitDamagePercent &&
+               CriticalHitAccuracy == other.CriticalHitAccuracy &&
+               DamageRatio == other.DamageRatio &&
                AlternativeAttackId == other.AlternativeAttackId &&
                WardModifierIds.SequenceEqual(other.WardModifierIds);
     }
@@ -69,6 +75,9 @@ public sealed record UnitAttackDefinition(
         hash.AddSequence(SummonUnitIds);
         hash.AddSequence(TransformUnitIds);
         hash.Add(HasCriticalHit);
+        hash.Add(CriticalHitDamagePercent);
+        hash.Add(CriticalHitAccuracy);
+        hash.Add(DamageRatio);
         hash.Add(AlternativeAttackId);
         hash.AddSequence(WardModifierIds);
 

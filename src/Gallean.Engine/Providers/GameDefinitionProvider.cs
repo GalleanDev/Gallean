@@ -5,6 +5,8 @@ namespace Gallean.Engine;
 
 public sealed class GameDefinitionProvider : IGameDefinitionProvider
 {
+    private const int PercentMax = 100;
+
     private readonly FrozenDictionary<WorldAiAttitudeType, WorldAiAttitudeDefinition> aiAttitudes;
     private readonly FrozenDictionary<UnitAttackDefinitionId, UnitAttackDefinition> attacks;
     private readonly FrozenDictionary<WorldCityDefinitionId, WorldCityDefinition> cities;
@@ -1116,8 +1118,34 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
             summonUnitIds,
             transformUnitIds,
             attack.CritHit == true,
+            ConvertOptionalPercent(attack.CritDamage),
+            ConvertOptionalPercent(attack.CritPower),
+            ConvertDamageRatio(attack),
             ConvertOptionalId(attack.AltAttackId, static id => new UnitAttackDefinitionId(id)),
             wardModifierIds);
+    }
+
+    private static UnitAttackDamageRatio ConvertDamageRatio(Db.Attack attack)
+    {
+        int percent = ConvertOptionalPercent(attack.DamageRatio) ?? PercentMax;
+
+        if (attack.DamageSplit == true)
+        {
+            return new UnitAttackDamageRatio.Split();
+        }
+        else if (attack.DamageRatioRepeat == true)
+        {
+            return new UnitAttackDamageRatio.Repeat(percent);
+        }
+        else
+        {
+            return new UnitAttackDamageRatio.Additional(percent);
+        }
+    }
+
+    private static int? ConvertOptionalPercent(int? percent)
+    {
+        return percent is > 0 ? percent : null;
     }
 
     private static ImmutableArray<UnitDefinitionId> LoadSummonUnitIds(GlobalDatabase globalDb, Db.Attack attack)

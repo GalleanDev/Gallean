@@ -190,6 +190,9 @@ internal static class TestHelpers
             SummonUnitIds: [],
             TransformUnitIds: [],
             HasCriticalHit: false,
+            CriticalHitDamagePercent: null,
+            CriticalHitAccuracy: null,
+            DamageRatio: new UnitAttackDamageRatio.Additional(100),
             AlternativeAttackId: null,
             WardModifierIds: []
         );

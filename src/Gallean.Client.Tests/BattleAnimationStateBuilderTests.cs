@@ -302,6 +302,9 @@ public sealed class BattleAnimationStateBuilderTests
             SummonUnitIds: [],
             TransformUnitIds: [],
             HasCriticalHit: false,
+            CriticalHitDamagePercent: null,
+            CriticalHitAccuracy: null,
+            DamageRatio: new UnitAttackDamageRatio.Additional(100),
             AlternativeAttackId: null,
             WardModifierIds: []);
     }

@@ -115,7 +115,9 @@ public sealed class WorldEngineBoostPotionTests
             Heal: 0,
             DrainPercent: 0,
             IncreaseDamagePercent: 0,
-            CriticalHitDamagePercent: 0)));
+            CriticalHitDamagePercent: 0,
+            CriticalHitAccuracy: 0,
+            DamageShare: 1.0)));
     }
 
     [Test]
@@ -262,7 +264,9 @@ public sealed class WorldEngineBoostPotionTests
             Heal: 0,
             DrainPercent: 0,
             IncreaseDamagePercent: 0,
-            CriticalHitDamagePercent: 0)));
+            CriticalHitDamagePercent: 0,
+            CriticalHitAccuracy: 0,
+            DamageShare: 1.0)));
     }
 
     [Test]

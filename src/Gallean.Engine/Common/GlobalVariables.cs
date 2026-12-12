@@ -264,6 +264,7 @@ public sealed record GlobalVariables
     internal int SpellPowerRing2 { get; init; } = 60;
     internal int SpellPowerRing3 { get; init; } = 40;
     internal int SpellPowerRing4 { get; init; } = 30;
+    internal int SplitDamageMultiplier { get; init; } = 1;
     internal int SpyDiscoverChance { get; init; } = 10;
     internal int StartingResourcesPercentEasy { get; init; } = 300;
     internal int StartingResourcesPercentAverage { get; init; } = 100;

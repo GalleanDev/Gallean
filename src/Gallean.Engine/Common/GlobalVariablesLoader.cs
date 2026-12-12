@@ -42,6 +42,7 @@ internal static class GlobalVariablesLoader
             SpellPowerRing2 = globals.SpellPowerRing2 ?? original.SpellPowerRing2,
             SpellPowerRing3 = globals.SpellPowerRing3 ?? original.SpellPowerRing3,
             SpellPowerRing4 = globals.SpellPowerRing4 ?? original.SpellPowerRing4,
+            SplitDamageMultiplier = globals.SplitDamageMultiplier ?? original.SplitDamageMultiplier,
             SummonLevelInheritance = LoadLevelInheritance(globals.SummonLevelInheritance, original.SummonLevelInheritance),
             ThiefProtectionCityLevel1 = globals.ThiefProtectionCityLevel1 ?? original.ThiefProtectionCityLevel1,
             TransformSelfLevelInheritance = LoadLevelInheritance(globals.TransformSelfLevelInheritance, original.TransformSelfLevelInheritance)

@@ -128,7 +128,11 @@ internal static partial class BattleAttackCalculator
         {
             ImmutableArray<UnitAttackDefinitionId> attackIds = [.. attacks.Select(definition => definition.Id)];
             BattleUnitId[] targetIds = [.. targets.Targets.GetUnitIds()];
-            context.Random.Shuffle(targetIds);
+
+            if (attack.Reach.Area is UnitAttackArea.All)
+            {
+                context.Random.Shuffle(targetIds);
+            }
 
             BattleUnitAttackStepEvent step = new(attackerId, attackIds, [.. targetIds], 0, [], 0);
 
@@ -195,6 +199,7 @@ internal static partial class BattleAttackCalculator
                 attack,
                 attackStats,
                 step.AccuracyReduction,
+                step.TargetIndex,
                 step.TargetIds.Length);
 
             if (attackResult.Failed || attackResult.DidHit || attacker.EquipmentAttackIds.Contains(attack.Id))
@@ -252,6 +257,7 @@ internal static partial class BattleAttackCalculator
         UnitAttackDefinition attack,
         UnitAttackStats attackStats,
         int accuracyReduction,
+        int targetIndex,
         int targetCount)
     {
         IBattleAttackResolver resolver = BattleAttackResolverFactory.Create(attack.Type);
@@ -267,9 +273,44 @@ internal static partial class BattleAttackCalculator
             accuracy /= targetCount;
         }
 
-        UnitAttackStats rolledStats = attackStats with { Accuracy = accuracy };
+        double damageShare = GetDamageShare(attack.DamageRatio, targetIndex, targetCount, context.Globals);
+        UnitAttackStats rolledStats = attackStats with { Accuracy = accuracy, DamageShare = damageShare };
 
         return resolver.Resolve(state, context, attackerId, new BattleAttackUnitTarget(targetId), attack, rolledStats);
+    }
+
+    private static double GetDamageShare(UnitAttackDamageRatio ratio, int targetIndex, int targetCount, GlobalVariables globals)
+    {
+        return ratio switch
+        {
+            UnitAttackDamageRatio.Additional additional => GetAdditionalDamageShare(additional, targetIndex),
+            UnitAttackDamageRatio.Repeat repeat => GetRepeatDamageShare(repeat, targetIndex),
+            UnitAttackDamageRatio.Split => 1.0 / targetCount * globals.SplitDamageMultiplier
+        };
+    }
+
+    private static double GetAdditionalDamageShare(UnitAttackDamageRatio.Additional ratio, int targetIndex)
+    {
+        if (targetIndex > 0)
+        {
+            return ratio.Percent / 100.0;
+        }
+        else
+        {
+            return 1.0;
+        }
+    }
+
+    private static double GetRepeatDamageShare(UnitAttackDamageRatio.Repeat ratio, int targetIndex)
+    {
+        double share = 1.0;
+
+        for (int index = 0; index < targetIndex; index++)
+        {
+            share *= ratio.Percent / 100.0;
+        }
+
+        return share;
     }
 
     private static ImmutableArray<UnitAttackDefinition> GetAttacks(
