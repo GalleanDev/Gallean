@@ -1,0 +1,56 @@
+namespace Gallean.Engine;
+
+internal static class AttackAreaCalculator
+{
+    public static IReadOnlyList<GridPosition> GetBlockPositions(UnitAttackArea.Block block, GridPosition targetPosition, GridPosition attackerPosition)
+    {
+        int[] flanks = [targetPosition.Flank, GetBlockFlank(block, targetPosition, attackerPosition)];
+        List<GridPosition> positions = [];
+
+        foreach (int flank in flanks)
+        {
+            for (int line = 0; line < GridPosition.LineCount; line++)
+            {
+                positions.Add(new GridPosition(line, flank));
+            }
+        }
+
+        return positions;
+    }
+
+    public static IReadOnlyList<GridPosition> GetNearNeighborPositions(GridPosition targetPosition, GridPosition attackerPosition)
+    {
+        int[] flankOffsets = [-1, 1];
+        List<GridPosition> positions = [];
+
+        foreach (int flankOffset in flankOffsets)
+        {
+            GridPosition position = new(targetPosition.Line, targetPosition.Flank + flankOffset);
+
+            if (UnitGrid<BattleUnit>.IsValidPosition(position) && Math.Abs(position.Flank - attackerPosition.Flank) <= 1)
+            {
+                positions.Add(position);
+            }
+        }
+
+        return positions;
+    }
+
+    private static int GetBlockFlank(UnitAttackArea.Block block, GridPosition targetPosition, GridPosition attackerPosition)
+    {
+        int centerFlank = GridPosition.FrontCenter.Flank;
+
+        if (targetPosition.Flank != centerFlank)
+        {
+            return centerFlank;
+        }
+        else if (block.FollowsAttacker && attackerPosition.Flank < centerFlank)
+        {
+            return centerFlank - 1;
+        }
+        else
+        {
+            return centerFlank + 1;
+        }
+    }
+}

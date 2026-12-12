@@ -1253,7 +1253,7 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
                 break;
             case UnitAttackType.TransformSelf:
                 transformUnitIds = LoadTransformUnitIds(globalDb, attack);
-                reach = reach with { Area = UnitAttackArea.Target };
+                reach = reach with { Area = UnitAttackArea.Target, MaxTargets = 1 };
                 break;
             case UnitAttackType.TransformEnemy:
                 transformUnitIds = LoadTransformUnitIds(globalDb, attack);
@@ -1526,11 +1526,12 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
     {
         bool isMelee = RequiredField(reach.Melee);
         UnitAttackRange range = ConvertAttackRange(RequiredField(reach.Range));
-        UnitAttackArea area = ConvertAttackArea(globalDb, reach);
+        UnitAttackArea area = ConvertAttackArea(globalDb, reach, RequiredField(reach.Area));
+        int maxTargets = RequiredField(reach.MaxTargets);
         GlobalTextId? nameTextId = ConvertOptionalId(reach.ReachText, static id => new GlobalTextId(id));
         GlobalTextId? targetsTextId = ConvertOptionalId(reach.TargetText, static id => new GlobalTextId(id));
 
-        return new UnitAttackReach(isMelee, range, area, nameTextId, targetsTextId);
+        return new UnitAttackReach(isMelee, range, area, maxTargets, nameTextId, targetsTextId);
     }
 
     private static UnitAttackRange ConvertAttackRange(Db.AttackRangeType range)
@@ -1538,31 +1539,74 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
         return range switch
         {
             Db.AttackRangeType.Any => UnitAttackRange.Any,
-            Db.AttackRangeType.Adjacent => UnitAttackRange.Adjacent
+            Db.AttackRangeType.Adjacent => UnitAttackRange.Adjacent,
+            Db.AttackRangeType.Uncovered => UnitAttackRange.Uncovered,
+            Db.AttackRangeType.AdjacentUncovered => UnitAttackRange.AdjacentUncovered,
+            Db.AttackRangeType.AdjacentFromAnyLine => UnitAttackRange.AdjacentFromAnyLine,
+            Db.AttackRangeType.NearFlank => UnitAttackRange.NearFlank,
+            Db.AttackRangeType.AnyFromFrontLine => UnitAttackRange.AnyFromFrontLine,
+            Db.AttackRangeType.NearestLineOrAny => UnitAttackRange.NearestLineOrAny,
+            Db.AttackRangeType.AdjacentAndUncovered => UnitAttackRange.AdjacentAndUncovered,
+            Db.AttackRangeType.AdjacentPastSlowerLine => UnitAttackRange.AdjacentPastSlowerLine,
+            Db.AttackRangeType.AdjacentAndBehind => UnitAttackRange.AdjacentAndBehind,
+            Db.AttackRangeType.None => UnitAttackRange.None
         };
     }
 
-    private static UnitAttackArea ConvertAttackArea(GlobalDatabase globalDb, Db.AttackReach reach)
+    private static UnitAttackArea ConvertAttackArea(GlobalDatabase globalDb, Db.AttackReach reach, Db.AttackAreaType type)
     {
-        Db.AttackAreaType type = RequiredField(reach.Area);
-
         return type switch
         {
             Db.AttackAreaType.All => new UnitAttackArea.All(),
-            Db.AttackAreaType.Pattern => ConvertAttackAreaPattern(globalDb, reach)
+            Db.AttackAreaType.AllReachable => new UnitAttackArea.AllReachable(),
+            Db.AttackAreaType.Pattern => new UnitAttackArea.Pattern(ConvertAttackAreaOffsets(globalDb, reach), reach.BothLines is true),
+            Db.AttackAreaType.Block => new UnitAttackArea.Block(RequiredField(reach.FollowsAttacker)),
+            Db.AttackAreaType.NearNeighbor => new UnitAttackArea.NearNeighbor(),
+            Db.AttackAreaType.NearPierce => new UnitAttackArea.NearPierce(),
+            Db.AttackAreaType.Pierce => new UnitAttackArea.Pierce(RequiredField(reach.Pierce), ConvertInnerAttackArea(globalDb, reach)),
+            Db.AttackAreaType.RandomPick => new UnitAttackArea.RandomPick(
+                ConvertAttackPickType(RequiredField(reach.PickType)),
+                RequiredField(reach.PickCount),
+                RequiredField(reach.PickChain),
+                RequiredField(reach.PickWeight)),
+            Db.AttackAreaType.WhenWounded => new UnitAttackArea.WhenWounded(RequiredField(reach.WoundHitpoints), ConvertInnerAttackArea(globalDb, reach))
         };
     }
 
-    private static UnitAttackArea.Pattern ConvertAttackAreaPattern(GlobalDatabase globalDb, Db.AttackReach reach)
+    private static UnitAttackPickType ConvertAttackPickType(Db.AttackPickType type)
     {
-        ImmutableArray<UnitAttackAreaCell>.Builder cells = ImmutableArray.CreateBuilder<UnitAttackAreaCell>();
-
-        foreach (Db.AttackReachCell cell in globalDb.AttackReachCellsByReachId[reach.Id])
+        return type switch
         {
-            cells.Add(new UnitAttackAreaCell(cell.Line, cell.Flank));
+            Db.AttackPickType.LineNeighbor => UnitAttackPickType.LineNeighbor,
+            Db.AttackPickType.Neighbor => UnitAttackPickType.Neighbor,
+            Db.AttackPickType.Any => UnitAttackPickType.Any,
+            Db.AttackPickType.AnyExceptAttacker => UnitAttackPickType.AnyExceptAttacker,
+            Db.AttackPickType.BackLineFirst => UnitAttackPickType.BackLineFirst
+        };
+    }
+
+    private static UnitAttackArea ConvertInnerAttackArea(GlobalDatabase globalDb, Db.AttackReach reach)
+    {
+        Db.AttackAreaType type = RequiredField(reach.InnerArea);
+
+        if (type is Db.AttackAreaType.Pierce or Db.AttackAreaType.WhenWounded)
+        {
+            throw new InvalidDataException($"Attack reach {reach.Id} is invalid.");
         }
 
-        return new UnitAttackArea.Pattern(cells.ToImmutable(), RequiredField(reach.MaxTargets));
+        return ConvertAttackArea(globalDb, reach, type);
+    }
+
+    private static ImmutableArray<UnitAttackAreaOffset> ConvertAttackAreaOffsets(GlobalDatabase globalDb, Db.AttackReach reach)
+    {
+        ImmutableArray<UnitAttackAreaOffset>.Builder offsets = ImmutableArray.CreateBuilder<UnitAttackAreaOffset>();
+
+        foreach (Db.AttackReachOffset offset in globalDb.AttackReachOffsetsByReachId[reach.Id])
+        {
+            offsets.Add(new UnitAttackAreaOffset(offset.Line, offset.Flank));
+        }
+
+        return offsets.ToImmutable();
     }
 
     private static UnitCategory ConvertUnitCategory(Db.UnitCategoryType category)

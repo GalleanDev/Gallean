@@ -25,6 +25,11 @@ internal static partial class BattleAttackCalculator
     {
         [MemberNotNullWhen(true, nameof(Error))]
         public bool Failed => Error is not null;
+
+        public static TargetInfo Fail(BattleCommandError error)
+        {
+            return new TargetInfo([], error);
+        }
     }
 
     public static AttackInfo GetUnitAttackInfo(
@@ -104,7 +109,7 @@ internal static partial class BattleAttackCalculator
         ImmutableArray<UnitAttackDefinition> attacks)
     {
         UnitAttackDefinition attack = attacks[0];
-        TargetInfo targets = GetTargetInfo(state, attackerId, target, attack);
+        TargetInfo targets = GetTargetInfo(state, context, attackerId, target, attack);
 
         if (targets.Failed)
         {
@@ -127,7 +132,7 @@ internal static partial class BattleAttackCalculator
         else
         {
             ImmutableArray<UnitAttackDefinitionId> attackIds = [.. attacks.Select(definition => definition.Id)];
-            BattleUnitId[] targetIds = [.. targets.Targets.GetUnitIds()];
+            BattleUnitId[] targetIds = RollTargetIds(state, context, attackerId, target, attack, targets);
 
             if (attack.Reach.Area is UnitAttackArea.All)
             {
@@ -159,6 +164,7 @@ internal static partial class BattleAttackCalculator
 
     private static TargetInfo GetTargetInfo(
         BattleState state,
+        IEngineContext context,
         BattleUnitId attackerId,
         BattleAttackTarget target,
         UnitAttackDefinition attack)
@@ -171,9 +177,25 @@ internal static partial class BattleAttackCalculator
         }
 
         BattleUnit attacker = state.GetUnit(attackerId);
-        TargetResolver.Context resolverContext = new(state, attacker, attack);
+        TargetResolver.Context resolverContext = new(state, context, attacker, attack);
 
         return TargetResolver.Resolve(target, resolverContext);
+    }
+
+    private static BattleUnitId[] RollTargetIds(
+        BattleState state,
+        IEngineContext context,
+        BattleUnitId attackerId,
+        BattleAttackTarget target,
+        UnitAttackDefinition attack,
+        TargetInfo targets)
+    {
+        BattleUnitId[] hitIds = [.. targets.Targets.GetUnitIds()];
+        BattleUnit attacker = state.GetUnit(attackerId);
+        TargetResolver.Context resolverContext = new(state, context, attacker, attack);
+        ImmutableArray<BattleUnitId> rolledIds = TargetResolver.RollUnitIds(target, hitIds, resolverContext, context.Random);
+
+        return [.. hitIds, .. rolledIds];
     }
 
     public static BattleAttackResult ResolveAttackStep(BattleState state, IEngineContext context, BattleUnitAttackStepEvent step)

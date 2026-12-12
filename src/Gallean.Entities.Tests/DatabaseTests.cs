@@ -92,8 +92,8 @@ public sealed class DatabaseTests
         GlobalDatabase db = GlobalDatabaseLoader.Load(GameDataCommon.Path);
 
         Assert.That(FindEmptyTables(db), Is.EqualTo([
-            "AttackReachCells",
-            "AttackReachCellsByReachId",
+            "AttackReachOffsets",
+            "AttackReachOffsetsByReachId",
             "UnitModifierConditionalEffects",
             "UnitModifierConditionalEffectsByBelongsToId",
             "UnitNativeModifiers"

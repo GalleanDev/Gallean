@@ -127,11 +127,7 @@ internal static class UnitAttackFormatter
         }
         else
         {
-            return reach.Area switch
-            {
-                UnitAttackArea.All => GridPosition.Count.ToString(),
-                UnitAttackArea.Pattern pattern => pattern.MaxTargets.ToString()
-            };
+            return reach.MaxTargets.ToString();
         }
     }
 }

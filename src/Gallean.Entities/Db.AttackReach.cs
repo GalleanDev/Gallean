@@ -13,6 +13,15 @@ public static partial class Db
         [property: JsonPropertyName("MELEE")] bool? Melee = null,
         [property: JsonPropertyName("MAX_TARGTS")] int? MaxTargets = null,
         [property: JsonPropertyName("RANGE")] AttackRangeType? Range = null,
-        [property: JsonPropertyName("AREA")] AttackAreaType? Area = null
+        [property: JsonPropertyName("AREA")] AttackAreaType? Area = null,
+        [property: JsonPropertyName("BOTH_LINES")] bool? BothLines = null,
+        [property: JsonPropertyName("FOLLOWS_ATT")] bool? FollowsAttacker = null,
+        [property: JsonPropertyName("PICK_TYPE")] AttackPickType? PickType = null,
+        [property: JsonPropertyName("PICK_COUNT")] int? PickCount = null,
+        [property: JsonPropertyName("PICK_CHAIN")] bool? PickChain = null,
+        [property: JsonPropertyName("PICK_WEIGHT")] int? PickWeight = null,
+        [property: JsonPropertyName("WOUND_HP")] int? WoundHitpoints = null,
+        [property: JsonPropertyName("PIERCE")] int? Pierce = null,
+        [property: JsonPropertyName("INNER_AREA")] AttackAreaType? InnerArea = null
     );
 }

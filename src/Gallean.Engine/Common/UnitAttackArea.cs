@@ -5,11 +5,13 @@ namespace Gallean.Engine;
 
 public closed record UnitAttackArea
 {
-    public static UnitAttackArea Target { get; } = new Pattern([], 1);
+    public static UnitAttackArea Target { get; } = new Pattern([], false);
 
     public sealed record All : UnitAttackArea;
 
-    public sealed record Pattern(ImmutableArray<UnitAttackAreaCell> Cells, int MaxTargets) : UnitAttackArea
+    public sealed record AllReachable : UnitAttackArea;
+
+    public sealed record Pattern(ImmutableArray<UnitAttackAreaOffset> Offsets, bool BothLines) : UnitAttackArea
     {
         public bool Equals(Pattern? other)
         {
@@ -23,18 +25,30 @@ public closed record UnitAttackArea
                 return true;
             }
 
-            return Cells.SequenceEqual(other.Cells) &&
-                   MaxTargets == other.MaxTargets;
+            return Offsets.SequenceEqual(other.Offsets) &&
+                   BothLines == other.BothLines;
         }
 
         public override int GetHashCode()
         {
             HashCode hash = new();
 
-            hash.AddSequence(Cells);
-            hash.Add(MaxTargets);
+            hash.AddSequence(Offsets);
+            hash.Add(BothLines);
 
             return hash.ToHashCode();
         }
     }
+
+    public sealed record Block(bool FollowsAttacker) : UnitAttackArea;
+
+    public sealed record NearNeighbor : UnitAttackArea;
+
+    public sealed record NearPierce : UnitAttackArea;
+
+    public sealed record Pierce(int ChancePercent, UnitAttackArea Area) : UnitAttackArea;
+
+    public sealed record RandomPick(UnitAttackPickType Type, int Count, bool IsChained, int LargeUnitWeight) : UnitAttackArea;
+
+    public sealed record WhenWounded(int HitpointsPercent, UnitAttackArea Area) : UnitAttackArea;
 }

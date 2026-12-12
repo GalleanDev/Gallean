@@ -19,7 +19,7 @@ internal sealed class SummonAttackResolver : IBattleAttackResolver, IStaticInsta
 
         List<BattleAttackTarget> targets = [];
 
-        foreach (GridPosition position in GetTargetPositions(state, tileTarget.Side, tileTarget.Position, attack))
+        foreach (GridPosition position in GetTargetPositions(state, attackerId, tileTarget.Position, attack))
         {
             targets.Add(new BattleAttackTileTarget(tileTarget.Side, position));
         }
@@ -58,7 +58,7 @@ internal sealed class SummonAttackResolver : IBattleAttackResolver, IStaticInsta
             return BattleAttackResult.Fail(BattleCommandError.SummonTargetOccupied);
         }
 
-        IReadOnlyList<GridPosition> positions = GetTargetPositions(state, attacker.Side, tileTarget.Position, attack);
+        IReadOnlyList<GridPosition> positions = GetTargetPositions(state, attackerId, tileTarget.Position, attack);
         IReadOnlyList<BattleSummonPlacement> placements = SummonCalculator.GetSummonPlacements(
             attack,
             state,
@@ -99,18 +99,69 @@ internal sealed class SummonAttackResolver : IBattleAttackResolver, IStaticInsta
 
     private static IReadOnlyList<GridPosition> GetTargetPositions(
         BattleState state,
-        BattleSide side,
+        BattleUnitId attackerId,
         GridPosition targetPosition,
         UnitAttackDefinition attack)
     {
-        if (attack.Reach.Area is UnitAttackArea.All)
+        BattleUnit attacker = state.GetUnit(attackerId);
+        GridPosition attackerPosition = state.GetUnitPosition(attackerId);
+        IReadOnlyList<GridPosition> summonPositions = SummonCalculator.GetSummonPositions(state, attacker.Side);
+
+        return attack.Reach.Area switch
         {
-            return SummonCalculator.GetSummonPositions(state, side);
-        }
-        else
+            UnitAttackArea.All => summonPositions,
+            UnitAttackArea.Pattern pattern => GetPatternPositions(targetPosition, pattern, summonPositions),
+            UnitAttackArea.Block block => GetAreaPositions(targetPosition, AttackAreaCalculator.GetBlockPositions(block, targetPosition, attackerPosition), summonPositions),
+            UnitAttackArea.NearNeighbor => GetNearNeighborPositions(targetPosition, attackerPosition, summonPositions),
+            UnitAttackArea.AllReachable => [targetPosition],
+            UnitAttackArea.NearPierce => [targetPosition],
+            UnitAttackArea.Pierce => [targetPosition],
+            UnitAttackArea.RandomPick => [targetPosition],
+            UnitAttackArea.WhenWounded => [targetPosition]
+        };
+    }
+
+    private static IReadOnlyList<GridPosition> GetPatternPositions(
+        GridPosition targetPosition,
+        UnitAttackArea.Pattern pattern,
+        IReadOnlyList<GridPosition> summonPositions)
+    {
+        List<GridPosition> positions = [];
+
+        foreach (UnitAttackAreaOffset offset in pattern.Offsets)
         {
-            return [targetPosition];
+            positions.Add(new GridPosition(targetPosition.Line + offset.Line, targetPosition.Flank + offset.Flank));
         }
+
+        return GetAreaPositions(targetPosition, positions, summonPositions);
+    }
+
+    private static IReadOnlyList<GridPosition> GetNearNeighborPositions(
+        GridPosition targetPosition,
+        GridPosition attackerPosition,
+        IReadOnlyList<GridPosition> summonPositions)
+    {
+        IReadOnlyList<GridPosition> neighborPositions = AttackAreaCalculator.GetNearNeighborPositions(targetPosition, attackerPosition);
+
+        return GetAreaPositions(targetPosition, [.. neighborPositions.Where(summonPositions.Contains).Take(1)], summonPositions);
+    }
+
+    private static IReadOnlyList<GridPosition> GetAreaPositions(
+        GridPosition targetPosition,
+        IReadOnlyList<GridPosition> areaPositions,
+        IReadOnlyList<GridPosition> summonPositions)
+    {
+        List<GridPosition> positions = [targetPosition];
+
+        foreach (GridPosition position in areaPositions)
+        {
+            if (summonPositions.Contains(position) && !positions.Contains(position))
+            {
+                positions.Add(position);
+            }
+        }
+
+        return positions;
     }
 
     private static BattleAttackTileTarget? ResolveTargetTile(BattleState state, BattleAttackTarget target)

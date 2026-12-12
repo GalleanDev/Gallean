@@ -5940,7 +5940,8 @@ public sealed class StackTabViewModelTests
         UnitAttackReach reach = new(
             true,
             UnitAttackRange.Adjacent,
-            new UnitAttackArea.Pattern([new UnitAttackAreaCell(0, -1), new UnitAttackAreaCell(0, 1)], 3),
+            new UnitAttackArea.Pattern([new UnitAttackAreaOffset(0, -1), new UnitAttackAreaOffset(0, 1)], false),
+            3,
             new GlobalTextId("row"),
             new GlobalTextId("three in a row"));
         UnitAttackDefinition attack = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("leader"), initiative: 50, damage: 10, accuracy: 100, reach: reach) with { Source = source.Source };
@@ -6024,7 +6025,8 @@ public sealed class StackTabViewModelTests
         UnitAttackReach reach = new(
             true,
             UnitAttackRange.Adjacent,
-            new UnitAttackArea.Pattern([new UnitAttackAreaCell(0, -1), new UnitAttackAreaCell(0, 1)], 3),
+            new UnitAttackArea.Pattern([new UnitAttackAreaOffset(0, -1), new UnitAttackAreaOffset(0, 1)], false),
+            3,
             new GlobalTextId("row"),
             null);
         UnitAttackDefinition alternativeAttack = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("slash"), initiative: 50, damage: 30, accuracy: 80, reach: UnitAttackReach.Adjacent) with { NameTextId = new GlobalTextId("slash") };

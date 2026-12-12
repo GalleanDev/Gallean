@@ -32,8 +32,10 @@ internal sealed partial class WorldAiPlanner
                 return unit.Attack.Reach switch
                 {
                     { IsMelee: true } => UtilityScore.Full,
-                    { Area: UnitAttackArea.All } => UtilityScore.Of(AllReachScore),
-                    { Area: UnitAttackArea.Pattern } => UtilityScore.Of(AnyReachScore)
+                    { Area: UnitAttackArea.All or UnitAttackArea.AllReachable } => UtilityScore.Of(AllReachScore),
+                    { Area: UnitAttackArea.Pattern or UnitAttackArea.Block or UnitAttackArea.NearNeighbor or UnitAttackArea.NearPierce } => UtilityScore.Of(AnyReachScore),
+                    { Area: UnitAttackArea.RandomPick } => UtilityScore.Of(AnyReachScore),
+                    { Area: UnitAttackArea.Pierce or UnitAttackArea.WhenWounded } => UtilityScore.Of(AnyReachScore)
                 };
             }
 

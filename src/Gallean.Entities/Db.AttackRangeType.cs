@@ -5,6 +5,16 @@ public static partial class Db
     public enum AttackRangeType
     {
         Any,
-        Adjacent
+        Adjacent,
+        Uncovered,
+        AdjacentUncovered,
+        AdjacentFromAnyLine,
+        NearFlank,
+        AnyFromFrontLine,
+        NearestLineOrAny,
+        AdjacentAndUncovered,
+        AdjacentPastSlowerLine,
+        AdjacentAndBehind,
+        None
     }
 }

@@ -1,10 +1,15 @@
+using System.Collections.Immutable;
+using Gallean.Common;
+
 namespace Gallean.Engine;
 
 internal static partial class BattleAttackCalculator
 {
     private static class TargetResolver
     {
-        public sealed record Context(BattleState State, BattleUnit Attacker, UnitAttackDefinition Attack);
+        private const int PercentMax = 100;
+
+        public sealed record Context(BattleState State, IEngineContext Engine, BattleUnit Attacker, UnitAttackDefinition Attack);
 
         public static TargetInfo Resolve(BattleAttackTarget target, Context context)
         {
@@ -15,81 +20,47 @@ internal static partial class BattleAttackCalculator
             };
         }
 
+        public static ImmutableArray<BattleUnitId> RollUnitIds(
+            BattleAttackTarget target,
+            IReadOnlyList<BattleUnitId> hitIds,
+            Context context,
+            IRandomProvider random)
+        {
+            BattleUnitId? targetId = target.GetUnitId();
+
+            if (targetId is null)
+            {
+                return [];
+            }
+
+            BattleUnit targetUnit = context.State.GetUnit(targetId.Value);
+
+            return RollAreaUnitIds(context.Attack.Reach.Area, targetUnit, hitIds, context, random);
+        }
+
         private static TargetInfo ResolveUnit(BattleAttackUnitTarget target, Context context)
         {
             BattleUnit targetUnit = context.State.GetUnit(target.UnitId);
 
             if (!IsTargetSide(context, targetUnit.Side))
             {
-                return new TargetInfo([], BattleCommandError.TargetIncorrect);
+                return TargetInfo.Fail(BattleCommandError.TargetIncorrect);
             }
 
-            return context.Attack.Reach.Area switch
+            if (!IsReachable(context, targetUnit))
             {
-                UnitAttackArea.All => ResolveAllUnits(target, targetUnit, context),
-                UnitAttackArea.Pattern pattern => ResolvePatternUnits(target, targetUnit, pattern, context)
-            };
-        }
-
-        private static TargetInfo ResolveAllUnits(BattleAttackUnitTarget target, BattleUnit targetUnit, Context context)
-        {
-            List<BattleAttackTarget> targets = [.. EnumerateSideTargets(context, targetUnit.Side)];
-
-            if (!targets.Contains(target))
-            {
-                return new TargetInfo([], BattleCommandError.TargetIncorrect);
+                return TargetInfo.Fail(BattleCommandError.TargetNotReachable);
             }
 
-            return new TargetInfo(targets, null);
-        }
+            IReadOnlyList<BattleUnit> units = GetAreaUnits(context.Attack.Reach.Area, targetUnit, context);
 
-        private static TargetInfo ResolvePatternUnits(
-            BattleAttackUnitTarget target,
-            BattleUnit targetUnit,
-            UnitAttackArea.Pattern pattern,
-            Context context)
-        {
-            UnitAttackTypeInfo attackTypeInfo = context.Attack.Type.GetInfo();
-
-            if (attackTypeInfo.TargetType == UnitAttackTargetType.Enemy)
+            if (units.Count > 0)
             {
-                if (!ReachCalculator.IsTargetReachable(context.State, context.Attacker, targetUnit, context.Attack))
-                {
-                    return new TargetInfo([], BattleCommandError.TargetNotReachable);
-                }
+                return new TargetInfo([.. units.Select(unit => new BattleAttackUnitTarget(unit.Id))], null);
             }
-
-            List<BattleAttackTarget> targets = [target];
-
-            foreach (BattleAttackTarget cellTarget in EnumeratePatternTargets(context, targetUnit, pattern))
+            else
             {
-                if (!targets.Contains(cellTarget))
-                {
-                    targets.Add(cellTarget);
-                }
-            }
-
-            return new TargetInfo(targets, null);
-        }
-
-        private static IEnumerable<BattleAttackTarget> EnumeratePatternTargets(Context context, BattleUnit targetUnit, UnitAttackArea.Pattern pattern)
-        {
-            UnitGrid<BattleUnit> grid = context.State.GetGrid(targetUnit.Side);
-            GridPosition targetPosition = context.State.GetUnitPosition(targetUnit.Id);
-
-            foreach (UnitAttackAreaCell cell in pattern.Cells)
-            {
-                GridPosition position = new(targetPosition.Line + cell.LineOffset, targetPosition.Flank + cell.FlankOffset);
-
-                if (UnitGrid<BattleUnit>.IsValidPosition(position))
-                {
-                    BattleUnit? unit = grid[position];
-
-                    if (unit is not null && CanTarget(unit, context.Attack))
-                    {
-                        yield return new BattleAttackUnitTarget(unit.Id);
-                    }
-                }
+                return TargetInfo.Fail(BattleCommandError.TargetIncorrect);
             }
         }
 
@@ -97,22 +68,463 @@ internal static partial class BattleAttackCalculator
         {
             if (context.Attack.Reach.Area is not UnitAttackArea.All)
             {
-                return new TargetInfo([], BattleCommandError.AttackRequiresUnitTarget);
+                return TargetInfo.Fail(BattleCommandError.AttackRequiresUnitTarget);
             }
 
             if (!IsTargetSide(context, target.Side))
             {
-                return new TargetInfo([], BattleCommandError.TargetIncorrect);
+                return TargetInfo.Fail(BattleCommandError.TargetIncorrect);
             }
 
-            List<BattleAttackTarget> targets = [.. EnumerateSideTargets(context, target.Side)];
+            List<BattleUnit> units = [.. EnumerateSideUnits(context, target.Side)];
 
-            if (targets.Count <= 0)
+            if (units.Count <= 0)
             {
-                return new TargetInfo([], BattleCommandError.TargetIncorrect);
+                return TargetInfo.Fail(BattleCommandError.TargetIncorrect);
             }
 
-            return new TargetInfo(targets, null);
+            if (!units.Any(unit => IsReachable(context, unit)))
+            {
+                return TargetInfo.Fail(BattleCommandError.TargetNotReachable);
+            }
+
+            return new TargetInfo([.. units.Select(unit => new BattleAttackUnitTarget(unit.Id))], null);
+        }
+
+        private static IReadOnlyList<BattleUnit> GetAreaUnits(UnitAttackArea area, BattleUnit targetUnit, Context context)
+        {
+            return area switch
+            {
+                UnitAttackArea.All => GetAllUnits(targetUnit, context),
+                UnitAttackArea.AllReachable => GetAllReachableUnits(targetUnit, context),
+                UnitAttackArea.Pattern pattern => GetPatternUnits(targetUnit, pattern, context),
+                UnitAttackArea.Block block => GetBlockUnits(targetUnit, block, context),
+                UnitAttackArea.NearNeighbor => GetNearNeighborUnits(targetUnit, context),
+                UnitAttackArea.NearPierce => GetNearPierceUnits(targetUnit, context),
+                UnitAttackArea.Pierce pierce => GetAreaUnits(pierce.Area, targetUnit, context),
+                UnitAttackArea.RandomPick pick => GetRandomPickUnits(targetUnit, pick, context),
+                UnitAttackArea.WhenWounded whenWounded => GetWhenWoundedUnits(targetUnit, whenWounded, context)
+            };
+        }
+
+        private static ImmutableArray<BattleUnitId> RollAreaUnitIds(
+            UnitAttackArea area,
+            BattleUnit targetUnit,
+            IReadOnlyList<BattleUnitId> hitIds,
+            Context context,
+            IRandomProvider random)
+        {
+            return area switch
+            {
+                UnitAttackArea.All => [],
+                UnitAttackArea.AllReachable => [],
+                UnitAttackArea.Pattern => [],
+                UnitAttackArea.Block => [],
+                UnitAttackArea.NearNeighbor => [],
+                UnitAttackArea.NearPierce => [],
+                UnitAttackArea.Pierce pierce => RollPierceUnitIds(targetUnit, pierce, hitIds, context, random),
+                UnitAttackArea.RandomPick pick => RollRandomPickUnitIds(targetUnit, pick, hitIds, context, random),
+                UnitAttackArea.WhenWounded whenWounded => RollWhenWoundedUnitIds(targetUnit, whenWounded, hitIds, context, random)
+            };
+        }
+
+        private static IReadOnlyList<BattleUnit> GetAllUnits(BattleUnit targetUnit, Context context)
+        {
+            List<BattleUnit> units = [.. EnumerateSideUnits(context, targetUnit.Side)];
+
+            if (units.Contains(targetUnit))
+            {
+                return units;
+            }
+            else
+            {
+                return [];
+            }
+        }
+
+        private static IReadOnlyList<BattleUnit> GetAllReachableUnits(BattleUnit targetUnit, Context context)
+        {
+            List<BattleUnit> units = [targetUnit];
+
+            foreach (BattleUnit unit in EnumerateSideUnits(context, targetUnit.Side))
+            {
+                if (unit.Id != targetUnit.Id && IsReachable(context, unit))
+                {
+                    units.Add(unit);
+                }
+            }
+
+            return units;
+        }
+
+        private static IReadOnlyList<BattleUnit> GetPatternUnits(BattleUnit targetUnit, UnitAttackArea.Pattern pattern, Context context)
+        {
+            GridPosition targetPosition = context.State.GetUnitPosition(targetUnit.Id);
+            IReadOnlyList<BattleUnit> units = GetOffsetUnits(targetUnit, targetPosition, pattern.Offsets, context);
+
+            if (units.Count <= 1 && pattern.BothLines && IsLarge(targetUnit, context))
+            {
+                return GetOffsetUnits(targetUnit, GridPosition.AtBackLine(targetPosition.Flank), pattern.Offsets, context);
+            }
+            else
+            {
+                return units;
+            }
+        }
+
+        private static IReadOnlyList<BattleUnit> GetOffsetUnits(
+            BattleUnit targetUnit,
+            GridPosition position,
+            ImmutableArray<UnitAttackAreaOffset> offsets,
+            Context context)
+        {
+            List<BattleUnit> units = [targetUnit];
+
+            foreach (UnitAttackAreaOffset offset in offsets)
+            {
+                BattleUnit? unit = GetPositionUnit(targetUnit.Side, new GridPosition(position.Line + offset.Line, position.Flank + offset.Flank), context);
+
+                if (unit is not null && !units.Contains(unit))
+                {
+                    units.Add(unit);
+                }
+            }
+
+            return units;
+        }
+
+        private static IReadOnlyList<BattleUnit> GetBlockUnits(BattleUnit targetUnit, UnitAttackArea.Block block, Context context)
+        {
+            GridPosition attackerPosition = context.State.GetUnitPosition(context.Attacker.Id);
+            GridPosition targetPosition = context.State.GetUnitPosition(targetUnit.Id);
+            List<BattleUnit> units = [targetUnit];
+
+            foreach (GridPosition position in AttackAreaCalculator.GetBlockPositions(block, targetPosition, attackerPosition))
+            {
+                BattleUnit? unit = GetPositionUnit(targetUnit.Side, position, context);
+
+                if (unit is not null && !units.Contains(unit))
+                {
+                    units.Add(unit);
+                }
+            }
+
+            return units;
+        }
+
+        private static IReadOnlyList<BattleUnit> GetNearNeighborUnits(BattleUnit targetUnit, Context context)
+        {
+            GridPosition attackerPosition = context.State.GetUnitPosition(context.Attacker.Id);
+            GridPosition targetPosition = context.State.GetUnitPosition(targetUnit.Id);
+
+            foreach (GridPosition position in AttackAreaCalculator.GetNearNeighborPositions(targetPosition, attackerPosition))
+            {
+                BattleUnit? unit = GetPositionUnit(targetUnit.Side, position, context);
+
+                if (unit is not null && context.State.GetUnitPosition(unit.Id).Line == targetPosition.Line)
+                {
+                    return [targetUnit, unit];
+                }
+            }
+
+            return [targetUnit];
+        }
+
+        private static IReadOnlyList<BattleUnit> GetNearPierceUnits(BattleUnit targetUnit, Context context)
+        {
+            GridPosition attackerPosition = context.State.GetUnitPosition(context.Attacker.Id);
+            GridPosition targetPosition = context.State.GetUnitPosition(targetUnit.Id);
+            bool isNear = Math.Abs(targetPosition.Flank - attackerPosition.Flank) <= 1 || GetLineUnits(targetUnit.Side, GridPosition.FrontLine, context).Count == 1;
+
+            if (isNear && ReachCalculator.IsInNearestLine(context.State, context.Attacker))
+            {
+                return [targetUnit, .. GetFlankUnits(targetUnit.Side, targetPosition.Flank, context).Where(unit => unit.Id != targetUnit.Id)];
+            }
+            else
+            {
+                return [targetUnit];
+            }
+        }
+
+        private static ImmutableArray<BattleUnitId> RollPierceUnitIds(
+            BattleUnit targetUnit,
+            UnitAttackArea.Pierce pierce,
+            IReadOnlyList<BattleUnitId> hitIds,
+            Context context,
+            IRandomProvider random)
+        {
+            ImmutableArray<BattleUnitId> areaIds = RollAreaUnitIds(pierce.Area, targetUnit, hitIds, context, random);
+            List<BattleUnitId> piercedIds = [.. hitIds, .. areaIds];
+            List<BattleUnitId> result = [.. areaIds];
+
+            foreach (BattleUnitId piercedId in piercedIds)
+            {
+                GridPosition position = context.State.GetUnitPosition(piercedId);
+
+                foreach (BattleUnit unit in GetFlankUnits(targetUnit.Side, position.Flank, context))
+                {
+                    if (!piercedIds.Contains(unit.Id) &&
+                        !result.Contains(unit.Id) &&
+                        random.Next(PercentMax) < pierce.ChancePercent)
+                    {
+                        result.Add(unit.Id);
+                    }
+                }
+            }
+
+            return [.. result];
+        }
+
+        private static IReadOnlyList<BattleUnit> GetRandomPickUnits(BattleUnit targetUnit, UnitAttackArea.RandomPick pick, Context context)
+        {
+            if (CanPick(targetUnit, pick, context))
+            {
+                return [targetUnit];
+            }
+            else
+            {
+                IReadOnlyList<BattleUnit> pool = GetRandomPickPool(targetUnit, pick, [], context);
+
+                return [.. pool.OrderBy(GetDistance).Take(1)];
+            }
+
+            int GetDistance(BattleUnit unit)
+            {
+                GridPosition targetPosition = context.State.GetUnitPosition(targetUnit.Id);
+                GridPosition position = context.State.GetUnitPosition(unit.Id);
+
+                return Math.Abs(position.Line - targetPosition.Line) + (Math.Abs(position.Flank - targetPosition.Flank) / 2);
+            }
+        }
+
+        private static ImmutableArray<BattleUnitId> RollRandomPickUnitIds(
+            BattleUnit targetUnit,
+            UnitAttackArea.RandomPick pick,
+            IReadOnlyList<BattleUnitId> hitIds,
+            Context context,
+            IRandomProvider random)
+        {
+            List<BattleUnitId> result = [];
+            BattleUnit fromUnit = targetUnit;
+            bool hasPool = true;
+
+            for (int index = 0; index < pick.Count && hasPool; index++)
+            {
+                IReadOnlyList<BattleUnit> pool = GetRandomPickPool(fromUnit, pick, [.. hitIds, .. result], context);
+
+                if (pool.Count > 0)
+                {
+                    BattleUnit unit = pool[random.Next(pool.Count)];
+
+                    result.Add(unit.Id);
+
+                    if (pick.IsChained)
+                    {
+                        fromUnit = unit;
+                    }
+                }
+                else
+                {
+                    hasPool = false;
+                }
+            }
+
+            return [.. result];
+        }
+
+        private static IReadOnlyList<BattleUnit> GetRandomPickPool(
+            BattleUnit fromUnit,
+            UnitAttackArea.RandomPick pick,
+            IReadOnlyList<BattleUnitId> hitIds,
+            Context context)
+        {
+            GridPosition fromPosition = context.State.GetUnitPosition(fromUnit.Id);
+
+            foreach (IReadOnlyList<GridPosition> positions in GetRandomPickPositions(fromPosition, pick.Type))
+            {
+                List<BattleUnit> pool = [];
+
+                foreach (GridPosition position in positions)
+                {
+                    BattleUnit? unit = GetPositionUnit(fromUnit.Side, position, context);
+
+                    if (unit is not null &&
+                        !hitIds.Contains(unit.Id) &&
+                        !pool.Contains(unit) &&
+                        CanPick(unit, pick, context))
+                    {
+                        pool.AddRange(Enumerable.Repeat(unit, GetRandomPickWeight(unit, pick, context)));
+                    }
+                }
+
+                if (pool.Count > 0)
+                {
+                    return pool;
+                }
+            }
+
+            return [];
+        }
+
+        private static IReadOnlyList<IReadOnlyList<GridPosition>> GetRandomPickPositions(GridPosition fromPosition, UnitAttackPickType type)
+        {
+            List<GridPosition> positions = [];
+
+            for (int flank = 0; flank < GridPosition.FlankCount; flank++)
+            {
+                for (int line = 0; line < GridPosition.LineCount; line++)
+                {
+                    positions.Add(new GridPosition(line, flank));
+                }
+            }
+
+            return type switch
+            {
+                UnitAttackPickType.LineNeighbor =>
+                    [[.. positions.Where(position => IsWithinOneFlank(position) && position.Line == fromPosition.Line)]],
+                UnitAttackPickType.Neighbor =>
+                    [[.. positions.Where(IsWithinOneFlank)]],
+                UnitAttackPickType.Any =>
+                    [positions],
+                UnitAttackPickType.AnyExceptAttacker =>
+                    [positions],
+                UnitAttackPickType.BackLineFirst =>
+                    [[.. positions.Where(position => position.IsBackLine)], [.. positions.Where(position => position.IsFrontLine)]]
+            };
+
+            bool IsWithinOneFlank(GridPosition position)
+            {
+                return Math.Abs(position.Flank - fromPosition.Flank) <= 1;
+            }
+        }
+
+        private static bool CanPick(BattleUnit unit, UnitAttackArea.RandomPick pick, Context context)
+        {
+            return pick.Type != UnitAttackPickType.AnyExceptAttacker || unit.Id != context.Attacker.Id;
+        }
+
+        private static int GetRandomPickWeight(BattleUnit unit, UnitAttackArea.RandomPick pick, Context context)
+        {
+            if (IsLarge(unit, context))
+            {
+                return pick.LargeUnitWeight;
+            }
+            else
+            {
+                return 1;
+            }
+        }
+
+        private static IReadOnlyList<BattleUnit> GetWhenWoundedUnits(BattleUnit targetUnit, UnitAttackArea.WhenWounded whenWounded, Context context)
+        {
+            if (IsWounded(whenWounded, context))
+            {
+                return GetAreaUnits(whenWounded.Area, targetUnit, context);
+            }
+            else
+            {
+                return [targetUnit];
+            }
+        }
+
+        private static ImmutableArray<BattleUnitId> RollWhenWoundedUnitIds(
+            BattleUnit targetUnit,
+            UnitAttackArea.WhenWounded whenWounded,
+            IReadOnlyList<BattleUnitId> hitIds,
+            Context context,
+            IRandomProvider random)
+        {
+            if (IsWounded(whenWounded, context))
+            {
+                return RollAreaUnitIds(whenWounded.Area, targetUnit, hitIds, context, random);
+            }
+            else
+            {
+                return [];
+            }
+        }
+
+        private static bool IsWounded(UnitAttackArea.WhenWounded whenWounded, Context context)
+        {
+            UnitStats stats = context.Engine.UnitStats.GetBattleUnitStats(context.State, context.Attacker.Id);
+
+            return context.Attacker.Hitpoints * PercentMax < whenWounded.HitpointsPercent * stats.MaxHitpoints;
+        }
+
+        private static IReadOnlyList<BattleUnit> GetLineUnits(BattleSide side, int line, Context context)
+        {
+            List<BattleUnit> units = [];
+
+            for (int flank = 0; flank < GridPosition.FlankCount; flank++)
+            {
+                BattleUnit? unit = GetPositionUnit(side, new GridPosition(line, flank), context);
+
+                if (unit is not null && !units.Contains(unit))
+                {
+                    units.Add(unit);
+                }
+            }
+
+            return units;
+        }
+
+        private static IReadOnlyList<BattleUnit> GetFlankUnits(BattleSide side, int flank, Context context)
+        {
+            List<BattleUnit> units = [];
+
+            for (int line = 0; line < GridPosition.LineCount; line++)
+            {
+                BattleUnit? unit = GetPositionUnit(side, new GridPosition(line, flank), context);
+
+                if (unit is not null && !units.Contains(unit))
+                {
+                    units.Add(unit);
+                }
+            }
+
+            return units;
+        }
+
+        private static BattleUnit? GetPositionUnit(BattleSide side, GridPosition position, Context context)
+        {
+            if (!UnitGrid<BattleUnit>.IsValidPosition(position))
+            {
+                return null;
+            }
+
+            UnitGrid<BattleUnit> grid = context.State.GetGrid(side);
+            BattleUnit? unit = grid[position];
+
+            if (unit is not null && CanTarget(unit, context.Attack))
+            {
+                return unit;
+            }
+            else
+            {
+                return null;
+            }
+        }
+
+        private static bool IsLarge(BattleUnit unit, Context context)
+        {
+            UnitGrid<BattleUnit> grid = context.State.GetGrid(unit.Side);
+            GridPosition position = context.State.GetUnitPosition(unit.Id);
+
+            return grid.IsLargeAt(position);
+        }
+
+        private static bool IsReachable(Context context, BattleUnit unit)
+        {
+            UnitAttackTypeInfo attackTypeInfo = context.Attack.Type.GetInfo();
+
+            if (attackTypeInfo.TargetType == UnitAttackTargetType.Enemy)
+            {
+                return ReachCalculator.IsTargetReachable(context.State, context.Engine, context.Attacker, unit, context.Attack);
+            }
+            else
+            {
+                return true;
+            }
         }
 
         private static bool IsTargetSide(Context context, BattleSide side)
@@ -128,13 +540,13 @@ internal static partial class BattleAttackCalculator
             };
         }
 
-        private static IEnumerable<BattleAttackTarget> EnumerateSideTargets(Context context, BattleSide side)
+        private static IEnumerable<BattleUnit> EnumerateSideUnits(Context context, BattleSide side)
         {
             foreach ((BattleUnit unit, _) in context.State.GetGrid(side).GetUnits())
             {
                 if (CanTarget(unit, context.Attack))
                 {
-                    yield return new BattleAttackUnitTarget(unit.Id);
+                    yield return unit;
                 }
             }
         }

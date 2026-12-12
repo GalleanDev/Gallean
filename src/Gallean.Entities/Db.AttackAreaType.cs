@@ -5,6 +5,13 @@ public static partial class Db
     public enum AttackAreaType
     {
         All,
-        Pattern
+        AllReachable,
+        Pattern,
+        Block,
+        NearNeighbor,
+        NearPierce,
+        Pierce,
+        RandomPick,
+        WhenWounded
     }
 }
