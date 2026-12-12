@@ -48,8 +48,12 @@ internal sealed class ReduceLevelAttackResolver : BattleAbstractAttackResolver, 
                 definitionId,
                 level);
 
-            int? remainingTurns = null;
-            if (!attack.IsInfinite)
+            int? remainingTurns;
+            if (attack.IsInfinite)
+            {
+                remainingTurns = null;
+            }
+            else
             {
                 remainingTurns = context.Globals.ReduceLevelEffectDurationTurns;
             }
