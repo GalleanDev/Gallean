@@ -97,7 +97,7 @@ internal sealed class SummonAttackResolver : IBattleAttackResolver, IStaticInsta
         GridPosition targetPosition,
         UnitAttackDefinition attack)
     {
-        if (attack.Reach == UnitAttackReach.All)
+        if (attack.Reach.Area == UnitAttackArea.All)
         {
             return SummonCalculator.GetSummonPositions(state, side);
         }

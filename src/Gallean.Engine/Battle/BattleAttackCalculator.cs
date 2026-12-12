@@ -132,7 +132,7 @@ internal static partial class BattleAttackCalculator
 
             BattleUnitAttackStepEvent step = new(attackerId, attackIds, [.. targetIds], 0, [], 0);
 
-            if (attack.Reach != UnitAttackReach.All)
+            if (attack.Reach.Area != UnitAttackArea.All)
             {
                 BattleAttackResult stepResult = ResolveAttackStep(state, context, step);
 

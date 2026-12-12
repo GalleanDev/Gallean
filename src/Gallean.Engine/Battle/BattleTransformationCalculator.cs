@@ -112,7 +112,7 @@ internal static class BattleTransformationCalculator
             {
                 UnitDefinition form = forms[(start + offset) % forms.Length];
 
-                if (form.Attack.Reach != UnitAttackReach.Adjacent)
+                if (!form.Attack.Reach.IsMelee)
                 {
                     return form;
                 }

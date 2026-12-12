@@ -168,7 +168,7 @@ internal static class SummonCalculator
                 int index = (start + offset) % candidates.Count;
                 UnitDefinition definition = definitions.GetUnit(candidates[index]);
 
-                if (definition.Attack.Reach != UnitAttackReach.Adjacent)
+                if (!definition.Attack.Reach.IsMelee)
                 {
                     return candidates[index];
                 }

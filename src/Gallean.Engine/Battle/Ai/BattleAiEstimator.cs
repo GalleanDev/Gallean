@@ -14,7 +14,7 @@ internal sealed class BattleAiEstimator(IEngineContext context)
             power *= 2;
         }
 
-        if (definition.Attack.Reach == UnitAttackReach.All)
+        if (definition.Attack.Reach.Area == UnitAttackArea.All)
         {
             power *= 3;
         }

@@ -24,7 +24,7 @@ internal static partial class BattleAttackCalculator
                 return new TargetInfo([], BattleCommandError.TargetIncorrect);
             }
 
-            if (context.Attack.Reach == UnitAttackReach.All)
+            if (context.Attack.Reach.Area == UnitAttackArea.All)
             {
                 List<BattleAttackTarget> targets = [.. EnumerateSideTargets(context, targetUnit.Side)];
 
@@ -53,7 +53,7 @@ internal static partial class BattleAttackCalculator
 
         private static TargetInfo ResolveTile(BattleAttackTileTarget target, Context context)
         {
-            if (context.Attack.Reach != UnitAttackReach.All)
+            if (context.Attack.Reach.Area != UnitAttackArea.All)
             {
                 return new TargetInfo([], BattleCommandError.AttackRequiresUnitTarget);
             }

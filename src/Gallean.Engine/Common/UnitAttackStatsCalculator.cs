@@ -67,7 +67,7 @@ internal static class UnitAttackStatsCalculator
 
     private static int GetAccuracyReductionPerTarget(UnitDefinition definition, IGameDefinitionProvider definitions, GlobalVariables globals)
     {
-        if (definition is { Category: UnitCategory.Leader, Attack.Reach: UnitAttackReach.All })
+        if (definition is { Category: UnitCategory.Leader, Attack.Reach.Area: UnitAttackArea.All })
         {
             WorldRaceDefinition race = definitions.GetRace(definition.Race);
 

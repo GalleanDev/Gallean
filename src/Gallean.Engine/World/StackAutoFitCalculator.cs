@@ -401,7 +401,7 @@ internal static partial class StackAutoFitCalculator
             {
                 IReadOnlyList<GridPosition> positions;
 
-                if (candidate.Definition.Attack.Reach is UnitAttackReach.Any or UnitAttackReach.All)
+                if (!candidate.Definition.Attack.Reach.IsMelee)
                 {
                     positions = BackOrder;
                 }

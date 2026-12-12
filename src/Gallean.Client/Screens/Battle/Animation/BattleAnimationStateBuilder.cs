@@ -1168,7 +1168,7 @@ internal sealed partial class BattleAnimationStateBuilder(
     {
         (TimeSpan start, TimeSpan duration) = AddRecoil(target, at);
 
-        if (attack.Definition is { Reach: UnitAttackReach.Adjacent, Type: UnitAttackType.Damage } &&
+        if (attack.Definition is { Reach.IsMelee: true, Type: UnitAttackType.Damage } &&
             attack.Actor.Footprint.Position.IsFrontLine &&
             target.Unit.Footprint.Position.IsFrontLine)
         {

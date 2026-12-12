@@ -129,7 +129,7 @@ internal sealed partial class WorldAiPlanner
                     {
                         UnitDefinition definition = context.Engine.Definitions.GetUnit(unit.DefinitionId);
 
-                        if (unit.IsAlive && definition.Attack.Reach is UnitAttackReach.Any or UnitAttackReach.All)
+                        if (unit.IsAlive && !definition.Attack.Reach.IsMelee)
                         {
                             return UtilityScore.Of(CounterfeitOrdersValue);
                         }

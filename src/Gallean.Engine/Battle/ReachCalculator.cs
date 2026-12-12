@@ -4,7 +4,7 @@ internal static class ReachCalculator
 {
     public static bool IsTargetReachable(BattleState state, BattleUnit attacker, BattleUnit target, UnitAttackDefinition attack)
     {
-        if (attack.Reach is UnitAttackReach.Any or UnitAttackReach.All)
+        if (!attack.Reach.IsMelee)
         {
             return true;
         }
