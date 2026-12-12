@@ -26,6 +26,7 @@ public static partial class Db
         ResourceSet? RodCost = null,
         int? ShatterArmorPerHitLimit = null,
         bool? ShatterAttackCanMiss = null,
+        int? ShatterDamageUpgradePercent = null,
         int? SpellPowerRing1 = null,
         int? SpellPowerRing2 = null,
         int? SpellPowerRing3 = null,

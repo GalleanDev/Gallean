@@ -18,7 +18,7 @@ internal static class UnitAttackStatsCalculator
         ImmutableArray<UnitModifierDefinition> modifierDefinitions = [.. modifiers.Select(modifier => definitions.GetUnitModifier(modifier.DefinitionId))];
 
         int accuracy = attack.Accuracy > 0 ? attack.Accuracy + upgrade.Accuracy : attack.Accuracy;
-        int damage = attack.Damage > 0 ? attack.Damage + upgrade.Damage : attack.Damage;
+        int damage = attack.Damage > 0 ? attack.Damage + GetDamageUpgrade(attack, upgrade, globals) : attack.Damage;
         int heal = attack.Heal > 0 ? attack.Heal + upgrade.Heal : 0;
         int modifierDrainPercent = 0;
 
@@ -138,6 +138,18 @@ internal static class UnitAttackStatsCalculator
             UnitAttackType.GiveProtection => 0,
             UnitAttackType.ReduceArmor => 0
         };
+    }
+
+    private static int GetDamageUpgrade(UnitAttackDefinition attack, UnitDynamicUpgrade upgrade, GlobalVariables globals)
+    {
+        if (attack.Type is UnitAttackType.ReduceArmor)
+        {
+            return (int)Math.Round(upgrade.Damage * globals.ShatterDamageUpgradePercent / 100.0, MidpointRounding.AwayFromZero);
+        }
+        else
+        {
+            return upgrade.Damage;
+        }
     }
 
     private static int GetCriticalHitDamagePercent(UnitAttackDefinition attack, LeaderAbility abilities, GlobalVariables globals)

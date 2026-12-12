@@ -253,6 +253,7 @@ public sealed record GlobalVariables
     internal int ShatterArmorPerHitLimit { get; init; } = 100;
     internal int ShatterArmorTotalLimit { get; init; } = 100;
     internal bool ShatterAttackCanMiss { get; init; } = false;
+    internal int ShatterDamageUpgradePercent { get; init; } = 100;
     internal int SpellModifierDurationTurns { get; init; } = 1;
     internal int SpellPowerRing0 { get; init; } = 100;
     internal int SpellPowerRing1 { get; init; } = 80;

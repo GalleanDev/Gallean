@@ -31,6 +31,7 @@ internal static class GlobalVariablesLoader
             RodCost = LoadRodCost(globals.RodCost, original.RodCost),
             ShatterArmorPerHitLimit = globals.ShatterArmorPerHitLimit ?? original.ShatterArmorPerHitLimit,
             ShatterAttackCanMiss = globals.ShatterAttackCanMiss ?? original.ShatterAttackCanMiss,
+            ShatterDamageUpgradePercent = globals.ShatterDamageUpgradePercent ?? original.ShatterDamageUpgradePercent,
             SpellPowerRing1 = globals.SpellPowerRing1 ?? original.SpellPowerRing1,
             SpellPowerRing2 = globals.SpellPowerRing2 ?? original.SpellPowerRing2,
             SpellPowerRing3 = globals.SpellPowerRing3 ?? original.SpellPowerRing3,
