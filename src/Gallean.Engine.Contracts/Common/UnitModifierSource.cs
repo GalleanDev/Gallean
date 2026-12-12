@@ -9,5 +9,6 @@ public enum UnitModifierSource
     Potion,
     Spell,
     Native,
-    Attack
+    Attack,
+    Group
 }

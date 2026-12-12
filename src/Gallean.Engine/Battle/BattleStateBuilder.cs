@@ -46,7 +46,9 @@ internal sealed class BattleStateBuilder(IGameDefinitionProvider definitions)
         UnitGrid<BattleUnit> attackerGrid = BuildGrid(positionedUnits, BattleSide.Attacker, definitions);
         UnitGrid<BattleUnit> defenderGrid = BuildGrid(positionedUnits, BattleSide.Defender, definitions);
 
-        return new BattleState(attackerGrid, defenderGrid, default, [], [], [.. items], BattleRound.Normal(1), null, modifiers, info);
+        BattleState state = new(attackerGrid, defenderGrid, default, [], [], [.. items], BattleRound.Normal(1), null, modifiers, info);
+
+        return UnitGroupModifierCalculator.UpdateUnitModifiers(state, definitions);
     }
 
     private static UnitGrid<BattleUnit> BuildGrid(

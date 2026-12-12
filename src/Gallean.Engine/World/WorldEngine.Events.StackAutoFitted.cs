@@ -30,7 +30,7 @@ internal partial class WorldEngine
             })
         };
 
-        return state with
+        state = state with
         {
             Fortifications = state.Fortifications.SetItem(fortification.Id, fortification with
             {
@@ -38,5 +38,7 @@ internal partial class WorldEngine
                 Inventory = ev.GarrisonInventory
             })
         };
+
+        return UnitGroupModifierCalculator.UpdateUnitModifiers(state, Context.Definitions);
     }
 }

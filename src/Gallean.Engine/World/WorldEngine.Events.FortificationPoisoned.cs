@@ -7,6 +7,8 @@ internal partial class WorldEngine
         WorldFortification fortification = state.Fortifications[ev.FortificationId];
         WorldFortification updatedFortification = fortification with { Garrison = ev.PoisonedGarrison };
 
-        return state with { Fortifications = state.Fortifications.SetItem(ev.FortificationId, updatedFortification) };
+        state = state with { Fortifications = state.Fortifications.SetItem(ev.FortificationId, updatedFortification) };
+
+        return UnitGroupModifierCalculator.UpdateUnitModifiers(state, Context.Definitions);
     }
 }

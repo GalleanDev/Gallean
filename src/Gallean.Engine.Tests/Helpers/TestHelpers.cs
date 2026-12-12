@@ -59,7 +59,8 @@ internal static class TestHelpers
             new UnitModifierDefinitionId(id),
             DescriptionTextId: new GlobalTextId("description"),
             SimpleModifierEffects(),
-            ConditionalEffects: []);
+            ConditionalEffects: [],
+            GroupModifierIds: []);
     }
 
     public static UnitModifierEffects SimpleModifierEffects()

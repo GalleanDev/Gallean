@@ -4,6 +4,8 @@ internal partial class WorldEngine
 {
     WorldState IWorldEventVisitor<WorldState, WorldState>.Visit(WorldGameResumedEvent ev, WorldState state)
     {
-        return UnitNativeModifierCalculator.UpdateUnitModifiers(state, Context.Definitions);
+        state = UnitNativeModifierCalculator.UpdateUnitModifiers(state, Context.Definitions);
+
+        return UnitGroupModifierCalculator.UpdateUnitModifiers(state, Context.Definitions);
     }
 }

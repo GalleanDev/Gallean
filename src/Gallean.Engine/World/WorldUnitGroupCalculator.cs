@@ -75,6 +75,7 @@ internal static class WorldUnitGroupCalculator
             newState, target,
             LeaderEquipmentCalculator.UpdateUnitModifiers(newTargetUnits, targetEquipment, definitions));
 
+        newState = UnitGroupModifierCalculator.UpdateUnitModifiers(newState, definitions);
         newState = FortificationCalculator.UpdateUnitModifiers(newState, definitions);
 
         error = null;

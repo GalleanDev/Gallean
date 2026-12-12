@@ -270,7 +270,8 @@ public sealed class MageTabViewModelTests
                 PurchaseDiscountPercent: 10,
                 LeaderAbilities: LeaderAbility.None,
                 Wards: []),
-            ConditionalEffects: []);
+            ConditionalEffects: [],
+            GroupModifierIds: []);
 
         WorldSpellDefinition spellDefinition = Spell("spell", level: 2, new WorldResourceSet(200, 0, 0, 0, 0, 0));
 

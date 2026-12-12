@@ -7,10 +7,12 @@ internal partial class BattleEngine
         BattleUnit unit = state.GetUnit(ev.UnitId);
         UnitModifierDefinition modifier = Context.Definitions.GetUnitModifier(ev.Modifier.DefinitionId);
 
-        return state.WithUnit(unit with
+        state = state.WithUnit(unit with
         {
             Modifiers = unit.Modifiers.Add(ev.Modifier),
             ConsumedWards = unit.ConsumedWards.RemoveRange(modifier.Effects.Wards)
         });
+
+        return UnitGroupModifierCalculator.UpdateUnitModifiers(state, Context.Definitions);
     }
 }

@@ -23,7 +23,9 @@ internal partial class BattleEngine
             });
         }
 
-        return state with { Outcome = new BattleOutcome(ev.WinningSide) };
+        state = state with { Outcome = new BattleOutcome(ev.WinningSide) };
+
+        return UnitGroupModifierCalculator.UpdateUnitModifiers(state, Context.Definitions);
 
         static bool IsRetained(BattleAbstractStatusEffect effect)
         {

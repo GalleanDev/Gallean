@@ -27,10 +27,12 @@ internal partial class BattleEngine
             state = state with { DefenderGrid = newGrid };
         }
 
-        return state with
+        state = state with
         {
             TurnQueue = state.TurnQueue.RemoveAll(turn => turn.UnitId == ev.UnitId),
             WaitingQueue = state.WaitingQueue.RemoveAll(turn => turn.UnitId == ev.UnitId)
         };
+
+        return UnitGroupModifierCalculator.UpdateUnitModifiers(state, Context.Definitions);
     }
 }

@@ -314,7 +314,8 @@ internal static class UnitPermanentModifierBuilder
             UnitModifierSource.Potion => Tr("Potion"),
             UnitModifierSource.Spell => Tr("Spell"),
             UnitModifierSource.Native => Tr("Innate"),
-            UnitModifierSource.Attack => Tr("Until the caster's next turn")
+            UnitModifierSource.Attack => Tr("Until the caster's next turn"),
+            UnitModifierSource.Group => Tr("From the party")
         };
     }
 }

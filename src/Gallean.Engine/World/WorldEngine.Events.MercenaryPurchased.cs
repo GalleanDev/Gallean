@@ -54,6 +54,8 @@ internal partial class WorldEngine
             Sites = state.Sites.SetItem(updatedSite.Id, updatedSite)
         };
 
-        return UnitNativeModifierCalculator.UpdateUnitModifiers(updatedState, Context.Definitions);
+        updatedState = UnitNativeModifierCalculator.UpdateUnitModifiers(updatedState, Context.Definitions);
+
+        return UnitGroupModifierCalculator.UpdateUnitModifiers(updatedState, Context.Definitions);
     }
 }

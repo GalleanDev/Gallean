@@ -6,6 +6,8 @@ internal partial class BattleEngine
     {
         BattleUnit unit = state.GetUnit(ev.UnitId);
 
-        return state.WithUnit(unit with { Hitpoints = ev.HitpointsAfter, IsRevived = true });
+        state = state.WithUnit(unit with { Hitpoints = ev.HitpointsAfter, IsRevived = true });
+
+        return UnitGroupModifierCalculator.UpdateUnitModifiers(state, Context.Definitions);
     }
 }

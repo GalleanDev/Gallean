@@ -27,6 +27,8 @@ internal partial class WorldEngine
             };
         }
 
+        resolvedState = UnitGroupModifierCalculator.UpdateUnitModifiers(resolvedState, Context.Definitions);
+
         return FortificationCalculator.UpdateUnitModifiers(resolvedState, Context.Definitions);
     }
 

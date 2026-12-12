@@ -8,6 +8,8 @@ internal partial class WorldEngine
         WorldUnit target = units.GetUnit(ev.UnitId);
         UnitGrid<WorldUnit> updatedUnits = units.Replace(target, target with { Hitpoints = ev.Hitpoints });
 
-        return WorldUnitGroupCalculator.WithUnits(state, ev.Group, updatedUnits);
+        state = WorldUnitGroupCalculator.WithUnits(state, ev.Group, updatedUnits);
+
+        return UnitGroupModifierCalculator.UpdateUnitModifiers(state, Context.Definitions);
     }
 }

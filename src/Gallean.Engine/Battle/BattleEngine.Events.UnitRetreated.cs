@@ -6,11 +6,13 @@ internal partial class BattleEngine
     {
         BattleUnit unit = state.GetUnit(ev.UnitId);
 
-        return state.WithUnit(unit with
+        state = state.WithUnit(unit with
         {
             StatusEffects = unit.StatusEffects
                 .RemoveAll(effect => effect is BattleRetreatStatusEffect)
                 .Add(new BattleRetreatedStatusEffect())
         });
+
+        return UnitGroupModifierCalculator.UpdateUnitModifiers(state, Context.Definitions);
     }
 }

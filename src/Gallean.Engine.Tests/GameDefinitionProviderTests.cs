@@ -495,7 +495,8 @@ public sealed class GameDefinitionProviderTests
                 PurchaseDiscountPercent: 0,
                 LeaderAbilities: LeaderAbility.None,
                 Wards: []),
-            ConditionalEffects: [])));
+            ConditionalEffects: [],
+            GroupModifierIds: [])));
 
         Assert.That(provider.GetUnitModifier(new UnitModifierDefinitionId("G000UM9037")), Is.EqualTo(new UnitModifierDefinition(
             new UnitModifierDefinitionId("G000UM9037"),
@@ -522,7 +523,8 @@ public sealed class GameDefinitionProviderTests
                 PurchaseDiscountPercent: 0,
                 LeaderAbilities: LeaderAbility.None,
                 Wards: []),
-            ConditionalEffects: [])));
+            ConditionalEffects: [],
+            GroupModifierIds: [])));
 
         Assert.That(provider.GetUnitModifier(new UnitModifierDefinitionId("G000UM9032")), Is.EqualTo(new UnitModifierDefinition(
             new UnitModifierDefinitionId("G000UM9032"),
@@ -549,7 +551,8 @@ public sealed class GameDefinitionProviderTests
                 PurchaseDiscountPercent: 0,
                 LeaderAbilities: LeaderAbility.None,
                 Wards: []),
-            ConditionalEffects: [])));
+            ConditionalEffects: [],
+            GroupModifierIds: [])));
     }
 
     [Test]
@@ -582,7 +585,8 @@ public sealed class GameDefinitionProviderTests
                 PurchaseDiscountPercent: 0,
                 LeaderAbilities: LeaderAbility.None,
                 Wards: []),
-            ConditionalEffects: [])));
+            ConditionalEffects: [],
+            GroupModifierIds: [])));
 
         Assert.That(provider.GetUnitModifier(new UnitModifierDefinitionId("G000UM2007")), Is.EqualTo(new UnitModifierDefinition(
             new UnitModifierDefinitionId("G000UM2007"),
@@ -609,7 +613,8 @@ public sealed class GameDefinitionProviderTests
                 PurchaseDiscountPercent: 0,
                 LeaderAbilities: LeaderAbility.None,
                 Wards: []),
-            ConditionalEffects: [])));
+            ConditionalEffects: [],
+            GroupModifierIds: [])));
 
         Assert.That(provider.GetUnitModifier(new UnitModifierDefinitionId("G000UM0003")), Is.EqualTo(new UnitModifierDefinition(
             new UnitModifierDefinitionId("G000UM0003"),
@@ -636,7 +641,8 @@ public sealed class GameDefinitionProviderTests
                 PurchaseDiscountPercent: 0,
                 LeaderAbilities: LeaderAbility.None,
                 Wards: []),
-            ConditionalEffects: [])));
+            ConditionalEffects: [],
+            GroupModifierIds: [])));
 
         Assert.That(provider.GetUnitModifier(new UnitModifierDefinitionId("G000UM0002")), Is.EqualTo(new UnitModifierDefinition(
             new UnitModifierDefinitionId("G000UM0002"),
@@ -663,7 +669,8 @@ public sealed class GameDefinitionProviderTests
                 PurchaseDiscountPercent: 0,
                 LeaderAbilities: LeaderAbility.None,
                 Wards: []),
-            ConditionalEffects: [])));
+            ConditionalEffects: [],
+            GroupModifierIds: [])));
 
         Assert.That(provider.GetUnitModifier(new UnitModifierDefinitionId("G000UM0036")), Is.EqualTo(new UnitModifierDefinition(
             new UnitModifierDefinitionId("G000UM0036"),
@@ -690,7 +697,8 @@ public sealed class GameDefinitionProviderTests
                 PurchaseDiscountPercent: 0,
                 LeaderAbilities: LeaderAbility.None,
                 Wards: []),
-            ConditionalEffects: [])));
+            ConditionalEffects: [],
+            GroupModifierIds: [])));
 
         Assert.That(provider.GetUnitModifier(new UnitModifierDefinitionId("G000UM2503")), Is.EqualTo(new UnitModifierDefinition(
             new UnitModifierDefinitionId("G000UM2503"),
@@ -717,7 +725,8 @@ public sealed class GameDefinitionProviderTests
                 PurchaseDiscountPercent: 0,
                 LeaderAbilities: LeaderAbility.None,
                 Wards: []),
-            ConditionalEffects: [])));
+            ConditionalEffects: [],
+            GroupModifierIds: [])));
 
         Assert.That(provider.GetUnitModifier(new UnitModifierDefinitionId("G000UM7546")), Is.EqualTo(new UnitModifierDefinition(
             new UnitModifierDefinitionId("G000UM7546"),
@@ -744,7 +753,8 @@ public sealed class GameDefinitionProviderTests
                 PurchaseDiscountPercent: 0,
                 LeaderAbilities: LeaderAbility.None,
                 Wards: []),
-            ConditionalEffects: [])));
+            ConditionalEffects: [],
+            GroupModifierIds: [])));
 
         Assert.That(provider.GetUnitModifier(new UnitModifierDefinitionId("G000UM7548")), Is.EqualTo(new UnitModifierDefinition(
             new UnitModifierDefinitionId("G000UM7548"),
@@ -771,7 +781,8 @@ public sealed class GameDefinitionProviderTests
                 PurchaseDiscountPercent: 10,
                 LeaderAbilities: LeaderAbility.None,
                 Wards: []),
-            ConditionalEffects: [])));
+            ConditionalEffects: [],
+            GroupModifierIds: [])));
 
         Assert.That(provider.GetUnitModifier(new UnitModifierDefinitionId("G000UM9031")), Is.EqualTo(new UnitModifierDefinition(
             new UnitModifierDefinitionId("G000UM9031"),
@@ -798,7 +809,8 @@ public sealed class GameDefinitionProviderTests
                 PurchaseDiscountPercent: 0,
                 LeaderAbilities: LeaderAbility.None,
                 Wards: []),
-            ConditionalEffects: [])));
+            ConditionalEffects: [],
+            GroupModifierIds: [])));
 
         Assert.That(provider.GetUnitModifier(new UnitModifierDefinitionId("G000UM4015")), Is.EqualTo(new UnitModifierDefinition(
             new UnitModifierDefinitionId("G000UM4015"),
@@ -825,7 +837,8 @@ public sealed class GameDefinitionProviderTests
                 PurchaseDiscountPercent: 0,
                 LeaderAbilities: LeaderAbility.None,
                 Wards: []),
-            ConditionalEffects: [])));
+            ConditionalEffects: [],
+            GroupModifierIds: [])));
 
         Assert.That(provider.GetUnitModifier(new UnitModifierDefinitionId("G000UM9035")), Is.EqualTo(new UnitModifierDefinition(
             new UnitModifierDefinitionId("G000UM9035"),
@@ -852,7 +865,8 @@ public sealed class GameDefinitionProviderTests
                 PurchaseDiscountPercent: 0,
                 LeaderAbilities: LeaderAbility.None,
                 Wards: []),
-            ConditionalEffects: [])));
+            ConditionalEffects: [],
+            GroupModifierIds: [])));
     }
 
     [Test]
@@ -885,7 +899,8 @@ public sealed class GameDefinitionProviderTests
                 PurchaseDiscountPercent: 0,
                 LeaderAbilities: LeaderAbility.None,
                 Wards: []),
-            ConditionalEffects: [])));
+            ConditionalEffects: [],
+            GroupModifierIds: [])));
     }
 
     [Test]
@@ -918,7 +933,8 @@ public sealed class GameDefinitionProviderTests
                 PurchaseDiscountPercent: 0,
                 LeaderAbilities: LeaderAbility.None,
                 Wards: []),
-            ConditionalEffects: [])));
+            ConditionalEffects: [],
+            GroupModifierIds: [])));
     }
 
     [Test]
@@ -951,7 +967,8 @@ public sealed class GameDefinitionProviderTests
                 PurchaseDiscountPercent: 0,
                 LeaderAbilities: LeaderAbility.None,
                 Wards: []),
-            ConditionalEffects: [])));
+            ConditionalEffects: [],
+            GroupModifierIds: [])));
 
         Assert.That(provider.GetUnitModifier(new UnitModifierDefinitionId("G000UM9002")), Is.EqualTo(new UnitModifierDefinition(
             new UnitModifierDefinitionId("G000UM9002"),
@@ -978,7 +995,8 @@ public sealed class GameDefinitionProviderTests
                 PurchaseDiscountPercent: 0,
                 LeaderAbilities: LeaderAbility.None,
                 Wards: []),
-            ConditionalEffects: [])));
+            ConditionalEffects: [],
+            GroupModifierIds: [])));
 
         Assert.That(provider.GetUnitModifier(new UnitModifierDefinitionId("G000UM7545")), Is.EqualTo(new UnitModifierDefinition(
             new UnitModifierDefinitionId("G000UM7545"),
@@ -1005,7 +1023,8 @@ public sealed class GameDefinitionProviderTests
                 PurchaseDiscountPercent: 0,
                 LeaderAbilities: LeaderAbility.None,
                 Wards: []),
-            ConditionalEffects: [])));
+            ConditionalEffects: [],
+            GroupModifierIds: [])));
     }
 
     [Test]
@@ -1645,7 +1664,8 @@ public sealed class GameDefinitionProviderTests
                 PurchaseDiscountPercent: 0,
                 LeaderAbilities: LeaderAbility.WeaponArmorUse,
                 Wards: []),
-            ConditionalEffects: [])));
+            ConditionalEffects: [],
+            GroupModifierIds: [])));
     }
 
     [Test]
@@ -2520,7 +2540,8 @@ public sealed class GameDefinitionProviderTests
                 PurchaseDiscountPercent: 0,
                 LeaderAbilities: LeaderAbility.None,
                 Wards: []),
-            ConditionalEffects: [])));
+            ConditionalEffects: [],
+            GroupModifierIds: [])));
     }
 
     [Test]
@@ -2704,6 +2725,54 @@ public sealed class GameDefinitionProviderTests
         Assert.That(
             () => new GameDefinitionProvider(globalDb, modId: null),
             Throws.TypeOf<InvalidDataException>().With.Message.EqualTo("Native unit modifier 'g000um9999' was not found."));
+    }
+
+    [Test]
+    public void GroupModifiersTest()
+    {
+        GlobalDatabase commonDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
+
+        List<Db.UnitGroupModifier> groupModifiers =
+        [
+            new Db.UnitGroupModifier(new Db.Id("g000um0001"), new Db.Id("g000um0002")),
+            new Db.UnitGroupModifier(new Db.Id("g000um0003"), new Db.Id("g000um0005")),
+            new Db.UnitGroupModifier(new Db.Id("g000um0001"), new Db.Id("g000um0003"))
+        ];
+
+        GlobalDatabase globalDb = commonDb with
+        {
+            UnitGroupModifiers = groupModifiers,
+            UnitGroupModifiersByBelongsToId = groupModifiers.ToLookup(entry => entry.BelongsToId)
+        };
+
+        GameDefinitionProvider provider = new(globalDb, modId: null);
+
+        UnitModifierDefinition modifier = provider.GetUnitModifier(new UnitModifierDefinitionId("g000um0001"));
+        UnitModifierDefinition otherModifier = provider.GetUnitModifier(new UnitModifierDefinitionId("g000um0002"));
+
+        Assert.That(modifier.GroupModifierIds, Is.EqualTo([
+            new UnitModifierDefinitionId("g000um0002"),
+            new UnitModifierDefinitionId("g000um0003")
+        ]));
+        Assert.That(otherModifier.GroupModifierIds, Is.Empty);
+    }
+
+    [Test]
+    public void UnknownGroupModifierTest()
+    {
+        GlobalDatabase commonDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
+
+        List<Db.UnitGroupModifier> groupModifiers = [new Db.UnitGroupModifier(new Db.Id("g000um0001"), new Db.Id("g000um9999"))];
+
+        GlobalDatabase globalDb = commonDb with
+        {
+            UnitGroupModifiers = groupModifiers,
+            UnitGroupModifiersByBelongsToId = groupModifiers.ToLookup(entry => entry.BelongsToId)
+        };
+
+        Assert.That(
+            () => new GameDefinitionProvider(globalDb, modId: null),
+            Throws.TypeOf<InvalidDataException>().With.Message.EqualTo("Group unit modifier 'g000um9999' was not found."));
     }
 
     [Test]

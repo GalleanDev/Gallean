@@ -181,7 +181,8 @@ public sealed class ItemDefinitionTests
                 PurchaseDiscountPercent: 0,
                 LeaderAbilities: LeaderAbility.None,
                 Wards: []),
-            ConditionalEffects: [])));
+            ConditionalEffects: [],
+            GroupModifierIds: [])));
 
         ItemDefinition permanentPotion = definitions.GetItem(new ItemDefinitionId("G000IG0016"));
         Assert.That(permanentPotion, Is.EqualTo(new ItemDefinition(
@@ -221,7 +222,8 @@ public sealed class ItemDefinitionTests
                 PurchaseDiscountPercent: 0,
                 LeaderAbilities: LeaderAbility.None,
                 Wards: []),
-            ConditionalEffects: [])));
+            ConditionalEffects: [],
+            GroupModifierIds: [])));
 
         ItemDefinition wardingPotion = definitions.GetItem(new ItemDefinitionId("G000IG0024"));
         Assert.That(wardingPotion, Is.EqualTo(new ItemDefinition(
@@ -262,6 +264,7 @@ public sealed class ItemDefinitionTests
                 PurchaseDiscountPercent: 0,
                 LeaderAbilities: LeaderAbility.None,
                 Wards: []),
-            ConditionalEffects: [])));
+            ConditionalEffects: [],
+            GroupModifierIds: [])));
     }
 }

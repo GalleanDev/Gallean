@@ -463,7 +463,8 @@ public sealed class MercenaryTabViewModelTests
                 PurchaseDiscountPercent: 10,
                 LeaderAbilities: LeaderAbility.None,
                 Wards: []),
-            ConditionalEffects: []);
+            ConditionalEffects: [],
+            GroupModifierIds: []);
 
         UnitDefinition scoutDefinition = TestHelpers.SimpleUnitDefinition("scout", maxHitpoints: 80, initiative: 40, damage: 15);
         UnitDefinition knightDefinition = TestHelpers.SimpleUnitDefinition("knight", maxHitpoints: 200, initiative: 40, damage: 40) with

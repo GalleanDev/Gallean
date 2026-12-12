@@ -15,7 +15,9 @@ internal partial class WorldEngine
 
         UnitGrid<WorldUnit> updatedUnits = units.Replace(target, IncreaseHitpoints(modified, definition.Effects.Hitpoints.Flat));
 
-        return WorldUnitGroupCalculator.WithUnits(state, ev.Group, updatedUnits);
+        state = WorldUnitGroupCalculator.WithUnits(state, ev.Group, updatedUnits);
+
+        return UnitGroupModifierCalculator.UpdateUnitModifiers(state, Context.Definitions);
     }
 
     private WorldUnit IncreaseHitpoints(WorldUnit unit, int flatHitpoints)

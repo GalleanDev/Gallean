@@ -27,11 +27,13 @@ internal partial class BattleEngine
 
         if (ev.Side == BattleSide.Attacker)
         {
-            return state with { AttackerGrid = grid };
+            state = state with { AttackerGrid = grid };
         }
         else
         {
-            return state with { DefenderGrid = grid };
+            state = state with { DefenderGrid = grid };
         }
+
+        return UnitGroupModifierCalculator.UpdateUnitModifiers(state, Context.Definitions);
     }
 }

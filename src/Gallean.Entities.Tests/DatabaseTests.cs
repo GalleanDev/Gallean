@@ -94,6 +94,8 @@ public sealed class DatabaseTests
         Assert.That(FindEmptyTables(db), Is.EqualTo([
             "AttackReachOffsets",
             "AttackReachOffsetsByReachId",
+            "UnitGroupModifiers",
+            "UnitGroupModifiersByBelongsToId",
             "UnitModifierConditionalEffects",
             "UnitModifierConditionalEffectsByBelongsToId",
             "UnitNativeModifiers"
@@ -414,6 +416,26 @@ public sealed class DatabaseTests
         Assert.That(modDb.UnitNativeModifiers, Is.EqualTo([
             new Db.UnitNativeModifier(null, new Db.Id("g000um0001")),
             new Db.UnitNativeModifier(new Db.Id("g000uu0001"), new Db.Id("g000um0002"), new Db.Id("g000um0003"))
+        ]));
+    }
+
+    [Test]
+    public void GroupModifiersTest()
+    {
+        using Sandbox sb = Sandbox.Create();
+
+        ZipFile.ExtractToDirectory(GameDataCommon.Path, sb.GetPath("Data"));
+        sb.CreateDirectory("Data/Mods/nevendaar/Globals");
+        sb.WriteTextFile("Data/Mods/nevendaar/Globals/GmodifG.json", """{"formatVersion":1,"rows":[{"BELONGS_TO":"g000um0001","MODIF_ID":"g000um0002"},{"BELONGS_TO":"g000um0001","MODIF_ID":"g000um0003"}]}""");
+        ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"));
+
+        GlobalDatabase db = GlobalDatabaseLoader.Load(sb.GetPath("Data.galleandata"));
+        GlobalDatabase modDb = GlobalDatabaseLoader.Load(sb.GetPath("Data.galleandata"), new Db.ModId("nevendaar"));
+
+        Assert.That(db.UnitGroupModifiers, Is.Empty);
+        Assert.That(modDb.UnitGroupModifiers, Is.EqualTo([
+            new Db.UnitGroupModifier(new Db.Id("g000um0001"), new Db.Id("g000um0002")),
+            new Db.UnitGroupModifier(new Db.Id("g000um0001"), new Db.Id("g000um0003"))
         ]));
     }
 

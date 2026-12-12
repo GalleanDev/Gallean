@@ -4,7 +4,7 @@ internal partial class BattleEngine
 {
     BattleState IBattleEventVisitor<BattleState, BattleState>.Visit(BattleUnitTransformAppliedEvent ev, BattleState state)
     {
-        return BattleTransformationCalculator.Transform(
+        state = BattleTransformationCalculator.Transform(
             state,
             Context,
             ev.TargetId,
@@ -13,5 +13,7 @@ internal partial class BattleEngine
             ev.Level,
             ev.HitpointsAfter,
             ev.RemainingTurns);
+
+        return UnitGroupModifierCalculator.UpdateUnitModifiers(state, Context.Definitions);
     }
 }

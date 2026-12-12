@@ -6,7 +6,9 @@ internal partial class WorldEngine
     {
         if (ev.Consumed)
         {
-            return RemoveItem(state, ev.Group, ev.Item);
+            state = RemoveItem(state, ev.Group, ev.Item);
+
+            return UnitGroupModifierCalculator.UpdateUnitModifiers(state, Context.Definitions);
         }
         else if (ev.RemainingCharges is { } remainingCharges)
         {

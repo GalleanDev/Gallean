@@ -410,7 +410,24 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
             conditionalEffects.Add(CreateUnitModifierConditionalEffects(globalDb, entry, descriptionTextId));
         }
 
-        return new UnitModifierDefinition(id, descriptionTextId, effects, conditionalEffects.ToImmutable());
+        ImmutableArray<UnitModifierDefinitionId>.Builder groupModifierIds = ImmutableArray.CreateBuilder<UnitModifierDefinitionId>();
+
+        foreach (Db.UnitGroupModifier entry in globalDb.UnitGroupModifiersByBelongsToId[globalModifierId])
+        {
+            groupModifierIds.Add(GetGroupModifierId(globalDb, entry));
+        }
+
+        return new UnitModifierDefinition(id, descriptionTextId, effects, conditionalEffects.ToImmutable(), groupModifierIds.ToImmutable());
+    }
+
+    private static UnitModifierDefinitionId GetGroupModifierId(GlobalDatabase globalDb, Db.UnitGroupModifier groupModifier)
+    {
+        if (!globalDb.UnitModifiers.ContainsKey(groupModifier.ModifierId))
+        {
+            throw new InvalidDataException($"Group unit modifier '{groupModifier.ModifierId}' was not found.");
+        }
+
+        return new UnitModifierDefinitionId(groupModifier.ModifierId);
     }
 
     private static UnitModifierConditionalEffects CreateUnitModifierConditionalEffects(

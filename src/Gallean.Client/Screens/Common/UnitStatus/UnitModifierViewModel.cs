@@ -76,7 +76,8 @@ internal sealed record UnitModifierViewModel(string Effects, TextSpans? Duration
             UnitModifierSource.Potion => UnitModifierCategory.Potion,
             UnitModifierSource.Spell => UnitModifierCategory.Magic,
             UnitModifierSource.Native => UnitModifierCategory.Magic,
-            UnitModifierSource.Attack => UnitModifierCategory.Magic
+            UnitModifierSource.Attack => UnitModifierCategory.Magic,
+            UnitModifierSource.Group => UnitModifierCategory.Magic
         };
     }
 

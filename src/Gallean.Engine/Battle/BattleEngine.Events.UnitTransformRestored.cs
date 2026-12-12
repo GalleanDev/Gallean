@@ -4,6 +4,8 @@ internal partial class BattleEngine
 {
     BattleState IBattleEventVisitor<BattleState, BattleState>.Visit(BattleUnitTransformRestoredEvent ev, BattleState state)
     {
-        return BattleTransformationCalculator.Restore(state, Context, ev.UnitId);
+        state = BattleTransformationCalculator.Restore(state, Context, ev.UnitId);
+
+        return UnitGroupModifierCalculator.UpdateUnitModifiers(state, Context.Definitions);
     }
 }

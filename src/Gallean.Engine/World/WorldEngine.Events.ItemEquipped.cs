@@ -9,7 +9,7 @@ internal partial class WorldEngine
         WorldInventory updatedInventory = stack.Inventory.Remove(ev.Item);
         LeaderEquipment updatedEquipment = stack.Equipment.With(ev.Slot, ev.Item);
 
-        return state with
+        state = state with
         {
             Stacks = state.Stacks.SetItem(stack.Id, stack with
             {
@@ -18,5 +18,7 @@ internal partial class WorldEngine
                 Equipment = updatedEquipment
             })
         };
+
+        return UnitGroupModifierCalculator.UpdateUnitModifiers(state, Context.Definitions);
     }
 }

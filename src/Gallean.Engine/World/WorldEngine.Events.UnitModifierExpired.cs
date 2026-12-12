@@ -19,6 +19,8 @@ internal partial class WorldEngine
             Hitpoints = Math.Min(unmodified.Hitpoints, stats.MaxHitpoints)
         });
 
-        return WorldUnitGroupCalculator.WithUnits(state, ev.Group, updatedUnits);
+        state = WorldUnitGroupCalculator.WithUnits(state, ev.Group, updatedUnits);
+
+        return UnitGroupModifierCalculator.UpdateUnitModifiers(state, Context.Definitions);
     }
 }

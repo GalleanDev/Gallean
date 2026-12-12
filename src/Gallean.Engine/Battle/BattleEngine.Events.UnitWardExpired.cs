@@ -15,9 +15,11 @@ internal partial class BattleEngine
         BattleState unmodifiedState = state.WithUnit(unmodifiedUnit);
         UnitStats stats = Context.UnitStats.GetBattleUnitStats(unmodifiedState, ev.UnitId);
 
-        return unmodifiedState.WithUnit(unmodifiedUnit with
+        state = unmodifiedState.WithUnit(unmodifiedUnit with
         {
             Hitpoints = Math.Min(unmodifiedUnit.Hitpoints, stats.MaxHitpoints)
         });
+
+        return UnitGroupModifierCalculator.UpdateUnitModifiers(state, Context.Definitions);
     }
 }

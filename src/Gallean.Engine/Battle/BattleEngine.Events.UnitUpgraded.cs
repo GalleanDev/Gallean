@@ -16,6 +16,8 @@ internal partial class BattleEngine
             Modifiers = UnitNativeModifierCalculator.GetModifiers(definition, unit.Modifiers)
         };
 
-        return state.WithUnit(upgradedUnit);
+        state = state.WithUnit(upgradedUnit);
+
+        return UnitGroupModifierCalculator.UpdateUnitModifiers(state, Context.Definitions);
     }
 }

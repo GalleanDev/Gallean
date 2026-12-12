@@ -51,6 +51,8 @@ internal partial class WorldEngine
             Stacks = updatedStacks
         };
 
+        updatedState = UnitGroupModifierCalculator.UpdateUnitModifiers(updatedState, Context.Definitions);
+
         return FortificationCalculator.UpdateUnitModifiers(updatedState, Context.Definitions);
     }
 }

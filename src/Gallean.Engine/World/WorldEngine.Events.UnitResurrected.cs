@@ -14,9 +14,11 @@ internal partial class WorldEngine
 
         state = WorldUnitGroupCalculator.WithUnits(state, ev.Group, updatedUnits);
 
-        return state with
+        state = state with
         {
             Players = state.Players.SetItem(updatedPlayer.Id, updatedPlayer)
         };
+
+        return UnitGroupModifierCalculator.UpdateUnitModifiers(state, Context.Definitions);
     }
 }
