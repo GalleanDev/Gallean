@@ -842,4 +842,73 @@ public sealed class BattleEngineDamageOverTimeAttackTests
                 CurrentRound = BattleRound.Normal(1)
             }));
     }
+
+    [Test]
+    public void SecondaryAttackModifierTest()
+    {
+        UnitDefinition attackerDefinition = TestHelpers.SimpleUnitDefinition("poisoner", maxHitpoints: 10, initiative: 50, damage: 5) with
+        {
+            Attack = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("poisoner-blade"), initiative: 50, damage: 5, accuracy: 100, reach: UnitAttackReach.Any) with
+            {
+                Level = 1
+            },
+            SecondaryAttack = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("poisoner-poison"), initiative: 50, damage: 3, accuracy: 100, reach: UnitAttackReach.Any) with
+            {
+                Type = UnitAttackType.Poison,
+                Source = UnitAttackSource.Death,
+                Level = 1
+            }
+        };
+        UnitDefinition defenderDefinition = TestHelpers.SimpleUnitDefinition("defender", maxHitpoints: 20, initiative: 40, damage: 5);
+
+        UnitModifierDefinition poisonBonus = TestHelpers.SimpleModifier("poison") with
+        {
+            ConditionalEffects =
+            [
+                new UnitModifierConditionalEffects(
+                    [],
+                    TestHelpers.SimpleModifierEffects() with { Damage = new UnitStatModifier(0, 100) },
+                    IsSecondaryAttack: true)
+            ]
+        };
+
+        BattleUnit attacker = new(new BattleUnitId(0), null, attackerDefinition.Id, BattleSide.Attacker, 10, 0, 0, 1, [UnitModifier.Permanent(poisonBonus.Id)], [], null, [], null, false);
+        BattleUnit defender = TestHelpers.SimpleBattleUnit(new BattleUnitId(1), null, defenderDefinition.Id, BattleSide.Defender, hitpoints: 20);
+
+        BattleEngine engine = new TestBattleEngineBuilder()
+            .WithDefinition(attackerDefinition)
+            .WithDefinition(defenderDefinition)
+            .WithDefinition(poisonBonus)
+            .WithAttacker(attacker, GridPosition.FrontBottom)
+            .WithDefender(defender, GridPosition.FrontBottom)
+            .Build();
+
+        engine.CheckCommand(new BattleAttackCommand(attacker.Id, new BattleAttackUnitTarget(defender.Id)), [
+            new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(defender.Id), [new UnitAttackDefinitionId("poisoner-blade"), new UnitAttackDefinitionId("poisoner-poison")]),
+            new BattleUnitAttackedEvent(attacker.Id, defender.Id, new UnitAttackDefinitionId("poisoner-blade")),
+            new BattleUnitAttackHitEvent(attacker.Id, defender.Id, new UnitAttackDefinitionId("poisoner-blade"), 5),
+            new BattleUnitAttackedEvent(attacker.Id, defender.Id, new UnitAttackDefinitionId("poisoner-poison")),
+            new BattleUnitAttackHitEvent(attacker.Id, defender.Id, new UnitAttackDefinitionId("poisoner-poison"), 0),
+            new BattleUnitEffectAppliedEvent(attacker.Id, defender.Id, new BattlePoisonStatusEffect(1, 6)),
+            new BattleUnitTurnEndingEvent(attacker.Id),
+            new BattleUnitTurnEndedEvent(attacker.Id),
+            new BattleUnitTurnStartedEvent(new BattleUnitTurn(defender.Id, BattleUnitTurnType.Normal)),
+            new BattleUnitDamagedByEffectEvent(defender.Id, new BattlePoisonStatusEffect(1, 6), 6, 9),
+            new BattleUnitEffectDurationDecreasedEvent(defender.Id),
+            new BattleUnitEffectExpiredEvent(defender.Id, new BattlePoisonStatusEffect(0, 6))
+        ]);
+
+        Assert.That(engine.State, Is.EqualTo(
+            engine.State with
+            {
+                AttackerGrid = new UnitGrid<BattleUnit>.Builder()
+                    .Place(attacker, GridPosition.FrontBottom, false)
+                    .Build(),
+                DefenderGrid = new UnitGrid<BattleUnit>.Builder()
+                    .Place(defender with { Hitpoints = 9 }, GridPosition.FrontBottom, false)
+                    .Build(),
+                CurrentUnitTurn = new BattleUnitTurn(defender.Id, BattleUnitTurnType.Normal),
+                CurrentRound = BattleRound.Normal(1)
+            }));
+    }
 }

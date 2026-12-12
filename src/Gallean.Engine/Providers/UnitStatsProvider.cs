@@ -190,7 +190,7 @@ public sealed class UnitStatsProvider(
         }
         else if (attack.Id == definition.SecondaryAttack?.Id)
         {
-            return UnitAttackStatsCalculator.CalculateForUnit(definition, attack, level, hitpoints, [], abilities, definitions, globals);
+            return UnitAttackStatsCalculator.CalculateForUnitSecondaryAttack(definition, attack, level, hitpoints, modifiers, abilities, definitions, globals);
         }
         else
         {

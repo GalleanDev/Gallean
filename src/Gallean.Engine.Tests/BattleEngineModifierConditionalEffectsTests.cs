@@ -14,7 +14,8 @@ public sealed class BattleEngineModifierConditionalEffectsTests
             [
                 new UnitModifierConditionalEffects(
                     [new UnitModifierCondition.HitpointsPercent(UnitModifierCondition.ComparisonType.Less, 50)],
-                    TestHelpers.SimpleModifierEffects() with { Damage = new UnitStatModifier(0, 50) })
+                    TestHelpers.SimpleModifierEffects() with { Damage = new UnitStatModifier(0, 50) },
+                    IsSecondaryAttack: false)
             ]
         };
 
@@ -64,7 +65,8 @@ public sealed class BattleEngineModifierConditionalEffectsTests
             [
                 new UnitModifierConditionalEffects(
                     [new UnitModifierCondition.HitpointsPercent(UnitModifierCondition.ComparisonType.Less, 50)],
-                    TestHelpers.SimpleModifierEffects() with { Damage = new UnitStatModifier(0, 50) })
+                    TestHelpers.SimpleModifierEffects() with { Damage = new UnitStatModifier(0, 50) },
+                    IsSecondaryAttack: false)
             ]
         };
 

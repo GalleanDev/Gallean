@@ -15,6 +15,34 @@ internal static class UnitAttackStatsCalculator
         GlobalVariables globals)
     {
         ImmutableArray<UnitModifierEffects> effects = UnitModifierCalculator.GetEffects(modifiers, definition, level, hitpoints, definitions, globals);
+
+        return CalculateInternal(definition, attack, level, effects, abilities, definitions, globals);
+    }
+
+    public static UnitAttackStats CalculateForUnitSecondaryAttack(
+        UnitDefinition definition,
+        UnitAttackDefinition attack,
+        int level,
+        int hitpoints,
+        ImmutableArray<UnitModifier> modifiers,
+        LeaderAbility abilities,
+        IGameDefinitionProvider definitions,
+        GlobalVariables globals)
+    {
+        ImmutableArray<UnitModifierEffects> effects = UnitModifierCalculator.GetSecondaryAttackEffects(modifiers, definition, level, hitpoints, definitions, globals);
+
+        return CalculateInternal(definition, attack, level, effects, abilities, definitions, globals);
+    }
+
+    private static UnitAttackStats CalculateInternal(
+        UnitDefinition definition,
+        UnitAttackDefinition attack,
+        int level,
+        ImmutableArray<UnitModifierEffects> effects,
+        LeaderAbility abilities,
+        IGameDefinitionProvider definitions,
+        GlobalVariables globals)
+    {
         UnitDynamicUpgrade upgrade = UnitDynamicUpgradeCalculator.Calculate(definition, level, definitions);
         int maxDamage = GetMaxDamage(definition, globals);
         int maxHeal = GetMaxHeal(maxDamage, globals);

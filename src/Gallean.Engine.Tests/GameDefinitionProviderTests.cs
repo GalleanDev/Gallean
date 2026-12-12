@@ -3713,4 +3713,60 @@ public sealed class GameDefinitionProviderTests
             ]
         }));
     }
+
+    [Test]
+    public void UnitModifierSecondaryAttackEffectsTest()
+    {
+        GlobalDatabase commonDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
+
+        List<Db.UnitModifierConditionalEffects> conditionalEffects =
+        [
+            new(
+                new Db.Id("G000UM9036"),
+                [],
+                [new Db.UnitModifierConditionalEffect(Db.UnitModifierItemType.Power, Number: 10)],
+                IsSecondaryAttack: true),
+            new(
+                new Db.Id("G000UM9036"),
+                [new Db.UnitModifierCondition(Db.UnitModifierConditionType.Level, Db.UnitModifierComparisonType.GreaterOrEqual, 3)],
+                [new Db.UnitModifierConditionalEffect(Db.UnitModifierItemType.Power, Number: 5)])
+        ];
+
+        GlobalDatabase globalDb = commonDb with
+        {
+            UnitModifierConditionalEffects = conditionalEffects,
+            UnitModifierConditionalEffectsByBelongsToId = conditionalEffects.ToLookup(entry => entry.BelongsToId)
+        };
+
+        GameDefinitionProvider provider = new(globalDb, modId: null);
+        UnitModifierDefinition modifier = provider.GetUnitModifier(new UnitModifierDefinitionId("G000UM9036"));
+
+        Assert.That(modifier.ConditionalEffects.Select(entry => entry.IsSecondaryAttack), Is.EqualTo([true, false]));
+        Assert.That(modifier.ConditionalEffects.Select(entry => entry.Effects.Accuracy), Is.EqualTo([new UnitStatModifier(10, 0), new UnitStatModifier(5, 0)]));
+    }
+
+    [Test]
+    public void UnsupportedUnitModifierSecondaryAttackEffectTest()
+    {
+        GlobalDatabase commonDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
+
+        List<Db.UnitModifierConditionalEffects> conditionalEffects =
+        [
+            new(
+                new Db.Id("G000UM9036"),
+                [],
+                [new Db.UnitModifierConditionalEffect(Db.UnitModifierItemType.Armor, Number: 10)],
+                IsSecondaryAttack: true)
+        ];
+
+        GlobalDatabase globalDb = commonDb with
+        {
+            UnitModifierConditionalEffects = conditionalEffects,
+            UnitModifierConditionalEffectsByBelongsToId = conditionalEffects.ToLookup(entry => entry.BelongsToId)
+        };
+
+        Assert.That(
+            () => new GameDefinitionProvider(globalDb, modId: null),
+            Throws.InstanceOf<InvalidDataException>().With.Message.EqualTo("Unit modifier secondary attack effect 'Armor' is not supported."));
+    }
 }

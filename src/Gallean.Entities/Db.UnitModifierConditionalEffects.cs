@@ -8,6 +8,7 @@ public static partial class Db
     public record UnitModifierConditionalEffects(
         [property: DataLookupKey, JsonPropertyName("BELONGS_TO")] Id BelongsToId,
         [property: JsonPropertyName("CONDITIONS")] IReadOnlyList<UnitModifierCondition> Conditions,
-        [property: JsonPropertyName("EFFECTS")] IReadOnlyList<UnitModifierConditionalEffect> Effects
+        [property: JsonPropertyName("EFFECTS")] IReadOnlyList<UnitModifierConditionalEffect> Effects,
+        [property: JsonPropertyName("ATTACK2")] bool IsSecondaryAttack = false
     );
 }

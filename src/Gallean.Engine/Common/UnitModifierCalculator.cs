@@ -14,17 +14,59 @@ internal static class UnitModifierCalculator
         IGameDefinitionProvider definitions,
         GlobalVariables globals)
     {
+        return GetEffectsInternal(modifiers, definition, level, hitpoints, definitions, globals, false);
+    }
+
+    public static ImmutableArray<UnitModifierEffects> GetEffectsAtAnyHitpoints(
+        ImmutableArray<UnitModifier> modifiers,
+        UnitDefinition definition,
+        int level,
+        IGameDefinitionProvider definitions)
+    {
+        ImmutableArray<UnitModifierDefinition> modifierDefinitions = [.. modifiers.Select(modifier => definitions.GetUnitModifier(modifier.DefinitionId))];
+
+        return GetEffects(modifiers, modifierDefinitions, condition => CheckAtAnyHitpoints(condition, modifiers, definition, level), false);
+    }
+
+    public static ImmutableArray<UnitModifierEffects> GetSecondaryAttackEffects(
+        ImmutableArray<UnitModifier> modifiers,
+        UnitDefinition definition,
+        int level,
+        int hitpoints,
+        IGameDefinitionProvider definitions,
+        GlobalVariables globals)
+    {
+        return GetEffectsInternal(modifiers, definition, level, hitpoints, definitions, globals, true);
+    }
+
+    private static ImmutableArray<UnitModifierEffects> GetEffectsInternal(
+        ImmutableArray<UnitModifier> modifiers,
+        UnitDefinition definition,
+        int level,
+        int hitpoints,
+        IGameDefinitionProvider definitions,
+        GlobalVariables globals,
+        bool isSecondaryAttack)
+    {
         ImmutableArray<UnitModifierDefinition> modifierDefinitions = [.. modifiers.Select(modifier => definitions.GetUnitModifier(modifier.DefinitionId))];
 
         if (modifierDefinitions.Any(modifier => modifier.ConditionalEffects.Any(effects => effects.Conditions.Any(AffectsHitpoints))))
         {
             int maxHitpoints = UnitStatsCalculator.GetMaxHitpoints(definition, level, modifiers, definitions, globals);
 
-            return GetEffects(modifiers, modifierDefinitions, condition => Check(condition, modifiers, definition, level, hitpoints, maxHitpoints));
+            return GetEffects(
+                modifiers,
+                modifierDefinitions,
+                condition => Check(condition, modifiers, definition, level, hitpoints, maxHitpoints),
+                isSecondaryAttack);
         }
         else
         {
-            return GetEffects(modifiers, modifierDefinitions, condition => CheckAtAnyHitpoints(condition, modifiers, definition, level));
+            return GetEffects(
+                modifiers,
+                modifierDefinitions,
+                condition => CheckAtAnyHitpoints(condition, modifiers, definition, level),
+                isSecondaryAttack);
         }
 
         static bool AffectsHitpoints(UnitModifierCondition condition)
@@ -42,32 +84,25 @@ internal static class UnitModifierCalculator
         }
     }
 
-    public static ImmutableArray<UnitModifierEffects> GetEffectsAtAnyHitpoints(
-        ImmutableArray<UnitModifier> modifiers,
-        UnitDefinition definition,
-        int level,
-        IGameDefinitionProvider definitions)
-    {
-        ImmutableArray<UnitModifierDefinition> modifierDefinitions = [.. modifiers.Select(modifier => definitions.GetUnitModifier(modifier.DefinitionId))];
-
-        return GetEffects(modifiers, modifierDefinitions, condition => CheckAtAnyHitpoints(condition, modifiers, definition, level));
-    }
-
     private static ImmutableArray<UnitModifierEffects> GetEffects(
         ImmutableArray<UnitModifier> modifiers,
         ImmutableArray<UnitModifierDefinition> modifierDefinitions,
-        Func<UnitModifierCondition, bool> conditionFunc)
+        Func<UnitModifierCondition, bool> conditionFunc,
+        bool isSecondaryAttack)
     {
         int resistancePercent = GetWeakenSpellResistancePercent(modifierDefinitions);
         ImmutableArray<UnitModifierEffects>.Builder effects = ImmutableArray.CreateBuilder<UnitModifierEffects>();
 
         foreach ((UnitModifier modifier, UnitModifierDefinition modifierDefinition) in modifiers.Zip(modifierDefinitions))
         {
-            effects.Add(ApplyWeakenSpellResistance(modifier, modifierDefinition.Effects, resistancePercent));
+            if (!isSecondaryAttack)
+            {
+                effects.Add(ApplyWeakenSpellResistance(modifier, modifierDefinition.Effects, resistancePercent));
+            }
 
             foreach (UnitModifierConditionalEffects conditionalEffects in modifierDefinition.ConditionalEffects)
             {
-                if (conditionalEffects.Conditions.All(conditionFunc))
+                if (conditionalEffects.IsSecondaryAttack == isSecondaryAttack && conditionalEffects.Conditions.All(conditionFunc))
                 {
                     effects.Add(ApplyWeakenSpellResistance(modifier, conditionalEffects.Effects, resistancePercent));
                 }

@@ -456,7 +456,8 @@ public sealed class BattleEngineCriticalHitTests
             [
                 new UnitModifierConditionalEffects(
                     [new UnitModifierCondition.HitpointsPercent(UnitModifierCondition.ComparisonType.Less, 50)],
-                    TestHelpers.SimpleModifierEffects() with { CriticalHit = new UnitCriticalHit(DamagePercent: 50, Accuracy: 60) })
+                    TestHelpers.SimpleModifierEffects() with { CriticalHit = new UnitCriticalHit(DamagePercent: 50, Accuracy: 60) },
+                    IsSecondaryAttack: false)
             ]
         };
         BattleUnit attacker = TestHelpers.SimpleBattleUnit(new BattleUnitId(0), null, attackerDefinition.Id, BattleSide.Attacker, hitpoints: 40) with

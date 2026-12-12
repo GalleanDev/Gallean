@@ -1420,16 +1420,20 @@ public sealed class UnitStatsCalculatorTests
             [
                 new UnitModifierConditionalEffects(
                     [new UnitModifierCondition.Level(UnitModifierCondition.ComparisonType.GreaterOrEqual, 3)],
-                    TestHelpers.SimpleModifierEffects() with { Hitpoints = new UnitStatModifier(30, 0) }),
+                    TestHelpers.SimpleModifierEffects() with { Hitpoints = new UnitStatModifier(30, 0) },
+                    IsSecondaryAttack: false),
                 new UnitModifierConditionalEffects(
                     [new UnitModifierCondition.Level(UnitModifierCondition.ComparisonType.Less, 3)],
-                    TestHelpers.SimpleModifierEffects() with { Hitpoints = new UnitStatModifier(40, 0) }),
+                    TestHelpers.SimpleModifierEffects() with { Hitpoints = new UnitStatModifier(40, 0) },
+                    IsSecondaryAttack: false),
                 new UnitModifierConditionalEffects(
                     [new UnitModifierCondition.HitpointsPercent(UnitModifierCondition.ComparisonType.GreaterOrEqual, 0)],
-                    TestHelpers.SimpleModifierEffects() with { Hitpoints = new UnitStatModifier(50, 0) }),
+                    TestHelpers.SimpleModifierEffects() with { Hitpoints = new UnitStatModifier(50, 0) },
+                    IsSecondaryAttack: false),
                 new UnitModifierConditionalEffects(
                     [new UnitModifierCondition.Hitpoints(UnitModifierCondition.ComparisonType.GreaterOrEqual, 0)],
-                    TestHelpers.SimpleModifierEffects() with { Hitpoints = new UnitStatModifier(60, 0) })
+                    TestHelpers.SimpleModifierEffects() with { Hitpoints = new UnitStatModifier(60, 0) },
+                    IsSecondaryAttack: false)
             ]
         };
         IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder().AddUnit(definition).AddUnitModifier(modifier).Build();
@@ -1817,7 +1821,8 @@ public sealed class UnitStatsCalculatorTests
             [
                 new UnitModifierConditionalEffects(
                     [new UnitModifierCondition.HitpointsPercent(UnitModifierCondition.ComparisonType.Less, 50)],
-                    TestHelpers.SimpleModifierEffects() with { CriticalHit = new UnitCriticalHit(DamagePercent: 30, Accuracy: 60) })
+                    TestHelpers.SimpleModifierEffects() with { CriticalHit = new UnitCriticalHit(DamagePercent: 30, Accuracy: 60) },
+                    IsSecondaryAttack: false)
             ]
         };
 
@@ -1998,7 +2003,8 @@ public sealed class UnitStatsCalculatorTests
             [
                 new UnitModifierConditionalEffects(
                     [new UnitModifierCondition.HitpointsPercent(UnitModifierCondition.ComparisonType.Less, 50)],
-                    TestHelpers.SimpleModifierEffects() with { AttackSource = UnitAttackSource.Fire })
+                    TestHelpers.SimpleModifierEffects() with { AttackSource = UnitAttackSource.Fire },
+                    IsSecondaryAttack: false)
             ]
         };
 
@@ -2077,7 +2083,8 @@ public sealed class UnitStatsCalculatorTests
             [
                 new UnitModifierConditionalEffects(
                     [new UnitModifierCondition.HitpointsPercent(UnitModifierCondition.ComparisonType.Less, 50)],
-                    TestHelpers.SimpleModifierEffects() with { AttackReach = UnitAttackReach.All })
+                    TestHelpers.SimpleModifierEffects() with { AttackReach = UnitAttackReach.All },
+                    IsSecondaryAttack: false)
             ]
         };
 
@@ -2259,7 +2266,8 @@ public sealed class UnitStatsCalculatorTests
             [
                 new UnitModifierConditionalEffects(
                     [new UnitModifierCondition.HitpointsPercent(UnitModifierCondition.ComparisonType.Less, 50)],
-                    TestHelpers.SimpleModifierEffects() with { AttacksTwice = false })
+                    TestHelpers.SimpleModifierEffects() with { AttacksTwice = false },
+                    IsSecondaryAttack: false)
             ]
         };
 
@@ -2317,7 +2325,8 @@ public sealed class UnitStatsCalculatorTests
             [
                 new UnitModifierConditionalEffects(
                     [new UnitModifierCondition.HitpointsPercent(UnitModifierCondition.ComparisonType.Less, 50)],
-                    TestHelpers.SimpleModifierEffects() with { AttackIsInfinite = false })
+                    TestHelpers.SimpleModifierEffects() with { AttackIsInfinite = false },
+                    IsSecondaryAttack: false)
             ]
         };
 

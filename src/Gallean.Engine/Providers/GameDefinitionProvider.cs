@@ -508,6 +508,11 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
                 throw new InvalidDataException($"Unit modifier conditional effect '{effect.Type}' is not supported.");
             }
 
+            if (conditionalEffects.IsSecondaryAttack && !IsUnitModifierSecondaryAttackEffect(effect.Type))
+            {
+                throw new InvalidDataException($"Unit modifier secondary attack effect '{effect.Type}' is not supported.");
+            }
+
             if (effect.Type is Db.UnitModifierItemType.Leadership &&
                 conditions.Any(condition => condition is UnitModifierCondition.HitpointsPercent or UnitModifierCondition.Hitpoints))
             {
@@ -535,7 +540,7 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
                 effect.AttackClass));
         }
 
-        return new UnitModifierConditionalEffects(conditions, CreateUnitModifierEffects(globalDb, items));
+        return new UnitModifierConditionalEffects(conditions, CreateUnitModifierEffects(globalDb, items), conditionalEffects.IsSecondaryAttack);
     }
 
     private static bool IsUnitModifierConditionalEffect(Db.UnitModifierItemType type)
@@ -580,6 +585,52 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
             Db.UnitModifierItemType.AttackChancePick => true,
             Db.UnitModifierItemType.AttackWoundChancePick => true,
             Db.UnitModifierItemType.SummonLevel => true,
+            Db.UnitModifierItemType.WeakenSpellResistance => false
+        };
+    }
+
+    private static bool IsUnitModifierSecondaryAttackEffect(Db.UnitModifierItemType type)
+    {
+        return type switch
+        {
+            Db.UnitModifierItemType.Hitpoints => false,
+            Db.UnitModifierItemType.Armor => false,
+            Db.UnitModifierItemType.Initiative => false,
+            Db.UnitModifierItemType.QuantityDamage => true,
+            Db.UnitModifierItemType.Power => true,
+            Db.UnitModifierItemType.Regeneration => false,
+            Db.UnitModifierItemType.AttackDrain => true,
+            Db.UnitModifierItemType.MoveAbility => false,
+            Db.UnitModifierItemType.QuantityTarget => false,
+            Db.UnitModifierItemType.VisionRadius => false,
+            Db.UnitModifierItemType.Leadership => false,
+            Db.UnitModifierItemType.MoveAllowance => false,
+            Db.UnitModifierItemType.LeaderAbility => false,
+            Db.UnitModifierItemType.Immunity => false,
+            Db.UnitModifierItemType.ImmunityClass => false,
+            Db.UnitModifierItemType.FastRetreat => false,
+            Db.UnitModifierItemType.LowerCost => false,
+            Db.UnitModifierItemType.QuantityHeal => true,
+            Db.UnitModifierItemType.ExperienceKilled => false,
+            Db.UnitModifierItemType.ExperienceNextLevel => false,
+            Db.UnitModifierItemType.CriticalHit => true,
+            Db.UnitModifierItemType.CriticalHitDamage => true,
+            Db.UnitModifierItemType.CriticalHitPower => true,
+            Db.UnitModifierItemType.ReduceLevelExperience => false,
+            Db.UnitModifierItemType.ReduceLevelCount => false,
+            Db.UnitModifierItemType.ReduceLevelResistance => false,
+            Db.UnitModifierItemType.AttackSource => true,
+            Db.UnitModifierItemType.AttackReach => false,
+            Db.UnitModifierItemType.AttackDamageRatio => false,
+            Db.UnitModifierItemType.AttackInfinite => true,
+            Db.UnitModifierItemType.AttackTwice => false,
+            Db.UnitModifierItemType.AttackProtection => false,
+            Db.UnitModifierItemType.IgnoreAttackProtection => false,
+            Db.UnitModifierItemType.Intimidation => false,
+            Db.UnitModifierItemType.AttackStatusUnits => false,
+            Db.UnitModifierItemType.AttackChancePick => false,
+            Db.UnitModifierItemType.AttackWoundChancePick => false,
+            Db.UnitModifierItemType.SummonLevel => false,
             Db.UnitModifierItemType.WeakenSpellResistance => false
         };
     }

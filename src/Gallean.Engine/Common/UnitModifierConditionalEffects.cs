@@ -4,4 +4,5 @@ namespace Gallean.Engine;
 
 public sealed record UnitModifierConditionalEffects(
     ImmutableArray<UnitModifierCondition> Conditions,
-    UnitModifierEffects Effects);
+    UnitModifierEffects Effects,
+    bool IsSecondaryAttack);
