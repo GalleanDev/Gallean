@@ -4,7 +4,7 @@ namespace Gallean.Entities;
 
 public static partial class Db
 {
-    [ScenarioDataFile("Splayer.json", PerScenario = true)]
+    [ScenarioDataFile("Splayer.json", PerScenario = true, Index = true)]
     public record ScenarioPlayer(
         [property: ScenarioKey, JsonPropertyName("NO_SCEN")] ScenarioId ScenarioId,
         [property: DataKey, JsonPropertyName("PLAYER_ID")] Id PlayerId,
