@@ -7776,51 +7776,6 @@ public sealed class VisualTests
     }
 
     [AvaloniaTest]
-    public async Task DetailsConsumedWardsTest()
-    {
-        GameModel gameModel = LoadScenario(null);
-        WorldRaceDefinition attackers = gameModel.Definitions.GetRace(WorldRace.Human);
-        WorldRaceDefinition defenders = gameModel.Definitions.GetRace(WorldRace.Undead);
-
-        BattleStateBuilder builder = new(gameModel.Definitions);
-
-        builder.Add(MakeBattleUnit(0, attackers.Leaders[0], BattleSide.Attacker, gameModel));
-        builder.Add(MakeBattleUnit(1, defenders.Leaders[0], BattleSide.Defender, gameModel) with
-        {
-            ConsumedWards =
-            [
-                new UnitAttackSourceWard(UnitAttackSource.Fire, UnitWardCategory.Once),
-                new UnitAttackSourceWard(UnitAttackSource.Mind, UnitWardCategory.Once)
-            ]
-        });
-
-        BattleState state = builder.Build(BattleModifiers.None, TestHelpers.SimpleBattleInfo());
-        UnitDetailsViewModel unitDetails = UnitDetailsViewModel.CreateFromBattle(state, new BattleUnitId(1), null, gameModel.Definitions, gameModel.Texts, gameModel.Stats);
-
-        Window window = new()
-        {
-            WindowState = WindowState.Normal,
-            SizeToContent = SizeToContent.Manual,
-            Width = BaseWidth,
-            Height = BaseHeight,
-            Background = new SolidColorBrush(Theme.Common.WindowBackgroundColor),
-            Content = new ContentControl
-            {
-                Content = unitDetails,
-                ClipToBounds = false,
-                HorizontalAlignment = HorizontalAlignment.Center,
-                VerticalAlignment = VerticalAlignment.Center
-            }
-        };
-
-        AssetScope.SetAssets(window, assets);
-        RegisterWindow(window);
-        window.Show();
-
-        await CaptureAsync(window);
-    }
-
-    [AvaloniaTest]
     public async Task ModSelectPromptTest()
     {
         using Sandbox sb = Sandbox.Create();

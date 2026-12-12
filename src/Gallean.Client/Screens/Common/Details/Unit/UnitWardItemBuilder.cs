@@ -5,16 +5,16 @@ namespace Gallean.Client;
 
 internal static class UnitWardItemBuilder
 {
-    public static UnitWardItemViewModel Build(UnitWard ward, UnitWardState state, IGameDefinitionProvider definitions, IGameTextProvider texts)
+    public static UnitWardItemViewModel Build(UnitWard ward, bool isActive, IGameDefinitionProvider definitions, IGameTextProvider texts)
     {
         return ward switch
         {
-            UnitAttackClassWard classWard => BuildClassWard(classWard, state),
-            UnitAttackSourceWard sourceWard => BuildSourceWard(sourceWard, state, definitions, texts)
+            UnitAttackClassWard classWard => BuildClassWard(classWard, isActive),
+            UnitAttackSourceWard sourceWard => BuildSourceWard(sourceWard, isActive, definitions, texts)
         };
     }
 
-    private static UnitWardItemViewModel BuildClassWard(UnitAttackClassWard ward, UnitWardState state)
+    private static UnitWardItemViewModel BuildClassWard(UnitAttackClassWard ward, bool isActive)
     {
         (IconMoniker icon, Color color) = ward.AttackType switch
         {
@@ -43,17 +43,17 @@ internal static class UnitWardItemBuilder
             UnitAttackType.ReduceArmor => (IconMoniker.ShatterArmor, Theme.Battle.StatusEffect.ShatterArmorColor)
         };
 
-        return new UnitWardItemViewModel(icon, UnitAttackFormatter.FormatType(ward.AttackType), color, state);
+        return new UnitWardItemViewModel(icon, UnitAttackFormatter.FormatType(ward.AttackType), color, isActive);
     }
 
     private static UnitWardItemViewModel BuildSourceWard(
         UnitAttackSourceWard ward,
-        UnitWardState state,
+        bool isActive,
         IGameDefinitionProvider definitions,
         IGameTextProvider texts)
     {
         UnitAttackSourceViewModel source = UnitAttackSourceViewModel.Create(ward.Source, definitions, texts);
 
-        return new UnitWardItemViewModel(source.Icon, source.Text, source.Color, state);
+        return new UnitWardItemViewModel(source.Icon, source.Text, source.Color, isActive);
     }
 }

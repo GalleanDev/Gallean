@@ -57,16 +57,7 @@ internal static class BattleUnitWardCalculator
 
     public static BattleUnit RemoveWard(BattleUnit unit, UnitWard ward)
     {
-        BattleUnit unwardedUnit;
-
-        if (unit.Wards.Contains(ward))
-        {
-            unwardedUnit = unit with { Wards = unit.Wards.Remove(ward) };
-        }
-        else
-        {
-            unwardedUnit = unit with { ConsumedWards = unit.ConsumedWards.Remove(ward) };
-        }
+        BattleUnit unwardedUnit = unit with { Wards = unit.Wards.Remove(ward) };
 
         BattleTransformStatusEffect? transformEffect = BattleTransformationCalculator.GetTransformEffect(unit);
 

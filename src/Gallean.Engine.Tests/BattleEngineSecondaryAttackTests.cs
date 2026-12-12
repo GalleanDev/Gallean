@@ -515,7 +515,7 @@ public sealed class BattleEngineSecondaryAttackTests
                     .Place(attacker, GridPosition.FrontBottom, false)
                     .Build(),
                 DefenderGrid = new UnitGrid<BattleUnit>.Builder()
-                    .Place(defender with { ConsumedWards = [ward] }, GridPosition.FrontBottom, false)
+                    .Place(defender, GridPosition.FrontBottom, false)
                     .Build(),
                 CurrentUnitTurn = new BattleUnitTurn(defender.Id, BattleUnitTurnType.Normal),
                 CurrentRound = BattleRound.Normal(1)
@@ -635,7 +635,7 @@ public sealed class BattleEngineSecondaryAttackTests
                     .Place(attacker, GridPosition.FrontBottom, false)
                     .Build(),
                 DefenderGrid = new UnitGrid<BattleUnit>.Builder()
-                    .Place(warded with { ConsumedWards = [ward] }, GridPosition.FrontBottom, false)
+                    .Place(warded, GridPosition.FrontBottom, false)
                     .Place(plain with { Hitpoints = 15, StatusEffects = [new BattleParalyzeStatusEffect(1)] }, GridPosition.FrontTop, false)
                     .Build(),
                 CurrentUnitTurn = new BattleUnitTurn(warded.Id, BattleUnitTurnType.Normal),

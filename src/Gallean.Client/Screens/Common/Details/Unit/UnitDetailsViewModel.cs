@@ -186,7 +186,6 @@ internal sealed record UnitDetailsViewModel(
             definitions,
             texts,
             unit.Wards,
-            unit.ConsumedWards,
             stats.GetBattleUnitLeadership(state, unitId),
             statuses,
             permanentModifiers,
@@ -266,7 +265,6 @@ internal sealed record UnitDetailsViewModel(
             definitions,
             texts,
             stats.GetWorldUnitWards(unit),
-            [],
             stats.GetWorldUnitLeadership(unit),
             statuses,
             permanentModifiers,
@@ -307,7 +305,6 @@ internal sealed record UnitDetailsViewModel(
         IGameDefinitionProvider definitions,
         IGameTextProvider texts,
         ImmutableArray<UnitWard> wards,
-        ImmutableArray<UnitWard> consumedWards,
         int leadership,
         IReadOnlyList<UnitStatusViewModel> statuses,
         IReadOnlyList<UnitPermanentModifierViewModel> permanentModifiers,
@@ -453,13 +450,13 @@ internal sealed record UnitDetailsViewModel(
             secondaryAttack,
             alternativeAttack,
             rows,
-            CreateWardGrid(wards, consumedWards, UnitWardCategory.Always, definitions, texts),
-            CreateWardGrid(wards, consumedWards, UnitWardCategory.Once, definitions, texts),
+            CreateWardGrid(wards, UnitWardCategory.Always, definitions, texts),
+            CreateWardGrid(wards, UnitWardCategory.Once, definitions, texts),
             leadershipRow,
             statuses,
             permanentModifiers,
             UnitSummonsViewModel.Create(attackDetails.Attack, definitions, texts),
-            CreateWardGrid(GetGrantedWards(attackDetails.Attack, definitions), [], UnitWardCategory.Once, definitions, texts),
+            CreateWardGrid(GetGrantedWards(attackDetails.Attack, definitions), UnitWardCategory.Once, definitions, texts),
             battleItems);
     }
 
@@ -507,50 +504,33 @@ internal sealed record UnitDetailsViewModel(
 
     private static UnitWardGridViewModel? CreateWardGrid(
         ImmutableArray<UnitWard> wards,
-        ImmutableArray<UnitWard> consumedWards,
         UnitWardCategory category,
         IGameDefinitionProvider definitions,
         IGameTextProvider texts)
     {
         List<UnitWardItemViewModel> items = [];
-        bool hasWards = false;
+        bool hasActive = false;
 
         foreach (Func<UnitWardCategory, UnitWard> type in WardTypes)
         {
             UnitWard ward = type(category);
-            UnitWardState state = GetWardState(ward, wards, consumedWards);
+            bool isActive = wards.Contains(ward);
 
-            items.Add(UnitWardItemBuilder.Build(ward, state, definitions, texts));
+            items.Add(UnitWardItemBuilder.Build(ward, isActive, definitions, texts));
 
-            if (state is not UnitWardState.Absent)
+            if (isActive)
             {
-                hasWards = true;
+                hasActive = true;
             }
         }
 
-        if (hasWards)
+        if (hasActive)
         {
             return new UnitWardGridViewModel(items);
         }
         else
         {
             return null;
-        }
-    }
-
-    private static UnitWardState GetWardState(UnitWard ward, ImmutableArray<UnitWard> wards, ImmutableArray<UnitWard> consumedWards)
-    {
-        if (wards.Contains(ward))
-        {
-            return UnitWardState.Active;
-        }
-        else if (consumedWards.Contains(ward))
-        {
-            return UnitWardState.Consumed;
-        }
-        else
-        {
-            return UnitWardState.Absent;
         }
     }
 
