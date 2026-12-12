@@ -152,9 +152,18 @@ internal sealed partial class WorldAiPlanner
                 return UtilityScore.Flag(estimate.UnitsLost * UnitsLostDivisor < estimate.UnitCountBefore);
             }
 
-            public static UtilityScore.Consideration LeaderRetained(WorldAiEstimator.BattleEstimate estimate)
+            public static UtilityScore.Consideration LeaderRetained(ActionContext context, BattleInfo battle, WorldAiEstimator.BattleEstimate estimate)
             {
-                return UtilityScore.Flag(estimate.IsLeaderAlive, LeaderLostScore);
+                BattleSideInfo defender = WorldBattleSideInfoCalculator.GetInfo(context.State, battle.DefenderId);
+
+                if (defender.IsNeutral)
+                {
+                    return UtilityScore.Flag(estimate.IsLeaderAlive);
+                }
+                else
+                {
+                    return UtilityScore.Flag(estimate.IsLeaderAlive, LeaderLostScore);
+                }
             }
 
             public static UtilityScore.Consideration ExperienceScore(WorldAiEstimator.BattleEstimate estimate)
