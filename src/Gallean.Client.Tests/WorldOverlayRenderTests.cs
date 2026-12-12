@@ -24,7 +24,7 @@ public sealed class WorldOverlayRenderTests
         return new MapTerrain(ModId: null, new WorldMap(side, side, cells.MoveToImmutable()), tiles, [WorldMapTerrain.Human], []);
     }
 
-    private static IReadOnlyList<SKColor> RenderColors(TestAssetProvider assets, WorldRenderState state, IReadOnlyList<SKPointI> points)
+    private static IReadOnlyList<SKColor> RenderColors(TestAssetProvider assets, WorldRenderState state, float scale, IReadOnlyList<SKPointI> points)
     {
         WorldRenderContentProvider provider = new();
         WorldRenderer renderer = new();
@@ -34,6 +34,7 @@ public sealed class WorldOverlayRenderTests
         using SKSurface surface = SKSurface.Create(info);
         surface.Canvas.Clear(SKColors.Transparent);
         surface.Canvas.Translate(128, 0);
+        surface.Canvas.Scale(scale);
 
         renderer.Render(surface.Canvas, content, state, assets, TimeSpan.Zero, TimeSpan.Zero, TimeSpan.Zero, renderResolution: 1.0f, hitboxOverlay: false);
 
@@ -71,9 +72,9 @@ public sealed class WorldOverlayRenderTests
             }
         }
 
-        WorldRenderState state = new(Terrain: BuildTerrain(), FogTiles: [], ObjectiveMarkers: [], AmbientSounds: [], MapObjects: [], Stacks: [], Minimap: new MinimapState(5, 5, [], []), Cursors: [], Reach: new ReachOverlay(reach), Highlights: new HighlightOverlay([]), SelectedPath: null, Animation: null, TerrainExpansion: null, Clouds: []);
+        WorldRenderState state = new(Terrain: BuildTerrain(), FogTiles: [], ObjectiveMarkers: [], AmbientSounds: [], MapObjects: [], Stacks: [], Minimap: new MinimapState(5, 5, [], []), Cursors: [], MapGrid: false, Reach: new ReachOverlay(reach), Highlights: new HighlightOverlay([]), SelectedPath: null, Animation: null, TerrainExpansion: null, Clouds: []);
 
-        IReadOnlyList<SKColor> colors = RenderColors(assets, state, [new SKPointI(128, 10), new SKPointI(128, 24), new SKPointI(128, 26), new SKPointI(128, 29), new SKPointI(128, 64)]);
+        IReadOnlyList<SKColor> colors = RenderColors(assets, state, 1.0f, [new SKPointI(128, 10), new SKPointI(128, 24), new SKPointI(128, 26), new SKPointI(128, 29), new SKPointI(128, 64)]);
 
         Assert.That(colors, Is.EqualTo(new SKColor[]
         {
@@ -106,9 +107,9 @@ public sealed class WorldOverlayRenderTests
             new AssetSpriteKey.StackBanner(0) { ModId = null },
             Opacity: 1.0);
 
-        WorldRenderState state = new(Terrain: BuildTerrain(), FogTiles: [], ObjectiveMarkers: [], AmbientSounds: [], MapObjects: [], Stacks: [stack], Minimap: new MinimapState(5, 5, [], []), Cursors: [], Reach: null, Highlights: new HighlightOverlay([new Highlight(stack, Theme.World.Highlight.SelectedColor)]), SelectedPath: null, Animation: null, TerrainExpansion: null, Clouds: []);
+        WorldRenderState state = new(Terrain: BuildTerrain(), FogTiles: [], ObjectiveMarkers: [], AmbientSounds: [], MapObjects: [], Stacks: [stack], Minimap: new MinimapState(5, 5, [], []), Cursors: [], MapGrid: false, Reach: null, Highlights: new HighlightOverlay([new Highlight(stack, Theme.World.Highlight.SelectedColor)]), SelectedPath: null, Animation: null, TerrainExpansion: null, Clouds: []);
 
-        IReadOnlyList<SKColor> colors = RenderColors(assets, state, [new SKPointI(126, 62), new SKPointI(124, 62), new SKPointI(121, 62), new SKPointI(116, 62), new SKPointI(105, 62)]);
+        IReadOnlyList<SKColor> colors = RenderColors(assets, state, 1.0f, [new SKPointI(126, 62), new SKPointI(124, 62), new SKPointI(121, 62), new SKPointI(116, 62), new SKPointI(105, 62)]);
 
         Assert.That(colors, Is.EqualTo(new SKColor[]
         {
@@ -128,9 +129,9 @@ public sealed class WorldOverlayRenderTests
             .ResolveSound(_ => null, long.MaxValue)
             .Build();
 
-        WorldRenderState state = new(Terrain: BuildTerrain(), FogTiles: [], ObjectiveMarkers: [], AmbientSounds: [], MapObjects: [], Stacks: [], Minimap: new MinimapState(5, 5, [], []), Cursors: [], Reach: new ReachOverlay([new WorldPosition(2, 2)]), Highlights: new HighlightOverlay([]), SelectedPath: null, Animation: null, TerrainExpansion: null, Clouds: []);
+        WorldRenderState state = new(Terrain: BuildTerrain(), FogTiles: [], ObjectiveMarkers: [], AmbientSounds: [], MapObjects: [], Stacks: [], Minimap: new MinimapState(5, 5, [], []), Cursors: [], MapGrid: false, Reach: new ReachOverlay([new WorldPosition(2, 2)]), Highlights: new HighlightOverlay([]), SelectedPath: null, Animation: null, TerrainExpansion: null, Clouds: []);
 
-        IReadOnlyList<SKColor> colors = RenderColors(assets, state, [new SKPointI(128, 40), new SKPointI(128, 56), new SKPointI(128, 58), new SKPointI(128, 64)]);
+        IReadOnlyList<SKColor> colors = RenderColors(assets, state, 1.0f, [new SKPointI(128, 40), new SKPointI(128, 56), new SKPointI(128, 58), new SKPointI(128, 64)]);
 
         Assert.That(colors, Is.EqualTo(new SKColor[]
         {
@@ -159,13 +160,57 @@ public sealed class WorldOverlayRenderTests
             new WorldFootprint(new WorldPosition(2, 2), 1, 1),
             new AssetAnimationKey.City(2) { ModId = null });
 
-        WorldRenderState state = new(Terrain: BuildTerrain(), FogTiles: [], ObjectiveMarkers: [], AmbientSounds: [], MapObjects: [city], Stacks: [], Minimap: new MinimapState(5, 5, [], []), Cursors: [], Reach: null, Highlights: new HighlightOverlay([new Highlight(city, Theme.World.Highlight.RiotColor)]), SelectedPath: null, Animation: null, TerrainExpansion: null, Clouds: []);
+        WorldRenderState state = new(Terrain: BuildTerrain(), FogTiles: [], ObjectiveMarkers: [], AmbientSounds: [], MapObjects: [city], Stacks: [], Minimap: new MinimapState(5, 5, [], []), Cursors: [], MapGrid: false, Reach: null, Highlights: new HighlightOverlay([new Highlight(city, Theme.World.Highlight.RiotColor)]), SelectedPath: null, Animation: null, TerrainExpansion: null, Clouds: []);
 
-        IReadOnlyList<SKColor> colors = RenderColors(assets, state, [new SKPointI(126, 62), new SKPointI(124, 62), new SKPointI(121, 62), new SKPointI(116, 62), new SKPointI(105, 62)]);
+        IReadOnlyList<SKColor> colors = RenderColors(assets, state, 1.0f, [new SKPointI(126, 62), new SKPointI(124, 62), new SKPointI(121, 62), new SKPointI(116, 62), new SKPointI(105, 62)]);
 
         Assert.That(colors, Is.EqualTo(new SKColor[]
         {
             new(255, 255, 255, 255), new(127, 78, 27, 255), new(12, 7, 2, 255), new(0, 0, 0, 255), new(0, 0, 0, 255)
+        }));
+    }
+
+    [Test]
+    public void MapGridTest()
+    {
+        TestAssetProviderBuilder builder = new();
+        Sprite groundSprite = builder.CreateSprite(SKColors.Gray, 64, 32);
+
+        using TestAssetProvider assets = builder
+            .ResolveSprite(_ => groundSprite, long.MaxValue)
+            .ResolveAnimation(_ => throw new InvalidOperationException("No animations."), long.MaxValue)
+            .ResolveSound(_ => null, long.MaxValue)
+            .Build();
+
+        WorldRenderState state = new(Terrain: BuildTerrain(), FogTiles: [], ObjectiveMarkers: [], AmbientSounds: [], MapObjects: [], Stacks: [], Minimap: new MinimapState(5, 5, [], []), Cursors: [], MapGrid: true, Reach: null, Highlights: new HighlightOverlay([]), SelectedPath: null, Animation: null, TerrainExpansion: null, Clouds: []);
+
+        IReadOnlyList<SKColor> colors = RenderColors(assets, state, 1.0f, [new SKPointI(128, 15), new SKPointI(128, 16), new SKPointI(128, 17), new SKPointI(96, 32), new SKPointI(96, 33), new SKPointI(128, 32), new SKPointI(80, 8)]);
+
+        Assert.That(colors, Is.EqualTo(new SKColor[]
+        {
+            new(85, 84, 81, 255), new(77, 75, 72, 255), new(113, 113, 112, 255), new(77, 75, 72, 255), new(114, 113, 112, 255), new(128, 128, 128, 255), new(99, 97, 96, 255)
+        }));
+    }
+
+    [Test]
+    public void MapGridScaledTest()
+    {
+        TestAssetProviderBuilder builder = new();
+        Sprite groundSprite = builder.CreateSprite(SKColors.Gray, 64, 32);
+
+        using TestAssetProvider assets = builder
+            .ResolveSprite(_ => groundSprite, long.MaxValue)
+            .ResolveAnimation(_ => throw new InvalidOperationException("No animations."), long.MaxValue)
+            .ResolveSound(_ => null, long.MaxValue)
+            .Build();
+
+        WorldRenderState state = new(Terrain: BuildTerrain(), FogTiles: [], ObjectiveMarkers: [], AmbientSounds: [], MapObjects: [], Stacks: [], Minimap: new MinimapState(5, 5, [], []), Cursors: [], MapGrid: true, Reach: null, Highlights: new HighlightOverlay([]), SelectedPath: null, Animation: null, TerrainExpansion: null, Clouds: []);
+
+        IReadOnlyList<SKColor> colors = RenderColors(assets, state, 2.0f, [new SKPointI(128, 30), new SKPointI(128, 31), new SKPointI(128, 32), new SKPointI(128, 33), new SKPointI(128, 34), new SKPointI(128, 35), new SKPointI(128, 64)]);
+
+        Assert.That(colors, Is.EqualTo(new SKColor[]
+        {
+            new(108, 107, 106, 255), new(76, 74, 71, 255), new(72, 70, 67, 255), new(94, 92, 90, 255), new(111, 110, 109, 255), new(121, 121, 121, 255), new(128, 128, 128, 255)
         }));
     }
 }

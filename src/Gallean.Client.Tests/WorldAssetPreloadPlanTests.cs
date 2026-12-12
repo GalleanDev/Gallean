@@ -61,6 +61,7 @@ public sealed class WorldAssetPreloadPlanTests
             ],
             Minimap: new MinimapState(1, 1, [], []),
             Cursors: [],
+            MapGrid: false,
             Reach: null,
             Highlights: new WorldRenderState.HighlightOverlay([]),
             SelectedPath: null,

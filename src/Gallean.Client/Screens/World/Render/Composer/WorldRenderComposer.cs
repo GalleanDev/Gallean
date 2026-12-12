@@ -95,6 +95,7 @@ internal sealed partial class WorldRenderComposer(
             objectiveMarkers,
             ambientSounds,
             cursors,
+            request.MapGridEnabled,
             reach,
             highlightOverlay,
             selectedPathOverlay,
@@ -116,6 +117,7 @@ internal sealed partial class WorldRenderComposer(
         IReadOnlyList<ObjectiveMarker> objectiveMarkers,
         IReadOnlyList<AmbientSound> ambientSounds,
         IReadOnlyList<Cursor> cursors,
+        bool mapGrid,
         ReachOverlay? reach,
         HighlightOverlay highlights,
         PathOverlay? selectedPath,
@@ -133,6 +135,7 @@ internal sealed partial class WorldRenderComposer(
             ReferenceEquals(previousState.AmbientSounds, ambientSounds) &&
             ReferenceEquals(previousState.Minimap, minimap) &&
             cursors.SequenceEqual(previousState.Cursors) &&
+            previousState.MapGrid == mapGrid &&
             previousState.Reach == reach &&
             previousState.Highlights == highlights &&
             previousState.SelectedPath == selectedPath)
@@ -152,6 +155,7 @@ internal sealed partial class WorldRenderComposer(
                 objectiveMarkers,
                 ambientSounds,
                 cursors,
+                mapGrid,
                 reach,
                 highlights,
                 selectedPath,

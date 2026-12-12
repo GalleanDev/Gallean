@@ -71,6 +71,7 @@ internal sealed partial class WorldRenderContentProvider
     private readonly Part<Terrains, Terrains, IReadOnlyDictionary<WorldMapTerrain, TerrainTexture>> terrainTexturesPart = new(static terrains => terrains);
     private readonly Part<WaterTiles, WaterTiles, WaterContent> waterPart = new(static tiles => tiles);
     private readonly Part<MapTerrain, WaterTiles> waterTilesPart = new();
+    private readonly SKShader mapGridShader = MapGrid.BuildShader();
     private readonly WorldReachShaderProgram reachShaderProgram = Reach.BuildProgram();
     private readonly WorldHighlightShaderProgram highlightShaderProgram = new();
     private readonly WorldMountainCloudShaderProgram mountainCloudShaderProgram = MountainClouds.BuildProgram();
@@ -112,6 +113,7 @@ internal sealed partial class WorldRenderContentProvider
             mountainClouds,
             stackLayer.Stacks,
             fog.Layer,
+            state.MapGrid ? mapGridShader : null,
             reach.Layer,
             highlights,
             mapClip,

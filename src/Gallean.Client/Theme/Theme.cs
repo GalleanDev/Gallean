@@ -861,6 +861,12 @@ internal static class Theme
             public static Color OwnedColor { get; } = Color.FromRgb(116, 176, 255);
         }
 
+        public static class MapGrid
+        {
+            public static Color LineColor { get; } = Color.FromArgb(120, 16, 12, 6);
+            public static Color ShadowColor { get; } = Color.FromArgb(40, 16, 12, 6);
+        }
+
         public static class Reach
         {
             public static Color FillColor { get; } = Color.FromArgb(40, 116, 176, 255);

@@ -2395,6 +2395,7 @@ internal sealed partial class WorldScreenViewModel :
             eventActionPlayer.ActiveAnimation,
             eventQueue.PlayingEntry is not null,
             Game.Settings.ReachHighlight,
+            Game.Settings.MapGrid,
             IsActive && Game.ShowHints));
     }
 
