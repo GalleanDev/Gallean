@@ -19,15 +19,15 @@ internal static class BattleUnitExperienceCalculator
         return Math.Max(level, unit.Level - levelLimit);
     }
 
-    public static int GetSummonedLevel(
+    public static int GetInheritedLevel(
         BattleState state,
         IEngineContext context,
         UnitDefinition definition,
-        BattleUnitId summonerId,
+        BattleUnitId unitId,
         int percent,
         int maxLevel)
     {
-        int experience = GetTotalExperience(state, context, summonerId) * percent / 100;
+        int experience = GetTotalExperience(state, context, unitId) * percent / 100;
 
         return GetLevel(context, definition, experience, maxLevel);
     }

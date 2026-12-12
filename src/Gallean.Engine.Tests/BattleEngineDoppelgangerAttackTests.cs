@@ -637,4 +637,282 @@ public sealed class BattleEngineDoppelgangerAttackTests
                 CurrentUnitTurn = new BattleUnitTurn(doppelganger.Id, BattleUnitTurnType.Normal)
             }));
     }
+
+    [Test]
+    public void InheritLevelTest()
+    {
+        UnitDefinition doppelgangerDefinition = DoppelgangerDefinition();
+        UnitDefinition knightDefinition = TestHelpers.SimpleUnitDefinition("knight", maxHitpoints: 120, initiative: 40, damage: 25) with
+        {
+            Level = 2
+        };
+
+        BattleUnit doppelganger = new(new BattleUnitId(0), null, doppelgangerDefinition.Id, BattleSide.Attacker, 60, 0, 0, 4, [], [], null, [], null, false);
+        BattleUnit knight = new(new BattleUnitId(1), null, knightDefinition.Id, BattleSide.Defender, 180, 0, 0, 6, [], [], null, [], null, false);
+
+        BattleEngine engine = new TestBattleEngineBuilder()
+            .WithGlobals(new GlobalVariables
+            {
+                BattleInitiativeVariance = 0,
+                BattleDamageVariance = 0,
+                DoppelgangerLevelInheritance = new LevelInheritance.Level()
+            })
+            .WithDefinition(doppelgangerDefinition)
+            .WithDefinition(new UnitDynamicUpgradeDefinition(
+                doppelgangerDefinition.Id,
+                UpgradeChangeLevel: 10,
+                LowLevelUpgrade: UnitDynamicUpgrade.Empty,
+                HighLevelUpgrade: UnitDynamicUpgrade.Empty))
+            .WithDefinition(knightDefinition)
+            .WithDefinition(new UnitDynamicUpgradeDefinition(
+                knightDefinition.Id,
+                UpgradeChangeLevel: 4,
+                LowLevelUpgrade: UnitDynamicUpgrade.Empty with { MaxHitpoints = 10 },
+                HighLevelUpgrade: UnitDynamicUpgrade.Empty with { MaxHitpoints = 20 }))
+            .WithAttacker(doppelganger, GridPosition.FrontBottom)
+            .WithDefender(knight, GridPosition.FrontBottom)
+            .Build();
+
+        engine.CheckCommand(new BattleAttackCommand(doppelganger.Id, new BattleAttackUnitTarget(knight.Id)),
+        [
+            new BattleUnitAttackEvent(doppelganger.Id, new BattleAttackUnitTarget(knight.Id), [doppelgangerDefinition.Attack.Id]),
+            new BattleUnitTransformAppliedEvent(doppelganger.Id, doppelganger.Id, BattleTransformType.Doppelganger, knightDefinition.Id, 4, 140, 140, null),
+            new BattleUnitTurnEndingEvent(doppelganger.Id),
+            new BattleUnitTurnEndedEvent(doppelganger.Id),
+            new BattleRoundEndedEvent(),
+            new BattleRoundStartedEvent(BattleRound.Normal(1), [new BattleUnitTurn(doppelganger.Id, BattleUnitTurnType.Normal), new BattleUnitTurn(knight.Id, BattleUnitTurnType.Normal)]),
+            new BattleUnitTurnStartedEvent(new BattleUnitTurn(doppelganger.Id, BattleUnitTurnType.Normal))
+        ]);
+
+        BattleUnit transformed = doppelganger with
+        {
+            DefinitionId = knightDefinition.Id,
+            Hitpoints = 140,
+            Level = 4,
+            StatusEffects = [new BattleTransformStatusEffect(BattleTransformType.Doppelganger, doppelgangerDefinition.Id, 4, [], null)]
+        };
+
+        Assert.That(engine.State, Is.EqualTo(new BattleState(
+            AttackerGrid: new UnitGrid<BattleUnit>.Builder().Place(transformed, GridPosition.FrontBottom, false).Build(),
+            DefenderGrid: new UnitGrid<BattleUnit>.Builder().Place(knight, GridPosition.FrontBottom, false).Build(),
+            CurrentUnitTurn: new BattleUnitTurn(doppelganger.Id, BattleUnitTurnType.Normal),
+            TurnQueue: [new BattleUnitTurn(knight.Id, BattleUnitTurnType.Normal)],
+            WaitingQueue: [],
+            Items: [],
+            CurrentRound: BattleRound.Normal(1),
+            Outcome: null,
+            Modifiers: BattleModifiers.None,
+            Info: TestHelpers.SimpleBattleInfo())));
+    }
+
+    [Test]
+    public void InheritLevelAboveTargetTest()
+    {
+        UnitDefinition doppelgangerDefinition = DoppelgangerDefinition();
+        UnitDefinition knightDefinition = TestHelpers.SimpleUnitDefinition("knight", maxHitpoints: 120, initiative: 40, damage: 25) with
+        {
+            Level = 2
+        };
+
+        BattleUnit doppelganger = new(new BattleUnitId(0), null, doppelgangerDefinition.Id, BattleSide.Attacker, 60, 0, 0, 5, [], [], null, [], null, false);
+        BattleUnit knight = new(new BattleUnitId(1), null, knightDefinition.Id, BattleSide.Defender, 130, 0, 0, 3, [], [], null, [], null, false);
+
+        BattleEngine engine = new TestBattleEngineBuilder()
+            .WithGlobals(new GlobalVariables
+            {
+                BattleInitiativeVariance = 0,
+                BattleDamageVariance = 0,
+                DoppelgangerLevelInheritance = new LevelInheritance.Level()
+            })
+            .WithDefinition(doppelgangerDefinition)
+            .WithDefinition(new UnitDynamicUpgradeDefinition(
+                doppelgangerDefinition.Id,
+                UpgradeChangeLevel: 10,
+                LowLevelUpgrade: UnitDynamicUpgrade.Empty,
+                HighLevelUpgrade: UnitDynamicUpgrade.Empty))
+            .WithDefinition(knightDefinition)
+            .WithDefinition(new UnitDynamicUpgradeDefinition(
+                knightDefinition.Id,
+                UpgradeChangeLevel: 4,
+                LowLevelUpgrade: UnitDynamicUpgrade.Empty with { MaxHitpoints = 10 },
+                HighLevelUpgrade: UnitDynamicUpgrade.Empty with { MaxHitpoints = 20 }))
+            .WithAttacker(doppelganger, GridPosition.FrontBottom)
+            .WithDefender(knight, GridPosition.FrontBottom)
+            .Build();
+
+        engine.CheckCommand(new BattleAttackCommand(doppelganger.Id, new BattleAttackUnitTarget(knight.Id)),
+        [
+            new BattleUnitAttackEvent(doppelganger.Id, new BattleAttackUnitTarget(knight.Id), [doppelgangerDefinition.Attack.Id]),
+            new BattleUnitTransformAppliedEvent(doppelganger.Id, doppelganger.Id, BattleTransformType.Doppelganger, knightDefinition.Id, 3, 130, 130, null),
+            new BattleUnitTurnEndingEvent(doppelganger.Id),
+            new BattleUnitTurnEndedEvent(doppelganger.Id),
+            new BattleRoundEndedEvent(),
+            new BattleRoundStartedEvent(BattleRound.Normal(1), [new BattleUnitTurn(doppelganger.Id, BattleUnitTurnType.Normal), new BattleUnitTurn(knight.Id, BattleUnitTurnType.Normal)]),
+            new BattleUnitTurnStartedEvent(new BattleUnitTurn(doppelganger.Id, BattleUnitTurnType.Normal))
+        ]);
+
+        BattleUnit transformed = doppelganger with
+        {
+            DefinitionId = knightDefinition.Id,
+            Hitpoints = 130,
+            Level = 3,
+            StatusEffects = [new BattleTransformStatusEffect(BattleTransformType.Doppelganger, doppelgangerDefinition.Id, 5, [], null)]
+        };
+
+        Assert.That(engine.State, Is.EqualTo(new BattleState(
+            AttackerGrid: new UnitGrid<BattleUnit>.Builder().Place(transformed, GridPosition.FrontBottom, false).Build(),
+            DefenderGrid: new UnitGrid<BattleUnit>.Builder().Place(knight, GridPosition.FrontBottom, false).Build(),
+            CurrentUnitTurn: new BattleUnitTurn(doppelganger.Id, BattleUnitTurnType.Normal),
+            TurnQueue: [new BattleUnitTurn(knight.Id, BattleUnitTurnType.Normal)],
+            WaitingQueue: [],
+            Items: [],
+            CurrentRound: BattleRound.Normal(1),
+            Outcome: null,
+            Modifiers: BattleModifiers.None,
+            Info: TestHelpers.SimpleBattleInfo())));
+    }
+
+    [Test]
+    public void InheritExperienceTest()
+    {
+        UnitDefinition doppelgangerDefinition = DoppelgangerDefinition() with
+        {
+            ExperienceNextLevel = 100
+        };
+        UnitDefinition knightDefinition = TestHelpers.SimpleUnitDefinition("knight", maxHitpoints: 120, initiative: 40, damage: 25) with
+        {
+            Level = 2,
+            ExperienceNextLevel = 60
+        };
+
+        BattleUnit doppelganger = new(new BattleUnitId(0), null, doppelgangerDefinition.Id, BattleSide.Attacker, 60, 30, 0, 5, [], [], null, [], null, false);
+        BattleUnit knight = new(new BattleUnitId(1), null, knightDefinition.Id, BattleSide.Defender, 120, 0, 0, 2, [], [], null, [], null, false);
+
+        BattleEngine engine = new TestBattleEngineBuilder()
+            .WithGlobals(new GlobalVariables
+            {
+                BattleInitiativeVariance = 0,
+                BattleDamageVariance = 0,
+                DoppelgangerLevelInheritance = new LevelInheritance.Experience(Percent: 75, MaxLevel: 76)
+            })
+            .WithDefinition(doppelgangerDefinition)
+            .WithDefinition(new UnitDynamicUpgradeDefinition(
+                doppelgangerDefinition.Id,
+                UpgradeChangeLevel: 10,
+                LowLevelUpgrade: UnitDynamicUpgrade.Empty with { ExperienceNextLevel = 50 },
+                HighLevelUpgrade: UnitDynamicUpgrade.Empty with { ExperienceNextLevel = 20 }))
+            .WithDefinition(knightDefinition)
+            .WithDefinition(new UnitDynamicUpgradeDefinition(
+                knightDefinition.Id,
+                UpgradeChangeLevel: 4,
+                LowLevelUpgrade: UnitDynamicUpgrade.Empty with { MaxHitpoints = 10, ExperienceNextLevel = 20 },
+                HighLevelUpgrade: UnitDynamicUpgrade.Empty with { MaxHitpoints = 20, ExperienceNextLevel = 40 }))
+            .WithAttacker(doppelganger, GridPosition.FrontBottom)
+            .WithDefender(knight, GridPosition.FrontBottom)
+            .Build();
+
+        engine.CheckCommand(new BattleAttackCommand(doppelganger.Id, new BattleAttackUnitTarget(knight.Id)),
+        [
+            new BattleUnitAttackEvent(doppelganger.Id, new BattleAttackUnitTarget(knight.Id), [doppelgangerDefinition.Attack.Id]),
+            new BattleUnitTransformAppliedEvent(doppelganger.Id, doppelganger.Id, BattleTransformType.Doppelganger, knightDefinition.Id, 4, 140, 140, null),
+            new BattleUnitTurnEndingEvent(doppelganger.Id),
+            new BattleUnitTurnEndedEvent(doppelganger.Id),
+            new BattleRoundEndedEvent(),
+            new BattleRoundStartedEvent(BattleRound.Normal(1), [new BattleUnitTurn(doppelganger.Id, BattleUnitTurnType.Normal), new BattleUnitTurn(knight.Id, BattleUnitTurnType.Normal)]),
+            new BattleUnitTurnStartedEvent(new BattleUnitTurn(doppelganger.Id, BattleUnitTurnType.Normal))
+        ]);
+
+        BattleUnit transformed = doppelganger with
+        {
+            DefinitionId = knightDefinition.Id,
+            Hitpoints = 140,
+            Level = 4,
+            StatusEffects = [new BattleTransformStatusEffect(BattleTransformType.Doppelganger, doppelgangerDefinition.Id, 5, [], null)]
+        };
+
+        Assert.That(engine.State, Is.EqualTo(new BattleState(
+            AttackerGrid: new UnitGrid<BattleUnit>.Builder().Place(transformed, GridPosition.FrontBottom, false).Build(),
+            DefenderGrid: new UnitGrid<BattleUnit>.Builder().Place(knight, GridPosition.FrontBottom, false).Build(),
+            CurrentUnitTurn: new BattleUnitTurn(doppelganger.Id, BattleUnitTurnType.Normal),
+            TurnQueue: [new BattleUnitTurn(knight.Id, BattleUnitTurnType.Normal)],
+            WaitingQueue: [],
+            Items: [],
+            CurrentRound: BattleRound.Normal(1),
+            Outcome: null,
+            Modifiers: BattleModifiers.None,
+            Info: TestHelpers.SimpleBattleInfo())));
+    }
+
+    [Test]
+    public void DefinitionLevelCategoryTest()
+    {
+        UnitDefinition doppelgangerDefinition = DoppelgangerDefinition() with
+        {
+            ExperienceNextLevel = 100
+        };
+        UnitDefinition golemDefinition = TestHelpers.SimpleUnitDefinition("golem", maxHitpoints: 120, initiative: 40, damage: 25) with
+        {
+            Category = UnitCategory.Summon,
+            Level = 2,
+            ExperienceNextLevel = 60
+        };
+
+        BattleUnit doppelganger = new(new BattleUnitId(0), null, doppelgangerDefinition.Id, BattleSide.Attacker, 60, 30, 0, 5, [], [], null, [], null, false);
+        BattleUnit golem = new(new BattleUnitId(1), null, golemDefinition.Id, BattleSide.Defender, 140, 0, 0, 4, [], [], null, [], null, false);
+
+        BattleEngine engine = new TestBattleEngineBuilder()
+            .WithGlobals(new GlobalVariables
+            {
+                BattleInitiativeVariance = 0,
+                BattleDamageVariance = 0,
+                DoppelgangerDefinitionLevelCategories = [UnitCategory.Thief, UnitCategory.Summon, UnitCategory.Guardian],
+                DoppelgangerLevelInheritance = new LevelInheritance.Experience(Percent: 75, MaxLevel: 76)
+            })
+            .WithDefinition(doppelgangerDefinition)
+            .WithDefinition(new UnitDynamicUpgradeDefinition(
+                doppelgangerDefinition.Id,
+                UpgradeChangeLevel: 10,
+                LowLevelUpgrade: UnitDynamicUpgrade.Empty with { ExperienceNextLevel = 50 },
+                HighLevelUpgrade: UnitDynamicUpgrade.Empty with { ExperienceNextLevel = 20 }))
+            .WithDefinition(golemDefinition)
+            .WithDefinition(new UnitDynamicUpgradeDefinition(
+                golemDefinition.Id,
+                UpgradeChangeLevel: 4,
+                LowLevelUpgrade: UnitDynamicUpgrade.Empty with { MaxHitpoints = 10, ExperienceNextLevel = 20 },
+                HighLevelUpgrade: UnitDynamicUpgrade.Empty with { MaxHitpoints = 20, ExperienceNextLevel = 40 }))
+            .WithAttacker(doppelganger, GridPosition.FrontBottom)
+            .WithDefender(golem, GridPosition.FrontBottom)
+            .Build();
+
+        engine.CheckCommand(new BattleAttackCommand(doppelganger.Id, new BattleAttackUnitTarget(golem.Id)),
+        [
+            new BattleUnitAttackEvent(doppelganger.Id, new BattleAttackUnitTarget(golem.Id), [doppelgangerDefinition.Attack.Id]),
+            new BattleUnitTransformAppliedEvent(doppelganger.Id, doppelganger.Id, BattleTransformType.Doppelganger, golemDefinition.Id, 2, 120, 120, null),
+            new BattleUnitTurnEndingEvent(doppelganger.Id),
+            new BattleUnitTurnEndedEvent(doppelganger.Id),
+            new BattleRoundEndedEvent(),
+            new BattleRoundStartedEvent(BattleRound.Normal(1), [new BattleUnitTurn(doppelganger.Id, BattleUnitTurnType.Normal), new BattleUnitTurn(golem.Id, BattleUnitTurnType.Normal)]),
+            new BattleUnitTurnStartedEvent(new BattleUnitTurn(doppelganger.Id, BattleUnitTurnType.Normal))
+        ]);
+
+        BattleUnit transformed = doppelganger with
+        {
+            DefinitionId = golemDefinition.Id,
+            Hitpoints = 120,
+            Level = 2,
+            StatusEffects = [new BattleTransformStatusEffect(BattleTransformType.Doppelganger, doppelgangerDefinition.Id, 5, [], null)]
+        };
+
+        Assert.That(engine.State, Is.EqualTo(new BattleState(
+            AttackerGrid: new UnitGrid<BattleUnit>.Builder().Place(transformed, GridPosition.FrontBottom, false).Build(),
+            DefenderGrid: new UnitGrid<BattleUnit>.Builder().Place(golem, GridPosition.FrontBottom, false).Build(),
+            CurrentUnitTurn: new BattleUnitTurn(doppelganger.Id, BattleUnitTurnType.Normal),
+            TurnQueue: [new BattleUnitTurn(golem.Id, BattleUnitTurnType.Normal)],
+            WaitingQueue: [],
+            Items: [],
+            CurrentRound: BattleRound.Normal(1),
+            Outcome: null,
+            Modifiers: BattleModifiers.None,
+            Info: TestHelpers.SimpleBattleInfo())));
+    }
 }

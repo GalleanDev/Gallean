@@ -33,9 +33,20 @@ public sealed class GlobalVariablesLoaderTests
             CityTerrainTilesPerTurnLevel1: 4,
             CriticalHitAccuracy: 5,
             CriticalHitDamagePercent: 6,
+            DoppelgangerDefinitionLevelCategories:
+            [
+                Db.UnitCategoryType.Soldier,
+                Db.UnitCategoryType.Noble,
+                Db.UnitCategoryType.Leader,
+                Db.UnitCategoryType.Summon,
+                Db.UnitCategoryType.Illusion,
+                Db.UnitCategoryType.NeutralLeader,
+                Db.UnitCategoryType.NeutralSoldier,
+                Db.UnitCategoryType.Guardian
+            ],
+            DoppelgangerLevelInheritance: new Db.GlobalsLevelInheritance.Experience(Percent: 42, MaxLevel: 43),
             ExperienceBonusWeaponMaster: 7,
             KeepExperienceAfterUpgrade: true,
-            KeepLevelOnTransformSelf: true,
             MaxArmor: 8,
             MaxAttackDamage: 9,
             MaxLeaderAbilities: 10,
@@ -77,14 +88,16 @@ public sealed class GlobalVariablesLoaderTests
             SpellPowerRing2: 34,
             SpellPowerRing3: 35,
             SpellPowerRing4: 36,
-            SummonExperienceSource: new Db.GlobalsSummonExperienceSource(SummonerPercent: 37, SummonerMaxLevel: 38),
-            ThiefProtectionCityLevel1: 39);
+            SummonLevelInheritance: new Db.GlobalsLevelInheritance.Experience(Percent: 37, MaxLevel: 38),
+            ThiefProtectionCityLevel1: 39,
+            TransformSelfLevelInheritance: new Db.GlobalsLevelInheritance.Level());
 
         GlobalVariables loaded = GlobalVariablesLoader.Load(source);
 
         GlobalVariables globals = loaded with
         {
             DoppelgangerBlockedUnits = [],
+            DoppelgangerDefinitionLevelCategories = [],
             MaxCustomAttackDamageUnits = [],
             ReduceLevelKeepTypeUnits = [],
             ScenarioKeyStacks = []
@@ -102,9 +115,9 @@ public sealed class GlobalVariablesLoaderTests
             CityTerrainTilesPerTurnLevel1 = 4,
             CriticalHitAccuracy = 5,
             CriticalHitDamagePercent = 6,
+            DoppelgangerLevelInheritance = new LevelInheritance.Experience(Percent: 42, MaxLevel: 43),
             ExperienceBonusWeaponMaster = 7,
             KeepExperienceAfterUpgrade = true,
-            KeepLevelOnTransformSelf = true,
             MaxArmor = 8,
             MaxAttackDamage = 9,
             MaxLeaderAbilities = 10,
@@ -145,9 +158,21 @@ public sealed class GlobalVariablesLoaderTests
             SpellPowerRing2 = 34,
             SpellPowerRing3 = 35,
             SpellPowerRing4 = 36,
-            SummonExperienceSource = new SummonExperienceSource.Summoner(Percent: 37, MaxLevel: 38),
-            ThiefProtectionCityLevel1 = 39
+            SummonLevelInheritance = new LevelInheritance.Experience(Percent: 37, MaxLevel: 38),
+            ThiefProtectionCityLevel1 = 39,
+            TransformSelfLevelInheritance = new LevelInheritance.Level()
         }));
+        Assert.That(loaded.DoppelgangerDefinitionLevelCategories, Is.EqualTo(
+        [
+            UnitCategory.Soldier,
+            UnitCategory.Thief,
+            UnitCategory.Leader,
+            UnitCategory.Summon,
+            UnitCategory.Illusion,
+            UnitCategory.NeutralLeader,
+            UnitCategory.NeutralSoldier,
+            UnitCategory.Guardian
+        ]));
         Assert.That(loaded.ReduceLevelKeepTypeUnits, Is.EqualTo([new UnitDefinitionId("G000UU0042"), new UnitDefinitionId("G000UU0043")]));
     }
 }

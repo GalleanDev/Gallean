@@ -84,25 +84,6 @@ internal static class SummonCalculator
         return placements;
     }
 
-    public static int CalculateSummonLevel(
-        BattleState state,
-        BattleUnitId summonerId,
-        UnitDefinition summonDefinition,
-        IEngineContext context)
-    {
-        return context.Globals.SummonExperienceSource switch
-        {
-            SummonExperienceSource.Definition => summonDefinition.Level,
-            SummonExperienceSource.Summoner source => BattleUnitExperienceCalculator.GetSummonedLevel(
-                state,
-                context,
-                summonDefinition,
-                summonerId,
-                source.Percent,
-                source.MaxLevel)
-        };
-    }
-
     private static UnitDefinitionId? SelectSummon(
         UnitAttackDefinition attack,
         BattleState state,

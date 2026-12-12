@@ -17,9 +17,10 @@ internal static class GlobalVariablesLoader
             CityTerrainTilesPerTurnLevel1 = globals.CityTerrainTilesPerTurnLevel1 ?? original.CityTerrainTilesPerTurnLevel1,
             CriticalHitAccuracy = globals.CriticalHitAccuracy ?? original.CriticalHitAccuracy,
             CriticalHitDamagePercent = globals.CriticalHitDamagePercent ?? original.CriticalHitDamagePercent,
+            DoppelgangerDefinitionLevelCategories = LoadDoppelgangerDefinitionLevelCategories(globals.DoppelgangerDefinitionLevelCategories, original.DoppelgangerDefinitionLevelCategories),
+            DoppelgangerLevelInheritance = LoadLevelInheritance(globals.DoppelgangerLevelInheritance, original.DoppelgangerLevelInheritance),
             ExperienceBonusWeaponMaster = globals.ExperienceBonusWeaponMaster ?? original.ExperienceBonusWeaponMaster,
             KeepExperienceAfterUpgrade = globals.KeepExperienceAfterUpgrade ?? original.KeepExperienceAfterUpgrade,
-            KeepLevelOnTransformSelf = globals.KeepLevelOnTransformSelf ?? original.KeepLevelOnTransformSelf,
             MaxArmor = globals.MaxArmor ?? original.MaxArmor,
             MaxAttackDamage = globals.MaxAttackDamage ?? original.MaxAttackDamage,
             MaxLeaderAbilities = globals.MaxLeaderAbilities ?? original.MaxLeaderAbilities,
@@ -41,9 +42,60 @@ internal static class GlobalVariablesLoader
             SpellPowerRing2 = globals.SpellPowerRing2 ?? original.SpellPowerRing2,
             SpellPowerRing3 = globals.SpellPowerRing3 ?? original.SpellPowerRing3,
             SpellPowerRing4 = globals.SpellPowerRing4 ?? original.SpellPowerRing4,
-            SummonExperienceSource = LoadSummonExperienceSource(globals.SummonExperienceSource, original.SummonExperienceSource),
-            ThiefProtectionCityLevel1 = globals.ThiefProtectionCityLevel1 ?? original.ThiefProtectionCityLevel1
+            SummonLevelInheritance = LoadLevelInheritance(globals.SummonLevelInheritance, original.SummonLevelInheritance),
+            ThiefProtectionCityLevel1 = globals.ThiefProtectionCityLevel1 ?? original.ThiefProtectionCityLevel1,
+            TransformSelfLevelInheritance = LoadLevelInheritance(globals.TransformSelfLevelInheritance, original.TransformSelfLevelInheritance)
         };
+    }
+
+    private static ImmutableArray<UnitCategory> LoadDoppelgangerDefinitionLevelCategories(ImmutableArray<Db.UnitCategoryType>? value, ImmutableArray<UnitCategory> original)
+    {
+        if (value is not null)
+        {
+            ImmutableArray<UnitCategory>.Builder categories = ImmutableArray.CreateBuilder<UnitCategory>();
+
+            foreach (Db.UnitCategoryType category in value.Value)
+            {
+                categories.Add(ConvertUnitCategory(category));
+            }
+
+            return categories.ToImmutable();
+        }
+        else
+        {
+            return original;
+        }
+    }
+
+    private static UnitCategory ConvertUnitCategory(Db.UnitCategoryType category)
+    {
+        return category switch
+        {
+            Db.UnitCategoryType.Soldier => UnitCategory.Soldier,
+            Db.UnitCategoryType.Noble => UnitCategory.Thief,
+            Db.UnitCategoryType.Leader => UnitCategory.Leader,
+            Db.UnitCategoryType.Summon => UnitCategory.Summon,
+            Db.UnitCategoryType.Illusion => UnitCategory.Illusion,
+            Db.UnitCategoryType.NeutralLeader => UnitCategory.NeutralLeader,
+            Db.UnitCategoryType.NeutralSoldier => UnitCategory.NeutralSoldier,
+            Db.UnitCategoryType.Guardian => UnitCategory.Guardian
+        };
+    }
+
+    private static LevelInheritance LoadLevelInheritance(Db.GlobalsLevelInheritance? value, LevelInheritance original)
+    {
+        if (value is not null)
+        {
+            return value switch
+            {
+                Db.GlobalsLevelInheritance.Level => new LevelInheritance.Level(),
+                Db.GlobalsLevelInheritance.Experience experience => new LevelInheritance.Experience(experience.Percent, experience.MaxLevel)
+            };
+        }
+        else
+        {
+            return original;
+        }
     }
 
     private static UnitModifierStacking LoadModifierStacking(Db.GlobalsModifierStacking? value, UnitModifierStacking original)
@@ -140,17 +192,5 @@ internal static class GlobalVariablesLoader
             resources.LifeMana,
             resources.InfernalMana,
             resources.GroveMana);
-    }
-
-    private static SummonExperienceSource LoadSummonExperienceSource(Db.GlobalsSummonExperienceSource? value, SummonExperienceSource original)
-    {
-        if (value is not null)
-        {
-            return new SummonExperienceSource.Summoner(value.SummonerPercent, value.SummonerMaxLevel);
-        }
-        else
-        {
-            return original;
-        }
     }
 }

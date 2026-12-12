@@ -12,9 +12,10 @@ public static partial class Db
         int? CityTerrainTilesPerTurnLevel1 = null,
         int? CriticalHitAccuracy = null,
         int? CriticalHitDamagePercent = null,
+        ImmutableArray<UnitCategoryType>? DoppelgangerDefinitionLevelCategories = null,
+        GlobalsLevelInheritance? DoppelgangerLevelInheritance = null,
         int? ExperienceBonusWeaponMaster = null,
         bool? KeepExperienceAfterUpgrade = null,
-        bool? KeepLevelOnTransformSelf = null,
         int? MaxArmor = null,
         int? MaxAttackDamage = null,
         int? MaxLeaderAbilities = null,
@@ -36,7 +37,8 @@ public static partial class Db
         int? SpellPowerRing2 = null,
         int? SpellPowerRing3 = null,
         int? SpellPowerRing4 = null,
-        GlobalsSummonExperienceSource? SummonExperienceSource = null,
-        int? ThiefProtectionCityLevel1 = null
+        GlobalsLevelInheritance? SummonLevelInheritance = null,
+        int? ThiefProtectionCityLevel1 = null,
+        GlobalsLevelInheritance? TransformSelfLevelInheritance = null
     );
 }

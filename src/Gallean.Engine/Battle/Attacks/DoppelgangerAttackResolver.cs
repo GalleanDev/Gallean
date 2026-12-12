@@ -32,13 +32,14 @@ internal sealed class DoppelgangerAttackResolver : IBattleAttackResolver, IStati
         }
 
         UnitDefinition transformDefinition = context.Definitions.GetUnit(targetUnit.DefinitionId);
+        int level = GetLevel(state, context, attacker, targetUnit, transformDefinition);
         (int hitpointsAfter, int maxHitpointsAfter) = BattleTransformationCalculator.GetTransformedHitpoints(
             state,
             context,
             attackerId,
             BattleTransformType.Doppelganger,
             transformDefinition.Id,
-            transformDefinition.Level);
+            level);
 
         int? remainingTurns = null;
         if (!attack.IsInfinite)
@@ -53,7 +54,7 @@ internal sealed class DoppelgangerAttackResolver : IBattleAttackResolver, IStati
                     attackerId,
                     BattleTransformType.Doppelganger,
                     transformDefinition.Id,
-                    transformDefinition.Level,
+                    level,
                     hitpointsAfter,
                     maxHitpointsAfter,
                     remainingTurns)
@@ -79,6 +80,31 @@ internal sealed class DoppelgangerAttackResolver : IBattleAttackResolver, IStati
         }
 
         return true;
+    }
+
+    private static int GetLevel(
+        BattleState state,
+        IEngineContext context,
+        BattleUnit attacker,
+        BattleUnit target,
+        UnitDefinition transformDefinition)
+    {
+        if (!context.Globals.DoppelgangerDefinitionLevelCategories.Contains(transformDefinition.Category))
+        {
+            int unitLevel = Math.Min(attacker.Level, target.Level);
+
+            return LevelInheritanceCalculator.GetLevel(
+                context.Globals.DoppelgangerLevelInheritance,
+                state,
+                context,
+                transformDefinition,
+                attacker.Id,
+                unitLevel);
+        }
+        else
+        {
+            return transformDefinition.Level;
+        }
     }
 
     private static bool CanTransformInto(IEngineContext context, BattleUnit target, UnitAttackDefinition attack)

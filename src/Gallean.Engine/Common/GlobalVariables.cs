@@ -94,6 +94,8 @@ public sealed record GlobalVariables
         new("G000UU8106"),
         new("G000UU8150")
     ];
+    internal ImmutableArray<UnitCategory> DoppelgangerDefinitionLevelCategories { get; init; } = [];
+    internal LevelInheritance DoppelgangerLevelInheritance { get; init; } = new LevelInheritance.None();
     internal int DrainHealPercent { get; init; } = 50;
     internal int DrainOverflowHealPercent { get; init; } = 50;
     internal int ExperienceBonusAiEasy { get; init; } = 0;
@@ -115,7 +117,6 @@ public sealed record GlobalVariables
     internal int IncreaseDamagePercentLevel3 { get; init; } = 75;
     internal int IncreaseDamagePercentLevel4 { get; init; } = 100;
     internal bool KeepExperienceAfterUpgrade { get; init; } = false;
-    internal bool KeepLevelOnTransformSelf { get; init; } = false;
     internal int LeaderExportItemLimit { get; init; } = 5;
     internal int LordGuildmasterCityGrowthDiscountPercent { get; init; } = 50;
     internal int LordGuildmasterSpellCastsPerTurn { get; init; } = 1;
@@ -269,7 +270,7 @@ public sealed record GlobalVariables
     internal int StartingResourcesPercentHard { get; init; } = 50;
     internal int StartingResourcesPercentVeryHard { get; init; } = 25;
     internal int StealGoldPlayerPercent { get; init; } = 25;
-    internal SummonExperienceSource SummonExperienceSource { get; init; } = new SummonExperienceSource.Definition();
+    internal LevelInheritance SummonLevelInheritance { get; init; } = new LevelInheritance.None();
     internal int TalismanCharges { get; init; } = 5;
     internal int ThiefProtectionCityLevel1 { get; init; } = 10;
     internal int ThiefProtectionCityLevel2 { get; init; } = 20;
@@ -279,4 +280,5 @@ public sealed record GlobalVariables
     internal int ThiefProtectionCityLevel6 { get; init; } = 60;
     internal int TransformEffectMaxDurationTurns { get; init; } = 4;
     internal int TransformEffectMinDurationTurns { get; init; } = 2;
+    internal LevelInheritance TransformSelfLevelInheritance { get; init; } = new LevelInheritance.None();
 }
