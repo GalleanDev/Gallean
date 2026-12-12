@@ -29,7 +29,7 @@ public sealed class BattleEngineReduceLevelAttackTests
     }
 
     [Test]
-    public void ReducesLevelTest()
+    public void SimpleTest()
     {
         UnitDefinition attackerDefinition = AttackerDefinition(isInfinite: true);
         UnitDefinition veteranDefinition = TestHelpers.SimpleUnitDefinition("veteran", maxHitpoints: 100, initiative: 50, damage: 10) with
