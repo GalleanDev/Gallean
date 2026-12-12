@@ -28,6 +28,7 @@ public static partial class Db
         ImmutableArray<GlobalsResourceExchangeRate>? MarketExchangeRates = null,
         int? MaxArmor = null,
         int? MaxAttackDamage = null,
+        ImmutableArray<Id>? MaxCustomAttackDamageUnits = null,
         int? MaxLeaderAbilities = null,
         int? MaxStackVisionRadius = null,
         GlobalsModifierStacking? ModifierStacking = null,

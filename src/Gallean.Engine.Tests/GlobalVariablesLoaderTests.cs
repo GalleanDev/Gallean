@@ -64,6 +64,7 @@ public sealed class GlobalVariablesLoaderTests
             LordWarriorBuildingCategory: Db.BuildingType.Magic,
             MaxArmor: 8,
             MaxAttackDamage: 9,
+            MaxCustomAttackDamageUnits: [new Db.Id("g000uu0044"), new Db.Id("g001uu0044")],
             MaxLeaderAbilities: 10,
             MaxStackVisionRadius: 11,
             ModifierStacking: new Db.GlobalsModifierStacking(
@@ -219,6 +220,7 @@ public sealed class GlobalVariablesLoaderTests
             UnitCategory.NeutralSoldier,
             UnitCategory.Guardian
         ]));
+        Assert.That(loaded.MaxCustomAttackDamageUnits, Is.EqualTo([new UnitDefinitionId("G000UU0044"), new UnitDefinitionId("G001UU0044")]));
         Assert.That(loaded.ReduceLevelKeepTypeUnits, Is.EqualTo([new UnitDefinitionId("G000UU0042"), new UnitDefinitionId("G000UU0043")]));
         Assert.That(loaded.MarketExchangeRates, Is.EqualTo([
             new WorldResourceExchangeRate(WorldResourceType.Gold, 75, WorldResourceType.LifeMana, 25),

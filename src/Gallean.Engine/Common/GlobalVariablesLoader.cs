@@ -33,6 +33,7 @@ internal static class GlobalVariablesLoader
             MarketExchangeRates = LoadMarketExchangeRates(globals.MarketExchangeRates, original.MarketExchangeRates),
             MaxArmor = globals.MaxArmor ?? original.MaxArmor,
             MaxAttackDamage = globals.MaxAttackDamage ?? original.MaxAttackDamage,
+            MaxCustomAttackDamageUnits = LoadUnits(globals.MaxCustomAttackDamageUnits, original.MaxCustomAttackDamageUnits),
             MaxLeaderAbilities = globals.MaxLeaderAbilities ?? original.MaxLeaderAbilities,
             MaxStackVisionRadius = globals.MaxStackVisionRadius ?? original.MaxStackVisionRadius,
             ModifierStacking = LoadModifierStacking(globals.ModifierStacking, original.ModifierStacking),
@@ -42,7 +43,7 @@ internal static class GlobalVariablesLoader
             ReduceDamagePercentLevel1 = globals.ReduceDamagePercentLevel1 ?? original.ReduceDamagePercentLevel1,
             ReduceDamagePercentLevel2 = globals.ReduceDamagePercentLevel2 ?? original.ReduceDamagePercentLevel2,
             ReduceLevelAttackerExperiencePercent = globals.ReduceLevelAttackerExperiencePercent ?? original.ReduceLevelAttackerExperiencePercent,
-            ReduceLevelKeepTypeUnits = LoadReduceLevelKeepTypeUnits(globals.ReduceLevelKeepTypeUnits, original.ReduceLevelKeepTypeUnits),
+            ReduceLevelKeepTypeUnits = LoadUnits(globals.ReduceLevelKeepTypeUnits, original.ReduceLevelKeepTypeUnits),
             ReduceLevelPerHitLimit = globals.ReduceLevelPerHitLimit ?? original.ReduceLevelPerHitLimit,
             RodCost = LoadRodCost(globals.RodCost, original.RodCost),
             SabotageMarketMaxTurns = globals.SabotageMarketMaxTurns ?? original.SabotageMarketMaxTurns,
@@ -283,25 +284,6 @@ internal static class GlobalVariablesLoader
         }
     }
 
-    private static ImmutableArray<UnitDefinitionId> LoadReduceLevelKeepTypeUnits(ImmutableArray<Db.Id>? value, ImmutableArray<UnitDefinitionId> original)
-    {
-        if (value is not null)
-        {
-            ImmutableArray<UnitDefinitionId>.Builder unitIds = ImmutableArray.CreateBuilder<UnitDefinitionId>();
-
-            foreach (Db.Id id in value.Value)
-            {
-                unitIds.Add(new UnitDefinitionId(id.Value));
-            }
-
-            return unitIds.ToImmutable();
-        }
-        else
-        {
-            return original;
-        }
-    }
-
     private static WorldResourceSet LoadRodCost(Db.ResourceSet? value, WorldResourceSet original)
     {
         if (value is not null)
@@ -323,5 +305,24 @@ internal static class GlobalVariablesLoader
             resources.LifeMana,
             resources.InfernalMana,
             resources.GroveMana);
+    }
+
+    private static ImmutableArray<UnitDefinitionId> LoadUnits(ImmutableArray<Db.Id>? value, ImmutableArray<UnitDefinitionId> original)
+    {
+        if (value is not null)
+        {
+            ImmutableArray<UnitDefinitionId>.Builder unitIds = ImmutableArray.CreateBuilder<UnitDefinitionId>();
+
+            foreach (Db.Id id in value.Value)
+            {
+                unitIds.Add(new UnitDefinitionId(id.Value));
+            }
+
+            return unitIds.ToImmutable();
+        }
+        else
+        {
+            return original;
+        }
     }
 }
