@@ -10,7 +10,8 @@ public sealed class TextCatalogLoaderTests
         Language.Italian,
         Language.Polish,
         Language.Russian,
-        Language.Spanish
+        Language.Spanish,
+        Language.Ukrainian
     ];
 
     [Test]
@@ -90,6 +91,17 @@ public sealed class TextCatalogLoaderTests
         Assert.That(catalog.Translate("Close"), Is.EqualTo("Cerrar"));
         Assert.That(catalog.Translate("Settings"), Is.EqualTo("Opciones"));
         Assert.That(catalog.Translate("Every {0} turns"), Is.EqualTo("Cada {0} turnos"));
+    }
+
+    [Test]
+    public void UkrainianTest()
+    {
+        TextCatalog catalog = TextCatalogLoader.Load(Language.Ukrainian);
+
+        Assert.That(catalog.Translate("Close"), Is.EqualTo("Закрити"));
+        Assert.That(catalog.Translate("Settings"), Is.EqualTo("Налаштування"));
+        Assert.That(catalog.Translate("Every {0} turns"), Is.EqualTo("Кожні {0} ходів"));
+        Assert.That(catalog.Translate("1 battle won"), Is.EqualTo("1 перемога в битві"));
     }
 
     [Test]

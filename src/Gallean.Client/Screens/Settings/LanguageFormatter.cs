@@ -13,7 +13,8 @@ internal static class LanguageFormatter
             Language.Italian => "Italiano",
             Language.Polish => "Polski",
             Language.Russian => "Русский",
-            Language.Spanish => "Español"
+            Language.Spanish => "Español",
+            Language.Ukrainian => "Українська"
         };
     }
 }

@@ -15,7 +15,8 @@ public static class LanguageExtensions
             Language.Italian => "it",
             Language.Polish => "pl",
             Language.Russian => "ru",
-            Language.Spanish => "es"
+            Language.Spanish => "es",
+            Language.Ukrainian => "ua"
         };
     }
 
@@ -25,7 +26,8 @@ public static class LanguageExtensions
         {
             foreach (Language language in Enum.GetValues<Language>())
             {
-                if (language.Code == culture.TwoLetterISOLanguageName)
+                if (language.Code == culture.TwoLetterISOLanguageName
+                    || language == Language.Ukrainian && culture.TwoLetterISOLanguageName == "uk")
                 {
                     return language;
                 }

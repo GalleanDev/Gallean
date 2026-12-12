@@ -9,5 +9,6 @@ public enum Language
     Italian,
     Polish,
     Russian,
-    Spanish
+    Spanish,
+    Ukrainian
 }

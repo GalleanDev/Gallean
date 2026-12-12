@@ -13,7 +13,8 @@ internal static class LanguageIconResolver
             Language.Italian => IconMoniker.LanguageItalian,
             Language.Polish => IconMoniker.LanguagePolish,
             Language.Russian => IconMoniker.LanguageRussian,
-            Language.Spanish => IconMoniker.LanguageSpanish
+            Language.Spanish => IconMoniker.LanguageSpanish,
+            Language.Ukrainian => IconMoniker.LanguageUkrainian
         };
     }
 }

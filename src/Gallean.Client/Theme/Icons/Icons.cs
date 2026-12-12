@@ -77,6 +77,7 @@ internal static partial class Icons
             IconMoniker.LanguagePolish => LanguagePolishIcon,
             IconMoniker.LanguageRussian => LanguageRussianIcon,
             IconMoniker.LanguageSpanish => LanguageSpanishIcon,
+            IconMoniker.LanguageUkrainian => LanguageUkrainianIcon,
             IconMoniker.Leader => AttackSourceWeaponIcon,
             IconMoniker.Leadership => LeadershipIcon,
             IconMoniker.LearnAbility => LearnAbilityIcon,
