@@ -470,7 +470,7 @@ public sealed class MercenaryTabViewModelTests
                 LeaderAbilities: LeaderAbility.None,
                 Wards: []),
             ConditionalEffects: [],
-            GroupModifierIds: [],
+            GroupModifiers: [],
             WorldModifiers: []);
 
         UnitDefinition scoutDefinition = TestHelpers.SimpleUnitDefinition("scout", maxHitpoints: 80, initiative: 40, damage: 15);

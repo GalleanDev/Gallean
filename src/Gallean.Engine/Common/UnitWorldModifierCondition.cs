@@ -9,4 +9,6 @@ public closed record UnitWorldModifierCondition
     public sealed record Feature(WorldMapFeature Value) : UnitWorldModifierCondition;
 
     public sealed record Fortification : UnitWorldModifierCondition;
+
+    public sealed record Position(GridPosition Value) : UnitWorldModifierCondition;
 }

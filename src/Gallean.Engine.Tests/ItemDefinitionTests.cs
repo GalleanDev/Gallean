@@ -263,7 +263,7 @@ public sealed class ItemDefinitionTests
                 LeaderAbilities: LeaderAbility.None,
                 Wards: []),
             ConditionalEffects: [],
-            GroupModifierIds: [],
+            GroupModifiers: [],
             WorldModifiers: [])));
 
         ItemDefinition permanentPotion = definitions.GetItem(new ItemDefinitionId("G000IG0016"));
@@ -311,7 +311,7 @@ public sealed class ItemDefinitionTests
                 LeaderAbilities: LeaderAbility.None,
                 Wards: []),
             ConditionalEffects: [],
-            GroupModifierIds: [],
+            GroupModifiers: [],
             WorldModifiers: [])));
 
         ItemDefinition wardingPotion = definitions.GetItem(new ItemDefinitionId("G000IG0024"));
@@ -360,7 +360,7 @@ public sealed class ItemDefinitionTests
                 LeaderAbilities: LeaderAbility.None,
                 Wards: []),
             ConditionalEffects: [],
-            GroupModifierIds: [],
+            GroupModifiers: [],
             WorldModifiers: [])));
     }
 }

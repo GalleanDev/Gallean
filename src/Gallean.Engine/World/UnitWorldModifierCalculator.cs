@@ -45,7 +45,7 @@ internal static class UnitWorldModifierCalculator
     {
         UnitGrid<WorldUnit> result = units;
 
-        foreach ((WorldUnit unit, _) in units.GetUnits())
+        foreach ((WorldUnit unit, GridPosition position) in units.GetUnits())
         {
             ImmutableArray<UnitModifier> worldModifiers = [];
 
@@ -57,7 +57,7 @@ internal static class UnitWorldModifierCalculator
 
                     foreach (UnitWorldModifier worldModifier in definition.WorldModifiers)
                     {
-                        if (Check(worldModifier.Condition, ownerId, cell, fortification, state, definitions))
+                        if (Check(worldModifier.Condition, position, ownerId, cell, fortification, state, definitions))
                         {
                             worldModifiers = worldModifiers.Add(UnitModifier.FromWorld(worldModifier.ModifierId));
                         }
@@ -76,6 +76,7 @@ internal static class UnitWorldModifierCalculator
 
     private static bool Check(
         UnitWorldModifierCondition condition,
+        GridPosition position,
         WorldPlayerId? ownerId,
         WorldMapCell? cell,
         WorldFortification? fortification,
@@ -87,7 +88,8 @@ internal static class UnitWorldModifierCalculator
             UnitWorldModifierCondition.Lord lord => ownerId is not null && GetLordCategory(ownerId.Value, state, definitions) == lord.Category,
             UnitWorldModifierCondition.Terrain terrain => cell is not null && cell.Value.Terrain == terrain.Value,
             UnitWorldModifierCondition.Feature feature => cell is not null && cell.Value.Feature == feature.Value,
-            UnitWorldModifierCondition.Fortification => fortification is WorldCapital or WorldCity
+            UnitWorldModifierCondition.Fortification => fortification is WorldCapital or WorldCity,
+            UnitWorldModifierCondition.Position value => position == value.Value
         };
     }
 

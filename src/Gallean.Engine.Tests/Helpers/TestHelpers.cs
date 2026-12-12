@@ -60,7 +60,7 @@ internal static class TestHelpers
             DescriptionTextId: new GlobalTextId("description"),
             SimpleModifierEffects(),
             ConditionalEffects: [],
-            GroupModifierIds: [],
+            GroupModifiers: [],
             WorldModifiers: []);
     }
 

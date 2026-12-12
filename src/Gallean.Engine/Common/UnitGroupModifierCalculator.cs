@@ -42,33 +42,26 @@ internal static class UnitGroupModifierCalculator
 
     private static UnitGrid<WorldUnit> UpdateUnitModifiers(UnitGrid<WorldUnit> units, IGameDefinitionProvider definitions)
     {
-        ImmutableArray<UnitModifier> groupModifiers = [];
-
-        foreach ((WorldUnit unit, _) in units.GetUnits())
-        {
-            if (unit.IsAlive)
-            {
-                groupModifiers = groupModifiers.AddRange(GetGroupModifiers(unit.Modifiers, definitions));
-            }
-        }
-
         UnitGrid<WorldUnit> result = units;
 
-        foreach ((WorldUnit unit, _) in units.GetUnits())
+        foreach ((WorldUnit target, GridPosition targetPosition) in units.GetUnits())
         {
-            ImmutableArray<UnitModifier> unitGroupModifiers;
-            if (unit.IsAlive)
+            ImmutableArray<UnitModifier> groupModifiers = [];
+
+            if (target.IsAlive)
             {
-                unitGroupModifiers = groupModifiers;
-            }
-            else
-            {
-                unitGroupModifiers = [];
+                foreach ((WorldUnit unit, GridPosition position) in units.GetUnits())
+                {
+                    bool isBehind = IsBehind(position, targetPosition);
+                    bool isLineNeighbor = IsLineNeighbor(units, position, targetPosition);
+
+                    groupModifiers = groupModifiers.AddRange(GetGroupModifiers(unit.Modifiers, unit.IsAlive, isBehind, isLineNeighbor, definitions));
+                }
             }
 
-            if (!HasGroupModifiers(unit.Modifiers, unitGroupModifiers))
+            if (!HasGroupModifiers(target.Modifiers, groupModifiers))
             {
-                result = result.Replace(unit, unit with { Modifiers = SetGroupModifiers(unit.Modifiers, unitGroupModifiers) });
+                result = result.Replace(target, target with { Modifiers = SetGroupModifiers(target.Modifiers, groupModifiers) });
             }
         }
 
@@ -77,40 +70,41 @@ internal static class UnitGroupModifierCalculator
 
     private static UnitGrid<BattleUnit> UpdateUnitModifiers(UnitGrid<BattleUnit> units, IGameDefinitionProvider definitions)
     {
-        ImmutableArray<UnitModifier> groupModifiers = [];
-
-        foreach ((BattleUnit unit, _) in units.GetUnits())
-        {
-            if (unit.IsActive())
-            {
-                groupModifiers = groupModifiers.AddRange(GetGroupModifiers(unit.Modifiers, definitions));
-            }
-        }
-
         UnitGrid<BattleUnit> result = units;
 
-        foreach ((BattleUnit unit, _) in units.GetUnits())
+        foreach ((BattleUnit target, GridPosition targetPosition) in units.GetUnits())
         {
-            ImmutableArray<UnitModifier> unitGroupModifiers;
-            if (unit.IsActive())
+            ImmutableArray<UnitModifier> groupModifiers = [];
+
+            if (target.IsActive())
             {
-                unitGroupModifiers = groupModifiers;
-            }
-            else
-            {
-                unitGroupModifiers = [];
+                foreach ((BattleUnit unit, GridPosition position) in units.GetUnits())
+                {
+                    if (unit.IsActive() || !unit.IsAlive)
+                    {
+                        bool isBehind = IsBehind(position, targetPosition);
+                        bool isLineNeighbor = IsLineNeighbor(units, position, targetPosition);
+
+                        groupModifiers = groupModifiers.AddRange(GetGroupModifiers(unit.Modifiers, unit.IsAlive, isBehind, isLineNeighbor, definitions));
+                    }
+                }
             }
 
-            if (!HasGroupModifiers(unit.Modifiers, unitGroupModifiers))
+            if (!HasGroupModifiers(target.Modifiers, groupModifiers))
             {
-                result = result.Replace(unit, unit with { Modifiers = SetGroupModifiers(unit.Modifiers, unitGroupModifiers) });
+                result = result.Replace(target, target with { Modifiers = SetGroupModifiers(target.Modifiers, groupModifiers) });
             }
         }
 
         return result;
     }
 
-    private static ImmutableArray<UnitModifier> GetGroupModifiers(ImmutableArray<UnitModifier> modifiers, IGameDefinitionProvider definitions)
+    private static ImmutableArray<UnitModifier> GetGroupModifiers(
+        ImmutableArray<UnitModifier> modifiers,
+        bool isAlive,
+        bool isBehind,
+        bool isLineNeighbor,
+        IGameDefinitionProvider definitions)
     {
         ImmutableArray<UnitModifier> result = [];
 
@@ -120,14 +114,50 @@ internal static class UnitGroupModifierCalculator
             {
                 UnitModifierDefinition definition = definitions.GetUnitModifier(modifier.DefinitionId);
 
-                foreach (UnitModifierDefinitionId groupModifierId in definition.GroupModifierIds)
+                foreach (UnitGroupModifier groupModifier in definition.GroupModifiers)
                 {
-                    result = result.Add(UnitModifier.FromGroup(groupModifierId));
+                    if (Check(groupModifier, isAlive, isBehind, isLineNeighbor))
+                    {
+                        result = result.Add(UnitModifier.FromGroup(groupModifier.ModifierId));
+                    }
                 }
             }
         }
 
         return result;
+    }
+
+    private static bool Check(UnitGroupModifier groupModifier, bool isAlive, bool isBehind, bool isLineNeighbor)
+    {
+        bool isTarget = groupModifier.Type switch
+        {
+            UnitGroupModifierType.All => true,
+            UnitGroupModifierType.Behind => isBehind,
+            UnitGroupModifierType.LineNeighbor => isLineNeighbor
+        };
+
+        return isTarget && groupModifier.OnDeath != isAlive;
+    }
+
+    private static bool IsBehind(GridPosition position, GridPosition targetPosition)
+    {
+        return position.IsFrontLine &&
+               targetPosition.IsBackLine &&
+               targetPosition.Flank == position.Flank;
+    }
+
+    private static bool IsLineNeighbor<T>(UnitGrid<T> units, GridPosition position, GridPosition targetPosition) where T : class
+    {
+        int distance = Math.Abs(targetPosition.Flank - position.Flank);
+
+        if (distance != 1)
+        {
+            return false;
+        }
+
+        return targetPosition.Line == position.Line ||
+               units.IsLargeAt(targetPosition) ||
+               units.IsLargeAt(position);
     }
 
     private static bool HasGroupModifiers(ImmutableArray<UnitModifier> modifiers, ImmutableArray<UnitModifier> groupModifiers)

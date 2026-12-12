@@ -1389,7 +1389,7 @@ public sealed class StackTabViewModelTests
                 LeaderAbilities: LeaderAbility.BannerUse,
                 Wards: []),
             ConditionalEffects: [],
-            GroupModifierIds: [],
+            GroupModifiers: [],
             WorldModifiers: []);
 
         UnitModifierDefinition orbModifier = new(
@@ -1424,7 +1424,7 @@ public sealed class StackTabViewModelTests
                 LeaderAbilities: LeaderAbility.OrbUse,
                 Wards: []),
             ConditionalEffects: [],
-            GroupModifierIds: [],
+            GroupModifiers: [],
             WorldModifiers: []);
 
         WorldUnit leader = new(new WorldUnitId("leader"), leaderDefinition.Id, 100, 0, leaderDefinition.Level, [], null, false);

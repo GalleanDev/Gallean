@@ -7,5 +7,5 @@ public sealed record UnitModifierDefinition(
     GlobalTextId DescriptionTextId,
     UnitModifierEffects Effects,
     ImmutableArray<UnitModifierConditionalEffects> ConditionalEffects,
-    ImmutableArray<UnitModifierDefinitionId> GroupModifierIds,
+    ImmutableArray<UnitGroupModifier> GroupModifiers,
     ImmutableArray<UnitWorldModifier> WorldModifiers);

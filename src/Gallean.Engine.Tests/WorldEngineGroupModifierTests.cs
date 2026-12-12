@@ -23,7 +23,7 @@ public sealed class WorldEngineGroupModifierTests
         UnitModifierDefinition aura = TestHelpers.SimpleModifier("aura") with
         {
             Effects = TestHelpers.SimpleModifierEffects() with { Initiative = new UnitStatModifier(5, 0) },
-            GroupModifierIds = [shield.Id]
+            GroupModifiers = [new UnitGroupModifier(UnitGroupModifierType.All, shield.Id, false)]
         };
 
         ItemDefinition armor = new(
@@ -132,7 +132,7 @@ public sealed class WorldEngineGroupModifierTests
         {
             Effects = TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(5, 0) }
         };
-        UnitModifierDefinition aura = TestHelpers.SimpleModifier("aura") with { GroupModifierIds = [shield.Id] };
+        UnitModifierDefinition aura = TestHelpers.SimpleModifier("aura") with { GroupModifiers = [new UnitGroupModifier(UnitGroupModifierType.All, shield.Id, false)] };
         UnitModifierDefinition staleModifier = TestHelpers.SimpleModifier("stale");
 
         UnitDefinition leader = TestHelpers.SimpleLeaderDefinition(
@@ -240,7 +240,7 @@ public sealed class WorldEngineGroupModifierTests
         {
             Effects = TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(5, 0) }
         };
-        UnitModifierDefinition aura = TestHelpers.SimpleModifier("aura") with { GroupModifierIds = [shield.Id] };
+        UnitModifierDefinition aura = TestHelpers.SimpleModifier("aura") with { GroupModifiers = [new UnitGroupModifier(UnitGroupModifierType.All, shield.Id, false)] };
 
         UnitDefinition leader = TestHelpers.SimpleLeaderDefinition(
             TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
@@ -302,6 +302,88 @@ public sealed class WorldEngineGroupModifierTests
         Assert.That(engine.State.Stacks[target.Id].Units, Is.EqualTo(new UnitGrid<WorldUnit>.Builder()
             .Place(secondLeader with { Modifiers = [UnitModifier.FromGroup(shield.Id)] }, GridPosition.FrontBottom, false)
             .Place(stackGiant with { Modifiers = [UnitModifier.Native(aura.Id), UnitModifier.FromGroup(shield.Id)] }, GridPosition.FrontCenter, false)
+            .Build()));
+    }
+
+    [Test]
+    public void MoveUnitTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(7, 7);
+
+        UnitModifierDefinition cover = TestHelpers.SimpleModifier("cover") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(10, 0) }
+        };
+        UnitModifierDefinition flank = TestHelpers.SimpleModifier("flank") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(5, 0) }
+        };
+        UnitModifierDefinition aura = TestHelpers.SimpleModifier("aura") with
+        {
+            GroupModifiers =
+            [
+                new UnitGroupModifier(UnitGroupModifierType.Behind, cover.Id, false),
+                new UnitGroupModifier(UnitGroupModifierType.LineNeighbor, flank.Id, false)
+            ]
+        };
+
+        UnitDefinition leaderDefinition = TestHelpers.SimpleLeaderDefinition(
+                TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
+                movementPoints: 10, leadership: 6) with
+            {
+                NativeModifierIds = [aura.Id]
+            };
+        UnitDefinition soldierDefinition = TestHelpers.SimpleUnitDefinition("soldier", maxHitpoints: 50, initiative: 40, damage: 5);
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map);
+
+        WorldUnit leader = TestHelpers.SimpleUnit(new WorldUnitId("leader"), leaderDefinition) with { Modifiers = [UnitModifier.Native(aura.Id)] };
+        WorldUnit soldier = TestHelpers.SimpleUnit(new WorldUnitId("soldier"), soldierDefinition);
+
+        WorldStack stack = TestHelpers.SimpleStack(
+            new WorldStackId("stack"),
+            player.Id,
+            new WorldPosition(3, 3),
+            new UnitGrid<WorldUnit>.Builder()
+                .Place(leader, GridPosition.FrontBottom, false)
+                .Place(soldier with { Modifiers = [UnitModifier.FromGroup(cover.Id)] }, GridPosition.BackBottom, false)
+                .Build(),
+            movementPoints: 10);
+
+        WorldEngine engine = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(leaderDefinition)
+            .WithDefinition(soldierDefinition)
+            .WithDefinition(cover)
+            .WithDefinition(flank)
+            .WithDefinition(aura)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithStack(stack)
+            .Build();
+
+        _ = engine.DispatchCommand(new WorldStartGameCommand());
+
+        engine.CheckCommand(
+            new WorldRepositionUnitCommand(new WorldUnitGroup.Stack(stack.Id), soldier.Id, GridPosition.FrontCenter),
+            [
+                new WorldUnitRepositionedEvent(new WorldUnitGroup.Stack(stack.Id), soldier.Id, GridPosition.FrontCenter)
+            ]);
+
+        Assert.That(engine.State.Stacks[stack.Id].Units, Is.EqualTo(new UnitGrid<WorldUnit>.Builder()
+            .Place(leader, GridPosition.FrontBottom, false)
+            .Place(soldier with { Modifiers = [UnitModifier.FromGroup(flank.Id)] }, GridPosition.FrontCenter, false)
+            .Build()));
+
+        engine.CheckCommand(
+            new WorldRepositionUnitCommand(new WorldUnitGroup.Stack(stack.Id), soldier.Id, GridPosition.BackTop),
+            [
+                new WorldUnitRepositionedEvent(new WorldUnitGroup.Stack(stack.Id), soldier.Id, GridPosition.BackTop)
+            ]);
+
+        Assert.That(engine.State.Stacks[stack.Id].Units, Is.EqualTo(new UnitGrid<WorldUnit>.Builder()
+            .Place(leader, GridPosition.FrontBottom, false)
+            .Place(soldier, GridPosition.BackTop, false)
             .Build()));
     }
 }

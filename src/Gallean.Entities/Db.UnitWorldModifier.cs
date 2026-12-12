@@ -12,6 +12,7 @@ public static partial class Db
         [property: JsonPropertyName("MODIF_ID")] Id ModifierId,
         [property: JsonPropertyName("LORD_CAT")] LordType? LordCategory = null,
         [property: JsonPropertyName("TERRAIN")] TerrainType? Terrain = null,
-        [property: JsonPropertyName("GROUND")] GroundType? Ground = null
+        [property: JsonPropertyName("GROUND")] GroundType? Ground = null,
+        [property: JsonPropertyName("POSITION")] int? Position = null
     );
 }

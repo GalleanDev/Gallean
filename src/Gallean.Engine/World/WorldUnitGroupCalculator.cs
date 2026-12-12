@@ -126,6 +126,8 @@ internal static class WorldUnitGroupCalculator
         }
 
         newState = WithUnits(state, group, newUnits);
+        newState = UnitWorldModifierCalculator.UpdateUnitModifiers(newState, definitions);
+        newState = UnitGroupModifierCalculator.UpdateUnitModifiers(newState, definitions);
 
         return true;
     }

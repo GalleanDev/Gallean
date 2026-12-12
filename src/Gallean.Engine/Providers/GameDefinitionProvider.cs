@@ -410,11 +410,11 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
             conditionalEffects.Add(CreateUnitModifierConditionalEffects(globalDb, entry, descriptionTextId));
         }
 
-        ImmutableArray<UnitModifierDefinitionId>.Builder groupModifierIds = ImmutableArray.CreateBuilder<UnitModifierDefinitionId>();
+        ImmutableArray<UnitGroupModifier>.Builder groupModifiers = ImmutableArray.CreateBuilder<UnitGroupModifier>();
 
         foreach (Db.UnitGroupModifier entry in globalDb.UnitGroupModifiersByBelongsToId[globalModifierId])
         {
-            groupModifierIds.Add(GetGroupModifierId(globalDb, entry));
+            groupModifiers.Add(CreateUnitGroupModifier(globalDb, entry));
         }
 
         ImmutableArray<UnitWorldModifier>.Builder worldModifiers = ImmutableArray.CreateBuilder<UnitWorldModifier>();
@@ -429,7 +429,7 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
             descriptionTextId,
             effects,
             conditionalEffects.ToImmutable(),
-            groupModifierIds.ToImmutable(),
+            groupModifiers.ToImmutable(),
             worldModifiers.ToImmutable());
     }
 
@@ -447,7 +447,9 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
             Db.UnitWorldModifierConditionType.Terrain => new UnitWorldModifierCondition.Terrain(
                 ConvertTerrain(RequiredField(worldModifier.Terrain))),
             Db.UnitWorldModifierConditionType.Ground => ConvertGroundCondition(RequiredField(worldModifier.Ground)),
-            Db.UnitWorldModifierConditionType.Fortification => new UnitWorldModifierCondition.Fortification()
+            Db.UnitWorldModifierConditionType.Fortification => new UnitWorldModifierCondition.Fortification(),
+            Db.UnitWorldModifierConditionType.Position => new UnitWorldModifierCondition.Position(
+                ConvertPosition(RequiredField(worldModifier.Position)))
         };
 
         return new UnitWorldModifier(condition, new UnitModifierDefinitionId(worldModifier.ModifierId));
@@ -464,14 +466,31 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
         };
     }
 
-    private static UnitModifierDefinitionId GetGroupModifierId(GlobalDatabase globalDb, Db.UnitGroupModifier groupModifier)
+    private static GridPosition ConvertPosition(int position)
+    {
+        if (position is < 0 or >= GridPosition.Count)
+        {
+            throw new InvalidDataException($"World unit modifier position '{position}' is not supported.");
+        }
+
+        return new GridPosition(position % GridPosition.LineCount, position / GridPosition.LineCount);
+    }
+
+    private static UnitGroupModifier CreateUnitGroupModifier(GlobalDatabase globalDb, Db.UnitGroupModifier groupModifier)
     {
         if (!globalDb.UnitModifiers.ContainsKey(groupModifier.ModifierId))
         {
             throw new InvalidDataException($"Group unit modifier '{groupModifier.ModifierId}' was not found.");
         }
 
-        return new UnitModifierDefinitionId(groupModifier.ModifierId);
+        UnitGroupModifierType type = groupModifier.Type switch
+        {
+            Db.UnitGroupModifierType.All => UnitGroupModifierType.All,
+            Db.UnitGroupModifierType.Behind => UnitGroupModifierType.Behind,
+            Db.UnitGroupModifierType.LineNeighbor => UnitGroupModifierType.LineNeighbor
+        };
+
+        return new UnitGroupModifier(type, new UnitModifierDefinitionId(groupModifier.ModifierId), groupModifier.OnDeath);
     }
 
     private static UnitModifierConditionalEffects CreateUnitModifierConditionalEffects(

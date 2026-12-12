@@ -7,6 +7,7 @@ public static partial class Db
         Lord,
         Terrain,
         Ground,
-        Fortification
+        Fortification,
+        Position
     }
 }

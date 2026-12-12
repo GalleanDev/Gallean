@@ -13,7 +13,7 @@ public sealed class BattleEngineGroupModifierTests
         {
             Effects = TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(10, 0) }
         };
-        UnitModifierDefinition aura = TestHelpers.SimpleModifier("aura") with { GroupModifierIds = [shield.Id] };
+        UnitModifierDefinition aura = TestHelpers.SimpleModifier("aura") with { GroupModifiers = [new UnitGroupModifier(UnitGroupModifierType.All, shield.Id, false)] };
 
         BattleUnit attacker = TestHelpers.SimpleBattleUnit(new BattleUnitId(0), null, attackerDefinition.Id, BattleSide.Attacker, hitpoints: 100);
         BattleUnit giant = new(new BattleUnitId(1), null, giantDefinition.Id, BattleSide.Defender, 10, 0, 0, 1, [UnitModifier.Permanent(aura.Id)], [], null, [], null, false);
@@ -58,7 +58,7 @@ public sealed class BattleEngineGroupModifierTests
         {
             Effects = TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(10, 0) }
         };
-        UnitModifierDefinition aura = TestHelpers.SimpleModifier("aura") with { GroupModifierIds = [shield.Id] };
+        UnitModifierDefinition aura = TestHelpers.SimpleModifier("aura") with { GroupModifiers = [new UnitGroupModifier(UnitGroupModifierType.All, shield.Id, false)] };
 
         UnitDefinition impDefinition = TestHelpers.SimpleUnitDefinition("imp", maxHitpoints: 20, initiative: 35, damage: 8);
         UnitDefinition summonerDefinition = TestHelpers.SimpleUnitDefinition("summoner", maxHitpoints: 30, initiative: 50, damage: 5) with
@@ -109,5 +109,80 @@ public sealed class BattleEngineGroupModifierTests
             Outcome: null,
             Modifiers: BattleModifiers.None,
             Info: TestHelpers.SimpleBattleInfo())));
+    }
+
+    [Test]
+    public void TypeTest()
+    {
+        UnitDefinition attackerDefinition = TestHelpers.SimpleUnitDefinition("attacker", maxHitpoints: 100, initiative: 60, damage: 20);
+        UnitDefinition giantDefinition = TestHelpers.SimpleUnitDefinition("giant", maxHitpoints: 10, initiative: 40, damage: 5);
+        UnitDefinition guardDefinition = TestHelpers.SimpleUnitDefinition("guard", maxHitpoints: 100, initiative: 30, damage: 5);
+
+        UnitModifierDefinition cover = TestHelpers.SimpleModifier("cover") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(10, 0) }
+        };
+        UnitModifierDefinition flank = TestHelpers.SimpleModifier("flank") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(5, 0) }
+        };
+        UnitModifierDefinition revenge = TestHelpers.SimpleModifier("revenge") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with { Initiative = new UnitStatModifier(5, 0) }
+        };
+        UnitModifierDefinition aura = TestHelpers.SimpleModifier("aura") with
+        {
+            GroupModifiers =
+            [
+                new UnitGroupModifier(UnitGroupModifierType.Behind, cover.Id, false),
+                new UnitGroupModifier(UnitGroupModifierType.LineNeighbor, flank.Id, false),
+                new UnitGroupModifier(UnitGroupModifierType.All, revenge.Id, true)
+            ]
+        };
+
+        BattleUnit attacker = TestHelpers.SimpleBattleUnit(new BattleUnitId(0), null, attackerDefinition.Id, BattleSide.Attacker, hitpoints: 100);
+        BattleUnit giant = new(new BattleUnitId(1), null, giantDefinition.Id, BattleSide.Defender, 10, 0, 0, 1, [UnitModifier.Permanent(aura.Id)], [], null, [], null, false);
+        BattleUnit behind = TestHelpers.SimpleBattleUnit(new BattleUnitId(2), null, guardDefinition.Id, BattleSide.Defender, hitpoints: 100);
+        BattleUnit beside = TestHelpers.SimpleBattleUnit(new BattleUnitId(3), null, guardDefinition.Id, BattleSide.Defender, hitpoints: 100);
+        BattleUnit far = TestHelpers.SimpleBattleUnit(new BattleUnitId(4), null, guardDefinition.Id, BattleSide.Defender, hitpoints: 100);
+
+        BattleEngine engine = new TestBattleEngineBuilder()
+            .WithDefinition(attackerDefinition)
+            .WithDefinition(giantDefinition)
+            .WithDefinition(guardDefinition)
+            .WithDefinition(cover)
+            .WithDefinition(flank)
+            .WithDefinition(revenge)
+            .WithDefinition(aura)
+            .WithAttacker(attacker, GridPosition.FrontBottom)
+            .WithDefender(giant, GridPosition.FrontBottom)
+            .WithDefender(behind, GridPosition.BackBottom)
+            .WithDefender(beside, GridPosition.FrontCenter)
+            .WithDefender(far, GridPosition.BackCenter)
+            .Build();
+
+        Assert.That(engine.State.DefenderGrid, Is.EqualTo(new UnitGrid<BattleUnit>.Builder()
+            .Place(giant, GridPosition.FrontBottom, false)
+            .Place(behind with { Modifiers = [UnitModifier.FromGroup(cover.Id)] }, GridPosition.BackBottom, false)
+            .Place(beside with { Modifiers = [UnitModifier.FromGroup(flank.Id)] }, GridPosition.FrontCenter, false)
+            .Place(far, GridPosition.BackCenter, false)
+            .Build()));
+
+        engine.CheckCommand(new BattleAttackCommand(attacker.Id, new BattleAttackUnitTarget(giant.Id)), [
+            new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(giant.Id), [new UnitAttackDefinitionId("attacker")]),
+            new BattleUnitAttackedEvent(attacker.Id, giant.Id, new UnitAttackDefinitionId("attacker")),
+            new BattleUnitAttackHitEvent(attacker.Id, giant.Id, new UnitAttackDefinitionId("attacker"), 20),
+            new BattleUnitDiedEvent(giant.Id),
+            new BattleUnitTurnEndingEvent(attacker.Id),
+            new BattleUnitTurnEndedEvent(attacker.Id),
+            new BattleUnitTurnStartedEvent(new BattleUnitTurn(behind.Id, BattleUnitTurnType.Normal))
+        ]);
+
+        Assert.That(engine.State.DefenderGrid, Is.EqualTo(new UnitGrid<BattleUnit>.Builder()
+            .Place(giant with { Hitpoints = 0 }, GridPosition.FrontBottom, false)
+            .Place(behind with { Modifiers = [UnitModifier.FromGroup(revenge.Id)] }, GridPosition.BackBottom, false)
+            .Place(beside with { Modifiers = [UnitModifier.FromGroup(revenge.Id)] }, GridPosition.FrontCenter, false)
+            .Place(far with { Modifiers = [UnitModifier.FromGroup(revenge.Id)] }, GridPosition.BackCenter, false)
+            .Build()));
     }
 }
