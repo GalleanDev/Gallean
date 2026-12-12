@@ -262,6 +262,7 @@ public sealed record GlobalVariables
     internal int StartingResourcesPercentHard { get; init; } = 50;
     internal int StartingResourcesPercentVeryHard { get; init; } = 25;
     internal int StealGoldPlayerPercent { get; init; } = 25;
+    internal SummonExperienceSource SummonExperienceSource { get; init; } = new SummonExperienceSource.Definition();
     internal int TalismanCharges { get; init; } = 5;
     internal int ThiefProtectionCityLevel1 { get; init; } = 10;
     internal int ThiefProtectionCityLevel2 { get; init; } = 20;

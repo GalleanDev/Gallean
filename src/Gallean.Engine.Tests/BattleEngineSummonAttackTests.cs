@@ -1826,4 +1826,76 @@ public sealed class BattleEngineSummonAttackTests
             Modifiers: BattleModifiers.None,
             Info: TestHelpers.SimpleBattleInfo())));
     }
+
+    [Test]
+    public void SummonerExperienceLevelTest()
+    {
+        UnitDefinition impDefinition = TestHelpers.SimpleUnitDefinition("imp", maxHitpoints: 20, initiative: 35, damage: 8) with
+        {
+            ExperienceNextLevel = 60
+        };
+        UnitDefinition summonerDefinition = TestHelpers.SimpleUnitDefinition("summoner", maxHitpoints: 30, initiative: 50, damage: 5) with
+        {
+            Attack = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("summoner"), initiative: 50, damage: 5, accuracy: 100, reach: UnitAttackReach.Any) with
+            {
+                Type = UnitAttackType.Summon,
+                SummonUnitIds = [impDefinition.Id]
+            },
+            ExperienceNextLevel = 100
+        };
+        UnitDefinition defenderDefinition = TestHelpers.SimpleUnitDefinition("defender", maxHitpoints: 10, initiative: 40, damage: 5);
+
+        BattleUnit summoner = new(new BattleUnitId(0), null, summonerDefinition.Id, BattleSide.Attacker, 30, 30, 0, 3, [], [], null, [], null, false);
+        BattleUnit defender = TestHelpers.SimpleBattleUnit(new BattleUnitId(1), null, defenderDefinition.Id, BattleSide.Defender, hitpoints: 10);
+
+        BattleEngine engine = new TestBattleEngineBuilder()
+            .WithGlobals(new GlobalVariables
+            {
+                BattleInitiativeVariance = 0,
+                BattleDamageVariance = 0,
+                SummonExperienceSource = new SummonExperienceSource.Summoner(Percent: 75, MaxLevel: 76)
+            })
+            .WithDefinition(summonerDefinition)
+            .WithDefinition(new UnitDynamicUpgradeDefinition(
+                summonerDefinition.Id,
+                UpgradeChangeLevel: 10,
+                LowLevelUpgrade: UnitDynamicUpgrade.Empty with { ExperienceNextLevel = 50 },
+                HighLevelUpgrade: UnitDynamicUpgrade.Empty with { ExperienceNextLevel = 20 }))
+            .WithDefinition(impDefinition)
+            .WithDefinition(new UnitDynamicUpgradeDefinition(
+                impDefinition.Id,
+                UpgradeChangeLevel: 2,
+                LowLevelUpgrade: UnitDynamicUpgrade.Empty with { MaxHitpoints = 5, ExperienceNextLevel = 20 },
+                HighLevelUpgrade: UnitDynamicUpgrade.Empty with { MaxHitpoints = 3, ExperienceNextLevel = 30 }))
+            .WithDefinition(defenderDefinition)
+            .WithAttacker(summoner, GridPosition.FrontBottom)
+            .WithDefender(defender, GridPosition.FrontBottom)
+            .Build();
+
+        BattleUnitId summonId = new(2);
+        BattleUnit summon = new(summonId, null, impDefinition.Id, BattleSide.Attacker, 28, 0, 0, 3, [], [], summoner.Id, [], null, false);
+
+        engine.CheckCommand(new BattleAttackCommand(summoner.Id, new BattleAttackTileTarget(BattleSide.Attacker, GridPosition.FrontCenter)), [
+            new BattleUnitAttackEvent(summoner.Id, new BattleAttackTileTarget(BattleSide.Attacker, GridPosition.FrontCenter), [new UnitAttackDefinitionId("summoner")]),
+            new BattleUnitSummonedEvent(summonId, impDefinition.Id, BattleSide.Attacker, GridPosition.FrontCenter, 28, 3, summoner.Id),
+            new BattleUnitTurnEndingEvent(summoner.Id),
+            new BattleUnitTurnEndedEvent(summoner.Id),
+            new BattleUnitTurnStartedEvent(new BattleUnitTurn(defender.Id, BattleUnitTurnType.Normal))
+        ]);
+
+        Assert.That(engine.State, Is.EqualTo(new BattleState(
+            AttackerGrid: new UnitGrid<BattleUnit>.Builder()
+                .Place(summoner, GridPosition.FrontBottom, false)
+                .PlaceOverlay(summon, GridPosition.FrontCenter, false)
+                .Build(),
+            DefenderGrid: new UnitGrid<BattleUnit>.Builder().Place(defender, GridPosition.FrontBottom, false).Build(),
+            CurrentUnitTurn: new BattleUnitTurn(defender.Id, BattleUnitTurnType.Normal),
+            TurnQueue: [],
+            WaitingQueue: [],
+            Items: [],
+            CurrentRound: BattleRound.Normal(1),
+            Outcome: null,
+            Modifiers: BattleModifiers.None,
+            Info: TestHelpers.SimpleBattleInfo())));
+    }
 }
