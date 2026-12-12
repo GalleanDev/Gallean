@@ -438,7 +438,7 @@ public sealed class BattleEngineTransformSelfAttackTests
     }
 
     [Test]
-    public void AlreadyTransformedTest()
+    public void MultipleTest()
     {
         UnitDefinition greaterBeastDefinition = TestHelpers.SimpleUnitDefinition("greater-beast", maxHitpoints: 70, initiative: 50, damage: 12);
         UnitDefinition beastDefinition = TransformSelfDefinition("beast", maxHitpoints: 50, [greaterBeastDefinition.Id]);
@@ -459,10 +459,34 @@ public sealed class BattleEngineTransformSelfAttackTests
 
         _ = engine.DispatchCommand(new BattleAttackCommand(attacker.Id, new BattleAttackUnitTarget(attacker.Id)));
 
-        engine.CheckCommandError(
-            new BattleAttackCommand(attacker.Id, new BattleAttackUnitTarget(attacker.Id)),
-            BattleCommandError.UnitAlreadyTransformed
-        );
+        engine.CheckCommand(new BattleAttackCommand(attacker.Id, new BattleAttackUnitTarget(attacker.Id)),
+        [
+            new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(attacker.Id), [beastDefinition.Attack.Id]),
+            new BattleUnitTransformAppliedEvent(attacker.Id, attacker.Id, BattleTransformType.TransformSelf, greaterBeastDefinition.Id, 1, 56, 70, null)
+        ]);
+
+        BattleUnit transformed = attacker with
+        {
+            DefinitionId = greaterBeastDefinition.Id,
+            Hitpoints = 56,
+            StatusEffects = [new BattleTransformStatusEffect(BattleTransformType.TransformSelf, attackerDefinition.Id, 1, [], null)]
+        };
+
+        Assert.That(engine.State, Is.EqualTo(new BattleState(
+            AttackerGrid: new UnitGrid<BattleUnit>.Builder()
+                .Place(transformed, GridPosition.FrontBottom, false)
+                .Build(),
+            DefenderGrid: new UnitGrid<BattleUnit>.Builder()
+                .Place(defender, GridPosition.FrontBottom, false)
+                .Build(),
+            CurrentUnitTurn: new BattleUnitTurn(attacker.Id, BattleUnitTurnType.Normal),
+            TurnQueue: [new BattleUnitTurn(defender.Id, BattleUnitTurnType.Normal)],
+            WaitingQueue: [],
+            Items: [],
+            CurrentRound: BattleRound.Normal(1),
+            Outcome: null,
+            Modifiers: BattleModifiers.None,
+            Info: TestHelpers.SimpleBattleInfo())));
     }
 
     [Test]

@@ -714,4 +714,60 @@ public sealed class BattleEngineAutoResolveTests
             Modifiers: BattleModifiers.None,
             Info: TestHelpers.SimpleBattleInfo())));
     }
+
+    [Test]
+    public void TransformSelfLoopTest()
+    {
+        UnitAttackDefinition bite = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("bite"), initiative: 50, damage: 20, accuracy: 100, reach: UnitAttackReach.Any);
+        UnitDefinition humanDefinition = TestHelpers.SimpleUnitDefinition("unit0", maxHitpoints: 20, initiative: 50, damage: 0) with
+        {
+            Attack = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("unit0"), initiative: 50, damage: 0, accuracy: 100, reach: UnitAttackReach.Any) with
+            {
+                Type = UnitAttackType.TransformSelf,
+                TransformUnitIds = [new UnitDefinitionId("wolf")]
+            }
+        };
+        UnitDefinition wolfDefinition = TestHelpers.SimpleUnitDefinition("wolf", maxHitpoints: 40, initiative: 50, damage: 0) with
+        {
+            Attack = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("wolf"), initiative: 50, damage: 0, accuracy: 100, reach: UnitAttackReach.Any) with
+            {
+                Type = UnitAttackType.TransformSelf,
+                TransformUnitIds = [humanDefinition.Id],
+                AlternativeAttackId = bite.Id
+            }
+        };
+        UnitDefinition defenderDefinition = TestHelpers.SimpleUnitDefinition("unit1", maxHitpoints: 20, initiative: 40, damage: 5);
+
+        BattleUnit attacker = TestHelpers.SimpleBattleUnit(new BattleUnitId(0), null, humanDefinition.Id, BattleSide.Attacker, hitpoints: 20);
+        BattleUnit defender = TestHelpers.SimpleBattleUnit(new BattleUnitId(1), null, defenderDefinition.Id, BattleSide.Defender, hitpoints: 20);
+
+        BattleEngine engine = new TestBattleEngineBuilder()
+            .WithDefinition(humanDefinition)
+            .WithDefinition(wolfDefinition)
+            .WithDefinition(defenderDefinition)
+            .WithDefinition(bite)
+            .WithAttacker(attacker, new GridPosition(0, 0))
+            .WithDefender(defender, new GridPosition(0, 0))
+            .Build();
+
+        BattleCommandResult result = engine.DispatchCommand(new BattleAutoResolveCommand());
+
+        Assert.That(result.Error, Is.Null);
+
+        Assert.That(engine.State, Is.EqualTo(new BattleState(
+            AttackerGrid: new UnitGrid<BattleUnit>.Builder()
+                .Place(attacker with { ExperienceGained = 1 }, new GridPosition(0, 0), false)
+                .Build(),
+            DefenderGrid: new UnitGrid<BattleUnit>.Builder()
+                .Place(defender with { Hitpoints = 0 }, new GridPosition(0, 0), false)
+                .Build(),
+            CurrentUnitTurn: new BattleUnitTurn(attacker.Id, BattleUnitTurnType.Normal),
+            TurnQueue: [],
+            WaitingQueue: [],
+            Items: [],
+            CurrentRound: BattleRound.Normal(1),
+            Outcome: new BattleOutcome(BattleSide.Attacker),
+            Modifiers: BattleModifiers.None,
+            Info: TestHelpers.SimpleBattleInfo())));
+    }
 }

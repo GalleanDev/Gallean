@@ -29,7 +29,6 @@ public enum BattleCommandError
     TargetNotInBattle,
     TargetNotReachable,
     UnitAlreadyRetreating,
-    UnitAlreadyTransformed,
     UnitAlreadyWaited,
     UnitModifierAlreadyApplied,
     UnitRetreatNotAllowed

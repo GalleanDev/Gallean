@@ -64,7 +64,7 @@ internal sealed partial class BattleAiPlanner
                 UnitAttackType.Revive => [Fallen(target)],
                 UnitAttackType.GiveProtection => [Protectable(context, target), Permanent(target)],
                 UnitAttackType.IncreaseDamage => [Boostable(context, target), Permanent(target)],
-                UnitAttackType.TransformSelf => [UtilityScore.Full],
+                UnitAttackType.TransformSelf => [Transformable(target)],
                 UnitAttackType.Summon => [UtilityScore.None]
             };
         }

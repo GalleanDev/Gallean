@@ -2112,4 +2112,52 @@ public sealed class BattleEngineAiActionTests
             new BattleUnitTurnStartedEvent(new BattleUnitTurn(strong.Id, BattleUnitTurnType.Normal))
         ]);
     }
+
+    [Test]
+    public void TransformedAttacksTest()
+    {
+        UnitAttackDefinition bite = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("bite"), initiative: 50, damage: 9, accuracy: 100, reach: UnitAttackReach.Any);
+        UnitDefinition humanDefinition = TestHelpers.SimpleUnitDefinition("human", maxHitpoints: 30, initiative: 50, damage: 0) with
+        {
+            Attack = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("human"), initiative: 50, damage: 0, accuracy: 100, reach: UnitAttackReach.Any) with
+            {
+                Type = UnitAttackType.TransformSelf,
+                TransformUnitIds = [new UnitDefinitionId("wolf")]
+            }
+        };
+        UnitDefinition wolfDefinition = TestHelpers.SimpleUnitDefinition("wolf", maxHitpoints: 50, initiative: 50, damage: 0) with
+        {
+            Attack = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("wolf"), initiative: 50, damage: 0, accuracy: 100, reach: UnitAttackReach.Any) with
+            {
+                Type = UnitAttackType.TransformSelf,
+                TransformUnitIds = [humanDefinition.Id],
+                AlternativeAttackId = bite.Id
+            }
+        };
+        UnitDefinition defenderDefinition = TestHelpers.SimpleUnitDefinition("defender", maxHitpoints: 20, initiative: 40, damage: 5);
+
+        BattleUnit attacker = Unit(0, wolfDefinition.Id, BattleSide.Attacker, hitpoints: 50) with
+        {
+            StatusEffects = [new BattleTransformStatusEffect(BattleTransformType.TransformSelf, humanDefinition.Id, 1, [], null)]
+        };
+        BattleUnit defender = Unit(1, defenderDefinition.Id, BattleSide.Defender, hitpoints: 20);
+
+        BattleEngine engine = new TestBattleEngineBuilder()
+            .WithDefinition(humanDefinition)
+            .WithDefinition(wolfDefinition)
+            .WithDefinition(defenderDefinition)
+            .WithDefinition(bite)
+            .WithAttacker(attacker, new GridPosition(0, 0))
+            .WithDefender(defender, new GridPosition(0, 0))
+            .Build();
+
+        engine.CheckCommand(new BattleAiActionCommand(CanUseItems: true), [
+            new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(defender.Id), [bite.Id]),
+            new BattleUnitAttackedEvent(attacker.Id, defender.Id, bite.Id),
+            new BattleUnitAttackHitEvent(attacker.Id, defender.Id, bite.Id, 9),
+            new BattleUnitTurnEndingEvent(attacker.Id),
+            new BattleUnitTurnEndedEvent(attacker.Id),
+            new BattleUnitTurnStartedEvent(new BattleUnitTurn(defender.Id, BattleUnitTurnType.Normal))
+        ]);
+    }
 }
