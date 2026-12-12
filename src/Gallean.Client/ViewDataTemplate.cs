@@ -51,6 +51,7 @@ internal sealed class ViewDataTemplate : IDataTemplate
             OfferStatusViewModel => new OfferStatusView(),
             QuestTabViewModel => new QuestTabView(),
             RaceSelectScreenViewModel => new RaceSelectScreenView(),
+            MarketTabViewModel => new MarketTabView(),
             ResourceSetViewModel => new ResourceSetView(),
             SaveGameScreenViewModel => new SaveGameScreenView(),
             ScenarioConfigurationScreenViewModel => new ScenarioConfigurationScreenView(),

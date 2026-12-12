@@ -406,7 +406,8 @@ public sealed class ManagementScreenViewModelTests
         ManagementScreenViewModel screen = ManagementScreenViewModel.CreateForSite(gameModel, gameViewModel, stack.Id);
 
         Assert.That(FormatTabs(screen.Tabs), Is.EqualTo([
-            "Party | selected"
+            "Resource market | selected",
+            "Party | not selected"
         ]));
     }
 

@@ -1,0 +1,143 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:Gallean.Client"
+             x:Class="Gallean.Client.MarketTabView"
+             x:DataType="local:MarketTabViewModel">
+
+  <UserControl.Resources>
+    <DataTemplate x:Key="MarketExchangeItemTemplate" x:DataType="local:MarketExchangeItemViewModel">
+      <Button Classes="row"
+              Classes.selected="{Binding IsSelected}"
+              Classes.unavailable="{Binding !Status.IsAvailable}"
+              Command="{Binding SelectCommand}">
+        <StackPanel Margin="4,2" Spacing="4">
+          <Grid ColumnDefinitions="*,Auto,*" RowDefinitions="Auto,Auto" RowSpacing="4">
+            <ContentControl Grid.Column="0"
+                            Grid.Row="0"
+                            Content="{Binding Status.Price}"
+                            Classes="body"
+                            Foreground="{StaticResource PrimaryTextBrush}"
+                            VerticalAlignment="Center" />
+            <local:IconVisual Grid.Column="1"
+                              Grid.Row="0"
+                              Moniker="ChevronRight"
+                              Width="16"
+                              Height="16"
+                              Margin="12,0"
+                              VerticalAlignment="Center"
+                              Foreground="{StaticResource SecondaryTextBrush}" />
+            <ContentControl Grid.Column="2"
+                            Grid.Row="0"
+                            Content="{Binding Resources}"
+                            Classes="body"
+                            Foreground="{StaticResource PrimaryTextBrush}"
+                            VerticalAlignment="Center" />
+            <TextBlock Grid.Column="2"
+                       Grid.Row="1"
+                       local:TextRuns.Spans="{Binding StockText}"
+                       Classes="caption"
+                       Foreground="{StaticResource SecondaryTextBrush}" />
+          </Grid>
+          <ContentControl Content="{Binding Status}" Classes="caption" IsVisible="{Binding Status.IsReasonVisible}" />
+        </StackPanel>
+      </Button>
+    </DataTemplate>
+  </UserControl.Resources>
+
+  <Grid Background="Transparent" local:Backdrop.CloseCommand="{Binding Screen.CloseCommand}">
+    <Grid ColumnDefinitions="*,24,*" MaxWidth="960" MaxHeight="720" Margin="18">
+
+      <ContentControl Grid.Column="0" Classes="ornament-panel">
+        <Grid RowDefinitions="40,*" Margin="6,2">
+          <local:OutlinedTextBlock Grid.Row="0" Text="{local:Text 'Party'}" Classes="panel-title" />
+          <ContentControl Grid.Row="1" Content="{Binding Stack}" ContentTemplate="{StaticResource SiteStackTemplate}" />
+        </Grid>
+      </ContentControl>
+
+      <ContentControl Grid.Column="2" Classes="ornament-panel">
+        <Grid RowDefinitions="40,*" Margin="6,2">
+          <local:OutlinedTextBlock Grid.Row="0" Text="{Binding SiteTitle}" Classes="panel-title" />
+          <Grid Grid.Row="1" RowDefinitions="Auto,*,Auto">
+            <TextBlock Grid.Row="0" Classes="body site-greeting" Text="{Binding SiteGreeting}" />
+
+            <ScrollViewer Classes="list" Grid.Row="1">
+              <ItemsControl Classes="focus-group"
+                            ItemsSource="{Binding Exchanges}"
+                            ItemTemplate="{StaticResource MarketExchangeItemTemplate}">
+                <local:Blankslate.Content>
+                  <TextBlock Text="{local:Text 'The market offers no exchanges.'}"
+                             Classes="body"
+                             Foreground="{StaticResource SecondaryTextBrush}"
+                             TextWrapping="Wrap"
+                             TextAlignment="Center"
+                             VerticalAlignment="Center"
+                             Margin="12,24" />
+                </local:Blankslate.Content>
+              </ItemsControl>
+            </ScrollViewer>
+
+            <Border Grid.Row="2" Classes="site-offer">
+              <Panel>
+                <Grid ColumnDefinitions="Auto,*,Auto"
+                      RowDefinitions="Auto,Auto"
+                      RowSpacing="8"
+                      IsVisible="{Binding Offer, Converter={x:Static ObjectConverters.IsNotNull}}">
+                  <StackPanel Grid.Column="0" Grid.Row="0" Orientation="Horizontal" Spacing="8">
+                    <Button Classes="icon-button" local:PlateChrome.TextureSeed="2" Command="{Binding DecreaseCountCommand}" VerticalAlignment="Center">
+                      <local:IconVisual Moniker="Minus" />
+                    </Button>
+                    <TextBox Text="{Binding Count}" Width="72" HorizontalContentAlignment="Center" VerticalAlignment="Center" />
+                    <Button Classes="icon-button" local:PlateChrome.TextureSeed="3" Command="{Binding IncreaseCountCommand}" VerticalAlignment="Center">
+                      <local:IconVisual Moniker="Plus" />
+                    </Button>
+                  </StackPanel>
+
+                  <StackPanel Grid.Column="1"
+                              Grid.ColumnSpan="2"
+                              Grid.Row="0"
+                              Orientation="Horizontal"
+                              Spacing="8"
+                              HorizontalAlignment="Right"
+                              VerticalAlignment="Center">
+                    <TextBlock Text="{local:Text 'You receive:'}"
+                               Classes="body"
+                               Foreground="{StaticResource SecondaryTextBrush}"
+                               VerticalAlignment="Center" />
+                    <ContentControl Content="{Binding Offer.Resources, FallbackValue={x:Null}}"
+                                    Classes="body"
+                                    Foreground="{StaticResource PrimaryTextBrush}"
+                                    VerticalAlignment="Center" />
+                  </StackPanel>
+
+                  <ContentControl Grid.Column="0"
+                                  Grid.ColumnSpan="2"
+                                  Grid.Row="1"
+                                  Content="{Binding Offer.Status, FallbackValue={x:Null}}"
+                                  Classes="caption"
+                                  IsVisible="{Binding Offer.Status.IsReasonVisible, FallbackValue=False}"
+                                  Margin="0,0,16,0"
+                                  VerticalAlignment="Center" />
+
+                  <local:PriceButton Grid.Column="2"
+                                     Grid.Row="1"
+                                     Classes="pill"
+                                     Content="{local:Text 'Exchange'}"
+                                     Status="{Binding Offer.Status, FallbackValue={x:Null}}"
+                                     Command="{Binding ExchangeCommand}"
+                                     MinWidth="140"
+                                     Margin="0"
+                                     VerticalAlignment="Center" />
+                </Grid>
+                <TextBlock Classes="body site-offer-hint"
+                           Text="{Binding OfferHint}"
+                           IsVisible="{Binding Offer, Converter={x:Static ObjectConverters.IsNull}}" />
+              </Panel>
+            </Border>
+          </Grid>
+        </Grid>
+      </ContentControl>
+
+    </Grid>
+  </Grid>
+
+</UserControl>

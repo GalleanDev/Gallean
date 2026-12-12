@@ -4578,6 +4578,87 @@ public sealed class VisualTests
     }
 
     [AvaloniaTest]
+    public async Task MarketTest()
+    {
+        using Sandbox sb = Sandbox.Create();
+
+        GameModel scenarioModel = LoadScenario(null);
+        WorldMerchantSite textSource = scenarioModel.Snapshot.WorldState.Sites.Values.OfType<WorldMerchantSite>().First();
+        WorldRaceDefinition humans = scenarioModel.Definitions.GetRace(WorldRace.Human);
+        UnitDefinition leaderDefinition = scenarioModel.Definitions.GetUnit(humans.Leaders[0]);
+
+        WorldMap map = TestHelpers.SimpleMap(8, 8);
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Human, map) with
+        {
+            Resources = new WorldResourceSet(400, 0, 60, 120, 0, 0)
+        };
+
+        WorldUnit leader = new(new WorldUnitId("leader"), leaderDefinition.Id, leaderDefinition.MaxHitpoints, 0, leaderDefinition.Level, [], null, false);
+
+        WorldMarketSite site = new(
+            new WorldSiteId("market"),
+            new WorldFootprint(new WorldPosition(2, 2), 3, 3),
+            Variant: new WorldObjectVariant(0),
+            TitleTextId: textSource.TitleTextId,
+            GreetingTextId: textSource.GreetingTextId,
+            Resources: new WorldResourceSet(1500, 300, 0, 400, 250, 0),
+            InfiniteResources: [WorldResourceType.Gold],
+            VisitorIds: [],
+            AiPriority: 3);
+
+        WorldStack stack = TestHelpers.SimpleStack(
+            new WorldStackId("stack"),
+            player.Id,
+            site.Entrance,
+            new UnitGrid<WorldUnit>.Builder()
+                .Place(leader, GridPosition.FrontBottom, false)
+                .Build(),
+            movementPoints: 20);
+
+        (GameSession session, _) = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithGlobals(new GlobalVariables
+            {
+                MarketExchangeRates =
+                [
+                    new WorldResourceExchangeRate(WorldResourceType.Gold, 75, WorldResourceType.LifeMana, 25),
+                    new WorldResourceExchangeRate(WorldResourceType.Gold, 75, WorldResourceType.DeathMana, 25),
+                    new WorldResourceExchangeRate(WorldResourceType.Gold, 75, WorldResourceType.RuneMana, 25),
+                    new WorldResourceExchangeRate(WorldResourceType.Gold, 75, WorldResourceType.InfernalMana, 25),
+                    new WorldResourceExchangeRate(WorldResourceType.LifeMana, 25, WorldResourceType.Gold, 50),
+                    new WorldResourceExchangeRate(WorldResourceType.InfernalMana, 25, WorldResourceType.Gold, 50)
+                ]
+            })
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithDefinition(leaderDefinition)
+            .WithStack(stack)
+            .WithSite(site)
+            .WithSubrace(TestHelpers.NeutralSubrace)
+            .BuildSession();
+
+        session.World.DispatchCommand(new WorldStartGameCommand());
+
+        GameModel gameModel = new(session, scenarioModel.Texts, NullLog.Instance, SynchronousTaskScheduler.Instance);
+        (GameViewModel gameViewModel, GameView window) = Initialize(sb, BaseWidth, BaseHeight);
+        ManagementScreenViewModel management = ManagementScreenViewModel.CreateForSite(gameModel, gameViewModel, stack.Id);
+        gameViewModel.OpenScreen(management);
+
+        await CaptureAsync(window);
+
+        MarketTabViewModel market = Assert.IsOfType<MarketTabViewModel>(management.Tabs[0]);
+        market.Exchanges[0].SelectCommand.Execute(null);
+        market.Count = 3;
+
+        await CaptureAsync(window, "selected");
+
+        market.Count = 8;
+
+        await CaptureAsync(window, "unavailable");
+    }
+
+    [AvaloniaTest]
     public async Task ThiefActionTest()
     {
         using Sandbox sb = Sandbox.Create();
