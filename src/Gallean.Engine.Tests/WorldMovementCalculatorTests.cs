@@ -296,22 +296,16 @@ public sealed class WorldMovementCalculatorTests
 
         WorldMovementCalculator.MovementProfile profile = new(MoveAbility: UnitMoveAbility.None, IsWaterOnly: false, IsLeaderDead: false, IsThief: false, IsIllusion: false, IsRodPlanter: false);
 
-        int[] costs =
-        [
-            WorldMovementCalculator.GetMovementCost(map, new WorldPosition(0, 0), profile, new GlobalVariables()),
-            WorldMovementCalculator.GetMovementCost(map, new WorldPosition(1, 0), profile, new GlobalVariables()),
-            WorldMovementCalculator.GetMovementCost(map, new WorldPosition(2, 0), profile, new GlobalVariables()),
-            WorldMovementCalculator.GetMovementCost(map, new WorldPosition(3, 0), profile, new GlobalVariables()),
-            WorldMovementCalculator.GetMovementCost(map, new WorldPosition(4, 0), profile, new GlobalVariables())
-        ];
+        GlobalVariables globals = new();
 
-        Assert.That(costs, Is.EqualTo([
-            2,
-            4,
-            int.MaxValue,
-            6,
-            1
-        ]));
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(WorldMovementCalculator.GetMovementCost(map, new WorldPosition(0, 0), profile, globals), Is.EqualTo(2));
+            Assert.That(WorldMovementCalculator.GetMovementCost(map, new WorldPosition(1, 0), profile, globals), Is.EqualTo(4));
+            Assert.That(WorldMovementCalculator.GetMovementCost(map, new WorldPosition(2, 0), profile, globals), Is.EqualTo(int.MaxValue));
+            Assert.That(WorldMovementCalculator.GetMovementCost(map, new WorldPosition(3, 0), profile, globals), Is.EqualTo(6));
+            Assert.That(WorldMovementCalculator.GetMovementCost(map, new WorldPosition(4, 0), profile, globals), Is.EqualTo(1));
+        }
     }
 
     [Test]
@@ -323,22 +317,16 @@ public sealed class WorldMovementCalculatorTests
 
         WorldMovementCalculator.MovementProfile profile = new(MoveAbility: UnitMoveAbility.Water, IsWaterOnly: false, IsLeaderDead: false, IsThief: false, IsIllusion: false, IsRodPlanter: false);
 
-        int[] costs =
-        [
-            WorldMovementCalculator.GetMovementCost(map, new WorldPosition(0, 0), profile, new GlobalVariables()),
-            WorldMovementCalculator.GetMovementCost(map, new WorldPosition(1, 0), profile, new GlobalVariables()),
-            WorldMovementCalculator.GetMovementCost(map, new WorldPosition(2, 0), profile, new GlobalVariables()),
-            WorldMovementCalculator.GetMovementCost(map, new WorldPosition(3, 0), profile, new GlobalVariables()),
-            WorldMovementCalculator.GetMovementCost(map, new WorldPosition(4, 0), profile, new GlobalVariables())
-        ];
+        GlobalVariables globals = new();
 
-        Assert.That(costs, Is.EqualTo([
-            2,
-            4,
-            int.MaxValue,
-            2,
-            1
-        ]));
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(WorldMovementCalculator.GetMovementCost(map, new WorldPosition(0, 0), profile, globals), Is.EqualTo(2));
+            Assert.That(WorldMovementCalculator.GetMovementCost(map, new WorldPosition(1, 0), profile, globals), Is.EqualTo(4));
+            Assert.That(WorldMovementCalculator.GetMovementCost(map, new WorldPosition(2, 0), profile, globals), Is.EqualTo(int.MaxValue));
+            Assert.That(WorldMovementCalculator.GetMovementCost(map, new WorldPosition(3, 0), profile, globals), Is.EqualTo(2));
+            Assert.That(WorldMovementCalculator.GetMovementCost(map, new WorldPosition(4, 0), profile, globals), Is.EqualTo(1));
+        }
     }
 
     [Test]
@@ -350,22 +338,16 @@ public sealed class WorldMovementCalculatorTests
 
         WorldMovementCalculator.MovementProfile profile = new(MoveAbility: UnitMoveAbility.Forest, IsWaterOnly: false, IsLeaderDead: false, IsThief: false, IsIllusion: false, IsRodPlanter: false);
 
-        int[] costs =
-        [
-            WorldMovementCalculator.GetMovementCost(map, new WorldPosition(0, 0), profile, new GlobalVariables()),
-            WorldMovementCalculator.GetMovementCost(map, new WorldPosition(1, 0), profile, new GlobalVariables()),
-            WorldMovementCalculator.GetMovementCost(map, new WorldPosition(2, 0), profile, new GlobalVariables()),
-            WorldMovementCalculator.GetMovementCost(map, new WorldPosition(3, 0), profile, new GlobalVariables()),
-            WorldMovementCalculator.GetMovementCost(map, new WorldPosition(4, 0), profile, new GlobalVariables())
-        ];
+        GlobalVariables globals = new();
 
-        Assert.That(costs, Is.EqualTo([
-            2,
-            2,
-            int.MaxValue,
-            6,
-            1
-        ]));
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(WorldMovementCalculator.GetMovementCost(map, new WorldPosition(0, 0), profile, globals), Is.EqualTo(2));
+            Assert.That(WorldMovementCalculator.GetMovementCost(map, new WorldPosition(1, 0), profile, globals), Is.EqualTo(2));
+            Assert.That(WorldMovementCalculator.GetMovementCost(map, new WorldPosition(2, 0), profile, globals), Is.EqualTo(int.MaxValue));
+            Assert.That(WorldMovementCalculator.GetMovementCost(map, new WorldPosition(3, 0), profile, globals), Is.EqualTo(6));
+            Assert.That(WorldMovementCalculator.GetMovementCost(map, new WorldPosition(4, 0), profile, globals), Is.EqualTo(1));
+        }
     }
 
     [Test]
@@ -377,22 +359,16 @@ public sealed class WorldMovementCalculatorTests
 
         WorldMovementCalculator.MovementProfile profile = new(MoveAbility: UnitMoveAbility.Forest | UnitMoveAbility.Water, IsWaterOnly: false, IsLeaderDead: false, IsThief: false, IsIllusion: false, IsRodPlanter: false);
 
-        int[] costs =
-        [
-            WorldMovementCalculator.GetMovementCost(map, new WorldPosition(0, 0), profile, new GlobalVariables()),
-            WorldMovementCalculator.GetMovementCost(map, new WorldPosition(1, 0), profile, new GlobalVariables()),
-            WorldMovementCalculator.GetMovementCost(map, new WorldPosition(2, 0), profile, new GlobalVariables()),
-            WorldMovementCalculator.GetMovementCost(map, new WorldPosition(3, 0), profile, new GlobalVariables()),
-            WorldMovementCalculator.GetMovementCost(map, new WorldPosition(4, 0), profile, new GlobalVariables())
-        ];
+        GlobalVariables globals = new();
 
-        Assert.That(costs, Is.EqualTo([
-            2,
-            2,
-            int.MaxValue,
-            2,
-            1
-        ]));
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(WorldMovementCalculator.GetMovementCost(map, new WorldPosition(0, 0), profile, globals), Is.EqualTo(2));
+            Assert.That(WorldMovementCalculator.GetMovementCost(map, new WorldPosition(1, 0), profile, globals), Is.EqualTo(2));
+            Assert.That(WorldMovementCalculator.GetMovementCost(map, new WorldPosition(2, 0), profile, globals), Is.EqualTo(int.MaxValue));
+            Assert.That(WorldMovementCalculator.GetMovementCost(map, new WorldPosition(3, 0), profile, globals), Is.EqualTo(2));
+            Assert.That(WorldMovementCalculator.GetMovementCost(map, new WorldPosition(4, 0), profile, globals), Is.EqualTo(1));
+        }
     }
 
     [Test]
@@ -404,22 +380,16 @@ public sealed class WorldMovementCalculatorTests
 
         WorldMovementCalculator.MovementProfile profile = new(MoveAbility: UnitMoveAbility.Plain | UnitMoveAbility.Forest, IsWaterOnly: false, IsLeaderDead: false, IsThief: false, IsIllusion: false, IsRodPlanter: false);
 
-        int[] costs =
-        [
-            WorldMovementCalculator.GetMovementCost(map, new WorldPosition(0, 0), profile, new GlobalVariables()),
-            WorldMovementCalculator.GetMovementCost(map, new WorldPosition(1, 0), profile, new GlobalVariables()),
-            WorldMovementCalculator.GetMovementCost(map, new WorldPosition(2, 0), profile, new GlobalVariables()),
-            WorldMovementCalculator.GetMovementCost(map, new WorldPosition(3, 0), profile, new GlobalVariables()),
-            WorldMovementCalculator.GetMovementCost(map, new WorldPosition(4, 0), profile, new GlobalVariables())
-        ];
+        GlobalVariables globals = new();
 
-        Assert.That(costs, Is.EqualTo([
-            2,
-            2,
-            int.MaxValue,
-            6,
-            2
-        ]));
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(WorldMovementCalculator.GetMovementCost(map, new WorldPosition(0, 0), profile, globals), Is.EqualTo(2));
+            Assert.That(WorldMovementCalculator.GetMovementCost(map, new WorldPosition(1, 0), profile, globals), Is.EqualTo(2));
+            Assert.That(WorldMovementCalculator.GetMovementCost(map, new WorldPosition(2, 0), profile, globals), Is.EqualTo(int.MaxValue));
+            Assert.That(WorldMovementCalculator.GetMovementCost(map, new WorldPosition(3, 0), profile, globals), Is.EqualTo(6));
+            Assert.That(WorldMovementCalculator.GetMovementCost(map, new WorldPosition(4, 0), profile, globals), Is.EqualTo(2));
+        }
     }
 
     [Test]
@@ -431,22 +401,16 @@ public sealed class WorldMovementCalculatorTests
 
         WorldMovementCalculator.MovementProfile profile = new(MoveAbility: UnitMoveAbility.Flying, IsWaterOnly: false, IsLeaderDead: false, IsThief: false, IsIllusion: false, IsRodPlanter: false);
 
-        int[] costs =
-        [
-            WorldMovementCalculator.GetMovementCost(map, new WorldPosition(0, 0), profile, new GlobalVariables()),
-            WorldMovementCalculator.GetMovementCost(map, new WorldPosition(1, 0), profile, new GlobalVariables()),
-            WorldMovementCalculator.GetMovementCost(map, new WorldPosition(2, 0), profile, new GlobalVariables()),
-            WorldMovementCalculator.GetMovementCost(map, new WorldPosition(3, 0), profile, new GlobalVariables()),
-            WorldMovementCalculator.GetMovementCost(map, new WorldPosition(4, 0), profile, new GlobalVariables())
-        ];
+        GlobalVariables globals = new();
 
-        Assert.That(costs, Is.EqualTo([
-            2,
-            2,
-            int.MaxValue,
-            2,
-            2
-        ]));
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(WorldMovementCalculator.GetMovementCost(map, new WorldPosition(0, 0), profile, globals), Is.EqualTo(2));
+            Assert.That(WorldMovementCalculator.GetMovementCost(map, new WorldPosition(1, 0), profile, globals), Is.EqualTo(2));
+            Assert.That(WorldMovementCalculator.GetMovementCost(map, new WorldPosition(2, 0), profile, globals), Is.EqualTo(int.MaxValue));
+            Assert.That(WorldMovementCalculator.GetMovementCost(map, new WorldPosition(3, 0), profile, globals), Is.EqualTo(2));
+            Assert.That(WorldMovementCalculator.GetMovementCost(map, new WorldPosition(4, 0), profile, globals), Is.EqualTo(2));
+        }
     }
 
     [Test]
@@ -460,18 +424,14 @@ public sealed class WorldMovementCalculatorTests
 
         WorldMovementCalculator.MovementProfile profile = new(MoveAbility: UnitMoveAbility.None, IsWaterOnly: true, IsLeaderDead: false, IsThief: false, IsIllusion: false, IsRodPlanter: false);
 
-        int[] costs =
-        [
-            WorldMovementCalculator.GetMovementCost(map, new WorldPosition(1, 1), profile, new GlobalVariables()),
-            WorldMovementCalculator.GetMovementCost(map, new WorldPosition(2, 1), profile, new GlobalVariables()),
-            WorldMovementCalculator.GetMovementCost(map, new WorldPosition(3, 0), profile, new GlobalVariables())
-        ];
+        GlobalVariables globals = new();
 
-        Assert.That(costs, Is.EqualTo([
-            2,
-            int.MaxValue,
-            int.MaxValue
-        ]));
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(WorldMovementCalculator.GetMovementCost(map, new WorldPosition(1, 1), profile, globals), Is.EqualTo(2));
+            Assert.That(WorldMovementCalculator.GetMovementCost(map, new WorldPosition(2, 1), profile, globals), Is.EqualTo(int.MaxValue));
+            Assert.That(WorldMovementCalculator.GetMovementCost(map, new WorldPosition(3, 0), profile, globals), Is.EqualTo(int.MaxValue));
+        }
     }
 
     [Test]
@@ -483,11 +443,16 @@ public sealed class WorldMovementCalculatorTests
 
         WorldMovementCalculator.MovementProfile profile = new(MoveAbility: UnitMoveAbility.None, IsWaterOnly: false, IsLeaderDead: true, IsThief: false, IsIllusion: false, IsRodPlanter: false);
 
-        Assert.That(WorldMovementCalculator.GetMovementCost(map, new WorldPosition(0, 0), profile, new GlobalVariables()), Is.EqualTo(4));
-        Assert.That(WorldMovementCalculator.GetMovementCost(map, new WorldPosition(1, 0), profile, new GlobalVariables()), Is.EqualTo(8));
-        Assert.That(WorldMovementCalculator.GetMovementCost(map, new WorldPosition(2, 0), profile, new GlobalVariables()), Is.EqualTo(int.MaxValue));
-        Assert.That(WorldMovementCalculator.GetMovementCost(map, new WorldPosition(3, 0), profile, new GlobalVariables()), Is.EqualTo(12));
-        Assert.That(WorldMovementCalculator.GetMovementCost(map, new WorldPosition(4, 0), profile, new GlobalVariables()), Is.EqualTo(4));
+        GlobalVariables globals = new();
+
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(WorldMovementCalculator.GetMovementCost(map, new WorldPosition(0, 0), profile, globals), Is.EqualTo(4));
+            Assert.That(WorldMovementCalculator.GetMovementCost(map, new WorldPosition(1, 0), profile, globals), Is.EqualTo(8));
+            Assert.That(WorldMovementCalculator.GetMovementCost(map, new WorldPosition(2, 0), profile, globals), Is.EqualTo(int.MaxValue));
+            Assert.That(WorldMovementCalculator.GetMovementCost(map, new WorldPosition(3, 0), profile, globals), Is.EqualTo(12));
+            Assert.That(WorldMovementCalculator.GetMovementCost(map, new WorldPosition(4, 0), profile, globals), Is.EqualTo(4));
+        }
     }
 
     [Test]
@@ -499,11 +464,16 @@ public sealed class WorldMovementCalculatorTests
 
         WorldMovementCalculator.MovementProfile profile = new(MoveAbility: UnitMoveAbility.Flying, IsWaterOnly: false, IsLeaderDead: true, IsThief: false, IsIllusion: false, IsRodPlanter: false);
 
-        Assert.That(WorldMovementCalculator.GetMovementCost(map, new WorldPosition(0, 0), profile, new GlobalVariables()), Is.EqualTo(4));
-        Assert.That(WorldMovementCalculator.GetMovementCost(map, new WorldPosition(1, 0), profile, new GlobalVariables()), Is.EqualTo(8));
-        Assert.That(WorldMovementCalculator.GetMovementCost(map, new WorldPosition(2, 0), profile, new GlobalVariables()), Is.EqualTo(int.MaxValue));
-        Assert.That(WorldMovementCalculator.GetMovementCost(map, new WorldPosition(3, 0), profile, new GlobalVariables()), Is.EqualTo(12));
-        Assert.That(WorldMovementCalculator.GetMovementCost(map, new WorldPosition(4, 0), profile, new GlobalVariables()), Is.EqualTo(4));
+        GlobalVariables globals = new();
+
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(WorldMovementCalculator.GetMovementCost(map, new WorldPosition(0, 0), profile, globals), Is.EqualTo(4));
+            Assert.That(WorldMovementCalculator.GetMovementCost(map, new WorldPosition(1, 0), profile, globals), Is.EqualTo(8));
+            Assert.That(WorldMovementCalculator.GetMovementCost(map, new WorldPosition(2, 0), profile, globals), Is.EqualTo(int.MaxValue));
+            Assert.That(WorldMovementCalculator.GetMovementCost(map, new WorldPosition(3, 0), profile, globals), Is.EqualTo(12));
+            Assert.That(WorldMovementCalculator.GetMovementCost(map, new WorldPosition(4, 0), profile, globals), Is.EqualTo(4));
+        }
     }
 
     [Test]
@@ -515,22 +485,14 @@ public sealed class WorldMovementCalculatorTests
 
         WorldMovementCalculator.MovementProfile profile = new(MoveAbility: UnitMoveAbility.None, IsWaterOnly: false, IsLeaderDead: false, IsThief: false, IsIllusion: false, IsRodPlanter: false);
 
-        bool[] passability =
-        [
-            WorldMovementCalculator.IsPassable(map, new WorldPosition(0, 0), profile),
-            WorldMovementCalculator.IsPassable(map, new WorldPosition(1, 0), profile),
-            WorldMovementCalculator.IsPassable(map, new WorldPosition(2, 0), profile),
-            WorldMovementCalculator.IsPassable(map, new WorldPosition(3, 0), profile),
-            WorldMovementCalculator.IsPassable(map, new WorldPosition(4, 0), profile)
-        ];
-
-        Assert.That(passability, Is.EqualTo([
-            true,
-            true,
-            false,
-            true,
-            true
-        ]));
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(WorldMovementCalculator.IsPassable(map, new WorldPosition(0, 0), profile), Is.True);
+            Assert.That(WorldMovementCalculator.IsPassable(map, new WorldPosition(1, 0), profile), Is.True);
+            Assert.That(WorldMovementCalculator.IsPassable(map, new WorldPosition(2, 0), profile), Is.False);
+            Assert.That(WorldMovementCalculator.IsPassable(map, new WorldPosition(3, 0), profile), Is.True);
+            Assert.That(WorldMovementCalculator.IsPassable(map, new WorldPosition(4, 0), profile), Is.True);
+        }
     }
 
     [Test]
@@ -542,26 +504,16 @@ public sealed class WorldMovementCalculatorTests
 
         WorldMovementCalculator.MovementProfile profile = new(MoveAbility: UnitMoveAbility.None, IsWaterOnly: true, IsLeaderDead: false, IsThief: false, IsIllusion: false, IsRodPlanter: false);
 
-        bool[] passability =
-        [
-            WorldMovementCalculator.IsPassable(map, new WorldPosition(0, 0), profile),
-            WorldMovementCalculator.IsPassable(map, new WorldPosition(1, 0), profile),
-            WorldMovementCalculator.IsPassable(map, new WorldPosition(2, 0), profile),
-            WorldMovementCalculator.IsPassable(map, new WorldPosition(3, 0), profile),
-            WorldMovementCalculator.IsPassable(map, new WorldPosition(4, 0), profile),
-            WorldMovementCalculator.IsPassable(map, new WorldPosition(5, 0), profile),
-            WorldMovementCalculator.IsPassable(map, new WorldPosition(6, 0), profile)
-        ];
-
-        Assert.That(passability, Is.EqualTo([
-            false,
-            false,
-            false,
-            false,
-            true,
-            false,
-            false
-        ]));
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(WorldMovementCalculator.IsPassable(map, new WorldPosition(0, 0), profile), Is.False);
+            Assert.That(WorldMovementCalculator.IsPassable(map, new WorldPosition(1, 0), profile), Is.False);
+            Assert.That(WorldMovementCalculator.IsPassable(map, new WorldPosition(2, 0), profile), Is.False);
+            Assert.That(WorldMovementCalculator.IsPassable(map, new WorldPosition(3, 0), profile), Is.False);
+            Assert.That(WorldMovementCalculator.IsPassable(map, new WorldPosition(4, 0), profile), Is.True);
+            Assert.That(WorldMovementCalculator.IsPassable(map, new WorldPosition(5, 0), profile), Is.False);
+            Assert.That(WorldMovementCalculator.IsPassable(map, new WorldPosition(6, 0), profile), Is.False);
+        }
     }
 
     [Test]
@@ -588,21 +540,13 @@ public sealed class WorldMovementCalculatorTests
 
         WorldMovementCalculator.MovementProfile profile = new(MoveAbility: UnitMoveAbility.None, IsWaterOnly: false, IsLeaderDead: false, IsThief: false, IsIllusion: false, IsRodPlanter: false);
 
-        int[] costs =
-        [
-            WorldMovementCalculator.GetMovementCost(map, new WorldPosition(0, 0), profile, globals),
-            WorldMovementCalculator.GetMovementCost(map, new WorldPosition(1, 0), profile, globals),
-            WorldMovementCalculator.GetMovementCost(map, new WorldPosition(2, 0), profile, globals),
-            WorldMovementCalculator.GetMovementCost(map, new WorldPosition(3, 0), profile, globals),
-            WorldMovementCalculator.GetMovementCost(map, new WorldPosition(4, 0), profile, globals)
-        ];
-
-        Assert.That(costs, Is.EqualTo([
-            11,
-            14,
-            int.MaxValue,
-            17,
-            13
-        ]));
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(WorldMovementCalculator.GetMovementCost(map, new WorldPosition(0, 0), profile, globals), Is.EqualTo(11));
+            Assert.That(WorldMovementCalculator.GetMovementCost(map, new WorldPosition(1, 0), profile, globals), Is.EqualTo(14));
+            Assert.That(WorldMovementCalculator.GetMovementCost(map, new WorldPosition(2, 0), profile, globals), Is.EqualTo(int.MaxValue));
+            Assert.That(WorldMovementCalculator.GetMovementCost(map, new WorldPosition(3, 0), profile, globals), Is.EqualTo(17));
+            Assert.That(WorldMovementCalculator.GetMovementCost(map, new WorldPosition(4, 0), profile, globals), Is.EqualTo(13));
+        }
     }
 }
