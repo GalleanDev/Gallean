@@ -123,7 +123,8 @@ internal static class UnitModifierCalculator
                 UnitModifierCondition.Size => false,
                 UnitModifierCondition.LeaderCategory => false,
                 UnitModifierCondition.Unit => false,
-                UnitModifierCondition.Modifier => false,
+                UnitModifierCondition.HasModifier => false,
+                UnitModifierCondition.NoModifier => false,
                 UnitModifierCondition.Level => false
             };
         }
@@ -146,7 +147,8 @@ internal static class UnitModifierCalculator
                 UnitModifierCondition.Size => false,
                 UnitModifierCondition.LeaderCategory => false,
                 UnitModifierCondition.Unit => false,
-                UnitModifierCondition.Modifier => false,
+                UnitModifierCondition.HasModifier => false,
+                UnitModifierCondition.NoModifier => false,
                 UnitModifierCondition.Level => false,
             };
         }
@@ -279,7 +281,8 @@ internal static class UnitModifierCalculator
             UnitModifierCondition.Size size => definition.IsLarge == size.IsLarge,
             UnitModifierCondition.LeaderCategory leaderCategory => definition.LeaderCategory == leaderCategory.Category,
             UnitModifierCondition.Unit unit => definition.Id == unit.UnitId,
-            UnitModifierCondition.Modifier modifierCondition => modifiers.Any(modifier => modifier.DefinitionId == modifierCondition.ModifierId),
+            UnitModifierCondition.HasModifier hasModifier => modifiers.Any(modifier => modifier.DefinitionId == hasModifier.ModifierId),
+            UnitModifierCondition.NoModifier noModifier => modifiers.All(modifier => modifier.DefinitionId != noModifier.ModifierId),
             UnitModifierCondition.Armor armor => Compare(stats.Armor, armor.Value, armor.Comparison),
             UnitModifierCondition.Initiative initiative => Compare(stats.Initiative, initiative.Value, initiative.Comparison),
             UnitModifierCondition.Damage damage => Compare(attackStats.Damage, damage.Value, damage.Comparison),
@@ -303,7 +306,8 @@ internal static class UnitModifierCalculator
             UnitModifierCondition.Size size => definition.IsLarge == size.IsLarge,
             UnitModifierCondition.LeaderCategory leaderCategory => definition.LeaderCategory == leaderCategory.Category,
             UnitModifierCondition.Unit unit => definition.Id == unit.UnitId,
-            UnitModifierCondition.Modifier modifierCondition => modifiers.Any(modifier => modifier.DefinitionId == modifierCondition.ModifierId),
+            UnitModifierCondition.HasModifier hasModifier => modifiers.Any(modifier => modifier.DefinitionId == hasModifier.ModifierId),
+            UnitModifierCondition.NoModifier noModifier => modifiers.All(modifier => modifier.DefinitionId != noModifier.ModifierId),
             UnitModifierCondition.Armor => false,
             UnitModifierCondition.Initiative => false,
             UnitModifierCondition.Damage => false,
@@ -325,7 +329,8 @@ internal static class UnitModifierCalculator
             UnitModifierCondition.Size size => definition.IsLarge == size.IsLarge,
             UnitModifierCondition.LeaderCategory leaderCategory => definition.LeaderCategory == leaderCategory.Category,
             UnitModifierCondition.Unit unit => definition.Id == unit.UnitId,
-            UnitModifierCondition.Modifier modifierCondition => modifiers.Any(modifier => modifier.DefinitionId == modifierCondition.ModifierId),
+            UnitModifierCondition.HasModifier hasModifier => modifiers.Any(modifier => modifier.DefinitionId == hasModifier.ModifierId),
+            UnitModifierCondition.NoModifier noModifier => modifiers.All(modifier => modifier.DefinitionId != noModifier.ModifierId),
             UnitModifierCondition.Armor => false,
             UnitModifierCondition.Initiative => false,
             UnitModifierCondition.Damage => false,

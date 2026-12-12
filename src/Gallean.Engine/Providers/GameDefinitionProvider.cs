@@ -619,7 +619,8 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
             UnitModifierCondition.Size => false,
             UnitModifierCondition.LeaderCategory => false,
             UnitModifierCondition.Unit => false,
-            UnitModifierCondition.Modifier => false
+            UnitModifierCondition.HasModifier => false,
+            UnitModifierCondition.NoModifier => false
         };
     }
 
@@ -810,7 +811,7 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
                 RequiredField(ConvertLeaderType(condition.LeaderCategory))),
             Db.UnitModifierConditionType.Unit => new UnitModifierCondition.Unit(
                 new UnitDefinitionId(RequiredField(condition.UnitId))),
-            Db.UnitModifierConditionType.Modifier => new UnitModifierCondition.Modifier(
+            Db.UnitModifierConditionType.HasModifier => new UnitModifierCondition.HasModifier(
                 new UnitModifierDefinitionId(RequiredField(condition.ModifierId))),
             Db.UnitModifierConditionType.Armor => new UnitModifierCondition.Armor(
                 ConvertUnitModifierComparisonType(RequiredField(condition.Comparison)),
@@ -823,7 +824,9 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
                 RequiredField(condition.Value)),
             Db.UnitModifierConditionType.Power => new UnitModifierCondition.Accuracy(
                 ConvertUnitModifierComparisonType(RequiredField(condition.Comparison)),
-                RequiredField(condition.Value))
+                RequiredField(condition.Value)),
+            Db.UnitModifierConditionType.NoModifier => new UnitModifierCondition.NoModifier(
+                new UnitModifierDefinitionId(RequiredField(condition.ModifierId)))
         };
     }
 

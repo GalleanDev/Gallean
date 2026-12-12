@@ -22,7 +22,9 @@ public closed record UnitModifierCondition
 
     public sealed record Unit(UnitDefinitionId UnitId) : UnitModifierCondition;
 
-    public sealed record Modifier(UnitModifierDefinitionId ModifierId) : UnitModifierCondition;
+    public sealed record HasModifier(UnitModifierDefinitionId ModifierId) : UnitModifierCondition;
+
+    public sealed record NoModifier(UnitModifierDefinitionId ModifierId) : UnitModifierCondition;
 
     public sealed record Armor(ComparisonType Comparison, int Value) : UnitModifierCondition;
 

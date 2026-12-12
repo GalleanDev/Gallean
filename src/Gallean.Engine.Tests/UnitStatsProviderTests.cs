@@ -1466,7 +1466,7 @@ public sealed class UnitStatsProviderTests
     }
 
     [Test]
-    public void ModifierConditionalEffectsTest()
+    public void HasModifierConditionalEffectsTest()
     {
         UnitDefinition definition = TestHelpers.SimpleUnitDefinition("unit", maxHitpoints: 100, initiative: 50, damage: 25);
         UnitModifierDefinition companion = TestHelpers.SimpleModifier("companion");
@@ -1475,7 +1475,7 @@ public sealed class UnitStatsProviderTests
             ConditionalEffects =
             [
                 new UnitModifierConditionalEffects(
-                    [new UnitModifierCondition.Modifier(companion.Id)],
+                    [new UnitModifierCondition.HasModifier(companion.Id)],
                     TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(10, 0, 0) },
                     IsSecondaryAttack: false,
                     IsWoundScaled: false)
@@ -2405,6 +2405,51 @@ public sealed class UnitStatsProviderTests
         Assert.That(provider.GetBattleUnitStats(state, both.Id), Is.EqualTo(new UnitStats(
             MaxHitpoints: 118,
             Armor: 0,
+            Regeneration: 5,
+            Initiative: 50,
+            ExperienceKilled: 0,
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
+    }
+
+    [Test]
+    public void NoModifierConditionalEffectsTest()
+    {
+        UnitDefinition definition = TestHelpers.SimpleUnitDefinition("unit", maxHitpoints: 100, initiative: 50, damage: 25);
+        UnitModifierDefinition companion = TestHelpers.SimpleModifier("companion");
+        UnitModifierDefinition modifier = TestHelpers.SimpleModifier("modifier") with
+        {
+            ConditionalEffects =
+            [
+                new UnitModifierConditionalEffects(
+                    [new UnitModifierCondition.NoModifier(companion.Id)],
+                    TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(10, 0, 0) },
+                    IsSecondaryAttack: false,
+                    IsWoundScaled: false)
+            ]
+        };
+        IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()
+            .AddUnit(definition)
+            .AddUnitModifier(companion)
+            .AddUnitModifier(modifier)
+            .Build();
+        GlobalVariables globals = new();
+
+        WorldUnit paired = TestHelpers.SimpleUnit(new WorldUnitId("paired"), definition) with { Modifiers = [UnitModifier.Permanent(modifier.Id), UnitModifier.FromEquipment(companion.Id)] };
+        WorldUnit alone = TestHelpers.SimpleUnit(new WorldUnitId("alone"), definition) with { Modifiers = [UnitModifier.Permanent(modifier.Id)] };
+        UnitStatsProvider provider = new(definitions, globals, GameScenarioProvider.Empty.Definition);
+
+        Assert.That(provider.GetWorldUnitStats(paired), Is.EqualTo(new UnitStats(
+            MaxHitpoints: 100,
+            Armor: 0,
+            Regeneration: 5,
+            Initiative: 50,
+            ExperienceKilled: 0,
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
+        Assert.That(provider.GetWorldUnitStats(alone), Is.EqualTo(new UnitStats(
+            MaxHitpoints: 100,
+            Armor: 10,
             Regeneration: 5,
             Initiative: 50,
             ExperienceKilled: 0,

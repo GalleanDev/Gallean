@@ -11,10 +11,11 @@ public static partial class Db
         Large,
         LeaderCategory,
         Unit,
-        Modifier,
+        HasModifier,
         Armor,
         Initiative,
         QuantityDamage,
-        Power
+        Power,
+        NoModifier
     }
 }
