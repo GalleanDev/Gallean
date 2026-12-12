@@ -123,18 +123,8 @@ internal static class UnitWorldModifierCalculator
 
     private static ImmutableArray<UnitModifier> SetWorldModifiers(ImmutableArray<UnitModifier> modifiers, ImmutableArray<UnitModifier> worldModifiers)
     {
-        ImmutableArray<UnitModifier>.Builder result = ImmutableArray.CreateBuilder<UnitModifier>(modifiers.Length + worldModifiers.Length);
-
-        foreach (UnitModifier modifier in modifiers)
-        {
-            if (modifier.Source is not UnitModifierSource.World)
-            {
-                result.Add(modifier);
-            }
-        }
-
-        result.AddRange(worldModifiers);
-
-        return result.ToImmutable();
+        return modifiers
+            .RemoveAll(modifier => modifier.Source is UnitModifierSource.World)
+            .AddRange(worldModifiers);
     }
 }
