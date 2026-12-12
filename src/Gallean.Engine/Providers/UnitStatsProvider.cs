@@ -280,7 +280,7 @@ public sealed class UnitStatsProvider(
                 return new StackStats(
                     UnitStatsCalculator.GetMaxMovementPoints(definition, unit.Level, unit.Modifiers, definitions, globals),
                     UnitStatsCalculator.GetLeadership(definition, unit.Level, unit.Modifiers, definitions),
-                    UnitStatsCalculator.GetVisionRadius(definition, unit.Modifiers, definitions, globals),
+                    UnitStatsCalculator.GetVisionRadius(definition, unit.Level, unit.Modifiers, definitions, globals),
                     UnitStatsCalculator.GetNegotiate(definition, unit.Level, definitions));
             }
         }

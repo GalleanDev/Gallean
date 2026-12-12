@@ -503,6 +503,7 @@ public sealed class GameDefinitionProviderTests
                 IgnoresAttackProtection: false,
                 CanBeIntimidated: false,
                 SummonLevelBonus: 0,
+                WeakenSpellResistancePercent: 0,
                 FastRetreat: false,
                 PurchaseDiscountPercent: 0,
                 LeaderAbilities: LeaderAbility.None,
@@ -544,6 +545,7 @@ public sealed class GameDefinitionProviderTests
                 IgnoresAttackProtection: false,
                 CanBeIntimidated: false,
                 SummonLevelBonus: 0,
+                WeakenSpellResistancePercent: 0,
                 FastRetreat: false,
                 PurchaseDiscountPercent: 0,
                 LeaderAbilities: LeaderAbility.None,
@@ -585,6 +587,7 @@ public sealed class GameDefinitionProviderTests
                 IgnoresAttackProtection: false,
                 CanBeIntimidated: false,
                 SummonLevelBonus: 0,
+                WeakenSpellResistancePercent: 0,
                 FastRetreat: false,
                 PurchaseDiscountPercent: 0,
                 LeaderAbilities: LeaderAbility.None,
@@ -632,6 +635,7 @@ public sealed class GameDefinitionProviderTests
                 IgnoresAttackProtection: false,
                 CanBeIntimidated: false,
                 SummonLevelBonus: 0,
+                WeakenSpellResistancePercent: 0,
                 FastRetreat: false,
                 PurchaseDiscountPercent: 0,
                 LeaderAbilities: LeaderAbility.None,
@@ -673,6 +677,7 @@ public sealed class GameDefinitionProviderTests
                 IgnoresAttackProtection: false,
                 CanBeIntimidated: false,
                 SummonLevelBonus: 0,
+                WeakenSpellResistancePercent: 0,
                 FastRetreat: false,
                 PurchaseDiscountPercent: 0,
                 LeaderAbilities: LeaderAbility.None,
@@ -714,6 +719,7 @@ public sealed class GameDefinitionProviderTests
                 IgnoresAttackProtection: false,
                 CanBeIntimidated: false,
                 SummonLevelBonus: 0,
+                WeakenSpellResistancePercent: 0,
                 FastRetreat: false,
                 PurchaseDiscountPercent: 0,
                 LeaderAbilities: LeaderAbility.None,
@@ -755,6 +761,7 @@ public sealed class GameDefinitionProviderTests
                 IgnoresAttackProtection: false,
                 CanBeIntimidated: false,
                 SummonLevelBonus: 0,
+                WeakenSpellResistancePercent: 0,
                 FastRetreat: false,
                 PurchaseDiscountPercent: 0,
                 LeaderAbilities: LeaderAbility.None,
@@ -796,6 +803,7 @@ public sealed class GameDefinitionProviderTests
                 IgnoresAttackProtection: false,
                 CanBeIntimidated: false,
                 SummonLevelBonus: 0,
+                WeakenSpellResistancePercent: 0,
                 FastRetreat: false,
                 PurchaseDiscountPercent: 0,
                 LeaderAbilities: LeaderAbility.None,
@@ -837,6 +845,7 @@ public sealed class GameDefinitionProviderTests
                 IgnoresAttackProtection: false,
                 CanBeIntimidated: false,
                 SummonLevelBonus: 0,
+                WeakenSpellResistancePercent: 0,
                 FastRetreat: false,
                 PurchaseDiscountPercent: 0,
                 LeaderAbilities: LeaderAbility.None,
@@ -878,6 +887,7 @@ public sealed class GameDefinitionProviderTests
                 IgnoresAttackProtection: false,
                 CanBeIntimidated: false,
                 SummonLevelBonus: 0,
+                WeakenSpellResistancePercent: 0,
                 FastRetreat: true,
                 PurchaseDiscountPercent: 0,
                 LeaderAbilities: LeaderAbility.None,
@@ -919,6 +929,7 @@ public sealed class GameDefinitionProviderTests
                 IgnoresAttackProtection: false,
                 CanBeIntimidated: false,
                 SummonLevelBonus: 0,
+                WeakenSpellResistancePercent: 0,
                 FastRetreat: false,
                 PurchaseDiscountPercent: 10,
                 LeaderAbilities: LeaderAbility.None,
@@ -960,6 +971,7 @@ public sealed class GameDefinitionProviderTests
                 IgnoresAttackProtection: false,
                 CanBeIntimidated: false,
                 SummonLevelBonus: 0,
+                WeakenSpellResistancePercent: 0,
                 FastRetreat: false,
                 PurchaseDiscountPercent: 0,
                 LeaderAbilities: LeaderAbility.None,
@@ -1001,6 +1013,7 @@ public sealed class GameDefinitionProviderTests
                 IgnoresAttackProtection: false,
                 CanBeIntimidated: false,
                 SummonLevelBonus: 0,
+                WeakenSpellResistancePercent: 0,
                 FastRetreat: false,
                 PurchaseDiscountPercent: 0,
                 LeaderAbilities: LeaderAbility.None,
@@ -1042,6 +1055,7 @@ public sealed class GameDefinitionProviderTests
                 IgnoresAttackProtection: false,
                 CanBeIntimidated: false,
                 SummonLevelBonus: 0,
+                WeakenSpellResistancePercent: 0,
                 FastRetreat: false,
                 PurchaseDiscountPercent: 0,
                 LeaderAbilities: LeaderAbility.None,
@@ -1089,6 +1103,7 @@ public sealed class GameDefinitionProviderTests
                 IgnoresAttackProtection: false,
                 CanBeIntimidated: false,
                 SummonLevelBonus: 0,
+                WeakenSpellResistancePercent: 0,
                 FastRetreat: false,
                 PurchaseDiscountPercent: 0,
                 LeaderAbilities: LeaderAbility.None,
@@ -1136,6 +1151,7 @@ public sealed class GameDefinitionProviderTests
                 IgnoresAttackProtection: false,
                 CanBeIntimidated: false,
                 SummonLevelBonus: 0,
+                WeakenSpellResistancePercent: 0,
                 FastRetreat: false,
                 PurchaseDiscountPercent: 0,
                 LeaderAbilities: LeaderAbility.None,
@@ -1183,6 +1199,7 @@ public sealed class GameDefinitionProviderTests
                 IgnoresAttackProtection: false,
                 CanBeIntimidated: false,
                 SummonLevelBonus: 0,
+                WeakenSpellResistancePercent: 0,
                 FastRetreat: false,
                 PurchaseDiscountPercent: 0,
                 LeaderAbilities: LeaderAbility.None,
@@ -1224,6 +1241,7 @@ public sealed class GameDefinitionProviderTests
                 IgnoresAttackProtection: false,
                 CanBeIntimidated: false,
                 SummonLevelBonus: 0,
+                WeakenSpellResistancePercent: 0,
                 FastRetreat: false,
                 PurchaseDiscountPercent: 0,
                 LeaderAbilities: LeaderAbility.None,
@@ -1265,6 +1283,7 @@ public sealed class GameDefinitionProviderTests
                 IgnoresAttackProtection: false,
                 CanBeIntimidated: false,
                 SummonLevelBonus: 0,
+                WeakenSpellResistancePercent: 0,
                 FastRetreat: false,
                 PurchaseDiscountPercent: 0,
                 LeaderAbilities: LeaderAbility.None,
@@ -1919,6 +1938,7 @@ public sealed class GameDefinitionProviderTests
                 IgnoresAttackProtection: false,
                 CanBeIntimidated: false,
                 SummonLevelBonus: 0,
+                WeakenSpellResistancePercent: 0,
                 FastRetreat: false,
                 PurchaseDiscountPercent: 0,
                 LeaderAbilities: LeaderAbility.WeaponArmorUse,
@@ -2772,6 +2792,7 @@ public sealed class GameDefinitionProviderTests
                 IgnoresAttackProtection: true,
                 CanBeIntimidated: true,
                 SummonLevelBonus: 2,
+                WeakenSpellResistancePercent: 0,
                 FastRetreat: false,
                 PurchaseDiscountPercent: 0,
                 LeaderAbilities: LeaderAbility.None,
@@ -2806,6 +2827,7 @@ public sealed class GameDefinitionProviderTests
                 IgnoresAttackProtection: false,
                 CanBeIntimidated: false,
                 SummonLevelBonus: 0,
+                WeakenSpellResistancePercent: 0,
                 FastRetreat: false,
                 PurchaseDiscountPercent: 0,
                 LeaderAbilities: LeaderAbility.None,
@@ -2844,6 +2866,7 @@ public sealed class GameDefinitionProviderTests
                 IgnoresAttackProtection: false,
                 CanBeIntimidated: false,
                 SummonLevelBonus: 0,
+                WeakenSpellResistancePercent: 0,
                 FastRetreat: false,
                 PurchaseDiscountPercent: 0,
                 LeaderAbilities: LeaderAbility.None,
@@ -3519,5 +3542,67 @@ public sealed class GameDefinitionProviderTests
         Assert.That(
             () => new GameDefinitionProvider(globalDb, modId: null),
             Throws.InstanceOf<InvalidDataException>().With.Message.EqualTo("Unit modifier conditional effect is invalid."));
+    }
+
+    [Test]
+    public void WeakenSpellResistanceTest()
+    {
+        GlobalDatabase commonDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
+
+        List<Db.UnitModifierItem> items =
+        [
+            .. commonDb.UnitModifierItems,
+            new Db.UnitModifierItem(new Db.Id("g000um2015"), "x000tg6000", Db.UnitModifierItemType.WeakenSpellResistance, Percent: 20, Number: null, Ability: null, Immunity: null, ImmunityType: null, Move: null)
+        ];
+
+        GlobalDatabase globalDb = commonDb with
+        {
+            UnitModifierItems = items,
+            UnitModifierItemsByBelongsToId = items.ToLookup(item => item.BelongsToId)
+        };
+
+        GameDefinitionProvider provider = new(globalDb, modId: null);
+
+        Assert.That(provider.GetUnitModifier(new UnitModifierDefinitionId("g000um2015")), Is.EqualTo(new UnitModifierDefinition(
+            new UnitModifierDefinitionId("g000um2015"),
+            DescriptionTextId: new GlobalTextId("x000tg6000"),
+            new UnitModifierEffects(
+                MoveAbility: UnitMoveAbility.None,
+                MaxMovement: default,
+                Leadership: default,
+                VisionRadius: default,
+                Hitpoints: default,
+                RegenerationPercent: 0,
+                Armor: default,
+                Initiative: default,
+                ExperienceKilled: default,
+                ExperienceNextLevel: default,
+                Damage: new UnitStatModifier(0, 30),
+                Accuracy: default,
+                Heal: default,
+                DrainPercent: 0,
+                CriticalHit: null,
+                CriticalHitDamagePercent: 0,
+                CriticalHitAccuracy: 0,
+                ReduceLevelExperience: 0,
+                ReduceLevelCount: 0,
+                ReduceLevelResistancePercent: 0,
+                AttackSource: null,
+                AttackReach: null,
+                AttackDamageRatioPercent: null,
+                AttackIsInfinite: null,
+                AttacksTwice: null,
+                AttackProtectionPercent: 0,
+                IgnoresAttackProtection: false,
+                CanBeIntimidated: false,
+                SummonLevelBonus: 0,
+                WeakenSpellResistancePercent: 20,
+                FastRetreat: false,
+                PurchaseDiscountPercent: 0,
+                LeaderAbilities: LeaderAbility.None,
+                Wards: []),
+            ConditionalEffects: [],
+            GroupModifiers: [],
+            WorldModifiers: [])));
     }
 }

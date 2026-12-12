@@ -14,8 +14,8 @@ internal sealed class WeakenSpellResolver : WorldAbstractModifierSpellResolver<W
         return DiplomacyCalculator.IsHostile(state, casterId, stack.OwnerId);
     }
 
-    protected override UnitModifierDefinitionId GetModifier(WorldWeakenSpellEffect effect)
+    protected override UnitModifier CreateModifier(WorldWeakenSpellEffect effect, int remainingTurns, WorldPlayerId? casterId)
     {
-        return effect.Modifier;
+        return UnitModifier.FromWeakenSpell(effect.Modifier, remainingTurns, casterId);
     }
 }

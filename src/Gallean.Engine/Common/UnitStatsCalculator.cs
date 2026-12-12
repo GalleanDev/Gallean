@@ -88,8 +88,8 @@ internal static class UnitStatsCalculator
     {
         UnitDynamicUpgrade upgrade = UnitDynamicUpgradeCalculator.Calculate(definition, level, definitions);
 
-        ImmutableArray<UnitModifierDefinition> modifierDefinitions = [.. modifiers.Select(modifier => definitions.GetUnitModifier(modifier.DefinitionId))];
-        ImmutableArray<UnitStatModifier> movementModifiers = [.. modifierDefinitions.Select(modifierDefinition => modifierDefinition.Effects.MaxMovement)];
+        ImmutableArray<UnitModifierEffects> effects = UnitModifierCalculator.GetEffectsAtAnyHitpoints(modifiers, definition, level, definitions);
+        ImmutableArray<UnitStatModifier> movementModifiers = [.. effects.Select(modifierEffects => modifierEffects.MaxMovement)];
 
         int movement = (definition.MovementPoints ?? 0) + upgrade.MovementPoints;
         movement = UnitStatModifierCalculator.ApplyStat(movementModifiers, movement, globals.MinStackMovement, globals.MaxStackMovement, globals.ModifierStacking.MaxMovement);
@@ -116,12 +116,13 @@ internal static class UnitStatsCalculator
 
     public static int GetVisionRadius(
         UnitDefinition definition,
+        int level,
         ImmutableArray<UnitModifier> modifiers,
         IGameDefinitionProvider definitions,
         GlobalVariables globals)
     {
-        ImmutableArray<UnitModifierDefinition> modifierDefinitions = [.. modifiers.Select(modifier => definitions.GetUnitModifier(modifier.DefinitionId))];
-        ImmutableArray<UnitStatModifier> visionRadiusModifiers = [.. modifierDefinitions.Select(modifierDefinition => modifierDefinition.Effects.VisionRadius)];
+        ImmutableArray<UnitModifierEffects> effects = UnitModifierCalculator.GetEffectsAtAnyHitpoints(modifiers, definition, level, definitions);
+        ImmutableArray<UnitStatModifier> visionRadiusModifiers = [.. effects.Select(modifierEffects => modifierEffects.VisionRadius)];
 
         int visionRadius = definition.VisionRadius ?? 0;
         visionRadius = UnitStatModifierCalculator.ApplyStat(visionRadiusModifiers, visionRadius, globals.MinStackVisionRadius, globals.MaxStackVisionRadius, globals.ModifierStacking.VisionRadius);

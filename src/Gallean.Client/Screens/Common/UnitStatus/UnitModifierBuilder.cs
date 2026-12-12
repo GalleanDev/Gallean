@@ -51,6 +51,7 @@ internal sealed class UnitModifierBuilder
                     IgnoresAttackProtection = effects.IgnoresAttackProtection || other.IgnoresAttackProtection,
                     CanBeIntimidated = effects.CanBeIntimidated || other.CanBeIntimidated,
                     SummonLevelBonus = effects.SummonLevelBonus + other.SummonLevelBonus,
+                    WeakenSpellResistancePercent = effects.WeakenSpellResistancePercent + other.WeakenSpellResistancePercent,
                     FastRetreat = effects.FastRetreat || other.FastRetreat,
                     PurchaseDiscountPercent = effects.PurchaseDiscountPercent + other.PurchaseDiscountPercent,
                     LeaderAbilities = effects.LeaderAbilities | other.LeaderAbilities,

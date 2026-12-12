@@ -140,6 +140,11 @@ internal static class UnitModifierFormatter
             yield return Tr("{0} to summon level", $"{modifier.Effects.SummonLevelBonus:+0;-0}");
         }
 
+        if (modifier.Effects.WeakenSpellResistancePercent != 0)
+        {
+            yield return Tr("Weaken spell resistance {0}%", modifier.Effects.WeakenSpellResistancePercent);
+        }
+
         if (modifier.Effects.FastRetreat)
         {
             yield return Tr("Instant retreat");

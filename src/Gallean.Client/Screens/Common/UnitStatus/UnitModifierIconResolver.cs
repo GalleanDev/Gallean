@@ -100,6 +100,10 @@ internal static class UnitModifierIconResolver
         {
             return IconMoniker.Experience;
         }
+        else if (modifier.Effects.WeakenSpellResistancePercent != 0)
+        {
+            return IconMoniker.Ward;
+        }
         else if (HasValue(modifier.Effects.Initiative))
         {
             return IconMoniker.Initiative;

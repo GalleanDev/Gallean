@@ -96,6 +96,7 @@ internal static class TestHelpers
             IgnoresAttackProtection: false,
             CanBeIntimidated: false,
             SummonLevelBonus: 0,
+            WeakenSpellResistancePercent: 0,
             FastRetreat: false,
             PurchaseDiscountPercent: 0,
             LeaderAbilities: LeaderAbility.None,

@@ -13,21 +13,18 @@ internal abstract class WorldAbstractModifierSpellResolver<TEffect> : WorldAbstr
         TEffect effect)
     {
         List<WorldEvent> events = [];
-        UnitModifierDefinitionId modifier = GetModifier(effect);
+        UnitModifier modifier = CreateModifier(effect, context.Globals.SpellModifierDurationTurns, casterId);
 
         foreach ((WorldUnit unit, GridPosition _) in stack.Units.GetUnits())
         {
-            if (unit.IsAlive && unit.Modifiers.All(unitModifier => unitModifier.DefinitionId != modifier))
+            if (unit.IsAlive && unit.Modifiers.All(unitModifier => unitModifier.DefinitionId != modifier.DefinitionId))
             {
-                events.Add(new WorldUnitModifierAppliedEvent(
-                    new WorldUnitGroup.Stack(stack.Id),
-                    unit.Id,
-                    UnitModifier.FromSpell(modifier, context.Globals.SpellModifierDurationTurns, casterId)));
+                events.Add(new WorldUnitModifierAppliedEvent(new WorldUnitGroup.Stack(stack.Id), unit.Id, modifier));
             }
         }
 
         return WorldCommandResult.Success(Empty.Value, events);
     }
 
-    protected abstract UnitModifierDefinitionId GetModifier(TEffect effect);
+    protected abstract UnitModifier CreateModifier(TEffect effect, int remainingTurns, WorldPlayerId? casterId);
 }

@@ -21,8 +21,8 @@ internal sealed class BoostSpellResolver : WorldAbstractModifierSpellResolver<Wo
         }
     }
 
-    protected override UnitModifierDefinitionId GetModifier(WorldBoostSpellEffect effect)
+    protected override UnitModifier CreateModifier(WorldBoostSpellEffect effect, int remainingTurns, WorldPlayerId? casterId)
     {
-        return effect.Modifier;
+        return UnitModifier.FromSpell(effect.Modifier, remainingTurns, casterId);
     }
 }

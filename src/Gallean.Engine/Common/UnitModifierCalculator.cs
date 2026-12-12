@@ -4,6 +4,8 @@ namespace Gallean.Engine;
 
 internal static class UnitModifierCalculator
 {
+    private const int PercentMax = 100;
+
     public static ImmutableArray<UnitModifierEffects> GetEffects(
         ImmutableArray<UnitModifier> modifiers,
         UnitDefinition definition,
@@ -18,11 +20,11 @@ internal static class UnitModifierCalculator
         {
             int maxHitpoints = UnitStatsCalculator.GetMaxHitpoints(definition, level, modifiers, definitions, globals);
 
-            return GetEffects(modifierDefinitions, condition => Check(condition, modifiers, definition, level, hitpoints, maxHitpoints));
+            return GetEffects(modifiers, modifierDefinitions, condition => Check(condition, modifiers, definition, level, hitpoints, maxHitpoints));
         }
         else
         {
-            return GetEffects(modifierDefinitions, condition => CheckAtAnyHitpoints(condition, modifiers, definition, level));
+            return GetEffects(modifiers, modifierDefinitions, condition => CheckAtAnyHitpoints(condition, modifiers, definition, level));
         }
 
         static bool AffectsHitpoints(UnitModifierCondition condition)
@@ -48,29 +50,85 @@ internal static class UnitModifierCalculator
     {
         ImmutableArray<UnitModifierDefinition> modifierDefinitions = [.. modifiers.Select(modifier => definitions.GetUnitModifier(modifier.DefinitionId))];
 
-        return GetEffects(modifierDefinitions, condition => CheckAtAnyHitpoints(condition, modifiers, definition, level));
+        return GetEffects(modifiers, modifierDefinitions, condition => CheckAtAnyHitpoints(condition, modifiers, definition, level));
     }
 
     private static ImmutableArray<UnitModifierEffects> GetEffects(
+        ImmutableArray<UnitModifier> modifiers,
         ImmutableArray<UnitModifierDefinition> modifierDefinitions,
         Func<UnitModifierCondition, bool> conditionFunc)
     {
+        int resistancePercent = GetWeakenSpellResistancePercent(modifierDefinitions);
         ImmutableArray<UnitModifierEffects>.Builder effects = ImmutableArray.CreateBuilder<UnitModifierEffects>();
 
-        foreach (UnitModifierDefinition modifierDefinition in modifierDefinitions)
+        foreach ((UnitModifier modifier, UnitModifierDefinition modifierDefinition) in modifiers.Zip(modifierDefinitions))
         {
-            effects.Add(modifierDefinition.Effects);
+            effects.Add(ApplyWeakenSpellResistance(modifier, modifierDefinition.Effects, resistancePercent));
 
             foreach (UnitModifierConditionalEffects conditionalEffects in modifierDefinition.ConditionalEffects)
             {
                 if (conditionalEffects.Conditions.All(conditionFunc))
                 {
-                    effects.Add(conditionalEffects.Effects);
+                    effects.Add(ApplyWeakenSpellResistance(modifier, conditionalEffects.Effects, resistancePercent));
                 }
             }
         }
 
         return effects.ToImmutable();
+    }
+
+    private static int GetWeakenSpellResistancePercent(ImmutableArray<UnitModifierDefinition> modifierDefinitions)
+    {
+        int resistancePercent = modifierDefinitions.Sum(modifierDefinition => modifierDefinition.Effects.WeakenSpellResistancePercent);
+
+        return Math.Clamp(resistancePercent, 0, PercentMax);
+    }
+
+    private static UnitModifierEffects ApplyWeakenSpellResistance(UnitModifier modifier, UnitModifierEffects effects, int resistancePercent)
+    {
+        if (modifier.Source == UnitModifierSource.WeakenSpell && resistancePercent > 0)
+        {
+            int percent = PercentMax - resistancePercent;
+
+            return effects with
+            {
+                MaxMovement = ScaleStat(effects.MaxMovement, percent),
+                Leadership = ScaleStat(effects.Leadership, percent),
+                VisionRadius = ScaleStat(effects.VisionRadius, percent),
+                Hitpoints = ScaleStat(effects.Hitpoints, percent),
+                RegenerationPercent = ScaleValue(effects.RegenerationPercent, percent),
+                Armor = ScaleStat(effects.Armor, percent),
+                Initiative = ScaleStat(effects.Initiative, percent),
+                ExperienceKilled = ScaleStat(effects.ExperienceKilled, percent),
+                ExperienceNextLevel = ScaleStat(effects.ExperienceNextLevel, percent),
+                Damage = ScaleStat(effects.Damage, percent),
+                Accuracy = ScaleStat(effects.Accuracy, percent),
+                Heal = ScaleStat(effects.Heal, percent),
+                DrainPercent = ScaleValue(effects.DrainPercent, percent),
+                CriticalHitDamagePercent = ScaleValue(effects.CriticalHitDamagePercent, percent),
+                CriticalHitAccuracy = ScaleValue(effects.CriticalHitAccuracy, percent),
+                ReduceLevelExperience = ScaleValue(effects.ReduceLevelExperience, percent),
+                ReduceLevelCount = ScaleValue(effects.ReduceLevelCount, percent),
+                ReduceLevelResistancePercent = ScaleValue(effects.ReduceLevelResistancePercent, percent),
+                AttackProtectionPercent = ScaleValue(effects.AttackProtectionPercent, percent),
+                SummonLevelBonus = ScaleValue(effects.SummonLevelBonus, percent),
+                PurchaseDiscountPercent = ScaleValue(effects.PurchaseDiscountPercent, percent)
+            };
+        }
+        else
+        {
+            return effects;
+        }
+    }
+
+    private static UnitStatModifier ScaleStat(UnitStatModifier modifier, int percent)
+    {
+        return new UnitStatModifier(ScaleValue(modifier.Flat, percent), ScaleValue(modifier.Percent, percent));
+    }
+
+    private static int ScaleValue(int value, int percent)
+    {
+        return value * percent / PercentMax;
     }
 
     private static bool Check(

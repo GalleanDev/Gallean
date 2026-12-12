@@ -575,7 +575,8 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
             Db.UnitModifierItemType.AttackProtection => true,
             Db.UnitModifierItemType.IgnoreAttackProtection => true,
             Db.UnitModifierItemType.Intimidation => true,
-            Db.UnitModifierItemType.SummonLevel => true
+            Db.UnitModifierItemType.SummonLevel => true,
+            Db.UnitModifierItemType.WeakenSpellResistance => false
         };
     }
 
@@ -646,6 +647,7 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
             IgnoresAttackProtection: false,
             CanBeIntimidated: false,
             SummonLevelBonus: 0,
+            WeakenSpellResistancePercent: 0,
             FastRetreat: false,
             PurchaseDiscountPercent: 0,
             LeaderAbilities: LeaderAbility.None,
@@ -689,7 +691,8 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
                 Db.UnitModifierItemType.AttackProtection => effects with { AttackProtectionPercent = effects.AttackProtectionPercent + (item.Percent ?? 0) },
                 Db.UnitModifierItemType.IgnoreAttackProtection => effects with { IgnoresAttackProtection = true },
                 Db.UnitModifierItemType.Intimidation => effects with { CanBeIntimidated = true },
-                Db.UnitModifierItemType.SummonLevel => effects with { SummonLevelBonus = effects.SummonLevelBonus + (item.Number ?? 0) }
+                Db.UnitModifierItemType.SummonLevel => effects with { SummonLevelBonus = effects.SummonLevelBonus + (item.Number ?? 0) },
+                Db.UnitModifierItemType.WeakenSpellResistance => effects with { WeakenSpellResistancePercent = effects.WeakenSpellResistancePercent + (item.Percent ?? 0) }
             };
         }
 

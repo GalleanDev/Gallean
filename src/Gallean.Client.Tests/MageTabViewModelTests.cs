@@ -278,6 +278,7 @@ public sealed class MageTabViewModelTests
                 IgnoresAttackProtection: false,
                 CanBeIntimidated: false,
                 SummonLevelBonus: 0,
+                WeakenSpellResistancePercent: 0,
                 FastRetreat: false,
                 PurchaseDiscountPercent: 10,
                 LeaderAbilities: LeaderAbility.None,

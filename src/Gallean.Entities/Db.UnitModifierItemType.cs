@@ -38,6 +38,7 @@ public static partial class Db
         SummonLevel = 32,
         AttackProtection = 33,
         IgnoreAttackProtection = 34,
-        Intimidation = 35
+        Intimidation = 35,
+        WeakenSpellResistance = 36
     }
 }

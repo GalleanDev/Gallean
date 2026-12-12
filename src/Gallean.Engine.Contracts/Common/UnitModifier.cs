@@ -58,4 +58,9 @@ public sealed record UnitModifier(UnitModifierDefinitionId DefinitionId, int? Re
     {
         return new UnitModifier(definitionId, remainingTurns) { Source = UnitModifierSource.Spell, CasterId = casterId };
     }
+
+    public static UnitModifier FromWeakenSpell(UnitModifierDefinitionId definitionId, int remainingTurns, WorldPlayerId? casterId)
+    {
+        return new UnitModifier(definitionId, remainingTurns) { Source = UnitModifierSource.WeakenSpell, CasterId = casterId };
+    }
 }

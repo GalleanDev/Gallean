@@ -302,7 +302,7 @@ public sealed class UnitStatsCalculatorTests
             .AddUnitModifier(visionBonus)
             .Build();
 
-        int visionRadius = UnitStatsCalculator.GetVisionRadius(definition, [UnitModifier.Permanent(visionBonus.Id)], definitions, new GlobalVariables());
+        int visionRadius = UnitStatsCalculator.GetVisionRadius(definition, 1, [UnitModifier.Permanent(visionBonus.Id)], definitions, new GlobalVariables());
 
         Assert.That(visionRadius, Is.EqualTo(8));
     }
@@ -325,7 +325,7 @@ public sealed class UnitStatsCalculatorTests
             .AddUnitModifier(visionBonus)
             .Build();
 
-        int visionRadius = UnitStatsCalculator.GetVisionRadius(definition, [UnitModifier.Permanent(visionBonus.Id)], definitions, new GlobalVariables());
+        int visionRadius = UnitStatsCalculator.GetVisionRadius(definition, 1, [UnitModifier.Permanent(visionBonus.Id)], definitions, new GlobalVariables());
 
         Assert.That(visionRadius, Is.EqualTo(7));
     }
@@ -2489,5 +2489,125 @@ public sealed class UnitStatsCalculatorTests
             CriticalHitAccuracy: 0,
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
             DamageShare: 1.0)));
+    }
+
+    [Test]
+    public void WeakenSpellResistanceTest()
+    {
+        UnitDefinition definition = BaseUnit();
+
+        UnitModifierDefinition weaken = TestHelpers.SimpleModifier("weaken") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                Armor = new UnitStatModifier(-10, 0),
+                Initiative = new UnitStatModifier(0, -20)
+            }
+        };
+        UnitModifierDefinition curse = TestHelpers.SimpleModifier("curse") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                Hitpoints = new UnitStatModifier(-20, 0)
+            }
+        };
+        UnitModifierDefinition resistance = TestHelpers.SimpleModifier("resistance") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with { WeakenSpellResistancePercent = 25 }
+        };
+        UnitModifierDefinition immunity = TestHelpers.SimpleModifier("immunity") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with { WeakenSpellResistancePercent = 90 }
+        };
+
+        IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()
+            .AddUnit(definition)
+            .AddUnitModifier(weaken)
+            .AddUnitModifier(curse)
+            .AddUnitModifier(resistance)
+            .AddUnitModifier(immunity)
+            .Build();
+
+        UnitStats stats = UnitStatsCalculator.GetStats(
+            definition,
+            definition.Level,
+            definition.MaxHitpoints,
+            [UnitModifier.FromWeakenSpell(weaken.Id, 2, null), UnitModifier.Permanent(curse.Id)],
+            definitions,
+            new GlobalVariables());
+        UnitStats resistantStats = UnitStatsCalculator.GetStats(
+            definition,
+            definition.Level,
+            definition.MaxHitpoints,
+            [UnitModifier.FromWeakenSpell(weaken.Id, 2, null), UnitModifier.Permanent(curse.Id), UnitModifier.Permanent(resistance.Id)],
+            definitions,
+            new GlobalVariables());
+        UnitStats immuneStats = UnitStatsCalculator.GetStats(
+            definition,
+            definition.Level,
+            definition.MaxHitpoints,
+            [UnitModifier.FromWeakenSpell(weaken.Id, 2, null), UnitModifier.Permanent(curse.Id), UnitModifier.Permanent(resistance.Id), UnitModifier.Permanent(immunity.Id)],
+            definitions,
+            new GlobalVariables());
+
+        Assert.That(stats, Is.EqualTo(new UnitStats(
+            MaxHitpoints: 80,
+            Armor: 0,
+            Regeneration: 5,
+            Initiative: 40,
+            ExperienceKilled: 0,
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
+        Assert.That(resistantStats, Is.EqualTo(new UnitStats(
+            MaxHitpoints: 80,
+            Armor: 3,
+            Regeneration: 5,
+            Initiative: 43,
+            ExperienceKilled: 0,
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
+        Assert.That(immuneStats, Is.EqualTo(new UnitStats(
+            MaxHitpoints: 80,
+            Armor: 10,
+            Regeneration: 5,
+            Initiative: 50,
+            ExperienceKilled: 0,
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
+    }
+
+    [Test]
+    public void WeakenSpellResistanceMovementTest()
+    {
+        UnitDefinition definition = TestHelpers.SimpleLeaderDefinition(
+            TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
+            movementPoints: 20, leadership: 3) with
+        {
+            VisionRadius = 7
+        };
+
+        UnitModifierDefinition weaken = TestHelpers.SimpleModifier("weaken") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                MaxMovement = new UnitStatModifier(0, -50),
+                VisionRadius = new UnitStatModifier(-3, 0)
+            }
+        };
+        UnitModifierDefinition resistance = TestHelpers.SimpleModifier("resistance") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with { WeakenSpellResistancePercent = 50 }
+        };
+
+        IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()
+            .AddUnit(definition)
+            .AddUnitModifier(weaken)
+            .AddUnitModifier(resistance)
+            .Build();
+
+        Assert.That(UnitStatsCalculator.GetMaxMovementPoints(definition, 1, [UnitModifier.FromWeakenSpell(weaken.Id, 2, null)], definitions, new GlobalVariables()), Is.EqualTo(10));
+        Assert.That(UnitStatsCalculator.GetMaxMovementPoints(definition, 1, [UnitModifier.FromWeakenSpell(weaken.Id, 2, null), UnitModifier.Permanent(resistance.Id)], definitions, new GlobalVariables()), Is.EqualTo(15));
+        Assert.That(UnitStatsCalculator.GetVisionRadius(definition, 1, [UnitModifier.FromWeakenSpell(weaken.Id, 2, null)], definitions, new GlobalVariables()), Is.EqualTo(4));
+        Assert.That(UnitStatsCalculator.GetVisionRadius(definition, 1, [UnitModifier.FromWeakenSpell(weaken.Id, 2, null), UnitModifier.Permanent(resistance.Id)], definitions, new GlobalVariables()), Is.EqualTo(6));
     }
 }

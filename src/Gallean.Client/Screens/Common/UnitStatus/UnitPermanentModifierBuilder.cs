@@ -260,6 +260,7 @@ internal static class UnitPermanentModifierBuilder
                 IgnoresAttackProtection = false,
                 CanBeIntimidated = false,
                 SummonLevelBonus = 0,
+                WeakenSpellResistancePercent = 0,
                 FastRetreat = false,
                 PurchaseDiscountPercent = 0,
                 LeaderAbilities = LeaderAbility.None,
@@ -328,7 +329,8 @@ internal static class UnitPermanentModifierBuilder
             UnitModifierSource.Native => Tr("Innate"),
             UnitModifierSource.Attack => Tr("Until the caster's next turn"),
             UnitModifierSource.Group => Tr("From the party"),
-            UnitModifierSource.World => Tr("Conditional")
+            UnitModifierSource.World => Tr("Conditional"),
+            UnitModifierSource.WeakenSpell => Tr("Spell")
         };
     }
 }
