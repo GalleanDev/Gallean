@@ -885,9 +885,9 @@ public sealed class UnitStatsCalculatorTests
             .AddUnitDynamicUpgrade(dynamicUpgrade)
             .Build();
 
-        Assert.That(UnitStatsCalculator.GetMaxMovementPoints(definition, 1, [], definitions, new GlobalVariables()), Is.EqualTo(6));
-        Assert.That(UnitStatsCalculator.GetMaxMovementPoints(definition, 3, [], definitions, new GlobalVariables()), Is.EqualTo(8));
-        Assert.That(UnitStatsCalculator.GetMaxMovementPoints(definition, 7, [], definitions, new GlobalVariables()), Is.EqualTo(14));
+        Assert.That(UnitStatsCalculator.GetMaxMovementPoints(definition, 1, 100, [], definitions, new GlobalVariables()), Is.EqualTo(6));
+        Assert.That(UnitStatsCalculator.GetMaxMovementPoints(definition, 3, 100, [], definitions, new GlobalVariables()), Is.EqualTo(8));
+        Assert.That(UnitStatsCalculator.GetMaxMovementPoints(definition, 7, 100, [], definitions, new GlobalVariables()), Is.EqualTo(14));
     }
 
     [Test]
@@ -2697,8 +2697,8 @@ public sealed class UnitStatsCalculatorTests
             .AddUnitModifier(resistance)
             .Build();
 
-        Assert.That(UnitStatsCalculator.GetMaxMovementPoints(definition, 1, [UnitModifier.FromWeakenSpell(weaken.Id, 2, null)], definitions, new GlobalVariables()), Is.EqualTo(10));
-        Assert.That(UnitStatsCalculator.GetMaxMovementPoints(definition, 1, [UnitModifier.FromWeakenSpell(weaken.Id, 2, null), UnitModifier.Permanent(resistance.Id)], definitions, new GlobalVariables()), Is.EqualTo(15));
+        Assert.That(UnitStatsCalculator.GetMaxMovementPoints(definition, 1, 100, [UnitModifier.FromWeakenSpell(weaken.Id, 2, null)], definitions, new GlobalVariables()), Is.EqualTo(10));
+        Assert.That(UnitStatsCalculator.GetMaxMovementPoints(definition, 1, 100, [UnitModifier.FromWeakenSpell(weaken.Id, 2, null), UnitModifier.Permanent(resistance.Id)], definitions, new GlobalVariables()), Is.EqualTo(15));
         Assert.That(UnitStatsCalculator.GetVisionRadius(definition, 1, [UnitModifier.FromWeakenSpell(weaken.Id, 2, null)], definitions, new GlobalVariables()), Is.EqualTo(4));
         Assert.That(UnitStatsCalculator.GetVisionRadius(definition, 1, [UnitModifier.FromWeakenSpell(weaken.Id, 2, null), UnitModifier.Permanent(resistance.Id)], definitions, new GlobalVariables()), Is.EqualTo(6));
     }
@@ -3148,5 +3148,35 @@ public sealed class UnitStatsCalculatorTests
             CriticalHitDamage: 0,
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
             DamageShare: 1.0)));
+    }
+
+    [Test]
+    public void WoundScaledMovementTest()
+    {
+        UnitDefinition definition = TestHelpers.SimpleLeaderDefinition(
+            TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
+            movementPoints: 20, leadership: 3);
+
+        UnitModifierDefinition boots = TestHelpers.SimpleModifier("boots") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with { MaxMovement = new UnitStatModifier(10, 0, 0) },
+            ConditionalEffects =
+            [
+                new UnitModifierConditionalEffects(
+                    [],
+                    TestHelpers.SimpleModifierEffects() with { MaxMovement = new UnitStatModifier(10, 0, 0) },
+                    IsSecondaryAttack: false,
+                    IsWoundScaled: true)
+            ]
+        };
+
+        IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()
+            .AddUnit(definition)
+            .AddUnitModifier(boots)
+            .Build();
+
+        Assert.That(UnitStatsCalculator.GetMaxMovementPoints(definition, 1, 100, [UnitModifier.Permanent(boots.Id)], definitions, new GlobalVariables()), Is.EqualTo(30));
+        Assert.That(UnitStatsCalculator.GetMaxMovementPoints(definition, 1, 35, [UnitModifier.Permanent(boots.Id)], definitions, new GlobalVariables()), Is.EqualTo(36));
+        Assert.That(UnitStatsCalculator.GetMaxMovementPoints(definition, 1, 0, [UnitModifier.Permanent(boots.Id)], definitions, new GlobalVariables()), Is.EqualTo(40));
     }
 }

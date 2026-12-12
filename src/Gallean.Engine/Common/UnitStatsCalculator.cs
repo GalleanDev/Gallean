@@ -161,13 +161,14 @@ internal static class UnitStatsCalculator
     public static int GetMaxMovementPoints(
         UnitDefinition definition,
         int level,
+        int hitpoints,
         ImmutableArray<UnitModifier> modifiers,
         IGameDefinitionProvider definitions,
         GlobalVariables globals)
     {
         UnitDynamicUpgrade upgrade = UnitDynamicUpgradeCalculator.Calculate(definition, level, definitions);
 
-        ImmutableArray<UnitModifierEffects> effects = UnitModifierCalculator.GetEffectsAtAnyHitpoints(modifiers, definition, level, definitions);
+        ImmutableArray<UnitModifierEffects> effects = UnitModifierCalculator.GetEffects(modifiers, definition, level, hitpoints, definitions, globals);
         ImmutableArray<UnitStatModifier> movementModifiers = [.. effects.Select(modifierEffects => modifierEffects.MaxMovement)];
 
         int movement = (definition.MovementPoints ?? 0) + upgrade.MovementPoints;

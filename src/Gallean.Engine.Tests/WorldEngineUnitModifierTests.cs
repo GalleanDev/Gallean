@@ -575,4 +575,190 @@ public sealed class WorldEngineUnitModifierTests
                 new GridPosition(1, 0)),
             WorldCommandError.LeadershipExceeded);
     }
+
+    [Test]
+    public void MovementAfterHealTest()
+    {
+        WorldMap map = TestHelpers.BuildMap([
+            "^^^^^^",
+            "^^^^^^",
+            "^^^^^^",
+            "^^^^^^",
+            "^^^^..",
+            "^^^^.."
+        ]);
+
+        UnitDefinition leaderDefinition = TestHelpers.SimpleLeaderDefinition(
+            TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
+            movementPoints: 20, leadership: 3) with
+        {
+            HealCost = new WorldResourceSet(1, 0, 0, 0, 0, 0)
+        };
+
+        UnitModifierDefinition boots = TestHelpers.SimpleModifier("boots") with
+        {
+            ConditionalEffects =
+            [
+                new UnitModifierConditionalEffects(
+                    [],
+                    TestHelpers.SimpleModifierEffects() with { MaxMovement = new UnitStatModifier(10, 0, 0) },
+                    IsSecondaryAttack: false,
+                    IsWoundScaled: true)
+            ]
+        };
+
+        WorldPlayerBuildingDefinition temple = new(
+            Id: new WorldPlayerBuildingDefinitionId("temple"),
+            NameTextId: new GlobalTextId("name"),
+            DescriptionTextId: new GlobalTextId("description"),
+            RequiredId: null,
+            Category: WorldPlayerBuildingCategory.Heal,
+            UnitBranch: null,
+            IsSideshow: false,
+            Level: 1,
+            Cost: WorldResourceSet.Empty,
+            UnitIds: []);
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map) with
+        {
+            Resources = new WorldResourceSet(100, 0, 0, 0, 0, 0),
+            Buildings = new WorldPlayerBuildings([temple.Id], [temple.Id]),
+            Spellbook = new WorldPlayerSpellbook([], [])
+        };
+
+        WorldCapital capital = TestHelpers.SimpleCapital(
+            new WorldFortificationId("cap"),
+            player.Id,
+            new WorldPosition(4, 4),
+            UnitGrid<WorldUnit>.Empty);
+
+        WorldStack stack = TestHelpers.SimpleStack(
+            new WorldStackId("Stack1"),
+            player.Id,
+            new WorldPosition(4, 4),
+            new UnitGrid<WorldUnit>.Builder()
+                .Place(TestHelpers.SimpleUnit(new WorldUnitId("leader"), leaderDefinition) with { Hitpoints = 50, Modifiers = [UnitModifier.Permanent(boots.Id)] }, GridPosition.BackBottom, false)
+                .Build(),
+            movementPoints: 25);
+
+        WorldEngine engine = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(leaderDefinition)
+            .WithDefinition(boots)
+            .WithDefinition(temple)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithCapital(capital)
+            .WithStack(stack)
+            .Build();
+
+        engine.CheckCommand(
+            new WorldHealUnitCommand(new WorldUnitGroup.Stack(stack.Id), new WorldUnitId("leader")),
+            [
+                new WorldUnitHealedEvent(new WorldUnitGroup.Stack(stack.Id), new WorldUnitId("leader"), 100, new WorldResourceSet(50, 0, 0, 0, 0, 0)),
+                new WorldStackMovementConsumedEvent(stack.Id, 20)
+            ]);
+    }
+
+    [Test]
+    public void MovementAfterBattleTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(3, 1);
+
+        UnitDefinition leaderDefinition = TestHelpers.SimpleLeaderDefinition(
+            TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
+            movementPoints: 20, leadership: 6);
+        UnitDefinition defenderDefinition = TestHelpers.SimpleLeaderDefinition(
+            TestHelpers.SimpleUnitDefinition("defender", maxHitpoints: 100, initiative: 50, damage: 10),
+            movementPoints: 4, leadership: 6);
+
+        UnitModifierDefinition boots = TestHelpers.SimpleModifier("boots") with
+        {
+            ConditionalEffects =
+            [
+                new UnitModifierConditionalEffects(
+                    [],
+                    TestHelpers.SimpleModifierEffects() with { MaxMovement = new UnitStatModifier(10, 0, 0) },
+                    IsSecondaryAttack: false,
+                    IsWoundScaled: true)
+            ]
+        };
+
+        WorldPlayer player1 = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map);
+        WorldPlayer player2 = TestHelpers.SimplePlayer(new WorldPlayerId(2), WorldRace.Heretic, map);
+
+        WorldStack stack1 = TestHelpers.SimpleStack(
+            new WorldStackId("Stack1"),
+            player1.Id,
+            new WorldPosition(0, 0),
+            new UnitGrid<WorldUnit>.Builder()
+                .Place(TestHelpers.SimpleUnit(new WorldUnitId("leader"), leaderDefinition) with { Hitpoints = 50, Modifiers = [UnitModifier.Permanent(boots.Id)] }, GridPosition.FrontBottom, false)
+                .Build(),
+            movementPoints: 25);
+        WorldStack stack2 = TestHelpers.SimpleStack(
+            new WorldStackId("Stack2"),
+            player2.Id,
+            new WorldPosition(2, 0),
+            new UnitGrid<WorldUnit>.Builder()
+                .Place(TestHelpers.SimpleUnit(new WorldUnitId("defender"), defenderDefinition), GridPosition.FrontBottom, false)
+                .Build(),
+            movementPoints: 4);
+
+        WorldEngine engine = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(leaderDefinition)
+            .WithDefinition(defenderDefinition)
+            .WithDefinition(boots)
+            .WithDefinition(TestHelpers.SimpleLord(player1.LordId, player1.Race, LordCategory.Warrior))
+            .WithPlayer(player1)
+            .WithDefinition(TestHelpers.SimpleLord(player2.LordId, player2.Race, LordCategory.Warrior))
+            .WithPlayer(player2)
+            .WithStack(stack1)
+            .WithStack(stack2)
+            .Build();
+
+        BattleUnit healedLeader = new(
+            Id: new BattleUnitId(0),
+            WorldUnitId: new WorldUnitId("leader"),
+            DefinitionId: leaderDefinition.Id,
+            Side: BattleSide.Attacker,
+            Hitpoints: 100,
+            Experience: 0,
+            ExperienceGained: 0,
+            Level: 1,
+            Modifiers: [UnitModifier.Permanent(boots.Id)],
+            StatusEffects: [],
+            SummonerId: null,
+            EquipmentAttackIds: [],
+            Name: null,
+            IsTypeLocked: false);
+
+        BattleUnit deadDefender = TestHelpers.SimpleBattleUnit(new BattleUnitId(1), new WorldUnitId("defender"), defenderDefinition.Id, BattleSide.Defender, hitpoints: 0);
+
+        BattleState finalBattleState = new(
+            AttackerGrid: new UnitGrid<BattleUnit>.Builder().Place(healedLeader, GridPosition.FrontBottom, false).Build(),
+            DefenderGrid: new UnitGrid<BattleUnit>.Builder().Place(deadDefender, GridPosition.FrontBottom, false).Build(),
+            CurrentUnitTurn: new BattleUnitTurn(new BattleUnitId(0), BattleUnitTurnType.Normal),
+            TurnQueue: [],
+            WaitingQueue: [],
+            Items: [],
+            CurrentRound: BattleRound.Normal(1),
+            Outcome: new BattleOutcome(BattleSide.Attacker),
+            Modifiers: BattleModifiers.None,
+            Info: TestHelpers.SimpleBattleInfo());
+
+        UnitGrid<WorldUnit> survivingDefenderGrid = new UnitGrid<WorldUnit>.Builder()
+            .Place(TestHelpers.SimpleUnit(new WorldUnitId("defender"), defenderDefinition) with { Hitpoints = 0 }, GridPosition.FrontBottom, false)
+            .Build();
+        UnitGrid<WorldUnit> survivingAttackerGrid = new UnitGrid<WorldUnit>.Builder()
+            .Place(TestHelpers.SimpleUnit(new WorldUnitId("leader"), leaderDefinition) with { Hitpoints = 100, Modifiers = [UnitModifier.Permanent(boots.Id)] }, GridPosition.FrontBottom, false)
+            .Build();
+
+        engine.CheckCommand(new WorldResolveStackBattleCommand(stack1.Id, stack2.Id, finalBattleState, IsDuel: false), [
+            new WorldStackBattleEndingEvent(stack1.Id, stack2.Id, new WorldPosition(2, 0), BattleSide.Attacker, survivingAttackerGrid, survivingDefenderGrid),
+            new WorldStackDestroyedEvent(stack2.Id, new WorldUnitGroup.Stack(stack1.Id), stack1.OwnerId),
+            new WorldStackBattleEndedEvent(stack1.Id, stack2.Id, new WorldPosition(2, 0), BattleSide.Attacker),
+            new WorldStackMovementConsumedEvent(stack1.Id, 20)
+        ]);
+    }
 }

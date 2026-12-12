@@ -291,7 +291,7 @@ public sealed class UnitStatsProvider(
             if (definition.Leadership is > 0)
             {
                 return new StackStats(
-                    UnitStatsCalculator.GetMaxMovementPoints(definition, unit.Level, unit.Modifiers, definitions, globals),
+                    UnitStatsCalculator.GetMaxMovementPoints(definition, unit.Level, unit.Hitpoints, unit.Modifiers, definitions, globals),
                     UnitStatsCalculator.GetLeadership(definition, unit.Level, unit.Modifiers, definitions),
                     UnitStatsCalculator.GetVisionRadius(definition, unit.Level, unit.Modifiers, definitions, globals),
                     UnitStatsCalculator.GetNegotiate(definition, unit.Level, unit.Modifiers, definitions));

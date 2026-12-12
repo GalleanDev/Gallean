@@ -1959,7 +1959,7 @@ public static class ScenarioLoader
 
         (WorldUnit leader, _, UnitDefinition leaderDefinition) = stack.GetLeader(definitions);
         int leaderMaxHitpoints = UnitStatsCalculator.GetMaxHitpoints(leaderDefinition, leader.Level, leader.Modifiers, definitions, globals);
-        int movementPoints = UnitStatsCalculator.GetMaxMovementPoints(leaderDefinition, leader.Level, leader.Modifiers, definitions, globals);
+        int movementPoints = UnitStatsCalculator.GetMaxMovementPoints(leaderDefinition, leader.Level, leaderMaxHitpoints, leader.Modifiers, definitions, globals);
 
         stack = stack with
         {
@@ -2185,7 +2185,7 @@ public static class ScenarioLoader
 
             if (definition.Leadership is > 0)
             {
-                return Math.Min(movementPoints, UnitStatsCalculator.GetMaxMovementPoints(definition, unit.Level, unit.Modifiers, definitions, globals));
+                return Math.Min(movementPoints, UnitStatsCalculator.GetMaxMovementPoints(definition, unit.Level, unit.Hitpoints, unit.Modifiers, definitions, globals));
             }
         }
 

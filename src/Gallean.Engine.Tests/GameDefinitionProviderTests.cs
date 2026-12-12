@@ -3194,7 +3194,7 @@ public sealed class GameDefinitionProviderTests
             new(
                 new Db.Id("G000UM9036"),
                 [new Db.UnitModifierCondition(Db.UnitModifierConditionType.Level, Db.UnitModifierComparisonType.GreaterOrEqual, 3)],
-                [new Db.UnitModifierConditionalEffect(Db.UnitModifierItemType.MoveAllowance, Number: 1)])
+                [new Db.UnitModifierConditionalEffect(Db.UnitModifierItemType.VisionRadius, Number: 1)])
         ];
 
         GlobalDatabase globalDb = commonDb with
@@ -3205,7 +3205,7 @@ public sealed class GameDefinitionProviderTests
 
         Assert.That(
             () => new GameDefinitionProvider(globalDb, modId: null),
-            Throws.InstanceOf<InvalidDataException>().With.Message.EqualTo("Unit modifier conditional effect 'MoveAllowance' is not supported."));
+            Throws.InstanceOf<InvalidDataException>().With.Message.EqualTo("Unit modifier conditional effect 'VisionRadius' is not supported."));
     }
 
     [Test]
@@ -4539,5 +4539,36 @@ public sealed class GameDefinitionProviderTests
         Assert.That(
             () => new GameDefinitionProvider(globalDb, modId: null),
             Throws.InstanceOf<InvalidDataException>().With.Message.EqualTo("Unit modifier wound scaled effect 'Hitpoints' is not supported."));
+    }
+
+    [Test]
+    public void UnitModifierConditionalMovementTest()
+    {
+        GlobalDatabase commonDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
+
+        List<Db.UnitModifierConditionalEffects> conditionalEffects =
+        [
+            new(
+                new Db.Id("G000UM9036"),
+                [new Db.UnitModifierCondition(Db.UnitModifierConditionType.HitpointsPercent, Db.UnitModifierComparisonType.Less, 50)],
+                [new Db.UnitModifierConditionalEffect(Db.UnitModifierItemType.MoveAllowance, Number: 4)]),
+            new(
+                new Db.Id("G000UM9036"),
+                [],
+                [new Db.UnitModifierConditionalEffect(Db.UnitModifierItemType.MoveAllowance, Number: 10)],
+                IsWoundScaled: true)
+        ];
+
+        GlobalDatabase globalDb = commonDb with
+        {
+            UnitModifierConditionalEffects = conditionalEffects,
+            UnitModifierConditionalEffectsByBelongsToId = conditionalEffects.ToLookup(entry => entry.BelongsToId)
+        };
+
+        GameDefinitionProvider provider = new(globalDb, modId: null);
+        UnitModifierDefinition modifier = provider.GetUnitModifier(new UnitModifierDefinitionId("G000UM9036"));
+
+        Assert.That(modifier.ConditionalEffects.Select(entry => entry.IsWoundScaled), Is.EqualTo([false, true]));
+        Assert.That(modifier.ConditionalEffects.Select(entry => entry.Effects.MaxMovement), Is.EqualTo([new UnitStatModifier(4, 0, 0), new UnitStatModifier(10, 0, 0)]));
     }
 }
