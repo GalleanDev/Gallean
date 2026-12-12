@@ -8,7 +8,8 @@ public sealed class ScenarioEventPopupViewModelTests
             [new ScenarioTextSpan(text, ScenarioTextSpanType.Text)],
             $"Speaker of {text}",
             new AssetSpriteKey.UnitEventPortrait(new ScenarioEventPortraitId(text)) { ModId = null },
-            isPortraitLeft);
+            isPortraitLeft,
+            new AssetSoundKey.ScenarioEventVoice(new ScenarioId("test-scenario"), new ScenarioTextId(text)) { ModId = null });
     }
 
     [Test]
@@ -60,7 +61,7 @@ public sealed class ScenarioEventPopupViewModelTests
     public void NarrationTest()
     {
         ScenarioEventPopupMessage first = MakeMessage("g000uu0001", isPortraitLeft: true);
-        ScenarioEventPopupMessage narration = new([new ScenarioTextSpan("THE SIEGE OF TEMPERANCE", ScenarioTextSpanType.Text)], "", PortraitKey: null, IsPortraitLeft: true);
+        ScenarioEventPopupMessage narration = new([new ScenarioTextSpan("THE SIEGE OF TEMPERANCE", ScenarioTextSpanType.Text)], "", PortraitKey: null, IsPortraitLeft: true, Voice: new AssetSoundKey.ScenarioEventVoice(new ScenarioId("test-scenario"), new ScenarioTextId("THE SIEGE OF TEMPERANCE")) { ModId = null });
 
         ScenarioEventPopupViewModel popup = new([first, narration], modId: null);
 
@@ -80,7 +81,7 @@ public sealed class ScenarioEventPopupViewModelTests
     [Test]
     public void NarrationOnlyTest()
     {
-        ScenarioEventPopupMessage narration = new([new ScenarioTextSpan("THE SIEGE OF TEMPERANCE", ScenarioTextSpanType.Text)], "", PortraitKey: null, IsPortraitLeft: true);
+        ScenarioEventPopupMessage narration = new([new ScenarioTextSpan("THE SIEGE OF TEMPERANCE", ScenarioTextSpanType.Text)], "", PortraitKey: null, IsPortraitLeft: true, Voice: new AssetSoundKey.ScenarioEventVoice(new ScenarioId("test-scenario"), new ScenarioTextId("THE SIEGE OF TEMPERANCE")) { ModId = null });
 
         ScenarioEventPopupViewModel popup = new([narration], modId: null);
 
@@ -94,7 +95,7 @@ public sealed class ScenarioEventPopupViewModelTests
     [Test]
     public void RevealSpeakerTest()
     {
-        ScenarioEventPopupMessage narration = new([new ScenarioTextSpan("THE SIEGE OF TEMPERANCE", ScenarioTextSpanType.Text)], "", PortraitKey: null, IsPortraitLeft: true);
+        ScenarioEventPopupMessage narration = new([new ScenarioTextSpan("THE SIEGE OF TEMPERANCE", ScenarioTextSpanType.Text)], "", PortraitKey: null, IsPortraitLeft: true, Voice: new AssetSoundKey.ScenarioEventVoice(new ScenarioId("test-scenario"), new ScenarioTextId("THE SIEGE OF TEMPERANCE")) { ModId = null });
         ScenarioEventPopupMessage speaker = MakeMessage("g000uu0001", isPortraitLeft: true);
 
         ScenarioEventPopupViewModel popup = new([narration, speaker], modId: null);
@@ -106,5 +107,20 @@ public sealed class ScenarioEventPopupViewModelTests
 
         Assert.That(popup.LeftPortrait.PortraitKey, Is.EqualTo(speaker.PortraitKey));
         Assert.That(popup.LeftPortrait.IsActive, Is.True);
+    }
+
+    [Test]
+    public void VoiceTest()
+    {
+        ScenarioEventPopupMessage first = MakeMessage("g000uu0001", isPortraitLeft: true);
+        ScenarioEventPopupMessage second = MakeMessage("g000uu0002", isPortraitLeft: false);
+
+        ScenarioEventPopupViewModel popup = new([first, second], modId: null);
+
+        Assert.That(popup.Voice, Is.EqualTo(new AssetSoundKey.ScenarioEventVoice(new ScenarioId("test-scenario"), new ScenarioTextId("g000uu0001")) { ModId = null }));
+
+        popup.CloseCommand.Execute(null);
+
+        Assert.That(popup.Voice, Is.EqualTo(new AssetSoundKey.ScenarioEventVoice(new ScenarioId("test-scenario"), new ScenarioTextId("g000uu0002")) { ModId = null }));
     }
 }

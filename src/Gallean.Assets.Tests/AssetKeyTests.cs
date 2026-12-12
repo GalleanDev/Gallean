@@ -257,6 +257,7 @@ public sealed class AssetKeyTests
         Assert.That(new MenuMusic { ModId = null, Language = Language.German }.CanonicalId, Is.EqualTo("menu-music@de"));
         Assert.That(new BriefingVoice(new ScenarioId("S108SC0000")) { ModId = null, Language = Language.Russian }.CanonicalId, Is.EqualTo("briefing-voice/s108sc0000@ru"));
         Assert.That(new VictoryVoice(new ScenarioId("S099SC0000")) { ModId = null, Language = Language.German }.CanonicalId, Is.EqualTo("victory-voice/s099sc0000@de"));
+        Assert.That(new ScenarioEventVoice(new ScenarioId("S108SC0000"), new ScenarioTextId("S108EV0012:POPUP_TXT:3")) { ModId = null, Language = Language.Polish }.CanonicalId, Is.EqualTo("scenario-event-voice/s108sc0000/s108ev0012:popup_txt:3@pl"));
         Assert.That(new StackUnitResponse(new UnitDefinitionId("G000UU0001"), 2) { ModId = null, Language = Language.English }.CanonicalId, Is.EqualTo("stack-unit-response/g000uu0001/2@en"));
         Assert.That(new AssetSoundKey.BattleEffect.Heal { ModId = null, Language = Language.Czech }.CanonicalId, Is.EqualTo("battle-effect-sound-heal@cs"));
     }
@@ -354,6 +355,7 @@ public sealed class AssetKeyTests
             Assert.That(AssetSoundKey.Parse("menu-music@de", null), Is.EqualTo(new MenuMusic { ModId = null, Language = Language.German }));
             Assert.That(AssetSoundKey.Parse("briefing-voice/s108sc0000@ru", null), Is.EqualTo(new BriefingVoice(new ScenarioId("S108SC0000")) { ModId = null, Language = Language.Russian }));
             Assert.That(AssetSoundKey.Parse("victory-voice/s099sc0000", null), Is.EqualTo(new VictoryVoice(new ScenarioId("S099SC0000")) { ModId = null }));
+            Assert.That(AssetSoundKey.Parse("scenario-event-voice/s108sc0000/s108ev0012:popup_txt:3@ru", null), Is.EqualTo(new ScenarioEventVoice(new ScenarioId("S108SC0000"), new ScenarioTextId("S108EV0012:POPUP_TXT:3")) { ModId = null, Language = Language.Russian }));
             Assert.That(AssetKey.Parse("stack-unit-response/g000uu0001/2@en", null), Is.EqualTo(new StackUnitResponse(new UnitDefinitionId("G000UU0001"), 2) { ModId = null, Language = Language.English }));
         }
     }

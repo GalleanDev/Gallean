@@ -8,6 +8,7 @@ internal sealed class ScreenStack(IAudioPlayer audioPlayer) : IDisposable
 {
     private readonly ObservableCollection<AbstractScreenViewModel> screens = [];
     private readonly Dictionary<MusicQueue, MusicPosition> musicPositions = [];
+    private readonly Dictionary<AbstractScreenViewModel, IAudioPlayback> voicePlaybacks = [];
     private MusicQueue? musicQueue;
     private IMusicPlayback? musicPlayback;
 
@@ -111,6 +112,7 @@ internal sealed class ScreenStack(IAudioPlayer audioPlayer) : IDisposable
         screen.AttachHost(this);
         screen.PropertyChanged += OnScreenPropertyChanged;
         screens.Add(screen);
+        PlayVoice(screen);
     }
 
     private void PlayOpenSound(AbstractScreenViewModel screen)
@@ -118,6 +120,27 @@ internal sealed class ScreenStack(IAudioPlayer audioPlayer) : IDisposable
         if (screen.OpenSound is not null)
         {
             audioPlayer.PlaySound(screen.OpenSound);
+        }
+    }
+
+    private void PlayVoice(AbstractScreenViewModel screen)
+    {
+        if (screen.Voice is not null)
+        {
+            IAudioPlayback? playback = audioPlayer.PlayVoice(screen.Voice);
+
+            if (playback is not null)
+            {
+                voicePlaybacks[screen] = playback;
+            }
+        }
+    }
+
+    private void StopVoice(AbstractScreenViewModel screen)
+    {
+        if (voicePlaybacks.Remove(screen, out IAudioPlayback? playback))
+        {
+            playback.Stop();
         }
     }
 
@@ -131,6 +154,7 @@ internal sealed class ScreenStack(IAudioPlayer audioPlayer) : IDisposable
 
             screens.RemoveAt(screens.Count - 1);
             screen.PropertyChanged -= OnScreenPropertyChanged;
+            StopVoice(screen);
             screen.DetachHost();
 
             if (!ReferenceEquals(screen, keep))
@@ -205,6 +229,11 @@ internal sealed class ScreenStack(IAudioPlayer audioPlayer) : IDisposable
         if (e.PropertyName == nameof(AbstractScreenViewModel.Music))
         {
             UpdateActiveMusic();
+        }
+        else if (e.PropertyName == nameof(AbstractScreenViewModel.Voice) && sender is AbstractScreenViewModel screen)
+        {
+            StopVoice(screen);
+            PlayVoice(screen);
         }
         else if (e.PropertyName == nameof(AbstractScreenViewModel.PaintsOwnBackground))
         {

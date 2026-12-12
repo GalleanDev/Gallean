@@ -893,7 +893,7 @@ public sealed class WorldScreenViewModelTests
             popup.Messages,
             Is.EqualTo(new ScenarioEventPopupMessageViewModel[]
             {
-                new(new ScenarioEventPopupMessage([new ScenarioTextSpan("Greetings Milord!", ScenarioTextSpanType.Text)], "", PortraitKey: null, IsPortraitLeft: true))
+                new(new ScenarioEventPopupMessage([new ScenarioTextSpan("Greetings Milord!", ScenarioTextSpanType.Text)], "", PortraitKey: null, IsPortraitLeft: true, Voice: new AssetSoundKey.ScenarioEventVoice(new ScenarioId("test-scenario"), new ScenarioTextId("Greetings Milord!")) { ModId = null }))
             }));
         Assert.That(world.IsActive, Is.False);
 
@@ -951,8 +951,8 @@ public sealed class WorldScreenViewModelTests
 
         await gameModel.World.DispatchCommandAsync(new WorldStartGameCommand());
 
-        ScenarioEventPopupMessage firstMessage = new([new ScenarioTextSpan("First", ScenarioTextSpanType.Text)], "Squire", new AssetSpriteKey.UnitEventPortrait(firstPortraitId) { ModId = null }, IsPortraitLeft: true);
-        ScenarioEventPopupMessage secondMessage = new([new ScenarioTextSpan("Second", ScenarioTextSpanType.Text)], "Wizard", new AssetSpriteKey.UnitEventPortrait(secondPortraitId) { ModId = null }, IsPortraitLeft: false);
+        ScenarioEventPopupMessage firstMessage = new([new ScenarioTextSpan("First", ScenarioTextSpanType.Text)], "Squire", new AssetSpriteKey.UnitEventPortrait(firstPortraitId) { ModId = null }, IsPortraitLeft: true, Voice: new AssetSoundKey.ScenarioEventVoice(new ScenarioId("test-scenario"), new ScenarioTextId("First")) { ModId = null });
+        ScenarioEventPopupMessage secondMessage = new([new ScenarioTextSpan("Second", ScenarioTextSpanType.Text)], "Wizard", new AssetSpriteKey.UnitEventPortrait(secondPortraitId) { ModId = null }, IsPortraitLeft: false, Voice: new AssetSoundKey.ScenarioEventVoice(new ScenarioId("test-scenario"), new ScenarioTextId("Second")) { ModId = null });
 
         ScenarioEventPopupViewModel popup = Assert.IsOfType<ScenarioEventPopupViewModel>(gameViewModel.TopScreen);
 
@@ -1036,7 +1036,7 @@ public sealed class WorldScreenViewModelTests
             popup.Messages,
             Is.EqualTo(new ScenarioEventPopupMessageViewModel[]
             {
-                new(new ScenarioEventPopupMessage([new ScenarioTextSpan("Welcome.", ScenarioTextSpanType.Text)], "name", new AssetSpriteKey.UnitEventPortrait(ScenarioEventPortraitId.Unit(leader.Id)) { ModId = null }, IsPortraitLeft: false))
+                new(new ScenarioEventPopupMessage([new ScenarioTextSpan("Welcome.", ScenarioTextSpanType.Text)], "name", new AssetSpriteKey.UnitEventPortrait(ScenarioEventPortraitId.Unit(leader.Id)) { ModId = null }, IsPortraitLeft: false, Voice: new AssetSoundKey.ScenarioEventVoice(new ScenarioId("test-scenario"), new ScenarioTextId("Welcome.")) { ModId = null }))
             }));
 
         gameViewModel.CloseScreen(popup);
@@ -1091,7 +1091,7 @@ public sealed class WorldScreenViewModelTests
             popup.Messages,
             Is.EqualTo(new ScenarioEventPopupMessageViewModel[]
             {
-                new(new ScenarioEventPopupMessage([new ScenarioTextSpan("The elves speak.", ScenarioTextSpanType.Text)], string.Empty, new AssetSpriteKey.UnitEventPortrait(portraitId) { ModId = null }, IsPortraitLeft: true))
+                new(new ScenarioEventPopupMessage([new ScenarioTextSpan("The elves speak.", ScenarioTextSpanType.Text)], string.Empty, new AssetSpriteKey.UnitEventPortrait(portraitId) { ModId = null }, IsPortraitLeft: true, Voice: new AssetSoundKey.ScenarioEventVoice(new ScenarioId("test-scenario"), new ScenarioTextId("The elves speak.")) { ModId = null }))
             }));
     }
 
@@ -1176,7 +1176,7 @@ public sealed class WorldScreenViewModelTests
             popup.Messages,
             Is.EqualTo(new ScenarioEventPopupMessageViewModel[]
             {
-                new(new ScenarioEventPopupMessage([new ScenarioTextSpan("The dead walk again.", ScenarioTextSpanType.Text)], "", PortraitKey: null, IsPortraitLeft: true))
+                new(new ScenarioEventPopupMessage([new ScenarioTextSpan("The dead walk again.", ScenarioTextSpanType.Text)], "", PortraitKey: null, IsPortraitLeft: true, Voice: new AssetSoundKey.ScenarioEventVoice(new ScenarioId("test-scenario"), new ScenarioTextId("The dead walk again.")) { ModId = null }))
             }));
     }
 
@@ -1222,7 +1222,7 @@ public sealed class WorldScreenViewModelTests
             popup.Messages,
             Is.EqualTo(new ScenarioEventPopupMessageViewModel[]
             {
-                new(new ScenarioEventPopupMessage([new ScenarioTextSpan("The graves are empty.", ScenarioTextSpanType.Text)], "", PortraitKey: null, IsPortraitLeft: true))
+                new(new ScenarioEventPopupMessage([new ScenarioTextSpan("The graves are empty.", ScenarioTextSpanType.Text)], "", PortraitKey: null, IsPortraitLeft: true, Voice: new AssetSoundKey.ScenarioEventVoice(new ScenarioId("test-scenario"), new ScenarioTextId("The graves are empty.")) { ModId = null }))
             }));
     }
 
@@ -4489,7 +4489,7 @@ public sealed class WorldScreenViewModelTests
             popup.Messages,
             Is.EqualTo(new ScenarioEventPopupMessageViewModel[]
             {
-                new(new ScenarioEventPopupMessage([new ScenarioTextSpan("Greetings Milord!", ScenarioTextSpanType.Text)], "", PortraitKey: null, IsPortraitLeft: true))
+                new(new ScenarioEventPopupMessage([new ScenarioTextSpan("Greetings Milord!", ScenarioTextSpanType.Text)], "", PortraitKey: null, IsPortraitLeft: true, Voice: new AssetSoundKey.ScenarioEventVoice(new ScenarioId("test-scenario"), new ScenarioTextId("Greetings Milord!")) { ModId = null }))
             }));
     }
 
@@ -5252,7 +5252,8 @@ public sealed class WorldScreenViewModelTests
                 [new ScenarioTextSpan("Bethrezen is dead!", ScenarioTextSpanType.Text)],
                 "name",
                 new AssetSpriteKey.UnitEventPortrait(new ScenarioEventPortraitId("slayer")) { ModId = null },
-                IsPortraitLeft: true))
+                IsPortraitLeft: true,
+                Voice: new AssetSoundKey.ScenarioEventVoice(new ScenarioId("test-scenario"), new ScenarioTextId("Bethrezen is dead!")) { ModId = null }))
         ]));
 
         popup.CloseCommand.Execute(null);
@@ -6478,7 +6479,7 @@ public sealed class WorldScreenViewModelTests
             popup.Messages,
             Is.EqualTo(new ScenarioEventPopupMessageViewModel[]
             {
-                new(new ScenarioEventPopupMessage([new ScenarioTextSpan("The city has fallen.", ScenarioTextSpanType.Text)], "", PortraitKey: null, IsPortraitLeft: true))
+                new(new ScenarioEventPopupMessage([new ScenarioTextSpan("The city has fallen.", ScenarioTextSpanType.Text)], "", PortraitKey: null, IsPortraitLeft: true, Voice: new AssetSoundKey.ScenarioEventVoice(new ScenarioId("test-scenario"), new ScenarioTextId("The city has fallen.")) { ModId = null }))
             }));
         Assert.That(world.ObjectiveText, Is.EqualTo("Hold the pass."));
         Assert.That(world.IsObjectiveExpanded, Is.False);
@@ -6486,6 +6487,7 @@ public sealed class WorldScreenViewModelTests
         Assert.That(audioPlayer.Actions, Is.EqualTo([
             "Music:ambient-music/3,world-music/7,ambient-music/5,world-music/9,ambient-music/7,world-music/8,ambient-music/6,world-music/0,ambient-music/10,world-music/5,ambient-music/1,world-music/2,ambient-music/4,world-music/10,ambient-music/0,world-music/4,ambient-music/2,world-music/6,ambient-music/9,world-music/1,ambient-music/8,world-music/3",
             "Sound:turn-start",
+            "Voice:scenario-event-voice/test-scenario/the city has fallen.",
             "Sound:interface-open"
         ]));
 
@@ -6496,7 +6498,7 @@ public sealed class WorldScreenViewModelTests
         Assert.That(world.ObjectiveText, Is.EqualTo("Capture the city."));
         Assert.That(world.IsObjectiveExpanded, Is.True);
         Assert.That(changes, Is.EqualTo(["Capture the city."]));
-        Assert.That(audioPlayer.Actions, Is.Empty);
+        Assert.That(audioPlayer.Actions, Is.EqualTo(["Stop:scenario-event-voice/test-scenario/the city has fallen."]));
     }
 
     [Test]

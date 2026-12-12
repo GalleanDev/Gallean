@@ -31,6 +31,19 @@ public sealed class GameViewModelTests
         public override AssetSoundKey? OpenSound => openSound;
     }
 
+    private sealed class VoiceScreen(AssetSoundKey? initialVoice) : AbstractScreenViewModel
+    {
+        private AssetSoundKey? voice = initialVoice;
+
+        public override AssetSoundKey? Voice => voice;
+
+        public void SetVoice(AssetSoundKey? value)
+        {
+            voice = value;
+            OnPropertyChanged(nameof(Voice));
+        }
+    }
+
     private sealed class CoverScreen : AbstractScreenViewModel
     {
         private bool paintsOwnBackground;
@@ -1447,7 +1460,7 @@ public sealed class GameViewModelTests
 
         ScenarioEventPopupViewModel popup = Assert.IsOfType<ScenarioEventPopupViewModel>(gameViewModel.TopScreen);
         Assert.That(popup.Messages, Is.EqualTo([
-            new ScenarioEventPopupMessageViewModel(new ScenarioEventPopupMessage([new ScenarioTextSpan("Bethrezen is dead!", ScenarioTextSpanType.Text)], "", PortraitKey: null, IsPortraitLeft: true))
+            new ScenarioEventPopupMessageViewModel(new ScenarioEventPopupMessage([new ScenarioTextSpan("Bethrezen is dead!", ScenarioTextSpanType.Text)], "", PortraitKey: null, IsPortraitLeft: true, Voice: new AssetSoundKey.ScenarioEventVoice(new ScenarioId("test-scenario"), new ScenarioTextId("Bethrezen is dead!")) { ModId = null }))
         ]));
 
         popup.CloseCommand.Execute(null);
@@ -2892,6 +2905,34 @@ public sealed class GameViewModelTests
                 "Music:ambient-music/3,world-music/7,ambient-music/5,world-music/9,ambient-music/7,world-music/8,ambient-music/6,world-music/0,ambient-music/10,world-music/5,ambient-music/1,world-music/2,ambient-music/4,world-music/10,ambient-music/0,world-music/4,ambient-music/2,world-music/6,ambient-music/9,world-music/1,ambient-music/8,world-music/3 from track 0",
                 "Stop:ambient-music/3,world-music/7,ambient-music/5,world-music/9,ambient-music/7,world-music/8,ambient-music/6,world-music/0,ambient-music/10,world-music/5,ambient-music/1,world-music/2,ambient-music/4,world-music/10,ambient-music/0,world-music/4,ambient-music/2,world-music/6,ambient-music/9,world-music/1,ambient-music/8,world-music/3",
                 "Music:victory-music/test-scenario from track 0"
+            ]));
+    }
+
+    [Test]
+    public void ScreenVoiceTest()
+    {
+        TestAudioPlayer audioPlayer = new();
+        GameViewModel gameViewModel = new TestGameViewModelBuilder().WithAudioPlayer(audioPlayer).Build();
+        OpenSoundScreen root = new(null);
+        VoiceScreen popup = new(new AssetSoundKey.ScenarioEventVoice(new ScenarioId("S108SC0000"), new ScenarioTextId("S108EV0001:POPUP_TXT:0")) { ModId = null });
+
+        gameViewModel.ShowScreen(root);
+        gameViewModel.OpenScreen(popup);
+        popup.SetVoice(new AssetSoundKey.ScenarioEventVoice(new ScenarioId("S108SC0000"), new ScenarioTextId("S108EV0001:POPUP_TXT:1")) { ModId = null });
+        popup.SetVoice(null);
+        popup.SetVoice(new AssetSoundKey.ScenarioEventVoice(new ScenarioId("S108SC0000"), new ScenarioTextId("S108EV0001:POPUP_TXT:2")) { ModId = null });
+        gameViewModel.CloseScreen(popup);
+
+        Assert.That(
+            audioPlayer.Actions,
+            Is.EqualTo(
+            [
+                "Voice:scenario-event-voice/s108sc0000/s108ev0001:popup_txt:0",
+                "Stop:scenario-event-voice/s108sc0000/s108ev0001:popup_txt:0",
+                "Voice:scenario-event-voice/s108sc0000/s108ev0001:popup_txt:1",
+                "Stop:scenario-event-voice/s108sc0000/s108ev0001:popup_txt:1",
+                "Voice:scenario-event-voice/s108sc0000/s108ev0001:popup_txt:2",
+                "Stop:scenario-event-voice/s108sc0000/s108ev0001:popup_txt:2"
             ]));
     }
 }

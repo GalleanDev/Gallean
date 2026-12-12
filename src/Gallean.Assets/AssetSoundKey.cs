@@ -149,6 +149,24 @@ public closed record AssetSoundKey : AssetKey, IParsable<AssetSoundKey>
         }
     }
 
+    public sealed record ScenarioEventVoice(ScenarioId ScenarioId, ScenarioTextId TextId) : AssetSoundKey
+    {
+        internal const string Category = "scenario-event-voice";
+
+        protected override string NeutralId => $"{Category}/{Token(ScenarioId)}/{Token(TextId)}";
+
+        internal static ScenarioEventVoice? Parse(IReadOnlyList<string> tokens)
+        {
+            return tokens switch
+            {
+                [string scenarioId, string textId] => new ScenarioEventVoice(
+                    new ScenarioId(scenarioId),
+                    new ScenarioTextId(textId)) { ModId = null },
+                _ => null
+            };
+        }
+    }
+
     public sealed record InterfaceOpen : AssetSoundKey
     {
         internal const string Category = "interface-open";
@@ -674,6 +692,7 @@ public closed record AssetSoundKey : AssetKey, IParsable<AssetSoundKey>
             [VictoryMusic.Category] = VictoryMusic.Parse,
             [BriefingVoice.Category] = BriefingVoice.Parse,
             [VictoryVoice.Category] = VictoryVoice.Parse,
+            [ScenarioEventVoice.Category] = ScenarioEventVoice.Parse,
             [InterfaceOpen.Category] = _ => new InterfaceOpen { ModId = null },
             [Beep.Category] = _ => new Beep { ModId = null },
             [BookOpen.Category] = _ => new BookOpen { ModId = null },

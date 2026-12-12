@@ -15,6 +15,7 @@ internal abstract partial class AbstractScreenViewModel : ObservableObject, IDis
     public virtual ScreenMusic Music => ScreenMusic.Keep;
     public virtual AssetSoundKey? OpenSound => null;
     public virtual AssetSoundKey? CloseSound => null;
+    public virtual AssetSoundKey? Voice => null;
     public virtual bool PaintsOwnBackground => false;
     public virtual bool BlurBackdrop => false;
     public virtual bool CanContinue => false;

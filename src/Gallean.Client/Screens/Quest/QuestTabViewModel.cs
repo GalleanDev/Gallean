@@ -112,7 +112,12 @@ internal sealed partial class QuestTabViewModel : ManagementTabViewModel
                 messages = [];
             }
 
-            ScenarioEventPopupMessage message = ScenarioEventPopupMessage.Create(GameModel.Texts, GameModel.Definitions, formatter, scenarioMessage);
+            ScenarioEventPopupMessage message = ScenarioEventPopupMessage.Create(
+                GameModel.Texts,
+                GameModel.Definitions,
+                formatter,
+                GameModel.Scenario.Definition.Id,
+                scenarioMessage);
 
             messages.Add(new QuestMessageViewModel(message));
             previous = scenarioMessage;

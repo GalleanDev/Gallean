@@ -1408,6 +1408,7 @@ internal sealed partial class WorldScreenViewModel :
             WorldEventActionBuilder builder = new(
                 GameModel.Definitions,
                 GameModel.Texts,
+                GameModel.Scenario.Definition.Id,
                 random,
                 Snapshot,
                 GameModel.ActiveBattle,

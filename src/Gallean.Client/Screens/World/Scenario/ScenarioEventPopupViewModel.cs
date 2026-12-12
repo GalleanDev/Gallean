@@ -7,6 +7,7 @@ internal sealed class ScenarioEventPopupViewModel : AbstractLiveBackgroundScreen
 {
     private readonly ImmutableArray<ScenarioEventPopupMessage> messages;
     private readonly ModId? modId;
+    private AssetSoundKey? voice;
 
     public ScenarioEventPopupViewModel(ImmutableArray<ScenarioEventPopupMessage> messages, ModId? modId)
     {
@@ -22,6 +23,7 @@ internal sealed class ScenarioEventPopupViewModel : AbstractLiveBackgroundScreen
 
     public override TimeSpan RevealDuration => TimeSpan.FromMilliseconds(250);
     public override AssetSoundKey OpenSound => new AssetSoundKey.InterfaceOpen { ModId = modId };
+    public override AssetSoundKey? Voice => voice;
     public override bool CanContinue => true;
 
     protected override bool TryClose()
@@ -43,6 +45,8 @@ internal sealed class ScenarioEventPopupViewModel : AbstractLiveBackgroundScreen
     private void Reveal(ScenarioEventPopupMessage message)
     {
         Messages.Add(new ScenarioEventPopupMessageViewModel(message));
+        voice = message.Voice;
+        OnPropertyChanged(nameof(Voice));
 
         if (message.PortraitKey is { } portraitKey)
         {

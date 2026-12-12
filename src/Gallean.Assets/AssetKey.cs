@@ -94,6 +94,11 @@ public closed record AssetKey : IFormattable, IParsable<AssetKey>
         return scenarioId.Value.ToLowerInvariant();
     }
 
+    protected static string Token(ScenarioTextId textId)
+    {
+        return textId.Value.ToLowerInvariant();
+    }
+
     protected static string Token(UnitDefinitionId unitDefinitionId)
     {
         return unitDefinitionId.Value.ToLowerInvariant();

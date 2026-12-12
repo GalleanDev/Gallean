@@ -157,7 +157,8 @@ public sealed class VisualTests
             ],
             name.Text,
             new AssetSpriteKey.UnitEventPortrait(ScenarioEventPortraitId.Unit(unitId)) { ModId = null },
-            isPortraitLeft);
+            isPortraitLeft,
+            new AssetSoundKey.ScenarioEventVoice(new ScenarioId("test-scenario"), new ScenarioTextId(text)) { ModId = null });
     }
 
     private static async Task CaptureAsync(Window window)
@@ -1419,7 +1420,8 @@ public sealed class VisualTests
                 ],
                 "Lord",
                 lordFace,
-                IsPortraitLeft: true),
+                IsPortraitLeft: true,
+                Voice: new AssetSoundKey.ScenarioEventVoice(new ScenarioId("test-scenario"), new ScenarioTextId("Hearth's Grove")) { ModId = null }),
             MakeScenarioPopupMessage(gameModel, "The trees have already chosen their new master, elf.", undead, isPortraitLeft: false),
             new ScenarioEventPopupMessage(
                 [
@@ -1429,7 +1431,8 @@ public sealed class VisualTests
                 ],
                 "Lord",
                 lordFace,
-                IsPortraitLeft: true)
+                IsPortraitLeft: true,
+                Voice: new AssetSoundKey.ScenarioEventVoice(new ScenarioId("test-scenario"), new ScenarioTextId("Then the trees will burn with you, as ")) { ModId = null })
         ],
         modId: null);
 
@@ -1461,7 +1464,7 @@ public sealed class VisualTests
 
         ScenarioEventPopupViewModel popup = new(
         [
-            new ScenarioEventPopupMessage([new ScenarioTextSpan("THE SIEGE OF TEMPERANCE", ScenarioTextSpanType.Text)], "", null, true)
+            new ScenarioEventPopupMessage([new ScenarioTextSpan("THE SIEGE OF TEMPERANCE", ScenarioTextSpanType.Text)], "", null, true, new AssetSoundKey.ScenarioEventVoice(new ScenarioId("test-scenario"), new ScenarioTextId("THE SIEGE OF TEMPERANCE")) { ModId = null })
         ],
         modId: null);
 

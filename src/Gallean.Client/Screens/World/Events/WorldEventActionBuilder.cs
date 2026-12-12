@@ -9,6 +9,7 @@ namespace Gallean.Client;
 internal sealed class WorldEventActionBuilder(
     IGameDefinitionProvider definitions,
     IGameTextProvider texts,
+    ScenarioId scenarioId,
     IRandomProvider random,
     GameSnapshot snapshot,
     BattleModel? activeBattle,
@@ -254,7 +255,7 @@ internal sealed class WorldEventActionBuilder(
             ScenarioTextFormatter formatter = new(texts.Names);
             ImmutableArray<ScenarioEventPopupMessage> messages =
             [
-                .. scenarioPopup.Messages.Select(message => ScenarioEventPopupMessage.Create(texts, definitions, formatter, message))
+                .. scenarioPopup.Messages.Select(message => ScenarioEventPopupMessage.Create(texts, definitions, formatter, scenarioId, message))
             ];
 
             return new WorldEventAction.ScenarioPopup([], FocusPosition: null, messages);
