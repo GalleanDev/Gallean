@@ -1027,7 +1027,7 @@ public sealed class UnitStatsCalculatorTests
             .AddUnitModifier(leadershipLoss)
             .Build();
 
-        int leadership = UnitStatsCalculator.GetLeadership(definition, [UnitModifier.Permanent(leadershipLoss.Id)], definitions);
+        int leadership = UnitStatsCalculator.GetLeadership(definition, 1, [UnitModifier.Permanent(leadershipLoss.Id)], definitions);
 
         Assert.That(leadership, Is.EqualTo(1));
     }

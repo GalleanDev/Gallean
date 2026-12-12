@@ -209,7 +209,7 @@ public sealed class UnitStatsProvider(
     {
         BattleUnit unit = state.GetUnit(unitId);
 
-        return UnitStatsCalculator.GetLeadership(definitions.GetUnit(unit.DefinitionId), unit.Modifiers, definitions);
+        return UnitStatsCalculator.GetLeadership(definitions.GetUnit(unit.DefinitionId), unit.Level, unit.Modifiers, definitions);
     }
 
     public ImmutableArray<UnitWard> GetBattleUnitWards(BattleState state, BattleUnitId unitId)
@@ -254,7 +254,7 @@ public sealed class UnitStatsProvider(
 
     public int GetWorldUnitLeadership(WorldUnit unit)
     {
-        return UnitStatsCalculator.GetLeadership(definitions.GetUnit(unit.DefinitionId), unit.Modifiers, definitions);
+        return UnitStatsCalculator.GetLeadership(definitions.GetUnit(unit.DefinitionId), unit.Level, unit.Modifiers, definitions);
     }
 
     public ImmutableArray<UnitWard> GetWorldUnitWards(WorldUnit unit)
@@ -279,7 +279,7 @@ public sealed class UnitStatsProvider(
             {
                 return new StackStats(
                     UnitStatsCalculator.GetMaxMovementPoints(definition, unit.Level, unit.Modifiers, definitions, globals),
-                    UnitStatsCalculator.GetLeadership(definition, unit.Modifiers, definitions),
+                    UnitStatsCalculator.GetLeadership(definition, unit.Level, unit.Modifiers, definitions),
                     UnitStatsCalculator.GetVisionRadius(definition, unit.Modifiers, definitions, globals),
                     UnitStatsCalculator.GetNegotiate(definition, unit.Level, definitions));
             }

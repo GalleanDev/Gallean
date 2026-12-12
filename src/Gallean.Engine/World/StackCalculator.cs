@@ -59,7 +59,7 @@ internal static class StackCalculator
 
     private static int GetLeaderLeadership(WorldUnit leader, UnitDefinition definition, IGameDefinitionProvider definitions)
     {
-        int leadership = UnitStatsCalculator.GetLeadership(definition, leader.Modifiers, definitions);
+        int leadership = UnitStatsCalculator.GetLeadership(definition, leader.Level, leader.Modifiers, definitions);
 
         if (definition.IsLarge)
         {

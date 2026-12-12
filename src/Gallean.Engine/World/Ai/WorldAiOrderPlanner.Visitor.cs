@@ -225,7 +225,7 @@ internal partial class WorldAiOrderPlanner
 
             if (definition.Leadership is > 0)
             {
-                int leadership = UnitStatsCalculator.GetLeadership(definition, unit.Modifiers, Context.Engine.Definitions);
+                int leadership = UnitStatsCalculator.GetLeadership(definition, unit.Level, unit.Modifiers, Context.Engine.Definitions);
 
                 totalCapacity = Math.Min(leadership, GridPosition.Count);
             }

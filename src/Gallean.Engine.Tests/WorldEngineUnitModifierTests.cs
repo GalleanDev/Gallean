@@ -484,4 +484,93 @@ public sealed class WorldEngineUnitModifierTests
                 .Build()
         }));
     }
+
+    [Test]
+    public void ConditionalLeadershipModifierTest()
+    {
+        WorldMap map = TestHelpers.BuildMap([
+            "^^^^^^",
+            "^^^^^^",
+            "^^^^^^",
+            "^^^..."
+        ]);
+
+        UnitDefinition leaderDefinition = TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10) with
+        {
+            Category = UnitCategory.Leader,
+            LeaderCategory = UnitLeaderCategory.Fighter,
+            Leadership = 2,
+            Level = 3
+        };
+
+        UnitDefinition soldierDefinition = TestHelpers.SimpleUnitDefinition("soldier", maxHitpoints: 50, initiative: 40, damage: 5);
+
+        UnitModifierDefinition leadershipModifier = TestHelpers.SimpleModifier("leadership-modifier") with
+        {
+            ConditionalEffects =
+            [
+                new UnitModifierConditionalEffects(
+                    [new UnitModifierCondition.Level(UnitModifierCondition.ComparisonType.Greater, 2)],
+                    TestHelpers.SimpleModifierEffects() with { Leadership = new UnitStatModifier(1, 0) })
+            ]
+        };
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map);
+
+        WorldCityDefinition cityDefinition = TestHelpers.SimpleCityDefinition(
+            new WorldCityDefinitionId(WorldRace.Undead, 1),
+            WorldResourceSet.Empty);
+
+        WorldCity city = TestHelpers.SimpleCity(
+            new WorldFortificationId("city1"),
+            cityDefinition,
+            player.Id,
+            new WorldPosition(3, 3),
+            new UnitGrid<WorldUnit>.Builder()
+                .Place(TestHelpers.SimpleUnit(new WorldUnitId("soldier"), soldierDefinition), new GridPosition(0, 0), false)
+                .Place(TestHelpers.SimpleUnit(new WorldUnitId("soldier2"), soldierDefinition), new GridPosition(0, 1), false)
+                .Build());
+
+        WorldStack stack = TestHelpers.SimpleStack(
+            new WorldStackId("stack1"),
+            player.Id,
+            new WorldPosition(3, 3),
+            new UnitGrid<WorldUnit>.Builder()
+                .Place(TestHelpers.SimpleUnit(new WorldUnitId("leader"), leaderDefinition) with { Level = 3, Modifiers = [UnitModifier.Permanent(leadershipModifier.Id)] }, new GridPosition(0, 0), false)
+                .Place(TestHelpers.SimpleUnit(new WorldUnitId("soldier3"), soldierDefinition), new GridPosition(0, 1), false)
+                .Build(),
+            movementPoints: 20);
+
+        WorldEngine engine = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(leaderDefinition)
+            .WithDefinition(soldierDefinition)
+            .WithDefinition(leadershipModifier)
+            .WithDefinition(cityDefinition)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithCity(city)
+            .WithStack(stack)
+            .Build();
+
+        _ = engine.DispatchCommand(new WorldStartGameCommand());
+
+        engine.CheckCommand(
+            new WorldTransferUnitCommand(
+                new WorldUnitGroup.Fortification(city.Id),
+                new WorldUnitGroup.Stack(stack.Id),
+                new WorldUnitId("soldier"),
+                new GridPosition(0, 2)),
+            [
+                new WorldUnitTransferredEvent(new WorldUnitGroup.Fortification(city.Id), new WorldUnitGroup.Stack(stack.Id), new WorldUnitId("soldier"), new GridPosition(0, 2))
+            ]);
+
+        engine.CheckCommandError(
+            new WorldTransferUnitCommand(
+                new WorldUnitGroup.Fortification(city.Id),
+                new WorldUnitGroup.Stack(stack.Id),
+                new WorldUnitId("soldier2"),
+                new GridPosition(1, 0)),
+            WorldCommandError.LeadershipExceeded);
+    }
 }

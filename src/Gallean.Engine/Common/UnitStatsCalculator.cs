@@ -69,11 +69,12 @@ internal static class UnitStatsCalculator
 
     public static int GetLeadership(
         UnitDefinition definition,
+        int level,
         ImmutableArray<UnitModifier> modifiers,
         IGameDefinitionProvider definitions)
     {
-        ImmutableArray<UnitModifierDefinition> modifierDefinitions = [.. modifiers.Select(modifier => definitions.GetUnitModifier(modifier.DefinitionId))];
-        ImmutableArray<UnitStatModifier> leadershipModifiers = [.. modifierDefinitions.Select(modifierDefinition => modifierDefinition.Effects.Leadership)];
+        ImmutableArray<UnitModifierEffects> effects = UnitModifierCalculator.GetEffectsAtAnyHitpoints(modifiers, definition, level, definitions);
+        ImmutableArray<UnitStatModifier> leadershipModifiers = [.. effects.Select(modifierEffects => modifierEffects.Leadership)];
 
         return UnitStatModifierCalculator.ApplyStat(leadershipModifiers, definition.Leadership ?? 0, 1, GridPosition.Count, UnitModifierStackingType.Chain);
     }
