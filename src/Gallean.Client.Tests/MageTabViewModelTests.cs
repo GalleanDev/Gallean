@@ -281,7 +281,7 @@ public sealed class MageTabViewModelTests
                 AttackInfiniteChancePercent: 0,
                 AttacksTwice: null,
                 AttackProtectionPercent: 0,
-                IgnoresAttackProtection: false,
+                IgnoreAttackProtection: false,
                 CanBeIntimidated: false,
                 AttackStatusUnits: [],
                 AttackChancePickPercent: 0,

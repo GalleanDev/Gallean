@@ -199,7 +199,7 @@ internal static partial class ItemStatRowBuilder
             yield return CreateRow(IconMoniker.Armor, Tr("{0}% chance to cover the unit behind", $"{modifier.Effects.AttackProtectionPercent:+0;-0}"));
         }
 
-        if (modifier.Effects.IgnoresAttackProtection)
+        if (modifier.Effects.IgnoreAttackProtection)
         {
             yield return CreateRow(IconMoniker.Target, Tr("Attacks ignore cover"));
         }

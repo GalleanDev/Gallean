@@ -11,7 +11,7 @@ public sealed class BattleEngineAttackProtectionTests
         };
         UnitModifierDefinition piercing = TestHelpers.SimpleModifier("piercing") with
         {
-            Effects = TestHelpers.SimpleModifierEffects() with { IgnoresAttackProtection = true }
+            Effects = TestHelpers.SimpleModifierEffects() with { IgnoreAttackProtection = true }
         };
         UnitDefinition attackerDefinition = TestHelpers.SimpleUnitDefinition("attacker", maxHitpoints: 30, initiative: 50, damage: 4) with
         {
@@ -83,7 +83,7 @@ public sealed class BattleEngineAttackProtectionTests
         };
         UnitModifierDefinition piercing = TestHelpers.SimpleModifier("piercing") with
         {
-            Effects = TestHelpers.SimpleModifierEffects() with { IgnoresAttackProtection = true }
+            Effects = TestHelpers.SimpleModifierEffects() with { IgnoreAttackProtection = true }
         };
         UnitDefinition attackerDefinition = TestHelpers.SimpleUnitDefinition("attacker", maxHitpoints: 30, initiative: 50, damage: 4) with
         {
@@ -155,7 +155,7 @@ public sealed class BattleEngineAttackProtectionTests
         };
         UnitModifierDefinition piercing = TestHelpers.SimpleModifier("piercing") with
         {
-            Effects = TestHelpers.SimpleModifierEffects() with { IgnoresAttackProtection = true }
+            Effects = TestHelpers.SimpleModifierEffects() with { IgnoreAttackProtection = true }
         };
         UnitDefinition attackerDefinition = TestHelpers.SimpleUnitDefinition("attacker", maxHitpoints: 30, initiative: 50, damage: 4) with
         {
@@ -227,7 +227,7 @@ public sealed class BattleEngineAttackProtectionTests
         };
         UnitModifierDefinition piercing = TestHelpers.SimpleModifier("piercing") with
         {
-            Effects = TestHelpers.SimpleModifierEffects() with { IgnoresAttackProtection = true }
+            Effects = TestHelpers.SimpleModifierEffects() with { IgnoreAttackProtection = true }
         };
         UnitDefinition attackerDefinition = TestHelpers.SimpleUnitDefinition("attacker", maxHitpoints: 30, initiative: 50, damage: 4) with
         {

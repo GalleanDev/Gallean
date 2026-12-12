@@ -35,7 +35,7 @@ public sealed record UnitModifierEffects(
     int AttackInfiniteChancePercent,
     bool? AttacksTwice,
     int AttackProtectionPercent,
-    bool IgnoresAttackProtection,
+    bool IgnoreAttackProtection,
     bool CanBeIntimidated,
     ImmutableArray<UnitAttackStatusUnits> AttackStatusUnits,
     int AttackChancePickPercent,

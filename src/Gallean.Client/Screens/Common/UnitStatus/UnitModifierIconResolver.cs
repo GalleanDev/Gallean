@@ -94,7 +94,7 @@ internal static class UnitModifierIconResolver
         {
             return IconMoniker.Armor;
         }
-        else if (modifier.Effects.IgnoresAttackProtection)
+        else if (modifier.Effects.IgnoreAttackProtection)
         {
             return IconMoniker.Target;
         }

@@ -54,7 +54,7 @@ internal sealed class UnitModifierBuilder
                     AttackInfiniteChancePercent = effects.AttackInfiniteChancePercent + other.AttackInfiniteChancePercent,
                     AttacksTwice = other.AttacksTwice ?? effects.AttacksTwice,
                     AttackProtectionPercent = effects.AttackProtectionPercent + other.AttackProtectionPercent,
-                    IgnoresAttackProtection = effects.IgnoresAttackProtection || other.IgnoresAttackProtection,
+                    IgnoreAttackProtection = effects.IgnoreAttackProtection || other.IgnoreAttackProtection,
                     CanBeIntimidated = effects.CanBeIntimidated || other.CanBeIntimidated,
                     AttackStatusUnits = [.. effects.AttackStatusUnits, .. other.AttackStatusUnits],
                     AttackChancePickPercent = effects.AttackChancePickPercent + other.AttackChancePickPercent,

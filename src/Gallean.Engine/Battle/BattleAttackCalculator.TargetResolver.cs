@@ -46,7 +46,7 @@ internal static partial class BattleAttackCalculator
         public static BattleUnitId[] RollProtectorIds(IReadOnlyList<BattleUnitId> targetIds, Context context, IRandomProvider random)
         {
             ImmutableArray<UnitModifierEffects> attackerEffects = GetEffects(context.Attacker, context);
-            bool ignoresProtection = attackerEffects.Any(modifierEffects => modifierEffects.IgnoresAttackProtection);
+            bool ignoresProtection = attackerEffects.Any(modifierEffects => modifierEffects.IgnoreAttackProtection);
 
             if (!ignoresProtection)
             {
