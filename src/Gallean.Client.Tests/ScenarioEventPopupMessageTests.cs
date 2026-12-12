@@ -42,7 +42,7 @@ public sealed class ScenarioEventPopupMessageTests
     {
         Assert.That(
             Create("Tora'ach \n\"Hah! Mindless beast. You want food, do you?\"", portraitId: null, portraitName: null, names: []),
-            Is.EqualTo(new ScenarioEventPopupMessage([new ScenarioTextSpan("Hah! Mindless beast. You want food, do you?", ScenarioTextSpanType.Text)], "Tora'ach", PortraitKey: null, IsPortraitLeft: true, Voice: new AssetSoundKey.ScenarioEventVoice(new ScenarioId("test-scenario"), new ScenarioTextId("Tora'ach \n\"Hah! Mindless beast. You want food, do you?\"")) { ModId = null })));
+            Is.EqualTo(new ScenarioEventPopupMessage([new ScenarioTextSpan("Hah! Mindless beast. You want food, do you?", ScenarioTextSpanType.Text)], Emote: null, "Tora'ach", PortraitKey: null, IsPortraitLeft: true, Voice: new AssetSoundKey.ScenarioEventVoice(new ScenarioId("test-scenario"), new ScenarioTextId("Tora'ach \n\"Hah! Mindless beast. You want food, do you?\"")) { ModId = null })));
     }
 
     [Test]
@@ -50,7 +50,7 @@ public sealed class ScenarioEventPopupMessageTests
     {
         Assert.That(
             Create("Loremaster\r\"As you wish.\"", portraitId: null, portraitName: null, names: []),
-            Is.EqualTo(new ScenarioEventPopupMessage([new ScenarioTextSpan("As you wish.", ScenarioTextSpanType.Text)], "Loremaster", PortraitKey: null, IsPortraitLeft: true, Voice: new AssetSoundKey.ScenarioEventVoice(new ScenarioId("test-scenario"), new ScenarioTextId("Loremaster\r\"As you wish.\"")) { ModId = null })));
+            Is.EqualTo(new ScenarioEventPopupMessage([new ScenarioTextSpan("As you wish.", ScenarioTextSpanType.Text)], Emote: null, "Loremaster", PortraitKey: null, IsPortraitLeft: true, Voice: new AssetSoundKey.ScenarioEventVoice(new ScenarioId("test-scenario"), new ScenarioTextId("Loremaster\r\"As you wish.\"")) { ModId = null })));
     }
 
     [Test]
@@ -58,7 +58,7 @@ public sealed class ScenarioEventPopupMessageTests
     {
         Assert.That(
             Create("Scout \n\"They call themselves the \"Occultists\". They worship the Undead!\"", portraitId: null, portraitName: null, names: []),
-            Is.EqualTo(new ScenarioEventPopupMessage([new ScenarioTextSpan("They call themselves the \"Occultists\". They worship the Undead!", ScenarioTextSpanType.Text)], "Scout", PortraitKey: null, IsPortraitLeft: true, Voice: new AssetSoundKey.ScenarioEventVoice(new ScenarioId("test-scenario"), new ScenarioTextId("Scout \n\"They call themselves the \"Occultists\". They worship the Undead!\"")) { ModId = null })));
+            Is.EqualTo(new ScenarioEventPopupMessage([new ScenarioTextSpan("They call themselves the \"Occultists\". They worship the Undead!", ScenarioTextSpanType.Text)], Emote: null, "Scout", PortraitKey: null, IsPortraitLeft: true, Voice: new AssetSoundKey.ScenarioEventVoice(new ScenarioId("test-scenario"), new ScenarioTextId("Scout \n\"They call themselves the \"Occultists\". They worship the Undead!\"")) { ModId = null })));
     }
 
     [Test]
@@ -66,7 +66,7 @@ public sealed class ScenarioEventPopupMessageTests
     {
         Assert.That(
             Create("Ronon \n\"The information you seek is in this library.", portraitId: null, portraitName: null, names: []),
-            Is.EqualTo(new ScenarioEventPopupMessage([new ScenarioTextSpan("The information you seek is in this library.", ScenarioTextSpanType.Text)], "Ronon", PortraitKey: null, IsPortraitLeft: true, Voice: new AssetSoundKey.ScenarioEventVoice(new ScenarioId("test-scenario"), new ScenarioTextId("Ronon \n\"The information you seek is in this library.")) { ModId = null })));
+            Is.EqualTo(new ScenarioEventPopupMessage([new ScenarioTextSpan("The information you seek is in this library.", ScenarioTextSpanType.Text)], Emote: null, "Ronon", PortraitKey: null, IsPortraitLeft: true, Voice: new AssetSoundKey.ScenarioEventVoice(new ScenarioId("test-scenario"), new ScenarioTextId("Ronon \n\"The information you seek is in this library.")) { ModId = null })));
     }
 
     [Test]
@@ -74,7 +74,7 @@ public sealed class ScenarioEventPopupMessageTests
     {
         Assert.That(
             Create("\"The Orcs slaughtered the Humans who used to live here.\"", portraitId: null, portraitName: null, names: []),
-            Is.EqualTo(new ScenarioEventPopupMessage([new ScenarioTextSpan("The Orcs slaughtered the Humans who used to live here.", ScenarioTextSpanType.Text)], "", PortraitKey: null, IsPortraitLeft: true, Voice: new AssetSoundKey.ScenarioEventVoice(new ScenarioId("test-scenario"), new ScenarioTextId("\"The Orcs slaughtered the Humans who used to live here.\"")) { ModId = null })));
+            Is.EqualTo(new ScenarioEventPopupMessage([new ScenarioTextSpan("The Orcs slaughtered the Humans who used to live here.", ScenarioTextSpanType.Text)], Emote: null, "", PortraitKey: null, IsPortraitLeft: true, Voice: new AssetSoundKey.ScenarioEventVoice(new ScenarioId("test-scenario"), new ScenarioTextId("\"The Orcs slaughtered the Humans who used to live here.\"")) { ModId = null })));
     }
 
     [Test]
@@ -82,7 +82,7 @@ public sealed class ScenarioEventPopupMessageTests
     {
         Assert.That(
             Create("A Thug advances from the shadows. ", portraitId: null, portraitName: null, names: []),
-            Is.EqualTo(new ScenarioEventPopupMessage([new ScenarioTextSpan("A Thug advances from the shadows.", ScenarioTextSpanType.Text)], "", PortraitKey: null, IsPortraitLeft: true, Voice: new AssetSoundKey.ScenarioEventVoice(new ScenarioId("test-scenario"), new ScenarioTextId("A Thug advances from the shadows. ")) { ModId = null })));
+            Is.EqualTo(new ScenarioEventPopupMessage([new ScenarioTextSpan("A Thug advances from the shadows.", ScenarioTextSpanType.Text)], Emote: null, "", PortraitKey: null, IsPortraitLeft: true, Voice: new AssetSoundKey.ScenarioEventVoice(new ScenarioId("test-scenario"), new ScenarioTextId("A Thug advances from the shadows. ")) { ModId = null })));
     }
 
     [Test]
@@ -90,7 +90,7 @@ public sealed class ScenarioEventPopupMessageTests
     {
         Assert.That(
             Create("A phantom appears before you... \n \nSpecter \n \"All who enter shall feel her power.\"", portraitId: null, portraitName: null, names: []),
-            Is.EqualTo(new ScenarioEventPopupMessage([new ScenarioTextSpan("A phantom appears before you... \n \nSpecter \n \"All who enter shall feel her power.\"", ScenarioTextSpanType.Text)], "", PortraitKey: null, IsPortraitLeft: true, Voice: new AssetSoundKey.ScenarioEventVoice(new ScenarioId("test-scenario"), new ScenarioTextId("A phantom appears before you... \n \nSpecter \n \"All who enter shall feel her power.\"")) { ModId = null })));
+            Is.EqualTo(new ScenarioEventPopupMessage([new ScenarioTextSpan("A phantom appears before you... \n \nSpecter \n \"All who enter shall feel her power.\"", ScenarioTextSpanType.Text)], Emote: null, "", PortraitKey: null, IsPortraitLeft: true, Voice: new AssetSoundKey.ScenarioEventVoice(new ScenarioId("test-scenario"), new ScenarioTextId("A phantom appears before you... \n \nSpecter \n \"All who enter shall feel her power.\"")) { ModId = null })));
     }
 
     [Test]
@@ -98,7 +98,7 @@ public sealed class ScenarioEventPopupMessageTests
     {
         Assert.That(
             Create("\"Well met.\"", new ScenarioEventPortraitId("speaker"), portraitName: null, names: []),
-            Is.EqualTo(new ScenarioEventPopupMessage([new ScenarioTextSpan("Well met.", ScenarioTextSpanType.Text)], "name", new AssetSpriteKey.UnitEventPortrait(new ScenarioEventPortraitId("speaker")) { ModId = null }, IsPortraitLeft: true, Voice: new AssetSoundKey.ScenarioEventVoice(new ScenarioId("test-scenario"), new ScenarioTextId("\"Well met.\"")) { ModId = null })));
+            Is.EqualTo(new ScenarioEventPopupMessage([new ScenarioTextSpan("Well met.", ScenarioTextSpanType.Text)], Emote: null, "name", new AssetSpriteKey.UnitEventPortrait(new ScenarioEventPortraitId("speaker")) { ModId = null }, IsPortraitLeft: true, Voice: new AssetSoundKey.ScenarioEventVoice(new ScenarioId("test-scenario"), new ScenarioTextId("\"Well met.\"")) { ModId = null })));
     }
 
     [Test]
@@ -106,7 +106,7 @@ public sealed class ScenarioEventPopupMessageTests
     {
         Assert.That(
             Create("\"Well met.\"", new ScenarioEventPortraitId("FYRWENN"), portraitName: null, names: []),
-            Is.EqualTo(new ScenarioEventPopupMessage([new ScenarioTextSpan("Well met.", ScenarioTextSpanType.Text)], "", new AssetSpriteKey.UnitEventPortrait(new ScenarioEventPortraitId("FYRWENN")) { ModId = null }, IsPortraitLeft: true, Voice: new AssetSoundKey.ScenarioEventVoice(new ScenarioId("test-scenario"), new ScenarioTextId("\"Well met.\"")) { ModId = null })));
+            Is.EqualTo(new ScenarioEventPopupMessage([new ScenarioTextSpan("Well met.", ScenarioTextSpanType.Text)], Emote: null, "", new AssetSpriteKey.UnitEventPortrait(new ScenarioEventPortraitId("FYRWENN")) { ModId = null }, IsPortraitLeft: true, Voice: new AssetSoundKey.ScenarioEventVoice(new ScenarioId("test-scenario"), new ScenarioTextId("\"Well met.\"")) { ModId = null })));
     }
 
     [Test]
@@ -114,7 +114,7 @@ public sealed class ScenarioEventPopupMessageTests
     {
         Assert.That(
             Create("\"Well met.\"", new ScenarioEventPortraitId("speaker"), new LiteralUnitName("Konrad"), names: []),
-            Is.EqualTo(new ScenarioEventPopupMessage([new ScenarioTextSpan("Well met.", ScenarioTextSpanType.Text)], "Konrad", new AssetSpriteKey.UnitEventPortrait(new ScenarioEventPortraitId("speaker")) { ModId = null }, IsPortraitLeft: true, Voice: new AssetSoundKey.ScenarioEventVoice(new ScenarioId("test-scenario"), new ScenarioTextId("\"Well met.\"")) { ModId = null })));
+            Is.EqualTo(new ScenarioEventPopupMessage([new ScenarioTextSpan("Well met.", ScenarioTextSpanType.Text)], Emote: null, "Konrad", new AssetSpriteKey.UnitEventPortrait(new ScenarioEventPortraitId("speaker")) { ModId = null }, IsPortraitLeft: true, Voice: new AssetSoundKey.ScenarioEventVoice(new ScenarioId("test-scenario"), new ScenarioTextId("\"Well met.\"")) { ModId = null })));
     }
 
     [Test]
@@ -122,7 +122,7 @@ public sealed class ScenarioEventPopupMessageTests
     {
         Assert.That(
             Create("Scout \n\"Well met.\"", new ScenarioEventPortraitId("speaker"), new LiteralUnitName("Konrad"), names: []),
-            Is.EqualTo(new ScenarioEventPopupMessage([new ScenarioTextSpan("Well met.", ScenarioTextSpanType.Text)], "Scout", new AssetSpriteKey.UnitEventPortrait(new ScenarioEventPortraitId("speaker")) { ModId = null }, IsPortraitLeft: true, Voice: new AssetSoundKey.ScenarioEventVoice(new ScenarioId("test-scenario"), new ScenarioTextId("Scout \n\"Well met.\"")) { ModId = null })));
+            Is.EqualTo(new ScenarioEventPopupMessage([new ScenarioTextSpan("Well met.", ScenarioTextSpanType.Text)], Emote: null, "Scout", new AssetSpriteKey.UnitEventPortrait(new ScenarioEventPortraitId("speaker")) { ModId = null }, IsPortraitLeft: true, Voice: new AssetSoundKey.ScenarioEventVoice(new ScenarioId("test-scenario"), new ScenarioTextId("Scout \n\"Well met.\"")) { ModId = null })));
     }
 
     [Test]
@@ -148,6 +148,7 @@ public sealed class ScenarioEventPopupMessageTests
                     new ScenarioTextSpan("Empire", ScenarioTextSpanType.Faction),
                     new ScenarioTextSpan(" hears of it.", ScenarioTextSpanType.Text)
                 ],
+                Emote: null,
                 "Illumielle",
                 PortraitKey: null,
                 IsPortraitLeft: true,
@@ -173,6 +174,7 @@ public sealed class ScenarioEventPopupMessageTests
                     new ScenarioTextSpan("Lachla'an's Tomb", ScenarioTextSpanType.Place),
                     new ScenarioTextSpan(".", ScenarioTextSpanType.Text)
                 ],
+                Emote: null,
                 "",
                 PortraitKey: null,
                 IsPortraitLeft: true,
@@ -199,6 +201,7 @@ public sealed class ScenarioEventPopupMessageTests
                     new ScenarioTextSpan("Gallean", ScenarioTextSpanType.Character),
                     new ScenarioTextSpan("'s wrath.", ScenarioTextSpanType.Text)
                 ],
+                Emote: null,
                 "",
                 PortraitKey: null,
                 IsPortraitLeft: true,
@@ -225,6 +228,7 @@ public sealed class ScenarioEventPopupMessageTests
                     new ScenarioTextSpan("Lachla'an's tomb", ScenarioTextSpanType.Place),
                     new ScenarioTextSpan(", and the legions of the damned never sleep.", ScenarioTextSpanType.Text)
                 ],
+                Emote: null,
                 "",
                 PortraitKey: null,
                 IsPortraitLeft: true,
@@ -232,15 +236,13 @@ public sealed class ScenarioEventPopupMessageTests
     }
 
     [Test]
-    public void StageDirectionTest()
+    public void EmoteTest()
     {
         Assert.That(
             Create("Arkanis \n*spogląda w dal*\rMortis czuwa.", portraitId: null, portraitName: null, names: []),
             Is.EqualTo(new ScenarioEventPopupMessage(
-                [
-                    new ScenarioTextSpan("spogląda w dal\n", ScenarioTextSpanType.Direction),
-                    new ScenarioTextSpan("Mortis czuwa.", ScenarioTextSpanType.Text)
-                ],
+                [new ScenarioTextSpan("Mortis czuwa.", ScenarioTextSpanType.Text)],
+                "spogląda w dal",
                 "Arkanis",
                 PortraitKey: null,
                 IsPortraitLeft: true,

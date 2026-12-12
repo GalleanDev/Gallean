@@ -104,6 +104,15 @@
       <Setter Property="TextAlignment" Value="Right" />
     </Style>
 
+    <Style Selector="TextBlock.dialog-emote">
+      <Setter Property="Margin" Value="0,2,0,6" />
+      <Setter Property="FontStyle" Value="Italic" />
+      <Setter Property="Foreground" Value="{StaticResource ScenarioDialogHistoryTextBrush}" />
+    </Style>
+    <Style Selector="Grid.dialog-line.narration TextBlock.dialog-emote">
+      <Setter Property="TextAlignment" Value="Center" />
+    </Style>
+
     <Style Selector="TextBlock.dialog-text">
       <Setter Property="Foreground" Value="{StaticResource PrimaryTextBrush}" />
     </Style>
@@ -226,6 +235,9 @@
                                     <TextBlock Classes="caption dialog-speaker"
                                                Text="{Binding Message.PortraitName}"
                                                IsVisible="{Binding HasSpeaker}" />
+                                    <TextBlock Classes="prose dialog-emote"
+                                               Text="{Binding Message.Emote}"
+                                               IsVisible="{Binding Message.Emote, Converter={x:Static ObjectConverters.IsNotNull}}" />
                                     <TextBlock Classes="prose dialog-text"
                                                local:ScenarioText.Spans="{Binding Message.Spans}" />
                                   </StackPanel>

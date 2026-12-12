@@ -52,8 +52,7 @@ internal sealed partial class ScenarioText : AvaloniaObject
             ScenarioTextSpanType.Character => "character",
             ScenarioTextSpanType.Place => "place",
             ScenarioTextSpanType.Faction => "faction",
-            ScenarioTextSpanType.Item => "item",
-            ScenarioTextSpanType.Direction => "direction"
+            ScenarioTextSpanType.Item => "item"
         };
     }
 }

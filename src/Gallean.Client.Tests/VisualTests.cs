@@ -155,6 +155,7 @@ public sealed class VisualTests
             [
                 new ScenarioTextSpan(text, ScenarioTextSpanType.Text)
             ],
+            Emote: null,
             name.Text,
             new AssetSpriteKey.UnitEventPortrait(ScenarioEventPortraitId.Unit(unitId)) { ModId = null },
             isPortraitLeft,
@@ -1438,6 +1439,7 @@ public sealed class VisualTests
                     new ScenarioTextSpan("Hearth's Grove", ScenarioTextSpanType.Place),
                     new ScenarioTextSpan(" is silent tonight. Too silent for the season.", ScenarioTextSpanType.Text)
                 ],
+                Emote: null,
                 "Lord",
                 lordFace,
                 IsPortraitLeft: true,
@@ -1449,6 +1451,7 @@ public sealed class VisualTests
                     new ScenarioTextSpan("Lachla'an", ScenarioTextSpanType.Character),
                     new ScenarioTextSpan(" foretold.", ScenarioTextSpanType.Text)
                 ],
+                Emote: null,
                 "Lord",
                 lordFace,
                 IsPortraitLeft: true,
@@ -1484,7 +1487,7 @@ public sealed class VisualTests
 
         ScenarioEventPopupViewModel popup = new(
         [
-            new ScenarioEventPopupMessage([new ScenarioTextSpan("THE SIEGE OF TEMPERANCE", ScenarioTextSpanType.Text)], "", null, true, new AssetSoundKey.ScenarioEventVoice(new ScenarioId("test-scenario"), new ScenarioTextId("THE SIEGE OF TEMPERANCE")) { ModId = null })
+            new ScenarioEventPopupMessage([new ScenarioTextSpan("THE SIEGE OF TEMPERANCE", ScenarioTextSpanType.Text)], Emote: null, "", null, true, new AssetSoundKey.ScenarioEventVoice(new ScenarioId("test-scenario"), new ScenarioTextId("THE SIEGE OF TEMPERANCE")) { ModId = null })
         ],
         modId: null);
 

@@ -119,7 +119,9 @@
       <Setter Property="Foreground" Value="{StaticResource ScenarioDialogHistoryObjectBrush}" />
     </Style>
 
-    <Style Selector="TextBlock.dialog-text Run.direction">
+    <Style Selector="TextBlock.dialog-emote">
+      <Setter Property="Margin" Value="20,4,0,8" />
+      <Setter Property="FontStyle" Value="Italic" />
       <Setter Property="Foreground" Value="{StaticResource ScenarioDialogHistorySpeakerBrush}" />
     </Style>
 
@@ -141,7 +143,7 @@
       <Setter Property="Foreground" Value="{StaticResource ScenarioTextObjectBrush}" />
     </Style>
 
-    <Style Selector="ItemsControl.dialog-lines ContentPresenter:nth-last-child(1) TextBlock.dialog-text Run.direction">
+    <Style Selector="ItemsControl.dialog-lines ContentPresenter:nth-last-child(1) TextBlock.dialog-emote">
       <Setter Property="Foreground" Value="{StaticResource ScenarioDialogHistoryTextBrush}" />
     </Style>
 
@@ -166,6 +168,10 @@
     <Style Selector="StackPanel.narration > TextBlock">
       <Setter Property="Margin" Value="0" />
       <Setter Property="TextAlignment" Value="Center" />
+    </Style>
+
+    <Style Selector="StackPanel.narration > TextBlock.dialog-emote">
+      <Setter Property="Margin" Value="0,4,0,8" />
     </Style>
 
     <Style Selector="StackPanel.short-narration > TextBlock.dialog-text">
@@ -221,6 +227,13 @@
                                            Text="{Binding Message.PortraitName}"
                                            IsVisible="{Binding Message.PortraitName, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
                                            Reveal="{x:Static local:AnimatedTextReveal.FadeWords}"
+                                           GlowColor="{x:Static local:Theme+ScenarioDialog.OrnamentGlowColor}"
+                                           SmokeColor="{x:Static local:Theme+ScenarioDialog.HistorySpeakerColor}" />
+                  <local:AnimatedTextBlock Classes="prose dialog-emote"
+                                           Text="{Binding Message.Emote}"
+                                           IsVisible="{Binding Message.Emote, Converter={x:Static ObjectConverters.IsNotNull}}"
+                                           Reveal="{x:Static local:AnimatedTextReveal.FadeWords}"
+                                           RevealDelay="0:0:0.1"
                                            GlowColor="{x:Static local:Theme+ScenarioDialog.OrnamentGlowColor}"
                                            SmokeColor="{x:Static local:Theme+ScenarioDialog.HistorySpeakerColor}" />
                   <local:AnimatedTextBlock Classes="prose dialog-text"

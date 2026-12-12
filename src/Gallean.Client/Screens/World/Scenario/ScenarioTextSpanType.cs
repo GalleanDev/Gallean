@@ -6,6 +6,5 @@ internal enum ScenarioTextSpanType
     Character,
     Place,
     Faction,
-    Item,
-    Direction
+    Item
 }

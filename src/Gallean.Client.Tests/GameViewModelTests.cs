@@ -1460,7 +1460,7 @@ public sealed class GameViewModelTests
 
         ScenarioEventPopupViewModel popup = Assert.IsOfType<ScenarioEventPopupViewModel>(gameViewModel.TopScreen);
         Assert.That(popup.Messages, Is.EqualTo([
-            new ScenarioEventPopupMessageViewModel(new ScenarioEventPopupMessage([new ScenarioTextSpan("Bethrezen is dead!", ScenarioTextSpanType.Text)], "", PortraitKey: null, IsPortraitLeft: true, Voice: new AssetSoundKey.ScenarioEventVoice(new ScenarioId("test-scenario"), new ScenarioTextId("Bethrezen is dead!")) { ModId = null }))
+            new ScenarioEventPopupMessageViewModel(new ScenarioEventPopupMessage([new ScenarioTextSpan("Bethrezen is dead!", ScenarioTextSpanType.Text)], Emote: null, "", PortraitKey: null, IsPortraitLeft: true, Voice: new AssetSoundKey.ScenarioEventVoice(new ScenarioId("test-scenario"), new ScenarioTextId("Bethrezen is dead!")) { ModId = null }))
         ]));
 
         popup.CloseCommand.Execute(null);

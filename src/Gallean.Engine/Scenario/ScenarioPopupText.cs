@@ -1,6 +1,6 @@
 namespace Gallean.Engine;
 
-public sealed partial record ScenarioPopupText(string? Speaker, string? Direction, string Speech)
+public sealed partial record ScenarioPopupText(string? Speaker, string? Emote, string Speech)
 {
     public static ScenarioPopupText Parse(string text)
     {

@@ -14,13 +14,13 @@ public sealed partial record ScenarioPopupText
         {
             if (Current.Type == TokenType.Quote)
             {
-                return new ScenarioPopupText(Speaker: null, Direction: null, ParseQuotedSpeech());
+                return new ScenarioPopupText(Speaker: null, Emote: null, ParseQuotedSpeech());
             }
-            else if (IsDirection())
+            else if (IsEmote())
             {
-                string? direction = ParseDirection();
+                string? emote = ParseEmote();
 
-                return new ScenarioPopupText(Speaker: null, direction, ParseSpeech());
+                return new ScenarioPopupText(Speaker: null, emote, ParseSpeech());
             }
             else if (IsSpeakerLine())
             {
@@ -28,23 +28,23 @@ public sealed partial record ScenarioPopupText
 
                 position++;
 
-                string? direction = ParseDirection();
+                string? emote = ParseEmote();
 
-                return new ScenarioPopupText(speaker, direction, ParseSpeech());
+                return new ScenarioPopupText(speaker, emote, ParseSpeech());
             }
             else if (IsSpeakerBeforeQuote())
             {
                 string speaker = ParseSpeaker(TokenType.Quote);
 
-                return new ScenarioPopupText(speaker, Direction: null, ParseQuotedSpeech());
+                return new ScenarioPopupText(speaker, Emote: null, ParseQuotedSpeech());
             }
             else
             {
-                return new ScenarioPopupText(Speaker: null, Direction: null, text);
+                return new ScenarioPopupText(Speaker: null, Emote: null, text);
             }
         }
 
-        private bool IsDirection()
+        private bool IsEmote()
         {
             if (Current.Type == TokenType.Asterisk)
             {
@@ -118,9 +118,9 @@ public sealed partial record ScenarioPopupText
             return text[start..end];
         }
 
-        private string? ParseDirection()
+        private string? ParseEmote()
         {
-            if (IsDirection())
+            if (IsEmote())
             {
                 Token openingAsterisk = Current;
 
