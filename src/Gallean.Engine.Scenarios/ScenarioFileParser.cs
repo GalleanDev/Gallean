@@ -1026,13 +1026,19 @@ internal sealed class ScenarioFileParser(ScenarioRecordReader reader, ScenarioFi
     private void ReadResourceMarketSite()
     {
         SiteData site = ReadSite();
+        bool custom = reader.ReadBool("CUSTOM");
 
-        reader.ReadBool("CUSTOM");
-        reader.ReadString("BANK");
-        reader.ReadInt("INF");
+        if (custom)
+        {
+            throw new InvalidDataException($"Site '{site.SiteId}' is not supported.");
+        }
+
+        string bank = reader.ReadString("BANK");
+        int infinite = reader.ReadInt("INF");
+
         ReadSiteVisitors();
 
-        sites.Add(CreateSite(site));
+        sites.Add(CreateSite(site) with { Bank = bank, Infinite = infinite });
     }
 
     private void ReadSpellEffects()

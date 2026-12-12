@@ -26,6 +26,8 @@ public static partial class Db
         [property: JsonPropertyName("BUY_WAND")] bool? BuyWand,
         [property: JsonPropertyName("BUY_VALUE")] bool? BuyValue,
         [property: JsonPropertyName("MISSION")] bool? Mission,
-        [property: JsonPropertyName("AIPRIORITY")] int AiPriority
+        [property: JsonPropertyName("AIPRIORITY")] int AiPriority,
+        [property: JsonPropertyName("BANK")] string? Bank = null,
+        [property: JsonPropertyName("INF")] int? Infinite = null
     );
 }

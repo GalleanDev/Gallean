@@ -118,7 +118,8 @@ internal sealed partial class WorldRenderComposer
                 WorldMerchantSite when site.Variant.Value == 0 => new AssetSoundKey.Ambient(AssetSoundKey.AmbientSoundType.Windmill) { ModId = modId },
                 WorldMerchantSite => null,
                 WorldMercenarySite => null,
-                WorldTrainerSite => null
+                WorldTrainerSite => null,
+                WorldMarketSite => null
             };
         }
     }

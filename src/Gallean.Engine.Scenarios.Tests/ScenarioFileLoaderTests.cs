@@ -1128,7 +1128,9 @@ public sealed class ScenarioFileLoaderTests
                 BuyWand: null,
                 BuyValue: null,
                 Mission: null,
-                AiPriority: 3)
+                AiPriority: 3,
+                Bank: "G0500:R0000:Y0000:E0000:W0100:B0000",
+                Infinite: 2)
         ]));
     }
 
@@ -2509,5 +2511,18 @@ public sealed class ScenarioFileLoaderTests
         Assert.That(
             () => ScenarioFileLoader.Load(stream, TestScenarios.Encoding),
             Throws.TypeOf<InvalidDataException>().With.Message.EqualTo(message));
+    }
+
+    [Test]
+    public void LoadCustomResourceMarketTest()
+    {
+        byte[] data = File.ReadAllBytes(TestScenarios.GreywaterCrossingPath);
+        data[55477] = 1;
+
+        using MemoryStream stream = new(data, writable: false);
+
+        Assert.That(
+            () => ScenarioFileLoader.Load(stream, TestScenarios.Encoding),
+            Throws.TypeOf<InvalidDataException>().With.Message.EqualTo("Site 'S417SI0004' is not supported."));
     }
 }

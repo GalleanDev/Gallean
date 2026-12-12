@@ -121,10 +121,10 @@ public sealed class GameLoaderTests
 
         Assert.That(
             $"{campaign.CustomScenarioId} | {campaign.Id} | {campaign.Name} | {campaign.PlayRace.Race} | {campaign.IsSkirmish}",
-            Is.EqualTo("c0d20b970c9606c338078e40bc9403902b08394516ce4f4c76284f93c9df3ad2 | C000CC0900 | The Greywater Chronicle | Undead | False"));
+            Is.EqualTo("e5bc0f28c999c93934e5db08a2da2e401763a1cc5f11f365f2a159fe94dd3726 | C000CC0900 | The Greywater Chronicle | Undead | False"));
         Assert.That(FormatScenarios(campaign.Scenarios), Is.EqualTo([
-            "c0d20b970c9606c338078e40bc9403902b08394516ce4f4c76284f93c9df3ad2 | S900SC0000 | Greywater Crossing | False | True",
-            "c0d20b970c9606c338078e40bc9403902b08394516ce4f4c76284f93c9df3ad2 | S901SC0000 | Greywater Siege | False | True"
+            "e5bc0f28c999c93934e5db08a2da2e401763a1cc5f11f365f2a159fe94dd3726 | S900SC0000 | Greywater Crossing | False | True",
+            "e5bc0f28c999c93934e5db08a2da2e401763a1cc5f11f365f2a159fe94dd3726 | S901SC0000 | Greywater Siege | False | True"
         ]));
         Assert.That(session.EngineContext.Scenario.Definition.NextScenarioId, Is.EqualTo(new ScenarioId("S901SC0000")));
         Assert.That(FormatPlayers(session.World.State), Is.EqualTo([

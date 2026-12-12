@@ -127,6 +127,7 @@ public sealed record GlobalVariables
     internal int LordWarriorRegeneration { get; init; } = 15;
     internal int LordWarriorSpellCastsPerTurn { get; init; } = 1;
     internal int LordWarriorSpellResearchLevelLimit { get; init; } = 4;
+    internal ImmutableArray<WorldResourceExchangeRate> MarketExchangeRates { get; init; } = [];
     internal int MaxArmor { get; init; } = 90;
     internal int MaxAttackAccuracy { get; init; } = 100;
     internal int MaxAttackDamage { get; init; } = 300;

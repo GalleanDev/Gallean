@@ -549,4 +549,100 @@ public sealed class ScenarioFileDatabaseLoaderTests
             () => ScenarioLoader.Load(globalDb, scenarioDb, campaignDb, new ScenarioId("S200SC0000"), definitions, new GlobalVariables()),
             Throws.TypeOf<InvalidDataException>().With.Message.EqualTo("Event condition 'S200EV0009' (OwningResource) is missing a required field."));
     }
+
+    [Test]
+    public void LoadSitesTest()
+    {
+        using FileStream stream = File.OpenRead(TestScenarios.GreywaterCrossingPath);
+
+        ScenarioFile file = ScenarioFileLoader.Load(stream, TestScenarios.Encoding, new Db.ScenarioId("S200SC0000"));
+
+        GlobalDatabase globalDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
+        CampaignDatabase campaignDb = CampaignDatabaseLoader.Load(GameDataCommon.Path);
+        ScenarioDatabase scenarioDb = ScenarioFileDatabaseLoader.Load([file.Tables]);
+        IGameDefinitionProvider definitions = new GameDefinitionProvider(globalDb, modId: null);
+        WorldState state = ScenarioLoader.Load(globalDb, scenarioDb, campaignDb, new ScenarioId("S200SC0000"), definitions, new GlobalVariables()).State;
+
+        WorldSite[] expectedSites =
+        [
+            new WorldMerchantSite(
+                new WorldSiteId("S200SI0000"),
+                new WorldFootprint(new WorldPosition(26, 20), 3, 3),
+                Variant: new WorldObjectVariant(0),
+                TitleTextId: new ScenarioTextId("S200SI0000:TXT_TITLE:0"),
+                GreetingTextId: new ScenarioTextId("S200SI0000:TXT_DESC:0"),
+                [
+                    new WorldMerchantItem(new ItemDefinitionId("G000IG0001"), 2),
+                    new WorldMerchantItem(new ItemDefinitionId("G000IG0005"), 5),
+                    new WorldMerchantItem(new ItemDefinitionId("G000IG5002"), 1)
+                ],
+                VisitorIds: [],
+                AiPriority: 3),
+            new WorldMageSite(
+                new WorldSiteId("S200SI0001"),
+                new WorldFootprint(new WorldPosition(6, 36), 3, 3),
+                Variant: new WorldObjectVariant(1),
+                TitleTextId: new ScenarioTextId("S200SI0001:TXT_TITLE:0"),
+                GreetingTextId: new ScenarioTextId("S200SI0001:TXT_DESC:0"),
+                [
+                    new WorldSpellDefinitionId("G000SS0001"),
+                    new WorldSpellDefinitionId("G000SS0007")
+                ],
+                VisitorIds: [],
+                AiPriority: 2),
+            new WorldTrainerSite(
+                new WorldSiteId("S200SI0002"),
+                new WorldFootprint(new WorldPosition(14, 6), 3, 3),
+                Variant: new WorldObjectVariant(2),
+                TitleTextId: new ScenarioTextId("S200SI0002:TXT_TITLE:0"),
+                GreetingTextId: new ScenarioTextId("S200SI0002:TXT_DESC:0"),
+                VisitorIds: [],
+                AiPriority: 3),
+            new WorldMercenarySite(
+                new WorldSiteId("S200SI0003"),
+                new WorldFootprint(new WorldPosition(38, 22), 3, 3),
+                Variant: new WorldObjectVariant(0),
+                TitleTextId: new ScenarioTextId("S200SI0003:TXT_TITLE:0"),
+                GreetingTextId: new ScenarioTextId("S200SI0003:TXT_DESC:0"),
+                [
+                    new WorldMercenaryUnit(new UnitDefinitionId("G000UU5003"), 1, IsUnique: false),
+                    new WorldMercenaryUnit(new UnitDefinitionId("G000UU5015"), 2, IsUnique: true)
+                ],
+                VisitorIds: [],
+                AiPriority: 3),
+            new WorldMarketSite(
+                new WorldSiteId("S200SI0004"),
+                new WorldFootprint(new WorldPosition(16, 40), 3, 3),
+                Variant: new WorldObjectVariant(0),
+                TitleTextId: new ScenarioTextId("S200SI0004:TXT_TITLE:0"),
+                GreetingTextId: new ScenarioTextId("S200SI0004:TXT_DESC:0"),
+                new WorldResourceSet(Gold: 500, DeathMana: 0, RuneMana: 100, LifeMana: 0, InfernalMana: 0, GroveMana: 0),
+                InfiniteResources: [WorldResourceType.InfernalMana],
+                VisitorIds: [],
+                AiPriority: 3)
+        ];
+
+        Assert.That(state.Sites.Values, Is.EqualTo(expectedSites));
+    }
+
+    [Test]
+    public void LoadUnknownInfiniteResourceTest()
+    {
+        using FileStream stream = File.OpenRead(TestScenarios.GreywaterCrossingPath);
+
+        ScenarioFile file = ScenarioFileLoader.Load(stream, TestScenarios.Encoding, new Db.ScenarioId("S200SC0000"));
+        ScenarioFileTables tables = file.Tables with
+        {
+            ScenarioSites = [.. file.Tables.ScenarioSites.Select(site => site with { Infinite = 64 })]
+        };
+
+        GlobalDatabase globalDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
+        CampaignDatabase campaignDb = CampaignDatabaseLoader.Load(GameDataCommon.Path);
+        ScenarioDatabase scenarioDb = ScenarioFileDatabaseLoader.Load([tables]);
+        IGameDefinitionProvider definitions = new GameDefinitionProvider(globalDb, modId: null);
+
+        Assert.That(
+            () => ScenarioLoader.Load(globalDb, scenarioDb, campaignDb, new ScenarioId("S200SC0000"), definitions, new GlobalVariables()),
+            Throws.TypeOf<InvalidDataException>().With.Message.EqualTo("Unexpected data in site 'S200SI0004'."));
+    }
 }

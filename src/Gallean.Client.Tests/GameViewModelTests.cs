@@ -2563,7 +2563,7 @@ public sealed class GameViewModelTests
 
         Assert.That(
             $"{saved.Metadata.Name} | {saved.Metadata.ScenarioId} | {saved.Metadata.ScenarioName} | {saved.Metadata.CustomScenarioId}",
-            Is.EqualTo("My save | S900SC0000 | Greywater Crossing | 9075635ff584da78ed8209bdd79132092ac2931a05b39c2013c5aff712c3d5dd"));
+            Is.EqualTo("My save | S900SC0000 | Greywater Crossing | 943912717d61eb12593cb141b4669a3ba5aa6c414e6c3dbb5e65e6fa01441ca0"));
     }
 
     [Test]
@@ -2590,7 +2590,7 @@ public sealed class GameViewModelTests
             10,
             new DateTimeOffset(2026, 1, 2, 3, 4, 5, TimeSpan.Zero),
             "0.1.0+2d40300",
-            "9075635ff584da78ed8209bdd79132092ac2931a05b39c2013c5aff712c3d5dd");
+            "943912717d61eb12593cb141b4669a3ba5aa6c414e6c3dbb5e65e6fa01441ca0");
 
         await customScenarioStore.SaveAsync(customScenario);
         await saveStore.SaveAsync(new GameSaveId(1), metadata, savedState);
@@ -2612,7 +2612,7 @@ public sealed class GameViewModelTests
         world.CompleteGameStart();
 
         Assert.That(world.GameModel.ScenarioId, Is.EqualTo("S900SC0000"));
-        Assert.That(world.GameModel.CustomScenarioId, Is.EqualTo(new CustomScenarioId("9075635ff584da78ed8209bdd79132092ac2931a05b39c2013c5aff712c3d5dd")));
+        Assert.That(world.GameModel.CustomScenarioId, Is.EqualTo(new CustomScenarioId("943912717d61eb12593cb141b4669a3ba5aa6c414e6c3dbb5e65e6fa01441ca0")));
         Assert.That(world.GameModel.Snapshot, Is.EqualTo(
             new GameSnapshot(savedState, BattleState: null, ActiveActions: 0, ViewPlayerId: new WorldPlayerId(2))));
     }
@@ -2636,7 +2636,7 @@ public sealed class GameViewModelTests
             1,
             new DateTimeOffset(2026, 1, 2, 3, 4, 5, TimeSpan.Zero),
             "0.1.0+2d40300",
-            "9075635ff584da78ed8209bdd79132092ac2931a05b39c2013c5aff712c3d5dd");
+            "943912717d61eb12593cb141b4669a3ba5aa6c414e6c3dbb5e65e6fa01441ca0");
 
         await saveStore.SaveAsync(new GameSaveId(1), metadata, session.World.State);
 
@@ -2742,7 +2742,7 @@ public sealed class GameViewModelTests
             9,
             new DateTimeOffset(2026, 1, 2, 3, 4, 5, TimeSpan.Zero),
             "0.1.0+2d40300",
-            "c0d20b970c9606c338078e40bc9403902b08394516ce4f4c76284f93c9df3ad2");
+            "e5bc0f28c999c93934e5db08a2da2e401763a1cc5f11f365f2a159fe94dd3726");
 
         await customScenarioStore.SaveAsync(customScenario);
         await saveStore.SaveAsync(new GameSaveId(1), metadata, savedState);
@@ -2773,7 +2773,7 @@ public sealed class GameViewModelTests
         GameSnapshot snapshot = nextWorld.GameModel.Snapshot;
 
         Assert.That(nextWorld.GameModel.ScenarioId, Is.EqualTo("S901SC0000"));
-        Assert.That(nextWorld.GameModel.CustomScenarioId, Is.EqualTo(new CustomScenarioId("c0d20b970c9606c338078e40bc9403902b08394516ce4f4c76284f93c9df3ad2")));
+        Assert.That(nextWorld.GameModel.CustomScenarioId, Is.EqualTo(new CustomScenarioId("e5bc0f28c999c93934e5db08a2da2e401763a1cc5f11f365f2a159fe94dd3726")));
         Assert.That(snapshot.ViewPlayerId, Is.EqualTo(new WorldPlayerId(3)));
     }
 

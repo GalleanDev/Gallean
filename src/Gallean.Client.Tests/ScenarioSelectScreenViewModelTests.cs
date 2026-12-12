@@ -209,7 +209,7 @@ public sealed class ScenarioSelectScreenViewModelTests
         ScenarioSelectScreenViewModel viewModel = Assert.IsOfType<ScenarioSelectScreenViewModel>(gameViewModel.RootScreen);
 
         Assert.That(FormatCustomScenarios(viewModel.Scenarios), Is.EqualTo([
-            "Greywater Crossing | S900SC0000 | Gallean Contributors | 9075635ff584da78ed8209bdd79132092ac2931a05b39c2013c5aff712c3d5dd"
+            "Greywater Crossing | S900SC0000 | Gallean Contributors | 943912717d61eb12593cb141b4669a3ba5aa6c414e6c3dbb5e65e6fa01441ca0"
         ]));
     }
 
@@ -234,16 +234,16 @@ public sealed class ScenarioSelectScreenViewModelTests
         GameScenario selected = Assert.NotNull(viewModel.SelectedScenario);
 
         Assert.That(FormatCustomScenarios(viewModel.Scenarios), Is.EqualTo([
-            "Greywater Crossing | S900SC0000 | Gallean Contributors | 9075635ff584da78ed8209bdd79132092ac2931a05b39c2013c5aff712c3d5dd"
+            "Greywater Crossing | S900SC0000 | Gallean Contributors | 943912717d61eb12593cb141b4669a3ba5aa6c414e6c3dbb5e65e6fa01441ca0"
         ]));
         Assert.That(FormatCustomScenarios([selected]), Is.EqualTo([
-            "Greywater Crossing | S900SC0000 | Gallean Contributors | 9075635ff584da78ed8209bdd79132092ac2931a05b39c2013c5aff712c3d5dd"
+            "Greywater Crossing | S900SC0000 | Gallean Contributors | 943912717d61eb12593cb141b4669a3ba5aa6c414e6c3dbb5e65e6fa01441ca0"
         ]));
         Assert.That(viewModel.IsCustomScenarioSelected, Is.True);
         Assert.That(gameViewModel.Screens, Is.EqualTo([viewModel]));
         Assert.That(sb.GetTree(), Is.EquivalentTo([
             "scenarios/",
-            "scenarios/9075635ff584da78ed8209bdd79132092ac2931a05b39c2013c5aff712c3d5dd.sg"
+            "scenarios/943912717d61eb12593cb141b4669a3ba5aa6c414e6c3dbb5e65e6fa01441ca0.sg"
         ]));
     }
 
@@ -265,7 +265,7 @@ public sealed class ScenarioSelectScreenViewModelTests
         ]);
 
         Assert.That(FormatCustomScenarios(viewModel.Scenarios), Is.EqualTo([
-            "Greywater Crossing | S900SC0000 | Gallean Contributors | 9075635ff584da78ed8209bdd79132092ac2931a05b39c2013c5aff712c3d5dd"
+            "Greywater Crossing | S900SC0000 | Gallean Contributors | 943912717d61eb12593cb141b4669a3ba5aa6c414e6c3dbb5e65e6fa01441ca0"
         ]));
     }
 
@@ -313,11 +313,11 @@ public sealed class ScenarioSelectScreenViewModelTests
         Assert.That(error.Message, Is.EqualTo("Failed to import Broken.sg.\nUnknown scenario file signature 'NOTASCENAR'."));
         Assert.That(gameViewModel.Screens, Is.EqualTo(new AbstractScreenViewModel[] { viewModel, error }));
         Assert.That(FormatCustomScenarios(viewModel.Scenarios), Is.EqualTo([
-            "Greywater Siege | S900SC0000 | Gallean Contributors | 55a0415124c32349cd2dbf6295214722b18fd129fd2dde43842130e2eb0ae01a"
+            "Greywater Siege | S900SC0000 | Gallean Contributors | 62c125338968a72c95bad755ad99c4b236435f407624434838f413764ca26eee"
         ]));
         Assert.That(sb.GetTree(), Is.EquivalentTo([
             "scenarios/",
-            "scenarios/55a0415124c32349cd2dbf6295214722b18fd129fd2dde43842130e2eb0ae01a.sg"
+            "scenarios/62c125338968a72c95bad755ad99c4b236435f407624434838f413764ca26eee.sg"
         ]));
     }
 
@@ -394,9 +394,9 @@ public sealed class ScenarioSelectScreenViewModelTests
         ScenarioSelectScreenViewModel viewModel = Assert.IsOfType<ScenarioSelectScreenViewModel>(gameViewModel.RootScreen);
 
         Assert.That(FormatCustomScenarios(modViewModel.Scenarios), Is.EqualTo([
-            "Greywater Crossing | S900SC0000 | Gallean Contributors | 9075635ff584da78ed8209bdd79132092ac2931a05b39c2013c5aff712c3d5dd"
+            "Greywater Crossing | S900SC0000 | Gallean Contributors | 943912717d61eb12593cb141b4669a3ba5aa6c414e6c3dbb5e65e6fa01441ca0"
         ]));
         Assert.That(FormatCustomScenarios(viewModel.Scenarios), Is.Empty);
-        Assert.That(File.Exists(sb.GetPath("scenarios/9075635ff584da78ed8209bdd79132092ac2931a05b39c2013c5aff712c3d5dd#nevendaar.sg")), Is.True);
+        Assert.That(File.Exists(sb.GetPath("scenarios/943912717d61eb12593cb141b4669a3ba5aa6c414e6c3dbb5e65e6fa01441ca0#nevendaar.sg")), Is.True);
     }
 }

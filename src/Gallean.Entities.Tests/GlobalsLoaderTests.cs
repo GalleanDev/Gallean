@@ -27,4 +27,23 @@ public sealed class GlobalsLoaderTests
 
         Assert.That(globals, Is.EqualTo(new Db.Globals(MaxArmor: 95, MaxLeaderAbilities: 20)));
     }
+
+    [Test]
+    public void MarketExchangeRatesTest()
+    {
+        using Sandbox sb = Sandbox.Create();
+
+        sb.CreateDirectory("Data/Mods/nevendaar");
+        sb.WriteTextFile(
+            "Data/Mods/nevendaar/Globals.json",
+            """{"MarketExchangeRates":[{"PlayerResource":"Gold","PlayerAmount":75,"MarketResource":"Yellow","MarketAmount":25},{"PlayerResource":"White","PlayerAmount":25,"MarketResource":"Gold","MarketAmount":30}]}""");
+        ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"));
+
+        Db.Globals globals = GlobalsLoader.Load(sb.GetPath("Data.galleandata"), new Db.ModId("nevendaar"));
+
+        Assert.That(Assert.NotNull(globals.MarketExchangeRates), Is.EqualTo([
+            new Db.GlobalsResourceExchangeRate(Db.ResourceType.Gold, 75, Db.ResourceType.Yellow, 25),
+            new Db.GlobalsResourceExchangeRate(Db.ResourceType.White, 25, Db.ResourceType.Gold, 30)
+        ]));
+    }
 }

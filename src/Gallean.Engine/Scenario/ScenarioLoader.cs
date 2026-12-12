@@ -11,6 +11,16 @@ public static class ScenarioLoader
     private const int ChanceLimit = 100;
     private const int TextSequenceZero = 0;
 
+    private static readonly ImmutableArray<WorldResourceType> ResourceTypesByBit =
+    [
+        WorldResourceType.LifeMana,
+        WorldResourceType.InfernalMana,
+        WorldResourceType.RuneMana,
+        WorldResourceType.DeathMana,
+        WorldResourceType.GroveMana,
+        WorldResourceType.Gold
+    ];
+
     public static IReadOnlyList<ScenarioCampaign> EnumerateCampaigns(
         IGlobalDatabaseIndex globalDb,
         IScenarioDatabaseIndex scenarioDb,
@@ -2459,6 +2469,19 @@ public static class ScenarioLoader
                 VisitorIds: [],
                 site.AiPriority);
         }
+        else if (site.Bank is not null)
+        {
+            return new WorldMarketSite(
+                siteId,
+                footprint,
+                new WorldObjectVariant(site.ImageIso),
+                titleTextId,
+                greetingTextId,
+                MapResourceSet(Db.ResourceSet.Parse(site.Bank)),
+                MapMarketInfiniteResources(site),
+                VisitorIds: [],
+                site.AiPriority);
+        }
         else
         {
             return new WorldTrainerSite(
@@ -2470,6 +2493,33 @@ public static class ScenarioLoader
                 VisitorIds: [],
                 site.AiPriority);
         }
+    }
+
+    private static ImmutableSortedSet<WorldResourceType> MapMarketInfiniteResources(Db.ScenarioSite site)
+    {
+        if (site.Infinite is null)
+        {
+            throw new InvalidDataException($"Site '{site.SiteId}' is missing a required field.");
+        }
+
+        int mask = site.Infinite.Value;
+
+        if (mask < 0 || mask >> ResourceTypesByBit.Length != 0)
+        {
+            throw new InvalidDataException($"Unexpected data in site '{site.SiteId}'.");
+        }
+
+        ImmutableSortedSet<WorldResourceType>.Builder result = ImmutableSortedSet.CreateBuilder<WorldResourceType>();
+
+        for (int bit = 0; bit < ResourceTypesByBit.Length; bit++)
+        {
+            if ((mask & (1 << bit)) != 0)
+            {
+                result.Add(ResourceTypesByBit[bit]);
+            }
+        }
+
+        return result.ToImmutable();
     }
 
     private static WorldAiAttitudeType MapAiAttitude(Db.AiAttitudeType attitude)

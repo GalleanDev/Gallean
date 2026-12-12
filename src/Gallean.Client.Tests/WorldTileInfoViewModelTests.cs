@@ -236,6 +236,34 @@ public sealed class WorldTileInfoViewModelTests
     }
 
     [Test]
+    public void MarketSiteTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(4, 3);
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Human, map);
+
+        (GameSession session, IEngineContext engine) = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithSite(new WorldMarketSite(
+                Id: new WorldSiteId("site"),
+                Footprint: new WorldFootprint(new WorldPosition(0, 0), 3, 3),
+                Variant: new WorldObjectVariant(0),
+                TitleTextId: new ScenarioTextId("Title"),
+                GreetingTextId: new ScenarioTextId("Greeting"),
+                Resources: new WorldResourceSet(500, 0, 0, 100, 0, 0),
+                InfiniteResources: [],
+                VisitorIds: [],
+                AiPriority: 1))
+            .BuildSession();
+
+        WorldTileInfoViewModel info = CreateInfo(session, engine, new WorldPosition(1, 1));
+
+        Assert.That(FormatTileInfo(info), Is.EqualTo(["Title – Resource market", "Greeting"]));
+    }
+
+    [Test]
     public void ResourceNodesTest()
     {
         WorldMap map = TestHelpers.BuildMap([

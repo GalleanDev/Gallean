@@ -21,6 +21,7 @@ internal static class GlobalVariablesLoader
             DoppelgangerLevelInheritance = LoadLevelInheritance(globals.DoppelgangerLevelInheritance, original.DoppelgangerLevelInheritance),
             ExperienceBonusWeaponMaster = globals.ExperienceBonusWeaponMaster ?? original.ExperienceBonusWeaponMaster,
             KeepExperienceAfterUpgrade = globals.KeepExperienceAfterUpgrade ?? original.KeepExperienceAfterUpgrade,
+            MarketExchangeRates = LoadMarketExchangeRates(globals.MarketExchangeRates, original.MarketExchangeRates),
             MaxArmor = globals.MaxArmor ?? original.MaxArmor,
             MaxAttackDamage = globals.MaxAttackDamage ?? original.MaxAttackDamage,
             MaxLeaderAbilities = globals.MaxLeaderAbilities ?? original.MaxLeaderAbilities,
@@ -97,6 +98,44 @@ internal static class GlobalVariablesLoader
         {
             return original;
         }
+    }
+
+    private static ImmutableArray<WorldResourceExchangeRate> LoadMarketExchangeRates(
+        ImmutableArray<Db.GlobalsResourceExchangeRate>? value,
+        ImmutableArray<WorldResourceExchangeRate> original)
+    {
+        if (value is not null)
+        {
+            ImmutableArray<WorldResourceExchangeRate>.Builder rates = ImmutableArray.CreateBuilder<WorldResourceExchangeRate>();
+
+            foreach (Db.GlobalsResourceExchangeRate rate in value.Value)
+            {
+                rates.Add(new WorldResourceExchangeRate(
+                    ConvertResourceType(rate.PlayerResource),
+                    rate.PlayerAmount,
+                    ConvertResourceType(rate.MarketResource),
+                    rate.MarketAmount));
+            }
+
+            return rates.ToImmutable();
+        }
+        else
+        {
+            return original;
+        }
+    }
+
+    private static WorldResourceType ConvertResourceType(Db.ResourceType type)
+    {
+        return type switch
+        {
+            Db.ResourceType.Gold => WorldResourceType.Gold,
+            Db.ResourceType.Red => WorldResourceType.InfernalMana,
+            Db.ResourceType.Yellow => WorldResourceType.LifeMana,
+            Db.ResourceType.Orange => WorldResourceType.DeathMana,
+            Db.ResourceType.White => WorldResourceType.RuneMana,
+            Db.ResourceType.Blue => WorldResourceType.GroveMana
+        };
     }
 
     private static UnitModifierStacking LoadModifierStacking(Db.GlobalsModifierStacking? value, UnitModifierStacking original)

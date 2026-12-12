@@ -80,6 +80,12 @@ public sealed class GlobalVariablesLoaderTests
             ReduceLevelAttackerExperiencePercent: 40,
             ReduceLevelKeepTypeUnits: [new Db.Id("g000uu0042"), new Db.Id("g000uu0043")],
             ReduceLevelPerHitLimit: 41,
+            MarketExchangeRates:
+            [
+                new Db.GlobalsResourceExchangeRate(Db.ResourceType.Gold, 75, Db.ResourceType.Yellow, 25),
+                new Db.GlobalsResourceExchangeRate(Db.ResourceType.Red, 50, Db.ResourceType.Orange, 10),
+                new Db.GlobalsResourceExchangeRate(Db.ResourceType.White, 45, Db.ResourceType.Blue, 46)
+            ],
             RodCost: new Db.ResourceSet(26, 27, 28, 29, 30, 31),
             ShatterArmorPerHitLimit: 32,
             ShatterAttackCanMiss: true,
@@ -101,6 +107,7 @@ public sealed class GlobalVariablesLoaderTests
             DoppelgangerDefinitionLevelCategories = [],
             MaxCustomAttackDamageUnits = [],
             ReduceLevelKeepTypeUnits = [],
+            MarketExchangeRates = [],
             ScenarioKeyStacks = []
         };
 
@@ -176,5 +183,10 @@ public sealed class GlobalVariablesLoaderTests
             UnitCategory.Guardian
         ]));
         Assert.That(loaded.ReduceLevelKeepTypeUnits, Is.EqualTo([new UnitDefinitionId("G000UU0042"), new UnitDefinitionId("G000UU0043")]));
+        Assert.That(loaded.MarketExchangeRates, Is.EqualTo([
+            new WorldResourceExchangeRate(WorldResourceType.Gold, 75, WorldResourceType.LifeMana, 25),
+            new WorldResourceExchangeRate(WorldResourceType.InfernalMana, 50, WorldResourceType.DeathMana, 10),
+            new WorldResourceExchangeRate(WorldResourceType.RuneMana, 45, WorldResourceType.GroveMana, 46)
+        ]));
     }
 }

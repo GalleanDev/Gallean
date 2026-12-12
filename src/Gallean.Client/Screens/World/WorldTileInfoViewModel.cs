@@ -195,7 +195,8 @@ internal sealed record WorldTileInfoViewModel(
             WorldMerchantSite => Tr("Merchant"),
             WorldMageSite => Tr("Mage tower"),
             WorldMercenarySite => Tr("Mercenary camp"),
-            WorldTrainerSite => Tr("Trainer")
+            WorldTrainerSite => Tr("Trainer"),
+            WorldMarketSite => Tr("Resource market")
         };
     }
 

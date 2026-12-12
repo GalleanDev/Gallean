@@ -43,7 +43,8 @@ internal sealed class WorldAiThiefTargetInterestVisitor(WorldAiAttitudeDefinitio
             WorldMerchantSite => attitude.ThiefMerchantInterest,
             WorldMageSite => attitude.MageInterest,
             WorldMercenarySite => 0,
-            WorldTrainerSite => 0
+            WorldTrainerSite => 0,
+            WorldMarketSite => 0
         };
     }
 }

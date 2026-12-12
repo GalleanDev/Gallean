@@ -57,7 +57,8 @@ internal sealed partial class WorldRenderComposer
                 WorldMerchantSite => AssetAnimationKey.SiteType.Merchant,
                 WorldMageSite => AssetAnimationKey.SiteType.Mage,
                 WorldMercenarySite => AssetAnimationKey.SiteType.Mercenary,
-                WorldTrainerSite => AssetAnimationKey.SiteType.Trainer
+                WorldTrainerSite => AssetAnimationKey.SiteType.Trainer,
+                WorldMarketSite => AssetAnimationKey.SiteType.Merchant
             };
         }
     }

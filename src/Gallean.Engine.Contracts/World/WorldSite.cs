@@ -7,6 +7,7 @@ namespace Gallean.Engine.Contracts;
 [JsonDerivedType(typeof(WorldMageSite), "mage")]
 [JsonDerivedType(typeof(WorldMercenarySite), "mercenary")]
 [JsonDerivedType(typeof(WorldMerchantSite), "merchant")]
+[JsonDerivedType(typeof(WorldMarketSite), "market")]
 [JsonDerivedType(typeof(WorldTrainerSite), "trainer")]
 public closed record WorldSite(
     WorldSiteId Id,

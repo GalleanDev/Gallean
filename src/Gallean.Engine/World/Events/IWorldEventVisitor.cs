@@ -47,6 +47,7 @@ public interface IWorldEventVisitor<in TContext, out TResult>
     TResult Visit(WorldPlayerDefeatedEvent ev, TContext context);
     TResult Visit(WorldRelationChangedEvent ev, TContext context);
     TResult Visit(WorldResourcesCapturedEvent ev, TContext context);
+    TResult Visit(WorldResourcesExchangedEvent ev, TContext context);
     TResult Visit(WorldResourcesGivenEvent ev, TContext context);
     TResult Visit(WorldResourcesStolenEvent ev, TContext context);
     TResult Visit(WorldRodCreatedEvent ev, TContext context);

@@ -118,13 +118,19 @@ internal sealed partial class ManagementScreenViewModel : AbstractGameScreenView
 
             if (site is not null)
             {
-                tabs.Add(site switch
+                ManagementTabViewModel? siteTab = site switch
                 {
                     WorldMerchantSite => new MerchantTabViewModel(gameModel, gameViewModel, screen, site.Id, stackId),
                     WorldMageSite => new MageTabViewModel(gameModel, gameViewModel, screen, site.Id, stackId),
                     WorldMercenarySite => new MercenaryTabViewModel(gameModel, gameViewModel, screen, site.Id, stackId),
-                    WorldTrainerSite => new TrainerTabViewModel(gameModel, gameViewModel, screen, stackId)
-                });
+                    WorldTrainerSite => new TrainerTabViewModel(gameModel, gameViewModel, screen, stackId),
+                    WorldMarketSite => null
+                };
+
+                if (siteTab is not null)
+                {
+                    tabs.Add(siteTab);
+                }
             }
 
             tabs.Add(new MapStackTabViewModel(gameModel, gameViewModel, screen, stackId));

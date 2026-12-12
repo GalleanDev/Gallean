@@ -234,7 +234,7 @@ public sealed class CampaignSelectScreenViewModelTests
         CampaignSelectScreenViewModel viewModel = Assert.IsOfType<CampaignSelectScreenViewModel>(gameViewModel.RootScreen);
 
         Assert.That(FormatItems(viewModel.CustomCampaigns), Is.EqualTo([
-            "C000CC0900 Undead Hordes | The Greywater Chronicle | c0d20b970c9606c338078e40bc9403902b08394516ce4f4c76284f93c9df3ad2"
+            "C000CC0900 Undead Hordes | The Greywater Chronicle | e5bc0f28c999c93934e5db08a2da2e401763a1cc5f11f365f2a159fe94dd3726"
         ]));
         Assert.That(viewModel.IsCustomCampaignSelected, Is.False);
     }
@@ -259,20 +259,20 @@ public sealed class CampaignSelectScreenViewModelTests
         GameScenario firstScenario = Assert.NotNull(viewModel.FirstScenario);
 
         Assert.That(FormatItems(viewModel.CustomCampaigns), Is.EqualTo([
-            "C000CC0900 Undead Hordes | The Greywater Chronicle | c0d20b970c9606c338078e40bc9403902b08394516ce4f4c76284f93c9df3ad2"
+            "C000CC0900 Undead Hordes | The Greywater Chronicle | e5bc0f28c999c93934e5db08a2da2e401763a1cc5f11f365f2a159fe94dd3726"
         ]));
         Assert.That(FormatItems([selected]), Is.EqualTo([
-            "C000CC0900 Undead Hordes | The Greywater Chronicle | c0d20b970c9606c338078e40bc9403902b08394516ce4f4c76284f93c9df3ad2"
+            "C000CC0900 Undead Hordes | The Greywater Chronicle | e5bc0f28c999c93934e5db08a2da2e401763a1cc5f11f365f2a159fe94dd3726"
         ]));
         Assert.That(selected.PortraitKey, Is.EqualTo(new AssetSpriteKey.UnitPortrait(new UnitDefinitionId("G000UU0097")) { ModId = null }));
         Assert.That(
             $"{firstScenario.CustomScenarioId} | {firstScenario.Id} | {firstScenario.Name}",
-            Is.EqualTo("c0d20b970c9606c338078e40bc9403902b08394516ce4f4c76284f93c9df3ad2 | S900SC0000 | Greywater Crossing"));
+            Is.EqualTo("e5bc0f28c999c93934e5db08a2da2e401763a1cc5f11f365f2a159fe94dd3726 | S900SC0000 | Greywater Crossing"));
         Assert.That(viewModel.IsCustomCampaignSelected, Is.True);
         Assert.That(gameViewModel.Screens, Is.EqualTo([viewModel]));
         Assert.That(sb.GetTree(), Is.EquivalentTo([
             "scenarios/",
-            "scenarios/c0d20b970c9606c338078e40bc9403902b08394516ce4f4c76284f93c9df3ad2.csg"
+            "scenarios/e5bc0f28c999c93934e5db08a2da2e401763a1cc5f11f365f2a159fe94dd3726.csg"
         ]));
     }
 

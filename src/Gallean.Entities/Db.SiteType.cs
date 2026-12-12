@@ -7,6 +7,7 @@ public static partial class Db
         Merchant = 2,
         MageTower = 4,
         Mercenaries = 5,
-        Trainer = 6
+        Trainer = 6,
+        ResourceMarket = 7
     }
 }

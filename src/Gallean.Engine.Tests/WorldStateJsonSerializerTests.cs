@@ -134,6 +134,16 @@ public sealed class WorldStateJsonSerializerTests
                     [new WorldSpellDefinitionId("spell")],
                     VisitorIds: [],
                     AiPriority: 1))
+                .Add(new WorldSiteId("market"), new WorldMarketSite(
+                    new WorldSiteId("market"),
+                    new WorldFootprint(new WorldPosition(0, 2), 1, 1),
+                    new WorldObjectVariant(5),
+                    new ScenarioTextId("market-title"),
+                    new ScenarioTextId("market-greeting"),
+                    new WorldResourceSet(500, 0, 0, 100, 0, 0),
+                    InfiniteResources: [WorldResourceType.Gold, WorldResourceType.GroveMana],
+                    VisitorIds: [],
+                    AiPriority: 5))
                 .Add(new WorldSiteId("mercenary"), new WorldMercenarySite(
                     new WorldSiteId("mercenary"),
                     new WorldFootprint(new WorldPosition(1, 1), 1, 1),

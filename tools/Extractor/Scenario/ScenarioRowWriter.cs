@@ -478,6 +478,8 @@ internal static class ScenarioRowWriter
         WriteBoolean(writer, "BUY_WAND", row.BuyWand);
         WriteBoolean(writer, "BUY_VALUE", row.BuyValue);
         WriteBoolean(writer, "MISSION", row.Mission);
+        writer.WriteString("BANK", row.Bank);
+        WriteNumber(writer, "INF", row.Infinite);
         writer.WriteNumber("AIPRIORITY", row.AiPriority);
         writer.WriteEndObject();
     }
