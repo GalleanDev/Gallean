@@ -39,7 +39,7 @@ public sealed record BattleRetreatCommand(BattleUnitId UnitId) : IBattleCommand<
             return BattleCommandResult.Fail(BattleCommandError.UnitAlreadyRetreating);
         }
 
-        if (HasFastRetreat(unit, context))
+        if (HasFastRetreat(state, unit, context))
         {
             return BattleCommandResult.Success(
                 Empty.Value,
@@ -82,18 +82,45 @@ public sealed record BattleRetreatCommand(BattleUnitId UnitId) : IBattleCommand<
         };
     }
 
-    private static bool HasFastRetreat(BattleUnit unit, IEngineContext context)
+    private static bool HasFastRetreat(BattleState state, BattleUnit unit, IEngineContext context)
     {
+        UnitDefinition definition = context.Definitions.GetUnit(unit.DefinitionId);
+
+        bool isGranted = false;
         foreach (UnitModifier modifier in unit.Modifiers)
         {
-            UnitModifierDefinition definition = context.Definitions.GetUnitModifier(modifier.DefinitionId);
+            UnitModifierDefinition modifierDefinition = context.Definitions.GetUnitModifier(modifier.DefinitionId);
 
-            if (definition.Effects.FastRetreat)
+            if (modifierDefinition.Effects.FastRetreat)
             {
-                return true;
+                isGranted = true;
             }
         }
 
-        return false;
+        int aliveCount = 0;
+        foreach ((BattleUnit groupUnit, _) in state.GetGrid(unit.Side).GetUnits())
+        {
+            if (groupUnit.IsAlive)
+            {
+                aliveCount += 1;
+            }
+        }
+
+        if (!isGranted)
+        {
+            return false;
+        }
+        else if (context.Globals.AllowSingleUnitFastRetreat)
+        {
+            return true;
+        }
+        else if (definition.LeaderCategory == UnitLeaderCategory.Thief)
+        {
+            return true;
+        }
+        else
+        {
+            return aliveCount > 1;
+        }
     }
 }

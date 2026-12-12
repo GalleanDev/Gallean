@@ -49,6 +49,7 @@ public sealed record GlobalVariables
     internal int AiWeakenCastLimitHard { get; init; } = 2;
     internal int AiWeakenCastLimitVeryHard { get; init; } = 3;
     internal bool AllowRetreatedUnitsToUpgrade { get; init; } = false;
+    internal bool AllowSingleUnitFastRetreat { get; init; } = true;
     internal int BagRange { get; init; } = 1;
     internal int BattleDamageVariance { get; init; } = 6;
     internal int BattleInitiativeVariance { get; init; } = 10;

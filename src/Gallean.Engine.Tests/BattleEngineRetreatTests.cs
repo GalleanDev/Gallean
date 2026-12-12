@@ -531,4 +531,52 @@ public sealed class BattleEngineRetreatTests
             new BattleUnitExperienceGainedEvent(enemy.Id, 1)
         ]);
     }
+
+    [Test]
+    public void AllowSingleUnitFastRetreatTest()
+    {
+        UnitDefinition leaderDefinition = TestHelpers.SimpleLeaderDefinition(TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 5), movementPoints: 20, leadership: 2);
+        UnitDefinition companionDefinition = TestHelpers.SimpleUnitDefinition("companion", maxHitpoints: 100, initiative: 40, damage: 5);
+        UnitDefinition enemyDefinition = TestHelpers.SimpleUnitDefinition("enemy", maxHitpoints: 100, initiative: 30, damage: 20);
+
+        UnitModifierDefinition fastRetreatModifier = TestHelpers.SimpleModifier("fastretreat") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                FastRetreat = true
+            }
+        };
+
+        BattleUnit leader = new(new BattleUnitId(0), null, leaderDefinition.Id, BattleSide.Attacker, 100, 0, 0, 1, [UnitModifier.Permanent(fastRetreatModifier.Id)], [], null, [], null, false);
+        BattleUnit companion = TestHelpers.SimpleBattleUnit(new BattleUnitId(1), null, companionDefinition.Id, BattleSide.Attacker, hitpoints: 0);
+        BattleUnit enemy = TestHelpers.SimpleBattleUnit(new BattleUnitId(2), null, enemyDefinition.Id, BattleSide.Defender, hitpoints: 100);
+
+        BattleEngine engine = new TestBattleEngineBuilder()
+            .WithDefinition(leaderDefinition)
+            .WithDefinition(companionDefinition)
+            .WithDefinition(enemyDefinition)
+            .WithDefinition(fastRetreatModifier)
+            .WithGlobals(new GlobalVariables { BattleInitiativeVariance = 0, BattleDamageVariance = 0, AllowSingleUnitFastRetreat = false })
+            .WithAttacker(leader, GridPosition.BackBottom)
+            .WithAttacker(companion, GridPosition.FrontBottom)
+            .WithDefender(enemy, GridPosition.FrontBottom)
+            .Build();
+
+        engine.CheckCommand(new BattleRetreatCommand(leader.Id), [
+            new BattleUnitRetreatingEvent(leader.Id, 1),
+            new BattleUnitTurnEndingEvent(leader.Id),
+            new BattleUnitTurnEndedEvent(leader.Id),
+            new BattleUnitTurnStartedEvent(new BattleUnitTurn(enemy.Id, BattleUnitTurnType.Normal))
+        ]);
+
+        BattleState expected = engine.State
+                .WithUnit(leader with { StatusEffects = [new BattleRetreatStatusEffect(1)] })
+            with
+            {
+                CurrentUnitTurn = new BattleUnitTurn(enemy.Id, BattleUnitTurnType.Normal),
+                TurnQueue = []
+            };
+
+        Assert.That(engine.State, Is.EqualTo(expected));
+    }
 }

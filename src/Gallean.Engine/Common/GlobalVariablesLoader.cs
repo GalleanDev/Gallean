@@ -12,6 +12,7 @@ internal static class GlobalVariablesLoader
         {
             AiAccuracyBonusType = LoadAiAccuracyBonusType(globals.AiAccuracyBonusType, original.AiAccuracyBonusType),
             AllowRetreatedUnitsToUpgrade = globals.AllowRetreatedUnitsToUpgrade ?? original.AllowRetreatedUnitsToUpgrade,
+            AllowSingleUnitFastRetreat = globals.AllowSingleUnitFastRetreat ?? original.AllowSingleUnitFastRetreat,
             BattleItemAllowedTransformTypes = LoadBattleItemAllowedTransformTypes(globals.BattleItemAllowedTransformTypes, original.BattleItemAllowedTransformTypes),
             BribeCostMultiplier = globals.BribeCostMultiplier ?? original.BribeCostMultiplier,
             CapitalCaptureSpellChance = globals.CapitalCaptureSpellChance ?? original.CapitalCaptureSpellChance,

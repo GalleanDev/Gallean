@@ -28,6 +28,7 @@ public sealed class GlobalVariablesLoaderTests
         Db.Globals source = new(
             AiAccuracyBonusType: Db.GlobalsAiAccuracyBonusType.Percent,
             AllowRetreatedUnitsToUpgrade: true,
+            AllowSingleUnitFastRetreat: false,
             BattleItemAllowedTransformTypes:
             [
                 Db.TransformType.Transform,
@@ -139,6 +140,7 @@ public sealed class GlobalVariablesLoaderTests
             ScenarioKeyStacks = [],
             AiAccuracyBonusType = AiAccuracyBonusType.Percent,
             AllowRetreatedUnitsToUpgrade = true,
+            AllowSingleUnitFastRetreat = false,
             BribeCostMultiplier = 1,
             CapitalCaptureSpellChance = 2,
             CapitalTerrainTilesPerTurn = 3,

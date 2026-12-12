@@ -7,6 +7,7 @@ public static partial class Db
     public record Globals(
         GlobalsAiAccuracyBonusType? AiAccuracyBonusType = null,
         bool? AllowRetreatedUnitsToUpgrade = null,
+        bool? AllowSingleUnitFastRetreat = null,
         ImmutableArray<TransformType>? BattleItemAllowedTransformTypes = null,
         int? BribeCostMultiplier = null,
         int? CapitalCaptureSpellChance = null,
