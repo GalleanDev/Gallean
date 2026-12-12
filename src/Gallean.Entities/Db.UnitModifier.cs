@@ -8,6 +8,6 @@ public static partial class Db
     public record UnitModifier(
         [property: DataKey, JsonPropertyName("MODIF_ID")] Id ModifierId,
         [property: JsonPropertyName("SOURCE")] AttackSourceType Source,
-        [property: JsonPropertyName("COMMENTS")] string Comments
+        [property: JsonPropertyName("COMMENTS")] string? Comments
     );
 }
