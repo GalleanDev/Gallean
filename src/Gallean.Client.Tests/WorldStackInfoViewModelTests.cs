@@ -238,9 +238,9 @@ public sealed class WorldStackInfoViewModelTests
 
         WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Human, map);
 
-        UnitModifierDefinition armor = TestHelpers.SimpleModifier("armor") with { Effects = TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(10, 0) } };
-        UnitModifierDefinition swiftness = TestHelpers.SimpleModifier("swiftness") with { Effects = TestHelpers.SimpleModifierEffects() with { Initiative = new UnitStatModifier(0, 20) } };
-        UnitModifierDefinition curse = TestHelpers.SimpleModifier("curse") with { Effects = TestHelpers.SimpleModifierEffects() with { Damage = new UnitStatModifier(0, -20) } };
+        UnitModifierDefinition armor = TestHelpers.SimpleModifier("armor") with { Effects = TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(10, 0, 0) } };
+        UnitModifierDefinition swiftness = TestHelpers.SimpleModifier("swiftness") with { Effects = TestHelpers.SimpleModifierEffects() with { Initiative = new UnitStatModifier(0, 20, 0) } };
+        UnitModifierDefinition curse = TestHelpers.SimpleModifier("curse") with { Effects = TestHelpers.SimpleModifierEffects() with { Damage = new UnitStatModifier(0, -20, 0) } };
         UnitDefinition leaderDefinition = TestHelpers.SimpleLeaderDefinition(
                 TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
                 movementPoints: 20, leadership: 3) with

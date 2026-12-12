@@ -183,7 +183,7 @@ public sealed class BattleEngineSecondaryAttackTests
         {
             Effects = TestHelpers.SimpleModifierEffects() with
             {
-                Damage = new UnitStatModifier(0, 100)
+                Damage = new UnitStatModifier(0, 100, 0)
             }
         };
 

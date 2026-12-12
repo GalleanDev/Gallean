@@ -894,7 +894,7 @@ public sealed class WorldEngineAiAutoExperienceTests
         UnitModifierDefinition soldierModifier = TestHelpers.SimpleModifier("soldier-native");
         UnitModifierDefinition knightModifier = TestHelpers.SimpleModifier("knight-native") with
         {
-            Effects = TestHelpers.SimpleModifierEffects() with { Hitpoints = new UnitStatModifier(20, 0) }
+            Effects = TestHelpers.SimpleModifierEffects() with { Hitpoints = new UnitStatModifier(20, 0, 0) }
         };
         UnitModifierDefinition potionModifier = TestHelpers.SimpleModifier("potion");
 

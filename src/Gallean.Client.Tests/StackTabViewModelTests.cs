@@ -110,7 +110,7 @@ public sealed class StackTabViewModelTests
 
     private static UnitModifierDefinition WeaponModifier()
     {
-        return TestHelpers.SimpleModifier("weapon-mod") with { Effects = TestHelpers.SimpleModifierEffects() with { Damage = new UnitStatModifier(20, 0) } };
+        return TestHelpers.SimpleModifier("weapon-mod") with { Effects = TestHelpers.SimpleModifierEffects() with { Damage = new UnitStatModifier(20, 0, 0) } };
     }
 
     private static ItemDefinition Weapon(UnitModifierDefinitionId modifierId)
@@ -923,7 +923,7 @@ public sealed class StackTabViewModelTests
         WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Human, map);
 
         UnitModifierDefinition banner = TestHelpers.SimpleModifier("banner") with { Effects = TestHelpers.SimpleModifierEffects() with { LeaderAbilities = LeaderAbility.BannerUse } };
-        UnitModifierDefinition armor = TestHelpers.SimpleModifier("armor") with { Effects = TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(10, 0) } };
+        UnitModifierDefinition armor = TestHelpers.SimpleModifier("armor") with { Effects = TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(10, 0, 0) } };
         UnitDefinition leaderDefinition = TestHelpers.SimpleLeaderDefinition(
                 TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
                 movementPoints: 20, leadership: 3) with
@@ -2503,11 +2503,11 @@ public sealed class StackTabViewModelTests
         {
             Effects = TestHelpers.SimpleModifierEffects() with
             {
-                Hitpoints = new UnitStatModifier(20, 0),
-                Armor = new UnitStatModifier(15, 0),
-                Initiative = new UnitStatModifier(0, 10),
-                Damage = new UnitStatModifier(0, 50),
-                Accuracy = new UnitStatModifier(-10, 0)
+                Hitpoints = new UnitStatModifier(20, 0, 0),
+                Armor = new UnitStatModifier(15, 0, 0),
+                Initiative = new UnitStatModifier(0, 10, 0),
+                Damage = new UnitStatModifier(0, 50, 0),
+                Accuracy = new UnitStatModifier(-10, 0, 0)
             }
         };
         UnitDefinition leaderDefinition = TestHelpers.SimpleLeaderDefinition(
@@ -2598,7 +2598,7 @@ public sealed class StackTabViewModelTests
         {
             Effects = TestHelpers.SimpleModifierEffects() with
             {
-                Accuracy = new UnitStatModifier(-10, 0)
+                Accuracy = new UnitStatModifier(-10, 0, 0)
             }
         };
         UnitAttackDefinition secondaryAttack = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("paralyze"), initiative: 50, damage: 0, accuracy: 60, reach: UnitAttackReach.Adjacent) with { Type = UnitAttackType.Paralyze, Source = UnitAttackSource.Mind };
@@ -3007,12 +3007,12 @@ public sealed class StackTabViewModelTests
 
         WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Human, map);
 
-        UnitModifierDefinition leadership = TestHelpers.SimpleModifier("leadership") with { Effects = TestHelpers.SimpleModifierEffects() with { Leadership = new UnitStatModifier(1, 0) } };
-        UnitModifierDefinition moreLeadership = TestHelpers.SimpleModifier("more-leadership") with { Effects = TestHelpers.SimpleModifierEffects() with { Leadership = new UnitStatModifier(1, 0) } };
-        UnitModifierDefinition pathfinding = TestHelpers.SimpleModifier("pathfinding") with { Effects = TestHelpers.SimpleModifierEffects() with { MaxMovement = new UnitStatModifier(0, 20) } };
-        UnitModifierDefinition armor = TestHelpers.SimpleModifier("armor") with { Effects = TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(10, 0) } };
-        UnitModifierDefinition plate = TestHelpers.SimpleModifier("plate") with { Effects = TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(15, 0) } };
-        UnitModifierDefinition swiftness = TestHelpers.SimpleModifier("swiftness") with { Effects = TestHelpers.SimpleModifierEffects() with { Initiative = new UnitStatModifier(0, 20) } };
+        UnitModifierDefinition leadership = TestHelpers.SimpleModifier("leadership") with { Effects = TestHelpers.SimpleModifierEffects() with { Leadership = new UnitStatModifier(1, 0, 0) } };
+        UnitModifierDefinition moreLeadership = TestHelpers.SimpleModifier("more-leadership") with { Effects = TestHelpers.SimpleModifierEffects() with { Leadership = new UnitStatModifier(1, 0, 0) } };
+        UnitModifierDefinition pathfinding = TestHelpers.SimpleModifier("pathfinding") with { Effects = TestHelpers.SimpleModifierEffects() with { MaxMovement = new UnitStatModifier(0, 20, 0) } };
+        UnitModifierDefinition armor = TestHelpers.SimpleModifier("armor") with { Effects = TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(10, 0, 0) } };
+        UnitModifierDefinition plate = TestHelpers.SimpleModifier("plate") with { Effects = TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(15, 0, 0) } };
+        UnitModifierDefinition swiftness = TestHelpers.SimpleModifier("swiftness") with { Effects = TestHelpers.SimpleModifierEffects() with { Initiative = new UnitStatModifier(0, 20, 0) } };
         UnitDefinition leaderDefinition = TestHelpers.SimpleLeaderDefinition(
             TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
             movementPoints: 20, leadership: 3);
@@ -3604,11 +3604,11 @@ public sealed class StackTabViewModelTests
         {
             Effects = TestHelpers.SimpleModifierEffects() with
             {
-                Hitpoints = new UnitStatModifier(20, 0),
-                Armor = new UnitStatModifier(15, 0),
-                Initiative = new UnitStatModifier(0, 10),
-                Damage = new UnitStatModifier(0, 50),
-                Accuracy = new UnitStatModifier(-10, 0)
+                Hitpoints = new UnitStatModifier(20, 0, 0),
+                Armor = new UnitStatModifier(15, 0, 0),
+                Initiative = new UnitStatModifier(0, 10, 0),
+                Damage = new UnitStatModifier(0, 50, 0),
+                Accuracy = new UnitStatModifier(-10, 0, 0)
             }
         };
         UnitDefinition leaderDefinition = TestHelpers.SimpleLeaderDefinition(

@@ -922,7 +922,7 @@ public sealed class BattleEngineDoppelgangerAttackTests
         UnitModifierDefinition doppelgangerModifier = TestHelpers.SimpleModifier("doppelganger-native");
         UnitModifierDefinition knightModifier = TestHelpers.SimpleModifier("knight-native") with
         {
-            Effects = TestHelpers.SimpleModifierEffects() with { Hitpoints = new UnitStatModifier(30, 0) }
+            Effects = TestHelpers.SimpleModifierEffects() with { Hitpoints = new UnitStatModifier(30, 0, 0) }
         };
         UnitModifierDefinition potionModifier = TestHelpers.SimpleModifier("potion");
 

@@ -886,11 +886,11 @@ public sealed class BattleEngineTransformOtherAttackTests
     {
         UnitModifierDefinition defenderModifier = TestHelpers.SimpleModifier("defender-native") with
         {
-            Effects = TestHelpers.SimpleModifierEffects() with { Hitpoints = new UnitStatModifier(20, 0) }
+            Effects = TestHelpers.SimpleModifierEffects() with { Hitpoints = new UnitStatModifier(20, 0, 0) }
         };
         UnitModifierDefinition transformedModifier = TestHelpers.SimpleModifier("transformed-native") with
         {
-            Effects = TestHelpers.SimpleModifierEffects() with { Hitpoints = new UnitStatModifier(7, 0) }
+            Effects = TestHelpers.SimpleModifierEffects() with { Hitpoints = new UnitStatModifier(7, 0, 0) }
         };
         UnitModifierDefinition potionModifier = TestHelpers.SimpleModifier("potion");
 

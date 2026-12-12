@@ -230,11 +230,11 @@ public sealed class WorldBattleUnitUpgradeResolverTests
     {
         UnitModifierDefinition squireModifier = TestHelpers.SimpleModifier("squire-native") with
         {
-            Effects = TestHelpers.SimpleModifierEffects() with { Hitpoints = new UnitStatModifier(5, 0) }
+            Effects = TestHelpers.SimpleModifierEffects() with { Hitpoints = new UnitStatModifier(5, 0, 0) }
         };
         UnitModifierDefinition knightModifier = TestHelpers.SimpleModifier("knight-native") with
         {
-            Effects = TestHelpers.SimpleModifierEffects() with { Hitpoints = new UnitStatModifier(10, 0) }
+            Effects = TestHelpers.SimpleModifierEffects() with { Hitpoints = new UnitStatModifier(10, 0, 0) }
         };
 
         UnitDefinition squireDefinition = TestHelpers.SimpleUnitDefinition("squire", maxHitpoints: 10, initiative: 50, damage: 5) with

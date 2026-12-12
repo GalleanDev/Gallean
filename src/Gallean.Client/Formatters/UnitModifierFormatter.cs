@@ -271,6 +271,11 @@ internal static class UnitModifierFormatter
         {
             yield return $"{stat.Percent:+0;-0}%";
         }
+
+        if (stat.CompoundPercent != 0)
+        {
+            yield return $"×{(100 + stat.CompoundPercent) / 100.0:0.##}";
+        }
     }
 
     public static IEnumerable<string> FormatCriticalHit(UnitModifierEffects effects)

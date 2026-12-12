@@ -384,7 +384,7 @@ public sealed class WorldEngineWeakenSpellTests
         {
             Effects = TestHelpers.SimpleModifierEffects() with
             {
-                MaxMovement = new UnitStatModifier(0, -100)
+                MaxMovement = new UnitStatModifier(0, -100, 0)
             }
         };
 
@@ -458,7 +458,7 @@ public sealed class WorldEngineWeakenSpellTests
         {
             Effects = TestHelpers.SimpleModifierEffects() with
             {
-                MaxMovement = new UnitStatModifier(0, -100)
+                MaxMovement = new UnitStatModifier(0, -100, 0)
             }
         };
 

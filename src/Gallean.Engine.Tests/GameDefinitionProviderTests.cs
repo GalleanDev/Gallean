@@ -584,7 +584,7 @@ public sealed class GameDefinitionProviderTests
             new UnitModifierEffects(
                 MoveAbility: UnitMoveAbility.None,
                 MaxMovement: default,
-                Leadership: new UnitStatModifier(-1, 0),
+                Leadership: new UnitStatModifier(-1, 0, 0),
                 VisionRadius: default,
                 Negotiate: default,
                 Hitpoints: default,
@@ -649,7 +649,7 @@ public sealed class GameDefinitionProviderTests
                 Negotiate: default,
                 Hitpoints: default,
                 RegenerationPercent: 0,
-                Armor: new UnitStatModifier(20, 0),
+                Armor: new UnitStatModifier(20, 0, 0),
                 Initiative: default,
                 ExperienceKilled: default,
                 ExperienceNextLevel: default,
@@ -701,7 +701,7 @@ public sealed class GameDefinitionProviderTests
                 Leadership: default,
                 VisionRadius: default,
                 Negotiate: default,
-                Hitpoints: new UnitStatModifier(0, 15),
+                Hitpoints: new UnitStatModifier(0, 15, 0),
                 RegenerationPercent: 0,
                 Armor: default,
                 Initiative: default,
@@ -761,7 +761,7 @@ public sealed class GameDefinitionProviderTests
                 Initiative: default,
                 ExperienceKilled: default,
                 ExperienceNextLevel: default,
-                Damage: new UnitStatModifier(0, 10),
+                Damage: new UnitStatModifier(0, 10, 0),
                 Accuracy: default,
                 Heal: default,
                 DrainPercent: 0,
@@ -812,7 +812,7 @@ public sealed class GameDefinitionProviderTests
                 Hitpoints: default,
                 RegenerationPercent: 0,
                 Armor: default,
-                Initiative: new UnitStatModifier(0, 10),
+                Initiative: new UnitStatModifier(0, 10, 0),
                 ExperienceKilled: default,
                 ExperienceNextLevel: default,
                 Damage: default,
@@ -870,7 +870,7 @@ public sealed class GameDefinitionProviderTests
                 ExperienceKilled: default,
                 ExperienceNextLevel: default,
                 Damage: default,
-                Accuracy: new UnitStatModifier(0, 33),
+                Accuracy: new UnitStatModifier(0, 33, 0),
                 Heal: default,
                 DrainPercent: 0,
                 CriticalHit: null,
@@ -913,7 +913,7 @@ public sealed class GameDefinitionProviderTests
             DescriptionTextId: new GlobalTextId("x000tg6000"),
             new UnitModifierEffects(
                 MoveAbility: UnitMoveAbility.None,
-                MaxMovement: new UnitStatModifier(0, 20),
+                MaxMovement: new UnitStatModifier(0, 20, 0),
                 Leadership: default,
                 VisionRadius: default,
                 Negotiate: default,
@@ -1076,7 +1076,7 @@ public sealed class GameDefinitionProviderTests
             new UnitModifierEffects(
                 MoveAbility: UnitMoveAbility.None,
                 MaxMovement: default,
-                Leadership: new UnitStatModifier(1, 0),
+                Leadership: new UnitStatModifier(1, 0, 0),
                 VisionRadius: default,
                 Negotiate: default,
                 Hitpoints: default,
@@ -1131,7 +1131,7 @@ public sealed class GameDefinitionProviderTests
                 MoveAbility: UnitMoveAbility.None,
                 MaxMovement: default,
                 Leadership: default,
-                VisionRadius: new UnitStatModifier(3, 0),
+                VisionRadius: new UnitStatModifier(3, 0, 0),
                 Negotiate: default,
                 Hitpoints: default,
                 RegenerationPercent: 0,
@@ -1310,10 +1310,10 @@ public sealed class GameDefinitionProviderTests
                 Hitpoints: default,
                 RegenerationPercent: 0,
                 Armor: default,
-                Initiative: new UnitStatModifier(0, 25),
+                Initiative: new UnitStatModifier(0, 25, 0),
                 ExperienceKilled: default,
                 ExperienceNextLevel: default,
-                Damage: new UnitStatModifier(0, 40),
+                Damage: new UnitStatModifier(0, 40, 0),
                 Accuracy: default,
                 Heal: default,
                 DrainPercent: 0,
@@ -1367,7 +1367,7 @@ public sealed class GameDefinitionProviderTests
                 Leadership: default,
                 VisionRadius: default,
                 Negotiate: default,
-                Hitpoints: new UnitStatModifier(0, 20),
+                Hitpoints: new UnitStatModifier(0, 20, 0),
                 RegenerationPercent: 0,
                 Armor: default,
                 Initiative: default,
@@ -1421,7 +1421,7 @@ public sealed class GameDefinitionProviderTests
                 Leadership: default,
                 VisionRadius: default,
                 Negotiate: default,
-                Hitpoints: new UnitStatModifier(0, -20),
+                Hitpoints: new UnitStatModifier(0, -20, 0),
                 RegenerationPercent: 0,
                 Armor: default,
                 Initiative: default,
@@ -1475,7 +1475,7 @@ public sealed class GameDefinitionProviderTests
                 Leadership: default,
                 VisionRadius: default,
                 Negotiate: default,
-                Hitpoints: new UnitStatModifier(50, 0),
+                Hitpoints: new UnitStatModifier(50, 0, 0),
                 RegenerationPercent: 0,
                 Armor: default,
                 Initiative: default,
@@ -3018,13 +3018,13 @@ public sealed class GameDefinitionProviderTests
                 Negotiate: default,
                 Hitpoints: default,
                 RegenerationPercent: 30,
-                Armor: new UnitStatModifier(10, 0),
-                Initiative: new UnitStatModifier(15, 0),
-                ExperienceKilled: new UnitStatModifier(0, -10),
-                ExperienceNextLevel: new UnitStatModifier(40, 0),
-                Damage: new UnitStatModifier(0, 20),
-                Accuracy: new UnitStatModifier(0, -5),
-                Heal: new UnitStatModifier(5, 15),
+                Armor: new UnitStatModifier(10, 0, 0),
+                Initiative: new UnitStatModifier(15, 0, 0),
+                ExperienceKilled: new UnitStatModifier(0, -10, 0),
+                ExperienceNextLevel: new UnitStatModifier(40, 0, 0),
+                Damage: new UnitStatModifier(0, 20, 0),
+                Accuracy: new UnitStatModifier(0, -5, 0),
+                Heal: new UnitStatModifier(5, 15, 0),
                 DrainPercent: 25,
                 CriticalHit: new UnitCriticalHit(DamagePercent: 25, Accuracy: 80),
                 CriticalHitDamagePercent: 10,
@@ -3063,7 +3063,7 @@ public sealed class GameDefinitionProviderTests
                 Leadership: default,
                 VisionRadius: default,
                 Negotiate: default,
-                Hitpoints: new UnitStatModifier(0, 5),
+                Hitpoints: new UnitStatModifier(0, 5, 0),
                 RegenerationPercent: 0,
                 Armor: default,
                 Initiative: default,
@@ -3864,7 +3864,7 @@ public sealed class GameDefinitionProviderTests
                 Initiative: default,
                 ExperienceKilled: default,
                 ExperienceNextLevel: default,
-                Damage: new UnitStatModifier(0, 30),
+                Damage: new UnitStatModifier(0, 30, 0),
                 Accuracy: default,
                 Heal: default,
                 DrainPercent: 0,
@@ -3966,7 +3966,7 @@ public sealed class GameDefinitionProviderTests
         UnitModifierDefinition modifier = provider.GetUnitModifier(new UnitModifierDefinitionId("G000UM9036"));
 
         Assert.That(modifier.ConditionalEffects.Select(entry => entry.IsSecondaryAttack), Is.EqualTo([true, false]));
-        Assert.That(modifier.ConditionalEffects.Select(entry => entry.Effects.Accuracy), Is.EqualTo([new UnitStatModifier(10, 0), new UnitStatModifier(5, 0)]));
+        Assert.That(modifier.ConditionalEffects.Select(entry => entry.Effects.Accuracy), Is.EqualTo([new UnitStatModifier(10, 0, 0), new UnitStatModifier(5, 0, 0)]));
     }
 
     [Test]
@@ -4098,14 +4098,14 @@ public sealed class GameDefinitionProviderTests
                 MaxMovement: default,
                 Leadership: default,
                 VisionRadius: default,
-                Negotiate: new UnitStatModifier(15, 0),
+                Negotiate: new UnitStatModifier(15, 0, 0),
                 Hitpoints: default,
                 RegenerationPercent: 0,
                 Armor: default,
                 Initiative: default,
                 ExperienceKilled: default,
                 ExperienceNextLevel: default,
-                Damage: new UnitStatModifier(0, 30),
+                Damage: new UnitStatModifier(0, 30, 0),
                 Accuracy: default,
                 Heal: default,
                 DrainPercent: 0,
@@ -4198,5 +4198,88 @@ public sealed class GameDefinitionProviderTests
         Assert.That(
             () => new GameDefinitionProvider(globalDb, modId: null),
             Throws.InstanceOf<InvalidDataException>().With.Message.EqualTo("Unit modifier attack conversion is missing."));
+    }
+
+    [Test]
+    public void UnitModifierCompoundTest()
+    {
+        GlobalDatabase commonDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
+
+        List<Db.UnitModifierConditionalEffects> conditionalEffects =
+        [
+            new(
+                new Db.Id("G000UM9036"),
+                [],
+                [
+                    new Db.UnitModifierConditionalEffect(Db.UnitModifierItemType.Hitpoints, Percent: 20, Number: 1, Compound: true),
+                    new Db.UnitModifierConditionalEffect(Db.UnitModifierItemType.QuantityDamage, Percent: 10, Compound: true),
+                    new Db.UnitModifierConditionalEffect(Db.UnitModifierItemType.QuantityDamage, Percent: 5),
+                    new Db.UnitModifierConditionalEffect(Db.UnitModifierItemType.Power, Percent: -10, Compound: true)
+                ])
+        ];
+
+        GlobalDatabase globalDb = commonDb with
+        {
+            UnitModifierConditionalEffects = conditionalEffects,
+            UnitModifierConditionalEffectsByBelongsToId = conditionalEffects.ToLookup(entry => entry.BelongsToId)
+        };
+
+        GameDefinitionProvider provider = new(globalDb, modId: null);
+        UnitModifierDefinition modifier = provider.GetUnitModifier(new UnitModifierDefinitionId("G000UM9036"));
+
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(modifier.ConditionalEffects.Select(entry => entry.Effects.Hitpoints), Is.EqualTo([new UnitStatModifier(0, 0, 20)]));
+            Assert.That(modifier.ConditionalEffects.Select(entry => entry.Effects.Damage), Is.EqualTo([new UnitStatModifier(0, 5, 10)]));
+            Assert.That(modifier.ConditionalEffects.Select(entry => entry.Effects.Accuracy), Is.EqualTo([new UnitStatModifier(0, 0, -10)]));
+        }
+    }
+
+    [Test]
+    public void FlatHitpointsCompoundTest()
+    {
+        GlobalDatabase commonDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
+
+        List<Db.UnitModifierConditionalEffects> conditionalEffects =
+        [
+            new(new Db.Id("G000UM9036"), [], [new Db.UnitModifierConditionalEffect(Db.UnitModifierItemType.Hitpoints, Percent: 20, Number: 0, Compound: true)])
+        ];
+
+        GlobalDatabase globalDb = commonDb with
+        {
+            UnitModifierConditionalEffects = conditionalEffects,
+            UnitModifierConditionalEffectsByBelongsToId = conditionalEffects.ToLookup(entry => entry.BelongsToId)
+        };
+
+        Assert.That(
+            () => new GameDefinitionProvider(globalDb, modId: null),
+            Throws.InstanceOf<InvalidDataException>().With.Message.EqualTo("Unit modifier compound is invalid."));
+    }
+
+    [Test]
+    public void RepeatedCompoundTest()
+    {
+        GlobalDatabase commonDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
+
+        List<Db.UnitModifierConditionalEffects> conditionalEffects =
+        [
+            new(
+                new Db.Id("G000UM9036"),
+                [],
+                [
+                    new Db.UnitModifierConditionalEffect(Db.UnitModifierItemType.QuantityDamage, Percent: 10, Compound: true),
+                    new Db.UnitModifierConditionalEffect(Db.UnitModifierItemType.QuantityDamage, Percent: 10, Compound: true)
+                ])
+        ];
+
+        GlobalDatabase globalDb = commonDb with
+        {
+            UnitModifierConditionalEffects = conditionalEffects,
+            UnitModifierConditionalEffectsByBelongsToId = conditionalEffects.ToLookup(entry => entry.BelongsToId)
+        };
+
+        Assert.That(
+            () => new GameDefinitionProvider(globalDb, modId: null),
+            Throws.InstanceOf<InvalidDataException>().With.Message.EqualTo("Unit modifier compound is invalid."));
     }
 }

@@ -558,7 +558,7 @@ public sealed class WorldEngineBoostSpellTests
             .WithMap(map)
             .WithDefinition(leader)
             .WithDefinition(spell)
-            .WithDefinition(TestHelpers.SimpleModifier("modifier") with { Effects = TestHelpers.SimpleModifierEffects() with { Hitpoints = new UnitStatModifier(Flat: 50, Percent: 0) } })
+            .WithDefinition(TestHelpers.SimpleModifier("modifier") with { Effects = TestHelpers.SimpleModifierEffects() with { Hitpoints = new UnitStatModifier(Flat: 50, Percent: 0, 0) } })
             .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
             .WithPlayer(player)
             .WithStack(stack)
@@ -620,7 +620,7 @@ public sealed class WorldEngineBoostSpellTests
             .WithMap(map)
             .WithDefinition(leader)
             .WithDefinition(spell)
-            .WithDefinition(TestHelpers.SimpleModifier("modifier") with { Effects = TestHelpers.SimpleModifierEffects() with { Hitpoints = new UnitStatModifier(Flat: 0, Percent: 50) } })
+            .WithDefinition(TestHelpers.SimpleModifier("modifier") with { Effects = TestHelpers.SimpleModifierEffects() with { Hitpoints = new UnitStatModifier(Flat: 0, Percent: 50, 0) } })
             .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
             .WithPlayer(player)
             .WithStack(stack)
@@ -668,7 +668,7 @@ public sealed class WorldEngineBoostSpellTests
         {
             Effects = TestHelpers.SimpleModifierEffects() with
             {
-                MaxMovement = new UnitStatModifier(0, 30)
+                MaxMovement = new UnitStatModifier(0, 30, 0)
             }
         };
 

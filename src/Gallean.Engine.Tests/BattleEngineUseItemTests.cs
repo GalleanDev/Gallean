@@ -936,7 +936,7 @@ public sealed class BattleEngineUseItemTests
         {
             Effects = TestHelpers.SimpleModifierEffects() with
             {
-                Armor = new UnitStatModifier(30, 0)
+                Armor = new UnitStatModifier(30, 0, 0)
             }
         };
         ItemDefinition potion = new(
@@ -1068,7 +1068,7 @@ public sealed class BattleEngineUseItemTests
         {
             Effects = TestHelpers.SimpleModifierEffects() with
             {
-                Armor = new UnitStatModifier(30, 0)
+                Armor = new UnitStatModifier(30, 0, 0)
             }
         };
         ItemDefinition potion = new(
@@ -1129,14 +1129,14 @@ public sealed class BattleEngineUseItemTests
         {
             Effects = TestHelpers.SimpleModifierEffects() with
             {
-                Armor = new UnitStatModifier(30, 0)
+                Armor = new UnitStatModifier(30, 0, 0)
             }
         };
         UnitModifierDefinition permanentModifier = TestHelpers.SimpleModifier("permanent") with
         {
             Effects = TestHelpers.SimpleModifierEffects() with
             {
-                Armor = new UnitStatModifier(10, 0)
+                Armor = new UnitStatModifier(10, 0, 0)
             }
         };
         UnitWard fireWard = new UnitAttackSourceWard(UnitAttackSource.Fire, UnitWardCategory.Once);
@@ -1512,7 +1512,7 @@ public sealed class BattleEngineUseItemTests
         {
             Effects = TestHelpers.SimpleModifierEffects() with
             {
-                Damage = new UnitStatModifier(0, 100)
+                Damage = new UnitStatModifier(0, 100, 0)
             }
         };
         ItemDefinition talisman = new(
@@ -1892,7 +1892,7 @@ public sealed class BattleEngineUseItemTests
         {
             Effects = TestHelpers.SimpleModifierEffects() with
             {
-                Armor = new UnitStatModifier(30, 0)
+                Armor = new UnitStatModifier(30, 0, 0)
             }
         };
         ItemDefinition potion = new(

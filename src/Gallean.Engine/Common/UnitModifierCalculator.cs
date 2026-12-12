@@ -164,7 +164,7 @@ internal static class UnitModifierCalculator
 
     private static UnitStatModifier ScaleStat(UnitStatModifier modifier, int percent)
     {
-        return new UnitStatModifier(ScaleValue(modifier.Flat, percent), ScaleValue(modifier.Percent, percent));
+        return new UnitStatModifier(ScaleValue(modifier.Flat, percent), ScaleValue(modifier.Percent, percent), ScaleValue(modifier.CompoundPercent, percent));
     }
 
     private static int ScaleValue(int value, int percent)

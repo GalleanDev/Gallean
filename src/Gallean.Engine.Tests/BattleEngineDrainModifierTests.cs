@@ -319,7 +319,7 @@ public sealed class BattleEngineDrainModifierTests
         };
         UnitDefinition defenderDefinition = TestHelpers.SimpleUnitDefinition("defender", maxHitpoints: 200, initiative: 40, damage: 5);
 
-        UnitModifierDefinition weaponModifier = TestHelpers.SimpleModifier("weapon") with { Effects = TestHelpers.SimpleModifierEffects() with { DrainPercent = 25, Damage = new UnitStatModifier(0, 50) } };
+        UnitModifierDefinition weaponModifier = TestHelpers.SimpleModifier("weapon") with { Effects = TestHelpers.SimpleModifierEffects() with { DrainPercent = 25, Damage = new UnitStatModifier(0, 50, 0) } };
 
         BattleUnit attacker = new(new BattleUnitId(0), null, attackerDefinition.Id, BattleSide.Attacker, 50, 0, 0, 1, [UnitModifier.Permanent(weaponModifier.Id)], [], null, [], null, false);
         BattleUnit defender = TestHelpers.SimpleBattleUnit(new BattleUnitId(1), null, defenderDefinition.Id, BattleSide.Defender, hitpoints: 200);
@@ -371,7 +371,7 @@ public sealed class BattleEngineDrainModifierTests
         UnitAttackDefinition scrollAttack = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("scroll"), initiative: 50, damage: 40, accuracy: 100, reach: UnitAttackReach.Any);
         UnitDefinition defenderDefinition = TestHelpers.SimpleUnitDefinition("defender", maxHitpoints: 200, initiative: 40, damage: 5);
 
-        UnitModifierDefinition weaponModifier = TestHelpers.SimpleModifier("weapon") with { Effects = TestHelpers.SimpleModifierEffects() with { DrainPercent = 25, Damage = new UnitStatModifier(0, 50) } };
+        UnitModifierDefinition weaponModifier = TestHelpers.SimpleModifier("weapon") with { Effects = TestHelpers.SimpleModifierEffects() with { DrainPercent = 25, Damage = new UnitStatModifier(0, 50, 0) } };
 
         ItemDefinition talisman = new(
             new ItemDefinitionId("talisman"),

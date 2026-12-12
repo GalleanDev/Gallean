@@ -373,7 +373,7 @@ public sealed class BattleEngineShatterAttackTests
             Armor = 20
         };
 
-        UnitModifierDefinition protection = TestHelpers.SimpleModifier("protection") with { Effects = TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(10, 0) } };
+        UnitModifierDefinition protection = TestHelpers.SimpleModifier("protection") with { Effects = TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(10, 0, 0) } };
 
         BattleUnit shatterer = TestHelpers.SimpleBattleUnit(new BattleUnitId(0), null, shattererDefinition.Id, BattleSide.Attacker, hitpoints: 50);
         BattleUnit golem = TestHelpers.SimpleBattleUnit(new BattleUnitId(1), null, golemDefinition.Id, BattleSide.Defender, hitpoints: 100) with
@@ -472,7 +472,7 @@ public sealed class BattleEngineShatterAttackTests
             Armor = 0
         };
 
-        UnitModifierDefinition protection = TestHelpers.SimpleModifier("protection") with { Effects = TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(50, 0) } };
+        UnitModifierDefinition protection = TestHelpers.SimpleModifier("protection") with { Effects = TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(50, 0, 0) } };
 
         BattleUnit shatterer = TestHelpers.SimpleBattleUnit(new BattleUnitId(0), null, shattererDefinition.Id, BattleSide.Attacker, hitpoints: 50);
         BattleUnit golem = TestHelpers.SimpleBattleUnit(new BattleUnitId(1), null, golemDefinition.Id, BattleSide.Defender, hitpoints: 100) with

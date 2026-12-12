@@ -4,7 +4,7 @@ public sealed class WorldEngineBoostPotionTests
 {
     private static UnitModifierDefinition DamageModifier(string id, int percent)
     {
-        return TestHelpers.SimpleModifier(id) with { Effects = TestHelpers.SimpleModifierEffects() with { Damage = new UnitStatModifier(0, percent) } };
+        return TestHelpers.SimpleModifier(id) with { Effects = TestHelpers.SimpleModifierEffects() with { Damage = new UnitStatModifier(0, percent, 0) } };
     }
 
     private static ItemDefinition Potion(string id, ItemCategory category, UnitModifierDefinitionId modifier)

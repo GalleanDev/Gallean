@@ -19,7 +19,7 @@ public sealed class WorldEngineEquipmentTests
         {
             Effects = TestHelpers.SimpleModifierEffects() with
             {
-                Damage = new UnitStatModifier(20, 0)
+                Damage = new UnitStatModifier(20, 0, 0)
             }
         };
 
@@ -92,7 +92,7 @@ public sealed class WorldEngineEquipmentTests
         {
             Effects = TestHelpers.SimpleModifierEffects() with
             {
-                Damage = new UnitStatModifier(20, 0)
+                Damage = new UnitStatModifier(20, 0, 0)
             }
         };
 
@@ -423,7 +423,7 @@ public sealed class WorldEngineEquipmentTests
         {
             Effects = TestHelpers.SimpleModifierEffects() with
             {
-                Damage = new UnitStatModifier(15, 0)
+                Damage = new UnitStatModifier(15, 0, 0)
             }
         };
 
@@ -631,7 +631,7 @@ public sealed class WorldEngineEquipmentTests
         {
             Effects = TestHelpers.SimpleModifierEffects() with
             {
-                Damage = new UnitStatModifier(20, 0)
+                Damage = new UnitStatModifier(20, 0, 0)
             }
         };
 
@@ -889,7 +889,7 @@ public sealed class WorldEngineEquipmentTests
         {
             Effects = TestHelpers.SimpleModifierEffects() with
             {
-                MaxMovement = new UnitStatModifier(0, 40)
+                MaxMovement = new UnitStatModifier(0, 40, 0)
             }
         };
 
@@ -965,7 +965,7 @@ public sealed class WorldEngineEquipmentTests
         {
             Effects = TestHelpers.SimpleModifierEffects() with
             {
-                MaxMovement = new UnitStatModifier(0, 40)
+                MaxMovement = new UnitStatModifier(0, 40, 0)
             }
         };
 

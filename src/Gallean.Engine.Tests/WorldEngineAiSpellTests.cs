@@ -1271,7 +1271,7 @@ public sealed class WorldEngineAiSpellTests
         {
             Effects = TestHelpers.SimpleModifierEffects() with
             {
-                MaxMovement = new UnitStatModifier(0, -100)
+                MaxMovement = new UnitStatModifier(0, -100, 0)
             }
         };
         WorldSpellDefinition weaken = Spell("weaken", level: 1, new WorldWeakenSpellEffect(paralysis.Id));

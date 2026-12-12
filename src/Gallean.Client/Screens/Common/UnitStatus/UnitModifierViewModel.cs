@@ -104,8 +104,8 @@ internal sealed record UnitModifierViewModel(string Effects, TextSpans? Duration
             definition.Effects.ExperienceNextLevel
         ];
 
-        if (stats.Any(stat => stat.Flat < 0 || stat.Percent < 0) ||
-            experienceStats.Any(stat => stat.Flat > 0 || stat.Percent > 0) ||
+        if (stats.Any(stat => stat.Flat < 0 || stat.Percent < 0 || stat.CompoundPercent < 0) ||
+            experienceStats.Any(stat => stat.Flat > 0 || stat.Percent > 0 || stat.CompoundPercent > 0) ||
             definition.Effects.RegenerationPercent < 0 ||
             definition.Effects.CriticalHitDamagePercent < 0 ||
             definition.Effects.CriticalHitAccuracy < 0 ||

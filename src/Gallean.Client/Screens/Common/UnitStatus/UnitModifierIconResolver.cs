@@ -156,7 +156,7 @@ internal static class UnitModifierIconResolver
 
     private static bool HasValue(UnitStatModifier stat)
     {
-        return stat.Flat > 0 || stat.Percent > 0;
+        return stat.Flat > 0 || stat.Percent > 0 || stat.CompoundPercent > 0;
     }
 
     private static bool HasCriticalHit(UnitModifierEffects effects)

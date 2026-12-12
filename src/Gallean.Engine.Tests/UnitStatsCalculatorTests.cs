@@ -37,7 +37,7 @@ public sealed class UnitStatsCalculatorTests
         {
             Effects = TestHelpers.SimpleModifierEffects() with
             {
-                Armor = new UnitStatModifier(20, 0)
+                Armor = new UnitStatModifier(20, 0, 0)
             }
         };
 
@@ -45,7 +45,7 @@ public sealed class UnitStatsCalculatorTests
         {
             Effects = TestHelpers.SimpleModifierEffects() with
             {
-                Hitpoints = new UnitStatModifier(0, 15)
+                Hitpoints = new UnitStatModifier(0, 15, 0)
             }
         };
 
@@ -76,7 +76,7 @@ public sealed class UnitStatsCalculatorTests
         {
             Effects = TestHelpers.SimpleModifierEffects() with
             {
-                Initiative = new UnitStatModifier(0, 10)
+                Initiative = new UnitStatModifier(0, 10, 0)
             }
         };
 
@@ -112,7 +112,7 @@ public sealed class UnitStatsCalculatorTests
         {
             Effects = TestHelpers.SimpleModifierEffects() with
             {
-                Damage = new UnitStatModifier(0, 50)
+                Damage = new UnitStatModifier(0, 50, 0)
             }
         };
 
@@ -156,7 +156,7 @@ public sealed class UnitStatsCalculatorTests
         {
             Effects = TestHelpers.SimpleModifierEffects() with
             {
-                Armor = new UnitStatModifier(20, 0)
+                Armor = new UnitStatModifier(20, 0, 0)
             }
         };
 
@@ -186,7 +186,7 @@ public sealed class UnitStatsCalculatorTests
         {
             Effects = TestHelpers.SimpleModifierEffects() with
             {
-                Armor = new UnitStatModifier(9, 0)
+                Armor = new UnitStatModifier(9, 0, 0)
             }
         };
 
@@ -216,7 +216,7 @@ public sealed class UnitStatsCalculatorTests
         {
             Effects = TestHelpers.SimpleModifierEffects() with
             {
-                Damage = new UnitStatModifier(100, 0)
+                Damage = new UnitStatModifier(100, 0, 0)
             }
         };
 
@@ -256,7 +256,7 @@ public sealed class UnitStatsCalculatorTests
         {
             Effects = TestHelpers.SimpleModifierEffects() with
             {
-                Damage = new UnitStatModifier(49, 0)
+                Damage = new UnitStatModifier(49, 0, 0)
             }
         };
 
@@ -296,7 +296,7 @@ public sealed class UnitStatsCalculatorTests
         {
             Effects = TestHelpers.SimpleModifierEffects() with
             {
-                VisionRadius = new UnitStatModifier(5, 0)
+                VisionRadius = new UnitStatModifier(5, 0, 0)
             }
         };
 
@@ -319,7 +319,7 @@ public sealed class UnitStatsCalculatorTests
         {
             Effects = TestHelpers.SimpleModifierEffects() with
             {
-                VisionRadius = new UnitStatModifier(2, 0)
+                VisionRadius = new UnitStatModifier(2, 0, 0)
             }
         };
 
@@ -342,7 +342,7 @@ public sealed class UnitStatsCalculatorTests
         {
             Effects = TestHelpers.SimpleModifierEffects() with
             {
-                Hitpoints = new UnitStatModifier(1500, 0)
+                Hitpoints = new UnitStatModifier(1500, 0, 0)
             }
         };
 
@@ -372,7 +372,7 @@ public sealed class UnitStatsCalculatorTests
         {
             Effects = TestHelpers.SimpleModifierEffects() with
             {
-                Hitpoints = new UnitStatModifier(998, 0)
+                Hitpoints = new UnitStatModifier(998, 0, 0)
             }
         };
 
@@ -402,7 +402,7 @@ public sealed class UnitStatsCalculatorTests
         {
             Effects = TestHelpers.SimpleModifierEffects() with
             {
-                Initiative = new UnitStatModifier(50, 0)
+                Initiative = new UnitStatModifier(50, 0, 0)
             }
         };
 
@@ -432,7 +432,7 @@ public sealed class UnitStatsCalculatorTests
         {
             Effects = TestHelpers.SimpleModifierEffects() with
             {
-                Initiative = new UnitStatModifier(29, 0)
+                Initiative = new UnitStatModifier(29, 0, 0)
             }
         };
 
@@ -465,7 +465,7 @@ public sealed class UnitStatsCalculatorTests
         {
             Effects = TestHelpers.SimpleModifierEffects() with
             {
-                Accuracy = new UnitStatModifier(30, 0)
+                Accuracy = new UnitStatModifier(30, 0, 0)
             }
         };
 
@@ -518,7 +518,7 @@ public sealed class UnitStatsCalculatorTests
         {
             Effects = TestHelpers.SimpleModifierEffects() with
             {
-                Accuracy = new UnitStatModifier(19, 0)
+                Accuracy = new UnitStatModifier(19, 0, 0)
             }
         };
 
@@ -934,7 +934,7 @@ public sealed class UnitStatsCalculatorTests
         {
             Effects = TestHelpers.SimpleModifierEffects() with
             {
-                Hitpoints = new UnitStatModifier(50, 0)
+                Hitpoints = new UnitStatModifier(50, 0, 0)
             }
         };
 
@@ -942,7 +942,7 @@ public sealed class UnitStatsCalculatorTests
         {
             Effects = TestHelpers.SimpleModifierEffects() with
             {
-                Hitpoints = new UnitStatModifier(0, 20)
+                Hitpoints = new UnitStatModifier(0, 20, 0)
             }
         };
 
@@ -979,7 +979,7 @@ public sealed class UnitStatsCalculatorTests
         {
             Effects = TestHelpers.SimpleModifierEffects() with
             {
-                Armor = new UnitStatModifier(-50, 0)
+                Armor = new UnitStatModifier(-50, 0, 0)
             }
         };
 
@@ -987,7 +987,7 @@ public sealed class UnitStatsCalculatorTests
         {
             Effects = TestHelpers.SimpleModifierEffects() with
             {
-                Armor = new UnitStatModifier(20, 0)
+                Armor = new UnitStatModifier(20, 0, 0)
             }
         };
 
@@ -1024,7 +1024,7 @@ public sealed class UnitStatsCalculatorTests
         {
             Effects = TestHelpers.SimpleModifierEffects() with
             {
-                Leadership = new UnitStatModifier(-1, 0)
+                Leadership = new UnitStatModifier(-1, 0, 0)
             }
         };
 
@@ -1180,7 +1180,7 @@ public sealed class UnitStatsCalculatorTests
         {
             Effects = TestHelpers.SimpleModifierEffects() with
             {
-                Hitpoints = new UnitStatModifier(20, 0)
+                Hitpoints = new UnitStatModifier(20, 0, 0)
             }
         };
 
@@ -1188,8 +1188,8 @@ public sealed class UnitStatsCalculatorTests
         {
             Effects = TestHelpers.SimpleModifierEffects() with
             {
-                Damage = new UnitStatModifier(10, 25),
-                Accuracy = new UnitStatModifier(10, 0)
+                Damage = new UnitStatModifier(10, 25, 0),
+                Accuracy = new UnitStatModifier(10, 0, 0)
             }
         };
 
@@ -1340,7 +1340,7 @@ public sealed class UnitStatsCalculatorTests
         {
             Effects = TestHelpers.SimpleModifierEffects() with
             {
-                Hitpoints = new UnitStatModifier(0, 50)
+                Hitpoints = new UnitStatModifier(0, 50, 0)
             }
         };
 
@@ -1379,7 +1379,7 @@ public sealed class UnitStatsCalculatorTests
         {
             Effects = TestHelpers.SimpleModifierEffects() with
             {
-                Damage = new UnitStatModifier(0, 25)
+                Damage = new UnitStatModifier(0, 25, 0)
             }
         };
 
@@ -1427,24 +1427,24 @@ public sealed class UnitStatsCalculatorTests
         UnitDefinition definition = TestHelpers.SimpleUnitDefinition("unit", maxHitpoints: 100, initiative: 50, damage: 40) with { Level = 3 };
         UnitModifierDefinition modifier = TestHelpers.SimpleModifier("modifier") with
         {
-            Effects = TestHelpers.SimpleModifierEffects() with { Hitpoints = new UnitStatModifier(20, 0) },
+            Effects = TestHelpers.SimpleModifierEffects() with { Hitpoints = new UnitStatModifier(20, 0, 0) },
             ConditionalEffects =
             [
                 new UnitModifierConditionalEffects(
                     [new UnitModifierCondition.Level(UnitModifierCondition.ComparisonType.GreaterOrEqual, 3)],
-                    TestHelpers.SimpleModifierEffects() with { Hitpoints = new UnitStatModifier(30, 0) },
+                    TestHelpers.SimpleModifierEffects() with { Hitpoints = new UnitStatModifier(30, 0, 0) },
                     IsSecondaryAttack: false),
                 new UnitModifierConditionalEffects(
                     [new UnitModifierCondition.Level(UnitModifierCondition.ComparisonType.Less, 3)],
-                    TestHelpers.SimpleModifierEffects() with { Hitpoints = new UnitStatModifier(40, 0) },
+                    TestHelpers.SimpleModifierEffects() with { Hitpoints = new UnitStatModifier(40, 0, 0) },
                     IsSecondaryAttack: false),
                 new UnitModifierConditionalEffects(
                     [new UnitModifierCondition.HitpointsPercent(UnitModifierCondition.ComparisonType.GreaterOrEqual, 0)],
-                    TestHelpers.SimpleModifierEffects() with { Hitpoints = new UnitStatModifier(50, 0) },
+                    TestHelpers.SimpleModifierEffects() with { Hitpoints = new UnitStatModifier(50, 0, 0) },
                     IsSecondaryAttack: false),
                 new UnitModifierConditionalEffects(
                     [new UnitModifierCondition.Hitpoints(UnitModifierCondition.ComparisonType.GreaterOrEqual, 0)],
-                    TestHelpers.SimpleModifierEffects() with { Hitpoints = new UnitStatModifier(60, 0) },
+                    TestHelpers.SimpleModifierEffects() with { Hitpoints = new UnitStatModifier(60, 0, 0) },
                     IsSecondaryAttack: false)
             ]
         };
@@ -1471,7 +1471,7 @@ public sealed class UnitStatsCalculatorTests
         {
             Effects = TestHelpers.SimpleModifierEffects() with
             {
-                Heal = new UnitStatModifier(0, 25)
+                Heal = new UnitStatModifier(0, 25, 0)
             }
         };
 
@@ -1525,8 +1525,8 @@ public sealed class UnitStatsCalculatorTests
         {
             Effects = TestHelpers.SimpleModifierEffects() with
             {
-                ExperienceKilled = new UnitStatModifier(0, 25),
-                ExperienceNextLevel = new UnitStatModifier(0, -10)
+                ExperienceKilled = new UnitStatModifier(0, 25, 0),
+                ExperienceNextLevel = new UnitStatModifier(0, -10, 0)
             }
         };
 
@@ -1945,7 +1945,7 @@ public sealed class UnitStatsCalculatorTests
         };
         UnitModifierDefinition armor = TestHelpers.SimpleModifier("armor") with
         {
-            Effects = TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(10, 0) }
+            Effects = TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(10, 0, 0) }
         };
         UnitModifierDefinition water = TestHelpers.SimpleModifier("water") with
         {
@@ -2446,7 +2446,7 @@ public sealed class UnitStatsCalculatorTests
         {
             Effects = TestHelpers.SimpleModifierEffects() with
             {
-                Heal = new UnitStatModifier(10, 0)
+                Heal = new UnitStatModifier(10, 0, 0)
             }
         };
 
@@ -2546,15 +2546,15 @@ public sealed class UnitStatsCalculatorTests
         {
             Effects = TestHelpers.SimpleModifierEffects() with
             {
-                Armor = new UnitStatModifier(-10, 0),
-                Initiative = new UnitStatModifier(0, -20)
+                Armor = new UnitStatModifier(-10, 0, 0),
+                Initiative = new UnitStatModifier(0, -20, 0)
             }
         };
         UnitModifierDefinition curse = TestHelpers.SimpleModifier("curse") with
         {
             Effects = TestHelpers.SimpleModifierEffects() with
             {
-                Hitpoints = new UnitStatModifier(-20, 0)
+                Hitpoints = new UnitStatModifier(-20, 0, 0)
             }
         };
         UnitModifierDefinition resistance = TestHelpers.SimpleModifier("resistance") with
@@ -2636,8 +2636,8 @@ public sealed class UnitStatsCalculatorTests
         {
             Effects = TestHelpers.SimpleModifierEffects() with
             {
-                MaxMovement = new UnitStatModifier(0, -50),
-                VisionRadius = new UnitStatModifier(-3, 0)
+                MaxMovement = new UnitStatModifier(0, -50, 0),
+                VisionRadius = new UnitStatModifier(-3, 0, 0)
             }
         };
         UnitModifierDefinition resistance = TestHelpers.SimpleModifier("resistance") with
@@ -2768,7 +2768,7 @@ public sealed class UnitStatsCalculatorTests
         {
             Effects = TestHelpers.SimpleModifierEffects() with
             {
-                Damage = new UnitStatModifier(0, 50)
+                Damage = new UnitStatModifier(0, 50, 0)
             }
         };
 
@@ -2844,11 +2844,11 @@ public sealed class UnitStatsCalculatorTests
 
         UnitModifierDefinition guard = TestHelpers.SimpleModifier("guard") with
         {
-            Effects = TestHelpers.SimpleModifierEffects() with { Negotiate = new UnitStatModifier(5, 0) }
+            Effects = TestHelpers.SimpleModifierEffects() with { Negotiate = new UnitStatModifier(5, 0, 0) }
         };
         UnitModifierDefinition betrayal = TestHelpers.SimpleModifier("betrayal") with
         {
-            Effects = TestHelpers.SimpleModifierEffects() with { Negotiate = new UnitStatModifier(-20, 0) }
+            Effects = TestHelpers.SimpleModifierEffects() with { Negotiate = new UnitStatModifier(-20, 0, 0) }
         };
 
         IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()
@@ -2861,5 +2861,52 @@ public sealed class UnitStatsCalculatorTests
         Assert.That(
             UnitStatsCalculator.GetNegotiate(definition, definition.Level, [UnitModifier.Permanent(guard.Id), UnitModifier.Permanent(betrayal.Id)], definitions),
             Is.EqualTo(-5));
+    }
+
+    [Test]
+    public void SumCompoundStatModifiersTest()
+    {
+        UnitDefinition definition = BaseUnit();
+
+        UnitModifierDefinition hitpointsBonus = TestHelpers.SimpleModifier("hitpoints") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                Hitpoints = new UnitStatModifier(0, 50, 0)
+            }
+        };
+        UnitModifierDefinition hitpointsCompound = TestHelpers.SimpleModifier("compound") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                Hitpoints = new UnitStatModifier(0, 0, 20)
+            }
+        };
+
+        IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()
+            .AddUnit(definition)
+            .AddUnitModifier(hitpointsBonus)
+            .AddUnitModifier(hitpointsCompound)
+            .Build();
+
+        GlobalVariables defaults = new();
+        GlobalVariables globals = new() { ModifierStacking = defaults.ModifierStacking with { Hitpoints = UnitModifierStackingType.Sum } };
+
+        UnitStats stats = UnitStatsCalculator.GetStats(
+            definition,
+            definition.Level,
+            definition.MaxHitpoints,
+            [UnitModifier.Permanent(hitpointsCompound.Id), UnitModifier.Permanent(hitpointsBonus.Id), UnitModifier.Permanent(hitpointsBonus.Id)],
+            definitions,
+            globals);
+
+        Assert.That(stats, Is.EqualTo(new UnitStats(
+            MaxHitpoints: 240,
+            Armor: 10,
+            Regeneration: 5,
+            Initiative: 50,
+            ExperienceKilled: 0,
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
     }
 }

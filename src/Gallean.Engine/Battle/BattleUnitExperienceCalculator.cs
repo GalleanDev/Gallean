@@ -24,7 +24,7 @@ internal static class BattleUnitExperienceCalculator
             context.Globals);
 
         ImmutableArray<UnitStatModifier> resistances =
-            [.. effects.Select(modifierEffects => new UnitStatModifier(0, -modifierEffects.ReduceLevelResistancePercent))];
+            [.. effects.Select(modifierEffects => new UnitStatModifier(0, -modifierEffects.ReduceLevelResistancePercent, 0))];
         int sourceExperience = ((GetTotalExperience(state, context, drainerId) * percent + 99) / 100) + bonus;
         int targetExperience = UnitStatModifierCalculator.ApplyStat(resistances, sourceExperience, 0, int.MaxValue, UnitModifierStackingType.Chain);
         int experience = GetTotalExperience(state, context, unitId) - targetExperience;

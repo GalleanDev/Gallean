@@ -87,7 +87,7 @@ public sealed class WorldAiEstimatorTests
         {
             Effects = TestHelpers.SimpleModifierEffects() with
             {
-                Damage = new UnitStatModifier(Flat: 75, Percent: 0)
+                Damage = new UnitStatModifier(Flat: 75, Percent: 0, 0)
             }
         };
         UnitDefinition definition = TestHelpers.SimpleUnitDefinition("unit", maxHitpoints: 100, initiative: 50, damage: 25);

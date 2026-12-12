@@ -15,11 +15,11 @@ public sealed class WorldEngineWorldModifierTests
 
         UnitModifierDefinition undeadArmor = TestHelpers.SimpleModifier("undeadArmor") with
         {
-            Effects = TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(10, 0) }
+            Effects = TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(10, 0, 0) }
         };
         UnitModifierDefinition forestInitiative = TestHelpers.SimpleModifier("forestInitiative") with
         {
-            Effects = TestHelpers.SimpleModifierEffects() with { Initiative = new UnitStatModifier(5, 0) }
+            Effects = TestHelpers.SimpleModifierEffects() with { Initiative = new UnitStatModifier(5, 0, 0) }
         };
         UnitModifierDefinition ranger = TestHelpers.SimpleModifier("ranger") with
         {
@@ -103,7 +103,7 @@ public sealed class WorldEngineWorldModifierTests
 
         UnitModifierDefinition walls = TestHelpers.SimpleModifier("walls") with
         {
-            Effects = TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(10, 0) }
+            Effects = TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(10, 0, 0) }
         };
         UnitModifierDefinition defender = TestHelpers.SimpleModifier("defender") with
         {
@@ -179,11 +179,11 @@ public sealed class WorldEngineWorldModifierTests
 
         UnitModifierDefinition warriorArmor = TestHelpers.SimpleModifier("warriorArmor") with
         {
-            Effects = TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(5, 0) }
+            Effects = TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(5, 0, 0) }
         };
         UnitModifierDefinition mageInitiative = TestHelpers.SimpleModifier("mageInitiative") with
         {
-            Effects = TestHelpers.SimpleModifierEffects() with { Initiative = new UnitStatModifier(5, 0) }
+            Effects = TestHelpers.SimpleModifierEffects() with { Initiative = new UnitStatModifier(5, 0, 0) }
         };
         UnitModifierDefinition banner = TestHelpers.SimpleModifier("banner") with
         {
@@ -270,7 +270,7 @@ public sealed class WorldEngineWorldModifierTests
 
         UnitModifierDefinition rear = TestHelpers.SimpleModifier("rear") with
         {
-            Effects = TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(10, 0) }
+            Effects = TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(10, 0, 0) }
         };
         UnitModifierDefinition drill = TestHelpers.SimpleModifier("drill") with
         {
@@ -349,11 +349,11 @@ public sealed class WorldEngineWorldModifierTests
         UnitModifierDefinition curse = TestHelpers.SimpleModifier("curse");
         UnitModifierDefinition bannerDamage = TestHelpers.SimpleModifier("bannerDamage") with
         {
-            Effects = TestHelpers.SimpleModifierEffects() with { Damage = new UnitStatModifier(0, 50) }
+            Effects = TestHelpers.SimpleModifierEffects() with { Damage = new UnitStatModifier(0, 50, 0) }
         };
         UnitModifierDefinition curseDamage = TestHelpers.SimpleModifier("curseDamage") with
         {
-            Effects = TestHelpers.SimpleModifierEffects() with { Damage = new UnitStatModifier(0, -30) }
+            Effects = TestHelpers.SimpleModifierEffects() with { Damage = new UnitStatModifier(0, -30, 0) }
         };
         UnitModifierDefinition summon = TestHelpers.SimpleModifier("summon") with
         {

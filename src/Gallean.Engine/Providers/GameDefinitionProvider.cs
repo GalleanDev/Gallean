@@ -555,7 +555,8 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
                 effect.AttackTwice,
                 effect.AttackClass,
                 effect.AttackId,
-                effect.AttackConversion));
+                effect.AttackConversion,
+                effect.Compound));
         }
 
         return new UnitModifierConditionalEffects(conditions, CreateUnitModifierEffects(globalDb, items), conditionalEffects.IsSecondaryAttack);
@@ -830,7 +831,26 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
 
         static UnitStatModifier AddStat(UnitStatModifier modifier, Db.UnitModifierItem item)
         {
-            return new UnitStatModifier(modifier.Flat + (item.Number ?? 0), modifier.Percent + (item.Percent ?? 0));
+            UnitStatModifier result = modifier with { Flat = modifier.Flat + (item.Number ?? 0) };
+
+            if (item.Compound is true)
+            {
+                return AddCompound(result, item.Percent ?? 0);
+            }
+            else
+            {
+                return result with { Percent = result.Percent + (item.Percent ?? 0) };
+            }
+        }
+
+        static UnitStatModifier AddCompound(UnitStatModifier modifier, int percent)
+        {
+            if (modifier.CompoundPercent != 0)
+            {
+                throw new InvalidDataException("Unit modifier compound is invalid.");
+            }
+
+            return modifier with { CompoundPercent = percent };
         }
 
         static UnitStatModifier AddHitpoints(UnitStatModifier modifier, Db.UnitModifierItem item)
@@ -841,9 +861,17 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
             }
 
             bool isPercent = item.Number == 1;
-            if (isPercent)
+            if (isPercent && item.Compound is true)
+            {
+                return AddCompound(modifier, item.Percent.Value);
+            }
+            else if (isPercent)
             {
                 return modifier with { Percent = modifier.Percent + item.Percent.Value };
+            }
+            else if (item.Compound is true)
+            {
+                throw new InvalidDataException("Unit modifier compound is invalid.");
             }
             else
             {

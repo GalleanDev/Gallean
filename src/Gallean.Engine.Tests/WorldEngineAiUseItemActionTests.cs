@@ -183,7 +183,7 @@ public sealed class WorldEngineAiUseItemActionTests
             TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
             movementPoints: 6, leadership: 3);
         UnitDefinition soldierDefinition = TestHelpers.SimpleUnitDefinition("soldier", maxHitpoints: 100, initiative: 40, damage: 10);
-        UnitModifierDefinition modifier = TestHelpers.SimpleModifier("boost") with { Effects = TestHelpers.SimpleModifierEffects() with { Damage = new UnitStatModifier(0, 20) } };
+        UnitModifierDefinition modifier = TestHelpers.SimpleModifier("boost") with { Effects = TestHelpers.SimpleModifierEffects() with { Damage = new UnitStatModifier(0, 20, 0) } };
         ItemDefinition potion = TestHelpers.SimpleItemDefinition(new ItemDefinitionId("elixir"), ItemCategory.PotionPermanentBoost) with
         {
             Effect = new PermanentBoostItemEffect(modifier.Id)
@@ -242,7 +242,7 @@ public sealed class WorldEngineAiUseItemActionTests
         UnitDefinition leader = TestHelpers.SimpleLeaderDefinition(
             TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
             movementPoints: 6, leadership: 6);
-        UnitModifierDefinition modifier = TestHelpers.SimpleModifier("boost") with { Effects = TestHelpers.SimpleModifierEffects() with { Damage = new UnitStatModifier(0, 50) } };
+        UnitModifierDefinition modifier = TestHelpers.SimpleModifier("boost") with { Effects = TestHelpers.SimpleModifierEffects() with { Damage = new UnitStatModifier(0, 50, 0) } };
         ItemDefinition potion = BoostPotion(modifier.Id);
         WorldItem potionItem = new(new WorldItemId("Tonic"), potion.Id, Charges: null);
 
@@ -288,7 +288,7 @@ public sealed class WorldEngineAiUseItemActionTests
         UnitDefinition leader = TestHelpers.SimpleLeaderDefinition(
             TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
             movementPoints: 6, leadership: 6);
-        UnitModifierDefinition modifier = TestHelpers.SimpleModifier("boost") with { Effects = TestHelpers.SimpleModifierEffects() with { Damage = new UnitStatModifier(0, 50) } };
+        UnitModifierDefinition modifier = TestHelpers.SimpleModifier("boost") with { Effects = TestHelpers.SimpleModifierEffects() with { Damage = new UnitStatModifier(0, 50, 0) } };
         ItemDefinition potion = BoostPotion(modifier.Id);
         WorldItem potionItem = new(new WorldItemId("Tonic"), potion.Id, Charges: null);
 
@@ -333,7 +333,7 @@ public sealed class WorldEngineAiUseItemActionTests
         UnitDefinition leader = TestHelpers.SimpleLeaderDefinition(
             TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
             movementPoints: 6, leadership: 6);
-        UnitModifierDefinition modifier = TestHelpers.SimpleModifier("boost") with { Effects = TestHelpers.SimpleModifierEffects() with { Damage = new UnitStatModifier(0, 50) } };
+        UnitModifierDefinition modifier = TestHelpers.SimpleModifier("boost") with { Effects = TestHelpers.SimpleModifierEffects() with { Damage = new UnitStatModifier(0, 50, 0) } };
         ItemDefinition potion = BoostPotion(modifier.Id);
         WorldItem potionItem = new(new WorldItemId("Tonic"), potion.Id, Charges: null);
 

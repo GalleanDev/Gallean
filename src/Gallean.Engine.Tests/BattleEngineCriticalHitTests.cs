@@ -517,7 +517,7 @@ public sealed class BattleEngineCriticalHitTests
         {
             Effects = TestHelpers.SimpleModifierEffects() with
             {
-                Damage = new UnitStatModifier(0, 50),
+                Damage = new UnitStatModifier(0, 50, 0),
                 CriticalHit = new UnitCriticalHit(DamagePercent: 50, Accuracy: 60)
             }
         };

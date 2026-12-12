@@ -1002,7 +1002,7 @@ public sealed class BattleEngineGiveProtectionAttackTests
     {
         UnitModifierDefinition hitpointsModifier = TestHelpers.SimpleModifier("hitpoints") with
         {
-            Effects = TestHelpers.SimpleModifierEffects() with { Hitpoints = new UnitStatModifier(50, 0) }
+            Effects = TestHelpers.SimpleModifierEffects() with { Hitpoints = new UnitStatModifier(50, 0, 0) }
         };
         UnitDefinition protectorDefinition = ProtectorDefinition(UnitAttackReach.Any, [hitpointsModifier.Id]);
         UnitDefinition healerDefinition = TestHelpers.SimpleUnitDefinition("healer", maxHitpoints: 100, initiative: 50, damage: 0) with
@@ -1088,7 +1088,7 @@ public sealed class BattleEngineGiveProtectionAttackTests
     {
         UnitModifierDefinition hitpointsModifier = TestHelpers.SimpleModifier("hitpoints") with
         {
-            Effects = TestHelpers.SimpleModifierEffects() with { Hitpoints = new UnitStatModifier(50, 0) }
+            Effects = TestHelpers.SimpleModifierEffects() with { Hitpoints = new UnitStatModifier(50, 0, 0) }
         };
         UnitDefinition protectorDefinition = ProtectorDefinition(UnitAttackReach.Any, [hitpointsModifier.Id]);
         UnitDefinition healerDefinition = TestHelpers.SimpleUnitDefinition("healer", maxHitpoints: 100, initiative: 50, damage: 0) with

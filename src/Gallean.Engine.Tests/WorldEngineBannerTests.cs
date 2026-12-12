@@ -23,7 +23,7 @@ public sealed class WorldEngineBannerTests
             Effects = TestHelpers.SimpleModifierEffects() with
             {
                 RegenerationPercent = 10,
-                Armor = new UnitStatModifier(10, 0)
+                Armor = new UnitStatModifier(10, 0, 0)
             }
         };
 
@@ -127,7 +127,7 @@ public sealed class WorldEngineBannerTests
         {
             Effects = TestHelpers.SimpleModifierEffects() with
             {
-                Armor = new UnitStatModifier(10, 0)
+                Armor = new UnitStatModifier(10, 0, 0)
             }
         };
 
@@ -210,7 +210,7 @@ public sealed class WorldEngineBannerTests
         {
             Effects = TestHelpers.SimpleModifierEffects() with
             {
-                Armor = new UnitStatModifier(10, 0)
+                Armor = new UnitStatModifier(10, 0, 0)
             }
         };
 
@@ -369,7 +369,7 @@ public sealed class WorldEngineBannerTests
         {
             Effects = TestHelpers.SimpleModifierEffects() with
             {
-                Armor = new UnitStatModifier(5, 0)
+                Armor = new UnitStatModifier(5, 0, 0)
             }
         };
 
@@ -488,7 +488,7 @@ public sealed class WorldEngineBannerTests
         {
             Effects = TestHelpers.SimpleModifierEffects() with
             {
-                Armor = new UnitStatModifier(10, 0)
+                Armor = new UnitStatModifier(10, 0, 0)
             }
         };
 
@@ -589,8 +589,8 @@ public sealed class WorldEngineBannerTests
         {
             Effects = TestHelpers.SimpleModifierEffects() with
             {
-                Armor = new UnitStatModifier(10, 0),
-                Damage = new UnitStatModifier(0, 20)
+                Armor = new UnitStatModifier(10, 0, 0),
+                Damage = new UnitStatModifier(0, 20, 0)
             }
         };
 

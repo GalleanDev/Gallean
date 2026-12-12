@@ -94,6 +94,8 @@ internal sealed class UnitModifierBuilder
 
     private static UnitStatModifier Add(UnitStatModifier stat, UnitStatModifier other)
     {
-        return new UnitStatModifier(stat.Flat + other.Flat, stat.Percent + other.Percent);
+        int compoundPercent = ((100 + stat.CompoundPercent) * (100 + other.CompoundPercent) / 100) - 100;
+
+        return new UnitStatModifier(stat.Flat + other.Flat, stat.Percent + other.Percent, compoundPercent);
     }
 }

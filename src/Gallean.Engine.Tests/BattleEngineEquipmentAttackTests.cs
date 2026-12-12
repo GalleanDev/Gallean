@@ -86,7 +86,7 @@ public sealed class BattleEngineEquipmentAttackTests
         {
             Effects = TestHelpers.SimpleModifierEffects() with
             {
-                Damage = new UnitStatModifier(0, 100)
+                Damage = new UnitStatModifier(0, 100, 0)
             }
         };
 

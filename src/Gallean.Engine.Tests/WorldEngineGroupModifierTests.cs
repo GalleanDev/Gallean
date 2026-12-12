@@ -18,11 +18,11 @@ public sealed class WorldEngineGroupModifierTests
 
         UnitModifierDefinition shield = TestHelpers.SimpleModifier("shield") with
         {
-            Effects = TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(5, 0) }
+            Effects = TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(5, 0, 0) }
         };
         UnitModifierDefinition aura = TestHelpers.SimpleModifier("aura") with
         {
-            Effects = TestHelpers.SimpleModifierEffects() with { Initiative = new UnitStatModifier(5, 0) },
+            Effects = TestHelpers.SimpleModifierEffects() with { Initiative = new UnitStatModifier(5, 0, 0) },
             GroupModifiers = [new UnitGroupModifier(UnitGroupModifierType.All, shield.Id, false)]
         };
 
@@ -132,7 +132,7 @@ public sealed class WorldEngineGroupModifierTests
 
         UnitModifierDefinition shield = TestHelpers.SimpleModifier("shield") with
         {
-            Effects = TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(5, 0) }
+            Effects = TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(5, 0, 0) }
         };
         UnitModifierDefinition aura = TestHelpers.SimpleModifier("aura") with { GroupModifiers = [new UnitGroupModifier(UnitGroupModifierType.All, shield.Id, false)] };
         UnitModifierDefinition staleModifier = TestHelpers.SimpleModifier("stale");
@@ -241,7 +241,7 @@ public sealed class WorldEngineGroupModifierTests
 
         UnitModifierDefinition shield = TestHelpers.SimpleModifier("shield") with
         {
-            Effects = TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(5, 0) }
+            Effects = TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(5, 0, 0) }
         };
         UnitModifierDefinition aura = TestHelpers.SimpleModifier("aura") with { GroupModifiers = [new UnitGroupModifier(UnitGroupModifierType.All, shield.Id, false)] };
 
@@ -315,11 +315,11 @@ public sealed class WorldEngineGroupModifierTests
 
         UnitModifierDefinition cover = TestHelpers.SimpleModifier("cover") with
         {
-            Effects = TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(10, 0) }
+            Effects = TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(10, 0, 0) }
         };
         UnitModifierDefinition flank = TestHelpers.SimpleModifier("flank") with
         {
-            Effects = TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(5, 0) }
+            Effects = TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(5, 0, 0) }
         };
         UnitModifierDefinition aura = TestHelpers.SimpleModifier("aura") with
         {

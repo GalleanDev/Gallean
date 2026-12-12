@@ -27,7 +27,7 @@ public sealed class WorldEngineUnitModifierTests
         {
             Effects = TestHelpers.SimpleModifierEffects() with
             {
-                Leadership = new UnitStatModifier(1, 0)
+                Leadership = new UnitStatModifier(1, 0, 0)
             }
         };
 
@@ -106,7 +106,7 @@ public sealed class WorldEngineUnitModifierTests
         {
             Effects = TestHelpers.SimpleModifierEffects() with
             {
-                VisionRadius = new UnitStatModifier(2, 0)
+                VisionRadius = new UnitStatModifier(2, 0, 0)
             }
         };
 
@@ -159,7 +159,7 @@ public sealed class WorldEngineUnitModifierTests
         {
             Effects = TestHelpers.SimpleModifierEffects() with
             {
-                VisionRadius = new UnitStatModifier(5, 0)
+                VisionRadius = new UnitStatModifier(5, 0, 0)
             }
         };
 
@@ -210,7 +210,7 @@ public sealed class WorldEngineUnitModifierTests
         {
             Effects = TestHelpers.SimpleModifierEffects() with
             {
-                VisionRadius = new UnitStatModifier(2, 0)
+                VisionRadius = new UnitStatModifier(2, 0, 0)
             }
         };
 
@@ -263,7 +263,7 @@ public sealed class WorldEngineUnitModifierTests
         {
             Effects = TestHelpers.SimpleModifierEffects() with
             {
-                VisionRadius = new UnitStatModifier(3, 0)
+                VisionRadius = new UnitStatModifier(3, 0, 0)
             }
         };
 
@@ -355,7 +355,7 @@ public sealed class WorldEngineUnitModifierTests
         {
             Effects = TestHelpers.SimpleModifierEffects() with
             {
-                Damage = new UnitStatModifier(0, 30)
+                Damage = new UnitStatModifier(0, 30, 0)
             }
         };
         UnitModifierDefinition lastingDefinition = expiringDefinition with { Id = new UnitModifierDefinitionId("lasting") };
@@ -431,7 +431,7 @@ public sealed class WorldEngineUnitModifierTests
         {
             Effects = TestHelpers.SimpleModifierEffects() with
             {
-                Hitpoints = new UnitStatModifier(50, 0)
+                Hitpoints = new UnitStatModifier(50, 0, 0)
             }
         };
 
@@ -511,7 +511,7 @@ public sealed class WorldEngineUnitModifierTests
             [
                 new UnitModifierConditionalEffects(
                     [new UnitModifierCondition.Level(UnitModifierCondition.ComparisonType.Greater, 2)],
-                    TestHelpers.SimpleModifierEffects() with { Leadership = new UnitStatModifier(1, 0) },
+                    TestHelpers.SimpleModifierEffects() with { Leadership = new UnitStatModifier(1, 0, 0) },
                     IsSecondaryAttack: false)
             ]
         };

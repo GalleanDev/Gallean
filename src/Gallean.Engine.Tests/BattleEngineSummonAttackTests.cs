@@ -1904,7 +1904,7 @@ public sealed class BattleEngineSummonAttackTests
     {
         UnitModifierDefinition impModifier = TestHelpers.SimpleModifier("imp-native") with
         {
-            Effects = TestHelpers.SimpleModifierEffects() with { Hitpoints = new UnitStatModifier(10, 0) }
+            Effects = TestHelpers.SimpleModifierEffects() with { Hitpoints = new UnitStatModifier(10, 0, 0) }
         };
 
         UnitDefinition impDefinition = TestHelpers.SimpleUnitDefinition("imp", maxHitpoints: 20, initiative: 35, damage: 8) with

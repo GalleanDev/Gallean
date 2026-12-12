@@ -138,7 +138,7 @@ public sealed class UnitStatsProviderTests
     public void FortificationModifierTest()
     {
         UnitDefinition definition = TestHelpers.SimpleUnitDefinition("unit", maxHitpoints: 100, initiative: 50, damage: 25) with { Armor = 45 };
-        UnitModifierDefinition protection = TestHelpers.SimpleModifier("protection") with { Effects = TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(30, 0) } };
+        UnitModifierDefinition protection = TestHelpers.SimpleModifier("protection") with { Effects = TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(30, 0, 0) } };
         IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder().AddUnit(definition).AddUnitModifier(protection).Build();
         GlobalVariables globals = new();
 
@@ -161,7 +161,7 @@ public sealed class UnitStatsProviderTests
     public void FortificationModifierCappedTest()
     {
         UnitDefinition definition = TestHelpers.SimpleUnitDefinition("unit", maxHitpoints: 100, initiative: 50, damage: 25) with { Armor = 80 };
-        UnitModifierDefinition protection = TestHelpers.SimpleModifier("protection") with { Effects = TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(30, 0) } };
+        UnitModifierDefinition protection = TestHelpers.SimpleModifier("protection") with { Effects = TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(30, 0, 0) } };
         IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder().AddUnit(definition).AddUnitModifier(protection).Build();
         GlobalVariables globals = new();
 
@@ -184,7 +184,7 @@ public sealed class UnitStatsProviderTests
     public void FortificationModifierShatterTest()
     {
         UnitDefinition definition = TestHelpers.SimpleUnitDefinition("unit", maxHitpoints: 100, initiative: 50, damage: 25) with { Armor = 45 };
-        UnitModifierDefinition protection = TestHelpers.SimpleModifier("protection") with { Effects = TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(30, 0) } };
+        UnitModifierDefinition protection = TestHelpers.SimpleModifier("protection") with { Effects = TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(30, 0, 0) } };
         IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder().AddUnit(definition).AddUnitModifier(protection).Build();
         GlobalVariables globals = new();
 
@@ -425,7 +425,7 @@ public sealed class UnitStatsProviderTests
     {
         UnitAttackDefinition poison = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("poison"), initiative: 50, damage: 10, accuracy: 80, reach: UnitAttackReach.Any) with { Type = UnitAttackType.Poison };
         UnitDefinition definition = TestHelpers.SimpleUnitDefinition("unit", maxHitpoints: 100, initiative: 50, damage: 25) with { SecondaryAttack = poison };
-        UnitModifierDefinition might = TestHelpers.SimpleModifier("might") with { Effects = TestHelpers.SimpleModifierEffects() with { Damage = new UnitStatModifier(0, 100) } };
+        UnitModifierDefinition might = TestHelpers.SimpleModifier("might") with { Effects = TestHelpers.SimpleModifierEffects() with { Damage = new UnitStatModifier(0, 100, 0) } };
         IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder().AddUnit(definition).AddUnitModifier(might).Build();
         GlobalVariables globals = new();
 
@@ -842,19 +842,19 @@ public sealed class UnitStatsProviderTests
             [
                 new UnitModifierConditionalEffects(
                     [new UnitModifierCondition.HitpointsPercent(UnitModifierCondition.ComparisonType.Less, 50)],
-                    TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(1, 0) },
+                    TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(1, 0, 0) },
                     IsSecondaryAttack: false),
                 new UnitModifierConditionalEffects(
                     [new UnitModifierCondition.HitpointsPercent(UnitModifierCondition.ComparisonType.LessOrEqual, 50)],
-                    TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(2, 0) },
+                    TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(2, 0, 0) },
                     IsSecondaryAttack: false),
                 new UnitModifierConditionalEffects(
                     [new UnitModifierCondition.HitpointsPercent(UnitModifierCondition.ComparisonType.Greater, 50)],
-                    TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(4, 0) },
+                    TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(4, 0, 0) },
                     IsSecondaryAttack: false),
                 new UnitModifierConditionalEffects(
                     [new UnitModifierCondition.HitpointsPercent(UnitModifierCondition.ComparisonType.GreaterOrEqual, 50)],
-                    TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(8, 0) },
+                    TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(8, 0, 0) },
                     IsSecondaryAttack: false)
             ]
         };
@@ -904,12 +904,12 @@ public sealed class UnitStatsProviderTests
         UnitDefinition definition = TestHelpers.SimpleUnitDefinition("unit", maxHitpoints: 100, initiative: 50, damage: 25);
         UnitModifierDefinition modifier = TestHelpers.SimpleModifier("modifier") with
         {
-            Effects = TestHelpers.SimpleModifierEffects() with { Hitpoints = new UnitStatModifier(0, 100) },
+            Effects = TestHelpers.SimpleModifierEffects() with { Hitpoints = new UnitStatModifier(0, 100, 0) },
             ConditionalEffects =
             [
                 new UnitModifierConditionalEffects(
                     [new UnitModifierCondition.HitpointsPercent(UnitModifierCondition.ComparisonType.Less, 50)],
-                    TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(10, 0) },
+                    TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(10, 0, 0) },
                     IsSecondaryAttack: false)
             ]
         };
@@ -954,7 +954,7 @@ public sealed class UnitStatsProviderTests
             [
                 new UnitModifierConditionalEffects(
                     [new UnitModifierCondition.Level(UnitModifierCondition.ComparisonType.GreaterOrEqual, 3)],
-                    TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(10, 0) },
+                    TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(10, 0, 0) },
                     IsSecondaryAttack: false)
             ]
         };
@@ -1006,7 +1006,7 @@ public sealed class UnitStatsProviderTests
                         new UnitModifierCondition.HitpointsPercent(UnitModifierCondition.ComparisonType.Less, 50),
                         new UnitModifierCondition.Level(UnitModifierCondition.ComparisonType.GreaterOrEqual, 3)
                     ],
-                    TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(10, 0) },
+                    TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(10, 0, 0) },
                     IsSecondaryAttack: false)
             ]
         };
@@ -1064,7 +1064,7 @@ public sealed class UnitStatsProviderTests
             [
                 new UnitModifierConditionalEffects(
                     [new UnitModifierCondition.HitpointsPercent(UnitModifierCondition.ComparisonType.Less, 50)],
-                    TestHelpers.SimpleModifierEffects() with { Damage = new UnitStatModifier(0, 50), Accuracy = new UnitStatModifier(-20, 0), DrainPercent = 25 },
+                    TestHelpers.SimpleModifierEffects() with { Damage = new UnitStatModifier(0, 50, 0), Accuracy = new UnitStatModifier(-20, 0, 0), DrainPercent = 25 },
                     IsSecondaryAttack: false)
             ]
         };
@@ -1128,7 +1128,7 @@ public sealed class UnitStatsProviderTests
             [
                 new UnitModifierConditionalEffects(
                     [new UnitModifierCondition.HitpointsPercent(UnitModifierCondition.ComparisonType.Less, 50)],
-                    TestHelpers.SimpleModifierEffects() with { RegenerationPercent = 20, Damage = new UnitStatModifier(10, 0) },
+                    TestHelpers.SimpleModifierEffects() with { RegenerationPercent = 20, Damage = new UnitStatModifier(10, 0, 0) },
                     IsSecondaryAttack: false)
             ]
         };
@@ -1203,11 +1203,11 @@ public sealed class UnitStatsProviderTests
             [
                 new UnitModifierConditionalEffects(
                     [new UnitModifierCondition.Level(UnitModifierCondition.ComparisonType.GreaterOrEqual, 3)],
-                    TestHelpers.SimpleModifierEffects() with { Hitpoints = new UnitStatModifier(0, 100) },
+                    TestHelpers.SimpleModifierEffects() with { Hitpoints = new UnitStatModifier(0, 100, 0) },
                     IsSecondaryAttack: false),
                 new UnitModifierConditionalEffects(
                     [new UnitModifierCondition.HitpointsPercent(UnitModifierCondition.ComparisonType.Less, 50)],
-                    TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(10, 0) },
+                    TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(10, 0, 0) },
                     IsSecondaryAttack: false)
             ]
         };
@@ -1247,12 +1247,12 @@ public sealed class UnitStatsProviderTests
         UnitDefinition definition = TestHelpers.SimpleUnitDefinition("unit", maxHitpoints: 100, initiative: 50, damage: 25);
         UnitModifierDefinition modifier = TestHelpers.SimpleModifier("modifier") with
         {
-            Effects = TestHelpers.SimpleModifierEffects() with { Hitpoints = new UnitStatModifier(0, 100) },
+            Effects = TestHelpers.SimpleModifierEffects() with { Hitpoints = new UnitStatModifier(0, 100, 0) },
             ConditionalEffects =
             [
                 new UnitModifierConditionalEffects(
                     [new UnitModifierCondition.Hitpoints(UnitModifierCondition.ComparisonType.Less, 50)],
-                    TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(10, 0) },
+                    TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(10, 0, 0) },
                     IsSecondaryAttack: false)
             ]
         };
@@ -1292,11 +1292,11 @@ public sealed class UnitStatsProviderTests
             [
                 new UnitModifierConditionalEffects(
                     [new UnitModifierCondition.Size(IsLarge: false)],
-                    TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(10, 0) },
+                    TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(10, 0, 0) },
                     IsSecondaryAttack: false),
                 new UnitModifierConditionalEffects(
                     [new UnitModifierCondition.Size(IsLarge: true)],
-                    TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(20, 0) },
+                    TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(20, 0, 0) },
                     IsSecondaryAttack: false)
             ]
         };
@@ -1341,7 +1341,7 @@ public sealed class UnitStatsProviderTests
             [
                 new UnitModifierConditionalEffects(
                     [new UnitModifierCondition.LeaderCategory(UnitLeaderCategory.Explorer)],
-                    TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(10, 0) },
+                    TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(10, 0, 0) },
                     IsSecondaryAttack: false)
             ]
         };
@@ -1395,7 +1395,7 @@ public sealed class UnitStatsProviderTests
             [
                 new UnitModifierConditionalEffects(
                     [new UnitModifierCondition.Unit(namedDefinition.Id)],
-                    TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(10, 0) },
+                    TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(10, 0, 0) },
                     IsSecondaryAttack: false)
             ]
         };
@@ -1439,7 +1439,7 @@ public sealed class UnitStatsProviderTests
             [
                 new UnitModifierConditionalEffects(
                     [new UnitModifierCondition.Modifier(companion.Id)],
-                    TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(10, 0) },
+                    TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(10, 0, 0) },
                     IsSecondaryAttack: false)
             ]
         };
@@ -1652,12 +1652,12 @@ public sealed class UnitStatsProviderTests
         UnitDefinition definition = TestHelpers.SimpleUnitDefinition("unit", maxHitpoints: 100, initiative: 50, damage: 25);
         UnitModifierDefinition modifier = TestHelpers.SimpleModifier("modifier") with
         {
-            Effects = TestHelpers.SimpleModifierEffects() with { Hitpoints = new UnitStatModifier(0, 100) },
+            Effects = TestHelpers.SimpleModifierEffects() with { Hitpoints = new UnitStatModifier(0, 100, 0) },
             ConditionalEffects =
             [
                 new UnitModifierConditionalEffects(
                     [new UnitModifierCondition.HitpointsPercent(UnitModifierCondition.ComparisonType.Less, 30)],
-                    TestHelpers.SimpleModifierEffects() with { Hitpoints = new UnitStatModifier(0, 15) },
+                    TestHelpers.SimpleModifierEffects() with { Hitpoints = new UnitStatModifier(0, 15, 0) },
                     IsSecondaryAttack: false)
             ]
         };
@@ -1702,26 +1702,26 @@ public sealed class UnitStatsProviderTests
         UnitDefinition definition = TestHelpers.SimpleUnitDefinition("unit", maxHitpoints: 100, initiative: 50, damage: 40) with { SecondaryAttack = poison };
         UnitModifierDefinition modifier = TestHelpers.SimpleModifier("modifier") with
         {
-            Effects = TestHelpers.SimpleModifierEffects() with { Damage = new UnitStatModifier(0, 50) },
+            Effects = TestHelpers.SimpleModifierEffects() with { Damage = new UnitStatModifier(0, 50, 0) },
             ConditionalEffects =
             [
                 new UnitModifierConditionalEffects(
                     [],
                     TestHelpers.SimpleModifierEffects() with
                     {
-                        Damage = new UnitStatModifier(5, 0),
-                        Accuracy = new UnitStatModifier(20, 0),
+                        Damage = new UnitStatModifier(5, 0, 0),
+                        Accuracy = new UnitStatModifier(20, 0, 0),
                         AttackSource = UnitAttackSource.Fire,
                         AttackIsInfinite = true
                     },
                     IsSecondaryAttack: true),
                 new UnitModifierConditionalEffects(
                     [new UnitModifierCondition.HitpointsPercent(UnitModifierCondition.ComparisonType.Less, 50)],
-                    TestHelpers.SimpleModifierEffects() with { Damage = new UnitStatModifier(0, 100) },
+                    TestHelpers.SimpleModifierEffects() with { Damage = new UnitStatModifier(0, 100, 0) },
                     IsSecondaryAttack: true),
                 new UnitModifierConditionalEffects(
                     [new UnitModifierCondition.HitpointsPercent(UnitModifierCondition.ComparisonType.Less, 50)],
-                    TestHelpers.SimpleModifierEffects() with { Accuracy = new UnitStatModifier(-30, 0) },
+                    TestHelpers.SimpleModifierEffects() with { Accuracy = new UnitStatModifier(-30, 0, 0) },
                     IsSecondaryAttack: false)
             ]
         };
@@ -1828,7 +1828,7 @@ public sealed class UnitStatsProviderTests
             HighLevelUpgrade: UnitDynamicUpgrade.Empty);
         UnitModifierDefinition modifier = TestHelpers.SimpleModifier("modifier") with
         {
-            Effects = TestHelpers.SimpleModifierEffects() with { Damage = new UnitStatModifier(0, 50) },
+            Effects = TestHelpers.SimpleModifierEffects() with { Damage = new UnitStatModifier(0, 50, 0) },
             ConditionalEffects =
             [
                 new UnitModifierConditionalEffects(
@@ -1980,7 +1980,7 @@ public sealed class UnitStatsProviderTests
             Effects = TestHelpers.SimpleModifierEffects() with
             {
                 AttackConversion = UnitAttackConversionType.Damage,
-                Damage = new UnitStatModifier(0, 50)
+                Damage = new UnitStatModifier(0, 50, 0)
             }
         };
         IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()

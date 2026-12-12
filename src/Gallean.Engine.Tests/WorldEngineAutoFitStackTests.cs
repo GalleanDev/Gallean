@@ -293,7 +293,7 @@ public sealed class WorldEngineAutoFitStackTests
         {
             Effects = TestHelpers.SimpleModifierEffects() with
             {
-                Damage = new UnitStatModifier(20, 0)
+                Damage = new UnitStatModifier(20, 0, 0)
             }
         };
         ItemDefinition weapon = new(
@@ -388,7 +388,7 @@ public sealed class WorldEngineAutoFitStackTests
         {
             Effects = TestHelpers.SimpleModifierEffects() with
             {
-                Damage = new UnitStatModifier(20, 0)
+                Damage = new UnitStatModifier(20, 0, 0)
             }
         };
         ItemDefinition weapon = new(

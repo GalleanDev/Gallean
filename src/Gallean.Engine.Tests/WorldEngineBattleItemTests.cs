@@ -439,7 +439,7 @@ public sealed class WorldEngineBattleItemTests
         {
             Effects = TestHelpers.SimpleModifierEffects() with
             {
-                Damage = new UnitStatModifier(0, 30)
+                Damage = new UnitStatModifier(0, 30, 0)
             }
         };
 

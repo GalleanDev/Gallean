@@ -7,7 +7,7 @@ public sealed class UnitStatModifierCalculatorTests
     [Test]
     public void ApplyStatTest()
     {
-        ImmutableArray<UnitStatModifier> modifiers = [new(20, 0), new(0, 50)];
+        ImmutableArray<UnitStatModifier> modifiers = [new(20, 0, 0), new(0, 50, 0)];
 
         using (Assert.EnterMultipleScope())
         {
@@ -28,5 +28,39 @@ public sealed class UnitStatModifierCalculatorTests
             Assert.That(UnitStatModifierCalculator.ApplyRate(modifiers, 5, UnitModifierStackingType.Sum), Is.EqualTo(30));
             Assert.That(UnitStatModifierCalculator.ApplyRate(modifiers, 5, UnitModifierStackingType.Max), Is.EqualTo(15));
         }
+    }
+
+    [Test]
+    public void ApplyCompoundStatTest()
+    {
+        ImmutableArray<UnitStatModifier> modifiers = [new(10, 0, 0), new(0, 50, 0), new(0, 0, 20), new(0, 0, 20)];
+
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(UnitStatModifierCalculator.ApplyStat(modifiers, 100, 0, 1000, UnitModifierStackingType.Chain), Is.EqualTo(237));
+            Assert.That(UnitStatModifierCalculator.ApplyStat(modifiers, 100, 0, 1000, UnitModifierStackingType.Sum), Is.EqualTo(230));
+            Assert.That(UnitStatModifierCalculator.ApplyStat(modifiers, 100, 0, 1000, UnitModifierStackingType.Max), Is.EqualTo(150));
+        }
+    }
+
+    [Test]
+    public void ApplyRepeatedCompoundStatTest()
+    {
+        ImmutableArray<UnitStatModifier> modifiers = [.. Enumerable.Repeat(new UnitStatModifier(0, 0, 10), 10)];
+
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(UnitStatModifierCalculator.ApplyStat(modifiers, 25, 0, 1000, UnitModifierStackingType.Chain), Is.EqualTo(57));
+            Assert.That(UnitStatModifierCalculator.ApplyStat(modifiers, 25, 0, 1000, UnitModifierStackingType.Sum), Is.EqualTo(64));
+            Assert.That(UnitStatModifierCalculator.ApplyStat(modifiers, 25, 0, 1000, UnitModifierStackingType.Max), Is.EqualTo(27));
+        }
+    }
+
+    [Test]
+    public void ApplyCompoundStatCapTest()
+    {
+        ImmutableArray<UnitStatModifier> modifiers = [.. Enumerable.Repeat(new UnitStatModifier(0, 0, 100), 40)];
+
+        Assert.That(UnitStatModifierCalculator.ApplyStat(modifiers, 100, 0, 1000, UnitModifierStackingType.Sum), Is.EqualTo(1000));
     }
 }

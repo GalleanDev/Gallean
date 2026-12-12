@@ -353,7 +353,7 @@ public sealed class BattleEngineAlternativeAttackTests
         {
             Effects = TestHelpers.SimpleModifierEffects() with
             {
-                Damage = new UnitStatModifier(0, 50)
+                Damage = new UnitStatModifier(0, 50, 0)
             }
         };
 
