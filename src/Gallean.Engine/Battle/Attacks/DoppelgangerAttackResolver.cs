@@ -48,7 +48,7 @@ internal sealed class DoppelgangerAttackResolver : IBattleAttackResolver, IStati
                 level);
 
             int? remainingTurns;
-            if (attackStats.IsInfinite)
+            if (HitCalculator.RollInfinite(attackStats, context.Random))
             {
                 remainingTurns = null;
             }

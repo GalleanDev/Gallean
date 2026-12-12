@@ -486,4 +486,86 @@ public sealed class BattleEngineDisableAttackTests
                 CurrentRound = BattleRound.Normal(2)
             }));
     }
+
+    [Test]
+    public void InfiniteChanceTest()
+    {
+        UnitModifierDefinition modifier = TestHelpers.SimpleModifier("chance") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with { AttackInfiniteChancePercent = 50 }
+        };
+        UnitDefinition attackerDefinition = TestHelpers.SimpleUnitDefinition("attacker", maxHitpoints: 10, initiative: 50, damage: 5) with
+        {
+            Attack = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("attacker"), initiative: 50, damage: 0, accuracy: 100, reach: UnitAttackReach.All) with
+            {
+                Type = UnitAttackType.Paralyze,
+                Source = UnitAttackSource.Mind,
+                Level = 1
+            }
+        };
+        UnitDefinition defenderDefinition = TestHelpers.SimpleUnitDefinition("defender", maxHitpoints: 10, initiative: 40, damage: 5);
+
+        BattleUnit attacker = TestHelpers.SimpleBattleUnit(new BattleUnitId(0), null, attackerDefinition.Id, BattleSide.Attacker, hitpoints: 10) with
+        {
+            Modifiers = [UnitModifier.Permanent(modifier.Id)]
+        };
+        BattleUnit lucky = TestHelpers.SimpleBattleUnit(new BattleUnitId(1), null, defenderDefinition.Id, BattleSide.Defender, hitpoints: 10);
+        BattleUnit unlucky = TestHelpers.SimpleBattleUnit(new BattleUnitId(2), null, defenderDefinition.Id, BattleSide.Defender, hitpoints: 10);
+
+        BattleEngine engine = new TestBattleEngineBuilder()
+            .WithDefinition(attackerDefinition)
+            .WithDefinition(defenderDefinition)
+            .WithDefinition(modifier)
+            .WithAttacker(attacker, GridPosition.FrontBottom)
+            .WithDefender(lucky, GridPosition.FrontTop)
+            .WithDefender(unlucky, GridPosition.FrontBottom)
+            .WithRandom(new TestSequenceRandomProvider(1, 1, 1, 50, 1, 1, 49, 3))
+            .Build();
+
+        engine.CheckCommand(new BattleAttackCommand(attacker.Id, new BattleAttackUnitTarget(lucky.Id)), [
+            new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(lucky.Id), [new UnitAttackDefinitionId("attacker")]),
+            new BattleUnitAttackedEvent(attacker.Id, unlucky.Id, new UnitAttackDefinitionId("attacker")),
+            new BattleUnitAttackHitEvent(attacker.Id, unlucky.Id, new UnitAttackDefinitionId("attacker"), 0),
+            new BattleUnitEffectAppliedEvent(attacker.Id, unlucky.Id, new BattleParalyzeStatusEffect(1)),
+            new BattleUnitAttackedEvent(attacker.Id, lucky.Id, new UnitAttackDefinitionId("attacker")),
+            new BattleUnitAttackHitEvent(attacker.Id, lucky.Id, new UnitAttackDefinitionId("attacker"), 0),
+            new BattleUnitEffectAppliedEvent(attacker.Id, lucky.Id, new BattleParalyzeStatusEffect(3)),
+            new BattleUnitTurnEndingEvent(attacker.Id),
+            new BattleUnitTurnEndedEvent(attacker.Id),
+            new BattleUnitTurnStartedEvent(new BattleUnitTurn(lucky.Id, BattleUnitTurnType.Normal)),
+            new BattleUnitEffectDurationDecreasedEvent(lucky.Id),
+            new BattleUnitTurnSkippedEvent(lucky.Id),
+            new BattleUnitTurnEndingEvent(lucky.Id),
+            new BattleUnitTurnEndedEvent(lucky.Id),
+            new BattleUnitTurnStartedEvent(new BattleUnitTurn(unlucky.Id, BattleUnitTurnType.Normal)),
+            new BattleUnitEffectDurationDecreasedEvent(unlucky.Id),
+            new BattleUnitEffectExpiredEvent(unlucky.Id, new BattleParalyzeStatusEffect(0)),
+            new BattleUnitTurnSkippedEvent(unlucky.Id),
+            new BattleUnitTurnEndingEvent(unlucky.Id),
+            new BattleUnitTurnEndedEvent(unlucky.Id),
+            new BattleRoundEndedEvent(),
+            new BattleRoundStartedEvent(
+                BattleRound.Normal(2),
+                [
+                    new BattleUnitTurn(attacker.Id, BattleUnitTurnType.Normal),
+                    new BattleUnitTurn(lucky.Id, BattleUnitTurnType.Normal),
+                    new BattleUnitTurn(unlucky.Id, BattleUnitTurnType.Normal)
+                ]),
+            new BattleUnitTurnStartedEvent(new BattleUnitTurn(attacker.Id, BattleUnitTurnType.Normal))
+        ]);
+
+        Assert.That(engine.State, Is.EqualTo(
+            engine.State with
+            {
+                AttackerGrid = new UnitGrid<BattleUnit>.Builder()
+                    .Place(attacker, GridPosition.FrontBottom, false)
+                    .Build(),
+                DefenderGrid = new UnitGrid<BattleUnit>.Builder()
+                    .Place(lucky with { StatusEffects = [new BattleParalyzeStatusEffect(2)] }, GridPosition.FrontTop, false)
+                    .Place(unlucky, GridPosition.FrontBottom, false)
+                    .Build(),
+                CurrentUnitTurn = new BattleUnitTurn(attacker.Id, BattleUnitTurnType.Normal),
+                CurrentRound = BattleRound.Normal(2)
+            }));
+    }
 }

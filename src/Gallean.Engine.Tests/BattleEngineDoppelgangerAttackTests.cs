@@ -1147,4 +1147,61 @@ public sealed class BattleEngineDoppelgangerAttackTests
             Modifiers: BattleModifiers.None,
             Info: TestHelpers.SimpleBattleInfo())));
     }
+
+    [Test]
+    public void InfiniteChanceTest()
+    {
+        UnitModifierDefinition modifier = TestHelpers.SimpleModifier("chance") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with { AttackInfiniteChancePercent = 50 }
+        };
+        UnitDefinition doppelgangerDefinition = DoppelgangerDefinition();
+        doppelgangerDefinition = doppelgangerDefinition with { Attack = doppelgangerDefinition.Attack with { IsInfinite = false } };
+        UnitDefinition knightDefinition = TestHelpers.SimpleUnitDefinition("knight", maxHitpoints: 120, initiative: 40, damage: 25) with
+        {
+            Level = 3
+        };
+
+        BattleUnit doppelganger = new(new BattleUnitId(0), null, doppelgangerDefinition.Id, BattleSide.Attacker, 30, 0, 0, 3, [UnitModifier.Permanent(modifier.Id)], [], null, [], null, false);
+        BattleUnit knight = new(new BattleUnitId(1), null, knightDefinition.Id, BattleSide.Defender, 120, 0, 0, 3, [], [], null, [], null, false);
+
+        BattleEngine engine = new TestBattleEngineBuilder()
+            .WithDefinition(doppelgangerDefinition)
+            .WithDefinition(knightDefinition)
+            .WithDefinition(modifier)
+            .WithAttacker(doppelganger, GridPosition.FrontBottom)
+            .WithDefender(knight, GridPosition.FrontBottom)
+            .WithRandom(new TestSequenceRandomProvider(49, 49, 49))
+            .Build();
+
+        engine.CheckCommand(new BattleAttackCommand(doppelganger.Id, new BattleAttackUnitTarget(knight.Id)),
+        [
+            new BattleUnitAttackEvent(doppelganger.Id, new BattleAttackUnitTarget(knight.Id), [doppelgangerDefinition.Attack.Id]),
+            new BattleUnitTransformAppliedEvent(doppelganger.Id, doppelganger.Id, BattleTransformType.Doppelganger, knightDefinition.Id, 3, 60, 120, null),
+            new BattleUnitTurnEndingEvent(doppelganger.Id),
+            new BattleUnitTurnEndedEvent(doppelganger.Id),
+            new BattleRoundEndedEvent(),
+            new BattleRoundStartedEvent(BattleRound.Normal(1), [new BattleUnitTurn(doppelganger.Id, BattleUnitTurnType.Normal), new BattleUnitTurn(knight.Id, BattleUnitTurnType.Normal)]),
+            new BattleUnitTurnStartedEvent(new BattleUnitTurn(doppelganger.Id, BattleUnitTurnType.Normal))
+        ]);
+
+        BattleUnit transformed = doppelganger with
+        {
+            DefinitionId = knightDefinition.Id,
+            Hitpoints = 60,
+            StatusEffects = [new BattleTransformStatusEffect(BattleTransformType.Doppelganger, doppelgangerDefinition.Id, 3, null)]
+        };
+
+        Assert.That(engine.State, Is.EqualTo(
+            engine.State with
+            {
+                AttackerGrid = new UnitGrid<BattleUnit>.Builder()
+                    .Place(transformed, GridPosition.FrontBottom, false)
+                    .Build(),
+                DefenderGrid = new UnitGrid<BattleUnit>.Builder()
+                    .Place(knight, GridPosition.FrontBottom, false)
+                    .Build(),
+                CurrentUnitTurn = new BattleUnitTurn(doppelganger.Id, BattleUnitTurnType.Normal)
+            }));
+    }
 }

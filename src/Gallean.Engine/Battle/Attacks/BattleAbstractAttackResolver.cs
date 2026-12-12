@@ -74,8 +74,10 @@ internal abstract class BattleAbstractAttackResolver : IBattleAttackResolver
                 int modifierDrainPercent = attackStats.DrainPercent - attackDrainPercent;
                 int drainHeal = (drainedHitpoints * attackDrainPercent / 100) + (drainedHitpoints * modifierDrainPercent / 100);
 
+                UnitAttackStats hitStats = attackStats with { IsInfinite = HitCalculator.RollInfinite(attackStats, context.Random) };
+
                 events.Add(new BattleUnitAttackHitEvent(attackerId, targetId, attack.Id, damage));
-                events.AddRange(OnHit(state, context, attackerId, targetId, attack, attackStats));
+                events.AddRange(OnHit(state, context, attackerId, targetId, attack, hitStats));
                 events.AddRange(ResolveDrain(state, context, attackerId, drainHeal, DistributesDrainOverflow));
 
                 didHit = true;

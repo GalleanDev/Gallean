@@ -182,6 +182,13 @@ internal static partial class ItemStatRowBuilder
             yield return CreateRow(IconMoniker.Damage, UnitModifierFormatter.FormatAttackIsInfinite(modifier.Effects.AttackIsInfinite.Value));
         }
 
+        if (modifier.Effects.AttackInfiniteChancePercent != 0)
+        {
+            yield return CreateRow(
+                IconMoniker.Damage,
+                Tr("{0}% chance that the attack effect lasts until the battle ends", $"{modifier.Effects.AttackInfiniteChancePercent:+0;-0}"));
+        }
+
         if (modifier.Effects.AttacksTwice is not null)
         {
             yield return CreateRow(IconMoniker.Damage, UnitModifierFormatter.FormatAttacksTwice(modifier.Effects.AttacksTwice.Value));

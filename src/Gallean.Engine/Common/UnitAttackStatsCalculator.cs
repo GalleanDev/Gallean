@@ -177,6 +177,7 @@ internal static class UnitAttackStatsCalculator
             GetSource(attack, effects),
             GetReach(attack, effects),
             IsInfinite(attack, effects),
+            effects.Sum(modifierEffects => modifierEffects.AttackInfiniteChancePercent),
             Math.Min(accuracy, globals.MaxAttackAccuracy),
             GetAccuracyReductionPerTarget(definition, definitions, globals),
             Math.Min(damage, maxDamage),

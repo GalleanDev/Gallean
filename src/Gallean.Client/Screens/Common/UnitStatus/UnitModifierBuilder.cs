@@ -50,6 +50,7 @@ internal sealed class UnitModifierBuilder
                     AttackReach = other.AttackReach ?? effects.AttackReach,
                     AttackDamageRatioPercent = other.AttackDamageRatioPercent ?? effects.AttackDamageRatioPercent,
                     AttackIsInfinite = other.AttackIsInfinite ?? effects.AttackIsInfinite,
+                    AttackInfiniteChancePercent = effects.AttackInfiniteChancePercent + other.AttackInfiniteChancePercent,
                     AttacksTwice = other.AttacksTwice ?? effects.AttacksTwice,
                     AttackProtectionPercent = effects.AttackProtectionPercent + other.AttackProtectionPercent,
                     IgnoresAttackProtection = effects.IgnoresAttackProtection || other.IgnoresAttackProtection,

@@ -470,6 +470,7 @@ public sealed class MercenaryTabViewModelTests
                 AttackReach: null,
                 AttackDamageRatioPercent: null,
                 AttackIsInfinite: null,
+                AttackInfiniteChancePercent: 0,
                 AttacksTwice: null,
                 AttackProtectionPercent: 0,
                 IgnoresAttackProtection: false,

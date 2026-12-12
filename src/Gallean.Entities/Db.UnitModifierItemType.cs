@@ -51,6 +51,7 @@ public static partial class Db
         TransformSelfLevel = 45,
         SummonExperience = 46,
         DoppelgangerExperience = 47,
-        TransformSelfExperience = 48
+        TransformSelfExperience = 48,
+        AttackInfiniteChance = 49
     }
 }

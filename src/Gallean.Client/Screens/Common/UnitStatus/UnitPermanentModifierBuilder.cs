@@ -259,6 +259,7 @@ internal static class UnitPermanentModifierBuilder
                 AttackReach = null,
                 AttackDamageRatioPercent = null,
                 AttackIsInfinite = null,
+                AttackInfiniteChancePercent = 0,
                 AttacksTwice = null,
                 AttackProtectionPercent = 0,
                 IgnoresAttackProtection = false,

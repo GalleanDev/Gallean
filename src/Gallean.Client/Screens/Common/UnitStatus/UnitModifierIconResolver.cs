@@ -84,7 +84,9 @@ internal static class UnitModifierIconResolver
         {
             return IconMoniker.Damage;
         }
-        else if (modifier.Effects.AttackIsInfinite is not null || modifier.Effects.AttacksTwice is not null)
+        else if (modifier.Effects.AttackIsInfinite is not null ||
+                 modifier.Effects.AttackInfiniteChancePercent != 0 ||
+                 modifier.Effects.AttacksTwice is not null)
         {
             return IconMoniker.Damage;
         }

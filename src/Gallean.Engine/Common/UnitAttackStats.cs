@@ -4,6 +4,7 @@ public sealed record UnitAttackStats(
     UnitAttackSource Source,
     UnitAttackReach Reach,
     bool IsInfinite,
+    int InfiniteChancePercent,
     int Accuracy,
     int AccuracyReductionPerTarget,
     int Damage,

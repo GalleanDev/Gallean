@@ -31,6 +31,7 @@ public sealed record UnitModifierEffects(
     UnitAttackReach? AttackReach,
     int? AttackDamageRatioPercent,
     bool? AttackIsInfinite,
+    int AttackInfiniteChancePercent,
     bool? AttacksTwice,
     int AttackProtectionPercent,
     bool IgnoresAttackProtection,
