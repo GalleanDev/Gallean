@@ -14,7 +14,7 @@ internal static class UnitModifierCalculator
     {
         ImmutableArray<UnitModifierDefinition> modifierDefinitions = [.. modifiers.Select(modifier => definitions.GetUnitModifier(modifier.DefinitionId))];
 
-        if (modifierDefinitions.Any(ReadsHitpoints))
+        if (modifierDefinitions.Any(modifier => modifier.ConditionalEffects.Any(effects => effects.Conditions.Any(AffectsHitpoints))))
         {
             int maxHitpoints = UnitStatsCalculator.GetMaxHitpoints(definition, level, modifiers, definitions, globals);
 
@@ -23,6 +23,20 @@ internal static class UnitModifierCalculator
         else
         {
             return GetEffects(modifierDefinitions, condition => CheckAtAnyHitpoints(condition, modifiers, definition, level));
+        }
+
+        static bool AffectsHitpoints(UnitModifierCondition condition)
+        {
+            return condition switch
+            {
+                UnitModifierCondition.Hitpoints => true,
+                UnitModifierCondition.HitpointsPercent => true,
+                UnitModifierCondition.Size => false,
+                UnitModifierCondition.LeaderCategory => false,
+                UnitModifierCondition.Unit => false,
+                UnitModifierCondition.Modifier => false,
+                UnitModifierCondition.Level => false,
+            };
         }
     }
 
@@ -57,11 +71,6 @@ internal static class UnitModifierCalculator
         }
 
         return effects.ToImmutable();
-    }
-
-    private static bool ReadsHitpoints(UnitModifierDefinition modifierDefinition)
-    {
-        return modifierDefinition.ConditionalEffects.Any(conditionalEffects => conditionalEffects.Conditions.Any(condition => condition is UnitModifierCondition.HitpointsPercent or UnitModifierCondition.Hitpoints));
     }
 
     private static bool Check(
