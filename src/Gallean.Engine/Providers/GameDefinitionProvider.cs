@@ -1065,6 +1065,7 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
     private static UnitAttackDefinition ConvertAttack(GlobalDatabase globalDb, Db.Attack attack)
     {
         UnitAttackType type = ConvertAttackType(attack.Type);
+        UnitAttackReach reach = ConvertAttackReach(attack.Reach);
 
         ImmutableArray<UnitDefinitionId> summonUnitIds = [];
         ImmutableArray<UnitDefinitionId> transformUnitIds = [];
@@ -1076,6 +1077,9 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
                 summonUnitIds = LoadSummonUnitIds(globalDb, attack);
                 break;
             case UnitAttackType.TransformSelf:
+                transformUnitIds = LoadTransformUnitIds(globalDb, attack);
+                reach = reach with { Area = UnitAttackArea.Target };
+                break;
             case UnitAttackType.TransformEnemy:
                 transformUnitIds = LoadTransformUnitIds(globalDb, attack);
                 break;
@@ -1091,7 +1095,7 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
             ConvertAttackSource(attack.Source),
             attack.Initiative,
             attack.Power,
-            ConvertAttackReach(attack.Reach),
+            reach,
             attack.QuantityDamage ?? 0,
             attack.QuantityHeal ?? 0,
             attack.Level ?? 0,

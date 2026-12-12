@@ -1793,4 +1793,39 @@ public sealed class GameDefinitionProviderTests
             new UnitDefinitionId("g000uu0001")
         ]));
     }
+
+    [Test]
+    public void TransformSelfAttackReachTest()
+    {
+        GlobalDatabase commonDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
+
+        Db.Id attackId = new("g000aa9022");
+
+        Dictionary<Db.Id, Db.Attack> attacks = new(commonDb.Attacks)
+        {
+            [attackId] = commonDb.Attacks[attackId] with { Reach = Db.AttackReachType.All }
+        };
+
+        GlobalDatabase globalDb = commonDb with { Attacks = attacks };
+
+        GameDefinitionProvider provider = new(globalDb, modId: null);
+
+        Assert.That(provider.GetAttack(new UnitAttackDefinitionId("g000aa9022")), Is.EqualTo(new UnitAttackDefinition(
+            Id: new UnitAttackDefinitionId("g000aa9022"),
+            NameTextId: new GlobalTextId("x000tg8822"),
+            Type: UnitAttackType.TransformSelf,
+            Source: UnitAttackSource.Life,
+            Initiative: 30,
+            Accuracy: 100,
+            Reach: UnitAttackReach.Any,
+            Damage: 0,
+            Heal: 0,
+            Level: 0,
+            IsInfinite: true,
+            SummonUnitIds: [],
+            TransformUnitIds: [new UnitDefinitionId("g000uu0092")],
+            HasCriticalHit: false,
+            AlternativeAttackId: null,
+            WardModifierIds: [])));
+    }
 }
