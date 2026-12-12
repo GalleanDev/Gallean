@@ -11,6 +11,8 @@ public sealed record UnitModifierEffects(
     int RegenerationPercent,
     UnitStatModifier Armor,
     UnitStatModifier Initiative,
+    UnitStatModifier ExperienceKilled,
+    UnitStatModifier ExperienceNextLevel,
     UnitStatModifier Damage,
     UnitStatModifier Accuracy,
     UnitStatModifier Heal,

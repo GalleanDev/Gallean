@@ -7,6 +7,8 @@ internal sealed record UnitModifierStacking(
     UnitModifierStackingType RegenerationPercent,
     UnitModifierStackingType Armor,
     UnitModifierStackingType Initiative,
+    UnitModifierStackingType ExperienceKilled,
+    UnitModifierStackingType ExperienceNextLevel,
     UnitModifierStackingType Damage,
     UnitModifierStackingType Accuracy,
     UnitModifierStackingType Heal,

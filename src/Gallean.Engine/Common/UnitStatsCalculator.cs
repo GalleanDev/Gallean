@@ -179,6 +179,8 @@ internal static class UnitStatsCalculator
         ImmutableArray<UnitStatModifier> hitpointsModifiers = [.. effects.Select(modifierEffects => modifierEffects.Hitpoints)];
         ImmutableArray<UnitStatModifier> armorModifiers = [.. effects.Select(modifierEffects => modifierEffects.Armor)];
         ImmutableArray<UnitStatModifier> initiativeModifiers = [.. effects.Select(modifierEffects => modifierEffects.Initiative)];
+        ImmutableArray<UnitStatModifier> experienceKilledModifiers = [.. effects.Select(modifierEffects => modifierEffects.ExperienceKilled)];
+        ImmutableArray<UnitStatModifier> experienceNextLevelModifiers = [.. effects.Select(modifierEffects => modifierEffects.ExperienceNextLevel)];
         ImmutableArray<int> regenerationModifiers = [.. effects.Select(modifierEffects => modifierEffects.RegenerationPercent)];
 
         return stats with
@@ -190,7 +192,11 @@ internal static class UnitStatsCalculator
             Regeneration = UnitStatModifierCalculator.ApplyRate(
                 regenerationModifiers, stats.Regeneration, modifierStacking.RegenerationPercent),
             Initiative = UnitStatModifierCalculator.ApplyStat(
-                initiativeModifiers, stats.Initiative, globals.MinAttackInitiative, globals.MaxAttackInitiative, modifierStacking.Initiative)
+                initiativeModifiers, stats.Initiative, globals.MinAttackInitiative, globals.MaxAttackInitiative, modifierStacking.Initiative),
+            ExperienceKilled = UnitStatModifierCalculator.ApplyStat(
+                experienceKilledModifiers, stats.ExperienceKilled, globals.MinExperienceKilled, int.MaxValue, modifierStacking.ExperienceKilled),
+            ExperienceNextLevel = UnitStatModifierCalculator.ApplyStat(
+                experienceNextLevelModifiers, stats.ExperienceNextLevel, globals.MinExperienceNextLevel, int.MaxValue, modifierStacking.ExperienceNextLevel)
         };
     }
 }

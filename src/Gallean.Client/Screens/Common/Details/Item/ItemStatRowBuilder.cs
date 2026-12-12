@@ -92,6 +92,16 @@ internal static partial class ItemStatRowBuilder
             yield return CreateRow(IconMoniker.Initiative, Tr("Initiative"), value);
         }
 
+        foreach (string value in UnitModifierFormatter.FormatValues(modifier.Effects.ExperienceKilled))
+        {
+            yield return CreateRow(IconMoniker.Experience, Tr("{0} experience for killing this unit", value));
+        }
+
+        foreach (string value in UnitModifierFormatter.FormatValues(modifier.Effects.ExperienceNextLevel))
+        {
+            yield return CreateRow(IconMoniker.Experience, Tr("{0} experience to the next level", value));
+        }
+
         if (modifier.Effects.RegenerationPercent != 0)
         {
             yield return CreateRow(IconMoniker.Heal, Tr("Regeneration"), $"{modifier.Effects.RegenerationPercent:+0;-0}%");

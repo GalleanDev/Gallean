@@ -94,8 +94,15 @@ internal sealed record UnitModifierViewModel(string Effects, TextSpans? Duration
             definition.Effects.MaxMovement,
             definition.Effects.VisionRadius
         ];
+        UnitStatModifier[] experienceStats =
+        [
+            definition.Effects.ExperienceKilled,
+            definition.Effects.ExperienceNextLevel
+        ];
 
-        if (stats.Any(stat => stat.Flat < 0 || stat.Percent < 0) || definition.Effects.RegenerationPercent < 0)
+        if (stats.Any(stat => stat.Flat < 0 || stat.Percent < 0) ||
+            experienceStats.Any(stat => stat.Flat > 0 || stat.Percent > 0) ||
+            definition.Effects.RegenerationPercent < 0)
         {
             return UnitModifierType.Weaken;
         }

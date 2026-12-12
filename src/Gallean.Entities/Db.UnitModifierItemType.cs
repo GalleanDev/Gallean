@@ -21,6 +21,8 @@ public static partial class Db
         AttackDrain = 15,
         FastRetreat = 16,
         LowerCost = 17,
-        QuantityHeal = 18
+        QuantityHeal = 18,
+        ExperienceKilled = 19,
+        ExperienceNextLevel = 20
     }
 }

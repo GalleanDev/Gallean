@@ -17,6 +17,8 @@ internal static class UnitPermanentModifierBuilder
             new(modifier => modifier.Effects.Accuracy, (modifier, value) => modifier with { Effects = modifier.Effects with { Accuracy = value } }),
             new(modifier => modifier.Effects.Heal, (modifier, value) => modifier with { Effects = modifier.Effects with { Heal = value } }),
             new(modifier => modifier.Effects.Initiative, (modifier, value) => modifier with { Effects = modifier.Effects with { Initiative = value } }),
+            new(modifier => modifier.Effects.ExperienceKilled, (modifier, value) => modifier with { Effects = modifier.Effects with { ExperienceKilled = value } }),
+            new(modifier => modifier.Effects.ExperienceNextLevel, (modifier, value) => modifier with { Effects = modifier.Effects with { ExperienceNextLevel = value } }),
             new(modifier => modifier.Effects.Leadership, (modifier, value) => modifier with { Effects = modifier.Effects with { Leadership = value } }),
             new(modifier => modifier.Effects.MaxMovement, (modifier, value) => modifier with { Effects = modifier.Effects with { MaxMovement = value } }),
             new(modifier => modifier.Effects.VisionRadius, (modifier, value) => modifier with { Effects = modifier.Effects with { VisionRadius = value } })

@@ -64,6 +64,10 @@ internal static class UnitModifierIconResolver
         {
             return IconMoniker.Initiative;
         }
+        else if (HasValue(modifier.Effects.ExperienceKilled) || HasValue(modifier.Effects.ExperienceNextLevel))
+        {
+            return IconMoniker.Experience;
+        }
         else if (modifier.Effects.FastRetreat)
         {
             return IconMoniker.Retreat;

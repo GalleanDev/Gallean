@@ -30,6 +30,8 @@ internal sealed class UnitModifierBuilder
                     RegenerationPercent = effects.RegenerationPercent + other.RegenerationPercent,
                     Armor = Add(effects.Armor, other.Armor),
                     Initiative = Add(effects.Initiative, other.Initiative),
+                    ExperienceKilled = Add(effects.ExperienceKilled, other.ExperienceKilled),
+                    ExperienceNextLevel = Add(effects.ExperienceNextLevel, other.ExperienceNextLevel),
                     Damage = Add(effects.Damage, other.Damage),
                     Accuracy = Add(effects.Accuracy, other.Accuracy),
                     Heal = Add(effects.Heal, other.Heal),

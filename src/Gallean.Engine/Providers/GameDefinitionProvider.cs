@@ -472,7 +472,9 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
             Db.UnitModifierItemType.ImmunityClass => true,
             Db.UnitModifierItemType.FastRetreat => false,
             Db.UnitModifierItemType.LowerCost => false,
-            Db.UnitModifierItemType.QuantityHeal => true
+            Db.UnitModifierItemType.QuantityHeal => true,
+            Db.UnitModifierItemType.ExperienceKilled => true,
+            Db.UnitModifierItemType.ExperienceNextLevel => true
         };
     }
 
@@ -522,6 +524,8 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
             RegenerationPercent: 0,
             Armor: default,
             Initiative: default,
+            ExperienceKilled: default,
+            ExperienceNextLevel: default,
             Damage: default,
             Accuracy: default,
             Heal: default,
@@ -552,7 +556,9 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
                 Db.UnitModifierItemType.AttackDrain => effects with { DrainPercent = effects.DrainPercent + (item.Percent ?? 0) },
                 Db.UnitModifierItemType.FastRetreat => effects with { FastRetreat = true },
                 Db.UnitModifierItemType.LowerCost => AddPurchaseDiscount(effects, item),
-                Db.UnitModifierItemType.QuantityHeal => effects with { Heal = AddStat(effects.Heal, item) }
+                Db.UnitModifierItemType.QuantityHeal => effects with { Heal = AddStat(effects.Heal, item) },
+                Db.UnitModifierItemType.ExperienceKilled => effects with { ExperienceKilled = AddStat(effects.ExperienceKilled, item) },
+                Db.UnitModifierItemType.ExperienceNextLevel => effects with { ExperienceNextLevel = AddStat(effects.ExperienceNextLevel, item) }
             };
         }
 

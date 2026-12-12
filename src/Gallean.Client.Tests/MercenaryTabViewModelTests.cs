@@ -450,6 +450,8 @@ public sealed class MercenaryTabViewModelTests
                 RegenerationPercent: 0,
                 Armor: default,
                 Initiative: default,
+                ExperienceKilled: default,
+                ExperienceNextLevel: default,
                 Damage: default,
                 Accuracy: default,
                 Heal: default,

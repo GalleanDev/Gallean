@@ -236,6 +236,28 @@ internal static class GlobalVariablesLoader
     {
         if (value is not null)
         {
+            UnitModifierStackingType experienceKilled;
+
+            if (value.ExperienceKilled is not null)
+            {
+                experienceKilled = ConvertModifierStackingType(value.ExperienceKilled.Value);
+            }
+            else
+            {
+                experienceKilled = original.ExperienceKilled;
+            }
+
+            UnitModifierStackingType experienceNextLevel;
+
+            if (value.ExperienceNextLevel is not null)
+            {
+                experienceNextLevel = ConvertModifierStackingType(value.ExperienceNextLevel.Value);
+            }
+            else
+            {
+                experienceNextLevel = original.ExperienceNextLevel;
+            }
+
             UnitModifierStackingType heal;
 
             if (value.Heal is not null)
@@ -254,6 +276,8 @@ internal static class GlobalVariablesLoader
                 RegenerationPercent: ConvertModifierStackingType(value.RegenerationPercent),
                 Armor: ConvertModifierStackingType(value.Armor),
                 Initiative: ConvertModifierStackingType(value.Initiative),
+                ExperienceKilled: experienceKilled,
+                ExperienceNextLevel: experienceNextLevel,
                 Damage: ConvertModifierStackingType(value.Damage),
                 Accuracy: ConvertModifierStackingType(value.Accuracy),
                 Heal: heal,

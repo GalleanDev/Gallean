@@ -36,6 +36,16 @@ internal static class UnitModifierFormatter
             yield return Tr("{0} initiative", value);
         }
 
+        foreach (string value in FormatValues(modifier.Effects.ExperienceKilled))
+        {
+            yield return Tr("{0} experience for killing this unit", value);
+        }
+
+        foreach (string value in FormatValues(modifier.Effects.ExperienceNextLevel))
+        {
+            yield return Tr("{0} experience to the next level", value);
+        }
+
         if (modifier.Effects.RegenerationPercent != 0)
         {
             yield return Tr("{0} regeneration", $"{modifier.Effects.RegenerationPercent:+0;-0}%");

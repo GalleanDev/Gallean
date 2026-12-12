@@ -1267,4 +1267,53 @@ public sealed class UnitStatsCalculatorTests
 
         Assert.That(attackStats, Is.EqualTo(new UnitAttackStats(Accuracy: 100, AccuracyReductionPerTarget: 0, Damage: 0, MaxDamage: 300, Heal: 60, DrainPercent: 0, IncreaseDamagePercent: 0, ReduceDamagePercent: 0, ReduceInitiativePercent: 0, CriticalHitDamagePercent: 0, CriticalHitAccuracy: 0, DamageShare: 1.0)));
     }
+
+    [Test]
+    public void SumExperienceModifiersTest()
+    {
+        UnitDefinition definition = BaseUnit() with
+        {
+            ExperienceKilled = 80
+        };
+
+        UnitModifierDefinition experienceBonus = TestHelpers.SimpleModifier("experience") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                ExperienceKilled = new UnitStatModifier(0, 25),
+                ExperienceNextLevel = new UnitStatModifier(0, -10)
+            }
+        };
+
+        IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()
+            .AddUnit(definition)
+            .AddUnitModifier(experienceBonus)
+            .Build();
+
+        GlobalVariables defaults = new();
+        GlobalVariables globals = new()
+        {
+            ModifierStacking = defaults.ModifierStacking with
+            {
+                ExperienceKilled = UnitModifierStackingType.Sum,
+                ExperienceNextLevel = UnitModifierStackingType.Sum
+            }
+        };
+
+        UnitStats stats = UnitStatsCalculator.GetStats(
+            definition,
+            definition.Level,
+            definition.MaxHitpoints,
+            [UnitModifier.Permanent(experienceBonus.Id), UnitModifier.Permanent(experienceBonus.Id)],
+            definitions,
+            globals);
+
+        Assert.That(stats, Is.EqualTo(new UnitStats(
+            MaxHitpoints: 100,
+            Armor: 10,
+            Regeneration: 5,
+            Initiative: 50,
+            ExperienceKilled: 120,
+            ExperienceNextLevel: 800)));
+    }
 }
