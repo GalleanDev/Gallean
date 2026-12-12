@@ -524,7 +524,7 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
             throw new InvalidDataException($"World unit modifier position '{position}' is not supported.");
         }
 
-        return new GridPosition(position % GridPosition.LineCount, position / GridPosition.LineCount);
+        return GridPositionDecoder.Decode(position);
     }
 
     private static UnitGroupModifier CreateUnitGroupModifier(GlobalDatabase globalDb, Db.UnitGroupModifier groupModifier)

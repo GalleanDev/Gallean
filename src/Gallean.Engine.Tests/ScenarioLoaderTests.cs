@@ -559,8 +559,8 @@ public sealed class ScenarioLoaderTests
         UnitDefinitionId u5136 = new("G000UU5136");
 
         UnitGrid<WorldUnit> expectedUnits = new UnitGrid<WorldUnit>.Builder()
-            .Place(new WorldUnit(new WorldUnitId("S095UN0014"), u5035, 370, 0, 1, [], null, false), GridPosition.FrontBottom, true)
-            .Place(new WorldUnit(new WorldUnitId("S095UN0012"), u5136, 420, 0, 1, [], Name: new ScenarioUnitName(new ScenarioTextId("S095UN0012:NAME_TXT:0")), IsTypeLocked: false), GridPosition.FrontTop, true)
+            .Place(new WorldUnit(new WorldUnitId("S095UN0014"), u5035, 370, 0, 1, [], null, false), GridPosition.FrontTop, true)
+            .Place(new WorldUnit(new WorldUnitId("S095UN0012"), u5136, 420, 0, 1, [], Name: new ScenarioUnitName(new ScenarioTextId("S095UN0012:NAME_TXT:0")), IsTypeLocked: false), GridPosition.FrontBottom, true)
             .Build();
 
         Assert.That(scenario.State.Stacks[new WorldStackId("S095KC0003")], Is.EqualTo(new WorldStack(
@@ -594,9 +594,9 @@ public sealed class ScenarioLoaderTests
         UnitDefinitionId u0171 = new("G000UU0171");
 
         UnitGrid<WorldUnit> expectedUnits = new UnitGrid<WorldUnit>.Builder()
-            .Place(new WorldUnit(new WorldUnitId("S096UN0115"), u0171, 120, 0, 3, [], null, false), GridPosition.BackBottom, false)
+            .Place(new WorldUnit(new WorldUnitId("S096UN0115"), u0171, 120, 0, 3, [], null, false), GridPosition.BackTop, false)
             .Place(new WorldUnit(new WorldUnitId("S096UN0113"), u0072, 135, 0, 8, [UnitModifier.FromScenario(new UnitModifierDefinitionId("G000UM9024"))], Name: new ScenarioUnitName(new ScenarioTextId("S096UN0113:NAME_TXT:0")), IsTypeLocked: false), GridPosition.BackCenter, false)
-            .Place(new WorldUnit(new WorldUnitId("S096UN0114"), u0058, 270, 0, 2, [], null, false), GridPosition.FrontTop, true)
+            .Place(new WorldUnit(new WorldUnitId("S096UN0114"), u0058, 270, 0, 2, [], null, false), GridPosition.FrontBottom, true)
             .Build();
 
         Assert.That(scenario.State.Stacks[new WorldStackId("S096KC0041")], Is.EqualTo(new WorldStack(
@@ -633,10 +633,10 @@ public sealed class ScenarioLoaderTests
         UnitDefinitionId u5117 = new("G000UU5117");
 
         UnitGrid<WorldUnit> expectedUnits = new UnitGrid<WorldUnit>.Builder()
-            .Place(new WorldUnit(new WorldUnitId("S095UN0045"), u5017, 50, 0, 1, [], null, false), GridPosition.FrontBottom, false)
-            .Place(new WorldUnit(new WorldUnitId("S095UN0043"), u5018, 40, 0, 1, [], null, false), GridPosition.BackBottom, false)
-            .Place(new WorldUnit(new WorldUnitId("S095UN0042"), u5117, 50, 0, 1, [], Name: new ScenarioUnitName(new ScenarioTextId("S095UN0042:NAME_TXT:0")), IsTypeLocked: false), GridPosition.FrontTop, false)
-            .Place(new WorldUnit(new WorldUnitId("S095UN0044"), u5018, 40, 0, 1, [], null, false), GridPosition.BackTop, false)
+            .Place(new WorldUnit(new WorldUnitId("S095UN0045"), u5017, 50, 0, 1, [], null, false), GridPosition.FrontTop, false)
+            .Place(new WorldUnit(new WorldUnitId("S095UN0043"), u5018, 40, 0, 1, [], null, false), GridPosition.BackTop, false)
+            .Place(new WorldUnit(new WorldUnitId("S095UN0042"), u5117, 50, 0, 1, [], Name: new ScenarioUnitName(new ScenarioTextId("S095UN0042:NAME_TXT:0")), IsTypeLocked: false), GridPosition.FrontBottom, false)
+            .Place(new WorldUnit(new WorldUnitId("S095UN0044"), u5018, 40, 0, 1, [], null, false), GridPosition.BackBottom, false)
             .Build();
 
         Assert.That(scenario.State.Stacks[new WorldStackId("S095KC0011")], Is.EqualTo(new WorldStack(
@@ -670,10 +670,10 @@ public sealed class ScenarioLoaderTests
         UnitDefinitionId u0072 = new("G000UU0072");
 
         UnitGrid<WorldUnit> expectedUnits = new UnitGrid<WorldUnit>.Builder()
-            .Place(new WorldUnit(new WorldUnitId("S095UN0082"), u0053, 170, 0, 2, [], null, false), GridPosition.FrontBottom, false)
-            .Place(new WorldUnit(new WorldUnitId("S095UN0083"), u0053, 170, 0, 2, [], null, false), GridPosition.FrontTop, false)
-            .Place(new WorldUnit(new WorldUnitId("S095UN0081"), u0072, 85, 0, 3, [], Name: new ScenarioUnitName(new ScenarioTextId("S095UN0081:NAME_TXT:0")), IsTypeLocked: false), GridPosition.BackBottom, false)
-            .Place(new WorldUnit(new WorldUnitId("S095UN0084"), u0063, 75, 0, 2, [], null, false), GridPosition.BackTop, false)
+            .Place(new WorldUnit(new WorldUnitId("S095UN0082"), u0053, 170, 0, 2, [], null, false), GridPosition.FrontTop, false)
+            .Place(new WorldUnit(new WorldUnitId("S095UN0083"), u0053, 170, 0, 2, [], null, false), GridPosition.FrontBottom, false)
+            .Place(new WorldUnit(new WorldUnitId("S095UN0081"), u0072, 85, 0, 3, [], Name: new ScenarioUnitName(new ScenarioTextId("S095UN0081:NAME_TXT:0")), IsTypeLocked: false), GridPosition.BackTop, false)
+            .Place(new WorldUnit(new WorldUnitId("S095UN0084"), u0063, 75, 0, 2, [], null, false), GridPosition.BackBottom, false)
             .Build();
 
         Assert.That(scenario.State.Stacks[new WorldStackId("S095KC001e")], Is.EqualTo(new WorldStack(
@@ -709,14 +709,14 @@ public sealed class ScenarioLoaderTests
         UnitDefinitionId u6008 = new("G000UU6008");
 
         UnitGrid<WorldUnit> expectedUnits = new UnitGrid<WorldUnit>.Builder()
-            .Place(new WorldUnit(new WorldUnitId("S095UN00bd"), u0005, 180, 0, 3, [], null, false), GridPosition.FrontBottom, false)
+            .Place(new WorldUnit(new WorldUnitId("S095UN00bd"), u0005, 180, 0, 3, [], null, false), GridPosition.FrontTop, false)
             .Place(
                 new WorldUnit(new WorldUnitId("S095UN00aa"), u6008, 200, 0, 1, [UnitModifier.FromScenario(new UnitModifierDefinitionId("G000UM9034"))], Name: new ScenarioUnitName(new ScenarioTextId("S095UN00aa:NAME_TXT:0")), IsTypeLocked: false),
-                GridPosition.FrontTop,
+                GridPosition.FrontBottom,
                 false)
-            .Place(new WorldUnit(new WorldUnitId("S095UN00ac"), u0153, 95, 0, 3, [], null, false), GridPosition.BackBottom, false)
+            .Place(new WorldUnit(new WorldUnitId("S095UN00ac"), u0153, 95, 0, 3, [], null, false), GridPosition.BackTop, false)
             .Place(new WorldUnit(new WorldUnitId("S095UN00ad"), u0150, 125, 0, 4, [], null, false), GridPosition.BackCenter, false)
-            .Place(new WorldUnit(new WorldUnitId("S095UN00ae"), u0154, 135, 0, 3, [], null, false), GridPosition.BackTop, false)
+            .Place(new WorldUnit(new WorldUnitId("S095UN00ae"), u0154, 135, 0, 3, [], null, false), GridPosition.BackBottom, false)
             .Build();
 
         Assert.That(scenario.State.Stacks[new WorldStackId("S095KC0027")], Is.EqualTo(new WorldStack(
@@ -757,9 +757,9 @@ public sealed class ScenarioLoaderTests
         UnitDefinitionId u3001 = new("G000UU3001");
 
         UnitGrid<WorldUnit> expectedGarrison = new UnitGrid<WorldUnit>.Builder()
-            .Place(new WorldUnit(new WorldUnitId("S095UN0004"), u0004, 125, 0, 2, [UnitModifier.FromFortification(new UnitModifierDefinitionId("G000UM6001"))], null, false), GridPosition.FrontBottom, false)
+            .Place(new WorldUnit(new WorldUnitId("S095UN0004"), u0004, 125, 0, 2, [UnitModifier.FromFortification(new UnitModifierDefinitionId("G000UM6001"))], null, false), GridPosition.FrontTop, false)
             .Place(new WorldUnit(new WorldUnitId("S095UN0000"), u3001, 900, 0, 1, [UnitModifier.FromFortification(new UnitModifierDefinitionId("G000UM6001"))], null, false), GridPosition.FrontCenter, false)
-            .Place(new WorldUnit(new WorldUnitId("S095UN0006"), u0011, 50, 0, 1, [UnitModifier.FromFortification(new UnitModifierDefinitionId("G000UM6001"))], null, false), GridPosition.FrontTop, false)
+            .Place(new WorldUnit(new WorldUnitId("S095UN0006"), u0011, 50, 0, 1, [UnitModifier.FromFortification(new UnitModifierDefinitionId("G000UM6001"))], null, false), GridPosition.FrontBottom, false)
             .Place(new WorldUnit(new WorldUnitId("S095UN0005"), u0006, 45, 0, 1, [UnitModifier.FromFortification(new UnitModifierDefinitionId("G000UM6001"))], null, false), GridPosition.BackCenter, false)
             .Build();
 
@@ -811,15 +811,15 @@ public sealed class ScenarioLoaderTests
         UnitDefinitionId u5356 = new("G000UU5356");
 
         UnitGrid<WorldUnit> expectedUnits = new UnitGrid<WorldUnit>.Builder()
-            .Place(new WorldUnit(new WorldUnitId("S112UN0105"), u0015, 175, 0, 4, [], null, false), GridPosition.FrontBottom, false)
+            .Place(new WorldUnit(new WorldUnitId("S112UN0105"), u0015, 175, 0, 4, [], null, false), GridPosition.FrontTop, false)
             .Place(
                 new WorldUnit(new WorldUnitId("S112UN0101"), u5356, 225, 0, 1, [UnitModifier.FromScenario(new UnitModifierDefinitionId("G000UM9037"))], Name: new ScenarioUnitName(new ScenarioTextId("S112UN0101:NAME_TXT:0")), IsTypeLocked: false),
                 GridPosition.FrontCenter,
                 false)
-            .Place(new WorldUnit(new WorldUnitId("S112UN0104"), u0015, 175, 0, 4, [], null, false), GridPosition.FrontTop, false)
-            .Place(new WorldUnit(new WorldUnitId("S112UN0103"), u0017, 100, 0, 3, [], null, false), GridPosition.BackBottom, false)
+            .Place(new WorldUnit(new WorldUnitId("S112UN0104"), u0015, 175, 0, 4, [], null, false), GridPosition.FrontBottom, false)
+            .Place(new WorldUnit(new WorldUnitId("S112UN0103"), u0017, 100, 0, 3, [], null, false), GridPosition.BackTop, false)
             .Place(new WorldUnit(new WorldUnitId("S112UN0106"), u0154, 135, 0, 3, [], null, false), GridPosition.BackCenter, false)
-            .Place(new WorldUnit(new WorldUnitId("S112UN0102"), u0013, 100, 0, 3, [], null, false), GridPosition.BackTop, false)
+            .Place(new WorldUnit(new WorldUnitId("S112UN0102"), u0013, 100, 0, 3, [], null, false), GridPosition.BackBottom, false)
             .Build();
 
         Assert.That(scenario.State.Stacks[new WorldStackId("S112KC003c")], Is.EqualTo(new WorldStack(
@@ -1968,10 +1968,10 @@ public sealed class ScenarioLoaderTests
         UnitDefinitionId u5018 = new("G000UU5018");
 
         UnitGrid<WorldUnit> expectedGarrison = new UnitGrid<WorldUnit>.Builder()
-            .Place(new WorldUnit(new WorldUnitId("S095UN0069"), u5018, 40, 0, 1, [], null, false), GridPosition.BackBottom, false)
+            .Place(new WorldUnit(new WorldUnitId("S095UN0069"), u5018, 40, 0, 1, [], null, false), GridPosition.BackTop, false)
             .Place(new WorldUnit(new WorldUnitId("S095UN0068"), u5013, 200, 0, 1, [], null, false), GridPosition.FrontCenter, false)
-            .Place(new WorldUnit(new WorldUnitId("S095UN006b"), u5017, 50, 0, 1, [], null, false), GridPosition.FrontTop, false)
-            .Place(new WorldUnit(new WorldUnitId("S095UN006a"), u5018, 40, 0, 1, [], null, false), GridPosition.BackTop, false)
+            .Place(new WorldUnit(new WorldUnitId("S095UN006b"), u5017, 50, 0, 1, [], null, false), GridPosition.FrontBottom, false)
+            .Place(new WorldUnit(new WorldUnitId("S095UN006a"), u5018, 40, 0, 1, [], null, false), GridPosition.BackBottom, false)
             .Build();
 
         Assert.That(scenario.State.Fortifications[new WorldFortificationId("S095RU0000")], Is.EqualTo(new WorldRuin(
@@ -1996,9 +1996,9 @@ public sealed class ScenarioLoaderTests
         UnitDefinitionId u5017 = new("G000UU5017");
 
         UnitGrid<WorldUnit> expectedGarrison = new UnitGrid<WorldUnit>.Builder()
-            .Place(new WorldUnit(new WorldUnitId("S095UN006e"), u5017, 50, 0, 1, [], null, false), GridPosition.FrontBottom, false)
+            .Place(new WorldUnit(new WorldUnitId("S095UN006e"), u5017, 50, 0, 1, [], null, false), GridPosition.FrontTop, false)
             .Place(new WorldUnit(new WorldUnitId("S095UN006c"), u5015, 300, 0, 1, [], null, false), GridPosition.FrontCenter, true)
-            .Place(new WorldUnit(new WorldUnitId("S095UN006d"), u5017, 50, 0, 1, [], null, false), GridPosition.FrontTop, false)
+            .Place(new WorldUnit(new WorldUnitId("S095UN006d"), u5017, 50, 0, 1, [], null, false), GridPosition.FrontBottom, false)
             .Build();
 
         Assert.That(scenario.State.Fortifications[new WorldFortificationId("S095RU0001")], Is.EqualTo(new WorldRuin(
@@ -2295,9 +2295,9 @@ public sealed class ScenarioLoaderTests
         Scenario scenario = ScenarioLoader.Load(globalDb, scenarioDb, campaignDb, scenarioId, definitions, globals);
 
         UnitGrid<WorldUnit> expectedUnits = new UnitGrid<WorldUnit>.Builder()
-            .Place(new WorldUnit(new WorldUnitId("S107UN005b"), new UnitDefinitionId("G000UU5017"), 50, 0, 1, [UnitModifier.FromFortification(new UnitModifierDefinitionId("G000UM3002"))], null, false), GridPosition.FrontBottom, false)
+            .Place(new WorldUnit(new WorldUnitId("S107UN005b"), new UnitDefinitionId("G000UU5017"), 50, 0, 1, [UnitModifier.FromFortification(new UnitModifierDefinitionId("G000UM3002"))], null, false), GridPosition.FrontTop, false)
             .Place(new WorldUnit(new WorldUnitId("S107UN005e"), new UnitDefinitionId("G000UU5018"), 40, 0, 1, [UnitModifier.FromFortification(new UnitModifierDefinitionId("G000UM3002"))], null, false), GridPosition.FrontCenter, false)
-            .Place(new WorldUnit(new WorldUnitId("S107UN005c"), new UnitDefinitionId("G000UU5017"), 50, 0, 1, [UnitModifier.FromFortification(new UnitModifierDefinitionId("G000UM3002"))], null, false), GridPosition.FrontTop, false)
+            .Place(new WorldUnit(new WorldUnitId("S107UN005c"), new UnitDefinitionId("G000UU5017"), 50, 0, 1, [UnitModifier.FromFortification(new UnitModifierDefinitionId("G000UM3002"))], null, false), GridPosition.FrontBottom, false)
             .Build();
 
         Assert.That(scenario.State.Fortifications[new WorldFortificationId("S107FT0003")], Is.EqualTo(new WorldCity(
@@ -2321,11 +2321,11 @@ public sealed class ScenarioLoaderTests
         Scenario scenario = ScenarioLoader.Load(globalDb, scenarioDb, campaignDb, scenarioId, definitions, globals);
 
         UnitGrid<WorldUnit> expectedUnits = new UnitGrid<WorldUnit>.Builder()
-            .Place(new WorldUnit(new WorldUnitId("S107UN0053"), new UnitDefinitionId("G000UU0001"), 100, 0, 1, [UnitModifier.FromFortification(new UnitModifierDefinitionId("G000UM6001"))], null, false), GridPosition.FrontBottom, false)
+            .Place(new WorldUnit(new WorldUnitId("S107UN0053"), new UnitDefinitionId("G000UU0001"), 100, 0, 1, [UnitModifier.FromFortification(new UnitModifierDefinitionId("G000UM6001"))], null, false), GridPosition.FrontTop, false)
             .Place(new WorldUnit(new WorldUnitId("S107UN0000"), new UnitDefinitionId("G000UU3001"), 900, 0, 1, [UnitModifier.FromFortification(new UnitModifierDefinitionId("G000UM6001"))], null, false), GridPosition.FrontCenter, false)
-            .Place(new WorldUnit(new WorldUnitId("S107UN0054"), new UnitDefinitionId("G000UU0001"), 100, 0, 1, [UnitModifier.FromFortification(new UnitModifierDefinitionId("G000UM6001"))], null, false), GridPosition.FrontTop, false)
+            .Place(new WorldUnit(new WorldUnitId("S107UN0054"), new UnitDefinitionId("G000UU0001"), 100, 0, 1, [UnitModifier.FromFortification(new UnitModifierDefinitionId("G000UM6001"))], null, false), GridPosition.FrontBottom, false)
             .Place(new WorldUnit(new WorldUnitId("S107UN0055"), new UnitDefinitionId("G000UU0008"), 35, 0, 1, [UnitModifier.FromFortification(new UnitModifierDefinitionId("G000UM6001"))], null, false), GridPosition.BackCenter, false)
-            .Place(new WorldUnit(new WorldUnitId("S107UN0056"), new UnitDefinitionId("G000UU0011"), 50, 0, 1, [UnitModifier.FromFortification(new UnitModifierDefinitionId("G000UM6001"))], null, false), GridPosition.BackTop, false)
+            .Place(new WorldUnit(new WorldUnitId("S107UN0056"), new UnitDefinitionId("G000UU0011"), 50, 0, 1, [UnitModifier.FromFortification(new UnitModifierDefinitionId("G000UM6001"))], null, false), GridPosition.BackBottom, false)
             .Build();
 
         Assert.That(scenario.State.Fortifications[new WorldFortificationId("S107FT0000")], Is.EqualTo(new WorldCapital(
@@ -2559,13 +2559,13 @@ public sealed class ScenarioLoaderTests
         UnitModifierDefinitionId leadershipModifier = new("G000UM9031");
 
         UnitGrid<ScenarioStackTemplateUnit> expectedUnits = new UnitGrid<ScenarioStackTemplateUnit>.Builder()
-            .Place(new ScenarioStackTemplateUnit(u0159, 500, 4, [], null), GridPosition.FrontBottom, true)
+            .Place(new ScenarioStackTemplateUnit(u0159, 500, 4, [], null), GridPosition.FrontTop, true)
             .Place(new ScenarioStackTemplateUnit(u0040, 275, 4, [], null), GridPosition.FrontCenter, false)
             .Place(
                 new ScenarioStackTemplateUnit(u0046, 215, 16, [UnitModifier.FromScenario(leadershipModifier), UnitModifier.FromScenario(leadershipModifier)], new ScenarioUnitName(new ScenarioTextId("S142TM000d:NAME_TXT:0"))),
                 GridPosition.BackCenter,
                 false)
-            .Place(new ScenarioStackTemplateUnit(u0158, 400, 4, [], null), GridPosition.FrontTop, true)
+            .Place(new ScenarioStackTemplateUnit(u0158, 400, 4, [], null), GridPosition.FrontBottom, true)
             .Build();
 
         Assert.That(scenario.Provider.GetStackTemplate(new ScenarioStackTemplateId("S142TM000d")), Is.EqualTo(
@@ -3188,10 +3188,10 @@ public sealed class ScenarioLoaderTests
         UnitModifier bootsModifier = UnitModifier.FromEquipment(new UnitModifierDefinitionId("G000UM2110"));
 
         UnitGrid<WorldUnit> expectedUnits = new UnitGrid<WorldUnit>.Builder()
-            .Place(new WorldUnit(new WorldUnitId("S095UN0014"), u5035, 370, 0, 1, [bannerModifier], null, false), GridPosition.FrontBottom, true)
+            .Place(new WorldUnit(new WorldUnitId("S095UN0014"), u5035, 370, 0, 1, [bannerModifier], null, false), GridPosition.FrontTop, true)
             .Place(
                 new WorldUnit(new WorldUnitId("S095UN0012"), u5136, 420, 0, 1, [bannerModifier, tomeModifier, weaponModifier, armorModifier, bootsModifier], Name: new ScenarioUnitName(new ScenarioTextId("S095UN0012:NAME_TXT:0")), IsTypeLocked: false),
-                GridPosition.FrontTop,
+                GridPosition.FrontBottom,
                 true)
             .Build();
 
