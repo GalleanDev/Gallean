@@ -6,22 +6,11 @@ internal static class UnitNativeModifierCalculator
 {
     public static ImmutableArray<UnitModifier> GetModifiers(UnitDefinition definition, ImmutableArray<UnitModifier> modifiers)
     {
-        ImmutableArray<UnitModifier>.Builder result = ImmutableArray.CreateBuilder<UnitModifier>();
+        ImmutableArray<UnitModifier> nativeModifiers = [.. definition.NativeModifierIds.Select(UnitModifier.Native)];
 
-        foreach (UnitModifierDefinitionId modifierId in definition.NativeModifierIds)
-        {
-            result.Add(UnitModifier.Native(modifierId));
-        }
-
-        foreach (UnitModifier modifier in modifiers)
-        {
-            if (modifier.Source is not UnitModifierSource.Native)
-            {
-                result.Add(modifier);
-            }
-        }
-
-        return result.ToImmutable();
+        return modifiers
+            .RemoveAll(modifier => modifier.Source is UnitModifierSource.Native)
+            .InsertRange(0, nativeModifiers);
     }
 
     public static WorldState UpdateUnitModifiers(WorldState state, IGameDefinitionProvider definitions)
