@@ -45,6 +45,18 @@ internal sealed class ChangeTerrainSpellResolver : IWorldSpellResolver<WorldChan
                (cell.Feature != effect.Feature || effect.Terrain is not null) &&
                !plan.HasStructureAt(tile) &&
                plan.GetRodAt(tile) is null &&
+               CanCover(plan, tile, effect.Feature) &&
                state.ResourceNodes.Values.All(node => node.Position.GetDistance(tile) > 1);
+    }
+
+    private static bool CanCover(WorldPlan plan, WorldPosition tile, WorldMapFeature feature)
+    {
+        return feature switch
+        {
+            WorldMapFeature.Mountain => plan.GetStackAt(tile) is null && plan.GetBagAt(tile) is null,
+            WorldMapFeature.None => true,
+            WorldMapFeature.Forest => true,
+            WorldMapFeature.Road => true
+        };
     }
 }

@@ -384,4 +384,74 @@ public sealed class WorldEngineChangeTerrainSpellTests
             "~~="
         ]));
     }
+
+    [Test]
+    public void MountainTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(3, 3);
+
+        WorldSpellDefinition spell = ChangeTerrainSpell(areaRadius: 1, new WorldChangeTerrainSpellEffect(Terrain: null, WorldMapFeature.Mountain));
+
+        UnitDefinition leader = TestHelpers.SimpleLeaderDefinition(
+            TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 40, damage: 50),
+            movementPoints: 10, leadership: 6);
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Elf, map) with
+        {
+            Spellbook = new WorldPlayerSpellbook([], [ChangeTerrainSpellId])
+        };
+
+        WorldStack stack = TestHelpers.SimpleStack(
+            new WorldStackId("Stack"),
+            player.Id,
+            new WorldPosition(0, 0),
+            new UnitGrid<WorldUnit>.Builder().Place(TestHelpers.SimpleUnit(new WorldUnitId("leader"), leader), GridPosition.FrontBottom, false).Build(),
+            movementPoints: 10);
+
+        WorldBag bag = new(
+            Id: new WorldBagId("Bag"),
+            Position: new WorldPosition(2, 2),
+            Variant: new WorldObjectVariant(0),
+            Inventory: new WorldInventory([]),
+            AiPriority: 0);
+
+        WorldEngine engine = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(spell)
+            .WithDefinition(leader)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithStack(stack)
+            .WithBag(bag)
+            .Build();
+
+        engine.CheckCommand(
+            new WorldCastSpellCommand(ChangeTerrainSpellId, new WorldSpellTarget(new WorldPosition(1, 1), Radius: 0)),
+            [
+                new WorldSpellCastEvent(
+                    player.Id,
+                    ChangeTerrainSpellId,
+                    new WorldSpellTarget(new WorldPosition(1, 1), Radius: 0),
+                    WorldResourceSet.Empty,
+                    WorldSpellCastSource.Player),
+                new WorldMapChangedEvent(
+                    [
+                        new WorldPosition(1, 0),
+                        new WorldPosition(2, 0),
+                        new WorldPosition(0, 1),
+                        new WorldPosition(1, 1),
+                        new WorldPosition(2, 1),
+                        new WorldPosition(0, 2),
+                        new WorldPosition(1, 2)
+                    ],
+                    Terrain: null,
+                    WorldMapFeature.Mountain)
+            ]);
+
+        Assert.That(TestHelpers.SerializeMap(engine.State.Map), Is.EqualTo([
+            ".^^",
+            "^^^",
+            "^^."
+        ]));
+    }
 }
