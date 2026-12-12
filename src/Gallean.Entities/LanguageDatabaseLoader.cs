@@ -9,41 +9,89 @@ public static class LanguageDatabaseLoader
 
     private static readonly DbJsonSerializerContext Context = CreateContext();
 
-    public static LanguageDatabase LoadIndex(string archivePath, string languageCode)
+    public static LanguageDatabase LoadIndex(string archivePath, Db.ModId? modId, string languageCode)
     {
         using DbArchive archive = DbArchive.Open(archivePath);
 
-        return LoadIndex(GetLanguageDirectory(archive, languageCode));
+        return LoadIndex(archive.GetDataDirectories(modId), languageCode);
     }
 
-    public static LanguageDatabase Load(string archivePath, string languageCode, Db.ScenarioId scenarioId)
+    public static LanguageDatabase Load(
+        string archivePath,
+        Db.ModId? modId,
+        string languageCode,
+        Db.ScenarioId scenarioId)
     {
         using DbArchive archive = DbArchive.Open(archivePath);
 
-        DbArchive.Directory languageDirectory = GetLanguageDirectory(archive, languageCode);
+        IReadOnlyList<DbArchive.Directory> dataDirectories = archive.GetDataDirectories(modId);
+        DbArchive.Directory scenarioDataDirectory = GetScenarioDataDirectory(dataDirectories, scenarioId);
+        DbArchive.Directory languageDirectory = GetLanguageDirectory(scenarioDataDirectory, languageCode);
         DbArchive.Directory scenariosDirectory = languageDirectory.GetDirectory(ScenarioDatabaseLoader.DirectoryName);
         DbArchive.Directory scenarioDirectory = scenariosDirectory.GetDirectory(scenarioId.Value);
-        LanguageDatabase index = LoadIndex(languageDirectory);
+        LanguageDatabase index = LoadIndex(dataDirectories, languageCode);
 
         return index with { TextScenarios = ReadOptional(scenarioDirectory.GetFile("Tscen.json"), Context.TextScenarioListInfo) };
     }
 
-    private static DbArchive.Directory GetLanguageDirectory(DbArchive archive, string languageCode)
+    private static DbArchive.Directory GetLanguageDirectory(DbArchive.Directory dataDirectory, string languageCode)
     {
-        DbArchive.Directory languagesDirectory = archive.Root.GetDirectory(LanguagesDirectoryName);
+        DbArchive.Directory languagesDirectory = dataDirectory.GetDirectory(LanguagesDirectoryName);
 
         return languagesDirectory.GetDirectory(languageCode);
     }
 
-    private static LanguageDatabase LoadIndex(DbArchive.Directory languageDirectory)
+    private static DbArchive.Directory GetScenarioDataDirectory(IReadOnlyList<DbArchive.Directory> dataDirectories, Db.ScenarioId scenarioId)
     {
-        DbArchive.Directory globalsDirectory = languageDirectory.GetDirectory(GlobalDatabaseLoader.DirectoryName);
-        DbArchive.Directory scenariosDirectory = languageDirectory.GetDirectory(ScenarioDatabaseLoader.DirectoryName);
+        foreach (DbArchive.Directory dataDirectory in dataDirectories)
+        {
+            DbArchive.Directory scenariosDirectory = dataDirectory.GetDirectory(ScenarioDatabaseLoader.DirectoryName);
+            DbArchive.Directory scenarioDirectory = scenariosDirectory.GetDirectory(scenarioId.Value);
 
+            if (scenarioDirectory.Exists)
+            {
+                return dataDirectory;
+            }
+        }
+
+        return dataDirectories[^1];
+    }
+
+    private static DbArchive.Directory GetFileDataDirectory(IReadOnlyList<DbArchive.Directory> dataDirectories, string directoryName, string fileName)
+    {
+        foreach (DbArchive.Directory dataDirectory in dataDirectories)
+        {
+            DbArchive.Directory directory = dataDirectory.GetDirectory(directoryName);
+            DbArchive.File file = directory.GetFile(fileName);
+
+            if (file.Exists)
+            {
+                return dataDirectory;
+            }
+        }
+
+        return dataDirectories[^1];
+    }
+
+    private static DbArchive.File GetFile(
+        IReadOnlyList<DbArchive.Directory> dataDirectories,
+        string languageCode,
+        string directoryName,
+        string fileName)
+    {
+        DbArchive.Directory dataDirectory = GetFileDataDirectory(dataDirectories, directoryName, fileName);
+        DbArchive.Directory languageDirectory = GetLanguageDirectory(dataDirectory, languageCode);
+        DbArchive.Directory directory = languageDirectory.GetDirectory(directoryName);
+
+        return directory.GetFile(fileName);
+    }
+
+    private static LanguageDatabase LoadIndex(IReadOnlyList<DbArchive.Directory> dataDirectories, string languageCode)
+    {
         return new LanguageDatabase(
-            ReadOptional(globalsDirectory.GetFile("Tglobal.json"), Context.TextGlobalListInfo),
-            ReadOptional(globalsDirectory.GetFile("Tleader.json"), Context.TextLeaderListInfo),
-            ReadOptional(scenariosDirectory.GetFile("Sinfo.json"), Context.ScenarioInfoListInfo),
+            ReadOptional(GetFile(dataDirectories, languageCode, GlobalDatabaseLoader.DirectoryName, "Tglobal.json"), Context.TextGlobalListInfo),
+            ReadOptional(GetFile(dataDirectories, languageCode, GlobalDatabaseLoader.DirectoryName, "Tleader.json"), Context.TextLeaderListInfo),
+            ReadOptional(GetFile(dataDirectories, languageCode, ScenarioDatabaseLoader.DirectoryName, "Sinfo.json"), Context.ScenarioInfoListInfo),
             []);
     }
 

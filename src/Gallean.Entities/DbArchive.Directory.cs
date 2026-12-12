@@ -17,6 +17,8 @@ internal sealed partial class DbArchive
 
         public string FullName { get; }
 
+        public string Name => Path.GetFileName(FullName);
+
         public bool Exists => archive.directories.ContainsKey(entryName);
 
         public Directory GetDirectory(string name)

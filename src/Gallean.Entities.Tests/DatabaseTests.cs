@@ -232,4 +232,76 @@ public sealed class DatabaseTests
             Throws.TypeOf<DirectoryNotFoundException>()
                 .With.Message.EqualTo($"Scenario directory '{path}' was not found."));
     }
+
+
+    [Test]
+    public void ModTest()
+    {
+        using Sandbox sb = Sandbox.Create();
+
+        sb.CreateDirectory("Data/Campaign");
+        sb.CreateDirectory("Data/Mods/nevendaar/Campaign");
+        sb.WriteTextFile("Data/Campaign/CCamp.json", """{"formatVersion":1,"rows":[{"CAMP_ID":"C000CC0001","PLAY_RACE":4,"CONCLUSION":null,"NAME_ID":"X000TAE000","SKIRMISH":true,"CANIMPORT":true},{"CAMP_ID":"C000CC0002","PLAY_RACE":0,"CONCLUSION":"ConcHu","NAME_ID":"X000TAE001","SKIRMISH":false,"CANIMPORT":false}]}""");
+        sb.WriteTextFile("Data/Campaign/CScen.json", """{"formatVersion":1,"rows":[{"CAMP_ID":"C000CC0002","SCEN_NO":1,"SCEN_ID":"S107SC0000","SMK_BRIEF":"BRIEFH01","SMK_WIN":"DEFWIN","SMK_LOSE":"DEFLOSE","WAV_WIN":"WINH01"}]}""");
+        sb.WriteTextFile("Data/Mods/nevendaar/Campaign/CCamp.json", """{"formatVersion":1,"rows":[{"CAMP_ID":"C000CC0009","PLAY_RACE":5,"CONCLUSION":null,"NAME_ID":"X000TAE009","SKIRMISH":false,"CANIMPORT":true}]}""");
+        ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"));
+
+        CampaignDatabase db = CampaignDatabaseLoader.Load(sb.GetPath("Data.galleandata"));
+        CampaignDatabase modDb = CampaignDatabaseLoader.Load(sb.GetPath("Data.galleandata"), new Db.ModId("nevendaar"));
+
+        Assert.That(db.Campaigns.Values, Is.EqualTo([
+            new Db.Campaign(new Db.Id("C000CC0001"), Db.RaceType.Neutral, null, "X000TAE000", true, true),
+            new Db.Campaign(new Db.Id("C000CC0002"), Db.RaceType.Human, "ConcHu", "X000TAE001", false, false)
+        ]));
+        Assert.That(db.CampaignScenarios, Is.EqualTo([new Db.CampaignScenario(new Db.Id("C000CC0002"), 1, "S107SC0000", "BRIEFH01", "DEFWIN", "DEFLOSE", "WINH01")]));
+        Assert.That(modDb.Campaigns.Values, Is.EqualTo([new Db.Campaign(new Db.Id("C000CC0009"), Db.RaceType.Elf, null, "X000TAE009", false, true)]));
+        Assert.That(modDb.CampaignScenarios, Is.EqualTo([new Db.CampaignScenario(new Db.Id("C000CC0002"), 1, "S107SC0000", "BRIEFH01", "DEFWIN", "DEFLOSE", "WINH01")]));
+    }
+
+    [Test]
+    public void ModScenarioTest()
+    {
+        using Sandbox sb = Sandbox.Create();
+
+        sb.CreateDirectory("Data/Scens/S001SC0000");
+        sb.CreateDirectory("Data/Scens/S002SC0000");
+        sb.CreateDirectory("Data/Mods/nevendaar/Scens/S002SC0000");
+        sb.CreateDirectory("Data/Mods/nevendaar/Scens/S003SC0000");
+        sb.WriteTextFile("Data/Scens/Sinfo.json", """{"formatVersion":1,"rows":[]}""");
+        sb.WriteTextFile("Data/Scens/S001SC0000/SVars.json", """{"formatVersion":1,"rows":[{"NO_SCEN":"S001SC0000","ID":0,"NAME":"GATES","VALUE":1}]}""");
+        sb.WriteTextFile("Data/Scens/S002SC0000/SVars.json", """{"formatVersion":1,"rows":[{"NO_SCEN":"S002SC0000","ID":0,"NAME":"KEYS","VALUE":2}]}""");
+        sb.WriteTextFile("Data/Scens/S002SC0000/SRod.json", """{"formatVersion":1,"rows":[{"NO_SCEN":"S002SC0000","ROD_ID":"S002RD0000","POS_X":4,"POS_Y":5,"OWNER":"S002PL0001"}]}""");
+        sb.WriteTextFile("Data/Mods/nevendaar/Scens/S002SC0000/SVars.json", """{"formatVersion":1,"rows":[{"NO_SCEN":"S002SC0000","ID":5,"NAME":"TOWERS","VALUE":4}]}""");
+        sb.WriteTextFile("Data/Mods/nevendaar/Scens/S003SC0000/SVars.json", """{"formatVersion":1,"rows":[{"NO_SCEN":"S003SC0000","ID":0,"NAME":"BRIDGES","VALUE":5}]}""");
+        ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"));
+
+        ScenarioDatabase db = ScenarioDatabaseLoader.Load(sb.GetPath("Data.galleandata"));
+        ScenarioDatabase modDb = ScenarioDatabaseLoader.Load(sb.GetPath("Data.galleandata"), new Db.ModId("nevendaar"));
+        ScenarioDatabase modScenarioDb = ScenarioDatabaseLoader.Load(sb.GetPath("Data.galleandata"), new Db.ModId("nevendaar"), new Db.ScenarioId("S002SC0000"));
+
+        Assert.That(db.ScenarioVariables, Is.EqualTo([
+            new Db.ScenarioVariable("S001SC0000", 0, "GATES", 1),
+            new Db.ScenarioVariable("S002SC0000", 0, "KEYS", 2)
+        ]));
+        Assert.That(db.ScenarioRods, Is.EqualTo([new Db.ScenarioRod("S002SC0000", new Db.Id("S002RD0000"), new Db.Id("S002PL0001"), 4, 5)]));
+        Assert.That(modDb.ScenarioVariables, Is.EqualTo([
+            new Db.ScenarioVariable("S001SC0000", 0, "GATES", 1),
+            new Db.ScenarioVariable("S002SC0000", 5, "TOWERS", 4),
+            new Db.ScenarioVariable("S003SC0000", 0, "BRIDGES", 5)
+        ]));
+        Assert.That(modDb.ScenarioRods, Is.Empty);
+        Assert.That(modScenarioDb.ScenarioVariables, Is.EqualTo([new Db.ScenarioVariable("S002SC0000", 5, "TOWERS", 4)]));
+        Assert.That(modScenarioDb.ScenarioRods, Is.Empty);
+    }
+
+    [Test]
+    public void NoModTest()
+    {
+        string path = Path.Combine(GameDataCommon.Path, "Mods", "nevendaar");
+
+        Assert.That(
+            () => GlobalDatabaseLoader.Load(GameDataCommon.Path, new Db.ModId("nevendaar")),
+            Throws.TypeOf<DirectoryNotFoundException>()
+                .With.Message.EqualTo($"The data directory '{path}' was not found."));
+    }
 }

@@ -1,5 +1,7 @@
+using System.IO.Compression;
 using Gallean.Common;
 using Gallean.Entities.GameData;
+using Gallean.Tests.Common;
 
 namespace Gallean.Engine.Tests;
 
@@ -10,7 +12,7 @@ public sealed class ScenarioLibraryTests
     [SetUp]
     public void SetUp()
     {
-        library = new ScenarioLibrary(new RandomProvider(0), GameDataCommon.Path);
+        library = new ScenarioLibrary(new RandomProvider(0), GameDataCommon.Path, modId: null);
     }
 
     private static IReadOnlyList<string> FormatCampaign(ScenarioCampaign campaign, IGameTextProvider texts)

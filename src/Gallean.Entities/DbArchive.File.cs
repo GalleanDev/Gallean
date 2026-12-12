@@ -19,6 +19,8 @@ internal sealed partial class DbArchive
 
         public string FullName { get; }
 
+        public string Name => Path.GetFileName(FullName);
+
         public bool Exists => archive.files.ContainsKey(entryName);
 
         public Stream OpenRead()
