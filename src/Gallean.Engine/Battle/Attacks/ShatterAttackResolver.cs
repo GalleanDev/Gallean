@@ -61,11 +61,11 @@ internal sealed class ShatterAttackResolver : BattleAbstractAttackResolver, ISta
         if (result > 0)
         {
             int remainingArmor = Math.Max(0, unitStats.Armor - shatteredArmor - fortificationArmor);
-            int remainingTotalCap = Math.Max(0, context.Globals.ShatterArmorTotalCap - shatteredArmor);
+            int remainingTotalLimit = Math.Max(0, context.Globals.ShatterArmorTotalLimit - shatteredArmor);
 
-            result = Math.Min(result, context.Globals.ShatterArmorPerHitCap);
+            result = Math.Min(result, context.Globals.ShatterArmorPerHitLimit);
             result = Math.Min(result, remainingArmor);
-            result = Math.Min(result, remainingTotalCap);
+            result = Math.Min(result, remainingTotalLimit);
         }
 
         return result;

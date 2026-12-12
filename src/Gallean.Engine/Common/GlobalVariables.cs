@@ -248,8 +248,8 @@ public sealed record GlobalVariables
         new ScenarioStackReference.Template(new ScenarioStackTemplateId("S142TM0000"))
     ];
     internal int SellItemPercent { get; init; } = 20;
-    internal int ShatterArmorPerHitCap { get; init; } = 100;
-    internal int ShatterArmorTotalCap { get; init; } = 100;
+    internal int ShatterArmorPerHitLimit { get; init; } = 100;
+    internal int ShatterArmorTotalLimit { get; init; } = 100;
     internal int SpellModifierDurationTurns { get; init; } = 1;
     internal int SpellPowerRing0 { get; init; } = 100;
     internal int SpellPowerRing1 { get; init; } = 80;

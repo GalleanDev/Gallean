@@ -97,7 +97,7 @@ public sealed class BattleEngineShatterAttackTests
     }
 
     [Test]
-    public void RemainingArmorCapTest()
+    public void RemainingArmorLimitTest()
     {
         UnitDefinition shattererDefinition = ShattererDefinition("shatterer", initiative: 60, damage: 80);
         UnitDefinition golemDefinition = TestHelpers.SimpleUnitDefinition("golem", maxHitpoints: 100, initiative: 40, damage: 2) with
@@ -155,7 +155,7 @@ public sealed class BattleEngineShatterAttackTests
     }
 
     [Test]
-    public void TotalCapTest()
+    public void TotalLimitTest()
     {
         UnitDefinition shattererDefinition = ShattererDefinition("shatterer", initiative: 60, damage: 40);
         UnitDefinition golemDefinition = TestHelpers.SimpleUnitDefinition("golem", maxHitpoints: 100, initiative: 40, damage: 2) with
@@ -171,7 +171,7 @@ public sealed class BattleEngineShatterAttackTests
             .WithDefinition(golemDefinition)
             .WithAttacker(shatterer, GridPosition.FrontBottom)
             .WithDefender(golem, GridPosition.FrontBottom)
-            .WithGlobals(new GlobalVariables { BattleInitiativeVariance = 0, BattleDamageVariance = 0, ShatterArmorTotalCap = 60 })
+            .WithGlobals(new GlobalVariables { BattleInitiativeVariance = 0, BattleDamageVariance = 0, ShatterArmorTotalLimit = 60 })
             .Build();
 
         engine.CheckCommand(new BattleAttackCommand(shatterer.Id, new BattleAttackUnitTarget(golem.Id)), [
@@ -220,7 +220,7 @@ public sealed class BattleEngineShatterAttackTests
     }
 
     [Test]
-    public void PerHitCapTest()
+    public void PerHitLimitTest()
     {
         UnitDefinition shattererDefinition = ShattererDefinition("shatterer", initiative: 60, damage: 120);
         UnitDefinition golemDefinition = TestHelpers.SimpleUnitDefinition("golem", maxHitpoints: 100, initiative: 40, damage: 2) with
@@ -236,7 +236,7 @@ public sealed class BattleEngineShatterAttackTests
             .WithDefinition(golemDefinition)
             .WithAttacker(shatterer, GridPosition.FrontBottom)
             .WithDefender(golem, GridPosition.FrontBottom)
-            .WithGlobals(new GlobalVariables { BattleInitiativeVariance = 0, BattleDamageVariance = 0, ShatterArmorPerHitCap = 50 })
+            .WithGlobals(new GlobalVariables { BattleInitiativeVariance = 0, BattleDamageVariance = 0, ShatterArmorPerHitLimit = 50 })
             .Build();
 
         engine.CheckCommand(new BattleAttackCommand(shatterer.Id, new BattleAttackUnitTarget(golem.Id)), [
@@ -365,7 +365,7 @@ public sealed class BattleEngineShatterAttackTests
     }
 
     [Test]
-    public void FortifiedRemainingArmorCapTest()
+    public void FortifiedRemainingArmorLimitTest()
     {
         UnitDefinition shattererDefinition = ShattererDefinition("shatterer", initiative: 60, damage: 80);
         UnitDefinition golemDefinition = TestHelpers.SimpleUnitDefinition("golem", maxHitpoints: 100, initiative: 40, damage: 2) with
