@@ -5275,40 +5275,40 @@ public sealed class WorldRenderComposerTests
                 new Stack(
                     Position: new WorldPosition(1, 1),
                     Depth: 1415,
-                    AssetKey: new AssetAnimationKey.StackUnit(leader.Id, AssetAnimationKey.StackUnitPose.Stop, 7),
+                    AssetKey: new AssetAnimationKey.StackUnit(leader.Id, AssetAnimationKey.StackUnitPose.Stop, 7) { ModId = null },
                     ShadowKey: null,
                     AuraKey: null,
-                    BannerKey: new AssetSpriteKey.StackBanner(TestHelpers.NeutralSubrace.BannerVariant.Value),
+                    BannerKey: new AssetSpriteKey.StackBanner(TestHelpers.NeutralSubrace.BannerVariant.Value) { ModId = null },
                     Opacity: 1.0),
                 Theme.World.Highlight.SelectedColor),
             new Highlight(
                 new Stack(
                     Position: new WorldPosition(3, 1),
                     Depth: 2439,
-                    AssetKey: new AssetAnimationKey.StackUnit(leader.Id, AssetAnimationKey.StackUnitPose.Stop, 7),
+                    AssetKey: new AssetAnimationKey.StackUnit(leader.Id, AssetAnimationKey.StackUnitPose.Stop, 7) { ModId = null },
                     ShadowKey: null,
                     AuraKey: null,
-                    BannerKey: new AssetSpriteKey.StackBanner(TestHelpers.NeutralSubrace.BannerVariant.Value),
+                    BannerKey: new AssetSpriteKey.StackBanner(TestHelpers.NeutralSubrace.BannerVariant.Value) { ModId = null },
                     Opacity: 1.0),
                 Theme.World.Highlight.OwnedColor),
             new Highlight(
                 new Stack(
                     Position: new WorldPosition(5, 1),
                     Depth: 3463,
-                    AssetKey: new AssetAnimationKey.StackUnit(leader.Id, AssetAnimationKey.StackUnitPose.Stop, 7),
+                    AssetKey: new AssetAnimationKey.StackUnit(leader.Id, AssetAnimationKey.StackUnitPose.Stop, 7) { ModId = null },
                     ShadowKey: null,
                     AuraKey: null,
-                    BannerKey: new AssetSpriteKey.StackBanner(TestHelpers.NeutralSubrace.BannerVariant.Value),
+                    BannerKey: new AssetSpriteKey.StackBanner(TestHelpers.NeutralSubrace.BannerVariant.Value) { ModId = null },
                     Opacity: 1.0),
                 Theme.World.Highlight.HostileColor),
             new Highlight(
                 new Stack(
                     Position: new WorldPosition(7, 1),
                     Depth: 4487,
-                    AssetKey: new AssetAnimationKey.StackUnit(leader.Id, AssetAnimationKey.StackUnitPose.Stop, 7),
+                    AssetKey: new AssetAnimationKey.StackUnit(leader.Id, AssetAnimationKey.StackUnitPose.Stop, 7) { ModId = null },
                     ShadowKey: null,
                     AuraKey: null,
-                    BannerKey: new AssetSpriteKey.StackBanner(TestHelpers.NeutralSubrace.BannerVariant.Value),
+                    BannerKey: new AssetSpriteKey.StackBanner(TestHelpers.NeutralSubrace.BannerVariant.Value) { ModId = null },
                     Opacity: 1.0),
                 Theme.World.Highlight.HostileColor)
         ])));
