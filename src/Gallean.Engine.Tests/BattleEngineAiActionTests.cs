@@ -1376,7 +1376,10 @@ public sealed class BattleEngineAiActionTests
     public void WaitSimpleTest()
     {
         UnitDefinition attackerDefinition = TestHelpers.SimpleUnitDefinition("attacker", maxHitpoints: 100, initiative: 60, damage: 15);
-        UnitDefinition healerDefinition = SupportDefinition("healer", UnitAttackType.Heal, heal: 20, summonUnitId: null);
+        UnitDefinition healerDefinition = SupportDefinition("healer", UnitAttackType.Heal, heal: 20, summonUnitId: null) with
+        {
+            Wards = [new UnitAttackSourceWard(UnitAttackSource.Weapon, UnitWardCategory.Always)]
+        };
         UnitDefinition defenderDefinition = TestHelpers.SimpleUnitDefinition("defender", maxHitpoints: 20, initiative: 40, damage: 5);
 
         BattleUnit attacker = Unit(0, attackerDefinition.Id, BattleSide.Attacker, hitpoints: 100);
@@ -1503,7 +1506,10 @@ public sealed class BattleEngineAiActionTests
     public void WaitSmallHealTest()
     {
         UnitDefinition attackerDefinition = TestHelpers.SimpleUnitDefinition("attacker", maxHitpoints: 100, initiative: 60, damage: 15);
-        UnitDefinition healerDefinition = SupportDefinition("healer", UnitAttackType.Heal, heal: 10, summonUnitId: null);
+        UnitDefinition healerDefinition = SupportDefinition("healer", UnitAttackType.Heal, heal: 10, summonUnitId: null) with
+        {
+            Wards = [new UnitAttackSourceWard(UnitAttackSource.Weapon, UnitWardCategory.Always)]
+        };
         UnitDefinition defenderDefinition = TestHelpers.SimpleUnitDefinition("defender", maxHitpoints: 20, initiative: 40, damage: 5);
 
         BattleUnit attacker = Unit(0, attackerDefinition.Id, BattleSide.Attacker, hitpoints: 100);
@@ -1533,7 +1539,10 @@ public sealed class BattleEngineAiActionTests
     public void WaitWoundedTargetTest()
     {
         UnitDefinition attackerDefinition = TestHelpers.SimpleUnitDefinition("attacker", maxHitpoints: 100, initiative: 60, damage: 15);
-        UnitDefinition healerDefinition = SupportDefinition("healer", UnitAttackType.Heal, heal: 20, summonUnitId: null);
+        UnitDefinition healerDefinition = SupportDefinition("healer", UnitAttackType.Heal, heal: 20, summonUnitId: null) with
+        {
+            Wards = [new UnitAttackSourceWard(UnitAttackSource.Weapon, UnitWardCategory.Always)]
+        };
         UnitDefinition defenderDefinition = TestHelpers.SimpleUnitDefinition("defender", maxHitpoints: 40, initiative: 40, damage: 5);
 
         BattleUnit attacker = Unit(0, attackerDefinition.Id, BattleSide.Attacker, hitpoints: 100);
@@ -1563,7 +1572,10 @@ public sealed class BattleEngineAiActionTests
     public void WaitAttacksTwiceTest()
     {
         UnitDefinition attackerDefinition = TestHelpers.SimpleUnitDefinition("attacker", maxHitpoints: 100, initiative: 60, damage: 15) with { AttacksTwice = true };
-        UnitDefinition healerDefinition = SupportDefinition("healer", UnitAttackType.Heal, heal: 20, summonUnitId: null);
+        UnitDefinition healerDefinition = SupportDefinition("healer", UnitAttackType.Heal, heal: 20, summonUnitId: null) with
+        {
+            Wards = [new UnitAttackSourceWard(UnitAttackSource.Weapon, UnitWardCategory.Always)]
+        };
         UnitDefinition defenderDefinition = TestHelpers.SimpleUnitDefinition("defender", maxHitpoints: 20, initiative: 40, damage: 5);
 
         BattleUnit attacker = Unit(0, attackerDefinition.Id, BattleSide.Attacker, hitpoints: 100);
@@ -1603,7 +1615,10 @@ public sealed class BattleEngineAiActionTests
     public void WaitWoundedAttackerTest()
     {
         UnitDefinition attackerDefinition = TestHelpers.SimpleUnitDefinition("attacker", maxHitpoints: 100, initiative: 60, damage: 15);
-        UnitDefinition healerDefinition = SupportDefinition("healer", UnitAttackType.Heal, heal: 20, summonUnitId: null);
+        UnitDefinition healerDefinition = SupportDefinition("healer", UnitAttackType.Heal, heal: 20, summonUnitId: null) with
+        {
+            Wards = [new UnitAttackSourceWard(UnitAttackSource.Weapon, UnitWardCategory.Always)]
+        };
         UnitDefinition defenderDefinition = TestHelpers.SimpleUnitDefinition("defender", maxHitpoints: 20, initiative: 40, damage: 5);
 
         BattleUnit attacker = Unit(0, attackerDefinition.Id, BattleSide.Attacker, hitpoints: 5);
@@ -1634,7 +1649,10 @@ public sealed class BattleEngineAiActionTests
     {
         UnitDefinition attackerDefinition = TestHelpers.SimpleUnitDefinition("attacker", maxHitpoints: 100, initiative: 60, damage: 15);
         UnitDefinition guardDefinition = TestHelpers.SimpleUnitDefinition("guard", maxHitpoints: 100, initiative: 10, damage: 5);
-        UnitDefinition healerDefinition = SupportDefinition("healer", UnitAttackType.Heal, heal: 20, summonUnitId: null);
+        UnitDefinition healerDefinition = SupportDefinition("healer", UnitAttackType.Heal, heal: 20, summonUnitId: null) with
+        {
+            Wards = [new UnitAttackSourceWard(UnitAttackSource.Weapon, UnitWardCategory.Always)]
+        };
         UnitDefinition defenderDefinition = TestHelpers.SimpleUnitDefinition("defender", maxHitpoints: 20, initiative: 40, damage: 5) with
         {
             Attack = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("defender"), initiative: 40, damage: 5, accuracy: 100, reach: UnitAttackReach.Adjacent)
@@ -1665,7 +1683,10 @@ public sealed class BattleEngineAiActionTests
     [Test]
     public void WaitHealTest()
     {
-        UnitDefinition healerDefinition = SupportDefinition("healer", UnitAttackType.Heal, heal: 10, summonUnitId: null);
+        UnitDefinition healerDefinition = SupportDefinition("healer", UnitAttackType.Heal, heal: 10, summonUnitId: null) with
+        {
+            Wards = [new UnitAttackSourceWard(UnitAttackSource.Weapon, UnitWardCategory.Always)]
+        };
         UnitDefinition allyDefinition = TestHelpers.SimpleUnitDefinition("ally", maxHitpoints: 25, initiative: 40, damage: 5);
         UnitDefinition defenderDefinition = TestHelpers.SimpleUnitDefinition("defender", maxHitpoints: 100, initiative: 30, damage: 10);
 
@@ -1806,6 +1827,43 @@ public sealed class BattleEngineAiActionTests
             new BattleUnitTurnEndingEvent(leader.Id),
             new BattleUnitTurnEndedEvent(leader.Id),
             new BattleUnitTurnStartedEvent(new BattleUnitTurn(defender.Id, BattleUnitTurnType.Normal))
+        ]);
+    }
+
+    [Test]
+    public void HealerTargetTest()
+    {
+        UnitDefinition attackerDefinition = TestHelpers.SimpleUnitDefinition("attacker", maxHitpoints: 100, initiative: 50, damage: 5);
+        UnitDefinition fighterDefinition = TestHelpers.SimpleUnitDefinition("fighter", maxHitpoints: 20, initiative: 40, damage: 1);
+        UnitDefinition healerDefinition = TestHelpers.SimpleUnitDefinition("healer", maxHitpoints: 30, initiative: 30, damage: 0) with
+        {
+            Attack = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("healer"), initiative: 30, damage: 0, accuracy: 100, reach: UnitAttackReach.All) with
+            {
+                Type = UnitAttackType.Heal,
+                Heal = 10
+            }
+        };
+
+        BattleUnit attacker = Unit(0, attackerDefinition.Id, BattleSide.Attacker, hitpoints: 100);
+        BattleUnit fighter = Unit(1, fighterDefinition.Id, BattleSide.Defender, hitpoints: 20);
+        BattleUnit healer = Unit(2, healerDefinition.Id, BattleSide.Defender, hitpoints: 30);
+
+        BattleEngine engine = new TestBattleEngineBuilder()
+            .WithDefinition(attackerDefinition)
+            .WithDefinition(fighterDefinition)
+            .WithDefinition(healerDefinition)
+            .WithAttacker(attacker, GridPosition.FrontCenter)
+            .WithDefender(fighter, GridPosition.FrontCenter)
+            .WithDefender(healer, GridPosition.BackCenter)
+            .Build();
+
+        engine.CheckCommand(new BattleAiActionCommand(CanUseItems: true), [
+            new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(healer.Id), [attackerDefinition.Attack.Id]),
+            new BattleUnitAttackedEvent(attacker.Id, healer.Id, attackerDefinition.Attack.Id),
+            new BattleUnitAttackHitEvent(attacker.Id, healer.Id, attackerDefinition.Attack.Id, 5),
+            new BattleUnitTurnEndingEvent(attacker.Id),
+            new BattleUnitTurnEndedEvent(attacker.Id),
+            new BattleUnitTurnStartedEvent(new BattleUnitTurn(fighter.Id, BattleUnitTurnType.Normal))
         ]);
     }
 }
