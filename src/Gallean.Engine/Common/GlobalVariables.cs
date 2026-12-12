@@ -95,7 +95,7 @@ public sealed record GlobalVariables
         new("G000UU8150")
     ];
     internal ImmutableArray<UnitCategory> DoppelgangerDefinitionLevelCategories { get; init; } = [];
-    internal BattleLevelInheritance DoppelgangerLevelInheritance { get; init; } = new BattleLevelInheritance.None();
+    internal BattleUnitLevelInheritance DoppelgangerLevelInheritance { get; init; } = new BattleUnitLevelInheritance.None();
     internal int DrainHealPercent { get; init; } = 50;
     internal int DrainOverflowHealPercent { get; init; } = 50;
     internal int ExperienceBonusAiEasy { get; init; } = 0;
@@ -270,7 +270,7 @@ public sealed record GlobalVariables
     internal int StartingResourcesPercentHard { get; init; } = 50;
     internal int StartingResourcesPercentVeryHard { get; init; } = 25;
     internal int StealGoldPlayerPercent { get; init; } = 25;
-    internal BattleLevelInheritance SummonLevelInheritance { get; init; } = new BattleLevelInheritance.None();
+    internal BattleUnitLevelInheritance SummonLevelInheritance { get; init; } = new BattleUnitLevelInheritance.None();
     internal int TalismanCharges { get; init; } = 5;
     internal int ThiefProtectionCityLevel1 { get; init; } = 10;
     internal int ThiefProtectionCityLevel2 { get; init; } = 20;
@@ -280,5 +280,5 @@ public sealed record GlobalVariables
     internal int ThiefProtectionCityLevel6 { get; init; } = 60;
     internal int TransformEffectMaxDurationTurns { get; init; } = 4;
     internal int TransformEffectMinDurationTurns { get; init; } = 2;
-    internal BattleLevelInheritance TransformSelfLevelInheritance { get; init; } = new BattleLevelInheritance.None();
+    internal BattleUnitLevelInheritance TransformSelfLevelInheritance { get; init; } = new BattleUnitLevelInheritance.None();
 }

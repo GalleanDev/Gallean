@@ -82,14 +82,14 @@ internal static class GlobalVariablesLoader
         };
     }
 
-    private static BattleLevelInheritance LoadLevelInheritance(Db.GlobalsLevelInheritance? value, BattleLevelInheritance original)
+    private static BattleUnitLevelInheritance LoadLevelInheritance(Db.GlobalsLevelInheritance? value, BattleUnitLevelInheritance original)
     {
         if (value is not null)
         {
             return value switch
             {
-                Db.GlobalsLevelInheritance.Level => new BattleLevelInheritance.Level(),
-                Db.GlobalsLevelInheritance.Experience experience => new BattleLevelInheritance.Experience(experience.Percent, experience.MaxLevel)
+                Db.GlobalsLevelInheritance.Level => new BattleUnitLevelInheritance.Level(),
+                Db.GlobalsLevelInheritance.Experience experience => new BattleUnitLevelInheritance.Experience(experience.Percent, experience.MaxLevel)
             };
         }
         else

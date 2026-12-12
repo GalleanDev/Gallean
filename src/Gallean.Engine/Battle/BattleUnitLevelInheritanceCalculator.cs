@@ -1,9 +1,9 @@
 namespace Gallean.Engine;
 
-internal static class BattleLevelInheritanceCalculator
+internal static class BattleUnitLevelInheritanceCalculator
 {
     public static int GetLevel(
-        BattleLevelInheritance inheritance,
+        BattleUnitLevelInheritance inheritance,
         BattleState state,
         IEngineContext context,
         UnitDefinition definition,
@@ -12,9 +12,9 @@ internal static class BattleLevelInheritanceCalculator
     {
         return inheritance switch
         {
-            BattleLevelInheritance.None => definition.Level,
-            BattleLevelInheritance.Level => Math.Max(unitLevel, definition.Level),
-            BattleLevelInheritance.Experience experience => BattleUnitExperienceCalculator.GetInheritedLevel(
+            BattleUnitLevelInheritance.None => definition.Level,
+            BattleUnitLevelInheritance.Level => Math.Max(unitLevel, definition.Level),
+            BattleUnitLevelInheritance.Experience experience => BattleUnitExperienceCalculator.GetInheritedLevel(
                 state,
                 context,
                 definition,

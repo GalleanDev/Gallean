@@ -73,7 +73,7 @@ internal sealed class SummonAttackResolver : IBattleAttackResolver, IStaticInsta
         foreach (BattleSummonPlacement placement in placements)
         {
             UnitDefinition summonDefinition = context.Definitions.GetUnit(placement.UnitDefinitionId);
-            int level = BattleLevelInheritanceCalculator.GetLevel(
+            int level = BattleUnitLevelInheritanceCalculator.GetLevel(
                 context.Globals.SummonLevelInheritance,
                 state,
                 context,

@@ -724,7 +724,7 @@ public sealed class BattleEngineTransformSelfAttackTests
             {
                 BattleInitiativeVariance = 0,
                 BattleDamageVariance = 0,
-                TransformSelfLevelInheritance = new BattleLevelInheritance.Level()
+                TransformSelfLevelInheritance = new BattleUnitLevelInheritance.Level()
             })
             .WithDefinition(attackerDefinition)
             .WithDefinition(defenderDefinition)
@@ -787,7 +787,7 @@ public sealed class BattleEngineTransformSelfAttackTests
             {
                 BattleInitiativeVariance = 0,
                 BattleDamageVariance = 0,
-                TransformSelfLevelInheritance = new BattleLevelInheritance.Level()
+                TransformSelfLevelInheritance = new BattleUnitLevelInheritance.Level()
             })
             .WithDefinition(attackerDefinition)
             .WithDefinition(defenderDefinition)

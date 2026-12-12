@@ -115,7 +115,7 @@ public sealed class GlobalVariablesLoaderTests
             CityTerrainTilesPerTurnLevel1 = 4,
             CriticalHitAccuracy = 5,
             CriticalHitDamagePercent = 6,
-            DoppelgangerLevelInheritance = new BattleLevelInheritance.Experience(Percent: 42, MaxLevel: 43),
+            DoppelgangerLevelInheritance = new BattleUnitLevelInheritance.Experience(Percent: 42, MaxLevel: 43),
             ExperienceBonusWeaponMaster = 7,
             KeepExperienceAfterUpgrade = true,
             MaxArmor = 8,
@@ -158,9 +158,9 @@ public sealed class GlobalVariablesLoaderTests
             SpellPowerRing2 = 34,
             SpellPowerRing3 = 35,
             SpellPowerRing4 = 36,
-            SummonLevelInheritance = new BattleLevelInheritance.Experience(Percent: 37, MaxLevel: 38),
+            SummonLevelInheritance = new BattleUnitLevelInheritance.Experience(Percent: 37, MaxLevel: 38),
             ThiefProtectionCityLevel1 = 39,
-            TransformSelfLevelInheritance = new BattleLevelInheritance.Level()
+            TransformSelfLevelInheritance = new BattleUnitLevelInheritance.Level()
         }));
         Assert.That(loaded.DoppelgangerDefinitionLevelCategories, Is.EqualTo(
         [
