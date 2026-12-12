@@ -4667,4 +4667,62 @@ public sealed class GameDefinitionProviderTests
         }));
         Assert.That(modifier.ConditionalEffects.Select(entry => entry.Effects.Armor), Is.EqualTo([new UnitStatModifier(10, 0, 0)]));
     }
+
+    [Test]
+    public void UnitModifierAttackConditionsTest()
+    {
+        GlobalDatabase commonDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
+
+        List<Db.UnitModifierConditionalEffects> conditionalEffects =
+        [
+            new(
+                new Db.Id("G000UM9036"),
+                [
+                    new Db.UnitModifierCondition(Db.UnitModifierConditionType.AttackClass, AttackClass: Db.AttackType.Heal),
+                    new Db.UnitModifierCondition(Db.UnitModifierConditionType.AttackReach, AttackReach: 3),
+                    new Db.UnitModifierCondition(Db.UnitModifierConditionType.AttackSource, AttackSource: 4)
+                ],
+                [new Db.UnitModifierConditionalEffect(Db.UnitModifierItemType.Armor, Number: 10)])
+        ];
+
+        GlobalDatabase globalDb = commonDb with
+        {
+            UnitModifierConditionalEffects = conditionalEffects,
+            UnitModifierConditionalEffectsByBelongsToId = conditionalEffects.ToLookup(entry => entry.BelongsToId)
+        };
+
+        GameDefinitionProvider provider = new(globalDb, modId: null);
+        UnitModifierDefinition modifier = provider.GetUnitModifier(new UnitModifierDefinitionId("G000UM9036"));
+
+        Assert.That(modifier.ConditionalEffects.SelectMany(entry => entry.Conditions), Is.EqualTo(new UnitModifierCondition[]
+        {
+            new UnitModifierCondition.AttackClass(UnitAttackType.Heal),
+            new UnitModifierCondition.AttackReach(UnitAttackReach.Adjacent),
+            new UnitModifierCondition.AttackSource(UnitAttackSource.Fire)
+        }));
+    }
+
+    [Test]
+    public void LeadershipUnderAttackConditionTest()
+    {
+        GlobalDatabase commonDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
+
+        List<Db.UnitModifierConditionalEffects> conditionalEffects =
+        [
+            new(
+                new Db.Id("G000UM9036"),
+                [new Db.UnitModifierCondition(Db.UnitModifierConditionType.AttackReach, AttackReach: 3)],
+                [new Db.UnitModifierConditionalEffect(Db.UnitModifierItemType.Leadership, Number: 1)])
+        ];
+
+        GlobalDatabase globalDb = commonDb with
+        {
+            UnitModifierConditionalEffects = conditionalEffects,
+            UnitModifierConditionalEffectsByBelongsToId = conditionalEffects.ToLookup(entry => entry.BelongsToId)
+        };
+
+        Assert.That(
+            () => new GameDefinitionProvider(globalDb, modId: null),
+            Throws.InstanceOf<InvalidDataException>().With.Message.EqualTo("Unit modifier conditional effect is invalid."));
+    }
 }

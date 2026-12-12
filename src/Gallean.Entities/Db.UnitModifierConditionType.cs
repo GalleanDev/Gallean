@@ -16,6 +16,9 @@ public static partial class Db
         Initiative,
         QuantityDamage,
         Power,
-        NoModifier
+        NoModifier,
+        AttackClass,
+        AttackReach,
+        AttackSource
     }
 }

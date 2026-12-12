@@ -3367,4 +3367,138 @@ public sealed class UnitStatsCalculatorTests
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
             DamageShare: 1.0)));
     }
+
+    [Test]
+    public void AttackConditionModifierTest()
+    {
+        UnitDefinition definition = BaseUnit();
+
+        UnitModifierDefinition torch = TestHelpers.SimpleModifier("torch") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                AttackSource = UnitAttackSource.Fire,
+                AttackReach = UnitAttackReach.Adjacent
+            }
+        };
+
+        UnitModifierDefinition veteran = TestHelpers.SimpleModifier("veteran") with
+        {
+            ConditionalEffects =
+            [
+                new UnitModifierConditionalEffects(
+                    [new UnitModifierCondition.AttackClass(UnitAttackType.Damage)],
+                    TestHelpers.SimpleModifierEffects() with { Initiative = new UnitStatModifier(10, 0, 0) },
+                    IsSecondaryAttack: false,
+                    IsWoundScaled: false),
+                new UnitModifierConditionalEffects(
+                    [new UnitModifierCondition.AttackClass(UnitAttackType.Heal)],
+                    TestHelpers.SimpleModifierEffects() with { Initiative = new UnitStatModifier(100, 0, 0) },
+                    IsSecondaryAttack: false,
+                    IsWoundScaled: false),
+                new UnitModifierConditionalEffects(
+                    [new UnitModifierCondition.AttackReach(UnitAttackReach.Any)],
+                    TestHelpers.SimpleModifierEffects() with { Damage = new UnitStatModifier(0, 50, 0) },
+                    IsSecondaryAttack: false,
+                    IsWoundScaled: false),
+                new UnitModifierConditionalEffects(
+                    [new UnitModifierCondition.AttackReach(UnitAttackReach.Adjacent)],
+                    TestHelpers.SimpleModifierEffects() with { Damage = new UnitStatModifier(0, 100, 0) },
+                    IsSecondaryAttack: false,
+                    IsWoundScaled: false),
+                new UnitModifierConditionalEffects(
+                    [new UnitModifierCondition.AttackSource(UnitAttackSource.Weapon)],
+                    TestHelpers.SimpleModifierEffects() with { DrainPercent = 20 },
+                    IsSecondaryAttack: false,
+                    IsWoundScaled: false),
+                new UnitModifierConditionalEffects(
+                    [new UnitModifierCondition.AttackSource(UnitAttackSource.Fire)],
+                    TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(5, 0, 0) },
+                    IsSecondaryAttack: false,
+                    IsWoundScaled: false)
+            ]
+        };
+
+        IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()
+            .AddUnit(definition)
+            .AddUnitModifier(torch)
+            .AddUnitModifier(veteran)
+            .Build();
+
+        UnitStats stats = UnitStatsCalculator.GetStats(definition, definition.Level, definition.MaxHitpoints, [UnitModifier.Permanent(veteran.Id)], definitions, new GlobalVariables());
+        UnitStats torchStats = UnitStatsCalculator.GetStats(definition, definition.Level, definition.MaxHitpoints, [UnitModifier.Permanent(torch.Id), UnitModifier.Permanent(veteran.Id)], definitions, new GlobalVariables());
+        UnitAttackStats attackStats = UnitAttackStatsCalculator.CalculateForUnit(
+            definition,
+            definition.Attack,
+            definition.Level,
+            definition.MaxHitpoints,
+            [UnitModifier.Permanent(veteran.Id)],
+            LeaderAbility.None,
+            definitions,
+            new GlobalVariables());
+        UnitAttackStats torchAttackStats = UnitAttackStatsCalculator.CalculateForUnit(
+            definition,
+            definition.Attack,
+            definition.Level,
+            definition.MaxHitpoints,
+            [UnitModifier.Permanent(torch.Id), UnitModifier.Permanent(veteran.Id)],
+            LeaderAbility.None,
+            definitions,
+            new GlobalVariables());
+
+        Assert.That(stats, Is.EqualTo(new UnitStats(
+            MaxHitpoints: 100,
+            Armor: 10,
+            Regeneration: 5,
+            Initiative: 60,
+            ExperienceKilled: 0,
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
+        Assert.That(torchStats, Is.EqualTo(new UnitStats(
+            MaxHitpoints: 100,
+            Armor: 15,
+            Regeneration: 5,
+            Initiative: 60,
+            ExperienceKilled: 0,
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
+        Assert.That(attackStats, Is.EqualTo(new UnitAttackStats(
+            Source: UnitAttackSource.Weapon,
+            Reach: UnitAttackReach.Any,
+            IsInfinite: false,
+            InfiniteChancePercent: 0,
+            Accuracy: 100,
+            AccuracyReductionPerTarget: 0,
+            Damage: 60,
+            MaxDamage: 300,
+            Heal: 0,
+            DrainPercent: 20,
+            IncreaseDamagePercent: 0,
+            ReduceDamagePercent: 0,
+            ReduceInitiativePercent: 0,
+            CriticalHitDamagePercent: 0,
+            CriticalHitAccuracy: 0,
+            CriticalHitDamage: 0,
+            DamageRatio: new UnitAttackDamageRatio.Additional(100),
+            DamageShare: 1.0)));
+        Assert.That(torchAttackStats, Is.EqualTo(new UnitAttackStats(
+            Source: UnitAttackSource.Fire,
+            Reach: UnitAttackReach.Adjacent,
+            IsInfinite: false,
+            InfiniteChancePercent: 0,
+            Accuracy: 100,
+            AccuracyReductionPerTarget: 0,
+            Damage: 80,
+            MaxDamage: 300,
+            Heal: 0,
+            DrainPercent: 0,
+            IncreaseDamagePercent: 0,
+            ReduceDamagePercent: 0,
+            ReduceInitiativePercent: 0,
+            CriticalHitDamagePercent: 0,
+            CriticalHitAccuracy: 0,
+            CriticalHitDamage: 0,
+            DamageRatio: new UnitAttackDamageRatio.Additional(100),
+            DamageShare: 1.0)));
+    }
 }

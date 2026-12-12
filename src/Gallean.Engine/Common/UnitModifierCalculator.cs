@@ -72,7 +72,7 @@ internal static class UnitModifierCalculator
             return GetEffects(
                 modifiers,
                 modifierDefinitions,
-                condition => Check(condition, modifiers, definition, level, hitpoints, maxHitpoints, stats, attackStats),
+                condition => Check(condition, modifiers, definition, level, hitpoints, maxHitpoints, stats, attacks.Attack, attackStats),
                 woundPercent,
                 isSecondaryAttack);
         }
@@ -118,6 +118,9 @@ internal static class UnitModifierCalculator
                 UnitModifierCondition.Initiative => true,
                 UnitModifierCondition.Damage => true,
                 UnitModifierCondition.Accuracy => true,
+                UnitModifierCondition.AttackClass => true,
+                UnitModifierCondition.AttackReach => true,
+                UnitModifierCondition.AttackSource => true,
                 UnitModifierCondition.Hitpoints => false,
                 UnitModifierCondition.HitpointsPercent => false,
                 UnitModifierCondition.Size => false,
@@ -144,6 +147,9 @@ internal static class UnitModifierCalculator
                 UnitModifierCondition.Initiative => true,
                 UnitModifierCondition.Damage => true,
                 UnitModifierCondition.Accuracy => true,
+                UnitModifierCondition.AttackClass => true,
+                UnitModifierCondition.AttackReach => true,
+                UnitModifierCondition.AttackSource => true,
                 UnitModifierCondition.Size => false,
                 UnitModifierCondition.LeaderCategory => false,
                 UnitModifierCondition.Unit => false,
@@ -271,6 +277,7 @@ internal static class UnitModifierCalculator
         int hitpoints,
         int maxHitpoints,
         UnitStats stats,
+        UnitAttackDefinition attack,
         UnitAttackStats attackStats)
     {
         return condition switch
@@ -286,7 +293,10 @@ internal static class UnitModifierCalculator
             UnitModifierCondition.Armor armor => Compare(stats.Armor, armor.Value, armor.Comparison),
             UnitModifierCondition.Initiative initiative => Compare(stats.Initiative, initiative.Value, initiative.Comparison),
             UnitModifierCondition.Damage damage => Compare(attackStats.Damage, damage.Value, damage.Comparison),
-            UnitModifierCondition.Accuracy accuracy => Compare(attackStats.Accuracy, accuracy.Value, accuracy.Comparison)
+            UnitModifierCondition.Accuracy accuracy => Compare(attackStats.Accuracy, accuracy.Value, accuracy.Comparison),
+            UnitModifierCondition.AttackClass attackClass => attack.Type == attackClass.Type,
+            UnitModifierCondition.AttackReach attackReach => attackStats.Reach == attackReach.Reach,
+            UnitModifierCondition.AttackSource attackSource => attackStats.Source == attackSource.Source
         };
     }
 
@@ -311,7 +321,10 @@ internal static class UnitModifierCalculator
             UnitModifierCondition.Armor => false,
             UnitModifierCondition.Initiative => false,
             UnitModifierCondition.Damage => false,
-            UnitModifierCondition.Accuracy => false
+            UnitModifierCondition.Accuracy => false,
+            UnitModifierCondition.AttackClass => false,
+            UnitModifierCondition.AttackReach => false,
+            UnitModifierCondition.AttackSource => false
         };
     }
 
@@ -334,7 +347,10 @@ internal static class UnitModifierCalculator
             UnitModifierCondition.Armor => false,
             UnitModifierCondition.Initiative => false,
             UnitModifierCondition.Damage => false,
-            UnitModifierCondition.Accuracy => false
+            UnitModifierCondition.Accuracy => false,
+            UnitModifierCondition.AttackClass => false,
+            UnitModifierCondition.AttackReach => false,
+            UnitModifierCondition.AttackSource => false
         };
     }
 

@@ -33,4 +33,10 @@ public closed record UnitModifierCondition
     public sealed record Damage(ComparisonType Comparison, int Value) : UnitModifierCondition;
 
     public sealed record Accuracy(ComparisonType Comparison, int Value) : UnitModifierCondition;
+
+    public sealed record AttackClass(UnitAttackType Type) : UnitModifierCondition;
+
+    public sealed record AttackReach(UnitAttackReach Reach) : UnitModifierCondition;
+
+    public sealed record AttackSource(UnitAttackSource Source) : UnitModifierCondition;
 }

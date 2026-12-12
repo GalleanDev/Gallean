@@ -549,7 +549,7 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
         Db.UnitModifierConditionalEffects conditionalEffects,
         GlobalTextId descriptionTextId)
     {
-        ImmutableArray<UnitModifierCondition> conditions = [.. conditionalEffects.Conditions.Select(ConvertUnitModifierCondition)];
+        ImmutableArray<UnitModifierCondition> conditions = [.. conditionalEffects.Conditions.Select(condition => ConvertUnitModifierCondition(globalDb, condition))];
         List<Db.UnitModifierItem> items = [];
 
         foreach (Db.UnitModifierConditionalEffect effect in conditionalEffects.Effects)
@@ -615,6 +615,9 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
             UnitModifierCondition.Initiative => true,
             UnitModifierCondition.Damage => true,
             UnitModifierCondition.Accuracy => true,
+            UnitModifierCondition.AttackClass => true,
+            UnitModifierCondition.AttackReach => true,
+            UnitModifierCondition.AttackSource => true,
             UnitModifierCondition.Level => false,
             UnitModifierCondition.Size => false,
             UnitModifierCondition.LeaderCategory => false,
@@ -792,7 +795,7 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
         };
     }
 
-    private static UnitModifierCondition ConvertUnitModifierCondition(Db.UnitModifierCondition condition)
+    private static UnitModifierCondition ConvertUnitModifierCondition(GlobalDatabase globalDb, Db.UnitModifierCondition condition)
     {
         return condition.Type switch
         {
@@ -826,8 +829,20 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
                 ConvertUnitModifierComparisonType(RequiredField(condition.Comparison)),
                 RequiredField(condition.Value)),
             Db.UnitModifierConditionType.NoModifier => new UnitModifierCondition.NoModifier(
-                new UnitModifierDefinitionId(RequiredField(condition.ModifierId)))
+                new UnitModifierDefinitionId(RequiredField(condition.ModifierId))),
+            Db.UnitModifierConditionType.AttackClass => new UnitModifierCondition.AttackClass(
+                ConvertAttackType(RequiredField(condition.AttackClass))),
+            Db.UnitModifierConditionType.AttackReach => new UnitModifierCondition.AttackReach(
+                ConvertAttackReach(globalDb, RequiredField(condition.AttackReach))),
+            Db.UnitModifierConditionType.AttackSource => ConvertUnitModifierAttackSourceCondition(globalDb, RequiredField(condition.AttackSource))
         };
+    }
+
+    private static UnitModifierCondition.AttackSource ConvertUnitModifierAttackSourceCondition(GlobalDatabase globalDb, int sourceId)
+    {
+        Db.AttackSource source = globalDb.AttackSources[sourceId];
+
+        return new UnitModifierCondition.AttackSource(new UnitAttackSource(source.Id));
     }
 
     private static UnitModifierCondition.ComparisonType ConvertUnitModifierComparisonType(Db.UnitModifierComparisonType type)
