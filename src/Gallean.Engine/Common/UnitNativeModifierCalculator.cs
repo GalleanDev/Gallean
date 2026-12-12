@@ -70,24 +70,27 @@ internal static class UnitNativeModifierCalculator
 
     private static bool HasNativeModifiers(UnitDefinition definition, ImmutableArray<UnitModifier> modifiers)
     {
-        ImmutableArray<UnitModifierDefinitionId> nativeModifierIds = definition.NativeModifierIds;
-
-        if (modifiers.Length < nativeModifierIds.Length)
+        if (modifiers.Length < definition.NativeModifierIds.Length)
         {
             return false;
         }
 
-        for (int index = 0; index < nativeModifierIds.Length; index++)
+        for (int index = 0; index < definition.NativeModifierIds.Length; index++)
         {
             UnitModifier modifier = modifiers[index];
 
-            if (modifier.Source is not UnitModifierSource.Native || modifier.DefinitionId != nativeModifierIds[index])
+            if (modifier.Source is not UnitModifierSource.Native)
+            {
+                return false;
+            }
+
+            if (modifier.DefinitionId != definition.NativeModifierIds[index])
             {
                 return false;
             }
         }
 
-        for (int index = nativeModifierIds.Length; index < modifiers.Length; index++)
+        for (int index = definition.NativeModifierIds.Length; index < modifiers.Length; index++)
         {
             if (modifiers[index].Source is UnitModifierSource.Native)
             {
