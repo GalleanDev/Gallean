@@ -1,0 +1,138 @@
+namespace Gallean.Engine.Tests;
+
+public sealed class GlobalVariablesLoaderTests
+{
+    [Test]
+    public void EmptyTest()
+    {
+        GlobalVariables loaded = GlobalVariablesLoader.Load(new Db.Globals());
+
+        GlobalVariables globals = loaded with
+        {
+            DoppelgangerBlockedUnits = [],
+            MaxCustomAttackDamageUnits = [],
+            ScenarioKeyStacks = []
+        };
+
+        Assert.That(globals, Is.EqualTo(new GlobalVariables
+        {
+            DoppelgangerBlockedUnits = [],
+            MaxCustomAttackDamageUnits = [],
+            ScenarioKeyStacks = []
+        }));
+    }
+
+    [Test]
+    public void GlobalsTest()
+    {
+        Db.Globals source = new(
+            BribeCostMultiplier: 1,
+            CapitalCaptureSpellChance: 2,
+            CapitalTerrainTilesPerTurn: 3,
+            CityTerrainTilesPerTurnLevel1: 4,
+            CriticalHitAccuracy: 5,
+            CriticalHitDamagePercent: 6,
+            ExperienceBonusWeaponMaster: 7,
+            KeepExperienceAfterUpgrade: true,
+            MaxArmor: 8,
+            MaxAttackDamage: 9,
+            MaxLeaderAbilities: 10,
+            MaxStackVisionRadius: 11,
+            ModifierStacking: new Db.GlobalsModifierStacking(
+                MaxMovement: Db.GlobalsModifierStackingType.Sum,
+                VisionRadius: Db.GlobalsModifierStackingType.Max,
+                Hitpoints: Db.GlobalsModifierStackingType.Sum,
+                RegenerationPercent: Db.GlobalsModifierStackingType.Chain,
+                Armor: Db.GlobalsModifierStackingType.Max,
+                Initiative: Db.GlobalsModifierStackingType.Sum,
+                Damage: Db.GlobalsModifierStackingType.Max,
+                Accuracy: Db.GlobalsModifierStackingType.Sum,
+                DrainPercent: Db.GlobalsModifierStackingType.Chain,
+                PurchaseDiscountPercent: Db.GlobalsModifierStackingType.Max),
+            MovementCosts: new Db.GlobalsMovementCosts(
+                Plain: 12,
+                PlainLeaderDead: 13,
+                Road: 14,
+                Forest: 15,
+                ForestLeaderDead: 16,
+                ForestWithAbility: 17,
+                Water: 18,
+                WaterLeaderDead: 19,
+                WaterWithAbility: 20,
+                WaterOnly: 21),
+            PoisonCityDamagePercent: 22,
+            PoisonStackDamagePercent: 23,
+            ReduceDamagePercentLevel1: 24,
+            ReduceDamagePercentLevel2: 25,
+            RodCost: new Db.ResourceSet(26, 27, 28, 29, 30, 31),
+            ShatterArmorPerHitCap: 32,
+            SpellPowerRing1: 33,
+            SpellPowerRing2: 34,
+            SpellPowerRing3: 35,
+            SpellPowerRing4: 36,
+            SummonExperienceSource: new Db.GlobalsSummonExperienceSource(SummonerPercent: 37, SummonerMaxLevel: 38),
+            ThiefProtectionCityLevel1: 39);
+
+        GlobalVariables loaded = GlobalVariablesLoader.Load(source);
+
+        GlobalVariables globals = loaded with
+        {
+            DoppelgangerBlockedUnits = [],
+            MaxCustomAttackDamageUnits = [],
+            ScenarioKeyStacks = []
+        };
+
+        Assert.That(globals, Is.EqualTo(new GlobalVariables
+        {
+            DoppelgangerBlockedUnits = [],
+            MaxCustomAttackDamageUnits = [],
+            ScenarioKeyStacks = [],
+            BribeCostMultiplier = 1,
+            CapitalCaptureSpellChance = 2,
+            CapitalTerrainTilesPerTurn = 3,
+            CityTerrainTilesPerTurnLevel1 = 4,
+            CriticalHitAccuracy = 5,
+            CriticalHitDamagePercent = 6,
+            ExperienceBonusWeaponMaster = 7,
+            KeepExperienceAfterUpgrade = true,
+            MaxArmor = 8,
+            MaxAttackDamage = 9,
+            MaxLeaderAbilities = 10,
+            MaxStackVisionRadius = 11,
+            ModifierStacking = new UnitModifierStacking(
+                MaxMovement: UnitModifierStackingType.Sum,
+                VisionRadius: UnitModifierStackingType.Max,
+                Hitpoints: UnitModifierStackingType.Sum,
+                RegenerationPercent: UnitModifierStackingType.Chain,
+                Armor: UnitModifierStackingType.Max,
+                Initiative: UnitModifierStackingType.Sum,
+                Damage: UnitModifierStackingType.Max,
+                Accuracy: UnitModifierStackingType.Sum,
+                DrainPercent: UnitModifierStackingType.Chain,
+                PurchaseDiscountPercent: UnitModifierStackingType.Max),
+            MovementCosts = new WorldMovementCosts(
+                Plain: 12,
+                PlainLeaderDead: 13,
+                Road: 14,
+                Forest: 15,
+                ForestLeaderDead: 16,
+                ForestWithAbility: 17,
+                Water: 18,
+                WaterLeaderDead: 19,
+                WaterWithAbility: 20,
+                WaterOnly: 21),
+            PoisonCityDamagePercent = 22,
+            PoisonStackDamagePercent = 23,
+            ReduceDamagePercentLevel1 = 24,
+            ReduceDamagePercentLevel2 = 25,
+            RodCost = new WorldResourceSet(Gold: 26, DeathMana: 27, RuneMana: 28, LifeMana: 29, InfernalMana: 30, GroveMana: 31),
+            ShatterArmorPerHitCap = 32,
+            SpellPowerRing1 = 33,
+            SpellPowerRing2 = 34,
+            SpellPowerRing3 = 35,
+            SpellPowerRing4 = 36,
+            SummonExperienceSource = new SummonExperienceSource.Summoner(Percent: 37, MaxLevel: 38),
+            ThiefProtectionCityLevel1 = 39
+        }));
+    }
+}

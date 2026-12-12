@@ -1,0 +1,33 @@
+namespace Gallean.Entities;
+
+public static partial class Db
+{
+    public record Globals(
+        int? BribeCostMultiplier = null,
+        int? CapitalCaptureSpellChance = null,
+        int? CapitalTerrainTilesPerTurn = null,
+        int? CityTerrainTilesPerTurnLevel1 = null,
+        int? CriticalHitAccuracy = null,
+        int? CriticalHitDamagePercent = null,
+        int? ExperienceBonusWeaponMaster = null,
+        bool? KeepExperienceAfterUpgrade = null,
+        int? MaxArmor = null,
+        int? MaxAttackDamage = null,
+        int? MaxLeaderAbilities = null,
+        int? MaxStackVisionRadius = null,
+        GlobalsModifierStacking? ModifierStacking = null,
+        GlobalsMovementCosts? MovementCosts = null,
+        int? PoisonCityDamagePercent = null,
+        int? PoisonStackDamagePercent = null,
+        int? ReduceDamagePercentLevel1 = null,
+        int? ReduceDamagePercentLevel2 = null,
+        ResourceSet? RodCost = null,
+        int? ShatterArmorPerHitCap = null,
+        int? SpellPowerRing1 = null,
+        int? SpellPowerRing2 = null,
+        int? SpellPowerRing3 = null,
+        int? SpellPowerRing4 = null,
+        GlobalsSummonExperienceSource? SummonExperienceSource = null,
+        int? ThiefProtectionCityLevel1 = null
+    );
+}

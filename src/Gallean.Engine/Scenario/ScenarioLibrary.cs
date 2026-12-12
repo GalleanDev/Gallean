@@ -8,6 +8,7 @@ public sealed class ScenarioLibrary(IRandomProvider random, string gameDataPath,
     private readonly Lazy<CampaignDatabase> campaignDatabase = new(() => CampaignDatabaseLoader.Load(gameDataPath, ConvertModId(modId)));
     private readonly Lazy<GlobalDatabase> globalDatabase = new(() => GlobalDatabaseLoader.Load(gameDataPath, ConvertModId(modId)));
     private readonly Lazy<GlobalDatabaseIndex> globalDatabaseIndex = new(() => GlobalDatabaseLoader.LoadIndex(gameDataPath, ConvertModId(modId)));
+    private readonly Lazy<GlobalVariables> globalVariables = new(() => LoadGlobalVariables(gameDataPath, modId));
     private readonly Lazy<ScenarioDatabaseIndex> scenarioDatabaseIndex = new(() => ScenarioDatabaseLoader.LoadIndex(gameDataPath, ConvertModId(modId)));
 
     public static IReadOnlyList<ModId> LoadModIds(string gameDataPath)
@@ -80,7 +81,7 @@ public sealed class ScenarioLibrary(IRandomProvider random, string gameDataPath,
     {
         (ScenarioDatabase scenarioDatabase, CampaignDatabase scenarioCampaignDatabase) = LoadDatabases(scenarioId, file);
         IGameDefinitionProvider definitions = new GameDefinitionProvider(globalDatabase.Value, modId);
-        GlobalVariables globals = new();
+        GlobalVariables globals = globalVariables.Value;
         Scenario scenario = ScenarioLoader.Load(
             globalDatabase.Value,
             scenarioDatabase,
@@ -102,7 +103,7 @@ public sealed class ScenarioLibrary(IRandomProvider random, string gameDataPath,
     {
         (ScenarioDatabase scenarioDatabase, CampaignDatabase scenarioCampaignDatabase) = LoadDatabases(scenarioId, file);
         IGameDefinitionProvider definitions = new GameDefinitionProvider(globalDatabase.Value, modId);
-        GlobalVariables globals = new();
+        GlobalVariables globals = globalVariables.Value;
         Scenario scenario = ScenarioLoader.Create(
             globalDatabase.Value,
             scenarioDatabase,
@@ -122,6 +123,13 @@ public sealed class ScenarioLibrary(IRandomProvider random, string gameDataPath,
         (ScenarioDatabase scenarioDatabase, _) = LoadDatabases(scenarioId, file);
 
         return CreateTextProvider(scenarioDatabase, scenarioId, language);
+    }
+
+    private static GlobalVariables LoadGlobalVariables(string gameDataPath, ModId? modId)
+    {
+        Db.Globals globals = GlobalsLoader.Load(gameDataPath, ConvertModId(modId));
+
+        return GlobalVariablesLoader.Load(globals);
     }
 
     private static Db.ModId? ConvertModId(ModId? modId)

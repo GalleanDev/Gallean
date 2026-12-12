@@ -49,19 +49,24 @@ internal sealed partial class DbArchive : IDisposable
 
     public Directory Root => new(this, string.Empty, path);
 
+    public Directory GetModDirectory(Db.ModId modId)
+    {
+        Directory modsDirectory = Root.GetDirectory("Mods");
+        Directory modDirectory = modsDirectory.GetDirectory(modId.Value);
+
+        if (!modDirectory.Exists)
+        {
+            throw new DirectoryNotFoundException($"The data directory '{modDirectory.FullName}' was not found.");
+        }
+
+        return modDirectory;
+    }
+
     public IReadOnlyList<Directory> GetDataDirectories(Db.ModId? modId)
     {
         if (modId is not null)
         {
-            Directory modsDirectory = Root.GetDirectory("Mods");
-            Directory modDirectory = modsDirectory.GetDirectory(modId.Value.Value);
-
-            if (!modDirectory.Exists)
-            {
-                throw new DirectoryNotFoundException($"The data directory '{modDirectory.FullName}' was not found.");
-            }
-
-            return [modDirectory, Root];
+            return [GetModDirectory(modId.Value), Root];
         }
         else
         {
