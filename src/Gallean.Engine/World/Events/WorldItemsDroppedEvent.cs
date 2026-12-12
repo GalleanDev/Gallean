@@ -1,10 +1,10 @@
 namespace Gallean.Engine;
 
-public sealed record WorldItemDroppedEvent(
+public sealed record WorldItemsDroppedEvent(
     WorldStackId StackId,
     WorldBagId BagId,
     WorldPosition Position,
-    WorldItem Item) : WorldEvent
+    WorldInventory Items) : WorldEvent
 {
     public override TResult Accept<TContext, TResult>(IWorldEventVisitor<TContext, TResult> visitor, TContext context)
     {

@@ -66,7 +66,7 @@ public sealed partial class GameSession
         }
 
         public Empty Visit(WorldBagPickedUpEvent ev, Empty context) => Empty.Value;
-        public Empty Visit(WorldItemDroppedEvent ev, Empty context) => Empty.Value;
+        public Empty Visit(WorldItemsDroppedEvent ev, Empty context) => Empty.Value;
         public Empty Visit(WorldBuildingConstructedEvent ev, Empty context) => Empty.Value;
         public Empty Visit(WorldCityBribedEvent ev, Empty context) => Empty.Value;
         public Empty Visit(WorldCityRiotStartedEvent ev, Empty context) => Empty.Value;

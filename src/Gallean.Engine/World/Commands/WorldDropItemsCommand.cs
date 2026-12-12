@@ -3,10 +3,10 @@ using Gallean.Common;
 
 namespace Gallean.Engine;
 
-public sealed record WorldDropItemCommand(
+public sealed record WorldDropItemsCommand(
     WorldStackId StackId,
     WorldPosition TargetPosition,
-    WorldItemId ItemId) : IWorldCommand<Empty>
+    ImmutableArray<WorldItemId> ItemIds) : IWorldCommand<Empty>
 {
     public WorldCommandResult Execute(WorldState state, IEngineContext context)
     {
@@ -22,9 +22,23 @@ public sealed record WorldDropItemCommand(
             return WorldCommandResult.Fail(WorldCommandError.ItemDropInCity);
         }
 
-        if (!stack.Inventory.TryGetItem(ItemId, out WorldItem? item))
+        if (ItemIds.IsEmpty)
         {
             return WorldCommandResult.Fail(WorldCommandError.ItemNotFound);
+        }
+
+        WorldInventory remaining = stack.Inventory;
+        ImmutableArray<WorldItem>.Builder items = ImmutableArray.CreateBuilder<WorldItem>(ItemIds.Length);
+
+        foreach (WorldItemId itemId in ItemIds)
+        {
+            if (!remaining.TryGetItem(itemId, out WorldItem? item))
+            {
+                return WorldCommandResult.Fail(WorldCommandError.ItemNotFound);
+            }
+
+            remaining = remaining.Remove(item);
+            items.Add(item);
         }
 
         if (!state.Map.IsValidPosition(TargetPosition))
@@ -69,6 +83,6 @@ public sealed record WorldDropItemCommand(
 
         return WorldCommandResult.Success(
             Empty.Value,
-            [new WorldItemDroppedEvent(StackId, bagId, TargetPosition, item)]);
+            [new WorldItemsDroppedEvent(StackId, bagId, TargetPosition, new WorldInventory(items.MoveToImmutable()))]);
     }
 }

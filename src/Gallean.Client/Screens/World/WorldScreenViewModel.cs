@@ -670,7 +670,7 @@ internal sealed partial class WorldScreenViewModel :
         {
             WorldCursorAction.CastSpell => true,
             WorldCursorAction.UseItem => true,
-            WorldCursorAction.DropItem => false,
+            WorldCursorAction.DropItems => false,
             WorldCursorAction.CreateRod => false,
             WorldCursorAction.DestroyRod => false
         };
@@ -1874,7 +1874,7 @@ internal sealed partial class WorldScreenViewModel :
         {
             WorldCursorAction.CastSpell => (AssetAnimationKey.CursorType.CastSpell, AssetAnimationKey.CursorType.CastSpellInvalid),
             WorldCursorAction.UseItem => (AssetAnimationKey.CursorType.UseScroll, AssetAnimationKey.CursorType.UseScrollInvalid),
-            WorldCursorAction.DropItem => (AssetAnimationKey.CursorType.DropBag, AssetAnimationKey.CursorType.Default),
+            WorldCursorAction.DropItems => (AssetAnimationKey.CursorType.DropBag, AssetAnimationKey.CursorType.Default),
             WorldCursorAction.CreateRod => (AssetAnimationKey.CursorType.CreateRod, AssetAnimationKey.CursorType.CreateRodInvalid),
             WorldCursorAction.DestroyRod => (AssetAnimationKey.CursorType.DestroyRod, AssetAnimationKey.CursorType.Default)
         };
@@ -2084,7 +2084,7 @@ internal sealed partial class WorldScreenViewModel :
         {
             WorldCursorAction.CastSpell data => data.SpellId,
             WorldCursorAction.UseItem data => ResolveItemSpell(data),
-            WorldCursorAction.CreateRod or WorldCursorAction.DestroyRod or WorldCursorAction.DropItem or null => null
+            WorldCursorAction.CreateRod or WorldCursorAction.DestroyRod or WorldCursorAction.DropItems or null => null
         };
     }
 

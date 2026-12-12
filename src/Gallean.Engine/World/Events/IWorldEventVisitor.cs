@@ -7,7 +7,7 @@ public interface IWorldEventVisitor<in TContext, out TResult>
     TResult Visit(WorldAllianceStartedEvent ev, TContext context);
     TResult Visit(WorldAllianceEndedEvent ev, TContext context);
     TResult Visit(WorldBagPickedUpEvent ev, TContext context);
-    TResult Visit(WorldItemDroppedEvent ev, TContext context);
+    TResult Visit(WorldItemsDroppedEvent ev, TContext context);
     TResult Visit(WorldBuildingConstructedEvent ev, TContext context);
     TResult Visit(WorldCityBribedEvent ev, TContext context);
     TResult Visit(WorldCityRiotStartedEvent ev, TContext context);

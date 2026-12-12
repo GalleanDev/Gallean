@@ -156,7 +156,7 @@ internal sealed partial class WorldEventQueue
         return Empty.Value;
     }
 
-    Empty IWorldEventVisitor<EngineStep<WorldState, WorldEvent>, Empty>.Visit(WorldItemDroppedEvent ev, EngineStep<WorldState, WorldEvent> step)
+    Empty IWorldEventVisitor<EngineStep<WorldState, WorldEvent>, Empty>.Visit(WorldItemsDroppedEvent ev, EngineStep<WorldState, WorldEvent> step)
     {
         if (step.NewState.Stacks.TryGetValue(ev.StackId, out WorldStack? stack))
         {
