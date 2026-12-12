@@ -1810,4 +1810,126 @@ public sealed class UnitStatsProviderTests
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
             DamageShare: 1.0)));
     }
+
+    [Test]
+    public void AttackReplacementTest()
+    {
+        UnitAttackDefinition rage = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("rage"), initiative: 70, damage: 80, accuracy: 90, reach: UnitAttackReach.Any);
+        UnitAttackDefinition poison = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("poison"), initiative: 50, damage: 10, accuracy: 60, reach: UnitAttackReach.Any) with
+        {
+            Type = UnitAttackType.Poison,
+            Source = UnitAttackSource.Death
+        };
+        UnitDefinition definition = TestHelpers.SimpleUnitDefinition("unit", maxHitpoints: 100, initiative: 50, damage: 40);
+        UnitDynamicUpgradeDefinition dynamicUpgrade = new(
+            definition.Id,
+            UpgradeChangeLevel: 10,
+            LowLevelUpgrade: UnitDynamicUpgrade.Empty with { Damage = 10, Initiative = 5 },
+            HighLevelUpgrade: UnitDynamicUpgrade.Empty);
+        UnitModifierDefinition modifier = TestHelpers.SimpleModifier("modifier") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with { Damage = new UnitStatModifier(0, 50) },
+            ConditionalEffects =
+            [
+                new UnitModifierConditionalEffects(
+                    [new UnitModifierCondition.HitpointsPercent(UnitModifierCondition.ComparisonType.Less, 50)],
+                    TestHelpers.SimpleModifierEffects() with { AttackId = rage.Id },
+                    IsSecondaryAttack: false),
+                new UnitModifierConditionalEffects(
+                    [],
+                    TestHelpers.SimpleModifierEffects() with { AttackId = poison.Id },
+                    IsSecondaryAttack: true)
+            ]
+        };
+        IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()
+            .AddUnit(definition)
+            .AddAttack(rage)
+            .AddAttack(poison)
+            .AddUnitDynamicUpgrade(dynamicUpgrade)
+            .AddUnitModifier(modifier)
+            .Build();
+        GlobalVariables globals = new();
+
+        BattleUnit wounded = new(new BattleUnitId(0), null, definition.Id, BattleSide.Defender, 40, 0, 0, 3, [UnitModifier.Permanent(modifier.Id)], [], null, [], null, false);
+        BattleUnit healthy = new(new BattleUnitId(1), null, definition.Id, BattleSide.Defender, 60, 0, 0, 3, [UnitModifier.Permanent(modifier.Id)], [], null, [], null, false);
+        BattleState state = new BattleStateBuilder(definitions)
+            .Add(wounded, GridPosition.FrontBottom)
+            .Add(healthy, GridPosition.FrontCenter)
+            .Build(BattleModifiers.None, TestHelpers.SimpleBattleInfo());
+
+        UnitStatsProvider provider = new(definitions, globals, GameScenarioProvider.Empty.Definition);
+
+        Assert.That(provider.GetBattleUnitAttacks(state, wounded.Id), Is.EqualTo(new UnitAttacks(rage, poison)));
+        Assert.That(provider.GetBattleUnitAttacks(state, healthy.Id), Is.EqualTo(new UnitAttacks(definition.Attack, poison)));
+        Assert.That(provider.GetBattleUnitStats(state, wounded.Id), Is.EqualTo(new UnitStats(
+            MaxHitpoints: 100,
+            Armor: 0,
+            Regeneration: 5,
+            Initiative: 70,
+            ExperienceKilled: 0,
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
+        Assert.That(provider.GetBattleUnitStats(state, healthy.Id), Is.EqualTo(new UnitStats(
+            MaxHitpoints: 100,
+            Armor: 0,
+            Regeneration: 5,
+            Initiative: 60,
+            ExperienceKilled: 0,
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
+        Assert.That(provider.GetBattleAttackStats(state, wounded.Id, rage), Is.EqualTo(new UnitAttackStats(
+            Source: UnitAttackSource.Weapon,
+            Reach: UnitAttackReach.Any,
+            IsInfinite: false,
+            Accuracy: 90,
+            AccuracyReductionPerTarget: 0,
+            Damage: 120,
+            MaxDamage: 300,
+            Heal: 0,
+            DrainPercent: 0,
+            IncreaseDamagePercent: 0,
+            ReduceDamagePercent: 0,
+            ReduceInitiativePercent: 0,
+            CriticalHitDamagePercent: 0,
+            CriticalHitAccuracy: 0,
+            CriticalHitDamage: 0,
+            DamageRatio: new UnitAttackDamageRatio.Additional(100),
+            DamageShare: 1.0)));
+        Assert.That(provider.GetBattleAttackStats(state, healthy.Id, definition.Attack), Is.EqualTo(new UnitAttackStats(
+            Source: UnitAttackSource.Weapon,
+            Reach: UnitAttackReach.Any,
+            IsInfinite: false,
+            Accuracy: 100,
+            AccuracyReductionPerTarget: 0,
+            Damage: 90,
+            MaxDamage: 300,
+            Heal: 0,
+            DrainPercent: 0,
+            IncreaseDamagePercent: 0,
+            ReduceDamagePercent: 0,
+            ReduceInitiativePercent: 0,
+            CriticalHitDamagePercent: 0,
+            CriticalHitAccuracy: 0,
+            CriticalHitDamage: 0,
+            DamageRatio: new UnitAttackDamageRatio.Additional(100),
+            DamageShare: 1.0)));
+        Assert.That(provider.GetBattleAttackStats(state, wounded.Id, poison), Is.EqualTo(new UnitAttackStats(
+            Source: UnitAttackSource.Death,
+            Reach: UnitAttackReach.Any,
+            IsInfinite: false,
+            Accuracy: 60,
+            AccuracyReductionPerTarget: 0,
+            Damage: 10,
+            MaxDamage: 300,
+            Heal: 0,
+            DrainPercent: 0,
+            IncreaseDamagePercent: 0,
+            ReduceDamagePercent: 0,
+            ReduceInitiativePercent: 0,
+            CriticalHitDamagePercent: 0,
+            CriticalHitAccuracy: 0,
+            CriticalHitDamage: 0,
+            DamageRatio: new UnitAttackDamageRatio.Additional(100),
+            DamageShare: 1.0)));
+    }
 }

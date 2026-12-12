@@ -6,6 +6,7 @@ public interface IUnitStatsProvider
 {
     UnitStats GetBattleUnitStats(BattleState state, BattleUnitId unitId);
     int GetBattleUnitInitiative(BattleState state, BattleUnitId unitId, int roll);
+    UnitAttacks GetBattleUnitAttacks(BattleState state, BattleUnitId unitId);
     UnitAttackStats GetBattleAttackStats(BattleState state, BattleUnitId unitId, UnitAttackDefinition attack);
     LeaderAbility GetBattleUnitAbilities(BattleState state, BattleUnitId unitId);
     int GetBattleUnitLeadership(BattleState state, BattleUnitId unitId);
@@ -14,6 +15,7 @@ public interface IUnitStatsProvider
 
     StackStats GetWorldStackStats(WorldStack stack);
     UnitStats GetWorldUnitStats(WorldUnit unit);
+    UnitAttacks GetWorldUnitAttacks(WorldUnit unit);
     UnitAttackStats GetWorldAttackStats(WorldUnit unit, UnitAttackDefinition attack);
     LeaderAbility GetWorldUnitAbilities(WorldUnit unit);
     int GetWorldUnitLeadership(WorldUnit unit);

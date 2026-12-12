@@ -495,6 +495,7 @@ public sealed class GameDefinitionProviderTests
                 ReduceLevelExperience: 0,
                 ReduceLevelCount: 0,
                 ReduceLevelResistancePercent: 0,
+                AttackId: null,
                 AttackSource: null,
                 AttackReach: null,
                 AttackDamageRatioPercent: null,
@@ -541,6 +542,7 @@ public sealed class GameDefinitionProviderTests
                 ReduceLevelExperience: 0,
                 ReduceLevelCount: 0,
                 ReduceLevelResistancePercent: 0,
+                AttackId: null,
                 AttackSource: null,
                 AttackReach: null,
                 AttackDamageRatioPercent: null,
@@ -587,6 +589,7 @@ public sealed class GameDefinitionProviderTests
                 ReduceLevelExperience: 0,
                 ReduceLevelCount: 0,
                 ReduceLevelResistancePercent: 0,
+                AttackId: null,
                 AttackSource: null,
                 AttackReach: null,
                 AttackDamageRatioPercent: null,
@@ -639,6 +642,7 @@ public sealed class GameDefinitionProviderTests
                 ReduceLevelExperience: 0,
                 ReduceLevelCount: 0,
                 ReduceLevelResistancePercent: 0,
+                AttackId: null,
                 AttackSource: null,
                 AttackReach: null,
                 AttackDamageRatioPercent: null,
@@ -685,6 +689,7 @@ public sealed class GameDefinitionProviderTests
                 ReduceLevelExperience: 0,
                 ReduceLevelCount: 0,
                 ReduceLevelResistancePercent: 0,
+                AttackId: null,
                 AttackSource: null,
                 AttackReach: null,
                 AttackDamageRatioPercent: null,
@@ -731,6 +736,7 @@ public sealed class GameDefinitionProviderTests
                 ReduceLevelExperience: 0,
                 ReduceLevelCount: 0,
                 ReduceLevelResistancePercent: 0,
+                AttackId: null,
                 AttackSource: null,
                 AttackReach: null,
                 AttackDamageRatioPercent: null,
@@ -777,6 +783,7 @@ public sealed class GameDefinitionProviderTests
                 ReduceLevelExperience: 0,
                 ReduceLevelCount: 0,
                 ReduceLevelResistancePercent: 0,
+                AttackId: null,
                 AttackSource: null,
                 AttackReach: null,
                 AttackDamageRatioPercent: null,
@@ -823,6 +830,7 @@ public sealed class GameDefinitionProviderTests
                 ReduceLevelExperience: 0,
                 ReduceLevelCount: 0,
                 ReduceLevelResistancePercent: 0,
+                AttackId: null,
                 AttackSource: null,
                 AttackReach: null,
                 AttackDamageRatioPercent: null,
@@ -869,6 +877,7 @@ public sealed class GameDefinitionProviderTests
                 ReduceLevelExperience: 0,
                 ReduceLevelCount: 0,
                 ReduceLevelResistancePercent: 0,
+                AttackId: null,
                 AttackSource: null,
                 AttackReach: null,
                 AttackDamageRatioPercent: null,
@@ -915,6 +924,7 @@ public sealed class GameDefinitionProviderTests
                 ReduceLevelExperience: 0,
                 ReduceLevelCount: 0,
                 ReduceLevelResistancePercent: 0,
+                AttackId: null,
                 AttackSource: null,
                 AttackReach: null,
                 AttackDamageRatioPercent: null,
@@ -961,6 +971,7 @@ public sealed class GameDefinitionProviderTests
                 ReduceLevelExperience: 0,
                 ReduceLevelCount: 0,
                 ReduceLevelResistancePercent: 0,
+                AttackId: null,
                 AttackSource: null,
                 AttackReach: null,
                 AttackDamageRatioPercent: null,
@@ -1007,6 +1018,7 @@ public sealed class GameDefinitionProviderTests
                 ReduceLevelExperience: 0,
                 ReduceLevelCount: 0,
                 ReduceLevelResistancePercent: 0,
+                AttackId: null,
                 AttackSource: null,
                 AttackReach: null,
                 AttackDamageRatioPercent: null,
@@ -1053,6 +1065,7 @@ public sealed class GameDefinitionProviderTests
                 ReduceLevelExperience: 0,
                 ReduceLevelCount: 0,
                 ReduceLevelResistancePercent: 0,
+                AttackId: null,
                 AttackSource: null,
                 AttackReach: null,
                 AttackDamageRatioPercent: null,
@@ -1099,6 +1112,7 @@ public sealed class GameDefinitionProviderTests
                 ReduceLevelExperience: 0,
                 ReduceLevelCount: 0,
                 ReduceLevelResistancePercent: 0,
+                AttackId: null,
                 AttackSource: null,
                 AttackReach: null,
                 AttackDamageRatioPercent: null,
@@ -1151,6 +1165,7 @@ public sealed class GameDefinitionProviderTests
                 ReduceLevelExperience: 0,
                 ReduceLevelCount: 0,
                 ReduceLevelResistancePercent: 0,
+                AttackId: null,
                 AttackSource: null,
                 AttackReach: null,
                 AttackDamageRatioPercent: null,
@@ -1203,6 +1218,7 @@ public sealed class GameDefinitionProviderTests
                 ReduceLevelExperience: 0,
                 ReduceLevelCount: 0,
                 ReduceLevelResistancePercent: 0,
+                AttackId: null,
                 AttackSource: null,
                 AttackReach: null,
                 AttackDamageRatioPercent: null,
@@ -1255,6 +1271,7 @@ public sealed class GameDefinitionProviderTests
                 ReduceLevelExperience: 0,
                 ReduceLevelCount: 0,
                 ReduceLevelResistancePercent: 0,
+                AttackId: null,
                 AttackSource: null,
                 AttackReach: null,
                 AttackDamageRatioPercent: null,
@@ -1301,6 +1318,7 @@ public sealed class GameDefinitionProviderTests
                 ReduceLevelExperience: 0,
                 ReduceLevelCount: 0,
                 ReduceLevelResistancePercent: 0,
+                AttackId: null,
                 AttackSource: null,
                 AttackReach: null,
                 AttackDamageRatioPercent: null,
@@ -1347,6 +1365,7 @@ public sealed class GameDefinitionProviderTests
                 ReduceLevelExperience: 0,
                 ReduceLevelCount: 0,
                 ReduceLevelResistancePercent: 0,
+                AttackId: null,
                 AttackSource: null,
                 AttackReach: null,
                 AttackDamageRatioPercent: null,
@@ -2006,6 +2025,7 @@ public sealed class GameDefinitionProviderTests
                 ReduceLevelExperience: 0,
                 ReduceLevelCount: 0,
                 ReduceLevelResistancePercent: 0,
+                AttackId: null,
                 AttackSource: null,
                 AttackReach: null,
                 AttackDamageRatioPercent: null,
@@ -2867,6 +2887,7 @@ public sealed class GameDefinitionProviderTests
                 ReduceLevelExperience: 1000,
                 ReduceLevelCount: 1,
                 ReduceLevelResistancePercent: 50,
+                AttackId: null,
                 AttackSource: UnitAttackSource.Fire,
                 AttackReach: UnitAttackReach.Adjacent,
                 AttackDamageRatioPercent: 50,
@@ -2906,6 +2927,7 @@ public sealed class GameDefinitionProviderTests
                 ReduceLevelExperience: 0,
                 ReduceLevelCount: 0,
                 ReduceLevelResistancePercent: 0,
+                AttackId: null,
                 AttackSource: null,
                 AttackReach: null,
                 AttackDamageRatioPercent: null,
@@ -2949,6 +2971,7 @@ public sealed class GameDefinitionProviderTests
                 ReduceLevelExperience: 0,
                 ReduceLevelCount: 0,
                 ReduceLevelResistancePercent: 0,
+                AttackId: null,
                 AttackSource: null,
                 AttackReach: null,
                 AttackDamageRatioPercent: null,
@@ -3685,6 +3708,7 @@ public sealed class GameDefinitionProviderTests
                 ReduceLevelExperience: 0,
                 ReduceLevelCount: 0,
                 ReduceLevelResistancePercent: 0,
+                AttackId: null,
                 AttackSource: null,
                 AttackReach: null,
                 AttackDamageRatioPercent: null,
@@ -3816,5 +3840,62 @@ public sealed class GameDefinitionProviderTests
         Assert.That(
             () => new GameDefinitionProvider(globalDb, modId: null),
             Throws.TypeOf<InvalidDataException>().With.Message.EqualTo("Nearby unit modifier 'g000um9999' was not found."));
+    }
+
+    [Test]
+    public void UnitModifierAttackTest()
+    {
+        GlobalDatabase commonDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
+
+        List<Db.UnitModifierConditionalEffects> conditionalEffects =
+        [
+            new(
+                new Db.Id("G000UM9036"),
+                [new Db.UnitModifierCondition(Db.UnitModifierConditionType.Level, Db.UnitModifierComparisonType.GreaterOrEqual, 3)],
+                [new Db.UnitModifierConditionalEffect(Db.UnitModifierItemType.Attack, AttackId: new Db.Id("g000aa0001"))]),
+            new(
+                new Db.Id("G000UM9036"),
+                [],
+                [new Db.UnitModifierConditionalEffect(Db.UnitModifierItemType.Attack, AttackId: new Db.Id("g000aa0002"))],
+                IsSecondaryAttack: true)
+        ];
+
+        GlobalDatabase globalDb = commonDb with
+        {
+            UnitModifierConditionalEffects = conditionalEffects,
+            UnitModifierConditionalEffectsByBelongsToId = conditionalEffects.ToLookup(entry => entry.BelongsToId)
+        };
+
+        GameDefinitionProvider provider = new(globalDb, modId: null);
+        UnitModifierDefinition modifier = provider.GetUnitModifier(new UnitModifierDefinitionId("G000UM9036"));
+
+        Assert.That(modifier.ConditionalEffects.Select(entry => entry.IsSecondaryAttack), Is.EqualTo([false, true]));
+        Assert.That(
+            modifier.ConditionalEffects.Select(entry => entry.Effects.AttackId),
+            Is.EqualTo([new UnitAttackDefinitionId("G000AA0001"), new UnitAttackDefinitionId("G000AA0002")]));
+    }
+
+    [Test]
+    public void MissingUnitModifierAttackTest()
+    {
+        GlobalDatabase commonDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
+
+        List<Db.UnitModifierConditionalEffects> conditionalEffects =
+        [
+            new(
+                new Db.Id("G000UM9036"),
+                [],
+                [new Db.UnitModifierConditionalEffect(Db.UnitModifierItemType.Attack, AttackId: new Db.Id("g000aa9999"))])
+        ];
+
+        GlobalDatabase globalDb = commonDb with
+        {
+            UnitModifierConditionalEffects = conditionalEffects,
+            UnitModifierConditionalEffectsByBelongsToId = conditionalEffects.ToLookup(entry => entry.BelongsToId)
+        };
+
+        Assert.That(
+            () => new GameDefinitionProvider(globalDb, modId: null),
+            Throws.InstanceOf<InvalidDataException>().With.Message.EqualTo("Unit modifier attack 'g000aa9999' was not found."));
     }
 }

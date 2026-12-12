@@ -133,6 +133,13 @@ public sealed class UnitStatsProvider(
         };
     }
 
+    public UnitAttacks GetBattleUnitAttacks(BattleState state, BattleUnitId unitId)
+    {
+        BattleUnit unit = state.GetUnit(unitId);
+
+        return UnitStatsCalculator.GetAttacks(definitions.GetUnit(unit.DefinitionId), unit.Level, unit.Hitpoints, unit.Modifiers, definitions, globals);
+    }
+
     public UnitAttackStats GetBattleAttackStats(BattleState state, BattleUnitId unitId, UnitAttackDefinition attack)
     {
         BattleUnit unit = state.GetUnit(unitId);
@@ -183,12 +190,13 @@ public sealed class UnitStatsProvider(
         UnitAttackDefinition attack)
     {
         LeaderAbility abilities = UnitStatsCalculator.GetLeaderAbilities(definition, modifiers, definitions);
+        UnitAttacks attacks = UnitStatsCalculator.GetAttacks(definition, level, hitpoints, modifiers, definitions, globals);
 
-        if (attack.Id == definition.Attack.Id || attack.Id == definition.Attack.AlternativeAttackId)
+        if (attack.Id == attacks.Attack.Id || attack.Id == attacks.Attack.AlternativeAttackId)
         {
             return UnitAttackStatsCalculator.CalculateForUnit(definition, attack, level, hitpoints, modifiers, abilities, definitions, globals);
         }
-        else if (attack.Id == definition.SecondaryAttack?.Id)
+        else if (attack.Id == attacks.SecondaryAttack?.Id)
         {
             return UnitAttackStatsCalculator.CalculateForUnitSecondaryAttack(definition, attack, level, hitpoints, modifiers, abilities, definitions, globals);
         }
@@ -240,6 +248,11 @@ public sealed class UnitStatsProvider(
     public UnitStats GetWorldUnitStats(WorldUnit unit)
     {
         return UnitStatsCalculator.GetStats(definitions.GetUnit(unit.DefinitionId), unit.Level, unit.Hitpoints, unit.Modifiers, definitions, globals);
+    }
+
+    public UnitAttacks GetWorldUnitAttacks(WorldUnit unit)
+    {
+        return UnitStatsCalculator.GetAttacks(definitions.GetUnit(unit.DefinitionId), unit.Level, unit.Hitpoints, unit.Modifiers, definitions, globals);
     }
 
     public UnitAttackStats GetWorldAttackStats(WorldUnit unit, UnitAttackDefinition attack)

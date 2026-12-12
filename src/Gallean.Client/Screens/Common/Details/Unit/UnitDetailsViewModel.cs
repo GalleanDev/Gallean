@@ -117,10 +117,11 @@ internal sealed record UnitDetailsViewModel(
             unit.IsTypeLocked);
 
         UnitStats baseStats = stats.GetWorldUnitStats(baseUnit);
+        UnitAttacks attacks = stats.GetBattleUnitAttacks(state, unitId);
         AttackDetails attackDetails = new(
-            definition.Attack,
-            stats.GetWorldAttackStats(baseUnit, definition.Attack),
-            stats.GetBattleAttackStats(state, unitId, definition.Attack));
+            attacks.Attack,
+            stats.GetWorldAttackStats(baseUnit, attacks.Attack),
+            stats.GetBattleAttackStats(state, unitId, attacks.Attack));
         UnitExperience experience = stats.GetBattleUnitExperience(state, unitId);
 
         if (state.Outcome is not null)
@@ -142,12 +143,12 @@ internal sealed record UnitDetailsViewModel(
         bool isUpgradeBlocked = CheckUpgradeBlocked(unit.DefinitionId, unit.IsTypeLocked, experience, owner, stats);
 
         AttackDetails? secondaryAttackDetails;
-        if (definition.SecondaryAttack is not null)
+        if (attacks.SecondaryAttack is not null)
         {
             secondaryAttackDetails = new AttackDetails(
-                definition.SecondaryAttack,
-                stats.GetWorldAttackStats(baseUnit, definition.SecondaryAttack),
-                stats.GetBattleAttackStats(state, unitId, definition.SecondaryAttack));
+                attacks.SecondaryAttack,
+                stats.GetWorldAttackStats(baseUnit, attacks.SecondaryAttack),
+                stats.GetBattleAttackStats(state, unitId, attacks.SecondaryAttack));
         }
         else
         {
@@ -155,7 +156,7 @@ internal sealed record UnitDetailsViewModel(
         }
 
         AttackDetails? alternativeAttackDetails;
-        if (definition.Attack.AlternativeAttackId is { } alternativeAttackId)
+        if (attacks.Attack.AlternativeAttackId is { } alternativeAttackId)
         {
             UnitAttackDefinition alternativeAttack = definitions.GetAttack(alternativeAttackId);
 
@@ -204,10 +205,11 @@ internal sealed record UnitDetailsViewModel(
         UnitStats unitStats = stats.GetWorldUnitStats(unit);
         WorldUnit baseUnit = unit with { Modifiers = GetScenarioModifiers(unit.Modifiers) };
         UnitStats baseStats = stats.GetWorldUnitStats(baseUnit);
+        UnitAttacks attacks = stats.GetWorldUnitAttacks(unit);
         AttackDetails attackDetails = new(
-            definition.Attack,
-            stats.GetWorldAttackStats(baseUnit, definition.Attack),
-            stats.GetWorldAttackStats(unit, definition.Attack));
+            attacks.Attack,
+            stats.GetWorldAttackStats(baseUnit, attacks.Attack),
+            stats.GetWorldAttackStats(unit, attacks.Attack));
         IReadOnlyList<UnitModifierViewModel> modifiers = UnitModifierViewModel.CreateAll(unit, definitions, texts);
         UnitExperience experience = stats.GetWorldUnitExperience(unit);
         bool isUpgradeBlocked = CheckUpgradeBlocked(unit.DefinitionId, unit.IsTypeLocked, experience, owner, stats);
@@ -221,12 +223,12 @@ internal sealed record UnitDetailsViewModel(
             texts);
 
         AttackDetails? secondaryAttackDetails;
-        if (definition.SecondaryAttack is not null)
+        if (attacks.SecondaryAttack is not null)
         {
             secondaryAttackDetails = new AttackDetails(
-                definition.SecondaryAttack,
-                stats.GetWorldAttackStats(baseUnit, definition.SecondaryAttack),
-                stats.GetWorldAttackStats(unit, definition.SecondaryAttack));
+                attacks.SecondaryAttack,
+                stats.GetWorldAttackStats(baseUnit, attacks.SecondaryAttack),
+                stats.GetWorldAttackStats(unit, attacks.SecondaryAttack));
         }
         else
         {
@@ -234,7 +236,7 @@ internal sealed record UnitDetailsViewModel(
         }
 
         AttackDetails? alternativeAttackDetails;
-        if (definition.Attack.AlternativeAttackId is { } alternativeAttackId)
+        if (attacks.Attack.AlternativeAttackId is { } alternativeAttackId)
         {
             UnitAttackDefinition alternativeAttack = definitions.GetAttack(alternativeAttackId);
 

@@ -5,7 +5,8 @@ internal sealed class BattleAiEstimator(IEngineContext context)
     public int EstimateUnitPower(BattleState state, BattleUnit unit)
     {
         UnitDefinition definition = context.Definitions.GetUnit(unit.DefinitionId);
-        UnitAttackStats attackStats = context.UnitStats.GetBattleAttackStats(state, unit.Id, definition.Attack);
+        UnitAttacks attacks = context.UnitStats.GetBattleUnitAttacks(state, unit.Id);
+        UnitAttackStats attackStats = context.UnitStats.GetBattleAttackStats(state, unit.Id, attacks.Attack);
 
         int power = attackStats.Damage;
 
@@ -14,7 +15,7 @@ internal sealed class BattleAiEstimator(IEngineContext context)
             power *= 2;
         }
 
-        if (definition.Attack.Reach.Area is UnitAttackArea.All)
+        if (attacks.Attack.Reach.Area is UnitAttackArea.All)
         {
             power *= 3;
         }

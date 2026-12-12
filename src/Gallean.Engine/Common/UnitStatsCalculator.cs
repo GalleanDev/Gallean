@@ -39,6 +39,73 @@ internal static class UnitStatsCalculator
         return stats.MaxHitpoints;
     }
 
+    public static UnitAttacks GetAttacks(
+        UnitDefinition definition,
+        int level,
+        int hitpoints,
+        ImmutableArray<UnitModifier> modifiers,
+        IGameDefinitionProvider definitions,
+        GlobalVariables globals)
+    {
+        ImmutableArray<UnitModifierEffects> effects =
+            UnitModifierCalculator.GetEffects(modifiers, definition, level, hitpoints, definitions, globals);
+        ImmutableArray<UnitModifierEffects> secondaryAttackEffects =
+            UnitModifierCalculator.GetSecondaryAttackEffects(modifiers, definition, level, hitpoints, definitions, globals);
+
+        return new UnitAttacks(
+            GetAttack(definition, effects, definitions),
+            GetSecondaryAttack(definition, secondaryAttackEffects, definitions));
+    }
+
+    private static UnitAttackDefinition GetAttack(
+        UnitDefinition definition,
+        ImmutableArray<UnitModifierEffects> effects,
+        IGameDefinitionProvider definitions)
+    {
+        UnitAttackDefinitionId? attackId = GetAttackId(effects);
+
+        if (attackId is not null)
+        {
+            return definitions.GetAttack(attackId.Value);
+        }
+        else
+        {
+            return definition.Attack;
+        }
+    }
+
+    private static UnitAttackDefinition? GetSecondaryAttack(
+        UnitDefinition definition,
+        ImmutableArray<UnitModifierEffects> effects,
+        IGameDefinitionProvider definitions)
+    {
+        UnitAttackDefinitionId? attackId = GetAttackId(effects);
+
+        if (attackId is not null)
+        {
+            return definitions.GetAttack(attackId.Value);
+        }
+        else
+        {
+            return definition.SecondaryAttack;
+        }
+    }
+
+    private static UnitAttackDefinitionId? GetAttackId(ImmutableArray<UnitModifierEffects> effects)
+    {
+        UnitAttackDefinitionId? attackId = null;
+
+        foreach (UnitModifierEffects modifierEffects in effects)
+        {
+            if (modifierEffects.AttackId is not null)
+            {
+                attackId = modifierEffects.AttackId;
+            }
+        }
+
+        return attackId;
+    }
+
     private static UnitStats GetStatsInternal(
         UnitDefinition definition,
         int level,
@@ -47,12 +114,14 @@ internal static class UnitStatsCalculator
         GlobalVariables globals)
     {
         UnitDynamicUpgrade upgrade = UnitDynamicUpgradeCalculator.Calculate(definition, level, definitions);
+        UnitAttackDefinition attack = GetAttack(definition, effects, definitions);
+        UnitDynamicUpgrade attackUpgrade = UnitDynamicUpgradeCalculator.CalculateForAttack(definition, attack, level, definitions);
 
         UnitStats stats = new(
             definition.MaxHitpoints + upgrade.MaxHitpoints,
             definition.Armor + upgrade.Armor,
             definition.Regeneration + upgrade.Regeneration,
-            definition.Attack.Initiative + upgrade.Initiative,
+            attack.Initiative + attackUpgrade.Initiative,
             definition.ExperienceKilled + upgrade.ExperienceKilled,
             definition.ExperienceNextLevel + upgrade.ExperienceNextLevel,
             definition.AttacksTwice);

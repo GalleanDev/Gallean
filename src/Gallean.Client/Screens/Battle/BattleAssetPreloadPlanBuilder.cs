@@ -432,6 +432,13 @@ internal sealed partial class BattleAssetPreloadPlanBuilder(
             types.Add(attack.Type);
         }
 
+        foreach (UnitAttackDefinitionId attackId in ResolveModifierAttackIds())
+        {
+            UnitAttackDefinition attack = definitions.GetAttack(attackId);
+
+            types.Add(attack.Type);
+        }
+
         foreach (BattleItem item in battle.Items)
         {
             ItemDefinition definition = definitions.GetItem(item.ItemId);
@@ -459,6 +466,42 @@ internal sealed partial class BattleAssetPreloadPlanBuilder(
             foreach ((BattleUnit unit, GridPosition _) in grid.GetUnits())
             {
                 attackIds.AddRange(unit.EquipmentAttackIds);
+            }
+        }
+    }
+
+    private IReadOnlyList<UnitAttackDefinitionId> ResolveModifierAttackIds()
+    {
+        List<UnitAttackDefinitionId> attackIds = [];
+
+        AddGrid(battle.AttackerGrid);
+        AddGrid(battle.DefenderGrid);
+
+        return attackIds;
+
+        void AddGrid(UnitGrid<BattleUnit> grid)
+        {
+            foreach ((BattleUnit unit, GridPosition _) in grid.GetUnits())
+            {
+                foreach (UnitModifier modifier in unit.Modifiers)
+                {
+                    UnitModifierDefinition modifierDefinition = definitions.GetUnitModifier(modifier.DefinitionId);
+
+                    AddEffects(modifierDefinition.Effects);
+
+                    foreach (UnitModifierConditionalEffects conditionalEffects in modifierDefinition.ConditionalEffects)
+                    {
+                        AddEffects(conditionalEffects.Effects);
+                    }
+                }
+            }
+        }
+
+        void AddEffects(UnitModifierEffects effects)
+        {
+            if (effects.AttackId is not null)
+            {
+                attackIds.Add(effects.AttackId.Value);
             }
         }
     }

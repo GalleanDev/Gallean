@@ -69,9 +69,10 @@ internal sealed class SummonAttackResolver : IBattleAttackResolver, IStaticInsta
             context.Random);
 
         UnitDefinition attackerDefinition = context.Definitions.GetUnit(attacker.DefinitionId);
+        UnitAttacks attackerAttacks = context.UnitStats.GetBattleUnitAttacks(state, attackerId);
         BattleUnitLevelInheritance levelInheritance;
 
-        if (IsOwnAttack(attackerDefinition, attack))
+        if (IsOwnAttack(attackerAttacks, attack))
         {
             levelInheritance = context.Globals.SummonLevelInheritance;
         }
@@ -119,11 +120,11 @@ internal sealed class SummonAttackResolver : IBattleAttackResolver, IStaticInsta
 
         return new BattleAttackResult(events, DidHit: false, Error: null);
 
-        static bool IsOwnAttack(UnitDefinition definition, UnitAttackDefinition attack)
+        static bool IsOwnAttack(UnitAttacks attacks, UnitAttackDefinition attack)
         {
-            return definition.Attack.Id == attack.Id ||
-                   definition.Attack.AlternativeAttackId == attack.Id ||
-                   definition.SecondaryAttack?.Id == attack.Id;
+            return attacks.Attack.Id == attack.Id ||
+                   attacks.Attack.AlternativeAttackId == attack.Id ||
+                   attacks.SecondaryAttack?.Id == attack.Id;
         }
     }
 

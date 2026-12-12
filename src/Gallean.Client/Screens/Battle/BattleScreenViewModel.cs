@@ -1154,9 +1154,9 @@ internal sealed partial class BattleScreenViewModel : AbstractGameScreenViewMode
 
     private AssetAnimationKey.CursorType ResolveAttackCursor(BattleGridTile tile)
     {
-        UnitDefinition definition = GameModel.Definitions.GetUnit(State.CurrentUnit.DefinitionId);
+        UnitAttacks attacks = GameModel.Stats.GetBattleUnitAttacks(State, State.CurrentUnitId);
 
-        (AssetAnimationKey.CursorType valid, AssetAnimationKey.CursorType invalid) = GetCursor(definition.Attack.Type);
+        (AssetAnimationKey.CursorType valid, AssetAnimationKey.CursorType invalid) = GetCursor(attacks.Attack.Type);
 
         if (tileActions.ContainsKey(tile))
         {

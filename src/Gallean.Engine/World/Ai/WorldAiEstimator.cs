@@ -160,8 +160,9 @@ internal sealed partial class WorldAiEstimator(IEngineContext context)
             {
                 UnitDefinition definition = context.Definitions.GetUnit(unit.DefinitionId);
                 UnitStats stats = context.UnitStats.GetBattleUnitStats(state, unit.Id);
-                UnitAttackStats attackStats = context.UnitStats.GetBattleAttackStats(state, unit.Id, definition.Attack);
-                power += EstimateUnitPower(unit.Hitpoints, definition, stats, attackStats, targetCount);
+                UnitAttacks attacks = context.UnitStats.GetBattleUnitAttacks(state, unit.Id);
+                UnitAttackStats attackStats = context.UnitStats.GetBattleAttackStats(state, unit.Id, attacks.Attack);
+                power += EstimateUnitPower(unit.Hitpoints, definition, attacks.Attack, stats, attackStats, targetCount);
             }
         }
 
@@ -171,6 +172,7 @@ internal sealed partial class WorldAiEstimator(IEngineContext context)
     private int EstimateUnitPower(
         int hitpoints,
         UnitDefinition definition,
+        UnitAttackDefinition attack,
         UnitStats stats,
         UnitAttackStats attackStats,
         int targetCount)
@@ -182,14 +184,14 @@ internal sealed partial class WorldAiEstimator(IEngineContext context)
 
         int armor = Math.Min(stats.Armor, context.Globals.MaxArmor);
         long effectiveHitpoints = (long)hitpoints * 100 / (100 - armor);
-        int impact = EstimateImpact(definition, stats, attackStats);
+        int impact = EstimateImpact(attack, stats, attackStats);
 
         if (definition.AttacksTwice)
         {
             impact *= 2;
         }
 
-        if (definition.Attack.Reach.Area is UnitAttackArea.All)
+        if (attack.Reach.Area is UnitAttackArea.All)
         {
             impact = impact * (10 + (4 * (targetCount - 1))) / 10;
         }
@@ -197,9 +199,9 @@ internal sealed partial class WorldAiEstimator(IEngineContext context)
         return Math.Max(1, (int)Math.Round(Math.Sqrt(effectiveHitpoints * impact)));
     }
 
-    private int EstimateImpact(UnitDefinition definition, UnitStats stats, UnitAttackStats attackStats)
+    private int EstimateImpact(UnitAttackDefinition attack, UnitStats stats, UnitAttackStats attackStats)
     {
-        int impact = definition.Attack.Type switch
+        int impact = attack.Type switch
         {
             UnitAttackType.Damage => attackStats.Damage * attackStats.Accuracy / 100,
             UnitAttackType.DrainLife => attackStats.Damage * attackStats.Accuracy / 100,

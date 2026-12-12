@@ -43,7 +43,7 @@ internal static class UnitAttackStatsCalculator
         IGameDefinitionProvider definitions,
         GlobalVariables globals)
     {
-        UnitDynamicUpgrade upgrade = UnitDynamicUpgradeCalculator.Calculate(definition, level, definitions);
+        UnitDynamicUpgrade upgrade = UnitDynamicUpgradeCalculator.CalculateForAttack(definition, attack, level, definitions);
         int maxDamage = GetMaxDamage(definition, globals);
         int maxHeal = GetMaxHeal(maxDamage, globals);
 

@@ -103,10 +103,10 @@ internal static class BattleTurnOrderCalculator
 
     private static bool IsOpeningRoundUnit(BattleState state, IEngineContext context, BattleUnit unit)
     {
-        UnitDefinition definition = context.Definitions.GetUnit(unit.DefinitionId);
+        UnitAttacks attacks = context.UnitStats.GetBattleUnitAttacks(state, unit.Id);
 
-        return definition.Attack.Type == UnitAttackType.Doppelganger &&
-               HasAttackTarget(state, context, unit.Id, definition.Attack);
+        return attacks.Attack.Type == UnitAttackType.Doppelganger &&
+               HasAttackTarget(state, context, unit.Id, attacks.Attack);
     }
 
     private static bool HasAttackTarget(BattleState state, IEngineContext context, BattleUnitId attackerId, UnitAttackDefinition attack)
@@ -127,9 +127,9 @@ internal static class BattleTurnOrderCalculator
 
     private static bool IsRecoveryRoundUnit(BattleState state, IEngineContext context, BattleUnit unit)
     {
-        UnitDefinition definition = context.Definitions.GetUnit(unit.DefinitionId);
+        UnitAttacks attacks = context.UnitStats.GetBattleUnitAttacks(state, unit.Id);
 
-        foreach (UnitAttackDefinition attack in EnumerateRecoveryAttacks(definition))
+        foreach (UnitAttackDefinition attack in EnumerateRecoveryAttacks(attacks))
         {
             if (HasRecoveryTarget(state, context, unit, attack))
             {
@@ -160,16 +160,16 @@ internal static class BattleTurnOrderCalculator
         return false;
     }
 
-    private static IEnumerable<UnitAttackDefinition> EnumerateRecoveryAttacks(UnitDefinition definition)
+    private static IEnumerable<UnitAttackDefinition> EnumerateRecoveryAttacks(UnitAttacks attacks)
     {
-        if (IsRecoveryAttack(definition.Attack))
+        if (IsRecoveryAttack(attacks.Attack))
         {
-            yield return definition.Attack;
+            yield return attacks.Attack;
         }
 
-        if (definition.SecondaryAttack is not null && IsRecoveryAttack(definition.SecondaryAttack))
+        if (attacks.SecondaryAttack is not null && IsRecoveryAttack(attacks.SecondaryAttack))
         {
-            yield return definition.SecondaryAttack;
+            yield return attacks.SecondaryAttack;
         }
 
         static bool IsRecoveryAttack(UnitAttackDefinition attack)

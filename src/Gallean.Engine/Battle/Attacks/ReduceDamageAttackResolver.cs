@@ -22,13 +22,13 @@ internal sealed class ReduceDamageAttackResolver : BattleAbstractAttackResolver,
             return BattleCommandError.TargetIncorrect;
         }
 
-        UnitDefinition targetDefinition = context.Definitions.GetUnit(target.DefinitionId);
-        UnitAttackDefinitionId? alternativeAttackId = targetDefinition.Attack.AlternativeAttackId;
+        UnitAttacks targetAttacks = context.UnitStats.GetBattleUnitAttacks(state, target.Id);
+        UnitAttackDefinitionId? alternativeAttackId = targetAttacks.Attack.AlternativeAttackId;
         bool dealsDamage;
 
         if (alternativeAttackId is null)
         {
-            dealsDamage = targetDefinition.HasAnyAttackType(UnitAttackType.Damage, UnitAttackType.DrainLife, UnitAttackType.DrainLifeOverflow);
+            dealsDamage = targetAttacks.HasAnyAttackType(UnitAttackType.Damage, UnitAttackType.DrainLife, UnitAttackType.DrainLifeOverflow);
         }
         else
         {

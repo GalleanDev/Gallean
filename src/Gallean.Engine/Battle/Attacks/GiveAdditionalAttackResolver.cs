@@ -22,8 +22,8 @@ internal sealed class GiveAdditionalAttackResolver : BattleAbstractAttackResolve
             return BattleCommandError.TargetIncorrect;
         }
 
-        UnitDefinition targetDefinition = context.Definitions.GetUnit(target.DefinitionId);
-        if (targetDefinition.HasAttackType(UnitAttackType.GiveAdditionalAttack))
+        UnitAttacks targetAttacks = context.UnitStats.GetBattleUnitAttacks(state, target.Id);
+        if (targetAttacks.HasAttackType(UnitAttackType.GiveAdditionalAttack))
         {
             return BattleCommandError.CannotGiveAttackToTarget;
         }

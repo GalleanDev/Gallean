@@ -56,8 +56,8 @@ internal static partial class BattleAttackCalculator
             return AttackInfo.Fail(BattleCommandError.TargetNotInBattle);
         }
 
-        UnitDefinition attackerDefinition = context.Definitions.GetUnit(attacker.DefinitionId);
-        UnitAttackDefinition attack = attackerDefinition.Attack;
+        UnitAttacks attackerAttacks = context.UnitStats.GetBattleUnitAttacks(state, attackerId);
+        UnitAttackDefinition attack = attackerAttacks.Attack;
         UnitAttackDefinition? alternativeAttack;
 
         if (attack.AlternativeAttackId is { } alternativeAttackId)
@@ -69,7 +69,7 @@ internal static partial class BattleAttackCalculator
             alternativeAttack = null;
         }
 
-        ImmutableArray<UnitAttackDefinition> attacks = GetAttacks(context, attacker, attackerDefinition, attack);
+        ImmutableArray<UnitAttackDefinition> attacks = GetAttacks(context, attacker, attackerAttacks, attack);
         AttackInfo info = GetAttackInfo(state, context, attackerId, target, attacks);
 
         if (info.Error is null)
@@ -79,7 +79,7 @@ internal static partial class BattleAttackCalculator
 
         if (alternativeAttack is not null && CanUseAlternativeAttack(state, context, attackerId, attack))
         {
-            ImmutableArray<UnitAttackDefinition> alternativeAttacks = GetAttacks(context, attacker, attackerDefinition, alternativeAttack);
+            ImmutableArray<UnitAttackDefinition> alternativeAttacks = GetAttacks(context, attacker, attackerAttacks, alternativeAttack);
             AttackInfo alternativeInfo = GetAttackInfo(state, context, attackerId, target, alternativeAttacks);
 
             if (alternativeInfo.Error is null)
@@ -347,7 +347,7 @@ internal static partial class BattleAttackCalculator
     private static ImmutableArray<UnitAttackDefinition> GetAttacks(
         IEngineContext context,
         BattleUnit attacker,
-        UnitDefinition attackerDefinition,
+        UnitAttacks attackerAttacks,
         UnitAttackDefinition attack)
     {
         UnitAttackTargetType targetType = attack.Type.GetInfo().TargetType;
@@ -355,10 +355,10 @@ internal static partial class BattleAttackCalculator
 
         attacks.Add(attack);
 
-        if (attackerDefinition.SecondaryAttack is not null &&
-            attackerDefinition.SecondaryAttack.Type.GetInfo().TargetType == targetType)
+        if (attackerAttacks.SecondaryAttack is not null &&
+            attackerAttacks.SecondaryAttack.Type.GetInfo().TargetType == targetType)
         {
-            attacks.Add(attackerDefinition.SecondaryAttack);
+            attacks.Add(attackerAttacks.SecondaryAttack);
         }
 
         foreach (UnitAttackDefinitionId equipmentAttackId in attacker.EquipmentAttackIds)

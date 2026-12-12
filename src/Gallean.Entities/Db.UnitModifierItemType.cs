@@ -43,6 +43,7 @@ public static partial class Db
         AttackStatusUnits = 37,
         AttackChancePick = 38,
         AttackWoundChancePick = 39,
-        MaxCriticalHitDamage = 40
+        MaxCriticalHitDamage = 40,
+        Attack = 41
     }
 }

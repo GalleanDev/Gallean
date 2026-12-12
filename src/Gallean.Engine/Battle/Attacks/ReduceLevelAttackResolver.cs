@@ -85,11 +85,12 @@ internal sealed class ReduceLevelAttackResolver : BattleAbstractAttackResolver, 
     {
         BattleUnit attacker = state.GetUnit(attackerId);
         UnitDefinition attackerDefinition = context.Definitions.GetUnit(attacker.DefinitionId);
+        UnitAttacks attackerAttacks = context.UnitStats.GetBattleUnitAttacks(state, attackerId);
         int attackerExperiencePercent;
         int attackerExperienceBonus;
         int levelCount;
 
-        if (IsOwnAttack(attackerDefinition, attack))
+        if (IsOwnAttack(attackerAttacks, attack))
         {
             ImmutableArray<UnitModifierEffects> effects = UnitModifierCalculator.GetEffects(
                 attacker.Modifiers,
@@ -157,11 +158,11 @@ internal sealed class ReduceLevelAttackResolver : BattleAbstractAttackResolver, 
             return null;
         }
 
-        static bool IsOwnAttack(UnitDefinition definition, UnitAttackDefinition attack)
+        static bool IsOwnAttack(UnitAttacks attacks, UnitAttackDefinition attack)
         {
-            return definition.Attack.Id == attack.Id ||
-                   definition.Attack.AlternativeAttackId == attack.Id ||
-                   definition.SecondaryAttack?.Id == attack.Id;
+            return attacks.Attack.Id == attack.Id ||
+                   attacks.Attack.AlternativeAttackId == attack.Id ||
+                   attacks.SecondaryAttack?.Id == attack.Id;
         }
     }
 }

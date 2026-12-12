@@ -581,9 +581,9 @@ internal sealed class BattleRenderStateBuilder(
 
     private bool IsDoppelganger(BattleUnit unit)
     {
-        UnitDefinition definition = definitions.GetUnit(unit.DefinitionId);
+        UnitAttacks attacks = stats.GetBattleUnitAttacks(baseState, unit.Id);
 
-        return definition.Attack.Type == UnitAttackType.Doppelganger;
+        return attacks.Attack.Type == UnitAttackType.Doppelganger;
     }
 
     private static AnimationRate ComputeRedrawRate(

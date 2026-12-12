@@ -463,6 +463,7 @@ public sealed class MercenaryTabViewModelTests
                 ReduceLevelExperience: 0,
                 ReduceLevelCount: 0,
                 ReduceLevelResistancePercent: 0,
+                AttackId: null,
                 AttackSource: null,
                 AttackReach: null,
                 AttackDamageRatioPercent: null,

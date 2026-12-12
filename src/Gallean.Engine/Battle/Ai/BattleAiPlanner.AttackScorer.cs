@@ -98,8 +98,8 @@ internal sealed partial class BattleAiPlanner
                 context.EngineContext.Globals);
             int hitpoints = BattleAiStatCalculator.GetEffectiveHitpoints(context.EngineContext, context.State, target);
             bool isLethal = ward is null && attackStats.Damage >= hitpoints;
-            UnitDefinition targetDefinition = context.EngineContext.Definitions.GetUnit(target.DefinitionId);
-            bool isHealer = targetDefinition.HasAnyAttackType(UnitAttackType.Heal, UnitAttackType.Revive);
+            UnitAttacks targetAttacks = context.EngineContext.UnitStats.GetBattleUnitAttacks(context.State, target.Id);
+            bool isHealer = targetAttacks.HasAnyAttackType(UnitAttackType.Heal, UnitAttackType.Revive);
 
             return UtilityScore.Flag(isLethal || isHealer, MinTargetValue);
         }
@@ -200,11 +200,11 @@ internal sealed partial class BattleAiPlanner
             }
             else
             {
-                UnitDefinition targetDefinition = context.EngineContext.Definitions.GetUnit(target.DefinitionId);
+                UnitAttacks targetAttacks = context.EngineContext.UnitStats.GetBattleUnitAttacks(context.State, target.Id);
 
-                if (targetDefinition.HasAnyAttackType(UnitAttackType.Damage, UnitAttackType.DrainLife, UnitAttackType.DrainLifeOverflow))
+                if (targetAttacks.HasAnyAttackType(UnitAttackType.Damage, UnitAttackType.DrainLife, UnitAttackType.DrainLifeOverflow))
                 {
-                    UnitAttackStats stats = context.EngineContext.UnitStats.GetBattleAttackStats(context.State, target.Id, targetDefinition.Attack);
+                    UnitAttackStats stats = context.EngineContext.UnitStats.GetBattleAttackStats(context.State, target.Id, targetAttacks.Attack);
                     return UtilityScore.Of(stats.Damage);
                 }
                 else

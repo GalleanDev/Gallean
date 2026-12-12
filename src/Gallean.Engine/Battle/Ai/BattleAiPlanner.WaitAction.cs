@@ -193,19 +193,19 @@ internal sealed partial class BattleAiPlanner
 
         private int GetUnitHeal(BattleState state, BattleUnit unit)
         {
-            UnitDefinition definition = Context.Definitions.GetUnit(unit.DefinitionId);
+            UnitAttacks attacks = Context.UnitStats.GetBattleUnitAttacks(state, unit.Id);
             int heal = 0;
 
-            if (definition.Attack.Type == UnitAttackType.Heal)
+            if (attacks.Attack.Type == UnitAttackType.Heal)
             {
-                UnitAttackStats attackStats = Context.UnitStats.GetBattleAttackStats(state, unit.Id, definition.Attack);
+                UnitAttackStats attackStats = Context.UnitStats.GetBattleAttackStats(state, unit.Id, attacks.Attack);
 
                 heal += attackStats.Heal;
             }
 
-            if (definition.SecondaryAttack is not null && definition.SecondaryAttack.Type == UnitAttackType.Heal)
+            if (attacks.SecondaryAttack is not null && attacks.SecondaryAttack.Type == UnitAttackType.Heal)
             {
-                UnitAttackStats attackStats = Context.UnitStats.GetBattleAttackStats(state, unit.Id, definition.SecondaryAttack);
+                UnitAttackStats attackStats = Context.UnitStats.GetBattleAttackStats(state, unit.Id, attacks.SecondaryAttack);
 
                 heal += attackStats.Heal;
             }
@@ -216,10 +216,11 @@ internal sealed partial class BattleAiPlanner
         private int GetUnitDamage(BattleState state, BattleUnit unit, BattleUnit target)
         {
             UnitDefinition definition = Context.Definitions.GetUnit(unit.DefinitionId);
-            UnitAttackStats attackStats = Context.UnitStats.GetBattleAttackStats(state, unit.Id, definition.Attack);
-            UnitWard? ward = BattleUnitWardCalculator.FindBlockingWard(target, definition.Attack, attackStats, Context.Definitions, Context.Globals);
+            UnitAttacks attacks = Context.UnitStats.GetBattleUnitAttacks(state, unit.Id);
+            UnitAttackStats attackStats = Context.UnitStats.GetBattleAttackStats(state, unit.Id, attacks.Attack);
+            UnitWard? ward = BattleUnitWardCalculator.FindBlockingWard(target, attacks.Attack, attackStats, Context.Definitions, Context.Globals);
 
-            if (ward is null && definition.HasAnyAttackType(UnitAttackType.Damage, UnitAttackType.DrainLife, UnitAttackType.DrainLifeOverflow))
+            if (ward is null && attacks.HasAnyAttackType(UnitAttackType.Damage, UnitAttackType.DrainLife, UnitAttackType.DrainLifeOverflow))
             {
                 int damage = attackStats.Damage;
 

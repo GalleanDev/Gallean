@@ -737,4 +737,83 @@ public sealed class BattleEngineSecondaryAttackTests
             new BattleAttackCommand(attacker.Id, new BattleAttackUnitTarget(back.Id)),
             BattleCommandError.TargetNotReachable);
     }
+
+    [Test]
+    public void AttackReplacementTest()
+    {
+        UnitAttackDefinition rage = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("rage"), initiative: 50, damage: 12, accuracy: 100, reach: UnitAttackReach.Any) with
+        {
+            Level = 1
+        };
+        UnitAttackDefinition poison = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("poison"), initiative: 50, damage: 3, accuracy: 100, reach: UnitAttackReach.Any) with
+        {
+            Type = UnitAttackType.Poison,
+            Source = UnitAttackSource.Death,
+            Level = 1
+        };
+        UnitDefinition attackerDefinition = TestHelpers.SimpleUnitDefinition("attacker", maxHitpoints: 10, initiative: 50, damage: 5) with
+        {
+            Attack = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("blade"), initiative: 50, damage: 5, accuracy: 100, reach: UnitAttackReach.Any) with
+            {
+                Level = 1
+            }
+        };
+        UnitDefinition defenderDefinition = TestHelpers.SimpleUnitDefinition("defender", maxHitpoints: 20, initiative: 40, damage: 5);
+
+        UnitModifierDefinition replacement = TestHelpers.SimpleModifier("replacement") with
+        {
+            ConditionalEffects =
+            [
+                new UnitModifierConditionalEffects(
+                    [new UnitModifierCondition.HitpointsPercent(UnitModifierCondition.ComparisonType.Less, 50)],
+                    TestHelpers.SimpleModifierEffects() with { AttackId = rage.Id },
+                    IsSecondaryAttack: false),
+                new UnitModifierConditionalEffects(
+                    [],
+                    TestHelpers.SimpleModifierEffects() with { AttackId = poison.Id },
+                    IsSecondaryAttack: true)
+            ]
+        };
+
+        BattleUnit attacker = new(new BattleUnitId(0), null, attackerDefinition.Id, BattleSide.Attacker, 4, 0, 0, 1, [UnitModifier.Permanent(replacement.Id)], [], null, [], null, false);
+        BattleUnit defender = TestHelpers.SimpleBattleUnit(new BattleUnitId(1), null, defenderDefinition.Id, BattleSide.Defender, hitpoints: 20);
+
+        BattleEngine engine = new TestBattleEngineBuilder()
+            .WithDefinition(attackerDefinition)
+            .WithDefinition(defenderDefinition)
+            .WithDefinition(rage)
+            .WithDefinition(poison)
+            .WithDefinition(replacement)
+            .WithAttacker(attacker, GridPosition.FrontBottom)
+            .WithDefender(defender, GridPosition.FrontBottom)
+            .Build();
+
+        engine.CheckCommand(new BattleAttackCommand(attacker.Id, new BattleAttackUnitTarget(defender.Id)), [
+            new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(defender.Id), [new UnitAttackDefinitionId("rage"), new UnitAttackDefinitionId("poison")]),
+            new BattleUnitAttackedEvent(attacker.Id, defender.Id, new UnitAttackDefinitionId("rage")),
+            new BattleUnitAttackHitEvent(attacker.Id, defender.Id, new UnitAttackDefinitionId("rage"), 12),
+            new BattleUnitAttackedEvent(attacker.Id, defender.Id, new UnitAttackDefinitionId("poison")),
+            new BattleUnitAttackHitEvent(attacker.Id, defender.Id, new UnitAttackDefinitionId("poison"), 0),
+            new BattleUnitEffectAppliedEvent(attacker.Id, defender.Id, new BattlePoisonStatusEffect(1, 3)),
+            new BattleUnitTurnEndingEvent(attacker.Id),
+            new BattleUnitTurnEndedEvent(attacker.Id),
+            new BattleUnitTurnStartedEvent(new BattleUnitTurn(defender.Id, BattleUnitTurnType.Normal)),
+            new BattleUnitDamagedByEffectEvent(defender.Id, new BattlePoisonStatusEffect(1, 3), 3, 5),
+            new BattleUnitEffectDurationDecreasedEvent(defender.Id),
+            new BattleUnitEffectExpiredEvent(defender.Id, new BattlePoisonStatusEffect(0, 3))
+        ]);
+
+        Assert.That(engine.State, Is.EqualTo(
+            engine.State with
+            {
+                AttackerGrid = new UnitGrid<BattleUnit>.Builder()
+                    .Place(attacker, GridPosition.FrontBottom, false)
+                    .Build(),
+                DefenderGrid = new UnitGrid<BattleUnit>.Builder()
+                    .Place(defender with { Hitpoints = 5 }, GridPosition.FrontBottom, false)
+                    .Build(),
+                CurrentUnitTurn = new BattleUnitTurn(defender.Id, BattleUnitTurnType.Normal),
+                CurrentRound = BattleRound.Normal(1)
+            }));
+    }
 }

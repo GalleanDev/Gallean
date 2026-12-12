@@ -20,6 +20,24 @@ internal static class UnitDynamicUpgradeCalculator
         }
     }
 
+    public static UnitDynamicUpgrade CalculateForAttack(
+        UnitDefinition definition,
+        UnitAttackDefinition attack,
+        int level,
+        IGameDefinitionProvider definitions)
+    {
+        if (attack.Id == definition.Attack.Id ||
+            attack.Id == definition.Attack.AlternativeAttackId ||
+            attack.Id == definition.SecondaryAttack?.Id)
+        {
+            return Calculate(definition, level, definitions);
+        }
+        else
+        {
+            return UnitDynamicUpgrade.Empty;
+        }
+    }
+
     private static UnitDynamicUpgrade Combine(
         UnitDynamicUpgrade lowLevelUpgrade,
         int lowLevelCount,

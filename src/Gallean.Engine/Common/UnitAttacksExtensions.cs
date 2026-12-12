@@ -1,19 +1,19 @@
 namespace Gallean.Engine;
 
-internal static class UnitDefinitionExtensions
+internal static class UnitAttacksExtensions
 {
-    extension(UnitDefinition definition)
+    extension(UnitAttacks attacks)
     {
         public bool HasAttackType(UnitAttackType type)
         {
-            return definition.Attack.Type == type || definition.SecondaryAttack?.Type == type;
+            return attacks.Attack.Type == type || attacks.SecondaryAttack?.Type == type;
         }
 
         public bool HasAnyAttackType(params ReadOnlySpan<UnitAttackType> types)
         {
             foreach (UnitAttackType type in types)
             {
-                if (definition.HasAttackType(type))
+                if (attacks.HasAttackType(type))
                 {
                     return true;
                 }

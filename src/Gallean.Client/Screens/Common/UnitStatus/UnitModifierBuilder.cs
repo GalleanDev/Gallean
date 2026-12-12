@@ -43,6 +43,7 @@ internal sealed class UnitModifierBuilder
                     ReduceLevelExperience = effects.ReduceLevelExperience + other.ReduceLevelExperience,
                     ReduceLevelCount = effects.ReduceLevelCount + other.ReduceLevelCount,
                     ReduceLevelResistancePercent = effects.ReduceLevelResistancePercent + other.ReduceLevelResistancePercent,
+                    AttackId = other.AttackId ?? effects.AttackId,
                     AttackSource = other.AttackSource ?? effects.AttackSource,
                     AttackReach = other.AttackReach ?? effects.AttackReach,
                     AttackDamageRatioPercent = other.AttackDamageRatioPercent ?? effects.AttackDamageRatioPercent,
