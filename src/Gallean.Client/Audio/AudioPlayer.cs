@@ -6,15 +6,19 @@ namespace Gallean.Client;
 internal sealed class AudioPlayer : IAudioPlayer
 {
     private const float MusicMixLevel = 0.8f;
+    private const float VoiceOverMusicMixLevel = 0.25f;
 
     private static readonly TimeSpan MusicFadeDuration = TimeSpan.FromSeconds(1);
     private static readonly TimeSpan VoiceFadeDuration = TimeSpan.FromMilliseconds(150);
+    private static readonly TimeSpan VoiceOverFadeDownDuration = TimeSpan.FromMilliseconds(100);
+    private static readonly TimeSpan VoiceOverFadeUpDuration = TimeSpan.FromMilliseconds(800);
 
     private readonly IAssetProvider assets;
     private readonly ILog log;
     private readonly SoundDecoder.Pool ambientPool;
     private readonly MixingSampleProvider sounds = CreateMixer();
     private readonly MixingSampleProvider music = CreateMixer();
+    private readonly MixingSampleProvider voices = new(CreateMixerFormat());
     private readonly CubicVolumeSampleProvider soundsVolume;
     private readonly CubicVolumeSampleProvider musicVolume;
     private readonly AudioOutput output;
@@ -27,7 +31,9 @@ internal sealed class AudioPlayer : IAudioPlayer
 
         ambientPool = new SoundDecoder.Pool(assets, 64);
         soundsVolume = new CubicVolumeSampleProvider(sounds, initialSoundVolume);
-        musicVolume = new CubicVolumeSampleProvider(new VolumeSampleProvider(music) { Volume = MusicMixLevel }, initialMusicVolume);
+
+        VoiceOverSampleProvider voiceOver = new(music, voices, VoiceOverMusicMixLevel, VoiceOverFadeDownDuration, VoiceOverFadeUpDuration);
+        musicVolume = new CubicVolumeSampleProvider(new VolumeSampleProvider(voiceOver) { Volume = MusicMixLevel }, initialMusicVolume);
 
         output.AddInput(soundsVolume);
         output.AddInput(musicVolume);
@@ -101,7 +107,7 @@ internal sealed class AudioPlayer : IAudioPlayer
         MusicQueueSampleProvider voice = new(assets, MusicQueue.Create([key], isLooping: false), MusicPosition.Start);
         MusicSampleProvider samples = new(voice, VoiceFadeDuration);
 
-        if (TryAddMixerInput(music, samples))
+        if (TryAddMixerInput(voices, samples))
         {
             return samples;
         }
@@ -131,9 +137,14 @@ internal sealed class AudioPlayer : IAudioPlayer
         }
     }
 
+    private static WaveFormat CreateMixerFormat()
+    {
+        return WaveFormat.CreateIeeeFloatWaveFormat(SoundDecoder.MixerSampleRate, SoundDecoder.MixerChannels);
+    }
+
     private static MixingSampleProvider CreateMixer()
     {
-        return new MixingSampleProvider(WaveFormat.CreateIeeeFloatWaveFormat(SoundDecoder.MixerSampleRate, SoundDecoder.MixerChannels))
+        return new MixingSampleProvider(CreateMixerFormat())
         {
             ReadFully = true
         };
