@@ -33,6 +33,13 @@ internal sealed partial class WorldAiPlanner
                 }
             }
 
+            public static UtilityScore.Consideration TradeValue(int chance, UtilityScore.Consideration value, int thiefValue)
+            {
+                UtilityScore.Consideration loss = UtilityScore.Ratio(thiefValue, GoldMaxValue);
+
+                return UtilityScore.InverseRatio((ChanceMax - chance) * loss.Score, chance * value.Score);
+            }
+
             public static UtilityScore.Consideration Difficulty(WorldThiefActionType type, WorldDifficulty difficulty, GlobalVariables globals)
             {
                 if (IsExtendedAction(type))
