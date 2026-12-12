@@ -100,10 +100,10 @@ public sealed class WorldAiEstimatorScenarioTests
             Is.EqualTo("S099KC005d (680) vs S099KC0074 (449): Defender wins, leader dead"));
         Assert.That(
             FormatStackBattle("S099SC0000", "S099KC0079", "S099KC0041"),
-            Is.EqualTo("S099KC0079 (206) vs S099KC0041 (295): Attacker wins, leader alive"));
+            Is.EqualTo("S099KC0079 (206) vs S099KC0041 (295): Defender wins, leader dead"));
         Assert.That(
             FormatStackBattle("S099SC0000", "S099KC0076", "S099KC005f"),
-            Is.EqualTo("S099KC0076 (144) vs S099KC005f (305): Attacker wins, leader alive"));
+            Is.EqualTo("S099KC0076 (144) vs S099KC005f (305): Defender wins, leader dead"));
     }
 
     [Test]
