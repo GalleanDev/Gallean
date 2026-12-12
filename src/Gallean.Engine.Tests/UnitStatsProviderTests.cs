@@ -1605,4 +1605,48 @@ public sealed class UnitStatsProviderTests
             new UnitAttackSourceWard(UnitAttackSource.Air, UnitWardCategory.Once)
         }));
     }
+
+    [Test]
+    public void HitpointsConditionalHitpointsTest()
+    {
+        UnitDefinition definition = TestHelpers.SimpleUnitDefinition("unit", maxHitpoints: 100, initiative: 50, damage: 25);
+        UnitModifierDefinition modifier = TestHelpers.SimpleModifier("modifier") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with { Hitpoints = new UnitStatModifier(0, 100) },
+            ConditionalEffects =
+            [
+                new UnitModifierConditionalEffects(
+                    [new UnitModifierCondition.HitpointsPercent(UnitModifierCondition.ComparisonType.Less, 30)],
+                    TestHelpers.SimpleModifierEffects() with { Hitpoints = new UnitStatModifier(0, 15) })
+            ]
+        };
+        IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder().AddUnit(definition).AddUnitModifier(modifier).Build();
+        GlobalVariables globals = new();
+
+        BattleUnit below = new(new BattleUnitId(0), null, definition.Id, BattleSide.Defender, 59, 0, 0, 1, [UnitModifier.Permanent(modifier.Id)], [], null, [], null, false);
+        BattleUnit equal = new(new BattleUnitId(1), null, definition.Id, BattleSide.Defender, 60, 0, 0, 1, [UnitModifier.Permanent(modifier.Id)], [], null, [], null, false);
+        BattleState state = new BattleStateBuilder(definitions)
+            .Add(below, GridPosition.FrontBottom)
+            .Add(equal, GridPosition.FrontCenter)
+            .Build(BattleModifiers.None, TestHelpers.SimpleBattleInfo());
+
+        UnitStatsProvider provider = new(definitions, globals, GameScenarioProvider.Empty.Definition);
+
+        Assert.That(provider.GetBattleUnitStats(state, below.Id), Is.EqualTo(new UnitStats(
+            MaxHitpoints: 230,
+            Armor: 0,
+            Regeneration: 5,
+            Initiative: 50,
+            ExperienceKilled: 0,
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
+        Assert.That(provider.GetBattleUnitStats(state, equal.Id), Is.EqualTo(new UnitStats(
+            MaxHitpoints: 200,
+            Armor: 0,
+            Regeneration: 5,
+            Initiative: 50,
+            ExperienceKilled: 0,
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
+    }
 }
