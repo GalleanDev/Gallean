@@ -14,7 +14,13 @@ public sealed class BattleEngineFortificationArmorTests
 
         UnitStats stats = new UnitStatsProvider(definitions, globals, GameScenarioProvider.Empty.Definition).GetBattleUnitStats(state, defender.Id);
 
-        Assert.That(stats, Is.EqualTo(new UnitStats(MaxHitpoints: 10, Armor: 30, Regeneration: 5, Initiative: 50, ExperienceKilled: 0, ExperienceNextLevel: 1000)));
+        Assert.That(stats, Is.EqualTo(new UnitStats(
+            MaxHitpoints: 10,
+            Armor: 30,
+            Regeneration: 5,
+            Initiative: 50,
+            ExperienceKilled: 0,
+            ExperienceNextLevel: 1000)));
     }
 
     [Test]
@@ -29,7 +35,13 @@ public sealed class BattleEngineFortificationArmorTests
 
         UnitStats stats = new UnitStatsProvider(definitions, globals, GameScenarioProvider.Empty.Definition).GetBattleUnitStats(state, defender.Id);
 
-        Assert.That(stats, Is.EqualTo(new UnitStats(MaxHitpoints: 10, Armor: 65, Regeneration: 5, Initiative: 50, ExperienceKilled: 0, ExperienceNextLevel: 1000)));
+        Assert.That(stats, Is.EqualTo(new UnitStats(
+            MaxHitpoints: 10,
+            Armor: 65,
+            Regeneration: 5,
+            Initiative: 50,
+            ExperienceKilled: 0,
+            ExperienceNextLevel: 1000)));
     }
 
     [Test]
