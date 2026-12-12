@@ -482,15 +482,14 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
 
         static UnitModifierDefinition AddClassWard(UnitModifierDefinition modifier, Db.UnitModifierItem item)
         {
-            if (item.Immunity is null || item.ImmunityType is null)
+            if (item.ImmunityClass is null || item.ImmunityClassType is null)
             {
                 throw new InvalidDataException("Unit modifier attack class immunity is incomplete.");
             }
 
-            Db.AttackType attackType = (Db.AttackType)(int)item.Immunity.Value;
             UnitWard ward = new UnitAttackClassWard(
-                ConvertAttackType(attackType),
-                ConvertWardCategory(item.ImmunityType.Value));
+                ConvertAttackType(item.ImmunityClass.Value),
+                ConvertWardCategory(item.ImmunityClassType.Value));
 
             return modifier with { Wards = modifier.Wards.Add(ward) };
         }

@@ -14,6 +14,8 @@ public static partial class Db
         [property: JsonPropertyName("ABILITY")] LeaderAbilityType? Ability,
         [property: JsonPropertyName("IMMUNITY")] AttackSourceType? Immunity,
         [property: JsonPropertyName("IMMUNECAT")] ImmunityType? ImmunityType,
-        [property: JsonPropertyName("MOVE")] GroundType? Move
+        [property: JsonPropertyName("MOVE")] GroundType? Move,
+        [property: JsonPropertyName("IMMUNITYC")] AttackType? ImmunityClass = null,
+        [property: JsonPropertyName("IMMUNECATC")] ImmunityType? ImmunityClassType = null
     );
 }
