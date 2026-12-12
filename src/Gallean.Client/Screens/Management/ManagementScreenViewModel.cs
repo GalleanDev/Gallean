@@ -161,6 +161,16 @@ internal sealed partial class ManagementScreenViewModel : AbstractGameScreenView
             screen => [new QuestTabViewModel(gameModel, gameViewModel, screen)]);
     }
 
+    public static ManagementScreenViewModel CreateForDiplomacy(GameModel gameModel, GameViewModel gameViewModel, WorldFortificationId capitalId)
+    {
+        ManagementScreenViewModel screen = CreateForFortification(gameModel, gameViewModel, capitalId);
+        DiplomacyTabViewModel diplomacy = screen.Tabs.OfType<DiplomacyTabViewModel>().First();
+
+        screen.ChangeSelectedTab(diplomacy);
+
+        return screen;
+    }
+
     private static ScreenMusic ResolveFortificationMusic(GameModel gameModel, WorldFortificationId fortificationId)
     {
         WorldState world = gameModel.Snapshot.WorldState;

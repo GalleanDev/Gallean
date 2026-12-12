@@ -432,6 +432,63 @@ public sealed class ManagementScreenViewModelTests
     }
 
     [Test]
+    public void DiplomacyTabsTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(8, 8);
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Human, map);
+
+        UnitDefinition leaderDefinition = TestHelpers.SimpleLeaderDefinition(
+            TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
+            movementPoints: 20, leadership: 3);
+
+        WorldRaceDefinition raceDefinition = new(
+            Race: WorldRace.Human,
+            NameTextId: new GlobalTextId("Human"),
+            Income: WorldResourceSet.Empty,
+            NativeTerrain: WorldMapTerrain.Human,
+            IsPlayable: true,
+            CapitalRegeneration: 35,
+            CapitalProtectionModifierId: null,
+            Cities: [],
+            Leaders: [leaderDefinition.Id],
+            Units: [],
+            MaleLeaderNameCount: 0,
+            FemaleLeaderNameCount: 0);
+
+        WorldCapital capital = TestHelpers.SimpleCapital(
+            new WorldFortificationId("cap"),
+            player.Id,
+            new WorldPosition(4, 4),
+            UnitGrid<WorldUnit>.Empty);
+
+        (GameSession session, _) = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithDefinition(leaderDefinition)
+            .WithRace(raceDefinition)
+            .WithCapital(capital)
+            .WithSubrace(TestHelpers.NeutralSubrace)
+            .BuildSession();
+
+        session.World.DispatchCommand(new WorldStartGameCommand());
+
+        GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
+        GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
+        ManagementScreenViewModel screen = ManagementScreenViewModel.CreateForDiplomacy(gameModel, gameViewModel, capital.Id);
+
+        Assert.That(FormatTabs(screen.Tabs), Is.EqualTo([
+            "City | not selected",
+            "Party | not selected",
+            "Buildings | not selected",
+            "Spellbook | not selected",
+            "Diplomacy | selected"
+        ]));
+        Assert.That(screen.SelectedTab, Is.SameAs(screen.Tabs[4]));
+    }
+
+    [Test]
     public void SelectTabTest()
     {
         WorldMap map = TestHelpers.SimpleMap(8, 8);

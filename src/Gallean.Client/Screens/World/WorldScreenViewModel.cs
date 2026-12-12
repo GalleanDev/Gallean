@@ -81,6 +81,7 @@ internal sealed partial class WorldScreenViewModel :
             OpenCapitalCommand,
             OpenSpellbookCommand,
             OpenQuestCommand,
+            OpenDiplomacyCommand,
             OpenStackCommand);
     }
 
@@ -927,6 +928,17 @@ internal sealed partial class WorldScreenViewModel :
     {
         ClearSelectedAction();
         Game.OpenScreen(ManagementScreenViewModel.CreateForQuest(GameModel, Game));
+    }
+
+    [RelayCommand(CanExecute = nameof(CanOpenCapital))]
+    private void OpenDiplomacy()
+    {
+        WorldPlan plan = WorldPlan.For(WorldState);
+
+        if (plan.GetCapital(ViewPlayerId) is { } capital)
+        {
+            Game.OpenScreen(ManagementScreenViewModel.CreateForDiplomacy(GameModel, Game, capital.Id));
+        }
     }
 
     [RelayCommand(CanExecute = nameof(CanOpenStack))]

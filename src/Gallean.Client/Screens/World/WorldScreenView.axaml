@@ -266,7 +266,7 @@
                 </Panel>
               </Panel>
             </Panel>
-            <Button Classes="socket world minimap-lord" local:PlateChrome.TextureSeed="5" Command="{Binding OpenCapitalCommand}">
+            <Button Classes="socket world minimap-lord" local:PlateChrome.TextureSeed="5" Command="{Binding OpenDiplomacyCommand}">
               <Border Classes="minimap-portrait">
                 <Panel>
                   <local:SpriteVisual SpriteKey="{Binding Status.PortraitKey}" />
