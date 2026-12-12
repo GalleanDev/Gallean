@@ -26,6 +26,7 @@ public sealed class GlobalVariablesLoaderTests
     public void GlobalsTest()
     {
         Db.Globals source = new(
+            AllowRetreatedUnitsToUpgrade: true,
             BribeCostMultiplier: 1,
             CapitalCaptureSpellChance: 2,
             CapitalTerrainTilesPerTurn: 3,
@@ -87,6 +88,7 @@ public sealed class GlobalVariablesLoaderTests
             DoppelgangerBlockedUnits = [],
             MaxCustomAttackDamageUnits = [],
             ScenarioKeyStacks = [],
+            AllowRetreatedUnitsToUpgrade = true,
             BribeCostMultiplier = 1,
             CapitalCaptureSpellChance = 2,
             CapitalTerrainTilesPerTurn = 3,

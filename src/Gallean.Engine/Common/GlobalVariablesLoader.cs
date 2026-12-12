@@ -8,6 +8,7 @@ internal static class GlobalVariablesLoader
 
         return original with
         {
+            AllowRetreatedUnitsToUpgrade = globals.AllowRetreatedUnitsToUpgrade ?? original.AllowRetreatedUnitsToUpgrade,
             BribeCostMultiplier = globals.BribeCostMultiplier ?? original.BribeCostMultiplier,
             CapitalCaptureSpellChance = globals.CapitalCaptureSpellChance ?? original.CapitalCaptureSpellChance,
             CapitalTerrainTilesPerTurn = globals.CapitalTerrainTilesPerTurn ?? original.CapitalTerrainTilesPerTurn,

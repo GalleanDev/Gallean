@@ -3,6 +3,7 @@ namespace Gallean.Entities;
 public static partial class Db
 {
     public record Globals(
+        bool? AllowRetreatedUnitsToUpgrade = null,
         int? BribeCostMultiplier = null,
         int? CapitalCaptureSpellChance = null,
         int? CapitalTerrainTilesPerTurn = null,

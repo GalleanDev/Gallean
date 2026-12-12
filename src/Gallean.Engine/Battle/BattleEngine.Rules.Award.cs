@@ -51,7 +51,7 @@ internal partial class BattleEngine
         {
             if (unitExperience.NextLevel > 0 && unitExperience.Current + experience >= unitExperience.NextLevel)
             {
-                if (unit.IsActive())
+                if (unit.IsActive() || Context.Globals.AllowRetreatedUnitsToUpgrade)
                 {
                     BattleUnitUpgrade? upgrade = upgradeResolver.UpgradeUnit(unit);
 
