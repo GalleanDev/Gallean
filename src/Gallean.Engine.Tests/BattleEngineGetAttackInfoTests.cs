@@ -1439,7 +1439,7 @@ public sealed class BattleEngineGetAttackInfoTests
                 reach: new UnitAttackReach(
                     false,
                     UnitAttackRange.Any,
-                    new UnitAttackArea.RandomPick(UnitAttackPickType.AnyExceptAttacker, 1, false, 1),
+                    new UnitAttackArea.RandomPick(UnitAttackPickType.AnyExceptAttacker, 1, null, false, 1),
                     2,
                     null,
                     null)) with
@@ -1678,7 +1678,7 @@ public sealed class BattleEngineGetAttackInfoTests
                 reach: new UnitAttackReach(
                     false,
                     UnitAttackRange.Any,
-                    new UnitAttackArea.RandomPick(UnitAttackPickType.AnyExceptAttacker, 1, false, 1),
+                    new UnitAttackArea.RandomPick(UnitAttackPickType.AnyExceptAttacker, 1, null, false, 1),
                     2,
                     null,
                     null)) with
@@ -1713,6 +1713,65 @@ public sealed class BattleEngineGetAttackInfoTests
             new BattleGetAttackInfoCommand.AttackInfo(new BattleAttackUnitTarget(allyCenter.Id), [new BattleAttackUnitTarget(allyCenter.Id)], null),
             new BattleGetAttackInfoCommand.AttackInfo(new BattleAttackUnitTarget(allyBack.Id), [new BattleAttackUnitTarget(allyBack.Id)], null),
             new BattleGetAttackInfoCommand.AttackInfo(new BattleAttackUnitTarget(defender.Id), [], BattleCommandError.TargetIncorrect),
+            new BattleGetAttackInfoCommand.AttackInfo(new BattleAttackTileTarget(BattleSide.Attacker, GridPosition.FrontBottom), [], BattleCommandError.AttackRequiresUnitTarget),
+            new BattleGetAttackInfoCommand.AttackInfo(new BattleAttackTileTarget(BattleSide.Attacker, GridPosition.FrontCenter), [], BattleCommandError.AttackRequiresUnitTarget),
+            new BattleGetAttackInfoCommand.AttackInfo(new BattleAttackTileTarget(BattleSide.Attacker, GridPosition.FrontTop), [], BattleCommandError.AttackRequiresUnitTarget),
+            new BattleGetAttackInfoCommand.AttackInfo(new BattleAttackTileTarget(BattleSide.Attacker, GridPosition.BackBottom), [], BattleCommandError.AttackRequiresUnitTarget),
+            new BattleGetAttackInfoCommand.AttackInfo(new BattleAttackTileTarget(BattleSide.Attacker, GridPosition.BackCenter), [], BattleCommandError.AttackRequiresUnitTarget),
+            new BattleGetAttackInfoCommand.AttackInfo(new BattleAttackTileTarget(BattleSide.Attacker, GridPosition.BackTop), [], BattleCommandError.AttackRequiresUnitTarget),
+            new BattleGetAttackInfoCommand.AttackInfo(new BattleAttackTileTarget(BattleSide.Defender, GridPosition.FrontBottom), [], BattleCommandError.AttackRequiresUnitTarget),
+            new BattleGetAttackInfoCommand.AttackInfo(new BattleAttackTileTarget(BattleSide.Defender, GridPosition.FrontCenter), [], BattleCommandError.AttackRequiresUnitTarget),
+            new BattleGetAttackInfoCommand.AttackInfo(new BattleAttackTileTarget(BattleSide.Defender, GridPosition.FrontTop), [], BattleCommandError.AttackRequiresUnitTarget),
+            new BattleGetAttackInfoCommand.AttackInfo(new BattleAttackTileTarget(BattleSide.Defender, GridPosition.BackBottom), [], BattleCommandError.AttackRequiresUnitTarget),
+            new BattleGetAttackInfoCommand.AttackInfo(new BattleAttackTileTarget(BattleSide.Defender, GridPosition.BackCenter), [], BattleCommandError.AttackRequiresUnitTarget),
+            new BattleGetAttackInfoCommand.AttackInfo(new BattleAttackTileTarget(BattleSide.Defender, GridPosition.BackTop), [], BattleCommandError.AttackRequiresUnitTarget)
+        ])));
+    }
+
+    [Test]
+    public void SlowerUnitsTest()
+    {
+        UnitDefinition wolfDefinition = TestHelpers.SimpleUnitDefinition("wolf", maxHitpoints: 30, initiative: 60, damage: 5) with
+        {
+            Attack = TestHelpers.SimpleAttack(
+                new UnitAttackDefinitionId("wolf"),
+                60,
+                5,
+                accuracy: 100,
+                reach: new UnitAttackReach(false, UnitAttackRange.Any, new UnitAttackArea.SlowerUnits(5, 50), 2, null, null))
+        };
+        UnitDefinition defenderDefinition = TestHelpers.SimpleUnitDefinition("defender", maxHitpoints: 10, initiative: 40, damage: 5);
+        UnitDefinition defenderSlowDefinition = TestHelpers.SimpleUnitDefinition("defender_slow", maxHitpoints: 10, initiative: 10, damage: 5);
+        UnitDefinition defenderTopDefinition = TestHelpers.SimpleUnitDefinition("defender_top", maxHitpoints: 10, initiative: 20, damage: 5);
+
+        BattleUnit wolf = TestHelpers.SimpleBattleUnit(new BattleUnitId(0), null, wolfDefinition.Id, BattleSide.Attacker, hitpoints: 30) with
+        {
+            Level = 12
+        };
+        BattleUnit defender = TestHelpers.SimpleBattleUnit(new BattleUnitId(1), null, defenderDefinition.Id, BattleSide.Defender, hitpoints: 10);
+        BattleUnit defenderSlow = TestHelpers.SimpleBattleUnit(new BattleUnitId(2), null, defenderSlowDefinition.Id, BattleSide.Defender, hitpoints: 10);
+        BattleUnit defenderTop = TestHelpers.SimpleBattleUnit(new BattleUnitId(3), null, defenderTopDefinition.Id, BattleSide.Defender, hitpoints: 10);
+
+        BattleEngine engine = new TestBattleEngineBuilder()
+            .WithDefinition(wolfDefinition)
+            .WithDefinition(new UnitDynamicUpgradeDefinition(wolfDefinition.Id, UpgradeChangeLevel: 20, UnitDynamicUpgrade.Empty, UnitDynamicUpgrade.Empty))
+            .WithDefinition(defenderDefinition)
+            .WithDefinition(defenderSlowDefinition)
+            .WithDefinition(defenderTopDefinition)
+            .WithAttacker(wolf, GridPosition.FrontBottom)
+            .WithDefender(defender, GridPosition.FrontBottom)
+            .WithDefender(defenderSlow, GridPosition.FrontCenter)
+            .WithDefender(defenderTop, GridPosition.FrontTop)
+            .Build();
+
+        BattleGetAttackInfoCommand.Result result = engine.CheckCommand(new BattleGetAttackInfoCommand(wolf.Id), []);
+
+        Assert.That(result, Is.EqualTo(new BattleGetAttackInfoCommand.Result(
+        [
+            new BattleGetAttackInfoCommand.AttackInfo(new BattleAttackUnitTarget(wolf.Id), [], BattleCommandError.TargetIncorrect),
+            new BattleGetAttackInfoCommand.AttackInfo(new BattleAttackUnitTarget(defender.Id), [new BattleAttackUnitTarget(defender.Id), new BattleAttackUnitTarget(defenderSlow.Id)], null),
+            new BattleGetAttackInfoCommand.AttackInfo(new BattleAttackUnitTarget(defenderSlow.Id), [new BattleAttackUnitTarget(defenderSlow.Id)], null),
+            new BattleGetAttackInfoCommand.AttackInfo(new BattleAttackUnitTarget(defenderTop.Id), [new BattleAttackUnitTarget(defenderTop.Id), new BattleAttackUnitTarget(defenderSlow.Id)], null),
             new BattleGetAttackInfoCommand.AttackInfo(new BattleAttackTileTarget(BattleSide.Attacker, GridPosition.FrontBottom), [], BattleCommandError.AttackRequiresUnitTarget),
             new BattleGetAttackInfoCommand.AttackInfo(new BattleAttackTileTarget(BattleSide.Attacker, GridPosition.FrontCenter), [], BattleCommandError.AttackRequiresUnitTarget),
             new BattleGetAttackInfoCommand.AttackInfo(new BattleAttackTileTarget(BattleSide.Attacker, GridPosition.FrontTop), [], BattleCommandError.AttackRequiresUnitTarget),

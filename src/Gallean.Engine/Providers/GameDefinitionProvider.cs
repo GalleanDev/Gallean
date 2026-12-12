@@ -1567,8 +1567,10 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
             Db.AttackAreaType.RandomPick => new UnitAttackArea.RandomPick(
                 ConvertAttackPickType(RequiredField(reach.PickType)),
                 RequiredField(reach.PickCount),
+                reach.PickLevels,
                 RequiredField(reach.PickChain),
                 RequiredField(reach.PickWeight)),
+            Db.AttackAreaType.SlowerUnits => new UnitAttackArea.SlowerUnits(RequiredField(reach.LevelChance), RequiredField(reach.LevelChanceMax)),
             Db.AttackAreaType.WhenWounded => new UnitAttackArea.WhenWounded(RequiredField(reach.WoundHitpoints), ConvertInnerAttackArea(globalDb, reach))
         };
     }

@@ -12,6 +12,7 @@ public static partial class Db
         NearPierce,
         Pierce,
         RandomPick,
+        SlowerUnits,
         WhenWounded
     }
 }

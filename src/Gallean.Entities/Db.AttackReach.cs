@@ -18,10 +18,13 @@ public static partial class Db
         [property: JsonPropertyName("FOLLOWS_ATT")] bool? FollowsAttacker = null,
         [property: JsonPropertyName("PICK_TYPE")] AttackPickType? PickType = null,
         [property: JsonPropertyName("PICK_COUNT")] int? PickCount = null,
+        [property: JsonPropertyName("PICK_LEVELS")] int? PickLevels = null,
         [property: JsonPropertyName("PICK_CHAIN")] bool? PickChain = null,
         [property: JsonPropertyName("PICK_WEIGHT")] int? PickWeight = null,
         [property: JsonPropertyName("WOUND_HP")] int? WoundHitpoints = null,
         [property: JsonPropertyName("PIERCE")] int? Pierce = null,
-        [property: JsonPropertyName("INNER_AREA")] AttackAreaType? InnerArea = null
+        [property: JsonPropertyName("INNER_AREA")] AttackAreaType? InnerArea = null,
+        [property: JsonPropertyName("LEVEL_CHANCE")] int? LevelChance = null,
+        [property: JsonPropertyName("LEVEL_CHANCE_MAX")] int? LevelChanceMax = null
     );
 }

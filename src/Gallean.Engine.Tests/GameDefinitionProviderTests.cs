@@ -2578,7 +2578,7 @@ public sealed class GameDefinitionProviderTests
         UnitAttackReach expected = new(
             true,
             UnitAttackRange.Adjacent,
-            new UnitAttackArea.RandomPick(UnitAttackPickType.LineNeighbor, 1, false, 1),
+            new UnitAttackArea.RandomPick(UnitAttackPickType.LineNeighbor, 1, null, false, 1),
             2,
             new GlobalTextId("X005TA1003"),
             new GlobalTextId("X005TA1103"));
@@ -2622,6 +2622,93 @@ public sealed class GameDefinitionProviderTests
             UnitAttackRange.Adjacent,
             new UnitAttackArea.WhenWounded(50, new UnitAttackArea.AllReachable()),
             3,
+            new GlobalTextId("X005TA1003"),
+            new GlobalTextId("X005TA1103"));
+
+        Assert.That(provider.GetAttack(new UnitAttackDefinitionId("g000aa9140")).Reach, Is.EqualTo(expected));
+    }
+
+    [Test]
+    public void AttackReachRandomPickLevelsPerCountTest()
+    {
+        GlobalDatabase commonDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
+
+        Db.Id attackId = new("g000aa9140");
+
+        GlobalDatabase globalDb = commonDb with
+        {
+            AttackReaches = new Dictionary<int, Db.AttackReach>(commonDb.AttackReaches)
+            {
+                [4] = new Db.AttackReach(
+                    4,
+                    "L_R_ADD_PER_3_LEVEL",
+                    new Db.Id("X005TA1003"),
+                    new Db.Id("X005TA1103"),
+                    false,
+                    2,
+                    Db.AttackRangeType.Any,
+                    Db.AttackAreaType.RandomPick,
+                    PickType: Db.AttackPickType.Any,
+                    PickCount: 1,
+                    PickLevels: 3,
+                    PickChain: false,
+                    PickWeight: 2)
+            },
+            Attacks = new Dictionary<Db.Id, Db.Attack>(commonDb.Attacks)
+            {
+                [attackId] = commonDb.Attacks[attackId] with { Reach = 4 }
+            }
+        };
+
+        GameDefinitionProvider provider = new(globalDb, modId: null);
+
+        UnitAttackReach expected = new(
+            false,
+            UnitAttackRange.Any,
+            new UnitAttackArea.RandomPick(UnitAttackPickType.Any, 1, 3, false, 2),
+            2,
+            new GlobalTextId("X005TA1003"),
+            new GlobalTextId("X005TA1103"));
+
+        Assert.That(provider.GetAttack(new UnitAttackDefinitionId("g000aa9140")).Reach, Is.EqualTo(expected));
+    }
+
+    [Test]
+    public void AttackReachSlowerUnitsTest()
+    {
+        GlobalDatabase commonDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
+
+        Db.Id attackId = new("g000aa9140");
+
+        GlobalDatabase globalDb = commonDb with
+        {
+            AttackReaches = new Dictionary<int, Db.AttackReach>(commonDb.AttackReaches)
+            {
+                [4] = new Db.AttackReach(
+                    4,
+                    "L_M_ADD_PER_INI",
+                    new Db.Id("X005TA1003"),
+                    new Db.Id("X005TA1103"),
+                    true,
+                    2,
+                    Db.AttackRangeType.Adjacent,
+                    Db.AttackAreaType.SlowerUnits,
+                    LevelChance: 5,
+                    LevelChanceMax: 50)
+            },
+            Attacks = new Dictionary<Db.Id, Db.Attack>(commonDb.Attacks)
+            {
+                [attackId] = commonDb.Attacks[attackId] with { Reach = 4 }
+            }
+        };
+
+        GameDefinitionProvider provider = new(globalDb, modId: null);
+
+        UnitAttackReach expected = new(
+            true,
+            UnitAttackRange.Adjacent,
+            new UnitAttackArea.SlowerUnits(5, 50),
+            2,
             new GlobalTextId("X005TA1003"),
             new GlobalTextId("X005TA1103"));
 

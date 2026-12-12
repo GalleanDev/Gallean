@@ -103,6 +103,7 @@ internal static partial class BattleAttackCalculator
                 UnitAttackArea.NearPierce => GetNearPierceUnits(targetUnit, context),
                 UnitAttackArea.Pierce pierce => GetAreaUnits(pierce.Area, targetUnit, context),
                 UnitAttackArea.RandomPick pick => GetRandomPickUnits(targetUnit, pick, context),
+                UnitAttackArea.SlowerUnits slowerUnits => GetSlowerUnits(targetUnit, slowerUnits, context),
                 UnitAttackArea.WhenWounded whenWounded => GetWhenWoundedUnits(targetUnit, whenWounded, context)
             };
         }
@@ -124,6 +125,7 @@ internal static partial class BattleAttackCalculator
                 UnitAttackArea.NearPierce => [],
                 UnitAttackArea.Pierce pierce => RollPierceUnitIds(targetUnit, pierce, hitIds, context, random),
                 UnitAttackArea.RandomPick pick => RollRandomPickUnitIds(targetUnit, pick, hitIds, context, random),
+                UnitAttackArea.SlowerUnits slowerUnits => RollSlowerUnitIds(targetUnit, slowerUnits, hitIds, context, random),
                 UnitAttackArea.WhenWounded whenWounded => RollWhenWoundedUnitIds(targetUnit, whenWounded, hitIds, context, random)
             };
         }
@@ -306,9 +308,10 @@ internal static partial class BattleAttackCalculator
         {
             List<BattleUnitId> result = [];
             BattleUnit fromUnit = targetUnit;
+            int count = GetRandomPickCount(pick, context);
             bool hasPool = true;
 
-            for (int index = 0; index < pick.Count && hasPool; index++)
+            for (int index = 0; index < count && hasPool; index++)
             {
                 IReadOnlyList<BattleUnit> pool = GetRandomPickPool(fromUnit, pick, [.. hitIds, .. result], context);
 
@@ -330,6 +333,21 @@ internal static partial class BattleAttackCalculator
             }
 
             return [.. result];
+        }
+
+        private static int GetRandomPickCount(UnitAttackArea.RandomPick pick, Context context)
+        {
+            if (pick.LevelsPerCount is null)
+            {
+                return pick.Count;
+            }
+            else
+            {
+                UnitDefinition definition = context.Engine.Definitions.GetUnit(context.Attacker.DefinitionId);
+                int levelDifference = context.Attacker.Level - definition.Level;
+
+                return pick.Count * (levelDifference / pick.LevelsPerCount.Value);
+            }
         }
 
         private static IReadOnlyList<BattleUnit> GetRandomPickPool(
@@ -413,6 +431,52 @@ internal static partial class BattleAttackCalculator
             {
                 return 1;
             }
+        }
+
+        private static IReadOnlyList<BattleUnit> GetSlowerUnits(BattleUnit targetUnit, UnitAttackArea.SlowerUnits slowerUnits, Context context)
+        {
+            List<BattleUnit> units = [targetUnit];
+
+            foreach (BattleUnit unit in EnumerateSideUnits(context, targetUnit.Side))
+            {
+                if (unit.Id != targetUnit.Id && GetSlowerUnitChancePercent(unit, slowerUnits, context) >= PercentMax)
+                {
+                    units.Add(unit);
+                }
+            }
+
+            return units;
+        }
+
+        private static ImmutableArray<BattleUnitId> RollSlowerUnitIds(
+            BattleUnit targetUnit,
+            UnitAttackArea.SlowerUnits slowerUnits,
+            IReadOnlyList<BattleUnitId> hitIds,
+            Context context,
+            IRandomProvider random)
+        {
+            List<BattleUnitId> result = [];
+
+            foreach (BattleUnit unit in EnumerateSideUnits(context, targetUnit.Side))
+            {
+                if (!hitIds.Contains(unit.Id) && random.Next(PercentMax) < GetSlowerUnitChancePercent(unit, slowerUnits, context))
+                {
+                    result.Add(unit.Id);
+                }
+            }
+
+            return [.. result];
+        }
+
+        private static int GetSlowerUnitChancePercent(BattleUnit unit, UnitAttackArea.SlowerUnits slowerUnits, Context context)
+        {
+            UnitDefinition attackerDefinition = context.Engine.Definitions.GetUnit(context.Attacker.DefinitionId);
+            UnitStats attackerStats = context.Engine.UnitStats.GetBattleUnitStats(context.State, context.Attacker.Id);
+            UnitStats unitStats = context.Engine.UnitStats.GetBattleUnitStats(context.State, unit.Id);
+            int levelDifference = context.Attacker.Level - attackerDefinition.Level;
+            int levelChancePercent = Math.Min(slowerUnits.MaxLevelChancePercent, slowerUnits.ChancePercentPerLevel * levelDifference);
+
+            return attackerStats.Initiative - unitStats.Initiative + levelChancePercent;
         }
 
         private static IReadOnlyList<BattleUnit> GetWhenWoundedUnits(BattleUnit targetUnit, UnitAttackArea.WhenWounded whenWounded, Context context)

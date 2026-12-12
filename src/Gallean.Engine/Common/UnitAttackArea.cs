@@ -48,7 +48,14 @@ public closed record UnitAttackArea
 
     public sealed record Pierce(int ChancePercent, UnitAttackArea Area) : UnitAttackArea;
 
-    public sealed record RandomPick(UnitAttackPickType Type, int Count, bool IsChained, int LargeUnitWeight) : UnitAttackArea;
+    public sealed record RandomPick(
+        UnitAttackPickType Type,
+        int Count,
+        int? LevelsPerCount,
+        bool IsChained,
+        int LargeUnitWeight) : UnitAttackArea;
+
+    public sealed record SlowerUnits(int ChancePercentPerLevel, int MaxLevelChancePercent) : UnitAttackArea;
 
     public sealed record WhenWounded(int HitpointsPercent, UnitAttackArea Area) : UnitAttackArea;
 }
