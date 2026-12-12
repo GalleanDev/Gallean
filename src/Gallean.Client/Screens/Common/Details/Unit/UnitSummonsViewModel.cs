@@ -28,8 +28,8 @@ internal sealed record UnitSummonsViewModel(string Title, IReadOnlyList<SummonVi
         return attack.Type switch
         {
             UnitAttackType.Summon => new UnitSummonsViewModel(Tr("Summons"), CreateItems(attack.SummonUnitIds, definitions, texts)),
-            UnitAttackType.TransformSelf => new UnitSummonsViewModel(Tr("Transforms into"), CreateItems(GetTransformUnitIds(attack), definitions, texts)),
-            UnitAttackType.TransformEnemy => new UnitSummonsViewModel(Tr("Transforms enemies into"), CreateItems(GetTransformUnitIds(attack), definitions, texts)),
+            UnitAttackType.TransformSelf => new UnitSummonsViewModel(Tr("Transforms into"), CreateItems(attack.TransformUnitIds, definitions, texts)),
+            UnitAttackType.TransformEnemy => new UnitSummonsViewModel(Tr("Transforms enemies into"), CreateItems(attack.TransformUnitIds, definitions, texts)),
             UnitAttackType.Damage => null,
             UnitAttackType.DrainLife => null,
             UnitAttackType.Paralyze => null,
@@ -61,23 +61,6 @@ internal sealed record UnitSummonsViewModel(string Title, IReadOnlyList<SummonVi
         hash.AddSequence(Items);
 
         return hash.ToHashCode();
-    }
-
-    private static IReadOnlyList<UnitDefinitionId> GetTransformUnitIds(UnitAttackDefinition attack)
-    {
-        List<UnitDefinitionId> unitIds = [];
-
-        if (attack.SmallTransformUnitId is not null)
-        {
-            unitIds.Add(attack.SmallTransformUnitId.Value);
-        }
-
-        if (attack.LargeTransformUnitId is not null)
-        {
-            unitIds.Add(attack.LargeTransformUnitId.Value);
-        }
-
-        return unitIds;
     }
 
     private static IReadOnlyList<SummonViewModel> CreateItems(

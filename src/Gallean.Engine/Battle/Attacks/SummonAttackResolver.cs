@@ -124,15 +124,8 @@ internal sealed class SummonAttackResolver : IBattleAttackResolver, IStaticInsta
         }
 
         BattleUnit targetUnit = state.GetUnit(targetUnitId.Value);
+        GridPosition position = state.GetUnitPosition(targetUnit.Id);
 
-        foreach ((BattleUnit unit, GridPosition position) in state.GetGrid(targetUnit.Side).GetUnits())
-        {
-            if (unit.Id == targetUnit.Id)
-            {
-                return new BattleAttackTileTarget(targetUnit.Side, position);
-            }
-        }
-
-        return null;
+        return new BattleAttackTileTarget(targetUnit.Side, position);
     }
 }

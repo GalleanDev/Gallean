@@ -35,6 +35,23 @@ public static class BattleStateExtensions
             return FindUnit(state.AttackerGrid, id) ?? FindUnit(state.DefenderGrid, id);
         }
 
+        public GridPosition GetUnitPosition(BattleUnitId id)
+        {
+            GridPosition? position = state.TryGetUnitPosition(id);
+
+            if (position is null)
+            {
+                throw new KeyNotFoundException($"Battle unit with ID '{id}' was not found.");
+            }
+
+            return position;
+        }
+
+        public GridPosition? TryGetUnitPosition(BattleUnitId id)
+        {
+            return FindUnitPosition(state.AttackerGrid, id) ?? FindUnitPosition(state.DefenderGrid, id);
+        }
+
         public IReadOnlyList<BattleUnitId> GetAllUnitIds()
         {
             List<BattleUnitId> ids = [];
@@ -98,6 +115,19 @@ public static class BattleStateExtensions
             if (unit is not null && unit.Id == id)
             {
                 return unit;
+            }
+        }
+
+        return null;
+    }
+
+    private static GridPosition? FindUnitPosition(UnitGrid<BattleUnit> grid, BattleUnitId id)
+    {
+        foreach ((BattleUnit unit, GridPosition position) in grid.GetUnits())
+        {
+            if (unit.Id == id)
+            {
+                return position;
             }
         }
 

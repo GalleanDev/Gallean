@@ -576,7 +576,7 @@ public sealed class BattleEngineAutoResolveTests
             Attack = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("unit0"), initiative: 50, damage: 0, accuracy: 100, reach: UnitAttackReach.Any) with
             {
                 Type = UnitAttackType.TransformSelf,
-                SmallTransformUnitId = beastDefinition.Id
+                TransformUnitIds = [beastDefinition.Id]
             }
         };
 

@@ -77,6 +77,51 @@ internal static class BattleTransformationCalculator
         return events.ToImmutable();
     }
 
+    public static ImmutableArray<UnitDefinition> GetForms(IEngineContext context, BattleUnit unit, UnitAttackDefinition attack)
+    {
+        UnitDefinition unitDefinition = context.Definitions.GetUnit(unit.DefinitionId);
+        ImmutableArray<UnitDefinition>.Builder forms = ImmutableArray.CreateBuilder<UnitDefinition>();
+
+        foreach (UnitDefinitionId formId in attack.TransformUnitIds)
+        {
+            UnitDefinition form = context.Definitions.GetUnit(formId);
+
+            if (form.IsLarge == unitDefinition.IsLarge)
+            {
+                forms.Add(form);
+            }
+        }
+
+        return forms.ToImmutable();
+    }
+
+    public static UnitDefinition SelectForm(BattleState state, IEngineContext context, BattleUnit unit, ImmutableArray<UnitDefinition> forms)
+    {
+        int start = 0;
+
+        if (forms.Length > 1)
+        {
+            start = context.Random.Next(forms.Length);
+        }
+
+        GridPosition position = state.GetUnitPosition(unit.Id);
+
+        if (position.IsBackLine)
+        {
+            for (int offset = 0; offset < forms.Length; offset++)
+            {
+                UnitDefinition form = forms[(start + offset) % forms.Length];
+
+                if (form.Attack.Reach != UnitAttackReach.Adjacent)
+                {
+                    return form;
+                }
+            }
+        }
+
+        return forms[start];
+    }
+
     public static (int Hitpoints, int MaxHitpoints) GetTransformedHitpoints(
         BattleState state,
         IEngineContext context,

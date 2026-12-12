@@ -188,8 +188,7 @@ internal static class TestHelpers
             Level: 0,
             IsInfinite: false,
             SummonUnitIds: [],
-            SmallTransformUnitId: null,
-            LargeTransformUnitId: null,
+            TransformUnitIds: [],
             HasCriticalHit: false,
             AlternativeAttackId: null,
             WardModifierIds: []

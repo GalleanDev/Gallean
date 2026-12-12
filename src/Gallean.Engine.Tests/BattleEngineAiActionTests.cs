@@ -52,7 +52,7 @@ public sealed class BattleEngineAiActionTests
                 Type = UnitAttackType.TransformEnemy,
                 Source = UnitAttackSource.Mind,
                 Level = 1,
-                SmallTransformUnitId = transformUnitId
+                TransformUnitIds = [transformUnitId]
             }
         };
     }
@@ -465,7 +465,7 @@ public sealed class BattleEngineAiActionTests
             Attack = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("attacker"), initiative: 50, damage: 0, accuracy: 100, reach: UnitAttackReach.Any) with
             {
                 Type = UnitAttackType.TransformSelf,
-                SmallTransformUnitId = beastDefinition.Id
+                TransformUnitIds = [beastDefinition.Id]
             }
         };
         UnitDefinition defenderDefinition = TestHelpers.SimpleUnitDefinition("defender", maxHitpoints: 20, initiative: 40, damage: 5);

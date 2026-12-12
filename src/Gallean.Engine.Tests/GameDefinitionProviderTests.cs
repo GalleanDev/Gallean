@@ -153,8 +153,7 @@ public sealed class GameDefinitionProviderTests
                 Level: 0,
                 IsInfinite: false,
                 SummonUnitIds: [],
-                SmallTransformUnitId: null,
-                LargeTransformUnitId: null,
+                TransformUnitIds: [],
                 HasCriticalHit: false,
                 AlternativeAttackId: null,
                 WardModifierIds: []),
@@ -171,8 +170,7 @@ public sealed class GameDefinitionProviderTests
                 Level: 0,
                 IsInfinite: true,
                 SummonUnitIds: [],
-                SmallTransformUnitId: null,
-                LargeTransformUnitId: null,
+                TransformUnitIds: [],
                 HasCriticalHit: false,
                 AlternativeAttackId: null,
                 WardModifierIds: []),
@@ -224,8 +222,7 @@ public sealed class GameDefinitionProviderTests
             Level: 0,
             IsInfinite: true,
             SummonUnitIds: [new UnitDefinitionId("g000uu6103")],
-            SmallTransformUnitId: null,
-            LargeTransformUnitId: null,
+            TransformUnitIds: [],
             HasCriticalHit: false,
             AlternativeAttackId: null,
             WardModifierIds: [])));
@@ -260,8 +257,7 @@ public sealed class GameDefinitionProviderTests
                 new UnitDefinitionId("g000uu0095"),
                 new UnitDefinitionId("g000uu0181")
             ],
-            SmallTransformUnitId: null,
-            LargeTransformUnitId: null,
+            TransformUnitIds: [],
             HasCriticalHit: false,
             AlternativeAttackId: null,
             WardModifierIds: [])));
@@ -287,8 +283,7 @@ public sealed class GameDefinitionProviderTests
             Level: 0,
             IsInfinite: false,
             SummonUnitIds: [],
-            SmallTransformUnitId: null,
-            LargeTransformUnitId: null,
+            TransformUnitIds: [],
             HasCriticalHit: false,
             AlternativeAttackId: null,
             WardModifierIds:
@@ -320,8 +315,7 @@ public sealed class GameDefinitionProviderTests
             Level: 0,
             IsInfinite: false,
             SummonUnitIds: [],
-            SmallTransformUnitId: null,
-            LargeTransformUnitId: null,
+            TransformUnitIds: [],
             HasCriticalHit: true,
             AlternativeAttackId: null,
             WardModifierIds: [])));
@@ -347,8 +341,7 @@ public sealed class GameDefinitionProviderTests
             Level: 0,
             IsInfinite: true,
             SummonUnitIds: [],
-            SmallTransformUnitId: new UnitDefinitionId("g000uu5034"),
-            LargeTransformUnitId: new UnitDefinitionId("g000uu6104"),
+            TransformUnitIds: [new UnitDefinitionId("g000uu5034"), new UnitDefinitionId("g000uu6104")],
             HasCriticalHit: false,
             AlternativeAttackId: null,
             WardModifierIds: [])));
@@ -897,8 +890,7 @@ public sealed class GameDefinitionProviderTests
             Level: 0,
             IsInfinite: true,
             SummonUnitIds: [],
-            SmallTransformUnitId: null,
-            LargeTransformUnitId: null,
+            TransformUnitIds: [],
             HasCriticalHit: false,
             AlternativeAttackId: null,
             WardModifierIds: [])));
@@ -937,8 +929,7 @@ public sealed class GameDefinitionProviderTests
             Level: 0,
             IsInfinite: true,
             SummonUnitIds: [new UnitDefinitionId("g000uu0001")],
-            SmallTransformUnitId: null,
-            LargeTransformUnitId: null,
+            TransformUnitIds: [],
             HasCriticalHit: false,
             AlternativeAttackId: null,
             WardModifierIds: [])));
@@ -1032,8 +1023,7 @@ public sealed class GameDefinitionProviderTests
             Level: 0,
             IsInfinite: true,
             SummonUnitIds: [],
-            SmallTransformUnitId: null,
-            LargeTransformUnitId: null,
+            TransformUnitIds: [],
             HasCriticalHit: false,
             AlternativeAttackId: null,
             WardModifierIds: [])));
@@ -1773,6 +1763,34 @@ public sealed class GameDefinitionProviderTests
             "14 80 g000um4023 x000tga023",
             "15 80 g000um4024 x000tga024",
             "15 80 g000um4103 x160tgc253"
+        ]));
+    }
+
+    [Test]
+    public void SeveralTransformUnitsTest()
+    {
+        GlobalDatabase commonDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
+
+        Db.Id attackId = new("g000aa9140");
+
+        List<Db.AttackSummonTransform> transforms =
+        [
+            .. commonDb.AttackSummonTransforms,
+            new Db.AttackSummonTransform(attackId, new Db.Id("g000uu0001"))
+        ];
+
+        GlobalDatabase globalDb = commonDb with
+        {
+            AttackSummonTransforms = transforms,
+            AttackSummonTransformsByAttackId = transforms.ToLookup(transform => transform.AttackId)
+        };
+
+        GameDefinitionProvider provider = new(globalDb);
+
+        Assert.That(provider.GetAttack(new UnitAttackDefinitionId("g000aa9140")).TransformUnitIds, Is.EqualTo([
+            new UnitDefinitionId("g000uu5034"),
+            new UnitDefinitionId("g000uu6104"),
+            new UnitDefinitionId("g000uu0001")
         ]));
     }
 }

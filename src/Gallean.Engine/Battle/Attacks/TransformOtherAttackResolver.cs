@@ -1,3 +1,4 @@
+using System.Collections.Immutable;
 using Gallean.Common;
 
 namespace Gallean.Engine;
@@ -19,6 +20,13 @@ internal sealed class TransformOtherAttackResolver : BattleAbstractAttackResolve
             return BattleCommandError.TargetIncorrect;
         }
 
+        ImmutableArray<UnitDefinition> forms = BattleTransformationCalculator.GetForms(context, target, attack);
+
+        if (forms.IsEmpty)
+        {
+            return BattleCommandError.TargetIncorrect;
+        }
+
         return null;
     }
 
@@ -31,25 +39,14 @@ internal sealed class TransformOtherAttackResolver : BattleAbstractAttackResolve
         UnitAttackStats attackStats)
     {
         BattleUnit target = state.GetUnit(targetId);
-        UnitDefinition targetDefinition = context.Definitions.GetUnit(target.DefinitionId);
-        UnitDefinitionId transformDefinitionId;
-
-        if (targetDefinition.IsLarge)
-        {
-            transformDefinitionId = attack.LargeTransformUnitId!.Value;
-        }
-        else
-        {
-            transformDefinitionId = attack.SmallTransformUnitId!.Value;
-        }
-
-        UnitDefinition transformDefinition = context.Definitions.GetUnit(transformDefinitionId);
+        ImmutableArray<UnitDefinition> forms = BattleTransformationCalculator.GetForms(context, target, attack);
+        UnitDefinition transformDefinition = BattleTransformationCalculator.SelectForm(state, context, target, forms);
         (int hitpointsAfter, int maxHitpointsAfter) = BattleTransformationCalculator.GetTransformedHitpoints(
             state,
             context,
             targetId,
             BattleTransformType.Transform,
-            transformDefinitionId,
+            transformDefinition.Id,
             transformDefinition.Level);
 
         int? remainingTurns = null;
@@ -66,7 +63,7 @@ internal sealed class TransformOtherAttackResolver : BattleAbstractAttackResolve
                 attackerId,
                 targetId,
                 BattleTransformType.Transform,
-                transformDefinitionId,
+                transformDefinition.Id,
                 transformDefinition.Level,
                 hitpointsAfter,
                 maxHitpointsAfter,

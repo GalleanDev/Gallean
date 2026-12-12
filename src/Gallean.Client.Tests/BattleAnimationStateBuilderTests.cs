@@ -300,8 +300,7 @@ public sealed class BattleAnimationStateBuilderTests
             Level: 1,
             IsInfinite: false,
             SummonUnitIds: [],
-            SmallTransformUnitId: null,
-            LargeTransformUnitId: null,
+            TransformUnitIds: [],
             HasCriticalHit: false,
             AlternativeAttackId: null,
             WardModifierIds: []);

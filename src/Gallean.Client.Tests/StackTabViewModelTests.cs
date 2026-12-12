@@ -3569,7 +3569,7 @@ public sealed class StackTabViewModelTests
             {
                 Type = UnitAttackType.TransformSelf,
                 Source = UnitAttackSource.Water,
-                SmallTransformUnitId = beastDefinition.Id
+                TransformUnitIds = [beastDefinition.Id]
             }
         };
 
@@ -3687,8 +3687,7 @@ public sealed class StackTabViewModelTests
             {
                 Type = UnitAttackType.TransformEnemy,
                 Source = UnitAttackSource.Water,
-                SmallTransformUnitId = frogDefinition.Id,
-                LargeTransformUnitId = toadDefinition.Id
+                TransformUnitIds = [frogDefinition.Id, toadDefinition.Id]
             }
         };
 

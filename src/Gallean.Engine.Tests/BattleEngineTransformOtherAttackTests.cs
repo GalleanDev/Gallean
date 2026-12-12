@@ -1,11 +1,12 @@
+using System.Collections.Immutable;
+
 namespace Gallean.Engine.Tests;
 
 public sealed class BattleEngineTransformOtherAttackTests
 {
     private static UnitDefinition TransformAttackerDefinition(
         bool isInfinite,
-        UnitDefinitionId? smallTransformUnitId,
-        UnitDefinitionId? largeTransformUnitId)
+        ImmutableArray<UnitDefinitionId> transformUnitIds)
     {
         return TestHelpers.SimpleUnitDefinition("attacker", maxHitpoints: 10, initiative: 50, damage: 5) with
         {
@@ -14,8 +15,7 @@ public sealed class BattleEngineTransformOtherAttackTests
                 Type = UnitAttackType.TransformEnemy,
                 Source = UnitAttackSource.Mind,
                 IsInfinite = isInfinite,
-                SmallTransformUnitId = smallTransformUnitId,
-                LargeTransformUnitId = largeTransformUnitId
+                TransformUnitIds = transformUnitIds
             }
         };
     }
@@ -24,7 +24,7 @@ public sealed class BattleEngineTransformOtherAttackTests
     public void DurationTest()
     {
         UnitDefinition transformedDefinition = TestHelpers.SimpleUnitDefinition("transformed", maxHitpoints: 50, initiative: 40, damage: 2);
-        UnitDefinition attackerDefinition = TransformAttackerDefinition(true, transformedDefinition.Id, null);
+        UnitDefinition attackerDefinition = TransformAttackerDefinition(true, [transformedDefinition.Id]);
         UnitDefinition defenderDefinition = TestHelpers.SimpleUnitDefinition("defender", maxHitpoints: 100, initiative: 40, damage: 5);
 
         BattleUnit attacker = TestHelpers.SimpleBattleUnit(new BattleUnitId(0), null, attackerDefinition.Id, BattleSide.Attacker, hitpoints: 10);
@@ -92,7 +92,7 @@ public sealed class BattleEngineTransformOtherAttackTests
     public void ExpirationTest()
     {
         UnitDefinition transformedDefinition = TestHelpers.SimpleUnitDefinition("transformed", maxHitpoints: 50, initiative: 40, damage: 2);
-        UnitDefinition attackerDefinition = TransformAttackerDefinition(true, transformedDefinition.Id, null);
+        UnitDefinition attackerDefinition = TransformAttackerDefinition(true, [transformedDefinition.Id]);
         UnitDefinition defenderDefinition = TestHelpers.SimpleUnitDefinition("defender", maxHitpoints: 100, initiative: 40, damage: 5);
 
         BattleUnit attacker = TestHelpers.SimpleBattleUnit(new BattleUnitId(0), null, attackerDefinition.Id, BattleSide.Attacker, hitpoints: 10);
@@ -158,8 +158,7 @@ public sealed class BattleEngineTransformOtherAttackTests
         };
         UnitDefinition attackerDefinition = TransformAttackerDefinition(
             false,
-            smallTransformDefinition.Id,
-            largeTransformDefinition.Id);
+            [smallTransformDefinition.Id, largeTransformDefinition.Id]);
         UnitDefinition defenderDefinition = TestHelpers.SimpleUnitDefinition("defender", maxHitpoints: 100, initiative: 40, damage: 5) with
         {
             IsLarge = true,
@@ -303,7 +302,7 @@ public sealed class BattleEngineTransformOtherAttackTests
     public void TransformedDefinitionTest()
     {
         UnitDefinition transformedDefinition = TestHelpers.SimpleUnitDefinition("transformed", maxHitpoints: 50, initiative: 40, damage: 9);
-        UnitDefinition attackerDefinition = TransformAttackerDefinition(false, transformedDefinition.Id, null);
+        UnitDefinition attackerDefinition = TransformAttackerDefinition(false, [transformedDefinition.Id]);
         UnitDefinition defenderDefinition = TestHelpers.SimpleUnitDefinition("defender", maxHitpoints: 100, initiative: 40, damage: 1) with
         {
             AttacksTwice = true
@@ -374,7 +373,7 @@ public sealed class BattleEngineTransformOtherAttackTests
         {
             Wards = [secondTransformWard]
         };
-        UnitDefinition attackerDefinition = TransformAttackerDefinition(true, secondTransformDefinition.Id, null);
+        UnitDefinition attackerDefinition = TransformAttackerDefinition(true, [secondTransformDefinition.Id]);
 
         BattleUnit attacker = TestHelpers.SimpleBattleUnit(new BattleUnitId(0), null, attackerDefinition.Id, BattleSide.Attacker, hitpoints: 10);
         BattleUnit target = new(
@@ -723,7 +722,7 @@ public sealed class BattleEngineTransformOtherAttackTests
     public void GuardianTest()
     {
         UnitDefinition transformedDefinition = TestHelpers.SimpleUnitDefinition("transformed", maxHitpoints: 50, initiative: 40, damage: 2);
-        UnitDefinition attackerDefinition = TransformAttackerDefinition(false, transformedDefinition.Id, transformedDefinition.Id);
+        UnitDefinition attackerDefinition = TransformAttackerDefinition(false, [transformedDefinition.Id]);
         UnitDefinition guardianDefinition = TestHelpers.SimpleUnitDefinition("guardian", maxHitpoints: 900, initiative: 40, damage: 100) with
         {
             Category = UnitCategory.Guardian
@@ -749,7 +748,7 @@ public sealed class BattleEngineTransformOtherAttackTests
     public void TargetLevelTest()
     {
         UnitDefinition transformedDefinition = TestHelpers.SimpleUnitDefinition("transformed", maxHitpoints: 30, initiative: 40, damage: 2);
-        UnitDefinition attackerDefinition = TransformAttackerDefinition(false, transformedDefinition.Id, null);
+        UnitDefinition attackerDefinition = TransformAttackerDefinition(false, [transformedDefinition.Id]);
         UnitDefinition defenderDefinition = TestHelpers.SimpleUnitDefinition("defender", maxHitpoints: 100, initiative: 40, damage: 5);
         UnitDynamicUpgradeDefinition transformedUpgrade = new(
             transformedDefinition.Id,
@@ -861,5 +860,31 @@ public sealed class BattleEngineTransformOtherAttackTests
                     .Build(),
                 CurrentUnitTurn = new BattleUnitTurn(transformed.Id, BattleUnitTurnType.Normal)
             }));
+    }
+
+    [Test]
+    public void FormSizeTest()
+    {
+        UnitDefinition smallTransformDefinition = TestHelpers.SimpleUnitDefinition("small-transform", maxHitpoints: 30, initiative: 30, damage: 2);
+        UnitDefinition attackerDefinition = TransformAttackerDefinition(false, [smallTransformDefinition.Id]);
+        UnitDefinition defenderDefinition = TestHelpers.SimpleUnitDefinition("defender", maxHitpoints: 100, initiative: 40, damage: 5) with
+        {
+            IsLarge = true
+        };
+
+        BattleUnit attacker = TestHelpers.SimpleBattleUnit(new BattleUnitId(0), null, attackerDefinition.Id, BattleSide.Attacker, hitpoints: 10);
+        BattleUnit defender = TestHelpers.SimpleBattleUnit(new BattleUnitId(1), null, defenderDefinition.Id, BattleSide.Defender, hitpoints: 100);
+
+        BattleEngine engine = new TestBattleEngineBuilder()
+            .WithDefinition(attackerDefinition)
+            .WithDefinition(defenderDefinition)
+            .WithDefinition(smallTransformDefinition)
+            .WithAttacker(attacker, GridPosition.FrontBottom)
+            .WithDefender(defender, GridPosition.FrontBottom)
+            .Build();
+
+        engine.CheckCommandError(
+            new BattleAttackCommand(attacker.Id, new BattleAttackUnitTarget(defender.Id)),
+            BattleCommandError.TargetIncorrect);
     }
 }

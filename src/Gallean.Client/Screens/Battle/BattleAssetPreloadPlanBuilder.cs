@@ -364,14 +364,9 @@ internal sealed partial class BattleAssetPreloadPlanBuilder(
                     facing = form.Facing;
                 }
 
-                if (attack.SmallTransformUnitId is { } smallId)
+                foreach (UnitDefinitionId transformUnitId in attack.TransformUnitIds)
                 {
-                    forms.Add(new UnitForm(smallId, facing));
-                }
-
-                if (attack.LargeTransformUnitId is { } largeId)
-                {
-                    forms.Add(new UnitForm(largeId, facing));
+                    forms.Add(new UnitForm(transformUnitId, facing));
                 }
             }
         }

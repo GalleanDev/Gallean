@@ -458,7 +458,7 @@ public sealed class BattleEngineStatModifierAttackTests
             {
                 Type = UnitAttackType.TransformSelf,
                 IsInfinite = true,
-                SmallTransformUnitId = beastDefinition.Id,
+                TransformUnitIds = [beastDefinition.Id],
                 AlternativeAttackId = new UnitAttackDefinitionId("bite")
             }
         };
@@ -987,7 +987,7 @@ public sealed class BattleEngineStatModifierAttackTests
             {
                 Type = UnitAttackType.TransformSelf,
                 IsInfinite = true,
-                SmallTransformUnitId = beastDefinition.Id,
+                TransformUnitIds = [beastDefinition.Id],
                 AlternativeAttackId = new UnitAttackDefinitionId("bite")
             }
         };

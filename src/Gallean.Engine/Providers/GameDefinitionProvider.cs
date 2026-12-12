@@ -1064,7 +1064,7 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
         UnitAttackType type = ConvertAttackType(attack.Type);
 
         ImmutableArray<UnitDefinitionId> summonUnitIds = [];
-        (UnitDefinitionId? Small, UnitDefinitionId? Large) transformUnitIds = (null, null);
+        ImmutableArray<UnitDefinitionId> transformUnitIds = [];
         ImmutableArray<UnitModifierDefinitionId> wardModifierIds = [];
 
         switch (type)
@@ -1074,7 +1074,7 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
                 break;
             case UnitAttackType.TransformSelf:
             case UnitAttackType.TransformEnemy:
-                transformUnitIds = LoadTransformUnitIds(globalDb, attack, type);
+                transformUnitIds = LoadTransformUnitIds(globalDb, attack);
                 break;
             case UnitAttackType.GiveProtection:
                 wardModifierIds = LoadWardModifierIds(attack);
@@ -1094,8 +1094,7 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
             attack.Level ?? 0,
             attack.Infinite == true,
             summonUnitIds,
-            transformUnitIds.Small,
-            transformUnitIds.Large,
+            transformUnitIds,
             attack.CritHit == true,
             ConvertOptionalId(attack.AltAttackId, static id => new UnitAttackDefinitionId(id)),
             wardModifierIds);
@@ -1138,50 +1137,26 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
         return wardModifierIds.ToImmutable();
     }
 
-    private static (UnitDefinitionId? Small, UnitDefinitionId? Large) LoadTransformUnitIds(GlobalDatabase globalDb, Db.Attack attack, UnitAttackType type)
+    private static ImmutableArray<UnitDefinitionId> LoadTransformUnitIds(GlobalDatabase globalDb, Db.Attack attack)
     {
-        UnitDefinitionId? smallId = null;
-        UnitDefinitionId? largeId = null;
+        ImmutableArray<UnitDefinitionId>.Builder transformUnitIds = ImmutableArray.CreateBuilder<UnitDefinitionId>();
 
         foreach (Db.AttackSummonTransform transform in globalDb.AttackSummonTransformsByAttackId[attack.AttackId])
         {
-            if (!globalDb.Units.TryGetValue(transform.TransformId, out Db.Unit? unit))
+            if (!globalDb.Units.ContainsKey(transform.TransformId))
             {
                 throw new InvalidDataException($"Attack '{attack.AttackId}' references missing transformed unit '{transform.TransformId}'.");
             }
 
-            UnitDefinitionId transformUnitId = new(transform.TransformId.Value);
-
-            if (unit.SizeSmall == true)
-            {
-                if (smallId is not null)
-                {
-                    throw new InvalidDataException($"Attack '{attack.AttackId}' defines multiple small transformed units.");
-                }
-
-                smallId = transformUnitId;
-            }
-            else
-            {
-                if (largeId is not null)
-                {
-                    throw new InvalidDataException($"Attack '{attack.AttackId}' defines multiple large transformed units.");
-                }
-
-                largeId = transformUnitId;
-            }
+            transformUnitIds.Add(new UnitDefinitionId(transform.TransformId.Value));
         }
 
-        return type switch
+        if (transformUnitIds.Count <= 0)
         {
-            UnitAttackType.TransformEnemy when smallId is null =>
-                throw new InvalidDataException($"Attack '{attack.AttackId}' does not define a small transformed unit."),
-            UnitAttackType.TransformEnemy when largeId is null =>
-                throw new InvalidDataException($"Attack '{attack.AttackId}' does not define a large transformed unit."),
-            UnitAttackType.TransformSelf when smallId is null && largeId is null =>
-                throw new InvalidDataException($"Attack '{attack.AttackId}' does not define a transformed unit."),
-            _ => (smallId, largeId)
-        };
+            throw new InvalidDataException($"Attack '{attack.AttackId}' does not define a transformed unit.");
+        }
+
+        return transformUnitIds.ToImmutable();
     }
 
     private static UnitAttackType ConvertAttackType(Db.AttackType type)

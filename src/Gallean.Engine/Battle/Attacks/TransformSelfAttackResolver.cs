@@ -1,3 +1,4 @@
+using System.Collections.Immutable;
 using Gallean.Common;
 
 namespace Gallean.Engine;
@@ -37,25 +38,20 @@ internal sealed class TransformSelfAttackResolver : IBattleAttackResolver, IStat
             return BattleAttackResult.Fail(BattleCommandError.UnitAlreadyTransformed);
         }
 
-        UnitDefinition attackerDefinition = context.Definitions.GetUnit(attacker.DefinitionId);
-        UnitDefinitionId transformDefinitionId;
+        ImmutableArray<UnitDefinition> forms = BattleTransformationCalculator.GetForms(context, attacker, attack);
 
-        if (attackerDefinition.IsLarge)
+        if (forms.IsEmpty)
         {
-            transformDefinitionId = attack.LargeTransformUnitId ?? attack.SmallTransformUnitId!.Value;
-        }
-        else
-        {
-            transformDefinitionId = attack.SmallTransformUnitId ?? attack.LargeTransformUnitId!.Value;
+            return BattleAttackResult.Fail(BattleCommandError.TargetIncorrect);
         }
 
-        UnitDefinition transformDefinition = context.Definitions.GetUnit(transformDefinitionId);
+        UnitDefinition transformDefinition = BattleTransformationCalculator.SelectForm(state, context, attacker, forms);
         (int hitpointsAfter, int maxHitpointsAfter) = BattleTransformationCalculator.GetTransformedHitpoints(
             state,
             context,
             attackerId,
             BattleTransformType.TransformSelf,
-            transformDefinitionId,
+            transformDefinition.Id,
             transformDefinition.Level);
 
         return new BattleAttackResult(
@@ -64,7 +60,7 @@ internal sealed class TransformSelfAttackResolver : IBattleAttackResolver, IStat
                     attackerId,
                     attackerId,
                     BattleTransformType.TransformSelf,
-                    transformDefinitionId,
+                    transformDefinition.Id,
                     transformDefinition.Level,
                     hitpointsAfter,
                     maxHitpointsAfter,
