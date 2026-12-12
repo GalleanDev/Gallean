@@ -257,18 +257,22 @@
                 <TextBlock Grid.Column="1" Text="{Binding UpgradeLabel}" />
               </Grid>
             </local:PriceButton>
-            <Button Classes="pill action" local:PlateChrome.TextureSeed="3" Command="{Binding HealCommand}">
-              <Grid ColumnDefinitions="Auto,*">
-                <local:IconVisual Grid.Column="0" Moniker="Heal" Foreground="{Binding $parent[Button].Foreground}" />
-                <local:HotkeyLabel Grid.Column="1" Text="{local:Text 'Heal unit'}" Hotkey="H" />
-              </Grid>
-            </Button>
-            <Button Classes="pill action" local:PlateChrome.TextureSeed="4" Command="{Binding ResurrectCommand}">
-              <Grid ColumnDefinitions="Auto,*">
-                <local:IconVisual Grid.Column="0" Moniker="Resurrect" Foreground="{Binding $parent[Button].Foreground}" />
-                <local:HotkeyLabel Grid.Column="1" Text="{local:Text 'Resurrect unit'}" Hotkey="R" />
-              </Grid>
-            </Button>
+            <local:HotkeyHint Classes="side" Text="{local:Text 'H'}">
+              <Button Classes="pill action" local:PlateChrome.TextureSeed="3" Command="{Binding HealCommand}">
+                <Grid ColumnDefinitions="Auto,*">
+                  <local:IconVisual Grid.Column="0" Moniker="Heal" Foreground="{Binding $parent[Button].Foreground}" />
+                  <local:HotkeyLabel Grid.Column="1" Text="{local:Text 'Heal unit'}" Hotkey="H" />
+                </Grid>
+              </Button>
+            </local:HotkeyHint>
+            <local:HotkeyHint Classes="side" Text="{local:Text 'R'}">
+              <Button Classes="pill action" local:PlateChrome.TextureSeed="4" Command="{Binding ResurrectCommand}">
+                <Grid ColumnDefinitions="Auto,*">
+                  <local:IconVisual Grid.Column="0" Moniker="Resurrect" Foreground="{Binding $parent[Button].Foreground}" />
+                  <local:HotkeyLabel Grid.Column="1" Text="{local:Text 'Resurrect unit'}" Hotkey="R" />
+                </Grid>
+              </Button>
+            </local:HotkeyHint>
             <Button Classes="pill action" local:PlateChrome.TextureSeed="5" Command="{Binding DismissCommand}">
               <Grid ColumnDefinitions="Auto,*">
                 <local:IconVisual Grid.Column="0" Moniker="Delete" Foreground="{Binding $parent[Button].Foreground}" />

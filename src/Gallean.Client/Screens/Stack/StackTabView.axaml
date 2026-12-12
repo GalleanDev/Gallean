@@ -279,12 +279,14 @@
                     Spacing="12"
                     VerticalAlignment="Bottom"
                     Margin="0,16,0,0">
-          <Button Classes="pill action" local:PlateChrome.TextureSeed="2" Command="{Binding OpenSpellItemsCommand}">
-            <Grid ColumnDefinitions="Auto,*">
-              <local:IconVisual Grid.Column="0" Moniker="Magic" Foreground="{Binding $parent[Button].Foreground}" />
-              <local:HotkeyLabel Grid.Column="1" Text="{local:Text 'Scrolls and staffs'}" Hotkey="S" />
-            </Grid>
-          </Button>
+          <local:HotkeyHint Classes="side" Text="{local:Text 'S'}">
+            <Button Classes="pill action" local:PlateChrome.TextureSeed="2" Command="{Binding OpenSpellItemsCommand}">
+              <Grid ColumnDefinitions="Auto,*">
+                <local:IconVisual Grid.Column="0" Moniker="Magic" Foreground="{Binding $parent[Button].Foreground}" />
+                <local:HotkeyLabel Grid.Column="1" Text="{local:Text 'Scrolls and staffs'}" Hotkey="S" />
+              </Grid>
+            </Button>
+          </local:HotkeyHint>
           <Button Classes="pill action" local:PlateChrome.TextureSeed="3" Command="{Binding DismissCommand}">
             <Grid ColumnDefinitions="Auto,*">
               <local:IconVisual Grid.Column="0" Moniker="Delete" Foreground="{Binding $parent[Button].Foreground}" />

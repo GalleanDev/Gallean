@@ -940,6 +940,11 @@
     <Setter Property="VerticalAlignment" Value="Bottom" />
     <Setter Property="IsHitTestVisible" Value="False" />
   </Style>
+  <Style Selector="local|HotkeyHint.side /template/ Panel#PART_Hint">
+    <Setter Property="Margin" Value="0,0,8,0" />
+    <Setter Property="HorizontalAlignment" Value="Right" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
   <Style Selector="Button.pill local|IconVisual">
     <Setter Property="Width" Value="18" />
     <Setter Property="Height" Value="18" />
