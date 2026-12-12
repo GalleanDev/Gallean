@@ -19,6 +19,7 @@ public static partial class Db
         int? ExperienceBonusWeaponMaster = null,
         GlobalsLevelInheritance? ItemSummonLevelInheritance = null,
         bool? KeepExperienceAfterUpgrade = null,
+        int? LeaderExportItemLimit = null,
         ImmutableArray<GlobalsResourceExchangeRate>? MarketExchangeRates = null,
         int? MaxArmor = null,
         int? MaxAttackDamage = null,
