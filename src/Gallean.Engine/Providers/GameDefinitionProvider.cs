@@ -1076,7 +1076,7 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
     {
         UnitAttackType type = ConvertAttackType(attack.Type);
         Db.AttackSource source = globalDb.AttackSources[attack.Source];
-        UnitAttackReach reach = ConvertAttackReach(attack.Reach);
+        UnitAttackReach reach = ConvertAttackReach(globalDb, attack.Reach);
 
         ImmutableArray<UnitDefinitionId> summonUnitIds = [];
         ImmutableArray<UnitDefinitionId> transformUnitIds = [];
@@ -1318,14 +1318,59 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
         };
     }
 
-    private static UnitAttackReach ConvertAttackReach(Db.AttackReachType reach)
+    private static UnitAttackReach ConvertAttackReach(GlobalDatabase globalDb, int reachId)
     {
-        return reach switch
+        Db.AttackReach reach = globalDb.AttackReaches[reachId];
+        Db.AttackReachType type = (Db.AttackReachType)reach.Id;
+
+        return type switch
         {
             Db.AttackReachType.All => UnitAttackReach.All,
             Db.AttackReachType.Any => UnitAttackReach.Any,
-            Db.AttackReachType.Adjacent => UnitAttackReach.Adjacent
+            Db.AttackReachType.Adjacent => UnitAttackReach.Adjacent,
+            _ => ConvertCustomAttackReach(globalDb, reach)
         };
+    }
+
+    private static UnitAttackReach ConvertCustomAttackReach(GlobalDatabase globalDb, Db.AttackReach reach)
+    {
+        bool isMelee = RequiredField(reach.Melee);
+        UnitAttackRange range = ConvertAttackRange(RequiredField(reach.Range));
+        UnitAttackArea area = ConvertAttackArea(globalDb, reach);
+
+        return new UnitAttackReach(isMelee, range, area);
+    }
+
+    private static UnitAttackRange ConvertAttackRange(Db.AttackRangeType range)
+    {
+        return range switch
+        {
+            Db.AttackRangeType.Any => UnitAttackRange.Any,
+            Db.AttackRangeType.Adjacent => UnitAttackRange.Adjacent
+        };
+    }
+
+    private static UnitAttackArea ConvertAttackArea(GlobalDatabase globalDb, Db.AttackReach reach)
+    {
+        Db.AttackAreaType type = RequiredField(reach.Area);
+
+        return type switch
+        {
+            Db.AttackAreaType.All => new UnitAttackArea.All(),
+            Db.AttackAreaType.Pattern => ConvertAttackAreaPattern(globalDb, reach)
+        };
+    }
+
+    private static UnitAttackArea.Pattern ConvertAttackAreaPattern(GlobalDatabase globalDb, Db.AttackReach reach)
+    {
+        ImmutableArray<UnitAttackAreaCell>.Builder cells = ImmutableArray.CreateBuilder<UnitAttackAreaCell>();
+
+        foreach (Db.AttackReachCell cell in globalDb.AttackReachCellsByReachId[reach.Id])
+        {
+            cells.Add(new UnitAttackAreaCell(cell.Line, cell.Flank));
+        }
+
+        return new UnitAttackArea.Pattern(cells.ToImmutable(), RequiredField(reach.MaxTargets));
     }
 
     private static UnitCategory ConvertUnitCategory(Db.UnitCategoryType category)

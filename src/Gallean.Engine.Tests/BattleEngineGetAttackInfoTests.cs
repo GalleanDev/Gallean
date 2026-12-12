@@ -314,4 +314,117 @@ public sealed class BattleEngineGetAttackInfoTests
             new BattleGetAttackInfoCommand.AttackInfo(new BattleAttackTileTarget(BattleSide.Defender, GridPosition.BackTop), [], BattleCommandError.SummonTargetInvalid)
         ])));
     }
+
+    [Test]
+    public void PatternLineTest()
+    {
+        UnitDefinition attackerDefinition = TestHelpers.SimpleUnitDefinition("attacker", maxHitpoints: 30, initiative: 60, damage: 5) with
+        {
+            Attack = TestHelpers.SimpleAttack(
+                new UnitAttackDefinitionId("attacker"),
+                60,
+                5,
+                accuracy: 100,
+                reach: new UnitAttackReach(false, UnitAttackRange.Any, new UnitAttackArea.Pattern([new UnitAttackAreaCell(0, -2), new UnitAttackAreaCell(0, -1), new UnitAttackAreaCell(0, 1), new UnitAttackAreaCell(0, 2)], 3)))
+        };
+        UnitDefinition firstDefenderDefinition = TestHelpers.SimpleUnitDefinition("first", maxHitpoints: 10, initiative: 40, damage: 5);
+        UnitDefinition secondDefenderDefinition = TestHelpers.SimpleUnitDefinition("second", maxHitpoints: 10, initiative: 30, damage: 5);
+        UnitDefinition thirdDefenderDefinition = TestHelpers.SimpleUnitDefinition("third", maxHitpoints: 10, initiative: 20, damage: 5);
+
+        BattleUnit attacker = TestHelpers.SimpleBattleUnit(new BattleUnitId(0), null, attackerDefinition.Id, BattleSide.Attacker, hitpoints: 30);
+        BattleUnit firstDefender = TestHelpers.SimpleBattleUnit(new BattleUnitId(1), null, firstDefenderDefinition.Id, BattleSide.Defender, hitpoints: 10);
+        BattleUnit secondDefender = TestHelpers.SimpleBattleUnit(new BattleUnitId(2), null, secondDefenderDefinition.Id, BattleSide.Defender, hitpoints: 10);
+        BattleUnit thirdDefender = TestHelpers.SimpleBattleUnit(new BattleUnitId(3), null, thirdDefenderDefinition.Id, BattleSide.Defender, hitpoints: 10);
+
+        BattleEngine engine = new TestBattleEngineBuilder()
+            .WithDefinition(attackerDefinition)
+            .WithDefinition(firstDefenderDefinition)
+            .WithDefinition(secondDefenderDefinition)
+            .WithDefinition(thirdDefenderDefinition)
+            .WithAttacker(attacker, GridPosition.FrontBottom)
+            .WithDefender(firstDefender, GridPosition.FrontBottom)
+            .WithDefender(secondDefender, GridPosition.FrontTop)
+            .WithDefender(thirdDefender, GridPosition.BackCenter)
+            .Build();
+
+        BattleGetAttackInfoCommand.Result result = engine.CheckCommand(new BattleGetAttackInfoCommand(attacker.Id), []);
+
+        Assert.That(result, Is.EqualTo(new BattleGetAttackInfoCommand.Result(
+        [
+            new BattleGetAttackInfoCommand.AttackInfo(new BattleAttackUnitTarget(attacker.Id), [], BattleCommandError.TargetIncorrect),
+            new BattleGetAttackInfoCommand.AttackInfo(new BattleAttackUnitTarget(firstDefender.Id), [new BattleAttackUnitTarget(firstDefender.Id), new BattleAttackUnitTarget(secondDefender.Id)], null),
+            new BattleGetAttackInfoCommand.AttackInfo(new BattleAttackUnitTarget(secondDefender.Id), [new BattleAttackUnitTarget(secondDefender.Id), new BattleAttackUnitTarget(firstDefender.Id)], null),
+            new BattleGetAttackInfoCommand.AttackInfo(new BattleAttackUnitTarget(thirdDefender.Id), [new BattleAttackUnitTarget(thirdDefender.Id)], null),
+            new BattleGetAttackInfoCommand.AttackInfo(new BattleAttackTileTarget(BattleSide.Attacker, GridPosition.FrontBottom), [], BattleCommandError.AttackRequiresUnitTarget),
+            new BattleGetAttackInfoCommand.AttackInfo(new BattleAttackTileTarget(BattleSide.Attacker, GridPosition.FrontCenter), [], BattleCommandError.AttackRequiresUnitTarget),
+            new BattleGetAttackInfoCommand.AttackInfo(new BattleAttackTileTarget(BattleSide.Attacker, GridPosition.FrontTop), [], BattleCommandError.AttackRequiresUnitTarget),
+            new BattleGetAttackInfoCommand.AttackInfo(new BattleAttackTileTarget(BattleSide.Attacker, GridPosition.BackBottom), [], BattleCommandError.AttackRequiresUnitTarget),
+            new BattleGetAttackInfoCommand.AttackInfo(new BattleAttackTileTarget(BattleSide.Attacker, GridPosition.BackCenter), [], BattleCommandError.AttackRequiresUnitTarget),
+            new BattleGetAttackInfoCommand.AttackInfo(new BattleAttackTileTarget(BattleSide.Attacker, GridPosition.BackTop), [], BattleCommandError.AttackRequiresUnitTarget),
+            new BattleGetAttackInfoCommand.AttackInfo(new BattleAttackTileTarget(BattleSide.Defender, GridPosition.FrontBottom), [], BattleCommandError.AttackRequiresUnitTarget),
+            new BattleGetAttackInfoCommand.AttackInfo(new BattleAttackTileTarget(BattleSide.Defender, GridPosition.FrontCenter), [], BattleCommandError.AttackRequiresUnitTarget),
+            new BattleGetAttackInfoCommand.AttackInfo(new BattleAttackTileTarget(BattleSide.Defender, GridPosition.FrontTop), [], BattleCommandError.AttackRequiresUnitTarget),
+            new BattleGetAttackInfoCommand.AttackInfo(new BattleAttackTileTarget(BattleSide.Defender, GridPosition.BackBottom), [], BattleCommandError.AttackRequiresUnitTarget),
+            new BattleGetAttackInfoCommand.AttackInfo(new BattleAttackTileTarget(BattleSide.Defender, GridPosition.BackCenter), [], BattleCommandError.AttackRequiresUnitTarget),
+            new BattleGetAttackInfoCommand.AttackInfo(new BattleAttackTileTarget(BattleSide.Defender, GridPosition.BackTop), [], BattleCommandError.AttackRequiresUnitTarget)
+        ])));
+    }
+
+    [Test]
+    public void PatternNeighborTest()
+    {
+        UnitDefinition attackerDefinition = TestHelpers.SimpleUnitDefinition("attacker", maxHitpoints: 30, initiative: 60, damage: 5) with
+        {
+            Attack = TestHelpers.SimpleAttack(
+                new UnitAttackDefinitionId("attacker"),
+                60,
+                5,
+                accuracy: 100,
+                reach: new UnitAttackReach(false, UnitAttackRange.Any, new UnitAttackArea.Pattern([new UnitAttackAreaCell(0, -1), new UnitAttackAreaCell(0, 1)], 3)))
+        };
+        UnitDefinition giantDefinition = TestHelpers.SimpleUnitDefinition("giant", maxHitpoints: 300, initiative: 30, damage: 40) with
+        {
+            IsLarge = true
+        };
+        UnitDefinition frontDefenderDefinition = TestHelpers.SimpleUnitDefinition("front", maxHitpoints: 10, initiative: 40, damage: 5);
+        UnitDefinition backDefenderDefinition = TestHelpers.SimpleUnitDefinition("back", maxHitpoints: 10, initiative: 20, damage: 5);
+
+        BattleUnit attacker = TestHelpers.SimpleBattleUnit(new BattleUnitId(0), null, attackerDefinition.Id, BattleSide.Attacker, hitpoints: 30);
+        BattleUnit giant = TestHelpers.SimpleBattleUnit(new BattleUnitId(1), null, giantDefinition.Id, BattleSide.Defender, hitpoints: 300);
+        BattleUnit frontDefender = TestHelpers.SimpleBattleUnit(new BattleUnitId(2), null, frontDefenderDefinition.Id, BattleSide.Defender, hitpoints: 10);
+        BattleUnit backDefender = TestHelpers.SimpleBattleUnit(new BattleUnitId(3), null, backDefenderDefinition.Id, BattleSide.Defender, hitpoints: 10);
+
+        BattleEngine engine = new TestBattleEngineBuilder()
+            .WithDefinition(attackerDefinition)
+            .WithDefinition(giantDefinition)
+            .WithDefinition(frontDefenderDefinition)
+            .WithDefinition(backDefenderDefinition)
+            .WithAttacker(attacker, GridPosition.FrontBottom)
+            .WithDefender(giant, GridPosition.FrontBottom)
+            .WithDefender(frontDefender, GridPosition.FrontCenter)
+            .WithDefender(backDefender, GridPosition.BackCenter)
+            .Build();
+
+        BattleGetAttackInfoCommand.Result result = engine.CheckCommand(new BattleGetAttackInfoCommand(attacker.Id), []);
+
+        Assert.That(result, Is.EqualTo(new BattleGetAttackInfoCommand.Result(
+        [
+            new BattleGetAttackInfoCommand.AttackInfo(new BattleAttackUnitTarget(attacker.Id), [], BattleCommandError.TargetIncorrect),
+            new BattleGetAttackInfoCommand.AttackInfo(new BattleAttackUnitTarget(giant.Id), [new BattleAttackUnitTarget(giant.Id), new BattleAttackUnitTarget(frontDefender.Id)], null),
+            new BattleGetAttackInfoCommand.AttackInfo(new BattleAttackUnitTarget(frontDefender.Id), [new BattleAttackUnitTarget(frontDefender.Id), new BattleAttackUnitTarget(giant.Id)], null),
+            new BattleGetAttackInfoCommand.AttackInfo(new BattleAttackUnitTarget(backDefender.Id), [new BattleAttackUnitTarget(backDefender.Id), new BattleAttackUnitTarget(giant.Id)], null),
+            new BattleGetAttackInfoCommand.AttackInfo(new BattleAttackTileTarget(BattleSide.Attacker, GridPosition.FrontBottom), [], BattleCommandError.AttackRequiresUnitTarget),
+            new BattleGetAttackInfoCommand.AttackInfo(new BattleAttackTileTarget(BattleSide.Attacker, GridPosition.FrontCenter), [], BattleCommandError.AttackRequiresUnitTarget),
+            new BattleGetAttackInfoCommand.AttackInfo(new BattleAttackTileTarget(BattleSide.Attacker, GridPosition.FrontTop), [], BattleCommandError.AttackRequiresUnitTarget),
+            new BattleGetAttackInfoCommand.AttackInfo(new BattleAttackTileTarget(BattleSide.Attacker, GridPosition.BackBottom), [], BattleCommandError.AttackRequiresUnitTarget),
+            new BattleGetAttackInfoCommand.AttackInfo(new BattleAttackTileTarget(BattleSide.Attacker, GridPosition.BackCenter), [], BattleCommandError.AttackRequiresUnitTarget),
+            new BattleGetAttackInfoCommand.AttackInfo(new BattleAttackTileTarget(BattleSide.Attacker, GridPosition.BackTop), [], BattleCommandError.AttackRequiresUnitTarget),
+            new BattleGetAttackInfoCommand.AttackInfo(new BattleAttackTileTarget(BattleSide.Defender, GridPosition.FrontBottom), [], BattleCommandError.AttackRequiresUnitTarget),
+            new BattleGetAttackInfoCommand.AttackInfo(new BattleAttackTileTarget(BattleSide.Defender, GridPosition.FrontCenter), [], BattleCommandError.AttackRequiresUnitTarget),
+            new BattleGetAttackInfoCommand.AttackInfo(new BattleAttackTileTarget(BattleSide.Defender, GridPosition.FrontTop), [], BattleCommandError.AttackRequiresUnitTarget),
+            new BattleGetAttackInfoCommand.AttackInfo(new BattleAttackTileTarget(BattleSide.Defender, GridPosition.BackBottom), [], BattleCommandError.AttackRequiresUnitTarget),
+            new BattleGetAttackInfoCommand.AttackInfo(new BattleAttackTileTarget(BattleSide.Defender, GridPosition.BackCenter), [], BattleCommandError.AttackRequiresUnitTarget),
+            new BattleGetAttackInfoCommand.AttackInfo(new BattleAttackTileTarget(BattleSide.Defender, GridPosition.BackTop), [], BattleCommandError.AttackRequiresUnitTarget)
+        ])));
+    }
 }

@@ -1803,7 +1803,7 @@ public sealed class GameDefinitionProviderTests
 
         Dictionary<Db.Id, Db.Attack> attacks = new(commonDb.Attacks)
         {
-            [attackId] = commonDb.Attacks[attackId] with { Reach = Db.AttackReachType.All }
+            [attackId] = commonDb.Attacks[attackId] with { Reach = 1 }
         };
 
         GlobalDatabase globalDb = commonDb with { Attacks = attacks };
@@ -1869,5 +1869,64 @@ public sealed class GameDefinitionProviderTests
         };
 
         Assert.That(() => new GameDefinitionProvider(globalDb, modId: null), Throws.InstanceOf<KeyNotFoundException>());
+    }
+
+    [Test]
+    public void CustomAttackReachTest()
+    {
+        GlobalDatabase commonDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
+
+        Db.Id attackId = new("g000aa9140");
+
+        List<Db.AttackReachCell> cells =
+        [
+            new Db.AttackReachCell(4, 0, -1),
+            new Db.AttackReachCell(4, 0, 1)
+        ];
+
+        GlobalDatabase globalDb = commonDb with
+        {
+            AttackReaches = new Dictionary<int, Db.AttackReach>(commonDb.AttackReaches)
+            {
+                [4] = new Db.AttackReach(4, "L_NEIGHBOURS", Melee: true, MaxTargets: 3, Db.AttackRangeType.Adjacent, Db.AttackAreaType.Pattern)
+            },
+            AttackReachCells = cells,
+            AttackReachCellsByReachId = cells.ToLookup(cell => cell.ReachId),
+            Attacks = new Dictionary<Db.Id, Db.Attack>(commonDb.Attacks)
+            {
+                [attackId] = commonDb.Attacks[attackId] with { Reach = 4 }
+            }
+        };
+
+        GameDefinitionProvider provider = new(globalDb, modId: null);
+
+        UnitAttackReach expected = new(
+            true,
+            UnitAttackRange.Adjacent,
+            new UnitAttackArea.Pattern([new UnitAttackAreaCell(0, -1), new UnitAttackAreaCell(0, 1)], 3));
+
+        Assert.That(provider.GetAttack(new UnitAttackDefinitionId("g000aa9140")).Reach, Is.EqualTo(expected));
+    }
+
+    [Test]
+    public void IncompleteAttackReachTest()
+    {
+        GlobalDatabase commonDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
+
+        Db.Id attackId = new("g000aa9140");
+
+        GlobalDatabase globalDb = commonDb with
+        {
+            AttackReaches = new Dictionary<int, Db.AttackReach>(commonDb.AttackReaches)
+            {
+                [4] = new Db.AttackReach(4, "L_NEIGHBOURS")
+            },
+            Attacks = new Dictionary<Db.Id, Db.Attack>(commonDb.Attacks)
+            {
+                [attackId] = commonDb.Attacks[attackId] with { Reach = 4 }
+            }
+        };
+
+        Assert.That(() => new GameDefinitionProvider(globalDb, modId: null), Throws.InstanceOf<InvalidDataException>());
     }
 }

@@ -186,7 +186,7 @@ internal sealed partial class WorldAiEstimator(IEngineContext context)
             impact *= 2;
         }
 
-        if (definition.Attack.Reach.Area == UnitAttackArea.All)
+        if (definition.Attack.Reach.Area is UnitAttackArea.All)
         {
             impact = impact * (10 + (4 * (targetCount - 1))) / 10;
         }

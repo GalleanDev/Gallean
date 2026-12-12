@@ -17,6 +17,7 @@ public class DatabaseGenerator : IIncrementalGenerator
         string FileName,
         bool IsPerScenario,
         bool IsIndex,
+        bool IsOptional,
         string? KeyProperty,
         string? KeyType,
         string? ScenarioKeyProperty,
@@ -96,6 +97,7 @@ public class DatabaseGenerator : IIncrementalGenerator
 
             bool isPerScenario = attribute.NamedArguments.Any(arg => arg is { Key: "PerScenario", Value.Value: true });
             bool isIndex = attribute.NamedArguments.Any(arg => arg is { Key: "Index", Value.Value: true });
+            bool isOptional = attribute.NamedArguments.Any(arg => arg is { Key: "Optional", Value.Value: true });
 
             foreach (IPropertySymbol? member in symbol.GetMembers().OfType<IPropertySymbol>())
             {
@@ -167,7 +169,7 @@ public class DatabaseGenerator : IIncrementalGenerator
                     [symbol.Name]));
             }
 
-            return new EntityMetadata(symbol.Name, symbol.ToDisplayString(), fileName, isPerScenario, isIndex, keyProperty, keyType, scenarioKeyProperty, lookupKeyProperty, lookupKeyType, diagnostics);
+            return new EntityMetadata(symbol.Name, symbol.ToDisplayString(), fileName, isPerScenario, isIndex, isOptional, keyProperty, keyType, scenarioKeyProperty, lookupKeyProperty, lookupKeyType, diagnostics);
         }
         else
         {
@@ -265,6 +267,23 @@ public class DatabaseGenerator : IIncrementalGenerator
                 cw.AppendLine("using Stream stream = file.OpenRead();");
                 cw.AppendLine();
                 cw.AppendLine("return DbFileReader.Read(stream, typeInfo);");
+            }
+
+            if (entities.Any(entity => entity.IsOptional))
+            {
+                cw.AppendLine();
+
+                using (cw.Block("private static List<T> DeserializeOptionalList<T>(DbArchive.File file, JsonTypeInfo<List<T>> typeInfo)"))
+                {
+                    using (cw.Block("if (file.Exists)"))
+                    {
+                        cw.AppendLine("return DeserializeList(file, typeInfo);");
+                    }
+                    using (cw.Block("else"))
+                    {
+                        cw.AppendLine("return [];");
+                    }
+                }
             }
             cw.AppendLine();
 
@@ -617,6 +636,10 @@ public class DatabaseGenerator : IIncrementalGenerator
         if (entity.IsPerScenario)
         {
             deserializeExpression = $"DeserializeScenarioList<{entity.FullyQualifiedName}>(scenarioDirectories, \"{fileName}\", Context.{entity.ClassName}ListInfo)";
+        }
+        else if (entity.IsOptional)
+        {
+            deserializeExpression = $"DeserializeOptionalList<{entity.FullyQualifiedName}>(GetFile(dataDirectories, \"{fileName}\"), Context.{entity.ClassName}ListInfo)";
         }
         else
         {

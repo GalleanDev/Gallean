@@ -33,7 +33,7 @@ internal sealed partial class WorldAiPlanner
                 {
                     { IsMelee: true } => UtilityScore.Full,
                     { Area: UnitAttackArea.All } => UtilityScore.Of(AllReachScore),
-                    { Area: UnitAttackArea.Target } => UtilityScore.Of(AnyReachScore)
+                    { Area: UnitAttackArea.Pattern } => UtilityScore.Of(AnyReachScore)
                 };
             }
 

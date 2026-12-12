@@ -9,6 +9,25 @@ namespace Gallean.Entities.Tests;
 
 public sealed class DatabaseTests
 {
+    private static IReadOnlyList<string> FindEmptyTables(GlobalDatabase db)
+    {
+        List<string> result = [];
+
+        foreach (PropertyInfo property in typeof(GlobalDatabase).GetProperties())
+        {
+            object? value = property.GetValue(db);
+
+            Assert.That(value, Is.Not.Null);
+
+            if (value is IEnumerable enumerable and not string && IsEmpty(enumerable))
+            {
+                result.Add(property.Name);
+            }
+        }
+
+        return result;
+    }
+
     private static IReadOnlyList<string> FindEmptyTables(ScenarioDatabase db)
     {
         List<string> result = [];
@@ -72,22 +91,10 @@ public sealed class DatabaseTests
     {
         GlobalDatabase db = GlobalDatabaseLoader.Load(GameDataCommon.Path);
 
-        using (Assert.EnterMultipleScope())
-        {
-            foreach (PropertyInfo prop in typeof(GlobalDatabase).GetProperties())
-            {
-                object? val = prop.GetValue(db);
-
-                if (val is IEnumerable enumerable and not string)
-                {
-                    Assert.That(enumerable, Is.Not.Empty);
-                }
-                else
-                {
-                    Assert.That(val, Is.Not.Null);
-                }
-            }
-        }
+        Assert.That(FindEmptyTables(db), Is.EqualTo([
+            "AttackReachCells",
+            "AttackReachCellsByReachId"
+        ]));
     }
 
     [Test]

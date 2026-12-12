@@ -13,7 +13,7 @@ public static partial class Db
         [property: JsonPropertyName("SOURCE")] int Source,
         [property: JsonPropertyName("CLASS")] AttackType Type,
         [property: JsonPropertyName("POWER")] int Power,
-        [property: JsonPropertyName("REACH")] AttackReachType Reach,
+        [property: JsonPropertyName("REACH")] int Reach,
         [property: JsonPropertyName("QTY_HEAL")] int? QuantityHeal,
         [property: JsonPropertyName("QTY_DAM")] int? QuantityDamage,
         [property: JsonPropertyName("LEVEL")] int? Level,

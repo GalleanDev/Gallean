@@ -24,36 +24,78 @@ internal static partial class BattleAttackCalculator
                 return new TargetInfo([], BattleCommandError.TargetIncorrect);
             }
 
-            if (context.Attack.Reach.Area == UnitAttackArea.All)
+            return context.Attack.Reach.Area switch
             {
-                List<BattleAttackTarget> targets = [.. EnumerateSideTargets(context, targetUnit.Side)];
+                UnitAttackArea.All => ResolveAllUnits(target, targetUnit, context),
+                UnitAttackArea.Pattern pattern => ResolvePatternUnits(target, targetUnit, pattern, context)
+            };
+        }
 
-                if (!targets.Contains(target))
-                {
-                    return new TargetInfo([], BattleCommandError.TargetIncorrect);
-                }
+        private static TargetInfo ResolveAllUnits(BattleAttackUnitTarget target, BattleUnit targetUnit, Context context)
+        {
+            List<BattleAttackTarget> targets = [.. EnumerateSideTargets(context, targetUnit.Side)];
 
-                return new TargetInfo(targets, null);
+            if (!targets.Contains(target))
+            {
+                return new TargetInfo([], BattleCommandError.TargetIncorrect);
             }
-            else
-            {
-                UnitAttackTypeInfo attackTypeInfo = context.Attack.Type.GetInfo();
 
-                if (attackTypeInfo.TargetType == UnitAttackTargetType.Enemy)
+            return new TargetInfo(targets, null);
+        }
+
+        private static TargetInfo ResolvePatternUnits(
+            BattleAttackUnitTarget target,
+            BattleUnit targetUnit,
+            UnitAttackArea.Pattern pattern,
+            Context context)
+        {
+            UnitAttackTypeInfo attackTypeInfo = context.Attack.Type.GetInfo();
+
+            if (attackTypeInfo.TargetType == UnitAttackTargetType.Enemy)
+            {
+                if (!ReachCalculator.IsTargetReachable(context.State, context.Attacker, targetUnit, context.Attack))
                 {
-                    if (!ReachCalculator.IsTargetReachable(context.State, context.Attacker, targetUnit, context.Attack))
+                    return new TargetInfo([], BattleCommandError.TargetNotReachable);
+                }
+            }
+
+            List<BattleAttackTarget> targets = [target];
+
+            foreach (BattleAttackTarget cellTarget in EnumeratePatternTargets(context, targetUnit, pattern))
+            {
+                if (!targets.Contains(cellTarget))
+                {
+                    targets.Add(cellTarget);
+                }
+            }
+
+            return new TargetInfo(targets, null);
+        }
+
+        private static IEnumerable<BattleAttackTarget> EnumeratePatternTargets(Context context, BattleUnit targetUnit, UnitAttackArea.Pattern pattern)
+        {
+            UnitGrid<BattleUnit> grid = context.State.GetGrid(targetUnit.Side);
+            GridPosition targetPosition = context.State.GetUnitPosition(targetUnit.Id);
+
+            foreach (UnitAttackAreaCell cell in pattern.Cells)
+            {
+                GridPosition position = new(targetPosition.Line + cell.LineOffset, targetPosition.Flank + cell.FlankOffset);
+
+                if (UnitGrid<BattleUnit>.IsValidPosition(position))
+                {
+                    BattleUnit? unit = grid[position];
+
+                    if (unit is not null && CanTarget(unit, context.Attack))
                     {
-                        return new TargetInfo([], BattleCommandError.TargetNotReachable);
+                        yield return new BattleAttackUnitTarget(unit.Id);
                     }
                 }
-
-                return new TargetInfo([target], null);
             }
         }
 
         private static TargetInfo ResolveTile(BattleAttackTileTarget target, Context context)
         {
-            if (context.Attack.Reach.Area != UnitAttackArea.All)
+            if (context.Attack.Reach.Area is not UnitAttackArea.All)
             {
                 return new TargetInfo([], BattleCommandError.AttackRequiresUnitTarget);
             }
