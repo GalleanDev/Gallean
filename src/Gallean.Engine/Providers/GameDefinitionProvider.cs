@@ -531,7 +531,8 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
                 effect.AttackSource,
                 effect.AttackReach,
                 effect.AttackInfinite,
-                effect.AttackTwice));
+                effect.AttackTwice,
+                effect.AttackClass));
         }
 
         return new UnitModifierConditionalEffects(conditions, CreateUnitModifierEffects(globalDb, items));
@@ -575,6 +576,9 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
             Db.UnitModifierItemType.AttackProtection => true,
             Db.UnitModifierItemType.IgnoreAttackProtection => true,
             Db.UnitModifierItemType.Intimidation => true,
+            Db.UnitModifierItemType.AttackStatusUnits => true,
+            Db.UnitModifierItemType.AttackChancePick => true,
+            Db.UnitModifierItemType.AttackWoundChancePick => true,
             Db.UnitModifierItemType.SummonLevel => true,
             Db.UnitModifierItemType.WeakenSpellResistance => false
         };
@@ -646,6 +650,9 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
             AttackProtectionPercent: 0,
             IgnoresAttackProtection: false,
             CanBeIntimidated: false,
+            AttackStatusUnits: [],
+            AttackChancePickPercent: 0,
+            AttackWoundChancePickPercent: 0,
             SummonLevelBonus: 0,
             WeakenSpellResistancePercent: 0,
             FastRetreat: false,
@@ -691,6 +698,9 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
                 Db.UnitModifierItemType.AttackProtection => effects with { AttackProtectionPercent = effects.AttackProtectionPercent + (item.Percent ?? 0) },
                 Db.UnitModifierItemType.IgnoreAttackProtection => effects with { IgnoresAttackProtection = true },
                 Db.UnitModifierItemType.Intimidation => effects with { CanBeIntimidated = true },
+                Db.UnitModifierItemType.AttackStatusUnits => AddAttackStatusUnits(effects, item),
+                Db.UnitModifierItemType.AttackChancePick => effects with { AttackChancePickPercent = effects.AttackChancePickPercent + (item.Percent ?? 0) },
+                Db.UnitModifierItemType.AttackWoundChancePick => effects with { AttackWoundChancePickPercent = effects.AttackWoundChancePickPercent + (item.Percent ?? 0) },
                 Db.UnitModifierItemType.SummonLevel => effects with { SummonLevelBonus = effects.SummonLevelBonus + (item.Number ?? 0) },
                 Db.UnitModifierItemType.WeakenSpellResistance => effects with { WeakenSpellResistancePercent = effects.WeakenSpellResistancePercent + (item.Percent ?? 0) }
             };
@@ -784,6 +794,18 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
             }
 
             return effects with { AttackReach = ConvertAttackReach(globalDb, item.AttackReach.Value) };
+        }
+
+        static UnitModifierEffects AddAttackStatusUnits(UnitModifierEffects effects, Db.UnitModifierItem item)
+        {
+            if (item.AttackClass is null || item.Percent is null)
+            {
+                throw new InvalidDataException("Unit modifier attack status units are incomplete.");
+            }
+
+            UnitAttackStatusUnits statusUnits = new(ConvertAttackType(item.AttackClass.Value), item.Percent.Value);
+
+            return effects with { AttackStatusUnits = effects.AttackStatusUnits.Add(statusUnits) };
         }
 
         static UnitModifierEffects SetAttackDamageRatio(UnitModifierEffects effects, Db.UnitModifierItem item)

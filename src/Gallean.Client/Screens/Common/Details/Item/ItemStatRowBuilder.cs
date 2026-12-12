@@ -197,6 +197,23 @@ internal static partial class ItemStatRowBuilder
             yield return CreateRow(IconMoniker.Target, Tr("Cannot attack while a large unit stands opposite"));
         }
 
+        foreach (UnitAttackStatusUnits statusUnits in modifier.Effects.AttackStatusUnits)
+        {
+            yield return CreateRow(IconMoniker.Target, UnitModifierFormatter.FormatAttackStatusUnits(statusUnits));
+        }
+
+        if (modifier.Effects.AttackChancePickPercent != 0)
+        {
+            yield return CreateRow(IconMoniker.Target, Tr("{0}% chance of a random extra target", $"{modifier.Effects.AttackChancePickPercent:+0;-0}"));
+        }
+
+        if (modifier.Effects.AttackWoundChancePickPercent != 0)
+        {
+            yield return CreateRow(
+                IconMoniker.Target,
+                Tr("{0}% chance of a random extra target per 1% of hit points lost", $"{modifier.Effects.AttackWoundChancePickPercent:+0;-0}"));
+        }
+
         if (modifier.Effects.SummonLevelBonus != 0)
         {
             yield return CreateRow(IconMoniker.Experience, Tr("{0} to summon level", $"{modifier.Effects.SummonLevelBonus:+0;-0}"));

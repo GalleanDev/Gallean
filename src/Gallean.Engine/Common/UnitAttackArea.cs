@@ -58,4 +58,8 @@ public closed record UnitAttackArea
     public sealed record SlowerUnits(int ChancePercentPerLevel, int MaxLevelChancePercent) : UnitAttackArea;
 
     public sealed record WhenWounded(int HitpointsPercent, UnitAttackArea Area) : UnitAttackArea;
+
+    public sealed record StatusUnits(UnitAttackType Type, int ChancePercent, UnitAttackArea Area) : UnitAttackArea;
+
+    public sealed record ChancePick(int ChancePercent, int WoundChancePercent, UnitAttackArea Area) : UnitAttackArea;
 }

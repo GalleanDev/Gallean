@@ -502,6 +502,9 @@ public sealed class GameDefinitionProviderTests
                 AttackProtectionPercent: 0,
                 IgnoresAttackProtection: false,
                 CanBeIntimidated: false,
+                AttackStatusUnits: [],
+                AttackChancePickPercent: 0,
+                AttackWoundChancePickPercent: 0,
                 SummonLevelBonus: 0,
                 WeakenSpellResistancePercent: 0,
                 FastRetreat: false,
@@ -544,6 +547,9 @@ public sealed class GameDefinitionProviderTests
                 AttackProtectionPercent: 0,
                 IgnoresAttackProtection: false,
                 CanBeIntimidated: false,
+                AttackStatusUnits: [],
+                AttackChancePickPercent: 0,
+                AttackWoundChancePickPercent: 0,
                 SummonLevelBonus: 0,
                 WeakenSpellResistancePercent: 0,
                 FastRetreat: false,
@@ -586,6 +592,9 @@ public sealed class GameDefinitionProviderTests
                 AttackProtectionPercent: 0,
                 IgnoresAttackProtection: false,
                 CanBeIntimidated: false,
+                AttackStatusUnits: [],
+                AttackChancePickPercent: 0,
+                AttackWoundChancePickPercent: 0,
                 SummonLevelBonus: 0,
                 WeakenSpellResistancePercent: 0,
                 FastRetreat: false,
@@ -634,6 +643,9 @@ public sealed class GameDefinitionProviderTests
                 AttackProtectionPercent: 0,
                 IgnoresAttackProtection: false,
                 CanBeIntimidated: false,
+                AttackStatusUnits: [],
+                AttackChancePickPercent: 0,
+                AttackWoundChancePickPercent: 0,
                 SummonLevelBonus: 0,
                 WeakenSpellResistancePercent: 0,
                 FastRetreat: false,
@@ -676,6 +688,9 @@ public sealed class GameDefinitionProviderTests
                 AttackProtectionPercent: 0,
                 IgnoresAttackProtection: false,
                 CanBeIntimidated: false,
+                AttackStatusUnits: [],
+                AttackChancePickPercent: 0,
+                AttackWoundChancePickPercent: 0,
                 SummonLevelBonus: 0,
                 WeakenSpellResistancePercent: 0,
                 FastRetreat: false,
@@ -718,6 +733,9 @@ public sealed class GameDefinitionProviderTests
                 AttackProtectionPercent: 0,
                 IgnoresAttackProtection: false,
                 CanBeIntimidated: false,
+                AttackStatusUnits: [],
+                AttackChancePickPercent: 0,
+                AttackWoundChancePickPercent: 0,
                 SummonLevelBonus: 0,
                 WeakenSpellResistancePercent: 0,
                 FastRetreat: false,
@@ -760,6 +778,9 @@ public sealed class GameDefinitionProviderTests
                 AttackProtectionPercent: 0,
                 IgnoresAttackProtection: false,
                 CanBeIntimidated: false,
+                AttackStatusUnits: [],
+                AttackChancePickPercent: 0,
+                AttackWoundChancePickPercent: 0,
                 SummonLevelBonus: 0,
                 WeakenSpellResistancePercent: 0,
                 FastRetreat: false,
@@ -802,6 +823,9 @@ public sealed class GameDefinitionProviderTests
                 AttackProtectionPercent: 0,
                 IgnoresAttackProtection: false,
                 CanBeIntimidated: false,
+                AttackStatusUnits: [],
+                AttackChancePickPercent: 0,
+                AttackWoundChancePickPercent: 0,
                 SummonLevelBonus: 0,
                 WeakenSpellResistancePercent: 0,
                 FastRetreat: false,
@@ -844,6 +868,9 @@ public sealed class GameDefinitionProviderTests
                 AttackProtectionPercent: 0,
                 IgnoresAttackProtection: false,
                 CanBeIntimidated: false,
+                AttackStatusUnits: [],
+                AttackChancePickPercent: 0,
+                AttackWoundChancePickPercent: 0,
                 SummonLevelBonus: 0,
                 WeakenSpellResistancePercent: 0,
                 FastRetreat: false,
@@ -886,6 +913,9 @@ public sealed class GameDefinitionProviderTests
                 AttackProtectionPercent: 0,
                 IgnoresAttackProtection: false,
                 CanBeIntimidated: false,
+                AttackStatusUnits: [],
+                AttackChancePickPercent: 0,
+                AttackWoundChancePickPercent: 0,
                 SummonLevelBonus: 0,
                 WeakenSpellResistancePercent: 0,
                 FastRetreat: true,
@@ -928,6 +958,9 @@ public sealed class GameDefinitionProviderTests
                 AttackProtectionPercent: 0,
                 IgnoresAttackProtection: false,
                 CanBeIntimidated: false,
+                AttackStatusUnits: [],
+                AttackChancePickPercent: 0,
+                AttackWoundChancePickPercent: 0,
                 SummonLevelBonus: 0,
                 WeakenSpellResistancePercent: 0,
                 FastRetreat: false,
@@ -970,6 +1003,9 @@ public sealed class GameDefinitionProviderTests
                 AttackProtectionPercent: 0,
                 IgnoresAttackProtection: false,
                 CanBeIntimidated: false,
+                AttackStatusUnits: [],
+                AttackChancePickPercent: 0,
+                AttackWoundChancePickPercent: 0,
                 SummonLevelBonus: 0,
                 WeakenSpellResistancePercent: 0,
                 FastRetreat: false,
@@ -1012,6 +1048,9 @@ public sealed class GameDefinitionProviderTests
                 AttackProtectionPercent: 0,
                 IgnoresAttackProtection: false,
                 CanBeIntimidated: false,
+                AttackStatusUnits: [],
+                AttackChancePickPercent: 0,
+                AttackWoundChancePickPercent: 0,
                 SummonLevelBonus: 0,
                 WeakenSpellResistancePercent: 0,
                 FastRetreat: false,
@@ -1054,6 +1093,9 @@ public sealed class GameDefinitionProviderTests
                 AttackProtectionPercent: 0,
                 IgnoresAttackProtection: false,
                 CanBeIntimidated: false,
+                AttackStatusUnits: [],
+                AttackChancePickPercent: 0,
+                AttackWoundChancePickPercent: 0,
                 SummonLevelBonus: 0,
                 WeakenSpellResistancePercent: 0,
                 FastRetreat: false,
@@ -1102,6 +1144,9 @@ public sealed class GameDefinitionProviderTests
                 AttackProtectionPercent: 0,
                 IgnoresAttackProtection: false,
                 CanBeIntimidated: false,
+                AttackStatusUnits: [],
+                AttackChancePickPercent: 0,
+                AttackWoundChancePickPercent: 0,
                 SummonLevelBonus: 0,
                 WeakenSpellResistancePercent: 0,
                 FastRetreat: false,
@@ -1150,6 +1195,9 @@ public sealed class GameDefinitionProviderTests
                 AttackProtectionPercent: 0,
                 IgnoresAttackProtection: false,
                 CanBeIntimidated: false,
+                AttackStatusUnits: [],
+                AttackChancePickPercent: 0,
+                AttackWoundChancePickPercent: 0,
                 SummonLevelBonus: 0,
                 WeakenSpellResistancePercent: 0,
                 FastRetreat: false,
@@ -1198,6 +1246,9 @@ public sealed class GameDefinitionProviderTests
                 AttackProtectionPercent: 0,
                 IgnoresAttackProtection: false,
                 CanBeIntimidated: false,
+                AttackStatusUnits: [],
+                AttackChancePickPercent: 0,
+                AttackWoundChancePickPercent: 0,
                 SummonLevelBonus: 0,
                 WeakenSpellResistancePercent: 0,
                 FastRetreat: false,
@@ -1240,6 +1291,9 @@ public sealed class GameDefinitionProviderTests
                 AttackProtectionPercent: 0,
                 IgnoresAttackProtection: false,
                 CanBeIntimidated: false,
+                AttackStatusUnits: [],
+                AttackChancePickPercent: 0,
+                AttackWoundChancePickPercent: 0,
                 SummonLevelBonus: 0,
                 WeakenSpellResistancePercent: 0,
                 FastRetreat: false,
@@ -1282,6 +1336,9 @@ public sealed class GameDefinitionProviderTests
                 AttackProtectionPercent: 0,
                 IgnoresAttackProtection: false,
                 CanBeIntimidated: false,
+                AttackStatusUnits: [],
+                AttackChancePickPercent: 0,
+                AttackWoundChancePickPercent: 0,
                 SummonLevelBonus: 0,
                 WeakenSpellResistancePercent: 0,
                 FastRetreat: false,
@@ -1937,6 +1994,9 @@ public sealed class GameDefinitionProviderTests
                 AttackProtectionPercent: 0,
                 IgnoresAttackProtection: false,
                 CanBeIntimidated: false,
+                AttackStatusUnits: [],
+                AttackChancePickPercent: 0,
+                AttackWoundChancePickPercent: 0,
                 SummonLevelBonus: 0,
                 WeakenSpellResistancePercent: 0,
                 FastRetreat: false,
@@ -2732,6 +2792,8 @@ public sealed class GameDefinitionProviderTests
                     new Db.UnitModifierConditionalEffect(Db.UnitModifierItemType.AttackProtection, Percent: 25),
                     new Db.UnitModifierConditionalEffect(Db.UnitModifierItemType.IgnoreAttackProtection),
                     new Db.UnitModifierConditionalEffect(Db.UnitModifierItemType.Intimidation),
+                    new Db.UnitModifierConditionalEffect(Db.UnitModifierItemType.AttackChancePick, Percent: 100),
+                    new Db.UnitModifierConditionalEffect(Db.UnitModifierItemType.AttackWoundChancePick, Percent: 3),
                     new Db.UnitModifierConditionalEffect(Db.UnitModifierItemType.SummonLevel, Number: 2)
                 ]),
             new(
@@ -2791,6 +2853,9 @@ public sealed class GameDefinitionProviderTests
                 AttackProtectionPercent: 25,
                 IgnoresAttackProtection: true,
                 CanBeIntimidated: true,
+                AttackStatusUnits: [],
+                AttackChancePickPercent: 100,
+                AttackWoundChancePickPercent: 3,
                 SummonLevelBonus: 2,
                 WeakenSpellResistancePercent: 0,
                 FastRetreat: false,
@@ -2826,6 +2891,9 @@ public sealed class GameDefinitionProviderTests
                 AttackProtectionPercent: 0,
                 IgnoresAttackProtection: false,
                 CanBeIntimidated: false,
+                AttackStatusUnits: [],
+                AttackChancePickPercent: 0,
+                AttackWoundChancePickPercent: 0,
                 SummonLevelBonus: 0,
                 WeakenSpellResistancePercent: 0,
                 FastRetreat: false,
@@ -2865,6 +2933,9 @@ public sealed class GameDefinitionProviderTests
                 AttackProtectionPercent: 0,
                 IgnoresAttackProtection: false,
                 CanBeIntimidated: false,
+                AttackStatusUnits: [],
+                AttackChancePickPercent: 0,
+                AttackWoundChancePickPercent: 0,
                 SummonLevelBonus: 0,
                 WeakenSpellResistancePercent: 0,
                 FastRetreat: false,
@@ -3595,6 +3666,9 @@ public sealed class GameDefinitionProviderTests
                 AttackProtectionPercent: 0,
                 IgnoresAttackProtection: false,
                 CanBeIntimidated: false,
+                AttackStatusUnits: [],
+                AttackChancePickPercent: 0,
+                AttackWoundChancePickPercent: 0,
                 SummonLevelBonus: 0,
                 WeakenSpellResistancePercent: 20,
                 FastRetreat: false,
@@ -3604,5 +3678,39 @@ public sealed class GameDefinitionProviderTests
             ConditionalEffects: [],
             GroupModifiers: [],
             WorldModifiers: [])));
+    }
+
+    [Test]
+    public void UnitModifierAttackStatusUnitsTest()
+    {
+        GlobalDatabase commonDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
+
+        List<Db.UnitModifierConditionalEffects> conditionalEffects =
+        [
+            new(
+                new Db.Id("G000UM9036"),
+                [new Db.UnitModifierCondition(Db.UnitModifierConditionType.Level, Db.UnitModifierComparisonType.GreaterOrEqual, 3)],
+                [
+                    new Db.UnitModifierConditionalEffect(Db.UnitModifierItemType.AttackStatusUnits, Percent: 100, AttackClass: Db.AttackType.Poison),
+                    new Db.UnitModifierConditionalEffect(Db.UnitModifierItemType.AttackStatusUnits, Percent: 50, AttackClass: Db.AttackType.ReduceInitiative)
+                ])
+        ];
+
+        GlobalDatabase globalDb = commonDb with
+        {
+            UnitModifierConditionalEffects = conditionalEffects,
+            UnitModifierConditionalEffectsByBelongsToId = conditionalEffects.ToLookup(entry => entry.BelongsToId)
+        };
+
+        GameDefinitionProvider provider = new(globalDb, modId: null);
+        UnitModifierDefinition modifier = provider.GetUnitModifier(new UnitModifierDefinitionId("G000UM9036"));
+
+        Assert.That(modifier.ConditionalEffects.Select(entry => entry.Effects.AttackStatusUnits), Is.EqualTo(new UnitAttackStatusUnits[][]
+        {
+            [
+                new UnitAttackStatusUnits(UnitAttackType.Poison, 100),
+                new UnitAttackStatusUnits(UnitAttackType.ReduceInitiative, 50)
+            ]
+        }));
     }
 }

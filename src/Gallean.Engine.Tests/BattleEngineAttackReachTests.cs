@@ -1568,4 +1568,216 @@ public sealed class BattleEngineAttackReachTests
             Modifiers: BattleModifiers.None,
             Info: TestHelpers.SimpleBattleInfo())));
     }
+
+    [Test]
+    public void ModifierStatusUnitsTest()
+    {
+        UnitModifierDefinition modifier = TestHelpers.SimpleModifier("modifier") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with { AttackStatusUnits = [new UnitAttackStatusUnits(UnitAttackType.Poison, 100)] }
+        };
+        UnitDefinition attackerDefinition = TestHelpers.SimpleUnitDefinition("hunter", maxHitpoints: 10, initiative: 50, damage: 5) with
+        {
+            Attack = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("hunter"), initiative: 50, damage: 5, accuracy: 100, reach: UnitAttackReach.Any)
+        };
+        UnitDefinition defenderBottomDefinition = TestHelpers.SimpleUnitDefinition("enemy_bottom", maxHitpoints: 10, initiative: 40, damage: 5);
+        UnitDefinition defenderCenterDefinition = TestHelpers.SimpleUnitDefinition("enemy_center", maxHitpoints: 10, initiative: 30, damage: 5);
+        UnitDefinition defenderTopDefinition = TestHelpers.SimpleUnitDefinition("enemy_top", maxHitpoints: 10, initiative: 20, damage: 5);
+
+        BattleUnit attacker = TestHelpers.SimpleBattleUnit(new BattleUnitId(0), null, attackerDefinition.Id, BattleSide.Attacker, hitpoints: 10) with
+        {
+            Modifiers = [UnitModifier.Permanent(modifier.Id)]
+        };
+        BattleUnit defenderBottom = TestHelpers.SimpleBattleUnit(new BattleUnitId(1), null, defenderBottomDefinition.Id, BattleSide.Defender, hitpoints: 10);
+        BattleUnit defenderCenter = TestHelpers.SimpleBattleUnit(new BattleUnitId(2), null, defenderCenterDefinition.Id, BattleSide.Defender, hitpoints: 10) with
+        {
+            StatusEffects = [new BattlePoisonStatusEffect(2, 3)]
+        };
+        BattleUnit defenderTop = TestHelpers.SimpleBattleUnit(new BattleUnitId(3), null, defenderTopDefinition.Id, BattleSide.Defender, hitpoints: 10);
+
+        BattleEngine engine = new TestBattleEngineBuilder()
+            .WithDefinition(attackerDefinition)
+            .WithDefinition(defenderBottomDefinition)
+            .WithDefinition(defenderCenterDefinition)
+            .WithDefinition(defenderTopDefinition)
+            .WithDefinition(modifier)
+            .WithAttacker(attacker, GridPosition.FrontBottom)
+            .WithDefender(defenderBottom, GridPosition.FrontBottom)
+            .WithDefender(defenderCenter, GridPosition.FrontCenter)
+            .WithDefender(defenderTop, GridPosition.FrontTop)
+            .WithRandom(new TestSequenceRandomProvider(1, 1, 1, 1, 1, 1, 1))
+            .Build();
+
+        engine.CheckCommand(new BattleAttackCommand(attacker.Id, new BattleAttackUnitTarget(defenderBottom.Id)), [
+            new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(defenderBottom.Id), [attackerDefinition.Attack.Id]),
+            new BattleUnitAttackedEvent(attacker.Id, defenderBottom.Id, attackerDefinition.Attack.Id),
+            new BattleUnitAttackHitEvent(attacker.Id, defenderBottom.Id, attackerDefinition.Attack.Id, 5),
+            new BattleUnitAttackedEvent(attacker.Id, defenderCenter.Id, attackerDefinition.Attack.Id),
+            new BattleUnitAttackHitEvent(attacker.Id, defenderCenter.Id, attackerDefinition.Attack.Id, 5),
+            new BattleUnitTurnEndingEvent(attacker.Id),
+            new BattleUnitTurnEndedEvent(attacker.Id),
+            new BattleUnitTurnStartedEvent(new BattleUnitTurn(defenderBottom.Id, BattleUnitTurnType.Normal))
+        ]);
+
+        Assert.That(engine.State, Is.EqualTo(new BattleState(
+            AttackerGrid: new UnitGrid<BattleUnit>.Builder()
+                .Place(attacker, GridPosition.FrontBottom, false)
+                .Build(),
+            DefenderGrid: new UnitGrid<BattleUnit>.Builder()
+                .Place(defenderBottom with { Hitpoints = 5 }, GridPosition.FrontBottom, false)
+                .Place(defenderCenter with { Hitpoints = 5 }, GridPosition.FrontCenter, false)
+                .Place(defenderTop, GridPosition.FrontTop, false)
+                .Build(),
+            CurrentUnitTurn: new BattleUnitTurn(defenderBottom.Id, BattleUnitTurnType.Normal),
+            TurnQueue: [new BattleUnitTurn(defenderCenter.Id, BattleUnitTurnType.Normal), new BattleUnitTurn(defenderTop.Id, BattleUnitTurnType.Normal)],
+            WaitingQueue: [],
+            Items: [],
+            CurrentRound: BattleRound.Normal(1),
+            Outcome: null,
+            Modifiers: BattleModifiers.None,
+            Info: TestHelpers.SimpleBattleInfo())));
+    }
+
+    [Test]
+    public void ModifierStatusUnitsChanceTest()
+    {
+        UnitModifierDefinition modifier = TestHelpers.SimpleModifier("modifier") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with { AttackStatusUnits = [new UnitAttackStatusUnits(UnitAttackType.Poison, 50)] }
+        };
+        UnitDefinition attackerDefinition = TestHelpers.SimpleUnitDefinition("hunter", maxHitpoints: 10, initiative: 50, damage: 5) with
+        {
+            Attack = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("hunter"), initiative: 50, damage: 5, accuracy: 100, reach: UnitAttackReach.Any)
+        };
+        UnitDefinition defenderBottomDefinition = TestHelpers.SimpleUnitDefinition("enemy_bottom", maxHitpoints: 10, initiative: 40, damage: 5);
+        UnitDefinition defenderCenterDefinition = TestHelpers.SimpleUnitDefinition("enemy_center", maxHitpoints: 10, initiative: 30, damage: 5);
+        UnitDefinition defenderTopDefinition = TestHelpers.SimpleUnitDefinition("enemy_top", maxHitpoints: 10, initiative: 20, damage: 5);
+
+        BattleUnit attacker = TestHelpers.SimpleBattleUnit(new BattleUnitId(0), null, attackerDefinition.Id, BattleSide.Attacker, hitpoints: 10) with
+        {
+            Modifiers = [UnitModifier.Permanent(modifier.Id)]
+        };
+        BattleUnit defenderBottom = TestHelpers.SimpleBattleUnit(new BattleUnitId(1), null, defenderBottomDefinition.Id, BattleSide.Defender, hitpoints: 10);
+        BattleUnit defenderCenter = TestHelpers.SimpleBattleUnit(new BattleUnitId(2), null, defenderCenterDefinition.Id, BattleSide.Defender, hitpoints: 10) with
+        {
+            StatusEffects = [new BattlePoisonStatusEffect(2, 3)]
+        };
+        BattleUnit defenderTop = TestHelpers.SimpleBattleUnit(new BattleUnitId(3), null, defenderTopDefinition.Id, BattleSide.Defender, hitpoints: 10) with
+        {
+            StatusEffects = [new BattlePoisonStatusEffect(2, 3)]
+        };
+
+        BattleEngine engine = new TestBattleEngineBuilder()
+            .WithDefinition(attackerDefinition)
+            .WithDefinition(defenderBottomDefinition)
+            .WithDefinition(defenderCenterDefinition)
+            .WithDefinition(defenderTopDefinition)
+            .WithDefinition(modifier)
+            .WithAttacker(attacker, GridPosition.FrontBottom)
+            .WithDefender(defenderBottom, GridPosition.FrontBottom)
+            .WithDefender(defenderCenter, GridPosition.FrontCenter)
+            .WithDefender(defenderTop, GridPosition.FrontTop)
+            .WithRandom(new TestSequenceRandomProvider(49, 50, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1))
+            .Build();
+
+        engine.CheckCommand(new BattleAttackCommand(attacker.Id, new BattleAttackUnitTarget(defenderBottom.Id)), [
+            new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(defenderBottom.Id), [attackerDefinition.Attack.Id]),
+            new BattleUnitAttackedEvent(attacker.Id, defenderBottom.Id, attackerDefinition.Attack.Id),
+            new BattleUnitAttackHitEvent(attacker.Id, defenderBottom.Id, attackerDefinition.Attack.Id, 5),
+            new BattleUnitAttackedEvent(attacker.Id, defenderCenter.Id, attackerDefinition.Attack.Id),
+            new BattleUnitAttackHitEvent(attacker.Id, defenderCenter.Id, attackerDefinition.Attack.Id, 5),
+            new BattleUnitTurnEndingEvent(attacker.Id),
+            new BattleUnitTurnEndedEvent(attacker.Id),
+            new BattleUnitTurnStartedEvent(new BattleUnitTurn(defenderBottom.Id, BattleUnitTurnType.Normal))
+        ]);
+
+        Assert.That(engine.State, Is.EqualTo(new BattleState(
+            AttackerGrid: new UnitGrid<BattleUnit>.Builder()
+                .Place(attacker, GridPosition.FrontBottom, false)
+                .Build(),
+            DefenderGrid: new UnitGrid<BattleUnit>.Builder()
+                .Place(defenderBottom with { Hitpoints = 5 }, GridPosition.FrontBottom, false)
+                .Place(defenderCenter with { Hitpoints = 5 }, GridPosition.FrontCenter, false)
+                .Place(defenderTop, GridPosition.FrontTop, false)
+                .Build(),
+            CurrentUnitTurn: new BattleUnitTurn(defenderBottom.Id, BattleUnitTurnType.Normal),
+            TurnQueue: [new BattleUnitTurn(defenderCenter.Id, BattleUnitTurnType.Normal), new BattleUnitTurn(defenderTop.Id, BattleUnitTurnType.Normal)],
+            WaitingQueue: [],
+            Items: [],
+            CurrentRound: BattleRound.Normal(1),
+            Outcome: null,
+            Modifiers: BattleModifiers.None,
+            Info: TestHelpers.SimpleBattleInfo())));
+    }
+
+    [Test]
+    public void ModifierChancePickTest()
+    {
+        UnitModifierDefinition modifier = TestHelpers.SimpleModifier("modifier") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with { AttackChancePickPercent = 100, AttackWoundChancePickPercent = 2 }
+        };
+        UnitDefinition attackerDefinition = TestHelpers.SimpleUnitDefinition("hunter", maxHitpoints: 40, initiative: 50, damage: 5) with
+        {
+            Attack = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("hunter"), initiative: 50, damage: 5, accuracy: 100, reach: UnitAttackReach.Any)
+        };
+        UnitDefinition defenderBottomDefinition = TestHelpers.SimpleUnitDefinition("enemy_bottom", maxHitpoints: 10, initiative: 40, damage: 5);
+        UnitDefinition defenderCenterDefinition = TestHelpers.SimpleUnitDefinition("enemy_center", maxHitpoints: 10, initiative: 30, damage: 5) with
+        {
+            IsLarge = true
+        };
+        UnitDefinition defenderTopDefinition = TestHelpers.SimpleUnitDefinition("enemy_top", maxHitpoints: 10, initiative: 20, damage: 5);
+
+        BattleUnit attacker = TestHelpers.SimpleBattleUnit(new BattleUnitId(0), null, attackerDefinition.Id, BattleSide.Attacker, hitpoints: 30) with
+        {
+            Modifiers = [UnitModifier.Permanent(modifier.Id)]
+        };
+        BattleUnit defenderBottom = TestHelpers.SimpleBattleUnit(new BattleUnitId(1), null, defenderBottomDefinition.Id, BattleSide.Defender, hitpoints: 10);
+        BattleUnit defenderCenter = TestHelpers.SimpleBattleUnit(new BattleUnitId(2), null, defenderCenterDefinition.Id, BattleSide.Defender, hitpoints: 10);
+        BattleUnit defenderTop = TestHelpers.SimpleBattleUnit(new BattleUnitId(3), null, defenderTopDefinition.Id, BattleSide.Defender, hitpoints: 10);
+
+        BattleEngine engine = new TestBattleEngineBuilder()
+            .WithDefinition(attackerDefinition)
+            .WithDefinition(defenderBottomDefinition)
+            .WithDefinition(defenderCenterDefinition)
+            .WithDefinition(defenderTopDefinition)
+            .WithDefinition(modifier)
+            .WithAttacker(attacker, GridPosition.FrontBottom)
+            .WithDefender(defenderBottom, GridPosition.FrontBottom)
+            .WithDefender(defenderCenter, GridPosition.FrontCenter)
+            .WithDefender(defenderTop, GridPosition.FrontTop)
+            .WithRandom(new TestSequenceRandomProvider(49, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1))
+            .Build();
+
+        engine.CheckCommand(new BattleAttackCommand(attacker.Id, new BattleAttackUnitTarget(defenderBottom.Id)), [
+            new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(defenderBottom.Id), [attackerDefinition.Attack.Id]),
+            new BattleUnitAttackedEvent(attacker.Id, defenderBottom.Id, attackerDefinition.Attack.Id),
+            new BattleUnitAttackHitEvent(attacker.Id, defenderBottom.Id, attackerDefinition.Attack.Id, 5),
+            new BattleUnitAttackedEvent(attacker.Id, defenderCenter.Id, attackerDefinition.Attack.Id),
+            new BattleUnitAttackHitEvent(attacker.Id, defenderCenter.Id, attackerDefinition.Attack.Id, 5),
+            new BattleUnitAttackedEvent(attacker.Id, defenderTop.Id, attackerDefinition.Attack.Id),
+            new BattleUnitAttackHitEvent(attacker.Id, defenderTop.Id, attackerDefinition.Attack.Id, 5),
+            new BattleUnitTurnEndingEvent(attacker.Id),
+            new BattleUnitTurnEndedEvent(attacker.Id),
+            new BattleUnitTurnStartedEvent(new BattleUnitTurn(defenderBottom.Id, BattleUnitTurnType.Normal))
+        ]);
+
+        Assert.That(engine.State, Is.EqualTo(new BattleState(
+            AttackerGrid: new UnitGrid<BattleUnit>.Builder()
+                .Place(attacker, GridPosition.FrontBottom, false)
+                .Build(),
+            DefenderGrid: new UnitGrid<BattleUnit>.Builder()
+                .Place(defenderBottom with { Hitpoints = 5 }, GridPosition.FrontBottom, false)
+                .Place(defenderCenter with { Hitpoints = 5 }, GridPosition.FrontCenter, true)
+                .Place(defenderTop with { Hitpoints = 5 }, GridPosition.FrontTop, false)
+                .Build(),
+            CurrentUnitTurn: new BattleUnitTurn(defenderBottom.Id, BattleUnitTurnType.Normal),
+            TurnQueue: [new BattleUnitTurn(defenderCenter.Id, BattleUnitTurnType.Normal), new BattleUnitTurn(defenderTop.Id, BattleUnitTurnType.Normal)],
+            WaitingQueue: [],
+            Items: [],
+            CurrentRound: BattleRound.Normal(1),
+            Outcome: null,
+            Modifiers: BattleModifiers.None,
+            Info: TestHelpers.SimpleBattleInfo())));
+    }
 }

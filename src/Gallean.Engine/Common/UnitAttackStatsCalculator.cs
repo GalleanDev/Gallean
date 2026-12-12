@@ -180,7 +180,37 @@ internal static class UnitAttackStatsCalculator
             reach = modifierEffects.AttackReach ?? reach;
         }
 
-        return reach;
+        if (reach.Area is UnitAttackArea.All)
+        {
+            return reach;
+        }
+        else
+        {
+            return reach with { Area = GetArea(reach.Area, effects) };
+        }
+    }
+
+    private static UnitAttackArea GetArea(UnitAttackArea reachArea, ImmutableArray<UnitModifierEffects> effects)
+    {
+        UnitAttackArea area = reachArea;
+
+        foreach (UnitModifierEffects modifierEffects in effects)
+        {
+            foreach (UnitAttackStatusUnits statusUnits in modifierEffects.AttackStatusUnits)
+            {
+                area = new UnitAttackArea.StatusUnits(statusUnits.Type, statusUnits.ChancePercent, area);
+            }
+        }
+
+        int chancePercent = effects.Sum(modifierEffects => modifierEffects.AttackChancePickPercent);
+        int woundChancePercent = effects.Sum(modifierEffects => modifierEffects.AttackWoundChancePickPercent);
+
+        if (chancePercent > 0 || woundChancePercent > 0)
+        {
+            area = new UnitAttackArea.ChancePick(chancePercent, woundChancePercent, area);
+        }
+
+        return area;
     }
 
     private static bool IsInfinite(UnitAttackDefinition attack, ImmutableArray<UnitModifierEffects> effects)

@@ -135,6 +135,21 @@ internal static class UnitModifierFormatter
             yield return Tr("Cannot attack while a large unit stands opposite");
         }
 
+        foreach (UnitAttackStatusUnits statusUnits in modifier.Effects.AttackStatusUnits)
+        {
+            yield return FormatAttackStatusUnits(statusUnits);
+        }
+
+        if (modifier.Effects.AttackChancePickPercent != 0)
+        {
+            yield return Tr("{0}% chance of a random extra target", $"{modifier.Effects.AttackChancePickPercent:+0;-0}");
+        }
+
+        if (modifier.Effects.AttackWoundChancePickPercent != 0)
+        {
+            yield return Tr("{0}% chance of a random extra target per 1% of hit points lost", $"{modifier.Effects.AttackWoundChancePickPercent:+0;-0}");
+        }
+
         if (modifier.Effects.SummonLevelBonus != 0)
         {
             yield return Tr("{0} to summon level", $"{modifier.Effects.SummonLevelBonus:+0;-0}");
@@ -198,6 +213,20 @@ internal static class UnitModifierFormatter
         else
         {
             return Tr("Attacks once");
+        }
+    }
+
+    public static string FormatAttackStatusUnits(UnitAttackStatusUnits statusUnits)
+    {
+        string type = UnitAttackFormatter.FormatType(statusUnits.Type);
+
+        if (statusUnits.ChancePercent >= 100)
+        {
+            return Tr("Also attacks units affected by {0}", type);
+        }
+        else
+        {
+            return Tr("{0}% chance to also attack each unit affected by {1}", statusUnits.ChancePercent, type);
         }
     }
 

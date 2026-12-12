@@ -35,7 +35,8 @@ internal sealed partial class WorldAiPlanner
                     { Area: UnitAttackArea.All or UnitAttackArea.AllReachable } => UtilityScore.Of(AllReachScore),
                     { Area: UnitAttackArea.Pattern or UnitAttackArea.Block or UnitAttackArea.NearNeighbor or UnitAttackArea.NearPierce } => UtilityScore.Of(AnyReachScore),
                     { Area: UnitAttackArea.RandomPick or UnitAttackArea.SlowerUnits } => UtilityScore.Of(AnyReachScore),
-                    { Area: UnitAttackArea.Pierce or UnitAttackArea.WhenWounded } => UtilityScore.Of(AnyReachScore)
+                    { Area: UnitAttackArea.Pierce or UnitAttackArea.WhenWounded } => UtilityScore.Of(AnyReachScore),
+                    { Area: UnitAttackArea.StatusUnits or UnitAttackArea.ChancePick } => UtilityScore.Of(AnyReachScore)
                 };
             }
 

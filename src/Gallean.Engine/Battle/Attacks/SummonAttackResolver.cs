@@ -148,7 +148,9 @@ internal sealed class SummonAttackResolver : IBattleAttackResolver, IStaticInsta
             UnitAttackArea.Pierce => [targetPosition],
             UnitAttackArea.RandomPick => [targetPosition],
             UnitAttackArea.SlowerUnits => [targetPosition],
-            UnitAttackArea.WhenWounded => [targetPosition]
+            UnitAttackArea.WhenWounded => [targetPosition],
+            UnitAttackArea.StatusUnits => [targetPosition],
+            UnitAttackArea.ChancePick => [targetPosition]
         };
     }
 

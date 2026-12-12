@@ -96,6 +96,12 @@ internal static class UnitModifierIconResolver
         {
             return IconMoniker.Target;
         }
+        else if (!modifier.Effects.AttackStatusUnits.IsEmpty ||
+                 modifier.Effects.AttackChancePickPercent != 0 ||
+                 modifier.Effects.AttackWoundChancePickPercent != 0)
+        {
+            return IconMoniker.Target;
+        }
         else if (modifier.Effects.SummonLevelBonus != 0)
         {
             return IconMoniker.Experience;

@@ -22,6 +22,7 @@ public static partial class Db
         [property: JsonPropertyName("SOURCE")] int? AttackSource = null,
         [property: JsonPropertyName("REACH")] int? AttackReach = null,
         [property: JsonPropertyName("INFINITE")] bool? AttackInfinite = null,
-        [property: JsonPropertyName("ATCK_TWICE")] bool? AttackTwice = null
+        [property: JsonPropertyName("ATCK_TWICE")] bool? AttackTwice = null,
+        [property: JsonPropertyName("CLASS")] AttackType? AttackClass = null
     );
 }

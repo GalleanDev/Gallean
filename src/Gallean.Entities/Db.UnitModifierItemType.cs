@@ -39,6 +39,9 @@ public static partial class Db
         AttackProtection = 33,
         IgnoreAttackProtection = 34,
         Intimidation = 35,
-        WeakenSpellResistance = 36
+        WeakenSpellResistance = 36,
+        AttackStatusUnits = 37,
+        AttackChancePick = 38,
+        AttackWoundChancePick = 39
     }
 }

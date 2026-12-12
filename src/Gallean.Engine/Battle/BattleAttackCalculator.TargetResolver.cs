@@ -181,7 +181,9 @@ internal static partial class BattleAttackCalculator
                 UnitAttackArea.Pierce pierce => GetAreaUnits(pierce.Area, targetUnit, context),
                 UnitAttackArea.RandomPick pick => GetRandomPickUnits(targetUnit, pick, context),
                 UnitAttackArea.SlowerUnits slowerUnits => GetSlowerUnits(targetUnit, slowerUnits, context),
-                UnitAttackArea.WhenWounded whenWounded => GetWhenWoundedUnits(targetUnit, whenWounded, context)
+                UnitAttackArea.WhenWounded whenWounded => GetWhenWoundedUnits(targetUnit, whenWounded, context),
+                UnitAttackArea.StatusUnits statusUnits => GetStatusUnits(targetUnit, statusUnits, context),
+                UnitAttackArea.ChancePick chancePick => GetAreaUnits(chancePick.Area, targetUnit, context)
             };
         }
 
@@ -203,7 +205,9 @@ internal static partial class BattleAttackCalculator
                 UnitAttackArea.Pierce pierce => RollPierceUnitIds(targetUnit, pierce, hitIds, context, random),
                 UnitAttackArea.RandomPick pick => RollRandomPickUnitIds(targetUnit, pick, hitIds, context, random),
                 UnitAttackArea.SlowerUnits slowerUnits => RollSlowerUnitIds(targetUnit, slowerUnits, hitIds, context, random),
-                UnitAttackArea.WhenWounded whenWounded => RollWhenWoundedUnitIds(targetUnit, whenWounded, hitIds, context, random)
+                UnitAttackArea.WhenWounded whenWounded => RollWhenWoundedUnitIds(targetUnit, whenWounded, hitIds, context, random),
+                UnitAttackArea.StatusUnits statusUnits => RollStatusUnitIds(targetUnit, statusUnits, hitIds, context, random),
+                UnitAttackArea.ChancePick chancePick => RollChancePickUnitIds(targetUnit, chancePick, hitIds, context, random)
             };
         }
 
@@ -590,6 +594,138 @@ internal static partial class BattleAttackCalculator
             UnitStats stats = context.Engine.UnitStats.GetBattleUnitStats(context.State, context.Attacker.Id);
 
             return context.Attacker.Hitpoints * PercentMax < whenWounded.HitpointsPercent * stats.MaxHitpoints;
+        }
+
+        private static IReadOnlyList<BattleUnit> GetStatusUnits(BattleUnit targetUnit, UnitAttackArea.StatusUnits statusUnits, Context context)
+        {
+            List<BattleUnit> units = [.. GetAreaUnits(statusUnits.Area, targetUnit, context)];
+
+            if (statusUnits.ChancePercent >= PercentMax)
+            {
+                foreach (BattleUnit unit in EnumerateSideUnits(context, targetUnit.Side))
+                {
+                    if (!units.Contains(unit) && HasStatus(unit, statusUnits.Type))
+                    {
+                        units.Add(unit);
+                    }
+                }
+            }
+
+            return units;
+        }
+
+        private static ImmutableArray<BattleUnitId> RollStatusUnitIds(
+            BattleUnit targetUnit,
+            UnitAttackArea.StatusUnits statusUnits,
+            IReadOnlyList<BattleUnitId> hitIds,
+            Context context,
+            IRandomProvider random)
+        {
+            List<BattleUnitId> result = [.. RollAreaUnitIds(statusUnits.Area, targetUnit, hitIds, context, random)];
+
+            foreach (BattleUnit unit in EnumerateSideUnits(context, targetUnit.Side))
+            {
+                if (!hitIds.Contains(unit.Id) &&
+                    !result.Contains(unit.Id) &&
+                    HasStatus(unit, statusUnits.Type) &&
+                    random.Next(PercentMax) < statusUnits.ChancePercent)
+                {
+                    result.Add(unit.Id);
+                }
+            }
+
+            return [.. result];
+        }
+
+        private static bool HasStatus(BattleUnit unit, UnitAttackType type)
+        {
+            return type switch
+            {
+                UnitAttackType.Damage => false,
+                UnitAttackType.DrainLife => false,
+                UnitAttackType.Paralyze => unit.HasStatusEffect<BattleParalyzeStatusEffect>(),
+                UnitAttackType.Heal => false,
+                UnitAttackType.Fear => unit.HasStatusEffect<BattleRetreatStatusEffect>(),
+                UnitAttackType.IncreaseDamage => unit.HasStatusEffect<BattleIncreaseDamageStatusEffect>(),
+                UnitAttackType.Petrify => unit.HasStatusEffect<BattlePetrifyStatusEffect>(),
+                UnitAttackType.ReduceDamage => unit.HasStatusEffect<BattleReduceDamageStatusEffect>(),
+                UnitAttackType.ReduceInitiative => unit.HasStatusEffect<BattleReduceInitiativeStatusEffect>(),
+                UnitAttackType.Poison => unit.HasStatusEffect<BattlePoisonStatusEffect>(),
+                UnitAttackType.Frostbite => unit.HasStatusEffect<BattleFrostbiteStatusEffect>(),
+                UnitAttackType.Revive => false,
+                UnitAttackType.DrainLifeOverflow => false,
+                UnitAttackType.Cure => false,
+                UnitAttackType.Summon => false,
+                UnitAttackType.ReduceLevel => false,
+                UnitAttackType.GiveAdditionalAttack => false,
+                UnitAttackType.Doppelganger => false,
+                UnitAttackType.TransformSelf => false,
+                UnitAttackType.TransformEnemy => false,
+                UnitAttackType.Blister => unit.HasStatusEffect<BattleBlisterStatusEffect>(),
+                UnitAttackType.GiveProtection => false,
+                UnitAttackType.ReduceArmor => unit.HasStatusEffect<BattleShatterArmorStatusEffect>()
+            };
+        }
+
+        private static ImmutableArray<BattleUnitId> RollChancePickUnitIds(
+            BattleUnit targetUnit,
+            UnitAttackArea.ChancePick chancePick,
+            IReadOnlyList<BattleUnitId> hitIds,
+            Context context,
+            IRandomProvider random)
+        {
+            ImmutableArray<BattleUnitId> areaIds = RollAreaUnitIds(chancePick.Area, targetUnit, hitIds, context, random);
+            UnitStats stats = context.Engine.UnitStats.GetBattleUnitStats(context.State, context.Attacker.Id);
+            int lostHitpoints = Math.Max(0, stats.MaxHitpoints - context.Attacker.Hitpoints);
+            int chancePercent = chancePick.ChancePercent + (chancePick.WoundChancePercent * lostHitpoints * PercentMax / stats.MaxHitpoints);
+            int count = chancePercent / PercentMax;
+            int remainingPercent = chancePercent % PercentMax;
+
+            if (remainingPercent > 0 && random.Next(PercentMax) < remainingPercent)
+            {
+                count++;
+            }
+
+            List<BattleUnitId> result = [.. areaIds];
+            bool hasPool = true;
+
+            for (int index = 0; index < count && hasPool; index++)
+            {
+                IReadOnlyList<BattleUnit> pool = GetChancePickPool(targetUnit.Side, [.. hitIds, .. result], context);
+
+                if (pool.Count > 0)
+                {
+                    BattleUnit unit = pool[random.Next(pool.Count)];
+
+                    result.Add(unit.Id);
+                }
+                else
+                {
+                    hasPool = false;
+                }
+            }
+
+            return [.. result];
+        }
+
+        private static IReadOnlyList<BattleUnit> GetChancePickPool(BattleSide side, IReadOnlyList<BattleUnitId> hitIds, Context context)
+        {
+            List<BattleUnit> pool = [];
+
+            for (int flank = 0; flank < GridPosition.FlankCount; flank++)
+            {
+                for (int line = 0; line < GridPosition.LineCount; line++)
+                {
+                    BattleUnit? unit = GetPositionUnit(side, new GridPosition(line, flank), context);
+
+                    if (unit is not null && !hitIds.Contains(unit.Id))
+                    {
+                        pool.Add(unit);
+                    }
+                }
+            }
+
+            return pool;
         }
 
         private static IReadOnlyList<BattleUnit> GetLineUnits(BattleSide side, int line, Context context)
