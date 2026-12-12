@@ -428,7 +428,8 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
                 throw new InvalidDataException($"Unit modifier conditional effect '{effect.Type}' is not supported.");
             }
 
-            if (effect.Type is Db.UnitModifierItemType.Hitpoints && conditions.Any(condition => condition is UnitModifierCondition.HitpointsPercent or UnitModifierCondition.Hitpoints))
+            if (effect.Type is Db.UnitModifierItemType.Hitpoints &&
+                conditions.Any(condition => condition is UnitModifierCondition.HitpointsPercent or UnitModifierCondition.Hitpoints))
             {
                 throw new InvalidDataException("Unit modifier conditional effect is invalid.");
             }
