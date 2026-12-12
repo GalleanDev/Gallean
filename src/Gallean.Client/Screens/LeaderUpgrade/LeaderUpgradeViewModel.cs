@@ -154,12 +154,15 @@ internal sealed partial class LeaderUpgradeViewModel : AbstractGameScreenViewMod
                 unavailableReason = null;
             }
 
+            GlobalText name = GameModel.Texts.GetGlobalText(definition.NameTextId);
+            GlobalText description = GameModel.Texts.GetGlobalText(definition.DescriptionTextId);
+
             result.Add(new LeaderUpgradeItemViewModel(
                 this,
                 definition.ModifierId,
                 UnitModifierIconResolver.Resolve(GameModel.Definitions.GetUnitModifier(definition.ModifierId)),
-                GameModel.Texts.GetGlobalText(definition.NameTextId).Text,
-                GameModel.Texts.GetGlobalText(definition.DescriptionTextId).Text,
+                GlobalTextFormatter.Format(name),
+                GlobalTextFormatter.Format(description),
                 definition == recommendedUpgrade,
                 unavailableReason));
         }

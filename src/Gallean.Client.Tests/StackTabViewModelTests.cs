@@ -880,7 +880,7 @@ public sealed class StackTabViewModelTests
                 new UnitDetailsViewModel(
                     new AssetSpriteKey.UnitEventPortrait(new ScenarioEventPortraitId("leader")) { ModId = null },
                     "name",
-                    "description",
+                    TextSpans.FromText("description"),
                     1,
                     100,
                     100,
@@ -994,7 +994,7 @@ public sealed class StackTabViewModelTests
             new UnitDetailsViewModel(
                 new AssetSpriteKey.UnitEventPortrait(new ScenarioEventPortraitId("leader")) { ModId = null },
                 "name",
-                "description",
+                TextSpans.FromText("description"),
                 1,
                 100,
                 100,
@@ -1278,7 +1278,7 @@ public sealed class StackTabViewModelTests
             Assert.That(leaderDetails, Is.EqualTo(new UnitDetailsViewModel(
                 new AssetSpriteKey.UnitEventPortrait(ScenarioEventPortraitId.Unit(leaderDefinition.Id)) { ModId = null },
                 "name",
-                "description",
+                TextSpans.FromText("description"),
                 1,
                 100,
                 100,
@@ -1311,7 +1311,7 @@ public sealed class StackTabViewModelTests
             Assert.That(soldierDetails, Is.EqualTo(new UnitDetailsViewModel(
                 new AssetSpriteKey.UnitEventPortrait(ScenarioEventPortraitId.Unit(soldierDefinition.Id)) { ModId = null },
                 "name",
-                "description",
+                TextSpans.FromText("description"),
                 1,
                 35,
                 35,
@@ -1447,7 +1447,7 @@ public sealed class StackTabViewModelTests
 
         LeaderUpgradeViewModel upgrades = Assert.IsOfType<LeaderUpgradeViewModel>(gameViewModel.TopScreen);
 
-        Assert.That(upgrades.Options.Select(option => (option.Name, option.Description, option.Status.UnavailableReason)), Is.EqualTo<(string, string, string?)[]>([
+        Assert.That(upgrades.Options.Select(option => (option.Name.Text, option.Description.Text, option.Status.UnavailableReason)), Is.EqualTo<(string, string, string?)[]>([
             ("banner-name", "banner-description", null)
         ]));
 
@@ -1455,7 +1455,7 @@ public sealed class StackTabViewModelTests
 
         upgrades.Options[0].SelectCommand.Execute(null);
 
-        Assert.That(upgrades.Options.Select(option => (option.Name, option.IsSelected)), Is.EqualTo([
+        Assert.That(upgrades.Options.Select(option => (option.Name.Text, option.IsSelected)), Is.EqualTo([
             ("banner-name", true)
         ]));
         Assert.That(session.World.State.Stacks[stack.Id], Is.EqualTo(stack));
@@ -1692,7 +1692,7 @@ public sealed class StackTabViewModelTests
             "name"
         ]));
 
-        Assert.That(screen.Equipment.Slots.Select(slot => slot.Details?.Name), Is.EqualTo([
+        Assert.That(screen.Equipment.Slots.Select(slot => slot.Details?.Name.Text), Is.EqualTo([
             null,
             null,
             "Talisman of Fire (1)",
@@ -2300,7 +2300,7 @@ public sealed class StackTabViewModelTests
         Assert.That(summonDetails, Is.EqualTo(new UnitDetailsViewModel(
             new AssetSpriteKey.UnitEventPortrait(ScenarioEventPortraitId.Unit(summonDefinition.Id)) { ModId = null },
             "name",
-            "description",
+            TextSpans.FromText("description"),
             1,
             35,
             35,
@@ -2481,7 +2481,7 @@ public sealed class StackTabViewModelTests
         Assert.That(leaderDetails, Is.EqualTo(new UnitDetailsViewModel(
             new AssetSpriteKey.UnitEventPortrait(ScenarioEventPortraitId.Unit(leaderDefinition.Id)) { ModId = null },
             "name",
-            "description",
+            TextSpans.FromText("description"),
             1,
             120,
             120,
@@ -2573,7 +2573,7 @@ public sealed class StackTabViewModelTests
         Assert.That(leaderDetails, Is.EqualTo(new UnitDetailsViewModel(
             new AssetSpriteKey.UnitEventPortrait(ScenarioEventPortraitId.Unit(leaderDefinition.Id)) { ModId = null },
             "name",
-            "description",
+            TextSpans.FromText("description"),
             1,
             100,
             100,
@@ -2651,7 +2651,7 @@ public sealed class StackTabViewModelTests
         Assert.That(leaderDetails, Is.EqualTo(new UnitDetailsViewModel(
             new AssetSpriteKey.UnitEventPortrait(ScenarioEventPortraitId.Unit(leaderDefinition.Id)) { ModId = null },
             "name",
-            "description",
+            TextSpans.FromText("description"),
             1,
             100,
             100,
@@ -2736,7 +2736,7 @@ public sealed class StackTabViewModelTests
         Assert.That(leaderDetails, Is.EqualTo(new UnitDetailsViewModel(
             new AssetSpriteKey.UnitEventPortrait(ScenarioEventPortraitId.Unit(leaderDefinition.Id)) { ModId = null },
             "name",
-            "description",
+            TextSpans.FromText("description"),
             1,
             100,
             100,
@@ -2866,7 +2866,7 @@ public sealed class StackTabViewModelTests
         Assert.That(leaderDetails, Is.EqualTo(new UnitDetailsViewModel(
             new AssetSpriteKey.UnitEventPortrait(ScenarioEventPortraitId.Unit(leaderDefinition.Id)) { ModId = null },
             "name",
-            "description",
+            TextSpans.FromText("description"),
             1,
             100,
             100,
@@ -3052,9 +3052,9 @@ public sealed class StackTabViewModelTests
             Assert.That(FindEquipmentSlot(screen, LeaderEquipmentSlot.Battle2).Details, Is.Null);
             Assert.That(weaponDetails, Is.EqualTo(new ItemDetailsViewModel(
                 new AssetSpriteKey.ItemIcon(new AssetSpriteKey.ItemIconSource.Item(weapon.Id)) { ModId = null },
-                "name",
+                TextSpans.FromText("name"),
                 "Weapon",
-                "desc",
+                TextSpans.FromText("desc"),
                 Attack: null,
                 Summons: [],
                 [new StatRowViewModel(IconMoniker.Damage, "Damage", new StatValueViewModel(TextSpans.FromText("+20"), 0), null, null)],
@@ -3063,9 +3063,9 @@ public sealed class StackTabViewModelTests
                 new ResourceSetViewModel(WorldResourceSet.Empty with { Gold = 150 }, ResourceSetProjection.All))));
             Assert.That(talismanDetails, Is.EqualTo(new ItemDetailsViewModel(
                 new AssetSpriteKey.ItemIcon(new AssetSpriteKey.ItemIconSource.Item(talisman.Id)) { ModId = null },
-                "Talisman of Fire (2)",
+                new TextSpans([new TextSpan("Talisman of Fire", TextStyle.None), new TextSpan(" (2)", TextStyle.None)]),
                 "Talisman",
-                "desc",
+                TextSpans.FromText("desc"),
                 new ItemAttackViewModel("25", new UnitAttackViewModel("Damage", new UnitAttackSourceViewModel(IconMoniker.AttackSourceFire, "Fire", Theme.AttackSource.FireColor), false, null, null)),
                 Summons: [],
                 [
@@ -3150,9 +3150,9 @@ public sealed class StackTabViewModelTests
         {
             Assert.That(details, Is.EqualTo(new ItemDetailsViewModel(
                 new AssetSpriteKey.ItemIcon(new AssetSpriteKey.ItemIconSource.Item(staff.Id)) { ModId = null },
-                "Staff of Thunder",
+                TextSpans.FromText("Staff of Thunder"),
                 "Staff",
-                "desc",
+                TextSpans.FromText("desc"),
                 Attack: null,
                 Summons: [],
                 [],
@@ -3239,9 +3239,9 @@ public sealed class StackTabViewModelTests
 
         Assert.That(details, Is.EqualTo(new ItemDetailsViewModel(
             new AssetSpriteKey.ItemIcon(new AssetSpriteKey.ItemIconSource.Item(orb.Id)) { ModId = null },
-            "Squire Orb",
+            TextSpans.FromText("Squire Orb"),
             "Orb",
-            "desc",
+            TextSpans.FromText("desc"),
             Attack: null,
             [
                 new SummonViewModel(
@@ -3334,9 +3334,9 @@ public sealed class StackTabViewModelTests
 
         Assert.That(details, Is.EqualTo(new ItemDetailsViewModel(
             new AssetSpriteKey.ItemIcon(new AssetSpriteKey.ItemIconSource.Scroll(WorldRace.Human)) { ModId = null },
-            "Hound Scroll",
+            TextSpans.FromText("Hound Scroll"),
             "Scroll",
-            "desc",
+            TextSpans.FromText("desc"),
             Attack: null,
             [
                 new SummonViewModel(
@@ -3415,7 +3415,7 @@ public sealed class StackTabViewModelTests
         Assert.That(leaderDetails, Is.EqualTo(new UnitDetailsViewModel(
             new AssetSpriteKey.UnitEventPortrait(ScenarioEventPortraitId.Unit(leaderDefinition.Id)) { ModId = null },
             "name",
-            "description",
+            TextSpans.FromText("description"),
             1,
             120,
             120,
@@ -3514,7 +3514,7 @@ public sealed class StackTabViewModelTests
         Assert.That(summonerDetails, Is.EqualTo(new UnitDetailsViewModel(
             new AssetSpriteKey.UnitEventPortrait(ScenarioEventPortraitId.Unit(summonerDefinition.Id)) { ModId = null },
             "name",
-            "description",
+            TextSpans.FromText("description"),
             1,
             35,
             35,
@@ -3628,7 +3628,7 @@ public sealed class StackTabViewModelTests
         Assert.That(transformerDetails, Is.EqualTo(new UnitDetailsViewModel(
             new AssetSpriteKey.UnitEventPortrait(ScenarioEventPortraitId.Unit(transformerDefinition.Id)) { ModId = null },
             "name",
-            "description",
+            TextSpans.FromText("description"),
             1,
             80,
             80,
@@ -3747,7 +3747,7 @@ public sealed class StackTabViewModelTests
         Assert.That(transformerDetails, Is.EqualTo(new UnitDetailsViewModel(
             new AssetSpriteKey.UnitEventPortrait(ScenarioEventPortraitId.Unit(transformerDefinition.Id)) { ModId = null },
             "name",
-            "description",
+            TextSpans.FromText("description"),
             1,
             80,
             80,
@@ -3882,7 +3882,7 @@ public sealed class StackTabViewModelTests
             Assert.That(squireDetails, Is.EqualTo(new UnitDetailsViewModel(
                 new AssetSpriteKey.UnitEventPortrait(ScenarioEventPortraitId.Unit(squireDefinition.Id)) { ModId = null },
                 "name",
-                "description",
+                TextSpans.FromText("description"),
                 1,
                 35,
                 35,
@@ -4048,7 +4048,7 @@ public sealed class StackTabViewModelTests
         Assert.That(wardedDetails, Is.EqualTo(new UnitDetailsViewModel(
             new AssetSpriteKey.UnitEventPortrait(ScenarioEventPortraitId.Unit(wardedDefinition.Id)) { ModId = null },
             "name",
-            "description",
+            TextSpans.FromText("description"),
             1,
             35,
             35,
@@ -4233,7 +4233,7 @@ public sealed class StackTabViewModelTests
             new UnitDetailsViewModel(
                 new AssetSpriteKey.UnitEventPortrait(new ScenarioEventPortraitId("leader")) { ModId = null },
                 "name",
-                "description",
+                TextSpans.FromText("description"),
                 1,
                 100,
                 100,
@@ -4724,7 +4724,7 @@ public sealed class StackTabViewModelTests
         Assert.That(boosterDetails, Is.EqualTo(new UnitDetailsViewModel(
             new AssetSpriteKey.UnitEventPortrait(ScenarioEventPortraitId.Unit(boosterDefinition.Id)) { ModId = null },
             "name",
-            "description",
+            TextSpans.FromText("description"),
             1,
             50,
             50,
@@ -4810,7 +4810,7 @@ public sealed class StackTabViewModelTests
         Assert.That(leaderDetails, Is.EqualTo(new UnitDetailsViewModel(
             new AssetSpriteKey.UnitEventPortrait(ScenarioEventPortraitId.Unit(leaderDefinition.Id)) { ModId = null },
             "name",
-            "description",
+            TextSpans.FromText("description"),
             1,
             100,
             100,
@@ -4912,7 +4912,7 @@ public sealed class StackTabViewModelTests
         Assert.That(savageDetails, Is.EqualTo(new UnitDetailsViewModel(
             new AssetSpriteKey.UnitEventPortrait(ScenarioEventPortraitId.Unit(savageDefinition.Id)) { ModId = null },
             "name",
-            "description",
+            TextSpans.FromText("description"),
             1,
             210,
             210,
@@ -5258,7 +5258,7 @@ public sealed class StackTabViewModelTests
             new UnitDetailsViewModel(
                 new AssetSpriteKey.UnitEventPortrait(new ScenarioEventPortraitId("leader")) { ModId = null },
                 "name",
-                "description",
+                TextSpans.FromText("description"),
                 1,
                 100,
                 100,
@@ -5352,9 +5352,9 @@ public sealed class StackTabViewModelTests
 
         Assert.That(screen.Inventory.Items[0].Details, Is.EqualTo(new ItemDetailsViewModel(
             new AssetSpriteKey.ItemIcon(new AssetSpriteKey.ItemIconSource.Item(crystal.Id)) { ModId = null },
-            "Soul Crystal",
+            TextSpans.FromText("Soul Crystal"),
             "Weapon",
-            "desc",
+            TextSpans.FromText("desc"),
             new ItemAttackViewModel(null, new UnitAttackViewModel("Paralyze", new UnitAttackSourceViewModel(IconMoniker.AttackSourceMind, "Mind", Theme.AttackSource.MindColor), false, null, null)),
             Summons: [],
             [
@@ -5897,7 +5897,7 @@ public sealed class StackTabViewModelTests
         Assert.That(giantDetails, Is.EqualTo(new UnitDetailsViewModel(
             new AssetSpriteKey.UnitEventPortrait(ScenarioEventPortraitId.Unit(giantDefinition.Id)) { ModId = null },
             "name",
-            "description",
+            TextSpans.FromText("description"),
             1,
             400,
             400,
@@ -5982,7 +5982,7 @@ public sealed class StackTabViewModelTests
         Assert.That(leaderDetails, Is.EqualTo(new UnitDetailsViewModel(
             new AssetSpriteKey.UnitEventPortrait(ScenarioEventPortraitId.Unit(leaderDefinition.Id)) { ModId = null },
             "name",
-            "description",
+            TextSpans.FromText("description"),
             1,
             100,
             100,
@@ -6071,7 +6071,7 @@ public sealed class StackTabViewModelTests
         Assert.That(leaderDetails, Is.EqualTo(new UnitDetailsViewModel(
             new AssetSpriteKey.UnitEventPortrait(ScenarioEventPortraitId.Unit(leaderDefinition.Id)) { ModId = null },
             "name",
-            "description",
+            TextSpans.FromText("description"),
             1,
             100,
             100,

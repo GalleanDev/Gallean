@@ -75,6 +75,13 @@
   <SolidColorBrush x:Key="ScenarioDialogSmokeBrush" Color="{x:Static local:Theme+ScenarioDialog.SmokeColor}" />
   <SolidColorBrush x:Key="ScenarioTextCharacterBrush" Color="{x:Static local:Theme+ScenarioText.CharacterColor}" />
   <SolidColorBrush x:Key="ScenarioTextObjectBrush" Color="{x:Static local:Theme+ScenarioText.ObjectColor}" />
+  <SolidColorBrush x:Key="GameTextRedBrush" Color="{x:Static local:Theme+GameText.RedColor}" />
+  <SolidColorBrush x:Key="GameTextOrangeBrush" Color="{x:Static local:Theme+GameText.OrangeColor}" />
+  <SolidColorBrush x:Key="GameTextYellowBrush" Color="{x:Static local:Theme+GameText.YellowColor}" />
+  <SolidColorBrush x:Key="GameTextGreenBrush" Color="{x:Static local:Theme+GameText.GreenColor}" />
+  <SolidColorBrush x:Key="GameTextTealBrush" Color="{x:Static local:Theme+GameText.TealColor}" />
+  <SolidColorBrush x:Key="GameTextBlueBrush" Color="{x:Static local:Theme+GameText.BlueColor}" />
+  <SolidColorBrush x:Key="GameTextPurpleBrush" Color="{x:Static local:Theme+GameText.PurpleColor}" />
   <LinearGradientBrush x:Key="ScenarioDialogBandGradientBrush" StartPoint="0%,50%" EndPoint="100%,50%">
     <GradientStop Offset="0" Color="{x:Static local:Theme+ScenarioDialog.BandFadeColor}" />
     <GradientStop Offset="0.14" Color="{x:Static local:Theme+ScenarioDialog.BandColor}" />

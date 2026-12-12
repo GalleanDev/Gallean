@@ -140,14 +140,14 @@ public sealed class GameTextProvider : IGameTextProvider
         {
             GlobalTextId id = new(text.TextId);
 
-            result.Add(id, new GlobalText(id, NormalizeGlobalText(text.Text), text.Verified, text.Context));
+            result.Add(id, new GlobalText(id, DecodeGlobalText(text.Text), text.Verified, text.Context));
         }
 
         foreach (Db.TextInterface text in globalDb.TextInterfaces.Values)
         {
             GlobalTextId id = new(text.TextId);
 
-            result.Add(id, new GlobalText(id, NormalizeGlobalText(text.Text), text.Verified, text.Context));
+            result.Add(id, new GlobalText(id, DecodeGlobalText(text.Text), text.Verified, text.Context));
         }
 
         foreach (Db.TextGlobal text in languageTexts)
@@ -156,22 +156,22 @@ public sealed class GameTextProvider : IGameTextProvider
             {
                 GlobalTextId id = new(text.TextId);
 
-                result[id] = new GlobalText(id, NormalizeGlobalText(text.Text), text.Verified, text.Context);
+                result[id] = new GlobalText(id, DecodeGlobalText(text.Text), text.Verified, text.Context);
             }
         }
 
         return result.ToImmutable();
     }
 
-    private static string NormalizeGlobalText(string? text)
+    private static ImmutableArray<GameTextRun> DecodeGlobalText(string? text)
     {
         if (text is not null)
         {
-            return text.Replace("\\n", "\n");
+            return GameTextMarkupDecoder.Decode(text);
         }
         else
         {
-            return string.Empty;
+            return [];
         }
     }
 

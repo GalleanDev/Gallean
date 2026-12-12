@@ -101,7 +101,7 @@ public sealed class BuildingTabViewModelTests
                 rows.Add($"details: {unit.Name}");
                 break;
             case BuildingDetailsViewModel building:
-                rows.Add($"details: {building.Name} | {building.IconKey} | {building.Description}");
+                rows.Add($"details: {building.Name} | {building.IconKey} | {building.Description.Text}");
                 break;
         }
 
@@ -639,7 +639,7 @@ public sealed class BuildingTabViewModelTests
             new CapitalSceneLayerViewModel(
                 SpriteKey: null,
                 AnimationKey: new AssetAnimationKey.CapitalBuilding(towerId) { ModId = null },
-                Building: new CapitalBuildingViewModel(new AssetSpriteKey.BuildingIcon(towerId) { ModId = null }, "Tower", "description", []),
+                Building: new CapitalBuildingViewModel(new AssetSpriteKey.BuildingIcon(towerId) { ModId = null }, "Tower", TextSpans.FromText("description"), []),
                 IsConstructed: true),
             new CapitalSceneLayerViewModel(
                 new AssetSpriteKey.CapitalBackground(WorldRace.Human, 2) { ModId = null },
@@ -654,7 +654,7 @@ public sealed class BuildingTabViewModelTests
             new CapitalSceneLayerViewModel(
                 SpriteKey: null,
                 AnimationKey: new AssetAnimationKey.CapitalBuilding(hallId) { ModId = null },
-                Building: new CapitalBuildingViewModel(new AssetSpriteKey.BuildingIcon(hallId) { ModId = null }, "Hall", "description", []),
+                Building: new CapitalBuildingViewModel(new AssetSpriteKey.BuildingIcon(hallId) { ModId = null }, "Hall", TextSpans.FromText("description"), []),
                 IsConstructed: false)
         ]));
 
@@ -679,7 +679,7 @@ public sealed class BuildingTabViewModelTests
             new CapitalSceneLayerViewModel(
                 SpriteKey: null,
                 AnimationKey: new AssetAnimationKey.CapitalBuilding(towerId) { ModId = null },
-                Building: new CapitalBuildingViewModel(new AssetSpriteKey.BuildingIcon(towerId) { ModId = null }, "Tower", "description", []),
+                Building: new CapitalBuildingViewModel(new AssetSpriteKey.BuildingIcon(towerId) { ModId = null }, "Tower", TextSpans.FromText("description"), []),
                 IsConstructed: false),
             new CapitalSceneLayerViewModel(
                 new AssetSpriteKey.CapitalBackground(WorldRace.Human, 2) { ModId = null },
@@ -694,7 +694,7 @@ public sealed class BuildingTabViewModelTests
             new CapitalSceneLayerViewModel(
                 SpriteKey: null,
                 AnimationKey: new AssetAnimationKey.CapitalBuilding(hallId) { ModId = null },
-                Building: new CapitalBuildingViewModel(new AssetSpriteKey.BuildingIcon(hallId) { ModId = null }, "Hall", "description", []),
+                Building: new CapitalBuildingViewModel(new AssetSpriteKey.BuildingIcon(hallId) { ModId = null }, "Hall", TextSpans.FromText("description"), []),
                 IsConstructed: false)
         ]));
 
@@ -725,7 +725,7 @@ public sealed class BuildingTabViewModelTests
             new CapitalSceneLayerViewModel(
                 SpriteKey: null,
                 AnimationKey: new AssetAnimationKey.CapitalBuilding(towerId) { ModId = null },
-                Building: new CapitalBuildingViewModel(new AssetSpriteKey.BuildingIcon(towerId) { ModId = null }, "Tower", "description", []),
+                Building: new CapitalBuildingViewModel(new AssetSpriteKey.BuildingIcon(towerId) { ModId = null }, "Tower", TextSpans.FromText("description"), []),
                 IsConstructed: false),
             new CapitalSceneLayerViewModel(
                 new AssetSpriteKey.CapitalBackground(WorldRace.Human, 2) { ModId = null },
@@ -740,7 +740,7 @@ public sealed class BuildingTabViewModelTests
             new CapitalSceneLayerViewModel(
                 SpriteKey: null,
                 AnimationKey: new AssetAnimationKey.CapitalBuilding(hallId) { ModId = null },
-                Building: new CapitalBuildingViewModel(new AssetSpriteKey.BuildingIcon(hallId) { ModId = null }, "Hall", "description", []),
+                Building: new CapitalBuildingViewModel(new AssetSpriteKey.BuildingIcon(hallId) { ModId = null }, "Hall", TextSpans.FromText("description"), []),
                 IsConstructed: false)
         ]));
     }

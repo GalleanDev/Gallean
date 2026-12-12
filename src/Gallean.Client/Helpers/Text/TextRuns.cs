@@ -51,6 +51,41 @@ internal sealed partial class TextRuns : AvaloniaObject
                 run.Classes.Add("italic");
             }
 
+            if (span.Style.HasFlag(TextStyle.Red))
+            {
+                run.Classes.Add("red");
+            }
+
+            if (span.Style.HasFlag(TextStyle.Orange))
+            {
+                run.Classes.Add("orange");
+            }
+
+            if (span.Style.HasFlag(TextStyle.Yellow))
+            {
+                run.Classes.Add("yellow");
+            }
+
+            if (span.Style.HasFlag(TextStyle.Green))
+            {
+                run.Classes.Add("green");
+            }
+
+            if (span.Style.HasFlag(TextStyle.Teal))
+            {
+                run.Classes.Add("teal");
+            }
+
+            if (span.Style.HasFlag(TextStyle.Blue))
+            {
+                run.Classes.Add("blue");
+            }
+
+            if (span.Style.HasFlag(TextStyle.Purple))
+            {
+                run.Classes.Add("purple");
+            }
+
             inlines.Add(run);
         }
 

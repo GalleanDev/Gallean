@@ -63,6 +63,17 @@ internal static class Theme
         public static Color ObjectColor { get; } = Color.FromRgb(150, 200, 196);
     }
 
+    public static class GameText
+    {
+        public static Color RedColor { get; } = Color.FromRgb(236, 110, 98);
+        public static Color OrangeColor { get; } = Color.FromRgb(236, 150, 84);
+        public static Color YellowColor { get; } = Color.FromRgb(244, 222, 96);
+        public static Color GreenColor { get; } = Color.FromRgb(140, 206, 120);
+        public static Color TealColor { get; } = Color.FromRgb(110, 208, 196);
+        public static Color BlueColor { get; } = Color.FromRgb(116, 168, 244);
+        public static Color PurpleColor { get; } = Color.FromRgb(196, 144, 236);
+    }
+
     public static class Tooltip
     {
         private static Color ShadowColor { get; } = Color.FromArgb(190, 8, 7, 10);

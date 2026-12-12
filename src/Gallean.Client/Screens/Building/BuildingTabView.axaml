@@ -362,7 +362,7 @@
 
                   <local:OrnamentDivider Classes="section" />
 
-                  <TextBlock Text="{Binding Description}"
+                  <TextBlock local:TextRuns.Spans="{Binding Description}"
                              Classes="body"
                              TextWrapping="Wrap"
                              Foreground="{StaticResource PrimaryTextBrush}" />

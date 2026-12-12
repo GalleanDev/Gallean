@@ -99,6 +99,34 @@
     <Setter Property="FontStyle" Value="Italic" />
   </Style>
 
+  <Style Selector="Run.red">
+    <Setter Property="Foreground" Value="{StaticResource GameTextRedBrush}" />
+  </Style>
+
+  <Style Selector="Run.orange">
+    <Setter Property="Foreground" Value="{StaticResource GameTextOrangeBrush}" />
+  </Style>
+
+  <Style Selector="Run.yellow">
+    <Setter Property="Foreground" Value="{StaticResource GameTextYellowBrush}" />
+  </Style>
+
+  <Style Selector="Run.green">
+    <Setter Property="Foreground" Value="{StaticResource GameTextGreenBrush}" />
+  </Style>
+
+  <Style Selector="Run.teal">
+    <Setter Property="Foreground" Value="{StaticResource GameTextTealBrush}" />
+  </Style>
+
+  <Style Selector="Run.blue">
+    <Setter Property="Foreground" Value="{StaticResource GameTextBlueBrush}" />
+  </Style>
+
+  <Style Selector="Run.purple">
+    <Setter Property="Foreground" Value="{StaticResource GameTextPurpleBrush}" />
+  </Style>
+
   <Style Selector="Run.character, Run.faction">
     <Setter Property="Foreground" Value="{StaticResource ScenarioTextCharacterBrush}" />
   </Style>

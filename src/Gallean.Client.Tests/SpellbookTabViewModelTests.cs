@@ -15,7 +15,7 @@ public sealed class SpellbookTabViewModelTests
         {
             foreach (SpellbookItemViewModel item in level.Spells)
             {
-                rows.Add($"{level.Title} | {item.SpellId.Value} | {item.Details.Name} | {item.Details.Description} | {item.Type} — {FormatPrice(Assert.NotNull(item.Status.Price))} | {FormatAvailability(item.Status.UnavailableReason)}");
+                rows.Add($"{level.Title} | {item.SpellId.Value} | {item.Details.Name.Text} | {item.Details.Description.Text} | {item.Type} — {FormatPrice(Assert.NotNull(item.Status.Price))} | {FormatAvailability(item.Status.UnavailableReason)}");
             }
         }
 

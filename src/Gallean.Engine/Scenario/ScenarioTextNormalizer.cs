@@ -23,39 +23,41 @@ internal static class ScenarioTextNormalizer
         int lineBreaks = 0;
 
         text = text.ReplaceLineEndings("\n");
-        text = text.Replace("\\n", "\n");
 
-        foreach (char ch in text)
+        foreach (GameTextRun run in GameTextMarkupDecoder.Decode(text))
         {
-            if (ch == '\n')
+            foreach (char ch in run.Text)
             {
-                lineBreaks++;
-            }
-            else if (char.IsWhiteSpace(ch))
-            {
-                hasSpace = true;
-            }
-            else if (char.IsControl(ch))
-            {
-                continue;
-            }
-            else
-            {
-                if (result.Length > 0)
+                if (ch == '\n')
                 {
-                    if (lineBreaks > 0)
-                    {
-                        result.Append('\n', lineBreaks);
-                    }
-                    else if (hasSpace)
-                    {
-                        result.Append(' ');
-                    }
+                    lineBreaks++;
                 }
+                else if (char.IsWhiteSpace(ch))
+                {
+                    hasSpace = true;
+                }
+                else if (char.IsControl(ch))
+                {
+                    continue;
+                }
+                else
+                {
+                    if (result.Length > 0)
+                    {
+                        if (lineBreaks > 0)
+                        {
+                            result.Append('\n', lineBreaks);
+                        }
+                        else if (hasSpace)
+                        {
+                            result.Append(' ');
+                        }
+                    }
 
-                result.Append(ch);
-                lineBreaks = 0;
-                hasSpace = false;
+                    result.Append(ch);
+                    lineBreaks = 0;
+                    hasSpace = false;
+                }
             }
         }
 

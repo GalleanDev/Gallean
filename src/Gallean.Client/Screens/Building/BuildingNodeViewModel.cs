@@ -9,7 +9,7 @@ internal sealed partial class BuildingNodeViewModel : ObservableObject, Building
         WorldPlayerBuildingDefinitionId? buildingId,
         ModId? modId,
         string name,
-        string description,
+        TextSpans description,
         string levelText,
         WorldResourceSet cost,
         WorldResourceSet resources,
@@ -49,7 +49,7 @@ internal sealed partial class BuildingNodeViewModel : ObservableObject, Building
     public AssetSpriteKey.BuildingIcon? IconKey { get; }
     public AssetSpriteKey? PortraitKey { get; }
     public string Name { get; }
-    public string Description { get; }
+    public TextSpans Description { get; }
     public string LevelText { get; }
     public WorldResourceSet Cost { get; }
     public BuildingStatus Status { get; }

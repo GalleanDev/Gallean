@@ -15,7 +15,7 @@ public sealed class SpellItemsViewModelTests
         {
             foreach (SpellItemViewModel item in group.Items)
             {
-                rows.Add($"{group.Title}: {item.Details.Name} x{item.Count}");
+                rows.Add($"{group.Title}: {item.Details.Name.Text} x{item.Count}");
             }
         }
 

@@ -341,11 +341,11 @@ public sealed class MageTabViewModelTests
 
         Assert.That(screen.Spells[0].Details, Is.EqualTo(new SpellDetailsViewModel(
             new IconViewModel.Spell(new AssetSpriteKey.SpellIcon(spellDefinition.Id) { ModId = null }, IconViewModel.Spell.BackgroundType.Light),
-            "name",
+            TextSpans.FromText("name"),
             "Level 2",
-            "desc",
+            TextSpans.FromText("desc"),
             Summon: null,
-            "effect",
+            TextSpans.FromText("effect"),
             new OfferPriceViewModel(new WorldResourceSet(0, 0, 0, 10, 0, 0)))));
     }
 
@@ -392,9 +392,9 @@ public sealed class MageTabViewModelTests
 
         Assert.That(screen.Spells[0].Details, Is.EqualTo(new SpellDetailsViewModel(
             new IconViewModel.Spell(new AssetSpriteKey.SpellIcon(spellDefinition.Id) { ModId = null }, IconViewModel.Spell.BackgroundType.Light),
-            "name",
+            TextSpans.FromText("name"),
             "Level 2",
-            "desc",
+            TextSpans.FromText("desc"),
             new SummonViewModel(
                 new AssetSpriteKey.UnitPortrait(houndDefinition.Id) { ModId = null },
                 "Hound",
@@ -407,7 +407,7 @@ public sealed class MageTabViewModelTests
                     new StatRowViewModel(IconMoniker.Accuracy, "Accuracy", new StatValueViewModel(TextSpans.FromText("100%"), 0), null, null),
                     new StatRowViewModel(IconMoniker.Initiative, "Initiative", new StatValueViewModel(TextSpans.FromText("50"), 0), null, null)
                 ]),
-            "effect",
+            TextSpans.FromText("effect"),
             new OfferPriceViewModel(new WorldResourceSet(0, 0, 0, 10, 0, 0)))));
     }
 

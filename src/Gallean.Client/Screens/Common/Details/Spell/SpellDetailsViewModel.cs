@@ -4,24 +4,27 @@ namespace Gallean.Client;
 
 internal sealed record SpellDetailsViewModel(
     IconViewModel.Spell Icon,
-    string Name,
+    TextSpans Name,
     string LevelText,
-    string Description,
+    TextSpans Description,
     SummonViewModel? Summon,
-    string EffectText,
+    TextSpans EffectText,
     OfferPriceViewModel CastingCost)
 {
     public static SpellDetailsViewModel Create(WorldSpellDefinitionId spellId, IGameDefinitionProvider definitions, IGameTextProvider texts)
     {
         WorldSpellDefinition definition = definitions.GetSpell(spellId);
+        GlobalText name = texts.GetGlobalText(definition.NameTextId);
+        GlobalText description = texts.GetGlobalText(definition.DescriptionTextId);
+        GlobalText effect = texts.GetGlobalText(definition.EffectDescriptionTextId);
 
         return new SpellDetailsViewModel(
             SpellIconResolver.Resolve(definitions, spellId),
-            texts.GetGlobalText(definition.NameTextId).Text,
+            GlobalTextFormatter.Format(name),
             Tr("Level {0}", definition.Level),
-            texts.GetGlobalText(definition.DescriptionTextId).Text,
+            GlobalTextFormatter.Format(description),
             CreateSummon(definition, definitions, texts),
-            texts.GetGlobalText(definition.EffectDescriptionTextId).Text,
+            GlobalTextFormatter.Format(effect),
             new OfferPriceViewModel(definition.CastingCost));
     }
 

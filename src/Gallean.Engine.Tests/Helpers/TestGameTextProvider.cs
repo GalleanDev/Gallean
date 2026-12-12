@@ -9,7 +9,7 @@ internal sealed class TestGameTextProvider : IGameTextProvider, IStaticInstance<
 
     public GlobalText GetGlobalText(GlobalTextId id)
     {
-        return new GlobalText(id, id.Value, IsVerified: true, Context: null);
+        return new GlobalText(id, GameTextMarkupDecoder.Decode(id.Value), IsVerified: true, Context: null);
     }
 
     public string GetScenarioText(ScenarioTextId id)

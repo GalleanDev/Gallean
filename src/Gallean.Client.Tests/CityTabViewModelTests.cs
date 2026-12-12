@@ -946,7 +946,7 @@ public sealed class CityTabViewModelTests
                 new UnitDetailsViewModel(
                     new AssetSpriteKey.UnitEventPortrait(ScenarioEventPortraitId.Unit(leaderDefinition.Id)) { ModId = null },
                     "name",
-                    "description",
+                    TextSpans.FromText("description"),
                     1,
                     100,
                     100,
@@ -987,7 +987,7 @@ public sealed class CityTabViewModelTests
         Assert.That(soldierSlot.Details, Is.EqualTo(new UnitDetailsViewModel(
             new AssetSpriteKey.UnitEventPortrait(ScenarioEventPortraitId.Unit(soldierDefinition.Id)) { ModId = null },
             "name",
-            "description",
+            TextSpans.FromText("description"),
             1,
             35,
             35,
@@ -1034,7 +1034,7 @@ public sealed class CityTabViewModelTests
             new UnitDetailsViewModel(
                 new AssetSpriteKey.UnitEventPortrait(ScenarioEventPortraitId.Unit(leaderDefinition.Id)) { ModId = null },
                 "name",
-                "description",
+                TextSpans.FromText("description"),
                 1,
                 100,
                 100,
@@ -1239,7 +1239,7 @@ public sealed class CityTabViewModelTests
             new(
                 SpriteKey: null,
                 AnimationKey: new AssetAnimationKey.CapitalBuilding(new WorldPlayerBuildingDefinitionId("G000BB0012")) { ModId = null },
-                Building: new CapitalBuildingViewModel(new AssetSpriteKey.BuildingIcon(new WorldPlayerBuildingDefinitionId("G000BB0012")) { ModId = null }, "Tower", "Tower description", []),
+                Building: new CapitalBuildingViewModel(new AssetSpriteKey.BuildingIcon(new WorldPlayerBuildingDefinitionId("G000BB0012")) { ModId = null }, "Tower", TextSpans.FromText("Tower description"), []),
                 IsConstructed: false),
             new(
                 new AssetSpriteKey.CapitalBackground(WorldRace.Human, 2) { ModId = null },
@@ -1257,7 +1257,7 @@ public sealed class CityTabViewModelTests
                 Building: new CapitalBuildingViewModel(
                     new AssetSpriteKey.BuildingIcon(new WorldPlayerBuildingDefinitionId("G000BB0023")) { ModId = null },
                     "Hall",
-                    "Hall description",
+                    TextSpans.FromText("Hall description"),
                     [new CapitalBuildingUnitViewModel(new AssetSpriteKey.UnitPortrait(new UnitDefinitionId("soldier")) { ModId = null }, "name")]),
                 IsConstructed: false)
         ];

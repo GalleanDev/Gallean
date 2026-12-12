@@ -26,7 +26,7 @@ public sealed class GameTextProviderTests
 
         Assert.That(actual, Is.EqualTo(new GlobalText(
             new GlobalTextId("x000tg2001"),
-            "Squire",
+            [new GameTextRun("Squire", GameTextFont.Normal, new GameTextColor(0, 0, 0))],
             false,
             null)));
     }
@@ -42,12 +42,12 @@ public sealed class GameTextProviderTests
 
         Assert.That(lower, Is.EqualTo(new GlobalText(
             new GlobalTextId("x000tg2001"),
-            "Squire",
+            [new GameTextRun("Squire", GameTextFont.Normal, new GameTextColor(0, 0, 0))],
             false,
             null)));
         Assert.That(upper, Is.EqualTo(new GlobalText(
             new GlobalTextId("x000tg2001"),
-            "Squire",
+            [new GameTextRun("Squire", GameTextFont.Normal, new GameTextColor(0, 0, 0))],
             false,
             null)));
     }
@@ -250,9 +250,57 @@ public sealed class GameTextProviderTests
 
         Assert.That(actual, Is.EqualTo(new GlobalText(
             new GlobalTextId("x000tg2001"),
-            "Squire\nKnight in training",
+            [new GameTextRun("Squire\nKnight in training", GameTextFont.Normal, new GameTextColor(0, 0, 0))],
             false,
             null)));
+    }
+
+    [Test]
+    public void MarkupInGlobalTextTest()
+    {
+        GlobalDatabase commonDb = LoadGlobalDatabase();
+        ScenarioDatabase scenarioDb = LoadScenarioDatabase();
+
+        Db.Id textId = new("x000tg2001");
+
+        GlobalDatabase globalDb = commonDb with
+        {
+            TextGlobals = new Dictionary<Db.Id, Db.TextGlobal>(commonDb.TextGlobals)
+            {
+                [textId] = new Db.TextGlobal(textId, @"Squire\fNormal; \c000;128;000;[Fine]\c000;000;000;", false, null)
+            }
+        };
+
+        GameTextProvider provider = GameTextProvider.CreateScenario(globalDb, scenarioDb, LanguageDatabase.Empty);
+
+        GlobalText actual = provider.GetGlobalText(new GlobalTextId("x000tg2001"));
+
+        Assert.That(actual, Is.EqualTo(new GlobalText(
+            new GlobalTextId("x000tg2001"),
+            [
+                new GameTextRun("Squire ", GameTextFont.Normal, new GameTextColor(0, 0, 0)),
+                new GameTextRun("[Fine]", GameTextFont.Normal, new GameTextColor(0, 128, 0))
+            ],
+            false,
+            null)));
+        Assert.That(actual.Text, Is.EqualTo("Squire [Fine]"));
+    }
+
+    [Test]
+    public void MarkupInScenarioTextTest()
+    {
+        ScenarioDatabase scenarioDb = LoadScenarioDatabase();
+        GameTextProvider provider = GameTextProvider.CreateScenario(
+            LoadGlobalDatabase(),
+            scenarioDb with
+            {
+                TextScenarios = [.. scenarioDb.TextScenarios, new Db.TextScenario(ScenarioId, new Db.Id("S095EV00ff"), "POPUP_TXT", @"\fNormal;\c106;035;000;--- Gunnar's house ---\n\c000;000;000;A sturdy house.", 0)]
+            },
+            LanguageDatabase.Empty);
+
+        string actual = provider.GetScenarioText(new ScenarioTextId("S095EV00ff:POPUP_TXT:0"));
+
+        Assert.That(actual, Is.EqualTo("--- Gunnar's house ---\nA sturdy house."));
     }
 
     [Test]
@@ -358,7 +406,7 @@ public sealed class GameTextProviderTests
 
         Assert.That(actual, Is.EqualTo(new GlobalText(
             new GlobalTextId("X000TG2001"),
-            "Сквайр",
+            [new GameTextRun("Сквайр", GameTextFont.Normal, new GameTextColor(0, 0, 0))],
             true,
             "Unit name")));
     }
@@ -378,7 +426,7 @@ public sealed class GameTextProviderTests
 
         Assert.That(actual, Is.EqualTo(new GlobalText(
             new GlobalTextId("x000tg2001"),
-            "Squire",
+            [new GameTextRun("Squire", GameTextFont.Normal, new GameTextColor(0, 0, 0))],
             false,
             null)));
     }
@@ -398,7 +446,7 @@ public sealed class GameTextProviderTests
 
         Assert.That(actual, Is.EqualTo(new GlobalText(
             new GlobalTextId("x000tg2002"),
-            "Knight",
+            [new GameTextRun("Knight", GameTextFont.Normal, new GameTextColor(0, 0, 0))],
             false,
             null)));
     }
@@ -511,7 +559,7 @@ public sealed class GameTextProviderTests
 
         Assert.That(actual, Is.EqualTo(new GlobalText(
             new GlobalTextId("x005ta0201"),
-            "Adjacent units",
+            [new GameTextRun("Adjacent units", GameTextFont.Normal, new GameTextColor(0, 0, 0))],
             false,
             null)));
     }

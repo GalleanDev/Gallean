@@ -405,6 +405,7 @@ internal sealed class BuildingGraphBuilder(
         double y)
     {
         string name = texts.GetGlobalText(building.NameTextId).Text;
+        GlobalText description = texts.GetGlobalText(building.DescriptionTextId);
         BuildingStatus status;
         TextSpans? lockedText;
         IReadOnlyList<WorldPlayerBuildingDefinitionId> lockedIds;
@@ -426,7 +427,7 @@ internal sealed class BuildingGraphBuilder(
             building.Id,
             definitions.ModId,
             name,
-            texts.GetGlobalText(building.DescriptionTextId).Text,
+            GlobalTextFormatter.Format(description),
             branch is null ? Tr("Building") : Tr("Tier {0}", building.Level),
             building.Cost,
             resources,
@@ -446,11 +447,13 @@ internal sealed class BuildingGraphBuilder(
         double x,
         double y)
     {
+        GlobalText description = texts.GetGlobalText(unitDefinition.DescriptionTextId);
+
         return new BuildingNodeViewModel(
             null,
             definitions.ModId,
             texts.GetGlobalText(unitDefinition.NameTextId).Text,
-            texts.GetGlobalText(unitDefinition.DescriptionTextId).Text,
+            GlobalTextFormatter.Format(description),
             Tr("Level {0}", unitDefinition.Level),
             WorldResourceSet.Empty,
             resources,

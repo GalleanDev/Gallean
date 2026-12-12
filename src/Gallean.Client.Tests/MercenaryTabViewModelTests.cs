@@ -635,7 +635,7 @@ public sealed class MercenaryTabViewModelTests
         Assert.That(screen.Mercenaries[0].Details, Is.EqualTo(new UnitDetailsViewModel(
             new AssetSpriteKey.UnitEventPortrait(ScenarioEventPortraitId.Unit(mercenaryDefinition.Id)) { ModId = null },
             "name",
-            "description",
+            TextSpans.FromText("description"),
             3,
             100,
             100,

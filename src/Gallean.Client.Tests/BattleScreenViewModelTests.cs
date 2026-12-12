@@ -660,7 +660,7 @@ public sealed class BattleScreenViewModelTests
         Assert.That(viewModel.InspectedUnit, Is.EqualTo(new UnitDetailsViewModel(
             new AssetSpriteKey.UnitEventPortrait(ScenarioEventPortraitId.Unit(enemyDefinition.Id)) { ModId = null },
             "name",
-            "description",
+            TextSpans.FromText("description"),
             1,
             24,
             30,
@@ -769,7 +769,7 @@ public sealed class BattleScreenViewModelTests
         Assert.That(viewModel.InspectedUnit, Is.EqualTo(new UnitDetailsViewModel(
             new AssetSpriteKey.UnitEventPortrait(ScenarioEventPortraitId.Unit(attackerDefinition.Id)) { ModId = null },
             "name",
-            "description",
+            TextSpans.FromText("description"),
             1,
             100,
             100,
@@ -890,7 +890,7 @@ public sealed class BattleScreenViewModelTests
         Assert.That(viewModel.InspectedUnit, Is.EqualTo(new UnitDetailsViewModel(
             new AssetSpriteKey.UnitEventPortrait(ScenarioEventPortraitId.Unit(attackerDefinition.Id)) { ModId = null },
             "name",
-            "description",
+            TextSpans.FromText("description"),
             1,
             100,
             100,
@@ -4015,7 +4015,7 @@ public sealed class BattleScreenViewModelTests
         Assert.That(viewModel.InspectedUnit, Is.EqualTo(new UnitDetailsViewModel(
             new AssetSpriteKey.UnitEventPortrait(ScenarioEventPortraitId.Unit(attackerDefinition.Id)) { ModId = null },
             "name",
-            "description",
+            TextSpans.FromText("description"),
             1,
             100,
             110,
@@ -4645,7 +4645,7 @@ public sealed class BattleScreenViewModelTests
         Assert.That(viewModel.InspectedUnit, Is.EqualTo(new UnitDetailsViewModel(
             new AssetSpriteKey.UnitEventPortrait(ScenarioEventPortraitId.Unit(enemyDefinition.Id)) { ModId = null },
             "name",
-            "description",
+            TextSpans.FromText("description"),
             1,
             30,
             30,
@@ -5719,7 +5719,7 @@ public sealed class BattleScreenViewModelTests
         Assert.That(viewModel.InspectedUnit, Is.EqualTo(new UnitDetailsViewModel(
             new AssetSpriteKey.UnitEventPortrait(ScenarioEventPortraitId.Unit(enemyDefinition.Id)) { ModId = null },
             "name",
-            "description",
+            TextSpans.FromText("description"),
             1,
             30,
             30,

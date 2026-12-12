@@ -3545,6 +3545,64 @@ public sealed class VisualTests
     }
 
     [AvaloniaTest]
+    public async Task StackItemDetailsMarkupTest()
+    {
+        using Sandbox sb = Sandbox.Create();
+
+        GameModel scenarioModel = LoadScenario(null);
+        WorldRaceDefinition humans = scenarioModel.Definitions.GetRace(WorldRace.Human);
+        UnitDefinition leaderDefinition = scenarioModel.Definitions.GetUnit(humans.Leaders[0]);
+        ItemDefinition bannerDefinition = scenarioModel.Definitions.GetItem(new ItemDefinitionId("G000IG1002")) with
+        {
+            NameTextId = new GlobalTextId(@"Banner of Might \c000;128;000;[Fine]\c000;000;000;"),
+            DescriptionTextId = new GlobalTextId(@"\fMedBold;Raised over the host.\fNormal;\nIts colours: \c250;000;000;red\c000;000;000;, \c150;022;000;orange\c000;000;000;, \c255;255;000;yellow\c000;000;000;, \c000;128;000;green\c000;000;000;, \c000;128;128;teal\c000;000;000;, \c000;000;255;blue\c000;000;000;, \c128;000;128;purple\c000;000;000; and \c200;200;200;grey\c000;000;000;.")
+        };
+        UnitModifierDefinition bannerModifier = scenarioModel.Definitions.GetUnitModifier(Assert.NotNull(bannerDefinition.EquipmentModifierId));
+
+        WorldMap map = TestHelpers.SimpleMap(8, 8);
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Human, map);
+
+        WorldUnit leader = new(new WorldUnitId("leader"), leaderDefinition.Id, leaderDefinition.MaxHitpoints, 0, leaderDefinition.Level, [], null, false);
+
+        WorldStack stack = TestHelpers.SimpleStack(
+                new WorldStackId("stack"),
+                player.Id,
+                new WorldPosition(4, 4),
+                new UnitGrid<WorldUnit>.Builder()
+                    .Place(leader, GridPosition.FrontBottom, false)
+                    .Build(),
+                movementPoints: 20) with
+            {
+                Equipment = LeaderEquipment.Empty.With(LeaderEquipmentSlot.Banner, new WorldItem(new WorldItemId("Banner"), bannerDefinition.Id, Charges: null))
+            };
+
+        (GameSession session, _) = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithDefinition(leaderDefinition)
+            .WithDefinition(bannerDefinition)
+            .WithDefinition(bannerModifier)
+            .WithStack(stack)
+            .WithSubrace(TestHelpers.NeutralSubrace)
+            .BuildSession();
+
+        session.World.DispatchCommand(new WorldStartGameCommand());
+
+        GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
+        (GameViewModel gameViewModel, GameView window) = Initialize(sb, BaseWidth, BaseHeight);
+        ManagementScreenViewModel management = ManagementScreenViewModel.CreateForStack(gameModel, gameViewModel, stack.Id);
+        gameViewModel.OpenScreen(management);
+
+        StackTabViewModel tab = Assert.IsOfType<StackTabViewModel>(management.Tabs[0]);
+
+        gameViewModel.ShowDetails(Assert.NotNull(tab.Equipment.Slots[0].Details));
+
+        await CaptureAsync(window);
+    }
+
+    [AvaloniaTest]
     public async Task StackUnequipDragTest()
     {
         using Sandbox sb = Sandbox.Create();

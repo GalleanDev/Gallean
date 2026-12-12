@@ -246,7 +246,7 @@
 
           <Grid ColumnDefinitions="Auto,*">
             <local:IconVisual Grid.Column="0" Classes="details-ornament" Moniker="OrnamentFinialSmall" />
-            <TextBlock Grid.Column="1" Text="{Binding Description}" Classes="body details-flavor" />
+            <TextBlock Grid.Column="1" local:TextRuns.Spans="{Binding Description}" Classes="body details-flavor" />
           </Grid>
 
           <Rectangle Classes="details-rule" />

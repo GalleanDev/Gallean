@@ -487,7 +487,7 @@ public sealed class ExchangeTabViewModelTests
             new UnitDetailsViewModel(
                 new AssetSpriteKey.UnitEventPortrait(ScenarioEventPortraitId.Unit(leaderDefinition.Id)) { ModId = null },
                 "name",
-                "description",
+                TextSpans.FromText("description"),
                 1,
                 100,
                 100,
@@ -531,7 +531,7 @@ public sealed class ExchangeTabViewModelTests
             new UnitDetailsViewModel(
                 new AssetSpriteKey.UnitEventPortrait(ScenarioEventPortraitId.Unit(leaderDefinition.Id)) { ModId = null },
                 "name",
-                "description",
+                TextSpans.FromText("description"),
                 1,
                 100,
                 100,

@@ -7,7 +7,7 @@ namespace Gallean.Client;
 internal sealed record UnitDetailsViewModel(
     AssetSpriteKey.UnitEventPortrait PortraitKey,
     string Name,
-    string Description,
+    TextSpans Description,
     int Level,
     int Hitpoints,
     int MaxHitpoints,
@@ -433,7 +433,7 @@ internal sealed record UnitDetailsViewModel(
         return new UnitDetailsViewModel(
             new AssetSpriteKey.UnitEventPortrait(ScenarioEventPortraitId.Unit(definitionId)) { ModId = definitions.ModId },
             name,
-            description.Text,
+            GlobalTextFormatter.Format(description),
             level,
             hitpoints,
             unitStats.MaxHitpoints,

@@ -9,8 +9,8 @@ internal sealed partial class LeaderUpgradeItemViewModel : ObservableObject
         LeaderUpgradeViewModel owner,
         UnitModifierDefinitionId modifierId,
         IconMoniker icon,
-        string name,
-        string description,
+        TextSpans name,
+        TextSpans description,
         bool isRecommended,
         string? unavailableReason)
     {
@@ -25,8 +25,8 @@ internal sealed partial class LeaderUpgradeItemViewModel : ObservableObject
 
     public UnitModifierDefinitionId ModifierId { get; }
     public IconMoniker Icon { get; }
-    public string Name { get; }
-    public string Description { get; }
+    public TextSpans Name { get; }
+    public TextSpans Description { get; }
     public bool IsRecommended { get; }
     public OfferStatusViewModel Status { get; }
 

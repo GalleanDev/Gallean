@@ -81,7 +81,7 @@
                     <StackPanel Grid.Column="1" Spacing="2">
                       <Grid ColumnDefinitions="*,Auto">
                         <local:OutlinedTextBlock Grid.Column="0"
-                                                 Text="{Binding Name}"
+                                                 local:TextRuns.Spans="{Binding Name}"
                                                  Classes="h4"
                                                  Foreground="{StaticResource PrimaryTextBrush}"
                                                  TextWrapping="Wrap" />
@@ -93,7 +93,7 @@
                                    IsVisible="{Binding IsRecommended}"
                                    Text="{local:Text 'Recommended'}" />
                       </Grid>
-                      <TextBlock Text="{Binding Description}"
+                      <TextBlock local:TextRuns.Spans="{Binding Description}"
                                  Classes="body"
                                  Foreground="{StaticResource SecondaryTextBrush}"
                                  TextWrapping="Wrap" />
