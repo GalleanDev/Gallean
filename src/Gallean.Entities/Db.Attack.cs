@@ -29,6 +29,10 @@ public static partial class Db
         [property: JsonPropertyName("CRIT_POWER")] int? CritPower = null,
         [property: JsonPropertyName("DAM_RATIO")] int? DamageRatio = null,
         [property: JsonPropertyName("DR_REPEAT")] bool? DamageRatioRepeat = null,
-        [property: JsonPropertyName("DAM_SPLIT")] bool? DamageSplit = null
+        [property: JsonPropertyName("DAM_SPLIT")] bool? DamageSplit = null,
+        [property: JsonPropertyName("WARD5")] Id? Ward5 = null,
+        [property: JsonPropertyName("WARD6")] Id? Ward6 = null,
+        [property: JsonPropertyName("WARD7")] Id? Ward7 = null,
+        [property: JsonPropertyName("WARD8")] Id? Ward8 = null
     );
 }

@@ -1329,7 +1329,19 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
     {
         ImmutableArray<UnitModifierDefinitionId>.Builder wardModifierIds = ImmutableArray.CreateBuilder<UnitModifierDefinitionId>();
 
-        foreach (Db.Id? wardId in (ReadOnlySpan<Db.Id?>)[attack.Ward1, attack.Ward2, attack.Ward3, attack.Ward4])
+        ReadOnlySpan<Db.Id?> wardIds =
+        [
+            attack.Ward1,
+            attack.Ward2,
+            attack.Ward3,
+            attack.Ward4,
+            attack.Ward5,
+            attack.Ward6,
+            attack.Ward7,
+            attack.Ward8
+        ];
+
+        foreach (Db.Id? wardId in wardIds)
         {
             if (wardId is not null)
             {

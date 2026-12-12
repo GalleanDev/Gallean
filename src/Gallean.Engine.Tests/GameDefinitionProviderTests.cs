@@ -2714,4 +2714,61 @@ public sealed class GameDefinitionProviderTests
 
         Assert.That(provider.GetAttack(new UnitAttackDefinitionId("g000aa9140")).Reach, Is.EqualTo(expected));
     }
+
+    [Test]
+    public void GiveProtectionAttackWardsTest()
+    {
+        GlobalDatabase commonDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
+
+        Db.Id attackId = new("g000aa8133");
+
+        GlobalDatabase globalDb = commonDb with
+        {
+            Attacks = new Dictionary<Db.Id, Db.Attack>(commonDb.Attacks)
+            {
+                [attackId] = commonDb.Attacks[attackId] with
+                {
+                    Ward5 = new Db.Id("g000um0002"),
+                    Ward6 = new Db.Id("g000um0003"),
+                    Ward7 = new Db.Id("g000um0004"),
+                    Ward8 = new Db.Id("g000um0006")
+                }
+            }
+        };
+
+        GameDefinitionProvider provider = new(globalDb, modId: null);
+
+        UnitAttackDefinition actual = provider.GetAttack(new UnitAttackDefinitionId("g000aa8133"));
+
+        Assert.That(actual, Is.EqualTo(new UnitAttackDefinition(
+            Id: new UnitAttackDefinitionId("g000aa8133"),
+            NameTextId: new GlobalTextId("x160tgc258"),
+            Type: UnitAttackType.GiveProtection,
+            Source: UnitAttackSource.Life,
+            Initiative: 10,
+            Accuracy: 100,
+            Reach: UnitAttackReach.Any,
+            Damage: 0,
+            Heal: 0,
+            Level: 0,
+            IsInfinite: false,
+            SummonUnitIds: [],
+            TransformUnitIds: [],
+            HasCriticalHit: false,
+            CriticalHitDamagePercent: null,
+            CriticalHitAccuracy: null,
+            DamageRatio: new UnitAttackDamageRatio.Additional(100),
+            AlternativeAttackId: null,
+            WardModifierIds:
+            [
+                new UnitModifierDefinitionId("g000um0001"),
+                new UnitModifierDefinitionId("g000um0016"),
+                new UnitModifierDefinitionId("g000um0010"),
+                new UnitModifierDefinitionId("g000um0005"),
+                new UnitModifierDefinitionId("g000um0002"),
+                new UnitModifierDefinitionId("g000um0003"),
+                new UnitModifierDefinitionId("g000um0004"),
+                new UnitModifierDefinitionId("g000um0006")
+            ])));
+    }
 }
