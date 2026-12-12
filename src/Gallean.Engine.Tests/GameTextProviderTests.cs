@@ -229,6 +229,33 @@ public sealed class GameTextProviderTests
     }
 
     [Test]
+    public void EscapedLineBreaksInGlobalTextTest()
+    {
+        GlobalDatabase commonDb = LoadGlobalDatabase();
+        ScenarioDatabase scenarioDb = LoadScenarioDatabase();
+
+        Db.Id textId = new("x000tg2001");
+
+        GlobalDatabase globalDb = commonDb with
+        {
+            TextGlobals = new Dictionary<Db.Id, Db.TextGlobal>(commonDb.TextGlobals)
+            {
+                [textId] = new Db.TextGlobal(textId, "Squire\\nKnight in training", false, null)
+            }
+        };
+
+        GameTextProvider provider = new(globalDb, scenarioDb, scenarioDb.TextScenarios, LanguageDatabase.Empty);
+
+        GlobalText actual = provider.GetGlobalText(new GlobalTextId("x000tg2001"));
+
+        Assert.That(actual, Is.EqualTo(new GlobalText(
+            new GlobalTextId("x000tg2001"),
+            "Squire\nKnight in training",
+            false,
+            null)));
+    }
+
+    [Test]
     public void EscapedLineBreaksInLanguageGlobalTextTest()
     {
         ScenarioDatabase scenarioDb = LoadScenarioDatabase();

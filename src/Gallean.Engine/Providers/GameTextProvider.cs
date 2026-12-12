@@ -139,21 +139,14 @@ public sealed class GameTextProvider : IGameTextProvider
         {
             GlobalTextId id = new(text.TextId);
 
-            result.Add(id, new GlobalText(id, text.Text ?? string.Empty, text.Verified, text.Context));
+            result.Add(id, new GlobalText(id, NormalizeGlobalText(text.Text), text.Verified, text.Context));
         }
 
         foreach (Db.TextInterface text in globalDb.TextInterfaces.Values)
         {
             GlobalTextId id = new(text.TextId);
 
-            if (text.Text is null)
-            {
-                result.Add(id, new GlobalText(id, string.Empty, text.Verified, text.Context));
-            }
-            else
-            {
-                result.Add(id, new GlobalText(id, text.Text.Replace("\\n", "\n"), text.Verified, text.Context));
-            }
+            result.Add(id, new GlobalText(id, NormalizeGlobalText(text.Text), text.Verified, text.Context));
         }
 
         foreach (Db.TextGlobal text in languageTexts)
@@ -162,11 +155,23 @@ public sealed class GameTextProvider : IGameTextProvider
             {
                 GlobalTextId id = new(text.TextId);
 
-                result[id] = new GlobalText(id, text.Text.Replace("\\n", "\n"), text.Verified, text.Context);
+                result[id] = new GlobalText(id, NormalizeGlobalText(text.Text), text.Verified, text.Context);
             }
         }
 
         return result.ToImmutable();
+    }
+
+    private static string NormalizeGlobalText(string? text)
+    {
+        if (text is not null)
+        {
+            return text.Replace("\\n", "\n");
+        }
+        else
+        {
+            return string.Empty;
+        }
     }
 
     private static ImmutableDictionary<(WorldRace Race, bool IsMale), ImmutableArray<string>> LoadLeaderNames(
