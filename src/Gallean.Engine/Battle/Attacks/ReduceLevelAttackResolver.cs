@@ -17,7 +17,7 @@ internal sealed class ReduceLevelAttackResolver : BattleAbstractAttackResolver, 
             return BattleCommandError.TargetIncorrect;
         }
 
-        if (GetReducedUnit(state, context, attackerId, target) is null)
+        if (GetReducedUnit(state, context, attackerId, target, attack) is null)
         {
             return BattleCommandError.TargetAtMinLevel;
         }
@@ -35,7 +35,7 @@ internal sealed class ReduceLevelAttackResolver : BattleAbstractAttackResolver, 
     {
         BattleUnit target = state.GetUnit(targetId);
 
-        (UnitDefinitionId DefinitionId, int Level)? unit = GetReducedUnit(state, context, attackerId, target);
+        (UnitDefinitionId DefinitionId, int Level)? unit = GetReducedUnit(state, context, attackerId, target, attack);
 
         if (unit is not null)
         {
@@ -75,7 +75,8 @@ internal sealed class ReduceLevelAttackResolver : BattleAbstractAttackResolver, 
         BattleState state,
         IEngineContext context,
         BattleUnitId attackerId,
-        BattleUnit target)
+        BattleUnit target,
+        UnitAttackDefinition attack)
     {
         if (target.Level <= 1)
         {
@@ -86,12 +87,25 @@ internal sealed class ReduceLevelAttackResolver : BattleAbstractAttackResolver, 
 
         if (target.Level > definition.Level)
         {
+            BattleUnit attacker = state.GetUnit(attackerId);
+            UnitDefinition attackerDefinition = context.Definitions.GetUnit(attacker.DefinitionId);
+            int attackerExperiencePercent;
+
+            if (IsOwnAttack(attackerDefinition, attack))
+            {
+                attackerExperiencePercent = context.Globals.ReduceLevelAttackerExperiencePercent;
+            }
+            else
+            {
+                attackerExperiencePercent = 0;
+            }
+
             int level = BattleUnitExperienceCalculator.GetDrainedLevel(
                 state,
                 context,
                 target.Id,
                 attackerId,
-                context.Globals.ReduceLevelAttackerExperiencePercent,
+                attackerExperiencePercent,
                 context.Globals.ReduceLevelPerHitLimit);
 
             return (target.DefinitionId, level);
@@ -105,5 +119,12 @@ internal sealed class ReduceLevelAttackResolver : BattleAbstractAttackResolver, 
         UnitDefinition previousDefinition = context.Definitions.GetUnit(definition.PreviousUnitId.Value);
 
         return (previousDefinition.Id, previousDefinition.Level);
+
+        static bool IsOwnAttack(UnitDefinition definition, UnitAttackDefinition attack)
+        {
+            return definition.Attack.Id == attack.Id ||
+                   definition.Attack.AlternativeAttackId == attack.Id ||
+                   definition.SecondaryAttack?.Id == attack.Id;
+        }
     }
 }

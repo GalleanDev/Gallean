@@ -514,4 +514,88 @@ public sealed class BattleEngineReduceLevelAttackTests
             new BattleAttackCommand(attacker.Id, new BattleAttackUnitTarget(veteran.Id)),
             BattleCommandError.TargetAtMinLevel);
     }
+    [Test]
+    public void ItemTest()
+    {
+        UnitDefinition leaderDefinition = TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 50, initiative: 60, damage: 0) with
+        {
+            Category = UnitCategory.Leader,
+            LeaderCategory = UnitLeaderCategory.Fighter,
+            LeaderAbilities = LeaderAbility.OrbUse,
+            Leadership = 1,
+            ExperienceNextLevel = 5000
+        };
+        UnitDefinition veteranDefinition = TestHelpers.SimpleUnitDefinition("veteran", maxHitpoints: 100, initiative: 50, damage: 10) with
+        {
+            Level = 2,
+            ExperienceNextLevel = 200
+        };
+        UnitAttackDefinition reduceAttack = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("reduce"), initiative: 60, damage: 0, accuracy: 100, reach: UnitAttackReach.Any) with
+        {
+            Type = UnitAttackType.ReduceLevel,
+            IsInfinite = true
+        };
+        ItemDefinition orb = new(
+            new ItemDefinitionId("orb"),
+            new GlobalTextId("name"),
+            new GlobalTextId("desc"),
+            ItemCategory.Orb,
+            WorldResourceSet.Empty,
+            EquipmentModifierId: null,
+            EquipmentAttackId: null,
+            Effect: new AttackItemEffect(reduceAttack.Id),
+            AnimationUnitId: null);
+
+        BattleUnit leader = new(new BattleUnitId(0), null, leaderDefinition.Id, BattleSide.Attacker, 50, 2101, 0, 1, [], [], null, [], null, false);
+        BattleUnit veteran = new(new BattleUnitId(1), null, veteranDefinition.Id, BattleSide.Defender, 140, 20, 0, 6, [], [], null, [], null, false);
+
+        BattleEngine engine = new TestBattleEngineBuilder()
+            .WithGlobals(new GlobalVariables
+            {
+                BattleInitiativeVariance = 0,
+                BattleDamageVariance = 0,
+                ReduceLevelAttackerExperiencePercent = 20,
+                ReduceLevelPerHitLimit = 5
+            })
+            .WithDefinition(leaderDefinition)
+            .WithDefinition(veteranDefinition)
+            .WithDefinition(VeteranUpgrade())
+            .WithDefinition(reduceAttack)
+            .WithDefinition(orb)
+            .WithAttacker(leader, GridPosition.FrontBottom)
+            .WithDefender(veteran, GridPosition.FrontBottom)
+            .WithItem(new BattleItem(BattleSide.Attacker, LeaderEquipmentSlot.Battle1, orb.Id, Charges: null, Used: false))
+            .Build();
+
+        engine.CheckCommand(new BattleUseItemCommand(leader.Id, LeaderEquipmentSlot.Battle1, new BattleAttackUnitTarget(veteran.Id)),
+        [
+            new BattleItemUsedEvent(BattleSide.Attacker, LeaderEquipmentSlot.Battle1, orb.Id, leader.Id, new BattleAttackUnitTarget(veteran.Id)),
+            new BattleUnitAttackedEvent(leader.Id, veteran.Id, reduceAttack.Id),
+            new BattleUnitAttackHitEvent(leader.Id, veteran.Id, reduceAttack.Id, 0),
+            new BattleUnitTransformAppliedEvent(leader.Id, veteran.Id, BattleTransformType.LevelDrain, veteranDefinition.Id, 5, 130, 130, null),
+            new BattleUnitTurnEndingEvent(leader.Id),
+            new BattleUnitTurnEndedEvent(leader.Id),
+            new BattleUnitTurnStartedEvent(new BattleUnitTurn(veteran.Id, BattleUnitTurnType.Normal))
+        ]);
+
+        BattleUnit reduced = veteran with
+        {
+            Hitpoints = 130,
+            Level = 5,
+            StatusEffects = [new BattleTransformStatusEffect(BattleTransformType.LevelDrain, veteranDefinition.Id, 6, [], null)]
+        };
+
+        Assert.That(engine.State, Is.EqualTo(
+            engine.State with
+            {
+                AttackerGrid = new UnitGrid<BattleUnit>.Builder()
+                    .Place(leader, GridPosition.FrontBottom, false)
+                    .Build(),
+                DefenderGrid = new UnitGrid<BattleUnit>.Builder()
+                    .Place(reduced, GridPosition.FrontBottom, false)
+                    .Build(),
+                Items = [new BattleItem(BattleSide.Attacker, LeaderEquipmentSlot.Battle1, orb.Id, Charges: null, Used: true)],
+                CurrentUnitTurn = new BattleUnitTurn(veteran.Id, BattleUnitTurnType.Normal)
+            }));
+    }
 }

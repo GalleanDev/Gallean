@@ -1959,4 +1959,92 @@ public sealed class BattleEngineSummonAttackTests
             Modifiers: BattleModifiers.None,
             Info: TestHelpers.SimpleBattleInfo())));
     }
+    [Test]
+    public void ItemLevelInheritanceTest()
+    {
+        UnitDefinition leaderDefinition = TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10) with
+        {
+            Category = UnitCategory.Leader,
+            LeaderCategory = UnitLeaderCategory.Fighter,
+            LeaderAbilities = LeaderAbility.TalismanUse,
+            Leadership = 1,
+            ExperienceNextLevel = 1000
+        };
+        UnitDefinition impDefinition = TestHelpers.SimpleUnitDefinition("imp", maxHitpoints: 20, initiative: 35, damage: 8) with
+        {
+            ExperienceNextLevel = 80
+        };
+        UnitAttackDefinition summonAttack = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("summon"), initiative: 50, damage: 0, accuracy: 100, reach: UnitAttackReach.Any) with
+        {
+            Type = UnitAttackType.Summon,
+            SummonUnitIds = [impDefinition.Id]
+        };
+        UnitDefinition defenderDefinition = TestHelpers.SimpleUnitDefinition("defender", maxHitpoints: 10, initiative: 40, damage: 5);
+        ItemDefinition talisman = new(
+            new ItemDefinitionId("talisman"),
+            new GlobalTextId("name"),
+            new GlobalTextId("desc"),
+            ItemCategory.Talisman,
+            WorldResourceSet.Empty,
+            EquipmentModifierId: null,
+            EquipmentAttackId: null,
+            Effect: new AttackItemEffect(summonAttack.Id),
+            AnimationUnitId: null);
+
+        BattleUnit leader = new(new BattleUnitId(0), null, leaderDefinition.Id, BattleSide.Attacker, 100, 0, 0, 4, [], [], null, [], null, false);
+        BattleUnit defender = TestHelpers.SimpleBattleUnit(new BattleUnitId(1), null, defenderDefinition.Id, BattleSide.Defender, hitpoints: 10);
+
+        BattleEngine engine = new TestBattleEngineBuilder()
+            .WithGlobals(new GlobalVariables
+            {
+                BattleInitiativeVariance = 0,
+                BattleDamageVariance = 0,
+                ItemSummonLevelInheritance = new BattleUnitLevelInheritance.ScaledExperience(Percent: 75, MaxLevel: 76, NextLevelOffset: 100, NextLevelDivisor: 10000),
+                SummonLevelInheritance = new BattleUnitLevelInheritance.Experience(Percent: 75, MaxLevel: 76)
+            })
+            .WithDefinition(leaderDefinition)
+            .WithDefinition(new UnitDynamicUpgradeDefinition(
+                leaderDefinition.Id,
+                UpgradeChangeLevel: 10,
+                LowLevelUpgrade: UnitDynamicUpgrade.Empty,
+                HighLevelUpgrade: UnitDynamicUpgrade.Empty))
+            .WithDefinition(impDefinition)
+            .WithDefinition(new UnitDynamicUpgradeDefinition(
+                impDefinition.Id,
+                UpgradeChangeLevel: 20,
+                LowLevelUpgrade: UnitDynamicUpgrade.Empty with { MaxHitpoints = 5, ExperienceNextLevel = 10 },
+                HighLevelUpgrade: UnitDynamicUpgrade.Empty with { MaxHitpoints = 3, ExperienceNextLevel = 30 }))
+            .WithDefinition(summonAttack)
+            .WithDefinition(defenderDefinition)
+            .WithDefinition(talisman)
+            .WithAttacker(leader, GridPosition.FrontBottom)
+            .WithDefender(defender, GridPosition.FrontBottom)
+            .WithItem(new BattleItem(BattleSide.Attacker, LeaderEquipmentSlot.Battle1, talisman.Id, Charges: 5, Used: false))
+            .Build();
+
+        BattleUnit summon = new(new BattleUnitId(2), null, impDefinition.Id, BattleSide.Attacker, 35, 0, 0, 4, [], [], leader.Id, [], null, false);
+
+        engine.CheckCommand(new BattleUseItemCommand(leader.Id, LeaderEquipmentSlot.Battle1, new BattleAttackTileTarget(BattleSide.Attacker, GridPosition.FrontTop)), [
+            new BattleItemUsedEvent(BattleSide.Attacker, LeaderEquipmentSlot.Battle1, talisman.Id, leader.Id, new BattleAttackTileTarget(BattleSide.Attacker, GridPosition.FrontTop)),
+            new BattleUnitSummonedEvent(summon.Id, impDefinition.Id, BattleSide.Attacker, GridPosition.FrontTop, 35, 4, leader.Id),
+            new BattleUnitTurnEndingEvent(leader.Id),
+            new BattleUnitTurnEndedEvent(leader.Id),
+            new BattleUnitTurnStartedEvent(new BattleUnitTurn(defender.Id, BattleUnitTurnType.Normal))
+        ]);
+
+        Assert.That(engine.State, Is.EqualTo(new BattleState(
+            AttackerGrid: new UnitGrid<BattleUnit>.Builder()
+                .Place(leader, GridPosition.FrontBottom, false)
+                .PlaceOverlay(summon, GridPosition.FrontTop, false)
+                .Build(),
+            DefenderGrid: new UnitGrid<BattleUnit>.Builder().Place(defender, GridPosition.FrontBottom, false).Build(),
+            CurrentUnitTurn: new BattleUnitTurn(defender.Id, BattleUnitTurnType.Normal),
+            TurnQueue: [],
+            WaitingQueue: [],
+            Items: [new BattleItem(BattleSide.Attacker, LeaderEquipmentSlot.Battle1, talisman.Id, Charges: 5, Used: true)],
+            CurrentRound: BattleRound.Normal(1),
+            Outcome: null,
+            Modifiers: BattleModifiers.None,
+            Info: TestHelpers.SimpleBattleInfo())));
+    }
 }

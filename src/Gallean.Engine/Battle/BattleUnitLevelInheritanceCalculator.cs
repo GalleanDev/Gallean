@@ -20,7 +20,27 @@ internal static class BattleUnitLevelInheritanceCalculator
                 definition,
                 unitId,
                 experience.Percent,
+                experience.MaxLevel),
+            BattleUnitLevelInheritance.ScaledExperience experience => BattleUnitExperienceCalculator.GetInheritedLevel(
+                state,
+                context,
+                definition,
+                unitId,
+                GetPercent(context, definition, experience),
                 experience.MaxLevel)
         };
+    }
+
+    private static int GetPercent(
+        IEngineContext context,
+        UnitDefinition definition,
+        BattleUnitLevelInheritance.ScaledExperience inheritance)
+    {
+        UnitStats stats = UnitStatsCalculator.GetBaseStats(definition, definition.Level, context.Definitions, context.Globals);
+        int nextLevel = stats.ExperienceNextLevel + inheritance.NextLevelOffset;
+
+        double percent = inheritance.Percent * Math.Sqrt(nextLevel / (double)inheritance.NextLevelDivisor);
+
+        return (int)Math.Round(percent);
     }
 }

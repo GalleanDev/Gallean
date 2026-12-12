@@ -22,6 +22,7 @@ internal static class GlobalVariablesLoader
             DoppelgangerDefinitionLevelCategories = LoadDoppelgangerDefinitionLevelCategories(globals.DoppelgangerDefinitionLevelCategories, original.DoppelgangerDefinitionLevelCategories),
             DoppelgangerLevelInheritance = LoadLevelInheritance(globals.DoppelgangerLevelInheritance, original.DoppelgangerLevelInheritance),
             ExperienceBonusWeaponMaster = globals.ExperienceBonusWeaponMaster ?? original.ExperienceBonusWeaponMaster,
+            ItemSummonLevelInheritance = LoadLevelInheritance(globals.ItemSummonLevelInheritance, original.ItemSummonLevelInheritance),
             KeepExperienceAfterUpgrade = globals.KeepExperienceAfterUpgrade ?? original.KeepExperienceAfterUpgrade,
             MarketExchangeRates = LoadMarketExchangeRates(globals.MarketExchangeRates, original.MarketExchangeRates),
             MaxArmor = globals.MaxArmor ?? original.MaxArmor,
@@ -140,7 +141,12 @@ internal static class GlobalVariablesLoader
             return value switch
             {
                 Db.GlobalsLevelInheritance.Level => new BattleUnitLevelInheritance.Level(),
-                Db.GlobalsLevelInheritance.Experience experience => new BattleUnitLevelInheritance.Experience(experience.Percent, experience.MaxLevel)
+                Db.GlobalsLevelInheritance.Experience experience => new BattleUnitLevelInheritance.Experience(experience.Percent, experience.MaxLevel),
+                Db.GlobalsLevelInheritance.ScaledExperience experience => new BattleUnitLevelInheritance.ScaledExperience(
+                    experience.Percent,
+                    experience.MaxLevel,
+                    experience.NextLevelOffset,
+                    experience.NextLevelDivisor)
             };
         }
         else

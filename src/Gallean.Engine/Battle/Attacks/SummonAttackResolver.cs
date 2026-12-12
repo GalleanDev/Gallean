@@ -67,6 +67,18 @@ internal sealed class SummonAttackResolver : IBattleAttackResolver, IStaticInsta
             context.Definitions,
             context.Random);
 
+        UnitDefinition attackerDefinition = context.Definitions.GetUnit(attacker.DefinitionId);
+        BattleUnitLevelInheritance levelInheritance;
+
+        if (IsOwnAttack(attackerDefinition, attack))
+        {
+            levelInheritance = context.Globals.SummonLevelInheritance;
+        }
+        else
+        {
+            levelInheritance = context.Globals.ItemSummonLevelInheritance;
+        }
+
         List<BattleEvent> events = [];
         int nextUnitId = state.GetNextUnitId().Value;
 
@@ -74,7 +86,7 @@ internal sealed class SummonAttackResolver : IBattleAttackResolver, IStaticInsta
         {
             UnitDefinition summonDefinition = context.Definitions.GetUnit(placement.UnitDefinitionId);
             int level = BattleUnitLevelInheritanceCalculator.GetLevel(
-                context.Globals.SummonLevelInheritance,
+                levelInheritance,
                 state,
                 context,
                 summonDefinition,
@@ -95,6 +107,13 @@ internal sealed class SummonAttackResolver : IBattleAttackResolver, IStaticInsta
         }
 
         return new BattleAttackResult(events, DidHit: false, Error: null);
+
+        static bool IsOwnAttack(UnitDefinition definition, UnitAttackDefinition attack)
+        {
+            return definition.Attack.Id == attack.Id ||
+                   definition.Attack.AlternativeAttackId == attack.Id ||
+                   definition.SecondaryAttack?.Id == attack.Id;
+        }
     }
 
     private static IReadOnlyList<GridPosition> GetTargetPositions(
