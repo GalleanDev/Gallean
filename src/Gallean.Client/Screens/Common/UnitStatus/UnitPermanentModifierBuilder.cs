@@ -21,7 +21,8 @@ internal static class UnitPermanentModifierBuilder
             new(modifier => modifier.Effects.ExperienceNextLevel, (modifier, value) => modifier with { Effects = modifier.Effects with { ExperienceNextLevel = value } }),
             new(modifier => modifier.Effects.Leadership, (modifier, value) => modifier with { Effects = modifier.Effects with { Leadership = value } }),
             new(modifier => modifier.Effects.MaxMovement, (modifier, value) => modifier with { Effects = modifier.Effects with { MaxMovement = value } }),
-            new(modifier => modifier.Effects.VisionRadius, (modifier, value) => modifier with { Effects = modifier.Effects with { VisionRadius = value } })
+            new(modifier => modifier.Effects.VisionRadius, (modifier, value) => modifier with { Effects = modifier.Effects with { VisionRadius = value } }),
+            new(modifier => modifier.Effects.Negotiate, (modifier, value) => modifier with { Effects = modifier.Effects with { Negotiate = value } })
         ];
     }
 

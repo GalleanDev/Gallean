@@ -95,7 +95,8 @@ internal sealed record UnitModifierViewModel(string Effects, TextSpans? Duration
             definition.Effects.Initiative,
             definition.Effects.Leadership,
             definition.Effects.MaxMovement,
-            definition.Effects.VisionRadius
+            definition.Effects.VisionRadius,
+            definition.Effects.Negotiate
         ];
         UnitStatModifier[] experienceStats =
         [

@@ -7,6 +7,7 @@ public sealed record UnitModifierEffects(
     UnitStatModifier MaxMovement,
     UnitStatModifier Leadership,
     UnitStatModifier VisionRadius,
+    UnitStatModifier Negotiate,
     UnitStatModifier Hitpoints,
     int RegenerationPercent,
     UnitStatModifier Armor,

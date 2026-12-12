@@ -446,6 +446,7 @@ public sealed class MercenaryTabViewModelTests
                 MaxMovement: default,
                 Leadership: default,
                 VisionRadius: default,
+                Negotiate: default,
                 Hitpoints: default,
                 RegenerationPercent: 0,
                 Armor: default,

@@ -130,6 +130,7 @@ internal static class UnitModifierCalculator
                 MaxMovement = ScaleStat(effects.MaxMovement, percent),
                 Leadership = ScaleStat(effects.Leadership, percent),
                 VisionRadius = ScaleStat(effects.VisionRadius, percent),
+                Negotiate = ScaleStat(effects.Negotiate, percent),
                 Hitpoints = ScaleStat(effects.Hitpoints, percent),
                 RegenerationPercent = ScaleValue(effects.RegenerationPercent, percent),
                 Armor = ScaleStat(effects.Armor, percent),

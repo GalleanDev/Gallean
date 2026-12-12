@@ -36,6 +36,10 @@ internal static class UnitModifierIconResolver
         {
             return IconMoniker.Vision;
         }
+        else if (HasValue(modifier.Effects.Negotiate))
+        {
+            return IconMoniker.ThiefSpy;
+        }
         else if (HasValue(modifier.Effects.Hitpoints) || modifier.Effects.DrainPercent > 0)
         {
             return IconMoniker.Hitpoint;

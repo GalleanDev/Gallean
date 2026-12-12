@@ -122,6 +122,11 @@ internal static partial class ItemStatRowBuilder
             yield return CreateRow(IconMoniker.Vision, Tr("Vision"), value);
         }
 
+        foreach (string value in UnitModifierFormatter.FormatValues(modifier.Effects.Negotiate))
+        {
+            yield return CreateRow(IconMoniker.ThiefSpy, Tr("Thief protection"), value);
+        }
+
         string? moveAbility = UnitMoveAbilityFormatter.Format(modifier.Effects.MoveAbility);
 
         if (moveAbility is not null)

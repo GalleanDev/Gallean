@@ -26,6 +26,7 @@ internal sealed class UnitModifierBuilder
                     MaxMovement = Add(effects.MaxMovement, other.MaxMovement),
                     Leadership = Add(effects.Leadership, other.Leadership),
                     VisionRadius = Add(effects.VisionRadius, other.VisionRadius),
+                    Negotiate = Add(effects.Negotiate, other.Negotiate),
                     Hitpoints = Add(effects.Hitpoints, other.Hitpoints),
                     RegenerationPercent = effects.RegenerationPercent + other.RegenerationPercent,
                     Armor = Add(effects.Armor, other.Armor),

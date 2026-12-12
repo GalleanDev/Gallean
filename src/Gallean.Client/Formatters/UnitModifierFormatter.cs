@@ -66,6 +66,11 @@ internal static class UnitModifierFormatter
             yield return Tr("{0} vision", value);
         }
 
+        foreach (string value in FormatValues(modifier.Effects.Negotiate))
+        {
+            yield return Tr("{0} thief protection", value);
+        }
+
         string? moveAbility = UnitMoveAbilityFormatter.Format(modifier.Effects.MoveAbility);
 
         if (moveAbility is not null)

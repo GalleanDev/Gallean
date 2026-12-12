@@ -815,9 +815,9 @@ public sealed class UnitStatsCalculatorTests
             .AddUnitDynamicUpgrade(dynamicUpgrade)
             .Build();
 
-        Assert.That(UnitStatsCalculator.GetNegotiate(definition, definition.Level, definitions), Is.EqualTo(10));
-        Assert.That(UnitStatsCalculator.GetNegotiate(definition, definition.Level + 3, definitions), Is.EqualTo(25));
-        Assert.That(UnitStatsCalculator.GetNegotiate(definition, definition.Level + 6, definitions), Is.EqualTo(30));
+        Assert.That(UnitStatsCalculator.GetNegotiate(definition, definition.Level, [], definitions), Is.EqualTo(10));
+        Assert.That(UnitStatsCalculator.GetNegotiate(definition, definition.Level + 3, [], definitions), Is.EqualTo(25));
+        Assert.That(UnitStatsCalculator.GetNegotiate(definition, definition.Level + 6, [], definitions), Is.EqualTo(30));
     }
 
     [Test]
@@ -826,7 +826,7 @@ public sealed class UnitStatsCalculatorTests
         UnitDefinition definition = BaseUnit();
         IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder().AddUnit(definition).Build();
 
-        Assert.That(UnitStatsCalculator.GetNegotiate(definition, definition.Level, definitions), Is.Zero);
+        Assert.That(UnitStatsCalculator.GetNegotiate(definition, definition.Level, [], definitions), Is.Zero);
     }
 
     [Test]
@@ -2835,5 +2835,31 @@ public sealed class UnitStatsCalculatorTests
             CriticalHitDamage: 20,
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
             DamageShare: 1.0)));
+    }
+
+    [Test]
+    public void NegotiateModifierTest()
+    {
+        UnitDefinition definition = BaseUnit() with { Negotiate = 10 };
+
+        UnitModifierDefinition guard = TestHelpers.SimpleModifier("guard") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with { Negotiate = new UnitStatModifier(5, 0) }
+        };
+        UnitModifierDefinition betrayal = TestHelpers.SimpleModifier("betrayal") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with { Negotiate = new UnitStatModifier(-20, 0) }
+        };
+
+        IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()
+            .AddUnit(definition)
+            .AddUnitModifier(guard)
+            .AddUnitModifier(betrayal)
+            .Build();
+
+        Assert.That(UnitStatsCalculator.GetNegotiate(definition, definition.Level, [UnitModifier.Permanent(guard.Id)], definitions), Is.EqualTo(15));
+        Assert.That(
+            UnitStatsCalculator.GetNegotiate(definition, definition.Level, [UnitModifier.Permanent(guard.Id), UnitModifier.Permanent(betrayal.Id)], definitions),
+            Is.EqualTo(-5));
     }
 }

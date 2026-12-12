@@ -203,11 +203,16 @@ internal static class UnitStatsCalculator
     public static int GetNegotiate(
         UnitDefinition definition,
         int level,
+        ImmutableArray<UnitModifier> modifiers,
         IGameDefinitionProvider definitions)
     {
         UnitDynamicUpgrade upgrade = UnitDynamicUpgradeCalculator.Calculate(definition, level, definitions);
+        ImmutableArray<UnitModifierEffects> effects = UnitModifierCalculator.GetEffectsAtAnyHitpoints(modifiers, definition, level, definitions);
+        ImmutableArray<UnitStatModifier> negotiateModifiers = [.. effects.Select(modifierEffects => modifierEffects.Negotiate)];
 
-        return (definition.Negotiate ?? 0) + upgrade.Negotiate;
+        int negotiate = (definition.Negotiate ?? 0) + upgrade.Negotiate;
+
+        return UnitStatModifierCalculator.ApplyStat(negotiateModifiers, negotiate, int.MinValue, int.MaxValue, UnitModifierStackingType.Chain);
     }
 
     public static UnitCosts GetCosts(

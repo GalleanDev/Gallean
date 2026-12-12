@@ -294,7 +294,7 @@ public sealed class UnitStatsProvider(
                     UnitStatsCalculator.GetMaxMovementPoints(definition, unit.Level, unit.Modifiers, definitions, globals),
                     UnitStatsCalculator.GetLeadership(definition, unit.Level, unit.Modifiers, definitions),
                     UnitStatsCalculator.GetVisionRadius(definition, unit.Level, unit.Modifiers, definitions, globals),
-                    UnitStatsCalculator.GetNegotiate(definition, unit.Level, definitions));
+                    UnitStatsCalculator.GetNegotiate(definition, unit.Level, unit.Modifiers, definitions));
             }
         }
 
