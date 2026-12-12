@@ -34,6 +34,7 @@ Gallean is fully localized into nine languages, which you can switch in the midd
 | 🇵🇱 | Polish | ✅ Supported |
 | 🇷🇺 | Russian | ✅ Supported |
 | 🇪🇸 | Spanish | ✅ Supported |
+| 🇺🇦 | Ukrainian | ✅ Supported |
 
 ## System requirements
 
@@ -86,7 +87,7 @@ Each client publishes as a Native AOT build for its own platform, so you need th
 dotnet publish
 ```
 
-The release will be in `dist/` at the root, for example `dist/Gallean-0.8.0-linux-x64.zip`.
+The release will be in `dist/` at the root, for example `dist/Gallean-0.20.5-linux-x64.zip`.
 
 ## Assets
 
