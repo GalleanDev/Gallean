@@ -449,10 +449,26 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
             Db.UnitWorldModifierConditionType.Ground => ConvertGroundCondition(RequiredField(worldModifier.Ground)),
             Db.UnitWorldModifierConditionType.Fortification => new UnitWorldModifierCondition.Fortification(),
             Db.UnitWorldModifierConditionType.Position => new UnitWorldModifierCondition.Position(
-                ConvertPosition(RequiredField(worldModifier.Position)))
+                ConvertPosition(RequiredField(worldModifier.Position))),
+            Db.UnitWorldModifierConditionType.Nearby => CreateNearbyCondition(globalDb, worldModifier)
         };
 
         return new UnitWorldModifier(condition, new UnitModifierDefinitionId(worldModifier.ModifierId));
+    }
+
+    private static UnitWorldModifierCondition CreateNearbyCondition(GlobalDatabase globalDb, Db.UnitWorldModifier worldModifier)
+    {
+        Db.Id modifierId = RequiredField(worldModifier.NearbyModifierId);
+
+        if (!globalDb.UnitModifiers.ContainsKey(modifierId))
+        {
+            throw new InvalidDataException($"Nearby unit modifier '{modifierId}' was not found.");
+        }
+
+        return new UnitWorldModifierCondition.Nearby(
+            new UnitModifierDefinitionId(modifierId),
+            RequiredField(worldModifier.Radius),
+            RequiredField(worldModifier.IsHostile));
     }
 
     private static UnitWorldModifierCondition ConvertGroundCondition(Db.GroundType ground)

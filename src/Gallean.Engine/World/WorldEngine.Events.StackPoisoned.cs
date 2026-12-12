@@ -9,6 +9,8 @@ internal partial class WorldEngine
 
         state = state with { Stacks = state.Stacks.SetItem(ev.StackId, updatedStack) };
 
+        state = UnitWorldModifierCalculator.UpdateUnitModifiers(state, Context.Definitions);
+
         return UnitGroupModifierCalculator.UpdateUnitModifiers(state, Context.Definitions);
     }
 }

@@ -335,4 +335,112 @@ public sealed class WorldEngineWorldModifierTests
             .Place(soldier, GridPosition.BackCenter, false)
             .Build()));
     }
+
+    [Test]
+    public void NearbyTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(9, 9);
+
+        UnitDefinition leaderDefinition = TestHelpers.SimpleLeaderDefinition(
+            TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
+            movementPoints: 20, leadership: 6);
+
+        UnitModifierDefinition banner = TestHelpers.SimpleModifier("banner");
+        UnitModifierDefinition curse = TestHelpers.SimpleModifier("curse");
+        UnitModifierDefinition bannerDamage = TestHelpers.SimpleModifier("bannerDamage") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with { Damage = new UnitStatModifier(0, 50) }
+        };
+        UnitModifierDefinition curseDamage = TestHelpers.SimpleModifier("curseDamage") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with { Damage = new UnitStatModifier(0, -30) }
+        };
+        UnitModifierDefinition summon = TestHelpers.SimpleModifier("summon") with
+        {
+            WorldModifiers =
+            [
+                new UnitWorldModifier(new UnitWorldModifierCondition.Nearby(banner.Id, 2, false), bannerDamage.Id),
+                new UnitWorldModifier(new UnitWorldModifierCondition.Nearby(curse.Id, 1, true), curseDamage.Id)
+            ]
+        };
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Human, map);
+        WorldPlayer enemyPlayer = TestHelpers.SimplePlayer(new WorldPlayerId(2), WorldRace.Undead, map);
+
+        WorldUnit summonLeader = TestHelpers.SimpleUnit(new WorldUnitId("summon"), leaderDefinition) with
+        {
+            Modifiers = [UnitModifier.Permanent(summon.Id), UnitModifier.FromWorld(curseDamage.Id)]
+        };
+        WorldUnit bannerLeader = TestHelpers.SimpleUnit(new WorldUnitId("banner"), leaderDefinition) with
+        {
+            Modifiers = [UnitModifier.Permanent(banner.Id), UnitModifier.Permanent(banner.Id)]
+        };
+        WorldUnit curseLeader = TestHelpers.SimpleUnit(new WorldUnitId("curse"), leaderDefinition) with { Modifiers = [UnitModifier.Permanent(curse.Id)] };
+
+        WorldStack summonStack = TestHelpers.SimpleStack(
+            new WorldStackId("summon"),
+            player.Id,
+            new WorldPosition(4, 4),
+            new UnitGrid<WorldUnit>.Builder()
+                .Place(summonLeader, GridPosition.FrontBottom, false)
+                .Build(),
+            movementPoints: 20);
+        WorldStack bannerStack = TestHelpers.SimpleStack(
+            new WorldStackId("banner"),
+            player.Id,
+            new WorldPosition(0, 4),
+            new UnitGrid<WorldUnit>.Builder()
+                .Place(bannerLeader, GridPosition.FrontBottom, false)
+                .Build(),
+            movementPoints: 20);
+        WorldStack curseStack = TestHelpers.SimpleStack(
+            new WorldStackId("curse"),
+            enemyPlayer.Id,
+            new WorldPosition(5, 5),
+            new UnitGrid<WorldUnit>.Builder()
+                .Place(curseLeader, GridPosition.FrontBottom, false)
+                .Build(),
+            movementPoints: 20);
+
+        WorldEngine engine = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(leaderDefinition)
+            .WithDefinition(banner)
+            .WithDefinition(curse)
+            .WithDefinition(bannerDamage)
+            .WithDefinition(curseDamage)
+            .WithDefinition(summon)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithDefinition(TestHelpers.SimpleLord(enemyPlayer.LordId, enemyPlayer.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithPlayer(enemyPlayer)
+            .WithStack(summonStack)
+            .WithStack(bannerStack)
+            .WithStack(curseStack)
+            .Build();
+
+        _ = engine.DispatchCommand(new WorldStartGameCommand());
+        _ = engine.DispatchCommand(new WorldMoveStackCommand(bannerStack.Id, new WorldPosition(2, 4), AvoidBattles: false));
+
+        WorldUnit bannerSummonLeader = summonLeader with
+        {
+            Modifiers =
+            [
+                UnitModifier.Permanent(summon.Id),
+                UnitModifier.FromWorld(bannerDamage.Id),
+                UnitModifier.FromWorld(bannerDamage.Id),
+                UnitModifier.FromWorld(curseDamage.Id)
+            ]
+        };
+
+        Assert.That(engine.State.Stacks[summonStack.Id].Units, Is.EqualTo(new UnitGrid<WorldUnit>.Builder()
+            .Place(bannerSummonLeader, GridPosition.FrontBottom, false)
+            .Build()));
+
+        _ = engine.DispatchCommand(new WorldMoveStackCommand(bannerStack.Id, new WorldPosition(1, 4), AvoidBattles: false));
+
+        Assert.That(engine.State.Stacks[summonStack.Id].Units, Is.EqualTo(new UnitGrid<WorldUnit>.Builder()
+            .Place(summonLeader, GridPosition.FrontBottom, false)
+            .Build()));
+    }
 }

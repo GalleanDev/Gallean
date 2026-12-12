@@ -8,6 +8,7 @@ public static partial class Db
         Terrain,
         Ground,
         Fortification,
-        Position
+        Position,
+        Nearby
     }
 }

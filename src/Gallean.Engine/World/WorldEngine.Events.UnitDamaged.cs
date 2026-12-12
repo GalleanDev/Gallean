@@ -10,6 +10,8 @@ internal partial class WorldEngine
 
         state = WorldUnitGroupCalculator.WithUnits(state, ev.Group, updatedUnits);
 
+        state = UnitWorldModifierCalculator.UpdateUnitModifiers(state, Context.Definitions);
+
         return UnitGroupModifierCalculator.UpdateUnitModifiers(state, Context.Definitions);
     }
 }

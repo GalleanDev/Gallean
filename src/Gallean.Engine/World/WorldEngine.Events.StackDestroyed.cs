@@ -20,7 +20,9 @@ internal partial class WorldEngine
             state = state with { Tombs = state.Tombs.Add(tomb.Id, tomb) };
         }
 
-        return WorldCommandHelpers.RemoveStack(state, ev.StackId, ev.Destroyer, ev.DestroyerPlayerId, Context.Globals);
+        state = WorldCommandHelpers.RemoveStack(state, ev.StackId, ev.Destroyer, ev.DestroyerPlayerId, Context.Globals);
+
+        return UnitWorldModifierCalculator.UpdateUnitModifiers(state, Context.Definitions);
     }
 
     private WorldTomb CreateTomb(WorldState state, WorldStack stack, WorldStackDestroyedEvent ev)

@@ -3569,7 +3569,8 @@ public sealed class GameDefinitionProviderTests
             new Db.UnitWorldModifier(new Db.Id("g000um0001"), Db.UnitWorldModifierConditionType.Ground, new Db.Id("g000um0003"), Ground: Db.GroundType.Forest),
             new Db.UnitWorldModifier(new Db.Id("g000um0001"), Db.UnitWorldModifierConditionType.Ground, new Db.Id("g000um0005"), Ground: Db.GroundType.Water),
             new Db.UnitWorldModifier(new Db.Id("g000um0001"), Db.UnitWorldModifierConditionType.Fortification, new Db.Id("g000um0005")),
-            new Db.UnitWorldModifier(new Db.Id("g000um0001"), Db.UnitWorldModifierConditionType.Position, new Db.Id("g000um0005"), Position: 3)
+            new Db.UnitWorldModifier(new Db.Id("g000um0001"), Db.UnitWorldModifierConditionType.Position, new Db.Id("g000um0005"), Position: 3),
+            new Db.UnitWorldModifier(new Db.Id("g000um0001"), Db.UnitWorldModifierConditionType.Nearby, new Db.Id("g000um0005"), NearbyModifierId: new Db.Id("g000um0002"), Radius: 4, IsHostile: true)
         ];
 
         GlobalDatabase globalDb = commonDb with
@@ -3589,7 +3590,8 @@ public sealed class GameDefinitionProviderTests
             new UnitWorldModifier(new UnitWorldModifierCondition.Feature(WorldMapFeature.Forest), new UnitModifierDefinitionId("g000um0003")),
             new UnitWorldModifier(new UnitWorldModifierCondition.Terrain(WorldMapTerrain.Water), new UnitModifierDefinitionId("g000um0005")),
             new UnitWorldModifier(new UnitWorldModifierCondition.Fortification(), new UnitModifierDefinitionId("g000um0005")),
-            new UnitWorldModifier(new UnitWorldModifierCondition.Position(GridPosition.BackCenter), new UnitModifierDefinitionId("g000um0005"))
+            new UnitWorldModifier(new UnitWorldModifierCondition.Position(GridPosition.BackCenter), new UnitModifierDefinitionId("g000um0005")),
+            new UnitWorldModifier(new UnitWorldModifierCondition.Nearby(new UnitModifierDefinitionId("g000um0002"), 4, true), new UnitModifierDefinitionId("g000um0005"))
         ]));
         Assert.That(otherModifier.WorldModifiers, Is.Empty);
     }
@@ -3793,5 +3795,26 @@ public sealed class GameDefinitionProviderTests
         Assert.That(
             () => new GameDefinitionProvider(globalDb, modId: null),
             Throws.InstanceOf<InvalidDataException>().With.Message.EqualTo("Unit modifier secondary attack effect 'Armor' is not supported."));
+    }
+
+    [Test]
+    public void UnknownNearbyModifierTest()
+    {
+        GlobalDatabase commonDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
+
+        List<Db.UnitWorldModifier> worldModifiers =
+        [
+            new(new Db.Id("g000um0001"), Db.UnitWorldModifierConditionType.Nearby, new Db.Id("g000um0005"), NearbyModifierId: new Db.Id("g000um9999"), Radius: 4, IsHostile: false)
+        ];
+
+        GlobalDatabase globalDb = commonDb with
+        {
+            UnitWorldModifiers = worldModifiers,
+            UnitWorldModifiersByBelongsToId = worldModifiers.ToLookup(entry => entry.BelongsToId)
+        };
+
+        Assert.That(
+            () => new GameDefinitionProvider(globalDb, modId: null),
+            Throws.TypeOf<InvalidDataException>().With.Message.EqualTo("Nearby unit modifier 'g000um9999' was not found."));
     }
 }

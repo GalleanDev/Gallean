@@ -664,7 +664,7 @@ public sealed class DatabaseTests
 
         ZipFile.ExtractToDirectory(GameDataCommon.Path, sb.GetPath("Data"));
         sb.CreateDirectory("Data/Mods/nevendaar/Globals");
-        sb.WriteTextFile("Data/Mods/nevendaar/Globals/GmodifW.json", """{"formatVersion":1,"rows":[{"BELONGS_TO":"g000um0001","TYPE":"Lord","LORD_CAT":"Warrior","MODIF_ID":"g000um0002"},{"BELONGS_TO":"g000um0001","TYPE":"Terrain","TERRAIN":"Undead","MODIF_ID":"g000um0003"},{"BELONGS_TO":"g000um0001","TYPE":"Ground","GROUND":"Forest","MODIF_ID":"g000um0005"},{"BELONGS_TO":"g000um0002","TYPE":"Fortification","MODIF_ID":"g000um0003"},{"BELONGS_TO":"g000um0002","TYPE":"Position","POSITION":3,"MODIF_ID":"g000um0005"}]}""");
+        sb.WriteTextFile("Data/Mods/nevendaar/Globals/GmodifW.json", """{"formatVersion":1,"rows":[{"BELONGS_TO":"g000um0001","TYPE":"Lord","LORD_CAT":"Warrior","MODIF_ID":"g000um0002"},{"BELONGS_TO":"g000um0001","TYPE":"Terrain","TERRAIN":"Undead","MODIF_ID":"g000um0003"},{"BELONGS_TO":"g000um0001","TYPE":"Ground","GROUND":"Forest","MODIF_ID":"g000um0005"},{"BELONGS_TO":"g000um0002","TYPE":"Fortification","MODIF_ID":"g000um0003"},{"BELONGS_TO":"g000um0002","TYPE":"Position","POSITION":3,"MODIF_ID":"g000um0005"},{"BELONGS_TO":"g000um0002","TYPE":"Nearby","NEAR_MODIF":"g000um0001","RADIUS":4,"HOSTILE":true,"MODIF_ID":"g000um0005"}]}""");
         ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"));
 
         GlobalDatabase db = GlobalDatabaseLoader.Load(sb.GetPath("Data.galleandata"));
@@ -676,7 +676,8 @@ public sealed class DatabaseTests
             new Db.UnitWorldModifier(new Db.Id("g000um0001"), Db.UnitWorldModifierConditionType.Terrain, new Db.Id("g000um0003"), Terrain: Db.TerrainType.Undead),
             new Db.UnitWorldModifier(new Db.Id("g000um0001"), Db.UnitWorldModifierConditionType.Ground, new Db.Id("g000um0005"), Ground: Db.GroundType.Forest),
             new Db.UnitWorldModifier(new Db.Id("g000um0002"), Db.UnitWorldModifierConditionType.Fortification, new Db.Id("g000um0003")),
-            new Db.UnitWorldModifier(new Db.Id("g000um0002"), Db.UnitWorldModifierConditionType.Position, new Db.Id("g000um0005"), Position: 3)
+            new Db.UnitWorldModifier(new Db.Id("g000um0002"), Db.UnitWorldModifierConditionType.Position, new Db.Id("g000um0005"), Position: 3),
+            new Db.UnitWorldModifier(new Db.Id("g000um0002"), Db.UnitWorldModifierConditionType.Nearby, new Db.Id("g000um0005"), NearbyModifierId: new Db.Id("g000um0001"), Radius: 4, IsHostile: true)
         ]));
     }
 }

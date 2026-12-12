@@ -13,6 +13,9 @@ public static partial class Db
         [property: JsonPropertyName("LORD_CAT")] LordType? LordCategory = null,
         [property: JsonPropertyName("TERRAIN")] TerrainType? Terrain = null,
         [property: JsonPropertyName("GROUND")] GroundType? Ground = null,
-        [property: JsonPropertyName("POSITION")] int? Position = null
+        [property: JsonPropertyName("POSITION")] int? Position = null,
+        [property: JsonPropertyName("NEAR_MODIF")] Id? NearbyModifierId = null,
+        [property: JsonPropertyName("RADIUS")] int? Radius = null,
+        [property: JsonPropertyName("HOSTILE")] bool? IsHostile = null
     );
 }

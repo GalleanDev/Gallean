@@ -21,6 +21,8 @@ internal partial class WorldEngine
 
         state = WorldUnitGroupCalculator.WithUnits(state, ev.Group, builder.Build());
 
+        state = UnitWorldModifierCalculator.UpdateUnitModifiers(state, Context.Definitions);
+
         return UnitGroupModifierCalculator.UpdateUnitModifiers(state, Context.Definitions);
     }
 }

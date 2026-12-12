@@ -13,7 +13,8 @@ internal static class UnitWorldModifierCalculator
         {
             WorldMapCell cell = state.Map.GetCellAt(stack.Position);
             WorldFortification? fortification = plan.GetFortificationAt(stack.Position);
-            UnitGrid<WorldUnit> units = UpdateUnitModifiers(stack.Units, stack.OwnerId, cell, fortification, state, definitions);
+            WorldFootprint footprint = GetFootprint(stack, plan);
+            UnitGrid<WorldUnit> units = UpdateUnitModifiers(stack.Units, stack.OwnerId, cell, fortification, footprint, state, definitions);
 
             if (!ReferenceEquals(units, stack.Units))
             {
@@ -24,7 +25,7 @@ internal static class UnitWorldModifierCalculator
         foreach (WorldFortification fortification in state.Fortifications.Values)
         {
             WorldPlayerId? ownerId = FortificationCalculator.GetOwner(fortification);
-            UnitGrid<WorldUnit> garrison = UpdateUnitModifiers(fortification.Garrison, ownerId, cell: null, fortification, state, definitions);
+            UnitGrid<WorldUnit> garrison = UpdateUnitModifiers(fortification.Garrison, ownerId, cell: null, fortification, fortification.Footprint, state, definitions);
 
             if (!ReferenceEquals(garrison, fortification.Garrison))
             {
@@ -40,6 +41,7 @@ internal static class UnitWorldModifierCalculator
         WorldPlayerId? ownerId,
         WorldMapCell? cell,
         WorldFortification? fortification,
+        WorldFootprint footprint,
         WorldState state,
         IGameDefinitionProvider definitions)
     {
@@ -57,7 +59,9 @@ internal static class UnitWorldModifierCalculator
 
                     foreach (UnitWorldModifier worldModifier in definition.WorldModifiers)
                     {
-                        if (Check(worldModifier.Condition, position, ownerId, cell, fortification, state, definitions))
+                        int count = GetCount(worldModifier.Condition, position, ownerId, cell, fortification, footprint, state, definitions);
+
+                        for (int index = 0; index < count; index++)
                         {
                             worldModifiers = worldModifiers.Add(UnitModifier.FromWorld(worldModifier.ModifierId));
                         }
@@ -74,23 +78,140 @@ internal static class UnitWorldModifierCalculator
         return result;
     }
 
-    private static bool Check(
+    private static int GetCount(
         UnitWorldModifierCondition condition,
         GridPosition position,
         WorldPlayerId? ownerId,
         WorldMapCell? cell,
         WorldFortification? fortification,
+        WorldFootprint footprint,
         WorldState state,
         IGameDefinitionProvider definitions)
     {
         return condition switch
         {
-            UnitWorldModifierCondition.Lord lord => ownerId is not null && GetLordCategory(ownerId.Value, state, definitions) == lord.Category,
-            UnitWorldModifierCondition.Terrain terrain => cell is not null && cell.Value.Terrain == terrain.Value,
-            UnitWorldModifierCondition.Feature feature => cell is not null && cell.Value.Feature == feature.Value,
-            UnitWorldModifierCondition.Fortification => fortification is WorldCapital or WorldCity,
-            UnitWorldModifierCondition.Position value => position == value.Value
+            UnitWorldModifierCondition.Lord lord => Count(ownerId is not null && GetLordCategory(ownerId.Value, state, definitions) == lord.Category),
+            UnitWorldModifierCondition.Terrain terrain => Count(cell is not null && cell.Value.Terrain == terrain.Value),
+            UnitWorldModifierCondition.Feature feature => Count(cell is not null && cell.Value.Feature == feature.Value),
+            UnitWorldModifierCondition.Fortification => Count(fortification is WorldCapital or WorldCity),
+            UnitWorldModifierCondition.Position value => Count(position == value.Value),
+            UnitWorldModifierCondition.Nearby nearby => CountNearbyModifiers(nearby, ownerId, footprint, state)
         };
+
+        static int Count(bool value)
+        {
+            if (value)
+            {
+                return 1;
+            }
+            else
+            {
+                return 0;
+            }
+        }
+    }
+
+    private static int CountNearbyModifiers(
+        UnitWorldModifierCondition.Nearby nearby,
+        WorldPlayerId? ownerId,
+        WorldFootprint footprint,
+        WorldState state)
+    {
+        WorldPlan plan = WorldPlan.For(state);
+        int count = 0;
+
+        foreach (WorldStack stack in state.Stacks.Values)
+        {
+            WorldFootprint stackFootprint = GetFootprint(stack, plan);
+
+            if (IsNearby(nearby, ownerId, footprint, stack.OwnerId, stackFootprint, state))
+            {
+                count += CountModifiers(stack.Units, nearby.ModifierId);
+            }
+        }
+
+        foreach (WorldFortification fortification in state.Fortifications.Values)
+        {
+            WorldPlayerId? fortificationOwnerId = FortificationCalculator.GetOwner(fortification);
+
+            if (IsNearby(nearby, ownerId, footprint, fortificationOwnerId, fortification.Footprint, state))
+            {
+                count += CountModifiers(fortification.Garrison, nearby.ModifierId);
+            }
+        }
+
+        return count;
+    }
+
+    private static bool IsNearby(
+        UnitWorldModifierCondition.Nearby nearby,
+        WorldPlayerId? ownerId,
+        WorldFootprint footprint,
+        WorldPlayerId? otherOwnerId,
+        WorldFootprint otherFootprint,
+        WorldState state)
+    {
+        if (GetDistance(footprint, otherFootprint) <= nearby.Radius)
+        {
+            return IsHostile() == nearby.IsHostile;
+        }
+        else
+        {
+            return false;
+        }
+
+        bool IsHostile()
+        {
+            if (ownerId is null || otherOwnerId is null)
+            {
+                return true;
+            }
+            else
+            {
+                return DiplomacyCalculator.IsHostile(state, ownerId.Value, otherOwnerId.Value);
+            }
+        }
+    }
+
+    private static WorldFootprint GetFootprint(WorldStack stack, WorldPlan plan)
+    {
+        WorldFortification? fortification = plan.GetFortificationAt(stack.Position);
+
+        if (fortification is null)
+        {
+            return new WorldFootprint(stack.Position, 1, 1);
+        }
+        else
+        {
+            return fortification.Footprint;
+        }
+    }
+
+    private static int GetDistance(WorldFootprint footprint, WorldFootprint other)
+    {
+        int right = footprint.TopLeft.X + footprint.Width - 1;
+        int bottom = footprint.TopLeft.Y + footprint.Height - 1;
+        int otherRight = other.TopLeft.X + other.Width - 1;
+        int otherBottom = other.TopLeft.Y + other.Height - 1;
+        int horizontal = Math.Max(other.TopLeft.X - right, footprint.TopLeft.X - otherRight);
+        int vertical = Math.Max(other.TopLeft.Y - bottom, footprint.TopLeft.Y - otherBottom);
+
+        return Math.Max(0, Math.Max(horizontal, vertical));
+    }
+
+    private static int CountModifiers(UnitGrid<WorldUnit> units, UnitModifierDefinitionId modifierId)
+    {
+        int count = 0;
+
+        foreach ((WorldUnit unit, _) in units.GetUnits())
+        {
+            if (unit.IsAlive)
+            {
+                count += unit.Modifiers.Count(modifier => modifier.DefinitionId == modifierId);
+            }
+        }
+
+        return count;
     }
 
     private static LordCategory GetLordCategory(WorldPlayerId playerId, WorldState state, IGameDefinitionProvider definitions)
