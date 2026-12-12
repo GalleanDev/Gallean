@@ -7,14 +7,16 @@
 
   <UserControl.Resources>
     <DataTemplate x:Key="UnitWardItemTemplate" x:DataType="local:UnitWardItemViewModel">
-      <Grid Classes="ward-item" Classes.active="{Binding IsActive}" ColumnDefinitions="Auto,*">
+      <Grid Classes="ward-item" ColumnDefinitions="Auto,*">
         <Panel Grid.Column="0" Classes="ward-item-icon">
-          <local:GlowVisual Classes="ward-glow" Color="{Binding Color}" IsVisible="{Binding IsActive}" />
-          <local:IconVisual Moniker="{Binding Icon}" Foreground="{Binding Color, Converter={x:Static local:ColorToBrushConverter.Instance}}" IsVisible="{Binding IsActive}" />
-          <local:IconVisual Classes="inactive" Moniker="{Binding Icon}" IsVisible="{Binding !IsActive}" />
+          <local:GlowVisual Classes="ward-glow" Color="{Binding Color}" IsVisible="{Binding State, Converter={x:Static local:EnumEqualsConverter.Instance}, ConverterParameter={x:Static local:UnitWardState.Active}}" />
+          <local:IconVisual Moniker="{Binding Icon}" Foreground="{Binding Color, Converter={x:Static local:ColorToBrushConverter.Instance}}" IsVisible="{Binding State, Converter={x:Static local:EnumEqualsConverter.Instance}, ConverterParameter={x:Static local:UnitWardState.Active}}" />
+          <local:IconVisual Classes="consumed" Moniker="{Binding Icon}" Foreground="{Binding Color, Converter={x:Static local:ColorToBrushConverter.Instance}}" IsVisible="{Binding State, Converter={x:Static local:EnumEqualsConverter.Instance}, ConverterParameter={x:Static local:UnitWardState.Consumed}}" />
+          <local:IconVisual Classes="absent" Moniker="{Binding Icon}" IsVisible="{Binding State, Converter={x:Static local:EnumEqualsConverter.Instance}, ConverterParameter={x:Static local:UnitWardState.Absent}}" />
         </Panel>
-        <TextBlock Grid.Column="1" Classes="caption" Text="{Binding Text}" Foreground="{Binding Color, Converter={x:Static local:ColorToBrushConverter.Instance}}" IsVisible="{Binding IsActive}" />
-        <TextBlock Grid.Column="1" Classes="caption inactive" Text="{Binding Text}" IsVisible="{Binding !IsActive}" />
+        <TextBlock Grid.Column="1" Classes="caption" Text="{Binding Text}" Foreground="{Binding Color, Converter={x:Static local:ColorToBrushConverter.Instance}}" IsVisible="{Binding State, Converter={x:Static local:EnumEqualsConverter.Instance}, ConverterParameter={x:Static local:UnitWardState.Active}}" />
+        <TextBlock Grid.Column="1" Classes="caption consumed" Text="{Binding Text}" Foreground="{Binding Color, Converter={x:Static local:ColorToBrushConverter.Instance}}" IsVisible="{Binding State, Converter={x:Static local:EnumEqualsConverter.Instance}, ConverterParameter={x:Static local:UnitWardState.Consumed}}" />
+        <TextBlock Grid.Column="1" Classes="caption absent" Text="{Binding Text}" IsVisible="{Binding State, Converter={x:Static local:EnumEqualsConverter.Instance}, ConverterParameter={x:Static local:UnitWardState.Absent}}" />
       </Grid>
     </DataTemplate>
   </UserControl.Resources>
@@ -89,11 +91,21 @@
       <Setter Property="FontSize" Value="{StaticResource FontSizeXs}" />
       <Setter Property="TextWrapping" Value="Wrap" />
     </Style>
-    <Style Selector="Grid.ward-item local|IconVisual.inactive">
+    <Style Selector="Grid.ward-item local|IconVisual.consumed">
+      <Setter Property="Opacity" Value="0.6" />
+    </Style>
+    <Style Selector="Grid.ward-item TextBlock.consumed">
+      <Setter Property="TextDecorations">
+        <TextDecorationCollection>
+          <TextDecoration Location="Strikethrough" StrokeThickness="2" StrokeThicknessUnit="Pixel" />
+        </TextDecorationCollection>
+      </Setter>
+    </Style>
+    <Style Selector="Grid.ward-item local|IconVisual.absent">
       <Setter Property="Opacity" Value="0.35" />
       <Setter Property="Foreground" Value="{StaticResource SecondaryTextBrush}" />
     </Style>
-    <Style Selector="Grid.ward-item TextBlock.inactive">
+    <Style Selector="Grid.ward-item TextBlock.absent">
       <Setter Property="Opacity" Value="0.35" />
       <Setter Property="Foreground" Value="{StaticResource SecondaryTextBrush}" />
     </Style>

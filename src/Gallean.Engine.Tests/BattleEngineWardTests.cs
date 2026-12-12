@@ -46,7 +46,7 @@ public sealed class BattleEngineWardTests
             .Build();
 
         UnitGrid<BattleUnit> expectedDefenderGrid = new UnitGrid<BattleUnit>.Builder()
-            .Place(defender, new GridPosition(0, 0), false)
+            .Place(defender with { ConsumedWards = [ward] }, new GridPosition(0, 0), false)
             .Build();
 
         Assert.That(engine.State, Is.EqualTo(
@@ -232,7 +232,7 @@ public sealed class BattleEngineWardTests
             ]);
 
         UnitGrid<BattleUnit> expectedDefenderGrid = new UnitGrid<BattleUnit>.Builder()
-            .Place(defender, new GridPosition(0, 0), false)
+            .Place(defender with { ConsumedWards = [ward] }, new GridPosition(0, 0), false)
             .Build();
 
         UnitGrid<BattleUnit> expectedAttackerGrid = new UnitGrid<BattleUnit>.Builder()

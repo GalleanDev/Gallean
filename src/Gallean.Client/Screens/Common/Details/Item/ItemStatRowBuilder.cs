@@ -116,7 +116,7 @@ internal static partial class ItemStatRowBuilder
 
         foreach (UnitWard ward in modifier.Effects.Wards)
         {
-            UnitWardItemViewModel item = UnitWardItemBuilder.Build(ward, isActive: true, definitions, texts);
+            UnitWardItemViewModel item = UnitWardItemBuilder.Build(ward, UnitWardState.Active, definitions, texts);
 
             yield return ward.Category switch
             {

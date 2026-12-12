@@ -8,20 +8,29 @@ internal partial class BattleEngine
     {
         BattleUnit unit = state.GetUnit(ev.UnitId);
         ImmutableArray<UnitWard> wards;
+        ImmutableArray<UnitWard> consumedWards;
 
-        if (ev.Modifier.Ward is not null)
+        if (ev.Modifier.Ward is null)
+        {
+            wards = unit.Wards;
+            consumedWards = unit.ConsumedWards;
+        }
+        else if (unit.Wards.Contains(ev.Modifier.Ward))
         {
             wards = unit.Wards.Remove(ev.Modifier.Ward);
+            consumedWards = unit.ConsumedWards;
         }
         else
         {
             wards = unit.Wards;
+            consumedWards = unit.ConsumedWards.Remove(ev.Modifier.Ward);
         }
 
         BattleUnit unmodifiedUnit = unit with
         {
             Modifiers = unit.Modifiers.Remove(UnitModifier.FromAttack(ev.Modifier.ModifierId)),
             Wards = wards,
+            ConsumedWards = consumedWards,
             WardModifiers = unit.WardModifiers.Remove(ev.Modifier)
         };
 
