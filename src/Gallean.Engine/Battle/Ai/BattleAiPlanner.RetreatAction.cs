@@ -162,7 +162,7 @@ internal sealed partial class BattleAiPlanner
 
         private bool CanAttack(BattleState state, BattleUnit unit, BattleUnit target)
         {
-            foreach ((BattleAttackTarget attackTarget, _) in TargetProvider.GetAttackTargets(state, unit))
+            foreach ((BattleAttackTarget attackTarget, _) in TargetProvider.GetUnitTargets(state, unit))
             {
                 if (attackTarget is BattleAttackUnitTarget unitTarget && unitTarget.UnitId == target.Id)
                 {
