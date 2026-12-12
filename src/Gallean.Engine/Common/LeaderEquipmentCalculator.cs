@@ -109,6 +109,24 @@ internal static class LeaderEquipmentCalculator
         };
     }
 
+    public static bool CanUse(LeaderEquipmentSlot slot, LeaderAbility abilities)
+    {
+        foreach (ItemCategory category in Enum.GetValues<ItemCategory>())
+        {
+            if (CanPlace(category, slot))
+            {
+                LeaderAbility? requiredAbility = GetRequiredAbility(category);
+
+                if (requiredAbility is null || abilities.HasFlag(requiredAbility.Value))
+                {
+                    return true;
+                }
+            }
+        }
+
+        return false;
+    }
+
     public static bool IsConsumable(ItemCategory category)
     {
         return category switch

@@ -9,6 +9,9 @@ public static partial class Db
         Ground,
         Fortification,
         Position,
-        Nearby
+        Nearby,
+        EquipmentItem,
+        EquipmentOccupied,
+        EquipmentEmpty
     }
 }

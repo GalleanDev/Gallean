@@ -446,11 +446,19 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
                 ConvertLordCategory(RequiredField(worldModifier.LordCategory))),
             Db.UnitWorldModifierConditionType.Terrain => new UnitWorldModifierCondition.Terrain(
                 ConvertTerrain(RequiredField(worldModifier.Terrain))),
-            Db.UnitWorldModifierConditionType.Ground => ConvertGroundCondition(RequiredField(worldModifier.Ground)),
+            Db.UnitWorldModifierConditionType.Ground =>
+                ConvertGroundCondition(RequiredField(worldModifier.Ground)),
             Db.UnitWorldModifierConditionType.Fortification => new UnitWorldModifierCondition.Fortification(),
             Db.UnitWorldModifierConditionType.Position => new UnitWorldModifierCondition.Position(
                 ConvertPosition(RequiredField(worldModifier.Position))),
-            Db.UnitWorldModifierConditionType.Nearby => CreateNearbyCondition(globalDb, worldModifier)
+            Db.UnitWorldModifierConditionType.Nearby =>
+                CreateNearbyCondition(globalDb, worldModifier),
+            Db.UnitWorldModifierConditionType.EquipmentItem =>
+                CreateEquipmentItemCondition(globalDb, worldModifier),
+            Db.UnitWorldModifierConditionType.EquipmentOccupied => new UnitWorldModifierCondition.EquipmentOccupied(
+                ConvertLeaderEquipmentSlot(RequiredField(worldModifier.Slot))),
+            Db.UnitWorldModifierConditionType.EquipmentEmpty => new UnitWorldModifierCondition.EquipmentEmpty(
+                ConvertLeaderEquipmentSlot(RequiredField(worldModifier.Slot)))
         };
 
         return new UnitWorldModifier(condition, new UnitModifierDefinitionId(worldModifier.ModifierId));
@@ -469,6 +477,33 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
             new UnitModifierDefinitionId(modifierId),
             RequiredField(worldModifier.Radius),
             RequiredField(worldModifier.IsHostile));
+    }
+
+    private static UnitWorldModifierCondition CreateEquipmentItemCondition(GlobalDatabase globalDb, Db.UnitWorldModifier worldModifier)
+    {
+        LeaderEquipmentSlot slot = ConvertLeaderEquipmentSlot(RequiredField(worldModifier.Slot));
+        Db.Id itemId = RequiredField(worldModifier.ItemId);
+
+        if (!globalDb.Items.ContainsKey(itemId))
+        {
+            throw new InvalidDataException($"Equipment item '{itemId}' was not found.");
+        }
+
+        return new UnitWorldModifierCondition.EquipmentItem(slot, new ItemDefinitionId(itemId));
+    }
+
+    private static LeaderEquipmentSlot ConvertLeaderEquipmentSlot(Db.LeaderEquipmentSlotType slot)
+    {
+        return slot switch
+        {
+            Db.LeaderEquipmentSlotType.Banner => LeaderEquipmentSlot.Banner,
+            Db.LeaderEquipmentSlotType.Tome => LeaderEquipmentSlot.Tome,
+            Db.LeaderEquipmentSlotType.Battle1 => LeaderEquipmentSlot.Battle1,
+            Db.LeaderEquipmentSlotType.Battle2 => LeaderEquipmentSlot.Battle2,
+            Db.LeaderEquipmentSlotType.Artifact1 => LeaderEquipmentSlot.Artifact1,
+            Db.LeaderEquipmentSlotType.Artifact2 => LeaderEquipmentSlot.Artifact2,
+            Db.LeaderEquipmentSlotType.Boots => LeaderEquipmentSlot.Boots
+        };
     }
 
     private static UnitWorldModifierCondition ConvertGroundCondition(Db.GroundType ground)

@@ -3759,7 +3759,10 @@ public sealed class GameDefinitionProviderTests
             new Db.UnitWorldModifier(new Db.Id("g000um0001"), Db.UnitWorldModifierConditionType.Ground, new Db.Id("g000um0005"), Ground: Db.GroundType.Water),
             new Db.UnitWorldModifier(new Db.Id("g000um0001"), Db.UnitWorldModifierConditionType.Fortification, new Db.Id("g000um0005")),
             new Db.UnitWorldModifier(new Db.Id("g000um0001"), Db.UnitWorldModifierConditionType.Position, new Db.Id("g000um0005"), Position: 3),
-            new Db.UnitWorldModifier(new Db.Id("g000um0001"), Db.UnitWorldModifierConditionType.Nearby, new Db.Id("g000um0005"), NearbyModifierId: new Db.Id("g000um0002"), Radius: 4, IsHostile: true)
+            new Db.UnitWorldModifier(new Db.Id("g000um0001"), Db.UnitWorldModifierConditionType.Nearby, new Db.Id("g000um0005"), NearbyModifierId: new Db.Id("g000um0002"), Radius: 4, IsHostile: true),
+            new Db.UnitWorldModifier(new Db.Id("g000um0001"), Db.UnitWorldModifierConditionType.EquipmentOccupied, new Db.Id("g000um0005"), Slot: Db.LeaderEquipmentSlotType.Banner),
+            new Db.UnitWorldModifier(new Db.Id("g000um0001"), Db.UnitWorldModifierConditionType.EquipmentItem, new Db.Id("g000um0005"), Slot: Db.LeaderEquipmentSlotType.Artifact2, ItemId: new Db.Id("g000ig2001")),
+            new Db.UnitWorldModifier(new Db.Id("g000um0001"), Db.UnitWorldModifierConditionType.EquipmentEmpty, new Db.Id("g000um0005"), Slot: Db.LeaderEquipmentSlotType.Boots)
         ];
 
         GlobalDatabase globalDb = commonDb with
@@ -3780,7 +3783,10 @@ public sealed class GameDefinitionProviderTests
             new UnitWorldModifier(new UnitWorldModifierCondition.Terrain(WorldMapTerrain.Water), new UnitModifierDefinitionId("g000um0005")),
             new UnitWorldModifier(new UnitWorldModifierCondition.Fortification(), new UnitModifierDefinitionId("g000um0005")),
             new UnitWorldModifier(new UnitWorldModifierCondition.Position(GridPosition.BackCenter), new UnitModifierDefinitionId("g000um0005")),
-            new UnitWorldModifier(new UnitWorldModifierCondition.Nearby(new UnitModifierDefinitionId("g000um0002"), 4, true), new UnitModifierDefinitionId("g000um0005"))
+            new UnitWorldModifier(new UnitWorldModifierCondition.Nearby(new UnitModifierDefinitionId("g000um0002"), 4, true), new UnitModifierDefinitionId("g000um0005")),
+            new UnitWorldModifier(new UnitWorldModifierCondition.EquipmentOccupied(LeaderEquipmentSlot.Banner), new UnitModifierDefinitionId("g000um0005")),
+            new UnitWorldModifier(new UnitWorldModifierCondition.EquipmentItem(LeaderEquipmentSlot.Artifact2, new ItemDefinitionId("g000ig2001")), new UnitModifierDefinitionId("g000um0005")),
+            new UnitWorldModifier(new UnitWorldModifierCondition.EquipmentEmpty(LeaderEquipmentSlot.Boots), new UnitModifierDefinitionId("g000um0005"))
         ]));
         Assert.That(otherModifier.WorldModifiers, Is.Empty);
     }
@@ -4284,6 +4290,48 @@ public sealed class GameDefinitionProviderTests
     }
 
     [Test]
+    public void UnknownEquipmentItemTest()
+    {
+        GlobalDatabase commonDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
+
+        List<Db.UnitWorldModifier> worldModifiers =
+        [
+            new Db.UnitWorldModifier(new Db.Id("g000um0001"), Db.UnitWorldModifierConditionType.EquipmentItem, new Db.Id("g000um0005"), Slot: Db.LeaderEquipmentSlotType.Artifact1, ItemId: new Db.Id("g000ig9999"))
+        ];
+
+        GlobalDatabase globalDb = commonDb with
+        {
+            UnitWorldModifiers = worldModifiers,
+            UnitWorldModifiersByBelongsToId = worldModifiers.ToLookup(entry => entry.BelongsToId)
+        };
+
+        Assert.That(
+            () => new GameDefinitionProvider(globalDb, modId: null),
+            Throws.TypeOf<InvalidDataException>().With.Message.EqualTo("Equipment item 'g000ig9999' was not found."));
+    }
+
+    [Test]
+    public void EquipmentEmptyWithoutSlotTest()
+    {
+        GlobalDatabase commonDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
+
+        List<Db.UnitWorldModifier> worldModifiers =
+        [
+            new Db.UnitWorldModifier(new Db.Id("g000um0001"), Db.UnitWorldModifierConditionType.EquipmentEmpty, new Db.Id("g000um0005"))
+        ];
+
+        GlobalDatabase globalDb = commonDb with
+        {
+            UnitWorldModifiers = worldModifiers,
+            UnitWorldModifiersByBelongsToId = worldModifiers.ToLookup(entry => entry.BelongsToId)
+        };
+
+        Assert.That(
+            () => new GameDefinitionProvider(globalDb, modId: null),
+            Throws.TypeOf<InvalidDataException>().With.Message.EqualTo("Required game data field is missing."));
+    }
+
+    [Test]
     public void UnitModifierFractionalPercentTest()
     {
         GlobalDatabase commonDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
@@ -4377,5 +4425,26 @@ public sealed class GameDefinitionProviderTests
         Assert.That(
             () => new GameDefinitionProvider(globalDb, modId: null),
             Throws.InstanceOf<InvalidDataException>().With.Message.EqualTo("Unit modifier percent is invalid."));
+    }
+
+    [Test]
+    public void EquipmentItemWithoutItemTest()
+    {
+        GlobalDatabase commonDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
+
+        List<Db.UnitWorldModifier> worldModifiers =
+        [
+            new Db.UnitWorldModifier(new Db.Id("g000um0001"), Db.UnitWorldModifierConditionType.EquipmentItem, new Db.Id("g000um0005"), Slot: Db.LeaderEquipmentSlotType.Artifact1)
+        ];
+
+        GlobalDatabase globalDb = commonDb with
+        {
+            UnitWorldModifiers = worldModifiers,
+            UnitWorldModifiersByBelongsToId = worldModifiers.ToLookup(entry => entry.BelongsToId)
+        };
+
+        Assert.That(
+            () => new GameDefinitionProvider(globalDb, modId: null),
+            Throws.TypeOf<InvalidDataException>().With.Message.EqualTo("Required game data field is missing."));
     }
 }

@@ -443,4 +443,137 @@ public sealed class WorldEngineWorldModifierTests
             .Place(summonLeader, GridPosition.FrontBottom, false)
             .Build()));
     }
+
+    [Test]
+    public void EquipmentTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(2, 2);
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map);
+        UnitDefinition leaderDefinition = TestHelpers.SimpleLeaderDefinition(
+                TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
+                movementPoints: 10, leadership: 6) with
+            {
+                LeaderAbilities = LeaderAbility.WeaponArmorUse
+            };
+
+        UnitModifierDefinition equipped = TestHelpers.SimpleModifier("equipped");
+        UnitModifierDefinition ringFirst = TestHelpers.SimpleModifier("ringFirst");
+        UnitModifierDefinition ringSecond = TestHelpers.SimpleModifier("ringSecond");
+        UnitModifierDefinition emptyFirst = TestHelpers.SimpleModifier("emptyFirst");
+        UnitModifierDefinition emptySecond = TestHelpers.SimpleModifier("emptySecond");
+        UnitModifierDefinition emptyBoots = TestHelpers.SimpleModifier("emptyBoots");
+        UnitModifierDefinition emptyBattle = TestHelpers.SimpleModifier("emptyBattle");
+        ItemDefinitionId ringId = new("ring");
+        UnitModifierDefinition perk = TestHelpers.SimpleModifier("perk") with
+        {
+            WorldModifiers =
+            [
+                new UnitWorldModifier(new UnitWorldModifierCondition.EquipmentOccupied(LeaderEquipmentSlot.Artifact1), equipped.Id),
+                new UnitWorldModifier(new UnitWorldModifierCondition.EquipmentItem(LeaderEquipmentSlot.Artifact1, ringId), ringFirst.Id),
+                new UnitWorldModifier(new UnitWorldModifierCondition.EquipmentItem(LeaderEquipmentSlot.Artifact2, ringId), ringSecond.Id),
+                new UnitWorldModifier(new UnitWorldModifierCondition.EquipmentEmpty(LeaderEquipmentSlot.Artifact1), emptyFirst.Id),
+                new UnitWorldModifier(new UnitWorldModifierCondition.EquipmentEmpty(LeaderEquipmentSlot.Artifact2), emptySecond.Id),
+                new UnitWorldModifier(new UnitWorldModifierCondition.EquipmentEmpty(LeaderEquipmentSlot.Boots), emptyBoots.Id),
+                new UnitWorldModifier(new UnitWorldModifierCondition.EquipmentEmpty(LeaderEquipmentSlot.Battle1), emptyBattle.Id)
+            ]
+        };
+
+        ItemDefinition armor = new(
+            new ItemDefinitionId("armor"),
+            new GlobalTextId("name"),
+            new GlobalTextId("desc"),
+            ItemCategory.Armor,
+            WorldResourceSet.Empty,
+            EquipmentModifierId: null,
+            EquipmentAttackId: null,
+            Effect: null,
+            AnimationUnitId: null);
+        ItemDefinition ring = new(
+            ringId,
+            new GlobalTextId("name"),
+            new GlobalTextId("desc"),
+            ItemCategory.Armor,
+            WorldResourceSet.Empty,
+            EquipmentModifierId: null,
+            EquipmentAttackId: null,
+            Effect: null,
+            AnimationUnitId: null);
+
+        WorldItem armorItem = new(new WorldItemId("Armor"), armor.Id, Charges: null);
+        WorldItem ringItem = new(new WorldItemId("Ring"), ring.Id, Charges: null);
+
+        WorldUnit leader = new(new WorldUnitId("leader"), leaderDefinition.Id, leaderDefinition.MaxHitpoints, 0, 1, [UnitModifier.Permanent(perk.Id)], null, false);
+
+        WorldStack stack = TestHelpers.SimpleStack(
+                new WorldStackId("Stack1"),
+                player.Id,
+                new WorldPosition(0, 0),
+                new UnitGrid<WorldUnit>.Builder()
+                    .Place(leader, GridPosition.FrontBottom, false)
+                    .Build(),
+                movementPoints: 10) with
+            {
+                Inventory = new WorldInventory([armorItem, ringItem])
+            };
+
+        WorldEngine engine = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(leaderDefinition)
+            .WithDefinition(equipped)
+            .WithDefinition(ringFirst)
+            .WithDefinition(ringSecond)
+            .WithDefinition(emptyFirst)
+            .WithDefinition(emptySecond)
+            .WithDefinition(emptyBoots)
+            .WithDefinition(emptyBattle)
+            .WithDefinition(perk)
+            .WithDefinition(armor)
+            .WithDefinition(ring)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithStack(stack)
+            .Build();
+
+        _ = engine.DispatchCommand(new WorldStartGameCommand());
+
+        engine.CheckCommand(
+            new WorldEquipItemCommand(stack.Id, armorItem.Id, LeaderEquipmentSlot.Artifact1),
+            [new WorldItemEquippedEvent(stack.Id, armorItem, LeaderEquipmentSlot.Artifact1)]);
+
+        Assert.That(engine.State.Stacks[stack.Id], Is.EqualTo(stack with
+        {
+            Inventory = new WorldInventory([ringItem]),
+            Equipment = LeaderEquipment.Empty.With(LeaderEquipmentSlot.Artifact1, armorItem),
+            Units = new UnitGrid<WorldUnit>.Builder()
+                .Place(leader with { Modifiers = [UnitModifier.Permanent(perk.Id), UnitModifier.FromWorld(equipped.Id), UnitModifier.FromWorld(emptySecond.Id), UnitModifier.FromWorld(emptyBattle.Id)] }, GridPosition.FrontBottom, false)
+                .Build()
+        }));
+
+        engine.CheckCommand(
+            new WorldEquipItemCommand(stack.Id, ringItem.Id, LeaderEquipmentSlot.Artifact2),
+            [new WorldItemEquippedEvent(stack.Id, ringItem, LeaderEquipmentSlot.Artifact2)]);
+
+        Assert.That(engine.State.Stacks[stack.Id], Is.EqualTo(stack with
+        {
+            Inventory = WorldInventory.Empty,
+            Equipment = LeaderEquipment.Empty.With(LeaderEquipmentSlot.Artifact1, armorItem).With(LeaderEquipmentSlot.Artifact2, ringItem),
+            Units = new UnitGrid<WorldUnit>.Builder()
+                .Place(leader with { Modifiers = [UnitModifier.Permanent(perk.Id), UnitModifier.FromWorld(equipped.Id), UnitModifier.FromWorld(ringSecond.Id), UnitModifier.FromWorld(emptyBattle.Id)] }, GridPosition.FrontBottom, false)
+                .Build()
+        }));
+
+        engine.CheckCommand(
+            new WorldUnequipItemCommand(stack.Id, LeaderEquipmentSlot.Artifact1),
+            [new WorldItemUnequippedEvent(stack.Id, LeaderEquipmentSlot.Artifact1)]);
+
+        Assert.That(engine.State.Stacks[stack.Id], Is.EqualTo(stack with
+        {
+            Inventory = new WorldInventory([armorItem]),
+            Equipment = LeaderEquipment.Empty.With(LeaderEquipmentSlot.Artifact2, ringItem),
+            Units = new UnitGrid<WorldUnit>.Builder()
+                .Place(leader with { Modifiers = [UnitModifier.Permanent(perk.Id), UnitModifier.FromWorld(ringSecond.Id), UnitModifier.FromWorld(emptyFirst.Id), UnitModifier.FromWorld(emptyBattle.Id)] }, GridPosition.FrontBottom, false)
+                .Build()
+        }));
+    }
 }

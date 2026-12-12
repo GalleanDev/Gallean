@@ -16,6 +16,8 @@ public static partial class Db
         [property: JsonPropertyName("POSITION")] int? Position = null,
         [property: JsonPropertyName("NEAR_MODIF")] Id? NearbyModifierId = null,
         [property: JsonPropertyName("RADIUS")] int? Radius = null,
-        [property: JsonPropertyName("HOSTILE")] bool? IsHostile = null
+        [property: JsonPropertyName("HOSTILE")] bool? IsHostile = null,
+        [property: JsonPropertyName("SLOT")] LeaderEquipmentSlotType? Slot = null,
+        [property: JsonPropertyName("ITEM_ID")] Id? ItemId = null
     );
 }

@@ -14,7 +14,7 @@ internal static class UnitWorldModifierCalculator
             WorldMapCell cell = state.Map.GetCellAt(stack.Position);
             WorldFortification? fortification = plan.GetFortificationAt(stack.Position);
             WorldFootprint footprint = GetFootprint(stack, plan);
-            UnitGrid<WorldUnit> units = UpdateUnitModifiers(stack.Units, stack.OwnerId, cell, fortification, footprint, state, definitions);
+            UnitGrid<WorldUnit> units = UpdateUnitModifiers(stack.Units, stack.OwnerId, cell, fortification, footprint, stack.Equipment, state, definitions);
 
             if (!ReferenceEquals(units, stack.Units))
             {
@@ -25,7 +25,7 @@ internal static class UnitWorldModifierCalculator
         foreach (WorldFortification fortification in state.Fortifications.Values)
         {
             WorldPlayerId? ownerId = FortificationCalculator.GetOwner(fortification);
-            UnitGrid<WorldUnit> garrison = UpdateUnitModifiers(fortification.Garrison, ownerId, cell: null, fortification, fortification.Footprint, state, definitions);
+            UnitGrid<WorldUnit> garrison = UpdateUnitModifiers(fortification.Garrison, ownerId, cell: null, fortification, fortification.Footprint, LeaderEquipment.Empty, state, definitions);
 
             if (!ReferenceEquals(garrison, fortification.Garrison))
             {
@@ -42,6 +42,7 @@ internal static class UnitWorldModifierCalculator
         WorldMapCell? cell,
         WorldFortification? fortification,
         WorldFootprint footprint,
+        LeaderEquipment equipment,
         WorldState state,
         IGameDefinitionProvider definitions)
     {
@@ -59,7 +60,7 @@ internal static class UnitWorldModifierCalculator
 
                     foreach (UnitWorldModifier worldModifier in definition.WorldModifiers)
                     {
-                        int count = GetCount(worldModifier.Condition, position, ownerId, cell, fortification, footprint, state, definitions);
+                        int count = GetCount(worldModifier.Condition, position, ownerId, cell, fortification, footprint, equipment, units, state, definitions);
 
                         for (int index = 0; index < count; index++)
                         {
@@ -85,6 +86,8 @@ internal static class UnitWorldModifierCalculator
         WorldMapCell? cell,
         WorldFortification? fortification,
         WorldFootprint footprint,
+        LeaderEquipment equipment,
+        UnitGrid<WorldUnit> units,
         WorldState state,
         IGameDefinitionProvider definitions)
     {
@@ -95,7 +98,10 @@ internal static class UnitWorldModifierCalculator
             UnitWorldModifierCondition.Feature feature => Count(cell is not null && cell.Value.Feature == feature.Value),
             UnitWorldModifierCondition.Fortification => Count(fortification is WorldCapital or WorldCity),
             UnitWorldModifierCondition.Position value => Count(position == value.Value),
-            UnitWorldModifierCondition.Nearby nearby => CountNearbyModifiers(nearby, ownerId, footprint, state)
+            UnitWorldModifierCondition.Nearby nearby => CountNearbyModifiers(nearby, ownerId, footprint, state),
+            UnitWorldModifierCondition.EquipmentItem value => Count(HasEquipmentItem(equipment, value)),
+            UnitWorldModifierCondition.EquipmentOccupied value => Count(equipment[value.Slot] is not null),
+            UnitWorldModifierCondition.EquipmentEmpty value => Count(equipment[value.Slot] is null && CanUseEquipment(units, value.Slot, definitions))
         };
 
         static int Count(bool value)
@@ -109,6 +115,34 @@ internal static class UnitWorldModifierCalculator
                 return 0;
             }
         }
+    }
+
+    private static bool HasEquipmentItem(LeaderEquipment equipment, UnitWorldModifierCondition.EquipmentItem condition)
+    {
+        WorldItem? item = equipment[condition.Slot];
+
+        return item is not null && item.DefinitionId == condition.ItemId;
+    }
+
+    private static bool CanUseEquipment(UnitGrid<WorldUnit> units, LeaderEquipmentSlot slot, IGameDefinitionProvider definitions)
+    {
+        foreach ((WorldUnit unit, _) in units.GetUnits())
+        {
+            UnitDefinition definition = definitions.GetUnit(unit.DefinitionId);
+
+            if (definition.Leadership is > 0)
+            {
+                ImmutableArray<UnitModifier> modifiers = unit.Modifiers.RemoveAll(modifier => modifier.Source is UnitModifierSource.World);
+                LeaderAbility abilities = UnitStatsCalculator.GetLeaderAbilities(definition, modifiers, definitions);
+
+                if (LeaderEquipmentCalculator.CanUse(slot, abilities))
+                {
+                    return true;
+                }
+            }
+        }
+
+        return false;
     }
 
     private static int CountNearbyModifiers(
