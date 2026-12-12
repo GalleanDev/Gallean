@@ -10,7 +10,7 @@ internal sealed partial class BattleItemViewModel(
     string name,
     AssetSpriteKey.ItemIcon spriteKey,
     bool isActive,
-    bool canUse) : ObservableObject
+    bool canUse) : ObservableObject, IDragSource
 {
     public LeaderEquipmentSlot Slot { get; } = slot;
 
@@ -28,6 +28,23 @@ internal sealed partial class BattleItemViewModel(
     [ObservableProperty]
     [NotifyCanExecuteChangedFor(nameof(SelectCommand))]
     public partial bool CanUse { get; private set; } = canUse;
+
+    public DragPreview? DragPreview
+    {
+        get
+        {
+            if (CanUse)
+            {
+                return new DragPreview(SpriteKey, DragPreviewType.Item);
+            }
+            else
+            {
+                return null;
+            }
+        }
+    }
+
+    public IDragSourceReference DragReference => new BattleItemReference(Slot);
 
     public void Update(BattleItemViewModel other)
     {

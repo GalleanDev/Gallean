@@ -7,7 +7,7 @@ using Gallean.Configuration;
 
 namespace Gallean.Client;
 
-internal sealed partial class BattleVisual : AbstractAnimatedVisual
+internal sealed partial class BattleVisual : AbstractAnimatedVisual, IDropTargetSurface
 {
     private readonly AnimationClock animationClock = new();
     private readonly BattleRenderContentProvider contentProvider = new();
@@ -54,6 +54,11 @@ internal sealed partial class BattleVisual : AbstractAnimatedVisual
         {
             InvalidateVisual();
         }
+    }
+
+    public IDragTargetReference? GetDropTargetAt(Point position)
+    {
+        return HitTest(position);
     }
 
     protected override void OnPointerPressed(PointerPressedEventArgs e)
@@ -343,7 +348,12 @@ internal sealed partial class BattleVisual : AbstractAnimatedVisual
 
     private BattleGridTile? HitTestPointer(PointerEventArgs e)
     {
-        Point scene = BattleRenderLayout.ScreenToScene(e.GetPosition(this), Bounds.Width, Bounds.Height);
+        return HitTest(e.GetPosition(this));
+    }
+
+    private BattleGridTile? HitTest(Point position)
+    {
+        Point scene = BattleRenderLayout.ScreenToScene(position, Bounds.Width, Bounds.Height);
 
         return BattleHitTester.HitTest(ViewModel.RenderState.HitTargets, scene);
     }
