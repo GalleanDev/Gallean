@@ -155,14 +155,26 @@ internal static class UnitAttackStatsCalculator
         }
     }
 
-    private static bool HasCriticalHit(UnitAttackDefinition attack, LeaderAbility abilities)
+    private static bool HasCriticalHit(UnitAttackDefinition attack, LeaderAbility abilities, GlobalVariables globals)
     {
-        return attack.Type is UnitAttackType.Damage && (attack.HasCriticalHit || abilities.HasFlag(LeaderAbility.CriticalHit));
+        return CanCriticalHit(attack.Type, globals) && (attack.HasCriticalHit || abilities.HasFlag(LeaderAbility.CriticalHit));
+    }
+
+    private static bool CanCriticalHit(UnitAttackType type, GlobalVariables globals)
+    {
+        if (type is UnitAttackType.DrainLife or UnitAttackType.DrainLifeOverflow)
+        {
+            return globals.EnableDrainCriticalHit;
+        }
+        else
+        {
+            return type is UnitAttackType.Damage;
+        }
     }
 
     private static int GetCriticalHitDamagePercent(UnitAttackDefinition attack, LeaderAbility abilities, GlobalVariables globals)
     {
-        if (HasCriticalHit(attack, abilities))
+        if (HasCriticalHit(attack, abilities, globals))
         {
             return attack.CriticalHitDamagePercent ?? globals.CriticalHitDamagePercent;
         }
@@ -174,7 +186,7 @@ internal static class UnitAttackStatsCalculator
 
     private static int GetCriticalHitAccuracy(UnitAttackDefinition attack, LeaderAbility abilities, GlobalVariables globals)
     {
-        if (HasCriticalHit(attack, abilities))
+        if (HasCriticalHit(attack, abilities, globals))
         {
             return attack.CriticalHitAccuracy ?? globals.CriticalHitAccuracy;
         }

@@ -100,6 +100,7 @@ public sealed record GlobalVariables
     internal BattleUnitLevelInheritance DoppelgangerLevelInheritance { get; init; } = new BattleUnitLevelInheritance.None();
     internal int DrainHealPercent { get; init; } = 50;
     internal int DrainOverflowHealPercent { get; init; } = 50;
+    internal bool EnableDrainCriticalHit { get; init; } = false;
     internal bool EnableScenarioBuildings { get; init; } = false;
     internal int ExperienceBonusAiEasy { get; init; } = 0;
     internal int ExperienceBonusAiAverage { get; init; } = 25;

@@ -16,6 +16,7 @@ public static partial class Db
         int? CriticalHitDamagePercent = null,
         ImmutableArray<UnitCategoryType>? DoppelgangerDefinitionLevelCategories = null,
         GlobalsLevelInheritance? DoppelgangerLevelInheritance = null,
+        bool? EnableDrainCriticalHit = null,
         bool? EnableScenarioBuildings = null,
         int? ExperienceBonusWeaponMaster = null,
         GlobalsLevelInheritance? ItemSummonLevelInheritance = null,
