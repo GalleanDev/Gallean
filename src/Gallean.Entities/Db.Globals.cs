@@ -12,6 +12,7 @@ public static partial class Db
         int? CriticalHitDamagePercent = null,
         int? ExperienceBonusWeaponMaster = null,
         bool? KeepExperienceAfterUpgrade = null,
+        bool? KeepLevelOnTransformSelf = null,
         int? MaxArmor = null,
         int? MaxAttackDamage = null,
         int? MaxLeaderAbilities = null,

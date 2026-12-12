@@ -115,6 +115,7 @@ public sealed record GlobalVariables
     internal int IncreaseDamagePercentLevel3 { get; init; } = 75;
     internal int IncreaseDamagePercentLevel4 { get; init; } = 100;
     internal bool KeepExperienceAfterUpgrade { get; init; } = false;
+    internal bool KeepLevelOnTransformSelf { get; init; } = false;
     internal int LeaderExportItemLimit { get; init; } = 5;
     internal int LordGuildmasterCityGrowthDiscountPercent { get; init; } = 50;
     internal int LordGuildmasterSpellCastsPerTurn { get; init; } = 1;

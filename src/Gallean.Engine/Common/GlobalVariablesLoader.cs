@@ -17,6 +17,7 @@ internal static class GlobalVariablesLoader
             CriticalHitDamagePercent = globals.CriticalHitDamagePercent ?? original.CriticalHitDamagePercent,
             ExperienceBonusWeaponMaster = globals.ExperienceBonusWeaponMaster ?? original.ExperienceBonusWeaponMaster,
             KeepExperienceAfterUpgrade = globals.KeepExperienceAfterUpgrade ?? original.KeepExperienceAfterUpgrade,
+            KeepLevelOnTransformSelf = globals.KeepLevelOnTransformSelf ?? original.KeepLevelOnTransformSelf,
             MaxArmor = globals.MaxArmor ?? original.MaxArmor,
             MaxAttackDamage = globals.MaxAttackDamage ?? original.MaxAttackDamage,
             MaxLeaderAbilities = globals.MaxLeaderAbilities ?? original.MaxLeaderAbilities,

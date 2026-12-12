@@ -46,13 +46,14 @@ internal sealed class TransformSelfAttackResolver : IBattleAttackResolver, IStat
         }
 
         UnitDefinition transformDefinition = BattleTransformationCalculator.SelectForm(state, context, attacker, forms);
+        int level = GetLevel(context, attacker, transformDefinition);
         (int hitpointsAfter, int maxHitpointsAfter) = BattleTransformationCalculator.GetTransformedHitpoints(
             state,
             context,
             attackerId,
             BattleTransformType.TransformSelf,
             transformDefinition.Id,
-            transformDefinition.Level);
+            level);
 
         return new BattleAttackResult(
             [
@@ -61,12 +62,24 @@ internal sealed class TransformSelfAttackResolver : IBattleAttackResolver, IStat
                     attackerId,
                     BattleTransformType.TransformSelf,
                     transformDefinition.Id,
-                    transformDefinition.Level,
+                    level,
                     hitpointsAfter,
                     maxHitpointsAfter,
                     RemainingTurns: null)
             ],
             DidHit: false,
             Error: null);
+    }
+
+    private static int GetLevel(IEngineContext context, BattleUnit unit, UnitDefinition form)
+    {
+        if (context.Globals.KeepLevelOnTransformSelf)
+        {
+            return Math.Max(unit.Level, form.Level);
+        }
+        else
+        {
+            return form.Level;
+        }
     }
 }
