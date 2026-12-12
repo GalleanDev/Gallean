@@ -224,6 +224,16 @@ internal static partial class ItemStatRowBuilder
             yield return CreateRow(IconMoniker.Experience, Tr("{0} to summon level", $"{modifier.Effects.SummonLevelBonus:+0;-0}"));
         }
 
+        if (modifier.Effects.DoppelgangerLevelBonus != 0)
+        {
+            yield return CreateRow(IconMoniker.Experience, Tr("{0} to doppelganger level", $"{modifier.Effects.DoppelgangerLevelBonus:+0;-0}"));
+        }
+
+        if (modifier.Effects.TransformSelfLevelBonus != 0)
+        {
+            yield return CreateRow(IconMoniker.Experience, Tr("{0} to transform self level", $"{modifier.Effects.TransformSelfLevelBonus:+0;-0}"));
+        }
+
         if (modifier.Effects.WeakenSpellResistancePercent != 0)
         {
             yield return CreateRow(IconMoniker.Ward, Tr("Weaken spell resistance {0}%", modifier.Effects.WeakenSpellResistancePercent));

@@ -856,4 +856,58 @@ public sealed class BattleEngineTransformSelfAttackTests
                 Outcome = new BattleOutcome(BattleSide.Attacker)
             }));
     }
+
+    [Test]
+    public void LevelModifierTest()
+    {
+        UnitModifierDefinition modifier = TestHelpers.SimpleModifier("shapeshifting") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with { TransformSelfLevelBonus = 2 }
+        };
+        UnitDefinition beastDefinition = TestHelpers.SimpleUnitDefinition("beast", maxHitpoints: 50, initiative: 50, damage: 9);
+        UnitDefinition attackerDefinition = TransformSelfDefinition("attacker", maxHitpoints: 100, [beastDefinition.Id]);
+        UnitDefinition defenderDefinition = TestHelpers.SimpleUnitDefinition("defender", maxHitpoints: 100, initiative: 40, damage: 5);
+
+        BattleUnit attacker = TestHelpers.SimpleBattleUnit(new BattleUnitId(0), null, attackerDefinition.Id, BattleSide.Attacker, hitpoints: 80) with
+        {
+            Modifiers = [UnitModifier.Permanent(modifier.Id)]
+        };
+        BattleUnit defender = TestHelpers.SimpleBattleUnit(new BattleUnitId(1), null, defenderDefinition.Id, BattleSide.Defender, hitpoints: 100);
+
+        BattleEngine engine = new TestBattleEngineBuilder()
+            .WithDefinition(attackerDefinition)
+            .WithDefinition(defenderDefinition)
+            .WithDefinition(beastDefinition)
+            .WithDefinition(new UnitDynamicUpgradeDefinition(beastDefinition.Id, UpgradeChangeLevel: 10, UnitDynamicUpgrade.Empty with { MaxHitpoints = 10 }, UnitDynamicUpgrade.Empty))
+            .WithDefinition(modifier)
+            .WithAttacker(attacker, GridPosition.FrontBottom)
+            .WithDefender(defender, GridPosition.FrontBottom)
+            .Build();
+
+        engine.CheckCommand(new BattleAttackCommand(attacker.Id, new BattleAttackUnitTarget(attacker.Id)),
+        [
+            new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(attacker.Id), [attackerDefinition.Attack.Id]),
+            new BattleUnitTransformAppliedEvent(attacker.Id, attacker.Id, BattleTransformType.TransformSelf, beastDefinition.Id, 3, 56, 70, null)
+        ]);
+
+        BattleUnit transformed = attacker with
+        {
+            DefinitionId = beastDefinition.Id,
+            Hitpoints = 56,
+            Level = 3,
+            StatusEffects = [new BattleTransformStatusEffect(BattleTransformType.TransformSelf, attackerDefinition.Id, 1, null)]
+        };
+
+        Assert.That(engine.State, Is.EqualTo(
+            engine.State with
+            {
+                AttackerGrid = new UnitGrid<BattleUnit>.Builder()
+                    .Place(transformed, GridPosition.FrontBottom, false)
+                    .Build(),
+                DefenderGrid = new UnitGrid<BattleUnit>.Builder()
+                    .Place(defender, GridPosition.FrontBottom, false)
+                    .Build(),
+                CurrentUnitTurn = new BattleUnitTurn(attacker.Id, BattleUnitTurnType.Normal)
+            }));
+    }
 }

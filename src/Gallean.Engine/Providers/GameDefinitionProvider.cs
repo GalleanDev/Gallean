@@ -607,7 +607,9 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
             Db.UnitModifierItemType.SummonLevel => true,
             Db.UnitModifierItemType.WeakenSpellResistance => false,
             Db.UnitModifierItemType.Attack => true,
-            Db.UnitModifierItemType.AttackConversion => true
+            Db.UnitModifierItemType.AttackConversion => true,
+            Db.UnitModifierItemType.DoppelgangerLevel => true,
+            Db.UnitModifierItemType.TransformSelfLevel => true
         };
     }
 
@@ -657,7 +659,9 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
             Db.UnitModifierItemType.SummonLevel => false,
             Db.UnitModifierItemType.WeakenSpellResistance => false,
             Db.UnitModifierItemType.Attack => true,
-            Db.UnitModifierItemType.AttackConversion => false
+            Db.UnitModifierItemType.AttackConversion => false,
+            Db.UnitModifierItemType.DoppelgangerLevel => false,
+            Db.UnitModifierItemType.TransformSelfLevel => false
         };
     }
 
@@ -735,6 +739,8 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
             AttackChancePickPercent: 0,
             AttackWoundChancePickPercent: 0,
             SummonLevelBonus: 0,
+            DoppelgangerLevelBonus: 0,
+            TransformSelfLevelBonus: 0,
             WeakenSpellResistancePercent: 0,
             FastRetreat: false,
             PurchaseDiscountPercent: 0,
@@ -787,7 +793,9 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
                 Db.UnitModifierItemType.SummonLevel => effects with { SummonLevelBonus = effects.SummonLevelBonus + (item.Number ?? 0) },
                 Db.UnitModifierItemType.WeakenSpellResistance => effects with { WeakenSpellResistancePercent = effects.WeakenSpellResistancePercent + (item.Percent ?? 0) },
                 Db.UnitModifierItemType.Attack => SetAttack(globalDb, effects, item),
-                Db.UnitModifierItemType.AttackConversion => SetAttackConversion(effects, item)
+                Db.UnitModifierItemType.AttackConversion => SetAttackConversion(effects, item),
+                Db.UnitModifierItemType.DoppelgangerLevel => effects with { DoppelgangerLevelBonus = effects.DoppelgangerLevelBonus + (item.Number ?? 0) },
+                Db.UnitModifierItemType.TransformSelfLevel => effects with { TransformSelfLevelBonus = effects.TransformSelfLevelBonus + (item.Number ?? 0) }
             };
         }
 

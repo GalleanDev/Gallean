@@ -160,6 +160,16 @@ internal static class UnitModifierFormatter
             yield return Tr("{0} to summon level", $"{modifier.Effects.SummonLevelBonus:+0;-0}");
         }
 
+        if (modifier.Effects.DoppelgangerLevelBonus != 0)
+        {
+            yield return Tr("{0} to doppelganger level", $"{modifier.Effects.DoppelgangerLevelBonus:+0;-0}");
+        }
+
+        if (modifier.Effects.TransformSelfLevelBonus != 0)
+        {
+            yield return Tr("{0} to transform self level", $"{modifier.Effects.TransformSelfLevelBonus:+0;-0}");
+        }
+
         if (modifier.Effects.WeakenSpellResistancePercent != 0)
         {
             yield return Tr("Weaken spell resistance {0}%", modifier.Effects.WeakenSpellResistancePercent);

@@ -46,6 +46,8 @@ public static partial class Db
         MaxCriticalHitDamage = 40,
         Attack = 41,
         Negotiate = 42,
-        AttackConversion = 43
+        AttackConversion = 43,
+        DoppelgangerLevel = 44,
+        TransformSelfLevel = 45
     }
 }

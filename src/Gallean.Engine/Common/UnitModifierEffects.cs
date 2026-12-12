@@ -39,6 +39,8 @@ public sealed record UnitModifierEffects(
     int AttackChancePickPercent,
     int AttackWoundChancePickPercent,
     int SummonLevelBonus,
+    int DoppelgangerLevelBonus,
+    int TransformSelfLevelBonus,
     int WeakenSpellResistancePercent,
     bool FastRetreat,
     int PurchaseDiscountPercent,

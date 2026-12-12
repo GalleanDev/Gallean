@@ -58,6 +58,8 @@ internal sealed class UnitModifierBuilder
                     AttackChancePickPercent = effects.AttackChancePickPercent + other.AttackChancePickPercent,
                     AttackWoundChancePickPercent = effects.AttackWoundChancePickPercent + other.AttackWoundChancePickPercent,
                     SummonLevelBonus = effects.SummonLevelBonus + other.SummonLevelBonus,
+                    DoppelgangerLevelBonus = effects.DoppelgangerLevelBonus + other.DoppelgangerLevelBonus,
+                    TransformSelfLevelBonus = effects.TransformSelfLevelBonus + other.TransformSelfLevelBonus,
                     WeakenSpellResistancePercent = effects.WeakenSpellResistancePercent + other.WeakenSpellResistancePercent,
                     FastRetreat = effects.FastRetreat || other.FastRetreat,
                     PurchaseDiscountPercent = effects.PurchaseDiscountPercent + other.PurchaseDiscountPercent,

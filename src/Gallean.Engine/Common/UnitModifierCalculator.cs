@@ -148,6 +148,8 @@ internal static class UnitModifierCalculator
                 ReduceLevelResistancePercent = ScaleValue(effects.ReduceLevelResistancePercent, percent),
                 AttackProtectionPercent = ScaleValue(effects.AttackProtectionPercent, percent),
                 SummonLevelBonus = ScaleValue(effects.SummonLevelBonus, percent),
+                DoppelgangerLevelBonus = ScaleValue(effects.DoppelgangerLevelBonus, percent),
+                TransformSelfLevelBonus = ScaleValue(effects.TransformSelfLevelBonus, percent),
                 PurchaseDiscountPercent = ScaleValue(effects.PurchaseDiscountPercent, percent)
             };
         }

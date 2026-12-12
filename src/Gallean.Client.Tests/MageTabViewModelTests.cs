@@ -285,6 +285,8 @@ public sealed class MageTabViewModelTests
                 AttackChancePickPercent: 0,
                 AttackWoundChancePickPercent: 0,
                 SummonLevelBonus: 0,
+                DoppelgangerLevelBonus: 0,
+                TransformSelfLevelBonus: 0,
                 WeakenSpellResistancePercent: 0,
                 FastRetreat: false,
                 PurchaseDiscountPercent: 10,

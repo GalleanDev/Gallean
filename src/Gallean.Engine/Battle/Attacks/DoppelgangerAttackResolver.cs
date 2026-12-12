@@ -1,3 +1,4 @@
+using System.Collections.Immutable;
 using Gallean.Common;
 
 namespace Gallean.Engine;
@@ -115,14 +116,23 @@ internal sealed class DoppelgangerAttackResolver : IBattleAttackResolver, IStati
         if (!context.Globals.DoppelgangerDefinitionLevelCategories.Contains(transformDefinition.Category))
         {
             int unitLevel = Math.Min(attacker.Level, target.Level);
-
-            return BattleUnitLevelInheritanceCalculator.GetLevel(
+            int inheritedLevel = BattleUnitLevelInheritanceCalculator.GetLevel(
                 context.Globals.DoppelgangerLevelInheritance,
                 state,
                 context,
                 transformDefinition,
                 attacker.Id,
                 unitLevel);
+            ImmutableArray<UnitModifierEffects> attackerEffects = UnitModifierCalculator.GetEffects(
+                attacker.Modifiers,
+                context.Definitions.GetUnit(attacker.DefinitionId),
+                attacker.Level,
+                attacker.Hitpoints,
+                context.Definitions,
+                context.Globals);
+            int levelBonus = attackerEffects.Sum(modifierEffects => modifierEffects.DoppelgangerLevelBonus);
+
+            return Math.Max(transformDefinition.Level, inheritedLevel + levelBonus);
         }
         else
         {
