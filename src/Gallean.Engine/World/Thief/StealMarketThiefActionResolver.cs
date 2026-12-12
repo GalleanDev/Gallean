@@ -22,7 +22,7 @@ internal sealed class StealMarketThiefActionResolver(WorldThiefStealMarketAction
         }
 
         WorldMarketSite marketSite = marketTarget.Site;
-        ImmutableArray<WorldResourceType> types = GetHeldResourceTypes(marketSite);
+        ImmutableArray<WorldResourceType> types = GetAvailableResourceTypes(marketSite);
 
         if (types.IsEmpty)
         {
@@ -45,7 +45,7 @@ internal sealed class StealMarketThiefActionResolver(WorldThiefStealMarketAction
             [new WorldMarketResourcesStolenEvent(thief.Id, marketSite.Id, Create(type, amount))]);
     }
 
-    private static ImmutableArray<WorldResourceType> GetHeldResourceTypes(WorldMarketSite site)
+    private static ImmutableArray<WorldResourceType> GetAvailableResourceTypes(WorldMarketSite site)
     {
         ImmutableArray<WorldResourceType>.Builder types = ImmutableArray.CreateBuilder<WorldResourceType>();
 
