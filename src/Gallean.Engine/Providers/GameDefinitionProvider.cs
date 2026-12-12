@@ -298,7 +298,7 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
             secondaryAttack,
             unit.AttackTwice == true,
             ConvertUnitCategory(unit.UnitCategory),
-            ConvertLeaderCategory(unit.LeaderCategory),
+            ConvertLeaderCategory(unit),
             ConvertRace(race.RaceType),
             ConvertSubrace(unit.SubraceType),
             unit.IsMale == true,
@@ -1373,7 +1373,22 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
         };
     }
 
-    private static UnitLeaderCategory? ConvertLeaderCategory(Db.LeaderType? leaderType)
+    private static UnitLeaderCategory? ConvertLeaderCategory(Db.Unit unit)
+    {
+        return unit.UnitCategory switch
+        {
+            Db.UnitCategoryType.Soldier => null,
+            Db.UnitCategoryType.Noble => ConvertLeaderType(unit.LeaderCategory),
+            Db.UnitCategoryType.Leader => ConvertLeaderType(unit.LeaderCategory),
+            Db.UnitCategoryType.Summon => null,
+            Db.UnitCategoryType.Illusion => null,
+            Db.UnitCategoryType.NeutralLeader => null,
+            Db.UnitCategoryType.NeutralSoldier => null,
+            Db.UnitCategoryType.Guardian => null
+        };
+    }
+
+    private static UnitLeaderCategory? ConvertLeaderType(Db.LeaderType? leaderType)
     {
         return leaderType switch
         {
