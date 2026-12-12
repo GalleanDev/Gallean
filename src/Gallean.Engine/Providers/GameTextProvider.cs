@@ -10,18 +10,19 @@ public sealed class GameTextProvider : IGameTextProvider
 
     private GameTextProvider(
         IGlobalDatabaseIndex globalDb,
-        IReadOnlyList<Db.ScenarioInfo> scenarioInfos,
-        IReadOnlyList<Db.TextScenario> scenarioTexts,
+        IReadOnlyList<Db.ScenarioInfo> scenarioInfoList,
+        IReadOnlyList<Db.TextScenario> scenarioTextList,
         LanguageDatabase language)
     {
-        IEnumerable<Db.TextScenario> scenarioInfoTexts = scenarioInfos.SelectMany(ScenarioInfoTextDecoder.DecodeTexts);
-        IEnumerable<Db.TextScenario> languageInfoTexts = language.ScenarioInfos.SelectMany(ScenarioInfoTextDecoder.DecodeTexts);
+        IEnumerable<Db.TextScenario> scenarioInfoTextList = scenarioInfoList.SelectMany(ScenarioInfoTextDecoder.DecodeTexts);
+        IEnumerable<Db.TextScenario> languageInfoTextList = language.ScenarioInfos.SelectMany(ScenarioInfoTextDecoder.DecodeTexts);
+
         ImmutableArray<Db.TextScenario> rows = OverlayScenarioTexts(
-            scenarioInfoTexts.Concat(scenarioTexts),
-            languageInfoTexts.Concat(language.TextScenarios));
+            scenarioInfoTextList.Concat(scenarioTextList),
+            languageInfoTextList.Concat(language.TextScenarios));
 
         globalTexts = LoadGlobalTexts(globalDb, language.TextGlobals);
-        this.scenarioTexts = LoadScenarioTexts(rows);
+        scenarioTexts = LoadScenarioTexts(rows);
         leaderNames = LoadLeaderNames(globalDb, language.TextLeaders);
         Names = ScenarioNameLoader.Load(globalDb, globalTexts, rows);
     }
