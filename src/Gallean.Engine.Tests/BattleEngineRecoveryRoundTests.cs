@@ -1260,4 +1260,125 @@ public sealed class BattleEngineRecoveryRoundTests
             new BattleUnitExperienceGainedEvent(archangel.Id, 1)
         ]);
     }
+
+    [Test]
+    public void ProtectionHealTest()
+    {
+        UnitDefinition warriorDefinition = TestHelpers.SimpleUnitDefinition("warrior", maxHitpoints: 100, initiative: 60, damage: 10);
+        UnitDefinition warderDefinition = SupportDefinition("warder", maxHitpoints: 100, initiative: 40, UnitAttackType.GiveProtection, heal: 30);
+        UnitDefinition defenderDefinition = TestHelpers.SimpleUnitDefinition("defender", maxHitpoints: 10, initiative: 20, damage: 5);
+
+        BattleUnit warrior = TestHelpers.SimpleBattleUnit(new BattleUnitId(0), null, warriorDefinition.Id, BattleSide.Attacker, hitpoints: 50);
+        BattleUnit warder = TestHelpers.SimpleBattleUnit(new BattleUnitId(1), null, warderDefinition.Id, BattleSide.Attacker, hitpoints: 100);
+        BattleUnit defender = TestHelpers.SimpleBattleUnit(new BattleUnitId(2), null, defenderDefinition.Id, BattleSide.Defender, hitpoints: 10);
+
+        BattleEngine engine = new TestBattleEngineBuilder()
+            .WithDefinition(warriorDefinition)
+            .WithDefinition(warderDefinition)
+            .WithDefinition(defenderDefinition)
+            .WithAttacker(warrior, GridPosition.FrontBottom)
+            .WithAttacker(warder, GridPosition.BackBottom)
+            .WithDefender(defender, GridPosition.FrontBottom)
+            .Build();
+
+        engine.CheckCommand(new BattleAttackCommand(warrior.Id, new BattleAttackUnitTarget(defender.Id)), [
+            new BattleUnitAttackEvent(warrior.Id, new BattleAttackUnitTarget(defender.Id), [new UnitAttackDefinitionId("warrior")]),
+            new BattleUnitAttackedEvent(warrior.Id, defender.Id, new UnitAttackDefinitionId("warrior")),
+            new BattleUnitAttackHitEvent(warrior.Id, defender.Id, new UnitAttackDefinitionId("warrior"), 10),
+            new BattleUnitDiedEvent(defender.Id),
+            new BattleUnitTurnEndingEvent(warrior.Id),
+            new BattleRoundEndedEvent(),
+            new BattleRoundStartedEvent(BattleRound.Recovery(1), [new BattleUnitTurn(warder.Id, BattleUnitTurnType.Normal)]),
+            new BattleUnitTurnEndedEvent(warrior.Id),
+            new BattleUnitTurnStartedEvent(new BattleUnitTurn(warder.Id, BattleUnitTurnType.Normal))
+        ]);
+
+        engine.CheckCommand(new BattleAttackCommand(warder.Id, new BattleAttackUnitTarget(warrior.Id)), [
+            new BattleUnitAttackEvent(warder.Id, new BattleAttackUnitTarget(warrior.Id), [new UnitAttackDefinitionId("warder")]),
+            new BattleUnitAttackedEvent(warder.Id, warrior.Id, new UnitAttackDefinitionId("warder")),
+            new BattleUnitAttackHitEvent(warder.Id, warrior.Id, new UnitAttackDefinitionId("warder"), 0),
+            new BattleUnitHealedEvent(warrior.Id, 80),
+            new BattleUnitTurnEndingEvent(warder.Id),
+            new BattleRoundEndedEvent(),
+            new BattleEndedEvent(BattleSide.Attacker),
+            new BattleUnitExperienceGainedEvent(warrior.Id, 1),
+            new BattleUnitExperienceGainedEvent(warder.Id, 1)
+        ]);
+
+        Assert.That(engine.State, Is.EqualTo(new BattleState(
+            AttackerGrid: new UnitGrid<BattleUnit>.Builder()
+                .Place(warrior with { Hitpoints = 80, ExperienceGained = 1 }, GridPosition.FrontBottom, false)
+                .Place(warder with { ExperienceGained = 1 }, GridPosition.BackBottom, false)
+                .Build(),
+            DefenderGrid: new UnitGrid<BattleUnit>.Builder()
+                .Place(defender with { Hitpoints = 0 }, GridPosition.FrontBottom, false)
+                .Build(),
+            CurrentUnitTurn: new BattleUnitTurn(warder.Id, BattleUnitTurnType.Normal),
+            TurnQueue: [],
+            WaitingQueue: [],
+            Items: [],
+            CurrentRound: BattleRound.Recovery(1),
+            Outcome: new BattleOutcome(BattleSide.Attacker),
+            Modifiers: BattleModifiers.None,
+            Info: TestHelpers.SimpleBattleInfo())));
+    }
+
+    [Test]
+    public void ProtectionNoWoundedTest()
+    {
+        UnitModifierDefinition wardModifier = TestHelpers.SimpleModifier("fireward") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                Wards = [new UnitAttackSourceWard(UnitAttackSource.Fire, UnitWardCategory.Once)]
+            }
+        };
+        UnitDefinition healDefinition = SupportDefinition("warder", maxHitpoints: 100, initiative: 40, UnitAttackType.GiveProtection, heal: 30);
+        UnitDefinition warderDefinition = healDefinition with { Attack = healDefinition.Attack with { WardModifierIds = [wardModifier.Id] } };
+        UnitDefinition warriorDefinition = TestHelpers.SimpleUnitDefinition("warrior", maxHitpoints: 100, initiative: 60, damage: 10);
+        UnitDefinition defenderDefinition = TestHelpers.SimpleUnitDefinition("defender", maxHitpoints: 10, initiative: 20, damage: 5);
+
+        BattleUnit warrior = TestHelpers.SimpleBattleUnit(new BattleUnitId(0), null, warriorDefinition.Id, BattleSide.Attacker, hitpoints: 100);
+        BattleUnit warder = TestHelpers.SimpleBattleUnit(new BattleUnitId(1), null, warderDefinition.Id, BattleSide.Attacker, hitpoints: 100);
+        BattleUnit defender = TestHelpers.SimpleBattleUnit(new BattleUnitId(2), null, defenderDefinition.Id, BattleSide.Defender, hitpoints: 10);
+
+        BattleEngine engine = new TestBattleEngineBuilder()
+            .WithDefinition(warriorDefinition)
+            .WithDefinition(warderDefinition)
+            .WithDefinition(defenderDefinition)
+            .WithDefinition(wardModifier)
+            .WithAttacker(warrior, GridPosition.FrontBottom)
+            .WithAttacker(warder, GridPosition.BackBottom)
+            .WithDefender(defender, GridPosition.FrontBottom)
+            .Build();
+
+        engine.CheckCommand(new BattleAttackCommand(warrior.Id, new BattleAttackUnitTarget(defender.Id)), [
+            new BattleUnitAttackEvent(warrior.Id, new BattleAttackUnitTarget(defender.Id), [new UnitAttackDefinitionId("warrior")]),
+            new BattleUnitAttackedEvent(warrior.Id, defender.Id, new UnitAttackDefinitionId("warrior")),
+            new BattleUnitAttackHitEvent(warrior.Id, defender.Id, new UnitAttackDefinitionId("warrior"), 10),
+            new BattleUnitDiedEvent(defender.Id),
+            new BattleUnitTurnEndingEvent(warrior.Id),
+            new BattleRoundEndedEvent(),
+            new BattleEndedEvent(BattleSide.Attacker),
+            new BattleUnitExperienceGainedEvent(warrior.Id, 1),
+            new BattleUnitExperienceGainedEvent(warder.Id, 1)
+        ]);
+
+        Assert.That(engine.State, Is.EqualTo(new BattleState(
+            AttackerGrid: new UnitGrid<BattleUnit>.Builder()
+                .Place(warrior with { ExperienceGained = 1 }, GridPosition.FrontBottom, false)
+                .Place(warder with { ExperienceGained = 1 }, GridPosition.BackBottom, false)
+                .Build(),
+            DefenderGrid: new UnitGrid<BattleUnit>.Builder()
+                .Place(defender with { Hitpoints = 0 }, GridPosition.FrontBottom, false)
+                .Build(),
+            CurrentUnitTurn: new BattleUnitTurn(warrior.Id, BattleUnitTurnType.Normal),
+            TurnQueue: [new BattleUnitTurn(warder.Id, BattleUnitTurnType.Normal)],
+            WaitingQueue: [],
+            Items: [],
+            CurrentRound: BattleRound.Normal(1),
+            Outcome: new BattleOutcome(BattleSide.Attacker),
+            Modifiers: BattleModifiers.None,
+            Info: TestHelpers.SimpleBattleInfo())));
+    }
 }

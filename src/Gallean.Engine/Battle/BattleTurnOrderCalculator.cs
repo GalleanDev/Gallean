@@ -151,7 +151,7 @@ internal static class BattleTurnOrderCalculator
             BattleAttackUnitTarget target = new(ally.Id);
             BattleAttackResult result = resolver.Resolve(state, context, unit.Id, target, attack, attackStats);
 
-            if (result is { Failed: false, Events.Count: > 0 })
+            if (!result.Failed && result.Events.Any(ev => ev is BattleUnitHealedEvent or BattleUnitRevivedEvent))
             {
                 return true;
             }
@@ -162,21 +162,21 @@ internal static class BattleTurnOrderCalculator
 
     private static IEnumerable<UnitAttackDefinition> EnumerateRecoveryAttacks(UnitDefinition definition)
     {
-        UnitAttackTypeInfo attackInfo = definition.Attack.Type.GetInfo();
-
-        if (attackInfo.IsRecovery)
+        if (IsRecoveryAttack(definition.Attack))
         {
             yield return definition.Attack;
         }
 
-        if (definition.SecondaryAttack is not null)
+        if (definition.SecondaryAttack is not null && IsRecoveryAttack(definition.SecondaryAttack))
         {
-            UnitAttackTypeInfo secondaryAttackInfo = definition.SecondaryAttack.Type.GetInfo();
+            yield return definition.SecondaryAttack;
+        }
 
-            if (secondaryAttackInfo.IsRecovery)
-            {
-                yield return definition.SecondaryAttack;
-            }
+        static bool IsRecoveryAttack(UnitAttackDefinition attack)
+        {
+            UnitAttackTypeInfo attackInfo = attack.Type.GetInfo();
+
+            return attackInfo.IsRecovery || attack.Heal > 0;
         }
     }
 }

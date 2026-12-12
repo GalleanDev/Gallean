@@ -35,8 +35,14 @@ internal sealed partial class BattleAiPlanner
         private static int ScoreUnit(BattleAttackUnitTarget target, Context context)
         {
             BattleUnit targetUnit = context.State.GetUnit(target.UnitId);
+            int score = UtilityScore.Combine(GetConsiderations(context, targetUnit));
 
-            return UtilityScore.Combine(GetConsiderations(context, targetUnit));
+            if (context.Attack is { Type: UnitAttackType.GiveProtection, Heal: > 0 })
+            {
+                score += UtilityScore.Combine([Wounded(context, targetUnit), Permanent(targetUnit)]);
+            }
+
+            return score;
         }
 
         private static IEnumerable<UtilityScore.Consideration> GetConsiderations(Context context, BattleUnit target)
