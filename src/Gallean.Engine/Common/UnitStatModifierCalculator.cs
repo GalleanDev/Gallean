@@ -46,7 +46,7 @@ internal static class UnitStatModifierCalculator
     private static int ApplySum(ImmutableArray<UnitStatModifier> modifiers, int value, int min, int max)
     {
         int flat = 0;
-        int percent = 0;
+        decimal percent = 0;
         decimal factor = 1;
 
         foreach (UnitStatModifier modifier in modifiers)
@@ -56,7 +56,7 @@ internal static class UnitStatModifierCalculator
             factor = factor * (100 + modifier.CompoundPercent) / 100;
         }
 
-        decimal result = (value + flat + (value * percent / 100)) * factor;
+        decimal result = (value + flat + (int)(value * percent / 100)) * factor;
 
         return (int)Math.Clamp(result, min, max);
     }
@@ -75,7 +75,7 @@ internal static class UnitStatModifierCalculator
 
     private static int ApplyModifier(UnitStatModifier modifier, int value, int min, int max)
     {
-        int result = value + modifier.Flat + (value * modifier.Percent / 100);
+        int result = value + modifier.Flat + (int)(value * modifier.Percent / 100);
 
         return Math.Clamp(result * (100 + modifier.CompoundPercent) / 100, min, max);
     }

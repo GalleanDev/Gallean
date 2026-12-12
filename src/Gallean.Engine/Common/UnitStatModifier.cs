@@ -1,3 +1,3 @@
 namespace Gallean.Engine;
 
-public readonly record struct UnitStatModifier(int Flat, int Percent, int CompoundPercent);
+public readonly record struct UnitStatModifier(int Flat, decimal Percent, int CompoundPercent);

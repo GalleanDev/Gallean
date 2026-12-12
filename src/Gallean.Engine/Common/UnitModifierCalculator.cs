@@ -164,12 +164,17 @@ internal static class UnitModifierCalculator
 
     private static UnitStatModifier ScaleStat(UnitStatModifier modifier, int percent)
     {
-        return new UnitStatModifier(ScaleValue(modifier.Flat, percent), ScaleValue(modifier.Percent, percent), ScaleValue(modifier.CompoundPercent, percent));
+        return new UnitStatModifier(ScaleValue(modifier.Flat, percent), ScalePercent(modifier.Percent, percent), ScaleValue(modifier.CompoundPercent, percent));
     }
 
     private static int ScaleValue(int value, int percent)
     {
         return value * percent / PercentMax;
+    }
+
+    private static decimal ScalePercent(decimal value, int percent)
+    {
+        return decimal.Truncate(value * percent / PercentMax);
     }
 
     private static bool Check(

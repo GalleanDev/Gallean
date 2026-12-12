@@ -269,7 +269,7 @@ internal static class UnitModifierFormatter
 
         if (stat.Percent != 0)
         {
-            yield return $"{stat.Percent:+0;-0}%";
+            yield return $"{stat.Percent:+0.##;-0.##}%";
         }
 
         if (stat.CompoundPercent != 0)

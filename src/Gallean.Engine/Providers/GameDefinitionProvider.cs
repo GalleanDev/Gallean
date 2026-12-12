@@ -774,41 +774,41 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
                 Db.UnitModifierItemType.MoveAllowance => effects with { MaxMovement = AddStat(effects.MaxMovement, item) },
                 Db.UnitModifierItemType.LeaderAbility => AddLeaderAbility(effects, item),
                 Db.UnitModifierItemType.Immunity => AddSourceWard(globalDb, effects, item),
-                Db.UnitModifierItemType.Regeneration => effects with { RegenerationPercent = item.Percent ?? 0 },
+                Db.UnitModifierItemType.Regeneration => effects with { RegenerationPercent = GetWholePercent(item) },
                 Db.UnitModifierItemType.ImmunityClass => AddClassWard(effects, item),
-                Db.UnitModifierItemType.AttackDrain => effects with { DrainPercent = effects.DrainPercent + (item.Percent ?? 0) },
+                Db.UnitModifierItemType.AttackDrain => effects with { DrainPercent = effects.DrainPercent + GetWholePercent(item) },
                 Db.UnitModifierItemType.FastRetreat => effects with { FastRetreat = true },
                 Db.UnitModifierItemType.LowerCost => AddPurchaseDiscount(effects, item),
                 Db.UnitModifierItemType.QuantityHeal => effects with { Heal = AddStat(effects.Heal, item) },
                 Db.UnitModifierItemType.ExperienceKilled => effects with { ExperienceKilled = AddStat(effects.ExperienceKilled, item) },
                 Db.UnitModifierItemType.ExperienceNextLevel => effects with { ExperienceNextLevel = AddStat(effects.ExperienceNextLevel, item) },
                 Db.UnitModifierItemType.CriticalHit => effects with { CriticalHit = new UnitCriticalHit(item.CriticalHitDamage, item.CriticalHitPower) },
-                Db.UnitModifierItemType.CriticalHitDamage => effects with { CriticalHitDamagePercent = effects.CriticalHitDamagePercent + (item.Percent ?? 0) },
+                Db.UnitModifierItemType.CriticalHitDamage => effects with { CriticalHitDamagePercent = effects.CriticalHitDamagePercent + GetWholePercent(item) },
                 Db.UnitModifierItemType.CriticalHitPower => effects with { CriticalHitAccuracy = effects.CriticalHitAccuracy + (item.Number ?? 0) },
-                Db.UnitModifierItemType.MaxCriticalHitDamage => effects with { MaxCriticalHitDamagePercent = effects.MaxCriticalHitDamagePercent + (item.Percent ?? 0) },
+                Db.UnitModifierItemType.MaxCriticalHitDamage => effects with { MaxCriticalHitDamagePercent = effects.MaxCriticalHitDamagePercent + GetWholePercent(item) },
                 Db.UnitModifierItemType.ReduceLevelExperience => effects with { ReduceLevelExperience = effects.ReduceLevelExperience + (item.Number ?? 0) },
                 Db.UnitModifierItemType.ReduceLevelCount => effects with { ReduceLevelCount = effects.ReduceLevelCount + (item.Number ?? 0) },
-                Db.UnitModifierItemType.ReduceLevelResistance => effects with { ReduceLevelResistancePercent = effects.ReduceLevelResistancePercent + (item.Percent ?? 0) },
+                Db.UnitModifierItemType.ReduceLevelResistance => effects with { ReduceLevelResistancePercent = effects.ReduceLevelResistancePercent + GetWholePercent(item) },
                 Db.UnitModifierItemType.AttackSource => SetAttackSource(globalDb, effects, item),
                 Db.UnitModifierItemType.AttackReach => SetAttackReach(globalDb, effects, item),
                 Db.UnitModifierItemType.AttackDamageRatio => SetAttackDamageRatio(effects, item),
                 Db.UnitModifierItemType.AttackInfinite => SetAttackInfinite(effects, item),
                 Db.UnitModifierItemType.AttackTwice => SetAttackTwice(effects, item),
-                Db.UnitModifierItemType.AttackProtection => effects with { AttackProtectionPercent = effects.AttackProtectionPercent + (item.Percent ?? 0) },
+                Db.UnitModifierItemType.AttackProtection => effects with { AttackProtectionPercent = effects.AttackProtectionPercent + GetWholePercent(item) },
                 Db.UnitModifierItemType.IgnoreAttackProtection => effects with { IgnoresAttackProtection = true },
                 Db.UnitModifierItemType.Intimidation => effects with { CanBeIntimidated = true },
                 Db.UnitModifierItemType.AttackStatusUnits => AddAttackStatusUnits(effects, item),
-                Db.UnitModifierItemType.AttackChancePick => effects with { AttackChancePickPercent = effects.AttackChancePickPercent + (item.Percent ?? 0) },
-                Db.UnitModifierItemType.AttackWoundChancePick => effects with { AttackWoundChancePickPercent = effects.AttackWoundChancePickPercent + (item.Percent ?? 0) },
+                Db.UnitModifierItemType.AttackChancePick => effects with { AttackChancePickPercent = effects.AttackChancePickPercent + GetWholePercent(item) },
+                Db.UnitModifierItemType.AttackWoundChancePick => effects with { AttackWoundChancePickPercent = effects.AttackWoundChancePickPercent + GetWholePercent(item) },
                 Db.UnitModifierItemType.SummonLevel => effects with { SummonLevelBonus = effects.SummonLevelBonus + (item.Number ?? 0) },
-                Db.UnitModifierItemType.WeakenSpellResistance => effects with { WeakenSpellResistancePercent = effects.WeakenSpellResistancePercent + (item.Percent ?? 0) },
+                Db.UnitModifierItemType.WeakenSpellResistance => effects with { WeakenSpellResistancePercent = effects.WeakenSpellResistancePercent + GetWholePercent(item) },
                 Db.UnitModifierItemType.Attack => SetAttack(globalDb, effects, item),
                 Db.UnitModifierItemType.AttackConversion => SetAttackConversion(effects, item),
                 Db.UnitModifierItemType.DoppelgangerLevel => effects with { DoppelgangerLevelBonus = effects.DoppelgangerLevelBonus + (item.Number ?? 0) },
                 Db.UnitModifierItemType.TransformSelfLevel => effects with { TransformSelfLevelBonus = effects.TransformSelfLevelBonus + (item.Number ?? 0) },
-                Db.UnitModifierItemType.SummonExperience => effects with { SummonExperiencePercent = effects.SummonExperiencePercent + (item.Percent ?? 0) },
-                Db.UnitModifierItemType.DoppelgangerExperience => effects with { DoppelgangerExperiencePercent = effects.DoppelgangerExperiencePercent + (item.Percent ?? 0) },
-                Db.UnitModifierItemType.TransformSelfExperience => effects with { TransformSelfExperiencePercent = effects.TransformSelfExperiencePercent + (item.Percent ?? 0) }
+                Db.UnitModifierItemType.SummonExperience => effects with { SummonExperiencePercent = effects.SummonExperiencePercent + GetWholePercent(item) },
+                Db.UnitModifierItemType.DoppelgangerExperience => effects with { DoppelgangerExperiencePercent = effects.DoppelgangerExperiencePercent + GetWholePercent(item) },
+                Db.UnitModifierItemType.TransformSelfExperience => effects with { TransformSelfExperiencePercent = effects.TransformSelfExperiencePercent + GetWholePercent(item) }
             };
         }
 
@@ -829,13 +829,24 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
             }
         }
 
+        static int GetWholePercent(Db.UnitModifierItem item)
+        {
+            decimal percent = item.Percent ?? 0;
+            if (percent != decimal.Truncate(percent))
+            {
+                throw new InvalidDataException("Unit modifier percent is invalid.");
+            }
+
+            return (int)percent;
+        }
+
         static UnitStatModifier AddStat(UnitStatModifier modifier, Db.UnitModifierItem item)
         {
             UnitStatModifier result = modifier with { Flat = modifier.Flat + (item.Number ?? 0) };
 
             if (item.Compound is true)
             {
-                return AddCompound(result, item.Percent ?? 0);
+                return AddCompound(result, GetWholePercent(item));
             }
             else
             {
@@ -863,7 +874,7 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
             bool isPercent = item.Number == 1;
             if (isPercent && item.Compound is true)
             {
-                return AddCompound(modifier, item.Percent.Value);
+                return AddCompound(modifier, GetWholePercent(item));
             }
             else if (isPercent)
             {
@@ -875,7 +886,7 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
             }
             else
             {
-                return modifier with { Flat = modifier.Flat + item.Percent.Value };
+                return modifier with { Flat = modifier.Flat + GetWholePercent(item) };
             }
         }
 
@@ -970,7 +981,7 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
                 throw new InvalidDataException("Unit modifier attack status units are incomplete.");
             }
 
-            UnitAttackStatusUnits statusUnits = new(ConvertAttackType(item.AttackClass.Value), item.Percent.Value);
+            UnitAttackStatusUnits statusUnits = new(ConvertAttackType(item.AttackClass.Value), GetWholePercent(item));
 
             return effects with { AttackStatusUnits = effects.AttackStatusUnits.Add(statusUnits) };
         }
@@ -982,7 +993,7 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
                 throw new InvalidDataException("Unit modifier attack damage ratio is missing.");
             }
 
-            return effects with { AttackDamageRatioPercent = item.Percent.Value };
+            return effects with { AttackDamageRatioPercent = GetWholePercent(item) };
         }
 
         static UnitModifierEffects SetAttackInfinite(UnitModifierEffects effects, Db.UnitModifierItem item)
@@ -1028,7 +1039,7 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
 
             return effects with
             {
-                PurchaseDiscountPercent = effects.PurchaseDiscountPercent + item.Percent.Value
+                PurchaseDiscountPercent = effects.PurchaseDiscountPercent + GetWholePercent(item)
             };
         }
     }

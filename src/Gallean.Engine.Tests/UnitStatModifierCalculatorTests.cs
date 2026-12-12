@@ -63,4 +63,17 @@ public sealed class UnitStatModifierCalculatorTests
 
         Assert.That(UnitStatModifierCalculator.ApplyStat(modifiers, 100, 0, 1000, UnitModifierStackingType.Sum), Is.EqualTo(1000));
     }
+
+    [Test]
+    public void ApplyFractionalPercentStatTest()
+    {
+        ImmutableArray<UnitStatModifier> modifiers = [new(0, 7.5m, 0), new(0, 2.5m, 0)];
+
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(UnitStatModifierCalculator.ApplyStat(modifiers, 130, 0, 1000, UnitModifierStackingType.Chain), Is.EqualTo(142));
+            Assert.That(UnitStatModifierCalculator.ApplyStat(modifiers, 130, 0, 1000, UnitModifierStackingType.Sum), Is.EqualTo(143));
+            Assert.That(UnitStatModifierCalculator.ApplyStat(modifiers, 130, 0, 1000, UnitModifierStackingType.Max), Is.EqualTo(139));
+        }
+    }
 }

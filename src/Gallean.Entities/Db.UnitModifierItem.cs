@@ -9,7 +9,7 @@ public static partial class Db
         [property: DataLookupKey, JsonPropertyName("BELONGS_TO")] Id BelongsToId,
         [property: JsonPropertyName("DESC")] string Description,
         [property: JsonPropertyName("TYPE")] UnitModifierItemType Type,
-        [property: JsonPropertyName("PERCENT")] int? Percent,
+        [property: JsonPropertyName("PERCENT")] decimal? Percent,
         [property: JsonPropertyName("NUMBER")] int? Number,
         [property: JsonPropertyName("ABILITY")] LeaderAbilityType? Ability,
         [property: JsonPropertyName("IMMUNITY")] int? Immunity,

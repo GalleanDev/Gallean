@@ -4282,4 +4282,100 @@ public sealed class GameDefinitionProviderTests
             () => new GameDefinitionProvider(globalDb, modId: null),
             Throws.InstanceOf<InvalidDataException>().With.Message.EqualTo("Unit modifier compound is invalid."));
     }
+
+    [Test]
+    public void UnitModifierFractionalPercentTest()
+    {
+        GlobalDatabase commonDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
+
+        List<Db.UnitModifierConditionalEffects> conditionalEffects =
+        [
+            new(
+                new Db.Id("G000UM9036"),
+                [],
+                [
+                    new Db.UnitModifierConditionalEffect(Db.UnitModifierItemType.Hitpoints, Percent: -7.5m, Number: 1),
+                    new Db.UnitModifierConditionalEffect(Db.UnitModifierItemType.QuantityDamage, Percent: 2.5m),
+                    new Db.UnitModifierConditionalEffect(Db.UnitModifierItemType.QuantityDamage, Percent: 10)
+                ])
+        ];
+
+        GlobalDatabase globalDb = commonDb with
+        {
+            UnitModifierConditionalEffects = conditionalEffects,
+            UnitModifierConditionalEffectsByBelongsToId = conditionalEffects.ToLookup(entry => entry.BelongsToId)
+        };
+
+        GameDefinitionProvider provider = new(globalDb, modId: null);
+        UnitModifierDefinition modifier = provider.GetUnitModifier(new UnitModifierDefinitionId("G000UM9036"));
+
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(modifier.ConditionalEffects.Select(entry => entry.Effects.Hitpoints), Is.EqualTo([new UnitStatModifier(0, -7.5m, 0)]));
+            Assert.That(modifier.ConditionalEffects.Select(entry => entry.Effects.Damage), Is.EqualTo([new UnitStatModifier(0, 12.5m, 0)]));
+        }
+    }
+
+    [Test]
+    public void FlatHitpointsFractionalPercentTest()
+    {
+        GlobalDatabase commonDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
+
+        List<Db.UnitModifierConditionalEffects> conditionalEffects =
+        [
+            new(new Db.Id("G000UM9036"), [], [new Db.UnitModifierConditionalEffect(Db.UnitModifierItemType.Hitpoints, Percent: 7.5m, Number: 0)])
+        ];
+
+        GlobalDatabase globalDb = commonDb with
+        {
+            UnitModifierConditionalEffects = conditionalEffects,
+            UnitModifierConditionalEffectsByBelongsToId = conditionalEffects.ToLookup(entry => entry.BelongsToId)
+        };
+
+        Assert.That(
+            () => new GameDefinitionProvider(globalDb, modId: null),
+            Throws.InstanceOf<InvalidDataException>().With.Message.EqualTo("Unit modifier percent is invalid."));
+    }
+
+    [Test]
+    public void DrainFractionalPercentTest()
+    {
+        GlobalDatabase commonDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
+
+        List<Db.UnitModifierConditionalEffects> conditionalEffects =
+        [
+            new(new Db.Id("G000UM9036"), [], [new Db.UnitModifierConditionalEffect(Db.UnitModifierItemType.AttackDrain, Percent: 7.5m)])
+        ];
+
+        GlobalDatabase globalDb = commonDb with
+        {
+            UnitModifierConditionalEffects = conditionalEffects,
+            UnitModifierConditionalEffectsByBelongsToId = conditionalEffects.ToLookup(entry => entry.BelongsToId)
+        };
+
+        Assert.That(
+            () => new GameDefinitionProvider(globalDb, modId: null),
+            Throws.InstanceOf<InvalidDataException>().With.Message.EqualTo("Unit modifier percent is invalid."));
+    }
+
+    [Test]
+    public void CompoundFractionalPercentTest()
+    {
+        GlobalDatabase commonDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
+
+        List<Db.UnitModifierConditionalEffects> conditionalEffects =
+        [
+            new(new Db.Id("G000UM9036"), [], [new Db.UnitModifierConditionalEffect(Db.UnitModifierItemType.QuantityDamage, Percent: 7.5m, Compound: true)])
+        ];
+
+        GlobalDatabase globalDb = commonDb with
+        {
+            UnitModifierConditionalEffects = conditionalEffects,
+            UnitModifierConditionalEffectsByBelongsToId = conditionalEffects.ToLookup(entry => entry.BelongsToId)
+        };
+
+        Assert.That(
+            () => new GameDefinitionProvider(globalDb, modId: null),
+            Throws.InstanceOf<InvalidDataException>().With.Message.EqualTo("Unit modifier percent is invalid."));
+    }
 }
