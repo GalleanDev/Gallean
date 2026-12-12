@@ -1,5 +1,6 @@
 using Gallean.Common;
 using Gallean.Configuration;
+using Gallean.Entities.GameData;
 
 namespace Gallean.Client.Tests;
 
@@ -8,7 +9,7 @@ internal sealed class TestGameViewModelBuilder
     private IAssetProvider assets = NullAssetProvider.Instance;
     private IAssetPreloader assetPreloader = NullAssetPreloader.Instance;
     private IAudioPlayer audioPlayer = new NullAudioPlayer();
-    private GameLoader gameLoader = new(new RandomProvider(0));
+    private IReadOnlyList<GameLoader> gameLoaders = [new GameLoader(new RandomProvider(0), GameDataCommon.Path, modId: null)];
     private GameSaveStore saveStore = new(Path.Combine(TestContext.CurrentContext.WorkDirectory, "saves"), GameSettings.DefaultAutoSaveLimit);
     private LeaderStore leaderStore = new(Path.Combine(TestContext.CurrentContext.WorkDirectory, "leaders"));
     private CustomScenarioStore customScenarioStore = new(Path.Combine(TestContext.CurrentContext.WorkDirectory, "scenarios"));
@@ -38,9 +39,16 @@ internal sealed class TestGameViewModelBuilder
         return this;
     }
 
+    public TestGameViewModelBuilder WithGameLoaders(IReadOnlyList<GameLoader> newGameLoaders)
+    {
+        gameLoaders = newGameLoaders;
+
+        return this;
+    }
+
     public TestGameViewModelBuilder WithGameLoader(GameLoader newGameLoader)
     {
-        gameLoader = newGameLoader;
+        gameLoaders = [newGameLoader];
 
         return this;
     }
@@ -108,7 +116,7 @@ internal sealed class TestGameViewModelBuilder
             assets,
             assetPreloader,
             audioPlayer,
-            gameLoader,
+            gameLoaders,
             saveStore,
             leaderStore,
             customScenarioStore,

@@ -3,4 +3,8 @@ using Gallean.Engine;
 
 namespace Gallean.Client;
 
-internal sealed record GameConfiguration(string ScenarioId, ScenarioConfiguration? Configuration, CustomScenarioId? CustomScenarioId);
+internal sealed record GameConfiguration(
+    string ScenarioId,
+    ScenarioConfiguration? Configuration,
+    CustomScenarioId? CustomScenarioId,
+    ModId? ModId);

@@ -74,6 +74,27 @@ public sealed class GameSaveStoreTests
     }
 
     [Test]
+    public async Task SaveModTest()
+    {
+        using Sandbox sb = Sandbox.Create();
+
+        WorldMap map = TestHelpers.SimpleMap(1, 1);
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Human, map);
+        (GameSession session, _) = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .BuildSession();
+        WorldState state = session.World.State;
+        GameSaveMetadata metadata = new("First", GameSaveType.Manual, "scenario-1", "Scenario One", 1, new DateTimeOffset(2026, 1, 2, 3, 4, 5, TimeSpan.Zero), "0.1.0+2d40300", ModId: "nevendaar");
+        GameSaveStore store = new(sb.GetPath("saves"), 10);
+
+        await store.SaveAsync(new GameSaveId(1), metadata, state);
+
+        Assert.That(await store.TryLoadAsync(new GameSaveId(1)), Is.EqualTo(GameSave.Create(metadata, state)));
+    }
+
+    [Test]
     public async Task SaveSeveralTest()
     {
         using Sandbox sb = Sandbox.Create();

@@ -1,4 +1,5 @@
 using Gallean.Common;
+using Gallean.Engine.Contracts;
 
 namespace Gallean.Configuration;
 
@@ -6,18 +7,18 @@ public sealed class CustomScenarioStore(string directory)
 {
     private readonly SemaphoreSlim operationLock = new(1, 1);
 
-    public async Task<IReadOnlyList<CustomScenarioFile>> EnumerateAsync(CustomScenarioType type, CancellationToken cancellationToken = default)
+    public async Task<IReadOnlyList<CustomScenarioFile>> EnumerateAsync(ModId? modId, CustomScenarioType type, CancellationToken cancellationToken = default)
     {
         using IDisposable operation = await BeginOperationAsync(cancellationToken);
 
-        List<CustomScenarioId> ids = [.. EnumerateIds(type)];
+        List<CustomScenarioId> ids = [.. EnumerateIds(modId, type)];
         List<CustomScenarioFile> files = [];
 
         ids.Sort(CompareIds);
 
         foreach (CustomScenarioId id in ids)
         {
-            files.Add(await ReadAsync(id, type, cancellationToken));
+            files.Add(await ReadAsync(modId, id, type, cancellationToken));
         }
 
         return files;
@@ -29,34 +30,34 @@ public sealed class CustomScenarioStore(string directory)
 
         Directory.CreateDirectory(directory);
 
-        using AtomicFileWriter writer = new(GetPath(file.Id, file.Type), FileOptions.Asynchronous, flushToDisk: true);
+        using AtomicFileWriter writer = new(GetPath(file.ModId, file.Id, file.Type), FileOptions.Asynchronous, flushToDisk: true);
 
         await writer.Stream.WriteAsync(file.Data, cancellationToken);
         await writer.CommitAsync();
     }
 
-    public async Task<CustomScenarioFile?> TryLoadAsync(CustomScenarioId id, CancellationToken cancellationToken = default)
+    public async Task<CustomScenarioFile?> TryLoadAsync(ModId? modId, CustomScenarioId id, CancellationToken cancellationToken = default)
     {
         using IDisposable operation = await BeginOperationAsync(cancellationToken);
 
         foreach (CustomScenarioType type in Enum.GetValues<CustomScenarioType>())
         {
-            if (File.Exists(GetPath(id, type)))
+            if (File.Exists(GetPath(modId, id, type)))
             {
-                return await ReadAsync(id, type, cancellationToken);
+                return await ReadAsync(modId, id, type, cancellationToken);
             }
         }
 
         return null;
     }
 
-    public async Task DeleteAsync(CustomScenarioId id, CancellationToken cancellationToken = default)
+    public async Task DeleteAsync(ModId? modId, CustomScenarioId id, CancellationToken cancellationToken = default)
     {
         using IDisposable operation = await BeginOperationAsync(cancellationToken);
 
         foreach (CustomScenarioType type in Enum.GetValues<CustomScenarioType>())
         {
-            File.Delete(GetPath(id, type));
+            File.Delete(GetPath(modId, id, type));
         }
     }
 
@@ -74,14 +75,35 @@ public sealed class CustomScenarioStore(string directory)
         };
     }
 
-    private static string GetFileName(CustomScenarioId id, CustomScenarioType type)
+    private static string GetFileName(ModId? modId, CustomScenarioId id, CustomScenarioType type)
     {
-        return $"{id.Value}{GetFileExtension(type)}";
+        if (modId is not null)
+        {
+            return $"{id.Value}#{modId}{GetFileExtension(type)}";
+        }
+        else
+        {
+            return $"{id.Value}{GetFileExtension(type)}";
+        }
     }
 
     private static string GetFilePattern(CustomScenarioType type)
     {
         return $"*{GetFileExtension(type)}";
+    }
+
+    private static (string Name, ModId? ModId) ParseModId(string name)
+    {
+        int index = name.LastIndexOf('#');
+
+        if (index >= 0)
+        {
+            return (name[..index], new ModId(name[(index + 1)..]));
+        }
+        else
+        {
+            return (name, null);
+        }
     }
 
     private async Task<IDisposable> BeginOperationAsync(CancellationToken cancellationToken)
@@ -91,7 +113,7 @@ public sealed class CustomScenarioStore(string directory)
         return new ActionDisposable(() => operationLock.Release());
     }
 
-    private IEnumerable<CustomScenarioId> EnumerateIds(CustomScenarioType type)
+    private IEnumerable<CustomScenarioId> EnumerateIds(ModId? modId, CustomScenarioType type)
     {
         if (!Directory.Exists(directory))
         {
@@ -100,22 +122,28 @@ public sealed class CustomScenarioStore(string directory)
 
         foreach (string path in Directory.EnumerateFiles(directory, GetFilePattern(type)))
         {
-            if (CustomScenarioId.TryParse(Path.GetFileNameWithoutExtension(path)) is { } id)
+            (string name, ModId? fileModId) = ParseModId(Path.GetFileNameWithoutExtension(path));
+
+            if (fileModId == modId && CustomScenarioId.TryParse(name) is { } id)
             {
                 yield return id;
             }
         }
     }
 
-    private string GetPath(CustomScenarioId id, CustomScenarioType type)
+    private string GetPath(ModId? modId, CustomScenarioId id, CustomScenarioType type)
     {
-        return Path.Combine(directory, GetFileName(id, type));
+        return Path.Combine(directory, GetFileName(modId, id, type));
     }
 
-    private async Task<CustomScenarioFile> ReadAsync(CustomScenarioId id, CustomScenarioType type, CancellationToken cancellationToken)
+    private async Task<CustomScenarioFile> ReadAsync(
+        ModId? modId,
+        CustomScenarioId id,
+        CustomScenarioType type,
+        CancellationToken cancellationToken)
     {
-        byte[] data = await File.ReadAllBytesAsync(GetPath(id, type), cancellationToken);
+        byte[] data = await File.ReadAllBytesAsync(GetPath(modId, id, type), cancellationToken);
 
-        return new CustomScenarioFile(id, type, data);
+        return new CustomScenarioFile(modId, id, type, data);
     }
 }

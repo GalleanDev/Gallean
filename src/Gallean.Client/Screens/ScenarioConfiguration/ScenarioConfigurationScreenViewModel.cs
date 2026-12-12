@@ -99,7 +99,7 @@ internal sealed partial class ScenarioConfigurationScreenViewModel : AbstractScr
     public string SelectedLordDescription => LordCategoryFormatter.FormatDescription(SelectedLordCategory);
     public AssetSpriteKey.LordFace PortraitKey => new(race, LordFaceVariant, IsLarge: true) { ModId = definitions.ModId };
 
-    public GameConfiguration GameConfiguration => new(scenario.Id, BuildConfiguration(), scenario.CustomScenarioId);
+    public GameConfiguration GameConfiguration => new(scenario.Id, BuildConfiguration(), scenario.CustomScenarioId, scenario.ModId);
 
     public void ImportLeader(LeaderEntry entry)
     {
@@ -261,7 +261,7 @@ internal sealed partial class ScenarioConfigurationScreenViewModel : AbstractScr
     [RelayCommand(CanExecute = nameof(CanImportLeader))]
     private async Task ImportLeaderAsync()
     {
-        IReadOnlyList<LeaderEntry> entries = await Game.EnumerateLeadersAsync();
+        IReadOnlyList<LeaderEntry> entries = await Game.EnumerateLeadersAsync(definitions.ModId);
 
         Game.OpenScreen(new LeaderImportScreenViewModel(Game, this, texts, definitions, race, entries));
     }

@@ -1,15 +1,16 @@
 using Gallean.Common;
 using Gallean.Configuration;
 using Gallean.Engine;
-using Gallean.Entities.GameData;
 
 namespace Gallean.Client;
 
-internal sealed class GameLoader(IRandomProvider random)
+internal sealed class GameLoader(IRandomProvider random, string gameDataPath, ModId? modId)
 {
     public const string TutorialScenarioId = "S253SC0000";
 
-    private readonly ScenarioLibrary library = new(random, GameDataCommon.Path, modId: null);
+    private readonly ScenarioLibrary library = new(random, gameDataPath, modId);
+
+    public ModId? ModId => modId;
 
     public (IReadOnlyList<GameCampaign> Campaigns, IGameTextProvider Texts, IGameDefinitionProvider Definitions) LoadCampaigns(Language language)
     {
@@ -66,13 +67,14 @@ internal sealed class GameLoader(IRandomProvider random)
         return new GameCampaign(customScenario.Id, campaign.Id.Value, file.Name, campaign.PlayRace, campaign.IsSkirmish, scenarios);
     }
 
-    private static GameScenario CreateScenario(
+    private GameScenario CreateScenario(
         CustomScenarioId? customScenarioId,
         ScenarioCampaign campaign,
         ScenarioMetadata scenario,
         IGameTextProvider texts)
     {
         return new GameScenario(
+            ModId,
             customScenarioId,
             scenario.Id.Value,
             texts.GetScenarioText(scenario.InfoTexts.Name),

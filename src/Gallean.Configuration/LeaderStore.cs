@@ -14,7 +14,7 @@ public sealed class LeaderStore(string directory)
 
     private readonly SemaphoreSlim operationLock = new(1, 1);
 
-    public async Task<IReadOnlyList<LeaderEntry>> EnumerateAsync(CancellationToken cancellationToken = default)
+    public async Task<IReadOnlyList<LeaderEntry>> EnumerateAsync(ModId? modId, CancellationToken cancellationToken = default)
     {
         using IDisposable operation = await BeginOperationAsync(cancellationToken);
 
@@ -27,7 +27,7 @@ public sealed class LeaderStore(string directory)
         {
             LeaderFile? leader = await TryReadAsync(GetPath(id), cancellationToken);
 
-            if (leader is not null)
+            if (leader is not null && leader.ModId == modId?.Value)
             {
                 entries.Add(new LeaderEntry(id, leader.Leader));
             }
@@ -36,7 +36,12 @@ public sealed class LeaderStore(string directory)
         return entries;
     }
 
-    public async Task<LeaderEntry> SaveAsync(ScenarioLeader leader, DateTimeOffset savedAt, string? savedBy, CancellationToken cancellationToken = default)
+    public async Task<LeaderEntry> SaveAsync(
+        ModId? modId,
+        ScenarioLeader leader,
+        DateTimeOffset savedAt,
+        string? savedBy,
+        CancellationToken cancellationToken = default)
     {
         using IDisposable operation = await BeginOperationAsync(cancellationToken);
 
@@ -48,7 +53,7 @@ public sealed class LeaderStore(string directory)
 
         await JsonSerializer.SerializeAsync(
             writer.Stream,
-            LeaderFile.Create(leader, savedAt, savedBy),
+            LeaderFile.Create(modId, leader, savedAt, savedBy),
             LeaderJsonSerializerContext.Default.LeaderFile,
             cancellationToken);
 

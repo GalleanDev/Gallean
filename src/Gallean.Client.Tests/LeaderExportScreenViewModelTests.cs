@@ -1,5 +1,6 @@
 using Gallean.Common;
 using Gallean.Engine;
+using Gallean.Entities.GameData;
 using Gallean.Tests.Common;
 
 namespace Gallean.Client.Tests;
@@ -45,7 +46,7 @@ public sealed class LeaderExportScreenViewModelTests
     [Test]
     public async Task ExportTest()
     {
-        GameLoader gameLoader = new(new RandomProvider(0));
+        GameLoader gameLoader = new(new RandomProvider(0), GameDataCommon.Path, modId: null);
         ScenarioConfiguration configuration = new([new ScenarioPlayerConfiguration(WorldRace.Human, LordCategory.Warrior, new WorldObjectVariant(1), null, LeaderName: "")], WorldDifficulty.Hard, Leader: null);
         (GameSession session, IGameTextProvider texts) = gameLoader.CreateScenario("S107SC0000", customScenario: null, configuration, Language.English);
         GameModel gameModel = new(session, texts, NullLog.Instance, SynchronousTaskScheduler.Instance);
@@ -132,7 +133,7 @@ public sealed class LeaderExportScreenViewModelTests
     [Test]
     public void BackTest()
     {
-        GameLoader gameLoader = new(new RandomProvider(0));
+        GameLoader gameLoader = new(new RandomProvider(0), GameDataCommon.Path, modId: null);
         (GameSession session, IGameTextProvider texts) = gameLoader.LoadScenario("S107SC0000", customScenario: null, worldState: null, Language.English);
         GameModel gameModel = new(session, texts, NullLog.Instance, SynchronousTaskScheduler.Instance);
         using GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
@@ -148,7 +149,7 @@ public sealed class LeaderExportScreenViewModelTests
     [Test]
     public async Task ExportAllItemsTest()
     {
-        GameLoader gameLoader = new(new RandomProvider(0));
+        GameLoader gameLoader = new(new RandomProvider(0), GameDataCommon.Path, modId: null);
         ScenarioConfiguration configuration = new([new ScenarioPlayerConfiguration(WorldRace.Human, LordCategory.Warrior, new WorldObjectVariant(1), null, LeaderName: "")], WorldDifficulty.Hard, Leader: null);
         (GameSession session, IGameTextProvider texts) = gameLoader.CreateScenario("S107SC0000", customScenario: null, configuration, Language.English);
         GameModel gameModel = new(session, texts, NullLog.Instance, SynchronousTaskScheduler.Instance);

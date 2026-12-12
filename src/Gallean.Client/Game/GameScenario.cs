@@ -4,6 +4,7 @@ using Gallean.Engine;
 namespace Gallean.Client;
 
 internal sealed record GameScenario(
+    ModId? ModId,
     CustomScenarioId? CustomScenarioId,
     string Id,
     string Name,

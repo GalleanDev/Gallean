@@ -18,6 +18,7 @@ using Gallean.Common;
 using Gallean.Configuration;
 using Gallean.Engine;
 using Gallean.Engine.Tests;
+using Gallean.Entities.GameData;
 using Gallean.Tests.Common;
 
 namespace Gallean.Client.Tests;
@@ -99,7 +100,7 @@ public sealed class VisualTests
 
     private GameModel LoadScenario(WorldState? worldState)
     {
-        GameLoader loader = new(new RandomProvider(0));
+        GameLoader loader = new(new RandomProvider(0), GameDataCommon.Path, modId: null);
         (GameSession session, IGameTextProvider texts) = loader.LoadScenario("S107SC0000", customScenario: null, worldState, Language.English);
 
         return cleanupList.Add(new GameModel(session, texts, NullLog.Instance, SynchronousTaskScheduler.Instance));
@@ -735,7 +736,7 @@ public sealed class VisualTests
     {
         using Sandbox sb = Sandbox.Create();
 
-        (IReadOnlyList<GameCampaign> campaigns, IGameTextProvider texts, IGameDefinitionProvider definitions) = new GameLoader(new RandomProvider(0)).LoadCampaigns(Language.English);
+        (IReadOnlyList<GameCampaign> campaigns, IGameTextProvider texts, IGameDefinitionProvider definitions) = new GameLoader(new RandomProvider(0), GameDataCommon.Path, modId: null).LoadCampaigns(Language.English);
 
         (GameViewModel gameViewModel, GameView window) = Initialize(sb, BaseWidth, BaseHeight);
 
@@ -749,7 +750,7 @@ public sealed class VisualTests
     {
         using Sandbox sb = Sandbox.Create();
 
-        (IReadOnlyList<GameCampaign> campaigns, IGameTextProvider texts, IGameDefinitionProvider definitions) = new GameLoader(new RandomProvider(0)).LoadCampaigns(Language.English);
+        (IReadOnlyList<GameCampaign> campaigns, IGameTextProvider texts, IGameDefinitionProvider definitions) = new GameLoader(new RandomProvider(0), GameDataCommon.Path, modId: null).LoadCampaigns(Language.English);
 
         (GameViewModel gameViewModel, GameView window) = Initialize(sb, 1600, 900);
 
@@ -763,7 +764,7 @@ public sealed class VisualTests
     {
         using Sandbox sb = Sandbox.Create();
 
-        (IReadOnlyList<GameCampaign> campaigns, IGameTextProvider texts, IGameDefinitionProvider definitions) = new GameLoader(new RandomProvider(0)).LoadCampaigns(Language.English);
+        (IReadOnlyList<GameCampaign> campaigns, IGameTextProvider texts, IGameDefinitionProvider definitions) = new GameLoader(new RandomProvider(0), GameDataCommon.Path, modId: null).LoadCampaigns(Language.English);
 
         (GameViewModel gameViewModel, GameView window) = Initialize(sb, 1720, 720);
 
@@ -777,7 +778,7 @@ public sealed class VisualTests
     {
         using Sandbox sb = Sandbox.Create();
 
-        (IReadOnlyList<GameCampaign> campaigns, IGameTextProvider texts, IGameDefinitionProvider definitions) = new GameLoader(new RandomProvider(0)).LoadCampaigns(Language.English);
+        (IReadOnlyList<GameCampaign> campaigns, IGameTextProvider texts, IGameDefinitionProvider definitions) = new GameLoader(new RandomProvider(0), GameDataCommon.Path, modId: null).LoadCampaigns(Language.English);
 
         (GameViewModel gameViewModel, GameView window) = Initialize(sb, 1920, 1080);
 
@@ -791,7 +792,7 @@ public sealed class VisualTests
     {
         using Sandbox sb = Sandbox.Create();
 
-        (IReadOnlyList<GameCampaign> campaigns, IGameTextProvider texts, IGameDefinitionProvider definitions) = new GameLoader(new RandomProvider(0)).LoadCampaigns(Language.English);
+        (IReadOnlyList<GameCampaign> campaigns, IGameTextProvider texts, IGameDefinitionProvider definitions) = new GameLoader(new RandomProvider(0), GameDataCommon.Path, modId: null).LoadCampaigns(Language.English);
 
         (GameViewModel gameViewModel, GameView window) = Initialize(sb, BaseWidth, BaseHeight);
 
@@ -807,7 +808,7 @@ public sealed class VisualTests
     {
         using Sandbox sb = Sandbox.Create();
 
-        (IReadOnlyList<GameCampaign> campaigns, IGameTextProvider texts, IGameDefinitionProvider definitions) = new GameLoader(new RandomProvider(0)).LoadCampaigns(Language.English);
+        (IReadOnlyList<GameCampaign> campaigns, IGameTextProvider texts, IGameDefinitionProvider definitions) = new GameLoader(new RandomProvider(0), GameDataCommon.Path, modId: null).LoadCampaigns(Language.English);
 
         (GameViewModel gameViewModel, GameView window) = Initialize(sb, BaseWidth, BaseHeight);
 
@@ -823,7 +824,7 @@ public sealed class VisualTests
     {
         using Sandbox sb = Sandbox.Create();
 
-        (IReadOnlyList<GameCampaign> campaigns, IGameTextProvider texts, IGameDefinitionProvider definitions) = new GameLoader(new RandomProvider(0)).LoadCampaigns(Language.Russian);
+        (IReadOnlyList<GameCampaign> campaigns, IGameTextProvider texts, IGameDefinitionProvider definitions) = new GameLoader(new RandomProvider(0), GameDataCommon.Path, modId: null).LoadCampaigns(Language.Russian);
 
         (GameViewModel gameViewModel, GameView window) = Initialize(sb, BaseWidth, BaseHeight);
 
@@ -840,7 +841,7 @@ public sealed class VisualTests
     {
         using Sandbox sb = Sandbox.Create();
 
-        (IReadOnlyList<GameCampaign> campaigns, IGameTextProvider texts, IGameDefinitionProvider definitions) = new GameLoader(new RandomProvider(0)).LoadCampaigns(Language.English);
+        (IReadOnlyList<GameCampaign> campaigns, IGameTextProvider texts, IGameDefinitionProvider definitions) = new GameLoader(new RandomProvider(0), GameDataCommon.Path, modId: null).LoadCampaigns(Language.English);
 
         (GameViewModel gameViewModel, GameView window) = Initialize(sb, BaseWidth, BaseHeight);
 
@@ -854,7 +855,7 @@ public sealed class VisualTests
     {
         using Sandbox sb = Sandbox.Create();
 
-        (IReadOnlyList<GameCampaign> campaigns, IGameTextProvider texts, IGameDefinitionProvider definitions) = new GameLoader(new RandomProvider(0)).LoadCampaigns(Language.English);
+        (IReadOnlyList<GameCampaign> campaigns, IGameTextProvider texts, IGameDefinitionProvider definitions) = new GameLoader(new RandomProvider(0), GameDataCommon.Path, modId: null).LoadCampaigns(Language.English);
         GameScenario scenario = campaigns[0].Scenarios[1];
 
         (GameViewModel gameViewModel, GameView window) = Initialize(sb, BaseWidth, BaseHeight);
@@ -869,7 +870,7 @@ public sealed class VisualTests
     {
         using Sandbox sb = Sandbox.Create();
 
-        (IReadOnlyList<GameCampaign> campaigns, IGameTextProvider texts, IGameDefinitionProvider definitions) = new GameLoader(new RandomProvider(0)).LoadCampaigns(Language.English);
+        (IReadOnlyList<GameCampaign> campaigns, IGameTextProvider texts, IGameDefinitionProvider definitions) = new GameLoader(new RandomProvider(0), GameDataCommon.Path, modId: null).LoadCampaigns(Language.English);
         GameCampaign campaign = campaigns[2];
 
         (GameViewModel gameViewModel, GameView window) = Initialize(sb, BaseWidth, BaseHeight);
@@ -884,7 +885,7 @@ public sealed class VisualTests
     {
         using Sandbox sb = Sandbox.Create();
 
-        (IReadOnlyList<GameCampaign> campaigns, IGameTextProvider texts, IGameDefinitionProvider definitions) = new GameLoader(new RandomProvider(0)).LoadCampaigns(Language.English);
+        (IReadOnlyList<GameCampaign> campaigns, IGameTextProvider texts, IGameDefinitionProvider definitions) = new GameLoader(new RandomProvider(0), GameDataCommon.Path, modId: null).LoadCampaigns(Language.English);
         GameCampaign campaign = campaigns[2];
 
         (GameViewModel gameViewModel, GameView window) = Initialize(sb, BaseWidth, BaseHeight);
@@ -906,7 +907,7 @@ public sealed class VisualTests
     {
         using Sandbox sb = Sandbox.Create();
 
-        (IReadOnlyList<GameCampaign> campaigns, IGameTextProvider texts, IGameDefinitionProvider definitions) = new GameLoader(new RandomProvider(0)).LoadCampaigns(Language.English);
+        (IReadOnlyList<GameCampaign> campaigns, IGameTextProvider texts, IGameDefinitionProvider definitions) = new GameLoader(new RandomProvider(0), GameDataCommon.Path, modId: null).LoadCampaigns(Language.English);
         GameScenario scenario = campaigns[0].Scenarios[2];
         ScenarioRace race = scenario.PlayableRaces[0];
         UnitDefinitionId leaderId = definitions.GetRace(race.Race).Leaders[0];
@@ -932,7 +933,7 @@ public sealed class VisualTests
     {
         using Sandbox sb = Sandbox.Create();
 
-        (IReadOnlyList<GameCampaign> campaigns, IGameTextProvider texts, IGameDefinitionProvider definitions) = new GameLoader(new RandomProvider(0)).LoadCampaigns(Language.English);
+        (IReadOnlyList<GameCampaign> campaigns, IGameTextProvider texts, IGameDefinitionProvider definitions) = new GameLoader(new RandomProvider(0), GameDataCommon.Path, modId: null).LoadCampaigns(Language.English);
         GameScenario scenario = campaigns[0].Scenarios[2];
         ScenarioRace race = scenario.PlayableRaces[0];
         UnitDefinitionId leaderId = definitions.GetRace(race.Race).Leaders[0];
@@ -952,8 +953,8 @@ public sealed class VisualTests
             BattlesWon: 90);
         LeaderStore store = new(sb.GetPath("leaders"));
 
-        await store.SaveAsync(leader, new DateTimeOffset(2001, 2, 3, 4, 5, 6, TimeSpan.Zero), null);
-        await store.SaveAsync(dwarfLeader, new DateTimeOffset(2001, 2, 3, 4, 5, 6, TimeSpan.Zero), null);
+        await store.SaveAsync(modId: null, leader, new DateTimeOffset(2001, 2, 3, 4, 5, 6, TimeSpan.Zero), null);
+        await store.SaveAsync(modId: null, dwarfLeader, new DateTimeOffset(2001, 2, 3, 4, 5, 6, TimeSpan.Zero), null);
 
         (GameViewModel gameViewModel, GameView window) = Initialize(sb, BaseWidth, BaseHeight);
 
@@ -970,7 +971,7 @@ public sealed class VisualTests
     {
         using Sandbox sb = Sandbox.Create();
 
-        (IReadOnlyList<GameCampaign> campaigns, IGameTextProvider texts, IGameDefinitionProvider definitions) = new GameLoader(new RandomProvider(0)).LoadCampaigns(Language.English);
+        (IReadOnlyList<GameCampaign> campaigns, IGameTextProvider texts, IGameDefinitionProvider definitions) = new GameLoader(new RandomProvider(0), GameDataCommon.Path, modId: null).LoadCampaigns(Language.English);
         GameScenario scenario = campaigns[0].Scenarios[2];
         ScenarioRace race = scenario.PlayableRaces[0];
 
@@ -1110,7 +1111,7 @@ public sealed class VisualTests
 
         (GameViewModel gameViewModel, GameView window) = Initialize(sb, BaseWidth, BaseHeight);
 
-        await gameViewModel.StartGameCommand.ExecuteAsync(new GameConfiguration("S107SC0000", Configuration: null, CustomScenarioId: null));
+        await gameViewModel.StartGameCommand.ExecuteAsync(new GameConfiguration("S107SC0000", Configuration: null, CustomScenarioId: null, ModId: null));
 
         BriefingScreenViewModel briefing = Assert.IsOfType<BriefingScreenViewModel>(gameViewModel.TopScreen);
 
@@ -1316,7 +1317,7 @@ public sealed class VisualTests
     {
         using Sandbox sb = Sandbox.Create();
 
-        (GameSession session, IGameTextProvider texts) = new GameLoader(new RandomProvider(0)).LoadScenario(GameLoader.TutorialScenarioId, customScenario: null, null, Language.English);
+        (GameSession session, IGameTextProvider texts) = new GameLoader(new RandomProvider(0), GameDataCommon.Path, modId: null).LoadScenario(GameLoader.TutorialScenarioId, customScenario: null, null, Language.English);
         GameModel gameModel = new(session, texts, NullLog.Instance, SynchronousTaskScheduler.Instance);
 
         (GameViewModel gameViewModel, GameView window) = Initialize(sb, BaseWidth, BaseHeight);
@@ -7536,6 +7537,19 @@ public sealed class VisualTests
         AssetScope.SetAssets(window, assets);
         RegisterWindow(window);
         window.Show();
+
+        await CaptureAsync(window);
+    }
+
+    [AvaloniaTest]
+    public async Task ModSelectPromptTest()
+    {
+        using Sandbox sb = Sandbox.Create();
+
+        (GameViewModel gameViewModel, GameView window) = Initialize(sb, BaseWidth, BaseHeight);
+
+        gameViewModel.ShowScreen(new MainMenuScreenViewModel(gameViewModel, saves: []));
+        gameViewModel.OpenScreen(new ModSelectPromptViewModel([new ModId("mns"), new ModId("nevendaar")], async _ => { }));
 
         await CaptureAsync(window);
     }

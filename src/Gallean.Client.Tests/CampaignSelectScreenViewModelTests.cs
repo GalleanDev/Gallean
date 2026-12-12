@@ -1,6 +1,7 @@
 using Gallean.Common;
 using Gallean.Configuration;
 using Gallean.Engine;
+using Gallean.Entities.GameData;
 using Gallean.Tests.Common;
 
 namespace Gallean.Client.Tests;
@@ -36,6 +37,7 @@ public sealed class CampaignSelectScreenViewModelTests
     public async Task SelectionTest()
     {
         GameScenario firstScenario = new(
+            ModId: null,
             CustomScenarioId: null,
             "scenario-1",
             "First scenario",
@@ -49,6 +51,7 @@ public sealed class CampaignSelectScreenViewModelTests
             CanImportLeader: false,
             []);
         GameScenario secondScenario = new(
+            ModId: null,
             CustomScenarioId: null,
             "scenario-2",
             "Second scenario",
@@ -62,6 +65,7 @@ public sealed class CampaignSelectScreenViewModelTests
             CanImportLeader: false,
             []);
         GameScenario elvenScenario = new(
+            ModId: null,
             CustomScenarioId: null,
             "elven-scenario",
             "Elven scenario",
@@ -102,7 +106,7 @@ public sealed class CampaignSelectScreenViewModelTests
             new ScenarioRace(WorldRace.Neutral, new GlobalTextId("X000TG0004")),
             IsSkirmish: true,
             [firstScenario]);
-        (_, IGameTextProvider texts, IGameDefinitionProvider definitions) = new GameLoader(new RandomProvider(0)).LoadCampaigns(Language.English);
+        (_, IGameTextProvider texts, IGameDefinitionProvider definitions) = new GameLoader(new RandomProvider(0), GameDataCommon.Path, modId: null).LoadCampaigns(Language.English);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
         CampaignSelectScreenViewModel viewModel = new(gameViewModel, NullAssetPreloader.Instance, texts, definitions, [expansionCampaign, elvenCampaign, skirmish, campaign], customCampaigns: []);
 
@@ -216,11 +220,11 @@ public sealed class CampaignSelectScreenViewModelTests
         CustomScenarioStore customScenarioStore = new(sb.GetPath("scenarios"));
 
         await customScenarioStore.SaveAsync(CustomScenarioFile.Create(
-            CustomScenarioType.Campaign,
+            modId: null, CustomScenarioType.Campaign,
             File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory, "TestScenarios", "GreywaterChronicle.csg"))));
-        await customScenarioStore.SaveAsync(CustomScenarioFile.Create(CustomScenarioType.Campaign, "NOTACAMPAIGNFILE"u8.ToArray()));
+        await customScenarioStore.SaveAsync(CustomScenarioFile.Create(modId: null, CustomScenarioType.Campaign, "NOTACAMPAIGNFILE"u8.ToArray()));
         await customScenarioStore.SaveAsync(CustomScenarioFile.Create(
-            CustomScenarioType.Scenario,
+            modId: null, CustomScenarioType.Scenario,
             File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory, "TestScenarios", "GreywaterCrossing.sg"))));
 
         GameViewModel gameViewModel = new TestGameViewModelBuilder().WithCustomScenarioStore(customScenarioStore).Build();
@@ -327,7 +331,7 @@ public sealed class CampaignSelectScreenViewModelTests
         CustomScenarioStore customScenarioStore = new(sb.GetPath("scenarios"));
 
         await customScenarioStore.SaveAsync(CustomScenarioFile.Create(
-            CustomScenarioType.Campaign,
+            modId: null, CustomScenarioType.Campaign,
             File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory, "TestScenarios", "GreywaterChronicle.csg"))));
 
         GameViewModel gameViewModel = new TestGameViewModelBuilder().WithCustomScenarioStore(customScenarioStore).Build();

@@ -1,5 +1,6 @@
 using Gallean.Common;
 using Gallean.Engine;
+using Gallean.Entities.GameData;
 using Gallean.Tests.Common;
 
 namespace Gallean.Client.Tests;
@@ -22,6 +23,7 @@ public sealed class RaceSelectScreenViewModelTests
     public void SelectionTest()
     {
         GameScenario scenario = new(
+            ModId: null,
             CustomScenarioId: null,
             "S217SC0000",
             "Fardale's Web",
@@ -37,7 +39,7 @@ public sealed class RaceSelectScreenViewModelTests
                 new ScenarioRace(WorldRace.Elf, new GlobalTextId("X000TG0013")),
                 new ScenarioRace(WorldRace.Human, new GlobalTextId("X000TG0000"))
             ]);
-        (_, IGameTextProvider texts, IGameDefinitionProvider definitions) = new GameLoader(new RandomProvider(0)).LoadCampaigns(Language.English);
+        (_, IGameTextProvider texts, IGameDefinitionProvider definitions) = new GameLoader(new RandomProvider(0), GameDataCommon.Path, modId: null).LoadCampaigns(Language.English);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
         RaceSelectScreenViewModel viewModel = new(gameViewModel, NullAssetPreloader.Instance, texts, definitions, scenario);
 
@@ -60,6 +62,7 @@ public sealed class RaceSelectScreenViewModelTests
     public void PlayerTypeTest()
     {
         GameScenario scenario = new(
+            ModId: null,
             CustomScenarioId: null,
             "S217SC0000",
             "Fardale's Web",
@@ -75,7 +78,7 @@ public sealed class RaceSelectScreenViewModelTests
                 new ScenarioRace(WorldRace.Elf, new GlobalTextId("X000TG0013")),
                 new ScenarioRace(WorldRace.Human, new GlobalTextId("X000TG0000"))
             ]);
-        (_, IGameTextProvider texts, IGameDefinitionProvider definitions) = new GameLoader(new RandomProvider(0)).LoadCampaigns(Language.English);
+        (_, IGameTextProvider texts, IGameDefinitionProvider definitions) = new GameLoader(new RandomProvider(0), GameDataCommon.Path, modId: null).LoadCampaigns(Language.English);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
         RaceSelectScreenViewModel viewModel = new(gameViewModel, NullAssetPreloader.Instance, texts, definitions, scenario);
 
@@ -128,7 +131,7 @@ public sealed class RaceSelectScreenViewModelTests
         Assert.That(scenarioConfiguration.IsLastPlayer, Is.True);
         Assert.That(
             scenarioConfiguration.GameConfiguration,
-            Is.EqualTo(new GameConfiguration("S200SC0000", new ScenarioConfiguration([new ScenarioPlayerConfiguration(WorldRace.Elf, LordCategory.Warrior, new WorldObjectVariant(0), new UnitDefinitionId("G000UU8009"), LeaderName: "")], WorldDifficulty.Average, Leader: null), CustomScenarioId: null)));
+            Is.EqualTo(new GameConfiguration("S200SC0000", new ScenarioConfiguration([new ScenarioPlayerConfiguration(WorldRace.Elf, LordCategory.Warrior, new WorldObjectVariant(0), new UnitDefinitionId("G000UU8009"), LeaderName: "")], WorldDifficulty.Average, Leader: null), CustomScenarioId: null, ModId: null)));
         Assert.That(scenarioConfiguration.PortraitKey, Is.EqualTo(new AssetSpriteKey.LordFace(WorldRace.Elf, 0, IsLarge: true) { ModId = null }));
     }
 
@@ -179,7 +182,7 @@ public sealed class RaceSelectScreenViewModelTests
                         new ScenarioPlayerConfiguration(WorldRace.Elf, LordCategory.Guildmaster, new WorldObjectVariant(0), new UnitDefinitionId("G000UU8009"), LeaderName: "")
                     ],
                     WorldDifficulty.Hard,
-                    Leader: null), CustomScenarioId: null)));
+                    Leader: null), CustomScenarioId: null, ModId: null)));
 
         gameViewModel.EscapeCommand.Execute(null);
 

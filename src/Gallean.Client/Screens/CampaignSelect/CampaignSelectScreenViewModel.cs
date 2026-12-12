@@ -346,7 +346,7 @@ internal sealed partial class CampaignSelectScreenViewModel : AbstractScreenView
     {
         if (files is not null && files.Count > 0)
         {
-            IReadOnlyList<GameCampaign> campaigns = await Game.ImportCustomCampaignsAsync(files);
+            IReadOnlyList<GameCampaign> campaigns = await Game.ImportCustomCampaignsAsync(definitions.ModId, files);
 
             if (campaigns.Count > 0)
             {
@@ -412,7 +412,7 @@ internal sealed partial class CampaignSelectScreenViewModel : AbstractScreenView
 
     private async Task DeleteAsync(CustomScenarioId id)
     {
-        if (await Game.TryDeleteCustomScenarioAsync(id))
+        if (await Game.TryDeleteCustomScenarioAsync(definitions.ModId, id))
         {
             customCampaigns = [.. customCampaigns.Where(campaign => campaign.CustomScenarioId != id)];
             CustomCampaigns = BuildCustomItems();

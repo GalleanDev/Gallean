@@ -1,5 +1,6 @@
 using Gallean.Common;
 using Gallean.Engine;
+using Gallean.Entities.GameData;
 using Gallean.Tests.Common;
 
 namespace Gallean.Client.Tests;
@@ -13,7 +14,7 @@ public sealed class BattleAssetPerformanceTests
     [OneTimeSetUp]
     public void SetUp()
     {
-        GameLoader loader = new(new RandomProvider(0));
+        GameLoader loader = new(new RandomProvider(0), GameDataCommon.Path, modId: null);
         (GameSession session, IGameTextProvider texts) = loader.LoadScenario("S107SC0000", customScenario: null, worldState: null, Language.English);
         using GameModel gameModel = new(session, texts, NullLog.Instance, SynchronousTaskScheduler.Instance);
         IGameDefinitionProvider definitions = gameModel.Definitions;

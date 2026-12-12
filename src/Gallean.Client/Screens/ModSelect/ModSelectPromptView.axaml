@@ -1,0 +1,48 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:Gallean.Client"
+             x:Class="Gallean.Client.ModSelectPromptView"
+             x:DataType="local:ModSelectPromptViewModel">
+
+  <Border Background="{StaticResource ModalBackdropBrush}">
+    <local:ModalPanel Width="480" MaxHeight="640" Padding="20,16,20,24" Title="{local:Text 'Choose a mod'}" InitialFocus="{Binding #SelectButton}">
+
+      <local:ModalPanel.Footer>
+        <Grid Classes="pill-group" ColumnDefinitions="*,Auto,Auto,*">
+          <Button x:Name="SelectButton"
+                  Grid.Column="1"
+                  Content="{local:Text 'Select'}"
+                  Classes="pill success default"
+                  local:PlateChrome.TextureSeed="1"
+                  Command="{Binding SelectCommand}"
+                  MinWidth="150" />
+          <Button Grid.Column="2"
+                  Content="{local:Text 'Cancel'}"
+                  Classes="pill"
+                  local:PlateChrome.TextureSeed="2"
+                  Command="{Binding CloseCommand}"
+                  MinWidth="150" />
+        </Grid>
+      </local:ModalPanel.Footer>
+
+      <ListBox Classes="select-list"
+               MinHeight="160"
+               ItemsSource="{Binding Items}"
+               SelectedItem="{Binding SelectedItem}"
+               DoubleTapped="OnItemDoubleTapped">
+        <ListBox.ItemTemplate>
+          <DataTemplate x:DataType="local:ModSelectItemViewModel">
+            <Border Classes="row">
+              <TextBlock Text="{Binding Name}"
+                         Classes="body row-title"
+                         TextTrimming="CharacterEllipsis"
+                         VerticalAlignment="Center" />
+            </Border>
+          </DataTemplate>
+        </ListBox.ItemTemplate>
+      </ListBox>
+
+    </local:ModalPanel>
+  </Border>
+
+</UserControl>

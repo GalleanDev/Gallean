@@ -175,7 +175,7 @@ internal sealed partial class ScenarioSelectScreenViewModel : AbstractScreenView
     {
         if (files is not null && files.Count > 0)
         {
-            IReadOnlyList<GameScenario> scenarios = await Game.ImportCustomScenariosAsync(files);
+            IReadOnlyList<GameScenario> scenarios = await Game.ImportCustomScenariosAsync(definitions.ModId, files);
 
             if (scenarios.Count > 0)
             {
@@ -240,7 +240,7 @@ internal sealed partial class ScenarioSelectScreenViewModel : AbstractScreenView
 
     private async Task DeleteAsync(CustomScenarioId id)
     {
-        if (await Game.TryDeleteCustomScenarioAsync(id))
+        if (await Game.TryDeleteCustomScenarioAsync(definitions.ModId, id))
         {
             Scenarios = [.. Scenarios.Where(scenario => scenario.CustomScenarioId != id)];
             SelectedScenario = Scenarios.Count > 0 ? Scenarios[0] : null;

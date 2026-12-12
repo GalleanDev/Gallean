@@ -1,5 +1,6 @@
 using Gallean.Common;
 using Gallean.Engine;
+using Gallean.Entities.GameData;
 
 namespace Gallean.Client.Tests;
 
@@ -8,7 +9,7 @@ public sealed class LeaderAbilityFormatterTests
     [Test]
     public void OriginalNamesTest()
     {
-        GameLoader gameLoader = new(new RandomProvider(0));
+        GameLoader gameLoader = new(new RandomProvider(0), GameDataCommon.Path, modId: null);
         (_, IGameTextProvider texts, _) = gameLoader.LoadCampaigns(Language.English);
 
         LeaderAbility abilities =

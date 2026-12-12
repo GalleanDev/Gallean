@@ -173,7 +173,7 @@ internal sealed partial class LeaderImportScreenViewModel : AbstractScreenViewMo
     {
         if (await Game.TryDeleteLeaderAsync(id))
         {
-            Leaders = BuildLeaders(await Game.EnumerateLeadersAsync());
+            Leaders = BuildLeaders(await Game.EnumerateLeadersAsync(definitions.ModId));
             SelectedLeader = ResolveSelection();
         }
     }

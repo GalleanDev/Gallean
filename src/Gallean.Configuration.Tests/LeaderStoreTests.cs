@@ -44,14 +44,14 @@ public sealed class LeaderStoreTests
 
         LeaderStore store = new(sb.GetPath("leaders"));
 
-        Assert.That(await store.EnumerateAsync(), Is.Empty);
+        Assert.That(await store.EnumerateAsync(modId: null), Is.Empty);
 
-        LeaderEntry first = await store.SaveAsync(Uther, new DateTimeOffset(2001, 2, 3, 4, 5, 6, TimeSpan.Zero), "1.2.3+4567");
-        LeaderEntry second = await store.SaveAsync(Elena, new DateTimeOffset(2001, 2, 3, 4, 5, 6, TimeSpan.Zero), "1.2.3+4567");
+        LeaderEntry first = await store.SaveAsync(modId: null, Uther, new DateTimeOffset(2001, 2, 3, 4, 5, 6, TimeSpan.Zero), "1.2.3+4567");
+        LeaderEntry second = await store.SaveAsync(modId: null, Elena, new DateTimeOffset(2001, 2, 3, 4, 5, 6, TimeSpan.Zero), "1.2.3+4567");
 
         Assert.That(first, Is.EqualTo(new LeaderEntry(new LeaderId(1), Uther)));
         Assert.That(second, Is.EqualTo(new LeaderEntry(new LeaderId(2), Elena)));
-        Assert.That(await store.EnumerateAsync(), Is.EqualTo([
+        Assert.That(await store.EnumerateAsync(modId: null), Is.EqualTo([
             new LeaderEntry(new LeaderId(1), Uther),
             new LeaderEntry(new LeaderId(2), Elena)
         ]));
@@ -65,15 +65,15 @@ public sealed class LeaderStoreTests
 
         LeaderStore store = new(sb.RootPath);
 
-        await store.SaveAsync(Uther, new DateTimeOffset(2001, 2, 3, 4, 5, 6, TimeSpan.Zero), "1.2.3+4567");
-        await store.SaveAsync(Elena, new DateTimeOffset(2001, 2, 3, 4, 5, 6, TimeSpan.Zero), "1.2.3+4567");
+        await store.SaveAsync(modId: null, Uther, new DateTimeOffset(2001, 2, 3, 4, 5, 6, TimeSpan.Zero), "1.2.3+4567");
+        await store.SaveAsync(modId: null, Elena, new DateTimeOffset(2001, 2, 3, 4, 5, 6, TimeSpan.Zero), "1.2.3+4567");
         await store.DeleteAsync(new LeaderId(1));
 
-        Assert.That(await store.EnumerateAsync(), Is.EqualTo([
+        Assert.That(await store.EnumerateAsync(modId: null), Is.EqualTo([
             new LeaderEntry(new LeaderId(2), Elena)
         ]));
 
-        LeaderEntry entry = await store.SaveAsync(Uther, new DateTimeOffset(2001, 2, 3, 4, 5, 6, TimeSpan.Zero), "1.2.3+4567");
+        LeaderEntry entry = await store.SaveAsync(modId: null, Uther, new DateTimeOffset(2001, 2, 3, 4, 5, 6, TimeSpan.Zero), "1.2.3+4567");
 
         Assert.That(entry.Id, Is.EqualTo(new LeaderId(3)));
     }
@@ -123,7 +123,7 @@ public sealed class LeaderStoreTests
 
         LeaderStore store = new(sb.RootPath);
 
-        Assert.That(await store.EnumerateAsync(), Is.EqualTo([
+        Assert.That(await store.EnumerateAsync(modId: null), Is.EqualTo([
             new LeaderEntry(new LeaderId(4), Uther)
         ]));
     }
@@ -135,7 +135,7 @@ public sealed class LeaderStoreTests
 
         LeaderStore store = new(sb.RootPath);
 
-        await store.SaveAsync(Elena, new DateTimeOffset(2001, 2, 3, 4, 5, 6, TimeSpan.Zero), "1.2.3+4567");
+        await store.SaveAsync(modId: null, Elena, new DateTimeOffset(2001, 2, 3, 4, 5, 6, TimeSpan.Zero), "1.2.3+4567");
 
         Assert.That(File.ReadAllLines(sb.GetPath("leader-1.json")), Is.EqualTo([
             "{",
@@ -171,7 +171,7 @@ public sealed class LeaderStoreTests
 
         LeaderStore store = new(sb.RootPath);
 
-        await store.SaveAsync(Uther, new DateTimeOffset(2001, 2, 3, 4, 5, 6, TimeSpan.Zero), "1.2.3+4567");
+        await store.SaveAsync(modId: null, Uther, new DateTimeOffset(2001, 2, 3, 4, 5, 6, TimeSpan.Zero), "1.2.3+4567");
 
         File.WriteAllText(sb.GetPath("leader-2.json"), "not a leader");
         File.WriteAllText(sb.GetPath("leader-3.json"), "{\"formatVersion\":99,\"leader\":null}");
@@ -179,7 +179,7 @@ public sealed class LeaderStoreTests
         File.WriteAllText(sb.GetPath("leader-x.json"), "{}");
         File.WriteAllText(sb.GetPath("notes.json"), "{}");
 
-        Assert.That(await store.EnumerateAsync(), Is.EqualTo([
+        Assert.That(await store.EnumerateAsync(modId: null), Is.EqualTo([
             new LeaderEntry(new LeaderId(1), Uther)
         ]));
         Assert.That(sb.GetTree(), Is.EquivalentTo([
@@ -189,6 +189,51 @@ public sealed class LeaderStoreTests
             "leader-4.json",
             "leader-x.json",
             "notes.json"
+        ]));
+    }
+
+    [Test]
+    public async Task ModTest()
+    {
+        using Sandbox sb = Sandbox.Create();
+
+        LeaderStore store = new(sb.RootPath);
+
+        await store.SaveAsync(modId: null, Uther, new DateTimeOffset(2001, 2, 3, 4, 5, 6, TimeSpan.Zero), "1.2.3+4567");
+        await store.SaveAsync(new ModId("nevendaar"), Elena, new DateTimeOffset(2001, 2, 3, 4, 5, 6, TimeSpan.Zero), "1.2.3+4567");
+
+        Assert.That(await store.EnumerateAsync(modId: null), Is.EqualTo([
+            new LeaderEntry(new LeaderId(1), Uther)
+        ]));
+        Assert.That(await store.EnumerateAsync(new ModId("nevendaar")), Is.EqualTo([
+            new LeaderEntry(new LeaderId(2), Elena)
+        ]));
+        Assert.That(await store.EnumerateAsync(new ModId("alliance")), Is.Empty);
+        Assert.That(File.ReadAllLines(sb.GetPath("leader-2.json")), Is.EqualTo([
+            "{",
+            "  \"formatVersion\": 2,",
+            "  \"leader\": {",
+            "    \"unit\": {",
+            "      \"id\": \"S108UN0001\",",
+            "      \"definitionId\": \"G000UU0021\",",
+            "      \"hitpoints\": 65,",
+            "      \"experience\": 0,",
+            "      \"level\": 1,",
+            "      \"modifiers\": [],",
+            "      \"name\": null,",
+            "      \"isTypeLocked\": false",
+            "    },",
+            "    \"equipment\": {",
+            "      \"items\": {}",
+            "    },",
+            "    \"inventory\": [],",
+            "    \"pendingLeaderUpgrades\": 0,",
+            "    \"battlesWon\": 0",
+            "  },",
+            "  \"savedAt\": \"2001-02-03T04:05:06+00:00\",",
+            "  \"savedBy\": \"1.2.3\\u002B4567\",",
+            "  \"modId\": \"nevendaar\"",
+            "}"
         ]));
     }
 }

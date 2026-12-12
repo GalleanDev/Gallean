@@ -1,3 +1,4 @@
+using Gallean.Engine.Contracts;
 using Gallean.Tests.Common;
 
 namespace Gallean.Configuration.Tests;
@@ -23,18 +24,18 @@ public sealed class CustomScenarioStoreTests
 
         CustomScenarioStore store = new(sb.GetPath("scenarios"));
 
-        Assert.That(await store.EnumerateAsync(CustomScenarioType.Scenario), Is.Empty);
-        Assert.That(await store.EnumerateAsync(CustomScenarioType.Campaign), Is.Empty);
+        Assert.That(await store.EnumerateAsync(modId: null, CustomScenarioType.Scenario), Is.Empty);
+        Assert.That(await store.EnumerateAsync(modId: null, CustomScenarioType.Campaign), Is.Empty);
 
-        await store.SaveAsync(CustomScenarioFile.Create(CustomScenarioType.Campaign, [4, 5, 6]));
-        await store.SaveAsync(CustomScenarioFile.Create(CustomScenarioType.Scenario, [7, 8, 9]));
-        await store.SaveAsync(CustomScenarioFile.Create(CustomScenarioType.Scenario, [1, 2, 3]));
+        await store.SaveAsync(CustomScenarioFile.Create(modId: null, CustomScenarioType.Campaign, [4, 5, 6]));
+        await store.SaveAsync(CustomScenarioFile.Create(modId: null, CustomScenarioType.Scenario, [7, 8, 9]));
+        await store.SaveAsync(CustomScenarioFile.Create(modId: null, CustomScenarioType.Scenario, [1, 2, 3]));
 
-        Assert.That(FormatFiles(await store.EnumerateAsync(CustomScenarioType.Scenario)), Is.EqualTo([
+        Assert.That(FormatFiles(await store.EnumerateAsync(modId: null, CustomScenarioType.Scenario)), Is.EqualTo([
             "039058c6f2c0cb492c533b0a4d14ef77cc0f78abccced5287d84a1a2011cfb81 Scenario 010203",
             "66a6757151f8ee55db127716c7e3dce0be8074b64e20eda542e5c1e46ca9c41e Scenario 070809"
         ]));
-        Assert.That(FormatFiles(await store.EnumerateAsync(CustomScenarioType.Campaign)), Is.EqualTo([
+        Assert.That(FormatFiles(await store.EnumerateAsync(modId: null, CustomScenarioType.Campaign)), Is.EqualTo([
             "787c798e39a5bc1910355bae6d0cd87a36b2e10fd0202a83e3bb6b005da83472 Campaign 040506"
         ]));
         Assert.That(sb.GetTree(), Is.EquivalentTo([
@@ -52,8 +53,8 @@ public sealed class CustomScenarioStoreTests
 
         CustomScenarioStore store = new(sb.RootPath);
 
-        await store.SaveAsync(CustomScenarioFile.Create(CustomScenarioType.Scenario, [1, 2, 3]));
-        await store.SaveAsync(CustomScenarioFile.Create(CustomScenarioType.Scenario, [1, 2, 3]));
+        await store.SaveAsync(CustomScenarioFile.Create(modId: null, CustomScenarioType.Scenario, [1, 2, 3]));
+        await store.SaveAsync(CustomScenarioFile.Create(modId: null, CustomScenarioType.Scenario, [1, 2, 3]));
 
         Assert.That(sb.GetTree(), Is.EquivalentTo([
             "039058c6f2c0cb492c533b0a4d14ef77cc0f78abccced5287d84a1a2011cfb81.sg"
@@ -67,10 +68,10 @@ public sealed class CustomScenarioStoreTests
 
         CustomScenarioStore store = new(sb.RootPath);
 
-        await store.SaveAsync(CustomScenarioFile.Create(CustomScenarioType.Campaign, [4, 5, 6]));
+        await store.SaveAsync(CustomScenarioFile.Create(modId: null, CustomScenarioType.Campaign, [4, 5, 6]));
 
         CustomScenarioFile file = Assert.NotNull(await store.TryLoadAsync(
-            new CustomScenarioId("787c798e39a5bc1910355bae6d0cd87a36b2e10fd0202a83e3bb6b005da83472")));
+            modId: null, new CustomScenarioId("787c798e39a5bc1910355bae6d0cd87a36b2e10fd0202a83e3bb6b005da83472")));
 
         Assert.That(FormatFiles([file]), Is.EqualTo([
             "787c798e39a5bc1910355bae6d0cd87a36b2e10fd0202a83e3bb6b005da83472 Campaign 040506"
@@ -85,7 +86,7 @@ public sealed class CustomScenarioStoreTests
         CustomScenarioStore store = new(sb.GetPath("scenarios"));
 
         Assert.That(
-            await store.TryLoadAsync(new CustomScenarioId("787c798e39a5bc1910355bae6d0cd87a36b2e10fd0202a83e3bb6b005da83472")),
+            await store.TryLoadAsync(modId: null, new CustomScenarioId("787c798e39a5bc1910355bae6d0cd87a36b2e10fd0202a83e3bb6b005da83472")),
             Is.Null);
     }
 
@@ -96,10 +97,10 @@ public sealed class CustomScenarioStoreTests
 
         CustomScenarioStore store = new(sb.RootPath);
 
-        await store.SaveAsync(CustomScenarioFile.Create(CustomScenarioType.Campaign, [4, 5, 6]));
-        await store.SaveAsync(CustomScenarioFile.Create(CustomScenarioType.Scenario, [1, 2, 3]));
+        await store.SaveAsync(CustomScenarioFile.Create(modId: null, CustomScenarioType.Campaign, [4, 5, 6]));
+        await store.SaveAsync(CustomScenarioFile.Create(modId: null, CustomScenarioType.Scenario, [1, 2, 3]));
 
-        await store.DeleteAsync(new CustomScenarioId("039058c6f2c0cb492c533b0a4d14ef77cc0f78abccced5287d84a1a2011cfb81"));
+        await store.DeleteAsync(modId: null, new CustomScenarioId("039058c6f2c0cb492c533b0a4d14ef77cc0f78abccced5287d84a1a2011cfb81"));
 
         Assert.That(sb.GetTree(), Is.EquivalentTo([
             "787c798e39a5bc1910355bae6d0cd87a36b2e10fd0202a83e3bb6b005da83472.csg"
@@ -117,7 +118,37 @@ public sealed class CustomScenarioStoreTests
 
         CustomScenarioStore store = new(sb.RootPath);
 
-        Assert.That(await store.EnumerateAsync(CustomScenarioType.Scenario), Is.Empty);
-        Assert.That(await store.EnumerateAsync(CustomScenarioType.Campaign), Is.Empty);
+        Assert.That(await store.EnumerateAsync(modId: null, CustomScenarioType.Scenario), Is.Empty);
+        Assert.That(await store.EnumerateAsync(modId: null, CustomScenarioType.Campaign), Is.Empty);
+    }
+
+    [Test]
+    public async Task ModTest()
+    {
+        using Sandbox sb = Sandbox.Create();
+
+        CustomScenarioStore store = new(sb.GetPath("scenarios"));
+
+        await store.SaveAsync(CustomScenarioFile.Create(modId: null, CustomScenarioType.Scenario, [1, 2, 3]));
+        await store.SaveAsync(CustomScenarioFile.Create(new ModId("nevendaar"), CustomScenarioType.Scenario, [1, 2, 3]));
+        await store.SaveAsync(CustomScenarioFile.Create(new ModId("nevendaar"), CustomScenarioType.Scenario, [7, 8, 9]));
+        await store.SaveAsync(CustomScenarioFile.Create(new ModId("nevendaar"), CustomScenarioType.Campaign, [4, 5, 6]));
+        await store.DeleteAsync(new ModId("nevendaar"), new CustomScenarioId("039058c6f2c0cb492c533b0a4d14ef77cc0f78abccced5287d84a1a2011cfb81"));
+
+        Assert.That(FormatFiles(await store.EnumerateAsync(modId: null, CustomScenarioType.Scenario)), Is.EqualTo([
+            "039058c6f2c0cb492c533b0a4d14ef77cc0f78abccced5287d84a1a2011cfb81 Scenario 010203"
+        ]));
+        Assert.That(FormatFiles(await store.EnumerateAsync(new ModId("nevendaar"), CustomScenarioType.Scenario)), Is.EqualTo([
+            "66a6757151f8ee55db127716c7e3dce0be8074b64e20eda542e5c1e46ca9c41e Scenario 070809"
+        ]));
+        Assert.That(
+            await store.TryLoadAsync(modId: null, new CustomScenarioId("787c798e39a5bc1910355bae6d0cd87a36b2e10fd0202a83e3bb6b005da83472")),
+            Is.Null);
+        Assert.That(sb.GetTree(), Is.EquivalentTo([
+            "scenarios/",
+            "scenarios/039058c6f2c0cb492c533b0a4d14ef77cc0f78abccced5287d84a1a2011cfb81.sg",
+            "scenarios/66a6757151f8ee55db127716c7e3dce0be8074b64e20eda542e5c1e46ca9c41e#nevendaar.sg",
+            "scenarios/787c798e39a5bc1910355bae6d0cd87a36b2e10fd0202a83e3bb6b005da83472#nevendaar.csg"
+        ]));
     }
 }
