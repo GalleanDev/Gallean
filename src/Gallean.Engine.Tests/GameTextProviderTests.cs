@@ -244,7 +244,7 @@ public sealed class GameTextProviderTests
             }
         };
 
-        GameTextProvider provider = new(globalDb, scenarioDb, scenarioDb.TextScenarios, LanguageDatabase.Empty);
+        GameTextProvider provider = GameTextProvider.CreateScenario(globalDb, scenarioDb, LanguageDatabase.Empty);
 
         GlobalText actual = provider.GetGlobalText(new GlobalTextId("x000tg2001"));
 
@@ -505,7 +505,7 @@ public sealed class GameTextProviderTests
     public void InterfaceTextTest()
     {
         ScenarioDatabase scenarioDb = LoadScenarioDatabase();
-        GameTextProvider provider = new(LoadGlobalDatabase(), scenarioDb, scenarioDb.TextScenarios, LanguageDatabase.Empty);
+        GameTextProvider provider = GameTextProvider.CreateScenario(LoadGlobalDatabase(), scenarioDb, LanguageDatabase.Empty);
 
         GlobalText actual = provider.GetGlobalText(new GlobalTextId("X005TA0201"));
 
@@ -520,7 +520,7 @@ public sealed class GameTextProviderTests
     public void EmptyInterfaceTextTest()
     {
         ScenarioDatabase scenarioDb = LoadScenarioDatabase();
-        GameTextProvider provider = new(LoadGlobalDatabase(), scenarioDb, scenarioDb.TextScenarios, LanguageDatabase.Empty);
+        GameTextProvider provider = GameTextProvider.CreateScenario(LoadGlobalDatabase(), scenarioDb, LanguageDatabase.Empty);
 
         Assert.Throws<InvalidDataException>(() => provider.GetGlobalText(new GlobalTextId("X120TA0013")));
     }
