@@ -22,6 +22,8 @@ public sealed class WorldPlan
 
     private static readonly ConditionalWeakTable<WorldState, WorldPlan> Cache = [];
 
+    private readonly WorldState state;
+
     private readonly Lazy<Dictionary<WorldPosition, WorldBag>> bags;
     private readonly Dictionary<WorldMovementCalculator.MovementProfile, ImmutableBitmap> blockedCells;
     private readonly Lazy<Dictionary<WorldPlayerId, WorldCapital>> capitals;
@@ -36,7 +38,6 @@ public sealed class WorldPlan
     private readonly Lazy<Dictionary<WorldPosition, WorldRod>> rods;
     private readonly Lazy<Dictionary<WorldPosition, WorldSite>> sites;
     private readonly Lazy<Dictionary<WorldPosition, WorldStack>> stacks;
-    private readonly WorldState state;
     private readonly Lazy<ImmutableBitmap> structureCells;
     private readonly Lazy<ImmutableBitmap> terminalCells;
     private readonly Lazy<Dictionary<WorldPosition, ImmutableArray<WorldTomb>>> tombs;
