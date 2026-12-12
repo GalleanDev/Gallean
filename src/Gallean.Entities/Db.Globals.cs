@@ -39,6 +39,8 @@ public static partial class Db
         ImmutableArray<Id>? ReduceLevelKeepTypeUnits = null,
         int? ReduceLevelPerHitLimit = null,
         ResourceSet? RodCost = null,
+        int? SabotageMarketMaxTurns = null,
+        int? SabotageMarketMinTurns = null,
         int? ShatterArmorPerHitLimit = null,
         bool? ShatterAttackCanMiss = null,
         int? ShatterDamageUpgradePercent = null,

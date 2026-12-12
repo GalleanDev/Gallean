@@ -214,6 +214,8 @@ public sealed record GlobalVariables
     internal int RodRemoveRange { get; init; } = 1;
     internal int RodSpacingRange { get; init; } = 2;
     internal int RodTerrainTilesPerTurn { get; init; } = 2;
+    internal int SabotageMarketMaxTurns { get; init; } = 0;
+    internal int SabotageMarketMinTurns { get; init; } = 0;
     internal ImmutableArray<ScenarioStackReference> ScenarioKeyStacks { get; init; } =
     [
         new ScenarioStackReference.Stack(new WorldStackId("S095KC0027")),

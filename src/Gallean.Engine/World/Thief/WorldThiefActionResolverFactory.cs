@@ -17,7 +17,8 @@ internal static class WorldThiefActionResolverFactory
             WorldThiefStealGoldAction stealGold => new StealGoldThiefActionResolver(stealGold),
             WorldThiefSpyRuinAction spyRuin => new SpyRuinThiefActionResolver(spyRuin),
             WorldThiefRiotAction riot => new RiotThiefActionResolver(riot),
-            WorldThiefStealMarketAction stealMarket => new StealMarketThiefActionResolver(stealMarket)
+            WorldThiefStealMarketAction stealMarket => new StealMarketThiefActionResolver(stealMarket),
+            WorldThiefSabotageMarketAction sabotageMarket => new SabotageMarketThiefActionResolver(sabotageMarket)
         };
     }
 }

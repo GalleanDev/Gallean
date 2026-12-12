@@ -104,7 +104,8 @@ internal sealed class ThiefActionResultScreenViewModel : AbstractScreenViewModel
             WorldThiefActionType.StealMage => WorldThiefActionType.StealMage,
             WorldThiefActionType.SpyRuin => WorldThiefActionType.SpyRuin,
             WorldThiefActionType.RiotCity => WorldThiefActionType.RiotCity,
-            WorldThiefActionType.StealMarket => WorldThiefActionType.StealGold
+            WorldThiefActionType.StealMarket => WorldThiefActionType.StealGold,
+            WorldThiefActionType.SabotageMarket => WorldThiefActionType.RiotCity
         };
     }
 
@@ -150,7 +151,8 @@ internal sealed class ThiefActionResultScreenViewModel : AbstractScreenViewModel
             WorldThiefActionType.StealMage => Tr("A spell has been stolen from the mage tower!"),
             WorldThiefActionType.SpyRuin => Tr("Your thief has scouted the ruin. Right-click it to reveal information about it!"),
             WorldThiefActionType.RiotCity => Tr("Your thief has incited a riot in the city!"),
-            WorldThiefActionType.StealMarket => Tr("Resources have been stolen from the market!")
+            WorldThiefActionType.StealMarket => Tr("Resources have been stolen from the market!"),
+            WorldThiefActionType.SabotageMarket => Tr("Sabotage was carried out at the market!")
         };
     }
 
@@ -185,7 +187,7 @@ internal sealed class ThiefActionResultScreenViewModel : AbstractScreenViewModel
             WorldThiefActionType.Bribe => Tr("{0} has bribed your city.", theirLordName),
             WorldThiefActionType.StealGold => Tr("{0} has stolen gold from you.", theirLordName),
             WorldThiefActionType.RiotCity => Tr("A riot has been provoked inside the city!"),
-            WorldThiefActionType.StealMerchant or WorldThiefActionType.StealMage or WorldThiefActionType.SpyRuin or WorldThiefActionType.StealMarket =>
+            WorldThiefActionType.StealMerchant or WorldThiefActionType.StealMage or WorldThiefActionType.SpyRuin or WorldThiefActionType.StealMarket or WorldThiefActionType.SabotageMarket =>
                 throw new ArgumentOutOfRangeException(nameof(type), type, null)
         };
     }

@@ -405,4 +405,65 @@ public sealed class WorldEngineGetMarketInfoTests
                 WorldCommandError.MarketExchangeInvalid)
         ])));
     }
+
+    [Test]
+    public void SabotagedTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(7, 7);
+
+        UnitDefinition leaderDefinition = TestHelpers.SimpleLeaderDefinition(
+            TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
+            movementPoints: 6, leadership: 4);
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map) with
+        {
+            Resources = new WorldResourceSet(300, 0, 0, 0, 0, 0)
+        };
+
+        WorldStack stack = Stack(new WorldUnitId("leader"), player.Id, new WorldPosition(4, 4), leaderDefinition);
+        WorldMarketSite site = Site(
+            new WorldResourceSet(500, 0, 0, 100, 0, 0),
+            infiniteResources: []) with { SabotageTurns = 2 };
+
+        WorldEngine engine = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithGlobals(new GlobalVariables
+            {
+                MarketExchangeRates =
+                [
+                    new WorldResourceExchangeRate(WorldResourceType.Gold, 75, WorldResourceType.LifeMana, 25),
+                    new WorldResourceExchangeRate(WorldResourceType.LifeMana, 25, WorldResourceType.Gold, 25)
+                ]
+            })
+            .WithDefinition(leaderDefinition)
+            .WithRace(TestHelpers.SimpleRace(WorldRace.Undead, new GlobalTextId("Undead Hordes"), WorldMapTerrain.Undead))
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithSubrace(TestHelpers.NeutralSubrace)
+            .WithStack(stack)
+            .WithSite(site)
+            .Build();
+
+        _ = engine.DispatchCommand(new WorldStartGameCommand());
+
+        WorldGetMarketInfoCommand.Result result = engine.CheckCommand(
+            new WorldGetMarketInfoCommand(stack.Id, site.Id, Count: 1),
+            []);
+
+        Assert.That(result, Is.EqualTo(new WorldGetMarketInfoCommand.Result(
+        [
+            new WorldGetMarketInfoCommand.Exchange(
+                WorldResourceType.Gold,
+                WorldResourceType.LifeMana,
+                WorldResourceSet.Empty,
+                WorldResourceSet.Empty,
+                WorldCommandError.MarketSabotaged),
+            new WorldGetMarketInfoCommand.Exchange(
+                WorldResourceType.LifeMana,
+                WorldResourceType.Gold,
+                WorldResourceSet.Empty,
+                WorldResourceSet.Empty,
+                WorldCommandError.MarketSabotaged)
+        ])));
+    }
 }

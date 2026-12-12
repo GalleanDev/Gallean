@@ -16,6 +16,11 @@ internal sealed class StealMarketThiefActionResolver(WorldThiefStealMarketAction
             return AttemptResult.Fail(WorldCommandError.ThiefTargetInvalid);
         }
 
+        if (!marketTarget.ActionTypes.Contains(WorldThiefActionType.StealMarket))
+        {
+            return AttemptResult.Fail(WorldCommandError.ThiefTargetInvalid);
+        }
+
         WorldMarketSite marketSite = marketTarget.Site;
         ImmutableArray<WorldResourceType> types = GetHeldResourceTypes(marketSite);
 

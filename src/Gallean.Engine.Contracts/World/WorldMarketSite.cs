@@ -12,7 +12,8 @@ public sealed record WorldMarketSite(
     WorldResourceSet Resources,
     ImmutableSortedSet<WorldResourceType> InfiniteResources,
     ImmutableSortedSet<WorldPlayerId> VisitorIds,
-    int AiPriority) : WorldSite(Id, Footprint, Variant, TitleTextId, GreetingTextId, VisitorIds, AiPriority)
+    int AiPriority,
+    int SabotageTurns = 0) : WorldSite(Id, Footprint, Variant, TitleTextId, GreetingTextId, VisitorIds, AiPriority)
 {
     public bool Equals(WorldMarketSite? other)
     {
@@ -34,7 +35,8 @@ public sealed record WorldMarketSite(
                Resources == other.Resources &&
                InfiniteResources.SequenceEqual(other.InfiniteResources) &&
                VisitorIds.SequenceEqual(other.VisitorIds) &&
-               AiPriority == other.AiPriority;
+               AiPriority == other.AiPriority &&
+               SabotageTurns == other.SabotageTurns;
     }
 
     public override int GetHashCode()
@@ -50,6 +52,7 @@ public sealed record WorldMarketSite(
         hash.AddSequence(InfiniteResources);
         hash.AddSequence(VisitorIds);
         hash.Add(AiPriority);
+        hash.Add(SabotageTurns);
 
         return hash.ToHashCode();
     }

@@ -37,7 +37,8 @@ internal static partial class ThiefCalculator
             WorldThiefActionType.StealMage => true,
             WorldThiefActionType.SpyRuin => true,
             WorldThiefActionType.RiotCity => lord.Category == LordCategory.Guildmaster,
-            WorldThiefActionType.StealMarket => true
+            WorldThiefActionType.StealMarket => true,
+            WorldThiefActionType.SabotageMarket => true
         };
     }
 
@@ -75,7 +76,7 @@ internal static partial class ThiefCalculator
             ThiefFortificationTarget fortificationTarget => GetFortificationActionTypes(fortificationTarget.Fortification),
             ThiefMerchantSiteTarget => [WorldThiefActionType.StealMerchant],
             ThiefMageSiteTarget => [WorldThiefActionType.StealMage],
-            ThiefMarketSiteTarget => [WorldThiefActionType.StealMarket],
+            ThiefMarketSiteTarget marketTarget => marketTarget.ActionTypes,
             ThiefRuinTarget => [WorldThiefActionType.SpyRuin]
         };
     }

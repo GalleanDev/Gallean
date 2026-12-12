@@ -57,6 +57,7 @@ public enum WorldCommandError
     MarketExchangeInvalid,
     MarketExchangeNotAvailable,
     MarketInsufficientResources,
+    MarketSabotaged,
     MissingLeaderAbility,
     MultipleLeadersForbidden,
     NoPlayersRemaining,

@@ -63,6 +63,7 @@ internal static class WorldCommandErrorFormatter
             WorldCommandError.MarketExchangeInvalid => Tr("This amount cannot be exchanged"),
             WorldCommandError.MarketExchangeNotAvailable => Tr("The market does not offer this exchange"),
             WorldCommandError.MarketInsufficientResources => Tr("The market does not have enough of this resource"),
+            WorldCommandError.MarketSabotaged => Tr("The market is closed due to sabotage"),
             WorldCommandError.MissingLeaderAbility => Tr("The leader lacks the ability to use this item"),
             WorldCommandError.MultipleLeadersForbidden => Tr("Only one leader is allowed in a party"),
             WorldCommandError.NoPlayersRemaining => Tr("No human-controlled players remain"),

@@ -101,6 +101,8 @@ public sealed class GlobalVariablesLoaderTests
                 new Db.GlobalsResourceExchangeRate(Db.ResourceType.White, 45, Db.ResourceType.Blue, 46)
             ],
             RodCost: new Db.ResourceSet(26, 27, 28, 29, 30, 31),
+            SabotageMarketMaxTurns: 49,
+            SabotageMarketMinTurns: 50,
             ShatterArmorPerHitLimit: 32,
             ShatterAttackCanMiss: true,
             ShatterDamageUpgradePercent: 40,
@@ -182,6 +184,8 @@ public sealed class GlobalVariablesLoaderTests
             ReduceLevelAttackerExperiencePercent = 40,
             ReduceLevelPerHitLimit = 41,
             RodCost = new WorldResourceSet(Gold: 26, DeathMana: 27, RuneMana: 28, LifeMana: 29, InfernalMana: 30, GroveMana: 31),
+            SabotageMarketMaxTurns = 49,
+            SabotageMarketMinTurns = 50,
             ShatterArmorPerHitLimit = 32,
             ShatterAttackCanMiss = true,
             ShatterDamageUpgradePercent = 40,

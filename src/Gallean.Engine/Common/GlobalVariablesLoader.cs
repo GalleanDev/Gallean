@@ -44,6 +44,8 @@ internal static class GlobalVariablesLoader
             ReduceLevelKeepTypeUnits = LoadReduceLevelKeepTypeUnits(globals.ReduceLevelKeepTypeUnits, original.ReduceLevelKeepTypeUnits),
             ReduceLevelPerHitLimit = globals.ReduceLevelPerHitLimit ?? original.ReduceLevelPerHitLimit,
             RodCost = LoadRodCost(globals.RodCost, original.RodCost),
+            SabotageMarketMaxTurns = globals.SabotageMarketMaxTurns ?? original.SabotageMarketMaxTurns,
+            SabotageMarketMinTurns = globals.SabotageMarketMinTurns ?? original.SabotageMarketMinTurns,
             ShatterArmorPerHitLimit = globals.ShatterArmorPerHitLimit ?? original.ShatterArmorPerHitLimit,
             ShatterAttackCanMiss = globals.ShatterAttackCanMiss ?? original.ShatterAttackCanMiss,
             ShatterDamageUpgradePercent = globals.ShatterDamageUpgradePercent ?? original.ShatterDamageUpgradePercent,

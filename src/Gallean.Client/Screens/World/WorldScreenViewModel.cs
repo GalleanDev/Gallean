@@ -2014,7 +2014,8 @@ internal sealed partial class WorldScreenViewModel :
             return targetSite switch
             {
                 WorldMerchantSite or WorldMageSite => true,
-                WorldMarketSite => GameModel.Definitions.TryGetThiefAction(WorldThiefActionType.StealMarket) is not null,
+                WorldMarketSite => GameModel.Definitions.TryGetThiefAction(WorldThiefActionType.StealMarket) is not null ||
+                                   GameModel.Definitions.TryGetThiefAction(WorldThiefActionType.SabotageMarket) is not null,
                 WorldMercenarySite or WorldTrainerSite => false
             };
         }

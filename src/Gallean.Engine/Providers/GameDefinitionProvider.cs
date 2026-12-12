@@ -1759,7 +1759,8 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
             Db.ActionType.StealMage => WorldThiefActionType.StealMage,
             Db.ActionType.SpyRuin => WorldThiefActionType.SpyRuin,
             Db.ActionType.RiotCity => WorldThiefActionType.RiotCity,
-            Db.ActionType.StealMarket => WorldThiefActionType.StealMarket
+            Db.ActionType.StealMarket => WorldThiefActionType.StealMarket,
+            Db.ActionType.SabotageMarket => WorldThiefActionType.SabotageMarket
         };
     }
 

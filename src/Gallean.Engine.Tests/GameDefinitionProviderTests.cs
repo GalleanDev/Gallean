@@ -1801,6 +1801,7 @@ public sealed class GameDefinitionProviderTests
             "RiotCity 100 X000TG0113 X000TG0133"
         ]));
         Assert.That(provider.TryGetThiefAction(WorldThiefActionType.StealMarket), Is.Null);
+        Assert.That(provider.TryGetThiefAction(WorldThiefActionType.SabotageMarket), Is.Null);
     }
 
     [Test]

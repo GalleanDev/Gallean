@@ -147,6 +147,7 @@ public sealed record WorldGetThiefActionsCommand(
             WorldThiefActionType.SpyRuin => new WorldThiefSpyRuinAction(TargetPosition),
             WorldThiefActionType.RiotCity => new WorldThiefRiotAction(TargetPosition),
             WorldThiefActionType.StealMarket => new WorldThiefStealMarketAction(TargetPosition),
+            WorldThiefActionType.SabotageMarket => new WorldThiefSabotageMarketAction(TargetPosition),
             WorldThiefActionType.StealItem => null,
             WorldThiefActionType.StealMerchant => null,
             WorldThiefActionType.StealSpell => null,

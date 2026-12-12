@@ -503,4 +503,32 @@ public sealed class WorldEngineThiefStealMarketTests
             new WorldThiefActionCommand(thiefStack.Id, new WorldThiefStealMarketAction(new WorldPosition(4, 4))),
             WorldCommandError.ThiefTargetInvalid);
     }
+
+    [Test]
+    public void SabotageDefinitionOnlyTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(7, 7);
+
+        UnitDefinition thief = TestHelpers.SimpleThiefDefinition();
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map);
+
+        WorldStack thiefStack = ThiefStack(new WorldUnitId("thief"), player.Id, new WorldPosition(5, 4), thief);
+        WorldMarketSite site = Site(new WorldResourceSet(500, 0, 0, 100, 0, 0), infiniteResources: []);
+
+        WorldEngine engine = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithGlobals(new GlobalVariables { StealMarketResourceLimit = 700 })
+            .WithDefinition(thief)
+            .WithDefinition(TestHelpers.SimpleThiefActionDefinition(WorldThiefActionType.SabotageMarket, 80))
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithStack(thiefStack)
+            .WithSite(site)
+            .Build();
+
+        engine.CheckCommandError(
+            new WorldThiefActionCommand(thiefStack.Id, new WorldThiefStealMarketAction(new WorldPosition(4, 4))),
+            WorldCommandError.ThiefTargetInvalid);
+    }
 }

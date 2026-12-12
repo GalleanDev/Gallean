@@ -841,4 +841,161 @@ public sealed class WorldEngineGetThiefActionsTests
 
         Assert.That(result, Is.EqualTo(new WorldGetThiefActionsCommand.Result([])));
     }
+
+    [Test]
+    public void SabotageMarketTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(7, 7);
+
+        UnitDefinition thief = TestHelpers.SimpleThiefDefinition();
+
+        WorldPlayer player1 = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map);
+
+        WorldStack thiefStack = TestHelpers.SimpleStack(
+            new WorldStackId("thief"),
+            player1.Id,
+            new WorldPosition(5, 4),
+            new UnitGrid<WorldUnit>.Builder()
+                .Place(TestHelpers.SimpleUnit(new WorldUnitId("thief"), thief), GridPosition.FrontBottom, false)
+                .Build(),
+            movementPoints: 20);
+
+        WorldMarketSite site = new(
+            new WorldSiteId("site"),
+            new WorldFootprint(new WorldPosition(2, 2), 3, 3),
+            Variant: new WorldObjectVariant(0),
+            TitleTextId: new ScenarioTextId("Title"),
+            GreetingTextId: new ScenarioTextId("Greeting"),
+            Resources: new WorldResourceSet(500, 0, 0, 100, 0, 0),
+            InfiniteResources: [],
+            VisitorIds: [],
+            AiPriority: 3,
+            SabotageTurns: 0);
+
+        WorldEngine engine = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithGlobals(new GlobalVariables { StealMarketResourceLimit = 700, SabotageMarketMinTurns = 1, SabotageMarketMaxTurns = 3 })
+            .WithDefinition(thief)
+            .WithDefinition(TestHelpers.SimpleThiefActionDefinition(WorldThiefActionType.StealMarket, 70))
+            .WithDefinition(TestHelpers.SimpleThiefActionDefinition(WorldThiefActionType.SabotageMarket, 80))
+            .WithDefinition(TestHelpers.SimpleLord(player1.LordId, player1.Race, LordCategory.Warrior))
+            .WithPlayer(player1)
+            .WithStack(thiefStack)
+            .WithSite(site)
+            .Build();
+
+        WorldGetThiefActionsCommand.Result result = engine.CheckCommand(
+            new WorldGetThiefActionsCommand(thiefStack.Id, new WorldPosition(4, 4)),
+            []);
+
+        Assert.That(result, Is.EqualTo(new WorldGetThiefActionsCommand.Result(
+        [
+            new WorldGetThiefActionsCommand.ThiefAction(WorldThiefActionType.StealMarket, 70, Error: null),
+            new WorldGetThiefActionsCommand.ThiefAction(WorldThiefActionType.SabotageMarket, 80, Error: null)
+        ])));
+    }
+
+    [Test]
+    public void SabotagedMarketTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(7, 7);
+
+        UnitDefinition thief = TestHelpers.SimpleThiefDefinition();
+
+        WorldPlayer player1 = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map);
+
+        WorldStack thiefStack = TestHelpers.SimpleStack(
+            new WorldStackId("thief"),
+            player1.Id,
+            new WorldPosition(5, 4),
+            new UnitGrid<WorldUnit>.Builder()
+                .Place(TestHelpers.SimpleUnit(new WorldUnitId("thief"), thief), GridPosition.FrontBottom, false)
+                .Build(),
+            movementPoints: 20);
+
+        WorldMarketSite site = new(
+            new WorldSiteId("site"),
+            new WorldFootprint(new WorldPosition(2, 2), 3, 3),
+            Variant: new WorldObjectVariant(0),
+            TitleTextId: new ScenarioTextId("Title"),
+            GreetingTextId: new ScenarioTextId("Greeting"),
+            Resources: new WorldResourceSet(500, 0, 0, 100, 0, 0),
+            InfiniteResources: [],
+            VisitorIds: [],
+            AiPriority: 3,
+            SabotageTurns: 2);
+
+        WorldEngine engine = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithGlobals(new GlobalVariables { StealMarketResourceLimit = 700, SabotageMarketMinTurns = 1, SabotageMarketMaxTurns = 3 })
+            .WithDefinition(thief)
+            .WithDefinition(TestHelpers.SimpleThiefActionDefinition(WorldThiefActionType.StealMarket, 70))
+            .WithDefinition(TestHelpers.SimpleThiefActionDefinition(WorldThiefActionType.SabotageMarket, 80))
+            .WithDefinition(TestHelpers.SimpleLord(player1.LordId, player1.Race, LordCategory.Warrior))
+            .WithPlayer(player1)
+            .WithStack(thiefStack)
+            .WithSite(site)
+            .Build();
+
+        WorldGetThiefActionsCommand.Result result = engine.CheckCommand(
+            new WorldGetThiefActionsCommand(thiefStack.Id, new WorldPosition(4, 4)),
+            []);
+
+        Assert.That(result, Is.EqualTo(new WorldGetThiefActionsCommand.Result(
+        [
+            new WorldGetThiefActionsCommand.ThiefAction(WorldThiefActionType.StealMarket, 70, Error: null),
+            new WorldGetThiefActionsCommand.ThiefAction(WorldThiefActionType.SabotageMarket, 80, WorldCommandError.MarketSabotaged)
+        ])));
+    }
+
+    [Test]
+    public void SabotageOnlyMarketTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(7, 7);
+
+        UnitDefinition thief = TestHelpers.SimpleThiefDefinition();
+
+        WorldPlayer player1 = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map);
+
+        WorldStack thiefStack = TestHelpers.SimpleStack(
+            new WorldStackId("thief"),
+            player1.Id,
+            new WorldPosition(5, 4),
+            new UnitGrid<WorldUnit>.Builder()
+                .Place(TestHelpers.SimpleUnit(new WorldUnitId("thief"), thief), GridPosition.FrontBottom, false)
+                .Build(),
+            movementPoints: 20);
+
+        WorldMarketSite site = new(
+            new WorldSiteId("site"),
+            new WorldFootprint(new WorldPosition(2, 2), 3, 3),
+            Variant: new WorldObjectVariant(0),
+            TitleTextId: new ScenarioTextId("Title"),
+            GreetingTextId: new ScenarioTextId("Greeting"),
+            Resources: new WorldResourceSet(500, 0, 0, 100, 0, 0),
+            InfiniteResources: [],
+            VisitorIds: [],
+            AiPriority: 3,
+            SabotageTurns: 0);
+
+        WorldEngine engine = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithGlobals(new GlobalVariables { StealMarketResourceLimit = 700, SabotageMarketMinTurns = 1, SabotageMarketMaxTurns = 3 })
+            .WithDefinition(thief)
+            .WithDefinition(TestHelpers.SimpleThiefActionDefinition(WorldThiefActionType.SabotageMarket, 80))
+            .WithDefinition(TestHelpers.SimpleLord(player1.LordId, player1.Race, LordCategory.Warrior))
+            .WithPlayer(player1)
+            .WithStack(thiefStack)
+            .WithSite(site)
+            .Build();
+
+        WorldGetThiefActionsCommand.Result result = engine.CheckCommand(
+            new WorldGetThiefActionsCommand(thiefStack.Id, new WorldPosition(4, 4)),
+            []);
+
+        Assert.That(result, Is.EqualTo(new WorldGetThiefActionsCommand.Result(
+        [
+            new WorldGetThiefActionsCommand.ThiefAction(WorldThiefActionType.SabotageMarket, 80, Error: null)
+        ])));
+    }
 }

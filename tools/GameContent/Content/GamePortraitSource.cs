@@ -86,7 +86,8 @@ internal sealed class GamePortraitSource(
             WorldThiefActionType.StealMage => true,
             WorldThiefActionType.SpyRuin => true,
             WorldThiefActionType.RiotCity => true,
-            WorldThiefActionType.StealMarket => false
+            WorldThiefActionType.StealMarket => false,
+            WorldThiefActionType.SabotageMarket => false
         };
     }
 

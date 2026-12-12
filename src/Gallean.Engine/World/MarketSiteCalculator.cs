@@ -1,4 +1,5 @@
 using System.Collections.Immutable;
+using Gallean.Common;
 
 namespace Gallean.Engine;
 
@@ -14,6 +15,11 @@ internal static class MarketSiteCalculator
         int count,
         IEngineContext context)
     {
+        if (site.SabotageTurns > 0)
+        {
+            return new ExchangeInfo(WorldResourceSet.Empty, WorldResourceSet.Empty, WorldCommandError.MarketSabotaged);
+        }
+
         if (count <= 0 || count > context.Globals.MaxResourceAmount)
         {
             return new ExchangeInfo(WorldResourceSet.Empty, WorldResourceSet.Empty, WorldCommandError.MarketExchangeInvalid);
@@ -55,6 +61,11 @@ internal static class MarketSiteCalculator
     public static WorldMarketSite Take(WorldMarketSite site, WorldResourceSet resources)
     {
         return site with { Resources = ResourceSetCalculator.Subtract(site.Resources, Exclude(resources, site.InfiniteResources)) };
+    }
+
+    public static int RollSabotageTurns(IRandomProvider random, GlobalVariables globals)
+    {
+        return globals.SabotageMarketMinTurns + random.Next(globals.SabotageMarketMaxTurns - globals.SabotageMarketMinTurns + 1);
     }
 
     private static WorldResourceExchangeRate? FindRate(
