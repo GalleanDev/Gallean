@@ -88,6 +88,11 @@ internal static class UnitModifierFormatter
             yield return criticalHit;
         }
 
+        foreach (string reduceLevel in FormatReduceLevel(modifier.Effects))
+        {
+            yield return reduceLevel;
+        }
+
         if (modifier.Effects.FastRetreat)
         {
             yield return Tr("Instant retreat");
@@ -142,6 +147,24 @@ internal static class UnitModifierFormatter
         if (effects.CriticalHitAccuracy != 0)
         {
             yield return Tr("{0} critical chance", $"{effects.CriticalHitAccuracy:+0;-0}%");
+        }
+    }
+
+    public static IEnumerable<string> FormatReduceLevel(UnitModifierEffects effects)
+    {
+        if (effects.ReduceLevelExperience != 0)
+        {
+            yield return Tr("{0} reduce level experience", $"{effects.ReduceLevelExperience:+0;-0}");
+        }
+
+        if (effects.ReduceLevelCount != 0)
+        {
+            yield return Tr("{0} to reduce level", $"{effects.ReduceLevelCount:+0;-0}");
+        }
+
+        if (effects.ReduceLevelResistancePercent != 0)
+        {
+            yield return Tr("Reduce level resistance {0}%", effects.ReduceLevelResistancePercent);
         }
     }
 

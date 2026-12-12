@@ -26,6 +26,9 @@ public static partial class Db
         ExperienceNextLevel = 20,
         CriticalHit = 21,
         CriticalHitDamage = 22,
-        CriticalHitPower = 23
+        CriticalHitPower = 23,
+        ReduceLevelExperience = 24,
+        ReduceLevelCount = 25,
+        ReduceLevelResistance = 26
     }
 }

@@ -1,3 +1,4 @@
+using System.Collections.Immutable;
 using Gallean.Common;
 
 namespace Gallean.Engine;
@@ -82,47 +83,79 @@ internal sealed class ReduceLevelAttackResolver : BattleAbstractAttackResolver, 
         BattleUnit target,
         UnitAttackDefinition attack)
     {
-        if (target.Level <= 1)
+        BattleUnit attacker = state.GetUnit(attackerId);
+        UnitDefinition attackerDefinition = context.Definitions.GetUnit(attacker.DefinitionId);
+        int attackerExperiencePercent;
+        int attackerExperienceBonus;
+        int levelCount;
+
+        if (IsOwnAttack(attackerDefinition, attack))
         {
-            return null;
+            ImmutableArray<UnitModifierEffects> effects = UnitModifierCalculator.GetEffects(
+                attacker.Modifiers,
+                attackerDefinition,
+                attacker.Level,
+                attacker.Hitpoints,
+                context.Definitions,
+                context.Globals);
+
+            attackerExperiencePercent = context.Globals.ReduceLevelAttackerExperiencePercent;
+            attackerExperienceBonus = effects.Sum(modifierEffects => modifierEffects.ReduceLevelExperience);
+            levelCount = effects.Sum(modifierEffects => modifierEffects.ReduceLevelCount);
+        }
+        else
+        {
+            attackerExperiencePercent = 0;
+            attackerExperienceBonus = 0;
+            levelCount = 0;
         }
 
         UnitDefinition definition = context.Definitions.GetUnit(target.DefinitionId);
 
         if (target.Level > definition.Level)
         {
-            BattleUnit attacker = state.GetUnit(attackerId);
-            UnitDefinition attackerDefinition = context.Definitions.GetUnit(attacker.DefinitionId);
-            int attackerExperiencePercent;
-
-            if (IsOwnAttack(attackerDefinition, attack))
-            {
-                attackerExperiencePercent = context.Globals.ReduceLevelAttackerExperiencePercent;
-            }
-            else
-            {
-                attackerExperiencePercent = 0;
-            }
-
-            int level = BattleUnitExperienceCalculator.GetDrainedLevel(
+            int drainedLevel = BattleUnitExperienceCalculator.GetDrainedLevel(
                 state,
                 context,
                 target.Id,
                 attackerId,
                 attackerExperiencePercent,
+                attackerExperienceBonus,
                 context.Globals.ReduceLevelPerHitLimit);
 
-            return (target.DefinitionId, level);
+            levelCount += target.Level - drainedLevel;
+        }
+        else
+        {
+            levelCount += 1;
         }
 
-        if (definition.PreviousUnitId is null || context.Globals.ReduceLevelKeepTypeUnits.Contains(definition.Id))
+        UnitDefinition reducedDefinition = definition;
+        int reducedLevel = target.Level;
+
+        for (int index = 0; index < levelCount; index++)
+        {
+            if (reducedLevel > reducedDefinition.Level)
+            {
+                reducedLevel--;
+            }
+            else if (reducedLevel > 1 &&
+                     reducedDefinition.PreviousUnitId is not null &&
+                     !context.Globals.ReduceLevelKeepTypeUnits.Contains(reducedDefinition.Id))
+            {
+                reducedDefinition = context.Definitions.GetUnit(reducedDefinition.PreviousUnitId.Value);
+                reducedLevel = reducedDefinition.Level;
+            }
+        }
+
+        if (reducedDefinition.Id != definition.Id || reducedLevel < target.Level)
+        {
+            return (reducedDefinition.Id, reducedLevel);
+        }
+        else
         {
             return null;
         }
-
-        UnitDefinition previousDefinition = context.Definitions.GetUnit(definition.PreviousUnitId.Value);
-
-        return (previousDefinition.Id, previousDefinition.Level);
 
         static bool IsOwnAttack(UnitDefinition definition, UnitAttackDefinition attack)
         {

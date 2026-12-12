@@ -64,6 +64,10 @@ internal static class UnitModifierIconResolver
         {
             return IconMoniker.AbilityCriticalHit;
         }
+        else if (HasReduceLevel(modifier.Effects))
+        {
+            return IconMoniker.ReduceLevel;
+        }
         else if (HasValue(modifier.Effects.Initiative))
         {
             return IconMoniker.Initiative;
@@ -107,5 +111,10 @@ internal static class UnitModifierIconResolver
     private static bool HasCriticalHit(UnitModifierEffects effects)
     {
         return effects.CriticalHit is not null || effects.CriticalHitDamagePercent > 0 || effects.CriticalHitAccuracy > 0;
+    }
+
+    private static bool HasReduceLevel(UnitModifierEffects effects)
+    {
+        return effects.ReduceLevelExperience > 0 || effects.ReduceLevelCount > 0 || effects.ReduceLevelResistancePercent > 0;
     }
 }

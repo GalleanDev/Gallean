@@ -105,7 +105,10 @@ internal sealed record UnitModifierViewModel(string Effects, TextSpans? Duration
             experienceStats.Any(stat => stat.Flat > 0 || stat.Percent > 0) ||
             definition.Effects.RegenerationPercent < 0 ||
             definition.Effects.CriticalHitDamagePercent < 0 ||
-            definition.Effects.CriticalHitAccuracy < 0)
+            definition.Effects.CriticalHitAccuracy < 0 ||
+            definition.Effects.ReduceLevelExperience < 0 ||
+            definition.Effects.ReduceLevelCount < 0 ||
+            definition.Effects.ReduceLevelResistancePercent < 0)
         {
             return UnitModifierType.Weaken;
         }

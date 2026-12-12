@@ -496,7 +496,10 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
             Db.UnitModifierItemType.ExperienceNextLevel => true,
             Db.UnitModifierItemType.CriticalHit => true,
             Db.UnitModifierItemType.CriticalHitDamage => true,
-            Db.UnitModifierItemType.CriticalHitPower => true
+            Db.UnitModifierItemType.CriticalHitPower => true,
+            Db.UnitModifierItemType.ReduceLevelExperience => true,
+            Db.UnitModifierItemType.ReduceLevelCount => true,
+            Db.UnitModifierItemType.ReduceLevelResistance => true
         };
     }
 
@@ -555,6 +558,9 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
             CriticalHit: null,
             CriticalHitDamagePercent: 0,
             CriticalHitAccuracy: 0,
+            ReduceLevelExperience: 0,
+            ReduceLevelCount: 0,
+            ReduceLevelResistancePercent: 0,
             FastRetreat: false,
             PurchaseDiscountPercent: 0,
             LeaderAbilities: LeaderAbility.None,
@@ -586,7 +592,10 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
                 Db.UnitModifierItemType.ExperienceNextLevel => effects with { ExperienceNextLevel = AddStat(effects.ExperienceNextLevel, item) },
                 Db.UnitModifierItemType.CriticalHit => effects with { CriticalHit = new UnitCriticalHit(item.CriticalHitDamage, item.CriticalHitPower) },
                 Db.UnitModifierItemType.CriticalHitDamage => effects with { CriticalHitDamagePercent = effects.CriticalHitDamagePercent + (item.Percent ?? 0) },
-                Db.UnitModifierItemType.CriticalHitPower => effects with { CriticalHitAccuracy = effects.CriticalHitAccuracy + (item.Number ?? 0) }
+                Db.UnitModifierItemType.CriticalHitPower => effects with { CriticalHitAccuracy = effects.CriticalHitAccuracy + (item.Number ?? 0) },
+                Db.UnitModifierItemType.ReduceLevelExperience => effects with { ReduceLevelExperience = effects.ReduceLevelExperience + (item.Number ?? 0) },
+                Db.UnitModifierItemType.ReduceLevelCount => effects with { ReduceLevelCount = effects.ReduceLevelCount + (item.Number ?? 0) },
+                Db.UnitModifierItemType.ReduceLevelResistance => effects with { ReduceLevelResistancePercent = effects.ReduceLevelResistancePercent + (item.Percent ?? 0) }
             };
         }
 

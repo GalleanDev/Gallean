@@ -1,3 +1,5 @@
+using System.Collections.Immutable;
+
 namespace Gallean.Engine;
 
 internal static class BattleUnitExperienceCalculator
@@ -8,12 +10,24 @@ internal static class BattleUnitExperienceCalculator
         BattleUnitId unitId,
         BattleUnitId drainerId,
         int percent,
+        int bonus,
         int levelLimit)
     {
         BattleUnit unit = state.GetUnit(unitId);
         UnitDefinition definition = context.Definitions.GetUnit(unit.DefinitionId);
-        int drainedExperience = (GetTotalExperience(state, context, drainerId) * percent + 99) / 100;
-        int experience = GetTotalExperience(state, context, unitId) - drainedExperience;
+        ImmutableArray<UnitModifierEffects> effects = UnitModifierCalculator.GetEffects(
+            unit.Modifiers,
+            definition,
+            unit.Level,
+            unit.Hitpoints,
+            context.Definitions,
+            context.Globals);
+
+        ImmutableArray<UnitStatModifier> resistances =
+            [.. effects.Select(modifierEffects => new UnitStatModifier(0, -modifierEffects.ReduceLevelResistancePercent))];
+        int sourceExperience = ((GetTotalExperience(state, context, drainerId) * percent + 99) / 100) + bonus;
+        int targetExperience = UnitStatModifierCalculator.ApplyStat(resistances, sourceExperience, 0, int.MaxValue, UnitModifierStackingType.Chain);
+        int experience = GetTotalExperience(state, context, unitId) - targetExperience;
         int level = GetLevel(context, definition, experience, unit.Level - 1);
 
         return Math.Max(level, unit.Level - levelLimit);

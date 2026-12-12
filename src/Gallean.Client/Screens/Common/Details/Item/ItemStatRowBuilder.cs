@@ -150,6 +150,11 @@ internal static partial class ItemStatRowBuilder
             yield return CreateRow(IconMoniker.AbilityCriticalHit, criticalHit);
         }
 
+        foreach (string reduceLevel in UnitModifierFormatter.FormatReduceLevel(modifier.Effects))
+        {
+            yield return CreateRow(IconMoniker.ReduceLevel, reduceLevel);
+        }
+
         if (modifier.Effects.FastRetreat)
         {
             yield return CreateRow(IconMoniker.Retreat, Tr("Instant retreat"));
