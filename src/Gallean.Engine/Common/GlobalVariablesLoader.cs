@@ -10,6 +10,7 @@ internal static class GlobalVariablesLoader
 
         return original with
         {
+            AiAccuracyBonusType = LoadAiAccuracyBonusType(globals.AiAccuracyBonusType, original.AiAccuracyBonusType),
             AllowRetreatedUnitsToUpgrade = globals.AllowRetreatedUnitsToUpgrade ?? original.AllowRetreatedUnitsToUpgrade,
             BattleItemAllowedTransformTypes = LoadBattleItemAllowedTransformTypes(globals.BattleItemAllowedTransformTypes, original.BattleItemAllowedTransformTypes),
             BribeCostMultiplier = globals.BribeCostMultiplier ?? original.BribeCostMultiplier,
@@ -50,6 +51,22 @@ internal static class GlobalVariablesLoader
             ThiefProtectionCityLevel1 = globals.ThiefProtectionCityLevel1 ?? original.ThiefProtectionCityLevel1,
             TransformSelfLevelInheritance = LoadLevelInheritance(globals.TransformSelfLevelInheritance, original.TransformSelfLevelInheritance)
         };
+    }
+
+    private static AiAccuracyBonusType LoadAiAccuracyBonusType(Db.GlobalsAiAccuracyBonusType? value, AiAccuracyBonusType original)
+    {
+        if (value is not null)
+        {
+            return value.Value switch
+            {
+                Db.GlobalsAiAccuracyBonusType.Absolute => AiAccuracyBonusType.Absolute,
+                Db.GlobalsAiAccuracyBonusType.Percent => AiAccuracyBonusType.Percent
+            };
+        }
+        else
+        {
+            return original;
+        }
     }
 
     private static ImmutableArray<BattleTransformType> LoadBattleItemAllowedTransformTypes(ImmutableArray<Db.TransformType>? value, ImmutableArray<BattleTransformType> original)

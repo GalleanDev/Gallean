@@ -287,7 +287,13 @@ internal static partial class BattleAttackCalculator
         BattleUnit attacker = state.GetUnit(attackerId);
         BattleSideModifiers sideModifiers = state.Modifiers.GetModifiers(attacker.Side);
 
-        int accuracy = Math.Clamp(attackStats.Accuracy + sideModifiers.AccuracyBonus, 0, context.Globals.MaxAttackAccuracy);
+        int accuracyBonus = context.Globals.AiAccuracyBonusType switch
+        {
+            AiAccuracyBonusType.Absolute => sideModifiers.AccuracyBonus,
+            AiAccuracyBonusType.Percent => attackStats.Accuracy * sideModifiers.AccuracyBonus / 100
+        };
+
+        int accuracy = Math.Clamp(attackStats.Accuracy + accuracyBonus, 0, context.Globals.MaxAttackAccuracy);
         accuracy = Math.Max(0, accuracy - accuracyReduction);
 
         if (attacker.EquipmentAttackIds.Contains(attack.Id))

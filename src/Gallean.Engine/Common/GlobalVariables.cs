@@ -8,6 +8,7 @@ public sealed record GlobalVariables
     internal int AccuracyBonusAiAverage { get; init; } = 0;
     internal int AccuracyBonusAiHard { get; init; } = 5;
     internal int AccuracyBonusAiVeryHard { get; init; } = 10;
+    internal AiAccuracyBonusType AiAccuracyBonusType { get; init; } = AiAccuracyBonusType.Absolute;
     internal int AccuracyReductionPerTarget { get; init; } = 10;
     internal int ActionMovementCostPercent { get; init; } = 50;
     internal int AiDefaultPriority { get; init; } = 3;

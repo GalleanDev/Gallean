@@ -26,6 +26,7 @@ public sealed class GlobalVariablesLoaderTests
     public void GlobalsTest()
     {
         Db.Globals source = new(
+            AiAccuracyBonusType: Db.GlobalsAiAccuracyBonusType.Percent,
             AllowRetreatedUnitsToUpgrade: true,
             BattleItemAllowedTransformTypes:
             [
@@ -125,6 +126,7 @@ public sealed class GlobalVariablesLoaderTests
             DoppelgangerBlockedUnits = [],
             MaxCustomAttackDamageUnits = [],
             ScenarioKeyStacks = [],
+            AiAccuracyBonusType = AiAccuracyBonusType.Percent,
             AllowRetreatedUnitsToUpgrade = true,
             BribeCostMultiplier = 1,
             CapitalCaptureSpellChance = 2,
