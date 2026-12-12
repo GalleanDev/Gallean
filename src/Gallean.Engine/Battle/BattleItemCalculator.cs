@@ -43,6 +43,11 @@ internal static partial class BattleItemCalculator
             return UserInfo.Fail(BattleCommandError.ItemUserNotLeader);
         }
 
+        if (IsBlockedByTransform(unit, context.Globals))
+        {
+            return UserInfo.Fail(BattleCommandError.ItemUserTransformed);
+        }
+
         List<SlotInfo> slots = [];
 
         foreach (BattleItem item in state.Items)
@@ -75,6 +80,11 @@ internal static partial class BattleItemCalculator
         if (!IsStackLeader(unit, context.Definitions))
         {
             return ItemInfo.Fail(BattleCommandError.ItemUserNotLeader);
+        }
+
+        if (IsBlockedByTransform(unit, context.Globals))
+        {
+            return ItemInfo.Fail(BattleCommandError.ItemUserTransformed);
         }
 
         return GetUserItemInfo(state, context, unit, slot, target);
@@ -141,14 +151,33 @@ internal static partial class BattleItemCalculator
 
     private static bool IsStackLeader(BattleUnit unit, IGameDefinitionProvider definitions)
     {
-        if (unit.SummonerId is not null || unit.HasStatusEffect<BattleTransformStatusEffect>())
+        if (unit.SummonerId is not null)
         {
             return false;
         }
 
-        UnitDefinition definition = definitions.GetUnit(unit.DefinitionId);
+        BattleTransformStatusEffect? transform = BattleTransformationCalculator.GetTransformEffect(unit);
+        UnitDefinitionId definitionId;
+
+        if (transform is null)
+        {
+            definitionId = unit.DefinitionId;
+        }
+        else
+        {
+            definitionId = transform.RestoreDefinitionId;
+        }
+
+        UnitDefinition definition = definitions.GetUnit(definitionId);
 
         return definition.Leadership is > 0;
+    }
+
+    private static bool IsBlockedByTransform(BattleUnit unit, GlobalVariables globals)
+    {
+        BattleTransformStatusEffect? transform = BattleTransformationCalculator.GetTransformEffect(unit);
+
+        return transform is not null && !globals.BattleItemAllowedTransformTypes.Contains(transform.Type);
     }
 
     private static bool TryGetItem(BattleState state, BattleSide side, LeaderEquipmentSlot slot, [NotNullWhen(true)] out BattleItem? result)
@@ -172,7 +201,8 @@ internal static partial class BattleItemCalculator
 
         if (requiredAbility is not null)
         {
-            LeaderAbility abilities = context.UnitStats.GetBattleUnitAbilities(state, unitId);
+            BattleState restoredState = BattleTransformationCalculator.Restore(state, context, unitId);
+            LeaderAbility abilities = context.UnitStats.GetBattleUnitAbilities(restoredState, unitId);
             return abilities.HasFlag(requiredAbility.Value);
         }
         else

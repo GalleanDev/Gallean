@@ -6,6 +6,7 @@ public static partial class Db
 {
     public record Globals(
         bool? AllowRetreatedUnitsToUpgrade = null,
+        ImmutableArray<TransformType>? BattleItemAllowedTransformTypes = null,
         int? BribeCostMultiplier = null,
         int? CapitalCaptureSpellChance = null,
         int? CapitalTerrainTilesPerTurn = null,

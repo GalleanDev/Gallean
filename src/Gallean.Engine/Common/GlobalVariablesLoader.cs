@@ -11,6 +11,7 @@ internal static class GlobalVariablesLoader
         return original with
         {
             AllowRetreatedUnitsToUpgrade = globals.AllowRetreatedUnitsToUpgrade ?? original.AllowRetreatedUnitsToUpgrade,
+            BattleItemAllowedTransformTypes = LoadBattleItemAllowedTransformTypes(globals.BattleItemAllowedTransformTypes, original.BattleItemAllowedTransformTypes),
             BribeCostMultiplier = globals.BribeCostMultiplier ?? original.BribeCostMultiplier,
             CapitalCaptureSpellChance = globals.CapitalCaptureSpellChance ?? original.CapitalCaptureSpellChance,
             CapitalTerrainTilesPerTurn = globals.CapitalTerrainTilesPerTurn ?? original.CapitalTerrainTilesPerTurn,
@@ -48,6 +49,36 @@ internal static class GlobalVariablesLoader
             SummonLevelInheritance = LoadLevelInheritance(globals.SummonLevelInheritance, original.SummonLevelInheritance),
             ThiefProtectionCityLevel1 = globals.ThiefProtectionCityLevel1 ?? original.ThiefProtectionCityLevel1,
             TransformSelfLevelInheritance = LoadLevelInheritance(globals.TransformSelfLevelInheritance, original.TransformSelfLevelInheritance)
+        };
+    }
+
+    private static ImmutableArray<BattleTransformType> LoadBattleItemAllowedTransformTypes(ImmutableArray<Db.TransformType>? value, ImmutableArray<BattleTransformType> original)
+    {
+        if (value is not null)
+        {
+            ImmutableArray<BattleTransformType>.Builder types = ImmutableArray.CreateBuilder<BattleTransformType>();
+
+            foreach (Db.TransformType type in value.Value)
+            {
+                types.Add(ConvertTransformType(type));
+            }
+
+            return types.ToImmutable();
+        }
+        else
+        {
+            return original;
+        }
+    }
+
+    private static BattleTransformType ConvertTransformType(Db.TransformType type)
+    {
+        return type switch
+        {
+            Db.TransformType.Transform => BattleTransformType.Transform,
+            Db.TransformType.TransformSelf => BattleTransformType.TransformSelf,
+            Db.TransformType.Doppelganger => BattleTransformType.Doppelganger,
+            Db.TransformType.LevelDrain => BattleTransformType.LevelDrain
         };
     }
 

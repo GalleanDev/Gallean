@@ -13,6 +13,7 @@ public enum BattleCommandError
     ItemNotUsable,
     ItemTargetInvalid,
     ItemUserNotLeader,
+    ItemUserTransformed,
     MissingLeaderAbility,
     NoActiveBattle,
     NotUnitTurn,

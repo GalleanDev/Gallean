@@ -27,6 +27,13 @@ public sealed class GlobalVariablesLoaderTests
     {
         Db.Globals source = new(
             AllowRetreatedUnitsToUpgrade: true,
+            BattleItemAllowedTransformTypes:
+            [
+                Db.TransformType.Transform,
+                Db.TransformType.TransformSelf,
+                Db.TransformType.Doppelganger,
+                Db.TransformType.LevelDrain
+            ],
             BribeCostMultiplier: 1,
             CapitalCaptureSpellChance: 2,
             CapitalTerrainTilesPerTurn: 3,
@@ -104,6 +111,7 @@ public sealed class GlobalVariablesLoaderTests
 
         GlobalVariables globals = loaded with
         {
+            BattleItemAllowedTransformTypes = [],
             DoppelgangerBlockedUnits = [],
             DoppelgangerDefinitionLevelCategories = [],
             MaxCustomAttackDamageUnits = [],
@@ -173,6 +181,13 @@ public sealed class GlobalVariablesLoaderTests
             ThiefProtectionCityLevel1 = 39,
             TransformSelfLevelInheritance = new BattleUnitLevelInheritance.Level()
         }));
+        Assert.That(loaded.BattleItemAllowedTransformTypes, Is.EqualTo(
+        [
+            BattleTransformType.Transform,
+            BattleTransformType.TransformSelf,
+            BattleTransformType.Doppelganger,
+            BattleTransformType.LevelDrain
+        ]));
         Assert.That(loaded.DoppelgangerDefinitionLevelCategories, Is.EqualTo(
         [
             UnitCategory.Soldier,

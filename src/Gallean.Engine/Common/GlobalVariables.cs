@@ -51,6 +51,7 @@ public sealed record GlobalVariables
     internal int BagRange { get; init; } = 1;
     internal int BattleDamageVariance { get; init; } = 6;
     internal int BattleInitiativeVariance { get; init; } = 10;
+    internal ImmutableArray<BattleTransformType> BattleItemAllowedTransformTypes { get; init; } = [];
     internal int BribeCostMultiplier { get; init; } = 3;
     internal int CapitalCaptureSpellChance { get; init; } = 50;
     internal int CapitalCityLevel { get; init; } = 6;
