@@ -23,6 +23,9 @@ public static partial class Db
         LowerCost = 17,
         QuantityHeal = 18,
         ExperienceKilled = 19,
-        ExperienceNextLevel = 20
+        ExperienceNextLevel = 20,
+        CriticalHit = 21,
+        CriticalHitDamage = 22,
+        CriticalHitPower = 23
     }
 }

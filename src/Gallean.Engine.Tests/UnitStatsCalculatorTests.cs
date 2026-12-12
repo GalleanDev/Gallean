@@ -1316,4 +1316,221 @@ public sealed class UnitStatsCalculatorTests
             ExperienceKilled: 120,
             ExperienceNextLevel: 800)));
     }
+
+    [Test]
+    public void CriticalHitModifierTest()
+    {
+        UnitDefinition definition = BaseUnit();
+
+        UnitModifierDefinition criticalHit = TestHelpers.SimpleModifier("critical") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                CriticalHit = new UnitCriticalHit(DamagePercent: null, Accuracy: null)
+            }
+        };
+
+        IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()
+            .AddUnit(definition)
+            .AddUnitModifier(criticalHit)
+            .Build();
+
+        UnitAttackStats attackStats = UnitAttackStatsCalculator.CalculateForUnit(
+            definition,
+            definition.Attack,
+            definition.Level,
+            definition.MaxHitpoints,
+            [UnitModifier.Permanent(criticalHit.Id)],
+            LeaderAbility.None,
+            definitions,
+            new GlobalVariables());
+
+        Assert.That(attackStats, Is.EqualTo(new UnitAttackStats(Accuracy: 100, AccuracyReductionPerTarget: 0, Damage: 40, MaxDamage: 300, Heal: 0, DrainPercent: 0, IncreaseDamagePercent: 0, ReduceDamagePercent: 0, ReduceInitiativePercent: 0, CriticalHitDamagePercent: 5, CriticalHitAccuracy: 100, DamageShare: 1.0)));
+    }
+
+    [Test]
+    public void CriticalHitModifierValuesTest()
+    {
+        UnitDefinition definition = BaseUnit();
+        UnitDefinition criticalDefinition = BaseUnit() with
+        {
+            Attack = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("unit"), initiative: 50, damage: 40, accuracy: 100, reach: UnitAttackReach.Any) with
+            {
+                HasCriticalHit = true,
+                CriticalHitDamagePercent = 20,
+                CriticalHitAccuracy = 70
+            }
+        };
+
+        UnitModifierDefinition criticalHit = TestHelpers.SimpleModifier("critical") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                CriticalHit = new UnitCriticalHit(DamagePercent: 25, Accuracy: 80)
+            }
+        };
+        UnitModifierDefinition bonus = TestHelpers.SimpleModifier("bonus") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                CriticalHitDamagePercent = 10,
+                CriticalHitAccuracy = -30
+            }
+        };
+        UnitModifierDefinition strongerCriticalHit = TestHelpers.SimpleModifier("stronger") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                CriticalHit = new UnitCriticalHit(DamagePercent: 40, Accuracy: null)
+            }
+        };
+
+        IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()
+            .AddUnit(definition)
+            .AddUnitModifier(criticalHit)
+            .AddUnitModifier(bonus)
+            .AddUnitModifier(strongerCriticalHit)
+            .Build();
+
+        UnitAttackStats attackStats = UnitAttackStatsCalculator.CalculateForUnit(
+            definition,
+            definition.Attack,
+            definition.Level,
+            definition.MaxHitpoints,
+            [UnitModifier.Permanent(criticalHit.Id), UnitModifier.Permanent(bonus.Id)],
+            LeaderAbility.None,
+            definitions,
+            new GlobalVariables());
+        UnitAttackStats replacedAttackStats = UnitAttackStatsCalculator.CalculateForUnit(
+            definition,
+            definition.Attack,
+            definition.Level,
+            definition.MaxHitpoints,
+            [UnitModifier.Permanent(criticalHit.Id), UnitModifier.Permanent(bonus.Id), UnitModifier.Permanent(strongerCriticalHit.Id)],
+            LeaderAbility.None,
+            definitions,
+            new GlobalVariables());
+        UnitAttackStats criticalAttackStats = UnitAttackStatsCalculator.CalculateForUnit(
+            criticalDefinition,
+            criticalDefinition.Attack,
+            criticalDefinition.Level,
+            criticalDefinition.MaxHitpoints,
+            [UnitModifier.Permanent(criticalHit.Id), UnitModifier.Permanent(bonus.Id)],
+            LeaderAbility.None,
+            definitions,
+            new GlobalVariables());
+
+        Assert.That(attackStats, Is.EqualTo(new UnitAttackStats(Accuracy: 100, AccuracyReductionPerTarget: 0, Damage: 40, MaxDamage: 300, Heal: 0, DrainPercent: 0, IncreaseDamagePercent: 0, ReduceDamagePercent: 0, ReduceInitiativePercent: 0, CriticalHitDamagePercent: 35, CriticalHitAccuracy: 50, DamageShare: 1.0)));
+        Assert.That(replacedAttackStats, Is.EqualTo(new UnitAttackStats(Accuracy: 100, AccuracyReductionPerTarget: 0, Damage: 40, MaxDamage: 300, Heal: 0, DrainPercent: 0, IncreaseDamagePercent: 0, ReduceDamagePercent: 0, ReduceInitiativePercent: 0, CriticalHitDamagePercent: 50, CriticalHitAccuracy: 70, DamageShare: 1.0)));
+        Assert.That(criticalAttackStats, Is.EqualTo(new UnitAttackStats(Accuracy: 100, AccuracyReductionPerTarget: 0, Damage: 40, MaxDamage: 300, Heal: 0, DrainPercent: 0, IncreaseDamagePercent: 0, ReduceDamagePercent: 0, ReduceInitiativePercent: 0, CriticalHitDamagePercent: 30, CriticalHitAccuracy: 40, DamageShare: 1.0)));
+    }
+
+    [Test]
+    public void CriticalHitBonusModifierTest()
+    {
+        UnitDefinition definition = BaseUnit();
+        UnitDefinition criticalDefinition = BaseUnit() with
+        {
+            Attack = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("unit"), initiative: 50, damage: 40, accuracy: 100, reach: UnitAttackReach.Any) with
+            {
+                HasCriticalHit = true,
+                CriticalHitDamagePercent = 20,
+                CriticalHitAccuracy = 70
+            }
+        };
+
+        UnitModifierDefinition bonus = TestHelpers.SimpleModifier("bonus") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                CriticalHitDamagePercent = 15,
+                CriticalHitAccuracy = 20
+            }
+        };
+
+        IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()
+            .AddUnit(definition)
+            .AddUnitModifier(bonus)
+            .Build();
+
+        UnitAttackStats attackStats = UnitAttackStatsCalculator.CalculateForUnit(
+            definition,
+            definition.Attack,
+            definition.Level,
+            definition.MaxHitpoints,
+            [UnitModifier.Permanent(bonus.Id), UnitModifier.Permanent(bonus.Id)],
+            LeaderAbility.None,
+            definitions,
+            new GlobalVariables());
+        UnitAttackStats criticalAttackStats = UnitAttackStatsCalculator.CalculateForUnit(
+            criticalDefinition,
+            criticalDefinition.Attack,
+            criticalDefinition.Level,
+            criticalDefinition.MaxHitpoints,
+            [UnitModifier.Permanent(bonus.Id), UnitModifier.Permanent(bonus.Id)],
+            LeaderAbility.None,
+            definitions,
+            new GlobalVariables());
+
+        Assert.That(attackStats, Is.EqualTo(new UnitAttackStats(Accuracy: 100, AccuracyReductionPerTarget: 0, Damage: 40, MaxDamage: 300, Heal: 0, DrainPercent: 0, IncreaseDamagePercent: 0, ReduceDamagePercent: 0, ReduceInitiativePercent: 0, CriticalHitDamagePercent: 0, CriticalHitAccuracy: 0, DamageShare: 1.0)));
+        Assert.That(criticalAttackStats, Is.EqualTo(new UnitAttackStats(Accuracy: 100, AccuracyReductionPerTarget: 0, Damage: 40, MaxDamage: 300, Heal: 0, DrainPercent: 0, IncreaseDamagePercent: 0, ReduceDamagePercent: 0, ReduceInitiativePercent: 0, CriticalHitDamagePercent: 50, CriticalHitAccuracy: 100, DamageShare: 1.0)));
+    }
+
+    [Test]
+    public void ConditionalCriticalHitModifierTest()
+    {
+        UnitDefinition definition = BaseUnit();
+        UnitAttackDefinition heal = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("heal"), initiative: 50, damage: 0, accuracy: 100, reach: UnitAttackReach.Any) with
+        {
+            Type = UnitAttackType.Heal,
+            Heal = 40
+        };
+
+        UnitModifierDefinition criticalHit = TestHelpers.SimpleModifier("critical") with
+        {
+            ConditionalEffects =
+            [
+                new UnitModifierConditionalEffects(
+                    [new UnitModifierCondition.HitpointsPercent(UnitModifierCondition.ComparisonType.Less, 50)],
+                    TestHelpers.SimpleModifierEffects() with { CriticalHit = new UnitCriticalHit(DamagePercent: 30, Accuracy: 60) })
+            ]
+        };
+
+        IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()
+            .AddUnit(definition)
+            .AddUnitModifier(criticalHit)
+            .Build();
+
+        UnitAttackStats attackStats = UnitAttackStatsCalculator.CalculateForUnit(
+            definition,
+            definition.Attack,
+            definition.Level,
+            definition.MaxHitpoints,
+            [UnitModifier.Permanent(criticalHit.Id)],
+            LeaderAbility.None,
+            definitions,
+            new GlobalVariables());
+        UnitAttackStats woundedAttackStats = UnitAttackStatsCalculator.CalculateForUnit(
+            definition,
+            definition.Attack,
+            definition.Level,
+            40,
+            [UnitModifier.Permanent(criticalHit.Id)],
+            LeaderAbility.None,
+            definitions,
+            new GlobalVariables());
+        UnitAttackStats woundedHealStats = UnitAttackStatsCalculator.CalculateForUnit(
+            definition,
+            heal,
+            definition.Level,
+            40,
+            [UnitModifier.Permanent(criticalHit.Id)],
+            LeaderAbility.None,
+            definitions,
+            new GlobalVariables());
+
+        Assert.That(attackStats, Is.EqualTo(new UnitAttackStats(Accuracy: 100, AccuracyReductionPerTarget: 0, Damage: 40, MaxDamage: 300, Heal: 0, DrainPercent: 0, IncreaseDamagePercent: 0, ReduceDamagePercent: 0, ReduceInitiativePercent: 0, CriticalHitDamagePercent: 0, CriticalHitAccuracy: 0, DamageShare: 1.0)));
+        Assert.That(woundedAttackStats, Is.EqualTo(new UnitAttackStats(Accuracy: 100, AccuracyReductionPerTarget: 0, Damage: 40, MaxDamage: 300, Heal: 0, DrainPercent: 0, IncreaseDamagePercent: 0, ReduceDamagePercent: 0, ReduceInitiativePercent: 0, CriticalHitDamagePercent: 30, CriticalHitAccuracy: 60, DamageShare: 1.0)));
+        Assert.That(woundedHealStats, Is.EqualTo(new UnitAttackStats(Accuracy: 100, AccuracyReductionPerTarget: 0, Damage: 0, MaxDamage: 300, Heal: 40, DrainPercent: 0, IncreaseDamagePercent: 0, ReduceDamagePercent: 0, ReduceInitiativePercent: 0, CriticalHitDamagePercent: 0, CriticalHitAccuracy: 0, DamageShare: 1.0)));
+    }
 }

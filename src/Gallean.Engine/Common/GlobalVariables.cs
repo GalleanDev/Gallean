@@ -142,6 +142,7 @@ public sealed record GlobalVariables
     internal int MaxAttackAccuracy { get; init; } = 100;
     internal int MaxAttackDamage { get; init; } = 300;
     internal int MaxAttackInitiative { get; init; } = 150;
+    internal int MaxCriticalHitDamagePercent { get; init; } = 255;
     internal int MaxCustomAttackDamage { get; init; } = 400;
     internal ImmutableArray<UnitDefinitionId> MaxCustomAttackDamageUnits { get; init; } =
     [
@@ -168,6 +169,7 @@ public sealed record GlobalVariables
     internal int MinAttackDamage { get; init; } = 1;
     internal int MinAttackHeal { get; init; } = 0;
     internal int MinAttackInitiative { get; init; } = 1;
+    internal int MinCriticalHitDamagePercent { get; init; } = 0;
     internal int MinExperienceKilled { get; init; } = 0;
     internal int MinExperienceNextLevel { get; init; } = 0;
     internal int MinHitpoints { get; init; } = 1;

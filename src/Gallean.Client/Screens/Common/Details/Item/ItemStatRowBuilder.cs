@@ -145,6 +145,11 @@ internal static partial class ItemStatRowBuilder
             yield return CreateRow(IconMoniker.Hitpoint, Tr("Drain life {0}%", modifier.Effects.DrainPercent));
         }
 
+        foreach (string criticalHit in UnitModifierFormatter.FormatCriticalHit(modifier.Effects))
+        {
+            yield return CreateRow(IconMoniker.AbilityCriticalHit, criticalHit);
+        }
+
         if (modifier.Effects.FastRetreat)
         {
             yield return CreateRow(IconMoniker.Retreat, Tr("Instant retreat"));

@@ -47,7 +47,17 @@ internal static class UnitAttackStatsCalculator
             modifierDrainPercent = UnitStatModifierCalculator.ApplyRate(drainModifiers, 0, globals.ModifierStacking.DrainPercent);
         }
 
-        return WithGlobalLimits(definition, attack, accuracy, damage, heal, modifierDrainPercent, abilities, definitions, globals);
+        return WithGlobalLimits(
+            definition,
+            attack,
+            accuracy,
+            damage,
+            heal,
+            modifierDrainPercent,
+            effects,
+            abilities,
+            definitions,
+            globals);
     }
 
     public static UnitAttackStats CalculateForItem(
@@ -57,7 +67,17 @@ internal static class UnitAttackStatsCalculator
         IGameDefinitionProvider definitions,
         GlobalVariables globals)
     {
-        return WithGlobalLimits(definition, attack, attack.Accuracy, attack.Damage, attack.Heal, modifierDrainPercent: 0, abilities, definitions, globals);
+        return WithGlobalLimits(
+            definition,
+            attack,
+            attack.Accuracy,
+            attack.Damage,
+            attack.Heal,
+            modifierDrainPercent: 0,
+            effects: [],
+            abilities,
+            definitions,
+            globals);
     }
 
     private static int GetMaxDamage(UnitDefinition definition, GlobalVariables globals)
@@ -100,6 +120,7 @@ internal static class UnitAttackStatsCalculator
         int damage,
         int heal,
         int modifierDrainPercent,
+        ImmutableArray<UnitModifierEffects> effects,
         LeaderAbility abilities,
         IGameDefinitionProvider definitions,
         GlobalVariables globals)
@@ -116,8 +137,8 @@ internal static class UnitAttackStatsCalculator
             GetIncreaseDamagePercent(attack, globals),
             GetReduceDamagePercent(attack, globals),
             GetReduceInitiativePercent(attack, globals),
-            GetCriticalHitDamagePercent(attack, abilities, globals),
-            GetCriticalHitAccuracy(attack, abilities, globals),
+            GetCriticalHitDamagePercent(attack, abilities, effects, globals),
+            GetCriticalHitAccuracy(attack, abilities, effects, globals),
             1.0);
     }
 
@@ -163,9 +184,42 @@ internal static class UnitAttackStatsCalculator
         }
     }
 
-    private static bool HasCriticalHit(UnitAttackDefinition attack, LeaderAbility abilities, GlobalVariables globals)
+    private static UnitCriticalHit? GetCriticalHit(
+        UnitAttackDefinition attack,
+        LeaderAbility abilities,
+        ImmutableArray<UnitModifierEffects> effects,
+        GlobalVariables globals)
     {
-        return CanCriticalHit(attack.Type, globals) && (attack.HasCriticalHit || abilities.HasFlag(LeaderAbility.CriticalHit));
+        UnitCriticalHit attackCriticalHit = new(attack.CriticalHitDamagePercent, attack.CriticalHitAccuracy);
+        UnitCriticalHit? modifierCriticalHit = null;
+
+        foreach (UnitModifierEffects modifierEffects in effects)
+        {
+            modifierCriticalHit = modifierEffects.CriticalHit ?? modifierCriticalHit;
+        }
+
+        if (!CanCriticalHit(attack.Type, globals))
+        {
+            return null;
+        }
+        else if (attack.HasCriticalHit)
+        {
+            return attackCriticalHit;
+        }
+        else if (modifierCriticalHit is not null)
+        {
+            return new UnitCriticalHit(
+                modifierCriticalHit.DamagePercent ?? attackCriticalHit.DamagePercent,
+                modifierCriticalHit.Accuracy ?? attackCriticalHit.Accuracy);
+        }
+        else if (abilities.HasFlag(LeaderAbility.CriticalHit))
+        {
+            return attackCriticalHit;
+        }
+        else
+        {
+            return null;
+        }
     }
 
     private static bool CanCriticalHit(UnitAttackType type, GlobalVariables globals)
@@ -180,11 +234,20 @@ internal static class UnitAttackStatsCalculator
         }
     }
 
-    private static int GetCriticalHitDamagePercent(UnitAttackDefinition attack, LeaderAbility abilities, GlobalVariables globals)
+    private static int GetCriticalHitDamagePercent(
+        UnitAttackDefinition attack,
+        LeaderAbility abilities,
+        ImmutableArray<UnitModifierEffects> effects,
+        GlobalVariables globals)
     {
-        if (HasCriticalHit(attack, abilities, globals))
+        UnitCriticalHit? criticalHit = GetCriticalHit(attack, abilities, effects, globals);
+
+        if (criticalHit is not null)
         {
-            return attack.CriticalHitDamagePercent ?? globals.CriticalHitDamagePercent;
+            int damagePercent = criticalHit.DamagePercent ?? globals.CriticalHitDamagePercent;
+            int bonus = effects.Sum(modifierEffects => modifierEffects.CriticalHitDamagePercent);
+
+            return Math.Clamp(damagePercent + bonus, globals.MinCriticalHitDamagePercent, globals.MaxCriticalHitDamagePercent);
         }
         else
         {
@@ -192,11 +255,20 @@ internal static class UnitAttackStatsCalculator
         }
     }
 
-    private static int GetCriticalHitAccuracy(UnitAttackDefinition attack, LeaderAbility abilities, GlobalVariables globals)
+    private static int GetCriticalHitAccuracy(
+        UnitAttackDefinition attack,
+        LeaderAbility abilities,
+        ImmutableArray<UnitModifierEffects> effects,
+        GlobalVariables globals)
     {
-        if (HasCriticalHit(attack, abilities, globals))
+        UnitCriticalHit? criticalHit = GetCriticalHit(attack, abilities, effects, globals);
+
+        if (criticalHit is not null)
         {
-            return attack.CriticalHitAccuracy ?? globals.CriticalHitAccuracy;
+            int accuracy = criticalHit.Accuracy ?? globals.CriticalHitAccuracy;
+            int bonus = effects.Sum(modifierEffects => modifierEffects.CriticalHitAccuracy);
+
+            return Math.Clamp(accuracy + bonus, globals.MinAttackAccuracy, globals.MaxAttackAccuracy);
         }
         else
         {

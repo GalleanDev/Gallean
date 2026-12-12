@@ -83,6 +83,11 @@ internal static class UnitModifierFormatter
             yield return Tr("Drain life {0}%", modifier.Effects.DrainPercent);
         }
 
+        foreach (string criticalHit in FormatCriticalHit(modifier.Effects))
+        {
+            yield return criticalHit;
+        }
+
         if (modifier.Effects.FastRetreat)
         {
             yield return Tr("Instant retreat");
@@ -109,6 +114,34 @@ internal static class UnitModifierFormatter
         if (stat.Percent != 0)
         {
             yield return $"{stat.Percent:+0;-0}%";
+        }
+    }
+
+    public static IEnumerable<string> FormatCriticalHit(UnitModifierEffects effects)
+    {
+        if (effects.CriticalHit is not null)
+        {
+            yield return Tr("Critical hit");
+
+            if (effects.CriticalHit.DamagePercent > 0)
+            {
+                yield return Tr("Critical damage {0}%", effects.CriticalHit.DamagePercent);
+            }
+
+            if (effects.CriticalHit.Accuracy > 0)
+            {
+                yield return Tr("Critical chance {0}%", effects.CriticalHit.Accuracy);
+            }
+        }
+
+        if (effects.CriticalHitDamagePercent != 0)
+        {
+            yield return Tr("{0} critical damage", $"{effects.CriticalHitDamagePercent:+0;-0}%");
+        }
+
+        if (effects.CriticalHitAccuracy != 0)
+        {
+            yield return Tr("{0} critical chance", $"{effects.CriticalHitAccuracy:+0;-0}%");
         }
     }
 

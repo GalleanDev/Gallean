@@ -60,6 +60,10 @@ internal static class UnitModifierIconResolver
         {
             return IconMoniker.Heal;
         }
+        else if (HasCriticalHit(modifier.Effects))
+        {
+            return IconMoniker.AbilityCriticalHit;
+        }
         else if (HasValue(modifier.Effects.Initiative))
         {
             return IconMoniker.Initiative;
@@ -98,5 +102,10 @@ internal static class UnitModifierIconResolver
     private static bool HasValue(UnitStatModifier stat)
     {
         return stat.Flat > 0 || stat.Percent > 0;
+    }
+
+    private static bool HasCriticalHit(UnitModifierEffects effects)
+    {
+        return effects.CriticalHit is not null || effects.CriticalHitDamagePercent > 0 || effects.CriticalHitAccuracy > 0;
     }
 }

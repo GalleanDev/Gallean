@@ -445,7 +445,9 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
                 effect.ImmunityType,
                 Move: null,
                 effect.ImmunityClass,
-                effect.ImmunityClassType));
+                effect.ImmunityClassType,
+                effect.CriticalHitDamage,
+                effect.CriticalHitPower));
         }
 
         return new UnitModifierConditionalEffects(conditions, CreateUnitModifierEffects(globalDb, items));
@@ -474,7 +476,10 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
             Db.UnitModifierItemType.LowerCost => false,
             Db.UnitModifierItemType.QuantityHeal => true,
             Db.UnitModifierItemType.ExperienceKilled => true,
-            Db.UnitModifierItemType.ExperienceNextLevel => true
+            Db.UnitModifierItemType.ExperienceNextLevel => true,
+            Db.UnitModifierItemType.CriticalHit => true,
+            Db.UnitModifierItemType.CriticalHitDamage => true,
+            Db.UnitModifierItemType.CriticalHitPower => true
         };
     }
 
@@ -530,6 +535,9 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
             Accuracy: default,
             Heal: default,
             DrainPercent: 0,
+            CriticalHit: null,
+            CriticalHitDamagePercent: 0,
+            CriticalHitAccuracy: 0,
             FastRetreat: false,
             PurchaseDiscountPercent: 0,
             LeaderAbilities: LeaderAbility.None,
@@ -558,7 +566,10 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
                 Db.UnitModifierItemType.LowerCost => AddPurchaseDiscount(effects, item),
                 Db.UnitModifierItemType.QuantityHeal => effects with { Heal = AddStat(effects.Heal, item) },
                 Db.UnitModifierItemType.ExperienceKilled => effects with { ExperienceKilled = AddStat(effects.ExperienceKilled, item) },
-                Db.UnitModifierItemType.ExperienceNextLevel => effects with { ExperienceNextLevel = AddStat(effects.ExperienceNextLevel, item) }
+                Db.UnitModifierItemType.ExperienceNextLevel => effects with { ExperienceNextLevel = AddStat(effects.ExperienceNextLevel, item) },
+                Db.UnitModifierItemType.CriticalHit => effects with { CriticalHit = new UnitCriticalHit(item.CriticalHitDamage, item.CriticalHitPower) },
+                Db.UnitModifierItemType.CriticalHitDamage => effects with { CriticalHitDamagePercent = effects.CriticalHitDamagePercent + (item.Percent ?? 0) },
+                Db.UnitModifierItemType.CriticalHitPower => effects with { CriticalHitAccuracy = effects.CriticalHitAccuracy + (item.Number ?? 0) }
             };
         }
 
