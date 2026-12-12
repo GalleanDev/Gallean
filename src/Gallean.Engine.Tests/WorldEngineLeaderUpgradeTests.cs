@@ -7,12 +7,18 @@ public sealed class WorldEngineLeaderUpgradeTests
         return TestHelpers.SimpleModifier(id) with { Effects = TestHelpers.SimpleModifierEffects() with { LeaderAbilities = abilities } };
     }
 
+    private static UnitModifierDefinition MoveAbilityModifier(string id, UnitMoveAbility moveAbility)
+    {
+        return TestHelpers.SimpleModifier(id) with { Effects = TestHelpers.SimpleModifierEffects() with { MoveAbility = moveAbility } };
+    }
+
     private static LeaderUpgradeDefinition Upgrade(LordDefinitionId lordId, string modifierId, int minLevel, int priority)
     {
         return new LeaderUpgradeDefinition(
             lordId,
             new UnitModifierDefinitionId(modifierId),
             minLevel,
+            LeaderCategory: null,
             priority,
             new GlobalTextId($"name{modifierId}"),
             new GlobalTextId($"description{modifierId}"));
@@ -838,6 +844,295 @@ public sealed class WorldEngineLeaderUpgradeTests
         Assert.That(result, Is.EqualTo(new WorldGetLeaderUpgradeInfoCommand.Result(
         [
             new WorldGetLeaderUpgradeInfoCommand.Upgrade(Upgrade(player.LordId, "orb", minLevel: 1, priority: 80), IsPreferred: true, Error: null)
+        ])));
+    }
+
+    [Test]
+    public void LeaderCategoryTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(3, 1);
+
+        UnitDefinition leaderDefinition = TestHelpers.SimpleLeaderDefinition(
+            TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
+            movementPoints: 4, leadership: 4);
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map);
+
+        WorldStack stack = TestHelpers.SimpleStack(
+                new WorldStackId("Stack1"),
+                player.Id,
+                new WorldPosition(0, 0),
+                TestHelpers.SingleUnitGrid(new WorldUnitId("leader"), leaderDefinition),
+                movementPoints: 4) with
+            {
+                PendingLeaderUpgrades = 1
+            };
+
+        WorldEngine engine = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(leaderDefinition)
+            .WithDefinition(AbilityModifier("banner", LeaderAbility.BannerUse))
+            .WithDefinition(AbilityModifier("orb", LeaderAbility.OrbUse))
+            .WithDefinition(AbilityModifier("talisman", LeaderAbility.TalismanUse))
+            .WithLeaderUpgrade(Upgrade(player.LordId, "banner", minLevel: 1, priority: 80))
+            .WithLeaderUpgrade(Upgrade(player.LordId, "orb", minLevel: 1, priority: 99) with { LeaderCategory = UnitLeaderCategory.Rod })
+            .WithLeaderUpgrade(Upgrade(player.LordId, "talisman", minLevel: 1, priority: 95) with { LeaderCategory = UnitLeaderCategory.Fighter })
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithStack(stack)
+            .Build();
+
+        WorldGetLeaderUpgradeInfoCommand.Result result = engine.CheckCommand(new WorldGetLeaderUpgradeInfoCommand(stack.Id), []);
+
+        Assert.That(result, Is.EqualTo(new WorldGetLeaderUpgradeInfoCommand.Result(
+        [
+            new WorldGetLeaderUpgradeInfoCommand.Upgrade(Upgrade(player.LordId, "banner", minLevel: 1, priority: 80), IsPreferred: false, Error: null),
+            new WorldGetLeaderUpgradeInfoCommand.Upgrade(Upgrade(player.LordId, "talisman", minLevel: 1, priority: 95) with { LeaderCategory = UnitLeaderCategory.Fighter }, IsPreferred: true, Error: null)
+        ])));
+    }
+
+    [Test]
+    public void UpgradeLimitTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(4, 1);
+
+        UnitDefinition leaderDefinition = TestHelpers.SimpleLeaderDefinition(
+            TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
+            movementPoints: 4, leadership: 4);
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map);
+
+        WorldStack newStack = TestHelpers.SimpleStack(
+                new WorldStackId("New"),
+                player.Id,
+                new WorldPosition(0, 0),
+                new UnitGrid<WorldUnit>.Builder()
+                    .Place(TestHelpers.SimpleUnit(new WorldUnitId("new"), leaderDefinition) with { Level = 3 }, GridPosition.FrontBottom, false)
+                    .Build(),
+                movementPoints: 4) with
+            {
+                PendingLeaderUpgrades = 1
+            };
+        WorldStack earlyStack = TestHelpers.SimpleStack(
+                new WorldStackId("Early"),
+                player.Id,
+                new WorldPosition(1, 0),
+                new UnitGrid<WorldUnit>.Builder()
+                    .Place(
+                        TestHelpers.SimpleUnit(new WorldUnitId("early"), leaderDefinition) with { Level = 4, Modifiers = [UnitModifier.Permanent(new UnitModifierDefinitionId("banner"))] },
+                        GridPosition.FrontBottom,
+                        false)
+                    .Build(),
+                movementPoints: 4) with
+            {
+                PendingLeaderUpgrades = 1
+            };
+        WorldStack secondStack = TestHelpers.SimpleStack(
+                new WorldStackId("Second"),
+                player.Id,
+                new WorldPosition(2, 0),
+                new UnitGrid<WorldUnit>.Builder()
+                    .Place(
+                        TestHelpers.SimpleUnit(new WorldUnitId("second"), leaderDefinition) with { Level = 5, Modifiers = [UnitModifier.Permanent(new UnitModifierDefinitionId("banner"))] },
+                        GridPosition.FrontBottom,
+                        false)
+                    .Build(),
+                movementPoints: 4) with
+            {
+                PendingLeaderUpgrades = 1
+            };
+        WorldStack fullStack = TestHelpers.SimpleStack(
+                new WorldStackId("Full"),
+                player.Id,
+                new WorldPosition(3, 0),
+                new UnitGrid<WorldUnit>.Builder()
+                    .Place(
+                        TestHelpers.SimpleUnit(new WorldUnitId("full"), leaderDefinition) with
+                        {
+                            Level = 9,
+                            Modifiers = [UnitModifier.Permanent(new UnitModifierDefinitionId("banner")), UnitModifier.Permanent(new UnitModifierDefinitionId("orb"))]
+                        },
+                        GridPosition.FrontBottom,
+                        false)
+                    .Build(),
+                movementPoints: 4) with
+            {
+                PendingLeaderUpgrades = 1
+            };
+
+        WorldEngine engine = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithGlobals(new GlobalVariables
+            {
+                LeaderUpgradeLimit = new LeaderUpgradeLimit(
+                    [new UnitModifierDefinitionId("banner"), new UnitModifierDefinitionId("orb"), new UnitModifierDefinitionId("talisman")],
+                    [1, 5])
+            })
+            .WithDefinition(leaderDefinition)
+            .WithDefinition(AbilityModifier("banner", LeaderAbility.BannerUse))
+            .WithDefinition(AbilityModifier("orb", LeaderAbility.OrbUse))
+            .WithDefinition(AbilityModifier("talisman", LeaderAbility.TalismanUse))
+            .WithDefinition(AbilityModifier("wand", LeaderAbility.WandScrollUse))
+            .WithLeaderUpgrade(Upgrade(player.LordId, "banner", minLevel: 1, priority: 80))
+            .WithLeaderUpgrade(Upgrade(player.LordId, "orb", minLevel: 1, priority: 85))
+            .WithLeaderUpgrade(Upgrade(player.LordId, "talisman", minLevel: 1, priority: 90))
+            .WithLeaderUpgrade(Upgrade(player.LordId, "wand", minLevel: 1, priority: 70))
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithStack(newStack)
+            .WithStack(earlyStack)
+            .WithStack(secondStack)
+            .WithStack(fullStack)
+            .Build();
+
+        WorldGetLeaderUpgradeInfoCommand.Result newResult = engine.CheckCommand(new WorldGetLeaderUpgradeInfoCommand(newStack.Id), []);
+        WorldGetLeaderUpgradeInfoCommand.Result earlyResult = engine.CheckCommand(new WorldGetLeaderUpgradeInfoCommand(earlyStack.Id), []);
+        WorldGetLeaderUpgradeInfoCommand.Result secondResult = engine.CheckCommand(new WorldGetLeaderUpgradeInfoCommand(secondStack.Id), []);
+        WorldGetLeaderUpgradeInfoCommand.Result fullResult = engine.CheckCommand(new WorldGetLeaderUpgradeInfoCommand(fullStack.Id), []);
+
+        Assert.That(newResult, Is.EqualTo(new WorldGetLeaderUpgradeInfoCommand.Result(
+        [
+            new WorldGetLeaderUpgradeInfoCommand.Upgrade(Upgrade(player.LordId, "banner", minLevel: 1, priority: 80), IsPreferred: false, Error: null),
+            new WorldGetLeaderUpgradeInfoCommand.Upgrade(Upgrade(player.LordId, "orb", minLevel: 1, priority: 85), IsPreferred: false, Error: null),
+            new WorldGetLeaderUpgradeInfoCommand.Upgrade(Upgrade(player.LordId, "talisman", minLevel: 1, priority: 90), IsPreferred: true, Error: null),
+            new WorldGetLeaderUpgradeInfoCommand.Upgrade(Upgrade(player.LordId, "wand", minLevel: 1, priority: 70), IsPreferred: false, Error: null)
+        ])));
+        Assert.That(earlyResult, Is.EqualTo(new WorldGetLeaderUpgradeInfoCommand.Result(
+        [
+            new WorldGetLeaderUpgradeInfoCommand.Upgrade(Upgrade(player.LordId, "wand", minLevel: 1, priority: 70), IsPreferred: true, Error: null)
+        ])));
+        Assert.That(secondResult, Is.EqualTo(new WorldGetLeaderUpgradeInfoCommand.Result(
+        [
+            new WorldGetLeaderUpgradeInfoCommand.Upgrade(Upgrade(player.LordId, "orb", minLevel: 1, priority: 85), IsPreferred: false, Error: null),
+            new WorldGetLeaderUpgradeInfoCommand.Upgrade(Upgrade(player.LordId, "talisman", minLevel: 1, priority: 90), IsPreferred: true, Error: null),
+            new WorldGetLeaderUpgradeInfoCommand.Upgrade(Upgrade(player.LordId, "wand", minLevel: 1, priority: 70), IsPreferred: false, Error: null)
+        ])));
+        Assert.That(fullResult, Is.EqualTo(new WorldGetLeaderUpgradeInfoCommand.Result(
+        [
+            new WorldGetLeaderUpgradeInfoCommand.Upgrade(Upgrade(player.LordId, "wand", minLevel: 1, priority: 70), IsPreferred: true, Error: null)
+        ])));
+    }
+
+    [Test]
+    public void LentAbilityTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(3, 1);
+
+        UnitDefinition leaderDefinition = TestHelpers.SimpleLeaderDefinition(
+            TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
+            movementPoints: 4, leadership: 4);
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map);
+
+        UnitGrid<WorldUnit> units = new UnitGrid<WorldUnit>.Builder()
+            .Place(
+                TestHelpers.SimpleUnit(new WorldUnitId("leader"), leaderDefinition) with
+                {
+                    Modifiers =
+                    [
+                        UnitModifier.FromEquipment(new UnitModifierDefinitionId("bannerItem")),
+                        UnitModifier.Permanent(new UnitModifierDefinitionId("orbElixir")),
+                        UnitModifier.FromScenario(new UnitModifierDefinitionId("talismanGift")),
+                        UnitModifier.FromSpell(new UnitModifierDefinitionId("wandSpell"), remainingTurns: 1, casterId: null)
+                    ]
+                },
+                GridPosition.FrontBottom,
+                false)
+            .Build();
+
+        WorldStack stack = TestHelpers.SimpleStack(
+                new WorldStackId("Stack1"),
+                player.Id,
+                new WorldPosition(0, 0),
+                units,
+                movementPoints: 4) with
+            {
+                PendingLeaderUpgrades = 1
+            };
+
+        WorldEngine engine = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(leaderDefinition)
+            .WithDefinition(AbilityModifier("bannerItem", LeaderAbility.BannerUse))
+            .WithDefinition(AbilityModifier("orbElixir", LeaderAbility.OrbUse))
+            .WithDefinition(AbilityModifier("talismanGift", LeaderAbility.TalismanUse))
+            .WithDefinition(AbilityModifier("wandSpell", LeaderAbility.WandScrollUse))
+            .WithDefinition(AbilityModifier("banner", LeaderAbility.BannerUse))
+            .WithDefinition(AbilityModifier("orb", LeaderAbility.OrbUse))
+            .WithDefinition(AbilityModifier("talisman", LeaderAbility.TalismanUse))
+            .WithDefinition(AbilityModifier("wand", LeaderAbility.WandScrollUse))
+            .WithDefinition(AbilityModifier("boots", LeaderAbility.TravelItemUse))
+            .WithLeaderUpgrade(Upgrade(player.LordId, "banner", minLevel: 1, priority: 80))
+            .WithLeaderUpgrade(Upgrade(player.LordId, "orb", minLevel: 1, priority: 85))
+            .WithLeaderUpgrade(Upgrade(player.LordId, "talisman", minLevel: 1, priority: 90))
+            .WithLeaderUpgrade(Upgrade(player.LordId, "wand", minLevel: 1, priority: 95))
+            .WithLeaderUpgrade(Upgrade(player.LordId, "boots", minLevel: 1, priority: 70))
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithStack(stack)
+            .Build();
+
+        WorldGetLeaderUpgradeInfoCommand.Result result = engine.CheckCommand(new WorldGetLeaderUpgradeInfoCommand(stack.Id), []);
+
+        Assert.That(result, Is.EqualTo(new WorldGetLeaderUpgradeInfoCommand.Result(
+        [
+            new WorldGetLeaderUpgradeInfoCommand.Upgrade(Upgrade(player.LordId, "banner", minLevel: 1, priority: 80), IsPreferred: false, Error: null),
+            new WorldGetLeaderUpgradeInfoCommand.Upgrade(Upgrade(player.LordId, "wand", minLevel: 1, priority: 95), IsPreferred: true, Error: null),
+            new WorldGetLeaderUpgradeInfoCommand.Upgrade(Upgrade(player.LordId, "boots", minLevel: 1, priority: 70), IsPreferred: false, Error: null)
+        ])));
+    }
+
+    [Test]
+    public void MoveAbilityTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(3, 1);
+
+        UnitDefinition leaderDefinition = TestHelpers.SimpleLeaderDefinition(
+                TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
+                movementPoints: 4, leadership: 4) with
+            {
+                MoveAbility = UnitMoveAbility.Forest
+            };
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map);
+
+        UnitGrid<WorldUnit> units = new UnitGrid<WorldUnit>.Builder()
+            .Place(
+                TestHelpers.SimpleUnit(new WorldUnitId("leader"), leaderDefinition) with
+                {
+                    Modifiers =
+                    [
+                        UnitModifier.FromEquipment(new UnitModifierDefinitionId("waterItem"))
+                    ]
+                },
+                GridPosition.FrontBottom,
+                false)
+            .Build();
+
+        WorldStack stack = TestHelpers.SimpleStack(
+                new WorldStackId("Stack1"),
+                player.Id,
+                new WorldPosition(0, 0),
+                units,
+                movementPoints: 4) with
+            {
+                PendingLeaderUpgrades = 1
+            };
+
+        WorldEngine engine = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(leaderDefinition)
+            .WithDefinition(MoveAbilityModifier("waterItem", UnitMoveAbility.Water))
+            .WithDefinition(MoveAbilityModifier("forest", UnitMoveAbility.Forest))
+            .WithDefinition(MoveAbilityModifier("water", UnitMoveAbility.Water))
+            .WithLeaderUpgrade(Upgrade(player.LordId, "forest", minLevel: 1, priority: 80))
+            .WithLeaderUpgrade(Upgrade(player.LordId, "water", minLevel: 1, priority: 90))
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithStack(stack)
+            .Build();
+
+        WorldGetLeaderUpgradeInfoCommand.Result result = engine.CheckCommand(new WorldGetLeaderUpgradeInfoCommand(stack.Id), []);
+
+        Assert.That(result, Is.EqualTo(new WorldGetLeaderUpgradeInfoCommand.Result(
+        [
+            new WorldGetLeaderUpgradeInfoCommand.Upgrade(Upgrade(player.LordId, "water", minLevel: 1, priority: 90), IsPreferred: true, Error: null)
         ])));
     }
 }

@@ -623,4 +623,22 @@ public sealed class DatabaseTests
                 Comparison: 4)
         ]));
     }
+
+    [Test]
+    public void LeaderUpgradeLeaderCategoryTest()
+    {
+        using Sandbox sb = Sandbox.Create();
+
+        ZipFile.ExtractToDirectory(GameDataCommon.Path, sb.GetPath("Data"));
+        sb.CreateDirectory("Data/Mods/nevendaar/Globals");
+        sb.WriteTextFile("Data/Mods/nevendaar/Globals/GleaUpg.json", """{"formatVersion":1,"rows":[{"BELONGS_TO":"g000LR0001","MODIF_ID":"g000um4008","MIN_LEVEL":4,"NAME_TXT":"x000tga008","DESC_TXT":"x000tga108","PRIORITY":80},{"BELONGS_TO":"g000LR0001","MODIF_ID":"g000um4009","MIN_LEVEL":6,"NAME_TXT":"x000tga009","DESC_TXT":"x000tga109","PRIORITY":85,"LEADER_CAT":"Rod"}]}""");
+        ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"));
+
+        GlobalDatabase modDb = GlobalDatabaseLoader.Load(sb.GetPath("Data.galleandata"), new Db.ModId("nevendaar"));
+
+        Assert.That(modDb.LeaderUpgrades, Is.EqualTo([
+            new Db.LeaderUpgrade(new Db.Id("g000LR0001"), new Db.Id("g000um4008"), 4, "x000tga008", "x000tga108", 80),
+            new Db.LeaderUpgrade(new Db.Id("g000LR0001"), new Db.Id("g000um4009"), 6, "x000tga009", "x000tga109", 85, LeaderCategory: Db.LeaderType.Rod)
+        ]));
+    }
 }

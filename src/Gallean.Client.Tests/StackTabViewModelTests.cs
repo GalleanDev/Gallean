@@ -1442,6 +1442,7 @@ public sealed class StackTabViewModelTests
                 player.LordId,
                 bannerModifier.Id,
                 MinLevel: 1,
+                LeaderCategory: null,
                 Priority: 80,
                 new GlobalTextId("banner-name"),
                 new GlobalTextId("banner-description")))
@@ -1449,6 +1450,7 @@ public sealed class StackTabViewModelTests
                 player.LordId,
                 orbModifier.Id,
                 MinLevel: 5,
+                LeaderCategory: null,
                 Priority: 95,
                 new GlobalTextId("orb-name"),
                 new GlobalTextId("orb-description")))
@@ -3017,6 +3019,7 @@ public sealed class StackTabViewModelTests
                 player.LordId,
                 leadership.Id,
                 MinLevel: 3,
+                LeaderCategory: null,
                 Priority: 99,
                 new GlobalTextId("leadership-name"),
                 new GlobalTextId("leadership-description")))
@@ -3024,6 +3027,7 @@ public sealed class StackTabViewModelTests
                 player.LordId,
                 moreLeadership.Id,
                 MinLevel: 6,
+                LeaderCategory: null,
                 Priority: 99,
                 new GlobalTextId("leadership-name"),
                 new GlobalTextId("leadership-description")))
@@ -3031,6 +3035,7 @@ public sealed class StackTabViewModelTests
                 player.LordId,
                 pathfinding.Id,
                 MinLevel: 2,
+                LeaderCategory: null,
                 Priority: 80,
                 new GlobalTextId("pathfinding-name"),
                 new GlobalTextId("pathfinding-description")))

@@ -407,6 +407,7 @@ public sealed class WorldScreenViewModelTests
             player1.LordId,
             banner.Id,
             MinLevel: 1,
+            LeaderCategory: null,
             Priority: 80,
             new GlobalTextId("nameBanner"),
             new GlobalTextId("descriptionBanner"));
@@ -541,6 +542,7 @@ public sealed class WorldScreenViewModelTests
             player1.LordId,
             banner.Id,
             MinLevel: 1,
+            LeaderCategory: null,
             Priority: 80,
             new GlobalTextId("nameBanner"),
             new GlobalTextId("descriptionBanner"));
@@ -667,6 +669,7 @@ public sealed class WorldScreenViewModelTests
             player1.LordId,
             banner.Id,
             MinLevel: 1,
+            LeaderCategory: null,
             Priority: 80,
             new GlobalTextId("nameBanner"),
             new GlobalTextId("descriptionBanner"));
@@ -785,6 +788,7 @@ public sealed class WorldScreenViewModelTests
             player1.LordId,
             banner.Id,
             MinLevel: 1,
+            LeaderCategory: null,
             Priority: 80,
             new GlobalTextId("nameBanner"),
             new GlobalTextId("descriptionBanner"));
@@ -3830,6 +3834,7 @@ public sealed class WorldScreenViewModelTests
             player.LordId,
             banner.Id,
             MinLevel: 1,
+            LeaderCategory: null,
             Priority: 80,
             new GlobalTextId("nameBanner"),
             new GlobalTextId("descriptionBanner"));

@@ -24,6 +24,7 @@ public static partial class Db
         GlobalsLevelInheritance? ItemSummonLevelInheritance = null,
         bool? KeepExperienceAfterUpgrade = null,
         int? LeaderExportItemLimit = null,
+        GlobalsLeaderUpgradeLimit? LeaderUpgradeLimit = null,
         BuildingType? LordGuildmasterBuildingCategory = null,
         BuildingType? LordMageBuildingCategory = null,
         BuildingType? LordWarriorBuildingCategory = null,

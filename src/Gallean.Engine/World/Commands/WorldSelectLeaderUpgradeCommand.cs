@@ -24,7 +24,8 @@ public sealed record WorldSelectLeaderUpgradeCommand(
             state.Players[stack.OwnerId],
             leader,
             context.Definitions,
-            context.UnitStats);
+            context.UnitStats,
+            context.Globals);
 
         bool isAvailable = false;
 

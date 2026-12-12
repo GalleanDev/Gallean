@@ -125,6 +125,7 @@ public sealed record GlobalVariables
     internal BattleUnitLevelInheritance ItemSummonLevelInheritance { get; init; } = new BattleUnitLevelInheritance.None();
     internal bool KeepExperienceAfterUpgrade { get; init; } = false;
     internal int LeaderExportItemLimit { get; init; } = 5;
+    internal LeaderUpgradeLimit? LeaderUpgradeLimit { get; init; } = null;
     internal WorldPlayerBuildingCategory? LordGuildmasterBuildingCategory { get; init; } = WorldPlayerBuildingCategory.Guild;
     internal int LordGuildmasterCityGrowthDiscountPercent { get; init; } = 50;
     internal int LordGuildmasterSpellCastsPerTurn { get; init; } = 1;

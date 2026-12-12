@@ -103,7 +103,7 @@ public sealed class ScenarioExporterTests
             .WithDefinition(BannerModifier)
             .WithDefinition(UpgradeModifier)
             .WithDefinition(PotionModifier)
-            .WithLeaderUpgrade(new LeaderUpgradeDefinition(player.LordId, UpgradeModifier.Id, 1, 50, new GlobalTextId("upgrade"), new GlobalTextId("upgrade-description")))
+            .WithLeaderUpgrade(new LeaderUpgradeDefinition(player.LordId, UpgradeModifier.Id, 1, LeaderCategory: null, 50, new GlobalTextId("upgrade"), new GlobalTextId("upgrade-description")))
             .WithDefinition(CreateItem("banner", ItemCategory.Banner, BannerModifier.Id))
             .WithDefinition(CreateItem("potion", ItemCategory.PotionHeal, null))
             .WithDefinition(CreateItem("gem", ItemCategory.Valuable, null))

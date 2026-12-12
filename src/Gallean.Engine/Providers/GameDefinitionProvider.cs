@@ -1051,6 +1051,7 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
                     lordId,
                     new UnitModifierDefinitionId(upgrade.ModifierId),
                     upgrade.MinLevel,
+                    ConvertLeaderType(upgrade.LeaderCategory),
                     upgrade.Priority,
                     new GlobalTextId(upgrade.NameText),
                     new GlobalTextId(upgrade.DescriptionText)));

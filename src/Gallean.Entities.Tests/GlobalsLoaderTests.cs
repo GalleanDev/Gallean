@@ -46,4 +46,21 @@ public sealed class GlobalsLoaderTests
             new Db.GlobalsResourceExchangeRate(Db.ResourceType.White, 25, Db.ResourceType.Gold, 30)
         ]));
     }
+
+    [Test]
+    public void LeaderUpgradeLimitTest()
+    {
+        using Sandbox sb = Sandbox.Create();
+
+        sb.CreateDirectory("Data/Mods/nevendaar");
+        sb.WriteTextFile("Data/Mods/nevendaar/Globals.json", """{"LeaderUpgradeLimit":{"Modifiers":["g200um0001","g200um0004"],"MinLevels":[1,20]}}""");
+        ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"));
+
+        Db.Globals globals = GlobalsLoader.Load(sb.GetPath("Data.galleandata"), new Db.ModId("nevendaar"));
+
+        Db.GlobalsLeaderUpgradeLimit leaderUpgradeLimit = Assert.NotNull(globals.LeaderUpgradeLimit);
+
+        Assert.That(leaderUpgradeLimit.Modifiers, Is.EqualTo([new Db.Id("g200um0001"), new Db.Id("g200um0004")]));
+        Assert.That(leaderUpgradeLimit.MinLevels, Is.EqualTo([1, 20]));
+    }
 }

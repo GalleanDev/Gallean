@@ -29,6 +29,7 @@ internal static class GlobalVariablesLoader
             ItemSummonLevelInheritance = LoadLevelInheritance(globals.ItemSummonLevelInheritance, original.ItemSummonLevelInheritance),
             KeepExperienceAfterUpgrade = globals.KeepExperienceAfterUpgrade ?? original.KeepExperienceAfterUpgrade,
             LeaderExportItemLimit = globals.LeaderExportItemLimit ?? original.LeaderExportItemLimit,
+            LeaderUpgradeLimit = LoadLeaderUpgradeLimit(globals.LeaderUpgradeLimit, original.LeaderUpgradeLimit),
             LordGuildmasterBuildingCategory = LoadBuildingCategory(globals.LordGuildmasterBuildingCategory, original.LordGuildmasterBuildingCategory),
             LordMageBuildingCategory = LoadBuildingCategory(globals.LordMageBuildingCategory, original.LordMageBuildingCategory),
             LordWarriorBuildingCategory = LoadBuildingCategory(globals.LordWarriorBuildingCategory, original.LordWarriorBuildingCategory),
@@ -343,6 +344,25 @@ internal static class GlobalVariablesLoader
             resources.LifeMana,
             resources.InfernalMana,
             resources.GroveMana);
+    }
+
+    private static LeaderUpgradeLimit? LoadLeaderUpgradeLimit(Db.GlobalsLeaderUpgradeLimit? value, LeaderUpgradeLimit? original)
+    {
+        if (value is not null)
+        {
+            ImmutableArray<UnitModifierDefinitionId>.Builder modifierIds = ImmutableArray.CreateBuilder<UnitModifierDefinitionId>();
+
+            foreach (Db.Id id in value.Modifiers)
+            {
+                modifierIds.Add(new UnitModifierDefinitionId(id.Value));
+            }
+
+            return new LeaderUpgradeLimit(modifierIds.ToImmutable(), value.MinLevels);
+        }
+        else
+        {
+            return original;
+        }
     }
 
     private static ImmutableArray<UnitDefinitionId> LoadUnits(ImmutableArray<Db.Id>? value, ImmutableArray<UnitDefinitionId> original)

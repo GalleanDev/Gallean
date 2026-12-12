@@ -34,7 +34,8 @@ internal partial class WorldEngine
                     player,
                     leader,
                     Context.Definitions,
-                    Context.UnitStats);
+                    Context.UnitStats,
+                    Context.Globals);
 
                 if (LeaderUpgradeCalculator.GetPreferredUpgrade(available) is { } upgrade)
                 {

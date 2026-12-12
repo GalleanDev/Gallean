@@ -51,7 +51,8 @@ public sealed record WorldGetLeaderUpgradeInfoCommand(WorldStackId StackId) : IW
             state.Players[stack.OwnerId],
             leader,
             context.Definitions,
-            context.UnitStats);
+            context.UnitStats,
+            context.Globals);
 
         LeaderUpgradeDefinition? preferredUpgrade = LeaderUpgradeCalculator.GetPreferredUpgrade(availableUpgrades);
 

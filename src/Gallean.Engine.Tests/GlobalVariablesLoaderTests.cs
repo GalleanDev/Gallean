@@ -1,3 +1,5 @@
+using Gallean.Tests.Common;
+
 namespace Gallean.Engine.Tests;
 
 public sealed class GlobalVariablesLoaderTests
@@ -61,6 +63,7 @@ public sealed class GlobalVariablesLoaderTests
             ItemSummonLevelInheritance: new Db.GlobalsLevelInheritance.ScaledExperience(Percent: 44, MaxLevel: 45, NextLevelOffset: 46, NextLevelDivisor: 47),
             KeepExperienceAfterUpgrade: true,
             LeaderExportItemLimit: 48,
+            LeaderUpgradeLimit: new Db.GlobalsLeaderUpgradeLimit(Modifiers: [new Db.Id("g200um0001"), new Db.Id("g200um0004")], MinLevels: [1, 20]),
             LordGuildmasterBuildingCategory: Db.BuildingType.Heal,
             LordMageBuildingCategory: Db.BuildingType.Guild,
             LordWarriorBuildingCategory: Db.BuildingType.Magic,
@@ -130,6 +133,7 @@ public sealed class GlobalVariablesLoaderTests
             BattleItemAllowedTransformTypes = [],
             DoppelgangerBlockedUnits = [],
             DoppelgangerDefinitionLevelCategories = [],
+            LeaderUpgradeLimit = null,
             MaxCustomAttackDamageUnits = [],
             ReduceLevelKeepTypeUnits = [],
             MarketExchangeRates = [],
@@ -212,6 +216,8 @@ public sealed class GlobalVariablesLoaderTests
             ThiefProtectionCityLevel1 = 39,
             TransformSelfLevelInheritance = new BattleUnitLevelInheritance.Level()
         }));
+        LeaderUpgradeLimit leaderUpgradeLimit = Assert.NotNull(loaded.LeaderUpgradeLimit);
+
         Assert.That(loaded.BattleItemAllowedTransformTypes, Is.EqualTo(
         [
             BattleTransformType.Transform,
@@ -230,6 +236,8 @@ public sealed class GlobalVariablesLoaderTests
             UnitCategory.NeutralSoldier,
             UnitCategory.Guardian
         ]));
+        Assert.That(leaderUpgradeLimit.ModifierIds, Is.EqualTo([new UnitModifierDefinitionId("G200UM0001"), new UnitModifierDefinitionId("G200UM0004")]));
+        Assert.That(leaderUpgradeLimit.MinLevels, Is.EqualTo([1, 20]));
         Assert.That(loaded.MaxCustomAttackDamageUnits, Is.EqualTo([new UnitDefinitionId("G000UU0044"), new UnitDefinitionId("G001UU0044")]));
         Assert.That(loaded.ReduceLevelKeepTypeUnits, Is.EqualTo([new UnitDefinitionId("G000UU0042"), new UnitDefinitionId("G000UU0043")]));
         Assert.That(loaded.MarketExchangeRates, Is.EqualTo([

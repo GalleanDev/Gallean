@@ -2016,7 +2016,7 @@ public sealed class GameDefinitionProviderTests
         UnitDefinition leaderDefinition = provider.GetUnit(new UnitDefinitionId("g000uu0019"));
         WorldUnit leader = TestHelpers.SimpleUnit(new WorldUnitId("leader"), leaderDefinition) with { Level = 15 };
 
-        IReadOnlyList<LeaderUpgradeDefinition> upgrades = LeaderUpgradeCalculator.GetAvailableUpgrades(player, leader, provider, stats);
+        IReadOnlyList<LeaderUpgradeDefinition> upgrades = LeaderUpgradeCalculator.GetAvailableUpgrades(player, leader, provider, stats, new GlobalVariables());
 
         Assert.That(FormatLeaderUpgrades(upgrades), Is.EqualTo([
             "2 85 g000um4002 x000tga002",
@@ -3204,5 +3204,44 @@ public sealed class GameDefinitionProviderTests
         Assert.That(
             () => new GameDefinitionProvider(globalDb, modId: null),
             Throws.InstanceOf<InvalidDataException>().With.Message.EqualTo("Unit modifier source immunity is incomplete."));
+    }
+
+    [Test]
+    public void LeaderUpgradeLeaderCategoryTest()
+    {
+        GlobalDatabase commonDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
+
+        List<Db.LeaderUpgrade> leaderUpgrades =
+        [
+            new Db.LeaderUpgrade(new Db.Id("g000LR0001"), new Db.Id("g000um4008"), 4, "x000tga008", "x000tga108", 80),
+            new Db.LeaderUpgrade(new Db.Id("g000LR0001"), new Db.Id("g000um4009"), 6, "x000tga009", "x000tga109", 85, LeaderCategory: Db.LeaderType.Rod)
+        ];
+
+        GlobalDatabase globalDb = commonDb with
+        {
+            LeaderUpgrades = leaderUpgrades,
+            LeaderUpgradesByBelongsToId = leaderUpgrades.ToLookup(entry => entry.BelongsToId)
+        };
+
+        GameDefinitionProvider provider = new(globalDb, modId: null);
+
+        Assert.That(provider.GetLeaderUpgrades(new LordDefinitionId("G000LR0001")), Is.EqualTo([
+            new LeaderUpgradeDefinition(
+                new LordDefinitionId("G000LR0001"),
+                new UnitModifierDefinitionId("G000UM4008"),
+                MinLevel: 4,
+                LeaderCategory: null,
+                Priority: 80,
+                new GlobalTextId("x000tga008"),
+                new GlobalTextId("x000tga108")),
+            new LeaderUpgradeDefinition(
+                new LordDefinitionId("G000LR0001"),
+                new UnitModifierDefinitionId("G000UM4009"),
+                MinLevel: 6,
+                LeaderCategory: UnitLeaderCategory.Rod,
+                Priority: 85,
+                new GlobalTextId("x000tga009"),
+                new GlobalTextId("x000tga109"))
+        ]));
     }
 }
