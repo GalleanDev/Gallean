@@ -172,6 +172,16 @@ internal static partial class ItemStatRowBuilder
             yield return CreateRow(IconMoniker.Damage, Tr("Damage to other targets {0}%", modifier.Effects.AttackDamageRatioPercent.Value));
         }
 
+        if (modifier.Effects.AttackIsInfinite is not null)
+        {
+            yield return CreateRow(IconMoniker.Damage, UnitModifierFormatter.FormatAttackIsInfinite(modifier.Effects.AttackIsInfinite.Value));
+        }
+
+        if (modifier.Effects.AttacksTwice is not null)
+        {
+            yield return CreateRow(IconMoniker.Damage, UnitModifierFormatter.FormatAttacksTwice(modifier.Effects.AttacksTwice.Value));
+        }
+
         if (modifier.Effects.FastRetreat)
         {
             yield return CreateRow(IconMoniker.Retreat, Tr("Instant retreat"));

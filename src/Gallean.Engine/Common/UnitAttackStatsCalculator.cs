@@ -130,6 +130,7 @@ internal static class UnitAttackStatsCalculator
         return new UnitAttackStats(
             GetSource(attack, effects),
             GetReach(attack, effects),
+            IsInfinite(attack, effects),
             Math.Min(accuracy, globals.MaxAttackAccuracy),
             GetAccuracyReductionPerTarget(definition, definitions, globals),
             Math.Min(damage, maxDamage),
@@ -167,6 +168,18 @@ internal static class UnitAttackStatsCalculator
         }
 
         return reach;
+    }
+
+    private static bool IsInfinite(UnitAttackDefinition attack, ImmutableArray<UnitModifierEffects> effects)
+    {
+        bool isInfinite = attack.IsInfinite;
+
+        foreach (UnitModifierEffects modifierEffects in effects)
+        {
+            isInfinite = modifierEffects.AttackIsInfinite ?? isInfinite;
+        }
+
+        return isInfinite;
     }
 
     private static UnitAttackDamageRatio GetDamageRatio(UnitAttackDefinition attack, ImmutableArray<UnitModifierEffects> effects)

@@ -32,6 +32,8 @@ public static partial class Db
         ReduceLevelResistance = 26,
         AttackSource = 27,
         AttackReach = 28,
-        AttackDamageRatio = 29
+        AttackDamageRatio = 29,
+        AttackInfinite = 30,
+        AttackTwice = 31
     }
 }

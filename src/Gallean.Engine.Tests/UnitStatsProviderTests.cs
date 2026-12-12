@@ -20,7 +20,8 @@ public sealed class UnitStatsProviderTests
             Regeneration: 5,
             Initiative: 50,
             ExperienceKilled: 0,
-            ExperienceNextLevel: 1000)));
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
     }
 
     [Test]
@@ -41,7 +42,8 @@ public sealed class UnitStatsProviderTests
             Regeneration: 5,
             Initiative: 50,
             ExperienceKilled: 0,
-            ExperienceNextLevel: 1000)));
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
     }
 
     [Test]
@@ -62,7 +64,8 @@ public sealed class UnitStatsProviderTests
             Regeneration: 5,
             Initiative: 50,
             ExperienceKilled: 0,
-            ExperienceNextLevel: 1000)));
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
     }
 
     [Test]
@@ -83,7 +86,8 @@ public sealed class UnitStatsProviderTests
             Regeneration: 5,
             Initiative: 50,
             ExperienceKilled: 0,
-            ExperienceNextLevel: 1000)));
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
     }
 
     [Test]
@@ -104,7 +108,8 @@ public sealed class UnitStatsProviderTests
             Regeneration: 5,
             Initiative: 50,
             ExperienceKilled: 0,
-            ExperienceNextLevel: 1000)));
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
     }
 
     [Test]
@@ -125,7 +130,8 @@ public sealed class UnitStatsProviderTests
             Regeneration: 5,
             Initiative: 50,
             ExperienceKilled: 0,
-            ExperienceNextLevel: 1000)));
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
     }
 
     [Test]
@@ -147,7 +153,8 @@ public sealed class UnitStatsProviderTests
             Regeneration: 5,
             Initiative: 50,
             ExperienceKilled: 0,
-            ExperienceNextLevel: 1000)));
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
     }
 
     [Test]
@@ -169,7 +176,8 @@ public sealed class UnitStatsProviderTests
             Regeneration: 5,
             Initiative: 50,
             ExperienceKilled: 0,
-            ExperienceNextLevel: 1000)));
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
     }
 
     [Test]
@@ -191,7 +199,8 @@ public sealed class UnitStatsProviderTests
             Regeneration: 5,
             Initiative: 50,
             ExperienceKilled: 0,
-            ExperienceNextLevel: 1000)));
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
     }
 
     [Test]
@@ -212,7 +221,8 @@ public sealed class UnitStatsProviderTests
             Regeneration: 5,
             Initiative: 50,
             ExperienceKilled: 0,
-            ExperienceNextLevel: 1000)));
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
     }
 
     [Test]
@@ -233,7 +243,8 @@ public sealed class UnitStatsProviderTests
             Regeneration: 5,
             Initiative: 50,
             ExperienceKilled: 0,
-            ExperienceNextLevel: 1000)));
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
     }
 
     [Test]
@@ -254,7 +265,8 @@ public sealed class UnitStatsProviderTests
             Regeneration: 5,
             Initiative: 50,
             ExperienceKilled: 0,
-            ExperienceNextLevel: 1000)));
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
     }
 
     [Test]
@@ -275,7 +287,8 @@ public sealed class UnitStatsProviderTests
             Regeneration: 5,
             Initiative: 50,
             ExperienceKilled: 0,
-            ExperienceNextLevel: 1000)));
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
     }
 
     [Test]
@@ -293,6 +306,7 @@ public sealed class UnitStatsProviderTests
         Assert.That(stats, Is.EqualTo(new UnitAttackStats(
             Source: UnitAttackSource.Weapon,
             Reach: UnitAttackReach.Any,
+            IsInfinite: false,
             Accuracy: 100,
             AccuracyReductionPerTarget: 0,
             Damage: 76,
@@ -339,6 +353,7 @@ public sealed class UnitStatsProviderTests
         Assert.That(stats, Is.EqualTo(new UnitAttackStats(
             Source: UnitAttackSource.Weapon,
             Reach: UnitAttackReach.Any,
+            IsInfinite: false,
             Accuracy: 80,
             AccuracyReductionPerTarget: 0,
             Damage: 61,
@@ -370,6 +385,7 @@ public sealed class UnitStatsProviderTests
         Assert.That(stats, Is.EqualTo(new UnitAttackStats(
             Source: UnitAttackSource.Weapon,
             Reach: UnitAttackReach.Any,
+            IsInfinite: false,
             Accuracy: 80,
             AccuracyReductionPerTarget: 0,
             Damage: 61,
@@ -416,6 +432,7 @@ public sealed class UnitStatsProviderTests
         Assert.That(provider.GetWorldAttackStats(unit, definition.Attack), Is.EqualTo(new UnitAttackStats(
             Source: UnitAttackSource.Weapon,
             Reach: UnitAttackReach.Any,
+            IsInfinite: false,
             Accuracy: 100,
             AccuracyReductionPerTarget: 0,
             Damage: 50,
@@ -432,6 +449,7 @@ public sealed class UnitStatsProviderTests
         Assert.That(provider.GetWorldAttackStats(unit, poison), Is.EqualTo(new UnitAttackStats(
             Source: UnitAttackSource.Weapon,
             Reach: UnitAttackReach.Any,
+            IsInfinite: false,
             Accuracy: 80,
             AccuracyReductionPerTarget: 0,
             Damage: 10,
@@ -465,6 +483,7 @@ public sealed class UnitStatsProviderTests
         Assert.That(provider.GetWorldAttackStats(unit, boost), Is.EqualTo(new UnitAttackStats(
             Source: UnitAttackSource.Weapon,
             Reach: UnitAttackReach.Any,
+            IsInfinite: false,
             Accuracy: 100,
             AccuracyReductionPerTarget: 0,
             Damage: 0,
@@ -498,6 +517,7 @@ public sealed class UnitStatsProviderTests
         Assert.That(provider.GetWorldAttackStats(unit, weaken), Is.EqualTo(new UnitAttackStats(
             Source: UnitAttackSource.Weapon,
             Reach: UnitAttackReach.Any,
+            IsInfinite: false,
             Accuracy: 80,
             AccuracyReductionPerTarget: 0,
             Damage: 0,
@@ -531,6 +551,7 @@ public sealed class UnitStatsProviderTests
         Assert.That(provider.GetWorldAttackStats(unit, slow), Is.EqualTo(new UnitAttackStats(
             Source: UnitAttackSource.Weapon,
             Reach: UnitAttackReach.Any,
+            IsInfinite: false,
             Accuracy: 80,
             AccuracyReductionPerTarget: 0,
             Damage: 0,
@@ -583,6 +604,7 @@ public sealed class UnitStatsProviderTests
         Assert.That(provider.GetWorldAttackStats(archmageUnit, archmage.Attack), Is.EqualTo(new UnitAttackStats(
             Source: UnitAttackSource.Weapon,
             Reach: UnitAttackReach.All,
+            IsInfinite: false,
             Accuracy: 90,
             AccuracyReductionPerTarget: 10,
             Damage: 5,
@@ -599,6 +621,7 @@ public sealed class UnitStatsProviderTests
         Assert.That(provider.GetWorldAttackStats(archmageUnit, crystal), Is.EqualTo(new UnitAttackStats(
             Source: UnitAttackSource.Weapon,
             Reach: UnitAttackReach.Any,
+            IsInfinite: false,
             Accuracy: 80,
             AccuracyReductionPerTarget: 10,
             Damage: 0,
@@ -615,6 +638,7 @@ public sealed class UnitStatsProviderTests
         Assert.That(provider.GetWorldAttackStats(mageUnit, mage.Attack), Is.EqualTo(new UnitAttackStats(
             Source: UnitAttackSource.Weapon,
             Reach: UnitAttackReach.All,
+            IsInfinite: false,
             Accuracy: 90,
             AccuracyReductionPerTarget: 0,
             Damage: 5,
@@ -651,6 +675,7 @@ public sealed class UnitStatsProviderTests
         Assert.That(provider.GetWorldAttackStats(TestHelpers.SimpleUnit(new WorldUnitId("savage"), savage), savage.Attack), Is.EqualTo(new UnitAttackStats(
             Source: UnitAttackSource.Weapon,
             Reach: UnitAttackReach.Adjacent,
+            IsInfinite: false,
             Accuracy: 80,
             AccuracyReductionPerTarget: 0,
             Damage: 100,
@@ -667,6 +692,7 @@ public sealed class UnitStatsProviderTests
         Assert.That(provider.GetWorldAttackStats(TestHelpers.SimpleUnit(new WorldUnitId("vampire"), vampire), drain), Is.EqualTo(new UnitAttackStats(
             Source: UnitAttackSource.Weapon,
             Reach: UnitAttackReach.Adjacent,
+            IsInfinite: false,
             Accuracy: 80,
             AccuracyReductionPerTarget: 0,
             Damage: 40,
@@ -697,6 +723,7 @@ public sealed class UnitStatsProviderTests
         Assert.That(provider.GetWorldAttackStats(unit, definition.Attack), Is.EqualTo(new UnitAttackStats(
             Source: UnitAttackSource.Weapon,
             Reach: UnitAttackReach.Any,
+            IsInfinite: false,
             Accuracy: 100,
             AccuracyReductionPerTarget: 0,
             Damage: 60,
@@ -713,6 +740,7 @@ public sealed class UnitStatsProviderTests
         Assert.That(provider.GetWorldAttackStats(unit, talisman), Is.EqualTo(new UnitAttackStats(
             Source: UnitAttackSource.Weapon,
             Reach: UnitAttackReach.Any,
+            IsInfinite: false,
             Accuracy: 80,
             AccuracyReductionPerTarget: 0,
             Damage: 40,
@@ -754,6 +782,7 @@ public sealed class UnitStatsProviderTests
         Assert.That(provider.GetWorldAttackStats(unit, definition.Attack), Is.EqualTo(new UnitAttackStats(
             Source: UnitAttackSource.Weapon,
             Reach: UnitAttackReach.Adjacent,
+            IsInfinite: false,
             Accuracy: 100,
             AccuracyReductionPerTarget: 0,
             Damage: 60,
@@ -770,6 +799,7 @@ public sealed class UnitStatsProviderTests
         Assert.That(provider.GetWorldAttackStats(unit, talisman), Is.EqualTo(new UnitAttackStats(
             Source: UnitAttackSource.Weapon,
             Reach: UnitAttackReach.Any,
+            IsInfinite: false,
             Accuracy: 80,
             AccuracyReductionPerTarget: 0,
             Damage: 40,
@@ -827,21 +857,24 @@ public sealed class UnitStatsProviderTests
             Regeneration: 5,
             Initiative: 50,
             ExperienceKilled: 0,
-            ExperienceNextLevel: 1000)));
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
         Assert.That(provider.GetBattleUnitStats(state, equal.Id), Is.EqualTo(new UnitStats(
             MaxHitpoints: 100,
             Armor: 10,
             Regeneration: 5,
             Initiative: 50,
             ExperienceKilled: 0,
-            ExperienceNextLevel: 1000)));
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
         Assert.That(provider.GetBattleUnitStats(state, above.Id), Is.EqualTo(new UnitStats(
             MaxHitpoints: 100,
             Armor: 12,
             Regeneration: 5,
             Initiative: 50,
             ExperienceKilled: 0,
-            ExperienceNextLevel: 1000)));
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
     }
 
     [Test]
@@ -876,14 +909,16 @@ public sealed class UnitStatsProviderTests
             Regeneration: 5,
             Initiative: 50,
             ExperienceKilled: 0,
-            ExperienceNextLevel: 1000)));
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
         Assert.That(provider.GetBattleUnitStats(state, equal.Id), Is.EqualTo(new UnitStats(
             MaxHitpoints: 200,
             Armor: 0,
             Regeneration: 5,
             Initiative: 50,
             ExperienceKilled: 0,
-            ExperienceNextLevel: 1000)));
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
     }
 
     [Test]
@@ -922,14 +957,16 @@ public sealed class UnitStatsProviderTests
             Regeneration: 5,
             Initiative: 50,
             ExperienceKilled: 0,
-            ExperienceNextLevel: 1000)));
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
         Assert.That(provider.GetBattleUnitStats(state, high.Id), Is.EqualTo(new UnitStats(
             MaxHitpoints: 100,
             Armor: 10,
             Regeneration: 5,
             Initiative: 50,
             ExperienceKilled: 0,
-            ExperienceNextLevel: 1000)));
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
     }
 
     [Test]
@@ -973,21 +1010,24 @@ public sealed class UnitStatsProviderTests
             Regeneration: 5,
             Initiative: 50,
             ExperienceKilled: 0,
-            ExperienceNextLevel: 1000)));
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
         Assert.That(provider.GetBattleUnitStats(state, healthyHigh.Id), Is.EqualTo(new UnitStats(
             MaxHitpoints: 100,
             Armor: 0,
             Regeneration: 5,
             Initiative: 50,
             ExperienceKilled: 0,
-            ExperienceNextLevel: 1000)));
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
         Assert.That(provider.GetBattleUnitStats(state, woundedHigh.Id), Is.EqualTo(new UnitStats(
             MaxHitpoints: 100,
             Armor: 10,
             Regeneration: 5,
             Initiative: 50,
             ExperienceKilled: 0,
-            ExperienceNextLevel: 1000)));
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
     }
 
     [Test]
@@ -1018,6 +1058,7 @@ public sealed class UnitStatsProviderTests
         Assert.That(provider.GetBattleAttackStats(state, wounded.Id, definition.Attack), Is.EqualTo(new UnitAttackStats(
             Source: UnitAttackSource.Weapon,
             Reach: UnitAttackReach.Any,
+            IsInfinite: false,
             Accuracy: 80,
             AccuracyReductionPerTarget: 0,
             Damage: 60,
@@ -1034,6 +1075,7 @@ public sealed class UnitStatsProviderTests
         Assert.That(provider.GetBattleAttackStats(state, healthy.Id, definition.Attack), Is.EqualTo(new UnitAttackStats(
             Source: UnitAttackSource.Weapon,
             Reach: UnitAttackReach.Any,
+            IsInfinite: false,
             Accuracy: 100,
             AccuracyReductionPerTarget: 0,
             Damage: 40,
@@ -1075,17 +1117,20 @@ public sealed class UnitStatsProviderTests
             Regeneration: 20,
             Initiative: 50,
             ExperienceKilled: 0,
-            ExperienceNextLevel: 1000)));
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
         Assert.That(provider.GetWorldUnitStats(healthy), Is.EqualTo(new UnitStats(
             MaxHitpoints: 100,
             Armor: 0,
             Regeneration: 5,
             Initiative: 50,
             ExperienceKilled: 0,
-            ExperienceNextLevel: 1000)));
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
         Assert.That(provider.GetWorldAttackStats(wounded, definition.Attack), Is.EqualTo(new UnitAttackStats(
             Source: UnitAttackSource.Weapon,
             Reach: UnitAttackReach.Any,
+            IsInfinite: false,
             Accuracy: 100,
             AccuracyReductionPerTarget: 0,
             Damage: 50,
@@ -1102,6 +1147,7 @@ public sealed class UnitStatsProviderTests
         Assert.That(provider.GetWorldAttackStats(healthy, definition.Attack), Is.EqualTo(new UnitAttackStats(
             Source: UnitAttackSource.Weapon,
             Reach: UnitAttackReach.Any,
+            IsInfinite: false,
             Accuracy: 100,
             AccuracyReductionPerTarget: 0,
             Damage: 40,
@@ -1151,14 +1197,16 @@ public sealed class UnitStatsProviderTests
             Regeneration: 5,
             Initiative: 50,
             ExperienceKilled: 0,
-            ExperienceNextLevel: 1000)));
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
         Assert.That(provider.GetBattleUnitStats(state, equal.Id), Is.EqualTo(new UnitStats(
             MaxHitpoints: 200,
             Armor: 0,
             Regeneration: 5,
             Initiative: 50,
             ExperienceKilled: 0,
-            ExperienceNextLevel: 1000)));
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
     }
 
     [Test]
@@ -1188,14 +1236,16 @@ public sealed class UnitStatsProviderTests
             Regeneration: 5,
             Initiative: 50,
             ExperienceKilled: 0,
-            ExperienceNextLevel: 1000)));
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
         Assert.That(provider.GetWorldUnitStats(equal), Is.EqualTo(new UnitStats(
             MaxHitpoints: 200,
             Armor: 0,
             Regeneration: 5,
             Initiative: 50,
             ExperienceKilled: 0,
-            ExperienceNextLevel: 1000)));
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
     }
 
     [Test]
@@ -1232,14 +1282,16 @@ public sealed class UnitStatsProviderTests
             Regeneration: 5,
             Initiative: 50,
             ExperienceKilled: 0,
-            ExperienceNextLevel: 1000)));
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
         Assert.That(provider.GetWorldUnitStats(large), Is.EqualTo(new UnitStats(
             MaxHitpoints: 100,
             Armor: 20,
             Regeneration: 5,
             Initiative: 50,
             ExperienceKilled: 0,
-            ExperienceNextLevel: 1000)));
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
     }
 
     [Test]
@@ -1276,21 +1328,24 @@ public sealed class UnitStatsProviderTests
             Regeneration: 5,
             Initiative: 50,
             ExperienceKilled: 0,
-            ExperienceNextLevel: 1000)));
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
         Assert.That(provider.GetWorldUnitStats(mage), Is.EqualTo(new UnitStats(
             MaxHitpoints: 100,
             Armor: 0,
             Regeneration: 5,
             Initiative: 50,
             ExperienceKilled: 0,
-            ExperienceNextLevel: 1000)));
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
         Assert.That(provider.GetWorldUnitStats(soldier), Is.EqualTo(new UnitStats(
             MaxHitpoints: 100,
             Armor: 0,
             Regeneration: 5,
             Initiative: 50,
             ExperienceKilled: 0,
-            ExperienceNextLevel: 1000)));
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
     }
 
     [Test]
@@ -1324,14 +1379,16 @@ public sealed class UnitStatsProviderTests
             Regeneration: 5,
             Initiative: 50,
             ExperienceKilled: 0,
-            ExperienceNextLevel: 1000)));
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
         Assert.That(provider.GetWorldUnitStats(other), Is.EqualTo(new UnitStats(
             MaxHitpoints: 100,
             Armor: 0,
             Regeneration: 5,
             Initiative: 50,
             ExperienceKilled: 0,
-            ExperienceNextLevel: 1000)));
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
     }
 
     [Test]
@@ -1365,14 +1422,16 @@ public sealed class UnitStatsProviderTests
             Regeneration: 5,
             Initiative: 50,
             ExperienceKilled: 0,
-            ExperienceNextLevel: 1000)));
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
         Assert.That(provider.GetWorldUnitStats(alone), Is.EqualTo(new UnitStats(
             MaxHitpoints: 100,
             Armor: 0,
             Regeneration: 5,
             Initiative: 50,
             ExperienceKilled: 0,
-            ExperienceNextLevel: 1000)));
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
     }
 
     [Test]

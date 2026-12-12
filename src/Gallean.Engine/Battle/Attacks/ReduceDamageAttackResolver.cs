@@ -54,7 +54,7 @@ internal sealed class ReduceDamageAttackResolver : BattleAbstractAttackResolver,
         UnitAttackDefinition attack,
         UnitAttackStats attackStats)
     {
-        BattleReduceDamageStatusEffect statusEffect = new(attackStats.ReduceDamagePercent, attack.IsInfinite);
+        BattleReduceDamageStatusEffect statusEffect = new(attackStats.ReduceDamagePercent, attackStats.IsInfinite);
 
         return [new BattleUnitEffectAppliedEvent(attackerId, targetId, statusEffect)];
     }

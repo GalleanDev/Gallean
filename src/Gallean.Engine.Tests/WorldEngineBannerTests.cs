@@ -96,7 +96,8 @@ public sealed class WorldEngineBannerTests
             Regeneration: 10,
             Initiative: 50,
             ExperienceKilled: 0,
-            ExperienceNextLevel: 1000)));
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
 
         Assert.That(context.UnitStats.GetWorldUnitStats(bannerSoldier), Is.EqualTo(new UnitStats(
             MaxHitpoints: 100,
@@ -104,7 +105,8 @@ public sealed class WorldEngineBannerTests
             Regeneration: 10,
             Initiative: 40,
             ExperienceKilled: 0,
-            ExperienceNextLevel: 1000)));
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
     }
 
     [Test]
@@ -458,7 +460,8 @@ public sealed class WorldEngineBannerTests
             Regeneration: 10,
             Initiative: 40,
             ExperienceKilled: 0,
-            ExperienceNextLevel: 1000)));
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
 
         engine.CheckCommand(
             new WorldUnequipItemCommand(stack.Id, LeaderEquipmentSlot.Banner),
@@ -710,10 +713,12 @@ public sealed class WorldEngineBannerTests
             Regeneration: 5,
             Initiative: 40,
             ExperienceKilled: 0,
-            ExperienceNextLevel: 1000)));
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
         Assert.That(context.UnitStats.GetBattleAttackStats(expectedBattleState, battleSoldier.Id, soldierDefinition.Attack), Is.EqualTo(new UnitAttackStats(
             Source: UnitAttackSource.Weapon,
             Reach: UnitAttackReach.Any,
+            IsInfinite: false,
             Accuracy: 100,
             AccuracyReductionPerTarget: 0,
             Damage: 6,
@@ -734,13 +739,15 @@ public sealed class WorldEngineBannerTests
             Regeneration: 5,
             Initiative: 30,
             ExperienceKilled: 0,
-            ExperienceNextLevel: 1000)));
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
 
         Assert.That(
             context.UnitStats.GetBattleAttackStats(expectedBattleState, battleSoldier.Id, soldierDefinition.Attack),
             Is.EqualTo(new UnitAttackStats(
                 Source: UnitAttackSource.Weapon,
                 Reach: UnitAttackReach.Any,
+                IsInfinite: false,
                 Accuracy: 100,
                 AccuracyReductionPerTarget: 0,
                 Damage: 6,

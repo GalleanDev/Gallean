@@ -33,7 +33,7 @@ internal abstract class BattleAbstractDamageOverTimeAttackResolver : BattleAbstr
     {
         int remainingTurns;
 
-        if (attack.IsInfinite)
+        if (attackStats.IsInfinite)
         {
             remainingTurns = context.Random.Next(context.Globals.DamageOverTimeMinDurationTurns, context.Globals.DamageOverTimeMaxDurationTurns + 1);
         }

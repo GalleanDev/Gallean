@@ -272,6 +272,8 @@ public sealed class MageTabViewModelTests
                 AttackSource: null,
                 AttackReach: null,
                 AttackDamageRatioPercent: null,
+                AttackIsInfinite: null,
+                AttacksTwice: null,
                 FastRetreat: false,
                 PurchaseDiscountPercent: 10,
                 LeaderAbilities: LeaderAbility.None,

@@ -50,7 +50,7 @@ internal sealed class ReduceLevelAttackResolver : BattleAbstractAttackResolver, 
                 level);
 
             int? remainingTurns;
-            if (attack.IsInfinite)
+            if (attackStats.IsInfinite)
             {
                 remainingTurns = null;
             }

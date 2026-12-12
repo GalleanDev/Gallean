@@ -54,7 +54,8 @@ internal static class UnitStatsCalculator
             definition.Regeneration + upgrade.Regeneration,
             definition.Attack.Initiative + upgrade.Initiative,
             definition.ExperienceKilled + upgrade.ExperienceKilled,
-            definition.ExperienceNextLevel + upgrade.ExperienceNextLevel);
+            definition.ExperienceNextLevel + upgrade.ExperienceNextLevel,
+            definition.AttacksTwice);
 
         stats = ApplyModifiers(stats, effects, globals);
 
@@ -196,7 +197,18 @@ internal static class UnitStatsCalculator
             ExperienceKilled = UnitStatModifierCalculator.ApplyStat(
                 experienceKilledModifiers, stats.ExperienceKilled, globals.MinExperienceKilled, int.MaxValue, modifierStacking.ExperienceKilled),
             ExperienceNextLevel = UnitStatModifierCalculator.ApplyStat(
-                experienceNextLevelModifiers, stats.ExperienceNextLevel, globals.MinExperienceNextLevel, int.MaxValue, modifierStacking.ExperienceNextLevel)
+                experienceNextLevelModifiers, stats.ExperienceNextLevel, globals.MinExperienceNextLevel, int.MaxValue, modifierStacking.ExperienceNextLevel),
+            AttacksTwice = GetAttacksTwice(stats.AttacksTwice, effects)
         };
+    }
+
+    private static bool GetAttacksTwice(bool attacksTwice, ImmutableArray<UnitModifierEffects> effects)
+    {
+        foreach (UnitModifierEffects modifierEffects in effects)
+        {
+            attacksTwice = modifierEffects.AttacksTwice ?? attacksTwice;
+        }
+
+        return attacksTwice;
     }
 }

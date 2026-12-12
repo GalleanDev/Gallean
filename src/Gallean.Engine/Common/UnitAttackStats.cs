@@ -3,6 +3,7 @@ namespace Gallean.Engine;
 public sealed record UnitAttackStats(
     UnitAttackSource Source,
     UnitAttackReach Reach,
+    bool IsInfinite,
     int Accuracy,
     int AccuracyReductionPerTarget,
     int Damage,

@@ -443,7 +443,7 @@ internal sealed record UnitDetailsViewModel(
         GlobalText description = texts.GetGlobalText(definition.DescriptionTextId);
         GlobalText attackName = texts.GetGlobalText(attackDetails.Attack.NameTextId);
         UnitAttackSourceViewModel attackSourceViewModel = UnitAttackSourceViewModel.Create(attackDetails.Stats.Source, definitions, texts);
-        UnitAttackViewModel attackViewModel = new(attackName.Text, attackSourceViewModel, definition.AttacksTwice, CreateDrain(attackDetails), CreateCriticalHit(attackDetails));
+        UnitAttackViewModel attackViewModel = new(attackName.Text, attackSourceViewModel, unitStats.AttacksTwice, CreateDrain(attackDetails), CreateCriticalHit(attackDetails));
 
         return new UnitDetailsViewModel(
             new AssetSpriteKey.UnitEventPortrait(ScenarioEventPortraitId.Unit(definitionId)) { ModId = definitions.ModId },

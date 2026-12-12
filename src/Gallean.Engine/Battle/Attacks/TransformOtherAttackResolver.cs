@@ -50,7 +50,7 @@ internal sealed class TransformOtherAttackResolver : BattleAbstractAttackResolve
             transformDefinition.Level);
 
         int? remainingTurns = null;
-        if (attack.IsInfinite)
+        if (attackStats.IsInfinite)
         {
             remainingTurns = context.Random.Next(
                 context.Globals.TransformEffectMinDurationTurns,

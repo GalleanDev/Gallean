@@ -20,7 +20,8 @@ public sealed class BattleEngineFortificationArmorTests
             Regeneration: 5,
             Initiative: 50,
             ExperienceKilled: 0,
-            ExperienceNextLevel: 1000)));
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
     }
 
     [Test]
@@ -41,7 +42,8 @@ public sealed class BattleEngineFortificationArmorTests
             Regeneration: 5,
             Initiative: 50,
             ExperienceKilled: 0,
-            ExperienceNextLevel: 1000)));
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
     }
 
     [Test]

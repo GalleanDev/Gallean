@@ -96,7 +96,8 @@ public sealed class WorldEngineGroupModifierTests
             Regeneration: 5,
             Initiative: 55,
             ExperienceKilled: 0,
-            ExperienceNextLevel: 1000)));
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
 
         Assert.That(context.UnitStats.GetWorldUnitStats(auraSoldier), Is.EqualTo(new UnitStats(
             MaxHitpoints: 100,
@@ -104,7 +105,8 @@ public sealed class WorldEngineGroupModifierTests
             Regeneration: 5,
             Initiative: 40,
             ExperienceKilled: 0,
-            ExperienceNextLevel: 1000)));
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
 
         engine.CheckCommand(
             new WorldUnequipItemCommand(stack.Id, LeaderEquipmentSlot.Artifact1),
@@ -228,7 +230,8 @@ public sealed class WorldEngineGroupModifierTests
             Regeneration: 5,
             Initiative: 50,
             ExperienceKilled: 0,
-            ExperienceNextLevel: 1000)));
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
     }
 
     [Test]

@@ -105,11 +105,13 @@ public sealed class WorldEngineBoostPotionTests
             Regeneration: 5,
             Initiative: 40,
             ExperienceKilled: 0,
-            ExperienceNextLevel: 1000)));
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
 
         Assert.That(context.UnitStats.GetWorldAttackStats(boosted, soldierDefinition.Attack), Is.EqualTo(new UnitAttackStats(
             Source: UnitAttackSource.Weapon,
             Reach: UnitAttackReach.Any,
+            IsInfinite: false,
             Accuracy: 100,
             AccuracyReductionPerTarget: 0,
             Damage: 13,
@@ -259,11 +261,13 @@ public sealed class WorldEngineBoostPotionTests
             Regeneration: 5,
             Initiative: 40,
             ExperienceKilled: 0,
-            ExperienceNextLevel: 1000)));
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
 
         Assert.That(context.UnitStats.GetWorldAttackStats(soldier, soldierDefinition.Attack), Is.EqualTo(new UnitAttackStats(
             Source: UnitAttackSource.Weapon,
             Reach: UnitAttackReach.Any,
+            IsInfinite: false,
             Accuracy: 100,
             AccuracyReductionPerTarget: 0,
             Damage: 11,

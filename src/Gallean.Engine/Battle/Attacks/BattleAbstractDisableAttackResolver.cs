@@ -28,7 +28,7 @@ internal abstract class BattleAbstractDisableAttackResolver : BattleAbstractAtta
     {
         int remainingTurns;
 
-        if (attack.IsInfinite)
+        if (attackStats.IsInfinite)
         {
             remainingTurns = context.Random.Next(context.Globals.DisableEffectMinDurationTurns, context.Globals.DisableEffectMaxDurationTurns + 1);
         }

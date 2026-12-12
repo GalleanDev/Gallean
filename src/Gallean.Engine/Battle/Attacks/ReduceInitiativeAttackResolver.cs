@@ -33,7 +33,7 @@ internal sealed class ReduceInitiativeAttackResolver : BattleAbstractAttackResol
         UnitAttackDefinition attack,
         UnitAttackStats attackStats)
     {
-        BattleReduceInitiativeStatusEffect effect = new(attackStats.ReduceInitiativePercent, attack.IsInfinite);
+        BattleReduceInitiativeStatusEffect effect = new(attackStats.ReduceInitiativePercent, attackStats.IsInfinite);
 
         return [new BattleUnitEffectAppliedEvent(attackerId, targetId, effect)];
     }

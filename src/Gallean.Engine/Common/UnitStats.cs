@@ -6,4 +6,5 @@ public sealed record UnitStats(
     int Regeneration,
     int Initiative,
     int ExperienceKilled,
-    int ExperienceNextLevel);
+    int ExperienceNextLevel,
+    bool AttacksTwice);

@@ -529,7 +529,9 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
                 effect.CriticalHitDamage,
                 effect.CriticalHitPower,
                 effect.AttackSource,
-                effect.AttackReach));
+                effect.AttackReach,
+                effect.AttackInfinite,
+                effect.AttackTwice));
         }
 
         return new UnitModifierConditionalEffects(conditions, CreateUnitModifierEffects(globalDb, items));
@@ -567,7 +569,9 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
             Db.UnitModifierItemType.ReduceLevelResistance => true,
             Db.UnitModifierItemType.AttackSource => true,
             Db.UnitModifierItemType.AttackReach => true,
-            Db.UnitModifierItemType.AttackDamageRatio => true
+            Db.UnitModifierItemType.AttackDamageRatio => true,
+            Db.UnitModifierItemType.AttackInfinite => true,
+            Db.UnitModifierItemType.AttackTwice => true
         };
     }
 
@@ -632,6 +636,8 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
             AttackSource: null,
             AttackReach: null,
             AttackDamageRatioPercent: null,
+            AttackIsInfinite: null,
+            AttacksTwice: null,
             FastRetreat: false,
             PurchaseDiscountPercent: 0,
             LeaderAbilities: LeaderAbility.None,
@@ -669,7 +675,9 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
                 Db.UnitModifierItemType.ReduceLevelResistance => effects with { ReduceLevelResistancePercent = effects.ReduceLevelResistancePercent + (item.Percent ?? 0) },
                 Db.UnitModifierItemType.AttackSource => SetAttackSource(globalDb, effects, item),
                 Db.UnitModifierItemType.AttackReach => SetAttackReach(globalDb, effects, item),
-                Db.UnitModifierItemType.AttackDamageRatio => SetAttackDamageRatio(effects, item)
+                Db.UnitModifierItemType.AttackDamageRatio => SetAttackDamageRatio(effects, item),
+                Db.UnitModifierItemType.AttackInfinite => SetAttackInfinite(effects, item),
+                Db.UnitModifierItemType.AttackTwice => SetAttackTwice(effects, item)
             };
         }
 
@@ -771,6 +779,26 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
             }
 
             return effects with { AttackDamageRatioPercent = item.Percent.Value };
+        }
+
+        static UnitModifierEffects SetAttackInfinite(UnitModifierEffects effects, Db.UnitModifierItem item)
+        {
+            if (item.AttackInfinite is null)
+            {
+                throw new InvalidDataException("Unit modifier attack infinite flag is missing.");
+            }
+
+            return effects with { AttackIsInfinite = item.AttackInfinite.Value };
+        }
+
+        static UnitModifierEffects SetAttackTwice(UnitModifierEffects effects, Db.UnitModifierItem item)
+        {
+            if (item.AttackTwice is null)
+            {
+                throw new InvalidDataException("Unit modifier attack twice flag is missing.");
+            }
+
+            return effects with { AttacksTwice = item.AttackTwice.Value };
         }
 
         static UnitModifierEffects AddClassWard(UnitModifierEffects effects, Db.UnitModifierItem item)

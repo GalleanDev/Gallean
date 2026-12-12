@@ -5,8 +5,9 @@ internal partial class BattleEngine
     BattleState IBattleEventVisitor<BattleState, BattleState>.Visit(BattleUnitAttackEvent ev, BattleState state)
     {
         UnitDefinition definition = Context.Definitions.GetUnit(state.GetUnit(ev.AttackerId).DefinitionId);
+        UnitStats stats = Context.UnitStats.GetBattleUnitStats(state, ev.AttackerId);
 
-        bool hasSecondAttack = definition.AttacksTwice && state.CurrentUnitTurn.Type switch
+        bool hasSecondAttack = stats.AttacksTwice && state.CurrentUnitTurn.Type switch
         {
             BattleUnitTurnType.Normal => true,
             BattleUnitTurnType.SecondAttack => false,

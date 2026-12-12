@@ -20,6 +20,8 @@ public static partial class Db
         [property: JsonPropertyName("CRIT_DAM")] int? CriticalHitDamage = null,
         [property: JsonPropertyName("CRIT_POWER")] int? CriticalHitPower = null,
         [property: JsonPropertyName("SOURCE")] int? AttackSource = null,
-        [property: JsonPropertyName("REACH")] int? AttackReach = null
+        [property: JsonPropertyName("REACH")] int? AttackReach = null,
+        [property: JsonPropertyName("INFINITE")] bool? AttackInfinite = null,
+        [property: JsonPropertyName("ATCK_TWICE")] bool? AttackTwice = null
     );
 }

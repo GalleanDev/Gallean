@@ -110,6 +110,16 @@ internal static class UnitModifierFormatter
             yield return Tr("Damage to other targets {0}%", modifier.Effects.AttackDamageRatioPercent.Value);
         }
 
+        if (modifier.Effects.AttackIsInfinite is not null)
+        {
+            yield return FormatAttackIsInfinite(modifier.Effects.AttackIsInfinite.Value);
+        }
+
+        if (modifier.Effects.AttacksTwice is not null)
+        {
+            yield return FormatAttacksTwice(modifier.Effects.AttacksTwice.Value);
+        }
+
         if (modifier.Effects.FastRetreat)
         {
             yield return Tr("Instant retreat");
@@ -139,6 +149,30 @@ internal static class UnitModifierFormatter
             TextSpans targets = UnitAttackFormatter.FormatTargets(reach, texts);
 
             return Tr("Targets: {0}", targets.Text);
+        }
+    }
+
+    public static string FormatAttackIsInfinite(bool isInfinite)
+    {
+        if (isInfinite)
+        {
+            return Tr("Attack effect lasts until the battle ends");
+        }
+        else
+        {
+            return Tr("Attack effect is temporary");
+        }
+    }
+
+    public static string FormatAttacksTwice(bool attacksTwice)
+    {
+        if (attacksTwice)
+        {
+            return Tr("Attacks twice");
+        }
+        else
+        {
+            return Tr("Attacks once");
         }
     }
 

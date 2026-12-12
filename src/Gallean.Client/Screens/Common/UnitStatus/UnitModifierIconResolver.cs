@@ -80,6 +80,10 @@ internal static class UnitModifierIconResolver
         {
             return IconMoniker.Damage;
         }
+        else if (modifier.Effects.AttackIsInfinite is not null || modifier.Effects.AttacksTwice is not null)
+        {
+            return IconMoniker.Damage;
+        }
         else if (HasValue(modifier.Effects.Initiative))
         {
             return IconMoniker.Initiative;

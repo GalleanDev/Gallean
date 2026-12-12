@@ -24,7 +24,8 @@ public sealed class UnitStatsCalculatorTests
             Regeneration: 5,
             Initiative: 50,
             ExperienceKilled: 0,
-            ExperienceNextLevel: 1000)));
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
     }
 
     [Test]
@@ -62,7 +63,8 @@ public sealed class UnitStatsCalculatorTests
             Regeneration: 5,
             Initiative: 50,
             ExperienceKilled: 0,
-            ExperienceNextLevel: 1000)));
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
     }
 
     [Test]
@@ -97,7 +99,8 @@ public sealed class UnitStatsCalculatorTests
             Regeneration: 5,
             Initiative: 60,
             ExperienceKilled: 0,
-            ExperienceNextLevel: 1000)));
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
     }
 
     [Test]
@@ -127,6 +130,7 @@ public sealed class UnitStatsCalculatorTests
         Assert.That(stats, Is.EqualTo(new UnitAttackStats(
             Source: UnitAttackSource.Weapon,
             Reach: UnitAttackReach.Any,
+            IsInfinite: false,
             Accuracy: 100,
             AccuracyReductionPerTarget: 0,
             Damage: 60,
@@ -168,7 +172,8 @@ public sealed class UnitStatsCalculatorTests
             Regeneration: 5,
             Initiative: 50,
             ExperienceKilled: 0,
-            ExperienceNextLevel: 1000)));
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
     }
 
     [Test]
@@ -197,7 +202,8 @@ public sealed class UnitStatsCalculatorTests
             Regeneration: 5,
             Initiative: 50,
             ExperienceKilled: 0,
-            ExperienceNextLevel: 1000)));
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
     }
 
     [Test]
@@ -223,6 +229,7 @@ public sealed class UnitStatsCalculatorTests
         Assert.That(attackStats, Is.EqualTo(new UnitAttackStats(
             Source: UnitAttackSource.Weapon,
             Reach: UnitAttackReach.Any,
+            IsInfinite: false,
             Accuracy: 100,
             AccuracyReductionPerTarget: 0,
             Damage: 300,
@@ -261,6 +268,7 @@ public sealed class UnitStatsCalculatorTests
         Assert.That(attackStats, Is.EqualTo(new UnitAttackStats(
             Source: UnitAttackSource.Weapon,
             Reach: UnitAttackReach.Any,
+            IsInfinite: false,
             Accuracy: 100,
             AccuracyReductionPerTarget: 0,
             Damage: 299,
@@ -348,7 +356,8 @@ public sealed class UnitStatsCalculatorTests
             Regeneration: 5,
             Initiative: 50,
             ExperienceKilled: 0,
-            ExperienceNextLevel: 1000)));
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
     }
 
     [Test]
@@ -377,7 +386,8 @@ public sealed class UnitStatsCalculatorTests
             Regeneration: 5,
             Initiative: 50,
             ExperienceKilled: 0,
-            ExperienceNextLevel: 1000)));
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
     }
 
     [Test]
@@ -406,7 +416,8 @@ public sealed class UnitStatsCalculatorTests
             Regeneration: 5,
             Initiative: 150,
             ExperienceKilled: 0,
-            ExperienceNextLevel: 1000)));
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
     }
 
     [Test]
@@ -435,7 +446,8 @@ public sealed class UnitStatsCalculatorTests
             Regeneration: 5,
             Initiative: 149,
             ExperienceKilled: 0,
-            ExperienceNextLevel: 1000)));
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
     }
 
     [Test]
@@ -468,11 +480,13 @@ public sealed class UnitStatsCalculatorTests
             Regeneration: 5,
             Initiative: 50,
             ExperienceKilled: 0,
-            ExperienceNextLevel: 1000)));
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
 
         Assert.That(attackStats, Is.EqualTo(new UnitAttackStats(
             UnitAttackSource.Weapon,
             UnitAttackReach.Any,
+            false,
             100,
             0,
             40,
@@ -518,11 +532,13 @@ public sealed class UnitStatsCalculatorTests
             Regeneration: 5,
             Initiative: 50,
             ExperienceKilled: 0,
-            ExperienceNextLevel: 1000)));
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
 
         Assert.That(attackStats, Is.EqualTo(new UnitAttackStats(
             UnitAttackSource.Weapon,
             UnitAttackReach.Any,
+            false,
             99,
             0,
             40,
@@ -578,6 +594,7 @@ public sealed class UnitStatsCalculatorTests
         Assert.That(attackStats, Is.EqualTo(new UnitAttackStats(
             UnitAttackSource.Weapon,
             UnitAttackReach.Any,
+            false,
             100,
             0,
             40,
@@ -619,7 +636,8 @@ public sealed class UnitStatsCalculatorTests
             Regeneration: 10,
             Initiative: 50,
             ExperienceKilled: 0,
-            ExperienceNextLevel: 1000)));
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
     }
 
     [Test]
@@ -648,7 +666,8 @@ public sealed class UnitStatsCalculatorTests
             Regeneration: 10,
             Initiative: 50,
             ExperienceKilled: 0,
-            ExperienceNextLevel: 1000)));
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
     }
 
     [Test]
@@ -692,7 +711,8 @@ public sealed class UnitStatsCalculatorTests
             Regeneration: 15,
             Initiative: 50,
             ExperienceKilled: 0,
-            ExperienceNextLevel: 1000)));
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
     }
 
     [Test]
@@ -721,7 +741,8 @@ public sealed class UnitStatsCalculatorTests
             Regeneration: 20,
             Initiative: 50,
             ExperienceKilled: 0,
-            ExperienceNextLevel: 1000)));
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
     }
 
     [Test]
@@ -768,7 +789,8 @@ public sealed class UnitStatsCalculatorTests
             Regeneration: 7,
             Initiative: 54,
             ExperienceKilled: 10,
-            ExperienceNextLevel: 1200)));
+            ExperienceNextLevel: 1200,
+            AttacksTwice: false)));
     }
 
     [Test]
@@ -938,7 +960,8 @@ public sealed class UnitStatsCalculatorTests
             Regeneration: 5,
             Initiative: 50,
             ExperienceKilled: 0,
-            ExperienceNextLevel: 1000)));
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
     }
 
     [Test]
@@ -982,7 +1005,8 @@ public sealed class UnitStatsCalculatorTests
             Regeneration: 5,
             Initiative: 50,
             ExperienceKilled: 0,
-            ExperienceNextLevel: 1000)));
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
     }
 
     [Test]
@@ -1036,6 +1060,7 @@ public sealed class UnitStatsCalculatorTests
         Assert.That(attackStats, Is.EqualTo(new UnitAttackStats(
             Source: UnitAttackSource.Weapon,
             Reach: UnitAttackReach.Any,
+            IsInfinite: false,
             Accuracy: 100,
             AccuracyReductionPerTarget: 0,
             Damage: 0,
@@ -1072,6 +1097,7 @@ public sealed class UnitStatsCalculatorTests
         Assert.That(attackStats, Is.EqualTo(new UnitAttackStats(
             Source: UnitAttackSource.Weapon,
             Reach: UnitAttackReach.Any,
+            IsInfinite: false,
             Accuracy: 100,
             AccuracyReductionPerTarget: 0,
             Damage: 40,
@@ -1114,6 +1140,7 @@ public sealed class UnitStatsCalculatorTests
         Assert.That(attackStats, Is.EqualTo(new UnitAttackStats(
             Source: UnitAttackSource.Weapon,
             Reach: UnitAttackReach.Any,
+            IsInfinite: false,
             Accuracy: 0,
             AccuracyReductionPerTarget: 0,
             Damage: 0,
@@ -1176,6 +1203,7 @@ public sealed class UnitStatsCalculatorTests
         Assert.That(attackStats, Is.EqualTo(new UnitAttackStats(
             Source: UnitAttackSource.Weapon,
             Reach: UnitAttackReach.Any,
+            IsInfinite: false,
             Accuracy: 0,
             AccuracyReductionPerTarget: 0,
             Damage: 0,
@@ -1228,6 +1256,7 @@ public sealed class UnitStatsCalculatorTests
         Assert.That(attackStats, Is.EqualTo(new UnitAttackStats(
             Source: UnitAttackSource.Weapon,
             Reach: UnitAttackReach.Any,
+            IsInfinite: false,
             Accuracy: 100,
             AccuracyReductionPerTarget: 0,
             Damage: 40,
@@ -1287,7 +1316,8 @@ public sealed class UnitStatsCalculatorTests
             Regeneration: 30,
             Initiative: 50,
             ExperienceKilled: 0,
-            ExperienceNextLevel: 1000)));
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
     }
 
     [Test]
@@ -1325,7 +1355,8 @@ public sealed class UnitStatsCalculatorTests
             Regeneration: 5,
             Initiative: 50,
             ExperienceKilled: 0,
-            ExperienceNextLevel: 1000)));
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
     }
 
     [Test]
@@ -1362,6 +1393,7 @@ public sealed class UnitStatsCalculatorTests
         Assert.That(attackStats, Is.EqualTo(new UnitAttackStats(
             Source: UnitAttackSource.Weapon,
             Reach: UnitAttackReach.Any,
+            IsInfinite: false,
             Accuracy: 100,
             AccuracyReductionPerTarget: 0,
             Damage: 60,
@@ -1448,6 +1480,7 @@ public sealed class UnitStatsCalculatorTests
         Assert.That(attackStats, Is.EqualTo(new UnitAttackStats(
             Source: UnitAttackSource.Weapon,
             Reach: UnitAttackReach.Any,
+            IsInfinite: false,
             Accuracy: 100,
             AccuracyReductionPerTarget: 0,
             Damage: 0,
@@ -1509,7 +1542,8 @@ public sealed class UnitStatsCalculatorTests
             Regeneration: 5,
             Initiative: 50,
             ExperienceKilled: 120,
-            ExperienceNextLevel: 800)));
+            ExperienceNextLevel: 800,
+            AttacksTwice: false)));
     }
 
     [Test]
@@ -1543,6 +1577,7 @@ public sealed class UnitStatsCalculatorTests
         Assert.That(attackStats, Is.EqualTo(new UnitAttackStats(
             Source: UnitAttackSource.Weapon,
             Reach: UnitAttackReach.Any,
+            IsInfinite: false,
             Accuracy: 100,
             AccuracyReductionPerTarget: 0,
             Damage: 40,
@@ -1633,6 +1668,7 @@ public sealed class UnitStatsCalculatorTests
         Assert.That(attackStats, Is.EqualTo(new UnitAttackStats(
             Source: UnitAttackSource.Weapon,
             Reach: UnitAttackReach.Any,
+            IsInfinite: false,
             Accuracy: 100,
             AccuracyReductionPerTarget: 0,
             Damage: 40,
@@ -1649,6 +1685,7 @@ public sealed class UnitStatsCalculatorTests
         Assert.That(replacedAttackStats, Is.EqualTo(new UnitAttackStats(
             Source: UnitAttackSource.Weapon,
             Reach: UnitAttackReach.Any,
+            IsInfinite: false,
             Accuracy: 100,
             AccuracyReductionPerTarget: 0,
             Damage: 40,
@@ -1665,6 +1702,7 @@ public sealed class UnitStatsCalculatorTests
         Assert.That(criticalAttackStats, Is.EqualTo(new UnitAttackStats(
             Source: UnitAttackSource.Weapon,
             Reach: UnitAttackReach.Any,
+            IsInfinite: false,
             Accuracy: 100,
             AccuracyReductionPerTarget: 0,
             Damage: 40,
@@ -1730,6 +1768,7 @@ public sealed class UnitStatsCalculatorTests
         Assert.That(attackStats, Is.EqualTo(new UnitAttackStats(
             Source: UnitAttackSource.Weapon,
             Reach: UnitAttackReach.Any,
+            IsInfinite: false,
             Accuracy: 100,
             AccuracyReductionPerTarget: 0,
             Damage: 40,
@@ -1746,6 +1785,7 @@ public sealed class UnitStatsCalculatorTests
         Assert.That(criticalAttackStats, Is.EqualTo(new UnitAttackStats(
             Source: UnitAttackSource.Weapon,
             Reach: UnitAttackReach.Any,
+            IsInfinite: false,
             Accuracy: 100,
             AccuracyReductionPerTarget: 0,
             Damage: 40,
@@ -1817,6 +1857,7 @@ public sealed class UnitStatsCalculatorTests
         Assert.That(attackStats, Is.EqualTo(new UnitAttackStats(
             Source: UnitAttackSource.Weapon,
             Reach: UnitAttackReach.Any,
+            IsInfinite: false,
             Accuracy: 100,
             AccuracyReductionPerTarget: 0,
             Damage: 40,
@@ -1833,6 +1874,7 @@ public sealed class UnitStatsCalculatorTests
         Assert.That(woundedAttackStats, Is.EqualTo(new UnitAttackStats(
             Source: UnitAttackSource.Weapon,
             Reach: UnitAttackReach.Any,
+            IsInfinite: false,
             Accuracy: 100,
             AccuracyReductionPerTarget: 0,
             Damage: 40,
@@ -1849,6 +1891,7 @@ public sealed class UnitStatsCalculatorTests
         Assert.That(woundedHealStats, Is.EqualTo(new UnitAttackStats(
             Source: UnitAttackSource.Weapon,
             Reach: UnitAttackReach.Any,
+            IsInfinite: false,
             Accuracy: 100,
             AccuracyReductionPerTarget: 0,
             Damage: 0,
@@ -1911,6 +1954,7 @@ public sealed class UnitStatsCalculatorTests
         Assert.That(fireStats, Is.EqualTo(new UnitAttackStats(
             Source: UnitAttackSource.Fire,
             Reach: UnitAttackReach.Any,
+            IsInfinite: false,
             Accuracy: 100,
             AccuracyReductionPerTarget: 0,
             Damage: 40,
@@ -1927,6 +1971,7 @@ public sealed class UnitStatsCalculatorTests
         Assert.That(waterStats, Is.EqualTo(new UnitAttackStats(
             Source: UnitAttackSource.Water,
             Reach: UnitAttackReach.Any,
+            IsInfinite: false,
             Accuracy: 100,
             AccuracyReductionPerTarget: 0,
             Damage: 40,
@@ -1984,6 +2029,7 @@ public sealed class UnitStatsCalculatorTests
         Assert.That(attackStats, Is.EqualTo(new UnitAttackStats(
             Source: UnitAttackSource.Weapon,
             Reach: UnitAttackReach.Any,
+            IsInfinite: false,
             Accuracy: 100,
             AccuracyReductionPerTarget: 0,
             Damage: 40,
@@ -2000,6 +2046,7 @@ public sealed class UnitStatsCalculatorTests
         Assert.That(woundedAttackStats, Is.EqualTo(new UnitAttackStats(
             Source: UnitAttackSource.Fire,
             Reach: UnitAttackReach.Any,
+            IsInfinite: false,
             Accuracy: 100,
             AccuracyReductionPerTarget: 0,
             Damage: 40,
@@ -2062,6 +2109,7 @@ public sealed class UnitStatsCalculatorTests
         Assert.That(attackStats, Is.EqualTo(new UnitAttackStats(
             Source: UnitAttackSource.Weapon,
             Reach: UnitAttackReach.Adjacent,
+            IsInfinite: false,
             Accuracy: 100,
             AccuracyReductionPerTarget: 0,
             Damage: 40,
@@ -2078,6 +2126,7 @@ public sealed class UnitStatsCalculatorTests
         Assert.That(woundedAttackStats, Is.EqualTo(new UnitAttackStats(
             Source: UnitAttackSource.Weapon,
             Reach: UnitAttackReach.All,
+            IsInfinite: false,
             Accuracy: 100,
             AccuracyReductionPerTarget: 0,
             Damage: 40,
@@ -2145,6 +2194,7 @@ public sealed class UnitStatsCalculatorTests
         Assert.That(attackStats, Is.EqualTo(new UnitAttackStats(
             Source: UnitAttackSource.Weapon,
             Reach: UnitAttackReach.Any,
+            IsInfinite: false,
             Accuracy: 100,
             AccuracyReductionPerTarget: 0,
             Damage: 40,
@@ -2161,6 +2211,7 @@ public sealed class UnitStatsCalculatorTests
         Assert.That(repeatStats, Is.EqualTo(new UnitAttackStats(
             Source: UnitAttackSource.Weapon,
             Reach: UnitAttackReach.Any,
+            IsInfinite: false,
             Accuracy: 100,
             AccuracyReductionPerTarget: 0,
             Damage: 40,
@@ -2177,6 +2228,7 @@ public sealed class UnitStatsCalculatorTests
         Assert.That(splitStats, Is.EqualTo(new UnitAttackStats(
             Source: UnitAttackSource.Weapon,
             Reach: UnitAttackReach.Any,
+            IsInfinite: false,
             Accuracy: 100,
             AccuracyReductionPerTarget: 0,
             Damage: 40,
@@ -2189,6 +2241,144 @@ public sealed class UnitStatsCalculatorTests
             CriticalHitDamagePercent: 0,
             CriticalHitAccuracy: 0,
             DamageRatio: new UnitAttackDamageRatio.Split(),
+            DamageShare: 1.0)));
+    }
+
+    [Test]
+    public void AttacksTwiceModifierTest()
+    {
+        UnitDefinition definition = BaseUnit();
+
+        UnitModifierDefinition twice = TestHelpers.SimpleModifier("twice") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with { AttacksTwice = true }
+        };
+        UnitModifierDefinition once = TestHelpers.SimpleModifier("once") with
+        {
+            ConditionalEffects =
+            [
+                new UnitModifierConditionalEffects(
+                    [new UnitModifierCondition.HitpointsPercent(UnitModifierCondition.ComparisonType.Less, 50)],
+                    TestHelpers.SimpleModifierEffects() with { AttacksTwice = false })
+            ]
+        };
+
+        IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()
+            .AddUnit(definition)
+            .AddUnitModifier(twice)
+            .AddUnitModifier(once)
+            .Build();
+
+        UnitStats stats = UnitStatsCalculator.GetStats(
+            definition,
+            definition.Level,
+            definition.MaxHitpoints,
+            [UnitModifier.Permanent(twice.Id), UnitModifier.Permanent(once.Id)],
+            definitions,
+            new GlobalVariables());
+        UnitStats woundedStats = UnitStatsCalculator.GetStats(
+            definition,
+            definition.Level,
+            40,
+            [UnitModifier.Permanent(twice.Id), UnitModifier.Permanent(once.Id)],
+            definitions,
+            new GlobalVariables());
+
+        Assert.That(stats, Is.EqualTo(new UnitStats(
+            MaxHitpoints: 100,
+            Armor: 10,
+            Regeneration: 5,
+            Initiative: 50,
+            ExperienceKilled: 0,
+            ExperienceNextLevel: 1000,
+            AttacksTwice: true)));
+        Assert.That(woundedStats, Is.EqualTo(new UnitStats(
+            MaxHitpoints: 100,
+            Armor: 10,
+            Regeneration: 5,
+            Initiative: 50,
+            ExperienceKilled: 0,
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
+    }
+
+    [Test]
+    public void AttackIsInfiniteModifierTest()
+    {
+        UnitDefinition definition = BaseUnit();
+
+        UnitModifierDefinition infinite = TestHelpers.SimpleModifier("infinite") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with { AttackIsInfinite = true }
+        };
+        UnitModifierDefinition temporary = TestHelpers.SimpleModifier("temporary") with
+        {
+            ConditionalEffects =
+            [
+                new UnitModifierConditionalEffects(
+                    [new UnitModifierCondition.HitpointsPercent(UnitModifierCondition.ComparisonType.Less, 50)],
+                    TestHelpers.SimpleModifierEffects() with { AttackIsInfinite = false })
+            ]
+        };
+
+        IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()
+            .AddUnit(definition)
+            .AddUnitModifier(infinite)
+            .AddUnitModifier(temporary)
+            .Build();
+
+        UnitAttackStats attackStats = UnitAttackStatsCalculator.CalculateForUnit(
+            definition,
+            definition.Attack,
+            definition.Level,
+            definition.MaxHitpoints,
+            [UnitModifier.Permanent(infinite.Id), UnitModifier.Permanent(temporary.Id)],
+            LeaderAbility.None,
+            definitions,
+            new GlobalVariables());
+        UnitAttackStats woundedAttackStats = UnitAttackStatsCalculator.CalculateForUnit(
+            definition,
+            definition.Attack,
+            definition.Level,
+            40,
+            [UnitModifier.Permanent(infinite.Id), UnitModifier.Permanent(temporary.Id)],
+            LeaderAbility.None,
+            definitions,
+            new GlobalVariables());
+
+        Assert.That(attackStats, Is.EqualTo(new UnitAttackStats(
+            Source: UnitAttackSource.Weapon,
+            Reach: UnitAttackReach.Any,
+            IsInfinite: true,
+            Accuracy: 100,
+            AccuracyReductionPerTarget: 0,
+            Damage: 40,
+            MaxDamage: 300,
+            Heal: 0,
+            DrainPercent: 0,
+            IncreaseDamagePercent: 0,
+            ReduceDamagePercent: 0,
+            ReduceInitiativePercent: 0,
+            CriticalHitDamagePercent: 0,
+            CriticalHitAccuracy: 0,
+            DamageRatio: new UnitAttackDamageRatio.Additional(100),
+            DamageShare: 1.0)));
+        Assert.That(woundedAttackStats, Is.EqualTo(new UnitAttackStats(
+            Source: UnitAttackSource.Weapon,
+            Reach: UnitAttackReach.Any,
+            IsInfinite: false,
+            Accuracy: 100,
+            AccuracyReductionPerTarget: 0,
+            Damage: 40,
+            MaxDamage: 300,
+            Heal: 0,
+            DrainPercent: 0,
+            IncreaseDamagePercent: 0,
+            ReduceDamagePercent: 0,
+            ReduceInitiativePercent: 0,
+            CriticalHitDamagePercent: 0,
+            CriticalHitAccuracy: 0,
+            DamageRatio: new UnitAttackDamageRatio.Additional(100),
             DamageShare: 1.0)));
     }
 }

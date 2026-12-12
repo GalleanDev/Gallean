@@ -30,7 +30,7 @@ internal sealed class IncreaseDamageAttackResolver : BattleAbstractAttackResolve
         UnitAttackDefinition attack,
         UnitAttackStats attackStats)
     {
-        BattleIncreaseDamageStatusEffect statusEffect = new(attackStats.IncreaseDamagePercent, attack.IsInfinite);
+        BattleIncreaseDamageStatusEffect statusEffect = new(attackStats.IncreaseDamagePercent, attackStats.IsInfinite);
 
         return [new BattleUnitEffectAppliedEvent(attackerId, targetId, statusEffect)];
     }

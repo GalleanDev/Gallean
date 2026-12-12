@@ -188,6 +188,7 @@ public sealed class BattleEngineDefendTests
             Regeneration: 5,
             Initiative: 50,
             ExperienceKilled: 0,
-            ExperienceNextLevel: 1000)));
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
     }
 }

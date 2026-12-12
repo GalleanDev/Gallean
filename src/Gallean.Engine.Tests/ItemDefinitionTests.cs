@@ -31,7 +31,8 @@ public sealed class ItemDefinitionTests
             Regeneration: 5,
             Initiative: 50,
             ExperienceKilled: 60,
-            ExperienceNextLevel: 150);
+            ExperienceNextLevel: 150,
+            AttacksTwice: false);
 
         UnitStats expectedEquipped = expectedBare with { Initiative = 62 };
 
@@ -40,6 +41,7 @@ public sealed class ItemDefinitionTests
         Assert.That(statsProvider.GetWorldAttackStats(bareLeader, leaderDefinition.Attack), Is.EqualTo(new UnitAttackStats(
             Source: UnitAttackSource.Weapon,
             Reach: UnitAttackReach.Adjacent,
+            IsInfinite: false,
             Accuracy: 80,
             AccuracyReductionPerTarget: 0,
             Damage: 50,
@@ -56,6 +58,7 @@ public sealed class ItemDefinitionTests
         Assert.That(statsProvider.GetWorldAttackStats(equippedLeader, leaderDefinition.Attack), Is.EqualTo(new UnitAttackStats(
             Source: UnitAttackSource.Weapon,
             Reach: UnitAttackReach.Adjacent,
+            IsInfinite: false,
             Accuracy: 80,
             AccuracyReductionPerTarget: 0,
             Damage: 70,
@@ -91,6 +94,7 @@ public sealed class ItemDefinitionTests
         Assert.That(statsProvider.GetBattleAttackStats(battleState, battleLeader.Id, leaderDefinition.Attack), Is.EqualTo(new UnitAttackStats(
             Source: UnitAttackSource.Weapon,
             Reach: UnitAttackReach.Adjacent,
+            IsInfinite: false,
             Accuracy: 80,
             AccuracyReductionPerTarget: 0,
             Damage: 70,
@@ -125,7 +129,8 @@ public sealed class ItemDefinitionTests
             Regeneration: 5,
             Initiative: 50,
             ExperienceKilled: 60,
-            ExperienceNextLevel: 150);
+            ExperienceNextLevel: 150,
+            AttacksTwice: false);
 
         Assert.That(statsProvider.GetWorldUnitStats(bareLeader), Is.EqualTo(expectedStats));
         Assert.That(statsProvider.GetWorldUnitStats(equippedLeader), Is.EqualTo(expectedStats));
@@ -151,6 +156,7 @@ public sealed class ItemDefinitionTests
         Assert.That(statsProvider.GetBattleAttackStats(battleState, bareBattleLeader.Id, leaderDefinition.Attack), Is.EqualTo(new UnitAttackStats(
             UnitAttackSource.Weapon,
             UnitAttackReach.Adjacent,
+            false,
             80,
             0,
             50,
@@ -167,6 +173,7 @@ public sealed class ItemDefinitionTests
         Assert.That(statsProvider.GetBattleAttackStats(battleState, equippedBattleLeader.Id, leaderDefinition.Attack), Is.EqualTo(new UnitAttackStats(
             UnitAttackSource.Weapon,
             UnitAttackReach.Adjacent,
+            false,
             80,
             0,
             50,
@@ -258,6 +265,8 @@ public sealed class ItemDefinitionTests
                 AttackSource: null,
                 AttackReach: null,
                 AttackDamageRatioPercent: null,
+                AttackIsInfinite: null,
+                AttacksTwice: null,
                 FastRetreat: false,
                 PurchaseDiscountPercent: 0,
                 LeaderAbilities: LeaderAbility.None,
@@ -306,6 +315,8 @@ public sealed class ItemDefinitionTests
                 AttackSource: null,
                 AttackReach: null,
                 AttackDamageRatioPercent: null,
+                AttackIsInfinite: null,
+                AttacksTwice: null,
                 FastRetreat: false,
                 PurchaseDiscountPercent: 0,
                 LeaderAbilities: LeaderAbility.None,
@@ -355,6 +366,8 @@ public sealed class ItemDefinitionTests
                 AttackSource: null,
                 AttackReach: null,
                 AttackDamageRatioPercent: null,
+                AttackIsInfinite: null,
+                AttacksTwice: null,
                 FastRetreat: false,
                 PurchaseDiscountPercent: 0,
                 LeaderAbilities: LeaderAbility.None,

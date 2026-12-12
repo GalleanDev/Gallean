@@ -254,6 +254,8 @@ internal static class UnitPermanentModifierBuilder
                 AttackSource = null,
                 AttackReach = null,
                 AttackDamageRatioPercent = null,
+                AttackIsInfinite = null,
+                AttacksTwice = null,
                 FastRetreat = false,
                 PurchaseDiscountPercent = 0,
                 LeaderAbilities = LeaderAbility.None,
