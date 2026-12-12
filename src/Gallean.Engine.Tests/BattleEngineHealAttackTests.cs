@@ -378,4 +378,57 @@ public sealed class BattleEngineHealAttackTests
                 CurrentRound = BattleRound.Normal(1)
             }));
     }
+
+    [Test]
+    public void AttackConversionTest()
+    {
+        UnitDefinition fighterDefinition = TestHelpers.SimpleUnitDefinition("fighter", maxHitpoints: 100, initiative: 60, damage: 30);
+        UnitDefinition allyDefinition = TestHelpers.SimpleUnitDefinition("ally", maxHitpoints: 100, initiative: 20, damage: 5);
+        UnitDefinition defenderDefinition = TestHelpers.SimpleUnitDefinition("defender", maxHitpoints: 100, initiative: 40, damage: 5);
+        UnitModifierDefinition modifier = TestHelpers.SimpleModifier("modifier") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with { AttackConversion = UnitAttackConversionType.Heal }
+        };
+
+        BattleUnit fighter = TestHelpers.SimpleBattleUnit(new BattleUnitId(0), null, fighterDefinition.Id, BattleSide.Attacker, hitpoints: 100) with
+        {
+            Modifiers = [UnitModifier.Permanent(modifier.Id)]
+        };
+        BattleUnit ally = TestHelpers.SimpleBattleUnit(new BattleUnitId(1), null, allyDefinition.Id, BattleSide.Attacker, hitpoints: 50);
+        BattleUnit defender = TestHelpers.SimpleBattleUnit(new BattleUnitId(2), null, defenderDefinition.Id, BattleSide.Defender, hitpoints: 100);
+
+        BattleEngine engine = new TestBattleEngineBuilder()
+            .WithDefinition(fighterDefinition)
+            .WithDefinition(allyDefinition)
+            .WithDefinition(defenderDefinition)
+            .WithDefinition(modifier)
+            .WithAttacker(fighter, GridPosition.FrontBottom)
+            .WithAttacker(ally, GridPosition.BackBottom)
+            .WithDefender(defender, GridPosition.FrontBottom)
+            .Build();
+
+        engine.CheckCommand(new BattleAttackCommand(fighter.Id, new BattleAttackUnitTarget(ally.Id)), [
+            new BattleUnitAttackEvent(fighter.Id, new BattleAttackUnitTarget(ally.Id), [new UnitAttackDefinitionId("fighter")]),
+            new BattleUnitAttackedEvent(fighter.Id, ally.Id, new UnitAttackDefinitionId("fighter")),
+            new BattleUnitAttackHitEvent(fighter.Id, ally.Id, new UnitAttackDefinitionId("fighter"), 0),
+            new BattleUnitHealedEvent(ally.Id, 80),
+            new BattleUnitTurnEndingEvent(fighter.Id),
+            new BattleUnitTurnEndedEvent(fighter.Id),
+            new BattleUnitTurnStartedEvent(new BattleUnitTurn(defender.Id, BattleUnitTurnType.Normal))
+        ]);
+
+        Assert.That(engine.State, Is.EqualTo(
+            engine.State with
+            {
+                AttackerGrid = new UnitGrid<BattleUnit>.Builder()
+                    .Place(fighter, GridPosition.FrontBottom, false)
+                    .Place(ally with { Hitpoints = 80 }, GridPosition.BackBottom, false)
+                    .Build(),
+                DefenderGrid = new UnitGrid<BattleUnit>.Builder()
+                    .Place(defender, GridPosition.FrontBottom, false)
+                    .Build(),
+                CurrentUnitTurn = new BattleUnitTurn(defender.Id, BattleUnitTurnType.Normal),
+                CurrentRound = BattleRound.Normal(1)
+            }));
+    }
 }

@@ -554,7 +554,8 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
                 effect.AttackInfinite,
                 effect.AttackTwice,
                 effect.AttackClass,
-                effect.AttackId));
+                effect.AttackId,
+                effect.AttackConversion));
         }
 
         return new UnitModifierConditionalEffects(conditions, CreateUnitModifierEffects(globalDb, items), conditionalEffects.IsSecondaryAttack);
@@ -605,7 +606,8 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
             Db.UnitModifierItemType.AttackWoundChancePick => true,
             Db.UnitModifierItemType.SummonLevel => true,
             Db.UnitModifierItemType.WeakenSpellResistance => false,
-            Db.UnitModifierItemType.Attack => true
+            Db.UnitModifierItemType.Attack => true,
+            Db.UnitModifierItemType.AttackConversion => true
         };
     }
 
@@ -654,7 +656,8 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
             Db.UnitModifierItemType.AttackWoundChancePick => false,
             Db.UnitModifierItemType.SummonLevel => false,
             Db.UnitModifierItemType.WeakenSpellResistance => false,
-            Db.UnitModifierItemType.Attack => true
+            Db.UnitModifierItemType.Attack => true,
+            Db.UnitModifierItemType.AttackConversion => false
         };
     }
 
@@ -719,6 +722,7 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
             ReduceLevelCount: 0,
             ReduceLevelResistancePercent: 0,
             AttackId: null,
+            AttackConversion: null,
             AttackSource: null,
             AttackReach: null,
             AttackDamageRatioPercent: null,
@@ -782,7 +786,8 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
                 Db.UnitModifierItemType.AttackWoundChancePick => effects with { AttackWoundChancePickPercent = effects.AttackWoundChancePickPercent + (item.Percent ?? 0) },
                 Db.UnitModifierItemType.SummonLevel => effects with { SummonLevelBonus = effects.SummonLevelBonus + (item.Number ?? 0) },
                 Db.UnitModifierItemType.WeakenSpellResistance => effects with { WeakenSpellResistancePercent = effects.WeakenSpellResistancePercent + (item.Percent ?? 0) },
-                Db.UnitModifierItemType.Attack => SetAttack(globalDb, effects, item)
+                Db.UnitModifierItemType.Attack => SetAttack(globalDb, effects, item),
+                Db.UnitModifierItemType.AttackConversion => SetAttackConversion(effects, item)
             };
         }
 
@@ -867,6 +872,25 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
             }
 
             return effects with { AttackId = new UnitAttackDefinitionId(item.AttackId.Value) };
+        }
+
+        static UnitModifierEffects SetAttackConversion(UnitModifierEffects effects, Db.UnitModifierItem item)
+        {
+            if (item.AttackConversion is null)
+            {
+                throw new InvalidDataException("Unit modifier attack conversion is missing.");
+            }
+
+            UnitAttackConversionType conversion = item.AttackConversion.Value switch
+            {
+                Db.AttackConversionType.Damage => UnitAttackConversionType.Damage,
+                Db.AttackConversionType.DrainLife => UnitAttackConversionType.DrainLife,
+                Db.AttackConversionType.DrainLifeOverflow => UnitAttackConversionType.DrainLifeOverflow,
+                Db.AttackConversionType.Heal => UnitAttackConversionType.Heal,
+                Db.AttackConversionType.Curse => UnitAttackConversionType.Curse
+            };
+
+            return effects with { AttackConversion = conversion };
         }
 
         static UnitModifierEffects SetAttackSource(GlobalDatabase globalDb, UnitModifierEffects effects, Db.UnitModifierItem item)

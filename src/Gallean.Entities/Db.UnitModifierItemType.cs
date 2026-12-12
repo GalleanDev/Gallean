@@ -45,6 +45,7 @@ public static partial class Db
         AttackWoundChancePick = 39,
         MaxCriticalHitDamage = 40,
         Attack = 41,
-        Negotiate = 42
+        Negotiate = 42,
+        AttackConversion = 43
     }
 }

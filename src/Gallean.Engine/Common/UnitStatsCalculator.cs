@@ -52,9 +52,19 @@ internal static class UnitStatsCalculator
         ImmutableArray<UnitModifierEffects> secondaryAttackEffects =
             UnitModifierCalculator.GetSecondaryAttackEffects(modifiers, definition, level, hitpoints, definitions, globals);
 
-        return new UnitAttacks(
+        UnitAttacks attacks = new(
             GetAttack(definition, effects, definitions),
             GetSecondaryAttack(definition, secondaryAttackEffects, definitions));
+
+        foreach (UnitModifierEffects modifierEffects in effects)
+        {
+            if (modifierEffects.AttackConversion is { } conversion)
+            {
+                attacks = UnitAttacksCalculator.Convert(attacks, conversion, definition, level, hitpoints, definitions, globals);
+            }
+        }
+
+        return attacks;
     }
 
     private static UnitAttackDefinition GetAttack(

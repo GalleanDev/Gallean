@@ -1932,4 +1932,386 @@ public sealed class UnitStatsProviderTests
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
             DamageShare: 1.0)));
     }
+
+    [Test]
+    public void DamageConversionTest()
+    {
+        UnitAttackDefinition heal = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("heal"), initiative: 50, damage: 0, accuracy: 100, reach: UnitAttackReach.Any) with
+        {
+            Type = UnitAttackType.Heal,
+            Source = UnitAttackSource.Life,
+            Heal = 40
+        };
+        UnitAttackDefinition cure = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("cure"), initiative: 50, damage: 0, accuracy: 100, reach: UnitAttackReach.Any) with
+        {
+            Type = UnitAttackType.Cure,
+            Source = UnitAttackSource.Life
+        };
+        UnitAttackDefinition paralyze = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("paralyze"), initiative: 50, damage: 0, accuracy: 60, reach: UnitAttackReach.Any) with
+        {
+            Type = UnitAttackType.Paralyze,
+            Source = UnitAttackSource.Mind
+        };
+        UnitAttackDefinition poison = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("poison"), initiative: 50, damage: 10, accuracy: 60, reach: UnitAttackReach.Any) with
+        {
+            Type = UnitAttackType.Poison,
+            Source = UnitAttackSource.Death
+        };
+        UnitDefinition healerDefinition = TestHelpers.SimpleUnitDefinition("healer", maxHitpoints: 100, initiative: 50, damage: 0) with
+        {
+            Attack = heal,
+            SecondaryAttack = cure
+        };
+        UnitDefinition paralyzerDefinition = TestHelpers.SimpleUnitDefinition("paralyzer", maxHitpoints: 100, initiative: 50, damage: 0) with
+        {
+            Attack = paralyze
+        };
+        UnitDefinition fighterDefinition = TestHelpers.SimpleUnitDefinition("fighter", maxHitpoints: 100, initiative: 50, damage: 40) with
+        {
+            SecondaryAttack = poison
+        };
+        UnitDynamicUpgradeDefinition dynamicUpgrade = new(
+            healerDefinition.Id,
+            UpgradeChangeLevel: 10,
+            LowLevelUpgrade: UnitDynamicUpgrade.Empty with { Damage = 7, Heal = 5, Accuracy = 1 },
+            HighLevelUpgrade: UnitDynamicUpgrade.Empty);
+        UnitModifierDefinition modifier = TestHelpers.SimpleModifier("modifier") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                AttackConversion = UnitAttackConversionType.Damage,
+                Damage = new UnitStatModifier(0, 50)
+            }
+        };
+        IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()
+            .AddUnit(healerDefinition)
+            .AddUnit(paralyzerDefinition)
+            .AddUnit(fighterDefinition)
+            .AddUnitDynamicUpgrade(dynamicUpgrade)
+            .AddUnitModifier(modifier)
+            .Build();
+        GlobalVariables globals = new();
+
+        BattleUnit healer = new(new BattleUnitId(0), null, healerDefinition.Id, BattleSide.Defender, 100, 0, 0, 3, [UnitModifier.Permanent(modifier.Id)], [], null, [], null, false);
+        BattleUnit paralyzer = new(new BattleUnitId(1), null, paralyzerDefinition.Id, BattleSide.Defender, 100, 0, 0, 1, [UnitModifier.Permanent(modifier.Id)], [], null, [], null, false);
+        BattleUnit fighter = new(new BattleUnitId(2), null, fighterDefinition.Id, BattleSide.Defender, 100, 0, 0, 1, [UnitModifier.Permanent(modifier.Id)], [], null, [], null, false);
+        BattleState state = new BattleStateBuilder(definitions)
+            .Add(healer, GridPosition.FrontBottom)
+            .Add(paralyzer, GridPosition.FrontCenter)
+            .Add(fighter, GridPosition.FrontTop)
+            .Build(BattleModifiers.None, TestHelpers.SimpleBattleInfo());
+
+        UnitStatsProvider provider = new(definitions, globals, GameScenarioProvider.Empty.Definition);
+
+        UnitAttackDefinition healDamage = heal with
+        {
+            Type = UnitAttackType.Damage,
+            Accuracy = 82,
+            Damage = 50,
+            Heal = 0
+        };
+
+        Assert.That(provider.GetBattleUnitAttacks(state, healer.Id), Is.EqualTo(new UnitAttacks(
+            healDamage,
+            cure with
+            {
+                Type = UnitAttackType.Damage,
+                Accuracy = 82,
+                Damage = 14,
+                DamageRatio = new UnitAttackDamageRatio.Split()
+            })));
+        Assert.That(provider.GetBattleUnitAttacks(state, paralyzer.Id), Is.EqualTo(new UnitAttacks(
+            paralyze with
+            {
+                Type = UnitAttackType.Damage,
+                Accuracy = 80,
+                Damage = 36,
+                DamageRatio = new UnitAttackDamageRatio.Split()
+            },
+            null)));
+        Assert.That(provider.GetBattleUnitAttacks(state, fighter.Id), Is.EqualTo(new UnitAttacks(fighterDefinition.Attack, poison)));
+        Assert.That(provider.GetBattleAttackStats(state, healer.Id, healDamage), Is.EqualTo(new UnitAttackStats(
+            Source: UnitAttackSource.Life,
+            Reach: UnitAttackReach.Any,
+            IsInfinite: false,
+            Accuracy: 82,
+            AccuracyReductionPerTarget: 0,
+            Damage: 75,
+            MaxDamage: 300,
+            Heal: 0,
+            DrainPercent: 0,
+            IncreaseDamagePercent: 0,
+            ReduceDamagePercent: 0,
+            ReduceInitiativePercent: 0,
+            CriticalHitDamagePercent: 0,
+            CriticalHitAccuracy: 0,
+            CriticalHitDamage: 0,
+            DamageRatio: new UnitAttackDamageRatio.Additional(100),
+            DamageShare: 1.0)));
+    }
+
+    [Test]
+    public void DrainLifeConversionTest()
+    {
+        UnitAttackDefinition poison = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("poison"), initiative: 50, damage: 10, accuracy: 60, reach: UnitAttackReach.Any) with
+        {
+            Type = UnitAttackType.Poison,
+            Source = UnitAttackSource.Death
+        };
+        UnitDefinition fighterDefinition = TestHelpers.SimpleUnitDefinition("fighter", maxHitpoints: 100, initiative: 50, damage: 40) with
+        {
+            SecondaryAttack = poison
+        };
+        UnitDefinition vampireDefinition = TestHelpers.SimpleUnitDefinition("vampire", maxHitpoints: 100, initiative: 50, damage: 30) with
+        {
+            Attack = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("vampire"), initiative: 50, damage: 30, accuracy: 100, reach: UnitAttackReach.Any) with
+            {
+                Type = UnitAttackType.DrainLife,
+                Source = UnitAttackSource.Death
+            }
+        };
+        UnitModifierDefinition drainLife = TestHelpers.SimpleModifier("drainLife") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with { AttackConversion = UnitAttackConversionType.DrainLife }
+        };
+        UnitModifierDefinition drainLifeOverflow = TestHelpers.SimpleModifier("drainLifeOverflow") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with { AttackConversion = UnitAttackConversionType.DrainLifeOverflow }
+        };
+        IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()
+            .AddUnit(fighterDefinition)
+            .AddUnit(vampireDefinition)
+            .AddUnitModifier(drainLife)
+            .AddUnitModifier(drainLifeOverflow)
+            .Build();
+        GlobalVariables globals = new();
+
+        BattleUnit fighter = new(new BattleUnitId(0), null, fighterDefinition.Id, BattleSide.Defender, 100, 0, 0, 1, [UnitModifier.Permanent(drainLife.Id)], [], null, [], null, false);
+        BattleUnit vampire = new(new BattleUnitId(1), null, vampireDefinition.Id, BattleSide.Defender, 100, 0, 0, 1, [UnitModifier.Permanent(drainLife.Id)], [], null, [], null, false);
+        BattleUnit thaumaturge = new(new BattleUnitId(2), null, vampireDefinition.Id, BattleSide.Defender, 100, 0, 0, 1, [UnitModifier.Permanent(drainLife.Id), UnitModifier.Permanent(drainLifeOverflow.Id)], [], null, [], null, false);
+        BattleState state = new BattleStateBuilder(definitions)
+            .Add(fighter, GridPosition.FrontBottom)
+            .Add(vampire, GridPosition.FrontCenter)
+            .Add(thaumaturge, GridPosition.FrontTop)
+            .Build(BattleModifiers.None, TestHelpers.SimpleBattleInfo());
+
+        UnitStatsProvider provider = new(definitions, globals, GameScenarioProvider.Empty.Definition);
+
+        UnitAttackDefinition fighterDrainLife = fighterDefinition.Attack with { Type = UnitAttackType.DrainLife };
+
+        Assert.That(provider.GetBattleUnitAttacks(state, fighter.Id), Is.EqualTo(new UnitAttacks(
+            fighterDrainLife,
+            poison with { Type = UnitAttackType.DrainLife })));
+        Assert.That(provider.GetBattleUnitAttacks(state, vampire.Id), Is.EqualTo(new UnitAttacks(vampireDefinition.Attack, null)));
+        Assert.That(provider.GetBattleUnitAttacks(state, thaumaturge.Id), Is.EqualTo(new UnitAttacks(
+            vampireDefinition.Attack with { Type = UnitAttackType.DrainLifeOverflow },
+            null)));
+        Assert.That(provider.GetBattleAttackStats(state, fighter.Id, fighterDrainLife), Is.EqualTo(new UnitAttackStats(
+            Source: UnitAttackSource.Weapon,
+            Reach: UnitAttackReach.Any,
+            IsInfinite: false,
+            Accuracy: 100,
+            AccuracyReductionPerTarget: 0,
+            Damage: 40,
+            MaxDamage: 300,
+            Heal: 0,
+            DrainPercent: 50,
+            IncreaseDamagePercent: 0,
+            ReduceDamagePercent: 0,
+            ReduceInitiativePercent: 0,
+            CriticalHitDamagePercent: 0,
+            CriticalHitAccuracy: 0,
+            CriticalHitDamage: 0,
+            DamageRatio: new UnitAttackDamageRatio.Additional(100),
+            DamageShare: 1.0)));
+    }
+
+    [Test]
+    public void HealConversionTest()
+    {
+        UnitAttackDefinition paralyze = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("paralyze"), initiative: 50, damage: 0, accuracy: 70, reach: UnitAttackReach.Any) with
+        {
+            Type = UnitAttackType.Paralyze,
+            Source = UnitAttackSource.Mind
+        };
+        UnitAttackDefinition increaseDamage = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("increaseDamage"), initiative: 50, damage: 0, accuracy: 100, reach: UnitAttackReach.Any) with
+        {
+            Type = UnitAttackType.IncreaseDamage,
+            Source = UnitAttackSource.Life,
+            Level = 1
+        };
+        UnitAttackDefinition heal = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("heal"), initiative: 50, damage: 0, accuracy: 100, reach: UnitAttackReach.Any) with
+        {
+            Type = UnitAttackType.Heal,
+            Source = UnitAttackSource.Life,
+            Heal = 40
+        };
+        UnitDefinition fighterDefinition = TestHelpers.SimpleUnitDefinition("fighter", maxHitpoints: 100, initiative: 50, damage: 40) with
+        {
+            Attack = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("fighter"), initiative: 50, damage: 40, accuracy: 80, reach: UnitAttackReach.Any),
+            SecondaryAttack = paralyze
+        };
+        UnitDefinition supporterDefinition = TestHelpers.SimpleUnitDefinition("supporter", maxHitpoints: 100, initiative: 50, damage: 0) with
+        {
+            Attack = increaseDamage
+        };
+        UnitDefinition healerDefinition = TestHelpers.SimpleUnitDefinition("healer", maxHitpoints: 100, initiative: 50, damage: 0) with
+        {
+            Attack = heal,
+            SecondaryAttack = increaseDamage
+        };
+        UnitModifierDefinition modifier = TestHelpers.SimpleModifier("modifier") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with { AttackConversion = UnitAttackConversionType.Heal }
+        };
+        IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()
+            .AddUnit(fighterDefinition)
+            .AddUnit(supporterDefinition)
+            .AddUnit(healerDefinition)
+            .AddUnitModifier(modifier)
+            .Build();
+        GlobalVariables globals = new();
+
+        BattleUnit fighter = new(new BattleUnitId(0), null, fighterDefinition.Id, BattleSide.Defender, 100, 0, 0, 1, [UnitModifier.Permanent(modifier.Id)], [], null, [], null, false);
+        BattleUnit supporter = new(new BattleUnitId(1), null, supporterDefinition.Id, BattleSide.Defender, 100, 0, 0, 1, [UnitModifier.Permanent(modifier.Id)], [], null, [], null, false);
+        BattleUnit healer = new(new BattleUnitId(2), null, healerDefinition.Id, BattleSide.Defender, 100, 0, 0, 1, [UnitModifier.Permanent(modifier.Id)], [], null, [], null, false);
+        BattleState state = new BattleStateBuilder(definitions)
+            .Add(fighter, GridPosition.FrontBottom)
+            .Add(supporter, GridPosition.FrontCenter)
+            .Add(healer, GridPosition.FrontTop)
+            .Build(BattleModifiers.None, TestHelpers.SimpleBattleInfo());
+
+        UnitStatsProvider provider = new(definitions, globals, GameScenarioProvider.Empty.Definition);
+
+        Assert.That(provider.GetBattleUnitAttacks(state, fighter.Id), Is.EqualTo(new UnitAttacks(
+            fighterDefinition.Attack with
+            {
+                Type = UnitAttackType.Heal,
+                Source = UnitAttackSource.Life,
+                Accuracy = 100,
+                Damage = 0,
+                Heal = 32
+            },
+            paralyze with
+            {
+                Type = UnitAttackType.Heal,
+                Source = UnitAttackSource.Life,
+                Accuracy = 100,
+                Heal = 6
+            })));
+        Assert.That(provider.GetBattleUnitAttacks(state, supporter.Id), Is.EqualTo(new UnitAttacks(
+            increaseDamage with
+            {
+                Type = UnitAttackType.Heal,
+                Accuracy = 100,
+                Heal = 45
+            },
+            null)));
+        Assert.That(provider.GetBattleUnitAttacks(state, healer.Id), Is.EqualTo(new UnitAttacks(heal, increaseDamage)));
+    }
+
+    [Test]
+    public void CurseConversionTest()
+    {
+        UnitAttackDefinition heal = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("heal"), initiative: 50, damage: 0, accuracy: 100, reach: UnitAttackReach.Any) with
+        {
+            Type = UnitAttackType.Heal,
+            Source = UnitAttackSource.Life,
+            Heal = 40
+        };
+        UnitAttackDefinition cure = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("cure"), initiative: 50, damage: 0, accuracy: 100, reach: UnitAttackReach.Any) with
+        {
+            Type = UnitAttackType.Cure,
+            Source = UnitAttackSource.Life
+        };
+        UnitAttackDefinition increaseDamage = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("increaseDamage"), initiative: 50, damage: 0, accuracy: 90, reach: UnitAttackReach.Any) with
+        {
+            Type = UnitAttackType.IncreaseDamage,
+            Source = UnitAttackSource.Life,
+            Level = 3
+        };
+        UnitAttackDefinition giveAdditionalAttack = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("giveAdditionalAttack"), initiative: 50, damage: 0, accuracy: 100, reach: UnitAttackReach.Any) with
+        {
+            Type = UnitAttackType.GiveAdditionalAttack,
+            Source = UnitAttackSource.Life
+        };
+        UnitAttackDefinition summon = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("summon"), initiative: 50, damage: 0, accuracy: 100, reach: UnitAttackReach.Any) with
+        {
+            Type = UnitAttackType.Summon
+        };
+        UnitDefinition healerDefinition = TestHelpers.SimpleUnitDefinition("healer", maxHitpoints: 100, initiative: 50, damage: 0) with
+        {
+            Attack = heal,
+            SecondaryAttack = cure
+        };
+        UnitDefinition supporterDefinition = TestHelpers.SimpleUnitDefinition("supporter", maxHitpoints: 100, initiative: 50, damage: 0) with
+        {
+            Attack = increaseDamage
+        };
+        UnitDefinition granterDefinition = TestHelpers.SimpleUnitDefinition("granter", maxHitpoints: 100, initiative: 50, damage: 0) with
+        {
+            Attack = giveAdditionalAttack,
+            SecondaryAttack = cure
+        };
+        UnitDefinition summonerDefinition = TestHelpers.SimpleUnitDefinition("summoner", maxHitpoints: 100, initiative: 50, damage: 0) with
+        {
+            Attack = summon,
+            SecondaryAttack = heal
+        };
+        UnitModifierDefinition modifier = TestHelpers.SimpleModifier("modifier") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with { AttackConversion = UnitAttackConversionType.Curse }
+        };
+        IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()
+            .AddUnit(healerDefinition)
+            .AddUnit(supporterDefinition)
+            .AddUnit(granterDefinition)
+            .AddUnit(summonerDefinition)
+            .AddUnitModifier(modifier)
+            .Build();
+        GlobalVariables globals = new();
+
+        BattleUnit healer = new(new BattleUnitId(0), null, healerDefinition.Id, BattleSide.Defender, 100, 0, 0, 1, [UnitModifier.Permanent(modifier.Id)], [], null, [], null, false);
+        BattleUnit supporter = new(new BattleUnitId(1), null, supporterDefinition.Id, BattleSide.Defender, 100, 0, 0, 1, [UnitModifier.Permanent(modifier.Id)], [], null, [], null, false);
+        BattleUnit granter = new(new BattleUnitId(2), null, granterDefinition.Id, BattleSide.Defender, 100, 0, 0, 1, [UnitModifier.Permanent(modifier.Id)], [], null, [], null, false);
+        BattleUnit summoner = new(new BattleUnitId(3), null, summonerDefinition.Id, BattleSide.Defender, 100, 0, 0, 1, [UnitModifier.Permanent(modifier.Id)], [], null, [], null, false);
+        BattleState state = new BattleStateBuilder(definitions)
+            .Add(healer, GridPosition.FrontBottom)
+            .Add(supporter, GridPosition.FrontCenter)
+            .Add(granter, GridPosition.FrontTop)
+            .Add(summoner, GridPosition.BackBottom)
+            .Build(BattleModifiers.None, TestHelpers.SimpleBattleInfo());
+
+        UnitStatsProvider provider = new(definitions, globals, GameScenarioProvider.Empty.Definition);
+
+        Assert.That(provider.GetBattleUnitAttacks(state, healer.Id), Is.EqualTo(new UnitAttacks(
+            heal with
+            {
+                Type = UnitAttackType.ReduceLevel,
+                Accuracy = 55,
+                Heal = 0
+            },
+            cure with
+            {
+                Type = UnitAttackType.ReduceInitiative,
+                Accuracy = 70,
+                Level = 1
+            })));
+        Assert.That(provider.GetBattleUnitAttacks(state, supporter.Id), Is.EqualTo(new UnitAttacks(
+            increaseDamage with
+            {
+                Type = UnitAttackType.ReduceDamage,
+                Accuracy = 59,
+                Level = 2
+            },
+            null)));
+        Assert.That(provider.GetBattleUnitAttacks(state, granter.Id), Is.EqualTo(new UnitAttacks(
+            giveAdditionalAttack with
+            {
+                Type = UnitAttackType.Paralyze,
+                Accuracy = 80
+            },
+            null)));
+        Assert.That(provider.GetBattleUnitAttacks(state, summoner.Id), Is.EqualTo(new UnitAttacks(summon, heal)));
+    }
 }

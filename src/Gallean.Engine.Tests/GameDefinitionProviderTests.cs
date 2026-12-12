@@ -497,6 +497,7 @@ public sealed class GameDefinitionProviderTests
                 ReduceLevelCount: 0,
                 ReduceLevelResistancePercent: 0,
                 AttackId: null,
+                AttackConversion: null,
                 AttackSource: null,
                 AttackReach: null,
                 AttackDamageRatioPercent: null,
@@ -545,6 +546,7 @@ public sealed class GameDefinitionProviderTests
                 ReduceLevelCount: 0,
                 ReduceLevelResistancePercent: 0,
                 AttackId: null,
+                AttackConversion: null,
                 AttackSource: null,
                 AttackReach: null,
                 AttackDamageRatioPercent: null,
@@ -593,6 +595,7 @@ public sealed class GameDefinitionProviderTests
                 ReduceLevelCount: 0,
                 ReduceLevelResistancePercent: 0,
                 AttackId: null,
+                AttackConversion: null,
                 AttackSource: null,
                 AttackReach: null,
                 AttackDamageRatioPercent: null,
@@ -647,6 +650,7 @@ public sealed class GameDefinitionProviderTests
                 ReduceLevelCount: 0,
                 ReduceLevelResistancePercent: 0,
                 AttackId: null,
+                AttackConversion: null,
                 AttackSource: null,
                 AttackReach: null,
                 AttackDamageRatioPercent: null,
@@ -695,6 +699,7 @@ public sealed class GameDefinitionProviderTests
                 ReduceLevelCount: 0,
                 ReduceLevelResistancePercent: 0,
                 AttackId: null,
+                AttackConversion: null,
                 AttackSource: null,
                 AttackReach: null,
                 AttackDamageRatioPercent: null,
@@ -743,6 +748,7 @@ public sealed class GameDefinitionProviderTests
                 ReduceLevelCount: 0,
                 ReduceLevelResistancePercent: 0,
                 AttackId: null,
+                AttackConversion: null,
                 AttackSource: null,
                 AttackReach: null,
                 AttackDamageRatioPercent: null,
@@ -791,6 +797,7 @@ public sealed class GameDefinitionProviderTests
                 ReduceLevelCount: 0,
                 ReduceLevelResistancePercent: 0,
                 AttackId: null,
+                AttackConversion: null,
                 AttackSource: null,
                 AttackReach: null,
                 AttackDamageRatioPercent: null,
@@ -839,6 +846,7 @@ public sealed class GameDefinitionProviderTests
                 ReduceLevelCount: 0,
                 ReduceLevelResistancePercent: 0,
                 AttackId: null,
+                AttackConversion: null,
                 AttackSource: null,
                 AttackReach: null,
                 AttackDamageRatioPercent: null,
@@ -887,6 +895,7 @@ public sealed class GameDefinitionProviderTests
                 ReduceLevelCount: 0,
                 ReduceLevelResistancePercent: 0,
                 AttackId: null,
+                AttackConversion: null,
                 AttackSource: null,
                 AttackReach: null,
                 AttackDamageRatioPercent: null,
@@ -935,6 +944,7 @@ public sealed class GameDefinitionProviderTests
                 ReduceLevelCount: 0,
                 ReduceLevelResistancePercent: 0,
                 AttackId: null,
+                AttackConversion: null,
                 AttackSource: null,
                 AttackReach: null,
                 AttackDamageRatioPercent: null,
@@ -983,6 +993,7 @@ public sealed class GameDefinitionProviderTests
                 ReduceLevelCount: 0,
                 ReduceLevelResistancePercent: 0,
                 AttackId: null,
+                AttackConversion: null,
                 AttackSource: null,
                 AttackReach: null,
                 AttackDamageRatioPercent: null,
@@ -1031,6 +1042,7 @@ public sealed class GameDefinitionProviderTests
                 ReduceLevelCount: 0,
                 ReduceLevelResistancePercent: 0,
                 AttackId: null,
+                AttackConversion: null,
                 AttackSource: null,
                 AttackReach: null,
                 AttackDamageRatioPercent: null,
@@ -1079,6 +1091,7 @@ public sealed class GameDefinitionProviderTests
                 ReduceLevelCount: 0,
                 ReduceLevelResistancePercent: 0,
                 AttackId: null,
+                AttackConversion: null,
                 AttackSource: null,
                 AttackReach: null,
                 AttackDamageRatioPercent: null,
@@ -1127,6 +1140,7 @@ public sealed class GameDefinitionProviderTests
                 ReduceLevelCount: 0,
                 ReduceLevelResistancePercent: 0,
                 AttackId: null,
+                AttackConversion: null,
                 AttackSource: null,
                 AttackReach: null,
                 AttackDamageRatioPercent: null,
@@ -1181,6 +1195,7 @@ public sealed class GameDefinitionProviderTests
                 ReduceLevelCount: 0,
                 ReduceLevelResistancePercent: 0,
                 AttackId: null,
+                AttackConversion: null,
                 AttackSource: null,
                 AttackReach: null,
                 AttackDamageRatioPercent: null,
@@ -1235,6 +1250,7 @@ public sealed class GameDefinitionProviderTests
                 ReduceLevelCount: 0,
                 ReduceLevelResistancePercent: 0,
                 AttackId: null,
+                AttackConversion: null,
                 AttackSource: null,
                 AttackReach: null,
                 AttackDamageRatioPercent: null,
@@ -1289,6 +1305,7 @@ public sealed class GameDefinitionProviderTests
                 ReduceLevelCount: 0,
                 ReduceLevelResistancePercent: 0,
                 AttackId: null,
+                AttackConversion: null,
                 AttackSource: null,
                 AttackReach: null,
                 AttackDamageRatioPercent: null,
@@ -1337,6 +1354,7 @@ public sealed class GameDefinitionProviderTests
                 ReduceLevelCount: 0,
                 ReduceLevelResistancePercent: 0,
                 AttackId: null,
+                AttackConversion: null,
                 AttackSource: null,
                 AttackReach: null,
                 AttackDamageRatioPercent: null,
@@ -1385,6 +1403,7 @@ public sealed class GameDefinitionProviderTests
                 ReduceLevelCount: 0,
                 ReduceLevelResistancePercent: 0,
                 AttackId: null,
+                AttackConversion: null,
                 AttackSource: null,
                 AttackReach: null,
                 AttackDamageRatioPercent: null,
@@ -2046,6 +2065,7 @@ public sealed class GameDefinitionProviderTests
                 ReduceLevelCount: 0,
                 ReduceLevelResistancePercent: 0,
                 AttackId: null,
+                AttackConversion: null,
                 AttackSource: null,
                 AttackReach: null,
                 AttackDamageRatioPercent: null,
@@ -2909,6 +2929,7 @@ public sealed class GameDefinitionProviderTests
                 ReduceLevelCount: 1,
                 ReduceLevelResistancePercent: 50,
                 AttackId: null,
+                AttackConversion: null,
                 AttackSource: UnitAttackSource.Fire,
                 AttackReach: UnitAttackReach.Adjacent,
                 AttackDamageRatioPercent: 50,
@@ -2950,6 +2971,7 @@ public sealed class GameDefinitionProviderTests
                 ReduceLevelCount: 0,
                 ReduceLevelResistancePercent: 0,
                 AttackId: null,
+                AttackConversion: null,
                 AttackSource: null,
                 AttackReach: null,
                 AttackDamageRatioPercent: null,
@@ -2995,6 +3017,7 @@ public sealed class GameDefinitionProviderTests
                 ReduceLevelCount: 0,
                 ReduceLevelResistancePercent: 0,
                 AttackId: null,
+                AttackConversion: null,
                 AttackSource: null,
                 AttackReach: null,
                 AttackDamageRatioPercent: null,
@@ -3733,6 +3756,7 @@ public sealed class GameDefinitionProviderTests
                 ReduceLevelCount: 0,
                 ReduceLevelResistancePercent: 0,
                 AttackId: null,
+                AttackConversion: null,
                 AttackSource: null,
                 AttackReach: null,
                 AttackDamageRatioPercent: null,
@@ -3968,6 +3992,7 @@ public sealed class GameDefinitionProviderTests
                 ReduceLevelCount: 0,
                 ReduceLevelResistancePercent: 0,
                 AttackId: null,
+                AttackConversion: null,
                 AttackSource: null,
                 AttackReach: null,
                 AttackDamageRatioPercent: null,
@@ -3988,5 +4013,60 @@ public sealed class GameDefinitionProviderTests
             ConditionalEffects: [],
             GroupModifiers: [],
             WorldModifiers: [])));
+    }
+
+    [Test]
+    public void UnitModifierAttackConversionTest()
+    {
+        GlobalDatabase commonDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
+
+        List<Db.UnitModifierConditionalEffects> conditionalEffects =
+        [
+            new(new Db.Id("G000UM9036"), [], [new Db.UnitModifierConditionalEffect(Db.UnitModifierItemType.AttackConversion, AttackConversion: Db.AttackConversionType.Damage)]),
+            new(new Db.Id("G000UM9036"), [], [new Db.UnitModifierConditionalEffect(Db.UnitModifierItemType.AttackConversion, AttackConversion: Db.AttackConversionType.DrainLife)]),
+            new(new Db.Id("G000UM9036"), [], [new Db.UnitModifierConditionalEffect(Db.UnitModifierItemType.AttackConversion, AttackConversion: Db.AttackConversionType.DrainLifeOverflow)]),
+            new(new Db.Id("G000UM9036"), [], [new Db.UnitModifierConditionalEffect(Db.UnitModifierItemType.AttackConversion, AttackConversion: Db.AttackConversionType.Heal)]),
+            new(new Db.Id("G000UM9036"), [], [new Db.UnitModifierConditionalEffect(Db.UnitModifierItemType.AttackConversion, AttackConversion: Db.AttackConversionType.Curse)])
+        ];
+
+        GlobalDatabase globalDb = commonDb with
+        {
+            UnitModifierConditionalEffects = conditionalEffects,
+            UnitModifierConditionalEffectsByBelongsToId = conditionalEffects.ToLookup(entry => entry.BelongsToId)
+        };
+
+        GameDefinitionProvider provider = new(globalDb, modId: null);
+        UnitModifierDefinition modifier = provider.GetUnitModifier(new UnitModifierDefinitionId("G000UM9036"));
+
+        Assert.That(
+            modifier.ConditionalEffects.Select(entry => entry.Effects.AttackConversion),
+            Is.EqualTo([
+                UnitAttackConversionType.Damage,
+                UnitAttackConversionType.DrainLife,
+                UnitAttackConversionType.DrainLifeOverflow,
+                UnitAttackConversionType.Heal,
+                UnitAttackConversionType.Curse
+            ]));
+    }
+
+    [Test]
+    public void MissingUnitModifierAttackConversionTest()
+    {
+        GlobalDatabase commonDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
+
+        List<Db.UnitModifierConditionalEffects> conditionalEffects =
+        [
+            new(new Db.Id("G000UM9036"), [], [new Db.UnitModifierConditionalEffect(Db.UnitModifierItemType.AttackConversion)])
+        ];
+
+        GlobalDatabase globalDb = commonDb with
+        {
+            UnitModifierConditionalEffects = conditionalEffects,
+            UnitModifierConditionalEffectsByBelongsToId = conditionalEffects.ToLookup(entry => entry.BelongsToId)
+        };
+
+        Assert.That(
+            () => new GameDefinitionProvider(globalDb, modId: null),
+            Throws.InstanceOf<InvalidDataException>().With.Message.EqualTo("Unit modifier attack conversion is missing."));
     }
 }

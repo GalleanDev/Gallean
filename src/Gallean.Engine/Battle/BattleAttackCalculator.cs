@@ -205,7 +205,8 @@ internal static partial class BattleAttackCalculator
     {
         BattleUnitId targetId = step.TargetIds[step.TargetIndex];
         ImmutableArray<BattleUnitId> nextTargetIds = step.NextTargetIds;
-        UnitAttackDefinition attack = context.Definitions.GetAttack(step.AttackIds[0]);
+        UnitAttacks attackerAttacks = context.UnitStats.GetBattleUnitAttacks(state, step.AttackerId);
+        UnitAttackDefinition attack = GetAttack(context, attackerAttacks, step.AttackIds[0]);
         UnitAttackStats attackStats = context.UnitStats.GetBattleAttackStats(state, step.AttackerId, attack);
         BattleUnit attacker = state.GetUnit(step.AttackerId);
         BattleAttackResult attackResult;
@@ -342,6 +343,22 @@ internal static partial class BattleAttackCalculator
         }
 
         return share;
+    }
+
+    private static UnitAttackDefinition GetAttack(IEngineContext context, UnitAttacks attackerAttacks, UnitAttackDefinitionId attackId)
+    {
+        if (attackerAttacks.Attack.Id == attackId)
+        {
+            return attackerAttacks.Attack;
+        }
+        else if (attackerAttacks.SecondaryAttack is not null && attackerAttacks.SecondaryAttack.Id == attackId)
+        {
+            return attackerAttacks.SecondaryAttack;
+        }
+        else
+        {
+            return context.Definitions.GetAttack(attackId);
+        }
     }
 
     private static ImmutableArray<UnitAttackDefinition> GetAttacks(

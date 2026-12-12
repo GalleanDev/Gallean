@@ -26,9 +26,9 @@ internal static class UnitDynamicUpgradeCalculator
         int level,
         IGameDefinitionProvider definitions)
     {
-        if (attack.Id == definition.Attack.Id ||
+        if (attack == definition.Attack ||
             attack.Id == definition.Attack.AlternativeAttackId ||
-            attack.Id == definition.SecondaryAttack?.Id)
+            attack == definition.SecondaryAttack)
         {
             return Calculate(definition, level, definitions);
         }

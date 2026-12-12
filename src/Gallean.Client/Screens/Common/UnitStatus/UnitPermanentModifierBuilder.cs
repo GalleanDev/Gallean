@@ -254,6 +254,7 @@ internal static class UnitPermanentModifierBuilder
                 ReduceLevelCount = 0,
                 ReduceLevelResistancePercent = 0,
                 AttackId = null,
+                AttackConversion = null,
                 AttackSource = null,
                 AttackReach = null,
                 AttackDamageRatioPercent = null,
