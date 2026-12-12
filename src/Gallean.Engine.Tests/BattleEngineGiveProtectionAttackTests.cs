@@ -21,7 +21,7 @@ public sealed class BattleEngineGiveProtectionAttackTests
 
     private static UnitModifierDefinition WardModifier(string id, UnitWard ward)
     {
-        return TestHelpers.SimpleModifier(id) with { Wards = [ward] };
+        return TestHelpers.SimpleModifier(id) with { Effects = TestHelpers.SimpleModifierEffects() with { Wards = [ward] } };
     }
 
     [Test]

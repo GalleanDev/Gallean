@@ -394,9 +394,101 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
             .Distinct()
             .Single();
 
-        UnitModifierDefinition modifier = new(
-            id,
-            descriptionTextId,
+        UnitModifierEffects effects = CreateUnitModifierEffects(globalDb, items);
+        ImmutableArray<UnitModifierConditionalEffects>.Builder conditionalEffects = ImmutableArray.CreateBuilder<UnitModifierConditionalEffects>();
+
+        foreach (Db.UnitModifierConditionalEffects entry in globalDb.UnitModifierConditionalEffectsByBelongsToId[globalModifierId])
+        {
+            conditionalEffects.Add(CreateUnitModifierConditionalEffects(globalDb, entry, descriptionTextId));
+        }
+
+        return new UnitModifierDefinition(id, descriptionTextId, effects, conditionalEffects.ToImmutable());
+    }
+
+    private static UnitModifierConditionalEffects CreateUnitModifierConditionalEffects(
+        GlobalDatabase globalDb,
+        Db.UnitModifierConditionalEffects conditionalEffects,
+        GlobalTextId descriptionTextId)
+    {
+        ImmutableArray<UnitModifierCondition> conditions = [.. conditionalEffects.Conditions.Select(ConvertUnitModifierCondition)];
+        List<Db.UnitModifierItem> items = [];
+
+        foreach (Db.UnitModifierConditionalEffect effect in conditionalEffects.Effects)
+        {
+            if (!IsUnitModifierConditionalEffect(effect.Type))
+            {
+                throw new InvalidDataException($"Unit modifier conditional effect '{effect.Type}' is not supported.");
+            }
+
+            if (effect.Type is Db.UnitModifierItemType.Hitpoints && conditions.Any(condition => condition is UnitModifierCondition.HitpointsPercent))
+            {
+                throw new InvalidDataException("Unit modifier conditional effect is invalid.");
+            }
+
+            items.Add(new Db.UnitModifierItem(
+                conditionalEffects.BelongsToId,
+                descriptionTextId.Value,
+                effect.Type,
+                effect.Percent,
+                effect.Number,
+                Ability: null,
+                Immunity: null,
+                ImmunityType: null,
+                Move: null));
+        }
+
+        return new UnitModifierConditionalEffects(conditions, CreateUnitModifierEffects(globalDb, items));
+    }
+
+    private static bool IsUnitModifierConditionalEffect(Db.UnitModifierItemType type)
+    {
+        return type switch
+        {
+            Db.UnitModifierItemType.Hitpoints => true,
+            Db.UnitModifierItemType.Armor => true,
+            Db.UnitModifierItemType.Initiative => true,
+            Db.UnitModifierItemType.QuantityDamage => true,
+            Db.UnitModifierItemType.Power => true,
+            Db.UnitModifierItemType.Regeneration => true,
+            Db.UnitModifierItemType.AttackDrain => true,
+            Db.UnitModifierItemType.MoveAbility => false,
+            Db.UnitModifierItemType.QuantityTarget => false,
+            Db.UnitModifierItemType.VisionRadius => false,
+            Db.UnitModifierItemType.Leadership => false,
+            Db.UnitModifierItemType.MoveAllowance => false,
+            Db.UnitModifierItemType.LeaderAbility => false,
+            Db.UnitModifierItemType.Immunity => false,
+            Db.UnitModifierItemType.ImmunityClass => false,
+            Db.UnitModifierItemType.FastRetreat => false,
+            Db.UnitModifierItemType.LowerCost => false
+        };
+    }
+
+    private static UnitModifierCondition ConvertUnitModifierCondition(Db.UnitModifierCondition condition)
+    {
+        UnitModifierCondition.ComparisonType comparison = ConvertUnitModifierComparisonType(condition.Comparison);
+
+        return condition.Type switch
+        {
+            Db.UnitModifierConditionType.HitpointsPercent => new UnitModifierCondition.HitpointsPercent(comparison, condition.Value),
+            Db.UnitModifierConditionType.Level => new UnitModifierCondition.Level(comparison, condition.Value)
+        };
+    }
+
+    private static UnitModifierCondition.ComparisonType ConvertUnitModifierComparisonType(Db.UnitModifierComparisonType type)
+    {
+        return type switch
+        {
+            Db.UnitModifierComparisonType.Less => UnitModifierCondition.ComparisonType.Less,
+            Db.UnitModifierComparisonType.LessOrEqual => UnitModifierCondition.ComparisonType.LessOrEqual,
+            Db.UnitModifierComparisonType.Greater => UnitModifierCondition.ComparisonType.Greater,
+            Db.UnitModifierComparisonType.GreaterOrEqual => UnitModifierCondition.ComparisonType.GreaterOrEqual
+        };
+    }
+
+    private static UnitModifierEffects CreateUnitModifierEffects(GlobalDatabase globalDb, IReadOnlyList<Db.UnitModifierItem> items)
+    {
+        UnitModifierEffects effects = new(
             MoveAbility: UnitMoveAbility.None,
             MaxMovement: default,
             Leadership: default,
@@ -415,42 +507,42 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
 
         foreach (Db.UnitModifierItem item in items)
         {
-            modifier = item.Type switch
+            effects = item.Type switch
             {
-                Db.UnitModifierItemType.MoveAbility => ApplyMovement(modifier, item.Move),
-                Db.UnitModifierItemType.Hitpoints => modifier with { Hitpoints = AddHitpoints(modifier.Hitpoints, item) },
-                Db.UnitModifierItemType.Armor => modifier with { Armor = AddStat(modifier.Armor, item) },
-                Db.UnitModifierItemType.Initiative => modifier with { Initiative = AddStat(modifier.Initiative, item) },
-                Db.UnitModifierItemType.QuantityDamage => modifier with { Damage = AddStat(modifier.Damage, item) },
-                Db.UnitModifierItemType.Power => modifier with { Accuracy = AddStat(modifier.Accuracy, item) },
-                Db.UnitModifierItemType.QuantityTarget => modifier,
-                Db.UnitModifierItemType.VisionRadius => modifier with { VisionRadius = AddStat(modifier.VisionRadius, item) },
-                Db.UnitModifierItemType.Leadership => modifier with { Leadership = AddStat(modifier.Leadership, item) },
-                Db.UnitModifierItemType.MoveAllowance => modifier with { MaxMovement = AddStat(modifier.MaxMovement, item) },
-                Db.UnitModifierItemType.LeaderAbility => AddLeaderAbility(modifier, item),
-                Db.UnitModifierItemType.Immunity => AddSourceWard(globalDb, modifier, item),
-                Db.UnitModifierItemType.Regeneration => modifier with { RegenerationPercent = item.Percent ?? 0 },
-                Db.UnitModifierItemType.ImmunityClass => AddClassWard(modifier, item),
-                Db.UnitModifierItemType.AttackDrain => modifier with { DrainPercent = modifier.DrainPercent + (item.Percent ?? 0) },
-                Db.UnitModifierItemType.FastRetreat => modifier with { FastRetreat = true },
-                Db.UnitModifierItemType.LowerCost => AddPurchaseDiscount(modifier, item)
+                Db.UnitModifierItemType.MoveAbility => ApplyMovement(effects, item.Move),
+                Db.UnitModifierItemType.Hitpoints => effects with { Hitpoints = AddHitpoints(effects.Hitpoints, item) },
+                Db.UnitModifierItemType.Armor => effects with { Armor = AddStat(effects.Armor, item) },
+                Db.UnitModifierItemType.Initiative => effects with { Initiative = AddStat(effects.Initiative, item) },
+                Db.UnitModifierItemType.QuantityDamage => effects with { Damage = AddStat(effects.Damage, item) },
+                Db.UnitModifierItemType.Power => effects with { Accuracy = AddStat(effects.Accuracy, item) },
+                Db.UnitModifierItemType.QuantityTarget => effects,
+                Db.UnitModifierItemType.VisionRadius => effects with { VisionRadius = AddStat(effects.VisionRadius, item) },
+                Db.UnitModifierItemType.Leadership => effects with { Leadership = AddStat(effects.Leadership, item) },
+                Db.UnitModifierItemType.MoveAllowance => effects with { MaxMovement = AddStat(effects.MaxMovement, item) },
+                Db.UnitModifierItemType.LeaderAbility => AddLeaderAbility(effects, item),
+                Db.UnitModifierItemType.Immunity => AddSourceWard(globalDb, effects, item),
+                Db.UnitModifierItemType.Regeneration => effects with { RegenerationPercent = item.Percent ?? 0 },
+                Db.UnitModifierItemType.ImmunityClass => AddClassWard(effects, item),
+                Db.UnitModifierItemType.AttackDrain => effects with { DrainPercent = effects.DrainPercent + (item.Percent ?? 0) },
+                Db.UnitModifierItemType.FastRetreat => effects with { FastRetreat = true },
+                Db.UnitModifierItemType.LowerCost => AddPurchaseDiscount(effects, item)
             };
         }
 
-        return modifier;
+        return effects;
 
-        static UnitModifierDefinition ApplyMovement(UnitModifierDefinition modifier, Db.GroundType? move)
+        static UnitModifierEffects ApplyMovement(UnitModifierEffects effects, Db.GroundType? move)
         {
             if (move is not null)
             {
-                return modifier with
+                return effects with
                 {
-                    MoveAbility = modifier.MoveAbility | ConvertMoveAbility(move.Value)
+                    MoveAbility = effects.MoveAbility | ConvertMoveAbility(move.Value)
                 };
             }
             else
             {
-                return modifier;
+                return effects;
             }
         }
 
@@ -477,20 +569,20 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
             }
         }
 
-        static UnitModifierDefinition AddLeaderAbility(UnitModifierDefinition modifier, Db.UnitModifierItem item)
+        static UnitModifierEffects AddLeaderAbility(UnitModifierEffects effects, Db.UnitModifierItem item)
         {
             if (item.Ability is null)
             {
                 throw new InvalidDataException("Unit modifier leader ability is incomplete.");
             }
 
-            return modifier with
+            return effects with
             {
-                LeaderAbilities = modifier.LeaderAbilities | ConvertLeaderAbility(item.Ability.Value)
+                LeaderAbilities = effects.LeaderAbilities | ConvertLeaderAbility(item.Ability.Value)
             };
         }
 
-        static UnitModifierDefinition AddSourceWard(GlobalDatabase globalDb, UnitModifierDefinition modifier, Db.UnitModifierItem item)
+        static UnitModifierEffects AddSourceWard(GlobalDatabase globalDb, UnitModifierEffects effects, Db.UnitModifierItem item)
         {
             if (item.Immunity is null || item.ImmunityType is null)
             {
@@ -502,10 +594,10 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
                 new UnitAttackSource(source.Id),
                 ConvertWardCategory(item.ImmunityType.Value));
 
-            return modifier with { Wards = modifier.Wards.Add(ward) };
+            return effects with { Wards = effects.Wards.Add(ward) };
         }
 
-        static UnitModifierDefinition AddClassWard(UnitModifierDefinition modifier, Db.UnitModifierItem item)
+        static UnitModifierEffects AddClassWard(UnitModifierEffects effects, Db.UnitModifierItem item)
         {
             if (item.ImmunityClass is null || item.ImmunityClassType is null)
             {
@@ -516,19 +608,19 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
                 ConvertAttackType(item.ImmunityClass.Value),
                 ConvertWardCategory(item.ImmunityClassType.Value));
 
-            return modifier with { Wards = modifier.Wards.Add(ward) };
+            return effects with { Wards = effects.Wards.Add(ward) };
         }
 
-        static UnitModifierDefinition AddPurchaseDiscount(UnitModifierDefinition modifier, Db.UnitModifierItem item)
+        static UnitModifierEffects AddPurchaseDiscount(UnitModifierEffects effects, Db.UnitModifierItem item)
         {
             if (item.Percent is null)
             {
                 throw new InvalidDataException("Unit modifier lower cost is incomplete.");
             }
 
-            return modifier with
+            return effects with
             {
-                PurchaseDiscountPercent = modifier.PurchaseDiscountPercent + item.Percent.Value
+                PurchaseDiscountPercent = effects.PurchaseDiscountPercent + item.Percent.Value
             };
         }
     }

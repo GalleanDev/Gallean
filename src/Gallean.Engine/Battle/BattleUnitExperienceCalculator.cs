@@ -65,7 +65,7 @@ internal static class BattleUnitExperienceCalculator
 
     private static int GetExperienceNextLevel(IEngineContext context, UnitDefinition definition, int level)
     {
-        UnitStats stats = UnitStatsCalculator.GetStats(definition, level, [], context.Definitions, context.Globals);
+        UnitStats stats = UnitStatsCalculator.GetBaseStats(definition, level, context.Definitions, context.Globals);
 
         return stats.ExperienceNextLevel;
     }

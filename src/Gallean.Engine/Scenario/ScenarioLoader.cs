@@ -1915,12 +1915,12 @@ public static class ScenarioLoader
         stack = stack with { Units = units };
 
         (WorldUnit leader, _, UnitDefinition leaderDefinition) = stack.GetLeader(definitions);
-        UnitStats leaderStats = UnitStatsCalculator.GetStats(leaderDefinition, leader.Level, leader.Modifiers, definitions, globals);
+        int leaderMaxHitpoints = UnitStatsCalculator.GetMaxHitpoints(leaderDefinition, leader.Level, leader.Modifiers, definitions, globals);
         int movementPoints = UnitStatsCalculator.GetMaxMovementPoints(leaderDefinition, leader.Level, leader.Modifiers, definitions, globals);
 
         stack = stack with
         {
-            Units = units.Replace(leader, leader with { Hitpoints = leaderStats.MaxHitpoints }),
+            Units = units.Replace(leader, leader with { Hitpoints = leaderMaxHitpoints }),
             MovementPoints = movementPoints,
             Inventory = stack.Inventory.AddRange(stack.Equipment.Items.Values).AddRange(scenarioLeader.Inventory.Items),
             Equipment = scenarioLeader.Equipment,
@@ -1959,12 +1959,12 @@ public static class ScenarioLoader
 
         if (leader.Level < level)
         {
-            UnitStats leaderStats = UnitStatsCalculator.GetStats(leaderDefinition, level, leader.Modifiers, definitions, globals);
+            int leaderMaxHitpoints = UnitStatsCalculator.GetMaxHitpoints(leaderDefinition, level, leader.Modifiers, definitions, globals);
             int upgrades = Math.Min(level, globals.MaxLeaderAbilities) - Math.Min(leader.Level, globals.MaxLeaderAbilities);
 
             stack = stack with
             {
-                Units = stack.Units.Replace(leader, leader with { Hitpoints = leaderStats.MaxHitpoints, Experience = 0, Level = level }),
+                Units = stack.Units.Replace(leader, leader with { Hitpoints = leaderMaxHitpoints, Experience = 0, Level = level }),
                 PendingLeaderUpgrades = stack.PendingLeaderUpgrades + upgrades
             };
 
@@ -2105,7 +2105,7 @@ public static class ScenarioLoader
                 {
                     ImmutableArray<UnitModifier> modifiers = LoadStackTemplateUnitModifiers(modifiersByPosition[position], definitions);
                     int level = unitLevels[unitIndex];
-                    int hitpoints = UnitStatsCalculator.GetStats(definition, level, modifiers, definitions, globals).MaxHitpoints;
+                    int hitpoints = UnitStatsCalculator.GetMaxHitpoints(definition, level, modifiers, definitions, globals);
                     UnitName? name = unitIndex == leaderIndex ? LoadUnitName(templateNames, template.Id, definition) : null;
                     ScenarioStackTemplateUnit templateUnit = new(definitionId, hitpoints, level, modifiers, name);
 

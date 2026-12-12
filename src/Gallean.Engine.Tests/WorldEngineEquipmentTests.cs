@@ -17,7 +17,10 @@ public sealed class WorldEngineEquipmentTests
 
         UnitModifierDefinition weaponModifier = TestHelpers.SimpleModifier("weapon-mod") with
         {
-            Damage = new UnitStatModifier(20, 0)
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                Damage = new UnitStatModifier(20, 0)
+            }
         };
 
         ItemDefinition weapon = new(
@@ -87,7 +90,10 @@ public sealed class WorldEngineEquipmentTests
 
         UnitModifierDefinition weaponModifier = TestHelpers.SimpleModifier("weapon-mod") with
         {
-            Damage = new UnitStatModifier(20, 0)
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                Damage = new UnitStatModifier(20, 0)
+            }
         };
 
         ItemDefinition weapon = new(
@@ -415,7 +421,10 @@ public sealed class WorldEngineEquipmentTests
 
         UnitModifierDefinition tomeModifier = TestHelpers.SimpleModifier("tome-mod") with
         {
-            Damage = new UnitStatModifier(15, 0)
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                Damage = new UnitStatModifier(15, 0)
+            }
         };
 
         ItemDefinition tome = new(
@@ -620,7 +629,10 @@ public sealed class WorldEngineEquipmentTests
 
         UnitModifierDefinition weaponModifier = TestHelpers.SimpleModifier("weapon-mod") with
         {
-            Damage = new UnitStatModifier(20, 0)
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                Damage = new UnitStatModifier(20, 0)
+            }
         };
 
         ItemDefinition weapon = new(
@@ -875,7 +887,10 @@ public sealed class WorldEngineEquipmentTests
 
         UnitModifierDefinition bootsModifier = TestHelpers.SimpleModifier("boots-mod") with
         {
-            MaxMovement = new UnitStatModifier(0, 40)
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                MaxMovement = new UnitStatModifier(0, 40)
+            }
         };
 
         ItemDefinition boots = new(
@@ -948,7 +963,10 @@ public sealed class WorldEngineEquipmentTests
 
         UnitModifierDefinition bootsModifier = TestHelpers.SimpleModifier("boots-mod") with
         {
-            MaxMovement = new UnitStatModifier(0, 40)
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                MaxMovement = new UnitStatModifier(0, 40)
+            }
         };
 
         ItemDefinition boots = new(

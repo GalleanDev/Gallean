@@ -9,7 +9,7 @@ internal static class PurchaseCalculator
         (WorldUnit leader, GridPosition _, UnitDefinition _) = stack.GetLeader(context.Definitions);
 
         ImmutableArray<UnitModifierDefinition> modifierDefinitions = [.. leader.Modifiers.Select(modifier => context.Definitions.GetUnitModifier(modifier.DefinitionId))];
-        ImmutableArray<int> discountModifiers = [.. modifierDefinitions.Select(modifierDefinition => modifierDefinition.PurchaseDiscountPercent)];
+        ImmutableArray<int> discountModifiers = [.. modifierDefinitions.Select(modifierDefinition => modifierDefinition.Effects.PurchaseDiscountPercent)];
 
         int discountPercent = UnitStatModifierCalculator.ApplyRate(discountModifiers, 0, context.Globals.ModifierStacking.PurchaseDiscountPercent);
         discountPercent = Math.Clamp(discountPercent, 0, context.Globals.MaxPurchaseDiscountPercent);

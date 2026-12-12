@@ -18,7 +18,7 @@ public sealed class WorldEngineFortificationProtectionTests
             TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
             movementPoints: 10, leadership: 6);
         UnitDefinition soldier = TestHelpers.SimpleUnitDefinition("soldier", maxHitpoints: 50, initiative: 40, damage: 5);
-        UnitModifierDefinition protection = TestHelpers.SimpleModifier("protection") with { Armor = new UnitStatModifier(10, 0) };
+        UnitModifierDefinition protection = TestHelpers.SimpleModifier("protection") with { Effects = TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(10, 0) } };
 
         WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map);
 
@@ -77,8 +77,8 @@ public sealed class WorldEngineFortificationProtectionTests
         UnitDefinition leader = TestHelpers.SimpleLeaderDefinition(
             TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
             movementPoints: 20, leadership: 5);
-        UnitModifierDefinition protection1 = TestHelpers.SimpleModifier("protection1") with { Armor = new UnitStatModifier(10, 0) };
-        UnitModifierDefinition protection2 = TestHelpers.SimpleModifier("protection2") with { Armor = new UnitStatModifier(15, 0) };
+        UnitModifierDefinition protection1 = TestHelpers.SimpleModifier("protection1") with { Effects = TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(10, 0) } };
+        UnitModifierDefinition protection2 = TestHelpers.SimpleModifier("protection2") with { Effects = TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(15, 0) } };
 
         WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map) with
         {
@@ -156,7 +156,7 @@ public sealed class WorldEngineFortificationProtectionTests
         {
             Attack = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("unit"), initiative: 50, damage: 10, accuracy: 80, reach: UnitAttackReach.Adjacent)
         };
-        UnitModifierDefinition protection = TestHelpers.SimpleModifier("protection") with { Armor = new UnitStatModifier(50, 0) };
+        UnitModifierDefinition protection = TestHelpers.SimpleModifier("protection") with { Effects = TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(50, 0) } };
 
         WorldRaceDefinition raceDefinition = new(
             Race: WorldRace.Undead,
@@ -210,7 +210,7 @@ public sealed class WorldEngineFortificationProtectionTests
             TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
             movementPoints: 10, leadership: 6);
         UnitDefinition soldier = TestHelpers.SimpleUnitDefinition("soldier", maxHitpoints: 50, initiative: 40, damage: 5);
-        UnitModifierDefinition protection = TestHelpers.SimpleModifier("protection") with { Armor = new UnitStatModifier(10, 0) };
+        UnitModifierDefinition protection = TestHelpers.SimpleModifier("protection") with { Effects = TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(10, 0) } };
 
         WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map);
 

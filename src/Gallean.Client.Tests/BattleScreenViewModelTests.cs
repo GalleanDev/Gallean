@@ -3887,11 +3887,11 @@ public sealed class BattleScreenViewModelTests
     {
         UnitDefinition attackerDefinition = TestHelpers.SimpleUnitDefinition("attacker", maxHitpoints: 100, initiative: 50, damage: 50);
         UnitDefinition enemyDefinition = TestHelpers.SimpleUnitDefinition("enemy", maxHitpoints: 30, initiative: 30, damage: 5);
-        UnitModifierDefinition banner = TestHelpers.SimpleModifier("banner") with { Armor = new UnitStatModifier(10, 0) };
-        UnitModifierDefinition potion = TestHelpers.SimpleModifier("potion") with { Damage = new UnitStatModifier(0, 30) };
-        UnitModifierDefinition elixir = TestHelpers.SimpleModifier("elixir") with { Hitpoints = new UnitStatModifier(10, 0) };
-        UnitModifierDefinition curse = TestHelpers.SimpleModifier("curse") with { Initiative = new UnitStatModifier(0, -20) };
-        UnitModifierDefinition protection = TestHelpers.SimpleModifier("protection") with { Wards = [new UnitAttackSourceWard(UnitAttackSource.Fire, UnitWardCategory.Once)] };
+        UnitModifierDefinition banner = TestHelpers.SimpleModifier("banner") with { Effects = TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(10, 0) } };
+        UnitModifierDefinition potion = TestHelpers.SimpleModifier("potion") with { Effects = TestHelpers.SimpleModifierEffects() with { Damage = new UnitStatModifier(0, 30) } };
+        UnitModifierDefinition elixir = TestHelpers.SimpleModifier("elixir") with { Effects = TestHelpers.SimpleModifierEffects() with { Hitpoints = new UnitStatModifier(10, 0) } };
+        UnitModifierDefinition curse = TestHelpers.SimpleModifier("curse") with { Effects = TestHelpers.SimpleModifierEffects() with { Initiative = new UnitStatModifier(0, -20) } };
+        UnitModifierDefinition protection = TestHelpers.SimpleModifier("protection") with { Effects = TestHelpers.SimpleModifierEffects() with { Wards = [new UnitAttackSourceWard(UnitAttackSource.Fire, UnitWardCategory.Once)] } };
 
         GlobalVariables globals = new() { BattleInitiativeVariance = 0, BattleDamageVariance = 0 };
         WorldMap map = TestHelpers.SimpleMap(1, 1);
@@ -4575,7 +4575,7 @@ public sealed class BattleScreenViewModelTests
         UnitDefinition attackerDefinition = TestHelpers.SimpleUnitDefinition("attacker", maxHitpoints: 100, initiative: 50, damage: 50);
         UnitDefinition baseEnemyDefinition = TestHelpers.SimpleUnitDefinition("enemy", maxHitpoints: 30, initiative: 30, damage: 5);
         UnitDefinition enemyDefinition = baseEnemyDefinition with { Attack = baseEnemyDefinition.Attack with { Accuracy = 80 } };
-        UnitModifierDefinition curse = TestHelpers.SimpleModifier("curse") with { Accuracy = new UnitStatModifier(0, -10) };
+        UnitModifierDefinition curse = TestHelpers.SimpleModifier("curse") with { Effects = TestHelpers.SimpleModifierEffects() with { Accuracy = new UnitStatModifier(0, -10) } };
 
         GlobalVariables globals = new() { BattleInitiativeVariance = 0, BattleDamageVariance = 0 };
         WorldMap map = TestHelpers.SimpleMap(1, 1);

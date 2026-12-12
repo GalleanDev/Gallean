@@ -20,8 +20,11 @@ public sealed class WorldEngineBannerTests
 
         UnitModifierDefinition bannerModifier = TestHelpers.SimpleModifier("banner-of-health") with
         {
-            RegenerationPercent = 10,
-            Armor = new UnitStatModifier(10, 0)
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                RegenerationPercent = 10,
+                Armor = new UnitStatModifier(10, 0)
+            }
         };
 
         ItemDefinition banner = new(
@@ -120,7 +123,10 @@ public sealed class WorldEngineBannerTests
 
         UnitModifierDefinition armorModifier = TestHelpers.SimpleModifier("armor-mod") with
         {
-            Armor = new UnitStatModifier(10, 0)
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                Armor = new UnitStatModifier(10, 0)
+            }
         };
 
         ItemDefinition armor = new(
@@ -200,7 +206,10 @@ public sealed class WorldEngineBannerTests
 
         UnitModifierDefinition bannerModifier = TestHelpers.SimpleModifier("banner-mod") with
         {
-            Armor = new UnitStatModifier(10, 0)
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                Armor = new UnitStatModifier(10, 0)
+            }
         };
 
         ItemDefinition banner = new(
@@ -348,12 +357,18 @@ public sealed class WorldEngineBannerTests
 
         UnitModifierDefinition sharedModifier = TestHelpers.SimpleModifier("g000um9035") with
         {
-            RegenerationPercent = 10
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                RegenerationPercent = 10
+            }
         };
 
         UnitModifierDefinition ownModifier = TestHelpers.SimpleModifier("own-mod") with
         {
-            Armor = new UnitStatModifier(5, 0)
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                Armor = new UnitStatModifier(5, 0)
+            }
         };
 
         ItemDefinition banner = new(
@@ -468,7 +483,10 @@ public sealed class WorldEngineBannerTests
 
         UnitModifierDefinition bannerModifier = TestHelpers.SimpleModifier("banner-mod") with
         {
-            Armor = new UnitStatModifier(10, 0)
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                Armor = new UnitStatModifier(10, 0)
+            }
         };
 
         ItemDefinition banner = new(
@@ -566,8 +584,11 @@ public sealed class WorldEngineBannerTests
 
         UnitModifierDefinition bannerModifier = TestHelpers.SimpleModifier("banner-of-war") with
         {
-            Armor = new UnitStatModifier(10, 0),
-            Damage = new UnitStatModifier(0, 20)
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                Armor = new UnitStatModifier(10, 0),
+                Damage = new UnitStatModifier(0, 20)
+            }
         };
 
         ItemDefinition banner = new(

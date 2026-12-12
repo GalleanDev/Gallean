@@ -437,7 +437,10 @@ public sealed class WorldEngineBattleItemTests
 
         UnitModifierDefinition modifierDefinition = TestHelpers.SimpleModifier("modifier") with
         {
-            Damage = new UnitStatModifier(0, 30)
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                Damage = new UnitStatModifier(0, 30)
+            }
         };
 
         WorldStack stack1 = TestHelpers.SimpleStack(

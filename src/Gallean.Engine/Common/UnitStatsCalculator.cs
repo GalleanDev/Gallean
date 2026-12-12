@@ -4,10 +4,45 @@ namespace Gallean.Engine;
 
 internal static class UnitStatsCalculator
 {
+    public static UnitStats GetBaseStats(
+        UnitDefinition definition,
+        int level,
+        IGameDefinitionProvider definitions,
+        GlobalVariables globals)
+    {
+        return GetStatsInternal(definition, level, [], definitions, globals);
+    }
+
     public static UnitStats GetStats(
         UnitDefinition definition,
         int level,
+        int hitpoints,
         ImmutableArray<UnitModifier> modifiers,
+        IGameDefinitionProvider definitions,
+        GlobalVariables globals)
+    {
+        ImmutableArray<UnitModifierEffects> effects = UnitModifierCalculator.GetEffects(modifiers, definition, level, hitpoints, definitions, globals);
+
+        return GetStatsInternal(definition, level, effects, definitions, globals);
+    }
+
+    public static int GetMaxHitpoints(
+        UnitDefinition definition,
+        int level,
+        ImmutableArray<UnitModifier> modifiers,
+        IGameDefinitionProvider definitions,
+        GlobalVariables globals)
+    {
+        ImmutableArray<UnitModifierEffects> effects = UnitModifierCalculator.GetEffectsAtAnyHitpoints(modifiers, level, definitions);
+        UnitStats stats = GetStatsInternal(definition, level, effects, definitions, globals);
+
+        return stats.MaxHitpoints;
+    }
+
+    private static UnitStats GetStatsInternal(
+        UnitDefinition definition,
+        int level,
+        ImmutableArray<UnitModifierEffects> effects,
         IGameDefinitionProvider definitions,
         GlobalVariables globals)
     {
@@ -21,7 +56,7 @@ internal static class UnitStatsCalculator
             definition.ExperienceKilled + upgrade.ExperienceKilled,
             definition.ExperienceNextLevel + upgrade.ExperienceNextLevel);
 
-        stats = ApplyModifiers(stats, modifiers, definitions, globals);
+        stats = ApplyModifiers(stats, effects, globals);
 
         return stats with
         {
@@ -37,7 +72,7 @@ internal static class UnitStatsCalculator
         IGameDefinitionProvider definitions)
     {
         ImmutableArray<UnitModifierDefinition> modifierDefinitions = [.. modifiers.Select(modifier => definitions.GetUnitModifier(modifier.DefinitionId))];
-        ImmutableArray<UnitStatModifier> leadershipModifiers = [.. modifierDefinitions.Select(modifierDefinition => modifierDefinition.Leadership)];
+        ImmutableArray<UnitStatModifier> leadershipModifiers = [.. modifierDefinitions.Select(modifierDefinition => modifierDefinition.Effects.Leadership)];
 
         return UnitStatModifierCalculator.ApplyStat(leadershipModifiers, definition.Leadership ?? 0, 1, GridPosition.Count, UnitModifierStackingType.Chain);
     }
@@ -52,7 +87,7 @@ internal static class UnitStatsCalculator
         UnitDynamicUpgrade upgrade = UnitDynamicUpgradeCalculator.Calculate(definition, level, definitions);
 
         ImmutableArray<UnitModifierDefinition> modifierDefinitions = [.. modifiers.Select(modifier => definitions.GetUnitModifier(modifier.DefinitionId))];
-        ImmutableArray<UnitStatModifier> movementModifiers = [.. modifierDefinitions.Select(modifierDefinition => modifierDefinition.MaxMovement)];
+        ImmutableArray<UnitStatModifier> movementModifiers = [.. modifierDefinitions.Select(modifierDefinition => modifierDefinition.Effects.MaxMovement)];
 
         int movement = (definition.MovementPoints ?? 0) + upgrade.MovementPoints;
         movement = UnitStatModifierCalculator.ApplyStat(movementModifiers, movement, globals.MinStackMovement, globals.MaxStackMovement, globals.ModifierStacking.MaxMovement);
@@ -71,7 +106,7 @@ internal static class UnitStatsCalculator
         foreach (UnitModifier modifier in modifiers)
         {
             UnitModifierDefinition modifierDefinition = definitions.GetUnitModifier(modifier.DefinitionId);
-            abilities |= modifierDefinition.LeaderAbilities;
+            abilities |= modifierDefinition.Effects.LeaderAbilities;
         }
 
         return abilities;
@@ -84,7 +119,7 @@ internal static class UnitStatsCalculator
         GlobalVariables globals)
     {
         ImmutableArray<UnitModifierDefinition> modifierDefinitions = [.. modifiers.Select(modifier => definitions.GetUnitModifier(modifier.DefinitionId))];
-        ImmutableArray<UnitStatModifier> visionRadiusModifiers = [.. modifierDefinitions.Select(modifierDefinition => modifierDefinition.VisionRadius)];
+        ImmutableArray<UnitStatModifier> visionRadiusModifiers = [.. modifierDefinitions.Select(modifierDefinition => modifierDefinition.Effects.VisionRadius)];
 
         int visionRadius = definition.VisionRadius ?? 0;
         visionRadius = UnitStatModifierCalculator.ApplyStat(visionRadiusModifiers, visionRadius, globals.MinStackVisionRadius, globals.MaxStackVisionRadius, globals.ModifierStacking.VisionRadius);
@@ -129,24 +164,19 @@ internal static class UnitStatsCalculator
         foreach (UnitModifier modifier in modifiers)
         {
             UnitModifierDefinition modifierDefinition = definitions.GetUnitModifier(modifier.DefinitionId);
-            wards.AddRange(modifierDefinition.Wards);
+            wards.AddRange(modifierDefinition.Effects.Wards);
         }
 
         return wards.ToImmutable();
     }
 
-    private static UnitStats ApplyModifiers(
-        UnitStats stats,
-        ImmutableArray<UnitModifier> modifiers,
-        IGameDefinitionProvider definitions,
-        GlobalVariables globals)
+    private static UnitStats ApplyModifiers(UnitStats stats, ImmutableArray<UnitModifierEffects> effects, GlobalVariables globals)
     {
         UnitModifierStacking modifierStacking = globals.ModifierStacking;
-        ImmutableArray<UnitModifierDefinition> modifierDefinitions = [.. modifiers.Select(modifier => definitions.GetUnitModifier(modifier.DefinitionId))];
-        ImmutableArray<UnitStatModifier> hitpointsModifiers = [.. modifierDefinitions.Select(modifierDefinition => modifierDefinition.Hitpoints)];
-        ImmutableArray<UnitStatModifier> armorModifiers = [.. modifierDefinitions.Select(modifierDefinition => modifierDefinition.Armor)];
-        ImmutableArray<UnitStatModifier> initiativeModifiers = [.. modifierDefinitions.Select(modifierDefinition => modifierDefinition.Initiative)];
-        ImmutableArray<int> regenerationModifiers = [.. modifierDefinitions.Select(modifierDefinition => modifierDefinition.RegenerationPercent)];
+        ImmutableArray<UnitStatModifier> hitpointsModifiers = [.. effects.Select(modifierEffects => modifierEffects.Hitpoints)];
+        ImmutableArray<UnitStatModifier> armorModifiers = [.. effects.Select(modifierEffects => modifierEffects.Armor)];
+        ImmutableArray<UnitStatModifier> initiativeModifiers = [.. effects.Select(modifierEffects => modifierEffects.Initiative)];
+        ImmutableArray<int> regenerationModifiers = [.. effects.Select(modifierEffects => modifierEffects.RegenerationPercent)];
 
         return stats with
         {

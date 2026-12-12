@@ -6,79 +6,79 @@ internal static class UnitModifierFormatter
 {
     public static IEnumerable<string> FormatEffects(UnitModifierDefinition modifier, IGameDefinitionProvider definitions, IGameTextProvider texts)
     {
-        foreach (string value in FormatValues(modifier.Hitpoints))
+        foreach (string value in FormatValues(modifier.Effects.Hitpoints))
         {
             yield return Tr("{0} hit points", value);
         }
 
-        foreach (string value in FormatValues(modifier.Armor))
+        foreach (string value in FormatValues(modifier.Effects.Armor))
         {
             yield return Tr("{0} armor", value);
         }
 
-        foreach (string value in FormatValues(modifier.Damage))
+        foreach (string value in FormatValues(modifier.Effects.Damage))
         {
             yield return Tr("{0} damage", value);
         }
 
-        foreach (string value in FormatValues(modifier.Accuracy))
+        foreach (string value in FormatValues(modifier.Effects.Accuracy))
         {
             yield return Tr("{0} accuracy", value);
         }
 
-        foreach (string value in FormatValues(modifier.Initiative))
+        foreach (string value in FormatValues(modifier.Effects.Initiative))
         {
             yield return Tr("{0} initiative", value);
         }
 
-        if (modifier.RegenerationPercent != 0)
+        if (modifier.Effects.RegenerationPercent != 0)
         {
-            yield return Tr("{0} regeneration", $"{modifier.RegenerationPercent:+0;-0}%");
+            yield return Tr("{0} regeneration", $"{modifier.Effects.RegenerationPercent:+0;-0}%");
         }
 
-        foreach (string value in FormatValues(modifier.Leadership))
+        foreach (string value in FormatValues(modifier.Effects.Leadership))
         {
             yield return Tr("{0} leadership", value);
         }
 
-        foreach (string value in FormatValues(modifier.MaxMovement))
+        foreach (string value in FormatValues(modifier.Effects.MaxMovement))
         {
             yield return Tr("{0} movement", value);
         }
 
-        foreach (string value in FormatValues(modifier.VisionRadius))
+        foreach (string value in FormatValues(modifier.Effects.VisionRadius))
         {
             yield return Tr("{0} vision", value);
         }
 
-        string? moveAbility = UnitMoveAbilityFormatter.Format(modifier.MoveAbility);
+        string? moveAbility = UnitMoveAbilityFormatter.Format(modifier.Effects.MoveAbility);
 
         if (moveAbility is not null)
         {
             yield return moveAbility;
         }
 
-        foreach (UnitWard ward in modifier.Wards)
+        foreach (UnitWard ward in modifier.Effects.Wards)
         {
             yield return FormatWard(ward, definitions, texts);
         }
 
-        if (modifier.DrainPercent != 0)
+        if (modifier.Effects.DrainPercent != 0)
         {
-            yield return Tr("Drain life {0}%", modifier.DrainPercent);
+            yield return Tr("Drain life {0}%", modifier.Effects.DrainPercent);
         }
 
-        if (modifier.FastRetreat)
+        if (modifier.Effects.FastRetreat)
         {
             yield return Tr("Instant retreat");
         }
 
-        if (modifier.PurchaseDiscountPercent != 0)
+        if (modifier.Effects.PurchaseDiscountPercent != 0)
         {
-            yield return Tr("{0}% lower prices", modifier.PurchaseDiscountPercent);
+            yield return Tr("{0}% lower prices", modifier.Effects.PurchaseDiscountPercent);
         }
 
-        foreach (string ability in LeaderAbilityFormatter.Format(modifier.LeaderAbilities, texts))
+        foreach (string ability in LeaderAbilityFormatter.Format(modifier.Effects.LeaderAbilities, texts))
         {
             yield return ability;
         }

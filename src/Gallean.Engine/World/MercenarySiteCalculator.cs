@@ -22,7 +22,7 @@ internal static class MercenarySiteCalculator
         WorldResourceSet cost = PurchaseCalculator.GetPurchaseCost(costs.PurchaseCost, stack, context);
 
         UnitDefinition definition = context.Definitions.GetUnit(unitDefinitionId);
-        UnitStats stats = UnitStatsCalculator.GetStats(definition, level, [], context.Definitions, context.Globals);
+        UnitStats stats = UnitStatsCalculator.GetBaseStats(definition, level, context.Definitions, context.Globals);
         WorldUnit unit = new(WorldCommandHelpers.GenerateUnitIds(state).First(), unitDefinitionId, stats.MaxHitpoints, 0, level, [], null, false);
 
         WorldStackBuilder builder = new(context.Definitions);

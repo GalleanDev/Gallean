@@ -187,7 +187,10 @@ public sealed class WorldEngineRegenerationTests
 
         UnitModifierDefinition bannerModifier = TestHelpers.SimpleModifier("banner-of-health") with
         {
-            RegenerationPercent = 10
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                RegenerationPercent = 10
+            }
         };
 
         WorldPlayer player1 = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Human, map);
@@ -233,7 +236,10 @@ public sealed class WorldEngineRegenerationTests
 
         UnitModifierDefinition bannerModifier = TestHelpers.SimpleModifier("banner-of-health") with
         {
-            RegenerationPercent = 10
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                RegenerationPercent = 10
+            }
         };
 
         WorldCityDefinition cityDefinition = TestHelpers.SimpleCityDefinition(new WorldCityDefinitionId(WorldRace.Human, 1), WorldResourceSet.Empty);
@@ -291,7 +297,10 @@ public sealed class WorldEngineRegenerationTests
 
         UnitModifierDefinition bannerModifier = TestHelpers.SimpleModifier("banner-of-health") with
         {
-            RegenerationPercent = 10
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                RegenerationPercent = 10
+            }
         };
 
         ItemDefinition banner = new(
@@ -899,12 +908,18 @@ public sealed class WorldEngineRegenerationTests
 
         UnitModifierDefinition lowerModifier = TestHelpers.SimpleModifier("lower-regeneration") with
         {
-            RegenerationPercent = 10
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                RegenerationPercent = 10
+            }
         };
 
         UnitModifierDefinition higherModifier = TestHelpers.SimpleModifier("higher-regeneration") with
         {
-            RegenerationPercent = 15
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                RegenerationPercent = 15
+            }
         };
 
         WorldPlayer player1 = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Human, map);
@@ -957,7 +972,10 @@ public sealed class WorldEngineRegenerationTests
 
         UnitModifierDefinition bannerModifier = TestHelpers.SimpleModifier("banner-of-health") with
         {
-            RegenerationPercent = 10
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                RegenerationPercent = 10
+            }
         };
 
         WorldPlayer player1 = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Human, map);

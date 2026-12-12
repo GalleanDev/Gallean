@@ -71,17 +71,17 @@ internal static class LeaderUpgradeCalculator
 
         UnitModifierDefinition modifier = definitions.GetUnitModifier(upgrade.ModifierId);
 
-        if ((modifier.LeaderAbilities & abilities) != LeaderAbility.None)
+        if ((modifier.Effects.LeaderAbilities & abilities) != LeaderAbility.None)
         {
             return false;
         }
 
-        if (modifier.MoveAbility != UnitMoveAbility.None && leaderDefinition.MoveAbility.HasFlag(UnitMoveAbility.Flying))
+        if (modifier.Effects.MoveAbility != UnitMoveAbility.None && leaderDefinition.MoveAbility.HasFlag(UnitMoveAbility.Flying))
         {
             return false;
         }
 
-        if (modifier.Leadership.Flat > 0 && leadership >= GridPosition.Count)
+        if (modifier.Effects.Leadership.Flat > 0 && leadership >= GridPosition.Count)
         {
             return false;
         }

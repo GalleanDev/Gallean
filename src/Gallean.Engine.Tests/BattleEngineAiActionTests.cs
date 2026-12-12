@@ -1083,7 +1083,10 @@ public sealed class BattleEngineAiActionTests
         UnitDefinition dragonDefinition = FireDefinition("dragon", damage: 5);
         UnitModifierDefinition modifier = TestHelpers.SimpleModifier("fire-ward") with
         {
-            Wards = [new UnitAttackSourceWard(UnitAttackSource.Fire, UnitWardCategory.Once)]
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                Wards = [new UnitAttackSourceWard(UnitAttackSource.Fire, UnitWardCategory.Once)]
+            }
         };
         ItemDefinition potion = PotionDefinition("potion", ItemCategory.PotionTemporaryBoost, new TemporaryBoostItemEffect(modifier.Id));
 
@@ -1326,7 +1329,7 @@ public sealed class BattleEngineAiActionTests
     public void WardHealAttackTest()
     {
         UnitWard ward = new UnitAttackSourceWard(UnitAttackSource.Fire, UnitWardCategory.Once);
-        UnitModifierDefinition wardModifier = TestHelpers.SimpleModifier("fireward") with { Wards = [ward] };
+        UnitModifierDefinition wardModifier = TestHelpers.SimpleModifier("fireward") with { Effects = TestHelpers.SimpleModifierEffects() with { Wards = [ward] } };
         UnitDefinition healerDefinition = TestHelpers.SimpleUnitDefinition("healer", maxHitpoints: 30, initiative: 50, damage: 0) with
         {
             Attack = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("healer-ward"), initiative: 50, damage: 0, accuracy: 100, reach: UnitAttackReach.Any) with

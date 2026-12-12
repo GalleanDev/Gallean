@@ -181,7 +181,10 @@ public sealed class BattleEngineSecondaryAttackTests
 
         UnitModifierDefinition damageBonus = TestHelpers.SimpleModifier("damage") with
         {
-            Damage = new UnitStatModifier(0, 100)
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                Damage = new UnitStatModifier(0, 100)
+            }
         };
 
         BattleUnit attacker = new(new BattleUnitId(0), null, attackerDefinition.Id, BattleSide.Attacker, 50, 0, 0, 1, [UnitModifier.Permanent(damageBonus.Id)], [], null, [], null, false);

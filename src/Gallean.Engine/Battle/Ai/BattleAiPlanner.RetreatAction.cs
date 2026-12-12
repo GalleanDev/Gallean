@@ -151,7 +151,7 @@ internal sealed partial class BattleAiPlanner
             {
                 UnitModifierDefinition modifierDefinition = Context.Definitions.GetUnitModifier(modifier.DefinitionId);
 
-                if (modifierDefinition.FastRetreat)
+                if (modifierDefinition.Effects.FastRetreat)
                 {
                     return true;
                 }

@@ -496,7 +496,7 @@ internal sealed record UnitDetailsViewModel(
         {
             UnitModifierDefinition modifier = definitions.GetUnitModifier(modifierId);
 
-            wards.AddRange(modifier.Wards);
+            wards.AddRange(modifier.Effects.Wards);
         }
 
         return wards.ToImmutable();

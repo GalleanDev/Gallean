@@ -59,7 +59,7 @@ public sealed record WorldPurchaseMercenaryCommand(
             stackBuilder.PlaceUnit(unit, position);
         }
 
-        UnitStats mercenaryStats = UnitStatsCalculator.GetStats(unitDefinition, Level, [], context.Definitions, context.Globals);
+        UnitStats mercenaryStats = UnitStatsCalculator.GetBaseStats(unitDefinition, Level, context.Definitions, context.Globals);
         UnitName? mercenaryName = LeaderNameCalculator.TryGetName(unitDefinition, context.Definitions, context.Random);
         WorldUnit newUnit = new(
             WorldCommandHelpers.GenerateUnitIds(state).First(),

@@ -1269,7 +1269,10 @@ public sealed class WorldEngineAiSpellTests
             movementPoints: 6, leadership: 6);
         UnitModifierDefinition paralysis = TestHelpers.SimpleModifier("paralysis") with
         {
-            MaxMovement = new UnitStatModifier(0, -100)
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                MaxMovement = new UnitStatModifier(0, -100)
+            }
         };
         WorldSpellDefinition weaken = Spell("weaken", level: 1, new WorldWeakenSpellEffect(paralysis.Id));
 

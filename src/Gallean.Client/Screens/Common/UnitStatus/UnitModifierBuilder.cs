@@ -15,23 +15,29 @@ internal sealed class UnitModifierBuilder
         }
         else
         {
+            UnitModifierEffects effects = result.Effects;
+            UnitModifierEffects other = modifier.Effects;
+
             result = result with
             {
-                MoveAbility = result.MoveAbility | modifier.MoveAbility,
-                MaxMovement = Add(result.MaxMovement, modifier.MaxMovement),
-                Leadership = Add(result.Leadership, modifier.Leadership),
-                VisionRadius = Add(result.VisionRadius, modifier.VisionRadius),
-                Hitpoints = Add(result.Hitpoints, modifier.Hitpoints),
-                RegenerationPercent = result.RegenerationPercent + modifier.RegenerationPercent,
-                Armor = Add(result.Armor, modifier.Armor),
-                Initiative = Add(result.Initiative, modifier.Initiative),
-                Damage = Add(result.Damage, modifier.Damage),
-                Accuracy = Add(result.Accuracy, modifier.Accuracy),
-                DrainPercent = result.DrainPercent + modifier.DrainPercent,
-                FastRetreat = result.FastRetreat || modifier.FastRetreat,
-                PurchaseDiscountPercent = result.PurchaseDiscountPercent + modifier.PurchaseDiscountPercent,
-                LeaderAbilities = result.LeaderAbilities | modifier.LeaderAbilities,
-                Wards = [.. result.Wards.Union(modifier.Wards)]
+                Effects = effects with
+                {
+                    MoveAbility = effects.MoveAbility | other.MoveAbility,
+                    MaxMovement = Add(effects.MaxMovement, other.MaxMovement),
+                    Leadership = Add(effects.Leadership, other.Leadership),
+                    VisionRadius = Add(effects.VisionRadius, other.VisionRadius),
+                    Hitpoints = Add(effects.Hitpoints, other.Hitpoints),
+                    RegenerationPercent = effects.RegenerationPercent + other.RegenerationPercent,
+                    Armor = Add(effects.Armor, other.Armor),
+                    Initiative = Add(effects.Initiative, other.Initiative),
+                    Damage = Add(effects.Damage, other.Damage),
+                    Accuracy = Add(effects.Accuracy, other.Accuracy),
+                    DrainPercent = effects.DrainPercent + other.DrainPercent,
+                    FastRetreat = effects.FastRetreat || other.FastRetreat,
+                    PurchaseDiscountPercent = effects.PurchaseDiscountPercent + other.PurchaseDiscountPercent,
+                    LeaderAbilities = effects.LeaderAbilities | other.LeaderAbilities,
+                    Wards = [.. effects.Wards.Union(other.Wards)]
+                }
             };
         }
 

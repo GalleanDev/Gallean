@@ -291,7 +291,10 @@ public sealed class WorldEngineAutoFitStackTests
         };
         UnitModifierDefinition weaponModifier = TestHelpers.SimpleModifier("weapon-mod") with
         {
-            Damage = new UnitStatModifier(20, 0)
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                Damage = new UnitStatModifier(20, 0)
+            }
         };
         ItemDefinition weapon = new(
             new ItemDefinitionId("weapon"),
@@ -383,7 +386,10 @@ public sealed class WorldEngineAutoFitStackTests
         };
         UnitModifierDefinition weaponModifier = TestHelpers.SimpleModifier("weapon-mod") with
         {
-            Damage = new UnitStatModifier(20, 0)
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                Damage = new UnitStatModifier(20, 0)
+            }
         };
         ItemDefinition weapon = new(
             new ItemDefinitionId("weapon"),

@@ -317,7 +317,10 @@ public sealed class BattleEngineRetreatTests
 
         UnitModifierDefinition fastRetreatModifier = TestHelpers.SimpleModifier("fastretreat") with
         {
-            FastRetreat = true
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                FastRetreat = true
+            }
         };
 
         BattleUnit retreating = new(new BattleUnitId(0), null, retreatingDefinition.Id, BattleSide.Attacker, 100, 0, 0, 1, [UnitModifier.Permanent(fastRetreatModifier.Id)], [], null, [], null, false);

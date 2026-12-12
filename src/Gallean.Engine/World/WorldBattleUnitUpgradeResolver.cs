@@ -10,7 +10,7 @@ internal sealed class WorldBattleUnitUpgradeResolver(
     public BattleUnitUpgrade? UpgradeUnit(BattleUnit unit)
     {
         UnitDefinition definition = context.Definitions.GetUnit(unit.DefinitionId);
-        UnitStats stats = UnitStatsCalculator.GetStats(definition, unit.Level, unit.Modifiers, context.Definitions, context.Globals);
+        UnitStats stats = UnitStatsCalculator.GetStats(definition, unit.Level, unit.Hitpoints, unit.Modifiers, context.Definitions, context.Globals);
         UnitExperience experience = UnitExperienceCalculator.GetExperience(definition, unit.Level, unit.Experience, stats, context.Scenario.Definition);
 
         if (experience.IsMaxLevel)
@@ -32,15 +32,15 @@ internal sealed class WorldBattleUnitUpgradeResolver(
     private BattleUnitUpgrade CreateTypeUpgrade(UnitDefinitionId targetId, ImmutableArray<UnitModifier> modifiers)
     {
         UnitDefinition target = context.Definitions.GetUnit(targetId);
-        UnitStats stats = UnitStatsCalculator.GetStats(target, target.Level, modifiers, context.Definitions, context.Globals);
+        int maxHitpoints = UnitStatsCalculator.GetMaxHitpoints(target, target.Level, modifiers, context.Definitions, context.Globals);
 
-        return new BattleUnitUpgrade(target.Id, target.Level, stats.MaxHitpoints, stats.MaxHitpoints);
+        return new BattleUnitUpgrade(target.Id, target.Level, maxHitpoints, maxHitpoints);
     }
 
     private BattleUnitUpgrade CreateDynamicUpgrade(UnitDefinition definition, int level, ImmutableArray<UnitModifier> modifiers)
     {
-        UnitStats stats = UnitStatsCalculator.GetStats(definition, level, modifiers, context.Definitions, context.Globals);
+        int maxHitpoints = UnitStatsCalculator.GetMaxHitpoints(definition, level, modifiers, context.Definitions, context.Globals);
 
-        return new BattleUnitUpgrade(definition.Id, level, stats.MaxHitpoints, stats.MaxHitpoints);
+        return new BattleUnitUpgrade(definition.Id, level, maxHitpoints, maxHitpoints);
     }
 }

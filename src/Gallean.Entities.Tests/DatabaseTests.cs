@@ -93,7 +93,9 @@ public sealed class DatabaseTests
 
         Assert.That(FindEmptyTables(db), Is.EqualTo([
             "AttackReachCells",
-            "AttackReachCellsByReachId"
+            "AttackReachCellsByReachId",
+            "UnitModifierConditionalEffects",
+            "UnitModifierConditionalEffectsByBelongsToId"
         ]));
     }
 
@@ -342,5 +344,38 @@ public sealed class DatabaseTests
             () => GlobalDatabaseLoader.Load(GameDataCommon.Path, new Db.ModId("nevendaar")),
             Throws.TypeOf<DirectoryNotFoundException>()
                 .With.Message.EqualTo($"The data directory '{path}' was not found."));
+    }
+
+    [Test]
+    public void UnitModifierConditionalEffectsTest()
+    {
+        using Sandbox sb = Sandbox.Create();
+
+        ZipFile.ExtractToDirectory(GameDataCommon.Path, sb.GetPath("Data"));
+        sb.CreateDirectory("Data/Mods/nevendaar/Globals");
+        sb.WriteTextFile("Data/Mods/nevendaar/Globals/GmodifA.json", """{"formatVersion":1,"rows":[{"BELONGS_TO":"G000UM9036","CONDITIONS":[{"TYPE":"HitpointsPercent","COMPARE":"Less","VALUE":35},{"TYPE":"Level","COMPARE":"GreaterOrEqual","VALUE":3}],"EFFECTS":[{"TYPE":"Armor","NUMBER":10},{"TYPE":"Hitpoints","PERCENT":5,"NUMBER":1}]},{"BELONGS_TO":"G000UM9037","CONDITIONS":[],"EFFECTS":[]}]}""");
+        ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"));
+
+        GlobalDatabase db = GlobalDatabaseLoader.Load(sb.GetPath("Data.galleandata"));
+        GlobalDatabase modDb = GlobalDatabaseLoader.Load(sb.GetPath("Data.galleandata"), new Db.ModId("nevendaar"));
+
+        Assert.That(db.UnitModifierConditionalEffects, Is.Empty);
+        Assert.That(modDb.UnitModifierConditionalEffects.Select(entry => entry.BelongsToId), Is.EqualTo([new Db.Id("G000UM9036"), new Db.Id("G000UM9037")]));
+        Assert.That(modDb.UnitModifierConditionalEffects.Select(entry => entry.Conditions), Is.EqualTo(new Db.UnitModifierCondition[][]
+        {
+            [
+                new Db.UnitModifierCondition(Db.UnitModifierConditionType.HitpointsPercent, Db.UnitModifierComparisonType.Less, 35),
+                new Db.UnitModifierCondition(Db.UnitModifierConditionType.Level, Db.UnitModifierComparisonType.GreaterOrEqual, 3)
+            ],
+            []
+        }));
+        Assert.That(modDb.UnitModifierConditionalEffects.Select(entry => entry.Effects), Is.EqualTo(new Db.UnitModifierConditionalEffect[][]
+        {
+            [
+                new Db.UnitModifierConditionalEffect(Db.UnitModifierItemType.Armor, Number: 10),
+                new Db.UnitModifierConditionalEffect(Db.UnitModifierItemType.Hitpoints, Percent: 5, Number: 1)
+            ],
+            []
+        }));
     }
 }

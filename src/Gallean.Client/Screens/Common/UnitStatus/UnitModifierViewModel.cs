@@ -82,17 +82,17 @@ internal sealed record UnitModifierViewModel(string Effects, TextSpans? Duration
     {
         UnitStatModifier[] stats =
         [
-            definition.Hitpoints,
-            definition.Armor,
-            definition.Damage,
-            definition.Accuracy,
-            definition.Initiative,
-            definition.Leadership,
-            definition.MaxMovement,
-            definition.VisionRadius
+            definition.Effects.Hitpoints,
+            definition.Effects.Armor,
+            definition.Effects.Damage,
+            definition.Effects.Accuracy,
+            definition.Effects.Initiative,
+            definition.Effects.Leadership,
+            definition.Effects.MaxMovement,
+            definition.Effects.VisionRadius
         ];
 
-        if (stats.Any(stat => stat.Flat < 0 || stat.Percent < 0) || definition.RegenerationPercent < 0)
+        if (stats.Any(stat => stat.Flat < 0 || stat.Percent < 0) || definition.Effects.RegenerationPercent < 0)
         {
             return UnitModifierType.Weaken;
         }

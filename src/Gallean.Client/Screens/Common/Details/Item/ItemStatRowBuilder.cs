@@ -62,59 +62,59 @@ internal static partial class ItemStatRowBuilder
 
     private static IEnumerable<StatRowViewModel> BuildModifierRows(UnitModifierDefinition modifier, IGameDefinitionProvider definitions, IGameTextProvider texts)
     {
-        foreach (string value in UnitModifierFormatter.FormatValues(modifier.Hitpoints))
+        foreach (string value in UnitModifierFormatter.FormatValues(modifier.Effects.Hitpoints))
         {
             yield return CreateRow(IconMoniker.Hitpoint, Tr("Hit points"), value);
         }
 
-        foreach (string value in UnitModifierFormatter.FormatValues(modifier.Armor))
+        foreach (string value in UnitModifierFormatter.FormatValues(modifier.Effects.Armor))
         {
             yield return CreateRow(IconMoniker.Armor, Tr("Armor"), value);
         }
 
-        foreach (string value in UnitModifierFormatter.FormatValues(modifier.Damage))
+        foreach (string value in UnitModifierFormatter.FormatValues(modifier.Effects.Damage))
         {
             yield return CreateRow(IconMoniker.Damage, Tr("Damage"), value);
         }
 
-        foreach (string value in UnitModifierFormatter.FormatValues(modifier.Accuracy))
+        foreach (string value in UnitModifierFormatter.FormatValues(modifier.Effects.Accuracy))
         {
             yield return CreateRow(IconMoniker.Accuracy, Tr("Accuracy"), value);
         }
 
-        foreach (string value in UnitModifierFormatter.FormatValues(modifier.Initiative))
+        foreach (string value in UnitModifierFormatter.FormatValues(modifier.Effects.Initiative))
         {
             yield return CreateRow(IconMoniker.Initiative, Tr("Initiative"), value);
         }
 
-        if (modifier.RegenerationPercent != 0)
+        if (modifier.Effects.RegenerationPercent != 0)
         {
-            yield return CreateRow(IconMoniker.Heal, Tr("Regeneration"), $"{modifier.RegenerationPercent:+0;-0}%");
+            yield return CreateRow(IconMoniker.Heal, Tr("Regeneration"), $"{modifier.Effects.RegenerationPercent:+0;-0}%");
         }
 
-        foreach (string value in UnitModifierFormatter.FormatValues(modifier.Leadership))
+        foreach (string value in UnitModifierFormatter.FormatValues(modifier.Effects.Leadership))
         {
             yield return CreateRow(IconMoniker.Leadership, Tr("Leadership"), value);
         }
 
-        foreach (string value in UnitModifierFormatter.FormatValues(modifier.MaxMovement))
+        foreach (string value in UnitModifierFormatter.FormatValues(modifier.Effects.MaxMovement))
         {
             yield return CreateRow(IconMoniker.Movement, Tr("Movement"), value);
         }
 
-        foreach (string value in UnitModifierFormatter.FormatValues(modifier.VisionRadius))
+        foreach (string value in UnitModifierFormatter.FormatValues(modifier.Effects.VisionRadius))
         {
             yield return CreateRow(IconMoniker.Vision, Tr("Vision"), value);
         }
 
-        string? moveAbility = UnitMoveAbilityFormatter.Format(modifier.MoveAbility);
+        string? moveAbility = UnitMoveAbilityFormatter.Format(modifier.Effects.MoveAbility);
 
         if (moveAbility is not null)
         {
-            yield return CreateRow(UnitMoveAbilityIconResolver.Resolve(modifier.MoveAbility), moveAbility);
+            yield return CreateRow(UnitMoveAbilityIconResolver.Resolve(modifier.Effects.MoveAbility), moveAbility);
         }
 
-        foreach (UnitWard ward in modifier.Wards)
+        foreach (UnitWard ward in modifier.Effects.Wards)
         {
             UnitWardItemViewModel item = UnitWardItemBuilder.Build(ward, isActive: true, definitions, texts);
 
@@ -125,24 +125,24 @@ internal static partial class ItemStatRowBuilder
             };
         }
 
-        if (modifier.DrainPercent != 0)
+        if (modifier.Effects.DrainPercent != 0)
         {
-            yield return CreateRow(IconMoniker.Hitpoint, Tr("Drain life {0}%", modifier.DrainPercent));
+            yield return CreateRow(IconMoniker.Hitpoint, Tr("Drain life {0}%", modifier.Effects.DrainPercent));
         }
 
-        if (modifier.FastRetreat)
+        if (modifier.Effects.FastRetreat)
         {
             yield return CreateRow(IconMoniker.Retreat, Tr("Instant retreat"));
         }
 
-        if (modifier.PurchaseDiscountPercent != 0)
+        if (modifier.Effects.PurchaseDiscountPercent != 0)
         {
-            yield return CreateRow(IconMoniker.Coins, Tr("{0}% lower prices", modifier.PurchaseDiscountPercent));
+            yield return CreateRow(IconMoniker.Coins, Tr("{0}% lower prices", modifier.Effects.PurchaseDiscountPercent));
         }
 
         foreach (LeaderAbility ability in Enum.GetValues<LeaderAbility>())
         {
-            if (ability != LeaderAbility.None && modifier.LeaderAbilities.HasFlag(ability))
+            if (ability != LeaderAbility.None && modifier.Effects.LeaderAbilities.HasFlag(ability))
             {
                 yield return CreateRow(LeaderAbilityIconResolver.Resolve(ability), LeaderAbilityFormatter.FormatName(ability, texts));
             }

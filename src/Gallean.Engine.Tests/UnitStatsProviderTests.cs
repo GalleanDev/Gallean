@@ -96,7 +96,7 @@ public sealed class UnitStatsProviderTests
     public void FortificationModifierTest()
     {
         UnitDefinition definition = TestHelpers.SimpleUnitDefinition("unit", maxHitpoints: 100, initiative: 50, damage: 25) with { Armor = 45 };
-        UnitModifierDefinition protection = TestHelpers.SimpleModifier("protection") with { Armor = new UnitStatModifier(30, 0) };
+        UnitModifierDefinition protection = TestHelpers.SimpleModifier("protection") with { Effects = TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(30, 0) } };
         IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder().AddUnit(definition).AddUnitModifier(protection).Build();
         GlobalVariables globals = new();
 
@@ -112,7 +112,7 @@ public sealed class UnitStatsProviderTests
     public void FortificationModifierCappedTest()
     {
         UnitDefinition definition = TestHelpers.SimpleUnitDefinition("unit", maxHitpoints: 100, initiative: 50, damage: 25) with { Armor = 80 };
-        UnitModifierDefinition protection = TestHelpers.SimpleModifier("protection") with { Armor = new UnitStatModifier(30, 0) };
+        UnitModifierDefinition protection = TestHelpers.SimpleModifier("protection") with { Effects = TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(30, 0) } };
         IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder().AddUnit(definition).AddUnitModifier(protection).Build();
         GlobalVariables globals = new();
 
@@ -128,7 +128,7 @@ public sealed class UnitStatsProviderTests
     public void FortificationModifierShatterTest()
     {
         UnitDefinition definition = TestHelpers.SimpleUnitDefinition("unit", maxHitpoints: 100, initiative: 50, damage: 25) with { Armor = 45 };
-        UnitModifierDefinition protection = TestHelpers.SimpleModifier("protection") with { Armor = new UnitStatModifier(30, 0) };
+        UnitModifierDefinition protection = TestHelpers.SimpleModifier("protection") with { Effects = TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(30, 0) } };
         IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder().AddUnit(definition).AddUnitModifier(protection).Build();
         GlobalVariables globals = new();
 
@@ -283,7 +283,7 @@ public sealed class UnitStatsProviderTests
     {
         UnitAttackDefinition poison = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("poison"), initiative: 50, damage: 10, accuracy: 80, reach: UnitAttackReach.Any) with { Type = UnitAttackType.Poison };
         UnitDefinition definition = TestHelpers.SimpleUnitDefinition("unit", maxHitpoints: 100, initiative: 50, damage: 25) with { SecondaryAttack = poison };
-        UnitModifierDefinition might = TestHelpers.SimpleModifier("might") with { Damage = new UnitStatModifier(0, 100) };
+        UnitModifierDefinition might = TestHelpers.SimpleModifier("might") with { Effects = TestHelpers.SimpleModifierEffects() with { Damage = new UnitStatModifier(0, 100) } };
         IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder().AddUnit(definition).AddUnitModifier(might).Build();
         GlobalVariables globals = new();
 
@@ -378,7 +378,7 @@ public sealed class UnitStatsProviderTests
     {
         UnitDefinition definition = TestHelpers.SimpleUnitDefinition("unit", maxHitpoints: 100, initiative: 50, damage: 60);
         UnitAttackDefinition talisman = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("talisman"), initiative: 50, damage: 40, accuracy: 80, reach: UnitAttackReach.Any);
-        UnitModifierDefinition criticalHit = TestHelpers.SimpleModifier("critical") with { LeaderAbilities = LeaderAbility.CriticalHit };
+        UnitModifierDefinition criticalHit = TestHelpers.SimpleModifier("critical") with { Effects = TestHelpers.SimpleModifierEffects() with { LeaderAbilities = LeaderAbility.CriticalHit } };
         IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder().AddUnit(definition).AddUnitModifier(criticalHit).Build();
         GlobalVariables globals = new();
 
@@ -414,5 +414,237 @@ public sealed class UnitStatsProviderTests
 
         Assert.That(provider.GetWorldAttackStats(unit, definition.Attack), Is.EqualTo(new UnitAttackStats(Accuracy: 100, AccuracyReductionPerTarget: 0, Damage: 60, MaxDamage: 300, Heal: 0, DrainPercent: 0, IncreaseDamagePercent: 0, CriticalHitDamagePercent: 50, CriticalHitAccuracy: 60, DamageShare: 1.0)));
         Assert.That(provider.GetWorldAttackStats(unit, talisman), Is.EqualTo(new UnitAttackStats(Accuracy: 80, AccuracyReductionPerTarget: 0, Damage: 40, MaxDamage: 300, Heal: 0, DrainPercent: 0, IncreaseDamagePercent: 0, CriticalHitDamagePercent: 0, CriticalHitAccuracy: 0, DamageShare: 1.0)));
+    }
+
+    [Test]
+    public void HitpointsConditionalEffectsTest()
+    {
+        UnitDefinition definition = TestHelpers.SimpleUnitDefinition("unit", maxHitpoints: 100, initiative: 50, damage: 25);
+        UnitModifierDefinition modifier = TestHelpers.SimpleModifier("modifier") with
+        {
+            ConditionalEffects =
+            [
+                new UnitModifierConditionalEffects(
+                    [new UnitModifierCondition.HitpointsPercent(UnitModifierCondition.ComparisonType.Less, 50)],
+                    TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(1, 0) }),
+                new UnitModifierConditionalEffects(
+                    [new UnitModifierCondition.HitpointsPercent(UnitModifierCondition.ComparisonType.LessOrEqual, 50)],
+                    TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(2, 0) }),
+                new UnitModifierConditionalEffects(
+                    [new UnitModifierCondition.HitpointsPercent(UnitModifierCondition.ComparisonType.Greater, 50)],
+                    TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(4, 0) }),
+                new UnitModifierConditionalEffects(
+                    [new UnitModifierCondition.HitpointsPercent(UnitModifierCondition.ComparisonType.GreaterOrEqual, 50)],
+                    TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(8, 0) })
+            ]
+        };
+        IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder().AddUnit(definition).AddUnitModifier(modifier).Build();
+        GlobalVariables globals = new();
+
+        BattleUnit below = new(new BattleUnitId(0), null, definition.Id, BattleSide.Defender, 49, 0, 0, 1, [UnitModifier.Permanent(modifier.Id)], [], null, [], null, false);
+        BattleUnit equal = new(new BattleUnitId(1), null, definition.Id, BattleSide.Defender, 50, 0, 0, 1, [UnitModifier.Permanent(modifier.Id)], [], null, [], null, false);
+        BattleUnit above = new(new BattleUnitId(2), null, definition.Id, BattleSide.Defender, 51, 0, 0, 1, [UnitModifier.Permanent(modifier.Id)], [], null, [], null, false);
+        BattleState state = new BattleStateBuilder(definitions)
+            .Add(below, GridPosition.FrontBottom)
+            .Add(equal, GridPosition.FrontCenter)
+            .Add(above, GridPosition.FrontTop)
+            .Build(BattleModifiers.None, TestHelpers.SimpleBattleInfo());
+
+        UnitStatsProvider provider = new(definitions, globals, GameScenarioProvider.Empty.Definition);
+
+        Assert.That(provider.GetBattleUnitStats(state, below.Id), Is.EqualTo(new UnitStats(MaxHitpoints: 100, Armor: 3, Regeneration: 5, Initiative: 50, ExperienceKilled: 0, ExperienceNextLevel: 1000)));
+        Assert.That(provider.GetBattleUnitStats(state, equal.Id), Is.EqualTo(new UnitStats(MaxHitpoints: 100, Armor: 10, Regeneration: 5, Initiative: 50, ExperienceKilled: 0, ExperienceNextLevel: 1000)));
+        Assert.That(provider.GetBattleUnitStats(state, above.Id), Is.EqualTo(new UnitStats(MaxHitpoints: 100, Armor: 12, Regeneration: 5, Initiative: 50, ExperienceKilled: 0, ExperienceNextLevel: 1000)));
+    }
+
+    [Test]
+    public void HitpointsConditionalEffectsModifiedMaxTest()
+    {
+        UnitDefinition definition = TestHelpers.SimpleUnitDefinition("unit", maxHitpoints: 100, initiative: 50, damage: 25);
+        UnitModifierDefinition modifier = TestHelpers.SimpleModifier("modifier") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with { Hitpoints = new UnitStatModifier(0, 100) },
+            ConditionalEffects =
+            [
+                new UnitModifierConditionalEffects(
+                    [new UnitModifierCondition.HitpointsPercent(UnitModifierCondition.ComparisonType.Less, 50)],
+                    TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(10, 0) })
+            ]
+        };
+        IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder().AddUnit(definition).AddUnitModifier(modifier).Build();
+        GlobalVariables globals = new();
+
+        BattleUnit below = new(new BattleUnitId(0), null, definition.Id, BattleSide.Defender, 99, 0, 0, 1, [UnitModifier.Permanent(modifier.Id)], [], null, [], null, false);
+        BattleUnit equal = new(new BattleUnitId(1), null, definition.Id, BattleSide.Defender, 100, 0, 0, 1, [UnitModifier.Permanent(modifier.Id)], [], null, [], null, false);
+        BattleState state = new BattleStateBuilder(definitions)
+            .Add(below, GridPosition.FrontBottom)
+            .Add(equal, GridPosition.FrontCenter)
+            .Build(BattleModifiers.None, TestHelpers.SimpleBattleInfo());
+
+        UnitStatsProvider provider = new(definitions, globals, GameScenarioProvider.Empty.Definition);
+
+        Assert.That(provider.GetBattleUnitStats(state, below.Id), Is.EqualTo(new UnitStats(MaxHitpoints: 200, Armor: 10, Regeneration: 5, Initiative: 50, ExperienceKilled: 0, ExperienceNextLevel: 1000)));
+        Assert.That(provider.GetBattleUnitStats(state, equal.Id), Is.EqualTo(new UnitStats(MaxHitpoints: 200, Armor: 0, Regeneration: 5, Initiative: 50, ExperienceKilled: 0, ExperienceNextLevel: 1000)));
+    }
+
+    [Test]
+    public void LevelConditionalEffectsTest()
+    {
+        UnitDefinition lowDefinition = TestHelpers.SimpleUnitDefinition("low", maxHitpoints: 100, initiative: 50, damage: 25) with { Level = 2 };
+        UnitDefinition highDefinition = TestHelpers.SimpleUnitDefinition("high", maxHitpoints: 100, initiative: 50, damage: 25) with { Level = 3 };
+        UnitModifierDefinition modifier = TestHelpers.SimpleModifier("modifier") with
+        {
+            ConditionalEffects =
+            [
+                new UnitModifierConditionalEffects(
+                    [new UnitModifierCondition.Level(UnitModifierCondition.ComparisonType.GreaterOrEqual, 3)],
+                    TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(10, 0) })
+            ]
+        };
+        IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()
+            .AddUnit(lowDefinition)
+            .AddUnit(highDefinition)
+            .AddUnitModifier(modifier)
+            .Build();
+        GlobalVariables globals = new();
+
+        BattleUnit low = new(new BattleUnitId(0), null, lowDefinition.Id, BattleSide.Defender, 100, 0, 0, 2, [UnitModifier.Permanent(modifier.Id)], [], null, [], null, false);
+        BattleUnit high = new(new BattleUnitId(1), null, highDefinition.Id, BattleSide.Defender, 100, 0, 0, 3, [UnitModifier.Permanent(modifier.Id)], [], null, [], null, false);
+        BattleState state = new BattleStateBuilder(definitions)
+            .Add(low, GridPosition.FrontBottom)
+            .Add(high, GridPosition.FrontCenter)
+            .Build(BattleModifiers.None, TestHelpers.SimpleBattleInfo());
+
+        UnitStatsProvider provider = new(definitions, globals, GameScenarioProvider.Empty.Definition);
+
+        Assert.That(provider.GetBattleUnitStats(state, low.Id), Is.EqualTo(new UnitStats(MaxHitpoints: 100, Armor: 0, Regeneration: 5, Initiative: 50, ExperienceKilled: 0, ExperienceNextLevel: 1000)));
+        Assert.That(provider.GetBattleUnitStats(state, high.Id), Is.EqualTo(new UnitStats(MaxHitpoints: 100, Armor: 10, Regeneration: 5, Initiative: 50, ExperienceKilled: 0, ExperienceNextLevel: 1000)));
+    }
+
+    [Test]
+    public void SeveralConditionsTest()
+    {
+        UnitDefinition lowDefinition = TestHelpers.SimpleUnitDefinition("low", maxHitpoints: 100, initiative: 50, damage: 25) with { Level = 2 };
+        UnitDefinition highDefinition = TestHelpers.SimpleUnitDefinition("high", maxHitpoints: 100, initiative: 50, damage: 25) with { Level = 3 };
+        UnitModifierDefinition modifier = TestHelpers.SimpleModifier("modifier") with
+        {
+            ConditionalEffects =
+            [
+                new UnitModifierConditionalEffects(
+                    [
+                        new UnitModifierCondition.HitpointsPercent(UnitModifierCondition.ComparisonType.Less, 50),
+                        new UnitModifierCondition.Level(UnitModifierCondition.ComparisonType.GreaterOrEqual, 3)
+                    ],
+                    TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(10, 0) })
+            ]
+        };
+        IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()
+            .AddUnit(lowDefinition)
+            .AddUnit(highDefinition)
+            .AddUnitModifier(modifier)
+            .Build();
+        GlobalVariables globals = new();
+
+        BattleUnit woundedLow = new(new BattleUnitId(0), null, lowDefinition.Id, BattleSide.Defender, 40, 0, 0, 2, [UnitModifier.Permanent(modifier.Id)], [], null, [], null, false);
+        BattleUnit healthyHigh = new(new BattleUnitId(1), null, highDefinition.Id, BattleSide.Defender, 60, 0, 0, 3, [UnitModifier.Permanent(modifier.Id)], [], null, [], null, false);
+        BattleUnit woundedHigh = new(new BattleUnitId(2), null, highDefinition.Id, BattleSide.Defender, 40, 0, 0, 3, [UnitModifier.Permanent(modifier.Id)], [], null, [], null, false);
+        BattleState state = new BattleStateBuilder(definitions)
+            .Add(woundedLow, GridPosition.FrontBottom)
+            .Add(healthyHigh, GridPosition.FrontCenter)
+            .Add(woundedHigh, GridPosition.FrontTop)
+            .Build(BattleModifiers.None, TestHelpers.SimpleBattleInfo());
+
+        UnitStatsProvider provider = new(definitions, globals, GameScenarioProvider.Empty.Definition);
+
+        Assert.That(provider.GetBattleUnitStats(state, woundedLow.Id), Is.EqualTo(new UnitStats(MaxHitpoints: 100, Armor: 0, Regeneration: 5, Initiative: 50, ExperienceKilled: 0, ExperienceNextLevel: 1000)));
+        Assert.That(provider.GetBattleUnitStats(state, healthyHigh.Id), Is.EqualTo(new UnitStats(MaxHitpoints: 100, Armor: 0, Regeneration: 5, Initiative: 50, ExperienceKilled: 0, ExperienceNextLevel: 1000)));
+        Assert.That(provider.GetBattleUnitStats(state, woundedHigh.Id), Is.EqualTo(new UnitStats(MaxHitpoints: 100, Armor: 10, Regeneration: 5, Initiative: 50, ExperienceKilled: 0, ExperienceNextLevel: 1000)));
+    }
+
+    [Test]
+    public void AttackConditionalEffectsTest()
+    {
+        UnitDefinition definition = TestHelpers.SimpleUnitDefinition("unit", maxHitpoints: 100, initiative: 50, damage: 40);
+        UnitModifierDefinition modifier = TestHelpers.SimpleModifier("modifier") with
+        {
+            ConditionalEffects =
+            [
+                new UnitModifierConditionalEffects(
+                    [new UnitModifierCondition.HitpointsPercent(UnitModifierCondition.ComparisonType.Less, 50)],
+                    TestHelpers.SimpleModifierEffects() with { Damage = new UnitStatModifier(0, 50), Accuracy = new UnitStatModifier(-20, 0), DrainPercent = 25 })
+            ]
+        };
+        IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder().AddUnit(definition).AddUnitModifier(modifier).Build();
+        GlobalVariables globals = new();
+
+        BattleUnit wounded = new(new BattleUnitId(0), null, definition.Id, BattleSide.Defender, 40, 0, 0, 1, [UnitModifier.Permanent(modifier.Id)], [], null, [], null, false);
+        BattleUnit healthy = new(new BattleUnitId(1), null, definition.Id, BattleSide.Defender, 60, 0, 0, 1, [UnitModifier.Permanent(modifier.Id)], [], null, [], null, false);
+        BattleState state = new BattleStateBuilder(definitions)
+            .Add(wounded, GridPosition.FrontBottom)
+            .Add(healthy, GridPosition.FrontCenter)
+            .Build(BattleModifiers.None, TestHelpers.SimpleBattleInfo());
+
+        UnitStatsProvider provider = new(definitions, globals, GameScenarioProvider.Empty.Definition);
+
+        Assert.That(provider.GetBattleAttackStats(state, wounded.Id, definition.Attack), Is.EqualTo(new UnitAttackStats(Accuracy: 80, AccuracyReductionPerTarget: 0, Damage: 60, MaxDamage: 300, Heal: 0, DrainPercent: 25, IncreaseDamagePercent: 0, CriticalHitDamagePercent: 0, CriticalHitAccuracy: 0, DamageShare: 1.0)));
+        Assert.That(provider.GetBattleAttackStats(state, healthy.Id, definition.Attack), Is.EqualTo(new UnitAttackStats(Accuracy: 100, AccuracyReductionPerTarget: 0, Damage: 40, MaxDamage: 300, Heal: 0, DrainPercent: 0, IncreaseDamagePercent: 0, CriticalHitDamagePercent: 0, CriticalHitAccuracy: 0, DamageShare: 1.0)));
+    }
+
+    [Test]
+    public void WorldConditionalEffectsTest()
+    {
+        UnitDefinition definition = TestHelpers.SimpleUnitDefinition("unit", maxHitpoints: 100, initiative: 50, damage: 40);
+        UnitModifierDefinition modifier = TestHelpers.SimpleModifier("modifier") with
+        {
+            ConditionalEffects =
+            [
+                new UnitModifierConditionalEffects(
+                    [new UnitModifierCondition.HitpointsPercent(UnitModifierCondition.ComparisonType.Less, 50)],
+                    TestHelpers.SimpleModifierEffects() with { RegenerationPercent = 20, Damage = new UnitStatModifier(10, 0) })
+            ]
+        };
+        IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder().AddUnit(definition).AddUnitModifier(modifier).Build();
+        GlobalVariables globals = new();
+
+        WorldUnit wounded = TestHelpers.SimpleUnit(new WorldUnitId("wounded"), definition) with { Hitpoints = 40, Modifiers = [UnitModifier.Permanent(modifier.Id)] };
+        WorldUnit healthy = TestHelpers.SimpleUnit(new WorldUnitId("healthy"), definition) with { Hitpoints = 60, Modifiers = [UnitModifier.Permanent(modifier.Id)] };
+        UnitStatsProvider provider = new(definitions, globals, GameScenarioProvider.Empty.Definition);
+
+        Assert.That(provider.GetWorldUnitStats(wounded), Is.EqualTo(new UnitStats(MaxHitpoints: 100, Armor: 0, Regeneration: 20, Initiative: 50, ExperienceKilled: 0, ExperienceNextLevel: 1000)));
+        Assert.That(provider.GetWorldUnitStats(healthy), Is.EqualTo(new UnitStats(MaxHitpoints: 100, Armor: 0, Regeneration: 5, Initiative: 50, ExperienceKilled: 0, ExperienceNextLevel: 1000)));
+        Assert.That(provider.GetWorldAttackStats(wounded, definition.Attack), Is.EqualTo(new UnitAttackStats(Accuracy: 100, AccuracyReductionPerTarget: 0, Damage: 50, MaxDamage: 300, Heal: 0, DrainPercent: 0, IncreaseDamagePercent: 0, CriticalHitDamagePercent: 0, CriticalHitAccuracy: 0, DamageShare: 1.0)));
+        Assert.That(provider.GetWorldAttackStats(healthy, definition.Attack), Is.EqualTo(new UnitAttackStats(Accuracy: 100, AccuracyReductionPerTarget: 0, Damage: 40, MaxDamage: 300, Heal: 0, DrainPercent: 0, IncreaseDamagePercent: 0, CriticalHitDamagePercent: 0, CriticalHitAccuracy: 0, DamageShare: 1.0)));
+    }
+
+    [Test]
+    public void HitpointsConditionalEffectsConditionalMaxTest()
+    {
+        UnitDefinition definition = TestHelpers.SimpleUnitDefinition("unit", maxHitpoints: 100, initiative: 50, damage: 25) with { Level = 3 };
+        UnitModifierDefinition modifier = TestHelpers.SimpleModifier("modifier") with
+        {
+            ConditionalEffects =
+            [
+                new UnitModifierConditionalEffects(
+                    [new UnitModifierCondition.Level(UnitModifierCondition.ComparisonType.GreaterOrEqual, 3)],
+                    TestHelpers.SimpleModifierEffects() with { Hitpoints = new UnitStatModifier(0, 100) }),
+                new UnitModifierConditionalEffects(
+                    [new UnitModifierCondition.HitpointsPercent(UnitModifierCondition.ComparisonType.Less, 50)],
+                    TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(10, 0) })
+            ]
+        };
+        IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder().AddUnit(definition).AddUnitModifier(modifier).Build();
+        GlobalVariables globals = new();
+
+        BattleUnit below = new(new BattleUnitId(0), null, definition.Id, BattleSide.Defender, 99, 0, 0, 3, [UnitModifier.Permanent(modifier.Id)], [], null, [], null, false);
+        BattleUnit equal = new(new BattleUnitId(1), null, definition.Id, BattleSide.Defender, 100, 0, 0, 3, [UnitModifier.Permanent(modifier.Id)], [], null, [], null, false);
+        BattleState state = new BattleStateBuilder(definitions)
+            .Add(below, GridPosition.FrontBottom)
+            .Add(equal, GridPosition.FrontCenter)
+            .Build(BattleModifiers.None, TestHelpers.SimpleBattleInfo());
+
+        UnitStatsProvider provider = new(definitions, globals, GameScenarioProvider.Empty.Definition);
+
+        Assert.That(provider.GetBattleUnitStats(state, below.Id), Is.EqualTo(new UnitStats(MaxHitpoints: 200, Armor: 10, Regeneration: 5, Initiative: 50, ExperienceKilled: 0, ExperienceNextLevel: 1000)));
+        Assert.That(provider.GetBattleUnitStats(state, equal.Id), Is.EqualTo(new UnitStats(MaxHitpoints: 200, Armor: 0, Regeneration: 5, Initiative: 50, ExperienceKilled: 0, ExperienceNextLevel: 1000)));
     }
 }

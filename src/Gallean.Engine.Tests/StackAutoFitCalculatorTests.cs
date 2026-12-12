@@ -1125,7 +1125,7 @@ public sealed class StackAutoFitCalculatorTests
     public void LeaderAbilityTest()
     {
         UnitDefinition leaderDefinition = CreateLeaderDefinition(LeaderAbility.None);
-        UnitModifierDefinition bannerLore = TestHelpers.SimpleModifier("banner-lore") with { LeaderAbilities = LeaderAbility.BannerUse };
+        UnitModifierDefinition bannerLore = TestHelpers.SimpleModifier("banner-lore") with { Effects = TestHelpers.SimpleModifierEffects() with { LeaderAbilities = LeaderAbility.BannerUse } };
         ItemDefinition banner = CreateItem("banner", ItemCategory.Banner, 200, modifier: null);
         IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()
             .AddUnit(leaderDefinition)
@@ -1164,7 +1164,7 @@ public sealed class StackAutoFitCalculatorTests
     public void EquipmentAbilityTest()
     {
         UnitDefinition leaderDefinition = CreateLeaderDefinition(LeaderAbility.None);
-        UnitModifierDefinition bannerLore = TestHelpers.SimpleModifier("banner-lore") with { LeaderAbilities = LeaderAbility.BannerUse };
+        UnitModifierDefinition bannerLore = TestHelpers.SimpleModifier("banner-lore") with { Effects = TestHelpers.SimpleModifierEffects() with { LeaderAbilities = LeaderAbility.BannerUse } };
         ItemDefinition tome = CreateItem("tome", ItemCategory.Jewel, 300, bannerLore.Id);
         ItemDefinition banner = CreateItem("banner", ItemCategory.Banner, 200, modifier: null);
         IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()

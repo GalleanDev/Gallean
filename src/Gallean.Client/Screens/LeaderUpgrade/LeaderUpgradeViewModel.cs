@@ -175,7 +175,7 @@ internal sealed partial class LeaderUpgradeViewModel : AbstractGameScreenViewMod
             {
                 UnitModifierDefinition modifier = GameModel.Definitions.GetUnitModifier(upgrade.Definition.ModifierId);
 
-                if (modifier.Leadership.Flat > 0)
+                if (modifier.Effects.Leadership.Flat > 0)
                 {
                     return upgrade.Definition;
                 }

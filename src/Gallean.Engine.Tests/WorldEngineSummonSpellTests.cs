@@ -441,7 +441,10 @@ public sealed class WorldEngineSummonSpellTests
 
         UnitModifierDefinition modifier = TestHelpers.SimpleModifier("boost") with
         {
-            Damage = new UnitStatModifier(0, 50)
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                Damage = new UnitStatModifier(0, 50)
+            }
         };
 
         WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map);

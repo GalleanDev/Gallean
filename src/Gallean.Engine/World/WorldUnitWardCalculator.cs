@@ -12,7 +12,9 @@ internal static class WorldUnitWardCalculator
 
         foreach (UnitModifier modifier in unit.Modifiers)
         {
-            wards.AddRange(definitions.GetUnitModifier(modifier.DefinitionId).Wards);
+            UnitModifierDefinition modifierDefinition = definitions.GetUnitModifier(modifier.DefinitionId);
+
+            wards.AddRange(modifierDefinition.Effects.Wards);
         }
 
         return wards.ToImmutable();

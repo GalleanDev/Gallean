@@ -382,7 +382,10 @@ public sealed class WorldEngineWeakenSpellTests
 
         UnitModifierDefinition modifier = TestHelpers.SimpleModifier("modifier") with
         {
-            MaxMovement = new UnitStatModifier(0, -100)
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                MaxMovement = new UnitStatModifier(0, -100)
+            }
         };
 
         WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map) with
@@ -453,7 +456,10 @@ public sealed class WorldEngineWeakenSpellTests
 
         UnitModifierDefinition modifier = TestHelpers.SimpleModifier("modifier") with
         {
-            MaxMovement = new UnitStatModifier(0, -100)
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                MaxMovement = new UnitStatModifier(0, -100)
+            }
         };
 
         WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map) with

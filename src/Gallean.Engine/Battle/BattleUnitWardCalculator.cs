@@ -30,7 +30,7 @@ internal static class BattleUnitWardCalculator
 
             UnitModifierDefinition modifier = definitions.GetUnitModifier(modifierId);
 
-            foreach (UnitWard ward in modifier.Wards)
+            foreach (UnitWard ward in modifier.Effects.Wards)
             {
                 if (!unit.Wards.Contains(ward) && grants.All(grant => grant.Ward != ward))
                 {

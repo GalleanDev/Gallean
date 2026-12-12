@@ -60,7 +60,7 @@ internal sealed class ShatterAttackResolver : BattleAbstractAttackResolver, ISta
         int fortificationArmor = fortificationEffect?.Armor ?? 0;
 
         UnitDefinition targetDefinition = context.Definitions.GetUnit(target.DefinitionId);
-        UnitStats unitStats = UnitStatsCalculator.GetStats(targetDefinition, target.Level, target.Modifiers, context.Definitions, context.Globals);
+        UnitStats unitStats = UnitStatsCalculator.GetStats(targetDefinition, target.Level, target.Hitpoints, target.Modifiers, context.Definitions, context.Globals);
 
         int result = attackStats.Damage;
         if (result > 0)

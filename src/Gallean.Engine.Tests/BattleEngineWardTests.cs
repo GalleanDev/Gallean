@@ -178,9 +178,12 @@ public sealed class BattleEngineWardTests
     {
         UnitModifierDefinition modifier = TestHelpers.SimpleModifier("modifier") with
         {
-            Wards = [new UnitAttackSourceWard(UnitAttackSource.Fire, UnitWardCategory.Once)]
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                Wards = [new UnitAttackSourceWard(UnitAttackSource.Fire, UnitWardCategory.Once)]
+            }
         };
-        UnitWard ward = modifier.Wards[0];
+        UnitWard ward = modifier.Effects.Wards[0];
         UnitDefinition attackerDefinition = TestHelpers.SimpleUnitDefinition("attacker", maxHitpoints: 10, initiative: 50, damage: 5) with
         {
             Attack = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("fire"), initiative: 50, damage: 5, accuracy: 100, reach: UnitAttackReach.Any) with

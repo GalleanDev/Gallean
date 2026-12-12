@@ -248,21 +248,23 @@ public sealed class MageTabViewModelTests
         UnitModifierDefinition discount = new(
             new UnitModifierDefinitionId("discount"),
             DescriptionTextId: new GlobalTextId("description"),
-            MoveAbility: UnitMoveAbility.None,
-            MaxMovement: default,
-            Leadership: default,
-            VisionRadius: default,
-            Hitpoints: default,
-            RegenerationPercent: default,
-            Armor: default,
-            Initiative: default,
-            Damage: default,
-            Accuracy: default,
-            DrainPercent: 0,
-            FastRetreat: false,
-            PurchaseDiscountPercent: 10,
-            LeaderAbilities: LeaderAbility.None,
-            Wards: []);
+            new UnitModifierEffects(
+                MoveAbility: UnitMoveAbility.None,
+                MaxMovement: default,
+                Leadership: default,
+                VisionRadius: default,
+                Hitpoints: default,
+                RegenerationPercent: default,
+                Armor: default,
+                Initiative: default,
+                Damage: default,
+                Accuracy: default,
+                DrainPercent: 0,
+                FastRetreat: false,
+                PurchaseDiscountPercent: 10,
+                LeaderAbilities: LeaderAbility.None,
+                Wards: []),
+            ConditionalEffects: []);
 
         WorldSpellDefinition spellDefinition = Spell("spell", level: 2, new WorldResourceSet(200, 0, 0, 0, 0, 0));
 

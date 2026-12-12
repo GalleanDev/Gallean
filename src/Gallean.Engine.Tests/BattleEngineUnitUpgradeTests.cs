@@ -221,7 +221,10 @@ public sealed class BattleEngineUnitUpgradeTests
 
         UnitModifierDefinition fastRetreatModifier = TestHelpers.SimpleModifier("fastretreat") with
         {
-            FastRetreat = true
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                FastRetreat = true
+            }
         };
 
         BattleUnit squire = new(new BattleUnitId(0), null, squireDefinition.Id, BattleSide.Attacker, 10, 7, 5, 1, [UnitModifier.Permanent(fastRetreatModifier.Id)], [], null, [], null, false);
@@ -295,7 +298,10 @@ public sealed class BattleEngineUnitUpgradeTests
 
         UnitModifierDefinition fastRetreatModifier = TestHelpers.SimpleModifier("fastretreat") with
         {
-            FastRetreat = true
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                FastRetreat = true
+            }
         };
 
         BattleUnit squire = new(new BattleUnitId(0), null, squireDefinition.Id, BattleSide.Attacker, 10, 7, 5, 1, [UnitModifier.Permanent(fastRetreatModifier.Id)], [], null, [], null, false);

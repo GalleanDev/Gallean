@@ -351,7 +351,10 @@ public sealed class BattleEngineAlternativeAttackTests
 
         UnitModifierDefinition weaponModifier = TestHelpers.SimpleModifier("weapon") with
         {
-            Damage = new UnitStatModifier(0, 50)
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                Damage = new UnitStatModifier(0, 50)
+            }
         };
 
         BattleUnit doppelganger = new(new BattleUnitId(0), null, doppelgangerDefinition.Id, BattleSide.Attacker, 60, 0, 0, 3, [UnitModifier.Permanent(weaponModifier.Id)], [], null, [], null, false);

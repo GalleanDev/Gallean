@@ -84,7 +84,10 @@ public sealed class BattleEngineEquipmentAttackTests
             HighLevelUpgrade: UnitDynamicUpgrade.Empty);
         UnitModifierDefinition damageBonus = TestHelpers.SimpleModifier("damage") with
         {
-            Damage = new UnitStatModifier(0, 100)
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                Damage = new UnitStatModifier(0, 100)
+            }
         };
 
         BattleUnit leader = new(

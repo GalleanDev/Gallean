@@ -16,7 +16,7 @@ public sealed class UnitStatsCalculatorTests
         UnitDefinition definition = BaseUnit();
         IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder().AddUnit(definition).Build();
 
-        UnitStats stats = UnitStatsCalculator.GetStats(definition, definition.Level, [], definitions, new GlobalVariables());
+        UnitStats stats = UnitStatsCalculator.GetBaseStats(definition, definition.Level, definitions, new GlobalVariables());
 
         Assert.That(stats, Is.EqualTo(new UnitStats(
             MaxHitpoints: 100,
@@ -34,12 +34,18 @@ public sealed class UnitStatsCalculatorTests
 
         UnitModifierDefinition armorBonus = TestHelpers.SimpleModifier("armor") with
         {
-            Armor = new UnitStatModifier(20, 0)
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                Armor = new UnitStatModifier(20, 0)
+            }
         };
 
         UnitModifierDefinition hitpointsBonus = TestHelpers.SimpleModifier("hitpoints") with
         {
-            Hitpoints = new UnitStatModifier(0, 15)
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                Hitpoints = new UnitStatModifier(0, 15)
+            }
         };
 
         IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()
@@ -48,7 +54,7 @@ public sealed class UnitStatsCalculatorTests
             .AddUnitModifier(hitpointsBonus)
             .Build();
 
-        UnitStats stats = UnitStatsCalculator.GetStats(definition, definition.Level, [UnitModifier.Permanent(armorBonus.Id), UnitModifier.Permanent(hitpointsBonus.Id)], definitions, new GlobalVariables());
+        UnitStats stats = UnitStatsCalculator.GetStats(definition, definition.Level, definition.MaxHitpoints, [UnitModifier.Permanent(armorBonus.Id), UnitModifier.Permanent(hitpointsBonus.Id)], definitions, new GlobalVariables());
 
         Assert.That(stats, Is.EqualTo(new UnitStats(
             MaxHitpoints: 115,
@@ -66,7 +72,10 @@ public sealed class UnitStatsCalculatorTests
 
         UnitModifierDefinition initiativeBonus = TestHelpers.SimpleModifier("initiative") with
         {
-            Initiative = new UnitStatModifier(0, 10)
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                Initiative = new UnitStatModifier(0, 10)
+            }
         };
 
         IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()
@@ -77,6 +86,7 @@ public sealed class UnitStatsCalculatorTests
         UnitStats stats = UnitStatsCalculator.GetStats(
             definition,
             definition.Level,
+            definition.MaxHitpoints,
             [UnitModifier.Permanent(initiativeBonus.Id), UnitModifier.Permanent(initiativeBonus.Id)],
             definitions,
             new GlobalVariables());
@@ -97,7 +107,10 @@ public sealed class UnitStatsCalculatorTests
 
         UnitModifierDefinition damageBonus = TestHelpers.SimpleModifier("damage") with
         {
-            Damage = new UnitStatModifier(0, 50)
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                Damage = new UnitStatModifier(0, 50)
+            }
         };
 
         IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()
@@ -121,7 +134,10 @@ public sealed class UnitStatsCalculatorTests
 
         UnitModifierDefinition armorBonus = TestHelpers.SimpleModifier("armor") with
         {
-            Armor = new UnitStatModifier(20, 0)
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                Armor = new UnitStatModifier(20, 0)
+            }
         };
 
         IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()
@@ -129,7 +145,7 @@ public sealed class UnitStatsCalculatorTests
             .AddUnitModifier(armorBonus)
             .Build();
 
-        UnitStats stats = UnitStatsCalculator.GetStats(definition, definition.Level, [UnitModifier.Permanent(armorBonus.Id)], definitions, new GlobalVariables());
+        UnitStats stats = UnitStatsCalculator.GetStats(definition, definition.Level, definition.MaxHitpoints, [UnitModifier.Permanent(armorBonus.Id)], definitions, new GlobalVariables());
 
         Assert.That(stats, Is.EqualTo(new UnitStats(
             MaxHitpoints: 100,
@@ -147,7 +163,10 @@ public sealed class UnitStatsCalculatorTests
 
         UnitModifierDefinition armorBonus = TestHelpers.SimpleModifier("armor") with
         {
-            Armor = new UnitStatModifier(9, 0)
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                Armor = new UnitStatModifier(9, 0)
+            }
         };
 
         IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()
@@ -155,7 +174,7 @@ public sealed class UnitStatsCalculatorTests
             .AddUnitModifier(armorBonus)
             .Build();
 
-        UnitStats stats = UnitStatsCalculator.GetStats(definition, definition.Level, [UnitModifier.Permanent(armorBonus.Id)], definitions, new GlobalVariables());
+        UnitStats stats = UnitStatsCalculator.GetStats(definition, definition.Level, definition.MaxHitpoints, [UnitModifier.Permanent(armorBonus.Id)], definitions, new GlobalVariables());
 
         Assert.That(stats, Is.EqualTo(new UnitStats(
             MaxHitpoints: 100,
@@ -173,7 +192,10 @@ public sealed class UnitStatsCalculatorTests
 
         UnitModifierDefinition damageBonus = TestHelpers.SimpleModifier("damage") with
         {
-            Damage = new UnitStatModifier(100, 0)
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                Damage = new UnitStatModifier(100, 0)
+            }
         };
 
         IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()
@@ -181,7 +203,7 @@ public sealed class UnitStatsCalculatorTests
             .AddUnitModifier(damageBonus)
             .Build();
 
-        UnitAttackStats attackStats = UnitAttackStatsCalculator.CalculateForUnit(definition, definition.Attack, definition.Level, [UnitModifier.Permanent(damageBonus.Id)], LeaderAbility.None, definitions, new GlobalVariables());
+        UnitAttackStats attackStats = UnitAttackStatsCalculator.CalculateForUnit(definition, definition.Attack, definition.Level, definition.MaxHitpoints, [UnitModifier.Permanent(damageBonus.Id)], LeaderAbility.None, definitions, new GlobalVariables());
 
         Assert.That(attackStats, Is.EqualTo(new UnitAttackStats(Accuracy: 100, AccuracyReductionPerTarget: 0, Damage: 300, MaxDamage: 300, Heal: 0, DrainPercent: 0, IncreaseDamagePercent: 0, CriticalHitDamagePercent: 0, CriticalHitAccuracy: 0, DamageShare: 1.0)));
     }
@@ -193,7 +215,10 @@ public sealed class UnitStatsCalculatorTests
 
         UnitModifierDefinition damageBonus = TestHelpers.SimpleModifier("damage") with
         {
-            Damage = new UnitStatModifier(49, 0)
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                Damage = new UnitStatModifier(49, 0)
+            }
         };
 
         IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()
@@ -201,7 +226,7 @@ public sealed class UnitStatsCalculatorTests
             .AddUnitModifier(damageBonus)
             .Build();
 
-        UnitAttackStats attackStats = UnitAttackStatsCalculator.CalculateForUnit(definition, definition.Attack, definition.Level, [UnitModifier.Permanent(damageBonus.Id)], LeaderAbility.None, definitions, new GlobalVariables());
+        UnitAttackStats attackStats = UnitAttackStatsCalculator.CalculateForUnit(definition, definition.Attack, definition.Level, definition.MaxHitpoints, [UnitModifier.Permanent(damageBonus.Id)], LeaderAbility.None, definitions, new GlobalVariables());
 
         Assert.That(attackStats, Is.EqualTo(new UnitAttackStats(Accuracy: 100, AccuracyReductionPerTarget: 0, Damage: 299, MaxDamage: 300, Heal: 0, DrainPercent: 0, IncreaseDamagePercent: 0, CriticalHitDamagePercent: 0, CriticalHitAccuracy: 0, DamageShare: 1.0)));
     }
@@ -213,7 +238,10 @@ public sealed class UnitStatsCalculatorTests
 
         UnitModifierDefinition visionBonus = TestHelpers.SimpleModifier("vision") with
         {
-            VisionRadius = new UnitStatModifier(5, 0)
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                VisionRadius = new UnitStatModifier(5, 0)
+            }
         };
 
         IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()
@@ -233,7 +261,10 @@ public sealed class UnitStatsCalculatorTests
 
         UnitModifierDefinition visionBonus = TestHelpers.SimpleModifier("vision") with
         {
-            VisionRadius = new UnitStatModifier(2, 0)
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                VisionRadius = new UnitStatModifier(2, 0)
+            }
         };
 
         IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()
@@ -253,7 +284,10 @@ public sealed class UnitStatsCalculatorTests
 
         UnitModifierDefinition hitpointsBonus = TestHelpers.SimpleModifier("hitpoints") with
         {
-            Hitpoints = new UnitStatModifier(1500, 0)
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                Hitpoints = new UnitStatModifier(1500, 0)
+            }
         };
 
         IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()
@@ -261,7 +295,7 @@ public sealed class UnitStatsCalculatorTests
             .AddUnitModifier(hitpointsBonus)
             .Build();
 
-        UnitStats stats = UnitStatsCalculator.GetStats(definition, definition.Level, [UnitModifier.Permanent(hitpointsBonus.Id)], definitions, new GlobalVariables());
+        UnitStats stats = UnitStatsCalculator.GetStats(definition, definition.Level, definition.MaxHitpoints, [UnitModifier.Permanent(hitpointsBonus.Id)], definitions, new GlobalVariables());
 
         Assert.That(stats, Is.EqualTo(new UnitStats(
             MaxHitpoints: 9999,
@@ -279,7 +313,10 @@ public sealed class UnitStatsCalculatorTests
 
         UnitModifierDefinition hitpointsBonus = TestHelpers.SimpleModifier("hitpoints") with
         {
-            Hitpoints = new UnitStatModifier(998, 0)
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                Hitpoints = new UnitStatModifier(998, 0)
+            }
         };
 
         IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()
@@ -287,7 +324,7 @@ public sealed class UnitStatsCalculatorTests
             .AddUnitModifier(hitpointsBonus)
             .Build();
 
-        UnitStats stats = UnitStatsCalculator.GetStats(definition, definition.Level, [UnitModifier.Permanent(hitpointsBonus.Id)], definitions, new GlobalVariables());
+        UnitStats stats = UnitStatsCalculator.GetStats(definition, definition.Level, definition.MaxHitpoints, [UnitModifier.Permanent(hitpointsBonus.Id)], definitions, new GlobalVariables());
 
         Assert.That(stats, Is.EqualTo(new UnitStats(
             MaxHitpoints: 9998,
@@ -305,7 +342,10 @@ public sealed class UnitStatsCalculatorTests
 
         UnitModifierDefinition initiativeBonus = TestHelpers.SimpleModifier("initiative") with
         {
-            Initiative = new UnitStatModifier(50, 0)
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                Initiative = new UnitStatModifier(50, 0)
+            }
         };
 
         IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()
@@ -313,7 +353,7 @@ public sealed class UnitStatsCalculatorTests
             .AddUnitModifier(initiativeBonus)
             .Build();
 
-        UnitStats stats = UnitStatsCalculator.GetStats(definition, definition.Level, [UnitModifier.Permanent(initiativeBonus.Id)], definitions, new GlobalVariables());
+        UnitStats stats = UnitStatsCalculator.GetStats(definition, definition.Level, definition.MaxHitpoints, [UnitModifier.Permanent(initiativeBonus.Id)], definitions, new GlobalVariables());
 
         Assert.That(stats, Is.EqualTo(new UnitStats(
             MaxHitpoints: 100,
@@ -331,7 +371,10 @@ public sealed class UnitStatsCalculatorTests
 
         UnitModifierDefinition initiativeBonus = TestHelpers.SimpleModifier("initiative") with
         {
-            Initiative = new UnitStatModifier(29, 0)
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                Initiative = new UnitStatModifier(29, 0)
+            }
         };
 
         IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()
@@ -339,7 +382,7 @@ public sealed class UnitStatsCalculatorTests
             .AddUnitModifier(initiativeBonus)
             .Build();
 
-        UnitStats stats = UnitStatsCalculator.GetStats(definition, definition.Level, [UnitModifier.Permanent(initiativeBonus.Id)], definitions, new GlobalVariables());
+        UnitStats stats = UnitStatsCalculator.GetStats(definition, definition.Level, definition.MaxHitpoints, [UnitModifier.Permanent(initiativeBonus.Id)], definitions, new GlobalVariables());
 
         Assert.That(stats, Is.EqualTo(new UnitStats(
             MaxHitpoints: 100,
@@ -360,7 +403,10 @@ public sealed class UnitStatsCalculatorTests
 
         UnitModifierDefinition accuracyBonus = TestHelpers.SimpleModifier("accuracy") with
         {
-            Accuracy = new UnitStatModifier(30, 0)
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                Accuracy = new UnitStatModifier(30, 0)
+            }
         };
 
         IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()
@@ -368,8 +414,8 @@ public sealed class UnitStatsCalculatorTests
             .AddUnitModifier(accuracyBonus)
             .Build();
 
-        UnitStats stats = UnitStatsCalculator.GetStats(definition, definition.Level, [UnitModifier.Permanent(accuracyBonus.Id)], definitions, new GlobalVariables());
-        UnitAttackStats attackStats = UnitAttackStatsCalculator.CalculateForUnit(definition, definition.Attack, definition.Level, [UnitModifier.Permanent(accuracyBonus.Id)], LeaderAbility.None, definitions, new GlobalVariables());
+        UnitStats stats = UnitStatsCalculator.GetStats(definition, definition.Level, definition.MaxHitpoints, [UnitModifier.Permanent(accuracyBonus.Id)], definitions, new GlobalVariables());
+        UnitAttackStats attackStats = UnitAttackStatsCalculator.CalculateForUnit(definition, definition.Attack, definition.Level, definition.MaxHitpoints, [UnitModifier.Permanent(accuracyBonus.Id)], LeaderAbility.None, definitions, new GlobalVariables());
 
         Assert.That(stats, Is.EqualTo(new UnitStats(
             MaxHitpoints: 100,
@@ -392,7 +438,10 @@ public sealed class UnitStatsCalculatorTests
 
         UnitModifierDefinition accuracyBonus = TestHelpers.SimpleModifier("accuracy") with
         {
-            Accuracy = new UnitStatModifier(19, 0)
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                Accuracy = new UnitStatModifier(19, 0)
+            }
         };
 
         IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()
@@ -400,8 +449,8 @@ public sealed class UnitStatsCalculatorTests
             .AddUnitModifier(accuracyBonus)
             .Build();
 
-        UnitStats stats = UnitStatsCalculator.GetStats(definition, definition.Level, [UnitModifier.Permanent(accuracyBonus.Id)], definitions, new GlobalVariables());
-        UnitAttackStats attackStats = UnitAttackStatsCalculator.CalculateForUnit(definition, definition.Attack, definition.Level, [UnitModifier.Permanent(accuracyBonus.Id)], LeaderAbility.None, definitions, new GlobalVariables());
+        UnitStats stats = UnitStatsCalculator.GetStats(definition, definition.Level, definition.MaxHitpoints, [UnitModifier.Permanent(accuracyBonus.Id)], definitions, new GlobalVariables());
+        UnitAttackStats attackStats = UnitAttackStatsCalculator.CalculateForUnit(definition, definition.Attack, definition.Level, definition.MaxHitpoints, [UnitModifier.Permanent(accuracyBonus.Id)], LeaderAbility.None, definitions, new GlobalVariables());
 
         Assert.That(stats, Is.EqualTo(new UnitStats(
             MaxHitpoints: 100,
@@ -421,12 +470,18 @@ public sealed class UnitStatsCalculatorTests
 
         UnitModifierDefinition weaponDrain = TestHelpers.SimpleModifier("weapondrain") with
         {
-            DrainPercent = 25
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                DrainPercent = 25
+            }
         };
 
         UnitModifierDefinition amuletDrain = TestHelpers.SimpleModifier("amuletdrain") with
         {
-            DrainPercent = 10
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                DrainPercent = 10
+            }
         };
 
         IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()
@@ -439,6 +494,7 @@ public sealed class UnitStatsCalculatorTests
             definition,
             definition.Attack,
             definition.Level,
+            definition.MaxHitpoints,
             [UnitModifier.Permanent(weaponDrain.Id), UnitModifier.Permanent(amuletDrain.Id)],
             LeaderAbility.None,
             definitions,
@@ -454,7 +510,10 @@ public sealed class UnitStatsCalculatorTests
 
         UnitModifierDefinition regenerationBonus = TestHelpers.SimpleModifier("regeneration") with
         {
-            RegenerationPercent = 10
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                RegenerationPercent = 10
+            }
         };
 
         IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()
@@ -462,7 +521,7 @@ public sealed class UnitStatsCalculatorTests
             .AddUnitModifier(regenerationBonus)
             .Build();
 
-        UnitStats stats = UnitStatsCalculator.GetStats(definition, definition.Level, [UnitModifier.Permanent(regenerationBonus.Id)], definitions, new GlobalVariables());
+        UnitStats stats = UnitStatsCalculator.GetStats(definition, definition.Level, definition.MaxHitpoints, [UnitModifier.Permanent(regenerationBonus.Id)], definitions, new GlobalVariables());
 
         Assert.That(stats, Is.EqualTo(new UnitStats(
             MaxHitpoints: 100,
@@ -480,7 +539,10 @@ public sealed class UnitStatsCalculatorTests
 
         UnitModifierDefinition regenerationBonus = TestHelpers.SimpleModifier("regeneration") with
         {
-            RegenerationPercent = 10
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                RegenerationPercent = 10
+            }
         };
 
         IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()
@@ -488,7 +550,7 @@ public sealed class UnitStatsCalculatorTests
             .AddUnitModifier(regenerationBonus)
             .Build();
 
-        UnitStats stats = UnitStatsCalculator.GetStats(definition, definition.Level, [UnitModifier.Permanent(regenerationBonus.Id)], definitions, new GlobalVariables());
+        UnitStats stats = UnitStatsCalculator.GetStats(definition, definition.Level, definition.MaxHitpoints, [UnitModifier.Permanent(regenerationBonus.Id)], definitions, new GlobalVariables());
 
         Assert.That(stats, Is.EqualTo(new UnitStats(
             MaxHitpoints: 100,
@@ -506,12 +568,18 @@ public sealed class UnitStatsCalculatorTests
 
         UnitModifierDefinition lowerRegeneration = TestHelpers.SimpleModifier("lower-regeneration") with
         {
-            RegenerationPercent = 10
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                RegenerationPercent = 10
+            }
         };
 
         UnitModifierDefinition higherRegeneration = TestHelpers.SimpleModifier("higher-regeneration") with
         {
-            RegenerationPercent = 15
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                RegenerationPercent = 15
+            }
         };
 
         IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()
@@ -523,6 +591,7 @@ public sealed class UnitStatsCalculatorTests
         UnitStats stats = UnitStatsCalculator.GetStats(
             definition,
             definition.Level,
+            definition.MaxHitpoints,
             [UnitModifier.Permanent(higherRegeneration.Id), UnitModifier.Permanent(lowerRegeneration.Id)],
             definitions,
             new GlobalVariables());
@@ -543,7 +612,10 @@ public sealed class UnitStatsCalculatorTests
 
         UnitModifierDefinition regenerationBonus = TestHelpers.SimpleModifier("regeneration") with
         {
-            RegenerationPercent = 10
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                RegenerationPercent = 10
+            }
         };
 
         IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()
@@ -551,7 +623,7 @@ public sealed class UnitStatsCalculatorTests
             .AddUnitModifier(regenerationBonus)
             .Build();
 
-        UnitStats stats = UnitStatsCalculator.GetStats(definition, definition.Level, [UnitModifier.Permanent(regenerationBonus.Id)], definitions, new GlobalVariables());
+        UnitStats stats = UnitStatsCalculator.GetStats(definition, definition.Level, definition.MaxHitpoints, [UnitModifier.Permanent(regenerationBonus.Id)], definitions, new GlobalVariables());
 
         Assert.That(stats, Is.EqualTo(new UnitStats(
             MaxHitpoints: 100,
@@ -598,7 +670,7 @@ public sealed class UnitStatsCalculatorTests
             .AddUnitDynamicUpgrade(dynamicUpgrade)
             .Build();
 
-        UnitStats stats = UnitStatsCalculator.GetStats(definition, definition.Level + 2, [], definitions, new GlobalVariables());
+        UnitStats stats = UnitStatsCalculator.GetBaseStats(definition, definition.Level + 2, definitions, new GlobalVariables());
 
         Assert.That(stats, Is.EqualTo(new UnitStats(
             MaxHitpoints: 120,
@@ -649,7 +721,10 @@ public sealed class UnitStatsCalculatorTests
 
         UnitModifierDefinition fireWard = TestHelpers.SimpleModifier("fireward") with
         {
-            Wards = [new UnitAttackSourceWard(UnitAttackSource.Fire, UnitWardCategory.Once)]
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                Wards = [new UnitAttackSourceWard(UnitAttackSource.Fire, UnitWardCategory.Once)]
+            }
         };
 
         IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()
@@ -739,12 +814,18 @@ public sealed class UnitStatsCalculatorTests
 
         UnitModifierDefinition flatHitpoints = TestHelpers.SimpleModifier("flatHitpoints") with
         {
-            Hitpoints = new UnitStatModifier(50, 0)
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                Hitpoints = new UnitStatModifier(50, 0)
+            }
         };
 
         UnitModifierDefinition percentHitpoints = TestHelpers.SimpleModifier("percentHitpoints") with
         {
-            Hitpoints = new UnitStatModifier(0, 20)
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                Hitpoints = new UnitStatModifier(0, 20)
+            }
         };
 
         IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()
@@ -756,6 +837,7 @@ public sealed class UnitStatsCalculatorTests
         UnitStats stats = UnitStatsCalculator.GetStats(
             definition,
             definition.Level,
+            definition.MaxHitpoints,
             [UnitModifier.Permanent(flatHitpoints.Id), UnitModifier.Permanent(percentHitpoints.Id)],
             definitions,
             new GlobalVariables());
@@ -776,12 +858,18 @@ public sealed class UnitStatsCalculatorTests
 
         UnitModifierDefinition armorLoss = TestHelpers.SimpleModifier("armorLoss") with
         {
-            Armor = new UnitStatModifier(-50, 0)
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                Armor = new UnitStatModifier(-50, 0)
+            }
         };
 
         UnitModifierDefinition armorGain = TestHelpers.SimpleModifier("armorGain") with
         {
-            Armor = new UnitStatModifier(20, 0)
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                Armor = new UnitStatModifier(20, 0)
+            }
         };
 
         IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()
@@ -793,6 +881,7 @@ public sealed class UnitStatsCalculatorTests
         UnitStats stats = UnitStatsCalculator.GetStats(
             definition,
             definition.Level,
+            definition.MaxHitpoints,
             [UnitModifier.Permanent(armorLoss.Id), UnitModifier.Permanent(armorGain.Id)],
             definitions,
             new GlobalVariables());
@@ -813,7 +902,10 @@ public sealed class UnitStatsCalculatorTests
 
         UnitModifierDefinition leadershipLoss = TestHelpers.SimpleModifier("leadershipLoss") with
         {
-            Leadership = new UnitStatModifier(-1, 0)
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                Leadership = new UnitStatModifier(-1, 0)
+            }
         };
 
         IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()
@@ -849,7 +941,7 @@ public sealed class UnitStatsCalculatorTests
             .AddUnitDynamicUpgrade(dynamicUpgrade)
             .Build();
 
-        UnitAttackStats attackStats = UnitAttackStatsCalculator.CalculateForUnit(definition, definition.Attack, definition.Level + 3, [], LeaderAbility.None, definitions, new GlobalVariables());
+        UnitAttackStats attackStats = UnitAttackStatsCalculator.CalculateForUnit(definition, definition.Attack, definition.Level + 3, definition.MaxHitpoints, [], LeaderAbility.None, definitions, new GlobalVariables());
 
         Assert.That(attackStats, Is.EqualTo(new UnitAttackStats(Accuracy: 100, AccuracyReductionPerTarget: 0, Damage: 0, MaxDamage: 300, Heal: 42, DrainPercent: 0, IncreaseDamagePercent: 0, CriticalHitDamagePercent: 0, CriticalHitAccuracy: 0, DamageShare: 1.0)));
     }
@@ -870,7 +962,7 @@ public sealed class UnitStatsCalculatorTests
             .AddUnitDynamicUpgrade(dynamicUpgrade)
             .Build();
 
-        UnitAttackStats attackStats = UnitAttackStatsCalculator.CalculateForUnit(definition, definition.Attack, definition.Level + 2, [], LeaderAbility.None, definitions, new GlobalVariables());
+        UnitAttackStats attackStats = UnitAttackStatsCalculator.CalculateForUnit(definition, definition.Attack, definition.Level + 2, definition.MaxHitpoints, [], LeaderAbility.None, definitions, new GlobalVariables());
 
         Assert.That(attackStats, Is.EqualTo(new UnitAttackStats(Accuracy: 100, AccuracyReductionPerTarget: 0, Damage: 40, MaxDamage: 300, Heal: 0, DrainPercent: 0, IncreaseDamagePercent: 0, CriticalHitDamagePercent: 0, CriticalHitAccuracy: 0, DamageShare: 1.0)));
     }
@@ -897,7 +989,7 @@ public sealed class UnitStatsCalculatorTests
             .AddUnitDynamicUpgrade(dynamicUpgrade)
             .Build();
 
-        UnitAttackStats attackStats = UnitAttackStatsCalculator.CalculateForUnit(definition, definition.Attack, definition.Level + 2, [], LeaderAbility.None, definitions, new GlobalVariables());
+        UnitAttackStats attackStats = UnitAttackStatsCalculator.CalculateForUnit(definition, definition.Attack, definition.Level + 2, definition.MaxHitpoints, [], LeaderAbility.None, definitions, new GlobalVariables());
 
         Assert.That(attackStats, Is.EqualTo(new UnitAttackStats(Accuracy: 0, AccuracyReductionPerTarget: 0, Damage: 0, MaxDamage: 300, Heal: 0, DrainPercent: 0, IncreaseDamagePercent: 0, CriticalHitDamagePercent: 0, CriticalHitAccuracy: 0, DamageShare: 1.0)));
     }
@@ -915,13 +1007,19 @@ public sealed class UnitStatsCalculatorTests
 
         UnitModifierDefinition hitpointsBonus = TestHelpers.SimpleModifier("hitpoints") with
         {
-            Hitpoints = new UnitStatModifier(20, 0)
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                Hitpoints = new UnitStatModifier(20, 0)
+            }
         };
 
         UnitModifierDefinition damageBonus = TestHelpers.SimpleModifier("damage") with
         {
-            Damage = new UnitStatModifier(10, 25),
-            Accuracy = new UnitStatModifier(10, 0)
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                Damage = new UnitStatModifier(10, 25),
+                Accuracy = new UnitStatModifier(10, 0)
+            }
         };
 
         IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()
@@ -934,6 +1032,7 @@ public sealed class UnitStatsCalculatorTests
             definition,
             definition.Attack,
             definition.Level,
+            definition.MaxHitpoints,
             [UnitModifier.Permanent(hitpointsBonus.Id), UnitModifier.Permanent(damageBonus.Id)],
             LeaderAbility.None,
             definitions,
@@ -955,7 +1054,10 @@ public sealed class UnitStatsCalculatorTests
 
         UnitModifierDefinition amuletDrain = TestHelpers.SimpleModifier("amuletdrain") with
         {
-            DrainPercent = 10
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                DrainPercent = 10
+            }
         };
 
         IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()
@@ -967,6 +1069,7 @@ public sealed class UnitStatsCalculatorTests
             definition,
             definition.Attack,
             definition.Level,
+            definition.MaxHitpoints,
             [UnitModifier.Permanent(amuletDrain.Id)],
             LeaderAbility.None,
             definitions,
@@ -982,12 +1085,18 @@ public sealed class UnitStatsCalculatorTests
 
         UnitModifierDefinition lowerRegeneration = TestHelpers.SimpleModifier("lower-regeneration") with
         {
-            RegenerationPercent = 10
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                RegenerationPercent = 10
+            }
         };
 
         UnitModifierDefinition higherRegeneration = TestHelpers.SimpleModifier("higher-regeneration") with
         {
-            RegenerationPercent = 15
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                RegenerationPercent = 15
+            }
         };
 
         IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()
@@ -1002,6 +1111,7 @@ public sealed class UnitStatsCalculatorTests
         UnitStats stats = UnitStatsCalculator.GetStats(
             definition,
             definition.Level,
+            definition.MaxHitpoints,
             [UnitModifier.Permanent(higherRegeneration.Id), UnitModifier.Permanent(lowerRegeneration.Id)],
             definitions,
             globals);
@@ -1022,7 +1132,10 @@ public sealed class UnitStatsCalculatorTests
 
         UnitModifierDefinition hitpointsBonus = TestHelpers.SimpleModifier("hitpoints") with
         {
-            Hitpoints = new UnitStatModifier(0, 50)
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                Hitpoints = new UnitStatModifier(0, 50)
+            }
         };
 
         IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()
@@ -1036,6 +1149,7 @@ public sealed class UnitStatsCalculatorTests
         UnitStats stats = UnitStatsCalculator.GetStats(
             definition,
             definition.Level,
+            definition.MaxHitpoints,
             [UnitModifier.Permanent(hitpointsBonus.Id), UnitModifier.Permanent(hitpointsBonus.Id)],
             definitions,
             globals);
@@ -1056,7 +1170,10 @@ public sealed class UnitStatsCalculatorTests
 
         UnitModifierDefinition damageBonus = TestHelpers.SimpleModifier("damage") with
         {
-            Damage = new UnitStatModifier(0, 25)
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                Damage = new UnitStatModifier(0, 25)
+            }
         };
 
         IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()
@@ -1071,11 +1188,39 @@ public sealed class UnitStatsCalculatorTests
             definition,
             definition.Attack,
             definition.Level,
+            definition.MaxHitpoints,
             [UnitModifier.Permanent(damageBonus.Id), UnitModifier.Permanent(damageBonus.Id)],
             LeaderAbility.None,
             definitions,
             globals);
 
         Assert.That(attackStats, Is.EqualTo(new UnitAttackStats(Accuracy: 100, AccuracyReductionPerTarget: 0, Damage: 60, MaxDamage: 300, Heal: 0, DrainPercent: 0, IncreaseDamagePercent: 0, CriticalHitDamagePercent: 0, CriticalHitAccuracy: 0, DamageShare: 1.0)));
+    }
+
+    [Test]
+    public void MaxHitpointsTest()
+    {
+        UnitDefinition definition = TestHelpers.SimpleUnitDefinition("unit", maxHitpoints: 100, initiative: 50, damage: 40) with { Level = 3 };
+        UnitModifierDefinition modifier = TestHelpers.SimpleModifier("modifier") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with { Hitpoints = new UnitStatModifier(20, 0) },
+            ConditionalEffects =
+            [
+                new UnitModifierConditionalEffects(
+                    [new UnitModifierCondition.Level(UnitModifierCondition.ComparisonType.GreaterOrEqual, 3)],
+                    TestHelpers.SimpleModifierEffects() with { Hitpoints = new UnitStatModifier(30, 0) }),
+                new UnitModifierConditionalEffects(
+                    [new UnitModifierCondition.Level(UnitModifierCondition.ComparisonType.Less, 3)],
+                    TestHelpers.SimpleModifierEffects() with { Hitpoints = new UnitStatModifier(40, 0) }),
+                new UnitModifierConditionalEffects(
+                    [new UnitModifierCondition.HitpointsPercent(UnitModifierCondition.ComparisonType.GreaterOrEqual, 0)],
+                    TestHelpers.SimpleModifierEffects() with { Hitpoints = new UnitStatModifier(50, 0) })
+            ]
+        };
+        IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder().AddUnit(definition).AddUnitModifier(modifier).Build();
+
+        int maxHitpoints = UnitStatsCalculator.GetMaxHitpoints(definition, definition.Level, [UnitModifier.Permanent(modifier.Id)], definitions, new GlobalVariables());
+
+        Assert.That(maxHitpoints, Is.EqualTo(150));
     }
 }

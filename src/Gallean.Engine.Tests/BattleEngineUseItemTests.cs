@@ -934,7 +934,10 @@ public sealed class BattleEngineUseItemTests
         UnitDefinition defenderDefinition = TestHelpers.SimpleUnitDefinition("defender", maxHitpoints: 10, initiative: 40, damage: 5);
         UnitModifierDefinition modifier = TestHelpers.SimpleModifier("boost") with
         {
-            Armor = new UnitStatModifier(30, 0)
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                Armor = new UnitStatModifier(30, 0)
+            }
         };
         ItemDefinition potion = new(
             new ItemDefinitionId("potion"),
@@ -996,7 +999,10 @@ public sealed class BattleEngineUseItemTests
         UnitWard ward = new UnitAttackSourceWard(UnitAttackSource.Fire, UnitWardCategory.Once);
         UnitModifierDefinition modifier = TestHelpers.SimpleModifier("fire-ward") with
         {
-            Wards = [ward]
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                Wards = [ward]
+            }
         };
         ItemDefinition potion = new(
             new ItemDefinitionId("potion"),
@@ -1061,7 +1067,10 @@ public sealed class BattleEngineUseItemTests
         UnitDefinition defenderDefinition = TestHelpers.SimpleUnitDefinition("defender", maxHitpoints: 10, initiative: 40, damage: 5);
         UnitModifierDefinition modifier = TestHelpers.SimpleModifier("boost") with
         {
-            Armor = new UnitStatModifier(30, 0)
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                Armor = new UnitStatModifier(30, 0)
+            }
         };
         ItemDefinition potion = new(
             new ItemDefinitionId("potion"),
@@ -1119,16 +1128,25 @@ public sealed class BattleEngineUseItemTests
         UnitDefinition protectorDefinition = TestHelpers.SimpleUnitDefinition("protector", maxHitpoints: 50, initiative: 30, damage: 5);
         UnitModifierDefinition modifier = TestHelpers.SimpleModifier("boost") with
         {
-            Armor = new UnitStatModifier(30, 0)
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                Armor = new UnitStatModifier(30, 0)
+            }
         };
         UnitModifierDefinition permanentModifier = TestHelpers.SimpleModifier("permanent") with
         {
-            Armor = new UnitStatModifier(10, 0)
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                Armor = new UnitStatModifier(10, 0)
+            }
         };
         UnitWard fireWard = new UnitAttackSourceWard(UnitAttackSource.Fire, UnitWardCategory.Once);
         UnitModifierDefinition wardModifier = TestHelpers.SimpleModifier("ward") with
         {
-            Wards = [fireWard]
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                Wards = [fireWard]
+            }
         };
         ItemDefinition potion = new(
             new ItemDefinitionId("potion"),
@@ -1494,7 +1512,10 @@ public sealed class BattleEngineUseItemTests
             HighLevelUpgrade: UnitDynamicUpgrade.Empty);
         UnitModifierDefinition damageBonus = TestHelpers.SimpleModifier("damage") with
         {
-            Damage = new UnitStatModifier(0, 100)
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                Damage = new UnitStatModifier(0, 100)
+            }
         };
         ItemDefinition talisman = new(
             new ItemDefinitionId("talisman"),
@@ -1871,7 +1892,10 @@ public sealed class BattleEngineUseItemTests
         UnitDefinition defenderDefinition = TestHelpers.SimpleUnitDefinition("defender", maxHitpoints: 10, initiative: 40, damage: 5);
         UnitModifierDefinition modifier = TestHelpers.SimpleModifier("boost") with
         {
-            Armor = new UnitStatModifier(30, 0)
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                Armor = new UnitStatModifier(30, 0)
+            }
         };
         ItemDefinition potion = new(
             new ItemDefinitionId("potion"),

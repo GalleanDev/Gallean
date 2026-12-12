@@ -21,7 +21,7 @@ internal static class WorldMovementCalculator
         {
             UnitModifierDefinition modifierDefinition = definitions.GetUnitModifier(modifier.DefinitionId);
 
-            moveAbility |= modifierDefinition.MoveAbility;
+            moveAbility |= modifierDefinition.Effects.MoveAbility;
         }
 
         bool isWaterOnly = leaderDefinition.IsWaterOnly;

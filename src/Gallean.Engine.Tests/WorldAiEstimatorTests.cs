@@ -85,7 +85,10 @@ public sealed class WorldAiEstimatorTests
     {
         UnitModifierDefinition weapon = TestHelpers.SimpleModifier("weapon") with
         {
-            Damage = new UnitStatModifier(Flat: 75, Percent: 0)
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                Damage = new UnitStatModifier(Flat: 75, Percent: 0)
+            }
         };
         UnitDefinition definition = TestHelpers.SimpleUnitDefinition("unit", maxHitpoints: 100, initiative: 50, damage: 25);
         IEngineContext context = BuildContext(

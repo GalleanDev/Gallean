@@ -155,7 +155,10 @@ public sealed class WorldMovementCalculatorTests
             movementPoints: 6, leadership: 6);
         UnitModifierDefinition waterModifier = TestHelpers.SimpleModifier("water-modifier") with
         {
-            MoveAbility = UnitMoveAbility.Water
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                MoveAbility = UnitMoveAbility.Water
+            }
         };
 
         IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()
@@ -184,7 +187,10 @@ public sealed class WorldMovementCalculatorTests
             movementPoints: 6, leadership: 6);
         UnitModifierDefinition forestModifier = TestHelpers.SimpleModifier("forest-modifier") with
         {
-            MoveAbility = UnitMoveAbility.Forest
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                MoveAbility = UnitMoveAbility.Forest
+            }
         };
 
         IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()

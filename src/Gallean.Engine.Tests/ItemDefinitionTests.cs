@@ -159,21 +159,23 @@ public sealed class ItemDefinitionTests
         Assert.That(boostModifier, Is.EqualTo(new UnitModifierDefinition(
             new UnitModifierDefinitionId("g000um2015"),
             DescriptionTextId: new GlobalTextId("x000tg6000"),
-            MoveAbility: UnitMoveAbility.None,
-            MaxMovement: default,
-            Leadership: default,
-            VisionRadius: default,
-            Hitpoints: default,
-            RegenerationPercent: default,
-            Armor: default,
-            Initiative: default,
-            Damage: new UnitStatModifier(0, 30),
-            Accuracy: default,
-            DrainPercent: 0,
-            FastRetreat: false,
-            PurchaseDiscountPercent: 0,
-            LeaderAbilities: LeaderAbility.None,
-            Wards: [])));
+            new UnitModifierEffects(
+                MoveAbility: UnitMoveAbility.None,
+                MaxMovement: default,
+                Leadership: default,
+                VisionRadius: default,
+                Hitpoints: default,
+                RegenerationPercent: default,
+                Armor: default,
+                Initiative: default,
+                Damage: new UnitStatModifier(0, 30),
+                Accuracy: default,
+                DrainPercent: 0,
+                FastRetreat: false,
+                PurchaseDiscountPercent: 0,
+                LeaderAbilities: LeaderAbility.None,
+                Wards: []),
+            ConditionalEffects: [])));
 
         ItemDefinition permanentPotion = definitions.GetItem(new ItemDefinitionId("G000IG0016"));
         Assert.That(permanentPotion, Is.EqualTo(new ItemDefinition(
@@ -191,21 +193,23 @@ public sealed class ItemDefinitionTests
         Assert.That(permanentModifier, Is.EqualTo(new UnitModifierDefinition(
             new UnitModifierDefinitionId("g000um2016"),
             DescriptionTextId: new GlobalTextId("x000tg6000"),
-            MoveAbility: UnitMoveAbility.None,
-            MaxMovement: default,
-            Leadership: default,
-            VisionRadius: default,
-            Hitpoints: default,
-            RegenerationPercent: default,
-            Armor: default,
-            Initiative: default,
-            Damage: new UnitStatModifier(0, 10),
-            Accuracy: default,
-            DrainPercent: 0,
-            FastRetreat: false,
-            PurchaseDiscountPercent: 0,
-            LeaderAbilities: LeaderAbility.None,
-            Wards: [])));
+            new UnitModifierEffects(
+                MoveAbility: UnitMoveAbility.None,
+                MaxMovement: default,
+                Leadership: default,
+                VisionRadius: default,
+                Hitpoints: default,
+                RegenerationPercent: default,
+                Armor: default,
+                Initiative: default,
+                Damage: new UnitStatModifier(0, 10),
+                Accuracy: default,
+                DrainPercent: 0,
+                FastRetreat: false,
+                PurchaseDiscountPercent: 0,
+                LeaderAbilities: LeaderAbility.None,
+                Wards: []),
+            ConditionalEffects: [])));
 
         ItemDefinition wardingPotion = definitions.GetItem(new ItemDefinitionId("G000IG0024"));
         Assert.That(wardingPotion, Is.EqualTo(new ItemDefinition(
@@ -220,24 +224,26 @@ public sealed class ItemDefinitionTests
             AnimationUnitId: new UnitDefinitionId("g000uu0161"))));
 
         UnitModifierDefinition wardingModifier = definitions.GetUnitModifier(new UnitModifierDefinitionId("g000um2024"));
-        Assert.That(wardingModifier.Wards, Is.EqualTo(new UnitWard[] { new UnitAttackSourceWard(UnitAttackSource.Fire, UnitWardCategory.Once) }));
-        Assert.That(wardingModifier with { Wards = [] }, Is.EqualTo(new UnitModifierDefinition(
+        Assert.That(wardingModifier.Effects.Wards, Is.EqualTo(new UnitWard[] { new UnitAttackSourceWard(UnitAttackSource.Fire, UnitWardCategory.Once) }));
+        Assert.That(wardingModifier with { Effects = wardingModifier.Effects with { Wards = [] } }, Is.EqualTo(new UnitModifierDefinition(
             new UnitModifierDefinitionId("g000um2024"),
             DescriptionTextId: new GlobalTextId("x000tg6000"),
-            MoveAbility: UnitMoveAbility.None,
-            MaxMovement: default,
-            Leadership: default,
-            VisionRadius: default,
-            Hitpoints: default,
-            RegenerationPercent: default,
-            Armor: default,
-            Initiative: default,
-            Damage: default,
-            Accuracy: default,
-            DrainPercent: 0,
-            FastRetreat: false,
-            PurchaseDiscountPercent: 0,
-            LeaderAbilities: LeaderAbility.None,
-            Wards: [])));
+            new UnitModifierEffects(
+                MoveAbility: UnitMoveAbility.None,
+                MaxMovement: default,
+                Leadership: default,
+                VisionRadius: default,
+                Hitpoints: default,
+                RegenerationPercent: default,
+                Armor: default,
+                Initiative: default,
+                Damage: default,
+                Accuracy: default,
+                DrainPercent: 0,
+                FastRetreat: false,
+                PurchaseDiscountPercent: 0,
+                LeaderAbilities: LeaderAbility.None,
+                Wards: []),
+            ConditionalEffects: [])));
     }
 }

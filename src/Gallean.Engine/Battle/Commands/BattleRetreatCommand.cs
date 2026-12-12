@@ -88,7 +88,7 @@ public sealed record BattleRetreatCommand(BattleUnitId UnitId) : IBattleCommand<
         {
             UnitModifierDefinition definition = context.Definitions.GetUnitModifier(modifier.DefinitionId);
 
-            if (definition.FastRetreat)
+            if (definition.Effects.FastRetreat)
             {
                 return true;
             }

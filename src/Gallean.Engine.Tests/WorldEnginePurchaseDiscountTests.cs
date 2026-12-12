@@ -6,7 +6,7 @@ public sealed class WorldEnginePurchaseDiscountTests
 {
     private static UnitModifierDefinition DiscountModifier(string id, int percent)
     {
-        return TestHelpers.SimpleModifier(id) with { PurchaseDiscountPercent = percent };
+        return TestHelpers.SimpleModifier(id) with { Effects = TestHelpers.SimpleModifierEffects() with { PurchaseDiscountPercent = percent } };
     }
 
     private static WorldStack StackWithModifiers(

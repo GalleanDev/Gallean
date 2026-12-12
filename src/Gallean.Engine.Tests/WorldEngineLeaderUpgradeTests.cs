@@ -4,7 +4,7 @@ public sealed class WorldEngineLeaderUpgradeTests
 {
     private static UnitModifierDefinition AbilityModifier(string id, LeaderAbility abilities)
     {
-        return TestHelpers.SimpleModifier(id) with { LeaderAbilities = abilities };
+        return TestHelpers.SimpleModifier(id) with { Effects = TestHelpers.SimpleModifierEffects() with { LeaderAbilities = abilities } };
     }
 
     private static LeaderUpgradeDefinition Upgrade(LordDefinitionId lordId, string modifierId, int minLevel, int priority)

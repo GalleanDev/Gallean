@@ -25,7 +25,10 @@ public sealed class WorldEngineUnitModifierTests
 
         UnitModifierDefinition leadershipModifier = TestHelpers.SimpleModifier("leadership-modifier") with
         {
-            Leadership = new UnitStatModifier(1, 0)
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                Leadership = new UnitStatModifier(1, 0)
+            }
         };
 
         WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map);
@@ -101,7 +104,10 @@ public sealed class WorldEngineUnitModifierTests
 
         UnitModifierDefinition visionModifier = TestHelpers.SimpleModifier("vision-modifier") with
         {
-            VisionRadius = new UnitStatModifier(2, 0)
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                VisionRadius = new UnitStatModifier(2, 0)
+            }
         };
 
         WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map) with
@@ -151,7 +157,10 @@ public sealed class WorldEngineUnitModifierTests
 
         UnitModifierDefinition visionModifier = TestHelpers.SimpleModifier("vision-modifier") with
         {
-            VisionRadius = new UnitStatModifier(5, 0)
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                VisionRadius = new UnitStatModifier(5, 0)
+            }
         };
 
         WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map) with
@@ -199,7 +208,10 @@ public sealed class WorldEngineUnitModifierTests
 
         UnitModifierDefinition visionModifier = TestHelpers.SimpleModifier("vision-modifier") with
         {
-            VisionRadius = new UnitStatModifier(2, 0)
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                VisionRadius = new UnitStatModifier(2, 0)
+            }
         };
 
         WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map) with
@@ -249,7 +261,10 @@ public sealed class WorldEngineUnitModifierTests
 
         UnitModifierDefinition visionModifier = TestHelpers.SimpleModifier("vision-modifier") with
         {
-            VisionRadius = new UnitStatModifier(3, 0)
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                VisionRadius = new UnitStatModifier(3, 0)
+            }
         };
 
         WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map) with
@@ -338,7 +353,10 @@ public sealed class WorldEngineUnitModifierTests
 
         UnitModifierDefinition expiringDefinition = TestHelpers.SimpleModifier("expiring") with
         {
-            Damage = new UnitStatModifier(0, 30)
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                Damage = new UnitStatModifier(0, 30)
+            }
         };
         UnitModifierDefinition lastingDefinition = expiringDefinition with { Id = new UnitModifierDefinitionId("lasting") };
 
@@ -411,7 +429,10 @@ public sealed class WorldEngineUnitModifierTests
 
         UnitModifierDefinition boonDefinition = TestHelpers.SimpleModifier("boon") with
         {
-            Hitpoints = new UnitStatModifier(50, 0)
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                Hitpoints = new UnitStatModifier(50, 0)
+            }
         };
 
         WorldStack stack = TestHelpers.SimpleStack(

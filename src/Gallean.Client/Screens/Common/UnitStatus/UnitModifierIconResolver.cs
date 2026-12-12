@@ -6,65 +6,65 @@ internal static class UnitModifierIconResolver
 {
     public static IconMoniker Resolve(UnitModifierDefinition modifier)
     {
-        LeaderAbility? ability = FindFirstAbility(modifier.LeaderAbilities);
+        LeaderAbility? ability = FindFirstAbility(modifier.Effects.LeaderAbilities);
 
         if (ability is not null)
         {
             return LeaderAbilityIconResolver.Resolve(ability.Value);
         }
-        else if (modifier.Wards.Any(ward => ward.Category is UnitWardCategory.Always))
+        else if (modifier.Effects.Wards.Any(ward => ward.Category is UnitWardCategory.Always))
         {
             return IconMoniker.Immunity;
         }
-        else if (modifier.Wards.Length > 0)
+        else if (modifier.Effects.Wards.Length > 0)
         {
             return IconMoniker.Ward;
         }
-        else if (modifier.MoveAbility != UnitMoveAbility.None)
+        else if (modifier.Effects.MoveAbility != UnitMoveAbility.None)
         {
-            return UnitMoveAbilityIconResolver.Resolve(modifier.MoveAbility);
+            return UnitMoveAbilityIconResolver.Resolve(modifier.Effects.MoveAbility);
         }
-        else if (HasValue(modifier.Leadership))
+        else if (HasValue(modifier.Effects.Leadership))
         {
             return IconMoniker.Leadership;
         }
-        else if (HasValue(modifier.MaxMovement))
+        else if (HasValue(modifier.Effects.MaxMovement))
         {
             return IconMoniker.Movement;
         }
-        else if (HasValue(modifier.VisionRadius))
+        else if (HasValue(modifier.Effects.VisionRadius))
         {
             return IconMoniker.Vision;
         }
-        else if (HasValue(modifier.Hitpoints) || modifier.DrainPercent > 0)
+        else if (HasValue(modifier.Effects.Hitpoints) || modifier.Effects.DrainPercent > 0)
         {
             return IconMoniker.Hitpoint;
         }
-        else if (modifier.RegenerationPercent > 0)
+        else if (modifier.Effects.RegenerationPercent > 0)
         {
             return IconMoniker.Heal;
         }
-        else if (HasValue(modifier.Armor))
+        else if (HasValue(modifier.Effects.Armor))
         {
             return IconMoniker.Armor;
         }
-        else if (HasValue(modifier.Damage))
+        else if (HasValue(modifier.Effects.Damage))
         {
             return IconMoniker.Damage;
         }
-        else if (HasValue(modifier.Accuracy))
+        else if (HasValue(modifier.Effects.Accuracy))
         {
             return IconMoniker.Accuracy;
         }
-        else if (HasValue(modifier.Initiative))
+        else if (HasValue(modifier.Effects.Initiative))
         {
             return IconMoniker.Initiative;
         }
-        else if (modifier.FastRetreat)
+        else if (modifier.Effects.FastRetreat)
         {
             return IconMoniker.Retreat;
         }
-        else if (modifier.PurchaseDiscountPercent > 0)
+        else if (modifier.Effects.PurchaseDiscountPercent > 0)
         {
             return IconMoniker.Coins;
         }

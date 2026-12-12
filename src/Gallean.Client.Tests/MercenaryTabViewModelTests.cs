@@ -441,21 +441,23 @@ public sealed class MercenaryTabViewModelTests
         UnitModifierDefinition discount = new(
             new UnitModifierDefinitionId("discount"),
             DescriptionTextId: new GlobalTextId("description"),
-            MoveAbility: UnitMoveAbility.None,
-            MaxMovement: default,
-            Leadership: default,
-            VisionRadius: default,
-            Hitpoints: default,
-            RegenerationPercent: default,
-            Armor: default,
-            Initiative: default,
-            Damage: default,
-            Accuracy: default,
-            DrainPercent: 0,
-            FastRetreat: false,
-            PurchaseDiscountPercent: 10,
-            LeaderAbilities: LeaderAbility.None,
-            Wards: []);
+            new UnitModifierEffects(
+                MoveAbility: UnitMoveAbility.None,
+                MaxMovement: default,
+                Leadership: default,
+                VisionRadius: default,
+                Hitpoints: default,
+                RegenerationPercent: default,
+                Armor: default,
+                Initiative: default,
+                Damage: default,
+                Accuracy: default,
+                DrainPercent: 0,
+                FastRetreat: false,
+                PurchaseDiscountPercent: 10,
+                LeaderAbilities: LeaderAbility.None,
+                Wards: []),
+            ConditionalEffects: []);
 
         UnitDefinition scoutDefinition = TestHelpers.SimpleUnitDefinition("scout", maxHitpoints: 80, initiative: 40, damage: 15);
         UnitDefinition knightDefinition = TestHelpers.SimpleUnitDefinition("knight", maxHitpoints: 200, initiative: 40, damage: 40) with

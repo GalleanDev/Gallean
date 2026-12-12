@@ -8,14 +8,15 @@ internal static class UnitAttackStatsCalculator
         UnitDefinition definition,
         UnitAttackDefinition attack,
         int level,
+        int hitpoints,
         ImmutableArray<UnitModifier> modifiers,
         LeaderAbility abilities,
         IGameDefinitionProvider definitions,
         GlobalVariables globals)
     {
+        ImmutableArray<UnitModifierEffects> effects = UnitModifierCalculator.GetEffects(modifiers, definition, level, hitpoints, definitions, globals);
         UnitDynamicUpgrade upgrade = UnitDynamicUpgradeCalculator.Calculate(definition, level, definitions);
         int maxDamage = GetMaxDamage(definition, globals);
-        ImmutableArray<UnitModifierDefinition> modifierDefinitions = [.. modifiers.Select(modifier => definitions.GetUnitModifier(modifier.DefinitionId))];
 
         int accuracy = attack.Accuracy > 0 ? attack.Accuracy + upgrade.Accuracy : attack.Accuracy;
         int damage = attack.Damage > 0 ? attack.Damage + GetDamageUpgrade(attack, upgrade, globals) : attack.Damage;
@@ -24,19 +25,19 @@ internal static class UnitAttackStatsCalculator
 
         if (attack.Accuracy > 0)
         {
-            ImmutableArray<UnitStatModifier> accuracyModifiers = [.. modifierDefinitions.Select(modifierDefinition => modifierDefinition.Accuracy)];
+            ImmutableArray<UnitStatModifier> accuracyModifiers = [.. effects.Select(modifierEffects => modifierEffects.Accuracy)];
             accuracy = UnitStatModifierCalculator.ApplyStat(accuracyModifiers, accuracy, globals.MinAttackAccuracy, globals.MaxAttackAccuracy, globals.ModifierStacking.Accuracy);
         }
 
         if (attack.Damage > 0)
         {
-            ImmutableArray<UnitStatModifier> damageModifiers = [.. modifierDefinitions.Select(modifierDefinition => modifierDefinition.Damage)];
+            ImmutableArray<UnitStatModifier> damageModifiers = [.. effects.Select(modifierEffects => modifierEffects.Damage)];
             damage = UnitStatModifierCalculator.ApplyStat(damageModifiers, damage, globals.MinAttackDamage, maxDamage, globals.ModifierStacking.Damage);
         }
 
         if (attack.Type is UnitAttackType.Damage or UnitAttackType.DrainLife or UnitAttackType.DrainLifeOverflow)
         {
-            ImmutableArray<int> drainModifiers = [.. modifierDefinitions.Select(modifierDefinition => modifierDefinition.DrainPercent)];
+            ImmutableArray<int> drainModifiers = [.. effects.Select(modifierEffects => modifierEffects.DrainPercent)];
             modifierDrainPercent = UnitStatModifierCalculator.ApplyRate(drainModifiers, 0, globals.ModifierStacking.DrainPercent);
         }
 

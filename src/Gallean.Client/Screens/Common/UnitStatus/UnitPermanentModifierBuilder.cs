@@ -11,14 +11,14 @@ internal static class UnitPermanentModifierBuilder
     {
         public static ImmutableArray<Stat> All { get; } =
         [
-            new(modifier => modifier.Hitpoints, (modifier, value) => modifier with { Hitpoints = value }),
-            new(modifier => modifier.Armor, (modifier, value) => modifier with { Armor = value }),
-            new(modifier => modifier.Damage, (modifier, value) => modifier with { Damage = value }),
-            new(modifier => modifier.Accuracy, (modifier, value) => modifier with { Accuracy = value }),
-            new(modifier => modifier.Initiative, (modifier, value) => modifier with { Initiative = value }),
-            new(modifier => modifier.Leadership, (modifier, value) => modifier with { Leadership = value }),
-            new(modifier => modifier.MaxMovement, (modifier, value) => modifier with { MaxMovement = value }),
-            new(modifier => modifier.VisionRadius, (modifier, value) => modifier with { VisionRadius = value })
+            new(modifier => modifier.Effects.Hitpoints, (modifier, value) => modifier with { Effects = modifier.Effects with { Hitpoints = value } }),
+            new(modifier => modifier.Effects.Armor, (modifier, value) => modifier with { Effects = modifier.Effects with { Armor = value } }),
+            new(modifier => modifier.Effects.Damage, (modifier, value) => modifier with { Effects = modifier.Effects with { Damage = value } }),
+            new(modifier => modifier.Effects.Accuracy, (modifier, value) => modifier with { Effects = modifier.Effects with { Accuracy = value } }),
+            new(modifier => modifier.Effects.Initiative, (modifier, value) => modifier with { Effects = modifier.Effects with { Initiative = value } }),
+            new(modifier => modifier.Effects.Leadership, (modifier, value) => modifier with { Effects = modifier.Effects with { Leadership = value } }),
+            new(modifier => modifier.Effects.MaxMovement, (modifier, value) => modifier with { Effects = modifier.Effects with { MaxMovement = value } }),
+            new(modifier => modifier.Effects.VisionRadius, (modifier, value) => modifier with { Effects = modifier.Effects with { VisionRadius = value } })
         ];
     }
 
@@ -234,15 +234,19 @@ internal static class UnitPermanentModifierBuilder
 
     private static UnitModifierDefinition WithOnlyStat(UnitModifierDefinition modifier, Stat stat)
     {
-        UnitModifierDefinition empty = WithoutStats(modifier) with
+        UnitModifierDefinition withoutStats = WithoutStats(modifier);
+        UnitModifierDefinition empty = withoutStats with
         {
-            MoveAbility = UnitMoveAbility.None,
-            RegenerationPercent = 0,
-            DrainPercent = 0,
-            FastRetreat = false,
-            PurchaseDiscountPercent = 0,
-            LeaderAbilities = LeaderAbility.None,
-            Wards = []
+            Effects = withoutStats.Effects with
+            {
+                MoveAbility = UnitMoveAbility.None,
+                RegenerationPercent = 0,
+                DrainPercent = 0,
+                FastRetreat = false,
+                PurchaseDiscountPercent = 0,
+                LeaderAbilities = LeaderAbility.None,
+                Wards = []
+            }
         };
 
         return stat.Set(empty, stat.Get(modifier));
@@ -262,15 +266,15 @@ internal static class UnitPermanentModifierBuilder
 
     private static UnitPermanentModifierType ResolveType(UnitModifierDefinition modifier)
     {
-        if (modifier.LeaderAbilities != LeaderAbility.None)
+        if (modifier.Effects.LeaderAbilities != LeaderAbility.None)
         {
             return UnitPermanentModifierType.Skill;
         }
-        else if (modifier.Wards.Length > 0)
+        else if (modifier.Effects.Wards.Length > 0)
         {
             return UnitPermanentModifierType.Protection;
         }
-        else if (modifier.Leadership.Flat > 0 || modifier.Leadership.Percent > 0)
+        else if (modifier.Effects.Leadership.Flat > 0 || modifier.Effects.Leadership.Percent > 0)
         {
             return UnitPermanentModifierType.Leadership;
         }

@@ -80,7 +80,7 @@ internal sealed class SummonAttackResolver : IBattleAttackResolver, IStaticInsta
                 summonDefinition,
                 attackerId,
                 attacker.Level);
-            UnitStats summonStats = UnitStatsCalculator.GetStats(summonDefinition, level, [], context.Definitions, context.Globals);
+            UnitStats summonStats = UnitStatsCalculator.GetBaseStats(summonDefinition, level, context.Definitions, context.Globals);
 
             events.Add(new BattleUnitSummonedEvent(
                 new BattleUnitId(nextUnitId),

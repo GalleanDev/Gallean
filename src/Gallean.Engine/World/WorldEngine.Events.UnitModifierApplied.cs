@@ -13,7 +13,7 @@ internal partial class WorldEngine
             Modifiers = target.Modifiers.Add(ev.Modifier)
         };
 
-        UnitGrid<WorldUnit> updatedUnits = units.Replace(target, IncreaseHitpoints(modified, definition.Hitpoints.Flat));
+        UnitGrid<WorldUnit> updatedUnits = units.Replace(target, IncreaseHitpoints(modified, definition.Effects.Hitpoints.Flat));
 
         return WorldUnitGroupCalculator.WithUnits(state, ev.Group, updatedUnits);
     }
