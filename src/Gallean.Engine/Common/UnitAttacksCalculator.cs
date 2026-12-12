@@ -495,18 +495,18 @@ internal static class UnitAttacksCalculator
         int level,
         GlobalVariables globals)
     {
-        int gainedLevels = level - definition.Level;
-        double generated = value;
+        double result = value;
 
         if (definition.AttacksTwice)
         {
-            generated = generated * globals.AttackConversionAttacksTwicePercent / 100.0;
+            result = result * globals.AttackConversionAttacksTwicePercent / 100.0;
         }
 
-        generated = generated * (PercentMax + (gainedLevels * globals.AttackConversionLevelPercent)) / 100.0;
-        generated = generated * upgradedAttack.Accuracy / 100.0;
+        int gainedLevels = level - definition.Level;
+        result = result * (PercentMax + (gainedLevels * globals.AttackConversionLevelPercent)) / 100.0;
+        result = result * upgradedAttack.Accuracy / 100.0;
 
-        return (int)Math.Round(generated, MidpointRounding.AwayFromZero);
+        return (int)Math.Round(result, MidpointRounding.AwayFromZero);
     }
 
     private static int Scale(int value, int percent)
