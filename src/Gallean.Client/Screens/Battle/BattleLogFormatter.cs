@@ -256,12 +256,26 @@ internal sealed class BattleLogFormatter(IGameDefinitionProvider definitions, IG
 
     BattleLogEntry? IBattleEventVisitor<BattleState, BattleLogEntry?>.Visit(BattleUnitWardGrantedEvent ev, BattleState context)
     {
-        return new BattleLogEventEntry(TrSpans("{0:*} gained the {1:i} ward.", Unit(ev.UnitId, context), UnitWardFormatter.FormatName(ev.Modifier.Ward, definitions, texts)));
+        if (ev.Modifier.Ward is not null)
+        {
+            return new BattleLogEventEntry(TrSpans("{0:*} gained the {1:i} ward.", Unit(ev.UnitId, context), UnitWardFormatter.FormatName(ev.Modifier.Ward, definitions, texts)));
+        }
+        else
+        {
+            return new BattleLogEventEntry(TrSpans("{0:*} received {1:i}.", Unit(ev.UnitId, context), Modifier(ev.Modifier.ModifierId)));
+        }
     }
 
     BattleLogEntry? IBattleEventVisitor<BattleState, BattleLogEntry?>.Visit(BattleUnitWardExpiredEvent ev, BattleState context)
     {
-        return new BattleLogEventEntry(TrSpans("{0:*} lost the {1:i} ward.", Unit(ev.UnitId, context), UnitWardFormatter.FormatName(ev.Modifier.Ward, definitions, texts)));
+        if (ev.Modifier.Ward is not null)
+        {
+            return new BattleLogEventEntry(TrSpans("{0:*} lost the {1:i} ward.", Unit(ev.UnitId, context), UnitWardFormatter.FormatName(ev.Modifier.Ward, definitions, texts)));
+        }
+        else
+        {
+            return null;
+        }
     }
 
     BattleLogEntry? IBattleEventVisitor<BattleState, BattleLogEntry?>.Visit(BattleUnitRetreatingEvent ev, BattleState context)

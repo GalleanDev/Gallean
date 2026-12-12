@@ -35,7 +35,7 @@ internal static class UnitPermanentModifierBuilder
 
         foreach (UnitModifier modifier in modifiers)
         {
-            if (modifier.RemainingTurns is null && modifier.Source is not UnitModifierSource.Scenario)
+            if (modifier.RemainingTurns is null && modifier.Source is not (UnitModifierSource.Scenario or UnitModifierSource.Attack))
             {
                 LeaderUpgradeDefinition? upgrade = FindLeaderUpgrade(modifier, leaderUpgrades);
 
@@ -307,7 +307,8 @@ internal static class UnitPermanentModifierBuilder
             UnitModifierSource.Fortification => Tr("From city"),
             UnitModifierSource.Potion => Tr("Potion"),
             UnitModifierSource.Spell => Tr("Spell"),
-            UnitModifierSource.Native => Tr("Innate")
+            UnitModifierSource.Native => Tr("Innate"),
+            UnitModifierSource.Attack => Tr("Until the caster's next turn")
         };
     }
 }

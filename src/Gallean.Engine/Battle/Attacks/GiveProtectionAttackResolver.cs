@@ -17,10 +17,10 @@ internal sealed class GiveProtectionAttackResolver : BattleAbstractAttackResolve
             return BattleCommandError.TargetIncorrect;
         }
 
-        IReadOnlyList<BattleUnitWardModifier> wards =
-            BattleUnitWardCalculator.GetGrantableWards(target, attackerId, attack, context.Definitions);
+        IReadOnlyList<BattleUnitWardModifier> modifiers =
+            BattleUnitWardCalculator.GetGrantableModifiers(target, attackerId, attack, context.Definitions);
 
-        if (wards.Count > 0)
+        if (modifiers.Count > 0)
         {
             return null;
         }
@@ -41,9 +41,9 @@ internal sealed class GiveProtectionAttackResolver : BattleAbstractAttackResolve
         BattleUnit target = state.GetUnit(targetId);
         List<BattleEvent> events = [];
 
-        foreach (BattleUnitWardModifier ward in BattleUnitWardCalculator.GetGrantableWards(target, attackerId, attack, context.Definitions))
+        foreach (BattleUnitWardModifier modifier in BattleUnitWardCalculator.GetGrantableModifiers(target, attackerId, attack, context.Definitions))
         {
-            events.Add(new BattleUnitWardGrantedEvent(targetId, ward));
+            events.Add(new BattleUnitWardGrantedEvent(targetId, modifier));
         }
 
         return events;

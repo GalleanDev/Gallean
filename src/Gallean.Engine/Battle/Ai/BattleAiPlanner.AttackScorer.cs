@@ -169,10 +169,10 @@ internal sealed partial class BattleAiPlanner
 
         private static UtilityScore.Consideration Protectable(Context context, BattleUnit target)
         {
-            IReadOnlyList<BattleUnitWardModifier> wards = BattleUnitWardCalculator.GetGrantableWards(
+            IReadOnlyList<BattleUnitWardModifier> modifiers = BattleUnitWardCalculator.GetGrantableModifiers(
                 target, context.Unit.Id, context.Attack, context.EngineContext.Definitions);
 
-            return UtilityScore.Of(wards.Count, CountCurve);
+            return UtilityScore.Of(modifiers.Count, CountCurve);
         }
 
         private static UtilityScore.Consideration Boostable(Context context, BattleUnit target)

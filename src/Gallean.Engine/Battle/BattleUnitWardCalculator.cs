@@ -13,7 +13,7 @@ internal static class BattleUnitWardCalculator
         return wards.ToImmutable();
     }
 
-    public static IReadOnlyList<BattleUnitWardModifier> GetGrantableWards(
+    public static IReadOnlyList<BattleUnitWardModifier> GetGrantableModifiers(
         BattleUnit unit,
         BattleUnitId casterId,
         UnitAttackDefinition attack,
@@ -23,19 +23,14 @@ internal static class BattleUnitWardCalculator
 
         foreach (UnitModifierDefinitionId modifierId in attack.WardModifierIds)
         {
-            if (unit.WardModifiers.Any(existing => existing.ModifierId == modifierId))
+            if (unit.WardModifiers.All(existing => existing.ModifierId != modifierId))
             {
-                continue;
-            }
+                UnitModifierDefinition modifier = definitions.GetUnitModifier(modifierId);
+                UnitWard? ward = FindGrantableWard(unit, modifier, grants);
 
-            UnitModifierDefinition modifier = definitions.GetUnitModifier(modifierId);
-
-            foreach (UnitWard ward in modifier.Effects.Wards)
-            {
-                if (!unit.Wards.Contains(ward) && grants.All(grant => grant.Ward != ward))
+                if (ward is not null || !RequiresWard(modifier))
                 {
                     grants.Add(new BattleUnitWardModifier(casterId, modifierId, ward));
-                    break;
                 }
             }
         }
@@ -60,6 +55,28 @@ internal static class BattleUnitWardCalculator
         }
 
         return null;
+    }
+
+    private static UnitWard? FindGrantableWard(BattleUnit unit, UnitModifierDefinition modifier, IReadOnlyList<BattleUnitWardModifier> grants)
+    {
+        foreach (UnitWard ward in modifier.Effects.Wards)
+        {
+            if (!unit.Wards.Contains(ward) && grants.All(grant => grant.Ward != ward))
+            {
+                return ward;
+            }
+        }
+
+        return null;
+    }
+
+    private static bool RequiresWard(UnitModifierDefinition modifier)
+    {
+        return modifier.ConditionalEffects.IsEmpty &&
+               modifier.Effects.Wards.Length > 0 &&
+               modifier.Effects.Hitpoints == default &&
+               modifier.Effects.RegenerationPercent == 0 &&
+               modifier.Effects.Armor == default;
     }
 
     private static UnitWard? FindWardByCategory(BattleUnit target, UnitAttackDefinition attack, UnitWardCategory category)
