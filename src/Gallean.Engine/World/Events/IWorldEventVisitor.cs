@@ -42,6 +42,7 @@ public interface IWorldEventVisitor<in TContext, out TResult>
     TResult Visit(WorldLeaderUpgradePostponedEvent ev, TContext context);
     TResult Visit(WorldMapChangedEvent ev, TContext context);
     TResult Visit(WorldMercenaryPurchasedEvent ev, TContext context);
+    TResult Visit(WorldMarketResourcesStolenEvent ev, TContext context);
     TResult Visit(WorldMerchantItemStolenEvent ev, TContext context);
     TResult Visit(WorldMountainsRemovedEvent ev, TContext context);
     TResult Visit(WorldPlayerDefeatedEvent ev, TContext context);

@@ -220,6 +220,11 @@ internal sealed class TestGameDefinitionProvider : IGameDefinitionProvider
         throw new KeyNotFoundException($"Thief action definition '{type}' was not found.");
     }
 
+    public WorldThiefActionDefinition? TryGetThiefAction(WorldThiefActionType type)
+    {
+        return thiefActions.GetValueOrDefault(type);
+    }
+
     public IReadOnlyDictionary<WorldSpellDefinitionId, WorldResourceSet> GetSpellResearchCosts(WorldRace race)
     {
         return researchableSpells.GetSpellResearchCosts(race);

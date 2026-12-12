@@ -15,5 +15,6 @@ public enum WorldThiefActionType
     StealMerchant = 10,
     StealMage = 11,
     SpyRuin = 12,
-    RiotCity = 13
+    RiotCity = 13,
+    StealMarket = 14
 }

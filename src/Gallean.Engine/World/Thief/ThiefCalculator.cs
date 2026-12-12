@@ -36,7 +36,8 @@ internal static partial class ThiefCalculator
             WorldThiefActionType.StealMerchant => true,
             WorldThiefActionType.StealMage => true,
             WorldThiefActionType.SpyRuin => true,
-            WorldThiefActionType.RiotCity => lord.Category == LordCategory.Guildmaster
+            WorldThiefActionType.RiotCity => lord.Category == LordCategory.Guildmaster,
+            WorldThiefActionType.StealMarket => true
         };
     }
 
@@ -48,6 +49,7 @@ internal static partial class ThiefCalculator
             ThiefFortificationTarget fortificationTarget => thief.Position.IsAdjacentTo(fortificationTarget.Fortification.Entrance),
             ThiefMerchantSiteTarget merchantTarget => thief.Position.IsAdjacentTo(merchantTarget.Site.Entrance),
             ThiefMageSiteTarget mageTarget => thief.Position.IsAdjacentTo(mageTarget.Site.Entrance),
+            ThiefMarketSiteTarget marketTarget => thief.Position.IsAdjacentTo(marketTarget.Site.Entrance),
             ThiefRuinTarget ruinTarget => thief.Position.IsAdjacentTo(ruinTarget.Ruin.Entrance)
         };
     }
@@ -60,6 +62,7 @@ internal static partial class ThiefCalculator
             ThiefFortificationTarget fortificationTarget => new WorldUnitGroup.Fortification(fortificationTarget.Fortification.Id),
             ThiefMerchantSiteTarget => null,
             ThiefMageSiteTarget => null,
+            ThiefMarketSiteTarget => null,
             ThiefRuinTarget => null
         };
     }
@@ -72,6 +75,7 @@ internal static partial class ThiefCalculator
             ThiefFortificationTarget fortificationTarget => GetFortificationActionTypes(fortificationTarget.Fortification),
             ThiefMerchantSiteTarget => [WorldThiefActionType.StealMerchant],
             ThiefMageSiteTarget => [WorldThiefActionType.StealMage],
+            ThiefMarketSiteTarget => [WorldThiefActionType.StealMarket],
             ThiefRuinTarget => [WorldThiefActionType.SpyRuin]
         };
     }
@@ -126,6 +130,7 @@ internal static partial class ThiefCalculator
             ThiefFortificationTarget => [],
             ThiefMerchantSiteTarget merchantTarget => GetMerchantItems(merchantTarget.Site),
             ThiefMageSiteTarget => [],
+            ThiefMarketSiteTarget => [],
             ThiefRuinTarget => []
         };
     }
@@ -152,6 +157,7 @@ internal static partial class ThiefCalculator
             ThiefFortificationTarget fortificationTarget => GetOwnerSpells(fortificationTarget.Owner, state),
             ThiefMerchantSiteTarget => [],
             ThiefMageSiteTarget mageTarget => mageTarget.Site.Spells,
+            ThiefMarketSiteTarget => [],
             ThiefRuinTarget => []
         };
     }

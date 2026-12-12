@@ -264,6 +264,11 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
         throw new GameDefinitionNotFoundException(type.ToString(), $"Thief action definition '{type}' was not found.");
     }
 
+    public WorldThiefActionDefinition? TryGetThiefAction(WorldThiefActionType type)
+    {
+        return thiefActions.GetValueOrDefault(type);
+    }
+
     public IReadOnlyDictionary<WorldSpellDefinitionId, WorldResourceSet> GetSpellResearchCosts(WorldRace race)
     {
         return spellResearchCosts.GetSpellResearchCosts(race);
@@ -1682,7 +1687,8 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
             Db.ActionType.StealMerchant => WorldThiefActionType.StealMerchant,
             Db.ActionType.StealMage => WorldThiefActionType.StealMage,
             Db.ActionType.SpyRuin => WorldThiefActionType.SpyRuin,
-            Db.ActionType.RiotCity => WorldThiefActionType.RiotCity
+            Db.ActionType.RiotCity => WorldThiefActionType.RiotCity,
+            Db.ActionType.StealMarket => WorldThiefActionType.StealMarket
         };
     }
 

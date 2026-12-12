@@ -19,7 +19,8 @@ internal static class ThiefActionIconResolver
             WorldThiefActionType.StealMerchant => IconMoniker.ThiefStealMerchant,
             WorldThiefActionType.StealMage => IconMoniker.ThiefStealMage,
             WorldThiefActionType.SpyRuin => IconMoniker.ThiefSpyRuin,
-            WorldThiefActionType.RiotCity => IconMoniker.ThiefRiotCity
+            WorldThiefActionType.RiotCity => IconMoniker.ThiefRiotCity,
+            WorldThiefActionType.StealMarket => IconMoniker.ThiefStealGold
         };
     }
 }

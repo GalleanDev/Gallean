@@ -1960,13 +1960,16 @@ internal sealed partial class WorldScreenViewModel :
         {
             return AssetAnimationKey.CursorType.TakeBag;
         }
-        else if (site is WorldMerchantSite or WorldMageSite && IsThief(selectedStack))
-        {
-            return AssetAnimationKey.CursorType.Negotiate;
-        }
         else if (site is not null && IsThief(selectedStack))
         {
-            return AssetAnimationKey.CursorType.Default;
+            if (IsThiefTarget(site))
+            {
+                return AssetAnimationKey.CursorType.Negotiate;
+            }
+            else
+            {
+                return AssetAnimationKey.CursorType.Default;
+            }
         }
         else if (site is not null)
         {
@@ -1990,6 +1993,16 @@ internal sealed partial class WorldScreenViewModel :
             (WorldUnit _, GridPosition _, UnitDefinition leaderDefinition) = targetStack.GetLeader(GameModel.Definitions);
 
             return leaderDefinition.LeaderCategory == UnitLeaderCategory.Thief;
+        }
+
+        bool IsThiefTarget(WorldSite targetSite)
+        {
+            return targetSite switch
+            {
+                WorldMerchantSite or WorldMageSite => true,
+                WorldMarketSite => GameModel.Definitions.TryGetThiefAction(WorldThiefActionType.StealMarket) is not null,
+                WorldMercenarySite or WorldTrainerSite => false
+            };
         }
 
         bool IsRodPlanter(WorldStack targetStack)

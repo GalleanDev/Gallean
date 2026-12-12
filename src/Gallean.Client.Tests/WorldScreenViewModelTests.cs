@@ -10741,4 +10741,130 @@ public sealed class WorldScreenViewModelTests
 
         Assert.That(audioPlayer.Actions, Is.EqualTo(["Sound:stack-unit-idle/leader/1"]));
     }
+
+    [Test]
+    public async Task ThiefActionMarketTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(7, 7);
+
+        WorldPlayer player1 = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map);
+
+        UnitDefinition thief = TestHelpers.SimpleThiefDefinition();
+
+        WorldStack thiefStack = TestHelpers.SimpleStack(
+            new WorldStackId("thief"),
+            player1.Id,
+            new WorldPosition(5, 4),
+            TestHelpers.SingleUnitGrid(new WorldUnitId("thief"), thief),
+            movementPoints: 20);
+
+        WorldMarketSite site = new(
+            new WorldSiteId("site"),
+            new WorldFootprint(new WorldPosition(2, 2), 3, 3),
+            Variant: new WorldObjectVariant(0),
+            TitleTextId: new ScenarioTextId("Title"),
+            GreetingTextId: new ScenarioTextId("Greeting"),
+            Resources: new WorldResourceSet(500, 0, 0, 100, 0, 0),
+            InfiniteResources: [],
+            VisitorIds: [],
+            AiPriority: 3);
+
+        (GameSession session, _) = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithRandom(new TestSequenceRandomProvider(1, 41, 0, 0))
+            .WithGlobals(new GlobalVariables { StealMarketResourceLimit = 700 })
+            .WithDefinition(thief)
+            .WithDefinition(TestHelpers.SimpleThiefActionDefinition(WorldThiefActionType.StealMarket, 70))
+            .WithDefinition(TestHelpers.SimpleLord(player1.LordId, player1.Race, LordCategory.Warrior))
+            .WithPlayer(player1)
+            .WithStack(thiefStack)
+            .WithSite(site)
+            .WithSubrace(TestHelpers.NeutralSubrace)
+            .BuildSession();
+
+        GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
+        GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
+        WorldScreenViewModel world = new(gameModel, gameViewModel, new RandomProvider(0));
+        gameViewModel.ShowScreen(world);
+        world.CompleteGameStart();
+
+        await world.HandleMapClickAsync(thiefStack.Position, null, 1);
+        world.UpdateHover(site.Entrance, null);
+
+        Assert.That(world.CursorType, Is.EqualTo(AssetAnimationKey.CursorType.Negotiate));
+
+        await world.HandleMapClickAsync(site.Entrance, null, 1);
+        await world.HandleMapClickAsync(site.Entrance, null, 1);
+
+        ThiefActionScreenViewModel thiefScreen = Assert.IsOfType<ThiefActionScreenViewModel>(gameViewModel.TopScreen);
+
+        Assert.That(FormatThiefActions(thiefScreen), Is.EqualTo([WorldThiefActionType.StealMarket]));
+
+        await thiefScreen.Actions[0].SelectCommand.ExecuteAsync(null);
+
+        ThiefActionResultScreenViewModel result = Assert.IsOfType<ThiefActionResultScreenViewModel>(gameViewModel.TopScreen);
+
+        Assert.That(result.Title, Is.EqualTo(new TextSpans([new TextSpan("Success!", TextStyle.None)])));
+        Assert.That(result.Text, Is.EqualTo("Resources have been stolen from the market!"));
+        Assert.That(result.ActionName, Is.EqualTo("StealMarket-name"));
+        Assert.That(result.ActionIcon, Is.EqualTo(IconMoniker.ThiefStealGold));
+        Assert.That(result.IsSuccess, Is.True);
+        Assert.That(result.ImageKey, Is.EqualTo(new AssetSpriteKey.ThiefActionImage(WorldThiefActionType.StealGold, IsLarge: true) { ModId = null }));
+        Assert.That(gameModel.Snapshot.WorldState.Players[player1.Id].Resources, Is.EqualTo(new WorldResourceSet(0, 0, 0, 42, 0, 0)));
+        Assert.That(gameModel.Snapshot.WorldState.Sites[site.Id], Is.EqualTo(site with { Resources = new WorldResourceSet(500, 0, 0, 58, 0, 0) }));
+
+        gameViewModel.EscapeCommand.Execute(null);
+
+        Assert.That(gameViewModel.TopScreen, Is.SameAs(world));
+        Assert.That(world.IsActive, Is.True);
+    }
+
+    [Test]
+    public async Task ThiefMarketWithoutActionTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(7, 7);
+
+        WorldPlayer player1 = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map);
+
+        UnitDefinition thief = TestHelpers.SimpleThiefDefinition();
+
+        WorldStack thiefStack = TestHelpers.SimpleStack(
+            new WorldStackId("thief"),
+            player1.Id,
+            new WorldPosition(5, 4),
+            TestHelpers.SingleUnitGrid(new WorldUnitId("thief"), thief),
+            movementPoints: 20);
+
+        WorldMarketSite site = new(
+            new WorldSiteId("site"),
+            new WorldFootprint(new WorldPosition(2, 2), 3, 3),
+            Variant: new WorldObjectVariant(0),
+            TitleTextId: new ScenarioTextId("Title"),
+            GreetingTextId: new ScenarioTextId("Greeting"),
+            Resources: new WorldResourceSet(500, 0, 0, 100, 0, 0),
+            InfiniteResources: [],
+            VisitorIds: [],
+            AiPriority: 3);
+
+        (GameSession session, _) = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(thief)
+            .WithDefinition(TestHelpers.SimpleLord(player1.LordId, player1.Race, LordCategory.Warrior))
+            .WithPlayer(player1)
+            .WithStack(thiefStack)
+            .WithSite(site)
+            .WithSubrace(TestHelpers.NeutralSubrace)
+            .BuildSession();
+
+        GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
+        GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
+        WorldScreenViewModel world = new(gameModel, gameViewModel, new RandomProvider(0));
+        gameViewModel.ShowScreen(world);
+        world.CompleteGameStart();
+
+        await world.HandleMapClickAsync(thiefStack.Position, null, 1);
+        world.UpdateHover(site.Entrance, null);
+
+        Assert.That(world.CursorType, Is.EqualTo(AssetAnimationKey.CursorType.Default));
+    }
 }

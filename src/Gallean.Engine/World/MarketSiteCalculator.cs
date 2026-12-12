@@ -52,6 +52,11 @@ internal static class MarketSiteCalculator
         return site with { Resources = marketResources };
     }
 
+    public static WorldMarketSite Take(WorldMarketSite site, WorldResourceSet resources)
+    {
+        return site with { Resources = ResourceSetCalculator.Subtract(site.Resources, Exclude(resources, site.InfiniteResources)) };
+    }
+
     private static WorldResourceExchangeRate? FindRate(
         ImmutableArray<WorldResourceExchangeRate> rates,
         WorldResourceType playerResource,

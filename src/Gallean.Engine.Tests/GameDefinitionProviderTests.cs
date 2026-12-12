@@ -55,8 +55,12 @@ public sealed class GameDefinitionProviderTests
 
         foreach (WorldThiefActionType type in Enum.GetValues<WorldThiefActionType>())
         {
-            WorldThiefActionDefinition definition = provider.GetThiefAction(type);
-            rows.Add($"{definition.Type} {definition.Chance} {definition.NameTextId} {definition.DescriptionTextId}");
+            WorldThiefActionDefinition? definition = provider.TryGetThiefAction(type);
+
+            if (definition is not null)
+            {
+                rows.Add($"{definition.Type} {definition.Chance} {definition.NameTextId} {definition.DescriptionTextId}");
+            }
         }
 
         return rows;
@@ -1796,6 +1800,7 @@ public sealed class GameDefinitionProviderTests
             "SpyRuin 90 X000TG0112 X000TG0132",
             "RiotCity 100 X000TG0113 X000TG0133"
         ]));
+        Assert.That(provider.TryGetThiefAction(WorldThiefActionType.StealMarket), Is.Null);
     }
 
     [Test]

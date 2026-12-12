@@ -39,6 +39,7 @@ public static partial class Db
         int? SpellPowerRing3 = null,
         int? SpellPowerRing4 = null,
         int? SplitDamageMultiplier = null,
+        int? StealMarketResourceLimit = null,
         GlobalsLevelInheritance? SummonLevelInheritance = null,
         int? ThiefProtectionCityLevel1 = null,
         GlobalsLevelInheritance? TransformSelfLevelInheritance = null

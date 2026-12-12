@@ -57,12 +57,37 @@ internal sealed class GamePortraitSource(
 
         foreach (WorldThiefActionType type in Enum.GetValues<WorldThiefActionType>())
         {
-            AssetSpriteKey.ThiefActionImage small = new(type, IsLarge: false) { ModId = null };
-            AssetSpriteKey.ThiefActionImage large = new(type, IsLarge: true) { ModId = null };
+            if (HasImage(type))
+            {
+                AssetSpriteKey.ThiefActionImage small = new(type, IsLarge: false) { ModId = null };
+                AssetSpriteKey.ThiefActionImage large = new(type, IsLarge: true) { ModId = null };
 
-            yield return RequiredSprite(small, source => source.Portraits.GetThiefActionImage(small.Type, small.IsLarge));
-            yield return RequiredSprite(large, source => source.Portraits.GetThiefActionImage(large.Type, large.IsLarge));
+                yield return RequiredSprite(small, source => source.Portraits.GetThiefActionImage(small.Type, small.IsLarge));
+                yield return RequiredSprite(large, source => source.Portraits.GetThiefActionImage(large.Type, large.IsLarge));
+            }
         }
+    }
+
+    private static bool HasImage(WorldThiefActionType type)
+    {
+        return type switch
+        {
+            WorldThiefActionType.PoisonStack => true,
+            WorldThiefActionType.Spy => true,
+            WorldThiefActionType.StealItem => true,
+            WorldThiefActionType.Assassinate => true,
+            WorldThiefActionType.CounterfeitOrders => true,
+            WorldThiefActionType.Duel => true,
+            WorldThiefActionType.PoisonCity => true,
+            WorldThiefActionType.StealSpell => true,
+            WorldThiefActionType.Bribe => true,
+            WorldThiefActionType.StealGold => true,
+            WorldThiefActionType.StealMerchant => true,
+            WorldThiefActionType.StealMage => true,
+            WorldThiefActionType.SpyRuin => true,
+            WorldThiefActionType.RiotCity => true,
+            WorldThiefActionType.StealMarket => false
+        };
     }
 
     private AssetSprite? GetUnitFace(UnitDefinitionId unitId)

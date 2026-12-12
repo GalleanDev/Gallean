@@ -270,7 +270,8 @@ internal sealed partial class WorldAiPlanner
                 WorldThiefActionType.StealMerchant => CreateStealItemActions(approach),
                 WorldThiefActionType.StealMage => CreateStealSpellActions(approach),
                 WorldThiefActionType.SpyRuin => [(new WorldThiefSpyRuinAction(position), Considerations.SpyRuin())],
-                WorldThiefActionType.RiotCity => [(new WorldThiefRiotAction(position), Considerations.Riot(approach))]
+                WorldThiefActionType.RiotCity => [(new WorldThiefRiotAction(position), Considerations.Riot(approach))],
+                WorldThiefActionType.StealMarket => []
             };
         }
 

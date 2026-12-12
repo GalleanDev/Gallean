@@ -77,6 +77,18 @@ internal static partial class ThiefCalculator
             return new ThiefMageSiteTarget(mageSite);
         }
 
+        if (site is WorldMarketSite marketSite)
+        {
+            if (context.Definitions.TryGetThiefAction(WorldThiefActionType.StealMarket) is not null)
+            {
+                return new ThiefMarketSiteTarget(marketSite);
+            }
+            else
+            {
+                return null;
+            }
+        }
+
         return null;
     }
 }

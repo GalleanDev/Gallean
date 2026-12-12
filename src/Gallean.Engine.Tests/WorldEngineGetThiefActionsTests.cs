@@ -698,4 +698,147 @@ public sealed class WorldEngineGetThiefActionsTests
 
         Assert.That(result, Is.EqualTo(new WorldGetThiefActionsCommand.Result([])));
     }
+
+    [Test]
+    public void MarketTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(7, 7);
+
+        UnitDefinition thief = TestHelpers.SimpleThiefDefinition();
+
+        WorldPlayer player1 = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map);
+
+        WorldStack thiefStack = TestHelpers.SimpleStack(
+            new WorldStackId("thief"),
+            player1.Id,
+            new WorldPosition(5, 4),
+            new UnitGrid<WorldUnit>.Builder()
+                .Place(TestHelpers.SimpleUnit(new WorldUnitId("thief"), thief), GridPosition.FrontBottom, false)
+                .Build(),
+            movementPoints: 20);
+
+        WorldMarketSite site = new(
+            new WorldSiteId("site"),
+            new WorldFootprint(new WorldPosition(2, 2), 3, 3),
+            Variant: new WorldObjectVariant(0),
+            TitleTextId: new ScenarioTextId("Title"),
+            GreetingTextId: new ScenarioTextId("Greeting"),
+            Resources: new WorldResourceSet(500, 0, 0, 100, 0, 0),
+            InfiniteResources: [],
+            VisitorIds: [],
+            AiPriority: 3);
+
+        WorldEngine engine = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(thief)
+            .WithDefinition(TestHelpers.SimpleThiefActionDefinition(WorldThiefActionType.StealMarket, 70))
+            .WithDefinition(TestHelpers.SimpleLord(player1.LordId, player1.Race, LordCategory.Warrior))
+            .WithPlayer(player1)
+            .WithStack(thiefStack)
+            .WithSite(site)
+            .Build();
+
+        WorldGetThiefActionsCommand.Result result = engine.CheckCommand(
+            new WorldGetThiefActionsCommand(thiefStack.Id, new WorldPosition(4, 4)),
+            []);
+
+        Assert.That(result, Is.EqualTo(new WorldGetThiefActionsCommand.Result(
+        [
+            new WorldGetThiefActionsCommand.ThiefAction(WorldThiefActionType.StealMarket, 70, Error: null)
+        ])));
+    }
+
+    [Test]
+    public void EmptyMarketTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(7, 7);
+
+        UnitDefinition thief = TestHelpers.SimpleThiefDefinition();
+
+        WorldPlayer player1 = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map);
+
+        WorldStack thiefStack = TestHelpers.SimpleStack(
+            new WorldStackId("thief"),
+            player1.Id,
+            new WorldPosition(5, 4),
+            new UnitGrid<WorldUnit>.Builder()
+                .Place(TestHelpers.SimpleUnit(new WorldUnitId("thief"), thief), GridPosition.FrontBottom, false)
+                .Build(),
+            movementPoints: 20);
+
+        WorldMarketSite site = new(
+            new WorldSiteId("site"),
+            new WorldFootprint(new WorldPosition(2, 2), 3, 3),
+            Variant: new WorldObjectVariant(0),
+            TitleTextId: new ScenarioTextId("Title"),
+            GreetingTextId: new ScenarioTextId("Greeting"),
+            Resources: WorldResourceSet.Empty,
+            InfiniteResources: [],
+            VisitorIds: [],
+            AiPriority: 3);
+
+        WorldEngine engine = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(thief)
+            .WithDefinition(TestHelpers.SimpleThiefActionDefinition(WorldThiefActionType.StealMarket, 70))
+            .WithDefinition(TestHelpers.SimpleLord(player1.LordId, player1.Race, LordCategory.Warrior))
+            .WithPlayer(player1)
+            .WithStack(thiefStack)
+            .WithSite(site)
+            .Build();
+
+        WorldGetThiefActionsCommand.Result result = engine.CheckCommand(
+            new WorldGetThiefActionsCommand(thiefStack.Id, new WorldPosition(4, 4)),
+            []);
+
+        Assert.That(result, Is.EqualTo(new WorldGetThiefActionsCommand.Result(
+        [
+            new WorldGetThiefActionsCommand.ThiefAction(WorldThiefActionType.StealMarket, 70, WorldCommandError.ThiefNothingToSteal)
+        ])));
+    }
+
+    [Test]
+    public void MarketWithoutActionTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(7, 7);
+
+        UnitDefinition thief = TestHelpers.SimpleThiefDefinition();
+
+        WorldPlayer player1 = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map);
+
+        WorldStack thiefStack = TestHelpers.SimpleStack(
+            new WorldStackId("thief"),
+            player1.Id,
+            new WorldPosition(5, 4),
+            new UnitGrid<WorldUnit>.Builder()
+                .Place(TestHelpers.SimpleUnit(new WorldUnitId("thief"), thief), GridPosition.FrontBottom, false)
+                .Build(),
+            movementPoints: 20);
+
+        WorldMarketSite site = new(
+            new WorldSiteId("site"),
+            new WorldFootprint(new WorldPosition(2, 2), 3, 3),
+            Variant: new WorldObjectVariant(0),
+            TitleTextId: new ScenarioTextId("Title"),
+            GreetingTextId: new ScenarioTextId("Greeting"),
+            Resources: new WorldResourceSet(500, 0, 0, 100, 0, 0),
+            InfiniteResources: [],
+            VisitorIds: [],
+            AiPriority: 3);
+
+        WorldEngine engine = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(thief)
+            .WithDefinition(TestHelpers.SimpleLord(player1.LordId, player1.Race, LordCategory.Warrior))
+            .WithPlayer(player1)
+            .WithStack(thiefStack)
+            .WithSite(site)
+            .Build();
+
+        WorldGetThiefActionsCommand.Result result = engine.CheckCommand(
+            new WorldGetThiefActionsCommand(thiefStack.Id, new WorldPosition(4, 4)),
+            []);
+
+        Assert.That(result, Is.EqualTo(new WorldGetThiefActionsCommand.Result([])));
+    }
 }

@@ -77,7 +77,8 @@ internal sealed partial class WorldAiPlanner
                     WorldThiefActionType.StealMerchant => false,
                     WorldThiefActionType.StealMage => false,
                     WorldThiefActionType.SpyRuin => false,
-                    WorldThiefActionType.RiotCity => true
+                    WorldThiefActionType.RiotCity => true,
+                    WorldThiefActionType.StealMarket => false
                 };
             }
 

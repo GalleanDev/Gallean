@@ -17,7 +17,7 @@ internal sealed class ThiefActionResultScreenViewModel : AbstractScreenViewModel
         Text = text;
         ActionName = actionName;
         ActionIcon = ThiefActionIconResolver.Resolve(type);
-        ImageKey = new AssetSpriteKey.ThiefActionImage(type, IsLarge: true) { ModId = modId };
+        ImageKey = new AssetSpriteKey.ThiefActionImage(GetImageType(type), IsLarge: true) { ModId = modId };
     }
 
     public bool IsSuccess { get; }
@@ -86,6 +86,28 @@ internal sealed class ThiefActionResultScreenViewModel : AbstractScreenViewModel
         return true;
     }
 
+    private static WorldThiefActionType GetImageType(WorldThiefActionType type)
+    {
+        return type switch
+        {
+            WorldThiefActionType.PoisonStack => WorldThiefActionType.PoisonStack,
+            WorldThiefActionType.Spy => WorldThiefActionType.Spy,
+            WorldThiefActionType.StealItem => WorldThiefActionType.StealItem,
+            WorldThiefActionType.Assassinate => WorldThiefActionType.Assassinate,
+            WorldThiefActionType.CounterfeitOrders => WorldThiefActionType.CounterfeitOrders,
+            WorldThiefActionType.Duel => WorldThiefActionType.Duel,
+            WorldThiefActionType.PoisonCity => WorldThiefActionType.PoisonCity,
+            WorldThiefActionType.StealSpell => WorldThiefActionType.StealSpell,
+            WorldThiefActionType.Bribe => WorldThiefActionType.Bribe,
+            WorldThiefActionType.StealGold => WorldThiefActionType.StealGold,
+            WorldThiefActionType.StealMerchant => WorldThiefActionType.StealMerchant,
+            WorldThiefActionType.StealMage => WorldThiefActionType.StealMage,
+            WorldThiefActionType.SpyRuin => WorldThiefActionType.SpyRuin,
+            WorldThiefActionType.RiotCity => WorldThiefActionType.RiotCity,
+            WorldThiefActionType.StealMarket => WorldThiefActionType.StealGold
+        };
+    }
+
     private static TextSpans FormatMineTitle(bool isSuccess)
     {
         if (isSuccess)
@@ -127,7 +149,8 @@ internal sealed class ThiefActionResultScreenViewModel : AbstractScreenViewModel
             WorldThiefActionType.StealMerchant => Tr("An item has been stolen from the merchant!"),
             WorldThiefActionType.StealMage => Tr("A spell has been stolen from the mage tower!"),
             WorldThiefActionType.SpyRuin => Tr("Your thief has scouted the ruin. Right-click it to reveal information about it!"),
-            WorldThiefActionType.RiotCity => Tr("Your thief has incited a riot in the city!")
+            WorldThiefActionType.RiotCity => Tr("Your thief has incited a riot in the city!"),
+            WorldThiefActionType.StealMarket => Tr("Resources have been stolen from the market!")
         };
     }
 
@@ -162,7 +185,7 @@ internal sealed class ThiefActionResultScreenViewModel : AbstractScreenViewModel
             WorldThiefActionType.Bribe => Tr("{0} has bribed your city.", theirLordName),
             WorldThiefActionType.StealGold => Tr("{0} has stolen gold from you.", theirLordName),
             WorldThiefActionType.RiotCity => Tr("A riot has been provoked inside the city!"),
-            WorldThiefActionType.StealMerchant or WorldThiefActionType.StealMage or WorldThiefActionType.SpyRuin =>
+            WorldThiefActionType.StealMerchant or WorldThiefActionType.StealMage or WorldThiefActionType.SpyRuin or WorldThiefActionType.StealMarket =>
                 throw new ArgumentOutOfRangeException(nameof(type), type, null)
         };
     }

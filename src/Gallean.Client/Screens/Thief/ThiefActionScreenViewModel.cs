@@ -88,6 +88,7 @@ internal sealed partial class ThiefActionScreenViewModel : AbstractGameScreenVie
             WorldThiefActionType.Bribe => new WorldThiefBribeAction(targetPosition),
             WorldThiefActionType.SpyRuin => new WorldThiefSpyRuinAction(targetPosition),
             WorldThiefActionType.RiotCity => new WorldThiefRiotAction(targetPosition),
+            WorldThiefActionType.StealMarket => new WorldThiefStealMarketAction(targetPosition),
             WorldThiefActionType.StealItem => null,
             WorldThiefActionType.StealMerchant => null,
             WorldThiefActionType.StealSpell => null,

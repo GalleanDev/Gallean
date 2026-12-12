@@ -4711,7 +4711,12 @@ public sealed class VisualTests
 
         foreach (WorldThiefActionType type in Enum.GetValues<WorldThiefActionType>())
         {
-            builder.WithDefinition(scenarioModel.Definitions.GetThiefAction(type));
+            WorldThiefActionDefinition? definition = scenarioModel.Definitions.TryGetThiefAction(type);
+
+            if (definition is not null)
+            {
+                builder.WithDefinition(definition);
+            }
         }
 
         (GameSession session, _) = builder.BuildSession();
@@ -4778,7 +4783,12 @@ public sealed class VisualTests
 
         foreach (WorldThiefActionType type in Enum.GetValues<WorldThiefActionType>())
         {
-            builder.WithDefinition(scenarioModel.Definitions.GetThiefAction(type));
+            WorldThiefActionDefinition? definition = scenarioModel.Definitions.TryGetThiefAction(type);
+
+            if (definition is not null)
+            {
+                builder.WithDefinition(definition);
+            }
         }
 
         (GameSession session, _) = builder.BuildSession();
@@ -4851,7 +4861,12 @@ public sealed class VisualTests
 
         foreach (WorldThiefActionType type in Enum.GetValues<WorldThiefActionType>())
         {
-            builder.WithDefinition(scenarioModel.Definitions.GetThiefAction(type));
+            WorldThiefActionDefinition? definition = scenarioModel.Definitions.TryGetThiefAction(type);
+
+            if (definition is not null)
+            {
+                builder.WithDefinition(definition);
+            }
         }
 
         (GameSession session, _) = builder.BuildSession();
@@ -4932,7 +4947,12 @@ public sealed class VisualTests
 
         foreach (WorldThiefActionType type in Enum.GetValues<WorldThiefActionType>())
         {
-            builder.WithDefinition(scenarioModel.Definitions.GetThiefAction(type));
+            WorldThiefActionDefinition? definition = scenarioModel.Definitions.TryGetThiefAction(type);
+
+            if (definition is not null)
+            {
+                builder.WithDefinition(definition);
+            }
         }
 
         (GameSession session, _) = builder.BuildSession();
