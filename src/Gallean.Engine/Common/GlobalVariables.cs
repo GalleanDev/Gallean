@@ -155,6 +155,17 @@ public sealed record GlobalVariables
     internal int MinHitpoints { get; init; } = 1;
     internal int MinStackMovement { get; init; } = 0;
     internal int MinStackVisionRadius { get; init; } = 1;
+    internal WorldMovementCosts MovementCosts { get; init; } = new(
+        Plain: 2,
+        PlainLeaderDead: 4,
+        Road: 1,
+        Forest: 4,
+        ForestLeaderDead: 8,
+        ForestWithAbility: 2,
+        Water: 6,
+        WaterLeaderDead: 12,
+        WaterWithAbility: 2,
+        WaterOnly: 2);
     internal int NativeTerrainRegeneration { get; init; } = 10;
     internal int PoisonCityDamagePercent { get; init; } = 25;
     internal int PoisonStackDamagePercent { get; init; } = 20;

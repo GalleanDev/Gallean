@@ -145,7 +145,8 @@ public closed partial record AbstractWorldMoveStackCommand
                 context.Plan,
                 context.Profile,
                 context.Approach,
-                encounterPosition);
+                encounterPosition,
+                context.Engine.Globals);
 
             return WorldCommandResult.Success(Empty.Value, [stepEvent]);
         }

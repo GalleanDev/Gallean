@@ -226,10 +226,11 @@ public sealed class PerformanceTests
         WorldPosition start = new(0, 0);
         WorldPosition end = new(79, 79);
         WorldMovementCalculator.MovementProfile profile = new(MoveAbility: UnitMoveAbility.None, IsWaterOnly: false, IsLeaderDead: false, IsThief: false, IsIllusion: false, IsRodPlanter: false);
+        GlobalVariables globals = new();
 
         RunBenchmark("Pathfinding", 10, () =>
         {
-            WorldPlan.For(state).GetPath(start, end, fogOfWar, profile, WorldMovementLimit.Unlimited, interceptingCells: null);
+            WorldPlan.For(state).GetPath(start, end, fogOfWar, profile, WorldMovementLimit.Unlimited, interceptingCells: null, globals);
         });
     }
 
@@ -250,7 +251,8 @@ public sealed class PerformanceTests
         ImmutableBitmap terminalCells = ImmutableBitmap.Create(map.Width, map.Height);
         WorldMovementCalculator.MovementProfile profile = new(MoveAbility: UnitMoveAbility.None, IsWaterOnly: false, IsLeaderDead: false, IsThief: false, IsIllusion: false, IsRodPlanter: false);
         WorldPosition start = new(0, 0);
-        Func<WorldPosition, WorldPosition, int> stepCost = (from, to) => WorldMovementCalculator.GetMovementCost(map, to, profile);
+        GlobalVariables globals = new();
+        Func<WorldPosition, WorldPosition, int> stepCost = (from, to) => WorldMovementCalculator.GetMovementCost(map, to, profile, globals);
 
         RunBenchmark("Path map", 200, () =>
         {

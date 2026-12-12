@@ -298,11 +298,11 @@ public sealed class WorldMovementCalculatorTests
 
         int[] costs =
         [
-            WorldMovementCalculator.GetMovementCost(map, new WorldPosition(0, 0), profile),
-            WorldMovementCalculator.GetMovementCost(map, new WorldPosition(1, 0), profile),
-            WorldMovementCalculator.GetMovementCost(map, new WorldPosition(2, 0), profile),
-            WorldMovementCalculator.GetMovementCost(map, new WorldPosition(3, 0), profile),
-            WorldMovementCalculator.GetMovementCost(map, new WorldPosition(4, 0), profile)
+            WorldMovementCalculator.GetMovementCost(map, new WorldPosition(0, 0), profile, new GlobalVariables()),
+            WorldMovementCalculator.GetMovementCost(map, new WorldPosition(1, 0), profile, new GlobalVariables()),
+            WorldMovementCalculator.GetMovementCost(map, new WorldPosition(2, 0), profile, new GlobalVariables()),
+            WorldMovementCalculator.GetMovementCost(map, new WorldPosition(3, 0), profile, new GlobalVariables()),
+            WorldMovementCalculator.GetMovementCost(map, new WorldPosition(4, 0), profile, new GlobalVariables())
         ];
 
         Assert.That(costs, Is.EqualTo([
@@ -325,11 +325,11 @@ public sealed class WorldMovementCalculatorTests
 
         int[] costs =
         [
-            WorldMovementCalculator.GetMovementCost(map, new WorldPosition(0, 0), profile),
-            WorldMovementCalculator.GetMovementCost(map, new WorldPosition(1, 0), profile),
-            WorldMovementCalculator.GetMovementCost(map, new WorldPosition(2, 0), profile),
-            WorldMovementCalculator.GetMovementCost(map, new WorldPosition(3, 0), profile),
-            WorldMovementCalculator.GetMovementCost(map, new WorldPosition(4, 0), profile)
+            WorldMovementCalculator.GetMovementCost(map, new WorldPosition(0, 0), profile, new GlobalVariables()),
+            WorldMovementCalculator.GetMovementCost(map, new WorldPosition(1, 0), profile, new GlobalVariables()),
+            WorldMovementCalculator.GetMovementCost(map, new WorldPosition(2, 0), profile, new GlobalVariables()),
+            WorldMovementCalculator.GetMovementCost(map, new WorldPosition(3, 0), profile, new GlobalVariables()),
+            WorldMovementCalculator.GetMovementCost(map, new WorldPosition(4, 0), profile, new GlobalVariables())
         ];
 
         Assert.That(costs, Is.EqualTo([
@@ -352,11 +352,11 @@ public sealed class WorldMovementCalculatorTests
 
         int[] costs =
         [
-            WorldMovementCalculator.GetMovementCost(map, new WorldPosition(0, 0), profile),
-            WorldMovementCalculator.GetMovementCost(map, new WorldPosition(1, 0), profile),
-            WorldMovementCalculator.GetMovementCost(map, new WorldPosition(2, 0), profile),
-            WorldMovementCalculator.GetMovementCost(map, new WorldPosition(3, 0), profile),
-            WorldMovementCalculator.GetMovementCost(map, new WorldPosition(4, 0), profile)
+            WorldMovementCalculator.GetMovementCost(map, new WorldPosition(0, 0), profile, new GlobalVariables()),
+            WorldMovementCalculator.GetMovementCost(map, new WorldPosition(1, 0), profile, new GlobalVariables()),
+            WorldMovementCalculator.GetMovementCost(map, new WorldPosition(2, 0), profile, new GlobalVariables()),
+            WorldMovementCalculator.GetMovementCost(map, new WorldPosition(3, 0), profile, new GlobalVariables()),
+            WorldMovementCalculator.GetMovementCost(map, new WorldPosition(4, 0), profile, new GlobalVariables())
         ];
 
         Assert.That(costs, Is.EqualTo([
@@ -379,11 +379,11 @@ public sealed class WorldMovementCalculatorTests
 
         int[] costs =
         [
-            WorldMovementCalculator.GetMovementCost(map, new WorldPosition(0, 0), profile),
-            WorldMovementCalculator.GetMovementCost(map, new WorldPosition(1, 0), profile),
-            WorldMovementCalculator.GetMovementCost(map, new WorldPosition(2, 0), profile),
-            WorldMovementCalculator.GetMovementCost(map, new WorldPosition(3, 0), profile),
-            WorldMovementCalculator.GetMovementCost(map, new WorldPosition(4, 0), profile)
+            WorldMovementCalculator.GetMovementCost(map, new WorldPosition(0, 0), profile, new GlobalVariables()),
+            WorldMovementCalculator.GetMovementCost(map, new WorldPosition(1, 0), profile, new GlobalVariables()),
+            WorldMovementCalculator.GetMovementCost(map, new WorldPosition(2, 0), profile, new GlobalVariables()),
+            WorldMovementCalculator.GetMovementCost(map, new WorldPosition(3, 0), profile, new GlobalVariables()),
+            WorldMovementCalculator.GetMovementCost(map, new WorldPosition(4, 0), profile, new GlobalVariables())
         ];
 
         Assert.That(costs, Is.EqualTo([
@@ -406,11 +406,11 @@ public sealed class WorldMovementCalculatorTests
 
         int[] costs =
         [
-            WorldMovementCalculator.GetMovementCost(map, new WorldPosition(0, 0), profile),
-            WorldMovementCalculator.GetMovementCost(map, new WorldPosition(1, 0), profile),
-            WorldMovementCalculator.GetMovementCost(map, new WorldPosition(2, 0), profile),
-            WorldMovementCalculator.GetMovementCost(map, new WorldPosition(3, 0), profile),
-            WorldMovementCalculator.GetMovementCost(map, new WorldPosition(4, 0), profile)
+            WorldMovementCalculator.GetMovementCost(map, new WorldPosition(0, 0), profile, new GlobalVariables()),
+            WorldMovementCalculator.GetMovementCost(map, new WorldPosition(1, 0), profile, new GlobalVariables()),
+            WorldMovementCalculator.GetMovementCost(map, new WorldPosition(2, 0), profile, new GlobalVariables()),
+            WorldMovementCalculator.GetMovementCost(map, new WorldPosition(3, 0), profile, new GlobalVariables()),
+            WorldMovementCalculator.GetMovementCost(map, new WorldPosition(4, 0), profile, new GlobalVariables())
         ];
 
         Assert.That(costs, Is.EqualTo([
@@ -433,11 +433,11 @@ public sealed class WorldMovementCalculatorTests
 
         int[] costs =
         [
-            WorldMovementCalculator.GetMovementCost(map, new WorldPosition(0, 0), profile),
-            WorldMovementCalculator.GetMovementCost(map, new WorldPosition(1, 0), profile),
-            WorldMovementCalculator.GetMovementCost(map, new WorldPosition(2, 0), profile),
-            WorldMovementCalculator.GetMovementCost(map, new WorldPosition(3, 0), profile),
-            WorldMovementCalculator.GetMovementCost(map, new WorldPosition(4, 0), profile)
+            WorldMovementCalculator.GetMovementCost(map, new WorldPosition(0, 0), profile, new GlobalVariables()),
+            WorldMovementCalculator.GetMovementCost(map, new WorldPosition(1, 0), profile, new GlobalVariables()),
+            WorldMovementCalculator.GetMovementCost(map, new WorldPosition(2, 0), profile, new GlobalVariables()),
+            WorldMovementCalculator.GetMovementCost(map, new WorldPosition(3, 0), profile, new GlobalVariables()),
+            WorldMovementCalculator.GetMovementCost(map, new WorldPosition(4, 0), profile, new GlobalVariables())
         ];
 
         Assert.That(costs, Is.EqualTo([
@@ -462,9 +462,9 @@ public sealed class WorldMovementCalculatorTests
 
         int[] costs =
         [
-            WorldMovementCalculator.GetMovementCost(map, new WorldPosition(1, 1), profile),
-            WorldMovementCalculator.GetMovementCost(map, new WorldPosition(2, 1), profile),
-            WorldMovementCalculator.GetMovementCost(map, new WorldPosition(3, 0), profile)
+            WorldMovementCalculator.GetMovementCost(map, new WorldPosition(1, 1), profile, new GlobalVariables()),
+            WorldMovementCalculator.GetMovementCost(map, new WorldPosition(2, 1), profile, new GlobalVariables()),
+            WorldMovementCalculator.GetMovementCost(map, new WorldPosition(3, 0), profile, new GlobalVariables())
         ];
 
         Assert.That(costs, Is.EqualTo([
@@ -483,11 +483,11 @@ public sealed class WorldMovementCalculatorTests
 
         WorldMovementCalculator.MovementProfile profile = new(MoveAbility: UnitMoveAbility.None, IsWaterOnly: false, IsLeaderDead: true, IsThief: false, IsIllusion: false, IsRodPlanter: false);
 
-        Assert.That(WorldMovementCalculator.GetMovementCost(map, new WorldPosition(0, 0), profile), Is.EqualTo(4));
-        Assert.That(WorldMovementCalculator.GetMovementCost(map, new WorldPosition(1, 0), profile), Is.EqualTo(8));
-        Assert.That(WorldMovementCalculator.GetMovementCost(map, new WorldPosition(2, 0), profile), Is.EqualTo(int.MaxValue));
-        Assert.That(WorldMovementCalculator.GetMovementCost(map, new WorldPosition(3, 0), profile), Is.EqualTo(12));
-        Assert.That(WorldMovementCalculator.GetMovementCost(map, new WorldPosition(4, 0), profile), Is.EqualTo(4));
+        Assert.That(WorldMovementCalculator.GetMovementCost(map, new WorldPosition(0, 0), profile, new GlobalVariables()), Is.EqualTo(4));
+        Assert.That(WorldMovementCalculator.GetMovementCost(map, new WorldPosition(1, 0), profile, new GlobalVariables()), Is.EqualTo(8));
+        Assert.That(WorldMovementCalculator.GetMovementCost(map, new WorldPosition(2, 0), profile, new GlobalVariables()), Is.EqualTo(int.MaxValue));
+        Assert.That(WorldMovementCalculator.GetMovementCost(map, new WorldPosition(3, 0), profile, new GlobalVariables()), Is.EqualTo(12));
+        Assert.That(WorldMovementCalculator.GetMovementCost(map, new WorldPosition(4, 0), profile, new GlobalVariables()), Is.EqualTo(4));
     }
 
     [Test]
@@ -499,11 +499,11 @@ public sealed class WorldMovementCalculatorTests
 
         WorldMovementCalculator.MovementProfile profile = new(MoveAbility: UnitMoveAbility.Flying, IsWaterOnly: false, IsLeaderDead: true, IsThief: false, IsIllusion: false, IsRodPlanter: false);
 
-        Assert.That(WorldMovementCalculator.GetMovementCost(map, new WorldPosition(0, 0), profile), Is.EqualTo(4));
-        Assert.That(WorldMovementCalculator.GetMovementCost(map, new WorldPosition(1, 0), profile), Is.EqualTo(8));
-        Assert.That(WorldMovementCalculator.GetMovementCost(map, new WorldPosition(2, 0), profile), Is.EqualTo(int.MaxValue));
-        Assert.That(WorldMovementCalculator.GetMovementCost(map, new WorldPosition(3, 0), profile), Is.EqualTo(12));
-        Assert.That(WorldMovementCalculator.GetMovementCost(map, new WorldPosition(4, 0), profile), Is.EqualTo(4));
+        Assert.That(WorldMovementCalculator.GetMovementCost(map, new WorldPosition(0, 0), profile, new GlobalVariables()), Is.EqualTo(4));
+        Assert.That(WorldMovementCalculator.GetMovementCost(map, new WorldPosition(1, 0), profile, new GlobalVariables()), Is.EqualTo(8));
+        Assert.That(WorldMovementCalculator.GetMovementCost(map, new WorldPosition(2, 0), profile, new GlobalVariables()), Is.EqualTo(int.MaxValue));
+        Assert.That(WorldMovementCalculator.GetMovementCost(map, new WorldPosition(3, 0), profile, new GlobalVariables()), Is.EqualTo(12));
+        Assert.That(WorldMovementCalculator.GetMovementCost(map, new WorldPosition(4, 0), profile, new GlobalVariables()), Is.EqualTo(4));
     }
 
     [Test]
@@ -561,6 +561,48 @@ public sealed class WorldMovementCalculatorTests
             true,
             false,
             false
+        ]));
+    }
+
+    [Test]
+    public void MovementCostsTest()
+    {
+        WorldMap map = TestHelpers.BuildMap([
+            ".+^~="
+        ]);
+
+        GlobalVariables globals = new()
+        {
+            MovementCosts = new WorldMovementCosts(
+                Plain: 11,
+                PlainLeaderDead: 12,
+                Road: 13,
+                Forest: 14,
+                ForestLeaderDead: 15,
+                ForestWithAbility: 16,
+                Water: 17,
+                WaterLeaderDead: 18,
+                WaterWithAbility: 19,
+                WaterOnly: 20)
+        };
+
+        WorldMovementCalculator.MovementProfile profile = new(MoveAbility: UnitMoveAbility.None, IsWaterOnly: false, IsLeaderDead: false, IsThief: false, IsIllusion: false, IsRodPlanter: false);
+
+        int[] costs =
+        [
+            WorldMovementCalculator.GetMovementCost(map, new WorldPosition(0, 0), profile, globals),
+            WorldMovementCalculator.GetMovementCost(map, new WorldPosition(1, 0), profile, globals),
+            WorldMovementCalculator.GetMovementCost(map, new WorldPosition(2, 0), profile, globals),
+            WorldMovementCalculator.GetMovementCost(map, new WorldPosition(3, 0), profile, globals),
+            WorldMovementCalculator.GetMovementCost(map, new WorldPosition(4, 0), profile, globals)
+        ];
+
+        Assert.That(costs, Is.EqualTo([
+            11,
+            14,
+            int.MaxValue,
+            17,
+            13
         ]));
     }
 }

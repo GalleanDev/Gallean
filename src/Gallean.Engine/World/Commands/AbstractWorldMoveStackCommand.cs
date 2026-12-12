@@ -77,7 +77,7 @@ public closed partial record AbstractWorldMoveStackCommand(
             interceptingCells = null;
         }
 
-        WorldPath? path = plan.GetPath(stack.Position, TargetPosition, fogOfWar, profile, limit, interceptingCells);
+        WorldPath? path = plan.GetPath(stack.Position, TargetPosition, fogOfWar, profile, limit, interceptingCells, context.Globals);
         if (path is null)
         {
             return WorldCommandResult.Fail(WorldCommandError.PathNotFound);
@@ -109,7 +109,7 @@ public closed partial record AbstractWorldMoveStackCommand(
         }
         else
         {
-            WorldStackMovingEvent stepEvent = WorldCommandHelpers.CreateMoveStepEvent(stack, plan, profile, approach, null);
+            WorldStackMovingEvent stepEvent = WorldCommandHelpers.CreateMoveStepEvent(stack, plan, profile, approach, null, context.Globals);
 
             return WorldCommandResult.Success(Empty.Value, [stepEvent]);
         }

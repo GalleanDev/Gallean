@@ -125,7 +125,7 @@ internal partial class WorldEngine
             {
                 if (plan.CanPlaceStackAt(candidate, profile))
                 {
-                    WorldPath? path = plan.GetPath(stack.Position, candidate, fogOfWar: null, profile, WorldMovementLimit.Unlimited, interceptingCells: null);
+                    WorldPath? path = plan.GetPath(stack.Position, candidate, fogOfWar: null, profile, WorldMovementLimit.Unlimited, interceptingCells: null, Context.Globals);
 
                     return Relocate(stack, path, candidate, finalDirection: null, context.State);
                 }
@@ -135,7 +135,8 @@ internal partial class WorldEngine
                 location.Position.GetAdjacentPositions(),
                 plan,
                 profile,
-                stack.Position);
+                stack.Position,
+                Context.Globals);
 
             if (destination is not null)
             {
@@ -791,7 +792,8 @@ internal partial class WorldEngine
                 triggerer.Position.GetAdjacentPositions(),
                 plan,
                 profile,
-                stack.Position);
+                stack.Position,
+                Context.Globals);
 
             if (destination is not null)
             {
@@ -813,9 +815,10 @@ internal partial class WorldEngine
             IEnumerable<WorldPosition> candidates,
             WorldPlan plan,
             WorldMovementCalculator.MovementProfile profile,
-            WorldPosition from)
+            WorldPosition from,
+            GlobalVariables globals)
         {
-            WorldPathMap? pathMap = plan.GetPathMap(from, fogOfWar: null, profile, interceptingCells: null);
+            WorldPathMap? pathMap = plan.GetPathMap(from, fogOfWar: null, profile, interceptingCells: null, globals);
             WorldPosition? position = null;
             ScenarioStackDestination? nearest = null;
             int nearestCost = int.MaxValue;

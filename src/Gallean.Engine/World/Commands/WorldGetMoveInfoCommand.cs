@@ -54,7 +54,7 @@ public sealed record WorldGetMoveInfoCommand(WorldStackId StackId, bool AvoidBat
             interceptingCells = null;
         }
 
-        WorldPathMap? pathMap = plan.GetPathMap(stack.Position, player.FogOfWar, profile, interceptingCells);
+        WorldPathMap? pathMap = plan.GetPathMap(stack.Position, player.FogOfWar, profile, interceptingCells, context.Globals);
         ImmutableArray<WorldPosition>.Builder positions = ImmutableArray.CreateBuilder<WorldPosition>();
 
         if (pathMap is not null)

@@ -215,9 +215,13 @@ public sealed class WorldPlan
                !IsNextToCity(position);
     }
 
-    internal int GetStepCost(WorldPosition from, WorldPosition to, WorldMovementCalculator.MovementProfile profile)
+    internal int GetStepCost(
+        WorldPosition from,
+        WorldPosition to,
+        WorldMovementCalculator.MovementProfile profile,
+        GlobalVariables globals)
     {
-        int cost = WorldMovementCalculator.GetMovementCost(state.Map, to, profile);
+        int cost = WorldMovementCalculator.GetMovementCost(state.Map, to, profile, globals);
 
         if (cost >= int.MaxValue)
         {
@@ -484,9 +488,10 @@ public sealed class WorldPlan
         ImmutableBitmap? fogOfWar,
         WorldMovementCalculator.MovementProfile profile,
         WorldMovementLimit limit,
-        ImmutableBitmap? interceptingCells)
+        ImmutableBitmap? interceptingCells,
+        GlobalVariables globals)
     {
-        WorldPathMap? pathMap = GetPathMap(start, fogOfWar, profile, interceptingCells);
+        WorldPathMap? pathMap = GetPathMap(start, fogOfWar, profile, interceptingCells, globals);
 
         if (pathMap is null)
         {
@@ -500,7 +505,8 @@ public sealed class WorldPlan
         WorldPosition start,
         ImmutableBitmap? fogOfWar,
         WorldMovementCalculator.MovementProfile profile,
-        ImmutableBitmap? interceptingCells)
+        ImmutableBitmap? interceptingCells,
+        GlobalVariables globals)
     {
         PathMapKey key = new(start, fogOfWar, profile, interceptingCells);
 
@@ -513,7 +519,7 @@ public sealed class WorldPlan
                 GetBlockedCells(profile),
                 terminalCells.Value,
                 interceptingCells,
-                (from, to) => GetStepCost(from, to, profile));
+                (from, to) => GetStepCost(from, to, profile, globals));
 
             pathMaps.Add(key, pathMap);
         }

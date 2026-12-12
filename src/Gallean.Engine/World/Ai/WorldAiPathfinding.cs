@@ -21,7 +21,7 @@ internal sealed partial class WorldAiPathfinding(IEngineContext context)
             interceptingCells = null;
         }
 
-        return plan.GetPathMap(stack.Position, fogOfWar, profile, interceptingCells);
+        return plan.GetPathMap(stack.Position, fogOfWar, profile, interceptingCells, context.Globals);
     }
 
     public WorldPosition? FindMoveTowardCell(

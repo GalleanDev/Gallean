@@ -39,7 +39,7 @@ public sealed partial record WorldGetPathCommand(
             interceptingCells = null;
         }
 
-        WorldPath? path = plan.GetPath(stack.Position, TargetPosition, player.FogOfWar, profile, limit, interceptingCells);
+        WorldPath? path = plan.GetPath(stack.Position, TargetPosition, player.FogOfWar, profile, limit, interceptingCells, context.Globals);
         if (path is null)
         {
             return CommandResult.Fail(WorldCommandError.PathNotFound);

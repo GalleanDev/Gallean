@@ -33,28 +33,29 @@ internal static class WorldMovementCalculator
         return new MovementProfile(moveAbility, isWaterOnly, leaderDead, isThief, isIllusion, isRodPlanter);
     }
 
-    public static int GetMovementCost(WorldMap map, WorldPosition position, MovementProfile profile)
+    public static int GetMovementCost(WorldMap map, WorldPosition position, MovementProfile profile, GlobalVariables globals)
     {
         WorldMapCell cell = map.GetCellAt(position);
+        WorldMovementCosts costs = globals.MovementCosts;
 
         if (profile.IsWaterOnly)
         {
-            return IsDeepWater(map, position) ? 2 : int.MaxValue;
+            return IsDeepWater(map, position) ? costs.WaterOnly : int.MaxValue;
         }
         else if (profile.IsLeaderDead)
         {
             if (cell.Terrain == WorldMapTerrain.Water)
             {
-                return 12;
+                return costs.WaterLeaderDead;
             }
             else
             {
                 return cell.Feature switch
                 {
-                    WorldMapFeature.None => 4,
-                    WorldMapFeature.Forest => 8,
+                    WorldMapFeature.None => costs.PlainLeaderDead,
+                    WorldMapFeature.Forest => costs.ForestLeaderDead,
                     WorldMapFeature.Mountain => int.MaxValue,
-                    WorldMapFeature.Road => 4
+                    WorldMapFeature.Road => costs.PlainLeaderDead
                 };
             }
         }
@@ -62,16 +63,16 @@ internal static class WorldMovementCalculator
         {
             if (cell.Terrain == WorldMapTerrain.Water)
             {
-                return (profile.MoveAbility & UnitMoveAbility.Water) != 0 ? 2 : 6;
+                return (profile.MoveAbility & UnitMoveAbility.Water) != 0 ? costs.WaterWithAbility : costs.Water;
             }
             else
             {
                 return cell.Feature switch
                 {
-                    WorldMapFeature.None => 2,
-                    WorldMapFeature.Forest => (profile.MoveAbility & UnitMoveAbility.Forest) != 0 ? 2 : 4,
+                    WorldMapFeature.None => costs.Plain,
+                    WorldMapFeature.Forest => (profile.MoveAbility & UnitMoveAbility.Forest) != 0 ? costs.ForestWithAbility : costs.Forest,
                     WorldMapFeature.Mountain => int.MaxValue,
-                    WorldMapFeature.Road => (profile.MoveAbility & UnitMoveAbility.Plain) != 0 ? 2 : 1
+                    WorldMapFeature.Road => (profile.MoveAbility & UnitMoveAbility.Plain) != 0 ? costs.Plain : costs.Road
                 };
             }
         }
@@ -79,7 +80,20 @@ internal static class WorldMovementCalculator
 
     public static bool IsPassable(WorldMap map, WorldPosition position, MovementProfile profile)
     {
-        return GetMovementCost(map, position, profile) != int.MaxValue;
+        WorldMapCell cell = map.GetCellAt(position);
+
+        if (profile.IsWaterOnly)
+        {
+            return IsDeepWater(map, position);
+        }
+        else if (cell.Terrain == WorldMapTerrain.Water)
+        {
+            return true;
+        }
+        else
+        {
+            return cell.Feature != WorldMapFeature.Mountain;
+        }
     }
 
     public static bool CanBeginStep(int movementPoints, int stepCost, int totalCost)

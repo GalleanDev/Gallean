@@ -270,11 +270,12 @@ internal static class WorldCommandHelpers
         WorldPlan plan,
         WorldMovementCalculator.MovementProfile profile,
         ImmutableArray<WorldPosition> remainingPath,
-        WorldPosition? encounterPosition)
+        WorldPosition? encounterPosition,
+        GlobalVariables globals)
     {
         WorldPosition nextPosition = remainingPath[0];
         WorldStackDirection direction = StackStepCalculator.GetDirection(stack.Position, nextPosition);
-        int stepCost = plan.GetStepCost(stack.Position, nextPosition, profile);
+        int stepCost = plan.GetStepCost(stack.Position, nextPosition, profile, globals);
         int updatedMovementPoints = Math.Max(0, stack.MovementPoints - stepCost);
 
         return new WorldStackMovingEvent(
