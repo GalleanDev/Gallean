@@ -306,7 +306,7 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
             unit.SizeSmall != true,
             unit.WaterOnly == true,
             moveAbilities.GetValueOrDefault(id),
-            unit.Scout,
+            ConvertLeaderStat(unit, unit.Scout),
             ConvertResourceSet(unit.EnrollCost),
             ConvertResourceSet(unit.ReviveCost),
             ConvertResourceSet(unit.HealCost),
@@ -315,8 +315,8 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
             unit.ExperienceKilled,
             unit.ExperienceNext,
             unit.Level,
-            unit.Leadership,
-            unit.Negotiate,
+            ConvertLeaderStat(unit, unit.Leadership),
+            ConvertLeaderStat(unit, unit.Negotiate),
             unit.Move,
             unit.Lifetime,
             leaderAbilities.GetValueOrDefault(id),
@@ -1398,6 +1398,21 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
             Db.LeaderType.Rod => UnitLeaderCategory.Rod,
             Db.LeaderType.Noble => UnitLeaderCategory.Thief,
             null => null
+        };
+    }
+
+    private static int? ConvertLeaderStat(Db.Unit unit, int? value)
+    {
+        return unit.UnitCategory switch
+        {
+            Db.UnitCategoryType.Soldier => null,
+            Db.UnitCategoryType.Noble => value,
+            Db.UnitCategoryType.Leader => value,
+            Db.UnitCategoryType.Summon => value,
+            Db.UnitCategoryType.Illusion => value,
+            Db.UnitCategoryType.NeutralLeader => value,
+            Db.UnitCategoryType.NeutralSoldier => null,
+            Db.UnitCategoryType.Guardian => value
         };
     }
 
