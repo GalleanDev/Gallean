@@ -4327,8 +4327,8 @@ public sealed class ScenarioLoaderTests
 
         List<Db.ScenarioBuilding> buildings =
         [
-            new Db.ScenarioBuilding(dbScenarioId, new Db.Id("S201PB0001"), new Db.Id("G000BB0001")),
-            new Db.ScenarioBuilding(dbScenarioId, new Db.Id("S201PB0002"), new Db.Id("G000BB0026"))
+            new(dbScenarioId, new Db.Id("S201PB0001"), new Db.Id("G000BB0001")),
+            new(dbScenarioId, new Db.Id("S201PB0002"), new Db.Id("G000BB0026"))
         ];
 
         ScenarioDatabase prebuiltDb = scenarioDb with
@@ -4380,8 +4380,8 @@ public sealed class ScenarioLoaderTests
 
         List<Db.ScenarioBuilding> buildings =
         [
-            new Db.ScenarioBuilding(dbScenarioId, new Db.Id("S201PB0001"), new Db.Id("G000BB0001")),
-            new Db.ScenarioBuilding(dbScenarioId, new Db.Id("S201PB0002"), new Db.Id("G000BB0026"))
+            new(dbScenarioId, new Db.Id("S201PB0001"), new Db.Id("G000BB0001")),
+            new(dbScenarioId, new Db.Id("S201PB0002"), new Db.Id("G000BB0026"))
         ];
 
         ScenarioDatabase prebuiltDb = scenarioDb with

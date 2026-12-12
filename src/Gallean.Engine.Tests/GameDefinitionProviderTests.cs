@@ -1917,7 +1917,7 @@ public sealed class GameDefinitionProviderTests
         List<Db.AttackSummonTransform> transforms =
         [
             .. commonDb.AttackSummonTransforms,
-            new Db.AttackSummonTransform(attackId, new Db.Id("g000uu0001"))
+            new(attackId, new Db.Id("g000uu0001"))
         ];
 
         GlobalDatabase globalDb = commonDb with
@@ -1984,7 +1984,7 @@ public sealed class GameDefinitionProviderTests
         {
             AttackSources = new Dictionary<int, Db.AttackSource>(commonDb.AttackSources)
             {
-                [8] = new Db.AttackSource(8, "L_MAGIC", new Db.Id("X150TA0622"))
+                [8] = new(8, "L_MAGIC", new Db.Id("X150TA0622"))
             },
             Attacks = new Dictionary<Db.Id, Db.Attack>(commonDb.Attacks)
             {
@@ -2025,15 +2025,15 @@ public sealed class GameDefinitionProviderTests
 
         List<Db.AttackReachOffset> offsets =
         [
-            new Db.AttackReachOffset(4, 0, -1),
-            new Db.AttackReachOffset(4, 0, 1)
+            new(4, 0, -1),
+            new(4, 0, 1)
         ];
 
         GlobalDatabase globalDb = commonDb with
         {
             AttackReaches = new Dictionary<int, Db.AttackReach>(commonDb.AttackReaches)
             {
-                [4] = new Db.AttackReach(4, "L_NEIGHBOURS", new Db.Id("X005TA1003"), new Db.Id("X005TA1103"), true, 3, Db.AttackRangeType.Adjacent, Db.AttackAreaType.Pattern)
+                [4] = new(4, "L_NEIGHBOURS", new Db.Id("X005TA1003"), new Db.Id("X005TA1103"), true, 3, Db.AttackRangeType.Adjacent, Db.AttackAreaType.Pattern)
             },
             AttackReachOffsets = offsets,
             AttackReachOffsetsByReachId = offsets.ToLookup(offset => offset.ReachId),
@@ -2067,7 +2067,7 @@ public sealed class GameDefinitionProviderTests
         {
             AttackReaches = new Dictionary<int, Db.AttackReach>(commonDb.AttackReaches)
             {
-                [4] = new Db.AttackReach(4, "L_NEIGHBOURS")
+                [4] = new(4, "L_NEIGHBOURS")
             },
             Attacks = new Dictionary<Db.Id, Db.Attack>(commonDb.Attacks)
             {
@@ -2089,7 +2089,7 @@ public sealed class GameDefinitionProviderTests
         {
             BuildingCategories = new Dictionary<int, Db.BuildingCategory>(commonDb.BuildingCategories)
             {
-                [5] = new Db.BuildingCategory(5, Db.BuildingType.Mage)
+                [5] = new(5, Db.BuildingType.Mage)
             },
             Buildings = new Dictionary<Db.Id, Db.Building>(commonDb.Buildings)
             {
@@ -2133,7 +2133,7 @@ public sealed class GameDefinitionProviderTests
         {
             AttackReaches = new Dictionary<int, Db.AttackReach>(commonDb.AttackReaches)
             {
-                [4] = new Db.AttackReach(4, "L_ALL_ENEMIES", Melee: false, MaxTargets: 6, Range: Db.AttackRangeType.Any, Area: Db.AttackAreaType.All)
+                [4] = new(4, "L_ALL_ENEMIES", Melee: false, MaxTargets: 6, Range: Db.AttackRangeType.Any, Area: Db.AttackAreaType.All)
             },
             Attacks = new Dictionary<Db.Id, Db.Attack>(commonDb.Attacks)
             {
@@ -2345,7 +2345,7 @@ public sealed class GameDefinitionProviderTests
 
         List<Db.UnitModifierConditionalEffects> conditionalEffects =
         [
-            new Db.UnitModifierConditionalEffects(
+            new(
                 modifierId,
                 [new Db.UnitModifierCondition(Db.UnitModifierConditionType.HitpointsPercent, Db.UnitModifierComparisonType.Less, 35)],
                 [
@@ -2359,7 +2359,7 @@ public sealed class GameDefinitionProviderTests
                     new Db.UnitModifierConditionalEffect(Db.UnitModifierItemType.ExperienceKilled, Percent: -10),
                     new Db.UnitModifierConditionalEffect(Db.UnitModifierItemType.ExperienceNextLevel, Number: 40)
                 ]),
-            new Db.UnitModifierConditionalEffects(
+            new(
                 modifierId,
                 [
                     new Db.UnitModifierCondition(Db.UnitModifierConditionType.Level, Db.UnitModifierComparisonType.GreaterOrEqual, 3),
@@ -2458,7 +2458,7 @@ public sealed class GameDefinitionProviderTests
 
         List<Db.UnitModifierConditionalEffects> conditionalEffects =
         [
-            new Db.UnitModifierConditionalEffects(
+            new(
                 new Db.Id("G000UM9036"),
                 [new Db.UnitModifierCondition(Db.UnitModifierConditionType.Level, Db.UnitModifierComparisonType.GreaterOrEqual, 3)],
                 [new Db.UnitModifierConditionalEffect(Db.UnitModifierItemType.Leadership, Number: 1)])
@@ -2482,7 +2482,7 @@ public sealed class GameDefinitionProviderTests
 
         List<Db.UnitModifierConditionalEffects> conditionalEffects =
         [
-            new Db.UnitModifierConditionalEffects(
+            new(
                 new Db.Id("G000UM9036"),
                 [new Db.UnitModifierCondition(Db.UnitModifierConditionType.HitpointsPercent, Db.UnitModifierComparisonType.Less, 35)],
                 [new Db.UnitModifierConditionalEffect(Db.UnitModifierItemType.Hitpoints, Percent: 5, Number: 1)])
@@ -2506,7 +2506,7 @@ public sealed class GameDefinitionProviderTests
 
         List<Db.UnitModifierConditionalEffects> conditionalEffects =
         [
-            new Db.UnitModifierConditionalEffects(
+            new(
                 new Db.Id("G000UM9036"),
                 [
                     new Db.UnitModifierCondition(Db.UnitModifierConditionType.Hitpoints, Db.UnitModifierComparisonType.Less, 150),
@@ -2548,7 +2548,7 @@ public sealed class GameDefinitionProviderTests
 
         List<Db.UnitModifierConditionalEffects> conditionalEffects =
         [
-            new Db.UnitModifierConditionalEffects(
+            new(
                 new Db.Id("G000UM9036"),
                 [new Db.UnitModifierCondition(Db.UnitModifierConditionType.Modifier)],
                 [])
@@ -2572,7 +2572,7 @@ public sealed class GameDefinitionProviderTests
 
         List<Db.UnitModifierConditionalEffects> conditionalEffects =
         [
-            new Db.UnitModifierConditionalEffects(
+            new(
                 new Db.Id("G000UM9036"),
                 [new Db.UnitModifierCondition(Db.UnitModifierConditionType.Hitpoints, Db.UnitModifierComparisonType.Less, 150)],
                 [new Db.UnitModifierConditionalEffect(Db.UnitModifierItemType.Hitpoints, Percent: 5, Number: 1)])
@@ -2645,7 +2645,7 @@ public sealed class GameDefinitionProviderTests
         {
             AttackReaches = new Dictionary<int, Db.AttackReach>(commonDb.AttackReaches)
             {
-                [4] = new Db.AttackReach(4, "L_UNCOVERED", new Db.Id("X005TA1003"), new Db.Id("X005TA1103"), true, 6, Db.AttackRangeType.AdjacentUncovered, Db.AttackAreaType.Pierce, Pierce: 50, InnerArea: Db.AttackAreaType.AllReachable)
+                [4] = new(4, "L_UNCOVERED", new Db.Id("X005TA1003"), new Db.Id("X005TA1103"), true, 6, Db.AttackRangeType.AdjacentUncovered, Db.AttackAreaType.Pierce, Pierce: 50, InnerArea: Db.AttackAreaType.AllReachable)
             },
             Attacks = new Dictionary<Db.Id, Db.Attack>(commonDb.Attacks)
             {
@@ -2675,14 +2675,14 @@ public sealed class GameDefinitionProviderTests
 
         List<Db.AttackReachOffset> offsets =
         [
-            new Db.AttackReachOffset(4, 0, 1)
+            new(4, 0, 1)
         ];
 
         GlobalDatabase globalDb = commonDb with
         {
             AttackReaches = new Dictionary<int, Db.AttackReach>(commonDb.AttackReaches)
             {
-                [4] = new Db.AttackReach(4, "L_SPLASH", new Db.Id("X005TA1003"), new Db.Id("X005TA1103"), false, 2, Db.AttackRangeType.Any, Db.AttackAreaType.Pattern, BothLines: true)
+                [4] = new(4, "L_SPLASH", new Db.Id("X005TA1003"), new Db.Id("X005TA1103"), false, 2, Db.AttackRangeType.Any, Db.AttackAreaType.Pattern, BothLines: true)
             },
             AttackReachOffsets = offsets,
             AttackReachOffsetsByReachId = offsets.ToLookup(offset => offset.ReachId),
@@ -2716,7 +2716,7 @@ public sealed class GameDefinitionProviderTests
         {
             AttackReaches = new Dictionary<int, Db.AttackReach>(commonDb.AttackReaches)
             {
-                [4] = new Db.AttackReach(
+                [4] = new(
                     4,
                     "L_ONE_ADJ_TO_TARGET",
                     new Db.Id("X005TA1003"),
@@ -2760,7 +2760,7 @@ public sealed class GameDefinitionProviderTests
         {
             AttackReaches = new Dictionary<int, Db.AttackReach>(commonDb.AttackReaches)
             {
-                [4] = new Db.AttackReach(
+                [4] = new(
                     4,
                     "L_FURY",
                     new Db.Id("X005TA1003"),
@@ -2802,7 +2802,7 @@ public sealed class GameDefinitionProviderTests
         {
             AttackReaches = new Dictionary<int, Db.AttackReach>(commonDb.AttackReaches)
             {
-                [4] = new Db.AttackReach(
+                [4] = new(
                     4,
                     "L_R_ADD_PER_3_LEVEL",
                     new Db.Id("X005TA1003"),
@@ -2847,7 +2847,7 @@ public sealed class GameDefinitionProviderTests
         {
             AttackReaches = new Dictionary<int, Db.AttackReach>(commonDb.AttackReaches)
             {
-                [4] = new Db.AttackReach(
+                [4] = new(
                     4,
                     "L_M_ADD_PER_INI",
                     new Db.Id("X005TA1003"),
@@ -2942,7 +2942,7 @@ public sealed class GameDefinitionProviderTests
 
         List<Db.UnitModifierConditionalEffects> conditionalEffects =
         [
-            new Db.UnitModifierConditionalEffects(
+            new(
                 new Db.Id("G000UM9036"),
                 [new Db.UnitModifierCondition(Db.UnitModifierConditionType.HitpointsPercent, Db.UnitModifierComparisonType.Less, 35)],
                 [
@@ -2976,7 +2976,7 @@ public sealed class GameDefinitionProviderTests
 
         List<Db.UnitModifierConditionalEffects> conditionalEffects =
         [
-            new Db.UnitModifierConditionalEffects(
+            new(
                 new Db.Id("G000UM9036"),
                 [new Db.UnitModifierCondition(Db.UnitModifierConditionType.HitpointsPercent, Db.UnitModifierComparisonType.Less, 35)],
                 [new Db.UnitModifierConditionalEffect(Db.UnitModifierItemType.Immunity, Immunity: 4)])

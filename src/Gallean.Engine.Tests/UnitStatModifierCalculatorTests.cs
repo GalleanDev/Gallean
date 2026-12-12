@@ -7,7 +7,7 @@ public sealed class UnitStatModifierCalculatorTests
     [Test]
     public void ApplyStatTest()
     {
-        ImmutableArray<UnitStatModifier> modifiers = [new UnitStatModifier(20, 0), new UnitStatModifier(0, 50)];
+        ImmutableArray<UnitStatModifier> modifiers = [new(20, 0), new(0, 50)];
 
         using (Assert.EnterMultipleScope())
         {

@@ -24,7 +24,7 @@ internal sealed partial class ModSelectPromptViewModel : AbstractScreenViewModel
 
     private static IReadOnlyList<ModSelectItemViewModel> BuildItems(IReadOnlyList<ModId> modIds)
     {
-        List<ModSelectItemViewModel> items = [new ModSelectItemViewModel(ModId: null, Tr("Original game"))];
+        List<ModSelectItemViewModel> items = [new(ModId: null, Tr("Original game"))];
 
         foreach (ModId modId in modIds)
         {

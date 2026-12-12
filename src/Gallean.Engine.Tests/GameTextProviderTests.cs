@@ -240,7 +240,7 @@ public sealed class GameTextProviderTests
         {
             TextGlobals = new Dictionary<Db.Id, Db.TextGlobal>(commonDb.TextGlobals)
             {
-                [textId] = new Db.TextGlobal(textId, "Squire\\nKnight in training", false, null)
+                [textId] = new(textId, "Squire\\nKnight in training", false, null)
             }
         };
 
@@ -267,7 +267,7 @@ public sealed class GameTextProviderTests
         {
             TextGlobals = new Dictionary<Db.Id, Db.TextGlobal>(commonDb.TextGlobals)
             {
-                [textId] = new Db.TextGlobal(textId, @"Squire\fNormal; \c000;128;000;[Fine]\c000;000;000;", false, null)
+                [textId] = new(textId, @"Squire\fNormal; \c000;128;000;[Fine]\c000;000;000;", false, null)
             }
         };
 
