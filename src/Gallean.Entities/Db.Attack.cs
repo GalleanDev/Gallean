@@ -10,7 +10,7 @@ public static partial class Db
         [property: JsonPropertyName("NAME_TXT")] string NameText,
         [property: JsonPropertyName("DESC_TXT")] string DescriptionText,
         [property: JsonPropertyName("INITIATIVE")] int Initiative,
-        [property: JsonPropertyName("SOURCE")] AttackSourceType Source,
+        [property: JsonPropertyName("SOURCE")] int Source,
         [property: JsonPropertyName("CLASS")] AttackType Type,
         [property: JsonPropertyName("POWER")] int Power,
         [property: JsonPropertyName("REACH")] AttackReachType Reach,

@@ -1828,4 +1828,46 @@ public sealed class GameDefinitionProviderTests
             AlternativeAttackId: null,
             WardModifierIds: [])));
     }
+
+    [Test]
+    public void CustomAttackSourceTest()
+    {
+        GlobalDatabase commonDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
+
+        Db.Id attackId = new("g000aa9140");
+
+        GlobalDatabase globalDb = commonDb with
+        {
+            AttackSources = new Dictionary<int, Db.AttackSource>(commonDb.AttackSources)
+            {
+                [8] = new Db.AttackSource(8, "L_MAGIC")
+            },
+            Attacks = new Dictionary<Db.Id, Db.Attack>(commonDb.Attacks)
+            {
+                [attackId] = commonDb.Attacks[attackId] with { Source = 8 }
+            }
+        };
+
+        GameDefinitionProvider provider = new(globalDb, modId: null);
+
+        Assert.That(provider.GetAttack(new UnitAttackDefinitionId("g000aa9140")).Source, Is.EqualTo(new UnitAttackSource(8)));
+    }
+
+    [Test]
+    public void UnknownAttackSourceTest()
+    {
+        GlobalDatabase commonDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
+
+        Db.Id attackId = new("g000aa9140");
+
+        GlobalDatabase globalDb = commonDb with
+        {
+            Attacks = new Dictionary<Db.Id, Db.Attack>(commonDb.Attacks)
+            {
+                [attackId] = commonDb.Attacks[attackId] with { Source = 8 }
+            }
+        };
+
+        Assert.That(() => new GameDefinitionProvider(globalDb, modId: null), Throws.InstanceOf<KeyNotFoundException>());
+    }
 }

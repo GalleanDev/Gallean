@@ -12,7 +12,7 @@ public static partial class Db
         [property: JsonPropertyName("PERCENT")] int? Percent,
         [property: JsonPropertyName("NUMBER")] int? Number,
         [property: JsonPropertyName("ABILITY")] LeaderAbilityType? Ability,
-        [property: JsonPropertyName("IMMUNITY")] AttackSourceType? Immunity,
+        [property: JsonPropertyName("IMMUNITY")] int? Immunity,
         [property: JsonPropertyName("IMMUNECAT")] ImmunityType? ImmunityType,
         [property: JsonPropertyName("MOVE")] GroundType? Move,
         [property: JsonPropertyName("IMMUNITYC")] AttackType? ImmunityClass = null,

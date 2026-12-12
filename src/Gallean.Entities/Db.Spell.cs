@@ -18,7 +18,7 @@ public static partial class Db
         [property: JsonPropertyName("AREA")] int Area,
         [property: JsonPropertyName("MODIF_ID")] Id? ModifierId,
         [property: JsonPropertyName("MODIF_TXT")] string ModifierText,
-        [property: JsonPropertyName("DAMAGE_SRC")] AttackSourceType? DamageSource,
+        [property: JsonPropertyName("DAMAGE_SRC")] int? DamageSource,
         [property: JsonPropertyName("DAMAGE_QTY")] int? DamageQuantity,
         [property: JsonPropertyName("HEAL_QTY")] int? HealQuantity,
         [property: JsonPropertyName("AI_CAT")] AiSpellType AiCategory,

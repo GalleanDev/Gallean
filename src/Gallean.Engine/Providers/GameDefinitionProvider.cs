@@ -404,7 +404,7 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
                 Db.UnitModifierItemType.Leadership => modifier with { Leadership = AddStat(modifier.Leadership, item) },
                 Db.UnitModifierItemType.MoveAllowance => modifier with { MaxMovement = AddStat(modifier.MaxMovement, item) },
                 Db.UnitModifierItemType.LeaderAbility => AddLeaderAbility(modifier, item),
-                Db.UnitModifierItemType.Immunity => AddSourceWard(modifier, item),
+                Db.UnitModifierItemType.Immunity => AddSourceWard(globalDb, modifier, item),
                 Db.UnitModifierItemType.Regeneration => modifier with { RegenerationPercent = item.Percent ?? 0 },
                 Db.UnitModifierItemType.ImmunityClass => AddClassWard(modifier, item),
                 Db.UnitModifierItemType.AttackDrain => modifier with { DrainPercent = modifier.DrainPercent + (item.Percent ?? 0) },
@@ -466,15 +466,16 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
             };
         }
 
-        static UnitModifierDefinition AddSourceWard(UnitModifierDefinition modifier, Db.UnitModifierItem item)
+        static UnitModifierDefinition AddSourceWard(GlobalDatabase globalDb, UnitModifierDefinition modifier, Db.UnitModifierItem item)
         {
             if (item.Immunity is null || item.ImmunityType is null)
             {
                 throw new InvalidDataException("Unit modifier source immunity is incomplete.");
             }
 
+            Db.AttackSource source = globalDb.AttackSources[item.Immunity.Value];
             UnitWard ward = new UnitAttackSourceWard(
-                ConvertAttackSource(item.Immunity.Value),
+                new UnitAttackSource(source.Id),
                 ConvertWardCategory(item.ImmunityType.Value));
 
             return modifier with { Wards = modifier.Wards.Add(ward) };
@@ -596,7 +597,7 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
                 ConvertResourceSet(spell.CastingCost),
                 ConvertResourceSet(spell.BuyCost),
                 ConvertSpellAreaToRadius(spell),
-                ConvertSpellEffect(spell),
+                ConvertSpellEffect(globalDb, spell),
                 ConvertAiSpellType(spell.AiCategory));
         }
     }
@@ -657,11 +658,18 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
         return new SpellItemEffect(new WorldSpellDefinitionId(RequiredField(item.SpellId).Value), castingCost);
     }
 
-    private static WorldAbstractSpellEffect ConvertSpellEffect(Db.Spell spell)
+    private static WorldAttackSpellEffect ConvertAttackSpellEffect(GlobalDatabase globalDb, Db.Spell spell)
+    {
+        Db.AttackSource source = globalDb.AttackSources[RequiredField(spell.DamageSource)];
+
+        return new WorldAttackSpellEffect(new UnitAttackSource(source.Id), RequiredField(spell.DamageQuantity));
+    }
+
+    private static WorldAbstractSpellEffect ConvertSpellEffect(GlobalDatabase globalDb, Db.Spell spell)
     {
         return spell.Category switch
         {
-            Db.SpellType.Attack => new WorldAttackSpellEffect(ConvertAttackSource(RequiredField(spell.DamageSource)), RequiredField(spell.DamageQuantity)),
+            Db.SpellType.Attack => ConvertAttackSpellEffect(globalDb, spell),
             Db.SpellType.Lower => new WorldWeakenSpellEffect(new UnitModifierDefinitionId(RequiredField(spell.ModifierId).Value)),
             Db.SpellType.Heal => new WorldHealSpellEffect(RequiredField(spell.HealQuantity)),
             Db.SpellType.Boost => new WorldBoostSpellEffect(new UnitModifierDefinitionId(RequiredField(spell.ModifierId).Value)),
@@ -940,9 +948,11 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
 
         foreach (Db.UnitAttackSourceImmunity immunity in globalDb.UnitAttackSourceImmunities)
         {
+            Db.AttackSource source = globalDb.AttackSources[immunity.Immunity];
+
             AddWard(
                 new UnitDefinitionId(immunity.UnitId),
-                new UnitAttackSourceWard(ConvertAttackSource(immunity.Immunity), ConvertWardCategory(immunity.ImmunityType)));
+                new UnitAttackSourceWard(new UnitAttackSource(source.Id), ConvertWardCategory(immunity.ImmunityType)));
         }
 
         return wards.ToFrozenDictionary(entry => entry.Key, entry => entry.Value.ToImmutable());
@@ -1065,6 +1075,7 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
     private static UnitAttackDefinition ConvertAttack(GlobalDatabase globalDb, Db.Attack attack)
     {
         UnitAttackType type = ConvertAttackType(attack.Type);
+        Db.AttackSource source = globalDb.AttackSources[attack.Source];
         UnitAttackReach reach = ConvertAttackReach(attack.Reach);
 
         ImmutableArray<UnitDefinitionId> summonUnitIds = [];
@@ -1092,7 +1103,7 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
             new UnitAttackDefinitionId(attack.AttackId.Value),
             new GlobalTextId(attack.NameText),
             type,
-            ConvertAttackSource(attack.Source),
+            new UnitAttackSource(source.Id),
             attack.Initiative,
             attack.Power,
             reach,
@@ -1215,21 +1226,6 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
             Db.MagicItemType.Talisman => ItemCategory.Talisman,
             Db.MagicItemType.TravelItem => ItemCategory.TravelItem,
             Db.MagicItemType.Special => ItemCategory.Special
-        };
-    }
-
-    private static UnitAttackSource ConvertAttackSource(Db.AttackSourceType source)
-    {
-        return source switch
-        {
-            Db.AttackSourceType.Weapon => UnitAttackSource.Weapon,
-            Db.AttackSourceType.Mind => UnitAttackSource.Mind,
-            Db.AttackSourceType.Life => UnitAttackSource.Life,
-            Db.AttackSourceType.Death => UnitAttackSource.Death,
-            Db.AttackSourceType.Fire => UnitAttackSource.Fire,
-            Db.AttackSourceType.Water => UnitAttackSource.Water,
-            Db.AttackSourceType.Earth => UnitAttackSource.Earth,
-            Db.AttackSourceType.Air => UnitAttackSource.Air
         };
     }
 

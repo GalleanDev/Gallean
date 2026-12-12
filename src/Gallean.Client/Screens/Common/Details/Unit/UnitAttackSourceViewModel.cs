@@ -6,16 +6,43 @@ internal sealed record UnitAttackSourceViewModel(IconMoniker Icon, string Text, 
 {
     public static UnitAttackSourceViewModel Create(UnitAttackSource source)
     {
-        return source switch
+        string text = UnitAttackFormatter.FormatSource(source);
+
+        if (source == UnitAttackSource.Weapon)
         {
-            UnitAttackSource.Weapon => new UnitAttackSourceViewModel(IconMoniker.AttackSourceWeapon, UnitAttackFormatter.FormatSource(source), Theme.AttackSource.WeaponColor),
-            UnitAttackSource.Mind => new UnitAttackSourceViewModel(IconMoniker.AttackSourceMind, UnitAttackFormatter.FormatSource(source), Theme.AttackSource.MindColor),
-            UnitAttackSource.Life => new UnitAttackSourceViewModel(IconMoniker.AttackSourceLife, UnitAttackFormatter.FormatSource(source), Theme.AttackSource.LifeColor),
-            UnitAttackSource.Death => new UnitAttackSourceViewModel(IconMoniker.AttackSourceDeath, UnitAttackFormatter.FormatSource(source), Theme.AttackSource.DeathColor),
-            UnitAttackSource.Fire => new UnitAttackSourceViewModel(IconMoniker.AttackSourceFire, UnitAttackFormatter.FormatSource(source), Theme.AttackSource.FireColor),
-            UnitAttackSource.Water => new UnitAttackSourceViewModel(IconMoniker.AttackSourceWater, UnitAttackFormatter.FormatSource(source), Theme.AttackSource.WaterColor),
-            UnitAttackSource.Earth => new UnitAttackSourceViewModel(IconMoniker.AttackSourceEarth, UnitAttackFormatter.FormatSource(source), Theme.AttackSource.EarthColor),
-            UnitAttackSource.Air => new UnitAttackSourceViewModel(IconMoniker.AttackSourceAir, UnitAttackFormatter.FormatSource(source), Theme.AttackSource.AirColor)
-        };
+            return new UnitAttackSourceViewModel(IconMoniker.AttackSourceWeapon, text, Theme.AttackSource.WeaponColor);
+        }
+        else if (source == UnitAttackSource.Mind)
+        {
+            return new UnitAttackSourceViewModel(IconMoniker.AttackSourceMind, text, Theme.AttackSource.MindColor);
+        }
+        else if (source == UnitAttackSource.Life)
+        {
+            return new UnitAttackSourceViewModel(IconMoniker.AttackSourceLife, text, Theme.AttackSource.LifeColor);
+        }
+        else if (source == UnitAttackSource.Death)
+        {
+            return new UnitAttackSourceViewModel(IconMoniker.AttackSourceDeath, text, Theme.AttackSource.DeathColor);
+        }
+        else if (source == UnitAttackSource.Fire)
+        {
+            return new UnitAttackSourceViewModel(IconMoniker.AttackSourceFire, text, Theme.AttackSource.FireColor);
+        }
+        else if (source == UnitAttackSource.Water)
+        {
+            return new UnitAttackSourceViewModel(IconMoniker.AttackSourceWater, text, Theme.AttackSource.WaterColor);
+        }
+        else if (source == UnitAttackSource.Earth)
+        {
+            return new UnitAttackSourceViewModel(IconMoniker.AttackSourceEarth, text, Theme.AttackSource.EarthColor);
+        }
+        else if (source == UnitAttackSource.Air)
+        {
+            return new UnitAttackSourceViewModel(IconMoniker.AttackSourceAir, text, Theme.AttackSource.AirColor);
+        }
+        else
+        {
+            return new UnitAttackSourceViewModel(IconMoniker.Damage, text, Theme.AttackSource.WeaponColor);
+        }
     }
 }

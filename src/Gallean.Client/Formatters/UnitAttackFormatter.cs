@@ -34,16 +34,41 @@ internal static class UnitAttackFormatter
 
     public static string FormatSource(UnitAttackSource source)
     {
-        return source switch
+        if (source == UnitAttackSource.Weapon)
         {
-            UnitAttackSource.Weapon => Tr("Weapon"),
-            UnitAttackSource.Mind => Tr("Mind"),
-            UnitAttackSource.Life => Tr("Life"),
-            UnitAttackSource.Death => Tr("Death"),
-            UnitAttackSource.Fire => Tr("Fire"),
-            UnitAttackSource.Water => Tr("Water"),
-            UnitAttackSource.Earth => Tr("Earth"),
-            UnitAttackSource.Air => Tr("Air")
-        };
+            return Tr("Weapon");
+        }
+        else if (source == UnitAttackSource.Mind)
+        {
+            return Tr("Mind");
+        }
+        else if (source == UnitAttackSource.Life)
+        {
+            return Tr("Life");
+        }
+        else if (source == UnitAttackSource.Death)
+        {
+            return Tr("Death");
+        }
+        else if (source == UnitAttackSource.Fire)
+        {
+            return Tr("Fire");
+        }
+        else if (source == UnitAttackSource.Water)
+        {
+            return Tr("Water");
+        }
+        else if (source == UnitAttackSource.Earth)
+        {
+            return Tr("Earth");
+        }
+        else if (source == UnitAttackSource.Air)
+        {
+            return Tr("Air");
+        }
+        else
+        {
+            return Tr("Source {0}", source.Value);
+        }
     }
 }
