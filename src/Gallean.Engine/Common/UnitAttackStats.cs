@@ -2,6 +2,7 @@ namespace Gallean.Engine;
 
 public sealed record UnitAttackStats(
     UnitAttackSource Source,
+    UnitAttackReach Reach,
     int Accuracy,
     int AccuracyReductionPerTarget,
     int Damage,
@@ -13,4 +14,5 @@ public sealed record UnitAttackStats(
     int ReduceInitiativePercent,
     int CriticalHitDamagePercent,
     int CriticalHitAccuracy,
+    UnitAttackDamageRatio DamageRatio,
     double DamageShare);

@@ -109,6 +109,7 @@ public sealed class WorldEngineBoostPotionTests
 
         Assert.That(context.UnitStats.GetWorldAttackStats(boosted, soldierDefinition.Attack), Is.EqualTo(new UnitAttackStats(
             Source: UnitAttackSource.Weapon,
+            Reach: UnitAttackReach.Any,
             Accuracy: 100,
             AccuracyReductionPerTarget: 0,
             Damage: 13,
@@ -120,6 +121,7 @@ public sealed class WorldEngineBoostPotionTests
             ReduceInitiativePercent: 0,
             CriticalHitDamagePercent: 0,
             CriticalHitAccuracy: 0,
+            DamageRatio: new UnitAttackDamageRatio.Additional(100),
             DamageShare: 1.0)));
     }
 
@@ -261,6 +263,7 @@ public sealed class WorldEngineBoostPotionTests
 
         Assert.That(context.UnitStats.GetWorldAttackStats(soldier, soldierDefinition.Attack), Is.EqualTo(new UnitAttackStats(
             Source: UnitAttackSource.Weapon,
+            Reach: UnitAttackReach.Any,
             Accuracy: 100,
             AccuracyReductionPerTarget: 0,
             Damage: 11,
@@ -272,6 +275,7 @@ public sealed class WorldEngineBoostPotionTests
             ReduceInitiativePercent: 0,
             CriticalHitDamagePercent: 0,
             CriticalHitAccuracy: 0,
+            DamageRatio: new UnitAttackDamageRatio.Additional(100),
             DamageShare: 1.0)));
     }
 

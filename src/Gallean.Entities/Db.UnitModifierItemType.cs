@@ -30,6 +30,8 @@ public static partial class Db
         ReduceLevelExperience = 24,
         ReduceLevelCount = 25,
         ReduceLevelResistance = 26,
-        AttackSource = 27
+        AttackSource = 27,
+        AttackReach = 28,
+        AttackDamageRatio = 29
     }
 }

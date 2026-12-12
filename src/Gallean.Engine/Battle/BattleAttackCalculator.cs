@@ -109,7 +109,8 @@ internal static partial class BattleAttackCalculator
         ImmutableArray<UnitAttackDefinition> attacks)
     {
         UnitAttackDefinition attack = attacks[0];
-        TargetInfo targets = GetTargetInfo(state, context, attackerId, target, attack);
+        UnitAttackStats attackStats = context.UnitStats.GetBattleAttackStats(state, attackerId, attack);
+        TargetInfo targets = GetTargetInfo(state, context, attackerId, target, attack, attackStats);
 
         if (targets.Failed)
         {
@@ -119,7 +120,6 @@ internal static partial class BattleAttackCalculator
         if (attack.Type.GetInfo().TargetType == UnitAttackTargetType.Tile)
         {
             IBattleAttackResolver resolver = BattleAttackResolverFactory.Create(attack.Type);
-            UnitAttackStats attackStats = context.UnitStats.GetBattleAttackStats(state, attackerId, attack);
             BattleAttackResult attackResult = resolver.Resolve(state, context, attackerId, target, attack, attackStats);
 
             if (attackResult.Failed)
@@ -132,16 +132,16 @@ internal static partial class BattleAttackCalculator
         else
         {
             ImmutableArray<UnitAttackDefinitionId> attackIds = [.. attacks.Select(definition => definition.Id)];
-            BattleUnitId[] targetIds = RollTargetIds(state, context, attackerId, target, attack, targets);
+            BattleUnitId[] targetIds = RollTargetIds(state, context, attackerId, target, attack, attackStats, targets);
 
-            if (attack.Reach.Area is UnitAttackArea.All)
+            if (attackStats.Reach.Area is UnitAttackArea.All)
             {
                 context.Random.Shuffle(targetIds);
             }
 
             BattleUnitAttackStepEvent step = new(attackerId, attackIds, [.. targetIds], 0, [], 0);
 
-            if (attack.Reach.Area is not UnitAttackArea.All)
+            if (attackStats.Reach.Area is not UnitAttackArea.All)
             {
                 BattleAttackResult stepResult = ResolveAttackStep(state, context, step);
 
@@ -167,17 +167,18 @@ internal static partial class BattleAttackCalculator
         IEngineContext context,
         BattleUnitId attackerId,
         BattleAttackTarget target,
-        UnitAttackDefinition attack)
+        UnitAttackDefinition attack,
+        UnitAttackStats attackStats)
     {
         UnitAttackTargetType targetType = attack.Type.GetInfo().TargetType;
 
         if (targetType == UnitAttackTargetType.Tile)
         {
-            return new TargetInfo(SummonAttackResolver.Instance.GetTargets(state, attackerId, target, attack), null);
+            return new TargetInfo(SummonAttackResolver.Instance.GetTargets(state, attackerId, target, attackStats), null);
         }
 
         BattleUnit attacker = state.GetUnit(attackerId);
-        TargetResolver.Context resolverContext = new(state, context, attacker, attack);
+        TargetResolver.Context resolverContext = new(state, context, attacker, attack, attackStats);
 
         return TargetResolver.Resolve(target, resolverContext);
     }
@@ -188,11 +189,12 @@ internal static partial class BattleAttackCalculator
         BattleUnitId attackerId,
         BattleAttackTarget target,
         UnitAttackDefinition attack,
+        UnitAttackStats attackStats,
         TargetInfo targets)
     {
         BattleUnitId[] hitIds = [.. targets.Targets.GetUnitIds()];
         BattleUnit attacker = state.GetUnit(attackerId);
-        TargetResolver.Context resolverContext = new(state, context, attacker, attack);
+        TargetResolver.Context resolverContext = new(state, context, attacker, attack, attackStats);
         ImmutableArray<BattleUnitId> rolledIds = TargetResolver.RollUnitIds(target, hitIds, resolverContext, context.Random);
 
         return [.. hitIds, .. rolledIds];
@@ -301,7 +303,7 @@ internal static partial class BattleAttackCalculator
             accuracy /= targetCount;
         }
 
-        double damageShare = GetDamageShare(attack.DamageRatio, targetIndex, targetCount, context.Globals);
+        double damageShare = GetDamageShare(attackStats.DamageRatio, targetIndex, targetCount, context.Globals);
         UnitAttackStats rolledStats = attackStats with { Accuracy = accuracy, DamageShare = damageShare };
 
         return resolver.Resolve(state, context, attackerId, new BattleAttackUnitTarget(targetId), attack, rolledStats);

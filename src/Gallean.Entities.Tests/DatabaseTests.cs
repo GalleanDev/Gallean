@@ -361,7 +361,7 @@ public sealed class DatabaseTests
 
         ZipFile.ExtractToDirectory(GameDataCommon.Path, sb.GetPath("Data"));
         sb.CreateDirectory("Data/Mods/nevendaar/Globals");
-        sb.WriteTextFile("Data/Mods/nevendaar/Globals/GmodifA.json", """{"formatVersion":1,"rows":[{"BELONGS_TO":"G000UM9036","CONDITIONS":[{"TYPE":"HitpointsPercent","COMPARE":"Less","VALUE":35},{"TYPE":"Level","COMPARE":"GreaterOrEqual","VALUE":3}],"EFFECTS":[{"TYPE":"Armor","NUMBER":10},{"TYPE":"Hitpoints","PERCENT":5,"NUMBER":1},{"TYPE":"CriticalHit","CRIT_DAM":0,"CRIT_POWER":80},{"TYPE":"CriticalHit"},{"TYPE":"CriticalHitDamage","PERCENT":10},{"TYPE":"CriticalHitPower","NUMBER":5},{"TYPE":"ReduceLevelExperience","NUMBER":1000},{"TYPE":"ReduceLevelCount","NUMBER":1},{"TYPE":"ReduceLevelResistance","PERCENT":50},{"TYPE":"AttackSource","SOURCE":4}]},{"BELONGS_TO":"G000UM9037","CONDITIONS":[{"TYPE":"Hitpoints","COMPARE":"Less","VALUE":150},{"TYPE":"Small"},{"TYPE":"Large"},{"TYPE":"LeaderCategory","LEADER_CAT":"Explorer"},{"TYPE":"Unit","UNIT_ID":"g000uu0001"},{"TYPE":"Modifier","MODIF_ID":"g000um9036"}],"EFFECTS":[{"TYPE":"Immunity","IMMUNITY":4,"IMMUNECAT":"Once"},{"TYPE":"ImmunityClass","IMMUNITYC":3,"IMMUNECATC":"Always"}]}]}""");
+        sb.WriteTextFile("Data/Mods/nevendaar/Globals/GmodifA.json", """{"formatVersion":1,"rows":[{"BELONGS_TO":"G000UM9036","CONDITIONS":[{"TYPE":"HitpointsPercent","COMPARE":"Less","VALUE":35},{"TYPE":"Level","COMPARE":"GreaterOrEqual","VALUE":3}],"EFFECTS":[{"TYPE":"Armor","NUMBER":10},{"TYPE":"Hitpoints","PERCENT":5,"NUMBER":1},{"TYPE":"CriticalHit","CRIT_DAM":0,"CRIT_POWER":80},{"TYPE":"CriticalHit"},{"TYPE":"CriticalHitDamage","PERCENT":10},{"TYPE":"CriticalHitPower","NUMBER":5},{"TYPE":"ReduceLevelExperience","NUMBER":1000},{"TYPE":"ReduceLevelCount","NUMBER":1},{"TYPE":"ReduceLevelResistance","PERCENT":50},{"TYPE":"AttackSource","SOURCE":4},{"TYPE":"AttackReach","REACH":3},{"TYPE":"AttackDamageRatio","PERCENT":50}]},{"BELONGS_TO":"G000UM9037","CONDITIONS":[{"TYPE":"Hitpoints","COMPARE":"Less","VALUE":150},{"TYPE":"Small"},{"TYPE":"Large"},{"TYPE":"LeaderCategory","LEADER_CAT":"Explorer"},{"TYPE":"Unit","UNIT_ID":"g000uu0001"},{"TYPE":"Modifier","MODIF_ID":"g000um9036"}],"EFFECTS":[{"TYPE":"Immunity","IMMUNITY":4,"IMMUNECAT":"Once"},{"TYPE":"ImmunityClass","IMMUNITYC":3,"IMMUNECATC":"Always"}]}]}""");
         ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"));
 
         GlobalDatabase db = GlobalDatabaseLoader.Load(sb.GetPath("Data.galleandata"));
@@ -396,7 +396,9 @@ public sealed class DatabaseTests
                 new Db.UnitModifierConditionalEffect(Db.UnitModifierItemType.ReduceLevelExperience, Number: 1000),
                 new Db.UnitModifierConditionalEffect(Db.UnitModifierItemType.ReduceLevelCount, Number: 1),
                 new Db.UnitModifierConditionalEffect(Db.UnitModifierItemType.ReduceLevelResistance, Percent: 50),
-                new Db.UnitModifierConditionalEffect(Db.UnitModifierItemType.AttackSource, AttackSource: 4)
+                new Db.UnitModifierConditionalEffect(Db.UnitModifierItemType.AttackSource, AttackSource: 4),
+                new Db.UnitModifierConditionalEffect(Db.UnitModifierItemType.AttackReach, AttackReach: 3),
+                new Db.UnitModifierConditionalEffect(Db.UnitModifierItemType.AttackDamageRatio, Percent: 50)
             ],
             [
                 new Db.UnitModifierConditionalEffect(Db.UnitModifierItemType.Immunity, Immunity: 4, ImmunityType: Db.ImmunityType.Once),

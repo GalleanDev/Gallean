@@ -24,6 +24,8 @@ public sealed record UnitModifierEffects(
     int ReduceLevelCount,
     int ReduceLevelResistancePercent,
     UnitAttackSource? AttackSource,
+    UnitAttackReach? AttackReach,
+    int? AttackDamageRatioPercent,
     bool FastRetreat,
     int PurchaseDiscountPercent,
     LeaderAbility LeaderAbilities,

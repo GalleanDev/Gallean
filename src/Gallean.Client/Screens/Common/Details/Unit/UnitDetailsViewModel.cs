@@ -388,16 +388,16 @@ internal sealed record UnitDetailsViewModel(
                 false,
                 CreateDrain(alternativeAttackDetails),
                 CreateCriticalHit(alternativeAttackDetails));
-            alternativeTargets = new StatValueViewModel(UnitAttackFormatter.FormatTargets(alternativeAttackDetails.Attack.Reach, texts), 0);
+            alternativeTargets = new StatValueViewModel(UnitAttackFormatter.FormatTargets(alternativeAttackDetails.Stats.Reach, texts), 0);
             alternativeAccuracy = CreateAccuracy(alternativeAttackDetails);
-            targetsNote = FormatReachNames(attackDetails.Attack.Reach, alternativeAttackDetails.Attack.Reach, texts);
+            targetsNote = FormatReachNames(attackDetails.Stats.Reach, alternativeAttackDetails.Stats.Reach, texts);
         }
         else
         {
             alternativeAttack = null;
             alternativeTargets = null;
             alternativeAccuracy = null;
-            targetsNote = UnitAttackFormatter.FormatReachName(attackDetails.Attack.Reach, texts);
+            targetsNote = UnitAttackFormatter.FormatReachName(attackDetails.Stats.Reach, texts);
         }
 
         int currentExperience;
@@ -420,7 +420,7 @@ internal sealed record UnitDetailsViewModel(
             accuracyNote = null;
         }
 
-        StatValueViewModel targets = new(UnitAttackFormatter.FormatTargets(attackDetails.Attack.Reach, texts), 0);
+        StatValueViewModel targets = new(UnitAttackFormatter.FormatTargets(attackDetails.Stats.Reach, texts), 0);
 
         List<StatRowViewModel> rows =
         [

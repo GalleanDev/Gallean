@@ -129,6 +129,7 @@ internal static class UnitAttackStatsCalculator
 
         return new UnitAttackStats(
             GetSource(attack, effects),
+            GetReach(attack, effects),
             Math.Min(accuracy, globals.MaxAttackAccuracy),
             GetAccuracyReductionPerTarget(definition, definitions, globals),
             Math.Min(damage, maxDamage),
@@ -140,6 +141,7 @@ internal static class UnitAttackStatsCalculator
             GetReduceInitiativePercent(attack, globals),
             GetCriticalHitDamagePercent(attack, abilities, effects, globals),
             GetCriticalHitAccuracy(attack, abilities, effects, globals),
+            GetDamageRatio(attack, effects),
             1.0);
     }
 
@@ -153,6 +155,42 @@ internal static class UnitAttackStatsCalculator
         }
 
         return source;
+    }
+
+    private static UnitAttackReach GetReach(UnitAttackDefinition attack, ImmutableArray<UnitModifierEffects> effects)
+    {
+        UnitAttackReach reach = attack.Reach;
+
+        foreach (UnitModifierEffects modifierEffects in effects)
+        {
+            reach = modifierEffects.AttackReach ?? reach;
+        }
+
+        return reach;
+    }
+
+    private static UnitAttackDamageRatio GetDamageRatio(UnitAttackDefinition attack, ImmutableArray<UnitModifierEffects> effects)
+    {
+        int? percent = null;
+
+        foreach (UnitModifierEffects modifierEffects in effects)
+        {
+            percent = modifierEffects.AttackDamageRatioPercent ?? percent;
+        }
+
+        if (percent is not null)
+        {
+            return attack.DamageRatio switch
+            {
+                UnitAttackDamageRatio.Additional => new UnitAttackDamageRatio.Additional(percent.Value),
+                UnitAttackDamageRatio.Repeat => new UnitAttackDamageRatio.Repeat(percent.Value),
+                UnitAttackDamageRatio.Split split => split
+            };
+        }
+        else
+        {
+            return attack.DamageRatio;
+        }
     }
 
     private static int GetAttackDrainPercent(UnitAttackDefinition attack, GlobalVariables globals)

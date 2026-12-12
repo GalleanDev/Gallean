@@ -7,9 +7,9 @@ internal static partial class ReachCalculator
         IEngineContext context,
         BattleUnit attacker,
         BattleUnit target,
-        UnitAttackDefinition attack)
+        UnitAttackReach reach)
     {
-        return attack.Reach.Range switch
+        return reach.Range switch
         {
             UnitAttackRange.Any => true,
             UnitAttackRange.Adjacent => IsTargetAdjacent(state, attacker, target),

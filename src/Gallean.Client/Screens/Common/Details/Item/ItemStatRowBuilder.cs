@@ -162,6 +162,16 @@ internal static partial class ItemStatRowBuilder
             yield return CreateRow(source.Icon, Tr("Attack source: {0}", source.Text));
         }
 
+        if (modifier.Effects.AttackReach is not null)
+        {
+            yield return CreateRow(IconMoniker.Target, UnitModifierFormatter.FormatAttackReach(modifier.Effects.AttackReach, texts));
+        }
+
+        if (modifier.Effects.AttackDamageRatioPercent is not null)
+        {
+            yield return CreateRow(IconMoniker.Damage, Tr("Damage to other targets {0}%", modifier.Effects.AttackDamageRatioPercent.Value));
+        }
+
         if (modifier.Effects.FastRetreat)
         {
             yield return CreateRow(IconMoniker.Retreat, Tr("Instant retreat"));

@@ -72,6 +72,14 @@ internal static class UnitModifierIconResolver
         {
             return IconMoniker.Damage;
         }
+        else if (modifier.Effects.AttackReach is not null)
+        {
+            return IconMoniker.Target;
+        }
+        else if (modifier.Effects.AttackDamageRatioPercent is not null)
+        {
+            return IconMoniker.Damage;
+        }
         else if (HasValue(modifier.Effects.Initiative))
         {
             return IconMoniker.Initiative;

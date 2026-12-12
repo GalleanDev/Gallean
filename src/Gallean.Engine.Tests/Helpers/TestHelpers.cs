@@ -88,6 +88,8 @@ internal static class TestHelpers
             ReduceLevelCount: 0,
             ReduceLevelResistancePercent: 0,
             AttackSource: null,
+            AttackReach: null,
+            AttackDamageRatioPercent: null,
             FastRetreat: false,
             PurchaseDiscountPercent: 0,
             LeaderAbilities: LeaderAbility.None,

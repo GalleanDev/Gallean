@@ -100,6 +100,16 @@ internal static class UnitModifierFormatter
             yield return Tr("Attack source: {0}", source);
         }
 
+        if (modifier.Effects.AttackReach is not null)
+        {
+            yield return FormatAttackReach(modifier.Effects.AttackReach, texts);
+        }
+
+        if (modifier.Effects.AttackDamageRatioPercent is not null)
+        {
+            yield return Tr("Damage to other targets {0}%", modifier.Effects.AttackDamageRatioPercent.Value);
+        }
+
         if (modifier.Effects.FastRetreat)
         {
             yield return Tr("Instant retreat");
@@ -113,6 +123,22 @@ internal static class UnitModifierFormatter
         foreach (string ability in LeaderAbilityFormatter.Format(modifier.Effects.LeaderAbilities, texts))
         {
             yield return ability;
+        }
+    }
+
+    public static string FormatAttackReach(UnitAttackReach reach, IGameTextProvider texts)
+    {
+        string? name = UnitAttackFormatter.FormatReachName(reach, texts);
+
+        if (name is not null)
+        {
+            return Tr("Attack reach: {0}", name);
+        }
+        else
+        {
+            TextSpans targets = UnitAttackFormatter.FormatTargets(reach, texts);
+
+            return Tr("Targets: {0}", targets.Text);
         }
     }
 

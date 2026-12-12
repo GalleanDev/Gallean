@@ -463,6 +463,8 @@ public sealed class MercenaryTabViewModelTests
                 ReduceLevelCount: 0,
                 ReduceLevelResistancePercent: 0,
                 AttackSource: null,
+                AttackReach: null,
+                AttackDamageRatioPercent: null,
                 FastRetreat: false,
                 PurchaseDiscountPercent: 10,
                 LeaderAbilities: LeaderAbility.None,

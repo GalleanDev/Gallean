@@ -9,7 +9,12 @@ internal static partial class BattleAttackCalculator
     {
         private const int PercentMax = 100;
 
-        public sealed record Context(BattleState State, IEngineContext Engine, BattleUnit Attacker, UnitAttackDefinition Attack);
+        public sealed record Context(
+            BattleState State,
+            IEngineContext Engine,
+            BattleUnit Attacker,
+            UnitAttackDefinition Attack,
+            UnitAttackStats AttackStats);
 
         public static TargetInfo Resolve(BattleAttackTarget target, Context context)
         {
@@ -35,7 +40,7 @@ internal static partial class BattleAttackCalculator
 
             BattleUnit targetUnit = context.State.GetUnit(targetId.Value);
 
-            return RollAreaUnitIds(context.Attack.Reach.Area, targetUnit, hitIds, context, random);
+            return RollAreaUnitIds(context.AttackStats.Reach.Area, targetUnit, hitIds, context, random);
         }
 
         private static TargetInfo ResolveUnit(BattleAttackUnitTarget target, Context context)
@@ -52,7 +57,7 @@ internal static partial class BattleAttackCalculator
                 return TargetInfo.Fail(BattleCommandError.TargetNotReachable);
             }
 
-            IReadOnlyList<BattleUnit> units = GetAreaUnits(context.Attack.Reach.Area, targetUnit, context);
+            IReadOnlyList<BattleUnit> units = GetAreaUnits(context.AttackStats.Reach.Area, targetUnit, context);
 
             if (units.Count > 0)
             {
@@ -66,7 +71,7 @@ internal static partial class BattleAttackCalculator
 
         private static TargetInfo ResolveTile(BattleAttackTileTarget target, Context context)
         {
-            if (context.Attack.Reach.Area is not UnitAttackArea.All)
+            if (context.AttackStats.Reach.Area is not UnitAttackArea.All)
             {
                 return TargetInfo.Fail(BattleCommandError.AttackRequiresUnitTarget);
             }
@@ -583,7 +588,7 @@ internal static partial class BattleAttackCalculator
 
             if (attackTypeInfo.TargetType == UnitAttackTargetType.Enemy)
             {
-                return ReachCalculator.IsTargetReachable(context.State, context.Engine, context.Attacker, unit, context.Attack);
+                return ReachCalculator.IsTargetReachable(context.State, context.Engine, context.Attacker, unit, context.AttackStats.Reach);
             }
             else
             {

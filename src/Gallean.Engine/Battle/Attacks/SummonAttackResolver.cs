@@ -8,7 +8,7 @@ internal sealed class SummonAttackResolver : IBattleAttackResolver, IStaticInsta
         BattleState state,
         BattleUnitId attackerId,
         BattleAttackTarget target,
-        UnitAttackDefinition attack)
+        UnitAttackStats attackStats)
     {
         BattleAttackTileTarget? tileTarget = ResolveTargetTile(state, target);
 
@@ -19,7 +19,7 @@ internal sealed class SummonAttackResolver : IBattleAttackResolver, IStaticInsta
 
         List<BattleAttackTarget> targets = [];
 
-        foreach (GridPosition position in GetTargetPositions(state, attackerId, tileTarget.Position, attack))
+        foreach (GridPosition position in GetTargetPositions(state, attackerId, tileTarget.Position, attackStats.Reach))
         {
             targets.Add(new BattleAttackTileTarget(tileTarget.Side, position));
         }
@@ -58,7 +58,7 @@ internal sealed class SummonAttackResolver : IBattleAttackResolver, IStaticInsta
             return BattleAttackResult.Fail(BattleCommandError.SummonTargetOccupied);
         }
 
-        IReadOnlyList<GridPosition> positions = GetTargetPositions(state, attackerId, tileTarget.Position, attack);
+        IReadOnlyList<GridPosition> positions = GetTargetPositions(state, attackerId, tileTarget.Position, attackStats.Reach);
         IReadOnlyList<BattleSummonPlacement> placements = SummonCalculator.GetSummonPlacements(
             attack,
             state,
@@ -120,13 +120,13 @@ internal sealed class SummonAttackResolver : IBattleAttackResolver, IStaticInsta
         BattleState state,
         BattleUnitId attackerId,
         GridPosition targetPosition,
-        UnitAttackDefinition attack)
+        UnitAttackReach reach)
     {
         BattleUnit attacker = state.GetUnit(attackerId);
         GridPosition attackerPosition = state.GetUnitPosition(attackerId);
         IReadOnlyList<GridPosition> summonPositions = SummonCalculator.GetSummonPositions(state, attacker.Side);
 
-        return attack.Reach.Area switch
+        return reach.Area switch
         {
             UnitAttackArea.All => summonPositions,
             UnitAttackArea.Pattern pattern => GetPatternPositions(targetPosition, pattern, summonPositions),
