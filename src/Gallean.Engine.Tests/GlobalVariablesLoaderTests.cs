@@ -79,7 +79,8 @@ public sealed class GlobalVariablesLoaderTests
                 Damage: Db.GlobalsModifierStackingType.Max,
                 Accuracy: Db.GlobalsModifierStackingType.Sum,
                 DrainPercent: Db.GlobalsModifierStackingType.Chain,
-                PurchaseDiscountPercent: Db.GlobalsModifierStackingType.Max),
+                PurchaseDiscountPercent: Db.GlobalsModifierStackingType.Max,
+                Heal: Db.GlobalsModifierStackingType.Sum),
             MovementCosts: new Db.GlobalsMovementCosts(
                 Plain: 12,
                 PlainLeaderDead: 13,
@@ -171,6 +172,7 @@ public sealed class GlobalVariablesLoaderTests
                 Initiative: UnitModifierStackingType.Sum,
                 Damage: UnitModifierStackingType.Max,
                 Accuracy: UnitModifierStackingType.Sum,
+                Heal: UnitModifierStackingType.Sum,
                 DrainPercent: UnitModifierStackingType.Chain,
                 PurchaseDiscountPercent: UnitModifierStackingType.Max),
             MovementCosts = new WorldMovementCosts(

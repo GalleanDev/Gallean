@@ -26,6 +26,11 @@ internal static class UnitModifierFormatter
             yield return Tr("{0} accuracy", value);
         }
 
+        foreach (string value in FormatValues(modifier.Effects.Heal))
+        {
+            yield return Tr("{0} healing", value);
+        }
+
         foreach (string value in FormatValues(modifier.Effects.Initiative))
         {
             yield return Tr("{0} initiative", value);

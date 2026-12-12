@@ -236,6 +236,17 @@ internal static class GlobalVariablesLoader
     {
         if (value is not null)
         {
+            UnitModifierStackingType heal;
+
+            if (value.Heal is not null)
+            {
+                heal = ConvertModifierStackingType(value.Heal.Value);
+            }
+            else
+            {
+                heal = original.Heal;
+            }
+
             return new UnitModifierStacking(
                 MaxMovement: ConvertModifierStackingType(value.MaxMovement),
                 VisionRadius: ConvertModifierStackingType(value.VisionRadius),
@@ -245,6 +256,7 @@ internal static class GlobalVariablesLoader
                 Initiative: ConvertModifierStackingType(value.Initiative),
                 Damage: ConvertModifierStackingType(value.Damage),
                 Accuracy: ConvertModifierStackingType(value.Accuracy),
+                Heal: heal,
                 DrainPercent: ConvertModifierStackingType(value.DrainPercent),
                 PurchaseDiscountPercent: ConvertModifierStackingType(value.PurchaseDiscountPercent));
         }

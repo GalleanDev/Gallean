@@ -35,6 +35,12 @@ internal static class UnitAttackStatsCalculator
             damage = UnitStatModifierCalculator.ApplyStat(damageModifiers, damage, globals.MinAttackDamage, maxDamage, globals.ModifierStacking.Damage);
         }
 
+        if (attack.Heal > 0)
+        {
+            ImmutableArray<UnitStatModifier> healModifiers = [.. effects.Select(modifierEffects => modifierEffects.Heal)];
+            heal = UnitStatModifierCalculator.ApplyStat(healModifiers, heal, globals.MinAttackHeal, int.MaxValue, globals.ModifierStacking.Heal);
+        }
+
         if (attack.Type is UnitAttackType.Damage or UnitAttackType.DrainLife or UnitAttackType.DrainLifeOverflow)
         {
             ImmutableArray<int> drainModifiers = [.. effects.Select(modifierEffects => modifierEffects.DrainPercent)];

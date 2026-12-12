@@ -13,6 +13,7 @@ public sealed record UnitModifierEffects(
     UnitStatModifier Initiative,
     UnitStatModifier Damage,
     UnitStatModifier Accuracy,
+    UnitStatModifier Heal,
     int DrainPercent,
     bool FastRetreat,
     int PurchaseDiscountPercent,

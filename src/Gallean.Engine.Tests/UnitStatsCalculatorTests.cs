@@ -1226,4 +1226,45 @@ public sealed class UnitStatsCalculatorTests
 
         Assert.That(maxHitpoints, Is.EqualTo(150));
     }
+
+    [Test]
+    public void SumHealModifiersTest()
+    {
+        UnitDefinition definition = BaseUnit() with
+        {
+            Attack = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("unit"), initiative: 50, damage: 0, accuracy: 100, reach: UnitAttackReach.Any) with
+            {
+                Type = UnitAttackType.Heal,
+                Heal = 40
+            }
+        };
+
+        UnitModifierDefinition healBonus = TestHelpers.SimpleModifier("heal") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                Heal = new UnitStatModifier(0, 25)
+            }
+        };
+
+        IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()
+            .AddUnit(definition)
+            .AddUnitModifier(healBonus)
+            .Build();
+
+        GlobalVariables defaults = new();
+        GlobalVariables globals = new() { ModifierStacking = defaults.ModifierStacking with { Heal = UnitModifierStackingType.Sum } };
+
+        UnitAttackStats attackStats = UnitAttackStatsCalculator.CalculateForUnit(
+            definition,
+            definition.Attack,
+            definition.Level,
+            definition.MaxHitpoints,
+            [UnitModifier.Permanent(healBonus.Id), UnitModifier.Permanent(healBonus.Id)],
+            LeaderAbility.None,
+            definitions,
+            globals);
+
+        Assert.That(attackStats, Is.EqualTo(new UnitAttackStats(Accuracy: 100, AccuracyReductionPerTarget: 0, Damage: 0, MaxDamage: 300, Heal: 60, DrainPercent: 0, IncreaseDamagePercent: 0, ReduceDamagePercent: 0, ReduceInitiativePercent: 0, CriticalHitDamagePercent: 0, CriticalHitAccuracy: 0, DamageShare: 1.0)));
+    }
 }

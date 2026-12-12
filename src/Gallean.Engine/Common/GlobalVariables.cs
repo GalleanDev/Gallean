@@ -166,6 +166,7 @@ public sealed record GlobalVariables
     internal int MinArmor { get; init; } = 0;
     internal int MinAttackAccuracy { get; init; } = 0;
     internal int MinAttackDamage { get; init; } = 1;
+    internal int MinAttackHeal { get; init; } = 0;
     internal int MinAttackInitiative { get; init; } = 1;
     internal int MinHitpoints { get; init; } = 1;
     internal int MinStackMovement { get; init; } = 0;
@@ -179,6 +180,7 @@ public sealed record GlobalVariables
         Initiative: UnitModifierStackingType.Chain,
         Damage: UnitModifierStackingType.Chain,
         Accuracy: UnitModifierStackingType.Chain,
+        Heal: UnitModifierStackingType.Chain,
         DrainPercent: UnitModifierStackingType.Sum,
         PurchaseDiscountPercent: UnitModifierStackingType.Sum);
     internal WorldMovementCosts MovementCosts { get; init; } = new(

@@ -20,6 +20,7 @@ public static partial class Db
         ImmunityClass = 14,
         AttackDrain = 15,
         FastRetreat = 16,
-        LowerCost = 17
+        LowerCost = 17,
+        QuantityHeal = 18
     }
 }

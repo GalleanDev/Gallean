@@ -88,6 +88,7 @@ internal sealed record UnitModifierViewModel(string Effects, TextSpans? Duration
             definition.Effects.Armor,
             definition.Effects.Damage,
             definition.Effects.Accuracy,
+            definition.Effects.Heal,
             definition.Effects.Initiative,
             definition.Effects.Leadership,
             definition.Effects.MaxMovement,

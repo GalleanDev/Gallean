@@ -471,7 +471,8 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
             Db.UnitModifierItemType.Immunity => true,
             Db.UnitModifierItemType.ImmunityClass => true,
             Db.UnitModifierItemType.FastRetreat => false,
-            Db.UnitModifierItemType.LowerCost => false
+            Db.UnitModifierItemType.LowerCost => false,
+            Db.UnitModifierItemType.QuantityHeal => true
         };
     }
 
@@ -523,6 +524,7 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
             Initiative: default,
             Damage: default,
             Accuracy: default,
+            Heal: default,
             DrainPercent: 0,
             FastRetreat: false,
             PurchaseDiscountPercent: 0,
@@ -549,7 +551,8 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
                 Db.UnitModifierItemType.ImmunityClass => AddClassWard(effects, item),
                 Db.UnitModifierItemType.AttackDrain => effects with { DrainPercent = effects.DrainPercent + (item.Percent ?? 0) },
                 Db.UnitModifierItemType.FastRetreat => effects with { FastRetreat = true },
-                Db.UnitModifierItemType.LowerCost => AddPurchaseDiscount(effects, item)
+                Db.UnitModifierItemType.LowerCost => AddPurchaseDiscount(effects, item),
+                Db.UnitModifierItemType.QuantityHeal => effects with { Heal = AddStat(effects.Heal, item) }
             };
         }
 

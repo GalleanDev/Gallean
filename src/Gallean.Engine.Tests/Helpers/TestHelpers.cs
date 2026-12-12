@@ -75,6 +75,7 @@ internal static class TestHelpers
             Initiative: default,
             Damage: default,
             Accuracy: default,
+            Heal: default,
             DrainPercent: 0,
             FastRetreat: false,
             PurchaseDiscountPercent: 0,

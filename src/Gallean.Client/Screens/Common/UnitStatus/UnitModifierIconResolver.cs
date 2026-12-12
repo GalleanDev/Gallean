@@ -56,6 +56,10 @@ internal static class UnitModifierIconResolver
         {
             return IconMoniker.Accuracy;
         }
+        else if (HasValue(modifier.Effects.Heal))
+        {
+            return IconMoniker.Heal;
+        }
         else if (HasValue(modifier.Effects.Initiative))
         {
             return IconMoniker.Initiative;

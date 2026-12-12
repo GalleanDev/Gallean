@@ -12,6 +12,7 @@ public static partial class Db
         GlobalsModifierStackingType Damage,
         GlobalsModifierStackingType Accuracy,
         GlobalsModifierStackingType DrainPercent,
-        GlobalsModifierStackingType PurchaseDiscountPercent
+        GlobalsModifierStackingType PurchaseDiscountPercent,
+        GlobalsModifierStackingType? Heal = null
     );
 }

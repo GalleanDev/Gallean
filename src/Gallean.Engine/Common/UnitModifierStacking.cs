@@ -9,5 +9,6 @@ internal sealed record UnitModifierStacking(
     UnitModifierStackingType Initiative,
     UnitModifierStackingType Damage,
     UnitModifierStackingType Accuracy,
+    UnitModifierStackingType Heal,
     UnitModifierStackingType DrainPercent,
     UnitModifierStackingType PurchaseDiscountPercent);

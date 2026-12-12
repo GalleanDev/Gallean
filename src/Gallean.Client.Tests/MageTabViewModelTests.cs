@@ -259,6 +259,7 @@ public sealed class MageTabViewModelTests
                 Initiative: default,
                 Damage: default,
                 Accuracy: default,
+                Heal: default,
                 DrainPercent: 0,
                 FastRetreat: false,
                 PurchaseDiscountPercent: 10,

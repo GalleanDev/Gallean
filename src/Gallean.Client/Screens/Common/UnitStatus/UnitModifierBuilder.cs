@@ -32,6 +32,7 @@ internal sealed class UnitModifierBuilder
                     Initiative = Add(effects.Initiative, other.Initiative),
                     Damage = Add(effects.Damage, other.Damage),
                     Accuracy = Add(effects.Accuracy, other.Accuracy),
+                    Heal = Add(effects.Heal, other.Heal),
                     DrainPercent = effects.DrainPercent + other.DrainPercent,
                     FastRetreat = effects.FastRetreat || other.FastRetreat,
                     PurchaseDiscountPercent = effects.PurchaseDiscountPercent + other.PurchaseDiscountPercent,

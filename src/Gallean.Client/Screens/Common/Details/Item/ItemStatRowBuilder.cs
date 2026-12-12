@@ -82,6 +82,11 @@ internal static partial class ItemStatRowBuilder
             yield return CreateRow(IconMoniker.Accuracy, Tr("Accuracy"), value);
         }
 
+        foreach (string value in UnitModifierFormatter.FormatValues(modifier.Effects.Heal))
+        {
+            yield return CreateRow(IconMoniker.Heal, Tr("Heal"), value);
+        }
+
         foreach (string value in UnitModifierFormatter.FormatValues(modifier.Effects.Initiative))
         {
             yield return CreateRow(IconMoniker.Initiative, Tr("Initiative"), value);
