@@ -1,3 +1,4 @@
+using System.Collections.Immutable;
 using Gallean.Common;
 
 namespace Gallean.Engine;
@@ -79,19 +80,29 @@ internal sealed class SummonAttackResolver : IBattleAttackResolver, IStaticInsta
             levelInheritance = context.Globals.ItemSummonLevelInheritance;
         }
 
+        ImmutableArray<UnitModifierEffects> attackerEffects = UnitModifierCalculator.GetEffects(
+            attacker.Modifiers,
+            attackerDefinition,
+            attacker.Level,
+            attacker.Hitpoints,
+            context.Definitions,
+            context.Globals);
+        int levelBonus = attackerEffects.Sum(modifierEffects => modifierEffects.SummonLevelBonus);
+
         List<BattleEvent> events = [];
         int nextUnitId = state.GetNextUnitId().Value;
 
         foreach (BattleSummonPlacement placement in placements)
         {
             UnitDefinition summonDefinition = context.Definitions.GetUnit(placement.UnitDefinitionId);
-            int level = BattleUnitLevelInheritanceCalculator.GetLevel(
+            int inheritedLevel = BattleUnitLevelInheritanceCalculator.GetLevel(
                 levelInheritance,
                 state,
                 context,
                 summonDefinition,
                 attackerId,
                 attacker.Level);
+            int level = Math.Max(summonDefinition.Level, inheritedLevel + levelBonus);
             UnitStats summonStats = UnitStatsCalculator.GetBaseStats(summonDefinition, level, context.Definitions, context.Globals);
 
             events.Add(new BattleUnitSummonedEvent(

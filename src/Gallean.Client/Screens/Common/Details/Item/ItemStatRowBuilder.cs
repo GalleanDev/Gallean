@@ -182,6 +182,11 @@ internal static partial class ItemStatRowBuilder
             yield return CreateRow(IconMoniker.Damage, UnitModifierFormatter.FormatAttacksTwice(modifier.Effects.AttacksTwice.Value));
         }
 
+        if (modifier.Effects.SummonLevelBonus != 0)
+        {
+            yield return CreateRow(IconMoniker.Experience, Tr("{0} to summon level", $"{modifier.Effects.SummonLevelBonus:+0;-0}"));
+        }
+
         if (modifier.Effects.FastRetreat)
         {
             yield return CreateRow(IconMoniker.Retreat, Tr("Instant retreat"));

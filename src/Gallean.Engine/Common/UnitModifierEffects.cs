@@ -28,6 +28,7 @@ public sealed record UnitModifierEffects(
     int? AttackDamageRatioPercent,
     bool? AttackIsInfinite,
     bool? AttacksTwice,
+    int SummonLevelBonus,
     bool FastRetreat,
     int PurchaseDiscountPercent,
     LeaderAbility LeaderAbilities,

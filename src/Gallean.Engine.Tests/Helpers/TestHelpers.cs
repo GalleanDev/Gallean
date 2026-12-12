@@ -92,6 +92,7 @@ internal static class TestHelpers
             AttackDamageRatioPercent: null,
             AttackIsInfinite: null,
             AttacksTwice: null,
+            SummonLevelBonus: 0,
             FastRetreat: false,
             PurchaseDiscountPercent: 0,
             LeaderAbilities: LeaderAbility.None,

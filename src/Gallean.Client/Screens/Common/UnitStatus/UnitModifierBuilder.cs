@@ -47,6 +47,7 @@ internal sealed class UnitModifierBuilder
                     AttackDamageRatioPercent = other.AttackDamageRatioPercent ?? effects.AttackDamageRatioPercent,
                     AttackIsInfinite = other.AttackIsInfinite ?? effects.AttackIsInfinite,
                     AttacksTwice = other.AttacksTwice ?? effects.AttacksTwice,
+                    SummonLevelBonus = effects.SummonLevelBonus + other.SummonLevelBonus,
                     FastRetreat = effects.FastRetreat || other.FastRetreat,
                     PurchaseDiscountPercent = effects.PurchaseDiscountPercent + other.PurchaseDiscountPercent,
                     LeaderAbilities = effects.LeaderAbilities | other.LeaderAbilities,

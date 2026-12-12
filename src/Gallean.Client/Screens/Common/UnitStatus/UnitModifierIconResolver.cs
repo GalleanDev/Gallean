@@ -84,6 +84,10 @@ internal static class UnitModifierIconResolver
         {
             return IconMoniker.Damage;
         }
+        else if (modifier.Effects.SummonLevelBonus != 0)
+        {
+            return IconMoniker.Experience;
+        }
         else if (HasValue(modifier.Effects.Initiative))
         {
             return IconMoniker.Initiative;
