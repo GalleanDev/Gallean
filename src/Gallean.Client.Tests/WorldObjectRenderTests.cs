@@ -1417,7 +1417,8 @@ public sealed class WorldObjectRenderTests
                 new SpellCastLayer.Effect(overKey, Depth: 100, FrameCount: 4)
             ],
             new WorldStackId("summoned"),
-            FrameCount: 4);
+            FrameCount: 4,
+            AnimationRate.Sprites);
 
         WorldRenderState state = new(Terrain: terrain, FogTiles: [], ObjectiveMarkers: [], AmbientSounds: [], MapObjects: [], Stacks: [], Minimap: new MinimapState(1, 1, [], []), Cursors: [], Reach: null, Highlights: new HighlightOverlay([]), SelectedPath: null, Animation: spellCast, TerrainExpansion: null, Clouds: []);
         WorldRenderContentProvider provider = new();
@@ -1498,7 +1499,8 @@ public sealed class WorldObjectRenderTests
             position,
             [new SpellCastLayer.Effect(underKey, Depth: 1, FrameCount: 1)],
             SummonedStackId: null,
-            FrameCount: 1);
+            FrameCount: 1,
+            AnimationRate.Sprites);
 
         SpellCast overOnly = underOnly with
         {
@@ -1618,7 +1620,8 @@ public sealed class WorldObjectRenderTests
             position,
             [new SpellCastLayer.Effect(frontKey, Depth: 488, FrameCount: 1)],
             SummonedStackId: null,
-            FrameCount: 1);
+            FrameCount: 1,
+            AnimationRate.Sprites);
 
         SpellCast topOnly = frontOnly with
         {

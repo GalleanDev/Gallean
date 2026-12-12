@@ -164,7 +164,8 @@ internal sealed partial class WorldRenderComposer
             IAssetMetadataProvider assets,
             WorldSpellDefinitionId spellId,
             WorldPosition position,
-            WorldStackId? summonedStackId)
+            WorldStackId? summonedStackId,
+            AnimationRate rate)
         {
             List<SpellCastLayer> layers = [];
             int frameCount = 0;
@@ -207,7 +208,8 @@ internal sealed partial class WorldRenderComposer
                 position,
                 [.. layers.OrderBy(layer => layer.Depth)],
                 summonedStack?.Id,
-                frameCount);
+                frameCount,
+                rate);
         }
 
         private static AssetSoundKey GetMoveSoundKey(StackMoveStep sourceStep, WorldPosition destination, UnitDefinitionId leaderDefinitionId, ModId? modId)

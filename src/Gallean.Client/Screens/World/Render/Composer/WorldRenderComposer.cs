@@ -201,7 +201,8 @@ internal sealed partial class WorldRenderComposer(
                     assets,
                     data.SpellId,
                     data.Position,
-                    data.SummonedStackId)
+                    data.SummonedStackId,
+                    data.Rate)
             };
         }
 

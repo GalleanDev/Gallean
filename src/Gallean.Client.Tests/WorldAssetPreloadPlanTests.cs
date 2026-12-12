@@ -201,7 +201,8 @@ public sealed class WorldAssetPreloadPlanTests
             new WorldPosition(0, 0),
             [new WorldRenderState.SpellCastLayer.Effect(layer, Depth: 1, FrameCount: 46)],
             SummonedStackId: null,
-            FrameCount: 46);
+            FrameCount: 46,
+            AnimationRate.Sprites);
 
         AssetPreloadPlan plan = WorldAssetPreloadPlan.BuildAnimation(spellCast);
 

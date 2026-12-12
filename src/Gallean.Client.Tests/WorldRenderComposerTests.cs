@@ -1918,7 +1918,7 @@ public sealed class WorldRenderComposerTests
 
         WorldRenderRequest request = MakeSceneRequest(state, fogEnabled: true, cursor: WorldCursor.Empty) with
         {
-            Animation = new WorldAnimationState.SpellCast(spellId, new WorldPosition(1, 1), stackId)
+            Animation = new WorldAnimationState.SpellCast(spellId, new WorldPosition(1, 1), stackId, new AnimationRate(19.5))
         };
 
         WorldRenderState renderState = new WorldRenderComposer(definitions, GameScenarioProvider.Empty, metadata).Compose(request);
@@ -1942,11 +1942,12 @@ public sealed class WorldRenderComposerTests
                 new SpellCastLayer.Effect(new AssetAnimationKey.WorldSpellEffect(spellId, AssetAnimationKey.WorldSpellEffectLayer.Over, Sublayer: 0) { ModId = null }, 264199, FrameCount: 46)
             ],
             stackId,
-            FrameCount: 46)));
+            FrameCount: 46,
+            new AnimationRate(19.5))));
 
         WorldAnimation animation = Assert.NotNull(renderState.Animation);
 
-        Assert.That(animation.Duration, Is.EqualTo(TimeSpan.FromSeconds(46.0 / 15.0)));
+        Assert.That(animation.Duration, Is.EqualTo(TimeSpan.FromTicks(23589743)));
     }
 
     [Test]
@@ -1969,7 +1970,7 @@ public sealed class WorldRenderComposerTests
 
         WorldRenderRequest request = MakeSceneRequest(state, fogEnabled: true, cursor: WorldCursor.Empty) with
         {
-            Animation = new WorldAnimationState.SpellCast(spellId, new WorldPosition(1, 1), SummonedStackId: null)
+            Animation = new WorldAnimationState.SpellCast(spellId, new WorldPosition(1, 1), SummonedStackId: null, AnimationRate.Sprites)
         };
 
         WorldRenderState renderState = new WorldRenderComposer(definitions, GameScenarioProvider.Empty, metadataBuilder.Build()).Compose(request);
@@ -1997,7 +1998,7 @@ public sealed class WorldRenderComposerTests
 
         WorldRenderRequest request = MakeSceneRequest(state, fogEnabled: true, cursor: WorldCursor.Empty) with
         {
-            Animation = new WorldAnimationState.SpellCast(spellId, new WorldPosition(1, 1), SummonedStackId: null)
+            Animation = new WorldAnimationState.SpellCast(spellId, new WorldPosition(1, 1), SummonedStackId: null, AnimationRate.Sprites)
         };
 
         WorldRenderState renderState = new WorldRenderComposer(definitions, GameScenarioProvider.Empty, new TestMetadataProviderBuilder().Build()).Compose(request);
@@ -2007,7 +2008,8 @@ public sealed class WorldRenderComposerTests
             new WorldPosition(1, 1),
             [],
             SummonedStackId: null,
-            FrameCount: 0)));
+            FrameCount: 0,
+            AnimationRate.Sprites)));
 
         WorldAnimation animation = Assert.NotNull(renderState.Animation);
 

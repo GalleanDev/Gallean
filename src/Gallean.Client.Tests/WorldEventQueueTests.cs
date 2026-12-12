@@ -1239,6 +1239,25 @@ public sealed class WorldEventQueueTests
     }
 
     [Test]
+    public void FastMovementSpellCreateAnimationTest()
+    {
+        WorldPlayerId casterId = new(1);
+        WorldState state = BuildState();
+        Entry.SpellCast entry = new(state, casterId, new WorldSpellDefinitionId("G000SS0008"), new WorldPosition(2, 0), Radius: 0, SummonedStackId: null);
+
+        WorldAnimationState animation = entry.CreateAnimation(
+            new TestGameDefinitionProviderBuilder().Build(),
+            WorldVisibility.Create(state, casterId, fogEnabled: true),
+            GameSettings.Default with { MovementSpeed = MovementSpeed.Fast });
+
+        Assert.That(animation, Is.EqualTo(new WorldAnimationState.SpellCast(
+            new WorldSpellDefinitionId("G000SS0008"),
+            new WorldPosition(2, 0),
+            SummonedStackId: null,
+            new AnimationRate(19.5))));
+    }
+
+    [Test]
     public void RelocatedStackFocusTest()
     {
         WorldStackId stackId = new("Stack1");

@@ -44,7 +44,7 @@ internal sealed partial class WorldRenderer
         public IReadOnlyList<AnimationRenderItem> Visit(SpellCast animation, TimeSpan animationTime)
         {
             List<AnimationRenderItem> items = [];
-            SpellCastLayerRenderItemVisitor visitor = new(animation.Position, AnimationRate.Sprites.GetFrameIndex(animationTime));
+            SpellCastLayerRenderItemVisitor visitor = new(animation.Position, animation.Rate.GetFrameIndex(animationTime));
 
             foreach (SpellCastLayer layer in animation.Layers)
             {

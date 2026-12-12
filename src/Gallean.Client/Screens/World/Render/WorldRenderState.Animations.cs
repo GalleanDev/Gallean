@@ -230,9 +230,10 @@ internal sealed partial record WorldRenderState
         WorldPosition Position,
         IReadOnlyList<SpellCastLayer> Layers,
         WorldStackId? SummonedStackId,
-        int FrameCount) : WorldAnimation
+        int FrameCount,
+        AnimationRate Rate) : WorldAnimation
     {
-        public override TimeSpan Duration => AnimationRate.Sprites.GetDuration(FrameCount);
+        public override TimeSpan Duration => Rate.GetDuration(FrameCount);
 
         public override TResult Accept<TContext, TResult>(IWorldAnimationVisitor<TContext, TResult> visitor, TContext context)
         {
@@ -255,7 +256,8 @@ internal sealed partial record WorldRenderState
                    Position == other.Position &&
                    Layers.SequenceEqual(other.Layers) &&
                    SummonedStackId == other.SummonedStackId &&
-                   FrameCount == other.FrameCount;
+                   FrameCount == other.FrameCount &&
+                   Rate == other.Rate;
         }
 
         public override int GetHashCode()
@@ -267,6 +269,7 @@ internal sealed partial record WorldRenderState
             hash.AddSequence(Layers);
             hash.Add(SummonedStackId);
             hash.Add(FrameCount);
+            hash.Add(Rate);
 
             return hash.ToHashCode();
         }

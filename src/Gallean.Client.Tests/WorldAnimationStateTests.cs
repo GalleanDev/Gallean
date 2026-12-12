@@ -7,7 +7,7 @@ public sealed class WorldAnimationStateTests
     {
         Assert.That(new WorldAnimationState.Pause(TimeSpan.FromSeconds(0.75)).GetFocusInfo(TimeSpan.Zero), Is.Null);
         Assert.That(new WorldAnimationState.StackCreate(new WorldPosition(2, 2)).GetFocusInfo(TimeSpan.Zero), Is.Null);
-        Assert.That(new WorldAnimationState.SpellCast(new WorldSpellDefinitionId("G000SS0008"), new WorldPosition(2, 2), SummonedStackId: null).GetFocusInfo(TimeSpan.Zero), Is.Null);
+        Assert.That(new WorldAnimationState.SpellCast(new WorldSpellDefinitionId("G000SS0008"), new WorldPosition(2, 2), SummonedStackId: null, AnimationRate.Sprites).GetFocusInfo(TimeSpan.Zero), Is.Null);
         Assert.That(new WorldAnimationState.BattleStart(new WorldPosition(2, 2)).GetFocusInfo(TimeSpan.Zero), Is.Null);
         Assert.That(new WorldAnimationState.BattleEnd(new WorldPosition(2, 2)).GetFocusInfo(TimeSpan.Zero), Is.Null);
     }

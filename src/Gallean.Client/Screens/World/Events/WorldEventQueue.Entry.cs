@@ -303,7 +303,7 @@ internal sealed partial class WorldEventQueue
 
             public override WorldAnimationState CreateAnimation(IGameDefinitionProvider definitions, WorldVisibility visibility, GameSettings settings)
             {
-                return new WorldAnimationState.SpellCast(SpellId, Position, SummonedStackId);
+                return new WorldAnimationState.SpellCast(SpellId, Position, SummonedStackId, AnimationRate.Sprites.Scaled(settings.MovementSpeedFactor));
             }
 
             public override WorldEventFocus GetFocus()
@@ -320,7 +320,7 @@ internal sealed partial class WorldEventQueue
         {
             public override WorldAnimationState CreateAnimation(IGameDefinitionProvider definitions, WorldVisibility visibility, GameSettings settings)
             {
-                return new WorldAnimationState.SpellCast(SpellId, Position, SummonedStackId: null);
+                return new WorldAnimationState.SpellCast(SpellId, Position, SummonedStackId: null, AnimationRate.Sprites.Scaled(settings.MovementSpeedFactor));
             }
 
             public override WorldEventFocus GetFocus()
