@@ -609,7 +609,10 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
             Db.UnitModifierItemType.Attack => true,
             Db.UnitModifierItemType.AttackConversion => true,
             Db.UnitModifierItemType.DoppelgangerLevel => true,
-            Db.UnitModifierItemType.TransformSelfLevel => true
+            Db.UnitModifierItemType.TransformSelfLevel => true,
+            Db.UnitModifierItemType.SummonExperience => true,
+            Db.UnitModifierItemType.DoppelgangerExperience => true,
+            Db.UnitModifierItemType.TransformSelfExperience => true
         };
     }
 
@@ -661,7 +664,10 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
             Db.UnitModifierItemType.Attack => true,
             Db.UnitModifierItemType.AttackConversion => false,
             Db.UnitModifierItemType.DoppelgangerLevel => false,
-            Db.UnitModifierItemType.TransformSelfLevel => false
+            Db.UnitModifierItemType.TransformSelfLevel => false,
+            Db.UnitModifierItemType.SummonExperience => false,
+            Db.UnitModifierItemType.DoppelgangerExperience => false,
+            Db.UnitModifierItemType.TransformSelfExperience => false
         };
     }
 
@@ -741,6 +747,9 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
             SummonLevelBonus: 0,
             DoppelgangerLevelBonus: 0,
             TransformSelfLevelBonus: 0,
+            SummonExperiencePercent: 0,
+            DoppelgangerExperiencePercent: 0,
+            TransformSelfExperiencePercent: 0,
             WeakenSpellResistancePercent: 0,
             FastRetreat: false,
             PurchaseDiscountPercent: 0,
@@ -795,7 +804,10 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
                 Db.UnitModifierItemType.Attack => SetAttack(globalDb, effects, item),
                 Db.UnitModifierItemType.AttackConversion => SetAttackConversion(effects, item),
                 Db.UnitModifierItemType.DoppelgangerLevel => effects with { DoppelgangerLevelBonus = effects.DoppelgangerLevelBonus + (item.Number ?? 0) },
-                Db.UnitModifierItemType.TransformSelfLevel => effects with { TransformSelfLevelBonus = effects.TransformSelfLevelBonus + (item.Number ?? 0) }
+                Db.UnitModifierItemType.TransformSelfLevel => effects with { TransformSelfLevelBonus = effects.TransformSelfLevelBonus + (item.Number ?? 0) },
+                Db.UnitModifierItemType.SummonExperience => effects with { SummonExperiencePercent = effects.SummonExperiencePercent + (item.Percent ?? 0) },
+                Db.UnitModifierItemType.DoppelgangerExperience => effects with { DoppelgangerExperiencePercent = effects.DoppelgangerExperiencePercent + (item.Percent ?? 0) },
+                Db.UnitModifierItemType.TransformSelfExperience => effects with { TransformSelfExperiencePercent = effects.TransformSelfExperiencePercent + (item.Percent ?? 0) }
             };
         }
 

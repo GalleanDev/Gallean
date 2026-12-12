@@ -170,6 +170,21 @@ internal static class UnitModifierFormatter
             yield return Tr("{0} to transform self level", $"{modifier.Effects.TransformSelfLevelBonus:+0;-0}");
         }
 
+        if (modifier.Effects.SummonExperiencePercent != 0)
+        {
+            yield return Tr("{0}% to summon experience", $"{modifier.Effects.SummonExperiencePercent:+0;-0}");
+        }
+
+        if (modifier.Effects.DoppelgangerExperiencePercent != 0)
+        {
+            yield return Tr("{0}% to doppelganger experience", $"{modifier.Effects.DoppelgangerExperiencePercent:+0;-0}");
+        }
+
+        if (modifier.Effects.TransformSelfExperiencePercent != 0)
+        {
+            yield return Tr("{0}% to transform self experience", $"{modifier.Effects.TransformSelfExperiencePercent:+0;-0}");
+        }
+
         if (modifier.Effects.WeakenSpellResistancePercent != 0)
         {
             yield return Tr("Weaken spell resistance {0}%", modifier.Effects.WeakenSpellResistancePercent);

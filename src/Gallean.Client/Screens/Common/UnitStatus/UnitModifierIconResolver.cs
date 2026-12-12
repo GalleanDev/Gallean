@@ -108,7 +108,10 @@ internal static class UnitModifierIconResolver
         }
         else if (modifier.Effects.SummonLevelBonus != 0 ||
                  modifier.Effects.DoppelgangerLevelBonus != 0 ||
-                 modifier.Effects.TransformSelfLevelBonus != 0)
+                 modifier.Effects.TransformSelfLevelBonus != 0 ||
+                 modifier.Effects.SummonExperiencePercent != 0 ||
+                 modifier.Effects.DoppelgangerExperiencePercent != 0 ||
+                 modifier.Effects.TransformSelfExperiencePercent != 0)
         {
             return IconMoniker.Experience;
         }

@@ -910,4 +910,76 @@ public sealed class BattleEngineTransformSelfAttackTests
                 CurrentUnitTurn = new BattleUnitTurn(attacker.Id, BattleUnitTurnType.Normal)
             }));
     }
+
+    [Test]
+    public void ExperienceModifierTest()
+    {
+        UnitModifierDefinition modifier = TestHelpers.SimpleModifier("shapeshifting") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with { TransformSelfExperiencePercent = 50 }
+        };
+        UnitDefinition beastDefinition = TestHelpers.SimpleUnitDefinition("beast", maxHitpoints: 50, initiative: 50, damage: 9) with
+        {
+            ExperienceNextLevel = 60
+        };
+        UnitDefinition attackerDefinition = TransformSelfDefinition("attacker", maxHitpoints: 100, [beastDefinition.Id]) with
+        {
+            ExperienceNextLevel = 100
+        };
+        UnitDefinition defenderDefinition = TestHelpers.SimpleUnitDefinition("defender", maxHitpoints: 100, initiative: 40, damage: 5);
+
+        BattleUnit attacker = new(new BattleUnitId(0), null, attackerDefinition.Id, BattleSide.Attacker, 80, 30, 0, 3, [UnitModifier.Permanent(modifier.Id)], [], null, [], null, false);
+        BattleUnit defender = TestHelpers.SimpleBattleUnit(new BattleUnitId(1), null, defenderDefinition.Id, BattleSide.Defender, hitpoints: 100);
+
+        BattleEngine engine = new TestBattleEngineBuilder()
+            .WithGlobals(new GlobalVariables
+            {
+                BattleInitiativeVariance = 0,
+                BattleDamageVariance = 0,
+                TransformSelfLevelInheritance = new BattleUnitLevelInheritance.Experience(Percent: 100, MaxLevel: 76)
+            })
+            .WithDefinition(attackerDefinition)
+            .WithDefinition(new UnitDynamicUpgradeDefinition(
+                attackerDefinition.Id,
+                UpgradeChangeLevel: 10,
+                LowLevelUpgrade: UnitDynamicUpgrade.Empty with { ExperienceNextLevel = 50 },
+                HighLevelUpgrade: UnitDynamicUpgrade.Empty with { ExperienceNextLevel = 20 }))
+            .WithDefinition(defenderDefinition)
+            .WithDefinition(beastDefinition)
+            .WithDefinition(new UnitDynamicUpgradeDefinition(
+                beastDefinition.Id,
+                UpgradeChangeLevel: 10,
+                LowLevelUpgrade: UnitDynamicUpgrade.Empty with { MaxHitpoints = 10, ExperienceNextLevel = 20 },
+                HighLevelUpgrade: UnitDynamicUpgrade.Empty with { MaxHitpoints = 20, ExperienceNextLevel = 40 }))
+            .WithDefinition(modifier)
+            .WithAttacker(attacker, GridPosition.FrontBottom)
+            .WithDefender(defender, GridPosition.FrontBottom)
+            .Build();
+
+        engine.CheckCommand(new BattleAttackCommand(attacker.Id, new BattleAttackUnitTarget(attacker.Id)),
+        [
+            new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(attacker.Id), [attackerDefinition.Attack.Id]),
+            new BattleUnitTransformAppliedEvent(attacker.Id, attacker.Id, BattleTransformType.TransformSelf, beastDefinition.Id, 5, 72, 90, null)
+        ]);
+
+        BattleUnit transformed = attacker with
+        {
+            DefinitionId = beastDefinition.Id,
+            Hitpoints = 72,
+            Level = 5,
+            StatusEffects = [new BattleTransformStatusEffect(BattleTransformType.TransformSelf, attackerDefinition.Id, 3, null)]
+        };
+
+        Assert.That(engine.State, Is.EqualTo(
+            engine.State with
+            {
+                AttackerGrid = new UnitGrid<BattleUnit>.Builder()
+                    .Place(transformed, GridPosition.FrontBottom, false)
+                    .Build(),
+                DefenderGrid = new UnitGrid<BattleUnit>.Builder()
+                    .Place(defender, GridPosition.FrontBottom, false)
+                    .Build(),
+                CurrentUnitTurn = new BattleUnitTurn(attacker.Id, BattleUnitTurnType.Normal)
+            }));
+    }
 }

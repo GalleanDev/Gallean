@@ -48,6 +48,9 @@ public static partial class Db
         Negotiate = 42,
         AttackConversion = 43,
         DoppelgangerLevel = 44,
-        TransformSelfLevel = 45
+        TransformSelfLevel = 45,
+        SummonExperience = 46,
+        DoppelgangerExperience = 47,
+        TransformSelfExperience = 48
     }
 }

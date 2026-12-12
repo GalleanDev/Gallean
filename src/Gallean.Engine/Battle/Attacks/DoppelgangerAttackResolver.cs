@@ -116,13 +116,6 @@ internal sealed class DoppelgangerAttackResolver : IBattleAttackResolver, IStati
         if (!context.Globals.DoppelgangerDefinitionLevelCategories.Contains(transformDefinition.Category))
         {
             int unitLevel = Math.Min(attacker.Level, target.Level);
-            int inheritedLevel = BattleUnitLevelInheritanceCalculator.GetLevel(
-                context.Globals.DoppelgangerLevelInheritance,
-                state,
-                context,
-                transformDefinition,
-                attacker.Id,
-                unitLevel);
             ImmutableArray<UnitModifierEffects> attackerEffects = UnitModifierCalculator.GetEffects(
                 attacker.Modifiers,
                 context.Definitions.GetUnit(attacker.DefinitionId),
@@ -131,6 +124,15 @@ internal sealed class DoppelgangerAttackResolver : IBattleAttackResolver, IStati
                 context.Definitions,
                 context.Globals);
             int levelBonus = attackerEffects.Sum(modifierEffects => modifierEffects.DoppelgangerLevelBonus);
+            int experiencePercent = attackerEffects.Sum(modifierEffects => modifierEffects.DoppelgangerExperiencePercent);
+            int inheritedLevel = BattleUnitLevelInheritanceCalculator.GetLevel(
+                context.Globals.DoppelgangerLevelInheritance,
+                state,
+                context,
+                transformDefinition,
+                attacker.Id,
+                unitLevel,
+                experiencePercent);
 
             return Math.Max(transformDefinition.Level, inheritedLevel + levelBonus);
         }

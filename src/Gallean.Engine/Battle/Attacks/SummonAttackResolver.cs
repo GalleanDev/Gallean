@@ -89,6 +89,7 @@ internal sealed class SummonAttackResolver : IBattleAttackResolver, IStaticInsta
             context.Definitions,
             context.Globals);
         int levelBonus = attackerEffects.Sum(modifierEffects => modifierEffects.SummonLevelBonus);
+        int experiencePercent = attackerEffects.Sum(modifierEffects => modifierEffects.SummonExperiencePercent);
 
         List<BattleEvent> events = [];
         int nextUnitId = state.GetNextUnitId().Value;
@@ -102,7 +103,8 @@ internal sealed class SummonAttackResolver : IBattleAttackResolver, IStaticInsta
                 context,
                 summonDefinition,
                 attackerId,
-                attacker.Level);
+                attacker.Level,
+                experiencePercent);
             int level = Math.Max(summonDefinition.Level, inheritedLevel + levelBonus);
             UnitStats summonStats = UnitStatsCalculator.GetBaseStats(summonDefinition, level, context.Definitions, context.Globals);
 

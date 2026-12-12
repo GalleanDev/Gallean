@@ -8,7 +8,8 @@ internal static class BattleUnitLevelInheritanceCalculator
         IEngineContext context,
         UnitDefinition definition,
         BattleUnitId unitId,
-        int unitLevel)
+        int unitLevel,
+        int experiencePercent)
     {
         return inheritance switch
         {
@@ -19,14 +20,14 @@ internal static class BattleUnitLevelInheritanceCalculator
                 context,
                 definition,
                 unitId,
-                experience.Percent,
+                experience.Percent * (100 + experiencePercent) / 100,
                 experience.MaxLevel),
             BattleUnitLevelInheritance.ScaledExperience experience => BattleUnitExperienceCalculator.GetInheritedLevel(
                 state,
                 context,
                 definition,
                 unitId,
-                GetPercent(context, definition, experience),
+                GetPercent(context, definition, experience, experiencePercent),
                 experience.MaxLevel)
         };
     }
@@ -34,12 +35,14 @@ internal static class BattleUnitLevelInheritanceCalculator
     private static int GetPercent(
         IEngineContext context,
         UnitDefinition definition,
-        BattleUnitLevelInheritance.ScaledExperience inheritance)
+        BattleUnitLevelInheritance.ScaledExperience inheritance,
+        int experiencePercent)
     {
         UnitStats stats = UnitStatsCalculator.GetBaseStats(definition, definition.Level, context.Definitions, context.Globals);
         int nextLevel = stats.ExperienceNextLevel + inheritance.NextLevelOffset;
 
-        double percent = inheritance.Percent * Math.Sqrt(nextLevel / (double)inheritance.NextLevelDivisor);
+        double scale = Math.Sqrt(nextLevel / (double)inheritance.NextLevelDivisor);
+        double percent = inheritance.Percent * (scale + (experiencePercent / 100.0));
 
         return (int)Math.Round(percent);
     }

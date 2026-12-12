@@ -150,6 +150,9 @@ internal static class UnitModifierCalculator
                 SummonLevelBonus = ScaleValue(effects.SummonLevelBonus, percent),
                 DoppelgangerLevelBonus = ScaleValue(effects.DoppelgangerLevelBonus, percent),
                 TransformSelfLevelBonus = ScaleValue(effects.TransformSelfLevelBonus, percent),
+                SummonExperiencePercent = ScaleValue(effects.SummonExperiencePercent, percent),
+                DoppelgangerExperiencePercent = ScaleValue(effects.DoppelgangerExperiencePercent, percent),
+                TransformSelfExperiencePercent = ScaleValue(effects.TransformSelfExperiencePercent, percent),
                 PurchaseDiscountPercent = ScaleValue(effects.PurchaseDiscountPercent, percent)
             };
         }
