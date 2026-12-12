@@ -40,7 +40,7 @@ public static class ScenarioLoader
                     info.MapSize,
                     info.QuantityCities,
                     MapDifficulty(info.DifficultyGame),
-                    LoadPlayableRaces(globalDb, info)));
+                    LoadPlayableRaces(globalDb, info, scenarioDb.ScenarioPlayersByScenario[info.ScenarioId])));
             }
 
             result.Add(new ScenarioCampaign(
@@ -1624,7 +1624,7 @@ public static class ScenarioLoader
         IReadOnlyList<Db.ScenarioPlayer> players,
         WorldRace race)
     {
-        IReadOnlyList<ScenarioRace> playableRaces = LoadPlayableRaces(globalDb, scenarioInfo);
+        IReadOnlyList<ScenarioRace> playableRaces = LoadPlayableRaces(globalDb, scenarioInfo, players);
 
         if (!ContainsRace(playableRaces, race))
         {
@@ -1657,7 +1657,10 @@ public static class ScenarioLoader
         return false;
     }
 
-    private static IReadOnlyList<ScenarioRace> LoadPlayableRaces(IGlobalDatabaseIndex globalDb, Db.ScenarioInfo scenarioInfo)
+    private static IReadOnlyList<ScenarioRace> LoadPlayableRaces(
+        IGlobalDatabaseIndex globalDb,
+        Db.ScenarioInfo scenarioInfo,
+        IEnumerable<Db.ScenarioPlayer> players)
     {
         int[] playerRaces =
         [
@@ -1683,8 +1686,9 @@ public static class ScenarioLoader
             if (playerRace != PlayerRaceUnset)
             {
                 Db.Race race = FindRaceByType(globalDb, (Db.RaceType)playerRace);
+                bool isAlwaysAi = players.Any(player => player.RaceId == race.RaceId && player.AlwaysAi is true);
 
-                if (race.Playable)
+                if (race.Playable && !isAlwaysAi)
                 {
                     result.Add(new ScenarioRace(MapRace(race.RaceType), new GlobalTextId(race.NameText)));
                 }

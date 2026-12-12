@@ -24,24 +24,12 @@ internal partial class BattleEngine
 
         static bool IsRetained(BattleAbstractStatusEffect effect)
         {
-            return effect switch
+            if (effect is BattleCureStatusEffect)
             {
-                BattleDefendStatusEffect => true,
-                BattleParalyzeStatusEffect => false,
-                BattlePetrifyStatusEffect => false,
-                BattlePoisonStatusEffect => false,
-                BattleFrostbiteStatusEffect => false,
-                BattleBlisterStatusEffect => false,
-                BattleRetreatStatusEffect => true,
-                BattleRetreatedStatusEffect => true,
-                BattleFortificationStatusEffect => true,
-                BattleIncreaseDamageStatusEffect => true,
-                BattleReduceDamageStatusEffect => false,
-                BattleReduceInitiativeStatusEffect => false,
-                BattleShatterArmorStatusEffect => true,
-                BattleCureStatusEffect => false,
-                BattleTransformStatusEffect transform => !transform.IsCurable()
-            };
+                return false;
+            }
+
+            return !effect.IsCurable();
         }
     }
 }

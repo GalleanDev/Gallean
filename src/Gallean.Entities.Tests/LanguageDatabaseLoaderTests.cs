@@ -41,6 +41,7 @@ public sealed class LanguageDatabaseLoaderTests
     [TestCase("it", 2292, 251, 58)]
     [TestCase("pl", 2292, 251, 86)]
     [TestCase("ru", 2293, 251, 111)]
+    [TestCase("ua", 2293, 251, 111)]
     public void LanguagesTest(string code, int textGlobals, int textLeaders, int scenarioInfos)
     {
         GlobalDatabaseIndex globalDb = GlobalDatabaseLoader.LoadIndex(RiseOfTheElves.GlobalDatabasePath);

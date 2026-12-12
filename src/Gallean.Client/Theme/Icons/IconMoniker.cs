@@ -68,6 +68,7 @@ internal enum IconMoniker
     LanguagePolish,
     LanguageRussian,
     LanguageSpanish,
+    LanguageUkrainian,
     Leader,
     Leadership,
     LearnAbility,

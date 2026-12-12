@@ -398,7 +398,7 @@ internal sealed partial class WorldAiPlanner
                     Considerations.Victory(estimate),
                     Considerations.TradeExperience(estimate),
                     Considerations.TradeUnits(estimate),
-                    Considerations.LeaderRetained(estimate),
+                    Considerations.LeaderRetained(context, battle, estimate),
                     Considerations.ExperienceScore(estimate),
                     Considerations.ExperienceRetained(estimate),
                     Considerations.HitpointsRetained(estimate),

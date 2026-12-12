@@ -5178,4 +5178,130 @@ public sealed class WorldRenderComposerTests
                 Theme.World.Highlight.ObjectColor)
         ])));
     }
+
+    [Test]
+    public void StackOwnerHighlightTest()
+    {
+        UnitDefinition leader = TestHelpers.SimpleLeaderDefinition(
+            TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
+            movementPoints: 5, leadership: 5);
+        IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder().AddUnit(leader).Build();
+
+        WorldMap map = TestHelpers.SimpleMap(8, 3);
+
+        WorldPlayer human = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Human, map);
+        WorldPlayer enemy = TestHelpers.SimplePlayer(new WorldPlayerId(2), WorldRace.Undead, map);
+        WorldPlayer ally = TestHelpers.SimplePlayer(new WorldPlayerId(3), WorldRace.Dwarf, map);
+
+        WorldStack selectedStack = TestHelpers.SimpleStack(
+            new WorldStackId("s1"),
+            human.Id,
+            new WorldPosition(1, 1),
+            TestHelpers.StackUnitGrid(definitions, [(TestHelpers.SimpleUnit(new WorldUnitId("leader1"), leader), GridPosition.FrontBottom)]),
+            movementPoints: 5);
+
+        WorldStack ownStack = TestHelpers.SimpleStack(
+            new WorldStackId("s2"),
+            human.Id,
+            new WorldPosition(3, 1),
+            TestHelpers.StackUnitGrid(definitions, [(TestHelpers.SimpleUnit(new WorldUnitId("leader2"), leader), GridPosition.FrontBottom)]),
+            movementPoints: 5);
+
+        WorldStack enemyStack = TestHelpers.SimpleStack(
+            new WorldStackId("s3"),
+            enemy.Id,
+            new WorldPosition(5, 1),
+            TestHelpers.StackUnitGrid(definitions, [(TestHelpers.SimpleUnit(new WorldUnitId("leader3"), leader), GridPosition.FrontBottom)]),
+            movementPoints: 5);
+
+        WorldStack allyStack = TestHelpers.SimpleStack(
+            new WorldStackId("s4"),
+            ally.Id,
+            new WorldPosition(7, 1),
+            TestHelpers.StackUnitGrid(definitions, [(TestHelpers.SimpleUnit(new WorldUnitId("leader4"), leader), GridPosition.FrontBottom)]),
+            movementPoints: 5);
+
+        WorldRelation alliance = new(
+            new WorldRelationId(WorldRace.Human, WorldRace.Dwarf),
+            Current: 100,
+            Previous: 100,
+            Alliance: true,
+            AllianceTurn: 1,
+            PermanentWar: false,
+            PermanentAlliance: false);
+
+        WorldState state = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(leader)
+            .WithDefinition(TestHelpers.SimpleLord(human.LordId, human.Race, LordCategory.Warrior))
+            .WithPlayer(human)
+            .WithDefinition(TestHelpers.SimpleLord(enemy.LordId, enemy.Race, LordCategory.Warrior))
+            .WithPlayer(enemy)
+            .WithDefinition(TestHelpers.SimpleLord(ally.LordId, ally.Race, LordCategory.Warrior))
+            .WithPlayer(ally)
+            .WithRelation(alliance)
+            .WithSubrace(TestHelpers.NeutralSubrace)
+            .WithStack(selectedStack)
+            .WithStack(ownStack)
+            .WithStack(enemyStack)
+            .WithStack(allyStack)
+            .Build()
+            .State;
+
+        WorldRenderRequest request = new(
+            state,
+            human.Id,
+            Cursor: WorldCursor.Empty.SelectStack(selectedStack.Id),
+            FogEnabled: false,
+            Animation: null,
+            IsPlayingEvent: false,
+            ReachHighlightEnabled: false,
+            ObjectHighlightEnabled: true);
+
+        WorldRenderState renderState = new WorldRenderComposer(definitions, GameScenarioProvider.Empty, new TestMetadataProviderBuilder().Build()).Compose(request);
+
+        Assert.That(renderState.Highlights, Is.EqualTo(new HighlightOverlay(
+        [
+            new Highlight(
+                new Stack(
+                    Position: new WorldPosition(1, 1),
+                    Depth: 1415,
+                    AssetKey: new AssetAnimationKey.StackUnit(leader.Id, AssetAnimationKey.StackUnitPose.Stop, 7),
+                    ShadowKey: null,
+                    AuraKey: null,
+                    BannerKey: new AssetSpriteKey.StackBanner(TestHelpers.NeutralSubrace.BannerVariant.Value),
+                    Opacity: 1.0),
+                Theme.World.Highlight.SelectedColor),
+            new Highlight(
+                new Stack(
+                    Position: new WorldPosition(3, 1),
+                    Depth: 2439,
+                    AssetKey: new AssetAnimationKey.StackUnit(leader.Id, AssetAnimationKey.StackUnitPose.Stop, 7),
+                    ShadowKey: null,
+                    AuraKey: null,
+                    BannerKey: new AssetSpriteKey.StackBanner(TestHelpers.NeutralSubrace.BannerVariant.Value),
+                    Opacity: 1.0),
+                Theme.World.Highlight.OwnedColor),
+            new Highlight(
+                new Stack(
+                    Position: new WorldPosition(5, 1),
+                    Depth: 3463,
+                    AssetKey: new AssetAnimationKey.StackUnit(leader.Id, AssetAnimationKey.StackUnitPose.Stop, 7),
+                    ShadowKey: null,
+                    AuraKey: null,
+                    BannerKey: new AssetSpriteKey.StackBanner(TestHelpers.NeutralSubrace.BannerVariant.Value),
+                    Opacity: 1.0),
+                Theme.World.Highlight.HostileColor),
+            new Highlight(
+                new Stack(
+                    Position: new WorldPosition(7, 1),
+                    Depth: 4487,
+                    AssetKey: new AssetAnimationKey.StackUnit(leader.Id, AssetAnimationKey.StackUnitPose.Stop, 7),
+                    ShadowKey: null,
+                    AuraKey: null,
+                    BannerKey: new AssetSpriteKey.StackBanner(TestHelpers.NeutralSubrace.BannerVariant.Value),
+                    Opacity: 1.0),
+                Theme.World.Highlight.HostileColor)
+        ])));
+    }
 }

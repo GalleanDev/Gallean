@@ -471,7 +471,7 @@ public sealed class WorldEngineAiActionTests
         WorldThiefActionCommand command = new(thiefStack.Id, new WorldThiefAssassinateAction(enemyStack.Position));
 
         engine.CheckCommand(new WorldAiActionCommand(), [
-            new WorldAiActionStartedEvent(new WorldAiActionPlan(new WorldAiActionScore(2, 104), command, chosenMemory)),
+            new WorldAiActionStartedEvent(new WorldAiActionPlan(new WorldAiActionScore(2, 100), command, chosenMemory)),
             new WorldThiefActionSucceededEvent(thiefStack.Id, WorldThiefActionType.Assassinate, human.Id, new WorldUnitGroup.Stack(enemyStack.Id)),
             new WorldStackDestroyedEvent(enemyStack.Id, new WorldUnitGroup.Stack(thiefStack.Id), ai.Id),
             new WorldStackMovementConsumedEvent(thiefStack.Id, 10),

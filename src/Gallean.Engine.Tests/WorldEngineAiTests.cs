@@ -290,7 +290,7 @@ public sealed class WorldEngineAiTests
 
         TestWorldAiRunner runner = new(session, engine);
 
-        Assert.That(TestWorldAiTraceFormatter.Format(runner.PlayTurn()), Is.EqualTo(["[P2 7] Move Main -> (1, 0) (Attacker wins)"]));
+        Assert.That(TestWorldAiTraceFormatter.Format(runner.PlayTurn()), Is.EqualTo(["[P2 4] Move Main -> (1, 0) (Attacker wins)"]));
         Assert.That(session.World.State.Stacks.Keys, Is.EqualTo([mainStack.Id]));
         Assert.That(session.Battle, Is.Null);
     }

@@ -10,7 +10,7 @@
   <a href="https://github.com/GalleanDev/Gallean/releases/latest">Download</a>
 </p>
 
-Gallean is a full remake of Disciples II: Rise of the Elves and Gallean's Return, with every campaign and scenario, the original rules, hotseat multiplayer, and visuals rebuilt for 4K with dynamic lighting. It is localized into eight languages, which you can switch in the middle of a game.
+Gallean is a full remake of Disciples II: Rise of the Elves and Gallean's Return, with every campaign and scenario, the original rules, hotseat multiplayer, and visuals rebuilt for 4K with dynamic lighting. It is localized into nine languages, which you can switch in the middle of a game.
 
 <p align="center">
   <a href="https://gallean.org/media/brand/gallean-path-plan.webp"><img src="https://gallean.org/media/brand/gallean-path-plan-1920px.webp" alt="Overworld" width="49%" /></a>
@@ -22,7 +22,7 @@ Gallean is a full remake of Disciples II: Rise of the Elves and Gallean's Return
 
 ## Localization
 
-Gallean is fully localized into eight languages, which you can switch in the middle of a game. The game starts in your system language.
+Gallean is fully localized into nine languages, which you can switch in the middle of a game. The game starts in your system language.
 
 | | Language | Status |
 | --- | --- | --- |
@@ -34,6 +34,7 @@ Gallean is fully localized into eight languages, which you can switch in the mid
 | 🇵🇱 | Polish | ✅ Supported |
 | 🇷🇺 | Russian | ✅ Supported |
 | 🇪🇸 | Spanish | ✅ Supported |
+| 🇺🇦 | Ukrainian | ✅ Supported |
 
 ## System requirements
 
@@ -86,7 +87,7 @@ Each client publishes as a Native AOT build for its own platform, so you need th
 dotnet publish
 ```
 
-The release will be in `dist/` at the root, for example `dist/Gallean-0.8.0-linux-x64.zip`.
+The release will be in `dist/` at the root, for example `dist/Gallean-0.20.5-linux-x64.zip`.
 
 ## Assets
 
