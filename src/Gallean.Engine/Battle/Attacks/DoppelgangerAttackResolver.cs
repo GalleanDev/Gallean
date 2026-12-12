@@ -47,7 +47,7 @@ internal sealed class DoppelgangerAttackResolver : IBattleAttackResolver, IStati
                 level);
 
             int? remainingTurns;
-            if (!attack.IsInfinite)
+            if (attack.IsInfinite)
             {
                 remainingTurns = null;
             }
