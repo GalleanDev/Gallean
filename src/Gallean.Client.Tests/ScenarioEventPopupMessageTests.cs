@@ -230,4 +230,20 @@ public sealed class ScenarioEventPopupMessageTests
                 IsPortraitLeft: true,
                 Voice: new AssetSoundKey.ScenarioEventVoice(new ScenarioId("test-scenario"), new ScenarioTextId("\"The Legions Of The Damned guard Lachla'an's tomb, and the legions of the damned never sleep.\"")) { ModId = null })));
     }
+
+    [Test]
+    public void StageDirectionTest()
+    {
+        Assert.That(
+            Create("Arkanis \n*spogląda w dal*\rMortis czuwa.", portraitId: null, portraitName: null, names: []),
+            Is.EqualTo(new ScenarioEventPopupMessage(
+                [
+                    new ScenarioTextSpan("spogląda w dal\n", ScenarioTextSpanType.Direction),
+                    new ScenarioTextSpan("Mortis czuwa.", ScenarioTextSpanType.Text)
+                ],
+                "Arkanis",
+                PortraitKey: null,
+                IsPortraitLeft: true,
+                Voice: new AssetSoundKey.ScenarioEventVoice(new ScenarioId("test-scenario"), new ScenarioTextId("Arkanis \n*spogląda w dal*\rMortis czuwa.")) { ModId = null })));
+    }
 }

@@ -20,7 +20,18 @@ internal sealed record ScenarioEventPopupMessage(
     {
         string scenarioText = texts.GetScenarioText(message.TextId);
         ScenarioPopupText popupText = ScenarioPopupText.Parse(scenarioText);
-        ImmutableArray<ScenarioTextSpan> spans = formatter.Format(popupText.Speech);
+        ImmutableArray<ScenarioTextSpan> speech = formatter.Format(popupText.Speech);
+        ImmutableArray<ScenarioTextSpan> spans;
+
+        if (popupText.Direction is not null)
+        {
+            spans = [new ScenarioTextSpan(popupText.Direction + "\n", ScenarioTextSpanType.Direction), .. speech];
+        }
+        else
+        {
+            spans = speech;
+        }
+
         AssetSoundKey voice = new AssetSoundKey.ScenarioEventVoice(scenarioId, message.TextId) { ModId = definitions.ModId };
 
         if (message.PortraitId is not null)
