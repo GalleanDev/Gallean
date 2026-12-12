@@ -129,7 +129,14 @@ internal static partial class BattleItemCalculator
 
         BattleItemUsedEvent usedEvent = new(unit.Side, slot, item.ItemId, unit.Id, target);
 
-        return new ItemInfo(effectInfo.Targets, [usedEvent, .. effectInfo.Events], null);
+        if (EndsTurn(itemDefinition.Effect, context.Definitions))
+        {
+            return new ItemInfo(effectInfo.Targets, [usedEvent, .. effectInfo.Events, new BattleUnitTurnEndingEvent(unit.Id)], null);
+        }
+        else
+        {
+            return new ItemInfo(effectInfo.Targets, [usedEvent, .. effectInfo.Events], null);
+        }
     }
 
     private static bool IsStackLeader(BattleUnit unit, IGameDefinitionProvider definitions)
@@ -194,6 +201,27 @@ internal static partial class BattleItemCalculator
             BattleRoundType.Normal => true,
             BattleRoundType.Recovery => effect.Accept(RecoveryEffectVisitor.Instance, definitions)
         };
+    }
+
+    private static bool EndsTurn(ItemEffect effect, IGameDefinitionProvider definitions)
+    {
+        return effect switch
+        {
+            HealItemEffect => true,
+            AttackItemEffect attackEffect => AttackEndsTurn(attackEffect, definitions),
+            ReviveItemEffect => true,
+            TemporaryBoostItemEffect => true,
+            PermanentBoostItemEffect => true,
+            SpellItemEffect => true
+        };
+    }
+
+    private static bool AttackEndsTurn(AttackItemEffect effect, IGameDefinitionProvider definitions)
+    {
+        UnitAttackDefinition attack = definitions.GetAttack(effect.AttackId);
+        IBattleAttackResolver resolver = BattleAttackResolverFactory.Create(attack.Type);
+
+        return resolver.EndsTurn;
     }
 
     private static IEnumerable<BattleAttackTarget> EnumerateAttackTargets(BattleState state)

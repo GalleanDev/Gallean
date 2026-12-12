@@ -1928,4 +1928,124 @@ public sealed class BattleEngineUseItemTests
             new BattleUseItemCommand(leader.Id, LeaderEquipmentSlot.Battle1, new BattleAttackUnitTarget(ally.Id)),
             BattleCommandError.ItemTargetInvalid);
     }
+
+    [Test]
+    public void TransformSelfOrbTest()
+    {
+        UnitDefinition leaderDefinition = TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10) with
+        {
+            Category = UnitCategory.Leader,
+            LeaderCategory = UnitLeaderCategory.Fighter,
+            LeaderAbilities = LeaderAbility.OrbUse,
+            Leadership = 1
+        };
+        UnitDefinition formDefinition = TestHelpers.SimpleUnitDefinition("form", maxHitpoints: 50, initiative: 50, damage: 9);
+        UnitDefinition defenderDefinition = TestHelpers.SimpleUnitDefinition("defender", maxHitpoints: 10, initiative: 40, damage: 5);
+        UnitAttackDefinition transformAttack = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("transform"), initiative: 50, damage: 0, accuracy: 100, reach: UnitAttackReach.Any) with
+        {
+            Type = UnitAttackType.TransformSelf,
+            Source = UnitAttackSource.Mind,
+            IsInfinite = true,
+            TransformUnitIds = [formDefinition.Id]
+        };
+        ItemDefinition orb = new(
+            new ItemDefinitionId("orb"),
+            new GlobalTextId("name"),
+            new GlobalTextId("desc"),
+            ItemCategory.Orb,
+            WorldResourceSet.Empty,
+            EquipmentModifierId: null,
+            EquipmentAttackId: null,
+            Effect: new AttackItemEffect(transformAttack.Id),
+            AnimationUnitId: null);
+
+        BattleUnit leader = TestHelpers.SimpleBattleUnit(new BattleUnitId(0), null, leaderDefinition.Id, BattleSide.Attacker, hitpoints: 80);
+        BattleUnit defender = TestHelpers.SimpleBattleUnit(new BattleUnitId(1), null, defenderDefinition.Id, BattleSide.Defender, hitpoints: 10);
+
+        BattleEngine engine = new TestBattleEngineBuilder()
+            .WithDefinition(leaderDefinition)
+            .WithDefinition(formDefinition)
+            .WithDefinition(defenderDefinition)
+            .WithDefinition(transformAttack)
+            .WithDefinition(orb)
+            .WithAttacker(leader, GridPosition.FrontBottom)
+            .WithDefender(defender, GridPosition.FrontBottom)
+            .WithItem(new BattleItem(BattleSide.Attacker, LeaderEquipmentSlot.Battle1, orb.Id, Charges: null, Used: false))
+            .Build();
+
+        engine.CheckCommand(new BattleUseItemCommand(leader.Id, LeaderEquipmentSlot.Battle1, new BattleAttackUnitTarget(leader.Id)), [
+            new BattleItemUsedEvent(BattleSide.Attacker, LeaderEquipmentSlot.Battle1, orb.Id, leader.Id, new BattleAttackUnitTarget(leader.Id)),
+            new BattleUnitTransformAppliedEvent(leader.Id, leader.Id, BattleTransformType.TransformSelf, formDefinition.Id, 1, 40, 50, null)
+        ]);
+
+        BattleUnit transformed = leader with
+        {
+            DefinitionId = formDefinition.Id,
+            Hitpoints = 40,
+            StatusEffects = [new BattleTransformStatusEffect(BattleTransformType.TransformSelf, leaderDefinition.Id, 1, [], null)]
+        };
+
+        Assert.That(engine.State, Is.EqualTo(new BattleState(
+            AttackerGrid: new UnitGrid<BattleUnit>.Builder().Place(transformed, GridPosition.FrontBottom, false).Build(),
+            DefenderGrid: new UnitGrid<BattleUnit>.Builder().Place(defender, GridPosition.FrontBottom, false).Build(),
+            CurrentUnitTurn: new BattleUnitTurn(leader.Id, BattleUnitTurnType.Normal),
+            TurnQueue: [new BattleUnitTurn(defender.Id, BattleUnitTurnType.Normal)],
+            WaitingQueue: [],
+            Items: [new BattleItem(BattleSide.Attacker, LeaderEquipmentSlot.Battle1, orb.Id, Charges: null, Used: true)],
+            CurrentRound: BattleRound.Normal(1),
+            Outcome: null,
+            Modifiers: BattleModifiers.None,
+            Info: TestHelpers.SimpleBattleInfo())));
+    }
+
+    [Test]
+    public void TransformSelfOrbAllyTargetTest()
+    {
+        UnitDefinition leaderDefinition = TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10) with
+        {
+            Category = UnitCategory.Leader,
+            LeaderCategory = UnitLeaderCategory.Fighter,
+            LeaderAbilities = LeaderAbility.OrbUse,
+            Leadership = 1
+        };
+        UnitDefinition allyDefinition = TestHelpers.SimpleUnitDefinition("ally", maxHitpoints: 100, initiative: 20, damage: 5);
+        UnitDefinition formDefinition = TestHelpers.SimpleUnitDefinition("form", maxHitpoints: 50, initiative: 50, damage: 9);
+        UnitDefinition defenderDefinition = TestHelpers.SimpleUnitDefinition("defender", maxHitpoints: 10, initiative: 40, damage: 5);
+        UnitAttackDefinition transformAttack = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("transform"), initiative: 50, damage: 0, accuracy: 100, reach: UnitAttackReach.Any) with
+        {
+            Type = UnitAttackType.TransformSelf,
+            Source = UnitAttackSource.Mind,
+            IsInfinite = true,
+            TransformUnitIds = [formDefinition.Id]
+        };
+        ItemDefinition orb = new(
+            new ItemDefinitionId("orb"),
+            new GlobalTextId("name"),
+            new GlobalTextId("desc"),
+            ItemCategory.Orb,
+            WorldResourceSet.Empty,
+            EquipmentModifierId: null,
+            EquipmentAttackId: null,
+            Effect: new AttackItemEffect(transformAttack.Id),
+            AnimationUnitId: null);
+
+        BattleUnit leader = TestHelpers.SimpleBattleUnit(new BattleUnitId(0), null, leaderDefinition.Id, BattleSide.Attacker, hitpoints: 80);
+        BattleUnit ally = TestHelpers.SimpleBattleUnit(new BattleUnitId(1), null, allyDefinition.Id, BattleSide.Attacker, hitpoints: 100);
+        BattleUnit defender = TestHelpers.SimpleBattleUnit(new BattleUnitId(2), null, defenderDefinition.Id, BattleSide.Defender, hitpoints: 10);
+
+        BattleEngine engine = new TestBattleEngineBuilder()
+            .WithDefinition(leaderDefinition)
+            .WithDefinition(allyDefinition)
+            .WithDefinition(formDefinition)
+            .WithDefinition(defenderDefinition)
+            .WithDefinition(transformAttack)
+            .WithDefinition(orb)
+            .WithAttacker(leader, GridPosition.FrontBottom)
+            .WithAttacker(ally, GridPosition.FrontTop)
+            .WithDefender(defender, GridPosition.FrontBottom)
+            .WithItem(new BattleItem(BattleSide.Attacker, LeaderEquipmentSlot.Battle1, orb.Id, Charges: null, Used: false))
+            .Build();
+
+        engine.CheckCommandError(new BattleUseItemCommand(leader.Id, LeaderEquipmentSlot.Battle1, new BattleAttackUnitTarget(ally.Id)), BattleCommandError.CanOnlyTransformSelf);
+    }
 }

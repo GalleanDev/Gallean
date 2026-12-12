@@ -18,6 +18,6 @@ public sealed record BattleUseItemCommand(BattleUnitId UnitId, LeaderEquipmentSl
             return BattleCommandResult.Fail(info.Error.Value);
         }
 
-        return BattleCommandResult.Success(Empty.Value, [.. info.Events, new BattleUnitTurnEndingEvent(UnitId)]);
+        return BattleCommandResult.Success(Empty.Value, info.Events);
     }
 }
