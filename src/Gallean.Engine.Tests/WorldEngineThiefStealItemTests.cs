@@ -323,7 +323,7 @@ public sealed class WorldEngineThiefStealItemTests
     }
 
     [Test]
-    public void MerchantWareNotStockedTest()
+    public void ItemNotAvailableTest()
     {
         WorldMap map = TestHelpers.SimpleMap(7, 7);
 

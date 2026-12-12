@@ -296,7 +296,7 @@ public sealed class WorldEngineThiefStealSpellTests
     }
 
     [Test]
-    public void SpellNotStockedTest()
+    public void SpellNotAvailableTest()
     {
         WorldMap map = TestHelpers.SimpleMap(7, 7);
 
