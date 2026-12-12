@@ -15,30 +15,29 @@ internal static class UnitAttackStatsCalculator
     {
         UnitDynamicUpgrade upgrade = UnitDynamicUpgradeCalculator.Calculate(definition, level, definitions);
         int maxDamage = GetMaxDamage(definition, globals);
+        ImmutableArray<UnitModifierDefinition> modifierDefinitions = [.. modifiers.Select(modifier => definitions.GetUnitModifier(modifier.DefinitionId))];
 
         int accuracy = attack.Accuracy > 0 ? attack.Accuracy + upgrade.Accuracy : attack.Accuracy;
         int damage = attack.Damage > 0 ? attack.Damage + upgrade.Damage : attack.Damage;
         int heal = attack.Heal > 0 ? attack.Heal + upgrade.Heal : 0;
         int modifierDrainPercent = 0;
 
-        foreach (UnitModifier modifier in modifiers)
+        if (attack.Accuracy > 0)
         {
-            UnitModifierDefinition modifierDefinition = definitions.GetUnitModifier(modifier.DefinitionId);
+            ImmutableArray<UnitStatModifier> accuracyModifiers = [.. modifierDefinitions.Select(modifierDefinition => modifierDefinition.Accuracy)];
+            accuracy = UnitStatModifierCalculator.ApplyStat(accuracyModifiers, accuracy, globals.MinAttackAccuracy, globals.MaxAttackAccuracy, globals.ModifierStacking.Accuracy);
+        }
 
-            if (attack.Accuracy > 0)
-            {
-                accuracy = UnitStatsCalculator.ApplyStat(accuracy, modifierDefinition.Accuracy, globals.MinAttackAccuracy, globals.MaxAttackAccuracy);
-            }
+        if (attack.Damage > 0)
+        {
+            ImmutableArray<UnitStatModifier> damageModifiers = [.. modifierDefinitions.Select(modifierDefinition => modifierDefinition.Damage)];
+            damage = UnitStatModifierCalculator.ApplyStat(damageModifiers, damage, globals.MinAttackDamage, maxDamage, globals.ModifierStacking.Damage);
+        }
 
-            if (attack.Damage > 0)
-            {
-                damage = UnitStatsCalculator.ApplyStat(damage, modifierDefinition.Damage, globals.MinAttackDamage, maxDamage);
-            }
-
-            if (attack.Type is UnitAttackType.Damage or UnitAttackType.DrainLife or UnitAttackType.DrainLifeOverflow)
-            {
-                modifierDrainPercent += modifierDefinition.DrainPercent;
-            }
+        if (attack.Type is UnitAttackType.Damage or UnitAttackType.DrainLife or UnitAttackType.DrainLifeOverflow)
+        {
+            ImmutableArray<int> drainModifiers = [.. modifierDefinitions.Select(modifierDefinition => modifierDefinition.DrainPercent)];
+            modifierDrainPercent = UnitStatModifierCalculator.ApplyRate(drainModifiers, 0, globals.ModifierStacking.DrainPercent);
         }
 
         return WithGlobalLimits(definition, attack, accuracy, damage, heal, modifierDrainPercent, abilities, definitions, globals);

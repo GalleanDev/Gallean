@@ -36,15 +36,10 @@ internal static class UnitStatsCalculator
         ImmutableArray<UnitModifier> modifiers,
         IGameDefinitionProvider definitions)
     {
-        int leadership = definition.Leadership ?? 0;
+        ImmutableArray<UnitModifierDefinition> modifierDefinitions = [.. modifiers.Select(modifier => definitions.GetUnitModifier(modifier.DefinitionId))];
+        ImmutableArray<UnitStatModifier> leadershipModifiers = [.. modifierDefinitions.Select(modifierDefinition => modifierDefinition.Leadership)];
 
-        foreach (UnitModifier modifier in modifiers)
-        {
-            UnitModifierDefinition modifierDefinition = definitions.GetUnitModifier(modifier.DefinitionId);
-            leadership = ApplyStat(leadership, modifierDefinition.Leadership, 1, GridPosition.Count);
-        }
-
-        return leadership;
+        return UnitStatModifierCalculator.ApplyStat(leadershipModifiers, definition.Leadership ?? 0, 1, GridPosition.Count, UnitModifierStackingType.Chain);
     }
 
     public static int GetMaxMovementPoints(
@@ -56,15 +51,14 @@ internal static class UnitStatsCalculator
     {
         UnitDynamicUpgrade upgrade = UnitDynamicUpgradeCalculator.Calculate(definition, level, definitions);
 
+        ImmutableArray<UnitModifierDefinition> modifierDefinitions = [.. modifiers.Select(modifier => definitions.GetUnitModifier(modifier.DefinitionId))];
+        ImmutableArray<UnitStatModifier> movementModifiers = [.. modifierDefinitions.Select(modifierDefinition => modifierDefinition.MaxMovement)];
+
         int movement = (definition.MovementPoints ?? 0) + upgrade.MovementPoints;
+        movement = UnitStatModifierCalculator.ApplyStat(movementModifiers, movement, globals.MinStackMovement, globals.MaxStackMovement, globals.ModifierStacking.MaxMovement);
+        movement = Math.Min(movement, globals.MaxStackMovement);
 
-        foreach (UnitModifier modifier in modifiers)
-        {
-            UnitModifierDefinition modifierDefinition = definitions.GetUnitModifier(modifier.DefinitionId);
-            movement = ApplyStat(movement, modifierDefinition.MaxMovement, globals.MinStackMovement, globals.MaxStackMovement);
-        }
-
-        return Math.Min(movement, globals.MaxStackMovement);
+        return movement;
     }
 
     public static LeaderAbility GetLeaderAbilities(
@@ -89,15 +83,14 @@ internal static class UnitStatsCalculator
         IGameDefinitionProvider definitions,
         GlobalVariables globals)
     {
+        ImmutableArray<UnitModifierDefinition> modifierDefinitions = [.. modifiers.Select(modifier => definitions.GetUnitModifier(modifier.DefinitionId))];
+        ImmutableArray<UnitStatModifier> visionRadiusModifiers = [.. modifierDefinitions.Select(modifierDefinition => modifierDefinition.VisionRadius)];
+
         int visionRadius = definition.VisionRadius ?? 0;
+        visionRadius = UnitStatModifierCalculator.ApplyStat(visionRadiusModifiers, visionRadius, globals.MinStackVisionRadius, globals.MaxStackVisionRadius, globals.ModifierStacking.VisionRadius);
+        visionRadius = Math.Clamp(visionRadius, globals.MinStackVisionRadius, globals.MaxStackVisionRadius);
 
-        foreach (UnitModifier modifier in modifiers)
-        {
-            UnitModifierDefinition modifierDefinition = definitions.GetUnitModifier(modifier.DefinitionId);
-            visionRadius = ApplyStat(visionRadius, modifierDefinition.VisionRadius, globals.MinStackVisionRadius, globals.MaxStackVisionRadius);
-        }
-
-        return Math.Clamp(visionRadius, globals.MinStackVisionRadius, globals.MaxStackVisionRadius);
+        return visionRadius;
     }
 
     public static int GetNegotiate(
@@ -148,24 +141,23 @@ internal static class UnitStatsCalculator
         IGameDefinitionProvider definitions,
         GlobalVariables globals)
     {
-        foreach (UnitModifier modifier in modifiers)
+        UnitModifierStacking modifierStacking = globals.ModifierStacking;
+        ImmutableArray<UnitModifierDefinition> modifierDefinitions = [.. modifiers.Select(modifier => definitions.GetUnitModifier(modifier.DefinitionId))];
+        ImmutableArray<UnitStatModifier> hitpointsModifiers = [.. modifierDefinitions.Select(modifierDefinition => modifierDefinition.Hitpoints)];
+        ImmutableArray<UnitStatModifier> armorModifiers = [.. modifierDefinitions.Select(modifierDefinition => modifierDefinition.Armor)];
+        ImmutableArray<UnitStatModifier> initiativeModifiers = [.. modifierDefinitions.Select(modifierDefinition => modifierDefinition.Initiative)];
+        ImmutableArray<int> regenerationModifiers = [.. modifierDefinitions.Select(modifierDefinition => modifierDefinition.RegenerationPercent)];
+
+        return stats with
         {
-            UnitModifierDefinition modifierDefinition = definitions.GetUnitModifier(modifier.DefinitionId);
-
-            stats = stats with
-            {
-                MaxHitpoints = ApplyStat(stats.MaxHitpoints, modifierDefinition.Hitpoints, globals.MinHitpoints, globals.MaxHitpoints),
-                Armor = ApplyStat(stats.Armor, modifierDefinition.Armor, globals.MinArmor, globals.MaxArmor),
-                Regeneration = Math.Max(stats.Regeneration, modifierDefinition.RegenerationPercent),
-                Initiative = ApplyStat(stats.Initiative, modifierDefinition.Initiative, globals.MinAttackInitiative, globals.MaxAttackInitiative)
-            };
-        }
-
-        return stats;
-    }
-
-    public static int ApplyStat(int value, UnitStatModifier modifier, int min, int max)
-    {
-        return Math.Clamp(value + modifier.Flat + (value * modifier.Percent / 100), min, max);
+            MaxHitpoints = UnitStatModifierCalculator.ApplyStat(
+                hitpointsModifiers, stats.MaxHitpoints, globals.MinHitpoints, globals.MaxHitpoints, modifierStacking.Hitpoints),
+            Armor = UnitStatModifierCalculator.ApplyStat(
+                armorModifiers, stats.Armor, globals.MinArmor, globals.MaxArmor, modifierStacking.Armor),
+            Regeneration = UnitStatModifierCalculator.ApplyRate(
+                regenerationModifiers, stats.Regeneration, modifierStacking.RegenerationPercent),
+            Initiative = UnitStatModifierCalculator.ApplyStat(
+                initiativeModifiers, stats.Initiative, globals.MinAttackInitiative, globals.MaxAttackInitiative, modifierStacking.Initiative)
+        };
     }
 }

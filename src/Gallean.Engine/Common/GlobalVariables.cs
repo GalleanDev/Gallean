@@ -156,6 +156,17 @@ public sealed record GlobalVariables
     internal int MinHitpoints { get; init; } = 1;
     internal int MinStackMovement { get; init; } = 0;
     internal int MinStackVisionRadius { get; init; } = 1;
+    internal UnitModifierStacking ModifierStacking { get; init; } = new(
+        MaxMovement: UnitModifierStackingType.Chain,
+        VisionRadius: UnitModifierStackingType.Chain,
+        Hitpoints: UnitModifierStackingType.Chain,
+        RegenerationPercent: UnitModifierStackingType.Max,
+        Armor: UnitModifierStackingType.Chain,
+        Initiative: UnitModifierStackingType.Chain,
+        Damage: UnitModifierStackingType.Chain,
+        Accuracy: UnitModifierStackingType.Chain,
+        DrainPercent: UnitModifierStackingType.Sum,
+        PurchaseDiscountPercent: UnitModifierStackingType.Sum);
     internal WorldMovementCosts MovementCosts { get; init; } = new(
         Plain: 2,
         PlainLeaderDead: 4,

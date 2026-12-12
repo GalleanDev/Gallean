@@ -974,4 +974,108 @@ public sealed class UnitStatsCalculatorTests
 
         Assert.That(attackStats, Is.EqualTo(new UnitAttackStats(Accuracy: 100, AccuracyReductionPerTarget: 0, Damage: 40, MaxDamage: 300, Heal: 0, DrainPercent: 60, IncreaseDamagePercent: 0, CriticalHitDamagePercent: 0)));
     }
+
+    [Test]
+    public void SumRegenerationModifiersTest()
+    {
+        UnitDefinition definition = BaseUnit();
+
+        UnitModifierDefinition lowerRegeneration = TestHelpers.SimpleModifier("lower-regeneration") with
+        {
+            RegenerationPercent = 10
+        };
+
+        UnitModifierDefinition higherRegeneration = TestHelpers.SimpleModifier("higher-regeneration") with
+        {
+            RegenerationPercent = 15
+        };
+
+        IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()
+            .AddUnit(definition)
+            .AddUnitModifier(lowerRegeneration)
+            .AddUnitModifier(higherRegeneration)
+            .Build();
+
+        GlobalVariables defaults = new();
+        GlobalVariables globals = new() { ModifierStacking = defaults.ModifierStacking with { RegenerationPercent = UnitModifierStackingType.Sum } };
+
+        UnitStats stats = UnitStatsCalculator.GetStats(
+            definition,
+            definition.Level,
+            [UnitModifier.Permanent(higherRegeneration.Id), UnitModifier.Permanent(lowerRegeneration.Id)],
+            definitions,
+            globals);
+
+        Assert.That(stats, Is.EqualTo(new UnitStats(
+            MaxHitpoints: 100,
+            Armor: 10,
+            Regeneration: 30,
+            Initiative: 50,
+            ExperienceKilled: 0,
+            ExperienceNextLevel: 1000)));
+    }
+
+    [Test]
+    public void SumStatModifiersTest()
+    {
+        UnitDefinition definition = BaseUnit();
+
+        UnitModifierDefinition hitpointsBonus = TestHelpers.SimpleModifier("hitpoints") with
+        {
+            Hitpoints = new UnitStatModifier(0, 50)
+        };
+
+        IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()
+            .AddUnit(definition)
+            .AddUnitModifier(hitpointsBonus)
+            .Build();
+
+        GlobalVariables defaults = new();
+        GlobalVariables globals = new() { ModifierStacking = defaults.ModifierStacking with { Hitpoints = UnitModifierStackingType.Sum } };
+
+        UnitStats stats = UnitStatsCalculator.GetStats(
+            definition,
+            definition.Level,
+            [UnitModifier.Permanent(hitpointsBonus.Id), UnitModifier.Permanent(hitpointsBonus.Id)],
+            definitions,
+            globals);
+
+        Assert.That(stats, Is.EqualTo(new UnitStats(
+            MaxHitpoints: 200,
+            Armor: 10,
+            Regeneration: 5,
+            Initiative: 50,
+            ExperienceKilled: 0,
+            ExperienceNextLevel: 1000)));
+    }
+
+    [Test]
+    public void SumDamageModifiersTest()
+    {
+        UnitDefinition definition = BaseUnit();
+
+        UnitModifierDefinition damageBonus = TestHelpers.SimpleModifier("damage") with
+        {
+            Damage = new UnitStatModifier(0, 25)
+        };
+
+        IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()
+            .AddUnit(definition)
+            .AddUnitModifier(damageBonus)
+            .Build();
+
+        GlobalVariables defaults = new();
+        GlobalVariables globals = new() { ModifierStacking = defaults.ModifierStacking with { Damage = UnitModifierStackingType.Sum } };
+
+        UnitAttackStats attackStats = UnitAttackStatsCalculator.CalculateForUnit(
+            definition,
+            definition.Attack,
+            definition.Level,
+            [UnitModifier.Permanent(damageBonus.Id), UnitModifier.Permanent(damageBonus.Id)],
+            LeaderAbility.None,
+            definitions,
+            globals);
+
+        Assert.That(attackStats, Is.EqualTo(new UnitAttackStats(Accuracy: 100, AccuracyReductionPerTarget: 0, Damage: 60, MaxDamage: 300, Heal: 0, DrainPercent: 0, IncreaseDamagePercent: 0, CriticalHitDamagePercent: 0)));
+    }
 }

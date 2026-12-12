@@ -1,0 +1,13 @@
+namespace Gallean.Engine;
+
+internal sealed record UnitModifierStacking(
+    UnitModifierStackingType MaxMovement,
+    UnitModifierStackingType VisionRadius,
+    UnitModifierStackingType Hitpoints,
+    UnitModifierStackingType RegenerationPercent,
+    UnitModifierStackingType Armor,
+    UnitModifierStackingType Initiative,
+    UnitModifierStackingType Damage,
+    UnitModifierStackingType Accuracy,
+    UnitModifierStackingType DrainPercent,
+    UnitModifierStackingType PurchaseDiscountPercent);

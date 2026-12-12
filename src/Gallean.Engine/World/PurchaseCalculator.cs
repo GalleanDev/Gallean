@@ -1,3 +1,5 @@
+using System.Collections.Immutable;
+
 namespace Gallean.Engine;
 
 internal static class PurchaseCalculator
@@ -6,13 +8,10 @@ internal static class PurchaseCalculator
     {
         (WorldUnit leader, GridPosition _, UnitDefinition _) = stack.GetLeader(context.Definitions);
 
-        int discountPercent = 0;
+        ImmutableArray<UnitModifierDefinition> modifierDefinitions = [.. leader.Modifiers.Select(modifier => context.Definitions.GetUnitModifier(modifier.DefinitionId))];
+        ImmutableArray<int> discountModifiers = [.. modifierDefinitions.Select(modifierDefinition => modifierDefinition.PurchaseDiscountPercent)];
 
-        foreach (UnitModifier modifier in leader.Modifiers)
-        {
-            discountPercent += context.Definitions.GetUnitModifier(modifier.DefinitionId).PurchaseDiscountPercent;
-        }
-
+        int discountPercent = UnitStatModifierCalculator.ApplyRate(discountModifiers, 0, context.Globals.ModifierStacking.PurchaseDiscountPercent);
         discountPercent = Math.Clamp(discountPercent, 0, context.Globals.MaxPurchaseDiscountPercent);
 
         return new WorldResourceSet(
