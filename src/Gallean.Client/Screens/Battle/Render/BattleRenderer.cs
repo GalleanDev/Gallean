@@ -302,7 +302,7 @@ internal sealed partial class BattleRenderer
 
         if (animation is not null)
         {
-            DrawClips(canvas, assets, animation.Sequence.Clips, sequenceTime);
+            DrawClips(canvas, content, assets, animation.Sequence.Clips, sequenceTime);
         }
 
         if (state.RainConfiguration is not null)
@@ -945,7 +945,7 @@ internal sealed partial class BattleRenderer
 
                 canvas.Save();
                 canvas.Translate((float)frame.Motion.X, (float)frame.Motion.Y);
-                DrawAnimationLayer(canvas, shadow, body with { Opacity = body.Opacity * shadowOpacity }, frame.IdleTime, frame.Unit);
+                DrawAnimationLayer(canvas, content, shadow, body with { Opacity = body.Opacity * shadowOpacity }, frame.IdleTime, frame.Unit);
                 canvas.Restore();
             }
         }
@@ -1180,7 +1180,7 @@ internal sealed partial class BattleRenderer
 
             canvas.Save();
             canvas.Translate((float)frame.Motion.X, (float)frame.Motion.Y);
-            DrawAnimationLayer(canvas, aura.Value, body, frame.IdleTime, unit);
+            DrawAnimationLayer(canvas, content, aura.Value, body, frame.IdleTime, unit);
             canvas.Restore();
         }
     }
@@ -1212,7 +1212,7 @@ internal sealed partial class BattleRenderer
         }
         else
         {
-            DrawImage(canvas, sprite.Image, bounds, opacity);
+            DrawSprite(canvas, content, sprite, bounds, opacity);
         }
     }
 
@@ -1235,7 +1235,7 @@ internal sealed partial class BattleRenderer
             while (effectCursor < effects.Count &&
                    BattleRenderDepth.GetEffectDepth(effects[effectCursor].Footprint) < unitDepth)
             {
-                DrawEffect(canvas, assets, effects[effectCursor], sequenceTime);
+                DrawEffect(canvas, content, assets, effects[effectCursor], sequenceTime);
                 effectCursor++;
             }
 
@@ -1244,28 +1244,39 @@ internal sealed partial class BattleRenderer
 
         while (effectCursor < effects.Count)
         {
-            DrawEffect(canvas, assets, effects[effectCursor], sequenceTime);
+            DrawEffect(canvas, content, assets, effects[effectCursor], sequenceTime);
             effectCursor++;
         }
     }
 
-    private static void DrawEffect(SKCanvas canvas, IAssetProvider assets, BattleAnimationState.EffectEntry effect, TimeSpan sequenceTime)
+    private static void DrawEffect(
+        SKCanvas canvas,
+        BattleRenderContent content,
+        IAssetProvider assets,
+        BattleAnimationState.EffectEntry effect,
+        TimeSpan sequenceTime)
     {
         AnimationPlacement placement = BattleRenderLayout.GetUnitPlacement(effect.Footprint);
 
-        DrawFrame(canvas, assets, effect.Animation, placement, effect.At, effect.Duration, sequenceTime);
+        DrawFrame(canvas, content, assets, effect.Animation, placement, effect.At, effect.Duration, sequenceTime);
     }
 
-    private static void DrawClips(SKCanvas canvas, IAssetProvider assets, IReadOnlyList<AnimationClip> clips, TimeSpan sequenceTime)
+    private static void DrawClips(
+        SKCanvas canvas,
+        BattleRenderContent content,
+        IAssetProvider assets,
+        IReadOnlyList<AnimationClip> clips,
+        TimeSpan sequenceTime)
     {
         foreach (AnimationClip clip in clips)
         {
-            DrawFrame(canvas, assets, clip.Animation, clip.Placement, clip.Start, clip.Duration, sequenceTime);
+            DrawFrame(canvas, content, assets, clip.Animation, clip.Placement, clip.Start, clip.Duration, sequenceTime);
         }
     }
 
     private static void DrawFrame(
         SKCanvas canvas,
+        BattleRenderContent content,
         IAssetProvider assets,
         AssetAnimationKey key,
         AnimationPlacement placement,
@@ -1280,7 +1291,7 @@ internal sealed partial class BattleRenderer
             Sprite sprite = GetPlayingFrame(frameAnimation.Value, start, duration, sequenceTime);
             Rect bounds = BattleRenderLayout.GetFrameBounds(placement, GetContent(sprite.Metadata));
 
-            DrawImage(canvas, sprite.Image, bounds, opacity: 1);
+            DrawSprite(canvas, content, sprite, bounds, opacity: 1);
         }
     }
 
@@ -1303,13 +1314,19 @@ internal sealed partial class BattleRenderer
         return (int)(progress * metadata.FrameCount);
     }
 
-    private static void DrawAnimationLayer(SKCanvas canvas, Animation animation, BodyFrame frame, TimeSpan idleTime, Unit unit)
+    private static void DrawAnimationLayer(
+        SKCanvas canvas,
+        BattleRenderContent content,
+        Animation animation,
+        BodyFrame frame,
+        TimeSpan idleTime,
+        Unit unit)
     {
         int frameIndex = ResolveFrameIndex(animation.Metadata, frame, idleTime, unit);
         Sprite sprite = animation[frameIndex];
         Rect bounds = GetUnitFrameBounds(sprite, unit);
 
-        DrawImage(canvas, sprite.Image, bounds, frame.Opacity);
+        DrawSprite(canvas, content, sprite, bounds, frame.Opacity);
     }
 
     private static void DrawBodyLayer(
@@ -1323,19 +1340,14 @@ internal sealed partial class BattleRenderer
         SKShader cover)
     {
         SKImage? normal = sprite.Normal;
-        SKImage? colorTable = sprite.ColorTable;
 
         if (normal is not null)
         {
-            DrawUnitImage(canvas, content, motion, sprite.Image, normal, colorTable, bounds, frame.Opacity, frame.Highlight, idleTime, cover);
-        }
-        else if (colorTable is not null)
-        {
-            DrawColorTableImage(canvas, content, sprite.Image, colorTable, bounds, frame.Opacity);
+            DrawUnitImage(canvas, content, motion, sprite.Image, normal, sprite.ColorTable, bounds, frame.Opacity, frame.Highlight, idleTime, cover);
         }
         else
         {
-            DrawImage(canvas, sprite.Image, bounds, frame.Opacity);
+            DrawSprite(canvas, content, sprite, bounds, frame.Opacity);
         }
     }
 
@@ -1375,6 +1387,20 @@ internal sealed partial class BattleRenderer
     private static Rect GetContent(AssetSpriteMetadata metadata)
     {
         return new Rect(metadata.OffsetX, metadata.OffsetY, metadata.Width, metadata.Height);
+    }
+
+    private static void DrawSprite(SKCanvas canvas, BattleRenderContent content, Sprite sprite, Rect bounds, double opacity)
+    {
+        SKImage? colorTable = sprite.ColorTable;
+
+        if (colorTable is not null)
+        {
+            DrawColorTableImage(canvas, content, sprite.Image, colorTable, bounds, opacity);
+        }
+        else
+        {
+            DrawImage(canvas, sprite.Image, bounds, opacity);
+        }
     }
 
     private static void DrawImage(SKCanvas canvas, SKImage image, Rect bounds, double opacity)
