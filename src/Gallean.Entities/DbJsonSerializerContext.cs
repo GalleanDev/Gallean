@@ -12,6 +12,7 @@ namespace Gallean.Entities;
     RespectRequiredConstructorParameters = true)]
 [JsonSerializable(typeof(List<JsonElement>), TypeInfoPropertyName = "JsonElementListInfo")]
 [JsonSerializable(typeof(List<Db.Action>), TypeInfoPropertyName = "ActionListInfo")]
+[JsonSerializable(typeof(List<Db.ScriptModule>), TypeInfoPropertyName = "ScriptModuleListInfo")]
 [JsonSerializable(typeof(List<Db.Ai>), TypeInfoPropertyName = "AiListInfo")]
 [JsonSerializable(typeof(List<Db.AiMessage>), TypeInfoPropertyName = "AiMessageListInfo")]
 [JsonSerializable(typeof(List<Db.Attack>), TypeInfoPropertyName = "AttackListInfo")]

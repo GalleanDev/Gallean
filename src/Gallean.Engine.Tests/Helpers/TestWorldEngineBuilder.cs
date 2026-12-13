@@ -320,6 +320,12 @@ internal sealed class TestWorldEngineBuilder
         return this;
     }
 
+    public TestWorldEngineBuilder WithDefinition(ScenarioScriptModuleDefinition definition)
+    {
+        definitionsBuilder.AddScenarioScriptModule(definition);
+        return this;
+    }
+
     public TestWorldEngineBuilder WithResearchableSpell(WorldSpellResearchCost researchableSpell)
     {
         definitionsBuilder.AddResearchableSpell(researchableSpell);

@@ -14,7 +14,7 @@ internal static partial class ScenarioScriptInterpreter
         {
             return name switch
             {
-                "scenario" or "math" or "Id" => new Value.Object(name),
+                "scenario" or "math" or "Id" or "package" => new Value.Object(name),
                 "Race" or "Subrace" or "Terrain" or "Ground" or "Unit" or "Leader" => new Value.Object(name),
                 "Lord" or "Source" or "Difficulty" or "Equipment" => new Value.Object(name),
                 "pairs" or "ipairs" => new Value.Function(arguments => GetOrNil(arguments, 0)),
@@ -31,6 +31,33 @@ internal static partial class ScenarioScriptInterpreter
                 Value.Nil or Value.Boolean or Value.Number or Value.Text or Value.List or Value.Function =>
                     throw new ScriptException($"No member '{name}'.")
             };
+        }
+
+        public void SetMember(Value target, Value key)
+        {
+            bool isModulePath = target is Value.Object { Target: "package" } && key is Value.Text { Content: "path" };
+
+            if (!isModulePath)
+            {
+                throw new ScriptException("Read-only.");
+            }
+        }
+
+        public string GetModuleCode(ImmutableArray<Value> arguments)
+        {
+            if (GetOrNil(arguments, 0) is not Value.Text name)
+            {
+                throw new ScriptException("Not a string.");
+            }
+
+            ScenarioScriptModuleDefinition? module = context.Definitions.TryGetScenarioScriptModule(name.Content);
+
+            if (module is null)
+            {
+                throw new ScriptException($"No module '{name.Content}'.");
+            }
+
+            return module.Code;
         }
 
         private static string Normalize(string id)
@@ -386,6 +413,7 @@ internal static partial class ScenarioScriptInterpreter
                 (Implementation implementation, "level") => MakeNumber(implementation.Unit.Level),
                 (Implementation implementation, "type") => new Value.Object(implementation.Definition.Category),
                 (Implementation implementation, "leaderType") => GetLeaderType(implementation.Definition),
+                (Implementation implementation, "subrace") => new Value.Object(implementation.Definition.Subrace),
                 (Implementation implementation, "race") => new Value.Object(implementation.Definition.Race),
                 (Implementation implementation, "movement") => MakeNumber(implementation.Definition.MovementPoints ?? 0),
                 (Implementation implementation, "attack1") => new Value.Object(implementation.Definition.Attack),

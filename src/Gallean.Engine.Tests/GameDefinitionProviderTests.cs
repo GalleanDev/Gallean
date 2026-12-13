@@ -5329,4 +5329,23 @@ public sealed class GameDefinitionProviderTests
 
         Assert.That(provider.GetAttack(new UnitAttackDefinitionId("g000aa9140")).Reach, Is.EqualTo(expected));
     }
+
+    [Test]
+    public void ScenarioScriptModuleTest()
+    {
+        GlobalDatabase commonDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
+
+        GlobalDatabase globalDb = commonDb with
+        {
+            ScriptModules = new Dictionary<string, Db.ScriptModule>
+            {
+                ["Camp_Scripts"] = new Db.ScriptModule("Camp_Scripts", "return true")
+            }
+        };
+
+        GameDefinitionProvider provider = new(globalDb, modId: null);
+
+        Assert.That(provider.TryGetScenarioScriptModule("Camp_Scripts"), Is.EqualTo(new ScenarioScriptModuleDefinition("Camp_Scripts", "return true")));
+        Assert.That(provider.TryGetScenarioScriptModule("camp_scripts"), Is.Null);
+    }
 }

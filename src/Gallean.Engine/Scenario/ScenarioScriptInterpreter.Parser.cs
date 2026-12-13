@@ -288,6 +288,10 @@ internal static partial class ScenarioScriptInterpreter
             {
                 return new Statement.Assign(name.Text, ParseExpression());
             }
+            else if (expression is Expression.Index index && TryConsume("="))
+            {
+                return new Statement.AssignMember(index.Target, index.Key, ParseExpression());
+            }
             else if (expression is Expression.Call call)
             {
                 return new Statement.Call(call);

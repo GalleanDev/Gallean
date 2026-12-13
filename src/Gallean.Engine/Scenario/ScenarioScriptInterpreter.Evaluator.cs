@@ -16,7 +16,10 @@ internal static partial class ScenarioScriptInterpreter
 
         public Value Run(ImmutableArray<Statement> program)
         {
-            Completion completion = ExecuteBlock(program, new Scope(parent: null));
+            Scope globals = new(parent: null);
+            globals.Declare("require", new Value.Function(arguments => Require(arguments, globals)));
+
+            Completion completion = ExecuteBlock(program, globals);
 
             if (completion is Completion.Return result)
             {
@@ -93,6 +96,23 @@ internal static partial class ScenarioScriptInterpreter
             };
         }
 
+        private Value Require(ImmutableArray<Value> arguments, Scope globals)
+        {
+            string code = library.GetModuleCode(arguments);
+            Lexer lexer = new(code);
+            Parser parser = new(lexer.ReadTokens());
+            Completion completion = ExecuteBlock(parser.ParseProgram(), new Scope(globals));
+
+            if (completion is Completion.Return result)
+            {
+                return result.Value;
+            }
+            else
+            {
+                return new Value.Boolean(true);
+            }
+        }
+
         private void CountStep()
         {
             steps++;
@@ -124,6 +144,7 @@ internal static partial class ScenarioScriptInterpreter
             {
                 Statement.Local local => ExecuteLocal(local, scope),
                 Statement.Assign assign => ExecuteAssign(assign, scope),
+                Statement.AssignMember assign => ExecuteAssignMember(assign, scope),
                 Statement.Call call => ExecuteCall(call, scope),
                 Statement.If condition => ExecuteIf(condition, scope),
                 Statement.NumericFor loop => ExecuteNumericFor(loop, scope),
@@ -150,6 +171,17 @@ internal static partial class ScenarioScriptInterpreter
             Value value = Evaluate(assign.Value, scope);
 
             scope.Assign(assign.Name, value);
+
+            return Normal;
+        }
+
+        private Completion ExecuteAssignMember(Statement.AssignMember assign, Scope scope)
+        {
+            Value target = Evaluate(assign.Target, scope);
+            Value key = Evaluate(assign.Key, scope);
+            Evaluate(assign.Value, scope);
+
+            library.SetMember(target, key);
 
             return Normal;
         }
@@ -317,6 +349,7 @@ internal static partial class ScenarioScriptInterpreter
             return (target, key) switch
             {
                 (Value.List list, Value.Number number) => GetItem(list, number.Amount),
+                (Value.List, Value.Text) => new Value.Nil(),
                 (_, Value.Text name) => library.GetMember(target, name.Content),
                 _ => throw new ScriptException("Bad index.")
             };

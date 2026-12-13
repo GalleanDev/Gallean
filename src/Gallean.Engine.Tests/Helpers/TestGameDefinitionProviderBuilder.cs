@@ -13,6 +13,7 @@ internal sealed class TestGameDefinitionProviderBuilder
     private readonly List<WorldSpellResearchCost> researchableSpells = [];
     private readonly Dictionary<WorldSpellDefinitionId, WorldSpellDefinition> spells = [];
     private readonly Dictionary<WorldPlayerBuildingDefinitionId, WorldPlayerBuildingDefinition> techBuildings = [];
+    private readonly Dictionary<string, ScenarioScriptModuleDefinition> scenarioScriptModules = [];
     private readonly Dictionary<WorldThiefActionType, WorldThiefActionDefinition> thiefActions = [];
     private readonly Dictionary<UnitDefinitionId, UnitDynamicUpgradeDefinition> unitDynamicUpgrades = [];
     private readonly Dictionary<UnitModifierDefinitionId, UnitModifierDefinition> unitModifiers = [];
@@ -123,6 +124,12 @@ internal sealed class TestGameDefinitionProviderBuilder
         return this;
     }
 
+    public TestGameDefinitionProviderBuilder AddScenarioScriptModule(ScenarioScriptModuleDefinition module)
+    {
+        scenarioScriptModules[module.Name] = module;
+        return this;
+    }
+
     public IGameDefinitionProvider Build()
     {
         return new TestGameDefinitionProvider(
@@ -142,6 +149,7 @@ internal sealed class TestGameDefinitionProviderBuilder
             spells.Values,
             researchableSpells,
             thiefActions.Values,
-            TestGameDefinitionProvider.CreateDefaultAiAttitudes());
+            TestGameDefinitionProvider.CreateDefaultAiAttitudes(),
+            scenarioScriptModules.Values);
     }
 }

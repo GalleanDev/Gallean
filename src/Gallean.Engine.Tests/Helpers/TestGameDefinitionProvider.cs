@@ -14,6 +14,7 @@ internal sealed class TestGameDefinitionProvider : IGameDefinitionProvider
     private readonly ImmutableDictionary<WorldAiAttitudeType, WorldAiAttitudeDefinition> aiAttitudes;
     private readonly ImmutableDictionary<WorldRace, WorldRaceDefinition> races;
     private readonly WorldSpellResearchCosts researchableSpells;
+    private readonly ImmutableDictionary<string, ScenarioScriptModuleDefinition> scenarioScriptModules;
     private readonly ImmutableDictionary<WorldSpellDefinitionId, WorldSpellDefinition> spells;
     private readonly ImmutableDictionary<WorldPlayerBuildingDefinitionId, WorldPlayerBuildingDefinition> techBuildings;
     private readonly ImmutableDictionary<WorldThiefActionType, WorldThiefActionDefinition> thiefActions;
@@ -39,7 +40,8 @@ internal sealed class TestGameDefinitionProvider : IGameDefinitionProvider
         IEnumerable<WorldSpellDefinition> spells,
         IEnumerable<WorldSpellResearchCost> researchableSpells,
         IEnumerable<WorldThiefActionDefinition> thiefActions,
-        IEnumerable<WorldAiAttitudeDefinition> aiAttitudes)
+        IEnumerable<WorldAiAttitudeDefinition> aiAttitudes,
+        IEnumerable<ScenarioScriptModuleDefinition> scenarioScriptModules)
     {
         this.units = units.ToImmutableDictionary(u => u.Id);
         this.attacks = attacks.ToImmutableDictionary(a => a.Id);
@@ -59,9 +61,10 @@ internal sealed class TestGameDefinitionProvider : IGameDefinitionProvider
         this.researchableSpells = new WorldSpellResearchCosts(researchableSpells);
         this.thiefActions = thiefActions.ToImmutableDictionary(a => a.Type);
         this.aiAttitudes = aiAttitudes.ToImmutableDictionary(a => a.Type);
+        this.scenarioScriptModules = scenarioScriptModules.ToImmutableDictionary(m => m.Name);
     }
 
-    public static IGameDefinitionProvider Empty { get; } = new TestGameDefinitionProvider([], [], [], [], [], [], [], [], [], [], [], [], CreateDefaultRaces(), [], [], [], CreateDefaultAiAttitudes());
+    public static IGameDefinitionProvider Empty { get; } = new TestGameDefinitionProvider([], [], [], [], [], [], [], [], [], [], [], [], CreateDefaultRaces(), [], [], [], CreateDefaultAiAttitudes(), []);
 
     public ModId? ModId => null;
 
@@ -223,6 +226,11 @@ internal sealed class TestGameDefinitionProvider : IGameDefinitionProvider
     public WorldThiefActionDefinition? TryGetThiefAction(WorldThiefActionType type)
     {
         return thiefActions.GetValueOrDefault(type);
+    }
+
+    public ScenarioScriptModuleDefinition? TryGetScenarioScriptModule(string name)
+    {
+        return scenarioScriptModules.GetValueOrDefault(name);
     }
 
     public IReadOnlyDictionary<WorldSpellDefinitionId, WorldResourceSet> GetSpellResearchCosts(WorldRace race)

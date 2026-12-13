@@ -1184,4 +1184,33 @@ public sealed class DatabaseTests
             new Db.UnitWorldModifier(new Db.Id("g000um0002"), Db.UnitWorldModifierConditionType.NearbyResourceNode, new Db.Id("g000um0003"), Radius: 3)
         ]));
     }
+
+    [Test]
+    public void ScriptModulesTest()
+    {
+        using Sandbox sb = Sandbox.Create();
+
+        ZipFile.ExtractToDirectory(GameDataCommon.Path, sb.GetPath("Data"));
+        sb.CreateDirectory("Data/Mods/nevendaar/Globals");
+        sb.WriteTextFile("Data/Mods/nevendaar/Globals/GScript.json", """
+            {
+              "formatVersion": 1,
+              "rows": [
+                { "NAME": "Camp_Scripts", "CODE": "function isCamp()\n    return true\nend" },
+                { "NAME": "Empty", "CODE": "" }
+              ]
+            }
+            """);
+        ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"));
+
+        GlobalDatabase db = GlobalDatabaseLoader.Load(sb.GetPath("Data.galleandata"));
+        GlobalDatabase modDb = GlobalDatabaseLoader.Load(sb.GetPath("Data.galleandata"), new Db.ModId("nevendaar"));
+
+        Assert.That(db.ScriptModules, Is.Empty);
+        Assert.That(modDb.ScriptModules, Is.EquivalentTo(new Dictionary<string, Db.ScriptModule>
+        {
+            ["Camp_Scripts"] = new Db.ScriptModule("Camp_Scripts", "function isCamp()\n    return true\nend"),
+            ["Empty"] = new Db.ScriptModule("Empty", "")
+        }));
+    }
 }

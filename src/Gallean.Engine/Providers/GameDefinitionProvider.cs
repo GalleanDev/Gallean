@@ -21,6 +21,7 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
     private readonly FrozenDictionary<UnitDefinitionId, ImmutableArray<UnitModifierDefinitionId>> nativeModifiers;
     private readonly FrozenDictionary<WorldPlayerBuildingDefinitionId, WorldPlayerBuildingDefinition> playerBuildings;
     private readonly FrozenDictionary<WorldRace, WorldRaceDefinition> races;
+    private readonly FrozenDictionary<string, ScenarioScriptModuleDefinition> scenarioScriptModules;
     private readonly WorldSpellResearchCosts spellResearchCosts;
     private readonly FrozenDictionary<WorldSpellDefinitionId, WorldSpellDefinition> spells;
     private readonly FrozenDictionary<WorldThiefActionType, WorldThiefActionDefinition> thiefActions;
@@ -49,6 +50,7 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
         nativeModifiers = LoadNativeModifiers(globalDb);
         playerBuildings = LoadPlayerBuildings(globalDb).ToFrozenDictionary(building => building.Id);
         races = LoadRaces(globalDb, cityDefinitions).ToFrozenDictionary(r => r.Race);
+        scenarioScriptModules = LoadScenarioScriptModules(globalDb).ToFrozenDictionary(module => module.Name);
         spellResearchCosts = new WorldSpellResearchCosts(LoadSpellResearchCosts(globalDb));
         spells = LoadSpells(globalDb).ToFrozenDictionary(spell => spell.Id);
         thiefActions = LoadThiefActions(globalDb).ToFrozenDictionary(action => action.Type);
@@ -267,6 +269,11 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
     public WorldThiefActionDefinition? TryGetThiefAction(WorldThiefActionType type)
     {
         return thiefActions.GetValueOrDefault(type);
+    }
+
+    public ScenarioScriptModuleDefinition? TryGetScenarioScriptModule(string name)
+    {
+        return scenarioScriptModules.GetValueOrDefault(name);
     }
 
     public IReadOnlyDictionary<WorldSpellDefinitionId, WorldResourceSet> GetSpellResearchCosts(WorldRace race)
@@ -1380,6 +1387,14 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
                 building.Level,
                 ConvertResourceSet(building.Cost),
                 [.. units[id]]);
+        }
+    }
+
+    private static IEnumerable<ScenarioScriptModuleDefinition> LoadScenarioScriptModules(GlobalDatabase globalDb)
+    {
+        foreach (Db.ScriptModule module in globalDb.ScriptModules.Values)
+        {
+            yield return new ScenarioScriptModuleDefinition(module.Name, module.Code);
         }
     }
 

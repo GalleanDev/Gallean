@@ -10,6 +10,8 @@ internal static partial class ScenarioScriptInterpreter
 
         public sealed record Assign(string Name, Expression Value) : Statement;
 
+        public sealed record AssignMember(Expression Target, Expression Key, Expression Value) : Statement;
+
         public sealed record Call(Expression.Call Invocation) : Statement;
 
         public sealed record If(Expression Condition, ImmutableArray<Statement> Then, ImmutableArray<Statement> Otherwise) : Statement;

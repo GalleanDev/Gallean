@@ -278,6 +278,9 @@ public sealed class WorldEngineScenarioEventScriptTests
     [TestCase("for i = 1, 2000000 do end\nreturn true")]
     [TestCase("function loop() return loop() end\nreturn loop()")]
     [TestCase("")]
+    [TestCase("return thiefInLocation(scenario, 'S417LO0000')")]
+    [TestCase("require(5)\nreturn true")]
+    [TestCase("scenario.size = 5\nreturn true")]
     public void FailingScriptTest(string code)
     {
         WorldMap map = TestHelpers.SimpleMap(2, 1);
@@ -378,6 +381,107 @@ public sealed class WorldEngineScenarioEventScriptTests
             new WorldTurnResourcesGeneratedEvent(player.Id, new WorldResourceSet(100, 0, 0, 25, 0, 0)),
             new WorldScenarioEventTriggeringEvent(scenarioEvent.Id, player.Id, new ScenarioEventTurnStartedTrigger(player.Id)),
             new WorldScenarioPopupEvent(scenarioEvent.Id, new ScenarioTextId("The owner is known."), null, PortraitName: null, IsPortraitLeft: true, player.Id, TriggererPosition: null, [player.Id]),
+            new WorldScenarioEventTriggeredEvent(scenarioEvent.Id, player.Id, new ScenarioEventTurnStartedTrigger(player.Id))
+        ]);
+
+        Assert.That(engine.State.ScenarioState.EventStates, Is.EqualTo(
+            ImmutableSortedDictionary<ScenarioEventId, bool>.Empty.Add(scenarioEvent.Id, false)));
+    }
+
+    [Test]
+    public void ModuleTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(3, 3);
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Human, map);
+        UnitDefinition thief = TestHelpers.SimpleThiefDefinition();
+
+        WorldStack stack = TestHelpers.SimpleStack(
+            new WorldStackId("Stack1"),
+            player.Id,
+            new WorldPosition(2, 2),
+            TestHelpers.SingleUnitGrid(new WorldUnitId("thief"), thief),
+            movementPoints: 20);
+
+        ScenarioLocationDefinition location = new(
+            new ScenarioLocationId("S200LO0000"),
+            new ScenarioTextId("Camp"),
+            new WorldPosition(1, 1),
+            1);
+
+        ScenarioScriptModuleDefinition module = new("Camp_Scripts", """
+            local visits = {}
+
+            function thiefInLocation(scen, locID, subrace)
+                local loc = scen:getLocation(locID)
+                local pos = loc.position
+                local rad = math.floor(loc.radius / 2)
+                for x = pos.x - rad, pos.x + rad do
+                    for y = pos.y - rad, pos.y + rad do
+                        local stack = scen:getStack(x, y)
+                        if stack ~= nil then
+                            local impl = stack.leader.impl
+                            if impl.leaderType == Leader.Noble and impl.subrace == subrace then
+                                return true
+                            end
+                        end
+                    end
+                end
+                return false
+            end
+
+            function visitsOf(name)
+                return visits[name]
+            end
+
+            function forget()
+                visits = {}
+                return 0
+            end
+
+            return 7
+            """);
+
+        string code = """
+            package.path = ".\\Exports\\?.txt"
+            local loaded = require('Camp_Scripts')
+            forget()
+            return loaded == 7
+                and visits == nil
+                and visitsOf('camp') == nil
+                and thiefInLocation(scenario, 'S417LO0000', Subrace.Neutral)
+                and not thiefInLocation(scenario, 'S417LO0000', Subrace.Human)
+            """;
+
+        ScenarioEventDefinition scenarioEvent = new(
+            new ScenarioEventId("Event1"),
+            [WorldRace.Human],
+            [WorldRace.Human],
+            [new ScenarioEventScriptCondition(code, "A thief stands in the camp")],
+            [new ScenarioEventPopupEffect(new ScenarioTextId("A thief is here."), ScenarioEventPopupAudience.Triggerer, null, IsPortraitLeft: true, IsPortraitTriggerer: false)],
+            Enabled: true,
+            OccurOnce: true,
+            Chance: 100,
+            Order: 0);
+
+        WorldEngine engine = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(thief)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithDefinition(module)
+            .WithPlayer(player)
+            .WithStack(stack)
+            .WithScenarioLocation(location)
+            .WithScenarioEvent(scenarioEvent)
+            .Build();
+
+        engine.CheckCommand(new WorldStartGameCommand(), [
+            new WorldTurnStartingEvent(player.Id),
+            new WorldTurnStartedEvent(player.Id),
+            new WorldStackMovementRestoredEvent(stack.Id, 20),
+            new WorldTurnResourcesGeneratedEvent(player.Id, new WorldResourceSet(100, 0, 0, 25, 0, 0)),
+            new WorldScenarioEventTriggeringEvent(scenarioEvent.Id, player.Id, new ScenarioEventTurnStartedTrigger(player.Id)),
+            new WorldScenarioPopupEvent(scenarioEvent.Id, new ScenarioTextId("A thief is here."), null, PortraitName: null, IsPortraitLeft: true, player.Id, TriggererPosition: null, [player.Id]),
             new WorldScenarioEventTriggeredEvent(scenarioEvent.Id, player.Id, new ScenarioEventTurnStartedTrigger(player.Id))
         ]);
 
