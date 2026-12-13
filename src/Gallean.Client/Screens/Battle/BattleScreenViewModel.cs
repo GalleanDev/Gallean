@@ -1036,7 +1036,7 @@ internal sealed partial class BattleScreenViewModel : AbstractGameScreenViewMode
                         FormatItemHotkey(item.Slot),
                         ItemFormatter.FormatName(GameModel.Definitions, GameModel.Texts, item.ItemId, item.Charges),
                         ItemIconResolver.Resolve(GameModel.Definitions, item.ItemId),
-                        activeItemSlot == item.Slot,
+                        activeItemSlot == item.Slot && DragDrop.Dragged is null,
                         canUse));
                 }
             }
