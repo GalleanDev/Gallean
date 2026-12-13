@@ -15,14 +15,14 @@ internal static class BattleUnitWardCalculator
     public static IReadOnlyList<BattleUnitWardModifier> GetGrantableModifiers(
         BattleUnit unit,
         BattleUnitId casterId,
-        UnitAttackDefinition attack,
+        UnitAttackStats attackStats,
         IGameDefinitionProvider definitions,
         GlobalVariables globals)
     {
         ImmutableArray<UnitWard> wards = GetWards(unit, definitions, globals);
         List<BattleUnitWardModifier> grants = [];
 
-        foreach (UnitModifierDefinitionId modifierId in attack.WardModifierIds)
+        foreach (UnitModifierDefinitionId modifierId in attackStats.WardModifierIds)
         {
             if (unit.WardModifiers.All(existing => existing.ModifierId != modifierId))
             {

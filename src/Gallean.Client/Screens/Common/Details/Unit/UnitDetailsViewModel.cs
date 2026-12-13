@@ -473,7 +473,7 @@ internal sealed record UnitDetailsViewModel(
             statuses,
             permanentModifiers,
             UnitSummonsViewModel.Create(attackDetails.Attack, definitions, texts),
-            CreateWardGrid(GetGrantedWards(attackDetails.Attack, definitions), UnitWardCategory.Once, definitions, texts),
+            CreateWardGrid(GetGrantedWards(attackDetails.Stats, definitions), UnitWardCategory.Once, definitions, texts),
             battleItems);
     }
 
@@ -505,11 +505,11 @@ internal sealed record UnitDetailsViewModel(
         return items;
     }
 
-    private static ImmutableArray<UnitWard> GetGrantedWards(UnitAttackDefinition attack, IGameDefinitionProvider definitions)
+    private static ImmutableArray<UnitWard> GetGrantedWards(UnitAttackStats attackStats, IGameDefinitionProvider definitions)
     {
         ImmutableArray<UnitWard>.Builder wards = ImmutableArray.CreateBuilder<UnitWard>();
 
-        foreach (UnitModifierDefinitionId modifierId in attack.WardModifierIds)
+        foreach (UnitModifierDefinitionId modifierId in attackStats.WardModifierIds)
         {
             UnitModifierDefinition modifier = definitions.GetUnitModifier(modifierId);
 

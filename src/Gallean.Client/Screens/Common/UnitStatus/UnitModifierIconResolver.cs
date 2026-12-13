@@ -123,6 +123,10 @@ internal static class UnitModifierIconResolver
         {
             return IconMoniker.Ward;
         }
+        else if (!modifier.Effects.AttackWardModifierIds.IsEmpty)
+        {
+            return IconMoniker.Ward;
+        }
         else if (HasValue(modifier.Effects.Initiative))
         {
             return IconMoniker.Initiative;

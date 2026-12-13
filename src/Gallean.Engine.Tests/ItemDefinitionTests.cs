@@ -56,7 +56,8 @@ public sealed class ItemDefinitionTests
             CriticalHitAccuracy: 0,
             CriticalHitDamage: 0,
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
-            DamageShare: 1.0)));
+            DamageShare: 1.0,
+            WardModifierIds: [])));
         Assert.That(statsProvider.GetWorldAttackStats(equippedLeader, leaderDefinition.Attack), Is.EqualTo(new UnitAttackStats(
             Source: UnitAttackSource.Weapon,
             Reach: UnitAttackReach.Adjacent,
@@ -75,7 +76,8 @@ public sealed class ItemDefinitionTests
             CriticalHitAccuracy: 0,
             CriticalHitDamage: 0,
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
-            DamageShare: 1.0)));
+            DamageShare: 1.0,
+            WardModifierIds: [])));
 
         BattleUnit battleLeader = new(
             new BattleUnitId(0),
@@ -113,7 +115,8 @@ public sealed class ItemDefinitionTests
             CriticalHitAccuracy: 0,
             CriticalHitDamage: 0,
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
-            DamageShare: 1.0)));
+            DamageShare: 1.0,
+            WardModifierIds: [])));
     }
 
     [Test]
@@ -177,7 +180,8 @@ public sealed class ItemDefinitionTests
             0,
             0,
             new UnitAttackDamageRatio.Additional(100),
-            1.0)));
+            1.0,
+            [])));
         Assert.That(statsProvider.GetBattleAttackStats(battleState, equippedBattleLeader.Id, leaderDefinition.Attack), Is.EqualTo(new UnitAttackStats(
             UnitAttackSource.Weapon,
             UnitAttackReach.Adjacent,
@@ -196,7 +200,8 @@ public sealed class ItemDefinitionTests
             0,
             0,
             new UnitAttackDamageRatio.Additional(100),
-            1.0)));
+            1.0,
+            [])));
     }
 
     [Test]
@@ -288,6 +293,7 @@ public sealed class ItemDefinitionTests
                 IgnoreAttackProtection: false,
                 CanBeIntimidated: false,
                 AttackStatusUnits: [],
+                AttackWardModifierIds: [],
                 ModifierChances: [],
                 AttackChancePickPercent: 0,
                 AttackWoundChancePickPercent: 0,
@@ -359,6 +365,7 @@ public sealed class ItemDefinitionTests
                 IgnoreAttackProtection: false,
                 CanBeIntimidated: false,
                 AttackStatusUnits: [],
+                AttackWardModifierIds: [],
                 ModifierChances: [],
                 AttackChancePickPercent: 0,
                 AttackWoundChancePickPercent: 0,
@@ -431,6 +438,7 @@ public sealed class ItemDefinitionTests
                 IgnoreAttackProtection: false,
                 CanBeIntimidated: false,
                 AttackStatusUnits: [],
+                AttackWardModifierIds: [],
                 ModifierChances: [],
                 AttackChancePickPercent: 0,
                 AttackWoundChancePickPercent: 0,

@@ -219,6 +219,11 @@ internal static partial class ItemStatRowBuilder
             yield return CreateRow(IconMoniker.Target, UnitModifierFormatter.FormatAttackStatusUnits(statusUnits));
         }
 
+        if (!modifier.Effects.AttackWardModifierIds.IsEmpty)
+        {
+            yield return CreateRow(IconMoniker.Ward, Tr("Attack grants extra protection"));
+        }
+
         foreach (UnitModifierChance modifierChance in modifier.Effects.ModifierChances)
         {
             yield return CreateRow(IconMoniker.Target, Tr("{0}% chance each turn of an extra effect", $"{modifierChance.Percent:+0;-0}"));

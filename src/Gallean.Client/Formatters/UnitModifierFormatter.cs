@@ -155,6 +155,11 @@ internal static class UnitModifierFormatter
             yield return FormatAttackStatusUnits(statusUnits);
         }
 
+        if (!modifier.Effects.AttackWardModifierIds.IsEmpty)
+        {
+            yield return Tr("Attack grants extra protection");
+        }
+
         foreach (UnitModifierChance modifierChance in modifier.Effects.ModifierChances)
         {
             yield return Tr("{0}% chance each turn of an extra effect", $"{modifierChance.Percent:+0;-0}");

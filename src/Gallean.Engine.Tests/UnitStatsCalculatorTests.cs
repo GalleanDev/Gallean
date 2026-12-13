@@ -145,7 +145,8 @@ public sealed class UnitStatsCalculatorTests
             CriticalHitAccuracy: 0,
             CriticalHitDamage: 0,
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
-            DamageShare: 1.0)));
+            DamageShare: 1.0,
+            WardModifierIds: [])));
     }
 
     [Test]
@@ -246,7 +247,8 @@ public sealed class UnitStatsCalculatorTests
             CriticalHitAccuracy: 0,
             CriticalHitDamage: 0,
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
-            DamageShare: 1.0)));
+            DamageShare: 1.0,
+            WardModifierIds: [])));
     }
 
     [Test]
@@ -287,7 +289,8 @@ public sealed class UnitStatsCalculatorTests
             CriticalHitAccuracy: 0,
             CriticalHitDamage: 0,
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
-            DamageShare: 1.0)));
+            DamageShare: 1.0,
+            WardModifierIds: [])));
     }
 
     [Test]
@@ -507,7 +510,8 @@ public sealed class UnitStatsCalculatorTests
             0,
             0,
             new UnitAttackDamageRatio.Additional(100),
-            1.0)));
+            1.0,
+            [])));
     }
 
     [Test]
@@ -561,7 +565,8 @@ public sealed class UnitStatsCalculatorTests
             0,
             0,
             new UnitAttackDamageRatio.Additional(100),
-            1.0)));
+            1.0,
+            [])));
     }
 
     [Test]
@@ -619,7 +624,8 @@ public sealed class UnitStatsCalculatorTests
             0,
             0,
             new UnitAttackDamageRatio.Additional(100),
-            1.0)));
+            1.0,
+            [])));
     }
 
     [Test]
@@ -1087,7 +1093,8 @@ public sealed class UnitStatsCalculatorTests
             CriticalHitAccuracy: 0,
             CriticalHitDamage: 0,
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
-            DamageShare: 1.0)));
+            DamageShare: 1.0,
+            WardModifierIds: [])));
     }
 
     [Test]
@@ -1126,7 +1133,8 @@ public sealed class UnitStatsCalculatorTests
             CriticalHitAccuracy: 0,
             CriticalHitDamage: 0,
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
-            DamageShare: 1.0)));
+            DamageShare: 1.0,
+            WardModifierIds: [])));
     }
 
     [Test]
@@ -1171,7 +1179,8 @@ public sealed class UnitStatsCalculatorTests
             CriticalHitAccuracy: 0,
             CriticalHitDamage: 0,
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
-            DamageShare: 1.0)));
+            DamageShare: 1.0,
+            WardModifierIds: [])));
     }
 
     [Test]
@@ -1236,7 +1245,8 @@ public sealed class UnitStatsCalculatorTests
             CriticalHitAccuracy: 0,
             CriticalHitDamage: 0,
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
-            DamageShare: 1.0)));
+            DamageShare: 1.0,
+            WardModifierIds: [])));
     }
 
     [Test]
@@ -1291,7 +1301,8 @@ public sealed class UnitStatsCalculatorTests
             CriticalHitAccuracy: 0,
             CriticalHitDamage: 0,
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
-            DamageShare: 1.0)));
+            DamageShare: 1.0,
+            WardModifierIds: [])));
     }
 
     [Test]
@@ -1430,7 +1441,8 @@ public sealed class UnitStatsCalculatorTests
             CriticalHitAccuracy: 0,
             CriticalHitDamage: 0,
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
-            DamageShare: 1.0)));
+            DamageShare: 1.0,
+            WardModifierIds: [])));
     }
 
     [Test]
@@ -1527,7 +1539,8 @@ public sealed class UnitStatsCalculatorTests
             CriticalHitAccuracy: 0,
             CriticalHitDamage: 0,
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
-            DamageShare: 1.0)));
+            DamageShare: 1.0,
+            WardModifierIds: [])));
     }
 
     [Test]
@@ -1626,7 +1639,8 @@ public sealed class UnitStatsCalculatorTests
             CriticalHitAccuracy: 100,
             CriticalHitDamage: 2,
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
-            DamageShare: 1.0)));
+            DamageShare: 1.0,
+            WardModifierIds: [])));
     }
 
     [Test]
@@ -1719,7 +1733,8 @@ public sealed class UnitStatsCalculatorTests
             CriticalHitAccuracy: 50,
             CriticalHitDamage: 14,
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
-            DamageShare: 1.0)));
+            DamageShare: 1.0,
+            WardModifierIds: [])));
         Assert.That(replacedAttackStats, Is.EqualTo(new UnitAttackStats(
             Source: UnitAttackSource.Weapon,
             Reach: UnitAttackReach.Any,
@@ -1738,7 +1753,8 @@ public sealed class UnitStatsCalculatorTests
             CriticalHitAccuracy: 70,
             CriticalHitDamage: 20,
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
-            DamageShare: 1.0)));
+            DamageShare: 1.0,
+            WardModifierIds: [])));
         Assert.That(criticalAttackStats, Is.EqualTo(new UnitAttackStats(
             Source: UnitAttackSource.Weapon,
             Reach: UnitAttackReach.Any,
@@ -1757,7 +1773,8 @@ public sealed class UnitStatsCalculatorTests
             CriticalHitAccuracy: 40,
             CriticalHitDamage: 12,
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
-            DamageShare: 1.0)));
+            DamageShare: 1.0,
+            WardModifierIds: [])));
     }
 
     [Test]
@@ -1825,7 +1842,8 @@ public sealed class UnitStatsCalculatorTests
             CriticalHitAccuracy: 0,
             CriticalHitDamage: 0,
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
-            DamageShare: 1.0)));
+            DamageShare: 1.0,
+            WardModifierIds: [])));
         Assert.That(criticalAttackStats, Is.EqualTo(new UnitAttackStats(
             Source: UnitAttackSource.Weapon,
             Reach: UnitAttackReach.Any,
@@ -1844,7 +1862,8 @@ public sealed class UnitStatsCalculatorTests
             CriticalHitAccuracy: 100,
             CriticalHitDamage: 20,
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
-            DamageShare: 1.0)));
+            DamageShare: 1.0,
+            WardModifierIds: [])));
     }
 
     [Test]
@@ -1920,7 +1939,8 @@ public sealed class UnitStatsCalculatorTests
             CriticalHitAccuracy: 0,
             CriticalHitDamage: 0,
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
-            DamageShare: 1.0)));
+            DamageShare: 1.0,
+            WardModifierIds: [])));
         Assert.That(woundedAttackStats, Is.EqualTo(new UnitAttackStats(
             Source: UnitAttackSource.Weapon,
             Reach: UnitAttackReach.Any,
@@ -1939,7 +1959,8 @@ public sealed class UnitStatsCalculatorTests
             CriticalHitAccuracy: 60,
             CriticalHitDamage: 12,
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
-            DamageShare: 1.0)));
+            DamageShare: 1.0,
+            WardModifierIds: [])));
         Assert.That(woundedHealStats, Is.EqualTo(new UnitAttackStats(
             Source: UnitAttackSource.Weapon,
             Reach: UnitAttackReach.Any,
@@ -1958,7 +1979,8 @@ public sealed class UnitStatsCalculatorTests
             CriticalHitAccuracy: 0,
             CriticalHitDamage: 0,
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
-            DamageShare: 1.0)));
+            DamageShare: 1.0,
+            WardModifierIds: [])));
     }
 
     [Test]
@@ -2023,7 +2045,8 @@ public sealed class UnitStatsCalculatorTests
             CriticalHitAccuracy: 0,
             CriticalHitDamage: 0,
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
-            DamageShare: 1.0)));
+            DamageShare: 1.0,
+            WardModifierIds: [])));
         Assert.That(waterStats, Is.EqualTo(new UnitAttackStats(
             Source: UnitAttackSource.Water,
             Reach: UnitAttackReach.Any,
@@ -2042,7 +2065,8 @@ public sealed class UnitStatsCalculatorTests
             CriticalHitAccuracy: 0,
             CriticalHitDamage: 0,
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
-            DamageShare: 1.0)));
+            DamageShare: 1.0,
+            WardModifierIds: [])));
     }
 
     [Test]
@@ -2104,7 +2128,8 @@ public sealed class UnitStatsCalculatorTests
             CriticalHitAccuracy: 0,
             CriticalHitDamage: 0,
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
-            DamageShare: 1.0)));
+            DamageShare: 1.0,
+            WardModifierIds: [])));
         Assert.That(woundedAttackStats, Is.EqualTo(new UnitAttackStats(
             Source: UnitAttackSource.Fire,
             Reach: UnitAttackReach.Any,
@@ -2123,7 +2148,8 @@ public sealed class UnitStatsCalculatorTests
             CriticalHitAccuracy: 0,
             CriticalHitDamage: 0,
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
-            DamageShare: 1.0)));
+            DamageShare: 1.0,
+            WardModifierIds: [])));
     }
 
     [Test]
@@ -2190,7 +2216,8 @@ public sealed class UnitStatsCalculatorTests
             CriticalHitAccuracy: 0,
             CriticalHitDamage: 0,
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
-            DamageShare: 1.0)));
+            DamageShare: 1.0,
+            WardModifierIds: [])));
         Assert.That(woundedAttackStats, Is.EqualTo(new UnitAttackStats(
             Source: UnitAttackSource.Weapon,
             Reach: UnitAttackReach.All,
@@ -2209,7 +2236,8 @@ public sealed class UnitStatsCalculatorTests
             CriticalHitAccuracy: 0,
             CriticalHitDamage: 0,
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
-            DamageShare: 1.0)));
+            DamageShare: 1.0,
+            WardModifierIds: [])));
     }
 
     [Test]
@@ -2279,7 +2307,8 @@ public sealed class UnitStatsCalculatorTests
             CriticalHitAccuracy: 0,
             CriticalHitDamage: 0,
             DamageRatio: new UnitAttackDamageRatio.Additional(50),
-            DamageShare: 1.0)));
+            DamageShare: 1.0,
+            WardModifierIds: [])));
         Assert.That(repeatStats, Is.EqualTo(new UnitAttackStats(
             Source: UnitAttackSource.Weapon,
             Reach: UnitAttackReach.Any,
@@ -2298,7 +2327,8 @@ public sealed class UnitStatsCalculatorTests
             CriticalHitAccuracy: 0,
             CriticalHitDamage: 0,
             DamageRatio: new UnitAttackDamageRatio.Repeat(50),
-            DamageShare: 1.0)));
+            DamageShare: 1.0,
+            WardModifierIds: [])));
         Assert.That(splitStats, Is.EqualTo(new UnitAttackStats(
             Source: UnitAttackSource.Weapon,
             Reach: UnitAttackReach.Any,
@@ -2317,7 +2347,8 @@ public sealed class UnitStatsCalculatorTests
             CriticalHitAccuracy: 0,
             CriticalHitDamage: 0,
             DamageRatio: new UnitAttackDamageRatio.Split(),
-            DamageShare: 1.0)));
+            DamageShare: 1.0,
+            WardModifierIds: [])));
     }
 
     [Test]
@@ -2444,7 +2475,8 @@ public sealed class UnitStatsCalculatorTests
             CriticalHitAccuracy: 0,
             CriticalHitDamage: 0,
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
-            DamageShare: 1.0)));
+            DamageShare: 1.0,
+            WardModifierIds: [])));
         Assert.That(woundedAttackStats, Is.EqualTo(new UnitAttackStats(
             Source: UnitAttackSource.Weapon,
             Reach: UnitAttackReach.Any,
@@ -2463,7 +2495,8 @@ public sealed class UnitStatsCalculatorTests
             CriticalHitAccuracy: 0,
             CriticalHitDamage: 0,
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
-            DamageShare: 1.0)));
+            DamageShare: 1.0,
+            WardModifierIds: [])));
     }
 
     [Test]
@@ -2523,7 +2556,8 @@ public sealed class UnitStatsCalculatorTests
             CriticalHitAccuracy: 0,
             CriticalHitDamage: 0,
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
-            DamageShare: 1.0)));
+            DamageShare: 1.0,
+            WardModifierIds: [])));
         Assert.That(upgradedAttackStats, Is.EqualTo(new UnitAttackStats(
             Source: UnitAttackSource.Weapon,
             Reach: UnitAttackReach.Any,
@@ -2542,7 +2576,8 @@ public sealed class UnitStatsCalculatorTests
             CriticalHitAccuracy: 0,
             CriticalHitDamage: 0,
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
-            DamageShare: 1.0)));
+            DamageShare: 1.0,
+            WardModifierIds: [])));
         Assert.That(modifiedAttackStats, Is.EqualTo(new UnitAttackStats(
             Source: UnitAttackSource.Weapon,
             Reach: UnitAttackReach.Any,
@@ -2561,7 +2596,8 @@ public sealed class UnitStatsCalculatorTests
             CriticalHitAccuracy: 0,
             CriticalHitDamage: 0,
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
-            DamageShare: 1.0)));
+            DamageShare: 1.0,
+            WardModifierIds: [])));
         Assert.That(itemAttackStats, Is.EqualTo(new UnitAttackStats(
             Source: UnitAttackSource.Weapon,
             Reach: UnitAttackReach.Any,
@@ -2580,7 +2616,8 @@ public sealed class UnitStatsCalculatorTests
             CriticalHitAccuracy: 0,
             CriticalHitDamage: 0,
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
-            DamageShare: 1.0)));
+            DamageShare: 1.0,
+            WardModifierIds: [])));
     }
 
     [Test]
@@ -2777,7 +2814,8 @@ public sealed class UnitStatsCalculatorTests
             CriticalHitAccuracy: 70,
             CriticalHitDamage: 12,
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
-            DamageShare: 1.0)));
+            DamageShare: 1.0,
+            WardModifierIds: [])));
         Assert.That(limitAttackStats, Is.EqualTo(new UnitAttackStats(
             Source: UnitAttackSource.Weapon,
             Reach: UnitAttackReach.Any,
@@ -2796,7 +2834,8 @@ public sealed class UnitStatsCalculatorTests
             CriticalHitAccuracy: 70,
             CriticalHitDamage: 22,
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
-            DamageShare: 1.0)));
+            DamageShare: 1.0,
+            WardModifierIds: [])));
     }
 
     [Test]
@@ -2865,7 +2904,8 @@ public sealed class UnitStatsCalculatorTests
             CriticalHitAccuracy: 70,
             CriticalHitDamage: 30,
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
-            DamageShare: 1.0)));
+            DamageShare: 1.0,
+            WardModifierIds: [])));
         Assert.That(unmodifiedAttackStats, Is.EqualTo(new UnitAttackStats(
             Source: UnitAttackSource.Weapon,
             Reach: UnitAttackReach.Any,
@@ -2884,7 +2924,8 @@ public sealed class UnitStatsCalculatorTests
             CriticalHitAccuracy: 70,
             CriticalHitDamage: 20,
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
-            DamageShare: 1.0)));
+            DamageShare: 1.0,
+            WardModifierIds: [])));
     }
 
     [Test]
@@ -3024,7 +3065,8 @@ public sealed class UnitStatsCalculatorTests
             CriticalHitAccuracy: 0,
             CriticalHitDamage: 0,
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
-            DamageShare: 1.0)));
+            DamageShare: 1.0,
+            WardModifierIds: [])));
         Assert.That(woundedAttackStats, Is.EqualTo(new UnitAttackStats(
             Source: UnitAttackSource.Weapon,
             Reach: UnitAttackReach.Any,
@@ -3043,7 +3085,8 @@ public sealed class UnitStatsCalculatorTests
             CriticalHitAccuracy: 0,
             CriticalHitDamage: 0,
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
-            DamageShare: 1.0)));
+            DamageShare: 1.0,
+            WardModifierIds: [])));
     }
 
     [Test]
@@ -3128,7 +3171,8 @@ public sealed class UnitStatsCalculatorTests
             CriticalHitAccuracy: 0,
             CriticalHitDamage: 0,
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
-            DamageShare: 1.0)));
+            DamageShare: 1.0,
+            WardModifierIds: [])));
         Assert.That(woundedAttackStats, Is.EqualTo(new UnitAttackStats(
             Source: UnitAttackSource.Weapon,
             Reach: UnitAttackReach.Any,
@@ -3147,7 +3191,8 @@ public sealed class UnitStatsCalculatorTests
             CriticalHitAccuracy: 0,
             CriticalHitDamage: 0,
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
-            DamageShare: 1.0)));
+            DamageShare: 1.0,
+            WardModifierIds: [])));
     }
 
     [Test]
@@ -3283,7 +3328,8 @@ public sealed class UnitStatsCalculatorTests
             CriticalHitAccuracy: 0,
             CriticalHitDamage: 0,
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
-            DamageShare: 1.0)));
+            DamageShare: 1.0,
+            WardModifierIds: [])));
         Assert.That(strongAttackStats, Is.EqualTo(new UnitAttackStats(
             Source: UnitAttackSource.Weapon,
             Reach: UnitAttackReach.Any,
@@ -3302,7 +3348,8 @@ public sealed class UnitStatsCalculatorTests
             CriticalHitAccuracy: 0,
             CriticalHitDamage: 0,
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
-            DamageShare: 1.0)));
+            DamageShare: 1.0,
+            WardModifierIds: [])));
     }
 
     [Test]
@@ -3365,7 +3412,8 @@ public sealed class UnitStatsCalculatorTests
             CriticalHitAccuracy: 0,
             CriticalHitDamage: 0,
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
-            DamageShare: 1.0)));
+            DamageShare: 1.0,
+            WardModifierIds: [])));
     }
 
     [Test]
@@ -3480,7 +3528,8 @@ public sealed class UnitStatsCalculatorTests
             CriticalHitAccuracy: 0,
             CriticalHitDamage: 0,
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
-            DamageShare: 1.0)));
+            DamageShare: 1.0,
+            WardModifierIds: [])));
         Assert.That(torchAttackStats, Is.EqualTo(new UnitAttackStats(
             Source: UnitAttackSource.Fire,
             Reach: UnitAttackReach.Adjacent,
@@ -3499,7 +3548,8 @@ public sealed class UnitStatsCalculatorTests
             CriticalHitAccuracy: 0,
             CriticalHitDamage: 0,
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
-            DamageShare: 1.0)));
+            DamageShare: 1.0,
+            WardModifierIds: [])));
     }
 
     [Test]
@@ -3755,7 +3805,8 @@ public sealed class UnitStatsCalculatorTests
             CriticalHitAccuracy: 0,
             CriticalHitDamage: 0,
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
-            DamageShare: 1.0)));
+            DamageShare: 1.0,
+            WardModifierIds: [])));
         Assert.That(loweredStats, Is.EqualTo(new UnitAttackStats(
             Source: UnitAttackSource.Weapon,
             Reach: UnitAttackReach.Any,
@@ -3774,7 +3825,8 @@ public sealed class UnitStatsCalculatorTests
             CriticalHitAccuracy: 0,
             CriticalHitDamage: 0,
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
-            DamageShare: 1.0)));
+            DamageShare: 1.0,
+            WardModifierIds: [])));
         Assert.That(unchangedStats, Is.EqualTo(new UnitAttackStats(
             Source: UnitAttackSource.Weapon,
             Reach: UnitAttackReach.Any,
@@ -3793,7 +3845,8 @@ public sealed class UnitStatsCalculatorTests
             CriticalHitAccuracy: 0,
             CriticalHitDamage: 0,
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
-            DamageShare: 1.0)));
+            DamageShare: 1.0,
+            WardModifierIds: [])));
         Assert.That(secondaryStats, Is.EqualTo(new UnitAttackStats(
             Source: UnitAttackSource.Weapon,
             Reach: UnitAttackReach.Any,
@@ -3812,7 +3865,8 @@ public sealed class UnitStatsCalculatorTests
             CriticalHitAccuracy: 0,
             CriticalHitDamage: 0,
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
-            DamageShare: 1.0)));
+            DamageShare: 1.0,
+            WardModifierIds: [])));
         Assert.That(loweredSecondaryStats, Is.EqualTo(new UnitAttackStats(
             Source: UnitAttackSource.Weapon,
             Reach: UnitAttackReach.Any,
@@ -3831,6 +3885,7 @@ public sealed class UnitStatsCalculatorTests
             CriticalHitAccuracy: 0,
             CriticalHitDamage: 0,
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
-            DamageShare: 1.0)));
+            DamageShare: 1.0,
+            WardModifierIds: [])));
     }
 }

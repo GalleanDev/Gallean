@@ -733,7 +733,8 @@ public sealed class WorldEngineBannerTests
             CriticalHitAccuracy: 0,
             CriticalHitDamage: 0,
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
-            DamageShare: 1.0)));
+            DamageShare: 1.0,
+            WardModifierIds: [])));
 
         Assert.That(context.UnitStats.GetBattleUnitStats(expectedBattleState, battleEnemy.Id), Is.EqualTo(new UnitStats(
             MaxHitpoints: 100,
@@ -764,6 +765,7 @@ public sealed class WorldEngineBannerTests
                 CriticalHitAccuracy: 0,
                 CriticalHitDamage: 0,
                 DamageRatio: new UnitAttackDamageRatio.Additional(100),
-                DamageShare: 1.0)));
+                DamageShare: 1.0,
+                WardModifierIds: [])));
     }
 }

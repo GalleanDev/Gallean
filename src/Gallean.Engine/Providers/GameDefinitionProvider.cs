@@ -679,6 +679,7 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
             Db.UnitModifierItemType.AttackInfiniteChance => true,
             Db.UnitModifierItemType.AttackLevel => true,
             Db.UnitModifierItemType.ModifierChance => true,
+            Db.UnitModifierItemType.AttackWard => true,
             Db.UnitModifierItemType.AttackRemoval => true,
             Db.UnitModifierItemType.AttackTwice => true,
             Db.UnitModifierItemType.AttackProtection => true,
@@ -738,6 +739,7 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
             Db.UnitModifierItemType.AttackInfiniteChance => true,
             Db.UnitModifierItemType.AttackLevel => true,
             Db.UnitModifierItemType.ModifierChance => false,
+            Db.UnitModifierItemType.AttackWard => false,
             Db.UnitModifierItemType.AttackRemoval => true,
             Db.UnitModifierItemType.AttackTwice => false,
             Db.UnitModifierItemType.AttackProtection => false,
@@ -797,6 +799,7 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
             Db.UnitModifierItemType.AttackInfiniteChance => false,
             Db.UnitModifierItemType.AttackLevel => false,
             Db.UnitModifierItemType.ModifierChance => false,
+            Db.UnitModifierItemType.AttackWard => false,
             Db.UnitModifierItemType.AttackRemoval => false,
             Db.UnitModifierItemType.AttackTwice => false,
             Db.UnitModifierItemType.AttackProtection => true,
@@ -920,6 +923,7 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
             IgnoreAttackProtection: false,
             CanBeIntimidated: false,
             AttackStatusUnits: [],
+            AttackWardModifierIds: [],
             ModifierChances: [],
             AttackChancePickPercent: 0,
             AttackWoundChancePickPercent: 0,
@@ -979,6 +983,7 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
                 Db.UnitModifierItemType.Intimidation => effects with { CanBeIntimidated = true },
                 Db.UnitModifierItemType.AttackStatusUnits => AddAttackStatusUnits(effects, item),
                 Db.UnitModifierItemType.ModifierChance => AddModifierChance(effects, item),
+                Db.UnitModifierItemType.AttackWard => AddAttackWard(effects, item),
                 Db.UnitModifierItemType.AttackChancePick => effects with { AttackChancePickPercent = effects.AttackChancePickPercent + GetWholePercent(item) },
                 Db.UnitModifierItemType.AttackWoundChancePick => effects with { AttackWoundChancePickPercent = effects.AttackWoundChancePickPercent + GetWholePercent(item) },
                 Db.UnitModifierItemType.SummonLevel => effects with { SummonLevelBonus = effects.SummonLevelBonus + (item.Number ?? 0) },
@@ -1178,6 +1183,18 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
             UnitModifierChance modifierChance = new(new UnitModifierDefinitionId(item.ModifierId.Value), GetWholePercent(item));
 
             return effects with { ModifierChances = effects.ModifierChances.Add(modifierChance) };
+        }
+
+        static UnitModifierEffects AddAttackWard(UnitModifierEffects effects, Db.UnitModifierItem item)
+        {
+            if (item.ModifierId is null)
+            {
+                throw new InvalidDataException("Unit modifier attack ward is missing.");
+            }
+
+            UnitModifierDefinitionId modifierId = new(item.ModifierId.Value);
+
+            return effects with { AttackWardModifierIds = effects.AttackWardModifierIds.Add(modifierId) };
         }
 
         static UnitModifierEffects SetAttackDamageRatio(UnitModifierEffects effects, Db.UnitModifierItem item)
@@ -1953,11 +1970,6 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
             {
                 wardModifierIds.Add(new UnitModifierDefinitionId(wardId.Value));
             }
-        }
-
-        if (wardModifierIds.Count <= 0)
-        {
-            throw new InvalidDataException($"Attack '{attack.AttackId}' does not define protection wards.");
         }
 
         return wardModifierIds.ToImmutable();

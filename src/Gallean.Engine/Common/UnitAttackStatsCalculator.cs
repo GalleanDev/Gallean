@@ -195,7 +195,8 @@ internal static class UnitAttackStatsCalculator
             GetCriticalHitAccuracy(attack, abilities, effects, globals),
             GetCriticalHitDamage(Math.Min(damage, maxDamage), Math.Min(unmodifiedDamage, maxDamage), criticalHitDamagePercent, globals),
             GetDamageRatio(attack, effects),
-            1.0);
+            1.0,
+            GetWardModifierIds(attack, effects));
     }
 
     private static UnitAttackSource GetSource(UnitAttackDefinition attack, ImmutableArray<UnitModifierEffects> effects)
@@ -285,6 +286,33 @@ internal static class UnitAttackStatsCalculator
         else
         {
             return attack.DamageRatio;
+        }
+    }
+
+    private static ImmutableArray<UnitModifierDefinitionId> GetWardModifierIds(UnitAttackDefinition attack, ImmutableArray<UnitModifierEffects> effects)
+    {
+        if (attack.Type is UnitAttackType.GiveProtection)
+        {
+            ImmutableArray<UnitModifierDefinitionId>.Builder wardModifierIds = ImmutableArray.CreateBuilder<UnitModifierDefinitionId>();
+
+            wardModifierIds.AddRange(attack.WardModifierIds);
+
+            foreach (UnitModifierEffects modifierEffects in effects)
+            {
+                foreach (UnitModifierDefinitionId modifierId in modifierEffects.AttackWardModifierIds)
+                {
+                    if (!wardModifierIds.Contains(modifierId))
+                    {
+                        wardModifierIds.Add(modifierId);
+                    }
+                }
+            }
+
+            return wardModifierIds.ToImmutable();
+        }
+        else
+        {
+            return [];
         }
     }
 

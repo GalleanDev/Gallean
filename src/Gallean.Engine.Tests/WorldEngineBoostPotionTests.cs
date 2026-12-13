@@ -126,7 +126,8 @@ public sealed class WorldEngineBoostPotionTests
             CriticalHitAccuracy: 0,
             CriticalHitDamage: 0,
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
-            DamageShare: 1.0)));
+            DamageShare: 1.0,
+            WardModifierIds: [])));
     }
 
     [Test]
@@ -284,7 +285,8 @@ public sealed class WorldEngineBoostPotionTests
             CriticalHitAccuracy: 0,
             CriticalHitDamage: 0,
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
-            DamageShare: 1.0)));
+            DamageShare: 1.0,
+            WardModifierIds: [])));
     }
 
     [Test]

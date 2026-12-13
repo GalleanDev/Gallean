@@ -39,6 +39,7 @@ public sealed record UnitModifierEffects(
     bool IgnoreAttackProtection,
     bool CanBeIntimidated,
     ImmutableArray<UnitAttackStatusUnits> AttackStatusUnits,
+    ImmutableArray<UnitModifierDefinitionId> AttackWardModifierIds,
     ImmutableArray<UnitModifierChance> ModifierChances,
     int AttackChancePickPercent,
     int AttackWoundChancePickPercent,

@@ -12,7 +12,7 @@ internal sealed class GiveProtectionAttackResolver : BattleAbstractAttackResolve
         UnitAttackDefinition attack,
         UnitAttackStats attackStats)
     {
-        IReadOnlyList<BattleUnitWardModifier> modifiers = GetGrantableModifiers(context, attackerId, target, attack);
+        IReadOnlyList<BattleUnitWardModifier> modifiers = GetGrantableModifiers(context, attackerId, target, attackStats);
         int hitpointsAfter = GetHitpointsAfter(state, context, target, attackStats);
 
         if (modifiers.Count > 0 || hitpointsAfter > target.Hitpoints)
@@ -42,7 +42,7 @@ internal sealed class GiveProtectionAttackResolver : BattleAbstractAttackResolve
             events.Add(new BattleUnitHealedEvent(targetId, hitpointsAfter));
         }
 
-        foreach (BattleUnitWardModifier modifier in GetGrantableModifiers(context, attackerId, target, attack))
+        foreach (BattleUnitWardModifier modifier in GetGrantableModifiers(context, attackerId, target, attackStats))
         {
             events.Add(new BattleUnitWardGrantedEvent(targetId, modifier));
         }
@@ -54,11 +54,11 @@ internal sealed class GiveProtectionAttackResolver : BattleAbstractAttackResolve
         IEngineContext context,
         BattleUnitId attackerId,
         BattleUnit target,
-        UnitAttackDefinition attack)
+        UnitAttackStats attackStats)
     {
         if (!target.IsRetreating())
         {
-            return BattleUnitWardCalculator.GetGrantableModifiers(target, attackerId, attack, context.Definitions, context.Globals);
+            return BattleUnitWardCalculator.GetGrantableModifiers(target, attackerId, attackStats, context.Definitions, context.Globals);
         }
         else
         {

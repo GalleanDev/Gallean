@@ -186,8 +186,9 @@ internal sealed partial class BattleAiPlanner
 
         private static UtilityScore.Consideration Protectable(Context context, BattleUnit target)
         {
+            UnitAttackStats attackStats = context.EngineContext.UnitStats.GetBattleAttackStats(context.State, context.Unit.Id, context.Attack);
             IReadOnlyList<BattleUnitWardModifier> modifiers = BattleUnitWardCalculator.GetGrantableModifiers(
-                target, context.Unit.Id, context.Attack, context.EngineContext.Definitions, context.EngineContext.Globals);
+                target, context.Unit.Id, attackStats, context.EngineContext.Definitions, context.EngineContext.Globals);
 
             return UtilityScore.Of(modifiers.Count, CountCurve);
         }
