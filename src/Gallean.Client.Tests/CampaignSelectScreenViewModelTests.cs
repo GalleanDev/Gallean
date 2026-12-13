@@ -49,6 +49,7 @@ public sealed class CampaignSelectScreenViewModelTests
             "Strategy First",
             IsSkirmish: false,
             CanImportLeader: false,
+            [],
             []);
         GameScenario secondScenario = new(
             ModId: null,
@@ -63,6 +64,7 @@ public sealed class CampaignSelectScreenViewModelTests
             null,
             IsSkirmish: false,
             CanImportLeader: false,
+            [],
             []);
         GameScenario elvenScenario = new(
             ModId: null,
@@ -77,6 +79,7 @@ public sealed class CampaignSelectScreenViewModelTests
             "Erin Martel",
             IsSkirmish: false,
             CanImportLeader: false,
+            [],
             []);
         GameCampaign campaign = new(
             CustomScenarioId: null,

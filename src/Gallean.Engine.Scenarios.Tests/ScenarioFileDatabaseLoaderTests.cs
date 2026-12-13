@@ -651,4 +651,119 @@ public sealed class ScenarioFileDatabaseLoaderTests
             () => ScenarioLoader.Load(globalDb, scenarioDb, campaignDb, new ScenarioId("S200SC0000"), definitions, new GlobalVariables()),
             Throws.TypeOf<InvalidDataException>().With.Message.EqualTo("Unexpected data in site 'S200SI0004'."));
     }
+
+    [Test]
+    public void LoadEmptyCapitalStartingLeaderTest()
+    {
+        using FileStream stream = File.OpenRead(TestScenarios.GreywaterCrossingPath);
+
+        ScenarioFile file = ScenarioFileLoader.Load(stream, TestScenarios.Encoding, new Db.ScenarioId("S200SC0000"));
+        ScenarioFileTables tables = file.Tables with
+        {
+            ScenarioStacks =
+            [
+                .. file.Tables.ScenarioStacks.Where(stack => stack.StackId != new Db.Id("S200KC0001"))
+            ]
+        };
+
+        ScenarioConfiguration configuration = new([new ScenarioPlayerConfiguration(WorldRace.Undead, LordCategory.Warrior, new WorldObjectVariant(1), new UnitDefinitionId("G000UU0096"), LeaderName: "Hero")], WorldDifficulty.Hard, Leader: null);
+
+        GlobalDatabase globalDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
+        CampaignDatabase campaignDb = CampaignDatabaseLoader.Load(GameDataCommon.Path);
+        ScenarioDatabase scenarioDb = ScenarioFileDatabaseLoader.Load([tables]);
+        IGameDefinitionProvider definitions = new GameDefinitionProvider(globalDb, modId: null);
+        Scenario scenario = ScenarioLoader.Create(globalDb, scenarioDb, campaignDb, new ScenarioId("S200SC0000"), definitions, new GlobalVariables(), configuration);
+
+        Assert.That(FormatRaceLeaders(scenario.State, definitions), Is.EqualTo([
+            "S200KC0000 Dwarf G000UU0044 level 1 hp 225 xp 0 upgrades 0",
+            "S200KC0005 Dwarf G000UU0047 level 2 hp 150 xp 40 upgrades 1",
+            "S200KC0006 Undead G000UU0097 level 1 hp 90 xp 0 upgrades 0"
+        ]));
+    }
+
+    [Test]
+    public void LoadEmptyCapitalLeaderTest()
+    {
+        using FileStream stream = File.OpenRead(TestScenarios.GreywaterCrossingPath);
+
+        ScenarioFile file = ScenarioFileLoader.Load(stream, TestScenarios.Encoding, new Db.ScenarioId("S200SC0000"));
+        ScenarioFileTables tables = file.Tables with
+        {
+            ScenarioStacks =
+            [
+                .. file.Tables.ScenarioStacks.Where(stack => stack.StackId != new Db.Id("S200KC0001"))
+            ]
+        };
+
+        ScenarioLeader leader = new(
+            new WorldUnit(new WorldUnitId("Hero"), new UnitDefinitionId("G000UU0096"), Hitpoints: 150, Experience: 0, Level: 10, [], Name: null, IsTypeLocked: false),
+            LeaderEquipment.Empty,
+            WorldInventory.Empty,
+            PendingLeaderUpgrades: 0,
+            BattlesWon: 0);
+        ScenarioConfiguration configuration = new([new ScenarioPlayerConfiguration(WorldRace.Undead, LordCategory.Warrior, new WorldObjectVariant(1), null, LeaderName: "")], WorldDifficulty.Hard, leader);
+
+        GlobalDatabase globalDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
+        CampaignDatabase campaignDb = CampaignDatabaseLoader.Load(GameDataCommon.Path);
+        ScenarioDatabase scenarioDb = ScenarioFileDatabaseLoader.Load([tables]);
+        IGameDefinitionProvider definitions = new GameDefinitionProvider(globalDb, modId: null);
+        Scenario scenario = ScenarioLoader.Create(globalDb, scenarioDb, campaignDb, new ScenarioId("S200SC0000"), definitions, new GlobalVariables(), configuration);
+
+        UnitGrid<WorldUnit> expectedUnits = new UnitGrid<WorldUnit>.Builder()
+            .Place(new WorldUnit(new WorldUnitId("Unit0001"), new UnitDefinitionId("G000UU0096"), Hitpoints: 285, Experience: 0, Level: 10, [new UnitModifier(new UnitModifierDefinitionId("g000um6001"), RemainingTurns: null) { Source = UnitModifierSource.Fortification }], Name: null, IsTypeLocked: false), GridPosition.FrontCenter, false)
+            .Build();
+
+        Assert.That(FormatRaceLeaders(scenario.State, definitions), Is.EqualTo([
+            "S200KC0000 Dwarf G000UU0044 level 3 hp 255 xp 0 upgrades 2",
+            "S200KC0005 Dwarf G000UU0047 level 2 hp 150 xp 40 upgrades 1",
+            "S200KC0006 Undead G000UU0097 level 1 hp 90 xp 0 upgrades 0",
+            "Stack0001 Undead G000UU0096 level 10 hp 285 xp 0 upgrades 0"
+        ]));
+        Assert.That(scenario.State.Stacks[new WorldStackId("Stack0001")], Is.EqualTo(new WorldStack(
+            new WorldStackId("Stack0001"),
+            new WorldPlayerId(3),
+            new WorldPosition(45, 45),
+            WorldStackDirection.South,
+            expectedUnits,
+            MovementPoints: 29,
+            WorldInventory.Empty,
+            LeaderEquipment.Empty,
+            new WorldSubraceId("S200SR0002"),
+            AiPriority: 3,
+            AiIgnore: false,
+            Concealed: false,
+            WorldStackOrder.Normal.Instance,
+            ExpirationTurn: null,
+            PendingLeaderUpgrades: 0,
+            BattlesWon: 0,
+            SourceTemplateId: null)));
+    }
+
+    [Test]
+    public void EnumerateEmptyCapitalTest()
+    {
+        using FileStream stream = File.OpenRead(TestScenarios.GreywaterCrossingPath);
+
+        ScenarioFile file = ScenarioFileLoader.Load(stream, TestScenarios.Encoding, new Db.ScenarioId("S200SC0000"));
+        ScenarioFileTables tables = file.Tables with
+        {
+            ScenarioStacks =
+            [
+                .. file.Tables.ScenarioStacks.Where(stack => stack.StackId != new Db.Id("S200KC0001"))
+            ],
+            ScenarioFortifications =
+            [
+                .. file.Tables.ScenarioFortifications.Select(fortification => fortification.Stack == new Db.Id("S200KC0001") ? fortification with { Stack = null } : fortification)
+            ]
+        };
+
+        GlobalDatabase globalDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
+        CampaignDatabase campaignDb = CampaignDatabaseLoader.Load(GameDataCommon.Path);
+        ScenarioDatabase scenarioDb = ScenarioFileDatabaseLoader.Load([tables]);
+        IReadOnlyList<ScenarioCampaign> campaigns = ScenarioLoader.EnumerateCampaigns(globalDb, scenarioDb, campaignDb);
+
+        ScenarioCampaign campaign = campaigns[0];
+
+        Assert.That(campaign.Scenarios.Select(scenario => scenario.EmptyCapitalRaces), Is.EqualTo(new[] { new[] { WorldRace.Undead } }));
+    }
 }

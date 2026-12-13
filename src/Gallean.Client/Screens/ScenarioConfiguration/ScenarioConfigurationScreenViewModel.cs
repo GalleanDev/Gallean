@@ -60,7 +60,16 @@ internal sealed partial class ScenarioConfigurationScreenViewModel : AbstractScr
         PlayerCaption = FormatPlayerCaption(raceName.Text, playerIndex, humanRaces.Length);
         IsLastPlayer = playerIndex == humanRaces.Length - 1;
         CanImportLeader = scenario.CanImportLeader && humanRaces.Length == 1;
-        Leaders = BuildLeaders(texts, definitions, race, scenario.SuggestedLevel);
+
+        if (scenario.EmptyCapitalRaces.Contains(race))
+        {
+            Leaders = [];
+        }
+        else
+        {
+            Leaders = BuildLeaders(texts, definitions, race, scenario.SuggestedLevel);
+        }
+
         SelectedLordCategory = player.LordCategory;
         SelectedLeader = Leaders.Count > 0 ? Leaders[0] : null;
         SelectedDifficulty = configuration.Difficulty;

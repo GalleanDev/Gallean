@@ -86,7 +86,8 @@ internal sealed class GameLoader(IRandomProvider random, string gameDataPath, Mo
             GetOptionalText(texts, scenario.InfoTexts.Creator),
             campaign.IsSkirmish,
             campaign.CanImportLeader,
-            scenario.PlayableRaces);
+            scenario.PlayableRaces,
+            scenario.EmptyCapitalRaces);
     }
 
     private static string? GetOptionalText(IGameTextProvider texts, ScenarioTextId? id)

@@ -16,4 +16,5 @@ internal sealed record GameScenario(
     string? Creator,
     bool IsSkirmish,
     bool CanImportLeader,
-    IReadOnlyList<ScenarioRace> PlayableRaces);
+    IReadOnlyList<ScenarioRace> PlayableRaces,
+    IReadOnlyList<WorldRace> EmptyCapitalRaces);

@@ -213,7 +213,7 @@ public sealed class ScenarioCampaignTests
             Assert.That(campaign.PlayRace, Is.EqualTo(new ScenarioRace(WorldRace.Human, new GlobalTextId("X000TG0000"))));
             Assert.That(campaign.IsSkirmish, Is.False);
             Assert.That(campaign.CanImportLeader, Is.False);
-            Assert.That(campaign.Scenarios.Select(scenario => scenario with { PlayableRaces = [] }), Is.EqualTo([
+            Assert.That(campaign.Scenarios.Select(scenario => scenario with { PlayableRaces = [], EmptyCapitalRaces = [] }), Is.EqualTo([
                 new ScenarioMetadata(
                     new ScenarioId("S107SC0000"),
                     new ScenarioInfoTexts(
@@ -228,7 +228,8 @@ public sealed class ScenarioCampaignTests
                     48,
                     5,
                     WorldDifficulty.Easy,
-                    PlayableRaces: []),
+                    PlayableRaces: [],
+                    EmptyCapitalRaces: []),
                 new ScenarioMetadata(
                     new ScenarioId("S108SC0000"),
                     new ScenarioInfoTexts(
@@ -243,7 +244,8 @@ public sealed class ScenarioCampaignTests
                     72,
                     7,
                     WorldDifficulty.Easy,
-                    PlayableRaces: []),
+                    PlayableRaces: [],
+                    EmptyCapitalRaces: []),
                 new ScenarioMetadata(
                     new ScenarioId("S095SC0000"),
                     new ScenarioInfoTexts(
@@ -258,7 +260,8 @@ public sealed class ScenarioCampaignTests
                     48,
                     4,
                     WorldDifficulty.Easy,
-                    PlayableRaces: []),
+                    PlayableRaces: [],
+                    EmptyCapitalRaces: []),
                 new ScenarioMetadata(
                     new ScenarioId("S096SC0000"),
                     new ScenarioInfoTexts(
@@ -273,7 +276,8 @@ public sealed class ScenarioCampaignTests
                     72,
                     8,
                     WorldDifficulty.Easy,
-                    PlayableRaces: []),
+                    PlayableRaces: [],
+                    EmptyCapitalRaces: []),
                 new ScenarioMetadata(
                     new ScenarioId("S097SC0000"),
                     new ScenarioInfoTexts(
@@ -288,7 +292,8 @@ public sealed class ScenarioCampaignTests
                     72,
                     8,
                     WorldDifficulty.Easy,
-                    PlayableRaces: []),
+                    PlayableRaces: [],
+                    EmptyCapitalRaces: []),
                 new ScenarioMetadata(
                     new ScenarioId("S098SC0000"),
                     new ScenarioInfoTexts(
@@ -303,7 +308,8 @@ public sealed class ScenarioCampaignTests
                     72,
                     8,
                     WorldDifficulty.Easy,
-                    PlayableRaces: []),
+                    PlayableRaces: [],
+                    EmptyCapitalRaces: []),
                 new ScenarioMetadata(
                     new ScenarioId("S099SC0000"),
                     new ScenarioInfoTexts(
@@ -318,7 +324,8 @@ public sealed class ScenarioCampaignTests
                     96,
                     13,
                     WorldDifficulty.Easy,
-                    PlayableRaces: [])
+                    PlayableRaces: [],
+                    EmptyCapitalRaces: [])
             ]));
         }
     }
@@ -330,7 +337,7 @@ public sealed class ScenarioCampaignTests
 
         ScenarioCampaign campaign = campaigns[5];
 
-        Assert.That(campaign.Scenarios.Select(scenario => scenario with { PlayableRaces = [] }), Is.EqualTo([
+        Assert.That(campaign.Scenarios.Select(scenario => scenario with { PlayableRaces = [], EmptyCapitalRaces = [] }), Is.EqualTo([
             new ScenarioMetadata(
                 new ScenarioId("S135SC0000"),
                 new ScenarioInfoTexts(
@@ -345,7 +352,8 @@ public sealed class ScenarioCampaignTests
                 48,
                 3,
                 WorldDifficulty.Average,
-                PlayableRaces: []),
+                PlayableRaces: [],
+                EmptyCapitalRaces: []),
             new ScenarioMetadata(
                 new ScenarioId("S136SC0000"),
                 new ScenarioInfoTexts(
@@ -360,7 +368,8 @@ public sealed class ScenarioCampaignTests
                 48,
                 4,
                 WorldDifficulty.Average,
-                PlayableRaces: []),
+                PlayableRaces: [],
+                EmptyCapitalRaces: []),
             new ScenarioMetadata(
                 new ScenarioId("S137SC0000"),
                 new ScenarioInfoTexts(
@@ -375,7 +384,8 @@ public sealed class ScenarioCampaignTests
                 48,
                 1,
                 WorldDifficulty.Average,
-                PlayableRaces: []),
+                PlayableRaces: [],
+                EmptyCapitalRaces: []),
             new ScenarioMetadata(
                 new ScenarioId("S138SC0000"),
                 new ScenarioInfoTexts(
@@ -390,7 +400,8 @@ public sealed class ScenarioCampaignTests
                 72,
                 10,
                 WorldDifficulty.Average,
-                PlayableRaces: []),
+                PlayableRaces: [],
+                EmptyCapitalRaces: []),
             new ScenarioMetadata(
                 new ScenarioId("S139SC0000"),
                 new ScenarioInfoTexts(
@@ -405,7 +416,8 @@ public sealed class ScenarioCampaignTests
                 72,
                 8,
                 WorldDifficulty.Average,
-                PlayableRaces: []),
+                PlayableRaces: [],
+                EmptyCapitalRaces: []),
             new ScenarioMetadata(
                 new ScenarioId("S140SC0000"),
                 new ScenarioInfoTexts(
@@ -420,7 +432,8 @@ public sealed class ScenarioCampaignTests
                 48,
                 3,
                 WorldDifficulty.Average,
-                PlayableRaces: []),
+                PlayableRaces: [],
+                EmptyCapitalRaces: []),
             new ScenarioMetadata(
                 new ScenarioId("S141SC0000"),
                 new ScenarioInfoTexts(
@@ -435,7 +448,8 @@ public sealed class ScenarioCampaignTests
                 96,
                 12,
                 WorldDifficulty.Average,
-                PlayableRaces: []),
+                PlayableRaces: [],
+                EmptyCapitalRaces: []),
             new ScenarioMetadata(
                 new ScenarioId("S142SC0000"),
                 new ScenarioInfoTexts(
@@ -450,7 +464,8 @@ public sealed class ScenarioCampaignTests
                 120,
                 12,
                 WorldDifficulty.Average,
-                PlayableRaces: [])
+                PlayableRaces: [],
+                EmptyCapitalRaces: [])
         ]));
     }
 }

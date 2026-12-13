@@ -7,4 +7,5 @@ public sealed record ScenarioMetadata(
     int MapSize,
     int CityCount,
     WorldDifficulty Difficulty,
-    IReadOnlyList<ScenarioRace> PlayableRaces);
+    IReadOnlyList<ScenarioRace> PlayableRaces,
+    IReadOnlyList<WorldRace> EmptyCapitalRaces);

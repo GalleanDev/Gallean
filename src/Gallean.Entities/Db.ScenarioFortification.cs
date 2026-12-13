@@ -4,7 +4,7 @@ namespace Gallean.Entities;
 
 public static partial class Db
 {
-    [ScenarioDataFile("SFort.json", PerScenario = true)]
+    [ScenarioDataFile("SFort.json", PerScenario = true, Index = true)]
     public record ScenarioFortification(
         [property: ScenarioKey, JsonPropertyName("NO_SCEN")] ScenarioId ScenarioId,
         [property: DataKey, JsonPropertyName("CITY_ID")] Id CityId,
