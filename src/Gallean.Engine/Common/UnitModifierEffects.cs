@@ -42,6 +42,7 @@ public sealed record UnitModifierEffects(
     ImmutableArray<UnitAttackStatusUnits> AttackStatusUnits,
     ImmutableArray<UnitModifierDefinitionId> AttackWardModifierIds,
     ImmutableArray<UnitModifierChance> ModifierChances,
+    ImmutableArray<UnitModifierDefinitionId> PickModifierIds,
     int AttackChancePickPercent,
     int AttackWoundChancePickPercent,
     int SummonLevelBonus,

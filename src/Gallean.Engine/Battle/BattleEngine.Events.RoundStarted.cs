@@ -10,6 +10,7 @@ internal partial class BattleEngine
 
             state = state.WithUnit(unit with
             {
+                Modifiers = unit.Modifiers.RemoveAll(modifier => modifier.Source is UnitModifierSource.Pick),
                 StatusEffects = unit.StatusEffects.RemoveAll(effect => !IsRetained(effect, ev.Round.Type))
             });
         }

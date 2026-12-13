@@ -424,9 +424,27 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
 
         ImmutableArray<UnitWorldModifier>.Builder worldModifiers = ImmutableArray.CreateBuilder<UnitWorldModifier>();
 
-        foreach (Db.UnitWorldModifier entry in globalDb.UnitWorldModifiersByBelongsToId[globalModifierId])
+        IEnumerable<Db.UnitWorldModifier> worldEntries = globalDb.UnitWorldModifiersByBelongsToId[globalModifierId];
+        int pickCount = 0;
+
+        foreach (Db.UnitWorldModifier entry in worldEntries)
         {
-            worldModifiers.Add(CreateUnitWorldModifier(globalDb, entry));
+            if (entry.Type is Db.UnitWorldModifierConditionType.Pick)
+            {
+                pickCount++;
+            }
+        }
+
+        int pickIndex = 0;
+
+        foreach (Db.UnitWorldModifier entry in worldEntries)
+        {
+            worldModifiers.Add(CreateUnitWorldModifier(globalDb, entry, pickIndex, pickCount));
+
+            if (entry.Type is Db.UnitWorldModifierConditionType.Pick)
+            {
+                pickIndex++;
+            }
         }
 
         return new UnitModifierDefinition(
@@ -438,7 +456,11 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
             worldModifiers.ToImmutable());
     }
 
-    private static UnitWorldModifier CreateUnitWorldModifier(GlobalDatabase globalDb, Db.UnitWorldModifier worldModifier)
+    private static UnitWorldModifier CreateUnitWorldModifier(
+        GlobalDatabase globalDb,
+        Db.UnitWorldModifier worldModifier,
+        int pickIndex,
+        int pickCount)
     {
         if (!globalDb.UnitModifiers.ContainsKey(worldModifier.ModifierId))
         {
@@ -463,7 +485,8 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
             Db.UnitWorldModifierConditionType.EquipmentOccupied => new UnitWorldModifierCondition.EquipmentOccupied(
                 ConvertLeaderEquipmentSlot(RequiredField(worldModifier.Slot))),
             Db.UnitWorldModifierConditionType.EquipmentEmpty => new UnitWorldModifierCondition.EquipmentEmpty(
-                ConvertLeaderEquipmentSlot(RequiredField(worldModifier.Slot)))
+                ConvertLeaderEquipmentSlot(RequiredField(worldModifier.Slot))),
+            Db.UnitWorldModifierConditionType.Pick => new UnitWorldModifierCondition.Pick(pickIndex, pickCount)
         };
 
         return new UnitWorldModifier(condition, new UnitModifierDefinitionId(worldModifier.ModifierId));
@@ -680,6 +703,7 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
             Db.UnitModifierItemType.AttackLevel => true,
             Db.UnitModifierItemType.ModifierChance => true,
             Db.UnitModifierItemType.AttackWard => true,
+            Db.UnitModifierItemType.ModifierPick => true,
             Db.UnitModifierItemType.AttackClass => true,
             Db.UnitModifierItemType.AttackRemoval => true,
             Db.UnitModifierItemType.AttackTwice => true,
@@ -741,6 +765,7 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
             Db.UnitModifierItemType.AttackLevel => true,
             Db.UnitModifierItemType.ModifierChance => false,
             Db.UnitModifierItemType.AttackWard => false,
+            Db.UnitModifierItemType.ModifierPick => false,
             Db.UnitModifierItemType.AttackClass => true,
             Db.UnitModifierItemType.AttackRemoval => true,
             Db.UnitModifierItemType.AttackTwice => false,
@@ -802,6 +827,7 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
             Db.UnitModifierItemType.AttackLevel => false,
             Db.UnitModifierItemType.ModifierChance => false,
             Db.UnitModifierItemType.AttackWard => false,
+            Db.UnitModifierItemType.ModifierPick => false,
             Db.UnitModifierItemType.AttackClass => false,
             Db.UnitModifierItemType.AttackRemoval => false,
             Db.UnitModifierItemType.AttackTwice => false,
@@ -929,6 +955,7 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
             AttackStatusUnits: [],
             AttackWardModifierIds: [],
             ModifierChances: [],
+            PickModifierIds: [],
             AttackChancePickPercent: 0,
             AttackWoundChancePickPercent: 0,
             SummonLevelBonus: 0,
@@ -988,6 +1015,7 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
                 Db.UnitModifierItemType.AttackStatusUnits => AddAttackStatusUnits(effects, item),
                 Db.UnitModifierItemType.ModifierChance => AddModifierChance(effects, item),
                 Db.UnitModifierItemType.AttackWard => AddAttackWard(effects, item),
+                Db.UnitModifierItemType.ModifierPick => AddModifierPick(effects, item),
                 Db.UnitModifierItemType.AttackClass => SetAttackType(effects, item),
                 Db.UnitModifierItemType.AttackChancePick => effects with { AttackChancePickPercent = effects.AttackChancePickPercent + GetWholePercent(item) },
                 Db.UnitModifierItemType.AttackWoundChancePick => effects with { AttackWoundChancePickPercent = effects.AttackWoundChancePickPercent + GetWholePercent(item) },
@@ -1210,6 +1238,18 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
             UnitModifierDefinitionId modifierId = new(item.ModifierId.Value);
 
             return effects with { AttackWardModifierIds = effects.AttackWardModifierIds.Add(modifierId) };
+        }
+
+        static UnitModifierEffects AddModifierPick(UnitModifierEffects effects, Db.UnitModifierItem item)
+        {
+            if (item.ModifierId is null)
+            {
+                throw new InvalidDataException("Unit modifier pick is missing.");
+            }
+
+            UnitModifierDefinitionId modifierId = new(item.ModifierId.Value);
+
+            return effects with { PickModifierIds = effects.PickModifierIds.Add(modifierId) };
         }
 
         static UnitModifierEffects SetAttackDamageRatio(UnitModifierEffects effects, Db.UnitModifierItem item)

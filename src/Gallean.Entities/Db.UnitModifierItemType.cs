@@ -57,6 +57,7 @@ public static partial class Db
         AttackLevel = 51,
         ModifierChance = 52,
         AttackWard = 53,
-        AttackClass = 54
+        AttackClass = 54,
+        ModifierPick = 55
     }
 }

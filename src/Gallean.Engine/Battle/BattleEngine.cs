@@ -15,6 +15,7 @@ internal sealed partial class BattleEngine(
         [
             new AttackRule(context),
             new KillRule(context),
+            new RoundStartRule(context),
             new TurnStartRule(context),
             new EffectExpirationRule(context),
             new ExperienceRule(context),

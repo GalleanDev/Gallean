@@ -19,4 +19,6 @@ public closed record UnitWorldModifierCondition
     public sealed record EquipmentOccupied(LeaderEquipmentSlot Slot) : UnitWorldModifierCondition;
 
     public sealed record EquipmentEmpty(LeaderEquipmentSlot Slot) : UnitWorldModifierCondition;
+
+    public sealed record Pick(int Index, int Count) : UnitWorldModifierCondition;
 }

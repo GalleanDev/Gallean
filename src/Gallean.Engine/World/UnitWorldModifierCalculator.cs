@@ -1,9 +1,12 @@
 using System.Collections.Immutable;
+using System.Globalization;
 
 namespace Gallean.Engine;
 
 internal static class UnitWorldModifierCalculator
 {
+    private const int IdNumberLength = 4;
+
     public static WorldState UpdateUnitModifiers(WorldState state, IGameDefinitionProvider definitions)
     {
         WorldPlan plan = WorldPlan.For(state);
@@ -60,7 +63,7 @@ internal static class UnitWorldModifierCalculator
 
                     foreach (UnitWorldModifier worldModifier in definition.WorldModifiers)
                     {
-                        int count = GetCount(worldModifier.Condition, position, ownerId, cell, fortification, footprint, equipment, units, state, definitions);
+                        int count = GetCount(worldModifier.Condition, unit, position, ownerId, cell, fortification, footprint, equipment, units, state, definitions);
 
                         for (int index = 0; index < count; index++)
                         {
@@ -81,6 +84,7 @@ internal static class UnitWorldModifierCalculator
 
     private static int GetCount(
         UnitWorldModifierCondition condition,
+        WorldUnit unit,
         GridPosition position,
         WorldPlayerId? ownerId,
         WorldMapCell? cell,
@@ -101,7 +105,8 @@ internal static class UnitWorldModifierCalculator
             UnitWorldModifierCondition.Nearby nearby => CountNearbyModifiers(nearby, ownerId, footprint, state),
             UnitWorldModifierCondition.EquipmentItem value => Count(HasEquipmentItem(equipment, value)),
             UnitWorldModifierCondition.EquipmentOccupied value => Count(equipment[value.Slot] is not null),
-            UnitWorldModifierCondition.EquipmentEmpty value => Count(equipment[value.Slot] is null && CanUseEquipment(units, value.Slot, definitions))
+            UnitWorldModifierCondition.EquipmentEmpty value => Count(equipment[value.Slot] is null && CanUseEquipment(units, value.Slot, definitions)),
+            UnitWorldModifierCondition.Pick value => Count(GetIdNumber(unit.Id) % value.Count == value.Index)
         };
 
         static int Count(bool value)
@@ -114,6 +119,26 @@ internal static class UnitWorldModifierCalculator
             {
                 return 0;
             }
+        }
+    }
+
+    private static int GetIdNumber(WorldUnitId id)
+    {
+        string value = id.Value;
+        int start = value.Length;
+
+        while (start > 0 && value.Length - start < IdNumberLength && char.IsAsciiHexDigit(value[start - 1]))
+        {
+            start--;
+        }
+
+        if (start < value.Length)
+        {
+            return int.Parse(value.AsSpan(start), NumberStyles.HexNumber, CultureInfo.InvariantCulture);
+        }
+        else
+        {
+            return 0;
         }
     }
 

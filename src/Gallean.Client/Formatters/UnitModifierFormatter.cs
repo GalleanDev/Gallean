@@ -165,6 +165,11 @@ internal static class UnitModifierFormatter
             yield return Tr("{0}% chance each turn of an extra effect", $"{modifierChance.Percent:+0;-0}");
         }
 
+        if (!modifier.Effects.PickModifierIds.IsEmpty)
+        {
+            yield return Tr("One of several extra effects each round");
+        }
+
         if (modifier.Effects.AttackChancePickPercent != 0)
         {
             yield return Tr("{0}% chance of a random extra target", $"{modifier.Effects.AttackChancePickPercent:+0;-0}");

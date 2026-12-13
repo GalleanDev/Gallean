@@ -270,6 +270,7 @@ internal static class UnitPermanentModifierBuilder
                 AttackStatusUnits = [],
                 AttackWardModifierIds = [],
                 ModifierChances = [],
+                PickModifierIds = [],
                 AttackChancePickPercent = 0,
                 AttackWoundChancePickPercent = 0,
                 SummonLevelBonus = 0,
@@ -349,7 +350,8 @@ internal static class UnitPermanentModifierBuilder
             UnitModifierSource.Group => Tr("From the party"),
             UnitModifierSource.World => Tr("Conditional"),
             UnitModifierSource.WeakenSpell => Tr("Spell"),
-            UnitModifierSource.Chance => Tr("Until the end of its turn in battle")
+            UnitModifierSource.Chance => Tr("Until the end of its turn in battle"),
+            UnitModifierSource.Pick => Tr("Until the end of the round in battle")
         };
     }
 }

@@ -288,6 +288,7 @@ public sealed class MageTabViewModelTests
                 AttackStatusUnits: [],
                 AttackWardModifierIds: [],
                 ModifierChances: [],
+                PickModifierIds: [],
                 AttackChancePickPercent: 0,
                 AttackWoundChancePickPercent: 0,
                 SummonLevelBonus: 0,

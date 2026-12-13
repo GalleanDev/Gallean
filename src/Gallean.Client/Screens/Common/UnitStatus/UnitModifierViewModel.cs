@@ -80,7 +80,8 @@ internal sealed record UnitModifierViewModel(string Effects, TextSpans? Duration
             UnitModifierSource.Group => UnitModifierCategory.Magic,
             UnitModifierSource.World => UnitModifierCategory.Magic,
             UnitModifierSource.WeakenSpell => UnitModifierCategory.Magic,
-            UnitModifierSource.Chance => UnitModifierCategory.Magic
+            UnitModifierSource.Chance => UnitModifierCategory.Magic,
+            UnitModifierSource.Pick => UnitModifierCategory.Magic
         };
     }
 

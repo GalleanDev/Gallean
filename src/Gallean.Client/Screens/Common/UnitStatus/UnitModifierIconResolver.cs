@@ -105,6 +105,7 @@ internal static class UnitModifierIconResolver
         }
         else if (!modifier.Effects.AttackStatusUnits.IsEmpty ||
                  !modifier.Effects.ModifierChances.IsEmpty ||
+                 !modifier.Effects.PickModifierIds.IsEmpty ||
                  modifier.Effects.AttackChancePickPercent != 0 ||
                  modifier.Effects.AttackWoundChancePickPercent != 0)
         {

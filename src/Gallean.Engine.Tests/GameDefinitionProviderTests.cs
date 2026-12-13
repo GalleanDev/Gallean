@@ -513,6 +513,7 @@ public sealed class GameDefinitionProviderTests
                 AttackStatusUnits: [],
                 AttackWardModifierIds: [],
                 ModifierChances: [],
+                PickModifierIds: [],
                 AttackChancePickPercent: 0,
                 AttackWoundChancePickPercent: 0,
                 SummonLevelBonus: 0,
@@ -573,6 +574,7 @@ public sealed class GameDefinitionProviderTests
                 AttackStatusUnits: [],
                 AttackWardModifierIds: [],
                 ModifierChances: [],
+                PickModifierIds: [],
                 AttackChancePickPercent: 0,
                 AttackWoundChancePickPercent: 0,
                 SummonLevelBonus: 0,
@@ -633,6 +635,7 @@ public sealed class GameDefinitionProviderTests
                 AttackStatusUnits: [],
                 AttackWardModifierIds: [],
                 ModifierChances: [],
+                PickModifierIds: [],
                 AttackChancePickPercent: 0,
                 AttackWoundChancePickPercent: 0,
                 SummonLevelBonus: 0,
@@ -699,6 +702,7 @@ public sealed class GameDefinitionProviderTests
                 AttackStatusUnits: [],
                 AttackWardModifierIds: [],
                 ModifierChances: [],
+                PickModifierIds: [],
                 AttackChancePickPercent: 0,
                 AttackWoundChancePickPercent: 0,
                 SummonLevelBonus: 0,
@@ -759,6 +763,7 @@ public sealed class GameDefinitionProviderTests
                 AttackStatusUnits: [],
                 AttackWardModifierIds: [],
                 ModifierChances: [],
+                PickModifierIds: [],
                 AttackChancePickPercent: 0,
                 AttackWoundChancePickPercent: 0,
                 SummonLevelBonus: 0,
@@ -819,6 +824,7 @@ public sealed class GameDefinitionProviderTests
                 AttackStatusUnits: [],
                 AttackWardModifierIds: [],
                 ModifierChances: [],
+                PickModifierIds: [],
                 AttackChancePickPercent: 0,
                 AttackWoundChancePickPercent: 0,
                 SummonLevelBonus: 0,
@@ -879,6 +885,7 @@ public sealed class GameDefinitionProviderTests
                 AttackStatusUnits: [],
                 AttackWardModifierIds: [],
                 ModifierChances: [],
+                PickModifierIds: [],
                 AttackChancePickPercent: 0,
                 AttackWoundChancePickPercent: 0,
                 SummonLevelBonus: 0,
@@ -939,6 +946,7 @@ public sealed class GameDefinitionProviderTests
                 AttackStatusUnits: [],
                 AttackWardModifierIds: [],
                 ModifierChances: [],
+                PickModifierIds: [],
                 AttackChancePickPercent: 0,
                 AttackWoundChancePickPercent: 0,
                 SummonLevelBonus: 0,
@@ -999,6 +1007,7 @@ public sealed class GameDefinitionProviderTests
                 AttackStatusUnits: [],
                 AttackWardModifierIds: [],
                 ModifierChances: [],
+                PickModifierIds: [],
                 AttackChancePickPercent: 0,
                 AttackWoundChancePickPercent: 0,
                 SummonLevelBonus: 0,
@@ -1059,6 +1068,7 @@ public sealed class GameDefinitionProviderTests
                 AttackStatusUnits: [],
                 AttackWardModifierIds: [],
                 ModifierChances: [],
+                PickModifierIds: [],
                 AttackChancePickPercent: 0,
                 AttackWoundChancePickPercent: 0,
                 SummonLevelBonus: 0,
@@ -1119,6 +1129,7 @@ public sealed class GameDefinitionProviderTests
                 AttackStatusUnits: [],
                 AttackWardModifierIds: [],
                 ModifierChances: [],
+                PickModifierIds: [],
                 AttackChancePickPercent: 0,
                 AttackWoundChancePickPercent: 0,
                 SummonLevelBonus: 0,
@@ -1179,6 +1190,7 @@ public sealed class GameDefinitionProviderTests
                 AttackStatusUnits: [],
                 AttackWardModifierIds: [],
                 ModifierChances: [],
+                PickModifierIds: [],
                 AttackChancePickPercent: 0,
                 AttackWoundChancePickPercent: 0,
                 SummonLevelBonus: 0,
@@ -1239,6 +1251,7 @@ public sealed class GameDefinitionProviderTests
                 AttackStatusUnits: [],
                 AttackWardModifierIds: [],
                 ModifierChances: [],
+                PickModifierIds: [],
                 AttackChancePickPercent: 0,
                 AttackWoundChancePickPercent: 0,
                 SummonLevelBonus: 0,
@@ -1299,6 +1312,7 @@ public sealed class GameDefinitionProviderTests
                 AttackStatusUnits: [],
                 AttackWardModifierIds: [],
                 ModifierChances: [],
+                PickModifierIds: [],
                 AttackChancePickPercent: 0,
                 AttackWoundChancePickPercent: 0,
                 SummonLevelBonus: 0,
@@ -1365,6 +1379,7 @@ public sealed class GameDefinitionProviderTests
                 AttackStatusUnits: [],
                 AttackWardModifierIds: [],
                 ModifierChances: [],
+                PickModifierIds: [],
                 AttackChancePickPercent: 0,
                 AttackWoundChancePickPercent: 0,
                 SummonLevelBonus: 0,
@@ -1431,6 +1446,7 @@ public sealed class GameDefinitionProviderTests
                 AttackStatusUnits: [],
                 AttackWardModifierIds: [],
                 ModifierChances: [],
+                PickModifierIds: [],
                 AttackChancePickPercent: 0,
                 AttackWoundChancePickPercent: 0,
                 SummonLevelBonus: 0,
@@ -1497,6 +1513,7 @@ public sealed class GameDefinitionProviderTests
                 AttackStatusUnits: [],
                 AttackWardModifierIds: [],
                 ModifierChances: [],
+                PickModifierIds: [],
                 AttackChancePickPercent: 0,
                 AttackWoundChancePickPercent: 0,
                 SummonLevelBonus: 0,
@@ -1557,6 +1574,7 @@ public sealed class GameDefinitionProviderTests
                 AttackStatusUnits: [],
                 AttackWardModifierIds: [],
                 ModifierChances: [],
+                PickModifierIds: [],
                 AttackChancePickPercent: 0,
                 AttackWoundChancePickPercent: 0,
                 SummonLevelBonus: 0,
@@ -1617,6 +1635,7 @@ public sealed class GameDefinitionProviderTests
                 AttackStatusUnits: [],
                 AttackWardModifierIds: [],
                 ModifierChances: [],
+                PickModifierIds: [],
                 AttackChancePickPercent: 0,
                 AttackWoundChancePickPercent: 0,
                 SummonLevelBonus: 0,
@@ -2290,6 +2309,7 @@ public sealed class GameDefinitionProviderTests
                 AttackStatusUnits: [],
                 AttackWardModifierIds: [],
                 ModifierChances: [],
+                PickModifierIds: [],
                 AttackChancePickPercent: 0,
                 AttackWoundChancePickPercent: 0,
                 SummonLevelBonus: 0,
@@ -3172,6 +3192,7 @@ public sealed class GameDefinitionProviderTests
                 AttackStatusUnits: [],
                 AttackWardModifierIds: [],
                 ModifierChances: [],
+                PickModifierIds: [],
                 AttackChancePickPercent: 100,
                 AttackWoundChancePickPercent: 3,
                 SummonLevelBonus: 2,
@@ -3225,6 +3246,7 @@ public sealed class GameDefinitionProviderTests
                 AttackStatusUnits: [],
                 AttackWardModifierIds: [],
                 ModifierChances: [],
+                PickModifierIds: [],
                 AttackChancePickPercent: 0,
                 AttackWoundChancePickPercent: 0,
                 SummonLevelBonus: 0,
@@ -3282,6 +3304,7 @@ public sealed class GameDefinitionProviderTests
                 AttackStatusUnits: [],
                 AttackWardModifierIds: [],
                 ModifierChances: [],
+                PickModifierIds: [],
                 AttackChancePickPercent: 0,
                 AttackWoundChancePickPercent: 0,
                 SummonLevelBonus: 0,
@@ -3899,10 +3922,12 @@ public sealed class GameDefinitionProviderTests
             new Db.UnitWorldModifier(new Db.Id("g000um0001"), Db.UnitWorldModifierConditionType.Ground, new Db.Id("g000um0005"), Ground: Db.GroundType.Water),
             new Db.UnitWorldModifier(new Db.Id("g000um0001"), Db.UnitWorldModifierConditionType.Fortification, new Db.Id("g000um0005")),
             new Db.UnitWorldModifier(new Db.Id("g000um0001"), Db.UnitWorldModifierConditionType.Position, new Db.Id("g000um0005"), Position: 3),
+            new Db.UnitWorldModifier(new Db.Id("g000um0001"), Db.UnitWorldModifierConditionType.Pick, new Db.Id("g000um0003")),
             new Db.UnitWorldModifier(new Db.Id("g000um0001"), Db.UnitWorldModifierConditionType.Nearby, new Db.Id("g000um0005"), NearbyModifierId: new Db.Id("g000um0002"), Radius: 4, IsHostile: true),
             new Db.UnitWorldModifier(new Db.Id("g000um0001"), Db.UnitWorldModifierConditionType.EquipmentOccupied, new Db.Id("g000um0005"), Slot: Db.LeaderEquipmentSlotType.Banner),
             new Db.UnitWorldModifier(new Db.Id("g000um0001"), Db.UnitWorldModifierConditionType.EquipmentItem, new Db.Id("g000um0005"), Slot: Db.LeaderEquipmentSlotType.Artifact2, ItemId: new Db.Id("g000ig2001")),
-            new Db.UnitWorldModifier(new Db.Id("g000um0001"), Db.UnitWorldModifierConditionType.EquipmentEmpty, new Db.Id("g000um0005"), Slot: Db.LeaderEquipmentSlotType.Boots)
+            new Db.UnitWorldModifier(new Db.Id("g000um0001"), Db.UnitWorldModifierConditionType.EquipmentEmpty, new Db.Id("g000um0005"), Slot: Db.LeaderEquipmentSlotType.Boots),
+            new Db.UnitWorldModifier(new Db.Id("g000um0001"), Db.UnitWorldModifierConditionType.Pick, new Db.Id("g000um0005"))
         ];
 
         GlobalDatabase globalDb = commonDb with
@@ -3923,10 +3948,12 @@ public sealed class GameDefinitionProviderTests
             new UnitWorldModifier(new UnitWorldModifierCondition.Terrain(WorldMapTerrain.Water), new UnitModifierDefinitionId("g000um0005")),
             new UnitWorldModifier(new UnitWorldModifierCondition.Fortification(), new UnitModifierDefinitionId("g000um0005")),
             new UnitWorldModifier(new UnitWorldModifierCondition.Position(GridPosition.BackCenter), new UnitModifierDefinitionId("g000um0005")),
+            new UnitWorldModifier(new UnitWorldModifierCondition.Pick(0, 2), new UnitModifierDefinitionId("g000um0003")),
             new UnitWorldModifier(new UnitWorldModifierCondition.Nearby(new UnitModifierDefinitionId("g000um0002"), 4, true), new UnitModifierDefinitionId("g000um0005")),
             new UnitWorldModifier(new UnitWorldModifierCondition.EquipmentOccupied(LeaderEquipmentSlot.Banner), new UnitModifierDefinitionId("g000um0005")),
             new UnitWorldModifier(new UnitWorldModifierCondition.EquipmentItem(LeaderEquipmentSlot.Artifact2, new ItemDefinitionId("g000ig2001")), new UnitModifierDefinitionId("g000um0005")),
-            new UnitWorldModifier(new UnitWorldModifierCondition.EquipmentEmpty(LeaderEquipmentSlot.Boots), new UnitModifierDefinitionId("g000um0005"))
+            new UnitWorldModifier(new UnitWorldModifierCondition.EquipmentEmpty(LeaderEquipmentSlot.Boots), new UnitModifierDefinitionId("g000um0005")),
+            new UnitWorldModifier(new UnitWorldModifierCondition.Pick(1, 2), new UnitModifierDefinitionId("g000um0005"))
         ]));
         Assert.That(otherModifier.WorldModifiers, Is.Empty);
     }
@@ -4038,6 +4065,7 @@ public sealed class GameDefinitionProviderTests
                 AttackStatusUnits: [],
                 AttackWardModifierIds: [],
                 ModifierChances: [],
+                PickModifierIds: [],
                 AttackChancePickPercent: 0,
                 AttackWoundChancePickPercent: 0,
                 SummonLevelBonus: 0,
@@ -4322,6 +4350,7 @@ public sealed class GameDefinitionProviderTests
                 AttackStatusUnits: [],
                 AttackWardModifierIds: [],
                 ModifierChances: [],
+                PickModifierIds: [],
                 AttackChancePickPercent: 0,
                 AttackWoundChancePickPercent: 0,
                 SummonLevelBonus: 0,
@@ -5047,5 +5076,63 @@ public sealed class GameDefinitionProviderTests
         Assert.That(
             () => new GameDefinitionProvider(globalDb, modId: null),
             Throws.InstanceOf<InvalidDataException>().With.Message.EqualTo("Unit modifier attack class is missing."));
+    }
+
+    [Test]
+    public void UnitModifierPicksTest()
+    {
+        GlobalDatabase commonDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
+
+        List<Db.UnitModifierConditionalEffects> conditionalEffects =
+        [
+            new(
+                new Db.Id("G000UM9036"),
+                [new Db.UnitModifierCondition(Db.UnitModifierConditionType.Level, Db.UnitModifierComparisonType.GreaterOrEqual, 3)],
+                [
+                    new Db.UnitModifierConditionalEffect(Db.UnitModifierItemType.ModifierPick, ModifierId: new Db.Id("G000UM9037")),
+                    new Db.UnitModifierConditionalEffect(Db.UnitModifierItemType.ModifierPick, ModifierId: new Db.Id("G000UM9038"))
+                ])
+        ];
+
+        GlobalDatabase globalDb = commonDb with
+        {
+            UnitModifierConditionalEffects = conditionalEffects,
+            UnitModifierConditionalEffectsByBelongsToId = conditionalEffects.ToLookup(entry => entry.BelongsToId)
+        };
+
+        GameDefinitionProvider provider = new(globalDb, modId: null);
+        UnitModifierDefinition modifier = provider.GetUnitModifier(new UnitModifierDefinitionId("G000UM9036"));
+
+        Assert.That(modifier.ConditionalEffects.Select(entry => entry.Effects.PickModifierIds), Is.EqualTo(new UnitModifierDefinitionId[][]
+        {
+            [
+                new UnitModifierDefinitionId("G000UM9037"),
+                new UnitModifierDefinitionId("G000UM9038")
+            ]
+        }));
+    }
+
+    [Test]
+    public void UnitModifierPickWithoutModifierTest()
+    {
+        GlobalDatabase commonDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
+
+        List<Db.UnitModifierConditionalEffects> conditionalEffects =
+        [
+            new(
+                new Db.Id("G000UM9036"),
+                [new Db.UnitModifierCondition(Db.UnitModifierConditionType.Level, Db.UnitModifierComparisonType.GreaterOrEqual, 3)],
+                [new Db.UnitModifierConditionalEffect(Db.UnitModifierItemType.ModifierPick)])
+        ];
+
+        GlobalDatabase globalDb = commonDb with
+        {
+            UnitModifierConditionalEffects = conditionalEffects,
+            UnitModifierConditionalEffectsByBelongsToId = conditionalEffects.ToLookup(entry => entry.BelongsToId)
+        };
+
+        Assert.That(
+            () => new GameDefinitionProvider(globalDb, modId: null),
+            Throws.InstanceOf<InvalidDataException>().With.Message.EqualTo("Unit modifier pick is missing."));
     }
 }

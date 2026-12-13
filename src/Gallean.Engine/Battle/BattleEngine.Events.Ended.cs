@@ -10,7 +10,7 @@ internal partial class BattleEngine
 
             BattleUnit settledUnit = unit with
             {
-                Modifiers = unit.Modifiers.RemoveAll(modifier => modifier.Source is UnitModifierSource.Attack or UnitModifierSource.Chance),
+                Modifiers = unit.Modifiers.RemoveAll(modifier => modifier.Source is UnitModifierSource.Attack or UnitModifierSource.Chance or UnitModifierSource.Pick),
                 StatusEffects = unit.StatusEffects.RemoveAll(effect => !IsRetained(effect))
             };
 

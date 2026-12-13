@@ -12,6 +12,7 @@ public static partial class Db
         Nearby,
         EquipmentItem,
         EquipmentOccupied,
-        EquipmentEmpty
+        EquipmentEmpty,
+        Pick
     }
 }

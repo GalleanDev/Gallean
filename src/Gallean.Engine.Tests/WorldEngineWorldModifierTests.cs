@@ -576,4 +576,81 @@ public sealed class WorldEngineWorldModifierTests
                 .Build()
         }));
     }
+
+    [Test]
+    public void PickTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(7, 7);
+
+        UnitModifierDefinition first = TestHelpers.SimpleModifier("first");
+        UnitModifierDefinition second = TestHelpers.SimpleModifier("second");
+        UnitModifierDefinition third = TestHelpers.SimpleModifier("third");
+        UnitModifierDefinition trait = TestHelpers.SimpleModifier("trait") with
+        {
+            WorldModifiers =
+            [
+                new UnitWorldModifier(new UnitWorldModifierCondition.Pick(0, 3), first.Id),
+                new UnitWorldModifier(new UnitWorldModifierCondition.Pick(1, 3), second.Id),
+                new UnitWorldModifier(new UnitWorldModifierCondition.Pick(2, 3), third.Id)
+            ]
+        };
+
+        UnitDefinition leaderDefinition = TestHelpers.SimpleLeaderDefinition(
+            TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
+            movementPoints: 10, leadership: 6);
+        UnitDefinition soldierDefinition = TestHelpers.SimpleUnitDefinition("soldier", maxHitpoints: 50, initiative: 40, damage: 5) with
+        {
+            NativeModifierIds = [trait.Id]
+        };
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map);
+
+        WorldUnit leader = TestHelpers.SimpleUnit(new WorldUnitId("leader"), leaderDefinition);
+        WorldUnit swordsman = TestHelpers.SimpleUnit(new WorldUnitId("S001UN0003"), soldierDefinition) with { Modifiers = [UnitModifier.Native(trait.Id)] };
+        WorldUnit spearman = TestHelpers.SimpleUnit(new WorldUnitId("S001UN0004"), soldierDefinition) with { Modifiers = [UnitModifier.Native(trait.Id)] };
+        WorldUnit archer = TestHelpers.SimpleUnit(new WorldUnitId("S001UN0005"), soldierDefinition) with { Modifiers = [UnitModifier.Native(trait.Id)] };
+        WorldUnit slinger = TestHelpers.SimpleUnit(new WorldUnitId("S001UN000A"), soldierDefinition) with { Modifiers = [UnitModifier.Native(trait.Id)] };
+
+        WorldStack stack = TestHelpers.SimpleStack(
+            new WorldStackId("stack"),
+            player.Id,
+            new WorldPosition(3, 3),
+            new UnitGrid<WorldUnit>.Builder()
+                .Place(leader, GridPosition.FrontBottom, false)
+                .Place(swordsman, GridPosition.FrontCenter, false)
+                .Place(spearman, GridPosition.FrontTop, false)
+                .Place(archer, GridPosition.BackTop, false)
+                .Place(slinger, GridPosition.BackCenter, false)
+                .Build(),
+            movementPoints: 10);
+
+        WorldEngine engine = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(leaderDefinition)
+            .WithDefinition(soldierDefinition)
+            .WithDefinition(first)
+            .WithDefinition(second)
+            .WithDefinition(third)
+            .WithDefinition(trait)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithStack(stack)
+            .Build();
+
+        _ = engine.DispatchCommand(new WorldStartGameCommand());
+
+        engine.CheckCommand(
+            new WorldRepositionUnitCommand(new WorldUnitGroup.Stack(stack.Id), swordsman.Id, GridPosition.BackBottom),
+            [
+                new WorldUnitRepositionedEvent(new WorldUnitGroup.Stack(stack.Id), swordsman.Id, GridPosition.BackBottom)
+            ]);
+
+        Assert.That(engine.State.Stacks[stack.Id].Units, Is.EqualTo(new UnitGrid<WorldUnit>.Builder()
+            .Place(leader, GridPosition.FrontBottom, false)
+            .Place(swordsman with { Modifiers = [UnitModifier.Native(trait.Id), UnitModifier.FromWorld(first.Id)] }, GridPosition.BackBottom, false)
+            .Place(spearman with { Modifiers = [UnitModifier.Native(trait.Id), UnitModifier.FromWorld(second.Id)] }, GridPosition.FrontTop, false)
+            .Place(archer with { Modifiers = [UnitModifier.Native(trait.Id), UnitModifier.FromWorld(third.Id)] }, GridPosition.BackTop, false)
+            .Place(slinger with { Modifiers = [UnitModifier.Native(trait.Id), UnitModifier.FromWorld(second.Id)] }, GridPosition.BackCenter, false)
+            .Build()));
+    }
 }

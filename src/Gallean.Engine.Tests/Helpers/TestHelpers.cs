@@ -106,6 +106,7 @@ internal static class TestHelpers
             AttackStatusUnits: [],
             AttackWardModifierIds: [],
             ModifierChances: [],
+            PickModifierIds: [],
             AttackChancePickPercent: 0,
             AttackWoundChancePickPercent: 0,
             SummonLevelBonus: 0,

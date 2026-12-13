@@ -61,6 +61,7 @@ internal sealed class UnitModifierBuilder
                     AttackStatusUnits = [.. effects.AttackStatusUnits, .. other.AttackStatusUnits],
                     AttackWardModifierIds = [.. effects.AttackWardModifierIds, .. other.AttackWardModifierIds],
                     ModifierChances = [.. effects.ModifierChances, .. other.ModifierChances],
+                    PickModifierIds = [.. effects.PickModifierIds, .. other.PickModifierIds],
                     AttackChancePickPercent = effects.AttackChancePickPercent + other.AttackChancePickPercent,
                     AttackWoundChancePickPercent = effects.AttackWoundChancePickPercent + other.AttackWoundChancePickPercent,
                     SummonLevelBonus = effects.SummonLevelBonus + other.SummonLevelBonus,
