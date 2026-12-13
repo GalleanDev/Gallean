@@ -415,7 +415,7 @@ public sealed class AssetProviderTests
     [Test]
     public void BattleEffectHealSoundTest()
     {
-        int found = CheckSoundVariants(1, variant => new AssetSoundKey.BattleEffect.Heal { ModId = null });
+        int found = CheckSoundVariants(1, _ => new AssetSoundKey.BattleEffect.Heal { ModId = null });
 
         Assert.That(found, Is.EqualTo(1));
     }
@@ -423,7 +423,7 @@ public sealed class AssetProviderTests
     [Test]
     public void BattleEffectDeathSoundTest()
     {
-        int found = CheckSoundVariants(1, variant => new AssetSoundKey.BattleEffect.Death { ModId = null });
+        int found = CheckSoundVariants(1, _ => new AssetSoundKey.BattleEffect.Death { ModId = null });
 
         Assert.That(found, Is.EqualTo(1));
     }
@@ -431,7 +431,7 @@ public sealed class AssetProviderTests
     [Test]
     public void BattleEffectStatusSoundTest([Values] AssetSoundKey.BattleEffect.StatusType type)
     {
-        int found = CheckSoundVariants(1, variant => new AssetSoundKey.BattleEffect.Status(type) { ModId = null });
+        int found = CheckSoundVariants(1, _ => new AssetSoundKey.BattleEffect.Status(type) { ModId = null });
 
         Assert.That(found, Is.EqualTo(1));
     }
