@@ -1719,6 +1719,32 @@ public sealed class ScenarioLoaderTests
     }
 
     [Test]
+    public void Load_S129SC0000_MountainLandmarkCellsTest()
+    {
+        ScenarioId scenarioId = new("S129SC0000");
+        Scenario scenario = ScenarioLoader.Load(globalDb, scenarioDb, campaignDb, scenarioId, definitions, globals);
+        List<WorldMapCell> actualCells = [];
+
+        for (int y = 62; y < 65; y++)
+        {
+            for (int x = 4; x < 7; x++)
+            {
+                actualCells.Add(scenario.State.Map.GetCellAt(new WorldPosition(x, y)));
+            }
+        }
+
+        Assert.That(scenario.State.Landmarks[new WorldLandmarkId("S129MM0090")], Is.EqualTo(
+            new WorldLandmark(new WorldLandmarkId("S129MM0090"), new WorldLandmarkDefinitionId("G000MG0129"), new WorldFootprint(new WorldPosition(4, 62), 3, 3), new ScenarioTextId("S129MM0090:DESC_TXT:0"))));
+        WorldMapCell expectedCell = new(WorldMapTerrain.Neutral, WorldMapFeature.None, new WorldObjectVariant(0));
+
+        Assert.That(actualCells, Is.EqualTo([
+            expectedCell, expectedCell, expectedCell,
+            expectedCell, expectedCell, expectedCell,
+            expectedCell, expectedCell, expectedCell
+        ]));
+    }
+
+    [Test]
     public void Load_S095SC0000_MountainsTest()
     {
         ScenarioId scenarioId = new("S095SC0000");
@@ -2382,30 +2408,30 @@ public sealed class ScenarioLoaderTests
         Scenario scenario = ScenarioLoader.Load(globalDb, scenarioDb, campaignDb, scenarioId, definitions, globals);
 
         Assert.That(TestHelpers.SerializeMap(scenario.State.Map), Is.EqualTo([
-            "^^^^^^+++~~~++++^^^D++~~~.+^^^+...+.++..^^^^^^^.",
-            "^^^^^^++D+~~++D+^^^D++~~~++^^^....++RRRR.^^^^^.+",
-            "^^^^++DDDD~~~~+D^^^DD~~~~+.^^^.....RRRR....^^^^^",
-            "^^^^+DDDDD++~~~D^^^+~~~....^^^...++RRRRR+++^^.^^",
-            "^^^++DDDDD+==~~~^^^D~~~...+^^^....R+RRRRRRRR.^^+",
-            "^^^++DDDDD+=D~~~^^^+D~~....^^^+...R^^^^RRRRR+^^^",
+            "^^^^^^+++~~~++++DDDD++~~~.+...+...+.++..^^^^^^^.",
+            "^^^^^^++D+~~++D+DDDD++~~~++.......++RRRR.^^^^^.+",
+            "^^^^++DDDD~~~~+DDDDDD~~~~+.........RRRR....^^^^^",
+            "^^^^+DDDDD++~~~DDDD+~~~..........++RRRRR+++^^.^^",
+            "^^^++DDDDD+==~~~DDDD~~~...+.......R+RRRRRRRR.^^+",
+            "^^^++DDDDD+=D~~~DDD+D~~.......+...R^^^^RRRRR+^^^",
             "^^DDDD======~~~+DDDDD~~~++....+..RR^RRRRRRRR+.^^",
             "++DDD+=++++~~~~DDDDDDD~~+..+..+..R.RRRRRR+RR+.^^",
-            "++DDD+=DD~~~~~+D^^^DDD~~~+.......RRRRRRRR++RRRR^",
-            "DDD+D+DD+~~~~+D+^^^D+D~~...^^^..RR+RRRRRRRRRRRR.",
-            "++D+DDD+++~~D++D^^^+D~~~...^^^+...++RRRRRR+RRRRR",
-            "^^^^^^D^^^^~^^^^^^^+~~~....^^^++...R++R+RRRRRRRR",
-            "^^^^^^D^^^^~^^^^^^^D~~~.^^^^^^+...R+RR+RRRRR+RR.",
-            "^^^^^^=^^^^~~^^^^^^D~~+.^^^^^^......RR+RRRRRRR+.",
-            "++DDDD=D+++~~+~~~++~~~~+^^^^^^+.....R..RRRRRR+..",
-            "+DDDD+=DD+~~~~~~~~~~~D~~~^^+.++.+~~+++...RRRR+R.",
-            "D+DDD====+~~~~~+~~~~++~~~^~~~...~~~~~+~~~.RRR.R.",
-            "DDD+DD+++D~~DD+DDD+~~~~+^^~~~~..~~~~~~~~~.R.+...",
-            "^^^^^^^^^^^~^^^^^^^+~~~D^^^.~~~~~~~.~~~+~~~~+...",
-            "^^^^^^^^^^^~^^^^^^^+~~~~^^^+.~~+~~+++.+++~~~~..+",
-            "^^^^^^^^^^^~~^^^^^^^D~~D^^^...~~~++.+.+RRRR~~...",
-            "^^DD+D~~~~+~~~+^DD^^^~~^^^^+..^^^^+....R.+.~~~..",
-            "^^++~~~~~~~~~~DDDD+^^^^^^^^++.+^^^^.........~~~.",
-            "++++~~~~~~~~~~~DDDDDD^~~^^^++..^^^^.....+...~~~~",
+            "++DDD+=DD~~~~~+DDDDDDD~~~+.......RRRRRRRR++RRRR^",
+            "DDD+D+DD+~~~~+D+DDDD+D~~........RR+RRRRRRRRRRRR.",
+            "++D+DDD+++~~D++DDDD+D~~~......+...++RRRRRR+RRRRR",
+            "DDDDDDDDDDD~DDDDDDD+~~~.......++...R++R+RRRRRRRR",
+            "DDDDDDDDDDD~DDDDDDDD~~~.......+...R+RR+RRRRR+RR.",
+            "DDDDDD=DDDD~~DDDDDDD~~+.............RR+RRRRRRR+.",
+            "++DDDD=D+++~~+~~~++~~~~+......+.....R..RRRRRR+..",
+            "+DDDD+=DD+~~~~~~~~~~~D~~~D.+.++.+~~+++...RRRR+R.",
+            "D+DDD====+~~~~~+~~~~++~~~D~~~...~~~~~+~~~.RRR.R.",
+            "DDD+DD+++D~~DD+DDD+~~~~+.D~~~~..~~~~~~~~~.R.+...",
+            "^DDDDDDDDDD~DDDDDDD+~~~DD...~~~~~~~.~~~+~~~~+...",
+            "^DDDDDDDDDD~DDDDDDD+~~~~D..+.~~+~~+++.+++~~~~..+",
+            "^DDDDDDDDDD~~DDDDDDDD~~DDD....~~~++.+.+RRRR~~...",
+            "^^DD+D~~~~+~~~+^DD^DD~~.D..+..^^^^+....R.+.~~~..",
+            "^^++~~~~~~~~~~DDDD+DDDDD...++.+^^^^.........~~~.",
+            "++++~~~~~~~~~~~DDDDDDD~~...++..^^^^.....+...~~~~",
             "D++~~~~~~~~~~~~DDDDDD+~~+.......^^^^....=.....~~",
             "~D~~~~~....~~~~~++DDD~~~..........^^....=...+.+.",
             "~~~~~~.....+^~~~~~~+~~~+^^^....U+U^^^++..+...+.+",
@@ -2440,16 +2466,16 @@ public sealed class ScenarioLoaderTests
         Scenario scenario = ScenarioLoader.Load(globalDb, scenarioDb, campaignDb, scenarioId, definitions, globals);
 
         Assert.That(TestHelpers.SerializeMap(scenario.State.Map), Is.EqualTo([
-            "^^^^^.~~^^^^^^~~~+++..^^^~~~~~+..+^^~~~~~~~~~~~~",
-            "^^^^^^~~~^^^^^~~+...+..^^^^.~+...^^~~~++~~~~~~~~",
-            "^^^^^^^~~~~^^^^^......^^^^^^~~.+.^^~~....~~~~~~~",
-            "^^^^^^^~~~~~+.^^^...+.+^^^^^^~~~~~^~~+...+.~~~^^",
-            "^^^^^^^^~~~~~~^^^++.....^^^^^.~~~~~~~~....++~~^^",
-            "^^++^^^^++.~~~~~~~~.....^^^^^^^~~~~~~+++....+~~^",
-            "^^^..+^+.+^^^^~~~~~+.....^^+^^^^~~^^~+......~~~~",
-            "^+++.H+HHH^^^^^^^~~~......~~~~^~~~^^~~.......~~~",
-            "+HHHHHH++H^^^^^^^~~~.....~~~~~~~~~~~~~......+.~~",
-            "+HHHHHH+HHH++.^^^+~~~+...~~~+~~~~~~~~^........~~",
+            "......~~^^^^^^~~~+++..^^^~~~~~+..+^^~~~~~~~~~~~~",
+            ".....^~~~^^^^^~~+...+..^^^^.~+...^^~~~++~~~~~~~~",
+            ".....^^~~~~^^^^^......^^^^^^~~.+.^^~~....~~~~~~~",
+            ".....^^~~~~~+.^^^...+.+^^^...~~~~~^~~+...+.~~~^^",
+            ".....^^^~~~~~~..^++.....^^....~~~~~~~~....++~~^^",
+            "^^++^^^^++.~~~~~~~~.....^^...^^~~~~~~+++....+~~^",
+            "^^^..+^+.+^^^.~~~~~+.....^^+^^^^~~^^~+......~~~~",
+            "^+++.H+HHH^^^^...~~~......~~~~^~~~^^~~.......~~~",
+            "+HHHHHH++H^^^^...~~~.....~~~~~~~~~~~~~......+.~~",
+            "+HHHHHH+HHH++....+~~~+...~~~+~~~~~~~~^........~~",
             "++HHHHHHHHHHH+^+^^~~~.++~~~++^^~~~^^^^^^+++...^^",
             "^^+HH+HHHHHH=+HH.^^^~~+~~~~.^^^^^^^^^^^^^^...^^^",
             "^^+.H+HHHHHH=HHH^^^^~~.~~+++^^^^^^^+..+^^^+.+^^^",
@@ -2469,20 +2495,20 @@ public sealed class ScenarioLoaderTests
             "++.......==++^^^^^+~~~.....=..^^^^^^^.^~~~....U~",
             "^^..+....=...+.^^^^+~~....==+^^^^...^^^^~~~U+UU~",
             "^^^....=====..^^^^^^~~~+===.++^^^...+^^+~~~~~+~~",
-            "^^^+.^^^^.++.^^^^+^..~~~+..+...^^...+.+U~~~~~~~~",
-            "^^^..^^^^^^^^^^^^++++~~~~~~~~++^^+.+.....~~+~~~~",
-            "^^^+.^^^^^^^^^^^^+.+..~~~~~~~~+.+......^^^~+UU~~",
+            "^^^+.^^^^.++....^+^..~~~+..+...^^...+.+U~~~~~~~~",
+            "^^^..^^^^^^^^...^++++~~~~~~~~++^^+.+.....~~+~~~~",
+            "^^^+.^^^^^^^^...^+.+..~~~~~~~~+.+......^^^~+UU~~",
             "^^^+..^^^^^^^+^^^^.+.++~^^^^~~~.......^^^^^+RUU+",
             "^^^^...^^^^^^+++^^~~+..^^^^^^~~^......^^^R^^^^UU",
-            "^^^^^...+^^+++.+~~~~~...U.+^^^~~^^^^^RR^^^+^^^^^",
-            "^^^^^^........+~~~.~~...UU+^^^~~^^^^^^+R+RRR^^^^",
-            "^^^^^^+......++~~...~~~^^^^^^^~~^^^..RR+RRRR+^^^",
-            "^^^^^^^++...^++~~~^^+~~~~^^^^~~~^^^RRRRRRRRRRR+^",
-            "^^^^^^^....^^^^~~~^^+..+~~~^~~~~.^.RRRRRRRRRRR++",
+            "........+^^+++.+~~~~~...U.+^^^~~^^^^^RR^^^+^^^^^",
+            ".....^........+~~~.~~...UU+^^^~~^^^^^^+R+RRR^^^^",
+            ".....^+......++~~...~~~^^^^^^^~~^^^..RR+RRRR+^^^",
+            ".....^^++...^++~~~^^+~~~~^^^^~~~^^^RRRRRRRRRRR+^",
+            ".....^^....^^^^~~~^^+..+~~~^~~~~.^.RRRRRRRRRRR++",
             "^^^..^^....^^^^^~~^^^^..+~~~~~~...+RRRRRRRRRRRRR",
             "~^^++^+...+.^^^^~~^^^^^...~~+..^^RRRRRRRRRRRRRRR",
             "~~~+~~~~+...~~^^~~~^^^++..+++..^^^RRRRRRRRRR++RR",
-            "~~~~~~~~~~~+~~~~^~~^^......+...^^^+RRR+RRRRRR++^",
+            "~~~~~~~~~~~+~~~~+~~^^......+...^^^+RRR+RRRRRR++^",
             "^.~~~+~~~~~~~~~~~~~^^..........^^^^+RRRRRR++R+++",
             "^..~~...~~~~~~~~~~..+.....+..+.^^^^^RRR+RRRRR^^^",
             "^^~~+...+~~~~~~~~~.........+.+..^^^^+R.R++RR^^^^",
