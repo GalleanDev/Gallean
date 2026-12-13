@@ -724,7 +724,7 @@ internal sealed partial class BattleAnimationStateBuilder(
 
             AddFormHitpoints(timeline, swap, ev.Hitpoints, ev.MaxHitpoints);
             AddForm(timeline, swap, ev.ToDefinitionId, timeline.CurrentFacing);
-            AddFeedback(timeline, ResolveFeedbackTime(), new Feedback(FeedbackType.Heal, Tr("Level up!")));
+            AddFeedback(timeline, ResolveFeedbackTime(), new Feedback(FeedbackType.Experience, Tr("Level up!")));
         }
 
         return Empty.Value;

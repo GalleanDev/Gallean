@@ -191,6 +191,7 @@
                           Classes.miss="{Binding Type, Converter={x:Static local:EnumEqualsConverter.Instance}, ConverterParameter={x:Static local:BattleUnitState+FeedbackType.Miss}}"
                           Classes.ward="{Binding Type, Converter={x:Static local:EnumEqualsConverter.Instance}, ConverterParameter={x:Static local:BattleUnitState+FeedbackType.Ward}}"
                           Classes.heal="{Binding Type, Converter={x:Static local:EnumEqualsConverter.Instance}, ConverterParameter={x:Static local:BattleUnitState+FeedbackType.Heal}}"
+                          Classes.experience="{Binding Type, Converter={x:Static local:EnumEqualsConverter.Instance}, ConverterParameter={x:Static local:BattleUnitState+FeedbackType.Experience}}"
                           Classes.effect="{Binding Type, Converter={x:Static local:EnumEqualsConverter.Instance}, ConverterParameter={x:Static local:BattleUnitState+FeedbackType.Effect}}"
                           Classes.action="{Binding Type, Converter={x:Static local:EnumEqualsConverter.Instance}, ConverterParameter={x:Static local:BattleUnitState+FeedbackType.Action}}">
                     <local:AutoFitTextBlock Classes="feedback-label" Text="{Binding Text}" />

@@ -47,6 +47,12 @@
   <Style Selector="Border.feedback.heal :is(TextBlock).feedback-label">
     <Setter Property="Foreground" Value="{StaticResource BattleFeedbackHealTextBrush}" />
   </Style>
+  <Style Selector="Border.feedback.experience">
+    <Setter Property="Background" Value="{StaticResource BattleFeedbackExperienceOverlayBrush}" />
+  </Style>
+  <Style Selector="Border.feedback.experience :is(TextBlock).feedback-label">
+    <Setter Property="Foreground" Value="{StaticResource BattleFeedbackExperienceTextBrush}" />
+  </Style>
   <Style Selector="Border.feedback.effect">
     <Setter Property="Background" Value="{StaticResource BattleFeedbackEffectOverlayBrush}" />
   </Style>

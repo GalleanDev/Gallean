@@ -772,6 +772,8 @@ internal static class Theme
             public static Color WardTextColor { get; } = Color.FromRgb(142, 190, 246);
             public static Color HealOverlayColor { get; } = Color.FromArgb(80, 86, 200, 96);
             public static Color HealTextColor { get; } = Color.FromRgb(140, 224, 150);
+            public static Color ExperienceOverlayColor { get; } = Color.FromArgb(80, 214, 140, 48);
+            public static Color ExperienceTextColor { get; } = Color.FromRgb(246, 196, 112);
             public static Color EffectOverlayColor { get; } = Color.FromArgb(80, 160, 110, 220);
             public static Color EffectTextColor { get; } = Color.FromRgb(198, 150, 236);
             public static Color ActionOverlayColor { get; } = Color.FromArgb(72, 120, 132, 150);

@@ -825,7 +825,7 @@ public sealed class BattleGridViewModelTests
                 highLevelRank: 0,
                 isCurrent: false,
                 marker: null,
-                feedback: [new BattleFeedbackViewModel(BattleUnitState.FeedbackType.Heal, "+40 XP", Animation: [])],
+                feedback: [new BattleFeedbackViewModel(BattleUnitState.FeedbackType.Experience, "+40 XP", Animation: [])],
                 statuses: [],
                 hitpointsAnimation: AnimationRange.None),
             new BattleGridUnitViewModel(
@@ -879,7 +879,7 @@ public sealed class BattleGridViewModelTests
                 highLevelRank: 0,
                 isCurrent: false,
                 marker: null,
-                feedback: [new BattleFeedbackViewModel(BattleUnitState.FeedbackType.Heal, "+15 XP", Animation: [])],
+                feedback: [new BattleFeedbackViewModel(BattleUnitState.FeedbackType.Experience, "+15 XP", Animation: [])],
                 statuses:
                 [
                     new BattleStatusEffectViewModel(new BattleUnitState.StatusEffect(BattleUnitState.StatusEffectType.Retreated))

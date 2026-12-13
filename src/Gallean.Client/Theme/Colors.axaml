@@ -987,6 +987,8 @@
   <SolidColorBrush x:Key="BattleFeedbackWardTextBrush" Color="{x:Static local:Theme+Battle+Feedback.WardTextColor}" />
   <SolidColorBrush x:Key="BattleFeedbackHealOverlayBrush" Color="{x:Static local:Theme+Battle+Feedback.HealOverlayColor}" />
   <SolidColorBrush x:Key="BattleFeedbackHealTextBrush" Color="{x:Static local:Theme+Battle+Feedback.HealTextColor}" />
+  <SolidColorBrush x:Key="BattleFeedbackExperienceOverlayBrush" Color="{x:Static local:Theme+Battle+Feedback.ExperienceOverlayColor}" />
+  <SolidColorBrush x:Key="BattleFeedbackExperienceTextBrush" Color="{x:Static local:Theme+Battle+Feedback.ExperienceTextColor}" />
   <SolidColorBrush x:Key="BattleFeedbackEffectOverlayBrush" Color="{x:Static local:Theme+Battle+Feedback.EffectOverlayColor}" />
   <SolidColorBrush x:Key="BattleFeedbackEffectTextBrush" Color="{x:Static local:Theme+Battle+Feedback.EffectTextColor}" />
   <SolidColorBrush x:Key="BattleFeedbackActionOverlayBrush" Color="{x:Static local:Theme+Battle+Feedback.ActionOverlayColor}" />

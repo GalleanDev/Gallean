@@ -1104,7 +1104,7 @@ public sealed class BattleScreenViewModelTests
         Assert.That(viewModel.RenderState, Is.EqualTo(renderState));
         Assert.That(FormatGrid(viewModel.LeftGrid, 1.0), Is.EqualTo([
             "unit 1 unit-face/attacker at 2,1 span 1 hitpoints 100/100 Alive current False ",
-            "unit 1 feedback Heal +1 XP"
+            "unit 1 feedback Experience +1 XP"
         ]));
         Assert.That(FormatGrid(viewModel.RightGrid, 1.0), Is.EqualTo([
             "unit 2 unit-face/enemy at 2,0 span 1 hitpoints 0/30 Dead current False "
@@ -4138,7 +4138,7 @@ public sealed class BattleScreenViewModelTests
 
         Assert.That(FormatGrid(viewModel.LeftGrid, framesPerSecond), Is.EqualTo([
             "unit 1 unit-face/attacker at 2,1 span 1 hitpoints 100/100 Alive current True ",
-            "unit 1 feedback Heal +40 XP",
+            "unit 1 feedback Experience +40 XP",
             "unit 1 feedback 0 -> 1 at 27 for 3 frames Smooth"
         ]));
 
@@ -4147,7 +4147,7 @@ public sealed class BattleScreenViewModelTests
 
         Assert.That(FormatGrid(viewModel.LeftGrid, framesPerSecond), Is.EqualTo([
             "unit 1 unit-face/attacker at 2,1 span 1 hitpoints 100/100 Alive current False ",
-            "unit 1 feedback Heal +40 XP"
+            "unit 1 feedback Experience +40 XP"
         ]));
         Assert.That(viewModel.IsBattleOver, Is.True);
     }
@@ -5254,7 +5254,7 @@ public sealed class BattleScreenViewModelTests
         Assert.That(battle.State.Outcome, Is.EqualTo(new BattleOutcome(BattleSide.Attacker)));
         Assert.That(FormatGrid(viewModel.LeftGrid, 15.0), Is.EqualTo([
             "unit 1 unit-face/attacker at 2,1 span 1 hitpoints 100/100 Alive current False ",
-            "unit 1 feedback Heal +1 XP"
+            "unit 1 feedback Experience +1 XP"
         ]));
         Assert.That(FormatGrid(viewModel.RightGrid, 15.0), Is.EqualTo([
             "unit 2 unit-face/enemy at 2,0 span 1 hitpoints 0/30 Dead current False "

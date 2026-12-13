@@ -4540,7 +4540,7 @@ public sealed class BattleAnimationStateBuilderTests
             "@16 sound battle-effect-sound-death",
             "@22 unit 2 body Idle Dead for 6 frames",
             "@22 unit 2 opacity 0 -> 1 over 4 frames Smooth",
-            "@28 unit 1 feedback +15 Heal +30 XP"
+            "@28 unit 1 feedback +15 Experience +30 XP"
         ]));
     }
 
@@ -7991,7 +7991,7 @@ public sealed class BattleAnimationStateBuilderTests
             ]);
         Assert.That(FormatAnimation(Assert.NotNull(animation)), Is.EqualTo([
             "sequence 22 frames",
-            "@0 unit 1 feedback +15 Heal Level up!",
+            "@0 unit 1 feedback +15 Experience Level up!",
             "@0 clip battle-effect-level-up/human/small for 20 frames at left front-center small",
             "@10 unit 1 form KNIGHT facing Attacker",
             "@10 unit 1 hitpoints 60 -> 150 over 12 frames Decelerate",
@@ -8083,9 +8083,9 @@ public sealed class BattleAnimationStateBuilderTests
             ]);
         Assert.That(FormatAnimation(Assert.NotNull(animation)), Is.EqualTo([
             "sequence 22 frames",
-            "@0 unit 1 feedback +15 Heal Level up!",
-            "@0 unit 2 feedback +15 Heal Level up!",
-            "@0 unit 3 feedback +15 Heal +30 XP",
+            "@0 unit 1 feedback +15 Experience Level up!",
+            "@0 unit 2 feedback +15 Experience Level up!",
+            "@0 unit 3 feedback +15 Experience +30 XP",
             "@0 clip battle-effect-level-up/human/small for 20 frames at left back-center small",
             "@0 clip battle-effect-level-up/human/small for 20 frames at left front-center small",
             "@10 unit 1 form KNIGHT facing Attacker",
@@ -8357,8 +8357,8 @@ public sealed class BattleAnimationStateBuilderTests
             ]);
         Assert.That(FormatAnimation(Assert.NotNull(animation)), Is.EqualTo([
             "sequence 22 frames",
-            "@0 unit 1 feedback +15 Heal Level up!",
-            "@0 unit 2 feedback +15 Heal +30 XP",
+            "@0 unit 1 feedback +15 Experience Level up!",
+            "@0 unit 2 feedback +15 Experience +30 XP",
             "@10 unit 1 form KNIGHT facing Defender",
             "@10 unit 1 hitpoints 60 -> 150 over 12 frames Decelerate",
             "@10 unit 1 max hitpoints 90 -> 150 over 12 frames Decelerate"

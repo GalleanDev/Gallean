@@ -119,7 +119,7 @@ internal static class BattleUnitState
     {
         public static Feedback Experience(int experience)
         {
-            return new Feedback(FeedbackType.Heal, Tr("+{0} XP", experience));
+            return new Feedback(FeedbackType.Experience, Tr("+{0} XP", experience));
         }
     }
 
@@ -129,6 +129,7 @@ internal static class BattleUnitState
         Miss,
         Ward,
         Heal,
+        Experience,
         Effect,
         Action
     }
