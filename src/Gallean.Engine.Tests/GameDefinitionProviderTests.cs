@@ -2082,6 +2082,40 @@ public sealed class GameDefinitionProviderTests
     }
 
     [Test]
+    public void PlayerBuildingSelfTransformFormTest()
+    {
+        GlobalDatabase commonDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
+
+        Db.Id unitId = new("g000uu8015");
+        Db.Id formId = new("g001uu8015");
+        Db.Id attackId = new("g000aa9022");
+
+        Dictionary<Db.Id, Db.Unit> units = new(commonDb.Units)
+        {
+            [formId] = commonDb.Units[unitId] with { UnitId = formId, AttackId = attackId }
+        };
+
+        List<Db.AttackSummonTransform> transforms =
+        [
+            .. commonDb.AttackSummonTransforms,
+            new(attackId, unitId)
+        ];
+
+        GlobalDatabase globalDb = commonDb with
+        {
+            Units = units,
+            AttackSummonTransforms = transforms,
+            AttackSummonTransformsByAttackId = transforms.ToLookup(transform => transform.AttackId)
+        };
+
+        GameDefinitionProvider provider = new(globalDb, modId: null);
+
+        Assert.That(
+            provider.GetPlayerBuilding(new WorldPlayerBuildingDefinitionId("G000BB0102")).UnitIds,
+            Is.EqualTo([new UnitDefinitionId("g000uu8015")]));
+    }
+
+    [Test]
     public void GetSideshowPlayerBuildingTest()
     {
         GameDefinitionProvider provider = CreateProvider();

@@ -1623,6 +1623,8 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
 
     private static ILookup<WorldPlayerBuildingDefinitionId, UnitDefinitionId> LoadBuildingUnits(GlobalDatabase globalDb)
     {
+        HashSet<(UnitDefinitionId UnitId, UnitDefinitionId FormId)> forms = LoadSelfTransformForms(globalDb);
+
         List<(WorldPlayerBuildingDefinitionId BuildingId, UnitDefinitionId UnitId)> entries = [];
 
         foreach (Db.Unit unit in globalDb.Units.Values)
@@ -1643,7 +1645,42 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
             }
         }
 
-        return entries.ToLookup(unit => unit.BuildingId, unit => unit.UnitId);
+        List<(WorldPlayerBuildingDefinitionId BuildingId, UnitDefinitionId UnitId)> result = [];
+
+        foreach ((WorldPlayerBuildingDefinitionId BuildingId, UnitDefinitionId UnitId) entry in entries)
+        {
+            if (!result.Exists(other => other.BuildingId == entry.BuildingId && forms.Contains((other.UnitId, entry.UnitId))))
+            {
+                result.Add(entry);
+            }
+        }
+
+        return result.ToLookup(entry => entry.BuildingId, entry => entry.UnitId);
+    }
+
+    private static HashSet<(UnitDefinitionId UnitId, UnitDefinitionId FormId)> LoadSelfTransformForms(GlobalDatabase globalDb)
+    {
+        HashSet<(UnitDefinitionId UnitId, UnitDefinitionId FormId)> forms = [];
+
+        foreach (Db.Unit unit in globalDb.Units.Values)
+        {
+            Db.Attack attack = globalDb.Attacks[unit.AttackId];
+
+            if (attack.Type == Db.AttackType.TransformSelf)
+            {
+                UnitDefinitionId unitId = new(unit.UnitId);
+
+                foreach (Db.AttackSummonTransform transform in globalDb.AttackSummonTransformsByAttackId[attack.AttackId])
+                {
+                    UnitDefinitionId formId = new(transform.TransformId);
+
+                    forms.Add((unitId, formId));
+                    forms.Add((formId, unitId));
+                }
+            }
+        }
+
+        return forms;
     }
 
     private static FrozenDictionary<UnitDefinitionId, LeaderAbility> LoadLeaderAbilities(GlobalDatabase globalDb)
