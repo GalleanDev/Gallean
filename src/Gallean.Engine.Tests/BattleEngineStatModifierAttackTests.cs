@@ -1028,4 +1028,63 @@ public sealed class BattleEngineStatModifierAttackTests
                 CurrentRound = BattleRound.Normal(1)
             }));
     }
+
+    [Test]
+    public void LowerDamageLevelModifierTest()
+    {
+        UnitModifierDefinition modifier = TestHelpers.SimpleModifier("curse") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with { AttackLevelBonus = 1 }
+        };
+        UnitDefinition witchDefinition = ReduceDamageDefinition("witch", initiative: 60, level: 1);
+        UnitDefinition warriorDefinition = TestHelpers.SimpleUnitDefinition("warrior", maxHitpoints: 100, initiative: 50, damage: 10);
+
+        BattleUnit warrior = TestHelpers.SimpleBattleUnit(new BattleUnitId(0), null, warriorDefinition.Id, BattleSide.Attacker, hitpoints: 100);
+        BattleUnit witch = TestHelpers.SimpleBattleUnit(new BattleUnitId(1), null, witchDefinition.Id, BattleSide.Defender, hitpoints: 50) with
+        {
+            Modifiers = [UnitModifier.Permanent(modifier.Id)]
+        };
+
+        BattleEngine engine = new TestBattleEngineBuilder()
+            .WithDefinition(witchDefinition)
+            .WithDefinition(warriorDefinition)
+            .WithDefinition(modifier)
+            .WithAttacker(warrior, GridPosition.FrontBottom)
+            .WithDefender(witch, GridPosition.FrontBottom)
+            .Build();
+
+        engine.CheckCommand(new BattleAttackCommand(witch.Id, new BattleAttackUnitTarget(warrior.Id)), [
+            new BattleUnitAttackEvent(witch.Id, new BattleAttackUnitTarget(warrior.Id), [new UnitAttackDefinitionId("witch")]),
+            new BattleUnitAttackedEvent(witch.Id, warrior.Id, new UnitAttackDefinitionId("witch")),
+            new BattleUnitAttackHitEvent(witch.Id, warrior.Id, new UnitAttackDefinitionId("witch"), 0),
+            new BattleUnitEffectAppliedEvent(witch.Id, warrior.Id, new BattleReduceDamageStatusEffect(33, false)),
+            new BattleUnitTurnEndingEvent(witch.Id),
+            new BattleUnitTurnEndedEvent(witch.Id),
+            new BattleUnitTurnStartedEvent(new BattleUnitTurn(warrior.Id, BattleUnitTurnType.Normal))
+        ]);
+
+        engine.CheckCommand(new BattleAttackCommand(warrior.Id, new BattleAttackUnitTarget(witch.Id)), [
+            new BattleUnitAttackEvent(warrior.Id, new BattleAttackUnitTarget(witch.Id), [new UnitAttackDefinitionId("warrior")]),
+            new BattleUnitAttackedEvent(warrior.Id, witch.Id, new UnitAttackDefinitionId("warrior")),
+            new BattleUnitAttackHitEvent(warrior.Id, witch.Id, new UnitAttackDefinitionId("warrior"), 7),
+            new BattleUnitTurnEndingEvent(warrior.Id),
+            new BattleUnitTurnEndedEvent(warrior.Id),
+            new BattleRoundEndedEvent(),
+            new BattleRoundStartedEvent(BattleRound.Normal(2), [new BattleUnitTurn(witch.Id, BattleUnitTurnType.Normal), new BattleUnitTurn(warrior.Id, BattleUnitTurnType.Normal)]),
+            new BattleUnitTurnStartedEvent(new BattleUnitTurn(witch.Id, BattleUnitTurnType.Normal))
+        ]);
+
+        Assert.That(engine.State, Is.EqualTo(
+            engine.State with
+            {
+                AttackerGrid = new UnitGrid<BattleUnit>.Builder()
+                    .Place(warrior, GridPosition.FrontBottom, false)
+                    .Build(),
+                DefenderGrid = new UnitGrid<BattleUnit>.Builder()
+                    .Place(witch with { Hitpoints = 43 }, GridPosition.FrontBottom, false)
+                    .Build(),
+                CurrentUnitTurn = new BattleUnitTurn(witch.Id, BattleUnitTurnType.Normal),
+                CurrentRound = BattleRound.Normal(2)
+            }));
+    }
 }

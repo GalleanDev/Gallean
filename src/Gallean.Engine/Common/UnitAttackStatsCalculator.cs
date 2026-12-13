@@ -4,6 +4,10 @@ namespace Gallean.Engine;
 
 internal static class UnitAttackStatsCalculator
 {
+    private const int MinLevel = 1;
+    private const int MaxIncreaseDamageLevel = 4;
+    private const int MaxReduceDamageLevel = 2;
+
     public static UnitAttackStats CalculateForUnit(
         UnitDefinition definition,
         UnitAttackDefinition attack,
@@ -184,8 +188,8 @@ internal static class UnitAttackStatsCalculator
             maxDamage,
             heal,
             GetAttackDrainPercent(attack, globals) + modifierDrainPercent,
-            GetIncreaseDamagePercent(attack, globals),
-            GetReduceDamagePercent(attack, globals),
+            GetIncreaseDamagePercent(attack, effects, globals),
+            GetReduceDamagePercent(attack, effects, globals),
             GetReduceInitiativePercent(attack, globals),
             criticalHitDamagePercent,
             GetCriticalHitAccuracy(attack, abilities, effects, globals),
@@ -431,11 +435,13 @@ internal static class UnitAttackStatsCalculator
         }
     }
 
-    private static int GetIncreaseDamagePercent(UnitAttackDefinition attack, GlobalVariables globals)
+    private static int GetIncreaseDamagePercent(UnitAttackDefinition attack, ImmutableArray<UnitModifierEffects> effects, GlobalVariables globals)
     {
         if (attack.Type is UnitAttackType.IncreaseDamage)
         {
-            return attack.Level switch
+            int level = GetLevel(attack, effects, MaxIncreaseDamageLevel);
+
+            return level switch
             {
                 1 => globals.IncreaseDamagePercentLevel1,
                 2 => globals.IncreaseDamagePercentLevel2,
@@ -450,11 +456,13 @@ internal static class UnitAttackStatsCalculator
         }
     }
 
-    private static int GetReduceDamagePercent(UnitAttackDefinition attack, GlobalVariables globals)
+    private static int GetReduceDamagePercent(UnitAttackDefinition attack, ImmutableArray<UnitModifierEffects> effects, GlobalVariables globals)
     {
         if (attack.Type is UnitAttackType.ReduceDamage)
         {
-            return attack.Level switch
+            int level = GetLevel(attack, effects, MaxReduceDamageLevel);
+
+            return level switch
             {
                 1 => globals.ReduceDamagePercentLevel1,
                 2 => globals.ReduceDamagePercentLevel2,
@@ -464,6 +472,20 @@ internal static class UnitAttackStatsCalculator
         else
         {
             return 0;
+        }
+    }
+
+    private static int GetLevel(UnitAttackDefinition attack, ImmutableArray<UnitModifierEffects> effects, int maxLevel)
+    {
+        int bonus = effects.Sum(modifierEffects => modifierEffects.AttackLevelBonus);
+
+        if (bonus != 0)
+        {
+            return Math.Clamp(attack.Level + bonus, MinLevel, maxLevel);
+        }
+        else
+        {
+            return attack.Level;
         }
     }
 

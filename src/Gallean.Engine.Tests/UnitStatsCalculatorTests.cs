@@ -3642,4 +3642,195 @@ public sealed class UnitStatsCalculatorTests
         Assert.That(givenThenRemovedAttacks, Is.EqualTo(new UnitAttacks(definition.Attack, null)));
         Assert.That(removedThenGivenAttacks, Is.EqualTo(new UnitAttacks(definition.Attack, frostbite)));
     }
+
+    [Test]
+    public void AttackLevelModifierTest()
+    {
+        UnitAttackDefinition boost = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("boost"), initiative: 50, damage: 0, accuracy: 100, reach: UnitAttackReach.Any) with
+        {
+            Type = UnitAttackType.IncreaseDamage,
+            Level = 3
+        };
+        UnitAttackDefinition curse = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("curse"), initiative: 50, damage: 0, accuracy: 100, reach: UnitAttackReach.Any) with
+        {
+            Type = UnitAttackType.ReduceDamage,
+            Level = 1
+        };
+        UnitDefinition definition = BaseUnit() with
+        {
+            Attack = boost,
+            SecondaryAttack = curse
+        };
+
+        UnitModifierDefinition raise = TestHelpers.SimpleModifier("raise") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with { AttackLevelBonus = 1 }
+        };
+        UnitModifierDefinition lower = TestHelpers.SimpleModifier("lower") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with { AttackLevelBonus = -1 }
+        };
+        UnitModifierDefinition raiseSecondary = TestHelpers.SimpleModifier("raiseSecondary") with
+        {
+            ConditionalEffects =
+            [
+                new UnitModifierConditionalEffects(
+                    [],
+                    TestHelpers.SimpleModifierEffects() with { AttackLevelBonus = 1 },
+                    IsSecondaryAttack: true,
+                    IsWoundScaled: false)
+            ]
+        };
+
+        IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()
+            .AddUnit(definition)
+            .AddAttack(boost)
+            .AddAttack(curse)
+            .AddUnitModifier(raise)
+            .AddUnitModifier(lower)
+            .AddUnitModifier(raiseSecondary)
+            .Build();
+
+        UnitAttackStats raisedStats = UnitAttackStatsCalculator.CalculateForUnit(
+            definition,
+            boost,
+            definition.Level,
+            definition.MaxHitpoints,
+            [UnitModifier.Permanent(raise.Id), UnitModifier.Permanent(raise.Id)],
+            LeaderAbility.None,
+            definitions,
+            new GlobalVariables());
+        UnitAttackStats loweredStats = UnitAttackStatsCalculator.CalculateForUnit(
+            definition,
+            boost,
+            definition.Level,
+            definition.MaxHitpoints,
+            [UnitModifier.Permanent(lower.Id)],
+            LeaderAbility.None,
+            definitions,
+            new GlobalVariables());
+        UnitAttackStats unchangedStats = UnitAttackStatsCalculator.CalculateForUnit(
+            definition,
+            boost,
+            definition.Level,
+            definition.MaxHitpoints,
+            [UnitModifier.Permanent(raiseSecondary.Id)],
+            LeaderAbility.None,
+            definitions,
+            new GlobalVariables());
+        UnitAttackStats secondaryStats = UnitAttackStatsCalculator.CalculateForUnitSecondaryAttack(
+            definition,
+            curse,
+            definition.Level,
+            definition.MaxHitpoints,
+            [UnitModifier.Permanent(raiseSecondary.Id)],
+            LeaderAbility.None,
+            definitions,
+            new GlobalVariables());
+        UnitAttackStats loweredSecondaryStats = UnitAttackStatsCalculator.CalculateForUnitSecondaryAttack(
+            definition,
+            curse,
+            definition.Level,
+            definition.MaxHitpoints,
+            [UnitModifier.Permanent(lower.Id)],
+            LeaderAbility.None,
+            definitions,
+            new GlobalVariables());
+
+        Assert.That(raisedStats, Is.EqualTo(new UnitAttackStats(
+            Source: UnitAttackSource.Weapon,
+            Reach: UnitAttackReach.Any,
+            IsInfinite: false,
+            InfiniteChancePercent: 0,
+            Accuracy: 100,
+            AccuracyReductionPerTarget: 0,
+            Damage: 0,
+            MaxDamage: 300,
+            Heal: 0,
+            DrainPercent: 0,
+            IncreaseDamagePercent: 100,
+            ReduceDamagePercent: 0,
+            ReduceInitiativePercent: 0,
+            CriticalHitDamagePercent: 0,
+            CriticalHitAccuracy: 0,
+            CriticalHitDamage: 0,
+            DamageRatio: new UnitAttackDamageRatio.Additional(100),
+            DamageShare: 1.0)));
+        Assert.That(loweredStats, Is.EqualTo(new UnitAttackStats(
+            Source: UnitAttackSource.Weapon,
+            Reach: UnitAttackReach.Any,
+            IsInfinite: false,
+            InfiniteChancePercent: 0,
+            Accuracy: 100,
+            AccuracyReductionPerTarget: 0,
+            Damage: 0,
+            MaxDamage: 300,
+            Heal: 0,
+            DrainPercent: 0,
+            IncreaseDamagePercent: 50,
+            ReduceDamagePercent: 0,
+            ReduceInitiativePercent: 0,
+            CriticalHitDamagePercent: 0,
+            CriticalHitAccuracy: 0,
+            CriticalHitDamage: 0,
+            DamageRatio: new UnitAttackDamageRatio.Additional(100),
+            DamageShare: 1.0)));
+        Assert.That(unchangedStats, Is.EqualTo(new UnitAttackStats(
+            Source: UnitAttackSource.Weapon,
+            Reach: UnitAttackReach.Any,
+            IsInfinite: false,
+            InfiniteChancePercent: 0,
+            Accuracy: 100,
+            AccuracyReductionPerTarget: 0,
+            Damage: 0,
+            MaxDamage: 300,
+            Heal: 0,
+            DrainPercent: 0,
+            IncreaseDamagePercent: 75,
+            ReduceDamagePercent: 0,
+            ReduceInitiativePercent: 0,
+            CriticalHitDamagePercent: 0,
+            CriticalHitAccuracy: 0,
+            CriticalHitDamage: 0,
+            DamageRatio: new UnitAttackDamageRatio.Additional(100),
+            DamageShare: 1.0)));
+        Assert.That(secondaryStats, Is.EqualTo(new UnitAttackStats(
+            Source: UnitAttackSource.Weapon,
+            Reach: UnitAttackReach.Any,
+            IsInfinite: false,
+            InfiniteChancePercent: 0,
+            Accuracy: 100,
+            AccuracyReductionPerTarget: 0,
+            Damage: 0,
+            MaxDamage: 300,
+            Heal: 0,
+            DrainPercent: 0,
+            IncreaseDamagePercent: 0,
+            ReduceDamagePercent: 33,
+            ReduceInitiativePercent: 0,
+            CriticalHitDamagePercent: 0,
+            CriticalHitAccuracy: 0,
+            CriticalHitDamage: 0,
+            DamageRatio: new UnitAttackDamageRatio.Additional(100),
+            DamageShare: 1.0)));
+        Assert.That(loweredSecondaryStats, Is.EqualTo(new UnitAttackStats(
+            Source: UnitAttackSource.Weapon,
+            Reach: UnitAttackReach.Any,
+            IsInfinite: false,
+            InfiniteChancePercent: 0,
+            Accuracy: 100,
+            AccuracyReductionPerTarget: 0,
+            Damage: 0,
+            MaxDamage: 300,
+            Heal: 0,
+            DrainPercent: 0,
+            IncreaseDamagePercent: 0,
+            ReduceDamagePercent: 50,
+            ReduceInitiativePercent: 0,
+            CriticalHitDamagePercent: 0,
+            CriticalHitAccuracy: 0,
+            CriticalHitDamage: 0,
+            DamageRatio: new UnitAttackDamageRatio.Additional(100),
+            DamageShare: 1.0)));
+    }
 }

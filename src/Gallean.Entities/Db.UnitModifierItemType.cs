@@ -53,6 +53,7 @@ public static partial class Db
         DoppelgangerExperience = 47,
         TransformSelfExperience = 48,
         AttackInfiniteChance = 49,
-        AttackRemoval = 50
+        AttackRemoval = 50,
+        AttackLevel = 51
     }
 }

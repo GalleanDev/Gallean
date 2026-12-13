@@ -125,6 +125,11 @@ internal static class UnitModifierFormatter
             yield return Tr("{0}% chance that the attack effect lasts until the battle ends", $"{modifier.Effects.AttackInfiniteChancePercent:+0;-0}");
         }
 
+        if (modifier.Effects.AttackLevelBonus != 0)
+        {
+            yield return Tr("{0} to increase and reduce damage level", $"{modifier.Effects.AttackLevelBonus:+0;-0}");
+        }
+
         if (modifier.Effects.AttacksTwice is not null)
         {
             yield return FormatAttacksTwice(modifier.Effects.AttacksTwice.Value);
