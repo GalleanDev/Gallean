@@ -110,4 +110,9 @@
   <Style Selector="Run.place, Run.item">
     <Setter Property="Foreground" Value="{StaticResource ScenarioTextObjectBrush}" />
   </Style>
+
+  <Style Selector="Run.direction">
+    <Setter Property="FontStyle" Value="Italic" />
+    <Setter Property="Foreground" Value="{StaticResource ScenarioDialogHistoryTextBrush}" />
+  </Style>
 </Styles>

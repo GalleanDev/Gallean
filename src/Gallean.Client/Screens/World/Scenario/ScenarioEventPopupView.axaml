@@ -119,6 +119,10 @@
       <Setter Property="Foreground" Value="{StaticResource ScenarioDialogHistoryObjectBrush}" />
     </Style>
 
+    <Style Selector="TextBlock.dialog-text Run.direction">
+      <Setter Property="Foreground" Value="{StaticResource ScenarioDialogHistorySpeakerBrush}" />
+    </Style>
+
     <Style Selector="ItemsControl.dialog-lines ContentPresenter:nth-last-child(1) TextBlock.dialog-speaker">
       <Setter Property="Foreground" Value="{StaticResource ScenarioDialogSpeakerBrush}" />
       <Setter Property="FontSize" Value="{StaticResource FontSizeMd}" />
@@ -135,6 +139,10 @@
 
     <Style Selector="ItemsControl.dialog-lines ContentPresenter:nth-last-child(1) TextBlock.dialog-text Run.place, ItemsControl.dialog-lines ContentPresenter:nth-last-child(1) TextBlock.dialog-text Run.item">
       <Setter Property="Foreground" Value="{StaticResource ScenarioTextObjectBrush}" />
+    </Style>
+
+    <Style Selector="ItemsControl.dialog-lines ContentPresenter:nth-last-child(1) TextBlock.dialog-text Run.direction">
+      <Setter Property="Foreground" Value="{StaticResource ScenarioDialogHistoryTextBrush}" />
     </Style>
 
     <Style Selector="StackPanel.dialog-line">

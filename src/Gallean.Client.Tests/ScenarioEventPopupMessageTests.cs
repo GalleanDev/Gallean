@@ -226,4 +226,19 @@ public sealed class ScenarioEventPopupMessageTests
                 PortraitKey: null,
                 IsPortraitLeft: true)));
     }
+
+    [Test]
+    public void StageDirectionTest()
+    {
+        Assert.That(
+            Create("Arkanis \n*spogląda w dal*\rMortis czuwa.", portraitId: null, portraitName: null, names: []),
+            Is.EqualTo(new ScenarioEventPopupMessage(
+                [
+                    new ScenarioTextSpan("spogląda w dal\n", ScenarioTextSpanType.Direction),
+                    new ScenarioTextSpan("Mortis czuwa.", ScenarioTextSpanType.Text)
+                ],
+                "Arkanis",
+                PortraitKey: null,
+                IsPortraitLeft: true)));
+    }
 }
