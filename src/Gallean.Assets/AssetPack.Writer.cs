@@ -114,6 +114,11 @@ public sealed partial class AssetPack
             sounds.Add(new AssetManifestSound(id, sound.Metadata, location.Offset, location.Length));
         }
 
+        public void AddDerivedSound(string id, string baseId)
+        {
+            sounds.Add(new AssetManifestSound(id, default, 0, 0) { BaseId = baseId });
+        }
+
         private IReadOnlyList<AssetManifestSpriteLayer> WriteSpriteLayers(string id, EncodedFrame frame)
         {
             List<AssetManifestSpriteLayer> layers = [];

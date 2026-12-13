@@ -29,7 +29,14 @@ internal closed partial record PackEntry(string Id)
 
         foreach (AssetManifestSound sound in pack.Manifest.Sounds)
         {
-            yield return new SoundEntry(sound);
+            if (sound.BaseId is not null)
+            {
+                yield return new DerivedSoundEntry(sound, sound.BaseId);
+            }
+            else
+            {
+                yield return new SoundEntry(sound);
+            }
         }
     }
 

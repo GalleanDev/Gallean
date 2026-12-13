@@ -215,7 +215,7 @@ public sealed class AssetPackSource<TPixels> : IAssetSource<TPixels>
 
     public AssetSound? TryGetSound(AssetSoundKey key)
     {
-        if (TryGetEntry(sounds, key, out (AssetPack Pack, AssetManifestSound Sound) found))
+        if (TryGetBaseSound(key, out (AssetPack Pack, AssetManifestSound Sound) found))
         {
             return new AssetSound(found.Sound.Metadata, found.Pack.OpenSound(found.Sound));
         }
@@ -227,7 +227,7 @@ public sealed class AssetPackSource<TPixels> : IAssetSource<TPixels>
 
     public AssetSoundMetadata? TryGetSoundMetadata(AssetSoundKey key)
     {
-        if (TryGetEntry(sounds, key, out (AssetPack Pack, AssetManifestSound Sound) found))
+        if (TryGetBaseSound(key, out (AssetPack Pack, AssetManifestSound Sound) found))
         {
             return found.Sound.Metadata;
         }
@@ -244,7 +244,7 @@ public sealed class AssetPackSource<TPixels> : IAssetSource<TPixels>
             return sprite.Pack.OpenSprite(sprite.Sprite);
         }
 
-        if (TryGetEntry(sounds, key, out (AssetPack Pack, AssetManifestSound Sound) sound))
+        if (key is AssetSoundKey soundKey && TryGetBaseSound(soundKey, out (AssetPack Pack, AssetManifestSound Sound) sound))
         {
             return sound.Pack.OpenSound(sound.Sound);
         }
@@ -291,6 +291,39 @@ public sealed class AssetPackSource<TPixels> : IAssetSource<TPixels>
         else
         {
             return true;
+        }
+    }
+
+    private bool TryGetBaseSound(AssetSoundKey key, out (AssetPack Pack, AssetManifestSound Sound) found)
+    {
+        if (!TryGetEntry(sounds, key, out found))
+        {
+            return false;
+        }
+
+        if (found.Sound.BaseId is not null)
+        {
+            return sounds.TryGetValue(GetBaseSoundId(key, found.Sound.BaseId), out found) && found.Sound.BaseId is null;
+        }
+        else
+        {
+            return true;
+        }
+    }
+
+    private static string GetBaseSoundId(AssetSoundKey key, string baseId)
+    {
+        if (key.Language is not null &&
+            AssetSoundKey.TryParse(baseId, null, out AssetSoundKey? baseKey) &&
+            baseKey.Language is null)
+        {
+            AssetSoundKey localizedBaseKey = baseKey with { Language = key.Language };
+
+            return localizedBaseKey.CanonicalId;
+        }
+        else
+        {
+            return baseId;
         }
     }
 

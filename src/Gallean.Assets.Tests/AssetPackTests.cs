@@ -171,6 +171,11 @@ public sealed class AssetPackTests
             rows.Add($"animation {FormatDerived(pack, animation.Id, animation.BaseId, animation.ColorTable)}");
         }
 
+        foreach (AssetManifestSound sound in pack.Manifest.Sounds)
+        {
+            rows.Add($"sound {FormatDerived(pack, sound.Id, sound.BaseId, colorTable: null)}");
+        }
+
         return rows;
     }
 
@@ -985,6 +990,8 @@ public sealed class AssetPackTests
             writer.AddDerivedSprite("unit-face/g000uu7563#mns", "unit-face/g000uu0007", MakeColorTable(2, [2, 3]));
             writer.AddDerivedAnimation("battle-unit/g000uu7562/idle/attacker#mns", "battle-unit/g000uu0007/idle/attacker", colorTable: null);
             writer.AddDerivedAnimation("battle-unit/g000uu7563/idle/attacker#mns", "battle-unit/g000uu0007/idle/attacker", MakeColorTable(3, [4, 5, 6]));
+            writer.AddSound("briefing-voice/s108sc0000#mns", MakeSound([7]));
+            writer.AddDerivedSound("briefing-voice/s109sc0000#mns", "briefing-voice/s108sc0000");
 
             writer.Complete();
         }
@@ -996,7 +1003,9 @@ public sealed class AssetPackTests
             "sprite unit-face/g000uu7562#mns base unit-face/g000uu0007",
             "sprite unit-face/g000uu7563#mns base unit-face/g000uu0007 color table 2 [2,3]",
             "animation battle-unit/g000uu7562/idle/attacker#mns base battle-unit/g000uu0007/idle/attacker",
-            "animation battle-unit/g000uu7563/idle/attacker#mns base battle-unit/g000uu0007/idle/attacker color table 3 [4,5,6]"
+            "animation battle-unit/g000uu7563/idle/attacker#mns base battle-unit/g000uu0007/idle/attacker color table 3 [4,5,6]",
+            "sound briefing-voice/s108sc0000#mns base ",
+            "sound briefing-voice/s109sc0000#mns base briefing-voice/s108sc0000"
         ]));
     }
 
@@ -1081,5 +1090,62 @@ public sealed class AssetPackTests
         Assert.That(FormatSpriteLayer(faceLayer), Is.EqualTo("px 10x12 [4]"));
         Assert.That(FormatColorTable(faceTable), Is.EqualTo("3 [8]"));
         Assert.That(ReadAll(Assert.NotNull(source.TryGetStream(faceKey))), Is.EqualTo(new byte[] { 3 }));
+    }
+
+    [Test]
+    public void DerivedSoundTest()
+    {
+        using Sandbox sb = Sandbox.Create();
+
+        AssetSoundKey copyVoice = new AssetSoundKey.BriefingVoice(new ScenarioId("S109SC0000")) { ModId = new ModId("mns") };
+        AssetSoundKey packedVoice = new AssetSoundKey.BriefingVoice(new ScenarioId("S110SC0000")) { ModId = new ModId("mns") };
+        AssetSoundKey danglingVoice = new AssetSoundKey.BriefingVoice(new ScenarioId("S111SC0000")) { ModId = new ModId("mns") };
+        AssetSoundKey chainedVoice = new AssetSoundKey.BriefingVoice(new ScenarioId("S112SC0000")) { ModId = new ModId("mns") };
+        AssetSoundKey music = new AssetSoundKey.BattleMusic(1) { ModId = new ModId("mns") };
+        AssetSoundKey attack = new AssetSoundKey.BattleUnitAttack(new UnitDefinitionId("g000uu7562"), 0) { ModId = new ModId("mns") };
+
+        using (AssetPack.Writer writer = AssetPack.Writer.Create(sb.GetPath("base.galleanpack"), sparse: false, new DateTimeOffset(2026, 1, 2, 3, 4, 5, TimeSpan.Zero), "0.1.0+2d40300"))
+        {
+            writer.AddSound("briefing-voice/s108sc0000", MakeSound([1, 1]));
+            writer.AddSound("briefing-voice/s108sc0000@de", MakeSound([2, 2]));
+            writer.AddSound("menu-music", MakeSound([3, 3]));
+            writer.AddSound(
+                "battle-unit-attack/g000uu0007/0",
+                new AssetSound(new AssetSoundMetadata(AnimationFrame: 3, StartTime: TimeSpan.FromMilliseconds(20.0)), AssetStream.FromBytes(new byte[] { 4, 4 })));
+
+            writer.Complete();
+        }
+
+        using (AssetPack.Writer writer = AssetPack.Writer.Create(sb.GetPath("mod.galleanpack"), sparse: true, new DateTimeOffset(2026, 1, 2, 3, 4, 5, TimeSpan.Zero), "0.1.0+2d40300"))
+        {
+            writer.AddDerivedSound("briefing-voice/s109sc0000#mns", "briefing-voice/s108sc0000");
+            writer.AddDerivedSound("briefing-voice/s110sc0000#mns", "briefing-voice/s108sc0000");
+            writer.AddSound("briefing-voice/s110sc0000#mns@de", MakeSound([5, 5]));
+            writer.AddDerivedSound("briefing-voice/s111sc0000#mns", "briefing-voice/s999sc0000");
+            writer.AddDerivedSound("briefing-voice/s112sc0000#mns", "briefing-voice/s109sc0000#mns");
+            writer.AddDerivedSound("battle-music/1#mns", "menu-music");
+            writer.AddDerivedSound("battle-unit-attack/g000uu7562/0#mns", "battle-unit-attack/g000uu0007/0");
+
+            writer.Complete();
+        }
+
+        using AssetPackSource<ReadOnlyMemory<byte>> source = new(
+            [AssetPack.Read(sb.GetPath("base.galleanpack")), AssetPack.Read(sb.GetPath("mod.galleanpack"))],
+            NullDecoder.Instance);
+
+        Assert.That(ReadAll(Assert.NotNull(source.TryGetStream(copyVoice))), Is.EqualTo(new byte[] { 1, 1 }));
+        Assert.That(ReadAll(Assert.NotNull(source.TryGetStream(copyVoice with { Language = Language.German }))), Is.EqualTo(new byte[] { 2, 2 }));
+        Assert.That(ReadAll(Assert.NotNull(source.TryGetStream(copyVoice with { Language = Language.Polish }))), Is.EqualTo(new byte[] { 1, 1 }));
+        Assert.That(ReadAll(Assert.NotNull(source.TryGetSound(copyVoice with { Language = Language.German })).Data), Is.EqualTo(new byte[] { 2, 2 }));
+        Assert.That(ReadAll(Assert.NotNull(source.TryGetStream(packedVoice))), Is.EqualTo(new byte[] { 1, 1 }));
+        Assert.That(ReadAll(Assert.NotNull(source.TryGetStream(packedVoice with { Language = Language.German }))), Is.EqualTo(new byte[] { 5, 5 }));
+        Assert.That(ReadAll(Assert.NotNull(source.TryGetStream(packedVoice with { Language = Language.Polish }))), Is.EqualTo(new byte[] { 1, 1 }));
+        Assert.That(source.TryGetSound(danglingVoice), Is.Null);
+        Assert.That(source.TryGetSoundMetadata(danglingVoice), Is.Null);
+        Assert.That(source.TryGetStream(danglingVoice), Is.Null);
+        Assert.That(source.TryGetSound(chainedVoice), Is.Null);
+        Assert.That(ReadAll(Assert.NotNull(source.TryGetSound(music with { Language = Language.German })).Data), Is.EqualTo(new byte[] { 3, 3 }));
+        Assert.That(ReadAll(Assert.NotNull(source.TryGetSound(attack)).Data), Is.EqualTo(new byte[] { 4, 4 }));
+        Assert.That(source.TryGetSoundMetadata(attack), Is.EqualTo(new AssetSoundMetadata(AnimationFrame: 3, StartTime: TimeSpan.FromMilliseconds(20.0))));
     }
 }
