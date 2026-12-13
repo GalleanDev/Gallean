@@ -7,10 +7,24 @@ internal sealed partial class DragDropViewModel(GameModel gameModel, IDragDropPr
     [ObservableProperty]
     public partial IDragSourceReference? Dragged { get; private set; }
 
+    [ObservableProperty]
+    public partial IDragTargetReference? Target { get; private set; }
+
     public void BeginDrag(IDragSourceReference source)
     {
         Dragged = source;
         provider.OnDragChanged();
+    }
+
+    public void Hover(IDragTargetReference? target)
+    {
+        if (Equals(Target, target))
+        {
+            return;
+        }
+
+        Target = target;
+        provider.OnDragTargetChanged();
     }
 
     public void EndDrag()
@@ -21,6 +35,7 @@ internal sealed partial class DragDropViewModel(GameModel gameModel, IDragDropPr
         }
 
         Dragged = null;
+        Target = null;
         provider.OnDragChanged();
     }
 

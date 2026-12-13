@@ -16,6 +16,7 @@ internal sealed partial class BattleScreenView : UserControl
     public BattleScreenView()
     {
         InitializeComponent();
+        DragDropBehavior.Attach(this);
 
         Battlefield.AddHandler(PointerPressedEvent, OnBattlefieldPointerPressed, RoutingStrategies.Bubble, true);
         Battlefield.AddHandler(PointerReleasedEvent, OnBattlefieldPointerReleased, RoutingStrategies.Bubble, true);

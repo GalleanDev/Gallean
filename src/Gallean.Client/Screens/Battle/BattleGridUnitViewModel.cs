@@ -21,7 +21,7 @@ internal sealed partial class BattleGridUnitViewModel(
     Color? marker,
     IReadOnlyList<BattleFeedbackViewModel> feedback,
     IReadOnlyList<UnitStatusViewModel> statuses,
-    AnimationRange hitpointsAnimation) : ObservableObject, IEquatable<BattleGridUnitViewModel>
+    AnimationRange hitpointsAnimation) : ObservableObject, IDropTarget, IEquatable<BattleGridUnitViewModel>
 {
     public BattleUnitId UnitId { get; } = unitId;
 
@@ -75,6 +75,8 @@ internal sealed partial class BattleGridUnitViewModel(
     public partial AnimationRange HitpointsAnimation { get; private set; } = hitpointsAnimation;
 
     public Color? Overlay => ResolveOverlay(Statuses);
+
+    public IDragTargetReference DropReference => Tile;
 
     public void Update(BattleGridUnitViewModel other)
     {

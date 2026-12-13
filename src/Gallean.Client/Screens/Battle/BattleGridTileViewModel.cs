@@ -7,7 +7,7 @@ internal sealed partial class BattleGridTileViewModel(
     BattleGridTile tile,
     int row,
     int column,
-    Color? marker) : ObservableObject, IEquatable<BattleGridTileViewModel>
+    Color? marker) : ObservableObject, IDropTarget, IEquatable<BattleGridTileViewModel>
 {
     public BattleGridTile Tile { get; } = tile;
 
@@ -19,6 +19,8 @@ internal sealed partial class BattleGridTileViewModel(
 
     [ObservableProperty]
     public partial Color? Marker { get; private set; } = marker;
+
+    public IDragTargetReference DropReference => Tile;
 
     public void Update(BattleGridTileViewModel other)
     {
