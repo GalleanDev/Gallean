@@ -91,6 +91,7 @@ internal static class TestHelpers
             ReduceLevelResistancePercent: 0,
             AttackId: null,
             RemoveSecondaryAttack: false,
+            AttackType: null,
             AttackConversion: null,
             AttackSource: null,
             AttackReach: null,

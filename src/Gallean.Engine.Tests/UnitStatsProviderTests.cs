@@ -2486,4 +2486,123 @@ public sealed class UnitStatsProviderTests
             ExperienceNextLevel: 1000,
             AttacksTwice: false)));
     }
+
+    [Test]
+    public void AttackTypeTest()
+    {
+        UnitAttackDefinition paralyze = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("paralyze"), initiative: 50, damage: 0, accuracy: 70, reach: UnitAttackReach.Any) with
+        {
+            Type = UnitAttackType.Paralyze,
+            Source = UnitAttackSource.Mind
+        };
+        UnitAttackDefinition burn = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("burn"), initiative: 50, damage: 10, accuracy: 90, reach: UnitAttackReach.Any) with
+        {
+            Source = UnitAttackSource.Fire
+        };
+        UnitAttackDefinition heal = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("heal"), initiative: 50, damage: 0, accuracy: 100, reach: UnitAttackReach.Any) with
+        {
+            Type = UnitAttackType.Heal,
+            Source = UnitAttackSource.Life,
+            Heal = 40
+        };
+        UnitDefinition fighterDefinition = TestHelpers.SimpleUnitDefinition("fighter", maxHitpoints: 100, initiative: 50, damage: 40) with
+        {
+            SecondaryAttack = paralyze
+        };
+        UnitDefinition arsonistDefinition = TestHelpers.SimpleUnitDefinition("arsonist", maxHitpoints: 100, initiative: 50, damage: 30) with
+        {
+            SecondaryAttack = burn
+        };
+        UnitDefinition healerDefinition = TestHelpers.SimpleUnitDefinition("healer", maxHitpoints: 100, initiative: 50, damage: 0) with
+        {
+            Attack = heal
+        };
+        UnitDynamicUpgradeDefinition dynamicUpgrade = new(
+            fighterDefinition.Id,
+            UpgradeChangeLevel: 10,
+            LowLevelUpgrade: UnitDynamicUpgrade.Empty with { Damage = 10 },
+            HighLevelUpgrade: UnitDynamicUpgrade.Empty);
+        UnitModifierDefinition drainLifeOverflow = TestHelpers.SimpleModifier("drainLifeOverflow") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with { AttackType = UnitAttackType.DrainLifeOverflow }
+        };
+        UnitModifierDefinition damage = TestHelpers.SimpleModifier("damage") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with { AttackType = UnitAttackType.Damage }
+        };
+        UnitModifierDefinition blister = TestHelpers.SimpleModifier("blister") with
+        {
+            ConditionalEffects =
+            [
+                new UnitModifierConditionalEffects(
+                    [],
+                    TestHelpers.SimpleModifierEffects() with { AttackType = UnitAttackType.Blister },
+                    IsSecondaryAttack: true,
+                    IsWoundScaled: false)
+            ]
+        };
+        UnitModifierDefinition giveProtection = TestHelpers.SimpleModifier("giveProtection") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with { AttackType = UnitAttackType.GiveProtection }
+        };
+        IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()
+            .AddUnit(fighterDefinition)
+            .AddUnit(arsonistDefinition)
+            .AddUnit(healerDefinition)
+            .AddUnitDynamicUpgrade(dynamicUpgrade)
+            .AddUnitModifier(drainLifeOverflow)
+            .AddUnitModifier(damage)
+            .AddUnitModifier(blister)
+            .AddUnitModifier(giveProtection)
+            .Build();
+        GlobalVariables globals = new();
+
+        BattleUnit fighter = new(new BattleUnitId(0), null, fighterDefinition.Id, BattleSide.Defender, 100, 0, 0, 3, [UnitModifier.Permanent(drainLifeOverflow.Id)], [], null, [], null, false);
+        BattleUnit duelist = new(new BattleUnitId(1), null, fighterDefinition.Id, BattleSide.Defender, 100, 0, 0, 3, [UnitModifier.Permanent(damage.Id)], [], null, [], null, false);
+        BattleUnit arsonist = new(new BattleUnitId(2), null, arsonistDefinition.Id, BattleSide.Defender, 100, 0, 0, 1, [UnitModifier.Permanent(blister.Id)], [], null, [], null, false);
+        BattleUnit healer = new(new BattleUnitId(3), null, healerDefinition.Id, BattleSide.Defender, 100, 0, 0, 1, [UnitModifier.Permanent(giveProtection.Id)], [], null, [], null, false);
+        BattleState state = new BattleStateBuilder(definitions)
+            .Add(fighter, GridPosition.FrontBottom)
+            .Add(duelist, GridPosition.FrontCenter)
+            .Add(arsonist, GridPosition.FrontTop)
+            .Add(healer, GridPosition.BackCenter)
+            .Build(BattleModifiers.None, TestHelpers.SimpleBattleInfo());
+
+        UnitStatsProvider provider = new(definitions, globals, GameScenarioProvider.Empty.Definition);
+
+        UnitAttackDefinition fighterDrainLifeOverflow = fighterDefinition.Attack with
+        {
+            Type = UnitAttackType.DrainLifeOverflow,
+            Damage = 60
+        };
+
+        Assert.That(provider.GetBattleUnitAttacks(state, fighter.Id), Is.EqualTo(new UnitAttacks(fighterDrainLifeOverflow, paralyze)));
+        Assert.That(provider.GetBattleUnitAttacks(state, duelist.Id), Is.EqualTo(new UnitAttacks(fighterDefinition.Attack, paralyze)));
+        Assert.That(provider.GetBattleUnitAttacks(state, arsonist.Id), Is.EqualTo(new UnitAttacks(
+            arsonistDefinition.Attack,
+            burn with { Type = UnitAttackType.Blister })));
+        Assert.That(provider.GetBattleUnitAttacks(state, healer.Id), Is.EqualTo(new UnitAttacks(
+            heal with { Type = UnitAttackType.GiveProtection },
+            null)));
+        Assert.That(provider.GetBattleAttackStats(state, fighter.Id, fighterDrainLifeOverflow), Is.EqualTo(new UnitAttackStats(
+            Source: UnitAttackSource.Weapon,
+            Reach: UnitAttackReach.Any,
+            IsInfinite: false,
+            InfiniteChancePercent: 0,
+            Accuracy: 100,
+            AccuracyReductionPerTarget: 0,
+            Damage: 60,
+            MaxDamage: 300,
+            Heal: 0,
+            DrainPercent: 50,
+            IncreaseDamagePercent: 0,
+            ReduceDamagePercent: 0,
+            ReduceInitiativePercent: 0,
+            CriticalHitDamagePercent: 0,
+            CriticalHitAccuracy: 0,
+            CriticalHitDamage: 0,
+            DamageRatio: new UnitAttackDamageRatio.Additional(100),
+            DamageShare: 1.0,
+            WardModifierIds: [])));
+    }
 }

@@ -56,15 +56,7 @@ internal static class UnitStatsCalculator
             GetAttack(definition, effects, definitions),
             GetSecondaryAttack(definition, secondaryAttackEffects, definitions));
 
-        foreach (UnitModifierEffects modifierEffects in effects)
-        {
-            if (modifierEffects.AttackConversion is { } conversion)
-            {
-                attacks = UnitAttacksCalculator.Convert(attacks, conversion, definition, level, hitpoints, definitions, globals);
-            }
-        }
-
-        return attacks;
+        return UnitAttacksCalculator.Convert(attacks, effects, secondaryAttackEffects, definition, level, hitpoints, definitions, globals);
     }
 
     private static UnitAttackDefinition GetAttack(
