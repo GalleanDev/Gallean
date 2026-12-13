@@ -2058,7 +2058,7 @@ public static class ScenarioLoader
             {
                 UnitDefinitionId definitionId = new(unitId);
                 UnitDefinition definition = definitions.GetUnit(definitionId);
-                GridPosition gridPosition = new(position % 2, position / 2);
+                GridPosition gridPosition = GridPositionDecoder.Decode(position);
 
                 if (definition.IsLarge && gridPosition.IsBackLine)
                 {
@@ -2609,7 +2609,7 @@ public static class ScenarioLoader
             return false;
         }
 
-        GridPosition gridPosition = new(position % 2, position / 2);
+        GridPosition gridPosition = GridPositionDecoder.Decode(position);
         gridBuilder.Place(worldUnit, gridPosition, definition.IsLarge);
 
         return true;
