@@ -94,6 +94,7 @@ public sealed class DatabaseTests
         Assert.That(FindEmptyTables(db), Is.EqualTo([
             "AttackReachOffsets",
             "AttackReachOffsetsByReachId",
+            "ScriptModules",
             "UnitGroupModifiers",
             "UnitGroupModifiersByBelongsToId",
             "UnitModifierConditionalEffects",
