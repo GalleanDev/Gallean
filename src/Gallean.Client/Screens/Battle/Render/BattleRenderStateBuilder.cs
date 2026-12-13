@@ -188,7 +188,7 @@ internal sealed class BattleRenderStateBuilder(
             return [];
         }
 
-        if (presence == Presence.Alive && unit.ExperienceGained > 0)
+        if (presence is not Presence.Dead && unit.ExperienceGained > 0)
         {
             Feedback feedback = Feedback.Experience(unit.ExperienceGained);
 

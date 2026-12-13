@@ -506,9 +506,7 @@ internal sealed partial class BattleAnimationStateBuilder(
             return Empty.Value;
         }
 
-        if (ev.ExperienceGained > 0 &&
-            timelines.TryGetValue(ev.UnitId, out UnitTimeline? timeline) &&
-            timeline.IsAlive)
+        if (ev.ExperienceGained > 0 && timelines.TryGetValue(ev.UnitId, out UnitTimeline? timeline))
         {
             AddOutcomeFeedback(timeline, ResolveFeedbackTime(), Feedback.Experience(ev.ExperienceGained));
         }
@@ -715,14 +713,18 @@ internal sealed partial class BattleAnimationStateBuilder(
             TimeSpan start = step.Start;
             TimeSpan swap = start + ResolveRevealOffset(effectKey);
 
-            AddEffect(new BattleAnimationState.EffectEntry(
-                effectKey,
-                timeline.Unit.Footprint,
-                start,
-                duration));
+            if (timeline.IsAlive)
+            {
+                AddEffect(new BattleAnimationState.EffectEntry(
+                    effectKey,
+                    timeline.Unit.Footprint,
+                    start,
+                    duration));
+            }
 
             AddFormHitpoints(timeline, swap, ev.Hitpoints, ev.MaxHitpoints);
             AddForm(timeline, swap, ev.ToDefinitionId, timeline.CurrentFacing);
+            AddFeedback(timeline, ResolveFeedbackTime(), new Feedback(FeedbackType.Heal, Tr("Level up!")));
         }
 
         return Empty.Value;

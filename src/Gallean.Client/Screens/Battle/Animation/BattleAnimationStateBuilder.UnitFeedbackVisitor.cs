@@ -209,7 +209,7 @@ internal sealed partial class BattleAnimationStateBuilder
 
         public (BattleUnitId Unit, Feedback Feedback)? Visit(BattleUnitUpgradedEvent ev, Empty context)
         {
-            return (ev.UnitId, new Feedback(FeedbackType.Heal, Tr("Level up!")));
+            return null;
         }
 
         public (BattleUnitId Unit, Feedback Feedback)? Visit(BattleUnitTurnStartedEvent ev, Empty context)
