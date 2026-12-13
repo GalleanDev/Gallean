@@ -59,7 +59,7 @@ public sealed class GameLoaderTests
     [Test]
     public void LoadCampaignsEnglishTest()
     {
-        (IReadOnlyList<GameCampaign> campaigns, _, _, _) = new GameLoader(new RandomProvider(0), GameDataCommon.Path, modId: null).LoadCampaigns(Language.English);
+        (IReadOnlyList<GameCampaign> campaigns, _, _, _) = new GameLoader(new RandomProvider(0), GameDataCommon.Path, mod: null).LoadCampaigns(Language.English);
 
         GameScenario tutorial = FindScenario(campaigns, GameLoader.TutorialScenarioId);
 
@@ -71,7 +71,7 @@ public sealed class GameLoaderTests
     [Test]
     public void LoadCampaignsRussianTest()
     {
-        (IReadOnlyList<GameCampaign> campaigns, _, _, _) = new GameLoader(new RandomProvider(0), GameDataCommon.Path, modId: null).LoadCampaigns(Language.Russian);
+        (IReadOnlyList<GameCampaign> campaigns, _, _, _) = new GameLoader(new RandomProvider(0), GameDataCommon.Path, mod: null).LoadCampaigns(Language.Russian);
 
         GameScenario antagonists = FindScenario(campaigns, "S095SC0000");
         GameScenario tutorial = FindScenario(campaigns, GameLoader.TutorialScenarioId);
@@ -91,7 +91,7 @@ public sealed class GameLoaderTests
             modId: null, CustomScenarioType.Scenario,
             File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory, "TestScenarios", "GreywaterCrossing.sg")));
 
-        (GameSession session, IGameTextProvider texts) = new GameLoader(new RandomProvider(0), GameDataCommon.Path, modId: null).LoadScenario("S900SC0000", customScenario, worldState: null, Language.English);
+        (GameSession session, IGameTextProvider texts) = new GameLoader(new RandomProvider(0), GameDataCommon.Path, mod: null).LoadScenario("S900SC0000", customScenario, worldState: null, Language.English);
         ScenarioDefinition definition = session.EngineContext.Scenario.Definition;
 
         Assert.That(definition.Id, Is.EqualTo(new ScenarioId("S900SC0000")));
@@ -114,7 +114,7 @@ public sealed class GameLoaderTests
         CustomScenarioFile customScenario = CustomScenarioFile.Create(
             modId: null, CustomScenarioType.Campaign,
             File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory, "TestScenarios", "GreywaterChronicle.csg")));
-        GameLoader gameLoader = new(new RandomProvider(0), GameDataCommon.Path, modId: null);
+        GameLoader gameLoader = new(new RandomProvider(0), GameDataCommon.Path, mod: null);
 
         GameCampaign campaign = gameLoader.LoadCustomCampaign(customScenario, Language.English);
         (GameSession session, _) = gameLoader.LoadScenario("S900SC0000", customScenario, worldState: null, Language.English);
@@ -143,16 +143,16 @@ public sealed class GameLoaderTests
         sb.CreateDirectory("Data/Mods/nevendaar");
         ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"));
 
-        GameLoader gameLoader = new(new RandomProvider(0), GameDataCommon.Path, modId: null);
-        GameLoader modGameLoader = new(new RandomProvider(0), sb.GetPath("Data.galleandata"), new ModId("nevendaar"));
+        GameLoader gameLoader = new(new RandomProvider(0), GameDataCommon.Path, mod: null);
+        GameLoader modGameLoader = new(new RandomProvider(0), sb.GetPath("Data.galleandata"), new ModInfo(new ModId("nevendaar"), "Nevendaar", "1.2"));
 
         (IReadOnlyList<GameCampaign> campaigns, _, _, _) = gameLoader.LoadCampaigns(Language.English);
         (IReadOnlyList<GameCampaign> modCampaigns, _, _, _) = modGameLoader.LoadCampaigns(Language.English);
         (GameSession session, _) = gameLoader.LoadScenario("S095SC0000", customScenario: null, worldState: null, Language.English);
         (GameSession modSession, _) = modGameLoader.LoadScenario("S095SC0000", customScenario: null, worldState: null, Language.English);
 
-        Assert.That(gameLoader.ModId, Is.Null);
-        Assert.That(modGameLoader.ModId, Is.EqualTo(new ModId("nevendaar")));
+        Assert.That(gameLoader.Mod, Is.Null);
+        Assert.That(modGameLoader.Mod, Is.EqualTo(new ModInfo(new ModId("nevendaar"), "Nevendaar", "1.2")));
         Assert.That(FindScenario(campaigns, "S095SC0000").ModId, Is.Null);
         Assert.That(FindScenario(modCampaigns, "S095SC0000").ModId, Is.EqualTo(new ModId("nevendaar")));
         Assert.That(modSession.World.State, Is.EqualTo(session.World.State));

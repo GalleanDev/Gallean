@@ -362,8 +362,8 @@ public sealed class ScenarioSelectScreenViewModelTests
         sb.CreateDirectory("Data/Mods/nevendaar");
         ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"));
 
-        GameLoader gameLoader = new(new RandomProvider(0), GameDataCommon.Path, modId: null);
-        GameLoader modGameLoader = new(new RandomProvider(0), sb.GetPath("Data.galleandata"), new ModId("nevendaar"));
+        GameLoader gameLoader = new(new RandomProvider(0), GameDataCommon.Path, mod: null);
+        GameLoader modGameLoader = new(new RandomProvider(0), sb.GetPath("Data.galleandata"), new ModInfo(new ModId("nevendaar"), "Nevendaar", "1.2"));
         CustomScenarioStore customScenarioStore = new(sb.GetPath("scenarios"));
         using GameViewModel gameViewModel = new TestGameViewModelBuilder()
             .WithGameLoaders([gameLoader, modGameLoader])

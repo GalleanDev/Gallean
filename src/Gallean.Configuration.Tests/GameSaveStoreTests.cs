@@ -86,7 +86,7 @@ public sealed class GameSaveStoreTests
             .WithPlayer(player)
             .BuildSession();
         WorldState state = session.World.State;
-        GameSaveMetadata metadata = new("First", GameSaveType.Manual, "scenario-1", "Scenario One", 1, new DateTimeOffset(2026, 1, 2, 3, 4, 5, TimeSpan.Zero), "0.1.0+2d40300", ModId: "nevendaar");
+        GameSaveMetadata metadata = new("First", GameSaveType.Manual, "scenario-1", "Scenario One", 1, new DateTimeOffset(2026, 1, 2, 3, 4, 5, TimeSpan.Zero), "0.1.0+2d40300", ModId: "nevendaar", ModVersion: "1.2");
         GameSaveStore store = new(sb.GetPath("saves"), 10);
 
         await store.SaveAsync(new GameSaveId(1), metadata, state);

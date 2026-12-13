@@ -33,6 +33,7 @@ namespace Gallean.Entities;
 [JsonSerializable(typeof(List<Db.LeaderAbility>), TypeInfoPropertyName = "LeaderAbilityListInfo")]
 [JsonSerializable(typeof(List<Db.LeaderUpgrade>), TypeInfoPropertyName = "LeaderUpgradeListInfo")]
 [JsonSerializable(typeof(List<Db.Lord>), TypeInfoPropertyName = "LordListInfo")]
+[JsonSerializable(typeof(Db.ModManifest), TypeInfoPropertyName = "ModManifestInfo")]
 [JsonSerializable(typeof(List<Db.MoveAbility>), TypeInfoPropertyName = "MoveAbilityListInfo")]
 [JsonSerializable(typeof(List<Db.Race>), TypeInfoPropertyName = "RaceListInfo")]
 [JsonSerializable(typeof(List<Db.ScenarioBag>), TypeInfoPropertyName = "ScenarioBagListInfo")]

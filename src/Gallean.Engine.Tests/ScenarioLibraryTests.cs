@@ -187,4 +187,31 @@ public sealed class ScenarioLibraryTests
             () => library.OpenCampaignFile(stream),
             Throws.TypeOf<InvalidDataException>().With.Message.EqualTo("Archive does not start with 'MQDB'."));
     }
+
+    [Test]
+    public void LoadModsTest()
+    {
+        using Sandbox sb = Sandbox.Create();
+
+        sb.CreateDirectory("Data/Mods/alliance");
+        sb.CreateDirectory("Data/Mods/nevendaar");
+        sb.WriteTextFile("Data/Mods/alliance/Mod.json", """{"Name":"Alliance","Version":"0.9"}""");
+        sb.WriteTextFile("Data/Mods/nevendaar/Mod.json", """{"Name":"Nevendaar","Version":"1.2"}""");
+        ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"));
+
+        IReadOnlyList<ModInfo> mods = ScenarioLibrary.LoadMods(sb.GetPath("Data.galleandata"));
+
+        Assert.That(mods, Is.EqualTo([
+            new ModInfo(new ModId("alliance"), "Alliance", "0.9"),
+            new ModInfo(new ModId("nevendaar"), "Nevendaar", "1.2")
+        ]));
+    }
+
+    [Test]
+    public void LoadModsEmptyTest()
+    {
+        IReadOnlyList<ModInfo> mods = ScenarioLibrary.LoadMods(GameDataCommon.Path);
+
+        Assert.That(mods, Is.Empty);
+    }
 }

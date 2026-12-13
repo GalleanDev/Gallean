@@ -11,16 +11,18 @@ public sealed class ScenarioLibrary(IRandomProvider random, string gameDataPath,
     private readonly Lazy<GlobalVariables> globalVariables = new(() => LoadGlobalVariables(gameDataPath, modId));
     private readonly Lazy<ScenarioDatabaseIndex> scenarioDatabaseIndex = new(() => ScenarioDatabaseLoader.LoadIndex(gameDataPath, ConvertModId(modId)));
 
-    public static IReadOnlyList<ModId> LoadModIds(string gameDataPath)
+    public static IReadOnlyList<ModInfo> LoadMods(string gameDataPath)
     {
-        List<ModId> modIds = [];
+        List<ModInfo> mods = [];
 
         foreach (Db.ModId modId in ModLoader.LoadModIds(gameDataPath))
         {
-            modIds.Add(new ModId(modId.Value));
+            Db.ModManifest manifest = ModLoader.LoadManifest(gameDataPath, modId);
+
+            mods.Add(new ModInfo(new ModId(modId.Value), manifest.Name, manifest.Version));
         }
 
-        return modIds;
+        return mods;
     }
 
     public (IReadOnlyList<ScenarioCampaign> Campaigns, IGameTextProvider Texts, IGameDefinitionProvider Definitions, IUnitStatsProvider Stats) LoadCampaigns(Language language)

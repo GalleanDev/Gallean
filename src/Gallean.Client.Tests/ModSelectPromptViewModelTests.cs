@@ -1,6 +1,7 @@
 using System.IO.Compression;
 using Gallean.Common;
 using Gallean.Configuration;
+using Gallean.Engine;
 using Gallean.Entities.GameData;
 using Gallean.Tests.Common;
 
@@ -14,13 +15,15 @@ public sealed class ModSelectPromptViewModelTests
         using Sandbox sb = Sandbox.Create();
 
         ZipFile.ExtractToDirectory(GameDataCommon.Path, sb.GetPath("Data"));
+        sb.CreateDirectory("Data/Mods/alliance");
         sb.CreateDirectory("Data/Mods/nevendaar");
         ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"));
 
-        GameLoader gameLoader = new(new RandomProvider(0), GameDataCommon.Path, modId: null);
-        GameLoader modGameLoader = new(new RandomProvider(0), sb.GetPath("Data.galleandata"), new ModId("nevendaar"));
+        GameLoader gameLoader = new(new RandomProvider(0), GameDataCommon.Path, mod: null);
+        GameLoader allianceGameLoader = new(new RandomProvider(0), sb.GetPath("Data.galleandata"), new ModInfo(new ModId("alliance"), "Alliance", "0.9"));
+        GameLoader nevendaarGameLoader = new(new RandomProvider(0), sb.GetPath("Data.galleandata"), new ModInfo(new ModId("nevendaar"), "Nevendaar", "1.2"));
         using GameViewModel gameViewModel = new TestGameViewModelBuilder()
-            .WithGameLoaders([gameLoader, modGameLoader])
+            .WithGameLoaders([gameLoader, allianceGameLoader, nevendaarGameLoader])
             .WithSaveStore(new GameSaveStore(sb.GetPath("saves"), 10))
             .Build();
         await gameViewModel.ShowMainMenuCommand.ExecuteAsync(null);
@@ -32,12 +35,13 @@ public sealed class ModSelectPromptViewModelTests
         ModSelectPromptViewModel prompt = Assert.IsOfType<ModSelectPromptViewModel>(gameViewModel.TopScreen);
 
         Assert.That(prompt.Items, Is.EqualTo([
-            new ModSelectItemViewModel(ModId: null, "Original game"),
-            new ModSelectItemViewModel(new ModId("nevendaar"), "nevendaar")
+            new ModSelectItemViewModel(ModId: null, "Original game", Version: null),
+            new ModSelectItemViewModel(new ModId("alliance"), "Alliance", "0.9"),
+            new ModSelectItemViewModel(new ModId("nevendaar"), "Nevendaar", "1.2")
         ]));
-        Assert.That(prompt.SelectedItem, Is.EqualTo(new ModSelectItemViewModel(ModId: null, "Original game")));
+        Assert.That(prompt.SelectedItem, Is.EqualTo(new ModSelectItemViewModel(ModId: null, "Original game", Version: null)));
 
-        prompt.SelectedItem = prompt.Items[1];
+        prompt.SelectedItem = prompt.Items[2];
         await prompt.SelectCommand.ExecuteAsync(null);
 
         ScenarioSelectScreenViewModel screen = Assert.IsOfType<ScenarioSelectScreenViewModel>(gameViewModel.TopScreen);
@@ -55,8 +59,8 @@ public sealed class ModSelectPromptViewModelTests
         sb.CreateDirectory("Data/Mods/nevendaar");
         ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"));
 
-        GameLoader gameLoader = new(new RandomProvider(0), GameDataCommon.Path, modId: null);
-        GameLoader modGameLoader = new(new RandomProvider(0), sb.GetPath("Data.galleandata"), new ModId("nevendaar"));
+        GameLoader gameLoader = new(new RandomProvider(0), GameDataCommon.Path, mod: null);
+        GameLoader modGameLoader = new(new RandomProvider(0), sb.GetPath("Data.galleandata"), new ModInfo(new ModId("nevendaar"), "Nevendaar", "1.2"));
         using GameViewModel gameViewModel = new TestGameViewModelBuilder()
             .WithGameLoaders([gameLoader, modGameLoader])
             .WithSaveStore(new GameSaveStore(sb.GetPath("saves"), 10))
@@ -85,8 +89,8 @@ public sealed class ModSelectPromptViewModelTests
         sb.CreateDirectory("Data/Mods/nevendaar");
         ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"));
 
-        GameLoader gameLoader = new(new RandomProvider(0), GameDataCommon.Path, modId: null);
-        GameLoader modGameLoader = new(new RandomProvider(0), sb.GetPath("Data.galleandata"), new ModId("nevendaar"));
+        GameLoader gameLoader = new(new RandomProvider(0), GameDataCommon.Path, mod: null);
+        GameLoader modGameLoader = new(new RandomProvider(0), sb.GetPath("Data.galleandata"), new ModInfo(new ModId("nevendaar"), "Nevendaar", "1.2"));
         using GameViewModel gameViewModel = new TestGameViewModelBuilder()
             .WithGameLoaders([gameLoader, modGameLoader])
             .WithSaveStore(new GameSaveStore(sb.GetPath("saves"), 10))

@@ -4,13 +4,13 @@ using Gallean.Engine;
 
 namespace Gallean.Client;
 
-internal sealed class GameLoader(IRandomProvider random, string gameDataPath, ModId? modId)
+internal sealed class GameLoader(IRandomProvider random, string gameDataPath, ModInfo? mod)
 {
     public const string TutorialScenarioId = "S253SC0000";
 
-    private readonly ScenarioLibrary library = new(random, gameDataPath, modId);
+    private readonly ScenarioLibrary library = new(random, gameDataPath, mod?.Id);
 
-    public ModId? ModId => modId;
+    public ModInfo? Mod => mod;
 
     public (IReadOnlyList<GameCampaign> Campaigns, IGameTextProvider Texts, IGameDefinitionProvider Definitions, IUnitStatsProvider Stats) LoadCampaigns(Language language)
     {
@@ -74,7 +74,7 @@ internal sealed class GameLoader(IRandomProvider random, string gameDataPath, Mo
         IGameTextProvider texts)
     {
         return new GameScenario(
-            ModId,
+            mod?.Id,
             customScenarioId,
             scenario.Id.Value,
             texts.GetScenarioText(scenario.InfoTexts.Name),

@@ -9,7 +9,7 @@ internal sealed class TestGameViewModelBuilder
     private IAssetProvider assets = NullAssetProvider.Instance;
     private IAssetPreloader assetPreloader = NullAssetPreloader.Instance;
     private IAudioPlayer audioPlayer = new NullAudioPlayer();
-    private IReadOnlyList<GameLoader> gameLoaders = [new(new RandomProvider(0), GameDataCommon.Path, modId: null)];
+    private IReadOnlyList<GameLoader> gameLoaders = [new(new RandomProvider(0), GameDataCommon.Path, mod: null)];
     private GameSaveStore saveStore = new(Path.Combine(TestContext.CurrentContext.WorkDirectory, "saves"), GameSettings.DefaultAutoSaveLimit);
     private LeaderStore leaderStore = new(Path.Combine(TestContext.CurrentContext.WorkDirectory, "leaders"));
     private CustomScenarioStore customScenarioStore = new(Path.Combine(TestContext.CurrentContext.WorkDirectory, "scenarios"));

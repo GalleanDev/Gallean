@@ -11,7 +11,8 @@ public sealed record GameSaveMetadata(
     DateTimeOffset SavedAt,
     string? SavedBy = null,
     [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string? CustomScenarioId = null,
-    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string? ModId = null)
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string? ModId = null,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string? ModVersion = null)
 {
     public const int MaxNameLength = 256;
 }

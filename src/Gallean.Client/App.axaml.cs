@@ -82,11 +82,11 @@ internal sealed class App(ILog log, GCMemoryInfo memoryInfo) : Application
         }
 
         FreeThreadedRandomProvider random = new();
-        List<GameLoader> gameLoaders = [new(random, GameDataCommon.Path, modId: null)];
+        List<GameLoader> gameLoaders = [new(random, GameDataCommon.Path, mod: null)];
 
-        foreach (ModId modId in ScenarioLibrary.LoadModIds(GameDataCommon.Path))
+        foreach (ModInfo mod in ScenarioLibrary.LoadMods(GameDataCommon.Path))
         {
-            gameLoaders.Add(new GameLoader(random, GameDataCommon.Path, modId));
+            gameLoaders.Add(new GameLoader(random, GameDataCommon.Path, mod));
         }
 
         GameSaveStore gameSaveStore = new(AppDirectories.Saves, gameSettings.AutoSaveLimit);

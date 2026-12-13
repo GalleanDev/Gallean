@@ -1,8 +1,11 @@
+using Gallean.Common;
+
 namespace Gallean.Entities;
 
 public static class ModLoader
 {
     private const string ModsDirectoryName = "Mods";
+    private const string ManifestFileName = "Mod.json";
 
     public static IReadOnlyList<Db.ModId> LoadModIds(string archivePath)
     {
@@ -34,6 +37,22 @@ public static class ModLoader
         }
 
         return modIds;
+    }
+
+    public static Db.ModManifest LoadManifest(string archivePath, Db.ModId modId)
+    {
+        using DbArchive archive = DbArchive.Open(archivePath);
+
+        DbArchive.File file = archive.GetModDirectory(modId).GetFile(ManifestFileName);
+
+        if (!file.Exists)
+        {
+            throw new InvalidDataException($"The mod '{modId}' has no {ManifestFileName}.");
+        }
+
+        using Stream stream = file.OpenRead();
+
+        return DbJsonSerializerContext.Default.ModManifestInfo.DeserializeRequired(stream);
     }
 
     private static bool IsValidModId(string name)

@@ -45,4 +45,32 @@ public sealed class ModLoaderTests
 
         Assert.That(ex.Message, Is.EqualTo("The mod id 'Nevendaar' is not valid."));
     }
+
+    [Test]
+    public void LoadManifestTest()
+    {
+        using Sandbox sb = Sandbox.Create();
+
+        sb.CreateDirectory("Data/Mods/nevendaar");
+        sb.WriteTextFile("Data/Mods/nevendaar/Mod.json", """{"Name":"Nevendaar","Version":"1.2"}""");
+        ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"));
+
+        Db.ModManifest manifest = ModLoader.LoadManifest(sb.GetPath("Data.galleandata"), new Db.ModId("nevendaar"));
+
+        Assert.That(manifest, Is.EqualTo(new Db.ModManifest("Nevendaar", "1.2")));
+    }
+
+    [Test]
+    public void LoadManifestMissingTest()
+    {
+        using Sandbox sb = Sandbox.Create();
+
+        sb.CreateDirectory("Data/Mods/nevendaar");
+        sb.WriteTextFile("Data/Mods/nevendaar/Globals.json", "{}");
+        ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"));
+
+        InvalidDataException ex = Assert.NotNull(Assert.Throws<InvalidDataException>(() => ModLoader.LoadManifest(sb.GetPath("Data.galleandata"), new Db.ModId("nevendaar"))));
+
+        Assert.That(ex.Message, Is.EqualTo("The mod 'nevendaar' has no Mod.json."));
+    }
 }

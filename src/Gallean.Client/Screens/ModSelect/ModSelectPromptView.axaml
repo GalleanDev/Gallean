@@ -33,10 +33,18 @@
         <ListBox.ItemTemplate>
           <DataTemplate x:DataType="local:ModSelectItemViewModel">
             <Border Classes="row">
-              <TextBlock Text="{Binding Name}"
-                         Classes="body row-title"
-                         TextTrimming="CharacterEllipsis"
-                         VerticalAlignment="Center" />
+              <Grid ColumnDefinitions="*,Auto">
+                <TextBlock Grid.Column="0"
+                           Text="{Binding Name}"
+                           Classes="body row-title"
+                           TextTrimming="CharacterEllipsis"
+                           VerticalAlignment="Center" />
+                <TextBlock Grid.Column="1"
+                           Text="{Binding Version}"
+                           Classes="row-author"
+                           Margin="16,0,0,0"
+                           VerticalAlignment="Center" />
+              </Grid>
             </Border>
           </DataTemplate>
         </ListBox.ItemTemplate>

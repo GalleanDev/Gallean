@@ -58,18 +58,18 @@ internal sealed partial class GameViewModel : ObservableObject, IDisposable
         this.scheduler = scheduler;
         this.gameSettingsSource = gameSettingsSource;
 
-        List<ModId> modIds = [];
+        List<ModInfo> mods = [];
 
         foreach (GameLoader gameLoader in gameLoaders)
         {
-            if (gameLoader.ModId is { } modId)
+            if (gameLoader.Mod is { } mod)
             {
-                modIds.Add(modId);
+                mods.Add(mod);
             }
         }
 
         AssetPreloader = assetPreloader;
-        ModIds = modIds;
+        Mods = mods;
         Settings = gameSettingsSource.Current;
         Language = Settings.EffectiveInterfaceLanguage;
 
@@ -81,7 +81,7 @@ internal sealed partial class GameViewModel : ObservableObject, IDisposable
     }
 
     public IAssetPreloader AssetPreloader { get; }
-    public IReadOnlyList<ModId> ModIds { get; }
+    public IReadOnlyList<ModInfo> Mods { get; }
     public IAssetMetadataProvider AssetMetadata => assets;
     public IReadOnlyList<AbstractScreenViewModel> Screens => screens.Screens;
     public AbstractScreenViewModel? RootScreen => screens.Root;
@@ -333,9 +333,9 @@ internal sealed partial class GameViewModel : ObservableObject, IDisposable
     [RelayCommand]
     private async Task ShowCampaignSelectAsync()
     {
-        if (ModIds.Count > 0)
+        if (Mods.Count > 0)
         {
-            OpenScreen(new ModSelectPromptViewModel(ModIds, ShowModCampaignSelectAsync));
+            OpenScreen(new ModSelectPromptViewModel(Mods, ShowModCampaignSelectAsync));
         }
         else
         {
@@ -360,9 +360,9 @@ internal sealed partial class GameViewModel : ObservableObject, IDisposable
     [RelayCommand]
     private async Task ShowScenarioSelectAsync()
     {
-        if (ModIds.Count > 0)
+        if (Mods.Count > 0)
         {
-            OpenScreen(new ModSelectPromptViewModel(ModIds, ShowModScenarioSelectAsync));
+            OpenScreen(new ModSelectPromptViewModel(Mods, ShowModScenarioSelectAsync));
         }
         else
         {
@@ -503,7 +503,7 @@ internal sealed partial class GameViewModel : ObservableObject, IDisposable
     {
         foreach (GameLoader gameLoader in gameLoaders)
         {
-            if (gameLoader.ModId == modId)
+            if (gameLoader.Mod?.Id == modId)
             {
                 return gameLoader;
             }
@@ -1045,6 +1045,9 @@ internal sealed partial class GameViewModel : ObservableObject, IDisposable
     public async Task<GameSaveEntry?> SaveGameAsync(GameModel gameModel, GameSaveId? id, string name)
     {
         WorldState state = gameModel.Snapshot.WorldState;
+        GameLoader gameLoader = GetGameLoader(gameModel.ModId);
+        ModInfo? mod = gameLoader.Mod;
+
         GameSaveMetadata metadata = new(
             name,
             GameSaveType.Manual,
@@ -1054,7 +1057,8 @@ internal sealed partial class GameViewModel : ObservableObject, IDisposable
             DateTimeOffset.Now,
             clientVersion.Serialize(),
             gameModel.CustomScenarioId?.Value,
-            gameModel.ModId?.Value);
+            mod?.Id.Value,
+            mod?.Version);
 
         try
         {
@@ -1125,6 +1129,9 @@ internal sealed partial class GameViewModel : ObservableObject, IDisposable
 
     public async Task<bool> TryAutoSaveAsync(GameModel gameModel, string name, GameSaveType type, WorldState state)
     {
+        GameLoader gameLoader = GetGameLoader(gameModel.ModId);
+        ModInfo? mod = gameLoader.Mod;
+
         GameSaveMetadata metadata = new(
             name,
             type,
@@ -1134,7 +1141,8 @@ internal sealed partial class GameViewModel : ObservableObject, IDisposable
             DateTimeOffset.Now,
             clientVersion.Serialize(),
             gameModel.CustomScenarioId?.Value,
-            gameModel.ModId?.Value);
+            mod?.Id.Value,
+            mod?.Version);
 
         try
         {
