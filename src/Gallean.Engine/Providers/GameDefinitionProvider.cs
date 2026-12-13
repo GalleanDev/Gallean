@@ -2244,9 +2244,11 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
         {
             Db.AttackAreaType.All => new UnitAttackArea.All(),
             Db.AttackAreaType.AllReachable => new UnitAttackArea.AllReachable(),
+            Db.AttackAreaType.NearestLineOrAll => new UnitAttackArea.NearestLineOrAll(),
             Db.AttackAreaType.Pattern => new UnitAttackArea.Pattern(ConvertAttackAreaOffsets(globalDb, reach), reach.BothLines is true),
             Db.AttackAreaType.Block => new UnitAttackArea.Block(RequiredField(reach.FollowsAttacker)),
             Db.AttackAreaType.NearNeighbor => new UnitAttackArea.NearNeighbor(),
+            Db.AttackAreaType.NearLine => new UnitAttackArea.NearLine(),
             Db.AttackAreaType.NearPierce => new UnitAttackArea.NearPierce(),
             Db.AttackAreaType.Pierce => new UnitAttackArea.Pierce(RequiredField(reach.Pierce), ConvertInnerAttackArea(globalDb, reach)),
             Db.AttackAreaType.RandomPick => new UnitAttackArea.RandomPick(
@@ -2265,6 +2267,7 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
         return type switch
         {
             Db.AttackPickType.LineNeighbor => UnitAttackPickType.LineNeighbor,
+            Db.AttackPickType.LineNeighborBothLines => UnitAttackPickType.LineNeighborBothLines,
             Db.AttackPickType.Neighbor => UnitAttackPickType.Neighbor,
             Db.AttackPickType.Any => UnitAttackPickType.Any,
             Db.AttackPickType.AnyExceptAttacker => UnitAttackPickType.AnyExceptAttacker,

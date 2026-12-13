@@ -36,6 +36,25 @@ internal static class AttackAreaCalculator
         return positions;
     }
 
+    public static IReadOnlyList<GridPosition> GetNearLinePositions(GridPosition targetPosition, GridPosition attackerPosition)
+    {
+        int[] offsets = [-1, 0, 1];
+
+        List<GridPosition> positions = [];
+
+        foreach (int offset in offsets)
+        {
+            GridPosition position = new(targetPosition.Line, attackerPosition.Flank + offset);
+
+            if (UnitGrid<BattleUnit>.IsValidPosition(position))
+            {
+                positions.Add(position);
+            }
+        }
+
+        return positions;
+    }
+
     private static int GetBlockFlank(UnitAttackArea.Block block, GridPosition targetPosition, GridPosition attackerPosition)
     {
         int centerFlank = GridPosition.FrontCenter.Flank;

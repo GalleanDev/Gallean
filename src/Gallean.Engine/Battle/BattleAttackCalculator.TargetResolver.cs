@@ -174,9 +174,11 @@ internal static partial class BattleAttackCalculator
             {
                 UnitAttackArea.All => GetAllUnits(targetUnit, context),
                 UnitAttackArea.AllReachable => GetAllReachableUnits(targetUnit, context),
+                UnitAttackArea.NearestLineOrAll => GetNearestLineOrAllUnits(targetUnit, context),
                 UnitAttackArea.Pattern pattern => GetPatternUnits(targetUnit, pattern, context),
                 UnitAttackArea.Block block => GetBlockUnits(targetUnit, block, context),
                 UnitAttackArea.NearNeighbor => GetNearNeighborUnits(targetUnit, context),
+                UnitAttackArea.NearLine => GetNearLineUnits(targetUnit, context),
                 UnitAttackArea.NearPierce => GetNearPierceUnits(targetUnit, context),
                 UnitAttackArea.Pierce pierce => GetAreaUnits(pierce.Area, targetUnit, context),
                 UnitAttackArea.RandomPick pick => GetRandomPickUnits(targetUnit, pick, context),
@@ -198,9 +200,11 @@ internal static partial class BattleAttackCalculator
             {
                 UnitAttackArea.All => [],
                 UnitAttackArea.AllReachable => [],
+                UnitAttackArea.NearestLineOrAll => [],
                 UnitAttackArea.Pattern => [],
                 UnitAttackArea.Block => [],
                 UnitAttackArea.NearNeighbor => [],
+                UnitAttackArea.NearLine => [],
                 UnitAttackArea.NearPierce => [],
                 UnitAttackArea.Pierce pierce => RollPierceUnitIds(targetUnit, pierce, hitIds, context, random),
                 UnitAttackArea.RandomPick pick => RollRandomPickUnitIds(targetUnit, pick, hitIds, context, random),
@@ -232,6 +236,22 @@ internal static partial class BattleAttackCalculator
             foreach (BattleUnit unit in EnumerateSideUnits(context, targetUnit.Side))
             {
                 if (unit.Id != targetUnit.Id && IsReachable(context, unit))
+                {
+                    units.Add(unit);
+                }
+            }
+
+            return units;
+        }
+
+        private static IReadOnlyList<BattleUnit> GetNearestLineOrAllUnits(BattleUnit targetUnit, Context context)
+        {
+            bool inNearestLine = ReachCalculator.IsInNearestLine(context.State, context.Attacker);
+            List<BattleUnit> units = [targetUnit];
+
+            foreach (BattleUnit unit in EnumerateSideUnits(context, targetUnit.Side))
+            {
+                if (unit.Id != targetUnit.Id && (inNearestLine || ReachCalculator.IsInNearestLine(context.State, unit)))
                 {
                     units.Add(unit);
                 }
@@ -311,6 +331,25 @@ internal static partial class BattleAttackCalculator
             }
 
             return [targetUnit];
+        }
+
+        private static IReadOnlyList<BattleUnit> GetNearLineUnits(BattleUnit targetUnit, Context context)
+        {
+            GridPosition attackerPosition = context.State.GetUnitPosition(context.Attacker.Id);
+            GridPosition targetPosition = context.State.GetUnitPosition(targetUnit.Id);
+            List<BattleUnit> units = [targetUnit];
+
+            foreach (GridPosition position in AttackAreaCalculator.GetNearLinePositions(targetPosition, attackerPosition))
+            {
+                BattleUnit? unit = GetPositionUnit(targetUnit.Side, position, context);
+
+                if (unit is not null && !units.Contains(unit))
+                {
+                    units.Add(unit);
+                }
+            }
+
+            return units;
         }
 
         private static IReadOnlyList<BattleUnit> GetNearPierceUnits(BattleUnit targetUnit, Context context)
@@ -438,8 +477,9 @@ internal static partial class BattleAttackCalculator
             Context context)
         {
             GridPosition fromPosition = context.State.GetUnitPosition(fromUnit.Id);
+            bool isLarge = IsLarge(fromUnit, context);
 
-            foreach (IReadOnlyList<GridPosition> positions in GetRandomPickPositions(fromPosition, pick.Type))
+            foreach (IReadOnlyList<GridPosition> positions in GetRandomPickPositions(fromPosition, isLarge, pick.Type))
             {
                 List<BattleUnit> pool = [];
 
@@ -465,7 +505,10 @@ internal static partial class BattleAttackCalculator
             return [];
         }
 
-        private static IReadOnlyList<IReadOnlyList<GridPosition>> GetRandomPickPositions(GridPosition fromPosition, UnitAttackPickType type)
+        private static IReadOnlyList<IReadOnlyList<GridPosition>> GetRandomPickPositions(
+            GridPosition fromPosition,
+            bool isLarge,
+            UnitAttackPickType type)
         {
             List<GridPosition> positions = [];
 
@@ -480,6 +523,10 @@ internal static partial class BattleAttackCalculator
             return type switch
             {
                 UnitAttackPickType.LineNeighbor =>
+                    [[.. positions.Where(position => IsWithinOneFlank(position) && position.Line == fromPosition.Line)]],
+                UnitAttackPickType.LineNeighborBothLines when isLarge =>
+                    [[.. positions.Where(position => IsWithinOneFlank(position) && position.Line == fromPosition.Line)], [.. positions.Where(IsWithinOneFlank)]],
+                UnitAttackPickType.LineNeighborBothLines =>
                     [[.. positions.Where(position => IsWithinOneFlank(position) && position.Line == fromPosition.Line)]],
                 UnitAttackPickType.Neighbor =>
                     [[.. positions.Where(IsWithinOneFlank)]],

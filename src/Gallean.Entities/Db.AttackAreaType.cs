@@ -6,9 +6,11 @@ public static partial class Db
     {
         All,
         AllReachable,
+        NearestLineOrAll,
         Pattern,
         Block,
         NearNeighbor,
+        NearLine,
         NearPierce,
         Pierce,
         RandomPick,

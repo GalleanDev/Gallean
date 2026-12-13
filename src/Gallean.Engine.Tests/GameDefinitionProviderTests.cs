@@ -5135,4 +5135,128 @@ public sealed class GameDefinitionProviderTests
             () => new GameDefinitionProvider(globalDb, modId: null),
             Throws.InstanceOf<InvalidDataException>().With.Message.EqualTo("Unit modifier pick is missing."));
     }
+
+    [Test]
+    public void AttackReachNearLineTest()
+    {
+        GlobalDatabase commonDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
+
+        Db.Id attackId = new("g000aa9140");
+
+        GlobalDatabase globalDb = commonDb with
+        {
+            AttackReaches = new Dictionary<int, Db.AttackReach>(commonDb.AttackReaches)
+            {
+                [4] = new(
+                    4,
+                    "L_NEAR_LINE",
+                    new Db.Id("X005TA1003"),
+                    new Db.Id("X005TA1103"),
+                    false,
+                    3,
+                    Db.AttackRangeType.NearFlank,
+                    Db.AttackAreaType.NearLine)
+            },
+            Attacks = new Dictionary<Db.Id, Db.Attack>(commonDb.Attacks)
+            {
+                [attackId] = commonDb.Attacks[attackId] with { Reach = 4 }
+            }
+        };
+
+        GameDefinitionProvider provider = new(globalDb, modId: null);
+
+        UnitAttackReach expected = new(
+            false,
+            UnitAttackRange.NearFlank,
+            new UnitAttackArea.NearLine(),
+            3,
+            new GlobalTextId("X005TA1003"),
+            new GlobalTextId("X005TA1103"));
+
+        Assert.That(provider.GetAttack(new UnitAttackDefinitionId("g000aa9140")).Reach, Is.EqualTo(expected));
+    }
+
+    [Test]
+    public void AttackReachNearestLineOrAllTest()
+    {
+        GlobalDatabase commonDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
+
+        Db.Id attackId = new("g000aa9140");
+
+        GlobalDatabase globalDb = commonDb with
+        {
+            AttackReaches = new Dictionary<int, Db.AttackReach>(commonDb.AttackReaches)
+            {
+                [4] = new(
+                    4,
+                    "L_LINE_OR_ALL",
+                    new Db.Id("X005TA1003"),
+                    new Db.Id("X005TA1103"),
+                    false,
+                    6,
+                    Db.AttackRangeType.Any,
+                    Db.AttackAreaType.NearestLineOrAll)
+            },
+            Attacks = new Dictionary<Db.Id, Db.Attack>(commonDb.Attacks)
+            {
+                [attackId] = commonDb.Attacks[attackId] with { Reach = 4 }
+            }
+        };
+
+        GameDefinitionProvider provider = new(globalDb, modId: null);
+
+        UnitAttackReach expected = new(
+            false,
+            UnitAttackRange.Any,
+            new UnitAttackArea.NearestLineOrAll(),
+            6,
+            new GlobalTextId("X005TA1003"),
+            new GlobalTextId("X005TA1103"));
+
+        Assert.That(provider.GetAttack(new UnitAttackDefinitionId("g000aa9140")).Reach, Is.EqualTo(expected));
+    }
+
+    [Test]
+    public void AttackReachBothLinesRandomPickTest()
+    {
+        GlobalDatabase commonDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
+
+        Db.Id attackId = new("g000aa9140");
+
+        GlobalDatabase globalDb = commonDb with
+        {
+            AttackReaches = new Dictionary<int, Db.AttackReach>(commonDb.AttackReaches)
+            {
+                [4] = new(
+                    4,
+                    "L_ONE_ADJ_TO_TARGET",
+                    new Db.Id("X005TA1003"),
+                    new Db.Id("X005TA1103"),
+                    false,
+                    2,
+                    Db.AttackRangeType.Any,
+                    Db.AttackAreaType.RandomPick,
+                    PickType: Db.AttackPickType.LineNeighborBothLines,
+                    PickCount: 1,
+                    PickChain: false,
+                    PickWeight: 1)
+            },
+            Attacks = new Dictionary<Db.Id, Db.Attack>(commonDb.Attacks)
+            {
+                [attackId] = commonDb.Attacks[attackId] with { Reach = 4 }
+            }
+        };
+
+        GameDefinitionProvider provider = new(globalDb, modId: null);
+
+        UnitAttackReach expected = new(
+            false,
+            UnitAttackRange.Any,
+            new UnitAttackArea.RandomPick(UnitAttackPickType.LineNeighborBothLines, 1, null, false, 1),
+            2,
+            new GlobalTextId("X005TA1003"),
+            new GlobalTextId("X005TA1103"));
+
+        Assert.That(provider.GetAttack(new UnitAttackDefinitionId("g000aa9140")).Reach, Is.EqualTo(expected));
+    }
 }

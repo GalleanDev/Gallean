@@ -11,6 +11,8 @@ public closed record UnitAttackArea
 
     public sealed record AllReachable : UnitAttackArea;
 
+    public sealed record NearestLineOrAll : UnitAttackArea;
+
     public sealed record Pattern(ImmutableArray<UnitAttackAreaOffset> Offsets, bool BothLines) : UnitAttackArea
     {
         public bool Equals(Pattern? other)
@@ -43,6 +45,8 @@ public closed record UnitAttackArea
     public sealed record Block(bool FollowsAttacker) : UnitAttackArea;
 
     public sealed record NearNeighbor : UnitAttackArea;
+
+    public sealed record NearLine : UnitAttackArea;
 
     public sealed record NearPierce : UnitAttackArea;
 
