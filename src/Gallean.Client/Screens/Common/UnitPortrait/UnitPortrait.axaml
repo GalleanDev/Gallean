@@ -54,11 +54,6 @@
                     </local:OutlinedTextBlock>
                   </Panel>
                 </Panel>
-                <ContentPresenter x:Name="PART_ContentPresenter"
-                                  Content="{TemplateBinding Content}"
-                                  ContentTemplate="{TemplateBinding ContentTemplate}"
-                                  HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
-                                  VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
               </Panel>
             </Border>
             <Border x:Name="PART_InnerShadow" Classes="unit-portrait-inner" BoxShadow="{x:Static local:Theme+UnitPortrait.InnerShadow}" />
@@ -76,6 +71,13 @@
                 </ItemsPanelTemplate>
               </ItemsControl.ItemsPanel>
             </ItemsControl>
+            <Border x:Name="PART_Content" Classes="unit-portrait-inner">
+              <ContentPresenter x:Name="PART_ContentPresenter"
+                                Content="{TemplateBinding Content}"
+                                ContentTemplate="{TemplateBinding ContentTemplate}"
+                                HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
+            </Border>
             <Border Classes="upgrade-badge" IsVisible="{TemplateBinding IsPendingUpgrade}">
               <local:IconVisual Moniker="Experience" />
             </Border>
@@ -129,6 +131,9 @@
       </Style>
       <Style Selector="^ /template/ Border#PART_Background">
         <Setter Property="Background" Value="{StaticResource UnitPortraitBackgroundBrush}" />
+        <Setter Property="ClipToBounds" Value="True" />
+      </Style>
+      <Style Selector="^ /template/ Border#PART_Content">
         <Setter Property="ClipToBounds" Value="True" />
       </Style>
       <Style Selector="^ /template/ Border#PART_InnerShadow">
