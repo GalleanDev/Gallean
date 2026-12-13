@@ -1627,7 +1627,7 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
 
         foreach (Db.Unit unit in globalDb.Units.Values)
         {
-            if (unit.BaseUnit is null)
+            if (unit.UnitCategory == Db.UnitCategoryType.Soldier)
             {
                 UnitDefinitionId unitDefinitionId = new(unit.UnitId);
 

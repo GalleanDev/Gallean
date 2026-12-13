@@ -2061,6 +2061,27 @@ public sealed class GameDefinitionProviderTests
     }
 
     [Test]
+    public void PlayerBuildingDerivedSoldierTest()
+    {
+        GlobalDatabase commonDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
+
+        Db.Id unitId = new("g000uu8015");
+
+        Dictionary<Db.Id, Db.Unit> units = new(commonDb.Units)
+        {
+            [unitId] = commonDb.Units[unitId] with { BaseUnit = new Db.Id("g000uu0023") }
+        };
+
+        GlobalDatabase globalDb = commonDb with { Units = units };
+
+        GameDefinitionProvider provider = new(globalDb, modId: null);
+
+        Assert.That(
+            provider.GetPlayerBuilding(new WorldPlayerBuildingDefinitionId("G000BB0102")).UnitIds,
+            Is.EqualTo([new UnitDefinitionId("g000uu8015")]));
+    }
+
+    [Test]
     public void GetSideshowPlayerBuildingTest()
     {
         GameDefinitionProvider provider = CreateProvider();
