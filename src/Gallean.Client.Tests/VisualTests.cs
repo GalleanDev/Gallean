@@ -1222,6 +1222,29 @@ public sealed class VisualTests
     }
 
     [AvaloniaTest]
+    public async Task WorldHotkeyHintsTest()
+    {
+        using Sandbox sb = Sandbox.Create();
+
+        GameModel gameModel = LoadScenario(null);
+
+        (GameViewModel gameViewModel, GameView window) = Initialize(sb, BaseWidth, BaseHeight);
+
+        await gameModel.World.DispatchCommandAsync(new WorldStartGameCommand());
+        WorldScreenViewModel world = new(gameModel, gameViewModel, new RandomProvider(0));
+        gameViewModel.ShowScreen(world);
+
+        await WaitForWorldAsync(window);
+
+        world.SelectNextStackCommand.Execute(null);
+        window.KeyPress(Key.LeftAlt, RawInputModifiers.Alt, PhysicalKey.AltLeft, null);
+
+        await WaitForWorldAsync(window);
+
+        await CaptureAsync(window);
+    }
+
+    [AvaloniaTest]
     public async Task WorldMoveReachTest()
     {
         using Sandbox sb = Sandbox.Create();
@@ -6017,6 +6040,54 @@ public sealed class VisualTests
         (GameViewModel gameViewModel, GameView window) = Initialize(sb, BaseWidth, BaseHeight);
 
         gameViewModel.ShowScreen(new BattleScreenViewModel(gameModel, battle, gameViewModel, assets, NullAssetPreloader.Instance, MusicQueue.Create([new AssetSoundKey.BattleMusic(Variant: 0)], isLooping: true), new RandomProvider(0)));
+
+        await WaitForBattleAsync(window);
+
+        await CaptureAsync(window);
+    }
+
+    [AvaloniaTest]
+    public async Task BattleHotkeyHintsTest()
+    {
+        using Sandbox sb = Sandbox.Create();
+
+        GameModel gameModel = LoadScenario(null);
+        WorldRaceDefinition attackers = gameModel.Definitions.GetRace(WorldRace.Human);
+        WorldRaceDefinition defenders = gameModel.Definitions.GetRace(WorldRace.Undead);
+
+        BattleStateBuilder builder = new(gameModel.Definitions);
+
+        builder.Add(MakeBattleUnit(0, attackers.Leaders[0], BattleSide.Attacker, gameModel));
+        builder.Add(MakeBattleUnit(1, attackers.Units[0], BattleSide.Attacker, gameModel));
+        builder.Add(MakeBattleUnit(2, attackers.Units[1], BattleSide.Attacker, gameModel));
+
+        builder.Add(MakeBattleUnit(3, defenders.Leaders[0], BattleSide.Defender, gameModel));
+        builder.Add(MakeBattleUnit(4, defenders.Units[0], BattleSide.Defender, gameModel));
+        builder.Add(MakeBattleUnit(5, defenders.Units[1], BattleSide.Defender, gameModel));
+
+        EngineContext engine = new(new RandomProvider(0), gameModel.Definitions, gameModel.Stats, GameScenarioProvider.Empty, new GlobalVariables());
+
+        await gameModel.RunAsync(() =>
+        {
+            gameModel.Session.StartBattle(new BattleSession(
+                engine,
+                builder.Build(BattleModifiers.None, TestHelpers.SimpleBattleInfo()),
+                NullBattleUnitUpgradeResolver.Instance,
+                _ => { },
+                isAttackerAi: false,
+                isDefenderAi: false,
+                canAutoResolve: true,
+                new WorldPosition(0, 0)));
+        });
+        BattleModel battle = Assert.NotNull(gameModel.ActiveBattle);
+
+        (GameViewModel gameViewModel, GameView window) = Initialize(sb, BaseWidth, BaseHeight);
+
+        gameViewModel.ShowScreen(new BattleScreenViewModel(gameModel, battle, gameViewModel, assets, NullAssetPreloader.Instance, MusicQueue.Create([new AssetSoundKey.BattleMusic(Variant: 0)], isLooping: true), new RandomProvider(0)));
+
+        await WaitForBattleAsync(window);
+
+        window.KeyPress(Key.LeftAlt, RawInputModifiers.Alt, PhysicalKey.AltLeft, null);
 
         await WaitForBattleAsync(window);
 

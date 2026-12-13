@@ -34,6 +34,9 @@ internal sealed partial class WorldStackItemViewModel(WorldStackId stackId) : Ob
     [ObservableProperty]
     public partial bool IsInFortification { get; private set; }
 
+    [ObservableProperty]
+    public partial string Hotkey { get; set; } = string.Empty;
+
     public void Update(
         WorldStack stack,
         WorldPlan plan,
