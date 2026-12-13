@@ -12,7 +12,7 @@ internal sealed class IncreaseDamageAttackResolver : BattleAbstractAttackResolve
         UnitAttackDefinition attack,
         UnitAttackStats attackStats)
     {
-        if (CanIncreaseDamage(context, target, attackStats.IncreaseDamagePercent))
+        if (CanIncreaseDamage(context, target, attack, attackStats.IncreaseDamagePercent))
         {
             return null;
         }
@@ -35,9 +35,14 @@ internal sealed class IncreaseDamageAttackResolver : BattleAbstractAttackResolve
         return [new BattleUnitEffectAppliedEvent(attackerId, targetId, statusEffect)];
     }
 
-    private static bool CanIncreaseDamage(IEngineContext context, BattleUnit target, int percent)
+    private static bool CanIncreaseDamage(IEngineContext context, BattleUnit target, UnitAttackDefinition attack, int percent)
     {
-        if (target.IsRetreating() || target.IsDisabled())
+        if (target.IsRetreating())
+        {
+            return false;
+        }
+
+        if (target.IsDisabled() && !attack.IsInfinite)
         {
             return false;
         }
