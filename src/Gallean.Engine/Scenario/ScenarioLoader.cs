@@ -1143,7 +1143,8 @@ public static class ScenarioLoader
             Db.ScenarioEventConditionType.VariableComparison => new ScenarioEventVariableComparisonCondition(
                 RequireVariable(condition.Variable1),
                 RequireVariable(condition.Variable2),
-                RequireComparison(condition.Comparison, condition))
+                RequireComparison(condition.Comparison, condition)),
+            Db.ScenarioEventConditionType.Script => new ScenarioEventNotImplementedCondition()
         };
 
         ScenarioEventVariableInRangeCondition MapVariableInRange()

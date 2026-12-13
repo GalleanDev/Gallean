@@ -231,7 +231,8 @@ internal sealed class WorldAiScenario(IEngineContext engine)
             ScenarioEventOwningResourceCondition => [],
             ScenarioEventGameModeCondition => [],
             ScenarioEventPlayerTypeCondition => [],
-            ScenarioEventVariableComparisonCondition => []
+            ScenarioEventVariableComparisonCondition => [],
+            ScenarioEventNotImplementedCondition => []
         };
     }
 
@@ -259,7 +260,8 @@ internal sealed class WorldAiScenario(IEngineContext engine)
             ScenarioEventOwningResourceCondition => [],
             ScenarioEventGameModeCondition => [],
             ScenarioEventPlayerTypeCondition => [],
-            ScenarioEventVariableComparisonCondition => []
+            ScenarioEventVariableComparisonCondition => [],
+            ScenarioEventNotImplementedCondition => []
         };
     }
 

@@ -402,7 +402,8 @@ public sealed class ScenarioFileDatabaseLoaderTests
                 new ScenarioEventOwningResourceCondition(new WorldResourceSet(300, 0, 0, 50, 0, 0), AtLeast: true),
                 new ScenarioEventGameModeCondition(ScenarioEventGameMode.SinglePlayer),
                 new ScenarioEventPlayerTypeCondition(IsAi: false),
-                new ScenarioEventVariableComparisonCondition(new ScenarioVariableId(0), new ScenarioVariableId(1), ScenarioVariableComparisonType.LessOrEqual)
+                new ScenarioEventVariableComparisonCondition(new ScenarioVariableId(0), new ScenarioVariableId(1), ScenarioVariableComparisonType.LessOrEqual),
+                new ScenarioEventNotImplementedCondition()
             ],
             [
                 new ScenarioEventPopupEffect(
@@ -450,7 +451,8 @@ public sealed class ScenarioFileDatabaseLoaderTests
                 new ScenarioEventOwningResourceCondition(new WorldResourceSet(300, 0, 0, 50, 0, 0), AtLeast: true),
                 new ScenarioEventGameModeCondition(ScenarioEventGameMode.Hotseat),
                 new ScenarioEventPlayerTypeCondition(IsAi: false),
-                new ScenarioEventVariableComparisonCondition(new ScenarioVariableId(0), new ScenarioVariableId(1), ScenarioVariableComparisonType.LessOrEqual)
+                new ScenarioEventVariableComparisonCondition(new ScenarioVariableId(0), new ScenarioVariableId(1), ScenarioVariableComparisonType.LessOrEqual),
+                new ScenarioEventNotImplementedCondition()
             ],
             [
                 new ScenarioEventPopupEffect(

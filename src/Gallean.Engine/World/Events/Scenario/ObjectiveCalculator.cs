@@ -112,7 +112,8 @@ internal static class ObjectiveCalculator
             ScenarioEventOwningResourceCondition => [],
             ScenarioEventGameModeCondition => [],
             ScenarioEventPlayerTypeCondition => [],
-            ScenarioEventVariableComparisonCondition => []
+            ScenarioEventVariableComparisonCondition => [],
+            ScenarioEventNotImplementedCondition => []
         };
     }
 

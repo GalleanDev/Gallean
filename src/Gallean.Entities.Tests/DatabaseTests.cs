@@ -483,7 +483,7 @@ public sealed class DatabaseTests
 
         sb.CreateDirectory("Data/Scens/S001SC0000");
         sb.WriteTextFile("Data/Scens/Sinfo.json", """{"formatVersion":1,"rows":[]}""");
-        sb.WriteTextFile("Data/Scens/S001SC0000/SEvCond.json", """{"formatVersion":1,"rows":[{"NO_SCEN":"S001SC0000","ID":"S001EV0000","NUM":null,"CATEGORY":0,"ID_LOC":null,"ID_STACK":null,"ID_RUIN":null,"ID_CITY":null,"ID_SITE":null,"ID_PLAYER1":null,"ID_PLAYER2":null,"TYPE_ITEM":null,"FREQUENCY":3,"PCT_LAND":null,"DIPLOMACY":null,"ALLIANCE":null,"MISC_INT":null,"MISC_INT2":null,"MISC_INT3":null,"MISC_INT4":null,"MISC_INT5":null,"MISC_INT6":null,"MISC_INT7":null},{"NO_SCEN":"S001SC0000","ID":"S001EV0000","NUM":null,"CATEGORY":0,"ID_LOC":null,"ID_STACK":null,"ID_RUIN":null,"ID_CITY":null,"ID_SITE":null,"ID_PLAYER1":null,"ID_PLAYER2":null,"TYPE_ITEM":null,"FREQUENCY":4,"PCT_LAND":null,"DIPLOMACY":null,"ALLIANCE":null,"MISC_INT":null,"MISC_INT2":null,"MISC_INT3":null,"MISC_INT4":null,"MISC_INT5":null,"MISC_INT6":null,"MISC_INT7":null,"BANK":null,"GRE":null,"MODE":null,"AI":null,"VAR1":null,"VAR2":null,"CMP":null},{"NO_SCEN":"S001SC0000","ID":"S001EV0000","NUM":null,"CATEGORY":19,"ID_LOC":null,"ID_STACK":null,"ID_RUIN":null,"ID_CITY":null,"ID_SITE":null,"ID_PLAYER1":null,"ID_PLAYER2":null,"TYPE_ITEM":null,"FREQUENCY":null,"PCT_LAND":null,"DIPLOMACY":null,"ALLIANCE":null,"MISC_INT":null,"MISC_INT2":null,"MISC_INT3":null,"MISC_INT4":null,"MISC_INT5":null,"MISC_INT6":null,"MISC_INT7":null,"BANK":"g0300:r0000:y0050:e0000:w0000:b0000","GRE":true,"MODE":null,"AI":null,"VAR1":null,"VAR2":null,"CMP":null},{"NO_SCEN":"S001SC0000","ID":"S001EV0000","NUM":null,"CATEGORY":20,"ID_LOC":null,"ID_STACK":null,"ID_RUIN":null,"ID_CITY":null,"ID_SITE":null,"ID_PLAYER1":null,"ID_PLAYER2":null,"TYPE_ITEM":null,"FREQUENCY":null,"PCT_LAND":null,"DIPLOMACY":null,"ALLIANCE":null,"MISC_INT":null,"MISC_INT2":null,"MISC_INT3":null,"MISC_INT4":null,"MISC_INT5":null,"MISC_INT6":null,"MISC_INT7":null,"BANK":null,"GRE":null,"MODE":1,"AI":null,"VAR1":null,"VAR2":null,"CMP":null},{"NO_SCEN":"S001SC0000","ID":"S001EV0000","NUM":null,"CATEGORY":21,"ID_LOC":null,"ID_STACK":null,"ID_RUIN":null,"ID_CITY":null,"ID_SITE":null,"ID_PLAYER1":null,"ID_PLAYER2":null,"TYPE_ITEM":null,"FREQUENCY":null,"PCT_LAND":null,"DIPLOMACY":null,"ALLIANCE":null,"MISC_INT":null,"MISC_INT2":null,"MISC_INT3":null,"MISC_INT4":null,"MISC_INT5":null,"MISC_INT6":null,"MISC_INT7":null,"BANK":null,"GRE":null,"MODE":null,"AI":true,"VAR1":null,"VAR2":null,"CMP":null},{"NO_SCEN":"S001SC0000","ID":"S001EV0000","NUM":null,"CATEGORY":22,"ID_LOC":null,"ID_STACK":null,"ID_RUIN":null,"ID_CITY":null,"ID_SITE":null,"ID_PLAYER1":null,"ID_PLAYER2":null,"TYPE_ITEM":null,"FREQUENCY":null,"PCT_LAND":null,"DIPLOMACY":null,"ALLIANCE":null,"MISC_INT":null,"MISC_INT2":null,"MISC_INT3":null,"MISC_INT4":null,"MISC_INT5":null,"MISC_INT6":null,"MISC_INT7":null,"BANK":null,"GRE":null,"MODE":null,"AI":null,"VAR1":2,"VAR2":0,"CMP":4}]}""");
+        sb.WriteTextFile("Data/Scens/S001SC0000/SEvCond.json", """{"formatVersion":1,"rows":[{"NO_SCEN":"S001SC0000","ID":"S001EV0000","NUM":null,"CATEGORY":0,"ID_LOC":null,"ID_STACK":null,"ID_RUIN":null,"ID_CITY":null,"ID_SITE":null,"ID_PLAYER1":null,"ID_PLAYER2":null,"TYPE_ITEM":null,"FREQUENCY":3,"PCT_LAND":null,"DIPLOMACY":null,"ALLIANCE":null,"MISC_INT":null,"MISC_INT2":null,"MISC_INT3":null,"MISC_INT4":null,"MISC_INT5":null,"MISC_INT6":null,"MISC_INT7":null},{"NO_SCEN":"S001SC0000","ID":"S001EV0000","NUM":null,"CATEGORY":0,"ID_LOC":null,"ID_STACK":null,"ID_RUIN":null,"ID_CITY":null,"ID_SITE":null,"ID_PLAYER1":null,"ID_PLAYER2":null,"TYPE_ITEM":null,"FREQUENCY":4,"PCT_LAND":null,"DIPLOMACY":null,"ALLIANCE":null,"MISC_INT":null,"MISC_INT2":null,"MISC_INT3":null,"MISC_INT4":null,"MISC_INT5":null,"MISC_INT6":null,"MISC_INT7":null,"BANK":null,"GRE":null,"MODE":null,"AI":null,"VAR1":null,"VAR2":null,"CMP":null},{"NO_SCEN":"S001SC0000","ID":"S001EV0000","NUM":null,"CATEGORY":19,"ID_LOC":null,"ID_STACK":null,"ID_RUIN":null,"ID_CITY":null,"ID_SITE":null,"ID_PLAYER1":null,"ID_PLAYER2":null,"TYPE_ITEM":null,"FREQUENCY":null,"PCT_LAND":null,"DIPLOMACY":null,"ALLIANCE":null,"MISC_INT":null,"MISC_INT2":null,"MISC_INT3":null,"MISC_INT4":null,"MISC_INT5":null,"MISC_INT6":null,"MISC_INT7":null,"BANK":"g0300:r0000:y0050:e0000:w0000:b0000","GRE":true,"MODE":null,"AI":null,"VAR1":null,"VAR2":null,"CMP":null},{"NO_SCEN":"S001SC0000","ID":"S001EV0000","NUM":null,"CATEGORY":20,"ID_LOC":null,"ID_STACK":null,"ID_RUIN":null,"ID_CITY":null,"ID_SITE":null,"ID_PLAYER1":null,"ID_PLAYER2":null,"TYPE_ITEM":null,"FREQUENCY":null,"PCT_LAND":null,"DIPLOMACY":null,"ALLIANCE":null,"MISC_INT":null,"MISC_INT2":null,"MISC_INT3":null,"MISC_INT4":null,"MISC_INT5":null,"MISC_INT6":null,"MISC_INT7":null,"BANK":null,"GRE":null,"MODE":1,"AI":null,"VAR1":null,"VAR2":null,"CMP":null},{"NO_SCEN":"S001SC0000","ID":"S001EV0000","NUM":null,"CATEGORY":21,"ID_LOC":null,"ID_STACK":null,"ID_RUIN":null,"ID_CITY":null,"ID_SITE":null,"ID_PLAYER1":null,"ID_PLAYER2":null,"TYPE_ITEM":null,"FREQUENCY":null,"PCT_LAND":null,"DIPLOMACY":null,"ALLIANCE":null,"MISC_INT":null,"MISC_INT2":null,"MISC_INT3":null,"MISC_INT4":null,"MISC_INT5":null,"MISC_INT6":null,"MISC_INT7":null,"BANK":null,"GRE":null,"MODE":null,"AI":true,"VAR1":null,"VAR2":null,"CMP":null},{"NO_SCEN":"S001SC0000","ID":"S001EV0000","NUM":null,"CATEGORY":22,"ID_LOC":null,"ID_STACK":null,"ID_RUIN":null,"ID_CITY":null,"ID_SITE":null,"ID_PLAYER1":null,"ID_PLAYER2":null,"TYPE_ITEM":null,"FREQUENCY":null,"PCT_LAND":null,"DIPLOMACY":null,"ALLIANCE":null,"MISC_INT":null,"MISC_INT2":null,"MISC_INT3":null,"MISC_INT4":null,"MISC_INT5":null,"MISC_INT6":null,"MISC_INT7":null,"BANK":null,"GRE":null,"MODE":null,"AI":null,"VAR1":2,"VAR2":0,"CMP":4},{"NO_SCEN":"S001SC0000","ID":"S001EV0000","NUM":null,"CATEGORY":23,"ID_LOC":null,"ID_STACK":null,"ID_RUIN":null,"ID_CITY":null,"ID_SITE":null,"ID_PLAYER1":null,"ID_PLAYER2":null,"TYPE_ITEM":null,"FREQUENCY":null,"PCT_LAND":null,"DIPLOMACY":null,"ALLIANCE":null,"MISC_INT":null,"MISC_INT2":null,"MISC_INT3":null,"MISC_INT4":null,"MISC_INT5":null,"MISC_INT6":null,"MISC_INT7":null,"BANK":null,"GRE":null,"MODE":null,"AI":null,"VAR1":null,"VAR2":null,"CMP":null,"CODE":"return scenario.difficulty == Difficulty.Easy","DESCR":"Easy game"}]}""");
         ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"));
 
         ScenarioDatabase db = ScenarioDatabaseLoader.Load(sb.GetPath("Data.galleandata"));
@@ -639,7 +639,33 @@ public sealed class DatabaseTests
                 MiscInt7: null,
                 Variable1: 2,
                 Variable2: 0,
-                Comparison: 4)
+                Comparison: 4),
+            new Db.ScenarioEventCondition(
+                new Db.ScenarioId("S001SC0000"),
+                new Db.Id("S001EV0000"),
+                Number: null,
+                Db.ScenarioEventConditionType.Script,
+                IdLocation: null,
+                IdStack: null,
+                IdRuin: null,
+                IdCity: null,
+                IdSite: null,
+                IdPlayer1: null,
+                IdPlayer2: null,
+                TypeItem: null,
+                Frequency: null,
+                PercentLand: null,
+                Diplomacy: null,
+                Alliance: null,
+                MiscInt: null,
+                MiscInt2: null,
+                MiscInt3: null,
+                MiscInt4: null,
+                MiscInt5: null,
+                MiscInt6: null,
+                MiscInt7: null,
+                Code: "return scenario.difficulty == Difficulty.Easy",
+                Description: "Easy game")
         ]));
     }
 

@@ -1340,6 +1340,12 @@ internal sealed class ScenarioFileParser(ScenarioRecordReader reader, ScenarioFi
                     Comparison = reader.ReadInt("CMP")
                 };
                 break;
+            case Db.ScenarioEventConditionType.Script:
+                reader.ReadInt("CODE_LEN");
+                condition = condition with { Code = reader.ReadString("CODE") };
+                reader.ReadInt("DESCR_LEN");
+                condition = condition with { Description = reader.ReadString("DESCR") };
+                break;
             default:
                 throw new InvalidDataException($"Unknown event condition category '{(int)category}' at offset {reader.Position}.");
         }

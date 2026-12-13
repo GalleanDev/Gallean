@@ -133,6 +133,8 @@ internal static class ScenarioRowWriter
         WriteNumber(writer, "VAR1", row.Variable1);
         WriteNumber(writer, "VAR2", row.Variable2);
         WriteNumber(writer, "CMP", row.Comparison);
+        writer.WriteString("CODE", row.Code);
+        writer.WriteString("DESCR", row.Description);
         writer.WriteEndObject();
     }
 

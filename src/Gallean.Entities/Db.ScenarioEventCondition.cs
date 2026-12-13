@@ -35,6 +35,8 @@ public static partial class Db
         [property: JsonPropertyName("AI")] bool? Ai = null,
         [property: JsonPropertyName("VAR1")] int? Variable1 = null,
         [property: JsonPropertyName("VAR2")] int? Variable2 = null,
-        [property: JsonPropertyName("CMP")] int? Comparison = null
+        [property: JsonPropertyName("CMP")] int? Comparison = null,
+        [property: JsonPropertyName("CODE")] string? Code = null,
+        [property: JsonPropertyName("DESCR")] string? Description = null
     );
 }

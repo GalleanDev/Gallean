@@ -28,7 +28,8 @@ internal static partial class ScenarioEventCalculator
                 ScenarioEventOwningResourceCondition owningResource => CheckResourceOwned(owningResource, context),
                 ScenarioEventGameModeCondition gameMode => CheckGameMode(gameMode, context),
                 ScenarioEventPlayerTypeCondition playerType => CheckPlayerType(playerType, context),
-                ScenarioEventVariableComparisonCondition variableComparison => ScenarioVariableCalculator.Compare(variableComparison, context.State, context.Scenario)
+                ScenarioEventVariableComparisonCondition variableComparison => ScenarioVariableCalculator.Compare(variableComparison, context.State, context.Scenario),
+                ScenarioEventNotImplementedCondition => false
             };
         }
 

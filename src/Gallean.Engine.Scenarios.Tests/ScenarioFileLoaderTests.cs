@@ -2494,12 +2494,37 @@ public sealed class ScenarioFileLoaderTests
                 MiscInt7: null,
                 Variable1: 0,
                 Variable2: 1,
-                Comparison: 5)
+                Comparison: 5),
+            new Db.ScenarioEventCondition(
+                new Db.ScenarioId("S417SC0000"),
+                new Db.Id("S417EV0009"),
+                Number: null,
+                Db.ScenarioEventConditionType.Script,
+                IdLocation: null,
+                IdStack: null,
+                IdRuin: null,
+                IdCity: null,
+                IdSite: null,
+                IdPlayer1: null,
+                IdPlayer2: null,
+                TypeItem: null,
+                Frequency: null,
+                PercentLand: null,
+                Diplomacy: null,
+                Alliance: null,
+                MiscInt: null,
+                MiscInt2: null,
+                MiscInt3: null,
+                MiscInt4: null,
+                MiscInt5: null,
+                MiscInt6: null,
+                MiscInt7: null,
+                Code: "local loc = scenario:getLocation('S417LO0000')\nif loc == nil then\n    return false\nend\nlocal pos = loc.position\nlocal r = math.floor(loc.radius / 2)\nfor x = pos.x - r, pos.x + r do\n    for y = pos.y - r, pos.y + r do\n        local stack = scenario:getStack(x, y)\n        if stack ~= nil and stack.owner.race == Race.Human then\n            return true\n        end\n    end\nend\nreturn false",
+                Description: "A human stack stands at the crossing")
         ]));
     }
 
     [TestCase(1, "Unknown event condition category '1' at offset 63843.")]
-    [TestCase(23, "Unknown event condition category '23' at offset 63843.")]
     [TestCase(24, "Unknown event condition category '24' at offset 63843.")]
     public void LoadUnknownEventConditionTest(int category, string message)
     {
