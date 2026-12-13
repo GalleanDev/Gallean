@@ -176,6 +176,8 @@ public sealed class AssetKeyTests
             Assert.That(new SiteShadow(SiteType.Merchant, 9) { ModId = null }.CanonicalId, Is.EqualTo("site-shadow/merchant/1"));
             Assert.That(new SiteBanner(SiteType.Merchant) { ModId = null }.CanonicalId, Is.EqualTo("site-banner/merchant"));
             Assert.That(new SiteBanner(SiteType.Trainer) { ModId = null }.CanonicalId, Is.EqualTo("site-banner/trainer"));
+            Assert.That(new Site(SiteType.Market, 9) { ModId = null }.CanonicalId, Is.EqualTo("site/market/2"));
+            Assert.That(new SiteBanner(SiteType.Market) { ModId = null }.CanonicalId, Is.EqualTo("site-banner/market"));
             Assert.That(new Cloud(2) { ModId = null }.CanonicalId, Is.EqualTo("cloud/2"));
             Assert.That(new Cloud(4) { ModId = null }.CanonicalId, Is.EqualTo("cloud/1"));
             Assert.That(new Cursor(CursorType.Default) { ModId = null }.CanonicalId, Is.EqualTo("cursor/default"));
@@ -330,6 +332,7 @@ public sealed class AssetKeyTests
             Assert.That(AssetAnimationKey.Parse("ruin/intact/4", null), Is.EqualTo(new Ruin(IsLooted: false, 4) { ModId = null }));
             Assert.That(AssetAnimationKey.Parse("water-landmark/g000mg0004", null), Is.EqualTo(new WaterLandmark(new WorldLandmarkDefinitionId("G000MG0004")) { ModId = null }));
             Assert.That(AssetAnimationKey.Parse("site-shadow/merchant/1", null), Is.EqualTo(new SiteShadow(SiteType.Merchant, 1) { ModId = null }));
+            Assert.That(AssetAnimationKey.Parse("site/market/4", null), Is.EqualTo(new Site(SiteType.Market, 4) { ModId = null }));
             Assert.That(AssetAnimationKey.Parse("cursor/wait", null), Is.EqualTo(new Cursor(CursorType.Wait) { ModId = null }));
             Assert.That(AssetAnimationKey.Parse("cursor/create-rod-invalid", null), Is.EqualTo(new Cursor(CursorType.CreateRodInvalid) { ModId = null }));
             Assert.That(AssetAnimationKey.Parse("world-spell-effect/g000ss0001/ground/1", null), Is.EqualTo(new WorldSpellEffect(new WorldSpellDefinitionId("G000SS0001"), WorldSpellEffectLayer.Ground, 1) { ModId = null }));

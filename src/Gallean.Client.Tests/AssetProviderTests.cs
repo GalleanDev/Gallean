@@ -265,7 +265,13 @@ public sealed class AssetProviderTests
     }
 
     [Test]
-    public void SiteBannerAnimationTest([Values] AssetAnimationKey.SiteType type)
+    public void SiteBannerAnimationTest(
+        [Values(
+            AssetAnimationKey.SiteType.Mage,
+            AssetAnimationKey.SiteType.Merchant,
+            AssetAnimationKey.SiteType.Mercenary,
+            AssetAnimationKey.SiteType.Trainer)]
+        AssetAnimationKey.SiteType type)
     {
         CheckAnimation(new AssetAnimationKey.SiteBanner(type) { ModId = null });
     }

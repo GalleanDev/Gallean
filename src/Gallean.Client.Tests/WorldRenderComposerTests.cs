@@ -5479,4 +5479,56 @@ public sealed class WorldRenderComposerTests
             new MapGridArea(Theme.World.MapGrid.LightLineColor, [new WorldPosition(1, 0), new WorldPosition(2, 0), new WorldPosition(0, 1), new WorldPosition(2, 1)])
         ])));
     }
+
+    [Test]
+    public void MarketSiteArtTest()
+    {
+        IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder().Build();
+
+        WorldMap map = TestHelpers.SimpleMap(8, 6);
+
+        WorldPlayer human = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Human, map);
+
+        WorldMarketSite marketSite = new(
+            Id: new WorldSiteId("s1"),
+            Footprint: new WorldFootprint(new WorldPosition(0, 0), 3, 3),
+            Variant: new WorldObjectVariant(2),
+            TitleTextId: new ScenarioTextId("Title"),
+            GreetingTextId: new ScenarioTextId("Greeting"),
+            Resources: new WorldResourceSet(500, 0, 0, 100, 0, 0),
+            InfiniteResources: [],
+            VisitorIds: [],
+            AiPriority: 3);
+
+        WorldState state = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(TestHelpers.SimpleLord(human.LordId, human.Race, LordCategory.Warrior))
+            .WithPlayer(human)
+            .WithSite(marketSite)
+            .Build()
+            .State;
+
+        IAssetMetadataProvider metadata = new TestMetadataProviderBuilder()
+            .WithAnimation(
+                new AssetAnimationKey.Site(AssetAnimationKey.SiteType.Market, 2) { ModId = null },
+                new AssetAnimationMetadata(FrameCount: 1, Width: 120, Height: 90, OffsetX: -60, OffsetY: -45, TriggerFrame: null, SecondTriggerFrame: null))
+            .Build();
+
+        WorldRenderState renderState = new WorldRenderComposer(definitions, GameScenarioProvider.Empty, metadata)
+            .Compose(MakeSceneRequest(state, fogEnabled: false, cursor: WorldCursor.Empty));
+
+        Assert.That(renderState.MapObjects, Is.EqualTo(new MapObject[]
+        {
+            new Site(
+                Position: new WorldPosition(2, 2),
+                Depth: 1422,
+                Footprint: marketSite.Footprint,
+                AssetKey: new AssetAnimationKey.Site(AssetAnimationKey.SiteType.Market, 2) { ModId = null }),
+            new LocationBanner(
+                Position: new WorldPosition(2, 2),
+                Depth: 133990,
+                Footprint: marketSite.Footprint,
+                AssetKey: new AssetAnimationKey.SiteBanner(AssetAnimationKey.SiteType.Merchant) { ModId = null })
+        }));
+    }
 }

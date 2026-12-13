@@ -493,14 +493,15 @@ internal static class GameResourceNames
             new("IMG_WATER", "_WATER")
         ];
 
-        public static string SiteImage(AssetAnimationKey.SiteType type)
+        public static string? SiteImage(AssetAnimationKey.SiteType type)
         {
             return type switch
             {
                 AssetAnimationKey.SiteType.Mage => "DLG_MAGE_IMAGESMAGE",
                 AssetAnimationKey.SiteType.Merchant => "DLG_MERCHANT_IMAGESMARCHANT",
                 AssetAnimationKey.SiteType.Mercenary => "DLG_MERCENARIES_IMAGESMERCENAIRE",
-                AssetAnimationKey.SiteType.Trainer => "DLG_TRAINING_CAMP_IMAGESTRAIN"
+                AssetAnimationKey.SiteType.Trainer => "DLG_TRAINING_CAMP_IMAGESTRAIN",
+                AssetAnimationKey.SiteType.Market => null
             };
         }
 
@@ -907,7 +908,8 @@ internal static class GameResourceNames
                 AssetAnimationKey.SiteType.Mage => "MAGE",
                 AssetAnimationKey.SiteType.Merchant => "MERH",
                 AssetAnimationKey.SiteType.Mercenary => "MERC",
-                AssetAnimationKey.SiteType.Trainer => "TRAI"
+                AssetAnimationKey.SiteType.Trainer => "TRAI",
+                AssetAnimationKey.SiteType.Market => "RMKT"
             };
         }
 

@@ -108,8 +108,9 @@ internal sealed class GameWorldObjectSource(GameImages still, GameImages common,
 
         foreach (AssetAnimationKey.SiteType type in Enum.GetValues<AssetAnimationKey.SiteType>())
         {
-            yield return RequiredAnimation(
+            yield return new GameAssetDescriptor.Animation(
                 new AssetAnimationKey.SiteBanner(type) { ModId = null },
+                IsOriginalSite(type),
                 source => AnimationOperations.TryCreate(source.WorldObjects.GetSiteBannerFrames(type)));
         }
 
@@ -119,7 +120,10 @@ internal sealed class GameWorldObjectSource(GameImages still, GameImages common,
             {
                 AssetAnimationKey.Site key = new(type, variant) { ModId = null };
 
-                yield return RequiredAnimation(key, source => AnimationOperations.TryCreate(source.WorldObjects.GetSiteFrames(key.Type, key.Variant)));
+                yield return new GameAssetDescriptor.Animation(
+                    key,
+                    IsOriginalSite(type),
+                    source => AnimationOperations.TryCreate(source.WorldObjects.GetSiteFrames(key.Type, key.Variant)));
             }
         }
 
@@ -208,6 +212,18 @@ internal sealed class GameWorldObjectSource(GameImages still, GameImages common,
     private AssetSprite? GetRuinBanner(bool isLooted)
     {
         return GetIsoObjectSprite(WorldObjects.RuinBanner(isLooted));
+    }
+
+    private static bool IsOriginalSite(AssetAnimationKey.SiteType type)
+    {
+        return type switch
+        {
+            AssetAnimationKey.SiteType.Mage => true,
+            AssetAnimationKey.SiteType.Merchant => true,
+            AssetAnimationKey.SiteType.Mercenary => true,
+            AssetAnimationKey.SiteType.Trainer => true,
+            AssetAnimationKey.SiteType.Market => false
+        };
     }
 
     private IReadOnlyList<AssetSprite>? GetSiteBannerFrames(AssetAnimationKey.SiteType type)

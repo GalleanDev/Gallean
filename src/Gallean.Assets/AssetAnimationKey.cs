@@ -691,7 +691,8 @@ public closed record AssetAnimationKey : AssetImageKey, IParsable<AssetAnimation
                 SiteType.Mage => 4,
                 SiteType.Merchant => 8,
                 SiteType.Mercenary => 5,
-                SiteType.Trainer => 4
+                SiteType.Trainer => 4,
+                SiteType.Market => 7
             };
         }
     }
@@ -890,7 +891,8 @@ public closed record AssetAnimationKey : AssetImageKey, IParsable<AssetAnimation
         Mage,
         Merchant,
         Mercenary,
-        Trainer
+        Trainer,
+        Market
     }
 
     public enum StackUnitPose

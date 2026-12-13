@@ -51,7 +51,12 @@ internal sealed class GameInterfaceSource
 
         foreach (AssetAnimationKey.SiteType type in Enum.GetValues<AssetAnimationKey.SiteType>())
         {
-            yield return RequiredSprite(new AssetSpriteKey.SiteImage(type) { ModId = null }, source => source.Interfaces.GetSiteImage(type));
+            string? name = Interface.SiteImage(type);
+
+            if (name is not null)
+            {
+                yield return RequiredSprite(new AssetSpriteKey.SiteImage(type) { ModId = null }, source => source.Interfaces.GetSiteImage(name));
+            }
         }
     }
 
@@ -87,9 +92,9 @@ internal sealed class GameInterfaceSource
         return images.TryGetSprite(Interface.ChooseRaceBackground(race));
     }
 
-    private AssetSprite? GetSiteImage(AssetAnimationKey.SiteType type)
+    private AssetSprite? GetSiteImage(string name)
     {
-        return images.TryGetSprite(Interface.SiteImage(type));
+        return images.TryGetSprite(name);
     }
 
     private AssetAnimation? GetRaceSelectionAnimation(WorldRace race, int index)

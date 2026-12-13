@@ -20,7 +20,7 @@ internal sealed partial class WorldRenderComposer
             {
                 if (IsObjectVisible(input.Visibility, site.Footprint))
                 {
-                    AssetAnimationKey.SiteType type = GetSiteType(site);
+                    AssetAnimationKey.SiteType type = GetSiteType(site, assets, modId);
 
                     objects.Add(new Site(
                         site.Entrance,
@@ -43,14 +43,14 @@ internal sealed partial class WorldRenderComposer
                         site.Entrance,
                         GetDepth(site.Entrance, Layer.Banners),
                         site.Footprint,
-                        new AssetAnimationKey.SiteBanner(type) { ModId = modId }));
+                        new AssetAnimationKey.SiteBanner(GetBannerType(type, assets, modId)) { ModId = modId }));
                 }
             }
 
             return objects;
         }
 
-        private static AssetAnimationKey.SiteType GetSiteType(WorldSite site)
+        private static AssetAnimationKey.SiteType GetSiteType(WorldSite site, IAssetMetadataProvider assets, ModId? modId)
         {
             return site switch
             {
@@ -58,8 +58,34 @@ internal sealed partial class WorldRenderComposer
                 WorldMageSite => AssetAnimationKey.SiteType.Mage,
                 WorldMercenarySite => AssetAnimationKey.SiteType.Mercenary,
                 WorldTrainerSite => AssetAnimationKey.SiteType.Trainer,
-                WorldMarketSite => AssetAnimationKey.SiteType.Merchant
+                WorldMarketSite => GetMarketType(new AssetAnimationKey.Site(
+                    AssetAnimationKey.SiteType.Market, site.Variant.Value) { ModId = modId }, assets)
             };
+        }
+
+        private static AssetAnimationKey.SiteType GetBannerType(AssetAnimationKey.SiteType type, IAssetMetadataProvider assets, ModId? modId)
+        {
+            return type switch
+            {
+                AssetAnimationKey.SiteType.Mage => type,
+                AssetAnimationKey.SiteType.Merchant => type,
+                AssetAnimationKey.SiteType.Mercenary => type,
+                AssetAnimationKey.SiteType.Trainer => type,
+                AssetAnimationKey.SiteType.Market => GetMarketType(
+                    new AssetAnimationKey.SiteBanner(AssetAnimationKey.SiteType.Market) { ModId = modId }, assets)
+            };
+        }
+
+        private static AssetAnimationKey.SiteType GetMarketType(AssetAnimationKey marketKey, IAssetMetadataProvider assets)
+        {
+            if (assets.GetOptionalAnimationMetadata(marketKey) is not null)
+            {
+                return AssetAnimationKey.SiteType.Market;
+            }
+            else
+            {
+                return AssetAnimationKey.SiteType.Merchant;
+            }
         }
     }
 }
