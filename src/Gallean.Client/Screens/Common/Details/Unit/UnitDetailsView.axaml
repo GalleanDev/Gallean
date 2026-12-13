@@ -101,41 +101,34 @@
       <Setter Property="Background" Value="{StaticResource StatRowStripeBrush}" />
     </Style>
 
-    <Style Selector="StackPanel.attack-line">
-      <Setter Property="Orientation" Value="Horizontal" />
+    <Style Selector="local|UnitAttackLabel">
+      <Setter Property="TextElement.Foreground" Value="{StaticResource PrimaryTextBrush}" />
     </Style>
-    <Style Selector="StackPanel.attack-line > TextBlock">
-      <Setter Property="VerticalAlignment" Value="Center" />
+    <Style Selector="local|UnitAttackLabel.secondary">
+      <Setter Property="TextElement.Foreground" Value="{StaticResource SecondaryTextBrush}" />
     </Style>
-    <Style Selector="StackPanel.attack-line > TextBlock.attack-source">
+    <Style Selector="local|UnitAttackLabel Run.detail">
+      <Setter Property="FontSize" Value="{StaticResource FontSizeSm}" />
       <Setter Property="Foreground" Value="{StaticResource SecondaryTextBrush}" />
     </Style>
-    <Style Selector="StackPanel.attack-line > TextBlock.attack-source.open">
-      <Setter Property="Margin" Value="5,0,0,0" />
+    <Style Selector="local|UnitAttackLabel.secondary Run.detail">
+      <Setter Property="FontSize" Value="{StaticResource FontSizeXs}" />
     </Style>
-    <Style Selector="StackPanel.attack-line > local|IconVisual.attack-source">
-      <Setter Property="Width" Value="13" />
-      <Setter Property="Height" Value="13" />
-      <Setter Property="Margin" Value="1,2,2,0" />
-      <Setter Property="VerticalAlignment" Value="Center" />
-    </Style>
-    <Style Selector="StackPanel.attack-line > TextBlock.attack-source.drain, StackPanel.attack-line > TextBlock.attack-source.critical-hit">
-      <Setter Property="Margin" Value="4,0,0,0" />
-    </Style>
-    <Style Selector="StackPanel.attack-line > TextBlock.attack-source.drain.increase, StackPanel.attack-line > TextBlock.attack-source.critical-hit.increase">
+    <Style Selector="local|UnitAttackLabel Run.detail.increase">
       <Setter Property="Foreground" Value="{StaticResource StatRowIncreaseBrush}" />
     </Style>
-    <Style Selector="StackPanel.attack-line > TextBlock.attack-source.drain.decrease, StackPanel.attack-line > TextBlock.attack-source.critical-hit.decrease">
+    <Style Selector="local|UnitAttackLabel Run.detail.decrease">
       <Setter Property="Foreground" Value="{StaticResource StatRowDecreaseBrush}" />
     </Style>
-    <Style Selector="StackPanel.attack-line > TextBlock.attack-source.close">
-      <Setter Property="Margin" Value="3,0,0,0" />
+    <Style Selector="local|UnitAttackLabel local|IconVisual">
+      <Setter Property="Width" Value="13" />
+      <Setter Property="Height" Value="13" />
+      <Setter Property="Margin" Value="3,0,2,-2" />
     </Style>
-    <Style Selector="StackPanel.attack-line > TextBlock.attack-type">
-      <Setter Property="Margin" Value="0,3,0,0" />
-    </Style>
-    <Style Selector="StackPanel.attack-line.secondary > TextBlock.attack-type">
-      <Setter Property="Margin" Value="0" />
+    <Style Selector="local|UnitAttackLabel.secondary local|IconVisual">
+      <Setter Property="Width" Value="11" />
+      <Setter Property="Height" Value="11" />
+      <Setter Property="Margin" Value="3,0,2,-1" />
     </Style>
     <Style Selector="StackPanel.damage-over-time">
       <Setter Property="Margin" Value="6,6,0,0" />
@@ -149,14 +142,6 @@
     </Style>
     <Style Selector="StackPanel.damage-over-time > local|OutlinedTextBlock.separator">
       <Setter Property="Foreground" Value="{StaticResource SecondaryTextBrush}" />
-    </Style>
-    <Style Selector="StackPanel.attack-line.secondary > TextBlock.attack-source">
-      <Setter Property="FontSize" Value="{StaticResource FontSizeXs}" />
-    </Style>
-    <Style Selector="StackPanel.attack-line.secondary > local|IconVisual.attack-source">
-      <Setter Property="Width" Value="11" />
-      <Setter Property="Height" Value="11" />
-      <Setter Property="Margin" Value="1,0,2,0" />
     </Style>
 
     <Style Selector=":is(TextBlock).bar-label">
@@ -281,69 +266,13 @@
                                        Foreground="{Binding DamageOverTime.Status.Color, Converter={x:Static local:ColorToBrushConverter.Instance}}" />
             </StackPanel>
             <StackPanel Grid.Column="5" Margin="14,0,0,0" VerticalAlignment="Center" Spacing="2">
-              <StackPanel Classes="attack-line">
-                <TextBlock Text="{Binding Attack.Text}" Classes="body attack-type" Foreground="{StaticResource PrimaryTextBrush}" />
-                <TextBlock Text="(" Classes="caption attack-source open" />
-                <local:IconVisual Classes="attack-source"
-                                  Moniker="{Binding Attack.Source.Icon}"
-                                  Foreground="{Binding Attack.Source.Color, Converter={x:Static local:ColorToBrushConverter.Instance}}" />
-                <TextBlock Text="{Binding Attack.Source.Text}"
-                           Classes="caption attack-source"
-                           Foreground="{Binding Attack.Source.Color, Converter={x:Static local:ColorToBrushConverter.Instance}}" />
-                <TextBlock Text="," Classes="caption attack-source" IsVisible="{Binding Attack.Drain, Converter={x:Static ObjectConverters.IsNotNull}}" />
-                <TextBlock Text="{Binding Attack.Drain.Text.Text}"
-                           Classes="caption attack-source drain"
-                           Classes.increase="{Binding Attack.Drain.Change, Converter={x:Static local:GreaterThanConverter.Instance}, ConverterParameter=0}"
-                           Classes.decrease="{Binding Attack.Drain.Change, Converter={x:Static local:LessThanConverter.Instance}, ConverterParameter=0}"
-                           IsVisible="{Binding Attack.Drain, Converter={x:Static ObjectConverters.IsNotNull}}" />
-                <TextBlock Text="," Classes="caption attack-source" IsVisible="{Binding Attack.CriticalHit, Converter={x:Static ObjectConverters.IsNotNull}}" />
-                <TextBlock Text="{Binding Attack.CriticalHit.Text.Text}"
-                           Classes="caption attack-source critical-hit"
-                           Classes.increase="{Binding Attack.CriticalHit.Change, Converter={x:Static local:GreaterThanConverter.Instance}, ConverterParameter=0}"
-                           Classes.decrease="{Binding Attack.CriticalHit.Change, Converter={x:Static local:LessThanConverter.Instance}, ConverterParameter=0}"
-                           IsVisible="{Binding Attack.CriticalHit, Converter={x:Static ObjectConverters.IsNotNull}}" />
-                <TextBlock Text=")" Classes="caption attack-source close" />
-              </StackPanel>
-              <StackPanel Classes="attack-line secondary" IsVisible="{Binding SecondaryAttack, Converter={x:Static ObjectConverters.IsNotNull}}">
-                <TextBlock Text="{Binding SecondaryAttack.Text}" Classes="caption attack-type" Foreground="{StaticResource SecondaryTextBrush}" />
-                <TextBlock Text="(" Classes="caption attack-source open" />
-                <local:IconVisual Classes="attack-source"
-                                  Moniker="{Binding SecondaryAttack.Source.Icon}"
-                                  Foreground="{Binding SecondaryAttack.Source.Color, Converter={x:Static local:ColorToBrushConverter.Instance}}" />
-                <TextBlock Text="{Binding SecondaryAttack.Source.Text}"
-                           Classes="caption attack-source"
-                           Foreground="{Binding SecondaryAttack.Source.Color, Converter={x:Static local:ColorToBrushConverter.Instance}}" />
-                <TextBlock Text="," Classes="caption attack-source" IsVisible="{Binding SecondaryAttack.Drain, Converter={x:Static ObjectConverters.IsNotNull}}" />
-                <TextBlock Text="{Binding SecondaryAttack.Drain.Text.Text}"
-                           Classes="caption attack-source drain"
-                           Classes.increase="{Binding SecondaryAttack.Drain.Change, Converter={x:Static local:GreaterThanConverter.Instance}, ConverterParameter=0}"
-                           Classes.decrease="{Binding SecondaryAttack.Drain.Change, Converter={x:Static local:LessThanConverter.Instance}, ConverterParameter=0}"
-                           IsVisible="{Binding SecondaryAttack.Drain, Converter={x:Static ObjectConverters.IsNotNull}}" />
-                <TextBlock Text=")" Classes="caption attack-source close" />
-              </StackPanel>
-              <StackPanel Classes="attack-line secondary" IsVisible="{Binding AlternativeAttack, Converter={x:Static ObjectConverters.IsNotNull}}">
-                <TextBlock Text="{Binding AlternativeAttack.Text}" Classes="caption attack-type" Foreground="{StaticResource SecondaryTextBrush}" />
-                <TextBlock Text="(" Classes="caption attack-source open" />
-                <local:IconVisual Classes="attack-source"
-                                  Moniker="{Binding AlternativeAttack.Source.Icon}"
-                                  Foreground="{Binding AlternativeAttack.Source.Color, Converter={x:Static local:ColorToBrushConverter.Instance}}" />
-                <TextBlock Text="{Binding AlternativeAttack.Source.Text}"
-                           Classes="caption attack-source"
-                           Foreground="{Binding AlternativeAttack.Source.Color, Converter={x:Static local:ColorToBrushConverter.Instance}}" />
-                <TextBlock Text="," Classes="caption attack-source" IsVisible="{Binding AlternativeAttack.Drain, Converter={x:Static ObjectConverters.IsNotNull}}" />
-                <TextBlock Text="{Binding AlternativeAttack.Drain.Text.Text}"
-                           Classes="caption attack-source drain"
-                           Classes.increase="{Binding AlternativeAttack.Drain.Change, Converter={x:Static local:GreaterThanConverter.Instance}, ConverterParameter=0}"
-                           Classes.decrease="{Binding AlternativeAttack.Drain.Change, Converter={x:Static local:LessThanConverter.Instance}, ConverterParameter=0}"
-                           IsVisible="{Binding AlternativeAttack.Drain, Converter={x:Static ObjectConverters.IsNotNull}}" />
-                <TextBlock Text="," Classes="caption attack-source" IsVisible="{Binding AlternativeAttack.CriticalHit, Converter={x:Static ObjectConverters.IsNotNull}}" />
-                <TextBlock Text="{Binding AlternativeAttack.CriticalHit.Text.Text}"
-                           Classes="caption attack-source critical-hit"
-                           Classes.increase="{Binding AlternativeAttack.CriticalHit.Change, Converter={x:Static local:GreaterThanConverter.Instance}, ConverterParameter=0}"
-                           Classes.decrease="{Binding AlternativeAttack.CriticalHit.Change, Converter={x:Static local:LessThanConverter.Instance}, ConverterParameter=0}"
-                           IsVisible="{Binding AlternativeAttack.CriticalHit, Converter={x:Static ObjectConverters.IsNotNull}}" />
-                <TextBlock Text=")" Classes="caption attack-source close" />
-              </StackPanel>
+              <local:UnitAttackLabel Classes="body" Attack="{Binding Attack}" />
+              <local:UnitAttackLabel Classes="caption secondary"
+                                     Attack="{Binding SecondaryAttack}"
+                                     IsVisible="{Binding SecondaryAttack, Converter={x:Static ObjectConverters.IsNotNull}}" />
+              <local:UnitAttackLabel Classes="caption secondary"
+                                     Attack="{Binding AlternativeAttack}"
+                                     IsVisible="{Binding AlternativeAttack, Converter={x:Static ObjectConverters.IsNotNull}}" />
             </StackPanel>
           </Grid>
 
