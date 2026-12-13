@@ -32,6 +32,8 @@ public sealed record UnitModifierEffects(
     UnitAttackSource? AttackSource,
     UnitAttackReach? AttackReach,
     int? AttackDamageRatioPercent,
+    int AttackDamageRatioBonus,
+    bool RepeatAttackDamageRatio,
     bool? AttackIsInfinite,
     int AttackInfiniteChancePercent,
     int AttackLevelBonus,

@@ -80,7 +80,9 @@ internal static class UnitModifierIconResolver
         {
             return IconMoniker.Target;
         }
-        else if (modifier.Effects.AttackDamageRatioPercent is not null)
+        else if (modifier.Effects.AttackDamageRatioPercent is not null ||
+                 modifier.Effects.AttackDamageRatioBonus != 0 ||
+                 modifier.Effects.RepeatAttackDamageRatio)
         {
             return IconMoniker.Damage;
         }

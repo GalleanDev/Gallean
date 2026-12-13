@@ -115,6 +115,16 @@ internal static class UnitModifierFormatter
             yield return Tr("Damage to other targets {0}%", modifier.Effects.AttackDamageRatioPercent.Value);
         }
 
+        if (modifier.Effects.AttackDamageRatioBonus != 0)
+        {
+            yield return Tr("{0}% damage to other targets", $"{modifier.Effects.AttackDamageRatioBonus:+0;-0}");
+        }
+
+        if (modifier.Effects.RepeatAttackDamageRatio)
+        {
+            yield return Tr("Damage to other targets changes with each target");
+        }
+
         if (modifier.Effects.AttackIsInfinite is not null)
         {
             yield return FormatAttackIsInfinite(modifier.Effects.AttackIsInfinite.Value);

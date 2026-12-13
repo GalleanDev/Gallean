@@ -194,7 +194,7 @@ internal static class UnitAttackStatsCalculator
             criticalHitDamagePercent,
             GetCriticalHitAccuracy(attack, abilities, effects, globals),
             GetCriticalHitDamage(Math.Min(damage, maxDamage), Math.Min(unmodifiedDamage, maxDamage), criticalHitDamagePercent, globals),
-            GetDamageRatio(attack, effects),
+            GetDamageRatio(attack, effects, globals),
             1.0,
             GetWardModifierIds(attack, effects));
     }
@@ -265,27 +265,41 @@ internal static class UnitAttackStatsCalculator
         return isInfinite;
     }
 
-    private static UnitAttackDamageRatio GetDamageRatio(UnitAttackDefinition attack, ImmutableArray<UnitModifierEffects> effects)
+    private static UnitAttackDamageRatio GetDamageRatio(UnitAttackDefinition attack, ImmutableArray<UnitModifierEffects> effects, GlobalVariables globals)
     {
-        int? percent = null;
+        return attack.DamageRatio switch
+        {
+            UnitAttackDamageRatio.Additional data => GetModifiedDamageRatio(data.Percent, false, effects, globals),
+            UnitAttackDamageRatio.Repeat data => GetModifiedDamageRatio(data.Percent, true, effects, globals),
+            UnitAttackDamageRatio.Split data => data
+        };
+    }
+
+    private static UnitAttackDamageRatio GetModifiedDamageRatio(
+        int attackPercent,
+        bool attackRepeats,
+        ImmutableArray<UnitModifierEffects> effects,
+        GlobalVariables globals)
+    {
+        int percent = attackPercent;
+        bool repeats = attackRepeats;
 
         foreach (UnitModifierEffects modifierEffects in effects)
         {
             percent = modifierEffects.AttackDamageRatioPercent ?? percent;
+            repeats = repeats || modifierEffects.RepeatAttackDamageRatio;
         }
 
-        if (percent is not null)
+        percent += effects.Sum(modifierEffects => modifierEffects.AttackDamageRatioBonus);
+        percent = Math.Clamp(percent, 0, globals.MaxAttackDamageRatioPercent);
+
+        if (repeats)
         {
-            return attack.DamageRatio switch
-            {
-                UnitAttackDamageRatio.Additional => new UnitAttackDamageRatio.Additional(percent.Value),
-                UnitAttackDamageRatio.Repeat => new UnitAttackDamageRatio.Repeat(percent.Value),
-                UnitAttackDamageRatio.Split split => split
-            };
+            return new UnitAttackDamageRatio.Repeat(percent);
         }
         else
         {
-            return attack.DamageRatio;
+            return new UnitAttackDamageRatio.Additional(percent);
         }
     }
 

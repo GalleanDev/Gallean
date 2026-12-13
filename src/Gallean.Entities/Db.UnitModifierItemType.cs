@@ -58,6 +58,8 @@ public static partial class Db
         ModifierChance = 52,
         AttackWard = 53,
         AttackClass = 54,
-        ModifierPick = 55
+        ModifierPick = 55,
+        AttackDamageRatioBonus = 56,
+        AttackDamageRatioRepeat = 57
     }
 }

@@ -260,6 +260,8 @@ internal static class UnitPermanentModifierBuilder
                 AttackSource = null,
                 AttackReach = null,
                 AttackDamageRatioPercent = null,
+                AttackDamageRatioBonus = 0,
+                RepeatAttackDamageRatio = false,
                 AttackIsInfinite = null,
                 AttackInfiniteChancePercent = 0,
                 AttackLevelBonus = 0,
