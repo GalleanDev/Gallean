@@ -8,6 +8,7 @@ public static partial class Db
     public record UnitModifier(
         [property: DataKey, JsonPropertyName("MODIF_ID")] Id ModifierId,
         [property: JsonPropertyName("SOURCE")] UnitModifierType Type,
-        [property: JsonPropertyName("COMMENTS")] string? Comments
+        [property: JsonPropertyName("COMMENTS")] string? Comments,
+        [property: JsonPropertyName("DESC_TXT")] string? DescriptionText = null
     );
 }

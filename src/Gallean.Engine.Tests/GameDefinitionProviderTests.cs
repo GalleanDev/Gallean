@@ -5348,4 +5348,105 @@ public sealed class GameDefinitionProviderTests
         Assert.That(provider.TryGetScenarioScriptModule("Camp_Scripts"), Is.EqualTo(new ScenarioScriptModuleDefinition("Camp_Scripts", "return true")));
         Assert.That(provider.TryGetScenarioScriptModule("camp_scripts"), Is.Null);
     }
+
+    [Test]
+    public void UnitModifierDescriptionTest()
+    {
+        GlobalDatabase commonDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
+
+        Db.Id modifierId = new("G000UM9900");
+
+        GlobalDatabase globalDb = commonDb with
+        {
+            UnitModifiers = new Dictionary<Db.Id, Db.UnitModifier>(commonDb.UnitModifiers)
+            {
+                [modifierId] = new(modifierId, Db.UnitModifierType.Unit, null, "x000tg6036")
+            }
+        };
+
+        GameDefinitionProvider provider = new(globalDb, modId: null);
+
+        Assert.That(provider.GetUnitModifier(new UnitModifierDefinitionId("G000UM9900")), Is.EqualTo(new UnitModifierDefinition(
+            new UnitModifierDefinitionId("G000UM9900"),
+            DescriptionTextId: new GlobalTextId("x000tg6036"),
+            new UnitModifierEffects(
+                MoveAbility: default,
+                MaxMovement: default,
+                Leadership: default,
+                VisionRadius: default,
+                Negotiate: default,
+                Hitpoints: default,
+                RegenerationPercent: 0,
+                Armor: default,
+                Initiative: default,
+                ExperienceKilled: default,
+                ExperienceNextLevel: default,
+                Damage: default,
+                Accuracy: default,
+                Heal: default,
+                DrainPercent: 0,
+                CriticalHit: null,
+                CriticalHitDamagePercent: 0,
+                CriticalHitAccuracy: 0,
+                MaxCriticalHitDamagePercent: 0,
+                ReduceLevelExperience: 0,
+                ReduceLevelCount: 0,
+                ReduceLevelResistancePercent: 0,
+                AttackId: null,
+                RemoveSecondaryAttack: false,
+                AttackType: null,
+                AttackConversion: null,
+                AttackSource: null,
+                AttackReach: null,
+                AttackDamageRatioPercent: null,
+                AttackDamageRatioBonus: 0,
+                RepeatAttackDamageRatio: false,
+                AttackIsInfinite: null,
+                AttackInfiniteChancePercent: 0,
+                AttackLevelBonus: 0,
+                AttacksTwice: null,
+                AttackProtectionPercent: 0,
+                IgnoreAttackProtection: false,
+                CanBeIntimidated: false,
+                AttackStatusUnits: [],
+                AttackWardModifierIds: [],
+                ModifierChances: [],
+                PickModifierIds: [],
+                AttackChancePickPercent: 0,
+                AttackWoundChancePickPercent: 0,
+                SummonLevelBonus: 0,
+                DoppelgangerLevelBonus: 0,
+                TransformSelfLevelBonus: 0,
+                SummonExperiencePercent: 0,
+                DoppelgangerExperiencePercent: 0,
+                TransformSelfExperiencePercent: 0,
+                WeakenSpellResistancePercent: 0,
+                FastRetreat: false,
+                PurchaseDiscountPercent: 0,
+                LeaderAbilities: LeaderAbility.None,
+                Wards: []),
+            ConditionalEffects: [],
+            GroupModifiers: [],
+            WorldModifiers: [])));
+    }
+
+    [Test]
+    public void UnitModifierDescriptionMismatchTest()
+    {
+        GlobalDatabase commonDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
+
+        Db.Id modifierId = new("G000UM9036");
+
+        GlobalDatabase globalDb = commonDb with
+        {
+            UnitModifiers = new Dictionary<Db.Id, Db.UnitModifier>(commonDb.UnitModifiers)
+            {
+                [modifierId] = commonDb.UnitModifiers[modifierId] with { DescriptionText = "x000tg6037" }
+            }
+        };
+
+        Assert.That(
+            () => new GameDefinitionProvider(globalDb, modId: null),
+            Throws.InstanceOf<InvalidOperationException>());
+    }
 }

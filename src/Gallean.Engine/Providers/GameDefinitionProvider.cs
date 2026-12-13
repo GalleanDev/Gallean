@@ -394,18 +394,25 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
     {
         foreach (Db.UnitModifier unitModifier in globalDb.UnitModifiers.Values)
         {
-            yield return CreateUnitModifier(globalDb, new UnitModifierDefinitionId(unitModifier.ModifierId));
+            yield return CreateUnitModifier(globalDb, unitModifier);
         }
     }
 
-    private static UnitModifierDefinition CreateUnitModifier(GlobalDatabase globalDb, UnitModifierDefinitionId id)
+    private static UnitModifierDefinition CreateUnitModifier(GlobalDatabase globalDb, Db.UnitModifier unitModifier)
     {
+        UnitModifierDefinitionId id = new(unitModifier.ModifierId);
         Db.Id globalModifierId = new(id.Value);
 
         IReadOnlyList<Db.UnitModifierItem> items = [.. globalDb.UnitModifierItemsByBelongsToId[globalModifierId]];
+        IEnumerable<string> descriptions = items.Select(item => item.Description);
 
-        GlobalTextId descriptionTextId = items
-            .Select(item => new GlobalTextId(item.Description))
+        if (unitModifier.DescriptionText is not null)
+        {
+            descriptions = descriptions.Append(unitModifier.DescriptionText);
+        }
+
+        GlobalTextId descriptionTextId = descriptions
+            .Select(description => new GlobalTextId(description))
             .Distinct()
             .Single();
 
