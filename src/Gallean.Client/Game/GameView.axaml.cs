@@ -10,6 +10,7 @@ using Avalonia.Layout;
 using Avalonia.LogicalTree;
 using Avalonia.Platform;
 using Avalonia.VisualTree;
+using Gallean.Configuration;
 
 namespace Gallean.Client;
 
@@ -171,6 +172,10 @@ internal sealed partial class GameView : Window
         {
             UpdateBindingTargets();
             InvalidateLayout();
+        }
+        else if (e.Property == SettingsScope.SettingsProperty)
+        {
+            FitToScreen();
         }
         else if (e.Property == WindowStateProperty)
         {
@@ -340,7 +345,8 @@ internal sealed partial class GameView : Window
 
         if (assets is not null)
         {
-            int pixelScale = (int)Math.Ceiling(screen.Bounds.Height / SceneHeight);
+            GameSettings settings = SettingsScope.GetSettings(this);
+            int pixelScale = (int)Math.Ceiling(screen.Bounds.Height * settings.RenderResolutionRatio / SceneHeight);
             pixelScale = Math.Max(pixelScale, MinAssetPixelScale);
 
             assets.SetMaxPixelScale(pixelScale);
