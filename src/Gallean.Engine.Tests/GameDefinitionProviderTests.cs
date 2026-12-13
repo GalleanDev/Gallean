@@ -3927,7 +3927,12 @@ public sealed class GameDefinitionProviderTests
             new Db.UnitWorldModifier(new Db.Id("g000um0001"), Db.UnitWorldModifierConditionType.EquipmentOccupied, new Db.Id("g000um0005"), Slot: Db.LeaderEquipmentSlotType.Banner),
             new Db.UnitWorldModifier(new Db.Id("g000um0001"), Db.UnitWorldModifierConditionType.EquipmentItem, new Db.Id("g000um0005"), Slot: Db.LeaderEquipmentSlotType.Artifact2, ItemId: new Db.Id("g000ig2001")),
             new Db.UnitWorldModifier(new Db.Id("g000um0001"), Db.UnitWorldModifierConditionType.EquipmentEmpty, new Db.Id("g000um0005"), Slot: Db.LeaderEquipmentSlotType.Boots),
-            new Db.UnitWorldModifier(new Db.Id("g000um0001"), Db.UnitWorldModifierConditionType.Pick, new Db.Id("g000um0005"))
+            new Db.UnitWorldModifier(new Db.Id("g000um0001"), Db.UnitWorldModifierConditionType.Pick, new Db.Id("g000um0005")),
+            new Db.UnitWorldModifier(new Db.Id("g000um0001"), Db.UnitWorldModifierConditionType.OwnTerrain, new Db.Id("g000um0002")),
+            new Db.UnitWorldModifier(new Db.Id("g000um0001"), Db.UnitWorldModifierConditionType.Ruin, new Db.Id("g000um0003")),
+            new Db.UnitWorldModifier(new Db.Id("g000um0001"), Db.UnitWorldModifierConditionType.NearbyRuin, new Db.Id("g000um0005"), Radius: 1),
+            new Db.UnitWorldModifier(new Db.Id("g000um0001"), Db.UnitWorldModifierConditionType.NearbyFortification, new Db.Id("g000um0002"), Radius: 2),
+            new Db.UnitWorldModifier(new Db.Id("g000um0001"), Db.UnitWorldModifierConditionType.NearbyResourceNode, new Db.Id("g000um0003"), Radius: 3)
         ];
 
         GlobalDatabase globalDb = commonDb with
@@ -3953,7 +3958,12 @@ public sealed class GameDefinitionProviderTests
             new UnitWorldModifier(new UnitWorldModifierCondition.EquipmentOccupied(LeaderEquipmentSlot.Banner), new UnitModifierDefinitionId("g000um0005")),
             new UnitWorldModifier(new UnitWorldModifierCondition.EquipmentItem(LeaderEquipmentSlot.Artifact2, new ItemDefinitionId("g000ig2001")), new UnitModifierDefinitionId("g000um0005")),
             new UnitWorldModifier(new UnitWorldModifierCondition.EquipmentEmpty(LeaderEquipmentSlot.Boots), new UnitModifierDefinitionId("g000um0005")),
-            new UnitWorldModifier(new UnitWorldModifierCondition.Pick(1, 2), new UnitModifierDefinitionId("g000um0005"))
+            new UnitWorldModifier(new UnitWorldModifierCondition.Pick(1, 2), new UnitModifierDefinitionId("g000um0005")),
+            new UnitWorldModifier(new UnitWorldModifierCondition.OwnTerrain(), new UnitModifierDefinitionId("g000um0002")),
+            new UnitWorldModifier(new UnitWorldModifierCondition.Ruin(), new UnitModifierDefinitionId("g000um0003")),
+            new UnitWorldModifier(new UnitWorldModifierCondition.NearbyRuin(1), new UnitModifierDefinitionId("g000um0005")),
+            new UnitWorldModifier(new UnitWorldModifierCondition.NearbyFortification(2), new UnitModifierDefinitionId("g000um0002")),
+            new UnitWorldModifier(new UnitWorldModifierCondition.NearbyResourceNode(3), new UnitModifierDefinitionId("g000um0003"))
         ]));
         Assert.That(otherModifier.WorldModifiers, Is.Empty);
     }

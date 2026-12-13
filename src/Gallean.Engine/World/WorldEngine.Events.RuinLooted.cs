@@ -27,11 +27,15 @@ internal partial class WorldEngine
 
         WorldPlayer updatedLooter = looter with { Resources = looterResources };
 
-        return state with
+        state = state with
         {
             Stacks = updatedStacks,
             Players = state.Players.SetItem(looter.Id, updatedLooter),
             Fortifications = state.Fortifications.SetItem(ruin.Id, ruin with { LooterId = stack.OwnerId })
         };
+
+        state = UnitWorldModifierCalculator.UpdateUnitModifiers(state, Context.Definitions);
+
+        return state;
     }
 }

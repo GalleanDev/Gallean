@@ -1150,7 +1150,12 @@ public sealed class DatabaseTests
                   "HOSTILE": true,
                   "MODIF_ID": "g000um0005"
                 },
-                { "BELONGS_TO": "g000um0002", "TYPE": "Pick", "MODIF_ID": "g000um0005" }
+                { "BELONGS_TO": "g000um0002", "TYPE": "Pick", "MODIF_ID": "g000um0005" },
+                { "BELONGS_TO": "g000um0002", "TYPE": "OwnTerrain", "MODIF_ID": "g000um0001" },
+                { "BELONGS_TO": "g000um0002", "TYPE": "Ruin", "MODIF_ID": "g000um0003" },
+                { "BELONGS_TO": "g000um0002", "TYPE": "NearbyRuin", "RADIUS": 1, "MODIF_ID": "g000um0005" },
+                { "BELONGS_TO": "g000um0002", "TYPE": "NearbyFortification", "RADIUS": 2, "MODIF_ID": "g000um0001" },
+                { "BELONGS_TO": "g000um0002", "TYPE": "NearbyResourceNode", "RADIUS": 3, "MODIF_ID": "g000um0003" }
               ]
             }
             """);
@@ -1167,7 +1172,12 @@ public sealed class DatabaseTests
             new Db.UnitWorldModifier(new Db.Id("g000um0002"), Db.UnitWorldModifierConditionType.Fortification, new Db.Id("g000um0003")),
             new Db.UnitWorldModifier(new Db.Id("g000um0002"), Db.UnitWorldModifierConditionType.Position, new Db.Id("g000um0005"), Position: 3),
             new Db.UnitWorldModifier(new Db.Id("g000um0002"), Db.UnitWorldModifierConditionType.Nearby, new Db.Id("g000um0005"), NearbyModifierId: new Db.Id("g000um0001"), Radius: 4, IsHostile: true),
-            new Db.UnitWorldModifier(new Db.Id("g000um0002"), Db.UnitWorldModifierConditionType.Pick, new Db.Id("g000um0005"))
+            new Db.UnitWorldModifier(new Db.Id("g000um0002"), Db.UnitWorldModifierConditionType.Pick, new Db.Id("g000um0005")),
+            new Db.UnitWorldModifier(new Db.Id("g000um0002"), Db.UnitWorldModifierConditionType.OwnTerrain, new Db.Id("g000um0001")),
+            new Db.UnitWorldModifier(new Db.Id("g000um0002"), Db.UnitWorldModifierConditionType.Ruin, new Db.Id("g000um0003")),
+            new Db.UnitWorldModifier(new Db.Id("g000um0002"), Db.UnitWorldModifierConditionType.NearbyRuin, new Db.Id("g000um0005"), Radius: 1),
+            new Db.UnitWorldModifier(new Db.Id("g000um0002"), Db.UnitWorldModifierConditionType.NearbyFortification, new Db.Id("g000um0001"), Radius: 2),
+            new Db.UnitWorldModifier(new Db.Id("g000um0002"), Db.UnitWorldModifierConditionType.NearbyResourceNode, new Db.Id("g000um0003"), Radius: 3)
         ]));
     }
 }

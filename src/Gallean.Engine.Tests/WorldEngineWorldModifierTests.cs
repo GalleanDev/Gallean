@@ -653,4 +653,309 @@ public sealed class WorldEngineWorldModifierTests
             .Place(slinger with { Modifiers = [UnitModifier.Native(trait.Id), UnitModifier.FromWorld(second.Id)] }, GridPosition.BackCenter, false)
             .Build()));
     }
+
+    [Test]
+    public void OwnTerrainTest()
+    {
+        WorldMap map = TestHelpers.BuildMap([
+            "..UU",
+            "..UU"
+        ]);
+
+        UnitDefinition leaderDefinition = TestHelpers.SimpleLeaderDefinition(
+            TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
+            movementPoints: 20, leadership: 6);
+
+        UnitModifierDefinition stride = TestHelpers.SimpleModifier("stride");
+        UnitModifierDefinition boots = TestHelpers.SimpleModifier("boots") with
+        {
+            WorldModifiers = [new UnitWorldModifier(new UnitWorldModifierCondition.OwnTerrain(), stride.Id)]
+        };
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map);
+        WorldUnit leader = TestHelpers.SimpleUnit(new WorldUnitId("leader"), leaderDefinition) with { Modifiers = [UnitModifier.Permanent(boots.Id)] };
+
+        WorldStack stack = TestHelpers.SimpleStack(
+            new WorldStackId("stack"),
+            player.Id,
+            new WorldPosition(0, 0),
+            new UnitGrid<WorldUnit>.Builder()
+                .Place(leader, GridPosition.FrontBottom, false)
+                .Build(),
+            movementPoints: 20);
+
+        WorldEngine engine = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(leaderDefinition)
+            .WithDefinition(stride)
+            .WithDefinition(boots)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithStack(stack)
+            .Build();
+
+        _ = engine.DispatchCommand(new WorldStartGameCommand());
+
+        Assert.That(engine.State.Stacks[stack.Id].Units, Is.EqualTo(new UnitGrid<WorldUnit>.Builder()
+            .Place(leader, GridPosition.FrontBottom, false)
+            .Build()));
+
+        _ = engine.DispatchCommand(new WorldMoveStackCommand(stack.Id, new WorldPosition(2, 0), AvoidBattles: false));
+
+        Assert.That(engine.State.Stacks[stack.Id].Units, Is.EqualTo(new UnitGrid<WorldUnit>.Builder()
+            .Place(leader with { Modifiers = [UnitModifier.Permanent(boots.Id), UnitModifier.FromWorld(stride.Id)] }, GridPosition.FrontBottom, false)
+            .Build()));
+
+        _ = engine.DispatchCommand(new WorldMoveStackCommand(stack.Id, new WorldPosition(1, 1), AvoidBattles: false));
+
+        Assert.That(engine.State.Stacks[stack.Id].Units, Is.EqualTo(new UnitGrid<WorldUnit>.Builder()
+            .Place(leader, GridPosition.FrontBottom, false)
+            .Build()));
+    }
+
+    [Test]
+    public void RuinTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(9, 9);
+
+        UnitDefinition leaderDefinition = TestHelpers.SimpleLeaderDefinition(
+            TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
+            movementPoints: 20, leadership: 6);
+        UnitDefinition soldierDefinition = TestHelpers.SimpleUnitDefinition("soldier", maxHitpoints: 50, initiative: 40, damage: 5);
+
+        UnitModifierDefinition rubble = TestHelpers.SimpleModifier("rubble");
+        UnitModifierDefinition siege = TestHelpers.SimpleModifier("siege");
+        UnitModifierDefinition guardian = TestHelpers.SimpleModifier("guardian") with
+        {
+            WorldModifiers =
+            [
+                new UnitWorldModifier(new UnitWorldModifierCondition.Ruin(), rubble.Id),
+                new UnitWorldModifier(new UnitWorldModifierCondition.NearbyRuin(1), siege.Id)
+            ]
+        };
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map);
+        WorldUnit leader = TestHelpers.SimpleUnit(new WorldUnitId("leader"), leaderDefinition) with { Modifiers = [UnitModifier.Permanent(guardian.Id)] };
+        WorldUnit guard = TestHelpers.SimpleUnit(new WorldUnitId("guard"), soldierDefinition) with { Modifiers = [UnitModifier.Permanent(guardian.Id)] };
+
+        WorldRuin ruin = new(
+            Id: new WorldFortificationId("ruin"),
+            NameTextId: new ScenarioTextId("Ruin"),
+            Footprint: FortificationCalculator.CreateFootprint(new WorldPosition(6, 6), FortificationCalculator.RuinFootprint),
+            Variant: new WorldObjectVariant(0),
+            Garrison: new UnitGrid<WorldUnit>.Builder()
+                .Place(guard, GridPosition.FrontBottom, false)
+                .Build(),
+            Resources: new WorldResourceSet(200, 0, 0, 0, 0, 0),
+            Item: null,
+            LooterId: null,
+            AiPriority: 3);
+        WorldRuin lootedRuin = new(
+            Id: new WorldFortificationId("looted"),
+            NameTextId: new ScenarioTextId("Ruin"),
+            Footprint: FortificationCalculator.CreateFootprint(new WorldPosition(2, 2), FortificationCalculator.RuinFootprint),
+            Variant: new WorldObjectVariant(0),
+            Garrison: UnitGrid<WorldUnit>.Empty,
+            Resources: WorldResourceSet.Empty,
+            Item: null,
+            LooterId: player.Id,
+            AiPriority: 3);
+
+        WorldStack stack = TestHelpers.SimpleStack(
+            new WorldStackId("stack"),
+            player.Id,
+            new WorldPosition(0, 4),
+            new UnitGrid<WorldUnit>.Builder()
+                .Place(leader, GridPosition.FrontBottom, false)
+                .Build(),
+            movementPoints: 20);
+
+        WorldEngine engine = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(leaderDefinition)
+            .WithDefinition(soldierDefinition)
+            .WithDefinition(rubble)
+            .WithDefinition(siege)
+            .WithDefinition(guardian)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithStack(stack)
+            .WithRuin(ruin)
+            .WithRuin(lootedRuin)
+            .Build();
+
+        _ = engine.DispatchCommand(new WorldStartGameCommand());
+        _ = engine.DispatchCommand(new WorldMoveStackCommand(stack.Id, new WorldPosition(1, 3), AvoidBattles: false));
+
+        Assert.That(engine.State.Stacks[stack.Id].Units, Is.EqualTo(new UnitGrid<WorldUnit>.Builder()
+            .Place(leader, GridPosition.FrontBottom, false)
+            .Build()));
+        Assert.That(engine.State.Fortifications[ruin.Id].Garrison, Is.EqualTo(new UnitGrid<WorldUnit>.Builder()
+            .Place(guard with { Modifiers = [UnitModifier.Permanent(guardian.Id), UnitModifier.FromWorld(rubble.Id)] }, GridPosition.FrontBottom, false)
+            .Build()));
+
+        _ = engine.DispatchCommand(new WorldMoveStackCommand(stack.Id, new WorldPosition(3, 5), AvoidBattles: false));
+
+        Assert.That(engine.State.Stacks[stack.Id].Units, Is.EqualTo(new UnitGrid<WorldUnit>.Builder()
+            .Place(leader with { Modifiers = [UnitModifier.Permanent(guardian.Id), UnitModifier.FromWorld(siege.Id)] }, GridPosition.FrontBottom, false)
+            .Build()));
+
+        BattleUnit battleLeader = TestHelpers.SimpleBattleUnit(new BattleUnitId(0), leader.Id, leaderDefinition.Id, BattleSide.Attacker, hitpoints: 100) with
+        {
+            Modifiers = [UnitModifier.Permanent(guardian.Id), UnitModifier.FromWorld(siege.Id)]
+        };
+        IGameDefinitionProvider battleDefinitions = new TestGameDefinitionProviderBuilder()
+            .AddUnit(leaderDefinition)
+            .AddUnitModifier(guardian)
+            .AddUnitModifier(siege)
+            .Build();
+        BattleState battleState = new BattleStateBuilder(battleDefinitions)
+                .Add(battleLeader, GridPosition.FrontBottom)
+                .Build(new BattleModifiers(
+                        Attacker: BattleSideModifiers.None,
+                        Defender: new BattleSideModifiers(ExperiencePercent: 0, AccuracyBonus: 0, RandomDamageBonus: 0, CanRetreat: false)),
+                    TestHelpers.SimpleBattleInfo()) with
+            {
+                Outcome = new BattleOutcome(BattleSide.Attacker)
+            };
+
+        _ = engine.DispatchCommand(new WorldResolveFortificationBattleCommand(stack.Id, ruin.Id, battleState));
+
+        Assert.That(engine.State.Stacks[stack.Id].Units, Is.EqualTo(new UnitGrid<WorldUnit>.Builder()
+            .Place(leader, GridPosition.FrontBottom, false)
+            .Build()));
+    }
+
+    [Test]
+    public void NearbyFortificationTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(9, 9);
+
+        UnitDefinition leaderDefinition = TestHelpers.SimpleLeaderDefinition(
+            TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
+            movementPoints: 20, leadership: 6);
+
+        UnitModifierDefinition siege = TestHelpers.SimpleModifier("siege");
+        UnitModifierDefinition grimoire = TestHelpers.SimpleModifier("grimoire") with
+        {
+            WorldModifiers = [new UnitWorldModifier(new UnitWorldModifierCondition.NearbyFortification(1), siege.Id)]
+        };
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map);
+        WorldUnit leader = TestHelpers.SimpleUnit(new WorldUnitId("leader"), leaderDefinition) with { Modifiers = [UnitModifier.Permanent(grimoire.Id)] };
+
+        WorldCityDefinition cityDefinition = TestHelpers.SimpleCityDefinition(new WorldCityDefinitionId(WorldRace.Undead, 1), WorldResourceSet.Empty);
+        WorldCity city = TestHelpers.SimpleCity(
+            new WorldFortificationId("city"),
+            cityDefinition,
+            player.Id,
+            new WorldPosition(6, 6),
+            UnitGrid<WorldUnit>.Empty);
+
+        WorldStack stack = TestHelpers.SimpleStack(
+            new WorldStackId("stack"),
+            player.Id,
+            new WorldPosition(8, 4),
+            new UnitGrid<WorldUnit>.Builder()
+                .Place(leader, GridPosition.FrontBottom, false)
+                .Build(),
+            movementPoints: 20);
+
+        WorldEngine engine = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(leaderDefinition)
+            .WithDefinition(siege)
+            .WithDefinition(grimoire)
+            .WithDefinition(cityDefinition)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithStack(stack)
+            .WithCity(city)
+            .Build();
+
+        _ = engine.DispatchCommand(new WorldStartGameCommand());
+
+        Assert.That(engine.State.Stacks[stack.Id].Units, Is.EqualTo(new UnitGrid<WorldUnit>.Builder()
+            .Place(leader, GridPosition.FrontBottom, false)
+            .Build()));
+
+        _ = engine.DispatchCommand(new WorldMoveStackCommand(stack.Id, new WorldPosition(7, 5), AvoidBattles: false));
+
+        Assert.That(engine.State.Stacks[stack.Id].Units, Is.EqualTo(new UnitGrid<WorldUnit>.Builder()
+            .Place(leader with { Modifiers = [UnitModifier.Permanent(grimoire.Id), UnitModifier.FromWorld(siege.Id)] }, GridPosition.FrontBottom, false)
+            .Build()));
+
+        _ = engine.DispatchCommand(new WorldMoveStackCommand(stack.Id, new WorldPosition(6, 6), AvoidBattles: false));
+
+        Assert.That(engine.State.Stacks[stack.Id].Units, Is.EqualTo(new UnitGrid<WorldUnit>.Builder()
+            .Place(leader, GridPosition.FrontBottom, false)
+            .Build()));
+    }
+
+    [Test]
+    public void NearbyResourceNodeTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(9, 9);
+
+        UnitDefinition leaderDefinition = TestHelpers.SimpleLeaderDefinition(
+            TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
+            movementPoints: 20, leadership: 6);
+
+        UnitModifierDefinition vein = TestHelpers.SimpleModifier("vein");
+        UnitModifierDefinition amulet = TestHelpers.SimpleModifier("amulet") with
+        {
+            WorldModifiers = [new UnitWorldModifier(new UnitWorldModifierCondition.NearbyResourceNode(2), vein.Id)]
+        };
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Dwarf, map);
+        WorldUnit leader = TestHelpers.SimpleUnit(new WorldUnitId("leader"), leaderDefinition) with { Modifiers = [UnitModifier.Permanent(amulet.Id)] };
+
+        WorldStack stack = TestHelpers.SimpleStack(
+            new WorldStackId("stack"),
+            player.Id,
+            new WorldPosition(0, 4),
+            new UnitGrid<WorldUnit>.Builder()
+                .Place(leader, GridPosition.FrontBottom, false)
+                .Build(),
+            movementPoints: 20);
+
+        WorldEngine engine = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(leaderDefinition)
+            .WithDefinition(vein)
+            .WithDefinition(amulet)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithStack(stack)
+            .WithResourceNode(new WorldResourceNode(
+                Id: new WorldResourceNodeId("mine"),
+                Position: new WorldPosition(4, 2),
+                ResourceType: WorldResourceType.Gold,
+                AiPriority: 1))
+            .WithResourceNode(new WorldResourceNode(
+                Id: new WorldResourceNodeId("crystal"),
+                Position: new WorldPosition(6, 6),
+                ResourceType: WorldResourceType.RuneMana,
+                AiPriority: 1))
+            .Build();
+
+        _ = engine.DispatchCommand(new WorldStartGameCommand());
+        _ = engine.DispatchCommand(new WorldMoveStackCommand(stack.Id, new WorldPosition(2, 4), AvoidBattles: false));
+
+        Assert.That(engine.State.Stacks[stack.Id].Units, Is.EqualTo(new UnitGrid<WorldUnit>.Builder()
+            .Place(leader with { Modifiers = [UnitModifier.Permanent(amulet.Id), UnitModifier.FromWorld(vein.Id)] }, GridPosition.FrontBottom, false)
+            .Build()));
+
+        _ = engine.DispatchCommand(new WorldMoveStackCommand(stack.Id, new WorldPosition(4, 4), AvoidBattles: false));
+
+        Assert.That(engine.State.Stacks[stack.Id].Units, Is.EqualTo(new UnitGrid<WorldUnit>.Builder()
+            .Place(leader with { Modifiers = [UnitModifier.Permanent(amulet.Id), UnitModifier.FromWorld(vein.Id), UnitModifier.FromWorld(vein.Id)] }, GridPosition.FrontBottom, false)
+            .Build()));
+
+        _ = engine.DispatchCommand(new WorldMoveStackCommand(stack.Id, new WorldPosition(4, 7), AvoidBattles: false));
+
+        Assert.That(engine.State.Stacks[stack.Id].Units, Is.EqualTo(new UnitGrid<WorldUnit>.Builder()
+            .Place(leader with { Modifiers = [UnitModifier.Permanent(amulet.Id), UnitModifier.FromWorld(vein.Id)] }, GridPosition.FrontBottom, false)
+            .Build()));
+    }
 }

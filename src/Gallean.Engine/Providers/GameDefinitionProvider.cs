@@ -473,13 +473,21 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
                 ConvertLordCategory(RequiredField(worldModifier.LordCategory))),
             Db.UnitWorldModifierConditionType.Terrain => new UnitWorldModifierCondition.Terrain(
                 ConvertTerrain(RequiredField(worldModifier.Terrain))),
+            Db.UnitWorldModifierConditionType.OwnTerrain => new UnitWorldModifierCondition.OwnTerrain(),
             Db.UnitWorldModifierConditionType.Ground =>
                 ConvertGroundCondition(RequiredField(worldModifier.Ground)),
             Db.UnitWorldModifierConditionType.Fortification => new UnitWorldModifierCondition.Fortification(),
+            Db.UnitWorldModifierConditionType.Ruin => new UnitWorldModifierCondition.Ruin(),
             Db.UnitWorldModifierConditionType.Position => new UnitWorldModifierCondition.Position(
                 ConvertPosition(RequiredField(worldModifier.Position))),
             Db.UnitWorldModifierConditionType.Nearby =>
                 CreateNearbyCondition(globalDb, worldModifier),
+            Db.UnitWorldModifierConditionType.NearbyRuin => new UnitWorldModifierCondition.NearbyRuin(
+                RequiredField(worldModifier.Radius)),
+            Db.UnitWorldModifierConditionType.NearbyFortification => new UnitWorldModifierCondition.NearbyFortification(
+                RequiredField(worldModifier.Radius)),
+            Db.UnitWorldModifierConditionType.NearbyResourceNode => new UnitWorldModifierCondition.NearbyResourceNode(
+                RequiredField(worldModifier.Radius)),
             Db.UnitWorldModifierConditionType.EquipmentItem =>
                 CreateEquipmentItemCondition(globalDb, worldModifier),
             Db.UnitWorldModifierConditionType.EquipmentOccupied => new UnitWorldModifierCondition.EquipmentOccupied(

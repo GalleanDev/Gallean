@@ -99,10 +99,15 @@ internal static class UnitWorldModifierCalculator
         {
             UnitWorldModifierCondition.Lord lord => Count(ownerId is not null && GetLordCategory(ownerId.Value, state, definitions) == lord.Category),
             UnitWorldModifierCondition.Terrain terrain => Count(cell is not null && cell.Value.Terrain == terrain.Value),
+            UnitWorldModifierCondition.OwnTerrain => Count(cell is not null && ownerId is not null && cell.Value.Terrain == GetNativeTerrain(ownerId.Value, state)),
             UnitWorldModifierCondition.Feature feature => Count(cell is not null && cell.Value.Feature == feature.Value),
             UnitWorldModifierCondition.Fortification => Count(fortification is WorldCapital or WorldCity),
+            UnitWorldModifierCondition.Ruin => Count(fortification is WorldRuin),
             UnitWorldModifierCondition.Position value => Count(position == value.Value),
             UnitWorldModifierCondition.Nearby nearby => CountNearbyModifiers(nearby, ownerId, footprint, state),
+            UnitWorldModifierCondition.NearbyRuin nearby => Count(HasNearbyRuin(nearby, fortification, footprint, state)),
+            UnitWorldModifierCondition.NearbyFortification nearby => Count(HasNearbyFortification(nearby, fortification, footprint, state)),
+            UnitWorldModifierCondition.NearbyResourceNode nearby => CountNearbyResourceNodes(nearby, footprint, state),
             UnitWorldModifierCondition.EquipmentItem value => Count(HasEquipmentItem(equipment, value)),
             UnitWorldModifierCondition.EquipmentOccupied value => Count(equipment[value.Slot] is not null),
             UnitWorldModifierCondition.EquipmentEmpty value => Count(equipment[value.Slot] is null && CanUseEquipment(units, value.Slot, definitions)),
@@ -232,6 +237,64 @@ internal static class UnitWorldModifierCalculator
         }
     }
 
+    private static bool HasNearbyRuin(
+        UnitWorldModifierCondition.NearbyRuin nearby,
+        WorldFortification? fortification,
+        WorldFootprint footprint,
+        WorldState state)
+    {
+        foreach (WorldFortification other in state.Fortifications.Values)
+        {
+            if (other is WorldRuin { LooterId: null } &&
+                (fortification is null || other.Id != fortification.Id) &&
+                GetDistance(footprint, other.Footprint) <= nearby.Radius)
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private static bool HasNearbyFortification(
+        UnitWorldModifierCondition.NearbyFortification nearby,
+        WorldFortification? fortification,
+        WorldFootprint footprint,
+        WorldState state)
+    {
+        foreach (WorldFortification other in state.Fortifications.Values)
+        {
+            if (other is WorldCapital or WorldCity &&
+                (fortification is null || other.Id != fortification.Id) &&
+                GetDistance(footprint, other.Footprint) <= nearby.Radius)
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private static int CountNearbyResourceNodes(
+        UnitWorldModifierCondition.NearbyResourceNode nearby,
+        WorldFootprint footprint,
+        WorldState state)
+    {
+        int count = 0;
+
+        foreach (WorldResourceNode node in state.ResourceNodes.Values)
+        {
+            WorldFootprint nodeFootprint = new(node.Position, 1, 1);
+
+            if (GetDistance(footprint, nodeFootprint) <= nearby.Radius)
+            {
+                count++;
+            }
+        }
+
+        return count;
+    }
+
     private static WorldFootprint GetFootprint(WorldStack stack, WorldPlan plan)
     {
         WorldFortification? fortification = plan.GetFortificationAt(stack.Position);
@@ -271,6 +334,13 @@ internal static class UnitWorldModifierCalculator
         }
 
         return count;
+    }
+
+    private static WorldMapTerrain GetNativeTerrain(WorldPlayerId playerId, WorldState state)
+    {
+        WorldPlayer player = state.Players[playerId];
+
+        return WorldHelpers.GetNativeTerrain(player.Race);
     }
 
     private static LordCategory GetLordCategory(WorldPlayerId playerId, WorldState state, IGameDefinitionProvider definitions)
