@@ -99,7 +99,7 @@ public sealed class ScenarioPopupTextTests
     }
 
     [Test]
-    public void DialogueDashTest()
+    public void DialogDashTest()
     {
         ScenarioPopupText actual = ScenarioPopupText.Parse("Роланд: \n- Стоило ли меня отрывать от опытов?");
 
@@ -107,7 +107,7 @@ public sealed class ScenarioPopupTextTests
     }
 
     [Test]
-    public void DialogueDashWithoutSpaceTest()
+    public void DialogDashWithoutSpaceTest()
     {
         ScenarioPopupText actual = ScenarioPopupText.Parse("Сквайр:\n—Королева, вы спите?");
 
@@ -115,7 +115,7 @@ public sealed class ScenarioPopupTextTests
     }
 
     [Test]
-    public void DialogueDashWithSeveralLinesTest()
+    public void DialogDashWithSeveralLinesTest()
     {
         ScenarioPopupText actual = ScenarioPopupText.Parse("Хаархус:\n- Это еще не конец!\nБратья, отступаем!");
 
