@@ -923,14 +923,14 @@
     <Setter Property="ClipToBounds" Value="False" />
     <Setter Property="Template">
       <ControlTemplate>
-        <Panel>
+        <local:HotkeyHintPanel>
           <ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" />
           <Panel x:Name="PART_Hint" IsVisible="False">
             <Border Classes="keycap">
               <TextBlock Text="{TemplateBinding Text}" />
             </Border>
           </Panel>
-        </Panel>
+        </local:HotkeyHintPanel>
       </ControlTemplate>
     </Setter>
   </Style>
