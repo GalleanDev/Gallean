@@ -5862,7 +5862,7 @@ public sealed class BattleScreenViewModelTests
 
         viewModel.DragDrop.BeginDrag(new BattleItemReference(LeaderEquipmentSlot.Battle1));
 
-        Assert.That(viewModel.Items.Select(item => item.IsActive), Is.EqualTo([true]));
+        Assert.That(viewModel.Items.Select(item => item.IsActive), Is.EqualTo([false]));
         Assert.That(viewModel.ItemPromptText, Is.EqualTo("Select a target for the item."));
         Assert.That(viewModel.LeftGrid.Units, Is.EqualTo([
             new BattleGridUnitViewModel(
