@@ -9,6 +9,7 @@
     <IsPublishable>$([MSBuild]::IsOSPlatform('Windows'))</IsPublishable>
     <PublishTrimmed>$(IsPublishable)</PublishTrimmed>
     <PublishAot>$(IsPublishable)</PublishAot>
+    <CETCompat>false</CETCompat>
   </PropertyGroup>
 
   <ItemGroup>
