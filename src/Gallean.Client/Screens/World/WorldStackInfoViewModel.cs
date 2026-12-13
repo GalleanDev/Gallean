@@ -26,11 +26,21 @@ internal sealed record WorldStackInfoViewModel(
 
         if (WorldVisibility.KnowsPlayerContents(world, viewPlayerId, stack.OwnerId))
         {
+            TextSpans line;
+            if (owner.Race == WorldRace.Neutral)
+            {
+                line = TrSpans("Experience for victory: {0:*}", GetExperienceKilled(stack, stats));
+            }
+            else
+            {
+                line = TrSpans("Battles won: {0:*}", stack.BattlesWon);
+            }
+
             return new WorldStackInfoViewModel(
                 portraitKey,
                 leaderName,
                 raceName,
-                [TrSpans("Battles won: {0:*}", stack.BattlesWon)],
+                [line],
                 Note: null,
                 WorldUnitGroupInfoGridViewModel.Create(stack.Units, isFacingLeft: false, definitions, texts, stats));
         }
@@ -44,5 +54,22 @@ internal sealed record WorldStackInfoViewModel(
                 Tr("A thief must spy on this race to gain information about it."),
                 WorldUnitGroupInfoGridViewModel.Empty);
         }
+    }
+
+    private static int GetExperienceKilled(WorldStack stack, IUnitStatsProvider stats)
+    {
+        int experience = 0;
+
+        foreach ((WorldUnit unit, GridPosition _) in stack.Units.GetUnits())
+        {
+            if (unit.IsAlive)
+            {
+                UnitStats unitStats = stats.GetWorldUnitStats(unit);
+
+                experience += unitStats.ExperienceKilled;
+            }
+        }
+
+        return experience;
     }
 }

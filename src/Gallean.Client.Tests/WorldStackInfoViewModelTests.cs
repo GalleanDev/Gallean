@@ -400,4 +400,77 @@ public sealed class WorldStackInfoViewModelTests
                 Statuses: [])
         }));
     }
+
+    [Test]
+    public void NeutralStackTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(8, 8);
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Human, map);
+        WorldPlayer neutral = TestHelpers.SimplePlayer(new WorldPlayerId(2), WorldRace.Neutral, map);
+
+        UnitDefinition leaderDefinition = TestHelpers.SimpleLeaderDefinition(
+                TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
+                movementPoints: 20, leadership: 3) with
+            {
+                NameTextId = new GlobalTextId("Ogre"),
+                ExperienceKilled = 40
+            };
+        UnitDefinition soldierDefinition = TestHelpers.SimpleUnitDefinition("soldier", maxHitpoints: 35, initiative: 50, damage: 10) with
+        {
+            NameTextId = new GlobalTextId("Goblin"),
+            ExperienceKilled = 25
+        };
+
+        WorldUnit leader = new(new WorldUnitId("leader"), leaderDefinition.Id, 100, 0, leaderDefinition.Level, [], null, false);
+        WorldUnit soldier = new(new WorldUnitId("soldier"), soldierDefinition.Id, 35, 0, soldierDefinition.Level, [], null, false);
+        WorldUnit deadSoldier = new(new WorldUnitId("dead"), soldierDefinition.Id, 0, 0, soldierDefinition.Level, [], null, false);
+        IGameDefinitionProvider stackDefinitions = new TestGameDefinitionProviderBuilder()
+            .AddUnit(leaderDefinition)
+            .AddUnit(soldierDefinition)
+            .Build();
+
+        WorldStack stack = TestHelpers.SimpleStack(
+                new WorldStackId("Stack1"),
+                neutral.Id,
+                new WorldPosition(4, 4),
+                TestHelpers.StackUnitGrid(
+                    stackDefinitions,
+                    [
+                        (leader, GridPosition.FrontBottom),
+                        (soldier, GridPosition.FrontCenter),
+                        (deadSoldier, GridPosition.FrontTop)
+                    ]),
+                movementPoints: 20) with
+            {
+                BattlesWon = 3
+            };
+
+        (GameSession session, IEngineContext engine) = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithDefinition(TestHelpers.SimpleLord(neutral.LordId, neutral.Race, LordCategory.Warrior))
+            .WithPlayer(neutral)
+            .WithDefinition(leaderDefinition)
+            .WithDefinition(soldierDefinition)
+            .WithStack(stack)
+            .WithSubrace(TestHelpers.NeutralSubrace)
+            .BuildSession();
+
+        WorldStackInfoViewModel info = WorldStackInfoViewModel.Create(
+            session.World.State,
+            player.Id,
+            stack,
+            engine.Definitions,
+            TestGameTextProvider.Instance,
+            engine.UnitStats);
+
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(info.LeaderName, Is.EqualTo("Ogre"));
+            Assert.That(FormatLines(info.Lines), Is.EqualTo(["Experience for victory: 65"]));
+            Assert.That(info.Note, Is.Null);
+        }
+    }
 }
