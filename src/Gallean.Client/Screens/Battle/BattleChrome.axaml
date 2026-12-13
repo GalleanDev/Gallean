@@ -53,6 +53,12 @@
   <Style Selector="Border.feedback.experience :is(TextBlock).feedback-label">
     <Setter Property="Foreground" Value="{StaticResource BattleFeedbackExperienceTextBrush}" />
   </Style>
+  <Style Selector="Border.feedback.extra-attack">
+    <Setter Property="Background" Value="{StaticResource BattleFeedbackExtraAttackOverlayBrush}" />
+  </Style>
+  <Style Selector="Border.feedback.extra-attack :is(TextBlock).feedback-label">
+    <Setter Property="Foreground" Value="{StaticResource BattleFeedbackExtraAttackTextBrush}" />
+  </Style>
   <Style Selector="Border.feedback.effect">
     <Setter Property="Background" Value="{StaticResource BattleFeedbackEffectOverlayBrush}" />
   </Style>

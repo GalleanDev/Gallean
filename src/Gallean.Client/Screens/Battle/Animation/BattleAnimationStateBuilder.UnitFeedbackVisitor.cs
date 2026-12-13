@@ -104,7 +104,7 @@ internal sealed partial class BattleAnimationStateBuilder
 
         public (BattleUnitId Unit, Feedback Feedback)? Visit(BattleUnitAttackGrantedEvent ev, Empty context)
         {
-            return (ev.UnitId, new Feedback(FeedbackType.Heal, Tr("Extra attack")));
+            return (ev.UnitId, new Feedback(FeedbackType.ExtraAttack, Tr("Extra attack")));
         }
 
         public (BattleUnitId Unit, Feedback Feedback)? Visit(BattleItemUsedEvent ev, Empty context)

@@ -130,6 +130,7 @@ internal static class BattleUnitState
         Ward,
         Heal,
         Experience,
+        ExtraAttack,
         Effect,
         Action
     }

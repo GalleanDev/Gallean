@@ -2617,7 +2617,7 @@ public sealed class BattleAnimationStateBuilderTests
             "sequence 26 frames",
             "@0 unit 1 body Attack Alive for 16 frames",
             "@0 sound battle-unit-attack/atk/4",
-            "@7 unit 2 feedback +15 Heal Extra attack",
+            "@7 unit 2 feedback +15 ExtraAttack Extra attack",
             "@7 sound battle-unit-touch/atk/4",
             "@16 unit 1 body Idle Alive"
         ]));
