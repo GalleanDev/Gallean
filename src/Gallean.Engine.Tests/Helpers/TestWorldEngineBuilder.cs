@@ -17,6 +17,7 @@ internal sealed class TestWorldEngineBuilder
     private readonly Dictionary<WorldRodId, WorldRod> rods = [];
     private readonly List<ScenarioEventDefinition> scenarioEvents = [];
     private readonly List<ScenarioLocationDefinition> scenarioLocations = [];
+    private readonly List<ScenarioPlayerDefinition> scenarioPlayers = [];
     private readonly List<ScenarioStackTemplateDefinition> scenarioStackTemplates = [];
     private readonly List<ScenarioVariableDefinition> scenarioVariables = [];
     private readonly Dictionary<WorldSiteId, WorldSite> sites = [];
@@ -178,6 +179,12 @@ internal sealed class TestWorldEngineBuilder
     public TestWorldEngineBuilder WithScenarioLocation(ScenarioLocationDefinition location)
     {
         scenarioLocations.Add(location);
+        return this;
+    }
+
+    public TestWorldEngineBuilder WithScenarioPlayer(ScenarioPlayerDefinition player)
+    {
+        scenarioPlayers.Add(player);
         return this;
     }
 
@@ -376,7 +383,7 @@ internal sealed class TestWorldEngineBuilder
         TestWorldStateValidator.Validate(state, definitions);
 
         ScenarioDefinition scenarioDefinition = new(scenarioId, MakeTexts(scenarioId), suggestedLevel, maxLeaderLevel, maxCityLevel, NextScenarioId: null);
-        EngineContext context = new(random, definitions, new UnitStatsProvider(definitions, globals, scenarioDefinition), new GameScenarioProvider(scenarioEvents, scenarioLocations, scenarioStackTemplates, scenarioVariables, scenarioDefinition), globals);
+        EngineContext context = new(random, definitions, new UnitStatsProvider(definitions, globals, scenarioDefinition), new GameScenarioProvider(scenarioEvents, scenarioLocations, scenarioPlayers, scenarioStackTemplates, scenarioVariables, scenarioDefinition), globals);
 
         return (new WorldEngine(context, state), context);
     }
@@ -424,7 +431,7 @@ internal sealed class TestWorldEngineBuilder
         TestWorldStateValidator.Validate(state, definitions);
 
         ScenarioDefinition scenarioDefinition = new(scenarioId, MakeTexts(scenarioId), suggestedLevel, maxLeaderLevel, maxCityLevel, NextScenarioId: null);
-        EngineContext context = new(random, definitions, new UnitStatsProvider(definitions, globals, scenarioDefinition), new GameScenarioProvider(scenarioEvents, scenarioLocations, scenarioStackTemplates, scenarioVariables, scenarioDefinition), globals);
+        EngineContext context = new(random, definitions, new UnitStatsProvider(definitions, globals, scenarioDefinition), new GameScenarioProvider(scenarioEvents, scenarioLocations, scenarioPlayers, scenarioStackTemplates, scenarioVariables, scenarioDefinition), globals);
         GameSession session = new(context, state);
 
         return (session, context);

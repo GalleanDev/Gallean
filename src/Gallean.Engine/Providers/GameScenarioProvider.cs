@@ -6,12 +6,14 @@ internal sealed class GameScenarioProvider : IGameScenarioProvider
 {
     private readonly ImmutableDictionary<ScenarioEventId, ScenarioEventDefinition> eventsById;
     private readonly ImmutableDictionary<ScenarioLocationId, ScenarioLocationDefinition> locationsById;
+    private readonly ImmutableDictionary<WorldPlayerId, ScenarioPlayerDefinition> playersById;
     private readonly ImmutableDictionary<ScenarioStackTemplateId, ScenarioStackTemplateDefinition> stackTemplatesById;
     private readonly ImmutableDictionary<ScenarioVariableId, ScenarioVariableDefinition> variablesById;
 
     public GameScenarioProvider(
         IEnumerable<ScenarioEventDefinition> events,
         IEnumerable<ScenarioLocationDefinition> locations,
+        IEnumerable<ScenarioPlayerDefinition> players,
         IEnumerable<ScenarioStackTemplateDefinition> stackTemplates,
         IEnumerable<ScenarioVariableDefinition> variables,
         ScenarioDefinition definition)
@@ -23,6 +25,10 @@ internal sealed class GameScenarioProvider : IGameScenarioProvider
         ImmutableArray<ScenarioLocationDefinition> allLocations = [.. locations];
         Locations = allLocations;
         locationsById = allLocations.ToImmutableDictionary(l => l.Id);
+
+        ImmutableArray<ScenarioPlayerDefinition> allPlayers = [.. players];
+        Players = allPlayers;
+        playersById = allPlayers.ToImmutableDictionary(p => p.PlayerId);
 
         ImmutableArray<ScenarioStackTemplateDefinition> allStackTemplates = [.. stackTemplates];
         StackTemplates = allStackTemplates;
@@ -40,10 +46,12 @@ internal sealed class GameScenarioProvider : IGameScenarioProvider
         [],
         [],
         [],
+        [],
         ScenarioDefinition.Empty);
 
     public IReadOnlyList<ScenarioEventDefinition> Events { get; }
     public IReadOnlyList<ScenarioLocationDefinition> Locations { get; }
+    public IReadOnlyList<ScenarioPlayerDefinition> Players { get; }
     public IReadOnlyList<ScenarioStackTemplateDefinition> StackTemplates { get; }
     public IReadOnlyList<ScenarioVariableDefinition> Variables { get; }
     public ScenarioDefinition Definition { get; }
@@ -66,6 +74,16 @@ internal sealed class GameScenarioProvider : IGameScenarioProvider
         }
 
         throw new KeyNotFoundException($"Scenario location '{id}' was not found.");
+    }
+
+    public ScenarioPlayerDefinition GetPlayer(WorldPlayerId id)
+    {
+        if (playersById.TryGetValue(id, out ScenarioPlayerDefinition? definition))
+        {
+            return definition;
+        }
+
+        throw new KeyNotFoundException($"Scenario player '{id}' was not found.");
     }
 
     public ScenarioStackTemplateDefinition GetStackTemplate(ScenarioStackTemplateId id)

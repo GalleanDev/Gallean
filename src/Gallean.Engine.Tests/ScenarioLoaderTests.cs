@@ -4450,4 +4450,17 @@ public sealed class ScenarioLoaderTests
             ],
             [new WorldPlayerBuildingDefinitionId("G000BB0001")])));
     }
+
+    [Test]
+    public void PlayersTest()
+    {
+        ScenarioId scenarioId = new("S095SC0000");
+        Scenario scenario = ScenarioLoader.Load(globalDb, scenarioDb, campaignDb, scenarioId, definitions, globals);
+
+        Assert.That(scenario.Provider.Players, Is.EqualTo([
+            new ScenarioPlayerDefinition(new ScenarioPlayerId("S095PL0000"), new WorldPlayerId(1)),
+            new ScenarioPlayerDefinition(new ScenarioPlayerId("S095PL0009"), new WorldPlayerId(2)),
+            new ScenarioPlayerDefinition(new ScenarioPlayerId("S095PL000a"), new WorldPlayerId(3))
+        ]));
+    }
 }

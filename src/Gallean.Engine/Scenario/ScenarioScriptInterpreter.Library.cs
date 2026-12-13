@@ -333,6 +333,7 @@ internal static partial class ScenarioScriptInterpreter
             return (target, name) switch
             {
                 ("scenario", "getLocation") => new Value.Function(GetLocation),
+                ("scenario", "getPlayer") => new Value.Function(GetScenarioPlayer),
                 ("scenario", "getStack") => new Value.Function(GetStack),
                 ("scenario", "getFort") => new Value.Function(GetFortification),
                 ("scenario", "getRod") => new Value.Function(GetRod),
@@ -365,7 +366,7 @@ internal static partial class ScenarioScriptInterpreter
                 (WorldFortification fortification, "visitor") => Wrap(FindVisitor(fortification)),
                 (WorldFortification fortification, "inventory") => MakeList(fortification.Inventory.Items),
                 (WorldRod rod, "owner") => GetPlayer(rod.OwnerId),
-                (WorldPlayer player, "id") => new Value.Object(player.Id),
+                (WorldPlayer player, "id") => GetPlayerId(player),
                 (WorldPlayer player, "race") => new Value.Object(player.Race),
                 (WorldPlayer player, "lord") => GetLord(player),
                 (WorldPlayer player, "human") => new Value.Boolean(!player.IsAi),
@@ -428,6 +429,13 @@ internal static partial class ScenarioScriptInterpreter
             }
         }
 
+        private Value GetPlayerId(WorldPlayer player)
+        {
+            ScenarioPlayerDefinition definition = context.Scenario.GetPlayer(player.Id);
+
+            return MakeId(definition.Id.Value);
+        }
+
         private Value GetLord(WorldPlayer player)
         {
             LordDefinition lord = context.Definitions.GetLord(player.LordId);
@@ -468,6 +476,15 @@ internal static partial class ScenarioScriptInterpreter
             string id = ReadId(arguments, 0);
 
             return Wrap(context.Scenario.Locations.FirstOrDefault(location => Normalize(location.Id.Value) == id));
+        }
+
+        private Value GetScenarioPlayer(ImmutableArray<Value> arguments)
+        {
+            string id = ReadId(arguments, 0);
+            ScenarioPlayerDefinition? definition =
+                context.Scenario.Players.FirstOrDefault(player => Normalize(player.Id.Value) == id);
+
+            return GetPlayer(definition?.PlayerId);
         }
 
         private Value GetTile(ImmutableArray<Value> arguments)

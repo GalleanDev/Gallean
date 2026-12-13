@@ -159,6 +159,8 @@ public static class ScenarioLoader
             LoadEvents(scenarioDb, scenarioId, playerIds, subraces, locations, fortifications, variableDefinitions, globals);
         List<ScenarioLocationDefinition> locationDefinitions =
             LoadLocations(scenarioDb, scenarioId);
+        List<ScenarioPlayerDefinition> playerDefinitions =
+            LoadPlayerDefinitions(playerIds);
         List<ScenarioStackTemplateDefinition> stackTemplates =
             LoadStackTemplates(scenarioDb, scenarioId, playerIds, definitions, globals, locations, fortifications);
 
@@ -246,6 +248,7 @@ public static class ScenarioLoader
         GameScenarioProvider scenarioProvider = new(
             eventDefinitions,
             locationDefinitions,
+            playerDefinitions,
             stackTemplates,
             variableDefinitions,
             scenarioDefinition);
@@ -375,6 +378,18 @@ public static class ScenarioLoader
         }
 
         return result.ToImmutable();
+    }
+
+    private static List<ScenarioPlayerDefinition> LoadPlayerDefinitions(ImmutableDictionary<Db.Id, WorldPlayerId> playerIds)
+    {
+        List<ScenarioPlayerDefinition> result = [];
+
+        foreach ((Db.Id id, WorldPlayerId playerId) in playerIds.OrderBy(entry => entry.Value))
+        {
+            result.Add(new ScenarioPlayerDefinition(new ScenarioPlayerId(id), playerId));
+        }
+
+        return result;
     }
 
     private static ImmutableSortedDictionary<WorldResourceNodeId, WorldResourceNode> LoadResourceNodes(

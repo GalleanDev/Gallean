@@ -317,4 +317,71 @@ public sealed class WorldEngineScenarioEventScriptTests
                 ScenarioState = WorldScenarioState.Empty
             }));
     }
+
+    [Test]
+    public void PlayerTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(2, 1);
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Human, map);
+        WorldPlayer enemy = TestHelpers.SimplePlayer(new WorldPlayerId(2), WorldRace.Undead, map);
+        UnitDefinition leader = TestHelpers.SimpleLeaderDefinition(
+            TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
+            movementPoints: 6, leadership: 6);
+
+        WorldStack stack = TestHelpers.SimpleStack(
+            new WorldStackId("Stack1"),
+            player.Id,
+            new WorldPosition(1, 0),
+            TestHelpers.SingleUnitGrid(new WorldUnitId("leader"), leader),
+            movementPoints: 6);
+
+        string code = """
+            local human = scenario:getPlayer('S417PL0001')
+            local undead = scenario:getPlayer(Id.new('s417pl0000'))
+            local stack = scenario:getStack(1, 0)
+            if scenario:getPlayer('S417PL0009') ~= nil then
+                return false
+            end
+            return human.race == Race.Human and undead.race == Race.Undead
+                and stack.owner.id == Id.new('S417PL0001') and stack.owner.id ~= undead.id
+            """;
+
+        ScenarioEventDefinition scenarioEvent = new(
+            new ScenarioEventId("Event1"),
+            [WorldRace.Human],
+            [WorldRace.Human],
+            [new ScenarioEventScriptCondition(code, "The stack belongs to the human player")],
+            [new ScenarioEventPopupEffect(new ScenarioTextId("The owner is known."), ScenarioEventPopupAudience.Triggerer, null, IsPortraitLeft: true, IsPortraitTriggerer: false)],
+            Enabled: true,
+            OccurOnce: true,
+            Chance: 100,
+            Order: 0);
+
+        WorldEngine engine = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(leader)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithDefinition(TestHelpers.SimpleLord(enemy.LordId, enemy.Race, LordCategory.Mage))
+            .WithPlayer(player)
+            .WithPlayer(enemy)
+            .WithStack(stack)
+            .WithScenarioPlayer(new ScenarioPlayerDefinition(new ScenarioPlayerId("S200PL0000"), enemy.Id))
+            .WithScenarioPlayer(new ScenarioPlayerDefinition(new ScenarioPlayerId("S200PL0001"), player.Id))
+            .WithScenarioEvent(scenarioEvent)
+            .Build();
+
+        engine.CheckCommand(new WorldStartGameCommand(), [
+            new WorldTurnStartingEvent(player.Id),
+            new WorldTurnStartedEvent(player.Id),
+            new WorldStackMovementRestoredEvent(stack.Id, 6),
+            new WorldTurnResourcesGeneratedEvent(player.Id, new WorldResourceSet(100, 0, 0, 25, 0, 0)),
+            new WorldScenarioEventTriggeringEvent(scenarioEvent.Id, player.Id, new ScenarioEventTurnStartedTrigger(player.Id)),
+            new WorldScenarioPopupEvent(scenarioEvent.Id, new ScenarioTextId("The owner is known."), null, PortraitName: null, IsPortraitLeft: true, player.Id, TriggererPosition: null, [player.Id]),
+            new WorldScenarioEventTriggeredEvent(scenarioEvent.Id, player.Id, new ScenarioEventTurnStartedTrigger(player.Id))
+        ]);
+
+        Assert.That(engine.State.ScenarioState.EventStates, Is.EqualTo(
+            ImmutableSortedDictionary<ScenarioEventId, bool>.Empty.Add(scenarioEvent.Id, false)));
+    }
 }
