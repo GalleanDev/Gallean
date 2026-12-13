@@ -440,7 +440,7 @@ internal sealed partial class CityTabViewModel
             {
                 WorldCommandError? unitError = GetActionError(type, unit);
 
-                if (unitError is WorldCommandError.InsufficientResources)
+                if (unitError is WorldCommandError.InsufficientResources or WorldCommandError.LeaderDead)
                 {
                     details = WorldCommandErrorFormatter.Format(unitError.Value);
 

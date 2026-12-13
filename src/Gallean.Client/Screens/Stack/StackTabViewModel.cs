@@ -652,7 +652,21 @@ internal abstract partial class StackTabViewModel
                 UnitActionType.LockType => Tr("No units can have their type locked")
             };
 
-            Game.ShowInfo(icon, caption, null);
+            string? details = null;
+
+            foreach (WorldUnitActionInfo unit in stackInfo.Units)
+            {
+                WorldCommandError? unitError = GetActionError(type, unit);
+
+                if (unitError is WorldCommandError.LeaderDead)
+                {
+                    details = WorldCommandErrorFormatter.Format(unitError.Value);
+
+                    break;
+                }
+            }
+
+            Game.ShowInfo(icon, caption, details);
         }
     }
 
