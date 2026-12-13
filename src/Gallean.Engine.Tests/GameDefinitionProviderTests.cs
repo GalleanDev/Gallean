@@ -510,6 +510,7 @@ public sealed class GameDefinitionProviderTests
                 IgnoreAttackProtection: false,
                 CanBeIntimidated: false,
                 AttackStatusUnits: [],
+                ModifierChances: [],
                 AttackChancePickPercent: 0,
                 AttackWoundChancePickPercent: 0,
                 SummonLevelBonus: 0,
@@ -567,6 +568,7 @@ public sealed class GameDefinitionProviderTests
                 IgnoreAttackProtection: false,
                 CanBeIntimidated: false,
                 AttackStatusUnits: [],
+                ModifierChances: [],
                 AttackChancePickPercent: 0,
                 AttackWoundChancePickPercent: 0,
                 SummonLevelBonus: 0,
@@ -624,6 +626,7 @@ public sealed class GameDefinitionProviderTests
                 IgnoreAttackProtection: false,
                 CanBeIntimidated: false,
                 AttackStatusUnits: [],
+                ModifierChances: [],
                 AttackChancePickPercent: 0,
                 AttackWoundChancePickPercent: 0,
                 SummonLevelBonus: 0,
@@ -687,6 +690,7 @@ public sealed class GameDefinitionProviderTests
                 IgnoreAttackProtection: false,
                 CanBeIntimidated: false,
                 AttackStatusUnits: [],
+                ModifierChances: [],
                 AttackChancePickPercent: 0,
                 AttackWoundChancePickPercent: 0,
                 SummonLevelBonus: 0,
@@ -744,6 +748,7 @@ public sealed class GameDefinitionProviderTests
                 IgnoreAttackProtection: false,
                 CanBeIntimidated: false,
                 AttackStatusUnits: [],
+                ModifierChances: [],
                 AttackChancePickPercent: 0,
                 AttackWoundChancePickPercent: 0,
                 SummonLevelBonus: 0,
@@ -801,6 +806,7 @@ public sealed class GameDefinitionProviderTests
                 IgnoreAttackProtection: false,
                 CanBeIntimidated: false,
                 AttackStatusUnits: [],
+                ModifierChances: [],
                 AttackChancePickPercent: 0,
                 AttackWoundChancePickPercent: 0,
                 SummonLevelBonus: 0,
@@ -858,6 +864,7 @@ public sealed class GameDefinitionProviderTests
                 IgnoreAttackProtection: false,
                 CanBeIntimidated: false,
                 AttackStatusUnits: [],
+                ModifierChances: [],
                 AttackChancePickPercent: 0,
                 AttackWoundChancePickPercent: 0,
                 SummonLevelBonus: 0,
@@ -915,6 +922,7 @@ public sealed class GameDefinitionProviderTests
                 IgnoreAttackProtection: false,
                 CanBeIntimidated: false,
                 AttackStatusUnits: [],
+                ModifierChances: [],
                 AttackChancePickPercent: 0,
                 AttackWoundChancePickPercent: 0,
                 SummonLevelBonus: 0,
@@ -972,6 +980,7 @@ public sealed class GameDefinitionProviderTests
                 IgnoreAttackProtection: false,
                 CanBeIntimidated: false,
                 AttackStatusUnits: [],
+                ModifierChances: [],
                 AttackChancePickPercent: 0,
                 AttackWoundChancePickPercent: 0,
                 SummonLevelBonus: 0,
@@ -1029,6 +1038,7 @@ public sealed class GameDefinitionProviderTests
                 IgnoreAttackProtection: false,
                 CanBeIntimidated: false,
                 AttackStatusUnits: [],
+                ModifierChances: [],
                 AttackChancePickPercent: 0,
                 AttackWoundChancePickPercent: 0,
                 SummonLevelBonus: 0,
@@ -1086,6 +1096,7 @@ public sealed class GameDefinitionProviderTests
                 IgnoreAttackProtection: false,
                 CanBeIntimidated: false,
                 AttackStatusUnits: [],
+                ModifierChances: [],
                 AttackChancePickPercent: 0,
                 AttackWoundChancePickPercent: 0,
                 SummonLevelBonus: 0,
@@ -1143,6 +1154,7 @@ public sealed class GameDefinitionProviderTests
                 IgnoreAttackProtection: false,
                 CanBeIntimidated: false,
                 AttackStatusUnits: [],
+                ModifierChances: [],
                 AttackChancePickPercent: 0,
                 AttackWoundChancePickPercent: 0,
                 SummonLevelBonus: 0,
@@ -1200,6 +1212,7 @@ public sealed class GameDefinitionProviderTests
                 IgnoreAttackProtection: false,
                 CanBeIntimidated: false,
                 AttackStatusUnits: [],
+                ModifierChances: [],
                 AttackChancePickPercent: 0,
                 AttackWoundChancePickPercent: 0,
                 SummonLevelBonus: 0,
@@ -1257,6 +1270,7 @@ public sealed class GameDefinitionProviderTests
                 IgnoreAttackProtection: false,
                 CanBeIntimidated: false,
                 AttackStatusUnits: [],
+                ModifierChances: [],
                 AttackChancePickPercent: 0,
                 AttackWoundChancePickPercent: 0,
                 SummonLevelBonus: 0,
@@ -1320,6 +1334,7 @@ public sealed class GameDefinitionProviderTests
                 IgnoreAttackProtection: false,
                 CanBeIntimidated: false,
                 AttackStatusUnits: [],
+                ModifierChances: [],
                 AttackChancePickPercent: 0,
                 AttackWoundChancePickPercent: 0,
                 SummonLevelBonus: 0,
@@ -1383,6 +1398,7 @@ public sealed class GameDefinitionProviderTests
                 IgnoreAttackProtection: false,
                 CanBeIntimidated: false,
                 AttackStatusUnits: [],
+                ModifierChances: [],
                 AttackChancePickPercent: 0,
                 AttackWoundChancePickPercent: 0,
                 SummonLevelBonus: 0,
@@ -1446,6 +1462,7 @@ public sealed class GameDefinitionProviderTests
                 IgnoreAttackProtection: false,
                 CanBeIntimidated: false,
                 AttackStatusUnits: [],
+                ModifierChances: [],
                 AttackChancePickPercent: 0,
                 AttackWoundChancePickPercent: 0,
                 SummonLevelBonus: 0,
@@ -1503,6 +1520,7 @@ public sealed class GameDefinitionProviderTests
                 IgnoreAttackProtection: false,
                 CanBeIntimidated: false,
                 AttackStatusUnits: [],
+                ModifierChances: [],
                 AttackChancePickPercent: 0,
                 AttackWoundChancePickPercent: 0,
                 SummonLevelBonus: 0,
@@ -1560,6 +1578,7 @@ public sealed class GameDefinitionProviderTests
                 IgnoreAttackProtection: false,
                 CanBeIntimidated: false,
                 AttackStatusUnits: [],
+                ModifierChances: [],
                 AttackChancePickPercent: 0,
                 AttackWoundChancePickPercent: 0,
                 SummonLevelBonus: 0,
@@ -2230,6 +2249,7 @@ public sealed class GameDefinitionProviderTests
                 IgnoreAttackProtection: false,
                 CanBeIntimidated: false,
                 AttackStatusUnits: [],
+                ModifierChances: [],
                 AttackChancePickPercent: 0,
                 AttackWoundChancePickPercent: 0,
                 SummonLevelBonus: 0,
@@ -3109,6 +3129,7 @@ public sealed class GameDefinitionProviderTests
                 IgnoreAttackProtection: true,
                 CanBeIntimidated: true,
                 AttackStatusUnits: [],
+                ModifierChances: [],
                 AttackChancePickPercent: 100,
                 AttackWoundChancePickPercent: 3,
                 SummonLevelBonus: 2,
@@ -3159,6 +3180,7 @@ public sealed class GameDefinitionProviderTests
                 IgnoreAttackProtection: false,
                 CanBeIntimidated: false,
                 AttackStatusUnits: [],
+                ModifierChances: [],
                 AttackChancePickPercent: 0,
                 AttackWoundChancePickPercent: 0,
                 SummonLevelBonus: 0,
@@ -3213,6 +3235,7 @@ public sealed class GameDefinitionProviderTests
                 IgnoreAttackProtection: false,
                 CanBeIntimidated: false,
                 AttackStatusUnits: [],
+                ModifierChances: [],
                 AttackChancePickPercent: 0,
                 AttackWoundChancePickPercent: 0,
                 SummonLevelBonus: 0,
@@ -3966,6 +3989,7 @@ public sealed class GameDefinitionProviderTests
                 IgnoreAttackProtection: false,
                 CanBeIntimidated: false,
                 AttackStatusUnits: [],
+                ModifierChances: [],
                 AttackChancePickPercent: 0,
                 AttackWoundChancePickPercent: 0,
                 SummonLevelBonus: 0,
@@ -4014,6 +4038,40 @@ public sealed class GameDefinitionProviderTests
             [
                 new UnitAttackStatusUnits(UnitAttackType.Poison, 100),
                 new UnitAttackStatusUnits(UnitAttackType.ReduceInitiative, 50)
+            ]
+        }));
+    }
+
+    [Test]
+    public void UnitModifierChancesTest()
+    {
+        GlobalDatabase commonDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
+
+        List<Db.UnitModifierConditionalEffects> conditionalEffects =
+        [
+            new(
+                new Db.Id("G000UM9036"),
+                [new Db.UnitModifierCondition(Db.UnitModifierConditionType.Level, Db.UnitModifierComparisonType.GreaterOrEqual, 3)],
+                [
+                    new Db.UnitModifierConditionalEffect(Db.UnitModifierItemType.ModifierChance, Percent: 10, ModifierId: new Db.Id("G000UM9037")),
+                    new Db.UnitModifierConditionalEffect(Db.UnitModifierItemType.ModifierChance, Percent: 100, ModifierId: new Db.Id("G000UM9038"))
+                ])
+        ];
+
+        GlobalDatabase globalDb = commonDb with
+        {
+            UnitModifierConditionalEffects = conditionalEffects,
+            UnitModifierConditionalEffectsByBelongsToId = conditionalEffects.ToLookup(entry => entry.BelongsToId)
+        };
+
+        GameDefinitionProvider provider = new(globalDb, modId: null);
+        UnitModifierDefinition modifier = provider.GetUnitModifier(new UnitModifierDefinitionId("G000UM9036"));
+
+        Assert.That(modifier.ConditionalEffects.Select(entry => entry.Effects.ModifierChances), Is.EqualTo(new UnitModifierChance[][]
+        {
+            [
+                new UnitModifierChance(new UnitModifierDefinitionId("G000UM9037"), 10),
+                new UnitModifierChance(new UnitModifierDefinitionId("G000UM9038"), 100)
             ]
         }));
     }
@@ -4213,6 +4271,7 @@ public sealed class GameDefinitionProviderTests
                 IgnoreAttackProtection: false,
                 CanBeIntimidated: false,
                 AttackStatusUnits: [],
+                ModifierChances: [],
                 AttackChancePickPercent: 0,
                 AttackWoundChancePickPercent: 0,
                 SummonLevelBonus: 0,

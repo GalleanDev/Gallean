@@ -58,6 +58,7 @@ internal sealed class UnitModifierBuilder
                     IgnoreAttackProtection = effects.IgnoreAttackProtection || other.IgnoreAttackProtection,
                     CanBeIntimidated = effects.CanBeIntimidated || other.CanBeIntimidated,
                     AttackStatusUnits = [.. effects.AttackStatusUnits, .. other.AttackStatusUnits],
+                    ModifierChances = [.. effects.ModifierChances, .. other.ModifierChances],
                     AttackChancePickPercent = effects.AttackChancePickPercent + other.AttackChancePickPercent,
                     AttackWoundChancePickPercent = effects.AttackWoundChancePickPercent + other.AttackWoundChancePickPercent,
                     SummonLevelBonus = effects.SummonLevelBonus + other.SummonLevelBonus,

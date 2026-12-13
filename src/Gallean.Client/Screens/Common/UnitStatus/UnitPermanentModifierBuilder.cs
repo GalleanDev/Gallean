@@ -267,6 +267,7 @@ internal static class UnitPermanentModifierBuilder
                 IgnoreAttackProtection = false,
                 CanBeIntimidated = false,
                 AttackStatusUnits = [],
+                ModifierChances = [],
                 AttackChancePickPercent = 0,
                 AttackWoundChancePickPercent = 0,
                 SummonLevelBonus = 0,
@@ -345,7 +346,8 @@ internal static class UnitPermanentModifierBuilder
             UnitModifierSource.Attack => Tr("Until the caster's next turn"),
             UnitModifierSource.Group => Tr("From the party"),
             UnitModifierSource.World => Tr("Conditional"),
-            UnitModifierSource.WeakenSpell => Tr("Spell")
+            UnitModifierSource.WeakenSpell => Tr("Spell"),
+            UnitModifierSource.Chance => Tr("Until the end of its turn in battle")
         };
     }
 }

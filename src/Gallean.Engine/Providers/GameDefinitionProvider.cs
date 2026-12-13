@@ -605,7 +605,8 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
                 effect.AttackClass,
                 effect.AttackId,
                 effect.AttackConversion,
-                effect.Compound));
+                effect.Compound,
+                effect.ModifierId));
         }
 
         return new UnitModifierConditionalEffects(
@@ -677,6 +678,7 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
             Db.UnitModifierItemType.AttackInfinite => true,
             Db.UnitModifierItemType.AttackInfiniteChance => true,
             Db.UnitModifierItemType.AttackLevel => true,
+            Db.UnitModifierItemType.ModifierChance => true,
             Db.UnitModifierItemType.AttackRemoval => true,
             Db.UnitModifierItemType.AttackTwice => true,
             Db.UnitModifierItemType.AttackProtection => true,
@@ -735,6 +737,7 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
             Db.UnitModifierItemType.AttackInfinite => true,
             Db.UnitModifierItemType.AttackInfiniteChance => true,
             Db.UnitModifierItemType.AttackLevel => true,
+            Db.UnitModifierItemType.ModifierChance => false,
             Db.UnitModifierItemType.AttackRemoval => true,
             Db.UnitModifierItemType.AttackTwice => false,
             Db.UnitModifierItemType.AttackProtection => false,
@@ -793,6 +796,7 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
             Db.UnitModifierItemType.AttackInfinite => false,
             Db.UnitModifierItemType.AttackInfiniteChance => false,
             Db.UnitModifierItemType.AttackLevel => false,
+            Db.UnitModifierItemType.ModifierChance => false,
             Db.UnitModifierItemType.AttackRemoval => false,
             Db.UnitModifierItemType.AttackTwice => false,
             Db.UnitModifierItemType.AttackProtection => true,
@@ -916,6 +920,7 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
             IgnoreAttackProtection: false,
             CanBeIntimidated: false,
             AttackStatusUnits: [],
+            ModifierChances: [],
             AttackChancePickPercent: 0,
             AttackWoundChancePickPercent: 0,
             SummonLevelBonus: 0,
@@ -973,6 +978,7 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
                 Db.UnitModifierItemType.IgnoreAttackProtection => effects with { IgnoreAttackProtection = true },
                 Db.UnitModifierItemType.Intimidation => effects with { CanBeIntimidated = true },
                 Db.UnitModifierItemType.AttackStatusUnits => AddAttackStatusUnits(effects, item),
+                Db.UnitModifierItemType.ModifierChance => AddModifierChance(effects, item),
                 Db.UnitModifierItemType.AttackChancePick => effects with { AttackChancePickPercent = effects.AttackChancePickPercent + GetWholePercent(item) },
                 Db.UnitModifierItemType.AttackWoundChancePick => effects with { AttackWoundChancePickPercent = effects.AttackWoundChancePickPercent + GetWholePercent(item) },
                 Db.UnitModifierItemType.SummonLevel => effects with { SummonLevelBonus = effects.SummonLevelBonus + (item.Number ?? 0) },
@@ -1160,6 +1166,18 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
             UnitAttackStatusUnits statusUnits = new(ConvertAttackType(item.AttackClass.Value), GetWholePercent(item));
 
             return effects with { AttackStatusUnits = effects.AttackStatusUnits.Add(statusUnits) };
+        }
+
+        static UnitModifierEffects AddModifierChance(UnitModifierEffects effects, Db.UnitModifierItem item)
+        {
+            if (item.ModifierId is null || item.Percent is null)
+            {
+                throw new InvalidDataException("Unit modifier chance is incomplete.");
+            }
+
+            UnitModifierChance modifierChance = new(new UnitModifierDefinitionId(item.ModifierId.Value), GetWholePercent(item));
+
+            return effects with { ModifierChances = effects.ModifierChances.Add(modifierChance) };
         }
 
         static UnitModifierEffects SetAttackDamageRatio(UnitModifierEffects effects, Db.UnitModifierItem item)

@@ -21,6 +21,7 @@ public static partial class Db
         [property: JsonPropertyName("CLASS")] AttackType? AttackClass = null,
         [property: JsonPropertyName("ATTACK_ID")] Id? AttackId = null,
         [property: JsonPropertyName("CONVERSION")] AttackConversionType? AttackConversion = null,
-        [property: JsonPropertyName("COMPOUND")] bool? Compound = null
+        [property: JsonPropertyName("COMPOUND")] bool? Compound = null,
+        [property: JsonPropertyName("MODIF_ID")] Id? ModifierId = null
     );
 }

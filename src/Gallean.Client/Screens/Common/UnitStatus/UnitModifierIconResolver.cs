@@ -104,6 +104,7 @@ internal static class UnitModifierIconResolver
             return IconMoniker.Target;
         }
         else if (!modifier.Effects.AttackStatusUnits.IsEmpty ||
+                 !modifier.Effects.ModifierChances.IsEmpty ||
                  modifier.Effects.AttackChancePickPercent != 0 ||
                  modifier.Effects.AttackWoundChancePickPercent != 0)
         {

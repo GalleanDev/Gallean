@@ -285,6 +285,7 @@ public sealed class MageTabViewModelTests
                 IgnoreAttackProtection: false,
                 CanBeIntimidated: false,
                 AttackStatusUnits: [],
+                ModifierChances: [],
                 AttackChancePickPercent: 0,
                 AttackWoundChancePickPercent: 0,
                 SummonLevelBonus: 0,

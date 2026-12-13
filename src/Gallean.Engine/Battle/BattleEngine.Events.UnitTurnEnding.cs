@@ -30,7 +30,11 @@ internal partial class BattleEngine
             }
         }
 
-        return state.WithUnit(unit with { StatusEffects = builder.ToImmutable() });
+        return state.WithUnit(unit with
+        {
+            Modifiers = unit.Modifiers.RemoveAll(modifier => modifier.Source is UnitModifierSource.Chance),
+            StatusEffects = builder.ToImmutable()
+        });
 
         static bool IsRetained(BattleAbstractStatusEffect effect)
         {

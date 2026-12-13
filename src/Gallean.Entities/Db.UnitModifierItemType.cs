@@ -54,6 +54,7 @@ public static partial class Db
         TransformSelfExperience = 48,
         AttackInfiniteChance = 49,
         AttackRemoval = 50,
-        AttackLevel = 51
+        AttackLevel = 51,
+        ModifierChance = 52
     }
 }

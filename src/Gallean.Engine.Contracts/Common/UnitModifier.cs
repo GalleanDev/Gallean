@@ -54,6 +54,11 @@ public sealed record UnitModifier(UnitModifierDefinitionId DefinitionId, int? Re
         return new UnitModifier(definitionId, RemainingTurns: null) { Source = UnitModifierSource.World };
     }
 
+    public static UnitModifier FromChance(UnitModifierDefinitionId definitionId)
+    {
+        return new UnitModifier(definitionId, RemainingTurns: null) { Source = UnitModifierSource.Chance };
+    }
+
     public static UnitModifier FromSpell(UnitModifierDefinitionId definitionId, int remainingTurns, WorldPlayerId? casterId)
     {
         return new UnitModifier(definitionId, remainingTurns) { Source = UnitModifierSource.Spell, CasterId = casterId };

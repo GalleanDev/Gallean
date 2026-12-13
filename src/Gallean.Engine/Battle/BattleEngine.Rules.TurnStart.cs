@@ -1,9 +1,13 @@
+using System.Collections.Immutable;
+
 namespace Gallean.Engine;
 
 internal partial class BattleEngine
 {
     private sealed class TurnStartRule(IEngineContext context) : BattleEventRule(context)
     {
+        private const int PercentMax = 100;
+
         public override EventRuleResult<BattleEvent> Visit(BattleUnitTurnStartedEvent ev, BattleState state)
         {
             if (state.Outcome is not null)
@@ -120,6 +124,8 @@ internal partial class BattleEngine
                 return EventRuleResult<BattleEvent>.Append([.. events]);
             }
 
+            events.AddRange(RollModifierChances(ev.UnitId, unit));
+
             if (events.Count > 0)
             {
                 return EventRuleResult<BattleEvent>.Append([.. events]);
@@ -128,6 +134,55 @@ internal partial class BattleEngine
             {
                 return EventRuleResult<BattleEvent>.Empty;
             }
+        }
+
+        private List<BattleEvent> RollModifierChances(BattleUnitId unitId, BattleUnit unit)
+        {
+            List<BattleEvent> events = [];
+
+            foreach (UnitModifierChance modifierChance in GetModifierChances(unit))
+            {
+                if (modifierChance.Percent > 0 && Context.Random.Next(PercentMax) < modifierChance.Percent)
+                {
+                    events.Add(new BattleUnitModifierAppliedEvent(unitId, UnitModifier.FromChance(modifierChance.ModifierId)));
+                }
+            }
+
+            return events;
+        }
+
+        private List<UnitModifierChance> GetModifierChances(BattleUnit unit)
+        {
+            UnitDefinition definition = Context.Definitions.GetUnit(unit.DefinitionId);
+            ImmutableArray<UnitModifierEffects> effects = UnitModifierCalculator.GetEffects(
+                unit.Modifiers,
+                definition,
+                unit.Level,
+                unit.Hitpoints,
+                Context.Definitions,
+                Context.Globals);
+
+            List<UnitModifierChance> modifierChances = [];
+
+            foreach (UnitModifierEffects modifierEffects in effects)
+            {
+                foreach (UnitModifierChance modifierChance in modifierEffects.ModifierChances)
+                {
+                    int index = modifierChances.FindIndex(other => other.ModifierId == modifierChance.ModifierId);
+
+                    if (index >= 0)
+                    {
+                        UnitModifierChance other = modifierChances[index];
+                        modifierChances[index] = other with { Percent = other.Percent + modifierChance.Percent };
+                    }
+                    else
+                    {
+                        modifierChances.Add(modifierChance);
+                    }
+                }
+            }
+
+            return modifierChances;
         }
 
         private static int GetDamageOverTime(BattleAbstractStatusEffect effect)
