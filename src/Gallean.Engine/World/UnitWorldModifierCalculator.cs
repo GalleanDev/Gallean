@@ -125,25 +125,25 @@ internal static class UnitWorldModifierCalculator
                 return 0;
             }
         }
-    }
 
-    private static int GetIdNumber(WorldUnitId id)
-    {
-        string value = id.Value;
-        int start = value.Length;
+        static int GetIdNumber(WorldUnitId id)
+        {
+            string value = id.Value;
+            int start = value.Length;
 
-        while (start > 0 && value.Length - start < IdNumberLength && char.IsAsciiHexDigit(value[start - 1]))
-        {
-            start--;
-        }
+            while (start > 0 && value.Length - start < IdNumberLength && char.IsAsciiHexDigit(value[start - 1]))
+            {
+                start--;
+            }
 
-        if (start < value.Length)
-        {
-            return int.Parse(value.AsSpan(start), NumberStyles.HexNumber, CultureInfo.InvariantCulture);
-        }
-        else
-        {
-            return 0;
+            if (start < value.Length)
+            {
+                return int.Parse(value.AsSpan(start), NumberStyles.HexNumber, CultureInfo.InvariantCulture);
+            }
+            else
+            {
+                return 0;
+            }
         }
     }
 
