@@ -110,7 +110,7 @@ internal static class UnitGroupModifierCalculator
 
         foreach (UnitModifier modifier in modifiers)
         {
-            if (modifier.Source is not (UnitModifierSource.Group or UnitModifierSource.World or UnitModifierSource.Chance or UnitModifierSource.Pick))
+            if (CanGrantGroupModifiers(modifier))
             {
                 UnitModifierDefinition definition = definitions.GetUnitModifier(modifier.DefinitionId);
 
@@ -125,6 +125,26 @@ internal static class UnitGroupModifierCalculator
         }
 
         return result;
+    }
+
+    private static bool CanGrantGroupModifiers(UnitModifier modifier)
+    {
+        return modifier.Source switch
+        {
+            UnitModifierSource.Unit => true,
+            UnitModifierSource.Equipment => true,
+            UnitModifierSource.Scenario => true,
+            UnitModifierSource.Fortification => true,
+            UnitModifierSource.Potion => true,
+            UnitModifierSource.Spell => true,
+            UnitModifierSource.Native => true,
+            UnitModifierSource.Attack => true,
+            UnitModifierSource.WeakenSpell => true,
+            UnitModifierSource.Group => false,
+            UnitModifierSource.World => false,
+            UnitModifierSource.Chance => false,
+            UnitModifierSource.Pick => false
+        };
     }
 
     private static bool Check(UnitGroupModifier groupModifier, bool isAlive, bool isBehind, bool isLineNeighbor)
