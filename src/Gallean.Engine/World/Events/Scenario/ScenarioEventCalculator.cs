@@ -21,6 +21,7 @@ internal static partial class ScenarioEventCalculator
 
     public static ImmutableArray<WorldEvent> CascadeEvents(
         IGameScenarioProvider scenario,
+        IGameDefinitionProvider definitions,
         IRandomProvider random,
         GlobalVariables globals,
         WorldState state,
@@ -56,6 +57,8 @@ internal static partial class ScenarioEventCalculator
                     ScenarioEventConditionContext context = new(
                         state,
                         scenario,
+                        definitions,
+                        random,
                         globals,
                         player.Id,
                         triggererStack,

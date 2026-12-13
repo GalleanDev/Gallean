@@ -29,7 +29,7 @@ internal static partial class ScenarioEventCalculator
                 ScenarioEventGameModeCondition gameMode => CheckGameMode(gameMode, context),
                 ScenarioEventPlayerTypeCondition playerType => CheckPlayerType(playerType, context),
                 ScenarioEventVariableComparisonCondition variableComparison => ScenarioVariableCalculator.Compare(variableComparison, context.State, context.Scenario),
-                ScenarioEventNotImplementedCondition => false
+                ScenarioEventScriptCondition script => ScenarioScriptInterpreter.Run(script.Code, context)
             };
         }
 

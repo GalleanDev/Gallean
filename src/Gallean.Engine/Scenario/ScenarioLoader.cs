@@ -1144,7 +1144,9 @@ public static class ScenarioLoader
                 RequireVariable(condition.Variable1),
                 RequireVariable(condition.Variable2),
                 RequireComparison(condition.Comparison, condition)),
-            Db.ScenarioEventConditionType.Script => new ScenarioEventNotImplementedCondition()
+            Db.ScenarioEventConditionType.Script => new ScenarioEventScriptCondition(
+                RequireText(condition.Code, condition),
+                RequireText(condition.Description, condition))
         };
 
         ScenarioEventVariableInRangeCondition MapVariableInRange()
@@ -1214,6 +1216,11 @@ public static class ScenarioLoader
         static bool RequireBool(bool? value, Db.ScenarioEventCondition condition)
         {
             return value ?? throw MakeMissingFieldError(condition);
+        }
+
+        static string RequireText(string? text, Db.ScenarioEventCondition condition)
+        {
+            return text ?? throw MakeMissingFieldError(condition);
         }
 
         static Db.ResourceSet RequireResourceSet(Db.ResourceSet? resources, Db.ScenarioEventCondition condition)

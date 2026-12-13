@@ -17,6 +17,7 @@ internal partial class WorldEngine
 
             ImmutableArray<WorldEvent> cascadeEvents = ScenarioEventCalculator.CascadeEvents(
                 Context.Scenario,
+                Context.Definitions,
                 Context.Random,
                 Context.Globals,
                 state,

@@ -403,7 +403,9 @@ public sealed class ScenarioFileDatabaseLoaderTests
                 new ScenarioEventGameModeCondition(ScenarioEventGameMode.SinglePlayer),
                 new ScenarioEventPlayerTypeCondition(IsAi: false),
                 new ScenarioEventVariableComparisonCondition(new ScenarioVariableId(0), new ScenarioVariableId(1), ScenarioVariableComparisonType.LessOrEqual),
-                new ScenarioEventNotImplementedCondition()
+                new ScenarioEventScriptCondition(
+                    "local loc = scenario:getLocation('S417LO0000')\nif loc == nil then\n    return false\nend\nlocal pos = loc.position\nlocal r = math.floor(loc.radius / 2)\nfor x = pos.x - r, pos.x + r do\n    for y = pos.y - r, pos.y + r do\n        local stack = scenario:getStack(x, y)\n        if stack ~= nil and stack.owner.race == Race.Human then\n            return true\n        end\n    end\nend\nreturn false",
+                    "A human stack stands at the crossing")
             ],
             [
                 new ScenarioEventPopupEffect(
@@ -452,7 +454,9 @@ public sealed class ScenarioFileDatabaseLoaderTests
                 new ScenarioEventGameModeCondition(ScenarioEventGameMode.Hotseat),
                 new ScenarioEventPlayerTypeCondition(IsAi: false),
                 new ScenarioEventVariableComparisonCondition(new ScenarioVariableId(0), new ScenarioVariableId(1), ScenarioVariableComparisonType.LessOrEqual),
-                new ScenarioEventNotImplementedCondition()
+                new ScenarioEventScriptCondition(
+                    "local loc = scenario:getLocation('S417LO0000')\nif loc == nil then\n    return false\nend\nlocal pos = loc.position\nlocal r = math.floor(loc.radius / 2)\nfor x = pos.x - r, pos.x + r do\n    for y = pos.y - r, pos.y + r do\n        local stack = scenario:getStack(x, y)\n        if stack ~= nil and stack.owner.race == Race.Human then\n            return true\n        end\n    end\nend\nreturn false",
+                    "A human stack stands at the crossing")
             ],
             [
                 new ScenarioEventPopupEffect(
