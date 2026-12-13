@@ -572,11 +572,12 @@ internal sealed partial class WorldRenderer
 
     private static void DrawMapGrid(SKCanvas canvas, WorldRenderContent content)
     {
-        if (content.MapGrid is not null)
+        foreach (MapGridLayer layer in content.MapGrid)
         {
-            using SKPaint paint = new() { Shader = content.MapGrid };
+            using SKPaint paint = SkiaHelpers.MakeImagePaint();
+            paint.Shader = layer.Shader;
 
-            canvas.DrawPath(content.MapClip, paint);
+            canvas.DrawVertices(layer.Mesh, SKBlendMode.Modulate, paint);
         }
     }
 

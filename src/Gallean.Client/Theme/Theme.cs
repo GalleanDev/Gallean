@@ -852,8 +852,8 @@ internal static class Theme
 
         public static class MapGrid
         {
-            public static Color LineColor { get; } = Color.FromArgb(120, 16, 12, 6);
-            public static Color ShadowColor { get; } = Color.FromArgb(40, 16, 12, 6);
+            public static Color LightLineColor { get; } = Color.FromArgb(50, 255, 244, 224);
+            public static Color DarkLineColor { get; } = Color.FromArgb(90, 16, 12, 6);
         }
 
         public static class Reach
