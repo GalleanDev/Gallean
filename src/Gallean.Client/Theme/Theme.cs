@@ -341,6 +341,8 @@ internal static class Theme
         public static Color HoverBackgroundColor { get; } = Color.FromRgb(58, 46, 32);
         public static Color ShadowColor { get; } = Color.FromArgb(200, 0, 0, 0);
         public static Color BackdropColor { get; } = Color.FromArgb(150, 8, 8, 10);
+        public static Color BackdropFadeColor { get; } = Color.FromArgb(0, 8, 8, 10);
+        public static Color BackdropDenseColor { get; } = Color.FromArgb(235, 8, 8, 10);
     }
 
     public static class Frame

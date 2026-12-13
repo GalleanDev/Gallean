@@ -8,25 +8,26 @@
     <KeyBinding Gesture="T" Command="{Binding Screen.CloseCommand}" />
     <KeyBinding Gesture="P" Command="{Binding Screen.CloseCommand}" />
     <KeyBinding Gesture="S" Command="{Binding OpenSpellItemsCommand}" />
-    <KeyBinding Gesture="OemTilde" Command="{Binding Inventory.SelectFilterCommand}" CommandParameter="{x:Static local:InventoryFilterType.All}" />
-    <KeyBinding Gesture="D1" Command="{Binding Inventory.SelectFilterCommand}" CommandParameter="{x:Static local:InventoryFilterType.Artifact}" />
-    <KeyBinding Gesture="NumPad1" Command="{Binding Inventory.SelectFilterCommand}" CommandParameter="{x:Static local:InventoryFilterType.Artifact}" />
-    <KeyBinding Gesture="D2" Command="{Binding Inventory.SelectFilterCommand}" CommandParameter="{x:Static local:InventoryFilterType.Tome}" />
-    <KeyBinding Gesture="NumPad2" Command="{Binding Inventory.SelectFilterCommand}" CommandParameter="{x:Static local:InventoryFilterType.Tome}" />
-    <KeyBinding Gesture="D3" Command="{Binding Inventory.SelectFilterCommand}" CommandParameter="{x:Static local:InventoryFilterType.Banner}" />
-    <KeyBinding Gesture="NumPad3" Command="{Binding Inventory.SelectFilterCommand}" CommandParameter="{x:Static local:InventoryFilterType.Banner}" />
-    <KeyBinding Gesture="D4" Command="{Binding Inventory.SelectFilterCommand}" CommandParameter="{x:Static local:InventoryFilterType.Boots}" />
-    <KeyBinding Gesture="NumPad4" Command="{Binding Inventory.SelectFilterCommand}" CommandParameter="{x:Static local:InventoryFilterType.Boots}" />
-    <KeyBinding Gesture="D5" Command="{Binding Inventory.SelectFilterCommand}" CommandParameter="{x:Static local:InventoryFilterType.Potion}" />
-    <KeyBinding Gesture="NumPad5" Command="{Binding Inventory.SelectFilterCommand}" CommandParameter="{x:Static local:InventoryFilterType.Potion}" />
-    <KeyBinding Gesture="D6" Command="{Binding Inventory.SelectFilterCommand}" CommandParameter="{x:Static local:InventoryFilterType.BattleItem}" />
-    <KeyBinding Gesture="NumPad6" Command="{Binding Inventory.SelectFilterCommand}" CommandParameter="{x:Static local:InventoryFilterType.BattleItem}" />
-    <KeyBinding Gesture="D7" Command="{Binding Inventory.SelectFilterCommand}" CommandParameter="{x:Static local:InventoryFilterType.SpellItem}" />
-    <KeyBinding Gesture="NumPad7" Command="{Binding Inventory.SelectFilterCommand}" CommandParameter="{x:Static local:InventoryFilterType.SpellItem}" />
-    <KeyBinding Gesture="D8" Command="{Binding Inventory.SelectFilterCommand}" CommandParameter="{x:Static local:InventoryFilterType.Valuable}" />
-    <KeyBinding Gesture="NumPad8" Command="{Binding Inventory.SelectFilterCommand}" CommandParameter="{x:Static local:InventoryFilterType.Valuable}" />
-    <KeyBinding Gesture="D9" Command="{Binding Inventory.SelectFilterCommand}" CommandParameter="{x:Static local:InventoryFilterType.Special}" />
-    <KeyBinding Gesture="NumPad9" Command="{Binding Inventory.SelectFilterCommand}" CommandParameter="{x:Static local:InventoryFilterType.Special}" />
+    <KeyBinding Gesture="D" Command="{Binding DropBagCommand}" />
+    <KeyBinding Gesture="OemTilde" Command="{Binding InventoryTransfer.Inventory.SelectFilterCommand}" CommandParameter="{x:Static local:InventoryFilterType.All}" />
+    <KeyBinding Gesture="D1" Command="{Binding InventoryTransfer.Inventory.SelectFilterCommand}" CommandParameter="{x:Static local:InventoryFilterType.Artifact}" />
+    <KeyBinding Gesture="NumPad1" Command="{Binding InventoryTransfer.Inventory.SelectFilterCommand}" CommandParameter="{x:Static local:InventoryFilterType.Artifact}" />
+    <KeyBinding Gesture="D2" Command="{Binding InventoryTransfer.Inventory.SelectFilterCommand}" CommandParameter="{x:Static local:InventoryFilterType.Tome}" />
+    <KeyBinding Gesture="NumPad2" Command="{Binding InventoryTransfer.Inventory.SelectFilterCommand}" CommandParameter="{x:Static local:InventoryFilterType.Tome}" />
+    <KeyBinding Gesture="D3" Command="{Binding InventoryTransfer.Inventory.SelectFilterCommand}" CommandParameter="{x:Static local:InventoryFilterType.Banner}" />
+    <KeyBinding Gesture="NumPad3" Command="{Binding InventoryTransfer.Inventory.SelectFilterCommand}" CommandParameter="{x:Static local:InventoryFilterType.Banner}" />
+    <KeyBinding Gesture="D4" Command="{Binding InventoryTransfer.Inventory.SelectFilterCommand}" CommandParameter="{x:Static local:InventoryFilterType.Boots}" />
+    <KeyBinding Gesture="NumPad4" Command="{Binding InventoryTransfer.Inventory.SelectFilterCommand}" CommandParameter="{x:Static local:InventoryFilterType.Boots}" />
+    <KeyBinding Gesture="D5" Command="{Binding InventoryTransfer.Inventory.SelectFilterCommand}" CommandParameter="{x:Static local:InventoryFilterType.Potion}" />
+    <KeyBinding Gesture="NumPad5" Command="{Binding InventoryTransfer.Inventory.SelectFilterCommand}" CommandParameter="{x:Static local:InventoryFilterType.Potion}" />
+    <KeyBinding Gesture="D6" Command="{Binding InventoryTransfer.Inventory.SelectFilterCommand}" CommandParameter="{x:Static local:InventoryFilterType.BattleItem}" />
+    <KeyBinding Gesture="NumPad6" Command="{Binding InventoryTransfer.Inventory.SelectFilterCommand}" CommandParameter="{x:Static local:InventoryFilterType.BattleItem}" />
+    <KeyBinding Gesture="D7" Command="{Binding InventoryTransfer.Inventory.SelectFilterCommand}" CommandParameter="{x:Static local:InventoryFilterType.SpellItem}" />
+    <KeyBinding Gesture="NumPad7" Command="{Binding InventoryTransfer.Inventory.SelectFilterCommand}" CommandParameter="{x:Static local:InventoryFilterType.SpellItem}" />
+    <KeyBinding Gesture="D8" Command="{Binding InventoryTransfer.Inventory.SelectFilterCommand}" CommandParameter="{x:Static local:InventoryFilterType.Valuable}" />
+    <KeyBinding Gesture="NumPad8" Command="{Binding InventoryTransfer.Inventory.SelectFilterCommand}" CommandParameter="{x:Static local:InventoryFilterType.Valuable}" />
+    <KeyBinding Gesture="D9" Command="{Binding InventoryTransfer.Inventory.SelectFilterCommand}" CommandParameter="{x:Static local:InventoryFilterType.Special}" />
+    <KeyBinding Gesture="NumPad9" Command="{Binding InventoryTransfer.Inventory.SelectFilterCommand}" CommandParameter="{x:Static local:InventoryFilterType.Special}" />
   </UserControl.KeyBindings>
 
   <UserControl.Resources>
@@ -113,6 +114,42 @@
     </Style>
     <Style Selector="Panel.inventory-slot.empty">
       <Setter Property="Opacity" Value="0.55" />
+    </Style>
+
+    <Style Selector="local|PagedItemsControl.bag">
+      <Setter Property="ItemsPanel">
+        <ItemsPanelTemplate>
+          <local:PagedStackPanel Overflow="16" FillsAvailableSpace="True" MaxRows="1">
+            <local:PagedStackPanel.SlotTemplate>
+              <Template>
+                <Panel Classes="inventory-slot empty">
+                  <local:PlateChrome Classes="socket" />
+                </Panel>
+              </Template>
+            </local:PagedStackPanel.SlotTemplate>
+          </local:PagedStackPanel>
+        </ItemsPanelTemplate>
+      </Setter>
+    </Style>
+    <Style Selector="local|PagedItemsControl.bag /template/ Button.page-arrow local|IconVisual">
+      <Setter Property="RenderTransform" Value="none" />
+    </Style>
+    <Style Selector="ContentControl.ground-drop">
+      <Setter Property="Height" Value="232" />
+      <Setter Property="VerticalAlignment" Value="Bottom" />
+    </Style>
+    <Style Selector="ContentControl.ground-drop Border.drop-target">
+      <Setter Property="Background" Value="{StaticResource DropZoneBackdropGradientBrush}" />
+    </Style>
+    <Style Selector="ContentControl.ground-drop Panel.drop-target-plate">
+      <Setter Property="Margin" Value="14,72,14,14" />
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+      <Setter Property="VerticalAlignment" Value="Stretch" />
+    </Style>
+    <Style Selector="Button.pill.drop-bag">
+      <Setter Property="Height" Value="32" />
+      <Setter Property="MinWidth" Value="104" />
+      <Setter Property="VerticalAlignment" Value="Center" />
     </Style>
 
     <Style Selector="Button.pill.action">
@@ -299,15 +336,17 @@
           </Button>
         </StackPanel>
 
-        <ContentControl Grid.Column="4"
-                        Grid.RowSpan="6"
+        <Grid Grid.Column="4"
+              Grid.RowSpan="6"
+              RowDefinitions="*,Auto"
+              HorizontalAlignment="Center"
+              Margin="40,0,0,0"
+              Classes.inactive="{Binding TargetedAction, Converter={x:Static ObjectConverters.IsNotNull}}">
+        <ContentControl Grid.Row="0"
                         Classes="ornament-panel"
                         Background="Transparent"
-                        HorizontalAlignment="Center"
-                        Margin="40,0,0,0"
-                        DataContext="{Binding Inventory}"
-                        Classes.highlighted="{Binding IsHighlighted}"
-                        Classes.inactive="{Binding $parent[local:StackTabView].((local:StackTabViewModel)DataContext).TargetedAction, Converter={x:Static ObjectConverters.IsNotNull}}">
+                        DataContext="{Binding InventoryTransfer.Inventory}"
+                        Classes.highlighted="{Binding IsHighlighted}">
           <Grid RowDefinitions="Auto,*" ColumnDefinitions="*,Auto" Margin="6,2" x:DataType="local:InventoryViewModel">
             <local:OutlinedTextBlock Grid.Row="0" Grid.Column="0" Text="{local:Text 'Party inventory'}" Classes="panel-title" Height="40" />
             <Grid Grid.Row="0" Grid.Column="1" Classes="inventory-filter-box" RowDefinitions="Auto,0">
@@ -331,6 +370,37 @@
                                      DoubleTapped="OnInventoryDoubleTapped" />
           </Grid>
         </ContentControl>
+
+        <ContentControl Grid.Row="0"
+                        Classes="ground-drop"
+                        Content="{Binding GroundDropZone}"
+                        ContentTemplate="{StaticResource DropTargetTemplate}" />
+
+        <ContentControl Grid.Row="1"
+                        Classes="ornament-panel"
+                        Background="Transparent"
+                        Margin="0,12,0,0"
+                        IsVisible="{Binding $parent[local:StackTabView].((local:StackTabViewModel)DataContext).IsBagVisible}"
+                        DataContext="{Binding InventoryTransfer.OtherInventory}"
+                        Classes.highlighted="{Binding IsHighlighted}">
+          <Grid RowDefinitions="Auto,Auto" ColumnDefinitions="*,Auto" Margin="6,2" x:DataType="local:InventoryViewModel">
+            <local:OutlinedTextBlock Grid.Row="0" Grid.Column="0" Text="{local:Text 'Items to drop'}" Classes="panel-title" Height="40" />
+            <local:HotkeyHint Grid.Row="0" Grid.Column="1" Text="{local:Text 'D'}">
+              <Button Classes="pill drop-bag"
+                      Command="{Binding $parent[local:StackTabView].((local:StackTabViewModel)DataContext).DropBagCommand}">
+                <local:HotkeyLabel Text="{local:Text 'Drop'}" Hotkey="D" />
+              </Button>
+            </local:HotkeyHint>
+            <local:PagedItemsControl Grid.Row="1"
+                                     Grid.ColumnSpan="2"
+                                     Margin="0,8,0,0"
+                                     ItemsSource="{Binding Items}"
+                                     Classes="inventory bag"
+                                     ItemTemplate="{StaticResource InventoryItemTemplate}"
+                                     DoubleTapped="OnBagDoubleTapped" />
+          </Grid>
+        </ContentControl>
+        </Grid>
       </Grid>
     </Grid>
 
