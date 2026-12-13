@@ -2133,7 +2133,21 @@ public sealed class GameViewModelTests
         await using (FileStream stream = File.Create(sb.GetPath(Path.Combine("saves", "save-1.json.gz"))))
         await using (GZipStream compressStream = new(stream, CompressionLevel.Optimal))
         {
-            compressStream.Write("""{"formatVersion":34,"metadata":{"name":"Old campaign","type":"Manual","scenarioId":"S137SC0000","scenarioName":"Conquest of Thelena","turnNumber":14,"savedAt":"2026-01-02T03:04:05+00:00","savedBy":"0.0.9+1c2b3a4d5e6f"},"worldState":{}}"""u8);
+            compressStream.Write("""
+                {
+                  "formatVersion": 34,
+                  "metadata": {
+                    "name": "Old campaign",
+                    "type": "Manual",
+                    "scenarioId": "S137SC0000",
+                    "scenarioName": "Conquest of Thelena",
+                    "turnNumber": 14,
+                    "savedAt": "2026-01-02T03:04:05+00:00",
+                    "savedBy": "0.0.9+1c2b3a4d5e6f"
+                  },
+                  "worldState": {}
+                }
+                """u8);
         }
 
         using GameViewModel gameViewModel = new TestGameViewModelBuilder().WithSaveStore(saveStore).Build();

@@ -310,12 +310,25 @@ public sealed class GameSaveStoreTests
         await using (GZipStream compressStream = new(stream, CompressionLevel.Optimal))
         {
             compressStream.Write(Encoding.UTF8.GetBytes(
-                $$$"""{"formatVersion":{{{GameSave.CurrentFormatVersion}}},"metadata":{"name":"{{{new string('a', 5000)}}}","type":"Manual","scenarioId":"scenario-1","scenarioName":"Scenario One","turnNumber":1,"savedAt":"2026-01-02T03:04:05+00:00","savedBy":"0.1.0+2d40300"}}"""));
+                $$$"""
+                {
+                  "formatVersion": {{{GameSave.CurrentFormatVersion}}},
+                  "metadata": {
+                    "name": "{{{new string('a', 5000)}}}",
+                    "type": "Manual",
+                    "scenarioId": "scenario-1",
+                    "scenarioName": "Scenario One",
+                    "turnNumber": 1,
+                    "savedAt": "2026-01-02T03:04:05+00:00",
+                    "savedBy": "0.1.0+2d40300"
+                  }
+                }
+                """));
         }
 
         Assert.That(
             FormatEntries(await store.EnumerateAsync()),
-            Is.EqualTo([$"1 | GameSaveInvalidException | Unable to load the saved game from '{savePath}': There is not enough data to read through the entire JSON array or object. Path: $ | LineNumber: 0 | BytePositionInLine: 32."]));
+            Is.EqualTo([$"1 | GameSaveInvalidException | Unable to load the saved game from '{savePath}': There is not enough data to read through the entire JSON array or object. Path: $ | LineNumber: 2 | BytePositionInLine: 15."]));
     }
 
     [Test]
@@ -362,7 +375,16 @@ public sealed class GameSaveStoreTests
         await using (GZipStream compressStream = new(stream, CompressionLevel.Optimal))
         {
             compressStream.Write(Encoding.UTF8.GetBytes(
-                $$"""{"version":{{GameSave.CurrentFormatVersion}},"name":"Stray","scenarioId":"scenario-1","scenarioName":"Scenario One","turnNumber":1,"savedAt":"2026-01-02T03:04:05+00:00"}"""));
+                $$"""
+                {
+                  "version": {{GameSave.CurrentFormatVersion}},
+                  "name": "Stray",
+                  "scenarioId": "scenario-1",
+                  "scenarioName": "Scenario One",
+                  "turnNumber": 1,
+                  "savedAt": "2026-01-02T03:04:05+00:00"
+                }
+                """));
         }
 
         await using (FileStream stream = File.Create(sb.GetPath(Path.Combine("saves", "save-x.json.gz"))))
@@ -482,7 +504,19 @@ public sealed class GameSaveStoreTests
         using (FileStream stream = File.Create(savePath))
         using (GZipStream compressStream = new(stream, CompressionLevel.Optimal))
         {
-            compressStream.Write("""{"formatVersion":1,"scenarioId":"scenario-1","worldState":{"stacks":{"1":{"inventory":["G000IG0001"]}}}}"""u8);
+            compressStream.Write("""
+                {
+                  "formatVersion": 1,
+                  "scenarioId": "scenario-1",
+                  "worldState": {
+                    "stacks": {
+                      "1": {
+                        "inventory": ["G000IG0001"]
+                      }
+                    }
+                  }
+                }
+                """u8);
         }
 
         Assert.That(
@@ -614,7 +648,20 @@ public sealed class GameSaveStoreTests
         using (FileStream stream = File.Create(savePath))
         using (GZipStream compressStream = new(stream, CompressionLevel.Optimal))
         {
-            compressStream.Write(Encoding.UTF8.GetBytes($$$"""{"formatVersion":{{{GameSave.CurrentFormatVersion}}},"metadata":{"name":"First","type":"Manual","scenarioId":"scenario-1","scenarioName":"Scenario One","turnNumber":1,"savedAt":"2026-01-02T03:04:05+00:00","savedBy":"0.1.0+2d40300"}}"""));
+            compressStream.Write(Encoding.UTF8.GetBytes($$$"""
+                {
+                  "formatVersion": {{{GameSave.CurrentFormatVersion}}},
+                  "metadata": {
+                    "name": "First",
+                    "type": "Manual",
+                    "scenarioId": "scenario-1",
+                    "scenarioName": "Scenario One",
+                    "turnNumber": 1,
+                    "savedAt": "2026-01-02T03:04:05+00:00",
+                    "savedBy": "0.1.0+2d40300"
+                  }
+                }
+                """));
         }
 
         Assert.That(
@@ -675,7 +722,21 @@ public sealed class GameSaveStoreTests
         await using (GZipStream compressStream = new(stream, CompressionLevel.Optimal))
         {
             compressStream.Write(Encoding.UTF8.GetBytes(
-                $$$"""{"formatVersion":{{{GameSave.CurrentFormatVersion}}},"worldState":{},"metadata":{"name":"First","type":"Manual","scenarioId":"scenario-1","scenarioName":"Scenario One","turnNumber":1,"savedAt":"2026-01-02T03:04:05+00:00","savedBy":"0.1.0+2d40300"}}"""));
+                $$$"""
+                {
+                  "formatVersion": {{{GameSave.CurrentFormatVersion}}},
+                  "worldState": {},
+                  "metadata": {
+                    "name": "First",
+                    "type": "Manual",
+                    "scenarioId": "scenario-1",
+                    "scenarioName": "Scenario One",
+                    "turnNumber": 1,
+                    "savedAt": "2026-01-02T03:04:05+00:00",
+                    "savedBy": "0.1.0+2d40300"
+                  }
+                }
+                """));
         }
 
         Assert.That(
@@ -700,7 +761,21 @@ public sealed class GameSaveStoreTests
         await using (GZipStream compressStream = new(stream, CompressionLevel.Optimal))
         {
             compressStream.Write(Encoding.UTF8.GetBytes(
-                $$"""{"formatVersion":{{GameSave.CurrentFormatVersion}},"metadata":{"name":"First","type":"Manual","scenarioId":"scenario-1","scenarioName":"Scenario One","turnNumber":1,"savedAt":"2026-01-02T03:04:05+00:00","savedBy":"0.1.0+2d40300"},"worldState":"not a world"}"""));
+                $$"""
+                {
+                  "formatVersion": {{GameSave.CurrentFormatVersion}},
+                  "metadata": {
+                    "name": "First",
+                    "type": "Manual",
+                    "scenarioId": "scenario-1",
+                    "scenarioName": "Scenario One",
+                    "turnNumber": 1,
+                    "savedAt": "2026-01-02T03:04:05+00:00",
+                    "savedBy": "0.1.0+2d40300"
+                  },
+                  "worldState": "not a world"
+                }
+                """));
         }
 
         Assert.That(
@@ -726,13 +801,42 @@ public sealed class GameSaveStoreTests
         await using (FileStream stream = File.Create(sb.GetPath(Path.Combine("saves", "save-1.json.gz"))))
         await using (GZipStream compressStream = new(stream, CompressionLevel.Optimal))
         {
-            compressStream.Write("""{"formatVersion":34,"metadata":{"name":"Older","type":"Manual","scenarioId":"scenario-1","scenarioName":"Scenario One","turnNumber":4,"savedAt":"2026-01-02T03:04:05+00:00","savedBy":"0.0.9+1c2b3a4"},"worldState":{}}"""u8);
+            compressStream.Write("""
+                {
+                  "formatVersion": 34,
+                  "metadata": {
+                    "name": "Older",
+                    "type": "Manual",
+                    "scenarioId": "scenario-1",
+                    "scenarioName": "Scenario One",
+                    "turnNumber": 4,
+                    "savedAt": "2026-01-02T03:04:05+00:00",
+                    "savedBy": "0.0.9+1c2b3a4"
+                  },
+                  "worldState": {}
+                }
+                """u8);
         }
 
         await using (FileStream stream = File.Create(sb.GetPath(Path.Combine("saves", "save-2.json.gz"))))
         await using (GZipStream compressStream = new(stream, CompressionLevel.Optimal))
         {
-            compressStream.Write("""{"formatVersion":9000,"metadata":{"name":"Newer","type":"Turn","scenarioId":"scenario-2","scenarioName":"Scenario Two","turnNumber":7,"savedAt":"2026-01-03T03:04:05+00:00","savedBy":"0.2.0","campaign":"next"},"worldState":{}}"""u8);
+            compressStream.Write("""
+                {
+                  "formatVersion": 9000,
+                  "metadata": {
+                    "name": "Newer",
+                    "type": "Turn",
+                    "scenarioId": "scenario-2",
+                    "scenarioName": "Scenario Two",
+                    "turnNumber": 7,
+                    "savedAt": "2026-01-03T03:04:05+00:00",
+                    "savedBy": "0.2.0",
+                    "campaign": "next"
+                  },
+                  "worldState": {}
+                }
+                """u8);
         }
 
         string savesPath = sb.GetPath("saves");
@@ -768,7 +872,21 @@ public sealed class GameSaveStoreTests
         await using (FileStream stream = File.Create(sb.GetPath(Path.Combine("saves", "save-1.json.gz"))))
         await using (GZipStream compressStream = new(stream, CompressionLevel.Optimal))
         {
-            compressStream.Write("""{"formatVersion":34,"metadata":{"name":"Turn","type":"Turn","scenarioId":"scenario-1","scenarioName":"Scenario One","turnNumber":5,"savedAt":"2026-01-03T03:04:05+00:00","savedBy":"0.0.9+1c2b3a4"},"worldState":{}}"""u8);
+            compressStream.Write("""
+                {
+                  "formatVersion": 34,
+                  "metadata": {
+                    "name": "Turn",
+                    "type": "Turn",
+                    "scenarioId": "scenario-1",
+                    "scenarioName": "Scenario One",
+                    "turnNumber": 5,
+                    "savedAt": "2026-01-03T03:04:05+00:00",
+                    "savedBy": "0.0.9+1c2b3a4"
+                  },
+                  "worldState": {}
+                }
+                """u8);
         }
 
         Assert.That(
@@ -796,7 +914,20 @@ public sealed class GameSaveStoreTests
         await using (GZipStream compressStream = new(stream, CompressionLevel.Optimal))
         {
             compressStream.Write(Encoding.UTF8.GetBytes(
-                $$$"""{"formatVersion":{{{GameSave.CurrentFormatVersion}}},"metadata":{"name":"First","type":"Manual","scenarioId":"scenario-1","scenarioName":"Scenario One","turnNumber":1,"savedAt":"2026-01-02T03:04:05+00:00"},"worldState":{}}"""));
+                $$$"""
+                {
+                  "formatVersion": {{{GameSave.CurrentFormatVersion}}},
+                  "metadata": {
+                    "name": "First",
+                    "type": "Manual",
+                    "scenarioId": "scenario-1",
+                    "scenarioName": "Scenario One",
+                    "turnNumber": 1,
+                    "savedAt": "2026-01-02T03:04:05+00:00"
+                  },
+                  "worldState": {}
+                }
+                """));
         }
 
         Assert.That(

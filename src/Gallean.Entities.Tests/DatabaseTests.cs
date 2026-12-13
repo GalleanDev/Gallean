@@ -260,9 +260,60 @@ public sealed class DatabaseTests
 
         sb.CreateDirectory("Data/Campaign");
         sb.CreateDirectory("Data/Mods/nevendaar/Campaign");
-        sb.WriteTextFile("Data/Campaign/CCamp.json", """{"formatVersion":1,"rows":[{"CAMP_ID":"C000CC0001","PLAY_RACE":4,"CONCLUSION":null,"NAME_ID":"X000TAE000","SKIRMISH":true,"CANIMPORT":true},{"CAMP_ID":"C000CC0002","PLAY_RACE":0,"CONCLUSION":"ConcHu","NAME_ID":"X000TAE001","SKIRMISH":false,"CANIMPORT":false}]}""");
-        sb.WriteTextFile("Data/Campaign/CScen.json", """{"formatVersion":1,"rows":[{"CAMP_ID":"C000CC0002","SCEN_NO":1,"SCEN_ID":"S107SC0000","SMK_BRIEF":"BRIEFH01","SMK_WIN":"DEFWIN","SMK_LOSE":"DEFLOSE","WAV_WIN":"WINH01"}]}""");
-        sb.WriteTextFile("Data/Mods/nevendaar/Campaign/CCamp.json", """{"formatVersion":1,"rows":[{"CAMP_ID":"C000CC0009","PLAY_RACE":5,"CONCLUSION":null,"NAME_ID":"X000TAE009","SKIRMISH":false,"CANIMPORT":true}]}""");
+        sb.WriteTextFile("Data/Campaign/CCamp.json", """
+            {
+              "formatVersion": 1,
+              "rows": [
+                {
+                  "CAMP_ID": "C000CC0001",
+                  "PLAY_RACE": 4,
+                  "CONCLUSION": null,
+                  "NAME_ID": "X000TAE000",
+                  "SKIRMISH": true,
+                  "CANIMPORT": true
+                },
+                {
+                  "CAMP_ID": "C000CC0002",
+                  "PLAY_RACE": 0,
+                  "CONCLUSION": "ConcHu",
+                  "NAME_ID": "X000TAE001",
+                  "SKIRMISH": false,
+                  "CANIMPORT": false
+                }
+              ]
+            }
+            """);
+        sb.WriteTextFile("Data/Campaign/CScen.json", """
+            {
+              "formatVersion": 1,
+              "rows": [
+                {
+                  "CAMP_ID": "C000CC0002",
+                  "SCEN_NO": 1,
+                  "SCEN_ID": "S107SC0000",
+                  "SMK_BRIEF": "BRIEFH01",
+                  "SMK_WIN": "DEFWIN",
+                  "SMK_LOSE": "DEFLOSE",
+                  "WAV_WIN": "WINH01"
+                }
+              ]
+            }
+            """);
+        sb.WriteTextFile("Data/Mods/nevendaar/Campaign/CCamp.json", """
+            {
+              "formatVersion": 1,
+              "rows": [
+                {
+                  "CAMP_ID": "C000CC0009",
+                  "PLAY_RACE": 5,
+                  "CONCLUSION": null,
+                  "NAME_ID": "X000TAE009",
+                  "SKIRMISH": false,
+                  "CANIMPORT": true
+                }
+              ]
+            }
+            """);
         ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"));
 
         CampaignDatabase db = CampaignDatabaseLoader.Load(sb.GetPath("Data.galleandata"));
@@ -287,11 +338,46 @@ public sealed class DatabaseTests
         sb.CreateDirectory("Data/Mods/nevendaar/Scens/S002SC0000");
         sb.CreateDirectory("Data/Mods/nevendaar/Scens/S003SC0000");
         sb.WriteTextFile("Data/Scens/Sinfo.json", """{"formatVersion":1,"rows":[]}""");
-        sb.WriteTextFile("Data/Scens/S001SC0000/SVars.json", """{"formatVersion":1,"rows":[{"NO_SCEN":"S001SC0000","ID":0,"NAME":"GATES","VALUE":1}]}""");
-        sb.WriteTextFile("Data/Scens/S002SC0000/SVars.json", """{"formatVersion":1,"rows":[{"NO_SCEN":"S002SC0000","ID":0,"NAME":"KEYS","VALUE":2}]}""");
-        sb.WriteTextFile("Data/Scens/S002SC0000/SRod.json", """{"formatVersion":1,"rows":[{"NO_SCEN":"S002SC0000","ROD_ID":"S002RD0000","POS_X":4,"POS_Y":5,"OWNER":"S002PL0001"}]}""");
-        sb.WriteTextFile("Data/Mods/nevendaar/Scens/S002SC0000/SVars.json", """{"formatVersion":1,"rows":[{"NO_SCEN":"S002SC0000","ID":5,"NAME":"TOWERS","VALUE":4}]}""");
-        sb.WriteTextFile("Data/Mods/nevendaar/Scens/S003SC0000/SVars.json", """{"formatVersion":1,"rows":[{"NO_SCEN":"S003SC0000","ID":0,"NAME":"BRIDGES","VALUE":5}]}""");
+        sb.WriteTextFile("Data/Scens/S001SC0000/SVars.json", """
+            {
+              "formatVersion": 1,
+              "rows": [
+                { "NO_SCEN": "S001SC0000", "ID": 0, "NAME": "GATES", "VALUE": 1 }
+              ]
+            }
+            """);
+        sb.WriteTextFile("Data/Scens/S002SC0000/SVars.json", """
+            {
+              "formatVersion": 1,
+              "rows": [
+                { "NO_SCEN": "S002SC0000", "ID": 0, "NAME": "KEYS", "VALUE": 2 }
+              ]
+            }
+            """);
+        sb.WriteTextFile("Data/Scens/S002SC0000/SRod.json", """
+            {
+              "formatVersion": 1,
+              "rows": [
+                { "NO_SCEN": "S002SC0000", "ROD_ID": "S002RD0000", "POS_X": 4, "POS_Y": 5, "OWNER": "S002PL0001" }
+              ]
+            }
+            """);
+        sb.WriteTextFile("Data/Mods/nevendaar/Scens/S002SC0000/SVars.json", """
+            {
+              "formatVersion": 1,
+              "rows": [
+                { "NO_SCEN": "S002SC0000", "ID": 5, "NAME": "TOWERS", "VALUE": 4 }
+              ]
+            }
+            """);
+        sb.WriteTextFile("Data/Mods/nevendaar/Scens/S003SC0000/SVars.json", """
+            {
+              "formatVersion": 1,
+              "rows": [
+                { "NO_SCEN": "S003SC0000", "ID": 0, "NAME": "BRIDGES", "VALUE": 5 }
+              ]
+            }
+            """);
         ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"));
 
         ScenarioDatabase db = ScenarioDatabaseLoader.Load(sb.GetPath("Data.galleandata"));
@@ -326,8 +412,24 @@ public sealed class DatabaseTests
         sb.WriteTextFile("Data/Globals/Grace.json", """{"formatVersion":1,"rows":[]}""");
         sb.WriteTextFile("Data/Globals/Tglobal.json", """{"formatVersion":1,"rows":[]}""");
         sb.WriteTextFile("Data/Globals/Tleader.json", """{"formatVersion":1,"rows":[]}""");
-        sb.WriteTextFile("Data/Interf/TApp.json", """{"formatVersion":1,"rows":[{"TXT_ID":"X005TA0145","TEXT":"Weapon","VERIFIED":true,"CONTEXT":null},{"TXT_ID":"X005TA0201","TEXT":"Adjacent units","VERIFIED":false,"CONTEXT":null}]}""");
-        sb.WriteTextFile("Data/Mods/nevendaar/Interf/TApp.json", """{"formatVersion":1,"rows":[{"TXT_ID":"X005TA0145","TEXT":"Blade","VERIFIED":null,"CONTEXT":null},{"TXT_ID":"X150TA0622","TEXT":"Magic","VERIFIED":null,"CONTEXT":"source"}]}""");
+        sb.WriteTextFile("Data/Interf/TApp.json", """
+            {
+              "formatVersion": 1,
+              "rows": [
+                { "TXT_ID": "X005TA0145", "TEXT": "Weapon", "VERIFIED": true, "CONTEXT": null },
+                { "TXT_ID": "X005TA0201", "TEXT": "Adjacent units", "VERIFIED": false, "CONTEXT": null }
+              ]
+            }
+            """);
+        sb.WriteTextFile("Data/Mods/nevendaar/Interf/TApp.json", """
+            {
+              "formatVersion": 1,
+              "rows": [
+                { "TXT_ID": "X005TA0145", "TEXT": "Blade", "VERIFIED": null, "CONTEXT": null },
+                { "TXT_ID": "X150TA0622", "TEXT": "Magic", "VERIFIED": null, "CONTEXT": "source" }
+              ]
+            }
+            """);
         ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"));
 
         GlobalDatabaseIndex index = GlobalDatabaseLoader.LoadIndex(sb.GetPath("Data.galleandata"));
@@ -361,7 +463,64 @@ public sealed class DatabaseTests
 
         ZipFile.ExtractToDirectory(GameDataCommon.Path, sb.GetPath("Data"));
         sb.CreateDirectory("Data/Mods/nevendaar/Globals");
-        sb.WriteTextFile("Data/Mods/nevendaar/Globals/GmodifA.json", """{"formatVersion":1,"rows":[{"BELONGS_TO":"G000UM9036","CONDITIONS":[{"TYPE":"HitpointsPercent","COMPARE":"Less","VALUE":35},{"TYPE":"Level","COMPARE":"GreaterOrEqual","VALUE":3}],"EFFECTS":[{"TYPE":"Armor","NUMBER":10},{"TYPE":"Hitpoints","PERCENT":5,"NUMBER":1},{"TYPE":"CriticalHit","CRIT_DAM":0,"CRIT_POWER":80},{"TYPE":"CriticalHit"},{"TYPE":"CriticalHitDamage","PERCENT":10},{"TYPE":"CriticalHitPower","NUMBER":5},{"TYPE":"ReduceLevelExperience","NUMBER":1000},{"TYPE":"ReduceLevelCount","NUMBER":1},{"TYPE":"ReduceLevelResistance","PERCENT":50},{"TYPE":"AttackSource","SOURCE":4},{"TYPE":"AttackReach","REACH":3},{"TYPE":"AttackDamageRatio","PERCENT":50},{"TYPE":"AttackInfinite","INFINITE":true},{"TYPE":"AttackTwice","ATCK_TWICE":false},{"TYPE":"AttackProtection","PERCENT":25},{"TYPE":"IgnoreAttackProtection"},{"TYPE":"Intimidation"},{"TYPE":"AttackStatusUnits","PERCENT":50,"CLASS":12},{"TYPE":"AttackChancePick","PERCENT":100},{"TYPE":"AttackWoundChancePick","PERCENT":3},{"TYPE":"MaxCriticalHitDamage","PERCENT":25},{"TYPE":"SummonLevel","NUMBER":2},{"TYPE":"AttackLevel","NUMBER":1},{"TYPE":"ModifierChance","PERCENT":10,"MODIF_ID":"g000um9037"},{"TYPE":"AttackWard","MODIF_ID":"g000um9037"},{"TYPE":"AttackClass","CLASS":15},{"TYPE":"ModifierPick","MODIF_ID":"g000um9037"}]},{"BELONGS_TO":"G000UM9037","CONDITIONS":[{"TYPE":"Hitpoints","COMPARE":"Less","VALUE":150},{"TYPE":"Small"},{"TYPE":"Large"},{"TYPE":"LeaderCategory","LEADER_CAT":"Explorer"},{"TYPE":"Unit","UNIT_ID":"g000uu0001"},{"TYPE":"HasModifier","MODIF_ID":"g000um9036"}],"EFFECTS":[{"TYPE":"Immunity","IMMUNITY":4,"IMMUNECAT":"Once"},{"TYPE":"ImmunityClass","IMMUNITYC":3,"IMMUNECATC":"Always"}]}]}""");
+        sb.WriteTextFile("Data/Mods/nevendaar/Globals/GmodifA.json", """
+            {
+              "formatVersion": 1,
+              "rows": [
+                {
+                  "BELONGS_TO": "G000UM9036",
+                  "CONDITIONS": [
+                    { "TYPE": "HitpointsPercent", "COMPARE": "Less", "VALUE": 35 },
+                    { "TYPE": "Level", "COMPARE": "GreaterOrEqual", "VALUE": 3 }
+                  ],
+                  "EFFECTS": [
+                    { "TYPE": "Armor", "NUMBER": 10 },
+                    { "TYPE": "Hitpoints", "PERCENT": 5, "NUMBER": 1 },
+                    { "TYPE": "CriticalHit", "CRIT_DAM": 0, "CRIT_POWER": 80 },
+                    { "TYPE": "CriticalHit" },
+                    { "TYPE": "CriticalHitDamage", "PERCENT": 10 },
+                    { "TYPE": "CriticalHitPower", "NUMBER": 5 },
+                    { "TYPE": "ReduceLevelExperience", "NUMBER": 1000 },
+                    { "TYPE": "ReduceLevelCount", "NUMBER": 1 },
+                    { "TYPE": "ReduceLevelResistance", "PERCENT": 50 },
+                    { "TYPE": "AttackSource", "SOURCE": 4 },
+                    { "TYPE": "AttackReach", "REACH": 3 },
+                    { "TYPE": "AttackDamageRatio", "PERCENT": 50 },
+                    { "TYPE": "AttackInfinite", "INFINITE": true },
+                    { "TYPE": "AttackTwice", "ATCK_TWICE": false },
+                    { "TYPE": "AttackProtection", "PERCENT": 25 },
+                    { "TYPE": "IgnoreAttackProtection" },
+                    { "TYPE": "Intimidation" },
+                    { "TYPE": "AttackStatusUnits", "PERCENT": 50, "CLASS": 12 },
+                    { "TYPE": "AttackChancePick", "PERCENT": 100 },
+                    { "TYPE": "AttackWoundChancePick", "PERCENT": 3 },
+                    { "TYPE": "MaxCriticalHitDamage", "PERCENT": 25 },
+                    { "TYPE": "SummonLevel", "NUMBER": 2 },
+                    { "TYPE": "AttackLevel", "NUMBER": 1 },
+                    { "TYPE": "ModifierChance", "PERCENT": 10, "MODIF_ID": "g000um9037" },
+                    { "TYPE": "AttackWard", "MODIF_ID": "g000um9037" },
+                    { "TYPE": "AttackClass", "CLASS": 15 },
+                    { "TYPE": "ModifierPick", "MODIF_ID": "g000um9037" }
+                  ]
+                },
+                {
+                  "BELONGS_TO": "G000UM9037",
+                  "CONDITIONS": [
+                    { "TYPE": "Hitpoints", "COMPARE": "Less", "VALUE": 150 },
+                    { "TYPE": "Small" },
+                    { "TYPE": "Large" },
+                    { "TYPE": "LeaderCategory", "LEADER_CAT": "Explorer" },
+                    { "TYPE": "Unit", "UNIT_ID": "g000uu0001" },
+                    { "TYPE": "HasModifier", "MODIF_ID": "g000um9036" }
+                  ],
+                  "EFFECTS": [
+                    { "TYPE": "Immunity", "IMMUNITY": 4, "IMMUNECAT": "Once" },
+                    { "TYPE": "ImmunityClass", "IMMUNITYC": 3, "IMMUNECATC": "Always" }
+                  ]
+                }
+              ]
+            }
+            """);
         ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"));
 
         GlobalDatabase db = GlobalDatabaseLoader.Load(sb.GetPath("Data.galleandata"));
@@ -429,7 +588,23 @@ public sealed class DatabaseTests
 
         ZipFile.ExtractToDirectory(GameDataCommon.Path, sb.GetPath("Data"));
         sb.CreateDirectory("Data/Mods/nevendaar/Globals");
-        sb.WriteTextFile("Data/Mods/nevendaar/Globals/GUmodif.json", """{"formatVersion":1,"rows":[{"UNIT_ID":"g000000000","MODIF_1":"g000um0001","MODIF_2":null},{"UNIT_ID":"g000uu0001","MODIF_1":"g000um0002","MODIF_2":"g000um0003","MODIF_3":null,"MODIF_4":null,"MODIF_5":null,"MODIF_6":null}]}""");
+        sb.WriteTextFile("Data/Mods/nevendaar/Globals/GUmodif.json", """
+            {
+              "formatVersion": 1,
+              "rows": [
+                { "UNIT_ID": "g000000000", "MODIF_1": "g000um0001", "MODIF_2": null },
+                {
+                  "UNIT_ID": "g000uu0001",
+                  "MODIF_1": "g000um0002",
+                  "MODIF_2": "g000um0003",
+                  "MODIF_3": null,
+                  "MODIF_4": null,
+                  "MODIF_5": null,
+                  "MODIF_6": null
+                }
+              ]
+            }
+            """);
         ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"));
 
         GlobalDatabase db = GlobalDatabaseLoader.Load(sb.GetPath("Data.galleandata"));
@@ -449,7 +624,15 @@ public sealed class DatabaseTests
 
         ZipFile.ExtractToDirectory(GameDataCommon.Path, sb.GetPath("Data"));
         sb.CreateDirectory("Data/Mods/nevendaar/Globals");
-        sb.WriteTextFile("Data/Mods/nevendaar/Globals/GmodifG.json", """{"formatVersion":1,"rows":[{"BELONGS_TO":"g000um0001","MODIF_ID":"g000um0002"},{"BELONGS_TO":"g000um0001","MODIF_ID":"g000um0003","TYPE":"Behind","ON_DEATH":true}]}""");
+        sb.WriteTextFile("Data/Mods/nevendaar/Globals/GmodifG.json", """
+            {
+              "formatVersion": 1,
+              "rows": [
+                { "BELONGS_TO": "g000um0001", "MODIF_ID": "g000um0002" },
+                { "BELONGS_TO": "g000um0001", "MODIF_ID": "g000um0003", "TYPE": "Behind", "ON_DEATH": true }
+              ]
+            }
+            """);
         ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"));
 
         GlobalDatabase db = GlobalDatabaseLoader.Load(sb.GetPath("Data.galleandata"));
@@ -469,7 +652,14 @@ public sealed class DatabaseTests
 
         ZipFile.ExtractToDirectory(GameDataCommon.Path, sb.GetPath("Data"));
         sb.CreateDirectory("Data/Mods/nevendaar/Globals");
-        sb.WriteTextFile("Data/Mods/nevendaar/Globals/GUmodif.json", """{"formatVersion":1,"rows":[{"UNIT_ID":"g000uu0001","MODIF_1":"g000um0001","MODIF_7":"g000um0002"}]}""");
+        sb.WriteTextFile("Data/Mods/nevendaar/Globals/GUmodif.json", """
+            {
+              "formatVersion": 1,
+              "rows": [
+                { "UNIT_ID": "g000uu0001", "MODIF_1": "g000um0001", "MODIF_7": "g000um0002" }
+              ]
+            }
+            """);
         ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"));
 
         Assert.That(
@@ -484,7 +674,232 @@ public sealed class DatabaseTests
 
         sb.CreateDirectory("Data/Scens/S001SC0000");
         sb.WriteTextFile("Data/Scens/Sinfo.json", """{"formatVersion":1,"rows":[]}""");
-        sb.WriteTextFile("Data/Scens/S001SC0000/SEvCond.json", """{"formatVersion":1,"rows":[{"NO_SCEN":"S001SC0000","ID":"S001EV0000","NUM":null,"CATEGORY":0,"ID_LOC":null,"ID_STACK":null,"ID_RUIN":null,"ID_CITY":null,"ID_SITE":null,"ID_PLAYER1":null,"ID_PLAYER2":null,"TYPE_ITEM":null,"FREQUENCY":3,"PCT_LAND":null,"DIPLOMACY":null,"ALLIANCE":null,"MISC_INT":null,"MISC_INT2":null,"MISC_INT3":null,"MISC_INT4":null,"MISC_INT5":null,"MISC_INT6":null,"MISC_INT7":null},{"NO_SCEN":"S001SC0000","ID":"S001EV0000","NUM":null,"CATEGORY":0,"ID_LOC":null,"ID_STACK":null,"ID_RUIN":null,"ID_CITY":null,"ID_SITE":null,"ID_PLAYER1":null,"ID_PLAYER2":null,"TYPE_ITEM":null,"FREQUENCY":4,"PCT_LAND":null,"DIPLOMACY":null,"ALLIANCE":null,"MISC_INT":null,"MISC_INT2":null,"MISC_INT3":null,"MISC_INT4":null,"MISC_INT5":null,"MISC_INT6":null,"MISC_INT7":null,"BANK":null,"GRE":null,"MODE":null,"AI":null,"VAR1":null,"VAR2":null,"CMP":null},{"NO_SCEN":"S001SC0000","ID":"S001EV0000","NUM":null,"CATEGORY":19,"ID_LOC":null,"ID_STACK":null,"ID_RUIN":null,"ID_CITY":null,"ID_SITE":null,"ID_PLAYER1":null,"ID_PLAYER2":null,"TYPE_ITEM":null,"FREQUENCY":null,"PCT_LAND":null,"DIPLOMACY":null,"ALLIANCE":null,"MISC_INT":null,"MISC_INT2":null,"MISC_INT3":null,"MISC_INT4":null,"MISC_INT5":null,"MISC_INT6":null,"MISC_INT7":null,"BANK":"g0300:r0000:y0050:e0000:w0000:b0000","GRE":true,"MODE":null,"AI":null,"VAR1":null,"VAR2":null,"CMP":null},{"NO_SCEN":"S001SC0000","ID":"S001EV0000","NUM":null,"CATEGORY":20,"ID_LOC":null,"ID_STACK":null,"ID_RUIN":null,"ID_CITY":null,"ID_SITE":null,"ID_PLAYER1":null,"ID_PLAYER2":null,"TYPE_ITEM":null,"FREQUENCY":null,"PCT_LAND":null,"DIPLOMACY":null,"ALLIANCE":null,"MISC_INT":null,"MISC_INT2":null,"MISC_INT3":null,"MISC_INT4":null,"MISC_INT5":null,"MISC_INT6":null,"MISC_INT7":null,"BANK":null,"GRE":null,"MODE":1,"AI":null,"VAR1":null,"VAR2":null,"CMP":null},{"NO_SCEN":"S001SC0000","ID":"S001EV0000","NUM":null,"CATEGORY":21,"ID_LOC":null,"ID_STACK":null,"ID_RUIN":null,"ID_CITY":null,"ID_SITE":null,"ID_PLAYER1":null,"ID_PLAYER2":null,"TYPE_ITEM":null,"FREQUENCY":null,"PCT_LAND":null,"DIPLOMACY":null,"ALLIANCE":null,"MISC_INT":null,"MISC_INT2":null,"MISC_INT3":null,"MISC_INT4":null,"MISC_INT5":null,"MISC_INT6":null,"MISC_INT7":null,"BANK":null,"GRE":null,"MODE":null,"AI":true,"VAR1":null,"VAR2":null,"CMP":null},{"NO_SCEN":"S001SC0000","ID":"S001EV0000","NUM":null,"CATEGORY":22,"ID_LOC":null,"ID_STACK":null,"ID_RUIN":null,"ID_CITY":null,"ID_SITE":null,"ID_PLAYER1":null,"ID_PLAYER2":null,"TYPE_ITEM":null,"FREQUENCY":null,"PCT_LAND":null,"DIPLOMACY":null,"ALLIANCE":null,"MISC_INT":null,"MISC_INT2":null,"MISC_INT3":null,"MISC_INT4":null,"MISC_INT5":null,"MISC_INT6":null,"MISC_INT7":null,"BANK":null,"GRE":null,"MODE":null,"AI":null,"VAR1":2,"VAR2":0,"CMP":4},{"NO_SCEN":"S001SC0000","ID":"S001EV0000","NUM":null,"CATEGORY":23,"ID_LOC":null,"ID_STACK":null,"ID_RUIN":null,"ID_CITY":null,"ID_SITE":null,"ID_PLAYER1":null,"ID_PLAYER2":null,"TYPE_ITEM":null,"FREQUENCY":null,"PCT_LAND":null,"DIPLOMACY":null,"ALLIANCE":null,"MISC_INT":null,"MISC_INT2":null,"MISC_INT3":null,"MISC_INT4":null,"MISC_INT5":null,"MISC_INT6":null,"MISC_INT7":null,"BANK":null,"GRE":null,"MODE":null,"AI":null,"VAR1":null,"VAR2":null,"CMP":null,"CODE":"return scenario.difficulty == Difficulty.Easy","DESCR":"Easy game"}]}""");
+        sb.WriteTextFile("Data/Scens/S001SC0000/SEvCond.json", """
+            {
+              "formatVersion": 1,
+              "rows": [
+                {
+                  "NO_SCEN": "S001SC0000",
+                  "ID": "S001EV0000",
+                  "NUM": null,
+                  "CATEGORY": 0,
+                  "ID_LOC": null,
+                  "ID_STACK": null,
+                  "ID_RUIN": null,
+                  "ID_CITY": null,
+                  "ID_SITE": null,
+                  "ID_PLAYER1": null,
+                  "ID_PLAYER2": null,
+                  "TYPE_ITEM": null,
+                  "FREQUENCY": 3,
+                  "PCT_LAND": null,
+                  "DIPLOMACY": null,
+                  "ALLIANCE": null,
+                  "MISC_INT": null,
+                  "MISC_INT2": null,
+                  "MISC_INT3": null,
+                  "MISC_INT4": null,
+                  "MISC_INT5": null,
+                  "MISC_INT6": null,
+                  "MISC_INT7": null
+                },
+                {
+                  "NO_SCEN": "S001SC0000",
+                  "ID": "S001EV0000",
+                  "NUM": null,
+                  "CATEGORY": 0,
+                  "ID_LOC": null,
+                  "ID_STACK": null,
+                  "ID_RUIN": null,
+                  "ID_CITY": null,
+                  "ID_SITE": null,
+                  "ID_PLAYER1": null,
+                  "ID_PLAYER2": null,
+                  "TYPE_ITEM": null,
+                  "FREQUENCY": 4,
+                  "PCT_LAND": null,
+                  "DIPLOMACY": null,
+                  "ALLIANCE": null,
+                  "MISC_INT": null,
+                  "MISC_INT2": null,
+                  "MISC_INT3": null,
+                  "MISC_INT4": null,
+                  "MISC_INT5": null,
+                  "MISC_INT6": null,
+                  "MISC_INT7": null,
+                  "BANK": null,
+                  "GRE": null,
+                  "MODE": null,
+                  "AI": null,
+                  "VAR1": null,
+                  "VAR2": null,
+                  "CMP": null
+                },
+                {
+                  "NO_SCEN": "S001SC0000",
+                  "ID": "S001EV0000",
+                  "NUM": null,
+                  "CATEGORY": 19,
+                  "ID_LOC": null,
+                  "ID_STACK": null,
+                  "ID_RUIN": null,
+                  "ID_CITY": null,
+                  "ID_SITE": null,
+                  "ID_PLAYER1": null,
+                  "ID_PLAYER2": null,
+                  "TYPE_ITEM": null,
+                  "FREQUENCY": null,
+                  "PCT_LAND": null,
+                  "DIPLOMACY": null,
+                  "ALLIANCE": null,
+                  "MISC_INT": null,
+                  "MISC_INT2": null,
+                  "MISC_INT3": null,
+                  "MISC_INT4": null,
+                  "MISC_INT5": null,
+                  "MISC_INT6": null,
+                  "MISC_INT7": null,
+                  "BANK": "g0300:r0000:y0050:e0000:w0000:b0000",
+                  "GRE": true,
+                  "MODE": null,
+                  "AI": null,
+                  "VAR1": null,
+                  "VAR2": null,
+                  "CMP": null
+                },
+                {
+                  "NO_SCEN": "S001SC0000",
+                  "ID": "S001EV0000",
+                  "NUM": null,
+                  "CATEGORY": 20,
+                  "ID_LOC": null,
+                  "ID_STACK": null,
+                  "ID_RUIN": null,
+                  "ID_CITY": null,
+                  "ID_SITE": null,
+                  "ID_PLAYER1": null,
+                  "ID_PLAYER2": null,
+                  "TYPE_ITEM": null,
+                  "FREQUENCY": null,
+                  "PCT_LAND": null,
+                  "DIPLOMACY": null,
+                  "ALLIANCE": null,
+                  "MISC_INT": null,
+                  "MISC_INT2": null,
+                  "MISC_INT3": null,
+                  "MISC_INT4": null,
+                  "MISC_INT5": null,
+                  "MISC_INT6": null,
+                  "MISC_INT7": null,
+                  "BANK": null,
+                  "GRE": null,
+                  "MODE": 1,
+                  "AI": null,
+                  "VAR1": null,
+                  "VAR2": null,
+                  "CMP": null
+                },
+                {
+                  "NO_SCEN": "S001SC0000",
+                  "ID": "S001EV0000",
+                  "NUM": null,
+                  "CATEGORY": 21,
+                  "ID_LOC": null,
+                  "ID_STACK": null,
+                  "ID_RUIN": null,
+                  "ID_CITY": null,
+                  "ID_SITE": null,
+                  "ID_PLAYER1": null,
+                  "ID_PLAYER2": null,
+                  "TYPE_ITEM": null,
+                  "FREQUENCY": null,
+                  "PCT_LAND": null,
+                  "DIPLOMACY": null,
+                  "ALLIANCE": null,
+                  "MISC_INT": null,
+                  "MISC_INT2": null,
+                  "MISC_INT3": null,
+                  "MISC_INT4": null,
+                  "MISC_INT5": null,
+                  "MISC_INT6": null,
+                  "MISC_INT7": null,
+                  "BANK": null,
+                  "GRE": null,
+                  "MODE": null,
+                  "AI": true,
+                  "VAR1": null,
+                  "VAR2": null,
+                  "CMP": null
+                },
+                {
+                  "NO_SCEN": "S001SC0000",
+                  "ID": "S001EV0000",
+                  "NUM": null,
+                  "CATEGORY": 22,
+                  "ID_LOC": null,
+                  "ID_STACK": null,
+                  "ID_RUIN": null,
+                  "ID_CITY": null,
+                  "ID_SITE": null,
+                  "ID_PLAYER1": null,
+                  "ID_PLAYER2": null,
+                  "TYPE_ITEM": null,
+                  "FREQUENCY": null,
+                  "PCT_LAND": null,
+                  "DIPLOMACY": null,
+                  "ALLIANCE": null,
+                  "MISC_INT": null,
+                  "MISC_INT2": null,
+                  "MISC_INT3": null,
+                  "MISC_INT4": null,
+                  "MISC_INT5": null,
+                  "MISC_INT6": null,
+                  "MISC_INT7": null,
+                  "BANK": null,
+                  "GRE": null,
+                  "MODE": null,
+                  "AI": null,
+                  "VAR1": 2,
+                  "VAR2": 0,
+                  "CMP": 4
+                },
+                {
+                  "NO_SCEN": "S001SC0000",
+                  "ID": "S001EV0000",
+                  "NUM": null,
+                  "CATEGORY": 23,
+                  "ID_LOC": null,
+                  "ID_STACK": null,
+                  "ID_RUIN": null,
+                  "ID_CITY": null,
+                  "ID_SITE": null,
+                  "ID_PLAYER1": null,
+                  "ID_PLAYER2": null,
+                  "TYPE_ITEM": null,
+                  "FREQUENCY": null,
+                  "PCT_LAND": null,
+                  "DIPLOMACY": null,
+                  "ALLIANCE": null,
+                  "MISC_INT": null,
+                  "MISC_INT2": null,
+                  "MISC_INT3": null,
+                  "MISC_INT4": null,
+                  "MISC_INT5": null,
+                  "MISC_INT6": null,
+                  "MISC_INT7": null,
+                  "BANK": null,
+                  "GRE": null,
+                  "MODE": null,
+                  "AI": null,
+                  "VAR1": null,
+                  "VAR2": null,
+                  "CMP": null,
+                  "CODE": "return scenario.difficulty == Difficulty.Easy",
+                  "DESCR": "Easy game"
+                }
+              ]
+            }
+            """);
         ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"));
 
         ScenarioDatabase db = ScenarioDatabaseLoader.Load(sb.GetPath("Data.galleandata"));
@@ -677,7 +1092,30 @@ public sealed class DatabaseTests
 
         ZipFile.ExtractToDirectory(GameDataCommon.Path, sb.GetPath("Data"));
         sb.CreateDirectory("Data/Mods/nevendaar/Globals");
-        sb.WriteTextFile("Data/Mods/nevendaar/Globals/GleaUpg.json", """{"formatVersion":1,"rows":[{"BELONGS_TO":"g000LR0001","MODIF_ID":"g000um4008","MIN_LEVEL":4,"NAME_TXT":"x000tga008","DESC_TXT":"x000tga108","PRIORITY":80},{"BELONGS_TO":"g000LR0001","MODIF_ID":"g000um4009","MIN_LEVEL":6,"NAME_TXT":"x000tga009","DESC_TXT":"x000tga109","PRIORITY":85,"LEADER_CAT":"Rod"}]}""");
+        sb.WriteTextFile("Data/Mods/nevendaar/Globals/GleaUpg.json", """
+            {
+              "formatVersion": 1,
+              "rows": [
+                {
+                  "BELONGS_TO": "g000LR0001",
+                  "MODIF_ID": "g000um4008",
+                  "MIN_LEVEL": 4,
+                  "NAME_TXT": "x000tga008",
+                  "DESC_TXT": "x000tga108",
+                  "PRIORITY": 80
+                },
+                {
+                  "BELONGS_TO": "g000LR0001",
+                  "MODIF_ID": "g000um4009",
+                  "MIN_LEVEL": 6,
+                  "NAME_TXT": "x000tga009",
+                  "DESC_TXT": "x000tga109",
+                  "PRIORITY": 85,
+                  "LEADER_CAT": "Rod"
+                }
+              ]
+            }
+            """);
         ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"));
 
         GlobalDatabase modDb = GlobalDatabaseLoader.Load(sb.GetPath("Data.galleandata"), new Db.ModId("nevendaar"));
@@ -695,7 +1133,27 @@ public sealed class DatabaseTests
 
         ZipFile.ExtractToDirectory(GameDataCommon.Path, sb.GetPath("Data"));
         sb.CreateDirectory("Data/Mods/nevendaar/Globals");
-        sb.WriteTextFile("Data/Mods/nevendaar/Globals/GmodifW.json", """{"formatVersion":1,"rows":[{"BELONGS_TO":"g000um0001","TYPE":"Lord","LORD_CAT":"Warrior","MODIF_ID":"g000um0002"},{"BELONGS_TO":"g000um0001","TYPE":"Terrain","TERRAIN":"Undead","MODIF_ID":"g000um0003"},{"BELONGS_TO":"g000um0001","TYPE":"Ground","GROUND":"Forest","MODIF_ID":"g000um0005"},{"BELONGS_TO":"g000um0002","TYPE":"Fortification","MODIF_ID":"g000um0003"},{"BELONGS_TO":"g000um0002","TYPE":"Position","POSITION":3,"MODIF_ID":"g000um0005"},{"BELONGS_TO":"g000um0002","TYPE":"Nearby","NEAR_MODIF":"g000um0001","RADIUS":4,"HOSTILE":true,"MODIF_ID":"g000um0005"},{"BELONGS_TO":"g000um0002","TYPE":"Pick","MODIF_ID":"g000um0005"}]}""");
+        sb.WriteTextFile("Data/Mods/nevendaar/Globals/GmodifW.json", """
+            {
+              "formatVersion": 1,
+              "rows": [
+                { "BELONGS_TO": "g000um0001", "TYPE": "Lord", "LORD_CAT": "Warrior", "MODIF_ID": "g000um0002" },
+                { "BELONGS_TO": "g000um0001", "TYPE": "Terrain", "TERRAIN": "Undead", "MODIF_ID": "g000um0003" },
+                { "BELONGS_TO": "g000um0001", "TYPE": "Ground", "GROUND": "Forest", "MODIF_ID": "g000um0005" },
+                { "BELONGS_TO": "g000um0002", "TYPE": "Fortification", "MODIF_ID": "g000um0003" },
+                { "BELONGS_TO": "g000um0002", "TYPE": "Position", "POSITION": 3, "MODIF_ID": "g000um0005" },
+                {
+                  "BELONGS_TO": "g000um0002",
+                  "TYPE": "Nearby",
+                  "NEAR_MODIF": "g000um0001",
+                  "RADIUS": 4,
+                  "HOSTILE": true,
+                  "MODIF_ID": "g000um0005"
+                },
+                { "BELONGS_TO": "g000um0002", "TYPE": "Pick", "MODIF_ID": "g000um0005" }
+              ]
+            }
+            """);
         ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"));
 
         GlobalDatabase db = GlobalDatabaseLoader.Load(sb.GetPath("Data.galleandata"));

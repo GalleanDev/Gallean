@@ -590,7 +590,21 @@ public sealed class VisualTests
         await using (FileStream stream = File.Create(sb.GetPath(Path.Combine("saves", "save-4.json.gz"))))
         await using (GZipStream compressStream = new(stream, CompressionLevel.Optimal))
         {
-            compressStream.Write("""{"formatVersion":34,"metadata":{"name":"Old campaign","type":"Manual","scenarioId":"S137SC0000","scenarioName":"Conquest of Thelena","turnNumber":21,"savedAt":"2026-02-20T21:45:00+00:00","savedBy":"0.0.9+1c2b3a4d5e6f"},"worldState":{}}"""u8);
+            compressStream.Write("""
+                {
+                  "formatVersion": 34,
+                  "metadata": {
+                    "name": "Old campaign",
+                    "type": "Manual",
+                    "scenarioId": "S137SC0000",
+                    "scenarioName": "Conquest of Thelena",
+                    "turnNumber": 21,
+                    "savedAt": "2026-02-20T21:45:00+00:00",
+                    "savedBy": "0.0.9+1c2b3a4d5e6f"
+                  },
+                  "worldState": {}
+                }
+                """u8);
         }
 
         (GameViewModel gameViewModel, GameView window) = Initialize(sb, BaseWidth, BaseHeight);

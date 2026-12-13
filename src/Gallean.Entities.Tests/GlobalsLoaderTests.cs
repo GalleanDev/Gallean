@@ -36,7 +36,14 @@ public sealed class GlobalsLoaderTests
         sb.CreateDirectory("Data/Mods/nevendaar");
         sb.WriteTextFile(
             "Data/Mods/nevendaar/Globals.json",
-            """{"MarketExchangeRates":[{"PlayerResource":"Gold","PlayerAmount":75,"MarketResource":"Yellow","MarketAmount":25},{"PlayerResource":"White","PlayerAmount":25,"MarketResource":"Gold","MarketAmount":30}]}""");
+            """
+            {
+              "MarketExchangeRates": [
+                { "PlayerResource": "Gold", "PlayerAmount": 75, "MarketResource": "Yellow", "MarketAmount": 25 },
+                { "PlayerResource": "White", "PlayerAmount": 25, "MarketResource": "Gold", "MarketAmount": 30 }
+              ]
+            }
+            """);
         ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"));
 
         Db.Globals globals = GlobalsLoader.Load(sb.GetPath("Data.galleandata"), new Db.ModId("nevendaar"));
@@ -53,7 +60,14 @@ public sealed class GlobalsLoaderTests
         using Sandbox sb = Sandbox.Create();
 
         sb.CreateDirectory("Data/Mods/nevendaar");
-        sb.WriteTextFile("Data/Mods/nevendaar/Globals.json", """{"LeaderUpgradeLimit":{"Modifiers":["g200um0001","g200um0004"],"MinLevels":[1,20]}}""");
+        sb.WriteTextFile("Data/Mods/nevendaar/Globals.json", """
+            {
+              "LeaderUpgradeLimit": {
+                "Modifiers": ["g200um0001", "g200um0004"],
+                "MinLevels": [1, 20]
+              }
+            }
+            """);
         ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"));
 
         Db.Globals globals = GlobalsLoader.Load(sb.GetPath("Data.galleandata"), new Db.ModId("nevendaar"));
