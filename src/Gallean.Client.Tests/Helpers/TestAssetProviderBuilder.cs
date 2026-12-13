@@ -48,7 +48,7 @@ internal sealed class TestAssetProviderBuilder
 
         SKImage snapshot = surface.Snapshot();
         SKImage image = snapshot.ToRasterImage(ensurePixelData: true);
-        Sprite sprite = new(new AssetSpriteMetadata(width, height, width, height, offsetX, offsetY, Additive: false), image, Normal: null, Depth: null, Albedo: null, Lights: []);
+        Sprite sprite = new(new AssetSpriteMetadata(width, height, width, height, offsetX, offsetY, Additive: false), image, Normal: null, Depth: null, Albedo: null, ColorTable: null, Lights: []);
         cleanup.Add(sprite.Image);
 
         return sprite;

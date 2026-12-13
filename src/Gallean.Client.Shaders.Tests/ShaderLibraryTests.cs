@@ -19,6 +19,7 @@ public sealed class ShaderLibraryTests
             new ShaderKey("BattleSnow", "BattleSnow.sksl"),
             new ShaderKey("BattleUnit", "BattleUnit.sksl"),
             new ShaderKey("BattleWorldTransition", "BattleWorldTransition.sksl"),
+            new ShaderKey("ColorTable", "ColorTable.sksl"),
             new ShaderKey("GalleanLogo", "GalleanLogo.sksl"),
             new ShaderKey("MainMenuBackground", "MainMenuBackground.sksl"),
             new ShaderKey("PlateLight", "PlateLight.sksl"),
@@ -318,5 +319,48 @@ public sealed class ShaderLibraryTests
         byte[] pixel = pixmap.GetPixelSpan().Slice(((4 * 8) + 4) * 4, 4).ToArray();
 
         Assert.That(pixel, Is.EqualTo(new byte[] { 52, 185, 135, 235 }));
+    }
+
+    [Test]
+    public void ColorTableTest()
+    {
+        ColorTableShaderProgram program = new();
+
+        byte[] corners =
+        [
+            10, 20, 30, 255, 40, 50, 60, 255, 70, 80, 90, 255, 100, 110, 120, 255,
+            130, 140, 150, 255, 160, 170, 180, 255, 190, 200, 210, 255, 220, 230, 240, 255
+        ];
+
+        using SKImage tableImage = SKImage.FromPixelCopy(new SKImageInfo(4, 2, SKColorType.Rgba8888, SKAlphaType.Premul), corners);
+        using SKShader table = tableImage.ToShader(SKShaderTileMode.Clamp, SKShaderTileMode.Clamp, new SKSamplingOptions(SKFilterMode.Linear));
+        using SKSurface surface = SKSurface.Create(new SKImageInfo(4, 1, SKColorType.Rgba8888, SKAlphaType.Premul));
+
+        SKColor[] colors = [new SKColor(255, 0, 0), new SKColor(0, 255, 255), new SKColor(255, 0, 0, 128), new SKColor(128, 128, 128)];
+
+        for (int index = 0; index < colors.Length; index++)
+        {
+            using SKShader source = SKShader.CreateColor(colors[index]);
+            using ColorTableShaderProgram.Editor editor = program.Edit();
+
+            editor.SetSource(source);
+            editor.SetTable(table);
+            editor.SetSize(2.0f);
+
+            using SKShader shader = editor.Build();
+            using SKPaint paint = new() { Shader = shader, BlendMode = SKBlendMode.Src };
+
+            surface.Canvas.DrawRect(SKRect.Create(index, 0, 1, 1), paint);
+        }
+
+        using SKPixmap pixmap = surface.PeekPixels();
+
+        Assert.That(pixmap.GetPixelSpan().ToArray(), Is.EqualTo(new byte[]
+        {
+            70, 80, 90, 255,
+            160, 170, 180, 255,
+            35, 40, 45, 128,
+            115, 125, 135, 255
+        }));
     }
 }

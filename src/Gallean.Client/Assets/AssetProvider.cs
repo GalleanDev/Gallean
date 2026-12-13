@@ -72,7 +72,7 @@ internal sealed partial class AssetProvider : IAssetProvider, IDisposable
             return null;
         }
 
-        return CreateSprite(frame, normalLayer: null, depthLayer: null, albedoLayer: null, lights: []);
+        return CreateSprite(frame, normalLayer: null, depthLayer: null, albedoLayer: null, colorTable: null, lights: []);
     }
 
     public AssetSoundMetadata? GetOptionalSoundMetadata(AssetSoundKey key)
@@ -180,10 +180,11 @@ internal sealed partial class AssetProvider : IAssetProvider, IDisposable
         AssetSpriteLayer<SKImage>? normalLayer = assetSource.TryGetSpriteLayer(spriteKey, AssetSpriteLayerType.Normal);
         AssetSpriteLayer<SKImage>? depthLayer = assetSource.TryGetSpriteLayer(spriteKey, AssetSpriteLayerType.Depth);
         AssetSpriteLayer<SKImage>? albedoLayer = assetSource.TryGetSpriteLayer(spriteKey, AssetSpriteLayerType.Albedo);
+        AssetColorTable<SKImage>? colorTable = assetSource.TryGetSpriteColorTable(spriteKey);
 
         IReadOnlyList<IReadOnlyList<SpriteLight>> lights = SpriteLightBuilder.Build([sprite]);
 
-        return CreateSprite(sprite, normalLayer, depthLayer, albedoLayer, lights[0]);
+        return CreateSprite(sprite, normalLayer, depthLayer, albedoLayer, colorTable, lights[0]);
     }
 
     private Animation? LoadAnimation(AssetKey key)
@@ -205,6 +206,7 @@ internal sealed partial class AssetProvider : IAssetProvider, IDisposable
         IReadOnlyList<AssetSpriteLayer<SKImage>>? normalLayers = assetSource.TryGetAnimationLayer(animationKey, AssetSpriteLayerType.Normal);
         IReadOnlyList<AssetSpriteLayer<SKImage>>? depthLayers = assetSource.TryGetAnimationLayer(animationKey, AssetSpriteLayerType.Depth);
         IReadOnlyList<AssetSpriteLayer<SKImage>>? albedoLayers = assetSource.TryGetAnimationLayer(animationKey, AssetSpriteLayerType.Albedo);
+        AssetColorTable<SKImage>? colorTable = assetSource.TryGetAnimationColorTable(animationKey);
         IReadOnlyList<IReadOnlyList<SpriteLight>> lights = SpriteLightBuilder.Build(animation.Frames);
 
         List<Sprite> sprites = [with(animation.Frames.Count)];
@@ -216,6 +218,7 @@ internal sealed partial class AssetProvider : IAssetProvider, IDisposable
                 normalLayers?[index],
                 depthLayers?[index],
                 albedoLayers?[index],
+                colorTable,
                 lights[index]);
 
             sprites.Add(sprite);
@@ -321,6 +324,11 @@ internal sealed partial class AssetProvider : IAssetProvider, IDisposable
             images.Add(sprite.Albedo);
         }
 
+        if (sprite.ColorTable is not null)
+        {
+            images.Add(sprite.ColorTable);
+        }
+
         return images;
     }
 
@@ -343,6 +351,7 @@ internal sealed partial class AssetProvider : IAssetProvider, IDisposable
         AssetSpriteLayer<SKImage>? normalLayer,
         AssetSpriteLayer<SKImage>? depthLayer,
         AssetSpriteLayer<SKImage>? albedoLayer,
+        AssetColorTable<SKImage>? colorTable,
         IReadOnlyList<SpriteLight> lights)
     {
         return new Sprite(
@@ -351,6 +360,7 @@ internal sealed partial class AssetProvider : IAssetProvider, IDisposable
             normalLayer?.Pixels,
             depthLayer?.Pixels,
             albedoLayer?.Pixels,
+            colorTable?.Pixels,
             lights);
     }
 }

@@ -22,6 +22,11 @@ public sealed class PackBuilderTests
         {
             return new AssetSpriteLayer(pixelWidth, pixelHeight, data);
         }
+
+        public AssetColorTable DecodeColorTable(int size, ReadOnlyMemory<byte> data)
+        {
+            return new AssetColorTable(size, data);
+        }
     }
 
     private sealed class MagickDecoder : IAssetDecoder<ReadOnlyMemory<byte>>, IStaticInstance<MagickDecoder>
@@ -34,6 +39,11 @@ public sealed class PackBuilderTests
         public AssetSpriteLayer DecodeLayer(AssetSpriteMetadata frame, int pixelWidth, int pixelHeight, ReadOnlyMemory<byte> data)
         {
             return new AssetSpriteLayer(pixelWidth, pixelHeight, DecodePixels(data));
+        }
+
+        public AssetColorTable DecodeColorTable(int size, ReadOnlyMemory<byte> data)
+        {
+            return new AssetColorTable(size, DecodePixels(data));
         }
     }
 

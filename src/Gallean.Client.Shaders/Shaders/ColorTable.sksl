@@ -1,0 +1,21 @@
+uniform shader source;
+uniform shader table;
+uniform float size;
+
+half4 main(float2 coord) {
+    half4 sourceSample = source.eval(coord);
+    float sourceAlpha = float(sourceSample.a);
+
+    if (sourceAlpha <= 0.0) {
+        return sourceSample;
+    }
+
+    float3 scaled = clamp(float3(sourceSample.rgb) / sourceAlpha, 0.0, 1.0) * (size - 1.0);
+    float slice = min(floor(scaled.r), size - 2.0);
+    float2 cell = float2(0.5 + scaled.b, 0.5 + scaled.g);
+    float3 low = float3(table.eval(cell + float2(slice * size, 0.0)).rgb);
+    float3 high = float3(table.eval(cell + float2((slice + 1.0) * size, 0.0)).rgb);
+    float3 color = mix(low, high, scaled.r - slice);
+
+    return half4(half3(color * sourceAlpha), sourceSample.a);
+}

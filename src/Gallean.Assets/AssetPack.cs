@@ -43,6 +43,11 @@ public sealed partial class AssetPack : IDisposable
         return ReadBlob(layer.Offset, layer.Length);
     }
 
+    public ReadOnlyMemory<byte> ReadColorTable(AssetManifestColorTable colorTable)
+    {
+        return ReadBlob(colorTable.Offset, colorTable.Length);
+    }
+
     public AssetStream OpenSprite(AssetManifestSprite sprite)
     {
         return OpenBlob(sprite.Offset, sprite.Length);

@@ -18,6 +18,11 @@ public sealed class AssetPackTests
         {
             return new AssetSpriteLayer(pixelWidth, pixelHeight, data);
         }
+
+        public AssetColorTable DecodeColorTable(int size, ReadOnlyMemory<byte> data)
+        {
+            return new AssetColorTable(size, data);
+        }
     }
 
     private sealed class CountingDecoder : IAssetDecoder<int>
@@ -32,6 +37,11 @@ public sealed class AssetPackTests
         public AssetSpriteLayer<int> DecodeLayer(AssetSpriteMetadata frame, int pixelWidth, int pixelHeight, ReadOnlyMemory<byte> data)
         {
             return new AssetSpriteLayer<int>(pixelWidth, pixelHeight, count++);
+        }
+
+        public AssetColorTable<int> DecodeColorTable(int size, ReadOnlyMemory<byte> data)
+        {
+            return new AssetColorTable<int>(size, count++);
         }
     }
 
@@ -126,6 +136,44 @@ public sealed class AssetPackTests
         return rows;
     }
 
+    private static string FormatColorTable(AssetColorTable colorTable)
+    {
+        string bytes = string.Join(",", [.. colorTable.Pixels.Span]);
+
+        return $"{colorTable.Size} [{bytes}]";
+    }
+
+    private static string FormatDerived(AssetPack pack, string id, string? baseId, AssetManifestColorTable? colorTable)
+    {
+        if (colorTable is not null)
+        {
+            string bytes = string.Join(",", [.. pack.ReadColorTable(colorTable).Span]);
+
+            return $"{id} base {baseId} color table {colorTable.Size} [{bytes}]";
+        }
+        else
+        {
+            return $"{id} base {baseId}";
+        }
+    }
+
+    private static List<string> FormatDerived(AssetPack pack)
+    {
+        List<string> rows = [];
+
+        foreach (AssetManifestSprite sprite in pack.Manifest.Sprites)
+        {
+            rows.Add($"sprite {FormatDerived(pack, sprite.Id, sprite.BaseId, sprite.ColorTable)}");
+        }
+
+        foreach (AssetManifestAnimation animation in pack.Manifest.Animations)
+        {
+            rows.Add($"animation {FormatDerived(pack, animation.Id, animation.BaseId, animation.ColorTable)}");
+        }
+
+        return rows;
+    }
+
     private static byte[] ReadAll(AssetStream stream)
     {
         using Stream data = stream.Open();
@@ -138,6 +186,11 @@ public sealed class AssetPackTests
     private static AssetPack.Writer.EncodedImage MakeImage(int pixelWidth, int pixelHeight, byte[] data)
     {
         return new AssetPack.Writer.EncodedImage(pixelWidth, pixelHeight, data);
+    }
+
+    private static AssetPack.Writer.EncodedColorTable MakeColorTable(int size, byte[] data)
+    {
+        return new AssetPack.Writer.EncodedColorTable(size, data);
     }
 
     private static AssetPack.Writer.EncodedFrame MakeFrame(AssetSpriteMetadata metadata, AssetPack.Writer.EncodedImage image)
@@ -916,5 +969,117 @@ public sealed class AssetPackTests
         Assert.That(source.TryGetAnimationMetadata(modAddedKey), Is.EqualTo(new AssetAnimationMetadata(1, 10, 12, 0, 0, null, null)));
         Assert.That(ReadAll(Assert.NotNull(source.TryGetStream(modVoice))), Is.EqualTo(new byte[] { 8, 8 }));
         Assert.That(ReadAll(Assert.NotNull(source.TryGetStream(modVoice with { Language = Language.German }))), Is.EqualTo(new byte[] { 8, 8 }));
+    }
+
+    [Test]
+    public void DerivedRoundTripTest()
+    {
+        using Sandbox sb = Sandbox.Create();
+
+        AssetSpriteMetadata metadata = new(10, 12, PixelWidth: 0, PixelHeight: 0, 0, 0, Additive: false);
+
+        using (AssetPack.Writer writer = AssetPack.Writer.Create(sb.GetPath("test.galleanpack"), sparse: true, new DateTimeOffset(2026, 1, 2, 3, 4, 5, TimeSpan.Zero), "0.1.0+2d40300"))
+        {
+            writer.AddSprite("unit-face/g000uu7561#mns", MakeFrame(metadata, MakeImage(10, 12, [1])), []);
+            writer.AddDerivedSprite("unit-face/g000uu7562#mns", "unit-face/g000uu0007", colorTable: null);
+            writer.AddDerivedSprite("unit-face/g000uu7563#mns", "unit-face/g000uu0007", MakeColorTable(2, [2, 3]));
+            writer.AddDerivedAnimation("battle-unit/g000uu7562/idle/attacker#mns", "battle-unit/g000uu0007/idle/attacker", colorTable: null);
+            writer.AddDerivedAnimation("battle-unit/g000uu7563/idle/attacker#mns", "battle-unit/g000uu0007/idle/attacker", MakeColorTable(3, [4, 5, 6]));
+
+            writer.Complete();
+        }
+
+        using AssetPack pack = AssetPack.Read(sb.GetPath("test.galleanpack"));
+
+        Assert.That(FormatDerived(pack), Is.EqualTo([
+            "sprite unit-face/g000uu7561#mns base ",
+            "sprite unit-face/g000uu7562#mns base unit-face/g000uu0007",
+            "sprite unit-face/g000uu7563#mns base unit-face/g000uu0007 color table 2 [2,3]",
+            "animation battle-unit/g000uu7562/idle/attacker#mns base battle-unit/g000uu0007/idle/attacker",
+            "animation battle-unit/g000uu7563/idle/attacker#mns base battle-unit/g000uu0007/idle/attacker color table 3 [4,5,6]"
+        ]));
+    }
+
+    [Test]
+    public void DerivedTest()
+    {
+        using Sandbox sb = Sandbox.Create();
+
+        AssetAnimationKey baseKey = new AssetAnimationKey.BattleUnit(new UnitDefinitionId("g000uu0007"), AssetAnimationKey.BattleUnitPose.Idle, BattleSide.Attacker) { ModId = null };
+        AssetAnimationKey copyKey = new AssetAnimationKey.BattleUnit(new UnitDefinitionId("g000uu7561"), AssetAnimationKey.BattleUnitPose.Idle, BattleSide.Attacker) { ModId = new ModId("mns") };
+        AssetAnimationKey recolorKey = new AssetAnimationKey.BattleUnit(new UnitDefinitionId("g000uu7562"), AssetAnimationKey.BattleUnitPose.Idle, BattleSide.Attacker) { ModId = new ModId("mns") };
+        AssetAnimationKey sameIdKey = new AssetAnimationKey.BattleUnit(new UnitDefinitionId("g000uu0007"), AssetAnimationKey.BattleUnitPose.Idle, BattleSide.Attacker) { ModId = new ModId("mns") };
+        AssetAnimationKey danglingKey = new AssetAnimationKey.BattleUnit(new UnitDefinitionId("g000uu7563"), AssetAnimationKey.BattleUnitPose.Idle, BattleSide.Attacker) { ModId = new ModId("mns") };
+        AssetAnimationKey chainedKey = new AssetAnimationKey.BattleUnit(new UnitDefinitionId("g000uu7564"), AssetAnimationKey.BattleUnitPose.Idle, BattleSide.Attacker) { ModId = new ModId("mns") };
+        AssetSpriteKey faceKey = new AssetSpriteKey.UnitFace(new UnitDefinitionId("g000uu7562")) { ModId = new ModId("mns") };
+        AssetSpriteMetadata metadata = new(10, 12, PixelWidth: 0, PixelHeight: 0, 0, 0, Additive: false);
+
+        using (AssetPack.Writer writer = AssetPack.Writer.Create(sb.GetPath("base.galleanpack"), sparse: false, new DateTimeOffset(2026, 1, 2, 3, 4, 5, TimeSpan.Zero), "0.1.0+2d40300"))
+        {
+            writer.AddAnimation(
+                "battle-unit/g000uu0007/idle/attacker",
+                new AssetAnimationMetadata(1, 10, 12, 3, 4, null, null),
+                [
+                    new AssetPack.Writer.EncodedFrame(metadata, MakeImage(10, 12, [1]), [
+                        new AssetPack.Writer.EncodedSpriteLayer(AssetSpriteLayerType.Normal, MakeImage(10, 12, [2]))
+                    ])
+                ],
+                []);
+
+            writer.AddSprite(
+                "unit-face/g000uu0007",
+                new AssetPack.Writer.EncodedFrame(metadata, MakeImage(10, 12, [3]), [
+                    new AssetPack.Writer.EncodedSpriteLayer(AssetSpriteLayerType.Normal, MakeImage(10, 12, [4]))
+                ]),
+                []);
+
+            writer.Complete();
+        }
+
+        using (AssetPack.Writer writer = AssetPack.Writer.Create(sb.GetPath("mod.galleanpack"), sparse: true, new DateTimeOffset(2026, 1, 2, 3, 4, 5, TimeSpan.Zero), "0.1.0+2d40300"))
+        {
+            writer.AddDerivedAnimation("battle-unit/g000uu7561/idle/attacker#mns", "battle-unit/g000uu0007/idle/attacker", colorTable: null);
+            writer.AddDerivedAnimation("battle-unit/g000uu7562/idle/attacker#mns", "battle-unit/g000uu0007/idle/attacker", MakeColorTable(2, [5]));
+            writer.AddDerivedAnimation("battle-unit/g000uu0007/idle/attacker#mns", "battle-unit/g000uu0007/idle/attacker", MakeColorTable(2, [6]));
+            writer.AddDerivedAnimation("battle-unit/g000uu7563/idle/attacker#mns", "battle-unit/g000uu9999/idle/attacker", MakeColorTable(2, [7]));
+            writer.AddDerivedAnimation("battle-unit/g000uu7564/idle/attacker#mns", "battle-unit/g000uu7561/idle/attacker#mns", colorTable: null);
+            writer.AddDerivedSprite("unit-face/g000uu7562#mns", "unit-face/g000uu0007", MakeColorTable(3, [8]));
+
+            writer.Complete();
+        }
+
+        using AssetPackSource<ReadOnlyMemory<byte>> source = new(
+            [AssetPack.Read(sb.GetPath("base.galleanpack")), AssetPack.Read(sb.GetPath("mod.galleanpack"))],
+            NullDecoder.Instance);
+
+        AssetAnimation copy = Assert.NotNull(source.TryGetAnimation(copyKey));
+        AssetAnimation recolor = Assert.NotNull(source.TryGetAnimation(recolorKey));
+        AssetAnimation sameId = Assert.NotNull(source.TryGetAnimation(sameIdKey));
+        AssetSprite frame = Assert.NotNull(source.TryGetAnimationFrame(recolorKey, 0));
+        IReadOnlyList<AssetSpriteLayer> layers = Assert.NotNull(source.TryGetAnimationLayer(recolorKey, AssetSpriteLayerType.Normal));
+        AssetColorTable recolorTable = Assert.NotNull(source.TryGetAnimationColorTable(recolorKey));
+        AssetColorTable sameIdTable = Assert.NotNull(source.TryGetAnimationColorTable(sameIdKey));
+        AssetSprite face = Assert.NotNull(source.TryGetSprite(faceKey));
+        AssetSpriteLayer faceLayer = Assert.NotNull(source.TryGetSpriteLayer(faceKey, AssetSpriteLayerType.Normal));
+        AssetColorTable faceTable = Assert.NotNull(source.TryGetSpriteColorTable(faceKey));
+
+        Assert.That(FormatSprite(copy.Frames[0]), Is.EqualTo("10x12 px 10x12 @0,0 - [1]"));
+        Assert.That(source.TryGetAnimationColorTable(copyKey), Is.Null);
+        Assert.That(FormatSprite(recolor.Frames[0]), Is.EqualTo("10x12 px 10x12 @0,0 - [1]"));
+        Assert.That(FormatSprite(frame), Is.EqualTo("10x12 px 10x12 @0,0 - [1]"));
+        Assert.That(source.TryGetAnimationMetadata(recolorKey), Is.EqualTo(new AssetAnimationMetadata(1, 10, 12, 3, 4, null, null)));
+        Assert.That(FormatSpriteLayer(layers[0]), Is.EqualTo("px 10x12 [2]"));
+        Assert.That(FormatColorTable(recolorTable), Is.EqualTo("2 [5]"));
+        Assert.That(FormatSprite(sameId.Frames[0]), Is.EqualTo("10x12 px 10x12 @0,0 - [1]"));
+        Assert.That(FormatColorTable(sameIdTable), Is.EqualTo("2 [6]"));
+        Assert.That(source.TryGetAnimationColorTable(baseKey), Is.Null);
+        Assert.That(source.TryGetAnimation(danglingKey), Is.Null);
+        Assert.That(source.TryGetAnimationMetadata(danglingKey), Is.Null);
+        Assert.That(source.TryGetAnimation(chainedKey), Is.Null);
+        Assert.That(FormatSprite(face), Is.EqualTo("10x12 px 10x12 @0,0 - [3]"));
+        Assert.That(source.TryGetSpriteMetadata(faceKey), Is.EqualTo(new AssetSpriteMetadata(10, 12, 10, 12, 0, 0, Additive: false)));
+        Assert.That(FormatSpriteLayer(faceLayer), Is.EqualTo("px 10x12 [4]"));
+        Assert.That(FormatColorTable(faceTable), Is.EqualTo("3 [8]"));
+        Assert.That(ReadAll(Assert.NotNull(source.TryGetStream(faceKey))), Is.EqualTo(new byte[] { 3 }));
     }
 }

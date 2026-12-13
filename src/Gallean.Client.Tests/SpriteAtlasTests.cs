@@ -13,7 +13,7 @@ public sealed class SpriteAtlasTests
         SKImage snapshot = surface.Snapshot();
         SKImage image = snapshot.ToRasterImage(ensurePixelData: true);
 
-        return new Sprite(new AssetSpriteMetadata(width, height, width, height, 0, 0, Additive: false), image, Normal: null, Depth: null, Albedo: null, Lights: []);
+        return new Sprite(new AssetSpriteMetadata(width, height, width, height, 0, 0, Additive: false), image, Normal: null, Depth: null, Albedo: null, ColorTable: null, Lights: []);
     }
 
     private static IReadOnlyList<SKColor> ReadColors(SKSurface surface, IReadOnlyList<SKPointI> points)

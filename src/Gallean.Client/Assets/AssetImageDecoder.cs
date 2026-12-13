@@ -31,6 +31,11 @@ internal sealed class AssetImageDecoder : IAssetDecoder<SKImage>
         return new AssetSpriteLayer<SKImage>(decodedWidth, decodedHeight, DecodeImage(data, decodedWidth, decodedHeight, premultiply: true));
     }
 
+    public AssetColorTable<SKImage> DecodeColorTable(int size, ReadOnlyMemory<byte> data)
+    {
+        return new AssetColorTable<SKImage>(size, DecodeImage(data, size * size, size, premultiply: true));
+    }
+
     private int LimitPixelScale(int pixels, int pixelScale)
     {
         int limit = maxPixelScale;

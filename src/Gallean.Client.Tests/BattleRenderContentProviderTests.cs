@@ -34,6 +34,7 @@ public sealed class BattleRenderContentProviderTests
             normals,
             depth,
             albedo,
+            ColorTable: null,
             Lights: []);
 
         using TestAssetProvider assets = new TestAssetProviderBuilder()

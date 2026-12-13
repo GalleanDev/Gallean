@@ -1208,7 +1208,7 @@ internal sealed partial class BattleRenderer
 
             using SKShader cover = MakeFluidCover(content, state, assets, sprite.Image, bounds, foot, loopTime);
 
-            DrawUnitImage(canvas, content, default, sprite.Image, normal, bounds, opacity, highlight: null, TimeSpan.Zero, cover);
+            DrawUnitImage(canvas, content, default, sprite.Image, normal, sprite.ColorTable, bounds, opacity, highlight: null, TimeSpan.Zero, cover);
         }
         else
         {
@@ -1323,10 +1323,15 @@ internal sealed partial class BattleRenderer
         SKShader cover)
     {
         SKImage? normal = sprite.Normal;
+        SKImage? colorTable = sprite.ColorTable;
 
         if (normal is not null)
         {
-            DrawUnitImage(canvas, content, motion, sprite.Image, normal, bounds, frame.Opacity, frame.Highlight, idleTime, cover);
+            DrawUnitImage(canvas, content, motion, sprite.Image, normal, colorTable, bounds, frame.Opacity, frame.Highlight, idleTime, cover);
+        }
+        else if (colorTable is not null)
+        {
+            DrawColorTableImage(canvas, content, sprite.Image, colorTable, bounds, frame.Opacity);
         }
         else
         {
@@ -1380,6 +1385,26 @@ internal sealed partial class BattleRenderer
             using SKPaint paint = SkiaHelpers.MakeImagePaint();
             paint.Color = WithOpacity(paint.Color, opacity);
             canvas.DrawImage(image, destination, RenderSamplingOptions.Linear, paint);
+        }
+    }
+
+    private static void DrawColorTableImage(
+        SKCanvas canvas,
+        BattleRenderContent content,
+        SKImage image,
+        SKImage colorTable,
+        Rect bounds,
+        double opacity)
+    {
+        if (bounds is { Width: > 0, Height: > 0 })
+        {
+            SKRect destination = bounds.ToSKRect();
+            using SKShader shader = MakeUnitBodyShader(content, image, colorTable, destination);
+            using SKPaint paint = SkiaHelpers.MakeImagePaint();
+
+            paint.Shader = shader;
+            paint.Color = WithOpacity(paint.Color, opacity);
+            canvas.DrawRect(destination, paint);
         }
     }
 
@@ -1540,6 +1565,7 @@ internal sealed partial class BattleRenderer
         Vector motion,
         SKImage image,
         SKImage normal,
+        SKImage? colorTable,
         Rect bounds,
         double opacity,
         Color? highlight,
@@ -1549,7 +1575,7 @@ internal sealed partial class BattleRenderer
         if (bounds is { Width: > 0, Height: > 0 })
         {
             SKRect destination = bounds.ToSKRect();
-            using SKShader imageShader = MakeUnitImageShader(image, destination);
+            using SKShader imageShader = MakeUnitBodyShader(content, image, colorTable, destination);
             using SKShader normalShader = MakeUnitImageShader(normal, destination);
             using SKShader unit = BuildUnitShader(content, imageShader, normalShader, motion, highlight, highlightTime);
             using SKShader localCover = cover.WithLocalMatrix(SKMatrix.CreateTranslation(-(float)motion.X, -(float)motion.Y));
@@ -1589,6 +1615,26 @@ internal sealed partial class BattleRenderer
         editor.SetHighlightTime((float)highlightTime.TotalSeconds);
 
         return editor.Build();
+    }
+
+    private static SKShader MakeUnitBodyShader(BattleRenderContent content, SKImage image, SKImage? colorTable, SKRect destination)
+    {
+        if (colorTable is not null)
+        {
+            using SKShader source = MakeUnitImageShader(image, destination);
+            using SKShader table = colorTable.ToShader(SKShaderTileMode.Clamp, SKShaderTileMode.Clamp, RenderSamplingOptions.Linear);
+            using ColorTableShaderProgram.Editor editor = content.ColorTableShaderProgram.Edit();
+
+            editor.SetSource(source);
+            editor.SetTable(table);
+            editor.SetSize(colorTable.Height);
+
+            return editor.Build();
+        }
+        else
+        {
+            return MakeUnitImageShader(image, destination);
+        }
     }
 
     private static SKShader MakeUnitImageShader(SKImage image, SKRect destination)

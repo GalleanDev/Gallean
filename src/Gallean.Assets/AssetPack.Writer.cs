@@ -81,6 +81,28 @@ public sealed partial class AssetPack
             animations.Add(new AssetManifestAnimation(id, animationMetadata, manifestFrames, transforms));
         }
 
+        public void AddDerivedSprite(string id, string baseId, EncodedColorTable? colorTable)
+        {
+            AssetManifestSprite sprite = new(id, default, 0, 0, [], [])
+            {
+                BaseId = baseId,
+                ColorTable = WriteColorTable(colorTable)
+            };
+
+            sprites.Add(sprite);
+        }
+
+        public void AddDerivedAnimation(string id, string baseId, EncodedColorTable? colorTable)
+        {
+            AssetManifestAnimation animation = new(id, default, [], [])
+            {
+                BaseId = baseId,
+                ColorTable = WriteColorTable(colorTable)
+            };
+
+            animations.Add(animation);
+        }
+
         public void AddSound(string id, AssetSound sound)
         {
             using Stream data = sound.Data.Open();
@@ -111,6 +133,20 @@ public sealed partial class AssetPack
             }
 
             return layers;
+        }
+
+        private AssetManifestColorTable? WriteColorTable(EncodedColorTable? colorTable)
+        {
+            if (colorTable is not null)
+            {
+                (long Offset, int Length) location = WriteBlob(colorTable.Data);
+
+                return new AssetManifestColorTable(colorTable.Size, location.Offset, location.Length);
+            }
+            else
+            {
+                return null;
+            }
         }
 
         private (long Offset, int Length) WriteImage(string id, AssetSpriteMetadata metadata, EncodedImage image)

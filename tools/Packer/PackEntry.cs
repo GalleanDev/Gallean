@@ -11,9 +11,37 @@ internal closed partial record PackEntry(string Id)
             yield return entry;
         }
 
+        foreach (AssetManifestSprite sprite in pack.Manifest.Sprites)
+        {
+            if (sprite.BaseId is not null)
+            {
+                yield return new DerivedSpriteEntry(sprite, sprite.BaseId);
+            }
+        }
+
+        foreach (AssetManifestAnimation animation in pack.Manifest.Animations)
+        {
+            if (animation.BaseId is not null)
+            {
+                yield return new DerivedAnimationEntry(animation, animation.BaseId);
+            }
+        }
+
         foreach (AssetManifestSound sound in pack.Manifest.Sounds)
         {
             yield return new SoundEntry(sound);
+        }
+    }
+
+    private static AssetPack.Writer.EncodedColorTable? ReadColorTable(AssetPack pack, AssetManifestColorTable? colorTable)
+    {
+        if (colorTable is not null)
+        {
+            return new AssetPack.Writer.EncodedColorTable(colorTable.Size, pack.ReadColorTable(colorTable));
+        }
+        else
+        {
+            return null;
         }
     }
 }

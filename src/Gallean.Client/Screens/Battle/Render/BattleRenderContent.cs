@@ -3,6 +3,7 @@ namespace Gallean.Client;
 internal sealed record BattleRenderContent(
     BattleGround Ground,
     BattleUnitShaderProgram UnitShaderProgram,
+    ColorTableShaderProgram ColorTableShaderProgram,
     BattleBackgroundShaderProgram BackgroundShaderProgram,
     IReadOnlyList<BattleFluidShaderProgram> FluidShaderPrograms,
     BattleFluidCoverShaderProgram FluidCoverShaderProgram,

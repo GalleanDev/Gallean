@@ -8,4 +8,5 @@ internal sealed record Sprite(
     SKImage? Normal,
     SKImage? Depth,
     SKImage? Albedo,
+    SKImage? ColorTable,
     IReadOnlyList<SpriteLight> Lights);

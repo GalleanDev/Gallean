@@ -19,12 +19,18 @@ internal closed partial record PackImageEntry(string Id, IReadOnlyList<AssetTran
     {
         foreach (AssetManifestSprite sprite in pack.Manifest.Sprites)
         {
-            yield return new SpriteEntry(sprite);
+            if (sprite.BaseId is null)
+            {
+                yield return new SpriteEntry(sprite);
+            }
         }
 
         foreach (AssetManifestAnimation animation in pack.Manifest.Animations)
         {
-            yield return new AnimationEntry(animation);
+            if (animation.BaseId is null)
+            {
+                yield return new AnimationEntry(animation);
+            }
         }
     }
 

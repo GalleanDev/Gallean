@@ -99,6 +99,11 @@ public sealed class GameAssetSource : IAssetSource<ReadOnlyMemory<byte>>, IGameA
         return null;
     }
 
+    public AssetColorTable? TryGetSpriteColorTable(AssetSpriteKey key)
+    {
+        return null;
+    }
+
     public AssetAnimation? TryGetAnimation(AssetAnimationKey key)
     {
         return cache.GetOrAddAnimation(key, BuildAnimation);
@@ -131,6 +136,11 @@ public sealed class GameAssetSource : IAssetSource<ReadOnlyMemory<byte>>, IGameA
     }
 
     public IReadOnlyList<AssetSpriteLayer>? TryGetAnimationLayer(AssetAnimationKey key, AssetSpriteLayerType type)
+    {
+        return null;
+    }
+
+    public AssetColorTable? TryGetAnimationColorTable(AssetAnimationKey key)
     {
         return null;
     }
