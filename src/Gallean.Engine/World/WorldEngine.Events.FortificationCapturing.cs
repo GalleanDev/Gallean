@@ -63,6 +63,9 @@ internal partial class WorldEngine
             Map = updatedMap
         };
 
-        return UnitWorldModifierCalculator.UpdateUnitModifiers(updatedState, Context.Definitions);
+        updatedState = UnitWorldModifierCalculator.UpdateUnitModifiers(updatedState, Context.Definitions);
+        updatedState = UnitGroupModifierCalculator.UpdateUnitModifiers(updatedState, Context.Definitions);
+
+        return updatedState;
     }
 }

@@ -185,4 +185,53 @@ public sealed class BattleEngineGroupModifierTests
             .Place(far with { Modifiers = [UnitModifier.FromGroup(revenge.Id)] }, GridPosition.BackCenter, false)
             .Build()));
     }
+
+    [Test]
+    public void WorldModifierTest()
+    {
+        UnitDefinition attackerDefinition = TestHelpers.SimpleUnitDefinition("attacker", maxHitpoints: 100, initiative: 60, damage: 20);
+        UnitDefinition giantDefinition = TestHelpers.SimpleUnitDefinition("giant", maxHitpoints: 10, initiative: 40, damage: 5);
+        UnitDefinition guardDefinition = TestHelpers.SimpleUnitDefinition("guard", maxHitpoints: 100, initiative: 30, damage: 5);
+
+        UnitModifierDefinition shield = TestHelpers.SimpleModifier("shield") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(10, 0, 0) }
+        };
+        UnitModifierDefinition frontLine = TestHelpers.SimpleModifier("frontLine") with { GroupModifiers = [new UnitGroupModifier(UnitGroupModifierType.All, shield.Id, false)] };
+
+        BattleUnit attacker = TestHelpers.SimpleBattleUnit(new BattleUnitId(0), null, attackerDefinition.Id, BattleSide.Attacker, hitpoints: 100);
+        BattleUnit giant = new(new BattleUnitId(1), null, giantDefinition.Id, BattleSide.Defender, 10, 0, 0, 1, [UnitModifier.FromWorld(frontLine.Id)], [], null, [], null, false);
+        BattleUnit guard = TestHelpers.SimpleBattleUnit(new BattleUnitId(2), null, guardDefinition.Id, BattleSide.Defender, hitpoints: 100);
+
+        BattleEngine engine = new TestBattleEngineBuilder()
+            .WithDefinition(attackerDefinition)
+            .WithDefinition(giantDefinition)
+            .WithDefinition(guardDefinition)
+            .WithDefinition(shield)
+            .WithDefinition(frontLine)
+            .WithAttacker(attacker, GridPosition.FrontBottom)
+            .WithDefender(giant, GridPosition.FrontBottom)
+            .WithDefender(guard, GridPosition.FrontCenter)
+            .Build();
+
+        Assert.That(engine.State.DefenderGrid, Is.EqualTo(new UnitGrid<BattleUnit>.Builder()
+            .Place(giant with { Modifiers = [UnitModifier.FromWorld(frontLine.Id), UnitModifier.FromGroup(shield.Id)] }, GridPosition.FrontBottom, false)
+            .Place(guard with { Modifiers = [UnitModifier.FromGroup(shield.Id)] }, GridPosition.FrontCenter, false)
+            .Build()));
+
+        engine.CheckCommand(new BattleAttackCommand(attacker.Id, new BattleAttackUnitTarget(giant.Id)), [
+            new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(giant.Id), [new UnitAttackDefinitionId("attacker")]),
+            new BattleUnitAttackedEvent(attacker.Id, giant.Id, new UnitAttackDefinitionId("attacker")),
+            new BattleUnitAttackHitEvent(attacker.Id, giant.Id, new UnitAttackDefinitionId("attacker"), 18),
+            new BattleUnitDiedEvent(giant.Id),
+            new BattleUnitTurnEndingEvent(attacker.Id),
+            new BattleUnitTurnEndedEvent(attacker.Id),
+            new BattleUnitTurnStartedEvent(new BattleUnitTurn(guard.Id, BattleUnitTurnType.Normal))
+        ]);
+
+        Assert.That(engine.State.DefenderGrid, Is.EqualTo(new UnitGrid<BattleUnit>.Builder()
+            .Place(giant with { Hitpoints = 0 }, GridPosition.FrontBottom, false)
+            .Place(guard, GridPosition.FrontCenter, false)
+            .Build()));
+    }
 }

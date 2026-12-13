@@ -20,6 +20,9 @@ internal partial class WorldEngine
 
         WorldState updatedState = state with { Map = map };
 
-        return UnitWorldModifierCalculator.UpdateUnitModifiers(updatedState, Context.Definitions);
+        updatedState = UnitWorldModifierCalculator.UpdateUnitModifiers(updatedState, Context.Definitions);
+        updatedState = UnitGroupModifierCalculator.UpdateUnitModifiers(updatedState, Context.Definitions);
+
+        return updatedState;
     }
 }

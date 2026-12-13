@@ -55,6 +55,9 @@ internal partial class WorldEngine
             Players = state.Players.SetItem(owner.Id, owner with { FogOfWar = updatedFog })
         };
 
-        return UnitWorldModifierCalculator.UpdateUnitModifiers(state, Context.Definitions);
+        state = UnitWorldModifierCalculator.UpdateUnitModifiers(state, Context.Definitions);
+        state = UnitGroupModifierCalculator.UpdateUnitModifiers(state, Context.Definitions);
+
+        return state;
     }
 }

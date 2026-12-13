@@ -22,7 +22,10 @@ internal partial class WorldEngine
 
         state = WorldCommandHelpers.RemoveStack(state, ev.StackId, ev.Destroyer, ev.DestroyerPlayerId, Context.Globals);
 
-        return UnitWorldModifierCalculator.UpdateUnitModifiers(state, Context.Definitions);
+        state = UnitWorldModifierCalculator.UpdateUnitModifiers(state, Context.Definitions);
+        state = UnitGroupModifierCalculator.UpdateUnitModifiers(state, Context.Definitions);
+
+        return state;
     }
 
     private WorldTomb CreateTomb(WorldState state, WorldStack stack, WorldStackDestroyedEvent ev)

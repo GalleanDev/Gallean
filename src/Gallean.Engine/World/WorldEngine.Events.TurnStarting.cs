@@ -12,6 +12,7 @@ internal partial class WorldEngine
             WorldMap updatedMap = ExpansionCalculator.ExpandPlayerTerrain(state, ev.PlayerId, Context);
             state = state with { Map = updatedMap };
             state = UnitWorldModifierCalculator.UpdateUnitModifiers(state, Context.Definitions);
+            state = UnitGroupModifierCalculator.UpdateUnitModifiers(state, Context.Definitions);
         }
 
         WorldPlayer player = state.Players[ev.PlayerId];

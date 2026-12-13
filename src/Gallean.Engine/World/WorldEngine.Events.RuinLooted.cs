@@ -35,6 +35,7 @@ internal partial class WorldEngine
         };
 
         state = UnitWorldModifierCalculator.UpdateUnitModifiers(state, Context.Definitions);
+        state = UnitGroupModifierCalculator.UpdateUnitModifiers(state, Context.Definitions);
 
         return state;
     }

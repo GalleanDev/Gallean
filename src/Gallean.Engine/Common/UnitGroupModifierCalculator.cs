@@ -141,7 +141,7 @@ internal static class UnitGroupModifierCalculator
             UnitModifierSource.Attack => true,
             UnitModifierSource.WeakenSpell => true,
             UnitModifierSource.Group => false,
-            UnitModifierSource.World => false,
+            UnitModifierSource.World => true,
             UnitModifierSource.Chance => false,
             UnitModifierSource.Pick => false
         };
