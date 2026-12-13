@@ -18,6 +18,7 @@ internal sealed record WorldRenderContent(
     IReadOnlyList<WorldRenderContent.MountainCloudSprite> MountainClouds,
     IReadOnlyList<WorldRenderContent.StackSprite> Stacks,
     WorldRenderContent.FogLayer? Fog,
+    SKShader? MapGrid,
     WorldRenderContent.ReachLayer? Reach,
     IReadOnlyList<WorldRenderContent.HighlightLayer> Highlights,
     SKPath MapClip,

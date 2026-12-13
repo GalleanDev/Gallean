@@ -17,6 +17,7 @@ public sealed class WorldRenderComposerTests
             Animation: null,
             IsPlayingEvent: false,
             ReachHighlightEnabled: true,
+            MapGridEnabled: false,
             ObjectHighlightEnabled: false);
     }
 
@@ -1333,6 +1334,7 @@ public sealed class WorldRenderComposerTests
                     new MinimapState.Marker(new WorldPosition(1, 0), Theme.World.Race.HumanColor, MinimapState.MarkerType.Stack)
                 ]),
             Cursors: [],
+            MapGrid: false,
             Reach: null,
             Highlights: new HighlightOverlay([]),
             SelectedPath: null,
@@ -1428,6 +1430,7 @@ public sealed class WorldRenderComposerTests
                     new MinimapState.Marker(new WorldPosition(1, 0), Theme.World.Race.HumanColor, MinimapState.MarkerType.Stack)
                 ]),
             Cursors: [],
+            MapGrid: false,
             Reach: null,
             Highlights: new HighlightOverlay([]),
             SelectedPath: null,
@@ -1523,6 +1526,7 @@ public sealed class WorldRenderComposerTests
                     new MinimapState.Marker(new WorldPosition(1, 0), Theme.World.Race.HumanColor, MinimapState.MarkerType.Stack)
                 ]),
             Cursors: [],
+            MapGrid: false,
             Reach: null,
             Highlights: new HighlightOverlay([]),
             SelectedPath: null,
@@ -2205,6 +2209,7 @@ public sealed class WorldRenderComposerTests
                     new MinimapState.Marker(new WorldPosition(0, 0), Theme.World.Race.HumanColor, MinimapState.MarkerType.Stack)
                 ]),
             Cursors: [],
+            MapGrid: false,
             Reach: null,
             Highlights: new HighlightOverlay([]),
             SelectedPath: null,
@@ -2459,6 +2464,7 @@ public sealed class WorldRenderComposerTests
                 ],
                 []),
             Cursors: [],
+            MapGrid: false,
             Reach: null,
             Highlights: new HighlightOverlay([]),
             SelectedPath: null,
@@ -2520,6 +2526,7 @@ public sealed class WorldRenderComposerTests
                 ],
                 []),
             Cursors: [],
+            MapGrid: false,
             Reach: null,
             Highlights: new HighlightOverlay([]),
             SelectedPath: null,
@@ -2729,6 +2736,7 @@ public sealed class WorldRenderComposerTests
                     new MinimapState.Marker(new WorldPosition(0, 0), Theme.World.Race.HumanColor, MinimapState.MarkerType.Stack)
                 ]),
             Cursors: [],
+            MapGrid: false,
             Reach: null,
             Highlights: new HighlightOverlay([]),
             SelectedPath: null,
@@ -2785,6 +2793,7 @@ public sealed class WorldRenderComposerTests
                 [],
                 []),
             Cursors: [],
+            MapGrid: false,
             Reach: null,
             Highlights: new HighlightOverlay([]),
             SelectedPath: null,
@@ -5134,6 +5143,7 @@ public sealed class WorldRenderComposerTests
             Animation: null,
             IsPlayingEvent: false,
             ReachHighlightEnabled: true,
+            MapGridEnabled: false,
             ObjectHighlightEnabled: true);
 
         WorldRenderState renderState = new WorldRenderComposer(definitions, GameScenarioProvider.Empty, new TestMetadataProviderBuilder().Build()).Compose(request);
@@ -5256,6 +5266,7 @@ public sealed class WorldRenderComposerTests
             Animation: null,
             IsPlayingEvent: false,
             ReachHighlightEnabled: false,
+            MapGridEnabled: false,
             ObjectHighlightEnabled: true);
 
         WorldRenderState renderState = new WorldRenderComposer(definitions, GameScenarioProvider.Empty, new TestMetadataProviderBuilder().Build()).Compose(request);

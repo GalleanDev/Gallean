@@ -143,6 +143,7 @@ internal sealed partial class WorldRenderer
 
         DrawBackdrop(canvas, content, visible);
         DrawTerrain(canvas, content, frameIndex, loopTime, terrainExpansionTime, visible);
+        DrawMapGrid(canvas, content);
         DrawReach(canvas, content);
 
         foreach (ObjectiveMarker marker in state.ObjectiveMarkers)
@@ -567,6 +568,16 @@ internal sealed partial class WorldRenderer
         editor.SetPixelWidth(1.0f / zoom);
 
         return editor.Build();
+    }
+
+    private static void DrawMapGrid(SKCanvas canvas, WorldRenderContent content)
+    {
+        if (content.MapGrid is not null)
+        {
+            using SKPaint paint = new() { Shader = content.MapGrid };
+
+            canvas.DrawPath(content.MapClip, paint);
+        }
     }
 
     private static void DrawReach(SKCanvas canvas, WorldRenderContent content)

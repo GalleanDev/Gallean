@@ -31,6 +31,7 @@ public sealed class WorldScreenSnapshotWorkerTests
             Animation: null,
             IsPlayingEvent: false,
             ReachHighlightEnabled: true,
+            MapGridEnabled: false,
             ObjectHighlightEnabled: false);
     }
 

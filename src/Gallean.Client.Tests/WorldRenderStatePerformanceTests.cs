@@ -29,6 +29,7 @@ public sealed class WorldRenderStatePerformanceTests
             Animation: null,
             IsPlayingEvent: false,
             ReachHighlightEnabled: true,
+            MapGridEnabled: false,
             ObjectHighlightEnabled: false);
 
         PerformanceMeasurement measurement = PerformanceTestHelpers.Measure(() =>

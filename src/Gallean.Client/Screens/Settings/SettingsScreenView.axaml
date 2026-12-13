@@ -175,6 +175,10 @@
               <CheckBox IsChecked="{Binding LockCursor}">
                 <TextBlock Text="{local:Text 'Lock cursor to window'}" Classes="body" Foreground="{StaticResource PrimaryTextBrush}" />
               </CheckBox>
+
+              <CheckBox IsChecked="{Binding MapGrid}" ToolTip.Tip="{local:Text 'Show a grid over the map.'}">
+                <TextBlock Text="{local:Text 'Map grid'}" Classes="body" Foreground="{StaticResource PrimaryTextBrush}" />
+              </CheckBox>
             </StackPanel>
           </HeaderedContentControl>
 

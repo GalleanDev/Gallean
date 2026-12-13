@@ -111,7 +111,8 @@ internal sealed partial class GameViewModel : ObservableObject, IDisposable
                     Settings.AudioLanguage,
                     Settings.BattlePosition,
                     Settings.ReachHighlight,
-                    Settings.AllowPathBattles));
+                    Settings.AllowPathBattles,
+                    Settings.MapGrid));
             }
         }
     }
