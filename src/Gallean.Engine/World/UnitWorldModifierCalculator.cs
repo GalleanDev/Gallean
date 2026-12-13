@@ -97,21 +97,21 @@ internal static class UnitWorldModifierCalculator
     {
         return condition switch
         {
-            UnitWorldModifierCondition.Lord lord => Count(ownerId is not null && GetLordCategory(ownerId.Value, state, definitions) == lord.Category),
-            UnitWorldModifierCondition.Terrain terrain => Count(cell is not null && cell.Value.Terrain == terrain.Value),
+            UnitWorldModifierCondition.Lord data => Count(ownerId is not null && GetLordCategory(ownerId.Value, state, definitions) == data.Category),
+            UnitWorldModifierCondition.Terrain data => Count(cell is not null && cell.Value.Terrain == data.Value),
             UnitWorldModifierCondition.OwnTerrain => Count(cell is not null && ownerId is not null && cell.Value.Terrain == GetNativeTerrain(ownerId.Value, state)),
-            UnitWorldModifierCondition.Feature feature => Count(cell is not null && cell.Value.Feature == feature.Value),
+            UnitWorldModifierCondition.Feature data => Count(cell is not null && cell.Value.Feature == data.Value),
             UnitWorldModifierCondition.Fortification => Count(fortification is WorldCapital or WorldCity),
             UnitWorldModifierCondition.Ruin => Count(fortification is WorldRuin),
-            UnitWorldModifierCondition.Position value => Count(position == value.Value),
-            UnitWorldModifierCondition.Nearby nearby => CountNearbyModifiers(nearby, ownerId, footprint, state),
-            UnitWorldModifierCondition.NearbyRuin nearby => Count(HasNearbyRuin(nearby, fortification, footprint, state)),
-            UnitWorldModifierCondition.NearbyFortification nearby => Count(HasNearbyFortification(nearby, fortification, footprint, state)),
-            UnitWorldModifierCondition.NearbyResourceNode nearby => CountNearbyResourceNodes(nearby, footprint, state),
-            UnitWorldModifierCondition.EquipmentItem value => Count(HasEquipmentItem(equipment, value)),
-            UnitWorldModifierCondition.EquipmentOccupied value => Count(equipment[value.Slot] is not null),
-            UnitWorldModifierCondition.EquipmentEmpty value => Count(equipment[value.Slot] is null && CanUseEquipment(units, value.Slot, definitions)),
-            UnitWorldModifierCondition.Pick value => Count(GetIdNumber(unit.Id) % value.Count == value.Index)
+            UnitWorldModifierCondition.Position data => Count(position == data.Value),
+            UnitWorldModifierCondition.Nearby data => CountNearbyModifiers(data, ownerId, footprint, state),
+            UnitWorldModifierCondition.NearbyRuin data => Count(HasNearbyRuin(data, fortification, footprint, state)),
+            UnitWorldModifierCondition.NearbyFortification data => Count(HasNearbyFortification(data, fortification, footprint, state)),
+            UnitWorldModifierCondition.NearbyResourceNode data => CountNearbyResourceNodes(data, footprint, state),
+            UnitWorldModifierCondition.EquipmentItem data => Count(HasEquipmentItem(equipment, data)),
+            UnitWorldModifierCondition.EquipmentOccupied data => Count(equipment[data.Slot] is not null),
+            UnitWorldModifierCondition.EquipmentEmpty data => Count(equipment[data.Slot] is null && CanUseEquipment(units, data.Slot, definitions)),
+            UnitWorldModifierCondition.Pick data => Count(GetIdNumber(unit.Id) % data.Count == data.Index)
         };
 
         static int Count(bool value)
@@ -176,7 +176,7 @@ internal static class UnitWorldModifierCalculator
     }
 
     private static int CountNearbyModifiers(
-        UnitWorldModifierCondition.Nearby nearby,
+        UnitWorldModifierCondition.Nearby condition,
         WorldPlayerId? ownerId,
         WorldFootprint footprint,
         WorldState state)
@@ -188,9 +188,9 @@ internal static class UnitWorldModifierCalculator
         {
             WorldFootprint stackFootprint = GetFootprint(stack, plan);
 
-            if (IsNearby(nearby, ownerId, footprint, stack.OwnerId, stackFootprint, state))
+            if (IsNearby(condition, ownerId, footprint, stack.OwnerId, stackFootprint, state))
             {
-                count += CountModifiers(stack.Units, nearby.ModifierId);
+                count += CountModifiers(stack.Units, condition.ModifierId);
             }
         }
 
@@ -198,9 +198,9 @@ internal static class UnitWorldModifierCalculator
         {
             WorldPlayerId? fortificationOwnerId = FortificationCalculator.GetOwner(fortification);
 
-            if (IsNearby(nearby, ownerId, footprint, fortificationOwnerId, fortification.Footprint, state))
+            if (IsNearby(condition, ownerId, footprint, fortificationOwnerId, fortification.Footprint, state))
             {
-                count += CountModifiers(fortification.Garrison, nearby.ModifierId);
+                count += CountModifiers(fortification.Garrison, condition.ModifierId);
             }
         }
 
@@ -208,16 +208,16 @@ internal static class UnitWorldModifierCalculator
     }
 
     private static bool IsNearby(
-        UnitWorldModifierCondition.Nearby nearby,
+        UnitWorldModifierCondition.Nearby condition,
         WorldPlayerId? ownerId,
         WorldFootprint footprint,
         WorldPlayerId? otherOwnerId,
         WorldFootprint otherFootprint,
         WorldState state)
     {
-        if (GetDistance(footprint, otherFootprint) <= nearby.Radius)
+        if (GetDistance(footprint, otherFootprint) <= condition.Radius)
         {
-            return IsHostile() == nearby.IsHostile;
+            return IsHostile() == condition.IsHostile;
         }
         else
         {
@@ -226,19 +226,19 @@ internal static class UnitWorldModifierCalculator
 
         bool IsHostile()
         {
-            if (ownerId is null || otherOwnerId is null)
+            if (ownerId is not null && otherOwnerId is not null)
             {
-                return true;
+                return DiplomacyCalculator.IsHostile(state, ownerId.Value, otherOwnerId.Value);
             }
             else
             {
-                return DiplomacyCalculator.IsHostile(state, ownerId.Value, otherOwnerId.Value);
+                return true;
             }
         }
     }
 
     private static bool HasNearbyRuin(
-        UnitWorldModifierCondition.NearbyRuin nearby,
+        UnitWorldModifierCondition.NearbyRuin condition,
         WorldFortification? fortification,
         WorldFootprint footprint,
         WorldState state)
@@ -247,7 +247,7 @@ internal static class UnitWorldModifierCalculator
         {
             if (other is WorldRuin { LooterId: null } &&
                 (fortification is null || other.Id != fortification.Id) &&
-                GetDistance(footprint, other.Footprint) <= nearby.Radius)
+                GetDistance(footprint, other.Footprint) <= condition.Radius)
             {
                 return true;
             }
@@ -257,7 +257,7 @@ internal static class UnitWorldModifierCalculator
     }
 
     private static bool HasNearbyFortification(
-        UnitWorldModifierCondition.NearbyFortification nearby,
+        UnitWorldModifierCondition.NearbyFortification condition,
         WorldFortification? fortification,
         WorldFootprint footprint,
         WorldState state)
@@ -266,7 +266,7 @@ internal static class UnitWorldModifierCalculator
         {
             if (other is WorldCapital or WorldCity &&
                 (fortification is null || other.Id != fortification.Id) &&
-                GetDistance(footprint, other.Footprint) <= nearby.Radius)
+                GetDistance(footprint, other.Footprint) <= condition.Radius)
             {
                 return true;
             }
