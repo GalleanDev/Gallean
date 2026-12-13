@@ -1,3 +1,4 @@
+using System.Collections.Immutable;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Gallean.Engine;
@@ -121,14 +122,14 @@ internal sealed partial class MerchantTabViewModel : ManagementTabViewModel, IDr
     [RelayCommand(CanExecute = nameof(CanSellAll))]
     private void SellAll()
     {
-        WorldResourceSet value = GetValue(EnumerateSellableItems());
+        WorldResourceSet value = GetValue(ResolveSellItems());
 
         Game.OpenScreen(new ConfirmPromptViewModel(
             TrSpans("Sell all items"),
             TrSpans("The merchant offers {0:*} for {1:b}.", WorldResourceFormatter.Format(value), Tr("all your items")),
             Tr("Sell all"),
             ConfirmPromptType.Danger,
-            () => SellItemsAsync(EnumerateSellableItems())));
+            () => SellItemsAsync(ResolveSellItems())));
     }
 
     private bool CanSellAll()
@@ -138,22 +139,20 @@ internal sealed partial class MerchantTabViewModel : ManagementTabViewModel, IDr
             return false;
         }
 
-        List<WorldGetMerchantInfoCommand.SellItem> sellItems = [.. EnumerateSellableItems()];
-
-        return sellItems.Count > 0;
+        return CanSellItems(ResolveSellItems());
     }
 
     [RelayCommand(CanExecute = nameof(CanSellValuables))]
     private void SellValuables()
     {
-        WorldResourceSet value = GetValue(EnumerateSellableValuables());
+        WorldResourceSet value = GetValue(ResolveSellValuables());
 
         Game.OpenScreen(new ConfirmPromptViewModel(
             TrSpans("Sell all valuables"),
             TrSpans("The merchant offers {0:*} for {1:b}.", WorldResourceFormatter.Format(value), Tr("all your valuables")),
             Tr("Sell"),
             ConfirmPromptType.Success,
-            () => SellItemsAsync(EnumerateSellableValuables())));
+            () => SellItemsAsync(ResolveSellValuables())));
     }
 
     private bool CanSellValuables()
@@ -163,9 +162,7 @@ internal sealed partial class MerchantTabViewModel : ManagementTabViewModel, IDr
             return false;
         }
 
-        List<WorldGetMerchantInfoCommand.SellItem> sellItems = [.. EnumerateSellableValuables()];
-
-        return sellItems.Count > 0;
+        return CanSellItems(ResolveSellValuables());
     }
 
     async Task IDragDropProvider.DropAsync(IDragSourceReference source, IDragTargetReference target)
@@ -201,7 +198,7 @@ internal sealed partial class MerchantTabViewModel : ManagementTabViewModel, IDr
     {
         WorldGetMerchantInfoCommand.SellItem? sellItem = FindSellItem(ResolveMerchantInfo(), reference);
 
-        if (sellItem is not null && await TryDispatchWorldActionAsync(new WorldSellItemCommand(stackId, siteId, sellItem.Item.Id)))
+        if (sellItem is not null && await TryDispatchWorldActionAsync(new WorldSellItemsCommand(stackId, siteId, [sellItem.Item.Id])))
         {
             Game.PlaySound(new AssetSoundKey.SitePurchase { ModId = GameModel.ModId });
         }
@@ -209,14 +206,13 @@ internal sealed partial class MerchantTabViewModel : ManagementTabViewModel, IDr
         RefreshView();
     }
 
-    private async Task SellItemsAsync(IEnumerable<WorldGetMerchantInfoCommand.SellItem> sellItems)
+    private async Task SellItemsAsync(IReadOnlyList<WorldGetMerchantInfoCommand.SellItem> sellItems)
     {
-        foreach (WorldGetMerchantInfoCommand.SellItem sellItem in sellItems)
+        if (await TryDispatchWorldActionAsync(CreateSellItemsCommand(sellItems)))
         {
-            await TryDispatchWorldActionAsync(new WorldSellItemCommand(stackId, siteId, sellItem.Item.Id));
+            Game.PlaySound(new AssetSoundKey.SitePurchase { ModId = GameModel.ModId });
         }
 
-        Game.PlaySound(new AssetSoundKey.SitePurchase { ModId = GameModel.ModId });
         RefreshView();
     }
 
@@ -283,38 +279,41 @@ internal sealed partial class MerchantTabViewModel : ManagementTabViewModel, IDr
         }
     }
 
-    private IEnumerable<WorldGetMerchantInfoCommand.SellItem> EnumerateSellableItems()
+    private IReadOnlyList<WorldGetMerchantInfoCommand.SellItem> ResolveSellItems()
     {
         WorldGetMerchantInfoCommand.Result info = ResolveMerchantInfo();
 
-        foreach (WorldGetMerchantInfoCommand.SellItem sellItem in info.SellItems)
-        {
-            if (CanSell(sellItem.Item))
-            {
-                yield return sellItem;
-            }
-        }
+        return info.SellItems;
     }
 
-    private IEnumerable<WorldGetMerchantInfoCommand.SellItem> EnumerateSellableValuables()
+    private IReadOnlyList<WorldGetMerchantInfoCommand.SellItem> ResolveSellValuables()
     {
         WorldGetMerchantInfoCommand.Result info = ResolveMerchantInfo();
+        List<WorldGetMerchantInfoCommand.SellItem> result = [];
 
         foreach (WorldGetMerchantInfoCommand.SellItem sellItem in info.SellItems)
         {
-            if (IsValuable(sellItem.Item) && CanSell(sellItem.Item))
+            if (IsValuable(sellItem.Item))
             {
-                yield return sellItem;
+                result.Add(sellItem);
             }
         }
+
+        return result;
     }
 
-    private bool CanSell(WorldItem item)
+    private bool CanSellItems(IReadOnlyList<WorldGetMerchantInfoCommand.SellItem> sellItems)
     {
-        WorldSellItemCommand command = new(stackId, siteId, item.Id);
-        WorldCommandResult commandResult = GameModel.World.DryRunCommand(command);
+        WorldCommandResult commandResult = GameModel.World.DryRunCommand(CreateSellItemsCommand(sellItems));
 
         return !commandResult.Failed;
+    }
+
+    private WorldSellItemsCommand CreateSellItemsCommand(IReadOnlyList<WorldGetMerchantInfoCommand.SellItem> sellItems)
+    {
+        ImmutableArray<WorldItemId> itemIds = [.. sellItems.Select(sellItem => sellItem.Item.Id)];
+
+        return new WorldSellItemsCommand(stackId, siteId, itemIds);
     }
 
     private bool IsValuable(WorldItem item)
@@ -393,7 +392,7 @@ internal sealed partial class MerchantTabViewModel : ManagementTabViewModel, IDr
 
     private string? FormatSellUnavailability(WorldItem item)
     {
-        WorldCommandResult commandResult = GameModel.World.DryRunCommand(new WorldSellItemCommand(stackId, siteId, item.Id));
+        WorldCommandResult commandResult = GameModel.World.DryRunCommand(new WorldSellItemsCommand(stackId, siteId, [item.Id]));
 
         if (commandResult.Failed)
         {

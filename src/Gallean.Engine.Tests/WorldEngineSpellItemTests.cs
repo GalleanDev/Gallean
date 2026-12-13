@@ -921,7 +921,7 @@ public sealed class WorldEngineSpellItemTests
             new WorldUnitGroup.Stack(stack.Id),
             wandItem.Id,
             new WorldItemTarget.Map(new WorldSpellTarget(new WorldPosition(4, 4), Radius: 0))));
-        _ = engine.DispatchCommand(new WorldSellItemCommand(stack.Id, site.Id, wandItem.Id));
+        _ = engine.DispatchCommand(new WorldSellItemsCommand(stack.Id, site.Id, [wandItem.Id]));
         _ = engine.DispatchCommand(new WorldPurchaseItemCommand(stack.Id, site.Id, potion.Id));
 
         Assert.That(engine.State.Stacks[stack.Id].Inventory, Is.EqualTo(

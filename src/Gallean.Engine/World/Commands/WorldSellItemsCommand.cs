@@ -1,11 +1,12 @@
+using System.Collections.Immutable;
 using Gallean.Common;
 
 namespace Gallean.Engine;
 
-public sealed record WorldSellItemCommand(
+public sealed record WorldSellItemsCommand(
     WorldStackId StackId,
     WorldSiteId SiteId,
-    WorldItemId ItemId) : IWorldCommand<Empty>
+    ImmutableArray<WorldItemId> ItemIds) : IWorldCommand<Empty>
 {
     public WorldCommandResult Execute(WorldState state, IEngineContext context)
     {
@@ -34,19 +35,32 @@ public sealed record WorldSellItemCommand(
             return WorldCommandResult.Fail(WorldCommandError.ThiefSiteVisitForbidden);
         }
 
-        if (!stack.Inventory.TryGetItem(ItemId, out WorldItem? item))
+        if (ItemIds.IsEmpty)
         {
             return WorldCommandResult.Fail(WorldCommandError.ItemNotFound);
         }
 
-        MerchantSiteCalculator.SellInfo sell = MerchantSiteCalculator.GetSellInfo(item, context);
+        WorldInventory remaining = stack.Inventory;
+        List<WorldEvent> events = [];
 
-        if (sell.Error is { } error)
+        foreach (WorldItemId itemId in ItemIds)
         {
-            return WorldCommandResult.Fail(error);
+            if (!remaining.TryGetItem(itemId, out WorldItem? item))
+            {
+                return WorldCommandResult.Fail(WorldCommandError.ItemNotFound);
+            }
+
+            MerchantSiteCalculator.SellInfo sell = MerchantSiteCalculator.GetSellInfo(item, context);
+
+            if (sell.Error is { } error)
+            {
+                return WorldCommandResult.Fail(error);
+            }
+
+            remaining = remaining.Remove(item);
+            events.Add(new WorldItemSoldEvent(SiteId, StackId, item, sell.Value));
         }
 
-        return WorldCommandResult.Success(
-            Empty.Value, [new WorldItemSoldEvent(SiteId, StackId, item, sell.Value)]);
+        return WorldCommandResult.Success(Empty.Value, events);
     }
 }
