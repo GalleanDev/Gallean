@@ -26,7 +26,7 @@ internal partial class BattleEngine
 
             BattleState originalState = BattleTransformationCalculator.Restore(state, Context, deadUnit.Id);
             UnitStats deadUnitStats = Context.UnitStats.GetBattleUnitStats(originalState, deadUnit.Id);
-            int experience = deadUnitStats.ExperienceKilled / receivers.Count;
+            int experience = GetExperienceKilled(deadUnit, deadUnitStats) / receivers.Count;
 
             if (experience == 0)
             {
@@ -46,6 +46,18 @@ internal partial class BattleEngine
             }
 
             return EventRuleResult<BattleEvent>.Append([.. events]);
+        }
+
+        private int GetExperienceKilled(BattleUnit deadUnit, UnitStats deadUnitStats)
+        {
+            if (deadUnit.SummonerId is not null)
+            {
+                return deadUnitStats.ExperienceKilled * Context.Globals.SummonExperienceKilledPercent / 100;
+            }
+            else
+            {
+                return deadUnitStats.ExperienceKilled;
+            }
         }
     }
 }

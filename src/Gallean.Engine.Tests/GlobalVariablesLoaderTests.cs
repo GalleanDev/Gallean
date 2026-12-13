@@ -125,6 +125,7 @@ public sealed class GlobalVariablesLoaderTests
             SpellPowerRing4: 36,
             SplitDamageMultiplier: 44,
             StealMarketResourceLimit: 47,
+            SummonExperienceKilledPercent: 52,
             SummonLevelInheritance: new Db.GlobalsLevelInheritance.Experience(Percent: 37, MaxLevel: 38),
             ThiefProtectionCityLevel1: 39,
             TransformSelfLevelInheritance: new Db.GlobalsLevelInheritance.Level());
@@ -218,6 +219,7 @@ public sealed class GlobalVariablesLoaderTests
             SpellPowerRing4 = 36,
             SplitDamageMultiplier = 44,
             StealMarketResourceLimit = 47,
+            SummonExperienceKilledPercent = 52,
             SummonLevelInheritance = new BattleUnitLevelInheritance.Experience(Percent: 37, MaxLevel: 38),
             ThiefProtectionCityLevel1 = 39,
             TransformSelfLevelInheritance = new BattleUnitLevelInheritance.Level()

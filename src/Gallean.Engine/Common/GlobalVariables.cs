@@ -316,6 +316,7 @@ public sealed record GlobalVariables
     internal int StartingResourcesPercentVeryHard { get; init; } = 25;
     internal int StealGoldPlayerPercent { get; init; } = 25;
     internal int StealMarketResourceLimit { get; init; } = 0;
+    internal int SummonExperienceKilledPercent { get; init; } = 100;
     internal BattleUnitLevelInheritance SummonLevelInheritance { get; init; } = new BattleUnitLevelInheritance.None();
     internal int TalismanCharges { get; init; } = 5;
     internal int ThiefProtectionCityLevel1 { get; init; } = 10;
