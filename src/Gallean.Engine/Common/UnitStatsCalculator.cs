@@ -56,7 +56,15 @@ internal static class UnitStatsCalculator
             GetAttack(definition, effects, definitions),
             GetSecondaryAttack(definition, secondaryAttackEffects, definitions));
 
-        return UnitAttacksCalculator.Convert(attacks, effects, secondaryAttackEffects, definition, level, hitpoints, definitions, globals);
+        foreach (UnitModifierEffects modifierEffects in effects)
+        {
+            if (modifierEffects.AttackConversion is { } conversion)
+            {
+                attacks = UnitAttacksCalculator.Convert(attacks, conversion, definition, level, hitpoints, definitions, globals);
+            }
+        }
+
+        return attacks;
     }
 
     private static UnitAttackDefinition GetAttack(
@@ -65,14 +73,25 @@ internal static class UnitStatsCalculator
         IGameDefinitionProvider definitions)
     {
         UnitAttackDefinitionId? attackId = GetAttackId(effects);
+        UnitAttackType? attackType = GetAttackType(effects);
+        UnitAttackDefinition attack;
 
         if (attackId is not null)
         {
-            return definitions.GetAttack(attackId.Value);
+            attack = definitions.GetAttack(attackId.Value);
         }
         else
         {
-            return definition.Attack;
+            attack = definition.Attack;
+        }
+
+        if (attackType is not null)
+        {
+            return attack with { Type = attackType.Value };
+        }
+        else
+        {
+            return attack;
         }
     }
 
@@ -82,6 +101,7 @@ internal static class UnitStatsCalculator
         IGameDefinitionProvider definitions)
     {
         UnitAttackDefinition? attack = definition.SecondaryAttack;
+        UnitAttackType? attackType = GetAttackType(effects);
 
         foreach (UnitModifierEffects modifierEffects in effects)
         {
@@ -95,7 +115,14 @@ internal static class UnitStatsCalculator
             }
         }
 
-        return attack;
+        if (attack is not null && attackType is not null)
+        {
+            return attack with { Type = attackType.Value };
+        }
+        else
+        {
+            return attack;
+        }
     }
 
     private static UnitAttackDefinitionId? GetAttackId(ImmutableArray<UnitModifierEffects> effects)
@@ -111,6 +138,21 @@ internal static class UnitStatsCalculator
         }
 
         return attackId;
+    }
+
+    private static UnitAttackType? GetAttackType(ImmutableArray<UnitModifierEffects> effects)
+    {
+        UnitAttackType? attackType = null;
+
+        foreach (UnitModifierEffects modifierEffects in effects)
+        {
+            if (modifierEffects.AttackType is not null)
+            {
+                attackType = modifierEffects.AttackType;
+            }
+        }
+
+        return attackType;
     }
 
     private static UnitStats GetStatsInternal(

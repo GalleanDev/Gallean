@@ -2572,8 +2572,7 @@ public sealed class UnitStatsProviderTests
 
         UnitAttackDefinition fighterDrainLifeOverflow = fighterDefinition.Attack with
         {
-            Type = UnitAttackType.DrainLifeOverflow,
-            Damage = 60
+            Type = UnitAttackType.DrainLifeOverflow
         };
 
         Assert.That(provider.GetBattleUnitAttacks(state, fighter.Id), Is.EqualTo(new UnitAttacks(fighterDrainLifeOverflow, paralyze)));

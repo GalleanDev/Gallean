@@ -26,15 +26,32 @@ internal static class UnitDynamicUpgradeCalculator
         int level,
         IGameDefinitionProvider definitions)
     {
-        if (attack == definition.Attack ||
+        if (IsSameAttack(attack, definition.Attack) ||
             attack.Id == definition.Attack.AlternativeAttackId ||
-            attack == definition.SecondaryAttack)
+            IsSameAttack(attack, definition.SecondaryAttack))
         {
             return Calculate(definition, level, definitions);
         }
         else
         {
             return UnitDynamicUpgrade.Empty;
+        }
+    }
+
+    private static bool IsSameAttack(UnitAttackDefinition attack, UnitAttackDefinition? definitionAttack)
+    {
+        if (definitionAttack is null)
+        {
+            return false;
+        }
+
+        if (attack.Type == definitionAttack.Type)
+        {
+            return attack == definitionAttack;
+        }
+        else
+        {
+            return attack == definitionAttack with { Type = attack.Type };
         }
     }
 

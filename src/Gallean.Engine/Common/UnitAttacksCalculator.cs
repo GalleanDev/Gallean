@@ -1,5 +1,3 @@
-using System.Collections.Immutable;
-
 namespace Gallean.Engine;
 
 internal static class UnitAttacksCalculator
@@ -8,72 +6,21 @@ internal static class UnitAttacksCalculator
 
     public static UnitAttacks Convert(
         UnitAttacks attacks,
-        ImmutableArray<UnitModifierEffects> effects,
-        ImmutableArray<UnitModifierEffects> secondaryAttackEffects,
+        UnitAttackConversionType type,
         UnitDefinition definition,
         int level,
         int hitpoints,
         IGameDefinitionProvider definitions,
         GlobalVariables globals)
     {
-        UnitAttackDefinition attack = attacks.Attack;
-        UnitAttackDefinition? secondaryAttack = attacks.SecondaryAttack;
-
-        foreach (UnitModifierEffects modifierEffects in effects)
+        return type switch
         {
-            if (modifierEffects.AttackType is not null)
-            {
-                attack = ConvertToType(attack, modifierEffects.AttackType.Value, definition, level, hitpoints, definitions, globals);
-            }
-        }
-
-        foreach (UnitModifierEffects modifierEffects in secondaryAttackEffects)
-        {
-            if (modifierEffects.AttackType is not null && secondaryAttack is not null)
-            {
-                secondaryAttack = ConvertToType(secondaryAttack, modifierEffects.AttackType.Value, definition, level, hitpoints, definitions, globals);
-            }
-        }
-
-        UnitAttacks result = new(attack, secondaryAttack);
-
-        foreach (UnitModifierEffects modifierEffects in effects)
-        {
-            if (modifierEffects.AttackConversion is { } conversion)
-            {
-                result = conversion switch
-                {
-                    UnitAttackConversionType.Damage => ConvertToDamage(result, UnitAttackType.Damage, definition, level, hitpoints, definitions, globals),
-                    UnitAttackConversionType.DrainLife => ConvertToDamage(result, UnitAttackType.DrainLife, definition, level, hitpoints, definitions, globals),
-                    UnitAttackConversionType.DrainLifeOverflow => ConvertToDamage(result, UnitAttackType.DrainLifeOverflow, definition, level, hitpoints, definitions, globals),
-                    UnitAttackConversionType.Heal => ConvertToHeal(result, definition, level, hitpoints, definitions, globals),
-                    UnitAttackConversionType.Curse => ConvertToCurse(result, definition, level, hitpoints, definitions, globals)
-                };
-            }
-        }
-
-        return result;
-    }
-
-    private static UnitAttackDefinition ConvertToType(
-        UnitAttackDefinition attack,
-        UnitAttackType type,
-        UnitDefinition definition,
-        int level,
-        int hitpoints,
-        IGameDefinitionProvider definitions,
-        GlobalVariables globals)
-    {
-        if (attack.Type == type)
-        {
-            return attack;
-        }
-        else
-        {
-            UnitAttackDefinition upgradedAttack = GetUpgradedAttack(attack, definition, level, hitpoints, definitions, globals);
-
-            return upgradedAttack with { Type = type };
-        }
+            UnitAttackConversionType.Damage => ConvertToDamage(attacks, UnitAttackType.Damage, definition, level, hitpoints, definitions, globals),
+            UnitAttackConversionType.DrainLife => ConvertToDamage(attacks, UnitAttackType.DrainLife, definition, level, hitpoints, definitions, globals),
+            UnitAttackConversionType.DrainLifeOverflow => ConvertToDamage(attacks, UnitAttackType.DrainLifeOverflow, definition, level, hitpoints, definitions, globals),
+            UnitAttackConversionType.Heal => ConvertToHeal(attacks, definition, level, hitpoints, definitions, globals),
+            UnitAttackConversionType.Curse => ConvertToCurse(attacks, definition, level, hitpoints, definitions, globals)
+        };
     }
 
     private static UnitAttacks ConvertToDamage(
