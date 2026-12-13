@@ -136,6 +136,7 @@ public sealed class EncodingMapTests
             "StackUnit: Palette",
             "StackUnitAura: None",
             "StackUnitShadow: Palette",
+            "StartupVideo: Lossy",
             "VictoryVideo: Lossy",
             "Water: Palette",
             "WaterLandmark: Palette",

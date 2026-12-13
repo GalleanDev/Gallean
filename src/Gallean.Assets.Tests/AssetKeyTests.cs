@@ -93,6 +93,7 @@ public sealed class AssetKeyTests
             Assert.That(new RaceSelectionBackgroundOverlay(WorldRace.Undead, 1) { ModId = null }.CanonicalId, Is.EqualTo("race-selection-background-overlay/undead/1"));
             Assert.That(new BriefingVideo(new ScenarioId("S108SC0000")) { ModId = null }.CanonicalId, Is.EqualTo("briefing-video/s108sc0000"));
             Assert.That(new VictoryVideo(new ScenarioId("S099SC0000")) { ModId = null }.CanonicalId, Is.EqualTo("victory-video/s099sc0000"));
+            Assert.That(new StartupVideo { ModId = null }.CanonicalId, Is.EqualTo("startup-video"));
             Assert.That(new CityShield(WorldRace.Undead, IsCapital: false) { ModId = null }.CanonicalId, Is.EqualTo("city-shield/city/undead"));
             Assert.That(new CityShield(WorldRace.Neutral, IsCapital: false) { ModId = null }.CanonicalId, Is.EqualTo("city-shield/city/neutral"));
             Assert.That(new CityShield(WorldRace.Elf, IsCapital: true) { ModId = null }.CanonicalId, Is.EqualTo("city-shield/capital/elf"));
@@ -198,6 +199,7 @@ public sealed class AssetKeyTests
         using (Assert.EnterMultipleScope())
         {
             Assert.That(new MenuMusic { ModId = null }.CanonicalId, Is.EqualTo("menu-music"));
+            Assert.That(new StartupMusic { ModId = null }.CanonicalId, Is.EqualTo("startup-music"));
             Assert.That(new StackCreate { ModId = null }.CanonicalId, Is.EqualTo("stack-create"));
             Assert.That(new StackDestroy { ModId = null }.CanonicalId, Is.EqualTo("stack-destroy"));
             Assert.That(new StackSummonDestroy { ModId = null }.CanonicalId, Is.EqualTo("stack-summon-destroy"));
@@ -329,6 +331,7 @@ public sealed class AssetKeyTests
             Assert.That(AssetAnimationKey.Parse("capital-building/g000bb0023", null), Is.EqualTo(new CapitalBuilding(new WorldPlayerBuildingDefinitionId("G000BB0023")) { ModId = null }));
             Assert.That(AssetAnimationKey.Parse("briefing-video/s108sc0000", null), Is.EqualTo(new BriefingVideo(new ScenarioId("S108SC0000")) { ModId = null }));
             Assert.That(AssetAnimationKey.Parse("victory-video/s099sc0000", null), Is.EqualTo(new VictoryVideo(new ScenarioId("S099SC0000")) { ModId = null }));
+            Assert.That(AssetAnimationKey.Parse("startup-video", null), Is.EqualTo(new StartupVideo { ModId = null }));
             Assert.That(AssetAnimationKey.Parse("ruin/intact/4", null), Is.EqualTo(new Ruin(IsLooted: false, 4) { ModId = null }));
             Assert.That(AssetAnimationKey.Parse("water-landmark/g000mg0004", null), Is.EqualTo(new WaterLandmark(new WorldLandmarkDefinitionId("G000MG0004")) { ModId = null }));
             Assert.That(AssetAnimationKey.Parse("site-shadow/merchant/1", null), Is.EqualTo(new SiteShadow(SiteType.Merchant, 1) { ModId = null }));
@@ -345,6 +348,7 @@ public sealed class AssetKeyTests
         using (Assert.EnterMultipleScope())
         {
             Assert.That(AssetSoundKey.Parse("menu-music", null), Is.EqualTo(new MenuMusic { ModId = null }));
+            Assert.That(AssetSoundKey.Parse("startup-music", null), Is.EqualTo(new StartupMusic { ModId = null }));
             Assert.That(AssetSoundKey.Parse("world-music/10", null), Is.EqualTo(new WorldMusic(10) { ModId = null }));
             Assert.That(AssetSoundKey.Parse("ambient-music/10", null), Is.EqualTo(new AmbientMusic(10) { ModId = null }));
             Assert.That(AssetSoundKey.Parse("capital-music/human/1", null), Is.EqualTo(new CapitalMusic(WorldRace.Human, 1) { ModId = null }));
@@ -548,6 +552,8 @@ public sealed class AssetKeyTests
         AssetKey water = new Water { ModId = new ModId("nevendaar") };
         AssetKey voice = new BriefingVoice(new ScenarioId("S108SC0000")) { ModId = new ModId("nevendaar"), Language = Language.German };
         Cursor cursor = new(CursorType.Visit) { ModId = new ModId("nevendaar") };
+        AssetKey startupVideo = new StartupVideo { ModId = new ModId("nevendaar") };
+        AssetKey startupMusic = new StartupMusic { ModId = new ModId("nevendaar") };
 
         using (Assert.EnterMultipleScope())
         {
@@ -555,9 +561,13 @@ public sealed class AssetKeyTests
             Assert.That(water.CanonicalId, Is.EqualTo("water#nevendaar"));
             Assert.That(voice.CanonicalId, Is.EqualTo("briefing-voice/s108sc0000#nevendaar@de"));
             Assert.That(cursor.Arrow.CanonicalId, Is.EqualTo("cursor/default#nevendaar"));
+            Assert.That(startupVideo.CanonicalId, Is.EqualTo("startup-video#nevendaar"));
+            Assert.That(startupMusic.CanonicalId, Is.EqualTo("startup-music#nevendaar"));
             Assert.That(AssetKey.Parse("ground/human#nevendaar", null), Is.EqualTo(ground));
             Assert.That(AssetKey.Parse("water#nevendaar", null), Is.EqualTo(water));
             Assert.That(AssetKey.Parse("briefing-voice/s108sc0000#nevendaar@de", null), Is.EqualTo(voice));
+            Assert.That(AssetKey.Parse("startup-video#nevendaar", null), Is.EqualTo(startupVideo));
+            Assert.That(AssetKey.Parse("startup-music#nevendaar", null), Is.EqualTo(startupMusic));
             Assert.That(AssetKey.Parse("ground/human", null), Is.EqualTo(new Ground(WorldMapTerrain.Human) { ModId = null }));
             Assert.That(AssetKey.TryParse("briefing-voice/s108sc0000@de#nevendaar", null, out _), Is.False);
         }

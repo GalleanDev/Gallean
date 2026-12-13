@@ -935,6 +935,7 @@ internal static class RefineMap
             AssetAnimationKey.BattleUnitShadow => true,
             AssetAnimationKey.BriefingVideo => false,
             AssetAnimationKey.VictoryVideo => false,
+            AssetAnimationKey.StartupVideo => false,
             AssetAnimationKey.Capital => true,
             AssetAnimationKey.BattleBackgroundOverlay => true,
             AssetAnimationKey.CapitalBackgroundOverlay => true,

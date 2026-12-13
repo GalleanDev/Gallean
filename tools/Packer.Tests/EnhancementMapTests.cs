@@ -169,6 +169,7 @@ public sealed class EnhancementMapTests
             "StackUnit: [Upscale]",
             "StackUnitAura: [Upscale]",
             "StackUnitShadow: [Upscale]",
+            "StartupVideo: [Upscale]",
             "VictoryVideo: [Upscale]",
             "Water: []",
             "WaterLandmark: [Upscale]",

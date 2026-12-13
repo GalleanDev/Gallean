@@ -63,6 +63,7 @@ internal static class EncodingMap
             AssetAnimationKey.BattleUnitShadow => EncodingType.Palette,
             AssetAnimationKey.BriefingVideo => EncodingType.Lossy,
             AssetAnimationKey.VictoryVideo => EncodingType.Lossy,
+            AssetAnimationKey.StartupVideo => EncodingType.Lossy,
             AssetAnimationKey.Capital => EncodingType.Palette,
             AssetAnimationKey.BattleBackgroundOverlay => EncodingType.None,
             AssetAnimationKey.CapitalBackgroundOverlay => EncodingType.None,

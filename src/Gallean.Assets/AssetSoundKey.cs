@@ -101,6 +101,13 @@ public closed record AssetSoundKey : AssetKey, IParsable<AssetSoundKey>
         protected override string NeutralId => Category;
     }
 
+    public sealed record StartupMusic : AssetSoundKey
+    {
+        internal const string Category = "startup-music";
+
+        protected override string NeutralId => Category;
+    }
+
     public sealed record VictoryMusic(ScenarioId ScenarioId) : AssetSoundKey
     {
         internal const string Category = "victory-music";
@@ -689,6 +696,7 @@ public closed record AssetSoundKey : AssetKey, IParsable<AssetSoundKey>
             [CapitalMusic.Category] = CapitalMusic.Parse,
             [BattleMusic.Category] = BattleMusic.Parse,
             [BriefingMusic.Category] = _ => new BriefingMusic { ModId = null },
+            [StartupMusic.Category] = _ => new StartupMusic { ModId = null },
             [VictoryMusic.Category] = VictoryMusic.Parse,
             [BriefingVoice.Category] = BriefingVoice.Parse,
             [VictoryVoice.Category] = VictoryVoice.Parse,

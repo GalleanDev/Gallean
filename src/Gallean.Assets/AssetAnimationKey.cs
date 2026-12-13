@@ -598,6 +598,13 @@ public closed record AssetAnimationKey : AssetImageKey, IParsable<AssetAnimation
         }
     }
 
+    public sealed record StartupVideo : AssetAnimationKey
+    {
+        internal const string Category = "startup-video";
+
+        protected override string NeutralId => Category;
+    }
+
     public sealed record CapitalBuilding(WorldPlayerBuildingDefinitionId BuildingId) : AssetAnimationKey
     {
         internal const string Category = "capital-building";
@@ -947,6 +954,7 @@ public closed record AssetAnimationKey : AssetImageKey, IParsable<AssetAnimation
             [RaceSelectionBackgroundOverlay.Category] = RaceSelectionBackgroundOverlay.Parse,
             [BriefingVideo.Category] = BriefingVideo.Parse,
             [VictoryVideo.Category] = VictoryVideo.Parse,
+            [StartupVideo.Category] = _ => new StartupVideo { ModId = null },
             [CapitalBuilding.Category] = CapitalBuilding.Parse,
             [Ruin.Category] = Ruin.Parse,
             [Landmark.Category] = Landmark.Parse,
