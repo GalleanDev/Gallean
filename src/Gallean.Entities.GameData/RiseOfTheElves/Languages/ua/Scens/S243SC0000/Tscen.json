@@ -1,369 +1,2553 @@
 {
   "formatVersion": 1,
   "rows": [
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243FT0000", "ID_STRING": "NAME_TXT", "TEXT": "Трент", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243FT0001", "ID_STRING": "NAME_TXT", "TEXT": "Примера", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243FT0002", "ID_STRING": "NAME_TXT", "TEXT": "Кеношанн", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243FT0003", "ID_STRING": "NAME_TXT", "TEXT": "Хардор", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243FT0004", "ID_STRING": "NAME_TXT", "TEXT": "Трагог", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243FT0005", "ID_STRING": "NAME_TXT", "TEXT": "Сальдон", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243FT0006", "ID_STRING": "NAME_TXT", "TEXT": "Скарум", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243FT0007", "ID_STRING": "NAME_TXT", "TEXT": "Врандок", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243FT0008", "ID_STRING": "NAME_TXT", "TEXT": "Бри", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243FT0009", "ID_STRING": "NAME_TXT", "TEXT": "Брайтбург", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243FT000a", "ID_STRING": "NAME_TXT", "TEXT": "Арфос", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243FT000b", "ID_STRING": "NAME_TXT", "TEXT": "Фархам", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243TM0000", "ID_STRING": "NAME_TXT", "TEXT": "Шадиэль", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243TM0001", "ID_STRING": "NAME_TXT", "TEXT": "Русалка", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243TM0002", "ID_STRING": "NAME_TXT", "TEXT": "Фензбах", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243TM0003", "ID_STRING": "NAME_TXT", "TEXT": "Красный дракон", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243TM0004", "ID_STRING": "NAME_TXT", "TEXT": "Сикким", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243TM0005", "ID_STRING": "NAME_TXT", "TEXT": "Андраш", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN0001", "ID_STRING": "NAME_TXT", "TEXT": "Кальдерик", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN0003", "ID_STRING": "NAME_TXT", "TEXT": "Бегрезен", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN0005", "ID_STRING": "NAME_TXT", "TEXT": "Зитар", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN001e", "ID_STRING": "NAME_TXT", "TEXT": "Разбойник", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN004b", "ID_STRING": "NAME_TXT", "TEXT": "Крестьянин", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN0051", "ID_STRING": "NAME_TXT", "TEXT": "Сквайр", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN0056", "ID_STRING": "NAME_TXT", "TEXT": "Копейщик", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN005b", "ID_STRING": "NAME_TXT", "TEXT": "Вождь орков", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN005e", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN0062", "ID_STRING": "NAME_TXT", "TEXT": "Гоблин", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN0066", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN006b", "ID_STRING": "NAME_TXT", "TEXT": "Гоблин", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243PL0000", "ID_STRING": "NAME_TXT", "TEXT": "Нейтралы", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243PL0000", "ID_STRING": "DESC_TXT", "TEXT": "Нет описания расы", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243PL0001", "ID_STRING": "NAME_TXT", "TEXT": "Старец Вэрик", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243PL0001", "ID_STRING": "DESC_TXT", "TEXT": "Высший и самый уважаемый из правителей гномов. Он славится тем, что никогда не теряет мужества даже перед лицом более сильного противника. Однажды он сражался с могущественным красным драконом Арфурузоном семь дней и семь ночей, пока не победил его.", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243PL0002", "ID_STRING": "NAME_TXT", "TEXT": "Зигамуак", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243PL0002", "ID_STRING": "DESC_TXT", "TEXT": "Ее именем пугают детей. Этот повелитель ада известен своей кровожадностью. Говорят, однажды он пожрал тысячу рабов на пиру, который Бетрезен устроил в честь победы над королевством света.", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243PL0003", "ID_STRING": "NAME_TXT", "TEXT": "Офааль", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243PL0003", "ID_STRING": "DESC_TXT", "TEXT": "В свое время она была самой могущественной из всех адептов темного искусства, пока инквизитор Воргель не убил ее, положив тем самым конец засилью ужаса в ее землях. Теперь она восстала из мертвых и стремится подчинить своей воле всех смертных.", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN0089", "ID_STRING": "NAME_TXT", "TEXT": "Маг ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN008b", "ID_STRING": "NAME_TXT", "TEXT": "Копейщик", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN0098", "ID_STRING": "NAME_TXT", "TEXT": "Копейщик", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN009a", "ID_STRING": "NAME_TXT", "TEXT": "Крестьянин", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN009d", "ID_STRING": "NAME_TXT", "TEXT": "Сквайр", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN00a2", "ID_STRING": "NAME_TXT", "TEXT": "Копейщик", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN00a6", "ID_STRING": "NAME_TXT", "TEXT": "Копейщик", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN00a9", "ID_STRING": "NAME_TXT", "TEXT": "Сквайр", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN00ae", "ID_STRING": "NAME_TXT", "TEXT": "Копейщик", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN00b3", "ID_STRING": "NAME_TXT", "TEXT": "Головорез", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN00b9", "ID_STRING": "NAME_TXT", "TEXT": "Волк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN00bc", "ID_STRING": "NAME_TXT", "TEXT": "Крестьянин", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN00c1", "ID_STRING": "NAME_TXT", "TEXT": "Ассасин Империи", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN00c3", "ID_STRING": "NAME_TXT", "TEXT": "Головорез", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN00c8", "ID_STRING": "NAME_TXT", "TEXT": "Крестьянин", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN00ce", "ID_STRING": "NAME_TXT", "TEXT": "Волк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN00cf", "ID_STRING": "NAME_TXT", "TEXT": "Разбойник", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN00d2", "ID_STRING": "NAME_TXT", "TEXT": "Волк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN00db", "ID_STRING": "NAME_TXT", "TEXT": "Головорез", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN00de", "ID_STRING": "NAME_TXT", "TEXT": "Головорез", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN00e4", "ID_STRING": "NAME_TXT", "TEXT": "Вождь орков", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN00e8", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN00eb", "ID_STRING": "NAME_TXT", "TEXT": "Гоблин", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN00f0", "ID_STRING": "NAME_TXT", "TEXT": "Копейщик", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN00f6", "ID_STRING": "NAME_TXT", "TEXT": "Кракен", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN00f7", "ID_STRING": "NAME_TXT", "TEXT": "Кракен", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN00fa", "ID_STRING": "NAME_TXT", "TEXT": "Кракен", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN00fc", "ID_STRING": "NAME_TXT", "TEXT": "Волк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN00ff", "ID_STRING": "NAME_TXT", "TEXT": "Морской змей", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN0101", "ID_STRING": "NAME_TXT", "TEXT": "Морской змей", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN0103", "ID_STRING": "NAME_TXT", "TEXT": "Морской змей", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN0105", "ID_STRING": "NAME_TXT", "TEXT": "Русалка", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN0109", "ID_STRING": "NAME_TXT", "TEXT": "Кракен", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN010c", "ID_STRING": "NAME_TXT", "TEXT": "Человек-ящер", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN0110", "ID_STRING": "NAME_TXT", "TEXT": "Человек-ящер", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN0113", "ID_STRING": "NAME_TXT", "TEXT": "Волк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN0115", "ID_STRING": "NAME_TXT", "TEXT": "Кракен", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN0117", "ID_STRING": "NAME_TXT", "TEXT": "Вождь орков", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN011b", "ID_STRING": "NAME_TXT", "TEXT": "Человек-ящер", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN0121", "ID_STRING": "NAME_TXT", "TEXT": "Волк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN0124", "ID_STRING": "NAME_TXT", "TEXT": "Волк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN0125", "ID_STRING": "NAME_TXT", "TEXT": "Головорез", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN012a", "ID_STRING": "NAME_TXT", "TEXT": "Волк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN012c", "ID_STRING": "NAME_TXT", "TEXT": "Разбойник", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN0131", "ID_STRING": "NAME_TXT", "TEXT": "Волк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN0134", "ID_STRING": "NAME_TXT", "TEXT": "Сквайр", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN0138", "ID_STRING": "NAME_TXT", "TEXT": "Копейщик", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN013d", "ID_STRING": "NAME_TXT", "TEXT": "Ассасин Империи", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN0144", "ID_STRING": "NAME_TXT", "TEXT": "Кракен", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN0145", "ID_STRING": "NAME_TXT", "TEXT": "Кракен", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN0146", "ID_STRING": "NAME_TXT", "TEXT": "Кракен", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN0148", "ID_STRING": "NAME_TXT", "TEXT": "Морской змей", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN0149", "ID_STRING": "NAME_TXT", "TEXT": "Человек-ящер", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN014b", "ID_STRING": "NAME_TXT", "TEXT": "Людоед", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN0157", "ID_STRING": "NAME_TXT", "TEXT": "Разбойник", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN0158", "ID_STRING": "NAME_TXT", "TEXT": "Разбойник", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN015a", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN015b", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN015d", "ID_STRING": "NAME_TXT", "TEXT": "Гоблин", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN0168", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN016c", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN016d", "ID_STRING": "NAME_TXT", "TEXT": "Гоблин", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN0177", "ID_STRING": "NAME_TXT", "TEXT": "Гоблин", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN0179", "ID_STRING": "NAME_TXT", "TEXT": "Вождь орков", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN017a", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN017c", "ID_STRING": "NAME_TXT", "TEXT": "Вождь орков", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN0182", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN0184", "ID_STRING": "NAME_TXT", "TEXT": "Гоблин", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN0186", "ID_STRING": "NAME_TXT", "TEXT": "Тролль", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN0187", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN018c", "ID_STRING": "NAME_TXT", "TEXT": "Гоблин", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN0196", "ID_STRING": "NAME_TXT", "TEXT": "Людоед", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN0197", "ID_STRING": "NAME_TXT", "TEXT": "Вождь орков", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN0198", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN019b", "ID_STRING": "NAME_TXT", "TEXT": "Вождь орков", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN019d", "ID_STRING": "NAME_TXT", "TEXT": "Людоед", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN019e", "ID_STRING": "NAME_TXT", "TEXT": "Вождь орков", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN01a0", "ID_STRING": "NAME_TXT", "TEXT": "Вождь орков", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV0000", "ID_STRING": "NAME_TXT", "TEXT": "Легионы, день 1", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV0000", "ID_STRING": "POPUP_TXT", "TEXT": "Ку'квандар:\r\"Ха-ха! Да, господин! Мы захватили город на востоке - Брантбург наш! Большинство крестьян бежало в Брайтбург, следующую цель наших войск! Вперед, Легионы!\"\r \n", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN01a2", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV0001", "ID_STRING": "NAME_TXT", "TEXT": "Кланы, день 1", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV0001", "ID_STRING": "POPUP_TXT", "TEXT": "Снурки \n\"Серый туман, спускающийся на нас с горы Анжажуар, вызывает беспокойство наших жителей, милорд... Это очень плохой знак!\"\r \n", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV0001", "ID_STRING": "POPUP_TXT", "TEXT": "Старец Вэрик\r\"Да! Что же вызвало этот странный туман? Возможно, он несет нам чуму... или внутри него обитают духи? У нас нет пока сведений... Я пошлю армию на север, к горе Анжажуар. Я должен узнать причину этого таинственного явления!\"", "SEQ_NUM": 1},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV0002", "ID_STRING": "NAME_TXT", "TEXT": "Нежить, день 1", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV0002", "ID_STRING": "POPUP_TXT", "TEXT": "Архилич\r\"Послушайте! Вы слышите?\"\r \n", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV0002", "ID_STRING": "POPUP_TXT", "TEXT": "Лич\r\"Да... Голос - безъязыкий, он говорит без слов!\"\r \n", "SEQ_NUM": 1},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV0002", "ID_STRING": "POPUP_TXT", "TEXT": "Архилич\r\"Зерно нашего возрождения живет в нем... Мы обязаны защитить его от всех живых существ, ибо многие захотят разрушить нашу новую жизнь\".\r \n", "SEQ_NUM": 2},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV0002", "ID_STRING": "POPUP_TXT", "TEXT": "НОВАЯ ЦЕЛЬ \nЗащитите фонтан от захватчиков.", "SEQ_NUM": 4},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV0003", "ID_STRING": "NAME_TXT", "TEXT": "Нежить, день 3", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV0003", "ID_STRING": "POPUP_TXT", "TEXT": "Призрак\r\"Внемли! У тебя новая задача - сеять чуму, похороненную с нашими трупами две сотни лет назад. Да распространится она повсеместно; вся страна должна встать под наши знамена! Все поверженные войдут в нашу армию, погибшую двести лет назад!\"\r \n", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV0003", "ID_STRING": "POPUP_TXT", "TEXT": "НОВАЯ ЦЕЛЬ \nЗащитите фонтан от захватчиков.\rПреобразуйте 60% земли в территорию нежити.", "SEQ_NUM": 1},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN01a5", "ID_STRING": "NAME_TXT", "TEXT": "Гоблин", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV0004", "ID_STRING": "NAME_TXT", "TEXT": "Нежить Э Совет эльфов", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV0004", "ID_STRING": "POPUP_TXT", "TEXT": "Повелитель эльфов\r\"Вы не можете причинить нам вреда! Наша магия намного сильней. Я хочу помочь... вам стоит прислушаться к моим словам! Вы стали жертвами обмана! Вы вновь обрели жизнь, чтобы стать рабами! Вы не живете, и ваши мысли не принадлежат вам!\"", "SEQ_NUM": 1},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV0004", "ID_STRING": "POPUP_TXT", "TEXT": "Шадиэль\r\"Только вы сами можете спасти себя! Направляйтесь на юг, к горе... Под водопадом находится кладбище. Там скрывается повелитель вашей судьбы. Вот мой совет - да поможет он вам, несчастным!\"\r \n", "SEQ_NUM": 2},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV0004", "ID_STRING": "POPUP_TXT", "TEXT": "Призрак\r\"Он исчез так быстро, что мы не успели нанести удар! Неважно, мы должны обратить эту цветущую землю в свое безжизненное царство\".\r \n", "SEQ_NUM": 4},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV0004", "ID_STRING": "POPUP_TXT", "TEXT": "Баньши\r\"Подожди - земля не гибнет от моего прикосновения! Их страна безжалостно зеленая. Что это за волшебство? Как случилось, что я не помню этих удивительных эльфов и их способности? Честно признаться... я вообще ничего не помню!\"\r \n", "SEQ_NUM": 5},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV0005", "ID_STRING": "NAME_TXT", "TEXT": "Кланы, день 2", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV0005", "ID_STRING": "POPUP_TXT", "TEXT": "Храддок\r\"Милорд! Послушайте! Мы пришли с докладом о походе на вершину горы Анжажуар!\"\r \n", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV0005", "ID_STRING": "POPUP_TXT", "TEXT": "Старец Вэрик\r\"Анжажуар? Так вы исследовали серый туман, который окутал гору? Что поведаете?\"\r \n", "SEQ_NUM": 1},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV0005", "ID_STRING": "POPUP_TXT", "TEXT": "Храддок\r\"Это отвратительно, милорд! Слишком ужасно!\"\r \n", "SEQ_NUM": 2},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV0005", "ID_STRING": "POPUP_TXT", "TEXT": "Храддок\r\"Все дело в народе Анжажуар! Жители Анжажуарских гор воскресли!!! Двести лет назад чума стерла их род с лица земли... А сейчас, хотя их тела истаяли, у них вполне достаточно сил и способностей, чтобы сражаться!\"", "SEQ_NUM": 3},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV0005", "ID_STRING": "POPUP_TXT", "TEXT": "Снурки\r\"Анжажуар?! Как и зачем они возродились?\"\r \n", "SEQ_NUM": 4},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV0005", "ID_STRING": "POPUP_TXT", "TEXT": "Старец Вэрик\r\"Мы должны узнать это... Мы уже отправили отряд к горе! Пошлите разведчиков - подготовьте войска к встрече с тем, что вы видели!\"\r \n", "SEQ_NUM": 5},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV0006", "ID_STRING": "NAME_TXT", "TEXT": "Кланы, день 3", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV0006", "ID_STRING": "POPUP_TXT", "TEXT": "Снурки \n\"Милорд! Вчера я изучал тексты Гуанты... Искал ответы. В текстах говорится о прекрасном фонтане, который охранял Анжажуар при жизни\".", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV0006", "ID_STRING": "POPUP_TXT", "TEXT": "Снурки\r\"Я считаю, что мы должны найти этот фонтан! Там написано, что он имеет власть над жителями Анжажуара - мертвыми или живыми. Вероятно, этим можно объяснить ужасающее воскрешение Анжажуара!\"", "SEQ_NUM": 1},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV0006", "ID_STRING": "POPUP_TXT", "TEXT": "Старец Вэрик\r\"На вершину горы Анжажуар! Найдите фонтан! Но будьте осторожны! Наш путь полон опасностей!\"", "SEQ_NUM": 2},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN01a8", "ID_STRING": "NAME_TXT", "TEXT": "Гоблин", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV0007", "ID_STRING": "NAME_TXT", "TEXT": "Легионы, день 2", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV0007", "ID_STRING": "POPUP_TXT", "TEXT": "Демонолог\r\"Ваше величество, новый враг крадется в сердце нашей земли - серая армия нежити!\"\r \n", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV0007", "ID_STRING": "POPUP_TXT", "TEXT": "Зигамуак\r\"Кто они?\"\r \n  ", "SEQ_NUM": 1},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV0007", "ID_STRING": "POPUP_TXT", "TEXT": "Демонолог\r\"Это древний народ Анжажуара - они вернулись из долгого забвения, чтобы снова править горой! Их возвращение из чертогов смерти - необъяснимая тайна... Я хочу разгадать эту загадку, господин\".\r \n", "SEQ_NUM": 2},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV0007", "ID_STRING": "POPUP_TXT", "TEXT": "Зигамуак\r\"Действительно! Возрождение целой расы поистине небывалое явление! Мы должны получить эту силу в свои руки! Это умение не достанется другим расам... Что сможет тогда остановить нас?\"\r \n", "SEQ_NUM": 3},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV0008", "ID_STRING": "NAME_TXT", "TEXT": "Легионы, день 3", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV0008", "ID_STRING": "POPUP_TXT", "TEXT": "Пандемониус\r\"Господин, я изучал тексты Гуанты... В них говорится о прекрасном фонтане, который был под защитой Анжажуара\".", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV0008", "ID_STRING": "POPUP_TXT", "TEXT": "Пандемониус\r\"Я считаю, что мы должны найти этот фонтан! Ибо там написано, что он имеет власть над Анжажуаром - мертвым или живым!\"", "SEQ_NUM": 1},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV0008", "ID_STRING": "POPUP_TXT", "TEXT": "Пандемониус\r\"Нам нужно войти на территорию Анжажуара, чтобы найти фонтан! И пройти весь путь до самой вершины великой горы Анжажуар!\"", "SEQ_NUM": 2},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV0008", "ID_STRING": "POPUP_TXT", "TEXT": "Лорд Зигамуак\r\"Ваша работа достойна восхищения. Сообщите всем! Мы должны любой ценой найти фонтан, владеющий жизнью и смертью!\"", "SEQ_NUM": 3},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV0009", "ID_STRING": "NAME_TXT", "TEXT": "ВХОД ЛЕГИОНОВ Брайтбург", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV0009", "ID_STRING": "POPUP_TXT", "TEXT": "Крестьянин\r\"Нет! Вам не удастся уничтожить наш город, как Брантбург!\"\r \n", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV000a", "ID_STRING": "NAME_TXT", "TEXT": "Нежить, день 2", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV000a", "ID_STRING": "POPUP_TXT", "TEXT": "Архилич\r\"Эти могилы служили нам пристанищем на протяжении двухсот лет... Но теперь мы, жители Анжажуара, снова выбрались из преисподней на поверхность! Сладкий дух свободы!\"\r \n", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV000b", "ID_STRING": "NAME_TXT", "TEXT": "Победа Легионов", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV000b", "ID_STRING": "POPUP_TXT", "TEXT": "Демон\r\"Ах! Он прекрасен! Я чувствую силу, исходящую от его сверкающей поверхности!\"\r \n", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV000b", "ID_STRING": "POPUP_TXT", "TEXT": "Изверг\r\"Он наш! Господин... Теперь мы будем править живыми с помощью армий мертвых!\"\r \n", "SEQ_NUM": 1},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN01ad", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV000c", "ID_STRING": "NAME_TXT", "TEXT": "Победа кланов", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV000c", "ID_STRING": "POPUP_TXT", "TEXT": "Королевский страж\r\"Ну вот, фонтан теперь наш...\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV000d", "ID_STRING": "NAME_TXT", "TEXT": "Победа нежити", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV000d", "ID_STRING": "POPUP_TXT", "TEXT": "Привидение\r\"Мы распространили чуму по всей земле. Глас успокаивается... Он пытается заставить нас замолчать! Нет, мы не можем... умереть... снова...!\"\r \n", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV000d", "ID_STRING": "POPUP_TXT", "TEXT": "Лич\r\"Жизненная сила ухоооодит...\"\r \n", "SEQ_NUM": 1},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN01af", "ID_STRING": "NAME_TXT", "TEXT": "Тролль", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV000e", "ID_STRING": "NAME_TXT", "TEXT": "Кланы Э океан. лавка 1", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV000e", "ID_STRING": "POPUP_TXT", "TEXT": "Травница\r\"Лавочник предложил мне Амулет океана! Возможно, нам стоит вернуться и потребовать эту безделушку?\"\r \n", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV000f", "ID_STRING": "NAME_TXT", "TEXT": "Кланы ВКЛЮЧИТЬ океан. лавка 1 и 2", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV0010", "ID_STRING": "NAME_TXT", "TEXT": "Кланы Э океан. лавка успешно", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV0010", "ID_STRING": "POPUP_TXT", "TEXT": "Травница\r\"Не могу поверить, что лавочник отдал такую красивую вещь! Он сказал, что в их роду считается, будто морские ракушки приносят неудачу\".\r \n", "SEQ_NUM": 1},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV0010", "ID_STRING": "POPUP_TXT", "TEXT": "Русалка\r\"Подожди! Я слышала, вы говорили об амулете. Простите, но я полноправная хозяйка амулета! Это правда, что он не имеет реальной ценности, но для меня он много значит... Это подарок, который был утерян очень давно\".\r \n", "SEQ_NUM": 3},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV0010", "ID_STRING": "POPUP_TXT", "TEXT": "Травница\r\"Что ж, мы вернем вам его, прекрасная леди!\"\r \n", "SEQ_NUM": 4},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV0010", "ID_STRING": "POPUP_TXT", "TEXT": "Русалка\r\"В знак благодарности примите это, оно будет оберегать вас в море\".\r \n", "SEQ_NUM": 6},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV0011", "ID_STRING": "NAME_TXT", "TEXT": "Нежить Э кукловод", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV0011", "ID_STRING": "POPUP_TXT", "TEXT": "Фензбах\r\"Люди Анжажуара?! Что привело вас сюда ко мне! Я не приказывал этого!\"\r \n", "SEQ_NUM": 1},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV0011", "ID_STRING": "POPUP_TXT", "TEXT": "Лич\r\"Да! Я помню голос этого человека! Он обладатель голоса... Я узнал его звук\".\r \n", "SEQ_NUM": 2},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV0011", "ID_STRING": "POPUP_TXT", "TEXT": "Баньши\r\"Но... я не слышала голос в последнее время. Мой разум был спокоен и пуст. Мне кажется, так было не всегда!\"\r \n", "SEQ_NUM": 3},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV0011", "ID_STRING": "POPUP_TXT", "TEXT": "Фензбах\r\"Ах! Я начинаю терять власть над толпой... Они ушли слишком далеко от фонтана, и я не могу ими управлять!\"", "SEQ_NUM": 4},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV0011", "ID_STRING": "POPUP_TXT", "TEXT": "Лич\r\"Ха-ха-ха! Мы вольны поступать, как пожелаем! Как поступить нам с этим, осмелившимся управлять нами?\"\r \n", "SEQ_NUM": 5},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV0011", "ID_STRING": "POPUP_TXT", "TEXT": "Фензбах \r\"Пожалуйста! Я не тот, кого вам надо уничтожить. На самом деле вашей жизнью управляет фонтан. Его нужно уничтожить, чтобы обрести свободу!\"", "SEQ_NUM": 6},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV0011", "ID_STRING": "POPUP_TXT", "TEXT": "Лич\r\"Тихо! Отныне мы будем решать твою судьбу - равно как и свою!\"\r \n", "SEQ_NUM": 7},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN01b3", "ID_STRING": "NAME_TXT", "TEXT": "Волк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV0012", "ID_STRING": "NAME_TXT", "TEXT": "Нежить Э fb ходит 2 ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV0013", "ID_STRING": "NAME_TXT", "TEXT": "Нежить Э fb ходит 3 ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV0014", "ID_STRING": "NAME_TXT", "TEXT": "Кланы Э океан. лавка 2", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV0014", "ID_STRING": "POPUP_TXT", "TEXT": "Травница\r\"Лавочник предложил мне Амулет океана! Возможно, нам стоит вернуться и потребовать эту безделушку?\"\r \n", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN01b6", "ID_STRING": "NAME_TXT", "TEXT": "Вождь варваров", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV0016", "ID_STRING": "NAME_TXT", "TEXT": "Кланы Э Рождение Легионов", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV0016", "ID_STRING": "POPUP_TXT", "TEXT": "Посланник Легионов\r\"Даже не пытайтесь подойти к фонтану! Если вы его найдете, мы поймаем и уничтожим вас... У вас нет ни единого шанса, полурослики!", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN01b8", "ID_STRING": "NAME_TXT", "TEXT": "Вождь варваров", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV0017", "ID_STRING": "NAME_TXT", "TEXT": "Легионы Э dis кланов", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV0017", "ID_STRING": "POPUP_TXT", "TEXT": "Посланник Кланов\r\"Мы не дадим вам завладеть фонтаном! И не успокоимся, пока он не станет нашим...\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV0018", "ID_STRING": "NAME_TXT", "TEXT": "Легионы Э Дракон", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV0018", "ID_STRING": "POPUP_TXT", "TEXT": "Дорагон\r\"Сюда! Да, сюда - к статуе дракона! Знаю, вы не видите меня... Но мне нужна ваша помощь! Я заточен в этой статуе трусливым лавочником Йеггаром\".\r \n", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV0018", "ID_STRING": "POPUP_TXT", "TEXT": "Дорагон\r\"Его лавка поблизости... Выкрадите глаз Дорагона у этого негодяя, когда он отвернется! Он находится среди других товаров, он бесценен, поскольку в нем заключен мой дух! Владеющий им может управлять мной, если только я не окажусь на своей земле!\"", "SEQ_NUM": 1},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV0018", "ID_STRING": "POPUP_TXT", "TEXT": "Последователь культа\r\"Волшебный глаз! Давайте выкрадем его и поможем заточенному зверю. Пойдемте в лавку и посмотрим, сможем ли мы обнаружить его...\"\r \n", "SEQ_NUM": 2},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV001b", "ID_STRING": "NAME_TXT", "TEXT": "Легионы Э Дракон завершено", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV001b", "ID_STRING": "POPUP_TXT", "TEXT": "Дорагон\r\"Благодарю вас! Я еще слаб после длительного заточения в камне, но я вверяю вам свою жизнь, я в долгу перед вами! Хотя мне нужно вернуться домой не позднее чем через 15 дней, я должен отдохнуть после этого сурового испытания, иначе я погибну...\"\r", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV001c", "ID_STRING": "NAME_TXT", "TEXT": "Победа нежити также", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV001c", "ID_STRING": "POPUP_TXT", "TEXT": "Лич\r\"Нашего господина больше нет. Теперь мой разум спокоен! И одинок...\"\r \n", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV001c", "ID_STRING": "POPUP_TXT", "TEXT": "Архилич\r\"Я помню... Лица, города, друзья... я помню жизнь, какой она была когда-то!\"\r \n", "SEQ_NUM": 1},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV001c", "ID_STRING": "POPUP_TXT", "TEXT": "Лич\r\"Что с нами будет? Как нам жить в этом мире в облике чудовищ?\"\r \n", "SEQ_NUM": 2},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV001e", "ID_STRING": "NAME_TXT", "TEXT": "Легионы Э Дракон возвращается домой", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV001e", "ID_STRING": "POPUP_TXT", "TEXT": "Дорагон\r\"Мы приближаемся к моему логову! Спасибо вам, братья, здесь мы расстанемся... Возьмите, это одно из моих ценнейших сокровищ\".\r \n", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV001f", "ID_STRING": "NAME_TXT", "TEXT": "Легионы Э Убить Дракона", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV001f", "ID_STRING": "POPUP_TXT", "TEXT": "Пандемониус\r\"Где же великий клад этого зверя? Обыщите местность!\"\r \n", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV001f", "ID_STRING": "POPUP_TXT", "TEXT": "Одержимый\n\"Мы нашли логово дракона, господин. Это действительно стоящее вознаграждение!\"", "SEQ_NUM": 1},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN01c1", "ID_STRING": "NAME_TXT", "TEXT": "Тролль", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV0020", "ID_STRING": "NAME_TXT", "TEXT": "Нежить, день 10", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV0020", "ID_STRING": "POPUP_TXT", "TEXT": "Призрак\r\"Я больше не слышу голос. Он затих. Ради чего мы здесь?\"\r \n", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN01c2", "ID_STRING": "NAME_TXT", "TEXT": "Вождь орков", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV0021", "ID_STRING": "NAME_TXT", "TEXT": "Легионы Завладеть Фархамом", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV0021", "ID_STRING": "POPUP_TXT", "TEXT": "Последователь культа\r\"Мы подходим к горе Анжажуар! Волшебный фонтан уже совсем близко!\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV0022", "ID_STRING": "NAME_TXT", "TEXT": "Легионы Завладеть Бри", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV0022", "ID_STRING": "POPUP_TXT", "TEXT": "Демон\r\"Ха-ха! Легионы сметают все на своем пути! Мы должны идти дальше на запад, к подножию горы Анжажуар\".\r \n", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV0023", "ID_STRING": "NAME_TXT", "TEXT": "Легионы Завладеть Брайтбургом", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV0023", "ID_STRING": "POPUP_TXT", "TEXT": "Молох\r\"Сначала пал Брантбург, теперь Брайтбург! Наше власть распространится повсюду\".\r \n", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN01c5", "ID_STRING": "NAME_TXT", "TEXT": "Людоед", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV0024", "ID_STRING": "NAME_TXT", "TEXT": "Легионы Завладеть Трагогом", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV0024", "ID_STRING": "POPUP_TXT", "TEXT": "Демон \n\"Сейчас мы находимся на земле Горных кланов, сир... Нам нечего делать в этих краях, ибо фонтан - наша единственная цель! Этот артефакт управляет смертью!\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV0025", "ID_STRING": "NAME_TXT", "TEXT": "Легионы Завладеть Хардором", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV0025", "ID_STRING": "POPUP_TXT", "TEXT": "Последователь культа\r\"Зеленокожие - единственные существа, населявшие гору Анжажуар на протяжении последних лет. Климат и воспоминания о чуме заставляют всех разумных существ обходить ее стороной\".\r \n", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV0026", "ID_STRING": "NAME_TXT", "TEXT": "Легионы Завладеть Врандоком", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV0026", "ID_STRING": "POPUP_TXT", "TEXT": "Дьявол \n\"Прекрасно! Мы достигли подножия горы Анжажуар. Серый туман почти над нами...\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV0027", "ID_STRING": "NAME_TXT", "TEXT": "Легионы Завладеть Сальдоном", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV0027", "ID_STRING": "POPUP_TXT", "TEXT": "Темный паладин\r\"Мы зашли так далеко... Врата, защищающие фонтан, находятся на западе; дорога туда проходит через туман\".", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV0028", "ID_STRING": "NAME_TXT", "TEXT": "Легионы Завладеть Скарумом", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV0028", "ID_STRING": "POPUP_TXT", "TEXT": "Последователь культа\r\"Позвольте мне изучить этот свиток. Он может оказаться полезным! Любопытно, какой интерес могут представлять для зеленокожих магические предметы\".\r \n", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV0029", "ID_STRING": "NAME_TXT", "TEXT": "Кланы Завладеть Арфосом", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV0029", "ID_STRING": "POPUP_TXT", "TEXT": "Друид\r\"Варвары построили эти грубые жилища... Это единственное место, где они могут свободно жить... Вдали от цивилизации\".\r \n", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN01cb", "ID_STRING": "NAME_TXT", "TEXT": "Тролль", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV002a", "ID_STRING": "NAME_TXT", "TEXT": "Кланы Завладеть Бри", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV002a", "ID_STRING": "POPUP_TXT", "TEXT": "Королевский страж\r\"Мы приближаемся к подножию горы Анжажуар. Если мы захватим фонтан раньше сил зла, все будет спасено\".", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV002b", "ID_STRING": "NAME_TXT", "TEXT": "Кланы Завладеть Фархамом", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV002b", "ID_STRING": "POPUP_TXT", "TEXT": "Инженер\r\"Милорд, мы сбились с пути и находимся далеко от горы Анжажуар... Мы заблудились настолько, что попали на территорию Легионов!\"\r \n", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV002c", "ID_STRING": "NAME_TXT", "TEXT": "Кланы Завладеть Скарумом", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV002c", "ID_STRING": "POPUP_TXT", "TEXT": "Инженер\r\"Мы вступаем на территорию зеленокожих. Невежественные дикари!\"\r \n", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV002c", "ID_STRING": "POPUP_TXT", "TEXT": "Верховный друид\r\"Подождите! Что-то спрятано под этим каменным идолом...\"\r \n", "SEQ_NUM": 1},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV002d", "ID_STRING": "NAME_TXT", "TEXT": "Кланы Завладеть Брайтбургом", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV002d", "ID_STRING": "POPUP_TXT", "TEXT": "Алхимик\r\"Боюсь, что Легионы первыми достигнут Анжажуара. Милорд, что произойдет, если Легионы отыщут фонтан Анжажуара?\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV002e", "ID_STRING": "NAME_TXT", "TEXT": "Кланы Завладеть Хардором", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV002e", "ID_STRING": "POPUP_TXT", "TEXT": "Королевский страж\r\"Только зеленокожие и варвары глупы настолько, чтобы жить в таком суровом климате. Тень чумы покрывала эти склоны на протяжении двухсот лет. А сейчас жертвы этого бедствия вернулись...\"\r \n", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV002f", "ID_STRING": "NAME_TXT", "TEXT": "Кланы Завладеть Врандоком", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV002f", "ID_STRING": "POPUP_TXT", "TEXT": "Друид\r\"Мы приближаемся к подножию горы Анжажуар. Если мы захватим фонтан раньше сил зла, все будет спасено...\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV0030", "ID_STRING": "NAME_TXT", "TEXT": "Кланы Завладеть Сальдоном", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV0030", "ID_STRING": "POPUP_TXT", "TEXT": "Хранитель знаний\r\"Возможно, мы столкнемся с демонами по дороге на вершину. Но если мы сможем безопасно пройти через врата на западе, Кланы будут спасены. А Анжажуар освобожден\".\r \n", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV0031", "ID_STRING": "NAME_TXT", "TEXT": "Нежить Завладеть Хардором", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV0031", "ID_STRING": "POPUP_TXT", "TEXT": "Лич\r\"Да! Попробуйте остановить нас, смертные... Мы - сама смерть!\"\r \n", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN01d3", "ID_STRING": "NAME_TXT", "TEXT": "Вождь орков", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV0032", "ID_STRING": "NAME_TXT", "TEXT": "Нежить Завладеть Трагогом", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV0032", "ID_STRING": "POPUP_TXT", "TEXT": "Призрак\r\"Чума, которую мы несем, поражает даже меньшие существа!\"\r \n", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV0033", "ID_STRING": "NAME_TXT", "TEXT": "Нежить Завладеть Брайтбургом", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV0033", "ID_STRING": "POPUP_TXT", "TEXT": "Зомби\r\"Что делать теперь, господин?\"\r \n", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV0034", "ID_STRING": "NAME_TXT", "TEXT": "Нежить Завладеть Бри", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV0034", "ID_STRING": "POPUP_TXT", "TEXT": "Дух\r\"Мне страшно! Мы забрели далеко от фонтана. Здесь еще безопасно? И голос господина покинул нас; мы остались одни...\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV0035", "ID_STRING": "NAME_TXT", "TEXT": "Э Маг атакует зло", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV0035", "ID_STRING": "POPUP_TXT", "TEXT": "Белый маг\r\"Прочь, демоны! Возвращайтесь в свое мерзкое царство!\"\r \n", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV0036", "ID_STRING": "NAME_TXT", "TEXT": "Э Крестьяне защищаются", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV0036", "ID_STRING": "POPUP_TXT", "TEXT": "Крестьянин\r\"Нет! Мы больше не позволим вам издеваться над невинными...\"\r \n", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV0037", "ID_STRING": "NAME_TXT", "TEXT": "Нежить Завладеть Фархамом", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV0037", "ID_STRING": "POPUP_TXT", "TEXT": "Некромант\r\"Голос! Голос затих... Я больше не слышу его наставлений\".\r \n", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV0038", "ID_STRING": "NAME_TXT", "TEXT": "Нежить Завладеть Врадоком", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV0038", "ID_STRING": "POPUP_TXT", "TEXT": "Скелет-воин\r\"Мы идем, мы идем... И будем идти, пока не овладеем миром!\"\r \n  ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV0038", "ID_STRING": "POPUP_TXT", "TEXT": "Архилич\r\"Да, именно этого требует от нас голос - наш хозяин...\" \r \n", "SEQ_NUM": 1},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN01db", "ID_STRING": "NAME_TXT", "TEXT": "Волк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV003a", "ID_STRING": "NAME_TXT", "TEXT": "Нежить Завладеть Сальдоном", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV003a", "ID_STRING": "POPUP_TXT", "TEXT": "Архилич\r\"Чума свалит всякого, кто осмелится приблизиться к нам! Это наш долг и наше задание...\"\r \n", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV003b", "ID_STRING": "NAME_TXT", "TEXT": "Нежить Завладеть Скарумом", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV003b", "ID_STRING": "POPUP_TXT", "TEXT": "Адепт\r\"Да! Павших прибавилось - и все это ради нашего господина...\"\r \n", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV003c", "ID_STRING": "NAME_TXT", "TEXT": "Легионы Э fb ходит 4 ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN01de", "ID_STRING": "NAME_TXT", "TEXT": "Волк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV003d", "ID_STRING": "NAME_TXT", "TEXT": "Нежить Э fb ВКЛЮЧИТЬ ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV003e", "ID_STRING": "NAME_TXT", "TEXT": "Нежить, день 4 смена цели", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243EV003e", "ID_STRING": "OBJECT_TXT", "TEXT": "Legions: \nFind the Fountain which is the source of the Anjajuar's revival. \n \nClans: \nFind the Fountain and destroy its evil effects. \n \nUndead: \nTransform 60% of the Terrain. \nIf an enemy reaches the fountain, your power will be lost. \n", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN01e2", "ID_STRING": "NAME_TXT", "TEXT": "Вождь варваров", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN01fa", "ID_STRING": "NAME_TXT", "TEXT": "Русалка", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN01ff", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN0200", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN0205", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN0206", "ID_STRING": "NAME_TXT", "TEXT": "Гоблин", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN0209", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN020e", "ID_STRING": "NAME_TXT", "TEXT": "Вождь орков", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN0211", "ID_STRING": "NAME_TXT", "TEXT": "Вождь орков", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN0212", "ID_STRING": "NAME_TXT", "TEXT": "Гоблин", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN0218", "ID_STRING": "NAME_TXT", "TEXT": "Волк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN021a", "ID_STRING": "NAME_TXT", "TEXT": "Головорез", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN021d", "ID_STRING": "NAME_TXT", "TEXT": "Вождь орков", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN021f", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN0222", "ID_STRING": "NAME_TXT", "TEXT": "Людоед", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN0230", "ID_STRING": "NAME_TXT", "TEXT": "Вождь орков", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN0235", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN024f", "ID_STRING": "NAME_TXT", "TEXT": "Белый медведь", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN025a", "ID_STRING": "NAME_TXT", "TEXT": "Заориш", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243UN025e", "ID_STRING": "NAME_TXT", "TEXT": "Магнерик", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243SI0000", "ID_STRING": "TXT_TITLE", "TEXT": "Лавка Килгара", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243SI0000", "ID_STRING": "TXT_DESC", "TEXT": "В моей лавке можно найти больше чудес, чем в любой другой в этом краю!", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243SI0001", "ID_STRING": "TXT_TITLE", "TEXT": "Лавка Сриднера", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243SI0001", "ID_STRING": "TXT_DESC", "TEXT": "Взгляните! У меня есть снадобья на любой случай!", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243SI0002", "ID_STRING": "TXT_TITLE", "TEXT": "Башня Анхиры", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243SI0002", "ID_STRING": "TXT_DESC", "TEXT": "У меня есть новые мощные заклинания, которые могут быть тебе полезны.", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243SI0003", "ID_STRING": "TXT_TITLE", "TEXT": "Башня Ягера", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243SI0003", "ID_STRING": "TXT_DESC", "TEXT": "У меня есть заклинания для всех... Прошу вас, заходите!", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243SI0004", "ID_STRING": "TXT_TITLE", "TEXT": "Лавка Эбхона", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243SI0004", "ID_STRING": "TXT_DESC", "TEXT": "Я продаю все... За деньги.", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243SI0005", "ID_STRING": "TXT_TITLE", "TEXT": "Лагерь Золтарса", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243SI0005", "ID_STRING": "TXT_DESC", "TEXT": "Я обучу твоих воинов за плату.", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243SI0006", "ID_STRING": "TXT_TITLE", "TEXT": "Лагерь Клангора", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243SI0006", "ID_STRING": "TXT_DESC", "TEXT": "Эй! Мои звери всегда готовы к бою!", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243SI0007", "ID_STRING": "TXT_TITLE", "TEXT": "Башня Матемора", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243SI0007", "ID_STRING": "TXT_DESC", "TEXT": "Я знаю много магических заклинаний.", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243SI0008", "ID_STRING": "TXT_TITLE", "TEXT": "Лавка Йаггера", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243SI0008", "ID_STRING": "TXT_DESC", "TEXT": "Ты можешь купить все, что у меня есть.", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243LO0000", "ID_STRING": "NAME_TXT", "TEXT": "деревня на болоте", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243LO0003", "ID_STRING": "NAME_TXT", "TEXT": "анжуар", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243LO0004", "ID_STRING": "NAME_TXT", "TEXT": "колодцы прояснения1", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243LO0005", "ID_STRING": "NAME_TXT", "TEXT": "колодцы прояснения2", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243LO0006", "ID_STRING": "NAME_TXT", "TEXT": "колодцы прояснения3", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243LO0007", "ID_STRING": "NAME_TXT", "TEXT": "статуя дракона", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243LO0008", "ID_STRING": "NAME_TXT", "TEXT": "статуя клана", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243LO0009", "ID_STRING": "NAME_TXT", "TEXT": "вход на кладбище", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243LO000a", "ID_STRING": "NAME_TXT", "TEXT": "на кладбище", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243LO000b", "ID_STRING": "NAME_TXT", "TEXT": "средний голубой отблеск", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243LO000c", "ID_STRING": "NAME_TXT", "TEXT": "голубой отблеск 2", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243LO000d", "ID_STRING": "NAME_TXT", "TEXT": "Эльфы", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243LO000e", "ID_STRING": "NAME_TXT", "TEXT": "Появление эльфа", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243LO000f", "ID_STRING": "NAME_TXT", "TEXT": "лавка океанских амулетов", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243LO0010", "ID_STRING": "NAME_TXT", "TEXT": "появляется русалка", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243LO0011", "ID_STRING": "NAME_TXT", "TEXT": "появление фензбаха", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243LO0012", "ID_STRING": "NAME_TXT", "TEXT": "фензбах 1", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243LO0013", "ID_STRING": "NAME_TXT", "TEXT": "фензбах 2", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243LO0014", "ID_STRING": "NAME_TXT", "TEXT": "фензбах 3", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243LO0015", "ID_STRING": "NAME_TXT", "TEXT": "фензбах 4", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243LO0018", "ID_STRING": "NAME_TXT", "TEXT": "океанский амулет 2", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243LO0019", "ID_STRING": "NAME_TXT", "TEXT": "послание от клана легионов", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243LO001a", "ID_STRING": "NAME_TXT", "TEXT": "маг возле легионов", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243LO001b", "ID_STRING": "NAME_TXT", "TEXT": "дом дракона", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243LO001c", "ID_STRING": "NAME_TXT", "TEXT": "дом дракона2", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243LO001d", "ID_STRING": "NAME_TXT", "TEXT": "крестьяне защищаются", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243LO001e", "ID_STRING": "NAME_TXT", "TEXT": "сиккак", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243LO001f", "ID_STRING": "NAME_TXT", "TEXT": "анджаш", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243LO0020", "ID_STRING": "NAME_TXT", "TEXT": "сикках", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243LO0021", "ID_STRING": "NAME_TXT", "TEXT": "анджаша", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243RU0001", "ID_STRING": "TITLE", "TEXT": "Стоункип", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243RU0002", "ID_STRING": "TITLE", "TEXT": "Касселор", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243RU0004", "ID_STRING": "TITLE", "TEXT": "Башня Шамрока", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243RU0005", "ID_STRING": "TITLE", "TEXT": "Башня Бандербурга", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243RU0006", "ID_STRING": "TITLE", "TEXT": "Развалины Ригеля", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243RU0007", "ID_STRING": "TITLE", "TEXT": "Одальор", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243RU0009", "ID_STRING": "TITLE", "TEXT": "Древний курган", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243RU000a", "ID_STRING": "TITLE", "TEXT": "Башня Шамфурла", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243RU000b", "ID_STRING": "TITLE", "TEXT": "Покинутый храм", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243RU000c", "ID_STRING": "TITLE", "TEXT": "Крозил", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243RU000d", "ID_STRING": "TITLE", "TEXT": "Башня", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243RU000e", "ID_STRING": "TITLE", "TEXT": "Древний курган", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243RU000f", "ID_STRING": "TITLE", "TEXT": "Уайтрок", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243RU0010", "ID_STRING": "TITLE", "TEXT": "Заброшенные конюшни", "SEQ_NUM": 0},
-    {"NO_SCEN": "S243SC0000", "ID_OBJECT": "S243RU0011", "ID_STRING": "TITLE", "TEXT": "Громир", "SEQ_NUM": 0}
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243FT0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Трент",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243FT0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Прімера",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243FT0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Кеношанн",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243FT0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гардор",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243FT0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Траґоґ",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243FT0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Сулдон",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243FT0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Скарум",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243FT0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Врандок",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243FT0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Бреа",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243FT0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Брайтбурґ",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243FT000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Арфос",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243FT000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Фаркгем",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243TM0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Шадіель",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243TM0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Русалка",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243TM0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Фенсбух",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243TM0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Червоний дракон",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243TM0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Сіккім",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243TM0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Андраш",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Кальдерик",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Беґрезен",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Зітаар",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN001e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Головоріз",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN004b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Селянин",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN0051",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Зброєносець",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN0056",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Списоносець",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN005b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Чемпіон орків",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN005e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN0062",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гоблін",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN0066",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN006b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гоблін",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243PL0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Нейтрали",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243PL0000",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Немає опису раси",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243PL0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Старійшина Верік",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243PL0001",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Найвищий володар серед гномів, він відомий своєю запеклістю в бою та мужністю перед лицем переважаючих сил. Якось він бився сім днів і ночей проти могутнього червоного дракона АРФУРУЗОНА, щоб зрештою перемогти його.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243PL0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Зіґамуак",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243PL0002",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Кожна дитина тремтить, почувши це найганебніше ім'я. Цей володар пекла відомий своєю кровожерливістю. Кажуть, що він якось з'їв 1000 рабів на бенкеті, влаштованому Бетрезеном на честь перемоги над королівством світла.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243PL0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Офааль",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243PL0003",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Відома у свої часи як наймогутніша з адептів чорного мистецтва, ця володарка була вбита інквізитором Ворґелом, який поклав край її владі терору. Тепер вона воскресла як нежить, маючи намір підкорити кожного смертного своїй волі.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN0089",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Чарівник",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN008b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Списоносець",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN0098",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Списоносець",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN009a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Селянин",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN009d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Зброєносець",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN00a2",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Списоносець",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN00a6",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Списоносець",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN00a9",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Зброєносець",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN00ae",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Списоносець",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN00b3",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Майстер головорізів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN00b9",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Вовк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN00bc",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Селянин",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN00c1",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Імперський асасин",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN00c3",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Майстер головорізів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN00c8",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Селянин",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN00ce",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Вовк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN00cf",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Головоріз",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN00d2",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Вовк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN00db",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Майстер головорізів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN00de",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Майстер головорізів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN00e4",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Чемпіон орків",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN00e8",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN00eb",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гоблін",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN00f0",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Списоносець",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN00f6",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Кракен",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN00f7",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Кракен",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN00fa",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Кракен",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN00fc",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Вовк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN00ff",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Морський змій",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN0101",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Морський змій",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN0103",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Морський змій",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN0105",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Русалка",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN0109",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Кракен",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN010c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ящір",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN0110",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ящір",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN0113",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Вовк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN0115",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Кракен",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN0117",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Чемпіон орків",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN011b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ящір",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN0121",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Вовк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN0124",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Вовк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN0125",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Майстер головорізів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN012a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Вовк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN012c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Головоріз",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN0131",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Вовк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN0134",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Зброєносець",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN0138",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Списоносець",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN013d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Імперський асасин",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN0144",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Кракен",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN0145",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Кракен",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN0146",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Кракен",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN0148",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Морський змій",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN0149",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ящір",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN014b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Огр",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN0157",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Головоріз",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN0158",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Головоріз",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN015a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN015b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN015d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гоблін",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN0168",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN016c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN016d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гоблін",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN0177",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гоблін",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN0179",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Чемпіон орків",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN017a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN017c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Чемпіон орків",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN0182",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN0184",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гоблін",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN0186",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Троль",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN0187",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN018c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гоблін",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN0196",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Огр",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN0197",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Чемпіон орків",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN0198",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN019b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Чемпіон орків",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN019d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Огр",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN019e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Чемпіон орків",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN01a0",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Чемпіон орків",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Легіони, день 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV0000",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ку'квандар:\r\"Ха-ха! Так, володарю! Ми захопили місто на сході — Брантбурґ наш! Більшість селян утекла до міста Брайтбурґ; це наступне місто, яке наші війська прагнуть повалити! Уперед, за Легіон!\"\r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN01a2",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гірські клани, день 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV0001",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Снуркі \n\"Сірий туман, що котиться до нас з гори Анджажуар, тривожить людей, мій лорде... Це дуже зловісне видовище!\"\r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV0001",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Старійшина Верік\r\"Так! Що спричинило цей неприродний туман? Можливо, він несе чуму — чи в його серці живуть духи? Ми ще не розуміємо... Я пошлю наші війська на північ, до гори Анджажуар. Я мушу з'ясувати причину!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Нежить, день 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV0002",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Архілич\r\"Слухайте! Ви чуєте!\"\r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV0002",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Лич\r\"Так... Голос — без мови, той, що промовляє без слів!\"\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV0002",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Архілич\r\"Зерно нашого відродження перебуває тут... Ми мусимо охороняти його від усіх живих, бо багато хто прагнутиме знищити наше нове життя.\"\r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV0002",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "НОВА ЦІЛЬ: \nЗахистіть фонтан від загарбників.",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Нежить, день 3",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV0003",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Привид\r\"Слухай! Новий обов'язок — поширити чуму, поховану з нашими трупами 200 років тому. Йди далеко й широко; уся ця земля мусить лежати під нашим попелястим прапором! Убиті поповнять нашу армію через 200 років!\"\r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV0003",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "НОВА ЦІЛЬ: \nЗахистіть фонтан від загарбників.\rПеретворіть 60% землі на територію нежиті.",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN01a5",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гоблін",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Нежить: ельфи дають підказку",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV0004",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ельфійський володар\r\"Ви не можете завдати нам шкоди! Наша магія надто сильна. Я лише хочу допомогти... Вам варто прислухатися до моїх слів! Вас обдурили! Повернули до життя — щоб зробити рабами! Ви не живі, і вами маніпулює щось жахливе. Хтось смикає за ниточки, і ви мертві, щоб це усвідомити!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV0004",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Шадіель\r\"Лише ви самі можете врятувати себе! Ідіть на південь, з гори... Під водоспадом є кладовище. Там ви знайдете господаря своєї долі, що ховається. Це моя порада — хай вона вам допоможе, нещасні душі.\"\r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV0004",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Привид\r\"Він зникає, перш ніж ми встигаємо його вразити! Неважливо, ми мусимо зробити цей пишний грот нашою стерильною вотчиною.\"\r \n",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV0004",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Баньші\r\"Зачекай — земля не вмирає під моїм дотиком! Їхні землі невпинно зелені. Що це за магія? Як так, що я не пам'ятаю цих дивовижних ельфів і їхніх звичаїв? Насправді... я нічого не пам'ятаю!\"\r \n",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гірські клани, день 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV0005",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Граддок\r\"Мій лорде! Слухайте! Ми прийшли з новинами про нашу експедицію — експедицію на вершину гори Анджажуар!\"\r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV0005",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Старійшина Верік\r\"Гора Анджажуар? То ви дослідили сірий туман, що огорнув гору? Які новини?\"\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV0005",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Граддок\r\"Мерзота, мій лорде! Надто жахливо!\"\r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV0005",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Граддок\r\"Це Анджажуар! Їх воскресили — мешканців гір Анджажуар!!! 200 років тому чума знищила їхній рід... А тепер — їхні тіла виснажені, та сили ходити в них ще достатньо!\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV0005",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Снуркі\r\"Анджажуар!? Як і навіщо їх відродили?\"\r \n",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV0005",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Старійшина Верік\r\"Ми мусимо це з'ясувати... Загін уже послано до гори! Пошліть розвідників — готуйте війська до того, що ви вже бачили!\"\r \n",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гірські клани, день 3",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV0006",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Снуркі \n\"Мій лорде! Минулої ночі я вивчав тексти Ґуанти... Я шукав відповіді. У тексті йдеться про прекрасний фонтан, який Анджажуар охороняли за життя.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV0006",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Снуркі\r\"Я вважаю, нам слід шукати цей фонтан! Написано, що він має владу над Анджажуаром і в житті, і в смерті. Можливо, саме це дало Анджажуару це жахливе напівжиття!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV0006",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Старійшина Верік\r\"На вершину гори Анджажуар! Знайдіть фонтан! Але будьте обережні! Наш шлях усіяний небезпеками!\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN01a8",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гоблін",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Легіони, день 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV0007",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Демонолог\r\"Сір, новий ворог повзе серед нас — сіра армія нежиті!\"\r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV0007",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Зіґамуак\r\"Назви загарбників!\"\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV0007",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Демонолог\r\"Це давній рід Анджажуар — повернувся, щоб знову правити своєю горою після такого довгого часу! Їхнє повернення з-за завіси смерті — загадка... Я хочу це дослідити, володарю.\"\r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV0007",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Зіґамуак\r\"Так! Воскресити цілий рід — це справді велично! Ми мусимо мати цю силу на службі Легіонів! Жоден інший рід не повинен володіти цим мистецтвом... Що тоді нас зупинить?\"\r \n",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Легіони, день 3",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV0008",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Пандемонеус\r\"Володарю, минулої ночі я вивчав тексти Ґуанти... У них згадується прекрасний фонтан, який охороняв Анджажуар.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV0008",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Пандемонеус\r\"Я вважаю, нам слід шукати цей фонтан. Бо написано, що він має владу над Анджажуаром і в житті, і в смерті!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV0008",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Пандемонеус\r\"Ми мусимо піти на територію Анджажуару, щоб знайти фонтан! Аж на саму вершину великої гори Анджажуар!\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV0008",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Лорд Зіґамуак\r\"Твоя робота вражає. Поширте звістку! Ми мусимо зробити все, щоб знайти фонтан, який керує життям і смертю!\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Легіони входять у Брайтбурґ",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV0009",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Селянин\r\"Ні! Вам не знищити наше місто, як ви знищили Брантбурґ!\"\r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Нежить, день 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV000a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Архілич\r\"Ці братські могили 200 років були нашим місцем спочинку... Тепер ми, Анджажуар, знову виповзли з цих ям на поверхню! Солодка свобода!\"\r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Перемога Легіонів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV000b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Демон\r\"Ааа! Він прекрасний! Я відчуваю силу, що виходить із його мерехтливої поверхні!\"\r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV000b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Виродок\r\"Він наш! Володарю... Ми зможемо правити живими за допомогою армій мертвих!\"\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN01ad",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Перемога Гірських кланів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV000c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Королівський вартовий\r\"Ось він, фонтан наш...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Перемога нежиті",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV000d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Привид\r\"Ми поширили чуму по землях. Голос тепер заспокоюється... Він намагається замовкнути нас! Ні, ми не повинні... не померти... знову... не знову!\"\r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV000d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Лич\r\"Життєва сила вислизааає...\"\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN01af",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Троль",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV000e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Клани: океанічна крамниця 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV000e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Тендіфут\r\"Крамар запропонував мені океанічний оберіг! Може, нам варто повернутися і забрати цю прикрасу?\"\r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV000f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Клани: увімкнути океанічну крамницю 1 і 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV0010",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Клани: океанічна крамниця, успіх",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV0010",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Тендіфут\r\"Не можу повірити, що крамар віддав таку гарну річ! Він каже, що його народ вважає мушлі нещасливими.\"\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV0010",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Русалка\r\"Зачекайте! Я чула, ви говорили про оберіг. Вибачте, але я законна власниця того оберега! Правда, він не має справжньої цінності, але для мене — дуже багато... Це був подарунок, загублений давно.\"\r \n",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV0010",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Тендіфут\r\"Що ж, ми повернемо його вам, прекрасна пані!\"\r \n",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV0010",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Русалка\r\"А натомість я даю вам це, щоб допомогти вам у морі.\"\r \n",
+      "SEQ_NUM": 6
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV0011",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Нежить: ляльковик",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV0011",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Фенсбух\r\"Люди Анджажуару?! Що привело вас сюди — до мене! Це були не мої накази!\"\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV0011",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Лич\r\"Так! Я пам'ятаю голос цієї людини! Він — джерело голосу... Я впізнаю його тон.\"\r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV0011",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Баньші\r\"Але... Голос давно вже мене не веде. Мій розум був тихим і порожнім. Гадаю, так було не завжди!\"\r \n",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV0011",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Фенсбух\r\"Ах! Я починаю втрачати владу над ордою... Вони зайшли надто далеко від фонтана, щоб їх можна було контролювати!\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV0011",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Лич\r\"Ха-ха-ха! Ми вільні робити, що забажаємо! Що ж нам зробити з цим — тим, хто посмів нами керувати!\"\r \n",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV0011",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Фенсбух \r\"Будь ласка! Не мене вам треба знищити. Саме фонтан насправді тримає ваші життя у своїх руках. Саме його ви мусите знищити, щоб звільнитися!\"",
+      "SEQ_NUM": 6
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV0011",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Лич\r\"Мовчи! Відтепер ми самі вирішуватимемо твою долю — і свою власну!\"\r \n",
+      "SEQ_NUM": 7
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN01b3",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Вовк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV0012",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Нежить: Фенсбух рухається 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV0013",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Нежить: Фенсбух рухається 3",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV0014",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Клани: океанічна крамниця 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV0014",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Тендіфут\r\"Крамар запропонував мені океанічний оберіг! Може, нам варто повернутися і забрати цю прикрасу?\"\r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN01b6",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Вождь варварів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV0016",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Клани: Легіони палять",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV0016",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Посланець Легіонів\r\"Навіть не намагайтеся дістатися фонтана! Якщо вам це вдасться, ми лише вистежимо вас і знищимо... У вас немає шансів, напівлюди!",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN01b8",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Вождь варварів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV0017",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Легіони: непокора кланів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV0017",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Посланець Кланів\r\"Ми не дамо вам захопити фонтан! Ми не заспокоїмося, доки він не стане нашим...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV0018",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Легіони: дракон",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV0018",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Дораґон\r\"Сюди! Так, сюди — до статуї дракона! Я знаю, ви мене не бачите... Але мені потрібна ваша допомога! Мене ув'язнив у цій статуї боягуз-крамар Єґґар.\"\r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV0018",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Дораґон\r\"Його крамниця поруч... Вкрадіть око Дораґона у цього негідника, коли він не дивитиметься! Воно в його товарі, і воно безцінне — бо містить мою сутність! Той, хто ним володіє, керує мною; якщо ж я не в своєму тілі...\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV0018",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Культист\r\"Чарівне око! Чи варто нам вкрасти його і допомогти ув'язненому звірові? Ходімо до крамниці й подивимося, чи побачимо його серед товарів...\"\r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV001b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Легіони: дракона виконано",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV001b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Дораґон\r\"Дякую! Я все ще слабкий після такого довгого ув'язнення в цьому камені, але все одно присягаю вам життям — я вам зобов'язаний! Хоч за 15 днів я мушу повернутися додому, без належної підготовки я загину...\"\r",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV001c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Перемога нежиті теж",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV001c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Лич\r\"Нашого володаря більше немає. Тепер мій розум тихий! І самотній...\"\r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV001c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Архілич\r\"Я пам'ятаю! Обличчя, міста, друзів... Я пам'ятаю життя, яким воно було колись!\"\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV001c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Лич\r\"Що з нами стане? Як нам жити в цьому світі як чудовиська?\"\r \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV001e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Легіони: дракон іде додому",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV001e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Дораґон\r\"Ми наближаємося до мого лігва! Дякую вам, брати, тут я з вами прощаюся... Візьміть це, один із моїх найдорожчих скарбів.\"\r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV001f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Легіони: вбити дракона",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV001f",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Пандемонеус\r\"Де схованка скарбів цього великого звіра? Обшукайте місцевість!\"\r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV001f",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Одержимий \n\"Ми знайшли лігво дракона, володарю. Воно дало воістину щедру нагороду!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN01c1",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Троль",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV0020",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Нежить, день 10",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV0020",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Привид\r\"Голос, я більше не чую його. Він згас. Яка наша мета тут?\"\r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN01c2",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Чемпіон орків",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV0021",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Легіони володіють Фаркгемом",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV0021",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Культист\r\"Ми наближаємося до гори Анджажуар! Таємничий фонтан уже в межах досяжності!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV0022",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Легіони володіють Бреа",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV0022",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Демон\r\"Ха-ха! Легіони знищують усе на своєму шляху! Ми мусимо продовжити наш грабіж на захід — там передгір'я гори Анджажуар.\"\r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV0023",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Легіони володіють Брайтбургом",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV0023",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Молох\r\"Спершу впав Брантбурґ, тепер Брайтбурґ! Наші володіння поширяться далеко й широко.\"\r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN01c5",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Огр",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV0024",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Легіони володіють Трагогом",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV0024",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Демон \n\"Тепер ми на території Гірських кланів, сір... Нам тут нема чого робити, бо фонтан — наше єдине бажання! Артефакт, що керує смертю!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV0025",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Легіони володіють Гардором",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV0025",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Культист\r\"Зеленошкірі — єдині створіння, які зробили гору Анджажуар своїм домом у минулі роки. Клімат і пам'ять про чуму тримають усіх розумних істот подалі.\"\r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV0026",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Легіони володіють Врандоком",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV0026",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Архідиявол \n\"Так! Ми досягли передгір'я гори Анджажуар. Сірий туман уже майже над нами...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV0027",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Легіони володіють Сулдоном",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV0027",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Антипаладин\r\"Ми зайшли так далеко... Брама, що охороняє фонтан, лежить на захід; крізь туман.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV0028",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Легіони володіють Скарумом",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV0028",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Культист\r\"Дайте оглянути цей сувій. Він може мати якесь значення! Цікаво, який інтерес зеленошкірі мають до магічних знарядь.\"\r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV0029",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Клани володіють Арфосом",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV0029",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Друїдеса\r\"Варвари збудували ці грубі оселі... Це єдине місце, де вони можуть жити вільно... поза будь-якою цивілізацією.\"\r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN01cb",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Троль",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV002a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Клани володіють Бреа",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV002a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Королівський вартовий\r\"Передгір'я гори Анджажуар уже близько. Якщо ми дістанемося фонтана раніше за злі легіони, усе буде в безпеці.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV002b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Клани володіють Фаркгемом",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV002b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Інженер\r\"Мій лорде, ми надто далеко відійшли від гори Анджажуар... Так далеко, що опинилися на території Легіонів!\"\r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV002c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Клани володіють Скарумом",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV002c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Інженер\r\"Тепер ми входимо на територію зеленошкірих. Невіглаські дикуни!\"\r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV002c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Архідруїдеса\r\"Зачекайте! Під цим кам'яним ідолом щось сховано...\"\r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV002d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Клани володіють Брайтбургом",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV002d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Алхімік\r\"Боюся, Легіони дістануться Анджажуару раніше за нас. Мій лорде, що станеться, якщо легіони знайдуть фонтан Анджажуару?\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV002e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Клани володіють Гардором",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV002e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Королівський вартовий\r\"Лише зеленошкірі й варвари настільки дурні, щоб жити в цьому суворому краї. Тінь чуми 200 років чіплялася за ці гірські схили. А тепер жертви лиха повернулися.\"\r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV002f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Клани володіють Врандоком",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV002f",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Друїдеса\r\"Передгір'я гори Анджажуар уже близько! Якщо ми дістанемося фонтана раніше за злі легіони, усе буде в безпеці...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV0030",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Клани володіють Сулдоном",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV0030",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Хранитель знань\r\"Можливо, ми випередили демонів на шляху до вершини. Тепер, якщо ми зможемо безпечно пройти крізь браму на заході, клани будуть у безпеці. І Анджажуар буде звільнений.\"\r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV0031",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Нежить володіє Гардором",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV0031",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Лич\r\"Так! Спробуйте зупинити нас — смертні... Ми — сама смерть!\"\r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN01d3",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Чемпіон орків",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV0032",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Нежить володіє Трагогом",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV0032",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Привид\r\"Навіть менші створіння уражені чумою, яку ми несемо!\"\r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV0033",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Нежить володіє Брайтбургом",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV0033",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Зомбі\r\"Що нам робити далі, володарю?\"\r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV0034",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Нежить володіє Бреа",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV0034",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Примара\r\"Мені страшно! Ми зайшли надто далеко від фонтана. Чи він усе ще в безпеці? А голос нашого Володаря покинув нас; ми самі...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV0035",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Чарівник атакує зло",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV0035",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Білий чарівник\r\"Назад, демони! Назад у ваше нечисте царство!\"\r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV0036",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Селяни захищаються",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV0036",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Селянин\r\"Ні! Ми більше не дозволимо вам псувати невинних...\"\r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV0037",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Нежить володіє Фаркгемом",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV0037",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Некромант\r\"Голос! Голос згас... Я більше не чую його порад!\"\r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV0038",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Нежить володіє Врадоком",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV0038",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Воїн-скелет\r\"Ми ширимось, ширимось... Поки весь світ не стане нашим!\"\r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV0038",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Архілич\r\"Так, цього вимагає голос — наш Володар...\" \r \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN01db",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Вовк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV003a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Нежить володіє Сулдоном",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV003a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Архілич\r\"Чума косить усіх, хто наважиться наблизитися до нас! Це наш обов'язок і наше завдання...\"\r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV003b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Нежить володіє Скарумом",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV003b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Посвячений\r\"Так! Упало ще більше тіл — усе для нашого володаря...\"\r \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV003c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Легіони: Фенсбух рухається 4",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN01de",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Вовк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV003d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Нежить: Фенсбуха увімкнено",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV003e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Нежить, день 4: зміна цілі",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243EV003e",
+      "ID_STRING": "OBJECT_TXT",
+      "TEXT": "Легіони: \nЗнайдіть Фонтан — джерело відродження Анджажуару. \n \nКлани: \nЗнайдіть Фонтан і знищте його злий вплив. \n \nНежить: \nПеретворіть 60% території. \nЯкщо ворог дістанеться фонтана, знищте його, перш ніж він досягне мети. \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN01e2",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Вождь варварів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN01fa",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Русалка",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN01ff",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN0200",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN0205",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN0206",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гоблін",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN0209",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN020e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Чемпіон орків",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN0211",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Чемпіон орків",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN0212",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гоблін",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN0218",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Вовк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN021a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Майстер головорізів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN021d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Чемпіон орків",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN021f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN0222",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Огр",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN0230",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Чемпіон орків",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN0235",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN024f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Білий ведмідь",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN025a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Заоріш",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243UN025e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Магнерик",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243SI0000",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Крамниця Кілґаара",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243SI0000",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "У моїй крамниці більше див, ніж у будь-якій іншій в окрузі!",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243SI0001",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Крамниця Сріднера",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243SI0001",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Погляньте! У мене є зілля на будь-який випадок!",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243SI0002",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Вежа Анхіри",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243SI0002",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "У мене є кілька потужних нових заклять, які можуть тебе зацікавити.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243SI0003",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Вежа Яеґера",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243SI0003",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "У мене є закляття для всіх... Прошу, заходьте!",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243SI0004",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Крамниця Ебхона",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243SI0004",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Я продаю все... за відповідну ціну.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243SI0005",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Табір Золтара",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243SI0005",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Я тренуватиму твоїх воїнів за плату.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243SI0006",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Табір Кланґора",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243SI0006",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Ага! Мої звірі завжди готові до бою!",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243SI0007",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Вежа Матемора",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243SI0007",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Я володію багатьма магічними заклинаннями.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243SI0008",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Крамниця Яґґера",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243SI0008",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Усе, що я маю, продається.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243LO0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "затоплене село",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243LO0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "анджуар",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243LO0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "колодязі прояснення 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243LO0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "колодязі прояснення 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243LO0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "колодязі прояснення 3",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243LO0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "статуя дракона",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243LO0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "статуя клану",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243LO0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "вхід на кладовище",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243LO000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "на кладовищі",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243LO000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "синє сяйво посередині",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243LO000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "синє сяйво 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243LO000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "ельфи",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243LO000e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Поява ельфа",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243LO000f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "крамниця океанічних оберегів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243LO0010",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "з'являється русалка",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243LO0011",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "поява Фенсбуха",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243LO0012",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Фенсбух 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243LO0013",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Фенсбух 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243LO0014",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Фенсбух 3",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243LO0015",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Фенсбух 4",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243LO0018",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "океанічний оберіг 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243LO0019",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "послання клану Легіонів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243LO001a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "маг біля Легіонів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243LO001b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "дім дракона",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243LO001c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "дім дракона 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243LO001d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "селяни захищаються",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243LO001e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "сіккак",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243LO001f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "анджаш",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243LO0020",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "сікках",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243LO0021",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "анджаша",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243RU0001",
+      "ID_STRING": "TITLE",
+      "TEXT": "Стоункіп",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243RU0002",
+      "ID_STRING": "TITLE",
+      "TEXT": "Касселор",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243RU0004",
+      "ID_STRING": "TITLE",
+      "TEXT": "Вежа Шамрока",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243RU0005",
+      "ID_STRING": "TITLE",
+      "TEXT": "Вежа Бандербурґа",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243RU0006",
+      "ID_STRING": "TITLE",
+      "TEXT": "Руїни Ригеля",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243RU0007",
+      "ID_STRING": "TITLE",
+      "TEXT": "Одалір",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243RU0009",
+      "ID_STRING": "TITLE",
+      "TEXT": "Старий курган",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243RU000a",
+      "ID_STRING": "TITLE",
+      "TEXT": "Вежа Шамфурла",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243RU000b",
+      "ID_STRING": "TITLE",
+      "TEXT": "Покинутий храм",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243RU000c",
+      "ID_STRING": "TITLE",
+      "TEXT": "Кросіель",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243RU000d",
+      "ID_STRING": "TITLE",
+      "TEXT": "Вежа",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243RU000e",
+      "ID_STRING": "TITLE",
+      "TEXT": "Старий курган",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243RU000f",
+      "ID_STRING": "TITLE",
+      "TEXT": "Вайтрок",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243RU0010",
+      "ID_STRING": "TITLE",
+      "TEXT": "Покинута стайня",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S243SC0000",
+      "ID_OBJECT": "S243RU0011",
+      "ID_STRING": "TITLE",
+      "TEXT": "Ґроммір",
+      "SEQ_NUM": 0
+    }
   ]
 }

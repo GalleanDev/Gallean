@@ -1,371 +1,2567 @@
 {
   "formatVersion": 1,
   "rows": [
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN0006", "ID_STRING": "NAME_TXT", "TEXT": null, "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN0007", "ID_STRING": "NAME_TXT", "TEXT": "Торн", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN0009", "ID_STRING": "NAME_TXT", "TEXT": "Веллс", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN0014", "ID_STRING": "NAME_TXT", "TEXT": "Последователь культа", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN0015", "ID_STRING": "NAME_TXT", "TEXT": null, "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN0016", "ID_STRING": "NAME_TXT", "TEXT": null, "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN0017", "ID_STRING": "NAME_TXT", "TEXT": null, "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN0018", "ID_STRING": "NAME_TXT", "TEXT": "Последователь культа", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN0019", "ID_STRING": "NAME_TXT", "TEXT": null, "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN001a", "ID_STRING": "NAME_TXT", "TEXT": null, "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN001b", "ID_STRING": "NAME_TXT", "TEXT": null, "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN001c", "ID_STRING": "NAME_TXT", "TEXT": "Последователь культа", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN001d", "ID_STRING": "NAME_TXT", "TEXT": null, "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN001e", "ID_STRING": "NAME_TXT", "TEXT": null, "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN001f", "ID_STRING": "NAME_TXT", "TEXT": null, "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN0022", "ID_STRING": "NAME_TXT", "TEXT": "Фейнс", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136EV0000", "ID_STRING": "NAME_TXT", "TEXT": "Wells Ownership", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136EV0000", "ID_STRING": "POPUP_TXT", "TEXT": "Фирвенн \n\"Человек, мы решили последовать за тобой в твой лагерь. Но предупреждаю, не пытайся обмануть нас, или...\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136EV0000", "ID_STRING": "POPUP_TXT", "TEXT": "Тора'ак \n\"Или ты получишь стрелу в шею еще до того, как откроешь рот, чтобы закричать!\"", "SEQ_NUM": 1},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136EV0000", "ID_STRING": "POPUP_TXT", "TEXT": "Веллс \n\"Мудрое решение, лесной народ. Я уверен, что все случившееся - простое недоразумение. Вам не стоит беспокоиться обо мне. Я уверен, демоны не дадут нам заскучать.\"", "SEQ_NUM": 2},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136EV0000", "ID_STRING": "POPUP_TXT", "TEXT": "Веллс \n\"Если мы собираемся пройти рядом с городом Орбак, я бы посоветовал отправить меня вперед. Я бы хотел... Вернуть... Эти стрелы владельцам.\"", "SEQ_NUM": 5},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136EV0001", "ID_STRING": "NAME_TXT", "TEXT": "День 1", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136EV0001", "ID_STRING": "POPUP_TXT", "TEXT": "Разведчик \n\"Мой господин, приближается человек.\"", "SEQ_NUM": 1},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136EV0001", "ID_STRING": "POPUP_TXT", "TEXT": "Тора'ак \n\"В чем проблема? Всадите в него стрелу!\"", "SEQ_NUM": 2},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136EV0001", "ID_STRING": "POPUP_TXT", "TEXT": "Разведчик \n\"Кто-то уже успел сделать это до нас...\"", "SEQ_NUM": 3},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136EV0001", "ID_STRING": "POPUP_TXT", "TEXT": "Веллс \n\"Пожалуйста, опустите ваши луки! Я не собираюсь сражаться. Как видите, я уже получил свое.\"", "SEQ_NUM": 4},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136EV0001", "ID_STRING": "POPUP_TXT", "TEXT": "Тора'ак \n\"Как ты осмелился войти в наш лес? Без всякого сомнения, ты знаешь, как опасно сейчас находиться на землях эльфов?\"", "SEQ_NUM": 5},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136EV0001", "ID_STRING": "POPUP_TXT", "TEXT": "Веллс \n\"Меня послал мой король, чтобы пригласить ваших послов на совет. Недавние события привели его советников в замешательство. Я сам живу в лесу и не занимаюсь политикой, но я получил приказ проводить вас в наш лагерь.\"", "SEQ_NUM": 6},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136EV0001", "ID_STRING": "POPUP_TXT", "TEXT": "Тора'ак \n\"Достаточно. Но почему это должно нас интересовать? И почему у тебя стрела в спине?\"", "SEQ_NUM": 7},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136EV0001", "ID_STRING": "POPUP_TXT", "TEXT": "Веллс \n\"Может, эльфы и сумеют восстановить мир с Империей, но это не моя забота. В этих лесах прячутся демоны. Я могу провести вас мимо них - как видите, в их колчанах стало на одну стрелу меньше.\"", "SEQ_NUM": 8},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136EV0001", "ID_STRING": "POPUP_TXT", "TEXT": "Веллс \n\"Я разобью лагерь и позабочусь о своих ранах, хотя кажется, что мой мешок пострадал больше меня. Мы должны двигаться быстро, поэтому я могу дать вам только две ночи на размышления.\"", "SEQ_NUM": 9},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN0025", "ID_STRING": "NAME_TXT", "TEXT": null, "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN0026", "ID_STRING": "NAME_TXT", "TEXT": null, "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136EV0003", "ID_STRING": "NAME_TXT", "TEXT": "Kill Wells", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136EV0003", "ID_STRING": "POPUP_TXT", "TEXT": "Веллс \n\"Почему?!\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136EV0003", "ID_STRING": "POPUP_TXT", "TEXT": "Тора'ак \n\"Например, потому, что я чувствую себя лучше, когда вокруг нет людей. Что ты думаешь, Фирвенн?\"", "SEQ_NUM": 1},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136EV0003", "ID_STRING": "POPUP_TXT", "TEXT": "Фирвенн \n\"...\"", "SEQ_NUM": 2},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN0027", "ID_STRING": "NAME_TXT", "TEXT": null, "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136EV0004", "ID_STRING": "NAME_TXT", "TEXT": "День 2", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136EV0004", "ID_STRING": "POPUP_TXT", "TEXT": "Разведчик \n\"Следопыт все еще там. Он очень терпелив.\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136EV0004", "ID_STRING": "POPUP_TXT", "TEXT": "Фирвенн \n\"Кажется, это честный человек. Я думаю, нам стоит отправить с ним наших представителей. Быть может, Галлеан хочет, чтобы мы все же избежали войны.\"", "SEQ_NUM": 1},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136EV0004", "ID_STRING": "POPUP_TXT", "TEXT": "Оракул \n\"Я слушала... Но никаких указаний не было. Я слышу рыдания, а затем смех. Неужели возможно, чтобы... Я хочу сказать... Может ли бог сойти с ума?\"", "SEQ_NUM": 2},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136EV0004", "ID_STRING": "POPUP_TXT", "TEXT": "Тора'ак \n\"Сойти с ума? Мы возвращаемся к своим корням! Мы дикое племя - силы природы, вечная угроза миру цивилизаций. Скорее Галлеан обрел разум! Мы должны убить человека. Для чего просить мира, если мы знаем, что стало первопричиной этого конфликта?\"", "SEQ_NUM": 3},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136EV0004", "ID_STRING": "POPUP_TXT", "TEXT": "Иллюмиэль \n\"Быть может, мы просто не в силах понять замыслы Галлеана. Я согласна с Тора'аком. Мы не должны говорить с ними ни о чем, однако я не думаю, что нам следует убить этого человека. Кто знает... Он тоже может быть частью божественного плана.\"", "SEQ_NUM": 4},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136EV0004", "ID_STRING": "POPUP_TXT", "TEXT": "Тора'ак \n\"Я ожидаю вашего решения. Если вы прикажете убить его, это нужно сделать сегодня. Если мы собираемся отпустить его, нам нужно выходить уже завтра.\"", "SEQ_NUM": 5},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN0028", "ID_STRING": "NAME_TXT", "TEXT": null, "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN0029", "ID_STRING": "NAME_TXT", "TEXT": "Вилдрен", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136EV0006", "ID_STRING": "NAME_TXT", "TEXT": "Wells to Ambush1", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136EV0006", "ID_STRING": "POPUP_TXT", "TEXT": "Веллс \n\"Я знаю, вы еще здесь. Покажитесь!\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136EV0006", "ID_STRING": "POPUP_TXT", "TEXT": "Берсерк \n\"Ты! Скоро!\"", "SEQ_NUM": 1},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN002a", "ID_STRING": "NAME_TXT", "TEXT": null, "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136EV0007", "ID_STRING": "NAME_TXT", "TEXT": "Wellsnot to Ambush1", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136EV0007", "ID_STRING": "POPUP_TXT", "TEXT": "Тора'ак \n\"Засада!\"", "SEQ_NUM": 2},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN002b", "ID_STRING": "NAME_TXT", "TEXT": null, "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136EV0008", "ID_STRING": "NAME_TXT", "TEXT": "Berzerker Slain", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136EV0008", "ID_STRING": "POPUP_TXT", "TEXT": "Разведчик \n\"Слуги Бетрезена... Без сомнения, следопыт людей мог бы предупредить нас об их присутствии, позволь мы ему вести нас...\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136EV0008", "ID_STRING": "POPUP_TXT", "TEXT": "Ты не должен сомневаться в решении своих повелителей. Мы действуем от имени Галлеана. Он не позволит нам ошибиться.", "SEQ_NUM": 1},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN002c", "ID_STRING": "NAME_TXT", "TEXT": null, "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136EV0009", "ID_STRING": "NAME_TXT", "TEXT": "SpelltrapWells", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136EV0009", "ID_STRING": "POPUP_TXT", "TEXT": "Веллс \n\"Подождите! Видите этот ожог? Демоны едва не убили меня своими огненными ловушками.\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136EV0009", "ID_STRING": "POPUP_TXT", "TEXT": "Веллс \n\" Здесь. Я... Совершенно уверен... Что теперь она не сработает, когда мы пройдем.\"", "SEQ_NUM": 2},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136EV000a", "ID_STRING": "NAME_TXT", "TEXT": "SpelltrapWellsNot", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136EV000a", "ID_STRING": "POPUP_TXT", "TEXT": "Разведчик \n\"А-а! Демоны оставили в этих лесах ловушки!\"", "SEQ_NUM": 1},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN002e", "ID_STRING": "NAME_TXT", "TEXT": "Мемрик", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136EV000b", "ID_STRING": "NAME_TXT", "TEXT": "Wells Hidden Stash", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136EV000b", "ID_STRING": "POPUP_TXT", "TEXT": "Веллс \n\"А-га. Я спрятал здесь кое-что, когда демоны взяли мой след. Одну минуту.\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136EV000b", "ID_STRING": "POPUP_TXT", "TEXT": "Веллс \n\"Это поможет нам купить припасы.\"", "SEQ_NUM": 2},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN002f", "ID_STRING": "NAME_TXT", "TEXT": null, "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN0030", "ID_STRING": "NAME_TXT", "TEXT": null, "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136EV000d", "ID_STRING": "NAME_TXT", "TEXT": "День 12", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136EV000d", "ID_STRING": "POPUP_TXT", "TEXT": "Тора'ак \n\"Лазутчики Бетрезена все еще блуждают по этим лесам в поисках того следопыта. Неудивительно, что мы не получали известий от Империи... Демоны убивают их посланников прежде, чем они доберутся до нас.\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136EV000d", "ID_STRING": "POPUP_TXT", "TEXT": "Иллюмиэль \n\"У нас нет выбора; мы должны преодолеть любое испытание, которому подвергнет нас темный бог.\"", "SEQ_NUM": 1},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136EV000d", "ID_STRING": "POPUP_TXT", "TEXT": "Тора'ак \n\"Да, но эти создания совершенно безумны... Они надают друг на друга так же, как они нападают на врагов.\"", "SEQ_NUM": 2},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN0031", "ID_STRING": "NAME_TXT", "TEXT": null, "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136EV000f", "ID_STRING": "NAME_TXT", "TEXT": "WellsBetrayed", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136EV000f", "ID_STRING": "POPUP_TXT", "TEXT": "Веллс \n\"Мы уже возле лагеря. Мои товарищи вне всякого сомнения будут нервничать, поэтому я советую двигаться медлен...\"", "SEQ_NUM": 1},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136EV000f", "ID_STRING": "POPUP_TXT", "TEXT": "Бандит \n\"Он ведет нас на смерть! Так просто мы не сдадимся!\"", "SEQ_NUM": 2},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136EV000f", "ID_STRING": "POPUP_TXT", "TEXT": "Веллс \n\"Нет! Я... Ах!\"", "SEQ_NUM": 3},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136EV000f", "ID_STRING": "POPUP_TXT", "TEXT": "Фирвенн \n\"Глупец! Ты только что начал войну! Ты этого хотел? Под стражу его!\"", "SEQ_NUM": 5},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136EV000f", "ID_STRING": "POPUP_TXT", "TEXT": "Смотритель \n\"С удовольствием, моя госпожа.\"", "SEQ_NUM": 6},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136EV0010", "ID_STRING": "NAME_TXT", "TEXT": "Empire Meeting", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136EV0010", "ID_STRING": "POPUP_TXT", "TEXT": "Люди, мы приближаемся! Мы не собираемся нападать!", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136EV0010", "ID_STRING": "POPUP_TXT", "TEXT": "Фейнс \n\"Где Веллс? Пожалуйста, отправьте его вперед, и мы сможем начать эти неприятные переговоры...\"", "SEQ_NUM": 1},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136EV0010", "ID_STRING": "POPUP_TXT", "TEXT": "Веллса больше нет с нами. Не сомневайтесь, мы наказали виновных в его гибели.", "SEQ_NUM": 2},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136EV0010", "ID_STRING": "POPUP_TXT", "TEXT": "Виллдрен \n\"Они убили его! Я так и знал! Этот омерзительный народ убивал всех наших посланников!\"", "SEQ_NUM": 3},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136EV0010", "ID_STRING": "POPUP_TXT", "TEXT": "Мемрик \n\"Мы должны немедленно сообщить королю Эмри!\"", "SEQ_NUM": 4},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136EV0010", "ID_STRING": "POPUP_TXT", "TEXT": "Тора'ак \n\"Остановите их!\"", "SEQ_NUM": 5},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136EV0010", "ID_STRING": "OBJECT_TXT", "TEXT": "Убить посланников Империи, прежде чем они доставят свои сообщения.", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN0034", "ID_STRING": "NAME_TXT", "TEXT": "Людоед", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136EV0011", "ID_STRING": "NAME_TXT", "TEXT": "Мемрик убит", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136EV0011", "ID_STRING": "POPUP_TXT", "TEXT": "Мемрик \n\"Вы выиграли не так уж много времени... Эмри еще увидит вашу смерть.\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN0035", "ID_STRING": "NAME_TXT", "TEXT": "Вождь орков", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136EV0012", "ID_STRING": "NAME_TXT", "TEXT": "Мемрик победил", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136EV0012", "ID_STRING": "POPUP_TXT", "TEXT": "Мемрик \n\"Ха! Наслаждайтесь поражением, эльфы! Ждать осталось недолго, скоро Империя раздавит ваши жалкие леса всем своим весом!\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136EV0013", "ID_STRING": "NAME_TXT", "TEXT": "Фенс победил", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136EV0013", "ID_STRING": "POPUP_TXT", "TEXT": "Фейнс \n\"Прощайте, эльфы. Мы еще встретимся, но моя армия будет намного, намного сильней. Ха-ха-ха!\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136EV0014", "ID_STRING": "NAME_TXT", "TEXT": "Виллдрен победил", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136EV0014", "ID_STRING": "POPUP_TXT", "TEXT": "Виллдрен \n\"Убийцы! Спасайте свои жалкие шкуры, потому что когда я вернусь, я обрушу на ваши головы всю ярость Империи!\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136EV0015", "ID_STRING": "NAME_TXT", "TEXT": "Эльфы победили", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136EV0015", "ID_STRING": "POPUP_TXT", "TEXT": "Тора'ак \n\"Кончено. Но что делать дальше?\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136EV0015", "ID_STRING": "POPUP_TXT", "TEXT": "Оракул \n\"Мы идем в лагерь людей, как и планировалось раньше. Галлеан не давал нам других указаний.\"", "SEQ_NUM": 1},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136EV0015", "ID_STRING": "POPUP_TXT", "TEXT": "Фирвенн \n\"Буря уже началась. Мы должны покончить с этим здесь и сейчас. Империя обязательно нападет на наши земли, если мы просто отступим. Возможно, еще осталась надежда на благоразумные переговоры.\"", "SEQ_NUM": 2},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136EV0015", "ID_STRING": "POPUP_TXT", "TEXT": "Тора'ак \n\"Я бы не стал на это рассчитывать.\"", "SEQ_NUM": 3},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136EV0016", "ID_STRING": "NAME_TXT", "TEXT": "Веллс убит врагами", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136EV0016", "ID_STRING": "POPUP_TXT", "TEXT": "Тора'ак \n\"Следопыт людей убит. Очень жаль. Несмотря на принадлежность к этой расе, он был храбр.\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136EV0017", "ID_STRING": "NAME_TXT", "TEXT": "Orbuk Taken", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136EV0017", "ID_STRING": "POPUP_TXT", "TEXT": "Гоблин \n\"Их слишком много! Бежим! Бежим!\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136EV0017", "ID_STRING": "POPUP_TXT", "TEXT": "Пусть бегут. В любом случае, эти жалкие создания могут взять верх только количеством.", "SEQ_NUM": 1},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN003a", "ID_STRING": "NAME_TXT", "TEXT": "Гоблин", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136EV0018", "ID_STRING": "NAME_TXT", "TEXT": "Orbuk Taken Legions", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN003b", "ID_STRING": "NAME_TXT", "TEXT": null, "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136EV0019", "ID_STRING": "NAME_TXT", "TEXT": "Mesinisth Taken", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136EV0019", "ID_STRING": "POPUP_TXT", "TEXT": "Человек-ящер \n\"Мерссские присссслужники Галлеана. Чтоб вы всссе сссарасссилисссь болотной чумой.\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136EV0019", "ID_STRING": "POPUP_TXT", "TEXT": "Мы не собираемся задерживаться здесь надолго.", "SEQ_NUM": 1},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN003c", "ID_STRING": "NAME_TXT", "TEXT": null, "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136EV001a", "ID_STRING": "NAME_TXT", "TEXT": "Mesinisth Taken Legions", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN003d", "ID_STRING": "NAME_TXT", "TEXT": null, "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136EV001b", "ID_STRING": "NAME_TXT", "TEXT": "Icheilm Taken", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136EV001b", "ID_STRING": "POPUP_TXT", "TEXT": "Вождь варваров \n\"Эльфы? Зачем вам новые враги?\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN003e", "ID_STRING": "NAME_TXT", "TEXT": null, "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136EV001c", "ID_STRING": "NAME_TXT", "TEXT": "Icheilm Taken By Enemy", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN003f", "ID_STRING": "NAME_TXT", "TEXT": "Тролль", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN0040", "ID_STRING": "NAME_TXT", "TEXT": "Гоблин", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136EV001d", "ID_STRING": "NAME_TXT", "TEXT": "День 6", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136EV001d", "ID_STRING": "POPUP_TXT", "TEXT": "Иллюмиэль \n\"Оракул, так случилось, что я не ни разу не спросила, как тебя зовут. Мы говорим 'оракул' с таким почтением, что даже не задумываемся, как трудно это должно быть для тебя. Пожалуйста, открой мне твое имя.\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136EV001d", "ID_STRING": "POPUP_TXT", "TEXT": "Оракул \n\"Меня зовут Миллу, моя госпожа, но я больше не чувствую себя прежней Миллу, какой я была год назад. Я не более чем стрела, несущая послание важности большей, чем могу осознать.\"", "SEQ_NUM": 1},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136EV001d", "ID_STRING": "POPUP_TXT", "TEXT": "Иллюмиэль \n\"Ты недооцениваешь свою значимость для нас... Миллу. Раньше мы сомневались в твоих словах, но теперь любой из эльфов отдаст жизнь за тебя. Ты наше благословление, пусть даже мы и находимся сейчас в замешательстве.\"", "SEQ_NUM": 2},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136EV001d", "ID_STRING": "POPUP_TXT", "TEXT": "Миллу \n\"Спасибо, моя госпожа. Я молюсь, чтобы мой разум был достаточно чист, чтобы понять волю Галлеана.\"", "SEQ_NUM": 3},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN0041", "ID_STRING": "NAME_TXT", "TEXT": null, "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136EV001e", "ID_STRING": "NAME_TXT", "TEXT": "День 20 (Темный эльф)", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136EV001e", "ID_STRING": "POPUP_TXT", "TEXT": "Дозорный \n\"Что это было?\"", "SEQ_NUM": 3},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136EV001e", "ID_STRING": "POPUP_TXT", "TEXT": "Часовой \n\"Значит, ты тоже это видел. Мне показалось, я задремал и видел сон. Я не достаточно хорошо рассмотрел его, чтобы понять что это было... Думаю, нам лучше предупредить Иллюмиэль.\"", "SEQ_NUM": 4},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN0042", "ID_STRING": "NAME_TXT", "TEXT": null, "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136EV001f", "ID_STRING": "NAME_TXT", "TEXT": "Wells Can Disarm", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136EV001f", "ID_STRING": "POPUP_TXT", "TEXT": "Веллс \n\"Если вы доверите мне вести вас, путешествие станет легче. Если вы проводите меня на север, как раз мимо Вембрии, я мог бы обезвредить оставленный демонами и довольно неприятный сюрприз.\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136EV0020", "ID_STRING": "NAME_TXT", "TEXT": "Wells Can Dig", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136EV0020", "ID_STRING": "POPUP_TXT", "TEXT": "Веллс \n\"Проходя мимо города демонов, мне пришлось спрятать большую часть вещей, которые были у меня с собой. Помогите мне их вернуть, и я продам их, чтобы купить нам припасы.\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136EV0021", "ID_STRING": "NAME_TXT", "TEXT": "День 25", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136EV0021", "ID_STRING": "POPUP_TXT", "TEXT": "Тора'ак \n\"Фирвенн. Зачем терять наших братьев, когда мы можем просто вызвать своих старых союзников? Для этого нужна только маленький отряд, который...\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136EV0021", "ID_STRING": "POPUP_TXT", "TEXT": "Фирвенн \n\"Это невозможно! Драконы - это не слуги нашего народа! Мы не имеем права звать их на битву.\"", "SEQ_NUM": 1},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136EV0021", "ID_STRING": "POPUP_TXT", "TEXT": "Тора'ак \n\"Если знать откажется помогать нам, мы сделаем все сами!\"", "SEQ_NUM": 2},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136EV0021", "ID_STRING": "POPUP_TXT", "TEXT": "Фирвенн \n\"И умрете. Только потомки избранных родов способны договориться с ними! Ты думаешь, что твоя маленькая банда разбойников сможет усмирить дракона?\"", "SEQ_NUM": 3},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136EV0021", "ID_STRING": "POPUP_TXT", "TEXT": "Тора'ак \n\"...\"", "SEQ_NUM": 4},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN0044", "ID_STRING": "NAME_TXT", "TEXT": null, "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN0045", "ID_STRING": "NAME_TXT", "TEXT": "Волк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136EV0022", "ID_STRING": "NAME_TXT", "TEXT": "Веллс убит", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN0046", "ID_STRING": "NAME_TXT", "TEXT": null, "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN0047", "ID_STRING": "NAME_TXT", "TEXT": "Волк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN0049", "ID_STRING": "NAME_TXT", "TEXT": null, "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN004a", "ID_STRING": "NAME_TXT", "TEXT": "Волк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN004e", "ID_STRING": "NAME_TXT", "TEXT": "Гигантский черный паук", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN004f", "ID_STRING": "NAME_TXT", "TEXT": "Волк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN0051", "ID_STRING": "NAME_TXT", "TEXT": "Человек-ящер", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN0052", "ID_STRING": "NAME_TXT", "TEXT": null, "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN0055", "ID_STRING": "NAME_TXT", "TEXT": null, "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN0057", "ID_STRING": "NAME_TXT", "TEXT": "Человек-ящер", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN0059", "ID_STRING": "NAME_TXT", "TEXT": null, "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN005a", "ID_STRING": "NAME_TXT", "TEXT": "Человек-ящер", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN005b", "ID_STRING": "NAME_TXT", "TEXT": null, "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN005d", "ID_STRING": "NAME_TXT", "TEXT": "Вождь орков", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN005e", "ID_STRING": "NAME_TXT", "TEXT": null, "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN0060", "ID_STRING": "NAME_TXT", "TEXT": null, "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN0061", "ID_STRING": "NAME_TXT", "TEXT": "Волк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN0062", "ID_STRING": "NAME_TXT", "TEXT": null, "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN0063", "ID_STRING": "NAME_TXT", "TEXT": null, "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN0064", "ID_STRING": "NAME_TXT", "TEXT": null, "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN0066", "ID_STRING": "NAME_TXT", "TEXT": "Зомби", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN0067", "ID_STRING": "NAME_TXT", "TEXT": null, "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN0069", "ID_STRING": "NAME_TXT", "TEXT": "Призрак", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN006b", "ID_STRING": "NAME_TXT", "TEXT": null, "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN006d", "ID_STRING": "NAME_TXT", "TEXT": "Волк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN006e", "ID_STRING": "NAME_TXT", "TEXT": null, "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN0071", "ID_STRING": "NAME_TXT", "TEXT": "Элементаль Воздуха", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN0072", "ID_STRING": "NAME_TXT", "TEXT": null, "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN0073", "ID_STRING": "NAME_TXT", "TEXT": null, "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN0075", "ID_STRING": "NAME_TXT", "TEXT": "Элементаль Воздуха", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN0076", "ID_STRING": "NAME_TXT", "TEXT": null, "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN0077", "ID_STRING": "NAME_TXT", "TEXT": null, "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN0078", "ID_STRING": "NAME_TXT", "TEXT": "Элементаль Воздуха", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN0079", "ID_STRING": "NAME_TXT", "TEXT": null, "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN007a", "ID_STRING": "NAME_TXT", "TEXT": null, "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN007e", "ID_STRING": "NAME_TXT", "TEXT": null, "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN007f", "ID_STRING": "NAME_TXT", "TEXT": null, "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN0081", "ID_STRING": "NAME_TXT", "TEXT": "Копейщик", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN0082", "ID_STRING": "NAME_TXT", "TEXT": null, "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN0083", "ID_STRING": "NAME_TXT", "TEXT": null, "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN0084", "ID_STRING": "NAME_TXT", "TEXT": "Копейщик", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN0085", "ID_STRING": "NAME_TXT", "TEXT": null, "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN0087", "ID_STRING": "NAME_TXT", "TEXT": null, "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN0088", "ID_STRING": "NAME_TXT", "TEXT": "Элементаль Воздуха", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN0089", "ID_STRING": "NAME_TXT", "TEXT": null, "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136FT0000", "ID_STRING": "NAME_TXT", "TEXT": "Медрезен", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136FT0000", "ID_STRING": "DESC_TXT", "TEXT": null, "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136FT0001", "ID_STRING": "NAME_TXT", "TEXT": "Ихейлм", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136FT0001", "ID_STRING": "DESC_TXT", "TEXT": null, "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN008b", "ID_STRING": "NAME_TXT", "TEXT": "Элементаль Воздуха", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136FT0002", "ID_STRING": "NAME_TXT", "TEXT": "Месинит", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136FT0002", "ID_STRING": "DESC_TXT", "TEXT": null, "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136FT0003", "ID_STRING": "NAME_TXT", "TEXT": "Орбак", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136FT0003", "ID_STRING": "DESC_TXT", "TEXT": null, "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136FT0004", "ID_STRING": "NAME_TXT", "TEXT": "Гассен", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136FT0004", "ID_STRING": "DESC_TXT", "TEXT": null, "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN008e", "ID_STRING": "NAME_TXT", "TEXT": "Элементаль Воздуха", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136FT0005", "ID_STRING": "NAME_TXT", "TEXT": "Глимвел", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136FT0005", "ID_STRING": "DESC_TXT", "TEXT": null, "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN008f", "ID_STRING": "NAME_TXT", "TEXT": null, "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN0091", "ID_STRING": "NAME_TXT", "TEXT": "Элементаль Воздуха", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN0092", "ID_STRING": "NAME_TXT", "TEXT": null, "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN0093", "ID_STRING": "NAME_TXT", "TEXT": null, "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN0094", "ID_STRING": "NAME_TXT", "TEXT": null, "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN0096", "ID_STRING": "NAME_TXT", "TEXT": "Шаманка", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN0098", "ID_STRING": "NAME_TXT", "TEXT": null, "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN0099", "ID_STRING": "NAME_TXT", "TEXT": null, "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN009b", "ID_STRING": "NAME_TXT", "TEXT": "Ловчий", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN009e", "ID_STRING": "NAME_TXT", "TEXT": null, "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN00a4", "ID_STRING": "NAME_TXT", "TEXT": null, "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN00a6", "ID_STRING": "NAME_TXT", "TEXT": "Вождь варваров", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN00a9", "ID_STRING": "NAME_TXT", "TEXT": "Русалка", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN00aa", "ID_STRING": "NAME_TXT", "TEXT": null, "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN00ab", "ID_STRING": "NAME_TXT", "TEXT": null, "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN00ac", "ID_STRING": "NAME_TXT", "TEXT": "Русалка", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN00ad", "ID_STRING": "NAME_TXT", "TEXT": null, "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN00ae", "ID_STRING": "NAME_TXT", "TEXT": null, "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN00b0", "ID_STRING": "NAME_TXT", "TEXT": "Головорез", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN00b1", "ID_STRING": "NAME_TXT", "TEXT": null, "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN00b2", "ID_STRING": "NAME_TXT", "TEXT": null, "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN00b4", "ID_STRING": "NAME_TXT", "TEXT": "Крестьянин", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN00b5", "ID_STRING": "NAME_TXT", "TEXT": null, "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN00b6", "ID_STRING": "NAME_TXT", "TEXT": null, "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN00b7", "ID_STRING": "NAME_TXT", "TEXT": "Гигантский черный паук", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN00b8", "ID_STRING": "NAME_TXT", "TEXT": null, "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN00b9", "ID_STRING": "NAME_TXT", "TEXT": null, "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN00ba", "ID_STRING": "NAME_TXT", "TEXT": null, "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN00bb", "ID_STRING": "NAME_TXT", "TEXT": null, "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN00bc", "ID_STRING": "NAME_TXT", "TEXT": "Гоблин", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN00bd", "ID_STRING": "NAME_TXT", "TEXT": null, "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN00be", "ID_STRING": "NAME_TXT", "TEXT": null, "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN00c0", "ID_STRING": "NAME_TXT", "TEXT": null, "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN00c1", "ID_STRING": "NAME_TXT", "TEXT": "Шаманка", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN00c2", "ID_STRING": "NAME_TXT", "TEXT": null, "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN00c4", "ID_STRING": "NAME_TXT", "TEXT": null, "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN00c5", "ID_STRING": "NAME_TXT", "TEXT": null, "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN00c6", "ID_STRING": "NAME_TXT", "TEXT": null, "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN00c7", "ID_STRING": "NAME_TXT", "TEXT": null, "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN00ca", "ID_STRING": "NAME_TXT", "TEXT": "Экрезем", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN00cb", "ID_STRING": "NAME_TXT", "TEXT": null, "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN00cc", "ID_STRING": "NAME_TXT", "TEXT": null, "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN00cd", "ID_STRING": "NAME_TXT", "TEXT": null, "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136TM0000", "ID_STRING": "NAME_TXT", "TEXT": "Берсерк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136TM0001", "ID_STRING": "NAME_TXT", "TEXT": "Темный эльф-мясник", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136RU0000", "ID_STRING": "TITLE", "TEXT": "Кримсель", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136RU0000", "ID_STRING": "DESC", "TEXT": null, "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136RU0001", "ID_STRING": "TITLE", "TEXT": "Развалины Хригалла", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136RU0001", "ID_STRING": "DESC", "TEXT": null, "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136RU0002", "ID_STRING": "TITLE", "TEXT": "Фермерский дом", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136RU0002", "ID_STRING": "DESC", "TEXT": null, "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136RU0003", "ID_STRING": "TITLE", "TEXT": "Разрушенный музей", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136RU0003", "ID_STRING": "DESC", "TEXT": null, "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136SR0000", "ID_STRING": "NAME_TXT", "TEXT": null, "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136SR0001", "ID_STRING": "NAME_TXT", "TEXT": null, "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136SR0002", "ID_STRING": "NAME_TXT", "TEXT": null, "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136SR0003", "ID_STRING": "NAME_TXT", "TEXT": null, "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136SR0004", "ID_STRING": "NAME_TXT", "TEXT": null, "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136SR0005", "ID_STRING": "NAME_TXT", "TEXT": null, "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136SR0006", "ID_STRING": "NAME_TXT", "TEXT": null, "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136SR0007", "ID_STRING": "NAME_TXT", "TEXT": null, "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136SR0008", "ID_STRING": "NAME_TXT", "TEXT": null, "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136SR0009", "ID_STRING": "NAME_TXT", "TEXT": null, "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136SR000a", "ID_STRING": "NAME_TXT", "TEXT": null, "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136SR000b", "ID_STRING": "NAME_TXT", "TEXT": "Лазутчики Бетрезена", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136LO0000", "ID_STRING": "NAME_TXT", "TEXT": "Wells Point", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136LO0001", "ID_STRING": "NAME_TXT", "TEXT": "Ambush1", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136LO0002", "ID_STRING": "NAME_TXT", "TEXT": "Ambush1Spawn", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136LO0004", "ID_STRING": "NAME_TXT", "TEXT": "BerzerkerRun", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136LO0005", "ID_STRING": "NAME_TXT", "TEXT": "SpellTrap", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136LO0006", "ID_STRING": "NAME_TXT", "TEXT": "SpellTrapMoveWells", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136LO0007", "ID_STRING": "NAME_TXT", "TEXT": "WellsHid", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136LO0008", "ID_STRING": "NAME_TXT", "TEXT": "WellsBetrayed", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136LO0009", "ID_STRING": "NAME_TXT", "TEXT": "EmpireMeeting", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136LO000a", "ID_STRING": "NAME_TXT", "TEXT": "Empire Flee", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136LO000b", "ID_STRING": "NAME_TXT", "TEXT": "DarkElf1", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136LO000c", "ID_STRING": "NAME_TXT", "TEXT": "DarkElf2", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136MM0000", "ID_STRING": "DESC_TXT", "TEXT": "Fall", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136MM0001", "ID_STRING": "DESC_TXT", "TEXT": "Fall", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136MM0002", "ID_STRING": "DESC_TXT", "TEXT": "Fall", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136MM0003", "ID_STRING": "DESC_TXT", "TEXT": "Плато", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136MM0004", "ID_STRING": "DESC_TXT", "TEXT": "Плато", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136MM0005", "ID_STRING": "DESC_TXT", "TEXT": "Плато", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136MM0006", "ID_STRING": "DESC_TXT", "TEXT": "Fall", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136MM0007", "ID_STRING": "DESC_TXT", "TEXT": "Fall", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136MM0008", "ID_STRING": "DESC_TXT", "TEXT": "Плато", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136MM0009", "ID_STRING": "DESC_TXT", "TEXT": "Плато", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136MM000a", "ID_STRING": "DESC_TXT", "TEXT": "Плато", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136MM000b", "ID_STRING": "DESC_TXT", "TEXT": "Плато", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136MM000c", "ID_STRING": "DESC_TXT", "TEXT": "Плато", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136MM0018", "ID_STRING": "DESC_TXT", "TEXT": "Плато", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136MM001b", "ID_STRING": "DESC_TXT", "TEXT": "Плато", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136MM001d", "ID_STRING": "DESC_TXT", "TEXT": "Плато", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136MM001f", "ID_STRING": "DESC_TXT", "TEXT": "Плато", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136MM0020", "ID_STRING": "DESC_TXT", "TEXT": "Поселение", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136MM0021", "ID_STRING": "DESC_TXT", "TEXT": "Поселение", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136MM0022", "ID_STRING": "DESC_TXT", "TEXT": "Поселение", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136MM0023", "ID_STRING": "DESC_TXT", "TEXT": "Поселение", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136MM0024", "ID_STRING": "DESC_TXT", "TEXT": "Поселение", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136MM0026", "ID_STRING": "DESC_TXT", "TEXT": "Нейтральное поселение", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136MM0027", "ID_STRING": "DESC_TXT", "TEXT": "Legions Habitation", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136MM0028", "ID_STRING": "DESC_TXT", "TEXT": "Legions Habitation", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136MM0029", "ID_STRING": "DESC_TXT", "TEXT": "Legions Habitation", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136MM002a", "ID_STRING": "DESC_TXT", "TEXT": "Legions Habitation", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136MM002b", "ID_STRING": "DESC_TXT", "TEXT": "Legions Habitation", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136MM002c", "ID_STRING": "DESC_TXT", "TEXT": "Legions Habitation", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136MM002e", "ID_STRING": "DESC_TXT", "TEXT": "Legions Habitation", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136MM002f", "ID_STRING": "DESC_TXT", "TEXT": "Legions Habitation", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136MM0030", "ID_STRING": "DESC_TXT", "TEXT": "Legions Habitation", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136MM0031", "ID_STRING": "DESC_TXT", "TEXT": "Обелиск", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136MM0032", "ID_STRING": "DESC_TXT", "TEXT": "Обелиск", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136MM0033", "ID_STRING": "DESC_TXT", "TEXT": "Лава", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136MM0034", "ID_STRING": "DESC_TXT", "TEXT": "Лава", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136MM0035", "ID_STRING": "DESC_TXT", "TEXT": "Лава", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136MM0036", "ID_STRING": "DESC_TXT", "TEXT": "Плато", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136MM0038", "ID_STRING": "DESC_TXT", "TEXT": "Плато", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136MM0039", "ID_STRING": "DESC_TXT", "TEXT": "Нейтральное поселение", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136MM003a", "ID_STRING": "DESC_TXT", "TEXT": "Нейтральное поселение", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136MM003b", "ID_STRING": "DESC_TXT", "TEXT": "Нейтральное поселение", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136MM003c", "ID_STRING": "DESC_TXT", "TEXT": "Нейтральное поселение", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136MM003d", "ID_STRING": "DESC_TXT", "TEXT": "Нейтральное поселение", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136MM003e", "ID_STRING": "DESC_TXT", "TEXT": "Нейтральное поселение", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136MM003f", "ID_STRING": "DESC_TXT", "TEXT": "Нейтральное поселение", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136MM0040", "ID_STRING": "DESC_TXT", "TEXT": "Нейтральное поселение", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136MM0041", "ID_STRING": "DESC_TXT", "TEXT": "Нейтральное поселение", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136MM0043", "ID_STRING": "DESC_TXT", "TEXT": "Скелет на колу", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136MM0045", "ID_STRING": "DESC_TXT", "TEXT": "Гора", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136MM0046", "ID_STRING": "DESC_TXT", "TEXT": "Яма", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136MM0047", "ID_STRING": "DESC_TXT", "TEXT": "Морская водоросль", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136MM0048", "ID_STRING": "DESC_TXT", "TEXT": "Морская водоросль", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136MM0049", "ID_STRING": "DESC_TXT", "TEXT": "Морская водоросль", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136MM004a", "ID_STRING": "DESC_TXT", "TEXT": "Морская водоросль", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136MM004b", "ID_STRING": "DESC_TXT", "TEXT": "Морская водоросль", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136MM004c", "ID_STRING": "DESC_TXT", "TEXT": "Морская водоросль", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136MM004d", "ID_STRING": "DESC_TXT", "TEXT": "Морская водоросль", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136MM004e", "ID_STRING": "DESC_TXT", "TEXT": "Город эльфов", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136MM004f", "ID_STRING": "DESC_TXT", "TEXT": "Город эльфов", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136MM0050", "ID_STRING": "DESC_TXT", "TEXT": "Город эльфов", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136MM0051", "ID_STRING": "DESC_TXT", "TEXT": "Город эльфов", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136MM0052", "ID_STRING": "DESC_TXT", "TEXT": "Город эльфов", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136MM0053", "ID_STRING": "DESC_TXT", "TEXT": "Дом эльфов", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136MM0054", "ID_STRING": "DESC_TXT", "TEXT": "Дом эльфов", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136SI0000", "ID_STRING": "TXT_TITLE", "TEXT": "Товары Метика", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136SI0000", "ID_STRING": "TXT_DESC", "TEXT": "Добро пожаловать, путешественник. Не может быть, чтобы ни один из моих товаров не привлек твоего внимания!", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136SI0001", "ID_STRING": "TXT_TITLE", "TEXT": "Лавка Твинберча", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136SI0001", "ID_STRING": "TXT_DESC", "TEXT": "Приветствую вас, братья. Чем я могу помочь вам в ваших странствиях?", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136MM0057", "ID_STRING": "DESC_TXT", "TEXT": "Плато", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136SI0002", "ID_STRING": "TXT_TITLE", "TEXT": "Вембрия", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136SI0002", "ID_STRING": "TXT_DESC", "TEXT": "Я могу обучить тебя магии разума. Моя сестра в Петумбрии может научить тебя магии воздуха.", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136SI0003", "ID_STRING": "TXT_TITLE", "TEXT": "Петумбрия", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136SI0003", "ID_STRING": "TXT_DESC", "TEXT": "Сам воздуха подчиняется мне, и я могу научить тебя тому же.", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136SI0004", "ID_STRING": "TXT_TITLE", "TEXT": "Застава разбойников", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136SI0004", "ID_STRING": "TXT_DESC", "TEXT": "Нам неинтересны подробности. Мы хотим денег.", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136PL0000", "ID_STRING": "NAME_TXT", "TEXT": "Нейтральный отряд", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136PL0000", "ID_STRING": "DESC_TXT", "TEXT": "Нет описания расы", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136PL0001", "ID_STRING": "NAME_TXT", "TEXT": "Кахуэль", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136PL0001", "ID_STRING": "DESC_TXT", "TEXT": "Его именем пугают детей. Этот повелитель ада известен своей кровожадностью. Говорят, однажды он пожрал 1000 рабов на пиру, который Бетрезен устроил в честь победы над королевством света.", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136PL0002", "ID_STRING": "NAME_TXT", "TEXT": "Ильдест", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136PL0002", "ID_STRING": "DESC_TXT", "TEXT": "Нет описания расы", "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN0000", "ID_STRING": "NAME_TXT", "TEXT": null, "SEQ_NUM": 0},
-    {"NO_SCEN": "S136SC0000", "ID_OBJECT": "S136UN0001", "ID_STRING": "NAME_TXT", "TEXT": "Гунра", "SEQ_NUM": 0}
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": null,
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Торн",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Веллс",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN0014",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Культист",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN0015",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": null,
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN0016",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": null,
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN0017",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": null,
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN0018",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Культист",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN0019",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": null,
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN001a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": null,
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN001b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": null,
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN001c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Культист",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN001d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": null,
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN001e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": null,
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN001f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": null,
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN0022",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Фейннс",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136EV0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Володіння Веллса",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136EV0000",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Фірвенн \n\"Людино, ми вирішили піти за тобою до твого табору. Але попереджаю... жодних хитрощів, інакше—\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136EV0000",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Тора'ах \n\"Або ми встромимо стрілу тобі в потилицю ще до того, як ти встигнеш кликати на допомогу!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136EV0000",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Веллс \n\"Мудрий вибір, діти лісу. Впевнений, це просто непорозуміння. І мене вам боятися нічого, хоч демони, що тут блукають, — інша справа. Можу провести вас повз них безпечно.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136EV0000",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Веллс \n\"Якщо ми плануємо йти біля міста Орбук, раджу послати мене першим. Я хотів би... повернути... ці стріли їхньому власнику.\"",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136EV0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "День 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136EV0001",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Розвідник \n\"Мій володарю, наближається людина.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136EV0001",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Тора'ах \n\"У чому проблема? Встроми в нього стрілу!\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136EV0001",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Розвідник \n\"Схоже, хтось уже це зробив...\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136EV0001",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Веллс \n\"Будь ласка, опустіть луки! Я не хочу битви. Як бачите, мені вже дісталося.\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136EV0001",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Тора'ах \n\"Навіщо ти сунув у наші ліси? Ти ж знаєш, чим загрожує наближення до земель ельфів?\"",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136EV0001",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Веллс \n\"Мене послав мій король запросити ваших послів на раду. Останні події спантеличили його радників. Я людина честі й однаково зневажаю насильство з обох боків. Вибачте за втрату ваших родичів.\"",
+      "SEQ_NUM": 6
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136EV0001",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Тора'ах \n\"Справедливо. Але чому нам узагалі цим перейматися? І чому в тебе стріли в спині?\"",
+      "SEQ_NUM": 7
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136EV0001",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Веллс \n\"Можливо, Імперія та ельфи знову зможуть жити в мирі, але це не моя справа. У лісах ховаються демони. Я можу провести вас повз них і поговорити з королем.\"",
+      "SEQ_NUM": 8
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136EV0001",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Веллс \n\"Я розіб'ю власний табір і підлікую рани, хоча моєму наплічнику дісталося більше, ніж мені. Треба рушати скоро, щоб я встиг дістатися до ради. Але обирайте самі — ми люди доволі терплячі.\"",
+      "SEQ_NUM": 9
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN0025",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": null,
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN0026",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": null,
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136EV0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Убити Веллса",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136EV0003",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Веллс \n\"Чому!?!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136EV0003",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Тора'ах \n\"Мені, наприклад, значно спокійніше без людини поруч. А ти що скажеш, Фірвенн?\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136EV0003",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Фірвенн \n\"...\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN0027",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": null,
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136EV0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "День 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136EV0004",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Розвідник \n\"Слідопит усе ще там. Він дуже терплячий.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136EV0004",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Фірвенн \n\"Він здається чесною людиною. Гадаю, нам варто послати з ним представників. Можливо, Галлеан усе ж хоче, щоб ми уникли війни.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136EV0004",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Оракул \n\"Я слухала... але не отримую вказівок. Чую плач, а потім сміх. Чи можливо... тобто... чи може бог збожеволіти?\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136EV0004",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Тора'ах \n\"Збожеволіти? Ми повертаємося до коріння! Ми дикі — сили природи, яких має боятися цивілізований світ. Якщо вже на те пішло, Галлеан став здоровим! Чому ми маємо слідувати людським звичаям?\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136EV0004",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Іллюміель \n\"Можливо, ми просто не здатні збагнути наміри Галлеана. Я згодна з Тора'ахом. Не варто їх ставити під сумнів. Але я не вірю, що ми здобудемо прихильність Галлеана, просто відвернувшись від нашої природи. Треба замислитися, чому він править нами саме так, а не посилає нас убивати без розбору.\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136EV0004",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Тора'ах \n\"Чекаю на рішення. Якщо хочете його вбити, треба зробити це сьогодні. Якщо пощадимо — слід готуватися до подорожі завтра.\"",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN0028",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": null,
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN0029",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Віллдрен",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136EV0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Веллс до засідки 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136EV0006",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Веллс \n\"Я знаю, ви все ще тут. Покажіться!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136EV0006",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Берсерк \n\"Ти! Скоро!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN002a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": null,
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136EV0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Веллс не до засідки 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136EV0007",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Тора'ах \n\"Засідка!\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN002b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": null,
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136EV0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Берсерка вбито",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136EV0008",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Розвідник \n\"Посіпаки Бетрезена... певно, людський слідопит зміг би попередити нас про їхню присутність, якби ми дозволили йому вести шлях...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136EV0008",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "\"Ви маєте підтримувати рішення ваших ватажків. Ми діємо від імені Галлеана. Він би не дозволив нам помилитися.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN002c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": null,
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136EV0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Магічна пастка Веллса",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136EV0009",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Веллс \n\"Стійте! Бачите обгорілі сліди на моєму рукаві? Демони ледь не вбили мене вогняною пасткою в цьому лісі.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136EV0009",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Веллс \n\"Ось. Я... майже впевнений... тепер вона не спрацює, коли ми пройдемо.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136EV000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Магічна пастка без Веллса",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136EV000a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Розвідник \n\"Агх! Демони залишили пастки в цьому лісі!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN002e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Мемрік",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136EV000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Схованка Веллса",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136EV000b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Веллс \n\"А, я сховав дещо неподалік, коли демони дихали мені в спину. Хвильку.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136EV000b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Веллс \n\"Це допоможе нам купити припаси.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN002f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": null,
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN0030",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": null,
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136EV000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "День 12",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136EV000d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Тора'ах \n\"Сталкери Бетрезена досі блукають лісом, шукаючи того людського слідопита. Не дивно, що від Імперії нічого не чути... демони, мабуть, зламали всі лінії зв'язку.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136EV000d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Іллюміель \n\"Вибору нема; ми мусимо впоратися з усім, що темний бог поставить перед нами.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136EV000d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Тора'ах \n\"Ага, але ці покидьки зовсім божевільні... вони з такою ж імовірністю нападуть на своїх, як і на ворогів.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN0031",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": null,
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136EV000f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Веллса зраджено",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136EV000f",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Веллс \n\"Ви наближаєтеся до табору. Мої люди, без сумніву, на взводі, тож раджу підходити повіл...\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136EV000f",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Бандит \n\"Він веде нас на смерть! Ми так просто не дамося!\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136EV000f",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Веллс \n\"Ні! Я... агх!\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136EV000f",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Фірвенн \n\"Дурню! Ти щойно почав війну! Цього ти й хотів? Заарештуйте його!\"",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136EV000f",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Наглядач \n\"Із радістю, миледі.\"",
+      "SEQ_NUM": 6
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136EV0010",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Зустріч з Імперією",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136EV0010",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "\"Люди, ми підходимо! Ми не збираємося нападати!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136EV0010",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Фейннс \n\"Де Веллс? Будь ласка, вийшліть його вперед, і ми почнемо ці неприємні перемовини...\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136EV0010",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "\"Веллса з нами більше немає. Винних покарано, запевняю вас.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136EV0010",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Віллдрен \n\"Вони його вбили! Я знав! Ці огидні люди вбивають кожного гінця, якого ми до них посилаємо!\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136EV0010",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Мемрік \n\"Ми мусимо негайно повідомити короля Емрі!\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136EV0010",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Тора'ах \n\"Зупиніть їх!\"",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136EV0010",
+      "ID_STRING": "OBJECT_TXT",
+      "TEXT": "Убийте гінців Імперії, перш ніж вони передадуть звістку.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN0034",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Огр",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136EV0011",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Мемріка вбито",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136EV0011",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Мемрік \n\"Це купить вам небагато часу... Емрі вас поховає.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN0035",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Чемпіон орків",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136EV0012",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Мемрік перемагає",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136EV0012",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Мемрік \n\"Ха! Тіштеся поразкою, ельфи! Невдовзі вся міць Імперії зрівняє ваші жалюгідні ліси із землею!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136EV0013",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Фейннс перемагає",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136EV0013",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Фейннс \n\"Прощавайте, ельфи. Ми ще зустрінемося, але тоді зі мною буде значно більше військ. Хахахах!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136EV0014",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Віллдрен перемагає",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136EV0014",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Віллдрен \n\"Убивці! Тікайте, бо коли я повернуся, принесу з собою гнів усієї Імперії!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136EV0015",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ельфи перемагають",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136EV0015",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Тора'ах \n\"Зроблено. Але що далі?\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136EV0015",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Оракул \n\"Ми йдемо до людського табору, як і планували. Галлеан не дав інших вказівок.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136EV0015",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Фірвенн \n\"Вихор уже здійнявся. Треба довести справу до кінця. Якщо ми просто відступимо, Імперія неодмінно вторгнеться в наші землі. Можливо, в таборі знайдуться люди, готові вислухати.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136EV0015",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Тора'ах \n\"Я б на це не розраховував.\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136EV0016",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Веллса вбито ворогом",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136EV0016",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Тора'ах \n\"Людського слідопита вбито. Шкода, попри його расу, він здавався доволі хоробрим.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136EV0017",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орбук захоплено",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136EV0017",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Гоблін \n\"Їх забагато! Тікаємо! Тікаємо!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136EV0017",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "\"Хай тікають. Ці брудні істоти небезпечні лише в натовпі.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN003a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гоблін",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136EV0018",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орбук захоплено Легіонами",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN003b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": null,
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136EV0019",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Месініс захоплено",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136EV0019",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ящір \n\"Огидні раби Галлеана. Хай підхопите болотяну чуму.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136EV0019",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "\"Ми не плануємо тут затримуватися.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN003c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": null,
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136EV001a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Месініс захоплено Легіонами",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN003d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": null,
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136EV001b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Іхейлм захоплено",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136EV001b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Вождь варварів \n\"Ельфи? Навіщо вам нові вороги?\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN003e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": null,
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136EV001c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Іхейлм захоплено ворогом",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN003f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Троль",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN0040",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гоблін",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136EV001d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "День 6",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136EV001d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Іллюміель \n\"Оракуле, я щойно зрозуміла, що ніколи не питала твого імені. Ми з такою шаною кажемо 'оракул', що й не думали: в тебе теж є життя.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136EV001d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Оракул \n\"Міллу, миледі, але я вже не відчуваю себе тією Міллу, якою була рік тому. Я лише стріла, що несе послання набагато важливіше за власне життя.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136EV001d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Іллюміель \n\"Не недооцінюй свою цінність для нас... Міллу. Раніше ми сумнівалися в тобі, але тепер нема ельфа, який відмовиться стати за тобою. Якщо хтось і зможе повести нас крізь ці темні часи, то це ти.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136EV001d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Міллу \n\"Дякую, миледі. Я лише молюся, щоб мій розум був достатньо ясним, аби зрозуміти волю Галлеана.\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN0041",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": null,
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136EV001e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "День 20 (темний ельф)",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136EV001e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Вартовий \n\"Що це було???\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136EV001e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Вартовий \n\"То ти теж бачив. Я подумав, що на мить задрімав. Не розгледів як слід... але краще попередити Іллюміель.\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN0042",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": null,
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136EV001f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Веллс може знешкодити",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136EV001f",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Веллс \n\"Якщо довіритеся мені вести вас, я можу полегшити цю дорогу. Проведіть мене на північ, трохи далі Вембрії — там на нас чекає неприємний сюрприз. Гадаю, я зможу його знешкодити.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136EV0020",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Веллс може відкопати",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136EV0020",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Веллс \n\"Коли я наблизився до міста демонів, мені довелося закопати одну цінну річ. Допоможіть мені повернутися, і я продам її, щоб купити нам припаси.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136EV0021",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "День 25",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136EV0021",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Тора'ах \n\"Фірвенн. Навіщо нам витрачати життя наших людей, якщо можна просто покликати старих союзників? Достатньо одного наказу, і—\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136EV0021",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Фірвенн \n\"І не думай! Дракони не слуги нашому народу! Ми не маємо права кликати їх у бій.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136EV0021",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Тора'ах \n\"Якщо знать не допоможе, можливо, нам доведеться зробити це самим!\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136EV0021",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Фірвенн \n\"І ти помреш. Лише ті, в чиїх жилах найчистіша кров, здатні навіть говорити з ними! Думаєш, твоя банда головорізів приборкає дракона?\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136EV0021",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Тора'ах \n\"...\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN0044",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": null,
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN0045",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Вовк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136EV0022",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Веллса вбито",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN0046",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": null,
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN0047",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Вовк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN0049",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": null,
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN004a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Вовк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN004e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гігантський чорний павук",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN004f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Вовк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN0051",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ящір",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN0052",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": null,
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN0055",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": null,
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN0057",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ящір",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN0059",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": null,
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN005a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ящір",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN005b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": null,
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN005d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Чемпіон орків",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN005e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": null,
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN0060",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": null,
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN0061",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Вовк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN0062",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": null,
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN0063",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": null,
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN0064",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": null,
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN0066",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Зомбі",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN0067",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": null,
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN0069",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Примара",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN006b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": null,
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN006d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Вовк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN006e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": null,
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN0071",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Повітряний елементаль",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN0072",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": null,
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN0073",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": null,
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN0075",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Повітряний елементаль",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN0076",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": null,
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN0077",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": null,
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN0078",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Повітряний елементаль",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN0079",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": null,
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN007a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": null,
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN007e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": null,
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN007f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": null,
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN0081",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Списоносець",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN0082",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": null,
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN0083",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": null,
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN0084",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Списоносець",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN0085",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": null,
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN0087",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": null,
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN0088",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Повітряний елементаль",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN0089",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": null,
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136FT0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Медресенн",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136FT0000",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": null,
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136FT0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Іхейлм",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136FT0001",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": null,
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN008b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Повітряний елементаль",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136FT0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Месініс",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136FT0002",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": null,
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136FT0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орбук",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136FT0003",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": null,
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136FT0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гуссен",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136FT0004",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": null,
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN008e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Повітряний елементаль",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136FT0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Глімвелл",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136FT0005",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": null,
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN008f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": null,
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN0091",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Повітряний елементаль",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN0092",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": null,
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN0093",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": null,
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN0094",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": null,
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN0096",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Шаманка",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN0098",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": null,
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN0099",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": null,
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN009b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Мисливець на пастки",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN009e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": null,
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN00a4",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": null,
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN00a6",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Вождь варварів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN00a9",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Русалка",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN00aa",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": null,
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN00ab",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": null,
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN00ac",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Русалка",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN00ad",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": null,
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN00ae",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": null,
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN00b0",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Майстер головорізів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN00b1",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": null,
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN00b2",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": null,
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN00b4",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Селянин",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN00b5",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": null,
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN00b6",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": null,
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN00b7",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гігантський чорний павук",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN00b8",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": null,
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN00b9",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": null,
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN00ba",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": null,
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN00bb",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": null,
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN00bc",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гоблін",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN00bd",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": null,
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN00be",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": null,
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN00c0",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": null,
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN00c1",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Шаманка",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN00c2",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": null,
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN00c4",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": null,
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN00c5",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": null,
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN00c6",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": null,
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN00c7",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": null,
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN00ca",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Екрезем",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN00cb",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": null,
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN00cc",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": null,
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN00cd",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": null,
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136TM0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Берсерк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136TM0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Темний ельф-м'ясник",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136RU0000",
+      "ID_STRING": "TITLE",
+      "TEXT": "Крімселль",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136RU0000",
+      "ID_STRING": "DESC",
+      "TEXT": null,
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136RU0001",
+      "ID_STRING": "TITLE",
+      "TEXT": "Руїни Грігалла",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136RU0001",
+      "ID_STRING": "DESC",
+      "TEXT": null,
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136RU0002",
+      "ID_STRING": "TITLE",
+      "TEXT": "Фермерський будинок",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136RU0002",
+      "ID_STRING": "DESC",
+      "TEXT": null,
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136RU0003",
+      "ID_STRING": "TITLE",
+      "TEXT": "Зруйнований музей",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136RU0003",
+      "ID_STRING": "DESC",
+      "TEXT": null,
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136SR0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": null,
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136SR0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": null,
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136SR0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": null,
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136SR0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": null,
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136SR0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": null,
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136SR0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": null,
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136SR0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": null,
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136SR0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": null,
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136SR0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": null,
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136SR0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": null,
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136SR000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": null,
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136SR000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Сталкери Бетрезена",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136LO0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Точка Веллса",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136LO0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Засідка 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136LO0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Поява засідки 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136LO0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Біг берсерка",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136LO0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Магічна пастка",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136LO0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Веллс до пастки",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136LO0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Схованка Веллса",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136LO0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Веллса зраджено",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136LO0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Зустріч з Імперією",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136LO000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Втеча Імперії",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136LO000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Темний ельф 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136LO000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Темний ельф 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136MM0000",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Водоспад",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136MM0001",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Водоспад",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136MM0002",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Водоспад",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136MM0003",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Плато",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136MM0004",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Плато",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136MM0005",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Плато",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136MM0006",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Водоспад",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136MM0007",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Водоспад",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136MM0008",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Плато",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136MM0009",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Плато",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136MM000a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Плато",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136MM000b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Плато",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136MM000c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Плато",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136MM0018",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Плато",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136MM001b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Плато",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136MM001d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Плато",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136MM001f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Плато",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136MM0020",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Житло",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136MM0021",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Житло",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136MM0022",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Житло",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136MM0023",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Житло",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136MM0024",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Житло",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136MM0026",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральне житло",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136MM0027",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Житло Легіонів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136MM0028",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Житло Легіонів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136MM0029",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Житло Легіонів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136MM002a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Житло Легіонів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136MM002b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Житло Легіонів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136MM002c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Житло Легіонів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136MM002e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Житло Легіонів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136MM002f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Житло Легіонів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136MM0030",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Житло Легіонів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136MM0031",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Обеліск",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136MM0032",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Обеліск",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136MM0033",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Лавова яма",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136MM0034",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Лавова яма",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136MM0035",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Лавова яма",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136MM0036",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Плато",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136MM0038",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Плато",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136MM0039",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральне житло",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136MM003a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральне житло",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136MM003b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральне житло",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136MM003c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральне житло",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136MM003d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральне житло",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136MM003e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральне житло",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136MM003f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральне житло",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136MM0040",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральне житло",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136MM0041",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральне житло",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136MM0043",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Скелет на палі",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136MM0045",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Гора",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136MM0046",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Яма",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136MM0047",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Водорості",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136MM0048",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Водорості",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136MM0049",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Водорості",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136MM004a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Водорості",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136MM004b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Водорості",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136MM004c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Водорості",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136MM004d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Водорості",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136MM004e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Ельфійське місто",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136MM004f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Ельфійське місто",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136MM0050",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Ельфійське місто",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136MM0051",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Ельфійське місто",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136MM0052",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Ельфійське місто",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136MM0053",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Ельфійський дім",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136MM0054",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Ельфійський дім",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136SI0000",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Крамниця Метіка",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136SI0000",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Ласкаво просимо, мандрівнику. Певно, щось на цих стінах приверне твою увагу?",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136SI0001",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Крамниця Твінберча",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136SI0001",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Вітаю, брати. Чим можу допомогти вам у подорожі?",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136MM0057",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Плато",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136SI0002",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Вембрія",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136SI0002",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Я можу навчити тебе магії розуму. Моя сестра в Петумбрії навчить магії повітря.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136SI0003",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Петумбрія",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136SI0003",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Я можу приборкати сили самого повітря навколо тебе. Можу навчити й тебе.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136SI0004",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Форпост головорізів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136SI0004",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Нам не потрібні подробиці, нам потрібні твої гроші.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136PL0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Нейтрали",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136PL0000",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Немає опису раси",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136PL0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Кагуел",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136PL0001",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Кожна дитина тремтить, почувши це найганебніше ім'я. Цей володар пекла відомий своєю кровожерливістю. Кажуть, що він якось з'їв 1000 рабів на бенкеті, влаштованому Бетрезеном на честь перемоги над королівством світла.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136PL0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ільдест",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136PL0002",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Немає опису раси",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": null,
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S136SC0000",
+      "ID_OBJECT": "S136UN0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гунра",
+      "SEQ_NUM": 0
+    }
   ]
 }

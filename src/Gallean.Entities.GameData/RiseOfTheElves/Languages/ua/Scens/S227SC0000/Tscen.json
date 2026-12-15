@@ -1,205 +1,1405 @@
 {
   "formatVersion": 1,
   "rows": [
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227UN0068", "ID_STRING": "NAME_TXT", "TEXT": "Головорез", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227UN0070", "ID_STRING": "NAME_TXT", "TEXT": "Зомби", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227UN0074", "ID_STRING": "NAME_TXT", "TEXT": "Разбойник", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227UN0077", "ID_STRING": "NAME_TXT", "TEXT": "Головорез", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227UN007b", "ID_STRING": "NAME_TXT", "TEXT": "Ассасин Империи", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227UN0080", "ID_STRING": "NAME_TXT", "TEXT": "Гигантский паук", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227FT0000", "ID_STRING": "NAME_TXT", "TEXT": "Фергал", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227FT0001", "ID_STRING": "NAME_TXT", "TEXT": "Сатория", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227FT0002", "ID_STRING": "NAME_TXT", "TEXT": "Замок Битазар", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227FT0003", "ID_STRING": "NAME_TXT", "TEXT": "Мисташ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227FT0004", "ID_STRING": "NAME_TXT", "TEXT": "Роттиндам", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227FT0005", "ID_STRING": "NAME_TXT", "TEXT": "Фоникийцы", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227UN0098", "ID_STRING": "NAME_TXT", "TEXT": "Ассасин Империи", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227UN009e", "ID_STRING": "NAME_TXT", "TEXT": "Призрак", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227UN00a2", "ID_STRING": "NAME_TXT", "TEXT": "Зомби", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227UN00a4", "ID_STRING": "NAME_TXT", "TEXT": "Зомби", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227UN00ab", "ID_STRING": "NAME_TXT", "TEXT": "Головорез", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227UN00ae", "ID_STRING": "NAME_TXT", "TEXT": "Зомби", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227UN00b7", "ID_STRING": "NAME_TXT", "TEXT": "Оборотень", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227UN00bb", "ID_STRING": "NAME_TXT", "TEXT": "Крестьянин", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227UN00c0", "ID_STRING": "NAME_TXT", "TEXT": "Волк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227UN00c1", "ID_STRING": "NAME_TXT", "TEXT": "Волк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227UN00c3", "ID_STRING": "NAME_TXT", "TEXT": "Волк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227UN00c4", "ID_STRING": "NAME_TXT", "TEXT": "Сквайр", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227UN00c8", "ID_STRING": "NAME_TXT", "TEXT": "Волк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227UN00ca", "ID_STRING": "NAME_TXT", "TEXT": "Волк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227UN00cc", "ID_STRING": "NAME_TXT", "TEXT": "Волк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227UN00ce", "ID_STRING": "NAME_TXT", "TEXT": "Волк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227UN00d4", "ID_STRING": "NAME_TXT", "TEXT": "Головорез", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227UN00d8", "ID_STRING": "NAME_TXT", "TEXT": "Вождь орков", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227UN00da", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227UN00dc", "ID_STRING": "NAME_TXT", "TEXT": "Разбойник", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227UN00de", "ID_STRING": "NAME_TXT", "TEXT": "Зомби", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227UN00e4", "ID_STRING": "NAME_TXT", "TEXT": "Крестьянин", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227UN00ea", "ID_STRING": "NAME_TXT", "TEXT": "Белый медведь", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227UN00ec", "ID_STRING": "NAME_TXT", "TEXT": "Титан", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227UN00ee", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227UN00f0", "ID_STRING": "NAME_TXT", "TEXT": "Гоблин", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227UN00f6", "ID_STRING": "NAME_TXT", "TEXT": "Тан'рес", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227UN00f9", "ID_STRING": "NAME_TXT", "TEXT": "Верок", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227UN00fc", "ID_STRING": "NAME_TXT", "TEXT": "Волк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227UN00ff", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227UN0106", "ID_STRING": "NAME_TXT", "TEXT": "Гоблин", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227UN0109", "ID_STRING": "NAME_TXT", "TEXT": "Гоблин", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227UN010d", "ID_STRING": "NAME_TXT", "TEXT": "Гоблин", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227UN0117", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227UN011a", "ID_STRING": "NAME_TXT", "TEXT": "Волк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227UN011f", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227UN0120", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227UN0123", "ID_STRING": "NAME_TXT", "TEXT": "Гоблин", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227UN0126", "ID_STRING": "NAME_TXT", "TEXT": "Гоблин", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227UN012a", "ID_STRING": "NAME_TXT", "TEXT": "Вождь орков", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227UN012e", "ID_STRING": "NAME_TXT", "TEXT": "Разбойник", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227UN012f", "ID_STRING": "NAME_TXT", "TEXT": "Зомби", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227UN0130", "ID_STRING": "NAME_TXT", "TEXT": "Зомби", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227UN0131", "ID_STRING": "NAME_TXT", "TEXT": "Волк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227UN0133", "ID_STRING": "NAME_TXT", "TEXT": "Копейщик", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227UN0139", "ID_STRING": "NAME_TXT", "TEXT": "Волк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227UN013a", "ID_STRING": "NAME_TXT", "TEXT": "Волк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227UN013e", "ID_STRING": "NAME_TXT", "TEXT": "Аурангзеб", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227RU0000", "ID_STRING": "TITLE", "TEXT": "Замбер", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227RU0001", "ID_STRING": "TITLE", "TEXT": "Орочья башня", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227RU0002", "ID_STRING": "TITLE", "TEXT": "Поместье Тигор", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227RU0003", "ID_STRING": "TITLE", "TEXT": "Готик", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227SR000b", "ID_STRING": "NAME_TXT", "TEXT": "Фоникийцы", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227SR000c", "ID_STRING": "NAME_TXT", "TEXT": "Битазар", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227LO0000", "ID_STRING": "NAME_TXT", "TEXT": "Атака пауков", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227LO0001", "ID_STRING": "NAME_TXT", "TEXT": "Зверь", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227LO0002", "ID_STRING": "NAME_TXT", "TEXT": "Атака гоблинов", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227LO0004", "ID_STRING": "NAME_TXT", "TEXT": "Атака", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227LO0005", "ID_STRING": "NAME_TXT", "TEXT": "Дракон рока", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227LO0006", "ID_STRING": "NAME_TXT", "TEXT": "C1", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227LO0007", "ID_STRING": "NAME_TXT", "TEXT": "C2", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227LO0008", "ID_STRING": "NAME_TXT", "TEXT": "Атака города", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227LO0009", "ID_STRING": "NAME_TXT", "TEXT": "Атака некроманта", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227LO000a", "ID_STRING": "NAME_TXT", "TEXT": "Разбойник атакует", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227LO000b", "ID_STRING": "NAME_TXT", "TEXT": "Исцеление - Кланы", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227LO000c", "ID_STRING": "NAME_TXT", "TEXT": "Исцеление - Легионы", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227LO000d", "ID_STRING": "NAME_TXT", "TEXT": "Паук два", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227LO000e", "ID_STRING": "NAME_TXT", "TEXT": "Дракон смерти", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227LO000f", "ID_STRING": "NAME_TXT", "TEXT": "Предупреждение", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227LO0010", "ID_STRING": "NAME_TXT", "TEXT": "Зомби-берсерк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227LO0011", "ID_STRING": "NAME_TXT", "TEXT": "Послание Легионов", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227LO0012", "ID_STRING": "NAME_TXT", "TEXT": "Послание Горных Кланов", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227LO0013", "ID_STRING": "NAME_TXT", "TEXT": "Поворачивай", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227LO0014", "ID_STRING": "NAME_TXT", "TEXT": "Городская стража", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227LO0015", "ID_STRING": "NAME_TXT", "TEXT": "Предупреждение купца", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227LO0016", "ID_STRING": "NAME_TXT", "TEXT": "Король орков", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227LO0017", "ID_STRING": "NAME_TXT", "TEXT": "Вампир", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227LO0018", "ID_STRING": "NAME_TXT", "TEXT": "Уйдите", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227LO0019", "ID_STRING": "NAME_TXT", "TEXT": "Это я", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227LO001a", "ID_STRING": "NAME_TXT", "TEXT": "Я не крестьянин", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227LO001b", "ID_STRING": "NAME_TXT", "TEXT": "Убийца принца", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227LO001c", "ID_STRING": "NAME_TXT", "TEXT": "Послание фоникийцев", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227SI0000", "ID_STRING": "TXT_TITLE", "TEXT": "Лагерь Туриона", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227SI0000", "ID_STRING": "TXT_DESC", "TEXT": "Тебе нужно пополнить армию?", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227SI0001", "ID_STRING": "TXT_TITLE", "TEXT": "Лавка Эбхона", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227SI0001", "ID_STRING": "TXT_DESC", "TEXT": "Мой товар пригодится тебе в поисках.", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227SI0002", "ID_STRING": "TXT_TITLE", "TEXT": "Лагерь Золтарса", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227SI0002", "ID_STRING": "TXT_DESC", "TEXT": "Я обучу твоих воинов за плату.", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227PL0000", "ID_STRING": "NAME_TXT", "TEXT": "Нейтралы", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227PL0000", "ID_STRING": "DESC_TXT", "TEXT": "Нет описания расы", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227PL0009", "ID_STRING": "NAME_TXT", "TEXT": "Кальдерик", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227PL0009", "ID_STRING": "DESC_TXT", "TEXT": "Высший и самый уважаемый из правителей гномов. Он славится тем, что никогда не теряет мужества даже перед лицом более сильного противника. Однажды он сражался с могущественным красным драконом Арфурузоном семь дней и семь ночей, пока не победил его.", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227PL000a", "ID_STRING": "NAME_TXT", "TEXT": "Асумуэль", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227PL000a", "ID_STRING": "DESC_TXT", "TEXT": "Ее именем пугают детей. Этот повелитель ада известен своей кровожадностью. Говорят, однажды он пожрал тысячу рабов на пиру, который Бетрезен устроил в честь победы над королевством света.", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227UN0001", "ID_STRING": "NAME_TXT", "TEXT": "Хейрик", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227UN0003", "ID_STRING": "NAME_TXT", "TEXT": "Заориш", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227UN0008", "ID_STRING": "NAME_TXT", "TEXT": "Принц Даксам", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227UN0016", "ID_STRING": "NAME_TXT", "TEXT": "Скипетр Паука", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227UN0019", "ID_STRING": "NAME_TXT", "TEXT": "Вампир", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227UN001d", "ID_STRING": "NAME_TXT", "TEXT": "Некромант", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227UN0022", "ID_STRING": "NAME_TXT", "TEXT": "Винфельд Линкс", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227EV0000", "ID_STRING": "NAME_TXT", "TEXT": "Условие победы Легионов", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227EV0001", "ID_STRING": "NAME_TXT", "TEXT": "Зверь", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227EV0002", "ID_STRING": "NAME_TXT", "TEXT": "C1", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227EV0003", "ID_STRING": "NAME_TXT", "TEXT": "C2", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227EV0004", "ID_STRING": "NAME_TXT", "TEXT": "Атака некроманта", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227EV0004", "ID_STRING": "POPUP_TXT", "TEXT": "Фоникийский мятежник \n\"Фоникийцы, сыны Битазара, давайте поднимем восстание. Если мы это сделаем, нас станут бояться и уважать!\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227EV0006", "ID_STRING": "NAME_TXT", "TEXT": "Исцеление - Кланы", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227EV0007", "ID_STRING": "NAME_TXT", "TEXT": "Исцеление - Легионы", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227EV0008", "ID_STRING": "NAME_TXT", "TEXT": "Текст Мисташа", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227EV0008", "ID_STRING": "POPUP_TXT", "TEXT": "Житель Мисташа \n\"Спасибо за наше освобождение. Принц Даксам экипировал своих людей самим дорогим и лучшим обмундированием. Вместе со своими несметными сокровищами он хранит невиданное оружие. Никто не знает, что это за оружие, но мы все напуганы...\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227EV0009", "ID_STRING": "NAME_TXT", "TEXT": "Гниение проклятых", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227EV0009", "ID_STRING": "POPUP_TXT", "TEXT": "Волшебник \n\"Владения и богатство принца Даксама неисчерпаемы. Принцу удалось заполучить Белого дракона у странствующего купца. Защита у дракона слабая, но его огненное дыхание страшнее, чем у его собратьев.\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227EV000a", "ID_STRING": "NAME_TXT", "TEXT": "Гниение Проклятых сообщение два", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227EV000a", "ID_STRING": "POPUP_TXT", "TEXT": "Сквайр\n\"Смерть Легионам! Теперь армию принца Даксама прикрывает дракон, превосходящий силой своих собратьев. Я подниму бокал за вашу смерть - она будет быстрой!\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227UN002d", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227UN002e", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227EV000d", "ID_STRING": "NAME_TXT", "TEXT": "Кланы выиграли", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227UN0030", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227EV000e", "ID_STRING": "NAME_TXT", "TEXT": "История Легиона", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227EV000e", "ID_STRING": "POPUP_TXT", "TEXT": "Ашкаэль \n\"Небольшое королевство Битазар хранит огромные запасы золота. Королевство хорошо охраняется орками и им подобными, но мы должны захватить Битазар. Продемонстрируем Даксаму, что значит угрожать Легионам!\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227EV000f", "ID_STRING": "NAME_TXT", "TEXT": "История Кланов", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227EV000f", "ID_STRING": "POPUP_TXT", "TEXT": "Советник\n\"Убрав Даксама, мы рискуем, что его люди пойдут против нас. Да, им не нравится их правитель, но это не значит, что им понравится новый правитель. Как только принц будет убит, мы должны незамедлительно захватить Битазар и восстановить порядок.\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227EV0010", "ID_STRING": "NAME_TXT", "TEXT": "Элитный стражник", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227EV0010", "ID_STRING": "POPUP_TXT", "TEXT": "Брагон с Холмов\n\"Обложив нещадными налогами Битазар, принц Даксам финансирует свою элитную гвардию. Замковая стража экипирована лучшей броней и оружием.\"\n", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227UN0033", "ID_STRING": "NAME_TXT", "TEXT": "Гоблин", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227EV0011", "ID_STRING": "NAME_TXT", "TEXT": "Сообщение о мародерах", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227EV0011", "ID_STRING": "POPUP_TXT", "TEXT": "Ашкаэль \n\"Один из окружения принца Даксама встречался с купцом. Купец является членом могущественной гильдии, известной как мародеры. Ходят слухи, что принц решил усилить оборону замка.\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227EV0013", "ID_STRING": "NAME_TXT", "TEXT": "Предупреждение", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227EV0013", "ID_STRING": "POPUP_TXT", "TEXT": "Призрак \n\"Поворачивай назад, покинь это место. Если ты, конечно, не хочешь найти смерть, как это сделал я.\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227UN0037", "ID_STRING": "NAME_TXT", "TEXT": "Атака гоблинов", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227EV0015", "ID_STRING": "NAME_TXT", "TEXT": "Зомби-берсерк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227EV0016", "ID_STRING": "NAME_TXT", "TEXT": "Текст Мисташа", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227EV0016", "ID_STRING": "POPUP_TXT", "TEXT": "Солдат элитной гвардии\n\"Проклятые здесь... в нашем королевстве? Мы склоним перед вами головы, но принц Даксам не сдастся так просто. Он встречался с торговцами, которые возят странные товары. Кто знает, с чем он вернется...\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227EV0017", "ID_STRING": "NAME_TXT", "TEXT": "Разбойник атакует", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227UN003b", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227EV0018", "ID_STRING": "NAME_TXT", "TEXT": "Фоникийцы", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227EV0018", "ID_STRING": "POPUP_TXT", "TEXT": "Фоникиец \n\"Ссскипетр паука... ссскипетр паука. Хорошо быть мертвым, ищщщи паука или ссскипетр и присссоединяйся к нам. Ты больше никогда не будешь чувссствовать боль...\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227EV0019", "ID_STRING": "NAME_TXT", "TEXT": "Фоникиец - сообщение для LD", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227EV0019", "ID_STRING": "POPUP_TXT", "TEXT": "Фоникиец \n\"Принц Даксссам - глупец, и королевство его отца будет лежать в руинах. Я чувссствую, что король умрет от рук нежити. Ох... нужен щит? Вампир любит госсстей.\"\u0013", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227EV001a", "ID_STRING": "NAME_TXT", "TEXT": "Послание Легионов", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227EV001a", "ID_STRING": "POPUP_TXT", "TEXT": "Дьявол \n\"Мы узнали, что здесь находится статуя, священная для Горных кланов. И только Горные кланы могут приближаться к статуе, любой другой будет убит их жалким богом!\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227EV001b", "ID_STRING": "NAME_TXT", "TEXT": "Наказание Легионов", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227EV001c", "ID_STRING": "NAME_TXT", "TEXT": "Послание Горных Кланов", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227EV001c", "ID_STRING": "POPUP_TXT", "TEXT": "Холмовой великан \n\"Эта статуя - только для демонов. Только Легионы могут использовать ее силы. Если мы подойдем ближе, то проклятье падет на нас!\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227EV001d", "ID_STRING": "NAME_TXT", "TEXT": "Наказание Горных Кланов", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227EV001e", "ID_STRING": "NAME_TXT", "TEXT": "Сообщение ухода", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227EV001e", "ID_STRING": "POPUP_TXT", "TEXT": "Разбойник \n\"Я преградил тебе путь и тем самым спас тебе жизнь от гигантского паука, так что ты мне должен немного золота. А если ты будешь недостаточно щедрым, у меня есть пара маленьких острых друзей, которые могут изменить твое мнение.\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227EV001f", "ID_STRING": "NAME_TXT", "TEXT": "Городская стража", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227EV001f", "ID_STRING": "POPUP_TXT", "TEXT": "Элитный копейщик \n\"Стойте! Никто не пройдет через эти врата, потому что Фоникийский замок - место для предателей Битазара! Это приказ короля Вергилия, отца принца Даксама.\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227EV0020", "ID_STRING": "NAME_TXT", "TEXT": "Гигантский паук II", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227EV0021", "ID_STRING": "NAME_TXT", "TEXT": "Гигантский паук III", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227UN0044", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227EV0022", "ID_STRING": "NAME_TXT", "TEXT": "Предупреждение купца", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227EV0022", "ID_STRING": "POPUP_TXT", "TEXT": "Крестьянин \n\"Здесь опасно! Эти твари и драконы, они атаковали под покровом ночи. Нужно было внять предупреждению неземного создания!\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227EV0023", "ID_STRING": "NAME_TXT", "TEXT": "Король орков", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227EV0023", "ID_STRING": "POPUP_TXT", "TEXT": "Орк \n\"У тебя есть новости о короле орков? Нет? Ты пришел сюда, чтобы разорвать нас в клочья?\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227EV0024", "ID_STRING": "NAME_TXT", "TEXT": "Вампир", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227EV0024", "ID_STRING": "POPUP_TXT", "TEXT": "Вампир \n\"Подойди поближе... еще... и ты увидишь в моих глазах свою судьбу. Подойди поближе и ты узнаешь, где спрятан артефакт.\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227UN0047", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227EV0025", "ID_STRING": "NAME_TXT", "TEXT": "Сообщение вампира II", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227EV0025", "ID_STRING": "POPUP_TXT", "TEXT": "Вампир \n\"Подойди поближе... еще... и ты узнаешь, как одержать победу над принцем Даксамом. Подойди ближе, и ты узнаешь, где спрятаны несметные сокровища... боишься?\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227EV0026", "ID_STRING": "NAME_TXT", "TEXT": "Покинь наш дом", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227EV0026", "ID_STRING": "POPUP_TXT", "TEXT": "Фоникиец-зомби\n\"Покинь это месссто и живи. Если оссстанешься, ты ссстанешь одним из нассс, изгнанником Битазара!\" ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227EV0027", "ID_STRING": "NAME_TXT", "TEXT": "Ход первый", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227EV0027", "ID_STRING": "POPUP_TXT", "TEXT": "Советник\n\"Сэр, оркам и их собратьям удалось прорваться в наши пещеры. Они заваливают наши ходы. У них бы ума не хватило на подобный план, значит, за ними кто-то стоит. Интуиция подсказывает мне, что это принц Даксам...\"\u0013\u0013\u0013", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227EV0028", "ID_STRING": "NAME_TXT", "TEXT": "Это я", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227EV0028", "ID_STRING": "POPUP_TXT", "TEXT": "Фоникийский мятежник \n\"Это я управлял восстанием против тебя. Принц Даксам и его отец - глупцы! Фоникийцы скоро станут полновластными хозяевами этих земель, и однажды нежить поставит на колени целый мир, посеяв смерть и разрушения!\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227UN004c", "ID_STRING": "NAME_TXT", "TEXT": "Сквайр", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227EV0029", "ID_STRING": "NAME_TXT", "TEXT": "Я не крестьянин", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227EV0029", "ID_STRING": "POPUP_TXT", "TEXT": "Генерал \n\"Я не крестьянин! Сразись со мной, и наверняка проиграешь. Надеюсь, тебе понравились мои орки. Они не слишком умны, но зато их легко купить. Деньги Даксама принесут еще много сюрпризов, но ты их уже не увидишь.\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227EV002a", "ID_STRING": "NAME_TXT", "TEXT": "Ход первый - Кланы", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227EV002a", "ID_STRING": "POPUP_TXT", "TEXT": "Советник\n\"Оркам удалось найти проход к нашей горной базе. Этим тупым существам удалось заблокировать почти все наши входы. Оркам не хватит ума, чтобы придумать подобный план, значит, кто-то их контролирует... Даксам?\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227EV002c", "ID_STRING": "NAME_TXT", "TEXT": "Убийца принца", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227EV002c", "ID_STRING": "POPUP_TXT", "TEXT": "Солдат элитной гвардии\n\"Принц Даксам отдал приказ уничтожать всех врагов королевства. Угадайте... это значит вас!\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227UN004f", "ID_STRING": "NAME_TXT", "TEXT": "Сквайр", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227EV002d", "ID_STRING": "NAME_TXT", "TEXT": "Новое событие", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227EV002d", "ID_STRING": "POPUP_TXT", "TEXT": "Ашкаэль \n\"Принц создает новую силу - элитную гвардию. Замковая стража получит лучшую экипировку, которую можно купить, и я боюсь, это не единственный сюрприз, который он преподнесет нам.\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227EV002e", "ID_STRING": "NAME_TXT", "TEXT": "Клан Мародеров", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227EV002e", "ID_STRING": "POPUP_TXT", "TEXT": "Советник\n\"Королевского наследника и группу торговцев видели вместе. В некоторых областях они известны как Мародеры. Эти торговцы продают все, в том числе наемников. Можно ожидать, что принц получит подкрепление.\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227UN0052", "ID_STRING": "NAME_TXT", "TEXT": "Крестьянин", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227EV002f", "ID_STRING": "NAME_TXT", "TEXT": "Послание фоникийцев", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227EV002f", "ID_STRING": "POPUP_TXT", "TEXT": "Фоникиец \n\"Мы, фоникийцы, отомстим Даксаму и этим чужеземным торговцам. Любой, кто окажется на нашем пути, уйдет вслед за принцем.\" \n", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227UN0055", "ID_STRING": "NAME_TXT", "TEXT": "Крестьянин", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227UN0059", "ID_STRING": "NAME_TXT", "TEXT": "Дракон рока", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227UN005c", "ID_STRING": "NAME_TXT", "TEXT": "Дракон смерти", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227UN005d", "ID_STRING": "NAME_TXT", "TEXT": "Разбойник", "SEQ_NUM": 0},
-    {"NO_SCEN": "S227SC0000", "ID_OBJECT": "S227UN0064", "ID_STRING": "NAME_TXT", "TEXT": "Копейщик", "SEQ_NUM": 0}
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227UN0068",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Майстер головорізів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227UN0070",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Зомбі",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227UN0074",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Головоріз",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227UN0077",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Майстер головорізів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227UN007b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Імперський асасин",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227UN0080",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гігантський павук",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227FT0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Фергал",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227FT0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Саторія",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227FT0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Замок Бітазар",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227FT0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Місташ",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227FT0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Роттінґдам",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227FT0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Фонікія",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227UN0098",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Імперський асасин",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227UN009e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Примара",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227UN00a2",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Зомбі",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227UN00a4",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Зомбі",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227UN00ab",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Майстер головорізів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227UN00ae",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Зомбі",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227UN00b7",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Вовкулака",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227UN00bb",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Селянин",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227UN00c0",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Вовк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227UN00c1",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Вовк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227UN00c3",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Вовк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227UN00c4",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Зброєносець",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227UN00c8",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Вовк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227UN00ca",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Вовк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227UN00cc",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Вовк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227UN00ce",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Вовк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227UN00d4",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Майстер головорізів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227UN00d8",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Чемпіон орків",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227UN00da",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227UN00dc",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Головоріз",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227UN00de",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Зомбі",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227UN00e4",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Селянин",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227UN00ea",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Білий ведмідь",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227UN00ec",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Титан",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227UN00ee",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227UN00f0",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гоблін",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227UN00f6",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Тун'рес",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227UN00f9",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Верок",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227UN00fc",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Вовк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227UN00ff",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227UN0106",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гоблін",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227UN0109",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гоблін",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227UN010d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гоблін",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227UN0117",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227UN011a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Вовк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227UN011f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227UN0120",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227UN0123",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гоблін",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227UN0126",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гоблін",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227UN012a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Чемпіон орків",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227UN012e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Головоріз",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227UN012f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Зомбі",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227UN0130",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Зомбі",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227UN0131",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Вовк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227UN0133",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Списоносець",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227UN0139",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Вовк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227UN013a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Вовк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227UN013e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Аурангзеб",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227RU0000",
+      "ID_STRING": "TITLE",
+      "TEXT": "Зіамбер",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227RU0001",
+      "ID_STRING": "TITLE",
+      "TEXT": "Ороча вежа",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227RU0002",
+      "ID_STRING": "TITLE",
+      "TEXT": "Маєток Тайґора",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227RU0003",
+      "ID_STRING": "TITLE",
+      "TEXT": "Готік",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227SR000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Фонікія",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227SR000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Бітазар",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227LO0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Атака павуків",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227LO0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Звір",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227LO0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Атака гоблінів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227LO0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Атака",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227LO0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Дракон погибелі",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227LO0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "C1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227LO0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "C2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227LO0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Атака міста",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227LO0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Атака некроманта",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227LO000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Атака головоріза",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227LO000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Зцілення Кланів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227LO000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Зцілення Легіонів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227LO000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Павук два",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227LO000e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Дракон смерті",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227LO000f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Попередження",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227LO0010",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Зомбі-берсерк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227LO0011",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Послання Легіонів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227LO0012",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Послання Гірських Кланів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227LO0013",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Поверни назад",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227LO0014",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Міська варта",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227LO0015",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Попередження купця",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227LO0016",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Король орків",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227LO0017",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Вампір",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227LO0018",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Забирайтеся з нашого дому",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227LO0019",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Це я",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227LO001a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Я не селянин",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227LO001b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Убивця принца",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227LO001c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Послання фонікійців",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227SI0000",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Табір Туріона",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227SI0000",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Вам потрібні найманці?",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227SI0001",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Крамниця Ебхона",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227SI0001",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Мій товар може допомогти вам у вашому квесті.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227SI0002",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Табір Золтара",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227SI0002",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Я тренуватиму твоїх воїнів за плату.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227PL0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Нейтрали",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227PL0000",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Немає опису раси",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227PL0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Кальдерик",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227PL0009",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Найвищий володар серед гномів, він відомий своєю запеклістю в бою та мужністю перед лицем переважаючих сил. Якось він бився сім днів і ночей проти могутнього червоного дракона АРФУРУЗОНА, щоб зрештою перемогти його.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227PL000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Асумуель",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227PL000a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Кожна дитина тремтить, почувши це найганебніше ім'я. Цей володар пекла відомий своєю кровожерливістю. Кажуть, що він якось з'їв 1000 рабів на бенкеті, влаштованому Бетрезеном на честь перемоги над королівством світла.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227UN0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гейрік",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227UN0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Заоріш",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227UN0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Принц Даксам",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227UN0016",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Павучий скіпетр",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227UN0019",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Вампір",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227UN001d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Некромант",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227UN0022",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Вінфельд Лінкс",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227EV0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Умова перемоги Легіонів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227EV0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Звір",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227EV0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "C1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227EV0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "C2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227EV0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Атака некроманта",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227EV0004",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Фонікійський повстанець \n\"Фонікійці, ізгої Бітазара, піднімемо повстання проти королівства. Коли ми вдаримо, ніхто не буде в безпеці, бо ми понесемо наше... послання... до їхніх домівок і родин!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227EV0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Зцілення Кланів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227EV0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Зцілення Легіонів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227EV0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Текст Місташа",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227EV0008",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Мешканець Місташа \n\"Дякуємо, що визволили нас від Вінфельда. Принц Даксам купив своїм людям найкраще спорядження в цій землі. Завдяки своєму неймовірному багатству він також дістав небачену зброю. Ніхто не зможе встояти проти його елітної армії.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227EV0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гнилий Проклят",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227EV0009",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Маг \n\"Багатство принца Даксама сягає всього королівства й далеко за його межі. Принцові вдалося придбати Білого Дракона в мандрівного купця. Опір дракона слабкий, але його подих страшний.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227EV000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Повідомлення Гнилого Проклята два",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227EV000a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Зброєносець \n\"Смерть Легіонам! Армію принца Даксама тепер підтримує звір, якому немає рівних серед його побратимів. Я підніму келих за ваші трупи, коли він зітре вас із цього світу!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227UN002d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227UN002e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227EV000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Перемога Кланів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227UN0030",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227EV000e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Історія Легіонів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227EV000e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ашкаель \n\"Невелике королівство Бітазар має великі поклади золота. Ця місцевість добре охороняється орками та подібними до них, але ми мусимо захопити Бітазар. Ми навчимо цього Даксама, що означає загрожувати нашим демонам.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227EV000f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Історія Гірських Кланів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227EV000f",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Радник \n\"Убивши Даксама, ми ризикуємо, що його люди обернуться проти нас. Так, вони злі на свого правителя, але нелегко приймуть нового. Коли принца буде вбито, ми мусимо негайно захопити замок Бітазар і тримати оборону.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227EV0010",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Елітний вартовий",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227EV0010",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Брагон із Пагорбів \n\"Обкладаючи жителів Бітазара тяжкими податками, принц Даксам фінансує свою елітну гвардію. Варту замку забезпечено найкращими обладунками й зброєю, які тільки можна купити за золото.\"\n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227UN0033",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гоблін",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227EV0011",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Повідомлення про мародерів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227EV0011",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ашкаель \n\"Бачили, як один із підданих принца Даксама вів перемовини з купцем. Цей купець — частина могутньої гільдії, відомої лише як Мародери. Ходять чутки, що принц вирішив шукати могутніх воїнів деінде, бо його власні люди його зневажають.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227EV0013",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Попередження",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227EV0013",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Примара \n\"Поверни назад і покинь це місссце. Хіба що ти хочеш обійняти сссмерть, як я.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227UN0037",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Атака гоблінів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227EV0015",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Зомбі-берсерк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227EV0016",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Текст Місташа",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227EV0016",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Солдат елітної армії \n\"Прокляті тут... у нашому королівстві? Ми схилимося перед вашою могутністю, але принц Даксам так легко не здасться. Він зустрічався з купцями, що торгують дивним, які пообіцяли йому немислиму силу.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227EV0017",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Атака головоріза",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227UN003b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227EV0018",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Фонікія",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227EV0018",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Фонікієць  \n\"Павучий ссскіпетр... Павучий ссскіпетр. Добре бути мертвим, шшшукайте павука або ссскіпетр і приєднуйтессся до нас. Увесь біль зникне...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227EV0019",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Послання фонікійця для ЛП",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227EV0019",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Фонікієць \n\"Принц Даксам — дурень, і королівство його батька впаде в руїну. Я відчуваю, що Король загине від рук Орд нежиті. Ооо... ти шшукаєш щит? Вампір подбає про те, щоб ти тримавссся подалі від нього.\"\u0013",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227EV001a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Послання Легіонів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227EV001a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Архідиявол \n\"Ми дізналися, що в цій місцевості є статуя, священна для Гірських Кланів. Лише Гірські Клани можуть наблизитися до неї неушкодженими, будь-кого іншого вразить сила цієї статуї.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227EV001b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Покарання Легіонів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227EV001c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Послання Гірських Кланів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227EV001c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Пагорбовий велет \n\"Ця статуя тільки для демонів. Лише Легіони можуть користуватися силою. Ми підходимо — і нас проклинає!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227EV001d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Покарання Гірських Кланів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227EV001e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Послання про відступ",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227EV001e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Головоріз \n\"Оскільки я перегородив тобі шлях і врятував твоє життя від гігантського павука попереду, гадаю, ти мені неабияк заборгував золотом. Якщо сьогодні тобі не до благодійності, маю пару гострих кинджалів, які розв'яжуть мою фінансову проблему!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227EV001f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Міська варта",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227EV001f",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Елітний списник \n\"Стій! Ніхто не пройде цією брамою, фонікійський замок — дім зрадників Бітазара! Такий наказ батька Даксама, короля Вірґіла.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227EV0020",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гігантський павук II",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227EV0021",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гігантський павук III",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227UN0044",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227EV0022",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Попередження купця",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227EV0022",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Селянин \n\"Навколо сама небезпека! Є звірі й дракони, що нападають із нічної темряви. Треба було послухати попередження тієї неземної істоти!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227EV0023",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Король орків",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227EV0023",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Орк \n\"Ти приносиш звістку про Короля орків? Ні? Ти прийшов, щоб порубати нас на шматки?\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227EV0024",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Вампір",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227EV0024",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Вампір \n\"Підійди ближче... ближче... і ти побачиш у моїх очах долю, якої прагнеш. Підійди ближче — і дізнаєшся, де лежить нечестивий артефакт.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227UN0047",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227EV0025",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Послання вампіра II",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227EV0025",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Вампір \n\"Підійди ближче... ближче... і ти дізнаєшся таємницю, як перемогти принца Даксама. Підійди ближче — і, можливо, дізнаєшся про великий скарб... боїшся?\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227EV0026",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Забирайтеся з нашого дому",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227EV0026",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Фонікійський зомбі \n\"Покинь це місссце — і житимеш. Залишшшишся — і ссстанеш одним із нассс, вигнанцями Бітазара — фонікійцем!\" ",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227EV0027",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Перший хід",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227EV0027",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Радник \n\"Сер, орки та їхні поплічники зуміли проникнути в наші печери. Вони завалюють наші проходи. Орки не здатні на такий план — хтось має ними керувати. Вони тримають купця в полоні! Нам треба з'ясувати, хто за цим стоїть.\"\u0013\u0013\u0013",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227EV0028",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Це я",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227EV0028",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Фонікійський повстанець \n\"Це я підбурив гарячих голів проти тебе. Принц Даксам і його батько — дурні! Невдовзі фонікійці стануть володарями цієї землі, і того дня Орди нежиті заберуть ваші душі.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227UN004c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Зброєносець",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227EV0029",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Я не селянин",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227EV0029",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Генерал \n\"Я не селянин! Бийся зі мною й зазнай певної поразки. Сподіваюся, тобі сподобалися мої орки. Вони не надто тямущі, але їх легко купити. Багатство Даксама принесе ще багато сюрпризів, але ти їх не побачиш.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227EV002a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Перший хід Кланів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227EV002a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Радник \n\"Оркам вдалося знайти шлях до нашої гірської бази. Ці тупі істоти зуміли завалити більшість входів. Орки не мають розуму, щоб створити такий план. Вони тримають купця в заручниках. Ми мусимо дізнатися, хто ними керує.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227EV002c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Убивця принца",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227EV002c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Солдат елітної армії \n\"Принц Даксам наказав стратити всіх ворогів держави. Вгадай що... це означає тебе!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227UN004f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Зброєносець",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227EV002d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Нова подія",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227EV002d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ашкаель \n\"Принц формує нову силу — свою елітну гвардію. Цих замкових воїнів забезпечать найкращими обладунками й зброєю, які можна купити за золото, і боюся, в нього може бути ще кілька сюрпризів. Становище лише погіршиться, якщо ми не покінчимо з ним!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227EV002e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Клани мародерів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227EV002e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Радник \n\"Члена королівської родини бачили разом із групою купців. У деяких землях цей консорціум відомий як Мародери. Ці купці торгують усім, включно з найманцями. Принц Даксам, певно, знайшов собі гідних союзників.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227UN0052",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Селянин",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227EV002f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Послання фонікійців",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227EV002f",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Фонікієць  \n\"Ми, фонікійці, помстимося Даксаму та його чужоземним найманцям. Кожен, хто стане на заваді, впаде разом із принцом.\" \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227UN0055",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Селянин",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227UN0059",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Дракон погибелі",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227UN005c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Дракон смерті",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227UN005d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Головоріз",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S227SC0000",
+      "ID_OBJECT": "S227UN0064",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Списоносець",
+      "SEQ_NUM": 0
+    }
   ]
 }

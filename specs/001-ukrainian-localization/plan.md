@@ -8,8 +8,8 @@
 
 Complete the Ukrainian localization of player-facing interface and game content.
 Reuse the existing language selection, text catalog, and localized game-data
-structure. Audit source and Ukrainian entries, translate missing or incomplete
-text, and validate key, identifier, placeholder, and formatting preservation.
+structure. Translate from English source into Ukrainian for the specified files,
+and validate key, identifier, placeholder, and formatting preservation.
 Do not change gameplay behavior or add a new localization system.
 
 ## Technical Context
@@ -38,9 +38,9 @@ rules unchanged. Avoid case-insensitive key handling.
 
 **Scale/Scope**: The client interface catalog and player-facing content in the
 supported Rise of the Elves data, including global text and scenario summaries
-and events. Of 114 Ukrainian game-data JSON files, the audit flagged 101 for
-review: `Globals/Tglobal.json` and 100 scenario event files. Exact paths are
-recorded in the feature specification.
+and events. These will be translated from the English source into Ukrainian.
+Exact paths for the 101 files (Globals and Scens) are recorded in the
+feature specification.
 
 ## Constitution Check
 

@@ -1,183 +1,1251 @@
 {
   "formatVersion": 1,
   "rows": [
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253SR000a", "ID_STRING": "NAME_TXT", "TEXT": "Демоны", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253LO0000", "ID_STRING": "NAME_TXT", "TEXT": "Грабеж", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253LO0001", "ID_STRING": "NAME_TXT", "TEXT": "Интро 2", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253LO0002", "ID_STRING": "NAME_TXT", "TEXT": "Хаг Башня", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253LO0003", "ID_STRING": "NAME_TXT", "TEXT": "Гоблин Сокровищ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253LO0004", "ID_STRING": "NAME_TXT", "TEXT": "Защищ Деревню.", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253LO0006", "ID_STRING": "NAME_TXT", "TEXT": "Житель пряч1.", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253LO0007", "ID_STRING": "NAME_TXT", "TEXT": "Житель пряч2", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253LO0008", "ID_STRING": "NAME_TXT", "TEXT": "Морск Путеш1", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253LO0009", "ID_STRING": "NAME_TXT", "TEXT": "Морское Путе2", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253LO000a", "ID_STRING": "NAME_TXT", "TEXT": "Кладбище", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253LO000b", "ID_STRING": "NAME_TXT", "TEXT": "Руническ. Мана", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253LO000c", "ID_STRING": "NAME_TXT", "TEXT": "Мана Смер.", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253LO000f", "ID_STRING": "NAME_TXT", "TEXT": "Имп Излечение", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253LO0013", "ID_STRING": "NAME_TXT", "TEXT": "Разб. Проход", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253LO0016", "ID_STRING": "NAME_TXT", "TEXT": "Орк предупр", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253LO0017", "ID_STRING": "NAME_TXT", "TEXT": "Укрыт Зеленокожих", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253LO0018", "ID_STRING": "NAME_TXT", "TEXT": "Вор Появл    ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253LO001b", "ID_STRING": "NAME_TXT", "TEXT": "Гоблины Рожд ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253LO001c", "ID_STRING": "NAME_TXT", "TEXT": "Мана Жиз ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253LO001d", "ID_STRING": "NAME_TXT", "TEXT": "Великан   ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253LO001e", "ID_STRING": "NAME_TXT", "TEXT": "Артифакт", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253LO001f", "ID_STRING": "NAME_TXT", "TEXT": "Гоблин Сокровищ2", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253LO0020", "ID_STRING": "NAME_TXT", "TEXT": "Советник ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253LO0021", "ID_STRING": "NAME_TXT", "TEXT": "Удалить Горы    ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253LO0022", "ID_STRING": "NAME_TXT", "TEXT": "Продавец Хинт", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253LO0023", "ID_STRING": "NAME_TXT", "TEXT": "Советник Движ  ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253LO0024", "ID_STRING": "NAME_TXT", "TEXT": "Драка Холопы  ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253LO0025", "ID_STRING": "NAME_TXT", "TEXT": "Шахта   ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253LO0026", "ID_STRING": "NAME_TXT", "TEXT": "Учеб Лагерь  ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253LO0027", "ID_STRING": "NAME_TXT", "TEXT": "Башня Мага", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253LO0028", "ID_STRING": "NAME_TXT", "TEXT": "Орк Встреч   ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253LO0029", "ID_STRING": "NAME_TXT", "TEXT": "Гора Проход     ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253LO002a", "ID_STRING": "NAME_TXT", "TEXT": "Удалить Горы3   ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253LO002b", "ID_STRING": "NAME_TXT", "TEXT": "Удалить Горы2    ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253LO002c", "ID_STRING": "NAME_TXT", "TEXT": "Выс. Ур. ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253SI0000", "ID_STRING": "TXT_TITLE", "TEXT": "Лавка Хемлока ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253SI0000", "ID_STRING": "TXT_DESC", "TEXT": "Мои товары помогут вам в квесте.    ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253SI0001", "ID_STRING": "TXT_TITLE", "TEXT": "Лавка Херлика ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253SI0001", "ID_STRING": "TXT_DESC", "TEXT": "Проходите, смотрите, может быть что-нибудь вам и пригодится.     ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253SI0002", "ID_STRING": "TXT_TITLE", "TEXT": "Башня Гарката  ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253SI0002", "ID_STRING": "TXT_DESC", "TEXT": "Хотите купить какие-то особые заклинания?     ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253SI0005", "ID_STRING": "TXT_TITLE", "TEXT": "Лагерь Метаки", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253SI0005", "ID_STRING": "TXT_DESC", "TEXT": "Проходите, и из ваших новобранцев я сделаю настоящих бойцов.    ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253PL0000", "ID_STRING": "NAME_TXT", "TEXT": "Нейтралы", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253PL0000", "ID_STRING": "DESC_TXT", "TEXT": "Нет описание расы  ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253PL0009", "ID_STRING": "NAME_TXT", "TEXT": "Гоар", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253PL0009", "ID_STRING": "DESC_TXT", "TEXT": "В молодости, этот повелитель сумел в одиночку выстоять против армии чудовищ из ада и запечатав их лаз в земле, откуда эти полчища извергались. После этого он стал верховным правителем.", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253UN0001", "ID_STRING": "NAME_TXT", "TEXT": "Джагар", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253UN000c", "ID_STRING": "NAME_TXT", "TEXT": "Гоблин", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253UN000e", "ID_STRING": "NAME_TXT", "TEXT": "Гоблин", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253UN0010", "ID_STRING": "NAME_TXT", "TEXT": "Холоп  ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253UN0012", "ID_STRING": "NAME_TXT", "TEXT": "Староста     ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253UN0018", "ID_STRING": "NAME_TXT", "TEXT": "Гоблин", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253UN001c", "ID_STRING": "NAME_TXT", "TEXT": "Холоп  ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253UN001e", "ID_STRING": "NAME_TXT", "TEXT": "Холоп  ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253EV0002", "ID_STRING": "NAME_TXT", "TEXT": "Интро 2", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253EV0002", "ID_STRING": "POPUP_TXT", "TEXT": "Советник  \n\"Милорд, положение критическое. Взбунтовались все деревни на нашей территории!\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253EV0002", "ID_STRING": "POPUP_TXT", "TEXT": "Советник\n\"Нужно подавить восстание и узнать, кто за этим стоит! Первым делом нам нужно встретиться с Советником Кловиса и обсудить тактику боя.\"               ", "SEQ_NUM": 1},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253EV0003", "ID_STRING": "NAME_TXT", "TEXT": "Интро 1", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253EV0003", "ID_STRING": "POPUP_TXT", "TEXT": "Советник Империи \n\"Добро пожаловать, Милорд. Я ваш Советник. Моя задача – давать вам советы, касающиеся управления королевством.\"              ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253EV0003", "ID_STRING": "POPUP_TXT", "TEXT": "Советник Империи \n\"Мой первый совет – нужно сформировать экспедиционный отряд из гарнизона столицы. После, можно обеспечить их дополнительной экипировкой, передав им в инвентарь некоторые предметы из хранилища.\"         ", "SEQ_NUM": 1},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253EV0005", "ID_STRING": "NAME_TXT", "TEXT": "Хаг Башня Хинт", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253EV0005", "ID_STRING": "POPUP_TXT", "TEXT": "Советник\n\"Милорд! Из Башни Магов доносятся ужасные крики! Наверняка там пытают какую-то невинную душу! Нужно спасти беднягу!\"                                       ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253UN0029", "ID_STRING": "NAME_TXT", "TEXT": "Холоп  ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253EV0006", "ID_STRING": "NAME_TXT", "TEXT": "Граб Хаг Башню", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253EV0006", "ID_STRING": "POPUP_TXT", "TEXT": "Изиль \n\"Спасибо, что освободили меня, я думала мне никогда оттуда не вырваться. За вашу доброту ко мне, я буду ставить жезлы там, где вы прикажете.\"                    ", "SEQ_NUM": 1},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253EV0006", "ID_STRING": "POPUP_TXT", "TEXT": "Советник\n\"Архангел может устанавливать жезлы в местах, где есть ресурсы. Эти места становятся землей Империи. При этом мы можем получать из них  золото и ману, даже если рядом нет города.\"         ", "SEQ_NUM": 4},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253EV0007", "ID_STRING": "NAME_TXT", "TEXT": "Хинт3- Гоблин Импер ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253EV0007", "ID_STRING": "POPUP_TXT", "TEXT": "Гоблины \n\"Эй ты! Уходи отсюда! Это наше сокровище и ты его не получишь!\"                      ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253EV0008", "ID_STRING": "NAME_TXT", "TEXT": "Защита Деревни", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253EV0008", "ID_STRING": "POPUP_TXT", "TEXT": "Холопы    \n\"Бегите быстрее!    \"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253EV000a", "ID_STRING": "NAME_TXT", "TEXT": "Хинт4-Водный путь. ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253EV000a", "ID_STRING": "POPUP_TXT", "TEXT": "Советник\n\"Милорд, вода значительно замедляет движение пеших лидеров.\"                ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253EV000b", "ID_STRING": "NAME_TXT", "TEXT": "Хинт4-Водный путь2  ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253EV000b", "ID_STRING": "POPUP_TXT", "TEXT": "Советник\n\"Милорд, вода значительно замедляет движение пеших лидеров.\"                ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253EV000d", "ID_STRING": "NAME_TXT", "TEXT": "Кладбище ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253EV000d", "ID_STRING": "POPUP_TXT", "TEXT": "Грабитель могил    \n\"Заходите к нам в гости...\" ", "SEQ_NUM": 1},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253EV000e", "ID_STRING": "NAME_TXT", "TEXT": "Рунная Мана   ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253EV000e", "ID_STRING": "POPUP_TXT", "TEXT": "Советник\n\"Милорд, прямо перед нами источник Рунической Маны! Нужно послать Архангела, чтобы он установил здесь жезлы!\"   ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253UN0032", "ID_STRING": "NAME_TXT", "TEXT": "Вор ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253EV0010", "ID_STRING": "NAME_TXT", "TEXT": "Ден4 Хинт", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253EV0010", "ID_STRING": "POPUP_TXT", "TEXT": "Советник\n\"Милорд, разведчики обнаружили небольшую деревушку к северу отсюда. Надо посмотреть, что там. Может быть, мы сможем расширить влияние Империи.\"                          ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253UN0037", "ID_STRING": "NAME_TXT", "TEXT": "Вор ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253EV0017", "ID_STRING": "NAME_TXT", "TEXT": "Империя Лечит ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253EV0018", "ID_STRING": "NAME_TXT", "TEXT": "Империя Излечение Сооб", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253EV0018", "ID_STRING": "POPUP_TXT", "TEXT": "Статуя \n\"Блаженны те, кто сражается за Всевышнего Отца... Здесь вы можете исцелять свои раны.\"                                                ", "SEQ_NUM": 1},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253UN0046", "ID_STRING": "NAME_TXT", "TEXT": "Гоблин", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253EV0023", "ID_STRING": "NAME_TXT", "TEXT": "Гоблин Родил", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253EV0024", "ID_STRING": "NAME_TXT", "TEXT": "Граб Проход ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253EV0024", "ID_STRING": "POPUP_TXT", "TEXT": "Вор  \n\"Для прохода вам придется заплатить!\"      ", "SEQ_NUM": 2},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253EV0028", "ID_STRING": "NAME_TXT", "TEXT": "Захв Неферис    ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253EV0028", "ID_STRING": "POPUP_TXT", "TEXT": "\"Чтобы увеличить обороноспособность этого города, необходимо его развивать. При переходе на каждый новый уровень город может содержать в своем гарнизоне на одного воина больше и увеличивается защита всех находящихся в городе воинов.\"              ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253UN004b", "ID_STRING": "NAME_TXT", "TEXT": "Мастер Вор ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253EV002a", "ID_STRING": "NAME_TXT", "TEXT": "Захв Форт Дейв    ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253EV002a", "ID_STRING": "POPUP_TXT", "TEXT": "Холопы    \n\"Вы можете захватить нашу землю, но от возмездия вам не уйти!\"            ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253UN004d", "ID_STRING": "NAME_TXT", "TEXT": "Мастер Вор ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253EV002c", "ID_STRING": "NAME_TXT", "TEXT": "Орк Предупр", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253EV002c", "ID_STRING": "POPUP_TXT", "TEXT": "Советник\n\"Милорд! Орки очень опасны и в бою отличаются особой свирепостью! Они нападут на нас, если мы остановимся рядом с ними!\"    ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253UN004f", "ID_STRING": "NAME_TXT", "TEXT": "Копейщик", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253EV002d", "ID_STRING": "NAME_TXT", "TEXT": "Укрытие Зеленых   ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253EV002d", "ID_STRING": "POPUP_TXT", "TEXT": "Советник\n\"Форт Зеленокожих, Милорд. Они грабят путников и обычно у них бывает много золота. Но они умеют защищаться...\"                                                 ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253UN0052", "ID_STRING": "NAME_TXT", "TEXT": "Мастер Вор ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253EV0030", "ID_STRING": "NAME_TXT", "TEXT": "День Гоблины Появл", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253EV0030", "ID_STRING": "POPUP_TXT", "TEXT": "Советник\n\"Обычно здесь торгуют Гоблины с Северных Земель. Осторожно! Они могут и напасть на нас!\"                         ", "SEQ_NUM": 1},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253EV0032", "ID_STRING": "NAME_TXT", "TEXT": "Мана Жиз ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253EV0032", "ID_STRING": "POPUP_TXT", "TEXT": "Советник\n\"Этот необычный кристалл, Мана Жизни - источник могущества наших магов!\"          ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253EV0032", "ID_STRING": "POPUP_TXT", "TEXT": "Советник\n\"Чтобы захватить найденный ресурс, например, золотую шахту, - нужно послать Архангела, чтобы он установил рядом с ним жезл, тогда этот ресурс станет нашим.\"", "SEQ_NUM": 1},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253EV0033", "ID_STRING": "NAME_TXT", "TEXT": "Великан   ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253EV0033", "ID_STRING": "POPUP_TXT", "TEXT": "Великан    \n\"Что тебе надо? Я решаю, кто здесь тренируется и, похоже, у тебя нет ни малейшего шанса! Ха!\"  ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253EV0035", "ID_STRING": "NAME_TXT", "TEXT": "Бутылки Хинт", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253EV0035", "ID_STRING": "POPUP_TXT", "TEXT": "Советник\n\"Если кто-то ранен в бою, их можно вылечить с помощью любого из исцеляющих зелий, или даже вновь оживить с помощью зелья Жизни. А если в столице построен Храм, воины могут лечиться и оживляться в столице или в любом из других твоих городов.\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253EV0036", "ID_STRING": "NAME_TXT", "TEXT": "Закл Хинт  ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253EV0036", "ID_STRING": "POPUP_TXT", "TEXT": "Советник\n\"Милорд, когда мы соберем достаточно маны, мы можем использовать заклинания, чтобы помочь своим и помешать врагам. Но для этого нужно сначала построить башню магов, если она еще не построена.\"     ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253EV0036", "ID_STRING": "POPUP_TXT", "TEXT": "Советник\n\"Чтобы получить новые заклинания, нужно провести исследование в столице. Исследования можно провести только если собрано достаточно маны.\"         ", "SEQ_NUM": 1},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253EV0037", "ID_STRING": "NAME_TXT", "TEXT": "Апгрейд Хинт", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253EV0037", "ID_STRING": "POPUP_TXT", "TEXT": "Советник\n\"Приобретя достаточный опыт, наши воины могут переходить на новый уровень могущества. Однако апгрейд произойдет только если построено необходимое здание в столице.\"               ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253EV0038", "ID_STRING": "NAME_TXT", "TEXT": "Артефакт Хинт", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253EV0038", "ID_STRING": "POPUP_TXT", "TEXT": "Советник\n\"Милорд, мы всегда должны искать сундуки с сокровищами. В них могут быть либо артефакты, либо какие-нибудь другие ценности. Вот один такой сундук!\"          ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253EV0039", "ID_STRING": "NAME_TXT", "TEXT": "Отключить Апгр ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253EV003a", "ID_STRING": "NAME_TXT", "TEXT": "Наем Хинт  ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253EV003a", "ID_STRING": "POPUP_TXT", "TEXT": "Советник\n\"Милорд, мы потеряли хорошего командира, но эта беда поправима. За золото, в столице можно нанять другого.\"       ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253EV003b", "ID_STRING": "NAME_TXT", "TEXT": "Гоблин Сокровищ2", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253EV003b", "ID_STRING": "POPUP_TXT", "TEXT": "Гоблин \n\"Эй! Эй! Не троньте наше сокровище! Уходите!\"     ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253EV003c", "ID_STRING": "NAME_TXT", "TEXT": "Продавец Хинт", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253EV003c", "ID_STRING": "POPUP_TXT", "TEXT": "Советник\n\"Это лавка купца, здесь можно купить нужные нам товары, зелья и другие предметы.\"                               ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253EV003d", "ID_STRING": "NAME_TXT", "TEXT": "Здравст Советник", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253EV003d", "ID_STRING": "POPUP_TXT", "TEXT": "Советник Кловиса     \n\"Добро пожаловать. Я Советник Кловиса, я объясню вам тактику боя. Долго я не могу здесь оставаться, мне нужно спешить в пограничные города, но что знаю, я вам расскажу.\"         ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253EV003d", "ID_STRING": "POPUP_TXT", "TEXT": "Советник Кловиса     \n\"Воины-стрелки, такие как Лучники, Ученики и Помощники, должны располагаться в заднем ряду, и защищаться более крепкими воинами, бьющимися в ближнем бою - Сквайрами или Рыцарем.\"                                           ", "SEQ_NUM": 1},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253EV003d", "ID_STRING": "POPUP_TXT", "TEXT": "Советник Кловиса     \n\"Некоторые воины бьются только в ближнем бою и должны находиться в первом ряду. Другие могут атаковать на расстоянии, поэтому их лучше оставить в заднем ряду. Отправляться в поход нужно с полным отрядом!\"                            ", "SEQ_NUM": 2},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253EV003d", "ID_STRING": "POPUP_TXT", "TEXT": "Советник Кловиса     \n\"И еще: Лидер или столица открываются двойным щелчком. Чтобы получить информацию об объекте, нужно кликнуть на него правой кнопкой мыши.\"                   ", "SEQ_NUM": 4},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253EV003e", "ID_STRING": "NAME_TXT", "TEXT": "Прощай Советник   ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253EV003f", "ID_STRING": "NAME_TXT", "TEXT": "Драка Холопы  ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253EV003f", "ID_STRING": "POPUP_TXT", "TEXT": "Советник\n\"Сюда идут взбунтовавшиеся крестьяне, они окружают столицу! Именем Всевышнего Отца мы должны их остановить! Не забывай что говорил Советник!\"                      ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253EV0041", "ID_STRING": "NAME_TXT", "TEXT": "Шахта   ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253EV0041", "ID_STRING": "POPUP_TXT", "TEXT": "Советник\n\"Это золотая шахта, Милорд. Она уже наша.\"                     ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253EV0043", "ID_STRING": "NAME_TXT", "TEXT": "Поб", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253EV0043", "ID_STRING": "POPUP_TXT", "TEXT": "Советник\n\"Восстание крестьян подавлено! Власть Империи восстановлена!\"                              ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253UN0067", "ID_STRING": "NAME_TXT", "TEXT": "Гоблин", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253EV0045", "ID_STRING": "NAME_TXT", "TEXT": "Учеб Лагерь Хинт  ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253EV0045", "ID_STRING": "POPUP_TXT", "TEXT": "Советник\n\"Милорд, впереди учебный лагерь. За определенную плату здесь могут обучить наших солдат, и они наберут опыта так же, как в настоящем бою.\"                        ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253EV0046", "ID_STRING": "NAME_TXT", "TEXT": "Башня Мага Хинт", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253EV0046", "ID_STRING": "POPUP_TXT", "TEXT": "Советник\n\"Это Башня Мага, Милорд. За золото здесь можно купить новое заклинание.\"              ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253EV0047", "ID_STRING": "NAME_TXT", "TEXT": "Орк Встреч   ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253EV0047", "ID_STRING": "POPUP_TXT", "TEXT": "Орк \n\"Что вам нужно? Там нет ничего интересного для солдат Империи... Только Демоны! А теперь убирайтесь! И не подходите к моему сокровищу!\"    ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253EV0048", "ID_STRING": "NAME_TXT", "TEXT": "Адская Мана  ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253EV0048", "ID_STRING": "POPUP_TXT", "TEXT": "Советник\n\"Это Дьявольская Мана поднимается из земли. Мы можем собирать ее, установив рядом жезл.\"                     ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253EV0049", "ID_STRING": "NAME_TXT", "TEXT": "Импер Лечение Включает", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253EV004a", "ID_STRING": "NAME_TXT", "TEXT": "Удалить Горы    ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253EV004a", "ID_STRING": "POPUP_TXT", "TEXT": "Советник\n\"Милорд! Мы открыли секретный магический проход!\"  ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253EV004b", "ID_STRING": "NAME_TXT", "TEXT": "Высок. ур. предупр", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253EV004b", "ID_STRING": "POPUP_TXT", "TEXT": "Военачальник\n\"Милорд, впереди особо опасный Черт. Как это определить? Если щелкнуть по нему правой кнопкой, над его изображением можно увидеть небольшой меч голубого цвета.\"       ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253EV004b", "ID_STRING": "POPUP_TXT", "TEXT": "Военачальник\n\"Голубой меч, это уровни с 5 по 10, оранжевый - с 10 по 15, красный, что является очень серьезным предупреждением – уровни с 15 и выше!\"     ", "SEQ_NUM": 1},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253UN0086", "ID_STRING": "NAME_TXT", "TEXT": "Сектант", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253FT0000", "ID_STRING": "NAME_TXT", "TEXT": "Фергал Сити", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253UN0089", "ID_STRING": "NAME_TXT", "TEXT": "Берсерк ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253FT0002", "ID_STRING": "NAME_TXT", "TEXT": "Форт Дейв ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253FT0003", "ID_STRING": "NAME_TXT", "TEXT": "Неферис ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253FT0004", "ID_STRING": "NAME_TXT", "TEXT": "Оденбург", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253UN0091", "ID_STRING": "NAME_TXT", "TEXT": "Великан   ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253UN0094", "ID_STRING": "NAME_TXT", "TEXT": "Мастер Вор ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253UN0098", "ID_STRING": "NAME_TXT", "TEXT": "Советник Кловиса    ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253UN00a1", "ID_STRING": "NAME_TXT", "TEXT": "Орк Бурмок", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253UN00a2", "ID_STRING": "NAME_TXT", "TEXT": "Орк Грумбер", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253UN00a7", "ID_STRING": "NAME_TXT", "TEXT": "Мастер Вор ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253UN00ab", "ID_STRING": "NAME_TXT", "TEXT": "Вор ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253UN00b1", "ID_STRING": "NAME_TXT", "TEXT": "Копейщик", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253UN00b3", "ID_STRING": "NAME_TXT", "TEXT": "Орк Фаззи", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253UN00b7", "ID_STRING": "NAME_TXT", "TEXT": "Сектант", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253UN00ba", "ID_STRING": "NAME_TXT", "TEXT": "Сектант", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253UN00c5", "ID_STRING": "NAME_TXT", "TEXT": "Демон", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253TM0000", "ID_STRING": "NAME_TXT", "TEXT": "Изиль", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253TM0001", "ID_STRING": "NAME_TXT", "TEXT": "Грабитель могил   ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253TM0002", "ID_STRING": "NAME_TXT", "TEXT": "Гоблин", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253TM0004", "ID_STRING": "NAME_TXT", "TEXT": "Джакоб ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253RU0000", "ID_STRING": "TITLE", "TEXT": "Врата Ада  ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253RU0001", "ID_STRING": "TITLE", "TEXT": "Башня Хага ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S253SC0000", "ID_OBJECT": "S253RU0002", "ID_STRING": "TITLE", "TEXT": "Укрытие Зеленых   ", "SEQ_NUM": 0}
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253SR000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Демони",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253LO0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Пограбування",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253LO0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Вступ 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253LO0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Вежа відьми",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253LO0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Скарб гоблінів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253LO0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Захистити село",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253LO0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Селянин ховається 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253LO0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Селянин ховається 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253LO0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Подорож водою",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253LO0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Подорож водою 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253LO000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Цвинтар",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253LO000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Рунічна мана",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253LO000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Мана смерті",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253LO000f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Зцілення Імперії",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253LO0013",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Прохід головоріза",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253LO0016",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Попередження орка",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253LO0017",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Схованка зеленошкірих",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253LO0018",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "З'являється злодій",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253LO001b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Поява гоблінів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253LO001c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Мана життя",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253LO001d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Пагорбовий велетень",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253LO001e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Артефакт",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253LO001f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Скарб гоблінів 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253LO0020",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Радник",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253LO0021",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Прибрати гори",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253LO0022",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Підказка крамаря",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253LO0023",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Рух канцлера",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253LO0024",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Бій із селянами",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253LO0025",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Золота копальня",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253LO0026",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Тренувальний табір",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253LO0027",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Вежа мага",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253LO0028",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Зустріч з орком",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253LO0029",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гірський перевал",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253LO002a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Прибрати гори 3",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253LO002b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Прибрати гори 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253LO002c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Високий рівень",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253SI0000",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Крамниця Гемлока",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253SI0000",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Мій товар може допомогти вам у вашому квесті.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253SI0001",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Крамниця Герліка",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253SI0001",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Погляньте на мій товар — можливо, вас щось зацікавить.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253SI0002",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Вежа Ґарката",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253SI0002",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Потрібні цікавіші закляття?",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253SI0005",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Табір Метаки",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253SI0005",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Заходьте, я зроблю гідних воїнів із ваших кволих солдатів.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253PL0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Нейтрали",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253PL0000",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Немає опису раси",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253PL0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гоар",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253PL0009",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "У молодості цей могутній володар вистояв проти армії пекла і самотужки переміг її, запечатавши браму, з якої вона виходила. Після цього він став правителем свого королівства.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253UN0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Джаґаре",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253UN000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гоблін",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253UN000e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гоблін",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253UN0010",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Селянин",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253UN0012",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Староста",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253UN0018",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гоблін",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253UN001c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Селянин",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253UN001e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Селянин",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253EV0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Вступ 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253EV0002",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Радник \n\"Мій лорде, у королівстві склалася вкрай серйозна ситуація. Схоже, всі села під нашим контролем повстали!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253EV0002",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Радник \n\"Ми мусимо силою повернути наші міста й з'ясувати, хто це спричинив! Спершу нам треба зустрітися з канцлером Кловіса, щоб обговорити тактику бою.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253EV0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Вступ 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253EV0003",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Імперський радник \n\"Ласкаво прошу, мій лорде. Я ваш імперський радник. Я тут, щоб давати вам корисні поради щодо складнощів управління королівством.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253EV0003",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Імперський радник \n\"Спершу я пораджу підготувати загін у столиці, перемістивши воїнів із гарнізону до похідного загону. Потім ви можете перенести предмети зі сховища до інвентарю похідного загону.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253EV0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Підказка: Вежа відьми",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253EV0005",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Радник \n\"Мій лорде! З Вежі відьми доносяться жахливі крики! Без сумніву, там мучать якусь невинну душу! Наш обов'язок — врятувати її!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253UN0029",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Селянин",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253EV0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Пограбувати Вежу відьми",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253EV0006",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ізуель \n\"Дякую, що визволили мене, я вже думала, що ніколи не звільнюся. На знак подяки дозвольте мені поширювати славу Імперії, встановлюючи жезли там, де ви накажете.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253EV0006",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Радник \n\"Ми можемо наказати Архангелу літати по землях і встановлювати жезли біля ресурсів, щоб оголосити їх нашими. Так ми зможемо збирати золото й ману навіть без міста поруч.\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253EV0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Підказка 3 — Гобліни Імперії",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253EV0007",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Гобліни \n\"Гей! Тримайся подалі! Це наш особливий скарб! Тобі його не дістати! Ти нас злиш!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253EV0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Захистити село",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253EV0008",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Селяни \n\"Рятуйтеся хто може!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253EV000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Підказка 4 — Подорож водою",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253EV000a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Радник \n\"Подорож водою повільна й небезпечна для ватажків, які не вміють літати, мій лорде.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253EV000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Підказка 4 — Подорож водою 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253EV000b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Радник \n\"Подорож водою повільна й небезпечна для ватажків, які не вміють літати, мій лорде.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253EV000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Цвинтар",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253EV000d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Мародер кладовища \n\"Заходьте на наше кладовище...\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253EV000e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Рунічна мана",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253EV000e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Радник \n\"Мій лорде, попереду джерело рунічної мани! Треба послати Архангела, щоб встановити поруч жезл!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253UN0032",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Головоріз",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253EV0010",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Підказка 4-го дня",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253EV0010",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Радник \n\"Мій лорде, наші розвідники повідомили, що на півночі є невелике село. Можливо, варто це розвідати — це шанс розширити наш вплив.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253UN0037",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Головоріз",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253EV0017",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Зцілення Імперії",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253EV0018",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Повідомлення про зцілення Імперії",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253EV0018",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Статуя \n\"Благословенні ті, хто бореться за Всевишнього Отця... Якщо ви поранені, вас буде зцілено зараз і щоразу, коли повернетеся до цього місця.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253UN0046",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гоблін",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253EV0023",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Поява гобліна",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253EV0024",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Прохід головоріза",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253EV0024",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Головоріз \n\"Щоб пройти повз мене, доведеться дорого заплатити!\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253EV0028",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Захопити Неферіс",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253EV0028",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "\"Щоб підвищити обороноздатність цього міста, його треба розвивати. Кожен новий рівень розвитку збільшить на одиницю кількість вартових, яких може вмістити гарнізон, а також посилить оборонний бонус воїнів у стінах міста.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253UN004b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Майстер головорізів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253EV002a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Захопити форт Девон",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253EV002a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Селяни \n\"Можете відібрати в нас наші землі, але колись ми помстимося!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253UN004d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Майстер головорізів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253EV002c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Попередження про орків",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253EV002c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Радник \n\"Обережно, мій лорде, орки надзвичайно агресивні й дуже страшні в бою! Вони можуть напасти, якщо ми зупинимося поруч із ними.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253UN004f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Списоносець",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253EV002d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Схованка зеленошкірих",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253EV002d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Радник \n\"Тут форт зеленошкірих, мій лорде. Зазвичай вони награбовують чимало золота з перехожих. Але й захищатися вміють непогано...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253UN0052",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Майстер головорізів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253EV0030",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "День: з'являються гобліни",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253EV0030",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Радник \n\"Багато гоблінів приходять до наших земель із Північних земель торгувати. Вони навіть можуть напасти, якщо ми не будемо обережні!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253EV0032",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Мана життя",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253EV0032",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Радник \n\"Цей дивний кристал попереду — Мана Життя, мій лорде, джерело нашої магічної могутності!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253EV0032",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Радник \n\"Щоб захопити ресурс, наприклад золоту копальню чи кристал мани, що не під нашим контролем, ми можемо послати Архангела встановити поруч жезл.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253EV0033",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Пагорбовий велетень",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253EV0033",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Пагорбовий велетень \n\"Чого тобі треба? Я вирішую, хто тут тренується, а ти не схожий на того, хто має хоч якийсь шанс! Ха!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253EV0035",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Підказка про зілля",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253EV0035",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Радник \n\"Якщо когось поранено в бою, його можна зцілити будь-яким цілющим зіллям або оживити зіллям життя. Якщо у столиці збудовано храм, воїнів також можна лікувати й оживляти у столиці чи в будь-якому вашому місті.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253EV0036",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Підказка про закляття",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253EV0036",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Радник \n\"Мій лорде, коли ми зберемо достатньо мани, зможемо чаклувати, щоб допомагати собі й шкодити ворогам. Для цього спершу потрібно збудувати Вежу Магії, якщо її ще не збудовано.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253EV0036",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Радник \n\"Щоб отримати закляття, ми можемо дослідити їх у столиці. Але досліджувати можна лише після того, як зберемо потрібну кількість мани.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253EV0037",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Підказка про поліпшення",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253EV0037",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Радник \n\"Коли воїни здобудуть достатньо досвіду, вони зможуть підвищитися до могутнішої ролі. Але для цього у столиці має бути збудована відповідна будівля для поліпшення.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253EV0038",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Підказка про артефакт",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253EV0038",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Радник \n\"Мій лорде, нам варто стежити за скринями зі скарбами — в них можуть бути артефакти особливої сили або цінності. Схоже, попереду якраз одна така!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253EV0039",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Вимкнути поліпшення",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253EV003a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Підказка про найм",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253EV003a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Радник \n\"Мій лорде, хоч ми й втратили великого ватажка, не варто журитися. Ми можемо найняти іншого у столиці за плату.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253EV003b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Скарб гоблінів 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253EV003b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Гоблін \n\"Гей! Гей! Тримайтеся подалі від нашого скарбу! Геть!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253EV003c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Підказка крамаря",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253EV003c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Радник \n\"Попереду крамниця торговця — на випадок, якщо нам знадобляться припаси, наприклад цілющі зілля чи інші предмети.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253EV003d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Вітаю, канцлере",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253EV003d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Канцлер Кловіса \n\"Ласкаво прошу. Я канцлер Кловіса, і я тут, щоб навчити вас бойової тактики. Довго залишатися не можу — мушу поспішати до прикордонних міст, але скажу вам те, що знаю.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253EV003d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Канцлер Кловіса \n\"Дальнобійних воїнів, як-от лучників, учнів і аколітів, слід ставити в задній ряд, щоб їх захищали міцніші бійці, готові до ближнього бою, наприклад зброєносці та лицарі на пегасах.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253EV003d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Канцлер Кловіса \n\"Тож пам'ятайте: деякі воїни можуть битися лише врукопаш і мають стояти в передньому ряду. Інші мають дальні атаки й зазвичай слабші, тому їм краще в задньому ряду. І завжди виходьте зі столиці з повним загоном!\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253EV003d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Канцлер Кловіса \n\"І ще одне: щоб відкрити об'єкти, як-от ватажка чи столицю, просто двічі клацніть по них. Щоб переглянути інформацію про об'єкти, клацніть правою кнопкою.\"",
+      "SEQ_NUM": 4
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253EV003e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Прощавайте, канцлере",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253EV003f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Бій із селянами",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253EV003f",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Радник \n\"Наближаються бунтівні селяни, вони намагаються взяти столицю в облогу! Ми мусимо зупинити їх в ім'я Всевишнього Отця! Пам'ятайте пораду канцлера!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253EV0041",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Золота копальня",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253EV0041",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Радник \n\"Це золота копальня, мій лорде. Вона вже під нашим контролем.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253EV0043",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Перемога",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253EV0043",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Радник \n\"Бунтівних селян примушено до покори! Імперія править цією землею!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253UN0067",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гоблін",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253EV0045",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Підказка про тренувальний табір",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253EV0045",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Радник \n\"Мій лорде, попереду тренувальний табір. За певну суму золота вони тренуватимуть наші війська; вони здобудуть досвід так само, як на полі бою.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253EV0046",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Підказка про вежу мага",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253EV0046",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Радник \n\"Це Вежа Мага, мій лорде. Ми можемо купити в мага нові закляття за золото.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253EV0047",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Зустріч з орком",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253EV0047",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Орк \n\"Чого вам треба? Там унизу для вас, імперців, нічого немає... Лише брудні демони! А тепер забирайтеся! І тримайтеся подалі від мого щасливого скарбу!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253EV0048",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Пекельна мана",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253EV0048",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Радник \n\"Попереду з землі підіймається Пекельна Мана. Ми можемо збирати її, встановивши поруч жезл.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253EV0049",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Увімкнення зцілення Імперії",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253EV004a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Прибрати гори",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253EV004a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Радник \n\"Мій лорде! Ми активували таємний магічний прохід!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253EV004b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Попередження про високий рівень",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253EV004b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Військовий радник \n\"Мій лорде, попереду особливо небезпечний демон... Як це зрозуміти? Клацніть по загону правою кнопкою — над його портретом буде маленький синій меч.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253EV004b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Військовий радник \n\"Синій меч означає рівні 5-10, помаранчевий — 10-15, а червоний — серйозне попередження: рівень 15 і вище!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253UN0086",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Культист",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253FT0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Місто Ферґал",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253UN0089",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Берсерк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253FT0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Форт Девон",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253FT0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Неферіс",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253FT0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Оденбурґ",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253UN0091",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Пагорбовий велетень",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253UN0094",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Майстер головорізів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253UN0098",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Канцлер Кловіса",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253UN00a1",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк Бурмок",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253UN00a2",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк Ґрумбер",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253UN00a7",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Майстер головорізів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253UN00ab",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Головоріз",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253UN00b1",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Списоносець",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253UN00b3",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк Фаззі",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253UN00b7",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Культист",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253UN00ba",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Культист",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253UN00c5",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Демон",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253TM0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ізуель",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253TM0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Мародер кладовища",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253TM0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гоблін",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253TM0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Якуб",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253RU0000",
+      "ID_STRING": "TITLE",
+      "TEXT": "Брама Пекла",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253RU0001",
+      "ID_STRING": "TITLE",
+      "TEXT": "Вежа відьми",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S253SC0000",
+      "ID_OBJECT": "S253RU0002",
+      "ID_STRING": "TITLE",
+      "TEXT": "Схованка зеленошкірих",
+      "SEQ_NUM": 0
+    }
   ]
 }

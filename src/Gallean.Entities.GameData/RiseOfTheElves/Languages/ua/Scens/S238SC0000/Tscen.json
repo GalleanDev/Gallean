@@ -1,277 +1,1909 @@
 {
   "formatVersion": 1,
   "rows": [
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238SR000b", "ID_STRING": "NAME_TXT", "TEXT": "Культ демонов", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238SR000c", "ID_STRING": "NAME_TXT", "TEXT": "Ангелы Милосердия", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238LO0001", "ID_STRING": "NAME_TXT", "TEXT": "Зона смерти", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238LO0002", "ID_STRING": "NAME_TXT", "TEXT": "Чума", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238LO0003", "ID_STRING": "NAME_TXT", "TEXT": "Территория эльфов", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238LO0005", "ID_STRING": "NAME_TXT", "TEXT": "Защитники-сквайры", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238LO0006", "ID_STRING": "NAME_TXT", "TEXT": "Атака демонолога", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238LO0007", "ID_STRING": "NAME_TXT", "TEXT": "Атака демонолога 2", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238LO0008", "ID_STRING": "NAME_TXT", "TEXT": "Разбойник атакует", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238LO0009", "ID_STRING": "NAME_TXT", "TEXT": "Огненная атака", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238LO000a", "ID_STRING": "NAME_TXT", "TEXT": "Проклятие зимы", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238LO000b", "ID_STRING": "NAME_TXT", "TEXT": "Целебное озеро", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238LO000c", "ID_STRING": "NAME_TXT", "TEXT": "Целебные воды два", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238LO000d", "ID_STRING": "NAME_TXT", "TEXT": "Исцеление водой три", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238LO000e", "ID_STRING": "NAME_TXT", "TEXT": "Исцеление водой четыре", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238LO000f", "ID_STRING": "NAME_TXT", "TEXT": "Появление Сциона", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238LO0010", "ID_STRING": "NAME_TXT", "TEXT": "Дракон Сатории", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238LO0011", "ID_STRING": "NAME_TXT", "TEXT": "ОРКИ-ЧЕМПИОНЫ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238LO0012", "ID_STRING": "NAME_TXT", "TEXT": "Нежить тролль 1", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238LO0013", "ID_STRING": "NAME_TXT", "TEXT": "Нежить тролль 2", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238LO0014", "ID_STRING": "NAME_TXT", "TEXT": "Нежить тролль 3", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238LO0015", "ID_STRING": "NAME_TXT", "TEXT": "Кланы тролль 1", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238LO0016", "ID_STRING": "NAME_TXT", "TEXT": "Кланы тролль 2", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238LO0017", "ID_STRING": "NAME_TXT", "TEXT": "Кланы тролль 3", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238LO0018", "ID_STRING": "NAME_TXT", "TEXT": "Атака культистов", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238LO0019", "ID_STRING": "NAME_TXT", "TEXT": "Атака Кланов", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238LO001a", "ID_STRING": "NAME_TXT", "TEXT": "Нежить Ашган", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238LO001b", "ID_STRING": "NAME_TXT", "TEXT": "Кланы Витар", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238LO001c", "ID_STRING": "NAME_TXT", "TEXT": "Появление Легионов", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238LO001d", "ID_STRING": "NAME_TXT", "TEXT": "Появление Империи", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238LO001e", "ID_STRING": "NAME_TXT", "TEXT": "Орочий дракон", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238LO001f", "ID_STRING": "NAME_TXT", "TEXT": "Скелеты", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238LO0020", "ID_STRING": "NAME_TXT", "TEXT": "Убрать проверку Кланов", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238LO0021", "ID_STRING": "NAME_TXT", "TEXT": "Появление Мудрости", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238SI0000", "ID_STRING": "TXT_TITLE", "TEXT": "Лавка Реддена", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238SI0000", "ID_STRING": "TXT_DESC", "TEXT": "Мой товар пригодится тебе в поисках.", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238SI0001", "ID_STRING": "TXT_TITLE", "TEXT": "Башня Отона", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238SI0001", "ID_STRING": "TXT_DESC", "TEXT": "У меня самые мощные заклинания в округе.", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238PL0000", "ID_STRING": "NAME_TXT", "TEXT": "Нейтралы", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238PL0000", "ID_STRING": "DESC_TXT", "TEXT": "Нет описания расы", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238PL0009", "ID_STRING": "NAME_TXT", "TEXT": "Кальдерик", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238PL0009", "ID_STRING": "DESC_TXT", "TEXT": "Высший и самый уважаемый из правителей гномов. Он славится тем, что никогда не теряет мужества даже перед лицом более сильного противника. Однажды он сражался с могущественным красным драконом Арфурузоном семь дней и семь ночей, пока не победил его.", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238PL000a", "ID_STRING": "NAME_TXT", "TEXT": "Хаграэль", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238PL000a", "ID_STRING": "DESC_TXT", "TEXT": "В свое время он был самым могущественным из всех адептов темного искусства, пока инквизитор Воргель не убил его, положив конец засилью ужаса в его землях. Теперь он восстал из мертвых и стремится подчинить своей воле всех смертных.", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238UN0001", "ID_STRING": "NAME_TXT", "TEXT": "Хейрик", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238UN001a", "ID_STRING": "NAME_TXT", "TEXT": "Последователь Синклер", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238UN001c", "ID_STRING": "NAME_TXT", "TEXT": "Последователь Синклер", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238UN0021", "ID_STRING": "NAME_TXT", "TEXT": "Лесной эльф", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV0000", "ID_STRING": "NAME_TXT", "TEXT": "Зона смерти", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV0000", "ID_STRING": "POPUP_TXT", "TEXT": "Последователь культа демонов \n\"Если ты не с нами, значит, ты против нас! Скоро все попадут под влияние чар Синклер... Культ Сциона воцарится на этой земле!\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV0001", "ID_STRING": "NAME_TXT", "TEXT": "Чума", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV0001", "ID_STRING": "POPUP_TXT", "TEXT": "Последователь культа демонов \n\"Никто не устоит перед взглядом Синклер! Дитя Солариса будет спасено! Хвала Сциону!\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238UN0026", "ID_STRING": "NAME_TXT", "TEXT": "Последователь Синклер", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV0003", "ID_STRING": "NAME_TXT", "TEXT": "Город Таура", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV0003", "ID_STRING": "POPUP_TXT", "TEXT": "Хранитель знаний \n\"Демон распространяет свою ненависть с водами реки Согласия... Его ненависть ко всем живым так же глубока, как сама река. Сцион уничтожает всех, кто осмеливается приблизиться к нему.\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV0005", "ID_STRING": "NAME_TXT", "TEXT": "Огненная атака", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV0005", "ID_STRING": "POPUP_TXT", "TEXT": "Последователь культа демонов \n\"Смерть чужакам!\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238UN0029", "ID_STRING": "NAME_TXT", "TEXT": "Последователь Синклер", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV0007", "ID_STRING": "NAME_TXT", "TEXT": "Проклятие зимы", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV0007", "ID_STRING": "POPUP_TXT", "TEXT": "Последователь культа демонов \n\"Пусть ледяной ветер остановит тех, кто хочет причинить зло Сциону!\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV0008", "ID_STRING": "NAME_TXT", "TEXT": "Целебное озеро", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV0008", "ID_STRING": "POPUP_TXT", "TEXT": "Дух ангела Мудрости \n\"Мой дух путешествует по воде... Некогда мое прикосновение исцеляло болезни! Но Синклер из культа демонов забрала мою силу из воды, и сейчас магия ослаблена... \"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238UN002c", "ID_STRING": "NAME_TXT", "TEXT": "Последователь Синклер", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV0009", "ID_STRING": "NAME_TXT", "TEXT": "Целебные воды два", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV0009", "ID_STRING": "POPUP_TXT", "TEXT": "Дух ангела Мудрости \n\"Сейчас я лишь бледное видение прошлого. Не так давно у этих вод были лечебные свойства. Затем в один день вся магия исчезла! Мы узнали, что в этом виновата Синклер и ее еретический культ.\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV000a", "ID_STRING": "NAME_TXT", "TEXT": "Исцеление водой три", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV000a", "ID_STRING": "POPUP_TXT", "TEXT": "Дух ангела Согласия\n\"Сцион и его последователи превратили место процветания в место боли и страдания... Я помогу тебе ради блага Согласия.\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV000b", "ID_STRING": "NAME_TXT", "TEXT": "Защита города", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV000c", "ID_STRING": "NAME_TXT", "TEXT": "Исцеление водой четыре", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV000c", "ID_STRING": "POPUP_TXT", "TEXT": "Дух ангела Согласия \n\"Я помогу тебе победить дитя Синклер. Но запомни, дитя, как только культ будет побежден, ты должен будешь покинуть это место!\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV000d", "ID_STRING": "NAME_TXT", "TEXT": "История Кланов", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV000d", "ID_STRING": "POPUP_TXT", "TEXT": "Кочевник Гильгам \n\"Сцион - потомок ведьмы Синклер и божественного лекаря Солариса... От рождения он обладает иммунитетом ко многим стихиям и умеет лечиться. Это делает его опасным соперником.\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV000d", "ID_STRING": "POPUP_TXT", "TEXT": "Кальдерик \n\"Гильгам, почему мы должны искать этих людей? Я говорю, что мы должны покорить эту землю и найти золото. После этого мы можем пить эль и веселиться дни и ночи напролет!\" \n", "SEQ_NUM": 1},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV000d", "ID_STRING": "POPUP_TXT", "TEXT": "Кочевник Гильгам \n\"Кальдерик, прекрати! Тебе должно хватить мудрости, чтобы слушаться меня. Пока ты не показал, чего ты стоишь, я не позволю тебе командовать своими воинами.\" \n", "SEQ_NUM": 2},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV000e", "ID_STRING": "NAME_TXT", "TEXT": "История нежити", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV000e", "ID_STRING": "POPUP_TXT", "TEXT": "Ху'лир \n \"Всссе это госссударство противно мне! Мне кажетсся, что я чувствую что-то знакомое, знакомое, как старый враг...\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV000e", "ID_STRING": "POPUP_TXT", "TEXT": "Зитар \n \"Мне плевать на твое беспокойство, бестолочь. Все должны подчиняться мне, потому что у нас мало времени. Наши враги не будут прятаться вечно!\"", "SEQ_NUM": 1},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV000e", "ID_STRING": "POPUP_TXT", "TEXT": "Ху'лир \n\"Я повелеваю тебе ссслушать и подчиняться. За это оссскорбление я сссильно ограничу твою власссть. Отныне твой контроль над нашими армиями ничтожен. Пойми, что на сссамом деле ты всссего лишь овца для меня!\" \n", "SEQ_NUM": 2},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV000f", "ID_STRING": "NAME_TXT", "TEXT": "Послание Тауры", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV000f", "ID_STRING": "POPUP_TXT", "TEXT": "Хранитель знаний \n\"Эти книги говорят о проклятии, нависшем над этой землей... Кто бы ни занял этот замок, силы зла вернутся, чтобы получить его обратно.\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV0010", "ID_STRING": "NAME_TXT", "TEXT": "Сальдон", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV0010", "ID_STRING": "POPUP_TXT", "TEXT": "Последователь культа демонов \n\"Сцион не успокоится, пока не найдет врагов своей матери и не уничтожит их! Сцион и его верные последователи принесут всех в жертву реке!\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV0011", "ID_STRING": "NAME_TXT", "TEXT": "Лесная твердыня", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV0011", "ID_STRING": "POPUP_TXT", "TEXT": "Последователь культа демонов \n\"Некогда ангел благословил эти воды. Они исцеляли... но слава великому Сциону, эти времена уже позади! Вознесем хвалу Сциону и склонимся перед его злой волей!\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV0012", "ID_STRING": "NAME_TXT", "TEXT": "Сатора", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV0012", "ID_STRING": "POPUP_TXT", "TEXT": "Последователь культа демонов \n\"Сцион уничтожит любого, кто осмелится войти в город! Слава могучему Сциону!\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV0016", "ID_STRING": "NAME_TXT", "TEXT": "Сцион Горные Кланы", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV0017", "ID_STRING": "NAME_TXT", "TEXT": "Сцион Нежить", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238UN003b", "ID_STRING": "NAME_TXT", "TEXT": "Лесной эльф", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV0019", "ID_STRING": "NAME_TXT", "TEXT": "Горные Кланы победили", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV0019", "ID_STRING": "POPUP_TXT", "TEXT": "Кочевник Гильгам \n\"Благодаря упорному труду Горные кланы одержали победу. Мы очистили эту землю от последователей культа. Народ Согласия снова может жить в мире. Пусть наши имена прославятся в сагах!\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV001a", "ID_STRING": "NAME_TXT", "TEXT": "Нежить победила", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV001a", "ID_STRING": "POPUP_TXT", "TEXT": "Ху'лир \n\"Мы заставили отступить поссследователей культа и победили Сссциона! Сссинклер так и не была найдена. Сссегодня я говорю вам, что и Сссинклер, и Горные кланы запомнили, что никто не может остановить Орды нежити!\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV001b", "ID_STRING": "NAME_TXT", "TEXT": "Предательство Зитара", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV001b", "ID_STRING": "POPUP_TXT", "TEXT": "Последователь культа демонов \n\"Глупая нежить! Никто не может противиться зову Синклер! Присоединяйтесь к нам! Присоединяйтесь к нам и познайте настоящее могущество! Даже сейчас овцы из вашего стада предают вас...\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV001b", "ID_STRING": "POPUP_TXT", "TEXT": "Зитар \n \"Сейчас мы посмотрим, кто из нас овца! Сейчас мы посмотрим, кто из нас ничтожный! Сейчас ты узнаешь остроту моего клинка!\" \n", "SEQ_NUM": 3},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV001d", "ID_STRING": "NAME_TXT", "TEXT": "Предательство Кальдерика", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV001d", "ID_STRING": "POPUP_TXT", "TEXT": "Последователь культа демонов \n\"Присоединяйся к нам... присоединяйся к нам... Почувствуй могущество, таящееся в твоих венах! Присоединяйся к нам... познай красоту Синклер! Почувствуй, как рассудок оставляет тебя, а его сменяет преклонение перед Синклер!\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV001d", "ID_STRING": "POPUP_TXT", "TEXT": "Кальдерик \n\"Гильгам, я жестоко покараю твою некомпетентность. Мой топор оставит свою отметину на всех, кем ты командуешь. Я отпраздную свою победу вместе с демонами!\" \n", "SEQ_NUM": 3},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV001e", "ID_STRING": "NAME_TXT", "TEXT": "История нежити, день 2", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV001e", "ID_STRING": "POPUP_TXT", "TEXT": "Ху'лир \n\"Что-то знакомое в этих жителях. Я чую, что это работа Легионов. Что-то не так - и я хочу узнать, что именно.\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV001e", "ID_STRING": "POPUP_TXT", "TEXT": "Зитар \n \"Единственное, что здесь не так - твое командование. Клянусь именем Мортис, ты обычный дурак.\" \n", "SEQ_NUM": 1},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV001e", "ID_STRING": "POPUP_TXT", "TEXT": "Ху'лир \n\"Зитар, я предупреждал тебя не высссмеивать мою власссть! Как только наше задание здесссь будет закончено, ты будешь жессстоко покаран. Никогда больше не упоминай имени Мортиссс, ничтожный.\" \n", "SEQ_NUM": 2},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV001f", "ID_STRING": "NAME_TXT", "TEXT": "История нежити, ход 5", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV001f", "ID_STRING": "POPUP_TXT", "TEXT": "Ху'лир \n\"Теперь я знаю, в чем дело! Жители Согласия, как и мы, поражены этим культом. Нужно найти и уничтожить Сссциона, прежде чем ссстанет ссслишком поздно!\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV0020", "ID_STRING": "NAME_TXT", "TEXT": "Кланы история 2", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV0020", "ID_STRING": "POPUP_TXT", "TEXT": "Кочевник Гильгам \n\"Я узнаю этот запах... Некогда здесь существовал культ, последователи которого использовали серу в своих церемониях, стараясь создать некую форму контроля над разумом. Наверное, он возродился! Мы должны защитить наш народ...\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV0020", "ID_STRING": "POPUP_TXT", "TEXT": "Кальдерик \n\"Единственный запах, который я чувствую, это смрад от твоей некомпетентности. Так унизить меня при всех! Я терплю тебя только ради Вотана.\"", "SEQ_NUM": 1},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV0020", "ID_STRING": "POPUP_TXT", "TEXT": "Кочевник Гильгам \n\"Кальдерик, ты испытываешь мое терпение. Я стою во главе, потому что я уже был в этих землях раньше. Когда наше задание будет выполнено, ты будешь посажен под домашний арест, пока мы будем пить и праздновать.\" \n", "SEQ_NUM": 2},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV0020", "ID_STRING": "POPUP_TXT", "TEXT": "Кальдерик \n\"...\"", "SEQ_NUM": 3},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238UN0044", "ID_STRING": "NAME_TXT", "TEXT": "Сквайр", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV0021", "ID_STRING": "NAME_TXT", "TEXT": "Кланы, день 6", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV0021", "ID_STRING": "POPUP_TXT", "TEXT": "Хранитель знаний \n\"Запах усиливается! Культ демонов взялся за дело всерьез. Мы уже потеряли Кальдерика, и я подозреваю, что вскоре они атакуют нас.\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV0023", "ID_STRING": "NAME_TXT", "TEXT": "Таура", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV0024", "ID_STRING": "NAME_TXT", "TEXT": "Зверь становится берсерком", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV0024", "ID_STRING": "POPUP_TXT", "TEXT": "Последователь культа демонов \n\"Пробил наш час! Вперед, могучий Сцион! Уничтожь наших врагов! Слава Сциону!\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238UN0047", "ID_STRING": "NAME_TXT", "TEXT": "Сквайр", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV0025", "ID_STRING": "NAME_TXT", "TEXT": "Кланы, ход 10", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV0025", "ID_STRING": "POPUP_TXT", "TEXT": "Кочевник Гильгам \n\"Я узнал, что мы должны захватить три города. Если они окажутся в наших руках, Сцион появится и постарается вернуть их!\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV0026", "ID_STRING": "NAME_TXT", "TEXT": "История нежити, ход 10", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV0026", "ID_STRING": "POPUP_TXT", "TEXT": "Ху'лир \n\"Мы должны захватить три города, только затем появитссся Сссцион. Мы должны уничтожить зверя, когда он покажется!\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV0027", "ID_STRING": "NAME_TXT", "TEXT": "Если Кальдерик погиб", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV0028", "ID_STRING": "NAME_TXT", "TEXT": "Зитар убит", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV0029", "ID_STRING": "NAME_TXT", "TEXT": "Сообщение Саторы", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV0029", "ID_STRING": "POPUP_TXT", "TEXT": "Ху'лир \n\"Покажисссь, Сссцион! Орды нежити не боятссся тебя. Это ты должен боятьссся нассс!\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238UN004c", "ID_STRING": "NAME_TXT", "TEXT": "Сквайр", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV002a", "ID_STRING": "NAME_TXT", "TEXT": "Нежить, атака людоеда", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV002c", "ID_STRING": "NAME_TXT", "TEXT": "Кланы, атака людоед", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV002d", "ID_STRING": "NAME_TXT", "TEXT": "Нежить, ход 29", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV002d", "ID_STRING": "POPUP_TXT", "TEXT": "Ху'лир \n\"Последователи культа планируют напасссть на нассс! Мы должны подготовитьссся... Они хотят воссспользоваться ссслабосстью Ашгана!\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV002e", "ID_STRING": "NAME_TXT", "TEXT": "Кланы Атака", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV002e", "ID_STRING": "POPUP_TXT", "TEXT": "Кочевник Гильгам \n\"Последователи культа планируют нападение! Мы должны быть готовы ко всему...\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV002f", "ID_STRING": "NAME_TXT", "TEXT": "Убрать ямы с лавой", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV0030", "ID_STRING": "NAME_TXT", "TEXT": "История нежити, день 9", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV0030", "ID_STRING": "POPUP_TXT", "TEXT": "Ху'лир \n\"Я говорил ссс неупокоенными воинами. Они предупредили, что мы должны защитить Ашгана. Демоны планируют зассстать нашего ссстража врасссплох!\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238UN0053", "ID_STRING": "NAME_TXT", "TEXT": "Головорез", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV0031", "ID_STRING": "NAME_TXT", "TEXT": "Кланы, день 9", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV0031", "ID_STRING": "POPUP_TXT", "TEXT": "Хранитель знаний \n\"Мы должны защитить Витара от Синклер! Ее жажда власти неутолима... Если она пошлет своих прислужников победить Витара, она может попытаться выпить его жизненные силы. Мы должны быть готовы к встрече с ней!\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV0031", "ID_STRING": "POPUP_TXT", "TEXT": "Витар \n\"Пусть ведьма приходит, я готов к сражению!\"", "SEQ_NUM": 1},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV0033", "ID_STRING": "NAME_TXT", "TEXT": "Кланы, день 60", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV0033", "ID_STRING": "POPUP_TXT", "TEXT": "Последователь культа демонов \n\"Мы победим наших врагов во имя Синклер и во имя дитя Солариса! Хвала Синклер!\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238UN0056", "ID_STRING": "NAME_TXT", "TEXT": "Сквайр", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV0034", "ID_STRING": "NAME_TXT", "TEXT": "Нежить, день 60, атака", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV0034", "ID_STRING": "POPUP_TXT", "TEXT": "Последователь культа демонов \n\"Слава Синклер и ее черному сердцу! Время пришло - пади перед нашей объединенными силами! Когда выйдешь на битву - взгляни в лицо своего бывшего товарища и пойми, что твое время тоже близко...\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV0035", "ID_STRING": "NAME_TXT", "TEXT": "Нежить, день 55", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV0035", "ID_STRING": "POPUP_TXT", "TEXT": "Последователь культа демонов \n\"Время играет против тебя, и скоро твое время закончится! Пришло время для Синклер и ее верных приверженцев получить то, что принадлежит нам.\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV0036", "ID_STRING": "NAME_TXT", "TEXT": "Кланы, день 55", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV0036", "ID_STRING": "POPUP_TXT", "TEXT": "Последователь культа демонов \n\"Давай! Сражайся! Твоя битва уже проиграна! Мы с удовольствием посмотрим, как наши прежние противники будут умолять нас позволить им присоединиться к культу! Сражайся, но помни - победа уже принадлежит Синклер!\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238UN0059", "ID_STRING": "NAME_TXT", "TEXT": "Сквайр", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV0037", "ID_STRING": "NAME_TXT", "TEXT": "Кланы, день 52", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV0037", "ID_STRING": "POPUP_TXT", "TEXT": "Хранитель знаний \n\"Нужно быть готовыми ко всему! Последователи Синклер могут попытаться напасть на нашу столицу и забрать силу Витара.\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV0038", "ID_STRING": "NAME_TXT", "TEXT": "Нежить, день 52", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV0038", "ID_STRING": "POPUP_TXT", "TEXT": "Ху'лир \n\"Сссинклер! Как я ненавижу это имя! Ссскоро ее приссспешники нападут на нассс... Нужно защитить Ашгана.\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV0038", "ID_STRING": "POPUP_TXT", "TEXT": "Ашган \n\"Нам не нужнаааа защииита. Пусссть прихооодят...\"", "SEQ_NUM": 1},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV0039", "ID_STRING": "NAME_TXT", "TEXT": "Нежить, день 8", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV0039", "ID_STRING": "POPUP_TXT", "TEXT": "Скелет \n\"Что-то оссслабляет Ашгана... Что-то крадет его энергию - что-то в воздухе. Я ссслышу, как вдалеке кто-то смеетссся... Ледяной злой сссмех!\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV003a", "ID_STRING": "NAME_TXT", "TEXT": "Кланы, день 8", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV003a", "ID_STRING": "POPUP_TXT", "TEXT": "Кочевник Гильгам \n\"Витар слабеет... я чувствую что-то в воздухе. Подозреваю, что сера крадет энергию Витара. Мы должны быть все время начеку! Никто не знает, для чего может быть использована похищенная у него энергия!\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV003a", "ID_STRING": "POPUP_TXT", "TEXT": "Витар \n\"Я в порядке! Не надо беспокоиться обо мне.\"", "SEQ_NUM": 1},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV003c", "ID_STRING": "NAME_TXT", "TEXT": "Появление Легионов", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV003c", "ID_STRING": "POPUP_TXT", "TEXT": "Последователь культа демонов \n\"Хвала Сциону и его безграничной ярости! Присоединяйся к нам - или пади от рук последователей культа!\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV003d", "ID_STRING": "NAME_TXT", "TEXT": "Появление Империи", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV003d", "ID_STRING": "POPUP_TXT", "TEXT": "Последователь культа демонов \n\"С каждым днем силы Культа растут... Слабовольные дурачки есть повсюду, никто не может противиться зову Синклер. Скоро наши силы победят вашего драгоценного Витара.\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV003e", "ID_STRING": "NAME_TXT", "TEXT": "Кланы, день 19", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV003e", "ID_STRING": "POPUP_TXT", "TEXT": "Кочевник Гильгам \n\"Тауру охраняет зеленый дракон. Он периодически наведывается в город... Говорят, что если город будет взят, дракон появится через несколько дней, чтобы защитить его. Мы должны удержать Тауру любой ценой!\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV003f", "ID_STRING": "NAME_TXT", "TEXT": "Дракон Тауры", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238UN0063", "ID_STRING": "NAME_TXT", "TEXT": "Последователь культа", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV0040", "ID_STRING": "NAME_TXT", "TEXT": "Нежить, день 2", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV0040", "ID_STRING": "POPUP_TXT", "TEXT": "Ху'лир \n\"Я узнал, что Сссцион разыскивает сссвоего отца, Сссолариса! Мы можем заманить Сссциона, захватив три его города - Сссальдон, Сссаторию и Тауру. Когда они окажутся в наших руках, Сссцион поссстарается отобрать их!\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV0041", "ID_STRING": "NAME_TXT", "TEXT": "Кланы, день 2", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV0041", "ID_STRING": "POPUP_TXT", "TEXT": "Хранитель знаний \n\"Чтобы вынудить Сциона показаться, мы должны угрожать его землям. Если мы захватим Тауру, Саторию и Лесную Крепость - Сцион наверняка появится, чтобы отобрать их!\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV0042", "ID_STRING": "NAME_TXT", "TEXT": "Кланы, день 28, совет", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV0042", "ID_STRING": "POPUP_TXT", "TEXT": "Кочевник Гильгам \n\"Что-то не так... Я предлагаю оставить в столице часть войск. Мы не можем рисковать сейчас, когда Витар так слаб!\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV0043", "ID_STRING": "NAME_TXT", "TEXT": "Нежить, день 28, совет", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV0043", "ID_STRING": "POPUP_TXT", "TEXT": "Хуз'Рала, Рыцарь смерти \n\"Культ очень опасен! Я настаиваю на том, чтобы оставить часть армии в тылу... Ашган слаб. Мы не можем рисковать сейчас.\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV0043", "ID_STRING": "POPUP_TXT", "TEXT": "Ашган \n\"Это хорошооо. Приведите нам мясооо!\"", "SEQ_NUM": 1},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV0044", "ID_STRING": "NAME_TXT", "TEXT": "Кланы, день 40", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV0044", "ID_STRING": "POPUP_TXT", "TEXT": "Кочевник Гильгам \n\"Мы должны быть готовыми... Последователи культа наверняка нападут на нас, ведь они знают, что Витар слаб. Их темное искусство - постоянная угроза для нас, они могут напасть на нас в любой момент!", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV0047", "ID_STRING": "NAME_TXT", "TEXT": "Нежить, 41, предупреждение", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV0047", "ID_STRING": "POPUP_TXT", "TEXT": "Ху'Зар \n\"Ашган слаб, и наши враги наверняка этим воспользуются! Мы не можем потерпеть поражение - ведь мы Орды нежити, но мы должны быть готовыми к тому, чтобы отразить любые глупые попытки нападения на Ашгана!\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV004b", "ID_STRING": "NAME_TXT", "TEXT": "Кланы, день 57", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV004d", "ID_STRING": "NAME_TXT", "TEXT": "Кланы, день 31", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV004d", "ID_STRING": "POPUP_TXT", "TEXT": "Кочевник Гильгам \n\"Демоны проиграли битву, но они еще вернутся! Несомненно Орды нежити также подверглись атаке. Если их столица падет, Синклер будет невозможно остановить!\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV004e", "ID_STRING": "NAME_TXT", "TEXT": "день 31", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV004e", "ID_STRING": "POPUP_TXT", "TEXT": "Скелет \n\"Мы одержали победу! Однако я верю, что это не последнее нападение. В столице Горных кланов тоже было сражение... если она падет, Культ станет слишком силен, чтобы мы могли его остановить!\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV004f", "ID_STRING": "NAME_TXT", "TEXT": "Сулдо Сатория", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV004f", "ID_STRING": "POPUP_TXT", "TEXT": "Последователь культа демонов\n\"Грязная нежить! Меня тошнит от вашего присутствия в наших городах. За свою наглость вы познаете вечные страдания.\" \n", "SEQ_NUM": 1},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV0050", "ID_STRING": "NAME_TXT", "TEXT": "Новое событие", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV0051", "ID_STRING": "NAME_TXT", "TEXT": "день 51", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV0051", "ID_STRING": "POPUP_TXT", "TEXT": "Последователь культа демонов\n\"Никто из вас не выживет! Никто не может победить Сциона - он защищен от земных сил. Можете сопротивляться, сколько хотите, все равно вы обречены!\" \n", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV0052", "ID_STRING": "NAME_TXT", "TEXT": "Нежить, день 46", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV0052", "ID_STRING": "POPUP_TXT", "TEXT": "Последователь культа демонов\n\"Уничтожить Орды нежити, и победа будет нашей! Так сказал Сцион!\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV0053", "ID_STRING": "NAME_TXT", "TEXT": "Кланы, день 46", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV0053", "ID_STRING": "POPUP_TXT", "TEXT": "Последователь культа демонов\n\"Пришло время сокрушить некогда могучие Горные Кланы! Победите их драгоценного Витара, и Синклер насытится его силой!\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238UN0078", "ID_STRING": "NAME_TXT", "TEXT": "Демонолог", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV0055", "ID_STRING": "NAME_TXT", "TEXT": "Испытание ангела Согласия", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV0055", "ID_STRING": "POPUP_TXT", "TEXT": "Согласие \n\"Меня знают как ангела Согласия. Культ демонов заключил мой дух в камень. Я могу благословить эту местность, и вы сможете исцелять здесь свои раны, когда будете слабы.\" ", "SEQ_NUM": 1},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238UN007a", "ID_STRING": "NAME_TXT", "TEXT": "Демонолог", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV0057", "ID_STRING": "NAME_TXT", "TEXT": "Место бесконечного исцеления", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV0058", "ID_STRING": "NAME_TXT", "TEXT": "Победить последователей культа Согласия", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV0058", "ID_STRING": "POPUP_TXT", "TEXT": "Мудрость \n\"Я Мудрость, ангел жизни. Спасибо, что освободили мой дух из этой огненной пещеры! Я благословил ее, так что странники могут отдыхать здесь и лечить свои раны время от времени.\" ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV0059", "ID_STRING": "NAME_TXT", "TEXT": "Место бесконечного исцеления 2", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV005b", "ID_STRING": "NAME_TXT", "TEXT": "Кланы - история ангелов", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV005b", "ID_STRING": "POPUP_TXT", "TEXT": "Хранитель знаний \n\"Я однажды читал легенду о Согласии... В ней говорилось о двух ангелах, которые больше не могли видеть страданий мира; они превратили обычную реку в волшебное место! Калека, вошедший в ее воды, выходил уже исцелившимся!\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV005c", "ID_STRING": "NAME_TXT", "TEXT": "Нежить - история ангелов", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV005c", "ID_STRING": "POPUP_TXT", "TEXT": "Чернокнижник \n\"Это место, Согласие, некогда охраняли два ангела. Они верили, что больным и немощным нужно помогать, и изменили реку... дав ей невероятные целительные свойства!\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV005d", "ID_STRING": "NAME_TXT", "TEXT": "Если Зитар погиб", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238UN0080", "ID_STRING": "NAME_TXT", "TEXT": "Последователь культа", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238EV005e", "ID_STRING": "NAME_TXT", "TEXT": "Сцион становится берсерком", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238UN0086", "ID_STRING": "NAME_TXT", "TEXT": "Последователь культа", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238FT0000", "ID_STRING": "NAME_TXT", "TEXT": "Фергал", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238UN0089", "ID_STRING": "NAME_TXT", "TEXT": "Берсерк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238FT0001", "ID_STRING": "NAME_TXT", "TEXT": "Сальдон", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238FT0002", "ID_STRING": "NAME_TXT", "TEXT": "Таура", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238FT0004", "ID_STRING": "NAME_TXT", "TEXT": "Тимория", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238FT0006", "ID_STRING": "NAME_TXT", "TEXT": "Лесная твердыня", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238FT0007", "ID_STRING": "NAME_TXT", "TEXT": "Сатория", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238UN0095", "ID_STRING": "NAME_TXT", "TEXT": "Демонолог", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238UN00a2", "ID_STRING": "NAME_TXT", "TEXT": "Последователь Синклер", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238UN00a4", "ID_STRING": "NAME_TXT", "TEXT": "Разбойник", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238UN00a5", "ID_STRING": "NAME_TXT", "TEXT": "Последователь Синклер", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238UN00a8", "ID_STRING": "NAME_TXT", "TEXT": "Последователь Синклер", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238UN00ac", "ID_STRING": "NAME_TXT", "TEXT": "Последователь Синклер", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238UN00ad", "ID_STRING": "NAME_TXT", "TEXT": "Последователь Синклер", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238UN00b1", "ID_STRING": "NAME_TXT", "TEXT": "Головорез", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238UN00b4", "ID_STRING": "NAME_TXT", "TEXT": "Берсерк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238UN00b8", "ID_STRING": "NAME_TXT", "TEXT": "Последователь культа Согласия", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238UN00bd", "ID_STRING": "NAME_TXT", "TEXT": "Последователь культа", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238UN00c4", "ID_STRING": "NAME_TXT", "TEXT": "Последователь Синклер", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238UN00ca", "ID_STRING": "NAME_TXT", "TEXT": "Последователь Синклер", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238UN00cd", "ID_STRING": "NAME_TXT", "TEXT": "Последователь Синклер", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238UN00d6", "ID_STRING": "NAME_TXT", "TEXT": "Нигош", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238UN00db", "ID_STRING": "NAME_TXT", "TEXT": "Берсерк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238UN00f0", "ID_STRING": "NAME_TXT", "TEXT": "Последователь Синклер", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238UN00f1", "ID_STRING": "NAME_TXT", "TEXT": "Последователь Синклер", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238UN00f2", "ID_STRING": "NAME_TXT", "TEXT": "Последователь Синклер", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238UN00f3", "ID_STRING": "NAME_TXT", "TEXT": "Ассасин Империи", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238UN00f5", "ID_STRING": "NAME_TXT", "TEXT": "Колодец титанов", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238UN00f7", "ID_STRING": "NAME_TXT", "TEXT": "Последователь Синклер", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238UN00fd", "ID_STRING": "NAME_TXT", "TEXT": "Лесной эльф", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238UN0100", "ID_STRING": "NAME_TXT", "TEXT": "Кракен", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238UN0101", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238UN0105", "ID_STRING": "NAME_TXT", "TEXT": "Гоблин", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238UN0109", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238UN010c", "ID_STRING": "NAME_TXT", "TEXT": "Последователь культа", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238UN011f", "ID_STRING": "NAME_TXT", "TEXT": "Сцион-зверь", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238UN0123", "ID_STRING": "NAME_TXT", "TEXT": "Зитар", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238UN012a", "ID_STRING": "NAME_TXT", "TEXT": "Кальдерик", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238UN0133", "ID_STRING": "NAME_TXT", "TEXT": "Дракон рока", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238UN0135", "ID_STRING": "NAME_TXT", "TEXT": "Белый медведь", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238UN0136", "ID_STRING": "NAME_TXT", "TEXT": "Вождь орков", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238UN013e", "ID_STRING": "NAME_TXT", "TEXT": "Белый медведь", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238UN0142", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238TM0000", "ID_STRING": "NAME_TXT", "TEXT": "Сцион", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238TM0001", "ID_STRING": "NAME_TXT", "TEXT": "Дракон Сатории", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238TM0002", "ID_STRING": "NAME_TXT", "TEXT": "Вождь орков", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238TM0003", "ID_STRING": "NAME_TXT", "TEXT": "Тролль", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238TM0004", "ID_STRING": "NAME_TXT", "TEXT": "Людоед", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238TM0005", "ID_STRING": "NAME_TXT", "TEXT": "Хагог", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238TM0006", "ID_STRING": "NAME_TXT", "TEXT": "Эрарик", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238TM0007", "ID_STRING": "NAME_TXT", "TEXT": "Призрак Кальдерика", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238TM0008", "ID_STRING": "NAME_TXT", "TEXT": "Призрак Хуун'ре", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238TM0009", "ID_STRING": "NAME_TXT", "TEXT": "Драгог", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238TM000a", "ID_STRING": "NAME_TXT", "TEXT": "Хаттон", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238TM000b", "ID_STRING": "NAME_TXT", "TEXT": "Дракон Тауры", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238TM000d", "ID_STRING": "NAME_TXT", "TEXT": "Вождь орков", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238TM000e", "ID_STRING": "NAME_TXT", "TEXT": "Рыцарь-скелет", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238TM000f", "ID_STRING": "NAME_TXT", "TEXT": "Ангел Согласия", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238TM0010", "ID_STRING": "NAME_TXT", "TEXT": "Ангел Мудрости", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238RU0001", "ID_STRING": "TITLE", "TEXT": "Палаты эльфов", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238RU0002", "ID_STRING": "TITLE", "TEXT": "Храм охотников", "SEQ_NUM": 0},
-    {"NO_SCEN": "S238SC0000", "ID_OBJECT": "S238RU0003", "ID_STRING": "TITLE", "TEXT": "Огненная башня", "SEQ_NUM": 0}
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238SR000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Єретичний культ",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238SR000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Янголи Милосердя",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238LO0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Мертва зона",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238LO0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Чума",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238LO0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Територія ельфів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238LO0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Оборона зброєносців",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238LO0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Атака демонолога",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238LO0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Атака демонолога 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238LO0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Атака головоріза",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238LO0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Вогняна атака",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238LO000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Прокляття зими",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238LO000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Цілюще озеро",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238LO000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Цілющі води два",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238LO000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Цілющі води три",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238LO000e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Цілющі води чотири",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238LO000f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "З'являється Сціон",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238LO0010",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Дракон Саторії",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238LO0011",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "ОРКИ-ВОЖДІ",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238LO0012",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Троль нежиті 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238LO0013",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Троль нежиті 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238LO0014",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Троль нежиті 3",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238LO0015",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Троль кланів 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238LO0016",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Троль кланів 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238LO0017",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Троль кланів 3",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238LO0018",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Атака культистів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238LO0019",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Атака Гірських кланів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238LO001a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Нежить Ашган",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238LO001b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гірські клани Вітар",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238LO001c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "З'являються Легіони",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238LO001d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "З'являється Імперія",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238LO001e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орочий дракон",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238LO001f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Скелети",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238LO0020",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Прибрати перевірку Кланів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238LO0021",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "З'являється ангел Софік",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238SI0000",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Крамниця Реддена",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238SI0000",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Мій товар може допомогти вам у вашому квесті.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238SI0001",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Вежа Отона",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238SI0001",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Мої закляття — найпотужніші в цьому краї.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238PL0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Нейтрали",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238PL0000",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Немає опису раси",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238PL0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Кальдерик",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238PL0009",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Найвищий володар серед гномів, він відомий своєю запеклістю в бою та мужністю перед лицем переважаючих сил. Якось він бився сім днів і ночей проти могутнього червоного дракона АРФУРУЗОНА, щоб зрештою перемогти його.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238PL000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Хаґраель",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238PL000a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Відомий за своїх часів як наймогутніший з усіх адептів чорного мистецтва, цей володар був убитий інквізитором Воргелем, який поклав край його царству жаху. Тепер він воскрес як нежить із наміром підкорити кожного смертного своїй волі.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238UN0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гейрік",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238UN001a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Послідовник Синклер",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238UN001c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Послідовник Синклер",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238UN0021",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Лісовий ельф",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Мертва зона",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV0000",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Відданий Єретичного культу \n\"Якщо ти не з нами, то ти проти нас! Скоро всі підпадуть під чари Синклер... Єретичний культ правитиме цими землями!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Чума",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV0001",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Відданий Єретичного культу \n\"Ніхто не залишиться живим, щоб побачити обличчя Синклер! Дитя Соларіса буде захищене! Слава Сціону!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238UN0026",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Послідовник Синклер",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Місто Таура",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV0003",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Хранитель знань \n\"Демон поширює свою ненависть річками Єдності... Ненависть Демона до всього живого така ж глибока, як самі води. Сціон знищує кожного, хто наважиться наблизитися до них.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Вогняна атака",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV0005",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Відданий Єретичного культу \n\"Смерть чужинцям!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238UN0029",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Послідовник Синклер",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Прокляття зими",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV0007",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Відданий Єретичного культу \n\"Нехай холодні вітри зупинять усіх, хто хоче зашкодити Сціону!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Цілюще озеро",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV0008",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Дух ангела Софік \n\"Мій дух мандрує водою... Колись мій дотик зцілював слабких! Синклер із Єретичного культу поглинула всю мою силу з вод, і тепер магія стала злою. Тепер усі, хто тягнеться до вод, будуть знищені!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238UN002c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Послідовник Синклер",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Цілющі води два",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV0009",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Дух ангела Софік \n\"Я — лише видіння з минулих часів. Не так давно ці води мали цілющі властивості. А потім одного дня магія зникла! Ми дізналися, що Синклер із Єретичного культу й Демон Сціон — причина того, що спіткало ці води.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Цілющі води три",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV000a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Дух ангела Єдності \n\"Сціон і його послідовники перетворюють місце добра на місце зла... Я допоможу вам заради блага Єдності.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Захистити місто",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Цілющі води чотири",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV000c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Дух ангела Єдності \n\"Я допоможу тобі перемогти дитя Синклер. Зрозумій, дитино: коли Єретичний культ буде переможено, ти мусиш покинути це місце!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Історія Гірських кланів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV000d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Кочівник Ґілґам \n\"Сціон — нащадок відьми Синклер і божественного цілителя Соларіса... Невразливість до багатьох стихій і здібності до зцілення — його право від народження! Ці вміння роблять його дуже небезпечним супротивником.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV000d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Кальдерік \n\"Ґілґаме, навіщо ми мусимо шукати цих людей? Кажу тобі: нам слід підкорити цю землю й знайти золото. Тоді ми будемо радіти й пити ель усю ніч!\" \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV000d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Кочівник Ґілґам \n\"Кальдеріку, годі! Тобі буде мудро мене слухати. Поки ти не доведеш свою спроможність, я не дозволю тобі командувати повним загоном моїх людей.\" \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV000e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Історія нежиті",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV000e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Гу'лір з Орд Нежиті \n\"У всьому цьому королівстві неприємний сморід! Я відчуваю, ніби тут є щось знайоме, знайоме, як старий ворог...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV000e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Зітаар \n\"Мені байдуже до твоїх тривог, дурню. Усі робитимуть, як я скажу, бо наш час обмежений. Наші вороги не зможуть ховатися вічно!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV000e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Гу'лір \n\"Я наказую тобі слухати й коритися. За твою зухвалість я скорочу твоє командування. Відтепер ти матимеш лише малий контроль над нашими військами. Зрозумій: ти не більш ніж пішак, що може врятуватися від мого гніву, лише виконуючи мої накази.\" \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV000f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Послання Таури",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV000f",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Хранитель знань \n\"Ці книги розповідають про прокляття, що тяжіє над цією землею... Якщо хтось займе цей замок, злі істоти повернуться, щоб забрати його назад.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV0010",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Сулдон",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV0010",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Відданий Єретичного культу \n\"Сціон не заспокоїться, доки не знайде ворогів своєї матері й не знищить їх! Сціон і його послідовники принесуть усіх у жертву річці.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV0011",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Лісова цитадель",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV0011",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Відданий Єретичного культу \n\"Колись ці води благословив Ангел. Вони зцілювали людей... але більше ні, завдяки великому Сціону! Слава Сціону і поклоніння його злій волі!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV0012",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Сатора",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV0012",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Відданий Єретичного культу \n\"Сціон знищить кожного, хто увійшов до цього міста. Слава звірові Сціону!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV0016",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Сціон: Гірські клани",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV0017",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Сціон: нежить",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238UN003b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Лісовий ельф",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV0019",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Перемога Гірських кланів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV0019",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Кочівник Ґілґам \n\"Завдяки важкій праці й жертвам Гірські клани перемогли. Ми очистили цю землю від Єретичного культу. Люди Єдності знову зможуть жити мирно.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV001a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Перемога нежиті",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV001a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Гу'лір \n\"Ми відкинули Єретичний культ і перемогли Сціона! Лідерка Синклер ніде не з'явилася. Цього дня я запевняю вас: Синклер і Гірські клани дізналися, що ми — сила, з якою треба рахуватися!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV001b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Зрада Зітаара",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV001b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Відданий Єретичного культу \n\"Дурні Орди Нежиті! Ніхто не може встояти перед покликом Синклер! Приєднуйтесь до нас! Приєднуйтесь і пізнайте силу! Навіть зараз вівці з вашої отари тікають від вас...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV001b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Зітаар \n\"Тепер побачимо, хто вівця! Тепер побачимо, хто тут ницість! Я розсічу Орди Нежиті своїм клинком.\" \n",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV001d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Зрада Кальдеріка",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV001d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Відданий Єретичного культу \n\"Приєднуйся до нас... приєднуйся до нас... відчуй, як сила тече твоїми жилами! Приєднуйся... пізнай красу Синклер! Відчуй, як розум покидає тебе, а на його місце приходить — відданість Синклер!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV001d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Кальдерік \n\"Ґілґаме, твоя некомпетентність буде винагороджена насильством. Лезо моєї сокири знайде свою ціль у всіх, ким ти командуєш. А тоді саме я святкуватиму разом із Єретичним культом. Смерть Ґілґаму!\" \n",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV001e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Історія нежиті, день другий",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV001e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Гу'лір  \n\"Є щось знайоме в цих мешканцях. Я відчуваю, що це справа рук проклятих Легіонів. Щось не так — і я хочу дізнатися, що саме.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV001e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Зітаар \n\"Єдине, що тут не так, — це твоє керівництво. Силою Мортис, ти не більш ніж дурень.\" \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV001e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Гу'лір \n\"Зітааре, я попереджав тебе не глумитися з моєї влади! Коли цю місію буде завершено, тебе покарають тисячу разів. Більше ніколи не згадуй імені Мортис, ницістю.\" \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV001f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Історія нежиті, хід 5",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV001f",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Гу'лір \n\"Тепер я знаю, в чому справа! Так само як і ми, мешканці Єдності потрапили під вплив цього Єретичного культу. Ми мусимо знайти й перемогти Сціона, перш ніж будемо приречені!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV0020",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Історія Гірських кланів 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV0020",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Кочівник Ґілґам \n\"Я впізнаю цей запах у цих краях... колись був культ, що використовував сірку у своїх обрядах, створюючи щось на кшталт контролю розуму. Цей культ, мабуть, діє й тут! Ми мусимо діяти швидко, інакше нас чекає доля мешканців цього королівства.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV0020",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Кальдерік \n\"Єдиний сморід, який я відчуваю, — це сморід твоєї некомпетентності. Яка нахабність — зменшувати моє командування і сварити мене перед іншими! Я терплю тебе лише заради честі мого клану. Сміливіше ображай мене — і ти за це відповіси.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV0020",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Кочівник Ґілґам \n\"Кальдеріку, ти випробовуєш моє терпіння. Не став під сумнів мою владу знову! Я командую, бо вже бував у цих землях раніше. Коли цю місію буде завершено, тебе відправлять у твоє рідне село, і ти більше не служитимеш зі мною. Це останнє попередження.\" \n",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV0020",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Кальдерік \n\"....\"",
+      "SEQ_NUM": 3
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238UN0044",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Зброєносець",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV0021",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гірські клани, день 6",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV0021",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Хранитель знань \n\"Сморід став густішим! Єретичний культ треба сприймати серйозно. Ми вже втратили Кальдеріка, і я підозрюю, що вони скоро нападуть на нас.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV0023",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Таура",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV0024",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Звір лютує",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV0024",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Відданий Єретичного культу \n\"Наша година настала! Вперед, звірю Сціоне! Іди й знищи наших ворогів! Слава Сціону!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238UN0047",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Зброєносець",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV0025",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гірські клани, хід 10",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV0025",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Кочівник Ґілґам \n\"Я дізнався, що ми маємо захопити три міста. Якщо ми ними володітимемо, з'явиться сам Сціон!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV0026",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Історія нежиті, хід 10",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV0026",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Гу'лір \n\"Ми маємо захопити три міста, лише тоді з'явиться Сціон. Ми знищимо цю мерзенну потвору, коли вона покаже своє жахливе обличчя!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV0027",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Якщо Кальдерік помре",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV0028",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Зітаара вбито",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV0029",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Послання Сатори",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV0029",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Гу'лір \n\"Покажися, Сціоне! Орди Нежиті тебе не бояться. Це ти, Сціоне, боїшся Орд Нежиті.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238UN004c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Зброєносець",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV002a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Атака тролів нежиті",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV002c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Атака людожерів Гірських кланів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV002d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Нежить, хід 29",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV002d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Гу'лір \n\"Єретичний культ планує напад на нас! Ми маємо бути готові до їхньої атаки... Вони прагнуть скористатися ослабленим станом Ашгана!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV002e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Атака Гірських кланів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV002e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Кочівник Ґілґам \n\"Єретичний культ планує атаку! Ми маємо бути готові до всього...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV002f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Прибрати лавові ями",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV0030",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Історія нежиті, день 9",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV0030",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Гу'лір  \n\"Я говорив із неспокійними воїнами мертвих. Вони кажуть, що ми маємо готуватися захищати Ашгана. Єретики планують у будь-який момент влаштувати засідку на нашого охоронця!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238UN0053",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Майстер головорізів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV0031",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гірські клани, день 9",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV0031",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Хранитель знань \n\"Ми мусимо захистити Вітара від злої Синклер! Спрага влади Синклер невгамовна... Якщо вона пошле своїх слуг перемогти Вітара, вона зможе поглинути його життєву силу. Ми маємо бути обережні!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV0031",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Вітар \n\"Нехай відьма приходить, я жадаю бою!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV0033",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гірські клани, день 60",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV0033",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Відданий Єретичного культу \n\"Заради слави Синклер і возвеличення дитини Соларіса — ми повалимо наших ворогів! Слава Синклер!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238UN0056",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Зброєносець",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV0034",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орди нежиті, день 60, атака",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV0034",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Відданий Єретичного культу \n\"Слава Синклер і її чорному серцю! Час настав — падіть перед нашою об'єднаною могутністю! Поки ви битиметеся, погляньте на обличчя ваших колишніх послідовників і знайте: ваш час у цьому світі минув!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV0035",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Нежить, день 55",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV0035",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Відданий Єретичного культу \n\"Час іде проти вас, і скоро час проковтне вас цілком! Зараз час Синклер та її послідовників забрати те, що належить нам.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV0036",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гірські клани, день 55",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV0036",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Відданий Єретичного культу \n\"Давай! Веди програшний бій! Ми з насолодою подивимося, як ті, хто спершу відкинув нас, благатимуть стати одним цілим із Єретичним культом! Бийся, і своїми останніми зусиллями зрозумій, що сили Синклер невідворотні!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238UN0059",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Зброєносець",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV0037",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гірські клани, день 52",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV0037",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Хранитель знань \n\"Ми мусимо бути готові до всього! Послідовники Синклер можуть спробувати напасти на нашу столицю й поглинути силу Вітара для своєї збоченої справи.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV0038",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Нежить, день 52",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV0038",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Гу'лір \n\"Синклер! Як я ненавиджу звук цього імені! Скоро її поплічники нападуть на нас... Ашгана треба захистити від її збочених послідовників.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV0038",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ашган \n\"Нам не потрібен захист. Нехай ідуть до нас...\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV0039",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Нежить, день 8",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV0039",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Скелет \n\"Є щось, що послаблює Ашгана... Щось краде його енергію — щось у повітрі! Я чую безупинний сміх, що лунає здалеку. Крижаний, хихотливий сміх!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV003a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гірські клани, день 8",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV003a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Кочівник Ґілґам \n\"Вітар слабшає... у повітрі щось є. Підозрюю, що сірка краде енергію Вітара. Ми мусимо бути напоготові весь час! Ми не знаємо, на що буде використано його вкрадену енергію.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV003a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Вітар \n\"Я в порядку! Не турбуйся.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV003c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "З'являються Легіони",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV003c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Відданий Єретичного культу \n\"Слава Сціону і його славній люті! Приєднуйся до нас — або будь знищений нашими послідовниками!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV003d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "З'являється Імперія",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV003d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Відданий Єретичного культу \n\"З кожним днем сила Єретичного культу росте... Слабкодухі дурні є всюди; ніхто не в безпеці від Синклер. З часом ваш дорогоцінний Вітар впаде перед нашою могуттю.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV003e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гірські клани, день 19",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV003e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Кочівник Ґілґам \n\"Місто Таура охороняє зеленошкірий дракон. Дракон з'являється час від часу... Кажуть, якщо місто захопити, дракон з'явиться за кілька днів, щоб його захистити. Ми маємо утримувати Тауру, але бути готовими до повернення дракона.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV003f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Дракон Таури",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238UN0063",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Культист",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV0040",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Нежить, день 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV0040",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Гу'нскел \n\"Я дізнався, що Сціон шукає свого батька Соларіса! Ми можемо виманити Сціона, захопивши його три міста — Сулдон, Саторію і Тауру. Коли ці міста будуть нашими, Сціон спробує їх повернути.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV0041",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гірські клани, день 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV0041",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Хранитель знань \n\"Щоб змусити Сціона вийти, ми маємо загрожувати його землям! Якщо ми захопимо міста Таура, Саторія і Лісова цитадель — Сціон неодмінно з'явиться, щоб їх повернути!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV0042",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гірські клани, день 28: порада",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV0042",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Кочівник Ґілґам \n\"Щось негаразд... Пропоную залишити частину наших сил у столиці. Поки Вітар ослаблений, ми не можемо ризикувати!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV0043",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орди нежиті, день 28: порада",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV0043",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Гуз'Рала, Лицар Смерті \n\"Єретичний культ небезпечний! Я наполягаю, щоб ми залишили частину наших Орд позаду... Ашган не в повній силі. Ми не можемо ризикувати, стикаючись із Єретичним культом.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV0043",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ашган \n\"Усе гаразд. Принесіть нам м'яса!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV0044",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гірські клани, день 40",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV0044",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Кочівник Ґілґам \n\"Ми маємо бути готові за будь-яку ціну... Єретичний культ неодмінно нападе на нас, знаючи, що Вітар ослаблений. Їхнє володіння темними мистецтвами загрожує нам. Нечестивий напад може бути вже зовсім скоро!",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV0047",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Нежить, 41: попередження",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV0047",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Гу'Зар \n\"Ашган слабкий, і наш ворог неодмінно скористається цією перевагою! Нас не перемогти — бо ми Орди Нежиті, але будьте готові до будь-яких дурних спроб напасти на Ашгана!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV004b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гірські клани, день 57",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV004d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гірські клани, день 31",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV004d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Кочівник Ґілґам \n\"Єретичний культ, можливо, програв цю битву, але вони повернуться! Орди Нежиті, без сумніву, теж під атакою. Якщо їхня столиця впаде, Синклер стане непереможною!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV004e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "День 31",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV004e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Скелет \n\"Ми перемогли в бою! Однак, гадаю, це ще не остання зустріч із Єретичним культом. Гірські клани стикаються з подібною битвою... якщо їхня дорогоцінна столиця впаде, Єретичний культ стане надто могутнім, щоб його зупинити!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV004f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Сулдон Саторія",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV004f",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Відданий Єретичного культу \n\"Мерзенні створіння смерті! Ваша присутність у наших містах мене нудить. За вашу зухвалість ви пізнаєте вічні муки.\" \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV0050",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Нова подія",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV0051",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "День 51",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV0051",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Відданий Єретичного культу \n\"Ніхто не виживе! Ніхто не може знищити Сціона — звір невразливий до земної сили. Спробуйте, вас чекає нищівна поразка!\" \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV0052",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Нежить, день 46",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV0052",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Відданий Єретичного культу \n\"Повалити Орди Нежиті — і перемога буде нашою! Так каже Сціон!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV0053",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гірські клани, день 46",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV0053",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Відданий Єретичного культу \n\"Час настав розтрощити колись могутні Гірські клани! Переможіть їхнього дорогоцінного Вітара, і Синклер бенкетуватиме його силою!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238UN0078",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Демонолог",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV0055",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Випробування ангела Єдності",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV0055",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Єдність \n\"Багато хто знає мене як Ангела Єдності. Єретичний культ ув'язнив мій дух у камені. Я благословлю це місце, і час від часу ваші рани зцілюватимуться. Коли будете слабкі, звертайте погляд до цього місця — і ваша життєва сила відновиться.\" ",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238UN007a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Демонолог",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV0057",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Місце нескінченного зцілення",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV0058",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Перемогти культиста Єдності",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV0058",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Софік \n\"Я Софік, я Ангел життя. Дякую, що звільнили мій дух із цієї вогняної печери! Я зачарував її, щоб мандрівники могли час від часу відпочити й зцілитися.\" ",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV0059",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Місце нескінченного зцілення 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV005b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гірські клани: історія ангелів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV005b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Хранитель знань \n\"Я колись читав сувій про легенду Єдності... Було два ангели, які більше не могли терпіти страждань у світі; вони перетворили звичайну річку на місце магії! Хворі торкалися вод і зцілювалися. Усе було добре, аж поки не прийшов Єретичний культ і не зіпсував води.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV005c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Нежить: історія ангелів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV005c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Чорнокнижник \n\"Це місце, назване Єдністю, колись охороняли два ангели. Ангели вірили, що хворим і слабким треба допомагати, і перетворили річку... надавши їй чудодійних цілющих властивостей!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV005d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Якщо Зітаар помре",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238UN0080",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Культист",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238EV005e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Звір Сціон стає Сціоном",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238UN0086",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Культист",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238FT0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Місто Фергал",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238UN0089",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Берсерк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238FT0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Сулдон",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238FT0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Таура",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238FT0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Тіморія",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238FT0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Лісова цитадель",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238FT0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Саторія",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238UN0095",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Демонолог",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238UN00a2",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Послідовник Синклер",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238UN00a4",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Головоріз",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238UN00a5",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Послідовник Синклер",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238UN00a8",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Послідовник Синклер",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238UN00ac",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Послідовник Синклер",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238UN00ad",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Послідовник Синклер",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238UN00b1",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Майстер головорізів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238UN00b4",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Берсерк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238UN00b8",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Культист Єдності",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238UN00bd",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Культист",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238UN00c4",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Послідовник Синклер",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238UN00ca",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Послідовник Синклер",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238UN00cd",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Послідовник Синклер",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238UN00d6",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Нігош",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238UN00db",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Берсерк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238UN00f0",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Послідовник Синклер",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238UN00f1",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Послідовник Синклер",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238UN00f2",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Послідовник Синклер",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238UN00f3",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Імперський асасин",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238UN00f5",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Криниця титанів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238UN00f7",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Послідовник Синклер",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238UN00fd",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Лісовий ельф",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238UN0100",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Кракен",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238UN0101",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238UN0105",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гоблін",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238UN0109",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238UN010c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Культист",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238UN011f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Звір Сціон",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238UN0123",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Зітаар",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238UN012a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Кальдерик",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238UN0133",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Дракон погибелі",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238UN0135",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Білий ведмідь",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238UN0136",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Чемпіон орків",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238UN013e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Білий ведмідь",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238UN0142",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238TM0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Сціон",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238TM0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Дракон Саторії",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238TM0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Чемпіон орків",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238TM0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Троль",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238TM0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Огр",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238TM0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Хаґоґ",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238TM0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ерарик",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238TM0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Привид Кальдеріка",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238TM0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Привид Гуун'ре",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238TM0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Драґоґ",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238TM000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Хеттон",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238TM000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Дракон Таури",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238TM000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Чемпіон орків",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238TM000e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Чемпіон-скелет",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238TM000f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ангел Єдності",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238TM0010",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ангел Софік",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238RU0001",
+      "ID_STRING": "TITLE",
+      "TEXT": "Ельфійські зали",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238RU0002",
+      "ID_STRING": "TITLE",
+      "TEXT": "Храм мисливців",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S238SC0000",
+      "ID_OBJECT": "S238RU0003",
+      "ID_STRING": "TITLE",
+      "TEXT": "Вогняна вежа",
+      "SEQ_NUM": 0
+    }
   ]
 }

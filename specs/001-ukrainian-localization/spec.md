@@ -157,42 +157,22 @@
 - Якщо для майбутнього або необов’язкового вмісту перекладу немає, гра зберігає
   наявну поведінку резервного відображення.
 
-## Translation Audit Snapshot
+## Translation Scope
 
-**Checked**: 2026-12-13
+**Source Language**: English (`en`)
+**Target Language**: Ukrainian (`ua`)
 
-The audit searched Ukrainian locale files for Russian-specific letters
-(`ы`, `ё`, `э`, `ъ`) and checked representative matches against their text.
-The search identifies files needing translation review; it does not imply that
-every row in a listed file is untranslated.
+The following files must be translated from the English source into Ukrainian. Any existing content in the `ua` directory for these files should be replaced or ignored during the translation process.
 
-### Confirmed files needing translation review
+### Files to be translated
 
 - `src/Gallean.Entities.GameData/RiseOfTheElves/Languages/ua/Globals/Tglobal.json`
-  — Russian text was confirmed in player-facing description rows.
-- `src/Gallean.Entities.GameData/RiseOfTheElves/Languages/ua/Scens/S106SC0000/Tscen.json`
-  through
-  `src/Gallean.Entities.GameData/RiseOfTheElves/Languages/ua/Scens/S142SC0000/Tscen.json`
-  — all 37 scenario event-text files in this ID range contain Russian-specific
-  letters.
-- `src/Gallean.Entities.GameData/RiseOfTheElves/Languages/ua/Scens/S200SC0000/Tscen.json`
-  through
-  `src/Gallean.Entities.GameData/RiseOfTheElves/Languages/ua/Scens/S262SC0000/Tscen.json`
-  — all 63 scenario event-text files in this ID range contain Russian-specific
-  letters.
-
-Review every player-facing text row in these 101 files, translate remaining
-Russian text, and retain proper names, identifiers, and required markers.
-
-### No Russian-specific letters detected
-
-The same search found no Russian-specific letters in:
-
-- `src/Gallean.Client/Translations/ua.json`
-- `src/Gallean.Entities.GameData/RiseOfTheElves/Languages/ua/Globals/Tleader.json`
+- `src/Gallean.Entities.GameData/RiseOfTheElves/Languages/ua/Scens/S106SC0000/Tscen.json` through `src/Gallean.Entities.GameData/RiseOfTheElves/Languages/ua/Scens/S142SC0000/Tscen.json` (37 files)
+- `src/Gallean.Entities.GameData/RiseOfTheElves/Languages/ua/Scens/S200SC0000/Tscen.json` through `src/Gallean.Entities.GameData/RiseOfTheElves/Languages/ua/Scens/S262SC0000/Tscen.json` (63 files)
 - `src/Gallean.Entities.GameData/RiseOfTheElves/Languages/ua/Scens/Sinfo.json`
-- The 11 event-text files from `S095SC0000/Tscen.json` through
-  `S105SC0000/Tscen.json`
+- `src/Gallean.Entities.GameData/RiseOfTheElves/Languages/ua/Scens/S095SC0000/Tscen.json` through `src/Gallean.Entities.GameData/RiseOfTheElves/Languages/ua/Scens/S105SC0000/Tscen.json` (11 files)
+- `src/Gallean.Entities.GameData/RiseOfTheElves/Languages/ua/Globals/Tleader.json`
 
-This is not a full translation-quality sign-off; these files still require the
-final coverage and meaning checks defined above.
+Review every player-facing text row in these files, translate from English to Ukrainian, and retain proper names, identifiers, and required markers.
+
+This is not a full translation-quality sign-off; these files still require the final coverage and meaning checks defined above.

@@ -1,156 +1,1062 @@
 {
   "formatVersion": 1,
   "rows": [
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244SR000b", "ID_STRING": "NAME_TXT", "TEXT": "Небесная армия", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244SR000c", "ID_STRING": "NAME_TXT", "TEXT": "Гаморийцы", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244LO0001", "ID_STRING": "NAME_TXT", "TEXT": "Орк-страж", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244LO0002", "ID_STRING": "NAME_TXT", "TEXT": "Удар молнии", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244LO0003", "ID_STRING": "NAME_TXT", "TEXT": "Проклятие Гамора", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244LO0004", "ID_STRING": "NAME_TXT", "TEXT": "Послание призрака", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244LO0005", "ID_STRING": "NAME_TXT", "TEXT": "Послание леди", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244LO0006", "ID_STRING": "NAME_TXT", "TEXT": "Чернокнижник", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244LO0007", "ID_STRING": "NAME_TXT", "TEXT": "Небесная молния", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244LO0008", "ID_STRING": "NAME_TXT", "TEXT": "Небесная молния 2", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244LO0009", "ID_STRING": "NAME_TXT", "TEXT": "Леди-призрак один", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244LO000a", "ID_STRING": "NAME_TXT", "TEXT": "Покинь наш остров", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244LO000b", "ID_STRING": "NAME_TXT", "TEXT": "Легионы поворачивают к берегу", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244LO000c", "ID_STRING": "NAME_TXT", "TEXT": "Орки", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244SI0002", "ID_STRING": "TXT_TITLE", "TEXT": "Лавка Сэллета", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244SI0002", "ID_STRING": "TXT_DESC", "TEXT": "Мой товар пригодится тебе в поисках.", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244SI0003", "ID_STRING": "TXT_TITLE", "TEXT": "Башня Нибора", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244SI0003", "ID_STRING": "TXT_DESC", "TEXT": "\"Я могу защитить вас от Леди-призрака и Небесного короля.\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244PL0000", "ID_STRING": "NAME_TXT", "TEXT": "Нейтралы", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244PL0000", "ID_STRING": "DESC_TXT", "TEXT": "Нет описания расы", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244PL0009", "ID_STRING": "NAME_TXT", "TEXT": "Гоар", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244PL0009", "ID_STRING": "DESC_TXT", "TEXT": "В дни своей юности этот могущественный повелитель выступил против армии ада и в одиночку победил ее, запечатав врата, через которые та вошла в мир. После этого он стал правителем своей страны.", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244PL000a", "ID_STRING": "NAME_TXT", "TEXT": "Экрезем", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244PL000a", "ID_STRING": "DESC_TXT", "TEXT": "Ее именем пугают детей. Этот повелитель ада известен своей кровожадностью. Говорят, однажды он пожрал тысячу рабов на пиру, который Бетрезен устроил в честь победы над королевством света.", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244UN0001", "ID_STRING": "NAME_TXT", "TEXT": "Ардоберт", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244UN000f", "ID_STRING": "NAME_TXT", "TEXT": "Вождь орков", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244UN0017", "ID_STRING": "NAME_TXT", "TEXT": "Разбойник", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244UN0019", "ID_STRING": "NAME_TXT", "TEXT": "Разбойник", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244UN001b", "ID_STRING": "NAME_TXT", "TEXT": "Разбойник", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244UN001c", "ID_STRING": "NAME_TXT", "TEXT": "Лесной эльф", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244UN001f", "ID_STRING": "NAME_TXT", "TEXT": "Кентавр-копейщик", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244UN0021", "ID_STRING": "NAME_TXT", "TEXT": "Кентавр-копейщик", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244EV0004", "ID_STRING": "NAME_TXT", "TEXT": "Поздравления", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244EV0004", "ID_STRING": "POPUP_TXT", "TEXT": "Рыцарь на пегасе\n\"Битва бушевала, пока безжизненное тело Небесного короля не пало на землю! Империя вновь доказала свое могущество и подчинила себе еще одно королевство. Что такое? Тело Небесного короля исчезло?\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244UN0029", "ID_STRING": "NAME_TXT", "TEXT": "Лесной эльф", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244EV0008", "ID_STRING": "NAME_TXT", "TEXT": "Атаки кентавров", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244EV0008", "ID_STRING": "POPUP_TXT", "TEXT": "Кентавр-копейщик \n\"Уничтожим имперцев! Они не уйдут от возмездия!\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244EV0009", "ID_STRING": "NAME_TXT", "TEXT": "Текст победы", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244EV0009", "ID_STRING": "POPUP_TXT", "TEXT": "Ученик \n\"Король прочел по звездам, что в Империи царят неурядицы. Хвала Ксеносу, Небесному королю!\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244EV000a", "ID_STRING": "NAME_TXT", "TEXT": "Предупреждение эльфов", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244EV000a", "ID_STRING": "POPUP_TXT", "TEXT": "Лорд Тьмы \n\"Небесный король? Жалкий глупец! Он живет за лесом! Не думаю, что эльфы позволят тебе жить так долго, чтобы повстречать его. Ха-ха-ха...\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244EV000d", "ID_STRING": "NAME_TXT", "TEXT": "Орк-страж", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244EV000e", "ID_STRING": "NAME_TXT", "TEXT": "Орк-страж ДВА", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244UN0032", "ID_STRING": "NAME_TXT", "TEXT": "Головорез", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244EV000f", "ID_STRING": "NAME_TXT", "TEXT": "Новый Гамор", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244EV000f", "ID_STRING": "POPUP_TXT", "TEXT": "Ашкаэль \n\"После поражения Леди-призрака магические секреты демонов вновь наши...\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244EV0010", "ID_STRING": "NAME_TXT", "TEXT": "Новый Гамор - послание один", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244EV0010", "ID_STRING": "POPUP_TXT", "TEXT": "Леди-призрак \n\"Мы... сдаемссся...\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244EV0011", "ID_STRING": "NAME_TXT", "TEXT": "Замок Ксеноса - послание один", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244EV0011", "ID_STRING": "POPUP_TXT", "TEXT": "Охотник на ведьм \n\"Легионы проклятых олицетворяют все, против чего мы боролись. Мы еще не закончили нашу борьбу!\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244EV0012", "ID_STRING": "NAME_TXT", "TEXT": "Удар молнии", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244EV0013", "ID_STRING": "NAME_TXT", "TEXT": "Проклятие Нового Гамора", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244EV0013", "ID_STRING": "POPUP_TXT", "TEXT": "Леди-призрак \n\"Новый Гамор никогда не падет... Почувствуйте гнев города, в который вам никогда не войти!\"", "SEQ_NUM": 1},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244EV0014", "ID_STRING": "NAME_TXT", "TEXT": "Соренбург", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244EV0014", "ID_STRING": "POPUP_TXT", "TEXT": "Эльф-следопыт \n\"Эльфы многочисленны и беспощадны! Мы прогоним вас с нашей территории!\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244EV0015", "ID_STRING": "NAME_TXT", "TEXT": "Послание призрака", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244EV0015", "ID_STRING": "POPUP_TXT", "TEXT": "Привидение \n\"Уходи, юноша... и у тебя будет шанссс увидеть еще один восссход сссолнца. Если подойдешь ближе... ты больше не увидишь сссвета дня.\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244EV0016", "ID_STRING": "NAME_TXT", "TEXT": "Легионы - послание призрака", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244EV0016", "ID_STRING": "POPUP_TXT", "TEXT": "Привидение\n\"Леди-призрак не знает поражений! Присссоединяйтесь к нам, подчинитесссь темному величию Нового Гамора! Оссставь сссвою прошлую жизнь демонов. Сссначала мы уничтожим вас, а потом превратим во что-нибудь прекрасссное! Не бойтесссь...\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244EV0017", "ID_STRING": "NAME_TXT", "TEXT": "Специф пребывание два", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244EV0017", "ID_STRING": "POPUP_TXT", "TEXT": "Лорд Тьмы \n\"Уничтожьте демонов! Отправьте их назад в их грязную темницу!\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244EV0018", "ID_STRING": "NAME_TXT", "TEXT": "Леди-Призрак", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244EV0018", "ID_STRING": "POPUP_TXT", "TEXT": "Леди-призрак \n\"Приветссствуй Леди-призрак из Нового Гамора! Почувствуй сссилу сссвоих сссобственных заклинаний и пади от моих темных чар, демоны!\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244EV001a", "ID_STRING": "NAME_TXT", "TEXT": "Чернокнижник", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244EV001a", "ID_STRING": "POPUP_TXT", "TEXT": "Чернокнижник \n\"Мы захватили эту башню во имя хаоса. Империи никогда не победить силы зла!\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244EV001b", "ID_STRING": "NAME_TXT", "TEXT": "История Империи", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244EV001b", "ID_STRING": "POPUP_TXT", "TEXT": "Паладин \n\"Мы должны найти и уничтожить королевство Ксеноса! Ксенос, которого называют Небесным королем, - враг Империи! Он сказал эльфам, что Империя угрожает уничтожить их лесные жилища, чтобы добраться до него. Нужно готовиться к отражению атаки.\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244EV001c", "ID_STRING": "NAME_TXT", "TEXT": "Пегас", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244EV001c", "ID_STRING": "POPUP_TXT", "TEXT": "Охотник на ведьм \n\"Небесный король отомстит за нас!\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244EV001d", "ID_STRING": "NAME_TXT", "TEXT": "Второе послание пегаса", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244EV001d", "ID_STRING": "POPUP_TXT", "TEXT": "Охотник на ведьм \n\"Легионы проклятых? Мы должны были догадаться! После того как эта мегера взяла Новый Гамор, силы зла непременно должны были начать наши поиски!\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244EV001e", "ID_STRING": "NAME_TXT", "TEXT": "Предупреждение из Нового Гамора", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244EV001e", "ID_STRING": "POPUP_TXT", "TEXT": "Леди-Призрак \n\"Новый Гамор защищает сссвои границы... нарушитель, который пересссечет их, будет проклят!\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244EV0020", "ID_STRING": "NAME_TXT", "TEXT": "Небесная молния", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244EV0021", "ID_STRING": "NAME_TXT", "TEXT": "Небесная молния 2", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244EV0021", "ID_STRING": "POPUP_TXT", "TEXT": "Рыцарь на пегасе \n\"Небесный король знает, что мы здесь! Надо спешить!\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244EV0023", "ID_STRING": "NAME_TXT", "TEXT": "Леди-призрак один", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244EV0023", "ID_STRING": "POPUP_TXT", "TEXT": "Дьявол \n\"Леди-призрак знает, что мы охотимся на нее! Ну что же, мы все равно найдем ее и вернем свое...\"", "SEQ_NUM": 1},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244EV0024", "ID_STRING": "NAME_TXT", "TEXT": "История Легиона", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244EV0024", "ID_STRING": "POPUP_TXT", "TEXT": "Ашкаэль \n\"Безумец, которому осталось жить недолго, совершил немыслимое - кражу у Легионов проклятых! Наши маги недосчитались нескольких самых ценных свитков. Магический орден ослаблен этой потерей... мы должны вернуть украденное!\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244EV0025", "ID_STRING": "NAME_TXT", "TEXT": "Откровение 7", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244EV0025", "ID_STRING": "POPUP_TXT", "TEXT": "Волшебник \n\"Здесь определенно есть энергия, которая исходит от короля... Я почти чувствую, как она не дает нам использовать магию в полную силу!\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244EV0026", "ID_STRING": "NAME_TXT", "TEXT": "Покинь наш остров", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244EV0026", "ID_STRING": "POPUP_TXT", "TEXT": "Волшебник \n\"Покиньте наш остров! Мы подданные Небесного короля, а посторонним здесь не место. Я дал вашим уставшим ногам силы... Используйте этот дар мудро... А теперь уходите!\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244EV0027", "ID_STRING": "NAME_TXT", "TEXT": "Герцог уходит", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244EV0027", "ID_STRING": "POPUP_TXT", "TEXT": "Герцог \n\"Глупцы! Познать Леди - значит познать чистейшее зло... Ее прикосновение - наслаждение; уклониться от ее прикосновения - безумие чистой воды! Легионы проклятых должны склониться перед несравненной Леди-призрак.\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244EV0028", "ID_STRING": "NAME_TXT", "TEXT": "Империя уходит", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244EV0028", "ID_STRING": "POPUP_TXT", "TEXT": "Архимаг \n\"Почему мы нападаем на это королевство? Небесный король добрый и справедливый человек... Империя не имеет права на эти земли! Я не могу и не буду помогать вам в этой несправедливой миссии!\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244EV0029", "ID_STRING": "NAME_TXT", "TEXT": "Новое событие", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244UN0058", "ID_STRING": "NAME_TXT", "TEXT": "Копейщик", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244UN005c", "ID_STRING": "NAME_TXT", "TEXT": "Орк-страж", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244UN0061", "ID_STRING": "NAME_TXT", "TEXT": "Копейщик", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244UN006c", "ID_STRING": "NAME_TXT", "TEXT": "Последователь культа", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244UN0070", "ID_STRING": "NAME_TXT", "TEXT": "Призрак", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244UN0078", "ID_STRING": "NAME_TXT", "TEXT": "Сквайр", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244UN0081", "ID_STRING": "NAME_TXT", "TEXT": "Лесной эльф", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244UN0085", "ID_STRING": "NAME_TXT", "TEXT": "Сквайр", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244UN0087", "ID_STRING": "NAME_TXT", "TEXT": "Головорез", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244FT0000", "ID_STRING": "NAME_TXT", "TEXT": "Фергал", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244FT0001", "ID_STRING": "NAME_TXT", "TEXT": "Королевство Ксеноса", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244FT0002", "ID_STRING": "NAME_TXT", "TEXT": "Особое положение", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244UN008b", "ID_STRING": "NAME_TXT", "TEXT": "Копейщик", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244FT0003", "ID_STRING": "NAME_TXT", "TEXT": "Пегас", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244FT0004", "ID_STRING": "NAME_TXT", "TEXT": "Примера", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244FT0005", "ID_STRING": "NAME_TXT", "TEXT": "Новый Гамор", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244UN008e", "ID_STRING": "NAME_TXT", "TEXT": "Разбойник", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244FT0006", "ID_STRING": "NAME_TXT", "TEXT": "Соренбург", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244UN0091", "ID_STRING": "NAME_TXT", "TEXT": "Сквайр", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244UN0098", "ID_STRING": "NAME_TXT", "TEXT": "Призрак", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244UN009d", "ID_STRING": "NAME_TXT", "TEXT": "Ксенос \"Небесный король\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244UN00aa", "ID_STRING": "NAME_TXT", "TEXT": "Заориш", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244UN00ac", "ID_STRING": "NAME_TXT", "TEXT": "Волк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244UN00ae", "ID_STRING": "NAME_TXT", "TEXT": "Волк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244UN00af", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244UN00b1", "ID_STRING": "NAME_TXT", "TEXT": "Орк-страж", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244UN00b5", "ID_STRING": "NAME_TXT", "TEXT": "Сквайр", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244UN00b9", "ID_STRING": "NAME_TXT", "TEXT": "Леди-призрак Нового Гамора", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244UN00c2", "ID_STRING": "NAME_TXT", "TEXT": "Головорез", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244UN00c6", "ID_STRING": "NAME_TXT", "TEXT": "Лесной эльф", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244UN00c8", "ID_STRING": "NAME_TXT", "TEXT": "Лесной эльф", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244UN00ce", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244UN00d1", "ID_STRING": "NAME_TXT", "TEXT": "Сквайр", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244UN00d4", "ID_STRING": "NAME_TXT", "TEXT": "Волк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244UN00d5", "ID_STRING": "NAME_TXT", "TEXT": "Гоблин", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244UN00d8", "ID_STRING": "NAME_TXT", "TEXT": "Гоблин", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244UN00db", "ID_STRING": "NAME_TXT", "TEXT": "Сквайр", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244UN00de", "ID_STRING": "NAME_TXT", "TEXT": "Лодка разбойников", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244UN00e2", "ID_STRING": "NAME_TXT", "TEXT": "Последователь культа", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244UN00e6", "ID_STRING": "NAME_TXT", "TEXT": "Зомби", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244UN00f0", "ID_STRING": "NAME_TXT", "TEXT": "Демонолог", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244UN00f2", "ID_STRING": "NAME_TXT", "TEXT": "Гоблин", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244UN00f6", "ID_STRING": "NAME_TXT", "TEXT": "Гоблин", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244UN00fc", "ID_STRING": "NAME_TXT", "TEXT": "Гоблин", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244UN0102", "ID_STRING": "NAME_TXT", "TEXT": "Гоблин", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244UN0104", "ID_STRING": "NAME_TXT", "TEXT": "Кентавр-копейщик", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244UN010e", "ID_STRING": "NAME_TXT", "TEXT": "Сквайр", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244UN0112", "ID_STRING": "NAME_TXT", "TEXT": "Зомби", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244UN0114", "ID_STRING": "NAME_TXT", "TEXT": "Зомби", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244UN0115", "ID_STRING": "NAME_TXT", "TEXT": "Последователь культа", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244UN011a", "ID_STRING": "NAME_TXT", "TEXT": "Людоед", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244UN011c", "ID_STRING": "NAME_TXT", "TEXT": "Тролль", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244UN011e", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244UN0128", "ID_STRING": "NAME_TXT", "TEXT": "Берсерк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244TM0000", "ID_STRING": "NAME_TXT", "TEXT": "Баалу", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244TM0001", "ID_STRING": "NAME_TXT", "TEXT": "Годфруа", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244TM0002", "ID_STRING": "NAME_TXT", "TEXT": "Орк атакует", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244RU0000", "ID_STRING": "TITLE", "TEXT": "Этераль", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244RU0002", "ID_STRING": "TITLE", "TEXT": "Фиброс", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244RU0003", "ID_STRING": "TITLE", "TEXT": "Упавшая башня", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244RU0004", "ID_STRING": "TITLE", "TEXT": "Замок послушников", "SEQ_NUM": 0},
-    {"NO_SCEN": "S244SC0000", "ID_OBJECT": "S244RU0005", "ID_STRING": "TITLE", "TEXT": "Башня призраков", "SEQ_NUM": 0}
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244SR000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Небесна армія",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244SR000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ґаморійці",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244LO0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк-вартовий",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244LO0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Удар блискавки",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244LO0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Прокляття Ґамора",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244LO0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Примарне послання",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244LO0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Послання Леді",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244LO0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Чорнокнижник",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244LO0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Небесна блискавка",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244LO0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Небесна блискавка два",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244LO0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Леді-примара один",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244LO000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Покиньте наш острів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244LO000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Легіони зраджують",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244LO000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орки",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244SI0002",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Крамниця Саллата",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244SI0002",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Мій товар може допомогти вам у вашому квесті.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244SI0003",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Вежа Нібора",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244SI0003",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "\"Я можу захистити вас від Леді-примари та Небесного Короля.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244PL0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Нейтрали",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244PL0000",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Немає опису раси",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244PL0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гоар",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244PL0009",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "У молодості цей могутній володар вистояв проти армії пекла і самотужки переміг її, запечатавши браму, з якої вона виходила. Після цього він став правителем свого королівства.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244PL000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Екрезем",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244PL000a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Кожна дитина тремтить, почувши це найганебніше ім'я. Цей володар пекла відомий своєю кровожерливістю. Кажуть, що він якось з'їв 1000 рабів на бенкеті, влаштованому Бетрезеном на честь перемоги над королівством світла.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244UN0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ардоберт",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244UN000f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Чемпіон орків",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244UN0017",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Головоріз",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244UN0019",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Головоріз",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244UN001b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Головоріз",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244UN001c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Лісовий ельф",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244UN001f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Кентавр-списник",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244UN0021",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Кентавр-списник",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244EV0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Вітаємо",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244EV0004",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": " Лицар на пегасі\n\"Битва лютує, аж поки бездиханне тіло Небесного Короля не падає на землю! Імперія довела свою силу, і ще одне королівство впало під її прапор. Що це? Небесний Король усміхається... Його скривавлені губи ворушаться, він намагається щось сказати!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244UN0029",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Лісовий ельф",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244EV0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Атаки кентаврів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244EV0008",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Кентавр-списник \n\"Знищити Імперію! Атакуйте з помстою!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244EV0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Текст перемоги",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244EV0009",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Учень \n\"Король отримав послання від зірок... ми дізналися, що в лавах Імперії велика розбещеність! Слава Ксеносу, Небесному Королю!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244EV000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Попередження ельфів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244EV000a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Темний Лорд \n\"Небесний Король? Він слабкий дурень! Він живе за лісом! Гадаю, ельфи не дадуть вам прожити достатньо довго, щоб зустрітися з ним. Ха-ха-ха...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244EV000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк-вартовий",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244EV000e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк-вартовий ДВА",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244UN0032",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Майстер головорізів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244EV000f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Новий Ґамор",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244EV000f",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ашкаель \n\"З поразкою Леді-примари Нового Ґамора повертаються таємниці магів-єретиків...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244EV0010",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Новий Ґамор: послання один",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244EV0010",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Леді-примара \n\"Ми... здаємося.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244EV0011",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Замок Ксеноса: послання один",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244EV0011",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Мисливець на відьом \n\"Легіони Проклятих уособлюють усе, проти чого ми боролися. Це ще не кінець!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244EV0012",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Удар блискавки",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244EV0013",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Прокляття Нового Ґамора",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244EV0013",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Леді-примара \n\"Новий Ґамор ніколи не впаде перед чужинцями... Відчуйте гнів забороненого міста, до якого вам ніколи не увійти!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244EV0014",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Соренбурґ",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244EV0014",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ельф-слідопит \n\"Ельфів багато, і вони люті! Ми виженемо вас зі своєї території!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244EV0015",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Примарне послання",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244EV0015",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Привид \n\"Поверни назад, юначе... і ти доживеш до ще одного сходу сонця. Підійди ближче... і не доживеш до його заходу сьогодні ввечері.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244EV0016",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Легіони: примарне послання",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244EV0016",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Привид \n\"Леді-примару не перемогти! Стань послідовником темної слави Нового Ґамора; будь одним із нас! Покинь своє колишнє єретичне життя. Спершу ми знищимо тебе таким, яким ти є тепер, і переробимо на щось значно краще. Здавайся, і знайди причину жити!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244EV0017",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Особливий прихисток два",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244EV0017",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Темний Лорд \n\"Знищіть демонів! Відправте їх назад до їхньої брудної в'язниці!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244EV0018",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Леді-примара",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244EV0018",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Леді-примара \n\"Слава Леді-примарі Нового Ґамора! Відчуйте могутність власних заклять і впадіть під мої темні сили, єретики!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244EV001a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Чорнокнижник",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244EV001a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Чорнокнижник \n\"Ми захопили цю вежу в ім'я хаосу. Імперія ніколи не переможе сили зла!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244EV001b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Історія Імперії",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244EV001b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Паладин \n\"Ми мусимо знайти й знищити королівство Ксеноса! Ксенос, знаний як Небесний Король, — ворог Імперії! Ксенос сказав ельфам, що Імперія загрожує знищити їхні лісові домівки, щоб дістатися до нього. Через це ельфи можуть нам не довіряти.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244EV001c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Пегас",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244EV001c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Мисливець на відьом \n\"Небесний Король помститься за нас!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244EV001d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Друге послання пегаса",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244EV001d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Мисливець на відьом \n\"Легіони Проклятих? Ми мали здогадатися! Після того як зла лисиця захопила Новий Ґамор, злі сили неодмінно прийдуть і по нас!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244EV001e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Попередження Нового Ґамора",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244EV001e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Леді-примара \n\"Новий Ґамор захищатиме свої кордони... чужинець, що увійде сюди, може очікувати нашого прокляття!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244EV0020",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Небесна блискавка",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244EV0021",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Небесна блискавка два",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244EV0021",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Лицар на пегасі \n\"Небесний Король знає, що ми тут! Поспішаймо!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244EV0023",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Леді-примара один",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244EV0023",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Архідиявол \n\"Леді-примара знає, що ми за нею йдемо! Неважливо, ми знайдемо її й заберемо те, що належить нам...\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244EV0024",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Історія Легіонів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244EV0024",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ашкаель \n\"Дурень, якому залишилося недовго жити, зробив немислиме — украв у Легіонів Проклятих! Нашим магам бракує їхніх найцінніших сувоїв. Орден магів ослаб через цю втрату... ми мусимо забрати їх назад!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244EV0025",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Об'явлення 7",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244EV0025",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Маг \n\"Є певна енергія, яку породжує Небесний Король... Я майже відчуваю, що його присутність не дає нам досягти повного магічного потенціалу!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244EV0026",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Покиньте наш острів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244EV0026",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Маг \n\"Негайно покиньте наш острів! Ми вірні Небесному Королю, і чужинцям тут не місце. Я дав вашим ослаблим ногам силу рухатися... Скористайтеся цим даром мудро і йдіть зараз!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244EV0027",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Герцог-зрадник",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244EV0027",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Герцог \n\"Дурні! Знати Леді — означає знати найчистіше зло... Її дотик — захват; відвернутися від її божественного дотику — божевілля! Легіони Проклятих впадуть перед незрівнянною Леді-примарою.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244EV0028",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Зрада Імперії",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244EV0028",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Архімаг \n\"Чому ми нападаємо на це королівство? Небесний Король — добра й справедлива людина... Я вважаю, що агресором є Імперія! Я не можу й не буду допомагати вам у цій несправедливій місії!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244EV0029",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Нова подія",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244UN0058",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Списоносець",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244UN005c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк-вартовий",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244UN0061",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Списоносець",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244UN006c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Культист",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244UN0070",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Примара",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244UN0078",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Зброєносець",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244UN0081",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Лісовий ельф",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244UN0085",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Зброєносець",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244UN0087",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Майстер головорізів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244FT0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Місто Ферґал",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244FT0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Королівство Ксеноса",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244FT0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Особливий прихисток",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244UN008b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Списоносець",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244FT0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Пегас",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244FT0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Прімера",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244FT0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Новий Ґамор",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244UN008e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Головоріз",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244FT0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Соренбурґ",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244UN0091",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Зброєносець",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244UN0098",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Примара",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244UN009d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ксенос \"Небесний Король\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244UN00aa",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Заоріш",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244UN00ac",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Вовк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244UN00ae",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Вовк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244UN00af",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244UN00b1",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк-вартовий",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244UN00b5",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Зброєносець",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244UN00b9",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Леді-примара Ґамори",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244UN00c2",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Майстер головорізів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244UN00c6",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Лісовий ельф",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244UN00c8",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Лісовий ельф",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244UN00ce",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244UN00d1",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Зброєносець",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244UN00d4",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Вовк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244UN00d5",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гоблін",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244UN00d8",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гоблін",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244UN00db",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Зброєносець",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244UN00de",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Човен головорізів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244UN00e2",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Культист",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244UN00e6",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Зомбі",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244UN00f0",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Демонолог",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244UN00f2",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гоблін",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244UN00f6",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гоблін",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244UN00fc",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гоблін",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244UN0102",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гоблін",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244UN0104",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Кентавр-списник",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244UN010e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Зброєносець",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244UN0112",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Зомбі",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244UN0114",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Зомбі",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244UN0115",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Культист",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244UN011a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Огр",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244UN011c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Троль",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244UN011e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244UN0128",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Берсерк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244TM0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Баалу",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244TM0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Годфруа",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244TM0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Атака орків",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244RU0000",
+      "ID_STRING": "TITLE",
+      "TEXT": "Етерний",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244RU0002",
+      "ID_STRING": "TITLE",
+      "TEXT": "Фіброз",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244RU0003",
+      "ID_STRING": "TITLE",
+      "TEXT": "Пала вежа",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244RU0004",
+      "ID_STRING": "TITLE",
+      "TEXT": "Замок послушників",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S244SC0000",
+      "ID_OBJECT": "S244RU0005",
+      "ID_STRING": "TITLE",
+      "TEXT": "Проклята вежа",
+      "SEQ_NUM": 0
+    }
   ]
 }

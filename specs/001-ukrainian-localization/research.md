@@ -58,6 +58,8 @@ outcome messages. Blind replacement of every Russian-looking word was rejected
 because it can corrupt proper names and established terminology.
 
 ## Data and Formatting Compatibility
+<|channel>thought
+<channel|>## Data and Formatting Compatibility
 
 **Decision**: Preserve source keys, identifiers, field sets, optional values,
 substitutions, and control/formatting markers exactly where they are required.
@@ -77,6 +79,15 @@ substitutions, and control/formatting markers exactly where they are required.
 **Alternatives considered**: Case-insensitive key normalization and broad
   schema changes were rejected because they can change existing lookup and
   game-data behavior.
+
+**Invariant List (Do Not Translate/Modify)**:
+- **Proper Names**: All character names, faction names (e.g., "Террани", "Айс-Мар", "Бетрезен", "Мортис").
+- **Game Terminology**: "Різновид", "Запаморочення", "Сценарій", "Брифінг", "Вітання", "Поразка", "Перемога".
+- **Technical Markers**: `\n`, `\t`, `[PLAYER_1]`, `[PLAYER_2]`, `[QTY_CITIES]`, `[MAP_SIZE]`.
+- **Identifiers**: All `TXT_ID`, `ID_OBJECT`, `ID_STRING` keys.
+- **Source Keys**: Exact matching for `ua.json` keys (case-sensitive).
+
+**Rationale**: Preserving these ensures the game logic, UI layout, and script execution remain intact while providing localized text.
 
 ## Validation Approach
 

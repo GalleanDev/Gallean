@@ -1,306 +1,2112 @@
 {
   "formatVersion": 1,
   "rows": [
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205TM0000", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205TM0001", "ID_STRING": "NAME_TXT", "TEXT": "Гоблин", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205TM0002", "ID_STRING": "NAME_TXT", "TEXT": "Людоед", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205TM0003", "ID_STRING": "NAME_TXT", "TEXT": "Циклоп", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205TM0004", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205TM0005", "ID_STRING": "NAME_TXT", "TEXT": "Гигантский черный паук", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205TM0006", "ID_STRING": "NAME_TXT", "TEXT": "Годфруа", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205TM0007", "ID_STRING": "NAME_TXT", "TEXT": "Лотар", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205TM0008", "ID_STRING": "NAME_TXT", "TEXT": "Гильберт", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205TM0009", "ID_STRING": "NAME_TXT", "TEXT": "Злобная шаманка", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205TM000a", "ID_STRING": "NAME_TXT", "TEXT": "Оркалос", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205UN0001", "ID_STRING": "NAME_TXT", "TEXT": "Хейрик", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205UN0003", "ID_STRING": "NAME_TXT", "TEXT": "Заориш", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205UN0005", "ID_STRING": "NAME_TXT", "TEXT": "Гангрен", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205UN0014", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205UN0015", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205PL0000", "ID_STRING": "NAME_TXT", "TEXT": "Нейтралы", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205PL0000", "ID_STRING": "DESC_TXT", "TEXT": "Нет описания расы", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205UN001a", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205PL0009", "ID_STRING": "NAME_TXT", "TEXT": "Кальдерик", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205PL0009", "ID_STRING": "DESC_TXT", "TEXT": "Высший и самый уважаемый из правителей гномов. Он славится тем, что никогда не теряет мужества даже перед лицом более сильного противника. Однажды он сражался с могущественным красным драконом Арфурузоном семь дней и семь ночей, пока не победил его.", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205PL000a", "ID_STRING": "NAME_TXT", "TEXT": "Асумуэль", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205PL000a", "ID_STRING": "DESC_TXT", "TEXT": "Ее именем пугают детей. Этот повелитель ада известен своей кровожадностью. Говорят, однажды он пожрал тысячу рабов на пиру, который Бетрезен устроил в честь победы над королевством света.", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205PL000b", "ID_STRING": "NAME_TXT", "TEXT": "Зитар", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205PL000b", "ID_STRING": "DESC_TXT", "TEXT": "В свое время он был самым могущественным из всех адептов темного искусства, пока инквизитор Воргель не убил его, положив конец засилью ужаса в его землях. Теперь он восстал из мертвых и стремится подчинить своей воле всех смертных.", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205PL000c", "ID_STRING": "NAME_TXT", "TEXT": "Исиллу", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205PL000c", "ID_STRING": "DESC_TXT", "TEXT": "Она опытный боец и давно сражается за честь эльфов, никому не войти в лес без ее ведома.", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205UN002d", "ID_STRING": "NAME_TXT", "TEXT": "Гоблин", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205UN0031", "ID_STRING": "NAME_TXT", "TEXT": "Гоблин", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205UN0036", "ID_STRING": "NAME_TXT", "TEXT": "Гоблин", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205UN0041", "ID_STRING": "NAME_TXT", "TEXT": "Гоблин", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205UN0049", "ID_STRING": "NAME_TXT", "TEXT": "Гоблин", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205UN004d", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205UN005f", "ID_STRING": "NAME_TXT", "TEXT": "Гоблин", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205UN0065", "ID_STRING": "NAME_TXT", "TEXT": "Гоблин", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205UN006b", "ID_STRING": "NAME_TXT", "TEXT": "Гоблин", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205UN0071", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205UN0096", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205UN00a7", "ID_STRING": "NAME_TXT", "TEXT": "Гоблин", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205UN00aa", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205UN00e4", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205UN00eb", "ID_STRING": "NAME_TXT", "TEXT": "Гоблин", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205UN0131", "ID_STRING": "NAME_TXT", "TEXT": "Гоблин", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205UN0149", "ID_STRING": "NAME_TXT", "TEXT": "Волк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205UN014c", "ID_STRING": "NAME_TXT", "TEXT": "Гоблин", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205UN0150", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205UN016e", "ID_STRING": "NAME_TXT", "TEXT": "Кентавр-копейщик", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205UN0174", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205UN017d", "ID_STRING": "NAME_TXT", "TEXT": "Гоблин", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205UN01ab", "ID_STRING": "NAME_TXT", "TEXT": "Гоблин", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205UN01b4", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205UN01b6", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205UN01bd", "ID_STRING": "NAME_TXT", "TEXT": "Гоблин", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205UN01c3", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205UN01c6", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205UN01cb", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205UN01cd", "ID_STRING": "NAME_TXT", "TEXT": "Гоблин", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205UN01cf", "ID_STRING": "NAME_TXT", "TEXT": "Гоблин", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205UN01d2", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205UN01d3", "ID_STRING": "NAME_TXT", "TEXT": "Гоблин", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205UN01e0", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205UN01e5", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205UN01fc", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205UN0200", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205UN0202", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205UN0203", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205UN0206", "ID_STRING": "NAME_TXT", "TEXT": "Гоблин", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205UN0208", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205UN0209", "ID_STRING": "NAME_TXT", "TEXT": "Гоблин", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205UN020b", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205UN0214", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205UN0216", "ID_STRING": "NAME_TXT", "TEXT": "Гоблин", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205UN0219", "ID_STRING": "NAME_TXT", "TEXT": "Гоблин", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205UN021c", "ID_STRING": "NAME_TXT", "TEXT": "Гоблин", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205UN021f", "ID_STRING": "NAME_TXT", "TEXT": "Гоблин", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205UN0222", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205UN0224", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205UN0227", "ID_STRING": "NAME_TXT", "TEXT": "Гоблин", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205UN0229", "ID_STRING": "NAME_TXT", "TEXT": "Гоблин", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205UN022b", "ID_STRING": "NAME_TXT", "TEXT": "Гоблин", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205UN022d", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205UN022f", "ID_STRING": "NAME_TXT", "TEXT": "Гоблин", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205UN024a", "ID_STRING": "NAME_TXT", "TEXT": "Гоблин", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205UN024d", "ID_STRING": "NAME_TXT", "TEXT": "Гоблин", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205UN0250", "ID_STRING": "NAME_TXT", "TEXT": "Гоблин", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205UN0253", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205UN0254", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205UN0261", "ID_STRING": "NAME_TXT", "TEXT": "Торн", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205UN0266", "ID_STRING": "NAME_TXT", "TEXT": "Годфруа", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205UN0268", "ID_STRING": "NAME_TXT", "TEXT": "Дагар", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205EV000b", "ID_STRING": "NAME_TXT", "TEXT": "Текст в Лесной твердыне", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205EV000b", "ID_STRING": "POPUP_TXT", "TEXT": "Орки \n\"Мы выгнали людей, мы раздавили варваров! Вы - следующие!\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205EV000c", "ID_STRING": "NAME_TXT", "TEXT": "Копейщик приказывает уйти", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205EV000c", "ID_STRING": "POPUP_TXT", "TEXT": "Орк \n\"Я раздавлю вас, как жалких человечишек!\" \n", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205EV000e", "ID_STRING": "NAME_TXT", "TEXT": "Эйвония приказывает уйти", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205EV000e", "ID_STRING": "POPUP_TXT", "TEXT": "Маг \n\"Уходите, пока живы!\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205EV000f", "ID_STRING": "NAME_TXT", "TEXT": "Горные Кланы, день первый", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205EV000f", "ID_STRING": "POPUP_TXT", "TEXT": "Холмовой великан \n\"Давным-давно этой страной правили люди. Когда их власть пала, варвары и орки начали войну. Мы должны быть осторожны, иначе ввяжемся в их свару и пострадаем, как пострадали люди.\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205EV0010", "ID_STRING": "NAME_TXT", "TEXT": "Горные Кланы, день десятый", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205EV0010", "ID_STRING": "POPUP_TXT", "TEXT": "Повелитель бури \n\"Орки убили многих людей и варваров. Нужно действовать осторожно, тогда никто не победит нас - ни орки, ни люди, ни варвары.\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205EV0011", "ID_STRING": "NAME_TXT", "TEXT": "Легионы, день 1", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205EV0011", "ID_STRING": "POPUP_TXT", "TEXT": "Ашкаэль \n\"Эта земля усеяна человеческими костями. Орки и варвары - опасные противники. Лечи своих раненых, не дай противнику измотать твоих воинов. Бетрезен не прощает ошибок!\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205EV0012", "ID_STRING": "NAME_TXT", "TEXT": "Легионы, день 12", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205EV0012", "ID_STRING": "POPUP_TXT", "TEXT": "Герцог \n\"Битва в самом разгаре! Сражайтесь, трусы! Отправьте врага в ад! Кажется, варвары наступают! Не забывайте, война только началась.\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205EV0013", "ID_STRING": "NAME_TXT", "TEXT": "Сообщение нежити", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205EV0013", "ID_STRING": "POPUP_TXT", "TEXT": "Привидение \n\"Хозяин, я чувствую присутствие огромного количества орков и гоблинов. Даже сейчас они наблюдают за тем, как мы разговариваем.\" \n", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205EV0014", "ID_STRING": "NAME_TXT", "TEXT": "Нежить, день 14", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205EV0014", "ID_STRING": "POPUP_TXT", "TEXT": "Привидение \n\"Я чувствую, что мы нарушили ритуал посвящения орков! Орки и гоблины собираются нас атаковать, надо быть готовым к битве в любой момент!\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205UN0288", "ID_STRING": "NAME_TXT", "TEXT": "Маг ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205EV0016", "ID_STRING": "NAME_TXT", "TEXT": "Сообщение варваров", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205EV0016", "ID_STRING": "POPUP_TXT", "TEXT": "Орк \n\"Уходите, иначе орки озвереют и вам несдобровать!\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205UN028b", "ID_STRING": "NAME_TXT", "TEXT": "Титан", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205EV0018", "ID_STRING": "NAME_TXT", "TEXT": "Горные Кланы, день 1b", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205EV0018", "ID_STRING": "POPUP_TXT", "TEXT": "Отшельник \n\"Собери как можно больше артефактов, знамен и посохов. Что не соберешь ты, достанется врагу. Страшно представить себе, что будет, если к Ордам нежити попадет Святая чаша!\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205UN028d", "ID_STRING": "NAME_TXT", "TEXT": "Титан", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205EV001a", "ID_STRING": "NAME_TXT", "TEXT": "Орки появляются", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205EV001b", "ID_STRING": "NAME_TXT", "TEXT": "Гоблины появляются", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205UN028f", "ID_STRING": "NAME_TXT", "TEXT": "Мерло", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205EV001c", "ID_STRING": "NAME_TXT", "TEXT": "Захват Эдраса", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205EV001c", "ID_STRING": "POPUP_TXT", "TEXT": "Маг \n\"Орки сильны, но скоро сюда придут пауки. Вот кто опасен по-настоящему.\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205EV001d", "ID_STRING": "NAME_TXT", "TEXT": "Замок Эйвония", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205EV001d", "ID_STRING": "POPUP_TXT", "TEXT": "Паладин \n\"Эту землю поглотит море! Древнее пророчество гласит: если варвары исчезнут, море затопит эту страну! Ходят слухи, что одно племя варваров собирается остановить прилив.\" \n", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205EV001e", "ID_STRING": "NAME_TXT", "TEXT": "Захват Гонии", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205EV001e", "ID_STRING": "POPUP_TXT", "TEXT": "Орк \n\"Никто не сможет победить нашего вождя орков!\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205EV001f", "ID_STRING": "NAME_TXT", "TEXT": "Захват Элоса", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205EV001f", "ID_STRING": "POPUP_TXT", "TEXT": "Орк \n\"На этой территории всем заправляют орки - убирайтесь отсюда!\" \n", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205UN0293", "ID_STRING": "NAME_TXT", "TEXT": "Титан", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205EV0020", "ID_STRING": "NAME_TXT", "TEXT": "Оттурбург", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205EV0020", "ID_STRING": "POPUP_TXT", "TEXT": "Орк \n\"Мы уничтожим ваш род. Орки ничего не боятся. У вас и у людей одна судьба - смерть от нашей руки!\" \n", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205UN0294", "ID_STRING": "NAME_TXT", "TEXT": "Винфрид", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205EV0021", "ID_STRING": "NAME_TXT", "TEXT": "Захват Аволлины", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205EV0021", "ID_STRING": "POPUP_TXT", "TEXT": "Орк \n\"Орки убивают чужаков! Орки сжигают города чужаков!\" \n", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205EV0022", "ID_STRING": "NAME_TXT", "TEXT": "Атака пауков", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205UN0296", "ID_STRING": "NAME_TXT", "TEXT": "Ардоберт", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205EV0023", "ID_STRING": "NAME_TXT", "TEXT": "Паук атакует", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205SI0002", "ID_STRING": "TXT_TITLE", "TEXT": "Лагерь Лаггена", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205SI0002", "ID_STRING": "TXT_DESC", "TEXT": "Мои свирепые варвары будут сражаться на твоей стороне... за разумную цену.", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205EV0024", "ID_STRING": "NAME_TXT", "TEXT": "Fergal City Text ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205EV0024", "ID_STRING": "POPUP_TXT", "TEXT": "Сквайр \n\"Варвары - могучие воины! Только такие бойцы защитят слабых бойцов твоего отряда. Может быть.\" \n \n", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205EV0025", "ID_STRING": "NAME_TXT", "TEXT": "Orcs_Spawn", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205SI0004", "ID_STRING": "TXT_TITLE", "TEXT": "Башня Малавьена", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205SI0004", "ID_STRING": "TXT_DESC", "TEXT": "У меня самые мощные заклинания в округе.", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205UN029a", "ID_STRING": "NAME_TXT", "TEXT": "Маг ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205EV0028", "ID_STRING": "NAME_TXT", "TEXT": "Empire_Spawn", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205EV0028", "ID_STRING": "POPUP_TXT", "TEXT": "Монахиня \n\"Во имя Небесного Отца! Мы будем сражаться со всеми, кто попытается захватить эту землю. Ты заплатишь за свои грехи!\" \n \n", "SEQ_NUM": 1},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205SI0007", "ID_STRING": "TXT_TITLE", "TEXT": "Лавка Веррика", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205SI0007", "ID_STRING": "TXT_DESC", "TEXT": "У меня лучший товар в стране.", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205UN029c", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205EV0029", "ID_STRING": "NAME_TXT", "TEXT": "Empire_Spawn_Enabled", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205EV002a", "ID_STRING": "NAME_TXT", "TEXT": "Winning Objective MClans", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205UN029e", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205EV002b", "ID_STRING": "NAME_TXT", "TEXT": "Win_Uhordes", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205UN029f", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205EV002c", "ID_STRING": "NAME_TXT", "TEXT": "Win_Legions", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205EV002d", "ID_STRING": "NAME_TXT", "TEXT": "Win_elves", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205UN02a4", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205EV0031", "ID_STRING": "NAME_TXT", "TEXT": "Elves_turn1 ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205EV0031", "ID_STRING": "POPUP_TXT", "TEXT": "Кентавр \n\"Я не верю своим глазам - целый континент превращается в глубоководную могилу. Мы должны помочь варварам, этого хотел бы и Галлеан. Нам нужно предотвратить катастрофу. Варвары напуганы, и от этого они становятся еще опаснее!\" \n", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205EV0032", "ID_STRING": "NAME_TXT", "TEXT": "Elves_day5", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205EV0032", "ID_STRING": "POPUP_TXT", "TEXT": "Разведчик \n\"Мы оказались в центре конфликта. Нас окружают враги: надо быть начеку. Говорят, в этих тюрьмах много полезных вещей. Покорим эту страну во имя Галлеана!\" \n", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205EV0033", "ID_STRING": "NAME_TXT", "TEXT": "Bastion_Elves ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205EV0033", "ID_STRING": "POPUP_TXT", "TEXT": "Эльф-следопыт \n\"Говорят, сюда идет племя варваров. У нас есть немного времени до встречи с ними. Будьте настороже. Когда они придут, война разгорится с новой силой!\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205UN02a7", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205EV0034", "ID_STRING": "NAME_TXT", "TEXT": "Legion_Hint ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205EV0034", "ID_STRING": "POPUP_TXT", "TEXT": "Дьявол Преисподней \n\"Варвары идут! Они сеют смерть и разрушения на своем пути!\" \n", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205EV0035", "ID_STRING": "NAME_TXT", "TEXT": "Undead Day 30 ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205EV0035", "ID_STRING": "POPUP_TXT", "TEXT": "Архилич \n\"Варвары идут! Их не стоит недооценивать. Мортис будет очень недовольна, если ее мощную армию разобьют какие-то жалкие варвары!\" \n \n", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205EV0036", "ID_STRING": "NAME_TXT", "TEXT": "Hint_Mclans ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205EV0036", "ID_STRING": "POPUP_TXT", "TEXT": "Страж горна \n\"Есть много артефактов и знамен, которые помогут нам выполнить нашу задачу. Ими нужно правильно распорядиться. Мудрость - наше самое главное качество.\" \n", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205UN02aa", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205EV0037", "ID_STRING": "NAME_TXT", "TEXT": "Orc_Spawning", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205EV0038", "ID_STRING": "NAME_TXT", "TEXT": "Enable_Orcs", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205EV0039", "ID_STRING": "NAME_TXT", "TEXT": "OrcKing_killed", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205EV0039", "ID_STRING": "POPUP_TXT", "TEXT": "Король орков \n\"Мы будем отомщены! Придет Вождь орков. Никому не укрыться от гнева нашего Вождя!\" \n ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205UN02ad", "ID_STRING": "NAME_TXT", "TEXT": "Титан", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205EV003a", "ID_STRING": "NAME_TXT", "TEXT": "Orc_champions_vengeance", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205EV003a", "ID_STRING": "POPUP_TXT", "TEXT": "Вождь орков \n\"Убивайте! Пусть воцарится смерть и боль! Смерть тем, кто победил моего короля!\" \n", "SEQ_NUM": 1},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205EV003b", "ID_STRING": "NAME_TXT", "TEXT": "OrcsNevles ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205UN02af", "ID_STRING": "NAME_TXT", "TEXT": "Титан", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205UN02b1", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205UN02b4", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205UN02b5", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205UN02b6", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205UN02b9", "ID_STRING": "NAME_TXT", "TEXT": "Вождь орков", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205UN02bb", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205UN02c7", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205UN02c8", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205UN02c9", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205UN02cb", "ID_STRING": "NAME_TXT", "TEXT": "Людоед", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205UN02cc", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205UN02ce", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205UN02cf", "ID_STRING": "NAME_TXT", "TEXT": "Копейщик", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205UN02d2", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205MM0036", "ID_STRING": "DESC_TXT", "TEXT": "Обрыв", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205UN02dd", "ID_STRING": "NAME_TXT", "TEXT": "Копейщик", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205UN02df", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205MM0043", "ID_STRING": "DESC_TXT", "TEXT": "Плато ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205UN02e5", "ID_STRING": "NAME_TXT", "TEXT": "Маг ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205UN02f8", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205UN02fb", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205UN02fe", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205UN0301", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205UN0307", "ID_STRING": "NAME_TXT", "TEXT": "Вождь орков", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205UN0308", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205MM0069", "ID_STRING": "DESC_TXT", "TEXT": "Разлом с лавой", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205UN030b", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205UN0310", "ID_STRING": "NAME_TXT", "TEXT": "Тролль", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205UN0315", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205UN031d", "ID_STRING": "NAME_TXT", "TEXT": "Ловчий", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205UN0320", "ID_STRING": "NAME_TXT", "TEXT": "Ловчий", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205UN0322", "ID_STRING": "NAME_TXT", "TEXT": "Ловчий", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205UN0324", "ID_STRING": "NAME_TXT", "TEXT": "Ловчий", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205MM0087", "ID_STRING": "DESC_TXT", "TEXT": "Дом Горных Кланов", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205MM0088", "ID_STRING": "DESC_TXT", "TEXT": "Дом Горных Кланов", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205MM008a", "ID_STRING": "DESC_TXT", "TEXT": "Скелет на колу", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205MM008b", "ID_STRING": "DESC_TXT", "TEXT": "Скелет на колу", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205MM008f", "ID_STRING": "DESC_TXT", "TEXT": "Поселение Нежити", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205MM0090", "ID_STRING": "DESC_TXT", "TEXT": "Поселение Легионов", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205MM0091", "ID_STRING": "DESC_TXT", "TEXT": "Поселение Легионов", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205MM0093", "ID_STRING": "DESC_TXT", "TEXT": "Поселение Легионов", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205MM0095", "ID_STRING": "DESC_TXT", "TEXT": "Поселение Легионов", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205MM00c3", "ID_STRING": "DESC_TXT", "TEXT": "Поселение Легионов", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205MM00c4", "ID_STRING": "DESC_TXT", "TEXT": "Поселение Легионов", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205MM00c5", "ID_STRING": "DESC_TXT", "TEXT": "Обрыв", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205MM00d7", "ID_STRING": "DESC_TXT", "TEXT": "Поселение Кланов", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205MM00f3", "ID_STRING": "DESC_TXT", "TEXT": "Плато ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205MM00f4", "ID_STRING": "DESC_TXT", "TEXT": "Гора", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205MM00f5", "ID_STRING": "DESC_TXT", "TEXT": "Гора", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205MM00f7", "ID_STRING": "DESC_TXT", "TEXT": "Гора", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205MM00f8", "ID_STRING": "DESC_TXT", "TEXT": "Гора", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205MM00fb", "ID_STRING": "DESC_TXT", "TEXT": "Город эльфов", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205MM00fc", "ID_STRING": "DESC_TXT", "TEXT": "Город эльфов", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205MM00fd", "ID_STRING": "DESC_TXT", "TEXT": "Город эльфов", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205MM0101", "ID_STRING": "DESC_TXT", "TEXT": "Дом эльфов", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205MM0103", "ID_STRING": "DESC_TXT", "TEXT": "Гора", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205MM0109", "ID_STRING": "DESC_TXT", "TEXT": "Город эльфов", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205MM010a", "ID_STRING": "DESC_TXT", "TEXT": "Дом эльфов", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205MM010c", "ID_STRING": "DESC_TXT", "TEXT": "Плато ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205MM010d", "ID_STRING": "DESC_TXT", "TEXT": "Плато ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205MM010e", "ID_STRING": "DESC_TXT", "TEXT": "Плато ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205MM010f", "ID_STRING": "DESC_TXT", "TEXT": "Плато ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205MM0110", "ID_STRING": "DESC_TXT", "TEXT": "Плато ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205MM0111", "ID_STRING": "DESC_TXT", "TEXT": "Плато ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205MM0112", "ID_STRING": "DESC_TXT", "TEXT": "Вулкан", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205MM0114", "ID_STRING": "DESC_TXT", "TEXT": "Кладбище", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205MM0116", "ID_STRING": "DESC_TXT", "TEXT": "Водоворот", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205MM0117", "ID_STRING": "DESC_TXT", "TEXT": "Кладбище", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205MM0118", "ID_STRING": "DESC_TXT", "TEXT": "Обрыв", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205MM0119", "ID_STRING": "DESC_TXT", "TEXT": "Гора", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205MM011a", "ID_STRING": "DESC_TXT", "TEXT": "Гора", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205LO0000", "ID_STRING": "NAME_TXT", "TEXT": "Буря атакует", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205LO0001", "ID_STRING": "NAME_TXT", "TEXT": "Разбойник атакует", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205LO0002", "ID_STRING": "NAME_TXT", "TEXT": "Копейщик", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205LO0003", "ID_STRING": "NAME_TXT", "TEXT": "Сквайр атакует", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205LO0004", "ID_STRING": "NAME_TXT", "TEXT": "Берсерк атакует", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205LO0005", "ID_STRING": "NAME_TXT", "TEXT": "Орк атакует", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205LO0006", "ID_STRING": "NAME_TXT", "TEXT": "Копейщик приказывает уйти", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205LO0007", "ID_STRING": "NAME_TXT", "TEXT": "Эйвония приказывает уйти", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205LO0008", "ID_STRING": "NAME_TXT", "TEXT": "Варвары, сообщение", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205LO0009", "ID_STRING": "NAME_TXT", "TEXT": "Покиньте нашу землю", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205LO000a", "ID_STRING": "NAME_TXT", "TEXT": "Гоблины", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205LO000b", "ID_STRING": "NAME_TXT", "TEXT": "Гоблины 2", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205LO000c", "ID_STRING": "NAME_TXT", "TEXT": "Гоблины 3", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205LO000d", "ID_STRING": "NAME_TXT", "TEXT": "SpidersElf", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205LO000e", "ID_STRING": "NAME_TXT", "TEXT": "Атака Империи", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205LO000f", "ID_STRING": "NAME_TXT", "TEXT": "Orcs_Spawn", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205LO0010", "ID_STRING": "NAME_TXT", "TEXT": "Orcs_spawn2", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205LO0011", "ID_STRING": "NAME_TXT", "TEXT": "Ors_Spawn3", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205LO0012", "ID_STRING": "NAME_TXT", "TEXT": "Empire+Spawn", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205LO0013", "ID_STRING": "NAME_TXT", "TEXT": "Orcsspawing2", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205LO0014", "ID_STRING": "NAME_TXT", "TEXT": "Orc_champion_appears", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205LO0015", "ID_STRING": "NAME_TXT", "TEXT": "Логово  орков", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205RU0000", "ID_STRING": "TITLE", "TEXT": "Гироп", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205RU0001", "ID_STRING": "TITLE", "TEXT": "Башня лучников", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205RU0002", "ID_STRING": "TITLE", "TEXT": "Мизарк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205RU0003", "ID_STRING": "TITLE", "TEXT": "Тюремная башня Оттурбурга ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205RU0004", "ID_STRING": "TITLE", "TEXT": "Оенсэ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205RU0006", "ID_STRING": "TITLE", "TEXT": "Тюремная башня Квистора", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205RU0008", "ID_STRING": "TITLE", "TEXT": "Тюрьма орков Оддер", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205RU0009", "ID_STRING": "TITLE", "TEXT": "Горная тюрьма орков", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205RU000a", "ID_STRING": "TITLE", "TEXT": "Борроуз", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205RU000b", "ID_STRING": "TITLE", "TEXT": "Тюрьма Ангорда", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205RU000c", "ID_STRING": "TITLE", "TEXT": "Тюремная башня орков", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205RU000d", "ID_STRING": "TITLE", "TEXT": "Башня пыток", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205RU000e", "ID_STRING": "TITLE", "TEXT": "Башня пленных", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205RU000f", "ID_STRING": "TITLE", "TEXT": "Каторга Пертануса", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205RU0010", "ID_STRING": "TITLE", "TEXT": "Разрушенный храм", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205FT0000", "ID_STRING": "NAME_TXT", "TEXT": "Фергал", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205FT0001", "ID_STRING": "NAME_TXT", "TEXT": "Сатория", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205FT0002", "ID_STRING": "NAME_TXT", "TEXT": "Отцвал", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205FT0008", "ID_STRING": "NAME_TXT", "TEXT": "Тродрас", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205FT0009", "ID_STRING": "NAME_TXT", "TEXT": "Оттурбург", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205FT000a", "ID_STRING": "NAME_TXT", "TEXT": "Замок Эйвония", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205FT000b", "ID_STRING": "NAME_TXT", "TEXT": "Авонилла", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205FT000c", "ID_STRING": "NAME_TXT", "TEXT": "Гония", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205FT000d", "ID_STRING": "NAME_TXT", "TEXT": "Оркенбург", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205FT000e", "ID_STRING": "NAME_TXT", "TEXT": "Элос", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205FT000f", "ID_STRING": "NAME_TXT", "TEXT": "Альба", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205FT0010", "ID_STRING": "NAME_TXT", "TEXT": "Фергал", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205FT0011", "ID_STRING": "NAME_TXT", "TEXT": "Оркульф", "SEQ_NUM": 0},
-    {"NO_SCEN": "S205SC0000", "ID_OBJECT": "S205FT0012", "ID_STRING": "NAME_TXT", "TEXT": "Таура", "SEQ_NUM": 0}
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205TM0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205TM0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гоблін",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205TM0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Огр",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205TM0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Циклоп",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205TM0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205TM0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гігантський чорний павук",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205TM0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Годфруа",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205TM0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Лотар",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205TM0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гільберт",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205TM0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Шаманка Отрути",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205TM000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Оркаллус",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205UN0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гейрік",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205UN0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Заоріш",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205UN0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гангрен",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205UN0014",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205UN0015",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205PL0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Нейтрали",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205PL0000",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Немає опису раси",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205UN001a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205PL0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Кальдерик",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205PL0009",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Найвищий володар серед гномів, він відомий своєю запеклістю в бою та мужністю перед лицем переважаючих сил. Якось він бився сім днів і ночей проти могутнього червоного дракона АРФУРУЗОНА, щоб зрештою перемогти його.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205PL000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Асумуель",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205PL000a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Кожна дитина тремтить, почувши це найганебніше ім'я. Цей володар пекла відомий своєю кровожерливістю. Кажуть, що він якось з'їв 1000 рабів на бенкеті, влаштованому Бетрезеном на честь перемоги над королівством світла.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205PL000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Зітаар",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205PL000b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Відомий за своїх часів як наймогутніший з усіх адептів чорного мистецтва, цей володар був убитий інквізитором Воргелем, який поклав край його царству жаху. Тепер він воскрес як нежить із наміром підкорити кожного смертного своїй волі.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205PL000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ісіллу",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205PL000c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Ветеран боротьби за повернення слави ельфів; ніхто не входить до лісу без її відома.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205UN002d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гоблін",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205UN0031",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гоблін",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205UN0036",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гоблін",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205UN0041",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гоблін",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205UN0049",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гоблін",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205UN004d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205UN005f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гоблін",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205UN0065",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гоблін",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205UN006b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гоблін",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205UN0071",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205UN0096",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205UN00a7",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гоблін",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205UN00aa",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205UN00e4",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205UN00eb",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гоблін",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205UN0131",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гоблін",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205UN0149",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Вовк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205UN014c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гоблін",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205UN0150",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205UN016e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Кентавр-списник",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205UN0174",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205UN017d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гоблін",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205UN01ab",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гоблін",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205UN01b4",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205UN01b6",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205UN01bd",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гоблін",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205UN01c3",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205UN01c6",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205UN01cb",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205UN01cd",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гоблін",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205UN01cf",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гоблін",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205UN01d2",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205UN01d3",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гоблін",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205UN01e0",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205UN01e5",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205UN01fc",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205UN0200",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205UN0202",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205UN0203",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205UN0206",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гоблін",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205UN0208",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205UN0209",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гоблін",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205UN020b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205UN0214",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205UN0216",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гоблін",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205UN0219",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гоблін",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205UN021c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гоблін",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205UN021f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гоблін",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205UN0222",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205UN0224",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205UN0227",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гоблін",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205UN0229",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гоблін",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205UN022b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гоблін",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205UN022d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205UN022f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гоблін",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205UN024a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гоблін",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205UN024d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гоблін",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205UN0250",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гоблін",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205UN0253",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205UN0254",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205UN0261",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Торн",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205UN0266",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Годфруа",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205UN0268",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Даґар",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205EV000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Текст у Лісовій твердині",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205EV000b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Орки \n\"Ми вигнали людей, ми розчавили варварів, і скоро ви будете наступні!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205EV000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Списник каже йти геть",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205EV000c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Орк  \n\"Я розчавлю вас, як слабких людей!\" \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205EV000e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Авонія каже йти геть",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205EV000e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Маг \n\"Залиште це місце, поки ще живі!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205EV000f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гірські Клани, день перший",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205EV000f",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Гірський велетень \n\"Колись цією землею правили люди. Після падіння їхньої влади варвари й орки розв'язали війну. Ми маємо бути обережними, щоб не потрапити між ними, інакше загинемо, як колись люди.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205EV0010",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гірські Клани, день десятий",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205EV0010",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Велетень бурі \n\"Орки вбили багатьох людей і варварів. Дійте обережно — не дайте їм послабити наш передній край. Ані орки, ані люди, ані варвари нас не переможуть.\" ",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205EV0011",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Легіони, день 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205EV0011",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ашкаель \n\"Людські кістки розкидані по всій землі. Орки та варвари — могутні вороги. Пам'ятайте: поранених треба лікувати. Не дайте цим нікчемам виснажити вас. Бетрезен не прощає невдач!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205EV0012",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Легіони, день 12",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205EV0012",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Герцог  \n\"Битва вирує! Бийтеся, боягузи, і шліть ворогів у вогняні ями. Помічено варварів, що наближаються! Пам'ятайте: ця битва тільки почалася.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205EV0013",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Повідомлення нежиті",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205EV0013",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Привид \n\"Володарю, я відчуваю багато гоблінів і орків. Вони стежать за нами зараз, коли я говорю з вами.\" \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205EV0014",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Нежить, день 14",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205EV0014",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Привид \n\"Я відчуваю, що ми порушили обряд посвяти орків! Орки й гобліни нападуть на нас — ми маємо бути готові завжди.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205UN0288",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Чарівник",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205EV0016",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Повідомлення варварів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205EV0016",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Орк \n\"Орк, іди геть, інакше орк розлютиться!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205UN028b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Титан",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205EV0018",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гірські Клани, день 1б",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205EV0018",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Відлюдник \n\"Збирайте якомога більше артефактів, стягів і посохів. Те, що не зберемо ми, неодмінно потрапить до рук ворогів. Боюся, що зроблять Орди нежиті, якщо знайдуть Святу Чашу!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205UN028d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Титан",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205EV001a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "З'являються орки",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205EV001b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "З'являються гобліни",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205UN028f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Мерлот",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205EV001c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Захопити місто Едрас",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205EV001c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Чарівник \n\"Орки сильні, але скоро прийдуть павуки — а вони небезпечні.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205EV001d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Замок Авонія",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205EV001d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Паладин \n\"Ця земля зрештою піде під воду! Давнє пророцтво каже: якщо варварів буде вигнано з цієї землі, море поглине її! Я чув чутки, що плем'я варварів уже в дорозі, щоб переломити хід подій.\" \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205EV001e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Захопити Гонію ",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205EV001e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Орк \n\"Ніхто не переможе нашого Чемпіона.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205EV001f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Захопити Елос",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205EV001f",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Орк \n\"Орки правлять цією землею — забирайтеся!\" \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205UN0293",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Титан",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205EV0020",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Оттурбург",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205EV0020",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Орк \n\"Ми розчавимо ваш рід. Орки нічого не бояться. Ви й люди розділите одну долю — смерть від наших рук!\"  \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205UN0294",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Вінфрід",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205EV0021",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Захопити Аволліну",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205EV0021",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Орк \n\"Орки знищують чужинців! Орки палять міста, де живуть чужинці!\" \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205EV0022",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Атака павуків",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205UN0296",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ардоберт",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205EV0023",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Атакують павуки",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205SI0002",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Табір Лаггена",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205SI0002",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Мої дикі варвари битимуться за вашу справу... за відповідну ціну.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205EV0024",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Текст міста Фергал ",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205EV0024",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Зброєносець \n\"Варвари могутні — лише сильний передній край захистить слабших у вашому загоні. Сподіваймося!\" \n \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205EV0025",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Поява_орків",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205SI0004",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Вежа Малав'єна",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205SI0004",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Мої закляття — найпотужніші в цьому краї.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205UN029a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Чарівник",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205EV0028",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Поява_Імперії",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205EV0028",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Клірик \n\"В ім'я Небесного Отця ми виступимо проти всіх, хто намагається захопити цю землю. Ваші злочини не лишаться безкарними!\" \n \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205SI0007",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Крамниця Верріка",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205SI0007",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Мій товар — найкращий у цьому краї.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205UN029c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205EV0029",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Поява_Імперії_увімкнено",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205EV002a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ціль перемоги Гірських Кланів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205UN029e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205EV002b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Перемога_Орди_нежиті",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205UN029f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205EV002c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Перемога_Легіонів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205EV002d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Перемога_ельфів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205UN02a4",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205EV0031",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ельфи_хід1 ",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205EV0031",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Кентавр \n\"Не можу повірити, що вся ця земля йде у водяну могилу. Ми маємо допомогти цим варварам — так би вчинив Галлеан. Ми мусимо запобігти тому, що наближається. Варвари налякані, а це робить їх небезпечними!\" \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205EV0032",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ельфи_день5",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205EV0032",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Розвідник \n\"Ми опинилися посеред тривалого конфлікту. Вороги всюди — дійте обережно. Я чув, що у в'язницях є чимало корисних речей. Ми завоюємо цю землю в ім'я Галлеана!\" \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205EV0033",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Оплот_Ельфи ",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205EV0033",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ельф-рейнджер \n\"Кажуть, сюди йде плем'я варварів. З того, що я чув, у нас ще є трохи часу до їхнього приходу. Просто приготуйтеся. Коли вони прийдуть, битва стане ще смертоноснішою!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205UN02a7",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205EV0034",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Підказка_Легіонів ",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205EV0034",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Пекельний диявол \n\"Варвари прийдуть! Вони несуть смерть і біль усім, хто стане на їхньому шляху!\" \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205EV0035",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Нежить, день 30 ",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205EV0035",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Архіліч \n\"Варвари прийдуть! Їхню міць не можна недооцінювати. Мортіс буде дуже невдоволена, якщо її могутні слуги впадуть перед огидними силами варварів!\" \n \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205EV0036",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Підказка_ГірськіКлани ",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205EV0036",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Вартовий кузні \n\"Є багато артефактів і стягів, що можуть допомогти нам у поході. Використовуйте ці предмети мудро. Мудрість стане нашим найбільшим надбанням.\" \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205UN02aa",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205EV0037",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Поява_орків",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205EV0038",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Увімкнути_орків",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205EV0039",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Короля_орків_убито",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205EV0039",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Король орків \n\"Нас буде помщено! З'явиться Вождь орків. З часом усі впадуть перед гнівом нашого Чемпіона!\" \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205UN02ad",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Титан",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205EV003a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Помста_орчого_чемпіона",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205EV003a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Вождь орків \n\"Убивайте! Прийдуть смерть і біль! Смерть тим, хто переміг мого Короля!\"  \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205EV003b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "ОркиНевлес ",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205UN02af",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Титан",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205UN02b1",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205UN02b4",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205UN02b5",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205UN02b6",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205UN02b9",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Чемпіон орків",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205UN02bb",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205UN02c7",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205UN02c8",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205UN02c9",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205UN02cb",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Огр",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205UN02cc",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205UN02ce",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205UN02cf",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Списоносець",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205UN02d2",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205MM0036",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Обвал",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205UN02dd",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Списоносець",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205UN02df",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205MM0043",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Плато",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205UN02e5",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Чарівник",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205UN02f8",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205UN02fb",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205UN02fe",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205UN0301",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205UN0307",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Чемпіон орків",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205UN0308",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205MM0069",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Лавова яма",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205UN030b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205UN0310",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Троль",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205UN0315",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205UN031d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Мисливець на звірів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205UN0320",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Мисливець на звірів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205UN0322",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Мисливець на звірів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205UN0324",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Мисливець на звірів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205MM0087",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Дім Гірських Кланів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205MM0088",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Дім Гірських Кланів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205MM008a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Скелет на палі",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205MM008b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Скелет на палі",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205MM008f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Житло нежиті",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205MM0090",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Житло Легіонів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205MM0091",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Житло Легіонів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205MM0093",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Житло Легіонів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205MM0095",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Житло Легіонів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205MM00c3",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Житло Легіонів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205MM00c4",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Житло Легіонів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205MM00c5",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Обвал",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205MM00d7",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Житло Кланів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205MM00f3",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Плато",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205MM00f4",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Гора",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205MM00f5",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Гора",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205MM00f7",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Гора",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205MM00f8",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Гора",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205MM00fb",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Ельфійське місто",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205MM00fc",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Ельфійське місто",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205MM00fd",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Ельфійське місто",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205MM0101",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Ельфійський дім",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205MM0103",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Гора",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205MM0109",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Ельфійське місто",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205MM010a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Ельфійський дім",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205MM010c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Плато",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205MM010d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Плато",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205MM010e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Плато",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205MM010f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Плато",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205MM0110",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Плато",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205MM0111",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Плато",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205MM0112",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Вулкан",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205MM0114",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Цвинтар",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205MM0116",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Вир",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205MM0117",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Цвинтар",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205MM0118",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Обвал",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205MM0119",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Гора",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205MM011a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Гора",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205LO0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Атака буревію",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205LO0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Атака головоріза",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205LO0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Списоносець",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205LO0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Атака зброєносця",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205LO0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Атака берсерка",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205LO0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Атака орка",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205LO0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Списник каже йти геть",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205LO0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Авонія каже йти геть",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205LO0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Повідомлення варварів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205LO0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Геть з нашої землі",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205LO000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гобліни",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205LO000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гобліни 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205LO000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гобліни 3",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205LO000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "ПавукиЕльф",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205LO000e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Атака Імперії",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205LO000f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Поява_орків",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205LO0010",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Поява_орків2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205LO0011",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Поява_орків3",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205LO0012",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Поява+Імперії",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205LO0013",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Поява_орків2б",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205LO0014",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "З'являється_орчий_чемпіон",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205LO0015",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "ОркиНевлес",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205RU0000",
+      "ID_STRING": "TITLE",
+      "TEXT": "Гіроф",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205RU0001",
+      "ID_STRING": "TITLE",
+      "TEXT": "Вежа лучників",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205RU0002",
+      "ID_STRING": "TITLE",
+      "TEXT": "Мізарк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205RU0003",
+      "ID_STRING": "TITLE",
+      "TEXT": "В'язнична вежа Оттурбурга ",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205RU0004",
+      "ID_STRING": "TITLE",
+      "TEXT": "Оенсе",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205RU0006",
+      "ID_STRING": "TITLE",
+      "TEXT": "В'язнична вежа Квістора ",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205RU0008",
+      "ID_STRING": "TITLE",
+      "TEXT": "Орча в'язниця Оддер",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205RU0009",
+      "ID_STRING": "TITLE",
+      "TEXT": "Гірська орча в'язниця",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205RU000a",
+      "ID_STRING": "TITLE",
+      "TEXT": "Борроуз",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205RU000b",
+      "ID_STRING": "TITLE",
+      "TEXT": "В'язниця Ангорда ",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205RU000c",
+      "ID_STRING": "TITLE",
+      "TEXT": "Орча в'язнична вежа ",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205RU000d",
+      "ID_STRING": "TITLE",
+      "TEXT": "Вежа тортур",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205RU000e",
+      "ID_STRING": "TITLE",
+      "TEXT": "Вежа бранців",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205RU000f",
+      "ID_STRING": "TITLE",
+      "TEXT": "Каторга Пертануса",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205RU0010",
+      "ID_STRING": "TITLE",
+      "TEXT": "Розсипаний храм",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205FT0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Фергал",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205FT0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Саторія",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205FT0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Отцвалль",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205FT0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Тродрас",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205FT0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Оттурбург",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205FT000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Замок Авонія",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205FT000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Авонілла",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205FT000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гонія",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205FT000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Оркенбург",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205FT000e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Елос",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205FT000f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Альба",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205FT0010",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Фергал",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205FT0011",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Оркульф ",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S205SC0000",
+      "ID_OBJECT": "S205FT0012",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Таура",
+      "SEQ_NUM": 0
+    }
   ]
 }

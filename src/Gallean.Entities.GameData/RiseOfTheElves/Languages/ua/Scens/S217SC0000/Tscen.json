@@ -1,109 +1,733 @@
 {
   "formatVersion": 1,
   "rows": [
-    {"NO_SCEN": "S217SC0000", "ID_OBJECT": "S217MM0000", "ID_STRING": "DESC_TXT", "TEXT": "Гора", "SEQ_NUM": 0},
-    {"NO_SCEN": "S217SC0000", "ID_OBJECT": "S217MM0001", "ID_STRING": "DESC_TXT", "TEXT": "Гора", "SEQ_NUM": 0},
-    {"NO_SCEN": "S217SC0000", "ID_OBJECT": "S217MM0002", "ID_STRING": "DESC_TXT", "TEXT": "Гора", "SEQ_NUM": 0},
-    {"NO_SCEN": "S217SC0000", "ID_OBJECT": "S217MM0003", "ID_STRING": "DESC_TXT", "TEXT": "Дом эльфов", "SEQ_NUM": 0},
-    {"NO_SCEN": "S217SC0000", "ID_OBJECT": "S217MM0004", "ID_STRING": "DESC_TXT", "TEXT": "Дом эльфов", "SEQ_NUM": 0},
-    {"NO_SCEN": "S217SC0000", "ID_OBJECT": "S217MM0005", "ID_STRING": "DESC_TXT", "TEXT": "Поселение имперцев", "SEQ_NUM": 0},
-    {"NO_SCEN": "S217SC0000", "ID_OBJECT": "S217MM0006", "ID_STRING": "DESC_TXT", "TEXT": "Поселение имперцев", "SEQ_NUM": 0},
-    {"NO_SCEN": "S217SC0000", "ID_OBJECT": "S217MM0007", "ID_STRING": "DESC_TXT", "TEXT": "Поселение имперцев", "SEQ_NUM": 0},
-    {"NO_SCEN": "S217SC0000", "ID_OBJECT": "S217MM0008", "ID_STRING": "DESC_TXT", "TEXT": "Поселение", "SEQ_NUM": 0},
-    {"NO_SCEN": "S217SC0000", "ID_OBJECT": "S217MM0009", "ID_STRING": "DESC_TXT", "TEXT": "Поселение", "SEQ_NUM": 0},
-    {"NO_SCEN": "S217SC0000", "ID_OBJECT": "S217MM000a", "ID_STRING": "DESC_TXT", "TEXT": "Нейтральное поселение", "SEQ_NUM": 0},
-    {"NO_SCEN": "S217SC0000", "ID_OBJECT": "S217MM000b", "ID_STRING": "DESC_TXT", "TEXT": "Нейтральное поселение", "SEQ_NUM": 0},
-    {"NO_SCEN": "S217SC0000", "ID_OBJECT": "S217MM000c", "ID_STRING": "DESC_TXT", "TEXT": "Нейтральное поселение", "SEQ_NUM": 0},
-    {"NO_SCEN": "S217SC0000", "ID_OBJECT": "S217MM000d", "ID_STRING": "DESC_TXT", "TEXT": "Нейтральное поселение", "SEQ_NUM": 0},
-    {"NO_SCEN": "S217SC0000", "ID_OBJECT": "S217MM000e", "ID_STRING": "DESC_TXT", "TEXT": "Нейтральное поселение", "SEQ_NUM": 0},
-    {"NO_SCEN": "S217SC0000", "ID_OBJECT": "S217MM000f", "ID_STRING": "DESC_TXT", "TEXT": "Нейтральное поселение", "SEQ_NUM": 0},
-    {"NO_SCEN": "S217SC0000", "ID_OBJECT": "S217MM0010", "ID_STRING": "DESC_TXT", "TEXT": "Нейтральное поселение", "SEQ_NUM": 0},
-    {"NO_SCEN": "S217SC0000", "ID_OBJECT": "S217MM0011", "ID_STRING": "DESC_TXT", "TEXT": "Нейтральное поселение", "SEQ_NUM": 0},
-    {"NO_SCEN": "S217SC0000", "ID_OBJECT": "S217MM0012", "ID_STRING": "DESC_TXT", "TEXT": "Нейтральное поселение", "SEQ_NUM": 0},
-    {"NO_SCEN": "S217SC0000", "ID_OBJECT": "S217MM0013", "ID_STRING": "DESC_TXT", "TEXT": "Гора", "SEQ_NUM": 0},
-    {"NO_SCEN": "S217SC0000", "ID_OBJECT": "S217SI0000", "ID_STRING": "TXT_TITLE", "TEXT": "Шанкри", "SEQ_NUM": 0},
-    {"NO_SCEN": "S217SC0000", "ID_OBJECT": "S217SI0000", "ID_STRING": "TXT_DESC", "TEXT": "Вы хотите пополнить ману? Я научу вас, как это сделать.", "SEQ_NUM": 0},
-    {"NO_SCEN": "S217SC0000", "ID_OBJECT": "S217SI0001", "ID_STRING": "TXT_TITLE", "TEXT": "Распутье", "SEQ_NUM": 0},
-    {"NO_SCEN": "S217SC0000", "ID_OBJECT": "S217SI0001", "ID_STRING": "TXT_DESC", "TEXT": "Мне не важно, на чьей вы стороне, мне важно то, что у вас есть деньги.", "SEQ_NUM": 0},
-    {"NO_SCEN": "S217SC0000", "ID_OBJECT": "S217PL0000", "ID_STRING": "NAME_TXT", "TEXT": "Нейтралы", "SEQ_NUM": 0},
-    {"NO_SCEN": "S217SC0000", "ID_OBJECT": "S217PL0000", "ID_STRING": "DESC_TXT", "TEXT": "Нет описания расы", "SEQ_NUM": 0},
-    {"NO_SCEN": "S217SC0000", "ID_OBJECT": "S217PL0002", "ID_STRING": "NAME_TXT", "TEXT": "Торн", "SEQ_NUM": 0},
-    {"NO_SCEN": "S217SC0000", "ID_OBJECT": "S217PL0002", "ID_STRING": "DESC_TXT", "TEXT": "Этот опытный боец давно сражается за честь эльфов, никому не войти в лес без его ведома.", "SEQ_NUM": 0},
-    {"NO_SCEN": "S217SC0000", "ID_OBJECT": "S217PL0003", "ID_STRING": "NAME_TXT", "TEXT": "Юрон", "SEQ_NUM": 0},
-    {"NO_SCEN": "S217SC0000", "ID_OBJECT": "S217PL0003", "ID_STRING": "DESC_TXT", "TEXT": "В дни своей юности этот могущественный повелитель выступил против армии ада и в одиночку победил ее, запечатав врата, через которые та вошла в мир. После этого он стал правителем своей страны.", "SEQ_NUM": 0},
-    {"NO_SCEN": "S217SC0000", "ID_OBJECT": "S217UN0003", "ID_STRING": "NAME_TXT", "TEXT": "Береграс", "SEQ_NUM": 0},
-    {"NO_SCEN": "S217SC0000", "ID_OBJECT": "S217UN0005", "ID_STRING": "NAME_TXT", "TEXT": "Годфруа", "SEQ_NUM": 0},
-    {"NO_SCEN": "S217SC0000", "ID_OBJECT": "S217UN000a", "ID_STRING": "NAME_TXT", "TEXT": "Йона'ас", "SEQ_NUM": 0},
-    {"NO_SCEN": "S217SC0000", "ID_OBJECT": "S217UN000b", "ID_STRING": "NAME_TXT", "TEXT": "Кера'анил", "SEQ_NUM": 0},
-    {"NO_SCEN": "S217SC0000", "ID_OBJECT": "S217UN000c", "ID_STRING": "NAME_TXT", "TEXT": "Изуэль", "SEQ_NUM": 0},
-    {"NO_SCEN": "S217SC0000", "ID_OBJECT": "S217UN000d", "ID_STRING": "NAME_TXT", "TEXT": "Аликс", "SEQ_NUM": 0},
-    {"NO_SCEN": "S217SC0000", "ID_OBJECT": "S217EV0000", "ID_STRING": "NAME_TXT", "TEXT": "Эльфы, день 1", "SEQ_NUM": 0},
-    {"NO_SCEN": "S217SC0000", "ID_OBJECT": "S217EV0000", "ID_STRING": "POPUP_TXT", "TEXT": "Стражник\n\"Мы должны завладеть всем, чем можно завладеть в этим землях, раньше людей. Ход войны зависит от нас!\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S217SC0000", "ID_OBJECT": "S217EV0000", "ID_STRING": "POPUP_TXT", "TEXT": "Охотник \n\"Если бы вы были внимательнее, то услышали бы их высокомерные крики! Предводители готовят их, чтобы напасть на нас!\"", "SEQ_NUM": 1},
-    {"NO_SCEN": "S217SC0000", "ID_OBJECT": "S217EV0000", "ID_STRING": "POPUP_TXT", "TEXT": "Стражник\n\"Пусть... Галлеан пообещал нам победу.\"", "SEQ_NUM": 2},
-    {"NO_SCEN": "S217SC0000", "ID_OBJECT": "S217EV0001", "ID_STRING": "NAME_TXT", "TEXT": "Империя, день1", "SEQ_NUM": 0},
-    {"NO_SCEN": "S217SC0000", "ID_OBJECT": "S217EV0001", "ID_STRING": "POPUP_TXT", "TEXT": "Паладин \n\"Король Эмри предупредил нас о нападении на Фардейл со стороны эльфов. Эльфы намереваются прийти сюда и завладеть всеми нашими ресурсами.\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S217SC0000", "ID_OBJECT": "S217EV0001", "ID_STRING": "POPUP_TXT", "TEXT": "Святой мститель\n\"Они излишне самоуверенны! Как может этот лесной сброд противостоять армии Империи?\"", "SEQ_NUM": 1},
-    {"NO_SCEN": "S217SC0000", "ID_OBJECT": "S217EV0001", "ID_STRING": "POPUP_TXT", "TEXT": "Паладин \n\"Но они уже доказали свою силу. Ими движет какая-то сила, которая объединяет их в одно целое. Мы должны прибрать к своим рукам в этих краях все, чтобы им ничего досталось.\"", "SEQ_NUM": 2},
-    {"NO_SCEN": "S217SC0000", "ID_OBJECT": "S217EV0002", "ID_STRING": "NAME_TXT", "TEXT": "Эльфы победили", "SEQ_NUM": 0},
-    {"NO_SCEN": "S217SC0000", "ID_OBJECT": "S217EV0002", "ID_STRING": "POPUP_TXT", "TEXT": "Стражник\n\"Хорошо сработано! Мы укрепили свои позиции в \"паутине\" Фардейла. Людям ничего не остается, как вернуться с пустыми руками к своему королю!\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S217SC0000", "ID_OBJECT": "S217EV0003", "ID_STRING": "NAME_TXT", "TEXT": "Империя победила", "SEQ_NUM": 0},
-    {"NO_SCEN": "S217SC0000", "ID_OBJECT": "S217EV0003", "ID_STRING": "POPUP_TXT", "TEXT": "Паладин \n\"Мы оттеснили эльфов! Без \"паутины\" Фардейла их армия погибнет еще до прибытия в крепость Умеренности! Король Эмри будет доволен!\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S217SC0000", "ID_OBJECT": "S217EV0004", "ID_STRING": "NAME_TXT", "TEXT": "Империя - Жизнь", "SEQ_NUM": 0},
-    {"NO_SCEN": "S217SC0000", "ID_OBJECT": "S217EV0004", "ID_STRING": "POPUP_TXT", "TEXT": "\"Здесь полно маны жизни. Она очень пригодится нашим волшебникам!\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S217SC0000", "ID_OBJECT": "S217EV0005", "ID_STRING": "NAME_TXT", "TEXT": "Империя - Роща", "SEQ_NUM": 0},
-    {"NO_SCEN": "S217SC0000", "ID_OBJECT": "S217EV0005", "ID_STRING": "POPUP_TXT", "TEXT": "\"Мана лесов. Вряд ли от нее будет много пользы, но мы все же возьмем ее. Нельзя допустить, чтобы она досталась эльфам.\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S217SC0000", "ID_OBJECT": "S217EV0006", "ID_STRING": "NAME_TXT", "TEXT": "Империя - Смесь", "SEQ_NUM": 0},
-    {"NO_SCEN": "S217SC0000", "ID_OBJECT": "S217EV0006", "ID_STRING": "POPUP_TXT", "TEXT": "\"Здесь полно маны. Мы должны немедленно ее забрать. Уведомьте об этом короля Эмри!\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S217SC0000", "ID_OBJECT": "S217EV0007", "ID_STRING": "NAME_TXT", "TEXT": "Эльфы - Роща", "SEQ_NUM": 0},
-    {"NO_SCEN": "S217SC0000", "ID_OBJECT": "S217EV0007", "ID_STRING": "POPUP_TXT", "TEXT": "\"О, Галлеан! Посмотрите, сколько маны! Иллюмиэль поступила правильно, что послала нас сюда. Даже этой небольшой полянки хватило бы на целую армию!\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S217SC0000", "ID_OBJECT": "S217EV0008", "ID_STRING": "NAME_TXT", "TEXT": "Эльфы - Жизнь", "SEQ_NUM": 0},
-    {"NO_SCEN": "S217SC0000", "ID_OBJECT": "S217EV0008", "ID_STRING": "POPUP_TXT", "TEXT": "\"Здесь полно маны жизни! Заберем ее. Нельзя допустить, чтобы она досталась людям.\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S217SC0000", "ID_OBJECT": "S217EV0009", "ID_STRING": "NAME_TXT", "TEXT": "Эльфы - Смесь", "SEQ_NUM": 0},
-    {"NO_SCEN": "S217SC0000", "ID_OBJECT": "S217EV0009", "ID_STRING": "POPUP_TXT", "TEXT": "\"Здесь был рудник... Здесь полно кристаллов маны! В нашем походе против Крепости Умеренности они будут очень кстати!\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S217SC0000", "ID_OBJECT": "S217UN002e", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S217SC0000", "ID_OBJECT": "S217UN002f", "ID_STRING": "NAME_TXT", "TEXT": "Гоблин", "SEQ_NUM": 0},
-    {"NO_SCEN": "S217SC0000", "ID_OBJECT": "S217UN0032", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S217SC0000", "ID_OBJECT": "S217UN0034", "ID_STRING": "NAME_TXT", "TEXT": "Гоблин", "SEQ_NUM": 0},
-    {"NO_SCEN": "S217SC0000", "ID_OBJECT": "S217UN0037", "ID_STRING": "NAME_TXT", "TEXT": "Волк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S217SC0000", "ID_OBJECT": "S217UN0038", "ID_STRING": "NAME_TXT", "TEXT": "Волк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S217SC0000", "ID_OBJECT": "S217UN003a", "ID_STRING": "NAME_TXT", "TEXT": "Волк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S217SC0000", "ID_OBJECT": "S217UN0042", "ID_STRING": "NAME_TXT", "TEXT": "Вождь орков", "SEQ_NUM": 0},
-    {"NO_SCEN": "S217SC0000", "ID_OBJECT": "S217UN0045", "ID_STRING": "NAME_TXT", "TEXT": "Волк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S217SC0000", "ID_OBJECT": "S217UN0047", "ID_STRING": "NAME_TXT", "TEXT": "Волк-призрак", "SEQ_NUM": 0},
-    {"NO_SCEN": "S217SC0000", "ID_OBJECT": "S217UN004b", "ID_STRING": "NAME_TXT", "TEXT": "Людоед", "SEQ_NUM": 0},
-    {"NO_SCEN": "S217SC0000", "ID_OBJECT": "S217UN004d", "ID_STRING": "NAME_TXT", "TEXT": "Тролль", "SEQ_NUM": 0},
-    {"NO_SCEN": "S217SC0000", "ID_OBJECT": "S217UN0050", "ID_STRING": "NAME_TXT", "TEXT": "Последователь культа", "SEQ_NUM": 0},
-    {"NO_SCEN": "S217SC0000", "ID_OBJECT": "S217UN0053", "ID_STRING": "NAME_TXT", "TEXT": "Берсерк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S217SC0000", "ID_OBJECT": "S217UN0055", "ID_STRING": "NAME_TXT", "TEXT": "Демонолог", "SEQ_NUM": 0},
-    {"NO_SCEN": "S217SC0000", "ID_OBJECT": "S217UN005b", "ID_STRING": "NAME_TXT", "TEXT": "Зеура", "SEQ_NUM": 0},
-    {"NO_SCEN": "S217SC0000", "ID_OBJECT": "S217UN005e", "ID_STRING": "NAME_TXT", "TEXT": "Человек-ящер", "SEQ_NUM": 0},
-    {"NO_SCEN": "S217SC0000", "ID_OBJECT": "S217UN0060", "ID_STRING": "NAME_TXT", "TEXT": "Человек-ящер", "SEQ_NUM": 0},
-    {"NO_SCEN": "S217SC0000", "ID_OBJECT": "S217UN0062", "ID_STRING": "NAME_TXT", "TEXT": "Человек-ящер", "SEQ_NUM": 0},
-    {"NO_SCEN": "S217SC0000", "ID_OBJECT": "S217UN0065", "ID_STRING": "NAME_TXT", "TEXT": "Аурангзеб", "SEQ_NUM": 0},
-    {"NO_SCEN": "S217SC0000", "ID_OBJECT": "S217UN0068", "ID_STRING": "NAME_TXT", "TEXT": "Призрак", "SEQ_NUM": 0},
-    {"NO_SCEN": "S217SC0000", "ID_OBJECT": "S217UN006b", "ID_STRING": "NAME_TXT", "TEXT": "Дракон рока", "SEQ_NUM": 0},
-    {"NO_SCEN": "S217SC0000", "ID_OBJECT": "S217UN006c", "ID_STRING": "NAME_TXT", "TEXT": "Оборотень", "SEQ_NUM": 0},
-    {"NO_SCEN": "S217SC0000", "ID_OBJECT": "S217UN006e", "ID_STRING": "NAME_TXT", "TEXT": "Оборотень", "SEQ_NUM": 0},
-    {"NO_SCEN": "S217SC0000", "ID_OBJECT": "S217UN0071", "ID_STRING": "NAME_TXT", "TEXT": "Зитар", "SEQ_NUM": 0},
-    {"NO_SCEN": "S217SC0000", "ID_OBJECT": "S217UN0075", "ID_STRING": "NAME_TXT", "TEXT": "Гигантский черный паук", "SEQ_NUM": 0},
-    {"NO_SCEN": "S217SC0000", "ID_OBJECT": "S217UN0076", "ID_STRING": "NAME_TXT", "TEXT": "Отшельник", "SEQ_NUM": 0},
-    {"NO_SCEN": "S217SC0000", "ID_OBJECT": "S217UN0077", "ID_STRING": "NAME_TXT", "TEXT": "Отшельник", "SEQ_NUM": 0},
-    {"NO_SCEN": "S217SC0000", "ID_OBJECT": "S217UN0078", "ID_STRING": "NAME_TXT", "TEXT": "Отшельник", "SEQ_NUM": 0},
-    {"NO_SCEN": "S217SC0000", "ID_OBJECT": "S217UN007e", "ID_STRING": "NAME_TXT", "TEXT": "Атаульф", "SEQ_NUM": 0},
-    {"NO_SCEN": "S217SC0000", "ID_OBJECT": "S217FT0001", "ID_STRING": "NAME_TXT", "TEXT": "Меллал", "SEQ_NUM": 0},
-    {"NO_SCEN": "S217SC0000", "ID_OBJECT": "S217FT0002", "ID_STRING": "NAME_TXT", "TEXT": "Беллисбрин", "SEQ_NUM": 0},
-    {"NO_SCEN": "S217SC0000", "ID_OBJECT": "S217FT0003", "ID_STRING": "NAME_TXT", "TEXT": "Скорлус", "SEQ_NUM": 0},
-    {"NO_SCEN": "S217SC0000", "ID_OBJECT": "S217FT0004", "ID_STRING": "NAME_TXT", "TEXT": "Экемпеоа", "SEQ_NUM": 0},
-    {"NO_SCEN": "S217SC0000", "ID_OBJECT": "S217FT0005", "ID_STRING": "NAME_TXT", "TEXT": "Сирит", "SEQ_NUM": 0},
-    {"NO_SCEN": "S217SC0000", "ID_OBJECT": "S217FT0006", "ID_STRING": "NAME_TXT", "TEXT": "Томгран", "SEQ_NUM": 0},
-    {"NO_SCEN": "S217SC0000", "ID_OBJECT": "S217RU0000", "ID_STRING": "TITLE", "TEXT": "Ордогг", "SEQ_NUM": 0},
-    {"NO_SCEN": "S217SC0000", "ID_OBJECT": "S217RU0001", "ID_STRING": "TITLE", "TEXT": "Торчил", "SEQ_NUM": 0},
-    {"NO_SCEN": "S217SC0000", "ID_OBJECT": "S217RU0002", "ID_STRING": "TITLE", "TEXT": "Умваст", "SEQ_NUM": 0},
-    {"NO_SCEN": "S217SC0000", "ID_OBJECT": "S217RU0003", "ID_STRING": "TITLE", "TEXT": "Хелигром", "SEQ_NUM": 0},
-    {"NO_SCEN": "S217SC0000", "ID_OBJECT": "S217RU0004", "ID_STRING": "TITLE", "TEXT": "Черный храм", "SEQ_NUM": 0},
-    {"NO_SCEN": "S217SC0000", "ID_OBJECT": "S217LO0000", "ID_STRING": "NAME_TXT", "TEXT": "Поле Жизни", "SEQ_NUM": 0},
-    {"NO_SCEN": "S217SC0000", "ID_OBJECT": "S217LO0001", "ID_STRING": "NAME_TXT", "TEXT": "Роща", "SEQ_NUM": 0},
-    {"NO_SCEN": "S217SC0000", "ID_OBJECT": "S217LO0002", "ID_STRING": "NAME_TXT", "TEXT": "Поле Смеси", "SEQ_NUM": 0}
+    {
+      "NO_SCEN": "S217SC0000",
+      "ID_OBJECT": "S217MM0000",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Гора",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S217SC0000",
+      "ID_OBJECT": "S217MM0001",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Гора",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S217SC0000",
+      "ID_OBJECT": "S217MM0002",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Гора",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S217SC0000",
+      "ID_OBJECT": "S217MM0003",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Ельфійський дім",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S217SC0000",
+      "ID_OBJECT": "S217MM0004",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Ельфійський дім",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S217SC0000",
+      "ID_OBJECT": "S217MM0005",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Житло Імперії",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S217SC0000",
+      "ID_OBJECT": "S217MM0006",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Житло Імперії",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S217SC0000",
+      "ID_OBJECT": "S217MM0007",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Житло Імперії",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S217SC0000",
+      "ID_OBJECT": "S217MM0008",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Житло",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S217SC0000",
+      "ID_OBJECT": "S217MM0009",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Житло",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S217SC0000",
+      "ID_OBJECT": "S217MM000a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральне житло",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S217SC0000",
+      "ID_OBJECT": "S217MM000b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральне житло",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S217SC0000",
+      "ID_OBJECT": "S217MM000c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральне житло",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S217SC0000",
+      "ID_OBJECT": "S217MM000d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральне житло",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S217SC0000",
+      "ID_OBJECT": "S217MM000e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральне житло",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S217SC0000",
+      "ID_OBJECT": "S217MM000f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральне житло",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S217SC0000",
+      "ID_OBJECT": "S217MM0010",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральне житло",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S217SC0000",
+      "ID_OBJECT": "S217MM0011",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральне житло",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S217SC0000",
+      "ID_OBJECT": "S217MM0012",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Нейтральне житло",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S217SC0000",
+      "ID_OBJECT": "S217MM0013",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Гора",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S217SC0000",
+      "ID_OBJECT": "S217SI0000",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Шанкрай",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S217SC0000",
+      "ID_OBJECT": "S217SI0000",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Хочеш втілити свою ману у форму, так? Так, ми можемо тебе навчити.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S217SC0000",
+      "ID_OBJECT": "S217SI0001",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Перехрестя",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S217SC0000",
+      "ID_OBJECT": "S217SI0001",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Мені байдуже, з якої ти армії, аби твої гроші були справжні.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S217SC0000",
+      "ID_OBJECT": "S217PL0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Нейтрали",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S217SC0000",
+      "ID_OBJECT": "S217PL0000",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Немає опису раси",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S217SC0000",
+      "ID_OBJECT": "S217PL0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Торн",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S217SC0000",
+      "ID_OBJECT": "S217PL0002",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Ветеран боротьби за повернення слави ельфів; ніхто не входить до лісу без його відома.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S217SC0000",
+      "ID_OBJECT": "S217PL0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Урон",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S217SC0000",
+      "ID_OBJECT": "S217PL0003",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "У молодості цей могутній володар вистояв проти армії пекла і самотужки переміг її, запечатавши браму, з якої вона виходила. Після цього він став правителем свого королівства.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S217SC0000",
+      "ID_OBJECT": "S217UN0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Береґрас",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S217SC0000",
+      "ID_OBJECT": "S217UN0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Годфруа",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S217SC0000",
+      "ID_OBJECT": "S217UN000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Йона'ат",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S217SC0000",
+      "ID_OBJECT": "S217UN000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Кера'аніл",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S217SC0000",
+      "ID_OBJECT": "S217UN000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ісуель",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S217SC0000",
+      "ID_OBJECT": "S217UN000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Алікс",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S217SC0000",
+      "ID_OBJECT": "S217EV0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ельфи — день 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S217SC0000",
+      "ID_OBJECT": "S217EV0000",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Вартовий \n\"Ми мусимо захопити в цих землях усе, що зможемо, раніше за людей. Від нас залежить воєнна справа!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S217SC0000",
+      "ID_OBJECT": "S217EV0000",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Мисливець \n\"Якщо прислухатися, можна почути їхні зарозумілі вигуки! Їхні ватажки готують їх до протистояння з нами.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S217SC0000",
+      "ID_OBJECT": "S217EV0000",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Вартовий \n\"Нехай. Галлеан запевнив нас у перемозі.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S217SC0000",
+      "ID_OBJECT": "S217EV0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Імперія — день 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S217SC0000",
+      "ID_OBJECT": "S217EV0001",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Паладин \n\"Король Емрі попередив нас про напад на Павутину Фардейла. Ельфи мають намір пройти тут і забрати всі наші ресурси!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S217SC0000",
+      "ID_OBJECT": "S217EV0001",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Святий месник \n\"Вони надто самовпевнені! Як цей лісовий звір може сподіватися встояти проти імперської армії?\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S217SC0000",
+      "ID_OBJECT": "S217EV0001",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Паладин \n\"Вони вже довели свою силу. Їх щось веде й об'єднує їхні племена. Нам треба захопити все, що зможемо, в цій місцині раніше, ніж вони дістануться сюди.\"",
+      "SEQ_NUM": 2
+    },
+    {
+      "NO_SCEN": "S217SC0000",
+      "ID_OBJECT": "S217EV0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Перемога ельфів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S217SC0000",
+      "ID_OBJECT": "S217EV0002",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Вартовий \n\"Чудова робота! Ми закріпилися в Павутині Фардейла. Людям нічого не лишиться, як відступити з порожніми руками до свого короля!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S217SC0000",
+      "ID_OBJECT": "S217EV0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Перемога Імперії",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S217SC0000",
+      "ID_OBJECT": "S217EV0003",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Паладин \n\"Ми відкинули ельфів! Без контролю над Павутиною їхня армія впаде ще до того, як дістанеться Темперансу! Король Емрі буде в захваті!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S217SC0000",
+      "ID_OBJECT": "S217EV0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Імперія — Життя",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S217SC0000",
+      "ID_OBJECT": "S217EV0004",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "\"Тут безліч мани життя. Це чудова знахідка для наших магів!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S217SC0000",
+      "ID_OBJECT": "S217EV0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Імперія — Гай",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S217SC0000",
+      "ID_OBJECT": "S217EV0005",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "\"Ельфійська мана. Навряд чи дуже корисна нашим магам, але все одно варто її забрати. Якщо ельфи захоплять її, їхня сила страшенно зросте.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S217SC0000",
+      "ID_OBJECT": "S217EV0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Імперія — Суміш",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S217SC0000",
+      "ID_OBJECT": "S217EV0006",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "\"У цій місцині цілий скарб мани! Ми мусимо захопити її швидко. Повідомте Емрі!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S217SC0000",
+      "ID_OBJECT": "S217EV0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ельфи — Гай",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S217SC0000",
+      "ID_OBJECT": "S217EV0007",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "\"О Галлеане! Погляньте, скільки тут мани! Іллюміель мала рацію, пославши нас сюди — сама ця ділянка могла б живити цілу армію!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S217SC0000",
+      "ID_OBJECT": "S217EV0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ельфи — Життя",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S217SC0000",
+      "ID_OBJECT": "S217EV0008",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "\"Тут удосталь мани життя! Не можна, щоб вона дісталася людям. Швидко, заберіть її собі!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S217SC0000",
+      "ID_OBJECT": "S217EV0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ельфи — Суміш",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S217SC0000",
+      "ID_OBJECT": "S217EV0009",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "\"Тут, мабуть, була копальня... Я бачу багато різних кристалів мани! Вони знадобляться нам для походу на Темперанс!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S217SC0000",
+      "ID_OBJECT": "S217UN002e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S217SC0000",
+      "ID_OBJECT": "S217UN002f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гоблін",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S217SC0000",
+      "ID_OBJECT": "S217UN0032",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S217SC0000",
+      "ID_OBJECT": "S217UN0034",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гоблін",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S217SC0000",
+      "ID_OBJECT": "S217UN0037",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Вовк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S217SC0000",
+      "ID_OBJECT": "S217UN0038",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Вовк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S217SC0000",
+      "ID_OBJECT": "S217UN003a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Вовк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S217SC0000",
+      "ID_OBJECT": "S217UN0042",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Чемпіон орків",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S217SC0000",
+      "ID_OBJECT": "S217UN0045",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Вовк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S217SC0000",
+      "ID_OBJECT": "S217UN0047",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Дух-вовк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S217SC0000",
+      "ID_OBJECT": "S217UN004b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Огр",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S217SC0000",
+      "ID_OBJECT": "S217UN004d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Троль",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S217SC0000",
+      "ID_OBJECT": "S217UN0050",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Культист",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S217SC0000",
+      "ID_OBJECT": "S217UN0053",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Берсерк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S217SC0000",
+      "ID_OBJECT": "S217UN0055",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Демонолог",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S217SC0000",
+      "ID_OBJECT": "S217UN005b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Зехура",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S217SC0000",
+      "ID_OBJECT": "S217UN005e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ящір",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S217SC0000",
+      "ID_OBJECT": "S217UN0060",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ящір",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S217SC0000",
+      "ID_OBJECT": "S217UN0062",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ящір",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S217SC0000",
+      "ID_OBJECT": "S217UN0065",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Аурангзеб",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S217SC0000",
+      "ID_OBJECT": "S217UN0068",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Примара",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S217SC0000",
+      "ID_OBJECT": "S217UN006b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Дракон погибелі",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S217SC0000",
+      "ID_OBJECT": "S217UN006c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Вовкулака",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S217SC0000",
+      "ID_OBJECT": "S217UN006e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Вовкулака",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S217SC0000",
+      "ID_OBJECT": "S217UN0071",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Зітаар",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S217SC0000",
+      "ID_OBJECT": "S217UN0075",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гігантський чорний павук",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S217SC0000",
+      "ID_OBJECT": "S217UN0076",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Відлюдник",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S217SC0000",
+      "ID_OBJECT": "S217UN0077",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Відлюдник",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S217SC0000",
+      "ID_OBJECT": "S217UN0078",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Відлюдник",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S217SC0000",
+      "ID_OBJECT": "S217UN007e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Атаульф",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S217SC0000",
+      "ID_OBJECT": "S217FT0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Меллал",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S217SC0000",
+      "ID_OBJECT": "S217FT0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Беллісбрін",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S217SC0000",
+      "ID_OBJECT": "S217FT0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Скорлус",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S217SC0000",
+      "ID_OBJECT": "S217FT0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Екемпела",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S217SC0000",
+      "ID_OBJECT": "S217FT0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Кіріт",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S217SC0000",
+      "ID_OBJECT": "S217FT0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Томгран",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S217SC0000",
+      "ID_OBJECT": "S217RU0000",
+      "ID_STRING": "TITLE",
+      "TEXT": "Ордогг",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S217SC0000",
+      "ID_OBJECT": "S217RU0001",
+      "ID_STRING": "TITLE",
+      "TEXT": "Торчіл",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S217SC0000",
+      "ID_OBJECT": "S217RU0002",
+      "ID_STRING": "TITLE",
+      "TEXT": "Умвустт",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S217SC0000",
+      "ID_OBJECT": "S217RU0003",
+      "ID_STRING": "TITLE",
+      "TEXT": "Гелігром",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S217SC0000",
+      "ID_OBJECT": "S217RU0004",
+      "ID_STRING": "TITLE",
+      "TEXT": "Чорний храм",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S217SC0000",
+      "ID_OBJECT": "S217LO0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Поле Життя",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S217SC0000",
+      "ID_OBJECT": "S217LO0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Поле Гаю",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S217SC0000",
+      "ID_OBJECT": "S217LO0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Поле Суміші",
+      "SEQ_NUM": 0
+    }
   ]
 }

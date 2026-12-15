@@ -1,149 +1,1013 @@
 {
   "formatVersion": 1,
   "rows": [
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221MM0000", "ID_STRING": "DESC_TXT", "TEXT": "Гора", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221MM0001", "ID_STRING": "DESC_TXT", "TEXT": "Гора", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221MM0002", "ID_STRING": "DESC_TXT", "TEXT": "Вулкан", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221MM0003", "ID_STRING": "DESC_TXT", "TEXT": "Разлом с лавой", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221MM0005", "ID_STRING": "DESC_TXT", "TEXT": "Гора", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221MM0006", "ID_STRING": "DESC_TXT", "TEXT": "Плато ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221MM0007", "ID_STRING": "DESC_TXT", "TEXT": "Плато ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221MM0008", "ID_STRING": "DESC_TXT", "TEXT": "Плато ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221MM000a", "ID_STRING": "DESC_TXT", "TEXT": "Плато ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221MM000b", "ID_STRING": "DESC_TXT", "TEXT": "Плато ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221MM000c", "ID_STRING": "DESC_TXT", "TEXT": "Обрыв", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221MM000d", "ID_STRING": "DESC_TXT", "TEXT": "Плато ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221MM000e", "ID_STRING": "DESC_TXT", "TEXT": "Гора", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221MM000f", "ID_STRING": "DESC_TXT", "TEXT": "Обрыв", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221MM0010", "ID_STRING": "DESC_TXT", "TEXT": "Плато ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221MM0011", "ID_STRING": "DESC_TXT", "TEXT": "Гора", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221MM0012", "ID_STRING": "DESC_TXT", "TEXT": "Гора", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221MM0013", "ID_STRING": "DESC_TXT", "TEXT": "Город эльфов", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221MM0014", "ID_STRING": "DESC_TXT", "TEXT": "Город эльфов", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221MM0015", "ID_STRING": "DESC_TXT", "TEXT": "Город эльфов", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221MM0016", "ID_STRING": "DESC_TXT", "TEXT": "Город эльфов", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221MM0017", "ID_STRING": "DESC_TXT", "TEXT": "Сильный магический источник", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221MM0018", "ID_STRING": "DESC_TXT", "TEXT": "Обелиск", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221MM0019", "ID_STRING": "DESC_TXT", "TEXT": "Обелиск", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221MM001a", "ID_STRING": "DESC_TXT", "TEXT": "Обелиск", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221SI0000", "ID_STRING": "TXT_TITLE", "TEXT": "Лагерь Форцесуса", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221SI0000", "ID_STRING": "TXT_DESC", "TEXT": "Эй, парни! Вам нужно обучение?", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221SI0001", "ID_STRING": "TXT_TITLE", "TEXT": "Лавка Иггара", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221SI0001", "ID_STRING": "TXT_DESC", "TEXT": "Я продаю все... За деньги.", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221PL0000", "ID_STRING": "NAME_TXT", "TEXT": "Нейтралы", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221PL0000", "ID_STRING": "DESC_TXT", "TEXT": "Нет описания расы", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221PL0001", "ID_STRING": "NAME_TXT", "TEXT": "Хуун'ре", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221PL0001", "ID_STRING": "DESC_TXT", "TEXT": "В свое время он был самым могущественным из всех адептов темного искусства, пока инквизитор Воргель не убил его, положив конец засилью ужаса в его землях. Теперь он восстал из мертвых и стремится подчинить своей воле всех смертных.", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221PL0002", "ID_STRING": "NAME_TXT", "TEXT": "Торн", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221PL0002", "ID_STRING": "DESC_TXT", "TEXT": "Этот опытный боец давно сражается за честь эльфов, никому не войти в лес без его ведома.", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221UN0001", "ID_STRING": "NAME_TXT", "TEXT": "Отера", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221UN0003", "ID_STRING": "NAME_TXT", "TEXT": "Исниль", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221UN0023", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221EV0001", "ID_STRING": "NAME_TXT", "TEXT": "Win_Undead ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221UN0024", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221EV0002", "ID_STRING": "NAME_TXT", "TEXT": "Победа_Эльфы", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221UN0025", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221EV0003", "ID_STRING": "NAME_TXT", "TEXT": "Исцеление нежити ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221UN0027", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221EV0004", "ID_STRING": "NAME_TXT", "TEXT": "Исцеление эльфов", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221EV0005", "ID_STRING": "NAME_TXT", "TEXT": "Cultist Spawning ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221EV0006", "ID_STRING": "NAME_TXT", "TEXT": "Cultist Spawn Enabled ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221UN002a", "ID_STRING": "NAME_TXT", "TEXT": "Демон", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221EV0007", "ID_STRING": "NAME_TXT", "TEXT": "Legion Spawn ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221EV0008", "ID_STRING": "NAME_TXT", "TEXT": "Legion Spawn Enabled ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221UN002c", "ID_STRING": "NAME_TXT", "TEXT": "Кахуэль", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221EV0009", "ID_STRING": "NAME_TXT", "TEXT": "Elves_Spawn", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221EV000a", "ID_STRING": "NAME_TXT", "TEXT": "Elves Enabled ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221UN002e", "ID_STRING": "NAME_TXT", "TEXT": "Последователь культа", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221EV000b", "ID_STRING": "NAME_TXT", "TEXT": "Orc Spawn ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221EV000c", "ID_STRING": "NAME_TXT", "TEXT": "Orc Spawn ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221EV000d", "ID_STRING": "NAME_TXT", "TEXT": "Исцелить всех ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221UN0030", "ID_STRING": "NAME_TXT", "TEXT": "Последователь культа", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221EV000e", "ID_STRING": "NAME_TXT", "TEXT": "Исцелить всех 2 ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221EV000f", "ID_STRING": "NAME_TXT", "TEXT": "Barbarian Head Start", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221UN0032", "ID_STRING": "NAME_TXT", "TEXT": "Последователь культа", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221EV0010", "ID_STRING": "NAME_TXT", "TEXT": "Barbarian Enabled ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221EV0010", "ID_STRING": "POPUP_TXT", "TEXT": "Шаманка \n\"Этот грабеж вам не сойдет с рук! Вы не остановите варваров!\" \n", "SEQ_NUM": 1},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221EV0011", "ID_STRING": "NAME_TXT", "TEXT": "Elves Day 1 ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221EV0011", "ID_STRING": "POPUP_TXT", "TEXT": "Архонт\n\"Эльфы Грострома должны присоединиться к Союзу. Но боюсь, что пока они нам не доверяют. Единственный способ вернуть им веру - раз и навсегда покончить с этой войной. Мы должны найти священный артефакт и вернуть его в магический источник!\"\n", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221UN0034", "ID_STRING": "NAME_TXT", "TEXT": "Последователь культа", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221EV0012", "ID_STRING": "NAME_TXT", "TEXT": "Elf Threaten ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221EV0012", "ID_STRING": "POPUP_TXT", "TEXT": "Смерть \n\"Жалкие эльфишки! Вы уже позабыли, сколько мы вам причинили боли и невзгод! Потомки Галлеана снова будут страдать! По всему миру мы тысячелетиями мучили ваш обреченный народец; ваш Союз ждет та же участь!\" \n", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221EV0013", "ID_STRING": "NAME_TXT", "TEXT": "Demon Is Coming ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221EV0013", "ID_STRING": "POPUP_TXT", "TEXT": "Демон \n\"Бесценный Священный артефакт! Я должен им завладеть! Гростром сгорит в огне! В битву за артефакт вступает новая могучая сила!\" \n \n", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221UN0036", "ID_STRING": "NAME_TXT", "TEXT": "Последователь культа", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221EV0014", "ID_STRING": "NAME_TXT", "TEXT": "Undead Day 1 ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221EV0014", "ID_STRING": "POPUP_TXT", "TEXT": "Рыцарь смерти \n\"Священный Артефакт должен принадлежать нам! Мы найдем его, сами отнесем его к источнику, и его сила будет служить нам! Если встретишь эльфов - заставь их страдать! Этот жалкий Союз должен прекратить свое существование!\" \n", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221EV0015", "ID_STRING": "NAME_TXT", "TEXT": "Undead Threat ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221EV0015", "ID_STRING": "POPUP_TXT", "TEXT": "Архонт  \n\"Эльфийский союз сотрет тебя с лица земли, дьявольское порождение! Мы не забыли, сколько зла Орды нежити причинили нашим соплеменникам! Сила Галлеана сокрушит Орды нежити и Мортис!\" \n \n", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221UN0038", "ID_STRING": "NAME_TXT", "TEXT": "Последователь культа", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221EV0016", "ID_STRING": "NAME_TXT", "TEXT": "Undead Исцеление Message ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221EV0016", "ID_STRING": "POPUP_TXT", "TEXT": "\"Магия источника, похоже, вышла из-под контроля. Наши раненые в этой зоне будут исцелены! Можно не добивать их. Теперь надо разыскать остальные магические области! Найдем же артефакт, и во имя Орд эта земля станет нашей! \"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221EV0017", "ID_STRING": "NAME_TXT", "TEXT": "Elves Исцеление Message ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221EV0017", "ID_STRING": "POPUP_TXT", "TEXT": "\"Похоже, это действие магического источника. Эти земли просто наполнены магией. Его целебная сила исцелит наших раненых бойцов. Нам следует разумно использовать ее. Смотрите по сторонам. Наверняка здесь есть еще такие же места. Союз победит!\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221EV0018", "ID_STRING": "NAME_TXT", "TEXT": "Legions Message ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221EV0018", "ID_STRING": "POPUP_TXT", "TEXT": "Герцог \n\"С нами бесполезно сражаться! Нас ничто не остановит! Артефакт будет нашим, и мы будем оживлять мертвецов и управлять ими!\" \n", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221UN003c", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221EV0019", "ID_STRING": "NAME_TXT", "TEXT": "Citymessage Grysborg", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221EV0019", "ID_STRING": "POPUP_TXT", "TEXT": "Адепт \n\"Варвары никогда не позволят вам скрыться с артефактом! Они догонят и убьют вас!\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221EV001a", "ID_STRING": "NAME_TXT", "TEXT": "city message Asmara ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221EV001a", "ID_STRING": "POPUP_TXT", "TEXT": "Орк \n\"Месть! Орки не сложат оружие!\" \n", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221UN003e", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221EV001b", "ID_STRING": "NAME_TXT", "TEXT": "city message+grystrent ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221EV001b", "ID_STRING": "POPUP_TXT", "TEXT": "\"Варвары держат артефакт в северной башне! Мы должны как можно скорее добраться туда!\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221UN0040", "ID_STRING": "NAME_TXT", "TEXT": "Торн", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221EV001d", "ID_STRING": "NAME_TXT", "TEXT": "Shaman_Undead ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221EV001d", "ID_STRING": "POPUP_TXT", "TEXT": "\"Священнный артефакт принадлежит мне! Скорее к магическому источнику!\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221UN0042", "ID_STRING": "NAME_TXT", "TEXT": "Силен", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221EV001f", "ID_STRING": "NAME_TXT", "TEXT": "Орки жаждут заполучить артефакт", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221EV0020", "ID_STRING": "NAME_TXT", "TEXT": "Orc_Artifact ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221EV0020", "ID_STRING": "POPUP_TXT", "TEXT": "Орк \n\"Орки хотят блестяшку!\" \n", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221UN0045", "ID_STRING": "NAME_TXT", "TEXT": "Лемвер", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221UN0046", "ID_STRING": "NAME_TXT", "TEXT": "Эла'ах", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221UN0049", "ID_STRING": "NAME_TXT", "TEXT": "Аэллос", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221UN004a", "ID_STRING": "NAME_TXT", "TEXT": "Йона'ас", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221UN004e", "ID_STRING": "NAME_TXT", "TEXT": "Линдаллос", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221UN0050", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221UN0051", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221UN005a", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221UN005b", "ID_STRING": "NAME_TXT", "TEXT": "Лесной эльф", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221UN0060", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221UN0061", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221UN0062", "ID_STRING": "NAME_TXT", "TEXT": "Вождь орков", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221UN0068", "ID_STRING": "NAME_TXT", "TEXT": "Людоед", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221UN006a", "ID_STRING": "NAME_TXT", "TEXT": "Людоед", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221UN006b", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221UN0070", "ID_STRING": "NAME_TXT", "TEXT": "Гоблин", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221FT0000", "ID_STRING": "NAME_TXT", "TEXT": "Восточный замок", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221FT0001", "ID_STRING": "NAME_TXT", "TEXT": "Замок Иша", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221FT0002", "ID_STRING": "NAME_TXT", "TEXT": "Гристрент", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221FT0003", "ID_STRING": "NAME_TXT", "TEXT": "Гризбург", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221FT0004", "ID_STRING": "NAME_TXT", "TEXT": "Асмара", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221TM0000", "ID_STRING": "NAME_TXT", "TEXT": "Последователь культа", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221TM0001", "ID_STRING": "NAME_TXT", "TEXT": "Баалу", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221TM0002", "ID_STRING": "NAME_TXT", "TEXT": "Кентавр-копейщик", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221TM0003", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221TM0004", "ID_STRING": "NAME_TXT", "TEXT": "Ловчий", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221RU0000", "ID_STRING": "TITLE", "TEXT": "Башни Шаманов", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221RU0001", "ID_STRING": "TITLE", "TEXT": "Руины орков", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221RU0002", "ID_STRING": "TITLE", "TEXT": "Руины адептов", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221RU0003", "ID_STRING": "TITLE", "TEXT": "Тюрьма варваров", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221RU0004", "ID_STRING": "TITLE", "TEXT": "Башня Старейшин гоблинов", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221RU0005", "ID_STRING": "TITLE", "TEXT": "Орсенстрат", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221RU0006", "ID_STRING": "TITLE", "TEXT": "Развалины Ригеля", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221RU0007", "ID_STRING": "TITLE", "TEXT": "Бурстром", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221RU0008", "ID_STRING": "TITLE", "TEXT": "Северные степные руины", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221SR000b", "ID_STRING": "NAME_TXT", "TEXT": "Легионы Проклятых", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221SR000c", "ID_STRING": "NAME_TXT", "TEXT": "Эльфы Грострома", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221LO0000", "ID_STRING": "NAME_TXT", "TEXT": "Well_object", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221LO0001", "ID_STRING": "NAME_TXT", "TEXT": "Cultist Spawn", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221LO0002", "ID_STRING": "NAME_TXT", "TEXT": "Undead_Исцеление", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221LO0003", "ID_STRING": "NAME_TXT", "TEXT": "Исцеление эльфов", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221LO0004", "ID_STRING": "NAME_TXT", "TEXT": "Elves_spawn", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221LO0005", "ID_STRING": "NAME_TXT", "TEXT": "Orc Spawn ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221LO0006", "ID_STRING": "NAME_TXT", "TEXT": "Исцелить всех", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221LO0007", "ID_STRING": "NAME_TXT", "TEXT": "Исцелить всех 2 ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221LO0008", "ID_STRING": "NAME_TXT", "TEXT": "Варвары атакуют", "SEQ_NUM": 0},
-    {"NO_SCEN": "S221SC0000", "ID_OBJECT": "S221LO0009", "ID_STRING": "NAME_TXT", "TEXT": "Демон приближается ", "SEQ_NUM": 0}
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221MM0000",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Гора",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221MM0001",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Гора",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221MM0002",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Вулкан",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221MM0003",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Лавова яма",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221MM0005",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Гора",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221MM0006",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Плато",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221MM0007",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Плато",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221MM0008",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Плато",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221MM000a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Плато",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221MM000b",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Плато",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221MM000c",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Обвал",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221MM000d",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Плато",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221MM000e",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Гора",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221MM000f",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Обвал",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221MM0010",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Плато",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221MM0011",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Гора",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221MM0012",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Гора",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221MM0013",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Ельфійське місто",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221MM0014",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Ельфійське місто",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221MM0015",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Ельфійське місто",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221MM0016",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Ельфійське місто",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221MM0017",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Сильне магічне джерело",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221MM0018",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Обеліск",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221MM0019",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Обеліск",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221MM001a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Обеліск",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221SI0000",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Табір Форцекуса",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221SI0000",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Гей, хлопці! Потрібне тренування?",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221SI0001",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Крамниця Іґґара",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221SI0001",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Я продаю все... за відповідну ціну.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221PL0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Нейтрали",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221PL0000",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Немає опису раси",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221PL0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Хуун'ре",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221PL0001",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Відомий за своїх часів як наймогутніший з усіх адептів чорного мистецтва, цей володар був убитий інквізитором Воргелем, який поклав край його царству жаху. Тепер він воскрес як нежить із наміром підкорити кожного смертного своїй волі.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221PL0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Торн",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221PL0002",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Ветеран боротьби за повернення слави ельфів; ніхто не входить до лісу без його відома.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221UN0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Отера",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221UN0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Існілл",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221UN0023",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221EV0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Перемога_Нежиті ",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221UN0024",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221EV0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Перемога_Ельфів ",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221UN0025",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221EV0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Зцілення нежиті ",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221UN0027",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221EV0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Зцілення ельфів ",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221EV0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Поява культистів ",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221EV0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Появу культистів увімкнено ",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221UN002a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Демон",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221EV0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Поява Легіонів ",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221EV0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Появу Легіонів увімкнено ",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221UN002c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Кахуель",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221EV0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Поява_ельфів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221EV000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ельфів увімкнено ",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221UN002e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Культист",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221EV000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Поява орків ",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221EV000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Поява орків ",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221EV000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Зцілити всіх ",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221UN0030",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Культист",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221EV000e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Зцілити всіх 2 ",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221EV000f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Фора варварів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221UN0032",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Культист",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221EV0010",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Варварів увімкнено ",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221EV0010",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Шаманка \n\"Цей грабіж не лишиться без відповіді! Прибуде більше варварів!\" \n",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221EV0011",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ельфи, день 1 ",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221EV0011",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ельфійський володар Архонт  \n\"Ельфи Гристрома мають приєднатися до Альянсу. Боюся, вони нам не довіряють. Єдиний спосіб схилити їх на наш бік — покінчити з цією битвою раз і назавжди. Ми мусимо знайти священний артефакт і повернути його до магічного джерела!\"  \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221UN0034",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Культист",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221EV0012",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Погроза ельфів ",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221EV0012",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Смерть \n\"Малі ельфи! Невже ви забули руйнування, яке ми принесли вашому роду! Діти Галлеана знову страждатимуть! Від краю до краю ми катували малих ельфів, і цей Альянс не стане винятком!\" \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221EV0013",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Демон наближається ",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221EV0013",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Демон \n\"Дорогоцінний Священний артефакт! Цей артефакт буде моїм! Королівство Гристром згорить! У цій війні за артефакт з'явилася нова сила, якої варто боятися!\" \n \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221UN0036",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Культист",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221EV0014",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Нежить, день 1 ",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221EV0014",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Лицар Смерті \n\"Священний артефакт має бути нашим! Ми знайдемо цей артефакт, повернемо його до джерела й заберемо його силу собі! Якщо побачите ельфів — обов'язково змусьте їх страждати. Цей жалюгідний Альянс знову зазнає краху!\" \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221EV0015",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Погроза нежиті ",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221EV0015",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ельфійський володар Архонт \n\"Ельфійський Альянс подбає про твою поразку, мерзенна істото! Ми не забули, як Орди нежиті катували багатьох із нашого роду. Силою Галлеана ми зробимо так, що Мортіс і Орди нежиті будуть переможені!\" \n \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221UN0038",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Культист",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221EV0016",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Повідомлення про зцілення нежиті ",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221EV0016",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "\"Магія джерела, мабуть, вийшла з-під контролю. Ця місцина зцілить наших слабких! Більше не потрібно вбивати слабких. Можливо, є й інші магічні місця, які можна використати! Тепер знайдімо цей артефакт і захопімо цей край в ім'я Орд!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221EV0017",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Повідомлення про зцілення ельфів ",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221EV0017",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "\"Мабуть, це відповідальність магічного джерела. У цьому краї багато магії. Магія цієї місцини зцілить наших знесилених і нужденних. Ми маємо використати її мудро. Будьте напоготові — можуть бути й інші осередки магії. Перемога Альянсу!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221EV0018",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Повідомлення Легіонів ",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221EV0018",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Герцог \n\"Боротися з нами марно! Ми ніколи не зупинимося! Артефакт буде нашим, щоб підіймати й контролювати мертвих!\" \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221UN003c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221EV0019",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Повідомлення міста Грисборг",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221EV0019",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Адепт \n\"Варвари ніколи не дадуть вам піти з артефактом! Вони вистежать вас!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221EV001a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Повідомлення міста Асмара ",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221EV001a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Орк \n\"Помста! Орки битимуться вічно!\" \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221UN003e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221EV001b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "повідомлення міста Гристрент ",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221EV001b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "\"Варвари тримають артефакт у північній вежі! Ми мусимо дістатися туди якнайшвидше!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221UN0040",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Торн",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221EV001d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Шаман_Нежить ",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221EV001d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "\"Священний артефакт мій! До магічного джерела!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221UN0042",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Сіллен",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221EV001f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орки хочуть артефакт ",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221EV0020",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк_Артефакт ",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221EV0020",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Орк \n\"Орки хочуть блискучу річ!\" \n",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221UN0045",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Лемвер",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221UN0046",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ела'ах",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221UN0049",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Еллос",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221UN004a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Йона'ат",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221UN004e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ліндаллос",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221UN0050",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221UN0051",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221UN005a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221UN005b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Лісовий ельф",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221UN0060",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221UN0061",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221UN0062",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Чемпіон орків",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221UN0068",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Огр",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221UN006a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Огр",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221UN006b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221UN0070",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гоблін",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221FT0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Східний замок",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221FT0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Замок Іша",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221FT0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гристрент",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221FT0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Грисборг",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221FT0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Асмара",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221TM0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Культист",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221TM0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Баалу",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221TM0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Кентавр-списник",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221TM0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221TM0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Мисливець на звірів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221RU0000",
+      "ID_STRING": "TITLE",
+      "TEXT": "Вежі шаманів ",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221RU0001",
+      "ID_STRING": "TITLE",
+      "TEXT": "Руїни орків ",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221RU0002",
+      "ID_STRING": "TITLE",
+      "TEXT": "Руїни адепта ",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221RU0003",
+      "ID_STRING": "TITLE",
+      "TEXT": "В'язниця варварів ",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221RU0004",
+      "ID_STRING": "TITLE",
+      "TEXT": "Вежа старійшин гоблінів ",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221RU0005",
+      "ID_STRING": "TITLE",
+      "TEXT": "Орсенстрат",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221RU0006",
+      "ID_STRING": "TITLE",
+      "TEXT": "Руїни Ригеля",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221RU0007",
+      "ID_STRING": "TITLE",
+      "TEXT": "Бурстром",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221RU0008",
+      "ID_STRING": "TITLE",
+      "TEXT": "Руїни Північних степів ",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221SR000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Легіони Проклятих ",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221SR000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ельфи Гристрома ",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221LO0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Об'єкт_джерела",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221LO0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Поява культистів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221LO0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Зцілення_нежиті",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221LO0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Зцілення ельфів ",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221LO0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Поява_ельфів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221LO0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Поява орків ",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221LO0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Зцілити всіх",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221LO0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Зцілити всіх 2 ",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221LO0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Варвари атакують ",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S221SC0000",
+      "ID_OBJECT": "S221LO0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Демон наближається ",
+      "SEQ_NUM": 0
+    }
   ]
 }

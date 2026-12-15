@@ -1,250 +1,1720 @@
 {
   "formatVersion": 1,
   "rows": [
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228UN0176", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228UN0186", "ID_STRING": "NAME_TXT", "TEXT": "Зомби", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228UN018e", "ID_STRING": "NAME_TXT", "TEXT": "Демонолог", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228UN0195", "ID_STRING": "NAME_TXT", "TEXT": "Разбойник", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228UN0199", "ID_STRING": "NAME_TXT", "TEXT": "Зомби", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228UN019c", "ID_STRING": "NAME_TXT", "TEXT": "Разбойник", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228UN019f", "ID_STRING": "NAME_TXT", "TEXT": "Призрак", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228UN01a1", "ID_STRING": "NAME_TXT", "TEXT": "Демон", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228UN01a4", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228UN01a6", "ID_STRING": "NAME_TXT", "TEXT": "Лич", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228UN01b0", "ID_STRING": "NAME_TXT", "TEXT": "Вождь орков", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228UN01b4", "ID_STRING": "NAME_TXT", "TEXT": "Некромант", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228UN01b8", "ID_STRING": "NAME_TXT", "TEXT": "Дракон рока", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228UN01be", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228UN01cb", "ID_STRING": "NAME_TXT", "TEXT": "Людоед", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228UN01ce", "ID_STRING": "NAME_TXT", "TEXT": "Рыцарь-скелет", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228UN01d0", "ID_STRING": "NAME_TXT", "TEXT": "Берсерк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228UN01d5", "ID_STRING": "NAME_TXT", "TEXT": "Берсерк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228UN01da", "ID_STRING": "NAME_TXT", "TEXT": "Лич", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228UN01de", "ID_STRING": "NAME_TXT", "TEXT": "Вождь орков", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228UN01e3", "ID_STRING": "NAME_TXT", "TEXT": "Некромант", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228UN01e6", "ID_STRING": "NAME_TXT", "TEXT": "Зомби", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228UN01ee", "ID_STRING": "NAME_TXT", "TEXT": "Демонолог", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228UN01f2", "ID_STRING": "NAME_TXT", "TEXT": "Вождь орков", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228UN01f8", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228UN01fc", "ID_STRING": "NAME_TXT", "TEXT": "Русалка", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228UN0202", "ID_STRING": "NAME_TXT", "TEXT": "Вампир", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228UN020a", "ID_STRING": "NAME_TXT", "TEXT": "Демон", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228UN020f", "ID_STRING": "NAME_TXT", "TEXT": "Гоблин", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228UN0213", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228UN0216", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228UN021c", "ID_STRING": "NAME_TXT", "TEXT": "Русалка", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228UN0221", "ID_STRING": "NAME_TXT", "TEXT": "Русалка", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228UN022e", "ID_STRING": "NAME_TXT", "TEXT": "Демонолог", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228UN0233", "ID_STRING": "NAME_TXT", "TEXT": "Зомби", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228UN0238", "ID_STRING": "NAME_TXT", "TEXT": "Вождь орков", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228UN023e", "ID_STRING": "NAME_TXT", "TEXT": "Зомби", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228UN0243", "ID_STRING": "NAME_TXT", "TEXT": "Зомби", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228UN0247", "ID_STRING": "NAME_TXT", "TEXT": "Некромант", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228UN024b", "ID_STRING": "NAME_TXT", "TEXT": "Русалка", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228UN0255", "ID_STRING": "NAME_TXT", "TEXT": "Райнон", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228UN025a", "ID_STRING": "NAME_TXT", "TEXT": "Бальдарик", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228UN0264", "ID_STRING": "NAME_TXT", "TEXT": "Гоблин", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228UN0267", "ID_STRING": "NAME_TXT", "TEXT": "Кентавр-копейщик", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228EV0000", "ID_STRING": "NAME_TXT", "TEXT": "Империя - проверка контроля над городами", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228EV0000", "ID_STRING": "POPUP_TXT", "TEXT": "Рыцарь Хамфри\n\"Мы захватили три проклятых города. Поэтому Кадрат лишился большей части своей силы и больше не может магически поддерживать стража. Мы должны нанести удар немедленно, милорд!\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228EV0004", "ID_STRING": "NAME_TXT", "TEXT": "Ролик Империи", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228EV0004", "ID_STRING": "POPUP_TXT", "TEXT": "Рыцарь Хамфри\n\"Со времен Великой войны хаос и опустошение быстро воцарились в королевстве. Воры и зеленокожие бродят по нашим землям, попирая закон.\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228EV0005", "ID_STRING": "NAME_TXT", "TEXT": "Империя, день 5 треуг головоломка 1", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228EV0005", "ID_STRING": "POPUP_TXT", "TEXT": "Советник\n\"Священники храма Апты уверены, что Страж башни получает магическую энергию из магического треугольника. Они говорят, что магический треугольник может быть образован тремя проклятыми городами: Бафомет, Бабалон и Менхаос.\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228EV0006", "ID_STRING": "NAME_TXT", "TEXT": "Империя, день 7 треуг головоломка 2", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228EV0006", "ID_STRING": "POPUP_TXT", "TEXT": "Советник\n\"Только тот, кто контролирует все три стороны треугольника, может изгнать Демона.\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228EV0007", "ID_STRING": "NAME_TXT", "TEXT": "Империя у входа в башню", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228EV0007", "ID_STRING": "POPUP_TXT", "TEXT": "Эльф \n\"К югу отсюда находится вход в башню Кадрата. Будь осторожен, считается, что страж башни обладает могуществом и практически неуязвим.\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228EV000a", "ID_STRING": "NAME_TXT", "TEXT": "Появление демонолога 1", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228EV000a", "ID_STRING": "POPUP_TXT", "TEXT": "Демонологи \n\"Во имя Антаэля, мы предаем тебя огню!\"", "SEQ_NUM": 1},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228EV000b", "ID_STRING": "NAME_TXT", "TEXT": "Появление демонолога 2", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228EV000b", "ID_STRING": "POPUP_TXT", "TEXT": "Демонологи \n\"Ты не можешь сопротивляться воле Антаэля!\"", "SEQ_NUM": 1},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228EV000c", "ID_STRING": "NAME_TXT", "TEXT": "Появление демонолога 3", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228EV000c", "ID_STRING": "POPUP_TXT", "TEXT": "Демонологи \n\"Твои попытки противостоять нам только делают тебя слабей. Ты станешь рабом Антаэля!\"", "SEQ_NUM": 1},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228EV000d", "ID_STRING": "NAME_TXT", "TEXT": "Появление демона 1", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228EV000e", "ID_STRING": "NAME_TXT", "TEXT": "Появление демона 2", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228EV000f", "ID_STRING": "NAME_TXT", "TEXT": "Появление демона 3", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228EV0010", "ID_STRING": "NAME_TXT", "TEXT": "Появление Змея ужаса", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228EV0011", "ID_STRING": "NAME_TXT", "TEXT": "Активация Змея ужаса", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228EV0012", "ID_STRING": "NAME_TXT", "TEXT": "Деактивация Змея ужаса", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228EV0014", "ID_STRING": "NAME_TXT", "TEXT": "Появление волков", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228EV0018", "ID_STRING": "NAME_TXT", "TEXT": "Появление мошенников - Кланы", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228EV0019", "ID_STRING": "NAME_TXT", "TEXT": "Появление мошенников - Империя", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228EV001a", "ID_STRING": "NAME_TXT", "TEXT": "Активация мошенников", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228EV001b", "ID_STRING": "NAME_TXT", "TEXT": "Деактивация мошенников", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228EV001c", "ID_STRING": "NAME_TXT", "TEXT": "Бафомет", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228EV001c", "ID_STRING": "POPUP_TXT", "TEXT": "Страж Бафомета\n\"Отдайте свои души лорду Антаэлю или умрите!\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228EV001d", "ID_STRING": "NAME_TXT", "TEXT": "Бабалон", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228EV001d", "ID_STRING": "POPUP_TXT", "TEXT": "Страж Бабалона\n\"Ты не служишь лорду Антаэлю! Почему ты хочешь умереть?\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228EV001f", "ID_STRING": "NAME_TXT", "TEXT": "Менхаос", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228EV001f", "ID_STRING": "POPUP_TXT", "TEXT": "Страж Менхаоса\n\"Мы покажем тебе превосходство нашего лорда Антаэля!\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228EV0022", "ID_STRING": "NAME_TXT", "TEXT": "Появление малой угрозы - Империя", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228SI0001", "ID_STRING": "TXT_TITLE", "TEXT": "Башня Йолана", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228SI0001", "ID_STRING": "TXT_DESC", "TEXT": "У меня есть эффективные заклинания по разумным ценам.", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228EV0023", "ID_STRING": "NAME_TXT", "TEXT": "Появление малой угрозы - Кланы", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228EV0024", "ID_STRING": "NAME_TXT", "TEXT": "Ролик Кланов", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228EV0024", "ID_STRING": "POPUP_TXT", "TEXT": "Ветеран Гордота\n\"Со времен Великой войны хаос и опустошение быстро воцарились в королевстве. Воры и зеленокожие бродят по нашим землям, попирая закон.\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228EV0025", "ID_STRING": "NAME_TXT", "TEXT": "Кланы, день 5 треуг головоломка 1", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228EV0025", "ID_STRING": "POPUP_TXT", "TEXT": "Советник\n\"Священники храма Апты уверены, что Страж башни получает энергию из магического треугольника. Они говорят, что магический треугольник может быть образован тремя проклятыми городами: Бафомет, Бабалон и Менхаос.\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228EV0026", "ID_STRING": "NAME_TXT", "TEXT": "Кланы, день 7 треуг головоломка 2", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228EV0026", "ID_STRING": "POPUP_TXT", "TEXT": "Советник\n\"Только тот, кто контролирует все три стороны треугольника, может изгнать Демона.\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228SI0005", "ID_STRING": "TXT_TITLE", "TEXT": "Лавка Фуррена", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228SI0005", "ID_STRING": "TXT_DESC", "TEXT": "Чем могу помочь, странник?", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228SI0006", "ID_STRING": "TXT_TITLE", "TEXT": "Лагерь Оро", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228SI0006", "ID_STRING": "TXT_DESC", "TEXT": "Мои люди сильнейшие в этих землях.", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228EV0028", "ID_STRING": "NAME_TXT", "TEXT": "E Вход в зону 1", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228EV0028", "ID_STRING": "POPUP_TXT", "TEXT": "Советник\n\"Милорд! Здесь слишком сильно влияние зла, если мы пробудем здесь еще некоторое время, то погибнем...\"", "SEQ_NUM": 1},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228SI0007", "ID_STRING": "TXT_TITLE", "TEXT": "Лавка Сэллета", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228SI0007", "ID_STRING": "TXT_DESC", "TEXT": "Мой товар пригодится тебе в поисках.", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228EV0029", "ID_STRING": "NAME_TXT", "TEXT": "E Вход в зону 2", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228EV0029", "ID_STRING": "POPUP_TXT", "TEXT": "Советник\n\"Милорд! Здесь слишком сильно влияние зла, если мы пробудем здесь еще некоторое время, то погибнем...\"", "SEQ_NUM": 1},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228SI0008", "ID_STRING": "TXT_TITLE", "TEXT": "Башня Иггара", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228SI0008", "ID_STRING": "TXT_DESC", "TEXT": "Я думаю, ты что-нибудь найдешь в моей магической библиотеке.", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228EV002a", "ID_STRING": "NAME_TXT", "TEXT": "E Вход в зону 3", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228EV002a", "ID_STRING": "POPUP_TXT", "TEXT": "Советник\n\"Милорд! Здесь слишком сильно влияние зла, если мы пробудем здесь еще некоторое время, то погибнем...\"", "SEQ_NUM": 1},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228SI000a", "ID_STRING": "TXT_TITLE", "TEXT": "Лавка Хандера", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228SI000a", "ID_STRING": "TXT_DESC", "TEXT": "Взгляни на мой товар, возможно, что-то будет тебе полезно.", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228SI000b", "ID_STRING": "TXT_TITLE", "TEXT": "Лавка Веррика", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228SI000b", "ID_STRING": "TXT_DESC", "TEXT": "Здесь вы найдете любой эликсир по самым низким ценам!", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228EV002d", "ID_STRING": "NAME_TXT", "TEXT": "Кланы - проверка контроля над городами", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228EV002d", "ID_STRING": "POPUP_TXT", "TEXT": "Ветеран Гордота\n\"Мы захватили три проклятых города. Поэтому Кадрат лишился большей части своей силы и больше не может магически поддерживать стража. Мы должны нанести удар немедленно, милорд!\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228EV0031", "ID_STRING": "NAME_TXT", "TEXT": "Кланы у обелиска Легионов", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228EV0031", "ID_STRING": "POPUP_TXT", "TEXT": "Разведчик\n\"Повелитель, я чувствую на востоке сильное зло, но не вижу его. Мы должны двигаться осторожно!\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228EV0032", "ID_STRING": "NAME_TXT", "TEXT": "Захват Бафомета", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228EV0032", "ID_STRING": "POPUP_TXT", "TEXT": "Крестьянин\n\"Спасибо за спасение нас от Кадрата. Надеемся, что наши молитвы помогут вам его победить.\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228EV0033", "ID_STRING": "NAME_TXT", "TEXT": "Империя - история сожженного города", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228EV0033", "ID_STRING": "POPUP_TXT", "TEXT": "Крестьянин\n\"Кадрат разрушил наш город, потому что мы не хотели сдаваться. Он обещал сохранить жизнь только тем, кто согласится служить ему. Пожалуйста, отомстите за нас, милорд...\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228EV0035", "ID_STRING": "NAME_TXT", "TEXT": "Захват Бабалона", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228EV0035", "ID_STRING": "POPUP_TXT", "TEXT": "Горожане\n\"Наконец-то, пришел конец нашим страданиям! Мы будем помнить ваше великодушие всю жизнь, господин.\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228EV0036", "ID_STRING": "NAME_TXT", "TEXT": "Захват Менхаоса", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228EV0036", "ID_STRING": "POPUP_TXT", "TEXT": "Горожане\n\"Мы были в отчаянии, господин. Нам не оставалось ничего другого, как сдаться Кадрату. Но благодаря вам мы спасены!\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228EV0037", "ID_STRING": "NAME_TXT", "TEXT": "День 9 - магические круги", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228EV0037", "ID_STRING": "POPUP_TXT", "TEXT": "Эльфийский гонец\n\"Милорд, мы обнаружили, что Кадрат использует магические круги для вызова существ. Места, где расположены круги, окружены мощным злом и могут быть смертельны для нас. Один из наших разведчиков едва избежал смерти, лишь войдя в круг...\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228EV0039", "ID_STRING": "NAME_TXT", "TEXT": "Империя, история Менхаоса 1", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228EV0039", "ID_STRING": "POPUP_TXT", "TEXT": "Разведчик\n\"К северо-востоку отсюда лежит город Балдара. Сразу после окончания великой войны Кадрат переименовал его в честь своего второго дьявольского ребенка, Менхаоса...\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228EV003a", "ID_STRING": "NAME_TXT", "TEXT": "Империя, история Менхаоса 2", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228EV003a", "ID_STRING": "POPUP_TXT", "TEXT": "Разведчик\n\"К югу отсюда лежит город Балдара. Сразу после окончания великой войны Кадрат переименовал его в честь своего второго дьявольского ребенка, Менхаоса...\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228EV003b", "ID_STRING": "NAME_TXT", "TEXT": "Кланы, история Менхаоса 1", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228EV003b", "ID_STRING": "POPUP_TXT", "TEXT": "Разведчик\n\"К северо-востоку отсюда лежит город Балдара. Сразу после окончания великой войны Кадрат переименовал его в честь своего второго дьявольского ребенка, Менхаоса...\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228EV003c", "ID_STRING": "NAME_TXT", "TEXT": "Кланы, история Менхаоса 2", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228EV003c", "ID_STRING": "POPUP_TXT", "TEXT": "Разведчик\n\"К югу отсюда лежит город Балдара. Сразу после окончания великой войны Кадрат переименовал его в честь своего второго дьявольского ребенка, Менхаоса...\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228EV003d", "ID_STRING": "NAME_TXT", "TEXT": "Кланы входят в зону 1", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228EV003d", "ID_STRING": "POPUP_TXT", "TEXT": "Советник\n\"Милорд! Здесь слишком сильно влияние зла, если мы пробудем здесь еще некоторое время, то погибнем...\"", "SEQ_NUM": 1},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228EV003e", "ID_STRING": "NAME_TXT", "TEXT": "Кланы входят в зону 2", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228EV003e", "ID_STRING": "POPUP_TXT", "TEXT": "Советник\n\"Милорд! Здесь слишком сильно влияние зла, если мы пробудем здесь еще некоторое время, то погибнем...\"", "SEQ_NUM": 1},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228EV003f", "ID_STRING": "NAME_TXT", "TEXT": "Кланы входят в зону 3", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228EV003f", "ID_STRING": "POPUP_TXT", "TEXT": "Советник\n\"Милорд! Здесь слишком сильно влияние зла, если мы пробудем здесь еще некоторое время, то погибнем...\"", "SEQ_NUM": 1},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228EV0041", "ID_STRING": "NAME_TXT", "TEXT": "Империя - история Бабалона ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228EV0041", "ID_STRING": "POPUP_TXT", "TEXT": "Разведчик\n\"К югу отсюда находится город Малдрик. Когда-то это был один из самых процветающих городов королевства. После окончания войны Кадрат переименовал город в честь своего третьего дьявольского ребенка, Бабалона.\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228EV0043", "ID_STRING": "NAME_TXT", "TEXT": "Кланы - история Бабалона ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228EV0043", "ID_STRING": "POPUP_TXT", "TEXT": "Разведчик\n\"К югу отсюда находится город Малдрик. Когда-то это был один из самых процветающих городов королевства. После окончания войны Кадрат переименовал город в честь своего третьего дьявольского ребенка, Бабалона.\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228EV0044", "ID_STRING": "NAME_TXT", "TEXT": "Кланы входят в башню", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228EV0044", "ID_STRING": "POPUP_TXT", "TEXT": "Эльф \n\"К югу отсюда находится вход в башню Кадрата. Будь осторожен, считается, что страж башни обладает могуществом и практически неуязвим.\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228EV0045", "ID_STRING": "NAME_TXT", "TEXT": "Кланы - история сожженного города", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228EV0045", "ID_STRING": "POPUP_TXT", "TEXT": "Крестьянин\n\"Кадрат разрушил наш город, потому что мы не хотели сдаваться. Он обещал сохранить жизнь только тем, кто согласится служить ему. Пожалуйста, отомстите за нас, милорд...\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228EV0046", "ID_STRING": "NAME_TXT", "TEXT": "Империя - история Бафомета", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228EV0046", "ID_STRING": "POPUP_TXT", "TEXT": "Разведчик\n\"К северу отсюда находится город Андрагард. В течение войны Кадрат послал в атаку своего первого демонического сына, Бафомета, чтобы подчинить себе неверных. После того, как город был взят, Кадрат переименовал город в честь своего сына.\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228EV0047", "ID_STRING": "NAME_TXT", "TEXT": "Кланы - история Бафомета", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228EV0047", "ID_STRING": "POPUP_TXT", "TEXT": "Разведчик\n\"К северу отсюда находится город Андрагард. В течение войны Кадрат послал в атаку своего первого демонического сына, Бафомета, чтобы подчинить себе неверных. После того, как город был взят, Кадрат переименовал город в честь своего сына.\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228EV0048", "ID_STRING": "NAME_TXT", "TEXT": "E Захват крепости Кадрата", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228EV0049", "ID_STRING": "NAME_TXT", "TEXT": "Захват Бафомета", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228EV004a", "ID_STRING": "NAME_TXT", "TEXT": "Кланы захватили крепости Кадрата", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228EV004b", "ID_STRING": "NAME_TXT", "TEXT": "Империя у обелиска", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228EV004b", "ID_STRING": "POPUP_TXT", "TEXT": "Разведчик\n\"Хозяин, я чувствую на востоке сильное зло, но не вижу его. Мы должны двигаться осторожно!\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228EV004c", "ID_STRING": "NAME_TXT", "TEXT": "Империя - Создать Дракона смерти", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228EV004d", "ID_STRING": "NAME_TXT", "TEXT": "Кланы - Создать Дракона смерти", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228EV004f", "ID_STRING": "NAME_TXT", "TEXT": "Империя - предупреждение стража", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228EV004f", "ID_STRING": "POPUP_TXT", "TEXT": "Разведчик \n\"Впереди стоит страж башни. Мы не сможем одолеть его, милорд. Единственный способ победить его - захватить три проклятых города. Если у нас все получится, у Кадрата не хватит сил, чтобы удерживать демона в нашем измерении.\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228EV0050", "ID_STRING": "NAME_TXT", "TEXT": "Кланы - предупреждение стража", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228EV0050", "ID_STRING": "POPUP_TXT", "TEXT": "Разведчик \n\"Впереди стоит страж башни. Мы не сможем одолеть его, милорд. Единственный способ победить его - захватить три проклятых города. Если у нас все получится, у Кадрата не хватит сил, чтобы удерживать демона в нашем измерении.\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228EV0051", "ID_STRING": "NAME_TXT", "TEXT": "Смерть Стража", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228LO0000", "ID_STRING": "NAME_TXT", "TEXT": "Страж Башни", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228LO0001", "ID_STRING": "NAME_TXT", "TEXT": "Кладбище Ант", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228LO0003", "ID_STRING": "NAME_TXT", "TEXT": "Сокровище водопада", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228LO0005", "ID_STRING": "NAME_TXT", "TEXT": "Лес Барлога", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228LO0006", "ID_STRING": "NAME_TXT", "TEXT": "Море Кракена", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228LO0008", "ID_STRING": "NAME_TXT", "TEXT": "Зона 1", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228LO0009", "ID_STRING": "NAME_TXT", "TEXT": "Зона 2", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228LO000a", "ID_STRING": "NAME_TXT", "TEXT": "Зона 3", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228LO000b", "ID_STRING": "NAME_TXT", "TEXT": "Эльфийский город", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228LO000c", "ID_STRING": "NAME_TXT", "TEXT": "Волчий лес", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228LO000d", "ID_STRING": "NAME_TXT", "TEXT": "Империя - зло расширяется", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228LO000e", "ID_STRING": "NAME_TXT", "TEXT": "Кланы - зло расширяется", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228LO000f", "ID_STRING": "NAME_TXT", "TEXT": "Город Бафомет", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228LO0010", "ID_STRING": "NAME_TXT", "TEXT": "Город Бабалон", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228LO0011", "ID_STRING": "NAME_TXT", "TEXT": "Город Менхаос", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228LO0013", "ID_STRING": "NAME_TXT", "TEXT": "Мана Жизни на злой земле", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228LO0014", "ID_STRING": "NAME_TXT", "TEXT": "Рунная мана на злой земле", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228LO0016", "ID_STRING": "NAME_TXT", "TEXT": "Обелиск дракона - предупреждение", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228LO0017", "ID_STRING": "NAME_TXT", "TEXT": "Сожженный город - предупреждение", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228RU0001", "ID_STRING": "TITLE", "TEXT": "Руины Имперского замка", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228LO0018", "ID_STRING": "NAME_TXT", "TEXT": "Вызвать Дракона смерти", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228RU0002", "ID_STRING": "TITLE", "TEXT": "Монастырь Антаэля", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228RU0003", "ID_STRING": "TITLE", "TEXT": "Храм Тьмы", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228LO001a", "ID_STRING": "NAME_TXT", "TEXT": "История Менхаоса 1", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228RU0004", "ID_STRING": "TITLE", "TEXT": "Храм Манбата", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228LO001b", "ID_STRING": "NAME_TXT", "TEXT": "История Менхаоса 2", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228RU0005", "ID_STRING": "TITLE", "TEXT": "Чертоги призраков", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228LO001c", "ID_STRING": "NAME_TXT", "TEXT": "История Бабалона", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228RU0006", "ID_STRING": "TITLE", "TEXT": "Храм Грома", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228LO001d", "ID_STRING": "NAME_TXT", "TEXT": "История Бафомета", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228RU0007", "ID_STRING": "TITLE", "TEXT": "Гарнизон Антаэля", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228LO001e", "ID_STRING": "NAME_TXT", "TEXT": "Появление Дракона смерти", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228RU0008", "ID_STRING": "TITLE", "TEXT": "Убежище зеленокожих", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228LO001f", "ID_STRING": "NAME_TXT", "TEXT": "Предупреждение Стража", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228FT0000", "ID_STRING": "NAME_TXT", "TEXT": "Фергал", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228FT0001", "ID_STRING": "NAME_TXT", "TEXT": "Анастот", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228FT0002", "ID_STRING": "NAME_TXT", "TEXT": "Крепость Кадрата", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228FT0003", "ID_STRING": "NAME_TXT", "TEXT": "Бафомет", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228FT0004", "ID_STRING": "NAME_TXT", "TEXT": "Бабалон", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228FT0005", "ID_STRING": "NAME_TXT", "TEXT": "Менхаос", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228FT0006", "ID_STRING": "NAME_TXT", "TEXT": "Фрондбург", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228FT0008", "ID_STRING": "NAME_TXT", "TEXT": "Асмара", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228SR000b", "ID_STRING": "NAME_TXT", "TEXT": "Слуги Антаэля", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228TM0000", "ID_STRING": "NAME_TXT", "TEXT": "Демонолог", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228TM0001", "ID_STRING": "NAME_TXT", "TEXT": "Змей ужаса", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228TM0002", "ID_STRING": "NAME_TXT", "TEXT": "Дракон рока", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228TM0003", "ID_STRING": "NAME_TXT", "TEXT": "Волк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228TM0004", "ID_STRING": "NAME_TXT", "TEXT": "Демонологи", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228TM0005", "ID_STRING": "NAME_TXT", "TEXT": "Главный разбойник", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228TM0006", "ID_STRING": "NAME_TXT", "TEXT": "Дракон смерти", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228UN0001", "ID_STRING": "NAME_TXT", "TEXT": "Ардоберт", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228UN0003", "ID_STRING": "NAME_TXT", "TEXT": "Альдерик", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228PL0000", "ID_STRING": "NAME_TXT", "TEXT": "Нейтралы", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228PL0000", "ID_STRING": "DESC_TXT", "TEXT": "Нет описания расы", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228UN0016", "ID_STRING": "NAME_TXT", "TEXT": "Защитник", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228PL0009", "ID_STRING": "NAME_TXT", "TEXT": "Гоар", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228PL0009", "ID_STRING": "DESC_TXT", "TEXT": "В дни своей юности этот могущественный повелитель выступил против армии ада и в одиночку победил ее, запечатав врата, через которые та вошла в мир. После этого он стал правителем своей страны.", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228PL000a", "ID_STRING": "NAME_TXT", "TEXT": "Ортамис", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228PL000a", "ID_STRING": "DESC_TXT", "TEXT": "Высший и самый уважаемый из правителей гномов. Он славится тем, что никогда не теряет мужества даже перед лицом более сильного противника. Однажды он сражался с могущественным красным драконом Арфурузоном семь дней и семь ночей, пока не победил его.", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228UN0046", "ID_STRING": "NAME_TXT", "TEXT": "Кадрат", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228UN0056", "ID_STRING": "NAME_TXT", "TEXT": "Разбойник", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228UN0062", "ID_STRING": "NAME_TXT", "TEXT": "Русалка", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228UN0072", "ID_STRING": "NAME_TXT", "TEXT": "Призрак", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228UN00a6", "ID_STRING": "NAME_TXT", "TEXT": "Головорез", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228UN00ad", "ID_STRING": "NAME_TXT", "TEXT": "Кракен", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228UN00b0", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228UN00b6", "ID_STRING": "NAME_TXT", "TEXT": "Гоблин", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228UN00bb", "ID_STRING": "NAME_TXT", "TEXT": "Разбойник", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228UN00c1", "ID_STRING": "NAME_TXT", "TEXT": "Бабалон", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228UN00c2", "ID_STRING": "NAME_TXT", "TEXT": "Менхаос", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228UN00c8", "ID_STRING": "NAME_TXT", "TEXT": "Балрог Вор", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228UN00d2", "ID_STRING": "NAME_TXT", "TEXT": "Призрак", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228UN00d5", "ID_STRING": "NAME_TXT", "TEXT": "Бафомет", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228UN00d9", "ID_STRING": "NAME_TXT", "TEXT": "Берсерк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228UN00ec", "ID_STRING": "NAME_TXT", "TEXT": "Разбойник", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228UN00f0", "ID_STRING": "NAME_TXT", "TEXT": "Головорез", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228UN0100", "ID_STRING": "NAME_TXT", "TEXT": "Зомби", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228UN0109", "ID_STRING": "NAME_TXT", "TEXT": "Волк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228UN0130", "ID_STRING": "NAME_TXT", "TEXT": "Некромант", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228UN0134", "ID_STRING": "NAME_TXT", "TEXT": "Русалка", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228UN0140", "ID_STRING": "NAME_TXT", "TEXT": "Демон", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228UN0149", "ID_STRING": "NAME_TXT", "TEXT": "Демон", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228UN0150", "ID_STRING": "NAME_TXT", "TEXT": "Некромант", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228UN0151", "ID_STRING": "NAME_TXT", "TEXT": "Демон", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228UN0152", "ID_STRING": "NAME_TXT", "TEXT": "Демон", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228UN0159", "ID_STRING": "NAME_TXT", "TEXT": "Лич", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228UN016b", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S228SC0000", "ID_OBJECT": "S228UN0172", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0}
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228UN0176",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228UN0186",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Зомбі",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228UN018e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Демонолог",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228UN0195",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Головоріз",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228UN0199",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Зомбі",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228UN019c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Головоріз",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228UN019f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Примара",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228UN01a1",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Демон",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228UN01a4",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228UN01a6",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Лич",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228UN01b0",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Чемпіон орків",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228UN01b4",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Некромант",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228UN01b8",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Дракон погибелі",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228UN01be",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228UN01cb",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Огр",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228UN01ce",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Чемпіон-скелет",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228UN01d0",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Берсерк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228UN01d5",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Берсерк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228UN01da",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Лич",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228UN01de",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Чемпіон орків",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228UN01e3",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Некромант",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228UN01e6",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Зомбі",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228UN01ee",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Демонолог",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228UN01f2",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Чемпіон орків",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228UN01f8",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228UN01fc",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Русалка",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228UN0202",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Вампір",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228UN020a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Демон",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228UN020f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гоблін",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228UN0213",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228UN0216",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228UN021c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Русалка",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228UN0221",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Русалка",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228UN022e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Демонолог",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228UN0233",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Зомбі",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228UN0238",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Чемпіон орків",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228UN023e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Зомбі",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228UN0243",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Зомбі",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228UN0247",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Некромант",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228UN024b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Русалка",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228UN0255",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Райнон",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228UN025a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Балдарік",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228UN0264",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гоблін",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228UN0267",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Кентавр-списник",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228EV0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Імперія: перевірка контролю над містами",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228EV0000",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Лицар Гамфрі\n\"Ми захопили три прокляті міста. Кадрат тепер втратив більшу частину своєї сили й не може підтримувати магію, потрібну його вартовому. Ми мусимо вдарити зараз!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228EV0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Вступ Імперії: хаос",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228EV0004",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Лицар Гамфрі\n\"Від часів великої війни хаос і спустошення швидко поширилися королівством. Злодії та зеленошкірі тепер блукають нашими втраченими землями, зневажаючи закон.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228EV0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Імперія, день 5: загадка трикутника 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228EV0005",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Радник\n\"Жерці храму Апти вважають, що Вартовий вежі черпає силу з магічного тригонала. Вони кажуть, що тригонал може утворитися трьома проклятими містами Антаеля: Бафометом, Менхаосом і Бабалоном.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228EV0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Імперія, день 7: загадка тригонала 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228EV0006",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Радник\n\"Лише той, хто контролює три сторони тригонала, може вигнати демона, що міститься всередині.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228EV0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Імперія: біля входу до вежі",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228EV0007",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ельф \n\"На південь звідси — вхід до вежі Кадрата. Обережно, кажуть, що його вартовий має могутню силу й майже безсмертний.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228EV000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Поява демонолога 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228EV000a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Демонологи \n\"Силою Антаеля ми спалимо вас вогнем!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228EV000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Поява демонолога 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228EV000b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Демонологи \n\"Ви не можете протистояти волі Антаеля!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228EV000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Поява демонолога 3",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228EV000c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Демонологи \n\"Ваші спроби чинити нам опір лише послаблюють вас. Ви станете слугами Антаеля!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228EV000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Поява демона 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228EV000e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Поява демона 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228EV000f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Поява демона 3",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228EV0010",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Поява Жахозмія",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228EV0011",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Активувати Жахозмія",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228EV0012",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Деактивувати Жахозмія",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228EV0014",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Поява вовків",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228EV0018",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Поява головорізів: ліс Кланів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228EV0019",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Поява головорізів: Імперія",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228EV001a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Активувати появу головорізів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228EV001b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Деактивувати появу головорізів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228EV001c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Локація Бафомет",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228EV001c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Вартовий Бафомета\n\"Підкоріть свої душі лорду Антаелю, або загинете!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228EV001d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Локація Бабалон",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228EV001d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Вартовий Бабалона\n\"Ви не служите лорду Антаелю! Чому ж хочете померти?\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228EV001f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Локація Менхаос",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228EV001f",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Вартовий Менхаоса\n\"Ми змусимо вас визнати верховенство нашого лорда Антаеля!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228EV0022",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Поява малої загрози: Імперія",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228SI0001",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Вежа Йолана",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228SI0001",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "У мене є могутні закляття за розумною ціною.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228EV0023",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Поява малої загрози: Клани",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228EV0024",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Вступ Кланів: хаос",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228EV0024",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ветеран Гордот\n\"Від часів великої війни хаос і спустошення швидко поширилися королівством. Злодії та зеленошкірі тепер блукають нашими втраченими землями, зневажаючи закон.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228EV0025",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Клани, день 5: загадка трикутника 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228EV0025",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Радник\n\"Жерці храму Апти вважають, що Вартовий вежі черпає силу з магічного тригонала. Вони кажуть, що тригонал може утворитися трьома проклятими містами Антаеля: Бафометом, Менхаосом і Бабалоном.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228EV0026",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Клани, день 7: загадка тригонала 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228EV0026",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Радник\n\"Лише той, хто контролює три сторони тригонала, може вигнати демона, що міститься всередині.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228SI0005",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Крамниця Фуррена",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228SI0005",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Чим я можу вам допомогти, чужинцю?",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228SI0006",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Табір Оро",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228SI0006",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Мої люди — одні з найсильніших у цих землях.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228EV0028",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "E: вхід у зону патруля 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228EV0028",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Радник \n\"Мій лорде! Злий вплив тут надто сильний, якщо ми затримаємося, він нас уб'є...\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228SI0007",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Крамниця Саллата",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228SI0007",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Мій товар може допомогти вам у вашому квесті.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228EV0029",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "E: вхід у зону патруля 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228EV0029",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Радник \n\"Мій лорде! Злий вплив тут надто сильний, якщо ми затримаємося, він нас уб'є...\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228SI0008",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Вежа Іґґара",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228SI0008",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Думаю, моя магічна бібліотека може вам допомогти.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228EV002a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "E: вхід у зону патруля 3",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228EV002a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Радник \n\"Мій лорде! Злий вплив тут надто сильний, якщо ми затримаємося, він нас уб'є...\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228SI000a",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Крамниця Гундера",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228SI000a",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Погляньте на мій товар — можливо, вас щось зацікавить.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228SI000b",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Крамниця Верріка",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228SI000b",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Тут можна знайти будь-яке зілля, і за хорошою ціною!",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228EV002d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Клани: перевірка контролю над містами",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228EV002d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ветеран Гордот\n\"Ми захопили три прокляті міста. Кадрат тепер втратив більшу частину своєї сили й не може підтримувати магію, потрібну його вартовому. Ми мусимо вдарити зараз!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228EV0031",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Клани: біля обеліска Легіонів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228EV0031",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Розвідник\n\"Володарю, я відчуваю сильний злий вплив зі сходу, але не бачу його. Ми маємо просуватися обережно!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228EV0032",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Захоплення Бафомета",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228EV0032",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Селянин\n\"Дякуємо, що визволили нас від злого впливу Кадрата. Сподіваємося, наші молитви допоможуть вам перемогти його.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228EV0033",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Імперія: історія спаленого міста",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228EV0033",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Селянин\n\"Кадрат знищив наше місто, бо ми не хотіли здаватися. Він дарує життя лише тим, хто йому відданий. Прошу, помстіться за нас, мій лорде...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228EV0035",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Захоплення Бабалона",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228EV0035",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Міщани\n\"Нарешті наші страждання скінчилися! Ми завжди будемо вдячні, мій лорде.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228EV0036",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Захоплення Менхаоса",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228EV0036",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Міщани\n\"Ми були в розпачі, мій лорде. Нам не лишалося нічого, окрім як піддатися владі Кадрата. Але завдяки вам ми знову маємо своє життя!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228EV0037",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "День 9: магічні кола виклику",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228EV0037",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ельфійський гонець\n\"Мій лорде, ми виявили, що Кадрат використовує місця магічних кіл, щоб викликати своїх істот. Ці місця оточені сильним злим впливом і можуть бути смертельними для непідготовлених.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228EV0039",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Імперія: історія Менхаоса 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228EV0039",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Розвідник\n\"На північний схід звідси лежить місто Балдара. Після великої війни Кадрат перейменував його на честь своєї другої демонічної дитини — Менхаоса...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228EV003a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Імперія: історія Менхаоса 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228EV003a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Розвідник\n\"На південь звідси лежить місто Балдара. Після великої війни Кадрат перейменував його на честь своєї другої демонічної дитини — Менхаоса...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228EV003b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Клани: історія Менхаоса 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228EV003b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Розвідник\n\"На північний схід звідси лежить місто Балдара. Після великої війни Кадрат перейменував його на честь своєї другої демонічної дитини — Менхаоса...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228EV003c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Клани: історія Менхаоса 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228EV003c",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Розвідник\n\"На південь звідси лежить місто Балдара. Після великої війни Кадрат перейменував його на честь своєї другої демонічної дитини — Менхаоса...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228EV003d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Клани: вхід у зону патруля 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228EV003d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Радник \n\"Мій лорде! Злий вплив тут надто сильний, якщо ми затримаємося, він нас уб'є...\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228EV003e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Клани: вхід у зону патруля 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228EV003e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Радник \n\"Мій лорде! Злий вплив тут надто сильний, якщо ми затримаємося, він нас уб'є...\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228EV003f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Клани: вхід у зону патруля 3",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228EV003f",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Радник \n\"Мій лорде! Злий вплив тут надто сильний, якщо ми затримаємося, він нас уб'є...\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228EV0041",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Імперія: історія Бабалона ",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228EV0041",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Розвідник\n\"На південь звідси знаходиться місто Малдрік. Колись це було одне з найпроцвітаючіших міст королівства. Після війни Кадрат перейменував місто на честь своєї третьої демонічної дитини — Бабалона...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228EV0043",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Клани: історія Бабалона ",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228EV0043",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Розвідник\n\"На південь звідси знаходиться місто Малдрік. Колись це було одне з найпроцвітаючіших міст королівства. Після війни Кадрат перейменував місто на честь своєї третьої демонічної дитини — Бабалона...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228EV0044",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Клани: біля входу до вежі",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228EV0044",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Ельф\n\"На південь звідси — вхід до вежі Кадрата. Обережно, кажуть, що його вартовий має могутню силу й майже безсмертний.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228EV0045",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Клани: історія спаленого міста",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228EV0045",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Селянин\n\"Кадрат знищив наше місто, бо ми не здалися. Він дарує життя лише своїм відданим. Прошу, помстіться за нас, мій лорде...\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228EV0046",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Імперія: історія Бафомета",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228EV0046",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Розвідник\n\"На північ лежить місто Андраґард. Під час війни Кадрат послав свою першу демонічну дитину, Бафомета, щоб підкорити невірних. Після того як він захопив місто, Кадрат перейменував його на Бафомет.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228EV0047",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Клани: історія Бафомета",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228EV0047",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Розвідник\n\"На північ лежить місто Андраґард. Під час війни Кадрат послав свою першу демонічну дитину, Бафомета, щоб підкорити невірних. Після того як він захопив місто, Кадрат перейменував його на Бафомет.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228EV0048",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "E: захоплення фортеці Кадрата",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228EV0049",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Захоплення Бафомета",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228EV004a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Клани: захоплення фортеці Кадрата",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228EV004b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Імперія: біля обеліска",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228EV004b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Розвідник \n\"Володарю, я відчуваю сильний злий вплив зі сходу, але не бачу його. Ми маємо просуватися обережно!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228EV004c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "E: створити Дракона Смерті",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228EV004d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Клани: створити Дракона Смерті",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228EV004f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "E: попередження вартового",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228EV004f",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Розвідник \n\"Попереду стоїть вартовий вежі. Ми не зможемо перемогти його, мій лорде. Єдиний спосіб здолати його — взяти під контроль три прокляті міста. Якщо ми це зробимо, Кадрат не зможе підтримувати магію, потрібну вартовому. Тоді ми зможемо його перемогти!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228EV0050",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Клани: попередження вартового",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228EV0050",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Розвідник \n\"Попереду стоїть вартовий вежі. Ми не зможемо перемогти його, мій лорде. Єдиний спосіб здолати його — взяти під контроль три прокляті міста. Якщо ми це зробимо, Кадрат не зможе підтримувати магію, потрібну вартовому. Тоді ми зможемо його перемогти!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228EV0051",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Смерть вартового",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228LO0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Вартовий вежі",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228LO0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Кладовище Ант",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228LO0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Скарб водоспаду",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228LO0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ліс Балрога",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228LO0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Море Кракена",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228LO0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Зона патруля 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228LO0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Зона патруля 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228LO000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Зона патруля 3",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228LO000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ельфійське містечко",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228LO000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Вовчий ліс",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228LO000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Імперія: зло шириться",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228LO000e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Клани: зло шириться",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228LO000f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Місто Бафомет",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228LO0010",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Місто Бабалон",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228LO0011",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Місто Менхаос",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228LO0013",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Мана Життя злої землі",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228LO0014",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Рунний камінь злої землі",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228LO0016",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Обеліск дракона: попередження",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228LO0017",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Спалене місто: попередження",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228RU0001",
+      "ID_STRING": "TITLE",
+      "TEXT": "Руїни Імперського замку",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228LO0018",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Викликати Дракона Смерті",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228RU0002",
+      "ID_STRING": "TITLE",
+      "TEXT": "Монастир Антаеля",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228RU0003",
+      "ID_STRING": "TITLE",
+      "TEXT": "Темний храм",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228LO001a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Історія Менхаоса 1",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228RU0004",
+      "ID_STRING": "TITLE",
+      "TEXT": "Храм Манбати",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228LO001b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Історія Менхаоса 2",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228RU0005",
+      "ID_STRING": "TITLE",
+      "TEXT": "Прокляті зали",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228LO001c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Історія Бабалона",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228RU0006",
+      "ID_STRING": "TITLE",
+      "TEXT": "Храм Грому",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228LO001d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Історія Бафомета",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228RU0007",
+      "ID_STRING": "TITLE",
+      "TEXT": "Гарнізон Антаеля",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228LO001e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Поява Дракона Смерті",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228RU0008",
+      "ID_STRING": "TITLE",
+      "TEXT": "Схованка зеленошкірих",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228LO001f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Попередження вартового",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228FT0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Фергал",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228FT0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Анастот",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228FT0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Фортеця Кадрата",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228FT0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Бафомет",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228FT0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Бабалон",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228FT0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Менхаос",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228FT0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Фрондбург",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228FT0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Асмара",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228SR000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Посіпаки Антаеля",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228TM0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Демонолог",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228TM0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Жахозмій",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228TM0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Дракон погибелі",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228TM0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Вовк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228TM0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Загін демонологів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228TM0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Головний головоріз",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228TM0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Дракон смерті",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228UN0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ардоберт",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228UN0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Альдерик",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228PL0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Нейтрали",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228PL0000",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Немає опису раси",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228UN0016",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Вартовий",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228PL0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гоар",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228PL0009",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "У молодості цей могутній володар вистояв проти армії пекла і самотужки переміг її, запечатавши браму, з якої вона виходила. Після цього він став правителем свого королівства.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228PL000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ортаміс",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228PL000a",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Найвищий володар серед гномів, він відомий своєю запеклістю в бою та мужністю перед лицем переважаючих сил. Якось він бився сім днів і ночей проти могутнього червоного дракона АРФУРУЗОНА, щоб зрештою перемогти його.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228UN0046",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Кадрат",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228UN0056",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Головоріз",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228UN0062",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Русалка",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228UN0072",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Примара",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228UN00a6",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Майстер головорізів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228UN00ad",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Кракен",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228UN00b0",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228UN00b6",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гоблін",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228UN00bb",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Головоріз",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228UN00c1",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Бабалон",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228UN00c2",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Менхаос",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228UN00c8",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Балрог Злодій",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228UN00d2",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Примара",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228UN00d5",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Бафомет",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228UN00d9",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Берсерк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228UN00ec",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Головоріз",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228UN00f0",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Майстер головорізів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228UN0100",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Зомбі",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228UN0109",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Вовк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228UN0130",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Некромант",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228UN0134",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Русалка",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228UN0140",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Демон",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228UN0149",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Демон",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228UN0150",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Некромант",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228UN0151",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Демон",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228UN0152",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Демон",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228UN0159",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Лич",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228UN016b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S228SC0000",
+      "ID_OBJECT": "S228UN0172",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    }
   ]
 }

@@ -1,153 +1,1041 @@
 {
   "formatVersion": 1,
   "rows": [
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211SR000b", "ID_STRING": "NAME_TXT", "TEXT": "Клан несущих смерть", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211SR000c", "ID_STRING": "NAME_TXT", "TEXT": "Оскверненные рейнджеры", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211SR000d", "ID_STRING": "NAME_TXT", "TEXT": "Оскверненные священники", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211SR000e", "ID_STRING": "NAME_TXT", "TEXT": "Северное братство", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211SR000f", "ID_STRING": "NAME_TXT", "TEXT": "Коман Дун", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211LO0000", "ID_STRING": "NAME_TXT", "TEXT": "Сумерки", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211LO0001", "ID_STRING": "NAME_TXT", "TEXT": "В поисках бриллианта", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211LO0002", "ID_STRING": "NAME_TXT", "TEXT": "Отъезд королевского конвоя", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211LO0003", "ID_STRING": "NAME_TXT", "TEXT": "Отъезд конвоя Кевена ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211LO0004", "ID_STRING": "NAME_TXT", "TEXT": "Помощь демона", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211LO0005", "ID_STRING": "NAME_TXT", "TEXT": "Голгофа", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211LO0006", "ID_STRING": "NAME_TXT", "TEXT": "Зеленокожий", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211LO000a", "ID_STRING": "NAME_TXT", "TEXT": "Заклинание империи", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211LO000b", "ID_STRING": "NAME_TXT", "TEXT": "Магический доспех", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211LO000c", "ID_STRING": "NAME_TXT", "TEXT": "Расскажи мне о магическом доспехе", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211LO000d", "ID_STRING": "NAME_TXT", "TEXT": "Остров Гномов", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211LO000e", "ID_STRING": "NAME_TXT", "TEXT": "Появление гнома", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211LO000f", "ID_STRING": "NAME_TXT", "TEXT": "Dwarf defend loc", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211LO0010", "ID_STRING": "NAME_TXT", "TEXT": "появление орков", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211LO0011", "ID_STRING": "NAME_TXT", "TEXT": "LegionsMerchant", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211SI0000", "ID_STRING": "TXT_TITLE", "TEXT": "Лавка Милла", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211SI0000", "ID_STRING": "TXT_DESC", "TEXT": "У меня лучшие сапоги в этом регионе.", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211SI0001", "ID_STRING": "TXT_TITLE", "TEXT": "Лавка Митикора", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211SI0001", "ID_STRING": "TXT_DESC", "TEXT": "Я вижу, вы хотите что-то купить, значит, вы пришли по адресу.", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211SI0002", "ID_STRING": "TXT_TITLE", "TEXT": "Лагерь Киггера", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211SI0002", "ID_STRING": "TXT_DESC", "TEXT": "Я умею вызывать элементалей воздуха, так что если вам хватит денег, то вы можете нанять моих учеников.", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211PL0000", "ID_STRING": "NAME_TXT", "TEXT": "Нейтралы", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211PL0000", "ID_STRING": "DESC_TXT", "TEXT": "Нет описания расы", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211PL0001", "ID_STRING": "NAME_TXT", "TEXT": "Конрад", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211PL0001", "ID_STRING": "DESC_TXT", "TEXT": "В дни своей юности этот могущественный повелитель выступил против армии ада и в одиночку победил ее, запечатав врата, через которые та вошла в мир. После этого он стал правителем своей страны.", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211PL0002", "ID_STRING": "NAME_TXT", "TEXT": "Загамон", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211PL0002", "ID_STRING": "DESC_TXT", "TEXT": "Ее именем пугают детей. Этот повелитель ада известен своей кровожадностью. Говорят, однажды он пожрал тысячу рабов на пиру, который Бетрезен устроил в честь победы над королевством света.", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211UN0001", "ID_STRING": "NAME_TXT", "TEXT": "Рейвен Мит", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211UN0003", "ID_STRING": "NAME_TXT", "TEXT": "Бретиш Зок", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211UN0005", "ID_STRING": "NAME_TXT", "TEXT": "Мефту-кракен", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211UN0008", "ID_STRING": "NAME_TXT", "TEXT": "Русалка", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211UN0009", "ID_STRING": "NAME_TXT", "TEXT": "Русалка", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211UN000c", "ID_STRING": "NAME_TXT", "TEXT": "Русалка", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211UN001e", "ID_STRING": "NAME_TXT", "TEXT": "Королевский конвой Рендора", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211UN001f", "ID_STRING": "NAME_TXT", "TEXT": "Конвой Южного Кевена", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211EV0000", "ID_STRING": "NAME_TXT", "TEXT": "Кракен", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211UN0024", "ID_STRING": "NAME_TXT", "TEXT": "Митикор", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211EV0001", "ID_STRING": "NAME_TXT", "TEXT": "Помощь Империи", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211EV0001", "ID_STRING": "POPUP_TXT", "TEXT": "Митикор \n\"Я прибыл издалека и привез предметы, которые помогут вам одолеть демонов!\"", "SEQ_NUM": 5},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211EV0002", "ID_STRING": "NAME_TXT", "TEXT": "Ролик Империи", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211EV0002", "ID_STRING": "POPUP_TXT", "TEXT": "Советник \n\"Добрый день, мой господин, я бы посоветовал вам сначала разобраться со следопытами и священниками, которые предали Империю. А после этого спокойно решать проблемы с Легионами проклятых.\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211EV0003", "ID_STRING": "NAME_TXT", "TEXT": "Помощь Легиона", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211EV0003", "ID_STRING": "POPUP_TXT", "TEXT": "Демон \n\"Моя кровь пылает ненавистью к Империи и ее идеалам. Помоги мне отомстить!\"", "SEQ_NUM": 1},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211UN0027", "ID_STRING": "NAME_TXT", "TEXT": "Русалка", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211EV0005", "ID_STRING": "NAME_TXT", "TEXT": "Ролик Легионов", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211EV0005", "ID_STRING": "POPUP_TXT", "TEXT": "Советник \n\"Пришло время исполниться древнему пророчеству о том, что правлению демонов придет конец. Сначала мы должны разрушить Горгот и Бхаарт. Да будут низвержены демоны, и да свершится пророчество!\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211EV0006", "ID_STRING": "NAME_TXT", "TEXT": "Священники мертвы", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211EV0006", "ID_STRING": "POPUP_TXT", "TEXT": "Священник \n\"Вероломные священники поплатились за предательство Небесного Отца. Империя показала свою силу в этой битве!\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211EV0007", "ID_STRING": "NAME_TXT", "TEXT": "Следопыты мертвы", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211EV0007", "ID_STRING": "POPUP_TXT", "TEXT": "Советник \n\"Мы позаботились о следопытах... теперь нам будет проще нанять лучников!\" ", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211UN002b", "ID_STRING": "NAME_TXT", "TEXT": "Русалка", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211EV0008", "ID_STRING": "NAME_TXT", "TEXT": "Предупреждение орков", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211EV0008", "ID_STRING": "POPUP_TXT", "TEXT": "Разведчик орков \n\"Никто не ступит на нашу землю! Возвращайтесь туда, откуда вы пришли!\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211EV000a", "ID_STRING": "NAME_TXT", "TEXT": "Расскажи мне о магическом доспехе", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211EV000a", "ID_STRING": "POPUP_TXT", "TEXT": "Советник \n\"Я советую вам помолиться Отцу Небесному возле древних статуй, это поможет вам выполнить задание... Ходят слухи, что на востоке находится одна из таких статуй!\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211UN002e", "ID_STRING": "NAME_TXT", "TEXT": "Морской змей", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211EV000b", "ID_STRING": "NAME_TXT", "TEXT": "Вызов Магического доспеха", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211EV000b", "ID_STRING": "POPUP_TXT", "TEXT": "Магический доспех\n\"Я здесь для того, чтобы служить Небесному Отцу! Пришло время стереть Легионы проклятых с лица земли. Такая участь ждет всех, кто не чтит Небесного Отца.\"", "SEQ_NUM": 1},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211EV000d", "ID_STRING": "NAME_TXT", "TEXT": "Предупреждение города гномов", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211EV000d", "ID_STRING": "POPUP_TXT", "TEXT": "Стражник братства \n\"У вас нет права занимать этот город. Он принадлежит Северному братству. Мы будем драться до последней капли крови! Вы можете убить одного, но его место займут трое!\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211UN0030", "ID_STRING": "NAME_TXT", "TEXT": "Русалка", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211EV000e", "ID_STRING": "NAME_TXT", "TEXT": "Мертвые демоны", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211EV000e", "ID_STRING": "POPUP_TXT", "TEXT": "Советник \n\"Примите это в знак благодарности за то, что вы убили этих вероломных демонов. Если вы будете верно нам служить, то мы щедро наградим вас.\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211EV000f", "ID_STRING": "NAME_TXT", "TEXT": "Подкрепление гномов", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211EV0010", "ID_STRING": "NAME_TXT", "TEXT": "Появление орков", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211EV0011", "ID_STRING": "NAME_TXT", "TEXT": "LegionMerchant", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211EV0011", "ID_STRING": "POPUP_TXT", "TEXT": "Митикор \n\"Неужели вы думаете, что вы сможете выиграть битву, подобрав какого-то торговца?!\"", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211UN003b", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211UN003c", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211UN003e", "ID_STRING": "NAME_TXT", "TEXT": "Вождь орков", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211UN0047", "ID_STRING": "NAME_TXT", "TEXT": "Тролль", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211UN0048", "ID_STRING": "NAME_TXT", "TEXT": "Тролль", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211UN004a", "ID_STRING": "NAME_TXT", "TEXT": "Человек-ящер", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211UN004f", "ID_STRING": "NAME_TXT", "TEXT": "Головорез", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211UN0050", "ID_STRING": "NAME_TXT", "TEXT": "Разбойник", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211UN0055", "ID_STRING": "NAME_TXT", "TEXT": "Разбойник", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211UN0056", "ID_STRING": "NAME_TXT", "TEXT": "Разбойник", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211UN0058", "ID_STRING": "NAME_TXT", "TEXT": "Хораторн", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211UN0065", "ID_STRING": "NAME_TXT", "TEXT": "Вождь варваров", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211UN0066", "ID_STRING": "NAME_TXT", "TEXT": "Вождь варваров", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211UN0067", "ID_STRING": "NAME_TXT", "TEXT": "Вождь варваров", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211UN0068", "ID_STRING": "NAME_TXT", "TEXT": "Вождь варваров", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211UN0069", "ID_STRING": "NAME_TXT", "TEXT": "Вождь варваров", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211UN006a", "ID_STRING": "NAME_TXT", "TEXT": "Вождь варваров", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211UN006b", "ID_STRING": "NAME_TXT", "TEXT": "Вождь варваров", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211UN006c", "ID_STRING": "NAME_TXT", "TEXT": "Вождь варваров", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211UN007e", "ID_STRING": "NAME_TXT", "TEXT": "Человек-ящер", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211UN007f", "ID_STRING": "NAME_TXT", "TEXT": "Человек-ящер", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211UN0086", "ID_STRING": "NAME_TXT", "TEXT": "Людоед", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211UN0088", "ID_STRING": "NAME_TXT", "TEXT": "Людоед", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211FT0000", "ID_STRING": "NAME_TXT", "TEXT": "Атрион", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211FT0001", "ID_STRING": "NAME_TXT", "TEXT": "ДрекаЗан", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211UN008b", "ID_STRING": "NAME_TXT", "TEXT": "Человек-ящер", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211FT0002", "ID_STRING": "NAME_TXT", "TEXT": "Порт Фенрир", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211FT0003", "ID_STRING": "NAME_TXT", "TEXT": "Застава Серуне", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211FT0004", "ID_STRING": "NAME_TXT", "TEXT": "Труантия", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211FT0005", "ID_STRING": "NAME_TXT", "TEXT": "Калатор", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211UN008f", "ID_STRING": "NAME_TXT", "TEXT": "Лесной эльф", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211UN0090", "ID_STRING": "NAME_TXT", "TEXT": "Лесной эльф", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211UN0091", "ID_STRING": "NAME_TXT", "TEXT": "Кентавр-копейщик", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211UN0093", "ID_STRING": "NAME_TXT", "TEXT": "Лесной эльф", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211UN0098", "ID_STRING": "NAME_TXT", "TEXT": "Кентавр-копейщик", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211UN009d", "ID_STRING": "NAME_TXT", "TEXT": "Человек-ящер", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211UN00a4", "ID_STRING": "NAME_TXT", "TEXT": "Клодерик", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211UN00ac", "ID_STRING": "NAME_TXT", "TEXT": "Колат", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211UN00ad", "ID_STRING": "NAME_TXT", "TEXT": "Чарульф", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211UN00ae", "ID_STRING": "NAME_TXT", "TEXT": "Кальдерик", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211UN00af", "ID_STRING": "NAME_TXT", "TEXT": "Туран", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211UN00c0", "ID_STRING": "NAME_TXT", "TEXT": "Арагот", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211UN00c1", "ID_STRING": "NAME_TXT", "TEXT": "Барт", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211UN00c2", "ID_STRING": "NAME_TXT", "TEXT": "Человек-ящер", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211UN00c3", "ID_STRING": "NAME_TXT", "TEXT": "Человек-ящер", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211UN00c5", "ID_STRING": "NAME_TXT", "TEXT": "Разбойник", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211UN00c6", "ID_STRING": "NAME_TXT", "TEXT": "Разбойник", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211UN00cb", "ID_STRING": "NAME_TXT", "TEXT": "Титан", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211UN00d7", "ID_STRING": "NAME_TXT", "TEXT": "Копейщик", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211UN00e8", "ID_STRING": "NAME_TXT", "TEXT": "Гигантский черный паук", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211UN00e9", "ID_STRING": "NAME_TXT", "TEXT": "Гигантский черный паук", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211UN00ef", "ID_STRING": "NAME_TXT", "TEXT": "Разбойник", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211UN00f6", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211UN00f7", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211UN00f8", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211UN00fd", "ID_STRING": "NAME_TXT", "TEXT": "Вождь орков", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211UN00fe", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211UN00ff", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211UN0100", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211UN0106", "ID_STRING": "NAME_TXT", "TEXT": "Тролль", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211UN0108", "ID_STRING": "NAME_TXT", "TEXT": "Последователь культа", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211UN0109", "ID_STRING": "NAME_TXT", "TEXT": "Последователь культа", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211UN010a", "ID_STRING": "NAME_TXT", "TEXT": "Гоблин", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211UN010d", "ID_STRING": "NAME_TXT", "TEXT": "Гоблин", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211UN010f", "ID_STRING": "NAME_TXT", "TEXT": "Гоблин", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211UN0114", "ID_STRING": "NAME_TXT", "TEXT": "Орк", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211UN011a", "ID_STRING": "NAME_TXT", "TEXT": "Последователь культа", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211UN011d", "ID_STRING": "NAME_TXT", "TEXT": "Последователь культа", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211TM0000", "ID_STRING": "NAME_TXT", "TEXT": "Голгот", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211TM0001", "ID_STRING": "NAME_TXT", "TEXT": "Вериок Фалкорн", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211TM0002", "ID_STRING": "NAME_TXT", "TEXT": "Торк Кнор", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211RU0000", "ID_STRING": "TITLE", "TEXT": "Орочья вышка", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211RU0001", "ID_STRING": "TITLE", "TEXT": "Кассель", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211RU0002", "ID_STRING": "TITLE", "TEXT": "Древний храм", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211RU0003", "ID_STRING": "TITLE", "TEXT": "Орочий рабский рудник", "SEQ_NUM": 0},
-    {"NO_SCEN": "S211SC0000", "ID_OBJECT": "S211RU0004", "ID_STRING": "TITLE", "TEXT": "Пандемониум", "SEQ_NUM": 0}
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211SR000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Клан Смертоносців",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211SR000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Осквернені слідопити",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211SR000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Осквернені жерці",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211SR000e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Північне братство",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211SR000f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Коман Дун",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211LO0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Сутінки",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211LO0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Пошуки діаманта",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211LO0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Виїзд королівського конвою",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211LO0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Виїзд конвою Кевена ",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211LO0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Допомога демона",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211LO0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Локація Голгота",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211LO0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Зеленошкірий",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211LO000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Закляття Імперії",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211LO000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Живі обладунки",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211LO000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Розкажи про Живі обладунки",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211LO000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Місто гномів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211LO000e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Поява гнома",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211LO000f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Оборона міста гномів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211LO0010",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "поява орків",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211LO0011",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Торговець Легіонів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211SI0000",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Крамниця Мілла",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211SI0000",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "У мене найкращі чоботи в регіоні.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211SI0001",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Крамниця Мітікора",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211SI0001",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Бачу, ви хочете щось купити — а я саме той, хто вам це продасть.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211SI0002",
+      "ID_STRING": "TXT_TITLE",
+      "TEXT": "Табір Кіггера",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211SI0002",
+      "ID_STRING": "TXT_DESC",
+      "TEXT": "Я можу викликати для вас повітряних елементалів, а якщо маєте достатньо грошей — найміть одного з моїх учнів.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211PL0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Нейтрали",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211PL0000",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Немає опису раси",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211PL0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Конрад",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211PL0001",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "У молодості цей могутній володар вистояв проти армії пекла і самотужки переміг її, запечатавши браму, з якої вона виходила. Після цього він став правителем свого королівства.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211PL0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Загамон",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211PL0002",
+      "ID_STRING": "DESC_TXT",
+      "TEXT": "Кожна дитина тремтить, почувши це найганебніше ім'я. Цей володар пекла відомий своєю кровожерливістю. Кажуть, що він якось з'їв 1000 рабів на бенкеті, влаштованому Бетрезеном на честь перемоги над королівством світла.",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211UN0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Рейвон Міт",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211UN0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Бретіш Зок",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211UN0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Мефту-Кракен",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211UN0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Русалка",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211UN0009",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Русалка",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211UN000c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Русалка",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211UN001e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Королівський конвой Рендора",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211UN001f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Південний конвой Кевена",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211EV0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Кракен",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211UN0024",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Мітікор",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211EV0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Допомога Імперії",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211EV0001",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Мітікор \n\"Я щойно прибув із наших далеких земель і привіз предмети, які допоможуть нам боротися з демонами!\"",
+      "SEQ_NUM": 5
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211EV0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Вступ Імперії",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211EV0002",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Радник \n\"Доброго дня, мій лорде. Мушу попередити: цей край потерпає від кількох слідопитів і жерців, що зрадили Імперію. Пропоную спершу розібратися з ними, перш ніж братися за Легіони.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211EV0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Допомога Легіону",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211EV0003",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Демон \n\"Мої жили пульсують ненавистю до Імперії та всього, що вона уособлює. Допоможи мені помститися.\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211UN0027",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Русалка",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211EV0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Вступ Легіонів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211EV0005",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Радник \n\"Настав час здійснити давнє пророцтво й поширити владу демонів. Спершу, як нам наказано, ми маємо знищити Горгота і Бгаарта. Зрадники-демони мусять померти!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211EV0006",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Жерців убито",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211EV0006",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Жрець \n\"Підступні жерці заплатили за зраду Небесного Отця. Нехай ця битва покаже міць Імперії!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211EV0007",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Слідопитів убито",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211EV0007",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Радник \n\"Тепер, коли ми впоралися з цією... образою... для слідопитів, нам буде легше наймати лучників...\" ",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211UN002b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Русалка",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211EV0008",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Попередження орків",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211EV0008",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Орк-розвідник \n\"Ніхто не ввійде на нашу землю! Повертайтеся туди, звідки прийшли!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211EV000a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Розкажи про Живі обладунки",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211EV000a",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Радник \n\"Кажуть, якщо помолитися Небесному Отцю біля давніх статуй, він може допомогти у вашому поході. Ходять чутки, що така статуя є на сході.\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211UN002e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Морський змій",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211EV000b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Виклик Живих обладунків",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211EV000b",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Живі обладунки \n\"Я тут, щоб служити Небесному Отцю! Настав час прибрати Легіони з його очей, а також усіх, хто стане проти нього!\"",
+      "SEQ_NUM": 1
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211EV000d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Попередження міста гномів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211EV000d",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Вартовий Братства \n\"Ви не маєте права займати місто, що належить Північному братству! Ми битимемося, доки не впадемо, а на місце кожного полеглого Брата прийдуть троє!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211UN0030",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Русалка",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211EV000e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Мертві демони",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211EV000e",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Радник \n\"Ось невелика подяка за знищення тих демонів-зрадників. Продовжуйте добре служити нам — і будете щедро винагороджені!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211EV000f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Підкріплення гномів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211EV0010",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Поява орків",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211EV0011",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Торговець Легіонів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211EV0011",
+      "ID_STRING": "POPUP_TXT",
+      "TEXT": "Мітікор \n\"Не думайте, що, напавши на простого торговця, ви виграєте цю битву!\"",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211UN003b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211UN003c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211UN003e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Чемпіон орків",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211UN0047",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Троль",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211UN0048",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Троль",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211UN004a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ящір",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211UN004f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Майстер головорізів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211UN0050",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Головоріз",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211UN0055",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Головоріз",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211UN0056",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Головоріз",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211UN0058",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гораторн",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211UN0065",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Вождь варварів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211UN0066",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Вождь варварів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211UN0067",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Вождь варварів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211UN0068",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Вождь варварів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211UN0069",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Вождь варварів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211UN006a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Вождь варварів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211UN006b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Вождь варварів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211UN006c",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Вождь варварів",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211UN007e",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ящір",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211UN007f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ящір",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211UN0086",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Огр",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211UN0088",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Огр",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211FT0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Атріон",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211FT0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "ДрекаЗан",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211UN008b",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ящір",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211FT0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Порт Фенрір",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211FT0003",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Застава Серуне",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211FT0004",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Труантія",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211FT0005",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Калатор",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211UN008f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Лісовий ельф",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211UN0090",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Лісовий ельф",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211UN0091",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Кентавр-списник",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211UN0093",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Лісовий ельф",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211UN0098",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Кентавр-списник",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211UN009d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ящір",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211UN00a4",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Клодерик",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211UN00ac",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Колат",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211UN00ad",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Чарульф",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211UN00ae",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Кальдерик",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211UN00af",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Тоуран",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211UN00c0",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Араґот",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211UN00c1",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Бгаарт",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211UN00c2",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ящір",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211UN00c3",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Ящір",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211UN00c5",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Головоріз",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211UN00c6",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Головоріз",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211UN00cb",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Титан",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211UN00d7",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Списоносець",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211UN00e8",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гігантський чорний павук",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211UN00e9",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гігантський чорний павук",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211UN00ef",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Головоріз",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211UN00f6",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211UN00f7",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211UN00f8",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211UN00fd",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Чемпіон орків",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211UN00fe",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211UN00ff",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211UN0100",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211UN0106",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Троль",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211UN0108",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Культист",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211UN0109",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Культист",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211UN010a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гоблін",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211UN010d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гоблін",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211UN010f",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Гоблін",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211UN0114",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Орк",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211UN011a",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Культист",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211UN011d",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Культист",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211TM0000",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Голгот",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211TM0001",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Веріок Фалкорн",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211TM0002",
+      "ID_STRING": "NAME_TXT",
+      "TEXT": "Торк Кнор",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211RU0000",
+      "ID_STRING": "TITLE",
+      "TEXT": "Орча сторожова вежа",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211RU0001",
+      "ID_STRING": "TITLE",
+      "TEXT": "Кассель",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211RU0002",
+      "ID_STRING": "TITLE",
+      "TEXT": "Старовинний храм",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211RU0003",
+      "ID_STRING": "TITLE",
+      "TEXT": "Орчий рабський рудник",
+      "SEQ_NUM": 0
+    },
+    {
+      "NO_SCEN": "S211SC0000",
+      "ID_OBJECT": "S211RU0004",
+      "ID_STRING": "TITLE",
+      "TEXT": "Пандемоніум",
+      "SEQ_NUM": 0
+    }
   ]
 }
