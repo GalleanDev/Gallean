@@ -34,7 +34,6 @@ internal sealed partial class WorldScreenViewModel :
     private MusicQueue battleMusicQueue;
     private WorldCursor cursor = WorldCursor.Empty;
     private bool useAlternatePathing;
-    private bool objectHighlightEnabled;
     private ImmutableDictionary<WorldStackId, WorldPathDestination> stackDestinations = ImmutableDictionary<WorldStackId, WorldPathDestination>.Empty;
     private WorldPosition? infoTile;
     private WorldPosition? infoObject;
@@ -626,15 +625,6 @@ internal sealed partial class WorldScreenViewModel :
         }
     }
 
-    public void UpdateObjectHighlight(bool objectHighlightEnabled)
-    {
-        if (this.objectHighlightEnabled != objectHighlightEnabled)
-        {
-            this.objectHighlightEnabled = objectHighlightEnabled;
-            RefreshRenderRequest();
-        }
-    }
-
     public void ClearHover()
     {
         SetCursor(cursor with { HoverTile = null, HoverTarget = null, HoverObject = null, HoverArea = [] });
@@ -680,7 +670,7 @@ internal sealed partial class WorldScreenViewModel :
         {
             WorldCursorAction.CastSpell => true,
             WorldCursorAction.UseItem => true,
-            WorldCursorAction.DropItem => false,
+            WorldCursorAction.DropItems => false,
             WorldCursorAction.CreateRod => false,
             WorldCursorAction.DestroyRod => false
         };
@@ -1038,10 +1028,15 @@ internal sealed partial class WorldScreenViewModel :
             UpdateReachablePositions();
             RefreshRenderRequest();
         }
+        else if (e.PropertyName is nameof(GameViewModel.ShowHints))
+        {
+            RefreshRenderRequest();
+        }
         else if (e.PropertyName is nameof(GameViewModel.TopScreen))
         {
             OnPropertyChanged(nameof(IsActive));
             FastForwardCommand.NotifyCanExecuteChanged();
+            RefreshRenderRequest();
 
             AbstractScreenViewModel? activeScreen = eventActionPlayer.ActiveScreen;
 
@@ -1653,7 +1648,7 @@ internal sealed partial class WorldScreenViewModel :
         WorldUseItemCommand command = new(new WorldUnitGroup.Stack(stack.Id), item.Id, null);
         WorldCommandResult commandResult = GameModel.World.DryRunCommand(command);
 
-        return commandResult.Error is not (WorldCommandError.MissingLeaderAbility or WorldCommandError.UnitDead);
+        return commandResult.Error is not (WorldCommandError.MissingLeaderAbility or WorldCommandError.LeaderDead);
     }
 
     private void UpdateEndTurnHighlighted()
@@ -1724,6 +1719,24 @@ internal sealed partial class WorldScreenViewModel :
                 index++;
             }
         }
+
+        for (int position = 0; position < StackItems.Count; position++)
+        {
+            StackItems[position].Hotkey = FormatStackHotkey(position);
+        }
+    }
+
+    private static string FormatStackHotkey(int position)
+    {
+        return position switch
+        {
+            0 => "1",
+            1 => "2",
+            2 => "3",
+            3 => "4",
+            4 => "5",
+            _ => string.Empty
+        };
     }
 
     [RelayCommand(CanExecute = nameof(CanActivateStackAction))]
@@ -1860,7 +1873,7 @@ internal sealed partial class WorldScreenViewModel :
         {
             WorldCursorAction.CastSpell => (AssetAnimationKey.CursorType.CastSpell, AssetAnimationKey.CursorType.CastSpellInvalid),
             WorldCursorAction.UseItem => (AssetAnimationKey.CursorType.UseScroll, AssetAnimationKey.CursorType.UseScrollInvalid),
-            WorldCursorAction.DropItem => (AssetAnimationKey.CursorType.DropBag, AssetAnimationKey.CursorType.Default),
+            WorldCursorAction.DropItems => (AssetAnimationKey.CursorType.DropBag, AssetAnimationKey.CursorType.Default),
             WorldCursorAction.CreateRod => (AssetAnimationKey.CursorType.CreateRod, AssetAnimationKey.CursorType.CreateRodInvalid),
             WorldCursorAction.DestroyRod => (AssetAnimationKey.CursorType.DestroyRod, AssetAnimationKey.CursorType.Default)
         };
@@ -2056,7 +2069,7 @@ internal sealed partial class WorldScreenViewModel :
         {
             WorldCursorAction.CastSpell data => data.SpellId,
             WorldCursorAction.UseItem data => ResolveItemSpell(data),
-            WorldCursorAction.CreateRod or WorldCursorAction.DestroyRod or WorldCursorAction.DropItem or null => null
+            WorldCursorAction.CreateRod or WorldCursorAction.DestroyRod or WorldCursorAction.DropItems or null => null
         };
     }
 
@@ -2367,7 +2380,8 @@ internal sealed partial class WorldScreenViewModel :
             eventActionPlayer.ActiveAnimation,
             eventQueue.PlayingEntry is not null,
             Game.Settings.ReachHighlight,
-            objectHighlightEnabled));
+            Game.Settings.MapGrid,
+            IsActive && Game.ShowHints));
     }
 
     private void SetRenderRequest(WorldRenderRequest request)

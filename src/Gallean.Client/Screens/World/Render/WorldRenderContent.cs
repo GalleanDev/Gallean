@@ -18,6 +18,7 @@ internal sealed record WorldRenderContent(
     IReadOnlyList<WorldRenderContent.MountainCloudSprite> MountainClouds,
     IReadOnlyList<WorldRenderContent.StackSprite> Stacks,
     WorldRenderContent.FogLayer? Fog,
+    IReadOnlyList<WorldRenderContent.MapGridLayer> MapGrid,
     WorldRenderContent.ReachLayer? Reach,
     IReadOnlyList<WorldRenderContent.HighlightLayer> Highlights,
     SKPath MapClip,
@@ -43,6 +44,8 @@ internal sealed record WorldRenderContent(
     public sealed record WaterLayer(SKVertices Mesh, WaterShaderProgram ShaderProgram, IReadOnlyList<SKShader> Albedo);
 
     public sealed record FogLayer(SKVertices Mesh, SKVertices? MapEdgeMesh, SKShader Shader);
+
+    public sealed record MapGridLayer(SKVertices Mesh, SKShader Shader);
 
     public sealed record ReachLayer(SKVertices? InteriorMesh, SKVertices EdgeMesh, SKShader Tiles);
 

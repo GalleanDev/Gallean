@@ -61,6 +61,7 @@ internal sealed partial class WorldRenderContentProvider
     private readonly Part<IReadOnlyList<MapObject>, ObjectLayer> objectAtlasPart = new();
     private readonly TexturePart objectAtlasTexturePart = new();
     private readonly Part<WorldRenderState, HighlightOverlay, IReadOnlyList<HighlightLayer>> highlightsPart = new(static state => state.Highlights);
+    private readonly Part<WorldRenderState, MapGridOverlay?, MapGridContent> mapGridPart = new(static state => state.MapGrid);
     private readonly Part<WorldRenderState, ReachOverlay?, ReachContent> reachPart = new(static state => state.Reach);
     private readonly Part<MapTerrain, SpriteAtlas> roadAtlasPart = new();
     private readonly TexturePart roadAtlasTexturePart = new();
@@ -71,6 +72,7 @@ internal sealed partial class WorldRenderContentProvider
     private readonly Part<Terrains, Terrains, IReadOnlyDictionary<WorldMapTerrain, TerrainTexture>> terrainTexturesPart = new(static terrains => terrains);
     private readonly Part<WaterTiles, WaterTiles, WaterContent> waterPart = new(static tiles => tiles);
     private readonly Part<MapTerrain, WaterTiles> waterTilesPart = new();
+    private readonly SKShader mapGridMask = MapGrid.BuildMask();
     private readonly WorldReachShaderProgram reachShaderProgram = Reach.BuildProgram();
     private readonly WorldHighlightShaderProgram highlightShaderProgram = new();
     private readonly WorldMountainCloudShaderProgram mountainCloudShaderProgram = MountainClouds.BuildProgram();
@@ -92,6 +94,7 @@ internal sealed partial class WorldRenderContentProvider
         StackLayer stackLayer = stackLayerPart.Resolve(state.Stacks, objects => BuildStackLayer(objects, assets));
         IReadOnlyList<DirectSprite> directSprites = directSpritesPart.Resolve(new DirectSpriteContent(objectLayer.DirectSprites, stackLayer.DirectSprites), MergeDirectSprites);
         FogContent fog = fogPart.Resolve(state.FogTiles, fogTiles => Fog.Build(fogTiles, state.Terrain.Map));
+        MapGridContent mapGrid = mapGridPart.Resolve(state, source => MapGrid.Build(source.MapGrid, mapGridMask));
         ReachContent reach = reachPart.Resolve(state, source => Reach.Build(source.Reach));
         IReadOnlyList<HighlightLayer> highlights = highlightsPart.Resolve(state, source => Highlights.Build(source.Highlights, assets));
         SKPath mapClip = mapClipPart.Resolve(state.Terrain, terrain => BuildMapClip(terrain.Map));
@@ -112,6 +115,7 @@ internal sealed partial class WorldRenderContentProvider
             mountainClouds,
             stackLayer.Stacks,
             fog.Layer,
+            mapGrid.Layers,
             reach.Layer,
             highlights,
             mapClip,

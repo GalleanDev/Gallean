@@ -38,6 +38,16 @@ internal sealed partial class StackTabView : UserControl
         }
     }
 
+    private void OnBagDoubleTapped(object? sender, TappedEventArgs e)
+    {
+        if (e.Source is StyledElement { DataContext: InventoryItemViewModel item })
+        {
+            e.Handled = true;
+
+            ViewModel.InventoryTransfer.TransferItemAsync(item.GroupReference).FileAndForget();
+        }
+    }
+
     private void OnInventoryFilterKeyDown(object? sender, KeyEventArgs e)
     {
         if (sender is ComboBox { IsDropDownOpen: true } comboBox && IsFilterHotkey(e.Key))

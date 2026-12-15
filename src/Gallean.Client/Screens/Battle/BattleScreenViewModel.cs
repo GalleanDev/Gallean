@@ -9,7 +9,7 @@ using Gallean.Engine;
 
 namespace Gallean.Client;
 
-internal sealed partial class BattleScreenViewModel : AbstractGameScreenViewModel
+internal sealed partial class BattleScreenViewModel : AbstractGameScreenViewModel, IDragDropProvider, IDragDropHost
 {
     private sealed record TileAction(IBattleCommand<Empty> Command, BattleActionTarget Target);
 
@@ -65,6 +65,7 @@ internal sealed partial class BattleScreenViewModel : AbstractGameScreenViewMode
 
         LeftGrid = new BattleGridViewModel();
         RightGrid = new BattleGridViewModel();
+        DragDrop = new DragDropViewModel(gameModel, this);
 
         backgroundKey = new AssetSpriteKey.BattleBackground(location, SelectBackgroundVariant(battle.Position));
         environment = SelectEnvironment(random);
@@ -95,6 +96,8 @@ internal sealed partial class BattleScreenViewModel : AbstractGameScreenViewMode
     public partial BattleGridViewModel RightGrid { get; private set; }
 
     public ObservableCollection<BattleItemViewModel> Items { get; } = [];
+
+    public DragDropViewModel DragDrop { get; }
 
     [ObservableProperty]
     public partial string StatusText { get; private set; } = string.Empty;
@@ -239,6 +242,45 @@ internal sealed partial class BattleScreenViewModel : AbstractGameScreenViewMode
         else
         {
             SetActiveItemSlot(itemSlot);
+        }
+    }
+
+    async Task IDragDropProvider.DropAsync(IDragSourceReference source, IDragTargetReference target)
+    {
+        if (source is BattleItemReference item && target is BattleGridTile tile)
+        {
+            await UseItemAsync(item.Slot, tile);
+        }
+    }
+
+    void IDragDropProvider.OnDragChanged()
+    {
+        if (DragDrop.Dragged is BattleItemReference item)
+        {
+            SetActiveItemSlot(item.Slot);
+        }
+        else
+        {
+            SetActiveItemSlot(null);
+        }
+    }
+
+    void IDragDropProvider.OnDragTargetChanged()
+    {
+        Hover(DragDrop.Target as BattleGridTile);
+    }
+
+    private async Task UseItemAsync(LeaderEquipmentSlot itemSlot, BattleGridTile tile)
+    {
+        if (!CanTakeTurn())
+        {
+            return;
+        }
+
+        if (itemActions.TryGetValue(itemSlot, out IReadOnlyDictionary<BattleGridTile, TileAction>? actions) &&
+            actions.TryGetValue(tile, out TileAction? action))
+        {
+            await TakeTurnAsync(action.Command, animate: true);
         }
     }
 

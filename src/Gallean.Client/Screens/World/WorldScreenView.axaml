@@ -88,24 +88,30 @@
                   HorizontalAlignment="Left"
                   VerticalAlignment="Top"
                   Margin="14,10,0,0">
-        <Button Classes="pill primary" Command="{Binding OpenCapitalCommand}">
-          <StackPanel Orientation="Horizontal" Spacing="8">
-            <local:IconVisual Moniker="Capital" />
-            <local:HotkeyLabel Text="{local:Text 'Capital'}" Hotkey="C" />
-          </StackPanel>
-        </Button>
-        <Button Classes="pill" local:PlateChrome.TextureSeed="2" Command="{Binding OpenSpellbookCommand}">
-          <StackPanel Orientation="Horizontal" Spacing="8">
-            <local:IconVisual Moniker="Spellbook" />
-            <local:HotkeyLabel Text="{local:Text 'Spellbook'}" Hotkey="B" />
-          </StackPanel>
-        </Button>
-        <Button Classes="pill" local:PlateChrome.TextureSeed="3" Command="{Binding OpenQuestCommand}">
-          <StackPanel Orientation="Horizontal" Spacing="8">
-            <local:IconVisual Moniker="Quest" />
-            <local:HotkeyLabel Text="{local:Text 'Quest'}" Hotkey="U" />
-          </StackPanel>
-        </Button>
+        <local:HotkeyHint Text="{local:Text 'C'}">
+          <Button Classes="pill primary" Command="{Binding OpenCapitalCommand}">
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <local:IconVisual Moniker="Capital" />
+              <local:HotkeyLabel Text="{local:Text 'Capital'}" Hotkey="C" />
+            </StackPanel>
+          </Button>
+        </local:HotkeyHint>
+        <local:HotkeyHint Text="{local:Text 'B'}">
+          <Button Classes="pill" local:PlateChrome.TextureSeed="2" Command="{Binding OpenSpellbookCommand}">
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <local:IconVisual Moniker="Spellbook" />
+              <local:HotkeyLabel Text="{local:Text 'Spellbook'}" Hotkey="B" />
+            </StackPanel>
+          </Button>
+        </local:HotkeyHint>
+        <local:HotkeyHint Text="{local:Text 'U'}">
+          <Button Classes="pill" local:PlateChrome.TextureSeed="3" Command="{Binding OpenQuestCommand}">
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <local:IconVisual Moniker="Quest" />
+              <local:HotkeyLabel Text="{local:Text 'Quest'}" Hotkey="U" />
+            </StackPanel>
+          </Button>
+        </local:HotkeyHint>
       </StackPanel>
 
       <StackPanel x:Name="TopCenter" Spacing="6" VerticalAlignment="Top" Margin="0,10,0,0">
@@ -346,6 +352,7 @@
                           </MultiBinding>
                         </local:OutlinedTextBlock.Text>
                       </local:OutlinedTextBlock>
+                      <local:HotkeyHint Text="{Binding Hotkey}" IsVisible="{Binding Hotkey, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
                       <Border Grid.Column="2" Classes="world-stack-card-badge" IsVisible="{Binding IsInFortification}">
                         <local:IconVisual Moniker="Fortification" />
                       </Border>
@@ -367,12 +374,14 @@
                     <ItemsControl.ItemTemplate>
                       <DataTemplate x:DataType="local:WorldStackActionItemViewModel">
                         <Panel x:Name="ActionSlot" Background="Transparent">
-                          <Button Classes="socket world card"
-                                  Classes.highlighted="{Binding IsHighlighted}"
-                                  Command="{Binding #Screen.((local:WorldScreenViewModel)DataContext).ActivateStackActionCommand}"
-                                  CommandParameter="{Binding Action}">
-                            <local:IconVisual Moniker="{Binding Icon}" />
-                          </Button>
+                          <local:HotkeyHint Text="{Binding Hotkey}">
+                            <Button Classes="socket world card"
+                                    Classes.highlighted="{Binding IsHighlighted}"
+                                    Command="{Binding #Screen.((local:WorldScreenViewModel)DataContext).ActivateStackActionCommand}"
+                                    CommandParameter="{Binding Action}">
+                              <local:IconVisual Moniker="{Binding Icon}" />
+                            </Button>
+                          </local:HotkeyHint>
                           <local:AnchorPanel Classes="world-caption-anchor" IsVisible="{Binding #ActionSlot.IsPointerOver}">
                             <StackPanel Classes="world-caption">
                               <local:OutlinedTextBlock Classes="world-caption" Text="{Binding Label}" />
@@ -387,11 +396,13 @@
                   </ItemsControl>
                   <StackPanel Classes="world-stack-card-action-row">
                     <Panel>
-                      <Button x:Name="InspectButton"
-                              Classes="socket world card"
-                              Command="{Binding #Screen.((local:WorldScreenViewModel)DataContext).InspectStackCommand}">
-                        <local:IconVisual Moniker="Stack" />
-                      </Button>
+                      <local:HotkeyHint Text="{local:Text 'T'}">
+                        <Button x:Name="InspectButton"
+                                Classes="socket world card"
+                                Command="{Binding #Screen.((local:WorldScreenViewModel)DataContext).InspectStackCommand}">
+                          <local:IconVisual Moniker="Stack" />
+                        </Button>
+                      </local:HotkeyHint>
                       <local:AnchorPanel Classes="world-caption-anchor" IsVisible="{Binding #InspectButton.IsPointerOver}">
                         <StackPanel Classes="world-caption">
                           <local:OutlinedTextBlock Classes="world-caption" Text="{local:Text 'Inspect'}" />
@@ -402,11 +413,13 @@
                       </local:AnchorPanel>
                     </Panel>
                     <Panel>
-                      <Button x:Name="ContinueButton"
-                              Classes="socket world card"
-                              Command="{Binding #Screen.((local:WorldScreenViewModel)DataContext).ContinuePathCommand}">
-                        <local:IconVisual Moniker="ChevronsRight" />
-                      </Button>
+                      <local:HotkeyHint Text="{local:Text 'M'}">
+                        <Button x:Name="ContinueButton"
+                                Classes="socket world card"
+                                Command="{Binding #Screen.((local:WorldScreenViewModel)DataContext).ContinuePathCommand}">
+                          <local:IconVisual Moniker="ChevronsRight" />
+                        </Button>
+                      </local:HotkeyHint>
                       <local:AnchorPanel Classes="world-caption-anchor" IsVisible="{Binding #ContinueButton.IsPointerOver}">
                         <StackPanel Classes="world-caption">
                           <local:OutlinedTextBlock Classes="world-caption" Text="{local:Text 'Continue'}" />
@@ -417,11 +430,13 @@
                       </local:AnchorPanel>
                     </Panel>
                     <Panel>
-                      <Button x:Name="FinishButton"
-                              Classes="socket world card"
-                              Command="{Binding #Screen.((local:WorldScreenViewModel)DataContext).FinishStackCommand}">
-                        <local:IconVisual Moniker="Check" />
-                      </Button>
+                      <local:HotkeyHint Text="{local:Text 'Enter'}">
+                        <Button x:Name="FinishButton"
+                                Classes="socket world card"
+                                Command="{Binding #Screen.((local:WorldScreenViewModel)DataContext).FinishStackCommand}">
+                          <local:IconVisual Moniker="Check" />
+                        </Button>
+                      </local:HotkeyHint>
                       <local:AnchorPanel Classes="world-caption-anchor" IsVisible="{Binding #FinishButton.IsPointerOver}">
                         <StackPanel Classes="world-caption">
                           <local:OutlinedTextBlock Classes="world-caption" Text="{local:Text 'Done'}" />
@@ -445,25 +460,27 @@
             <Panel.RenderTransform>
               <Rotate3DTransform AngleX="16" Depth="560" />
             </Panel.RenderTransform>
-            <Button x:Name="EndTurnButton"
-                    Classes="world-medallion cached"
-                    Classes.highlighted="{Binding IsEndTurnHighlighted}"
-                    Command="{Binding EndTurnCommand}">
-              <Panel>
-                <Border Classes="current-player-portrait"
-                        Classes.shown="{Binding CurrentPlayerPortraitKey, Converter={x:Static ObjectConverters.IsNotNull}}"
-                        IsVisible="{Binding CurrentPlayerPortraitKey, Converter={x:Static ObjectConverters.IsNotNull}}">
-                  <Panel>
-                    <local:SpriteVisual SpriteKey="{Binding CurrentPlayerPortraitKey}" />
-                    <Image Source="{x:Static local:MedallionTexture.FaceOverlay}" />
-                  </Panel>
-                </Border>
-                <StackPanel Spacing="4" HorizontalAlignment="Center" VerticalAlignment="Center">
-                  <local:EndTurnIconDecorator IsSpinning="{Binding !IsViewPlayerTurn}" />
-                  <local:OutlinedTextBlock Text="{local:Text 'End turn'}" />
-                </StackPanel>
-              </Panel>
-            </Button>
+            <local:HotkeyHint Classes="medallion" Text="{local:Text 'E'}">
+              <Button x:Name="EndTurnButton"
+                      Classes="world-medallion cached"
+                      Classes.highlighted="{Binding IsEndTurnHighlighted}"
+                      Command="{Binding EndTurnCommand}">
+                <Panel>
+                  <Border Classes="current-player-portrait"
+                          Classes.shown="{Binding CurrentPlayerPortraitKey, Converter={x:Static ObjectConverters.IsNotNull}}"
+                          IsVisible="{Binding CurrentPlayerPortraitKey, Converter={x:Static ObjectConverters.IsNotNull}}">
+                    <Panel>
+                      <local:SpriteVisual SpriteKey="{Binding CurrentPlayerPortraitKey}" />
+                      <Image Source="{x:Static local:MedallionTexture.FaceOverlay}" />
+                    </Panel>
+                  </Border>
+                  <StackPanel Spacing="4" HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <local:EndTurnIconDecorator IsSpinning="{Binding !IsViewPlayerTurn}" />
+                    <local:OutlinedTextBlock Text="{local:Text 'End turn'}" />
+                  </StackPanel>
+                </Panel>
+              </Button>
+            </local:HotkeyHint>
           </Panel>
         </local:MedallionCornerDecorator>
         <local:AnchorPanel Classes="world-caption-anchor medallion" IsVisible="{Binding #EndTurnButton.IsPointerOver}">

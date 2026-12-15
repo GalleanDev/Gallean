@@ -827,12 +827,12 @@ public sealed class VisualTests
 
         (GameViewModel gameViewModel, GameView window) = Initialize(sb, BaseWidth, BaseHeight);
 
-        gameViewModel.UpdateSettings(GameSettings.Create(100, 100, false, 100, 5, 10, BattleSpeed.Normal, UiSize.Normal, true, MovementSpeed.Normal, Language.Russian, null, BattlePosition.Left, true, true));
+        gameViewModel.UpdateSettings(GameSettings.Create(100, 100, false, 100, 5, 10, BattleSpeed.Normal, UiSize.Normal, true, MovementSpeed.Normal, Language.Russian, null, BattlePosition.Left, true, true, false));
         gameViewModel.ShowScreen(new ScenarioSelectScreenViewModel(gameViewModel, NullAssetPreloader.Instance, texts, definitions, campaigns, customScenarios: []));
 
         await CaptureAsync(window);
 
-        gameViewModel.UpdateSettings(GameSettings.Create(100, 100, false, 100, 5, 10, BattleSpeed.Normal, UiSize.Normal, true, MovementSpeed.Normal, Language.English, null, BattlePosition.Left, true, true));
+        gameViewModel.UpdateSettings(GameSettings.Create(100, 100, false, 100, 5, 10, BattleSpeed.Normal, UiSize.Normal, true, MovementSpeed.Normal, Language.English, null, BattlePosition.Left, true, true, false));
     }
 
     [AvaloniaTest]
@@ -1215,6 +1215,49 @@ public sealed class VisualTests
         await gameModel.World.DispatchCommandAsync(new WorldStartGameCommand());
         WorldScreenViewModel world = new(gameModel, gameViewModel, new RandomProvider(0));
         gameViewModel.ShowScreen(world);
+
+        await WaitForWorldAsync(window);
+
+        await CaptureAsync(window);
+    }
+
+    [AvaloniaTest]
+    public async Task WorldMapGridTest()
+    {
+        using Sandbox sb = Sandbox.Create();
+
+        GameModel gameModel = LoadScenario(null);
+
+        (GameViewModel gameViewModel, GameView window) = Initialize(sb, BaseWidth, BaseHeight);
+
+        gameViewModel.UpdateSettings(gameViewModel.Settings with { MapGrid = true });
+
+        await gameModel.World.DispatchCommandAsync(new WorldStartGameCommand());
+        WorldScreenViewModel world = new(gameModel, gameViewModel, new RandomProvider(0));
+        gameViewModel.ShowScreen(world);
+
+        await WaitForWorldAsync(window);
+
+        await CaptureAsync(window);
+    }
+
+    [AvaloniaTest]
+    public async Task WorldHotkeyHintsTest()
+    {
+        using Sandbox sb = Sandbox.Create();
+
+        GameModel gameModel = LoadScenario(null);
+
+        (GameViewModel gameViewModel, GameView window) = Initialize(sb, BaseWidth, BaseHeight);
+
+        await gameModel.World.DispatchCommandAsync(new WorldStartGameCommand());
+        WorldScreenViewModel world = new(gameModel, gameViewModel, new RandomProvider(0));
+        gameViewModel.ShowScreen(world);
+
+        await WaitForWorldAsync(window);
+
+        world.SelectNextStackCommand.Execute(null);
+        window.KeyPress(Key.LeftAlt, RawInputModifiers.Alt, PhysicalKey.AltLeft, null);
 
         await WaitForWorldAsync(window);
 
@@ -3440,12 +3483,12 @@ public sealed class VisualTests
 
         StackTabViewModel tab = Assert.IsOfType<StackTabViewModel>(management.Tabs[0]);
 
-        tab.DragDrop.BeginDrag(tab.Inventory.Items[0].Reference);
+        tab.DragDrop.BeginDrag(tab.InventoryTransfer.Inventory.Items[0].Reference);
 
         await CaptureAsync(window, "potion");
 
         tab.DragDrop.EndDrag();
-        tab.DragDrop.BeginDrag(tab.Inventory.Items[1].Reference);
+        tab.DragDrop.BeginDrag(tab.InventoryTransfer.Inventory.Items[1].Reference);
 
         await CaptureAsync(window, "scroll");
 
@@ -3459,6 +3502,122 @@ public sealed class VisualTests
         window.MouseMove(unitCenter + new Point(160, 30));
 
         await CaptureAsync(window, "unit");
+    }
+
+    [AvaloniaTest]
+    public async Task StackDropItemTest()
+    {
+        using Sandbox sb = Sandbox.Create();
+
+        GameModel scenarioModel = LoadScenario(null);
+        WorldRaceDefinition humans = scenarioModel.Definitions.GetRace(WorldRace.Human);
+        UnitDefinition leaderDefinition = scenarioModel.Definitions.GetUnit(humans.Leaders[0]);
+        UnitDefinition soldierDefinition = scenarioModel.Definitions.GetUnit(humans.Units[0]);
+        ItemDefinition potionDefinition = scenarioModel.Definitions.GetItem(new ItemDefinitionId("G000IG0005"));
+        ItemDefinition elixirDefinition = scenarioModel.Definitions.GetItem(new ItemDefinitionId("G000IG0006"));
+        ItemDefinition artifactDefinition = scenarioModel.Definitions.GetItem(new ItemDefinitionId("G000IG1002"));
+        ItemDefinition bannerDefinition = scenarioModel.Definitions.GetItem(new ItemDefinitionId("G000IG2001"));
+        ItemDefinition tomeDefinition = scenarioModel.Definitions.GetItem(new ItemDefinitionId("G000IG3001"));
+        ItemDefinition scrollDefinition = scenarioModel.Definitions.GetItem(new ItemDefinitionId("G000IG5001"));
+        ItemDefinition staffDefinition = scenarioModel.Definitions.GetItem(new ItemDefinitionId("G000IG6001"));
+        UnitModifierDefinition artifactModifier = scenarioModel.Definitions.GetUnitModifier(Assert.NotNull(artifactDefinition.EquipmentModifierId));
+        UnitModifierDefinition bannerModifier = scenarioModel.Definitions.GetUnitModifier(Assert.NotNull(bannerDefinition.EquipmentModifierId));
+        UnitModifierDefinition tomeModifier = scenarioModel.Definitions.GetUnitModifier(Assert.NotNull(tomeDefinition.EquipmentModifierId));
+        SpellItemEffect scrollEffect = Assert.IsOfType<SpellItemEffect>(scrollDefinition.Effect);
+        WorldSpellDefinition scrollSpell = scenarioModel.Definitions.GetSpell(scrollEffect.SpellId);
+        SpellItemEffect staffEffect = Assert.IsOfType<SpellItemEffect>(staffDefinition.Effect);
+        WorldSpellDefinition staffSpell = scenarioModel.Definitions.GetSpell(staffEffect.SpellId);
+
+        WorldMap map = TestHelpers.SimpleMap(8, 8);
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Human, map);
+
+        WorldUnit leader = new(new WorldUnitId("leader"), leaderDefinition.Id, leaderDefinition.MaxHitpoints, 0, leaderDefinition.Level, [], null, false);
+        WorldUnit soldier = new(new WorldUnitId("soldier"), soldierDefinition.Id, soldierDefinition.MaxHitpoints, 0, soldierDefinition.Level, [], null, false);
+
+        IGameDefinitionProvider stackDefinitions = new TestGameDefinitionProviderBuilder()
+            .AddUnit(leaderDefinition)
+            .AddUnit(soldierDefinition)
+            .Build();
+
+        WorldStack stack = TestHelpers.SimpleStack(
+                new WorldStackId("stack"),
+                player.Id,
+                new WorldPosition(4, 4),
+                TestHelpers.StackUnitGrid(
+                    stackDefinitions,
+                    [
+                        (leader, GridPosition.FrontBottom),
+                        (soldier, GridPosition.FrontCenter)
+                    ]),
+                movementPoints: 20) with
+            {
+                Inventory = new WorldInventory(
+                [
+                    new WorldItem(new WorldItemId("Potion1"), potionDefinition.Id, Charges: null),
+                    new WorldItem(new WorldItemId("Potion2"), potionDefinition.Id, Charges: null),
+                    new WorldItem(new WorldItemId("Potion3"), potionDefinition.Id, Charges: null),
+                    new WorldItem(new WorldItemId("Elixir"), elixirDefinition.Id, Charges: null),
+                    new WorldItem(new WorldItemId("Artifact"), artifactDefinition.Id, Charges: null),
+                    new WorldItem(new WorldItemId("Banner"), bannerDefinition.Id, Charges: null),
+                    new WorldItem(new WorldItemId("Tome"), tomeDefinition.Id, Charges: null),
+                    new WorldItem(new WorldItemId("Scroll1"), scrollDefinition.Id, Charges: null),
+                    new WorldItem(new WorldItemId("Scroll2"), scrollDefinition.Id, Charges: null),
+                    new WorldItem(new WorldItemId("Staff"), staffDefinition.Id, Charges: null)
+                ])
+            };
+
+        (GameSession session, _) = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithRace(humans)
+            .WithPlayer(player)
+            .WithDefinition(leaderDefinition)
+            .WithDefinition(soldierDefinition)
+            .WithDefinition(potionDefinition)
+            .WithDefinition(elixirDefinition)
+            .WithDefinition(artifactDefinition)
+            .WithDefinition(artifactModifier)
+            .WithDefinition(bannerDefinition)
+            .WithDefinition(bannerModifier)
+            .WithDefinition(tomeDefinition)
+            .WithDefinition(tomeModifier)
+            .WithDefinition(scrollDefinition)
+            .WithDefinition(scrollSpell)
+            .WithDefinition(staffDefinition)
+            .WithDefinition(staffSpell)
+            .WithStack(stack)
+            .WithSubrace(TestHelpers.NeutralSubrace)
+            .BuildSession();
+
+        session.World.DispatchCommand(new WorldStartGameCommand());
+
+        GameModel gameModel = new(session, scenarioModel.Texts, NullLog.Instance, SynchronousTaskScheduler.Instance);
+        (GameViewModel gameViewModel, GameView window) = Initialize(sb, BaseWidth, BaseHeight);
+        WorldScreenViewModel world = new(gameModel, gameViewModel, new RandomProvider(0));
+        gameViewModel.ShowScreen(world);
+
+        await WaitForWorldAsync(window);
+
+        ManagementScreenViewModel management = ManagementScreenViewModel.CreateForStack(gameModel, gameViewModel, stack.Id);
+        gameViewModel.OpenScreen(management);
+
+        StackTabViewModel tab = Assert.IsOfType<StackTabViewModel>(management.Tabs[0]);
+
+        tab.DragDrop.BeginDrag(tab.InventoryTransfer.Inventory.Items[0].GroupReference);
+
+        await CaptureAsync(window, "drag");
+
+        await tab.DragDrop.DropAsync(tab.GroundDropZone.DropReference);
+
+        tab.DragDrop.BeginDrag(tab.InventoryTransfer.Inventory.Items[1].Reference);
+        await tab.DragDrop.DropAsync(tab.InventoryTransfer.OtherInventory.DropReference);
+
+        await CaptureAsync(window, "filled");
+
+        tab.DragDrop.BeginDrag(tab.InventoryTransfer.Inventory.Items[0].Reference);
+
+        await CaptureAsync(window, "filled-drag");
     }
 
     [AvaloniaTest]
@@ -3855,7 +4014,7 @@ public sealed class VisualTests
 
         await gameModel.World.DispatchCommandAsync(new WorldStartGameCommand());
 
-        gameViewModel.UpdateSettings(GameSettings.Create(100, 100, false, 100, 5, 10, BattleSpeed.Normal, UiSize.Normal, true, MovementSpeed.Normal, Language.German, null, BattlePosition.Left, true, true));
+        gameViewModel.UpdateSettings(GameSettings.Create(100, 100, false, 100, 5, 10, BattleSpeed.Normal, UiSize.Normal, true, MovementSpeed.Normal, Language.German, null, BattlePosition.Left, true, true, false));
         gameViewModel.OpenScreen(ManagementScreenViewModel.CreateForStack(gameModel, gameViewModel, hero.Id));
 
         await SkipFramesAsync(5);
@@ -3865,7 +4024,7 @@ public sealed class VisualTests
 
         await CaptureAsync(window);
 
-        gameViewModel.UpdateSettings(GameSettings.Create(100, 100, false, 100, 5, 10, BattleSpeed.Normal, UiSize.Normal, true, MovementSpeed.Normal, Language.English, null, BattlePosition.Left, true, true));
+        gameViewModel.UpdateSettings(GameSettings.Create(100, 100, false, 100, 5, 10, BattleSpeed.Normal, UiSize.Normal, true, MovementSpeed.Normal, Language.English, null, BattlePosition.Left, true, true, false));
     }
 
     [AvaloniaTest]
@@ -6024,6 +6183,54 @@ public sealed class VisualTests
     }
 
     [AvaloniaTest]
+    public async Task BattleHotkeyHintsTest()
+    {
+        using Sandbox sb = Sandbox.Create();
+
+        GameModel gameModel = LoadScenario(null);
+        WorldRaceDefinition attackers = gameModel.Definitions.GetRace(WorldRace.Human);
+        WorldRaceDefinition defenders = gameModel.Definitions.GetRace(WorldRace.Undead);
+
+        BattleStateBuilder builder = new(gameModel.Definitions);
+
+        builder.Add(MakeBattleUnit(0, attackers.Leaders[0], BattleSide.Attacker, gameModel));
+        builder.Add(MakeBattleUnit(1, attackers.Units[0], BattleSide.Attacker, gameModel));
+        builder.Add(MakeBattleUnit(2, attackers.Units[1], BattleSide.Attacker, gameModel));
+
+        builder.Add(MakeBattleUnit(3, defenders.Leaders[0], BattleSide.Defender, gameModel));
+        builder.Add(MakeBattleUnit(4, defenders.Units[0], BattleSide.Defender, gameModel));
+        builder.Add(MakeBattleUnit(5, defenders.Units[1], BattleSide.Defender, gameModel));
+
+        EngineContext engine = new(new RandomProvider(0), gameModel.Definitions, gameModel.Stats, GameScenarioProvider.Empty, new GlobalVariables());
+
+        await gameModel.RunAsync(() =>
+        {
+            gameModel.Session.StartBattle(new BattleSession(
+                engine,
+                builder.Build(BattleModifiers.None, TestHelpers.SimpleBattleInfo()),
+                NullBattleUnitUpgradeResolver.Instance,
+                _ => { },
+                isAttackerAi: false,
+                isDefenderAi: false,
+                canAutoResolve: true,
+                new WorldPosition(0, 0)));
+        });
+        BattleModel battle = Assert.NotNull(gameModel.ActiveBattle);
+
+        (GameViewModel gameViewModel, GameView window) = Initialize(sb, BaseWidth, BaseHeight);
+
+        gameViewModel.ShowScreen(new BattleScreenViewModel(gameModel, battle, gameViewModel, assets, NullAssetPreloader.Instance, MusicQueue.Create([new AssetSoundKey.BattleMusic(Variant: 0)], isLooping: true), new RandomProvider(0)));
+
+        await WaitForBattleAsync(window);
+
+        window.KeyPress(Key.LeftAlt, RawInputModifiers.Alt, PhysicalKey.AltLeft, null);
+
+        await WaitForBattleAsync(window);
+
+        await CaptureAsync(window);
+    }
+
+    [AvaloniaTest]
     public async Task BattleReachAllTest()
     {
         using Sandbox sb = Sandbox.Create();
@@ -6205,7 +6412,7 @@ public sealed class VisualTests
 
         (GameViewModel gameViewModel, GameView window) = Initialize(sb, BaseWidth, BaseHeight);
 
-        gameViewModel.UpdateSettings(GameSettings.Create(100, 100, false, 50, 5, 10, BattleSpeed.Normal, UiSize.Normal, true, MovementSpeed.Normal, Language.English, null, BattlePosition.Left, true, true));
+        gameViewModel.UpdateSettings(GameSettings.Create(100, 100, false, 50, 5, 10, BattleSpeed.Normal, UiSize.Normal, true, MovementSpeed.Normal, Language.English, null, BattlePosition.Left, true, true, false));
         gameViewModel.ShowScreen(new BattleScreenViewModel(gameModel, battle, gameViewModel, assets, NullAssetPreloader.Instance, MusicQueue.Create([new AssetSoundKey.BattleMusic(Variant: 0)], isLooping: true), new RandomProvider(0)));
 
         await WaitForBattleAsync(window);

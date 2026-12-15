@@ -193,7 +193,7 @@ public sealed class WorldRenderPerformanceTests
 
         WorldMap map = new(mapSide, mapSide, cells.MoveToImmutable());
 
-        return new WorldRenderState(Terrain: new MapTerrain(map, tiles, [WorldMapTerrain.Human], []), MapObjects: [], Stacks: [], Animation: null, TerrainExpansion: null, Clouds: [], FogTiles: fogTiles, ObjectiveMarkers: [], AmbientSounds: [], SelectedPath: null, Cursors: [], Reach: null, Highlights: new HighlightOverlay([]), Minimap: new MinimapState(mapSide, mapSide, [], []));
+        return new WorldRenderState(Terrain: new MapTerrain(map, tiles, [WorldMapTerrain.Human], []), MapObjects: [], Stacks: [], Animation: null, TerrainExpansion: null, Clouds: [], FogTiles: fogTiles, ObjectiveMarkers: [], AmbientSounds: [], SelectedPath: null, Cursors: [], MapGrid: null, Reach: null, Highlights: new HighlightOverlay([]), Minimap: new MinimapState(mapSide, mapSide, [], []));
     }
 
     private static WorldRenderState AddMapObjects(WorldRenderState state)

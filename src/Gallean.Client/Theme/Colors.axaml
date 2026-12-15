@@ -373,7 +373,14 @@
   <SolidColorBrush x:Key="DropZoneBackgroundBrush" Color="{x:Static local:Theme+DropZone.BackgroundColor}" />
   <SolidColorBrush x:Key="DropZoneHoverBackgroundBrush" Color="{x:Static local:Theme+DropZone.HoverBackgroundColor}" />
   <SolidColorBrush x:Key="DropZoneBackdropBrush" Color="{x:Static local:Theme+DropZone.BackdropColor}" />
+  <SolidColorBrush x:Key="DropZoneBackdropFadeBrush" Color="{x:Static local:Theme+DropZone.BackdropFadeColor}" />
+  <SolidColorBrush x:Key="DropZoneBackdropDenseBrush" Color="{x:Static local:Theme+DropZone.BackdropDenseColor}" />
   <SolidColorBrush x:Key="DropZoneShadowBrush" Color="{x:Static local:Theme+DropZone.ShadowColor}" />
+  <LinearGradientBrush x:Key="DropZoneBackdropGradientBrush" StartPoint="50%,0%" EndPoint="50%,100%">
+    <GradientStop Offset="0" Color="{x:Static local:Theme+DropZone.BackdropFadeColor}" />
+    <GradientStop Offset="0.3" Color="{x:Static local:Theme+DropZone.BackdropColor}" />
+    <GradientStop Offset="1" Color="{x:Static local:Theme+DropZone.BackdropDenseColor}" />
+  </LinearGradientBrush>
   <SolidColorBrush x:Key="DropZoneBorderBrush" Color="{DynamicResource AccentColor}" Opacity="0.67" />
   <SolidColorBrush x:Key="DropZoneHoverBorderBrush" Color="{DynamicResource AccentLightColor}" />
   <SolidColorBrush x:Key="DropZoneTextBrush" Color="{DynamicResource AccentColor}" />
@@ -1035,6 +1042,9 @@
   <SolidColorBrush x:Key="WorldHighlightRiotBrush" Color="{x:Static local:Theme+World+Highlight.RiotColor}" />
   <SolidColorBrush x:Key="WorldHighlightObjectBrush" Color="{x:Static local:Theme+World+Highlight.ObjectColor}" />
   <SolidColorBrush x:Key="WorldHighlightOwnedBrush" Color="{x:Static local:Theme+World+Highlight.OwnedColor}" />
+
+  <SolidColorBrush x:Key="WorldMapGridLightLineBrush" Color="{x:Static local:Theme+World+MapGrid.LightLineColor}" />
+  <SolidColorBrush x:Key="WorldMapGridDarkLineBrush" Color="{x:Static local:Theme+World+MapGrid.DarkLineColor}" />
 
   <SolidColorBrush x:Key="WorldReachFillBrush" Color="{x:Static local:Theme+World+Reach.FillColor}" />
   <SolidColorBrush x:Key="WorldReachFeatherBrush" Color="{x:Static local:Theme+World+Reach.FeatherColor}" />

@@ -6,7 +6,7 @@ using Gallean.Engine;
 namespace Gallean.Client;
 
 internal abstract partial class StackTabViewModel
-    : ManagementTabViewModel, IUnitGridSelectionProvider, IInventoryProvider, IDragDropProvider, IDragDropHost
+    : ManagementTabViewModel, IUnitGridSelectionProvider, IInventoryTransferProvider, IInventoryProvider, IDragDropProvider, IDragDropHost
 {
     public enum UnitActionType
     {
@@ -17,6 +17,7 @@ internal abstract partial class StackTabViewModel
     private readonly UnitGridSelectionViewModel unitSelection;
     private WorldStack? currentStack;
     private WorldGetStackInfoCommand.Result stackInfo = new([], OccupiedLeadership: 0, TotalLeadership: 0);
+    private ImmutableArray<WorldItemId> bagItemIds = [];
 
     protected StackTabViewModel(
         GameModel gameModel,
@@ -31,11 +32,11 @@ internal abstract partial class StackTabViewModel
         unitSelection = new UnitGridSelectionViewModel(gameModel, this);
         UnitGrid = new UnitGridViewModel(gameModel, unitSelection, isFacingLeft: false);
         Equipment = new LeaderEquipmentViewModel(gameModel);
-        Inventory = new InventoryViewModel(gameModel, this);
+        InventoryTransfer = new InventoryTransferViewModel(gameModel, this, this);
         DragDrop = new DragDropViewModel(gameModel, this);
-        DropZones = [SpellDropZone, GroundDropZone, DismissDropZone];
+        DropZones = [SpellDropZone, DismissDropZone];
 
-        RegisterSnapshotGatedCommands(OpenSpellItemsCommand);
+        RegisterSnapshotGatedCommands(OpenSpellItemsCommand, DropBagCommand);
     }
 
     public ManagementScreenViewModel Screen { get; }
@@ -45,7 +46,7 @@ internal abstract partial class StackTabViewModel
 
     public UnitGridViewModel UnitGrid { get; }
     public LeaderEquipmentViewModel Equipment { get; }
-    public InventoryViewModel Inventory { get; }
+    public InventoryTransferViewModel InventoryTransfer { get; }
     public DragDropViewModel DragDrop { get; }
     public DropZoneViewModel GroundDropZone { get; } = new();
     public DropZoneViewModel SpellDropZone { get; } = new();
@@ -55,6 +56,9 @@ internal abstract partial class StackTabViewModel
 
     [ObservableProperty]
     public partial bool HasStack { get; private set; }
+
+    [ObservableProperty]
+    public partial bool IsBagVisible { get; private set; }
 
     [ObservableProperty]
     public partial StackLeaderViewModel? Leader { get; private set; }
@@ -81,10 +85,30 @@ internal abstract partial class StackTabViewModel
 
     async Task IInventoryProvider.ReorderItemsAsync(InventoryViewModel inventory, ImmutableArray<WorldItemId> itemIds)
     {
-        if (currentStack is not null)
+        if (inventory == InventoryTransfer.OtherInventory)
         {
-            await TryDispatchWorldActionAsync(new WorldReorderInventoryCommand(new WorldUnitGroup.Stack(currentStack.Id), itemIds));
+            bagItemIds = itemIds;
         }
+        else if (currentStack is not null)
+        {
+            await TryDispatchWorldActionAsync(new WorldReorderInventoryCommand(new WorldUnitGroup.Stack(currentStack.Id), [.. itemIds, .. bagItemIds]));
+        }
+    }
+
+    async Task<bool> IInventoryTransferProvider.TransferItemAsync(WorldItemId itemId, InventoryTransferDirection direction)
+    {
+        bagItemIds = direction switch
+        {
+            InventoryTransferDirection.ToOther => bagItemIds.Add(itemId),
+            InventoryTransferDirection.FromOther => bagItemIds.Remove(itemId)
+        };
+
+        return true;
+    }
+
+    void IInventoryTransferProvider.OnItemTransferred()
+    {
+        RefreshView();
     }
 
     async Task IDragDropProvider.DropAsync(IDragSourceReference source, IDragTargetReference target)
@@ -151,16 +175,24 @@ internal abstract partial class StackTabViewModel
                 await UseItemOnUnitAsync(stack, item, targetSlot.Position);
                 break;
 
-            case (LeaderEquipmentSlotReference sourceSlot, InventoryReference or InventorySlotReference):
+            case (LeaderEquipmentSlotReference sourceSlot, InventoryReference targetInventory) when targetInventory.Inventory == InventoryTransfer.Inventory:
                 await TryDispatchWorldActionAsync(new WorldUnequipItemCommand(stack.Id, sourceSlot.Slot));
                 break;
 
-            case (InventorySlotReference sourceSlot, InventorySlotReference targetSlot):
-                await Inventory.SwapItemsAsync(sourceSlot, targetSlot);
+            case (LeaderEquipmentSlotReference sourceSlot, InventorySlotReference targetSlot) when targetSlot.Inventory == InventoryTransfer.Inventory:
+                await TryDispatchWorldActionAsync(new WorldUnequipItemCommand(stack.Id, sourceSlot.Slot));
                 break;
 
-            case (_, DropZoneReference zone) when zone.Zone == GroundDropZone:
-                DropOnGround(stack, item);
+            case (InventorySlotReference sourceSlot, InventoryReference targetInventory):
+                await InventoryTransfer.DropItemAsync(sourceSlot, targetInventory);
+                break;
+
+            case (InventorySlotReference sourceSlot, InventorySlotReference targetSlot):
+                await InventoryTransfer.DropItemAsync(sourceSlot, targetSlot);
+                break;
+
+            case (InventorySlotReference sourceSlot, DropZoneReference zone) when zone.Zone == GroundDropZone:
+                await InventoryTransfer.TransferItemAsync(sourceSlot);
                 break;
 
             case (_, DropZoneReference zone) when zone.Zone == SpellDropZone:
@@ -245,13 +277,33 @@ internal abstract partial class StackTabViewModel
         }
     }
 
-    private void DropOnGround(WorldStack stack, WorldItem item)
+    private bool CanDropOnGround(WorldStack stack)
     {
-        if (Game.RootScreen is WorldScreenViewModel world)
+        WorldPlan plan = WorldPlan.For(WorldState);
+        WorldFortification? fortification = plan.GetFortificationAt(stack.Position);
+
+        return Game.RootScreen is WorldScreenViewModel && fortification is null;
+    }
+
+    private ImmutableArray<WorldItem> ResolveBagItems(WorldStack stack)
+    {
+        ImmutableArray<WorldItem>.Builder items = ImmutableArray.CreateBuilder<WorldItem>();
+
+        if (CanDropOnGround(stack))
         {
-            Screen.Close();
-            world.SelectAction(new WorldCursorAction.DropItem(stack.Id, item.Id));
+            foreach (WorldItemId itemId in bagItemIds)
+            {
+                foreach (WorldItem item in stack.Inventory.Items)
+                {
+                    if (item.Id == itemId)
+                    {
+                        items.Add(item);
+                    }
+                }
+            }
         }
+
+        return items.ToImmutable();
     }
 
     private async Task UseSpellItemAsync(WorldStack stack, WorldItem item)
@@ -359,7 +411,16 @@ internal abstract partial class StackTabViewModel
             TargetingPromptText = null;
         }
 
-        Inventory.Update(stack.Inventory, WorldState.Players[ViewPlayerId].Resources, IsInventoryDropTarget(stack, dragged));
+        ImmutableArray<WorldItem> bagItems = ResolveBagItems(stack);
+
+        bagItemIds = [.. bagItems.Select(item => item.Id)];
+        IsBagVisible = !bagItems.IsEmpty;
+
+        InventoryTransfer.Update(
+            new WorldInventory(stack.Inventory.Items.RemoveRange(bagItems)),
+            new WorldInventory(bagItems),
+            WorldState.Players[ViewPlayerId].Resources,
+            BuildTransferHighlight(stack, dragged));
 
         StackLeaderViewModel leader = StackLeaderViewModel.Create(
             Screen, stack, stackInfo, WorldState.Players[stack.OwnerId], GameModel.Definitions, GameModel.Texts, GameModel.Stats);
@@ -374,6 +435,7 @@ internal abstract partial class StackTabViewModel
         UpdateDismissDropZone(stack, dragged);
 
         OpenSpellItemsCommand.NotifyCanExecuteChanged();
+        DropBagCommand.NotifyCanExecuteChanged();
     }
 
     private WorldGetStackInfoCommand.Result ResolveStackInfo(WorldStack stack)
@@ -512,18 +574,23 @@ internal abstract partial class StackTabViewModel
         return slots;
     }
 
-    private bool IsInventoryDropTarget(WorldStack stack, IDragSourceReference? dragged)
+    private InventoryTransferDirection? BuildTransferHighlight(WorldStack stack, IDragSourceReference? dragged)
     {
-        if (dragged is LeaderEquipmentSlotReference source)
+        if (dragged is LeaderEquipmentSlotReference equipmentSlot)
         {
-            WorldCommandResult commandResult = GameModel.World.DryRunCommand(new WorldUnequipItemCommand(stack.Id, source.Slot));
+            WorldCommandResult commandResult = GameModel.World.DryRunCommand(new WorldUnequipItemCommand(stack.Id, equipmentSlot.Slot));
 
-            return !commandResult.Failed;
+            if (!commandResult.Failed)
+            {
+                return InventoryTransferDirection.FromOther;
+            }
         }
-        else
+        else if (dragged is InventorySlotReference inventorySlot && IsBagVisible)
         {
-            return false;
+            return InventoryTransfer.GetTransferDirection(inventorySlot);
         }
+
+        return null;
     }
 
     private void UpdateDismissDropZone(WorldStack stack, IDragSourceReference? dragged)
@@ -562,16 +629,21 @@ internal abstract partial class StackTabViewModel
             return;
         }
 
-        WorldPlan plan = WorldPlan.For(WorldState);
-        WorldFortification? fortification = plan.GetFortificationAt(stack.Position);
         ItemDefinition definition = GameModel.Definitions.GetItem(item.DefinitionId);
         string name = GameModel.Texts.GetGlobalText(definition.NameTextId).Text;
 
-        if (dragged is InventorySlotReference &&
-            Game.RootScreen is WorldScreenViewModel &&
-            fortification is null)
+        if (dragged is InventorySlotReference sourceSlot && !IsBagVisible && CanDropOnGround(stack))
         {
-            GroundDropZone.Show(Tr("Drop {0}", name));
+            ImmutableArray<WorldItem> items = sourceSlot.Inventory.GetItems(sourceSlot.Index, sourceSlot.Count);
+
+            if (items.Length > 1)
+            {
+                GroundDropZone.Show(Tr("Drop {0} ({1})", name, items.Length));
+            }
+            else
+            {
+                GroundDropZone.Show(Tr("Drop {0}", name));
+            }
         }
         else
         {
@@ -593,7 +665,7 @@ internal abstract partial class StackTabViewModel
         WorldUseItemCommand command = new(new WorldUnitGroup.Stack(stack.Id), item.Id, null);
         WorldCommandResult commandResult = GameModel.World.DryRunCommand(command);
 
-        return commandResult.Error is not (WorldCommandError.MissingLeaderAbility or WorldCommandError.UnitDead);
+        return commandResult.Error is not (WorldCommandError.MissingLeaderAbility or WorldCommandError.LeaderDead);
     }
 
     protected void ShowNoStack()
@@ -606,13 +678,17 @@ internal abstract partial class StackTabViewModel
 
         unitSelection.ClearSelection();
         UnitGrid.Update(UnitGrid<WorldUnit>.Empty, showsPurchaseHints: false);
-        Inventory.Reset();
+        bagItemIds = [];
+        IsBagVisible = false;
+        InventoryTransfer.Inventory.Reset();
+        InventoryTransfer.OtherInventory.Reset();
         Equipment.Reset();
         GroundDropZone.Hide();
         SpellDropZone.Hide();
         DismissDropZone.Hide();
 
         OpenSpellItemsCommand.NotifyCanExecuteChanged();
+        DropBagCommand.NotifyCanExecuteChanged();
 
         Leader = null;
         StackGridTitle = string.Empty;
@@ -652,7 +728,21 @@ internal abstract partial class StackTabViewModel
                 UnitActionType.LockType => Tr("No units can have their type locked")
             };
 
-            Game.ShowInfo(icon, caption, null);
+            string? details = null;
+
+            foreach (WorldUnitActionInfo unit in stackInfo.Units)
+            {
+                WorldCommandError? unitError = GetActionError(type, unit);
+
+                if (unitError is WorldCommandError.LeaderDead)
+                {
+                    details = WorldCommandErrorFormatter.Format(unitError.Value);
+
+                    break;
+                }
+            }
+
+            Game.ShowInfo(icon, caption, details);
         }
     }
 
@@ -828,6 +918,23 @@ internal abstract partial class StackTabViewModel
         }
 
         return false;
+    }
+
+    [RelayCommand(CanExecute = nameof(CanDropBag))]
+    private void DropBag()
+    {
+        if (currentStack is not null && Game.RootScreen is WorldScreenViewModel world)
+        {
+            WorldCursorAction.DropItems action = new(currentStack.Id, bagItemIds);
+
+            Screen.Close();
+            world.SelectAction(action);
+        }
+    }
+
+    private bool CanDropBag()
+    {
+        return IsBagVisible;
     }
 
     [RelayCommand]

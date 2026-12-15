@@ -30,7 +30,10 @@ internal sealed partial class GameView : Window
         ScalingChanged += OnScalingChanged;
         PositionChanged += OnPositionChanged;
         Resized += OnResized;
+        Deactivated += OnDeactivated;
 
+        AddHandler(KeyDownEvent, OnHintsKeyDown, RoutingStrategies.Tunnel, true);
+        AddHandler(KeyUpEvent, OnHintsKeyUp, RoutingStrategies.Tunnel, true);
         AddHandler(PointerPressedEvent, OnDetailsPointerPressed, RoutingStrategies.Tunnel, true);
         AddHandler(PointerReleasedEvent, OnDetailsPointerReleased, RoutingStrategies.Tunnel, true);
         AddHandler(PointerCaptureLostEvent, OnDetailsPointerCaptureLost, RoutingStrategies.Tunnel, true);
@@ -93,6 +96,7 @@ internal sealed partial class GameView : Window
         ScalingChanged -= OnScalingChanged;
         PositionChanged -= OnPositionChanged;
         Resized -= OnResized;
+        Deactivated -= OnDeactivated;
 
         base.OnClosed(e);
     }
@@ -341,6 +345,27 @@ internal sealed partial class GameView : Window
 
             assets.SetMaxPixelScale(pixelScale);
         }
+    }
+
+    private void OnHintsKeyDown(object? sender, KeyEventArgs e)
+    {
+        if (e.Key is Key.LeftAlt or Key.RightAlt)
+        {
+            ViewModel?.ShowHints = true;
+        }
+    }
+
+    private void OnHintsKeyUp(object? sender, KeyEventArgs e)
+    {
+        if (e.Key is Key.LeftAlt or Key.RightAlt)
+        {
+            ViewModel?.ShowHints = false;
+        }
+    }
+
+    private void OnDeactivated(object? sender, EventArgs e)
+    {
+        ViewModel?.ShowHints = false;
     }
 
     private void OnDetailsPointerPressed(object? sender, PointerPressedEventArgs e)

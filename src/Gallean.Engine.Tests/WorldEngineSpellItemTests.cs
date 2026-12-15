@@ -423,7 +423,7 @@ public sealed class WorldEngineSpellItemTests
                 new WorldUnitGroup.Stack(stack.Id),
                 scrollItem.Id,
                 new WorldItemTarget.Map(new WorldSpellTarget(new WorldPosition(0, 0), Radius: 0))),
-            WorldCommandError.UnitDead);
+            WorldCommandError.LeaderDead);
     }
 
     [Test]

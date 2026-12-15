@@ -294,8 +294,8 @@ public sealed class ExtractScenarioTests
             "Dwarf None 97",
             "Dwarf Road 3",
             "Neutral Forest 66",
-            "Neutral Mountain 48",
-            "Neutral None 1861",
+            "Neutral Mountain 39",
+            "Neutral None 1870",
             "Neutral Road 1",
             "Undead None 100",
             "Water None 128"

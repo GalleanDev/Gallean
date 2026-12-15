@@ -10,6 +10,7 @@ internal sealed record WorldRenderRequest(
     WorldAnimationState? Animation,
     bool IsPlayingEvent,
     bool ReachHighlightEnabled,
+    bool MapGridEnabled,
     bool ObjectHighlightEnabled)
 {
     public bool Equals(WorldRenderRequest? other)
@@ -31,6 +32,7 @@ internal sealed record WorldRenderRequest(
                Animation == other.Animation &&
                IsPlayingEvent == other.IsPlayingEvent &&
                ReachHighlightEnabled == other.ReachHighlightEnabled &&
+               MapGridEnabled == other.MapGridEnabled &&
                ObjectHighlightEnabled == other.ObjectHighlightEnabled;
     }
 
@@ -45,6 +47,7 @@ internal sealed record WorldRenderRequest(
         hash.Add(Animation);
         hash.Add(IsPlayingEvent);
         hash.Add(ReachHighlightEnabled);
+        hash.Add(MapGridEnabled);
         hash.Add(ObjectHighlightEnabled);
 
         return hash.ToHashCode();

@@ -2,16 +2,21 @@ namespace Gallean.Engine;
 
 internal partial class WorldEngine
 {
-    WorldState IWorldEventVisitor<WorldState, WorldState>.Visit(WorldItemDroppedEvent ev, WorldState state)
+    WorldState IWorldEventVisitor<WorldState, WorldState>.Visit(WorldItemsDroppedEvent ev, WorldState state)
     {
         WorldStack stack = state.Stacks[ev.StackId];
-        WorldInventory remaining = stack.Inventory.Remove(ev.Item);
+        WorldInventory remaining = stack.Inventory;
+
+        foreach (WorldItem item in ev.Items.Items)
+        {
+            remaining = remaining.Remove(item);
+        }
 
         WorldBag updatedBag;
 
         if (state.Bags.TryGetValue(ev.BagId, out WorldBag? bag))
         {
-            updatedBag = bag with { Inventory = bag.Inventory.Add(ev.Item) };
+            updatedBag = bag with { Inventory = bag.Inventory.AddRange(ev.Items.Items) };
         }
         else
         {
@@ -19,7 +24,7 @@ internal partial class WorldEngine
                 ev.BagId,
                 ev.Position,
                 new WorldObjectVariant(0),
-                new WorldInventory([ev.Item]),
+                ev.Items,
                 Context.Globals.AiDefaultPriority);
         }
 

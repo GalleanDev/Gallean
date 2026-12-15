@@ -235,9 +235,9 @@ public sealed class WorldEngineBagTests
         _ = engine.DispatchCommand(new WorldStartGameCommand());
 
         engine.CheckCommand(
-            new WorldDropItemCommand(stack.Id, new WorldPosition(1, 0), droppedWorldItem.Id),
+            new WorldDropItemsCommand(stack.Id, new WorldPosition(1, 0), [droppedWorldItem.Id]),
             [
-                new WorldItemDroppedEvent(stack.Id, new WorldBagId("Bag0001"), new WorldPosition(1, 0), droppedWorldItem)
+                new WorldItemsDroppedEvent(stack.Id, new WorldBagId("Bag0001"), new WorldPosition(1, 0), new WorldInventory([droppedWorldItem]))
             ]);
 
         Assert.That(engine.State, Is.EqualTo(
@@ -301,9 +301,9 @@ public sealed class WorldEngineBagTests
         _ = engine.DispatchCommand(new WorldStartGameCommand());
 
         engine.CheckCommand(
-            new WorldDropItemCommand(stack.Id, new WorldPosition(1, 0), droppedWorldItem.Id),
+            new WorldDropItemsCommand(stack.Id, new WorldPosition(1, 0), [droppedWorldItem.Id]),
             [
-                new WorldItemDroppedEvent(stack.Id, bag.Id, new WorldPosition(1, 0), droppedWorldItem)
+                new WorldItemsDroppedEvent(stack.Id, bag.Id, new WorldPosition(1, 0), new WorldInventory([droppedWorldItem]))
             ]);
 
         Assert.That(engine.State, Is.EqualTo(
@@ -354,7 +354,7 @@ public sealed class WorldEngineBagTests
         _ = engine.DispatchCommand(new WorldStartGameCommand());
 
         engine.CheckCommandError(
-            new WorldDropItemCommand(stack.Id, stack.Position, worldItem.Id),
+            new WorldDropItemsCommand(stack.Id, stack.Position, [worldItem.Id]),
             WorldCommandError.TargetOccupied);
     }
 
@@ -394,7 +394,7 @@ public sealed class WorldEngineBagTests
         _ = engine.DispatchCommand(new WorldStartGameCommand());
 
         engine.CheckCommandError(
-            new WorldDropItemCommand(stack.Id, new WorldPosition(2, 0), worldItem.Id),
+            new WorldDropItemsCommand(stack.Id, new WorldPosition(2, 0), [worldItem.Id]),
             WorldCommandError.TargetUnpassable);
     }
 
@@ -432,7 +432,7 @@ public sealed class WorldEngineBagTests
         _ = engine.DispatchCommand(new WorldStartGameCommand());
 
         engine.CheckCommandError(
-            new WorldDropItemCommand(stack.Id, new WorldPosition(2, 0), worldItem.Id),
+            new WorldDropItemsCommand(stack.Id, new WorldPosition(2, 0), [worldItem.Id]),
             WorldCommandError.TargetTooFar);
     }
 
@@ -467,7 +467,7 @@ public sealed class WorldEngineBagTests
         _ = engine.DispatchCommand(new WorldStartGameCommand());
 
         engine.CheckCommandError(
-            new WorldDropItemCommand(stack.Id, new WorldPosition(1, 0), worldItem.Id),
+            new WorldDropItemsCommand(stack.Id, new WorldPosition(1, 0), [worldItem.Id]),
             WorldCommandError.ItemNotFound);
     }
 
@@ -517,7 +517,7 @@ public sealed class WorldEngineBagTests
         _ = engine.DispatchCommand(new WorldStartGameCommand());
 
         engine.CheckCommandError(
-            new WorldDropItemCommand(stack.Id, new WorldPosition(1, 0), worldItem.Id),
+            new WorldDropItemsCommand(stack.Id, new WorldPosition(1, 0), [worldItem.Id]),
             WorldCommandError.TargetOccupied);
     }
 
@@ -578,9 +578,9 @@ public sealed class WorldEngineBagTests
         _ = engine.DispatchCommand(new WorldStartGameCommand());
 
         engine.CheckCommand(
-            new WorldDropItemCommand(stack.Id, new WorldPosition(1, 0), droppedWorldItem.Id),
+            new WorldDropItemsCommand(stack.Id, new WorldPosition(1, 0), [droppedWorldItem.Id]),
             [
-                new WorldItemDroppedEvent(stack.Id, bag.Id, new WorldPosition(1, 0), droppedWorldItem)
+                new WorldItemsDroppedEvent(stack.Id, bag.Id, new WorldPosition(1, 0), new WorldInventory([droppedWorldItem]))
             ]);
 
         Assert.That(engine.State, Is.EqualTo(
@@ -642,7 +642,7 @@ public sealed class WorldEngineBagTests
         _ = engine.DispatchCommand(new WorldStartGameCommand());
 
         engine.CheckCommandError(
-            new WorldDropItemCommand(stack.Id, new WorldPosition(4, 4), worldItem.Id),
+            new WorldDropItemsCommand(stack.Id, new WorldPosition(4, 4), [worldItem.Id]),
             WorldCommandError.ItemDropInCity);
     }
 
@@ -687,7 +687,209 @@ public sealed class WorldEngineBagTests
         _ = engine.DispatchCommand(new WorldStartGameCommand());
 
         engine.CheckCommandError(
-            new WorldDropItemCommand(stack.Id, new WorldPosition(5, 5), worldItem.Id),
+            new WorldDropItemsCommand(stack.Id, new WorldPosition(5, 5), [worldItem.Id]),
             WorldCommandError.ItemDropInCity);
+    }
+
+    [Test]
+    public void DropItemsTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(3, 1);
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map);
+        UnitDefinition leader = TestHelpers.SimpleLeaderDefinition(
+            TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
+            movementPoints: 6, leadership: 6);
+        ItemDefinition firstItem = Item("firstItem");
+        ItemDefinition keptItem = Item("keptItem");
+        ItemDefinition secondItem = Item("secondItem");
+        ItemDefinition lyingItem = Item("lyingItem");
+        WorldItem firstWorldItem = new(new WorldItemId("First"), firstItem.Id, Charges: null);
+        WorldItem keptWorldItem = new(new WorldItemId("Kept"), keptItem.Id, Charges: null);
+        WorldItem secondWorldItem = new(new WorldItemId("Second"), secondItem.Id, Charges: 2);
+        WorldItem lyingWorldItem = new(new WorldItemId("Lying"), lyingItem.Id, Charges: null);
+
+        WorldStack stack = TestHelpers.SimpleStack(
+                new WorldStackId("Stack1"),
+                player.Id,
+                new WorldPosition(0, 0),
+                TestHelpers.SingleUnitGrid(new WorldUnitId("leader"), leader),
+                movementPoints: 6) with
+            {
+                Inventory = new WorldInventory([firstWorldItem, keptWorldItem, secondWorldItem])
+            };
+
+        WorldBag bag = new(
+            new WorldBagId("Bag1"),
+            new WorldPosition(1, 0),
+            new WorldObjectVariant(2),
+            new WorldInventory([lyingWorldItem]),
+            AiPriority: 3);
+
+        WorldEngine engine = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(leader)
+            .WithDefinition(firstItem)
+            .WithDefinition(keptItem)
+            .WithDefinition(secondItem)
+            .WithDefinition(lyingItem)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithStack(stack)
+            .WithBag(bag)
+            .Build();
+
+        _ = engine.DispatchCommand(new WorldStartGameCommand());
+
+        engine.CheckCommand(
+            new WorldDropItemsCommand(stack.Id, new WorldPosition(1, 0), [secondWorldItem.Id, firstWorldItem.Id]),
+            [
+                new WorldItemsDroppedEvent(stack.Id, bag.Id, new WorldPosition(1, 0), new WorldInventory([secondWorldItem, firstWorldItem]))
+            ]);
+
+        Assert.That(engine.State, Is.EqualTo(
+            engine.State with
+            {
+                Stacks = engine.State.Stacks.SetItem(stack.Id, stack with
+                {
+                    Inventory = new WorldInventory([keptWorldItem])
+                }),
+                Bags = engine.State.Bags.SetItem(bag.Id, bag with
+                {
+                    Inventory = new WorldInventory([lyingWorldItem, secondWorldItem, firstWorldItem])
+                })
+            }));
+    }
+
+    [Test]
+    public void DropItemsIntoNewBagTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(3, 1);
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map);
+        UnitDefinition leader = TestHelpers.SimpleLeaderDefinition(
+            TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
+            movementPoints: 6, leadership: 6);
+        ItemDefinition item = Item("item");
+        WorldItem firstWorldItem = new(new WorldItemId("First"), item.Id, Charges: null);
+        WorldItem secondWorldItem = new(new WorldItemId("Second"), item.Id, Charges: null);
+
+        WorldStack stack = TestHelpers.SimpleStack(
+                new WorldStackId("Stack1"),
+                player.Id,
+                new WorldPosition(0, 0),
+                TestHelpers.SingleUnitGrid(new WorldUnitId("leader"), leader),
+                movementPoints: 6) with
+            {
+                Inventory = new WorldInventory([firstWorldItem, secondWorldItem])
+            };
+
+        WorldEngine engine = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(leader)
+            .WithDefinition(item)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithStack(stack)
+            .Build();
+
+        _ = engine.DispatchCommand(new WorldStartGameCommand());
+
+        engine.CheckCommand(
+            new WorldDropItemsCommand(stack.Id, new WorldPosition(1, 0), [firstWorldItem.Id, secondWorldItem.Id]),
+            [
+                new WorldItemsDroppedEvent(stack.Id, new WorldBagId("Bag0001"), new WorldPosition(1, 0), new WorldInventory([firstWorldItem, secondWorldItem]))
+            ]);
+
+        Assert.That(engine.State, Is.EqualTo(
+            engine.State with
+            {
+                Stacks = engine.State.Stacks.SetItem(stack.Id, stack with
+                {
+                    Inventory = WorldInventory.Empty
+                }),
+                Bags = engine.State.Bags.SetItem(new WorldBagId("Bag0001"), new WorldBag(
+                    new WorldBagId("Bag0001"),
+                    new WorldPosition(1, 0),
+                    new WorldObjectVariant(0),
+                    new WorldInventory([firstWorldItem, secondWorldItem]),
+                    AiPriority: 3))
+            }));
+    }
+
+    [Test]
+    public void DropItemMultipleTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(3, 1);
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map);
+        UnitDefinition leader = TestHelpers.SimpleLeaderDefinition(
+            TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
+            movementPoints: 6, leadership: 6);
+        ItemDefinition item = Item("item");
+        WorldItem worldItem = new(new WorldItemId("Item"), item.Id, Charges: null);
+
+        WorldStack stack = TestHelpers.SimpleStack(
+                new WorldStackId("Stack1"),
+                player.Id,
+                new WorldPosition(0, 0),
+                TestHelpers.SingleUnitGrid(new WorldUnitId("leader"), leader),
+                movementPoints: 6) with
+            {
+                Inventory = new WorldInventory([worldItem])
+            };
+
+        WorldEngine engine = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(leader)
+            .WithDefinition(item)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithStack(stack)
+            .Build();
+
+        _ = engine.DispatchCommand(new WorldStartGameCommand());
+
+        engine.CheckCommandError(
+            new WorldDropItemsCommand(stack.Id, new WorldPosition(1, 0), [worldItem.Id, worldItem.Id]),
+            WorldCommandError.ItemNotFound);
+    }
+
+    [Test]
+    public void DropNoItemsTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(3, 1);
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map);
+        UnitDefinition leader = TestHelpers.SimpleLeaderDefinition(
+            TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
+            movementPoints: 6, leadership: 6);
+        ItemDefinition item = Item("item");
+        WorldItem worldItem = new(new WorldItemId("Item"), item.Id, Charges: null);
+
+        WorldStack stack = TestHelpers.SimpleStack(
+                new WorldStackId("Stack1"),
+                player.Id,
+                new WorldPosition(0, 0),
+                TestHelpers.SingleUnitGrid(new WorldUnitId("leader"), leader),
+                movementPoints: 6) with
+            {
+                Inventory = new WorldInventory([worldItem])
+            };
+
+        WorldEngine engine = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(leader)
+            .WithDefinition(item)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithStack(stack)
+            .Build();
+
+        _ = engine.DispatchCommand(new WorldStartGameCommand());
+
+        engine.CheckCommandError(
+            new WorldDropItemsCommand(stack.Id, new WorldPosition(1, 0), []),
+            WorldCommandError.ItemNotFound);
     }
 }

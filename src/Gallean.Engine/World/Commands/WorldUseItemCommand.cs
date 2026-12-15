@@ -90,7 +90,7 @@ public sealed record WorldUseItemCommand(
 
             if (!leader.IsAlive)
             {
-                return WorldCommandResult.Fail(WorldCommandError.UnitDead);
+                return WorldCommandResult.Fail(WorldCommandError.LeaderDead);
             }
 
             if (!context.UnitStats.GetWorldUnitAbilities(leader).HasFlag(requiredAbility))

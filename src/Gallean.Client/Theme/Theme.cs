@@ -341,6 +341,8 @@ internal static class Theme
         public static Color HoverBackgroundColor { get; } = Color.FromRgb(58, 46, 32);
         public static Color ShadowColor { get; } = Color.FromArgb(200, 0, 0, 0);
         public static Color BackdropColor { get; } = Color.FromArgb(150, 8, 8, 10);
+        public static Color BackdropFadeColor { get; } = Color.FromArgb(0, 8, 8, 10);
+        public static Color BackdropDenseColor { get; } = Color.FromArgb(235, 8, 8, 10);
     }
 
     public static class Frame
@@ -848,6 +850,12 @@ internal static class Theme
             public static Color RiotColor { get; } = Color.FromArgb(128, 255, 150, 40);
             public static Color ObjectColor { get; } = Color.FromRgb(243, 217, 147);
             public static Color OwnedColor { get; } = Color.FromRgb(116, 176, 255);
+        }
+
+        public static class MapGrid
+        {
+            public static Color LightLineColor { get; } = Color.FromArgb(50, 255, 244, 224);
+            public static Color DarkLineColor { get; } = Color.FromArgb(90, 16, 12, 6);
         }
 
         public static class Reach

@@ -440,7 +440,7 @@ internal sealed partial class CityTabViewModel
             {
                 WorldCommandError? unitError = GetActionError(type, unit);
 
-                if (unitError is WorldCommandError.InsufficientResources)
+                if (unitError is WorldCommandError.InsufficientResources or WorldCommandError.LeaderDead)
                 {
                     details = WorldCommandErrorFormatter.Format(unitError.Value);
 
@@ -904,7 +904,7 @@ internal sealed partial class CityTabViewModel
         WorldUseItemCommand command = new(new WorldUnitGroup.Stack(stack.Id), item.Id, null);
         WorldCommandResult commandResult = GameModel.World.DryRunCommand(command);
 
-        return commandResult.Error is not (WorldCommandError.MissingLeaderAbility or WorldCommandError.UnitDead);
+        return commandResult.Error is not (WorldCommandError.MissingLeaderAbility or WorldCommandError.LeaderDead);
     }
 
     private WorldUseItemCommand? BuildUseItemCommand(InventorySlotReference source, UnitGridSlotReference target)

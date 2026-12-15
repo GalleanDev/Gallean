@@ -86,6 +86,9 @@ internal sealed partial class GameViewModel : ObservableObject, IDisposable
     [ObservableProperty]
     public partial Language Language { get; private set; }
 
+    [ObservableProperty]
+    public partial bool ShowHints { get; set; }
+
     public bool IsWindowed
     {
         get => Settings.Windowed;
@@ -108,7 +111,8 @@ internal sealed partial class GameViewModel : ObservableObject, IDisposable
                     Settings.AudioLanguage,
                     Settings.BattlePosition,
                     Settings.ReachHighlight,
-                    Settings.AllowPathBattles));
+                    Settings.AllowPathBattles,
+                    Settings.MapGrid));
             }
         }
     }

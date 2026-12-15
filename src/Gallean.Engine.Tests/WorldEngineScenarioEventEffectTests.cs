@@ -3280,6 +3280,82 @@ public sealed class WorldEngineScenarioEventEffectTests
     }
 
     [Test]
+    public void RemoveMountainLandmarkEffectTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(3, 3);
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Human, map);
+        UnitDefinition unitDefinition = TestHelpers.SimpleLeaderDefinition(
+            TestHelpers.SimpleUnitDefinition("dummy", maxHitpoints: 10, initiative: 50, damage: 5),
+            movementPoints: 6, leadership: 6);
+        WorldStack stack = TestHelpers.SimpleStack(
+            new WorldStackId("Stack1"),
+            player.Id,
+            new WorldPosition(0, 0),
+            TestHelpers.SingleUnitGrid(new WorldUnitId("unit"), unitDefinition),
+            movementPoints: 6);
+        WorldLandmarkDefinition landmarkDefinition = new(
+            new WorldLandmarkDefinitionId("Peak"),
+            new GlobalTextId("Name"),
+            new GlobalTextId("Description"),
+            WorldLandmarkType.Terrain,
+            Mountain: true,
+            Width: 2,
+            Height: 2);
+        WorldLandmark landmark = new(
+            new WorldLandmarkId("Landmark"),
+            landmarkDefinition.Id,
+            new WorldFootprint(new WorldPosition(1, 1), 2, 2));
+        ScenarioEventDefinition scenarioEvent = new(
+            new ScenarioEventId("Event1"),
+            [WorldRace.Human],
+            [WorldRace.Human],
+            [new ScenarioEventFrequencyCondition(1)],
+            [new ScenarioEventRemoveLandmarkEffect(landmark.Id)],
+            Enabled: true,
+            OccurOnce: true,
+            Chance: 100,
+            Order: 0);
+
+        WorldEngine engine = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(unitDefinition)
+            .WithDefinition(landmarkDefinition)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithStack(stack)
+            .WithLandmark(landmark)
+            .WithScenarioEvent(scenarioEvent)
+            .Build();
+
+        WorldEngine blockedEngine = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(unitDefinition)
+            .WithDefinition(landmarkDefinition)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithStack(stack)
+            .WithLandmark(landmark)
+            .Build();
+
+        _ = blockedEngine.DispatchCommand(new WorldStartGameCommand());
+
+        blockedEngine.CheckCommandError(
+            new WorldMoveStackCommand(stack.Id, new WorldPosition(2, 2), AvoidBattles: false),
+            WorldCommandError.PathNotFound);
+
+        _ = engine.DispatchCommand(new WorldStartGameCommand());
+        _ = engine.DispatchCommand(new WorldMoveStackCommand(stack.Id, new WorldPosition(2, 2), AvoidBattles: false));
+
+        Assert.That(engine.State.Map, Is.EqualTo(TestHelpers.SimpleMap(3, 3)));
+        Assert.That(engine.State.Landmarks, Is.Empty);
+        Assert.That(engine.State.Stacks[stack.Id], Is.EqualTo(stack with
+        {
+            Position = new WorldPosition(2, 2),
+            MovementPoints = 2
+        }));
+    }
+
+    [Test]
     public void ChangeObjectiveEffectTest()
     {
         WorldMap map = TestHelpers.SimpleMap(1, 1);

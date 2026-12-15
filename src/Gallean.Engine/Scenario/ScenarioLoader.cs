@@ -114,7 +114,7 @@ public static class ScenarioLoader
         IReadOnlyDictionary<Db.Id, Db.ScenarioLocation> locations =
             scenarioDb.ScenarioLocationsByScenario[scenarioId].ToDictionary(location => location.LocationId);
         WorldMap worldMap =
-            LoadMap(scenarioDb, scenarioId, scenarioInfo, definitions);
+            LoadMap(scenarioDb, scenarioId, scenarioInfo);
         ImmutableSortedDictionary<WorldPlayerId, WorldPlayer> players =
             LoadPlayers(globalDb, scenarioDb, campaignDb, scenarioId, scenarioInfo, playerIds, globals, difficulty, configuration);
         WorldTurnInfo turnInfo =
@@ -1288,8 +1288,7 @@ public static class ScenarioLoader
     private static WorldMap LoadMap(
         ScenarioDatabase scenarioDb,
         Db.ScenarioId scenarioId,
-        Db.ScenarioInfo scenarioInfo,
-        IGameDefinitionProvider definitions)
+        Db.ScenarioInfo scenarioInfo)
     {
         int mapSize = scenarioInfo.MapSize;
 
@@ -1306,13 +1305,6 @@ public static class ScenarioLoader
 
             cells[i] = new WorldMapCell(cellTerrain, cellFeature, new WorldObjectVariant(tileInfo.ImageVariant));
         }
-
-        ApplyMapElements(
-            cells,
-            mapSize,
-            scenarioDb.ScenarioMapElementsByScenario[scenarioId],
-            GetScenarioObjects(scenarioDb.ScenarioLandmarksByScenarioAndLandmarkId, scenarioId),
-            definitions);
 
         foreach (Db.ScenarioRoad road in scenarioDb.ScenarioRoadsByScenario[scenarioId])
         {
@@ -1365,34 +1357,6 @@ public static class ScenarioLoader
             6 => WorldMapTerrain.Elf,
             _ => throw new InvalidDataException($"Unexpected terrain '{terrainId}'.")
         };
-    }
-
-    private static void ApplyMapElements(
-        WorldMapCell[] cells,
-        int mapSize,
-        IEnumerable<Db.ScenarioMapElement> mapElements,
-        IReadOnlyDictionary<Db.Id, Db.ScenarioLandmark> scenarioLandmarks,
-        IGameDefinitionProvider definitions)
-    {
-        foreach (Db.ScenarioMapElement mapElement in mapElements)
-        {
-            if (scenarioLandmarks.TryGetValue(mapElement.ElementId, out Db.ScenarioLandmark? scenarioLandmark))
-            {
-                WorldLandmarkDefinition landmark = definitions.GetLandmark(new WorldLandmarkDefinitionId(scenarioLandmark.TypeId));
-
-                if (landmark.Mountain)
-                {
-                    WorldPosition position = new(mapElement.PositionX, mapElement.PositionY);
-                    if (position.X < 0 || position.X >= mapSize || position.Y < 0 || position.Y >= mapSize)
-                    {
-                        continue;
-                    }
-
-                    int cellIndex = position.Y * mapSize + position.X;
-                    cells[cellIndex] = cells[cellIndex] with { Feature = WorldMapFeature.Mountain };
-                }
-            }
-        }
     }
 
     private static void ApplyScenarioMountains(
@@ -2094,7 +2058,7 @@ public static class ScenarioLoader
             {
                 UnitDefinitionId definitionId = new(unitId);
                 UnitDefinition definition = definitions.GetUnit(definitionId);
-                GridPosition gridPosition = new(position % 2, position / 2);
+                GridPosition gridPosition = GridPositionDecoder.Decode(position);
 
                 if (definition.IsLarge && gridPosition.IsBackLine)
                 {
@@ -2645,7 +2609,7 @@ public static class ScenarioLoader
             return false;
         }
 
-        GridPosition gridPosition = new(position % 2, position / 2);
+        GridPosition gridPosition = GridPositionDecoder.Decode(position);
         gridBuilder.Place(worldUnit, gridPosition, definition.IsLarge);
 
         return true;

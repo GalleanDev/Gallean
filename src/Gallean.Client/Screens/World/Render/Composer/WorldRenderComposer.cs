@@ -22,6 +22,7 @@ internal sealed partial class WorldRenderComposer(
     private readonly Part<Fortifications.Input, IReadOnlyList<MapObject>> fortificationsPart = new(input => Fortifications.Build(input, assets));
     private readonly Part<Landmarks.Input, IReadOnlyList<MapObject>> landmarksPart = new(Landmarks.Build);
     private readonly Part<MapFeatures.Input, IReadOnlyList<MapObject>> mapFeaturesPart = new(MapFeatures.Build);
+    private readonly Part<MapGrid.Input, MapGridOverlay> mapGridPart = new(MapGrid.Build);
     private readonly Part<MapObjects.Input, IReadOnlyList<MapObject>> mapObjectsPart = new(MapObjects.Build);
     private readonly Part<Minimap.Input, MinimapState> minimapPart = new(Minimap.Build);
     private readonly Part<Mountains.Input, IReadOnlyList<MapObject>> mountainsPart = new(Mountains.Build);
@@ -66,6 +67,13 @@ internal sealed partial class WorldRenderComposer(
         IReadOnlyList<AmbientSound> ambientSounds = ambientSoundsPart.Resolve(new AmbientSounds.Input(state.Fortifications, state.Landmarks, state.Sites, state.ResourceNodes, playerRaces, visibility));
         MinimapState minimap = minimapPart.Resolve(new Minimap.Input(state.Map, state.Fortifications, state.Sites, state.ResourceNodes, state.Stacks, playerRaces, visibility, request.ViewPlayerId, request.FogEnabled));
 
+        MapGridOverlay? mapGrid = null;
+
+        if (request.MapGridEnabled)
+        {
+            mapGrid = mapGridPart.Resolve(new MapGrid.Input(state.Map));
+        }
+
         ReachOverlay? reach = null;
         List<Highlight> highlights = [];
 
@@ -94,6 +102,7 @@ internal sealed partial class WorldRenderComposer(
             objectiveMarkers,
             ambientSounds,
             cursors,
+            mapGrid,
             reach,
             highlightOverlay,
             selectedPathOverlay,
@@ -115,6 +124,7 @@ internal sealed partial class WorldRenderComposer(
         IReadOnlyList<ObjectiveMarker> objectiveMarkers,
         IReadOnlyList<AmbientSound> ambientSounds,
         IReadOnlyList<Cursor> cursors,
+        MapGridOverlay? mapGrid,
         ReachOverlay? reach,
         HighlightOverlay highlights,
         PathOverlay? selectedPath,
@@ -132,6 +142,7 @@ internal sealed partial class WorldRenderComposer(
             ReferenceEquals(previousState.AmbientSounds, ambientSounds) &&
             ReferenceEquals(previousState.Minimap, minimap) &&
             cursors.SequenceEqual(previousState.Cursors) &&
+            ReferenceEquals(previousState.MapGrid, mapGrid) &&
             previousState.Reach == reach &&
             previousState.Highlights == highlights &&
             previousState.SelectedPath == selectedPath)
@@ -151,6 +162,7 @@ internal sealed partial class WorldRenderComposer(
                 objectiveMarkers,
                 ambientSounds,
                 cursors,
+                mapGrid,
                 reach,
                 highlights,
                 selectedPath,

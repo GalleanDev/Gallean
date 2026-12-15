@@ -1317,6 +1317,7 @@ public sealed class WorldScreenViewModelTests
             ObjectiveMarkers: [], AmbientSounds: [],
             SelectedPath: null,
             Cursors: [],
+            MapGrid: null,
             Reach: null,
             Highlights: new WorldRenderState.HighlightOverlay([]),
             Minimap: new MinimapState(
@@ -9919,11 +9920,11 @@ public sealed class WorldScreenViewModelTests
         Assert.That(highlighted.Reach, Is.EqualTo(new WorldRenderState.ReachOverlay([new WorldPosition(0, 0), new WorldPosition(1, 0), new WorldPosition(2, 0)])));
         Assert.That(FormatHighlights(highlighted.Highlights), Is.EqualTo(["Stack 0,0 | #ff74b0ff"]));
 
-        gameViewModel.UpdateSettings(GameSettings.Create(70, 70, false, 100, 5, 10, BattleSpeed.Normal, UiSize.Normal, true, MovementSpeed.Normal, null, null, BattlePosition.Left, false, true));
+        gameViewModel.UpdateSettings(GameSettings.Create(70, 70, false, 100, 5, 10, BattleSpeed.Normal, UiSize.Normal, true, MovementSpeed.Normal, null, null, BattlePosition.Left, false, true, false));
 
         Assert.That(BuildWorldState(world), Is.EqualTo(highlighted with { Reach = null }));
 
-        gameViewModel.UpdateSettings(GameSettings.Create(70, 70, false, 100, 5, 10, BattleSpeed.Normal, UiSize.Normal, true, MovementSpeed.Normal, null, null, BattlePosition.Left, true, true));
+        gameViewModel.UpdateSettings(GameSettings.Create(70, 70, false, 100, 5, 10, BattleSpeed.Normal, UiSize.Normal, true, MovementSpeed.Normal, null, null, BattlePosition.Left, true, true, false));
 
         Assert.That(BuildWorldState(world), Is.EqualTo(highlighted));
     }
@@ -10033,7 +10034,7 @@ public sealed class WorldScreenViewModelTests
         gameViewModel.ShowScreen(world);
         world.CompleteGameStart();
 
-        gameViewModel.UpdateSettings(GameSettings.Create(70, 70, false, 100, 5, 10, BattleSpeed.Normal, UiSize.Normal, true, MovementSpeed.Normal, null, null, BattlePosition.Left, true, false));
+        gameViewModel.UpdateSettings(GameSettings.Create(70, 70, false, 100, 5, 10, BattleSpeed.Normal, UiSize.Normal, true, MovementSpeed.Normal, null, null, BattlePosition.Left, true, false, false));
 
         await world.HandleMapClickAsync(new WorldPosition(0, 0), null, 1);
         await world.HandleMapClickAsync(new WorldPosition(4, 0), null, 1);
@@ -10104,7 +10105,7 @@ public sealed class WorldScreenViewModelTests
 
         Assert.That(FormatReach(map, Assert.NotNull(BuildWorldState(world).Reach)), Is.EqualTo(["*****", "*****"]));
 
-        gameViewModel.UpdateSettings(GameSettings.Create(70, 70, false, 100, 5, 10, BattleSpeed.Normal, UiSize.Normal, true, MovementSpeed.Normal, null, null, BattlePosition.Left, true, false));
+        gameViewModel.UpdateSettings(GameSettings.Create(70, 70, false, 100, 5, 10, BattleSpeed.Normal, UiSize.Normal, true, MovementSpeed.Normal, null, null, BattlePosition.Left, true, false, false));
 
         Assert.That(FormatReach(map, Assert.NotNull(BuildWorldState(world).Reach)), Is.EqualTo(["***..", "**..."]));
 
@@ -10739,5 +10740,37 @@ public sealed class WorldScreenViewModelTests
         world.Update(TimeSpan.FromSeconds(60.0), TimeSpan.Zero);
 
         Assert.That(audioPlayer.Actions, Is.EqualTo(["Sound:stack-unit-idle/leader/1"]));
+    }
+
+    [Test]
+    public void MapGridSettingTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(3, 1);
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map);
+
+        (GameSession session, _) = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithSubrace(TestHelpers.NeutralSubrace)
+            .BuildSession();
+
+        GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
+        using GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
+        WorldScreenViewModel world = new(gameModel, gameViewModel, new RandomProvider(0));
+        gameViewModel.ShowScreen(world);
+        world.CompleteGameStart();
+
+        WorldRenderState plain = BuildWorldState(world);
+
+        Assert.That(plain.MapGrid, Is.Null);
+
+        gameViewModel.UpdateSettings(GameSettings.Create(70, 70, false, 100, 5, 10, BattleSpeed.Normal, UiSize.Normal, true, MovementSpeed.Normal, null, null, BattlePosition.Left, true, true, true));
+
+        Assert.That(BuildWorldState(world), Is.EqualTo(plain with { MapGrid = new WorldRenderState.MapGridOverlay([new WorldRenderState.MapGridArea(Theme.World.MapGrid.LightLineColor, [new WorldPosition(0, 0), new WorldPosition(1, 0), new WorldPosition(2, 0)])]) }));
+
+        gameViewModel.UpdateSettings(GameSettings.Create(70, 70, false, 100, 5, 10, BattleSpeed.Normal, UiSize.Normal, true, MovementSpeed.Normal, null, null, BattlePosition.Left, true, true, false));
+
+        Assert.That(BuildWorldState(world), Is.EqualTo(plain));
     }
 }

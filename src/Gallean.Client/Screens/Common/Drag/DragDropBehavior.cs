@@ -113,6 +113,40 @@ internal sealed class DragDropBehavior(Control view)
         return null;
     }
 
+    private IDragTargetReference? FindDropTargetAt(Point point)
+    {
+        foreach (Visual visual in view.GetVisualsAt(point))
+        {
+            for (Visual? current = visual; current is not null; current = current.GetVisualParent())
+            {
+                IDragTargetReference? target = GetDropTarget(current, point);
+
+                if (target is not null)
+                {
+                    return target;
+                }
+            }
+        }
+
+        return null;
+    }
+
+    private IDragTargetReference? GetDropTarget(Visual visual, Point point)
+    {
+        if (visual.DataContext is IDropTarget target)
+        {
+            return target.DropReference;
+        }
+        else if (visual is IDropTargetSurface surface && view.TranslatePoint(point, visual) is { } position)
+        {
+            return surface.GetDropTargetAt(position);
+        }
+        else
+        {
+            return null;
+        }
+    }
+
     private double ScaleAt(Point point)
     {
         foreach (Visual visual in view.GetVisualsAt(point))
@@ -174,6 +208,7 @@ internal sealed class DragDropBehavior(Control view)
         if (dragDrop is not null)
         {
             UpdateHoverZone(point);
+            UpdateTarget(dragDrop, point);
             e.Handled = true;
         }
         else if (pressSource is not null && delta.Length >= DragThreshold)
@@ -182,10 +217,13 @@ internal sealed class DragDropBehavior(Control view)
 
             pressSource = null;
 
-            if (TryBeginDrag(source, e.KeyModifiers))
+            DragDropViewModel? started = BeginDrag(source, e.KeyModifiers);
+
+            if (started is not null)
             {
                 e.Pointer.Capture(view);
                 UpdateHoverZone(point);
+                UpdateTarget(started, point);
                 e.Handled = true;
             }
         }
@@ -198,8 +236,7 @@ internal sealed class DragDropBehavior(Control view)
         if (dragDrop is not null)
         {
             DragDropViewModel current = dragDrop;
-            Visual? targetElement = FindElementAt<IDropTarget>(e.GetPosition(view));
-            IDropTarget? target = targetElement?.DataContext as IDropTarget;
+            IDragTargetReference? target = FindDropTargetAt(e.GetPosition(view));
 
             EndDragImage();
 
@@ -208,7 +245,7 @@ internal sealed class DragDropBehavior(Control view)
 
             if (target is not null)
             {
-                current.DropAsync(target.DropReference).FileAndForget();
+                current.DropAsync(target).FileAndForget();
             }
             else
             {
@@ -244,7 +281,7 @@ internal sealed class DragDropBehavior(Control view)
         }
     }
 
-    private bool TryBeginDrag(IDragSource source, KeyModifiers modifiers)
+    private DragDropViewModel? BeginDrag(IDragSource source, KeyModifiers modifiers)
     {
         DragPreview? preview = source.DragPreview;
         TopLevel? topLevel = TopLevel.GetTopLevel(view);
@@ -259,12 +296,17 @@ internal sealed class DragDropBehavior(Control view)
             CursorScope.SetDragImage(topLevel, dragImage);
             dragDrop.BeginDrag(GetDragReference(source, modifiers));
 
-            return true;
+            return dragDrop;
         }
         else
         {
-            return false;
+            return null;
         }
+    }
+
+    private void UpdateTarget(DragDropViewModel current, Point point)
+    {
+        current.Hover(FindDropTargetAt(point));
     }
 
     private void UpdateHoverZone(Point point)
