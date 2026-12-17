@@ -4,7 +4,10 @@ using Avalonia.Headless.NUnit;
 using Avalonia.Input;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
+using Gallean.Common;
 using Gallean.Configuration;
+using Gallean.Engine;
+using Gallean.Entities.GameData;
 using Gallean.Tests.Common;
 using NUnit.Framework;
 
@@ -165,5 +168,67 @@ public sealed class GamepadControllerTests
         await WaitUntilAsync(() => clickCount > 0);
 
         Assert.That(clickCount, Is.GreaterThan(0));
+    }
+
+    private static ScenarioSelectScreenViewModel ShowScenarioSelect(GameViewModel gameViewModel)
+    {
+        (IReadOnlyList<GameCampaign> campaigns, IGameTextProvider texts, IGameDefinitionProvider definitions, IUnitStatsProvider stats) =
+            new GameLoader(new RandomProvider(0), GameDataCommon.Path, mod: null).LoadCampaigns(Language.English);
+
+        ScenarioSelectScreenViewModel screen = new(gameViewModel, NullAssetPreloader.Instance, texts, definitions, stats, campaigns, customScenarios: []);
+        gameViewModel.ShowScreen(screen);
+
+        return screen;
+    }
+
+    [AvaloniaTest]
+    public async Task ScenarioSelect_AButton_StartsSelectedScenario()
+    {
+        using Sandbox sb = Sandbox.Create();
+
+        GameView window = CreateGameView(out GameViewModel gameViewModel, sb);
+        FakeGamepadStateReader reader = new();
+        using GamepadController controller = new(window, reader);
+
+        window.Show();
+
+        ShowScenarioSelect(gameViewModel);
+
+        await WaitUntilAsync(() => window.GetVisualDescendants().OfType<ScenarioSelectScreenView>().Any());
+        await WaitUntilAsync(() => window.FocusManager?.GetFocusedElement() is not null);
+
+        string focusedBefore = window.FocusManager?.GetFocusedElement()?.GetType().Name ?? "null";
+
+        reader.Snapshot = Snapshot(a: true);
+
+        await WaitUntilAsync(() => gameViewModel.TopScreen is RaceSelectScreenViewModel);
+
+        Assert.That(
+            gameViewModel.TopScreen,
+            Is.InstanceOf<RaceSelectScreenViewModel>(),
+            $"A button did not start the scenario; focused element was {focusedBefore}");
+    }
+
+    [AvaloniaTest]
+    public async Task ScenarioSelect_BButton_ReturnsToMainMenu()
+    {
+        using Sandbox sb = Sandbox.Create();
+
+        GameView window = CreateGameView(out GameViewModel gameViewModel, sb);
+        FakeGamepadStateReader reader = new();
+        using GamepadController controller = new(window, reader);
+
+        window.Show();
+
+        ShowScenarioSelect(gameViewModel);
+
+        await WaitUntilAsync(() => window.GetVisualDescendants().OfType<ScenarioSelectScreenView>().Any());
+        await WaitUntilAsync(() => window.FocusManager?.GetFocusedElement() is not null);
+
+        reader.Snapshot = Snapshot(b: true);
+
+        await WaitUntilAsync(() => gameViewModel.TopScreen is MainMenuScreenViewModel);
+
+        Assert.That(gameViewModel.TopScreen, Is.InstanceOf<MainMenuScreenViewModel>());
     }
 }

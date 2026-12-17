@@ -126,7 +126,17 @@ internal sealed partial class GameView : Window
     {
         base.OnKeyDown(e);
 
-        if (!e.Handled && TopScreen is not null)
+        if (e.Handled)
+        {
+            return;
+        }
+
+        // Synthetic input (e.g. the gamepad key emulation) is raised directly on the focused
+        // element, bypassing KeyboardDevice.ProcessRawEvent, which normally walks the
+        // VisualParent chain and invokes each ancestor's KeyBindings before raising the event.
+        // Emulate that walk here so window-level bindings (Escape -> cancel, and so on) also
+        // apply to synthetic events, mirroring the real keyboard pipeline.
+        if (TopScreen is not null)
         {
             Control? container = ScreenHost.ContainerFromItem(TopScreen);
 
@@ -147,6 +157,16 @@ internal sealed partial class GameView : Window
                         }
                     }
                 }
+            }
+        }
+
+        foreach (KeyBinding binding in KeyBindings)
+        {
+            binding.TryHandle(e);
+
+            if (e.Handled)
+            {
+                return;
             }
         }
     }
