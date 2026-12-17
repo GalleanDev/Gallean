@@ -37,7 +37,9 @@
     <PackageVersion Include="NUnit3TestAdapter" Version="6.3.1" />
     <PackageVersion Include="NVorbis" Version="1.0.0-rc.2" />
     <PackageVersion Include="OggVorbisEncoder" Version="1.2.2" />
+    <PackageVersion Include="Silk.NET.SDL" Version="2.23.0" />
     <PackageVersion Include="SkiaSharp" Version="$(SkiaSharpVersion)" />
+    <PackageVersion Include="Ultz.Native.SDL" Version="2.32.10" />
     <PackageVersion Include="SkiaSharp.NativeAssets.Linux" Version="$(SkiaSharpVersion)" />
     <PackageVersion Include="SkiaSharp.NativeAssets.Win32" Version="$(SkiaSharpVersion)" />
     <PackageVersion Include="System.CommandLine" Version="3.0.0" />

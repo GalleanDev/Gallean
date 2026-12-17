@@ -51,7 +51,9 @@
     <PackageReference Include="NAudio.MacOS" />
     <PackageReference Include="NAudio.Wasapi" />
     <PackageReference Include="NVorbis" />
+    <PackageReference Include="Silk.NET.SDL" />
     <PackageReference Include="SkiaSharp" />
+    <PackageReference Include="Ultz.Native.SDL" />
   </ItemGroup>
 
   <ItemGroup>

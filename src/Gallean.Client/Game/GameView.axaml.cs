@@ -475,8 +475,60 @@ internal sealed partial class GameView : Window
             if (container is ContentPresenter presenter)
             {
                 presenter.ApplyTemplate();
-                presenter.Child?.Focus();
+                FocusFirstFocusable(presenter.Child);
             }
         }
+    }
+
+    /// <summary>
+    /// Returns the visual root of the current top screen, or null when the screen is not realized yet.
+    /// </summary>
+    internal Visual? GetTopScreenRoot()
+    {
+        if (TopScreen is null)
+        {
+            return null;
+        }
+
+        Control? container = ScreenHost.ContainerFromItem(TopScreen);
+
+        if (container is ContentPresenter presenter)
+        {
+            presenter.ApplyTemplate();
+
+            return presenter.Child;
+        }
+
+        return null;
+    }
+
+    /// <summary>
+    /// Focuses the first visible, focusable control inside the given screen root.
+    /// Falls back to the root itself when the screen has no focusable descendants.
+    /// </summary>
+    internal static void FocusFirstFocusable(Visual? root)
+    {
+        if (root is null)
+        {
+            return;
+        }
+
+        foreach (Visual child in root.GetVisualDescendants())
+        {
+            if (child is not IInputElement input)
+            {
+                continue;
+            }
+
+            if (!input.IsEffectivelyVisible || !input.Focusable || !input.IsEffectivelyEnabled)
+            {
+                continue;
+            }
+
+            input.Focus();
+            return;
+        }
+
+        (root as IInputElement)?.Focus();
     }
 }
