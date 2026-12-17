@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using Avalonia.Controls;
 using Avalonia.Headless;
 using Avalonia.Headless.NUnit;
 using Avalonia.Input;
@@ -109,6 +110,8 @@ public sealed class GamepadControllerTests
         Assert.That(window.FocusManager?.GetFocusedElement(), Is.EqualTo(mainMenu.NewCampaign));
 
         reader.Snapshot = Snapshot(dpadDown: true);
+        await SkipFramesAsync(3);
+        reader.Snapshot = Snapshot();
 
         await WaitUntilAsync(() => window.FocusManager?.GetFocusedElement() == mainMenu.NewScenario);
 
@@ -133,10 +136,14 @@ public sealed class GamepadControllerTests
         await WaitUntilAsync(() => window.FocusManager?.GetFocusedElement() == mainMenu.NewCampaign);
 
         reader.Snapshot = Snapshot(dpadDown: true);
+        await SkipFramesAsync(3);
+        reader.Snapshot = Snapshot();
 
         await WaitUntilAsync(() => window.FocusManager?.GetFocusedElement() == mainMenu.NewScenario);
 
         reader.Snapshot = Snapshot(dpadUp: true);
+        await SkipFramesAsync(3);
+        reader.Snapshot = Snapshot();
 
         await WaitUntilAsync(() => window.FocusManager?.GetFocusedElement() == mainMenu.NewCampaign);
 
@@ -230,5 +237,196 @@ public sealed class GamepadControllerTests
         await WaitUntilAsync(() => gameViewModel.TopScreen is MainMenuScreenViewModel);
 
         Assert.That(gameViewModel.TopScreen, Is.InstanceOf<MainMenuScreenViewModel>());
+    }
+
+    private static RaceSelectScreenViewModel ShowRaceSelect(GameViewModel gameViewModel)
+    {
+        GameScenario scenario = new(
+            ModId: null,
+            CustomScenarioId: null,
+            "S217SC0000",
+            "Fardale's Web",
+            null,
+            "Destroy the web",
+            1,
+            48,
+            4,
+            "Strategy First",
+            IsSkirmish: true,
+            CanImportLeader: true,
+            [
+                new ScenarioRace(WorldRace.Elf, new GlobalTextId("X000TG0013")),
+                new ScenarioRace(WorldRace.Human, new GlobalTextId("X000TG0000"))
+            ],
+            []);
+
+        (_, IGameTextProvider texts, IGameDefinitionProvider definitions, IUnitStatsProvider stats) =
+            new GameLoader(new RandomProvider(0), GameDataCommon.Path, mod: null).LoadCampaigns(Language.English);
+
+        RaceSelectScreenViewModel screen = new(gameViewModel, NullAssetPreloader.Instance, texts, definitions, stats, scenario);
+        gameViewModel.ShowScreen(screen);
+
+        return screen;
+    }
+
+    [AvaloniaTest]
+    public async Task RaceSelect_DPadRight_CyclesPlayerTypeWithWraparound()
+    {
+        using Sandbox sb = Sandbox.Create();
+
+        GameView window = CreateGameView(out GameViewModel gameViewModel, sb);
+        FakeGamepadStateReader reader = new();
+        using GamepadController controller = new(window, reader);
+
+        window.Show();
+
+        RaceSelectScreenViewModel raceSelect = ShowRaceSelect(gameViewModel);
+
+        await WaitUntilAsync(() => window.GetVisualDescendants().OfType<RaceSelectScreenView>().Any());
+        await WaitUntilAsync(() => window.FocusManager?.GetFocusedElement() is not null);
+
+        RaceSelectItemViewModel elf = raceSelect.Races[0];
+        Assert.That(elf.PlayerType, Is.EqualTo(PlayerType.Human));
+
+        reader.Snapshot = Snapshot(dpadRight: true);
+        await SkipFramesAsync(3);
+        reader.Snapshot = Snapshot();
+        await SkipFramesAsync(3);
+
+        await WaitUntilAsync(() => elf.PlayerType == PlayerType.Computer);
+
+        reader.Snapshot = Snapshot(dpadRight: true);
+        await SkipFramesAsync(3);
+        reader.Snapshot = Snapshot();
+        await SkipFramesAsync(3);
+
+        await WaitUntilAsync(() => elf.PlayerType == PlayerType.Human);
+
+        Assert.That(elf.PlayerType, Is.EqualTo(PlayerType.Human));
+    }
+
+    [AvaloniaTest]
+    public async Task RaceSelect_DPadLeft_CyclesPlayerTypeBackward()
+    {
+        using Sandbox sb = Sandbox.Create();
+
+        GameView window = CreateGameView(out GameViewModel gameViewModel, sb);
+        FakeGamepadStateReader reader = new();
+        using GamepadController controller = new(window, reader);
+
+        window.Show();
+
+        RaceSelectScreenViewModel raceSelect = ShowRaceSelect(gameViewModel);
+
+        await WaitUntilAsync(() => window.GetVisualDescendants().OfType<RaceSelectScreenView>().Any());
+        await WaitUntilAsync(() => window.FocusManager?.GetFocusedElement() is not null);
+
+        RaceSelectItemViewModel elf = raceSelect.Races[0];
+        Assert.That(elf.PlayerType, Is.EqualTo(PlayerType.Human));
+
+        reader.Snapshot = Snapshot(dpadLeft: true);
+        await SkipFramesAsync(3);
+        reader.Snapshot = Snapshot();
+        await SkipFramesAsync(3);
+
+        await WaitUntilAsync(() => elf.PlayerType == PlayerType.Computer);
+
+        reader.Snapshot = Snapshot(dpadLeft: true);
+        await SkipFramesAsync(3);
+        reader.Snapshot = Snapshot();
+        await SkipFramesAsync(3);
+
+        await WaitUntilAsync(() => elf.PlayerType == PlayerType.Human);
+
+        Assert.That(elf.PlayerType, Is.EqualTo(PlayerType.Human));
+    }
+
+    [AvaloniaTest]
+    public async Task RaceSelect_DPadRight_WhenComboBoxFocused_CyclesThatRaceOnly()
+    {
+        using Sandbox sb = Sandbox.Create();
+
+        GameView window = CreateGameView(out GameViewModel gameViewModel, sb);
+        FakeGamepadStateReader reader = new();
+        using GamepadController controller = new(window, reader);
+
+        window.Show();
+
+        RaceSelectScreenViewModel raceSelect = ShowRaceSelect(gameViewModel);
+
+        await WaitUntilAsync(() => window.GetVisualDescendants().OfType<RaceSelectScreenView>().Any());
+        await WaitUntilAsync(() => window.GetVisualDescendants().OfType<ComboBox>().Count() >= 2);
+
+        // Focus the combo box of the second (computer-controlled) race row and cycle it with the
+        // right arrow; the selected (first) race must keep its own player type.
+        ComboBox secondRaceCombo = window.GetVisualDescendants().OfType<ComboBox>().ElementAt(1);
+        secondRaceCombo.Focus();
+
+        Assert.That(window.FocusManager?.GetFocusedElement(), Is.EqualTo(secondRaceCombo));
+
+        RaceSelectItemViewModel human = raceSelect.Races[1];
+        RaceSelectItemViewModel elf = raceSelect.Races[0];
+        Assert.That(human.PlayerType, Is.EqualTo(PlayerType.Computer));
+
+        reader.Snapshot = Snapshot(dpadRight: true);
+        await SkipFramesAsync(3);
+        reader.Snapshot = Snapshot();
+
+        await WaitUntilAsync(() => human.PlayerType == PlayerType.Human);
+
+        Assert.That(human.PlayerType, Is.EqualTo(PlayerType.Human));
+        Assert.That(elf.PlayerType, Is.EqualTo(PlayerType.Human));
+    }
+
+    [AvaloniaTest]
+    public async Task RaceSelect_AButton_OpensScenarioConfiguration()
+    {
+        using Sandbox sb = Sandbox.Create();
+
+        GameView window = CreateGameView(out GameViewModel gameViewModel, sb);
+        FakeGamepadStateReader reader = new();
+        using GamepadController controller = new(window, reader);
+
+        window.Show();
+
+        ShowRaceSelect(gameViewModel);
+
+        await WaitUntilAsync(() => window.GetVisualDescendants().OfType<RaceSelectScreenView>().Any());
+        await WaitUntilAsync(() => window.FocusManager?.GetFocusedElement() is not null);
+
+        reader.Snapshot = Snapshot(a: true);
+
+        await WaitUntilAsync(() => gameViewModel.TopScreen is ScenarioConfigurationScreenViewModel);
+
+        Assert.That(gameViewModel.TopScreen, Is.InstanceOf<ScenarioConfigurationScreenViewModel>());
+    }
+
+    [AvaloniaTest]
+    public async Task RaceSelect_BButton_ReturnsToScenarioSelect()
+    {
+        using Sandbox sb = Sandbox.Create();
+
+        GameView window = CreateGameView(out GameViewModel gameViewModel, sb);
+        FakeGamepadStateReader reader = new();
+        using GamepadController controller = new(window, reader);
+
+        window.Show();
+
+        ShowScenarioSelect(gameViewModel);
+
+        await WaitUntilAsync(() => window.GetVisualDescendants().OfType<ScenarioSelectScreenView>().Any());
+
+        ScenarioSelectScreenViewModel scenarioSelect = (ScenarioSelectScreenViewModel)gameViewModel.TopScreen;
+        scenarioSelect.StartCommand.Execute(null);
+
+        await WaitUntilAsync(() => gameViewModel.TopScreen is RaceSelectScreenViewModel);
+        await WaitUntilAsync(() => window.GetVisualDescendants().OfType<RaceSelectScreenView>().Any());
+        await WaitUntilAsync(() => window.FocusManager?.GetFocusedElement() is not null);
+
+        reader.Snapshot = Snapshot(b: true);
+
+        await WaitUntilAsync(() => gameViewModel.TopScreen is ScenarioSelectScreenViewModel);
+
+        Assert.That(gameViewModel.TopScreen, Is.InstanceOf<ScenarioSelectScreenViewModel>());
     }
 }

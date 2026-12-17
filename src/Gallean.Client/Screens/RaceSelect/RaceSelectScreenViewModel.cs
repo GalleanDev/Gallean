@@ -58,6 +58,40 @@ internal sealed partial class RaceSelectScreenViewModel : AbstractScreenViewMode
         NextCommand.NotifyCanExecuteChanged();
     }
 
+    /// <summary>
+    /// Cycles the player type (human/computer) of the given race by the given step, wrapping
+    /// around at the ends. Driven by gamepad left/right input on the race selection screen.
+    /// </summary>
+    public void CyclePlayerType(RaceSelectItemViewModel race, int step)
+    {
+        IReadOnlyList<PlayerType> playerTypes = race.PlayerTypes;
+
+        if (playerTypes.Count < 2)
+        {
+            return;
+        }
+
+        int index = 0;
+
+        for (int i = 0; i < playerTypes.Count; i++)
+        {
+            if (playerTypes[i] == race.PlayerType)
+            {
+                index = i;
+                break;
+            }
+        }
+
+        int next = (index + step) % playerTypes.Count;
+
+        if (next < 0)
+        {
+            next += playerTypes.Count;
+        }
+
+        race.PlayerType = playerTypes[next];
+    }
+
     public override void Dispose()
     {
         assetLeases.Dispose();
