@@ -3,7 +3,6 @@ using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Markup.Xaml;
-using Avalonia.VisualTree;
 
 namespace Gallean.Client;
 
@@ -36,30 +35,15 @@ internal sealed partial class RaceSelectScreenView : UserControl
                 e.Handled = true;
             }
         }
-        // Left/right cycles the player type (human/computer) of the focused race row, wrapping
-        // around at the ends. When a button has focus, arrows are left to focus navigation.
-        else if ((e.Key is Key.Left or Key.Right) && e.Source is not Button)
+        // Left/right cycles the player type (human/computer) of the selected race row, wrapping
+        // around at the ends. The highlighted selection is the user's cursor, so it stays the
+        // target even when focus lags behind it (e.g. the D-pad overshot the list onto a button
+        // and focus returned to a different row). When a button has focus, arrows are left to
+        // focus navigation.
+        else if ((e.Key is Key.Left or Key.Right) && e.Source is not Button && ViewModel.SelectedRace is { } race)
         {
-            RaceSelectItemViewModel? race = FindRace(e.Source) ?? ViewModel.SelectedRace;
-
-            if (race is not null)
-            {
-                ViewModel.CyclePlayerType(race, e.Key == Key.Right ? 1 : -1);
-                e.Handled = true;
-            }
+            ViewModel.CyclePlayerType(race, e.Key == Key.Right ? 1 : -1);
+            e.Handled = true;
         }
-    }
-
-    private static RaceSelectItemViewModel? FindRace(object? source)
-    {
-        for (Visual? current = source as Visual; current is not null; current = current.GetVisualParent())
-        {
-            if (current.DataContext is RaceSelectItemViewModel race)
-            {
-                return race;
-            }
-        }
-
-        return null;
     }
 }

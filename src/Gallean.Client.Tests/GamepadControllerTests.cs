@@ -97,7 +97,7 @@ public sealed class GamepadControllerTests
 
         GameView window = CreateGameView(out GameViewModel gameViewModel, sb);
         FakeGamepadStateReader reader = new();
-        using GamepadController controller = new(window, reader);
+        using GamepadController controller = new(window, reader, timeProvider: new TestTimeProvider(DateTimeOffset.UtcNow, TimeZoneInfo.Utc));
 
         window.Show();
 
@@ -125,7 +125,7 @@ public sealed class GamepadControllerTests
 
         GameView window = CreateGameView(out GameViewModel gameViewModel, sb);
         FakeGamepadStateReader reader = new();
-        using GamepadController controller = new(window, reader);
+        using GamepadController controller = new(window, reader, timeProvider: new TestTimeProvider(DateTimeOffset.UtcNow, TimeZoneInfo.Utc));
 
         window.Show();
 
@@ -157,7 +157,7 @@ public sealed class GamepadControllerTests
 
         GameView window = CreateGameView(out GameViewModel gameViewModel, sb);
         FakeGamepadStateReader reader = new();
-        using GamepadController controller = new(window, reader);
+        using GamepadController controller = new(window, reader, timeProvider: new TestTimeProvider(DateTimeOffset.UtcNow, TimeZoneInfo.Utc));
 
         window.Show();
 
@@ -195,7 +195,7 @@ public sealed class GamepadControllerTests
 
         GameView window = CreateGameView(out GameViewModel gameViewModel, sb);
         FakeGamepadStateReader reader = new();
-        using GamepadController controller = new(window, reader);
+        using GamepadController controller = new(window, reader, timeProvider: new TestTimeProvider(DateTimeOffset.UtcNow, TimeZoneInfo.Utc));
 
         window.Show();
 
@@ -223,7 +223,7 @@ public sealed class GamepadControllerTests
 
         GameView window = CreateGameView(out GameViewModel gameViewModel, sb);
         FakeGamepadStateReader reader = new();
-        using GamepadController controller = new(window, reader);
+        using GamepadController controller = new(window, reader, timeProvider: new TestTimeProvider(DateTimeOffset.UtcNow, TimeZoneInfo.Utc));
 
         window.Show();
 
@@ -276,7 +276,7 @@ public sealed class GamepadControllerTests
 
         GameView window = CreateGameView(out GameViewModel gameViewModel, sb);
         FakeGamepadStateReader reader = new();
-        using GamepadController controller = new(window, reader);
+        using GamepadController controller = new(window, reader, timeProvider: new TestTimeProvider(DateTimeOffset.UtcNow, TimeZoneInfo.Utc));
 
         window.Show();
 
@@ -312,7 +312,7 @@ public sealed class GamepadControllerTests
 
         GameView window = CreateGameView(out GameViewModel gameViewModel, sb);
         FakeGamepadStateReader reader = new();
-        using GamepadController controller = new(window, reader);
+        using GamepadController controller = new(window, reader, timeProvider: new TestTimeProvider(DateTimeOffset.UtcNow, TimeZoneInfo.Utc));
 
         window.Show();
 
@@ -342,38 +342,43 @@ public sealed class GamepadControllerTests
     }
 
     [AvaloniaTest]
-    public async Task RaceSelect_DPadRight_WhenComboBoxFocused_CyclesThatRaceOnly()
+    public async Task RaceSelect_DPadRight_WhenFocusLagsSelection_ChangesSelectedRace()
     {
         using Sandbox sb = Sandbox.Create();
 
         GameView window = CreateGameView(out GameViewModel gameViewModel, sb);
         FakeGamepadStateReader reader = new();
-        using GamepadController controller = new(window, reader);
+        using GamepadController controller = new(window, reader, timeProvider: new TestTimeProvider(DateTimeOffset.UtcNow, TimeZoneInfo.Utc));
 
         window.Show();
 
         RaceSelectScreenViewModel raceSelect = ShowRaceSelect(gameViewModel);
 
         await WaitUntilAsync(() => window.GetVisualDescendants().OfType<RaceSelectScreenView>().Any());
-        await WaitUntilAsync(() => window.GetVisualDescendants().OfType<ComboBox>().Count() >= 2);
+        await WaitUntilAsync(() => window.GetVisualDescendants().OfType<ListBox>().Any());
+        await WaitUntilAsync(() => window.FocusManager?.GetFocusedElement() is not null);
 
-        // Focus the combo box of the second (computer-controlled) race row and cycle it with the
-        // right arrow; the selected (first) race must keep its own player type.
-        ComboBox secondRaceCombo = window.GetVisualDescendants().OfType<ComboBox>().ElementAt(1);
-        secondRaceCombo.Focus();
+        // Regression test: focus and selection can desync (the D-pad overshoots the list onto a
+        // button and focus returns to a different row than the highlighted one). The arrows must
+        // target the highlighted selection, not whatever row happens to hold focus. Move the
+        // selection to the bottom race while focus stays on the top row.
+        ListBox list = window.GetVisualDescendants().OfType<ListBox>().First();
+        list.SelectedIndex = 1;
+        await SkipFramesAsync(3);
 
-        Assert.That(window.FocusManager?.GetFocusedElement(), Is.EqualTo(secondRaceCombo));
-
-        RaceSelectItemViewModel human = raceSelect.Races[1];
-        RaceSelectItemViewModel elf = raceSelect.Races[0];
+        RaceSelectItemViewModel elf = raceSelect.Races[0];   // focused row, stays untouched
+        RaceSelectItemViewModel human = raceSelect.Races[1]; // selected row, must change
+        Assert.That(elf.PlayerType, Is.EqualTo(PlayerType.Human));
         Assert.That(human.PlayerType, Is.EqualTo(PlayerType.Computer));
 
         reader.Snapshot = Snapshot(dpadRight: true);
         await SkipFramesAsync(3);
         reader.Snapshot = Snapshot();
+        await SkipFramesAsync(3);
 
         await WaitUntilAsync(() => human.PlayerType == PlayerType.Human);
 
+        // The selected (bottom) race cycled Computer -> Human; the focused (top) race is unchanged.
         Assert.That(human.PlayerType, Is.EqualTo(PlayerType.Human));
         Assert.That(elf.PlayerType, Is.EqualTo(PlayerType.Human));
     }
@@ -385,7 +390,7 @@ public sealed class GamepadControllerTests
 
         GameView window = CreateGameView(out GameViewModel gameViewModel, sb);
         FakeGamepadStateReader reader = new();
-        using GamepadController controller = new(window, reader);
+        using GamepadController controller = new(window, reader, timeProvider: new TestTimeProvider(DateTimeOffset.UtcNow, TimeZoneInfo.Utc));
 
         window.Show();
 
@@ -408,7 +413,7 @@ public sealed class GamepadControllerTests
 
         GameView window = CreateGameView(out GameViewModel gameViewModel, sb);
         FakeGamepadStateReader reader = new();
-        using GamepadController controller = new(window, reader);
+        using GamepadController controller = new(window, reader, timeProvider: new TestTimeProvider(DateTimeOffset.UtcNow, TimeZoneInfo.Utc));
 
         window.Show();
 
@@ -416,7 +421,7 @@ public sealed class GamepadControllerTests
 
         await WaitUntilAsync(() => window.GetVisualDescendants().OfType<ScenarioSelectScreenView>().Any());
 
-        ScenarioSelectScreenViewModel scenarioSelect = (ScenarioSelectScreenViewModel)gameViewModel.TopScreen;
+        ScenarioSelectScreenViewModel scenarioSelect = (ScenarioSelectScreenViewModel)gameViewModel.TopScreen!;
         scenarioSelect.StartCommand.Execute(null);
 
         await WaitUntilAsync(() => gameViewModel.TopScreen is RaceSelectScreenViewModel);
