@@ -27,13 +27,13 @@ internal sealed record WorldCursor(
         }
 
         return StackId == other.StackId &&
-               ReachablePositions.SequenceEqual(other.ReachablePositions) &&
-               Path == other.Path &&
                HoverTile == other.HoverTile &&
                HoverTarget == other.HoverTarget &&
                HoverObject == other.HoverObject &&
-               HoverArea.SequenceEqual(other.HoverArea) &&
-               Action == other.Action;
+               Action == other.Action &&
+               Path == other.Path &&
+               (ReferenceEquals(HoverArea, other.HoverArea) || HoverArea.SequenceEqual(other.HoverArea)) &&
+               (ReferenceEquals(ReachablePositions, other.ReachablePositions) || ReachablePositions.SequenceEqual(other.ReachablePositions));
     }
 
     public WorldCursor SelectStack(WorldStackId? stackId)

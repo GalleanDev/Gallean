@@ -63,7 +63,7 @@ public sealed record WorldGetMoveInfoCommand(WorldStackId StackId, bool AvoidBat
 
             foreach (WorldPosition position in candidates)
             {
-                if (IsReachable(state, context, position))
+                if (IsReachable(state, context, position, profile.IsThief))
                 {
                     positions.Add(position);
                 }
@@ -73,12 +73,18 @@ public sealed record WorldGetMoveInfoCommand(WorldStackId StackId, bool AvoidBat
         return CommandResult.Success(new Result(positions.ToImmutable()), []);
     }
 
-    private bool IsReachable(WorldState state, IEngineContext context, WorldPosition position)
+    private bool IsReachable(WorldState state, IEngineContext context, WorldPosition position, bool isThief)
     {
         WorldCommandResult moveResult = new WorldMoveStackCommand(StackId, position, AvoidBattles).Execute(state, context);
         if (moveResult.Error is null)
         {
             return true;
+        }
+
+        // Only thieves can interact with a target on a tile they cannot enter.
+        if (!isThief)
+        {
+            return false;
         }
 
         WorldGetPathCommand pathCommand = new(StackId, position, AvoidBattles);
