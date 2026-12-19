@@ -66,10 +66,9 @@ float3 sceneLight(float3 position) {
     for (int index = 0; index < 8; index++) {
         if (rigLightPositions[index].w > 0.0) {
             float3 delta = rigLightPositions[index].xyz - position;
-            float distance = length(delta);
-            float relative = distance / rigLightPositions[index].w;
-
-            light += rigLightRadiances[index].rgb / (1.0 + relative * relative);
+            float radius = rigLightPositions[index].w;
+            float relativeSquared = dot(delta, delta) / (radius * radius);
+            light += rigLightRadiances[index].rgb / (1.0 + relativeSquared);
         }
         else {
             break;
@@ -169,7 +168,6 @@ float groundCoverage(float2 coord) {
 
 half4 main(float2 coord) {
     float height = float(heightField.eval(coord).r);
-    float3 light = sceneLight(float3(coord, -height * depthScale));
 
     float flakeAlpha = clamp(flakes(coord) * flakeOpacity, 0.0, 1.0);
     float driftAlpha = 0.0;
@@ -189,6 +187,7 @@ half4 main(float2 coord) {
         return half4(0.0);
     }
 
+    float3 light = sceneLight(float3(coord, -height * depthScale));
     float3 scattered =
         flakeRadiance * flakeAlpha +
         driftRadiance * driftAlpha +

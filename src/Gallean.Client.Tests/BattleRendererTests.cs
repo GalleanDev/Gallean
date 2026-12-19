@@ -345,4 +345,50 @@ public sealed class BattleRendererTests
         Assert.That(CountPixels(pixmap, new SKColor(10, 200, 30)), Is.EqualTo(2501));
         Assert.That(CountPixels(pixmap, SKColors.Red), Is.EqualTo(2646));
     }
+
+    [Test]
+    public void ReusedSnowSurfaceOverwritesTransparentPixels()
+    {
+        SKImageInfo info = new(127, 71, SKColorType.Bgra8888, SKAlphaType.Premul);
+        using SKSurface reference = SKSurface.Create(info);
+        using SKSurface actual = SKSurface.Create(info);
+        using SKShader flakes = SKShader.CreateLinearGradient(
+            new SKPoint(13, 0), new SKPoint(47, 0),
+            new SKColor[] { SKColors.Transparent, new SKColor(80, 120, 160, 127) },
+            SKShaderTileMode.Clamp);
+        using SKPaint paint = new() { Shader = flakes };
+
+        foreach (SKSurface target in new[] { reference, actual })
+        {
+            target.Canvas.Clear(SKColors.Navy);
+            target.Canvas.ClipRect(new SKRect(3, 5, 120, 61));
+            target.Canvas.Translate(7.5f, 4.75f);
+            target.Canvas.Scale(1.75f);
+        }
+
+        using ScaledSurface fresh = ScaledSurface.Create(reference.Canvas, 0.5f, SKMatrix.Identity);
+        fresh.Canvas.DrawRect(fresh.Canvas.LocalClipBounds, paint);
+        fresh.DrawTo(reference.Canvas);
+
+        using ScaledSurface reused = ScaledSurface.Create(actual.Canvas, 0.5f, SKMatrix.Identity);
+        reused.Canvas.Clear(SKColors.Red);
+        paint.BlendMode = SKBlendMode.Src;
+        reused.Canvas.DrawPaint(paint);
+        reused.DrawTo(actual.Canvas);
+
+        using SKImage expected = reference.Snapshot();
+        using SKImage observed = actual.Snapshot();
+        using SKPixmap left = expected.PeekPixels();
+        using SKPixmap right = observed.PeekPixels();
+        for (int y = 0; y < info.Height; y++)
+        {
+            for (int x = 0; x < info.Width; x++)
+            {
+                if (left.GetPixelColor(x, y) != right.GetPixelColor(x, y))
+                {
+                    Assert.Fail($"Snow pixel differs at ({x}, {y}).");
+                }
+            }
+        }
+    }
 }
