@@ -304,6 +304,56 @@ public sealed class AssetCacheTests
         Assert.That(cache.Count, Is.EqualTo(2));
     }
 
+    [TestCase(false)]
+    [TestCase(true)]
+    public async Task ClearDuringLoadTest(bool replaceBeforeCompletion)
+    {
+        TestContent stale = new() { Size = 100 };
+        TestContent current = new() { Size = 100 };
+        TaskCompletionSource started = new(TaskCreationOptions.RunContinuationsAsynchronously);
+        using ManualResetEventSlim release = new();
+        int calls = 0;
+
+        TestContent Load(AssetKey key)
+        {
+            if (Interlocked.Increment(ref calls) == 1)
+            {
+                started.SetResult();
+                release.Wait();
+                return stale;
+            }
+
+            return current;
+        }
+
+        using AssetCache<TestContent> cache = new(sizeLimit: long.MaxValue, Load, Measure, Dispose);
+        Task<AssetCache<TestContent>.Lease?> pending = Task.Run(() => cache.Acquire(Key(1)));
+        await started.Task;
+        try
+        {
+            cache.Clear();
+
+            if (replaceBeforeCompletion)
+            {
+                AcquireAndRelease(cache, 1);
+            }
+        }
+        finally
+        {
+            release.Set();
+        }
+
+        using AssetCache<TestContent>.Lease first = Assert.NotNull(await pending);
+        using AssetCache<TestContent>.Lease second = Assert.NotNull(cache.Acquire(Key(1)));
+
+        Assert.That(calls, Is.EqualTo(2));
+        Assert.That(stale.Disposed, Is.True);
+        Assert.That(current.Disposed, Is.False);
+        Assert.That(first.Value, Is.SameAs(current));
+        Assert.That(second.Value, Is.SameAs(current));
+        Assert.That(cache.Count, Is.EqualTo(1));
+    }
+
     [Test]
     public void PinEvictionTest()
     {

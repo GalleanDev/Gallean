@@ -36,6 +36,7 @@ public sealed partial class AssetCache<TContent>(
     private readonly Lock locker = new();
     private readonly LinkedList<Entry> evictable = [];
     private long size;
+    private long generation;
     private bool disposed;
 
     public int Count
@@ -58,6 +59,7 @@ public sealed partial class AssetCache<TContent>(
                 DisposeContent(entry);
             }
 
+            generation++;
             entries.Clear();
             evictable.Clear();
             size = 0;
@@ -76,60 +78,72 @@ public sealed partial class AssetCache<TContent>(
 
     public Lease? Acquire(AssetKey key)
     {
-        lock (locker)
+        while (true)
         {
-            if (disposed)
+            long startGeneration;
+
+            lock (locker)
             {
-                return null;
+                if (disposed)
+                {
+                    return null;
+                }
+
+                if (entries.TryGetValue(key, out LinkedListNode<Entry>? hit))
+                {
+                    return Pin(hit);
+                }
+
+                startGeneration = generation;
             }
 
-            if (entries.TryGetValue(key, out LinkedListNode<Entry>? hit))
+            TContent? content = loadFunc(key);
+
+            lock (locker)
             {
-                return Pin(hit);
+                if (!disposed && generation == startGeneration)
+                {
+                    return AddOrPin(key, content);
+                }
+
+                // Clear can change the pixel scale while a decoder is running.
+                // Discard the old result and retry against the current cache.
+                if (content is not null)
+                {
+                    disposeFunc(content);
+                }
             }
         }
+    }
 
-        TContent? content = loadFunc(key);
-
-        lock (locker)
+    private Lease? AddOrPin(AssetKey key, TContent? content)
+    {
+        if (entries.TryGetValue(key, out LinkedListNode<Entry>? raced))
         {
-            if (disposed)
-            {
-                if (content is not null)
-                {
-                    disposeFunc(content);
-                }
-
-                return null;
-            }
-
-            if (entries.TryGetValue(key, out LinkedListNode<Entry>? raced))
-            {
-                if (content is not null)
-                {
-                    disposeFunc(content);
-                }
-
-                return Pin(raced);
-            }
-
-            long entrySize = 0;
-
             if (content is not null)
             {
-                entrySize = measureFunc(content);
+                disposeFunc(content);
             }
 
-            Entry entry = new() { Key = key, Content = content, Size = entrySize };
-            LinkedListNode<Entry> node = new(entry);
-            entries[key] = node;
-            size += entrySize;
-
-            Lease? pinned = Pin(node);
-            Evict();
-
-            return pinned;
+            return Pin(raced);
         }
+
+        long entrySize = 0;
+
+        if (content is not null)
+        {
+            entrySize = measureFunc(content);
+        }
+
+        Entry entry = new() { Key = key, Content = content, Size = entrySize };
+        LinkedListNode<Entry> node = new(entry);
+        entries[key] = node;
+        size += entrySize;
+
+        Lease? pinned = Pin(node);
+        Evict();
+
+        return pinned;
     }
 
     private void Release(LinkedListNode<Entry> node, Lease lease)
