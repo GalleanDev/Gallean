@@ -246,9 +246,9 @@ public sealed class BattleEngineDamageRatioTests
         engine.CheckCommand(new BattleAttackCommand(attacker.Id, new BattleAttackUnitTarget(front.Id)), [
             new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(front.Id), [attackerDefinition.Attack.Id]),
             new BattleUnitAttackedEvent(attacker.Id, front.Id, attackerDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(attacker.Id, front.Id, attackerDefinition.Attack.Id, 31),
+            new BattleUnitAttackHitEvent(attacker.Id, front.Id, attackerDefinition.Attack.Id, 31) { IsCritical = true },
             new BattleUnitAttackedEvent(attacker.Id, back.Id, attackerDefinition.Attack.Id),
-            new BattleUnitAttackHitEvent(attacker.Id, back.Id, attackerDefinition.Attack.Id, 9),
+            new BattleUnitAttackHitEvent(attacker.Id, back.Id, attackerDefinition.Attack.Id, 9) { IsCritical = true },
             new BattleUnitTurnEndingEvent(attacker.Id),
             new BattleUnitTurnEndedEvent(attacker.Id),
             new BattleUnitTurnStartedEvent(new BattleUnitTurn(front.Id, BattleUnitTurnType.Normal))

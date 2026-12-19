@@ -26,6 +26,9 @@ internal sealed partial class BattleGridUnitViewModel(
     public BattleUnitId UnitId { get; } = unitId;
 
     [ObservableProperty]
+    public partial BattleHitHint? HitHint { get; set; }
+
+    [ObservableProperty]
     public partial BattleGridTile Tile { get; private set; } = tile;
 
     [ObservableProperty]

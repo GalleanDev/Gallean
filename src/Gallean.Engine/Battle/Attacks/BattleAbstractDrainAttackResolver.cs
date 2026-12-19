@@ -2,7 +2,7 @@ namespace Gallean.Engine;
 
 internal abstract class BattleAbstractDrainAttackResolver : BattleAbstractAttackResolver
 {
-    protected override int GetHitDamage(
+    protected override (int Damage, bool IsCritical) GetHitDamage(
         BattleState state,
         IEngineContext context,
         BattleUnitId attackerId,

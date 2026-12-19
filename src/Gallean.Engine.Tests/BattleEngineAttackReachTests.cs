@@ -883,6 +883,10 @@ public sealed class BattleEngineAttackReachTests
             .WithRandom(new TestSequenceRandomProvider(1, 1, 1, 1, 1, 1, 1))
             .Build();
 
+        var preview = engine.DispatchCommand(new BattleGetAttackInfoCommand(attacker.Id) { IncludeChances = true }, dryRun: true);
+        var chances = preview.Data!.AttackInfos.Single(info => info.Target == new BattleAttackUnitTarget(defenderCenter.Id)).Chances;
+        Assert.That(chances.Single().TargetId, Is.EqualTo(defenderCenter.Id));
+
         engine.CheckCommand(new BattleAttackCommand(attacker.Id, new BattleAttackUnitTarget(defenderCenter.Id)), [
             new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(defenderCenter.Id), [attackerDefinition.Attack.Id]),
             new BattleUnitAttackedEvent(attacker.Id, defenderCenter.Id, attackerDefinition.Attack.Id),

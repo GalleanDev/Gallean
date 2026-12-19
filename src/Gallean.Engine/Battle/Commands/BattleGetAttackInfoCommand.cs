@@ -6,11 +6,15 @@ namespace Gallean.Engine;
 
 public sealed record BattleGetAttackInfoCommand(BattleUnitId AttackerId) : IBattleCommand<BattleGetAttackInfoCommand.Result>
 {
+    public bool IncludeChances { get; init; }
+
     public sealed record AttackInfo(
         BattleAttackTarget Target,
         ImmutableArray<BattleAttackTarget> Targets,
         BattleCommandError? Error)
     {
+        public ImmutableArray<BattleHitChance> Chances { get; init; } = [];
+
         public bool Equals(AttackInfo? other)
         {
             if (other is null)
@@ -25,6 +29,7 @@ public sealed record BattleGetAttackInfoCommand(BattleUnitId AttackerId) : IBatt
 
             return Target == other.Target &&
                    Targets.SequenceEqual(other.Targets) &&
+                   Chances.SequenceEqual(other.Chances) &&
                    Error == other.Error;
         }
 
@@ -34,6 +39,7 @@ public sealed record BattleGetAttackInfoCommand(BattleUnitId AttackerId) : IBatt
 
             hash.Add(Target);
             hash.AddSequence(Targets);
+            hash.AddSequence(Chances);
             hash.Add(Error);
 
             return hash.ToHashCode();
@@ -80,7 +86,12 @@ public sealed record BattleGetAttackInfoCommand(BattleUnitId AttackerId) : IBatt
         {
             BattleAttackCalculator.AttackInfo info = BattleAttackCalculator.GetUnitAttackInfo(state, context, AttackerId, target);
 
-            attacks.Add(new AttackInfo(target, [.. info.Targets], info.Error));
+            attacks.Add(new AttackInfo(target, [.. info.Targets], info.Error)
+            {
+                Chances = IncludeChances && !info.Failed
+                    ? BattleAttackCalculator.Preview(state, context, AttackerId, info.Attacks, info.Targets)
+                    : []
+            });
         }
 
         return CommandResult.Success(new Result(attacks.ToImmutable()), []);

@@ -37,7 +37,7 @@ internal sealed partial class BattleAnimationStateBuilder
         {
             if (ev.Damage > 0)
             {
-                return (ev.TargetId, new Feedback(FeedbackType.Damage, $"-{ev.Damage}"));
+                return (ev.TargetId, new Feedback(FeedbackType.Damage, $"-{ev.Damage}") { FloatingAmount = -ev.Damage, IsCritical = ev.IsCritical });
             }
             else
             {
@@ -79,7 +79,7 @@ internal sealed partial class BattleAnimationStateBuilder
 
         public (BattleUnitId Unit, Feedback Feedback)? Visit(BattleUnitDamagedByEffectEvent ev, Empty context)
         {
-            return (ev.UnitId, new Feedback(FeedbackType.Damage, $"-{ev.Damage}"));
+            return (ev.UnitId, new Feedback(FeedbackType.Damage, $"-{ev.Damage}") { FloatingAmount = -ev.Damage });
         }
 
         public (BattleUnitId Unit, Feedback Feedback)? Visit(BattleUnitDiedEvent ev, Empty context)

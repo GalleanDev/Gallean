@@ -21,19 +21,7 @@ internal abstract class BattleAbstractAttackResolver : IBattleAttackResolver
         BattleUnitId targetId = targetUnitId.Value;
         BattleUnit targetUnit = state.GetUnit(targetId);
 
-        UnitAttackTypeInfo info = attack.Type.GetInfo();
-
-        if (info.TargetsDead && targetUnit.IsAlive)
-        {
-            return BattleAttackResult.Fail(BattleCommandError.TargetNotDead);
-        }
-
-        if (!info.TargetsDead && !targetUnit.IsActive())
-        {
-            return BattleAttackResult.Fail(BattleCommandError.TargetDead);
-        }
-
-        BattleCommandError? error = ValidateTarget(state, context, attackerId, targetUnit, attack, attackStats);
+        BattleCommandError? error = CheckTarget(state, context, attackerId, targetUnit, attack, attackStats);
         if (error is not null)
         {
             return BattleAttackResult.Fail(error.Value);
@@ -42,18 +30,9 @@ internal abstract class BattleAbstractAttackResolver : IBattleAttackResolver
         List<BattleEvent> events = [new BattleUnitAttackedEvent(attackerId, targetId, attack.Id)];
         bool didHit;
 
-        if (!CanMiss(info, context.Globals) || HitCalculator.RollHit(attackStats.Accuracy, context.Random))
+        if (!CanMiss(attack.Type.GetInfo(), context.Globals) || HitCalculator.RollHit(attackStats.Accuracy, context.Random))
         {
-            UnitWard? ward;
-
-            if (info.IsWardable)
-            {
-                ward = BattleUnitWardCalculator.FindBlockingWard(targetUnit, attack, attackStats, context.Definitions, context.Globals);
-            }
-            else
-            {
-                ward = null;
-            }
+            UnitWard? ward = GetBlockingWard(context, targetUnit, attack, attackStats);
 
             if (ward is not null)
             {
@@ -68,7 +47,7 @@ internal abstract class BattleAbstractAttackResolver : IBattleAttackResolver
             }
             else
             {
-                int damage = GetHitDamage(state, context, attackerId, targetId, attack, attackStats);
+                (int damage, bool isCritical) = GetHitDamage(state, context, attackerId, targetId, attack, attackStats);
                 int drainedHitpoints = Math.Min(damage, targetUnit.Hitpoints);
                 int attackDrainPercent = GetAttackDrainPercent(context.Globals);
                 int modifierDrainPercent = attackStats.DrainPercent - attackDrainPercent;
@@ -76,7 +55,7 @@ internal abstract class BattleAbstractAttackResolver : IBattleAttackResolver
 
                 UnitAttackStats hitStats = attackStats with { IsInfinite = HitCalculator.RollInfinite(attackStats, context.Random) };
 
-                events.Add(new BattleUnitAttackHitEvent(attackerId, targetId, attack.Id, damage));
+                events.Add(new BattleUnitAttackHitEvent(attackerId, targetId, attack.Id, damage) { IsCritical = isCritical });
                 events.AddRange(OnHit(state, context, attackerId, targetId, attack, hitStats));
                 events.AddRange(ResolveDrain(state, context, attackerId, drainHeal, DistributesDrainOverflow));
 
@@ -93,7 +72,37 @@ internal abstract class BattleAbstractAttackResolver : IBattleAttackResolver
         return new BattleAttackResult(events, didHit, Error: null);
     }
 
-    protected virtual bool CanMiss(UnitAttackTypeInfo info, GlobalVariables globals)
+    internal BattleCommandError? CheckTarget(
+        BattleState state,
+        IEngineContext context,
+        BattleUnitId attackerId,
+        BattleUnit targetUnit,
+        UnitAttackDefinition attack,
+        UnitAttackStats attackStats)
+    {
+        UnitAttackTypeInfo info = attack.Type.GetInfo();
+
+        if (info.TargetsDead && targetUnit.IsAlive)
+        {
+            return BattleCommandError.TargetNotDead;
+        }
+
+        if (!info.TargetsDead && !targetUnit.IsActive())
+        {
+            return BattleCommandError.TargetDead;
+        }
+
+        return ValidateTarget(state, context, attackerId, targetUnit, attack, attackStats);
+    }
+
+    internal static UnitWard? GetBlockingWard(IEngineContext context, BattleUnit target, UnitAttackDefinition attack, UnitAttackStats stats)
+    {
+        return attack.Type.GetInfo().IsWardable
+            ? BattleUnitWardCalculator.FindBlockingWard(target, attack, stats, context.Definitions, context.Globals)
+            : null;
+    }
+
+    internal virtual bool CanMiss(UnitAttackTypeInfo info, GlobalVariables globals)
     {
         return info.CanMiss;
     }
@@ -114,7 +123,7 @@ internal abstract class BattleAbstractAttackResolver : IBattleAttackResolver
         return null;
     }
 
-    protected virtual int GetHitDamage(
+    protected virtual (int Damage, bool IsCritical) GetHitDamage(
         BattleState state,
         IEngineContext context,
         BattleUnitId attackerId,
@@ -122,7 +131,7 @@ internal abstract class BattleAbstractAttackResolver : IBattleAttackResolver
         UnitAttackDefinition attack,
         UnitAttackStats attackStats)
     {
-        return 0;
+        return (0, false);
     }
 
     protected abstract IReadOnlyList<BattleEvent> OnHit(

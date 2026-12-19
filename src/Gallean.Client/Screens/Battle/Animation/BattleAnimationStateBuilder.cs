@@ -72,6 +72,15 @@ internal sealed partial class BattleAnimationStateBuilder(
 
         foreach (BattleEvent battleEvent in events)
         {
+            // Capture before the event advances this unit's HP timeline. This also
+            // handles capped healing, drain overflow and multiple heals at one strike.
+            int? restored = battleEvent switch
+            {
+                BattleUnitHealedEvent heal when timelines.TryGetValue(heal.UnitId, out UnitTimeline? unit) => heal.HitpointsAfter - unit.CurrentHitpoints,
+                BattleUnitRevivedEvent revive => revive.HitpointsAfter,
+                _ => null
+            };
+
             battleEvent.Accept(this, Empty.Value);
 
             if (IsSecondaryMissEvent(battleEvent))
@@ -90,7 +99,8 @@ internal sealed partial class BattleAnimationStateBuilder(
                     timelines.TryGetValue(feedback.Value.Unit, out UnitTimeline? timeline) &&
                     timeline.IsAlive)
                 {
-                    AddFeedback(timeline, ResolveFeedbackTime(), feedback.Value.Feedback);
+                    Feedback entry = feedback.Value.Feedback;
+                    AddFeedback(timeline, ResolveFeedbackTime(), restored > 0 ? entry with { FloatingAmount = restored } : entry);
                 }
             }
         }

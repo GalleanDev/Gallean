@@ -419,9 +419,10 @@ public sealed class BattleAnimationStateBuilderTests
             baseState,
             [
                 new BattleUnitAttackedEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("ATK")),
-                new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("ATK"), 10),
+                new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("ATK"), 10) { IsCritical = true },
                 new BattleUnitTurnStartedEvent(new BattleUnitTurn(new BattleUnitId(2), BattleUnitTurnType.Normal))
             ]);
+        Assert.That(Assert.NotNull(animation).Units.SelectMany(unit => unit.Feedback).Single().Feedback.IsCritical, Is.True);
         Assert.That(FormatAnimation(Assert.NotNull(animation)), Is.EqualTo([
             "sequence 21 frames",
             "@0 unit 1 body Attack Alive for 16 frames",
