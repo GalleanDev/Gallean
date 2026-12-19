@@ -5,6 +5,25 @@ namespace Gallean.Client;
 
 internal static partial class WorldAssetPreloadPlan
 {
+    // Only the first interactive load needs this. Collect variants without
+    // drawing a random response or replaying a sound during snapshot updates.
+    public static IEnumerable<AssetPreloadItem> InitialFeedback(ModId? modId, UnitDefinitionId? firstLeader)
+    {
+        yield return new AssetPreloadItem.Sound(new AssetSoundKey.TurnStart { ModId = modId });
+        yield return new AssetPreloadItem.Sound(new AssetSoundKey.InterfaceOpen { ModId = modId });
+        yield return new AssetPreloadItem.Animation(new AssetAnimationKey.Cursor(AssetAnimationKey.CursorType.ViewCity) { ModId = null });
+
+        if (firstLeader is { } leader)
+        {
+            yield return new AssetPreloadItem.Sprite(new AssetSpriteKey.UnitEventPortrait(ScenarioEventPortraitId.Unit(leader)) { ModId = modId });
+
+            for (int i = 0; i < AssetSoundKey.StackUnitResponse.VariantCount; i++)
+            {
+                yield return new AssetPreloadItem.Sound(new AssetSoundKey.StackUnitResponse(leader, i) { ModId = modId });
+            }
+        }
+    }
+
     public static AssetPreloadPlan BuildWorld(WorldRenderState state, CapitalSceneViewModel? capitalScene)
     {
         List<AssetPreloadItem> required = [];

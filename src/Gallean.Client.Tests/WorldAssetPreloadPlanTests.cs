@@ -5,6 +5,25 @@ namespace Gallean.Client.Tests;
 public sealed class WorldAssetPreloadPlanTests
 {
     [Test]
+    public void InitialFeedbackUsesTheCurrentModAndOnlyTheFirstLeader()
+    {
+        ModId mod = new("test");
+        UnitDefinitionId leader = new("ATK");
+        AssetPreloadItem[] common = [.. WorldAssetPreloadPlan.InitialFeedback(mod, null)];
+        AssetPreloadItem[] initial = [.. WorldAssetPreloadPlan.InitialFeedback(mod, leader)];
+
+        Assert.That(common, Has.Length.EqualTo(3));
+        Assert.That(initial, Has.Length.EqualTo(common.Length + 1 + AssetSoundKey.StackUnitResponse.VariantCount));
+        Assert.That(initial.OfType<AssetPreloadItem.Sound>().All(item => item.Key.ModId == mod), Is.True);
+
+        for (int i = 0; i < AssetSoundKey.StackUnitResponse.VariantCount; i++)
+        {
+            AssetSoundKey.StackUnitResponse key = new(leader, i) { ModId = mod };
+            Assert.That(initial.Contains(new AssetPreloadItem.Sound(key)), Is.True);
+        }
+    }
+
+    [Test]
     public void WorldPlanTest()
     {
         WorldMap map = TestHelpers.SimpleMap(3, 1);

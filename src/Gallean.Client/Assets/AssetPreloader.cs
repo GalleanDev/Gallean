@@ -6,9 +6,32 @@ internal sealed class AssetPreloader(IAssetProvider assets) : IAssetPreloader
 {
     private const int MaxParallelLoads = 4;
 
-    public async Task<IDisposable> PreloadAsync(IEnumerable<AssetPreloadItem> items)
+    private readonly SemaphoreSlim deferred = new(1, 1);
+
+    public Task<IDisposable> PreloadAsync(IEnumerable<AssetPreloadItem> items)
     {
-        ParallelOptions options = new() { MaxDegreeOfParallelism = MaxParallelLoads };
+        return LoadAsync(items, MaxParallelLoads, CancellationToken.None);
+    }
+
+    // One speculative decoder per preloader, even across overlapping screens.
+    // Foreground requests never wait for the speculative queue.
+    public async Task<IDisposable> PreloadDeferredAsync(IEnumerable<AssetPreloadItem> items, CancellationToken token)
+    {
+        await deferred.WaitAsync(token).ConfigureAwait(false);
+
+        try
+        {
+            return await LoadAsync(items, 1, token).ConfigureAwait(false);
+        }
+        finally
+        {
+            deferred.Release();
+        }
+    }
+
+    private async Task<IDisposable> LoadAsync(IEnumerable<AssetPreloadItem> items, int parallelism, CancellationToken token)
+    {
+        ParallelOptions options = new() { MaxDegreeOfParallelism = parallelism, CancellationToken = token };
         Lock locker = new();
         CleanupList leases = new();
 
