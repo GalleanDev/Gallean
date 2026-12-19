@@ -550,6 +550,8 @@ public sealed class BattleScreenViewModelTests
         Assert.That(viewModel.TargetUnit?.UnitId, Is.EqualTo(attackerId));
         viewModel.PreviewTurn(null);
         Assert.That(viewModel.TargetUnit?.UnitId, Is.EqualTo(enemyId));
+        Assert.That(turns[1].IsHovered, Is.True);
+        Assert.That(turns[3].IsHovered, Is.True);
         Assert.That(viewModel.RightGrid.Units, Is.EqualTo(defenderUnits).Using<BattleGridUnitViewModel>(ReferenceEquals));
 
         Assert.That(viewModel.RightGrid.Units, Is.EqualTo([

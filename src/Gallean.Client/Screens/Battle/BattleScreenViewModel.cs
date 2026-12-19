@@ -142,7 +142,7 @@ internal sealed partial class BattleScreenViewModel : AbstractGameScreenViewMode
         // Preview is independent of targeting, even with an item selected.
         previewUnitId = id;
         selectedTile = id is null ? ResolveSelectedTile() : null;
-        HighlightTurns(id);
+        HighlightTurns(id ?? (hoveredTile is null ? null : FindUnit(hoveredTile)?.Id));
         RefreshView();
     }
 
