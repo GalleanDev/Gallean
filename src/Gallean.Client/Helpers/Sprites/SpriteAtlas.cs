@@ -64,34 +64,73 @@ internal sealed class SpriteAtlas(
         int spriteEnd = spriteStart + spriteCount;
         SKRect cullRect = visible.ToSKRect();
 
-        int visibleCount = 0;
-        for (int index = spriteStart; index < spriteEnd; index++)
+        while (spriteStart < spriteEnd && !cullRect.IntersectsWith(bounds[spriteStart]))
         {
-            if (cullRect.IntersectsWith(bounds[index]))
-            {
-                visibleCount++;
-            }
+            spriteStart++;
         }
 
-        if (visibleCount <= 0)
+        if (spriteStart == spriteEnd)
         {
             return;
         }
 
-        SKRect[] visibleSources = ArrayPool<SKRect>.Shared.Rent(visibleCount);
-        SKRotationScaleMatrix[] visibleTransforms = ArrayPool<SKRotationScaleMatrix>.Shared.Rent(visibleCount);
+        while (spriteEnd > spriteStart + 1 && !cullRect.IntersectsWith(bounds[spriteEnd - 1]))
+        {
+            spriteEnd--;
+        }
+
+        int rangeCount = spriteEnd - spriteStart;
+        int index = spriteStart + 1;
+
+        while (index < spriteEnd - 1 && cullRect.IntersectsWith(bounds[index]))
+        {
+            index++;
+        }
+
+        if (index >= spriteEnd - 1)
+        {
+            SkiaApi.DrawAtlas(
+                canvas,
+                texture.Image,
+                transforms.AsSpan(spriteStart, rangeCount),
+                sources.AsSpan(spriteStart, rangeCount),
+                SKBlendMode.Modulate,
+                RenderSamplingOptions.Linear,
+                cullRect,
+                paint);
+
+            return;
+        }
+
+        // Reserve at most 16 KiB across both arrays for ordinary batches.
+        // On larger, potentially sparse ranges, retain exact sizing.
+        int capacity = rangeCount;
+        if (rangeCount > 512)
+        {
+            capacity = index - spriteStart;
+            for (int i = index + 1; i < spriteEnd; i++)
+            {
+                if (cullRect.IntersectsWith(bounds[i]))
+                {
+                    capacity++;
+                }
+            }
+        }
+
+        SKRect[] visibleSources = ArrayPool<SKRect>.Shared.Rent(capacity);
+        SKRotationScaleMatrix[] visibleTransforms = ArrayPool<SKRotationScaleMatrix>.Shared.Rent(capacity);
 
         try
         {
-            int cursor = 0;
+            int visibleCount = 0;
 
-            for (int index = spriteStart; index < spriteEnd; index++)
+            for (index = spriteStart; index < spriteEnd; index++)
             {
                 if (cullRect.IntersectsWith(bounds[index]))
                 {
-                    visibleSources[cursor] = sources[index];
-                    visibleTransforms[cursor] = transforms[index];
-                    cursor++;
+                    visibleSources[visibleCount] = sources[index];
+                    visibleTransforms[visibleCount] = transforms[index];
+                    visibleCount++;
                 }
             }
 
