@@ -50,14 +50,15 @@ internal sealed partial class LeaderPurchaseViewModel : AbstractGameScreenViewMo
     {
         WorldPlayer player = WorldState.Players[ViewPlayerId];
         WorldRaceDefinition race = GameModel.Definitions.GetRace(player.Race);
+        IGameTextProvider texts = GameModel.Texts;
 
         List<LeaderPurchaseItemViewModel> result = [];
 
         foreach (UnitDefinitionId leaderId in race.Leaders)
         {
             UnitDefinition definition = GameModel.Definitions.GetUnit(leaderId);
-            string name = GameModel.Texts.GetGlobalText(definition.NameTextId).Text;
-            string description = GameModel.Texts.GetGlobalText(definition.DescriptionTextId).Text;
+            string name = texts.GetGlobalText(definition.NameTextId).Text;
+            string description = texts.GetGlobalText(definition.DescriptionTextId).Text;
             string? unavailableReason;
 
             WorldPurchaseLeaderCommand command = new(fortificationId, leaderId);
@@ -72,8 +73,12 @@ internal sealed partial class LeaderPurchaseViewModel : AbstractGameScreenViewMo
                 unavailableReason = null;
             }
 
-            WorldUnit unit = new(UnitDetailsViewModel.PreviewUnitId, leaderId, definition.MaxHitpoints, Experience: 0, definition.Level, [], null, false);
-            UnitDetailsViewModel details = UnitDetailsViewModel.CreateFromWorld(unit, null, GameModel.Definitions, GameModel.Texts, GameModel.Stats);
+            Lazy<UnitDetailsViewModel> details = new(() =>
+            {
+                WorldUnit unit = new(UnitDetailsViewModel.PreviewUnitId, leaderId, definition.MaxHitpoints, Experience: 0, definition.Level, [], null, false);
+
+                return UnitDetailsViewModel.CreateFromWorld(unit, null, GameModel.Definitions, texts, GameModel.Stats);
+            });
 
             result.Add(new LeaderPurchaseItemViewModel(
                 this,

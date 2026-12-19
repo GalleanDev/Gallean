@@ -123,6 +123,10 @@ public sealed class LeaderPurchaseViewModelTests
 
         Assert.That(FormatOptions(purchase.Options), Is.EqualTo(["leader | name | description | Cost: 100 gold | enabled"]));
 
+        UnitDetailsViewModel details = purchase.Options[0].Details;
+        Assert.That(details.Hitpoints, Is.EqualTo(leaderDefinition.MaxHitpoints));
+        Assert.That(((IDetailsSource)purchase.Options[0]).DetailsContent, Is.SameAs(details));
+
         await purchase.Options[0].PurchaseCommand.ExecuteAsync(null);
 
         WorldStack purchasedStack = TestHelpers.SimpleStack(

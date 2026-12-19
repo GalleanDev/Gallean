@@ -4,6 +4,8 @@ namespace Gallean.Client;
 
 internal sealed class LeaderPurchaseItemViewModel : IDetailsSource
 {
+    private readonly Lazy<UnitDetailsViewModel> details;
+
     public LeaderPurchaseItemViewModel(
         LeaderPurchaseViewModel owner,
         UnitDefinitionId leaderId,
@@ -11,14 +13,14 @@ internal sealed class LeaderPurchaseItemViewModel : IDetailsSource
         string name,
         string description,
         OfferStatusViewModel status,
-        UnitDetailsViewModel details)
+        Lazy<UnitDetailsViewModel> details)
     {
         LeaderId = leaderId;
         PortraitKey = new AssetSpriteKey.UnitPortrait(leaderId) { ModId = modId };
         Name = name;
         Description = description;
         Status = status;
-        Details = details;
+        this.details = details;
         PurchaseCommand = new AsyncRelayCommand(() => owner.PurchaseAsync(this), () => Status.IsAvailable);
     }
 
@@ -27,7 +29,7 @@ internal sealed class LeaderPurchaseItemViewModel : IDetailsSource
     public string Name { get; }
     public string Description { get; }
     public OfferStatusViewModel Status { get; }
-    public UnitDetailsViewModel Details { get; }
+    public UnitDetailsViewModel Details => details.Value;
 
     public IAsyncRelayCommand PurchaseCommand { get; }
 

@@ -600,6 +600,9 @@ public sealed class BuildingTabViewModelTests
         CityTabViewModel city = Assert.IsOfType<CityTabViewModel>(management.Tabs[0]);
         BuildingTabViewModel screen = Assert.IsOfType<BuildingTabViewModel>(management.Tabs[1]);
 
+        Assert.That(screen.Graph, Is.SameAs(BuildingGraphViewModel.Empty));
+        Assert.That(screen.CapitalScene, Is.Null);
+
         management.SelectTabCommand.Execute(screen);
 
         Assert.That(
@@ -743,6 +746,16 @@ public sealed class BuildingTabViewModelTests
                 Building: new CapitalBuildingViewModel(new AssetSpriteKey.BuildingIcon(hallId) { ModId = null }, "Hall", TextSpans.FromText("description"), []),
                 IsConstructed: false)
         ]));
+
+        BuildingGraphViewModel graph = screen.Graph;
+        IReadOnlyList<string> expected = FormatGraph(screen);
+        gameModel.Texts = new TestGameTextProvider();
+        Assert.That(screen.Graph, Is.SameAs(graph));
+
+        management.SelectTabCommand.Execute(screen);
+
+        Assert.That(screen.Graph, Is.Not.SameAs(graph));
+        Assert.That(FormatGraph(screen), Is.EqualTo(expected));
     }
 
     [Test]
