@@ -31,6 +31,8 @@ internal sealed partial class AnimationVisual : AbstractAnimatedVisual, ICustomH
     [GeneratedStyledProperty(DefaultValue = StretchDirection.Both)]
     public partial StretchDirection StretchDirection { get; set; }
 
+    internal override bool NeedsAnimationFrame => animation?.Metadata.FrameCount > 1;
+
     protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs e)
     {
         base.OnPropertyChanged(e);
@@ -38,6 +40,8 @@ internal sealed partial class AnimationVisual : AbstractAnimatedVisual, ICustomH
         if (e.Property == AnimationKeyProperty || e.Property == AssetScope.AssetsProperty)
         {
             RefreshAnimation();
+            // A new key or asset provider can turn a static decoration into a loop.
+            RequestFrame();
         }
     }
 
@@ -77,7 +81,7 @@ internal sealed partial class AnimationVisual : AbstractAnimatedVisual, ICustomH
 
     protected override void OnFrame(TimeSpan frameTime)
     {
-        if (AdvanceFrame(frameTime))
+        if (IsEffectivelyVisible && AdvanceFrame(frameTime))
         {
             InvalidateVisual();
         }
@@ -92,9 +96,9 @@ internal sealed partial class AnimationVisual : AbstractAnimatedVisual, ICustomH
             return false;
         }
 
-        // Keep the clock phase when a static layer is replaced by a looping animation.
+        // Sample the absolute clock so a resumed layer stays in phase.
         frameIndex = frame;
-        return animation?.Metadata.FrameCount > 1;
+        return NeedsAnimationFrame;
     }
 
     protected override Size MeasureOverride(Size availableSize)

@@ -18,21 +18,26 @@ public sealed class AnimationVisualTests
 
         Assert.That(visual.AdvanceFrame(TimeSpan.FromSeconds(1)), Is.False);
         AssetScope.SetAssets(visual, assets);
+        Assert.That(visual.NeedsAnimationFrame, Is.False);
         Assert.That(visual.AdvanceFrame(TimeSpan.FromSeconds(2)), Is.False);
 
         visual.AnimationKey = loop;
+        Assert.That(visual.NeedsAnimationFrame, Is.True);
         Assert.That(visual.AdvanceFrame(TimeSpan.FromSeconds(2)), Is.False);
         Assert.That(visual.AdvanceFrame(TimeSpan.FromSeconds(2.1)), Is.True);
 
         visual.Measure(new Size(100, 100));
         Assert.That(visual.IsMeasureValid, Is.True);
         AssetScope.SetAssets(visual, replacement);
+        Assert.That(visual.NeedsAnimationFrame, Is.False);
         Assert.That(visual.IsMeasureValid, Is.False);
         Assert.That(visual.AdvanceFrame(TimeSpan.FromSeconds(3)), Is.False);
 
         visual.AnimationKey = still;
+        Assert.That(visual.NeedsAnimationFrame, Is.True);
         Assert.That(visual.AdvanceFrame(TimeSpan.FromSeconds(4)), Is.True);
         visual.AnimationKey = null;
+        Assert.That(visual.NeedsAnimationFrame, Is.False);
         Assert.That(visual.AdvanceFrame(TimeSpan.FromSeconds(5)), Is.False);
     }
 

@@ -35,7 +35,10 @@ internal sealed class GalleanLogoVisual : AbstractAnimatedVisual
     protected override void OnFrame(TimeSpan frameTime)
     {
         time += clock.Tick();
-        InvalidateVisual();
+        if (IsEffectivelyVisible)
+        {
+            InvalidateVisual();
+        }
     }
 
     protected override Size MeasureOverride(Size availableSize)

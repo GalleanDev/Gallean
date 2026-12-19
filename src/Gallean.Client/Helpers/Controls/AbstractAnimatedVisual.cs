@@ -31,6 +31,8 @@ internal abstract class AbstractAnimatedVisual : Control
         running = false;
     }
 
+    internal virtual bool NeedsAnimationFrame => true;
+
     protected abstract void OnFrame(TimeSpan frameTime);
 
     protected void StopFrames()
@@ -55,11 +57,9 @@ internal abstract class AbstractAnimatedVisual : Control
         }
     }
 
-    private void RequestFrame()
+    protected void RequestFrame()
     {
-        TopLevel? topLevel = TopLevel.GetTopLevel(this);
-
-        if (!frameRequested && topLevel is not null)
+        if (running && !frameRequested && NeedsAnimationFrame && TopLevel.GetTopLevel(this) is { } topLevel)
         {
             frameRequested = true;
             topLevel.RequestAnimationFrame(frameCallback ??= OnAnimationFrame);

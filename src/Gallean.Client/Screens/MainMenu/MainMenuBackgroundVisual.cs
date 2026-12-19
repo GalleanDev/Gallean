@@ -55,7 +55,10 @@ internal sealed partial class MainMenuBackgroundVisual : AbstractAnimatedVisual
     protected override void OnFrame(TimeSpan frameTime)
     {
         lightTime += LightClock.Tick();
-        InvalidateVisual();
+        if (IsEffectivelyVisible)
+        {
+            InvalidateVisual();
+        }
     }
 
     protected override Size MeasureOverride(Size availableSize)
