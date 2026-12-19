@@ -251,7 +251,7 @@ internal sealed partial class BattleRenderer
         bool lightOverlay,
         bool hitboxOverlay)
     {
-        IReadOnlyList<UnitFrame> frames = ResolveUnitFrames(state, animation, loopTime, sequenceTime);
+        UnitFrame[] frames = ResolveUnitFrames(state, animation, loopTime, sequenceTime);
         IReadOnlyList<LightSource> lightSources = ResolveLightSources(assets, frames, animation, sequenceTime);
         (IReadOnlyList<SceneLight> spriteLights, IReadOnlyList<SceneLight> shadowLights) = ResolveLights(assets, lightSources);
         Vector shake = ResolveShake(animation?.Shakes ?? [], sequenceTime);
@@ -328,28 +328,31 @@ internal sealed partial class BattleRenderer
         }
     }
 
-    private static IReadOnlyList<UnitFrame> ResolveUnitFrames(
+    private static UnitFrame[] ResolveUnitFrames(
         BattleRenderState state,
         BattleAnimationState? animation,
         TimeSpan loopTime,
         TimeSpan sequenceTime)
     {
-        Dictionary<BattleUnitId, BattleAnimationState.Unit> timelines = [];
+        Dictionary<BattleUnitId, BattleAnimationState.Unit>? timelines = null;
 
-        if (animation is not null)
+        if (animation is { Units.Count: > 0 })
         {
+            timelines = new Dictionary<BattleUnitId, BattleAnimationState.Unit>(animation.Units.Count);
+
             foreach (BattleAnimationState.Unit timeline in animation.Units)
             {
                 timelines[timeline.Id] = timeline;
             }
         }
 
-        List<UnitFrame> frames = [];
+        UnitFrame[] frames = new UnitFrame[state.Units.Count];
 
-        foreach (Unit unit in state.Units)
+        for (int index = 0; index < frames.Length; index++)
         {
-            timelines.TryGetValue(unit.Id, out BattleAnimationState.Unit? timeline);
-            frames.Add(ResolveUnitFrame(unit, timeline, animation is not null, loopTime, sequenceTime));
+            Unit unit = state.Units[index];
+            BattleAnimationState.Unit? timeline = timelines?.GetValueOrDefault(unit.Id);
+            frames[index] = ResolveUnitFrame(unit, timeline, animation is not null, loopTime, sequenceTime);
         }
 
         return frames;
@@ -456,7 +459,7 @@ internal sealed partial class BattleRenderer
 
     private static IReadOnlyList<LightSource> ResolveLightSources(
         IAssetMetadataProvider assets,
-        IReadOnlyList<UnitFrame> frames,
+        UnitFrame[] frames,
         BattleAnimationState? animation,
         TimeSpan sequenceTime)
     {
@@ -520,6 +523,11 @@ internal sealed partial class BattleRenderer
         IAssetProvider assets,
         IReadOnlyList<LightSource> sources)
     {
+        if (sources.Count == 0)
+        {
+            return ([], []);
+        }
+
         List<SceneLight> spriteLights = [];
         List<SceneLight> shadowLights = [];
 
@@ -531,11 +539,12 @@ internal sealed partial class BattleRenderer
             Sprite sprite = animation.FrameByIndex(source.FrameIndex, source.Looping);
             Rect bounds = BattleRenderLayout.GetFrameBounds(source.Placement, GetContent(sprite.Metadata));
 
-            spriteLights.AddRange(CreateSpriteLights(
+            AddSpriteLights(
+                spriteLights,
                 sprite,
                 bounds.Translate(source.Motion),
                 source.Placement.ScaleOrigin + source.Motion,
-                source.Opacity));
+                source.Opacity);
 
             SceneLight? shadowLight = CreateShadowLight(animation, source);
 
@@ -600,12 +609,11 @@ internal sealed partial class BattleRenderer
         }
     }
 
-    private static List<SceneLight> CreateSpriteLights(Sprite sprite, Rect bounds, Point foot, double opacity)
+    private static void AddSpriteLights(List<SceneLight> lights, Sprite sprite, Rect bounds, Point foot, double opacity)
     {
         double scaleX = bounds.Width / sprite.Metadata.Width;
         double scaleY = bounds.Height / sprite.Metadata.Height;
         double scale = scaleX * scaleY * opacity;
-        List<SceneLight> lights = [];
 
         foreach (SpriteLight light in sprite.Lights)
         {
@@ -613,8 +621,6 @@ internal sealed partial class BattleRenderer
 
             lights.Add(new SceneLight(position, light.Radius * scaleX, light.Radiance * scale, light.Power * scale, foot));
         }
-
-        return lights;
     }
 
     private static double GetLightHeight(SceneLight light)
@@ -905,7 +911,7 @@ internal sealed partial class BattleRenderer
         BattleRenderContent content,
         BattleLightConfiguration lightConfiguration,
         IAssetProvider assets,
-        IReadOnlyList<UnitFrame> frames,
+        UnitFrame[] frames,
         IReadOnlyList<SceneLight> shadowLights,
         ModId? modId)
     {
@@ -929,7 +935,7 @@ internal sealed partial class BattleRenderer
         SKCanvas canvas,
         BattleRenderContent content,
         IAssetProvider assets,
-        IReadOnlyList<UnitFrame> frames,
+        UnitFrame[] frames,
         ModId? modId)
     {
         double shadowOpacity = Math.Min(content.ShadowStrength, 1);
@@ -1221,7 +1227,7 @@ internal sealed partial class BattleRenderer
         BattleRenderContent content,
         BattleRenderState state,
         IAssetProvider assets,
-        IReadOnlyList<UnitFrame> frames,
+        UnitFrame[] frames,
         IReadOnlyList<BattleAnimationState.EffectEntry> effects,
         TimeSpan loopTime,
         TimeSpan sequenceTime)
