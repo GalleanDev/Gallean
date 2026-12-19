@@ -556,7 +556,7 @@ internal sealed partial class WorldVisual : AbstractAnimatedVisual
             {
                 if (elapsedTime > TimeSpan.Zero)
                 {
-                    Diagnostics.AddFrame(elapsedTime, didRedraw && lastFrameDidRedraw);
+                    Diagnostics.AddFrame(elapsedTime, didRedraw, lastFrameDidRedraw);
                 }
 
                 Diagnostics.AddLoop(Stopwatch.GetElapsedTime(startTimestamp));

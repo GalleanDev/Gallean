@@ -227,7 +227,7 @@ internal sealed partial class BattleVisual : AbstractAnimatedVisual, IDropTarget
         {
             if (measure && elapsedTime > TimeSpan.Zero)
             {
-                Diagnostics.AddFrame(elapsedTime, didRedraw && lastFrameDidRedraw);
+                Diagnostics.AddFrame(elapsedTime, didRedraw, lastFrameDidRedraw);
             }
 
             lastFrameDidRedraw = didRedraw;

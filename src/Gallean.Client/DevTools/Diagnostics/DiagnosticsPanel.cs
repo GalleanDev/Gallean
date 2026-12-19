@@ -21,7 +21,6 @@ internal sealed class DiagnosticsPanel
     private const float LineHeight = 16;
     private const float LineBaseline = 11;
 
-    private const double MinLiveFramesPerSecond = 1;
     private const double BudgetWarningFactor = 1.25;
     private const double BudgetCriticalFactor = 2;
     private const int FrameTimingsAlignment = -18;
@@ -69,11 +68,13 @@ internal sealed class DiagnosticsPanel
 
     public static Line FormatBadge(DiagnosticsReport report)
     {
-        if (IsLive(report))
+        if (report.RedrawRequestsPerSecond > 0 || report.DrawsPerSecond > 0)
         {
-            string text = string.Create(CultureInfo.InvariantCulture, $"{report.PresentedFramesPerSecond:0} FPS");
+            string text = string.Create(
+                CultureInfo.InvariantCulture,
+                $"{report.DrawsPerSecond:0} draws/s   {report.RedrawRequestsPerSecond:0} requests/s");
 
-            return new Line(text, FrameColor(report.Frame.Max, report.Budget));
+            return new Line(text, TextColor);
         }
         else
         {
@@ -127,11 +128,6 @@ internal sealed class DiagnosticsPanel
         }
 
         return SKTypeface.Default;
-    }
-
-    private static bool IsLive(DiagnosticsReport report)
-    {
-        return report.PresentedFramesPerSecond >= MinLiveFramesPerSecond;
     }
 
     public static SKColor FrameColor(TimeSpan interval, TimeSpan budget)
@@ -188,7 +184,7 @@ internal sealed class DiagnosticsPanel
 
     private static Line FormatFrame(DiagnosticsReport report)
     {
-        if (IsLive(report))
+        if (report.Frame.Max > TimeSpan.Zero)
         {
             Timing frame = report.Frame;
             string timings = string.Create(
@@ -199,7 +195,7 @@ internal sealed class DiagnosticsPanel
         }
         else
         {
-            return new Line(FormatFrameLine("idle", report.LoopFramesPerSecond), MutedColor);
+            return new Line(FormatFrameLine("no samples", report.LoopFramesPerSecond), MutedColor);
         }
     }
 
@@ -207,7 +203,7 @@ internal sealed class DiagnosticsPanel
     {
         return string.Create(
             CultureInfo.InvariantCulture,
-            $"frame   {timings,FrameTimingsAlignment}   loop {loopFramesPerSecond,3:0} Hz");
+            $"adjacent {timings,FrameTimingsAlignment}   loop {loopFramesPerSecond,3:0} Hz");
     }
 
     private static Line FormatDraw(DiagnosticsReport report)
@@ -215,7 +211,7 @@ internal sealed class DiagnosticsPanel
         Timing draw = report.Draw;
         string text = string.Create(
             CultureInfo.InvariantCulture,
-            $"draw    {draw.Average.TotalMilliseconds,4:0.0}/{draw.Max.TotalMilliseconds,5:0.0} ms   draws {report.DrawsPerSecond,3:0}   budget {report.Budget.TotalMilliseconds,4:0.0} ms");
+            $"draw    {draw.Average.TotalMilliseconds,4:0.0}/{draw.Max.TotalMilliseconds,5:0.0} ms   est. budget {report.Budget.TotalMilliseconds,4:0.0} ms");
 
         return new Line(text, TextColor);
     }

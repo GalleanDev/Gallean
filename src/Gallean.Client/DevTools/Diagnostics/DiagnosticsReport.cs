@@ -9,7 +9,7 @@ internal sealed record DiagnosticsReport
 
     public TimeSpan Budget { get; init; } = DefaultBudget;
     public double LoopFramesPerSecond { get; init; }
-    public double PresentedFramesPerSecond { get; init; }
+    public double RedrawRequestsPerSecond { get; init; }
 
     public Timing Frame { get; init; }
     public Timing Draw { get; init; }

@@ -11,6 +11,11 @@ internal abstract class AbstractAnimatedVisual : Control
     private bool frameRequested;
     private bool running;
 
+    // Only procedural effects follow presentation. Sprite and simulation clocks
+    // are independent, and background windows retain their original cadence.
+    protected bool UseDisplayRate => OperatingSystem.IsMacOS() && IsEffectivelyVisible &&
+        TopLevel.GetTopLevel(this) is Window { IsActive: true, WindowState: not WindowState.Minimized };
+
     protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)
     {
         base.OnAttachedToVisualTree(e);
