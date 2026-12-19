@@ -30,6 +30,8 @@ internal sealed partial class WorldScreenViewModel :
     private readonly WorldEventQueue eventQueue;
     private readonly WorldFinishedStacks finishedStacks;
     private readonly MusicQueue worldMusicQueue;
+    private readonly WorldRouteQuery<WorldGetMoveInfoCommand.Result> reachQuery = new();
+    private readonly WorldRouteQuery<WorldGetPathCommand.Result> pathQuery = new();
     private readonly IRandomProvider random;
     private MusicQueue battleMusicQueue;
     private WorldCursor cursor = WorldCursor.Empty;
@@ -43,6 +45,7 @@ internal sealed partial class WorldScreenViewModel :
     private TimeSpan stackIdleElapsed;
     private WorldRenderRequest? renderRequest;
     private ActiveMove? activeMove;
+    private (TimeSpan At, WorldEventAction Action)? pendingExit;
     private WorldStackId? hoveredStackItemId;
     private WorldGetPlayerInfoCommand.Result playerInfo;
 
@@ -398,7 +401,7 @@ internal sealed partial class WorldScreenViewModel :
     private void SelectPath(WorldStack stack, WorldPathDestination destination)
     {
         ICommandResult<WorldCommandError, WorldEvent, WorldGetPathCommand.Result> commandResult =
-            GameModel.World.DryRunCommand(new WorldGetPathCommand(stack.Id, destination.Position, destination.AvoidBattles));
+            pathQuery.Execute(GameModel.World, WorldState, new WorldGetPathCommand(stack.Id, destination.Position, destination.AvoidBattles));
 
         if (commandResult.Failed)
         {
@@ -1113,6 +1116,13 @@ internal sealed partial class WorldScreenViewModel :
         SetCursor(cursor with { Path = path });
     }
 
+    internal bool IsTrackingStack =>
+        eventActionPlayer.ActiveAnimation is WorldAnimationState.StackMove move &&
+        eventQueue.PlayingEntry is Entry.StackMove entry &&
+        entry.State.TurnInfo.CurrentPlayerId == ViewPlayerId &&
+        entry.State.Stacks.TryGetValue(move.StackId, out WorldStack? stack) &&
+        stack.OwnerId == ViewPlayerId;
+
     private void FocusCamera(WorldPosition position, TimeSpan duration)
     {
         CameraFocus = position;
@@ -1301,10 +1311,15 @@ internal sealed partial class WorldScreenViewModel :
             }));
     }
 
-    public void Update(TimeSpan delta, TimeSpan animationElapsed)
+    public void Update(TimeSpan delta, TimeSpan animationElapsed, bool movementReady = true)
     {
-        if (IsActive)
+        if (IsActive && movementReady)
         {
+            if (pendingExit is { } exit && animationElapsed >= exit.At)
+            {
+                PlayExit();
+            }
+
             WorldAnimationState.FocusInfo? focusInfo = RenderRequest.Animation?.GetFocusInfo(animationElapsed);
 
             if (focusInfo is { } value && value.Position != CameraFocus)
@@ -1369,6 +1384,8 @@ internal sealed partial class WorldScreenViewModel :
         if (eventQueue.PlayingEntry is Entry.Animated ||
             eventActionPlayer.ActiveAnimation is WorldAnimationState.BattleEnd)
         {
+            PlayExit();
+
             ActiveMove? move = CanStepMove() ? activeMove : null;
 
             StopEntry();
@@ -1417,21 +1434,24 @@ internal sealed partial class WorldScreenViewModel :
 
             if (eventQueue.TryExtendPlaying(out Entry? newEntry))
             {
-                WorldEventAction action = builder.Build(newEntry);
-
-                action.Accept(eventActionPlayer);
+                builder.Build(newEntry).Accept(eventActionPlayer);
+            }
+            else if (pendingExit is null && IsViewPlayerTurn &&
+                     eventActionPlayer.ActiveAnimation is WorldAnimationState.StackMove move &&
+                     WorldState.Stacks.TryGetValue(move.StackId, out WorldStack? stack) && stack.OwnerId == ViewPlayerId &&
+                     eventQueue.TryExtendAfterExit(move.StackId, out Entry.FortificationExit? exit, out Entry.StackMove? continuation))
+            {
+                // Extend the animation now, but keep the sound and selection
+                // change at the original step boundary, including fast playback.
+                pendingExit = (move.Steps[^1].Start, builder.Build(exit));
+                builder.Build(continuation).Accept(eventActionPlayer);
             }
 
             while (eventQueue.PlayNext() is { } entry)
             {
                 WorldEventAction action = builder.Build(entry);
 
-                foreach (AssetSoundKey sound in action.Sounds)
-                {
-                    Game.PlaySound(sound);
-                }
-
-                action.Accept(eventActionPlayer);
+                PlayAction(action);
 
                 if (action is WorldEventAction.Blocking blocking)
                 {
@@ -1466,6 +1486,25 @@ internal sealed partial class WorldScreenViewModel :
             NotifySnapshotGatedCommandsChanged();
             NotifySelectionCommandsChanged();
         }
+    }
+
+    private void PlayExit()
+    {
+        if (pendingExit is { } exit)
+        {
+            pendingExit = null;
+            PlayAction(exit.Action);
+        }
+    }
+
+    private void PlayAction(WorldEventAction action)
+    {
+        foreach (AssetSoundKey sound in action.Sounds)
+        {
+            Game.PlaySound(sound);
+        }
+
+        action.Accept(eventActionPlayer);
     }
 
     private void OnActionAutoSave(WorldEventAction.AutoSave action)
@@ -2268,10 +2307,10 @@ internal sealed partial class WorldScreenViewModel :
         WorldStack? selected = ResolveSelectedStack();
         ImmutableArray<WorldPosition> reachable = [];
 
-        if (selected is not null && Snapshot.IsViewPlayerTurn && activeMove is null)
+        if (selected is not null && Snapshot.IsViewPlayerTurn && activeMove is null && Game.Settings.ReachHighlight)
         {
             ICommandResult<WorldCommandError, WorldEvent, WorldGetMoveInfoCommand.Result> commandResult =
-                GameModel.World.DryRunCommand(new WorldGetMoveInfoCommand(selected.Id, ResolveAvoidBattles()));
+                reachQuery.Execute(GameModel.World, WorldState, new WorldGetMoveInfoCommand(selected.Id, ResolveAvoidBattles()));
 
             if (!commandResult.Failed)
             {
@@ -2432,7 +2471,7 @@ internal sealed partial class WorldScreenViewModel :
     private WorldPathSelection? BuildPathSelection(WorldStack stack, WorldPathDestination destination)
     {
         ICommandResult<WorldCommandError, WorldEvent, WorldGetPathCommand.Result> commandResult =
-            GameModel.World.DryRunCommand(new WorldGetPathCommand(stack.Id, destination.Position, destination.AvoidBattles));
+            pathQuery.Execute(GameModel.World, WorldState, new WorldGetPathCommand(stack.Id, destination.Position, destination.AvoidBattles));
 
         if (commandResult.Failed || commandResult.Data is null)
         {

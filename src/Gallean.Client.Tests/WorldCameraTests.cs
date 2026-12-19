@@ -4,6 +4,70 @@ namespace Gallean.Client.Tests;
 
 public sealed class WorldCameraTests
 {
+    private static WorldRenderState.StackMove CreateMove()
+    {
+        AssetAnimationKey.StackUnit unit = new(new UnitDefinitionId("leader"), AssetAnimationKey.StackUnitPose.Move, 6) { ModId = null };
+        AssetAnimationKey.StackUnit turn = new(unit.DefinitionId, AssetAnimationKey.StackUnitPose.Move, 2) { ModId = null };
+
+        return new WorldRenderState.StackMove(
+            new WorldStackId("s1"),
+            new AssetSoundKey.StackUnitMove(unit.DefinitionId, 1) { ModId = null },
+            new AssetSpriteKey.StackBanner(1) { ModId = null },
+            [
+                new WorldRenderState.StackMoveStep(new WorldPosition(0, 0), 0, unit, null, null, TimeSpan.Zero),
+                new WorldRenderState.StackMoveStep(new WorldPosition(1, 0), 1, turn, null, null, TimeSpan.FromMilliseconds(200)),
+                new WorldRenderState.StackMoveStep(new WorldPosition(1, 1), 2, turn, null, null, TimeSpan.FromMilliseconds(400))
+            ],
+            Opacity: 1.0,
+            IsObjective: false,
+            Highlight: null);
+    }
+
+    [Test]
+    public void FollowTracksSpriteAndTurnsAtBoundaryTest()
+    {
+        WorldRenderState.StackMove move = CreateMove();
+        WorldCamera camera = new();
+
+        for (int frame = 0; frame <= 96; frame++)
+        {
+            TimeSpan elapsed = TimeSpan.FromSeconds(frame / 240.0);
+            camera.Follow(move, elapsed, dragging: false);
+            Assert.That(camera.Center, Is.EqualTo(move.Sample(elapsed).Center));
+        }
+
+        Assert.That(move.Sample(TimeSpan.FromMilliseconds(199)).Step, Is.SameAs(move.Steps[0]));
+        Assert.That(move.Sample(TimeSpan.FromMilliseconds(200)).Step, Is.SameAs(move.Steps[1]));
+        Assert.That(camera.Center, Is.EqualTo(WorldTransform.ToWorldPoint(1, 1)));
+    }
+
+    [Test]
+    public void EmbarkingStillSwitchesAtMidpointTest()
+    {
+        WorldRenderState.StackMove move = CreateMove();
+        AssetAnimationKey boat = new AssetAnimationKey.StackBoat(WorldRace.Human, AssetAnimationKey.StackUnitPose.Move, 6) { ModId = null };
+        move = move with { Steps = [move.Steps[0], move.Steps[1] with { AssetKey = boat }] };
+
+        Assert.That(move.Sample(TimeSpan.FromMilliseconds(99)).Step.AssetKey, Is.InstanceOf<AssetAnimationKey.StackUnit>());
+        Assert.That(move.Sample(TimeSpan.FromMilliseconds(100)).Step.AssetKey, Is.SameAs(boat));
+    }
+
+    [Test]
+    public void ManualCameraInterruptsFollowingThroughContinuationTest()
+    {
+        WorldRenderState.StackMove move = CreateMove();
+        WorldRenderState.StackMove first = move with { Steps = [move.Steps[0], move.Steps[1]] };
+        WorldCamera camera = new();
+        camera.Follow(first, TimeSpan.FromMilliseconds(50), dragging: false);
+        Point manualTarget = new(80, 60);
+        camera.PanTo(manualTarget);
+        camera.Follow(move, TimeSpan.FromMilliseconds(225), dragging: false);
+        Assert.That(camera.Target, Is.EqualTo(manualTarget));
+        camera.Follow(null, TimeSpan.Zero, dragging: false);
+        camera.Follow(move, TimeSpan.FromMilliseconds(250), dragging: false);
+        Assert.That(camera.Center, Is.EqualTo(move.Sample(TimeSpan.FromMilliseconds(250)).Center));
+    }
+
     [Test]
     public void PanByTest()
     {

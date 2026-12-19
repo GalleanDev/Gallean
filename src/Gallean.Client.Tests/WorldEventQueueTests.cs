@@ -251,6 +251,28 @@ public sealed class WorldEventQueueTests
     }
 
     [Test]
+    public void GateExitKeepsQueueOrderForDisconnectedStepsTest()
+    {
+        WorldState state = BuildState();
+        Subject<EngineStep<WorldState, WorldEvent>> events = new();
+        using WorldEventQueue queue = new(GameScenarioProvider.Empty, events);
+        WorldStackId stackId = new("s1");
+        WorldPosition gate = new(0, 0);
+        Entry.FortificationExit exit = new(state, gate, stackId);
+        events.OnNext(StackMoving(state, stackId, gate, new WorldPosition(1, 0), WorldStackDirection.SouthEast));
+        Entry first = Assert.NotNull(queue.PlayNext());
+        queue.EnqueueEntry(exit);
+        Assert.That(queue.TryExtendAfterExit(stackId, out _, out _), Is.False);
+        events.OnNext(StackMoving(state, stackId, new WorldPosition(2, 0), new WorldPosition(1, 0), WorldStackDirection.NorthWest));
+        Assert.That(queue.TryExtendAfterExit(stackId, out _, out _), Is.False);
+        Assert.That(queue.PlayingEntry, Is.SameAs(first));
+        queue.Stop();
+        Assert.That(queue.PlayNext(), Is.SameAs(exit));
+        queue.Stop();
+        Assert.That(queue.PlayNext(), Is.InstanceOf<Entry.StackMove>());
+    }
+
+    [Test]
     public void PathStepsTest()
     {
         WorldState firstState = BuildState();

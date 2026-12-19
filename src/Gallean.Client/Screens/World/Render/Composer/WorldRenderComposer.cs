@@ -37,6 +37,7 @@ internal sealed partial class WorldRenderComposer(
     private WorldAnimation? currentAnimation;
     private WorldAnimationState? currentAnimationState;
     private WorldRenderState? previousState;
+    private (WorldPathSelection Selection, PathOverlay Overlay)? lastPathOverlay;
 
     public WorldRenderState Compose(WorldRenderRequest request)
     {
@@ -614,7 +615,7 @@ internal sealed partial class WorldRenderComposer(
         return null;
     }
 
-    private static PathOverlay? BuildSelectedPathOverlay(WorldRenderRequest request, WorldStackId? animatedStackId)
+    private PathOverlay? BuildSelectedPathOverlay(WorldRenderRequest request, WorldStackId? animatedStackId)
     {
         WorldCursor cursor = request.Cursor;
         WorldPathSelection? selection = cursor.Path;
@@ -625,11 +626,21 @@ internal sealed partial class WorldRenderComposer(
             (!request.IsPlayingEvent || cursor.StackId == animatedStackId) &&
             request.State.Stacks.TryGetValue(cursor.StackId.Value, out WorldStack? stack))
         {
+            if (lastPathOverlay is { } cached &&
+                ReferenceEquals(selection, cached.Selection) &&
+                stack.Position == cached.Overlay.Origin)
+            {
+                return cached.Overlay;
+            }
+
             IReadOnlyList<PathStep> steps = BuildPathSteps(selection);
 
             if (steps.Count > 0)
             {
-                return new PathOverlay(stack.Position, steps);
+                PathOverlay overlay = new(stack.Position, steps);
+                lastPathOverlay = (selection, overlay);
+
+                return overlay;
             }
         }
 

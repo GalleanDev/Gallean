@@ -1,3 +1,4 @@
+using Avalonia;
 using Avalonia.Media;
 using Gallean.Common;
 
@@ -51,6 +52,35 @@ internal sealed partial record WorldRenderState
                    move.StackId == StackId &&
                    move.Steps.Count <= Steps.Count &&
                    move.Steps[^1].Position == Steps[move.Steps.Count - 1].Position;
+        }
+
+        public (Point Center, StackMoveStep Step, int Depth) Sample(TimeSpan elapsed)
+        {
+            for (int index = 1; index < Steps.Count; index++)
+            {
+                StackMoveStep to = Steps[index];
+
+                if (elapsed < to.Start)
+                {
+                    StackMoveStep from = Steps[index - 1];
+                    double offset = elapsed.ToAnimationProgress(from.Start, to.Start - from.Start);
+                    Point a = WorldTransform.ToWorldPoint(from.Position);
+                    Point b = WorldTransform.ToWorldPoint(to.Position);
+                    Point center = new(double.Lerp(a.X, b.X, offset), double.Lerp(a.Y, b.Y, offset));
+                    int depth = (int)Math.Floor(from.Depth + ((to.Depth - from.Depth) * offset));
+
+                    // Turn on reaching the tile. Embarking and disembarking
+                    // still switch the sprite halfway across the shoreline.
+                    bool sameSurface = (from.AssetKey is AssetAnimationKey.StackUnit && to.AssetKey is AssetAnimationKey.StackUnit) ||
+                                       (from.AssetKey is AssetAnimationKey.StackBoat && to.AssetKey is AssetAnimationKey.StackBoat);
+
+                    return (center, sameSurface || offset < 0.5 ? from : to, depth);
+                }
+            }
+
+            StackMoveStep end = Steps[^1];
+
+            return (WorldTransform.ToWorldPoint(end.Position), end, end.Depth);
         }
 
         public bool Equals(StackMove? other)

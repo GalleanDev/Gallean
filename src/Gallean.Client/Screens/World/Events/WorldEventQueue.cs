@@ -113,6 +113,38 @@ internal sealed partial class WorldEventQueue :
         }
     }
 
+    // A gate exit separates two steps of the same path. Consume both entries
+    // atomically only if the second step is already available and contiguous.
+    public bool TryExtendAfterExit(
+        WorldStackId stackId,
+        [NotNullWhen(true)] out Entry.FortificationExit? exit,
+        [NotNullWhen(true)] out Entry.StackMove? continuation)
+    {
+        lock (locker)
+        {
+            if (playingEntry is Entry.StackMove active &&
+                active.StackId == stackId &&
+                queue.Count >= 2 &&
+                queue[0] is Entry.FortificationExit gate &&
+                gate.StackId == stackId &&
+                gate.Position == active.Steps[^2].Position &&
+                active.TryExtend(queue[1]) is Entry.StackMove extended)
+            {
+                exit = gate;
+                continuation = extended;
+                playingEntry = extended;
+                queue.RemoveRange(0, 2);
+
+                return true;
+            }
+
+            exit = null;
+            continuation = null;
+
+            return false;
+        }
+    }
+
     public void Stop()
     {
         lock (locker)
