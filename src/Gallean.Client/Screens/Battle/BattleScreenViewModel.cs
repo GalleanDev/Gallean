@@ -24,6 +24,7 @@ internal sealed partial class BattleScreenViewModel : AbstractGameScreenViewMode
     private readonly MusicQueue musicQueue;
     private readonly Dictionary<BattleUnitId, BattleUnitCardViewModel> hoverCards = [];
     private readonly BattleAssetPreloads preloads;
+    private readonly IAssetProvider? sceneAssets;
     private readonly AssetPreloadPlan assetPlan;
     private readonly string? fortificationName;
     private LeaderEquipmentSlot? activeItemSlot;
@@ -57,6 +58,7 @@ internal sealed partial class BattleScreenViewModel : AbstractGameScreenViewMode
         this.battle = battle;
         this.assets = assets;
         preloads = new BattleAssetPreloads(assets, assetPreloader);
+        sceneAssets = assetPreloader.SupportsScenePreparation ? assets as IAssetProvider : null;
         this.musicQueue = musicQueue;
         this.random = random;
 
@@ -75,7 +77,7 @@ internal sealed partial class BattleScreenViewModel : AbstractGameScreenViewMode
         UpdateState();
 
         BattleAssetPreloadPlanBuilder planBuilder = new(RenderState, battle.State, gameModel.Definitions, assets);
-        assetPlan = planBuilder.Build(prepareFirstTurn: assets is IAssetProvider);
+        assetPlan = planBuilder.Build(prepareFirstTurn: sceneAssets is not null);
 
         RegisterSnapshotGatedCommands(
             DefendCommand,
@@ -185,7 +187,7 @@ internal sealed partial class BattleScreenViewModel : AbstractGameScreenViewMode
 
     public async Task LoadAsync()
     {
-        if (assets is not IAssetProvider provider)
+        if (sceneAssets is null)
         {
             await preloads.LoadAsync([.. assetPlan.InitialRequired, .. assetPlan.InitialOptional]);
             return;
@@ -208,7 +210,7 @@ internal sealed partial class BattleScreenViewModel : AbstractGameScreenViewMode
             }
         }
 
-        await Task.WhenAll(PrepareSceneAsync(scene, provider), preloads.LoadAsync(actors));
+        await Task.WhenAll(PrepareSceneAsync(scene, sceneAssets), preloads.LoadAsync(actors));
     }
 
     private async Task PrepareSceneAsync(IReadOnlyList<AssetPreloadItem> scene, IAssetProvider provider)
@@ -672,7 +674,7 @@ internal sealed partial class BattleScreenViewModel : AbstractGameScreenViewMode
         {
             BattleRenderStateBuilder renderBuilder = CreateRenderBuilder(State, positions);
             BattleAssetPreloadPlanBuilder preloadPlanBuilder = new(renderBuilder.BuildState(), State, GameModel.Definitions, assets);
-            AssetPreloadPlan preloadPlan = preloadPlanBuilder.Build(prepareFirstTurn: assets is IAssetProvider);
+            AssetPreloadPlan preloadPlan = preloadPlanBuilder.Build(prepareFirstTurn: sceneAssets is not null);
 
             await preloads.LoadAsync([.. preloadPlan.InitialRequired, .. preloadPlan.InitialOptional]);
             preloads.LoadAsync(preloadPlan.Remaining, deferred: true).FileAndForget();

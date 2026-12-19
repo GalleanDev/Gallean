@@ -8,6 +8,8 @@ internal sealed class AssetPreloader(IAssetProvider assets) : IAssetPreloader
 
     private readonly SemaphoreSlim deferred = new(1, 1);
 
+    public bool SupportsScenePreparation => true;
+
     public Task<IDisposable> PreloadAsync(IEnumerable<AssetPreloadItem> items)
     {
         return LoadAsync(items, MaxParallelLoads, CancellationToken.None);
