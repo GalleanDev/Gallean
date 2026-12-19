@@ -12,7 +12,7 @@ internal sealed partial class BattleAssetPreloadPlanBuilder(
     private readonly BattleAnimationResolver animationResolver = new(assets, definitions.ModId);
     private readonly HashSet<AssetKey> keys = [];
 
-    public AssetPreloadPlan Build()
+    public AssetPreloadPlan Build(bool prepareFirstTurn = false)
     {
         IReadOnlyList<UnitForm> present = ResolvePresentForms();
         IReadOnlyList<UnitForm> derived = ResolveDerivedForms(present);
@@ -91,6 +91,25 @@ internal sealed partial class BattleAssetPreloadPlanBuilder(
             AddSprite(resolved, new AssetSpriteKey.UnitEventPortrait(ScenarioEventPortraitId.Unit(form.DefinitionId)) { ModId = definitions.ModId });
             AddUnitSounds(resolved, form.DefinitionId);
             AddActionAnimations(resolved, form);
+        }
+
+        if (prepareFirstTurn)
+        {
+            // Reserve unpredictable summons, upgrades and retreat poses for
+            // the deferred queue. CursorVisual uses the unmodded cursor keys.
+            AddAnimation(initialOptional, new AssetAnimationKey.Cursor(AssetAnimationKey.CursorType.BattleDefault) { ModId = null });
+            AddAnimation(initialOptional, new AssetAnimationKey.Cursor(AssetAnimationKey.CursorType.CastSpell) { ModId = null });
+            AddAnimation(initialOptional, new AssetAnimationKey.Cursor(AssetAnimationKey.CursorType.CastSpellInvalid) { ModId = null });
+            AddAnimation(initialOptional, new AssetAnimationKey.Cursor(AssetAnimationKey.CursorType.SelectUnit) { ModId = null });
+            AddAnimation(initialOptional, new AssetAnimationKey.Cursor(AssetAnimationKey.CursorType.BattleHeal) { ModId = null });
+            AddAnimation(initialOptional, new AssetAnimationKey.Cursor(AssetAnimationKey.CursorType.BattleHealInvalid) { ModId = null });
+            AddAnimation(initialOptional, new AssetAnimationKey.Cursor(AssetAnimationKey.CursorType.BattleTransform) { ModId = null });
+            AddAnimation(initialOptional, new AssetAnimationKey.Cursor(AssetAnimationKey.CursorType.BattleTransformInvalid) { ModId = null });
+
+            return new AssetPreloadPlan(
+                initialRequired,
+                [.. initialOptional, .. sounds, .. action, .. shared],
+                [.. summoned, .. retreated, .. resolved]);
         }
 
         return new AssetPreloadPlan(

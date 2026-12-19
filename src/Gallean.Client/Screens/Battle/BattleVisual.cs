@@ -10,7 +10,7 @@ namespace Gallean.Client;
 internal sealed partial class BattleVisual : AbstractAnimatedVisual, IDropTargetSurface
 {
     private readonly AnimationClock animationClock = new();
-    private readonly BattleRenderContentProvider contentProvider = new();
+    private BattleRenderContentProvider? contentProvider;
     private readonly BattleRenderer renderer = new();
     private readonly AnimationPlayback<AnimationSequence> sequencePlayback = new();
     private readonly AnimationPlayback<BattleWorldTransitionState> transitionPlayback = new();
@@ -154,7 +154,13 @@ internal sealed partial class BattleVisual : AbstractAnimatedVisual, IDropTarget
             TimeSpan now = animationClock.Now;
             BattleAnimationState? animation = ViewModel.AnimationState;
 
-            contentBuildTask ??= BuildContentAsync(ViewModel.RenderState, Assets);
+            if (contentBuildTask is null)
+            {
+                contentProvider = ViewModel.PreparedContent ?? new BattleRenderContentProvider();
+                contentBuildTask = ViewModel.PreparedContent is null
+                    ? BuildContentAsync(contentProvider, ViewModel.RenderState, Assets)
+                    : Task.CompletedTask;
+            }
 
             RegisterSequence(animation?.Sequence, now);
             PlaySequenceSounds(animation, now);
@@ -180,7 +186,8 @@ internal sealed partial class BattleVisual : AbstractAnimatedVisual, IDropTarget
                 ViewModel.CompleteSideSwitchAsync().FileAndForget();
             }
 
-            bool redraw = false;
+            // Procedural weather, lights and ground markers use continuous time.
+            bool redraw = IsContentBuilt && UseDisplayRate && ReferenceEquals(ViewModel.Game.TopScreen, ViewModel);
 
             int frameIndex = ViewModel.RenderState.RedrawRate.GetFrameIndex(now);
 
@@ -258,7 +265,7 @@ internal sealed partial class BattleVisual : AbstractAnimatedVisual, IDropTarget
 
             try
             {
-                content = contentProvider.Get(state, assets);
+                content = contentProvider!.Get(state, assets);
             }
             catch (Exception ex)
             {
@@ -290,11 +297,11 @@ internal sealed partial class BattleVisual : AbstractAnimatedVisual, IDropTarget
         }
     }
 
-    private async Task BuildContentAsync(BattleRenderState state, IAssetProvider assets)
+    private async Task BuildContentAsync(BattleRenderContentProvider provider, BattleRenderState state, IAssetProvider assets)
     {
         try
         {
-            await Task.Run(() => contentProvider.Get(state, assets));
+            await Task.Run(() => provider.Get(state, assets));
         }
         catch (Exception ex)
         {

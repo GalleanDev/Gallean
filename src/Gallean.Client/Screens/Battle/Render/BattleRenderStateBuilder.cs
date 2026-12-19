@@ -91,6 +91,39 @@ internal sealed class BattleRenderStateBuilder(
             redrawRate);
     }
 
+    // Selection changes only affect colours. Keep hit regions, pose timing and lighting.
+    public BattleRenderState WithHover(BattleRenderState state)
+    {
+        Unit[] units = new Unit[state.Units.Count];
+        for (int i = 0; i < units.Length; i++)
+        {
+            Unit unit = state.Units[i];
+            BattleGridFootprint footprint = unit.Footprint;
+            BattleGridTile tile = new(positions.GetSide(footprint.BattlePosition), footprint.Position);
+            HighlightType type = ResolveUnitHighlightType(tile);
+            Color? marker = ResolveGroundMarker(type);
+            Color? highlight = ResolveHighlight(type);
+            units[i] = unit.Marker == marker && unit.Highlight == highlight
+                ? unit
+                : unit with { Marker = marker, Highlight = highlight };
+        }
+
+        return state with
+        {
+            Units = units,
+            Placeholders = state.Placeholders.Count == 0 ? state.Placeholders : BuildPlaceholders(),
+            RedrawRate = ComputeRedrawRate(state.FluidConfigurations, state.RainConfiguration, state.SnowConfiguration, units)
+        };
+    }
+
+    public void UpdateHoverMarkers(BattleGridViewModel grid)
+    {
+        foreach (BattleGridUnitViewModel unit in grid.Units)
+        {
+            unit.UpdateHoverMarker(ResolveGridMarker(ResolveUnitHighlightType(unit.Tile)));
+        }
+    }
+
     public IReadOnlyList<BattleGridUnitViewModel> BuildUnits(BattleSide side, bool isFacingRight)
     {
         UnitGrid<BattleUnit> grid = baseState.GetGrid(side);

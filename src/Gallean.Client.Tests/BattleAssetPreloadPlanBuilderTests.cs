@@ -727,6 +727,17 @@ public sealed class BattleAssetPreloadPlanBuilderTests
         };
 
         AssetPreloadPlan plan = new BattleAssetPreloadPlanBuilder(state, battle, definitions, assets).Build();
+        AssetPreloadPlan prepared = new BattleAssetPreloadPlanBuilder(state, battle, definitions, assets).Build(prepareFirstTurn: true);
+
+        Assert.That(prepared.InitialRequired, Is.EqualTo(plan.InitialRequired));
+        Assert.That(prepared.InitialOptional.OfType<AssetPreloadItem.Sound>(), Is.Not.Empty);
+        Assert.That(prepared.InitialOptional.OfType<AssetPreloadItem.Animation>().Count(item => item.Key is AssetAnimationKey.Cursor), Is.EqualTo(8));
+        Assert.That(prepared.InitialOptional.OfType<AssetPreloadItem.Animation>().Any(item => item.Key is AssetAnimationKey.BattleEffect), Is.True);
+        Assert.That(prepared.Remaining, Is.Not.Empty);
+        Assert.That(prepared.InitialOptional.Intersect(prepared.Remaining), Is.Empty);
+        Assert.That(prepared.InitialOptional.Concat(prepared.Remaining)
+            .Where(item => item is not AssetPreloadItem.Animation { Key: AssetAnimationKey.Cursor }),
+            Is.EqualTo(plan.InitialOptional.Concat(plan.Remaining)));
 
         Assert.That(FormatPlan(plan), Is.EqualTo([
             "required sprite battle-background/terrain/human/1",
