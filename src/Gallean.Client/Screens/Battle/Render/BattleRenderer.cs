@@ -352,7 +352,7 @@ internal sealed partial class BattleRenderer
         {
             Unit unit = state.Units[index];
             BattleAnimationState.Unit? timeline = timelines?.GetValueOrDefault(unit.Id);
-            frames[index] = ResolveUnitFrame(unit, timeline, animation is not null, loopTime, sequenceTime);
+            frames[index] = ResolveUnitFrame(unit, timeline, animation?.Rate, loopTime, sequenceTime);
         }
 
         return frames;
@@ -361,7 +361,7 @@ internal sealed partial class BattleRenderer
     private static UnitFrame ResolveUnitFrame(
         Unit unit,
         BattleAnimationState.Unit? timeline,
-        bool isAnimating,
+        AnimationRate? sequenceRate,
         TimeSpan loopTime,
         TimeSpan sequenceTime)
     {
@@ -375,7 +375,7 @@ internal sealed partial class BattleRenderer
         BattleSide resolvedFacing = unit.Facing;
         Auras resolvedAuras = unit.Auras;
         Vector resolvedMotion = ResolveMotion(timeline?.Motion ?? [], sequenceTime);
-        Color? resolvedHighlight = isAnimating ? null : unit.Highlight;
+        Color? resolvedHighlight = sequenceRate.HasValue ? null : unit.Highlight;
         bool resolvedFrozen = unit.Frozen;
 
         if (timeline is not null)
@@ -393,7 +393,10 @@ internal sealed partial class BattleRenderer
                 {
                     resolvedPose = body.Pose;
                     resolvedLoop = false;
-                    resolvedProgress = (sequenceTime - body.At) / body.Duration;
+                    TimeSpan elapsed = sequenceTime - body.At;
+                    resolvedProgress = body.Pose == AssetAnimationKey.BattleUnitPose.Attack && sequenceRate is { } rate
+                        ? BattleAttackTiming.GetProgress(elapsed, body.Duration, rate)
+                        : elapsed / body.Duration;
                 }
                 else
                 {
