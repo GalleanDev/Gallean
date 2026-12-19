@@ -28,12 +28,12 @@
     <DataTemplate x:Key="UnitGroupInfoGridTemplate" x:DataType="local:WorldUnitGroupInfoGridViewModel">
       <Grid Width="230" Height="414" local:PortraitScope.IsFacingLeft="{Binding IsFacingLeft}">
         <UniformGrid Rows="3" Columns="2">
-          <local:UnitPortrait />
-          <local:UnitPortrait />
-          <local:UnitPortrait />
-          <local:UnitPortrait />
-          <local:UnitPortrait />
-          <local:UnitPortrait />
+          <local:UnitPortrait Classes="placeholder" />
+          <local:UnitPortrait Classes="placeholder" />
+          <local:UnitPortrait Classes="placeholder" />
+          <local:UnitPortrait Classes="placeholder" />
+          <local:UnitPortrait Classes="placeholder" />
+          <local:UnitPortrait Classes="placeholder" />
         </UniformGrid>
         <ItemsControl ItemsSource="{Binding Units}"
                       ClipToBounds="False"

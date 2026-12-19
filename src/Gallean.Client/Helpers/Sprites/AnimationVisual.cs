@@ -13,8 +13,8 @@ internal sealed partial class AnimationVisual : AbstractAnimatedVisual, ICustomH
 
     static AnimationVisual()
     {
-        AffectsRender<AnimationVisual>(AnimationKeyProperty, StretchProperty, StretchDirectionProperty);
-        AffectsMeasure<AnimationVisual>(AnimationKeyProperty, StretchProperty, StretchDirectionProperty);
+        AffectsRender<AnimationVisual>(AnimationKeyProperty, AssetScope.AssetsProperty, StretchProperty, StretchDirectionProperty);
+        AffectsMeasure<AnimationVisual>(AnimationKeyProperty, AssetScope.AssetsProperty, StretchProperty, StretchDirectionProperty);
     }
 
     public AnimationVisual()
@@ -77,13 +77,24 @@ internal sealed partial class AnimationVisual : AbstractAnimatedVisual, ICustomH
 
     protected override void OnFrame(TimeSpan frameTime)
     {
-        int frame = AnimationRate.Sprites.GetFrameIndex(frameTime);
-
-        if (frame != frameIndex)
+        if (AdvanceFrame(frameTime))
         {
-            frameIndex = frame;
             InvalidateVisual();
         }
+    }
+
+    internal bool AdvanceFrame(TimeSpan frameTime)
+    {
+        int frame = AnimationRate.Sprites.GetFrameIndex(frameTime);
+
+        if (frame == frameIndex)
+        {
+            return false;
+        }
+
+        // Keep the clock phase when a static layer is replaced by a looping animation.
+        frameIndex = frame;
+        return animation?.Metadata.FrameCount > 1;
     }
 
     protected override Size MeasureOverride(Size availableSize)
@@ -110,7 +121,7 @@ internal sealed partial class AnimationVisual : AbstractAnimatedVisual, ICustomH
     {
         base.Render(context);
 
-        if (animation is not null && Bounds is { Width: > 0, Height: > 0 })
+        if (animation is { Metadata.FrameCount: > 0 } && Bounds is { Width: > 0, Height: > 0 })
         {
             Sprite frame = animation.FrameByIndex(frameIndex, looping: true);
             Size boxSize = AnimationSize(animation);

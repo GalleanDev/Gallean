@@ -7,6 +7,7 @@ namespace Gallean.Client;
 
 internal abstract class AbstractAnimatedVisual : Control
 {
+    private Action<TimeSpan>? frameCallback;
     private bool frameRequested;
     private bool running;
 
@@ -56,7 +57,7 @@ internal abstract class AbstractAnimatedVisual : Control
         if (!frameRequested && topLevel is not null)
         {
             frameRequested = true;
-            topLevel.RequestAnimationFrame(OnAnimationFrame);
+            topLevel.RequestAnimationFrame(frameCallback ??= OnAnimationFrame);
         }
     }
 
