@@ -8,7 +8,7 @@ internal static class Program
     public static void Main(string[] args)
     {
         ClientApp
-            .Configure(useDirectRendering: false)
+            .Configure(useDirectRendering: Environment.GetEnvironmentVariable("GALLEAN_DIRECT_RENDER") == "1")
             .UsePlatformDetect()
             .StartWithClassicDesktopLifetime(args);
     }

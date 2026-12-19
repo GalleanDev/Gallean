@@ -45,13 +45,16 @@ internal sealed class WorldRenderOperation(
 
         SKCanvas canvas = lease.SkCanvas;
 
+        SKRect sceneBounds = canvas.TotalMatrix.MapRect(bounds.ToSKRect());
         canvas.Save();
         canvas.Concat(in skiaTransform);
 
         bool measure = diagnostics.IsEnabled;
         long renderStartTimestamp = measure ? Stopwatch.GetTimestamp() : 0;
 
-        renderer.Render(canvas, content, state, assets, loopTime, animationTime, terrainExpansionTime, renderResolution, hitboxOverlay);
+        MacSpatial? fx = state.Animation is not WorldRenderState.BattleTransition ? MacSpatial.Begin(lease, renderResolution, sceneBounds) : null;
+        renderer.Render(fx?.Canvas ?? canvas, content, state, assets, loopTime, animationTime, terrainExpansionTime, fx is null ? renderResolution : 1f, hitboxOverlay);
+        fx?.Present(canvas);
 
         canvas.Restore();
 
