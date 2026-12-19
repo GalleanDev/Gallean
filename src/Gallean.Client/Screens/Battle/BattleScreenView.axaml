@@ -66,7 +66,8 @@
           </local:HotkeyHint>
           <Border Classes="action-divider" />
           <local:HotkeyHint Text="{local:Text 'W'}">
-            <Button Classes="bar-action" Classes.highlighted="{Binding !HasTargets}" Command="{Binding WaitCommand}">
+            <Button Classes="bar-action" Classes.highlighted="{Binding !HasTargets}" Command="{Binding WaitCommand}"
+                    PointerEntered="OnWaitEntered" PointerExited="OnWaitExited">
               <ToolTip.Tip>
                 <ToolTip Classes="action-caption">
                   <StackPanel Orientation="Horizontal" Spacing="8">
@@ -369,104 +370,215 @@
         </Viewbox>
       </Grid>
 
-      <Border Classes="hud-plate cached" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,14,14,0" Padding="16,8,10,8" IsVisible="{Binding !IsBattleOver}">
-        <StackPanel Orientation="Horizontal" Spacing="12">
-          <local:OutlinedTextBlock Text="{Binding StatusText}"
-                                   Classes="body"
-                                   Foreground="{StaticResource PrimaryTextBrush}"
-                                   VerticalAlignment="Center" />
-          <StackPanel Orientation="Horizontal" Spacing="5">
-            <local:HotkeyHint Text="{local:Text 'A'}">
-              <Button Classes="pill"
-                      Classes.selected="{Binding IsAutoBattle}"
-                      local:PlateChrome.TextureSeed="1"
-                      Command="{Binding ToggleAutoBattleCommand}"
-                      ToolTip.Tip="{local:Text 'Let the computer take your turns'}">
-                <StackPanel Orientation="Horizontal" Spacing="8">
-                  <local:IconVisual Moniker="Computer" Foreground="{Binding $parent[Button].Foreground}" />
-                  <local:HotkeyLabel Text="{local:Text 'Auto-play'}" Hotkey="A" />
-                </StackPanel>
-              </Button>
-            </local:HotkeyHint>
-            <local:HotkeyHint Text="{local:Text 'I'}">
-              <Button Classes="pill"
-                      local:PlateChrome.TextureSeed="2"
-                      Command="{Binding AutoResolveCommand}"
-                      ToolTip.Tip="{Binding AutoResolveTip}"
-                      ToolTip.ShowOnDisabled="True">
-                <StackPanel Orientation="Horizontal" Spacing="8">
-                  <local:IconVisual Moniker="ChevronsRight" Foreground="{Binding $parent[Button].Foreground}" />
-                  <local:HotkeyLabel Text="{local:Text 'Instant resolve'}" Hotkey="I" />
-                </StackPanel>
-              </Button>
-            </local:HotkeyHint>
-            <Button Classes="icon-button"
-                    local:PlateChrome.TextureSeed="3"
-                    Width="36"
-                    Height="36"
-                    Command="{Binding OpenLogCommand}"
-                    ToolTip.Tip="{local:Text 'Show the battle log'}">
-              <local:IconVisual Moniker="Quest" />
-            </Button>
-            <Button Classes="icon-button"
-                    local:PlateChrome.TextureSeed="4"
-                    Width="36"
-                    Height="36"
-                    Command="{Binding SwitchSidesCommand}"
-                    ToolTip.Tip="{local:Text 'Switch sides'}">
-              <local:IconVisual Moniker="Exchange" />
-            </Button>
-          </StackPanel>
-        </StackPanel>
-      </Border>
-
-      <StackPanel Classes="cached" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,14,0,0" Spacing="8">
-        <Border Classes="hud-prompt"
-                HorizontalAlignment="Center"
-                IsVisible="{Binding ItemPromptText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
-          <DockPanel>
-            <Button DockPanel.Dock="Right"
-                    Classes="dismiss"
-                    Margin="12,0,0,0"
-                    VerticalAlignment="Center"
-                    Command="{Binding CancelItemCommand}"
-                    ToolTip.Tip="{local:Text 'Cancel'}">
-              <local:IconVisual Moniker="Close" />
-            </Button>
-            <local:OutlinedTextBlock Text="{Binding ItemPromptText}"
-                                     Classes="body"
-                                     Foreground="{StaticResource AccentBrush}"
-                                     TextWrapping="Wrap"
-                                     TextAlignment="Center"
-                                     VerticalAlignment="Center" />
-          </DockPanel>
-        </Border>
-        <Border Classes="hud-plate target-plate"
-                IsVisible="{Binding TargetUnit, Converter={x:Static ObjectConverters.IsNotNull}}">
-          <StackPanel Orientation="Horizontal" Spacing="12">
-            <local:UnitIcon Classes="target-face" SpriteKey="{Binding TargetUnit.IconKey}" />
-            <StackPanel Spacing="4" VerticalAlignment="Center">
-              <StackPanel Orientation="Horizontal" Spacing="8" Margin="14,0,0,0">
-                <local:OutlinedTextBlock Classes="object-name row" VerticalAlignment="Center"><Run Text="{Binding TargetUnit.Name}" /><Run Text="  " /><Run Classes="target-level" Text="{Binding TargetUnit.LevelText}" /></local:OutlinedTextBlock>
-                <ItemsControl Classes="status-badges"
-                              ItemsSource="{Binding TargetUnit.Statuses}"
-                              ItemTemplate="{StaticResource UnitStatusBadgeTemplate}"
-                              VerticalAlignment="Center">
+      <Grid ColumnDefinitions="*,0.45*" ColumnSpacing="10" VerticalAlignment="Top"
+            Margin="14,14,14,0" IsVisible="{Binding !IsBattleOver}">
+        <Viewbox Grid.Column="0" Stretch="Uniform" StretchDirection="DownOnly"
+                 HorizontalAlignment="Left" VerticalAlignment="Top" ClipToBounds="False">
+          <!-- Reserve the full formation with waiting and round dividers to prevent zoom on every turn. -->
+          <StackPanel Orientation="Horizontal" MinWidth="1191" ClipToBounds="False">
+            <Panel>
+              <Border Classes="hud-plate" Padding="10,8,10,7" BorderBrush="#A38B693F">
+                <ItemsControl ItemsSource="{Binding TurnOrder}" ClipToBounds="False">
                   <ItemsControl.ItemsPanel>
                     <ItemsPanelTemplate>
-                      <StackPanel Orientation="Horizontal" Spacing="8" />
+                      <local:BattleTurnPanel Orientation="Horizontal" Spacing="6" ClipToBounds="False" />
                     </ItemsPanelTemplate>
                   </ItemsControl.ItemsPanel>
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="local:BattleTurnViewModel">
+                      <StackPanel Orientation="Horizontal">
+                        <local:IconVisual Moniker="Wait" Width="28" Height="28" Margin="4,0,8,0"
+                                          Foreground="#F3D993" IsVisible="{Binding StartsWaiting}"
+                                          ToolTip.Tip="{local:Text 'Waiting'}" />
+                        <Panel Classes="round-divider" Width="42" Height="122" Margin="-3,0,3,0"
+                               IsVisible="{Binding StartsRound}" Background="Transparent"
+                               AutomationProperties.Name="{Binding RoundLabel}" ToolTip.Tip="{Binding RoundLabel}"
+                               ToolTip.Placement="Bottom">
+                          <Border Width="2" Margin="0,3" HorizontalAlignment="Center" Background="#CEA362" />
+                          <Panel Width="42" Height="42" VerticalAlignment="Center">
+                            <Path Data="M21 1 L41 21 L21 41 L1 21 Z" Fill="#15161B" Stroke="#D5AC68" StrokeThickness="2" />
+                            <Path Data="M21 5 L37 21 L21 37 L5 21 Z" Stroke="#795C39" StrokeThickness="1" />
+                            <Viewbox MaxWidth="25" MaxHeight="24" Stretch="Uniform" StretchDirection="DownOnly"
+                                     HorizontalAlignment="Center" VerticalAlignment="Center">
+                              <TextBlock Text="{Binding Round.Number}" FontFamily="{StaticResource FontFamilySans}"
+                                         FontWeight="Bold" FontSize="22" Foreground="#FFE2AA" />
+                            </Viewbox>
+                          </Panel>
+                        </Panel>
+                        <Panel Classes="turn" Classes.current="{Binding IsCurrent}" Classes.opponent="{Binding IsOpponent}"
+                               Classes.hovered="{Binding IsHovered}" Background="Transparent"
+                               AutomationProperties.Name="{Binding Caption}" ToolTip.Tip="{Binding Caption}"
+                               ToolTip.Placement="Bottom" ToolTip.ShowDelay="400"
+                               PointerEntered="OnTurnEntered" PointerExited="OnTurnExited">
+                          <Border Classes="turn-frame" Margin="0,2,0,38" ClipToBounds="True">
+                            <Panel>
+                              <local:SpriteVisual Classes="portrait" SpriteKey="{Binding Unit.FaceKey}"
+                                                  local:PortraitScope.IsFacingLeft="{Binding IsFacingLeft}" Stretch="UniformToFill" />
+                              <Panel Classes="turn-overlay" IsHitTestVisible="False"
+                                     IsVisible="{Binding Unit.Overlay, Converter={x:Static ObjectConverters.IsNotNull}}">
+                                <Rectangle Fill="{Binding Unit.Overlay, Converter={x:Static local:ColorToBrushConverter.Instance}}"
+                                           OpacityMask="{StaticResource UnitPortraitOverlayMaskGradientBrush}" />
+                                <Rectangle Fill="{StaticResource UnitPortraitOverlayGlossGradientBrush}" />
+                              </Panel>
+                              <Rectangle Stroke="#FFE0A6" StrokeThickness="1.5" StrokeDashArray="3,3"
+                                         RadiusX="2" RadiusY="2" IsVisible="{Binding IsForecast}" IsHitTestVisible="False" />
+                            </Panel>
+                          </Border>
+                          <Panel Width="{Binding FlagWidth}" Height="28" VerticalAlignment="Bottom" HorizontalAlignment="Center">
+                            <Path Classes="turn-flag" Stretch="Fill" />
+                            <TextBlock Text="{Binding PositionLabel}" FontFamily="{StaticResource FontFamilySans}"
+                                       HorizontalAlignment="Center" FontWeight="Bold" FontSize="22" Foreground="#FFFAEA" Margin="0,-2,0,0" />
+                          </Panel>
+                          <local:BarVisual Classes="hitpoints turn-hp" Text="" Height="11"
+                                           VerticalAlignment="Bottom" Margin="0,0,0,28" IsHitTestVisible="False"
+                                           Current="{Binding Unit.Hitpoints}" Maximum="{Binding Unit.MaxHitpoints}"
+                                           Animation="{Binding Unit.HitpointsAnimation}" />
+                          <Border Classes="turn-badge" HorizontalAlignment="Right"
+                                  IsVisible="{Binding Badge, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+                            <TextBlock Text="{Binding Badge}" Foreground="#FFEAAD" FontWeight="Bold" FontSize="20" />
+                          </Border>
+                          <ItemsControl Classes="status-badges turn-statuses" ItemsSource="{Binding Unit.Statuses}"
+                                        ItemTemplate="{StaticResource UnitStatusBadgeTemplate}" IsHitTestVisible="False"
+                                        HorizontalAlignment="Left" VerticalAlignment="Top" Margin="2,3,0,41">
+                            <ItemsControl.ItemsPanel>
+                              <ItemsPanelTemplate>
+                                <local:FittingStackPanel Spacing="1" Overflow="4" />
+                              </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                          </ItemsControl>
+                          <Canvas IsHitTestVisible="False" IsVisible="{Binding IsLastKnown}" ClipToBounds="False">
+                            <Border Classes="hud-plate" Canvas.Top="135" Canvas.Left="{Binding WaitPreviewLeft}" Padding="10,5"
+                                    IsVisible="{Binding #Screen.((local:BattleScreenViewModel)DataContext).IsWaitPreview}">
+                              <StackPanel Orientation="Horizontal" Spacing="8">
+                                <local:IconVisual Moniker="Wait" Width="20" Height="20" Foreground="#F3D993" />
+                                <TextBlock Classes="body" Text="{local:Text 'Wait'}" Foreground="#F3D993" VerticalAlignment="Center" />
+                                <local:IconVisual Moniker="ChevronRight" Width="14" Height="16" Foreground="#F3D993" />
+                                <Panel Width="50" Height="50">
+                                  <local:SpriteVisual SpriteKey="{Binding #Screen.((local:BattleScreenViewModel)DataContext).CurrentUnit.IconKey}"
+                                                      Stretch="UniformToFill" Opacity="0.8" />
+                                  <Rectangle Stroke="#FFD786" StrokeThickness="2" StrokeDashArray="3,2" />
+                                </Panel>
+                              </StackPanel>
+                            </Border>
+                          </Canvas>
+                          <Border Classes="turn-badge" HorizontalAlignment="Right" IsVisible="{Binding IsCurrentResumed}">
+                            <local:IconVisual Moniker="Wait" Width="22" Height="22" Foreground="#F3D993" />
+                          </Border>
+                        </Panel>
+                        <local:IconVisual Moniker="ChevronRight" Width="19" Height="24" Margin="6,0,0,36"
+                                          Foreground="#F3D993" IsVisible="{Binding IsCurrent}" />
+                      </StackPanel>
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
                 </ItemsControl>
-              </StackPanel>
-              <local:BarVisual Classes="hitpoints target-hitpoints"
-                               Current="{Binding TargetUnit.Hitpoints}"
-                               Maximum="{Binding TargetUnit.MaxHitpoints}"
-                               Animation="{Binding TargetUnit.HitpointsAnimation}" />
-            </StackPanel>
+              </Border>
+            </Panel>
           </StackPanel>
-        </Border>
-      </StackPanel>
+        </Viewbox>
+        <StackPanel Grid.Column="1" Spacing="8" VerticalAlignment="Top">
+          <Viewbox Stretch="Uniform" StretchDirection="DownOnly" HorizontalAlignment="Right" VerticalAlignment="Top">
+            <Border Classes="hud-plate cached" HorizontalAlignment="Right" VerticalAlignment="Top" Padding="16,8,10,8">
+              <StackPanel Orientation="Horizontal" Spacing="12">
+                <local:OutlinedTextBlock Text="{Binding StatusText}"
+                                         Classes="body"
+                                         Foreground="{StaticResource PrimaryTextBrush}"
+                                         VerticalAlignment="Center" />
+                <StackPanel Orientation="Horizontal" Spacing="5">
+                  <local:HotkeyHint Text="{local:Text 'A'}">
+                    <Button Classes="pill"
+                            Classes.selected="{Binding IsAutoBattle}"
+                            local:PlateChrome.TextureSeed="1"
+                            Command="{Binding ToggleAutoBattleCommand}"
+                            ToolTip.Tip="{local:Text 'Let the computer take your turns'}">
+                      <StackPanel Orientation="Horizontal" Spacing="8">
+                        <local:IconVisual Moniker="Computer" Foreground="{Binding $parent[Button].Foreground}" />
+                        <local:HotkeyLabel Text="{local:Text 'Auto-play'}" Hotkey="A" />
+                      </StackPanel>
+                    </Button>
+                  </local:HotkeyHint>
+                  <local:HotkeyHint Text="{local:Text 'I'}">
+                    <Button Classes="pill"
+                            local:PlateChrome.TextureSeed="2"
+                            Command="{Binding AutoResolveCommand}"
+                            ToolTip.Tip="{Binding AutoResolveTip}"
+                            ToolTip.ShowOnDisabled="True">
+                      <StackPanel Orientation="Horizontal" Spacing="8">
+                        <local:IconVisual Moniker="ChevronsRight" Foreground="{Binding $parent[Button].Foreground}" />
+                        <local:HotkeyLabel Text="{local:Text 'Instant resolve'}" Hotkey="I" />
+                      </StackPanel>
+                    </Button>
+                  </local:HotkeyHint>
+                  <Button Classes="icon-button"
+                          local:PlateChrome.TextureSeed="3"
+                          Width="36"
+                          Height="36"
+                          Command="{Binding OpenLogCommand}"
+                          ToolTip.Tip="{local:Text 'Show the battle log'}">
+                    <local:IconVisual Moniker="Quest" />
+                  </Button>
+                  <Button Classes="icon-button"
+                          local:PlateChrome.TextureSeed="4"
+                          Width="36"
+                          Height="36"
+                          Command="{Binding SwitchSidesCommand}"
+                          ToolTip.Tip="{local:Text 'Switch sides'}">
+                    <local:IconVisual Moniker="Exchange" />
+                  </Button>
+                </StackPanel>
+              </StackPanel>
+            </Border>
+          </Viewbox>
+          <Viewbox Stretch="Uniform" StretchDirection="DownOnly" HorizontalAlignment="Right" VerticalAlignment="Top">
+            <StackPanel Classes="cached" HorizontalAlignment="Center" VerticalAlignment="Top" Spacing="8">
+              <Border Classes="hud-prompt"
+                      HorizontalAlignment="Center"
+                      IsVisible="{Binding ItemPromptText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+                <DockPanel>
+                  <Button DockPanel.Dock="Right"
+                          Classes="dismiss"
+                          Margin="12,0,0,0"
+                          VerticalAlignment="Center"
+                          Command="{Binding CancelItemCommand}"
+                          ToolTip.Tip="{local:Text 'Cancel'}">
+                    <local:IconVisual Moniker="Close" />
+                  </Button>
+                  <local:OutlinedTextBlock Text="{Binding ItemPromptText}"
+                                           Classes="body"
+                                           Foreground="{StaticResource AccentBrush}"
+                                           TextWrapping="Wrap"
+                                           TextAlignment="Center"
+                                           VerticalAlignment="Center" />
+                </DockPanel>
+              </Border>
+              <Border Classes="hud-plate target-plate"
+                      IsVisible="{Binding TargetUnit, Converter={x:Static ObjectConverters.IsNotNull}}">
+                <StackPanel Orientation="Horizontal" Spacing="12">
+                  <local:UnitIcon Classes="target-face" SpriteKey="{Binding TargetUnit.IconKey}" />
+                  <StackPanel Spacing="4" VerticalAlignment="Center">
+                    <StackPanel Orientation="Horizontal" Spacing="8" Margin="14,0,0,0">
+                      <local:OutlinedTextBlock Classes="object-name row" VerticalAlignment="Center"><Run Text="{Binding TargetUnit.Name}" /><Run Text="  " /><Run Classes="target-level" Text="{Binding TargetUnit.LevelText}" /></local:OutlinedTextBlock>
+                      <ItemsControl Classes="status-badges"
+                                    ItemsSource="{Binding TargetUnit.Statuses}"
+                                    ItemTemplate="{StaticResource UnitStatusBadgeTemplate}"
+                                    VerticalAlignment="Center">
+                        <ItemsControl.ItemsPanel>
+                          <ItemsPanelTemplate>
+                            <StackPanel Orientation="Horizontal" Spacing="8" />
+                          </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                      </ItemsControl>
+                    </StackPanel>
+                    <local:BarVisual Classes="hitpoints target-hitpoints"
+                                     Current="{Binding TargetUnit.Hitpoints}"
+                                     Maximum="{Binding TargetUnit.MaxHitpoints}"
+                                     Animation="{Binding TargetUnit.HitpointsAnimation}" />
+                  </StackPanel>
+                </StackPanel>
+              </Border>
+            </StackPanel>
+          </Viewbox>
+        </StackPanel>
+      </Grid>
 
       <Panel Classes="cached"
              HorizontalAlignment="Center"

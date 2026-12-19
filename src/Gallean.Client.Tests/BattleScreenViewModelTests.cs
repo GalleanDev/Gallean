@@ -520,10 +520,36 @@ public sealed class BattleScreenViewModelTests
         Assert.That(attackerCard.UnitId, Is.EqualTo(attackerId));
         Assert.That(attackerCard.Side, Is.EqualTo(BattleSide.Attacker));
 
+        IReadOnlyList<BattleTurnViewModel> turns = viewModel.TurnOrder;
+        Assert.That(turns, Has.Count.EqualTo(12));
+        Assert.That(turns.Where(t => !t.IsForecast).Select(t => t.Unit.UnitId), Is.EqualTo(new[] { attackerId, enemyId }));
+        Assert.That(turns[1].IsLastKnown, Is.True);
+        Assert.That(turns[2].IsForecast && turns[2].StartsRound, Is.True);
+        Assert.That(turns[2].Unit.UnitId, Is.EqualTo(attackerId));
+        Assert.That(turns[3].IsCurrent, Is.False);
+        Assert.That(turns[0].IsCurrent, Is.True);
+        Assert.That(turns[1].IsOpponent, Is.True);
+        viewModel.PreviewWait(true);
+        Assert.That(viewModel.IsWaitPreview, Is.True);
+        viewModel.PreviewWait(false);
+        viewModel.PreviewTurn(turns[1]);
+        Assert.That(viewModel.TargetUnit?.UnitId, Is.EqualTo(enemyId));
+        Assert.That(viewModel.RenderState.Units.Single(u => u.Id == enemyId).Marker, Is.EqualTo(Theme.Battle.GroundMarker.OverlayColor));
+        viewModel.PreviewTurn(null);
+        Assert.That(viewModel.TargetUnit, Is.Null);
+        Assert.That(turns[1].IsHovered, Is.False);
+
         List<BattleGridUnitViewModel> defenderUnits = [.. viewModel.RightGrid.Units];
 
         viewModel.Hover(new BattleGridTile(BattleSide.Defender, GridPosition.FrontBottom));
 
+        Assert.That(turns[1].IsHovered, Is.True);
+        Assert.That(turns[3].IsHovered, Is.True);
+        Assert.That(viewModel.TurnOrder, Is.SameAs(turns));
+        viewModel.PreviewTurn(turns[0]);
+        Assert.That(viewModel.TargetUnit?.UnitId, Is.EqualTo(attackerId));
+        viewModel.PreviewTurn(null);
+        Assert.That(viewModel.TargetUnit?.UnitId, Is.EqualTo(enemyId));
         Assert.That(viewModel.RightGrid.Units, Is.EqualTo(defenderUnits).Using<BattleGridUnitViewModel>(ReferenceEquals));
 
         Assert.That(viewModel.RightGrid.Units, Is.EqualTo([

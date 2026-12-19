@@ -34,6 +34,9 @@ internal sealed partial class BattleScreenViewModel : AbstractGameScreenViewMode
     private bool canWait;
     private bool canRetreat;
     private BattleRenderState? renderState;
+    private BattleState? turnOrderState;
+    private BattleUnitId? previewUnitId;
+    private BattleGridTile? highlightedTile;
     private BattleGridTile? hoveredTile;
     private BattleGridTile? selectedTile;
     private IReadOnlyDictionary<BattleGridTile, TileAction> attackActions =
@@ -98,6 +101,50 @@ internal sealed partial class BattleScreenViewModel : AbstractGameScreenViewMode
     public ObservableCollection<BattleItemViewModel> Items { get; } = [];
 
     public DragDropViewModel DragDrop { get; }
+
+    [ObservableProperty]
+    public partial IReadOnlyList<BattleTurnViewModel> TurnOrder { get; private set; } = [];
+
+    [ObservableProperty]
+    public partial bool IsWaitPreview { get; private set; }
+
+    public void PreviewWait(bool show)
+    {
+        IsWaitPreview = show && CanWait();
+    }
+
+    private void UpdateTurnOrder()
+    {
+        if (!ReferenceEquals(turnOrderState, State))
+        {
+            turnOrderState = State;
+            TurnOrder = BattleTurnViewModel.Create(State, LeftGrid.Units.Concat(RightGrid.Units), battle.ViewerSide, FormatUnitName, GameModel.Stats);
+            HighlightTurns(hoveredTile is null ? null : FindUnit(hoveredTile)?.Id);
+        }
+    }
+
+    private void HighlightTurns(BattleUnitId? id)
+    {
+        foreach (BattleTurnViewModel entry in TurnOrder)
+        {
+            entry.IsHovered = entry.Unit.UnitId == id;
+        }
+    }
+
+    public void PreviewTurn(BattleTurnViewModel? entry)
+    {
+        BattleUnitId? id = entry?.Unit.UnitId;
+        if (IsBusy || IsFinished || previewUnitId == id || (entry is not null && !TurnOrder.Contains(entry)))
+        {
+            return;
+        }
+
+        // Preview is independent of targeting, even with an item selected.
+        previewUnitId = id;
+        selectedTile = id is null ? ResolveSelectedTile() : null;
+        HighlightTurns(id);
+        RefreshView();
+    }
 
     [ObservableProperty]
     public partial string StatusText { get; private set; } = string.Empty;
@@ -294,7 +341,7 @@ internal sealed partial class BattleScreenViewModel : AbstractGameScreenViewMode
     {
         activeItemSlot = itemSlot;
         tileActions = ComputeTileActions();
-        selectedTile = ResolveSelectedTile();
+        selectedTile = previewUnitId is null ? ResolveSelectedTile() : null;
         RefreshView();
     }
 
@@ -309,10 +356,17 @@ internal sealed partial class BattleScreenViewModel : AbstractGameScreenViewMode
             return;
         }
 
+        if (previewUnitId is not null || highlightedTile != tile)
+        {
+            highlightedTile = tile;
+            HighlightTurns(tile is null ? null : FindUnit(tile)?.Id);
+        }
+
         BattleGridTile? target = ResolveSelectedTile();
 
-        if (target != selectedTile)
+        if (target != selectedTile || previewUnitId is not null)
         {
+            previewUnitId = null;
             selectedTile = target;
             RefreshView();
         }
@@ -642,7 +696,10 @@ internal sealed partial class BattleScreenViewModel : AbstractGameScreenViewMode
 
         SideSwitchState = new BattleSideSwitchState(RenderState, position);
         Positions = positions;
+        previewUnitId = null;
+        turnOrderState = null;
         RefreshView();
+        UpdateTurnOrder();
         OnPropertyChanged(nameof(LeftUnit));
         OnPropertyChanged(nameof(RightUnit));
     }
@@ -665,7 +722,10 @@ internal sealed partial class BattleScreenViewModel : AbstractGameScreenViewMode
             IsAiTurn,
             selectedTarget,
             actionTargets,
-            renderState);
+            renderState)
+        {
+            PreviewUnitId = previewUnitId
+        };
     }
 
     private async Task TakeTurnAsync(IBattleCommand<Empty> command, bool animate)
@@ -680,6 +740,9 @@ internal sealed partial class BattleScreenViewModel : AbstractGameScreenViewMode
         {
             return;
         }
+
+        PreviewTurn(null);
+        IsWaitPreview = false;
 
         BattleState baseState = State;
 
@@ -1116,7 +1179,10 @@ internal sealed partial class BattleScreenViewModel : AbstractGameScreenViewMode
         canWait = ComputeCanWait();
         canRetreat = ComputeCanRetreat();
         HasTargets = attackActions.Count > 0 || itemActions.Values.Any(actions => actions.Count > 0);
+        previewUnitId = null;
+        IsWaitPreview = false;
         RefreshView();
+        UpdateTurnOrder();
     }
 
     private bool ComputeCanWait()
@@ -1341,7 +1407,8 @@ internal sealed partial class BattleScreenViewModel : AbstractGameScreenViewMode
 
     private BattleUnitCardViewModel? BuildTargetUnit()
     {
-        BattleUnit? unit = selectedTile is null ? null : FindUnit(selectedTile);
+        BattleUnit? unit = previewUnitId is { } id ? State.TryGetUnit(id) :
+            selectedTile is null ? null : FindUnit(selectedTile);
 
         if (unit is not null)
         {

@@ -248,4 +248,47 @@
     <Setter Property="VerticalAlignment" Value="Bottom" />
   </Style>
 
+  <Style Selector="Panel.turn">
+    <Setter Property="Width" Value="82" />
+    <Setter Property="Height" Value="122" />
+  </Style>
+  <Style Selector="Panel.turn.current">
+    <Setter Property="Width" Value="94" />
+  </Style>
+  <Style Selector="Panel.turn Border.turn-frame">
+    <Setter Property="Background" Value="#17171D" />
+    <Setter Property="BorderThickness" Value="2" />
+    <Setter Property="BorderBrush" Value="#78A8DE" />
+    <Setter Property="CornerRadius" Value="4" />
+  </Style>
+  <Style Selector="Panel.turn.opponent Border.turn-frame">
+    <Setter Property="BorderBrush" Value="#E4655B" />
+  </Style>
+  <Style Selector="Panel.turn.current Border.turn-frame">
+    <Setter Property="BorderBrush" Value="#FFDB84" />
+    <Setter Property="BorderThickness" Value="4" />
+    <Setter Property="BoxShadow" Value="0 0 12 1 #C7E9A43F" />
+  </Style>
+  <Style Selector="Panel.turn.hovered Border.turn-frame">
+    <Setter Property="BorderBrush" Value="#FFFFFF" />
+    <Setter Property="BoxShadow" Value="0 0 8 2 #C0CFEEFF" />
+  </Style>
+  <Style Selector="Panel.turn Path.turn-flag">
+    <Setter Property="Data" Value="M0 0 H38 V21 L19 28 L0 21 Z" />
+    <Setter Property="Fill" Value="#204B86" />
+    <Setter Property="Stroke" Value="#9AC8FF" />
+  </Style>
+  <Style Selector="Panel.turn.opponent Path.turn-flag">
+    <Setter Property="Data" Value="M0 0 H38 V27 L19 22 L0 27 Z" />
+    <Setter Property="Fill" Value="#832927" />
+    <Setter Property="Stroke" Value="#F59681" />
+  </Style>
+  <Style Selector="Border.turn-badge">
+    <Setter Property="VerticalAlignment" Value="Top" />
+    <Setter Property="Padding" Value="2,1" />
+    <Setter Property="Background" Value="#EA131315" />
+    <Setter Property="CornerRadius" Value="3" />
+    <Setter Property="BorderBrush" Value="#BC9D60" />
+    <Setter Property="BorderThickness" Value="1" />
+  </Style>
 </Styles>

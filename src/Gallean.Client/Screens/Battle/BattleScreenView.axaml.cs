@@ -48,6 +48,32 @@ internal sealed partial class BattleScreenView : UserControl
         BattlefieldUnitDetails.IsOpen = false;
     }
 
+    private void OnTurnEntered(object? sender, PointerEventArgs e)
+    {
+        if (sender is Control { DataContext: BattleTurnViewModel entry })
+        {
+            ViewModel.PreviewTurn(entry);
+        }
+    }
+
+    private void OnTurnExited(object? sender, PointerEventArgs e)
+    {
+        if (DataContext is BattleScreenViewModel screen)
+        {
+            screen.PreviewTurn(null);
+        }
+    }
+
+    private void OnWaitEntered(object? sender, PointerEventArgs e) => ViewModel.PreviewWait(true);
+
+    private void OnWaitExited(object? sender, PointerEventArgs e)
+    {
+        if (DataContext is BattleScreenViewModel screen)
+        {
+            screen.PreviewWait(false);
+        }
+    }
+
     private void OnGridUnitPointerPressed(object? sender, PointerPressedEventArgs e)
     {
         if (sender is Control { DataContext: BattleGridUnitViewModel unit } control)
