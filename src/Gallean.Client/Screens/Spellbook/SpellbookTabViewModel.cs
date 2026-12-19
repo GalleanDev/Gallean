@@ -17,7 +17,7 @@ internal sealed partial class SpellbookTabViewModel : ManagementTabViewModel
         Game.PropertyChanged += OnGamePropertyChanged;
         Game.Alert.PropertyChanged += OnAlertPropertyChanged;
 
-        RefreshView();
+        RefreshWhenSelected(RefreshView);
     }
 
     private static string ScenarioLockedText => Tr("Not available in this quest");
@@ -57,7 +57,7 @@ internal sealed partial class SpellbookTabViewModel : ManagementTabViewModel
 
     protected override void OnSnapshotChanged(GameSnapshot current)
     {
-        RefreshView();
+        RefreshWhenSelected(RefreshView);
     }
 
     protected override void OnDispose()

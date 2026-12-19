@@ -39,6 +39,8 @@ internal abstract partial class StackTabViewModel
         RegisterSnapshotGatedCommands(OpenSpellItemsCommand, DropBagCommand);
     }
 
+    protected override bool RefreshOnActivityChange => false;
+
     public ManagementScreenViewModel Screen { get; }
 
     public override string TabHeader => Tr("Party");
@@ -136,7 +138,7 @@ internal abstract partial class StackTabViewModel
 
     void IDragDropProvider.OnDragChanged()
     {
-        RefreshView();
+        RefreshInteraction();
     }
 
     private async Task InvokeItemAsync(WorldStack stack, InventorySlotReference sourceSlot)
@@ -382,12 +384,28 @@ internal abstract partial class StackTabViewModel
 
     void IUnitGridSelectionProvider.OnUnitSelectionChanged()
     {
-        RefreshView();
+        RefreshInteraction();
     }
 
     void IUnitGridSelectionProvider.OnUnitMoved()
     {
-        RefreshView();
+        RefreshInteraction();
+    }
+
+    private void RefreshInteraction()
+    {
+        if (currentStack is null)
+        {
+            return;
+        }
+
+        IDragSourceReference? dragged = DragDrop.Dragged;
+
+        UnitGrid.UpdateInteraction(currentStack.Units, BuildUnitHighlight(currentStack, dragged));
+        InventoryTransfer.UpdateHighlight(BuildTransferHighlight(currentStack, dragged));
+        Equipment.UpdateHighlight(BuildEquipmentHighlight(currentStack, dragged));
+        UpdateDropZones(currentStack, dragged);
+        UpdateDismissDropZone(currentStack, dragged);
     }
 
     protected abstract void RefreshView();
@@ -495,9 +513,7 @@ internal abstract partial class StackTabViewModel
         foreach (GridPosition position in GridPosition.All)
         {
             WorldRepositionUnitCommand command = new(new WorldUnitGroup.Stack(stack.Id), unit.Id, position);
-            WorldCommandResult commandResult = GameModel.World.DryRunCommand(command);
-
-            if (position != source.Position && !commandResult.Failed)
+            if (position != source.Position && GameModel.World.GetCommandError(command) is null)
             {
                 positions.Add(position);
             }
@@ -533,9 +549,8 @@ internal abstract partial class StackTabViewModel
         foreach ((WorldUnit unit, GridPosition position) in stack.Units.GetUnits())
         {
             WorldUseItemCommand command = new(new WorldUnitGroup.Stack(stack.Id), item.Id, new WorldItemTarget.Unit(new WorldUnitGroup.Stack(stack.Id), unit.Id));
-            WorldCommandResult commandResult = GameModel.World.DryRunCommand(command);
 
-            if (!commandResult.Failed)
+            if (GameModel.World.GetCommandError(command) is null)
             {
                 positions.Add(position);
             }
@@ -563,9 +578,8 @@ internal abstract partial class StackTabViewModel
         foreach (LeaderEquipmentSlot slot in Enum.GetValues<LeaderEquipmentSlot>())
         {
             WorldEquipItemCommand command = new(stack.Id, item.Id, slot);
-            WorldCommandResult commandResult = GameModel.World.DryRunCommand(command);
 
-            if (!commandResult.Failed)
+            if (GameModel.World.GetCommandError(command) is null)
             {
                 slots.Add(slot);
             }
@@ -578,9 +592,7 @@ internal abstract partial class StackTabViewModel
     {
         if (dragged is LeaderEquipmentSlotReference equipmentSlot)
         {
-            WorldCommandResult commandResult = GameModel.World.DryRunCommand(new WorldUnequipItemCommand(stack.Id, equipmentSlot.Slot));
-
-            if (!commandResult.Failed)
+            if (GameModel.World.GetCommandError(new WorldUnequipItemCommand(stack.Id, equipmentSlot.Slot)) is null)
             {
                 return InventoryTransferDirection.FromOther;
             }
@@ -941,7 +953,7 @@ internal abstract partial class StackTabViewModel
     private void ClearSelection()
     {
         unitSelection.ClearSelection();
-        RefreshView();
+        RefreshInteraction();
     }
 
     protected override void OnSnapshotChanged(GameSnapshot current)

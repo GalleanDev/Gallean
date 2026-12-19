@@ -50,6 +50,8 @@ internal sealed partial class CityTabViewModel
 
     public override string TabHeader => Tr("City");
 
+    protected override bool RefreshOnActivityChange => false;
+
     public ManagementScreenViewModel Screen { get; }
     public UnitGridViewModel StackGrid { get; }
     public UnitGridViewModel GarrisonGrid { get; }
@@ -185,7 +187,7 @@ internal sealed partial class CityTabViewModel
 
     void IDragDropProvider.OnDragChanged()
     {
-        RefreshView();
+        RefreshInteraction();
     }
 
     private WorldUnitGroup? ResolveInventoryGroup(InventoryViewModel inventory)
@@ -282,12 +284,12 @@ internal sealed partial class CityTabViewModel
 
     void IUnitGridSelectionProvider.OnUnitSelectionChanged()
     {
-        RefreshView();
+        RefreshInteraction();
     }
 
     void IUnitGridSelectionProvider.OnUnitMoved()
     {
-        RefreshView();
+        RefreshInteraction();
     }
 
     async Task<bool> IUnitGridSelectionProvider.MoveUnitAsync(UnitGridSlotReference source, UnitGridSlotReference target)
@@ -333,9 +335,7 @@ internal sealed partial class CityTabViewModel
 
         if (command is not null)
         {
-            WorldCommandResult commandResult = GameModel.World.DryRunCommand(command);
-
-            return !commandResult.Failed;
+            return GameModel.World.GetCommandError(command) is null;
         }
         else
         {
@@ -719,7 +719,7 @@ internal sealed partial class CityTabViewModel
     private void ClearSelection()
     {
         unitSelection.ClearSelection();
-        RefreshView();
+        RefreshInteraction();
     }
 
     protected override void OnSnapshotChanged(GameSnapshot current)
@@ -783,14 +783,9 @@ internal sealed partial class CityTabViewModel
             UnitGridSlotReference target = new(grid, position);
             IWorldCommand<Empty>? moveCommand = BuildMoveCommand(source, target);
 
-            if (target != source && moveCommand is not null)
+            if (target != source && moveCommand is not null && GameModel.World.GetCommandError(moveCommand) is null)
             {
-                WorldCommandResult commandResult = GameModel.World.DryRunCommand(moveCommand);
-
-                if (!commandResult.Failed)
-                {
-                    positions.Add(position);
-                }
+                positions.Add(position);
             }
         }
 
@@ -806,14 +801,9 @@ internal sealed partial class CityTabViewModel
             UnitGridSlotReference target = new(grid, position);
             WorldUseItemCommand? command = BuildUseItemCommand(source, target);
 
-            if (command is not null)
+            if (command is not null && GameModel.World.GetCommandError(command) is null)
             {
-                WorldCommandResult commandResult = GameModel.World.DryRunCommand(command);
-
-                if (!commandResult.Failed)
-                {
-                    positions.Add(position);
-                }
+                positions.Add(position);
             }
         }
 
@@ -841,15 +831,7 @@ internal sealed partial class CityTabViewModel
             return null;
         }
 
-        WorldCommandResult commandResult = GameModel.World.DryRunCommand(command);
-        if (commandResult.Failed)
-        {
-            return null;
-        }
-        else
-        {
-            return direction;
-        }
+        return GameModel.World.GetCommandError(command) is null ? direction : null;
     }
 
     private void UpdateDismissDropZone(IDragSourceReference? dragged)
@@ -970,6 +952,29 @@ internal sealed partial class CityTabViewModel
         {
             return null;
         }
+    }
+
+    private void RefreshInteraction()
+    {
+        if (fortification is null)
+        {
+            return;
+        }
+
+        IDragSourceReference? dragged = DragDrop.Dragged;
+        UnitGrid<WorldUnit> stackUnits = visitingStack?.Units ?? UnitGrid<WorldUnit>.Empty;
+
+        StackGrid.UpdateInteraction(stackUnits, BuildUnitHighlight(StackGrid, stackUnits, dragged));
+        GarrisonGrid.UpdateInteraction(fortification.Garrison, BuildUnitHighlight(GarrisonGrid, fortification.Garrison, dragged));
+        InventoryTransfer.UpdateHighlight(BuildTransferHighlight(dragged));
+
+        if (TargetedAction is not null)
+        {
+            TargetPrices = BuildTargetPrices(dragged);
+        }
+
+        UpdateSpellDropZone(dragged);
+        UpdateDismissDropZone(dragged);
     }
 
     private void RefreshView()

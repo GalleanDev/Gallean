@@ -50,6 +50,13 @@ internal sealed partial class WorldEngine(IEngineContext context, WorldState ini
         ];
     }
 
+    public WorldCommandError? GetCommandError<TResult>(IWorldCommand<TResult> command)
+    {
+        // Only Execute can reject a world command. Availability checks don't
+        // need the simulated state transitions and downstream events of a dry run.
+        return command.Execute(State, DryRunContext).Error;
+    }
+
     protected override WorldState ApplyEvent(WorldEvent ev, WorldState state)
     {
         return ev.Accept(this, state);

@@ -285,6 +285,22 @@ internal sealed partial class WorldVisual : AbstractAnimatedVisual
         ViewModel.UpdateAlternatePathing(pressedKeys.Contains(Key.LeftCtrl) || pressedKeys.Contains(Key.RightCtrl));
     }
 
+    private void RequestWorldSnapshot()
+    {
+        WorldRenderRequest request = ViewModel.RenderRequest;
+
+        // A city keeps the world blurred and static. The first frame back
+        // on the map submits the latest state, including all intervening moves.
+        if (!ViewModel.IsActive &&
+            ViewModel.Game.TopScreen is ManagementScreenViewModel { Tabs: [CityTabViewModel, ..] } or UnitPurchaseViewModel or LeaderPurchaseViewModel &&
+            request.CanReuseBackdrop(snapshotWorker.Current?.RenderRequest))
+        {
+            return;
+        }
+
+        snapshotWorker.Request(request);
+    }
+
     private void OnLostFocus(object? sender, RoutedEventArgs e)
     {
         ReleaseInput();
@@ -488,7 +504,7 @@ internal sealed partial class WorldVisual : AbstractAnimatedVisual
 
             TimeSpan now = playbackClock.Now;
 
-            snapshotWorker.Request(ViewModel.RenderRequest);
+            RequestWorldSnapshot();
             // The worker can publish an extended path between OnFrame and
             // Render. Use one snapshot for both the camera and the sprite.
             WorldScreenSnapshot? snapshot = snapshotWorker.Current;

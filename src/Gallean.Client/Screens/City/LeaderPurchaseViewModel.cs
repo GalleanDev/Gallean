@@ -3,7 +3,7 @@ using Gallean.Engine;
 
 namespace Gallean.Client;
 
-internal sealed partial class LeaderPurchaseViewModel : AbstractGameScreenViewModel
+internal sealed partial class LeaderPurchaseViewModel : PurchaseScreenViewModel
 {
     private readonly WorldFortificationId fortificationId;
 
@@ -21,29 +21,14 @@ internal sealed partial class LeaderPurchaseViewModel : AbstractGameScreenViewMo
     [ObservableProperty]
     public partial IReadOnlyList<LeaderPurchaseItemViewModel> Options { get; private set; } = [];
 
-    protected override bool TryClose()
-    {
-        CloseSelf();
-
-        return true;
-    }
-
-    protected override void OnSnapshotChanged(GameSnapshot current)
-    {
-        RefreshView();
-    }
-
-    private void RefreshView()
+    protected override void RefreshView()
     {
         Options = BuildOptions();
     }
 
-    public async Task PurchaseAsync(LeaderPurchaseItemViewModel item)
+    public Task PurchaseAsync(LeaderPurchaseItemViewModel item)
     {
-        if (await TryDispatchWorldActionAsync(new WorldPurchaseLeaderCommand(fortificationId, item.LeaderId)))
-        {
-            CloseSelf();
-        }
+        return PurchaseAsync(new WorldPurchaseLeaderCommand(fortificationId, item.LeaderId));
     }
 
     private IReadOnlyList<LeaderPurchaseItemViewModel> BuildOptions()
@@ -62,11 +47,11 @@ internal sealed partial class LeaderPurchaseViewModel : AbstractGameScreenViewMo
             string? unavailableReason;
 
             WorldPurchaseLeaderCommand command = new(fortificationId, leaderId);
-            WorldCommandResult commandResult = GameModel.World.DryRunCommand(command);
+            WorldCommandError? error = GameModel.World.GetCommandError(command);
 
-            if (commandResult.Failed && commandResult.Error.Value != WorldCommandError.InsufficientResources)
+            if (error is not null and not WorldCommandError.InsufficientResources)
             {
-                unavailableReason = FormatUnavailability(commandResult.Error.Value, definition);
+                unavailableReason = FormatUnavailability(error.Value, definition);
             }
             else
             {

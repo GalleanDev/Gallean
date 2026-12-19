@@ -7,8 +7,9 @@
     <AssemblyName>Gallean</AssemblyName>
     <RuntimeIdentifiers>osx-arm64;osx-x64</RuntimeIdentifiers>
     <IsPublishable>$([MSBuild]::IsOSPlatform('OSX'))</IsPublishable>
-    <PublishTrimmed>$(IsPublishable)</PublishTrimmed>
-    <PublishAot>$(IsPublishable)</PublishAot>
+    <!-- Keep NativeAOT by default. Allow an untrimmed managed publish with -r osx-arm64 -p:PublishReadyToRun=true. -->
+    <PublishTrimmed Condition="'$(PublishReadyToRun)' != 'true'">$(IsPublishable)</PublishTrimmed>
+    <PublishAot Condition="'$(PublishReadyToRun)' != 'true'">$(IsPublishable)</PublishAot>
     <_PublishAllRuntimeIdentifiers Condition="'$(IsPublishable)' == 'true' And '$(RuntimeIdentifier)' == '' And '$(PublishDir)' == ''">true</_PublishAllRuntimeIdentifiers>
   </PropertyGroup>
 

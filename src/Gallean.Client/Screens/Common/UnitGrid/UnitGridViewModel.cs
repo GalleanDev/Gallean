@@ -10,6 +10,16 @@ internal sealed class UnitGridViewModel(GameModel gameModel, UnitGridSelectionVi
 
     public ObservableCollection<UnitGridSlotViewModel> Slots { get; } = [];
 
+    public void UpdateInteraction(UnitGrid<WorldUnit> units, IReadOnlySet<GridPosition> highlight)
+    {
+        selection.ReconcileWith(this, units);
+
+        foreach (UnitGridSlotViewModel slot in Slots)
+        {
+            slot.UpdateInteraction(selection.IsSelected(this, slot.Position), highlight.Contains(slot.Position));
+        }
+    }
+
     public void Update(UnitGrid<WorldUnit> units, bool showsPurchaseHints, IReadOnlySet<GridPosition>? highlight = null)
     {
         selection.ReconcileWith(this, units);

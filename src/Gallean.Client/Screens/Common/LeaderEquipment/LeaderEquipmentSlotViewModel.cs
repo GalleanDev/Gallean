@@ -42,7 +42,7 @@ internal sealed record LeaderEquipmentSlotViewModel : IDragSource, IDropTarget, 
 
     public AssetSpriteKey.ItemIcon? SpriteKey { get; }
     public ItemDetailsViewModel? Details { get; }
-    public bool IsHighlighted { get; }
+    public bool IsHighlighted { get; init; }
 
     public DragPreview? DragPreview
     {

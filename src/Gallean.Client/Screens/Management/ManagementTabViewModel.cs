@@ -5,6 +5,8 @@ namespace Gallean.Client;
 internal abstract partial class ManagementTabViewModel(GameModel gameModel, GameViewModel gameViewModel)
     : AbstractGameScreenViewModel(gameModel, gameViewModel)
 {
+    private Action? pendingRefresh;
+
     public abstract string TabHeader { get; }
     public virtual AssetSpriteKey.SiteImage? SiteImageKey => null;
     public virtual ResourceSetProjection ResourceProjection => ResourceSetProjection.Gold;
@@ -20,12 +22,30 @@ internal abstract partial class ManagementTabViewModel(GameModel gameModel, Game
         return false;
     }
 
+    protected void RefreshWhenSelected(Action refresh)
+    {
+        if (IsSelected)
+        {
+            refresh();
+        }
+        else
+        {
+            pendingRefresh = refresh;
+        }
+    }
+
     protected virtual void OnSelectionChanged(bool isSelected)
     {
     }
 
     partial void OnIsSelectedChanged(bool value)
     {
+        if (value && pendingRefresh is { } refresh)
+        {
+            pendingRefresh = null;
+            refresh();
+        }
+
         OnSelectionChanged(value);
     }
 }

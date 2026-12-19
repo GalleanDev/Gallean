@@ -23,6 +23,20 @@ internal sealed class LeaderEquipmentViewModel(GameModel gameModel)
         Slots.Clear();
     }
 
+    public void UpdateHighlight(IReadOnlySet<LeaderEquipmentSlot> highlight)
+    {
+        for (int i = 0; i < Slots.Count; i++)
+        {
+            LeaderEquipmentSlotViewModel slot = Slots[i];
+            bool highlighted = highlight.Contains(slot.Slot);
+
+            if (highlighted != slot.IsHighlighted)
+            {
+                Slots[i] = slot with { IsHighlighted = highlighted };
+            }
+        }
+    }
+
     public void Update(WorldStack stack, WorldResourceSet resources, IReadOnlySet<LeaderEquipmentSlot> highlight)
     {
         List<LeaderEquipmentSlotViewModel> newItems = [];

@@ -147,15 +147,28 @@ internal sealed class DragDropBehavior(Control view)
         }
     }
 
-    private double ScaleAt(Point point)
+    private double GetDragScale(Visual source)
     {
-        foreach (Visual visual in view.GetVisualsAt(point))
-        {
-            Matrix? transform = visual.TransformToVisual(view);
+        // A portrait can be mirrored or scaled inside its slot. Measure the
+        // slot itself in the drag host, including any enclosing Viewbox.
+        Visual slot = source;
 
-            if (transform is not null)
+        for (Visual? parent = source; parent is not null && parent != view; parent = parent.GetVisualParent())
+        {
+            if (parent is Button && ReferenceEquals(parent.DataContext, source.DataContext))
             {
-                return transform.Value.M11;
+                slot = parent;
+                break;
+            }
+        }
+
+        if (slot.TransformToVisual(view) is { } transform)
+        {
+            double scale = Math.Sqrt((transform.M11 * transform.M11) + (transform.M12 * transform.M12));
+
+            if (double.IsFinite(scale) && scale > 0)
+            {
+                return scale;
             }
         }
 
@@ -194,7 +207,7 @@ internal sealed class DragDropBehavior(Control view)
             {
                 pressSource = source;
                 pressPosition = position;
-                pressScale = ScaleAt(position);
+                pressScale = GetDragScale(element);
                 pressIsFacingLeft = PortraitScope.GetIsFacingLeft(element);
             }
         }

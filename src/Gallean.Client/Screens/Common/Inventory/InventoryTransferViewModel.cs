@@ -65,6 +65,12 @@ internal sealed class InventoryTransferViewModel(
         }
     }
 
+    public void UpdateHighlight(InventoryTransferDirection? highlight)
+    {
+        Inventory.IsHighlighted = highlight == InventoryTransferDirection.FromOther;
+        OtherInventory.IsHighlighted = highlight == InventoryTransferDirection.ToOther;
+    }
+
     public void Update(
         WorldInventory inventory,
         WorldInventory otherInventory,

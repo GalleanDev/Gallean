@@ -11,7 +11,12 @@ internal sealed class VisitingStackTabViewModel : StackTabViewModel
     {
         this.fortificationId = fortificationId;
 
-        RefreshView();
+        RefreshWhenSelected(RefreshView);
+    }
+
+    protected override void OnSnapshotChanged(GameSnapshot current)
+    {
+        RefreshWhenSelected(RefreshView);
     }
 
     protected override void RefreshView()

@@ -12,6 +12,11 @@ internal sealed class WorldModel(GameModel gameModel, WorldSession session, ILog
         return gameModel.RunAsync(() => ExecuteCommand(command, dryRun: false));
     }
 
+    public WorldCommandError? GetCommandError<TResult>(IWorldCommand<TResult> command)
+    {
+        return session.GetCommandError(command);
+    }
+
     public ICommandResult<WorldCommandError, WorldEvent, TResult> DryRunCommand<TResult>(IWorldCommand<TResult> command)
     {
         return ExecuteCommand(command, dryRun: true);
