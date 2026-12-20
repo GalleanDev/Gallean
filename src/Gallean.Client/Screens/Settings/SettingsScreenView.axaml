@@ -353,6 +353,30 @@
                   <TextBlock Text="{local:Text 'to alternate'}" Classes="caption" Foreground="{StaticResource ParchmentMutedInkBrush}" VerticalAlignment="Center" />
                 </StackPanel>
               </StackPanel>
+
+              <CheckBox IsChecked="{Binding CycleAllStacks}">
+                <TextBlock Text="{local:Text 'Cycle through all parties'}" Classes="body" Foreground="{StaticResource PrimaryTextBrush}" />
+              </CheckBox>
+
+              <CheckBox IsChecked="{Binding ConfirmEndTurn}" ToolTip.Tip="{local:Text 'Ask for confirmation before ending the turn.'}">
+                <TextBlock Text="{local:Text 'Confirm end turn'}" Classes="body" Foreground="{StaticResource PrimaryTextBrush}" />
+              </CheckBox>
+
+              <TextBlock Classes="body" Text="{local:Text 'Gamepad cursor speed'}" />
+              <Grid ColumnDefinitions="*,Auto">
+                <Slider Minimum="50" Maximum="200" TickFrequency="10" IsSnapToTickEnabled="True" Value="{Binding CursorSpeedPercent}" />
+                <TextBlock Grid.Column="1" Margin="8,0" Text="{Binding CursorSpeedPercent, StringFormat='{}{0}%'}" />
+              </Grid>
+              <TextBlock Classes="caption" Text="{local:Text 'Test with the right stick'}" />
+              <Border BorderBrush="{StaticResource SecondaryTextBrush}" BorderThickness="1">
+                <Canvas x:Name="PreviewArea" Height="64" ClipToBounds="True">
+                  <Ellipse x:Name="PreviewDot" Width="8" Height="8" Fill="{StaticResource AccentBrush}" />
+                </Canvas>
+              </Border>
+
+              <CheckBox IsChecked="{Binding NintendoGamepadLayout}" ToolTip.Tip="{local:Text 'Swap A/B and X/Y gamepad buttons to match Nintendo button labels.'}">
+                <TextBlock Text="{local:Text 'Nintendo button layout'}" Classes="body" Foreground="{StaticResource PrimaryTextBrush}" />
+              </CheckBox>
             </StackPanel>
           </HeaderedContentControl>
         </Grid>

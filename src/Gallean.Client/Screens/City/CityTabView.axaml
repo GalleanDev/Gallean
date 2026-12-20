@@ -227,7 +227,7 @@
                 <Grid RowDefinitions="Auto,*" Margin="6,2" x:DataType="local:InventoryViewModel">
                   <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Height="34">
                     <local:OutlinedTextBlock Grid.Column="0" Text="{local:Text 'Party inventory'}" Classes="panel-title" />
-                    <Button Grid.Column="1"
+                    <Button Grid.Column="1" IsVisible="{Binding !$self.(local:GamepadScope.IsGamepadInput)}"
                             Classes="icon-button iron transfer-all"
                             Command="{Binding $parent[local:CityTabView].((local:CityTabViewModel)DataContext).TransferAllCommand}"
                             CommandParameter="{x:Static local:InventoryTransferDirection.ToOther}"
@@ -248,7 +248,7 @@
               <ContentControl Grid.Column="1" Classes="ornament-panel" Margin="8,0,0,0" DataContext="{Binding InventoryTransfer.OtherInventory}" Classes.highlighted="{Binding IsHighlighted}">
                 <Grid RowDefinitions="Auto,*" Margin="6,2" x:DataType="local:InventoryViewModel">
                   <Grid Grid.Row="0" ColumnDefinitions="Auto,*" Height="34">
-                    <Button Grid.Column="0"
+                    <Button Grid.Column="0" IsVisible="{Binding !$self.(local:GamepadScope.IsGamepadInput)}"
                             Classes="icon-button iron transfer-all"
                             Command="{Binding $parent[local:CityTabView].((local:CityTabViewModel)DataContext).TransferAllCommand}"
                             CommandParameter="{x:Static local:InventoryTransferDirection.FromOther}"
@@ -268,7 +268,7 @@
             </Grid>
           </Grid>
 
-          <Panel Grid.Row="1" Classes="iron-socket-row focus-group" Classes.inactive="{Binding TargetedAction, Converter={x:Static ObjectConverters.IsNotNull}}">
+          <Panel Grid.Row="1" IsVisible="{Binding !$self.(local:GamepadScope.IsGamepadInput)}" Classes="iron-socket-row focus-group" Classes.inactive="{Binding TargetedAction, Converter={x:Static ObjectConverters.IsNotNull}}">
             <LayoutTransformControl RenderOptions.BitmapInterpolationMode="HighQuality">
               <DockPanel>
                 <Image DockPanel.Dock="Top" Source="avares://Gallean.Client/Theme/Assets/IronSocketColumnTop.webp" />
@@ -278,7 +278,7 @@
             </LayoutTransformControl>
             <StackPanel>
               <local:HotkeyHint Text="{local:Text 'H'}">
-                <Button Classes="iron-socket" Background="{StaticResource IronSocketBlueBackgroundBrush}" Foreground="{StaticResource IronSocketBlueIconBrush}" Command="{Binding HealCommand}">
+                <Button x:Name="HealButton" IsEnabled="{Binding IsHealActionAvailable}" Classes="iron-socket" Background="{StaticResource IronSocketBlueBackgroundBrush}" Foreground="{StaticResource IronSocketBlueIconBrush}" Command="{Binding HealCommand}">
                   <ToolTip.Tip>
                     <ToolTip Classes="action-caption">
                       <StackPanel Orientation="Horizontal" Spacing="8">
@@ -293,7 +293,7 @@
                 </Button>
               </local:HotkeyHint>
               <local:HotkeyHint Text="{local:Text 'R'}">
-                <Button Classes="iron-socket" Background="{StaticResource IronSocketBlueBackgroundBrush}" Foreground="{StaticResource IronSocketBlueIconBrush}" Command="{Binding ResurrectCommand}">
+                <Button x:Name="ResurrectButton" IsEnabled="{Binding IsResurrectActionAvailable}" Classes="iron-socket" Background="{StaticResource IronSocketBlueBackgroundBrush}" Foreground="{StaticResource IronSocketBlueIconBrush}" Command="{Binding ResurrectCommand}">
                   <ToolTip.Tip>
                     <ToolTip Classes="action-caption">
                       <StackPanel Orientation="Horizontal" Spacing="8">
@@ -308,7 +308,7 @@
                 </Button>
               </local:HotkeyHint>
               <local:HotkeyHint Text="{local:Text 'Del'}">
-                <Button Classes="iron-socket" Background="{StaticResource IronSocketRedBackgroundBrush}" Foreground="{StaticResource IronSocketRedIconBrush}" Command="{Binding DismissCommand}">
+                <Button x:Name="DismissButton" IsEnabled="{Binding IsDismissActionAvailable}" Classes="iron-socket" Background="{StaticResource IronSocketRedBackgroundBrush}" Foreground="{StaticResource IronSocketRedIconBrush}" Command="{Binding DismissCommand}">
                   <ToolTip.Tip>
                     <ToolTip Classes="action-caption">
                       <StackPanel Orientation="Horizontal" Spacing="8">
@@ -322,7 +322,7 @@
                   <local:IconVisual Moniker="Delete" />
                 </Button>
               </local:HotkeyHint>
-              <Button Classes="iron-socket" Background="{StaticResource IronSocketNeutralBackgroundBrush}" Command="{Binding LockTypeCommand}">
+              <Button x:Name="LockTypeButton" IsEnabled="{Binding IsLockTypeActionAvailable}" Classes="iron-socket" Background="{StaticResource IronSocketNeutralBackgroundBrush}" Command="{Binding LockTypeCommand}">
                 <ToolTip.Tip>
                   <ToolTip Classes="action-caption">
                     <local:OutlinedTextBlock Classes="action-caption" Text="{local:Text 'Lock unit type'}" />
@@ -382,7 +382,7 @@
                           Margin="0,6,0,0"
                           Classes="stat-table"
                           ItemsSource="{Binding CityStats}" />
-            <Panel Grid.Column="0" Grid.ColumnSpan="2" Grid.Row="4" Classes="focus-group cached">
+            <Panel Grid.Column="0" Grid.ColumnSpan="2" Grid.Row="4" Classes="focus-group cached" IsVisible="{Binding !$self.(local:GamepadScope.IsGamepadInput)}">
               <local:PriceButton Classes="pill iron action"
                                  local:PlateChrome.TextureSeed="2"
                                  Margin="0,12,0,0"
@@ -421,6 +421,8 @@
         </DockPanel>
       </ContentControl>
     </Panel>
+    <local:RadialMenu x:Name="RadialMenu" IsVisible="False"
+                      HorizontalAlignment="Center" VerticalAlignment="Center" />
   </Grid>
 
 </UserControl>

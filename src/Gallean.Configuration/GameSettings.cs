@@ -20,8 +20,14 @@ public sealed record GameSettings(
     Language? AudioLanguage = null,
     bool ReachHighlight = true,
     bool AllowPathBattles = true,
-    bool MapGrid = false)
+    bool MapGrid = false,
+    bool ConfirmEndTurn = true,
+    bool NintendoGamepadLayout = false,
+    int CursorSpeedPercent = 100,
+    bool CycleAllStacks = false)
 {
+    public int CursorSpeedPercent { get; } = Math.Clamp(CursorSpeedPercent, 50, 200);
+
     public const int CurrentFormatVersion = 6;
     public const int MinVolume = 0;
     public const int MaxVolume = 100;
@@ -53,6 +59,8 @@ public sealed record GameSettings(
         DefaultBattlePosition,
         true,
         true,
+        false,
+        true,
         false);
 
     [JsonPropertyName("soundVolume2")]
@@ -81,7 +89,11 @@ public sealed record GameSettings(
         BattlePosition battlePosition,
         bool reachHighlight,
         bool allowPathBattles,
-        bool mapGrid)
+        bool mapGrid,
+        bool confirmEndTurn = true,
+        bool nintendoGamepadLayout = false,
+        int cursorSpeedPercent = 100,
+        bool cycleAllStacks = false)
     {
         return new GameSettings(
             CurrentFormatVersion,
@@ -100,6 +112,10 @@ public sealed record GameSettings(
             audioLanguage,
             reachHighlight,
             allowPathBattles,
-            mapGrid);
+            mapGrid,
+            confirmEndTurn,
+            nintendoGamepadLayout,
+            cursorSpeedPercent,
+            cycleAllStacks);
     }
 }

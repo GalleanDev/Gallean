@@ -12,6 +12,7 @@ public sealed class ClientTextIndexTests
 
         Assert.That(settings, Is.EquivalentTo([
             "Allow battles on the path",
+            "Ask for confirmation before ending the turn.",
             "Ctrl",
             "Hold",
             "to alternate",
@@ -19,10 +20,12 @@ public sealed class ClientTextIndexTests
             "Autosave",
             "Battle",
             "Close",
+            "Confirm end turn",
+            "Cycle through all parties",
             "Display",
             "F11",
-            "Sound effects",
             "Game",
+            "Gamepad cursor speed",
             "Highlight where the selected party can move.",
             "Interface",
             "Interface size",
@@ -33,12 +36,16 @@ public sealed class ClientTextIndexTests
             "Map",
             "Map grid",
             "Music",
+            "Nintendo button layout",
             "Reach highlight",
             "Render resolution",
             "Settings",
             "Show a grid over the map.",
             "Sound and music",
+            "Sound effects",
             "Speed",
+            "Swap A/B and X/Y gamepad buttons to match Nintendo button labels.",
+            "Test with the right stick",
             "When this option is off, you will not be allowed to make a path that leads to a battle. This can prevent you from reaching certain locations.",
             "Windowed mode"
         ]));

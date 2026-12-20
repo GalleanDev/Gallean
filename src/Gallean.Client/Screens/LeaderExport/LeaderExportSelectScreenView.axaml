@@ -11,20 +11,34 @@
       <local:ModalPanel.Footer>
         <Grid Classes="pill-group" ColumnDefinitions="*,Auto,Auto">
           <Button Grid.Column="1"
-                  Content="{local:Text 'Cancel'}"
                   Classes="pill"
                   local:PlateChrome.TextureSeed="1"
                   MinWidth="110"
                   VerticalAlignment="Center"
-                  Command="{Binding CloseCommand}" />
+                  Command="{Binding CloseCommand}">
+            <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Center">
+              <TextBlock Text="{local:Text 'Cancel'}" VerticalAlignment="Center" />
+              <local:GamepadHint Button="B"
+                                 IconSize="18"
+                                 LeadingSpacing="0"
+                                 IsVisible="{Binding $self.(local:GamepadScope.IsGamepadInput)}" />
+            </StackPanel>
+          </Button>
           <Button x:Name="ExportButton"
                   Grid.Column="2"
-                  Content="{local:Text 'Export'}"
                   Classes="pill success default"
                   local:PlateChrome.TextureSeed="2"
                   MinWidth="160"
                   VerticalAlignment="Center"
-                  Command="{Binding ExportCommand}" />
+                  Command="{Binding ExportCommand}">
+            <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Center">
+              <TextBlock Text="{local:Text 'Export'}" VerticalAlignment="Center" />
+              <local:GamepadHint Button="A"
+                                 IconSize="18"
+                                 LeadingSpacing="0"
+                                 IsVisible="{Binding $self.(local:GamepadScope.IsGamepadInput)}" />
+            </StackPanel>
+          </Button>
         </Grid>
       </local:ModalPanel.Footer>
 

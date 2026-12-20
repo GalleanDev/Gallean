@@ -22,4 +22,14 @@ internal static partial class AvaloniaExtensions
 
         Api.SetCursorOverride(source, cursor);
     }
+
+    public static IInputRoot? TryGetInputRoot(this TopLevel topLevel)
+    {
+        if (topLevel is IInputRoot root)
+        {
+            return root;
+        }
+
+        return Api.GetPresentationSource(topLevel) as IInputRoot;
+    }
 }

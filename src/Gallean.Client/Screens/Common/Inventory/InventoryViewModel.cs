@@ -111,7 +111,7 @@ internal sealed partial class InventoryViewModel(GameModel gameModel, IInventory
         }
     }
 
-    public void Update(WorldInventory newInventory, WorldResourceSet resources, bool isHighlighted)
+    public void Update(WorldInventory newInventory, WorldResourceSet resources, bool isHighlighted, WorldItemId? selectedItemId = null)
     {
         IsHighlighted = isHighlighted;
 
@@ -141,7 +141,8 @@ internal sealed partial class InventoryViewModel(GameModel gameModel, IInventory
                 ItemFormatter.FormatName(gameModel.Definitions, gameModel.Texts, item.DefinitionId, item.Charges),
                 ItemFormatter.FormatDescription(gameModel.Definitions, gameModel.Texts, item.DefinitionId),
                 details,
-                this);
+                this,
+                item.Id == selectedItemId);
 
             newItems.Add((InventoryFilterTypeResolver.Resolve(definition.Category), itemViewModel));
         }
@@ -163,6 +164,28 @@ internal sealed partial class InventoryViewModel(GameModel gameModel, IInventory
     {
         Filter = type;
         ShowItems();
+    }
+
+    internal void SelectAdjacentFilter(int direction)
+    {
+        if (Filters.Count <= 1 || direction == 0)
+        {
+            return;
+        }
+
+        int index = 0;
+
+        for (int filterIndex = 0; filterIndex < Filters.Count; filterIndex++)
+        {
+            if (Filters[filterIndex].Type == Filter)
+            {
+                index = filterIndex;
+                break;
+            }
+        }
+
+        int next = (index + direction % Filters.Count + Filters.Count) % Filters.Count;
+        SelectFilter(Filters[next].Type);
     }
 
     private bool CanSelectFilter(InventoryFilterType type)

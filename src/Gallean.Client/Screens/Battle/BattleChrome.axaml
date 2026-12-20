@@ -250,6 +250,20 @@
   <Style Selector="Panel.iron-panel > Canvas.slots > Panel.iron-socket-row > LayoutTransformControl > DockPanel">
     <Setter Property="Height" Value="328.25" />
   </Style>
+  <Style Selector="Panel.iron-panel.portrait-only > Grid > Path[(Grid.Column)=0], Panel.iron-panel.portrait-only > Grid > Image[(Grid.Column)=0], Panel.iron-panel.portrait-only > Grid > Border, Panel.iron-panel.portrait-only > Canvas.slots">
+    <Setter Property="IsVisible" Value="False" />
+  </Style>
+  <Style Selector="Panel.iron-panel.portrait-only > Grid > Image[(Grid.Column)=2]">
+    <Setter Property="Clip">
+      <RectangleGeometry Rect="204.18,0,235.57,216" />
+    </Setter>
+  </Style>
+  <Style Selector="Panel.iron-panel.portrait-only > Canvas > ItemsControl.status-badges">
+    <Setter Property="RenderTransform" Value="translate(163px, 0px)" />
+  </Style>
+  <Style Selector="Panel.iron-panel.mirrored.portrait-only > Canvas > ItemsControl.status-badges">
+    <Setter Property="RenderTransform" Value="translate(-163px, 0px)" />
+  </Style>
   <Style Selector="Button.battle-plate">
     <Setter Property="Width" Value="59.48" />
     <Setter Property="Height" Value="27.47" />

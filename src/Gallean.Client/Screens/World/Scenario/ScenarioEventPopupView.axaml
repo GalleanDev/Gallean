@@ -184,12 +184,19 @@
             </ScrollViewer>
 
             <Button Grid.Row="1"
-                    Content="{local:Text 'Continue'}"
                     Classes="pill"
                     Command="{Binding CloseCommand}"
                     HorizontalAlignment="Right"
                     Margin="0,12,0,0"
-                    MinWidth="180" />
+                    MinWidth="180">
+              <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Center">
+                <TextBlock Text="{local:Text 'Continue'}" VerticalAlignment="Center" />
+                <local:GamepadHint Button="A"
+                                   IconSize="18"
+                                   LeadingSpacing="0"
+                                   IsVisible="{Binding $self.(local:GamepadScope.IsGamepadInput)}" />
+              </StackPanel>
+            </Button>
 
           </Grid>
         </local:ParchmentDecorator>

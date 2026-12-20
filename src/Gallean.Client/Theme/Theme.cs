@@ -1123,6 +1123,7 @@ internal static class Theme
         public static Color CursorHaloColor { get; } = Color.FromArgb(120, 0, 0, 0);
     }
 
+
     public static class IronSocket
     {
         public static Color IconColor { get; } = Color.FromRgb(220, 211, 172);

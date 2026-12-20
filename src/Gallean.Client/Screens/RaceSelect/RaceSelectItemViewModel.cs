@@ -1,4 +1,5 @@
 using CommunityToolkit.Mvvm.ComponentModel;
+using Gallean.Common;
 using Gallean.Engine;
 
 namespace Gallean.Client;
@@ -26,6 +27,27 @@ internal sealed partial class RaceSelectItemViewModel : ObservableObject
     public IReadOnlyList<PlayerType> PlayerTypes { get; } = Enum.GetValues<PlayerType>();
     public WorldRace Race => ScenarioRace.Race;
     public bool IsHuman => PlayerType == PlayerType.Human;
+
+    public void CyclePlayerType(int step)
+    {
+        if (PlayerTypes.Count < 2)
+        {
+            return;
+        }
+
+        int index = 0;
+
+        for (int i = 0; i < PlayerTypes.Count; i++)
+        {
+            if (PlayerTypes[i] == PlayerType)
+            {
+                index = i;
+                break;
+            }
+        }
+
+        PlayerType = PlayerTypes[(index + step).Mod(PlayerTypes.Count)];
+    }
 
     partial void OnPlayerTypeChanged(PlayerType value)
     {
