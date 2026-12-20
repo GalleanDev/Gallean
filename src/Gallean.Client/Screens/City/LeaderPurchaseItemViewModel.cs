@@ -2,7 +2,7 @@ using CommunityToolkit.Mvvm.Input;
 
 namespace Gallean.Client;
 
-internal sealed class LeaderPurchaseItemViewModel : IDetailsSource
+internal sealed class LeaderPurchaseItemViewModel : IDetailsSource, IOfferItem
 {
     public LeaderPurchaseItemViewModel(
         LeaderPurchaseViewModel owner,
@@ -19,7 +19,12 @@ internal sealed class LeaderPurchaseItemViewModel : IDetailsSource
         Description = description;
         Status = status;
         Details = details;
-        PurchaseCommand = new RelayCommand(() => owner.ConfirmPurchase(this), () => Status.IsAvailable);
+        PurchaseCommand = new AsyncRelayCommand(() =>
+        {
+            owner.ConfirmPurchase(this);
+
+            return Task.CompletedTask;
+        }, () => Status.IsAvailable);
     }
 
     public UnitDefinitionId LeaderId { get; }
@@ -29,7 +34,13 @@ internal sealed class LeaderPurchaseItemViewModel : IDetailsSource
     public OfferStatusViewModel Status { get; }
     public UnitDetailsViewModel Details { get; }
 
-    public IRelayCommand PurchaseCommand { get; }
+    public IAsyncRelayCommand PurchaseCommand { get; }
+
+    string IOfferItem.Name => Name;
+    string IOfferItem.Description => Description;
+    OfferStatusViewModel IOfferItem.Status => Status;
+    AssetSpriteKey IOfferItem.PortraitKey => PortraitKey;
+    IAsyncRelayCommand IOfferItem.PurchaseCommand => PurchaseCommand;
 
     object? IDetailsSource.DetailsContent => Details;
 }

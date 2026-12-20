@@ -126,7 +126,12 @@ internal sealed partial class GameViewModel : ObservableObject, IDisposable
                     Settings.ReachHighlight,
                     Settings.AllowPathBattles,
                     Settings.MapGrid,
-                    Settings.VoiceOver));
+                    Settings.VoiceOver,
+
+                    Settings.ConfirmEndTurn,
+                    Settings.NintendoGamepadLayout,
+                    Settings.CursorSpeedPercent,
+                    Settings.CycleAllStacks));
             }
         }
     }
@@ -308,7 +313,10 @@ internal sealed partial class GameViewModel : ObservableObject, IDisposable
     [RelayCommand]
     private void OpenExitPrompt()
     {
-        OpenScreen(new ExitPromptViewModel(this));
+        if (TopScreen is not ExitPromptViewModel)
+        {
+            OpenScreen(new ExitPromptViewModel(this));
+        }
     }
 
     [RelayCommand]
@@ -1197,6 +1205,30 @@ internal sealed partial class GameViewModel : ObservableObject, IDisposable
     private void Escape()
     {
         TopScreen?.Close();
+    }
+
+    [RelayCommand]
+    private void ToggleGameMenu()
+    {
+        if (TopScreen is GameMenuViewModel or SettingsScreenViewModel)
+        {
+            TopScreen.Close();
+        }
+        else if (TopScreen is MainMenuScreenViewModel)
+        {
+            OpenSettings();
+        }
+        else if (TopScreen is not ExitPromptViewModel)
+        {
+            GameModel? gameModel = activeGame ??
+                                   (TopScreen as AbstractGameScreenViewModel)?.GameModel ??
+                                   (RootScreen as AbstractGameScreenViewModel)?.GameModel;
+
+            if (gameModel is not null)
+            {
+                OpenScreen(new GameMenuViewModel(gameModel, this));
+            }
+        }
     }
 
     [RelayCommand(CanExecute = nameof(CanContinue))]

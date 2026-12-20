@@ -2,6 +2,7 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
+using Avalonia.Media;
 
 namespace Gallean.Client;
 
@@ -19,11 +20,17 @@ internal sealed partial class CursorVisual : Control
     [GeneratedStyledProperty]
     public partial AssetAnimationKey.CursorType CursorType { get; set; }
 
+    [GeneratedStyledProperty]
+    public partial bool HideInGamepadMode { get; set; }
+
+    internal bool IsCursorHidden => HideInGamepadMode && GamepadScope.GetIsGamepadInput(this);
+
     protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs e)
     {
         base.OnPropertyChanged(e);
 
-        if (e.Property == CursorTypeProperty)
+        if (e.Property == CursorTypeProperty || e.Property == HideInGamepadModeProperty ||
+            (e.Property == GamepadScope.IsGamepadInputProperty && HideInGamepadMode))
         {
             Refresh();
         }
@@ -79,6 +86,11 @@ internal sealed partial class CursorVisual : Control
         {
             UpdateHoverCursorType(null);
         }
+
+        if (!GamepadPointerController.IsDispatching && topLevel is { } root && CursorScope.GetVirtualPosition(root) is null)
+        {
+            UpdateCursorPresentation();
+        }
     }
 
     private void OnPointerExited(object? sender, PointerEventArgs e)
@@ -108,11 +120,28 @@ internal sealed partial class CursorVisual : Control
             Reset();
             Refresh();
         }
+        else if (e.Property == CursorScope.VirtualPositionProperty)
+        {
+            UpdateCursorPresentation();
+        }
+    }
+
+    private void UpdateCursorPresentation()
+    {
+        if (topLevel is null)
+        {
+            return;
+        }
+
+        bool useVirtualCursor = CursorScope.GetVirtualPosition(topLevel) is not null;
+        topLevel.SetCursorOverride(IsCursorHidden || useVirtualCursor ? noneCursor : animation?[frameIndex]);
+        InvalidateVisual();
     }
 
     private void Reset()
     {
-        topLevel?.SetCursorOverride(noneCursor);
+        animation = null;
+        UpdateCursorPresentation();
 
         foreach (CursorAnimation cached in cache.Values)
         {
@@ -120,7 +149,6 @@ internal sealed partial class CursorVisual : Control
         }
 
         cache.Clear();
-        animation = null;
     }
 
     private void Refresh()
@@ -132,9 +160,10 @@ internal sealed partial class CursorVisual : Control
             return;
         }
 
-        if (assets is null)
+        if (assets is null || IsCursorHidden)
         {
-            topLevel.SetCursorOverride(noneCursor);
+            animation = null;
+            UpdateCursorPresentation();
             return;
         }
 
@@ -157,9 +186,48 @@ internal sealed partial class CursorVisual : Control
         animation = current;
         frameIndex = 0;
         startTime = null;
-        topLevel.SetCursorOverride(current[0]);
+
+        UpdateCursorPresentation();
 
         RequestFrame();
+    }
+
+    public override void Render(DrawingContext context)
+    {
+        base.Render(context);
+
+        if (topLevel is null || animation is null)
+        {
+            return;
+        }
+
+        Point? virtualPosition = CursorScope.GetVirtualPosition(topLevel);
+
+        if (virtualPosition is null)
+        {
+            return;
+        }
+
+        Point? localPosition = topLevel.TranslatePoint(virtualPosition.Value, this);
+
+        if (localPosition is null)
+        {
+            return;
+        }
+
+        double scaling = animation.Scaling;
+
+        if (scaling <= 0)
+        {
+            return;
+        }
+
+        double width = animation.Size.Width / scaling;
+        double height = animation.Size.Height / scaling;
+        double x = localPosition.Value.X - animation.HotSpot.X / scaling;
+        double y = localPosition.Value.Y - animation.HotSpot.Y / scaling;
+
+        context.DrawImage(animation.GetBitmap(frameIndex), new Rect(x, y, width, height));
     }
 
     private void RequestFrame()
@@ -187,7 +255,8 @@ internal sealed partial class CursorVisual : Control
         if (index != frameIndex)
         {
             frameIndex = index;
-            topLevel.SetCursorOverride(animation[index]);
+
+            UpdateCursorPresentation();
         }
 
         RequestFrame();

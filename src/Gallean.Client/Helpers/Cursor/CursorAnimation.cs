@@ -1,5 +1,6 @@
 using Avalonia;
 using Avalonia.Input;
+using Avalonia.Media;
 using Avalonia.Media.Imaging;
 using Avalonia.Platform;
 using Gallean.Common;
@@ -15,18 +16,23 @@ internal sealed class CursorAnimation : IDisposable
 
     private readonly CleanupList cleanupList = new();
     private readonly List<Cursor> cursors = [];
+    private readonly List<WriteableBitmap> bitmaps = [];
 
-    private CursorAnimation(PixelSize size, PixelPoint hotSpot)
+    private CursorAnimation(PixelSize size, PixelPoint hotSpot, double scaling)
     {
         Size = size;
         HotSpot = hotSpot;
+        Scaling = scaling;
     }
 
     public PixelSize Size { get; }
     public PixelPoint HotSpot { get; }
+    public double Scaling { get; }
     public int FrameCount => cursors.Count;
 
     public Cursor this[int index] => cursors[index];
+
+    public IImage GetBitmap(int index) => bitmaps[index];
 
     public static CursorAnimation Create(Animation arrow, Animation? overlay, CursorDragImage? dragImage, double scaling)
     {
@@ -61,7 +67,7 @@ internal sealed class CursorAnimation : IDisposable
         PixelSize size = new((int)Math.Ceiling((right - left) * scaling), (int)Math.Ceiling((bottom - top) * scaling));
         PixelPoint hotSpot = new((int)(-left * scaling), (int)(-top * scaling));
 
-        CursorAnimation cursorAnimation = new(size, hotSpot);
+        CursorAnimation cursorAnimation = new(size, hotSpot, scaling);
 
         for (int index = 0; index < frameCount; index++)
         {
@@ -74,6 +80,7 @@ internal sealed class CursorAnimation : IDisposable
     public void Dispose()
     {
         cursors.Clear();
+        bitmaps.Clear();
         cleanupList.Dispose();
     }
 
@@ -87,7 +94,7 @@ internal sealed class CursorAnimation : IDisposable
 
     private void Add(Sprite arrow, Sprite? overlay, CursorDragImage? dragImage, int left, int top, double scaling)
     {
-        using WriteableBitmap bitmap = new(Size, BitmapDpi, PixelFormat.Bgra8888, AlphaFormat.Premul);
+        WriteableBitmap bitmap = new(Size, BitmapDpi, PixelFormat.Bgra8888, AlphaFormat.Premul);
 
         using (ILockedFramebuffer framebuffer = bitmap.Lock())
         {
@@ -112,7 +119,9 @@ internal sealed class CursorAnimation : IDisposable
 
         Cursor cursor = new(bitmap, HotSpot);
 
+        cleanupList.Add(bitmap);
         cleanupList.Add(cursor);
+        bitmaps.Add(bitmap);
         cursors.Add(cursor);
     }
 

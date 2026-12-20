@@ -15,6 +15,11 @@ internal sealed partial class ScreenPanel : Panel
 {
     private readonly Dictionary<Control, AbstractScreenViewModel> screens = [];
 
+    public ScreenPanel()
+    {
+        XYFocus.SetNavigationModes(this, XYFocusNavigationModes.Disabled);
+    }
+
     [GeneratedAttachedProperty(DefaultValue = true, Inherits = true)]
     public static partial bool GetIsTopmost(Control control);
 
@@ -127,6 +132,12 @@ internal sealed partial class ScreenPanel : Panel
             }
 
             KeyboardNavigation.SetTabNavigation(child, navigationMode);
+
+            XYFocus.SetNavigationModes(
+                child,
+                isTopmost
+                    ? XYFocusNavigationModes.Gamepad | XYFocusNavigationModes.Remote
+                    : XYFocusNavigationModes.Disabled);
         }
     }
 }

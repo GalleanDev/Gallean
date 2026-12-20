@@ -4,6 +4,7 @@
   <Styles.Resources>
     <DataTemplate x:Key="InventoryItemTemplate" x:DataType="local:InventoryItemViewModel">
       <Button Classes="inventory-slot"
+              Classes.selected="{Binding IsSelected}"
               Classes.equipment="{Binding Type, Converter={x:Static local:EnumEqualsConverter.Instance}, ConverterParameter={x:Static local:InventoryItemType.Equipment}}"
               Classes.valuable="{Binding Type, Converter={x:Static local:EnumEqualsConverter.Instance}, ConverterParameter={x:Static local:InventoryItemType.Valuable}}"
               Classes.special="{Binding Type, Converter={x:Static local:EnumEqualsConverter.Instance}, ConverterParameter={x:Static local:InventoryItemType.Special}}">

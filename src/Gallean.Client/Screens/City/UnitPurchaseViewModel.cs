@@ -8,16 +8,19 @@ internal sealed partial class UnitPurchaseViewModel : AbstractGameScreenViewMode
 {
     private readonly WorldFortificationId fortificationId;
     private readonly GridPosition position;
+    private readonly Action? onPurchased;
 
     public UnitPurchaseViewModel(
         GameModel gameModel,
         GameViewModel gameViewModel,
         WorldFortificationId fortificationId,
-        GridPosition position)
+        GridPosition position,
+        Action? onPurchased = null)
         : base(gameModel, gameViewModel)
     {
         this.fortificationId = fortificationId;
         this.position = position;
+        this.onPurchased = onPurchased;
 
         RefreshView();
     }
@@ -47,6 +50,7 @@ internal sealed partial class UnitPurchaseViewModel : AbstractGameScreenViewMode
         if (await TryDispatchWorldActionAsync(new WorldPurchaseUnitCommand(fortificationId, item.UnitDefinitionId, position)))
         {
             CloseSelf();
+            onPurchased?.Invoke();
         }
     }
 

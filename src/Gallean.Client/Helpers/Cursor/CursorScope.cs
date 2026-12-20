@@ -10,4 +10,7 @@ internal sealed partial class CursorScope : AvaloniaObject
 
     [GeneratedAttachedProperty]
     public static partial CursorDragImage? GetDragImage(TopLevel topLevel);
+
+    [GeneratedAttachedProperty]
+    public static partial Point? GetVirtualPosition(TopLevel topLevel);
 }
