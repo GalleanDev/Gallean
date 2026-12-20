@@ -61,7 +61,7 @@ internal sealed class AudioOutput : IDisposable
         }
         else if (OperatingSystem.IsMacOSVersionAtLeast(10, 5))
         {
-            return new CoreAudioPlayer();
+            return await new AudioQueuePlayerBuilder().WithLatency(200).BuildAsync();
         }
         else
         {
