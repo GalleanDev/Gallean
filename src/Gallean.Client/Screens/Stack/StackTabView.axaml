@@ -434,12 +434,10 @@
                       IsVisible="{Binding TargetingPromptText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
         <DockPanel>
           <Button DockPanel.Dock="Right"
-                  Classes="iron-socket"
+                  Classes="close"
                   VerticalAlignment="Center"
                   Command="{Binding CancelTargetingCommand}"
-                  ToolTip.Tip="{local:Text 'Cancel'}">
-            <local:IconVisual Moniker="Close" />
-          </Button>
+                  ToolTip.Tip="{local:Text 'Cancel'}" />
           <local:OutlinedTextBlock Text="{Binding TargetingPromptText}"
                                    Classes="body"
                                    Foreground="{StaticResource AccentBrush}"

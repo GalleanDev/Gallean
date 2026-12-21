@@ -157,12 +157,10 @@
                         IsVisible="{Binding ActionPromptText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
           <DockPanel>
             <Button DockPanel.Dock="Right"
-                    Classes="iron-socket"
+                    Classes="close"
                     VerticalAlignment="Center"
                     Command="{Binding CancelSelectedActionCommand}"
-                    ToolTip.Tip="{local:Text 'Cancel'}">
-              <local:IconVisual Moniker="Close" />
-            </Button>
+                    ToolTip.Tip="{local:Text 'Cancel'}" />
             <ContentControl DockPanel.Dock="Right"
                             Content="{Binding ActionPromptCost}"
                             Classes="body"

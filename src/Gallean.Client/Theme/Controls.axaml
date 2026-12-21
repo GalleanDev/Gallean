@@ -723,6 +723,43 @@
     <Setter Property="Opacity" Value="0.45" />
   </Style>
 
+  <Style Selector="Button.close">
+    <Setter Property="Width" Value="36" />
+    <Setter Property="Height" Value="36" />
+    <Setter Property="FocusAdorner" Value="{x:Null}" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Panel x:Name="Disc" Background="Transparent" RenderTransformOrigin="50%,50%">
+          <Image Source="{StaticResource CloseButtonFaceImage}" />
+          <Ellipse x:Name="Glow" Margin="2" Fill="{StaticResource CloseButtonHoverOverlayGradientBrush}" />
+          <Image Source="{StaticResource CloseButtonIconImage}" />
+        </Panel>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+  <Style Selector="Button.close /template/ Panel#Disc">
+    <Setter Property="RenderTransform" Value="none" />
+    <Setter Property="Transitions">
+      <Transitions>
+        <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.08" Easing="CubicEaseOut" />
+      </Transitions>
+    </Setter>
+  </Style>
+  <Style Selector="Button.close:pressed /template/ Panel#Disc">
+    <Setter Property="RenderTransform" Value="scale(0.94)" />
+  </Style>
+  <Style Selector="Button.close /template/ Ellipse#Glow">
+    <Setter Property="Opacity" Value="0" />
+    <Setter Property="Transitions">
+      <Transitions>
+        <DoubleTransition Property="Opacity" Duration="0:0:0.15" Easing="CubicEaseOut" />
+      </Transitions>
+    </Setter>
+  </Style>
+  <Style Selector="Button.close:pointerover /template/ Ellipse#Glow, Button.close:focus-visible /template/ Ellipse#Glow">
+    <Setter Property="Opacity" Value="1" />
+  </Style>
+
   <Style Selector="ContentControl.hud-prompt">
     <Setter Property="MaxWidth" Value="560" />
     <Setter Property="Padding" Value="24,0,0,0" />
@@ -745,11 +782,8 @@
     <Setter Property="Background" Value="{StaticResource HudPanelBrush}" />
     <Setter Property="BoxShadow" Value="{x:Static local:Theme+Hud.PlateShadow}" />
   </Style>
-  <Style Selector="ContentControl.hud-prompt Button.iron-socket">
-    <Setter Property="Width" Value="52" />
-    <Setter Property="Height" Value="52" />
-    <Setter Property="Margin" Value="8,0,0,0" />
-    <Setter Property="Background" Value="{StaticResource IronSocketNeutralBackgroundBrush}" />
+  <Style Selector="ContentControl.hud-prompt Button.close">
+    <Setter Property="Margin" Value="8" />
   </Style>
   <Style Selector="local|TextureFrameVisual.iron-socket-frame">
     <Setter Property="IsHitTestVisible" Value="False" />

@@ -90,43 +90,6 @@
   </UserControl.Resources>
 
   <UserControl.Styles>
-    <Style Selector="Button.close">
-      <Setter Property="Width" Value="36" />
-      <Setter Property="Height" Value="36" />
-      <Setter Property="FocusAdorner" Value="{x:Null}" />
-      <Setter Property="Template">
-        <ControlTemplate>
-          <Panel x:Name="Disc" Background="Transparent" RenderTransformOrigin="50%,50%">
-            <Image Source="{StaticResource CloseButtonFaceImage}" />
-            <Ellipse x:Name="Glow" Margin="2" Fill="{StaticResource CloseButtonHoverOverlayGradientBrush}" />
-            <Image Source="{StaticResource CloseButtonIconImage}" />
-          </Panel>
-        </ControlTemplate>
-      </Setter>
-    </Style>
-    <Style Selector="Button.close /template/ Panel#Disc">
-      <Setter Property="RenderTransform" Value="none" />
-      <Setter Property="Transitions">
-        <Transitions>
-          <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.08" Easing="CubicEaseOut" />
-        </Transitions>
-      </Setter>
-    </Style>
-    <Style Selector="Button.close:pressed /template/ Panel#Disc">
-      <Setter Property="RenderTransform" Value="scale(0.94)" />
-    </Style>
-    <Style Selector="Button.close /template/ Ellipse#Glow">
-      <Setter Property="Opacity" Value="0" />
-      <Setter Property="Transitions">
-        <Transitions>
-          <DoubleTransition Property="Opacity" Duration="0:0:0.15" Easing="CubicEaseOut" />
-        </Transitions>
-      </Setter>
-    </Style>
-    <Style Selector="Button.close:pointerover /template/ Ellipse#Glow, Button.close:focus-visible /template/ Ellipse#Glow">
-      <Setter Property="Opacity" Value="1" />
-    </Style>
-
     <Style Selector="Border.backdrop">
       <Setter Property="Background" Value="{StaticResource ModalBackdropBrush}" />
     </Style>
