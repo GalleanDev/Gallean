@@ -97,7 +97,7 @@ internal sealed class MqdbArchive
         Record fileTable,
         Dictionary<int, Record> recordsById)
     {
-        Dictionary<string, Record> result = [with(StringComparer.OrdinalIgnoreCase)];
+        Dictionary<string, Record> result = new(StringComparer.OrdinalIgnoreCase);
 
         reader.Seek(fileTable.Offset);
 

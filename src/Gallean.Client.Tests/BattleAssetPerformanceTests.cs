@@ -45,7 +45,7 @@ public sealed class BattleAssetPerformanceTests
     {
         PerformanceTimer timer = new();
 
-        List<AssetCache<Animation>.Lease> leases = [with(keys.Count)];
+        List<AssetCache<Animation>.Lease> leases = new(keys.Count);
         foreach (AssetAnimationKey key in keys)
         {
             if (provider.GetOptionalAnimation(key) is { } lease)

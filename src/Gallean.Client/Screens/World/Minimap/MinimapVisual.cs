@@ -177,7 +177,7 @@ internal sealed partial class MinimapVisual : AbstractAnimatedVisual
             new(0, viewport.Height)
         ];
 
-        List<Point> cells = [with(corners.Length)];
+        List<Point> cells = new(corners.Length);
 
         foreach (Point corner in corners)
         {

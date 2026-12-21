@@ -125,7 +125,7 @@ public sealed class PerformanceTests
 
         ImmutableSortedDictionary<WorldStackId, WorldStack>.Builder stacks =
             ImmutableSortedDictionary.CreateBuilder<WorldStackId, WorldStack>();
-        HashSet<WorldPosition> stackPositions = [with(stackCount)];
+        HashSet<WorldPosition> stackPositions = new(stackCount);
 
         for (int i = 0; i < stackCount; i++)
         {
@@ -140,7 +140,7 @@ public sealed class PerformanceTests
 
         ImmutableSortedDictionary<WorldResourceNodeId, WorldResourceNode>.Builder resourceNodes =
             ImmutableSortedDictionary.CreateBuilder<WorldResourceNodeId, WorldResourceNode>();
-        HashSet<WorldPosition> nodePositions = [with(resourceNodeCount)];
+        HashSet<WorldPosition> nodePositions = new(resourceNodeCount);
 
         for (int i = 0; i < resourceNodeCount; i++)
         {

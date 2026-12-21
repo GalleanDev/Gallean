@@ -47,8 +47,8 @@ public sealed class LanguageDatabaseLoaderTests
     {
         GlobalDatabaseIndex globalDb = GlobalDatabaseLoader.LoadIndex(GameDataCommon.Path);
         ScenarioDatabaseIndex scenarioDb = ScenarioDatabaseLoader.LoadIndex(GameDataCommon.Path);
-        HashSet<string> globalTextIds = [with(StringComparer.OrdinalIgnoreCase)];
-        HashSet<string> scenarioInfoIds = [with(StringComparer.OrdinalIgnoreCase)];
+        HashSet<string> globalTextIds = new(StringComparer.OrdinalIgnoreCase);
+        HashSet<string> scenarioInfoIds = new(StringComparer.OrdinalIgnoreCase);
 
         foreach (Db.Id id in globalDb.TextGlobals.Keys)
         {

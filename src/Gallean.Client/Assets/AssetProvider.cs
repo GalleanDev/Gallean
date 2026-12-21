@@ -209,7 +209,7 @@ internal sealed partial class AssetProvider : IAssetProvider, IDisposable
         AssetColorTable<SKImage>? colorTable = assetSource.TryGetAnimationColorTable(animationKey);
         IReadOnlyList<IReadOnlyList<SpriteLight>> lights = SpriteLightBuilder.Build(animation.Frames);
 
-        List<Sprite> sprites = [with(animation.Frames.Count)];
+        List<Sprite> sprites = new(animation.Frames.Count);
 
         for (int index = 0; index < animation.Frames.Count; index++)
         {
