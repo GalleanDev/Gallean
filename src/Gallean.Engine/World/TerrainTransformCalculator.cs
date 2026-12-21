@@ -35,6 +35,22 @@ internal static class TerrainTransformCalculator
         return TransformCells(map, state, positions, terrain);
     }
 
+    public static WorldMap TransformFootprint(WorldMap map, WorldFootprint footprint, WorldMapTerrain terrain)
+    {
+        return map.UpdateCells(cells =>
+        {
+            foreach (WorldPosition position in footprint.EnumerateTiles())
+            {
+                if (map.IsValidPosition(position) && IsTransformable(map.GetCellAt(position)))
+                {
+                    int index = GetIndex(map, position);
+
+                    cells[index] = cells[index] with { Terrain = terrain };
+                }
+            }
+        });
+    }
+
     private static WorldMap TransformCells(
         WorldMap map,
         WorldState state,

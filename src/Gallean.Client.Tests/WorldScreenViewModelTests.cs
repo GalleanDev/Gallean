@@ -9180,14 +9180,14 @@ public sealed class WorldScreenViewModelTests
         Assert.That(world.RenderRequest.Animation, Is.Null);
         Assert.That(world.EndTurnCommand.CanExecute(null), Is.True);
         Assert.That(TestHelpers.SerializeMap(world.RenderRequest.State.Map), Is.EqualTo([
-            "..........",
             "...R......",
-            "..RRR.....",
-            ".RR.RR....",
-            "..RRR.....",
+            ".RRRR.....",
+            ".RRRRR....",
+            "RRRRRRR...",
+            ".RRRRR....",
+            ".RRRRR....",
             "..RRR.....",
             "...R......",
-            "..........",
             "..........",
             ".........."
         ]));

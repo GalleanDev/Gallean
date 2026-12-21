@@ -214,13 +214,13 @@ public sealed class WorldEngineCityTests
                 Fortifications = engine.State.Fortifications.SetItem(expectedCity.Id, expectedCity)
             }));
         Assert.That(TestHelpers.SerializeMap(engine.State.Map), Is.EqualTo([
-            "RRURRRR",
+            "UUUUURR",
+            "UUUUURR",
+            "UUUUUUR",
+            "UUUUUUR",
+            "UUUUURR",
             "RUUURRR",
-            "UURUURR",
-            "RUUURRR",
-            "RUUURRR",
-            "RRURRRR",
-            "RRRRRRR"
+            "RRURRRR"
         ]));
     }
 
@@ -370,9 +370,9 @@ public sealed class WorldEngineCityTests
             Fortifications = engine.State.Fortifications.SetItem(city.Id, city with { OwnerId = attacker.Id })
         }));
         Assert.That(TestHelpers.SerializeMap(engine.State.Map), Is.EqualTo([
-            ".UUUU",
             "UUUUU",
-            "UU.UU",
+            "UUUUU",
+            "UUUUU",
             "^^^UU"
         ]));
     }
@@ -969,7 +969,7 @@ public sealed class WorldEngineCityTests
     [Test]
     public void CaptureCityLevelTest()
     {
-        WorldMap map = TestHelpers.SimpleMap(5, 4);
+        WorldMap map = TestHelpers.SimpleMap(8, 6);
 
         WorldPlayer attacker = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map);
         WorldPlayer defender = TestHelpers.SimplePlayer(new WorldPlayerId(2), WorldRace.Heretic, map);
@@ -1024,10 +1024,12 @@ public sealed class WorldEngineCityTests
             Fortifications = engine.State.Fortifications.SetItem(city.Id, city with { OwnerId = attacker.Id })
         }));
         Assert.That(TestHelpers.SerializeMap(engine.State.Map), Is.EqualTo([
-            ".....",
-            "..U..",
-            ".U.U.",
-            ".UUU."
+            "UUUU....",
+            "UUUU....",
+            "UUUUU...",
+            "UUUUU...",
+            ".UUU....",
+            "..U....."
         ]));
     }
 

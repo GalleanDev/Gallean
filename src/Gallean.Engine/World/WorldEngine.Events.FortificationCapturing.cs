@@ -49,23 +49,22 @@ internal partial class WorldEngine
             Garrison = UnitGrid<WorldUnit>.Empty
         };
 
-        int growth = FortificationCalculator.GetCaptureTerrainGrowth(city, Context.Globals);
-        WorldMap updatedMap = ExpansionCalculator.ExpandFortificationTerrain(
-            state,
-            Context,
-            city,
-            terrain,
-            growth);
-
-        WorldState updatedState = state with
+        state = state with
         {
             Fortifications = state.Fortifications.SetItem(city.Id, updatedCity),
-            Map = updatedMap
+            Map = TerrainTransformCalculator.TransformFootprint(state.Map, city.Footprint, terrain)
         };
 
-        updatedState = UnitWorldModifierCalculator.UpdateUnitModifiers(updatedState, Context.Definitions);
-        updatedState = UnitGroupModifierCalculator.UpdateUnitModifiers(updatedState, Context.Definitions);
+        int growth = FortificationCalculator.GetCaptureTerrainGrowth(updatedCity, Context.Globals);
 
-        return updatedState;
+        state = state with
+        {
+            Map = ExpansionCalculator.ExpandFortificationTerrain(state, Context, updatedCity, terrain, growth)
+        };
+
+        state = UnitWorldModifierCalculator.UpdateUnitModifiers(state, Context.Definitions);
+        state = UnitGroupModifierCalculator.UpdateUnitModifiers(state, Context.Definitions);
+
+        return state;
     }
 }
