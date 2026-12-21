@@ -151,7 +151,6 @@
       <Setter Property="Foreground" Value="{StaticResource WorldEndTurnTextBrush}" />
       <Setter Property="FontFamily" Value="{StaticResource FontFamilySerif}" />
       <Setter Property="FontSize" Value="14.84" />
-      <Setter Property="FontWeight" Value="Bold" />
       <Setter Property="Effect">
         <DropShadowEffect OffsetX="0" OffsetY="1" BlurRadius="4" Opacity="1" Color="{x:Static local:Theme+World+EndTurn.TextShadowColor}" />
       </Setter>
