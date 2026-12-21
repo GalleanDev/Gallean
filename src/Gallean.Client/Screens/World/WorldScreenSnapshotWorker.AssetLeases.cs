@@ -17,7 +17,7 @@ internal sealed partial class WorldScreenSnapshotWorker
 
         public async Task UpdateAsync(TSource? newSource, Func<TSource, AssetPreloadPlan> planFunc)
         {
-            if (!ReferenceEquals(source, newSource))
+            if (!Equals(source, newSource))
             {
                 IDisposable newLeases;
 

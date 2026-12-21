@@ -80,6 +80,11 @@ internal static partial class WorldAssetPreloadPlan
         return MakePlan(required, optional);
     }
 
+    public static AssetPreloadPlan BuildCapitalBackdrop(AssetSpriteKey backdropKey)
+    {
+        return MakePlan([new AssetPreloadItem.Sprite(backdropKey)], []);
+    }
+
     private static AssetPreloadPlan MakePlan(List<AssetPreloadItem> required, List<AssetPreloadItem> optional)
     {
         return new AssetPreloadPlan([.. required.Distinct()], [.. optional.Distinct()], []);

@@ -13,6 +13,7 @@ internal sealed partial class WorldScreenSnapshotWorker(
     private readonly AssetLeases<IReadOnlyList<WorldRenderState.MapObject>> stackLeases = new(new AssetPreloader(assets));
     private readonly AssetLeases<IReadOnlyList<WorldRenderState.Cloud>> cloudLeases = new(new AssetPreloader(assets));
     private readonly AssetLeases<WorldRenderState.WorldAnimation> animationLeases = new(new AssetPreloader(assets));
+    private readonly AssetLeases<AssetSpriteKey> capitalBackdropLeases = new(new AssetPreloader(assets));
     private readonly WorldRenderComposer composer = new(definitions, scenario, assets);
     private readonly Lock locker = new();
     private readonly WorldRenderContentProvider worldContentProvider = new();
@@ -47,6 +48,7 @@ internal sealed partial class WorldScreenSnapshotWorker(
         stackLeases.Dispose();
         cloudLeases.Dispose();
         animationLeases.Dispose();
+        capitalBackdropLeases.Dispose();
     }
 
     public void Request(WorldRenderRequest request)
@@ -145,10 +147,14 @@ internal sealed partial class WorldScreenSnapshotWorker(
             diagnostics.AddHoverChange();
         }
 
+        WorldPlayer viewPlayer = request.State.Players[request.ViewPlayerId];
+        AssetSpriteKey capitalBackdropKey = CapitalBackgroundResolver.Resolve(assets, viewPlayer.Race, variant: 0, definitions.ModId);
+
         await mapObjectLeases.UpdateAsync(state.MapObjects, WorldAssetPreloadPlan.BuildObjects);
         await stackLeases.UpdateAsync(state.Stacks, WorldAssetPreloadPlan.BuildObjects);
         await cloudLeases.UpdateAsync(state.Clouds, WorldAssetPreloadPlan.BuildClouds);
         await animationLeases.UpdateAsync(state.Animation, WorldAssetPreloadPlan.BuildAnimation);
+        await capitalBackdropLeases.UpdateAsync(capitalBackdropKey, WorldAssetPreloadPlan.BuildCapitalBackdrop);
 
         WorldRenderContent worldContent = worldContentProvider.Get(state, assets);
 
