@@ -1439,8 +1439,8 @@ public sealed class VisualTests
         popup.CloseCommand.Execute(null);
 
         await SkipFramesAsync(5);
-        window.MouseDown(new Point(8, 8), MouseButton.Left);
-        window.MouseUp(new Point(8, 8), MouseButton.Left);
+        window.KeyPress(Key.Pause, RawInputModifiers.None, PhysicalKey.Pause, null);
+        window.KeyRelease(Key.Pause, RawInputModifiers.None, PhysicalKey.Pause, null);
 
         await CaptureAsync(window);
     }
@@ -1495,8 +1495,8 @@ public sealed class VisualTests
         popup.CloseCommand.Execute(null);
 
         await SkipFramesAsync(5);
-        window.MouseDown(new Point(8, 8), MouseButton.Left);
-        window.MouseUp(new Point(8, 8), MouseButton.Left);
+        window.KeyPress(Key.Pause, RawInputModifiers.None, PhysicalKey.Pause, null);
+        window.KeyRelease(Key.Pause, RawInputModifiers.None, PhysicalKey.Pause, null);
 
         await CaptureAsync(window);
     }
@@ -1525,8 +1525,8 @@ public sealed class VisualTests
         gameViewModel.OpenScreen(popup);
 
         await SkipFramesAsync(5);
-        window.MouseDown(new Point(8, 8), MouseButton.Left);
-        window.MouseUp(new Point(8, 8), MouseButton.Left);
+        window.KeyPress(Key.Pause, RawInputModifiers.None, PhysicalKey.Pause, null);
+        window.KeyRelease(Key.Pause, RawInputModifiers.None, PhysicalKey.Pause, null);
 
         await CaptureAsync(window);
     }

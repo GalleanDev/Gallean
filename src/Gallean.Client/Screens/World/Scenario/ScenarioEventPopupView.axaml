@@ -30,12 +30,13 @@
     <Style Selector="local|PointerTiltDecorator.event-portrait">
       <Setter Property="Grid.Row" Value="0" />
       <Setter Property="Grid.RowSpan" Value="2" />
-      <Setter Property="HorizontalAlignment" Value="Center" />
+      <Setter Property="Width" Value="342" />
       <Setter Property="VerticalAlignment" Value="Top" />
     </Style>
 
     <Style Selector="local|PointerTiltDecorator.event-portrait > ContentControl">
-      <Setter Property="Height" Value="310" />
+      <Setter Property="Height" Value="440" />
+      <Setter Property="HorizontalAlignment" Value="Center" />
       <Setter Property="RenderTransform" Value="translateY(0px)" />
       <Setter Property="Transitions">
         <Transitions>
@@ -59,97 +60,51 @@
     </Style>
 
     <Style Selector="local|PointerTiltDecorator.event-portrait.inactive > ContentControl">
-      <Setter Property="Height" Value="260" />
-      <Setter Property="RenderTransform" Value="translateY(50px)" />
+      <Setter Property="Height" Value="370" />
+      <Setter Property="RenderTransform" Value="translateY(70px)" />
     </Style>
 
-    <Style Selector="Panel.portrait-slot, Panel.portrait-spacer">
-      <Setter Property="Grid.Row" Value="1" />
-      <Setter Property="Transitions">
-        <Transitions>
-          <DoubleTransition Property="Width" Duration="0:0:0.28" Easing="CubicEaseOut" />
-        </Transitions>
-      </Setter>
-    </Style>
-
-    <Style Selector="Panel.portrait-slot">
-      <Setter Property="Width" Value="110" />
-    </Style>
-
-    <Style Selector="Panel.portrait-slot.occupied">
-      <Setter Property="Width" Value="250" />
-    </Style>
-
-    <Style Selector="Panel.portrait-spacer">
-      <Setter Property="Width" Value="140" />
-    </Style>
-
-    <Style Selector="Panel.portrait-spacer.occupied">
-      <Setter Property="Width" Value="0" />
-    </Style>
-
-    <Style Selector="local|OrnamentRule.dialog-divider">
-      <Setter Property="Margin" Value="0,10,0,14" />
+    <Style Selector="local|OrnamentDivider.dialog-divider">
+      <Setter Property="Width" Value="320" />
+      <Setter Property="Margin" Value="0,8,0,10" />
+      <Setter Property="HorizontalAlignment" Value="Center" />
       <Setter Property="IsVisible" Value="False" />
-      <Setter Property="Type" Value="Node" />
-      <Setter Property="Size" Value="4" />
-      <Setter Property="Stroke" Value="{StaticResource ScenarioDialogOrnamentBrush}" />
-      <Setter Property="Line" Value="{StaticResource ScenarioDialogDividerGradientBrush}" />
     </Style>
 
-    <Style Selector="ItemsControl.dialog-lines ContentPresenter:nth-last-child(1):not(:nth-child(1)) local|OrnamentRule.dialog-divider">
+    <Style Selector="ItemsControl.dialog-lines ContentPresenter:nth-last-child(1):not(:nth-child(1)) local|OrnamentDivider.dialog-divider">
       <Setter Property="IsVisible" Value="True" />
     </Style>
 
     <Style Selector="TextBlock.dialog-speaker">
-      <Setter Property="Foreground" Value="{StaticResource ScenarioDialogHistorySpeakerBrush}" />
+      <Setter Property="Foreground" Value="{StaticResource ParchmentMutedInkBrush}" />
+      <Setter Property="FontWeight" Value="Bold" />
     </Style>
 
     <Style Selector="TextBlock.dialog-text">
       <Setter Property="Margin" Value="20,0,0,0" />
-      <Setter Property="Foreground" Value="{StaticResource ScenarioDialogHistoryTextBrush}" />
+      <Setter Property="Foreground" Value="{StaticResource ParchmentMutedInkBrush}" />
       <Setter Property="local:AnimatedTextBlock.Reveal" Value="{x:Static local:AnimatedTextReveal.FadeWords}" />
-    </Style>
-
-    <Style Selector="TextBlock.dialog-text Run.character, TextBlock.dialog-text Run.faction">
-      <Setter Property="Foreground" Value="{StaticResource ScenarioDialogHistoryCharacterBrush}" />
-    </Style>
-
-    <Style Selector="TextBlock.dialog-text Run.place, TextBlock.dialog-text Run.item">
-      <Setter Property="Foreground" Value="{StaticResource ScenarioDialogHistoryObjectBrush}" />
     </Style>
 
     <Style Selector="TextBlock.dialog-emote">
       <Setter Property="Margin" Value="20,4,0,8" />
       <Setter Property="FontStyle" Value="Italic" />
-      <Setter Property="Foreground" Value="{StaticResource ScenarioDialogHistorySpeakerBrush}" />
+      <Setter Property="Foreground" Value="{StaticResource ParchmentMutedInkBrush}" />
     </Style>
 
     <Style Selector="ItemsControl.dialog-lines ContentPresenter:nth-last-child(1) TextBlock.dialog-speaker">
-      <Setter Property="Foreground" Value="{StaticResource ScenarioDialogSpeakerBrush}" />
+      <Setter Property="Foreground" Value="{StaticResource ParchmentPrimaryStatBrush}" />
       <Setter Property="FontSize" Value="{StaticResource FontSizeMd}" />
     </Style>
 
     <Style Selector="ItemsControl.dialog-lines ContentPresenter:nth-last-child(1) TextBlock.dialog-text">
-      <Setter Property="Foreground" Value="{StaticResource ScenarioDialogTextBrush}" />
+      <Setter Property="Foreground" Value="{StaticResource ParchmentInkBrush}" />
       <Setter Property="FontSize" Value="{StaticResource FontSizeXl}" />
-    </Style>
-
-    <Style Selector="ItemsControl.dialog-lines ContentPresenter:nth-last-child(1) TextBlock.dialog-text Run.character, ItemsControl.dialog-lines ContentPresenter:nth-last-child(1) TextBlock.dialog-text Run.faction">
-      <Setter Property="Foreground" Value="{StaticResource ScenarioTextCharacterBrush}" />
-    </Style>
-
-    <Style Selector="ItemsControl.dialog-lines ContentPresenter:nth-last-child(1) TextBlock.dialog-text Run.place, ItemsControl.dialog-lines ContentPresenter:nth-last-child(1) TextBlock.dialog-text Run.item">
-      <Setter Property="Foreground" Value="{StaticResource ScenarioTextObjectBrush}" />
-    </Style>
-
-    <Style Selector="ItemsControl.dialog-lines ContentPresenter:nth-last-child(1) TextBlock.dialog-emote">
-      <Setter Property="Foreground" Value="{StaticResource ScenarioDialogHistoryTextBrush}" />
     </Style>
 
     <Style Selector="StackPanel.dialog-line">
       <Setter Property="Margin" Value="0,4" />
-      <Setter Property="Opacity" Value="0.35" />
+      <Setter Property="Opacity" Value="0.6" />
       <Setter Property="Transitions">
         <Transitions>
           <DoubleTransition Property="Opacity" Duration="0:0:0.4" Easing="SineEaseOut" />
@@ -163,6 +118,10 @@
 
     <Style Selector="StackPanel.dialog-line.narration">
       <Setter Property="Margin" Value="0,4,0,28" />
+    </Style>
+
+    <Style Selector="ItemsControl.dialog-lines ContentPresenter:nth-child(1):nth-last-child(1) StackPanel.short-narration">
+      <Setter Property="Margin" Value="0,4,0,84" />
     </Style>
 
     <Style Selector="StackPanel.narration > TextBlock">
@@ -180,96 +139,81 @@
   </UserControl.Styles>
 
   <Panel Background="Transparent" PointerPressed="OnPointerPressed">
-    <Grid HorizontalAlignment="Center" VerticalAlignment="Bottom" RowDefinitions="90,Auto" ColumnDefinitions="Auto,Auto,Auto,Auto,Auto">
+    <Grid HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,20" RowDefinitions="168,Auto" ColumnDefinitions="247,Auto,247">
 
-      <Border Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="3" Background="{StaticResource ScenarioDialogBandGradientBrush}" />
+      <Panel Grid.Row="1" Grid.Column="1" Classes="cached">
+        <local:ParchmentDecorator Classes="vines" Padding="64,24,64,62">
+          <Grid Width="600" Height="260" RowDefinitions="*,Auto">
 
-      <local:OrnamentRule Grid.Row="1"
-                          Grid.Column="1"
-                          Grid.ColumnSpan="3"
-                          Type="Center"
-                          Size="4"
-                          Margin="40,-12,40,0"
-                          VerticalAlignment="Top"
-                          IsHitTestVisible="False"
-                          Stroke="{StaticResource ScenarioDialogOrnamentBrush}"
-                          Line="{StaticResource ScenarioDialogRuleGradientBrush}">
-        <local:OrnamentRule.Effect>
-          <DropShadowEffect OffsetX="0" OffsetY="0" BlurRadius="10" Opacity="0.43" Color="{DynamicResource AccentColor}" />
-        </local:OrnamentRule.Effect>
-      </local:OrnamentRule>
+            <ScrollViewer x:Name="MessagesScroll"
+                          Grid.Row="0"
+                          HorizontalScrollBarVisibility="Disabled"
+                          VerticalScrollBarVisibility="Auto"
+                          ScrollChanged="OnMessagesScrollChanged">
+              <ScrollViewer.OpacityMask>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="0,28">
+                  <GradientStop Offset="0" Color="Transparent" />
+                  <GradientStop Offset="1" Color="Black" />
+                </LinearGradientBrush>
+              </ScrollViewer.OpacityMask>
+              <ItemsControl x:Name="MessageLines" Classes="dialog-lines" ItemsSource="{Binding Messages}" VerticalAlignment="Bottom" Margin="0,0,12,0" ClipToBounds="False">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="local:ScenarioEventPopupMessageViewModel">
+                    <StackPanel Classes="dialog-line"
+                                Spacing="2"
+                                Classes.narration="{Binding IsNarration}"
+                                Classes.short-narration="{Binding IsShortNarration}">
+                      <local:OrnamentDivider Classes="dialog-divider" />
+                      <local:AnimatedTextBlock Classes="caption dialog-speaker"
+                                               Text="{Binding Message.PortraitName}"
+                                               IsVisible="{Binding Message.PortraitName, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                                               Reveal="{x:Static local:AnimatedTextReveal.FadeWords}"
+                                               GlowColor="{x:Static local:Theme+Parchment+ScenarioDialog.GlowColor}"
+                                               SmokeColor="{x:Static local:Theme+Parchment+ScenarioDialog.SmokeColor}" />
+                      <local:AnimatedTextBlock Classes="prose dialog-emote"
+                                               Text="{Binding Message.Emote}"
+                                               IsVisible="{Binding Message.Emote, Converter={x:Static ObjectConverters.IsNotNull}}"
+                                               Reveal="{x:Static local:AnimatedTextReveal.FadeWords}"
+                                               RevealDelay="0:0:0.1"
+                                               GlowColor="{x:Static local:Theme+Parchment+ScenarioDialog.GlowColor}"
+                                               SmokeColor="{x:Static local:Theme+Parchment+ScenarioDialog.SmokeColor}" />
+                      <local:AnimatedTextBlock Classes="prose dialog-text"
+                                               local:ScenarioText.Spans="{Binding Message.Spans}"
+                                               RevealDelay="0:0:0.1"
+                                               GlowColor="{x:Static local:Theme+Parchment+ScenarioDialog.GlowColor}"
+                                               SmokeColor="{x:Static local:Theme+Parchment+ScenarioDialog.SmokeColor}" />
+                    </StackPanel>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </ScrollViewer>
 
-      <Panel Grid.Column="0" Classes="portrait-spacer" Classes.occupied="{Binding LeftPortrait.PortraitKey, Converter={x:Static ObjectConverters.IsNotNull}}" />
-      <Panel Grid.Column="1" Classes="portrait-slot" Classes.occupied="{Binding LeftPortrait.PortraitKey, Converter={x:Static ObjectConverters.IsNotNull}}" />
+            <Button Grid.Row="1"
+                    Content="{local:Text 'Continue'}"
+                    Classes="pill"
+                    Command="{Binding CloseCommand}"
+                    HorizontalAlignment="Right"
+                    Margin="0,12,0,0"
+                    MinWidth="180" />
 
-      <Grid Grid.Row="1" Grid.Column="2" Width="600" Height="270" Margin="0,32,0,24" RowDefinitions="*,Auto">
+          </Grid>
+        </local:ParchmentDecorator>
+      </Panel>
 
-        <ScrollViewer x:Name="MessagesScroll"
-                      Grid.Row="0"
-                      HorizontalScrollBarVisibility="Disabled"
-                      VerticalScrollBarVisibility="Auto"
-                      ScrollChanged="OnMessagesScrollChanged">
-          <ScrollViewer.OpacityMask>
-            <LinearGradientBrush StartPoint="0,0" EndPoint="0,28">
-              <GradientStop Offset="0" Color="Transparent" />
-              <GradientStop Offset="1" Color="Black" />
-            </LinearGradientBrush>
-          </ScrollViewer.OpacityMask>
-          <ItemsControl x:Name="MessageLines" Classes="dialog-lines" ItemsSource="{Binding Messages}" VerticalAlignment="Bottom" Margin="0,0,12,0" ClipToBounds="False">
-            <ItemsControl.ItemTemplate>
-              <DataTemplate x:DataType="local:ScenarioEventPopupMessageViewModel">
-                <StackPanel Classes="dialog-line"
-                            Spacing="2"
-                            Classes.narration="{Binding IsNarration}"
-                            Classes.short-narration="{Binding IsShortNarration}">
-                  <local:OrnamentRule Classes="dialog-divider" />
-                  <local:AnimatedTextBlock Classes="caption dialog-speaker"
-                                           Text="{Binding Message.PortraitName}"
-                                           IsVisible="{Binding Message.PortraitName, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
-                                           Reveal="{x:Static local:AnimatedTextReveal.FadeWords}"
-                                           GlowColor="{x:Static local:Theme+ScenarioDialog.OrnamentGlowColor}"
-                                           SmokeColor="{x:Static local:Theme+ScenarioDialog.HistorySpeakerColor}" />
-                  <local:AnimatedTextBlock Classes="prose dialog-emote"
-                                           Text="{Binding Message.Emote}"
-                                           IsVisible="{Binding Message.Emote, Converter={x:Static ObjectConverters.IsNotNull}}"
-                                           Reveal="{x:Static local:AnimatedTextReveal.FadeWords}"
-                                           RevealDelay="0:0:0.1"
-                                           GlowColor="{x:Static local:Theme+ScenarioDialog.OrnamentGlowColor}"
-                                           SmokeColor="{x:Static local:Theme+ScenarioDialog.HistorySpeakerColor}" />
-                  <local:AnimatedTextBlock Classes="prose dialog-text"
-                                           local:ScenarioText.Spans="{Binding Message.Spans}"
-                                           RevealDelay="0:0:0.1"
-                                           GlowColor="{x:Static local:Theme+ScenarioDialog.OrnamentGlowColor}"
-                                           SmokeColor="{x:Static local:Theme+ScenarioDialog.SmokeColor}" />
-                </StackPanel>
-              </DataTemplate>
-            </ItemsControl.ItemTemplate>
-          </ItemsControl>
-        </ScrollViewer>
-
-        <Button Grid.Row="1"
-                Content="{local:Text 'Continue'}"
-                Classes="pill"
-                Command="{Binding CloseCommand}"
-                HorizontalAlignment="Right"
-                Margin="0,12,0,0"
-                MinWidth="180" />
-
-      </Grid>
-
-      <Panel Grid.Column="3" Classes="portrait-slot" Classes.occupied="{Binding RightPortrait.PortraitKey, Converter={x:Static ObjectConverters.IsNotNull}}" />
-      <Panel Grid.Column="4" Classes="portrait-spacer" Classes.occupied="{Binding RightPortrait.PortraitKey, Converter={x:Static ObjectConverters.IsNotNull}}" />
-
-      <local:PointerTiltDecorator Grid.Column="1"
+      <local:PointerTiltDecorator Grid.Column="0"
+                                  Grid.ColumnSpan="2"
                                   Classes="event-portrait"
                                   Classes.inactive="{Binding !LeftPortrait.IsActive}"
+                                  HorizontalAlignment="Left"
                                   IsVisible="{Binding LeftPortrait.PortraitKey, Converter={x:Static ObjectConverters.IsNotNull}}">
         <ContentControl Content="{Binding LeftPortrait.PortraitKey}" />
       </local:PointerTiltDecorator>
 
-      <local:PointerTiltDecorator Grid.Column="3"
+      <local:PointerTiltDecorator Grid.Column="1"
+                                  Grid.ColumnSpan="2"
                                   Classes="event-portrait"
                                   Classes.inactive="{Binding !RightPortrait.IsActive}"
+                                  HorizontalAlignment="Right"
                                   local:PortraitScope.IsFacingLeft="True"
                                   IsVisible="{Binding RightPortrait.PortraitKey, Converter={x:Static ObjectConverters.IsNotNull}}">
         <ContentControl Content="{Binding RightPortrait.PortraitKey}" />

@@ -56,21 +56,6 @@
     <GradientStop Offset="1" Color="{x:Static local:Theme+Modal.AccentBodyBottomColor}" />
   </LinearGradientBrush>
 
-  <SolidColorBrush x:Key="ScenarioDialogBandBrush" Color="{x:Static local:Theme+ScenarioDialog.BandColor}" />
-  <SolidColorBrush x:Key="ScenarioDialogBandFadeBrush" Color="{x:Static local:Theme+ScenarioDialog.BandFadeColor}" />
-  <SolidColorBrush x:Key="ScenarioDialogRuleBrush" Color="{DynamicResource AccentDarkColor}" />
-  <SolidColorBrush x:Key="ScenarioDialogRuleFadeBrush" Color="{DynamicResource AccentDarkFadeColor}" />
-  <SolidColorBrush x:Key="ScenarioDialogOrnamentBrush" Color="{DynamicResource AccentColor}" />
-  <SolidColorBrush x:Key="ScenarioDialogOrnamentGlowBrush" Color="{x:Static local:Theme+ScenarioDialog.OrnamentGlowColor}" />
-  <SolidColorBrush x:Key="ScenarioDialogDividerBrush" Color="{DynamicResource AccentDarkColor}" Opacity="0.67" />
-  <SolidColorBrush x:Key="ScenarioDialogDividerFadeBrush" Color="{DynamicResource AccentDarkFadeColor}" />
-  <SolidColorBrush x:Key="ScenarioDialogSpeakerBrush" Color="{x:Static local:Theme+ScenarioDialog.SpeakerColor}" />
-  <SolidColorBrush x:Key="ScenarioDialogTextBrush" Color="{x:Static local:Theme+ScenarioDialog.TextColor}" />
-  <SolidColorBrush x:Key="ScenarioDialogHistorySpeakerBrush" Color="{x:Static local:Theme+ScenarioDialog.HistorySpeakerColor}" />
-  <SolidColorBrush x:Key="ScenarioDialogHistoryTextBrush" Color="{x:Static local:Theme+ScenarioDialog.HistoryTextColor}" />
-  <SolidColorBrush x:Key="ScenarioDialogHistoryCharacterBrush" Color="{x:Static local:Theme+ScenarioDialog.HistoryCharacterColor}" />
-  <SolidColorBrush x:Key="ScenarioDialogHistoryObjectBrush" Color="{x:Static local:Theme+ScenarioDialog.HistoryObjectColor}" />
-  <SolidColorBrush x:Key="ScenarioDialogSmokeBrush" Color="{x:Static local:Theme+ScenarioDialog.SmokeColor}" />
   <SolidColorBrush x:Key="ScenarioTextCharacterBrush" Color="{x:Static local:Theme+ScenarioText.CharacterColor}" />
   <SolidColorBrush x:Key="ScenarioTextObjectBrush" Color="{x:Static local:Theme+ScenarioText.ObjectColor}" />
   <SolidColorBrush x:Key="GameTextRedBrush" Color="{x:Static local:Theme+GameText.RedColor}" />
@@ -80,24 +65,6 @@
   <SolidColorBrush x:Key="GameTextTealBrush" Color="{x:Static local:Theme+GameText.TealColor}" />
   <SolidColorBrush x:Key="GameTextBlueBrush" Color="{x:Static local:Theme+GameText.BlueColor}" />
   <SolidColorBrush x:Key="GameTextPurpleBrush" Color="{x:Static local:Theme+GameText.PurpleColor}" />
-  <LinearGradientBrush x:Key="ScenarioDialogBandGradientBrush" StartPoint="0%,50%" EndPoint="100%,50%">
-    <GradientStop Offset="0" Color="{x:Static local:Theme+ScenarioDialog.BandFadeColor}" />
-    <GradientStop Offset="0.14" Color="{x:Static local:Theme+ScenarioDialog.BandColor}" />
-    <GradientStop Offset="0.86" Color="{x:Static local:Theme+ScenarioDialog.BandColor}" />
-    <GradientStop Offset="1" Color="{x:Static local:Theme+ScenarioDialog.BandFadeColor}" />
-  </LinearGradientBrush>
-  <LinearGradientBrush x:Key="ScenarioDialogRuleGradientBrush" StartPoint="0%,50%" EndPoint="100%,50%">
-    <GradientStop Offset="0" Color="{DynamicResource AccentDarkFadeColor}" />
-    <GradientStop Offset="0.2" Color="{DynamicResource AccentDarkColor}" />
-    <GradientStop Offset="0.8" Color="{DynamicResource AccentDarkColor}" />
-    <GradientStop Offset="1" Color="{DynamicResource AccentDarkFadeColor}" />
-  </LinearGradientBrush>
-  <LinearGradientBrush x:Key="ScenarioDialogDividerGradientBrush" StartPoint="0%,50%" EndPoint="100%,50%" Opacity="0.67">
-    <GradientStop Offset="0" Color="{DynamicResource AccentDarkFadeColor}" />
-    <GradientStop Offset="0.25" Color="{DynamicResource AccentDarkColor}" />
-    <GradientStop Offset="0.75" Color="{DynamicResource AccentDarkColor}" />
-    <GradientStop Offset="1" Color="{DynamicResource AccentDarkFadeColor}" />
-  </LinearGradientBrush>
 
   <SolidColorBrush x:Key="LoadingBackdropBrush" Color="{x:Static local:Theme+Loading.BackdropColor}" />
 
@@ -217,6 +184,8 @@
   <SolidColorBrush x:Key="ParchmentSealShadowBrush" Color="{x:Static local:Theme+Parchment+Seal.ShadowColor}" />
   <SolidColorBrush x:Key="ParchmentScenarioTextCharacterBrush" Color="{x:Static local:Theme+Parchment+ScenarioText.CharacterColor}" />
   <SolidColorBrush x:Key="ParchmentScenarioTextObjectBrush" Color="{x:Static local:Theme+Parchment+ScenarioText.ObjectColor}" />
+  <SolidColorBrush x:Key="ParchmentScenarioDialogGlowBrush" Color="{x:Static local:Theme+Parchment+ScenarioDialog.GlowColor}" />
+  <SolidColorBrush x:Key="ParchmentScenarioDialogSmokeBrush" Color="{x:Static local:Theme+Parchment+ScenarioDialog.SmokeColor}" />
   <SolidColorBrush x:Key="ParchmentPillOuterShadowBrush" Color="{x:Static local:Theme+Parchment+Pill.OuterShadowColor}" />
   <SolidColorBrush x:Key="ParchmentPillInnerShadowBrush" Color="{x:Static local:Theme+Parchment+Pill.InnerShadowColor}" />
   <SolidColorBrush x:Key="ParchmentPillFocusGlowBrush" Color="{x:Static local:Theme+Parchment+Pill.FocusGlowColor}" />

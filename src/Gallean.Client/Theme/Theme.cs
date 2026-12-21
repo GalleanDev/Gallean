@@ -132,6 +132,12 @@ internal static class Theme
             public static Color SuccessDisabledFaceBottomColor { get; } = Color.FromRgb(34, 41, 29);
         }
 
+        public static class ScenarioDialog
+        {
+            public static Color GlowColor { get; } = Color.FromArgb(150, 190, 112, 45);
+            public static Color SmokeColor { get; } = Color.FromArgb(150, 58, 34, 14);
+        }
+
         public static class PermanentModifier
         {
             public static class Common
@@ -179,20 +185,6 @@ internal static class Theme
     public static class Pager
     {
         public static Color BandColor { get; } = Color.FromArgb(150, 12, 10, 10);
-    }
-
-    public static class ScenarioDialog
-    {
-        public static Color BandColor { get; } = Color.FromArgb(232, 14, 13, 17);
-        public static Color BandFadeColor { get; } = Color.FromArgb(0, 14, 13, 17);
-        public static Color OrnamentGlowColor { get; } = Color.FromArgb(110, 243, 217, 147);
-        public static Color SpeakerColor { get; } = Color.FromRgb(228, 182, 102);
-        public static Color TextColor { get; } = Color.FromRgb(240, 230, 210);
-        public static Color HistorySpeakerColor { get; } = Color.FromRgb(152, 141, 122);
-        public static Color HistoryTextColor { get; } = Color.FromRgb(196, 186, 166);
-        public static Color HistoryCharacterColor { get; } = Color.FromRgb(190, 164, 118);
-        public static Color HistoryObjectColor { get; } = Color.FromRgb(132, 164, 160);
-        public static Color SmokeColor { get; } = Color.FromArgb(160, 200, 196, 206);
     }
 
     public static class ScenarioText
