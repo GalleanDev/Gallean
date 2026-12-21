@@ -7,6 +7,7 @@
   <UserControl.KeyBindings>
     <KeyBinding Gesture="H" Command="{Binding HealCommand}" />
     <KeyBinding Gesture="R" Command="{Binding ResurrectCommand}" />
+    <KeyBinding Gesture="Delete" Command="{Binding DismissCommand}" />
     <KeyBinding Gesture="C" Command="{Binding Screen.CloseCommand}" />
   </UserControl.KeyBindings>
 
@@ -273,12 +274,14 @@
                 </Grid>
               </Button>
             </local:HotkeyHint>
-            <Button Classes="pill action" local:PlateChrome.TextureSeed="5" Command="{Binding DismissCommand}">
-              <Grid ColumnDefinitions="Auto,*">
-                <local:IconVisual Grid.Column="0" Moniker="Delete" Foreground="{Binding $parent[Button].Foreground}" />
-                <TextBlock Grid.Column="1" Text="{local:Text 'Dismiss unit'}" />
-              </Grid>
-            </Button>
+            <local:HotkeyHint Classes="side" Text="{local:Text 'Del'}">
+              <Button Classes="pill action" local:PlateChrome.TextureSeed="5" Command="{Binding DismissCommand}">
+                <Grid ColumnDefinitions="Auto,*">
+                  <local:IconVisual Grid.Column="0" Moniker="Delete" Foreground="{Binding $parent[Button].Foreground}" />
+                  <TextBlock Grid.Column="1" Text="{local:Text 'Dismiss unit'}" />
+                </Grid>
+              </Button>
+            </local:HotkeyHint>
             <Button Classes="pill action" local:PlateChrome.TextureSeed="6" Command="{Binding LockTypeCommand}">
               <Grid ColumnDefinitions="Auto,*">
                 <local:IconVisual Grid.Column="0" Moniker="Locked" Foreground="{Binding $parent[Button].Foreground}" />
