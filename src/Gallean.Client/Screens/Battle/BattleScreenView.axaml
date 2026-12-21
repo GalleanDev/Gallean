@@ -228,7 +228,11 @@
       <local:BattleUnitPanelRevealDecorator HorizontalAlignment="Left"
                                             VerticalAlignment="Bottom"
                                             IsVisible="{Binding LeftUnit, Converter={x:Static ObjectConverters.IsNotNull}}">
-        <Panel Classes="iron-panel mirrored">
+        <Panel Classes="iron-panel mirrored"
+               Classes.undead="{Binding LeftUnit.Race, Converter={x:Static local:EnumEqualsConverter.Instance}, ConverterParameter={x:Static contracts:WorldRace.Undead}}"
+               Classes.heretic="{Binding LeftUnit.Race, Converter={x:Static local:EnumEqualsConverter.Instance}, ConverterParameter={x:Static contracts:WorldRace.Heretic}}"
+               Classes.dwarf="{Binding LeftUnit.Race, Converter={x:Static local:EnumEqualsConverter.Instance}, ConverterParameter={x:Static contracts:WorldRace.Dwarf}}"
+               Classes.elf="{Binding LeftUnit.Race, Converter={x:Static local:EnumEqualsConverter.Instance}, ConverterParameter={x:Static contracts:WorldRace.Elf}}">
           <Canvas>
             <Panel Classes="battle-unit-face" Canvas.Left="33.22" Canvas.Top="49.24">
               <Ellipse Classes="backdrop" />
@@ -300,7 +304,12 @@
       <local:BattleUnitPanelRevealDecorator HorizontalAlignment="Right"
                                             VerticalAlignment="Bottom"
                                             IsVisible="{Binding RightUnit, Converter={x:Static ObjectConverters.IsNotNull}}">
-        <Panel Classes="iron-panel" local:PortraitScope.IsFacingLeft="True">
+        <Panel Classes="iron-panel"
+               local:PortraitScope.IsFacingLeft="True"
+               Classes.undead="{Binding RightUnit.Race, Converter={x:Static local:EnumEqualsConverter.Instance}, ConverterParameter={x:Static contracts:WorldRace.Undead}}"
+               Classes.heretic="{Binding RightUnit.Race, Converter={x:Static local:EnumEqualsConverter.Instance}, ConverterParameter={x:Static contracts:WorldRace.Heretic}}"
+               Classes.dwarf="{Binding RightUnit.Race, Converter={x:Static local:EnumEqualsConverter.Instance}, ConverterParameter={x:Static contracts:WorldRace.Dwarf}}"
+               Classes.elf="{Binding RightUnit.Race, Converter={x:Static local:EnumEqualsConverter.Instance}, ConverterParameter={x:Static contracts:WorldRace.Elf}}">
           <Canvas>
             <Panel Classes="battle-unit-face" Canvas.Right="33.22" Canvas.Top="49.24">
               <Ellipse Classes="backdrop" />

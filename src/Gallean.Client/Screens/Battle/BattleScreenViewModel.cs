@@ -1374,6 +1374,7 @@ internal sealed partial class BattleScreenViewModel : AbstractGameScreenViewMode
     private BattleUnitCardViewModel BuildUnitCard(BattleUnit unit)
     {
         UnitStats stats = GameModel.Stats.GetBattleUnitStats(State, unit.Id);
+        UnitDefinition definition = GameModel.Definitions.GetUnit(unit.DefinitionId);
         IReadOnlyList<UnitModifierViewModel> modifiers = UnitModifierViewModel.CreateAll(unit, GameModel.Definitions, GameModel.Texts);
 
         return new BattleUnitCardViewModel(
@@ -1381,6 +1382,7 @@ internal sealed partial class BattleScreenViewModel : AbstractGameScreenViewMode
             unit.Side,
             new AssetSpriteKey.UnitPortrait(unit.DefinitionId) { ModId = GameModel.ModId },
             FormatUnitName(unit.Id),
+            definition.Race,
             unit.Level,
             unit.Hitpoints,
             stats.MaxHitpoints,

@@ -5,6 +5,7 @@ internal sealed record BattleUnitCardViewModel(
     BattleSide Side,
     AssetSpriteKey.UnitPortrait IconKey,
     string Name,
+    WorldRace Race,
     int Level,
     int Hitpoints,
     int MaxHitpoints,
