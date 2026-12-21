@@ -1147,6 +1147,9 @@
     <Setter Property="CornerRadius" Value="{StaticResource RadiusLg}" />
     <Setter Property="BoxShadow" Value="{x:Static local:Theme+Keycap.Shadow}" />
   </Style>
+  <Style Selector="StackPanel[Orientation=Horizontal] > Border.keycap">
+    <Setter Property="Margin" Value="0,2,0,-2" />
+  </Style>
   <Style Selector="Border.keycap TextBlock">
     <Setter Property="Foreground" Value="{StaticResource KeycapTextBrush}" />
     <Setter Property="FontFamily" Value="{StaticResource FontFamilySans}" />
