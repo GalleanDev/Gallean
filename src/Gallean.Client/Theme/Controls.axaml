@@ -1373,6 +1373,13 @@
     <Setter Property="Outline" Value="{StaticResource PillOutlineBrush}" />
   </Style>
 
+  <Style Selector="local|TextureFrameVisual.iron-frame">
+    <Setter Property="Margin" Value="-8" />
+    <Setter Property="IsHitTestVisible" Value="False" />
+    <Setter Property="Texture" Value="avares://Gallean.Client/Theme/Assets/IronFrame.webp" />
+    <Setter Property="FrameThickness" Value="52" />
+  </Style>
+
   <Style Selector="ContentControl.ornament-panel">
     <Setter Property="Padding" Value="16,10" />
     <Setter Property="Background" Value="{StaticResource PanelBodyGradientBrush}" />

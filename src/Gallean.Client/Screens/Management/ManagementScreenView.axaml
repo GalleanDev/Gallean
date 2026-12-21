@@ -13,12 +13,12 @@
       <Setter Property="Background" Value="{StaticResource WindowTranslucentBackgroundBrush}" />
     </Style>
     <Style Selector="Border.backdrop > Grid">
-      <Setter Property="MaxWidth" Value="1004" />
-      <Setter Property="MaxHeight" Value="880" />
+      <Setter Property="MaxWidth" Value="1036" />
+      <Setter Property="MaxHeight" Value="912" />
       <Setter Property="Margin" Value="24" />
     </Style>
     <Style Selector="Border.backdrop.has-sidebar > Grid">
-      <Setter Property="MaxWidth" Value="1328" />
+      <Setter Property="MaxWidth" Value="1360" />
       <Setter Property="Margin" Value="94,24" />
     </Style>
     <Style Selector="Border.backdrop.fills-window > Grid">
@@ -26,8 +26,12 @@
       <Setter Property="MaxHeight" Value="Infinity" />
       <Setter Property="Margin" Value="0" />
     </Style>
+    <Style Selector="Border.backdrop > Grid > Panel > Border">
+      <Setter Property="Margin" Value="19" />
+      <Setter Property="Background" Value="{StaticResource PanelBodyGradientBrush}" />
+    </Style>
     <Style Selector="Border.backdrop > Grid > Panel > Grid">
-      <Setter Property="Margin" Value="4" />
+      <Setter Property="Margin" Value="20" />
     </Style>
     <Style Selector="Border.backdrop.fills-window > Grid > Panel > Grid">
       <Setter Property="Margin" Value="0" />
@@ -116,7 +120,7 @@
         </ContentControl>
 
         <Panel Grid.Column="1">
-          <local:PlateChrome Classes="panel" Fill="{StaticResource PanelBodyGradientBrush}" IsVisible="{Binding !Tab.FillsWindow}" />
+          <Border IsVisible="{Binding !Tab.FillsWindow}" />
 
           <Grid RowDefinitions="Auto,*">
             <Panel Grid.Row="1" Classes="cached" ClipToBounds="True">
@@ -159,6 +163,8 @@
               </Grid>
             </Grid>
           </Grid>
+
+          <local:TextureFrameVisual Classes="iron-frame" IsVisible="{Binding !Tab.FillsWindow}" />
         </Panel>
       </Grid>
     </Border>
