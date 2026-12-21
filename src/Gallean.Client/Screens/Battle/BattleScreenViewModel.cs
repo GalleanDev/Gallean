@@ -297,6 +297,11 @@ internal sealed partial class BattleScreenViewModel : AbstractGameScreenViewMode
 
     public void Hover(BattleGridTile? tile)
     {
+        if (inspectedUnitId is not null)
+        {
+            return;
+        }
+
         hoveredTile = tile;
 
         UpdateCursorType();
