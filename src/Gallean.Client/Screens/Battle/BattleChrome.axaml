@@ -106,15 +106,15 @@
   </Style>
 
   <Style Selector="Panel.battle-unit-face">
-    <Setter Property="Width" Value="126.14" />
-    <Setter Property="Height" Value="126.14" />
+    <Setter Property="Width" Value="145.06" />
+    <Setter Property="Height" Value="145.06" />
     <Setter Property="IsHitTestVisible" Value="False" />
   </Style>
   <Style Selector="Panel.battle-unit-face Ellipse.backdrop">
     <Setter Property="Fill" Value="{StaticResource BattleUnitPanelBackdropBrush}" />
   </Style>
   <Style Selector="Border.battle-unit-portrait">
-    <Setter Property="CornerRadius" Value="63.07" />
+    <Setter Property="CornerRadius" Value="72.53" />
     <Setter Property="ClipToBounds" Value="True" />
   </Style>
   <Style Selector="Border.battle-unit-portrait local|SpriteVisual">
@@ -125,15 +125,15 @@
   </Style>
 
   <Style Selector="local|OutlinedTextBlock.battle-unit-name">
-    <Setter Property="Width" Value="126.14" />
-    <Setter Property="Margin" Value="0,86.5,0,0" />
-    <Setter Property="Padding" Value="14.84,0" />
+    <Setter Property="Width" Value="145.06" />
+    <Setter Property="Margin" Value="0,99.47,0,0" />
+    <Setter Property="Padding" Value="17.07,0" />
     <Setter Property="IsHitTestVisible" Value="False" />
     <Setter Property="TextAlignment" Value="Center" />
     <Setter Property="TextWrapping" Value="Wrap" />
     <Setter Property="Foreground" Value="{StaticResource BattleUnitPanelTextBrush}" />
     <Setter Property="FontFamily" Value="{StaticResource FontFamilySerif}" />
-    <Setter Property="FontSize" Value="14.84" />
+    <Setter Property="FontSize" Value="17.07" />
     <Setter Property="FontWeight" Value="Bold" />
     <Setter Property="Outline" Value="{StaticResource BattleUnitPanelTextShadowBrush}" />
     <Setter Property="OutlineThickness" Value="1" />
@@ -151,47 +151,47 @@
     <Setter Property="ToolTip.ShowOnDisabled" Value="True" />
   </Style>
   <Style Selector="Button.battle-slot">
-    <Setter Property="Width" Value="52.37" />
-    <Setter Property="Height" Value="52.37" />
+    <Setter Property="Width" Value="60.23" />
+    <Setter Property="Height" Value="60.23" />
   </Style>
   <Style Selector="Panel.iron-panel StackPanel.slots">
-    <Setter Property="Margin" Value="63.22,94.56,0,0" />
-    <Setter Property="Spacing" Value="0.6" />
+    <Setter Property="Margin" Value="72.7,108.74,0,0" />
+    <Setter Property="Spacing" Value="0.69" />
   </Style>
   <Style Selector="Panel.iron-panel.mirrored StackPanel.slots">
-    <Setter Property="Margin" Value="214.41,94.56,0,0" />
+    <Setter Property="Margin" Value="246.57,108.74,0,0" />
   </Style>
   <Style Selector="Panel.iron-panel > Canvas.slots">
-    <Setter Property="Width" Value="225.82" />
-    <Setter Property="Height" Value="60.2" />
-    <Setter Property="Margin" Value="55.96,94.56,0,0" />
+    <Setter Property="Width" Value="259.69" />
+    <Setter Property="Height" Value="69.23" />
+    <Setter Property="Margin" Value="64.35,108.74,0,0" />
     <Setter Property="HorizontalAlignment" Value="Left" />
     <Setter Property="VerticalAlignment" Value="Top" />
     <Setter Property="ClipToBounds" Value="True" />
     <Setter Property="IsHitTestVisible" Value="False" />
   </Style>
   <Style Selector="Panel.iron-panel.mirrored > Canvas.slots">
-    <Setter Property="Margin" Value="207.15,94.56,0,0" />
+    <Setter Property="Margin" Value="238.22,108.74,0,0" />
   </Style>
   <Style Selector="Panel.iron-panel > Canvas.slots > Border.backdrop">
-    <Setter Property="Canvas.Top" Value="2.17" />
-    <Setter Property="Width" Value="225.82" />
-    <Setter Property="Height" Value="52.9" />
-    <Setter Property="CornerRadius" Value="3" />
+    <Setter Property="Canvas.Top" Value="2.5" />
+    <Setter Property="Width" Value="259.69" />
+    <Setter Property="Height" Value="60.83" />
+    <Setter Property="CornerRadius" Value="3.45" />
     <Setter Property="Background" Value="{StaticResource BattleUnitPanelBackdropBrush}" />
   </Style>
   <Style Selector="Panel.iron-panel > Canvas.slots > Panel.iron-socket-row">
-    <Setter Property="Canvas.Left" Value="-12.31" />
+    <Setter Property="Canvas.Left" Value="-14.16" />
   </Style>
   <Style Selector="Panel.iron-panel > Canvas.slots > Panel.iron-socket-row > LayoutTransformControl">
-    <Setter Property="LayoutTransform" Value="rotate(90deg) scale(0.86)" />
+    <Setter Property="LayoutTransform" Value="rotate(90deg) scale(0.989)" />
   </Style>
   <Style Selector="Panel.iron-panel > Canvas.slots > Panel.iron-socket-row > LayoutTransformControl > DockPanel">
     <Setter Property="Height" Value="291.2" />
   </Style>
   <Style Selector="Button.battle-plate">
-    <Setter Property="Width" Value="54.44" />
-    <Setter Property="Height" Value="25.15" />
+    <Setter Property="Width" Value="62.61" />
+    <Setter Property="Height" Value="28.92" />
     <Setter Property="ClipToBounds" Value="False" />
     <Setter Property="Template">
       <ControlTemplate>
@@ -204,8 +204,8 @@
     </Setter>
   </Style>
   <Style Selector="Button.battle-plate /template/ Border">
-    <Setter Property="Margin" Value="2.12" />
-    <Setter Property="CornerRadius" Value="2.54" />
+    <Setter Property="Margin" Value="2.44" />
+    <Setter Property="CornerRadius" Value="2.92" />
     <Setter Property="IsHitTestVisible" Value="False" />
   </Style>
   <Style Selector="Button.battle-plate /template/ Border#HoverOverlay">
@@ -228,9 +228,9 @@
     <Setter Property="IsVisible" Value="True" />
   </Style>
   <Style Selector="Button.battle-plate local|BattleItemVisual">
-    <Setter Property="Width" Value="84" />
-    <Setter Property="Height" Value="102" />
-    <Setter Property="Margin" Value="0,0,0,4.24" />
+    <Setter Property="Width" Value="96.6" />
+    <Setter Property="Height" Value="117.3" />
+    <Setter Property="Margin" Value="0,0,0,4.88" />
     <Setter Property="HorizontalAlignment" Value="Center" />
     <Setter Property="VerticalAlignment" Value="Bottom" />
   </Style>

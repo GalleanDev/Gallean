@@ -112,10 +112,10 @@
     </DataTemplate>
 
     <DataTemplate x:Key="ItemButtonsTemplate" x:DataType="local:BattleScreenViewModel">
-      <ItemsControl Width="116.97" ItemsSource="{Binding Items}" ClipToBounds="False">
+      <ItemsControl Width="134.52" ItemsSource="{Binding Items}" ClipToBounds="False">
         <ItemsControl.ItemsPanel>
           <ItemsPanelTemplate>
-            <StackPanel Orientation="Horizontal" Spacing="8.09" />
+            <StackPanel Orientation="Horizontal" Spacing="9.3" />
           </ItemsPanelTemplate>
         </ItemsControl.ItemsPanel>
         <ItemsControl.ItemTemplate>
@@ -229,7 +229,7 @@
                                             IsVisible="{Binding LeftUnit, Converter={x:Static ObjectConverters.IsNotNull}}">
         <Panel Classes="iron-panel mirrored">
           <Canvas>
-            <Panel Classes="battle-unit-face" Canvas.Left="28.89" Canvas.Top="42.82">
+            <Panel Classes="battle-unit-face" Canvas.Left="33.22" Canvas.Top="49.24">
               <Ellipse Classes="backdrop" />
               <Border Classes="battle-unit-portrait">
                 <Panel>
@@ -264,10 +264,10 @@
                           ClipToBounds="False"
                           IsVisible="{Binding IsPlayerTurn}" />
           <Canvas>
-            <local:OutlinedTextBlock Classes="battle-unit-name" Canvas.Left="28.89" Canvas.Top="42.82" Text="{Binding LeftUnit.Name}" />
+            <local:OutlinedTextBlock Classes="battle-unit-name" Canvas.Left="33.22" Canvas.Top="49.24" Text="{Binding LeftUnit.Name}" />
             <ItemsControl Classes="status-badges status-large cached"
-                          Canvas.Right="55.12"
-                          Canvas.Bottom="97.52"
+                          Canvas.Right="63.39"
+                          Canvas.Bottom="112.15"
                           ItemsSource="{Binding LeftUnit.Statuses}"
                           ItemTemplate="{StaticResource UnitStatusBadgeTemplate}">
               <ItemsControl.ItemsPanel>
@@ -277,8 +277,8 @@
               </ItemsControl.ItemsPanel>
             </ItemsControl>
             <ContentControl Classes="focus-group"
-                            Canvas.Left="210.61"
-                            Canvas.Top="62.18"
+                            Canvas.Left="242.2"
+                            Canvas.Top="71.51"
                             Content="{Binding}"
                             ContentTemplate="{StaticResource ItemButtonsTemplate}"
                             ClipToBounds="False"
@@ -293,7 +293,7 @@
                                             IsVisible="{Binding RightUnit, Converter={x:Static ObjectConverters.IsNotNull}}">
         <Panel Classes="iron-panel" local:PortraitScope.IsFacingLeft="True">
           <Canvas>
-            <Panel Classes="battle-unit-face" Canvas.Right="28.89" Canvas.Top="42.82">
+            <Panel Classes="battle-unit-face" Canvas.Right="33.22" Canvas.Top="49.24">
               <Ellipse Classes="backdrop" />
               <Border Classes="battle-unit-portrait">
                 <Panel>
@@ -328,10 +328,10 @@
                           ClipToBounds="False"
                           IsVisible="{Binding IsPlayerTurn}" />
           <Canvas>
-            <local:OutlinedTextBlock Classes="battle-unit-name" Canvas.Right="28.89" Canvas.Top="42.82" Text="{Binding RightUnit.Name}" />
+            <local:OutlinedTextBlock Classes="battle-unit-name" Canvas.Right="33.22" Canvas.Top="49.24" Text="{Binding RightUnit.Name}" />
             <ItemsControl Classes="status-badges status-large cached"
-                          Canvas.Left="55.12"
-                          Canvas.Bottom="97.52"
+                          Canvas.Left="63.39"
+                          Canvas.Bottom="112.15"
                           ItemsSource="{Binding RightUnit.Statuses}"
                           ItemTemplate="{StaticResource UnitStatusBadgeTemplate}">
               <ItemsControl.ItemsPanel>
@@ -341,8 +341,8 @@
               </ItemsControl.ItemsPanel>
             </ItemsControl>
             <ContentControl Classes="focus-group"
-                            Canvas.Right="210.61"
-                            Canvas.Top="62.18"
+                            Canvas.Right="242.2"
+                            Canvas.Top="71.51"
                             Content="{Binding}"
                             ContentTemplate="{StaticResource ItemButtonsTemplate}"
                             ClipToBounds="False"
