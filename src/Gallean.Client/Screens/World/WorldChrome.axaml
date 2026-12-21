@@ -289,6 +289,9 @@
   <Style Selector="Panel.world-end-turn > Canvas > local|AnchorPanel.world-caption-anchor">
     <Setter Property="Width" Value="145.06" />
   </Style>
+  <Style Selector="Panel.world-end-turn > Canvas > local|AnchorPanel.world-caption-anchor.plate">
+    <Setter Property="Width" Value="62.61" />
+  </Style>
 
   <Style Selector="Panel.world-resources">
     <Setter Property="Height" Value="32" />

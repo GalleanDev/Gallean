@@ -366,17 +366,40 @@
           </ItemsControl.ItemsPanel>
         </ItemsControl>
         <Canvas>
-          <Button Classes="world-plate"
+          <Button x:Name="PreviousStackButton"
+                  Classes="world-plate"
                   Canvas.Right="314.1"
                   Canvas.Top="71.51"
                   Command="{Binding SelectPreviousStackCommand}">
             <local:IconVisual Moniker="ChevronsLeft" />
           </Button>
           <local:HotkeyHint Canvas.Right="242.19" Canvas.Top="71.51" Text="{local:Text 'N'}">
-            <Button Classes="world-plate" Command="{Binding SelectNextStackCommand}">
+            <Button x:Name="NextStackButton" Classes="world-plate" Command="{Binding SelectNextStackCommand}">
               <local:IconVisual Moniker="ChevronsRight" />
             </Button>
           </local:HotkeyHint>
+          <local:AnchorPanel Classes="world-caption-anchor plate"
+                             Canvas.Right="314.1"
+                             Canvas.Top="61.51"
+                             IsVisible="{Binding #PreviousStackButton.IsPointerOver}">
+            <StackPanel Classes="world-caption">
+              <local:OutlinedTextBlock Classes="world-caption" Text="{local:Text 'Previous party'}" />
+              <Border Classes="keycap">
+                <TextBlock Text="{local:Text 'Shift+Tab'}" />
+              </Border>
+            </StackPanel>
+          </local:AnchorPanel>
+          <local:AnchorPanel Classes="world-caption-anchor plate"
+                             Canvas.Right="242.19"
+                             Canvas.Top="61.51"
+                             IsVisible="{Binding #NextStackButton.IsPointerOver}">
+            <StackPanel Classes="world-caption">
+              <local:OutlinedTextBlock Classes="world-caption" Text="{local:Text 'Next party'}" />
+              <Border Classes="keycap">
+                <TextBlock Text="{local:Text 'Tab'}" />
+              </Border>
+            </StackPanel>
+          </local:AnchorPanel>
 
           <local:HotkeyHint Canvas.Right="33.21" Canvas.Top="49.24" Text="{local:Text 'E'}">
             <Button x:Name="EndTurnButton" Classes="world-end-turn-button" Command="{Binding EndTurnCommand}">
