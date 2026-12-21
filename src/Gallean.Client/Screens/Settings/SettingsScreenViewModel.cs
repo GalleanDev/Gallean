@@ -50,8 +50,8 @@ internal sealed class SettingsScreenViewModel : AbstractScreenViewModel
     public IReadOnlyList<UiSize> UiSizes => Enum.GetValues<UiSize>();
     public IReadOnlyList<int> AutoSaveIntervals => [1, 3, 5, 10, 0];
     public IReadOnlyList<int> AutoSaveLimits { get; } = [1, 3, 5, 10, 20];
-    public IReadOnlyList<BattleSpeed> BattleSpeeds => Enum.GetValues<BattleSpeed>();
-    public IReadOnlyList<MovementSpeed> MovementSpeeds => Enum.GetValues<MovementSpeed>();
+    public int MaxBattleSpeedStep => Enum.GetValues<BattleSpeed>().Length - 1;
+    public int MaxMovementSpeedStep => Enum.GetValues<MovementSpeed>().Length - 1;
     public IReadOnlyList<Language> Languages { get; } = Enum.GetValues<Language>();
 
     public int SoundVolume
@@ -133,9 +133,16 @@ internal sealed class SettingsScreenViewModel : AbstractScreenViewModel
         {
             if (SetProperty(ref battleSpeed, value))
             {
+                OnPropertyChanged(nameof(BattleSpeedStep));
                 Apply();
             }
         }
+    }
+
+    public int BattleSpeedStep
+    {
+        get => (int)battleSpeed;
+        set => BattleSpeed = (BattleSpeed)value;
     }
 
     public MovementSpeed MovementSpeed
@@ -145,9 +152,16 @@ internal sealed class SettingsScreenViewModel : AbstractScreenViewModel
         {
             if (SetProperty(ref movementSpeed, value))
             {
+                OnPropertyChanged(nameof(MovementSpeedStep));
                 Apply();
             }
         }
+    }
+
+    public int MovementSpeedStep
+    {
+        get => (int)movementSpeed;
+        set => MovementSpeed = (MovementSpeed)value;
     }
 
     public bool LockCursor

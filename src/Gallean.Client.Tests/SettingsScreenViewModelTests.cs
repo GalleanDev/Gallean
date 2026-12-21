@@ -247,11 +247,12 @@ public sealed class SettingsScreenViewModelTests
         gameViewModel.OpenSettingsCommand.Execute(null);
 
         SettingsScreenViewModel screen = Assert.IsOfType<SettingsScreenViewModel>(gameViewModel.TopScreen);
-        screen.BattleSpeed = BattleSpeed.Fast;
+        screen.BattleSpeedStep = 1;
 
         gameViewModel.ToggleWindowedCommand.Execute(null);
 
-        Assert.That(screen.BattleSpeeds, Is.EqualTo([BattleSpeed.Normal, BattleSpeed.Fast, BattleSpeed.VeryFast]));
+        Assert.That(screen.MaxBattleSpeedStep, Is.EqualTo(2));
+        Assert.That(screen.BattleSpeed, Is.EqualTo(BattleSpeed.Fast));
         Assert.That(gameViewModel.Settings, Is.EqualTo(GameSettings.Create(70, 70, true, 100, 5, 10, BattleSpeed.Fast, UiSize.Normal, true, MovementSpeed.Normal, null, null, BattlePosition.Left, true, true, false)));
         Assert.That(
             await new GameSettingsStore(sb.GetPath("config")).TryLoadAsync(),
@@ -268,11 +269,12 @@ public sealed class SettingsScreenViewModelTests
         gameViewModel.OpenSettingsCommand.Execute(null);
 
         SettingsScreenViewModel screen = Assert.IsOfType<SettingsScreenViewModel>(gameViewModel.TopScreen);
-        screen.MovementSpeed = MovementSpeed.Fast;
+        screen.MovementSpeedStep = 1;
 
         gameViewModel.ToggleWindowedCommand.Execute(null);
 
-        Assert.That(screen.MovementSpeeds, Is.EqualTo([MovementSpeed.Normal, MovementSpeed.Fast, MovementSpeed.VeryFast]));
+        Assert.That(screen.MaxMovementSpeedStep, Is.EqualTo(2));
+        Assert.That(screen.MovementSpeed, Is.EqualTo(MovementSpeed.Fast));
         Assert.That(gameViewModel.Settings, Is.EqualTo(GameSettings.Create(70, 70, true, 100, 5, 10, BattleSpeed.Normal, UiSize.Normal, true, MovementSpeed.Fast, null, null, BattlePosition.Left, true, true, false)));
         Assert.That(
             await new GameSettingsStore(sb.GetPath("config")).TryLoadAsync(),

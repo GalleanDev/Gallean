@@ -289,49 +289,59 @@
                            Text="{local:Text 'Speed'}"
                            Classes="body"
                            Foreground="{StaticResource ParchmentInkBrush}"
-                           VerticalAlignment="Bottom"
-                           Margin="0,0,0,9" />
+                           VerticalAlignment="Center" />
                 <Grid Grid.Row="2"
                       Grid.Column="1"
-                      ColumnDefinitions="Auto,Auto"
                       RowDefinitions="Auto,Auto"
                       ColumnSpacing="12"
-                      RowSpacing="4"
-                      HorizontalAlignment="Left">
+                      RowSpacing="8">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="120" />
+                  </Grid.ColumnDefinitions>
+
                   <TextBlock Grid.Row="0"
                              Grid.Column="0"
                              Text="{local:Text 'Battle'}"
                              Classes="caption"
                              Foreground="{StaticResource ParchmentMutedInkBrush}"
-                             Margin="4,0,0,0" />
+                             VerticalAlignment="Center" />
+                  <Slider Grid.Row="0"
+                          Grid.Column="1"
+                          Minimum="0"
+                          Maximum="{Binding MaxBattleSpeedStep}"
+                          TickFrequency="1"
+                          IsSnapToTickEnabled="True"
+                          Value="{Binding BattleSpeedStep}"
+                          VerticalAlignment="Center" />
                   <TextBlock Grid.Row="0"
-                             Grid.Column="1"
+                             Grid.Column="2"
+                             Text="{Binding BattleSpeed, Converter={x:Static local:BattleSpeedConverter.Instance}}"
+                             Classes="body"
+                             Foreground="{StaticResource ParchmentInkBrush}"
+                             VerticalAlignment="Center" />
+
+                  <TextBlock Grid.Row="1"
+                             Grid.Column="0"
                              Text="{local:Text 'Map'}"
                              Classes="caption"
                              Foreground="{StaticResource ParchmentMutedInkBrush}"
-                             Margin="4,0,0,0" />
-                  <ComboBox Grid.Row="1"
-                            Grid.Column="0"
-                            ItemsSource="{Binding BattleSpeeds}"
-                            SelectedItem="{Binding BattleSpeed}"
-                            MinWidth="120">
-                    <ComboBox.ItemTemplate>
-                      <DataTemplate x:DataType="configuration:BattleSpeed">
-                        <TextBlock Text="{Binding Converter={x:Static local:BattleSpeedConverter.Instance}}" Classes="body" />
-                      </DataTemplate>
-                    </ComboBox.ItemTemplate>
-                  </ComboBox>
-                  <ComboBox Grid.Row="1"
-                            Grid.Column="1"
-                            ItemsSource="{Binding MovementSpeeds}"
-                            SelectedItem="{Binding MovementSpeed}"
-                            MinWidth="120">
-                    <ComboBox.ItemTemplate>
-                      <DataTemplate x:DataType="configuration:MovementSpeed">
-                        <TextBlock Text="{Binding Converter={x:Static local:MovementSpeedConverter.Instance}}" Classes="body" />
-                      </DataTemplate>
-                    </ComboBox.ItemTemplate>
-                  </ComboBox>
+                             VerticalAlignment="Center" />
+                  <Slider Grid.Row="1"
+                          Grid.Column="1"
+                          Minimum="0"
+                          Maximum="{Binding MaxMovementSpeedStep}"
+                          TickFrequency="1"
+                          IsSnapToTickEnabled="True"
+                          Value="{Binding MovementSpeedStep}"
+                          VerticalAlignment="Center" />
+                  <TextBlock Grid.Row="1"
+                             Grid.Column="2"
+                             Text="{Binding MovementSpeed, Converter={x:Static local:MovementSpeedConverter.Instance}}"
+                             Classes="body"
+                             Foreground="{StaticResource ParchmentInkBrush}"
+                             VerticalAlignment="Center" />
                 </Grid>
               </Grid>
 
