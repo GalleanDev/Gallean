@@ -1138,30 +1138,65 @@
   <SolidColorBrush x:Key="WorldStackBarTextOutlineBrush" Color="{x:Static local:Theme+World+StackBar.TextOutlineColor}" />
   <SolidColorBrush x:Key="WorldStackBarMovesBrush" Color="{x:Static local:Theme+World+StackBar.MovesColor}" />
   <SolidColorBrush x:Key="WorldStackBarNoMovesBrush" Color="{x:Static local:Theme+World+StackBar.NoMovesColor}" />
+  <SolidColorBrush x:Key="IronSocketInkBrush" Color="{x:Static local:Theme+IronSocket.InkColor}" />
+  <SolidColorBrush x:Key="IronSocketInkOutlineBrush" Color="{x:Static local:Theme+IronSocket.InkOutlineColor}" />
+  <SolidColorBrush x:Key="IronSocketNeutralFaceBrush" Color="{x:Static local:Theme+IronSocket.NeutralFaceColor}" />
+  <SolidColorBrush x:Key="IronSocketBlueFaceBrush" Color="{x:Static local:Theme+IronSocket.BlueFaceColor}" />
+  <SolidColorBrush x:Key="IronSocketRedFaceBrush" Color="{x:Static local:Theme+IronSocket.RedFaceColor}" />
+  <SolidColorBrush x:Key="IronSocketGreenFaceBrush" Color="{x:Static local:Theme+IronSocket.GreenFaceColor}" />
+  <SolidColorBrush x:Key="IronSocketSandFaceBrush" Color="{x:Static local:Theme+IronSocket.SandFaceColor}" />
+  <SolidColorBrush x:Key="IronSocketOliveFaceBrush" Color="{x:Static local:Theme+IronSocket.OliveFaceColor}" />
+  <SolidColorBrush x:Key="IronSocketBlueInkBrush" Color="{x:Static local:Theme+IronSocket.BlueInkColor}" />
+  <SolidColorBrush x:Key="IronSocketRedInkBrush" Color="{x:Static local:Theme+IronSocket.RedInkColor}" />
+  <SolidColorBrush x:Key="IronSocketBackdropBrush" Color="{x:Static local:Theme+IronSocket.BackdropColor}" />
+  <SolidColorBrush x:Key="IronSocketDisabledOverlayBrush" Color="{x:Static local:Theme+IronSocket.DisabledOverlayColor}" />
+  <ImageBrush x:Key="IronSocketColumnBrush" Source="avares://Gallean.Client/Theme/Assets/IronSocketColumn.webp" Stretch="Fill" TileMode="Tile" DestinationRect="0,0,70,61.6" />
 
-  <SolidColorBrush x:Key="MedallionGoldBrush" Color="{x:Static local:Theme+Medallion.GoldColor}" />
-  <SolidColorBrush x:Key="MedallionGoldLightBrush" Color="{x:Static local:Theme+Medallion.GoldLightColor}" />
-  <SolidColorBrush x:Key="MedallionGoldDarkBrush" Color="{x:Static local:Theme+Medallion.GoldDarkColor}" />
-  <SolidColorBrush x:Key="MedallionStoneBrush" Color="{x:Static local:Theme+Medallion.StoneColor}" />
-  <SolidColorBrush x:Key="MedallionChannelBrush" Color="{x:Static local:Theme+Medallion.ChannelColor}" />
-  <SolidColorBrush x:Key="MedallionShineBrush" Color="{x:Static local:Theme+Medallion.ShineColor}" />
-  <SolidColorBrush x:Key="MedallionSlotBrush" Color="{x:Static local:Theme+Medallion.SlotColor}" />
-  <SolidColorBrush x:Key="MedallionBorderBackdropBrush" Color="{x:Static local:Theme+Medallion.BorderBackdropColor}" />
-  <SolidColorBrush x:Key="MedallionInsetBrush" Color="{x:Static local:Theme+Medallion.InsetColor}" />
-  <SolidColorBrush x:Key="MedallionHaloBrush" Color="{x:Static local:Theme+Medallion.HaloColor}" />
-  <SolidColorBrush x:Key="MedallionFaceBrush" Color="{x:Static local:Theme+Medallion.FaceColor}" />
-  <SolidColorBrush x:Key="MedallionFaceEdgeBrush" Color="{x:Static local:Theme+Medallion.FaceEdgeColor}" />
-  <SolidColorBrush x:Key="MedallionFaceGlowBrush" Color="{x:Static local:Theme+Medallion.FaceGlowColor}" />
-  <SolidColorBrush x:Key="MedallionFaceHoverEdgeBrush" Color="{x:Static local:Theme+Medallion.FaceHoverEdgeColor}" />
-  <SolidColorBrush x:Key="MedallionFaceHoverGlowBrush" Color="{x:Static local:Theme+Medallion.FaceHoverGlowColor}" />
-  <SolidColorBrush x:Key="MedallionFaceLitBrush" Color="{x:Static local:Theme+Medallion.FaceLitColor}" />
-  <SolidColorBrush x:Key="MedallionFaceLitEdgeBrush" Color="{x:Static local:Theme+Medallion.FaceLitEdgeColor}" />
-  <SolidColorBrush x:Key="MedallionFaceLitGlowBrush" Color="{x:Static local:Theme+Medallion.FaceLitGlowColor}" />
-  <SolidColorBrush x:Key="MedallionFaceLitHoverBrush" Color="{x:Static local:Theme+Medallion.FaceLitHoverColor}" />
-  <SolidColorBrush x:Key="MedallionFaceLitHoverEdgeBrush" Color="{x:Static local:Theme+Medallion.FaceLitHoverEdgeColor}" />
-  <SolidColorBrush x:Key="MedallionFaceLitHoverGlowBrush" Color="{x:Static local:Theme+Medallion.FaceLitHoverGlowColor}" />
-  <SolidColorBrush x:Key="MedallionFaceOverlayBrush" Color="{x:Static local:Theme+Medallion.FaceOverlayColor}" />
-  <SolidColorBrush x:Key="MedallionInkBrush" Color="{x:Static local:Theme+Medallion.InkColor}" />
+  <SolidColorBrush x:Key="WorldEndTurnInkBrush" Color="{x:Static local:Theme+World+EndTurn.InkColor}" />
+  <SolidColorBrush x:Key="WorldEndTurnMutedInkBrush" Color="{x:Static local:Theme+World+EndTurn.MutedInkColor}" />
+  <SolidColorBrush x:Key="WorldEndTurnInkShadowBrush" Color="{x:Static local:Theme+World+EndTurn.InkShadowColor}" />
+  <SolidColorBrush x:Key="WorldEndTurnBackdropBrush" Color="{x:Static local:Theme+World+EndTurn.BackdropColor}" />
+  <SolidColorBrush x:Key="WorldEndTurnPortraitOverlayTopBrush" Color="{x:Static local:Theme+World+EndTurn.PortraitOverlayTopColor}" />
+  <SolidColorBrush x:Key="WorldEndTurnPortraitOverlayMiddleBrush" Color="{x:Static local:Theme+World+EndTurn.PortraitOverlayMiddleColor}" />
+  <SolidColorBrush x:Key="WorldEndTurnPortraitOverlayLowerBrush" Color="{x:Static local:Theme+World+EndTurn.PortraitOverlayLowerColor}" />
+  <SolidColorBrush x:Key="WorldEndTurnPortraitOverlayBottomBrush" Color="{x:Static local:Theme+World+EndTurn.PortraitOverlayBottomColor}" />
+  <SolidColorBrush x:Key="WorldEndTurnPortraitInactiveOverlayTopBrush" Color="{x:Static local:Theme+World+EndTurn.PortraitInactiveOverlayTopColor}" />
+  <SolidColorBrush x:Key="WorldEndTurnPortraitInactiveOverlayMiddleBrush" Color="{x:Static local:Theme+World+EndTurn.PortraitInactiveOverlayMiddleColor}" />
+  <SolidColorBrush x:Key="WorldEndTurnPortraitInactiveOverlayLowerBrush" Color="{x:Static local:Theme+World+EndTurn.PortraitInactiveOverlayLowerColor}" />
+  <SolidColorBrush x:Key="WorldEndTurnFaceHoverCenterBrush" Color="{x:Static local:Theme+World+EndTurn.FaceHoverCenterColor}" />
+  <SolidColorBrush x:Key="WorldEndTurnFaceHoverMiddleBrush" Color="{x:Static local:Theme+World+EndTurn.FaceHoverMiddleColor}" />
+  <SolidColorBrush x:Key="WorldEndTurnFaceHoverEdgeBrush" Color="{x:Static local:Theme+World+EndTurn.FaceHoverEdgeColor}" />
+  <SolidColorBrush x:Key="WorldEndTurnFaceLitCenterBrush" Color="{x:Static local:Theme+World+EndTurn.FaceLitCenterColor}" />
+  <SolidColorBrush x:Key="WorldEndTurnFaceLitInnerBrush" Color="{x:Static local:Theme+World+EndTurn.FaceLitInnerColor}" />
+  <SolidColorBrush x:Key="WorldEndTurnFaceLitOuterBrush" Color="{x:Static local:Theme+World+EndTurn.FaceLitOuterColor}" />
+  <SolidColorBrush x:Key="WorldEndTurnFaceLitEdgeBrush" Color="{x:Static local:Theme+World+EndTurn.FaceLitEdgeColor}" />
+  <SolidColorBrush x:Key="WorldEndTurnDisabledOverlayBrush" Color="{x:Static local:Theme+World+EndTurn.DisabledOverlayColor}" />
+  <SolidColorBrush x:Key="WorldEndTurnPlateHoverInkBrush" Color="{x:Static local:Theme+World+EndTurn.PlateHoverInkColor}" />
+  <SolidColorBrush x:Key="WorldEndTurnPlateHoverGlowBrush" Color="{x:Static local:Theme+World+EndTurn.PlateHoverGlowColor}" />
+  <LinearGradientBrush x:Key="WorldEndTurnPortraitOverlayGradientBrush" StartPoint="0%,0%" EndPoint="0%,100%">
+    <GradientStop Offset="0" Color="{x:Static local:Theme+World+EndTurn.PortraitOverlayTopColor}" />
+    <GradientStop Offset="0.18" Color="{x:Static local:Theme+World+EndTurn.PortraitOverlayMiddleColor}" />
+    <GradientStop Offset="0.48" Color="{x:Static local:Theme+World+EndTurn.PortraitOverlayMiddleColor}" />
+    <GradientStop Offset="0.72" Color="{x:Static local:Theme+World+EndTurn.PortraitOverlayLowerColor}" />
+    <GradientStop Offset="1" Color="{x:Static local:Theme+World+EndTurn.PortraitOverlayBottomColor}" />
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="WorldEndTurnPortraitInactiveOverlayGradientBrush" StartPoint="0%,0%" EndPoint="0%,100%">
+    <GradientStop Offset="0" Color="{x:Static local:Theme+World+EndTurn.PortraitInactiveOverlayTopColor}" />
+    <GradientStop Offset="0.48" Color="{x:Static local:Theme+World+EndTurn.PortraitInactiveOverlayMiddleColor}" />
+    <GradientStop Offset="0.72" Color="{x:Static local:Theme+World+EndTurn.PortraitInactiveOverlayLowerColor}" />
+    <GradientStop Offset="1" Color="{x:Static local:Theme+World+EndTurn.PortraitOverlayBottomColor}" />
+  </LinearGradientBrush>
+  <RadialGradientBrush x:Key="WorldEndTurnFaceHoverGradientBrush" Center="50%,50%" GradientOrigin="50%,50%" RadiusX="50%" RadiusY="50%">
+    <GradientStop Offset="0" Color="{x:Static local:Theme+World+EndTurn.FaceHoverCenterColor}" />
+    <GradientStop Offset="0.7" Color="{x:Static local:Theme+World+EndTurn.FaceHoverMiddleColor}" />
+    <GradientStop Offset="1" Color="{x:Static local:Theme+World+EndTurn.FaceHoverEdgeColor}" />
+  </RadialGradientBrush>
+  <RadialGradientBrush x:Key="WorldEndTurnFaceLitGradientBrush" Center="50%,50%" GradientOrigin="50%,50%" RadiusX="50%" RadiusY="50%">
+    <GradientStop Offset="0" Color="{x:Static local:Theme+World+EndTurn.FaceLitCenterColor}" />
+    <GradientStop Offset="0.62" Color="{x:Static local:Theme+World+EndTurn.FaceLitInnerColor}" />
+    <GradientStop Offset="0.86" Color="{x:Static local:Theme+World+EndTurn.FaceLitOuterColor}" />
+    <GradientStop Offset="1" Color="{x:Static local:Theme+World+EndTurn.FaceLitEdgeColor}" />
+  </RadialGradientBrush>
 
   <SolidColorBrush x:Key="MinimapViewportBrush" Color="{x:Static local:Theme+Minimap.ViewportColor}" />
   <SolidColorBrush x:Key="MinimapMarkerOutlineBrush" Color="{x:Static local:Theme+Minimap.MarkerOutlineColor}" />
@@ -1175,6 +1210,5 @@
   <SolidColorBrush x:Key="MinimapLifeManaBrush" Color="{x:Static local:Theme+Minimap.LifeManaColor}" />
   <SolidColorBrush x:Key="MinimapInfernalManaBrush" Color="{x:Static local:Theme+Minimap.InfernalManaColor}" />
   <SolidColorBrush x:Key="MinimapGroveManaBrush" Color="{x:Static local:Theme+Minimap.GroveManaColor}" />
-  <SolidColorBrush x:Key="MinimapPortraitHoverOverlayBrush" Color="{x:Static local:Theme+Minimap.PortraitHoverOverlayColor}" />
-  <SolidColorBrush x:Key="MinimapDirectionTextBrush" Color="{x:Static local:Theme+Minimap.DirectionTextColor}" />
+  <SolidColorBrush x:Key="MinimapBackdropBrush" Color="{x:Static local:Theme+Minimap.BackdropColor}" />
 </ResourceDictionary>

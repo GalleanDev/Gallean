@@ -56,7 +56,6 @@ public sealed class WorldStatusViewModelTests
         WorldStatusViewModel expected = new(
             human.Id,
             "Turn 7",
-            new AssetSpriteKey.LordFace(WorldRace.Human, 0, IsLarge: false) { ModId = null },
             new ResourceSetViewModel(new WorldResourceSet(250, 1, 2, 3, 4, 5), ResourceSetProjection.All),
             new WorldIncomeViewModel(playerInfo),
             new WorldTerrainViewModel([

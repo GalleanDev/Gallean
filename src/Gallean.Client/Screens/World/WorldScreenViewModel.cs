@@ -38,7 +38,6 @@ internal sealed partial class WorldScreenViewModel :
     private WorldPosition? infoTile;
     private WorldPosition? infoObject;
     private WorldStackId? infoStackId;
-    private ScenarioTextId? objectiveTextId;
     private TimeSpan stackIdleTimeout;
     private TimeSpan stackIdleElapsed;
     private WorldRenderRequest? renderRequest;
@@ -58,7 +57,6 @@ internal sealed partial class WorldScreenViewModel :
         finishedStacks = new WorldFinishedStacks(gameModel.World.Events);
         worldMusicQueue = BuildWorldMusicQueue(random, gameModel.ModId);
         battleMusicQueue = BuildBattleMusicQueue(random, gameModel.ModId);
-        objectiveTextId = WorldState.ScenarioState.ObjectiveTextId;
 
         UpdateWorld();
         FocusCamera(ResolveInitialFocusPosition(), TimeSpan.Zero);
@@ -80,6 +78,7 @@ internal sealed partial class WorldScreenViewModel :
             OpenCapitalCommand,
             OpenSpellbookCommand,
             OpenQuestCommand,
+            OpenBuildingsCommand,
             OpenDiplomacyCommand,
             OpenStackCommand);
     }
@@ -105,15 +104,6 @@ internal sealed partial class WorldScreenViewModel :
     [ObservableProperty]
     [NotifyCanExecuteChangedFor(nameof(CancelSelectedActionCommand))]
     public partial bool HasSelectedAction { get; private set; }
-
-    [ObservableProperty]
-    public partial string? ObjectiveText { get; private set; }
-
-    [ObservableProperty]
-    public partial string? ObjectiveProgressText { get; private set; }
-
-    [ObservableProperty]
-    public partial bool IsObjectiveExpanded { get; private set; } = true;
 
     [ObservableProperty]
     public partial bool IsEndTurnHighlighted { get; private set; }
@@ -160,7 +150,6 @@ internal sealed partial class WorldScreenViewModel :
     private bool FogEnabled => Game.DevTools.IsFogEnabled;
 
     public event Action<WorldPosition, TimeSpan>? CameraFocusRequested;
-    public event Action? ObjectiveChanged;
 
     [RelayCommand(CanExecute = nameof(CanFastForward))]
     private void FastForward()
@@ -198,12 +187,6 @@ internal sealed partial class WorldScreenViewModel :
     private void OpenGameMenu()
     {
         Game.OpenScreen(new GameMenuViewModel(GameModel, Game));
-    }
-
-    [RelayCommand]
-    private void ToggleObjective()
-    {
-        IsObjectiveExpanded = !IsObjectiveExpanded;
     }
 
     public void HandleMapRightClick(WorldPosition tile, WorldPosition? objectPosition)
@@ -944,6 +927,17 @@ internal sealed partial class WorldScreenViewModel :
     }
 
     [RelayCommand(CanExecute = nameof(CanOpenCapital))]
+    private void OpenBuildings()
+    {
+        WorldPlan plan = WorldPlan.For(WorldState);
+
+        if (plan.GetCapital(ViewPlayerId) is { } capital)
+        {
+            Game.OpenScreen(ManagementScreenViewModel.CreateForBuildings(GameModel, Game, capital.Id));
+        }
+    }
+
+    [RelayCommand(CanExecute = nameof(CanOpenCapital))]
     private void OpenDiplomacy()
     {
         WorldPlan plan = WorldPlan.For(WorldState);
@@ -1528,14 +1522,6 @@ internal sealed partial class WorldScreenViewModel :
         }
     }
 
-    private void OnActionObjectiveChange(WorldEventAction.ObjectiveChange action)
-    {
-        objectiveTextId = action.TextId;
-        UpdateObjective();
-        IsObjectiveExpanded = true;
-        ObjectiveChanged?.Invoke();
-    }
-
     private void OnActionFortificationExit(WorldEventAction.FortificationExit action)
     {
         SetCursor(cursor.SelectStack(action.StackId));
@@ -1617,8 +1603,6 @@ internal sealed partial class WorldScreenViewModel :
         UpdateSelectedPath();
         UpdateStatus();
         UpdatePositionInfo();
-        UpdateObjective();
-        UpdateObjectiveProgress();
         UpdateCursorType();
         UpdateStackActions();
     }
@@ -2222,43 +2206,6 @@ internal sealed partial class WorldScreenViewModel :
         return commandResult.Data;
     }
 
-    private void UpdateObjective()
-    {
-        if (objectiveTextId is not null)
-        {
-            string text = GameModel.Texts.GetScenarioText(objectiveTextId.Value);
-
-            ObjectiveText = ScenarioFormatter.FormatObjective(text);
-        }
-        else
-        {
-            ObjectiveText = null;
-        }
-    }
-
-    private void UpdateObjectiveProgress()
-    {
-        string? text = null;
-
-        if (Snapshot.IsViewPlayerTurn)
-        {
-            ICommandResult<WorldCommandError, WorldEvent, WorldGetObjectiveInfoCommand.Result> commandResult =
-                GameModel.World.DryRunCommand(new WorldGetObjectiveInfoCommand());
-
-            if (!commandResult.Failed)
-            {
-                WorldGetObjectiveInfoCommand.Result objectiveInfo = commandResult.Data;
-
-                if (objectiveInfo.Land is not null)
-                {
-                    text = Tr("Land transformed: {0}%", objectiveInfo.Land.Percentage);
-                }
-            }
-        }
-
-        ObjectiveProgressText = text;
-    }
-
     private void UpdateSelection()
     {
         cursor = cursor.ReconcileWith(WorldState);
@@ -2438,18 +2385,11 @@ internal sealed partial class WorldScreenViewModel :
         }
     }
 
-    private AssetSpriteKey.LordFace? ResolveCurrentPlayerPortraitKey(WorldState state)
+    private AssetSpriteKey.LordFace ResolveCurrentPlayerPortraitKey(WorldState state)
     {
         WorldPlayer currentPlayer = state.Players[state.TurnInfo.CurrentPlayerId];
 
-        if (currentPlayer.Id != ViewPlayerId)
-        {
-            return new AssetSpriteKey.LordFace(currentPlayer.Race, currentPlayer.FaceVariant.Value, true) { ModId = GameModel.ModId };
-        }
-        else
-        {
-            return null;
-        }
+        return new AssetSpriteKey.LordFace(currentPlayer.Race, currentPlayer.FaceVariant.Value, true) { ModId = GameModel.ModId };
     }
 
     private WorldPathSelection? BuildPathSelection(WorldStack stack, WorldPathDestination destination)

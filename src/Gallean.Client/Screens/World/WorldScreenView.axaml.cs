@@ -1,15 +1,10 @@
 using Avalonia;
-using Avalonia.Animation;
-using Avalonia.Animation.Easings;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives.PopupPositioning;
 using Avalonia.Input;
 using Avalonia.Interactivity;
-using Avalonia.Styling;
 using Avalonia.VisualTree;
-using Gallean.Common;
 using Gallean.Engine;
-using AvaloniaAnimation = Avalonia.Animation.Animation;
 
 namespace Gallean.Client;
 
@@ -18,7 +13,6 @@ internal sealed partial class WorldScreenView : UserControl
     private readonly IGameDefinitionProvider definitions;
     private readonly IGameScenarioProvider scenario;
     private readonly DiagnosticsRecorder diagnostics;
-    private CleanupList? cleanupList;
 
     public WorldScreenView(IGameDefinitionProvider definitions, IGameScenarioProvider scenario, DiagnosticsRecorder diagnostics)
     {
@@ -204,13 +198,6 @@ internal sealed partial class WorldScreenView : UserControl
 
         World.Attach(Camera, SnapshotWorker);
         Minimap.Attach(Camera, SnapshotWorker);
-
-        CleanupList cleanup = new();
-        cleanupList = cleanup;
-
-        WorldScreenViewModel viewModel = ViewModel;
-        viewModel.ObjectiveChanged += OnObjectiveChanged;
-        cleanup.Add(new ActionDisposable(() => viewModel.ObjectiveChanged -= OnObjectiveChanged));
     }
 
     protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
@@ -219,35 +206,5 @@ internal sealed partial class WorldScreenView : UserControl
 
         SnapshotWorker?.Dispose();
         SnapshotWorker = null;
-
-        cleanupList?.Dispose();
-        cleanupList = null;
-    }
-
-    private void OnObjectiveChanged()
-    {
-        AvaloniaAnimation animation = new()
-        {
-            Duration = TimeSpan.FromSeconds(0.7),
-            IterationCount = new IterationCount(3),
-            Easing = new SineEaseInOut(),
-            Children =
-            {
-                MakeKeyFrame(0.0, 0.0),
-                MakeKeyFrame(0.5, 1.0),
-                MakeKeyFrame(1.0, 0.0)
-            }
-        };
-
-        animation.RunAsync(ObjectiveHighlight).FileAndForget();
-
-        static KeyFrame MakeKeyFrame(double cue, double opacity)
-        {
-            return new KeyFrame
-            {
-                Cue = new Cue(cue),
-                Setters = { new Setter(OpacityProperty, opacity) }
-            };
-        }
     }
 }

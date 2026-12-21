@@ -19,9 +19,10 @@ internal static partial class AvaloniaExtensions
         {
             IDrawingContextImpl context = inner.CreateDrawingContext(sceneInfo, out properties);
 
-            if (sceneInfo.TransparencyLevel == CompositionTransparencyLevel.None && context is IDrawingContextImplWithEffects effects)
+            if (sceneInfo.TransparencyLevel == CompositionTransparencyLevel.None &&
+                context is IDrawingContextImplWithEffects effects and IDrawingContextImplWithBackdropSupport backdrop)
             {
-                return new DirectRenderDrawingContext(effects);
+                return new DirectRenderDrawingContext(effects, backdrop);
             }
             else
             {

@@ -1329,7 +1329,7 @@ public sealed class VisualTests
     }
 
     [AvaloniaTest]
-    public async Task WorldObjectiveCollapsedTest()
+    public async Task WorldHudHoverTest()
     {
         using Sandbox sb = Sandbox.Create();
 
@@ -1338,15 +1338,32 @@ public sealed class VisualTests
         (GameViewModel gameViewModel, GameView window) = Initialize(sb, BaseWidth, BaseHeight);
 
         await gameModel.World.DispatchCommandAsync(new WorldStartGameCommand());
-
         WorldScreenViewModel world = new(gameModel, gameViewModel, new RandomProvider(0));
         gameViewModel.ShowScreen(world);
 
-        await WaitForWorldAsync(window);
+        WorldScreenView view = await WaitForWorldAsync(window);
 
-        world.ToggleObjectiveCommand.Execute(null);
+        Button nextStack = view.GetVisualDescendants().OfType<Button>().First(button => button.Command == world.SelectNextStackCommand);
+        window.MouseMove(Assert.NotNull(nextStack.TranslatePoint(new Point(25, 12), window)));
 
-        await CaptureAsync(window);
+        Assert.That(nextStack.IsPointerOver, Is.True);
+
+        await CaptureAsync(window, "plate");
+
+        Button spellbook = view.GetVisualDescendants().OfType<Button>().First(button => button.Command == world.OpenSpellbookCommand);
+        window.MouseMove(Assert.NotNull(spellbook.TranslatePoint(new Point(30, 30), window)));
+
+        Assert.That(spellbook.IsPointerOver, Is.True);
+        Assert.That(ToolTip.GetIsOpen(spellbook), Is.True);
+
+        await CaptureAsync(window, "socket");
+
+        Button endTurn = view.GetVisualDescendants().OfType<Button>().First(button => button.Name == "EndTurnButton");
+        window.MouseMove(Assert.NotNull(endTurn.TranslatePoint(new Point(60, 60), window)));
+
+        Assert.That(endTurn.IsPointerOver, Is.True);
+
+        await CaptureAsync(window, "end-turn");
     }
 
     [AvaloniaTest]
@@ -6314,51 +6331,6 @@ public sealed class VisualTests
 
         RegisterWindow(window);
         window.Show();
-
-        await CaptureAsync(window);
-    }
-
-    [AvaloniaTest]
-    public async Task MedallionTest()
-    {
-        StackPanel row = new() { Orientation = Orientation.Horizontal, Spacing = 40, Margin = new Thickness(40) };
-
-        foreach ((string classes, bool spinning) in new[] { ("world-medallion", false), ("world-medallion lit", false), ("world-medallion", false), ("world-medallion", true) })
-        {
-            Button button = new()
-            {
-                Content = new StackPanel
-                {
-                    Spacing = 4,
-                    Children =
-                    {
-                        new EndTurnIconDecorator { IsSpinning = spinning },
-                        new TextBlock { Text = "End turn" }
-                    }
-                }
-            };
-
-            button.Classes.AddRange(classes.Split(' '));
-            row.Children.Add(button);
-        }
-
-        Window window = new()
-        {
-            WindowState = WindowState.Normal,
-            SizeToContent = SizeToContent.Manual,
-            Width = 960,
-            Height = 260,
-            Background = new SolidColorBrush(Theme.Common.WindowBackgroundColor),
-            Content = row
-        };
-
-        window.Styles.Add(new StyleInclude(new Uri("avares://Gallean.Client/")) { Source = new Uri("avares://Gallean.Client/Screens/World/WorldChrome.axaml") });
-        RegisterWindow(window);
-        window.Show();
-
-        Button hovered = Assert.IsOfType<Button>(row.Children[2]);
-        window.MouseMove(Assert.NotNull(hovered.TranslatePoint(new Point(90, 90), window)));
-        await SkipFramesAsync(10);
 
         await CaptureAsync(window);
     }

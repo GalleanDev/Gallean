@@ -1,6 +1,7 @@
 using Avalonia;
 using Avalonia.Animation;
 using Avalonia.Controls;
+using Avalonia.Controls.Metadata;
 using Avalonia.Interactivity;
 using Avalonia.Media;
 using Avalonia.Styling;
@@ -8,8 +9,11 @@ using AvaloniaAnimation = Avalonia.Animation.Animation;
 
 namespace Gallean.Client;
 
+[PseudoClasses(SpinningPseudoClass)]
 internal sealed partial class EndTurnIconDecorator : Decorator
 {
+    private const string SpinningPseudoClass = ":spinning";
+
     private readonly RotateTransform rotation = new();
     private CancellationTokenSource? cts;
 
@@ -71,6 +75,8 @@ internal sealed partial class EndTurnIconDecorator : Decorator
             }
         };
 
+        PseudoClasses.Set(SpinningPseudoClass, true);
+
         try
         {
             do
@@ -81,6 +87,8 @@ internal sealed partial class EndTurnIconDecorator : Decorator
         catch (OperationCanceledException)
         {
         }
+
+        PseudoClasses.Set(SpinningPseudoClass, false);
 
         if (cts == source)
         {

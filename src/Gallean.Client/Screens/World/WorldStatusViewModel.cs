@@ -5,7 +5,6 @@ namespace Gallean.Client;
 internal sealed record WorldStatusViewModel(
     WorldPlayerId PlayerId,
     string TurnText,
-    AssetSpriteKey.LordFace PortraitKey,
     ResourceSetViewModel Resources,
     WorldIncomeViewModel Income,
     WorldTerrainViewModel Terrain)
@@ -24,7 +23,6 @@ internal sealed record WorldStatusViewModel(
         return new WorldStatusViewModel(
             playerId,
             Tr("Turn {0}", state.TurnInfo.TurnNumber),
-            new AssetSpriteKey.LordFace(player.Race, player.FaceVariant.Value, false) { ModId = definitions.ModId },
             CreateResources(player, previous),
             new WorldIncomeViewModel(playerInfo),
             WorldTerrainViewModel.Create(state, terrainInfo, playerId, definitions, texts));

@@ -832,6 +832,117 @@
     <Setter Property="GlowHalo" Value="{x:Null}" />
   </Style>
 
+  <Style Selector="Button.iron-socket">
+    <Setter Property="Width" Value="60.9" />
+    <Setter Property="Height" Value="60.9" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="Foreground" Value="{StaticResource IronSocketInkBrush}" />
+    <Setter Property="ClipToBounds" Value="False" />
+    <Setter Property="FocusAdorner" Value="{x:Null}" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Panel Background="Transparent" RenderOptions.BitmapInterpolationMode="HighQuality">
+          <Ellipse x:Name="SocketBackdrop" />
+          <Panel x:Name="SocketFace" RenderTransformOrigin="50%,50%">
+            <Border Background="{TemplateBinding Background}">
+              <Image Source="avares://Gallean.Client/Theme/Assets/IronSocketFace.webp" RenderOptions.BitmapBlendingMode="Multiply" />
+            </Border>
+            <ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" />
+            <Border x:Name="DisabledOverlay" />
+          </Panel>
+          <Image x:Name="SocketRing" Source="avares://Gallean.Client/Theme/Assets/IronSocket.webp" />
+          <Image x:Name="SocketRingHover" Source="avares://Gallean.Client/Theme/Assets/IronSocketHover.webp" />
+        </Panel>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+  <Style Selector="Button.iron-socket /template/ Ellipse#SocketBackdrop">
+    <Setter Property="Width" Value="39.2" />
+    <Setter Property="Height" Value="39.2" />
+    <Setter Property="Fill" Value="{StaticResource IronSocketBackdropBrush}" />
+  </Style>
+  <Style Selector="Button.iron-socket /template/ Panel#SocketFace">
+    <Setter Property="RenderTransform" Value="none" />
+    <Setter Property="Transitions">
+      <Transitions>
+        <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.08" Easing="CubicEaseOut" />
+      </Transitions>
+    </Setter>
+  </Style>
+  <Style Selector="Button.iron-socket:pressed /template/ Panel#SocketFace">
+    <Setter Property="RenderTransform" Value="scale(0.94)" />
+  </Style>
+  <Style Selector="Button.iron-socket /template/ Image#SocketRingHover">
+    <Setter Property="Opacity" Value="0" />
+    <Setter Property="Transitions">
+      <Transitions>
+        <DoubleTransition Property="Opacity" Duration="0:0:0.15" Easing="CubicEaseOut" />
+      </Transitions>
+    </Setter>
+  </Style>
+  <Style Selector="Button.iron-socket:pointerover /template/ Image#SocketRingHover, Button.iron-socket:focus-visible /template/ Image#SocketRingHover">
+    <Setter Property="Opacity" Value="1" />
+  </Style>
+  <Style Selector="Button.iron-socket /template/ Panel#SocketFace Border">
+    <Setter Property="Width" Value="36.4" />
+    <Setter Property="Height" Value="36.4" />
+    <Setter Property="CornerRadius" Value="18.2" />
+    <Setter Property="ClipToBounds" Value="True" />
+  </Style>
+  <Style Selector="Button.iron-socket /template/ Border#DisabledOverlay">
+    <Setter Property="Opacity" Value="0" />
+    <Setter Property="Background" Value="{StaticResource IronSocketDisabledOverlayBrush}" />
+    <Setter Property="Transitions">
+      <Transitions>
+        <DoubleTransition Property="Opacity" Duration="0:0:0.15" Easing="CubicEaseOut" />
+      </Transitions>
+    </Setter>
+  </Style>
+  <Style Selector="Button.iron-socket:disabled /template/ Border#DisabledOverlay">
+    <Setter Property="Opacity" Value="1" />
+  </Style>
+  <Style Selector="Button.iron-socket local|IconVisual">
+    <Setter Property="Width" Value="26" />
+    <Setter Property="Height" Value="26" />
+    <Setter Property="Outline" Value="{StaticResource IronSocketInkOutlineBrush}" />
+    <Setter Property="OutlineThickness" Value="0.5" />
+  </Style>
+
+  <Style Selector="Panel.iron-socket-column">
+    <Setter Property="Width" Value="70" />
+  </Style>
+  <Style Selector="Panel.iron-socket-column > DockPanel > Image">
+    <Setter Property="Stretch" Value="Fill" />
+  </Style>
+  <Style Selector="Panel.iron-socket-column > DockPanel > Image[(DockPanel.Dock)=Top]">
+    <Setter Property="Height" Value="53.9" />
+    <Setter Property="Margin" Value="0,0,0,-1.4" />
+  </Style>
+  <Style Selector="Panel.iron-socket-column > DockPanel > Image[(DockPanel.Dock)=Bottom]">
+    <Setter Property="Height" Value="55.3" />
+    <Setter Property="Margin" Value="0,-1.4,0,0" />
+  </Style>
+  <Style Selector="Panel.iron-socket-column > DockPanel > Border">
+    <Setter Property="Background" Value="{StaticResource IronSocketColumnBrush}" />
+  </Style>
+  <Style Selector="Panel.iron-socket-column > StackPanel">
+    <Setter Property="Margin" Value="0,22.75,0,22.75" />
+    <Setter Property="HorizontalAlignment" Value="Left" />
+    <Setter Property="Spacing" Value="0.7" />
+  </Style>
+  <Style Selector="Panel.iron-socket-column Button.iron-socket">
+    <Setter Property="ToolTip.Placement" Value="Left" />
+    <Setter Property="ToolTip.HorizontalOffset" Value="-8" />
+    <Setter Property="ToolTip.VerticalOffset" Value="0" />
+    <Setter Property="ToolTip.ShowDelay" Value="0" />
+    <Setter Property="ToolTip.ShowOnDisabled" Value="True" />
+  </Style>
+  <Style Selector="Panel.iron-socket-column local|HotkeyHint /template/ Panel#PART_Hint">
+    <Setter Property="Margin" Value="-12,0,0,0" />
+    <Setter Property="HorizontalAlignment" Value="Left" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+
   <Style Selector="local|PlateChrome.pill">
     <Setter Property="Shape" Value="Pill" />
     <Setter Property="Fill" Value="{StaticResource PillFaceGradientBrush}" />
@@ -1538,6 +1649,24 @@
   </Style>
   <Style Selector="ToolTip :is(TextBlock).h4">
     <Setter Property="Foreground" Value="{StaticResource ModalTitleBrush}" />
+  </Style>
+  <Style Selector="ToolTip.action-caption">
+    <Setter Property="Template">
+      <ControlTemplate>
+        <ContentPresenter Content="{TemplateBinding Content}" />
+      </ControlTemplate>
+    </Setter>
+  </Style>
+  <Style Selector="local|OutlinedTextBlock.action-caption">
+    <Setter Property="VerticalAlignment" Value="Center" />
+    <Setter Property="Foreground" Value="{StaticResource PrimaryTextBrush}" />
+    <Setter Property="FontFamily" Value="{StaticResource FontFamilySerif}" />
+    <Setter Property="FontSize" Value="{StaticResource FontSizeLg}" />
+    <Setter Property="Outline" Value="{StaticResource UnitPortraitHitpointsOutlineBrush}" />
+    <Setter Property="OutlineThickness" Value="1" />
+    <Setter Property="Effect">
+      <DropShadowEffect OffsetX="0" OffsetY="1" BlurRadius="2" Opacity="1" Color="{x:Static local:Theme+UnitPortrait.HitpointsShadowColor}" />
+    </Setter>
   </Style>
 
   <Style Selector="ListBox.select-list">

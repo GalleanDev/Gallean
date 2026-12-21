@@ -68,7 +68,7 @@
       <Setter Property="TextWrapping" Value="Wrap" />
     </Style>
 
-    <Style Selector="Panel.hud.inactive StackPanel#Nav, Panel.hud.inactive StackPanel#TopCenter, Panel.hud.inactive Panel#MinimapFrame, Panel.hud.inactive Panel#ObjectivePanel">
+    <Style Selector="Panel.hud.inactive StackPanel#TopCenter, Panel.hud.inactive Canvas#MinimapFrame, Panel.hud.inactive Panel#Nav, Panel.hud.inactive Canvas#EndTurn">
       <Setter Property="IsHitTestVisible" Value="False" />
     </Style>
 
@@ -83,129 +83,7 @@
     <local:WorldVisual x:Name="World" IsHitboxOverlayVisible="{Binding Game.DevTools.IsHitboxOverlayEnabled}" />
 
     <Panel Classes="hud" Classes.battle="{Binding IsInBattle}" Classes.inactive="{Binding !IsActive}">
-      <StackPanel x:Name="Nav"
-                  Classes="cached pill-group"
-                  Orientation="Horizontal"
-                  HorizontalAlignment="Left"
-                  VerticalAlignment="Top"
-                  Margin="14,10,0,0">
-        <local:HotkeyHint Text="{local:Text 'C'}">
-          <Button Classes="pill primary" Command="{Binding OpenCapitalCommand}">
-            <StackPanel Orientation="Horizontal" Spacing="8">
-              <local:IconVisual Moniker="Capital" />
-              <local:HotkeyLabel Text="{local:Text 'Capital'}" Hotkey="C" />
-            </StackPanel>
-          </Button>
-        </local:HotkeyHint>
-        <local:HotkeyHint Text="{local:Text 'B'}">
-          <Button Classes="pill" local:PlateChrome.TextureSeed="2" Command="{Binding OpenSpellbookCommand}">
-            <StackPanel Orientation="Horizontal" Spacing="8">
-              <local:IconVisual Moniker="Spellbook" />
-              <local:HotkeyLabel Text="{local:Text 'Spellbook'}" Hotkey="B" />
-            </StackPanel>
-          </Button>
-        </local:HotkeyHint>
-        <local:HotkeyHint Text="{local:Text 'U'}">
-          <Button Classes="pill" local:PlateChrome.TextureSeed="3" Command="{Binding OpenQuestCommand}">
-            <StackPanel Orientation="Horizontal" Spacing="8">
-              <local:IconVisual Moniker="Quest" />
-              <local:HotkeyLabel Text="{local:Text 'Quest'}" Hotkey="U" />
-            </StackPanel>
-          </Button>
-        </local:HotkeyHint>
-      </StackPanel>
-
       <StackPanel x:Name="TopCenter" Spacing="6" VerticalAlignment="Top" Margin="0,10,0,0">
-        <Border Classes="world-plate cached"
-                HorizontalAlignment="Center"
-                ToolTip.Placement="Bottom"
-                ToolTip.VerticalOffset="4"
-                ToolTip.ShowDelay="0">
-          <ToolTip.Tip>
-            <ToolTip MaxWidth="480">
-              <StackPanel Spacing="24">
-                <StackPanel Spacing="8"
-                            Grid.IsSharedSizeScope="True"
-                            DataContext="{Binding Status.Income}"
-                            x:DataType="local:WorldIncomeViewModel">
-                  <local:OutlinedTextBlock Text="{local:Text 'Income per turn'}" Classes="h4" />
-                  <StackPanel Spacing="4">
-                    <Grid>
-                      <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="Auto" SharedSizeGroup="IncomeName" />
-                        <ColumnDefinition Width="Auto" SharedSizeGroup="IncomeCapital" />
-                        <ColumnDefinition Width="Auto" SharedSizeGroup="IncomeNodes" />
-                        <ColumnDefinition Width="Auto" SharedSizeGroup="IncomeTotal" />
-                      </Grid.ColumnDefinitions>
-                      <TextBlock Grid.Column="1" Classes="income-cell caption" Text="{local:Text 'Capital'}" Foreground="{StaticResource SecondaryTextBrush}" />
-                      <TextBlock Grid.Column="2" Classes="income-cell caption" Text="{local:Text 'Sources'}" Foreground="{StaticResource SecondaryTextBrush}" />
-                      <TextBlock Grid.Column="3" Classes="income-cell caption" Text="{local:Text 'Total'}" Foreground="{StaticResource SecondaryTextBrush}" />
-                    </Grid>
-                    <ItemsControl ItemsSource="{Binding Rows}">
-                      <ItemsControl.ItemsPanel>
-                        <ItemsPanelTemplate>
-                          <StackPanel Spacing="4" />
-                        </ItemsPanelTemplate>
-                      </ItemsControl.ItemsPanel>
-                      <ItemsControl.ItemTemplate>
-                        <DataTemplate x:DataType="local:WorldIncomeRowViewModel">
-                          <Grid>
-                            <Grid.ColumnDefinitions>
-                              <ColumnDefinition Width="Auto" SharedSizeGroup="IncomeName" />
-                              <ColumnDefinition Width="Auto" SharedSizeGroup="IncomeCapital" />
-                              <ColumnDefinition Width="Auto" SharedSizeGroup="IncomeNodes" />
-                              <ColumnDefinition Width="Auto" SharedSizeGroup="IncomeTotal" />
-                            </Grid.ColumnDefinitions>
-                            <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="6">
-                              <local:IconVisual Moniker="{Binding Icon}" Width="18" Height="18" VerticalAlignment="Center" />
-                              <TextBlock Classes="body" Text="{Binding Name}" VerticalAlignment="Center" />
-                            </StackPanel>
-                            <TextBlock Grid.Column="1" Classes="income-cell body" Text="{Binding CapitalIncomeText}" Foreground="{StaticResource SecondaryTextBrush}" />
-                            <TextBlock Grid.Column="2" Classes="income-cell body" Text="{Binding ResourceNodesIncomeText}" Foreground="{StaticResource SecondaryTextBrush}" />
-                            <TextBlock Grid.Column="3" Classes="income-cell body" Text="{Binding IncomeText}" />
-                          </Grid>
-                        </DataTemplate>
-                      </ItemsControl.ItemTemplate>
-                    </ItemsControl>
-                  </StackPanel>
-                </StackPanel>
-                <StackPanel Spacing="8"
-                            Grid.IsSharedSizeScope="True"
-                            DataContext="{Binding Status.Terrain}"
-                            x:DataType="local:WorldTerrainViewModel">
-                  <local:OutlinedTextBlock Text="{local:Text 'Land transformed'}" Classes="h4" />
-                  <ItemsControl ItemsSource="{Binding Rows}">
-                    <ItemsControl.ItemsPanel>
-                      <ItemsPanelTemplate>
-                        <StackPanel Spacing="4" />
-                      </ItemsPanelTemplate>
-                    </ItemsControl.ItemsPanel>
-                    <ItemsControl.ItemTemplate>
-                      <DataTemplate x:DataType="local:WorldTerrainRowViewModel">
-                        <Grid>
-                          <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="Auto" SharedSizeGroup="TerrainName" />
-                            <ColumnDefinition Width="Auto" SharedSizeGroup="TerrainPercentage" />
-                          </Grid.ColumnDefinitions>
-                          <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="6">
-                            <local:SpriteVisual Classes="terrain-shield" SpriteKey="{Binding ShieldKey}" Stretch="Uniform" />
-                            <TextBlock Classes="terrain-cell body" Classes.own="{Binding IsViewPlayer}" Text="{Binding Name}" VerticalAlignment="Center" />
-                          </StackPanel>
-                          <TextBlock Grid.Column="1" Classes="income-cell terrain-cell body" Classes.own="{Binding IsViewPlayer}" Text="{Binding PercentageText}" />
-                        </Grid>
-                      </DataTemplate>
-                    </ItemsControl.ItemTemplate>
-                  </ItemsControl>
-                </StackPanel>
-              </StackPanel>
-            </ToolTip>
-          </ToolTip.Tip>
-          <ContentControl Content="{Binding Status.Resources}"
-                          Classes="caption"
-                          Foreground="{StaticResource PrimaryTextBrush}"
-                          IsHitTestVisible="False" />
-        </Border>
-
         <Border Classes="hud-prompt cached"
                 HorizontalAlignment="Center"
                 IsVisible="{Binding ActionPromptText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
@@ -234,90 +112,20 @@
         </Border>
       </StackPanel>
 
-      <StackPanel x:Name="SystemCluster" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,6,6,0">
-        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-          <Panel Classes="cached">
-            <local:OutlinedTextBlock Classes="world-turn" Text="{Binding Status.TurnText}" />
-          </Panel>
-          <Panel x:Name="MinimapFrame" Classes="world-minimap cached">
-            <Panel Classes="minimap-compass">
-              <Panel.RenderTransform>
-                <Rotate3DTransform AngleX="36" Depth="560" />
-              </Panel.RenderTransform>
-              <Ellipse Classes="minimap-backdrop" />
-              <local:PlateChrome Classes="socket minimap-border" local:PlateChrome.TextureSeed="6" />
-              <Ellipse Classes="plate-texture" />
-              <local:MinimapVisual x:Name="Minimap" />
-              <Panel Classes="minimap-direction" RenderTransform="rotate(0deg)">
-                <Panel Classes="minimap-direction-badge">
-                  <Path Data="M 0,6 Q 15,0 30,6 L 24,17 L 15,26 L 6,17 Z" />
-                  <local:OutlinedTextBlock Text="{local:Text 'N'}" />
-                </Panel>
-              </Panel>
-              <Panel Classes="minimap-direction" RenderTransform="rotate(90deg)">
-                <Panel Classes="minimap-direction-badge">
-                  <Path Data="M 0,6 Q 15,0 30,6 L 24,17 L 15,26 L 6,17 Z" />
-                  <local:OutlinedTextBlock Text="{local:Text 'E'}" />
-                </Panel>
-              </Panel>
-              <Panel Classes="minimap-direction" RenderTransform="rotate(180deg)">
-                <Panel Classes="minimap-direction-badge">
-                  <Path Data="M 0,6 Q 15,0 30,6 L 24,17 L 15,26 L 6,17 Z" />
-                  <local:OutlinedTextBlock Text="{local:Text 'S'}" />
-                </Panel>
-              </Panel>
-              <Panel Classes="minimap-direction" RenderTransform="rotate(270deg)">
-                <Panel Classes="minimap-direction-badge">
-                  <Path Data="M 0,6 Q 15,0 30,6 L 24,17 L 15,26 L 6,17 Z" />
-                  <local:OutlinedTextBlock Text="{local:Text 'W'}" />
-                </Panel>
-              </Panel>
-            </Panel>
-            <Button Classes="socket world minimap-lord" local:PlateChrome.TextureSeed="5" Command="{Binding OpenDiplomacyCommand}">
-              <Border Classes="minimap-portrait">
-                <Panel>
-                  <local:SpriteVisual SpriteKey="{Binding Status.PortraitKey}" />
-                  <Border Classes="minimap-portrait-overlay" />
-                </Panel>
-              </Border>
-            </Button>
-            <Button Classes="socket world minimap-menu" local:PlateChrome.TextureSeed="4" Command="{Binding OpenGameMenuCommand}">
-              <local:IconVisual Moniker="Menu" />
-            </Button>
-          </Panel>
-        </StackPanel>
-
-        <Panel x:Name="ObjectivePanel"
-               Classes="cached"
-               HorizontalAlignment="Right"
-               IsVisible="{Binding ObjectiveText, Converter={x:Static ObjectConverters.IsNotNull}}">
-          <StackPanel Classes="world-objective" Spacing="2">
-            <Button Classes="world-objective-toggle" Command="{Binding ToggleObjectiveCommand}">
-              <StackPanel Orientation="Horizontal" Spacing="6" HorizontalAlignment="Right">
-                <local:OutlinedTextBlock Classes="world-objective-heading" Text="{local:Text 'Objective'}" Foreground="{StaticResource AccentBrush}" />
-                <Panel>
-                  <local:IconVisual Classes="chevron" Moniker="Collapse" IsVisible="{Binding IsObjectiveExpanded}" />
-                  <local:IconVisual Classes="chevron" Moniker="Expand" IsVisible="{Binding !IsObjectiveExpanded}" />
-                </Panel>
-              </StackPanel>
-            </Button>
-            <StackPanel IsVisible="{Binding IsObjectiveExpanded}" Spacing="2">
-              <Panel>
-                <local:OutlinedTextBlock Classes="world-objective-text"
-                                         Text="{Binding ObjectiveText}"
-                                         Foreground="{StaticResource PrimaryTextBrush}" />
-                <local:OutlinedTextBlock x:Name="ObjectiveHighlight"
-                                         Classes="world-objective-text highlight"
-                                         Text="{Binding ObjectiveText}" />
-              </Panel>
-              <local:OutlinedTextBlock Classes="world-objective-text"
-                                       Text="{Binding ObjectiveProgressText}"
-                                       Foreground="{StaticResource SecondaryTextBrush}"
-                                       IsVisible="{Binding ObjectiveProgressText, Converter={x:Static ObjectConverters.IsNotNull}}" />
-            </StackPanel>
-          </StackPanel>
-        </Panel>
-      </StackPanel>
+      <Canvas x:Name="MinimapFrame" Classes="world-minimap">
+        <Path Data="M 105.5,0 L 292.5,0 L 292.5,133.5 L 290.5,134.5 L 284.5,134.5 L 282.5,132.5 L 282.5,104.5 L 278.5,100.5 L 271.5,100.5 L 143.5,181.5 L 139.5,182.5 L 6.5,99.5 L 4.5,97.5 L 11.5,92.5 L 132.5,17.5 L 136.5,13.5 L 133.5,9.5 L 105.5,9.5 L 104.5,8.5 L 104.5,0 Z M 147.5,10.5 L 236.5,10.5 L 238.5,13.5 L 235.5,16.5 L 231.5,26.5 L 231.5,36.5 L 234.5,45.5 L 244.5,56.5 L 253.5,60.5 L 259.5,60.5 L 260.5,61.5 L 268.5,60.5 L 279.5,54.5 L 281.5,56.5 L 281.5,90.5 L 276.5,93.5 L 271.5,93.5 L 148.5,16.5 L 145.5,13.5 Z" />
+        <Border Classes="minimap-backdrop" Canvas.Left="12.51" Canvas.Top="17.5">
+          <local:MinimapVisual x:Name="Minimap" />
+        </Border>
+        <Image RenderOptions.BitmapInterpolationMode="HighQuality" Source="avares://Gallean.Client/Theme/Assets/WorldMinimap.webp" />
+        <Button Classes="iron-socket"
+                Canvas.Left="230.1"
+                Canvas.Top="1.37"
+                Background="{StaticResource IronSocketNeutralFaceBrush}"
+                Command="{Binding OpenGameMenuCommand}">
+          <local:IconVisual Moniker="Menu" />
+        </Button>
+      </Canvas>
 
       <Grid x:Name="StackBar" ColumnDefinitions="*,Auto,*" VerticalAlignment="Bottom">
         <ItemsControl Grid.Column="1" Classes="world-stack-bar" ItemsSource="{Binding StackItems}">
@@ -453,36 +261,203 @@
         </ItemsControl>
       </Grid>
 
-      <Panel HorizontalAlignment="Right" VerticalAlignment="Bottom">
-        <local:MedallionCornerDecorator Classes="world-medallion-corner">
-          <Panel>
-            <Panel.RenderTransform>
-              <Rotate3DTransform AngleX="16" Depth="560" />
-            </Panel.RenderTransform>
-            <local:HotkeyHint Classes="medallion" Text="{local:Text 'E'}">
-              <Button x:Name="EndTurnButton"
-                      Classes="world-medallion cached"
-                      Classes.highlighted="{Binding IsEndTurnHighlighted}"
-                      Command="{Binding EndTurnCommand}">
-                <Panel>
-                  <Border Classes="current-player-portrait"
-                          Classes.shown="{Binding CurrentPlayerPortraitKey, Converter={x:Static ObjectConverters.IsNotNull}}"
-                          IsVisible="{Binding CurrentPlayerPortraitKey, Converter={x:Static ObjectConverters.IsNotNull}}">
-                    <Panel>
-                      <local:SpriteVisual SpriteKey="{Binding CurrentPlayerPortraitKey}" />
-                      <Image Source="{x:Static local:MedallionTexture.FaceOverlay}" />
-                    </Panel>
-                  </Border>
-                  <StackPanel Spacing="4" HorizontalAlignment="Center" VerticalAlignment="Center">
-                    <local:EndTurnIconDecorator IsSpinning="{Binding !IsViewPlayerTurn}" />
-                    <local:OutlinedTextBlock Text="{local:Text 'End turn'}" />
+      <Panel x:Name="Nav" Classes="iron-socket-column" Margin="0,0,-2.5,120" HorizontalAlignment="Right" VerticalAlignment="Center">
+        <DockPanel RenderOptions.BitmapInterpolationMode="HighQuality">
+          <Image DockPanel.Dock="Top" Source="avares://Gallean.Client/Theme/Assets/IronSocketColumnTop.webp" />
+          <Image DockPanel.Dock="Bottom" Source="avares://Gallean.Client/Theme/Assets/IronSocketColumnBottom.webp" />
+          <Border />
+        </DockPanel>
+        <StackPanel>
+          <local:HotkeyHint Text="{local:Text 'B'}">
+            <Button Classes="iron-socket" Background="{StaticResource IronSocketBlueFaceBrush}" Foreground="{StaticResource IronSocketBlueInkBrush}" Command="{Binding OpenSpellbookCommand}">
+              <ToolTip.Tip>
+                <ToolTip Classes="action-caption">
+                  <StackPanel Orientation="Horizontal" Spacing="8">
+                    <local:OutlinedTextBlock Classes="action-caption" Text="{local:Text 'Spellbook'}" />
+                    <Border Classes="keycap">
+                      <TextBlock Text="{local:Text 'B'}" />
+                    </Border>
                   </StackPanel>
-                </Panel>
-              </Button>
-            </local:HotkeyHint>
-          </Panel>
-        </local:MedallionCornerDecorator>
-        <local:AnchorPanel Classes="world-caption-anchor medallion" IsVisible="{Binding #EndTurnButton.IsPointerOver}">
+                </ToolTip>
+              </ToolTip.Tip>
+              <local:IconVisual Moniker="Spellbook" />
+            </Button>
+          </local:HotkeyHint>
+          <Button Classes="iron-socket" Background="{StaticResource IronSocketRedFaceBrush}" Foreground="{StaticResource IronSocketRedInkBrush}" Command="{Binding OpenDiplomacyCommand}">
+            <ToolTip.Tip>
+              <ToolTip Classes="action-caption">
+                <local:OutlinedTextBlock Classes="action-caption" Text="{local:Text 'Diplomacy'}" />
+              </ToolTip>
+            </ToolTip.Tip>
+            <local:IconVisual Moniker="Banner" />
+          </Button>
+          <local:HotkeyHint Text="{local:Text 'U'}">
+            <Button Classes="iron-socket" Background="{StaticResource IronSocketGreenFaceBrush}" Command="{Binding OpenQuestCommand}">
+              <ToolTip.Tip>
+                <ToolTip Classes="action-caption">
+                  <StackPanel Orientation="Horizontal" Spacing="8">
+                    <local:OutlinedTextBlock Classes="action-caption" Text="{local:Text 'Quest'}" />
+                    <Border Classes="keycap">
+                      <TextBlock Text="{local:Text 'U'}" />
+                    </Border>
+                  </StackPanel>
+                </ToolTip>
+              </ToolTip.Tip>
+              <local:IconVisual Moniker="Quest" />
+            </Button>
+          </local:HotkeyHint>
+          <Button Classes="iron-socket" Background="{StaticResource IronSocketSandFaceBrush}" Command="{Binding OpenBuildingsCommand}">
+            <ToolTip.Tip>
+              <ToolTip Classes="action-caption">
+                <local:OutlinedTextBlock Classes="action-caption" Text="{local:Text 'Buildings'}" />
+              </ToolTip>
+            </ToolTip.Tip>
+            <local:IconVisual Moniker="Capital" />
+          </Button>
+          <local:HotkeyHint Text="{local:Text 'C'}">
+            <Button Classes="iron-socket" Background="{StaticResource IronSocketOliveFaceBrush}" Command="{Binding OpenCapitalCommand}">
+              <ToolTip.Tip>
+                <ToolTip Classes="action-caption">
+                  <StackPanel Orientation="Horizontal" Spacing="8">
+                    <local:OutlinedTextBlock Classes="action-caption" Text="{local:Text 'Capital'}" />
+                    <Border Classes="keycap">
+                      <TextBlock Text="{local:Text 'C'}" />
+                    </Border>
+                  </StackPanel>
+                </ToolTip>
+              </ToolTip.Tip>
+              <local:IconVisual Moniker="Home" />
+            </Button>
+          </local:HotkeyHint>
+        </StackPanel>
+      </Panel>
+
+      <Canvas x:Name="EndTurn" Classes="world-end-turn">
+        <Path Data="M 0,169.5 L 10,164 L 20,135 L 30,108 L 40,91.5 L 50,86 L 162,85.5 L 170,78.5 L 180,65 L 190,53 L 200,51 L 318,51 L 322,46 L 330,34 L 340,30 L 350,20 L 360,15 L 372,15 L 390,10 L 400,6 L 420,3 L 440,3.5 L 460,11.5 L 480,21 L 500,42 L 510,64 L 514,140 L 515,169.5 Z" />
+        <Panel Classes="world-end-turn-face" Canvas.Left="368.75" Canvas.Top="40.4">
+          <Ellipse Classes="backdrop" />
+          <Border Classes="current-player-portrait">
+            <Panel>
+              <local:SpriteVisual SpriteKey="{Binding CurrentPlayerPortraitKey}" />
+              <Border Classes="overlay" Classes.inactive="{Binding !IsViewPlayerTurn}" />
+            </Panel>
+          </Border>
+          <Ellipse Classes="lit" Classes.highlighted="{Binding IsEndTurnHighlighted}" />
+          <Ellipse Classes="hover" IsVisible="{Binding #EndTurnButton.IsPointerOver}" />
+        </Panel>
+        <Image RenderOptions.BitmapInterpolationMode="HighQuality" Source="avares://Gallean.Client/Theme/Assets/WorldEndTurn.webp" />
+        <Panel Classes="world-resources"
+               Canvas.Left="30"
+               Canvas.Top="150.9"
+               ToolTip.Placement="Top"
+               ToolTip.VerticalOffset="-4"
+               ToolTip.ShowDelay="0">
+          <ToolTip.Tip>
+            <ToolTip MaxWidth="480">
+              <StackPanel Spacing="24">
+                <StackPanel Spacing="8"
+                            Grid.IsSharedSizeScope="True"
+                            DataContext="{Binding Status.Income}"
+                            x:DataType="local:WorldIncomeViewModel">
+                  <local:OutlinedTextBlock Text="{local:Text 'Income per turn'}" Classes="h4" />
+                  <StackPanel Spacing="4">
+                    <Grid>
+                      <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" SharedSizeGroup="IncomeName" />
+                        <ColumnDefinition Width="Auto" SharedSizeGroup="IncomeCapital" />
+                        <ColumnDefinition Width="Auto" SharedSizeGroup="IncomeNodes" />
+                        <ColumnDefinition Width="Auto" SharedSizeGroup="IncomeTotal" />
+                      </Grid.ColumnDefinitions>
+                      <TextBlock Grid.Column="1" Classes="income-cell caption" Text="{local:Text 'Capital'}" Foreground="{StaticResource SecondaryTextBrush}" />
+                      <TextBlock Grid.Column="2" Classes="income-cell caption" Text="{local:Text 'Sources'}" Foreground="{StaticResource SecondaryTextBrush}" />
+                      <TextBlock Grid.Column="3" Classes="income-cell caption" Text="{local:Text 'Total'}" Foreground="{StaticResource SecondaryTextBrush}" />
+                    </Grid>
+                    <ItemsControl ItemsSource="{Binding Rows}">
+                      <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                          <StackPanel Spacing="4" />
+                        </ItemsPanelTemplate>
+                      </ItemsControl.ItemsPanel>
+                      <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="local:WorldIncomeRowViewModel">
+                          <Grid>
+                            <Grid.ColumnDefinitions>
+                              <ColumnDefinition Width="Auto" SharedSizeGroup="IncomeName" />
+                              <ColumnDefinition Width="Auto" SharedSizeGroup="IncomeCapital" />
+                              <ColumnDefinition Width="Auto" SharedSizeGroup="IncomeNodes" />
+                              <ColumnDefinition Width="Auto" SharedSizeGroup="IncomeTotal" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="6">
+                              <local:IconVisual Moniker="{Binding Icon}" Width="18" Height="18" VerticalAlignment="Center" />
+                              <TextBlock Classes="body" Text="{Binding Name}" VerticalAlignment="Center" />
+                            </StackPanel>
+                            <TextBlock Grid.Column="1" Classes="income-cell body" Text="{Binding CapitalIncomeText}" Foreground="{StaticResource SecondaryTextBrush}" />
+                            <TextBlock Grid.Column="2" Classes="income-cell body" Text="{Binding ResourceNodesIncomeText}" Foreground="{StaticResource SecondaryTextBrush}" />
+                            <TextBlock Grid.Column="3" Classes="income-cell body" Text="{Binding IncomeText}" />
+                          </Grid>
+                        </DataTemplate>
+                      </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                  </StackPanel>
+                </StackPanel>
+                <StackPanel Spacing="8"
+                            Grid.IsSharedSizeScope="True"
+                            DataContext="{Binding Status.Terrain}"
+                            x:DataType="local:WorldTerrainViewModel">
+                  <local:OutlinedTextBlock Text="{local:Text 'Land transformed'}" Classes="h4" />
+                  <ItemsControl ItemsSource="{Binding Rows}">
+                    <ItemsControl.ItemsPanel>
+                      <ItemsPanelTemplate>
+                        <StackPanel Spacing="4" />
+                      </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                      <DataTemplate x:DataType="local:WorldTerrainRowViewModel">
+                        <Grid>
+                          <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" SharedSizeGroup="TerrainName" />
+                            <ColumnDefinition Width="Auto" SharedSizeGroup="TerrainPercentage" />
+                          </Grid.ColumnDefinitions>
+                          <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="6">
+                            <local:SpriteVisual Classes="terrain-shield" SpriteKey="{Binding ShieldKey}" Stretch="Uniform" />
+                            <TextBlock Classes="terrain-cell body" Classes.own="{Binding IsViewPlayer}" Text="{Binding Name}" VerticalAlignment="Center" />
+                          </StackPanel>
+                          <TextBlock Grid.Column="1" Classes="income-cell terrain-cell body" Classes.own="{Binding IsViewPlayer}" Text="{Binding PercentageText}" />
+                        </Grid>
+                      </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                  </ItemsControl>
+                </StackPanel>
+              </StackPanel>
+            </ToolTip>
+          </ToolTip.Tip>
+          <Viewbox>
+            <ContentControl Content="{Binding Status.Resources}" />
+          </Viewbox>
+        </Panel>
+
+        <Button Classes="world-plate"
+                Canvas.Left="205.97"
+                Canvas.Top="58.66"
+                Command="{Binding SelectPreviousStackCommand}">
+          <local:IconVisual Moniker="ChevronsLeft" />
+        </Button>
+        <local:HotkeyHint Canvas.Left="264.96" Canvas.Top="58.66" Text="{local:Text 'N'}">
+          <Button Classes="world-plate" Command="{Binding SelectNextStackCommand}">
+            <local:IconVisual Moniker="ChevronsRight" />
+          </Button>
+        </local:HotkeyHint>
+
+        <local:HotkeyHint Canvas.Left="368.75" Canvas.Top="40.4" Text="{local:Text 'E'}">
+          <Button x:Name="EndTurnButton" Classes="world-end-turn-button" Command="{Binding EndTurnCommand}">
+            <Panel>
+              <local:EndTurnIconDecorator IsSpinning="{Binding !IsViewPlayerTurn}" />
+              <local:OutlinedTextBlock Text="{local:Text 'End turn'}" />
+              <local:OutlinedTextBlock Classes="world-turn" Text="{Binding Status.TurnText}" />
+            </Panel>
+          </Button>
+        </local:HotkeyHint>
+        <local:AnchorPanel Classes="world-caption-anchor" Canvas.Left="368.75" IsVisible="{Binding #EndTurnButton.IsPointerOver}">
           <StackPanel Classes="world-caption">
             <Border Classes="keycap">
               <TextBlock Text="{local:Text 'E'}" />
@@ -493,7 +468,8 @@
             </Border>
           </StackPanel>
         </local:AnchorPanel>
-        <local:AnchorPanel Classes="world-caption-anchor medallion delayed"
+        <local:AnchorPanel Classes="world-caption-anchor delayed"
+                           Canvas.Left="368.75"
                            Classes.shown="{Binding !IsViewPlayerTurn}"
                            IsVisible="{Binding !IsViewPlayerTurn}">
           <StackPanel Classes="world-caption" IsVisible="{Binding !IsFastForward}">
@@ -507,7 +483,7 @@
             <local:OutlinedTextBlock Classes="world-caption" Text="{local:Text 'Fast forward'}" />
           </StackPanel>
         </local:AnchorPanel>
-      </Panel>
+      </Canvas>
     </Panel>
 
     <Popup x:Name="PositionInfoPopup"

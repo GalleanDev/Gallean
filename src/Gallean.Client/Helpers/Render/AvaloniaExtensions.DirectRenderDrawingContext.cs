@@ -6,8 +6,15 @@ namespace Gallean.Client;
 
 internal static partial class AvaloniaExtensions
 {
-    private sealed class DirectRenderDrawingContext(IDrawingContextImplWithEffects inner) : IDrawingContextImplWithEffects
+    private sealed class DirectRenderDrawingContext(
+        IDrawingContextImplWithEffects inner,
+        IDrawingContextImplWithBackdropSupport backdrop) :
+        IDrawingContextImplWithEffects,
+        IDrawingContextImplWithBackdropSupport
     {
+        public bool SupportsBackdrop => backdrop.SupportsBackdrop;
+        public bool IsBackdropSamplingSafe => backdrop.IsBackdropSamplingSafe;
+
         public Matrix Transform
         {
             get => inner.Transform;
@@ -45,6 +52,9 @@ internal static partial class AvaloniaExtensions
         public void PopTextOptions() => inner.PopTextOptions();
         public void PushEffect(Rect? clipRect, IEffect effect) => inner.PushEffect(clipRect, effect);
         public void PopEffect() => inner.PopEffect();
+        public IDrawingContextBackdropSnapshotImpl CreateBackdropSnapshot(PixelSize size) => backdrop.CreateBackdropSnapshot(size);
+        public void DrawVolatileBackdropEffect(Rect bounds, IEffect effect) => backdrop.DrawVolatileBackdropEffect(bounds, effect);
+        public void DrawRetainedBackdropEffect(IDrawingContextBackdropSnapshotImpl snapshot, PixelRect snapshotBounds, IReadOnlyList<PixelRect> dirtyRects, IEffect effect, Rect bounds) => backdrop.DrawRetainedBackdropEffect(snapshot, snapshotBounds, dirtyRects, effect, bounds);
         public object? GetFeature(Type t) => inner.GetFeature(t);
         public void Dispose() => inner.Dispose();
     }

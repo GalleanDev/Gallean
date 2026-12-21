@@ -65,6 +65,7 @@ internal static partial class Icons
             IconMoniker.Heal => HealIcon,
             IconMoniker.HighLevel => HighLevelIcon,
             IconMoniker.Hitpoint => HitpointIcon,
+            IconMoniker.Home => HomeIcon,
             IconMoniker.Human => HumanIcon,
             IconMoniker.Immunity => DefendIcon,
             IconMoniker.IncreaseDamage => IncreaseDamageIcon,

@@ -56,6 +56,7 @@ internal enum IconMoniker
     Heal,
     HighLevel,
     Hitpoint,
+    Home,
     Human,
     Immunity,
     IncreaseDamage,

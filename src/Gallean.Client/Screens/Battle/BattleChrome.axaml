@@ -193,25 +193,6 @@
     <Setter Property="IsVisible" Value="False" />
   </Style>
 
-  <Style Selector="ToolTip.action-caption">
-    <Setter Property="Template">
-      <ControlTemplate>
-        <ContentPresenter Content="{TemplateBinding Content}" />
-      </ControlTemplate>
-    </Setter>
-  </Style>
-  <Style Selector="local|OutlinedTextBlock.action-caption">
-    <Setter Property="VerticalAlignment" Value="Center" />
-    <Setter Property="Foreground" Value="{StaticResource PrimaryTextBrush}" />
-    <Setter Property="FontFamily" Value="{StaticResource FontFamilySerif}" />
-    <Setter Property="FontSize" Value="{StaticResource FontSizeLg}" />
-    <Setter Property="Outline" Value="{StaticResource UnitPortraitHitpointsOutlineBrush}" />
-    <Setter Property="OutlineThickness" Value="1" />
-    <Setter Property="Effect">
-      <DropShadowEffect OffsetX="0" OffsetY="1" BlurRadius="2" Opacity="1" Color="{x:Static local:Theme+UnitPortrait.HitpointsShadowColor}" />
-    </Setter>
-  </Style>
-
   <Style Selector="Border.target-plate">
     <Setter Property="Padding" Value="8,8,16,8" />
   </Style>

@@ -3207,6 +3207,16 @@ public sealed class WorldScreenViewModelTests
 
         gameViewModel.CloseScreen(screen);
 
+        Assert.That(world.OpenBuildingsCommand.CanExecute(null), Is.True);
+
+        world.OpenBuildingsCommand.Execute(null);
+
+        ManagementScreenViewModel buildings = Assert.IsOfType<ManagementScreenViewModel>(gameViewModel.TopScreen);
+
+        Assert.IsOfType<BuildingTabViewModel>(buildings.SelectedTab);
+
+        gameViewModel.CloseScreen(buildings);
+
         await world.HandleMapClickAsync(new WorldPosition(4, 4), null, 1);
 
         Assert.That(gameViewModel.TopScreen, Is.InstanceOf<ManagementScreenViewModel>());
@@ -3455,7 +3465,6 @@ public sealed class WorldScreenViewModelTests
         WorldStatusViewModel expectedStatus = new(
             human.Id,
             "Turn 1",
-            new AssetSpriteKey.LordFace(WorldRace.Undead, 0, IsLarge: false) { ModId = null },
             new ResourceSetViewModel(new WorldResourceSet(350, 26, 2, 3, 4, 5), new WorldResourceSet(250, 1, 2, 3, 4, 5), ResourceSetProjection.All),
             new WorldIncomeViewModel(new WorldGetPlayerInfoCommand.Result(
                 TotalIncome: new WorldResourceSet(100, 25, 0, 0, 0, 0),
@@ -6369,167 +6378,6 @@ public sealed class WorldScreenViewModelTests
     }
 
     [Test]
-    public void CollapseObjectiveTest()
-    {
-        WorldMap map = TestHelpers.SimpleMap(2, 1);
-        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Human, map);
-
-        (GameSession session, _) = new TestWorldEngineBuilder()
-            .WithMap(map)
-            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
-            .WithPlayer(player)
-            .WithScenarioState(WorldScenarioState.Empty with { ObjectiveTextId = new ScenarioTextId("Hold the pass.") })
-            .BuildSession();
-
-        GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
-        GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
-        WorldScreenViewModel world = new(gameModel, gameViewModel, new RandomProvider(0));
-        gameViewModel.ShowScreen(world);
-        world.CompleteGameStart();
-
-        Assert.That(world.ObjectiveText, Is.EqualTo("Hold the pass."));
-        Assert.That(world.ObjectiveProgressText, Is.Null);
-        Assert.That(world.IsObjectiveExpanded, Is.True);
-
-        world.ToggleObjectiveCommand.Execute(null);
-
-        Assert.That(world.IsObjectiveExpanded, Is.False);
-
-        world.ToggleObjectiveCommand.Execute(null);
-
-        Assert.That(world.IsObjectiveExpanded, Is.True);
-    }
-
-    [Test]
-    public void LandObjectiveProgressTest()
-    {
-        WorldMap map = TestHelpers.BuildMap([
-            "HH..",
-            "...."
-        ]);
-        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Human, map);
-
-        ScenarioEventDefinition scenarioEvent = new(
-            Id: new ScenarioEventId("Event1"),
-            AffectedRaces: [WorldRace.Human],
-            VerifiedRaces: [WorldRace.Human],
-            Conditions: [new ScenarioEventTransformingLandCondition(50)],
-            Effects: [new ScenarioEventWinEffect(player.Id)],
-            Enabled: true,
-            OccurOnce: true,
-            Chance: 100,
-            Order: 0);
-
-        (GameSession session, _) = new TestWorldEngineBuilder()
-            .WithMap(map)
-            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
-            .WithPlayer(player)
-            .WithScenarioEvent(scenarioEvent)
-            .WithScenarioState(WorldScenarioState.Empty with { ObjectiveTextId = new ScenarioTextId("Transform half the land.") })
-            .BuildSession();
-
-        GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
-        GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
-        WorldScreenViewModel world = new(gameModel, gameViewModel, new RandomProvider(0));
-        gameViewModel.ShowScreen(world);
-        world.CompleteGameStart();
-
-        Assert.That(world.ObjectiveText, Is.EqualTo("Transform half the land."));
-        Assert.That(world.ObjectiveProgressText, Is.EqualTo("Land transformed: 25%"));
-    }
-
-    [Test]
-    public async Task ObjectiveChangeTest()
-    {
-        WorldMap map = TestHelpers.SimpleMap(2, 1);
-        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Human, map);
-
-        ScenarioEventDefinition scenarioEvent = new(
-            Id: new ScenarioEventId("Event1"),
-            AffectedRaces: [WorldRace.Human],
-            VerifiedRaces: [WorldRace.Human],
-            Conditions: [new ScenarioEventFrequencyCondition(1)],
-            Effects:
-            [
-                new ScenarioEventChangeObjectiveEffect(new ScenarioTextId("Capture the city.")),
-                new ScenarioEventPopupEffect(new ScenarioTextId("The city has fallen."), ScenarioEventPopupAudience.Triggerer, null, IsPortraitLeft: true, IsPortraitTriggerer: false)
-            ],
-            Enabled: true,
-            OccurOnce: true,
-            Chance: 100,
-            Order: 0);
-
-        (GameSession session, _) = new TestWorldEngineBuilder()
-            .WithMap(map)
-            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
-            .WithPlayer(player)
-            .WithScenarioEvent(scenarioEvent)
-            .WithScenarioState(WorldScenarioState.Empty with { ObjectiveTextId = new ScenarioTextId("Hold the pass.") })
-            .BuildSession();
-
-        TestAudioPlayer audioPlayer = new();
-        GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
-        GameViewModel gameViewModel = new TestGameViewModelBuilder().WithAudioPlayer(audioPlayer).Build();
-        WorldScreenViewModel world = new(gameModel, gameViewModel, new RandomProvider(0));
-        gameViewModel.ShowScreen(world);
-        world.CompleteGameStart();
-        world.ToggleObjectiveCommand.Execute(null);
-
-        List<string?> changes = [];
-        world.ObjectiveChanged += () => changes.Add(world.ObjectiveText);
-
-        await gameModel.World.DispatchCommandAsync(new WorldStartGameCommand());
-
-        ScenarioEventPopupViewModel popup = Assert.IsOfType<ScenarioEventPopupViewModel>(gameViewModel.TopScreen);
-
-        Assert.That(
-            popup.Messages,
-            Is.EqualTo(new ScenarioEventPopupMessageViewModel[]
-            {
-                new(new ScenarioEventPopupMessage([new ScenarioTextSpan("The city has fallen.", ScenarioTextSpanType.Text)], Emote: null, "", PortraitKey: null, IsPortraitLeft: true, Voice: new AssetSoundKey.ScenarioEventVoice(new ScenarioId("test-scenario"), new ScenarioTextId("The city has fallen.")) { ModId = null }))
-            }));
-        Assert.That(world.ObjectiveText, Is.EqualTo("Hold the pass."));
-        Assert.That(world.IsObjectiveExpanded, Is.False);
-        Assert.That(changes, Is.Empty);
-        Assert.That(audioPlayer.Actions, Is.EqualTo([
-            "Music:ambient-music/3,world-music/7,ambient-music/5,world-music/9,ambient-music/7,world-music/8,ambient-music/6,world-music/0,ambient-music/10,world-music/5,ambient-music/1,world-music/2,ambient-music/4,world-music/10,ambient-music/0,world-music/4,ambient-music/2,world-music/6,ambient-music/9,world-music/1,ambient-music/8,world-music/3",
-            "Sound:turn-start",
-            "Voice:scenario-event-voice/test-scenario/the city has fallen.",
-            "Sound:interface-open"
-        ]));
-
-        audioPlayer.Actions.Clear();
-        gameViewModel.EscapeCommand.Execute(null);
-
-        Assert.That(gameViewModel.TopScreen, Is.SameAs(world));
-        Assert.That(world.ObjectiveText, Is.EqualTo("Capture the city."));
-        Assert.That(world.IsObjectiveExpanded, Is.True);
-        Assert.That(changes, Is.EqualTo(["Capture the city."]));
-        Assert.That(audioPlayer.Actions, Is.EqualTo(["Stop:scenario-event-voice/test-scenario/the city has fallen."]));
-    }
-
-    [Test]
-    public void NoObjectiveTest()
-    {
-        WorldMap map = TestHelpers.SimpleMap(2, 1);
-        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Human, map);
-
-        (GameSession session, _) = new TestWorldEngineBuilder()
-            .WithMap(map)
-            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
-            .WithPlayer(player)
-            .BuildSession();
-
-        GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
-        GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
-        WorldScreenViewModel world = new(gameModel, gameViewModel, new RandomProvider(0));
-        gameViewModel.ShowScreen(world);
-        world.CompleteGameStart();
-
-        Assert.That(world.ObjectiveText, Is.Null);
-    }
-
-    [Test]
     public async Task ThiefActionMineResultTest()
     {
         WorldMap map = TestHelpers.SimpleMap(3, 3);
@@ -9056,7 +8904,7 @@ public sealed class WorldScreenViewModelTests
     }
 
     [Test]
-    public async Task AiTurnPortraitTest()
+    public async Task CurrentPlayerPortraitTest()
     {
         WorldMap map = TestHelpers.SimpleMap(4, 1);
         WorldPlayer human = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map);
@@ -9105,7 +8953,7 @@ public sealed class WorldScreenViewModelTests
         await gameModel.World.DispatchCommandAsync(new WorldStartGameCommand());
 
         Assert.That(world.IsViewPlayerTurn, Is.True);
-        Assert.That(world.CurrentPlayerPortraitKey, Is.Null);
+        Assert.That(world.CurrentPlayerPortraitKey, Is.EqualTo(new AssetSpriteKey.LordFace(WorldRace.Undead, 0, IsLarge: true) { ModId = null }));
 
         await world.EndTurnCommand.ExecuteAsync(null);
 
@@ -9124,7 +8972,7 @@ public sealed class WorldScreenViewModelTests
 
         Assert.That(world.RenderRequest.Animation, Is.Null);
         Assert.That(world.IsViewPlayerTurn, Is.True);
-        Assert.That(world.CurrentPlayerPortraitKey, Is.Null);
+        Assert.That(world.CurrentPlayerPortraitKey, Is.EqualTo(new AssetSpriteKey.LordFace(WorldRace.Undead, 0, IsLarge: true) { ModId = null }));
     }
 
     [Test]

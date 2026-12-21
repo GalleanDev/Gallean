@@ -1003,6 +1003,31 @@ internal static class Theme
             public static Color NoMovesColor { get; } = Color.FromRgb(214, 150, 96);
         }
 
+        public static class EndTurn
+        {
+            public static Color InkColor { get; } = Color.FromRgb(244, 236, 214);
+            public static Color MutedInkColor { get; } = Color.FromRgb(200, 206, 224);
+            public static Color InkShadowColor { get; } = Color.FromArgb(230, 0, 0, 0);
+            public static Color BackdropColor { get; } = Color.FromRgb(12, 10, 9);
+            public static Color PortraitOverlayTopColor { get; } = Color.FromArgb(48, 8, 6, 5);
+            public static Color PortraitOverlayMiddleColor { get; } = Color.FromArgb(0, 8, 6, 5);
+            public static Color PortraitOverlayLowerColor { get; } = Color.FromArgb(192, 8, 6, 5);
+            public static Color PortraitOverlayBottomColor { get; } = Color.FromArgb(240, 8, 6, 5);
+            public static Color PortraitInactiveOverlayTopColor { get; } = Color.FromArgb(144, 8, 6, 5);
+            public static Color PortraitInactiveOverlayMiddleColor { get; } = Color.FromArgb(128, 8, 6, 5);
+            public static Color PortraitInactiveOverlayLowerColor { get; } = Color.FromArgb(208, 8, 6, 5);
+            public static Color FaceHoverCenterColor { get; } = Color.FromArgb(24, 255, 230, 180);
+            public static Color FaceHoverMiddleColor { get; } = Color.FromArgb(48, 255, 224, 160);
+            public static Color FaceHoverEdgeColor { get; } = Color.FromArgb(128, 255, 204, 120);
+            public static Color FaceLitCenterColor { get; } = Color.FromArgb(0, 255, 200, 100);
+            public static Color FaceLitInnerColor { get; } = Color.FromArgb(24, 255, 200, 100);
+            public static Color FaceLitOuterColor { get; } = Color.FromArgb(128, 255, 192, 80);
+            public static Color FaceLitEdgeColor { get; } = Color.FromArgb(230, 255, 216, 140);
+            public static Color DisabledOverlayColor { get; } = Color.FromArgb(140, 10, 9, 10);
+            public static Color PlateHoverInkColor { get; } = Color.FromRgb(255, 240, 206);
+            public static Color PlateHoverGlowColor { get; } = Color.FromRgb(255, 190, 92);
+        }
+
         public static Color BackdropColor { get; } = Color.FromRgb(18, 17, 21);
         public static Color HoverCursorInnerColor { get; } = Color.FromArgb(250, 255, 252, 190);
         public static Color HoverCursorOuterColor { get; } = Color.FromArgb(240, 222, 212, 72);
@@ -1011,31 +1036,20 @@ internal static class Theme
         public static Color CursorHaloColor { get; } = Color.FromArgb(120, 0, 0, 0);
     }
 
-    public static class Medallion
+    public static class IronSocket
     {
-        public static Color GoldColor { get; } = Color.FromRgb(122, 84, 46);
-        public static Color GoldLightColor { get; } = Color.FromRgb(200, 156, 92);
-        public static Color GoldDarkColor { get; } = Color.FromRgb(48, 30, 14);
-        public static Color StoneColor { get; } = Color.FromRgb(40, 40, 39);
-        public static Color ChannelColor { get; } = Color.FromRgb(24, 24, 23);
-        public static Color ShineColor { get; } = Color.FromRgb(255, 244, 214);
-        public static Color SlotColor { get; } = Color.FromRgb(26, 16, 10);
-        public static Color BorderBackdropColor { get; } = Color.FromRgb(22, 12, 7);
-        public static Color InsetColor { get; } = Color.FromRgb(10, 8, 6);
-        public static Color HaloColor { get; } = Color.FromArgb(110, 0, 0, 0);
-        public static Color FaceColor { get; } = Color.FromRgb(2, 3, 5);
-        public static Color FaceEdgeColor { get; } = Color.FromRgb(3, 22, 28);
-        public static Color FaceGlowColor { get; } = Color.FromRgb(40, 98, 104);
-        public static Color FaceHoverEdgeColor { get; } = Color.FromRgb(6, 34, 42);
-        public static Color FaceHoverGlowColor { get; } = Color.FromRgb(70, 140, 150);
-        public static Color FaceLitColor { get; } = Color.FromRgb(20, 110, 140);
-        public static Color FaceLitEdgeColor { get; } = Color.FromRgb(60, 180, 205);
-        public static Color FaceLitGlowColor { get; } = Color.FromRgb(170, 236, 246);
-        public static Color FaceLitHoverColor { get; } = Color.FromRgb(30, 130, 160);
-        public static Color FaceLitHoverEdgeColor { get; } = Color.FromRgb(90, 200, 224);
-        public static Color FaceLitHoverGlowColor { get; } = Color.FromRgb(210, 248, 252);
-        public static Color FaceOverlayColor { get; } = Color.FromArgb(60, 2, 3, 5);
-        public static Color InkColor { get; } = Color.FromRgb(238, 240, 242);
+        public static Color InkColor { get; } = Color.FromRgb(220, 211, 172);
+        public static Color InkOutlineColor { get; } = Color.FromRgb(14, 11, 7);
+        public static Color NeutralFaceColor { get; } = Color.FromRgb(97, 92, 79);
+        public static Color BlueFaceColor { get; } = Color.FromRgb(57, 84, 110);
+        public static Color RedFaceColor { get; } = Color.FromRgb(104, 65, 62);
+        public static Color GreenFaceColor { get; } = Color.FromRgb(70, 90, 73);
+        public static Color SandFaceColor { get; } = Color.FromRgb(106, 101, 75);
+        public static Color OliveFaceColor { get; } = Color.FromRgb(95, 95, 74);
+        public static Color BlueInkColor { get; } = Color.FromRgb(188, 220, 226);
+        public static Color RedInkColor { get; } = Color.FromRgb(221, 202, 189);
+        public static Color BackdropColor { get; } = Color.FromRgb(12, 10, 9);
+        public static Color DisabledOverlayColor { get; } = Color.FromArgb(140, 10, 9, 10);
     }
 
     public static class Minimap
@@ -1052,8 +1066,7 @@ internal static class Theme
         public static Color LifeManaColor { get; } = Color.FromRgb(112, 228, 244);
         public static Color InfernalManaColor { get; } = Color.FromRgb(255, 76, 28);
         public static Color GroveManaColor { get; } = Color.FromRgb(96, 210, 64);
-        public static Color PortraitHoverOverlayColor { get; } = Color.FromArgb(48, 255, 236, 200);
-        public static Color DirectionTextColor { get; } = Color.FromRgb(34, 20, 8);
+        public static Color BackdropColor { get; } = Color.FromArgb(192, 6, 6, 9);
     }
 
     internal static class DevTools

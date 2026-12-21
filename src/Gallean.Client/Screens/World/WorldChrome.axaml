@@ -13,14 +13,6 @@
     <Setter Property="Opacity" Value="0" />
   </Style>
 
-  <Style Selector="Border.world-plate">
-    <Setter Property="Padding" Value="14,6" />
-    <Setter Property="Background" Value="{StaticResource HudPlateBrush}" />
-    <Setter Property="BorderBrush" Value="{StaticResource HudPlateBorderBrush}" />
-    <Setter Property="BorderThickness" Value="1" />
-    <Setter Property="CornerRadius" Value="{StaticResource RadiusXl}" />
-    <Setter Property="BoxShadow" Value="{x:Static local:Theme+Hud.PlateShadow}" />
-  </Style>
   <Style Selector="TextBlock.income-cell">
     <Setter Property="Margin" Value="20,0,0,0" />
     <Setter Property="HorizontalAlignment" Value="Right" />
@@ -37,61 +29,6 @@
     <Setter Property="Width" Value="24" />
     <Setter Property="Height" Value="24" />
     <Setter Property="VerticalAlignment" Value="Center" />
-  </Style>
-  <Style Selector="Border.world-plate.panel">
-    <Setter Property="Background" Value="{StaticResource HudPanelBrush}" />
-  </Style>
-  <Style Selector="StackPanel.world-objective">
-    <Setter Property="Width" Value="300" />
-    <Setter Property="Margin" Value="0,-10,6,0" />
-  </Style>
-  <Style Selector="local|OutlinedTextBlock.world-objective-heading">
-    <Setter Property="FontFamily" Value="{StaticResource FontFamilySans}" />
-    <Setter Property="FontSize" Value="{StaticResource FontSizeSm}" />
-    <Setter Property="OutlineThickness" Value="1.5" />
-  </Style>
-  <Style Selector=":is(TextBlock).world-objective-text">
-    <Setter Property="HorizontalAlignment" Value="Right" />
-    <Setter Property="FontFamily" Value="{StaticResource FontFamilySerif}" />
-    <Setter Property="FontSize" Value="{StaticResource FontSizeSm}" />
-    <Setter Property="TextAlignment" Value="Right" />
-    <Setter Property="TextWrapping" Value="Wrap" />
-  </Style>
-  <Style Selector="local|OutlinedTextBlock.world-objective-text">
-    <Setter Property="OutlineThickness" Value="1.5" />
-  </Style>
-  <Style Selector=":is(TextBlock).world-objective-text.highlight">
-    <Setter Property="IsHitTestVisible" Value="False" />
-    <Setter Property="Opacity" Value="0" />
-    <Setter Property="Foreground" Value="{StaticResource AccentBrush}" />
-  </Style>
-
-  <Style Selector="Button.world-objective-toggle">
-    <Setter Property="Height" Value="28" />
-    <Setter Property="Padding" Value="0" />
-    <Setter Property="HorizontalAlignment" Value="Stretch" />
-    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
-    <Setter Property="VerticalContentAlignment" Value="Center" />
-    <Setter Property="Template">
-      <ControlTemplate>
-        <Panel Background="Transparent">
-          <ContentPresenter Content="{TemplateBinding Content}"
-                            HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
-                            VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
-        </Panel>
-      </ControlTemplate>
-    </Setter>
-  </Style>
-  <Style Selector="Button.world-objective-toggle local|IconVisual.chevron">
-    <Setter Property="Width" Value="16" />
-    <Setter Property="Height" Value="16" />
-    <Setter Property="Foreground" Value="{StaticResource HudInkBrush}" />
-  </Style>
-  <Style Selector="Button.world-objective-toggle:pointerover local|IconVisual.chevron">
-    <Setter Property="Foreground" Value="{StaticResource HudHoverInkBrush}" />
-  </Style>
-  <Style Selector="Button.world-objective-toggle:pressed">
-    <Setter Property="Opacity" Value="0.9" />
   </Style>
   <Style Selector="Button.socket.world">
     <Setter Property="Width" Value="54" />
@@ -272,17 +209,6 @@
     </Style>
   </Style>
 
-  <Style Selector="Ellipse.plate-texture">
-    <Setter Property="IsHitTestVisible" Value="False" />
-    <Setter Property="Stroke" Value="{StaticResource PlateTextureBrush}" />
-  </Style>
-
-  <Style Selector="local|MedallionCornerDecorator.world-medallion-corner">
-    <Setter Property="Padding" Value="0,0,8,6" />
-  </Style>
-  <Style Selector="local|AnchorPanel.world-caption-anchor.medallion">
-    <Setter Property="Margin" Value="0,8,8,6" />
-  </Style>
   <Style Selector="local|AnchorPanel.world-caption-anchor.delayed">
     <Setter Property="Opacity" Value="0" />
     <Setter Property="Transitions">
@@ -293,87 +219,6 @@
   </Style>
   <Style Selector="local|AnchorPanel.world-caption-anchor.delayed.shown">
     <Setter Property="Opacity" Value="1" />
-  </Style>
-  <Style Selector="local|HotkeyHint.medallion /template/ Panel#PART_Hint">
-    <Setter Property="Margin" Value="0,-10,0,0" />
-    <Setter Property="VerticalAlignment" Value="Top" />
-  </Style>
-  <Style Selector="Button.world-medallion">
-    <Setter Property="Width" Value="{x:Static local:MedallionTexture.Size}" />
-    <Setter Property="Height" Value="{x:Static local:MedallionTexture.Size}" />
-    <Setter Property="Padding" Value="0" />
-    <Setter Property="HorizontalContentAlignment" Value="Center" />
-    <Setter Property="VerticalContentAlignment" Value="Center" />
-    <Setter Property="ClipToBounds" Value="False" />
-    <Setter Property="RenderTransformOrigin" Value="50%,50%" />
-    <Setter Property="Transitions">
-      <Transitions>
-        <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.18" Easing="CubicEaseOut" />
-      </Transitions>
-    </Setter>
-    <Setter Property="Template">
-      <ControlTemplate>
-        <Panel Background="Transparent">
-          <Image x:Name="MedallionRing" Stretch="Fill" Source="{x:Static local:MedallionTexture.Ring}" />
-          <Ellipse x:Name="MedallionPlateTexture" Classes="plate-texture" Margin="{x:Static local:MedallionTexture.MetalMargin}" StrokeThickness="{x:Static local:MedallionTexture.MetalThickness}" />
-          <Image x:Name="MedallionFaceDarkHover" Stretch="Fill" IsVisible="False" Source="{x:Static local:MedallionTexture.FaceDarkHover}" />
-          <Image x:Name="MedallionFaceLit" Stretch="Fill" IsVisible="False" Source="{x:Static local:MedallionTexture.FaceLit}" />
-          <Image x:Name="MedallionFaceLitHover" Stretch="Fill" IsVisible="False" Source="{x:Static local:MedallionTexture.FaceLitHover}" />
-          <ContentPresenter x:Name="MedallionContent"
-                            Content="{TemplateBinding Content}"
-                            ContentTemplate="{TemplateBinding ContentTemplate}"
-                            Margin="{TemplateBinding Padding}"
-                            HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
-                            VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
-        </Panel>
-      </ControlTemplate>
-    </Setter>
-  </Style>
-  <Style Selector="Button.world-medallion TextBlock">
-    <Setter Property="HorizontalAlignment" Value="Center" />
-    <Setter Property="Foreground" Value="{StaticResource MedallionInkBrush}" />
-    <Setter Property="FontFamily" Value="{StaticResource FontFamilySerif}" />
-    <Setter Property="FontSize" Value="{StaticResource FontSizeXl}" />
-  </Style>
-  <Style Selector="Button.world-medallion local|IconVisual">
-    <Setter Property="Width" Value="28" />
-    <Setter Property="Height" Value="28" />
-    <Setter Property="HorizontalAlignment" Value="Center" />
-    <Setter Property="Foreground" Value="{StaticResource MedallionInkBrush}" />
-  </Style>
-  <Style Selector="Button.world-medallion:pointerover:not(.highlighted) /template/ Image#MedallionFaceDarkHover">
-    <Setter Property="IsVisible" Value="True" />
-  </Style>
-  <Style Selector="Button.world-medallion.highlighted /template/ Image#MedallionFaceLit">
-    <Setter Property="IsVisible" Value="True" />
-  </Style>
-  <Style Selector="Button.world-medallion.highlighted:pointerover /template/ Image#MedallionFaceLitHover">
-    <Setter Property="IsVisible" Value="True" />
-  </Style>
-  <Style Selector="Button.world-medallion:pressed">
-    <Setter Property="RenderTransform" Value="scale(0.98)" />
-  </Style>
-  <Style Selector="Button.world-medallion Border.current-player-portrait">
-    <Setter Property="Width" Value="{x:Static local:MedallionTexture.FaceSize}" />
-    <Setter Property="Height" Value="{x:Static local:MedallionTexture.FaceSize}" />
-    <Setter Property="IsHitTestVisible" Value="False" />
-    <Setter Property="Opacity" Value="0" />
-    <Setter Property="CornerRadius" Value="{x:Static local:MedallionTexture.FaceCornerRadius}" />
-    <Setter Property="ClipToBounds" Value="True" />
-    <Setter Property="Transitions">
-      <Transitions>
-        <DoubleTransition Property="Opacity" Delay="0:0:0.5" Duration="0:0:0.3" Easing="CubicEaseOut" />
-      </Transitions>
-    </Setter>
-  </Style>
-  <Style Selector="Button.world-medallion Border.current-player-portrait.shown">
-    <Setter Property="Opacity" Value="1" />
-  </Style>
-  <Style Selector="Button.world-medallion Border.current-player-portrait local|SpriteVisual">
-    <Setter Property="Stretch" Value="UniformToFill" />
-  </Style>
-  <Style Selector="Button.world-medallion Border.current-player-portrait Image">
-    <Setter Property="Stretch" Value="Fill" />
   </Style>
 
   <Style Selector="StackPanel.world-stack-card-actions">
@@ -432,103 +277,212 @@
     <Setter Property="OutlineThickness" Value="1" />
   </Style>
 
-  <Style Selector="Panel.world-minimap">
-    <Setter Property="Width" Value="224" />
-    <Setter Property="Height" Value="186" />
-  </Style>
-  <Style Selector="Panel.world-minimap Panel.minimap-compass">
-    <Setter Property="Width" Value="224" />
-    <Setter Property="Height" Value="224" />
-    <Setter Property="Margin" Value="0,-19" />
-  </Style>
-  <Style Selector="Panel.world-minimap Ellipse.minimap-backdrop">
-    <Setter Property="Margin" Value="16" />
-    <Setter Property="Fill" Value="Transparent" />
-  </Style>
-  <Style Selector="Panel.world-minimap local|PlateChrome.minimap-border">
-    <Setter Property="Margin" Value="16" />
-    <Setter Property="IsHitTestVisible" Value="False" />
-    <Setter Property="StrokeThickness" Value="14" />
-  </Style>
-  <Style Selector="Panel.world-minimap Ellipse.plate-texture">
-    <Setter Property="Margin" Value="16" />
-    <Setter Property="StrokeThickness" Value="14" />
-  </Style>
-  <Style Selector="Panel.world-minimap local|MinimapVisual">
-    <Setter Property="Width" Value="164" />
-    <Setter Property="Height" Value="164" />
-    <Setter Property="MapScale" Value="1.25" />
-    <Setter Property="MapAspectRatio" Value="1.25" />
-    <Setter Property="HorizontalAlignment" Value="Center" />
-    <Setter Property="VerticalAlignment" Value="Center" />
-  </Style>
-  <Style Selector="Panel.world-minimap Panel.minimap-direction">
-    <Setter Property="IsHitTestVisible" Value="False" />
-  </Style>
-  <Style Selector="Panel.world-minimap Panel.minimap-direction-badge">
-    <Setter Property="Width" Value="30" />
-    <Setter Property="Height" Value="26" />
-    <Setter Property="Margin" Value="0,12,0,0" />
-    <Setter Property="HorizontalAlignment" Value="Center" />
-    <Setter Property="VerticalAlignment" Value="Top" />
-  </Style>
-  <Style Selector="Panel.world-minimap Panel.minimap-direction-badge Path">
-    <Setter Property="Fill" Value="{StaticResource PlateRoundBorderGradientBrush}" />
-    <Setter Property="Stroke" Value="{StaticResource PlateOuterShadowBrush}" />
-    <Setter Property="StrokeThickness" Value="1" />
-    <Setter Property="StrokeJoin" Value="Round" />
-  </Style>
-  <Style Selector="Panel.world-minimap Panel.minimap-direction-badge local|OutlinedTextBlock">
-    <Setter Property="Margin" Value="0,2,0,0" />
-    <Setter Property="HorizontalAlignment" Value="Center" />
-    <Setter Property="VerticalAlignment" Value="Top" />
-    <Setter Property="Foreground" Value="{StaticResource MinimapDirectionTextBrush}" />
-    <Setter Property="FontFamily" Value="{StaticResource FontFamilySerif}" />
-    <Setter Property="FontSize" Value="{StaticResource FontSizeSm}" />
-    <Setter Property="Outline" Value="{StaticResource MinimapDirectionTextBrush}" />
-    <Setter Property="OutlineThickness" Value="0.5" />
-  </Style>
-  <Style Selector="Panel.world-minimap Button.minimap-lord">
-    <Setter Property="Width" Value="48" />
-    <Setter Property="Height" Value="48" />
-    <Setter Property="Padding" Value="0" />
-    <Setter Property="HorizontalAlignment" Value="Left" />
-    <Setter Property="VerticalAlignment" Value="Top" />
-    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
-    <Setter Property="VerticalContentAlignment" Value="Stretch" />
-  </Style>
-  <Style Selector="Panel.world-minimap Border.minimap-portrait">
-    <Setter Property="Margin" Value="2.5" />
-    <Setter Property="IsHitTestVisible" Value="False" />
-    <Setter Property="CornerRadius" Value="21.5" />
-    <Setter Property="ClipToBounds" Value="True" />
-  </Style>
-  <Style Selector="Panel.world-minimap Border.minimap-portrait local|SpriteVisual">
-    <Setter Property="Stretch" Value="UniformToFill" />
-  </Style>
-  <Style Selector="Panel.world-minimap Border.minimap-portrait-overlay">
-    <Setter Property="Opacity" Value="0" />
-    <Setter Property="Background" Value="{StaticResource MinimapPortraitHoverOverlayBrush}" />
-  </Style>
-  <Style Selector="Panel.world-minimap Button.minimap-lord:pointerover Border.minimap-portrait-overlay">
-    <Setter Property="Opacity" Value="1" />
-  </Style>
-  <Style Selector="Panel.world-minimap Button.minimap-menu">
-    <Setter Property="Width" Value="48" />
-    <Setter Property="Height" Value="48" />
+  <Style Selector="Canvas.world-minimap">
+    <Setter Property="Width" Value="292.5" />
+    <Setter Property="Height" Value="189" />
     <Setter Property="HorizontalAlignment" Value="Right" />
     <Setter Property="VerticalAlignment" Value="Top" />
   </Style>
-  <Style Selector="Panel.world-minimap Button.minimap-menu local|IconVisual">
-    <Setter Property="Width" Value="22" />
-    <Setter Property="Height" Value="22" />
+  <Style Selector="Canvas.world-minimap > Path">
+    <Setter Property="Fill" Value="Transparent" />
   </Style>
-  <Style Selector="local|OutlinedTextBlock.world-turn">
-    <Setter Property="Margin" Value="0,14,8,0" />
+  <Style Selector="Canvas.world-minimap > Image">
+    <Setter Property="Width" Value="292.5" />
+    <Setter Property="Height" Value="189" />
+    <Setter Property="Stretch" Value="Fill" />
+    <Setter Property="IsHitTestVisible" Value="False" />
+  </Style>
+  <Style Selector="Canvas.world-minimap Border.minimap-backdrop">
+    <Setter Property="Width" Value="256" />
+    <Setter Property="Height" Value="160" />
+    <Setter Property="Clip" Value="M 0,80 L 128,0 L 256,80 L 128,160 Z" />
+    <Setter Property="Background" Value="{StaticResource MinimapBackdropBrush}" />
+    <Setter Property="BackdropEffect">
+      <BlurEffect Radius="30" />
+    </Setter>
+  </Style>
+  <Style Selector="Canvas.world-minimap local|MinimapVisual">
+    <Setter Property="MapScale" Value="0.96" />
+    <Setter Property="MapAspectRatio" Value="1.6" />
+  </Style>
+
+  <Style Selector="Canvas.world-end-turn">
+    <Setter Property="Width" Value="515" />
+    <Setter Property="Height" Value="169.5" />
+    <Setter Property="HorizontalAlignment" Value="Right" />
+    <Setter Property="VerticalAlignment" Value="Bottom" />
+  </Style>
+  <Style Selector="Canvas.world-end-turn > Path">
+    <Setter Property="Fill" Value="Transparent" />
+  </Style>
+  <Style Selector="Canvas.world-end-turn > Image">
+    <Setter Property="Width" Value="515" />
+    <Setter Property="Height" Value="169.5" />
+    <Setter Property="Stretch" Value="Fill" />
+    <Setter Property="IsHitTestVisible" Value="False" />
+  </Style>
+  <Style Selector="Canvas.world-end-turn > local|AnchorPanel.world-caption-anchor">
+    <Setter Property="Width" Value="119" />
+  </Style>
+
+  <Style Selector="Panel.world-resources">
+    <Setter Property="Width" Value="288" />
+    <Setter Property="Height" Value="15.7" />
+    <Setter Property="Background" Value="Transparent" />
+  </Style>
+  <Style Selector="Panel.world-resources Viewbox">
+    <Setter Property="Margin" Value="4,-6,8,-6" />
+    <Setter Property="HorizontalAlignment" Value="Right" />
+    <Setter Property="Stretch" Value="Uniform" />
+    <Setter Property="StretchDirection" Value="DownOnly" />
+  </Style>
+  <Style Selector="Panel.world-resources ContentControl">
+    <Setter Property="IsHitTestVisible" Value="False" />
+    <Setter Property="Foreground" Value="{StaticResource WorldEndTurnInkBrush}" />
+    <Setter Property="FontFamily" Value="{StaticResource FontFamilySerif}" />
+    <Setter Property="FontSize" Value="14" />
+    <Setter Property="FontWeight" Value="Bold" />
+    <Setter Property="Effect">
+      <DropShadowEffect OffsetX="0" OffsetY="1" BlurRadius="4" Opacity="1" Color="{x:Static local:Theme+World+EndTurn.InkShadowColor}" />
+    </Setter>
+  </Style>
+
+  <Style Selector="Button.world-plate">
+    <Setter Property="Width" Value="51.36" />
+    <Setter Property="Height" Value="23.73" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="FocusAdorner" Value="{x:Null}" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Panel Background="Transparent" ClipToBounds="True">
+          <ContentPresenter x:Name="PlateContent" Content="{TemplateBinding Content}" />
+          <Border x:Name="DisabledOverlay" />
+        </Panel>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+  <Style Selector="Button.world-plate /template/ ContentPresenter#PlateContent">
+    <Setter Property="Opacity" Value="0" />
+    <Setter Property="Transitions">
+      <Transitions>
+        <DoubleTransition Property="Opacity" Duration="0:0:0.15" />
+      </Transitions>
+    </Setter>
+  </Style>
+  <Style Selector="Button.world-plate:pointerover /template/ ContentPresenter#PlateContent">
+    <Setter Property="Opacity" Value="1" />
+  </Style>
+  <Style Selector="Button.world-plate /template/ Border#DisabledOverlay">
+    <Setter Property="IsVisible" Value="False" />
+    <Setter Property="IsHitTestVisible" Value="False" />
+    <Setter Property="CornerRadius" Value="2.4" />
+    <Setter Property="Background" Value="{StaticResource WorldEndTurnDisabledOverlayBrush}" />
+  </Style>
+  <Style Selector="Button.world-plate:disabled /template/ Border#DisabledOverlay">
+    <Setter Property="IsVisible" Value="True" />
+  </Style>
+  <Style Selector="Button.world-plate local|IconVisual">
+    <Setter Property="Width" Value="20.25" />
+    <Setter Property="Height" Value="20.25" />
+    <Setter Property="Foreground" Value="{StaticResource WorldEndTurnPlateHoverInkBrush}" />
+    <Setter Property="Effect">
+      <DropShadowEffect OffsetX="0" OffsetY="0" BlurRadius="8" Opacity="1" Color="{x:Static local:Theme+World+EndTurn.PlateHoverGlowColor}" />
+    </Setter>
+  </Style>
+  <Style Selector="Button.world-plate:pressed local|IconVisual">
+    <Setter Property="Effect">
+      <DropShadowEffect OffsetX="0" OffsetY="0" BlurRadius="3" Opacity="1" Color="{x:Static local:Theme+World+EndTurn.PlateHoverGlowColor}" />
+    </Setter>
+  </Style>
+
+  <Style Selector="Panel.world-end-turn-face">
+    <Setter Property="Width" Value="119" />
+    <Setter Property="Height" Value="119" />
+    <Setter Property="IsHitTestVisible" Value="False" />
+  </Style>
+  <Style Selector="Panel.world-end-turn-face Ellipse.backdrop">
+    <Setter Property="Fill" Value="{StaticResource WorldEndTurnBackdropBrush}" />
+  </Style>
+  <Style Selector="Panel.world-end-turn-face Ellipse.hover">
+    <Setter Property="Fill" Value="{StaticResource WorldEndTurnFaceHoverGradientBrush}" />
+  </Style>
+  <Style Selector="Panel.world-end-turn-face Ellipse.lit">
+    <Setter Property="Opacity" Value="0" />
+    <Setter Property="Fill" Value="{StaticResource WorldEndTurnFaceLitGradientBrush}" />
+  </Style>
+  <Style Selector="Panel.world-end-turn-face Ellipse.lit.highlighted">
+    <Style.Animations>
+      <Animation Duration="0:0:1.6" IterationCount="INFINITE" PlaybackDirection="Alternate" Easing="SineEaseInOut">
+        <KeyFrame Cue="0%">
+          <Setter Property="Opacity" Value="0.25" />
+        </KeyFrame>
+        <KeyFrame Cue="100%">
+          <Setter Property="Opacity" Value="1" />
+        </KeyFrame>
+      </Animation>
+    </Style.Animations>
+  </Style>
+  <Style Selector="Border.current-player-portrait">
+    <Setter Property="CornerRadius" Value="59.5" />
+    <Setter Property="ClipToBounds" Value="True" />
+  </Style>
+  <Style Selector="Border.current-player-portrait local|SpriteVisual">
+    <Setter Property="Margin" Value="0,-28,0,0" />
+    <Setter Property="Stretch" Value="UniformToFill" />
+  </Style>
+  <Style Selector="Border.current-player-portrait Border.overlay">
+    <Setter Property="Background" Value="{StaticResource WorldEndTurnPortraitOverlayGradientBrush}" />
+  </Style>
+  <Style Selector="Border.current-player-portrait Border.overlay.inactive">
+    <Setter Property="Background" Value="{StaticResource WorldEndTurnPortraitInactiveOverlayGradientBrush}" />
+  </Style>
+
+  <Style Selector="Button.world-end-turn-button">
+    <Setter Property="Width" Value="119" />
+    <Setter Property="Height" Value="119" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="FocusAdorner" Value="{x:Null}" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Panel>
+          <Ellipse Fill="Transparent" />
+          <ContentPresenter x:Name="EndTurnContent" Content="{TemplateBinding Content}" IsHitTestVisible="False" />
+        </Panel>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+  <Style Selector="Button.world-end-turn-button local|EndTurnIconDecorator">
+    <Setter Property="Width" Value="38" />
+    <Setter Property="Height" Value="38" />
+    <Setter Property="Margin" Value="0,24.6,0,0" />
+    <Setter Property="HorizontalAlignment" Value="Center" />
     <Setter Property="VerticalAlignment" Value="Top" />
-    <Setter Property="Foreground" Value="{StaticResource PrimaryTextBrush}" />
-    <Setter Property="FontFamily" Value="{StaticResource FontFamilySans}" />
-    <Setter Property="FontSize" Value="{StaticResource FontSizeSm}" />
-    <Setter Property="OutlineThickness" Value="1.5" />
+    <Setter Property="Opacity" Value="0" />
+  </Style>
+  <Style Selector="Button.world-end-turn-button local|EndTurnIconDecorator:spinning">
+    <Setter Property="Opacity" Value="1" />
+  </Style>
+  <Style Selector="Button.world-end-turn-button local|IconVisual">
+    <Setter Property="Foreground" Value="{StaticResource WorldEndTurnInkBrush}" />
+  </Style>
+  <Style Selector="Button.world-end-turn-button local|OutlinedTextBlock">
+    <Setter Property="Margin" Value="0,81.6,0,0" />
+    <Setter Property="HorizontalAlignment" Value="Center" />
+    <Setter Property="VerticalAlignment" Value="Top" />
+    <Setter Property="Foreground" Value="{StaticResource WorldEndTurnInkBrush}" />
+    <Setter Property="FontFamily" Value="{StaticResource FontFamilySerif}" />
+    <Setter Property="FontSize" Value="14" />
+    <Setter Property="FontWeight" Value="Bold" />
+    <Setter Property="Outline" Value="{StaticResource WorldEndTurnInkShadowBrush}" />
+    <Setter Property="OutlineThickness" Value="1" />
+    <Setter Property="Effect">
+      <DropShadowEffect OffsetX="0" OffsetY="1" BlurRadius="2" Opacity="1" Color="{x:Static local:Theme+World+EndTurn.InkShadowColor}" />
+    </Setter>
+  </Style>
+  <Style Selector="Button.world-end-turn-button local|OutlinedTextBlock.world-turn">
+    <Setter Property="Margin" Value="0,97.1,0,0" />
+    <Setter Property="Foreground" Value="{StaticResource WorldEndTurnMutedInkBrush}" />
+    <Setter Property="FontSize" Value="11" />
+    <Setter Property="FontWeight" Value="Normal" />
   </Style>
 </Styles>
