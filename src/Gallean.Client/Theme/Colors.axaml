@@ -56,6 +56,70 @@
     <GradientStop Offset="0" Color="{x:Static local:Theme+Modal.BodyTopColor}" />
     <GradientStop Offset="1" Color="{x:Static local:Theme+Modal.AccentBodyBottomColor}" />
   </LinearGradientBrush>
+  <SolidColorBrush x:Key="CloseButtonOutlineBrush" Color="{x:Static local:Theme+CloseButton.OutlineColor}" />
+  <SolidColorBrush x:Key="CloseButtonShadowBrush" Color="{x:Static local:Theme+CloseButton.ShadowColor}" />
+  <LinearGradientBrush x:Key="CloseButtonBorderGradientBrush" StartPoint="15%,0%" EndPoint="85%,100%">
+    <GradientStop Offset="0" Color="{x:Static local:Theme+CloseButton.BorderLightColor}" />
+    <GradientStop Offset="0.5" Color="{x:Static local:Theme+CloseButton.BorderColor}" />
+    <GradientStop Offset="1" Color="{x:Static local:Theme+CloseButton.BorderDarkColor}" />
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="CloseButtonIconGradientBrush" StartPoint="50%,0%" EndPoint="50%,100%">
+    <GradientStop Offset="0" Color="{x:Static local:Theme+CloseButton.IconTopColor}" />
+    <GradientStop Offset="1" Color="{x:Static local:Theme+CloseButton.IconBottomColor}" />
+  </LinearGradientBrush>
+  <RadialGradientBrush x:Key="CloseButtonFaceGradientBrush" Center="50%,45%" GradientOrigin="50%,45%" RadiusX="55%" RadiusY="55%">
+    <GradientStop Offset="0" Color="{x:Static local:Theme+CloseButton.FaceCenterColor}" />
+    <GradientStop Offset="0.7" Color="{x:Static local:Theme+CloseButton.FaceMiddleColor}" />
+    <GradientStop Offset="0.9" Color="{x:Static local:Theme+CloseButton.FaceEdgeColor}" />
+  </RadialGradientBrush>
+  <RadialGradientBrush x:Key="CloseButtonGlowGradientBrush" Center="50%,50%" GradientOrigin="50%,50%" RadiusX="50%" RadiusY="50%">
+    <GradientStop Offset="0" Color="{x:Static local:Theme+CloseButton.GlowColor}" />
+    <GradientStop Offset="1" Color="{x:Static local:Theme+CloseButton.GlowFadeColor}" />
+  </RadialGradientBrush>
+  <RadialGradientBrush x:Key="CloseButtonHoverOverlayGradientBrush" Center="50%,50%" GradientOrigin="50%,50%" RadiusX="50%" RadiusY="50%">
+    <GradientStop Offset="0" Color="{x:Static local:Theme+CloseButton.HoverOverlayCenterColor}" />
+    <GradientStop Offset="1" Color="{x:Static local:Theme+CloseButton.HoverOverlayEdgeColor}" />
+  </RadialGradientBrush>
+  <DrawingImage x:Key="CloseButtonFaceImage" Viewbox="0,0,60,60">
+    <DrawingGroup>
+      <GeometryDrawing Brush="{StaticResource CloseButtonOutlineBrush}" Geometry="M 59.6,30 A 29.6,29.6 0 1 1 0.4,30 A 29.6,29.6 0 1 1 59.6,30 Z" />
+      <GeometryDrawing Geometry="M 57.7,30 A 27.7,27.7 0 1 1 2.3,30 A 27.7,27.7 0 1 1 57.7,30 Z">
+        <GeometryDrawing.Pen>
+          <Pen Brush="{StaticResource CloseButtonBorderGradientBrush}" Thickness="2.7" />
+        </GeometryDrawing.Pen>
+      </GeometryDrawing>
+      <GeometryDrawing Brush="{StaticResource CloseButtonFaceGradientBrush}" Geometry="M 56.6,30 A 26.6,26.6 0 1 1 3.4,30 A 26.6,26.6 0 1 1 56.6,30 Z" />
+      <DrawingGroup Opacity="0.45">
+        <GeometryDrawing Brush="{StaticResource IronTextureBrush}" Geometry="M 56.6,30 A 26.6,26.6 0 1 1 3.4,30 A 26.6,26.6 0 1 1 56.6,30 Z" />
+      </DrawingGroup>
+      <GeometryDrawing Brush="{StaticResource CloseButtonGlowGradientBrush}" Geometry="M 39,40.5 A 9,6.5 0 1 1 21,40.5 A 9,6.5 0 1 1 39,40.5 Z" />
+    </DrawingGroup>
+  </DrawingImage>
+  <DrawingImage x:Key="CloseButtonIconImage" Viewbox="0,0,60,60">
+    <DrawingGroup>
+      <GeometryDrawing Geometry="M 56.6,30 A 26.6,26.6 0 1 1 3.4,30 A 26.6,26.6 0 1 1 56.6,30 Z">
+        <GeometryDrawing.Pen>
+          <Pen Brush="{StaticResource CloseButtonShadowBrush}" Thickness="1" />
+        </GeometryDrawing.Pen>
+      </GeometryDrawing>
+      <DrawingGroup Opacity="0.5">
+        <DrawingGroup.Transform>
+          <TranslateTransform X="0.5" Y="0.8" />
+        </DrawingGroup.Transform>
+        <GeometryDrawing Geometry="M 30,28.09 L 35.98,22.12 L 37.07,20.67 L 39.83,20.17 L 39.33,22.93 L 37.88,24.02 L 31.91,30 L 37.88,35.98 L 39.33,37.07 L 39.83,39.83 L 37.07,39.33 L 35.98,37.88 L 30,31.91 L 24.02,37.88 L 22.93,39.33 L 20.17,39.83 L 20.67,37.07 L 22.12,35.98 L 28.09,30 L 22.12,24.02 L 20.67,22.93 L 20.17,20.17 L 22.93,20.67 L 24.02,22.12 Z">
+          <GeometryDrawing.Pen>
+            <Pen Brush="{StaticResource CloseButtonShadowBrush}" Thickness="1.4" LineJoin="Miter" />
+          </GeometryDrawing.Pen>
+        </GeometryDrawing>
+      </DrawingGroup>
+      <GeometryDrawing Geometry="M 30,28.09 L 35.98,22.12 L 37.07,20.67 L 39.83,20.17 L 39.33,22.93 L 37.88,24.02 L 31.91,30 L 37.88,35.98 L 39.33,37.07 L 39.83,39.83 L 37.07,39.33 L 35.98,37.88 L 30,31.91 L 24.02,37.88 L 22.93,39.33 L 20.17,39.83 L 20.67,37.07 L 22.12,35.98 L 28.09,30 L 22.12,24.02 L 20.67,22.93 L 20.17,20.17 L 22.93,20.67 L 24.02,22.12 Z">
+        <GeometryDrawing.Pen>
+          <Pen Brush="{StaticResource CloseButtonShadowBrush}" Thickness="0.7" LineJoin="Miter" />
+        </GeometryDrawing.Pen>
+      </GeometryDrawing>
+      <GeometryDrawing Brush="{StaticResource CloseButtonIconGradientBrush}" Geometry="M 30,28.09 L 35.98,22.12 L 37.07,20.67 L 39.83,20.17 L 39.33,22.93 L 37.88,24.02 L 31.91,30 L 37.88,35.98 L 39.33,37.07 L 39.83,39.83 L 37.07,39.33 L 35.98,37.88 L 30,31.91 L 24.02,37.88 L 22.93,39.33 L 20.17,39.83 L 20.67,37.07 L 22.12,35.98 L 28.09,30 L 22.12,24.02 L 20.67,22.93 L 20.17,20.17 L 22.93,20.67 L 24.02,22.12 Z" />
+    </DrawingGroup>
+  </DrawingImage>
 
   <SolidColorBrush x:Key="ScenarioTextCharacterBrush" Color="{x:Static local:Theme+ScenarioText.CharacterColor}" />
   <SolidColorBrush x:Key="ScenarioTextObjectBrush" Color="{x:Static local:Theme+ScenarioText.ObjectColor}" />

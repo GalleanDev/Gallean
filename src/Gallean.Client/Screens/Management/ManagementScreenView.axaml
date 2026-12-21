@@ -96,9 +96,10 @@
       <Setter Property="FocusAdorner" Value="{x:Null}" />
       <Setter Property="Template">
         <ControlTemplate>
-          <Panel x:Name="Disc" Background="Transparent" RenderTransformOrigin="50%,50%" RenderOptions.BitmapInterpolationMode="HighQuality">
-            <Image Source="avares://Gallean.Client/Theme/Assets/CloseButton.webp" />
-            <Image x:Name="Glow" Source="avares://Gallean.Client/Theme/Assets/CloseButton.webp" RenderOptions.BitmapBlendingMode="Plus" />
+          <Panel x:Name="Disc" Background="Transparent" RenderTransformOrigin="50%,50%">
+            <Image Source="{StaticResource CloseButtonFaceImage}" />
+            <Ellipse x:Name="Glow" Margin="2" Fill="{StaticResource CloseButtonHoverOverlayGradientBrush}" />
+            <Image Source="{StaticResource CloseButtonIconImage}" />
           </Panel>
         </ControlTemplate>
       </Setter>
@@ -114,7 +115,7 @@
     <Style Selector="Button.close:pressed /template/ Panel#Disc">
       <Setter Property="RenderTransform" Value="scale(0.94)" />
     </Style>
-    <Style Selector="Button.close /template/ Image#Glow">
+    <Style Selector="Button.close /template/ Ellipse#Glow">
       <Setter Property="Opacity" Value="0" />
       <Setter Property="Transitions">
         <Transitions>
@@ -122,8 +123,8 @@
         </Transitions>
       </Setter>
     </Style>
-    <Style Selector="Button.close:pointerover /template/ Image#Glow, Button.close:focus-visible /template/ Image#Glow">
-      <Setter Property="Opacity" Value="0.35" />
+    <Style Selector="Button.close:pointerover /template/ Ellipse#Glow, Button.close:focus-visible /template/ Ellipse#Glow">
+      <Setter Property="Opacity" Value="1" />
     </Style>
 
     <Style Selector="Border.backdrop">

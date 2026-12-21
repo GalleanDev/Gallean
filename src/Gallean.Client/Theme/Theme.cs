@@ -38,6 +38,24 @@ internal static class Theme
         public static Color TitleColor { get; } = Color.FromRgb(240, 234, 222);
     }
 
+    public static class CloseButton
+    {
+        public static Color OutlineColor { get; } = Color.FromRgb(30, 22, 15);
+        public static Color BorderLightColor { get; } = Color.FromRgb(236, 224, 192);
+        public static Color BorderColor { get; } = Color.FromRgb(205, 190, 156);
+        public static Color BorderDarkColor { get; } = Color.FromRgb(140, 124, 96);
+        public static Color ShadowColor { get; } = Color.FromRgb(24, 6, 5);
+        public static Color FaceCenterColor { get; } = Color.FromRgb(124, 12, 13);
+        public static Color FaceMiddleColor { get; } = Color.FromRgb(82, 7, 9);
+        public static Color FaceEdgeColor { get; } = Color.FromRgb(38, 8, 7);
+        public static Color IconTopColor { get; } = Color.FromRgb(236, 224, 192);
+        public static Color IconBottomColor { get; } = Color.FromRgb(205, 190, 156);
+        public static Color GlowColor { get; } = Color.FromArgb(200, 196, 50, 20);
+        public static Color GlowFadeColor { get; } = Color.FromArgb(0, 196, 50, 20);
+        public static Color HoverOverlayCenterColor { get; } = Color.FromArgb(76, 255, 84, 48);
+        public static Color HoverOverlayEdgeColor { get; } = Color.FromArgb(12, 255, 84, 48);
+    }
+
     public static class Parchment
     {
         public static Color InkColor { get; } = Color.FromRgb(25, 13, 6);
