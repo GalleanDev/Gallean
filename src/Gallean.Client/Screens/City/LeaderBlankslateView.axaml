@@ -18,7 +18,7 @@
                TextWrapping="Wrap"
                TextAlignment="Center" />
     <Button Content="{local:Text 'Hire leader'}"
-            Classes="pill"
+            Classes="pill iron"
             local:PlateChrome.TextureSeed="3"
             Command="{Binding HireCommand}"
             HorizontalAlignment="Center"
