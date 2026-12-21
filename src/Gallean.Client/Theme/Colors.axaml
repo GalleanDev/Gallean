@@ -197,6 +197,7 @@
   <SolidColorBrush x:Key="ParchmentRowSelectedBrush" Color="{x:Static local:Theme+Parchment.RowSelectedColor}" />
   <SolidColorBrush x:Key="ParchmentBarTrackBrush" Color="{x:Static local:Theme+Parchment.BarTrackColor}" />
   <SolidColorBrush x:Key="ParchmentBarEdgeBrush" Color="{x:Static local:Theme+Parchment.BarEdgeColor}" />
+  <ImageBrush x:Key="ParchmentSurfaceBrush" Source="avares://Gallean.Client/Theme/Assets/Parchment.webp" TileMode="Tile" DestinationRect="0,0,512,512" />
   <SolidColorBrush x:Key="ParchmentGameTextRedBrush" Color="{x:Static local:Theme+Parchment+GameText.RedColor}" />
   <SolidColorBrush x:Key="ParchmentGameTextOrangeBrush" Color="{x:Static local:Theme+Parchment+GameText.OrangeColor}" />
   <SolidColorBrush x:Key="ParchmentGameTextYellowBrush" Color="{x:Static local:Theme+Parchment+GameText.YellowColor}" />

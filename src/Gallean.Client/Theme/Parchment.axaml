@@ -164,6 +164,123 @@
       <Setter Property="Glow" Value="{x:Null}" />
     </Style>
 
+    <Style Selector="^ CheckBox">
+      <Setter Property="Foreground" Value="{StaticResource ParchmentInkBrush}" />
+    </Style>
+    <Style Selector="^ CheckBox:checked /template/ ContentPresenter#PART_ContentPresenter, ^ CheckBox:indeterminate /template/ ContentPresenter#PART_ContentPresenter, ^ CheckBox:pointerover /template/ ContentPresenter#PART_ContentPresenter, ^ CheckBox:pressed /template/ ContentPresenter#PART_ContentPresenter, ^ CheckBox:disabled /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Foreground" Value="{StaticResource ParchmentInkBrush}" />
+    </Style>
+    <Style Selector="^ CheckBox /template/ Border#Box">
+      <Setter Property="Background" Value="{StaticResource ParchmentStripeBrush}" />
+      <Setter Property="BorderBrush" Value="{StaticResource ParchmentRuleBrush}" />
+    </Style>
+    <Style Selector="^ CheckBox /template/ local|IconVisual#CheckMark">
+      <Setter Property="Foreground" Value="{StaticResource ParchmentPrimaryStatBrush}" />
+      <Setter Property="Effect" Value="{x:Null}" />
+    </Style>
+    <Style Selector="^ CheckBox /template/ Rectangle#IndeterminateMark">
+      <Setter Property="Fill" Value="{StaticResource ParchmentPrimaryStatBrush}" />
+    </Style>
+    <Style Selector="^ CheckBox:pointerover /template/ Border#Box">
+      <Setter Property="Background" Value="{StaticResource ParchmentRowSelectedBrush}" />
+    </Style>
+    <Style Selector="^ CheckBox:pointerover /template/ local|IconVisual#CheckMark">
+      <Setter Property="Foreground" Value="{StaticResource ParchmentPrimaryStatBrush}" />
+    </Style>
+    <Style Selector="^ CheckBox:focus-visible /template/ Border#Box">
+      <Setter Property="BorderBrush" Value="{StaticResource ParchmentPrimaryStatBrush}" />
+    </Style>
+    <Style Selector="^ CheckBox:disabled">
+      <Setter Property="Opacity" Value="0.5" />
+    </Style>
+    <Style Selector="^ CheckBox:disabled /template/ Border#Box">
+      <Setter Property="Opacity" Value="1" />
+    </Style>
+    <Style Selector="^ CheckBox:disabled /template/ local|IconVisual#CheckMark">
+      <Setter Property="Foreground" Value="{StaticResource ParchmentMutedInkBrush}" />
+    </Style>
+    <Style Selector="^ CheckBox:disabled /template/ Rectangle#IndeterminateMark">
+      <Setter Property="Fill" Value="{StaticResource ParchmentMutedInkBrush}" />
+    </Style>
+
+    <Style Selector="^ ComboBox">
+      <Setter Property="Foreground" Value="{StaticResource ParchmentInkBrush}" />
+    </Style>
+    <Style Selector="^ ComboBox TextBlock">
+      <Setter Property="Effect" Value="{x:Null}" />
+    </Style>
+    <Style Selector="^ ComboBox /template/ Border#Field">
+      <Setter Property="Background" Value="{StaticResource ParchmentStripeBrush}" />
+      <Setter Property="BorderBrush" Value="{StaticResource ParchmentRuleBrush}" />
+    </Style>
+    <Style Selector="^ ComboBox /template/ Border#DropDownRing">
+      <Setter Property="BorderBrush" Value="{StaticResource ParchmentRuleBrush}" />
+    </Style>
+    <Style Selector="^ ComboBox /template/ local|IconVisual#DropDownGlyph">
+      <Setter Property="Foreground" Value="{StaticResource ParchmentInkBrush}" />
+    </Style>
+    <Style Selector="^ ComboBox /template/ Border#PopupBorder">
+      <Setter Property="Background" Value="{StaticResource ParchmentSurfaceBrush}" />
+      <Setter Property="BorderBrush" Value="{StaticResource ParchmentRuleBrush}" />
+    </Style>
+    <Style Selector="^ ComboBox:pointerover">
+      <Setter Property="Foreground" Value="{StaticResource ParchmentInkBrush}" />
+    </Style>
+    <Style Selector="^ ComboBox:pressed /template/ ContentControl#ContentPresenter, ^ ComboBox:focus-visible /template/ ContentControl#ContentPresenter, ^ ComboBox:focused:pressed /template/ ContentControl#ContentPresenter, ^ ComboBox:disabled /template/ ContentControl#ContentPresenter">
+      <Setter Property="Foreground" Value="{StaticResource ParchmentInkBrush}" />
+    </Style>
+    <Style Selector="^ ComboBox:pointerover /template/ Border#Field">
+      <Setter Property="Background" Value="{StaticResource ParchmentRowSelectedBrush}" />
+    </Style>
+    <Style Selector="^ ComboBox:pointerover /template/ local|IconVisual#DropDownGlyph">
+      <Setter Property="Foreground" Value="{StaticResource ParchmentPrimaryStatBrush}" />
+    </Style>
+    <Style Selector="^ ComboBox:focus-visible /template/ Border#Field">
+      <Setter Property="BorderBrush" Value="{StaticResource ParchmentPrimaryStatBrush}" />
+    </Style>
+    <Style Selector="^ ComboBox:dropdownopen /template/ Border#Field">
+      <Setter Property="Background" Value="{StaticResource ParchmentRowSelectedBrush}" />
+    </Style>
+    <Style Selector="^ ComboBox:dropdownopen /template/ Border#DropDownRing">
+      <Setter Property="BorderBrush" Value="{StaticResource ParchmentPrimaryStatBrush}" />
+    </Style>
+    <Style Selector="^ ComboBox:dropdownopen /template/ local|IconVisual#DropDownGlyph">
+      <Setter Property="Foreground" Value="{StaticResource ParchmentPrimaryStatBrush}" />
+    </Style>
+    <Style Selector="^ ComboBox:disabled">
+      <Setter Property="Foreground" Value="{StaticResource ParchmentInkBrush}" />
+      <Setter Property="Opacity" Value="0.5" />
+    </Style>
+    <Style Selector="^ ComboBox:disabled /template/ Border#DropDownRing">
+      <Setter Property="Opacity" Value="1" />
+    </Style>
+    <Style Selector="^ ComboBox:disabled /template/ local|IconVisual#DropDownGlyph">
+      <Setter Property="Foreground" Value="{StaticResource ParchmentInkBrush}" />
+    </Style>
+    <Style Selector="^ ComboBoxItem">
+      <Setter Property="FocusAdorner" Value="{x:Null}" />
+    </Style>
+    <Style Selector="^ ComboBoxItem /template/ ContentPresenter#ItemContent">
+      <Setter Property="Foreground" Value="{StaticResource ParchmentInkBrush}" />
+    </Style>
+    <Style Selector="^ ComboBoxItem:pointerover /template/ ContentPresenter#ItemContent, ^ ComboBoxItem:pressed /template/ ContentPresenter#ItemContent">
+      <Setter Property="Foreground" Value="{StaticResource ParchmentInkBrush}" />
+    </Style>
+    <Style Selector="^ ComboBoxItem:selected /template/ ContentPresenter#ItemContent, ^ ComboBoxItem:selected:pointerover /template/ ContentPresenter#ItemContent, ^ ComboBoxItem:selected:pressed /template/ ContentPresenter#ItemContent">
+      <Setter Property="Foreground" Value="{StaticResource ParchmentPrimaryStatBrush}" />
+    </Style>
+    <Style Selector="^ ComboBoxItem:disabled /template/ ContentPresenter#ItemContent, ^ ComboBoxItem:selected:disabled /template/ ContentPresenter#ItemContent">
+      <Setter Property="Foreground" Value="{StaticResource ParchmentMutedInkBrush}" />
+    </Style>
+    <Style Selector="^ ComboBoxItem:pointerover /template/ Border#Row, ^ ComboBoxItem:focus-visible /template/ Border#Row">
+      <Setter Property="Background" Value="{StaticResource ParchmentStripeBrush}" />
+      <Setter Property="BorderBrush" Value="{StaticResource ParchmentRuleBrush}" />
+    </Style>
+    <Style Selector="^ ComboBoxItem:selected /template/ Border#Row">
+      <Setter Property="Background" Value="{StaticResource ParchmentRowSelectedBrush}" />
+      <Setter Property="BorderBrush" Value="{StaticResource ParchmentPrimaryStatBrush}" />
+    </Style>
+
     <Style Selector="^ StackPanel.pill-group">
       <Setter Property="Spacing" Value="8" />
     </Style>

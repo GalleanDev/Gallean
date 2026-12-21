@@ -138,14 +138,11 @@
                   Width="22"
                   Height="22"
                   VerticalAlignment="Center"
-                  Background="{StaticResource FieldFaceGradientBrush}"
-                  BorderBrush="{StaticResource FieldBorderGradientBrush}"
                   BorderThickness="1.5"
                   CornerRadius="{StaticResource RadiusSm}">
             <Panel>
               <local:IconVisual x:Name="CheckMark"
                                 Moniker="Check"
-                                Foreground="{StaticResource AccentBrush}"
                                 Width="16"
                                 Height="16"
                                 IsVisible="False" />
@@ -154,7 +151,6 @@
                          Height="2"
                          HorizontalAlignment="Center"
                          VerticalAlignment="Center"
-                         Fill="{StaticResource AccentBrush}"
                          IsVisible="False" />
             </Panel>
           </Border>
@@ -170,7 +166,15 @@
       </ControlTemplate>
     </Setter>
   </Style>
+  <Style Selector="CheckBox /template/ Border#Box">
+    <Setter Property="Background" Value="{StaticResource FieldFaceGradientBrush}" />
+    <Setter Property="BorderBrush" Value="{StaticResource FieldBorderGradientBrush}" />
+  </Style>
+  <Style Selector="CheckBox /template/ Rectangle#IndeterminateMark">
+    <Setter Property="Fill" Value="{StaticResource AccentBrush}" />
+  </Style>
   <Style Selector="CheckBox /template/ local|IconVisual#CheckMark">
+    <Setter Property="Foreground" Value="{StaticResource AccentBrush}" />
     <Setter Property="Effect">
       <DropShadowEffect OffsetX="0" OffsetY="1" BlurRadius="2" Opacity="1" Color="{x:Static local:Theme+Plate.TextShadowColor}" />
     </Setter>
@@ -362,8 +366,6 @@
       <ControlTemplate>
         <Panel RenderOptions.RequiresFullOpacityHandling="True">
           <Border x:Name="Field"
-                  Background="{StaticResource FieldFaceGradientBrush}"
-                  BorderBrush="{StaticResource FieldBorderGradientBrush}"
                   BorderThickness="1.5"
                   CornerRadius="17">
             <Grid ColumnDefinitions="*,Auto" Margin="{TemplateBinding Padding}">
@@ -379,7 +381,6 @@
                       Height="20"
                       Margin="8,0,0,0"
                       VerticalAlignment="Center"
-                      BorderBrush="{StaticResource FieldBorderGradientBrush}"
                       BorderThickness="1.5"
                       CornerRadius="10">
                 <local:IconVisual x:Name="DropDownGlyph"
@@ -387,8 +388,7 @@
                                   Width="12"
                                   Height="12"
                                   HorizontalAlignment="Center"
-                                  VerticalAlignment="Center"
-                                  Foreground="{StaticResource AccentBrush}" />
+                                  VerticalAlignment="Center" />
               </Border>
             </Grid>
           </Border>
@@ -403,8 +403,6 @@
             <Border x:Name="PopupBorder"
                     Margin="0,4,0,0"
                     Padding="4"
-                    Background="{StaticResource PopupBackgroundBrush}"
-                    BorderBrush="{StaticResource PanelBorderBrush}"
                     BorderThickness="1"
                     CornerRadius="{StaticResource RadiusLg}"
                     BoxShadow="{x:Static local:Theme+Tooltip.Shadow}">
@@ -416,6 +414,20 @@
         </Panel>
       </ControlTemplate>
     </Setter>
+  </Style>
+  <Style Selector="ComboBox /template/ Border#Field">
+    <Setter Property="Background" Value="{StaticResource FieldFaceGradientBrush}" />
+    <Setter Property="BorderBrush" Value="{StaticResource FieldBorderGradientBrush}" />
+  </Style>
+  <Style Selector="ComboBox /template/ Border#DropDownRing">
+    <Setter Property="BorderBrush" Value="{StaticResource FieldBorderGradientBrush}" />
+  </Style>
+  <Style Selector="ComboBox /template/ local|IconVisual#DropDownGlyph">
+    <Setter Property="Foreground" Value="{StaticResource AccentBrush}" />
+  </Style>
+  <Style Selector="ComboBox /template/ Border#PopupBorder">
+    <Setter Property="Background" Value="{StaticResource PopupBackgroundBrush}" />
+    <Setter Property="BorderBrush" Value="{StaticResource PanelBorderBrush}" />
   </Style>
   <Style Selector="ComboBox TextBlock">
     <Setter Property="Effect">
