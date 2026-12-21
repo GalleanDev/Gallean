@@ -74,7 +74,7 @@
     <Setter Property="Margin" Value="6" />
   </Style>
   <Style Selector="Image.inventory-slot-face">
-    <Setter Property="Source" Value="avares://Gallean.Client/Theme/Assets/InventorySlot.webp" />
+    <Setter Property="Source" Value="{StaticResource InventorySlotFaceImage}" />
   </Style>
   <Style Selector="Border.inventory-slot-tint">
     <Setter Property="Margin" Value="5" />

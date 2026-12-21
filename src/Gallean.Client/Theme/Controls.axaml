@@ -1392,10 +1392,49 @@
     <Setter Property="FrameThickness" Value="52" />
   </Style>
 
-  <Style Selector="local|TextureFrameVisual.panel-frame">
-    <Setter Property="IsHitTestVisible" Value="False" />
-    <Setter Property="Texture" Value="avares://Gallean.Client/Theme/Assets/PanelFrame.webp" />
-    <Setter Property="FrameThickness" Value="11" />
+  <Style Selector="Border.panel-frame-outline">
+    <Setter Property="Margin" Value="3" />
+    <Setter Property="BorderThickness" Value="4.8" />
+    <Setter Property="BorderBrush" Value="{StaticResource PanelFrameOutlineBrush}" />
+  </Style>
+  <Style Selector="Border.panel-frame-face">
+    <Setter Property="Margin" Value="3" />
+    <Setter Property="BorderThickness" Value="4.3" />
+    <Setter Property="BorderBrush" Value="{StaticResource PanelFrameFaceGradientBrush}" />
+  </Style>
+  <Style Selector="Border.panel-frame-texture">
+    <Setter Property="Margin" Value="3" />
+    <Setter Property="BorderThickness" Value="4.3" />
+    <Setter Property="BorderBrush" Value="{StaticResource IronTextureBrush}" />
+  </Style>
+  <Style Selector="Border.panel-frame-bevel-light">
+    <Setter Property="BorderBrush" Value="{StaticResource PanelFrameBevelLightBrush}" />
+  </Style>
+  <Style Selector="Border.panel-frame-bevel-dark">
+    <Setter Property="BorderBrush" Value="{StaticResource PanelFrameBevelDarkBrush}" />
+  </Style>
+  <Style Selector="Border.panel-frame-bevel-light.outer">
+    <Setter Property="Margin" Value="3" />
+    <Setter Property="BorderThickness" Value="0.5,0.9,0,0" />
+  </Style>
+  <Style Selector="Border.panel-frame-bevel-light.inner">
+    <Setter Property="Margin" Value="6.8,6.8,6.8,6.4" />
+    <Setter Property="BorderThickness" Value="0,0,0.5,0.9" />
+  </Style>
+  <Style Selector="Border.panel-frame-bevel-dark.outer">
+    <Setter Property="Margin" Value="3" />
+    <Setter Property="BorderThickness" Value="0,0,0.6,0.6" />
+  </Style>
+  <Style Selector="Border.panel-frame-bevel-dark.inner">
+    <Setter Property="Margin" Value="6.7" />
+    <Setter Property="BorderThickness" Value="0.6,0.6,0,0" />
+    <Setter Property="Opacity" Value="0.55" />
+  </Style>
+  <Style Selector="Image.panel-frame-stud">
+    <Setter Property="Width" Value="12" />
+    <Setter Property="Height" Value="12" />
+    <Setter Property="Margin" Value="-0.25" />
+    <Setter Property="Source" Value="{StaticResource PanelFrameStudImage}" />
   </Style>
 
   <Style Selector="ContentControl.ornament-panel">
@@ -1407,7 +1446,17 @@
         <Panel Classes="cached">
           <Border Margin="5" Background="{TemplateBinding Background}" />
           <Border x:Name="PanelHighlight" Classes="panel-highlight" />
-          <local:TextureFrameVisual Classes="panel-frame" />
+          <Border Classes="panel-frame-outline" />
+          <Border Classes="panel-frame-face" />
+          <Border Classes="panel-frame-texture" />
+          <Border Classes="panel-frame-bevel-light outer" />
+          <Border Classes="panel-frame-bevel-light inner" />
+          <Border Classes="panel-frame-bevel-dark outer" />
+          <Border Classes="panel-frame-bevel-dark inner" />
+          <Image Classes="panel-frame-stud" HorizontalAlignment="Left" VerticalAlignment="Top" />
+          <Image Classes="panel-frame-stud" HorizontalAlignment="Right" VerticalAlignment="Top" />
+          <Image Classes="panel-frame-stud" HorizontalAlignment="Left" VerticalAlignment="Bottom" />
+          <Image Classes="panel-frame-stud" HorizontalAlignment="Right" VerticalAlignment="Bottom" />
           <ContentPresenter x:Name="PART_ContentPresenter"
                             Margin="3"
                             Content="{TemplateBinding Content}"

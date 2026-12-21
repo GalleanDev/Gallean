@@ -845,6 +845,156 @@
     <GradientStop Offset="0.5" Color="{DynamicResource AccentSecondaryColor}" />
     <GradientStop Offset="1" Color="{DynamicResource AccentSecondaryDarkColor}" />
   </LinearGradientBrush>
+  <SolidColorBrush x:Key="InventorySlotFrameBevelLightBrush" Color="{x:Static local:Theme+InventorySlot.FrameBevelLightColor}" />
+  <SolidColorBrush x:Key="InventorySlotFrameBevelDarkBrush" Color="{x:Static local:Theme+InventorySlot.FrameBevelDarkColor}" />
+  <SolidColorBrush x:Key="InventorySlotFaceTopBrush" Color="{x:Static local:Theme+InventorySlot.FaceTopColor}" />
+  <SolidColorBrush x:Key="InventorySlotFaceBottomBrush" Color="{x:Static local:Theme+InventorySlot.FaceBottomColor}" />
+  <SolidColorBrush x:Key="InventorySlotEdgeDarkBrush" Color="{x:Static local:Theme+InventorySlot.EdgeDarkColor}" />
+  <SolidColorBrush x:Key="InventorySlotEdgeLightBrush" Color="{x:Static local:Theme+InventorySlot.EdgeLightColor}" />
+  <SolidColorBrush x:Key="InventorySlotEdgeBrush" Color="{x:Static local:Theme+InventorySlot.EdgeColor}" />
+  <SolidColorBrush x:Key="InventorySlotBackgroundBrush" Color="{x:Static local:Theme+InventorySlot.BackgroundColor}" />
+  <SolidColorBrush x:Key="InventorySlotBackgroundDarkBrush" Color="{x:Static local:Theme+InventorySlot.BackgroundDarkColor}" />
+  <SolidColorBrush x:Key="InventorySlotOrnamentLightBrush" Color="{x:Static local:Theme+InventorySlot.OrnamentLightColor}" />
+  <SolidColorBrush x:Key="InventorySlotOrnamentBrush" Color="{x:Static local:Theme+InventorySlot.OrnamentColor}" />
+  <SolidColorBrush x:Key="InventorySlotOrnamentDarkBrush" Color="{x:Static local:Theme+InventorySlot.OrnamentDarkColor}" />
+  <SolidColorBrush x:Key="InventorySlotOrnamentShadowBrush" Color="{x:Static local:Theme+InventorySlot.OrnamentShadowColor}" />
+  <LinearGradientBrush x:Key="InventorySlotFrameBevelGradientBrush" StartPoint="0%,0%" EndPoint="100%,100%">
+    <GradientStop Offset="0" Color="{x:Static local:Theme+InventorySlot.FrameBevelLightColor}" />
+    <GradientStop Offset="1" Color="{x:Static local:Theme+InventorySlot.FrameBevelDarkColor}" />
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="InventorySlotFaceGradientBrush" StartPoint="50%,0%" EndPoint="50%,100%">
+    <GradientStop Offset="0" Color="{x:Static local:Theme+InventorySlot.FaceTopColor}" />
+    <GradientStop Offset="1" Color="{x:Static local:Theme+InventorySlot.FaceBottomColor}" />
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="InventorySlotEdgeGradientBrush" StartPoint="50%,0%" EndPoint="50%,100%">
+    <GradientStop Offset="0" Color="{x:Static local:Theme+InventorySlot.EdgeLightColor}" />
+    <GradientStop Offset="1" Color="{x:Static local:Theme+InventorySlot.EdgeColor}" />
+  </LinearGradientBrush>
+  <ImageBrush x:Key="IronTextureBrush" Source="{x:Static local:IronTexture.Bitmap}" TileMode="Tile" DestinationRect="0,0,64,64" />
+  <RadialGradientBrush x:Key="InventorySlotBackgroundGradientBrush" RadiusX="70%" RadiusY="70%">
+    <GradientStop Offset="0" Color="{x:Static local:Theme+InventorySlot.BackgroundColor}" />
+    <GradientStop Offset="1" Color="{x:Static local:Theme+InventorySlot.BackgroundDarkColor}" />
+  </RadialGradientBrush>
+  <DrawingImage x:Key="InventorySlotFaceImage">
+    <DrawingGroup>
+      <GeometryDrawing Brush="{StaticResource InventorySlotFaceGradientBrush}" Geometry="M 0,0 H 72 V 72 H 0 Z" />
+      <GeometryDrawing Brush="{StaticResource IronTextureBrush}" Geometry="M 0,0 H 72 V 72 H 0 Z" />
+      <GeometryDrawing Geometry="M 0.3,0.3 H 71.7 V 71.7 H 0.3 Z">
+        <GeometryDrawing.Pen>
+          <Pen Brush="{StaticResource InventorySlotFrameBevelGradientBrush}" Thickness="0.6" LineJoin="Miter" />
+        </GeometryDrawing.Pen>
+      </GeometryDrawing>
+      <GeometryDrawing Geometry="M 4.5,4.5 H 67.5 V 67.5 H 4.5 Z">
+        <GeometryDrawing.Pen>
+          <Pen Brush="{StaticResource InventorySlotEdgeDarkBrush}" Thickness="0.6" LineJoin="Miter" />
+        </GeometryDrawing.Pen>
+      </GeometryDrawing>
+      <GeometryDrawing Geometry="M 5.3,5.3 H 66.7 V 66.7 H 5.3 Z">
+        <GeometryDrawing.Pen>
+          <Pen Brush="{StaticResource InventorySlotEdgeGradientBrush}" Thickness="0.8" LineJoin="Miter" />
+        </GeometryDrawing.Pen>
+      </GeometryDrawing>
+      <GeometryDrawing Brush="{StaticResource InventorySlotBackgroundGradientBrush}" Geometry="M 5.7,5.7 H 66.3 V 66.3 H 5.7 Z" />
+      <GeometryDrawing Geometry="M 5.95,5.95 H 66.05 V 66.05 H 5.95 Z">
+        <GeometryDrawing.Pen>
+          <Pen Brush="{StaticResource InventorySlotBackgroundDarkBrush}" Thickness="0.5" LineJoin="Miter" />
+        </GeometryDrawing.Pen>
+      </GeometryDrawing>
+      <DrawingGroup Opacity="0.7">
+        <DrawingGroup.Transform>
+          <TranslateTransform X="0.75" Y="0.85" />
+        </DrawingGroup.Transform>
+        <GeometryDrawing Geometry="M 36,5.6 L 66.4,36 L 36,66.4 L 5.6,36 Z M 29.9,11.7 L 36,17.8 L 42.1,11.7 M 60.3,29.9 L 54.2,36 L 60.3,42.1 M 29.9,60.3 L 36,54.2 L 42.1,60.3 M 11.7,29.9 L 17.8,36 L 11.7,42.1 M 66.4,36 A 30.4,30.4 0 1 1 5.6,36 A 30.4,30.4 0 1 1 66.4,36 Z">
+          <GeometryDrawing.Pen>
+            <Pen Brush="{StaticResource InventorySlotOrnamentShadowBrush}" Thickness="1.5" LineJoin="Miter" />
+          </GeometryDrawing.Pen>
+        </GeometryDrawing>
+        <GeometryDrawing Geometry="M 49,36 A 13,13 0 1 1 23,36 A 13,13 0 1 1 49,36 Z">
+          <GeometryDrawing.Pen>
+            <Pen Brush="{StaticResource InventorySlotOrnamentShadowBrush}" Thickness="1.15" LineJoin="Miter" />
+          </GeometryDrawing.Pen>
+        </GeometryDrawing>
+      </DrawingGroup>
+      <DrawingGroup>
+        <DrawingGroup.Transform>
+          <TranslateTransform X="0.32" Y="0.36" />
+        </DrawingGroup.Transform>
+        <GeometryDrawing Geometry="M 36,5.6 L 66.4,36 L 36,66.4 L 5.6,36 Z M 29.9,11.7 L 36,17.8 L 42.1,11.7 M 60.3,29.9 L 54.2,36 L 60.3,42.1 M 29.9,60.3 L 36,54.2 L 42.1,60.3 M 11.7,29.9 L 17.8,36 L 11.7,42.1 M 66.4,36 A 30.4,30.4 0 1 1 5.6,36 A 30.4,30.4 0 1 1 66.4,36 Z">
+          <GeometryDrawing.Pen>
+            <Pen Brush="{StaticResource InventorySlotOrnamentDarkBrush}" Thickness="1.2" LineJoin="Miter" />
+          </GeometryDrawing.Pen>
+        </GeometryDrawing>
+        <GeometryDrawing Geometry="M 49,36 A 13,13 0 1 1 23,36 A 13,13 0 1 1 49,36 Z">
+          <GeometryDrawing.Pen>
+            <Pen Brush="{StaticResource InventorySlotOrnamentDarkBrush}" Thickness="0.9" LineJoin="Miter" />
+          </GeometryDrawing.Pen>
+        </GeometryDrawing>
+      </DrawingGroup>
+      <DrawingGroup>
+        <DrawingGroup.Transform>
+          <TranslateTransform X="-0.3" Y="-0.32" />
+        </DrawingGroup.Transform>
+        <GeometryDrawing Geometry="M 36,5.6 L 66.4,36 L 36,66.4 L 5.6,36 Z M 29.9,11.7 L 36,17.8 L 42.1,11.7 M 60.3,29.9 L 54.2,36 L 60.3,42.1 M 29.9,60.3 L 36,54.2 L 42.1,60.3 M 11.7,29.9 L 17.8,36 L 11.7,42.1 M 66.4,36 A 30.4,30.4 0 1 1 5.6,36 A 30.4,30.4 0 1 1 66.4,36 Z">
+          <GeometryDrawing.Pen>
+            <Pen Brush="{StaticResource InventorySlotOrnamentLightBrush}" Thickness="1.1" LineJoin="Miter" />
+          </GeometryDrawing.Pen>
+        </GeometryDrawing>
+        <GeometryDrawing Geometry="M 49,36 A 13,13 0 1 1 23,36 A 13,13 0 1 1 49,36 Z">
+          <GeometryDrawing.Pen>
+            <Pen Brush="{StaticResource InventorySlotOrnamentLightBrush}" Thickness="0.85" LineJoin="Miter" />
+          </GeometryDrawing.Pen>
+        </GeometryDrawing>
+      </DrawingGroup>
+      <GeometryDrawing Geometry="M 36,5.6 L 66.4,36 L 36,66.4 L 5.6,36 Z M 29.9,11.7 L 36,17.8 L 42.1,11.7 M 60.3,29.9 L 54.2,36 L 60.3,42.1 M 29.9,60.3 L 36,54.2 L 42.1,60.3 M 11.7,29.9 L 17.8,36 L 11.7,42.1 M 66.4,36 A 30.4,30.4 0 1 1 5.6,36 A 30.4,30.4 0 1 1 66.4,36 Z">
+        <GeometryDrawing.Pen>
+          <Pen Brush="{StaticResource InventorySlotOrnamentBrush}" Thickness="1.05" LineJoin="Miter" />
+        </GeometryDrawing.Pen>
+      </GeometryDrawing>
+      <GeometryDrawing Geometry="M 49,36 A 13,13 0 1 1 23,36 A 13,13 0 1 1 49,36 Z">
+        <GeometryDrawing.Pen>
+          <Pen Brush="{StaticResource InventorySlotOrnamentBrush}" Thickness="0.8" LineJoin="Miter" />
+        </GeometryDrawing.Pen>
+      </GeometryDrawing>
+      <GeometryDrawing Geometry="M 36,5.6 L 66.4,36 L 36,66.4 L 5.6,36 Z M 29.9,11.7 L 36,17.8 L 42.1,11.7 M 60.3,29.9 L 54.2,36 L 60.3,42.1 M 29.9,60.3 L 36,54.2 L 42.1,60.3 M 11.7,29.9 L 17.8,36 L 11.7,42.1 M 66.4,36 A 30.4,30.4 0 1 1 5.6,36 A 30.4,30.4 0 1 1 66.4,36 Z">
+        <GeometryDrawing.Pen>
+          <Pen Brush="{StaticResource IronTextureBrush}" Thickness="1.05" LineJoin="Miter" />
+        </GeometryDrawing.Pen>
+      </GeometryDrawing>
+      <GeometryDrawing Geometry="M 49,36 A 13,13 0 1 1 23,36 A 13,13 0 1 1 49,36 Z">
+        <GeometryDrawing.Pen>
+          <Pen Brush="{StaticResource IronTextureBrush}" Thickness="0.8" LineJoin="Miter" />
+        </GeometryDrawing.Pen>
+      </GeometryDrawing>
+    </DrawingGroup>
+  </DrawingImage>
+  <SolidColorBrush x:Key="PanelFrameOutlineBrush" Color="{x:Static local:Theme+PanelFrame.OutlineColor}" />
+  <SolidColorBrush x:Key="PanelFrameBevelLightBrush" Color="{x:Static local:Theme+PanelFrame.BevelLightColor}" />
+  <SolidColorBrush x:Key="PanelFrameBevelDarkBrush" Color="{x:Static local:Theme+PanelFrame.BevelDarkColor}" />
+  <SolidColorBrush x:Key="PanelFrameFaceTopBrush" Color="{x:Static local:Theme+PanelFrame.FaceTopColor}" />
+  <SolidColorBrush x:Key="PanelFrameFaceBottomBrush" Color="{x:Static local:Theme+PanelFrame.FaceBottomColor}" />
+  <SolidColorBrush x:Key="PanelFrameStudEdgeLightBrush" Color="{x:Static local:Theme+PanelFrame.StudEdgeLightColor}" />
+  <SolidColorBrush x:Key="PanelFrameStudEdgeDarkBrush" Color="{x:Static local:Theme+PanelFrame.StudEdgeDarkColor}" />
+  <SolidColorBrush x:Key="PanelFrameStudLightBrush" Color="{x:Static local:Theme+PanelFrame.StudLightColor}" />
+  <SolidColorBrush x:Key="PanelFrameStudDarkBrush" Color="{x:Static local:Theme+PanelFrame.StudDarkColor}" />
+  <LinearGradientBrush x:Key="PanelFrameFaceGradientBrush" StartPoint="50%,0%" EndPoint="50%,100%">
+    <GradientStop Offset="0" Color="{x:Static local:Theme+PanelFrame.FaceTopColor}" />
+    <GradientStop Offset="1" Color="{x:Static local:Theme+PanelFrame.FaceBottomColor}" />
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="PanelFrameStudEdgeGradientBrush" StartPoint="0%,0%" EndPoint="100%,100%">
+    <GradientStop Offset="0" Color="{x:Static local:Theme+PanelFrame.StudEdgeLightColor}" />
+    <GradientStop Offset="1" Color="{x:Static local:Theme+PanelFrame.StudEdgeDarkColor}" />
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="PanelFrameStudGradientBrush" StartPoint="0%,0%" EndPoint="100%,100%">
+    <GradientStop Offset="0" Color="{x:Static local:Theme+PanelFrame.StudLightColor}" />
+    <GradientStop Offset="1" Color="{x:Static local:Theme+PanelFrame.StudDarkColor}" />
+  </LinearGradientBrush>
+  <DrawingImage x:Key="PanelFrameStudImage">
+    <DrawingGroup>
+      <GeometryDrawing Brush="{StaticResource PanelFrameStudEdgeGradientBrush}" Geometry="M 5.5,0 L 11,5.5 L 5.5,11 L 0,5.5 Z" />
+      <GeometryDrawing Brush="{StaticResource PanelFrameOutlineBrush}" Geometry="M 5.5,2.1 L 8.9,5.5 L 5.5,8.9 L 2.1,5.5 Z" />
+      <GeometryDrawing Brush="{StaticResource PanelFrameStudGradientBrush}" Geometry="M 5.5,2.6 L 8.4,5.5 L 5.5,8.4 L 2.6,5.5 Z" />
+    </DrawingGroup>
+  </DrawingImage>
   <SolidColorBrush x:Key="InventorySlotHoverFaceTopBrush" Color="{x:Static local:Theme+InventorySlot.HoverFaceTopColor}" />
   <SolidColorBrush x:Key="InventorySlotHoverFaceBottomBrush" Color="{x:Static local:Theme+InventorySlot.HoverFaceBottomColor}" />
   <LinearGradientBrush x:Key="InventorySlotHoverFaceGradientBrush" StartPoint="50%,0%" EndPoint="50%,100%">

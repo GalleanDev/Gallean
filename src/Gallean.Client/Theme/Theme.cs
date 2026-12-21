@@ -725,6 +725,19 @@ internal static class Theme
 
     public static class InventorySlot
     {
+        public static Color FrameBevelLightColor { get; } = Color.FromRgb(56, 56, 53);
+        public static Color FrameBevelDarkColor { get; } = Color.FromRgb(18, 18, 17);
+        public static Color FaceTopColor { get; } = Color.FromRgb(35, 35, 33);
+        public static Color FaceBottomColor { get; } = Color.FromRgb(32, 32, 30);
+        public static Color EdgeDarkColor { get; } = Color.FromRgb(22, 22, 21);
+        public static Color EdgeLightColor { get; } = Color.FromRgb(48, 48, 46);
+        public static Color EdgeColor { get; } = Color.FromRgb(38, 38, 36);
+        public static Color BackgroundColor { get; } = Color.FromRgb(17, 17, 17);
+        public static Color BackgroundDarkColor { get; } = Color.FromRgb(4, 4, 4);
+        public static Color OrnamentLightColor { get; } = Color.FromRgb(64, 64, 62);
+        public static Color OrnamentColor { get; } = Color.FromRgb(44, 44, 42);
+        public static Color OrnamentDarkColor { get; } = Color.FromRgb(21, 21, 20);
+        public static Color OrnamentShadowColor { get; } = Color.FromRgb(1, 1, 1);
         public static Color HoverFaceTopColor { get; } = Color.FromArgb(0, 236, 214, 170);
         public static Color HoverFaceBottomColor { get; } = Color.FromArgb(70, 236, 214, 170);
 
@@ -751,6 +764,19 @@ internal static class Theme
             public static Color HoverFaceTopColor { get; } = Color.FromArgb(24, 38, 89, 91);
             public static Color HoverFaceBottomColor { get; } = Color.FromArgb(230, 38, 89, 91);
         }
+    }
+
+    public static class PanelFrame
+    {
+        public static Color OutlineColor { get; } = Color.FromRgb(10, 9, 8);
+        public static Color BevelLightColor { get; } = Color.FromRgb(62, 60, 56);
+        public static Color BevelDarkColor { get; } = Color.FromRgb(10, 10, 9);
+        public static Color FaceTopColor { get; } = Color.FromRgb(37, 35, 32);
+        public static Color FaceBottomColor { get; } = Color.FromRgb(34, 32, 30);
+        public static Color StudEdgeLightColor { get; } = Color.FromRgb(76, 72, 66);
+        public static Color StudEdgeDarkColor { get; } = Color.FromRgb(22, 21, 19);
+        public static Color StudLightColor { get; } = Color.FromRgb(216, 204, 172);
+        public static Color StudDarkColor { get; } = Color.FromRgb(110, 102, 82);
     }
 
     public static class Slider
