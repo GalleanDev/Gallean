@@ -536,9 +536,9 @@
                                              HorizontalAlignment="Center" />
                     <ItemsControl ItemsSource="{Binding Lines}" ItemTemplate="{StaticResource UnitGroupInfoLineTemplate}" />
                   </StackPanel>
-                  <local:PointerTiltDecorator Classes="event-portrait" Margin="-24,-56,-24,-20">
+                  <Decorator Classes="details-portrait" Margin="-24,-56,-24,-20">
                     <local:SpriteVisual SpriteKey="{Binding LeaderPortraitKey}" Stretch="Uniform" />
-                  </local:PointerTiltDecorator>
+                  </Decorator>
                 </DockPanel>
                 <Panel Grid.Column="1">
                   <ContentControl Content="{Binding Grid}"
