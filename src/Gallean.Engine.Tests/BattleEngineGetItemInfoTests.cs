@@ -107,6 +107,11 @@ public sealed class BattleEngineGetItemInfoTests
             .WithItem(new BattleItem(BattleSide.Attacker, LeaderEquipmentSlot.Battle1, talisman.Id, Charges: 5, Used: false))
             .Build();
 
+        var preview = engine.DispatchCommand(new BattleGetItemInfoCommand(leader.Id) { IncludeChances = true }, dryRun: true);
+        var chances = preview.Data!.Slots.Single().ItemInfos.Single(info => info.Target == new BattleAttackUnitTarget(defender.Id)).Chances;
+        Assert.That(chances.Select(c => c.TargetId), Is.EquivalentTo(new[] { defender.Id, secondDefender.Id }));
+        Assert.That(chances.Select(c => c.Source), Is.All.EqualTo(UnitAttackSource.Water));
+
         BattleGetItemInfoCommand.Result result = engine.CheckCommand(new BattleGetItemInfoCommand(leader.Id), []);
 
         Assert.That(result, Is.EqualTo(new BattleGetItemInfoCommand.Result(

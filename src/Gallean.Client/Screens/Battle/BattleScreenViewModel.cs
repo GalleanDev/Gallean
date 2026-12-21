@@ -11,7 +11,19 @@ namespace Gallean.Client;
 
 internal sealed partial class BattleScreenViewModel : AbstractGameScreenViewModel, IDragDropProvider, IDragDropHost
 {
-    private sealed record TileAction(IBattleCommand<Empty> Command, BattleActionTarget Target);
+    private sealed record TileAction(IBattleCommand<Empty> Command, BattleActionTarget Target, IReadOnlyList<BattleHitChance> Chances);
+
+    public IReadOnlyList<BattleHitHint> HitHints { get; private set; } = [];
+
+    private void ShowHitHints(TileAction? action, BattleGridTile? tile)
+    {
+        BattleUnitId? focus = tile is null ? null : FindUnit(tile)?.Id;
+        HitHints = action is null ? [] : BattleHitHint.Create(action.Chances, focus, GameModel.Definitions, GameModel.Texts);
+        foreach (BattleGridUnitViewModel unit in LeftGrid.Units.Concat(RightGrid.Units))
+        {
+            unit.HitHint = HitHints.FirstOrDefault(hint => hint.UnitId == unit.UnitId);
+        }
+    }
 
     private static readonly TimeSpan LoadingRevealDelay = TimeSpan.FromMilliseconds(150);
     private static readonly TimeSpan LoadingRevealDuration = TimeSpan.FromMilliseconds(125);
@@ -177,7 +189,7 @@ internal sealed partial class BattleScreenViewModel : AbstractGameScreenViewMode
     private bool IsFinished => State.Outcome is not null;
     private bool IsAiTurn => battle.IsAiTurn || IsAutoBattle;
 
-    private BattlePositions Positions { get; set; }
+    internal BattlePositions Positions { get; private set; }
     private BattleSide LeftSide => Positions.GetSide(BattlePosition.Left);
     private BattleSide RightSide => Positions.GetSide(BattlePosition.Right);
 
@@ -224,7 +236,7 @@ internal sealed partial class BattleScreenViewModel : AbstractGameScreenViewMode
 
         if (tileActions.TryGetValue(tile, out TileAction? action))
         {
-            await TakeTurnAsync(action.Command, animate: true);
+            await TakeTurnAsync(action.Command, animate: true, action, tile);
         }
     }
 
@@ -280,7 +292,7 @@ internal sealed partial class BattleScreenViewModel : AbstractGameScreenViewMode
         if (itemActions.TryGetValue(itemSlot, out IReadOnlyDictionary<BattleGridTile, TileAction>? actions) &&
             actions.TryGetValue(tile, out TileAction? action))
         {
-            await TakeTurnAsync(action.Command, animate: true);
+            await TakeTurnAsync(action.Command, animate: true, action, tile);
         }
     }
 
@@ -668,13 +680,13 @@ internal sealed partial class BattleScreenViewModel : AbstractGameScreenViewMode
             renderState);
     }
 
-    private async Task TakeTurnAsync(IBattleCommand<Empty> command, bool animate)
+    private async Task TakeTurnAsync(IBattleCommand<Empty> command, bool animate, TileAction? action = null, BattleGridTile? tile = null)
     {
-        await DispatchBattleActionAsync(command, animate);
+        await DispatchBattleActionAsync(command, animate, action, tile);
         await PlayAiTurnAsync();
     }
 
-    private async Task DispatchBattleActionAsync(IBattleCommand<Empty> command, bool animate)
+    private async Task DispatchBattleActionAsync(IBattleCommand<Empty> command, bool animate, TileAction? action = null, BattleGridTile? tile = null)
     {
         if (IsBusy)
         {
@@ -683,6 +695,8 @@ internal sealed partial class BattleScreenViewModel : AbstractGameScreenViewMode
 
         BattleState baseState = State;
 
+        // A press (including touch and dropping an item) need not follow a hover.
+        ShowHitHints(action, tile);
         isActing = true;
         try
         {
@@ -696,6 +710,7 @@ internal sealed partial class BattleScreenViewModel : AbstractGameScreenViewMode
         }
         finally
         {
+            ShowHitHints(null, null);
             isActing = false;
         }
 
@@ -882,7 +897,7 @@ internal sealed partial class BattleScreenViewModel : AbstractGameScreenViewMode
         }
 
         ICommandResult<BattleCommandError, BattleEvent, BattleGetAttackInfoCommand.Result> infoResult =
-            battle.DryRunCommand(new BattleGetAttackInfoCommand(State.CurrentUnitId));
+            battle.DryRunCommand(new BattleGetAttackInfoCommand(State.CurrentUnitId) { IncludeChances = true });
 
         if (infoResult.Failed)
         {
@@ -898,7 +913,7 @@ internal sealed partial class BattleScreenViewModel : AbstractGameScreenViewMode
                 BattleAttackCommand attackCommand = new(State.CurrentUnitId, attackInfo.Target);
                 BattleActionTarget actionTarget = ResolveActionTarget(attackInfo.Targets);
 
-                actions[attackInfo.Target] = new TileAction(attackCommand, actionTarget);
+                actions[attackInfo.Target] = new TileAction(attackCommand, actionTarget, attackInfo.Chances);
             }
         }
 
@@ -973,7 +988,7 @@ internal sealed partial class BattleScreenViewModel : AbstractGameScreenViewMode
 
         BattleUnitId unitId = State.CurrentUnitId;
         ICommandResult<BattleCommandError, BattleEvent, BattleGetItemInfoCommand.Result> infoResult =
-            battle.DryRunCommand(new BattleGetItemInfoCommand(unitId));
+            battle.DryRunCommand(new BattleGetItemInfoCommand(unitId) { IncludeChances = true });
 
         if (infoResult.Failed)
         {
@@ -999,7 +1014,7 @@ internal sealed partial class BattleScreenViewModel : AbstractGameScreenViewMode
                 BattleUseItemCommand useItemCommand = new(unitId, slotInfo.Slot, itemInfo.Target);
                 BattleActionTarget actionTarget = ResolveActionTarget(itemInfo.Targets);
 
-                targetActions[itemInfo.Target] = new TileAction(useItemCommand, actionTarget);
+                targetActions[itemInfo.Target] = new TileAction(useItemCommand, actionTarget, itemInfo.Chances);
             }
         }
 
@@ -1145,6 +1160,7 @@ internal sealed partial class BattleScreenViewModel : AbstractGameScreenViewMode
         LeftGrid.UpdateTiles(builder.BuildTiles(LeftSide, isFacingRight: true));
         RightGrid.UpdateUnits(builder.BuildUnits(RightSide, isFacingRight: false));
         RightGrid.UpdateTiles(builder.BuildTiles(RightSide, isFacingRight: false));
+        ShowHitHints(selectedTile is { } tile ? tileActions.GetValueOrDefault(tile) : null, selectedTile);
         UpdateItems(BuildItems());
         UpdateInspectedUnit();
         UpdateInspectedItem();

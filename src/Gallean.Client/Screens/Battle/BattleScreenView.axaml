@@ -202,6 +202,16 @@
             </ItemsControl.ItemTemplate>
           </ItemsControl>
         </local:UnitPortrait>
+        <Viewbox HorizontalAlignment="Center" VerticalAlignment="Top" Margin="4,0"
+                 StretchDirection="DownOnly" IsHitTestVisible="False"
+                 IsVisible="{Binding HitHint, Converter={x:Static ObjectConverters.IsNotNull}}">
+          <TextBlock Text="{Binding HitHint.Label}" FontSize="21" FontWeight="Bold"
+                     Foreground="{Binding HitHint.Accent}" FontFamily="{StaticResource FontFamilySans}">
+            <TextBlock.Effect>
+              <DropShadowEffect OffsetX="0" OffsetY="1" BlurRadius="3" Opacity="1" Color="Black" />
+            </TextBlock.Effect>
+          </TextBlock>
+        </Viewbox>
         <Popup Placement="Custom" CustomPopupPlacementCallback="PlaceUnitDetails" IsLightDismissEnabled="False">
           <ContentControl Classes="cached details-host"
                           Content="{Binding #Screen.((local:BattleScreenViewModel)DataContext).InspectedUnit}"

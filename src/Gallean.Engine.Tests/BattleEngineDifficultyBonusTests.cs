@@ -167,6 +167,10 @@ public sealed class BattleEngineDifficultyBonusTests
             .WithRandom(new TestSequenceRandomProvider(58, 58, 58, 58))
             .Build();
 
+        var preview = engine.DispatchCommand(new BattleGetAttackInfoCommand(attacker.Id) { IncludeChances = true }, dryRun: true);
+        var chances = preview.Data!.AttackInfos.Single(info => info.Target == new BattleAttackUnitTarget(defender.Id)).Chances;
+        Assert.That(chances.Single().Percent, Is.EqualTo(HitCalculator.GetHitPercent(55)));
+
         engine.CheckCommand(new BattleAttackCommand(attacker.Id, new BattleAttackUnitTarget(defender.Id)), [
             new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(defender.Id), [attackerDefinition.Attack.Id]),
             new BattleUnitAttackedEvent(attacker.Id, defender.Id, attackerDefinition.Attack.Id),

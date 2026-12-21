@@ -6,11 +6,15 @@ namespace Gallean.Engine;
 
 public sealed record BattleGetItemInfoCommand(BattleUnitId UnitId) : IBattleCommand<BattleGetItemInfoCommand.Result>
 {
+    public bool IncludeChances { get; init; }
+
     public sealed record ItemInfo(
         BattleAttackTarget Target,
         ImmutableArray<BattleAttackTarget> Targets,
         BattleCommandError? Error)
     {
+        public ImmutableArray<BattleHitChance> Chances { get; init; } = [];
+
         public bool Equals(ItemInfo? other)
         {
             if (other is null)
@@ -25,6 +29,7 @@ public sealed record BattleGetItemInfoCommand(BattleUnitId UnitId) : IBattleComm
 
             return Target == other.Target &&
                    Targets.SequenceEqual(other.Targets) &&
+                   Chances.SequenceEqual(other.Chances) &&
                    Error == other.Error;
         }
 
@@ -34,6 +39,7 @@ public sealed record BattleGetItemInfoCommand(BattleUnitId UnitId) : IBattleComm
 
             hash.Add(Target);
             hash.AddSequence(Targets);
+            hash.AddSequence(Chances);
             hash.Add(Error);
 
             return hash.ToHashCode();
@@ -118,7 +124,15 @@ public sealed record BattleGetItemInfoCommand(BattleUnitId UnitId) : IBattleComm
 
             foreach (BattleItemCalculator.UseInfo use in slot.Uses)
             {
-                uses.Add(new ItemInfo(use.Target, [.. use.Info.Targets], use.Info.Error));
+                ImmutableArray<BattleHitChance> chances = [];
+
+                if (IncludeChances && !use.Info.Failed && use.Info.Events.FirstOrDefault() is BattleItemUsedEvent used &&
+                    context.Definitions.GetItem(used.ItemId).Effect is AttackItemEffect effect)
+                {
+                    chances = BattleAttackCalculator.Preview(state, context, UnitId, [context.Definitions.GetAttack(effect.AttackId)], use.Info.Targets);
+                }
+
+                uses.Add(new ItemInfo(use.Target, [.. use.Info.Targets], use.Info.Error) { Chances = chances });
             }
 
             slots.Add(new SlotInfo(slot.Slot, uses.ToImmutable()));

@@ -47,6 +47,11 @@ public sealed class BattleEngineAttackProtectionTests
             .WithRandom(new TestSequenceRandomProvider(49, 1, 1, 1, 1, 1))
             .Build();
 
+        var preview = engine.DispatchCommand(new BattleGetAttackInfoCommand(attacker.Id) { IncludeChances = true }, dryRun: true);
+        var chances = preview.Data!.AttackInfos.Single(info => info.Target == new BattleAttackUnitTarget(back.Id)).Chances;
+        Assert.That(chances.Single().CoverPercent, Is.EqualTo(50));
+        Assert.That(chances.Single().Percent, Is.EqualTo(50m));
+
         engine.CheckCommand(new BattleAttackCommand(attacker.Id, new BattleAttackUnitTarget(back.Id)), [
             new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(back.Id), [new UnitAttackDefinitionId("attacker")]),
             new BattleUnitAttackedEvent(attacker.Id, front.Id, new UnitAttackDefinitionId("attacker")),

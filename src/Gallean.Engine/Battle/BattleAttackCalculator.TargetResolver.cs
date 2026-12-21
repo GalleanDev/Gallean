@@ -45,10 +45,7 @@ internal static partial class BattleAttackCalculator
 
         public static BattleUnitId[] RollProtectorIds(IReadOnlyList<BattleUnitId> targetIds, Context context, IRandomProvider random)
         {
-            ImmutableArray<UnitModifierEffects> attackerEffects = GetEffects(context.Attacker, context);
-            bool ignoresProtection = attackerEffects.Any(modifierEffects => modifierEffects.IgnoreAttackProtection);
-
-            if (!ignoresProtection)
+            if (!IgnoresProtection(context))
             {
                 List<BattleUnitId> unitIds = [];
 
@@ -56,7 +53,8 @@ internal static partial class BattleAttackCalculator
                 {
                     BattleUnit? protector = FindProtector(targetId, targetIds, context);
 
-                    if (protector is not null && RollProtection(protector, context, random))
+                    int percent = GetProtectionPercent(protector, context);
+                    if (protector is not null && percent > 0 && random.Next(PercentMax) < percent)
                     {
                         unitIds.Add(protector.Id);
                     }
@@ -94,12 +92,47 @@ internal static partial class BattleAttackCalculator
             return protector;
         }
 
-        private static bool RollProtection(BattleUnit protector, Context context, IRandomProvider random)
+        private static bool IgnoresProtection(Context context)
         {
-            ImmutableArray<UnitModifierEffects> effects = GetEffects(protector, context);
-            int percent = effects.Sum(modifierEffects => modifierEffects.AttackProtectionPercent);
+            return GetEffects(context.Attacker, context).Any(effects => effects.IgnoreAttackProtection);
+        }
 
-            return percent > 0 && random.Next(PercentMax) < percent;
+        private static int GetProtectionPercent(BattleUnit? protector, Context context)
+        {
+            if (protector is null)
+            {
+                return 0;
+            }
+
+            return Math.Clamp(GetEffects(protector, context).Sum(effects => effects.AttackProtectionPercent), 0, PercentMax);
+        }
+
+        public static (int Percent, bool Variable) GetCover(BattleUnitId id, IReadOnlyList<BattleUnitId> ids, Context context)
+        {
+            BattleUnit? protector = IgnoresProtection(context) ? null : FindProtector(id, ids, context);
+            int percent = GetProtectionPercent(protector, context);
+            if (protector is null || percent == 0)
+            {
+                return (0, false);
+            }
+
+            // RollUnitIds runs before RollProtectorIds. A protector also selected
+            // as an extra target cannot intercept. Bound both cases without rolling.
+            return CoverFor(context.AttackStats.Reach.Area);
+
+            (int, bool) CoverFor(UnitAttackArea area) => area switch
+            {
+                UnitAttackArea.Pierce { ChancePercent: >= PercentMax } => (0, false),
+                UnitAttackArea.Pierce { ChancePercent: > 0 } => (percent, true),
+                UnitAttackArea.Pierce pierce => CoverFor(pierce.Area),
+                UnitAttackArea.WhenWounded wound when IsWounded(wound, context) => CoverFor(wound.Area),
+                UnitAttackArea.StatusUnits status when status.ChancePercent > 0 && HasStatus(protector, status.Type) => (percent, true),
+                UnitAttackArea.StatusUnits status => CoverFor(status.Area),
+                UnitAttackArea.SlowerUnits slower => (percent, GetSlowerUnitChancePercent(protector, slower, context) > 0),
+                UnitAttackArea.RandomPick pick => (percent, GetRandomPickCount(pick, context) > 0 && CanPick(protector, pick, context)),
+                UnitAttackArea.ChancePick => (percent, true),
+                _ => (percent, false)
+            };
         }
 
         private static ImmutableArray<UnitModifierEffects> GetEffects(BattleUnit unit, Context context)

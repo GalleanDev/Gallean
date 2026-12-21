@@ -9,6 +9,7 @@ namespace Gallean.Client;
 
 internal sealed partial class BattleVisual : AbstractAnimatedVisual, IDropTargetSurface
 {
+    private readonly BattleCombatOverlay combatOverlay = new();
     private readonly AnimationClock animationClock = new();
     private readonly BattleRenderContentProvider contentProvider = new();
     private readonly BattleRenderer renderer = new();
@@ -287,6 +288,14 @@ internal sealed partial class BattleVisual : AbstractAnimatedVisual, IDropTarget
                 IsLightOverlayVisible,
                 IsHitboxOverlayVisible,
                 Diagnostics));
+
+            if (transition is null && sideSwitch is null)
+            {
+                using (context.PushTransform(view))
+                {
+                    combatOverlay.Draw(context, state, ViewModel.Positions, ViewModel.HitHints, animation, sequenceTime, Bounds.Width / view.M11);
+                }
+            }
         }
     }
 

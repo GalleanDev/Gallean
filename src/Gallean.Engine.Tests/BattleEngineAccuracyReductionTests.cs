@@ -46,6 +46,12 @@ public sealed class BattleEngineAccuracyReductionTests
             .WithRandom(new TestSequenceRandomProvider(1, 50, 50, 50, 50, 50, 50, 50, 50))
             .Build();
 
+        var preview = engine.DispatchCommand(new BattleGetAttackInfoCommand(archmage.Id) { IncludeChances = true }, dryRun: true);
+        var chances = preview.Data!.AttackInfos.Single(info => info.Target == new BattleAttackUnitTarget(firstDefender.Id)).Chances;
+        decimal mean = (HitCalculator.GetHitPercent(50) + HitCalculator.GetHitPercent(40)) / 2;
+        Assert.That(chances.Select(c => c.TargetId), Is.EquivalentTo(new[] { firstDefender.Id, secondDefender.Id }));
+        Assert.That(chances.Select(c => c.Percent), Is.All.EqualTo(mean));
+
         engine.CheckCommand(new BattleAttackCommand(archmage.Id, new BattleAttackUnitTarget(firstDefender.Id)), [
             new BattleUnitAttackEvent(archmage.Id, new BattleAttackUnitTarget(firstDefender.Id), [new UnitAttackDefinitionId("archmage")]),
             new BattleUnitAttackedEvent(archmage.Id, firstDefender.Id, new UnitAttackDefinitionId("archmage")),

@@ -117,6 +117,9 @@ internal static class BattleUnitState
 
     public sealed record Feedback(FeedbackType Type, string Text)
     {
+        public int? FloatingAmount { get; init; }
+        public bool IsCritical { get; init; }
+
         public static Feedback Experience(int experience)
         {
             return new Feedback(FeedbackType.Experience, Tr("+{0} XP", experience));

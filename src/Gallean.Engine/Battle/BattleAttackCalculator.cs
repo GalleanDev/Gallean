@@ -288,6 +288,21 @@ internal static partial class BattleAttackCalculator
     {
         IBattleAttackResolver resolver = BattleAttackResolverFactory.Create(attack.Type);
 
+        UnitAttackStats rolledStats = GetStepStats(state, context, attackerId, attack, attackStats, accuracyReduction, targetIndex, targetCount);
+
+        return resolver.Resolve(state, context, attackerId, new BattleAttackUnitTarget(targetId), attack, rolledStats);
+    }
+
+    private static UnitAttackStats GetStepStats(
+        BattleState state,
+        IEngineContext context,
+        BattleUnitId attackerId,
+        UnitAttackDefinition attack,
+        UnitAttackStats attackStats,
+        int accuracyReduction,
+        int targetIndex,
+        int targetCount)
+    {
         BattleUnit attacker = state.GetUnit(attackerId);
         BattleSideModifiers sideModifiers = state.Modifiers.GetModifiers(attacker.Side);
 
@@ -306,9 +321,7 @@ internal static partial class BattleAttackCalculator
         }
 
         double damageShare = GetDamageShare(attackStats.DamageRatio, targetIndex, targetCount, context.Globals);
-        UnitAttackStats rolledStats = attackStats with { Accuracy = accuracy, DamageShare = damageShare };
-
-        return resolver.Resolve(state, context, attackerId, new BattleAttackUnitTarget(targetId), attack, rolledStats);
+        return attackStats with { Accuracy = accuracy, DamageShare = damageShare };
     }
 
     private static double GetDamageShare(UnitAttackDamageRatio ratio, int targetIndex, int targetCount, GlobalVariables globals)

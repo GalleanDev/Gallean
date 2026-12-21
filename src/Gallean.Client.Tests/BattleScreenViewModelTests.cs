@@ -547,6 +547,11 @@ public sealed class BattleScreenViewModelTests
                 hitpointsAnimation: AnimationRange.None)
         ]));
 
+        Assert.That(viewModel.HitHints.Single().UnitId, Is.EqualTo(enemyId));
+        Assert.That(viewModel.HitHints.Single().Label, Is.EqualTo("100%"));
+        Assert.That(viewModel.HitHints.Single().Detail, Does.Contain("Damage 50"));
+        Assert.That(viewModel.RightGrid.Units.Single().HitHint, Is.SameAs(viewModel.HitHints.Single()));
+
         BattleUnitCardViewModel target = Assert.NotNull(viewModel.TargetUnit);
 
         Assert.That(target.UnitId, Is.EqualTo(enemyId));
@@ -563,6 +568,8 @@ public sealed class BattleScreenViewModelTests
 
         viewModel.Hover(null);
 
+        Assert.That(viewModel.HitHints, Is.Empty);
+        Assert.That(viewModel.RightGrid.Units.Single().HitHint, Is.Null);
         Assert.That(viewModel.RightGrid.Units, Is.EqualTo([
             new BattleGridUnitViewModel(
                 enemyId,
@@ -1548,6 +1555,11 @@ public sealed class BattleScreenViewModelTests
 
         Assert.That(damagedEnemy.Hitpoints, Is.EqualTo(20));
         Assert.That(viewModel.AnimationState, Is.Not.Null);
+        viewModel.Hover(null);
+        Assert.That(viewModel.HitHints.Single().UnitId, Is.EqualTo(enemyId));
+        var damage = viewModel.AnimationState.Units.Single(unit => unit.Id == enemyId).Feedback.Single();
+        Assert.That(damage.Feedback.FloatingAmount, Is.EqualTo(-10));
+        Assert.That(damage.At, Is.EqualTo(viewModel.AnimationState.Sequence.Properties.Single().Start));
 
         double framesPerSecond = viewModel.AnimationState.Rate.FramesPerSecond;
 
@@ -1678,6 +1690,8 @@ public sealed class BattleScreenViewModelTests
 
         Assert.That(healedLeader.Hitpoints, Is.EqualTo(90));
         Assert.That(viewModel.AnimationState, Is.Not.Null);
+        var heals = viewModel.AnimationState.Units.SelectMany(unit => unit.Feedback).Where(item => item.Feedback.FloatingAmount > 0);
+        Assert.That(heals.Single().Feedback.FloatingAmount, Is.EqualTo(30));
 
         double framesPerSecond = viewModel.AnimationState.Rate.FramesPerSecond;
 

@@ -3,6 +3,27 @@ namespace Gallean.Engine.Tests;
 public sealed class HitCalculatorTests
 {
     [Test]
+    public void PreviewMatchesEveryRollTest()
+    {
+        for (int accuracy = 0; accuracy <= 100; accuracy++)
+        {
+            int hits = 0;
+            for (int first = 0; first < 100; first++)
+            {
+                for (int second = 0; second < 100; second++)
+                {
+                    if (HitCalculator.RollHit(accuracy, new TestSequenceRandomProvider(first, second)))
+                    {
+                        hits++;
+                    }
+                }
+            }
+
+            Assert.That(HitCalculator.GetHitPercent(accuracy), Is.EqualTo(hits / 100m));
+        }
+    }
+
+    [Test]
     public void ZeroAccuracyTest()
     {
         TestSeedRandomProvider random = new(42);
