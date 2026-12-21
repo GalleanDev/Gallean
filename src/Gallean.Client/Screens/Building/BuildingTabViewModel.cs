@@ -37,7 +37,6 @@ internal sealed partial class BuildingTabViewModel : ManagementTabViewModel
     public partial BuildingGraphViewModel Graph { get; private set; } = BuildingGraphViewModel.Empty;
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(ConstructText))]
     [NotifyCanExecuteChangedFor(nameof(ConstructCommand))]
     public partial BuildingNodeViewModel? SelectedBuilding { get; private set; }
 
@@ -46,8 +45,6 @@ internal sealed partial class BuildingTabViewModel : ManagementTabViewModel
 
     [ObservableProperty]
     public partial bool IsUiVisible { get; private set; } = true;
-
-    public string ConstructText => Tr("Build {0}", SelectedBuilding?.Name);
 
     protected override void OnSnapshotChanged(GameSnapshot current)
     {

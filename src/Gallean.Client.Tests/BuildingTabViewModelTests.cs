@@ -100,8 +100,6 @@ public sealed class BuildingTabViewModelTests
                 break;
         }
 
-        rows.Add(screen.ConstructText);
-
         return rows;
     }
 
@@ -315,8 +313,7 @@ public sealed class BuildingTabViewModelTests
                 "Shrine | constructible | Paladin | Tier 4 | 100 gold | affordable | unit-face/paladin",
                 "Permanently locks out Fountain of Life",
                 "selection-locked: Fountain of Life",
-                "details: Paladin",
-                "Build Shrine"
+                "details: Paladin"
             ]));
 
         Assert.That(
@@ -334,8 +331,7 @@ public sealed class BuildingTabViewModelTests
             FormatDetails(screen),
             Is.EqualTo([
                 "Library | constructible | Mage | Tier 2 | 100 gold | affordable | unit-face/mage",
-                "details: Mage",
-                "Build Library"
+                "details: Mage"
             ]));
 
         Assert.That(screen.Graph.Nodes[4].IsSelected, Is.False);
@@ -347,8 +343,7 @@ public sealed class BuildingTabViewModelTests
             FormatDetails(screen),
             Is.EqualTo([
                 "Ruined Temple | missing: Requires Library | Titan | Tier 3 | 100 gold | reason: Requires Library | unit-face/titan",
-                "details: Titan",
-                "Build Ruined Temple"
+                "details: Titan"
             ]));
 
         Assert.That(screen.ConstructCommand.CanExecute(null), Is.False);
@@ -359,8 +354,7 @@ public sealed class BuildingTabViewModelTests
             FormatDetails(screen),
             Is.EqualTo([
                 "Torture Chamber | branch-locked: Branch closed |  | Tier 3 | 100 gold | reason: Branch closed | building-icon/bb08",
-                "details: Torture Chamber | building-icon/bb08 | description",
-                "Build Torture Chamber"
+                "details: Torture Chamber | building-icon/bb08 | description"
             ]));
 
         screen.SelectBuildingCommand.Execute(screen.Graph.Nodes[6]);
@@ -369,8 +363,7 @@ public sealed class BuildingTabViewModelTests
             FormatDetails(screen),
             Is.EqualTo([
                 "Citadel | scenario-locked: Not available in this quest |  | Tier 6 | 100 gold | reason: Not available in this quest | building-icon/bb30",
-                "details: Citadel | building-icon/bb30 | description",
-                "Build Citadel"
+                "details: Citadel | building-icon/bb30 | description"
             ]));
 
         Assert.That(screen.ConstructCommand.CanExecute(null), Is.False);
@@ -511,8 +504,7 @@ public sealed class BuildingTabViewModelTests
             FormatDetails(screen),
             Is.EqualTo([
                 "Mage guild | unavailable: Not enough resources |  | Building | 200 gold | reason: Not enough resources | building-icon/mageguild",
-                "details: Mage guild | building-icon/mageguild | description",
-                "Build Mage guild"
+                "details: Mage guild | building-icon/mageguild | description"
             ]));
 
         Assert.That(screen.ConstructCommand.CanExecute(null), Is.False);
