@@ -182,6 +182,22 @@
     <Setter Property="Width" Value="60.23" />
     <Setter Property="Height" Value="60.23" />
   </Style>
+  <Style Selector="Button.battle-slot.highlighted /template/ Ellipse#SocketEmber">
+    <Setter Property="Fill" Value="{StaticResource BattleUnitPanelSuggestedEmberGradientBrush}" />
+    <Style.Animations>
+      <Animation Duration="0:0:0.7" IterationCount="Infinite" PlaybackDirection="Alternate" Easing="SineEaseInOut">
+        <KeyFrame Cue="0%">
+          <Setter Property="Opacity" Value="0.7" />
+        </KeyFrame>
+        <KeyFrame Cue="100%">
+          <Setter Property="Opacity" Value="1.0" />
+        </KeyFrame>
+      </Animation>
+    </Style.Animations>
+  </Style>
+  <Style Selector="Button.battle-slot:disabled /template/ Ellipse#SocketEmber">
+    <Setter Property="IsVisible" Value="False" />
+  </Style>
   <Style Selector="Panel.iron-panel StackPanel.slots">
     <Setter Property="Margin" Value="72.7,108.74,0,0" />
     <Setter Property="Spacing" Value="0.69" />

@@ -860,6 +860,7 @@
               <Border Background="{TemplateBinding Background}">
                 <Image Source="avares://Gallean.Client/Theme/Assets/IronSocketTexture.webp" RenderOptions.BitmapBlendingMode="Multiply" />
               </Border>
+              <Ellipse x:Name="SocketEmber" />
               <ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" />
               <Border x:Name="DisabledOverlay" />
             </Panel>
@@ -902,6 +903,10 @@
     <Setter Property="Height" Value="36.4" />
     <Setter Property="CornerRadius" Value="18.2" />
     <Setter Property="ClipToBounds" Value="True" />
+  </Style>
+  <Style Selector="Button.iron-socket /template/ Ellipse#SocketEmber">
+    <Setter Property="Width" Value="36.4" />
+    <Setter Property="Height" Value="36.4" />
   </Style>
   <Style Selector="Button.iron-socket /template/ Border#DisabledOverlay">
     <Setter Property="Opacity" Value="0" />
