@@ -261,7 +261,7 @@
         <Panel Background="Transparent">
           <Border x:Name="Fill"
                   Height="6"
-                  Margin="1,0,0,0"
+                  Margin="11,0,0,0"
                   VerticalAlignment="Center"
                   Background="{StaticResource SliderFillGradientBrush}"
                   CornerRadius="3,0,0,3" />
