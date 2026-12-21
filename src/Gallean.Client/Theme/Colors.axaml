@@ -687,8 +687,6 @@
 
   <SolidColorBrush x:Key="SpellIconLightBackgroundBrush" Color="{x:Static local:Theme+Spell.IconLightBackgroundColor}" />
   <SolidColorBrush x:Key="SpellIconDarkBackgroundBrush" Color="{x:Static local:Theme+Spell.IconDarkBackgroundColor}" />
-  <SolidColorBrush x:Key="SpellTileHoverBrush" Color="{x:Static local:Theme+Spell.TileHoverColor}" />
-  <SolidColorBrush x:Key="SpellTileSelectedBrush" Color="{x:Static local:Theme+Spell.TileSelectedColor}" />
   <SolidColorBrush x:Key="SpellResearchGlowBrush" Color="{x:Static local:Theme+Spell.ResearchGlowColor}" />
   <SolidColorBrush x:Key="SpellLockedInkBrush" Color="{x:Static local:Theme+Spell.LockedInkColor}" />
 

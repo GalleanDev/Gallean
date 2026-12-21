@@ -7,20 +7,17 @@ internal sealed partial class SpellItemViewModel : ObservableObject, IDetailsSou
 {
     public SpellItemViewModel(
         WorldItem item,
-        InventoryItemType type,
         int count,
         OfferStatusViewModel status,
         ItemDetailsViewModel details)
     {
         Item = item;
-        Type = type;
         Count = count;
         Status = status;
         Details = details;
     }
 
     public WorldItem Item { get; }
-    public InventoryItemType Type { get; }
     public int Count { get; }
     public OfferStatusViewModel Status { get; }
     public ItemDetailsViewModel Details { get; }

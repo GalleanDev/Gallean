@@ -139,7 +139,6 @@ internal sealed partial class SpellItemsViewModel : AbstractGameScreenViewModel
 
                 SpellItemViewModel viewModel = new(
                     item,
-                    InventoryItemTypeResolver.Resolve(definition.Category),
                     itemGroup.Items.Length,
                     BuildStatus(stack, item, details),
                     details);

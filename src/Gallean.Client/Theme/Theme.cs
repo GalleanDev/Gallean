@@ -634,8 +634,6 @@ internal static class Theme
     {
         public static Color IconLightBackgroundColor { get; } = Color.FromRgb(220, 206, 187);
         public static Color IconDarkBackgroundColor { get; } = Color.FromRgb(30, 28, 34);
-        public static Color TileHoverColor { get; } = Color.FromArgb(28, 243, 217, 147);
-        public static Color TileSelectedColor { get; } = Color.FromArgb(46, 243, 217, 147);
         public static Color ResearchGlowColor { get; } = Color.FromRgb(255, 226, 160);
         public static Color LockedInkColor { get; } = Color.FromRgb(163, 116, 110);
     }
