@@ -333,8 +333,8 @@
       </Panel>
 
       <Canvas x:Name="EndTurn" Classes="world-end-turn">
-        <Path Data="M 0,169.5 L 10,164 L 20,135 L 30,108 L 40,91.5 L 50,86 L 162,85.5 L 170,78.5 L 180,65 L 190,53 L 200,51 L 318,51 L 322,46 L 330,34 L 340,30 L 350,20 L 360,15 L 372,15 L 390,10 L 400,6 L 420,3 L 440,3.5 L 460,11.5 L 480,21 L 500,42 L 510,64 L 514,140 L 515,169.5 Z" />
-        <Panel Classes="world-end-turn-face" Canvas.Left="368.75" Canvas.Top="40.4">
+        <Path Data="M 0,179.67 L 10.6,173.84 L 21.2,143.1 L 31.8,114.48 L 42.4,96.99 L 53,91.16 L 171.72,90.63 L 180.2,83.21 L 190.8,68.9 L 201.4,56.18 L 212,54.06 L 337.08,54.06 L 341.32,48.76 L 349.8,36.04 L 360.4,31.8 L 371,21.2 L 381.6,15.9 L 394.32,15.9 L 413.4,10.6 L 424,6.36 L 445.2,3.18 L 466.4,3.71 L 487.6,12.19 L 508.8,22.26 L 530,44.52 L 540.6,67.84 L 544.84,148.4 L 545.9,179.67 Z" />
+        <Panel Classes="world-end-turn-face" Canvas.Left="390.88" Canvas.Top="42.82">
           <Ellipse Classes="backdrop" />
           <Border Classes="current-player-portrait">
             <Panel>
@@ -347,8 +347,8 @@
         </Panel>
         <Image RenderOptions.BitmapInterpolationMode="HighQuality" Source="avares://Gallean.Client/Theme/Assets/WorldEndTurn.webp" />
         <Panel Classes="world-resources"
-               Canvas.Left="30"
-               Canvas.Top="150.9"
+               Canvas.Left="31.8"
+               Canvas.Top="159.95"
                ToolTip.Placement="Top"
                ToolTip.VerticalOffset="-4"
                ToolTip.ShowDelay="0">
@@ -437,18 +437,18 @@
         </Panel>
 
         <Button Classes="world-plate"
-                Canvas.Left="205.97"
-                Canvas.Top="58.66"
+                Canvas.Left="218.33"
+                Canvas.Top="62.18"
                 Command="{Binding SelectPreviousStackCommand}">
           <local:IconVisual Moniker="ChevronsLeft" />
         </Button>
-        <local:HotkeyHint Canvas.Left="264.96" Canvas.Top="58.66" Text="{local:Text 'N'}">
+        <local:HotkeyHint Canvas.Left="280.86" Canvas.Top="62.18" Text="{local:Text 'N'}">
           <Button Classes="world-plate" Command="{Binding SelectNextStackCommand}">
             <local:IconVisual Moniker="ChevronsRight" />
           </Button>
         </local:HotkeyHint>
 
-        <local:HotkeyHint Canvas.Left="368.75" Canvas.Top="40.4" Text="{local:Text 'E'}">
+        <local:HotkeyHint Canvas.Left="390.88" Canvas.Top="42.82" Text="{local:Text 'E'}">
           <Button x:Name="EndTurnButton" Classes="world-end-turn-button" Command="{Binding EndTurnCommand}">
             <Panel>
               <local:EndTurnIconDecorator IsSpinning="{Binding !IsViewPlayerTurn}" />
@@ -457,7 +457,7 @@
             </Panel>
           </Button>
         </local:HotkeyHint>
-        <local:AnchorPanel Classes="world-caption-anchor" Canvas.Left="368.75" IsVisible="{Binding #EndTurnButton.IsPointerOver}">
+        <local:AnchorPanel Classes="world-caption-anchor" Canvas.Left="390.88" IsVisible="{Binding #EndTurnButton.IsPointerOver}">
           <StackPanel Classes="world-caption">
             <Border Classes="keycap">
               <TextBlock Text="{local:Text 'E'}" />
@@ -469,7 +469,7 @@
           </StackPanel>
         </local:AnchorPanel>
         <local:AnchorPanel Classes="world-caption-anchor delayed"
-                           Canvas.Left="368.75"
+                           Canvas.Left="390.88"
                            Classes.shown="{Binding !IsViewPlayerTurn}"
                            IsVisible="{Binding !IsViewPlayerTurn}">
           <StackPanel Classes="world-caption" IsVisible="{Binding !IsFastForward}">
