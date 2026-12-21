@@ -161,6 +161,7 @@
   </Style>
   <Style Selector="ScrollViewer.world-stack-bar">
     <Setter Property="Background" Value="{x:Null}" />
+    <Setter Property="ClipToBounds" Value="False" />
     <Setter Property="HorizontalScrollBarVisibility" Value="Hidden" />
     <Setter Property="VerticalScrollBarVisibility" Value="Disabled" />
   </Style>
@@ -169,6 +170,7 @@
   </Style>
   <Style Selector="ItemsControl.world-stack-bar">
     <Setter Property="Margin" Value="0,0,0,-64" />
+    <Setter Property="Padding" Value="16,0" />
     <Setter Property="ClipToBounds" Value="False" />
   </Style>
   <Style Selector="ItemsControl.world-stack-bar > ContentPresenter" x:DataType="local:WorldStackItemViewModel">

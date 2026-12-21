@@ -3,6 +3,7 @@ using Avalonia.Controls;
 using Avalonia.Controls.Primitives.PopupPositioning;
 using Avalonia.Input;
 using Avalonia.Interactivity;
+using Avalonia.Media;
 using Avalonia.VisualTree;
 using Gallean.Engine;
 
@@ -11,6 +12,7 @@ namespace Gallean.Client;
 internal sealed partial class WorldScreenView : UserControl
 {
     private const double StackBarWheelStep = 90;
+    private const double StackBarOverflow = 480;
 
     private readonly IGameDefinitionProvider definitions;
     private readonly IGameScenarioProvider scenario;
@@ -198,6 +200,13 @@ internal sealed partial class WorldScreenView : UserControl
         {
             card.BringIntoView();
         }
+    }
+
+    private void OnStackBarSizeChanged(object? sender, SizeChangedEventArgs e)
+    {
+        Rect viewport = new(e.NewSize);
+
+        StackBarScroll.Clip = new RectangleGeometry(viewport.Inflate(new Thickness(0, StackBarOverflow)));
     }
 
     private void OnStackBarPointerWheelChanged(object? sender, PointerWheelEventArgs e)

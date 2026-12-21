@@ -200,7 +200,8 @@
                       Grid.Column="1"
                       Classes="world-stack-bar"
                       MaxWidth="{Binding #StackBarRoom.Bounds.Width}"
-                      PointerWheelChanged="OnStackBarPointerWheelChanged">
+                      PointerWheelChanged="OnStackBarPointerWheelChanged"
+                      SizeChanged="OnStackBarSizeChanged">
           <ItemsControl Classes="world-stack-bar" ItemsSource="{Binding StackItems}">
             <ItemsControl.ItemsPanel>
               <ItemsPanelTemplate>
