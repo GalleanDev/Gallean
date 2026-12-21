@@ -37,13 +37,15 @@ internal static class WorldTransform
         return new Point((diagonalA + diagonalB) / 2.0, (diagonalA - diagonalB) / 2.0);
     }
 
-    public static Point ClampToMap(Point point, int width, int height)
+    public static Point ClampToMap(Point point, int width, int height, double margin)
     {
         if (width > 0 && height > 0)
         {
             Point cell = ToFractionalCell(point);
-            double x = Math.Clamp(cell.X, 0, width - 1.0);
-            double y = Math.Clamp(cell.Y, 0, height - 1.0);
+            double marginX = Math.Min(margin, (width - 1) / 2.0);
+            double marginY = Math.Min(margin, (height - 1) / 2.0);
+            double x = Math.Clamp(cell.X, marginX, width - 1 - marginX);
+            double y = Math.Clamp(cell.Y, marginY, height - 1 - marginY);
 
             return ToWorldPoint(x, y);
         }

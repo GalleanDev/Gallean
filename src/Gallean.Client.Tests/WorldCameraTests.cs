@@ -253,4 +253,27 @@ public sealed class WorldCameraTests
 
         Assert.That(camera.Target, Is.EqualTo(new Point(10000, 10000)));
     }
+
+    [Test]
+    public void ViewportBoundTest()
+    {
+        WorldCamera camera = new() { MapWidth = 40, MapHeight = 40, ViewportSize = new Size(640, 320) };
+
+        camera.LookAt(new Point(0, -1000));
+
+        Assert.That(camera.Center, Is.EqualTo(new Point(0, 96)));
+        Assert.That(camera.Target, Is.EqualTo(new Point(0, 96)));
+    }
+
+    [Test]
+    public void ViewportResizeBoundTest()
+    {
+        WorldCamera camera = new() { MapWidth = 40, MapHeight = 40 };
+        camera.LookAt(new Point(0, 0));
+
+        camera.ViewportSize = new Size(640, 320);
+
+        Assert.That(camera.Center, Is.EqualTo(new Point(0, 96)));
+        Assert.That(camera.Target, Is.EqualTo(new Point(0, 96)));
+    }
 }
