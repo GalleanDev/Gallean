@@ -21,6 +21,7 @@ internal sealed partial class DiplomacyTabViewModel : ManagementTabViewModel
     }
 
     public override string TabHeader => Tr("Diplomacy");
+    public override bool HasOwnFrame => true;
 
     public ManagementScreenViewModel Screen { get; }
 
