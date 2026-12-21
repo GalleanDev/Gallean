@@ -472,7 +472,7 @@ public sealed class ExchangeTabViewModelTests
         ManagementScreenViewModel management = new(gameModel, gameViewModel, ManagementScreenType.Exchange, ScreenMusic.Keep, null, owner => new ExchangeTabViewModel(gameModel, gameViewModel, owner, stack.Id, otherStack.Id));
         ExchangeTabViewModel screen = Assert.IsOfType<ExchangeTabViewModel>(management.Tab);
 
-        Assert.That(screen.TabHeader, Is.EqualTo("Exchange: name"));
+        Assert.That(screen.TabHeader, Is.EqualTo("Exchange"));
         Assert.That(screen.Leader, Is.EqualTo(new StackLeaderViewModel(
             management,
             stack.Id,

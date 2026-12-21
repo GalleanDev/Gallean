@@ -270,7 +270,7 @@ public sealed class ManagementScreenViewModelTests
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
         ManagementScreenViewModel screen = ManagementScreenViewModel.CreateForExchange(gameModel, gameViewModel, stack.Id, adjacentStack.Id);
 
-        Assert.That(FormatTab(screen.Tab), Is.EqualTo("ExchangeTabViewModel | Exchange: name"));
+        Assert.That(FormatTab(screen.Tab), Is.EqualTo("ExchangeTabViewModel | Exchange"));
     }
 
     [Test]

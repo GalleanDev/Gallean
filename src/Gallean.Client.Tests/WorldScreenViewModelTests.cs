@@ -111,6 +111,18 @@ public sealed class WorldScreenViewModelTests
         return rows;
     }
 
+    private static List<string> FormatExchangeTargets(IEnumerable<ExchangeTargetItemViewModel> targets)
+    {
+        List<string> rows = [];
+
+        foreach (ExchangeTargetItemViewModel target in targets)
+        {
+            rows.Add($"{target.StackId.Value} | {target.PortraitKey} | {target.Name} | {target.LevelText} | {string.Join(", ", target.UnitPortraitKeys)}");
+        }
+
+        return rows;
+    }
+
     private static List<string> FormatReach(WorldMap map, WorldRenderState.ReachOverlay overlay)
     {
         List<string> rows = [];
@@ -7074,7 +7086,7 @@ public sealed class WorldScreenViewModelTests
             ])));
         Assert.That(world.ActivateStackActionCommand.CanExecute(new WorldStackAction.CreateRod(outside.Id)), Is.True);
         Assert.That(world.ActivateStackActionCommand.CanExecute(new WorldStackAction.DestroyRod(outside.Id)), Is.False);
-        Assert.That(world.ActivateStackActionCommand.CanExecute(new WorldStackAction.Exchange(outside.Id, inCity.Id)), Is.False);
+        Assert.That(world.ActivateStackActionCommand.CanExecute(new WorldStackAction.Exchange(outside.Id)), Is.False);
 
         await world.HandleMapClickAsync(new WorldPosition(6, 2), null, 1);
 
@@ -7207,16 +7219,16 @@ public sealed class WorldScreenViewModelTests
         ]));
         Assert.That(world.StackActions, Is.EqualTo(new WorldStackActionsViewModel(
             [
-                new WorldStackActionItemViewModel("Exchange", IconMoniker.Exchange, "X", IsAvailable: true, IsHighlighted: true, new WorldStackAction.Exchange(ready.Id, exhausted.Id))
+                new WorldStackActionItemViewModel("Exchange", IconMoniker.Exchange, "X", IsAvailable: true, IsHighlighted: true, new WorldStackAction.Exchange(ready.Id))
             ])));
-        Assert.That(world.ActivateStackActionCommand.CanExecute(new WorldStackAction.Exchange(ready.Id, exhausted.Id)), Is.False);
+        Assert.That(world.ActivateStackActionCommand.CanExecute(new WorldStackAction.Exchange(ready.Id)), Is.False);
         Assert.That(world.StackItems, Is.EqualTo(items).Using<WorldStackItemViewModel>(ReferenceEquals));
         Assert.That(world.IsEndTurnHighlighted, Is.False);
 
         world.CompleteAnimation();
 
         Assert.That(world.IsEndTurnHighlighted, Is.True);
-        Assert.That(world.ActivateStackActionCommand.CanExecute(new WorldStackAction.Exchange(ready.Id, exhausted.Id)), Is.True);
+        Assert.That(world.ActivateStackActionCommand.CanExecute(new WorldStackAction.Exchange(ready.Id)), Is.True);
     }
 
     [Test]
@@ -10969,5 +10981,156 @@ public sealed class WorldScreenViewModelTests
         world.UpdatePositionInfoHover(unit);
 
         Assert.That(world.PositionInfoDetails, Is.Null);
+    }
+
+    [Test]
+    public async Task ExchangeTargetMultipleTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(8, 8);
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Human, map);
+
+        UnitDefinition leaderDefinition = TestHelpers.SimpleLeaderDefinition(
+            TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
+            movementPoints: 20, leadership: 3);
+        UnitDefinition soldierDefinition = TestHelpers.SimpleUnitDefinition("soldier", maxHitpoints: 35, initiative: 50, damage: 10);
+        IGameDefinitionProvider stackDefinitions = new TestGameDefinitionProviderBuilder()
+            .AddUnit(leaderDefinition)
+            .AddUnit(soldierDefinition)
+            .Build();
+
+        WorldStack hero = TestHelpers.SimpleStack(
+            new WorldStackId("Hero"),
+            player.Id,
+            new WorldPosition(4, 4),
+            TestHelpers.StackUnitGrid(
+                stackDefinitions,
+                [(new WorldUnit(new WorldUnitId("heroLeader"), leaderDefinition.Id, 100, 0, 1, [], null, false), GridPosition.FrontBottom)]),
+            movementPoints: 20);
+
+        WorldStack escort = TestHelpers.SimpleStack(
+            new WorldStackId("Escort"),
+            player.Id,
+            new WorldPosition(5, 4),
+            TestHelpers.StackUnitGrid(
+                stackDefinitions,
+                [
+                    (new WorldUnit(new WorldUnitId("escortLeader"), leaderDefinition.Id, 100, 0, 1, [], null, false), GridPosition.FrontBottom),
+                    (new WorldUnit(new WorldUnitId("escortSoldier"), soldierDefinition.Id, 35, 0, 1, [], null, false), GridPosition.FrontCenter)
+                ]),
+            movementPoints: 20);
+
+        WorldStack scout = TestHelpers.SimpleStack(
+            new WorldStackId("Scout"),
+            player.Id,
+            new WorldPosition(3, 4),
+            TestHelpers.StackUnitGrid(
+                stackDefinitions,
+                [(new WorldUnit(new WorldUnitId("scoutLeader"), leaderDefinition.Id, 100, 0, 1, [], null, false), GridPosition.FrontBottom)]),
+            movementPoints: 20);
+
+        (GameSession session, _) = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(leaderDefinition)
+            .WithDefinition(soldierDefinition)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithSubrace(TestHelpers.NeutralSubrace)
+            .WithStack(hero)
+            .WithStack(escort)
+            .WithStack(scout)
+            .BuildSession();
+
+        GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
+        GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
+        WorldScreenViewModel world = new(gameModel, gameViewModel, new RandomProvider(0));
+        gameViewModel.ShowScreen(world);
+        world.CompleteGameStart();
+
+        await world.HandleMapClickAsync(new WorldPosition(4, 4), null, 1);
+        await world.ActivateStackActionCommand.ExecuteAsync(new WorldStackAction.Exchange(hero.Id));
+
+        ExchangeTargetScreenViewModel picker = Assert.IsOfType<ExchangeTargetScreenViewModel>(gameViewModel.TopScreen);
+
+        Assert.That(FormatExchangeTargets(picker.Targets), Is.EqualTo([
+            "Escort | unit-portrait/leader | name | Lv. 1 | unit-portrait/soldier",
+            "Scout | unit-portrait/leader | name | Lv. 1 | "
+        ]));
+
+        await picker.Targets[1].SelectCommand.ExecuteAsync(null);
+
+        ManagementScreenViewModel exchange = Assert.IsOfType<ManagementScreenViewModel>(gameViewModel.TopScreen);
+        ExchangeTabViewModel tab = Assert.IsOfType<ExchangeTabViewModel>(exchange.Tab);
+        StackLeaderViewModel otherLeader = Assert.NotNull(tab.OtherLeader);
+
+        Assert.That(otherLeader.StackId, Is.EqualTo(new WorldStackId("Scout")));
+
+        exchange.Close();
+
+        Assert.That(gameViewModel.TopScreen, Is.SameAs(world));
+    }
+
+    [Test]
+    public async Task ExchangeTargetSingleTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(8, 8);
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Human, map);
+
+        UnitDefinition leaderDefinition = TestHelpers.SimpleLeaderDefinition(
+            TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
+            movementPoints: 20, leadership: 3);
+        UnitDefinition soldierDefinition = TestHelpers.SimpleUnitDefinition("soldier", maxHitpoints: 35, initiative: 50, damage: 10);
+        IGameDefinitionProvider stackDefinitions = new TestGameDefinitionProviderBuilder()
+            .AddUnit(leaderDefinition)
+            .AddUnit(soldierDefinition)
+            .Build();
+
+        WorldStack hero = TestHelpers.SimpleStack(
+            new WorldStackId("Hero"),
+            player.Id,
+            new WorldPosition(4, 4),
+            TestHelpers.StackUnitGrid(
+                stackDefinitions,
+                [(new WorldUnit(new WorldUnitId("heroLeader"), leaderDefinition.Id, 100, 0, 1, [], null, false), GridPosition.FrontBottom)]),
+            movementPoints: 20);
+
+        WorldStack escort = TestHelpers.SimpleStack(
+            new WorldStackId("Escort"),
+            player.Id,
+            new WorldPosition(5, 4),
+            TestHelpers.StackUnitGrid(
+                stackDefinitions,
+                [
+                    (new WorldUnit(new WorldUnitId("escortLeader"), leaderDefinition.Id, 100, 0, 1, [], null, false), GridPosition.FrontBottom),
+                    (new WorldUnit(new WorldUnitId("escortSoldier"), soldierDefinition.Id, 35, 0, 1, [], null, false), GridPosition.FrontCenter)
+                ]),
+            movementPoints: 20);
+
+        (GameSession session, _) = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(leaderDefinition)
+            .WithDefinition(soldierDefinition)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithSubrace(TestHelpers.NeutralSubrace)
+            .WithStack(hero)
+            .WithStack(escort)
+            .BuildSession();
+
+        GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
+        GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
+        WorldScreenViewModel world = new(gameModel, gameViewModel, new RandomProvider(0));
+        gameViewModel.ShowScreen(world);
+        world.CompleteGameStart();
+
+        await world.HandleMapClickAsync(new WorldPosition(4, 4), null, 1);
+        await world.ActivateStackActionCommand.ExecuteAsync(new WorldStackAction.Exchange(hero.Id));
+
+        ManagementScreenViewModel exchange = Assert.IsOfType<ManagementScreenViewModel>(gameViewModel.TopScreen);
+        ExchangeTabViewModel tab = Assert.IsOfType<ExchangeTabViewModel>(exchange.Tab);
+        StackLeaderViewModel otherLeader = Assert.NotNull(tab.OtherLeader);
+
+        Assert.That(otherLeader.StackId, Is.EqualTo(new WorldStackId("Escort")));
     }
 }

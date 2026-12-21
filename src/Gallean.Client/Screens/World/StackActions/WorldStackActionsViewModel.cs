@@ -33,11 +33,11 @@ internal sealed record WorldStackActionsViewModel(IReadOnlyList<WorldStackAction
 
         List<WorldStackActionItemViewModel> items = [];
 
-        WorldStack? exchangeStack = FindOwnAdjacentStack(world, stack);
+        IReadOnlyList<WorldStack> exchangeStacks = ExchangeStackResolver.Resolve(world, stack);
 
-        if (exchangeStack is not null)
+        if (exchangeStacks.Count > 0)
         {
-            items.Add(new WorldStackActionItemViewModel(Tr("Exchange"), IconMoniker.Exchange, Tr("X"), IsAvailable: true, IsHighlighted: true, new WorldStackAction.Exchange(stack.Id, exchangeStack.Id)));
+            items.Add(new WorldStackActionItemViewModel(Tr("Exchange"), IconMoniker.Exchange, Tr("X"), IsAvailable: true, IsHighlighted: true, new WorldStackAction.Exchange(stack.Id)));
         }
 
         if (stack.PendingLeaderUpgrades > 0)
@@ -69,18 +69,5 @@ internal sealed record WorldStackActionsViewModel(IReadOnlyList<WorldStackAction
         hash.AddSequence(Items);
 
         return hash.ToHashCode();
-    }
-
-    private static WorldStack? FindOwnAdjacentStack(WorldState world, WorldStack stack)
-    {
-        foreach (WorldStack other in world.Stacks.Values)
-        {
-            if (other.Id != stack.Id && other.OwnerId == stack.OwnerId && stack.Position.IsAdjacentTo(other.Position))
-            {
-                return other;
-            }
-        }
-
-        return null;
     }
 }

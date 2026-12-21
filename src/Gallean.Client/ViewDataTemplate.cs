@@ -27,6 +27,7 @@ internal sealed class ViewDataTemplate : IDataTemplate
             DiplomacyTabViewModel => new DiplomacyTabView(),
             ErrorScreenViewModel => new ErrorScreenView(),
             ExchangeTabViewModel => new ExchangeTabView(),
+            ExchangeTargetScreenViewModel => new ExchangeTargetScreenView(),
             ExitPromptViewModel => new ExitPromptView(),
             GameEndedScreenViewModel => new GameEndedScreenView(),
             GameMenuViewModel => new GameMenuView(),

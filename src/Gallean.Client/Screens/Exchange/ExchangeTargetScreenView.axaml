@@ -1,0 +1,49 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:Gallean.Client"
+             xmlns:assets="clr-namespace:Gallean.Assets;assembly=Gallean.Assets"
+             x:Class="Gallean.Client.ExchangeTargetScreenView"
+             x:DataType="local:ExchangeTargetScreenViewModel">
+
+  <UserControl.Resources>
+    <DataTemplate x:Key="ExchangeTargetTemplate" x:DataType="local:ExchangeTargetItemViewModel">
+      <Button Classes="row" Command="{Binding SelectCommand}">
+        <Grid ColumnDefinitions="56,*">
+          <local:UnitIcon Grid.Column="0" SpriteKey="{Binding PortraitKey}" Width="56" Height="56" />
+          <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center" Spacing="4">
+            <local:OutlinedTextBlock Classes="object-name row" TextTrimming="CharacterEllipsis"><Run Text="{Binding Name}" /><Run Text="  " /><Run Classes="row-level" Text="{Binding LevelText}" /></local:OutlinedTextBlock>
+            <ItemsControl ItemsSource="{Binding UnitPortraitKeys}">
+              <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                  <StackPanel Orientation="Horizontal" Spacing="4" />
+                </ItemsPanelTemplate>
+              </ItemsControl.ItemsPanel>
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="assets:AssetSpriteKey">
+                  <local:UnitIcon SpriteKey="{Binding}" Width="28" Height="28" />
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </StackPanel>
+        </Grid>
+      </Button>
+    </DataTemplate>
+  </UserControl.Resources>
+
+  <Border Background="{StaticResource ModalBackdropBrush}">
+    <local:ModalPanel Width="520" MaxHeight="620" Title="{local:Text 'Select a party to exchange with'}" InitialFocus="{Binding #CancelButton}">
+
+      <local:ModalPanel.Footer>
+        <Grid ColumnDefinitions="*,Auto,*">
+          <Button x:Name="CancelButton" Grid.Column="1" Content="{local:Text 'Cancel'}" Classes="pill" MinWidth="150" Command="{Binding CloseCommand}" />
+        </Grid>
+      </local:ModalPanel.Footer>
+
+      <ScrollViewer Classes="list" VerticalScrollBarVisibility="Auto">
+        <ItemsControl Classes="focus-group" ItemsSource="{Binding Targets}" ItemTemplate="{StaticResource ExchangeTargetTemplate}" />
+      </ScrollViewer>
+
+    </local:ModalPanel>
+  </Border>
+
+</UserControl>

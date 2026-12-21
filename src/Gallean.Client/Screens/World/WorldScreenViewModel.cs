@@ -1951,7 +1951,23 @@ internal sealed partial class WorldScreenViewModel :
 
     async Task IWorldStackActionVisitor<Task>.Visit(WorldStackAction.Exchange action)
     {
-        Game.OpenScreen(ManagementScreenViewModel.CreateForExchange(GameModel, Game, action.StackId, action.OtherStackId));
+        WorldStack stack = WorldState.Stacks[action.StackId];
+        IReadOnlyList<WorldStack> exchangeStacks = ExchangeStackResolver.Resolve(WorldState, stack);
+
+        if (exchangeStacks.Count > 1)
+        {
+            Game.OpenScreen(new ExchangeTargetScreenViewModel(
+                GameModel, Game, action.StackId, otherStackId => OpenExchangeAsync(action.StackId, otherStackId)));
+        }
+        else
+        {
+            await OpenExchangeAsync(action.StackId, exchangeStacks[0].Id);
+        }
+    }
+
+    private async Task OpenExchangeAsync(WorldStackId stackId, WorldStackId otherStackId)
+    {
+        Game.OpenScreen(ManagementScreenViewModel.CreateForExchange(GameModel, Game, stackId, otherStackId));
     }
 
     async Task IWorldStackActionVisitor<Task>.Visit(WorldStackAction.LearnAbility action)
