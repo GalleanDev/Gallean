@@ -10,7 +10,7 @@ internal sealed partial class ParchmentDecorator : Decorator
     private const double VineInset = 31;
     private const double VineTop = 6;
     private const double VineLength = 276;
-    private const double VineCornerHeight = 164;
+    private const double VineCornerHeight = 148;
 
     private static readonly Lazy<Geometry> Vine = new(() => OrnamentDecoration.CreateGlyph(IconMoniker.OrnamentVine));
     private static readonly Lazy<Geometry> VineCorner = new(() => OrnamentDecoration.CreateGlyph(IconMoniker.OrnamentVineCorner));
