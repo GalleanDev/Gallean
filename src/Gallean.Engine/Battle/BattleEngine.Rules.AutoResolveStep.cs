@@ -6,9 +6,9 @@ internal partial class BattleEngine
 {
     private sealed class AutoResolveStepRule(IEngineContext context) : BattleEventRule(context)
     {
-        private const int RetreatRound = 15;
-        private const int DefendRound = 30;
-        private const int LimitRound = 45;
+        private const int RetreatRound = 40;
+        private const int DefendRound = 55;
+        private const int LimitRound = 70;
 
         private readonly BattleAiPlanner ai = new(context, canUseItems: false);
 

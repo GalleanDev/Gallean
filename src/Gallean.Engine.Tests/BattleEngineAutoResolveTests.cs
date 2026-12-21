@@ -218,7 +218,7 @@ public sealed class BattleEngineAutoResolveTests
             TurnQueue: [new BattleUnitTurn(defender.Id, BattleUnitTurnType.Normal)],
             WaitingQueue: [],
             Items: [],
-            CurrentRound: BattleRound.Normal(18),
+            CurrentRound: BattleRound.Normal(43),
             Outcome: new BattleOutcome(BattleSide.Defender),
             Modifiers: BattleModifiers.None,
             Info: TestHelpers.SimpleBattleInfo())));
@@ -269,7 +269,7 @@ public sealed class BattleEngineAutoResolveTests
             TurnQueue: [new BattleUnitTurn(defenderHealer.Id, BattleUnitTurnType.Normal)],
             WaitingQueue: [],
             Items: [],
-            CurrentRound: BattleRound.Normal(18),
+            CurrentRound: BattleRound.Normal(43),
             Outcome: new BattleOutcome(BattleSide.Defender),
             Modifiers: BattleModifiers.None,
             Info: TestHelpers.SimpleBattleInfo())));
@@ -364,7 +364,7 @@ public sealed class BattleEngineAutoResolveTests
             TurnQueue: [new BattleUnitTurn(defender.Id, BattleUnitTurnType.Normal)],
             WaitingQueue: [],
             Items: [],
-            CurrentRound: BattleRound.Normal(18),
+            CurrentRound: BattleRound.Normal(43),
             Outcome: new BattleOutcome(BattleSide.Defender),
             Modifiers: BattleModifiers.None,
             Info: TestHelpers.SimpleBattleInfo())));
@@ -515,7 +515,7 @@ public sealed class BattleEngineAutoResolveTests
             TurnQueue: [new BattleUnitTurn(defender.Id, BattleUnitTurnType.Normal)],
             WaitingQueue: [],
             Items: [],
-            CurrentRound: BattleRound.Normal(34),
+            CurrentRound: BattleRound.Normal(59),
             Outcome: new BattleOutcome(BattleSide.Defender),
             Modifiers: BattleModifiers.None,
             Info: TestHelpers.SimpleBattleInfo())));
@@ -560,7 +560,7 @@ public sealed class BattleEngineAutoResolveTests
             TurnQueue: [new BattleUnitTurn(defender.Id, BattleUnitTurnType.Normal)],
             WaitingQueue: [],
             Items: [],
-            CurrentRound: BattleRound.Normal(47),
+            CurrentRound: BattleRound.Normal(72),
             Outcome: new BattleOutcome(BattleSide.Defender),
             Modifiers: BattleModifiers.None,
             Info: TestHelpers.SimpleBattleInfo())));
@@ -765,6 +765,43 @@ public sealed class BattleEngineAutoResolveTests
             WaitingQueue: [],
             Items: [],
             CurrentRound: BattleRound.Normal(1),
+            Outcome: new BattleOutcome(BattleSide.Attacker),
+            Modifiers: BattleModifiers.None,
+            Info: TestHelpers.SimpleBattleInfo())));
+    }
+
+    [Test]
+    public void LongBattleTest()
+    {
+        UnitDefinition attackerDefinition = TestHelpers.SimpleUnitDefinition("unit0", maxHitpoints: 100, initiative: 50, damage: 10);
+        UnitDefinition defenderDefinition = TestHelpers.SimpleUnitDefinition("unit1", maxHitpoints: 200, initiative: 40, damage: 1);
+
+        BattleUnit attacker = TestHelpers.SimpleBattleUnit(new BattleUnitId(0), null, attackerDefinition.Id, BattleSide.Attacker, hitpoints: 100);
+        BattleUnit defender = TestHelpers.SimpleBattleUnit(new BattleUnitId(1), null, defenderDefinition.Id, BattleSide.Defender, hitpoints: 200);
+
+        BattleEngine engine = new TestBattleEngineBuilder()
+            .WithDefinition(attackerDefinition)
+            .WithDefinition(defenderDefinition)
+            .WithAttacker(attacker, new GridPosition(0, 0))
+            .WithDefender(defender, new GridPosition(0, 0))
+            .Build();
+
+        BattleCommandResult result = engine.DispatchCommand(new BattleAutoResolveCommand());
+
+        Assert.That(result.Error, Is.Null);
+
+        Assert.That(engine.State, Is.EqualTo(new BattleState(
+            AttackerGrid: new UnitGrid<BattleUnit>.Builder()
+                .Place(attacker with { Hitpoints = 81, ExperienceGained = 1 }, new GridPosition(0, 0), false)
+                .Build(),
+            DefenderGrid: new UnitGrid<BattleUnit>.Builder()
+                .Place(defender with { Hitpoints = 0 }, new GridPosition(0, 0), false)
+                .Build(),
+            CurrentUnitTurn: new BattleUnitTurn(attacker.Id, BattleUnitTurnType.Normal),
+            TurnQueue: [],
+            WaitingQueue: [],
+            Items: [],
+            CurrentRound: BattleRound.Normal(20),
             Outcome: new BattleOutcome(BattleSide.Attacker),
             Modifiers: BattleModifiers.None,
             Info: TestHelpers.SimpleBattleInfo())));
