@@ -49,7 +49,7 @@
     <DataTemplate x:Key="ActionButtonsTemplate" x:DataType="local:BattleScreenViewModel">
       <StackPanel Classes="slots">
         <local:HotkeyHint Text="{local:Text 'D'}">
-          <Button Classes="iron-socket battle-slot" Classes.highlighted="{Binding !HasTargets}" Background="{StaticResource IronSocketBlueBackgroundBrush}" Foreground="{StaticResource IronSocketBlueIconBrush}" Command="{Binding DefendCommand}">
+          <Button Classes="iron-socket battle-slot" Classes.highlighted="{Binding !HasTargets}" Background="{StaticResource IronSocketGreenBackgroundBrush}" Command="{Binding DefendCommand}">
             <ToolTip.Tip>
               <ToolTip Classes="action-caption">
                 <StackPanel Orientation="Horizontal" Spacing="8">
@@ -64,7 +64,7 @@
           </Button>
         </local:HotkeyHint>
         <local:HotkeyHint Text="{local:Text 'W'}">
-          <Button Classes="iron-socket battle-slot" Classes.highlighted="{Binding !HasTargets}" Background="{StaticResource IronSocketPurpleBackgroundBrush}" Command="{Binding WaitCommand}">
+          <Button Classes="iron-socket battle-slot" Classes.highlighted="{Binding !HasTargets}" Background="{StaticResource IronSocketBlueBackgroundBrush}" Foreground="{StaticResource IronSocketBlueIconBrush}" Command="{Binding WaitCommand}">
             <ToolTip.Tip>
               <ToolTip Classes="action-caption">
                 <StackPanel Orientation="Horizontal" Spacing="8">
@@ -454,7 +454,7 @@
             </Button>
           </local:HotkeyHint>
           <local:HotkeyHint Text="{local:Text 'I'}">
-            <Button Classes="iron-socket" Background="{StaticResource IronSocketGreenBackgroundBrush}" Command="{Binding AutoResolveCommand}">
+            <Button Classes="iron-socket" Background="{StaticResource IronSocketRedBackgroundBrush}" Foreground="{StaticResource IronSocketRedIconBrush}" Command="{Binding AutoResolveCommand}">
               <ToolTip.Tip>
                 <ToolTip Classes="action-caption">
                   <StackPanel Orientation="Horizontal" Spacing="8">
