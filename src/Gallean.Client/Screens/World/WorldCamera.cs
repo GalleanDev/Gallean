@@ -27,7 +27,6 @@ internal sealed class WorldCamera
     private const double SettleThreshold = 0.1;
     private const double SettleSpeedThreshold = 1.0;
     private const double ZoomSettleThreshold = 0.0005;
-    private const double MapEdgeReach = 0.6;
 
     private State currentState = new(
         Center: default,
@@ -76,10 +75,12 @@ internal sealed class WorldCamera
 
     public bool LookAt(Point point)
     {
+        Point center = EnsureWorldBounds(currentState, point);
+
         return SetState(currentState with
         {
-            Center = point,
-            Target = point,
+            Center = center,
+            Target = center,
             PanVelocity = default,
             TimeToTarget = TimeSpan.Zero
         });
@@ -89,7 +90,7 @@ internal sealed class WorldCamera
     {
         return SetState(currentState with
         {
-            Target = point,
+            Target = EnsureWorldBounds(currentState, point),
             SmoothTime = PanSmoothTime,
             TimeToTarget = TimeSpan.Zero
         });
@@ -99,7 +100,7 @@ internal sealed class WorldCamera
     {
         return SetState(currentState with
         {
-            Target = point,
+            Target = EnsureWorldBounds(currentState, point),
             SmoothTime = FocusSmoothTime,
             TimeToTarget = duration
         });
@@ -114,7 +115,7 @@ internal sealed class WorldCamera
     {
         return SetState(currentState with
         {
-            Target = currentState.Target + delta,
+            Target = EnsureWorldBounds(currentState, currentState.Target + delta),
             SmoothTime = PanSmoothTime,
             TimeToTarget = TimeSpan.Zero
         });
@@ -161,11 +162,9 @@ internal sealed class WorldCamera
 
     private bool SetState(State newState)
     {
-        State boundState = EnsureWorldBounds(newState);
-
-        if (boundState != currentState)
+        if (newState != currentState)
         {
-            currentState = boundState;
+            currentState = newState;
             Changed?.Invoke();
             return true;
         }
@@ -179,8 +178,8 @@ internal sealed class WorldCamera
     {
         return state with
         {
-            Center = state.Center + delta,
-            Target = state.Target + delta
+            Center = EnsureWorldBounds(state, state.Center + delta),
+            Target = EnsureWorldBounds(state, state.Target + delta)
         };
     }
 
@@ -202,7 +201,7 @@ internal sealed class WorldCamera
 
         return state with
         {
-            Center = state.Center + ((state.Target - state.Center) * progress),
+            Center = EnsureWorldBounds(state, state.Center + ((state.Target - state.Center) * progress)),
             TimeToTarget = state.TimeToTarget - delta,
             PanVelocity = default
         };
@@ -227,7 +226,7 @@ internal sealed class WorldCamera
             return state with
             {
                 PanVelocity = (state.PanVelocity - (frequency * damping)) * decay,
-                Center = state.Target + ((offset + damping) * decay)
+                Center = EnsureWorldBounds(state, state.Target + ((offset + damping) * decay))
             };
         }
         else
@@ -269,24 +268,9 @@ internal sealed class WorldCamera
         }
     }
 
-    private static State EnsureWorldBounds(State state)
+    private static Point EnsureWorldBounds(State state, Point point)
     {
-        double margin = GetMapMargin(state);
-
-        return state with
-        {
-            Center = WorldTransform.ClampToMap(state.Center, state.MapWidth, state.MapHeight, margin),
-            Target = WorldTransform.ClampToMap(state.Target, state.MapWidth, state.MapHeight, margin)
-        };
-    }
-
-    private static double GetMapMargin(State state)
-    {
-        double scale = state.Zoom / state.UiScale;
-        double reachX = state.ViewportSize.Width / 2.0 / scale * MapEdgeReach;
-        double reachY = state.ViewportSize.Height / 2.0 / scale * MapEdgeReach;
-
-        return Math.Min(reachX / WorldTransform.TileWidth, reachY / WorldTransform.TileHeight);
+        return WorldTransform.ClampToMap(point, state.MapWidth, state.MapHeight);
     }
 
     private static Matrix GetViewMatrix(State state)
