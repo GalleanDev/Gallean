@@ -20,10 +20,10 @@
     <Setter Property="TextAlignment" Value="Right" />
   </Style>
   <Style Selector="TextBlock.terrain-cell">
-    <Setter Property="Foreground" Value="{StaticResource SecondaryTextBrush}" />
+    <Setter Property="Foreground" Value="{StaticResource ParchmentMutedInkBrush}" />
   </Style>
   <Style Selector="TextBlock.terrain-cell.own">
-    <Setter Property="Foreground" Value="{StaticResource PrimaryTextBrush}" />
+    <Setter Property="Foreground" Value="{StaticResource ParchmentInkBrush}" />
   </Style>
   <Style Selector="local|SpriteVisual.terrain-shield">
     <Setter Property="Width" Value="24" />
@@ -423,32 +423,26 @@
     <Setter Property="ToolTip.Tip">
       <Template>
         <ToolTip Classes="quickcast-spell">
-          <local:ParchmentDecorator HasRod="False" Width="364">
-            <Grid Margin="18,16,18,18" ColumnDefinitions="Auto,*" ColumnSpacing="14">
-              <Panel Grid.Column="0" Classes="quickcast-empty-icon">
-                <Rectangle />
-                <local:IconVisual Moniker="Spellbook" />
-              </Panel>
-              <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center">
-                <local:OutlinedTextBlock Text="{local:Text 'Empty slot'}" Classes="object-name row" TextWrapping="Wrap" />
-                <TextBlock Text="{local:Text 'Frequently used spells appear here automatically'}"
-                           Classes="caption"
-                           Foreground="{StaticResource ParchmentMutedInkBrush}"
-                           TextWrapping="Wrap" />
-              </StackPanel>
-            </Grid>
-          </local:ParchmentDecorator>
+          <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14">
+            <Panel Grid.Column="0" Classes="quickcast-empty-icon">
+              <Rectangle />
+              <local:IconVisual Moniker="Spellbook" />
+            </Panel>
+            <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center">
+              <local:OutlinedTextBlock Text="{local:Text 'Empty slot'}" Classes="object-name row" TextWrapping="Wrap" />
+              <TextBlock Text="{local:Text 'Frequently used spells appear here automatically'}"
+                         Classes="caption"
+                         Foreground="{StaticResource ParchmentMutedInkBrush}"
+                         TextWrapping="Wrap" />
+            </StackPanel>
+          </Grid>
         </ToolTip>
       </Template>
     </Setter>
   </Style>
   <Style Selector="ToolTip.quickcast-spell">
-    <Setter Property="MaxWidth" Value="400" />
-    <Setter Property="Template">
-      <ControlTemplate>
-        <ContentPresenter Content="{TemplateBinding Content}" />
-      </ControlTemplate>
-    </Setter>
+    <Setter Property="Width" Value="364" />
+    <Setter Property="MaxWidth" Value="364" />
   </Style>
   <Style Selector="Border.quickcast-spell-icon">
     <Setter Property="Width" Value="64" />

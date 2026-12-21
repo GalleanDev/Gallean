@@ -17,8 +17,7 @@
         <local:UnitIcon Width="40" Height="40" SpriteKey="{Binding PortraitKey}" />
         <TextBlock Text="{Binding Name}"
                    Classes="body"
-                   VerticalAlignment="Center"
-                   Foreground="{StaticResource PrimaryTextBrush}" />
+                   VerticalAlignment="Center" />
       </StackPanel>
     </DataTemplate>
 
@@ -30,7 +29,7 @@
           </Border>
           <StackPanel Grid.Column="1" Margin="14,0,0,0" Spacing="4" VerticalAlignment="Center">
             <local:OutlinedTextBlock Text="{Binding Name}" Classes="object-name" TextWrapping="Wrap" />
-            <TextBlock Text="{local:Text 'Building'}" Classes="body" Foreground="{StaticResource SecondaryTextBrush}" />
+            <TextBlock Text="{local:Text 'Building'}" Classes="body" Foreground="{StaticResource ParchmentMutedInkBrush}" />
           </StackPanel>
         </Grid>
 
@@ -38,8 +37,7 @@
 
         <TextBlock local:TextRuns.Spans="{Binding Description}"
                    Classes="body"
-                   TextWrapping="Wrap"
-                   Foreground="{StaticResource PrimaryTextBrush}" />
+                   TextWrapping="Wrap" />
 
         <StackPanel Spacing="8" IsVisible="{Binding HasUnits}">
           <local:OrnamentDivider Classes="section" />
@@ -101,7 +99,7 @@
     </Style>
 
     <Style Selector="ToolTip.capital-building">
-      <Setter Property="MaxWidth" Value="380" />
+      <Setter Property="MaxWidth" Value="402" />
     </Style>
 
     <Style Selector=":is(Control).capital-scene-frame">

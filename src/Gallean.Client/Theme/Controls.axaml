@@ -1818,36 +1818,24 @@
   </Style>
 
   <Style Selector="ToolTip">
-    <Setter Property="MaxWidth" Value="280" />
-    <Setter Property="Padding" Value="14,10" />
-    <Setter Property="Foreground" Value="{StaticResource PrimaryTextBrush}" />
+    <Setter Property="MaxWidth" Value="300" />
+    <Setter Property="Padding" Value="35,25,35,64" />
     <Setter Property="FontSize" Value="{StaticResource FontSizeMd}" />
     <Setter Property="Template">
       <ControlTemplate>
-        <Border Margin="6"
-                Padding="1"
-                CornerRadius="5"
-                Background="{StaticResource ModalBorderOutlineBrush}"
-                BoxShadow="{x:Static local:Theme+Tooltip.Shadow}">
-          <Border Padding="2" CornerRadius="4" Background="{StaticResource ModalBorderGradientBrush}">
-            <Border Padding="1" CornerRadius="2" Background="{StaticResource ModalBorderOutlineBrush}">
-              <Border CornerRadius="1" ClipToBounds="True" Background="{StaticResource ModalBodyGradientBrush}">
-                <ContentPresenter x:Name="PART_ContentPresenter"
-                                  Content="{TemplateBinding Content}"
-                                  ContentTemplate="{TemplateBinding ContentTemplate}"
-                                  Padding="{TemplateBinding Padding}" />
-              </Border>
-            </Border>
-          </Border>
-        </Border>
+        <local:ParchmentDecorator HasRod="False" Padding="{TemplateBinding Padding}">
+          <ContentPresenter x:Name="PART_ContentPresenter"
+                            Content="{TemplateBinding Content}"
+                            ContentTemplate="{TemplateBinding ContentTemplate}" />
+        </local:ParchmentDecorator>
       </ControlTemplate>
     </Setter>
   </Style>
   <Style Selector="ToolTip :is(TextBlock)">
     <Setter Property="TextWrapping" Value="Wrap" />
   </Style>
-  <Style Selector="ToolTip :is(TextBlock).h4">
-    <Setter Property="Foreground" Value="{StaticResource ModalTitleBrush}" />
+  <Style Selector="ToolTip:not(.action-caption) :is(TextBlock)">
+    <Setter Property="Effect" Value="{x:Null}" />
   </Style>
   <Style Selector="ToolTip.action-caption">
     <Setter Property="Template">

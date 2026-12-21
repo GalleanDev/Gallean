@@ -10,7 +10,7 @@
     <Setter Property="Padding" Value="29,9,29,62" />
   </Style>
 
-  <Style Selector="local|ParchmentDecorator, local|ModalPanel">
+  <Style Selector="local|ParchmentDecorator, local|ModalPanel, ToolTip:not(.action-caption)">
     <Setter Property="TextElement.Foreground" Value="{StaticResource ParchmentInkBrush}" />
 
     <Style Selector="^ local|OutlinedTextBlock, ^ TextBlock.display, ^ TextBlock.h1, ^ TextBlock.h2, ^ TextBlock.h3, ^ TextBlock.h4, ^ TextBlock.label">
@@ -481,7 +481,7 @@
       <Setter Property="Foreground" Value="{StaticResource ParchmentScenarioTextObjectBrush}" />
     </Style>
 
-    <Style Selector="^ local|UnitPortrait, ^ Border.status-row, ^ ToolTip">
+    <Style Selector="^ local|UnitPortrait, ^ Border.status-row">
       <Setter Property="TextElement.Foreground" Value="{StaticResource PrimaryTextBrush}" />
 
       <Style Selector="^ local|OutlinedTextBlock, ^ TextBlock.display, ^ TextBlock.h1, ^ TextBlock.h2, ^ TextBlock.h3, ^ TextBlock.h4, ^ TextBlock.label">
@@ -530,6 +530,56 @@
       </Style>
       <Style Selector="^ Run.place, ^ Run.item">
         <Setter Property="Foreground" Value="{StaticResource ScenarioTextObjectBrush}" />
+      </Style>
+
+      <Style Selector="^ ToolTip:not(.action-caption)">
+        <Style Selector="^ local|OutlinedTextBlock, ^ TextBlock.display, ^ TextBlock.h1, ^ TextBlock.h2, ^ TextBlock.h3, ^ TextBlock.h4, ^ TextBlock.label">
+          <Setter Property="local:OutlinedTextBlock.OutlineThickness" Value="0" />
+        </Style>
+        <Style Selector="^ local|OutlinedTextBlock.object-name">
+          <Setter Property="Foreground" Value="{StaticResource ParchmentInkBrush}" />
+          <Setter Property="FontWeight" Value="Bold" />
+        </Style>
+        <Style Selector="^ :is(Control).label">
+          <Setter Property="TextElement.Foreground" Value="{StaticResource ParchmentMutedInkBrush}" />
+        </Style>
+        <Style Selector="^ local|OfferPriceView TextBlock.unaffordable">
+          <Setter Property="Foreground" Value="{StaticResource ParchmentDecreaseBrush}" />
+        </Style>
+        <Style Selector="^ Grid.warning">
+          <Setter Property="TextElement.Foreground" Value="{StaticResource ParchmentWarningBrush}" />
+          <Setter Property="TextElement.FontWeight" Value="Bold" />
+        </Style>
+        <Style Selector="^ Run.highlight">
+          <Setter Property="Foreground" Value="{StaticResource ParchmentPrimaryStatBrush}" />
+        </Style>
+        <Style Selector="^ Run.red">
+          <Setter Property="Foreground" Value="{StaticResource ParchmentGameTextRedBrush}" />
+        </Style>
+        <Style Selector="^ Run.orange">
+          <Setter Property="Foreground" Value="{StaticResource ParchmentGameTextOrangeBrush}" />
+        </Style>
+        <Style Selector="^ Run.yellow">
+          <Setter Property="Foreground" Value="{StaticResource ParchmentGameTextYellowBrush}" />
+        </Style>
+        <Style Selector="^ Run.green">
+          <Setter Property="Foreground" Value="{StaticResource ParchmentGameTextGreenBrush}" />
+        </Style>
+        <Style Selector="^ Run.teal">
+          <Setter Property="Foreground" Value="{StaticResource ParchmentGameTextTealBrush}" />
+        </Style>
+        <Style Selector="^ Run.blue">
+          <Setter Property="Foreground" Value="{StaticResource ParchmentGameTextBlueBrush}" />
+        </Style>
+        <Style Selector="^ Run.purple">
+          <Setter Property="Foreground" Value="{StaticResource ParchmentGameTextPurpleBrush}" />
+        </Style>
+        <Style Selector="^ Run.character, ^ Run.faction">
+          <Setter Property="Foreground" Value="{StaticResource ParchmentScenarioTextCharacterBrush}" />
+        </Style>
+        <Style Selector="^ Run.place, ^ Run.item">
+          <Setter Property="Foreground" Value="{StaticResource ParchmentScenarioTextObjectBrush}" />
+        </Style>
       </Style>
     </Style>
   </Style>

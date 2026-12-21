@@ -47,13 +47,13 @@
                   ToolTip.HorizontalOffset="16"
                   ToolTip.ShowDelay="0">
             <ToolTip.Tip>
-              <ToolTip MinWidth="300" MaxWidth="360">
+              <ToolTip MinWidth="322" MaxWidth="382">
                 <StackPanel Spacing="2" DataContext="{Binding LatestSave}" x:DataType="local:GameSaveViewModel">
-                  <local:OutlinedTextBlock Text="{Binding Name}" Classes="h4" TextTrimming="CharacterEllipsis" />
-                  <TextBlock Text="{Binding ScenarioName}" Classes="body" TextAlignment="Left" Foreground="{StaticResource SecondaryTextBrush}" />
+                  <local:OutlinedTextBlock Text="{Binding Name}" Classes="object-name row" TextTrimming="CharacterEllipsis" />
+                  <TextBlock Text="{Binding ScenarioName}" Classes="body" TextAlignment="Left" Foreground="{StaticResource ParchmentMutedInkBrush}" />
                   <Grid ColumnDefinitions="Auto,*,Auto" Margin="0,6,0,0">
                     <TextBlock Grid.Column="0" Text="{Binding Turn}" Classes="caption" />
-                    <TextBlock Grid.Column="2" Text="{Binding SavedAt}" Classes="caption" Foreground="{StaticResource SecondaryTextBrush}" />
+                    <TextBlock Grid.Column="2" Text="{Binding SavedAt}" Classes="caption" Foreground="{StaticResource ParchmentMutedInkBrush}" />
                   </Grid>
                 </StackPanel>
               </ToolTip>
