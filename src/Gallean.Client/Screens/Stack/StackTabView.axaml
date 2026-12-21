@@ -189,7 +189,7 @@
   <Grid Background="Transparent" local:Backdrop.CloseCommand="{Binding Screen.CloseCommand}">
     <Border Background="{StaticResource ModalBackdropBrush}" IsVisible="{Binding TargetedAction, Converter={x:Static ObjectConverters.IsNotNull}}" />
 
-    <Panel Classes="interface">
+    <Panel>
       <Grid Grid.IsSharedSizeScope="True" Margin="16,12" RowDefinitions="*,Auto">
         <Grid Grid.Row="0">
           <Grid.ColumnDefinitions>
@@ -311,7 +311,7 @@
                 Grid.RowSpan="4"
                 RowDefinitions="*,Auto"
                 HorizontalAlignment="Center"
-                Margin="40,0,0,0"
+                Margin="16,0,68,0"
                 Classes.inactive="{Binding TargetedAction, Converter={x:Static ObjectConverters.IsNotNull}}">
           <ContentControl Grid.Row="0"
                           Classes="ornament-panel"
