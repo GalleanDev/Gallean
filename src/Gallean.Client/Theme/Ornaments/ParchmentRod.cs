@@ -14,11 +14,11 @@ internal static class ParchmentRod
     private const double BandInset = 60;
     private const double BandSpacing = 168;
 
-    private static readonly Rect LeftEnd = new(0, 0, 126, 98);
-    private static readonly Rect RightEnd = new(128, 0, 126, 98);
-    private static readonly Rect Band = new(256, 0, 51, 98);
-    private static readonly Rect Shaft = new(362, 0, 246, 98);
-    private static readonly Rect Ornament = new(0, 100, 268, 98);
+    private static readonly Rect LeftEnd = new(8, 8, 126, 98);
+    private static readonly Rect RightEnd = new(152, 8, 126, 98);
+    private static readonly Rect Band = new(296, 8, 51, 98);
+    private static readonly Rect Shaft = new(368, 8, 246, 98);
+    private static readonly Rect Ornament = new(8, 128, 268, 98);
 
     private static readonly Lazy<Bitmap> Texture = new(Load);
 
