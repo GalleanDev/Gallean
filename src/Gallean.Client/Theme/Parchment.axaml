@@ -38,6 +38,14 @@
       <Setter Property="TextElement.FontWeight" Value="Bold" />
     </Style>
 
+    <Style Selector="^ local|BarVisual.experience">
+      <Setter Property="Track" Value="{StaticResource ParchmentBarTrackBrush}" />
+      <Setter Property="Edge" Value="{StaticResource ParchmentBarEdgeBrush}" />
+      <Setter Property="Overlay" Value="{x:Null}" />
+      <Setter Property="Relight" Value="{x:Null}" />
+      <Setter Property="Bevel" Value="{x:Null}" />
+    </Style>
+
     <Style Selector="^ local|OrnamentDivider">
       <Setter Property="Stroke" Value="{StaticResource ParchmentRuleBrush}" />
     </Style>
