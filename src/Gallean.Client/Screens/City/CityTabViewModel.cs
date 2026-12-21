@@ -30,6 +30,7 @@ internal sealed partial class CityTabViewModel
     {
         Screen = screen;
         this.fortificationId = fortificationId;
+        IsCapital = WorldState.Fortifications.GetValueOrDefault(fortificationId) is WorldCapital;
 
         unitSelection = new UnitGridSelectionViewModel(gameModel, this);
         StackGrid = new UnitGridViewModel(gameModel, unitSelection, isFacingLeft: false);
@@ -48,7 +49,11 @@ internal sealed partial class CityTabViewModel
             TransferAllCommand);
     }
 
-    public override string TabHeader => Tr("City");
+    public override string TabHeader => IsCapital ? Tr("Capital") : Tr("City");
+    public override bool FillsWindow => true;
+    public override ResourceSetProjection ResourceProjection => IsCapital ? ResourceSetProjection.All : ResourceSetProjection.Gold;
+
+    public bool IsCapital { get; }
 
     public ManagementScreenViewModel Screen { get; }
     public UnitGridViewModel StackGrid { get; }
@@ -476,15 +481,6 @@ internal sealed partial class CityTabViewModel
     {
         TargetedAction = null;
         RefreshView();
-    }
-
-    protected override void OnSelectionChanged(bool isSelected)
-    {
-        if (!isSelected && TargetedAction is not null)
-        {
-            TargetedAction = null;
-            RefreshView();
-        }
     }
 
     private static string FormatTargetingPrompt(UnitActionType type)

@@ -909,6 +909,12 @@
     <Setter Property="Outline" Value="{StaticResource IronSocketIconOutlineBrush}" />
     <Setter Property="OutlineThickness" Value="0.5" />
   </Style>
+  <Style Selector="Button.iron-socket.open /template/ Image#SocketRingHover">
+    <Setter Property="Opacity" Value="1" />
+  </Style>
+  <Style Selector="Button.iron-socket.open /template/ Panel#SocketDisc">
+    <Setter Property="RenderTransform" Value="scale(0.94)" />
+  </Style>
   <Style Selector="Button.iron-socket.highlighted">
     <Setter Property="Foreground" Value="{StaticResource IronSocketHighlightedIconBrush}" />
   </Style>

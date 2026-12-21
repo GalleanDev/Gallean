@@ -150,7 +150,7 @@ public sealed class SpellbookTabViewModelTests
         GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
         ManagementScreenViewModel screen = ManagementScreenViewModel.CreateForSpellbook(gameModel, gameViewModel);
-        SpellbookTabViewModel spellbook = Assert.IsOfType<SpellbookTabViewModel>(screen.Tabs[0]);
+        SpellbookTabViewModel spellbook = Assert.IsOfType<SpellbookTabViewModel>(screen.Tab);
 
         Assert.That(
             FormatSpellbook(spellbook.Levels),
@@ -215,7 +215,7 @@ public sealed class SpellbookTabViewModelTests
         GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
         ManagementScreenViewModel screen = ManagementScreenViewModel.CreateForSpellbook(gameModel, gameViewModel);
-        SpellbookTabViewModel spellbook = Assert.IsOfType<SpellbookTabViewModel>(screen.Tabs[0]);
+        SpellbookTabViewModel spellbook = Assert.IsOfType<SpellbookTabViewModel>(screen.Tab);
 
         Assert.That(
             FormatSpellbook(spellbook.Levels),
@@ -276,7 +276,7 @@ public sealed class SpellbookTabViewModelTests
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
 
         ManagementScreenViewModel screen = ManagementScreenViewModel.CreateForSpellbook(gameModel, gameViewModel);
-        SpellbookTabViewModel spellbook = Assert.IsOfType<SpellbookTabViewModel>(screen.Tabs[0]);
+        SpellbookTabViewModel spellbook = Assert.IsOfType<SpellbookTabViewModel>(screen.Tab);
         SpellbookBuildingViewModel building = Assert.NotNull(spellbook.RequiredBuilding);
 
         Assert.That(FormatBuilding(building), Is.EqualTo("MageGuild | Mage guild | 200 gold | available"));
@@ -358,7 +358,7 @@ public sealed class SpellbookTabViewModelTests
         world.OpenSpellbookCommand.Execute(null);
 
         ManagementScreenViewModel screen = Assert.IsOfType<ManagementScreenViewModel>(gameViewModel.TopScreen);
-        SpellbookTabViewModel spellbook = Assert.IsOfType<SpellbookTabViewModel>(screen.Tabs[0]);
+        SpellbookTabViewModel spellbook = Assert.IsOfType<SpellbookTabViewModel>(screen.Tab);
 
         Assert.That(
             FormatSpellbook(spellbook.Levels),
@@ -367,6 +367,7 @@ public sealed class SpellbookTabViewModelTests
         spellbook.SelectSpellCommand.Execute(spellbook.Levels[0].Spells[0]);
         await spellbook.ActivateCommand.ExecuteAsync(null);
 
+        Assert.That(gameViewModel.TopScreen, Is.SameAs(world));
         Assert.That(gameViewModel.TopScreen, Is.SameAs(world));
         Assert.That(world.ActionPromptText, Is.EqualTo("Select a target for the spell on the map."));
 
@@ -436,7 +437,7 @@ public sealed class SpellbookTabViewModelTests
         world.OpenSpellbookCommand.Execute(null);
 
         ManagementScreenViewModel screen = Assert.IsOfType<ManagementScreenViewModel>(gameViewModel.TopScreen);
-        SpellbookTabViewModel spellbook = Assert.IsOfType<SpellbookTabViewModel>(screen.Tabs[0]);
+        SpellbookTabViewModel spellbook = Assert.IsOfType<SpellbookTabViewModel>(screen.Tab);
 
         spellbook.SelectSpellCommand.Execute(spellbook.Levels[0].Spells[0]);
         await spellbook.ActivateCommand.ExecuteAsync(null);
@@ -510,13 +511,14 @@ public sealed class SpellbookTabViewModelTests
         world.OpenSpellbookCommand.Execute(null);
 
         ManagementScreenViewModel screen = Assert.IsOfType<ManagementScreenViewModel>(gameViewModel.TopScreen);
-        SpellbookTabViewModel spellbook = Assert.IsOfType<SpellbookTabViewModel>(screen.Tabs[0]);
+        SpellbookTabViewModel spellbook = Assert.IsOfType<SpellbookTabViewModel>(screen.Tab);
 
         spellbook.SelectSpellCommand.Execute(spellbook.Levels[0].Spells[0]);
         await spellbook.ActivateCommand.ExecuteAsync(null);
 
         gameViewModel.EscapeCommand.Execute(null);
 
+        Assert.That(gameViewModel.TopScreen, Is.SameAs(world));
         Assert.That(gameViewModel.TopScreen, Is.SameAs(world));
         Assert.That(world.ActionPromptText, Is.Null);
 
@@ -585,11 +587,12 @@ public sealed class SpellbookTabViewModelTests
         world.OpenSpellbookCommand.Execute(null);
 
         ManagementScreenViewModel screen = Assert.IsOfType<ManagementScreenViewModel>(gameViewModel.TopScreen);
-        SpellbookTabViewModel spellbook = Assert.IsOfType<SpellbookTabViewModel>(screen.Tabs[0]);
+        SpellbookTabViewModel spellbook = Assert.IsOfType<SpellbookTabViewModel>(screen.Tab);
 
         spellbook.SelectSpellCommand.Execute(spellbook.Levels[0].Spells[0]);
         await spellbook.CastSelectedCommand.ExecuteAsync(null);
 
+        Assert.That(gameViewModel.TopScreen, Is.SameAs(world));
         Assert.That(gameViewModel.TopScreen, Is.SameAs(world));
         Assert.That(world.ActionPromptText, Is.EqualTo("Select a target for the spell on the map."));
     }
@@ -654,7 +657,7 @@ public sealed class SpellbookTabViewModelTests
         world.OpenSpellbookCommand.Execute(null);
 
         ManagementScreenViewModel screen = Assert.IsOfType<ManagementScreenViewModel>(gameViewModel.TopScreen);
-        SpellbookTabViewModel spellbook = Assert.IsOfType<SpellbookTabViewModel>(screen.Tabs[0]);
+        SpellbookTabViewModel spellbook = Assert.IsOfType<SpellbookTabViewModel>(screen.Tab);
 
         Assert.That(spellbook.IsInForeground, Is.True);
 
@@ -734,7 +737,7 @@ public sealed class SpellbookTabViewModelTests
         world.OpenSpellbookCommand.Execute(null);
 
         ManagementScreenViewModel screen = Assert.IsOfType<ManagementScreenViewModel>(gameViewModel.TopScreen);
-        SpellbookTabViewModel spellbook = Assert.IsOfType<SpellbookTabViewModel>(screen.Tabs[0]);
+        SpellbookTabViewModel spellbook = Assert.IsOfType<SpellbookTabViewModel>(screen.Tab);
 
         spellbook.SelectSpellCommand.Execute(spellbook.Levels[0].Spells[0]);
         await spellbook.ActivateCommand.ExecuteAsync(null);
@@ -797,7 +800,7 @@ public sealed class SpellbookTabViewModelTests
         GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
         ManagementScreenViewModel screen = ManagementScreenViewModel.CreateForSpellbook(gameModel, gameViewModel);
-        SpellbookTabViewModel spellbook = Assert.IsOfType<SpellbookTabViewModel>(screen.Tabs[0]);
+        SpellbookTabViewModel spellbook = Assert.IsOfType<SpellbookTabViewModel>(screen.Tab);
 
         Assert.That(
             FormatSpellbook(spellbook.Levels),
@@ -858,7 +861,7 @@ public sealed class SpellbookTabViewModelTests
         GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
         ManagementScreenViewModel screen = ManagementScreenViewModel.CreateForSpellbook(gameModel, gameViewModel);
-        SpellbookTabViewModel spellbook = Assert.IsOfType<SpellbookTabViewModel>(screen.Tabs[0]);
+        SpellbookTabViewModel spellbook = Assert.IsOfType<SpellbookTabViewModel>(screen.Tab);
 
         Assert.That(
             FormatSpellbook(spellbook.Levels),
@@ -918,7 +921,7 @@ public sealed class SpellbookTabViewModelTests
         GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
         ManagementScreenViewModel screen = ManagementScreenViewModel.CreateForSpellbook(gameModel, gameViewModel);
-        SpellbookTabViewModel spellbook = Assert.IsOfType<SpellbookTabViewModel>(screen.Tabs[0]);
+        SpellbookTabViewModel spellbook = Assert.IsOfType<SpellbookTabViewModel>(screen.Tab);
 
         Assert.That(
             FormatSpellbook(spellbook.Levels),
@@ -989,7 +992,7 @@ public sealed class SpellbookTabViewModelTests
         GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
         ManagementScreenViewModel screen = ManagementScreenViewModel.CreateForSpellbook(gameModel, gameViewModel);
-        SpellbookTabViewModel spellbook = Assert.IsOfType<SpellbookTabViewModel>(screen.Tabs[0]);
+        SpellbookTabViewModel spellbook = Assert.IsOfType<SpellbookTabViewModel>(screen.Tab);
 
         Assert.That(
             FormatSpellbook(spellbook.Levels),
@@ -1051,7 +1054,7 @@ public sealed class SpellbookTabViewModelTests
         GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
         ManagementScreenViewModel screen = ManagementScreenViewModel.CreateForSpellbook(gameModel, gameViewModel);
-        SpellbookTabViewModel spellbook = Assert.IsOfType<SpellbookTabViewModel>(screen.Tabs[0]);
+        SpellbookTabViewModel spellbook = Assert.IsOfType<SpellbookTabViewModel>(screen.Tab);
 
         Assert.That(
             FormatSpellbook(spellbook.Levels),
@@ -1109,7 +1112,7 @@ public sealed class SpellbookTabViewModelTests
         GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
         ManagementScreenViewModel screen = ManagementScreenViewModel.CreateForSpellbook(gameModel, gameViewModel);
-        SpellbookTabViewModel spellbook = Assert.IsOfType<SpellbookTabViewModel>(screen.Tabs[0]);
+        SpellbookTabViewModel spellbook = Assert.IsOfType<SpellbookTabViewModel>(screen.Tab);
         SpellbookBuildingViewModel building = Assert.NotNull(spellbook.RequiredBuilding);
 
         Assert.That(
@@ -1187,7 +1190,7 @@ public sealed class SpellbookTabViewModelTests
         GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
         ManagementScreenViewModel screen = ManagementScreenViewModel.CreateForSpellbook(gameModel, gameViewModel);
-        SpellbookTabViewModel spellbook = Assert.IsOfType<SpellbookTabViewModel>(screen.Tabs[0]);
+        SpellbookTabViewModel spellbook = Assert.IsOfType<SpellbookTabViewModel>(screen.Tab);
 
         Assert.That(
             FormatSpellbook(spellbook.Levels),
@@ -1298,7 +1301,7 @@ public sealed class SpellbookTabViewModelTests
         GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
         ManagementScreenViewModel screen = ManagementScreenViewModel.CreateForSpellbook(gameModel, gameViewModel);
-        SpellbookTabViewModel spellbook = Assert.IsOfType<SpellbookTabViewModel>(screen.Tabs[0]);
+        SpellbookTabViewModel spellbook = Assert.IsOfType<SpellbookTabViewModel>(screen.Tab);
 
         Assert.That(
             FormatSpellbook(spellbook.Levels),

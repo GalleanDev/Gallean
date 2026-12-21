@@ -3202,10 +3202,15 @@ public sealed class WorldScreenViewModelTests
 
         ManagementScreenViewModel screen = Assert.IsOfType<ManagementScreenViewModel>(gameViewModel.TopScreen);
 
-        Assert.That(screen.Tabs.Select(tab => tab.TabHeader), Is.EqualTo(["City", "Party", "Buildings", "Spellbook", "Diplomacy"]));
-        Assert.IsOfType<CityTabViewModel>(screen.SelectedTab);
+        Assert.IsOfType<CityTabViewModel>(screen.Tab);
+        Assert.That(screen.Type, Is.EqualTo(ManagementScreenType.Capital));
+        Assert.That(gameViewModel.Screens, Is.EqualTo(new AbstractScreenViewModel[] { world, screen }));
 
-        gameViewModel.CloseScreen(screen);
+        world.OpenCapitalCommand.Execute(null);
+
+        Assert.That(gameViewModel.TopScreen, Is.SameAs(world));
+
+        world.OpenCapitalCommand.Execute(null);
 
         Assert.That(world.OpenBuildingsCommand.CanExecute(null), Is.True);
 
@@ -3213,19 +3218,27 @@ public sealed class WorldScreenViewModelTests
 
         ManagementScreenViewModel buildings = Assert.IsOfType<ManagementScreenViewModel>(gameViewModel.TopScreen);
 
-        Assert.IsOfType<BuildingTabViewModel>(buildings.SelectedTab);
+        Assert.IsOfType<BuildingTabViewModel>(buildings.Tab);
+        Assert.That(buildings.Type, Is.EqualTo(ManagementScreenType.Buildings));
+        Assert.That(gameViewModel.Screens, Is.EqualTo(new AbstractScreenViewModel[] { world, buildings }));
 
-        gameViewModel.CloseScreen(buildings);
+        buildings.Close();
+
+        Assert.That(gameViewModel.TopScreen, Is.SameAs(world));
 
         await world.HandleMapClickAsync(new WorldPosition(4, 4), null, 1);
 
-        Assert.That(gameViewModel.TopScreen, Is.InstanceOf<ManagementScreenViewModel>());
+        ManagementScreenViewModel city = Assert.IsOfType<ManagementScreenViewModel>(gameViewModel.TopScreen);
 
-        gameViewModel.CloseScreen(Assert.NotNull(gameViewModel.TopScreen));
+        Assert.IsOfType<CityTabViewModel>(city.Tab);
+        Assert.That(city.Type, Is.EqualTo(ManagementScreenType.Capital));
+
+        city.Close();
 
         await world.HandleMapClickAsync(new WorldPosition(7, 7), null, 1);
 
         Assert.That(gameViewModel.TopScreen, Is.SameAs(world));
+        Assert.That(gameViewModel.Screens, Is.EqualTo([world]));
     }
 
     [Test]
@@ -3278,7 +3291,7 @@ public sealed class WorldScreenViewModelTests
 
         ManagementScreenViewModel screen = Assert.IsOfType<ManagementScreenViewModel>(gameViewModel.TopScreen);
 
-        Assert.That(screen.SelectedTab, Is.InstanceOf<MapStackTabViewModel>());
+        Assert.That(screen.Tab, Is.InstanceOf<MapStackTabViewModel>());
     }
 
     [Test]
@@ -3307,8 +3320,7 @@ public sealed class WorldScreenViewModelTests
 
         ManagementScreenViewModel screen = Assert.IsOfType<ManagementScreenViewModel>(gameViewModel.TopScreen);
 
-        Assert.That(screen.Tabs.Select(tab => tab.TabHeader), Is.EqualTo(["Quest"]));
-        Assert.That(screen.SelectedTab, Is.InstanceOf<QuestTabViewModel>());
+        Assert.IsOfType<QuestTabViewModel>(screen.Tab);
     }
 
     [Test]
@@ -5881,12 +5893,14 @@ public sealed class WorldScreenViewModelTests
         ManagementScreenViewModel siteScreen = Assert.IsOfType<ManagementScreenViewModel>(gameViewModel.TopScreen);
 
         Assert.That(gameViewModel.Screens, Is.EqualTo(new AbstractScreenViewModel[] { world, siteScreen }));
-        Assert.That(siteScreen.SelectedTab, Is.InstanceOf<MerchantTabViewModel>());
+        Assert.That(siteScreen.Tab, Is.InstanceOf<MerchantTabViewModel>());
         Assert.That(gameModel.Snapshot.WorldState.Stacks[stack.Id].Position, Is.EqualTo(new WorldPosition(5, 3)));
         Assert.That(audioPlayer.Actions, Is.EqualTo(["Sound:site-enter"]));
+        Assert.That(world.EndTurnCommand.CanExecute(null), Is.True);
 
-        gameViewModel.CloseScreen(siteScreen);
+        siteScreen.Close();
 
+        Assert.That(gameViewModel.TopScreen, Is.SameAs(world));
         Assert.That(gameViewModel.Screens, Is.EqualTo([world]));
         Assert.That(world.EndTurnCommand.CanExecute(null), Is.True);
     }
@@ -5945,12 +5959,14 @@ public sealed class WorldScreenViewModelTests
         ManagementScreenViewModel siteScreen = Assert.IsOfType<ManagementScreenViewModel>(gameViewModel.TopScreen);
 
         Assert.That(gameViewModel.Screens, Is.EqualTo(new AbstractScreenViewModel[] { world, siteScreen }));
-        Assert.That(siteScreen.SelectedTab, Is.InstanceOf<MerchantTabViewModel>());
+        Assert.That(siteScreen.Tab, Is.InstanceOf<MerchantTabViewModel>());
         Assert.That(gameModel.Snapshot.WorldState.Stacks[stack.Id].Position, Is.EqualTo(new WorldPosition(5, 4)));
         Assert.That(audioPlayer.Actions, Is.EqualTo(["Sound:site-enter"]));
+        Assert.That(world.EndTurnCommand.CanExecute(null), Is.True);
 
-        gameViewModel.CloseScreen(siteScreen);
+        siteScreen.Close();
 
+        Assert.That(gameViewModel.TopScreen, Is.SameAs(world));
         Assert.That(gameViewModel.Screens, Is.EqualTo([world]));
         Assert.That(world.EndTurnCommand.CanExecute(null), Is.True);
     }
@@ -6816,11 +6832,11 @@ public sealed class WorldScreenViewModelTests
 
         world.InspectStackCommand.Execute(null);
 
-        ManagementScreenViewModel cityScreen = Assert.IsOfType<ManagementScreenViewModel>(gameViewModel.TopScreen);
-        Assert.IsOfType<CityTabViewModel>(cityScreen.Tabs[0]);
-        Assert.IsOfType<VisitingStackTabViewModel>(cityScreen.SelectedTab);
-        gameViewModel.CloseScreen(cityScreen);
+        ManagementScreenViewModel partyScreen = Assert.IsOfType<ManagementScreenViewModel>(gameViewModel.TopScreen);
+        Assert.IsOfType<MapStackTabViewModel>(partyScreen.Tab);
+        partyScreen.Close();
 
+        Assert.That(gameViewModel.TopScreen, Is.SameAs(world));
         Assert.That(gameViewModel.TopScreen, Is.SameAs(world));
     }
 
@@ -6912,7 +6928,7 @@ public sealed class WorldScreenViewModelTests
             ])));
         Assert.That(world.ActivateStackActionCommand.CanExecute(new WorldStackAction.CreateRod(outside.Id)), Is.True);
         Assert.That(world.ActivateStackActionCommand.CanExecute(new WorldStackAction.DestroyRod(outside.Id)), Is.False);
-        Assert.That(world.ActivateStackActionCommand.CanExecute(new WorldStackAction.Exchange(outside.Id)), Is.False);
+        Assert.That(world.ActivateStackActionCommand.CanExecute(new WorldStackAction.Exchange(outside.Id, inCity.Id)), Is.False);
 
         await world.HandleMapClickAsync(new WorldPosition(6, 2), null, 1);
 
@@ -7045,16 +7061,16 @@ public sealed class WorldScreenViewModelTests
         ]));
         Assert.That(world.StackActions, Is.EqualTo(new WorldStackActionsViewModel(
             [
-                new WorldStackActionItemViewModel("Exchange", IconMoniker.Exchange, "X", IsAvailable: true, IsHighlighted: true, new WorldStackAction.Exchange(ready.Id))
+                new WorldStackActionItemViewModel("Exchange", IconMoniker.Exchange, "X", IsAvailable: true, IsHighlighted: true, new WorldStackAction.Exchange(ready.Id, exhausted.Id))
             ])));
-        Assert.That(world.ActivateStackActionCommand.CanExecute(new WorldStackAction.Exchange(ready.Id)), Is.False);
+        Assert.That(world.ActivateStackActionCommand.CanExecute(new WorldStackAction.Exchange(ready.Id, exhausted.Id)), Is.False);
         Assert.That(world.StackItems, Is.EqualTo(items).Using<WorldStackItemViewModel>(ReferenceEquals));
         Assert.That(world.IsEndTurnHighlighted, Is.False);
 
         world.CompleteAnimation();
 
         Assert.That(world.IsEndTurnHighlighted, Is.True);
-        Assert.That(world.ActivateStackActionCommand.CanExecute(new WorldStackAction.Exchange(ready.Id)), Is.True);
+        Assert.That(world.ActivateStackActionCommand.CanExecute(new WorldStackAction.Exchange(ready.Id, exhausted.Id)), Is.True);
     }
 
     [Test]
@@ -7342,11 +7358,10 @@ public sealed class WorldScreenViewModelTests
 
         world.InspectStackCommand.Execute(null);
 
-        ManagementScreenViewModel siteScreen = Assert.IsOfType<ManagementScreenViewModel>(gameViewModel.TopScreen);
+        ManagementScreenViewModel partyScreen = Assert.IsOfType<ManagementScreenViewModel>(gameViewModel.TopScreen);
 
-        Assert.That(gameViewModel.Screens, Is.EqualTo(new AbstractScreenViewModel[] { world, siteScreen }));
-        Assert.IsOfType<MerchantTabViewModel>(siteScreen.Tabs[0]);
-        Assert.IsOfType<MapStackTabViewModel>(siteScreen.SelectedTab);
+        Assert.That(gameViewModel.Screens, Is.EqualTo(new AbstractScreenViewModel[] { world, partyScreen }));
+        Assert.IsOfType<MapStackTabViewModel>(partyScreen.Tab);
     }
 
     [Test]
@@ -7404,7 +7419,7 @@ public sealed class WorldScreenViewModelTests
         ManagementScreenViewModel screen = Assert.IsOfType<ManagementScreenViewModel>(gameViewModel.TopScreen);
 
         Assert.That(gameViewModel.Screens, Is.EqualTo(new AbstractScreenViewModel[] { world, screen }));
-        Assert.IsOfType<MapStackTabViewModel>(screen.SelectedTab);
+        Assert.IsOfType<MapStackTabViewModel>(screen.Tab);
     }
 
     [Test]
@@ -7460,7 +7475,7 @@ public sealed class WorldScreenViewModelTests
         ManagementScreenViewModel screen = Assert.IsOfType<ManagementScreenViewModel>(gameViewModel.TopScreen);
 
         Assert.That(gameViewModel.Screens, Is.EqualTo(new AbstractScreenViewModel[] { world, screen }));
-        Assert.IsOfType<CityTabViewModel>(screen.Tabs[0]);
+        Assert.IsOfType<CityTabViewModel>(screen.Tab);
     }
 
     [Test]
@@ -8466,7 +8481,7 @@ public sealed class WorldScreenViewModelTests
         await world.HandleMapClickAsync(new WorldPosition(4, 4), null, 2);
 
         ManagementScreenViewModel screen = Assert.IsOfType<ManagementScreenViewModel>(gameViewModel.TopScreen);
-        Assert.IsOfType<CityTabViewModel>(screen.SelectedTab);
+        Assert.IsOfType<CityTabViewModel>(screen.Tab);
     }
 
     [Test]
@@ -8652,7 +8667,7 @@ public sealed class WorldScreenViewModelTests
         world.InspectStackCommand.Execute(null);
 
         ManagementScreenViewModel screen = Assert.IsOfType<ManagementScreenViewModel>(gameViewModel.TopScreen);
-        Assert.IsOfType<StackTabViewModel>(screen.SelectedTab);
+        Assert.IsOfType<StackTabViewModel>(screen.Tab);
     }
 
     [Test]

@@ -22,12 +22,10 @@ internal abstract partial class StackTabViewModel
     protected StackTabViewModel(
         GameModel gameModel,
         GameViewModel gameViewModel,
-        ManagementScreenViewModel screen,
-        LeaderBlankslateViewModel? leaderBlankslate)
+        ManagementScreenViewModel screen)
         : base(gameModel, gameViewModel)
     {
         Screen = screen;
-        LeaderBlankslate = leaderBlankslate;
 
         unitSelection = new UnitGridSelectionViewModel(gameModel, this);
         UnitGrid = new UnitGridViewModel(gameModel, unitSelection, isFacingLeft: false);
@@ -42,6 +40,7 @@ internal abstract partial class StackTabViewModel
     public ManagementScreenViewModel Screen { get; }
 
     public override string TabHeader => Tr("Party");
+    public override bool FillsWindow => true;
     public override ResourceSetProjection ResourceProjection => ResourceSetProjection.All;
 
     public UnitGridViewModel UnitGrid { get; }
@@ -52,11 +51,6 @@ internal abstract partial class StackTabViewModel
     public DropZoneViewModel SpellDropZone { get; } = new();
     public DropZoneViewModel DismissDropZone { get; } = new();
     public IReadOnlyList<DropZoneViewModel> DropZones { get; }
-    public LeaderBlankslateViewModel? LeaderBlankslate { get; }
-
-    [ObservableProperty]
-    public partial bool HasStack { get; private set; }
-
     [ObservableProperty]
     public partial bool IsBagVisible { get; private set; }
 
@@ -396,7 +390,6 @@ internal abstract partial class StackTabViewModel
     {
         currentStack = stack;
         stackInfo = ResolveStackInfo(stack);
-        HasStack = true;
 
         IDragSourceReference? dragged = DragDrop.Dragged;
 
@@ -668,33 +661,6 @@ internal abstract partial class StackTabViewModel
         return commandResult.Error is not (WorldCommandError.MissingLeaderAbility or WorldCommandError.LeaderDead);
     }
 
-    protected void ShowNoStack()
-    {
-        currentStack = null;
-        stackInfo = new WorldGetStackInfoCommand.Result([], OccupiedLeadership: 0, TotalLeadership: 0);
-        HasStack = false;
-        TargetedAction = null;
-        TargetingPromptText = null;
-
-        unitSelection.ClearSelection();
-        UnitGrid.Update(UnitGrid<WorldUnit>.Empty, showsPurchaseHints: false);
-        bagItemIds = [];
-        IsBagVisible = false;
-        InventoryTransfer.Inventory.Reset();
-        InventoryTransfer.OtherInventory.Reset();
-        Equipment.Reset();
-        GroundDropZone.Hide();
-        SpellDropZone.Hide();
-        DismissDropZone.Hide();
-
-        OpenSpellItemsCommand.NotifyCanExecuteChanged();
-        DropBagCommand.NotifyCanExecuteChanged();
-
-        Leader = null;
-        StackGridTitle = string.Empty;
-        StackLeadership = string.Empty;
-    }
-
     [RelayCommand]
     private void Dismiss()
     {
@@ -765,15 +731,6 @@ internal abstract partial class StackTabViewModel
     {
         TargetedAction = null;
         RefreshView();
-    }
-
-    protected override void OnSelectionChanged(bool isSelected)
-    {
-        if (!isSelected && TargetedAction is not null)
-        {
-            TargetedAction = null;
-            RefreshView();
-        }
     }
 
     private static string FormatTargetingPrompt(UnitActionType type)

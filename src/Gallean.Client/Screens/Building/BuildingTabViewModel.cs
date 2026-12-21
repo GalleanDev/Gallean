@@ -28,6 +28,8 @@ internal sealed partial class BuildingTabViewModel : ManagementTabViewModel
     }
 
     public override string TabHeader => Tr("Buildings");
+    public override bool FillsWindow => true;
+    public override ResourceSetProjection ResourceProjection => ResourceSetProjection.All;
     public ManagementScreenViewModel Screen { get; }
     public bool IsInForeground => ReferenceEquals(Game.TopScreen, Screen) && Game.Alert.Current is null;
 
@@ -50,16 +52,6 @@ internal sealed partial class BuildingTabViewModel : ManagementTabViewModel
     protected override void OnSnapshotChanged(GameSnapshot current)
     {
         RefreshView();
-    }
-
-    protected override void OnSelectionChanged(bool isSelected)
-    {
-        if (!isSelected && constructedBuildingId is not null)
-        {
-            constructedBuildingId = null;
-            IsUiVisible = true;
-            RefreshView();
-        }
     }
 
     protected override void OnDispose()

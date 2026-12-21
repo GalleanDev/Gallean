@@ -1145,6 +1145,7 @@
   <SolidColorBrush x:Key="IronSocketGreenBackgroundBrush" Color="{x:Static local:Theme+IronSocket.GreenBackgroundColor}" />
   <SolidColorBrush x:Key="IronSocketSandBackgroundBrush" Color="{x:Static local:Theme+IronSocket.SandBackgroundColor}" />
   <SolidColorBrush x:Key="IronSocketOliveBackgroundBrush" Color="{x:Static local:Theme+IronSocket.OliveBackgroundColor}" />
+  <SolidColorBrush x:Key="IronSocketPurpleBackgroundBrush" Color="{x:Static local:Theme+IronSocket.PurpleBackgroundColor}" />
   <SolidColorBrush x:Key="IronSocketBlueIconBrush" Color="{x:Static local:Theme+IronSocket.BlueIconColor}" />
   <SolidColorBrush x:Key="IronSocketRedIconBrush" Color="{x:Static local:Theme+IronSocket.RedIconColor}" />
   <SolidColorBrush x:Key="IronSocketHighlightedIconBrush" Color="{x:Static local:Theme+IronSocket.HighlightedIconColor}" />

@@ -2622,7 +2622,12 @@ public sealed class VisualTests
 
         await gameModel.World.DispatchCommandAsync(new WorldStartGameCommand());
 
-        gameViewModel.OpenScreen(ManagementScreenViewModel.CreateForFortification(gameModel, gameViewModel, new WorldFortificationId("S107FT0000")));
+        WorldScreenViewModel world = new(gameModel, gameViewModel, new RandomProvider(0));
+        gameViewModel.ShowScreen(world);
+
+        await WaitForWorldAsync(window);
+
+        world.OpenCapitalCommand.Execute(null);
 
         await CaptureAsync(window);
     }
@@ -2641,7 +2646,7 @@ public sealed class VisualTests
         ManagementScreenViewModel management = ManagementScreenViewModel.CreateForFortification(gameModel, gameViewModel, new WorldFortificationId("S107FT0000"));
         gameViewModel.OpenScreen(management);
 
-        CityTabViewModel tab = Assert.IsOfType<CityTabViewModel>(management.SelectedTab);
+        CityTabViewModel tab = Assert.IsOfType<CityTabViewModel>(management.Tab);
         tab.DismissCommand.Execute(null);
 
         await CaptureAsync(window);
@@ -2658,10 +2663,15 @@ public sealed class VisualTests
 
         await gameModel.World.DispatchCommandAsync(new WorldStartGameCommand());
 
-        ManagementScreenViewModel management = ManagementScreenViewModel.CreateForFortification(gameModel, gameViewModel, new WorldFortificationId("S107FT0000"));
-        gameViewModel.OpenScreen(management);
+        WorldScreenViewModel world = new(gameModel, gameViewModel, new RandomProvider(0));
+        gameViewModel.ShowScreen(world);
 
-        CityTabViewModel tab = Assert.IsOfType<CityTabViewModel>(management.SelectedTab);
+        await WaitForWorldAsync(window);
+
+        world.OpenCapitalCommand.Execute(null);
+
+        ManagementScreenViewModel management = Assert.IsOfType<ManagementScreenViewModel>(gameViewModel.TopScreen);
+        CityTabViewModel tab = Assert.IsOfType<CityTabViewModel>(management.Tab);
         tab.ToggleUiCommand.Execute(null);
 
         await CaptureAsync(window);
@@ -2757,7 +2767,7 @@ public sealed class VisualTests
 
         await CaptureAsync(window);
 
-        CityTabViewModel tab = Assert.IsOfType<CityTabViewModel>(management.SelectedTab);
+        CityTabViewModel tab = Assert.IsOfType<CityTabViewModel>(management.Tab);
         UnitGridSlotViewModel source = tab.StackGrid.Slots.First(slot => slot.Position == GridPosition.FrontCenter);
         tab.DragDrop.BeginDrag(source.Reference);
 
@@ -2827,7 +2837,7 @@ public sealed class VisualTests
         ManagementScreenViewModel management = ManagementScreenViewModel.CreateForFortification(gameModel, gameViewModel, city.Id);
         gameViewModel.OpenScreen(management);
 
-        CityTabViewModel tab = Assert.IsOfType<CityTabViewModel>(management.SelectedTab);
+        CityTabViewModel tab = Assert.IsOfType<CityTabViewModel>(management.Tab);
         tab.DragDrop.BeginDrag(tab.InventoryTransfer.Inventory.Items[0].Reference);
 
         await CaptureAsync(window);
@@ -2909,7 +2919,7 @@ public sealed class VisualTests
 
         await CaptureAsync(window);
 
-        CityTabViewModel tab = Assert.IsOfType<CityTabViewModel>(management.SelectedTab);
+        CityTabViewModel tab = Assert.IsOfType<CityTabViewModel>(management.Tab);
         tab.UpgradeCommand.Execute(null);
 
         Assert.That(gameViewModel.TopScreen, Is.InstanceOf<ConfirmPromptViewModel>());
@@ -3106,27 +3116,14 @@ public sealed class VisualTests
 
         await gameModel.World.DispatchCommandAsync(new WorldStartGameCommand());
 
-        ManagementScreenViewModel screen = ManagementScreenViewModel.CreateForFortification(gameModel, gameViewModel, new WorldFortificationId("S107FT0000"));
-        screen.SelectTabCommand.Execute(screen.Tabs[4]);
-        gameViewModel.OpenScreen(screen);
+        WorldScreenViewModel world = new(gameModel, gameViewModel, new RandomProvider(0));
+        gameViewModel.ShowScreen(world);
 
-        await CaptureAsync(window);
-    }
+        await WaitForWorldAsync(window);
 
-    [AvaloniaTest]
-    public async Task CapitalSpellbookTest()
-    {
-        using Sandbox sb = Sandbox.Create();
+        world.OpenDiplomacyCommand.Execute(null);
 
-        GameModel gameModel = LoadScenario(null);
-
-        (GameViewModel gameViewModel, GameView window) = Initialize(sb, BaseWidth, BaseHeight);
-
-        await gameModel.World.DispatchCommandAsync(new WorldStartGameCommand());
-
-        ManagementScreenViewModel screen = ManagementScreenViewModel.CreateForFortification(gameModel, gameViewModel, new WorldFortificationId("S107FT0000"));
-        screen.SelectTabCommand.Execute(screen.Tabs[3]);
-        gameViewModel.OpenScreen(screen);
+        ManagementScreenViewModel screen = Assert.IsOfType<ManagementScreenViewModel>(gameViewModel.TopScreen);
 
         await CaptureAsync(window);
     }
@@ -3155,9 +3152,14 @@ public sealed class VisualTests
 
         await gameModel.World.DispatchCommandAsync(new WorldStartGameCommand());
 
-        ManagementScreenViewModel screen = ManagementScreenViewModel.CreateForFortification(gameModel, gameViewModel, new WorldFortificationId("S107FT0000"));
-        screen.SelectTabCommand.Execute(screen.Tabs[4]);
-        gameViewModel.OpenScreen(screen);
+        WorldScreenViewModel world = new(gameModel, gameViewModel, new RandomProvider(0));
+        gameViewModel.ShowScreen(world);
+
+        await WaitForWorldAsync(window);
+
+        world.OpenDiplomacyCommand.Execute(null);
+
+        ManagementScreenViewModel screen = Assert.IsOfType<ManagementScreenViewModel>(gameViewModel.TopScreen);
 
         await CaptureAsync(window);
     }
@@ -3173,11 +3175,16 @@ public sealed class VisualTests
 
         await gameModel.World.DispatchCommandAsync(new WorldStartGameCommand());
 
-        ManagementScreenViewModel screen = ManagementScreenViewModel.CreateForFortification(gameModel, gameViewModel, new WorldFortificationId("S107FT0000"));
-        screen.SelectTabCommand.Execute(screen.Tabs[4]);
-        gameViewModel.OpenScreen(screen);
+        WorldScreenViewModel world = new(gameModel, gameViewModel, new RandomProvider(0));
+        gameViewModel.ShowScreen(world);
 
-        DiplomacyTabViewModel diplomacy = Assert.IsOfType<DiplomacyTabViewModel>(screen.Tabs[4]);
+        await WaitForWorldAsync(window);
+
+        world.OpenDiplomacyCommand.Execute(null);
+
+        ManagementScreenViewModel screen = Assert.IsOfType<ManagementScreenViewModel>(gameViewModel.TopScreen);
+
+        DiplomacyTabViewModel diplomacy = Assert.IsOfType<DiplomacyTabViewModel>(screen.Tab);
         diplomacy.SelectAction(diplomacy.Actions[0]);
 
         await CaptureAsync(window);
@@ -3198,11 +3205,16 @@ public sealed class VisualTests
 
         await gameModel.World.DispatchCommandAsync(new WorldStartGameCommand());
 
-        ManagementScreenViewModel screen = ManagementScreenViewModel.CreateForFortification(gameModel, gameViewModel, new WorldFortificationId("S107FT0000"));
-        screen.SelectTabCommand.Execute(screen.Tabs[4]);
-        gameViewModel.OpenScreen(screen);
+        WorldScreenViewModel world = new(gameModel, gameViewModel, new RandomProvider(0));
+        gameViewModel.ShowScreen(world);
 
-        DiplomacyTabViewModel diplomacy = Assert.IsOfType<DiplomacyTabViewModel>(screen.Tabs[4]);
+        await WaitForWorldAsync(window);
+
+        world.OpenDiplomacyCommand.Execute(null);
+
+        ManagementScreenViewModel screen = Assert.IsOfType<ManagementScreenViewModel>(gameViewModel.TopScreen);
+
+        DiplomacyTabViewModel diplomacy = Assert.IsOfType<DiplomacyTabViewModel>(screen.Tab);
         diplomacy.SelectAction(diplomacy.Actions[1]);
 
         await CaptureAsync(window);
@@ -3488,7 +3500,7 @@ public sealed class VisualTests
         ManagementScreenViewModel management = ManagementScreenViewModel.CreateForStack(gameModel, gameViewModel, stack.Id);
         gameViewModel.OpenScreen(management);
 
-        StackTabViewModel tab = Assert.IsOfType<StackTabViewModel>(management.Tabs[0]);
+        StackTabViewModel tab = Assert.IsOfType<StackTabViewModel>(management.Tab);
         UnitGridSlotViewModel slot = tab.UnitGrid.Slots.First(slot => slot.Position == GridPosition.FrontCenter);
 
         tab.DragDrop.BeginDrag(slot.Reference);
@@ -3562,7 +3574,7 @@ public sealed class VisualTests
         ManagementScreenViewModel management = ManagementScreenViewModel.CreateForStack(gameModel, gameViewModel, stack.Id);
         gameViewModel.OpenScreen(management);
 
-        StackTabViewModel tab = Assert.IsOfType<StackTabViewModel>(management.Tabs[0]);
+        StackTabViewModel tab = Assert.IsOfType<StackTabViewModel>(management.Tab);
 
         tab.DragDrop.BeginDrag(tab.InventoryTransfer.Inventory.Items[0].Reference);
 
@@ -3683,7 +3695,7 @@ public sealed class VisualTests
         ManagementScreenViewModel management = ManagementScreenViewModel.CreateForStack(gameModel, gameViewModel, stack.Id);
         gameViewModel.OpenScreen(management);
 
-        StackTabViewModel tab = Assert.IsOfType<StackTabViewModel>(management.Tabs[0]);
+        StackTabViewModel tab = Assert.IsOfType<StackTabViewModel>(management.Tab);
 
         tab.DragDrop.BeginDrag(tab.InventoryTransfer.Inventory.Items[0].GroupReference);
 
@@ -3717,7 +3729,8 @@ public sealed class VisualTests
 
         await WaitForWorldAsync(window);
 
-        gameViewModel.OpenScreen(ManagementScreenViewModel.CreateForStack(gameModel, gameViewModel, new WorldStackId("S107KC0000")));
+        world.SelectNextStackCommand.Execute(null);
+        world.OpenStackCommand.Execute(null);
 
         await CaptureAsync(window);
     }
@@ -3769,7 +3782,7 @@ public sealed class VisualTests
         ManagementScreenViewModel management = ManagementScreenViewModel.CreateForStack(gameModel, gameViewModel, stack.Id);
         gameViewModel.OpenScreen(management);
 
-        StackTabViewModel tab = Assert.IsOfType<StackTabViewModel>(management.Tabs[0]);
+        StackTabViewModel tab = Assert.IsOfType<StackTabViewModel>(management.Tab);
 
         gameViewModel.ShowDetails(Assert.NotNull(tab.Equipment.Slots[0].Details));
 
@@ -3827,7 +3840,7 @@ public sealed class VisualTests
         ManagementScreenViewModel management = ManagementScreenViewModel.CreateForStack(gameModel, gameViewModel, stack.Id);
         gameViewModel.OpenScreen(management);
 
-        StackTabViewModel tab = Assert.IsOfType<StackTabViewModel>(management.Tabs[0]);
+        StackTabViewModel tab = Assert.IsOfType<StackTabViewModel>(management.Tab);
 
         gameViewModel.ShowDetails(Assert.NotNull(tab.Equipment.Slots[0].Details));
 
@@ -3881,7 +3894,7 @@ public sealed class VisualTests
         ManagementScreenViewModel management = ManagementScreenViewModel.CreateForStack(gameModel, gameViewModel, stack.Id);
         gameViewModel.OpenScreen(management);
 
-        StackTabViewModel tab = Assert.IsOfType<StackTabViewModel>(management.Tabs[0]);
+        StackTabViewModel tab = Assert.IsOfType<StackTabViewModel>(management.Tab);
         tab.DragDrop.BeginDrag(tab.Equipment.Slots[0].Reference);
 
         await CaptureAsync(window);
@@ -3904,58 +3917,6 @@ public sealed class VisualTests
         await WaitForWorldAsync(window);
 
         gameViewModel.OpenScreen(ManagementScreenViewModel.CreateForStack(gameModel, gameViewModel, new WorldStackId("S107KC0000")));
-
-        await CaptureAsync(window);
-    }
-
-    [AvaloniaTest]
-    public async Task StackTabWithoutStackTest()
-    {
-        using Sandbox sb = Sandbox.Create();
-
-        GameModel scenarioModel = LoadScenario(null);
-        WorldRaceDefinition humans = scenarioModel.Definitions.GetRace(WorldRace.Human);
-        UnitDefinition soldierDefinition = scenarioModel.Definitions.GetUnit(humans.Units[0]);
-
-        WorldMap map = TestHelpers.SimpleMap(8, 8);
-
-        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Human, map);
-
-        WorldCityDefinition cityDefinition = scenarioModel.Definitions.GetCity(new WorldCityDefinitionId(WorldRace.Human, 1));
-        UnitModifierDefinitionId protectionId = Assert.NotNull(cityDefinition.ProtectionModifierId);
-        UnitModifierDefinition protection = scenarioModel.Definitions.GetUnitModifier(protectionId);
-
-        WorldUnit garrisonSoldier = new(new WorldUnitId("garrisonSoldier"), soldierDefinition.Id, soldierDefinition.MaxHitpoints, 0, soldierDefinition.Level, [UnitModifier.FromFortification(protection.Id)], null, false);
-
-        WorldCity city = TestHelpers.SimpleCity(
-            new WorldFortificationId("city"),
-            cityDefinition,
-            player.Id,
-            new WorldPosition(4, 4),
-            new UnitGrid<WorldUnit>.Builder()
-                .Place(garrisonSoldier, GridPosition.FrontBottom, false)
-                .Build());
-
-        (GameSession session, _) = new TestWorldEngineBuilder()
-            .WithMap(map)
-            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
-            .WithPlayer(player)
-            .WithDefinition(soldierDefinition)
-            .WithDefinition(cityDefinition)
-            .WithDefinition(protection)
-            .WithCity(city)
-            .WithSubrace(TestHelpers.NeutralSubrace)
-            .BuildSession();
-
-        session.World.DispatchCommand(new WorldStartGameCommand());
-
-        GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
-        (GameViewModel gameViewModel, GameView window) = Initialize(sb, BaseWidth, BaseHeight);
-        ManagementScreenViewModel management = ManagementScreenViewModel.CreateForFortification(gameModel, gameViewModel, city.Id);
-        gameViewModel.OpenScreen(management);
-        management.SelectNextTabCommand.Execute(null);
-
-        Assert.IsOfType<VisitingStackTabViewModel>(management.SelectedTab);
 
         await CaptureAsync(window);
     }
@@ -4344,13 +4305,12 @@ public sealed class VisualTests
         GameModel gameModel = new(session, scenarioModel.Texts, NullLog.Instance, SynchronousTaskScheduler.Instance);
         (GameViewModel gameViewModel, GameView window) = Initialize(sb, BaseWidth, BaseHeight);
 
-        ManagementScreenViewModel screen = ManagementScreenViewModel.CreateForStack(gameModel, gameViewModel, stack.Id);
-        screen.SelectTabCommand.Execute(screen.Tabs[1]);
+        ManagementScreenViewModel screen = ManagementScreenViewModel.CreateForExchange(gameModel, gameViewModel, stack.Id, otherStack.Id);
         gameViewModel.OpenScreen(screen);
 
         await CaptureAsync(window);
 
-        ExchangeTabViewModel tab = Assert.IsOfType<ExchangeTabViewModel>(screen.Tabs[1]);
+        ExchangeTabViewModel tab = Assert.IsOfType<ExchangeTabViewModel>(screen.Tab);
         UnitGridSlotViewModel source = tab.StackGrid.Slots.First(slot => slot.Position == GridPosition.FrontCenter);
         tab.DragDrop.BeginDrag(source.Reference);
 
@@ -4400,13 +4360,12 @@ public sealed class VisualTests
 
         await gameModel.World.DispatchCommandAsync(new WorldStartGameCommand());
 
-        ManagementScreenViewModel screen = ManagementScreenViewModel.CreateForStack(gameModel, gameViewModel, hero.Id);
-        screen.SelectTabCommand.Execute(screen.Tabs[1]);
+        ManagementScreenViewModel screen = ManagementScreenViewModel.CreateForExchange(gameModel, gameViewModel, hero.Id, escort.Id);
         gameViewModel.OpenScreen(screen);
 
         await CaptureAsync(window);
 
-        ExchangeTabViewModel tab = Assert.IsOfType<ExchangeTabViewModel>(screen.Tabs[1]);
+        ExchangeTabViewModel tab = Assert.IsOfType<ExchangeTabViewModel>(screen.Tab);
         tab.DragDrop.BeginDrag(tab.InventoryTransfer.Inventory.Items[0].Reference);
 
         await CaptureAsync(window, "drag");
@@ -4478,13 +4437,13 @@ public sealed class VisualTests
         GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
         (GameViewModel gameViewModel, GameView window) = Initialize(sb, BaseWidth, BaseHeight);
 
-        ManagementScreenViewModel screen = ManagementScreenViewModel.CreateForStack(gameModel, gameViewModel, stack.Id);
-        screen.SelectTabCommand.Execute(screen.Tabs[1]);
-        gameViewModel.OpenScreen(screen);
+        ManagementScreenViewModel exchange = ManagementScreenViewModel.CreateForExchange(gameModel, gameViewModel, stack.Id, otherStack.Id);
+        gameViewModel.OpenScreen(exchange);
 
         await CaptureAsync(window, "exchange");
 
-        screen.SelectTabCommand.Execute(screen.Tabs[0]);
+        gameViewModel.CloseScreen(exchange);
+        gameViewModel.OpenScreen(ManagementScreenViewModel.CreateForStack(gameModel, gameViewModel, stack.Id));
 
         await CaptureAsync(window, "stack");
     }
@@ -4549,12 +4508,12 @@ public sealed class VisualTests
 
         GameModel gameModel = new(session, scenarioModel.Texts, NullLog.Instance, SynchronousTaskScheduler.Instance);
         (GameViewModel gameViewModel, GameView window) = Initialize(sb, BaseWidth, BaseHeight);
-        ManagementScreenViewModel management = ManagementScreenViewModel.CreateForSite(gameModel, gameViewModel, stack.Id);
+        ManagementScreenViewModel management = ManagementScreenViewModel.CreateForSite(gameModel, gameViewModel, site.Id, stack.Id);
         gameViewModel.OpenScreen(management);
 
         await CaptureAsync(window);
 
-        MercenaryTabViewModel mercenaryTab = Assert.IsOfType<MercenaryTabViewModel>(management.Tabs[0]);
+        MercenaryTabViewModel mercenaryTab = Assert.IsOfType<MercenaryTabViewModel>(management.Tab);
         mercenaryTab.Mercenaries[0].SelectCommand.Execute(null);
 
         await CaptureAsync(window, "selected");
@@ -4635,12 +4594,12 @@ public sealed class VisualTests
 
         GameModel gameModel = new(session, scenarioModel.Texts, NullLog.Instance, SynchronousTaskScheduler.Instance);
         (GameViewModel gameViewModel, GameView window) = Initialize(sb, BaseWidth, BaseHeight);
-        ManagementScreenViewModel management = ManagementScreenViewModel.CreateForSite(gameModel, gameViewModel, stack.Id);
+        ManagementScreenViewModel management = ManagementScreenViewModel.CreateForSite(gameModel, gameViewModel, site.Id, stack.Id);
         gameViewModel.OpenScreen(management);
 
         await CaptureAsync(window);
 
-        MerchantTabViewModel merchant = Assert.IsOfType<MerchantTabViewModel>(management.Tabs[0]);
+        MerchantTabViewModel merchant = Assert.IsOfType<MerchantTabViewModel>(management.Tab);
         merchant.PurchaseItems[0].SelectCommand.Execute(null);
 
         await CaptureAsync(window, "selected");
@@ -4724,12 +4683,12 @@ public sealed class VisualTests
 
         GameModel gameModel = new(session, scenarioModel.Texts, NullLog.Instance, SynchronousTaskScheduler.Instance);
         (GameViewModel gameViewModel, GameView window) = Initialize(sb, BaseWidth, BaseHeight);
-        ManagementScreenViewModel management = ManagementScreenViewModel.CreateForSite(gameModel, gameViewModel, stack.Id);
+        ManagementScreenViewModel management = ManagementScreenViewModel.CreateForSite(gameModel, gameViewModel, site.Id, stack.Id);
         gameViewModel.OpenScreen(management);
 
         await CaptureAsync(window);
 
-        MageTabViewModel mage = Assert.IsOfType<MageTabViewModel>(management.Tabs[0]);
+        MageTabViewModel mage = Assert.IsOfType<MageTabViewModel>(management.Tab);
         mage.Spells[0].SelectCommand.Execute(null);
 
         await CaptureAsync(window, "selected");
@@ -4797,10 +4756,10 @@ public sealed class VisualTests
 
         GameModel gameModel = new(session, scenarioModel.Texts, NullLog.Instance, SynchronousTaskScheduler.Instance);
         (GameViewModel gameViewModel, GameView window) = Initialize(sb, BaseWidth, BaseHeight);
-        ManagementScreenViewModel management = ManagementScreenViewModel.CreateForSite(gameModel, gameViewModel, stack.Id);
+        ManagementScreenViewModel management = ManagementScreenViewModel.CreateForSite(gameModel, gameViewModel, site.Id, stack.Id);
         gameViewModel.OpenScreen(management);
 
-        TrainerTabViewModel trainer = Assert.IsOfType<TrainerTabViewModel>(management.Tabs[0]);
+        TrainerTabViewModel trainer = Assert.IsOfType<TrainerTabViewModel>(management.Tab);
 
         UnitGridSlotViewModel slot = trainer.Stack.UnitGrid.Slots.First(slot => slot.Position == GridPosition.FrontCenter);
 
@@ -4874,12 +4833,12 @@ public sealed class VisualTests
 
         GameModel gameModel = new(session, scenarioModel.Texts, NullLog.Instance, SynchronousTaskScheduler.Instance);
         (GameViewModel gameViewModel, GameView window) = Initialize(sb, BaseWidth, BaseHeight);
-        ManagementScreenViewModel management = ManagementScreenViewModel.CreateForSite(gameModel, gameViewModel, stack.Id);
+        ManagementScreenViewModel management = ManagementScreenViewModel.CreateForSite(gameModel, gameViewModel, site.Id, stack.Id);
         gameViewModel.OpenScreen(management);
 
         await CaptureAsync(window);
 
-        MarketTabViewModel market = Assert.IsOfType<MarketTabViewModel>(management.Tabs[0]);
+        MarketTabViewModel market = Assert.IsOfType<MarketTabViewModel>(management.Tab);
         market.Exchanges[0].SelectCommand.Execute(null);
         market.Count = 3;
 
@@ -5218,11 +5177,12 @@ public sealed class VisualTests
         ManagementScreenViewModel management = new(
             gameModel,
             gameViewModel,
+            ManagementScreenType.City,
             ScreenMusic.Keep,
             null,
-            screen => [new CityTabViewModel(gameModel, gameViewModel, screen, new WorldFortificationId("S107FT0000"))]);
+            screen => new CityTabViewModel(gameModel, gameViewModel, screen, new WorldFortificationId("S107FT0000")));
 
-        CityTabViewModel city = Assert.IsOfType<CityTabViewModel>(management.Tabs[0]);
+        CityTabViewModel city = Assert.IsOfType<CityTabViewModel>(management.Tab);
 
         WorldScreenViewModel world = new(gameModel, gameViewModel, new RandomProvider(0));
         gameViewModel.ShowScreen(world);
@@ -5258,11 +5218,12 @@ public sealed class VisualTests
         ManagementScreenViewModel management = new(
             gameModel,
             gameViewModel,
+            ManagementScreenType.Capital,
             ScreenMusic.Keep,
             null,
-            screen => [new CityTabViewModel(gameModel, gameViewModel, screen, capital.Id)]);
+            screen => new CityTabViewModel(gameModel, gameViewModel, screen, capital.Id));
 
-        CityTabViewModel city = Assert.IsOfType<CityTabViewModel>(management.Tabs[0]);
+        CityTabViewModel city = Assert.IsOfType<CityTabViewModel>(management.Tab);
 
         WorldScreenViewModel world = new(gameModel, gameViewModel, new RandomProvider(0));
         gameViewModel.ShowScreen(world);
@@ -5443,12 +5404,7 @@ public sealed class VisualTests
 
         await WaitForWorldAsync(window);
 
-        gameViewModel.OpenScreen(new ManagementScreenViewModel(
-            gameModel,
-            gameViewModel,
-            ScreenMusic.Keep,
-            null,
-            screen => [new BuildingTabViewModel(gameModel, gameViewModel, screen)]));
+        world.OpenBuildingsCommand.Execute(null);
 
         await CaptureAsync(window);
     }
@@ -5516,7 +5472,7 @@ public sealed class VisualTests
 
         await WaitForWorldAsync(window);
 
-        gameViewModel.OpenScreen(new ManagementScreenViewModel(gameModel, gameViewModel, ScreenMusic.Keep, null, screen => [new BuildingTabViewModel(gameModel, gameViewModel, screen)]));
+        gameViewModel.OpenScreen(new ManagementScreenViewModel(gameModel, gameViewModel, ManagementScreenType.Buildings, ScreenMusic.Keep, null, screen => new BuildingTabViewModel(gameModel, gameViewModel, screen)));
 
         await CaptureAsync(window);
     }
@@ -5581,7 +5537,7 @@ public sealed class VisualTests
 
         await WaitForWorldAsync(window);
 
-        gameViewModel.OpenScreen(new ManagementScreenViewModel(gameModel, gameViewModel, ScreenMusic.Keep, null, screen => [new BuildingTabViewModel(gameModel, gameViewModel, screen)]));
+        gameViewModel.OpenScreen(new ManagementScreenViewModel(gameModel, gameViewModel, ManagementScreenType.Buildings, ScreenMusic.Keep, null, screen => new BuildingTabViewModel(gameModel, gameViewModel, screen)));
 
         await CaptureAsync(window);
     }
@@ -5649,12 +5605,12 @@ public sealed class VisualTests
 
         await WaitForWorldAsync(window);
 
-        ManagementScreenViewModel management = new(gameModel, gameViewModel, ScreenMusic.Keep, null, screen => [new BuildingTabViewModel(gameModel, gameViewModel, screen)]);
+        ManagementScreenViewModel management = new(gameModel, gameViewModel, ManagementScreenType.Buildings, ScreenMusic.Keep, null, screen => new BuildingTabViewModel(gameModel, gameViewModel, screen));
         gameViewModel.OpenScreen(management);
 
         await SkipFramesAsync(5);
 
-        BuildingTabViewModel tab = Assert.IsOfType<BuildingTabViewModel>(management.Tabs[0]);
+        BuildingTabViewModel tab = Assert.IsOfType<BuildingTabViewModel>(management.Tab);
         BuildingNodeViewModel shrine = tab.Graph.Nodes.First(node => node.BuildingId == new WorldPlayerBuildingDefinitionId("G000BB0003"));
 
         tab.SelectBuildingCommand.Execute(shrine);
@@ -5760,8 +5716,9 @@ public sealed class VisualTests
 
         await WaitForWorldAsync(window);
 
-        ManagementScreenViewModel screen = ManagementScreenViewModel.CreateForSpellbook(gameModel, gameViewModel);
-        gameViewModel.OpenScreen(screen);
+        world.OpenSpellbookCommand.Execute(null);
+
+        ManagementScreenViewModel screen = Assert.IsOfType<ManagementScreenViewModel>(gameViewModel.TopScreen);
 
         await CaptureAsync(window);
 
@@ -5773,7 +5730,7 @@ public sealed class VisualTests
 
         scrollViewer.ScrollToHome();
 
-        SpellbookTabViewModel spellbook = Assert.IsOfType<SpellbookTabViewModel>(screen.Tabs[0]);
+        SpellbookTabViewModel spellbook = Assert.IsOfType<SpellbookTabViewModel>(screen.Tab);
         spellbook.SelectSpellCommand.Execute(spellbook.Levels[0].Spells[0]);
 
         await CaptureAsync(window, "known-details");
@@ -5799,7 +5756,7 @@ public sealed class VisualTests
 
         await WaitForWorldAsync(window);
 
-        gameViewModel.OpenScreen(ManagementScreenViewModel.CreateForSpellbook(gameModel, gameViewModel));
+        world.OpenSpellbookCommand.Execute(null);
 
         await CaptureAsync(window);
     }
@@ -5840,7 +5797,7 @@ public sealed class VisualTests
 
         await WaitForWorldAsync(window);
 
-        gameViewModel.OpenScreen(ManagementScreenViewModel.CreateForQuest(gameModel, gameViewModel));
+        world.OpenQuestCommand.Execute(null);
 
         await CaptureAsync(window);
 

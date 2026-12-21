@@ -262,8 +262,8 @@ public sealed class BuildingTabViewModelTests
 
         GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
-        ManagementScreenViewModel management = new(gameModel, gameViewModel, ScreenMusic.Keep, null, owner => [new BuildingTabViewModel(gameModel, gameViewModel, owner)]);
-        BuildingTabViewModel screen = Assert.IsOfType<BuildingTabViewModel>(management.Tabs[0]);
+        ManagementScreenViewModel management = new(gameModel, gameViewModel, ManagementScreenType.Buildings, ScreenMusic.Keep, null, owner => new BuildingTabViewModel(gameModel, gameViewModel, owner));
+        BuildingTabViewModel screen = Assert.IsOfType<BuildingTabViewModel>(management.Tab);
 
         Assert.That(
             FormatGraph(screen),
@@ -429,8 +429,8 @@ public sealed class BuildingTabViewModelTests
 
         GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
-        ManagementScreenViewModel management = new(gameModel, gameViewModel, ScreenMusic.Keep, null, owner => [new BuildingTabViewModel(gameModel, gameViewModel, owner)]);
-        BuildingTabViewModel screen = Assert.IsOfType<BuildingTabViewModel>(management.Tabs[0]);
+        ManagementScreenViewModel management = new(gameModel, gameViewModel, ManagementScreenType.Buildings, ScreenMusic.Keep, null, owner => new BuildingTabViewModel(gameModel, gameViewModel, owner));
+        BuildingTabViewModel screen = Assert.IsOfType<BuildingTabViewModel>(management.Tab);
 
         Assert.That(
             FormatGraph(screen),
@@ -495,8 +495,8 @@ public sealed class BuildingTabViewModelTests
 
         GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
-        ManagementScreenViewModel management = new(gameModel, gameViewModel, ScreenMusic.Keep, null, owner => [new BuildingTabViewModel(gameModel, gameViewModel, owner)]);
-        BuildingTabViewModel screen = Assert.IsOfType<BuildingTabViewModel>(management.Tabs[0]);
+        ManagementScreenViewModel management = new(gameModel, gameViewModel, ManagementScreenType.Buildings, ScreenMusic.Keep, null, owner => new BuildingTabViewModel(gameModel, gameViewModel, owner));
+        BuildingTabViewModel screen = Assert.IsOfType<BuildingTabViewModel>(management.Tab);
 
         Assert.That(
             FormatGraph(screen),
@@ -578,20 +578,10 @@ public sealed class BuildingTabViewModelTests
 
         GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
-        ManagementScreenViewModel management = new(
-            gameModel,
-            gameViewModel,
-            ScreenMusic.Keep,
-            null,
-            owner =>
-            [
-                new CityTabViewModel(gameModel, gameViewModel, owner, capital.Id),
-                new BuildingTabViewModel(gameModel, gameViewModel, owner)
-            ]);
-        CityTabViewModel city = Assert.IsOfType<CityTabViewModel>(management.Tabs[0]);
-        BuildingTabViewModel screen = Assert.IsOfType<BuildingTabViewModel>(management.Tabs[1]);
-
-        management.SelectTabCommand.Execute(screen);
+        ManagementScreenViewModel cityManagement = new(gameModel, gameViewModel, ManagementScreenType.City, ScreenMusic.Keep, null, owner => new CityTabViewModel(gameModel, gameViewModel, owner, capital.Id));
+        ManagementScreenViewModel management = new(gameModel, gameViewModel, ManagementScreenType.Buildings, ScreenMusic.Keep, null, owner => new BuildingTabViewModel(gameModel, gameViewModel, owner));
+        CityTabViewModel city = Assert.IsOfType<CityTabViewModel>(cityManagement.Tab);
+        BuildingTabViewModel screen = Assert.IsOfType<BuildingTabViewModel>(management.Tab);
 
         Assert.That(
             FormatGraph(screen),
@@ -605,7 +595,7 @@ public sealed class BuildingTabViewModelTests
 
         await screen.ConstructCommand.ExecuteAsync(null);
 
-        Assert.That(management.SelectedTab, Is.SameAs(screen));
+        Assert.That(management.Tab, Is.SameAs(screen));
         Assert.That(screen.Game.Alert.Current, Is.EqualTo(new Alert(AlertType.Info, IconMoniker.Capital, "Building constructed", "Tower")));
         Assert.That(screen.IsUiVisible, Is.False);
 
@@ -692,48 +682,6 @@ public sealed class BuildingTabViewModelTests
         screen.ShowUiCommand.Execute(null);
 
         Assert.That(screen.IsUiVisible, Is.True);
-
-        management.SelectTabCommand.Execute(city);
-
-        CapitalSceneViewModel settledScene = Assert.NotNull(screen.CapitalScene);
-
-        Assert.That(settledScene.Layers, Is.EqualTo([
-            new CapitalSceneLayerViewModel(
-                new AssetSpriteKey.CapitalBackground(WorldRace.Human, 0) { ModId = null },
-                AnimationKey: null,
-                Building: null,
-                IsConstructed: false),
-            new CapitalSceneLayerViewModel(
-                new AssetSpriteKey.CapitalBackground(WorldRace.Human, 1) { ModId = null },
-                AnimationKey: null,
-                Building: null,
-                IsConstructed: false),
-            new CapitalSceneLayerViewModel(
-                SpriteKey: null,
-                AnimationKey: new AssetAnimationKey.CapitalBackgroundOverlay(WorldRace.Human, 0) { ModId = null },
-                Building: null,
-                IsConstructed: false),
-            new CapitalSceneLayerViewModel(
-                SpriteKey: null,
-                AnimationKey: new AssetAnimationKey.CapitalBuilding(towerId) { ModId = null },
-                Building: new CapitalBuildingViewModel(new AssetSpriteKey.BuildingIcon(towerId) { ModId = null }, "Tower", TextSpans.FromText("description"), []),
-                IsConstructed: false),
-            new CapitalSceneLayerViewModel(
-                new AssetSpriteKey.CapitalBackground(WorldRace.Human, 2) { ModId = null },
-                AnimationKey: null,
-                Building: null,
-                IsConstructed: false),
-            new CapitalSceneLayerViewModel(
-                SpriteKey: null,
-                AnimationKey: new AssetAnimationKey.CapitalBackgroundOverlay(WorldRace.Human, 1) { ModId = null },
-                Building: null,
-                IsConstructed: false),
-            new CapitalSceneLayerViewModel(
-                SpriteKey: null,
-                AnimationKey: new AssetAnimationKey.CapitalBuilding(hallId) { ModId = null },
-                Building: new CapitalBuildingViewModel(new AssetSpriteKey.BuildingIcon(hallId) { ModId = null }, "Hall", TextSpans.FromText("description"), []),
-                IsConstructed: false)
-        ]));
     }
 
     [Test]
@@ -787,8 +735,8 @@ public sealed class BuildingTabViewModelTests
 
         GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
-        ManagementScreenViewModel management = new(gameModel, gameViewModel, ScreenMusic.Keep, null, owner => [new BuildingTabViewModel(gameModel, gameViewModel, owner)]);
-        BuildingTabViewModel screen = Assert.IsOfType<BuildingTabViewModel>(management.Tabs[0]);
+        ManagementScreenViewModel management = new(gameModel, gameViewModel, ManagementScreenType.Buildings, ScreenMusic.Keep, null, owner => new BuildingTabViewModel(gameModel, gameViewModel, owner));
+        BuildingTabViewModel screen = Assert.IsOfType<BuildingTabViewModel>(management.Tab);
 
         Assert.That(
             FormatGraph(screen),

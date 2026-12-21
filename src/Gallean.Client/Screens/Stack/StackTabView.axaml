@@ -179,19 +179,9 @@
   </UserControl.Styles>
 
   <Grid Background="Transparent" local:Backdrop.CloseCommand="{Binding Screen.CloseCommand}">
-    <ContentControl Classes="ornament-panel"
-                    Background="{StaticResource CapitalScenePanelBodyGradientBrush}"
-                    HorizontalAlignment="Center"
-                    VerticalAlignment="Center"
-                    IsVisible="{Binding !HasStack}">
-      <Viewbox Classes="unit-grid-container" MaxHeight="350" Margin="48,40">
-        <ContentControl Classes="unit-grid" Content="{Binding LeaderBlankslate}" />
-      </Viewbox>
-    </ContentControl>
-
     <Border Background="{StaticResource ModalBackdropBrush}" IsVisible="{Binding TargetedAction, Converter={x:Static ObjectConverters.IsNotNull}}" />
 
-    <Grid Grid.IsSharedSizeScope="True" Margin="16,12" IsVisible="{Binding HasStack}">
+    <Grid Grid.IsSharedSizeScope="True" Margin="16,12">
       <Grid>
         <Grid.ColumnDefinitions>
           <ColumnDefinition Width="*" />

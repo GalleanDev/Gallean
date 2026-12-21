@@ -5,115 +5,50 @@
              x:Name="Screen"
              x:DataType="local:ManagementScreenViewModel">
 
-  <UserControl.KeyBindings>
-    <KeyBinding Gesture="Q" Command="{Binding SelectPreviousTabCommand}" />
-    <KeyBinding Gesture="E" Command="{Binding SelectNextTabCommand}" />
-  </UserControl.KeyBindings>
-
-  <UserControl.Resources>
-    <DataTemplate x:Key="ManagementTabTemplate" x:DataType="local:ManagementTabViewModel">
-      <Grid>
-        <Border Margin="0,0,0,5"
-                IsHitTestVisible="False"
-                IsVisible="{Binding IsSelected}"
-                BorderThickness="1,0"
-                BorderBrush="{StaticResource TabBarSelectedCellBorderShadowGradientBrush}">
-          <Border BorderThickness="1,0"
-                  BorderBrush="{StaticResource TabBarSelectedCellBorderGradientBrush}"
-                  Background="{StaticResource TabBarSelectedCellGradientBrush}" />
-        </Border>
-        <Grid Height="10" Margin="0,54,0,0" VerticalAlignment="Top" IsHitTestVisible="False" IsVisible="{Binding IsSelected}">
-          <Grid.Effect>
-            <DropShadowEffect OffsetX="0" OffsetY="0" BlurRadius="10" Opacity="1" Color="{x:Static local:Theme+TabBar.UnderlineGlowColor}" />
-          </Grid.Effect>
-          <Path Height="3"
-                Margin="0,0,0,1"
-                VerticalAlignment="Bottom"
-                Stretch="Fill"
-                Data="M 0,1.5 L 1,0 L 2,1.5 L 1,3 Z"
-                Fill="{StaticResource TabBarUnderlineBrush}" />
-          <Path Width="16"
-                Height="7"
-                Margin="0,0,0,2.5"
-                HorizontalAlignment="Center"
-                VerticalAlignment="Bottom"
-                Stretch="Fill"
-                Data="M 0,7 L 8,0 L 16,7 Z"
-                Fill="{StaticResource TabBarUnderlineBrush}" />
-        </Grid>
-        <Grid Classes="tab-highlight" Height="10" Margin="0,54,0,0" VerticalAlignment="Top" IsHitTestVisible="False" IsVisible="{Binding IsHighlighted}">
-          <Grid.Effect>
-            <DropShadowEffect OffsetX="0" OffsetY="0" BlurRadius="10" Opacity="1" Color="{x:Static local:Theme+TabBar.UnderlineGlowColor}" />
-          </Grid.Effect>
-          <Path Height="3"
-                Margin="0,0,0,1"
-                VerticalAlignment="Bottom"
-                Stretch="Fill"
-                Data="M 0,1.5 L 1,0 L 2,1.5 L 1,3 Z"
-                Fill="{StaticResource TabBarUnderlineBrush}" />
-        </Grid>
-        <Button Classes="tab"
-                Classes.selected="{Binding IsSelected}"
-                Command="{Binding #Screen.((local:ManagementScreenViewModel)DataContext).SelectTabCommand}"
-                CommandParameter="{Binding}">
-          <TextBlock Text="{Binding TabHeader}" />
-        </Button>
-      </Grid>
-    </DataTemplate>
-  </UserControl.Resources>
-
   <UserControl.Styles>
-    <Style Selector="Button.tab">
+    <Style Selector="Border.backdrop">
+      <Setter Property="Background" Value="{StaticResource ModalBackdropBrush}" />
+    </Style>
+    <Style Selector="Border.backdrop.fills-window">
+      <Setter Property="Background" Value="{StaticResource WindowTranslucentBackgroundBrush}" />
+    </Style>
+    <Style Selector="Border.backdrop > Panel">
+      <Setter Property="MaxWidth" Value="1004" />
+      <Setter Property="MaxHeight" Value="880" />
+      <Setter Property="Margin" Value="24" />
+    </Style>
+    <Style Selector="Border.backdrop.fills-window > Panel">
+      <Setter Property="MaxWidth" Value="Infinity" />
+      <Setter Property="MaxHeight" Value="Infinity" />
+      <Setter Property="Margin" Value="0" />
+    </Style>
+    <Style Selector="Border.backdrop > Panel > Grid">
+      <Setter Property="Margin" Value="4" />
+    </Style>
+    <Style Selector="Border.backdrop.fills-window > Panel > Grid">
+      <Setter Property="Margin" Value="0" />
+    </Style>
+    <Style Selector="Border.backdrop.fills-window > Panel > Grid > ContentControl">
+      <Setter Property="Margin" Value="0,0,68,0" />
+    </Style>
+
+    <Style Selector="TextBlock.tab">
       <Setter Property="Margin" Value="0,16,0,0" />
-      <Setter Property="Padding" Value="18,0" />
       <Setter Property="VerticalAlignment" Value="Top" />
-      <Setter Property="Background" Value="Transparent" />
-      <Setter Property="Foreground" Value="{StaticResource TabBarTextBrush}" />
-      <Setter Property="BorderBrush" Value="Transparent" />
-      <Setter Property="BorderThickness" Value="0" />
-      <Setter Property="CornerRadius" Value="0" />
+      <Setter Property="Foreground" Value="{StaticResource TabBarSelectedTextBrush}" />
       <Setter Property="FontFamily" Value="{StaticResource FontFamilySerif}" />
       <Setter Property="FontSize" Value="26" />
     </Style>
-    <Style Selector="Button.tab /template/ ContentPresenter#PART_ContentPresenter">
-      <Setter Property="Transitions">
-        <Transitions>
-          <BrushTransition Property="Foreground" Duration="0:0:0.12" />
-        </Transitions>
+
+    <Style Selector="ContentControl.player-resources">
+      <Setter Property="Foreground" Value="{StaticResource WorldEndTurnTextBrush}" />
+      <Setter Property="FontFamily" Value="{StaticResource FontFamilySerif}" />
+      <Setter Property="FontSize" Value="14.84" />
+      <Setter Property="FontWeight" Value="Bold" />
+      <Setter Property="Effect">
+        <DropShadowEffect OffsetX="0" OffsetY="1" BlurRadius="4" Opacity="1" Color="{x:Static local:Theme+World+EndTurn.TextShadowColor}" />
       </Setter>
     </Style>
-    <Style Selector="Button.tab:pointerover /template/ ContentPresenter#PART_ContentPresenter">
-      <Setter Property="Background" Value="Transparent" />
-      <Setter Property="Foreground" Value="{StaticResource TabBarHoverTextBrush}" />
-    </Style>
-    <Style Selector="Button.tab:pressed /template/ ContentPresenter#PART_ContentPresenter">
-      <Setter Property="Background" Value="Transparent" />
-      <Setter Property="Foreground" Value="{StaticResource TabBarHoverTextBrush}" />
-    </Style>
-    <Style Selector="Grid.tab-highlight">
-      <Style.Animations>
-        <Animation Duration="0:0:0.7" IterationCount="Infinite" PlaybackDirection="Alternate" Easing="SineEaseInOut">
-          <KeyFrame Cue="0%">
-            <Setter Property="Opacity" Value="0.2" />
-          </KeyFrame>
-          <KeyFrame Cue="100%">
-            <Setter Property="Opacity" Value="1.0" />
-          </KeyFrame>
-        </Animation>
-      </Style.Animations>
-    </Style>
-    <Style Selector="Button.tab.selected">
-      <Setter Property="Foreground" Value="{StaticResource TabBarSelectedTextBrush}" />
-    </Style>
-    <Style Selector="Button.tab.selected:pointerover /template/ ContentPresenter#PART_ContentPresenter">
-      <Setter Property="Background" Value="Transparent" />
-      <Setter Property="Foreground" Value="{StaticResource TabBarSelectedTextBrush}" />
-    </Style>
-    <Style Selector="Button.tab.selected:pressed /template/ ContentPresenter#PART_ContentPresenter">
-      <Setter Property="Background" Value="Transparent" />
-      <Setter Property="Foreground" Value="{StaticResource TabBarSelectedTextBrush}" />
-    </Style>
-
     <Style Selector="ContentControl.player-resources WrapPanel">
       <Setter Property="ItemsAlignment" Value="End" />
     </Style>
@@ -159,60 +94,60 @@
     </Style>
   </UserControl.Styles>
 
-  <Grid RowDefinitions="Auto,*" Background="{StaticResource WindowTranslucentBackgroundBrush}">
-    <Panel Grid.Row="1" Classes="cached" ClipToBounds="True">
-      <local:SpriteVisual Classes="site-image" SpriteKey="{Binding SelectedTab.SiteImageKey}" />
+  <Panel>
+    <Border Classes="backdrop" Classes.fills-window="{Binding Tab.FillsWindow}" local:Backdrop.CloseCommand="{Binding CloseCommand}">
+      <Panel>
+        <local:PlateChrome Classes="panel" Fill="{StaticResource PanelBodyGradientBrush}" IsVisible="{Binding !Tab.FillsWindow}" />
+
+        <Grid RowDefinitions="Auto,*">
+          <Panel Grid.Row="1" Classes="cached" ClipToBounds="True">
+            <local:SpriteVisual Classes="site-image" SpriteKey="{Binding Tab.SiteImageKey}" />
+          </Panel>
+
+          <ContentControl Grid.Row="1" Content="{Binding Tab}" />
+
+          <Grid Grid.Row="0" Classes="cached" ZIndex="1">
+            <Border Height="67" Background="{StaticResource TabBarBackgroundGradientBrush}" />
+
+            <local:OrnamentRule Type="Scroll"
+                                Size="3"
+                                Margin="0,63,0,-20"
+                                VerticalAlignment="Top"
+                                IsHitTestVisible="False"
+                                Stroke="{StaticResource TabBarOrnamentBrush}"
+                                Line="{StaticResource TabBarRuleGradientBrush}"
+                                Pattern="{StaticResource TabBarPatternGradientBrush}">
+              <local:OrnamentRule.Effect>
+                <DropShadowEffect OffsetX="0" OffsetY="1" BlurRadius="4" Opacity="1" Color="{x:Static local:Theme+TabBar.OrnamentShadowColor}" />
+              </local:OrnamentRule.Effect>
+            </local:OrnamentRule>
+
+            <Grid ColumnDefinitions="*,Auto,*" Height="67" VerticalAlignment="Top">
+              <TextBlock Grid.Column="1" Classes="tab" Text="{Binding Tab.TabHeader}" />
+
+              <Grid Grid.Column="2" ColumnDefinitions="*,Auto" Margin="16,0,24,0">
+                <ContentControl Grid.Column="0"
+                                Content="{Binding PlayerResources}"
+                                Classes="player-resources"
+                                IsVisible="{Binding Tab.FillsWindow}"
+                                Margin="0,0,16,4"
+                                HorizontalAlignment="Right"
+                                VerticalAlignment="Center" />
+                <Button Grid.Column="1" Classes="hotkey" Margin="0,20,0,0" VerticalAlignment="Top" Command="{Binding CloseCommand}">
+                  <local:IconVisual Moniker="Close" Width="12" Height="12" Foreground="{Binding $parent[Button].Foreground}" />
+                </Button>
+              </Grid>
+            </Grid>
+          </Grid>
+        </Grid>
+      </Panel>
+    </Border>
+
+    <Panel IsVisible="{Binding !Tab.FillsWindow}">
+      <local:WorldResourcesView DataContext="{Binding Game.RootScreen}" />
     </Panel>
 
-    <ContentControl Grid.Row="1" Content="{Binding SelectedTab}" />
-
-    <Grid Grid.Row="0" Classes="cached" ZIndex="1">
-      <Border Height="67" Background="{StaticResource TabBarBackgroundGradientBrush}" />
-
-      <local:OrnamentRule Type="Scroll"
-                          Size="3"
-                          Margin="0,63,0,-20"
-                          VerticalAlignment="Top"
-                          IsHitTestVisible="False"
-                          Stroke="{StaticResource TabBarOrnamentBrush}"
-                          Line="{StaticResource TabBarRuleGradientBrush}"
-                          Pattern="{StaticResource TabBarPatternGradientBrush}">
-        <local:OrnamentRule.Effect>
-          <DropShadowEffect OffsetX="0" OffsetY="1" BlurRadius="4" Opacity="1" Color="{x:Static local:Theme+TabBar.OrnamentShadowColor}" />
-        </local:OrnamentRule.Effect>
-      </local:OrnamentRule>
-
-      <Grid ColumnDefinitions="*,Auto,*" Height="67" VerticalAlignment="Top">
-        <StackPanel Grid.Column="1" Orientation="Horizontal">
-          <Button Classes="hotkey" IsVisible="{Binding $self.IsEffectivelyEnabled}" Content="{local:Text 'Q'}" Margin="0,20,24,0" Command="{Binding SelectPreviousTabCommand}" />
-          <ItemsControl x:Name="TabStrip"
-                        Classes="focus-group"
-                        ClipToBounds="False"
-                        ItemsSource="{Binding Tabs}"
-                        ItemTemplate="{StaticResource ManagementTabTemplate}">
-            <ItemsControl.ItemsPanel>
-              <ItemsPanelTemplate>
-                <StackPanel Orientation="Horizontal" />
-              </ItemsPanelTemplate>
-            </ItemsControl.ItemsPanel>
-          </ItemsControl>
-          <Button Classes="hotkey" IsVisible="{Binding $self.IsEffectivelyEnabled}" Content="{local:Text 'E'}" Margin="24,20,0,0" Command="{Binding SelectNextTabCommand}" />
-        </StackPanel>
-
-        <Grid Grid.Column="2" ColumnDefinitions="*,Auto" Margin="16,0,24,0">
-          <ContentControl Grid.Column="0"
-                          Content="{Binding PlayerResources}"
-                          Classes="body player-resources"
-                          Margin="0,0,16,4"
-                          HorizontalAlignment="Right"
-                          VerticalAlignment="Center"
-                          Foreground="{StaticResource PrimaryTextBrush}" />
-          <Button Grid.Column="1" Classes="hotkey" Margin="0,20,0,0" VerticalAlignment="Top" Command="{Binding CloseCommand}">
-            <local:IconVisual Moniker="Close" Width="12" Height="12" Foreground="{Binding $parent[Button].Foreground}" />
-          </Button>
-        </Grid>
-      </Grid>
-    </Grid>
-  </Grid>
+    <local:WorldNavView DataContext="{Binding Game.RootScreen}" />
+  </Panel>
 
 </UserControl>

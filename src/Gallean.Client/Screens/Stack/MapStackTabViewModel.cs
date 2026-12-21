@@ -5,7 +5,7 @@ internal sealed class MapStackTabViewModel : StackTabViewModel
     private readonly WorldStackId stackId;
 
     public MapStackTabViewModel(GameModel gameModel, GameViewModel gameViewModel, ManagementScreenViewModel screen, WorldStackId stackId)
-        : base(gameModel, gameViewModel, screen, leaderBlankslate: null)
+        : base(gameModel, gameViewModel, screen)
     {
         this.stackId = stackId;
 

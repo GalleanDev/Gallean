@@ -210,8 +210,8 @@ public sealed class MercenaryTabViewModelTests
 
         GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
-        ManagementScreenViewModel management = new(gameModel, gameViewModel, ScreenMusic.Keep, null, owner => [new MercenaryTabViewModel(gameModel, gameViewModel, owner, site.Id, stack.Id)]);
-        MercenaryTabViewModel screen = Assert.IsOfType<MercenaryTabViewModel>(management.Tabs[0]);
+        ManagementScreenViewModel management = new(gameModel, gameViewModel, ManagementScreenType.Site, ScreenMusic.Keep, null, owner => new MercenaryTabViewModel(gameModel, gameViewModel, owner, site.Id, stack.Id));
+        MercenaryTabViewModel screen = Assert.IsOfType<MercenaryTabViewModel>(management.Tab);
 
         Assert.That(FormatMercenaries(screen.Mercenaries), Is.EqualTo([
             "merc | name | description | Level 1 | Cost: 50 gold | available | not selected"
@@ -289,8 +289,8 @@ public sealed class MercenaryTabViewModelTests
 
         GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
-        ManagementScreenViewModel management = new(gameModel, gameViewModel, ScreenMusic.Keep, null, owner => [new MercenaryTabViewModel(gameModel, gameViewModel, owner, site.Id, stack.Id)]);
-        MercenaryTabViewModel screen = Assert.IsOfType<MercenaryTabViewModel>(management.Tabs[0]);
+        ManagementScreenViewModel management = new(gameModel, gameViewModel, ManagementScreenType.Site, ScreenMusic.Keep, null, owner => new MercenaryTabViewModel(gameModel, gameViewModel, owner, site.Id, stack.Id));
+        MercenaryTabViewModel screen = Assert.IsOfType<MercenaryTabViewModel>(management.Tab);
 
         Assert.That(FormatMercenaries(screen.Mercenaries), Is.EqualTo([
             "merc | name | description | Level 1 | Cost: 50 gold | available | not selected",
@@ -344,8 +344,8 @@ public sealed class MercenaryTabViewModelTests
 
         GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
-        ManagementScreenViewModel management = new(gameModel, gameViewModel, ScreenMusic.Keep, null, owner => [new MercenaryTabViewModel(gameModel, gameViewModel, owner, site.Id, stack.Id)]);
-        MercenaryTabViewModel screen = Assert.IsOfType<MercenaryTabViewModel>(management.Tabs[0]);
+        ManagementScreenViewModel management = new(gameModel, gameViewModel, ManagementScreenType.Site, ScreenMusic.Keep, null, owner => new MercenaryTabViewModel(gameModel, gameViewModel, owner, site.Id, stack.Id));
+        MercenaryTabViewModel screen = Assert.IsOfType<MercenaryTabViewModel>(management.Tab);
 
         Assert.That(FormatMercenaries(screen.Mercenaries), Is.EqualTo([
             "merc | name | description | Level 1 | Cost: 50 gold (unaffordable) | unavailable | not selected"
@@ -398,8 +398,8 @@ public sealed class MercenaryTabViewModelTests
 
         GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
-        ManagementScreenViewModel management = new(gameModel, gameViewModel, ScreenMusic.Keep, null, owner => [new MercenaryTabViewModel(gameModel, gameViewModel, owner, site.Id, stack.Id)]);
-        MercenaryTabViewModel screen = Assert.IsOfType<MercenaryTabViewModel>(management.Tabs[0]);
+        ManagementScreenViewModel management = new(gameModel, gameViewModel, ManagementScreenType.Site, ScreenMusic.Keep, null, owner => new MercenaryTabViewModel(gameModel, gameViewModel, owner, site.Id, stack.Id));
+        MercenaryTabViewModel screen = Assert.IsOfType<MercenaryTabViewModel>(management.Tab);
 
         Assert.That(FormatMercenaries(screen.Mercenaries), Is.EqualTo([
             "merc | name | description | Level 1 | Cost: 50 gold | unavailable: The party does not have enough leadership | not selected"
@@ -542,8 +542,8 @@ public sealed class MercenaryTabViewModelTests
 
         GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
-        ManagementScreenViewModel management = new(gameModel, gameViewModel, ScreenMusic.Keep, null, owner => [new MercenaryTabViewModel(gameModel, gameViewModel, owner, site.Id, stack.Id)]);
-        MercenaryTabViewModel screen = Assert.IsOfType<MercenaryTabViewModel>(management.Tabs[0]);
+        ManagementScreenViewModel management = new(gameModel, gameViewModel, ManagementScreenType.Site, ScreenMusic.Keep, null, owner => new MercenaryTabViewModel(gameModel, gameViewModel, owner, site.Id, stack.Id));
+        MercenaryTabViewModel screen = Assert.IsOfType<MercenaryTabViewModel>(management.Tab);
 
         Assert.That(FormatMercenaries(screen.Mercenaries), Is.EqualTo([
             "knight | name | description | Level 1 | Cost: 450 gold (unaffordable) | unavailable | not selected",
@@ -590,8 +590,8 @@ public sealed class MercenaryTabViewModelTests
 
         GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
-        ManagementScreenViewModel management = new(gameModel, gameViewModel, ScreenMusic.Keep, null, owner => [new MercenaryTabViewModel(gameModel, gameViewModel, owner, site.Id, stack.Id)]);
-        MercenaryTabViewModel screen = Assert.IsOfType<MercenaryTabViewModel>(management.Tabs[0]);
+        ManagementScreenViewModel management = new(gameModel, gameViewModel, ManagementScreenType.Site, ScreenMusic.Keep, null, owner => new MercenaryTabViewModel(gameModel, gameViewModel, owner, site.Id, stack.Id));
+        MercenaryTabViewModel screen = Assert.IsOfType<MercenaryTabViewModel>(management.Tab);
 
         Assert.That(screen.Offer, Is.Null);
 
@@ -671,8 +671,8 @@ public sealed class MercenaryTabViewModelTests
 
         GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
-        ManagementScreenViewModel management = new(gameModel, gameViewModel, ScreenMusic.Keep, null, owner => [new MercenaryTabViewModel(gameModel, gameViewModel, owner, site.Id, stack.Id)]);
-        MercenaryTabViewModel screen = Assert.IsOfType<MercenaryTabViewModel>(management.Tabs[0]);
+        ManagementScreenViewModel management = new(gameModel, gameViewModel, ManagementScreenType.Site, ScreenMusic.Keep, null, owner => new MercenaryTabViewModel(gameModel, gameViewModel, owner, site.Id, stack.Id));
+        MercenaryTabViewModel screen = Assert.IsOfType<MercenaryTabViewModel>(management.Tab);
 
         Assert.That(screen.Mercenaries[0].Details, Is.EqualTo(new UnitDetailsViewModel(
             new AssetSpriteKey.UnitEventPortrait(ScenarioEventPortraitId.Unit(mercenaryDefinition.Id)) { ModId = null },

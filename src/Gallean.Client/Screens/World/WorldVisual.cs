@@ -186,6 +186,18 @@ internal sealed partial class WorldVisual : AbstractAnimatedVisual
                 e.Handled = true;
             }
         }
+        else if (ViewModel.Game.TopScreen is ManagementScreenViewModel && e.Source is not TextBox)
+        {
+            IRelayCommand[] commands = GetManagementHotkeyCommands(e.Key, e.KeyModifiers);
+
+            if (commands.Length > 0)
+            {
+                IRelayCommand? command = Array.Find(commands, candidate => candidate.CanExecute(null));
+                command?.Execute(null);
+
+                e.Handled = true;
+            }
+        }
     }
 
     private void SelectStackItem(int index)
@@ -229,6 +241,18 @@ internal sealed partial class WorldVisual : AbstractAnimatedVisual
             (Key.Enter or Key.G, KeyModifiers.None) => [ViewModel.FastForwardCommand, ViewModel.FinishStackCommand, ViewModel.SelectNextStackCommand],
             (Key.Enter, KeyModifiers.Control) => [ViewModel.EndTurnCommand],
             (Key.E, KeyModifiers.None) => [ViewModel.EndTurnCommand],
+            (Key.C, KeyModifiers.None) => [ViewModel.OpenCapitalCommand],
+            (Key.B, KeyModifiers.None) => [ViewModel.OpenSpellbookCommand],
+            (Key.U or Key.J, KeyModifiers.None) => [ViewModel.OpenQuestCommand],
+            (Key.P, KeyModifiers.None) => [ViewModel.OpenStackCommand],
+            _ => []
+        };
+    }
+
+    private IRelayCommand[] GetManagementHotkeyCommands(Key key, KeyModifiers modifiers)
+    {
+        return (key, modifiers) switch
+        {
             (Key.C, KeyModifiers.None) => [ViewModel.OpenCapitalCommand],
             (Key.B, KeyModifiers.None) => [ViewModel.OpenSpellbookCommand],
             (Key.U or Key.J, KeyModifiers.None) => [ViewModel.OpenQuestCommand],

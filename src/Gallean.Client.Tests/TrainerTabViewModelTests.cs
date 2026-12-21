@@ -189,8 +189,8 @@ public sealed class TrainerTabViewModelTests
 
         GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
-        ManagementScreenViewModel management = new(gameModel, gameViewModel, ScreenMusic.Keep, null, owner => [new TrainerTabViewModel(gameModel, gameViewModel, owner, stack.Id)]);
-        TrainerTabViewModel screen = Assert.IsOfType<TrainerTabViewModel>(management.Tabs[0]);
+        ManagementScreenViewModel management = new(gameModel, gameViewModel, ManagementScreenType.Site, ScreenMusic.Keep, null, owner => new TrainerTabViewModel(gameModel, gameViewModel, owner, stack.Id));
+        TrainerTabViewModel screen = Assert.IsOfType<TrainerTabViewModel>(management.Tab);
 
         Assert.That(screen.Offer, Is.Null);
         Assert.That(FormatUnitGrid(screen.Stack.UnitGrid), Is.EqualTo([
@@ -282,8 +282,8 @@ public sealed class TrainerTabViewModelTests
 
         GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
-        ManagementScreenViewModel management = new(gameModel, gameViewModel, ScreenMusic.Keep, null, owner => [new TrainerTabViewModel(gameModel, gameViewModel, owner, stack.Id)]);
-        TrainerTabViewModel screen = Assert.IsOfType<TrainerTabViewModel>(management.Tabs[0]);
+        ManagementScreenViewModel management = new(gameModel, gameViewModel, ManagementScreenType.Site, ScreenMusic.Keep, null, owner => new TrainerTabViewModel(gameModel, gameViewModel, owner, stack.Id));
+        TrainerTabViewModel screen = Assert.IsOfType<TrainerTabViewModel>(management.Tab);
 
         await FindSlot(screen.Stack.UnitGrid, GridPosition.FrontBottom).SelectCommand.ExecuteAsync(null);
 
@@ -366,8 +366,8 @@ public sealed class TrainerTabViewModelTests
 
         GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
-        ManagementScreenViewModel management = new(gameModel, gameViewModel, ScreenMusic.Keep, null, owner => [new TrainerTabViewModel(gameModel, gameViewModel, owner, stack.Id)]);
-        TrainerTabViewModel screen = Assert.IsOfType<TrainerTabViewModel>(management.Tabs[0]);
+        ManagementScreenViewModel management = new(gameModel, gameViewModel, ManagementScreenType.Site, ScreenMusic.Keep, null, owner => new TrainerTabViewModel(gameModel, gameViewModel, owner, stack.Id));
+        TrainerTabViewModel screen = Assert.IsOfType<TrainerTabViewModel>(management.Tab);
 
         await FindSlot(screen.Stack.UnitGrid, GridPosition.FrontCenter).SelectCommand.ExecuteAsync(null);
 
@@ -436,8 +436,8 @@ public sealed class TrainerTabViewModelTests
 
         GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
-        ManagementScreenViewModel management = new(gameModel, gameViewModel, ScreenMusic.Keep, null, owner => [new TrainerTabViewModel(gameModel, gameViewModel, owner, stack.Id)]);
-        TrainerTabViewModel screen = Assert.IsOfType<TrainerTabViewModel>(management.Tabs[0]);
+        ManagementScreenViewModel management = new(gameModel, gameViewModel, ManagementScreenType.Site, ScreenMusic.Keep, null, owner => new TrainerTabViewModel(gameModel, gameViewModel, owner, stack.Id));
+        TrainerTabViewModel screen = Assert.IsOfType<TrainerTabViewModel>(management.Tab);
 
         await FindSlot(screen.Stack.UnitGrid, GridPosition.FrontBottom).SelectCommand.ExecuteAsync(null);
 

@@ -877,7 +877,7 @@ internal sealed partial class WorldScreenViewModel :
 
         if (plan.GetCapital(ViewPlayerId) is { } capital)
         {
-            Game.OpenScreen(ManagementScreenViewModel.CreateForFortification(GameModel, Game, capital.Id));
+            SetManagementScreen(ManagementScreenType.Capital, () => ManagementScreenViewModel.CreateForFortification(GameModel, Game, capital.Id));
         }
     }
 
@@ -898,11 +898,27 @@ internal sealed partial class WorldScreenViewModel :
         Game.OpenScreen(ManagementScreenViewModel.CreateForFortification(GameModel, Game, fortification.Id));
     }
 
+    private void SetManagementScreen(ManagementScreenType type, Func<ManagementScreenViewModel> createFunc)
+    {
+        if (Game.TopScreen is not ManagementScreenViewModel management)
+        {
+            Game.OpenScreen(createFunc());
+        }
+        else if (management.Type == type)
+        {
+            Game.CloseScreen(management);
+        }
+        else
+        {
+            Game.ReplaceScreen(management, createFunc());
+        }
+    }
+
     [RelayCommand(CanExecute = nameof(CanOpenSpellbook))]
     private void OpenSpellbook()
     {
         ClearSelectedAction();
-        Game.OpenScreen(ManagementScreenViewModel.CreateForSpellbook(GameModel, Game));
+        SetManagementScreen(ManagementScreenType.Spellbook, () => ManagementScreenViewModel.CreateForSpellbook(GameModel, Game));
     }
 
     private bool CanOpenSpellbook()
@@ -931,7 +947,7 @@ internal sealed partial class WorldScreenViewModel :
     private void OpenQuest()
     {
         ClearSelectedAction();
-        Game.OpenScreen(ManagementScreenViewModel.CreateForQuest(GameModel, Game));
+        SetManagementScreen(ManagementScreenType.Quest, () => ManagementScreenViewModel.CreateForQuest(GameModel, Game));
     }
 
     [RelayCommand(CanExecute = nameof(CanOpenCapital))]
@@ -941,19 +957,14 @@ internal sealed partial class WorldScreenViewModel :
 
         if (plan.GetCapital(ViewPlayerId) is { } capital)
         {
-            Game.OpenScreen(ManagementScreenViewModel.CreateForBuildings(GameModel, Game, capital.Id));
+            SetManagementScreen(ManagementScreenType.Buildings, () => ManagementScreenViewModel.CreateForBuildings(GameModel, Game, capital.Id));
         }
     }
 
     [RelayCommand(CanExecute = nameof(CanOpenCapital))]
     private void OpenDiplomacy()
     {
-        WorldPlan plan = WorldPlan.For(WorldState);
-
-        if (plan.GetCapital(ViewPlayerId) is { } capital)
-        {
-            Game.OpenScreen(ManagementScreenViewModel.CreateForDiplomacy(GameModel, Game, capital.Id));
-        }
+        SetManagementScreen(ManagementScreenType.Diplomacy, () => ManagementScreenViewModel.CreateForDiplomacy(GameModel, Game));
     }
 
     [RelayCommand(CanExecute = nameof(CanOpenStack))]
@@ -964,7 +975,7 @@ internal sealed partial class WorldScreenViewModel :
         if (stack is not null)
         {
             ClearSelectedAction();
-            Game.OpenScreen(ManagementScreenViewModel.CreateForStack(GameModel, Game, stack.Id));
+            SetManagementScreen(ManagementScreenType.Stack, () => ManagementScreenViewModel.CreateForStack(GameModel, Game, stack.Id));
         }
     }
 
@@ -1551,6 +1562,16 @@ internal sealed partial class WorldScreenViewModel :
         }
     }
 
+    private void OnActionSiteEnter(WorldEventAction.SiteEnter action)
+    {
+        if (action.FocusPosition is not null)
+        {
+            FocusCamera(action.FocusPosition.Value, TimeSpan.Zero);
+        }
+
+        Game.OpenScreen(ManagementScreenViewModel.CreateForSite(GameModel, Game, action.SiteId, action.StackId));
+    }
+
     private void OnActionFortificationExit(WorldEventAction.FortificationExit action)
     {
         SetCursor(cursor.SelectStack(action.StackId));
@@ -1918,7 +1939,7 @@ internal sealed partial class WorldScreenViewModel :
 
     async Task IWorldStackActionVisitor<Task>.Visit(WorldStackAction.Exchange action)
     {
-        Game.OpenScreen(ManagementScreenViewModel.CreateForExchange(GameModel, Game, action.StackId));
+        Game.OpenScreen(ManagementScreenViewModel.CreateForExchange(GameModel, Game, action.StackId, action.OtherStackId));
     }
 
     async Task IWorldStackActionVisitor<Task>.Visit(WorldStackAction.LearnAbility action)

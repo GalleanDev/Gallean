@@ -7,6 +7,7 @@ internal interface IWorldEventActionVisitor<out TResult>
     TResult Visit(WorldEventAction.TurnStart action);
     TResult Visit(WorldEventAction.ObjectiveChange action);
     TResult Visit(WorldEventAction.FortificationExit action);
+    TResult Visit(WorldEventAction.SiteEnter action);
     TResult Visit(WorldEventAction.Animation action);
     TResult Visit(WorldEventAction.Battle action);
     TResult Visit(WorldEventAction.Screen action);

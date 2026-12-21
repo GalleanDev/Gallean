@@ -249,8 +249,8 @@ public sealed class StackTabViewModelTests
 
         GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
-        ManagementScreenViewModel management = new(gameModel, gameViewModel, ScreenMusic.Keep, null, owner => [new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id)]);
-        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tabs[0]);
+        ManagementScreenViewModel management = new(gameModel, gameViewModel, ManagementScreenType.Stack, ScreenMusic.Keep, null, owner => new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id));
+        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tab);
 
         UnitGridSlotViewModel source = FindSlot(screen.UnitGrid, GridPosition.FrontCenter);
         UnitGridSlotViewModel target = FindSlot(screen.UnitGrid, GridPosition.BackCenter);
@@ -327,8 +327,8 @@ public sealed class StackTabViewModelTests
 
         GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
-        ManagementScreenViewModel management = new(gameModel, gameViewModel, ScreenMusic.Keep, null, owner => [new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id)]);
-        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tabs[0]);
+        ManagementScreenViewModel management = new(gameModel, gameViewModel, ManagementScreenType.Stack, ScreenMusic.Keep, null, owner => new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id));
+        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tab);
 
         UnitGridSlotViewModel source = FindSlot(screen.UnitGrid, GridPosition.FrontBottom);
         UnitGridSlotViewModel target = FindSlot(screen.UnitGrid, GridPosition.FrontCenter);
@@ -398,8 +398,8 @@ public sealed class StackTabViewModelTests
 
         GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
-        ManagementScreenViewModel management = new(gameModel, gameViewModel, ScreenMusic.Keep, null, owner => [new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id)]);
-        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tabs[0]);
+        ManagementScreenViewModel management = new(gameModel, gameViewModel, ManagementScreenType.Stack, ScreenMusic.Keep, null, owner => new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id));
+        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tab);
 
         Assert.That(screen.UnitGrid.Slots.Select(slot => (slot.Position, slot.Row, slot.Column, slot.ColumnSpan, slot.HasUnit, slot.IsVisible)), Is.EqualTo([
             (GridPosition.FrontBottom, Row: 2, Column: 1, ColumnSpan: 1, HasUnit: true, IsVisible: true),
@@ -458,8 +458,8 @@ public sealed class StackTabViewModelTests
 
         GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
-        ManagementScreenViewModel management = new(gameModel, gameViewModel, ScreenMusic.Keep, null, owner => [new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id)]);
-        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tabs[0]);
+        ManagementScreenViewModel management = new(gameModel, gameViewModel, ManagementScreenType.Stack, ScreenMusic.Keep, null, owner => new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id));
+        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tab);
 
         Assert.That(screen.Equipment.Slots.Select(slot => (slot.Slot, HasItem: slot.ItemId is not null, slot.IsHighlighted)), Is.EqualTo([
             (LeaderEquipmentSlot.Banner, HasItem: false, IsHighlighted: false),
@@ -547,8 +547,8 @@ public sealed class StackTabViewModelTests
 
         GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
-        ManagementScreenViewModel management = new(gameModel, gameViewModel, ScreenMusic.Keep, null, owner => [new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id)]);
-        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tabs[0]);
+        ManagementScreenViewModel management = new(gameModel, gameViewModel, ManagementScreenType.Stack, ScreenMusic.Keep, null, owner => new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id));
+        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tab);
 
         screen.DragDrop.BeginDrag(screen.InventoryTransfer.Inventory.Items[0].Reference);
         await screen.DragDrop.DropAsync(FindEquipmentSlot(screen, LeaderEquipmentSlot.Artifact2).Reference);
@@ -621,8 +621,8 @@ public sealed class StackTabViewModelTests
 
         GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
-        ManagementScreenViewModel management = new(gameModel, gameViewModel, ScreenMusic.Keep, null, owner => [new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id)]);
-        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tabs[0]);
+        ManagementScreenViewModel management = new(gameModel, gameViewModel, ManagementScreenType.Stack, ScreenMusic.Keep, null, owner => new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id));
+        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tab);
 
         Assert.That(FindSlot(screen.UnitGrid, GridPosition.FrontBottom).IsHighlighted, Is.False);
         Assert.That(FindSlot(screen.UnitGrid, GridPosition.FrontCenter).IsHighlighted, Is.False);
@@ -729,8 +729,8 @@ public sealed class StackTabViewModelTests
 
         GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
-        ManagementScreenViewModel management = new(gameModel, gameViewModel, ScreenMusic.Keep, null, owner => [new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id)]);
-        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tabs[0]);
+        ManagementScreenViewModel management = new(gameModel, gameViewModel, ManagementScreenType.Stack, ScreenMusic.Keep, null, owner => new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id));
+        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tab);
 
         Assert.That(screen.SpellDropZone.IsVisible, Is.False);
 
@@ -814,8 +814,8 @@ public sealed class StackTabViewModelTests
 
         GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
-        ManagementScreenViewModel management = new(gameModel, gameViewModel, ScreenMusic.Keep, null, owner => [new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id)]);
-        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tabs[0]);
+        ManagementScreenViewModel management = new(gameModel, gameViewModel, ManagementScreenType.Stack, ScreenMusic.Keep, null, owner => new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id));
+        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tab);
 
         screen.DragDrop.BeginDrag(screen.InventoryTransfer.Inventory.Items[0].Reference);
 
@@ -873,8 +873,8 @@ public sealed class StackTabViewModelTests
 
         GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
-        ManagementScreenViewModel management = new(gameModel, gameViewModel, ScreenMusic.Keep, null, owner => [new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id)]);
-        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tabs[0]);
+        ManagementScreenViewModel management = new(gameModel, gameViewModel, ManagementScreenType.Stack, ScreenMusic.Keep, null, owner => new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id));
+        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tab);
 
         using (Assert.EnterMultipleScope())
         {
@@ -989,8 +989,8 @@ public sealed class StackTabViewModelTests
 
         GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
-        ManagementScreenViewModel management = new(gameModel, gameViewModel, ScreenMusic.Keep, null, owner => [new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id)]);
-        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tabs[0]);
+        ManagementScreenViewModel management = new(gameModel, gameViewModel, ManagementScreenType.Stack, ScreenMusic.Keep, null, owner => new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id));
+        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tab);
 
         Assert.That(screen.Leader, Is.EqualTo(new StackLeaderViewModel(
             management,
@@ -1088,8 +1088,8 @@ public sealed class StackTabViewModelTests
 
         GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
-        ManagementScreenViewModel management = new(gameModel, gameViewModel, ScreenMusic.Keep, null, owner => [new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id)]);
-        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tabs[0]);
+        ManagementScreenViewModel management = new(gameModel, gameViewModel, ManagementScreenType.Stack, ScreenMusic.Keep, null, owner => new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id));
+        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tab);
         UnitDetailsViewModel leaderDetails = Assert.NotNull(FindSlot(screen.UnitGrid, GridPosition.FrontBottom).Details);
         UnitDetailsViewModel soldierDetails = Assert.NotNull(FindSlot(screen.UnitGrid, GridPosition.FrontCenter).Details);
 
@@ -1099,132 +1099,6 @@ public sealed class StackTabViewModelTests
             Assert.That(leaderDetails.Name, Is.EqualTo("Ardobert"));
             Assert.That(soldierDetails.Name, Is.EqualTo("name"));
         }
-    }
-
-    [Test]
-    public void VisitingStackTest()
-    {
-        WorldMap map = TestHelpers.SimpleMap(8, 8);
-
-        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Human, map);
-
-        UnitDefinition leaderDefinition = TestHelpers.SimpleLeaderDefinition(
-            TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
-            movementPoints: 20, leadership: 3);
-
-        WorldUnit leader = new(new WorldUnitId("leader"), leaderDefinition.Id, 100, 0, leaderDefinition.Level, [], null, false);
-        IGameDefinitionProvider stackDefinitions = new TestGameDefinitionProviderBuilder()
-            .AddUnit(leaderDefinition)
-            .Build();
-
-        WorldCityDefinition cityDefinition = TestHelpers.SimpleCityDefinition(
-                new WorldCityDefinitionId(WorldRace.Human, 3),
-                WorldResourceSet.Empty) with
-            {
-                VisionRadius = 5
-            };
-
-        WorldCity city = TestHelpers.SimpleCity(
-            new WorldFortificationId("Milonia"),
-            cityDefinition,
-            player.Id,
-            new WorldPosition(4, 4),
-            UnitGrid<WorldUnit>.Empty);
-
-        WorldStack stack = TestHelpers.SimpleStack(
-            new WorldStackId("Virgile"),
-            player.Id,
-            city.Entrance,
-            TestHelpers.StackUnitGrid(stackDefinitions, [(leader, GridPosition.FrontBottom)]),
-            movementPoints: 20);
-
-        (GameSession session, _) = new TestWorldEngineBuilder()
-            .WithMap(map)
-            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
-            .WithPlayer(player)
-            .WithDefinition(leaderDefinition)
-            .WithDefinition(cityDefinition)
-            .WithCity(city)
-            .WithStack(stack)
-            .WithSubrace(TestHelpers.NeutralSubrace)
-            .BuildSession();
-
-        session.World.DispatchCommand(new WorldStartGameCommand());
-
-        GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
-        GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
-        ManagementScreenViewModel management = new(gameModel, gameViewModel, ScreenMusic.Keep, null, owner => [new VisitingStackTabViewModel(gameModel, gameViewModel, owner, city.Id)]);
-        VisitingStackTabViewModel screen = Assert.IsOfType<VisitingStackTabViewModel>(management.Tabs[0]);
-
-        using (Assert.EnterMultipleScope())
-        {
-            Assert.That(screen.HasStack, Is.True);
-            Assert.That(screen.StackGridTitle, Is.EqualTo("name's party"));
-        }
-        Assert.That(screen.UnitGrid.Slots.Select(slot => (slot.Position, slot.Row, slot.Column, slot.ColumnSpan, slot.HasUnit, slot.IsVisible)), Is.EqualTo([
-            (GridPosition.FrontBottom, Row: 2, Column: 1, ColumnSpan: 1, HasUnit: true, IsVisible: true),
-            (GridPosition.FrontCenter, Row: 1, Column: 1, ColumnSpan: 1, HasUnit: false, IsVisible: true),
-            (GridPosition.FrontTop, Row: 0, Column: 1, ColumnSpan: 1, HasUnit: false, IsVisible: true),
-            (GridPosition.BackBottom, Row: 2, Column: 0, ColumnSpan: 1, HasUnit: false, IsVisible: true),
-            (GridPosition.BackCenter, Row: 1, Column: 0, ColumnSpan: 1, HasUnit: false, IsVisible: true),
-            (GridPosition.BackTop, Row: 0, Column: 0, ColumnSpan: 1, HasUnit: false, IsVisible: true)
-        ]));
-    }
-
-    [Test]
-    public void NoVisitingStackTest()
-    {
-        WorldMap map = TestHelpers.SimpleMap(8, 8);
-
-        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Human, map);
-
-        WorldCityDefinition cityDefinition = TestHelpers.SimpleCityDefinition(
-                new WorldCityDefinitionId(WorldRace.Human, 3),
-                WorldResourceSet.Empty) with
-            {
-                VisionRadius = 5
-            };
-
-        WorldCity city = TestHelpers.SimpleCity(
-            new WorldFortificationId("Milonia"),
-            cityDefinition,
-            player.Id,
-            new WorldPosition(4, 4),
-            UnitGrid<WorldUnit>.Empty);
-
-        (GameSession session, _) = new TestWorldEngineBuilder()
-            .WithMap(map)
-            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
-            .WithPlayer(player)
-            .WithDefinition(cityDefinition)
-            .WithCity(city)
-            .WithSubrace(TestHelpers.NeutralSubrace)
-            .BuildSession();
-
-        session.World.DispatchCommand(new WorldStartGameCommand());
-
-        GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
-        GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
-        ManagementScreenViewModel management = new(gameModel, gameViewModel, ScreenMusic.Keep, null, owner => [new VisitingStackTabViewModel(gameModel, gameViewModel, owner, city.Id)]);
-        VisitingStackTabViewModel screen = Assert.IsOfType<VisitingStackTabViewModel>(management.Tabs[0]);
-
-        using (Assert.EnterMultipleScope())
-        {
-            Assert.That(screen.HasStack, Is.False);
-            Assert.That(screen.Leader, Is.Null);
-            Assert.That(screen.StackGridTitle, Is.Empty);
-            Assert.That(screen.StackLeadership, Is.Empty);
-        }
-
-        Assert.That(screen.Equipment.Slots, Is.Empty);
-        Assert.That(screen.UnitGrid.Slots.Select(slot => (slot.Position, slot.Row, slot.Column, slot.ColumnSpan, slot.HasUnit, slot.IsVisible)), Is.EqualTo([
-            (GridPosition.FrontBottom, Row: 2, Column: 1, ColumnSpan: 1, HasUnit: false, IsVisible: true),
-            (GridPosition.FrontCenter, Row: 1, Column: 1, ColumnSpan: 1, HasUnit: false, IsVisible: true),
-            (GridPosition.FrontTop, Row: 0, Column: 1, ColumnSpan: 1, HasUnit: false, IsVisible: true),
-            (GridPosition.BackBottom, Row: 2, Column: 0, ColumnSpan: 1, HasUnit: false, IsVisible: true),
-            (GridPosition.BackCenter, Row: 1, Column: 0, ColumnSpan: 1, HasUnit: false, IsVisible: true),
-            (GridPosition.BackTop, Row: 0, Column: 0, ColumnSpan: 1, HasUnit: false, IsVisible: true)
-        ]));
     }
 
     [Test]
@@ -1272,8 +1146,8 @@ public sealed class StackTabViewModelTests
 
         GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
-        ManagementScreenViewModel management = new(gameModel, gameViewModel, ScreenMusic.Keep, null, owner => [new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id)]);
-        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tabs[0]);
+        ManagementScreenViewModel management = new(gameModel, gameViewModel, ManagementScreenType.Stack, ScreenMusic.Keep, null, owner => new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id));
+        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tab);
 
         UnitGridSlotViewModel emptySlot = FindSlot(screen.UnitGrid, GridPosition.BackTop);
         UnitDetailsViewModel leaderDetails = Assert.NotNull(FindSlot(screen.UnitGrid, GridPosition.FrontBottom).Details);
@@ -1538,8 +1412,8 @@ public sealed class StackTabViewModelTests
 
         GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
-        ManagementScreenViewModel management = new(gameModel, gameViewModel, ScreenMusic.Keep, null, owner => [new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id)]);
-        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tabs[0]);
+        ManagementScreenViewModel management = new(gameModel, gameViewModel, ManagementScreenType.Stack, ScreenMusic.Keep, null, owner => new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id));
+        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tab);
 
         gameViewModel.OpenScreen(new LeaderUpgradeViewModel(gameModel, gameViewModel, stack.Id));
 
@@ -1617,8 +1491,8 @@ public sealed class StackTabViewModelTests
 
         GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
-        ManagementScreenViewModel management = new(gameModel, gameViewModel, ScreenMusic.Keep, null, owner => [new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id)]);
-        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tabs[0]);
+        ManagementScreenViewModel management = new(gameModel, gameViewModel, ManagementScreenType.Stack, ScreenMusic.Keep, null, owner => new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id));
+        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tab);
 
         Assert.That(screen.DismissDropZone.IsVisible, Is.False);
 
@@ -1704,8 +1578,8 @@ public sealed class StackTabViewModelTests
 
         GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
-        ManagementScreenViewModel management = new(gameModel, gameViewModel, ScreenMusic.Keep, null, owner => [new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id)]);
-        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tabs[0]);
+        ManagementScreenViewModel management = new(gameModel, gameViewModel, ManagementScreenType.Stack, ScreenMusic.Keep, null, owner => new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id));
+        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tab);
 
         screen.DragDrop.BeginDrag(FindSlot(screen.UnitGrid, GridPosition.FrontCenter).Reference);
         await screen.DragDrop.DropAsync(screen.DismissDropZone.DropReference);
@@ -1782,8 +1656,8 @@ public sealed class StackTabViewModelTests
 
         GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
-        ManagementScreenViewModel management = new(gameModel, gameViewModel, ScreenMusic.Keep, null, owner => [new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id)]);
-        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tabs[0]);
+        ManagementScreenViewModel management = new(gameModel, gameViewModel, ManagementScreenType.Stack, ScreenMusic.Keep, null, owner => new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id));
+        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tab);
 
         Assert.That(screen.InventoryTransfer.Inventory.Items.Select(item => item.Name), Is.EqualTo([
             "Talisman of Fire (3)",
@@ -1846,8 +1720,8 @@ public sealed class StackTabViewModelTests
 
         GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
-        ManagementScreenViewModel management = new(gameModel, gameViewModel, ScreenMusic.Keep, null, owner => [new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id)]);
-        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tabs[0]);
+        ManagementScreenViewModel management = new(gameModel, gameViewModel, ManagementScreenType.Stack, ScreenMusic.Keep, null, owner => new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id));
+        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tab);
 
         List<(NotifyCollectionChangedAction Action, int Index)> changes = [];
         screen.UnitGrid.Slots.CollectionChanged += (sender, e) => changes.Add((e.Action, e.NewStartingIndex));
@@ -1917,8 +1791,8 @@ public sealed class StackTabViewModelTests
 
         GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
-        ManagementScreenViewModel management = new(gameModel, gameViewModel, ScreenMusic.Keep, null, owner => [new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id)]);
-        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tabs[0]);
+        ManagementScreenViewModel management = new(gameModel, gameViewModel, ManagementScreenType.Stack, ScreenMusic.Keep, null, owner => new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id));
+        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tab);
 
         screen.DragDrop.BeginDrag(screen.InventoryTransfer.Inventory.Items[0].Reference);
 
@@ -1986,8 +1860,8 @@ public sealed class StackTabViewModelTests
 
         GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
-        ManagementScreenViewModel management = new(gameModel, gameViewModel, ScreenMusic.Keep, null, owner => [new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id)]);
-        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tabs[0]);
+        ManagementScreenViewModel management = new(gameModel, gameViewModel, ManagementScreenType.Stack, ScreenMusic.Keep, null, owner => new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id));
+        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tab);
 
         screen.DragDrop.BeginDrag(screen.InventoryTransfer.Inventory.Items[0].Reference);
         await screen.DragDrop.DropAsync(FindEquipmentSlot(screen, LeaderEquipmentSlot.Battle2).Reference);
@@ -2044,8 +1918,8 @@ public sealed class StackTabViewModelTests
 
         GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
-        ManagementScreenViewModel management = new(gameModel, gameViewModel, ScreenMusic.Keep, null, owner => [new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id)]);
-        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tabs[0]);
+        ManagementScreenViewModel management = new(gameModel, gameViewModel, ManagementScreenType.Stack, ScreenMusic.Keep, null, owner => new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id));
+        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tab);
 
         screen.DragDrop.BeginDrag(FindEquipmentSlot(screen, LeaderEquipmentSlot.Battle1).Reference);
         await screen.DragDrop.DropAsync(screen.InventoryTransfer.Inventory.DropReference);
@@ -2106,8 +1980,8 @@ public sealed class StackTabViewModelTests
 
         GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
-        ManagementScreenViewModel management = new(gameModel, gameViewModel, ScreenMusic.Keep, null, owner => [new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id)]);
-        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tabs[0]);
+        ManagementScreenViewModel management = new(gameModel, gameViewModel, ManagementScreenType.Stack, ScreenMusic.Keep, null, owner => new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id));
+        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tab);
 
         screen.DragDrop.BeginDrag(screen.InventoryTransfer.Inventory.Items[0].Reference);
         await screen.DragDrop.DropAsync(FindEquipmentSlot(screen, LeaderEquipmentSlot.Battle1).Reference);
@@ -2169,8 +2043,8 @@ public sealed class StackTabViewModelTests
 
         GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
-        ManagementScreenViewModel management = new(gameModel, gameViewModel, ScreenMusic.Keep, null, owner => [new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id)]);
-        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tabs[0]);
+        ManagementScreenViewModel management = new(gameModel, gameViewModel, ManagementScreenType.Stack, ScreenMusic.Keep, null, owner => new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id));
+        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tab);
 
         screen.DragDrop.BeginDrag(FindEquipmentSlot(screen, LeaderEquipmentSlot.Battle1).Reference);
 
@@ -2248,8 +2122,8 @@ public sealed class StackTabViewModelTests
 
         GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
-        ManagementScreenViewModel management = new(gameModel, gameViewModel, ScreenMusic.Keep, null, owner => [new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id)]);
-        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tabs[0]);
+        ManagementScreenViewModel management = new(gameModel, gameViewModel, ManagementScreenType.Stack, ScreenMusic.Keep, null, owner => new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id));
+        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tab);
 
         screen.DragDrop.BeginDrag(screen.InventoryTransfer.Inventory.Items[0].Reference);
         await screen.DragDrop.DropAsync(FindSlot(screen.UnitGrid, GridPosition.FrontCenter).Reference);
@@ -2321,8 +2195,8 @@ public sealed class StackTabViewModelTests
 
         GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
-        ManagementScreenViewModel management = new(gameModel, gameViewModel, ScreenMusic.Keep, null, owner => [new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id)]);
-        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tabs[0]);
+        ManagementScreenViewModel management = new(gameModel, gameViewModel, ManagementScreenType.Stack, ScreenMusic.Keep, null, owner => new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id));
+        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tab);
 
         screen.DragDrop.BeginDrag(FindEquipmentSlot(screen, LeaderEquipmentSlot.Battle1).Reference);
         await screen.DragDrop.DropAsync(FindSlot(screen.UnitGrid, GridPosition.FrontCenter).Reference);
@@ -2390,8 +2264,8 @@ public sealed class StackTabViewModelTests
 
         GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
-        ManagementScreenViewModel management = new(gameModel, gameViewModel, ScreenMusic.Keep, null, owner => [new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id)]);
-        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tabs[0]);
+        ManagementScreenViewModel management = new(gameModel, gameViewModel, ManagementScreenType.Stack, ScreenMusic.Keep, null, owner => new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id));
+        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tab);
 
         UnitDetailsViewModel summonDetails = Assert.NotNull(FindSlot(screen.UnitGrid, GridPosition.FrontCenter).Details);
 
@@ -2428,98 +2302,6 @@ public sealed class StackTabViewModelTests
             Summons: null,
             GrantedWards: null,
             BattleItems: [])));
-    }
-
-    [Test]
-    public async Task HireLeaderTest()
-    {
-        WorldMap map = TestHelpers.SimpleMap(8, 8);
-
-        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Human, map) with
-        {
-            Resources = WorldResourceSet.Empty with { Gold = 150 }
-        };
-
-        UnitDefinition leaderDefinition = TestHelpers.SimpleLeaderDefinition(
-                TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
-                movementPoints: 20, leadership: 3) with
-            {
-                PurchaseCost = new WorldResourceSet(100, 0, 0, 0, 0, 0)
-            };
-
-        WorldRaceDefinition raceDefinition = new(
-            Race: WorldRace.Human,
-            NameTextId: new GlobalTextId("Human"),
-            Income: WorldResourceSet.Empty,
-            NativeTerrain: WorldMapTerrain.Human,
-            IsPlayable: true,
-            CapitalRegeneration: 35,
-            CapitalProtectionModifierId: null,
-            Cities: [],
-            Leaders: [leaderDefinition.Id],
-            Units: [],
-            MaleLeaderNameCount: 1,
-            FemaleLeaderNameCount: 1);
-
-        WorldCityDefinition cityDefinition = TestHelpers.SimpleCityDefinition(
-            new WorldCityDefinitionId(WorldRace.Human, 3),
-            WorldResourceSet.Empty);
-
-        WorldCity city = TestHelpers.SimpleCity(
-            new WorldFortificationId("Milonia"),
-            cityDefinition,
-            player.Id,
-            new WorldPosition(4, 4),
-            UnitGrid<WorldUnit>.Empty);
-
-        WorldSubrace subrace = new(
-            Id: new WorldSubraceId("subrace"),
-            PlayerId: player.Id,
-            Subrace: WorldSubraceType.Human,
-            BannerVariant: new WorldObjectVariant(1));
-
-        (GameSession session, _) = new TestWorldEngineBuilder()
-            .WithMap(map)
-            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
-            .WithPlayer(player)
-            .WithDefinition(leaderDefinition)
-            .WithDefinition(cityDefinition)
-            .WithRace(raceDefinition)
-            .WithCity(city)
-            .WithSubrace(subrace)
-            .BuildSession();
-
-        session.World.DispatchCommand(new WorldStartGameCommand());
-
-        GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
-        GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
-        ManagementScreenViewModel management = new(gameModel, gameViewModel, ScreenMusic.Keep, null, owner => [new VisitingStackTabViewModel(gameModel, gameViewModel, owner, city.Id)]);
-        VisitingStackTabViewModel screen = Assert.IsOfType<VisitingStackTabViewModel>(management.Tabs[0]);
-        LeaderBlankslateViewModel blankslate = Assert.NotNull(screen.LeaderBlankslate);
-
-        Assert.That(screen.HasStack, Is.False);
-
-        blankslate.HireCommand.Execute(null);
-
-        LeaderPurchaseViewModel purchase = Assert.IsOfType<LeaderPurchaseViewModel>(gameViewModel.TopScreen);
-
-        await purchase.Options[0].PurchaseCommand.ExecuteAsync(null);
-
-        using (Assert.EnterMultipleScope())
-        {
-            Assert.That(gameViewModel.TopScreen, Is.Null);
-            Assert.That(screen.HasStack, Is.True);
-            Assert.That(screen.StackGridTitle, Is.EqualTo("Konrad's party"));
-        }
-
-        Assert.That(screen.UnitGrid.Slots.Select(slot => (slot.Position, slot.Row, slot.Column, slot.ColumnSpan, slot.HasUnit, slot.IsVisible)), Is.EqualTo([
-            (GridPosition.FrontBottom, Row: 2, Column: 1, ColumnSpan: 1, HasUnit: false, IsVisible: true),
-            (GridPosition.FrontCenter, Row: 1, Column: 1, ColumnSpan: 1, HasUnit: true, IsVisible: true),
-            (GridPosition.FrontTop, Row: 0, Column: 1, ColumnSpan: 1, HasUnit: false, IsVisible: true),
-            (GridPosition.BackBottom, Row: 2, Column: 0, ColumnSpan: 1, HasUnit: false, IsVisible: true),
-            (GridPosition.BackCenter, Row: 1, Column: 0, ColumnSpan: 1, HasUnit: false, IsVisible: true),
-            (GridPosition.BackTop, Row: 0, Column: 0, ColumnSpan: 1, HasUnit: false, IsVisible: true)
-        ]));
     }
 
     [Test]
@@ -2571,8 +2353,8 @@ public sealed class StackTabViewModelTests
 
         GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
-        ManagementScreenViewModel management = new(gameModel, gameViewModel, ScreenMusic.Keep, null, owner => [new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id)]);
-        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tabs[0]);
+        ManagementScreenViewModel management = new(gameModel, gameViewModel, ManagementScreenType.Stack, ScreenMusic.Keep, null, owner => new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id));
+        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tab);
 
         UnitDetailsViewModel leaderDetails = Assert.NotNull(FindSlot(screen.UnitGrid, GridPosition.FrontBottom).Details);
 
@@ -2663,8 +2445,8 @@ public sealed class StackTabViewModelTests
 
         GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
-        ManagementScreenViewModel management = new(gameModel, gameViewModel, ScreenMusic.Keep, null, owner => [new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id)]);
-        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tabs[0]);
+        ManagementScreenViewModel management = new(gameModel, gameViewModel, ManagementScreenType.Stack, ScreenMusic.Keep, null, owner => new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id));
+        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tab);
 
         UnitDetailsViewModel leaderDetails = Assert.NotNull(FindSlot(screen.UnitGrid, GridPosition.FrontBottom).Details);
 
@@ -2741,8 +2523,8 @@ public sealed class StackTabViewModelTests
 
         GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
-        ManagementScreenViewModel management = new(gameModel, gameViewModel, ScreenMusic.Keep, null, owner => [new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id)]);
-        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tabs[0]);
+        ManagementScreenViewModel management = new(gameModel, gameViewModel, ManagementScreenType.Stack, ScreenMusic.Keep, null, owner => new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id));
+        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tab);
 
         UnitDetailsViewModel leaderDetails = Assert.NotNull(FindSlot(screen.UnitGrid, GridPosition.FrontBottom).Details);
 
@@ -2823,8 +2605,8 @@ public sealed class StackTabViewModelTests
 
         GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
-        ManagementScreenViewModel management = new(gameModel, gameViewModel, ScreenMusic.Keep, null, owner => [new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id)]);
-        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tabs[0]);
+        ManagementScreenViewModel management = new(gameModel, gameViewModel, ManagementScreenType.Stack, ScreenMusic.Keep, null, owner => new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id));
+        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tab);
 
         UnitDetailsViewModel leaderDetails = Assert.NotNull(FindSlot(screen.UnitGrid, GridPosition.FrontBottom).Details);
 
@@ -2905,8 +2687,8 @@ public sealed class StackTabViewModelTests
 
         GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
-        ManagementScreenViewModel management = new(gameModel, gameViewModel, ScreenMusic.Keep, null, owner => [new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id)]);
-        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tabs[0]);
+        ManagementScreenViewModel management = new(gameModel, gameViewModel, ManagementScreenType.Stack, ScreenMusic.Keep, null, owner => new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id));
+        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tab);
 
         UnitDetailsViewModel leaderDetails = Assert.NotNull(FindSlot(screen.UnitGrid, GridPosition.FrontBottom).Details);
 
@@ -2990,8 +2772,8 @@ public sealed class StackTabViewModelTests
 
         GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
-        ManagementScreenViewModel management = new(gameModel, gameViewModel, ScreenMusic.Keep, null, owner => [new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id)]);
-        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tabs[0]);
+        ManagementScreenViewModel management = new(gameModel, gameViewModel, ManagementScreenType.Stack, ScreenMusic.Keep, null, owner => new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id));
+        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tab);
 
         UnitDetailsViewModel leaderDetails = Assert.NotNull(FindSlot(screen.UnitGrid, GridPosition.FrontBottom).Details);
 
@@ -3123,8 +2905,8 @@ public sealed class StackTabViewModelTests
 
         GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
-        ManagementScreenViewModel management = new(gameModel, gameViewModel, ScreenMusic.Keep, null, owner => [new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id)]);
-        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tabs[0]);
+        ManagementScreenViewModel management = new(gameModel, gameViewModel, ManagementScreenType.Stack, ScreenMusic.Keep, null, owner => new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id));
+        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tab);
 
         UnitDetailsViewModel leaderDetails = Assert.NotNull(FindSlot(screen.UnitGrid, GridPosition.FrontBottom).Details);
 
@@ -3219,8 +3001,8 @@ public sealed class StackTabViewModelTests
 
         GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
-        ManagementScreenViewModel management = new(gameModel, gameViewModel, ScreenMusic.Keep, null, owner => [new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id)]);
-        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tabs[0]);
+        ManagementScreenViewModel management = new(gameModel, gameViewModel, ManagementScreenType.Stack, ScreenMusic.Keep, null, owner => new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id));
+        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tab);
 
         UnitGridSlotViewModel soldierSlot = FindSlot(screen.UnitGrid, GridPosition.FrontCenter);
 
@@ -3301,8 +3083,8 @@ public sealed class StackTabViewModelTests
 
         GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
-        ManagementScreenViewModel management = new(gameModel, gameViewModel, ScreenMusic.Keep, null, owner => [new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id)]);
-        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tabs[0]);
+        ManagementScreenViewModel management = new(gameModel, gameViewModel, ManagementScreenType.Stack, ScreenMusic.Keep, null, owner => new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id));
+        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tab);
 
         ItemDetailsViewModel weaponDetails = screen.InventoryTransfer.Inventory.Items[0].Details;
         ItemDetailsViewModel talismanDetails = Assert.NotNull(FindEquipmentSlot(screen, LeaderEquipmentSlot.Battle1).Details);
@@ -3406,8 +3188,8 @@ public sealed class StackTabViewModelTests
 
         GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
-        ManagementScreenViewModel management = new(gameModel, gameViewModel, ScreenMusic.Keep, null, owner => [new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id)]);
-        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tabs[0]);
+        ManagementScreenViewModel management = new(gameModel, gameViewModel, ManagementScreenType.Stack, ScreenMusic.Keep, null, owner => new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id));
+        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tab);
 
         ItemDetailsViewModel details = Assert.NotNull(FindEquipmentSlot(screen, LeaderEquipmentSlot.Battle1).Details);
 
@@ -3497,8 +3279,8 @@ public sealed class StackTabViewModelTests
 
         GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
-        ManagementScreenViewModel management = new(gameModel, gameViewModel, ScreenMusic.Keep, null, owner => [new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id)]);
-        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tabs[0]);
+        ManagementScreenViewModel management = new(gameModel, gameViewModel, ManagementScreenType.Stack, ScreenMusic.Keep, null, owner => new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id));
+        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tab);
 
         ItemDetailsViewModel details = screen.InventoryTransfer.Inventory.Items[0].Details;
 
@@ -3592,8 +3374,8 @@ public sealed class StackTabViewModelTests
 
         GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
-        ManagementScreenViewModel management = new(gameModel, gameViewModel, ScreenMusic.Keep, null, owner => [new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id)]);
-        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tabs[0]);
+        ManagementScreenViewModel management = new(gameModel, gameViewModel, ManagementScreenType.Stack, ScreenMusic.Keep, null, owner => new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id));
+        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tab);
 
         ItemDetailsViewModel details = screen.InventoryTransfer.Inventory.Items[0].Details;
 
@@ -3672,8 +3454,8 @@ public sealed class StackTabViewModelTests
 
         GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
-        ManagementScreenViewModel management = new(gameModel, gameViewModel, ScreenMusic.Keep, null, owner => [new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id)]);
-        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tabs[0]);
+        ManagementScreenViewModel management = new(gameModel, gameViewModel, ManagementScreenType.Stack, ScreenMusic.Keep, null, owner => new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id));
+        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tab);
 
         UnitDetailsViewModel leaderDetails = Assert.NotNull(FindSlot(screen.UnitGrid, GridPosition.FrontBottom).Details);
 
@@ -3771,8 +3553,8 @@ public sealed class StackTabViewModelTests
 
         GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
-        ManagementScreenViewModel management = new(gameModel, gameViewModel, ScreenMusic.Keep, null, owner => [new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id)]);
-        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tabs[0]);
+        ManagementScreenViewModel management = new(gameModel, gameViewModel, ManagementScreenType.Stack, ScreenMusic.Keep, null, owner => new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id));
+        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tab);
 
         UnitDetailsViewModel summonerDetails = Assert.NotNull(FindSlot(screen.UnitGrid, GridPosition.BackCenter).Details);
 
@@ -3885,8 +3667,8 @@ public sealed class StackTabViewModelTests
 
         GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
-        ManagementScreenViewModel management = new(gameModel, gameViewModel, ScreenMusic.Keep, null, owner => [new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id)]);
-        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tabs[0]);
+        ManagementScreenViewModel management = new(gameModel, gameViewModel, ManagementScreenType.Stack, ScreenMusic.Keep, null, owner => new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id));
+        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tab);
 
         UnitDetailsViewModel transformerDetails = Assert.NotNull(FindSlot(screen.UnitGrid, GridPosition.BackCenter).Details);
 
@@ -4004,8 +3786,8 @@ public sealed class StackTabViewModelTests
 
         GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
-        ManagementScreenViewModel management = new(gameModel, gameViewModel, ScreenMusic.Keep, null, owner => [new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id)]);
-        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tabs[0]);
+        ManagementScreenViewModel management = new(gameModel, gameViewModel, ManagementScreenType.Stack, ScreenMusic.Keep, null, owner => new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id));
+        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tab);
 
         UnitDetailsViewModel transformerDetails = Assert.NotNull(FindSlot(screen.UnitGrid, GridPosition.BackCenter).Details);
 
@@ -4134,8 +3916,8 @@ public sealed class StackTabViewModelTests
 
         GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
-        ManagementScreenViewModel management = new(gameModel, gameViewModel, ScreenMusic.Keep, null, owner => [new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id)]);
-        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tabs[0]);
+        ManagementScreenViewModel management = new(gameModel, gameViewModel, ManagementScreenType.Stack, ScreenMusic.Keep, null, owner => new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id));
+        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tab);
 
         UnitGridSlotViewModel squireSlot = FindSlot(screen.UnitGrid, GridPosition.FrontCenter);
         UnitDetailsViewModel leaderDetails = Assert.NotNull(FindSlot(screen.UnitGrid, GridPosition.FrontBottom).Details);
@@ -4228,8 +4010,8 @@ public sealed class StackTabViewModelTests
 
         GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
-        ManagementScreenViewModel management = new(gameModel, gameViewModel, ScreenMusic.Keep, null, owner => [new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id)]);
-        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tabs[0]);
+        ManagementScreenViewModel management = new(gameModel, gameViewModel, ManagementScreenType.Stack, ScreenMusic.Keep, null, owner => new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id));
+        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tab);
 
         UnitGridSlotViewModel source = FindSlot(screen.UnitGrid, GridPosition.FrontCenter);
         UnitGridSlotViewModel target = FindSlot(screen.UnitGrid, GridPosition.FrontTop);
@@ -4305,8 +4087,8 @@ public sealed class StackTabViewModelTests
 
         GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
-        ManagementScreenViewModel management = new(gameModel, gameViewModel, ScreenMusic.Keep, null, owner => [new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id)]);
-        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tabs[0]);
+        ManagementScreenViewModel management = new(gameModel, gameViewModel, ManagementScreenType.Stack, ScreenMusic.Keep, null, owner => new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id));
+        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tab);
 
         UnitDetailsViewModel wardedDetails = Assert.NotNull(FindSlot(screen.UnitGrid, GridPosition.FrontCenter).Details);
 
@@ -4422,8 +4204,8 @@ public sealed class StackTabViewModelTests
 
         GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
-        ManagementScreenViewModel management = new(gameModel, gameViewModel, ScreenMusic.Keep, null, owner => [new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id)]);
-        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tabs[0]);
+        ManagementScreenViewModel management = new(gameModel, gameViewModel, ManagementScreenType.Stack, ScreenMusic.Keep, null, owner => new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id));
+        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tab);
 
         Assert.That(screen.InventoryTransfer.Inventory.Items.Select(item => (item.Index, item.ItemId, item.Count)), Is.EqualTo([
             (Index: 0, new WorldItemId("Weapon4"), Count: 3),
@@ -4481,8 +4263,8 @@ public sealed class StackTabViewModelTests
 
         GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
-        ManagementScreenViewModel management = new(gameModel, gameViewModel, ScreenMusic.Keep, null, owner => [new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id)]);
-        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tabs[0]);
+        ManagementScreenViewModel management = new(gameModel, gameViewModel, ManagementScreenType.Stack, ScreenMusic.Keep, null, owner => new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id));
+        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tab);
 
         Assert.That(screen.Leader, Is.EqualTo(new StackLeaderViewModel(
             management,
@@ -4615,8 +4397,8 @@ public sealed class StackTabViewModelTests
 
         GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
-        ManagementScreenViewModel management = new(gameModel, gameViewModel, ScreenMusic.Keep, null, owner => [new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id)]);
-        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tabs[0]);
+        ManagementScreenViewModel management = new(gameModel, gameViewModel, ManagementScreenType.Stack, ScreenMusic.Keep, null, owner => new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id));
+        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tab);
 
         Assert.That(screen.InventoryTransfer.Inventory.Items.Select(item => (item.Index, item.Name, item.Type, item.Count)), Is.EqualTo([
             (Index: 0, Name: "Shield", Type: InventoryItemType.Equipment, Count: 1),
@@ -4730,8 +4512,8 @@ public sealed class StackTabViewModelTests
 
         GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
-        ManagementScreenViewModel management = new(gameModel, gameViewModel, ScreenMusic.Keep, null, owner => [new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id)]);
-        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tabs[0]);
+        ManagementScreenViewModel management = new(gameModel, gameViewModel, ManagementScreenType.Stack, ScreenMusic.Keep, null, owner => new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id));
+        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tab);
 
         await screen.InventoryTransfer.Inventory.Items[0].InvokeAsync();
 
@@ -4803,8 +4585,8 @@ public sealed class StackTabViewModelTests
 
         GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
-        ManagementScreenViewModel management = new(gameModel, gameViewModel, ScreenMusic.Keep, null, owner => [new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id)]);
-        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tabs[0]);
+        ManagementScreenViewModel management = new(gameModel, gameViewModel, ManagementScreenType.Stack, ScreenMusic.Keep, null, owner => new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id));
+        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tab);
 
         management.RenameLeaderCommand.Execute(screen.Leader);
 
@@ -4894,8 +4676,8 @@ public sealed class StackTabViewModelTests
 
         GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
-        ManagementScreenViewModel management = new(gameModel, gameViewModel, ScreenMusic.Keep, null, owner => [new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id)]);
-        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tabs[0]);
+        ManagementScreenViewModel management = new(gameModel, gameViewModel, ManagementScreenType.Stack, ScreenMusic.Keep, null, owner => new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id));
+        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tab);
 
         management.RenameLeaderCommand.Execute(screen.Leader);
 
@@ -4981,8 +4763,8 @@ public sealed class StackTabViewModelTests
 
         GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
-        ManagementScreenViewModel management = new(gameModel, gameViewModel, ScreenMusic.Keep, null, owner => [new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id)]);
-        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tabs[0]);
+        ManagementScreenViewModel management = new(gameModel, gameViewModel, ManagementScreenType.Stack, ScreenMusic.Keep, null, owner => new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id));
+        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tab);
 
         UnitDetailsViewModel boosterDetails = Assert.NotNull(FindSlot(screen.UnitGrid, GridPosition.BackBottom).Details);
 
@@ -5067,8 +4849,8 @@ public sealed class StackTabViewModelTests
 
         GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
-        ManagementScreenViewModel management = new(gameModel, gameViewModel, ScreenMusic.Keep, null, owner => [new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id)]);
-        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tabs[0]);
+        ManagementScreenViewModel management = new(gameModel, gameViewModel, ManagementScreenType.Stack, ScreenMusic.Keep, null, owner => new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id));
+        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tab);
 
         UnitDetailsViewModel leaderDetails = Assert.NotNull(FindSlot(screen.UnitGrid, GridPosition.FrontBottom).Details);
 
@@ -5170,8 +4952,8 @@ public sealed class StackTabViewModelTests
 
         GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
-        ManagementScreenViewModel management = new(gameModel, gameViewModel, ScreenMusic.Keep, null, owner => [new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id)]);
-        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tabs[0]);
+        ManagementScreenViewModel management = new(gameModel, gameViewModel, ManagementScreenType.Stack, ScreenMusic.Keep, null, owner => new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id));
+        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tab);
         UnitDetailsViewModel savageDetails = Assert.NotNull(FindSlot(screen.UnitGrid, GridPosition.FrontCenter).Details);
 
         Assert.That(savageDetails, Is.EqualTo(new UnitDetailsViewModel(
@@ -5254,8 +5036,8 @@ public sealed class StackTabViewModelTests
 
         GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
-        ManagementScreenViewModel management = new(gameModel, gameViewModel, ScreenMusic.Keep, null, owner => [new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id)]);
-        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tabs[0]);
+        ManagementScreenViewModel management = new(gameModel, gameViewModel, ManagementScreenType.Stack, ScreenMusic.Keep, null, owner => new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id));
+        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tab);
 
         screen.DismissCommand.Execute(null);
 
@@ -5376,8 +5158,8 @@ public sealed class StackTabViewModelTests
 
         GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
-        ManagementScreenViewModel management = new(gameModel, gameViewModel, ScreenMusic.Keep, null, owner => [new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id)]);
-        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tabs[0]);
+        ManagementScreenViewModel management = new(gameModel, gameViewModel, ManagementScreenType.Stack, ScreenMusic.Keep, null, owner => new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id));
+        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tab);
 
         screen.DismissCommand.Execute(null);
 
@@ -5437,8 +5219,8 @@ public sealed class StackTabViewModelTests
 
         GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
-        ManagementScreenViewModel management = new(gameModel, gameViewModel, ScreenMusic.Keep, null, owner => [new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id)]);
-        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tabs[0]);
+        ManagementScreenViewModel management = new(gameModel, gameViewModel, ManagementScreenType.Stack, ScreenMusic.Keep, null, owner => new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id));
+        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tab);
 
         screen.LockTypeCommand.Execute(null);
 
@@ -5564,8 +5346,8 @@ public sealed class StackTabViewModelTests
 
         GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
-        ManagementScreenViewModel management = new(gameModel, gameViewModel, ScreenMusic.Keep, null, owner => [new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id)]);
-        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tabs[0]);
+        ManagementScreenViewModel management = new(gameModel, gameViewModel, ManagementScreenType.Stack, ScreenMusic.Keep, null, owner => new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id));
+        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tab);
 
         Assert.That(screen.Leader, Is.EqualTo(new StackLeaderViewModel(
             management,
@@ -5670,8 +5452,8 @@ public sealed class StackTabViewModelTests
 
         GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
-        ManagementScreenViewModel management = new(gameModel, gameViewModel, ScreenMusic.Keep, null, owner => [new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id)]);
-        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tabs[0]);
+        ManagementScreenViewModel management = new(gameModel, gameViewModel, ManagementScreenType.Stack, ScreenMusic.Keep, null, owner => new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id));
+        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tab);
 
         Assert.That(screen.InventoryTransfer.Inventory.Items[0].Details, Is.EqualTo(new ItemDetailsViewModel(
             new AssetSpriteKey.ItemIcon(new AssetSpriteKey.ItemIconSource.Item(crystal.Id)) { ModId = null },
@@ -5748,8 +5530,8 @@ public sealed class StackTabViewModelTests
 
         GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
-        ManagementScreenViewModel management = new(gameModel, gameViewModel, ScreenMusic.Keep, null, owner => [new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id)]);
-        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tabs[0]);
+        ManagementScreenViewModel management = new(gameModel, gameViewModel, ManagementScreenType.Stack, ScreenMusic.Keep, null, owner => new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id));
+        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tab);
 
         Assert.That(screen.UnitGrid.Slots.Select(slot => (slot.Position, slot.HighLevelRank)), Is.EqualTo([
             (GridPosition.FrontBottom, HighLevelRank: 0),
@@ -5810,8 +5592,8 @@ public sealed class StackTabViewModelTests
 
         GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
-        ManagementScreenViewModel management = new(gameModel, gameViewModel, ScreenMusic.Keep, null, owner => [new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id)]);
-        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tabs[0]);
+        ManagementScreenViewModel management = new(gameModel, gameViewModel, ManagementScreenType.Stack, ScreenMusic.Keep, null, owner => new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id));
+        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tab);
 
         await screen.EquipItemAsync(screen.InventoryTransfer.Inventory.Items[0].Reference);
 
@@ -5881,8 +5663,8 @@ public sealed class StackTabViewModelTests
 
         GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
-        ManagementScreenViewModel management = new(gameModel, gameViewModel, ScreenMusic.Keep, null, owner => [new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id)]);
-        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tabs[0]);
+        ManagementScreenViewModel management = new(gameModel, gameViewModel, ManagementScreenType.Stack, ScreenMusic.Keep, null, owner => new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id));
+        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tab);
 
         await screen.UnequipItemAsync(new LeaderEquipmentSlotReference(screen.Equipment, LeaderEquipmentSlot.Battle1));
 
@@ -5955,8 +5737,8 @@ public sealed class StackTabViewModelTests
 
         GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
-        ManagementScreenViewModel management = new(gameModel, gameViewModel, ScreenMusic.Keep, null, owner => [new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id)]);
-        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tabs[0]);
+        ManagementScreenViewModel management = new(gameModel, gameViewModel, ManagementScreenType.Stack, ScreenMusic.Keep, null, owner => new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id));
+        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tab);
 
         Assert.That(FormatInventoryFilters(screen.InventoryTransfer.Inventory), Is.EqualTo([
             "[`] All: 5 (selected)",
@@ -6069,8 +5851,8 @@ public sealed class StackTabViewModelTests
 
         GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
-        ManagementScreenViewModel management = new(gameModel, gameViewModel, ScreenMusic.Keep, null, owner => [new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id)]);
-        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tabs[0]);
+        ManagementScreenViewModel management = new(gameModel, gameViewModel, ManagementScreenType.Stack, ScreenMusic.Keep, null, owner => new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id));
+        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tab);
 
         Assert.That(FormatInventoryFilters(screen.InventoryTransfer.Inventory), Is.EqualTo([
             "All: 0 (selected)"
@@ -6130,8 +5912,8 @@ public sealed class StackTabViewModelTests
 
         GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
-        ManagementScreenViewModel management = new(gameModel, gameViewModel, ScreenMusic.Keep, null, owner => [new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id)]);
-        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tabs[0]);
+        ManagementScreenViewModel management = new(gameModel, gameViewModel, ManagementScreenType.Stack, ScreenMusic.Keep, null, owner => new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id));
+        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tab);
 
         Assert.That(screen.InventoryTransfer.Inventory.Items.Select(item => $"{item.Index}: {item.Name} x{item.Count}"), Is.EqualTo([
             "0: Sword x1",
@@ -6213,8 +5995,8 @@ public sealed class StackTabViewModelTests
 
         GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
-        ManagementScreenViewModel management = new(gameModel, gameViewModel, ScreenMusic.Keep, null, owner => [new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id)]);
-        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tabs[0]);
+        ManagementScreenViewModel management = new(gameModel, gameViewModel, ManagementScreenType.Stack, ScreenMusic.Keep, null, owner => new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id));
+        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tab);
         UnitDetailsViewModel giantDetails = Assert.NotNull(FindSlot(screen.UnitGrid, GridPosition.FrontCenter).Details);
 
         Assert.That(giantDetails, Is.EqualTo(new UnitDetailsViewModel(
@@ -6298,8 +6080,8 @@ public sealed class StackTabViewModelTests
 
         GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
-        ManagementScreenViewModel management = new(gameModel, gameViewModel, ScreenMusic.Keep, null, owner => [new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id)]);
-        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tabs[0]);
+        ManagementScreenViewModel management = new(gameModel, gameViewModel, ManagementScreenType.Stack, ScreenMusic.Keep, null, owner => new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id));
+        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tab);
 
         UnitDetailsViewModel leaderDetails = Assert.NotNull(FindSlot(screen.UnitGrid, GridPosition.FrontBottom).Details);
 
@@ -6388,8 +6170,8 @@ public sealed class StackTabViewModelTests
 
         GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
-        ManagementScreenViewModel management = new(gameModel, gameViewModel, ScreenMusic.Keep, null, owner => [new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id)]);
-        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tabs[0]);
+        ManagementScreenViewModel management = new(gameModel, gameViewModel, ManagementScreenType.Stack, ScreenMusic.Keep, null, owner => new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id));
+        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tab);
 
         UnitDetailsViewModel leaderDetails = Assert.NotNull(FindSlot(screen.UnitGrid, GridPosition.FrontBottom).Details);
 
@@ -6487,7 +6269,7 @@ public sealed class StackTabViewModelTests
         world.OpenStackCommand.Execute(null);
 
         ManagementScreenViewModel management = Assert.IsOfType<ManagementScreenViewModel>(gameViewModel.TopScreen);
-        MapStackTabViewModel tab = Assert.IsOfType<MapStackTabViewModel>(management.SelectedTab);
+        MapStackTabViewModel tab = Assert.IsOfType<MapStackTabViewModel>(management.Tab);
 
         Assert.That(tab.IsBagVisible, Is.False);
         Assert.That(tab.GroundDropZone.IsVisible, Is.False);
@@ -6509,6 +6291,7 @@ public sealed class StackTabViewModelTests
 
         tab.DropBagCommand.Execute(null);
 
+        Assert.That(gameViewModel.TopScreen, Is.SameAs(world));
         Assert.That(gameViewModel.TopScreen, Is.SameAs(world));
         Assert.That(world.ActionPromptText, Is.EqualTo("Select a tile to drop the item on."));
 
@@ -6588,7 +6371,7 @@ public sealed class StackTabViewModelTests
         world.OpenStackCommand.Execute(null);
 
         ManagementScreenViewModel management = Assert.IsOfType<ManagementScreenViewModel>(gameViewModel.TopScreen);
-        MapStackTabViewModel tab = Assert.IsOfType<MapStackTabViewModel>(management.SelectedTab);
+        MapStackTabViewModel tab = Assert.IsOfType<MapStackTabViewModel>(management.Tab);
 
         tab.DragDrop.BeginDrag(tab.InventoryTransfer.Inventory.Items[0].GroupReference);
 
@@ -6613,6 +6396,7 @@ public sealed class StackTabViewModelTests
 
         tab.DropBagCommand.Execute(null);
 
+        Assert.That(gameViewModel.TopScreen, Is.SameAs(world));
         Assert.That(gameViewModel.TopScreen, Is.SameAs(world));
         Assert.That(world.ActionPromptText, Is.EqualTo("Select a tile to drop the items on."));
 
@@ -6692,7 +6476,7 @@ public sealed class StackTabViewModelTests
         world.OpenStackCommand.Execute(null);
 
         ManagementScreenViewModel management = Assert.IsOfType<ManagementScreenViewModel>(gameViewModel.TopScreen);
-        MapStackTabViewModel tab = Assert.IsOfType<MapStackTabViewModel>(management.SelectedTab);
+        MapStackTabViewModel tab = Assert.IsOfType<MapStackTabViewModel>(management.Tab);
 
         tab.DragDrop.BeginDrag(tab.InventoryTransfer.Inventory.Items[0].GroupReference);
         await tab.DragDrop.DropAsync(tab.GroundDropZone.DropReference);
@@ -6779,7 +6563,7 @@ public sealed class StackTabViewModelTests
         world.OpenStackCommand.Execute(null);
 
         ManagementScreenViewModel management = Assert.IsOfType<ManagementScreenViewModel>(gameViewModel.TopScreen);
-        MapStackTabViewModel tab = Assert.IsOfType<MapStackTabViewModel>(management.SelectedTab);
+        MapStackTabViewModel tab = Assert.IsOfType<MapStackTabViewModel>(management.Tab);
 
         tab.DragDrop.BeginDrag(tab.InventoryTransfer.Inventory.Items[1].Reference);
         await tab.DragDrop.DropAsync(tab.GroundDropZone.DropReference);
@@ -6876,7 +6660,7 @@ public sealed class StackTabViewModelTests
         world.OpenStackCommand.Execute(null);
 
         ManagementScreenViewModel management = Assert.IsOfType<ManagementScreenViewModel>(gameViewModel.TopScreen);
-        MapStackTabViewModel tab = Assert.IsOfType<MapStackTabViewModel>(management.SelectedTab);
+        MapStackTabViewModel tab = Assert.IsOfType<MapStackTabViewModel>(management.Tab);
 
         tab.DragDrop.BeginDrag(tab.InventoryTransfer.Inventory.Items[0].Reference);
         await tab.DragDrop.DropAsync(tab.GroundDropZone.DropReference);
@@ -6962,10 +6746,10 @@ public sealed class StackTabViewModelTests
         gameViewModel.ShowScreen(world);
         world.CompleteGameStart();
 
-        ManagementScreenViewModel management = new(gameModel, gameViewModel, ScreenMusic.Keep, null, owner => [new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id)]);
+        ManagementScreenViewModel management = new(gameModel, gameViewModel, ManagementScreenType.Stack, ScreenMusic.Keep, null, owner => new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id));
         gameViewModel.OpenScreen(management);
 
-        MapStackTabViewModel tab = Assert.IsOfType<MapStackTabViewModel>(management.Tabs[0]);
+        MapStackTabViewModel tab = Assert.IsOfType<MapStackTabViewModel>(management.Tab);
 
         Assert.That(tab.IsBagVisible, Is.False);
         Assert.That(tab.DropBagCommand.CanExecute(null), Is.False);

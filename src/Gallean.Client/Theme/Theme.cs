@@ -1055,6 +1055,7 @@ internal static class Theme
         public static Color GreenBackgroundColor { get; } = Color.FromRgb(70, 90, 73);
         public static Color SandBackgroundColor { get; } = Color.FromRgb(106, 101, 75);
         public static Color OliveBackgroundColor { get; } = Color.FromRgb(95, 95, 74);
+        public static Color PurpleBackgroundColor { get; } = Color.FromRgb(83, 57, 110);
         public static Color BlueIconColor { get; } = Color.FromRgb(188, 220, 226);
         public static Color RedIconColor { get; } = Color.FromRgb(221, 202, 189);
         public static Color HighlightedIconColor { get; } = Color.FromRgb(255, 240, 206);

@@ -47,6 +47,13 @@ internal sealed partial class WorldScreenViewModel
             return Empty.Value;
         }
 
+        Empty IWorldEventActionVisitor<Empty>.Visit(WorldEventAction.SiteEnter action)
+        {
+            parent.OnActionSiteEnter(action);
+
+            return Empty.Value;
+        }
+
         Empty IWorldEventActionVisitor<Empty>.Visit(WorldEventAction.Animation action)
         {
             ActiveAnimation = action.State;
@@ -130,8 +137,7 @@ internal sealed partial class WorldScreenViewModel
                 WorldEventAction.ThiefActionMineResult mine => ThiefActionResultScreenViewModel.CreateMineResult(mine.Type, mine.ActionName, mine.IsSuccess, parent.GameModel.ModId),
                 WorldEventAction.ThiefActionTheirResult their => ThiefActionResultScreenViewModel.CreateTheirResult(their.Type, their.ActionName, their.Target, their.IsSuccess, their.TheirLordName, parent.GameModel.ModId),
                 WorldEventAction.SpyDiscoveryMine mine => ThiefActionResultScreenViewModel.CreateMineSpyDiscovery(mine.ActionName, mine.TheirLordName, mine.TheirRaceName, parent.GameModel.ModId),
-                WorldEventAction.SpyDiscoveryTheir their => ThiefActionResultScreenViewModel.CreateTheirSpyDiscovery(their.ActionName, their.TheirLordName, their.TheirRaceName, parent.GameModel.ModId),
-                WorldEventAction.SiteEnter site => ManagementScreenViewModel.CreateForSite(parent.GameModel, parent.Game, site.StackId)
+                WorldEventAction.SpyDiscoveryTheir their => ThiefActionResultScreenViewModel.CreateTheirSpyDiscovery(their.ActionName, their.TheirLordName, their.TheirRaceName, parent.GameModel.ModId)
             };
         }
     }

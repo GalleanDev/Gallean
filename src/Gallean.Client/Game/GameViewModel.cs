@@ -167,6 +167,11 @@ internal sealed partial class GameViewModel : ObservableObject, IDisposable
         screens.Close(screen);
     }
 
+    public void ReplaceScreen(AbstractScreenViewModel screen, AbstractScreenViewModel replacement)
+    {
+        screens.Replace(screen, replacement);
+    }
+
     public void ShowDetails(object content)
     {
         HideDetails();

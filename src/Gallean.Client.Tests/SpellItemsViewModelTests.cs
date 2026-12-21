@@ -125,7 +125,7 @@ public sealed class SpellItemsViewModelTests
         world.OpenStackCommand.Execute(null);
 
         ManagementScreenViewModel management = Assert.IsOfType<ManagementScreenViewModel>(gameViewModel.TopScreen);
-        MapStackTabViewModel tab = Assert.IsOfType<MapStackTabViewModel>(management.SelectedTab);
+        MapStackTabViewModel tab = Assert.IsOfType<MapStackTabViewModel>(management.Tab);
 
         Assert.That(tab.OpenSpellItemsCommand.CanExecute(null), Is.True);
 
@@ -154,6 +154,7 @@ public sealed class SpellItemsViewModelTests
                     (soldier with { Hitpoints = 35 }, GridPosition.FrontCenter)
                 ])
         }));
+        Assert.That(gameViewModel.TopScreen, Is.SameAs(world));
         Assert.That(gameViewModel.TopScreen, Is.SameAs(world));
     }
 

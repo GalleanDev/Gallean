@@ -38,6 +38,8 @@ internal sealed partial class ExchangeTabViewModel
 
     public ManagementScreenViewModel Screen { get; }
 
+    public override bool FillsWindow => true;
+
     public override string TabHeader
     {
         get

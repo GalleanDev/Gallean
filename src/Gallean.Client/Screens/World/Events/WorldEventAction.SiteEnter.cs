@@ -8,5 +8,11 @@ internal closed partial record WorldEventAction
         ImmutableArray<AssetSoundKey> Sounds,
         WorldPosition? FocusPosition,
         WorldStackId StackId,
-        WorldSiteId SiteId) : Screen(Sounds, FocusPosition);
+        WorldSiteId SiteId) : WorldEventAction(Sounds)
+    {
+        public override TResult Accept<TResult>(IWorldEventActionVisitor<TResult> visitor)
+        {
+            return visitor.Visit(this);
+        }
+    }
 }

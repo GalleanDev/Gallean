@@ -128,9 +128,9 @@ public sealed class MageTabViewModelTests
     {
         GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
-        ManagementScreenViewModel management = new(gameModel, gameViewModel, ScreenMusic.Keep, null, owner => [new MageTabViewModel(gameModel, gameViewModel, owner, siteId, stackId)]);
+        ManagementScreenViewModel management = new(gameModel, gameViewModel, ManagementScreenType.Site, ScreenMusic.Keep, null, owner => new MageTabViewModel(gameModel, gameViewModel, owner, siteId, stackId));
 
-        return Assert.IsOfType<MageTabViewModel>(management.Tabs[0]);
+        return Assert.IsOfType<MageTabViewModel>(management.Tab);
     }
 
     [Test]
