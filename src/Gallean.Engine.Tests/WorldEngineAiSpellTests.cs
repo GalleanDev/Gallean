@@ -2266,4 +2266,131 @@ public sealed class WorldEngineAiSpellTests
             }
         }));
     }
+
+    [Test]
+    public void ResearchMageKnownSpellLimitTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(1, 1);
+
+        WorldSpellDefinition known1 = Spell("known1", level: 1, new WorldHealSpellEffect(50));
+        WorldSpellDefinition known2 = Spell("known2", level: 1, new WorldHealSpellEffect(50));
+        WorldSpellDefinition known3 = Spell("known3", level: 1, new WorldHealSpellEffect(50));
+        WorldSpellDefinition known4 = Spell("known4", level: 1, new WorldHealSpellEffect(50));
+        WorldSpellDefinition known5 = Spell("known5", level: 1, new WorldHealSpellEffect(50));
+        WorldSpellDefinition known6 = Spell("known6", level: 1, new WorldHealSpellEffect(50));
+        WorldSpellDefinition known7 = Spell("known7", level: 1, new WorldHealSpellEffect(50));
+        WorldSpellDefinition known8 = Spell("known8", level: 1, new WorldHealSpellEffect(50));
+        WorldSpellDefinition known9 = Spell("known9", level: 1, new WorldHealSpellEffect(50));
+        WorldSpellDefinition known10 = Spell("known10", level: 1, new WorldHealSpellEffect(50));
+        WorldSpellDefinition known11 = Spell("known11", level: 1, new WorldHealSpellEffect(50));
+        WorldSpellDefinition known12 = Spell("known12", level: 1, new WorldHealSpellEffect(50));
+        WorldSpellDefinition attack = Spell("attack", level: 1, new WorldAttackSpellEffect(UnitAttackSource.Fire, 40));
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map) with
+        {
+            IsAi = true,
+            Resources = new WorldResourceSet(500, 0, 0, 0, 0, 0),
+            Buildings = new WorldPlayerBuildings([MageGuild().Id], [MageGuild().Id]),
+            Spellbook = new WorldPlayerSpellbook([attack.Id], [known1.Id, known2.Id, known3.Id, known4.Id, known5.Id, known6.Id, known7.Id, known8.Id, known9.Id, known10.Id, known11.Id, known12.Id])
+        };
+        WorldPlayer enemy = TestHelpers.SimplePlayer(new WorldPlayerId(2), WorldRace.Human, map);
+
+        (GameSession session, IEngineContext engine) = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithTurnInfo(new WorldTurnInfo(5, player.Id))
+            .WithDefinition(MageGuild())
+            .WithDefinition(known1)
+            .WithDefinition(known2)
+            .WithDefinition(known3)
+            .WithDefinition(known4)
+            .WithDefinition(known5)
+            .WithDefinition(known6)
+            .WithDefinition(known7)
+            .WithDefinition(known8)
+            .WithDefinition(known9)
+            .WithDefinition(known10)
+            .WithDefinition(known11)
+            .WithDefinition(known12)
+            .WithDefinition(attack)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Mage))
+            .WithPlayer(player)
+            .WithDefinition(TestHelpers.SimpleLord(enemy.LordId, enemy.Race, LordCategory.Warrior))
+            .WithPlayer(enemy)
+            .WithResearchableSpell(new WorldSpellResearchCost(WorldRace.Undead, attack.Id, new WorldResourceSet(100, 0, 0, 0, 0, 0)))
+            .BuildSession();
+
+        TestWorldAiRunner runner = new(session, engine);
+
+        IReadOnlyList<TestWorldAiRunner.Trace> report = runner.PlayTurn();
+
+        Assert.That(TestWorldAiTraceFormatter.Format(report), Is.EqualTo([
+            "[P3 1000] Research attack"
+        ]));
+        Assert.That(session.World.State.Players[player.Id], Is.EqualTo(player with
+        {
+            Resources = new WorldResourceSet(450, 0, 0, 0, 0, 0),
+            Spellbook = player.Spellbook with { Acquired = [known1.Id, known2.Id, known3.Id, known4.Id, known5.Id, known6.Id, known7.Id, known8.Id, known9.Id, known10.Id, known11.Id, known12.Id, attack.Id] },
+            TurnActions = new WorldPlayerTurnActions { SpellResearched = true }
+        }));
+    }
+
+    [Test]
+    public void ResearchKnownSpellLimitTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(1, 1);
+
+        WorldSpellDefinition known1 = Spell("known1", level: 1, new WorldHealSpellEffect(50));
+        WorldSpellDefinition known2 = Spell("known2", level: 1, new WorldHealSpellEffect(50));
+        WorldSpellDefinition known3 = Spell("known3", level: 1, new WorldHealSpellEffect(50));
+        WorldSpellDefinition known4 = Spell("known4", level: 1, new WorldHealSpellEffect(50));
+        WorldSpellDefinition known5 = Spell("known5", level: 1, new WorldHealSpellEffect(50));
+        WorldSpellDefinition known6 = Spell("known6", level: 1, new WorldHealSpellEffect(50));
+        WorldSpellDefinition known7 = Spell("known7", level: 1, new WorldHealSpellEffect(50));
+        WorldSpellDefinition known8 = Spell("known8", level: 1, new WorldHealSpellEffect(50));
+        WorldSpellDefinition known9 = Spell("known9", level: 1, new WorldHealSpellEffect(50));
+        WorldSpellDefinition known10 = Spell("known10", level: 1, new WorldHealSpellEffect(50));
+        WorldSpellDefinition known11 = Spell("known11", level: 1, new WorldHealSpellEffect(50));
+        WorldSpellDefinition known12 = Spell("known12", level: 1, new WorldHealSpellEffect(50));
+        WorldSpellDefinition attack = Spell("attack", level: 1, new WorldAttackSpellEffect(UnitAttackSource.Fire, 40));
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map) with
+        {
+            IsAi = true,
+            Resources = new WorldResourceSet(500, 0, 0, 0, 0, 0),
+            Buildings = new WorldPlayerBuildings([MageGuild().Id], [MageGuild().Id]),
+            Spellbook = new WorldPlayerSpellbook([attack.Id], [known1.Id, known2.Id, known3.Id, known4.Id, known5.Id, known6.Id, known7.Id, known8.Id, known9.Id, known10.Id, known11.Id, known12.Id])
+        };
+        WorldPlayer enemy = TestHelpers.SimplePlayer(new WorldPlayerId(2), WorldRace.Human, map);
+
+        (GameSession session, IEngineContext engine) = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithTurnInfo(new WorldTurnInfo(5, player.Id))
+            .WithDefinition(MageGuild())
+            .WithDefinition(known1)
+            .WithDefinition(known2)
+            .WithDefinition(known3)
+            .WithDefinition(known4)
+            .WithDefinition(known5)
+            .WithDefinition(known6)
+            .WithDefinition(known7)
+            .WithDefinition(known8)
+            .WithDefinition(known9)
+            .WithDefinition(known10)
+            .WithDefinition(known11)
+            .WithDefinition(known12)
+            .WithDefinition(attack)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithDefinition(TestHelpers.SimpleLord(enemy.LordId, enemy.Race, LordCategory.Warrior))
+            .WithPlayer(enemy)
+            .WithResearchableSpell(new WorldSpellResearchCost(WorldRace.Undead, attack.Id, new WorldResourceSet(100, 0, 0, 0, 0, 0)))
+            .BuildSession();
+
+        TestWorldAiRunner runner = new(session, engine);
+
+        IReadOnlyList<TestWorldAiRunner.Trace> report = runner.PlayTurn();
+
+        Assert.That(TestWorldAiTraceFormatter.Format(report), Is.EqualTo(Array.Empty<string>()));
+        Assert.That(session.World.State.Players[player.Id], Is.EqualTo(player));
+    }
 }

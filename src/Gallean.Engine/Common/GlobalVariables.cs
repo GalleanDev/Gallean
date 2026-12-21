@@ -38,6 +38,8 @@ public sealed record GlobalVariables
     internal int AiObjectiveTurnHard { get; init; } = 40;
     internal int AiObjectiveTurnVeryHard { get; init; } = 30;
     internal int AiRandomCastChance { get; init; } = 1;
+    internal int AiResearchMaxKnownSpells { get; init; } = 12;
+    internal int AiResearchMaxKnownSpellsMage { get; init; } = 15;
     internal int AiStackDefendRange { get; init; } = 5;
     internal int AiStackGuardRange { get; init; } = 5;
     internal int AiSummonCastLimit { get; init; } = 1;

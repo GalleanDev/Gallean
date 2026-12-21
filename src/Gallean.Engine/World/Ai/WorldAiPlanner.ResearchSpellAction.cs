@@ -8,7 +8,6 @@ internal sealed partial class WorldAiPlanner
     {
         private const int ResearchTurnInterval = 5;
         private const int MaxResearchLevel = 4;
-        private const int MaxKnownSpells = 12;
 
         private static readonly WorldAiSpellEffectType[] ResearchTypes =
         [
@@ -28,8 +27,16 @@ internal sealed partial class WorldAiPlanner
             }
 
             WorldPlayer player = state.Players[playerId];
+            LordDefinition lord = Context.Engine.Definitions.GetLord(player.LordId);
 
-            if (player.Spellbook.Acquired.Count >= MaxKnownSpells)
+            int maxKnownSpells = lord.Category switch
+            {
+                LordCategory.Warrior => Context.Engine.Globals.AiResearchMaxKnownSpells,
+                LordCategory.Mage => Context.Engine.Globals.AiResearchMaxKnownSpellsMage,
+                LordCategory.Guildmaster => Context.Engine.Globals.AiResearchMaxKnownSpells
+            };
+
+            if (player.Spellbook.Acquired.Count >= maxKnownSpells)
             {
                 return null;
             }
