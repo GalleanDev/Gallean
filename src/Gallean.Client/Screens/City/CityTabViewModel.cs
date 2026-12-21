@@ -43,7 +43,6 @@ internal sealed partial class CityTabViewModel
         RefreshView();
 
         RegisterSnapshotGatedCommands(
-            AutoFitCommand,
             ExitStackCommand,
             UpgradeCommand,
             TransferAllCommand);
@@ -346,22 +345,6 @@ internal sealed partial class CityTabViewModel
         {
             return false;
         }
-    }
-
-    [RelayCommand(CanExecute = nameof(CanAutoFit))]
-    private async Task AutoFitAsync()
-    {
-        if (visitingStack is not null)
-        {
-            WorldAutoFitStackCommand command = new(visitingStack.Id);
-
-            await TryDispatchWorldActionAsync(command);
-        }
-    }
-
-    private bool CanAutoFit()
-    {
-        return visitingStack is not null;
     }
 
     [RelayCommand(CanExecute = nameof(CanExitStack))]

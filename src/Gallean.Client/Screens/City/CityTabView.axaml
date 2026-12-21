@@ -288,14 +288,6 @@
                 </ToolTip.Tip>
                 <local:IconVisual Moniker="Locked" />
               </Button>
-              <Button Classes="iron-socket" Background="{StaticResource IronSocketNeutralBackgroundBrush}" Command="{Binding AutoFitCommand}">
-                <ToolTip.Tip>
-                  <ToolTip Classes="action-caption">
-                    <local:OutlinedTextBlock Classes="action-caption" Text="{local:Text 'Auto-fit party'}" />
-                  </ToolTip>
-                </ToolTip.Tip>
-                <local:IconVisual Moniker="Transform" />
-              </Button>
               <Button Classes="iron-socket" Background="{StaticResource IronSocketPurpleBackgroundBrush}" Command="{Binding ExitStackCommand}">
                 <ToolTip.Tip>
                   <ToolTip Classes="action-caption">
