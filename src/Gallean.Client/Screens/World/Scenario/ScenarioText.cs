@@ -2,6 +2,7 @@ using System.Collections.Immutable;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Documents;
+using Avalonia.LogicalTree;
 
 namespace Gallean.Client;
 
@@ -16,6 +17,26 @@ internal sealed partial class ScenarioText : AvaloniaObject
     public static partial ImmutableArray<ScenarioTextSpan> GetSpans(TextBlock element);
 
     private static void OnSpansChanged(TextBlock textBlock, AvaloniaPropertyChangedEventArgs e)
+    {
+        textBlock.AttachedToLogicalTree -= OnAttachedToLogicalTree;
+
+        if (!GetSpans(textBlock).IsDefault)
+        {
+            textBlock.AttachedToLogicalTree += OnAttachedToLogicalTree;
+        }
+
+        UpdateInlines(textBlock);
+    }
+
+    private static void OnAttachedToLogicalTree(object? sender, LogicalTreeAttachmentEventArgs e)
+    {
+        if (sender is TextBlock textBlock)
+        {
+            UpdateInlines(textBlock);
+        }
+    }
+
+    private static void UpdateInlines(TextBlock textBlock)
     {
         ImmutableArray<ScenarioTextSpan> spans = GetSpans(textBlock);
 

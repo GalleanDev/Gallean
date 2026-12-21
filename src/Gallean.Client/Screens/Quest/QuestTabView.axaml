@@ -2,7 +2,8 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:local="clr-namespace:Gallean.Client"
              x:Class="Gallean.Client.QuestTabView"
-             x:DataType="local:QuestTabViewModel">
+             x:DataType="local:QuestTabViewModel"
+             ClipToBounds="False">
 
   <UserControl.KeyBindings>
     <KeyBinding Gesture="U" Command="{Binding Screen.CloseCommand}" />
@@ -16,7 +17,10 @@
     <Style Selector="Grid.history-header > Rectangle">
       <Setter Property="Height" Value="1" />
       <Setter Property="VerticalAlignment" Value="Center" />
-      <Setter Property="Fill" Value="{StaticResource ModalRuleGradientBrush}" />
+      <Setter Property="Fill" Value="{StaticResource ParchmentRuleGradientBrush}" />
+    </Style>
+    <Style Selector="Grid.history-header > Rectangle:nth-child(1)">
+      <Setter Property="RenderTransform" Value="scaleX(-1)" />
     </Style>
     <Style Selector="Grid.history-header > TextBlock">
       <Setter Property="Margin" Value="16,0" />
@@ -26,13 +30,20 @@
     <Style Selector="local|SpriteVisual.event-portrait">
       <Setter Property="Width" Value="186" />
       <Setter Property="Height" Value="240" />
-      <Setter Property="VerticalAlignment" Value="Top" />
       <Setter Property="Stretch" Value="Uniform" />
+    </Style>
+
+    <Style Selector="Grid.dialog-line > Decorator">
+      <Setter Property="Margin" Value="6,6,12,14" />
+      <Setter Property="VerticalAlignment" Value="Top" />
+    </Style>
+    <Style Selector="Grid.dialog-line.right > Decorator">
+      <Setter Property="Margin" Value="12,6,6,14" />
     </Style>
 
     <Style Selector="Panel.dialog-bubble">
       <Setter Property="MaxWidth" Value="640" />
-      <Setter Property="Margin" Value="0,26,0,0" />
+      <Setter Property="Margin" Value="0,32,0,0" />
       <Setter Property="HorizontalAlignment" Value="Left" />
       <Setter Property="VerticalAlignment" Value="Top" />
     </Style>
@@ -44,152 +55,181 @@
       <Setter Property="HorizontalAlignment" Value="Center" />
     </Style>
 
+    <Style Selector="Border.dialog-tail">
+      <Setter Property="CornerRadius" Value="0,4,4,0" />
+      <Setter Property="ClipToBounds" Value="True" />
+    </Style>
+    <Style Selector="Border.dialog-tail Path">
+      <Setter Property="Canvas.Top" Value="18" />
+      <Setter Property="Data" Value="M 12.5,-2000 L 12.5,0 L 0.5,11 L 12.5,22 L 12.5,2000 L 4000,2000 L 4000,-2000 Z" />
+      <Setter Property="Fill" Value="{StaticResource ParchmentStripeBrush}" />
+      <Setter Property="Stroke" Value="{StaticResource ParchmentRuleBrush}" />
+      <Setter Property="StrokeThickness" Value="1" />
+      <Setter Property="StrokeJoin" Value="Round" />
+    </Style>
+    <Style Selector="Grid.dialog-line.right Border.dialog-tail">
+      <Setter Property="RenderTransform" Value="scaleX(-1)" />
+    </Style>
+    <Style Selector="Grid.dialog-line.narration Border.dialog-tail">
+      <Setter Property="IsVisible" Value="False" />
+    </Style>
+
     <Style Selector="Border.dialog-card">
       <Setter Property="Margin" Value="12,0,0,0" />
-      <Setter Property="Padding" Value="16,10" />
-      <Setter Property="Background" Value="{StaticResource CardBackgroundBrush}" />
-      <Setter Property="BorderBrush" Value="{StaticResource CardBorderBrush}" />
-      <Setter Property="BorderThickness" Value="1" />
-      <Setter Property="CornerRadius" Value="{StaticResource RadiusMd}" />
+      <Setter Property="Padding" Value="17,10,16,10" />
+      <Setter Property="BorderBrush" Value="{StaticResource ParchmentRuleBrush}" />
+      <Setter Property="BorderThickness" Value="0,1,1,1" />
+      <Setter Property="CornerRadius" Value="0,4,4,0" />
     </Style>
     <Style Selector="Grid.dialog-line.right Border.dialog-card">
       <Setter Property="Margin" Value="0,0,12,0" />
+      <Setter Property="Padding" Value="16,10,17,10" />
+      <Setter Property="BorderThickness" Value="1,1,0,1" />
+      <Setter Property="CornerRadius" Value="4,0,0,4" />
     </Style>
     <Style Selector="Border.dialog-card.briefing">
       <Setter Property="MaxWidth" Value="640" />
       <Setter Property="Margin" Value="0,4,0,8" />
       <Setter Property="Padding" Value="24,16" />
       <Setter Property="HorizontalAlignment" Value="Center" />
+      <Setter Property="Background" Value="{StaticResource ParchmentStripeBrush}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="{StaticResource RadiusMd}" />
     </Style>
     <Style Selector="Grid.dialog-line.narration Border.dialog-card">
       <Setter Property="Margin" Value="0" />
       <Setter Property="Padding" Value="24,6" />
-      <Setter Property="Background" Value="Transparent" />
       <Setter Property="BorderThickness" Value="0" />
-    </Style>
-
-    <Style Selector="Path.dialog-tail">
-      <Setter Property="Margin" Value="0,18,0,0" />
-      <Setter Property="HorizontalAlignment" Value="Left" />
-      <Setter Property="VerticalAlignment" Value="Top" />
-      <Setter Property="Data" Value="M 13,0 L 0,11 L 13,22" />
-      <Setter Property="Fill" Value="{StaticResource CardBackgroundBrush}" />
-      <Setter Property="Stroke" Value="{StaticResource CardBorderBrush}" />
-      <Setter Property="StrokeThickness" Value="1" />
-      <Setter Property="StrokeJoin" Value="Round" />
-    </Style>
-    <Style Selector="Grid.dialog-line.right Path.dialog-tail">
-      <Setter Property="HorizontalAlignment" Value="Right" />
-      <Setter Property="RenderTransform" Value="scaleX(-1)" />
-    </Style>
-    <Style Selector="Grid.dialog-line.narration Path.dialog-tail">
-      <Setter Property="IsVisible" Value="False" />
     </Style>
 
     <Style Selector="TextBlock.dialog-speaker">
       <Setter Property="Margin" Value="0,0,0,4" />
-      <Setter Property="Foreground" Value="{StaticResource ScenarioDialogSpeakerBrush}" />
+      <Setter Property="Foreground" Value="{StaticResource ParchmentPrimaryStatBrush}" />
+      <Setter Property="FontSize" Value="{StaticResource FontSizeMd}" />
+      <Setter Property="FontWeight" Value="Bold" />
     </Style>
 
     <Style Selector="TextBlock.dialog-emote">
       <Setter Property="Margin" Value="0,2,0,6" />
       <Setter Property="FontStyle" Value="Italic" />
-      <Setter Property="Foreground" Value="{StaticResource ScenarioDialogHistoryTextBrush}" />
+      <Setter Property="Foreground" Value="{StaticResource ParchmentMutedInkBrush}" />
     </Style>
     <Style Selector="Grid.dialog-line.narration TextBlock.dialog-emote">
       <Setter Property="TextAlignment" Value="Center" />
     </Style>
 
-    <Style Selector="TextBlock.dialog-text">
-      <Setter Property="Foreground" Value="{StaticResource PrimaryTextBrush}" />
-    </Style>
     <Style Selector="Grid.dialog-line.narration TextBlock.dialog-text">
-      <Setter Property="Foreground" Value="{StaticResource ScenarioDialogHistoryTextBrush}" />
+      <Setter Property="Foreground" Value="{StaticResource ParchmentMutedInkBrush}" />
       <Setter Property="TextAlignment" Value="Center" />
     </Style>
   </UserControl.Styles>
 
-  <ScrollViewer x:Name="HistoryScroll"
-                Margin="18"
-                Background="Transparent"
-                HorizontalScrollBarVisibility="Disabled"
-                VerticalScrollBarVisibility="Auto"
-                ScrollChanged="OnHistoryScrollChanged">
-    <StackPanel Spacing="12" Margin="10,2">
+  <local:ModalPanel Margin="0,28,0,0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+    <local:ModalPanel.Footer>
+      <Button Content="{local:Text 'Close'}"
+              Classes="pill"
+              MinWidth="160"
+              HorizontalAlignment="Right"
+              Command="{Binding Screen.CloseCommand}" />
+    </local:ModalPanel.Footer>
 
-      <StackPanel Spacing="4" IsVisible="{Binding HasBriefing}">
-        <Grid Classes="history-header" ColumnDefinitions="*,Auto,*">
-          <Rectangle Grid.Column="0" />
-          <TextBlock Grid.Column="1" Text="{local:Text 'Briefing'}" Classes="label" />
-          <Rectangle Grid.Column="2" />
-        </Grid>
-        <Border Classes="dialog-card briefing">
-          <TextBlock local:ScenarioText.Spans="{Binding Briefing}" Classes="prose dialog-text" />
-        </Border>
-      </StackPanel>
+    <DockPanel>
+      <local:OutlinedTextBlock DockPanel.Dock="Top"
+                               Text="{Binding TabHeader}"
+                               Classes="h3"
+                               Margin="0,4,0,16"
+                               HorizontalAlignment="Center" />
 
-      <ItemsControl ItemsSource="{Binding Dialogs}">
-        <local:Blankslate.Content>
-          <TextBlock Text="{local:Text 'Nothing has been said yet.'}"
-                     Classes="caption"
-                     Foreground="{StaticResource SecondaryTextBrush}"
-                     HorizontalAlignment="Center"
-                     Margin="0,12"
-                     IsVisible="{Binding !HasBriefing}" />
-        </local:Blankslate.Content>
-        <ItemsControl.ItemsPanel>
-          <ItemsPanelTemplate>
-            <StackPanel Spacing="12" />
-          </ItemsPanelTemplate>
-        </ItemsControl.ItemsPanel>
-        <ItemsControl.ItemTemplate>
-          <DataTemplate x:DataType="local:QuestDialogViewModel">
-            <StackPanel Spacing="4">
-              <Grid Classes="history-header" ColumnDefinitions="*,Auto,*">
-                <Rectangle Grid.Column="0" />
-                <TextBlock Grid.Column="1" Text="{Binding TurnText}" Classes="label" />
-                <Rectangle Grid.Column="2" />
-              </Grid>
-              <ItemsControl ItemsSource="{Binding Messages}">
-                <ItemsControl.ItemsPanel>
-                  <ItemsPanelTemplate>
-                    <StackPanel Spacing="2" />
-                  </ItemsPanelTemplate>
-                </ItemsControl.ItemsPanel>
-                <ItemsControl.ItemTemplate>
-                  <DataTemplate x:DataType="local:QuestMessageViewModel">
-                    <Grid Classes="dialog-line"
-                          Classes.right="{Binding HasRightPortrait}"
-                          Classes.narration="{Binding IsNarration}"
-                          local:PortraitScope.IsFacingLeft="{Binding HasRightPortrait}"
-                          ColumnDefinitions="Auto,*,Auto">
-                      <local:SpriteVisual Grid.Column="0" Classes="event-portrait portrait" SpriteKey="{Binding Message.PortraitKey}" Margin="0,0,12,0" IsVisible="{Binding HasLeftPortrait}" />
-                      <Panel Grid.Column="1" Classes="dialog-bubble">
-                        <Border Classes="dialog-card">
-                          <StackPanel>
-                            <TextBlock Classes="caption dialog-speaker"
-                                       Text="{Binding Message.PortraitName}"
-                                       IsVisible="{Binding HasSpeaker}" />
-                            <TextBlock Classes="prose dialog-emote"
-                                       Text="{Binding Message.Emote}"
-                                       IsVisible="{Binding Message.Emote, Converter={x:Static ObjectConverters.IsNotNull}}" />
-                            <TextBlock Classes="prose dialog-text"
-                                       local:ScenarioText.Spans="{Binding Message.Spans}" />
-                          </StackPanel>
-                        </Border>
-                        <Path Classes="dialog-tail" />
-                      </Panel>
-                      <local:SpriteVisual Grid.Column="2" Classes="event-portrait portrait" SpriteKey="{Binding Message.PortraitKey}" Margin="12,0,0,0" IsVisible="{Binding HasRightPortrait}" />
-                    </Grid>
-                  </DataTemplate>
-                </ItemsControl.ItemTemplate>
-              </ItemsControl>
-            </StackPanel>
-          </DataTemplate>
-        </ItemsControl.ItemTemplate>
-      </ItemsControl>
+      <ScrollViewer x:Name="HistoryScroll"
+                    Background="Transparent"
+                    HorizontalScrollBarVisibility="Disabled"
+                    VerticalScrollBarVisibility="Auto"
+                    ScrollChanged="OnHistoryScrollChanged">
+        <StackPanel Spacing="12" Margin="0,0,12,0">
 
-    </StackPanel>
-  </ScrollViewer>
+          <StackPanel Spacing="4" IsVisible="{Binding HasBriefing}">
+            <Grid Classes="history-header" ColumnDefinitions="*,Auto,*">
+              <Rectangle Grid.Column="0" />
+              <TextBlock Grid.Column="1" Text="{local:Text 'Briefing'}" Classes="label" />
+              <Rectangle Grid.Column="2" />
+            </Grid>
+            <Border Classes="dialog-card briefing">
+              <TextBlock local:ScenarioText.Spans="{Binding Briefing}" Classes="prose" />
+            </Border>
+          </StackPanel>
+
+          <ItemsControl ItemsSource="{Binding Dialogs}">
+            <local:Blankslate.Content>
+              <TextBlock Text="{local:Text 'Nothing has been said yet.'}"
+                         Classes="caption"
+                         Foreground="{StaticResource ParchmentMutedInkBrush}"
+                         HorizontalAlignment="Center"
+                         Margin="0,12"
+                         IsVisible="{Binding !HasBriefing}" />
+            </local:Blankslate.Content>
+            <ItemsControl.ItemsPanel>
+              <ItemsPanelTemplate>
+                <StackPanel Spacing="12" />
+              </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="local:QuestDialogViewModel">
+                <StackPanel Spacing="4">
+                  <Grid Classes="history-header" ColumnDefinitions="*,Auto,*">
+                    <Rectangle Grid.Column="0" />
+                    <TextBlock Grid.Column="1" Text="{Binding TurnText}" Classes="label" />
+                    <Rectangle Grid.Column="2" />
+                  </Grid>
+                  <ItemsControl ItemsSource="{Binding Messages}">
+                    <ItemsControl.ItemsPanel>
+                      <ItemsPanelTemplate>
+                        <StackPanel Spacing="2" />
+                      </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                      <DataTemplate x:DataType="local:QuestMessageViewModel">
+                        <Grid Classes="dialog-line"
+                              Classes.right="{Binding HasRightPortrait}"
+                              Classes.narration="{Binding IsNarration}"
+                              local:PortraitScope.IsFacingLeft="{Binding HasRightPortrait}"
+                              ColumnDefinitions="Auto,*,Auto">
+                          <Decorator Grid.Column="0" Classes="details-portrait" IsVisible="{Binding HasLeftPortrait}">
+                            <local:SpriteVisual Classes="event-portrait portrait" SpriteKey="{Binding Message.PortraitKey}" />
+                          </Decorator>
+                          <Panel Grid.Column="1" Classes="dialog-bubble">
+                            <Border Classes="dialog-tail">
+                              <Canvas>
+                                <Path />
+                              </Canvas>
+                            </Border>
+                            <Border Classes="dialog-card">
+                              <StackPanel>
+                                <TextBlock Classes="caption dialog-speaker"
+                                           Text="{Binding Message.PortraitName}"
+                                           IsVisible="{Binding HasSpeaker}" />
+                                <TextBlock Classes="prose dialog-emote"
+                                           Text="{Binding Message.Emote}"
+                                           IsVisible="{Binding Message.Emote, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                                <TextBlock Classes="prose dialog-text"
+                                           local:ScenarioText.Spans="{Binding Message.Spans}" />
+                              </StackPanel>
+                            </Border>
+                          </Panel>
+                          <Decorator Grid.Column="2" Classes="details-portrait" IsVisible="{Binding HasRightPortrait}">
+                            <local:SpriteVisual Classes="event-portrait portrait" SpriteKey="{Binding Message.PortraitKey}" />
+                          </Decorator>
+                        </Grid>
+                      </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                  </ItemsControl>
+                </StackPanel>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+
+        </StackPanel>
+      </ScrollViewer>
+    </DockPanel>
+  </local:ModalPanel>
 
 </UserControl>
