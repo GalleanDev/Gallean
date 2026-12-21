@@ -8,6 +8,7 @@
     <KeyBinding Gesture="H" Command="{Binding HealCommand}" />
     <KeyBinding Gesture="R" Command="{Binding ResurrectCommand}" />
     <KeyBinding Gesture="Delete" Command="{Binding DismissCommand}" />
+    <KeyBinding Gesture="Y" Command="{Binding ExitStackCommand}" />
     <KeyBinding Gesture="C" Command="{Binding Screen.CloseCommand}" />
   </UserControl.KeyBindings>
 
@@ -304,14 +305,21 @@
                 </ToolTip.Tip>
                 <local:IconVisual Moniker="Locked" />
               </Button>
-              <Button Classes="iron-socket" Background="{StaticResource IronSocketPurpleBackgroundBrush}" Command="{Binding ExitStackCommand}">
-                <ToolTip.Tip>
-                  <ToolTip Classes="action-caption">
-                    <local:OutlinedTextBlock Classes="action-caption" Text="{local:Text 'Exit city'}" />
-                  </ToolTip>
-                </ToolTip.Tip>
-                <local:IconVisual Moniker="Exit" />
-              </Button>
+              <local:HotkeyHint Text="{local:Text 'Y'}">
+                <Button Classes="iron-socket" Background="{StaticResource IronSocketPurpleBackgroundBrush}" Command="{Binding ExitStackCommand}">
+                  <ToolTip.Tip>
+                    <ToolTip Classes="action-caption">
+                      <StackPanel Orientation="Horizontal" Spacing="8">
+                        <local:OutlinedTextBlock Classes="action-caption" Text="{local:Text 'Exit city'}" />
+                        <Border Classes="keycap">
+                          <TextBlock Text="{local:Text 'Y'}" />
+                        </Border>
+                      </StackPanel>
+                    </ToolTip>
+                  </ToolTip.Tip>
+                  <local:IconVisual Moniker="Exit" />
+                </Button>
+              </local:HotkeyHint>
             </StackPanel>
           </Panel>
         </Grid>
