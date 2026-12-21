@@ -67,7 +67,7 @@
                     <local:IconVisual Moniker="Leadership" />
                   </StackPanel>
                 </Grid>
-                <Viewbox Grid.Row="1" Classes="unit-grid-container" Margin="0,8,0,20">
+                <Viewbox Grid.Row="1" Classes="unit-grid-container cached" Margin="0,8,0,20">
                   <ItemsControl Classes="unit-grid focus-group"
                                 ItemsSource="{Binding StackGrid.Slots}"
                                 ItemTemplate="{StaticResource UnitGridSlotTemplate}"
@@ -85,7 +85,7 @@
                   </StackPanel>
                   <local:OutlinedTextBlock Grid.Column="1" Text="{Binding OtherStackGridTitle}" Classes="panel-title" HorizontalAlignment="Right" />
                 </Grid>
-                <Viewbox Grid.Row="1" Classes="unit-grid-container" Margin="0,8,0,20">
+                <Viewbox Grid.Row="1" Classes="unit-grid-container cached" Margin="0,8,0,20">
                   <ItemsControl Classes="unit-grid focus-group"
                                 ItemsSource="{Binding OtherStackGrid.Slots}"
                                 ItemTemplate="{StaticResource UnitGridSlotTemplate}"

@@ -12,7 +12,7 @@
           </StackPanel>
         </Grid>
 
-        <Viewbox Grid.Row="1" Classes="unit-grid-container">
+        <Viewbox Grid.Row="1" Classes="unit-grid-container cached">
           <ItemsControl Classes="unit-grid focus-group"
                         ItemsSource="{Binding UnitGrid.Slots}"
                         ItemTemplate="{StaticResource UnitGridSlotTemplate}"

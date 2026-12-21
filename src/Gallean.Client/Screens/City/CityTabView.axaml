@@ -161,13 +161,13 @@
                     </StackPanel>
                   </Grid>
                   <Panel Grid.Row="1" Margin="0,8,0,4">
-                    <Viewbox Classes="unit-grid-container" IsVisible="{Binding HasStack}">
+                    <Viewbox Classes="unit-grid-container cached" IsVisible="{Binding HasStack}">
                       <ItemsControl Classes="unit-grid focus-group"
                                     ItemsSource="{Binding StackGrid.Slots}"
                                     ItemTemplate="{StaticResource UnitGridSlotTemplate}"
                                     ItemContainerTheme="{StaticResource UnitGridSlotContainerTheme}" />
                     </Viewbox>
-                    <Viewbox Classes="unit-grid-container" IsVisible="{Binding !HasStack}">
+                    <Viewbox Classes="unit-grid-container cached" IsVisible="{Binding !HasStack}">
                       <ContentControl Classes="unit-grid" Content="{Binding LeaderBlankslate}" />
                     </Viewbox>
                   </Panel>
@@ -186,7 +186,7 @@
                                              Classes="panel-title"
                                              HorizontalAlignment="Right" />
                   </Grid>
-                  <Viewbox Grid.Row="1" Classes="unit-grid-container" Margin="0,8,0,4">
+                  <Viewbox Grid.Row="1" Classes="unit-grid-container cached" Margin="0,8,0,4">
                     <ItemsControl Classes="unit-grid focus-group"
                                   ItemsSource="{Binding GarrisonGrid.Slots}"
                                   ItemTemplate="{StaticResource UnitGridSlotTemplate}"
