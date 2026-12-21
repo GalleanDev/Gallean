@@ -15,7 +15,8 @@ internal sealed record BattleFluidConfiguration(
     double BodyRamp,
     double PeakRamp,
     double PeakOffset,
-    double Height)
+    double Height,
+    BattleFluidHazeConfiguration? Haze)
 {
     public static BattleFluidConfiguration MakeLava()
     {
@@ -32,7 +33,8 @@ internal sealed record BattleFluidConfiguration(
             BodyRamp: 1.1,
             PeakRamp: 0.7,
             PeakOffset: 0.8,
-            Height: 0);
+            Height: 0,
+            Haze: null);
     }
 
     public static BattleFluidConfiguration MakeVapor()
@@ -50,7 +52,8 @@ internal sealed record BattleFluidConfiguration(
             BodyRamp: 1.1,
             PeakRamp: 0.7,
             PeakOffset: 0.8,
-            Height: 76.0);
+            Height: 76.0,
+            BattleFluidHazeConfiguration.MakeVapor());
     }
 
     public static BattleFluidConfiguration MakeWater()
@@ -68,7 +71,8 @@ internal sealed record BattleFluidConfiguration(
             BodyRamp: 1.1,
             PeakRamp: 0.7,
             PeakOffset: 0.8,
-            Height: 0);
+            Height: 0,
+            Haze: null);
     }
 
     public static BattleFluidConfiguration MakeFog()
@@ -86,7 +90,8 @@ internal sealed record BattleFluidConfiguration(
             BodyRamp: 1.1,
             PeakRamp: 0.7,
             PeakOffset: 0.8,
-            Height: 90.0);
+            Height: 90.0,
+            BattleFluidHazeConfiguration.MakeFog());
     }
 
     public static BattleFluidConfiguration MakeDust()
@@ -104,7 +109,8 @@ internal sealed record BattleFluidConfiguration(
             BodyRamp: 1.1,
             PeakRamp: 0.7,
             PeakOffset: 0.8,
-            Height: 64.0);
+            Height: 64.0,
+            BattleFluidHazeConfiguration.MakeDust());
     }
 
     public static BattleFluidConfiguration MakeMiasma()
@@ -122,6 +128,7 @@ internal sealed record BattleFluidConfiguration(
             BodyRamp: 1.1,
             PeakRamp: 0.7,
             PeakOffset: 0.8,
-            Height: 90.0);
+            Height: 90.0,
+            BattleFluidHazeConfiguration.MakeMiasma());
     }
 }

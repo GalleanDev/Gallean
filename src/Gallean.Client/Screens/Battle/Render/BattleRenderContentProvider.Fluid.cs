@@ -1,3 +1,5 @@
+using Avalonia;
+using Avalonia.Skia;
 using SkiaSharp;
 
 namespace Gallean.Client;
@@ -8,6 +10,9 @@ internal sealed partial class BattleRenderContentProvider
     {
         private const int StillWidth = 288;
         private const int StillHeight = 120;
+        private const int HazeEnvironmentWidth = 96;
+        private const int HazeEnvironmentHeight = 40;
+        private const float HazeEnvironmentBlur = 5.0f;
 
         public static IReadOnlyList<BattleFluidShaderProgram> BuildShaderPrograms(
             AssetSpriteKey.BattleBackground background,
@@ -73,6 +78,70 @@ internal sealed partial class BattleRenderContentProvider
             return surface.Snapshot();
         }
 
+        public static IReadOnlyList<BattleFluidHazeShaderProgram?> BuildHazeShaderPrograms(
+            AssetSpriteKey.BattleBackground background,
+            IReadOnlyList<BattleFluidConfiguration> configurations,
+            IAssetProvider assets)
+        {
+            List<BattleFluidHazeShaderProgram?> programs = [];
+
+            using AssetCache<Sprite>.Lease lease = assets.GetRequiredSprite(background);
+
+            Sprite sprite = lease;
+            AssetSpriteMetadata metadata = sprite.Metadata;
+            SKRect scene = SKRect.Create(metadata.OffsetX, metadata.OffsetY, metadata.Width, metadata.Height);
+            SKImage depth = GetLayer(sprite.Depth, background, AssetSpriteLayerType.Depth);
+            using SKImage environment = BuildHazeEnvironment(sprite.Image);
+            Matrix sceneToGround = BattleRenderLayout.SceneToGroundTransform;
+
+            for (int layer = 0; layer < configurations.Count; layer++)
+            {
+                BattleFluidConfiguration configuration = configurations[layer];
+                BattleFluidHazeConfiguration? haze = configuration.Haze;
+                AssetAnimationKey.BattleBackgroundOverlay overlayKey = new(background.Location, background.Variant, layer) { ModId = background.ModId };
+                using AssetCache<Animation>.Lease? overlay = assets.GetOptionalAnimation(overlayKey);
+
+                if (haze is not null && overlay is not null)
+                {
+                    Animation animation = overlay;
+                    AssetAnimationMetadata overlayMetadata = animation.Metadata;
+                    SKRect overlayScene = SKRect.Create(overlayMetadata.OffsetX, overlayMetadata.OffsetY, overlayMetadata.Width, overlayMetadata.Height);
+                    using SKImage envelope = BuildHazeEnvelope(animation, haze.Reach);
+
+                    BattleFluidHazeShaderProgram program = new();
+
+                    using BattleFluidHazeShaderProgram.Editor editor = program.Edit();
+
+                    editor.SetEnvelope(BuildSceneShader(envelope, overlayScene, SKShaderTileMode.Clamp, SKShaderTileMode.Clamp));
+                    editor.SetHeightField(BuildSceneShader(depth, scene, SKShaderTileMode.Clamp, SKShaderTileMode.Clamp));
+                    editor.SetEnvironment(BuildSceneShader(environment, scene, SKShaderTileMode.Clamp, SKShaderTileMode.Clamp));
+                    editor.SetSceneToGround(new SKColorF(
+                        (float)sceneToGround.M11,
+                        (float)sceneToGround.M21,
+                        (float)sceneToGround.M12,
+                        (float)sceneToGround.M22));
+                    editor.SetBattlefieldCenter(BattleRenderLayout.BattlefieldCenter.ToSKPoint());
+                    editor.SetPerspectiveScalePerPixel((float)BattleRenderLayout.PerspectiveScalePerPixel);
+                    editor.SetGain((float)configuration.Gain);
+                    editor.SetExtinction((float)configuration.Extinction);
+                    editor.SetVeil((float)haze.Veil);
+                    editor.SetDensity((float)haze.Density);
+                    editor.SetFeatureSize((float)haze.FeatureSize);
+                    editor.SetWind(new SKPoint((float)haze.Wind.X, (float)haze.Wind.Y));
+                    editor.SetDistanceGain((float)haze.DistanceGain);
+                    editor.SetTint(haze.Color.ToSKColorF());
+
+                    programs.Add(program);
+                }
+                else
+                {
+                    programs.Add(null);
+                }
+            }
+
+            return programs;
+        }
+
         private static void DrawStill(SKCanvas canvas, BattleFluidShaderProgram program, Animation animation)
         {
             AssetAnimationMetadata metadata = animation.Metadata;
@@ -113,6 +182,42 @@ internal sealed partial class BattleRenderContentProvider
             }
 
             return surface.Snapshot();
+        }
+
+        private static SKImage BuildHazeEnvironment(SKImage background)
+        {
+            SKImageInfo info = new(HazeEnvironmentWidth, HazeEnvironmentHeight, SKColorType.Rgba8888, SKAlphaType.Premul);
+            SKRect bounds = SKRect.Create(HazeEnvironmentWidth, HazeEnvironmentHeight);
+
+            using SKSurface reduceSurface = SKSurface.Create(info);
+            reduceSurface.Canvas.DrawImage(background, bounds, new SKSamplingOptions(SKFilterMode.Linear, SKMipmapMode.Linear));
+
+            using SKImage reduceImage = reduceSurface.Snapshot();
+
+            using SKSurface blurSurface = SKSurface.Create(info);
+            using SKImageFilter blurFilter = SKImageFilter.CreateBlur(HazeEnvironmentBlur, HazeEnvironmentBlur, SKShaderTileMode.Clamp);
+            using SKPaint blurPaint = new() { ImageFilter = blurFilter };
+            blurSurface.Canvas.DrawImage(reduceImage, bounds, RenderSamplingOptions.Linear, blurPaint);
+
+            return blurSurface.CreateRasterImage();
+        }
+
+        private static SKImage BuildHazeEnvelope(Animation animation, double reach)
+        {
+            using SKImage thickness = BuildThickness(animation);
+
+            float blur = (float)(reach * thickness.Width / animation.Metadata.Width);
+            SKImageInfo info = new(thickness.Width, thickness.Height, SKColorType.RgbaF16, SKAlphaType.Premul);
+            SKRect bounds = SKRect.Create(thickness.Width, thickness.Height);
+
+            using SKSurface surface = SKSurface.Create(info);
+            using SKImageFilter blurFilter = SKImageFilter.CreateBlur(blur, blur, SKShaderTileMode.Clamp);
+            using SKPaint paint = new() { ImageFilter = blurFilter };
+
+            surface.Canvas.Clear(SKColors.Transparent);
+            surface.Canvas.DrawImage(thickness, bounds, RenderSamplingOptions.Linear, paint);
+
+            return surface.CreateRasterImage();
         }
     }
 }

@@ -6,6 +6,7 @@ internal sealed record BattleRenderContent(
     ColorTableShaderProgram ColorTableShaderProgram,
     BattleBackgroundShaderProgram BackgroundShaderProgram,
     IReadOnlyList<BattleFluidShaderProgram> FluidShaderPrograms,
+    IReadOnlyList<BattleFluidHazeShaderProgram?> FluidHazeShaderPrograms,
     BattleFluidCoverShaderProgram FluidCoverShaderProgram,
     BattleGroundCoverShaderProgram GroundCoverShaderProgram,
     BattleRainShaderProgram RainShaderProgram,

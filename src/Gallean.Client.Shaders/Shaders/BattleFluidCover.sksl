@@ -1,4 +1,4 @@
-uniform shader thickness;
+uniform shader fluid;
 uniform shader source;
 
 uniform float2 foot;
@@ -53,19 +53,19 @@ half4 main(float2 coord) {
         return half4(0.0);
     }
 
-    float depth = 0.0;
+    half4 depth = half4(0.0);
     float weight = 0.0;
 
     for (int index = 0; index < SampleCount; index++) {
         float reach = (float(index) + 0.5) / float(SampleCount) * height;
 
-        depth += float(thickness.eval(float2(coord.x, foot.y + reach)).r) * density(reach + altitude);
+        depth += fluid.eval(float2(coord.x, foot.y + reach)) * half(density(reach + altitude));
         weight += density(reach);
     }
 
-    float front = depth / weight;
-    float backdrop = float(thickness.eval(coord).r) * density(altitude);
-    float edge = max(backdrop, front);
+    half4 front = depth / half(weight);
+    half4 backdrop = fluid.eval(coord) * half(density(altitude));
+    half4 edge = max(backdrop, front);
 
-    return half4(half(mix(edge, front, interior(coord))));
+    return mix(edge, front, half(interior(coord)));
 }

@@ -865,14 +865,17 @@ internal static class Theme
             public static Color FogBodyColor { get; } = Color.FromRgb(168, 176, 184);
             public static Color FogPeakColor { get; } = Color.FromRgb(232, 236, 240);
             public static Color FogScatterColor { get; } = Color.FromRgb(210, 214, 218);
+            public static Color FogHazeColor { get; } = Color.FromRgb(224, 228, 234);
             public static Color MiasmaDeepColor { get; } = Color.FromRgb(35, 61, 66);
             public static Color MiasmaBodyColor { get; } = Color.FromRgb(101, 180, 156);
             public static Color MiasmaPeakColor { get; } = Color.FromRgb(180, 246, 222);
             public static Color MiasmaScatterColor { get; } = Color.FromRgb(200, 215, 212);
+            public static Color MiasmaHazeColor { get; } = Color.FromRgb(196, 236, 220);
             public static Color DustDeepColor { get; } = Color.FromRgb(72, 64, 58);
             public static Color DustBodyColor { get; } = Color.FromRgb(170, 160, 148);
             public static Color DustPeakColor { get; } = Color.FromRgb(224, 216, 204);
             public static Color DustScatterColor { get; } = Color.FromRgb(212, 204, 192);
+            public static Color DustHazeColor { get; } = Color.FromRgb(228, 218, 204);
             public static Color LavaDeepColor { get; } = Color.FromRgb(120, 10, 0);
             public static Color LavaBodyColor { get; } = Color.FromRgb(255, 90, 0);
             public static Color LavaPeakColor { get; } = Color.FromRgb(255, 220, 120);
@@ -881,6 +884,7 @@ internal static class Theme
             public static Color VaporBodyColor { get; } = Color.FromRgb(176, 166, 160);
             public static Color VaporPeakColor { get; } = Color.FromRgb(240, 232, 226);
             public static Color VaporScatterColor { get; } = Color.FromRgb(236, 200, 170);
+            public static Color VaporHazeColor { get; } = Color.FromRgb(240, 226, 214);
             public static Color WaterDeepColor { get; } = Color.FromRgb(0, 70, 80);
             public static Color WaterBodyColor { get; } = Color.FromRgb(40, 210, 210);
             public static Color WaterPeakColor { get; } = Color.FromRgb(190, 255, 250);

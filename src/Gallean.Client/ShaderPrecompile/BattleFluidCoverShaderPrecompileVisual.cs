@@ -28,7 +28,7 @@ internal sealed class BattleFluidCoverShaderPrecompileVisual : AbstractShaderPre
         using SKShader clamped = image.ToShader(SKShaderTileMode.Clamp, SKShaderTileMode.Clamp, RenderSamplingOptions.Linear);
         using BattleFluidCoverShaderProgram.Editor editor = program.Edit();
 
-        editor.SetThickness(clamped);
+        editor.SetFluid(clamped);
         editor.SetSource(clamped);
 
         using SKShader shader = editor.Build();

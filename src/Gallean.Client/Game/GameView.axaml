@@ -25,6 +25,7 @@
         <local:BattleBackgroundShaderPrecompileVisual />
         <local:BattleFluidShaderPrecompileVisual />
         <local:BattleFluidCoverShaderPrecompileVisual />
+        <local:BattleFluidHazeShaderPrecompileVisual />
         <local:BattleGroundCoverShaderPrecompileVisual />
         <local:BattleRainShaderPrecompileVisual />
         <local:BattleShadowShaderPrecompileVisual />

@@ -64,6 +64,7 @@ internal sealed partial class BattleRenderer
     private const double SunTint = 0.5;
     private const double SunExposure = 0.6;
     private const double SunExposurePivot = 1.77;
+    private const float FluidHazeResolution = 0.5f;
 
     private static readonly TimeSpan TransitionInDelay = TimeSpan.FromSeconds(0.45);
 
@@ -259,6 +260,8 @@ internal sealed partial class BattleRenderer
 
         ConfigureLighting(content, state.LightConfiguration, state.RainConfiguration, state.SnowConfiguration, spriteLights, loopTime);
 
+        IReadOnlyList<SKShader?> hazes = MakeFluidHazes(canvas, content, state, assets, loopTime);
+
         DrawBackdrop(canvas);
 
         canvas.Save();
@@ -267,7 +270,7 @@ internal sealed partial class BattleRenderer
 
         using ScaledSurface surface = ScaledSurface.Create(canvas, 1, SKMatrix.Identity);
 
-        DrawGround(surface.Canvas, content, state, assets, frames, shadowLights, loopTime);
+        DrawGround(surface.Canvas, content, state, assets, frames, shadowLights, hazes, loopTime);
         surface.DrawTo(canvas);
 
         using SKShader image = surface.ToShader();
@@ -286,7 +289,7 @@ internal sealed partial class BattleRenderer
             }
         }
 
-        DrawUnits(canvas, content, state, assets, frames, ground, animation?.Effects ?? [], loopTime, sequenceTime);
+        DrawUnits(canvas, content, state, assets, frames, ground, animation?.Effects ?? [], hazes, loopTime, sequenceTime);
 
         if (animation is not null)
         {
@@ -314,6 +317,11 @@ internal sealed partial class BattleRenderer
         {
             DrawHitboxOverlay(canvas, state);
         }
+
+        foreach (SKShader? haze in hazes)
+        {
+            haze?.Dispose();
+        }
     }
 
     private static void DrawGround(
@@ -323,6 +331,7 @@ internal sealed partial class BattleRenderer
         IAssetProvider assets,
         IReadOnlyList<UnitFrame> frames,
         IReadOnlyList<SceneLight> shadowLights,
+        IReadOnlyList<SKShader?> hazes,
         TimeSpan loopTime)
     {
         DrawBackground(canvas, content);
@@ -344,7 +353,7 @@ internal sealed partial class BattleRenderer
         {
             AssetAnimationKey.BattleBackgroundOverlay key = new(state.Background.Location, state.Background.Variant, index) { ModId = state.ModId };
 
-            DrawFluid(canvas, content.FluidShaderPrograms[index], assets, key, state.FluidConfigurations[index], loopTime);
+            DrawFluid(canvas, content.FluidShaderPrograms[index], hazes[index], assets, key, state.FluidConfigurations[index], loopTime);
         }
     }
 
@@ -869,6 +878,16 @@ internal sealed partial class BattleRenderer
             fluidEditor.SetDepthScale((float)content.Ground.DepthScale);
         }
 
+        foreach (BattleFluidHazeShaderProgram? fluidHazeShaderProgram in content.FluidHazeShaderPrograms)
+        {
+            if (fluidHazeShaderProgram is not null)
+            {
+                using BattleFluidHazeShaderProgram.Editor fluidHazeEditor = fluidHazeShaderProgram.Edit();
+
+                fluidHazeEditor.SetSunRadiance(sunRadiance);
+            }
+        }
+
         using BattleRainShaderProgram.Editor rainEditor = content.RainShaderProgram.Edit();
 
         rainEditor.SetRigLightPositions(groundRigLightPositions);
@@ -1190,17 +1209,18 @@ internal sealed partial class BattleRenderer
         IAssetProvider assets,
         UnitFrame frame,
         SKShader ground,
+        IReadOnlyList<SKShader?> hazes,
         TimeSpan loopTime)
     {
         BodyFrame body = frame.Body;
 
         if (body.Presence == Presence.Alive)
         {
-            DrawAliveBody(canvas, content, state, assets, frame, ground, loopTime);
+            DrawAliveBody(canvas, content, state, assets, frame, ground, hazes, loopTime);
         }
         else if (body.Presence == Presence.Dead)
         {
-            DrawDeadBody(canvas, content, state, assets, frame.Unit, body.Opacity, loopTime);
+            DrawDeadBody(canvas, content, state, assets, frame.Unit, body.Opacity, hazes, loopTime);
         }
     }
 
@@ -1211,6 +1231,7 @@ internal sealed partial class BattleRenderer
         IAssetProvider assets,
         UnitFrame frame,
         SKShader ground,
+        IReadOnlyList<SKShader?> hazes,
         TimeSpan loopTime)
     {
         Unit unit = frame.Unit;
@@ -1230,7 +1251,7 @@ internal sealed partial class BattleRenderer
 
         using SKShader source = MakeUnitImageShader(bodySprite.Image, sourceBounds.ToSKRect());
         using SKShader groundCover = BuildGroundCoverShader(content, ground, source, stand, marker.Height / 2.0);
-        using SKShader fluidCover = MakeFluidCover(content, state, assets, bodySprite.Image, sourceBounds, foot, loopTime);
+        using SKShader fluidCover = MakeFluidCover(content, state, assets, bodySprite.Image, sourceBounds, foot, hazes, loopTime);
         using SKShader cover = SKShader.CreateBlend(SKBlendMode.SrcOver, groundCover, fluidCover);
 
         canvas.Save();
@@ -1259,6 +1280,7 @@ internal sealed partial class BattleRenderer
         IAssetProvider assets,
         Unit unit,
         double opacity,
+        IReadOnlyList<SKShader?> hazes,
         TimeSpan loopTime)
     {
         AssetSpriteKey.BattleCorpse corpseKey = new(unit.Footprint.IsLarge, unit.CorpseVariant) { ModId = state.ModId };
@@ -1273,7 +1295,7 @@ internal sealed partial class BattleRenderer
         {
             Point foot = BattleRenderLayout.GetFootPoint(unit.Footprint);
 
-            using SKShader cover = MakeFluidCover(content, state, assets, sprite.Image, bounds, foot, loopTime);
+            using SKShader cover = MakeFluidCover(content, state, assets, sprite.Image, bounds, foot, hazes, loopTime);
 
             DrawUnitImage(canvas, content, default, sprite.Image, normal, sprite.ColorTable, bounds, opacity, highlight: null, TimeSpan.Zero, cover);
         }
@@ -1291,6 +1313,7 @@ internal sealed partial class BattleRenderer
         IReadOnlyList<UnitFrame> frames,
         SKShader ground,
         IReadOnlyList<BattleAnimationState.EffectEntry> effects,
+        IReadOnlyList<SKShader?> hazes,
         TimeSpan loopTime,
         TimeSpan sequenceTime)
     {
@@ -1307,7 +1330,7 @@ internal sealed partial class BattleRenderer
                 effectCursor++;
             }
 
-            DrawBody(canvas, content, state, assets, frame, ground, loopTime);
+            DrawBody(canvas, content, state, assets, frame, ground, hazes, loopTime);
         }
 
         while (effectCursor < effects.Count)
@@ -1505,6 +1528,7 @@ internal sealed partial class BattleRenderer
     private static void DrawFluid(
         SKCanvas canvas,
         BattleFluidShaderProgram program,
+        SKShader? haze,
         IAssetProvider assets,
         AssetAnimationKey.BattleBackgroundOverlay overlayKey,
         BattleFluidConfiguration configuration,
@@ -1519,6 +1543,13 @@ internal sealed partial class BattleRenderer
             using SKPaint paint = new() { Shader = shader };
 
             canvas.DrawRect(canvas.LocalClipBounds, paint);
+
+            if (haze is not null)
+            {
+                using SKPaint hazePaint = new() { Shader = haze };
+
+                canvas.DrawRect(canvas.LocalClipBounds, hazePaint);
+            }
         }
     }
 
@@ -1529,6 +1560,7 @@ internal sealed partial class BattleRenderer
         SKImage image,
         Rect bounds,
         Point foot,
+        IReadOnlyList<SKShader?> hazes,
         TimeSpan loopTime)
     {
         SKShader cover = SKShader.CreateColor(SKColors.Transparent);
@@ -1551,6 +1583,16 @@ internal sealed partial class BattleRenderer
                     using SKShader fluid = BuildFluidShader(content.FluidShaderPrograms[index], depth);
 
                     cover = SKShader.CreateBlend(SKBlendMode.SrcOver, below, fluid);
+
+                    SKShader? haze = hazes[index];
+
+                    if (haze is not null)
+                    {
+                        using SKShader fluidCover = cover;
+                        using SKShader hazeCover = BuildFluidCoverShader(content, haze, source, foot, configuration.Height);
+
+                        cover = SKShader.CreateBlend(SKBlendMode.SrcOver, fluidCover, hazeCover);
+                    }
                 }
             }
         }
@@ -1581,16 +1623,85 @@ internal sealed partial class BattleRenderer
         return editor.Build();
     }
 
+    private static IReadOnlyList<SKShader?> MakeFluidHazes(
+        SKCanvas canvas,
+        BattleRenderContent content,
+        BattleRenderState state,
+        IAssetProvider assets,
+        TimeSpan loopTime)
+    {
+        List<SKShader?> hazes = [];
+
+        for (int index = 0; index < state.FluidConfigurations.Count; index++)
+        {
+            BattleFluidHazeShaderProgram? program = content.FluidHazeShaderPrograms[index];
+
+            if (program is not null)
+            {
+                AssetAnimationKey.BattleBackgroundOverlay key = new(state.Background.Location, state.Background.Variant, index) { ModId = state.ModId };
+                using AssetCache<Animation>.Lease overlay = assets.GetRequiredAnimation(key);
+                using SKShader thickness = MakeFluidThickness(overlay, state.FluidConfigurations[index], loopTime);
+
+                hazes.Add(MakeFluidHaze(canvas, program, thickness, loopTime));
+            }
+            else
+            {
+                hazes.Add(null);
+            }
+        }
+
+        return hazes;
+    }
+
+    private static SKShader MakeFluidHaze(
+        SKCanvas canvas,
+        BattleFluidHazeShaderProgram program,
+        SKShader thickness,
+        TimeSpan loopTime)
+    {
+        SKRect scene = BattleRenderLayout.BackgroundBounds.ToSKRect();
+        SKImageInfo info = new(
+            (int)Math.Ceiling(scene.Width * FluidHazeResolution),
+            (int)Math.Ceiling(scene.Height * FluidHazeResolution),
+            SKImageInfo.PlatformColorType,
+            SKAlphaType.Premul);
+        GRRecordingContext? context = canvas.Context;
+
+        using SKSurface surface = context is not null ? SKSurface.Create(context, true, info) : SKSurface.Create(info);
+        using SKShader shader = BuildFluidHazeShader(program, thickness, loopTime);
+        using SKPaint paint = new() { Shader = shader, BlendMode = SKBlendMode.Src };
+
+        surface.Canvas.Scale(FluidHazeResolution);
+        surface.Canvas.Translate(-scene.Left, -scene.Top);
+        surface.Canvas.DrawRect(scene, paint);
+
+        using SKImage image = surface.Snapshot();
+
+        SKMatrix surfaceToScene = SKMatrix.CreateScaleTranslation(1.0f / FluidHazeResolution, 1.0f / FluidHazeResolution, scene.Left, scene.Top);
+
+        return image.ToShader(SKShaderTileMode.Clamp, SKShaderTileMode.Clamp, RenderSamplingOptions.Linear, surfaceToScene);
+    }
+
+    private static SKShader BuildFluidHazeShader(BattleFluidHazeShaderProgram program, SKShader thickness, TimeSpan loopTime)
+    {
+        using BattleFluidHazeShaderProgram.Editor editor = program.Edit();
+
+        editor.SetThickness(thickness);
+        editor.SetTime((float)loopTime.TotalSeconds);
+
+        return editor.Build();
+    }
+
     private static SKShader BuildFluidCoverShader(
         BattleRenderContent content,
-        SKShader thickness,
+        SKShader fluid,
         SKShader source,
         Point foot,
         double height)
     {
         using BattleFluidCoverShaderProgram.Editor editor = content.FluidCoverShaderProgram.Edit();
 
-        editor.SetThickness(thickness);
+        editor.SetFluid(fluid);
         editor.SetSource(source);
         editor.SetFoot(foot.ToSKPoint());
         editor.SetHeight((float)height);

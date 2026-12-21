@@ -13,6 +13,7 @@ public sealed class ShaderLibraryTests
             new ShaderKey("BattleBackground", "BattleBackground.sksl"),
             new ShaderKey("BattleFluid", "BattleFluid.sksl"),
             new ShaderKey("BattleFluidCover", "BattleFluidCover.sksl"),
+            new ShaderKey("BattleFluidHaze", "BattleFluidHaze.sksl"),
             new ShaderKey("BattleGroundCover", "BattleGroundCover.sksl"),
             new ShaderKey("BattleRain", "BattleRain.sksl"),
             new ShaderKey("BattleShadow", "BattleShadow.sksl"),

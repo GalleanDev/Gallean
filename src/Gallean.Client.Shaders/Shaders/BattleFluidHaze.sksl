@@ -1,0 +1,100 @@
+uniform shader envelope;
+uniform shader heightField;
+uniform shader thickness;
+uniform shader environment;
+
+uniform float4 sceneToGround;
+uniform float2 battlefieldCenter;
+uniform float perspectiveScalePerPixel;
+uniform float time;
+uniform float gain;
+uniform float extinction;
+uniform float veil;
+uniform float density;
+uniform float featureSize;
+uniform float2 wind;
+uniform float distanceGain;
+uniform float4 tint;
+uniform float3 sunRadiance;
+
+const float Pi = 3.14159265;
+const float Phase = 1.0 / (4.0 * Pi);
+const float EnvironmentGain = 1.7;
+const float EnvironmentSaturation = 0.35;
+const float2 EnvironmentLift = float2(0.0, -60.0);
+const float SunShare = 0.35;
+const float WarpStrength = 1.4;
+const float ThresholdLow = 0.3;
+const float ThresholdHigh = 0.72;
+const float MinCoverage = 0.12;
+const float2x2 Rotate = float2x2(0.8, 0.6, -0.6, 0.8);
+
+float3 srgbToLinear(float3 color) {
+    return pow(max(color, 0.0), float3(2.2));
+}
+
+float3 linearToSrgb(float3 color) {
+    return pow(max(color, 0.0), float3(1.0 / 2.2));
+}
+
+float hash(float2 point) {
+    float3 seed = fract(float3(point.xyx) * 0.1031);
+
+    seed += dot(seed, seed.yzx + 33.33);
+
+    return fract((seed.x + seed.y) * seed.z);
+}
+
+float valueNoise(float2 point) {
+    float2 cell = floor(point);
+    float2 offset = fract(point);
+    float2 weight = offset * offset * (3.0 - 2.0 * offset);
+    float upper = mix(hash(cell), hash(cell + float2(1.0, 0.0)), weight.x);
+    float lower = mix(hash(cell + float2(0.0, 1.0)), hash(cell + float2(1.0, 1.0)), weight.x);
+
+    return mix(upper, lower, weight.y);
+}
+
+float fbm(float2 point) {
+    float sum = 0.0;
+    float amplitude = 0.5;
+
+    for (int octave = 0; octave < 4; octave++) {
+        sum += valueNoise(point) * amplitude;
+        point = Rotate * point * 2.03 + 17.0;
+        amplitude *= 0.5;
+    }
+
+    return sum / 0.9375;
+}
+
+float coverage(float2 coord) {
+    float size = 1.0 + (coord.y - battlefieldCenter.y) * perspectiveScalePerPixel;
+    float2 ground = float2(dot(sceneToGround.xy, coord), dot(sceneToGround.zw, coord)) / (featureSize * size);
+    float2 drift = wind * time / featureSize;
+    float2 warp = float2(
+        fbm(ground * 0.5 + drift * 0.4 + 11.0),
+        fbm(ground * 0.5 + drift * 0.4 + 47.0)) - 0.5;
+    float field = fbm(ground + warp * WarpStrength - drift);
+
+    return mix(MinCoverage, 1.0, smoothstep(ThresholdLow, ThresholdHigh, field));
+}
+
+float3 light(float2 coord) {
+    float3 ambient = srgbToLinear(float3(environment.eval(coord + EnvironmentLift).rgb));
+    float luminance = dot(ambient, float3(0.2126, 0.7152, 0.0722));
+
+    ambient = mix(float3(luminance), ambient, EnvironmentSaturation);
+
+    return (ambient * EnvironmentGain + sunRadiance * Phase * SunShare) * srgbToLinear(tint.rgb);
+}
+
+half4 main(float2 coord) {
+    float body = clamp(float(envelope.eval(coord).r) * gain, 0.0, 1.0);
+    float distance = float(heightField.eval(coord).r);
+    float optical = density * body * coverage(coord) * (1.0 + distance * distanceGain);
+    float wisp = 1.0 - exp(-float(thickness.eval(coord).r) * gain * extinction);
+    float alpha = 1.0 - exp(-optical) * (1.0 - veil * wisp);
+
+    return half4(half3(linearToSrgb(light(coord)) * alpha), half(alpha));
+}
