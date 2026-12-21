@@ -5,7 +5,7 @@ using Gallean.Engine;
 
 namespace Gallean.Client;
 
-internal abstract partial class StackTabViewModel
+internal sealed partial class StackTabViewModel
     : ManagementTabViewModel, IUnitGridSelectionProvider, IInventoryTransferProvider, IInventoryProvider, IDragDropProvider, IDragDropHost
 {
     public enum UnitActionType
@@ -14,18 +14,21 @@ internal abstract partial class StackTabViewModel
         LockType
     }
 
+    private readonly WorldStackId stackId;
     private readonly UnitGridSelectionViewModel unitSelection;
     private WorldStack? currentStack;
     private WorldGetStackInfoCommand.Result stackInfo = new([], OccupiedLeadership: 0, TotalLeadership: 0);
     private ImmutableArray<WorldItemId> bagItemIds = [];
 
-    protected StackTabViewModel(
+    public StackTabViewModel(
         GameModel gameModel,
         GameViewModel gameViewModel,
-        ManagementScreenViewModel screen)
+        ManagementScreenViewModel screen,
+        WorldStackId stackId)
         : base(gameModel, gameViewModel)
     {
         Screen = screen;
+        this.stackId = stackId;
 
         unitSelection = new UnitGridSelectionViewModel(gameModel, this);
         UnitGrid = new UnitGridViewModel(gameModel, unitSelection, isFacingLeft: false);
@@ -35,6 +38,8 @@ internal abstract partial class StackTabViewModel
         DropZones = [SpellDropZone, DismissDropZone];
 
         RegisterSnapshotGatedCommands(OpenSpellItemsCommand, DropBagCommand);
+
+        RefreshView();
     }
 
     public ManagementScreenViewModel Screen { get; }
@@ -384,9 +389,19 @@ internal abstract partial class StackTabViewModel
         RefreshView();
     }
 
-    protected abstract void RefreshView();
+    private void RefreshView()
+    {
+        if (!WorldState.Stacks.TryGetValue(stackId, out WorldStack? stack) || stack.OwnerId != ViewPlayerId)
+        {
+            Screen.Close();
 
-    protected void ShowStack(WorldStack stack)
+            return;
+        }
+
+        ShowStack(stack);
+    }
+
+    private void ShowStack(WorldStack stack)
     {
         currentStack = stack;
         stackInfo = ResolveStackInfo(stack);

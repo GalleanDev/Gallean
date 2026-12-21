@@ -26,7 +26,6 @@ internal sealed partial class SpellbookTabViewModel : ManagementTabViewModel
 
     public override string TabHeader => Tr("Spellbook");
     public override bool HasOwnFrame => true;
-    public override AssetSoundKey OpenSound => new AssetSoundKey.BookOpen { ModId = GameModel.ModId };
     public override AssetSoundKey CloseSound => new AssetSoundKey.BookClose { ModId = GameModel.ModId };
     public bool IsInForeground => ReferenceEquals(Game.TopScreen, Screen) && Game.Alert.Current is null;
 

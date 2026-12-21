@@ -420,14 +420,6 @@
   <SolidColorBrush x:Key="TabBarBackgroundBrush" Color="{x:Static local:Theme+TabBar.BackgroundColor}" />
   <SolidColorBrush x:Key="TabBarBackgroundDarkBrush" Color="{x:Static local:Theme+TabBar.BackgroundDarkColor}" />
   <SolidColorBrush x:Key="TabBarTextBrush" Color="{x:Static local:Theme+TabBar.TextColor}" />
-  <SolidColorBrush x:Key="TabBarHoverTextBrush" Color="{x:Static local:Theme+TabBar.HoverTextColor}" />
-  <SolidColorBrush x:Key="TabBarSelectedTextBrush" Color="{x:Static local:Theme+TabBar.SelectedTextColor}" />
-  <SolidColorBrush x:Key="TabBarSelectedCellTopBrush" Color="{x:Static local:Theme+TabBar.SelectedCellTopColor}" />
-  <SolidColorBrush x:Key="TabBarSelectedCellBottomBrush" Color="{x:Static local:Theme+TabBar.SelectedCellBottomColor}" />
-  <SolidColorBrush x:Key="TabBarSelectedCellBorderBrush" Color="{x:Static local:Theme+TabBar.SelectedCellBorderColor}" />
-  <SolidColorBrush x:Key="TabBarSelectedCellBorderShadowBrush" Color="{x:Static local:Theme+TabBar.SelectedCellBorderShadowColor}" />
-  <SolidColorBrush x:Key="TabBarUnderlineBrush" Color="{x:Static local:Theme+TabBar.UnderlineColor}" />
-  <SolidColorBrush x:Key="TabBarUnderlineGlowBrush" Color="{x:Static local:Theme+TabBar.UnderlineGlowColor}" />
   <SolidColorBrush x:Key="TabBarRuleBrush" Color="{x:Static local:Theme+TabBar.RuleColor}" />
   <SolidColorBrush x:Key="TabBarRuleDarkBrush" Color="{x:Static local:Theme+TabBar.RuleDarkColor}" />
   <SolidColorBrush x:Key="TabBarOrnamentBrush" Color="{x:Static local:Theme+TabBar.OrnamentColor}" />
@@ -437,18 +429,6 @@
   <LinearGradientBrush x:Key="TabBarBackgroundGradientBrush" StartPoint="0%,50%" EndPoint="100%,50%">
     <GradientStop Offset="0" Color="{x:Static local:Theme+TabBar.BackgroundColor}" />
     <GradientStop Offset="1" Color="{x:Static local:Theme+TabBar.BackgroundDarkColor}" />
-  </LinearGradientBrush>
-  <LinearGradientBrush x:Key="TabBarSelectedCellGradientBrush" StartPoint="50%,0%" EndPoint="50%,100%">
-    <GradientStop Offset="0" Color="{x:Static local:Theme+TabBar.SelectedCellTopColor}" />
-    <GradientStop Offset="1" Color="{x:Static local:Theme+TabBar.SelectedCellBottomColor}" />
-  </LinearGradientBrush>
-  <LinearGradientBrush x:Key="TabBarSelectedCellBorderGradientBrush" StartPoint="50%,0%" EndPoint="50%,100%">
-    <GradientStop Offset="0" Color="{x:Static local:Theme+TabBar.SelectedCellTopColor}" />
-    <GradientStop Offset="1" Color="{x:Static local:Theme+TabBar.SelectedCellBorderColor}" />
-  </LinearGradientBrush>
-  <LinearGradientBrush x:Key="TabBarSelectedCellBorderShadowGradientBrush" StartPoint="50%,0%" EndPoint="50%,100%">
-    <GradientStop Offset="0" Color="{x:Static local:Theme+TabBar.SelectedCellTopColor}" />
-    <GradientStop Offset="1" Color="{x:Static local:Theme+TabBar.SelectedCellBorderShadowColor}" />
   </LinearGradientBrush>
   <LinearGradientBrush x:Key="TabBarPatternGradientBrush" StartPoint="50%,0%" EndPoint="50%,100%">
     <GradientStop Offset="0" Color="{x:Static local:Theme+TabBar.PatternColor}" />

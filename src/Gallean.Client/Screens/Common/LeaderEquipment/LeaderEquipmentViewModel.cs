@@ -18,11 +18,6 @@ internal sealed class LeaderEquipmentViewModel(GameModel gameModel)
 
     public ObservableCollection<LeaderEquipmentSlotViewModel> Slots { get; } = [];
 
-    public void Reset()
-    {
-        Slots.Clear();
-    }
-
     public void Update(WorldStack stack, WorldResourceSet resources, IReadOnlySet<LeaderEquipmentSlot> highlight)
     {
         List<LeaderEquipmentSlotViewModel> newItems = [];

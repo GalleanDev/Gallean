@@ -196,7 +196,7 @@ public sealed class ManagementScreenViewModelTests
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
         ManagementScreenViewModel screen = ManagementScreenViewModel.CreateForStack(gameModel, gameViewModel, stack.Id);
 
-        Assert.That(FormatTab(screen.Tab), Is.EqualTo("MapStackTabViewModel | Party"));
+        Assert.That(FormatTab(screen.Tab), Is.EqualTo("StackTabViewModel | Party"));
         Assert.That(screen.Tab.FillsWindow, Is.True);
     }
 
@@ -425,7 +425,7 @@ public sealed class ManagementScreenViewModelTests
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
         ManagementScreenViewModel screen = ManagementScreenViewModel.CreateForStack(gameModel, gameViewModel, stack.Id);
 
-        Assert.That(FormatTab(screen.Tab), Is.EqualTo("MapStackTabViewModel | Party"));
+        Assert.That(FormatTab(screen.Tab), Is.EqualTo("StackTabViewModel | Party"));
     }
 
     [Test]

@@ -441,15 +441,7 @@ internal static class Theme
     {
         public static Color BackgroundColor { get; } = Color.FromRgb(25, 21, 18);
         public static Color BackgroundDarkColor { get; } = Color.FromRgb(19, 18, 16);
-        public static Color TextColor { get; } = Color.FromRgb(100, 84, 72);
-        public static Color HoverTextColor { get; } = Color.FromRgb(160, 138, 116);
-        public static Color SelectedTextColor { get; } = Color.FromRgb(234, 226, 206);
-        public static Color SelectedCellTopColor { get; } = Color.FromRgb(18, 17, 15);
-        public static Color SelectedCellBottomColor { get; } = Color.FromRgb(44, 40, 36);
-        public static Color SelectedCellBorderColor { get; } = Color.FromRgb(62, 57, 52);
-        public static Color SelectedCellBorderShadowColor { get; } = Color.FromRgb(13, 12, 11);
-        public static Color UnderlineColor { get; } = Color.FromRgb(238, 234, 222);
-        public static Color UnderlineGlowColor { get; } = Color.FromArgb(150, 255, 244, 222);
+        public static Color TextColor { get; } = Color.FromRgb(234, 226, 206);
         public static Color RuleColor { get; } = Color.FromRgb(176, 136, 86);
         public static Color RuleDarkColor { get; } = Color.FromRgb(118, 88, 58);
         public static Color OrnamentColor { get; } = Color.FromRgb(150, 112, 70);

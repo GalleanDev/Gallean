@@ -3449,7 +3449,7 @@ public sealed class WorldScreenViewModelTests
 
         ManagementScreenViewModel screen = Assert.IsOfType<ManagementScreenViewModel>(gameViewModel.TopScreen);
 
-        Assert.That(screen.Tab, Is.InstanceOf<MapStackTabViewModel>());
+        Assert.That(screen.Tab, Is.InstanceOf<StackTabViewModel>());
     }
 
     [Test]
@@ -3516,7 +3516,7 @@ public sealed class WorldScreenViewModelTests
         world.OpenStackCommand.Execute(null);
 
         ManagementScreenViewModel screen = Assert.IsOfType<ManagementScreenViewModel>(gameViewModel.TopScreen);
-        MapStackTabViewModel tab = Assert.IsOfType<MapStackTabViewModel>(screen.Tab);
+        StackTabViewModel tab = Assert.IsOfType<StackTabViewModel>(screen.Tab);
 
         Assert.That(tab.StackGridTitle, Is.EqualTo("Ardobert's party"));
 
@@ -3525,7 +3525,7 @@ public sealed class WorldScreenViewModelTests
         world.OpenStackCommand.Execute(null);
 
         screen = Assert.IsOfType<ManagementScreenViewModel>(gameViewModel.TopScreen);
-        tab = Assert.IsOfType<MapStackTabViewModel>(screen.Tab);
+        tab = Assert.IsOfType<StackTabViewModel>(screen.Tab);
 
         Assert.That(tab.StackGridTitle, Is.EqualTo("Ardobert's party"));
 
@@ -3533,7 +3533,7 @@ public sealed class WorldScreenViewModelTests
         world.OpenStackCommand.Execute(null);
 
         screen = Assert.IsOfType<ManagementScreenViewModel>(gameViewModel.TopScreen);
-        tab = Assert.IsOfType<MapStackTabViewModel>(screen.Tab);
+        tab = Assert.IsOfType<StackTabViewModel>(screen.Tab);
 
         Assert.That(tab.StackGridTitle, Is.EqualTo("Hubert's party"));
     }
@@ -7077,7 +7077,7 @@ public sealed class WorldScreenViewModelTests
         world.InspectStackCommand.Execute(null);
 
         ManagementScreenViewModel partyScreen = Assert.IsOfType<ManagementScreenViewModel>(gameViewModel.TopScreen);
-        Assert.IsOfType<MapStackTabViewModel>(partyScreen.Tab);
+        Assert.IsOfType<StackTabViewModel>(partyScreen.Tab);
         partyScreen.Close();
 
         Assert.That(gameViewModel.TopScreen, Is.SameAs(world));
@@ -7605,7 +7605,7 @@ public sealed class WorldScreenViewModelTests
         ManagementScreenViewModel partyScreen = Assert.IsOfType<ManagementScreenViewModel>(gameViewModel.TopScreen);
 
         Assert.That(gameViewModel.Screens, Is.EqualTo(new AbstractScreenViewModel[] { world, partyScreen }));
-        Assert.IsOfType<MapStackTabViewModel>(partyScreen.Tab);
+        Assert.IsOfType<StackTabViewModel>(partyScreen.Tab);
     }
 
     [Test]
@@ -7663,7 +7663,7 @@ public sealed class WorldScreenViewModelTests
         ManagementScreenViewModel screen = Assert.IsOfType<ManagementScreenViewModel>(gameViewModel.TopScreen);
 
         Assert.That(gameViewModel.Screens, Is.EqualTo(new AbstractScreenViewModel[] { world, screen }));
-        Assert.IsOfType<MapStackTabViewModel>(screen.Tab);
+        Assert.IsOfType<StackTabViewModel>(screen.Tab);
     }
 
     [Test]

@@ -125,7 +125,7 @@ public sealed class SpellItemsViewModelTests
         world.OpenStackCommand.Execute(null);
 
         ManagementScreenViewModel management = Assert.IsOfType<ManagementScreenViewModel>(gameViewModel.TopScreen);
-        MapStackTabViewModel tab = Assert.IsOfType<MapStackTabViewModel>(management.Tab);
+        StackTabViewModel tab = Assert.IsOfType<StackTabViewModel>(management.Tab);
 
         Assert.That(tab.OpenSpellItemsCommand.CanExecute(null), Is.True);
 

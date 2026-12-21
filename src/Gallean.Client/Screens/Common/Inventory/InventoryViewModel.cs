@@ -158,16 +158,6 @@ internal sealed partial class InventoryViewModel(GameModel gameModel, IInventory
         ShowItems();
     }
 
-    public void Reset()
-    {
-        slots = [];
-        allItems = [];
-        IsHighlighted = false;
-        Filter = InventoryFilterType.All;
-        CountItems();
-        ShowItems();
-    }
-
     [RelayCommand(CanExecute = nameof(CanSelectFilter))]
     private void SelectFilter(InventoryFilterType type)
     {

@@ -90,7 +90,7 @@ internal sealed partial class ManagementScreenViewModel : AbstractGameScreenView
             fortificationId,
             ScreenMusic.Keep,
             null,
-            screen => new MapStackTabViewModel(gameModel, gameViewModel, screen, stackId));
+            screen => new StackTabViewModel(gameModel, gameViewModel, screen, stackId));
     }
 
     public static ManagementScreenViewModel CreateForSite(

@@ -144,7 +144,7 @@
     <Style Selector="TextBlock.tab">
       <Setter Property="Margin" Value="18,16,18,0" />
       <Setter Property="VerticalAlignment" Value="Top" />
-      <Setter Property="Foreground" Value="{StaticResource TabBarSelectedTextBrush}" />
+      <Setter Property="Foreground" Value="{StaticResource TabBarTextBrush}" />
       <Setter Property="FontFamily" Value="{StaticResource FontFamilySerif}" />
       <Setter Property="FontSize" Value="26" />
     </Style>
