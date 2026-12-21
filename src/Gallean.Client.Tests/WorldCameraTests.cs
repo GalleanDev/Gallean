@@ -261,8 +261,8 @@ public sealed class WorldCameraTests
 
         camera.LookAt(new Point(0, -1000));
 
-        Assert.That(camera.Center, Is.EqualTo(new Point(0, 96)));
-        Assert.That(camera.Target, Is.EqualTo(new Point(0, 96)));
+        Assert.That(camera.Center, Is.EqualTo(new Point(0, 224)));
+        Assert.That(camera.Target, Is.EqualTo(new Point(0, 224)));
     }
 
     [Test]
@@ -273,7 +273,7 @@ public sealed class WorldCameraTests
 
         camera.ViewportSize = new Size(640, 320);
 
-        Assert.That(camera.Center, Is.EqualTo(new Point(0, 96)));
-        Assert.That(camera.Target, Is.EqualTo(new Point(0, 96)));
+        Assert.That(camera.Center, Is.EqualTo(new Point(0, 224)));
+        Assert.That(camera.Target, Is.EqualTo(new Point(0, 224)));
     }
 }

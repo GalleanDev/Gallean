@@ -27,7 +27,7 @@ internal sealed class WorldCamera
     private const double SettleThreshold = 0.1;
     private const double SettleSpeedThreshold = 1.0;
     private const double ZoomSettleThreshold = 0.0005;
-    private const double MapEdgeReach = 0.6;
+    private const double MapEdgeReach = 0.7;
 
     private State currentState = new(
         Center: default,
@@ -286,7 +286,7 @@ internal sealed class WorldCamera
         double reachX = state.ViewportSize.Width / 2.0 / scale * MapEdgeReach;
         double reachY = state.ViewportSize.Height / 2.0 / scale * MapEdgeReach;
 
-        return Math.Min(reachX / WorldTransform.TileWidth, reachY / WorldTransform.TileHeight);
+        return (reachX / WorldTransform.TileWidth) + (reachY / WorldTransform.TileHeight);
     }
 
     private static Matrix GetViewMatrix(State state)
