@@ -43,7 +43,7 @@
       <Setter Property="Padding" Value="8,5" />
     </Style>
 
-    <Style Selector="^ local|BarVisual.experience">
+    <Style Selector="^ local|BarVisual.hitpoints, ^ local|BarVisual.experience">
       <Setter Property="Track" Value="{StaticResource ParchmentBarTrackBrush}" />
       <Setter Property="Overlay" Value="{x:Null}" />
       <Setter Property="Relight" Value="{x:Null}" />
