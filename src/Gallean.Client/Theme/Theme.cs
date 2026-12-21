@@ -1117,7 +1117,7 @@ internal static class Theme
             public static Color HighlightOverlayOuterColor { get; } = Color.FromArgb(128, 255, 192, 80);
             public static Color HighlightOverlayEdgeColor { get; } = Color.FromArgb(230, 255, 216, 140);
             public static Color DisabledOverlayColor { get; } = Color.FromArgb(140, 10, 9, 10);
-            public static Color PlateIconColor { get; } = Color.FromRgb(196, 158, 98);
+            public static Color PlateIconColor { get; } = Color.FromRgb(196, 177, 130);
             public static Color PlateHoverIconColor { get; } = Color.FromRgb(255, 240, 206);
             public static Color PlateHoverIconGlowColor { get; } = Color.FromRgb(255, 190, 92);
         }
