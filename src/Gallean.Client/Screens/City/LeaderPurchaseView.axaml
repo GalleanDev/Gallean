@@ -11,7 +11,7 @@
   </UserControl.Styles>
 
   <Border Background="{StaticResource ModalBackdropBrush}" local:Backdrop.CloseCommand="{Binding CloseCommand}">
-    <local:ModalPanel Width="480" MaxHeight="720" Title="{local:Text 'Hire leader'}" InitialFocus="{Binding #CloseButton}">
+    <local:ModalPanel Width="560" MaxHeight="720" Title="{local:Text 'Hire leader'}" InitialFocus="{Binding #CloseButton}">
 
       <local:ModalPanel.Footer>
         <Button x:Name="CloseButton"
