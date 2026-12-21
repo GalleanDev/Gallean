@@ -431,7 +431,7 @@ internal static class Theme
     public static class LeaderUpgrade
     {
         public static Color GlowColor { get; } = Color.FromArgb(150, 243, 217, 147);
-        public static Color SmokeColor { get; } = Color.FromArgb(160, 196, 176, 226);
+        public static Color SmokeColor { get; } = Color.FromArgb(220, 40, 26, 14);
     }
 
     public static class Briefing
