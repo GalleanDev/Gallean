@@ -301,17 +301,15 @@
   </Style>
 
   <Style Selector="Panel.world-resources">
-    <Setter Property="Width" Value="305.28" />
-    <Setter Property="Height" Value="16.64" />
+    <Setter Property="Height" Value="32" />
+    <Setter Property="Margin" Value="0,0,184.5,0" />
+    <Setter Property="HorizontalAlignment" Value="Right" />
+    <Setter Property="VerticalAlignment" Value="Top" />
     <Setter Property="Background" Value="Transparent" />
   </Style>
-  <Style Selector="Panel.world-resources Viewbox">
-    <Setter Property="Margin" Value="4.24,-6.36,8.48,-6.36" />
-    <Setter Property="HorizontalAlignment" Value="Right" />
-    <Setter Property="Stretch" Value="Uniform" />
-    <Setter Property="StretchDirection" Value="DownOnly" />
-  </Style>
   <Style Selector="Panel.world-resources ContentControl">
+    <Setter Property="Margin" Value="12,0" />
+    <Setter Property="VerticalAlignment" Value="Center" />
     <Setter Property="IsHitTestVisible" Value="False" />
     <Setter Property="Foreground" Value="{StaticResource WorldEndTurnTextBrush}" />
     <Setter Property="FontFamily" Value="{StaticResource FontFamilySerif}" />
