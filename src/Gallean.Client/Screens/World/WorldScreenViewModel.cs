@@ -1838,6 +1838,9 @@ internal sealed partial class WorldScreenViewModel :
         {
             StackItems[position].Hotkey = FormatStackHotkey(position);
         }
+
+        SelectPreviousStackCommand.NotifyCanExecuteChanged();
+        SelectNextStackCommand.NotifyCanExecuteChanged();
     }
 
     private static string FormatStackHotkey(int position)
