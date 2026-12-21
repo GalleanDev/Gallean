@@ -11,6 +11,7 @@ internal closed record UnitStatusViewModel
     public abstract Color Color { get; }
     public virtual Color? Overlay => null;
     public virtual int Count => 1;
+    public string CountText => $"×{Count}";
 
     public static IReadOnlyList<UnitStatusViewModel> CreateAll(
         IEnumerable<BattleUnitState.StatusEffect> statusEffects,

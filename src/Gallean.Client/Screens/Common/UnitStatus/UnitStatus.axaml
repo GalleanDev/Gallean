@@ -2,16 +2,6 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:local="clr-namespace:Gallean.Client">
   <Styles.Resources>
-    <ImageBrush x:Key="ParchmentLeatherBrush"
-                Source="avares://Gallean.Client/Theme/Assets/Leather.webp"
-                TileMode="Tile"
-                Stretch="Fill"
-                DestinationRect="0,0,640,128" />
-    <CroppedBitmap x:Key="ParchmentCommonStampImage" Source="avares://Gallean.Client/Theme/Assets/ParchmentStamps.webp" SourceRect="0,0,66,66" />
-    <CroppedBitmap x:Key="ParchmentSkillStampImage" Source="avares://Gallean.Client/Theme/Assets/ParchmentStamps.webp" SourceRect="66,0,66,66" />
-    <CroppedBitmap x:Key="ParchmentLeadershipStampImage" Source="avares://Gallean.Client/Theme/Assets/ParchmentStamps.webp" SourceRect="132,0,66,66" />
-    <CroppedBitmap x:Key="ParchmentProtectionStampImage" Source="avares://Gallean.Client/Theme/Assets/ParchmentStamps.webp" SourceRect="198,0,66,66" />
-
     <DataTemplate x:Key="UnitStatusBadgeTemplate" x:DataType="local:UnitStatusViewModel">
       <Panel Classes="status-badge" Background="Transparent">
         <ToolTip.Tip>
@@ -37,28 +27,28 @@
     </DataTemplate>
 
     <DataTemplate x:Key="UnitStatusRowTemplate" x:DataType="local:UnitStatusViewModel">
-      <Border Classes="status-row">
-        <Panel>
-          <local:TextureFrameVisual />
-          <Grid ColumnDefinitions="Auto,*" Margin="14,11,14,12">
-            <ContentControl Grid.Column="0"
-                            Content="{Binding}"
-                            ContentTemplate="{StaticResource UnitStatusBadgeTemplate}"
-                            VerticalAlignment="Top"
-                            ClipToBounds="False" />
-            <StackPanel Grid.Column="1" Spacing="2" Margin="12,0,0,0">
-              <StackPanel Orientation="Horizontal" Spacing="8">
-                <TextBlock Text="{Binding Name}"
-                           Classes="caption status-name"
-                           Foreground="{Binding Color, Converter={x:Static local:ColorToBrushConverter.Instance}}" />
-              </StackPanel>
-              <TextBlock local:TextRuns.Spans="{Binding Description}"
-                         Classes="caption status-description"
-                         TextWrapping="Wrap" />
+      <Panel Classes="status-row">
+        <Border Classes="status-row-wash" Background="{Binding Color, Converter={x:Static local:ColorToParchmentInkBrushConverter.Instance}}" />
+        <Grid ColumnDefinitions="Auto,*" Classes="status-row-content">
+          <local:IconVisual Grid.Column="0"
+                            Classes="status-row-icon"
+                            Moniker="{Binding Icon}"
+                            Foreground="{Binding Color, Converter={x:Static local:ColorToParchmentInkBrushConverter.Instance}}" />
+          <StackPanel Grid.Column="1" Classes="status-row-text">
+            <StackPanel Orientation="Horizontal" Spacing="6">
+              <TextBlock Text="{Binding Name}"
+                         Classes="caption status-name"
+                         Foreground="{Binding Color, Converter={x:Static local:ColorToParchmentInkBrushConverter.Instance}}" />
+              <TextBlock Text="{Binding CountText}"
+                         Classes="caption status-count"
+                         IsVisible="{Binding Count, Converter={x:Static local:GreaterThanConverter.Instance}, ConverterParameter=1}" />
             </StackPanel>
-          </Grid>
-        </Panel>
-      </Border>
+            <TextBlock local:TextRuns.Spans="{Binding Description}"
+                       Classes="caption status-description"
+                       TextWrapping="Wrap" />
+          </StackPanel>
+        </Grid>
+      </Panel>
     </DataTemplate>
 
     <DataTemplate x:Key="UnitPermanentModifierTemplate" x:DataType="local:UnitPermanentModifierViewModel">
@@ -101,22 +91,16 @@
                        IsVisible="{Binding Effects, Converter={x:Static ObjectConverters.IsNotNull}}" />
           </StackPanel>
         </ToolTip.Tip>
-        <Panel>
-          <Rectangle Classes="permanent-modifier-outline" />
-          <StackPanel Orientation="Horizontal">
-            <Border Classes="permanent-modifier-cap">
-              <Panel>
-                <Image Classes="permanent-modifier-stamp" />
-                <local:BadgeIconVisual Classes="permanent-modifier-icon" Moniker="{Binding Icon}" />
-              </Panel>
-            </Border>
-            <TextBlock Classes="caption permanent-modifier-name" Text="{Binding Name}" VerticalAlignment="Center" />
-            <StackPanel Orientation="Horizontal" IsVisible="{Binding Count, Converter={x:Static local:GreaterThanConverter.Instance}, ConverterParameter=1}">
-              <Rectangle Classes="permanent-modifier-divider" />
-              <TextBlock Classes="caption permanent-modifier-count" Text="{Binding CountText}" VerticalAlignment="Center" />
-            </StackPanel>
+        <StackPanel Orientation="Horizontal">
+          <Border Classes="permanent-modifier-cap">
+            <local:BadgeIconVisual Classes="permanent-modifier-icon" Moniker="{Binding Icon}" />
+          </Border>
+          <TextBlock Classes="caption permanent-modifier-name" Text="{Binding Name}" VerticalAlignment="Center" />
+          <StackPanel Orientation="Horizontal" IsVisible="{Binding Count, Converter={x:Static local:GreaterThanConverter.Instance}, ConverterParameter=1}">
+            <Rectangle Classes="permanent-modifier-divider" />
+            <TextBlock Classes="caption permanent-modifier-count" Text="{Binding CountText}" VerticalAlignment="Center" />
           </StackPanel>
-        </Panel>
+        </StackPanel>
       </Border>
     </DataTemplate>
   </Styles.Resources>
@@ -184,8 +168,32 @@
     <Setter Property="VerticalAlignment" Value="Center" />
   </Style>
 
-  <Style Selector="Border.status-row">
+  <Style Selector="Panel.status-row">
     <Setter Property="Margin" Value="0,0,0,8" />
+  </Style>
+  <Style Selector="Panel.status-row > Border.status-row-wash">
+    <Setter Property="CornerRadius" Value="{StaticResource RadiusLg}" />
+    <Setter Property="Opacity" Value="0.1" />
+  </Style>
+  <Style Selector="Panel.status-row > Grid.status-row-content">
+    <Setter Property="Margin" Value="10,7,12,8" />
+  </Style>
+  <Style Selector="Panel.status-row local|IconVisual.status-row-icon">
+    <Setter Property="Width" Value="18" />
+    <Setter Property="Height" Value="18" />
+    <Setter Property="VerticalAlignment" Value="Top" />
+  </Style>
+  <Style Selector="Panel.status-row StackPanel.status-row-text">
+    <Setter Property="Margin" Value="10,0,0,0" />
+    <Setter Property="Spacing" Value="1" />
+  </Style>
+  <Style Selector="Panel.status-row TextBlock.status-name">
+    <Setter Property="FontSize" Value="{StaticResource FontSizeMd}" />
+    <Setter Property="FontWeight" Value="Bold" />
+  </Style>
+  <Style Selector="Panel.status-row TextBlock.status-count">
+    <Setter Property="FontSize" Value="{StaticResource FontSizeMd}" />
+    <Setter Property="Foreground" Value="{StaticResource ParchmentMutedInkBrush}" />
   </Style>
   <Style Selector="ItemsControl.permanent-modifiers">
     <Setter Property="ItemsPanel">
@@ -201,9 +209,6 @@
     <Setter Property="BorderThickness" Value="1" />
     <Setter Property="CornerRadius" Value="{StaticResource RadiusXl}" />
     <Setter Property="ToolTip.ShowDelay" Value="0" />
-  </Style>
-  <Style Selector="Border.permanent-modifier Rectangle.permanent-modifier-outline, Border.permanent-modifier Image.permanent-modifier-stamp">
-    <Setter Property="IsVisible" Value="False" />
   </Style>
   <Style Selector="Border.permanent-modifier local|BadgeIconVisual.permanent-modifier-icon">
     <Setter Property="Width" Value="14" />
@@ -243,90 +248,76 @@
   </Style>
 
   <Style Selector="local|ParchmentDecorator, local|ModalPanel">
-    <Style Selector="^ Border.status-row">
-      <Setter Property="Background" Value="{StaticResource ParchmentLeatherBrush}" />
-      <Setter Property="CornerRadius" Value="7" />
-      <Setter Property="BoxShadow" Value="{x:Static local:Theme+Parchment.LeatherShadow}" />
-    </Style>
-    <Style Selector="^ Border.status-row local|TextureFrameVisual">
-      <Setter Property="Texture" Value="avares://Gallean.Client/Theme/Assets/LeatherFrame.webp" />
-      <Setter Property="FrameThickness" Value="11,13,12.5,14" />
-    </Style>
-    <Style Selector="^ Border.status-row TextBlock.status-name">
-      <Setter Property="FontSize" Value="{StaticResource FontSizeMd}" />
-    </Style>
-    <Style Selector="^ Border.status-row TextBlock.status-description">
-      <Setter Property="Foreground" Value="{StaticResource ParchmentLeatherTextBrush}" />
-    </Style>
-
     <Style Selector="^ ItemsControl.permanent-modifiers">
-      <Setter Property="ClipToBounds" Value="False" />
       <Setter Property="ItemsPanel">
         <ItemsPanelTemplate>
-          <WrapPanel ItemSpacing="12" LineSpacing="10" />
+          <WrapPanel ItemSpacing="8" LineSpacing="8" />
         </ItemsPanelTemplate>
       </Setter>
     </Style>
     <Style Selector="^ Border.permanent-modifier">
-      <Setter Property="Background" Value="{StaticResource ParchmentLeatherBrush}" />
-      <Setter Property="BorderBrush" Value="{StaticResource ParchmentLeatherBorderBrush}" />
-      <Setter Property="CornerRadius" Value="15" />
-      <Setter Property="BoxShadow" Value="{x:Static local:Theme+Parchment.PermanentModifierShadow}" />
-    </Style>
-    <Style Selector="^ Border.permanent-modifier Rectangle.permanent-modifier-outline">
-      <Setter Property="IsVisible" Value="True" />
-      <Setter Property="Margin" Value="3" />
-      <Setter Property="RadiusX" Value="11" />
-      <Setter Property="RadiusY" Value="11" />
-      <Setter Property="Fill" Value="{StaticResource ParchmentLeatherFaceGradientBrush}" />
-      <Setter Property="Stroke" Value="{StaticResource ParchmentLeatherOutlineBrush}" />
-      <Setter Property="StrokeThickness" Value="1" />
-      <Setter Property="StrokeDashArray" Value="2,3" />
+      <Setter Property="Background" Value="{StaticResource ParchmentPermanentModifierCommonWashBrush}" />
+      <Setter Property="BorderBrush" Value="{StaticResource ParchmentPermanentModifierCommonOutlineBrush}" />
+      <Setter Property="CornerRadius" Value="13" />
     </Style>
     <Style Selector="^ Border.permanent-modifier Border.permanent-modifier-cap">
-      <Setter Property="Width" Value="36" />
-      <Setter Property="Height" Value="36" />
-      <Setter Property="Margin" Value="-6,-4,0,-4" />
-      <Setter Property="Padding" Value="0" />
+      <Setter Property="Padding" Value="9,4,0,4" />
       <Setter Property="Background" Value="{x:Null}" />
     </Style>
-    <Style Selector="^ Border.permanent-modifier Image.permanent-modifier-stamp">
-      <Setter Property="IsVisible" Value="True" />
-      <Setter Property="Stretch" Value="Fill" />
-      <Setter Property="Source" Value="{StaticResource ParchmentCommonStampImage}" />
-      <Setter Property="Effect">
-        <DropShadowEffect OffsetX="0" OffsetY="1" BlurRadius="3" Color="{x:Static local:Theme+Parchment+Seal.ShadowColor}" />
-      </Setter>
-    </Style>
-    <Style Selector="^ Border.permanent-modifier.skill Image.permanent-modifier-stamp">
-      <Setter Property="Source" Value="{StaticResource ParchmentSkillStampImage}" />
-    </Style>
-    <Style Selector="^ Border.permanent-modifier.leadership Image.permanent-modifier-stamp">
-      <Setter Property="Source" Value="{StaticResource ParchmentLeadershipStampImage}" />
-    </Style>
-    <Style Selector="^ Border.permanent-modifier.protection Image.permanent-modifier-stamp">
-      <Setter Property="Source" Value="{StaticResource ParchmentProtectionStampImage}" />
-    </Style>
     <Style Selector="^ Border.permanent-modifier local|BadgeIconVisual.permanent-modifier-icon">
-      <Setter Property="Width" Value="18" />
-      <Setter Property="Height" Value="18" />
-      <Setter Property="HorizontalAlignment" Value="Center" />
-      <Setter Property="Foreground" Value="{StaticResource ParchmentLeatherTextBrush}" />
-      <Setter Property="Shadow" Value="{StaticResource BadgeIconShadowBrush}" />
+      <Setter Property="Width" Value="16" />
+      <Setter Property="Height" Value="16" />
+      <Setter Property="Foreground" Value="{StaticResource ParchmentPermanentModifierCommonInkBrush}" />
     </Style>
     <Style Selector="^ Border.permanent-modifier TextBlock.permanent-modifier-name">
-      <Setter Property="Margin" Value="8,3,14,4" />
-    </Style>
-    <Style Selector="^ Border.permanent-modifier TextBlock.permanent-modifier-count">
-      <Setter Property="Margin" Value="9,3,13,4" />
+      <Setter Property="Margin" Value="6,3,12,4" />
     </Style>
     <Style Selector="^ Border.permanent-modifier Rectangle.permanent-modifier-divider">
-      <Setter Property="Margin" Value="0,4" />
-      <Setter Property="Fill" Value="{StaticResource ParchmentLeatherOutlineBrush}" />
+      <Setter Property="Margin" Value="0,5" />
+      <Setter Property="Fill" Value="{StaticResource ParchmentPermanentModifierCommonOutlineBrush}" />
+    </Style>
+    <Style Selector="^ Border.permanent-modifier TextBlock.permanent-modifier-count">
+      <Setter Property="Margin" Value="7,3,11,4" />
     </Style>
     <Style Selector="^ Border.permanent-modifier TextBlock.permanent-modifier-name, ^ Border.permanent-modifier TextBlock.permanent-modifier-count">
       <Setter Property="FontSize" Value="{StaticResource FontSizeMd}" />
-      <Setter Property="Foreground" Value="{StaticResource ParchmentLeatherTextBrush}" />
+      <Setter Property="Foreground" Value="{StaticResource ParchmentInkBrush}" />
+    </Style>
+    <Style Selector="^ Border.permanent-modifier TextBlock.permanent-modifier-count">
+      <Setter Property="Foreground" Value="{StaticResource ParchmentMutedInkBrush}" />
+    </Style>
+
+    <Style Selector="^ Border.permanent-modifier.skill">
+      <Setter Property="Background" Value="{StaticResource ParchmentPermanentModifierSkillWashBrush}" />
+      <Setter Property="BorderBrush" Value="{StaticResource ParchmentPermanentModifierSkillOutlineBrush}" />
+    </Style>
+    <Style Selector="^ Border.permanent-modifier.skill local|BadgeIconVisual.permanent-modifier-icon">
+      <Setter Property="Foreground" Value="{StaticResource ParchmentPermanentModifierSkillInkBrush}" />
+    </Style>
+    <Style Selector="^ Border.permanent-modifier.skill Rectangle.permanent-modifier-divider">
+      <Setter Property="Fill" Value="{StaticResource ParchmentPermanentModifierSkillOutlineBrush}" />
+    </Style>
+
+    <Style Selector="^ Border.permanent-modifier.leadership">
+      <Setter Property="Background" Value="{StaticResource ParchmentPermanentModifierLeadershipWashBrush}" />
+      <Setter Property="BorderBrush" Value="{StaticResource ParchmentPermanentModifierLeadershipOutlineBrush}" />
+    </Style>
+    <Style Selector="^ Border.permanent-modifier.leadership local|BadgeIconVisual.permanent-modifier-icon">
+      <Setter Property="Foreground" Value="{StaticResource ParchmentPermanentModifierLeadershipInkBrush}" />
+    </Style>
+    <Style Selector="^ Border.permanent-modifier.leadership Rectangle.permanent-modifier-divider">
+      <Setter Property="Fill" Value="{StaticResource ParchmentPermanentModifierLeadershipOutlineBrush}" />
+    </Style>
+
+    <Style Selector="^ Border.permanent-modifier.protection">
+      <Setter Property="Background" Value="{StaticResource ParchmentPermanentModifierProtectionWashBrush}" />
+      <Setter Property="BorderBrush" Value="{StaticResource ParchmentPermanentModifierProtectionOutlineBrush}" />
+    </Style>
+    <Style Selector="^ Border.permanent-modifier.protection local|BadgeIconVisual.permanent-modifier-icon">
+      <Setter Property="Foreground" Value="{StaticResource ParchmentPermanentModifierProtectionInkBrush}" />
+    </Style>
+    <Style Selector="^ Border.permanent-modifier.protection Rectangle.permanent-modifier-divider">
+      <Setter Property="Fill" Value="{StaticResource ParchmentPermanentModifierProtectionOutlineBrush}" />
     </Style>
   </Style>
 </Styles>

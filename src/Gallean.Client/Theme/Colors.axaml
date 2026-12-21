@@ -187,12 +187,18 @@
   <SolidColorBrush x:Key="ParchmentLeatherBorderBrush" Color="{x:Static local:Theme+Parchment.LeatherBorderColor}" />
   <SolidColorBrush x:Key="ParchmentLeatherTextBrush" Color="{x:Static local:Theme+Parchment.LeatherTextColor}" />
   <SolidColorBrush x:Key="ParchmentLeatherOutlineBrush" Color="{x:Static local:Theme+Parchment.LeatherOutlineColor}" />
-  <SolidColorBrush x:Key="ParchmentLeatherFaceTopBrush" Color="{x:Static local:Theme+Parchment.LeatherFaceTopColor}" />
-  <SolidColorBrush x:Key="ParchmentLeatherFaceBottomBrush" Color="{x:Static local:Theme+Parchment.LeatherFaceBottomColor}" />
-  <LinearGradientBrush x:Key="ParchmentLeatherFaceGradientBrush" StartPoint="50%,0%" EndPoint="50%,100%">
-    <GradientStop Offset="0" Color="{x:Static local:Theme+Parchment.LeatherFaceTopColor}" />
-    <GradientStop Offset="1" Color="{x:Static local:Theme+Parchment.LeatherFaceBottomColor}" />
-  </LinearGradientBrush>
+  <SolidColorBrush x:Key="ParchmentPermanentModifierCommonInkBrush" Color="{x:Static local:Theme+Parchment+PermanentModifier+Common.InkColor}" />
+  <SolidColorBrush x:Key="ParchmentPermanentModifierCommonWashBrush" Color="{x:Static local:Theme+Parchment+PermanentModifier+Common.WashColor}" />
+  <SolidColorBrush x:Key="ParchmentPermanentModifierCommonOutlineBrush" Color="{x:Static local:Theme+Parchment+PermanentModifier+Common.OutlineColor}" />
+  <SolidColorBrush x:Key="ParchmentPermanentModifierSkillInkBrush" Color="{x:Static local:Theme+Parchment+PermanentModifier+Skill.InkColor}" />
+  <SolidColorBrush x:Key="ParchmentPermanentModifierSkillWashBrush" Color="{x:Static local:Theme+Parchment+PermanentModifier+Skill.WashColor}" />
+  <SolidColorBrush x:Key="ParchmentPermanentModifierSkillOutlineBrush" Color="{x:Static local:Theme+Parchment+PermanentModifier+Skill.OutlineColor}" />
+  <SolidColorBrush x:Key="ParchmentPermanentModifierLeadershipInkBrush" Color="{x:Static local:Theme+Parchment+PermanentModifier+Leadership.InkColor}" />
+  <SolidColorBrush x:Key="ParchmentPermanentModifierLeadershipWashBrush" Color="{x:Static local:Theme+Parchment+PermanentModifier+Leadership.WashColor}" />
+  <SolidColorBrush x:Key="ParchmentPermanentModifierLeadershipOutlineBrush" Color="{x:Static local:Theme+Parchment+PermanentModifier+Leadership.OutlineColor}" />
+  <SolidColorBrush x:Key="ParchmentPermanentModifierProtectionInkBrush" Color="{x:Static local:Theme+Parchment+PermanentModifier+Protection.InkColor}" />
+  <SolidColorBrush x:Key="ParchmentPermanentModifierProtectionWashBrush" Color="{x:Static local:Theme+Parchment+PermanentModifier+Protection.WashColor}" />
+  <SolidColorBrush x:Key="ParchmentPermanentModifierProtectionOutlineBrush" Color="{x:Static local:Theme+Parchment+PermanentModifier+Protection.OutlineColor}" />
   <SolidColorBrush x:Key="ParchmentRowSelectedBrush" Color="{x:Static local:Theme+Parchment.RowSelectedColor}" />
   <SolidColorBrush x:Key="ParchmentBarTrackBrush" Color="{x:Static local:Theme+Parchment.BarTrackColor}" />
   <SolidColorBrush x:Key="ParchmentTextBoxSelectionBrush" Color="{x:Static local:Theme+Parchment.TextBoxSelectionColor}" />

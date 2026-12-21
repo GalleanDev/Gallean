@@ -55,8 +55,6 @@ internal static class Theme
         public static Color LeatherBorderColor { get; } = Color.FromRgb(30, 18, 10);
         public static Color LeatherTextColor { get; } = Color.FromRgb(250, 230, 188);
         public static Color LeatherOutlineColor { get; } = Color.FromRgb(132, 94, 56);
-        public static Color LeatherFaceTopColor { get; } = Color.FromArgb(46, 226, 160, 104);
-        public static Color LeatherFaceBottomColor { get; } = Color.FromArgb(10, 226, 160, 104);
         public static Color RowSelectedColor { get; } = Color.FromArgb(64, 70, 36, 0);
         public static Color BarTrackColor { get; } = Color.FromArgb(34, 70, 36, 0);
         public static Color TextBoxSelectionColor { get; } = Color.FromArgb(72, 112, 5, 0);
@@ -134,50 +132,38 @@ internal static class Theme
             public static Color SuccessDisabledFaceBottomColor { get; } = Color.FromRgb(34, 41, 29);
         }
 
-        private static Color LeatherShadowColor { get; } = Color.FromArgb(128, 18, 10, 6);
-        private static Color LeatherBevelLightColor { get; } = Color.FromArgb(70, 236, 190, 140);
-        private static Color LeatherBevelShadowColor { get; } = Color.FromArgb(150, 12, 6, 3);
+        public static class PermanentModifier
+        {
+            public static class Common
+            {
+                public static Color InkColor { get; } = Color.FromRgb(112, 5, 0);
+                public static Color WashColor { get; } = Color.FromArgb(30, 176, 40, 16);
+                public static Color OutlineColor { get; } = Color.FromArgb(80, 112, 5, 0);
+            }
+
+            public static class Skill
+            {
+                public static Color InkColor { get; } = Color.FromRgb(0, 53, 101);
+                public static Color WashColor { get; } = Color.FromArgb(30, 40, 96, 176);
+                public static Color OutlineColor { get; } = Color.FromArgb(80, 0, 53, 101);
+            }
+
+            public static class Leadership
+            {
+                public static Color InkColor { get; } = Color.FromRgb(87, 40, 0);
+                public static Color WashColor { get; } = Color.FromArgb(36, 196, 112, 24);
+                public static Color OutlineColor { get; } = Color.FromArgb(80, 87, 40, 0);
+            }
+
+            public static class Protection
+            {
+                public static Color InkColor { get; } = Color.FromRgb(88, 1, 114);
+                public static Color WashColor { get; } = Color.FromArgb(28, 128, 40, 160);
+                public static Color OutlineColor { get; } = Color.FromArgb(80, 88, 1, 114);
+            }
+        }
+
         private static Color EmptyFrameInnerShadowColor { get; } = Color.FromArgb(150, 190, 112, 45);
-
-        public static BoxShadows LeatherShadow { get; } = new(
-            new BoxShadow
-            {
-                OffsetX = 0,
-                OffsetY = 1,
-                Blur = 3,
-                Spread = 0,
-                Color = LeatherShadowColor
-            });
-
-        public static BoxShadows PermanentModifierShadow { get; } = new(
-            new BoxShadow
-            {
-                OffsetX = 0,
-                OffsetY = 1,
-                Blur = 3,
-                Spread = 0,
-                Color = LeatherShadowColor
-            },
-            [
-                new BoxShadow
-                {
-                    OffsetX = 0,
-                    OffsetY = 1,
-                    Blur = 0,
-                    Spread = 0,
-                    Color = LeatherBevelLightColor,
-                    IsInset = true
-                },
-                new BoxShadow
-                {
-                    OffsetX = 0,
-                    OffsetY = -1,
-                    Blur = 1,
-                    Spread = 0,
-                    Color = LeatherBevelShadowColor,
-                    IsInset = true
-                }
-            ]);
 
         public static BoxShadows EmptyFrameInnerShadow { get; } = new(new BoxShadow
         {

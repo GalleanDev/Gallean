@@ -490,7 +490,7 @@
       <Setter Property="Foreground" Value="{StaticResource ParchmentScenarioTextObjectBrush}" />
     </Style>
 
-    <Style Selector="^ local|UnitPortrait, ^ Border.status-row">
+    <Style Selector="^ local|UnitPortrait">
       <Setter Property="TextElement.Foreground" Value="{StaticResource PrimaryTextBrush}" />
 
       <Style Selector="^ local|OutlinedTextBlock, ^ TextBlock.display, ^ TextBlock.h1, ^ TextBlock.h2, ^ TextBlock.h3, ^ TextBlock.h4, ^ TextBlock.label">
