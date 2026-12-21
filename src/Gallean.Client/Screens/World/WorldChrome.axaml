@@ -281,22 +281,12 @@
     <Setter Property="MapAspectRatio" Value="1.6" />
   </Style>
 
-  <Style Selector="Canvas.world-end-turn">
+  <Style Selector="Panel.world-end-turn">
     <Setter Property="Width" Value="545.9" />
-    <Setter Property="Height" Value="179.67" />
     <Setter Property="HorizontalAlignment" Value="Right" />
     <Setter Property="VerticalAlignment" Value="Bottom" />
   </Style>
-  <Style Selector="Canvas.world-end-turn > Path">
-    <Setter Property="Fill" Value="Transparent" />
-  </Style>
-  <Style Selector="Canvas.world-end-turn > Image">
-    <Setter Property="Width" Value="545.9" />
-    <Setter Property="Height" Value="179.67" />
-    <Setter Property="Stretch" Value="Fill" />
-    <Setter Property="IsHitTestVisible" Value="False" />
-  </Style>
-  <Style Selector="Canvas.world-end-turn > local|AnchorPanel.world-caption-anchor">
+  <Style Selector="Panel.world-end-turn > Canvas > local|AnchorPanel.world-caption-anchor">
     <Setter Property="Width" Value="126.14" />
   </Style>
 
@@ -334,17 +324,6 @@
       </ControlTemplate>
     </Setter>
   </Style>
-  <Style Selector="Button.world-plate /template/ ContentPresenter#PlateContent">
-    <Setter Property="Opacity" Value="0" />
-    <Setter Property="Transitions">
-      <Transitions>
-        <DoubleTransition Property="Opacity" Duration="0:0:0.15" />
-      </Transitions>
-    </Setter>
-  </Style>
-  <Style Selector="Button.world-plate:pointerover /template/ ContentPresenter#PlateContent">
-    <Setter Property="Opacity" Value="1" />
-  </Style>
   <Style Selector="Button.world-plate /template/ Border#DisabledOverlay">
     <Setter Property="IsVisible" Value="False" />
     <Setter Property="IsHitTestVisible" Value="False" />
@@ -358,13 +337,21 @@
     <Setter Property="Width" Value="21.46" />
     <Setter Property="Height" Value="21.46" />
     <Setter Property="Foreground" Value="{StaticResource WorldEndTurnPlateIconBrush}" />
+    <Setter Property="Transitions">
+      <Transitions>
+        <BrushTransition Property="Foreground" Duration="0:0:0.15" />
+      </Transitions>
+    </Setter>
+  </Style>
+  <Style Selector="Button.world-plate:pointerover local|IconVisual">
+    <Setter Property="Foreground" Value="{StaticResource WorldEndTurnPlateHoverIconBrush}" />
     <Setter Property="Effect">
-      <DropShadowEffect OffsetX="0" OffsetY="0" BlurRadius="8" Opacity="1" Color="{x:Static local:Theme+World+EndTurn.PlateIconGlowColor}" />
+      <DropShadowEffect OffsetX="0" OffsetY="0" BlurRadius="8" Opacity="1" Color="{x:Static local:Theme+World+EndTurn.PlateHoverIconGlowColor}" />
     </Setter>
   </Style>
   <Style Selector="Button.world-plate:pressed local|IconVisual">
     <Setter Property="Effect">
-      <DropShadowEffect OffsetX="0" OffsetY="0" BlurRadius="3" Opacity="1" Color="{x:Static local:Theme+World+EndTurn.PlateIconGlowColor}" />
+      <DropShadowEffect OffsetX="0" OffsetY="0" BlurRadius="3" Opacity="1" Color="{x:Static local:Theme+World+EndTurn.PlateHoverIconGlowColor}" />
     </Setter>
   </Style>
 

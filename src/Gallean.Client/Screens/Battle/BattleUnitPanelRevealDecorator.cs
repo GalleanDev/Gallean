@@ -4,11 +4,9 @@ using Avalonia.Media;
 
 namespace Gallean.Client;
 
-internal sealed partial class BattlePortraitRevealDecorator : Decorator
+internal sealed partial class BattleUnitPanelRevealDecorator : Decorator
 {
-    private const double Rise = 16.0;
-
-    private static readonly TimeSpan Duration = TimeSpan.FromSeconds(0.3);
+    private static readonly TimeSpan Duration = TimeSpan.FromSeconds(0.35);
 
     private readonly TranslateTransform transform = new();
 
@@ -17,7 +15,7 @@ internal sealed partial class BattlePortraitRevealDecorator : Decorator
     private bool revealing;
     private bool frameRequested;
 
-    public BattlePortraitRevealDecorator()
+    public BattleUnitPanelRevealDecorator()
     {
         RenderTransform = transform;
     }
@@ -99,6 +97,6 @@ internal sealed partial class BattlePortraitRevealDecorator : Decorator
         double eased = AnimationEasing.Decelerate.Ease(progress);
 
         Opacity = eased;
-        transform.Y = Rise * (1 - eased);
+        transform.Y = Bounds.Height * (1 - eased);
     }
 }

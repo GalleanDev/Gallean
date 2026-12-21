@@ -918,21 +918,21 @@
     </Setter>
   </Style>
 
-  <Style Selector="Panel.iron-socket-column">
+  <Style Selector="Panel.iron-socket-column, Panel.iron-socket-row > LayoutTransformControl > DockPanel">
     <Setter Property="Width" Value="70" />
   </Style>
-  <Style Selector="Panel.iron-socket-column > DockPanel > Image">
+  <Style Selector="Panel.iron-socket-column > DockPanel > Image, Panel.iron-socket-row > LayoutTransformControl > DockPanel > Image">
     <Setter Property="Stretch" Value="Fill" />
   </Style>
-  <Style Selector="Panel.iron-socket-column > DockPanel > Image[(DockPanel.Dock)=Top]">
+  <Style Selector="Panel.iron-socket-column > DockPanel > Image[(DockPanel.Dock)=Top], Panel.iron-socket-row > LayoutTransformControl > DockPanel > Image[(DockPanel.Dock)=Top]">
     <Setter Property="Height" Value="53.9" />
     <Setter Property="Margin" Value="0,0,0,-1.4" />
   </Style>
-  <Style Selector="Panel.iron-socket-column > DockPanel > Image[(DockPanel.Dock)=Bottom]">
+  <Style Selector="Panel.iron-socket-column > DockPanel > Image[(DockPanel.Dock)=Bottom], Panel.iron-socket-row > LayoutTransformControl > DockPanel > Image[(DockPanel.Dock)=Bottom]">
     <Setter Property="Height" Value="55.3" />
     <Setter Property="Margin" Value="0,-1.4,0,0" />
   </Style>
-  <Style Selector="Panel.iron-socket-column > DockPanel > Border">
+  <Style Selector="Panel.iron-socket-column > DockPanel > Border, Panel.iron-socket-row > LayoutTransformControl > DockPanel > Border">
     <Setter Property="Background" Value="{StaticResource IronSocketColumnBrush}" />
   </Style>
   <Style Selector="Panel.iron-socket-column > StackPanel">
@@ -951,6 +951,72 @@
     <Setter Property="Margin" Value="-12,0,0,0" />
     <Setter Property="HorizontalAlignment" Value="Left" />
     <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+
+  <Style Selector="Panel.iron-socket-row > LayoutTransformControl">
+    <Setter Property="LayoutTransform" Value="rotate(-90deg)" />
+  </Style>
+  <Style Selector="Panel.iron-socket-row > StackPanel">
+    <Setter Property="Margin" Value="22.75,0,22.75,0" />
+    <Setter Property="VerticalAlignment" Value="Bottom" />
+    <Setter Property="Orientation" Value="Horizontal" />
+    <Setter Property="Spacing" Value="0.7" />
+  </Style>
+  <Style Selector="Panel.iron-socket-row Button.iron-socket">
+    <Setter Property="ToolTip.Placement" Value="Bottom" />
+    <Setter Property="ToolTip.HorizontalOffset" Value="0" />
+    <Setter Property="ToolTip.VerticalOffset" Value="8" />
+    <Setter Property="ToolTip.ShowDelay" Value="0" />
+    <Setter Property="ToolTip.ShowOnDisabled" Value="True" />
+  </Style>
+  <Style Selector="Panel.iron-socket-row local|HotkeyHint /template/ Panel#PART_Hint">
+    <Setter Property="Margin" Value="0,0,0,-12" />
+    <Setter Property="HorizontalAlignment" Value="Center" />
+    <Setter Property="VerticalAlignment" Value="Bottom" />
+  </Style>
+
+  <Style Selector="Panel.iron-panel">
+    <Setter Property="Height" Value="179.67" />
+  </Style>
+  <Style Selector="Panel.iron-panel > Grid > Path">
+    <Setter Property="Fill" Value="Transparent" />
+  </Style>
+  <Style Selector="Panel.iron-panel > Grid > Path[(Grid.Column)=0]">
+    <Setter Property="Data" Value="M 0,179.67 L 10.6,173.84 L 21.2,143.1 L 31.8,114.48 L 42.4,96.99 L 53,91.16 L 108.65,90.91 L 108.65,179.67 Z" />
+  </Style>
+  <Style Selector="Panel.iron-panel > Grid > Path[(Grid.Column)=2]">
+    <Setter Property="Data" Value="M 0,179.67 L 0,90.66 L 6.1,90.63 L 14.58,83.21 L 25.18,68.9 L 35.78,56.18 L 46.38,54.06 L 171.46,54.06 L 175.7,48.76 L 184.18,36.04 L 194.78,31.8 L 205.38,21.2 L 215.98,15.9 L 228.7,15.9 L 247.78,10.6 L 258.38,6.36 L 279.58,3.18 L 300.78,3.71 L 321.98,12.19 L 343.18,22.26 L 364.38,44.52 L 374.98,67.84 L 379.22,148.4 L 380.28,179.67 Z" />
+  </Style>
+  <Style Selector="Panel.iron-panel > Grid > Image">
+    <Setter Property="VerticalAlignment" Value="Bottom" />
+    <Setter Property="Stretch" Value="Fill" />
+    <Setter Property="IsHitTestVisible" Value="False" />
+  </Style>
+  <Style Selector="Panel.iron-panel > Grid > Image[(Grid.Column)=0]">
+    <Setter Property="Width" Value="108.65" />
+    <Setter Property="Height" Value="93.02" />
+  </Style>
+  <Style Selector="Panel.iron-panel > Grid > Image[(Grid.Column)=2]">
+    <Setter Property="Width" Value="380.28" />
+    <Setter Property="Height" Value="179.67" />
+  </Style>
+  <Style Selector="Panel.iron-panel > Grid > Border">
+    <Setter Property="Height" Value="93.02" />
+    <Setter Property="VerticalAlignment" Value="Bottom" />
+    <Setter Property="Background" Value="{StaticResource IronPanelBrush}" />
+  </Style>
+  <Style Selector="Panel.iron-panel.mirrored > Grid">
+    <Setter Property="RenderTransform" Value="scaleX(-1)" />
+  </Style>
+  <Style Selector="Panel.iron-panel StackPanel.slots">
+    <Setter Property="Margin" Value="59.26,98.83,210.45,0" />
+    <Setter Property="HorizontalAlignment" Value="Left" />
+    <Setter Property="VerticalAlignment" Value="Top" />
+    <Setter Property="Orientation" Value="Horizontal" />
+    <Setter Property="Spacing" Value="8.14" />
+  </Style>
+  <Style Selector="Panel.iron-panel.mirrored StackPanel.slots">
+    <Setter Property="Margin" Value="210.45,98.83,59.26,0" />
   </Style>
 
   <Style Selector="local|PlateChrome.pill">

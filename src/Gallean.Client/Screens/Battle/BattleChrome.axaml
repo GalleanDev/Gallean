@@ -86,113 +86,6 @@
     <Setter Property="Margin" Value="0,14" />
   </Style>
 
-  <Style Selector="Button.socket.ability">
-    <Setter Property="Width" Value="70" />
-    <Setter Property="Height" Value="70" />
-    <Setter Property="Padding" Value="0" />
-  </Style>
-  <Style Selector="Button.socket.item">
-    <Setter Property="ToolTip.Placement" Value="Top" />
-    <Setter Property="ToolTip.VerticalOffset" Value="-8" />
-    <Setter Property="ToolTip.ShowDelay" Value="0" />
-    <Setter Property="ToolTip.ShowOnDisabled" Value="True" />
-  </Style>
-  <Style Selector="Button.socket.item local|SpriteVisual">
-    <Setter Property="Margin" Value="-7" />
-  </Style>
-
-  <Style Selector="StackPanel.action-row">
-    <Setter Property="MinHeight" Value="70" />
-    <Setter Property="Orientation" Value="Horizontal" />
-    <Setter Property="Spacing" Value="12" />
-  </Style>
-  <Style Selector="local|ModalFrameDecorator.action-bar">
-    <Setter Property="VerticalAlignment" Value="Center" />
-  </Style>
-  <Style Selector="local|ModalFrameDecorator.action-bar > StackPanel">
-    <Setter Property="Margin" Value="3,0" />
-    <Setter Property="Orientation" Value="Horizontal" />
-  </Style>
-  <Style Selector="Border.action-divider">
-    <Setter Property="Width" Value="1" />
-    <Setter Property="Margin" Value="3,8" />
-    <Setter Property="Background" Value="{StaticResource BattleActionBarDividerBrush}" />
-  </Style>
-
-  <Style Selector="Button.bar-action">
-    <Setter Property="Width" Value="48" />
-    <Setter Property="Height" Value="54" />
-    <Setter Property="ToolTip.Placement" Value="Top" />
-    <Setter Property="ToolTip.VerticalOffset" Value="-8" />
-    <Setter Property="ToolTip.ShowDelay" Value="0" />
-    <Setter Property="ToolTip.ShowOnDisabled" Value="True" />
-    <Setter Property="FocusAdorner" Value="{x:Null}" />
-    <Setter Property="Template">
-      <ControlTemplate>
-        <Panel Background="Transparent">
-          <Panel x:Name="Backdrop" IsVisible="False">
-            <Border x:Name="Ember" />
-            <Border x:Name="Heat" Height="2" VerticalAlignment="Bottom" />
-          </Panel>
-          <Border x:Name="Face" Margin="4,7" CornerRadius="{StaticResource RadiusSm}" />
-          <ContentPresenter Content="{TemplateBinding Content}"
-                            HorizontalContentAlignment="Center"
-                            VerticalContentAlignment="Center" />
-        </Panel>
-      </ControlTemplate>
-    </Setter>
-  </Style>
-  <Style Selector="Button.bar-action local|IconVisual">
-    <Setter Property="Width" Value="26" />
-    <Setter Property="Height" Value="26" />
-    <Setter Property="Foreground" Value="{StaticResource HudInkBrush}" />
-  </Style>
-  <Style Selector="Button.bar-action.highlighted /template/ Border#Ember">
-    <Setter Property="Background" Value="{StaticResource BattleActionBarSuggestedEmberGradientBrush}" />
-    <Setter Property="OpacityMask" Value="{StaticResource BattleActionBarSuggestedEmberMaskGradientBrush}" />
-  </Style>
-  <Style Selector="Button.bar-action.highlighted /template/ Border#Heat">
-    <Setter Property="Background" Value="{StaticResource BattleActionBarSuggestedHeatGradientBrush}" />
-  </Style>
-  <Style Selector="Button.bar-action.highlighted /template/ Panel#Backdrop">
-    <Setter Property="IsVisible" Value="True" />
-    <Style.Animations>
-      <Animation Duration="0:0:0.7" IterationCount="Infinite" PlaybackDirection="Alternate" Easing="SineEaseInOut">
-        <KeyFrame Cue="0%">
-          <Setter Property="Opacity" Value="0.7" />
-        </KeyFrame>
-        <KeyFrame Cue="100%">
-          <Setter Property="Opacity" Value="1.0" />
-        </KeyFrame>
-      </Animation>
-    </Style.Animations>
-  </Style>
-  <Style Selector="Button.bar-action:pointerover local|IconVisual">
-    <Setter Property="Foreground" Value="{StaticResource HudHoverInkBrush}" />
-  </Style>
-  <Style Selector="Button.bar-action.highlighted local|IconVisual">
-    <Setter Property="Foreground" Value="{StaticResource BattleActionBarSuggestedInkBrush}" />
-  </Style>
-  <Style Selector="Button.bar-action:pointerover /template/ Border#Face">
-    <Setter Property="Background" Value="{StaticResource BattleActionBarHoverFaceBrush}" />
-  </Style>
-  <Style Selector="Button.bar-action:focus-visible /template/ Border#Face">
-    <Setter Property="BorderBrush" Value="{StaticResource FocusRingBrush}" />
-    <Setter Property="BorderThickness" Value="1.5" />
-  </Style>
-  <Style Selector="Button.bar-action:pressed">
-    <Setter Property="Opacity" Value="0.85" />
-  </Style>
-  <Style Selector="Button.bar-action:disabled local|IconVisual">
-    <Setter Property="Foreground" Value="{StaticResource HudDisabledInkBrush}" />
-  </Style>
-  <Style Selector="Button.bar-action:disabled /template/ Border#Face">
-    <Setter Property="Background" Value="{x:Null}" />
-  </Style>
-  <Style Selector="Button.bar-action:disabled /template/ Panel#Backdrop">
-    <Setter Property="IsVisible" Value="False" />
-  </Style>
-
   <Style Selector="Border.target-plate">
     <Setter Property="Padding" Value="8,8,16,8" />
   </Style>
@@ -212,19 +105,124 @@
     <Setter Property="FontSize" Value="{StaticResource FontSizeMd}" />
   </Style>
 
-  <Style Selector="local|PointerTiltDecorator.event-portrait">
-    <Setter Property="Height" Value="340" />
-    <Setter Property="AngleX" Value="8" />
-    <Setter Property="AngleY" Value="14" />
-    <Setter Property="Tilt" Value="2" />
+  <Style Selector="Panel.battle-unit-face">
+    <Setter Property="Width" Value="126.14" />
+    <Setter Property="Height" Value="126.14" />
+    <Setter Property="IsHitTestVisible" Value="False" />
+  </Style>
+  <Style Selector="Panel.battle-unit-face Ellipse.backdrop">
+    <Setter Property="Fill" Value="{StaticResource BattleUnitPanelBackdropBrush}" />
+  </Style>
+  <Style Selector="Border.battle-unit-portrait">
+    <Setter Property="CornerRadius" Value="63.07" />
+    <Setter Property="ClipToBounds" Value="True" />
+  </Style>
+  <Style Selector="Border.battle-unit-portrait local|SpriteVisual">
+    <Setter Property="Stretch" Value="UniformToFill" />
+  </Style>
+  <Style Selector="Border.battle-unit-portrait Border.overlay">
+    <Setter Property="Background" Value="{StaticResource BattleUnitPanelPortraitOverlayGradientBrush}" />
   </Style>
 
-  <Style Selector="local|PointerTiltDecorator.event-portrait.target">
-    <Setter Property="AngleY" Value="-14" />
+  <Style Selector="local|OutlinedTextBlock.battle-unit-name">
+    <Setter Property="Width" Value="126.14" />
+    <Setter Property="Margin" Value="0,86.5,0,0" />
+    <Setter Property="Padding" Value="14.84,0" />
+    <Setter Property="IsHitTestVisible" Value="False" />
+    <Setter Property="TextAlignment" Value="Center" />
+    <Setter Property="TextWrapping" Value="Wrap" />
+    <Setter Property="Foreground" Value="{StaticResource BattleUnitPanelTextBrush}" />
+    <Setter Property="FontFamily" Value="{StaticResource FontFamilySerif}" />
+    <Setter Property="FontSize" Value="14.84" />
+    <Setter Property="FontWeight" Value="Bold" />
+    <Setter Property="Outline" Value="{StaticResource BattleUnitPanelTextShadowBrush}" />
+    <Setter Property="OutlineThickness" Value="1" />
+    <Setter Property="Effect">
+      <DropShadowEffect OffsetX="0" OffsetY="1" BlurRadius="2" Opacity="1" Color="{x:Static local:Theme+Battle+UnitPanel.TextShadowColor}" />
+    </Setter>
   </Style>
 
-  <Style Selector="local|OutlinedTextBlock.event-portrait-name">
-    <Setter Property="Margin" Value="0,0,0,64" />
+  <Style Selector="Button.battle-slot, Button.battle-plate">
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="FocusAdorner" Value="{x:Null}" />
+    <Setter Property="ToolTip.Placement" Value="Top" />
+    <Setter Property="ToolTip.VerticalOffset" Value="-8" />
+    <Setter Property="ToolTip.ShowDelay" Value="0" />
+    <Setter Property="ToolTip.ShowOnDisabled" Value="True" />
+  </Style>
+  <Style Selector="Button.battle-slot">
+    <Setter Property="Width" Value="48.7" />
+    <Setter Property="Height" Value="48.7" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Panel Background="Transparent">
+          <Border x:Name="HoverOverlay" />
+          <ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" />
+          <Border x:Name="DisabledOverlay" />
+        </Panel>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+  <Style Selector="Button.battle-plate">
+    <Setter Property="Width" Value="54.44" />
+    <Setter Property="Height" Value="25.15" />
+    <Setter Property="ClipToBounds" Value="False" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Panel Background="Transparent">
+          <Border x:Name="HoverOverlay" />
+          <Border x:Name="DisabledOverlay" />
+          <ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" />
+        </Panel>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+  <Style Selector="Button.battle-slot /template/ Border, Button.battle-plate /template/ Border">
+    <Setter Property="Margin" Value="2.12" />
+    <Setter Property="CornerRadius" Value="2.54" />
+    <Setter Property="IsHitTestVisible" Value="False" />
+  </Style>
+  <Style Selector="Button.battle-slot /template/ Border#HoverOverlay, Button.battle-plate /template/ Border#HoverOverlay">
+    <Setter Property="Opacity" Value="0" />
+    <Setter Property="Background" Value="{StaticResource BattleUnitPanelHoverOverlayGradientBrush}" />
+    <Setter Property="Transitions">
+      <Transitions>
+        <DoubleTransition Property="Opacity" Duration="0:0:0.15" />
+      </Transitions>
+    </Setter>
+  </Style>
+  <Style Selector="Button.battle-slot:pointerover /template/ Border#HoverOverlay, Button.battle-slot.highlighted /template/ Border#HoverOverlay, Button.battle-plate:pointerover /template/ Border#HoverOverlay, Button.battle-plate.selected /template/ Border#HoverOverlay">
+    <Setter Property="Opacity" Value="1" />
+  </Style>
+  <Style Selector="Button.battle-slot /template/ Border#DisabledOverlay, Button.battle-plate /template/ Border#DisabledOverlay">
+    <Setter Property="IsVisible" Value="False" />
+    <Setter Property="Background" Value="{StaticResource BattleUnitPanelDisabledOverlayBrush}" />
+  </Style>
+  <Style Selector="Button.battle-slot:disabled /template/ Border#DisabledOverlay, Button.battle-plate:disabled /template/ Border#DisabledOverlay">
+    <Setter Property="IsVisible" Value="True" />
+  </Style>
+  <Style Selector="Button.battle-slot local|IconVisual">
+    <Setter Property="Width" Value="27.56" />
+    <Setter Property="Height" Value="27.56" />
+    <Setter Property="Foreground" Value="{StaticResource BattleUnitPanelTextBrush}" />
+    <Setter Property="Outline" Value="{StaticResource BattleUnitPanelTextShadowBrush}" />
+    <Setter Property="OutlineThickness" Value="0.5" />
+  </Style>
+  <Style Selector="Button.battle-slot:pointerover local|IconVisual, Button.battle-slot.highlighted local|IconVisual">
+    <Setter Property="Foreground" Value="{StaticResource BattleUnitPanelHighlightedIconBrush}" />
+    <Setter Property="Effect">
+      <DropShadowEffect OffsetX="0" OffsetY="0" BlurRadius="8" Opacity="1" Color="{x:Static local:Theme+Battle+UnitPanel.HighlightedIconGlowColor}" />
+    </Setter>
+  </Style>
+  <Style Selector="Button.battle-slot:pressed local|IconVisual">
+    <Setter Property="Effect">
+      <DropShadowEffect OffsetX="0" OffsetY="0" BlurRadius="3" Opacity="1" Color="{x:Static local:Theme+Battle+UnitPanel.HighlightedIconGlowColor}" />
+    </Setter>
+  </Style>
+  <Style Selector="Button.battle-plate local|BattleItemVisual">
+    <Setter Property="Width" Value="84" />
+    <Setter Property="Height" Value="102" />
+    <Setter Property="Margin" Value="0,0,0,4.24" />
     <Setter Property="HorizontalAlignment" Value="Center" />
     <Setter Property="VerticalAlignment" Value="Bottom" />
   </Style>

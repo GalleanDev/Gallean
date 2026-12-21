@@ -68,7 +68,7 @@
       <Setter Property="TextWrapping" Value="Wrap" />
     </Style>
 
-    <Style Selector="Panel.hud.inactive StackPanel#TopCenter, Panel.hud.inactive Canvas#MinimapFrame, Panel.hud.inactive Panel#Nav, Panel.hud.inactive Canvas#EndTurn, Panel.hud.inactive Panel.world-resources">
+    <Style Selector="Panel.hud.inactive StackPanel#TopCenter, Panel.hud.inactive Canvas#MinimapFrame, Panel.hud.inactive Panel#Nav, Panel.hud.inactive Panel#EndTurn, Panel.hud.inactive Panel.world-resources">
       <Setter Property="IsHitTestVisible" Value="False" />
     </Style>
 
@@ -416,68 +416,77 @@
         </StackPanel>
       </Panel>
 
-      <Canvas x:Name="EndTurn" Classes="world-end-turn">
-        <Path Data="M 0,179.67 L 10.6,173.84 L 21.2,143.1 L 31.8,114.48 L 42.4,96.99 L 53,91.16 L 171.72,90.63 L 180.2,83.21 L 190.8,68.9 L 201.4,56.18 L 212,54.06 L 337.08,54.06 L 341.32,48.76 L 349.8,36.04 L 360.4,31.8 L 371,21.2 L 381.6,15.9 L 394.32,15.9 L 413.4,10.6 L 424,6.36 L 445.2,3.18 L 466.4,3.71 L 487.6,12.19 L 508.8,22.26 L 530,44.52 L 540.6,67.84 L 544.84,148.4 L 545.9,179.67 Z" />
-        <Panel Classes="world-end-turn-face" Canvas.Left="390.88" Canvas.Top="42.82">
-          <Ellipse Classes="backdrop" />
-          <Border Classes="current-player-portrait">
-            <Panel>
-              <local:SpriteVisual SpriteKey="{Binding CurrentPlayerPortraitKey}" />
-              <Border Classes="overlay" Classes.inactive="{Binding !IsViewPlayerTurn}" />
-            </Panel>
-          </Border>
-          <Ellipse Classes="highlight-overlay" Classes.highlighted="{Binding IsEndTurnHighlighted}" />
-          <Ellipse Classes="hover-overlay" IsVisible="{Binding #EndTurnButton.IsPointerOver}" />
-        </Panel>
-        <Image RenderOptions.BitmapInterpolationMode="HighQuality" Source="avares://Gallean.Client/Theme/Assets/WorldEndTurn.webp" />
-        <Button Classes="world-plate"
-                Canvas.Left="218.33"
-                Canvas.Top="62.18"
-                Command="{Binding SelectPreviousStackCommand}">
-          <local:IconVisual Moniker="ChevronsLeft" />
-        </Button>
-        <local:HotkeyHint Canvas.Left="280.86" Canvas.Top="62.18" Text="{local:Text 'N'}">
-          <Button Classes="world-plate" Command="{Binding SelectNextStackCommand}">
-            <local:IconVisual Moniker="ChevronsRight" />
+      <Panel x:Name="EndTurn" Classes="iron-panel world-end-turn">
+        <Canvas>
+          <Panel Classes="world-end-turn-face" Canvas.Right="28.88" Canvas.Top="42.82">
+            <Ellipse Classes="backdrop" />
+            <Border Classes="current-player-portrait">
+              <Panel>
+                <local:SpriteVisual SpriteKey="{Binding CurrentPlayerPortraitKey}" />
+                <Border Classes="overlay" Classes.inactive="{Binding !IsViewPlayerTurn}" />
+              </Panel>
+            </Border>
+            <Ellipse Classes="highlight-overlay" Classes.highlighted="{Binding IsEndTurnHighlighted}" />
+            <Ellipse Classes="hover-overlay" IsVisible="{Binding #EndTurnButton.IsPointerOver}" />
+          </Panel>
+        </Canvas>
+        <Grid ColumnDefinitions="Auto,*,Auto" RenderOptions.BitmapInterpolationMode="HighQuality">
+          <Path Grid.Column="0" />
+          <Image Grid.Column="0" Source="avares://Gallean.Client/Theme/Assets/IronPanelLeft.webp" />
+          <Border Grid.Column="1" />
+          <Path Grid.Column="2" />
+          <Image Grid.Column="2" Source="avares://Gallean.Client/Theme/Assets/IronPanelRight.webp" />
+        </Grid>
+        <Canvas>
+          <Button Classes="world-plate"
+                  Canvas.Right="273.13"
+                  Canvas.Top="62.18"
+                  Command="{Binding SelectPreviousStackCommand}">
+            <local:IconVisual Moniker="ChevronsLeft" />
           </Button>
-        </local:HotkeyHint>
+          <local:HotkeyHint Canvas.Right="210.6" Canvas.Top="62.18" Text="{local:Text 'N'}">
+            <Button Classes="world-plate" Command="{Binding SelectNextStackCommand}">
+              <local:IconVisual Moniker="ChevronsRight" />
+            </Button>
+          </local:HotkeyHint>
 
-        <local:HotkeyHint Canvas.Left="390.88" Canvas.Top="42.82" Text="{local:Text 'E'}">
-          <Button x:Name="EndTurnButton" Classes="world-end-turn-button" Command="{Binding EndTurnCommand}">
-            <Panel>
-              <local:EndTurnIconDecorator IsSpinning="{Binding !IsViewPlayerTurn}" />
-              <local:OutlinedTextBlock Text="{local:Text 'End turn'}" />
-              <local:OutlinedTextBlock Classes="world-turn" Text="{Binding Status.TurnText}" />
-            </Panel>
-          </Button>
-        </local:HotkeyHint>
-        <local:AnchorPanel Classes="world-caption-anchor" Canvas.Left="390.88" IsVisible="{Binding #EndTurnButton.IsPointerOver}">
-          <StackPanel Classes="world-caption">
-            <Border Classes="keycap">
-              <TextBlock Text="{local:Text 'E'}" />
-            </Border>
-            <local:OutlinedTextBlock Classes="world-caption" Text="{local:Text 'or'}" />
-            <Border Classes="keycap">
-              <TextBlock Text="{local:Text 'Ctrl+Enter'}" />
-            </Border>
-          </StackPanel>
-        </local:AnchorPanel>
-        <local:AnchorPanel Classes="world-caption-anchor delayed"
-                           Canvas.Left="390.88"
-                           Classes.shown="{Binding !IsViewPlayerTurn}"
-                           IsVisible="{Binding !IsViewPlayerTurn}">
-          <StackPanel Classes="world-caption" IsVisible="{Binding !IsFastForward}">
-            <local:OutlinedTextBlock Classes="world-caption" Text="{local:Text 'Speed up'}" />
-            <Border Classes="keycap">
-              <TextBlock Text="{local:Text 'Space'}" />
-            </Border>
-          </StackPanel>
-          <StackPanel Classes="world-caption" IsVisible="{Binding IsFastForward}">
-            <local:IconVisual Moniker="ChevronsRight" />
-            <local:OutlinedTextBlock Classes="world-caption" Text="{local:Text 'Fast forward'}" />
-          </StackPanel>
-        </local:AnchorPanel>
-      </Canvas>
+          <local:HotkeyHint Canvas.Right="28.88" Canvas.Top="42.82" Text="{local:Text 'E'}">
+            <Button x:Name="EndTurnButton" Classes="world-end-turn-button" Command="{Binding EndTurnCommand}">
+              <Panel>
+                <local:EndTurnIconDecorator IsSpinning="{Binding !IsViewPlayerTurn}" />
+                <local:OutlinedTextBlock Text="{local:Text 'End turn'}" />
+                <local:OutlinedTextBlock Classes="world-turn" Text="{Binding Status.TurnText}" />
+              </Panel>
+            </Button>
+          </local:HotkeyHint>
+          <local:AnchorPanel Classes="world-caption-anchor" Canvas.Right="28.88" IsVisible="{Binding #EndTurnButton.IsPointerOver}">
+            <StackPanel Classes="world-caption">
+              <Border Classes="keycap">
+                <TextBlock Text="{local:Text 'E'}" />
+              </Border>
+              <local:OutlinedTextBlock Classes="world-caption" Text="{local:Text 'or'}" />
+              <Border Classes="keycap">
+                <TextBlock Text="{local:Text 'Ctrl+Enter'}" />
+              </Border>
+            </StackPanel>
+          </local:AnchorPanel>
+          <local:AnchorPanel Classes="world-caption-anchor delayed"
+                             Canvas.Right="28.88"
+                             Classes.shown="{Binding !IsViewPlayerTurn}"
+                             IsVisible="{Binding !IsViewPlayerTurn}">
+            <StackPanel Classes="world-caption" IsVisible="{Binding !IsFastForward}">
+              <local:OutlinedTextBlock Classes="world-caption" Text="{local:Text 'Speed up'}" />
+              <Border Classes="keycap">
+                <TextBlock Text="{local:Text 'Space'}" />
+              </Border>
+            </StackPanel>
+            <StackPanel Classes="world-caption" IsVisible="{Binding IsFastForward}">
+              <local:IconVisual Moniker="ChevronsRight" />
+              <local:OutlinedTextBlock Classes="world-caption" Text="{local:Text 'Fast forward'}" />
+            </StackPanel>
+          </local:AnchorPanel>
+        </Canvas>
+      </Panel>
     </Panel>
 
     <Popup x:Name="PositionInfoPopup"

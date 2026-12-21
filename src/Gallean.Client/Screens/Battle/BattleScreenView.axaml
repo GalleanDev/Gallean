@@ -47,80 +47,75 @@
     </DataTemplate>
 
     <DataTemplate x:Key="ActionButtonsTemplate" x:DataType="local:BattleScreenViewModel">
-      <local:ModalFrameDecorator Classes="action-bar">
-        <StackPanel>
-          <local:HotkeyHint Text="{local:Text 'D'}">
-            <Button Classes="bar-action" Classes.highlighted="{Binding !HasTargets}" Command="{Binding DefendCommand}">
-              <ToolTip.Tip>
-                <ToolTip Classes="action-caption">
-                  <StackPanel Orientation="Horizontal" Spacing="8">
-                    <local:OutlinedTextBlock Classes="action-caption" Text="{local:Text 'Defend'}" />
-                    <Border Classes="keycap">
-                      <TextBlock Text="{local:Text 'D'}" />
-                    </Border>
-                  </StackPanel>
-                </ToolTip>
-              </ToolTip.Tip>
-              <local:IconVisual Moniker="Defend" />
-            </Button>
-          </local:HotkeyHint>
-          <Border Classes="action-divider" />
-          <local:HotkeyHint Text="{local:Text 'W'}">
-            <Button Classes="bar-action" Classes.highlighted="{Binding !HasTargets}" Command="{Binding WaitCommand}">
-              <ToolTip.Tip>
-                <ToolTip Classes="action-caption">
-                  <StackPanel Orientation="Horizontal" Spacing="8">
-                    <local:OutlinedTextBlock Classes="action-caption" Text="{local:Text 'Wait'}" />
-                    <Border Classes="keycap">
-                      <TextBlock Text="{local:Text 'W'}" />
-                    </Border>
-                  </StackPanel>
-                </ToolTip>
-              </ToolTip.Tip>
-              <local:IconVisual Moniker="Wait" />
-            </Button>
-          </local:HotkeyHint>
-          <Border Classes="action-divider" />
-          <local:HotkeyHint Text="{local:Text 'S'}">
-            <Button Classes="bar-action" Command="{Binding SkipCommand}">
-              <ToolTip.Tip>
-                <ToolTip Classes="action-caption">
-                  <StackPanel Orientation="Horizontal" Spacing="8">
-                    <local:OutlinedTextBlock Classes="action-caption" Text="{local:Text 'Skip'}" />
-                    <Border Classes="keycap">
-                      <TextBlock Text="{local:Text 'S'}" />
-                    </Border>
-                  </StackPanel>
-                </ToolTip>
-              </ToolTip.Tip>
-              <local:IconVisual Moniker="Skip" />
-            </Button>
-          </local:HotkeyHint>
-          <Border Classes="action-divider" />
-          <local:HotkeyHint Text="{local:Text 'R'}">
-            <Button Classes="bar-action" Command="{Binding RetreatCommand}">
-              <ToolTip.Tip>
-                <ToolTip Classes="action-caption">
-                  <StackPanel Orientation="Horizontal" Spacing="8">
-                    <local:OutlinedTextBlock Classes="action-caption" Text="{local:Text 'Retreat'}" />
-                    <Border Classes="keycap">
-                      <TextBlock Text="{local:Text 'R'}" />
-                    </Border>
-                  </StackPanel>
-                </ToolTip>
-              </ToolTip.Tip>
-              <local:IconVisual Moniker="Retreat" />
-            </Button>
-          </local:HotkeyHint>
-        </StackPanel>
-      </local:ModalFrameDecorator>
+      <StackPanel Classes="slots">
+        <local:HotkeyHint Text="{local:Text 'D'}">
+          <Button Classes="battle-slot" Classes.highlighted="{Binding !HasTargets}" Command="{Binding DefendCommand}">
+            <ToolTip.Tip>
+              <ToolTip Classes="action-caption">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                  <local:OutlinedTextBlock Classes="action-caption" Text="{local:Text 'Defend'}" />
+                  <Border Classes="keycap">
+                    <TextBlock Text="{local:Text 'D'}" />
+                  </Border>
+                </StackPanel>
+              </ToolTip>
+            </ToolTip.Tip>
+            <local:IconVisual Moniker="Defend" />
+          </Button>
+        </local:HotkeyHint>
+        <local:HotkeyHint Text="{local:Text 'W'}">
+          <Button Classes="battle-slot" Classes.highlighted="{Binding !HasTargets}" Command="{Binding WaitCommand}">
+            <ToolTip.Tip>
+              <ToolTip Classes="action-caption">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                  <local:OutlinedTextBlock Classes="action-caption" Text="{local:Text 'Wait'}" />
+                  <Border Classes="keycap">
+                    <TextBlock Text="{local:Text 'W'}" />
+                  </Border>
+                </StackPanel>
+              </ToolTip>
+            </ToolTip.Tip>
+            <local:IconVisual Moniker="Wait" />
+          </Button>
+        </local:HotkeyHint>
+        <local:HotkeyHint Text="{local:Text 'S'}">
+          <Button Classes="battle-slot" Command="{Binding SkipCommand}">
+            <ToolTip.Tip>
+              <ToolTip Classes="action-caption">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                  <local:OutlinedTextBlock Classes="action-caption" Text="{local:Text 'Skip'}" />
+                  <Border Classes="keycap">
+                    <TextBlock Text="{local:Text 'S'}" />
+                  </Border>
+                </StackPanel>
+              </ToolTip>
+            </ToolTip.Tip>
+            <local:IconVisual Moniker="Skip" />
+          </Button>
+        </local:HotkeyHint>
+        <local:HotkeyHint Text="{local:Text 'R'}">
+          <Button Classes="battle-slot" Command="{Binding RetreatCommand}">
+            <ToolTip.Tip>
+              <ToolTip Classes="action-caption">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                  <local:OutlinedTextBlock Classes="action-caption" Text="{local:Text 'Retreat'}" />
+                  <Border Classes="keycap">
+                    <TextBlock Text="{local:Text 'R'}" />
+                  </Border>
+                </StackPanel>
+              </ToolTip>
+            </ToolTip.Tip>
+            <local:IconVisual Moniker="Retreat" />
+          </Button>
+        </local:HotkeyHint>
+      </StackPanel>
     </DataTemplate>
 
     <DataTemplate x:Key="ItemButtonsTemplate" x:DataType="local:BattleScreenViewModel">
-      <ItemsControl ItemsSource="{Binding Items}" VerticalAlignment="Top" ClipToBounds="False">
+      <ItemsControl Width="116.97" ItemsSource="{Binding Items}" ClipToBounds="False">
         <ItemsControl.ItemsPanel>
           <ItemsPanelTemplate>
-            <StackPanel Orientation="Horizontal" Spacing="12" />
+            <StackPanel Orientation="Horizontal" Spacing="8.09" />
           </ItemsPanelTemplate>
         </ItemsControl.ItemsPanel>
         <ItemsControl.ItemTemplate>
@@ -130,7 +125,7 @@
                    PointerReleased="OnItemPointerReleased"
                    PointerCaptureLost="OnItemPointerCaptureLost">
               <local:HotkeyHint Text="{Binding Hotkey}">
-                <Button Classes="socket ability item" Classes.selected="{Binding IsActive}" Command="{Binding SelectCommand}">
+                <Button Classes="battle-plate" Classes.selected="{Binding IsActive}" Command="{Binding SelectCommand}">
                   <ToolTip.Tip>
                     <ToolTip Classes="action-caption">
                       <StackPanel Orientation="Horizontal" Spacing="8">
@@ -141,7 +136,7 @@
                       </StackPanel>
                     </ToolTip>
                   </ToolTip.Tip>
-                  <local:SpriteVisual SpriteKey="{Binding SpriteKey}" Stretch="Uniform" />
+                  <local:BattleItemVisual SpriteKey="{Binding SpriteKey}" />
                 </Button>
               </local:HotkeyHint>
               <Popup Placement="Custom" CustomPopupPlacementCallback="PlaceItemDetails" IsLightDismissEnabled="False">
@@ -228,72 +223,109 @@
     </Popup>
 
     <Panel Classes="hud" Classes.shown="{Binding TransitionState, Converter={x:Static ObjectConverters.IsNull}}">
-      <Panel HorizontalAlignment="Left"
-             VerticalAlignment="Bottom"
-             IsVisible="{Binding LeftUnit, Converter={x:Static ObjectConverters.IsNotNull}}">
-        <local:PointerTiltDecorator Classes="event-portrait"
-                                    HorizontalAlignment="Left"
-                                    VerticalAlignment="Bottom"
-                                    Margin="12,0,0,-50">
-          <local:BattlePortraitRevealDecorator UnitId="{Binding LeftUnit.UnitId}">
-            <Panel>
-              <local:SpriteVisual Classes="portrait" SpriteKey="{Binding LeftUnit.PortraitKey}" Stretch="Uniform" />
-              <local:OutlinedTextBlock Classes="object-name event-portrait-name" Text="{Binding LeftUnit.Name}" />
+      <local:BattleUnitPanelRevealDecorator UnitId="{Binding LeftUnit.UnitId}"
+                                            HorizontalAlignment="Left"
+                                            VerticalAlignment="Bottom"
+                                            IsVisible="{Binding LeftUnit, Converter={x:Static ObjectConverters.IsNotNull}}">
+        <Panel Classes="iron-panel mirrored">
+          <Canvas>
+            <Panel Classes="battle-unit-face" Canvas.Left="28.89" Canvas.Top="42.82">
+              <Ellipse Classes="backdrop" />
+              <Border Classes="battle-unit-portrait">
+                <Panel>
+                  <local:SpriteVisual Classes="portrait" SpriteKey="{Binding LeftUnit.IconKey}" />
+                  <Border Classes="overlay" />
+                </Panel>
+              </Border>
             </Panel>
-          </local:BattlePortraitRevealDecorator>
-        </local:PointerTiltDecorator>
-        <StackPanel Classes="cached" Spacing="8" VerticalAlignment="Bottom" HorizontalAlignment="Left" Margin="244,0,0,12">
-          <ItemsControl Classes="status-badges status-large"
-                        ItemsSource="{Binding LeftUnit.Statuses}"
-                        ItemTemplate="{StaticResource UnitStatusBadgeTemplate}"
-                        HorizontalAlignment="Left"
-                        Margin="14,0">
-            <ItemsControl.ItemsPanel>
-              <ItemsPanelTemplate>
-                <StackPanel Orientation="Horizontal" Spacing="12" />
-              </ItemsPanelTemplate>
-            </ItemsControl.ItemsPanel>
-          </ItemsControl>
-          <StackPanel Classes="action-row focus-group" HorizontalAlignment="Left" IsVisible="{Binding IsPlayerTurn}">
-            <ContentControl Content="{Binding}" ContentTemplate="{StaticResource ActionButtonsTemplate}" ClipToBounds="False" />
-            <ContentControl Content="{Binding}" ContentTemplate="{StaticResource ItemButtonsTemplate}" ClipToBounds="False" />
-          </StackPanel>
-        </StackPanel>
-      </Panel>
+          </Canvas>
+          <Grid ColumnDefinitions="Auto,*,Auto" RenderOptions.BitmapInterpolationMode="HighQuality">
+            <Path Grid.Column="0" />
+            <Image Grid.Column="0" Source="avares://Gallean.Client/Theme/Assets/IronPanelLeft.webp" />
+            <Border Grid.Column="1" />
+            <Path Grid.Column="2" />
+            <Image Grid.Column="2" Source="avares://Gallean.Client/Theme/Assets/IronPanelRight.webp" />
+          </Grid>
+          <ContentControl Classes="focus-group"
+                          Content="{Binding}"
+                          ContentTemplate="{StaticResource ActionButtonsTemplate}"
+                          ClipToBounds="False"
+                          IsVisible="{Binding IsPlayerTurn}" />
+          <Canvas>
+            <local:OutlinedTextBlock Classes="battle-unit-name" Canvas.Left="28.89" Canvas.Top="42.82" Text="{Binding LeftUnit.Name}" />
+            <ItemsControl Classes="status-badges status-large cached"
+                          Canvas.Right="55.12"
+                          Canvas.Bottom="97.52"
+                          ItemsSource="{Binding LeftUnit.Statuses}"
+                          ItemTemplate="{StaticResource UnitStatusBadgeTemplate}">
+              <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                  <StackPanel Orientation="Horizontal" Spacing="12" />
+                </ItemsPanelTemplate>
+              </ItemsControl.ItemsPanel>
+            </ItemsControl>
+            <ContentControl Classes="focus-group"
+                            Canvas.Left="210.61"
+                            Canvas.Top="62.18"
+                            Content="{Binding}"
+                            ContentTemplate="{StaticResource ItemButtonsTemplate}"
+                            ClipToBounds="False"
+                            IsVisible="{Binding IsPlayerTurn}" />
+          </Canvas>
+        </Panel>
+      </local:BattleUnitPanelRevealDecorator>
 
-      <Panel local:PortraitScope.IsFacingLeft="True"
-             HorizontalAlignment="Right"
-             VerticalAlignment="Bottom"
-             IsVisible="{Binding RightUnit, Converter={x:Static ObjectConverters.IsNotNull}}">
-        <local:PointerTiltDecorator Classes="event-portrait target"
-                                    HorizontalAlignment="Right"
-                                    VerticalAlignment="Bottom"
-                                    Margin="0,0,12,-50">
-          <local:BattlePortraitRevealDecorator UnitId="{Binding RightUnit.UnitId}">
-            <Panel>
-              <local:SpriteVisual Classes="portrait" SpriteKey="{Binding RightUnit.PortraitKey}" Stretch="Uniform" />
-              <local:OutlinedTextBlock Classes="object-name event-portrait-name" Text="{Binding RightUnit.Name}" />
+      <local:BattleUnitPanelRevealDecorator UnitId="{Binding RightUnit.UnitId}"
+                                            HorizontalAlignment="Right"
+                                            VerticalAlignment="Bottom"
+                                            IsVisible="{Binding RightUnit, Converter={x:Static ObjectConverters.IsNotNull}}">
+        <Panel Classes="iron-panel" local:PortraitScope.IsFacingLeft="True">
+          <Canvas>
+            <Panel Classes="battle-unit-face" Canvas.Right="28.89" Canvas.Top="42.82">
+              <Ellipse Classes="backdrop" />
+              <Border Classes="battle-unit-portrait">
+                <Panel>
+                  <local:SpriteVisual Classes="portrait" SpriteKey="{Binding RightUnit.IconKey}" />
+                  <Border Classes="overlay" />
+                </Panel>
+              </Border>
             </Panel>
-          </local:BattlePortraitRevealDecorator>
-        </local:PointerTiltDecorator>
-        <StackPanel Classes="cached" Spacing="8" VerticalAlignment="Bottom" HorizontalAlignment="Right" Margin="0,0,244,12">
-          <ItemsControl Classes="status-badges status-large"
-                        ItemsSource="{Binding RightUnit.Statuses}"
-                        ItemTemplate="{StaticResource UnitStatusBadgeTemplate}"
-                        HorizontalAlignment="Right"
-                        Margin="14,0">
-            <ItemsControl.ItemsPanel>
-              <ItemsPanelTemplate>
-                <StackPanel Orientation="Horizontal" Spacing="12" />
-              </ItemsPanelTemplate>
-            </ItemsControl.ItemsPanel>
-          </ItemsControl>
-          <StackPanel Classes="action-row focus-group" HorizontalAlignment="Right" IsVisible="{Binding IsPlayerTurn}">
-            <ContentControl Content="{Binding}" ContentTemplate="{StaticResource ItemButtonsTemplate}" ClipToBounds="False" />
-            <ContentControl Content="{Binding}" ContentTemplate="{StaticResource ActionButtonsTemplate}" ClipToBounds="False" />
-          </StackPanel>
-        </StackPanel>
-      </Panel>
+          </Canvas>
+          <Grid ColumnDefinitions="Auto,*,Auto" RenderOptions.BitmapInterpolationMode="HighQuality">
+            <Path Grid.Column="0" />
+            <Image Grid.Column="0" Source="avares://Gallean.Client/Theme/Assets/IronPanelLeft.webp" />
+            <Border Grid.Column="1" />
+            <Path Grid.Column="2" />
+            <Image Grid.Column="2" Source="avares://Gallean.Client/Theme/Assets/IronPanelRight.webp" />
+          </Grid>
+          <ContentControl Classes="focus-group"
+                          Content="{Binding}"
+                          ContentTemplate="{StaticResource ActionButtonsTemplate}"
+                          ClipToBounds="False"
+                          IsVisible="{Binding IsPlayerTurn}" />
+          <Canvas>
+            <local:OutlinedTextBlock Classes="battle-unit-name" Canvas.Right="28.89" Canvas.Top="42.82" Text="{Binding RightUnit.Name}" />
+            <ItemsControl Classes="status-badges status-large cached"
+                          Canvas.Left="55.12"
+                          Canvas.Bottom="97.52"
+                          ItemsSource="{Binding RightUnit.Statuses}"
+                          ItemTemplate="{StaticResource UnitStatusBadgeTemplate}">
+              <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                  <StackPanel Orientation="Horizontal" Spacing="12" />
+                </ItemsPanelTemplate>
+              </ItemsControl.ItemsPanel>
+            </ItemsControl>
+            <ContentControl Classes="focus-group"
+                            Canvas.Right="210.61"
+                            Canvas.Top="62.18"
+                            Content="{Binding}"
+                            ContentTemplate="{StaticResource ItemButtonsTemplate}"
+                            ClipToBounds="False"
+                            IsVisible="{Binding IsPlayerTurn}" />
+          </Canvas>
+        </Panel>
+      </local:BattleUnitPanelRevealDecorator>
 
       <Grid RowDefinitions="7*,10*,8*" Margin="12,0,0,0">
         <Viewbox Grid.Row="1" Classes="cached" Stretch="Uniform" HorizontalAlignment="Left" ClipToBounds="False">
@@ -369,56 +401,63 @@
         </Viewbox>
       </Grid>
 
-      <Border Classes="hud-plate cached" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,14,14,0" Padding="16,8,10,8" IsVisible="{Binding !IsBattleOver}">
-        <StackPanel Orientation="Horizontal" Spacing="12">
-          <local:OutlinedTextBlock Text="{Binding StatusText}"
-                                   Classes="body"
-                                   Foreground="{StaticResource PrimaryTextBrush}"
-                                   VerticalAlignment="Center" />
-          <StackPanel Orientation="Horizontal" Spacing="5">
-            <local:HotkeyHint Text="{local:Text 'A'}">
-              <Button Classes="pill"
-                      Classes.selected="{Binding IsAutoBattle}"
-                      local:PlateChrome.TextureSeed="1"
-                      Command="{Binding ToggleAutoBattleCommand}"
-                      ToolTip.Tip="{local:Text 'Let the computer take your turns'}">
-                <StackPanel Orientation="Horizontal" Spacing="8">
-                  <local:IconVisual Moniker="Computer" Foreground="{Binding $parent[Button].Foreground}" />
-                  <local:HotkeyLabel Text="{local:Text 'Auto-play'}" Hotkey="A" />
-                </StackPanel>
-              </Button>
-            </local:HotkeyHint>
-            <local:HotkeyHint Text="{local:Text 'I'}">
-              <Button Classes="pill"
-                      local:PlateChrome.TextureSeed="2"
-                      Command="{Binding AutoResolveCommand}"
-                      ToolTip.Tip="{Binding AutoResolveTip}"
-                      ToolTip.ShowOnDisabled="True">
-                <StackPanel Orientation="Horizontal" Spacing="8">
-                  <local:IconVisual Moniker="ChevronsRight" Foreground="{Binding $parent[Button].Foreground}" />
-                  <local:HotkeyLabel Text="{local:Text 'Instant resolve'}" Hotkey="I" />
-                </StackPanel>
-              </Button>
-            </local:HotkeyHint>
-            <Button Classes="icon-button"
-                    local:PlateChrome.TextureSeed="3"
-                    Width="36"
-                    Height="36"
-                    Command="{Binding OpenLogCommand}"
-                    ToolTip.Tip="{local:Text 'Show the battle log'}">
-              <local:IconVisual Moniker="Quest" />
+      <Panel Classes="iron-socket-row" Margin="0,-2.5,0,0" HorizontalAlignment="Right" VerticalAlignment="Top" IsVisible="{Binding !IsBattleOver}">
+        <LayoutTransformControl RenderOptions.BitmapInterpolationMode="HighQuality">
+          <DockPanel>
+            <Image DockPanel.Dock="Top" Source="avares://Gallean.Client/Theme/Assets/IronSocketColumnTop.webp" />
+            <Image DockPanel.Dock="Bottom" Source="avares://Gallean.Client/Theme/Assets/IronSocketColumnBottom.webp" />
+            <Border />
+          </DockPanel>
+        </LayoutTransformControl>
+        <StackPanel>
+          <local:HotkeyHint Text="{local:Text 'A'}">
+            <Button Classes="iron-socket" Classes.highlighted="{Binding IsAutoBattle}" Background="{StaticResource IronSocketBlueBackgroundBrush}" Foreground="{StaticResource IronSocketBlueIconBrush}" Command="{Binding ToggleAutoBattleCommand}">
+              <ToolTip.Tip>
+                <ToolTip Classes="action-caption">
+                  <StackPanel Orientation="Horizontal" Spacing="8">
+                    <local:OutlinedTextBlock Classes="action-caption" Text="{local:Text 'Auto-play'}" />
+                    <Border Classes="keycap">
+                      <TextBlock Text="{local:Text 'A'}" />
+                    </Border>
+                  </StackPanel>
+                </ToolTip>
+              </ToolTip.Tip>
+              <local:IconVisual Moniker="Computer" />
             </Button>
-            <Button Classes="icon-button"
-                    local:PlateChrome.TextureSeed="4"
-                    Width="36"
-                    Height="36"
-                    Command="{Binding SwitchSidesCommand}"
-                    ToolTip.Tip="{local:Text 'Switch sides'}">
-              <local:IconVisual Moniker="Exchange" />
+          </local:HotkeyHint>
+          <local:HotkeyHint Text="{local:Text 'I'}">
+            <Button Classes="iron-socket" Background="{StaticResource IronSocketRedBackgroundBrush}" Foreground="{StaticResource IronSocketRedIconBrush}" Command="{Binding AutoResolveCommand}">
+              <ToolTip.Tip>
+                <ToolTip Classes="action-caption">
+                  <StackPanel Orientation="Horizontal" Spacing="8">
+                    <local:OutlinedTextBlock Classes="action-caption" Text="{Binding AutoResolveTip}" />
+                    <Border Classes="keycap">
+                      <TextBlock Text="{local:Text 'I'}" />
+                    </Border>
+                  </StackPanel>
+                </ToolTip>
+              </ToolTip.Tip>
+              <local:IconVisual Moniker="ChevronsRight" />
             </Button>
-          </StackPanel>
+          </local:HotkeyHint>
+          <Button Classes="iron-socket" Background="{StaticResource IronSocketGreenBackgroundBrush}" Command="{Binding OpenLogCommand}">
+            <ToolTip.Tip>
+              <ToolTip Classes="action-caption">
+                <local:OutlinedTextBlock Classes="action-caption" Text="{local:Text 'Battle log'}" />
+              </ToolTip>
+            </ToolTip.Tip>
+            <local:IconVisual Moniker="Quest" />
+          </Button>
+          <Button Classes="iron-socket" Background="{StaticResource IronSocketSandBackgroundBrush}" Command="{Binding SwitchSidesCommand}">
+            <ToolTip.Tip>
+              <ToolTip Classes="action-caption">
+                <local:OutlinedTextBlock Classes="action-caption" Text="{local:Text 'Switch sides'}" />
+              </ToolTip>
+            </ToolTip.Tip>
+            <local:IconVisual Moniker="Exchange" />
+          </Button>
         </StackPanel>
-      </Border>
+      </Panel>
 
       <StackPanel Classes="cached" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,14,0,0" Spacing="8">
         <Border Classes="hud-prompt"

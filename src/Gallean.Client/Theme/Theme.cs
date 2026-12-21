@@ -847,16 +847,20 @@ internal static class Theme
             public static Color ActionTextColor { get; } = Color.FromRgb(200, 208, 220);
         }
 
-        public static class ActionBar
+        public static class UnitPanel
         {
-            public static Color SuggestedEmberCoreColor { get; } = Color.FromRgb(232, 122, 44);
-            public static Color SuggestedEmberColor { get; } = Color.FromRgb(176, 70, 24);
-            public static Color SuggestedEmberFadeColor { get; } = Color.FromArgb(0, 120, 42, 16);
-            public static Color SuggestedEmberMaskColor { get; } = Color.FromArgb(255, 255, 255, 255);
-            public static Color SuggestedEmberMaskFadeColor { get; } = Color.FromArgb(0, 255, 255, 255);
-            public static Color SuggestedHeatColor { get; } = Color.FromRgb(255, 178, 102);
-            public static Color SuggestedHeatFadeColor { get; } = Color.FromArgb(0, 255, 178, 102);
-            public static Color SuggestedInkColor { get; } = Color.FromRgb(255, 240, 214);
+            public static Color TextColor { get; } = Color.FromRgb(244, 236, 214);
+            public static Color TextShadowColor { get; } = Color.FromArgb(230, 0, 0, 0);
+            public static Color BackdropColor { get; } = Color.FromRgb(12, 10, 9);
+            public static Color PortraitOverlayTopColor { get; } = Color.FromArgb(48, 8, 6, 5);
+            public static Color PortraitOverlayMiddleColor { get; } = Color.FromArgb(0, 8, 6, 5);
+            public static Color PortraitOverlayLowerColor { get; } = Color.FromArgb(192, 8, 6, 5);
+            public static Color PortraitOverlayBottomColor { get; } = Color.FromArgb(240, 8, 6, 5);
+            public static Color HoverOverlayCenterColor { get; } = Color.FromArgb(56, 255, 204, 120);
+            public static Color HoverOverlayEdgeColor { get; } = Color.FromArgb(0, 255, 204, 120);
+            public static Color DisabledOverlayColor { get; } = Color.FromArgb(140, 10, 9, 10);
+            public static Color HighlightedIconColor { get; } = Color.FromRgb(255, 240, 206);
+            public static Color HighlightedIconGlowColor { get; } = Color.FromRgb(255, 190, 92);
         }
 
         public static class Fluid
@@ -1028,8 +1032,9 @@ internal static class Theme
             public static Color HighlightOverlayOuterColor { get; } = Color.FromArgb(128, 255, 192, 80);
             public static Color HighlightOverlayEdgeColor { get; } = Color.FromArgb(230, 255, 216, 140);
             public static Color DisabledOverlayColor { get; } = Color.FromArgb(140, 10, 9, 10);
-            public static Color PlateIconColor { get; } = Color.FromRgb(255, 240, 206);
-            public static Color PlateIconGlowColor { get; } = Color.FromRgb(255, 190, 92);
+            public static Color PlateIconColor { get; } = Color.FromRgb(196, 158, 98);
+            public static Color PlateHoverIconColor { get; } = Color.FromRgb(255, 240, 206);
+            public static Color PlateHoverIconGlowColor { get; } = Color.FromRgb(255, 190, 92);
         }
 
         public static Color BackdropColor { get; } = Color.FromRgb(18, 17, 21);

@@ -553,7 +553,6 @@ public sealed class BattleScreenViewModelTests
         Assert.That(target.Side, Is.EqualTo(BattleSide.Defender));
         Assert.That(target.IconKey, Is.EqualTo(new AssetSpriteKey.UnitPortrait(enemyDefinition.Id) { ModId = null }));
         Assert.That(target.Level, Is.EqualTo(1));
-        Assert.That(target.PortraitKey, Is.EqualTo(new AssetSpriteKey.UnitEventPortrait(ScenarioEventPortraitId.Unit(enemyDefinition.Id)) { ModId = null }));
         Assert.That(target.Name, Is.EqualTo("name"));
         Assert.That(target.Hitpoints, Is.EqualTo(30));
         Assert.That(target.MaxHitpoints, Is.EqualTo(30));
@@ -1111,7 +1110,6 @@ public sealed class BattleScreenViewModelTests
         ]));
         Assert.That(viewModel.CurrentUnit, Is.Null);
         Assert.That(viewModel.IsBattleOver, Is.True);
-        Assert.That(viewModel.StatusText, Is.EqualTo(string.Empty));
         Assert.That(viewModel.OutcomeTitle, Is.EqualTo("Victory"));
         Assert.That(viewModel.OutcomeText, Is.EqualTo(TextSpans.Empty));
         Assert.That(viewModel.OutcomeIcon, Is.EqualTo(IconMoniker.Damage));
@@ -1565,7 +1563,7 @@ public sealed class BattleScreenViewModelTests
         BattleUnitCardViewModel animatedTarget = Assert.NotNull(viewModel.TargetUnit);
 
         Assert.That(animatedTarget.UnitId, Is.EqualTo(enemyId));
-        Assert.That(animatedTarget.PortraitKey, Is.EqualTo(new AssetSpriteKey.UnitEventPortrait(ScenarioEventPortraitId.Unit(enemyDefinition.Id)) { ModId = null }));
+        Assert.That(animatedTarget.IconKey, Is.EqualTo(new AssetSpriteKey.UnitPortrait(enemyDefinition.Id) { ModId = null }));
         Assert.That(animatedTarget.Hitpoints, Is.EqualTo(30));
         Assert.That(animatedTarget.MaxHitpoints, Is.EqualTo(30));
         Assert.That(FormatRange(animatedTarget.HitpointsAnimation, framesPerSecond), Is.EqualTo([
@@ -1708,7 +1706,7 @@ public sealed class BattleScreenViewModelTests
         BattleUnitCardViewModel settledCard = Assert.NotNull(viewModel.CurrentUnit);
 
         Assert.That(settledCard.UnitId, Is.EqualTo(enemyId));
-        Assert.That(settledCard.PortraitKey, Is.EqualTo(new AssetSpriteKey.UnitEventPortrait(ScenarioEventPortraitId.Unit(enemyDefinition.Id)) { ModId = null }));
+        Assert.That(settledCard.IconKey, Is.EqualTo(new AssetSpriteKey.UnitPortrait(enemyDefinition.Id) { ModId = null }));
         Assert.That(settledCard.Hitpoints, Is.EqualTo(30));
         Assert.That(settledCard.MaxHitpoints, Is.EqualTo(30));
         Assert.That(settledCard.HitpointsAnimation, Is.EqualTo(AnimationRange.None));

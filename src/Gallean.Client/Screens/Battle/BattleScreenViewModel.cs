@@ -100,9 +100,6 @@ internal sealed partial class BattleScreenViewModel : AbstractGameScreenViewMode
     public DragDropViewModel DragDrop { get; }
 
     [ObservableProperty]
-    public partial string StatusText { get; private set; } = string.Empty;
-
-    [ObservableProperty]
     public partial string? ItemPromptText { get; private set; }
 
     public string AutoResolveTip => battle.CanAutoResolve ? Tr("Resolve the battle automatically") : Tr("This battle cannot be resolved automatically");
@@ -1326,7 +1323,6 @@ internal sealed partial class BattleScreenViewModel : AbstractGameScreenViewMode
         TargetUnit = null;
         IsBattleOver = true;
         IsPlayerTurn = false;
-        StatusText = string.Empty;
         (OutcomeTitle, OutcomeText, OutcomeIcon) = GetOutcome();
     }
 
@@ -1336,7 +1332,6 @@ internal sealed partial class BattleScreenViewModel : AbstractGameScreenViewMode
         TargetUnit = BuildTargetUnit();
         IsBattleOver = false;
         IsPlayerTurn = !IsAiTurn;
-        StatusText = Tr("Round {0}", State.RoundNumber);
     }
 
     private BattleUnitCardViewModel? BuildTargetUnit()
@@ -1373,7 +1368,6 @@ internal sealed partial class BattleScreenViewModel : AbstractGameScreenViewMode
         return new BattleUnitCardViewModel(
             unit.Id,
             unit.Side,
-            new AssetSpriteKey.UnitEventPortrait(ScenarioEventPortraitId.Unit(unit.DefinitionId)) { ModId = GameModel.ModId },
             new AssetSpriteKey.UnitPortrait(unit.DefinitionId) { ModId = GameModel.ModId },
             FormatUnitName(unit.Id),
             unit.Level,
