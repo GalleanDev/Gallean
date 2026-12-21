@@ -2337,7 +2337,8 @@ public sealed class VisualTests
         Button inspect = item.GetVisualDescendants().OfType<Button>().First(button => button.Classes.Contains("card"));
         window.MouseMove(Assert.NotNull(inspect.TranslatePoint(new Point(19, 19), window)));
 
-        Panel inspectSlot = Assert.IsOfType<Panel>(inspect.Parent);
+        HotkeyHint inspectHint = Assert.IsOfType<HotkeyHint>(inspect.Parent);
+        Panel inspectSlot = Assert.IsOfType<Panel>(inspectHint.Parent);
         OutlinedTextBlock caption = inspectSlot.GetVisualDescendants().OfType<OutlinedTextBlock>().First();
 
         Assert.That(inspect.IsPointerOver, Is.True);
@@ -2385,7 +2386,8 @@ public sealed class VisualTests
         Button done = item.GetVisualDescendants().OfType<Button>().First(button => button.Name == "FinishButton");
         window.MouseMove(Assert.NotNull(done.TranslatePoint(new Point(19, 19), window)));
 
-        Panel doneSlot = Assert.IsOfType<Panel>(done.Parent);
+        HotkeyHint doneHint = Assert.IsOfType<HotkeyHint>(done.Parent);
+        Panel doneSlot = Assert.IsOfType<Panel>(doneHint.Parent);
         OutlinedTextBlock caption = doneSlot.GetVisualDescendants().OfType<OutlinedTextBlock>().First();
 
         Assert.That(done.IsPointerOver, Is.True);
