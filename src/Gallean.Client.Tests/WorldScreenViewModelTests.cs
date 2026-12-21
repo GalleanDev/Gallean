@@ -11133,4 +11133,66 @@ public sealed class WorldScreenViewModelTests
 
         Assert.That(otherLeader.StackId, Is.EqualTo(new WorldStackId("Escort")));
     }
+
+    [Test]
+    public async Task ObjectiveChangeTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(2, 1);
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Human, map);
+
+        ScenarioEventDefinition scenarioEvent = new(
+            Id: new ScenarioEventId("Event1"),
+            AffectedRaces: [WorldRace.Human],
+            VerifiedRaces: [WorldRace.Human],
+            Conditions: [new ScenarioEventFrequencyCondition(1)],
+            Effects:
+            [
+                new ScenarioEventChangeObjectiveEffect(new ScenarioTextId("Capture the city.")),
+                new ScenarioEventPopupEffect(new ScenarioTextId("The city has fallen."), ScenarioEventPopupAudience.Triggerer, null, IsPortraitLeft: true, IsPortraitTriggerer: false)
+            ],
+            Enabled: true,
+            OccurOnce: true,
+            Chance: 100,
+            Order: 0);
+
+        (GameSession session, _) = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithScenarioEvent(scenarioEvent)
+            .WithScenarioState(WorldScenarioState.Empty with { ObjectiveTextId = new ScenarioTextId("Hold the pass.") })
+            .BuildSession();
+
+        GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
+        GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
+        WorldScreenViewModel world = new(gameModel, gameViewModel, new RandomProvider(0));
+        gameViewModel.ShowScreen(world);
+        world.CompleteGameStart();
+
+        Assert.That(world.IsQuestHighlighted, Is.False);
+
+        await gameModel.World.DispatchCommandAsync(new WorldStartGameCommand());
+
+        ScenarioEventPopupViewModel popup = Assert.IsOfType<ScenarioEventPopupViewModel>(gameViewModel.TopScreen);
+
+        Assert.That(
+            popup.Messages,
+            Is.EqualTo(new ScenarioEventPopupMessageViewModel[]
+            {
+                new(new ScenarioEventPopupMessage([new ScenarioTextSpan("The city has fallen.", ScenarioTextSpanType.Text)], Emote: null, "", PortraitKey: null, IsPortraitLeft: true, Voice: new AssetSoundKey.ScenarioEventVoice(new ScenarioId("test-scenario"), new ScenarioTextId("The city has fallen.")) { ModId = null }))
+            }));
+        Assert.That(world.IsQuestHighlighted, Is.False);
+
+        gameViewModel.EscapeCommand.Execute(null);
+
+        Assert.That(gameViewModel.TopScreen, Is.SameAs(world));
+        Assert.That(world.IsQuestHighlighted, Is.True);
+
+        world.OpenQuestCommand.Execute(null);
+
+        ManagementScreenViewModel quest = Assert.IsOfType<ManagementScreenViewModel>(gameViewModel.TopScreen);
+
+        Assert.That(quest.Type, Is.EqualTo(ManagementScreenType.Quest));
+        Assert.That(world.IsQuestHighlighted, Is.False);
+    }
 }

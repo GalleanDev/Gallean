@@ -111,6 +111,9 @@ internal sealed partial class WorldScreenViewModel :
     public partial bool IsEndTurnHighlighted { get; private set; }
 
     [ObservableProperty]
+    public partial bool IsQuestHighlighted { get; private set; }
+
+    [ObservableProperty]
     public partial bool IsViewPlayerTurn { get; private set; }
 
     [ObservableProperty]
@@ -946,6 +949,7 @@ internal sealed partial class WorldScreenViewModel :
     [RelayCommand(CanExecute = nameof(CanDispatchCommand))]
     private void OpenQuest()
     {
+        IsQuestHighlighted = false;
         SelectActionInternal(null);
         SetManagementScreen(ManagementScreenType.Quest, () => ManagementScreenViewModel.CreateForQuest(GameModel, Game));
     }
@@ -1572,6 +1576,11 @@ internal sealed partial class WorldScreenViewModel :
         {
             FocusCamera(focusPosition.Value, TimeSpan.Zero);
         }
+    }
+
+    private void OnActionObjectiveChange()
+    {
+        IsQuestHighlighted = true;
     }
 
     private void OnActionSiteEnter(WorldEventAction.SiteEnter action)

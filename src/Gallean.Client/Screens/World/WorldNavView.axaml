@@ -65,7 +65,7 @@
         <local:IconVisual Moniker="Banner" />
       </Button>
       <local:HotkeyHint Text="{local:Text 'U'}">
-        <Button Classes="iron-socket" Classes.open="{Binding Game.((local:ManagementScreenViewModel)TopScreen).Type, Converter={x:Static local:EnumEqualsConverter.Instance}, ConverterParameter={x:Static local:ManagementScreenType.Quest}, FallbackValue=False}" Background="{StaticResource IronSocketGreenBackgroundBrush}" Command="{Binding OpenQuestCommand}">
+        <Button Classes="iron-socket" Classes.open="{Binding Game.((local:ManagementScreenViewModel)TopScreen).Type, Converter={x:Static local:EnumEqualsConverter.Instance}, ConverterParameter={x:Static local:ManagementScreenType.Quest}, FallbackValue=False}" Classes.highlighted="{Binding IsQuestHighlighted}" Background="{StaticResource IronSocketGreenBackgroundBrush}" Command="{Binding OpenQuestCommand}">
           <ToolTip.Tip>
             <ToolTip Classes="action-caption">
               <StackPanel Orientation="Horizontal" Spacing="8">

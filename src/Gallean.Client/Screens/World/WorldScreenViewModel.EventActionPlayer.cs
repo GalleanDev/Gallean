@@ -37,6 +37,8 @@ internal sealed partial class WorldScreenViewModel
 
         Empty IWorldEventActionVisitor<Empty>.Visit(WorldEventAction.ObjectiveChange action)
         {
+            parent.OnActionObjectiveChange();
+
             return Empty.Value;
         }
 
