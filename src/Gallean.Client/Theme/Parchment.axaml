@@ -311,6 +311,59 @@
       <Setter Property="BorderBrush" Value="{StaticResource ParchmentRuleBrush}" />
     </Style>
 
+    <Style Selector="^ Slider /template/ Border#TrackBackdrop">
+      <Setter Property="Background" Value="{StaticResource ParchmentStripeBrush}" />
+      <Setter Property="BorderBrush" Value="{StaticResource ParchmentRuleBrush}" />
+    </Style>
+    <Style Selector="^ Slider /template/ RepeatButton.slider-fill /template/ Border#Fill">
+      <Setter Property="Background" Value="{StaticResource ParchmentPrimaryStatBrush}" />
+    </Style>
+    <Style Selector="^ Slider /template/ Thumb.slider-thumb /template/ local|PlateChrome#PlateChrome">
+      <Setter Property="Fill" Value="{StaticResource ParchmentSurfaceBrush}" />
+      <Setter Property="Stroke" Value="{StaticResource ParchmentRuleBrush}" />
+      <Setter Property="StrokeThickness" Value="1.5" />
+      <Setter Property="OuterShadow" Value="{x:Null}" />
+      <Setter Property="InnerShadow" Value="{x:Null}" />
+      <Setter Property="Gloss" Value="{x:Null}" />
+      <Setter Property="Texture" Value="{x:Null}" />
+    </Style>
+    <Style Selector="^ Slider /template/ Thumb.slider-thumb /template/ Ellipse#Stud">
+      <Setter Property="Fill" Value="{StaticResource ParchmentInkBrush}" />
+    </Style>
+    <Style Selector="^ Slider:pointerover /template/ Border#TrackBackdrop">
+      <Setter Property="Background" Value="{StaticResource ParchmentRowSelectedBrush}" />
+    </Style>
+    <Style Selector="^ Slider:pointerover /template/ RepeatButton.slider-fill /template/ Border#Fill">
+      <Setter Property="Background" Value="{StaticResource ParchmentPrimaryStatBrush}" />
+    </Style>
+    <Style Selector="^ Slider /template/ Thumb.slider-thumb:pointerover /template/ local|PlateChrome#PlateChrome">
+      <Setter Property="Fill" Value="{StaticResource ParchmentSurfaceBrush}" />
+    </Style>
+    <Style Selector="^ Slider /template/ Thumb.slider-thumb:pointerover /template/ Ellipse#Stud">
+      <Setter Property="Fill" Value="{StaticResource ParchmentPrimaryStatBrush}" />
+    </Style>
+    <Style Selector="^ Slider /template/ Thumb.slider-thumb:pressed /template/ local|PlateChrome#PlateChrome">
+      <Setter Property="Fill" Value="{StaticResource ParchmentSurfaceBrush}" />
+      <Setter Property="Stroke" Value="{StaticResource ParchmentPrimaryStatBrush}" />
+      <Setter Property="Glow" Value="{x:Null}" />
+    </Style>
+    <Style Selector="^ Slider:focus-visible /template/ Thumb.slider-thumb /template/ local|PlateChrome#PlateChrome">
+      <Setter Property="Stroke" Value="{StaticResource ParchmentPrimaryStatBrush}" />
+      <Setter Property="Glow" Value="{x:Null}" />
+    </Style>
+    <Style Selector="^ Slider:disabled">
+      <Setter Property="Opacity" Value="0.5" />
+    </Style>
+    <Style Selector="^ Slider:disabled /template/ RepeatButton.slider-fill /template/ Border#Fill">
+      <Setter Property="Background" Value="{StaticResource ParchmentMutedInkBrush}" />
+    </Style>
+    <Style Selector="^ Slider:disabled /template/ Thumb.slider-thumb">
+      <Setter Property="Opacity" Value="1" />
+    </Style>
+    <Style Selector="^ Slider:disabled /template/ Thumb.slider-thumb /template/ Ellipse#Stud">
+      <Setter Property="Fill" Value="{StaticResource ParchmentMutedInkBrush}" />
+    </Style>
+
     <Style Selector="^ StackPanel.pill-group">
       <Setter Property="Spacing" Value="8" />
     </Style>

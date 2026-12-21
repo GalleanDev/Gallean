@@ -234,8 +234,6 @@
                   Height="8"
                   Margin="10,0"
                   VerticalAlignment="Center"
-                  Background="{StaticResource SliderTrackGradientBrush}"
-                  BorderBrush="{StaticResource SliderTrackBorderBrush}"
                   BorderThickness="1"
                   CornerRadius="4" />
           <Track x:Name="PART_Track"
@@ -267,7 +265,6 @@
                   Height="6"
                   Margin="11,0,0,0"
                   VerticalAlignment="Center"
-                  Background="{StaticResource SliderFillGradientBrush}"
                   CornerRadius="3,0,0,3" />
         </Panel>
       </ControlTemplate>
@@ -289,10 +286,20 @@
       <ControlTemplate>
         <Panel Background="Transparent">
           <local:PlateChrome x:Name="PlateChrome" Classes="slider-thumb" />
-          <Ellipse x:Name="Stud" Width="6" Height="6" Fill="{StaticResource SliderStudBrush}" />
+          <Ellipse x:Name="Stud" Width="6" Height="6" />
         </Panel>
       </ControlTemplate>
     </Setter>
+  </Style>
+  <Style Selector="Slider /template/ Border#TrackBackdrop">
+    <Setter Property="Background" Value="{StaticResource SliderTrackGradientBrush}" />
+    <Setter Property="BorderBrush" Value="{StaticResource SliderTrackBorderBrush}" />
+  </Style>
+  <Style Selector="Slider /template/ RepeatButton.slider-fill /template/ Border#Fill">
+    <Setter Property="Background" Value="{StaticResource SliderFillGradientBrush}" />
+  </Style>
+  <Style Selector="Slider /template/ Thumb.slider-thumb /template/ Ellipse#Stud">
+    <Setter Property="Fill" Value="{StaticResource SliderStudBrush}" />
   </Style>
   <Style Selector="Slider:pointerover /template/ RepeatButton.slider-fill /template/ Border#Fill">
     <Setter Property="Background" Value="{StaticResource SliderHoverFillGradientBrush}" />
