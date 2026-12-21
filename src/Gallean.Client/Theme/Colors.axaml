@@ -1152,9 +1152,9 @@
   <SolidColorBrush x:Key="IronSocketDisabledOverlayBrush" Color="{x:Static local:Theme+IronSocket.DisabledOverlayColor}" />
   <ImageBrush x:Key="IronSocketColumnBrush" Source="avares://Gallean.Client/Theme/Assets/IronSocketColumn.webp" Stretch="Fill" TileMode="Tile" DestinationRect="0,0,70,61.6" />
 
-  <SolidColorBrush x:Key="WorldEndTurnInkBrush" Color="{x:Static local:Theme+World+EndTurn.InkColor}" />
-  <SolidColorBrush x:Key="WorldEndTurnMutedInkBrush" Color="{x:Static local:Theme+World+EndTurn.MutedInkColor}" />
-  <SolidColorBrush x:Key="WorldEndTurnInkShadowBrush" Color="{x:Static local:Theme+World+EndTurn.InkShadowColor}" />
+  <SolidColorBrush x:Key="WorldEndTurnTextBrush" Color="{x:Static local:Theme+World+EndTurn.TextColor}" />
+  <SolidColorBrush x:Key="WorldEndTurnSecondaryTextBrush" Color="{x:Static local:Theme+World+EndTurn.SecondaryTextColor}" />
+  <SolidColorBrush x:Key="WorldEndTurnTextShadowBrush" Color="{x:Static local:Theme+World+EndTurn.TextShadowColor}" />
   <SolidColorBrush x:Key="WorldEndTurnBackdropBrush" Color="{x:Static local:Theme+World+EndTurn.BackdropColor}" />
   <SolidColorBrush x:Key="WorldEndTurnPortraitOverlayTopBrush" Color="{x:Static local:Theme+World+EndTurn.PortraitOverlayTopColor}" />
   <SolidColorBrush x:Key="WorldEndTurnPortraitOverlayMiddleBrush" Color="{x:Static local:Theme+World+EndTurn.PortraitOverlayMiddleColor}" />
@@ -1163,16 +1163,16 @@
   <SolidColorBrush x:Key="WorldEndTurnPortraitInactiveOverlayTopBrush" Color="{x:Static local:Theme+World+EndTurn.PortraitInactiveOverlayTopColor}" />
   <SolidColorBrush x:Key="WorldEndTurnPortraitInactiveOverlayMiddleBrush" Color="{x:Static local:Theme+World+EndTurn.PortraitInactiveOverlayMiddleColor}" />
   <SolidColorBrush x:Key="WorldEndTurnPortraitInactiveOverlayLowerBrush" Color="{x:Static local:Theme+World+EndTurn.PortraitInactiveOverlayLowerColor}" />
-  <SolidColorBrush x:Key="WorldEndTurnFaceHoverCenterBrush" Color="{x:Static local:Theme+World+EndTurn.FaceHoverCenterColor}" />
-  <SolidColorBrush x:Key="WorldEndTurnFaceHoverMiddleBrush" Color="{x:Static local:Theme+World+EndTurn.FaceHoverMiddleColor}" />
-  <SolidColorBrush x:Key="WorldEndTurnFaceHoverEdgeBrush" Color="{x:Static local:Theme+World+EndTurn.FaceHoverEdgeColor}" />
-  <SolidColorBrush x:Key="WorldEndTurnFaceLitCenterBrush" Color="{x:Static local:Theme+World+EndTurn.FaceLitCenterColor}" />
-  <SolidColorBrush x:Key="WorldEndTurnFaceLitInnerBrush" Color="{x:Static local:Theme+World+EndTurn.FaceLitInnerColor}" />
-  <SolidColorBrush x:Key="WorldEndTurnFaceLitOuterBrush" Color="{x:Static local:Theme+World+EndTurn.FaceLitOuterColor}" />
-  <SolidColorBrush x:Key="WorldEndTurnFaceLitEdgeBrush" Color="{x:Static local:Theme+World+EndTurn.FaceLitEdgeColor}" />
+  <SolidColorBrush x:Key="WorldEndTurnHoverOverlayCenterBrush" Color="{x:Static local:Theme+World+EndTurn.HoverOverlayCenterColor}" />
+  <SolidColorBrush x:Key="WorldEndTurnHoverOverlayMiddleBrush" Color="{x:Static local:Theme+World+EndTurn.HoverOverlayMiddleColor}" />
+  <SolidColorBrush x:Key="WorldEndTurnHoverOverlayEdgeBrush" Color="{x:Static local:Theme+World+EndTurn.HoverOverlayEdgeColor}" />
+  <SolidColorBrush x:Key="WorldEndTurnHighlightOverlayCenterBrush" Color="{x:Static local:Theme+World+EndTurn.HighlightOverlayCenterColor}" />
+  <SolidColorBrush x:Key="WorldEndTurnHighlightOverlayInnerBrush" Color="{x:Static local:Theme+World+EndTurn.HighlightOverlayInnerColor}" />
+  <SolidColorBrush x:Key="WorldEndTurnHighlightOverlayOuterBrush" Color="{x:Static local:Theme+World+EndTurn.HighlightOverlayOuterColor}" />
+  <SolidColorBrush x:Key="WorldEndTurnHighlightOverlayEdgeBrush" Color="{x:Static local:Theme+World+EndTurn.HighlightOverlayEdgeColor}" />
   <SolidColorBrush x:Key="WorldEndTurnDisabledOverlayBrush" Color="{x:Static local:Theme+World+EndTurn.DisabledOverlayColor}" />
-  <SolidColorBrush x:Key="WorldEndTurnPlateHoverInkBrush" Color="{x:Static local:Theme+World+EndTurn.PlateHoverInkColor}" />
-  <SolidColorBrush x:Key="WorldEndTurnPlateHoverGlowBrush" Color="{x:Static local:Theme+World+EndTurn.PlateHoverGlowColor}" />
+  <SolidColorBrush x:Key="WorldEndTurnPlateIconBrush" Color="{x:Static local:Theme+World+EndTurn.PlateIconColor}" />
+  <SolidColorBrush x:Key="WorldEndTurnPlateIconGlowBrush" Color="{x:Static local:Theme+World+EndTurn.PlateIconGlowColor}" />
   <LinearGradientBrush x:Key="WorldEndTurnPortraitOverlayGradientBrush" StartPoint="0%,0%" EndPoint="0%,100%">
     <GradientStop Offset="0" Color="{x:Static local:Theme+World+EndTurn.PortraitOverlayTopColor}" />
     <GradientStop Offset="0.18" Color="{x:Static local:Theme+World+EndTurn.PortraitOverlayMiddleColor}" />
@@ -1186,16 +1186,16 @@
     <GradientStop Offset="0.72" Color="{x:Static local:Theme+World+EndTurn.PortraitInactiveOverlayLowerColor}" />
     <GradientStop Offset="1" Color="{x:Static local:Theme+World+EndTurn.PortraitOverlayBottomColor}" />
   </LinearGradientBrush>
-  <RadialGradientBrush x:Key="WorldEndTurnFaceHoverGradientBrush" Center="50%,50%" GradientOrigin="50%,50%" RadiusX="50%" RadiusY="50%">
-    <GradientStop Offset="0" Color="{x:Static local:Theme+World+EndTurn.FaceHoverCenterColor}" />
-    <GradientStop Offset="0.7" Color="{x:Static local:Theme+World+EndTurn.FaceHoverMiddleColor}" />
-    <GradientStop Offset="1" Color="{x:Static local:Theme+World+EndTurn.FaceHoverEdgeColor}" />
+  <RadialGradientBrush x:Key="WorldEndTurnHoverOverlayGradientBrush" Center="50%,50%" GradientOrigin="50%,50%" RadiusX="50%" RadiusY="50%">
+    <GradientStop Offset="0" Color="{x:Static local:Theme+World+EndTurn.HoverOverlayCenterColor}" />
+    <GradientStop Offset="0.7" Color="{x:Static local:Theme+World+EndTurn.HoverOverlayMiddleColor}" />
+    <GradientStop Offset="1" Color="{x:Static local:Theme+World+EndTurn.HoverOverlayEdgeColor}" />
   </RadialGradientBrush>
-  <RadialGradientBrush x:Key="WorldEndTurnFaceLitGradientBrush" Center="50%,50%" GradientOrigin="50%,50%" RadiusX="50%" RadiusY="50%">
-    <GradientStop Offset="0" Color="{x:Static local:Theme+World+EndTurn.FaceLitCenterColor}" />
-    <GradientStop Offset="0.62" Color="{x:Static local:Theme+World+EndTurn.FaceLitInnerColor}" />
-    <GradientStop Offset="0.86" Color="{x:Static local:Theme+World+EndTurn.FaceLitOuterColor}" />
-    <GradientStop Offset="1" Color="{x:Static local:Theme+World+EndTurn.FaceLitEdgeColor}" />
+  <RadialGradientBrush x:Key="WorldEndTurnHighlightOverlayGradientBrush" Center="50%,50%" GradientOrigin="50%,50%" RadiusX="50%" RadiusY="50%">
+    <GradientStop Offset="0" Color="{x:Static local:Theme+World+EndTurn.HighlightOverlayCenterColor}" />
+    <GradientStop Offset="0.62" Color="{x:Static local:Theme+World+EndTurn.HighlightOverlayInnerColor}" />
+    <GradientStop Offset="0.86" Color="{x:Static local:Theme+World+EndTurn.HighlightOverlayOuterColor}" />
+    <GradientStop Offset="1" Color="{x:Static local:Theme+World+EndTurn.HighlightOverlayEdgeColor}" />
   </RadialGradientBrush>
 
   <SolidColorBrush x:Key="MinimapViewportBrush" Color="{x:Static local:Theme+Minimap.ViewportColor}" />

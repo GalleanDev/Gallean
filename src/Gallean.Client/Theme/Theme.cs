@@ -1005,9 +1005,9 @@ internal static class Theme
 
         public static class EndTurn
         {
-            public static Color InkColor { get; } = Color.FromRgb(244, 236, 214);
-            public static Color MutedInkColor { get; } = Color.FromRgb(200, 206, 224);
-            public static Color InkShadowColor { get; } = Color.FromArgb(230, 0, 0, 0);
+            public static Color TextColor { get; } = Color.FromRgb(244, 236, 214);
+            public static Color SecondaryTextColor { get; } = Color.FromRgb(200, 206, 224);
+            public static Color TextShadowColor { get; } = Color.FromArgb(230, 0, 0, 0);
             public static Color BackdropColor { get; } = Color.FromRgb(12, 10, 9);
             public static Color PortraitOverlayTopColor { get; } = Color.FromArgb(48, 8, 6, 5);
             public static Color PortraitOverlayMiddleColor { get; } = Color.FromArgb(0, 8, 6, 5);
@@ -1016,16 +1016,16 @@ internal static class Theme
             public static Color PortraitInactiveOverlayTopColor { get; } = Color.FromArgb(144, 8, 6, 5);
             public static Color PortraitInactiveOverlayMiddleColor { get; } = Color.FromArgb(128, 8, 6, 5);
             public static Color PortraitInactiveOverlayLowerColor { get; } = Color.FromArgb(208, 8, 6, 5);
-            public static Color FaceHoverCenterColor { get; } = Color.FromArgb(24, 255, 230, 180);
-            public static Color FaceHoverMiddleColor { get; } = Color.FromArgb(48, 255, 224, 160);
-            public static Color FaceHoverEdgeColor { get; } = Color.FromArgb(128, 255, 204, 120);
-            public static Color FaceLitCenterColor { get; } = Color.FromArgb(0, 255, 200, 100);
-            public static Color FaceLitInnerColor { get; } = Color.FromArgb(24, 255, 200, 100);
-            public static Color FaceLitOuterColor { get; } = Color.FromArgb(128, 255, 192, 80);
-            public static Color FaceLitEdgeColor { get; } = Color.FromArgb(230, 255, 216, 140);
+            public static Color HoverOverlayCenterColor { get; } = Color.FromArgb(24, 255, 230, 180);
+            public static Color HoverOverlayMiddleColor { get; } = Color.FromArgb(48, 255, 224, 160);
+            public static Color HoverOverlayEdgeColor { get; } = Color.FromArgb(128, 255, 204, 120);
+            public static Color HighlightOverlayCenterColor { get; } = Color.FromArgb(0, 255, 200, 100);
+            public static Color HighlightOverlayInnerColor { get; } = Color.FromArgb(24, 255, 200, 100);
+            public static Color HighlightOverlayOuterColor { get; } = Color.FromArgb(128, 255, 192, 80);
+            public static Color HighlightOverlayEdgeColor { get; } = Color.FromArgb(230, 255, 216, 140);
             public static Color DisabledOverlayColor { get; } = Color.FromArgb(140, 10, 9, 10);
-            public static Color PlateHoverInkColor { get; } = Color.FromRgb(255, 240, 206);
-            public static Color PlateHoverGlowColor { get; } = Color.FromRgb(255, 190, 92);
+            public static Color PlateIconColor { get; } = Color.FromRgb(255, 240, 206);
+            public static Color PlateIconGlowColor { get; } = Color.FromRgb(255, 190, 92);
         }
 
         public static Color BackdropColor { get; } = Color.FromRgb(18, 17, 21);

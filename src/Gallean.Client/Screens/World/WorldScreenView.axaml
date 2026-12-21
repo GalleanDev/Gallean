@@ -342,8 +342,8 @@
               <Border Classes="overlay" Classes.inactive="{Binding !IsViewPlayerTurn}" />
             </Panel>
           </Border>
-          <Ellipse Classes="lit" Classes.highlighted="{Binding IsEndTurnHighlighted}" />
-          <Ellipse Classes="hover" IsVisible="{Binding #EndTurnButton.IsPointerOver}" />
+          <Ellipse Classes="highlight-overlay" Classes.highlighted="{Binding IsEndTurnHighlighted}" />
+          <Ellipse Classes="hover-overlay" IsVisible="{Binding #EndTurnButton.IsPointerOver}" />
         </Panel>
         <Image RenderOptions.BitmapInterpolationMode="HighQuality" Source="avares://Gallean.Client/Theme/Assets/WorldEndTurn.webp" />
         <Panel Classes="world-resources"
