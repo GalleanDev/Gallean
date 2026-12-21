@@ -159,8 +159,9 @@
       <Setter Property="StrokeDashArray" Value="4,3" />
     </Style>
 
-    <Style Selector="Grid.battle-item > Panel.inventory-slot">
-      <Setter Property="Margin" Value="0" />
+    <Style Selector="Grid.battle-item > local|SpriteVisual">
+      <Setter Property="Width" Value="72" />
+      <Setter Property="Height" Value="72" />
     </Style>
     <Style Selector="Grid.battle-item > StackPanel">
       <Setter Property="Margin" Value="16,0,0,0" />
@@ -404,10 +405,7 @@
           <ItemsControl.ItemTemplate>
             <DataTemplate x:DataType="local:UnitBattleItemViewModel">
               <Grid Classes="battle-item" ColumnDefinitions="Auto,*">
-                <Panel Grid.Column="0" Classes="inventory-slot">
-                  <local:PlateChrome Classes="socket" />
-                  <local:SpriteVisual SpriteKey="{Binding IconKey}" Stretch="Uniform" />
-                </Panel>
+                <local:SpriteVisual Grid.Column="0" SpriteKey="{Binding IconKey}" />
                 <StackPanel Grid.Column="1">
                   <TextBlock Classes="body" Text="{Binding Name}" Foreground="{StaticResource ParchmentInkBrush}" TextWrapping="Wrap" />
                   <TextBlock Classes="caption" Text="{Binding CategoryText}" Foreground="{StaticResource ParchmentMutedInkBrush}" />
