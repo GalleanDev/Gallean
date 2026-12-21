@@ -168,6 +168,11 @@
   <SolidColorBrush x:Key="ParchmentPermanentModifierProtectionOutlineBrush" Color="{x:Static local:Theme+Parchment+PermanentModifier+Protection.OutlineColor}" />
   <SolidColorBrush x:Key="ParchmentRowSelectedBrush" Color="{x:Static local:Theme+Parchment.RowSelectedColor}" />
   <SolidColorBrush x:Key="ParchmentBarTrackBrush" Color="{x:Static local:Theme+Parchment.BarTrackColor}" />
+  <SolidColorBrush x:Key="ParchmentBarHitpointsFillBrush" Color="{x:Static local:Theme+Parchment.BarHitpointsFillColor}" />
+  <SolidColorBrush x:Key="ParchmentBarExperienceFillBrush" Color="{x:Static local:Theme+Parchment.BarExperienceFillColor}" />
+  <SolidColorBrush x:Key="ParchmentBarExperienceGainFillBrush" Color="{x:Static local:Theme+Parchment.BarExperienceGainFillColor}" />
+  <SolidColorBrush x:Key="ParchmentBarMaxExperienceFillBrush" Color="{x:Static local:Theme+Parchment.BarMaxExperienceFillColor}" />
+  <SolidColorBrush x:Key="ParchmentBarPendingExperienceFillBrush" Color="{x:Static local:Theme+Parchment.BarPendingExperienceFillColor}" />
   <SolidColorBrush x:Key="ParchmentTextBoxSelectionBrush" Color="{x:Static local:Theme+Parchment.TextBoxSelectionColor}" />
   <ImageBrush x:Key="ParchmentSurfaceBrush" Source="avares://Gallean.Client/Theme/Assets/Parchment.webp" TileMode="Tile" DestinationRect="0,0,512,512" />
   <SolidColorBrush x:Key="ParchmentGameTextRedBrush" Color="{x:Static local:Theme+Parchment+GameText.RedColor}" />

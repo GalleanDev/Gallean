@@ -50,6 +50,19 @@
       <Setter Property="FillOverlay" Value="{StaticResource BarRelightGradientBrush}" />
       <Setter Property="Bevel" Value="{x:Null}" />
     </Style>
+    <Style Selector="^ local|BarVisual.hitpoints">
+      <Setter Property="Fill" Value="{StaticResource ParchmentBarHitpointsFillBrush}" />
+    </Style>
+    <Style Selector="^ local|BarVisual.experience">
+      <Setter Property="Fill" Value="{StaticResource ParchmentBarExperienceFillBrush}" />
+      <Setter Property="GainFill" Value="{StaticResource ParchmentBarExperienceGainFillBrush}" />
+    </Style>
+    <Style Selector="^ local|BarVisual.experience.max">
+      <Setter Property="Fill" Value="{StaticResource ParchmentBarMaxExperienceFillBrush}" />
+    </Style>
+    <Style Selector="^ local|BarVisual.experience.pending">
+      <Setter Property="Fill" Value="{StaticResource ParchmentBarPendingExperienceFillBrush}" />
+    </Style>
 
     <Style Selector="^ local|OrnamentDivider">
       <Setter Property="Stroke" Value="{StaticResource ParchmentRuleBrush}" />
