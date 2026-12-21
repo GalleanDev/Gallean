@@ -20,7 +20,7 @@ internal sealed class WorldCamera
 
     private const double DefaultZoom = 1.0;
     private const double MinZoom = 0.75;
-    private const double MaxZoom = 1.6;
+    private const double MaxZoom = 1.5;
     private const double PanSmoothTime = 0.0625;
     private const double FocusSmoothTime = 0.22;
     private const double ZoomSmoothing = 20.0;
