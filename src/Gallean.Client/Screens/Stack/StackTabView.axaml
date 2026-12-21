@@ -188,264 +188,266 @@
   <Grid Background="Transparent" local:Backdrop.CloseCommand="{Binding Screen.CloseCommand}">
     <Border Background="{StaticResource ModalBackdropBrush}" IsVisible="{Binding TargetedAction, Converter={x:Static ObjectConverters.IsNotNull}}" />
 
-    <Grid Grid.IsSharedSizeScope="True" Margin="16,12" RowDefinitions="*,Auto">
-      <Grid Grid.Row="0">
-        <Grid.ColumnDefinitions>
-          <ColumnDefinition Width="*" />
-          <ColumnDefinition Width="Auto" SharedSizeGroup="PartyFlank" />
-          <ColumnDefinition Width="Auto" />
-          <ColumnDefinition Width="Auto" SharedSizeGroup="PartyFlank" />
-          <ColumnDefinition Width="*" />
-        </Grid.ColumnDefinitions>
-        <Grid.RowDefinitions>
-          <RowDefinition Height="*" />
-          <RowDefinition Height="Auto" />
-          <RowDefinition Height="Auto" />
-          <RowDefinition Height="*" />
-        </Grid.RowDefinitions>
+    <Panel Classes="interface">
+      <Grid Grid.IsSharedSizeScope="True" Margin="16,12" RowDefinitions="*,Auto">
+        <Grid Grid.Row="0">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" SharedSizeGroup="PartyFlank" />
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="Auto" SharedSizeGroup="PartyFlank" />
+            <ColumnDefinition Width="*" />
+          </Grid.ColumnDefinitions>
+          <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+          </Grid.RowDefinitions>
 
-        <Grid Grid.Column="0"
-              Grid.Row="1"
-              Grid.RowSpan="3"
-              RowDefinitions="*,Auto"
-              HorizontalAlignment="Center"
-              VerticalAlignment="Top"
-              Margin="0,0,40,0"
-              Classes.inactive="{Binding TargetedAction, Converter={x:Static ObjectConverters.IsNotNull}}">
-          <Viewbox Grid.Row="0" StretchDirection="DownOnly" ClipToBounds="False">
-            <Panel Width="300" Height="430" Background="Transparent" DataContext="{Binding Leader}">
-              <Ellipse Width="420"
-                       Height="420"
-                       Margin="-60,-30"
-                       HorizontalAlignment="Center"
-                       VerticalAlignment="Center"
-                       Fill="{StaticResource StackPortraitGlowGradientBrush}" />
-              <local:PointerTiltDecorator Classes="event-portrait" Margin="-20,0,-20,0" x:DataType="local:StackLeaderViewModel">
-                <local:SpriteVisual SpriteKey="{Binding PortraitKey}" Stretch="Uniform" />
-              </local:PointerTiltDecorator>
-            </Panel>
+          <Grid Grid.Column="0"
+                Grid.Row="1"
+                Grid.RowSpan="3"
+                RowDefinitions="*,Auto"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Top"
+                Margin="0,0,40,0"
+                Classes.inactive="{Binding TargetedAction, Converter={x:Static ObjectConverters.IsNotNull}}">
+            <Viewbox Grid.Row="0" StretchDirection="DownOnly" ClipToBounds="False">
+              <Panel Width="300" Height="430" Background="Transparent" DataContext="{Binding Leader}">
+                <Ellipse Width="420"
+                         Height="420"
+                         Margin="-60,-30"
+                         HorizontalAlignment="Center"
+                         VerticalAlignment="Center"
+                         Fill="{StaticResource StackPortraitGlowGradientBrush}" />
+                <local:PointerTiltDecorator Classes="event-portrait" Margin="-20,0,-20,0" x:DataType="local:StackLeaderViewModel">
+                  <local:SpriteVisual SpriteKey="{Binding PortraitKey}" Stretch="Uniform" />
+                </local:PointerTiltDecorator>
+              </Panel>
+            </Viewbox>
+
+            <StackPanel Grid.Row="1" Spacing="4" Margin="0,-16,0,0" HorizontalAlignment="Center">
+              <Button Classes="leader-name" Command="{Binding Screen.RenameLeaderCommand}" CommandParameter="{Binding Leader}" HorizontalAlignment="Center">
+                <local:OutlinedTextBlock Text="{Binding Leader.Title}" Classes="object-name title" TextTrimming="CharacterEllipsis" />
+              </Button>
+              <ItemsControl Width="300" Margin="0,6,0,0" Classes="stat-table" ItemsSource="{Binding Leader.Stats}" />
+              <ItemsControl Width="300"
+                            Margin="0,10,0,0"
+                            Classes="permanent-modifiers"
+                            ItemsSource="{Binding Leader.Details.PermanentModifierEntries}"
+                            IsVisible="{Binding Leader.Details.PermanentModifiers.Count, Converter={x:Static local:GreaterThanConverter.Instance}, ConverterParameter=0}" />
+            </StackPanel>
+          </Grid>
+
+          <Grid Grid.Column="1"
+                Grid.Row="2"
+                Classes="cached"
+                Classes.inactive="{Binding TargetedAction, Converter={x:Static ObjectConverters.IsNotNull}}"
+                ColumnDefinitions="Auto,Auto"
+                RowDefinitions="Auto,Auto,Auto,Auto"
+                HorizontalAlignment="Right"
+                VerticalAlignment="Top"
+                Margin="0,-3,-11,0">
+            <ContentControl Grid.Column="0"
+                            Grid.Row="0"
+                            Content="{Binding Equipment.Slots[0]}"
+                            ContentTemplate="{StaticResource EquipmentSlotTemplate}"
+                            ClipToBounds="False" />
+            <ContentControl Grid.Column="1"
+                            Grid.Row="0"
+                            Content="{Binding Equipment.Slots[1]}"
+                            ContentTemplate="{StaticResource EquipmentSlotTemplate}"
+                            ClipToBounds="False" />
+            <ContentControl Grid.Column="0"
+                            Grid.Row="1"
+                            Content="{Binding Equipment.Slots[2]}"
+                            ContentTemplate="{StaticResource EquipmentSlotTemplate}"
+                            ClipToBounds="False" />
+            <ContentControl Grid.Column="1"
+                            Grid.Row="1"
+                            Content="{Binding Equipment.Slots[3]}"
+                            ContentTemplate="{StaticResource EquipmentSlotTemplate}"
+                            ClipToBounds="False" />
+            <ContentControl Grid.Column="0"
+                            Grid.Row="2"
+                            Content="{Binding Equipment.Slots[4]}"
+                            ContentTemplate="{StaticResource EquipmentSlotTemplate}"
+                            ClipToBounds="False" />
+            <ContentControl Grid.Column="1"
+                            Grid.Row="2"
+                            Content="{Binding Equipment.Slots[5]}"
+                            ContentTemplate="{StaticResource EquipmentSlotTemplate}"
+                            ClipToBounds="False" />
+            <ContentControl Grid.Column="0"
+                            Grid.ColumnSpan="2"
+                            Grid.Row="3"
+                            Content="{Binding Equipment.Slots[6]}"
+                            ContentTemplate="{StaticResource EquipmentSlotTemplate}"
+                            ClipToBounds="False"
+                            HorizontalAlignment="Center" />
+          </Grid>
+
+          <Line Grid.Column="2" Grid.RowSpan="4" Classes="party-divider" />
+
+          <StackPanel Grid.Column="3" Grid.Row="1" Orientation="Horizontal" Spacing="12" HorizontalAlignment="Center" Margin="0,0,0,12">
+            <local:OutlinedTextBlock Text="{Binding StackGridTitle}" Classes="object-name row" />
+            <local:OutlinedTextBlock Text="{Binding StackLeadership}" Classes="object-name row" Foreground="{StaticResource SecondaryTextBrush}" />
+          </StackPanel>
+
+          <Viewbox Grid.Column="3"
+                   Grid.Row="2"
+                   Classes="unit-grid-container cached"
+                   HorizontalAlignment="Left"
+                   VerticalAlignment="Top">
+            <ItemsControl Classes="unit-grid focus-group"
+                          ItemsSource="{Binding UnitGrid.Slots}"
+                          ItemTemplate="{StaticResource UnitGridSlotTemplate}"
+                          ItemContainerTheme="{StaticResource UnitGridSlotContainerTheme}" />
           </Viewbox>
 
-          <StackPanel Grid.Row="1" Spacing="4" Margin="0,-16,0,0" HorizontalAlignment="Center">
-            <Button Classes="leader-name" Command="{Binding Screen.RenameLeaderCommand}" CommandParameter="{Binding Leader}" HorizontalAlignment="Center">
-              <local:OutlinedTextBlock Text="{Binding Leader.Title}" Classes="object-name title" TextTrimming="CharacterEllipsis" />
-            </Button>
-            <ItemsControl Width="300" Margin="0,6,0,0" Classes="stat-table" ItemsSource="{Binding Leader.Stats}" />
-            <ItemsControl Width="300"
-                          Margin="0,10,0,0"
-                          Classes="permanent-modifiers"
-                          ItemsSource="{Binding Leader.Details.PermanentModifierEntries}"
-                          IsVisible="{Binding Leader.Details.PermanentModifiers.Count, Converter={x:Static local:GreaterThanConverter.Instance}, ConverterParameter=0}" />
-          </StackPanel>
-        </Grid>
-
-        <Grid Grid.Column="1"
-              Grid.Row="2"
-              Classes="cached"
-              Classes.inactive="{Binding TargetedAction, Converter={x:Static ObjectConverters.IsNotNull}}"
-              ColumnDefinitions="Auto,Auto"
-              RowDefinitions="Auto,Auto,Auto,Auto"
-              HorizontalAlignment="Right"
-              VerticalAlignment="Top"
-              Margin="0,-3,-11,0">
-          <ContentControl Grid.Column="0"
-                          Grid.Row="0"
-                          Content="{Binding Equipment.Slots[0]}"
-                          ContentTemplate="{StaticResource EquipmentSlotTemplate}"
-                          ClipToBounds="False" />
-          <ContentControl Grid.Column="1"
-                          Grid.Row="0"
-                          Content="{Binding Equipment.Slots[1]}"
-                          ContentTemplate="{StaticResource EquipmentSlotTemplate}"
-                          ClipToBounds="False" />
-          <ContentControl Grid.Column="0"
-                          Grid.Row="1"
-                          Content="{Binding Equipment.Slots[2]}"
-                          ContentTemplate="{StaticResource EquipmentSlotTemplate}"
-                          ClipToBounds="False" />
-          <ContentControl Grid.Column="1"
-                          Grid.Row="1"
-                          Content="{Binding Equipment.Slots[3]}"
-                          ContentTemplate="{StaticResource EquipmentSlotTemplate}"
-                          ClipToBounds="False" />
-          <ContentControl Grid.Column="0"
-                          Grid.Row="2"
-                          Content="{Binding Equipment.Slots[4]}"
-                          ContentTemplate="{StaticResource EquipmentSlotTemplate}"
-                          ClipToBounds="False" />
-          <ContentControl Grid.Column="1"
-                          Grid.Row="2"
-                          Content="{Binding Equipment.Slots[5]}"
-                          ContentTemplate="{StaticResource EquipmentSlotTemplate}"
-                          ClipToBounds="False" />
-          <ContentControl Grid.Column="0"
-                          Grid.ColumnSpan="2"
-                          Grid.Row="3"
-                          Content="{Binding Equipment.Slots[6]}"
-                          ContentTemplate="{StaticResource EquipmentSlotTemplate}"
-                          ClipToBounds="False"
-                          HorizontalAlignment="Center" />
-        </Grid>
-
-        <Line Grid.Column="2" Grid.RowSpan="4" Classes="party-divider" />
-
-        <StackPanel Grid.Column="3" Grid.Row="1" Orientation="Horizontal" Spacing="12" HorizontalAlignment="Center" Margin="0,0,0,12">
-          <local:OutlinedTextBlock Text="{Binding StackGridTitle}" Classes="object-name row" />
-          <local:OutlinedTextBlock Text="{Binding StackLeadership}" Classes="object-name row" Foreground="{StaticResource SecondaryTextBrush}" />
-        </StackPanel>
-
-        <Viewbox Grid.Column="3"
-                 Grid.Row="2"
-                 Classes="unit-grid-container cached"
-                 HorizontalAlignment="Left"
-                 VerticalAlignment="Top">
-          <ItemsControl Classes="unit-grid focus-group"
-                        ItemsSource="{Binding UnitGrid.Slots}"
-                        ItemTemplate="{StaticResource UnitGridSlotTemplate}"
-                        ItemContainerTheme="{StaticResource UnitGridSlotContainerTheme}" />
-        </Viewbox>
-
-        <Grid Grid.Column="4"
-              Grid.RowSpan="4"
-              RowDefinitions="*,Auto"
-              HorizontalAlignment="Center"
-              Margin="40,0,0,0"
-              Classes.inactive="{Binding TargetedAction, Converter={x:Static ObjectConverters.IsNotNull}}">
-        <ContentControl Grid.Row="0"
-                        Classes="ornament-panel"
-                        Background="Transparent"
-                        DataContext="{Binding InventoryTransfer.Inventory}"
-                        Classes.highlighted="{Binding IsHighlighted}">
-          <Grid RowDefinitions="Auto,*" ColumnDefinitions="*,Auto" Margin="6,2" x:DataType="local:InventoryViewModel">
-            <local:OutlinedTextBlock Grid.Row="0" Grid.Column="0" Text="{local:Text 'Party inventory'}" Classes="panel-title" Height="40" />
-            <Grid Grid.Row="0" Grid.Column="1" Classes="inventory-filter-box" RowDefinitions="Auto,0">
-              <ComboBox Grid.Row="0"
-                        Classes="inventory-filter"
-                        ItemsSource="{Binding Filters}"
-                        SelectedItem="{Binding SelectedFilter}"
-                        ItemTemplate="{StaticResource InventoryFilterTemplate}"
-                        KeyDown="OnInventoryFilterKeyDown" />
-              <ItemsControl Grid.Row="1"
-                            Classes="inventory-filter-width"
-                            ItemsSource="{Binding AllFilters}"
-                            ItemTemplate="{StaticResource InventoryFilterWidthTemplate}" />
+          <Grid Grid.Column="4"
+                Grid.RowSpan="4"
+                RowDefinitions="*,Auto"
+                HorizontalAlignment="Center"
+                Margin="40,0,0,0"
+                Classes.inactive="{Binding TargetedAction, Converter={x:Static ObjectConverters.IsNotNull}}">
+          <ContentControl Grid.Row="0"
+                          Classes="ornament-panel"
+                          Background="Transparent"
+                          DataContext="{Binding InventoryTransfer.Inventory}"
+                          Classes.highlighted="{Binding IsHighlighted}">
+            <Grid RowDefinitions="Auto,*" ColumnDefinitions="*,Auto" Margin="6,2" x:DataType="local:InventoryViewModel">
+              <local:OutlinedTextBlock Grid.Row="0" Grid.Column="0" Text="{local:Text 'Party inventory'}" Classes="panel-title" Height="40" />
+              <Grid Grid.Row="0" Grid.Column="1" Classes="inventory-filter-box" RowDefinitions="Auto,0">
+                <ComboBox Grid.Row="0"
+                          Classes="inventory-filter"
+                          ItemsSource="{Binding Filters}"
+                          SelectedItem="{Binding SelectedFilter}"
+                          ItemTemplate="{StaticResource InventoryFilterTemplate}"
+                          KeyDown="OnInventoryFilterKeyDown" />
+                <ItemsControl Grid.Row="1"
+                              Classes="inventory-filter-width"
+                              ItemsSource="{Binding AllFilters}"
+                              ItemTemplate="{StaticResource InventoryFilterWidthTemplate}" />
+              </Grid>
+              <local:PagedItemsControl Grid.Row="1"
+                                       Grid.ColumnSpan="2"
+                                       Margin="0,8,0,0"
+                                       ItemsSource="{Binding Items}"
+                                       Classes="inventory"
+                                       ItemTemplate="{StaticResource InventoryItemTemplate}"
+                                       DoubleTapped="OnInventoryDoubleTapped" />
             </Grid>
-            <local:PagedItemsControl Grid.Row="1"
-                                     Grid.ColumnSpan="2"
-                                     Margin="0,8,0,0"
-                                     ItemsSource="{Binding Items}"
-                                     Classes="inventory"
-                                     ItemTemplate="{StaticResource InventoryItemTemplate}"
-                                     DoubleTapped="OnInventoryDoubleTapped" />
+          </ContentControl>
+
+          <ContentControl Grid.Row="0"
+                          Classes="ground-drop"
+                          Content="{Binding GroundDropZone}"
+                          ContentTemplate="{StaticResource DropTargetTemplate}" />
+
+          <ContentControl Grid.Row="1"
+                          Classes="ornament-panel"
+                          Background="Transparent"
+                          Margin="0,12,0,0"
+                          IsVisible="{Binding $parent[local:StackTabView].((local:StackTabViewModel)DataContext).IsBagVisible}"
+                          DataContext="{Binding InventoryTransfer.OtherInventory}"
+                          Classes.highlighted="{Binding IsHighlighted}">
+            <Grid RowDefinitions="Auto,Auto" ColumnDefinitions="*,Auto" Margin="6,2" x:DataType="local:InventoryViewModel">
+              <local:OutlinedTextBlock Grid.Row="0" Grid.Column="0" Text="{local:Text 'Items to drop'}" Classes="panel-title" Height="40" />
+              <local:HotkeyHint Grid.Row="0" Grid.Column="1" Text="{local:Text 'D'}">
+                <Button Classes="pill drop-bag"
+                        Command="{Binding $parent[local:StackTabView].((local:StackTabViewModel)DataContext).DropBagCommand}">
+                  <local:HotkeyLabel Text="{local:Text 'Drop'}" Hotkey="D" />
+                </Button>
+              </local:HotkeyHint>
+              <local:PagedItemsControl Grid.Row="1"
+                                       Grid.ColumnSpan="2"
+                                       Margin="0,8,0,0"
+                                       ItemsSource="{Binding Items}"
+                                       Classes="inventory bag"
+                                       ItemTemplate="{StaticResource InventoryItemTemplate}"
+                                       DoubleTapped="OnBagDoubleTapped" />
+            </Grid>
+          </ContentControl>
           </Grid>
-        </ContentControl>
+        </Grid>
 
-        <ContentControl Grid.Row="0"
-                        Classes="ground-drop"
-                        Content="{Binding GroundDropZone}"
-                        ContentTemplate="{StaticResource DropTargetTemplate}" />
-
-        <ContentControl Grid.Row="1"
-                        Classes="ornament-panel"
-                        Background="Transparent"
-                        Margin="0,12,0,0"
-                        IsVisible="{Binding $parent[local:StackTabView].((local:StackTabViewModel)DataContext).IsBagVisible}"
-                        DataContext="{Binding InventoryTransfer.OtherInventory}"
-                        Classes.highlighted="{Binding IsHighlighted}">
-          <Grid RowDefinitions="Auto,Auto" ColumnDefinitions="*,Auto" Margin="6,2" x:DataType="local:InventoryViewModel">
-            <local:OutlinedTextBlock Grid.Row="0" Grid.Column="0" Text="{local:Text 'Items to drop'}" Classes="panel-title" Height="40" />
-            <local:HotkeyHint Grid.Row="0" Grid.Column="1" Text="{local:Text 'D'}">
-              <Button Classes="pill drop-bag"
-                      Command="{Binding $parent[local:StackTabView].((local:StackTabViewModel)DataContext).DropBagCommand}">
-                <local:HotkeyLabel Text="{local:Text 'Drop'}" Hotkey="D" />
+        <Panel Grid.Row="1" Classes="iron-socket-row focus-group" Classes.inactive="{Binding TargetedAction, Converter={x:Static ObjectConverters.IsNotNull}}">
+          <LayoutTransformControl RenderOptions.BitmapInterpolationMode="HighQuality">
+            <DockPanel>
+              <Image DockPanel.Dock="Top" Source="avares://Gallean.Client/Theme/Assets/IronSocketColumnTop.webp" />
+              <Image DockPanel.Dock="Bottom" Source="avares://Gallean.Client/Theme/Assets/IronSocketColumnBottom.webp" />
+              <Border />
+            </DockPanel>
+          </LayoutTransformControl>
+          <StackPanel>
+            <local:HotkeyHint Text="{local:Text 'S'}">
+              <Button Classes="iron-socket" Background="{StaticResource IronSocketBlueBackgroundBrush}" Foreground="{StaticResource IronSocketBlueIconBrush}" Command="{Binding OpenSpellItemsCommand}">
+                <ToolTip.Tip>
+                  <ToolTip Classes="action-caption">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                      <local:OutlinedTextBlock Classes="action-caption" Text="{local:Text 'Scrolls and staffs'}" />
+                      <Border Classes="keycap">
+                        <TextBlock Text="{local:Text 'S'}" />
+                      </Border>
+                    </StackPanel>
+                  </ToolTip>
+                </ToolTip.Tip>
+                <local:IconVisual Moniker="Magic" />
               </Button>
             </local:HotkeyHint>
-            <local:PagedItemsControl Grid.Row="1"
-                                     Grid.ColumnSpan="2"
-                                     Margin="0,8,0,0"
-                                     ItemsSource="{Binding Items}"
-                                     Classes="inventory bag"
-                                     ItemTemplate="{StaticResource InventoryItemTemplate}"
-                                     DoubleTapped="OnBagDoubleTapped" />
-          </Grid>
-        </ContentControl>
-        </Grid>
+            <local:HotkeyHint Text="{local:Text 'Del'}">
+              <Button Classes="iron-socket" Background="{StaticResource IronSocketRedBackgroundBrush}" Foreground="{StaticResource IronSocketRedIconBrush}" Command="{Binding DismissCommand}">
+                <ToolTip.Tip>
+                  <ToolTip Classes="action-caption">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                      <local:OutlinedTextBlock Classes="action-caption" Text="{local:Text 'Dismiss unit'}" />
+                      <Border Classes="keycap">
+                        <TextBlock Text="{local:Text 'Del'}" />
+                      </Border>
+                    </StackPanel>
+                  </ToolTip>
+                </ToolTip.Tip>
+                <local:IconVisual Moniker="Delete" />
+              </Button>
+            </local:HotkeyHint>
+            <Button Classes="iron-socket" Background="{StaticResource IronSocketSandBackgroundBrush}" Command="{Binding LockTypeCommand}">
+              <ToolTip.Tip>
+                <ToolTip Classes="action-caption">
+                  <local:OutlinedTextBlock Classes="action-caption" Text="{local:Text 'Lock unit type'}" />
+                </ToolTip>
+              </ToolTip.Tip>
+              <local:IconVisual Moniker="Locked" />
+            </Button>
+          </StackPanel>
+        </Panel>
       </Grid>
 
-      <Panel Grid.Row="1" Classes="iron-socket-row focus-group" Classes.inactive="{Binding TargetedAction, Converter={x:Static ObjectConverters.IsNotNull}}">
-        <LayoutTransformControl RenderOptions.BitmapInterpolationMode="HighQuality">
-          <DockPanel>
-            <Image DockPanel.Dock="Top" Source="avares://Gallean.Client/Theme/Assets/IronSocketColumnTop.webp" />
-            <Image DockPanel.Dock="Bottom" Source="avares://Gallean.Client/Theme/Assets/IronSocketColumnBottom.webp" />
-            <Border />
-          </DockPanel>
-        </LayoutTransformControl>
-        <StackPanel>
-          <local:HotkeyHint Text="{local:Text 'S'}">
-            <Button Classes="iron-socket" Background="{StaticResource IronSocketBlueBackgroundBrush}" Foreground="{StaticResource IronSocketBlueIconBrush}" Command="{Binding OpenSpellItemsCommand}">
-              <ToolTip.Tip>
-                <ToolTip Classes="action-caption">
-                  <StackPanel Orientation="Horizontal" Spacing="8">
-                    <local:OutlinedTextBlock Classes="action-caption" Text="{local:Text 'Scrolls and staffs'}" />
-                    <Border Classes="keycap">
-                      <TextBlock Text="{local:Text 'S'}" />
-                    </Border>
-                  </StackPanel>
-                </ToolTip>
-              </ToolTip.Tip>
-              <local:IconVisual Moniker="Magic" />
-            </Button>
-          </local:HotkeyHint>
-          <local:HotkeyHint Text="{local:Text 'Del'}">
-            <Button Classes="iron-socket" Background="{StaticResource IronSocketRedBackgroundBrush}" Foreground="{StaticResource IronSocketRedIconBrush}" Command="{Binding DismissCommand}">
-              <ToolTip.Tip>
-                <ToolTip Classes="action-caption">
-                  <StackPanel Orientation="Horizontal" Spacing="8">
-                    <local:OutlinedTextBlock Classes="action-caption" Text="{local:Text 'Dismiss unit'}" />
-                    <Border Classes="keycap">
-                      <TextBlock Text="{local:Text 'Del'}" />
-                    </Border>
-                  </StackPanel>
-                </ToolTip>
-              </ToolTip.Tip>
-              <local:IconVisual Moniker="Delete" />
-            </Button>
-          </local:HotkeyHint>
-          <Button Classes="iron-socket" Background="{StaticResource IronSocketSandBackgroundBrush}" Command="{Binding LockTypeCommand}">
-            <ToolTip.Tip>
-              <ToolTip Classes="action-caption">
-                <local:OutlinedTextBlock Classes="action-caption" Text="{local:Text 'Lock unit type'}" />
-              </ToolTip>
-            </ToolTip.Tip>
-            <local:IconVisual Moniker="Locked" />
+      <ItemsControl Classes="drop-zones" ItemsSource="{Binding DropZones}" Margin="0,12,0,0" />
+
+      <ContentControl Classes="hud-prompt"
+                      HorizontalAlignment="Center"
+                      VerticalAlignment="Top"
+                      Margin="0,12,0,0"
+                      IsVisible="{Binding TargetingPromptText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+        <DockPanel>
+          <Button DockPanel.Dock="Right"
+                  Classes="iron-socket"
+                  VerticalAlignment="Center"
+                  Command="{Binding CancelTargetingCommand}"
+                  ToolTip.Tip="{local:Text 'Cancel'}">
+            <local:IconVisual Moniker="Close" />
           </Button>
-        </StackPanel>
-      </Panel>
-    </Grid>
-
-    <ItemsControl Classes="drop-zones" ItemsSource="{Binding DropZones}" Margin="0,12,0,0" />
-
-    <ContentControl Classes="hud-prompt"
-                    HorizontalAlignment="Center"
-                    VerticalAlignment="Top"
-                    Margin="0,12,0,0"
-                    IsVisible="{Binding TargetingPromptText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
-      <DockPanel>
-        <Button DockPanel.Dock="Right"
-                Classes="iron-socket"
-                VerticalAlignment="Center"
-                Command="{Binding CancelTargetingCommand}"
-                ToolTip.Tip="{local:Text 'Cancel'}">
-          <local:IconVisual Moniker="Close" />
-        </Button>
-        <local:OutlinedTextBlock Text="{Binding TargetingPromptText}"
-                                 Classes="body"
-                                 Foreground="{StaticResource AccentBrush}"
-                                 TextWrapping="Wrap"
-                                 TextAlignment="Center"
-                                 VerticalAlignment="Center" />
-      </DockPanel>
-    </ContentControl>
+          <local:OutlinedTextBlock Text="{Binding TargetingPromptText}"
+                                   Classes="body"
+                                   Foreground="{StaticResource AccentBrush}"
+                                   TextWrapping="Wrap"
+                                   TextAlignment="Center"
+                                   VerticalAlignment="Center" />
+        </DockPanel>
+      </ContentControl>
+    </Panel>
   </Grid>
 
 </UserControl>

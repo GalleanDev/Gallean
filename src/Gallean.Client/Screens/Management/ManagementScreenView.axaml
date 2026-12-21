@@ -102,6 +102,10 @@
       <Setter Property="Margin" Value="0" />
     </Style>
 
+    <Style Selector="Border.backdrop.fills-window Panel.interface">
+      <Setter Property="Margin" Value="0,0,68,0" />
+    </Style>
+
     <Style Selector="ContentControl.sidebar">
       <Setter Property="Width" Value="300" />
       <Setter Property="Margin" Value="0,0,24,0" />
