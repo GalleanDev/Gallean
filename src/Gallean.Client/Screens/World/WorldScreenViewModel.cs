@@ -859,7 +859,7 @@ internal sealed partial class WorldScreenViewModel :
         {
             WorldStackItemViewModel item = items[(index + offset).Mod(items.Count)];
 
-            if (item is { MovementPoints: > 0, IsFinished: false })
+            if (item.StackId != stackId && item is { MovementPoints: > 0, IsFinished: false })
             {
                 return item;
             }
@@ -1689,6 +1689,8 @@ internal sealed partial class WorldScreenViewModel :
         ContinuePathCommand.NotifyCanExecuteChanged();
         FinishStackCommand.NotifyCanExecuteChanged();
         OpenStackCommand.NotifyCanExecuteChanged();
+        SelectPreviousStackCommand.NotifyCanExecuteChanged();
+        SelectNextStackCommand.NotifyCanExecuteChanged();
     }
 
     protected override void OnSnapshotChanged(GameSnapshot current)
