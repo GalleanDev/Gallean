@@ -86,7 +86,7 @@
       <Setter Property="IsVisible" Value="True" />
     </Style>
     <Style Selector=".researchable local|IconVisual.spell-research.ready">
-      <Setter Property="Foreground" Value="{StaticResource ParchmentPrimaryStatBrush}" />
+      <Setter Property="Foreground" Value="{StaticResource SpellResearchInkBrush}" />
       <Style.Animations>
         <Animation Duration="0:0:0.9" IterationCount="Infinite" PlaybackDirection="Alternate" Easing="SineEaseInOut">
           <KeyFrame Cue="0%">

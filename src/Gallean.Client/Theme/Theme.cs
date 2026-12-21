@@ -599,6 +599,7 @@ internal static class Theme
         public static Color IconLightBackgroundColor { get; } = Color.FromRgb(220, 206, 187);
         public static Color IconDarkBackgroundColor { get; } = Color.FromRgb(30, 28, 34);
         public static Color ResearchGlowColor { get; } = Color.FromRgb(255, 226, 160);
+        public static Color ResearchInkColor { get; } = Color.FromRgb(24, 104, 36);
         public static Color LockedInkColor { get; } = Color.FromRgb(163, 116, 110);
     }
 
