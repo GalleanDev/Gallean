@@ -226,7 +226,7 @@ internal sealed partial class WorldVisual : AbstractAnimatedVisual
             (Key.T, KeyModifiers.None) => [ViewModel.InspectStackCommand],
             (Key.M, KeyModifiers.None) => [ViewModel.ContinuePathCommand],
             (Key.Space, KeyModifiers.None) => [ViewModel.FastForwardCommand],
-            (Key.Enter, KeyModifiers.None) => [ViewModel.FastForwardCommand, ViewModel.FinishStackCommand, ViewModel.SelectNextStackCommand],
+            (Key.Enter or Key.G, KeyModifiers.None) => [ViewModel.FastForwardCommand, ViewModel.FinishStackCommand, ViewModel.SelectNextStackCommand],
             (Key.Enter, KeyModifiers.Control) => [ViewModel.EndTurnCommand],
             (Key.E, KeyModifiers.None) => [ViewModel.EndTurnCommand],
             (Key.C, KeyModifiers.None) => [ViewModel.OpenCapitalCommand],
