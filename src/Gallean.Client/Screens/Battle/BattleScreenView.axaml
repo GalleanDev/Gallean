@@ -280,7 +280,7 @@
                      PointerReleased="OnUnitFacePointerReleased"
                      PointerCaptureLost="OnUnitFacePointerCaptureLost" />
             <ItemsControl Classes="status-badges status-large"
-                          Canvas.Right="63.39"
+                          Canvas.Left="423"
                           Canvas.Bottom="105.65"
                           ItemsSource="{Binding LeftUnit.Statuses}"
                           ItemTemplate="{StaticResource UnitStatusBadgeTemplate}">
@@ -357,7 +357,7 @@
                      PointerReleased="OnUnitFacePointerReleased"
                      PointerCaptureLost="OnUnitFacePointerCaptureLost" />
             <ItemsControl Classes="status-badges status-large"
-                          Canvas.Left="63.39"
+                          Canvas.Right="423"
                           Canvas.Bottom="105.65"
                           ItemsSource="{Binding RightUnit.Statuses}"
                           ItemTemplate="{StaticResource UnitStatusBadgeTemplate}">
