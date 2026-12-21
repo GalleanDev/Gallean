@@ -732,20 +732,42 @@ internal static class Theme
 
     public static class UnitSlot
     {
-        public static Color OutlineTopColor { get; } = Color.FromRgb(70, 64, 54);
-        public static Color OutlineBottomColor { get; } = Color.FromRgb(36, 33, 28);
-        public static Color EdgeDarkColor { get; } = Color.FromRgb(8, 7, 6);
-        public static Color FaceTopColor { get; } = Color.FromRgb(68, 63, 54);
-        public static Color FaceBottomColor { get; } = Color.FromRgb(50, 46, 40);
-        public static Color BevelLightColor { get; } = Color.FromRgb(112, 98, 76);
-        public static Color BevelDarkColor { get; } = Color.FromRgb(14, 13, 11);
+        public static Color OutlineTopColor { get; } = Color.FromRgb(46, 45, 43);
+        public static Color OutlineBottomColor { get; } = Color.FromRgb(24, 23, 22);
+        public static Color EdgeDarkColor { get; } = Color.FromRgb(9, 8, 7);
+        public static Color FaceTopColor { get; } = Color.FromRgb(46, 45, 42);
+        public static Color FaceBottomColor { get; } = Color.FromRgb(35, 34, 32);
+        public static Color BevelLightColor { get; } = Color.FromRgb(98, 96, 92);
+        public static Color BevelDarkColor { get; } = Color.FromRgb(10, 9, 8);
         public static Color HighlightColor { get; } = Color.FromRgb(236, 208, 156);
-        public static Color BackgroundColor { get; } = Color.FromRgb(28, 32, 34);
+        public static Color HighlightGlowColor { get; } = Color.FromArgb(200, 243, 217, 147);
+        public static Color BackgroundColor { get; } = Color.FromRgb(26, 29, 31);
         public static Color BackgroundDarkColor { get; } = Color.FromRgb(6, 6, 6);
-        public static Color OrnamentLightColor { get; } = Color.FromRgb(134, 116, 86);
-        public static Color OrnamentColor { get; } = Color.FromRgb(45, 42, 36);
-        public static Color OrnamentDarkColor { get; } = Color.FromRgb(14, 12, 10);
+        public static Color OrnamentLightColor { get; } = Color.FromRgb(106, 102, 94);
+        public static Color OrnamentColor { get; } = Color.FromRgb(40, 39, 37);
+        public static Color OrnamentDarkColor { get; } = Color.FromRgb(12, 11, 10);
         public static Color OrnamentShadowColor { get; } = Color.FromRgb(0, 0, 0);
+
+        public static BoxShadows HighlightGlow { get; } = new(
+            new BoxShadow
+            {
+                OffsetX = 0,
+                OffsetY = 0,
+                Blur = 6,
+                Spread = 1,
+                Color = HighlightGlowColor
+            },
+            [
+                new BoxShadow
+                {
+                    OffsetX = 0,
+                    OffsetY = 0,
+                    Blur = 6,
+                    Spread = 1,
+                    Color = HighlightGlowColor,
+                    IsInset = true
+                }
+            ]);
     }
 
     public static class PanelFrame

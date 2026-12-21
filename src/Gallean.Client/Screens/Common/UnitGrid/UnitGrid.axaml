@@ -26,7 +26,7 @@
                             Statuses="{Binding Details.Statuses}"
                             StatusTemplate="{DynamicResource UnitStatusBadgeTemplate}">
           <Border Classes="rune" IsVisible="{Binding ShowsPurchaseHint}">
-            <Path Data="M 8.2,0 H 11.8 V 8.2 H 20 V 11.8 H 11.8 V 20 H 8.2 V 11.8 H 0 V 8.2 H 8.2 Z" />
+            <Path Data="M 6.6,0 H 9.4 V 6.6 H 16 V 9.4 H 9.4 V 16 H 6.6 V 9.4 H 0 V 6.6 H 6.6 Z" />
           </Border>
         </local:UnitPortrait>
       </Button>
@@ -123,7 +123,7 @@
     <Setter Property="VerticalAlignment" Value="Center" />
   </Style>
   <Style Selector="Border.rune > Path">
-    <Setter Property="Opacity" Value="0.85" />
+    <Setter Property="Opacity" Value="0.7" />
     <Setter Property="Fill" Value="{StaticResource AccentBrush}" />
     <Setter Property="Transitions">
       <Transitions>
@@ -131,10 +131,10 @@
       </Transitions>
     </Setter>
     <Setter Property="Effect">
-      <DropShadowEffect OffsetX="0" OffsetY="0" BlurRadius="10" Opacity="1" Color="{x:Static local:Theme+UnitPortrait.GlowColor}" />
+      <DropShadowEffect OffsetX="0" OffsetY="0" BlurRadius="6" Opacity="1" Color="{x:Static local:Theme+UnitPortrait.GlowColor}" />
     </Setter>
   </Style>
   <Style Selector="Button.slot.purchase:pointerover Border.rune > Path">
-    <Setter Property="Opacity" Value="1" />
+    <Setter Property="Opacity" Value="0.95" />
   </Style>
 </Styles>

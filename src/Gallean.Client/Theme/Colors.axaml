@@ -962,6 +962,7 @@
   <SolidColorBrush x:Key="UnitSlotBevelLightBrush" Color="{x:Static local:Theme+UnitSlot.BevelLightColor}" />
   <SolidColorBrush x:Key="UnitSlotBevelDarkBrush" Color="{x:Static local:Theme+UnitSlot.BevelDarkColor}" />
   <SolidColorBrush x:Key="UnitSlotHighlightBrush" Color="{x:Static local:Theme+UnitSlot.HighlightColor}" />
+  <SolidColorBrush x:Key="UnitSlotHighlightGlowBrush" Color="{x:Static local:Theme+UnitSlot.HighlightGlowColor}" />
   <SolidColorBrush x:Key="UnitSlotBackgroundBrush" Color="{x:Static local:Theme+UnitSlot.BackgroundColor}" />
   <SolidColorBrush x:Key="UnitSlotBackgroundDarkBrush" Color="{x:Static local:Theme+UnitSlot.BackgroundDarkColor}" />
   <SolidColorBrush x:Key="UnitSlotOrnamentLightBrush" Color="{x:Static local:Theme+UnitSlot.OrnamentLightColor}" />
