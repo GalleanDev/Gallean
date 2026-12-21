@@ -91,7 +91,7 @@
       <Setter Property="Stretch" Value="UniformToFill" />
     </Style>
     <Style Selector="Panel.node-body.common local|SpriteVisual.node-portrait">
-      <Setter Property="Margin" Value="-4" />
+      <Setter Property="Margin" Value="-7" />
     </Style>
     <Style Selector="Button.node.unavailable local|DesaturationOverlay.desaturate">
       <Setter Property="Opacity" Value="0.45" />
