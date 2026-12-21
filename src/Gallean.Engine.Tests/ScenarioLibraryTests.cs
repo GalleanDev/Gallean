@@ -179,6 +179,41 @@ public sealed class ScenarioLibraryTests
     }
 
     [Test]
+    public void CustomScenarioLeaderNamesTest()
+    {
+        using FileStream stream = File.OpenRead(Path.Combine(AppContext.BaseDirectory, "TestScenarios", "GreywaterCrossing.sg"));
+
+        ScenarioLibraryFile file = library.OpenScenarioFile(stream);
+        ScenarioDatabase scenarioDb = file.ScenarioDatabase with
+        {
+            TextScenarios =
+            [
+                new Db.TextScenario("S900SC0000", new Db.Id("S900PL0001"), "NAME_TXT", "Конрад", 0),
+                new Db.TextScenario("S900SC0000", new Db.Id("S900UN0001"), "NAME_TXT", "Calderic", 0),
+                new Db.TextScenario("S900SC0000", new Db.Id("S900UN0008"), "NAME_TXT", "Warden Orlec", 0)
+            ]
+        };
+        IGameTextProvider english = library.LoadTexts(new ScenarioId("S900SC0000"), file with { ScenarioDatabase = scenarioDb }, Language.English);
+        IGameTextProvider russian = library.LoadTexts(new ScenarioId("S900SC0000"), file with { ScenarioDatabase = scenarioDb }, Language.Russian);
+
+        Assert.That(english.GetScenarioText(new ScenarioTextId("S900PL0001:NAME_TXT:0")), Is.EqualTo("Konrad"));
+        Assert.That(english.GetScenarioText(new ScenarioTextId("S900UN0001:NAME_TXT:0")), Is.EqualTo("Calderic"));
+        Assert.That(english.GetScenarioText(new ScenarioTextId("S900UN0008:NAME_TXT:0")), Is.EqualTo("Warden Orlec"));
+        Assert.That(russian.GetScenarioText(new ScenarioTextId("S900PL0001:NAME_TXT:0")), Is.EqualTo("Конрад"));
+        Assert.That(russian.GetScenarioText(new ScenarioTextId("S900UN0001:NAME_TXT:0")), Is.EqualTo("Кальдерик"));
+        Assert.That(russian.GetScenarioText(new ScenarioTextId("S900UN0008:NAME_TXT:0")), Is.EqualTo("Warden Orlec"));
+    }
+
+    [Test]
+    public void ScenarioLeaderNamesTest()
+    {
+        IGameTextProvider texts = library.LoadTexts(new ScenarioId("S128SC0000"), file: null, Language.Russian);
+
+        Assert.That(texts.GetScenarioText(new ScenarioTextId("S128PL0001:NAME_TXT:0")), Is.EqualTo("Конрад"));
+        Assert.That(texts.GetScenarioText(new ScenarioTextId("S128UN0173:NAME_TXT:0")), Is.EqualTo("Бальдерик"));
+    }
+
+    [Test]
     public void OpenInvalidCampaignFileTest()
     {
         using FileStream stream = File.OpenRead(Path.Combine(AppContext.BaseDirectory, "TestScenarios", "GreywaterCrossing.sg"));

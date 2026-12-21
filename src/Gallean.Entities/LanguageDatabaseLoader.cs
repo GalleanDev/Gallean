@@ -34,6 +34,24 @@ public static class LanguageDatabaseLoader
         return index with { TextScenarios = ReadOptional(scenarioDirectory.GetFile("Tscen.json"), Context.TextScenarioListInfo) };
     }
 
+    public static IReadOnlyList<IReadOnlyList<Db.TextLeader>> LoadTextLeaders(
+        string archivePath,
+        Db.ModId? modId,
+        IReadOnlyList<string> languageCodes)
+    {
+        using DbArchive archive = DbArchive.Open(archivePath);
+
+        IReadOnlyList<DbArchive.Directory> dataDirectories = archive.GetDataDirectories(modId);
+        List<IReadOnlyList<Db.TextLeader>> result = [];
+
+        foreach (string languageCode in languageCodes)
+        {
+            result.Add(ReadOptional(GetFile(dataDirectories, languageCode, GlobalDatabaseLoader.DirectoryName, "Tleader.json"), Context.TextLeaderListInfo));
+        }
+
+        return result;
+    }
+
     private static DbArchive.Directory GetLanguageDirectory(DbArchive.Directory dataDirectory, string languageCode)
     {
         DbArchive.Directory languagesDirectory = dataDirectory.GetDirectory(LanguagesDirectoryName);

@@ -36,6 +36,26 @@ public sealed class LanguageDatabaseLoaderTests
         Assert.That(other.TextScenarios, Is.Empty);
     }
 
+    [Test]
+    public void LoadTextLeadersTest()
+    {
+        using Sandbox sb = Sandbox.Create();
+
+        sb.CreateDirectory("Data/Languages/pl/Globals");
+        sb.CreateDirectory("Data/Languages/ru/Globals");
+        sb.WriteTextFile("Data/Languages/pl/Globals/Tleader.json", "{\"formatVersion\": 1, \"rows\": [{\"RACE_ID\": \"g000rr0000\", \"SEX_M\": true, \"TEXT\": \"Konrad\", \"VERIFIED\": false, \"CONTEXT\": null}]}");
+        sb.WriteTextFile("Data/Languages/ru/Globals/Tleader.json", "{\"formatVersion\": 1, \"rows\": [{\"RACE_ID\": \"g000rr0000\", \"SEX_M\": true, \"TEXT\": \"Конрад\", \"VERIFIED\": false, \"CONTEXT\": null}]}");
+        ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"));
+
+        IReadOnlyList<IReadOnlyList<Db.TextLeader>> actual = LanguageDatabaseLoader.LoadTextLeaders(sb.GetPath("Data.galleandata"), modId: null, ["ru", "de", "pl"]);
+
+        Assert.That(actual, Is.EqualTo<IReadOnlyList<IReadOnlyList<Db.TextLeader>>>([
+            [new Db.TextLeader(new Db.Id("g000rr0000"), true, "Конрад", false, null)],
+            [],
+            [new Db.TextLeader(new Db.Id("g000rr0000"), true, "Konrad", false, null)]
+        ]));
+    }
+
     [TestCase("cs", 2292, 251, 70)]
     [TestCase("de", 2292, 251, 63)]
     [TestCase("es", 2292, 251, 58)]

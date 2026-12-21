@@ -9,6 +9,7 @@ public sealed class ScenarioLibrary(IRandomProvider random, string gameDataPath,
     private readonly Lazy<GlobalDatabase> globalDatabase = new(() => GlobalDatabaseLoader.Load(gameDataPath, ConvertModId(modId)));
     private readonly Lazy<GlobalDatabaseIndex> globalDatabaseIndex = new(() => GlobalDatabaseLoader.LoadIndex(gameDataPath, ConvertModId(modId)));
     private readonly Lazy<GlobalVariables> globalVariables = new(() => LoadGlobalVariables(gameDataPath, modId));
+    private readonly Lazy<IReadOnlyList<IReadOnlyList<Db.TextLeader>>> languageLeaderNames = new(() => LoadLanguageLeaderNames(gameDataPath, modId));
     private readonly Lazy<ScenarioDatabaseIndex> scenarioDatabaseIndex = new(() => ScenarioDatabaseLoader.LoadIndex(gameDataPath, ConvertModId(modId)));
 
     public static IReadOnlyList<ModInfo> LoadMods(string gameDataPath)
@@ -135,6 +136,13 @@ public sealed class ScenarioLibrary(IRandomProvider random, string gameDataPath,
         return GlobalVariablesLoader.Load(globals);
     }
 
+    private static IReadOnlyList<IReadOnlyList<Db.TextLeader>> LoadLanguageLeaderNames(string gameDataPath, ModId? modId)
+    {
+        List<string> languageCodes = [.. Enum.GetValues<Language>().Select(language => language.Code)];
+
+        return LanguageDatabaseLoader.LoadTextLeaders(gameDataPath, ConvertModId(modId), languageCodes);
+    }
+
     private static Db.ModId? ConvertModId(ModId? modId)
     {
         if (modId is not null)
@@ -185,7 +193,45 @@ public sealed class ScenarioLibrary(IRandomProvider random, string gameDataPath,
     private IGameTextProvider CreateScenarioTextProvider(ScenarioDatabase scenarioDatabase, ScenarioId scenarioId, Language language)
     {
         LanguageDatabase languageDatabase = LanguageDatabaseLoader.Load(gameDataPath, ConvertModId(modId), language.Code, scenarioId.Value);
+        IReadOnlyList<Db.TextScenario> leaderNameTexts = TranslateLeaderNames(scenarioDatabase, languageDatabase);
+        LanguageDatabase scenarioLanguageDatabase = languageDatabase with { TextScenarios = [.. leaderNameTexts, .. languageDatabase.TextScenarios] };
 
-        return GameTextProvider.CreateScenario(globalDatabase.Value, scenarioDatabase, languageDatabase);
+        return GameTextProvider.CreateScenario(globalDatabase.Value, scenarioDatabase, scenarioLanguageDatabase);
+    }
+
+    private IReadOnlyList<Db.TextScenario> TranslateLeaderNames(ScenarioDatabase scenarioDatabase, LanguageDatabase languageDatabase)
+    {
+        Dictionary<string, string> translations = LoadLeaderNameTranslations(languageDatabase);
+        List<Db.TextScenario> result = [];
+
+        foreach (Db.TextScenario text in scenarioDatabase.TextScenarios.Where(text => text.IdString == Db.TextScenario.NameTextId))
+        {
+            string? name = ScenarioTextNormalizer.Normalize(text.Text);
+
+            if (name is not null && translations.TryGetValue(name, out string? translation))
+            {
+                result.Add(text with { Text = translation });
+            }
+        }
+
+        return result;
+    }
+
+    private Dictionary<string, string> LoadLeaderNameTranslations(LanguageDatabase languageDatabase)
+    {
+        IReadOnlyList<Db.TextLeader> defaultLeaderNames = globalDatabase.Value.TextLeaders;
+        IReadOnlyList<Db.TextLeader> translatedLeaderNames = languageDatabase.TextLeaders.Count > 0 ? languageDatabase.TextLeaders : defaultLeaderNames;
+        List<IReadOnlyList<Db.TextLeader>> leaderNameLists = [defaultLeaderNames, .. languageLeaderNames.Value];
+        Dictionary<string, string> result = [];
+
+        foreach (IReadOnlyList<Db.TextLeader> leaderNames in leaderNameLists)
+        {
+            foreach ((Db.TextLeader leaderName, Db.TextLeader translatedLeaderName) in leaderNames.Zip(translatedLeaderNames))
+            {
+                result.TryAdd(leaderName.Text, translatedLeaderName.Text);
+            }
+        }
+
+        return result;
     }
 }
