@@ -216,9 +216,9 @@ internal static class Theme
         public static Color StepTitleColor { get; } = Color.FromRgb(255, 255, 255);
     }
 
-    public static class ModalIcon
+    public static class AssetPackFeatures
     {
-        public static Color ErrorInkColor { get; } = Color.FromRgb(226, 128, 110);
+        public static Color MissingColor { get; } = Color.FromRgb(226, 128, 110);
     }
 
     public static class Artwork

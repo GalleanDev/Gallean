@@ -135,12 +135,12 @@
   <SolidColorBrush x:Key="AssetPackErrorGlowBrush" Color="{x:Static local:Theme+AssetPackError.GlowColor}" />
   <SolidColorBrush x:Key="AssetPackErrorLocationBrush" Color="{x:Static local:Theme+AssetPackError.LocationColor}" />
   <SolidColorBrush x:Key="AssetPackErrorStepTitleBrush" Color="{x:Static local:Theme+AssetPackError.StepTitleColor}" />
-
-  <SolidColorBrush x:Key="ModalIconErrorInkBrush" Color="{x:Static local:Theme+ModalIcon.ErrorInkColor}" />
-  <LinearGradientBrush x:Key="ModalIconGradientBrush" StartPoint="50%,0%" EndPoint="50%,100%">
+  <LinearGradientBrush x:Key="AssetPackErrorStepNumberGradientBrush" StartPoint="50%,0%" EndPoint="50%,100%">
     <GradientStop Offset="0" Color="{x:Static local:Theme+Modal.BodyBottomColor}" />
     <GradientStop Offset="1" Color="{x:Static local:Theme+Modal.BodyTopColor}" />
   </LinearGradientBrush>
+
+  <SolidColorBrush x:Key="AssetPackFeaturesMissingBrush" Color="{x:Static local:Theme+AssetPackFeatures.MissingColor}" />
 
   <SolidColorBrush x:Key="ArtworkOverlayBrush" Color="{x:Static local:Theme+Artwork.OverlayColor}" />
   <SolidColorBrush x:Key="ArtworkOverlayFadeBrush" Color="{x:Static local:Theme+Artwork.OverlayFadeColor}" />
