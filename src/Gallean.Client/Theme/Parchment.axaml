@@ -1,0 +1,114 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:Gallean.Client">
+  <Style Selector="local|ParchmentDecorator">
+    <Setter Property="Padding" Value="17,9,17,46" />
+  </Style>
+
+  <Style Selector="local|ParchmentDecorator.vines">
+    <Setter Property="VineBrush" Value="{StaticResource ParchmentVineBrush}" />
+    <Setter Property="Padding" Value="29,9,29,62" />
+  </Style>
+
+  <Style Selector="local|ParchmentDecorator, local|ModalPanel">
+    <Setter Property="TextElement.Foreground" Value="{StaticResource ParchmentInkBrush}" />
+    <Setter Property="local:InkScope.IsActive" Value="True" />
+
+    <Style Selector="^ local|OutlinedTextBlock">
+      <Setter Property="OutlineThickness" Value="0" />
+    </Style>
+    <Style Selector="^ local|OutlinedTextBlock.object-name">
+      <Setter Property="Foreground" Value="{StaticResource ParchmentInkBrush}" />
+      <Setter Property="Effect" Value="{x:Null}" />
+    </Style>
+    <Style Selector="^ :is(Control).label">
+      <Setter Property="TextElement.Foreground" Value="{StaticResource ParchmentMutedInkBrush}" />
+    </Style>
+    <Style Selector="^ ContentControl.details-value">
+      <Setter Property="Foreground" Value="{StaticResource ParchmentInkBrush}" />
+    </Style>
+
+    <Style Selector="^ local|OrnamentDivider">
+      <Setter Property="Stroke" Value="{StaticResource ParchmentRuleBrush}" />
+    </Style>
+
+    <Style Selector="^ Button.link">
+      <Setter Property="Foreground" Value="{StaticResource ParchmentEffectBrush}" />
+    </Style>
+    <Style Selector="^ Button.link:pointerover">
+      <Setter Property="Foreground" Value="{StaticResource ParchmentPrimaryStatBrush}" />
+    </Style>
+
+    <Style Selector="^ ListBox.select-list ListBoxItem:pointerover Border.row">
+      <Setter Property="Background" Value="{StaticResource ParchmentStripeBrush}" />
+      <Setter Property="BorderBrush" Value="{StaticResource ParchmentRuleBrush}" />
+    </Style>
+    <Style Selector="^ ListBox.select-list ListBoxItem:selected Border.row">
+      <Setter Property="Background" Value="{StaticResource ParchmentRowSelectedBrush}" />
+      <Setter Property="BorderBrush" Value="{StaticResource ParchmentPrimaryStatBrush}" />
+    </Style>
+    <Style Selector="^ Run.row-level">
+      <Setter Property="Foreground" Value="{StaticResource ParchmentMutedInkBrush}" />
+    </Style>
+    <Style Selector="^ ListBox.select-list ListBoxItem TextBlock.row-author">
+      <Setter Property="Foreground" Value="{StaticResource ParchmentMutedInkBrush}" />
+    </Style>
+    <Style Selector="^ ListBox.select-list ListBoxItem TextBlock.row-title">
+      <Setter Property="Foreground" Value="{StaticResource ParchmentInkBrush}" />
+    </Style>
+    <Style Selector="^ ListBox.select-list ListBoxItem:selected TextBlock.row-title">
+      <Setter Property="Foreground" Value="{StaticResource ParchmentPrimaryStatBrush}" />
+    </Style>
+
+    <Style Selector="^ ScrollViewer.list">
+      <Setter Property="Background" Value="{StaticResource ParchmentListBrush}" />
+      <Setter Property="BorderBrush" Value="{StaticResource ParchmentLeatherBorderBrush}" />
+    </Style>
+
+    <Style Selector="^ local|UnitPortrait, ^ ScrollViewer.list, ^ Border.status-row">
+      <Setter Property="TextElement.Foreground" Value="{StaticResource PrimaryTextBrush}" />
+      <Setter Property="local:InkScope.IsActive" Value="False" />
+
+      <Style Selector="^ local|OutlinedTextBlock">
+        <Setter Property="OutlineThickness" Value="1" />
+      </Style>
+      <Style Selector="^ local|OutlinedTextBlock.object-name">
+        <Setter Property="Foreground" Value="{StaticResource PrimaryTextBrush}" />
+      </Style>
+      <Style Selector="^ :is(Control).label">
+        <Setter Property="TextElement.Foreground" Value="{StaticResource LabelTextBrush}" />
+      </Style>
+    </Style>
+  </Style>
+
+  <Style Selector="Run.ink.highlight">
+    <Setter Property="Foreground" Value="{StaticResource ParchmentPrimaryStatBrush}" />
+  </Style>
+  <Style Selector="Run.ink.red">
+    <Setter Property="Foreground" Value="{StaticResource ParchmentGameTextRedBrush}" />
+  </Style>
+  <Style Selector="Run.ink.orange">
+    <Setter Property="Foreground" Value="{StaticResource ParchmentGameTextOrangeBrush}" />
+  </Style>
+  <Style Selector="Run.ink.yellow">
+    <Setter Property="Foreground" Value="{StaticResource ParchmentGameTextYellowBrush}" />
+  </Style>
+  <Style Selector="Run.ink.green">
+    <Setter Property="Foreground" Value="{StaticResource ParchmentGameTextGreenBrush}" />
+  </Style>
+  <Style Selector="Run.ink.teal">
+    <Setter Property="Foreground" Value="{StaticResource ParchmentGameTextTealBrush}" />
+  </Style>
+  <Style Selector="Run.ink.blue">
+    <Setter Property="Foreground" Value="{StaticResource ParchmentGameTextBlueBrush}" />
+  </Style>
+  <Style Selector="Run.ink.purple">
+    <Setter Property="Foreground" Value="{StaticResource ParchmentGameTextPurpleBrush}" />
+  </Style>
+  <Style Selector="Run.ink.character, Run.ink.faction">
+    <Setter Property="Foreground" Value="{StaticResource ParchmentScenarioTextCharacterBrush}" />
+  </Style>
+  <Style Selector="Run.ink.place, Run.ink.item">
+    <Setter Property="Foreground" Value="{StaticResource ParchmentScenarioTextObjectBrush}" />
+  </Style>
+</Styles>

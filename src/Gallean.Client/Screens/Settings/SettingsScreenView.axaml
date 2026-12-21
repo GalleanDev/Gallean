@@ -35,8 +35,8 @@
       <Setter Property="Template">
         <ControlTemplate>
           <Panel>
-            <Border Background="{StaticResource ListBackgroundBrush}" CornerRadius="{StaticResource RadiusLg}" />
-            <Rectangle Stroke="{StaticResource ListBorderBrush}"
+            <Border Background="{StaticResource ParchmentStripeBrush}" CornerRadius="{StaticResource RadiusLg}" />
+            <Rectangle Stroke="{StaticResource ParchmentRuleBrush}"
                        StrokeThickness="1"
                        StrokeDashArray="4,3"
                        RadiusX="6"
@@ -54,7 +54,7 @@
   </UserControl.Styles>
 
   <Border Background="{StaticResource ModalBackdropBrush}" local:Backdrop.CloseCommand="{Binding CloseCommand}">
-    <local:ModalPanel Classes="accent" Width="1000" Padding="0,24" Title="{local:Text 'Settings'}" InitialFocus="{Binding #CloseButton}">
+    <local:ModalPanel Width="1000" Padding="0,24" Title="{local:Text 'Settings'}" InitialFocus="{Binding #CloseButton}">
 
       <local:ModalPanel.Footer>
         <Button x:Name="CloseButton" Margin="0,24,28,0" HorizontalAlignment="Right" Content="{local:Text 'Close'}" Classes="pill" Command="{Binding CloseCommand}" MinWidth="150" />
@@ -74,7 +74,7 @@
                          Grid.Column="0"
                          Text="{local:Text 'Sound effects'}"
                          Classes="body"
-                         Foreground="{StaticResource PrimaryTextBrush}"
+                         Foreground="{StaticResource ParchmentInkBrush}"
                          VerticalAlignment="Center" />
               <Slider Grid.Row="0"
                       Grid.Column="1"
@@ -88,7 +88,7 @@
                          Grid.Column="2"
                          Text="{Binding SoundVolume}"
                          Classes="body"
-                         Foreground="{StaticResource PrimaryTextBrush}"
+                         Foreground="{StaticResource ParchmentInkBrush}"
                          TextAlignment="Right"
                          VerticalAlignment="Center" />
 
@@ -96,7 +96,7 @@
                          Grid.Column="0"
                          Text="{local:Text 'Music'}"
                          Classes="body"
-                         Foreground="{StaticResource PrimaryTextBrush}"
+                         Foreground="{StaticResource ParchmentInkBrush}"
                          VerticalAlignment="Center" />
               <Slider Grid.Row="1"
                       Grid.Column="1"
@@ -110,7 +110,7 @@
                          Grid.Column="2"
                          Text="{Binding MusicVolume}"
                          Classes="body"
-                         Foreground="{StaticResource PrimaryTextBrush}"
+                         Foreground="{StaticResource ParchmentInkBrush}"
                          TextAlignment="Right"
                          VerticalAlignment="Center" />
             </Grid>
@@ -128,7 +128,7 @@
                            Grid.Column="0"
                            Text="{local:Text 'Interface size'}"
                            Classes="body"
-                           Foreground="{StaticResource PrimaryTextBrush}"
+                           Foreground="{StaticResource ParchmentInkBrush}"
                            VerticalAlignment="Center" />
                 <ComboBox Grid.Row="0"
                           Grid.Column="1"
@@ -147,7 +147,7 @@
                            Grid.Column="0"
                            Text="{local:Text 'Render resolution'}"
                            Classes="body"
-                           Foreground="{StaticResource PrimaryTextBrush}"
+                           Foreground="{StaticResource ParchmentInkBrush}"
                            VerticalAlignment="Center" />
                 <ComboBox Grid.Row="1"
                           Grid.Column="1"
@@ -165,7 +165,7 @@
 
               <CheckBox IsChecked="{Binding Windowed}" Margin="0,8,0,0">
                 <StackPanel Orientation="Horizontal" Spacing="8">
-                  <TextBlock Text="{local:Text 'Windowed mode'}" Classes="body" Foreground="{StaticResource PrimaryTextBrush}" VerticalAlignment="Center" />
+                  <TextBlock Text="{local:Text 'Windowed mode'}" Classes="body" Foreground="{StaticResource ParchmentInkBrush}" VerticalAlignment="Center" />
                   <Border Classes="keycap">
                     <TextBlock Text="{local:Text 'F11'}" />
                   </Border>
@@ -173,11 +173,11 @@
               </CheckBox>
 
               <CheckBox IsChecked="{Binding LockCursor}">
-                <TextBlock Text="{local:Text 'Lock cursor to window'}" Classes="body" Foreground="{StaticResource PrimaryTextBrush}" />
+                <TextBlock Text="{local:Text 'Lock cursor to window'}" Classes="body" Foreground="{StaticResource ParchmentInkBrush}" />
               </CheckBox>
 
               <CheckBox IsChecked="{Binding MapGrid}" ToolTip.Tip="{local:Text 'Show a grid over the map.'}">
-                <TextBlock Text="{local:Text 'Map grid'}" Classes="body" Foreground="{StaticResource PrimaryTextBrush}" />
+                <TextBlock Text="{local:Text 'Map grid'}" Classes="body" Foreground="{StaticResource ParchmentInkBrush}" />
               </CheckBox>
             </StackPanel>
           </HeaderedContentControl>
@@ -194,7 +194,7 @@
                            Grid.Column="0"
                            Text="{local:Text 'Language'}"
                            Classes="body"
-                           Foreground="{StaticResource PrimaryTextBrush}"
+                           Foreground="{StaticResource ParchmentInkBrush}"
                            VerticalAlignment="Bottom"
                            Margin="0,0,0,9" />
                 <Grid Grid.Row="0"
@@ -209,13 +209,13 @@
                              Grid.Column="0"
                              Text="{local:Text 'Interface'}"
                              Classes="caption"
-                             Foreground="{StaticResource SecondaryTextBrush}"
+                             Foreground="{StaticResource ParchmentMutedInkBrush}"
                              Margin="4,0,0,0" />
                   <TextBlock Grid.Row="0"
                              Grid.Column="1"
                              Text="{local:Text 'Audio'}"
                              Classes="caption"
-                             Foreground="{StaticResource SecondaryTextBrush}"
+                             Foreground="{StaticResource ParchmentMutedInkBrush}"
                              Margin="4,0,0,0" />
                   <ComboBox Grid.Row="1"
                             Grid.Column="0"
@@ -235,7 +235,7 @@
                            Grid.Column="0"
                            Text="{local:Text 'Autosave'}"
                            Classes="body"
-                           Foreground="{StaticResource PrimaryTextBrush}"
+                           Foreground="{StaticResource ParchmentInkBrush}"
                            VerticalAlignment="Bottom"
                            Margin="0,0,0,9" />
                 <Grid Grid.Row="1"
@@ -249,13 +249,13 @@
                              Grid.Column="0"
                              Text="{local:Text 'Interval'}"
                              Classes="caption"
-                             Foreground="{StaticResource SecondaryTextBrush}"
+                             Foreground="{StaticResource ParchmentMutedInkBrush}"
                              Margin="4,0,0,0" />
                   <TextBlock Grid.Row="0"
                              Grid.Column="1"
                              Text="{local:Text 'Limit'}"
                              Classes="caption"
-                             Foreground="{StaticResource SecondaryTextBrush}"
+                             Foreground="{StaticResource ParchmentMutedInkBrush}"
                              Margin="4,0,0,0" />
                   <ComboBox Grid.Row="1"
                             Grid.Column="0"
@@ -285,7 +285,7 @@
                            Grid.Column="0"
                            Text="{local:Text 'Speed'}"
                            Classes="body"
-                           Foreground="{StaticResource PrimaryTextBrush}"
+                           Foreground="{StaticResource ParchmentInkBrush}"
                            VerticalAlignment="Bottom"
                            Margin="0,0,0,9" />
                 <Grid Grid.Row="2"
@@ -299,13 +299,13 @@
                              Grid.Column="0"
                              Text="{local:Text 'Battle'}"
                              Classes="caption"
-                             Foreground="{StaticResource SecondaryTextBrush}"
+                             Foreground="{StaticResource ParchmentMutedInkBrush}"
                              Margin="4,0,0,0" />
                   <TextBlock Grid.Row="0"
                              Grid.Column="1"
                              Text="{local:Text 'Map'}"
                              Classes="caption"
-                             Foreground="{StaticResource SecondaryTextBrush}"
+                             Foreground="{StaticResource ParchmentMutedInkBrush}"
                              Margin="4,0,0,0" />
                   <ComboBox Grid.Row="1"
                             Grid.Column="0"
@@ -333,19 +333,19 @@
               </Grid>
 
               <CheckBox IsChecked="{Binding ReachHighlight}" Margin="0,8,0,0" ToolTip.Tip="{local:Text 'Highlight where the selected party can move.'}">
-                <TextBlock Text="{local:Text 'Reach highlight'}" Classes="body" Foreground="{StaticResource PrimaryTextBrush}" />
+                <TextBlock Text="{local:Text 'Reach highlight'}" Classes="body" Foreground="{StaticResource ParchmentInkBrush}" />
               </CheckBox>
 
               <StackPanel Spacing="4">
                 <CheckBox IsChecked="{Binding AllowPathBattles}" ToolTip.Tip="{local:Text 'When this option is off, you will not be allowed to make a path that leads to a battle. This can prevent you from reaching certain locations.'}">
-                  <TextBlock Text="{local:Text 'Allow battles on the path'}" Classes="body" Foreground="{StaticResource PrimaryTextBrush}" />
+                  <TextBlock Text="{local:Text 'Allow battles on the path'}" Classes="body" Foreground="{StaticResource ParchmentInkBrush}" />
                 </CheckBox>
                 <StackPanel Orientation="Horizontal" Spacing="6" Margin="32,0,0,0">
-                  <TextBlock Text="{local:Text 'Hold'}" Classes="caption" Foreground="{StaticResource SecondaryTextBrush}" VerticalAlignment="Center" />
+                  <TextBlock Text="{local:Text 'Hold'}" Classes="caption" Foreground="{StaticResource ParchmentMutedInkBrush}" VerticalAlignment="Center" />
                   <Border Classes="keycap">
                     <TextBlock Text="{local:Text 'Ctrl'}" />
                   </Border>
-                  <TextBlock Text="{local:Text 'to alternate'}" Classes="caption" Foreground="{StaticResource SecondaryTextBrush}" VerticalAlignment="Center" />
+                  <TextBlock Text="{local:Text 'to alternate'}" Classes="caption" Foreground="{StaticResource ParchmentMutedInkBrush}" VerticalAlignment="Center" />
                 </StackPanel>
               </StackPanel>
             </StackPanel>

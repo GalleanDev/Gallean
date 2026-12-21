@@ -25,7 +25,6 @@
   <SolidColorBrush x:Key="ModalPortraitFrameBrush" Color="{x:Static local:Theme+Modal.PortraitFrameColor}" />
   <SolidColorBrush x:Key="ModalOrnamentBrush" Color="{DynamicResource AccentColor}" Opacity="0.59" />
   <SolidColorBrush x:Key="ModalTitleBrush" Color="{x:Static local:Theme+Modal.TitleColor}" />
-  <SolidColorBrush x:Key="ModalEffectBrush" Color="{x:Static local:Theme+Modal.EffectColor}" />
   <SolidColorBrush x:Key="ModalIconGlowBrush" Color="{DynamicResource AccentColor}" Opacity="0.22" />
   <SolidColorBrush x:Key="ModalRuleBrush" Color="{DynamicResource AccentSecondaryColor}" Opacity="0.67" />
   <SolidColorBrush x:Key="ModalRuleFadeBrush" Color="{DynamicResource AccentSecondaryFadeColor}" />
@@ -133,7 +132,6 @@
   <SolidColorBrush x:Key="HudPlateShadowBrush" Color="{x:Static local:Theme+Hud.PlateShadowColor}" />
   <SolidColorBrush x:Key="DevToolsLabelBrush" Color="{x:Static local:Theme+DevTools.LabelColor}" />
 
-  <SolidColorBrush x:Key="AlertDetailsBrush" Color="{x:Static local:Theme+Alert.DetailsColor}" />
 
   <SolidColorBrush x:Key="AssetPackErrorGlowBrush" Color="{x:Static local:Theme+AssetPackError.GlowColor}" />
   <SolidColorBrush x:Key="AssetPackErrorLocationBrush" Color="{x:Static local:Theme+AssetPackError.LocationColor}" />
@@ -167,6 +165,38 @@
   <SolidColorBrush x:Key="BadgeBackgroundBrush" Color="{x:Static local:Theme+Badge.BackgroundColor}" />
   <SolidColorBrush x:Key="BadgeBorderBrush" Color="{DynamicResource AccentColor}" />
   <SolidColorBrush x:Key="BadgeTextBrush" Color="{DynamicResource AccentColor}" />
+  <SolidColorBrush x:Key="ParchmentInkBrush" Color="{x:Static local:Theme+Parchment.InkColor}" />
+  <SolidColorBrush x:Key="ParchmentMutedInkBrush" Color="{x:Static local:Theme+Parchment.MutedInkColor}" />
+  <SolidColorBrush x:Key="ParchmentEdgeOverlayBrush" Color="{x:Static local:Theme+Parchment.EdgeOverlayColor}" />
+  <SolidColorBrush x:Key="ParchmentRuleBrush" Color="{x:Static local:Theme+Parchment.RuleColor}" />
+  <SolidColorBrush x:Key="ParchmentVineBrush" Color="{x:Static local:Theme+Parchment.VineColor}" />
+  <SolidColorBrush x:Key="ParchmentRuleFadeBrush" Color="{x:Static local:Theme+Parchment.RuleFadeColor}" />
+  <LinearGradientBrush x:Key="ParchmentRuleGradientBrush" StartPoint="0%,50%" EndPoint="100%,50%">
+    <GradientStop Offset="0" Color="{x:Static local:Theme+Parchment.RuleColor}" />
+    <GradientStop Offset="0.7" Color="{x:Static local:Theme+Parchment.RuleColor}" />
+    <GradientStop Offset="1" Color="{x:Static local:Theme+Parchment.RuleFadeColor}" />
+  </LinearGradientBrush>
+  <SolidColorBrush x:Key="ParchmentStripeBrush" Color="{x:Static local:Theme+Parchment.StripeColor}" />
+  <SolidColorBrush x:Key="ParchmentPrimaryStatBrush" Color="{x:Static local:Theme+Parchment.PrimaryStatColor}" />
+  <SolidColorBrush x:Key="ParchmentIncreaseBrush" Color="{x:Static local:Theme+Parchment.IncreaseColor}" />
+  <SolidColorBrush x:Key="ParchmentDecreaseBrush" Color="{x:Static local:Theme+Parchment.DecreaseColor}" />
+  <SolidColorBrush x:Key="ParchmentEffectBrush" Color="{x:Static local:Theme+Parchment.EffectColor}" />
+  <SolidColorBrush x:Key="ParchmentWarningBrush" Color="{x:Static local:Theme+Parchment.WarningColor}" />
+  <SolidColorBrush x:Key="ParchmentLeatherBorderBrush" Color="{x:Static local:Theme+Parchment.LeatherBorderColor}" />
+  <SolidColorBrush x:Key="ParchmentLeatherTextBrush" Color="{x:Static local:Theme+Parchment.LeatherTextColor}" />
+  <SolidColorBrush x:Key="ParchmentLeatherOutlineBrush" Color="{x:Static local:Theme+Parchment.LeatherOutlineColor}" />
+  <SolidColorBrush x:Key="ParchmentListBrush" Color="{x:Static local:Theme+Parchment.ListColor}" />
+  <SolidColorBrush x:Key="ParchmentRowSelectedBrush" Color="{x:Static local:Theme+Parchment.RowSelectedColor}" />
+  <SolidColorBrush x:Key="ParchmentGameTextRedBrush" Color="{x:Static local:Theme+Parchment+GameText.RedColor}" />
+  <SolidColorBrush x:Key="ParchmentGameTextOrangeBrush" Color="{x:Static local:Theme+Parchment+GameText.OrangeColor}" />
+  <SolidColorBrush x:Key="ParchmentGameTextYellowBrush" Color="{x:Static local:Theme+Parchment+GameText.YellowColor}" />
+  <SolidColorBrush x:Key="ParchmentGameTextGreenBrush" Color="{x:Static local:Theme+Parchment+GameText.GreenColor}" />
+  <SolidColorBrush x:Key="ParchmentGameTextTealBrush" Color="{x:Static local:Theme+Parchment+GameText.TealColor}" />
+  <SolidColorBrush x:Key="ParchmentGameTextBlueBrush" Color="{x:Static local:Theme+Parchment+GameText.BlueColor}" />
+  <SolidColorBrush x:Key="ParchmentGameTextPurpleBrush" Color="{x:Static local:Theme+Parchment+GameText.PurpleColor}" />
+  <SolidColorBrush x:Key="ParchmentScenarioTextCharacterBrush" Color="{x:Static local:Theme+Parchment+ScenarioText.CharacterColor}" />
+  <SolidColorBrush x:Key="ParchmentScenarioTextObjectBrush" Color="{x:Static local:Theme+Parchment+ScenarioText.ObjectColor}" />
+
   <SolidColorBrush x:Key="StatRowStripeBrush" Color="{x:Static local:Theme+StatRow.StripeColor}" />
   <SolidColorBrush x:Key="StatRowIncreaseBrush" Color="{x:Static local:Theme+StatRow.IncreaseColor}" />
   <SolidColorBrush x:Key="StatRowDecreaseBrush" Color="{x:Static local:Theme+StatRow.DecreaseColor}" />
@@ -219,9 +249,6 @@
     <GradientStop Offset="0" Color="{x:Static local:Theme+PermanentModifier+Protection.CapTopColor}" />
     <GradientStop Offset="1" Color="{x:Static local:Theme+PermanentModifier+Protection.CapBottomColor}" />
   </LinearGradientBrush>
-  <SolidColorBrush x:Key="UnitDetailsPrimaryStatBrush" Color="{DynamicResource AccentColor}" />
-  <SolidColorBrush x:Key="UnitDetailsWarningBrush" Color="{x:Static local:Theme+OfferStatus.ReasonColor}" />
-  <SolidColorBrush x:Key="UnitDetailsMaxDamageBrush" Color="{x:Static local:Theme+UnitDetails.MaxDamageColor}" />
 
   <SolidColorBrush x:Key="MainMenuBackdropBrush" Color="{x:Static local:Theme+MainMenu.BackdropColor}" />
   <SolidColorBrush x:Key="MainMenuDividerBrush" Color="{DynamicResource AccentColor}" Opacity="0.37" />

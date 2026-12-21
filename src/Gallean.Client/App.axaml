@@ -22,6 +22,7 @@
     <FluentTheme />
     <StyleInclude Source="avares://Gallean.Client/Theme/Controls.axaml" />
     <StyleInclude Source="avares://Gallean.Client/Theme/TextStyles.axaml" />
+    <StyleInclude Source="avares://Gallean.Client/Theme/Parchment.axaml" />
     <StyleInclude Source="avares://Gallean.Client/Screens/Common/Drag/DragDrop.axaml" />
     <StyleInclude Source="avares://Gallean.Client/Screens/Common/Inventory/InventorySlot.axaml" />
     <StyleInclude Source="avares://Gallean.Client/Screens/Common/PriceButton/PriceButton.axaml" />

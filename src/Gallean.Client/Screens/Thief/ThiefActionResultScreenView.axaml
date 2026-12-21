@@ -23,7 +23,7 @@
 
         <TextBlock Text="{Binding Text}"
                    Classes="body"
-                   Foreground="{StaticResource PrimaryTextBrush}"
+                   Foreground="{StaticResource ParchmentInkBrush}"
                    TextWrapping="Wrap"
                    TextAlignment="Center" />
       </StackPanel>

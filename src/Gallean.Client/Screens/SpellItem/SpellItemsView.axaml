@@ -67,7 +67,7 @@
       <Setter Property="Stretch" Value="Fill" />
       <Setter Property="StartPoint" Value="0,0" />
       <Setter Property="EndPoint" Value="1,0" />
-      <Setter Property="Stroke" Value="{StaticResource DividerBrush}" />
+      <Setter Property="Stroke" Value="{StaticResource ParchmentRuleBrush}" />
       <Setter Property="StrokeThickness" Value="1" />
       <Setter Property="StrokeDashArray" Value="4,3" />
     </Style>
@@ -115,7 +115,7 @@
                HorizontalOffset="6"
                VerticalOffset="-6"
                IsOpen="{Binding IsSelected}">
-          <local:ModalFrameDecorator Width="340" Background="{StaticResource ModalAccentBodyGradientBrush}">
+          <local:ParchmentDecorator HasRod="False" Width="364">
             <StackPanel Margin="18,16,18,18" Spacing="10">
               <Border Margin="-18,-16,-18,-10"
                       Padding="18,16,18,10"
@@ -145,21 +145,21 @@
                 </Panel>
                 <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center">
                   <local:OutlinedTextBlock local:TextRuns.Spans="{Binding Details.Name}" Classes="object-name row" TextWrapping="Wrap" />
-                  <TextBlock Text="{Binding Details.CategoryText}" Classes="caption" Foreground="{StaticResource SecondaryTextBrush}" />
+                  <TextBlock Text="{Binding Details.CategoryText}" Classes="caption" Foreground="{StaticResource ParchmentMutedInkBrush}" />
                 </StackPanel>
               </Grid>
 
               <TextBlock local:TextRuns.Spans="{Binding Details.Description}"
                          Classes="body"
-                         Foreground="{StaticResource PrimaryTextBrush}"
+                         Foreground="{StaticResource ParchmentInkBrush}"
                          TextWrapping="Wrap" />
               <TextBlock Text="{Binding Details.SpellEffect}"
                          Classes="body"
-                         Foreground="{StaticResource AccentBrush}"
+                         Foreground="{StaticResource ParchmentEffectBrush}"
                          TextWrapping="Wrap"
                          IsVisible="{Binding Details.SpellEffect, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
             </StackPanel>
-          </local:ModalFrameDecorator>
+          </local:ParchmentDecorator>
         </Popup>
       </Panel>
     </DataTemplate>
@@ -193,7 +193,7 @@
           <TextBlock Grid.Column="0"
                      Text="{local:Text 'Tip: double-click an item to use it immediately'}"
                      Classes="body"
-                     Foreground="{StaticResource SecondaryTextBrush}"
+                     Foreground="{StaticResource ParchmentMutedInkBrush}"
                      FontStyle="Italic"
                      TextWrapping="Wrap"
                      VerticalAlignment="Center" />

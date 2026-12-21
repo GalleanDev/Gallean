@@ -28,12 +28,12 @@
       <StackPanel Spacing="10">
         <TextBlock Text="{Binding Message}"
                    Classes="body"
-                   Foreground="{StaticResource PrimaryTextBrush}"
+                   Foreground="{StaticResource ParchmentInkBrush}"
                    TextWrapping="Wrap"
                    TextAlignment="Center" />
         <TextBlock Text="{local:Text 'Do you accept the offer?'}"
                    Classes="body"
-                   Foreground="{StaticResource PrimaryTextBrush}"
+                   Foreground="{StaticResource ParchmentInkBrush}"
                    TextAlignment="Center" />
       </StackPanel>
 

@@ -51,7 +51,7 @@
     <DataTemplate x:Key="UnitGroupInfoLineTemplate" x:DataType="texts:TextSpans">
       <local:OutlinedTextBlock local:TextRuns.Spans="{Binding}"
                                Classes="body"
-                               Foreground="{StaticResource SecondaryTextBrush}"
+                               Foreground="{StaticResource ParchmentMutedInkBrush}"
                                HorizontalAlignment="Center"
                                TextWrapping="Wrap" />
     </DataTemplate>
@@ -522,7 +522,7 @@
       <ContentControl x:Name="PositionInfoContent" Classes="cached" Content="{Binding PositionInfo}">
         <ContentControl.DataTemplates>
           <DataTemplate x:DataType="local:WorldStackInfoViewModel">
-            <local:ModalFrameDecorator Padding="16" Margin="0,40,0,0">
+            <local:ParchmentDecorator Classes="vines" Padding="52,25,52,74" Margin="40,44,40,0">
               <Grid ColumnDefinitions="260,Auto" ColumnSpacing="16">
                 <DockPanel Grid.Column="0">
                   <StackPanel DockPanel.Dock="Bottom" Spacing="4" Margin="0,12,0,0">
@@ -532,7 +532,7 @@
                                              TextTrimming="CharacterEllipsis" />
                     <local:OutlinedTextBlock Text="{Binding RaceName}"
                                              Classes="body"
-                                             Foreground="{StaticResource SecondaryTextBrush}"
+                                             Foreground="{StaticResource ParchmentMutedInkBrush}"
                                              HorizontalAlignment="Center" />
                     <ItemsControl ItemsSource="{Binding Lines}" ItemTemplate="{StaticResource UnitGroupInfoLineTemplate}" />
                   </StackPanel>
@@ -549,20 +549,20 @@
                                            IsVisible="{Binding Note, Converter={x:Static ObjectConverters.IsNotNull}}"
                                            Classes="body"
                                            Width="230"
-                                           Foreground="{StaticResource PrimaryTextBrush}"
+                                           Foreground="{StaticResource ParchmentInkBrush}"
                                            TextWrapping="Wrap"
                                            TextAlignment="Center"
                                            VerticalAlignment="Center" />
                 </Panel>
               </Grid>
-            </local:ModalFrameDecorator>
+            </local:ParchmentDecorator>
           </DataTemplate>
           <DataTemplate x:DataType="local:WorldFortificationInfoViewModel">
-            <local:ModalFrameDecorator Padding="16,12,16,16">
+            <local:ParchmentDecorator Classes="vines" Padding="52,21,52,74" Margin="40,44,40,0">
               <StackPanel Spacing="8">
                 <local:OutlinedTextBlock Text="{Binding Title}"
                                          Classes="h4"
-                                         Foreground="{StaticResource PrimaryTextBrush}"
+                                         Foreground="{StaticResource ParchmentInkBrush}"
                                          HorizontalAlignment="Center" />
                 <ItemsControl ItemsSource="{Binding Lines}" ItemTemplate="{StaticResource UnitGroupInfoLineTemplate}" />
                 <Rectangle Classes="details-rule" />
@@ -570,7 +570,7 @@
                                          IsVisible="{Binding Note, Converter={x:Static ObjectConverters.IsNotNull}}"
                                          Classes="body"
                                          MaxWidth="476"
-                                         Foreground="{StaticResource PrimaryTextBrush}"
+                                         Foreground="{StaticResource ParchmentInkBrush}"
                                          TextWrapping="Wrap"
                                          TextAlignment="Center" />
                 <Grid ColumnDefinitions="Auto,Auto"
@@ -582,14 +582,14 @@
                                            Grid.Row="0"
                                            Text="{Binding VisitingStackTitle}"
                                            Classes="body unit-group-info-header"
-                                           Foreground="{StaticResource PrimaryTextBrush}"
+                                           Foreground="{StaticResource ParchmentInkBrush}"
                                            HorizontalAlignment="Center"
                                            TextTrimming="CharacterEllipsis" />
                   <local:OutlinedTextBlock Grid.Column="1"
                                            Grid.Row="0"
                                            Text="{local:Text 'City defenses'}"
                                            Classes="body unit-group-info-header"
-                                           Foreground="{StaticResource PrimaryTextBrush}"
+                                           Foreground="{StaticResource ParchmentInkBrush}"
                                            HorizontalAlignment="Center" />
                   <ContentControl Grid.Column="0"
                                   Grid.Row="1"
@@ -603,14 +603,14 @@
                                   ClipToBounds="False" />
                 </Grid>
               </StackPanel>
-            </local:ModalFrameDecorator>
+            </local:ParchmentDecorator>
           </DataTemplate>
           <DataTemplate x:DataType="local:WorldTileInfoViewModel">
-            <local:ModalFrameDecorator Width="300" Padding="20,16">
+            <local:ParchmentDecorator Width="334" Padding="37,25,37,62" Margin="40,44,40,0">
               <StackPanel Spacing="8">
                 <local:OutlinedTextBlock Text="{Binding Title}"
                                          Classes="h4"
-                                         Foreground="{StaticResource PrimaryTextBrush}"
+                                         Foreground="{StaticResource ParchmentInkBrush}"
                                          HorizontalAlignment="Center"
                                          TextAlignment="Center"
                                          TextWrapping="Wrap" />
@@ -623,7 +623,7 @@
                   <ItemsControl.ItemTemplate>
                     <DataTemplate x:DataType="texts:TextSpans">
                       <local:OutlinedTextBlock Classes="body"
-                                               Foreground="{StaticResource SecondaryTextBrush}"
+                                               Foreground="{StaticResource ParchmentMutedInkBrush}"
                                                HorizontalAlignment="Center"
                                                TextAlignment="Center"
                                                TextWrapping="Wrap"
@@ -642,15 +642,15 @@
                             HorizontalAlignment="Center">
                   <local:OutlinedTextBlock Text="{local:Text 'Income:'}"
                                            Classes="body"
-                                           Foreground="{StaticResource SecondaryTextBrush}"
+                                           Foreground="{StaticResource ParchmentMutedInkBrush}"
                                            VerticalAlignment="Center" />
                   <ContentControl Content="{Binding Income}"
                                   Classes="body"
                                   VerticalAlignment="Center"
-                                  Foreground="{StaticResource PrimaryTextBrush}" />
+                                  Foreground="{StaticResource ParchmentInkBrush}" />
                 </StackPanel>
               </StackPanel>
-            </local:ModalFrameDecorator>
+            </local:ParchmentDecorator>
           </DataTemplate>
         </ContentControl.DataTemplates>
       </ContentControl>

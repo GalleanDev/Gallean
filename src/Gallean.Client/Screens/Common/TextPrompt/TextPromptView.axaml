@@ -5,7 +5,7 @@
              x:DataType="local:TextPromptViewModel">
 
   <Border Background="{StaticResource ModalBackdropBrush}">
-    <local:ModalPanel Classes="accent" Width="480" Padding="28,24" Title="{Binding Title}" InitialFocus="{Binding #InputTextBox}">
+    <local:ModalPanel Width="480" Padding="28,24" Title="{Binding Title}" InitialFocus="{Binding #InputTextBox}">
 
       <local:ModalPanel.Footer>
         <Grid Classes="pill-group" ColumnDefinitions="*,Auto,Auto,*">
@@ -27,7 +27,7 @@
       <StackPanel Spacing="16">
         <TextBlock Text="{Binding Message}"
                    Classes="body"
-                   Foreground="{StaticResource PrimaryTextBrush}"
+                   Foreground="{StaticResource ParchmentInkBrush}"
                    TextWrapping="Wrap"
                    TextAlignment="Center" />
         <TextBox x:Name="InputTextBox"

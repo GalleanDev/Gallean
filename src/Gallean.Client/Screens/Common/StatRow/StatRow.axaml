@@ -75,4 +75,34 @@
     <Setter Property="TextWrapping" Value="Wrap" />
     <Setter Property="Foreground" Value="{StaticResource SecondaryTextBrush}" />
   </Style>
+
+  <Style Selector="local|ParchmentDecorator, local|ModalPanel">
+    <Style Selector="^ ItemsControl.stat-table ContentPresenter:nth-child(odd) Border.stat-row">
+      <Setter Property="Background" Value="{StaticResource ParchmentStripeBrush}" />
+    </Style>
+    <Style Selector="^ Border.stat-row.striped">
+      <Setter Property="Background" Value="{StaticResource ParchmentStripeBrush}" />
+    </Style>
+    <Style Selector="^ Border.stat-row ContentControl.stat-icon">
+      <Setter Property="Foreground" Value="{StaticResource ParchmentInkBrush}" />
+    </Style>
+    <Style Selector="^ Border.stat-row TextBlock.stat-label">
+      <Setter Property="Foreground" Value="{StaticResource ParchmentInkBrush}" />
+    </Style>
+    <Style Selector="^ Border.stat-row StackPanel.stat-value > TextBlock">
+      <Setter Property="Foreground" Value="{StaticResource ParchmentInkBrush}" />
+    </Style>
+    <Style Selector="^ Border.stat-row StackPanel.stat-value > TextBlock.separator">
+      <Setter Property="Foreground" Value="{StaticResource ParchmentMutedInkBrush}" />
+    </Style>
+    <Style Selector="^ Border.stat-row StackPanel.stat-value > TextBlock.change">
+      <Setter Property="Foreground" Value="{StaticResource ParchmentIncreaseBrush}" />
+    </Style>
+    <Style Selector="^ Border.stat-row StackPanel.stat-value > TextBlock.change.decrease">
+      <Setter Property="Foreground" Value="{StaticResource ParchmentDecreaseBrush}" />
+    </Style>
+    <Style Selector="^ Border.stat-row TextBlock.stat-note">
+      <Setter Property="Foreground" Value="{StaticResource ParchmentMutedInkBrush}" />
+    </Style>
+  </Style>
 </Styles>

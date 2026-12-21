@@ -5,7 +5,7 @@
              x:DataType="local:ConfirmPromptViewModel">
 
   <Border Background="{StaticResource ModalBackdropBrush}">
-    <local:ModalPanel Classes="accent" MinWidth="440" MaxWidth="620" Padding="28,24" Title="{Binding Title}" InitialFocus="{Binding #ConfirmButton}">
+    <local:ModalPanel MinWidth="440" MaxWidth="620" Padding="28,24" Title="{Binding Title}" InitialFocus="{Binding #ConfirmButton}">
 
       <local:ModalPanel.Footer>
         <Grid Classes="pill-group" ColumnDefinitions="*,Auto,Auto,*">
@@ -31,7 +31,7 @@
 
       <TextBlock local:TextRuns.Spans="{Binding Message}"
                  Classes="body"
-                 Foreground="{StaticResource PrimaryTextBrush}"
+                 Foreground="{StaticResource ParchmentInkBrush}"
                  TextWrapping="Wrap"
                  TextAlignment="Center" />
 

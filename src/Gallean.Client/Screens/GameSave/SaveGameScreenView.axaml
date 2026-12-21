@@ -5,7 +5,7 @@
              x:DataType="local:SaveGameScreenViewModel">
 
   <Border Background="{StaticResource ModalBackdropBrush}" local:Backdrop.CloseCommand="{Binding CloseCommand}">
-    <local:ModalPanel Classes="accent" Width="620" Padding="28,24" Title="{local:Text 'Save game'}" InitialFocus="{Binding #SaveButton}">
+    <local:ModalPanel Width="620" Padding="28,24" Title="{local:Text 'Save game'}" InitialFocus="{Binding #SaveButton}">
 
       <local:ModalPanel.Footer>
         <Grid Classes="pill-group" ColumnDefinitions="*,Auto,Auto,*">

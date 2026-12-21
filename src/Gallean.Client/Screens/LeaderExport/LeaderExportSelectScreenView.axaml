@@ -37,7 +37,7 @@
           <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="10">
             <TextBlock Text="{local:Text 'No leaders to export.'}"
                        Classes="body"
-                       Foreground="{StaticResource PrimaryTextBrush}"
+                       Foreground="{StaticResource ParchmentInkBrush}"
                        TextWrapping="Wrap"
                        TextAlignment="Center" />
           </StackPanel>
@@ -67,7 +67,7 @@
                   </StackPanel>
                   <TextBlock Text="{Binding BattlesWonText}"
                              Classes="caption"
-                             Foreground="{StaticResource SecondaryTextBrush}"
+                             Foreground="{StaticResource ParchmentMutedInkBrush}"
                              TextTrimming="CharacterEllipsis" />
                 </StackPanel>
               </Grid>

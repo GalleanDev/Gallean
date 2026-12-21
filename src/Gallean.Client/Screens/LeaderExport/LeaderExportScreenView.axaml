@@ -43,7 +43,7 @@
                    Grid.ColumnSpan="3"
                    Text="{Binding Instruction}"
                    Classes="body"
-                   Foreground="{StaticResource SecondaryTextBrush}"
+                   Foreground="{StaticResource ParchmentMutedInkBrush}"
                    TextWrapping="Wrap"
                    TextAlignment="Center"
                    HorizontalAlignment="Center"
@@ -61,7 +61,7 @@
                       <local:OutlinedTextBlock Classes="object-name row" TextTrimming="CharacterEllipsis"><Run Text="{Binding Name}" /><Run Text="  " /><Run Classes="row-level" Text="{Binding LevelText}" /></local:OutlinedTextBlock>
                       <TextBlock Text="{Binding BattlesWonText}"
                                  Classes="caption"
-                                 Foreground="{StaticResource SecondaryTextBrush}"
+                                 Foreground="{StaticResource ParchmentMutedInkBrush}"
                                  TextTrimming="CharacterEllipsis" />
                     </StackPanel>
                   </Grid>

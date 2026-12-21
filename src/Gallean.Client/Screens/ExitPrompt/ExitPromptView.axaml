@@ -5,7 +5,7 @@
              x:DataType="local:ExitPromptViewModel">
 
   <Border Background="{StaticResource ModalBackdropBrush}">
-    <local:ModalPanel Classes="accent" MinWidth="440" MaxWidth="620" Padding="28,24" Title="{local:Text 'Exit the game'}" InitialFocus="{Binding #ExitButton}">
+    <local:ModalPanel MinWidth="440" MaxWidth="620" Padding="28,24" Title="{local:Text 'Exit the game'}" InitialFocus="{Binding #ExitButton}">
 
       <local:ModalPanel.Footer>
         <Grid Classes="pill-group" ColumnDefinitions="*,Auto,Auto,*">
@@ -27,7 +27,7 @@
 
       <TextBlock Text="{local:Text 'Do you want to exit the game?'}"
                  Classes="body"
-                 Foreground="{StaticResource PrimaryTextBrush}"
+                 Foreground="{StaticResource ParchmentInkBrush}"
                  TextWrapping="Wrap"
                  TextAlignment="Center" />
 

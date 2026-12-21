@@ -257,7 +257,7 @@
         <TextBlock Text="{Binding Name}"
                    Classes="body"
                    VerticalAlignment="Center"
-                   Foreground="{StaticResource PrimaryTextBrush}" />
+                   Foreground="{StaticResource ParchmentInkBrush}" />
       </StackPanel>
     </DataTemplate>
 
@@ -305,7 +305,7 @@
             <ContentControl.ContentTemplate>
               <DataTemplate x:DataType="local:BuildingNodeViewModel">
                 <Panel Classes="cached">
-            <local:ModalFrameDecorator Width="400" Background="{StaticResource ModalAccentBodyGradientBrush}">
+            <local:ParchmentDecorator HasRod="False" Width="424">
               <DockPanel Margin="18,16,18,18" Classes.blocked="{Binding IsBlocked}">
                 <StackPanel DockPanel.Dock="Bottom" Margin="0,16,0,0" Spacing="8">
                   <Grid ColumnDefinitions="Auto,*"
@@ -338,11 +338,11 @@
                                       Width="14"
                                       Height="14"
                                       VerticalAlignment="Center"
-                                      Foreground="{StaticResource AccentBrush}" />
+                                      Foreground="{StaticResource ParchmentEffectBrush}" />
                     <TextBlock Text="{local:Text 'Already built'}"
                                Classes="caption"
                                VerticalAlignment="Center"
-                               Foreground="{StaticResource SecondaryTextBrush}" />
+                               Foreground="{StaticResource ParchmentMutedInkBrush}" />
                   </StackPanel>
                 </StackPanel>
 
@@ -356,7 +356,7 @@
                     </Border>
                     <StackPanel Grid.Column="1" Margin="16,0,0,0" Spacing="4" VerticalAlignment="Center">
                       <local:OutlinedTextBlock Text="{Binding Name}" Classes="object-name" TextWrapping="Wrap" />
-                      <TextBlock Text="{Binding LevelText}" Classes="body" Foreground="{StaticResource SecondaryTextBrush}" />
+                      <TextBlock Text="{Binding LevelText}" Classes="body" Foreground="{StaticResource ParchmentMutedInkBrush}" />
                     </StackPanel>
                   </Grid>
 
@@ -365,7 +365,7 @@
                   <TextBlock local:TextRuns.Spans="{Binding Description}"
                              Classes="body"
                              TextWrapping="Wrap"
-                             Foreground="{StaticResource PrimaryTextBrush}" />
+                             Foreground="{StaticResource ParchmentInkBrush}" />
 
                   <StackPanel Spacing="8" IsVisible="{Binding Units.Count, Converter={x:Static local:GreaterThanConverter.Instance}, ConverterParameter=0}">
                     <local:OrnamentDivider Classes="section" />
@@ -380,7 +380,7 @@
                   </StackPanel>
                 </StackPanel>
               </DockPanel>
-            </local:ModalFrameDecorator>
+            </local:ParchmentDecorator>
                 </Panel>
               </DataTemplate>
             </ContentControl.ContentTemplate>

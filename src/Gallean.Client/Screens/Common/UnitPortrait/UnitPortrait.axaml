@@ -2,6 +2,24 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:local="clr-namespace:Gallean.Client">
   <Styles.Resources>
+    <DrawingBrush x:Key="ParchmentEmptyFrameBrush">
+      <DrawingBrush.Drawing>
+        <DrawingGroup>
+          <GeometryDrawing Brush="{StaticResource ParchmentStripeBrush}" Geometry="M 3,3 H 108 V 131 H 3 Z" />
+          <GeometryDrawing Geometry="M 0,3 H 111 M 0,131 H 111 M 3,0 V 134 M 108,0 V 134">
+            <GeometryDrawing.Pen>
+              <Pen Brush="{StaticResource ParchmentRuleBrush}" Thickness="1" />
+            </GeometryDrawing.Pen>
+          </GeometryDrawing>
+          <GeometryDrawing Geometry="M 5,5 H 106 V 129 H 5 Z">
+            <GeometryDrawing.Pen>
+              <Pen Brush="{StaticResource ParchmentRuleBrush}" Thickness="0.5" />
+            </GeometryDrawing.Pen>
+          </GeometryDrawing>
+        </DrawingGroup>
+      </DrawingBrush.Drawing>
+    </DrawingBrush>
+
     <ControlTheme x:Key="{x:Type local:UnitPortrait}" TargetType="local:UnitPortrait">
       <Setter Property="Margin" Value="2" />
       <Setter Property="HorizontalAlignment" Value="Stretch" />
@@ -15,6 +33,7 @@
             <Border x:Name="PART_Glow" Background="{StaticResource UnitPortraitFrameEdgeBrush}" BoxShadow="{x:Static local:Theme+UnitPortrait.Glow}" />
             <Border x:Name="PART_Frame" BoxShadow="{x:Static local:Theme+UnitPortrait.Shadow}">
               <Panel>
+                <local:TextureFrameVisual x:Name="PART_TextureFrame" />
                 <Border x:Name="PART_SelectedFrame" Background="{StaticResource UnitPortraitSelectedFrameGradientBrush}" />
                 <Border x:Name="PART_MarkerFrame" Background="{TemplateBinding Marker}" IsVisible="{TemplateBinding Marker, Converter={x:Static ObjectConverters.IsNotNull}}" />
                 <Border x:Name="PART_FrameTexture" Background="{StaticResource PlateTextureBrush}" />
@@ -267,4 +286,31 @@
       </Style>
     </ControlTheme>
   </Styles.Resources>
+
+  <Style Selector="local|ParchmentDecorator, local|ModalPanel">
+    <Style Selector="^ local|UnitPortrait /template/ Border#PART_Frame, ^ local|UnitPortrait:dead /template/ Border#PART_Frame">
+      <Setter Property="Background" Value="Transparent" />
+    </Style>
+    <Style Selector="^ local|UnitPortrait /template/ local|TextureFrameVisual#PART_TextureFrame">
+      <Setter Property="Texture" Value="avares://Gallean.Client/Theme/Assets/UnitPortraitFrame.webp" />
+      <Setter Property="FrameThickness" Value="16" />
+    </Style>
+    <Style Selector="^ local|UnitPortrait /template/ Border#PART_FrameTexture, ^ local|UnitPortrait /template/ Border#PART_FrameGloss, ^ local|UnitPortrait /template/ Border#PART_FrameBevel">
+      <Setter Property="IsVisible" Value="False" />
+    </Style>
+    <Style Selector="^ local|UnitPortrait /template/ Border.unit-portrait-inner">
+      <Setter Property="Margin" Value="5.5" />
+      <Setter Property="CornerRadius" Value="0" />
+    </Style>
+    <Style Selector="^ local|UnitPortrait:free /template/ Border#PART_Frame">
+      <Setter Property="IsVisible" Value="False" />
+    </Style>
+    <Style Selector="^ local|UnitPortrait:free /template/ Border#PART_Background">
+      <Setter Property="Margin" Value="0" />
+      <Setter Property="Background" Value="{StaticResource ParchmentEmptyFrameBrush}" />
+    </Style>
+    <Style Selector="^ local|UnitPortrait:free /template/ Border#PART_InnerShadow">
+      <Setter Property="IsVisible" Value="False" />
+    </Style>
+  </Style>
 </Styles>

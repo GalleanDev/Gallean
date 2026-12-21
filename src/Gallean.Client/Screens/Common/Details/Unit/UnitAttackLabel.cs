@@ -42,7 +42,7 @@ internal sealed partial class UnitAttackLabel : Decorator
 
     private static InlineCollection CreateInlines(UnitAttackViewModel attack)
     {
-        IBrush sourceBrush = new ImmutableSolidColorBrush(attack.Source.Color);
+        IBrush sourceBrush = new ImmutableSolidColorBrush(ColorToInkBrushConverter.ToInk(attack.Source.Color));
 
         InlineCollection inlines =
         [

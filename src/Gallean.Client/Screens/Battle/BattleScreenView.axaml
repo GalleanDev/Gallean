@@ -479,11 +479,11 @@
             <StackPanel Spacing="8">
               <local:OutlinedTextBlock Text="{Binding OutcomeTitle}"
                                        Classes="h1"
-                                       Foreground="{StaticResource ModalTitleBrush}"
+                                       Foreground="{StaticResource ParchmentInkBrush}"
                                        TextAlignment="Center" />
               <local:OutlinedTextBlock local:TextRuns.Spans="{Binding OutcomeText}"
                                        Classes="body"
-                                       Foreground="{StaticResource PrimaryTextBrush}"
+                                       Foreground="{StaticResource ParchmentInkBrush}"
                                        TextAlignment="Center"
                                        TextWrapping="Wrap"
                                        IsVisible="{Binding OutcomeText.Text, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />

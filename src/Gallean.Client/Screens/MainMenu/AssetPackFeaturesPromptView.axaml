@@ -5,7 +5,7 @@
              x:DataType="local:AssetPackFeaturesPromptViewModel">
 
   <Border Background="{StaticResource ModalBackdropBrush}">
-    <local:ModalPanel Classes="accent" MinWidth="440" MaxWidth="620" Padding="28,24" Title="{local:Text 'Outdated asset pack'}" InitialFocus="{Binding #FindPackButton}">
+    <local:ModalPanel MinWidth="440" MaxWidth="620" Padding="28,24" Title="{local:Text 'Outdated asset pack'}" InitialFocus="{Binding #FindPackButton}">
 
       <local:ModalPanel.Footer>
         <Grid Classes="pill-group" ColumnDefinitions="*,Auto,Auto,*">
@@ -28,7 +28,7 @@
       <StackPanel Spacing="16">
         <TextBlock Text="{local:Text 'Your current asset pack does not include the new features:'}"
                    Classes="body"
-                   Foreground="{StaticResource PrimaryTextBrush}"
+                   Foreground="{StaticResource ParchmentInkBrush}"
                    TextWrapping="Wrap"
                    TextAlignment="Center" />
         <ScrollViewer Classes="list" Padding="22,14" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Disabled">
@@ -60,7 +60,7 @@
         </ScrollViewer>
         <TextBlock Text="{local:Text 'The game is fully playable without them, but updating the asset pack is recommended.'}"
                    Classes="caption"
-                   Foreground="{StaticResource SecondaryTextBrush}"
+                   Foreground="{StaticResource ParchmentMutedInkBrush}"
                    TextWrapping="Wrap"
                    TextAlignment="Center" />
       </StackPanel>

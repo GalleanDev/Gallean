@@ -5,7 +5,7 @@
              x:DataType="local:LoadGameScreenViewModel">
 
   <Border Background="{StaticResource ModalBackdropBrush}" local:Backdrop.CloseCommand="{Binding CloseCommand}">
-    <local:ModalPanel Classes="accent" Width="620" Padding="28,24" Title="{local:Text 'Load game'}" InitialFocus="{Binding #LoadButton}">
+    <local:ModalPanel Width="620" Padding="28,24" Title="{local:Text 'Load game'}" InitialFocus="{Binding #LoadButton}">
 
       <local:ModalPanel.Footer>
         <Grid Classes="pill-group" ColumnDefinitions="Auto,*,Auto,Auto">

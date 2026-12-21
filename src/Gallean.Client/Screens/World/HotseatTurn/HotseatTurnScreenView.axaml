@@ -21,15 +21,15 @@
         <StackPanel Spacing="10">
           <TextBlock Text="{Binding RaceTitle}"
                      Classes="h3"
-                     Foreground="{StaticResource HighlightTextBrush}"
+                     Foreground="{StaticResource ParchmentPrimaryStatBrush}"
                      TextWrapping="Wrap"
                      TextAlignment="Center" />
 
-          <local:OrnamentDivider Width="150" Stroke="{StaticResource ModalOrnamentBrush}" HorizontalAlignment="Center" />
+          <local:OrnamentDivider Width="150" Stroke="{StaticResource ParchmentRuleBrush}" HorizontalAlignment="Center" />
 
           <TextBlock Text="{local:Text 'It is your turn!'}"
                      Classes="body"
-                     Foreground="{StaticResource PrimaryTextBrush}"
+                     Foreground="{StaticResource ParchmentInkBrush}"
                      TextWrapping="Wrap"
                      TextAlignment="Center" />
         </StackPanel>

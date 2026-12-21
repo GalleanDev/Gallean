@@ -5,7 +5,7 @@
              x:DataType="local:UpdatePromptViewModel">
 
   <Border Background="{StaticResource ModalBackdropBrush}">
-    <local:ModalPanel Classes="accent" MinWidth="440" MaxWidth="620" Padding="28,24" Title="{local:Text 'Update available'}" InitialFocus="{Binding #InstallButton}">
+    <local:ModalPanel MinWidth="440" MaxWidth="620" Padding="28,24" Title="{local:Text 'Update available'}" InitialFocus="{Binding #InstallButton}">
 
       <local:ModalPanel.Footer>
         <Grid Classes="pill-group" ColumnDefinitions="*,Auto,Auto,*">
@@ -37,7 +37,7 @@
       <StackPanel Spacing="16">
         <TextBlock local:TextRuns.Spans="{Binding Message}"
                    Classes="body"
-                   Foreground="{StaticResource PrimaryTextBrush}"
+                   Foreground="{StaticResource ParchmentInkBrush}"
                    TextWrapping="Wrap"
                    TextAlignment="Center" />
         <local:LinkButton Content="{local:Text 'Changelog'}"
@@ -49,8 +49,8 @@
                      Value="{Binding DownloadProgress}"
                      IsIndeterminate="{Binding !CanClose}"
                      IsVisible="{Binding IsInstalling}"
-                     Foreground="{StaticResource AccentBrush}"
-                     Background="{StaticResource PanelBorderBrush}"
+                     Foreground="{StaticResource ParchmentPrimaryStatBrush}"
+                     Background="{StaticResource ParchmentRowSelectedBrush}"
                      Height="4"
                      MinHeight="4"
                      CornerRadius="2" />

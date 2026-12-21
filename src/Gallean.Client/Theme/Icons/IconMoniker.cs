@@ -88,6 +88,8 @@ internal enum IconMoniker
     OrnamentFinial,
     OrnamentFinialSmall,
     OrnamentSpear,
+    OrnamentVine,
+    OrnamentVineCorner,
     Paralyze,
     Petrify,
     PlantRod,

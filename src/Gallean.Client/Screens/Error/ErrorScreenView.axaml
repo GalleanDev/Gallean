@@ -21,13 +21,13 @@
       <StackPanel Spacing="14">
         <TextBlock Text="{Binding Message}"
                    Classes="body"
-                   Foreground="{StaticResource PrimaryTextBrush}"
+                   Foreground="{StaticResource ParchmentInkBrush}"
                    TextWrapping="Wrap"
                    TextAlignment="Center"
                    HorizontalAlignment="Center" />
         <TextBlock Text="{Binding Details}"
                    Classes="caption"
-                   Foreground="{StaticResource SecondaryTextBrush}"
+                   Foreground="{StaticResource ParchmentMutedInkBrush}"
                    TextWrapping="Wrap"
                    TextAlignment="Center"
                    HorizontalAlignment="Center"

@@ -97,6 +97,8 @@ internal static partial class Icons
             IconMoniker.OrnamentFinial => OrnamentFinialIcon,
             IconMoniker.OrnamentFinialSmall => OrnamentFinialSmallIcon,
             IconMoniker.OrnamentSpear => OrnamentSpearIcon,
+            IconMoniker.OrnamentVine => OrnamentVineIcon,
+            IconMoniker.OrnamentVineCorner => OrnamentVineCornerIcon,
             IconMoniker.Paralyze => ParalyzeIcon,
             IconMoniker.Petrify => AttackSourceEarthIcon,
             IconMoniker.PlantRod => PlantRodIcon,

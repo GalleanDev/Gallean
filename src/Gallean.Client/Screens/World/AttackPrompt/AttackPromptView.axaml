@@ -5,7 +5,7 @@
              x:DataType="local:AttackPromptViewModel">
 
   <Border Background="{StaticResource ModalBackdropBrush}">
-    <local:ModalPanel Classes="accent" Width="520" Padding="28,10,28,24" Title="{local:Text 'Confirm the attack'}" InitialFocus="{Binding #AttackButton}">
+    <local:ModalPanel Width="520" Padding="28,10,28,24" Title="{local:Text 'Confirm the attack'}" InitialFocus="{Binding #AttackButton}">
 
       <local:ModalPanel.Footer>
         <Grid Classes="pill-group" ColumnDefinitions="*,Auto,Auto,*">
@@ -49,7 +49,7 @@
                             Foreground="{StaticResource SecondaryTextBrush}" />
         </Border>
         <TextBlock Classes="body"
-                   Foreground="{StaticResource PrimaryTextBrush}"
+                   Foreground="{StaticResource ParchmentInkBrush}"
                    TextWrapping="Wrap"
                    TextAlignment="Center"
                    local:TextRuns.Spans="{Binding Message}" />

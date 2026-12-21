@@ -57,12 +57,12 @@
           <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="10">
             <TextBlock Text="{local:Text 'No exported leaders yet.'}"
                        Classes="body"
-                       Foreground="{StaticResource PrimaryTextBrush}"
+                       Foreground="{StaticResource ParchmentInkBrush}"
                        TextWrapping="Wrap"
                        TextAlignment="Center" />
             <TextBlock Text="{local:Text 'Leaders are exported from the game menu.'}"
                        Classes="caption"
-                       Foreground="{StaticResource SecondaryTextBrush}"
+                       Foreground="{StaticResource ParchmentMutedInkBrush}"
                        TextWrapping="Wrap"
                        TextAlignment="Center" />
           </StackPanel>
@@ -92,7 +92,7 @@
                   </StackPanel>
                   <TextBlock Text="{Binding BattlesWonText}"
                              Classes="caption"
-                             Foreground="{StaticResource SecondaryTextBrush}"
+                             Foreground="{StaticResource ParchmentMutedInkBrush}"
                              TextTrimming="CharacterEllipsis" />
                 </StackPanel>
               </Grid>
