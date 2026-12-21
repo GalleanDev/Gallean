@@ -40,14 +40,14 @@
           <local:IconVisual Moniker="Home" />
         </Button>
       </local:HotkeyHint>
-      <local:HotkeyHint Text="{local:Text 'K'}">
+      <local:HotkeyHint Text="{local:Text 'V'}">
         <Button Classes="iron-socket" Classes.open="{Binding Game.((local:ManagementScreenViewModel)TopScreen).Type, Converter={x:Static local:EnumEqualsConverter.Instance}, ConverterParameter={x:Static local:ManagementScreenType.Buildings}, FallbackValue=False}" Background="{StaticResource IronSocketPurpleBackgroundBrush}" Command="{Binding OpenBuildingsCommand}">
           <ToolTip.Tip>
             <ToolTip Classes="action-caption">
               <StackPanel Orientation="Horizontal" Spacing="8">
                 <local:OutlinedTextBlock Classes="action-caption" Text="{local:Text 'Buildings'}" />
                 <Border Classes="keycap">
-                  <TextBlock Text="{local:Text 'K'}" />
+                  <TextBlock Text="{local:Text 'V'}" />
                 </Border>
               </StackPanel>
             </ToolTip>

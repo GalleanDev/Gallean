@@ -261,7 +261,7 @@ internal sealed partial class WorldVisual : AbstractAnimatedVisual
             (Key.Enter, KeyModifiers.Control) => [ViewModel.EndTurnCommand],
             (Key.E, KeyModifiers.None) => [ViewModel.EndTurnCommand],
             (Key.C, KeyModifiers.None) => [ViewModel.OpenCapitalCommand],
-            (Key.K, KeyModifiers.None) => [ViewModel.OpenBuildingsCommand],
+            (Key.V, KeyModifiers.None) => [ViewModel.OpenBuildingsCommand],
             (Key.B, KeyModifiers.None) => [ViewModel.OpenSpellbookCommand],
             (Key.U or Key.J, KeyModifiers.None) => [ViewModel.OpenQuestCommand],
             (Key.P, KeyModifiers.None) => [ViewModel.OpenStackCommand],
@@ -274,7 +274,7 @@ internal sealed partial class WorldVisual : AbstractAnimatedVisual
         return (key, modifiers) switch
         {
             (Key.C, KeyModifiers.None) => [ViewModel.OpenCapitalCommand],
-            (Key.K, KeyModifiers.None) => [ViewModel.OpenBuildingsCommand],
+            (Key.V, KeyModifiers.None) => [ViewModel.OpenBuildingsCommand],
             (Key.B, KeyModifiers.None) => [ViewModel.OpenSpellbookCommand],
             (Key.U or Key.J, KeyModifiers.None) => [ViewModel.OpenQuestCommand],
             (Key.P, KeyModifiers.None) => [ViewModel.OpenStackCommand],
