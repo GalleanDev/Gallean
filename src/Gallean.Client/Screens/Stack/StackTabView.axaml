@@ -182,6 +182,7 @@
       <Setter Property="Stroke" Value="{StaticResource SectionDividerBrush}" />
       <Setter Property="StrokeThickness" Value="1" />
       <Setter Property="StrokeDashArray" Value="4,3" />
+      <Setter Property="Opacity" Value="0.35" />
     </Style>
   </UserControl.Styles>
 
