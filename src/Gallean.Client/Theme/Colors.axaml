@@ -1154,7 +1154,7 @@
   <SolidColorBrush x:Key="IronSocketBackdropBrush" Color="{x:Static local:Theme+IronSocket.BackdropColor}" />
   <SolidColorBrush x:Key="IronSocketDisabledOverlayBrush" Color="{x:Static local:Theme+IronSocket.DisabledOverlayColor}" />
   <ImageBrush x:Key="IronSocketColumnBrush" Source="avares://Gallean.Client/Theme/Assets/IronSocketColumn.webp" Stretch="Fill" TileMode="Tile" DestinationRect="0,0,70,61.6" />
-  <ImageBrush x:Key="IronPanelBrush" Source="avares://Gallean.Client/Theme/Assets/IronPanel.webp" Stretch="Fill" TileMode="Tile" DestinationRect="0,0,56.975,93.02" />
+  <ImageBrush x:Key="IronPanelBrush" Source="avares://Gallean.Client/Theme/Assets/IronPanel.webp" Stretch="Fill" TileMode="Tile" DestinationRect="0,0,56.975,93.015" />
 
   <SolidColorBrush x:Key="WorldEndTurnTextBrush" Color="{x:Static local:Theme+World+EndTurn.TextColor}" />
   <SolidColorBrush x:Key="WorldEndTurnSecondaryTextBrush" Color="{x:Static local:Theme+World+EndTurn.SecondaryTextColor}" />
