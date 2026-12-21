@@ -166,6 +166,44 @@ internal static class BattleTransformationCalculator
         }
     }
 
+    public static int GetDoppelgangerLevel(BattleState state, IEngineContext context, BattleUnitId attackerId, BattleUnitId targetId)
+    {
+        BattleUnit attacker = state.GetUnit(attackerId);
+        BattleUnit target = state.GetUnit(targetId);
+        UnitDefinition transformDefinition = context.Definitions.GetUnit(target.DefinitionId);
+
+        if (!context.Globals.DoppelgangerDefinitionLevelCategories.Contains(transformDefinition.Category))
+        {
+            int unitLevel = Math.Min(attacker.Level, target.Level);
+
+            ImmutableArray<UnitModifierEffects> attackerEffects = UnitModifierCalculator.GetEffects(
+                attacker.Modifiers,
+                context.Definitions.GetUnit(attacker.DefinitionId),
+                attacker.Level,
+                attacker.Hitpoints,
+                context.Definitions,
+                context.Globals);
+
+            int levelBonus = attackerEffects.Sum(modifierEffects => modifierEffects.DoppelgangerLevelBonus);
+            int experiencePercent = attackerEffects.Sum(modifierEffects => modifierEffects.DoppelgangerExperiencePercent);
+
+            int inheritedLevel = BattleUnitLevelInheritanceCalculator.GetLevel(
+                context.Globals.DoppelgangerLevelInheritance,
+                state,
+                context,
+                transformDefinition,
+                attacker.Id,
+                unitLevel,
+                experiencePercent);
+
+            return Math.Max(transformDefinition.Level, inheritedLevel + levelBonus);
+        }
+        else
+        {
+            return transformDefinition.Level;
+        }
+    }
+
     public static bool IsTransformableCategory(UnitCategory category)
     {
         return category switch

@@ -1,3 +1,5 @@
+using System.Collections.Immutable;
+
 namespace Gallean.Engine;
 
 internal sealed class BattleAiEstimator(IEngineContext context)
@@ -8,6 +10,31 @@ internal sealed class BattleAiEstimator(IEngineContext context)
         UnitAttacks attacks = context.UnitStats.GetBattleUnitAttacks(state, unit.Id);
         UnitAttackStats attackStats = context.UnitStats.GetBattleAttackStats(state, unit.Id, attacks.Attack);
 
+        return GetPower(definition, attacks, attackStats);
+    }
+
+    public int EstimateDoppelgangerPower(BattleState state, BattleUnit unit, BattleUnit target)
+    {
+        UnitDefinition definition = context.Definitions.GetUnit(target.DefinitionId);
+        int level = BattleTransformationCalculator.GetDoppelgangerLevel(state, context, unit.Id, target.Id);
+        ImmutableArray<UnitModifier> modifiers = UnitNativeModifierCalculator.GetModifiers(definition, unit.Modifiers);
+        LeaderAbility abilities = UnitStatsCalculator.GetLeaderAbilities(definition, modifiers, context.Definitions);
+        UnitAttacks attacks = UnitStatsCalculator.GetAttacks(definition, level, unit.Hitpoints, modifiers, context.Definitions, context.Globals);
+        UnitAttackStats attackStats = UnitAttackStatsCalculator.CalculateForUnit(
+            definition,
+            attacks.Attack,
+            level,
+            unit.Hitpoints,
+            modifiers,
+            abilities,
+            context.Definitions,
+            context.Globals);
+
+        return GetPower(definition, attacks, attackStats);
+    }
+
+    private static int GetPower(UnitDefinition definition, UnitAttacks attacks, UnitAttackStats attackStats)
+    {
         int power = attackStats.Damage;
 
         if (definition.AttacksTwice)

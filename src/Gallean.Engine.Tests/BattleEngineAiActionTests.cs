@@ -2160,4 +2160,53 @@ public sealed class BattleEngineAiActionTests
             new BattleUnitTurnStartedEvent(new BattleUnitTurn(defender.Id, BattleUnitTurnType.Normal))
         ]);
     }
+
+    [Test]
+    public void TransformIntoTest()
+    {
+        UnitDefinition doppelgangerDefinition = TestHelpers.SimpleUnitDefinition("doppelganger", maxHitpoints: 60, initiative: 50, damage: 5) with
+        {
+            Attack = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("doppelganger"), initiative: 50, damage: 5, accuracy: 100, reach: UnitAttackReach.Any) with
+            {
+                Type = UnitAttackType.Doppelganger,
+                IsInfinite = true
+            }
+        };
+        UnitDefinition leaderDefinition = LeaderDefinition("leader", damage: 30);
+        UnitDefinition championDefinition = TestHelpers.SimpleUnitDefinition("champion", maxHitpoints: 200, initiative: 40, damage: 60);
+
+        BattleUnit doppelganger = Unit(0, doppelgangerDefinition.Id, BattleSide.Attacker, hitpoints: 60);
+        BattleUnit leader = Unit(1, leaderDefinition.Id, BattleSide.Defender, hitpoints: 100) with { Level = 6 };
+        BattleUnit champion = Unit(2, championDefinition.Id, BattleSide.Defender, hitpoints: 200);
+
+        BattleEngine engine = new TestBattleEngineBuilder()
+            .WithDefinition(doppelgangerDefinition)
+            .WithDefinition(leaderDefinition)
+            .WithDefinition(championDefinition)
+            .WithDefinition(new UnitDynamicUpgradeDefinition(
+                leaderDefinition.Id,
+                UpgradeChangeLevel: 10,
+                UnitDynamicUpgrade.Empty with { Damage = 10 },
+                UnitDynamicUpgrade.Empty))
+            .WithAttacker(doppelganger, new GridPosition(0, 0))
+            .WithDefender(leader, new GridPosition(0, 0))
+            .WithDefender(champion, new GridPosition(0, 1))
+            .Build();
+
+        engine.CheckCommand(new BattleAiActionCommand(CanUseItems: true), [
+            new BattleUnitAttackEvent(doppelganger.Id, new BattleAttackUnitTarget(champion.Id), [doppelgangerDefinition.Attack.Id]),
+            new BattleUnitTransformAppliedEvent(doppelganger.Id, doppelganger.Id, BattleTransformType.Doppelganger, championDefinition.Id, 1, 200, 200, null),
+            new BattleUnitTurnEndingEvent(doppelganger.Id),
+            new BattleUnitTurnEndedEvent(doppelganger.Id),
+            new BattleRoundEndedEvent(),
+            new BattleRoundStartedEvent(
+                BattleRound.Normal(1),
+                [
+                    new BattleUnitTurn(leader.Id, BattleUnitTurnType.Normal),
+                    new BattleUnitTurn(doppelganger.Id, BattleUnitTurnType.Normal),
+                    new BattleUnitTurn(champion.Id, BattleUnitTurnType.Normal)
+                ]),
+            new BattleUnitTurnStartedEvent(new BattleUnitTurn(leader.Id, BattleUnitTurnType.Normal))
+        ]);
+    }
 }

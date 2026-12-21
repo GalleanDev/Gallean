@@ -59,7 +59,7 @@ internal sealed partial class BattleAiPlanner
                 UnitAttackType.ReduceInitiative => [Weakness(context, target), Unwarded(context, target), Permanent(target)],
                 UnitAttackType.ReduceLevel => [Weakness(context, target), Unwarded(context, target), Permanent(target)],
                 UnitAttackType.ReduceArmor => [Weakness(context, target), Unwarded(context, target), Permanent(target)],
-                UnitAttackType.Doppelganger => [Power(context, target), Unwarded(context, target)],
+                UnitAttackType.Doppelganger => [DoppelgangerPower(context, target), Unwarded(context, target)],
                 UnitAttackType.Paralyze => [Power(context, target), Unwarded(context, target), Controllable(target), Permanent(target)],
                 UnitAttackType.Petrify => [Power(context, target), Unwarded(context, target), Controllable(target), Permanent(target)],
                 UnitAttackType.Fear => [Power(context, target), Unwarded(context, target), Controllable(target), Permanent(target)],
@@ -85,6 +85,11 @@ internal sealed partial class BattleAiPlanner
         private static UtilityScore.Consideration Power(Context context, BattleUnit target)
         {
             return UtilityScore.Of(context.Estimator.EstimateUnitPower(context.State, target), PowerCurve);
+        }
+
+        private static UtilityScore.Consideration DoppelgangerPower(Context context, BattleUnit target)
+        {
+            return UtilityScore.Of(context.Estimator.EstimateDoppelgangerPower(context.State, context.Unit, target), PowerCurve);
         }
 
         private static UtilityScore.Consideration Valuable(Context context, BattleUnit target)
