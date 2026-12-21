@@ -39,7 +39,7 @@ internal static partial class Icons
             IconMoniker.Blister => AttackSourceFireIcon,
             IconMoniker.Boot => BootIcon,
             IconMoniker.BuildingHub => BuildingHubIcon,
-            IconMoniker.Capital => CapitalIcon,
+            IconMoniker.Buildings => BuildingsIcon,
             IconMoniker.Check => CheckIcon,
             IconMoniker.ChevronLeft => ChevronLeftIcon,
             IconMoniker.ChevronRight => ChevronRightIcon,

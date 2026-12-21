@@ -444,7 +444,7 @@ public sealed class BuildingTabViewModelTests
         await screen.ConstructCommand.ExecuteAsync(null);
 
         Assert.That(session.World.State.Players[player.Id].Buildings.Acquired, Is.EqualTo([barracksId]));
-        Assert.That(screen.Game.Alert.Current, Is.EqualTo(new Alert(AlertType.Info, IconMoniker.Capital, "Building constructed", "Barracks")));
+        Assert.That(screen.Game.Alert.Current, Is.EqualTo(new Alert(AlertType.Info, IconMoniker.Buildings, "Building constructed", "Barracks")));
         Assert.That(screen.SelectedBuilding, Is.Null);
 
         Assert.That(
@@ -587,7 +587,7 @@ public sealed class BuildingTabViewModelTests
         await screen.ConstructCommand.ExecuteAsync(null);
 
         Assert.That(management.Tab, Is.SameAs(screen));
-        Assert.That(screen.Game.Alert.Current, Is.EqualTo(new Alert(AlertType.Info, IconMoniker.Capital, "Building constructed", "Tower")));
+        Assert.That(screen.Game.Alert.Current, Is.EqualTo(new Alert(AlertType.Info, IconMoniker.Buildings, "Building constructed", "Tower")));
         Assert.That(screen.IsUiVisible, Is.False);
 
         CapitalSceneViewModel scene = Assert.NotNull(screen.CapitalScene);

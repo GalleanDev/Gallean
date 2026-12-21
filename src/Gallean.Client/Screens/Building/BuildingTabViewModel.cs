@@ -106,7 +106,7 @@ internal sealed partial class BuildingTabViewModel : ManagementTabViewModel
         if (await TryDispatchWorldActionAsync(new WorldConstructBuildingCommand(ViewPlayerId, buildingId)))
         {
             Game.PlaySound(new AssetSoundKey.BuildingConstruct { ModId = GameModel.ModId });
-            Game.ShowInfo(IconMoniker.Capital, Tr("Building constructed"), building.Name);
+            Game.ShowInfo(IconMoniker.Buildings, Tr("Building constructed"), building.Name);
             selectedBuildingId = null;
             IsUiVisible = false;
             RestoreUiAsync(buildingId).FileAndForget();

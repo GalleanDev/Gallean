@@ -284,7 +284,7 @@ public sealed class SpellbookTabViewModelTests
         await building.ConstructCommand.ExecuteAsync(null);
 
         Assert.That(spellbook.RequiredBuilding, Is.Null);
-        Assert.That(spellbook.Game.Alert.Current, Is.EqualTo(new Alert(AlertType.Info, IconMoniker.Capital, "Building constructed", "Mage guild")));
+        Assert.That(spellbook.Game.Alert.Current, Is.EqualTo(new Alert(AlertType.Info, IconMoniker.Buildings, "Building constructed", "Mage guild")));
         Assert.That(
             FormatSpellbook(spellbook.Levels),
             Is.EqualTo(["Level 1 | restore | Restoration | Restores movement points | Researchable — 100 gold | available"]));

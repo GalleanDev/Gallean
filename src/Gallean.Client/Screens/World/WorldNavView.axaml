@@ -38,7 +38,7 @@
               </StackPanel>
             </ToolTip>
           </ToolTip.Tip>
-          <local:IconVisual Moniker="Capital" />
+          <local:IconVisual Moniker="Buildings" />
         </Button>
       </local:HotkeyHint>
       <local:HotkeyHint Text="{local:Text 'P'}">

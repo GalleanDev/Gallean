@@ -30,7 +30,7 @@ internal enum IconMoniker
     Blister,
     Boot,
     BuildingHub,
-    Capital,
+    Buildings,
     Check,
     ChevronLeft,
     ChevronRight,

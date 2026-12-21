@@ -2,7 +2,7 @@ namespace Gallean.Client;
 
 internal static partial class Icons
 {
-    private static readonly IconGeometry CapitalIcon = Create(
+    private static readonly IconGeometry BuildingsIcon = Create(
         viewBox: 100,
         offsetX: 0,
         offsetY: 0,

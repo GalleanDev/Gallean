@@ -48,7 +48,7 @@ internal sealed partial class SpellbookTabViewModel : ManagementTabViewModel
         if (await TryDispatchWorldActionAsync(new WorldConstructBuildingCommand(ViewPlayerId, building.BuildingId)))
         {
             Game.PlaySound(new AssetSoundKey.BuildingConstruct { ModId = GameModel.ModId });
-            Game.ShowInfo(IconMoniker.Capital, Tr("Building constructed"), building.Name);
+            Game.ShowInfo(IconMoniker.Buildings, Tr("Building constructed"), building.Name);
         }
 
         RefreshView();
