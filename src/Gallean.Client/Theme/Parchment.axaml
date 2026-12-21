@@ -13,10 +13,7 @@
   <Style Selector="local|ParchmentDecorator, local|ModalPanel">
     <Setter Property="TextElement.Foreground" Value="{StaticResource ParchmentInkBrush}" />
 
-    <Style Selector="^ local|OutlinedTextBlock">
-      <Setter Property="OutlineThickness" Value="0" />
-    </Style>
-    <Style Selector="^ TextBlock.display, ^ TextBlock.h1, ^ TextBlock.h2, ^ TextBlock.h3, ^ TextBlock.h4, ^ TextBlock.label">
+    <Style Selector="^ local|OutlinedTextBlock, ^ TextBlock.display, ^ TextBlock.h1, ^ TextBlock.h2, ^ TextBlock.h3, ^ TextBlock.h4, ^ TextBlock.label">
       <Setter Property="local:OutlinedTextBlock.OutlineThickness" Value="0" />
     </Style>
     <Style Selector="^ local|OutlinedTextBlock.object-name">
@@ -103,10 +100,7 @@
     <Style Selector="^ local|UnitPortrait, ^ ScrollViewer.list, ^ Border.status-row, ^ ToolTip">
       <Setter Property="TextElement.Foreground" Value="{StaticResource PrimaryTextBrush}" />
 
-      <Style Selector="^ local|OutlinedTextBlock">
-        <Setter Property="OutlineThickness" Value="1" />
-      </Style>
-      <Style Selector="^ TextBlock.display, ^ TextBlock.h1, ^ TextBlock.h2, ^ TextBlock.h3, ^ TextBlock.h4, ^ TextBlock.label">
+      <Style Selector="^ local|OutlinedTextBlock, ^ TextBlock.display, ^ TextBlock.h1, ^ TextBlock.h2, ^ TextBlock.h3, ^ TextBlock.h4, ^ TextBlock.label">
         <Setter Property="local:OutlinedTextBlock.OutlineThickness" Value="1" />
       </Style>
       <Style Selector="^ local|OutlinedTextBlock.object-name">
