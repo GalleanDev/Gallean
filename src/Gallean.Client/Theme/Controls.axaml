@@ -1474,6 +1474,37 @@
     <Setter Property="BorderBrush" Value="{StaticResource ModalIconErrorRingGradientBrush}" />
   </Style>
 
+  <Style Selector="local|IconBadge">
+    <Setter Property="Width" Value="20" />
+    <Setter Property="Height" Value="20" />
+    <Setter Property="ClipToBounds" Value="False" />
+    <Setter Property="Color" Value="{DynamicResource AccentColor}" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Panel Background="Transparent">
+          <local:BadgeChrome Color="{TemplateBinding Color}"
+                             BackgroundColor="{x:Static local:Theme+Badge.BackgroundColor}"
+                             OuterShadow="{StaticResource BadgeOuterShadowBrush}"
+                             InnerShadow="{StaticResource BadgeInnerShadowBrush}"
+                             IsHitTestVisible="False" />
+          <local:BadgeIconVisual Moniker="{TemplateBinding Icon}"
+                                 Foreground="{TemplateBinding Color, Converter={x:Static local:ColorToBrushConverter.Instance}}"
+                                 Outline="{StaticResource BadgeIconOutlineBrush}"
+                                 OutlineThickness="0.5"
+                                 Shadow="{StaticResource BadgeIconShadowBrush}"
+                                 Gloss="{StaticResource BadgeIconGlossGradientBrush}"
+                                 EdgeLight="{StaticResource BadgeIconEdgeLightBrush}"
+                                 InnerShadow="{StaticResource BadgeIconInnerShadowBrush}"
+                                 EdgeThickness="0.6"
+                                 Width="{TemplateBinding IconSize}"
+                                 Height="{TemplateBinding IconSize}"
+                                 HorizontalAlignment="Center"
+                                 VerticalAlignment="Center" />
+        </Panel>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+
   <Style Selector="ToolTip">
     <Setter Property="MaxWidth" Value="280" />
     <Setter Property="Padding" Value="14,10" />
@@ -1580,24 +1611,11 @@
     <Setter Property="FontSize" Value="{StaticResource FontSizeXs}" />
   </Style>
 
-  <Style Selector="Border.upgrade-badge">
-    <Setter Property="Width" Value="22" />
-    <Setter Property="Height" Value="22" />
+  <Style Selector="local|IconBadge.upgrade-badge">
     <Setter Property="Margin" Value="4" />
     <Setter Property="HorizontalAlignment" Value="Right" />
     <Setter Property="VerticalAlignment" Value="Top" />
-    <Setter Property="Background" Value="{StaticResource BadgeBackgroundBrush}" />
-    <Setter Property="BorderBrush" Value="{StaticResource BadgeBorderBrush}" />
-    <Setter Property="BorderThickness" Value="1" />
-    <Setter Property="CornerRadius" Value="11" />
     <Setter Property="ToolTip.Tip" Value="{local:Text 'Upgrades after its next battle'}" />
-  </Style>
-  <Style Selector="Border.upgrade-badge > local|IconVisual">
-    <Setter Property="Width" Value="12" />
-    <Setter Property="Height" Value="12" />
-    <Setter Property="HorizontalAlignment" Value="Center" />
-    <Setter Property="VerticalAlignment" Value="Center" />
-    <Setter Property="Foreground" Value="{StaticResource BadgeTextBrush}" />
   </Style>
 
   <Style Selector="local|BarVisual">

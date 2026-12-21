@@ -5,11 +5,11 @@ using Avalonia.Media;
 
 namespace Gallean.Client;
 
-internal sealed partial class UnitStatusIconVisual : Control
+internal sealed partial class BadgeIconVisual : Control
 {
-    static UnitStatusIconVisual()
+    static BadgeIconVisual()
     {
-        AffectsRender<UnitStatusIconVisual>(
+        AffectsRender<BadgeIconVisual>(
             MonikerProperty,
             ForegroundProperty,
             OutlineProperty,

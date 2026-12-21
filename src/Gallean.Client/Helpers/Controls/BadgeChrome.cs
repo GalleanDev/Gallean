@@ -5,7 +5,7 @@ using Avalonia.Media.Immutable;
 
 namespace Gallean.Client;
 
-internal sealed partial class UnitStatusBadgeChrome : Control
+internal sealed partial class BadgeChrome : Control
 {
     private const double BackgroundGlowOpacity = 0.22;
     private const double StrokeOpacity = 0.5;
@@ -16,9 +16,9 @@ internal sealed partial class UnitStatusBadgeChrome : Control
     private const double OuterShadowRadius = 2;
     private const double GlowReach = 6;
 
-    static UnitStatusBadgeChrome()
+    static BadgeChrome()
     {
-        AffectsRender<UnitStatusBadgeChrome>(
+        AffectsRender<BadgeChrome>(
             ColorProperty,
             BackgroundColorProperty,
             StrokeThicknessProperty,

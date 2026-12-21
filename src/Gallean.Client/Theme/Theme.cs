@@ -223,11 +223,6 @@ internal static class Theme
 
     public static class Badge
     {
-        public static Color BackgroundColor { get; } = Color.FromRgb(26, 25, 28);
-    }
-
-    public static class UnitStatus
-    {
         public static Color OuterShadowColor { get; } = Color.FromArgb(200, 0, 0, 0);
         public static Color InnerShadowColor { get; } = Color.FromArgb(235, 0, 0, 0);
         public static Color BackgroundColor { get; } = Color.FromRgb(9, 8, 8);
@@ -238,6 +233,10 @@ internal static class Theme
         public static Color IconInnerShadowColor { get; } = Color.FromArgb(140, 0, 0, 0);
         public static Color IconShadowColor { get; } = Color.FromArgb(200, 0, 0, 0);
         public static Color IconOutlineColor { get; } = Color.FromArgb(220, 0, 0, 0);
+    }
+
+    public static class UnitStatus
+    {
         public static Color CounterBackgroundColor { get; } = Color.FromArgb(245, 12, 10, 9);
         public static Color CounterBorderColor { get; } = Color.FromRgb(138, 104, 70);
         public static Color CounterTextColor { get; } = Color.FromRgb(240, 226, 200);

@@ -353,9 +353,7 @@
                         </local:OutlinedTextBlock.Text>
                       </local:OutlinedTextBlock>
                       <local:HotkeyHint Text="{Binding Hotkey}" IsVisible="{Binding Hotkey, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
-                      <Border Grid.Column="2" Classes="world-stack-card-badge" IsVisible="{Binding IsInFortification}">
-                        <local:IconVisual Moniker="Fortification" />
-                      </Border>
+                      <local:IconBadge Grid.Column="2" Icon="Fortification" IsVisible="{Binding IsInFortification}" />
                     </Grid>
                     <local:OutlinedTextBlock Classes="object-name compact name" Text="{Binding LeaderName}" />
                   </Panel>

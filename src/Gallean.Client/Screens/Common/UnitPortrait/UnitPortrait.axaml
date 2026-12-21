@@ -97,9 +97,7 @@
                                 HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
                                 VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
             </Border>
-            <Border Classes="upgrade-badge" IsVisible="{TemplateBinding IsPendingUpgrade}">
-              <local:IconVisual Moniker="Experience" />
-            </Border>
+            <local:IconBadge Classes="upgrade-badge" Icon="Experience" IsVisible="{TemplateBinding IsPendingUpgrade}" />
             <local:IconVisual x:Name="PART_HighLevel" Moniker="HighLevel" />
           </Panel>
         </ControlTemplate>

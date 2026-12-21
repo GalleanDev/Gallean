@@ -28,10 +28,7 @@
             <TextBlock local:TextRuns.Spans="{Binding Description}" />
           </StackPanel>
         </ToolTip.Tip>
-        <local:UnitStatusBadgeChrome Classes="status-chrome" Color="{Binding Color}" IsHitTestVisible="False" />
-        <local:UnitStatusIconVisual Classes="status-icon"
-                                    Moniker="{Binding Icon}"
-                                    Foreground="{Binding Color, Converter={x:Static local:ColorToBrushConverter.Instance}}" />
+        <local:IconBadge Icon="{Binding Icon}" Color="{Binding Color}" />
         <Border Classes="status-counter"
                 IsVisible="{Binding Count, Converter={x:Static local:GreaterThanConverter.Instance}, ConverterParameter=1}">
           <TextBlock Text="{Binding Count}" />
@@ -133,26 +130,6 @@
     <Setter Property="Height" Value="20" />
     <Setter Property="ToolTip.ShowDelay" Value="0" />
   </Style>
-  <Style Selector="Panel.status-badge > local|UnitStatusBadgeChrome.status-chrome">
-    <Setter Property="BackgroundColor" Value="{x:Static local:Theme+UnitStatus.BackgroundColor}" />
-    <Setter Property="OuterShadow" Value="{StaticResource UnitStatusOuterShadowBrush}" />
-    <Setter Property="InnerShadow" Value="{StaticResource UnitStatusInnerShadowBrush}" />
-    <Setter Property="InnerShadowDepth" Value="3" />
-    <Setter Property="StrokeThickness" Value="1.5" />
-  </Style>
-  <Style Selector="Panel.status-badge > local|UnitStatusIconVisual.status-icon">
-    <Setter Property="Width" Value="14" />
-    <Setter Property="Height" Value="14" />
-    <Setter Property="HorizontalAlignment" Value="Center" />
-    <Setter Property="VerticalAlignment" Value="Center" />
-    <Setter Property="Outline" Value="{StaticResource UnitStatusIconOutlineBrush}" />
-    <Setter Property="OutlineThickness" Value="0.5" />
-    <Setter Property="Gloss" Value="{StaticResource UnitStatusIconGlossGradientBrush}" />
-    <Setter Property="EdgeLight" Value="{StaticResource UnitStatusIconEdgeLightBrush}" />
-    <Setter Property="InnerShadow" Value="{StaticResource UnitStatusIconInnerShadowBrush}" />
-    <Setter Property="Shadow" Value="{StaticResource UnitStatusIconShadowBrush}" />
-    <Setter Property="EdgeThickness" Value="0.6" />
-  </Style>
   <Style Selector="Panel.status-badge > Border.status-counter">
     <Setter Property="Height" Value="10" />
     <Setter Property="MinWidth" Value="10" />
@@ -172,17 +149,18 @@
     <Setter Property="FontWeight" Value="Bold" />
   </Style>
 
-  <Style Selector=".status-large Panel.status-badge">
+  <Style Selector=".status-large Panel.status-badge, .status-large local|IconBadge">
     <Setter Property="Width" Value="30" />
     <Setter Property="Height" Value="30" />
   </Style>
-  <Style Selector=".status-large Panel.status-badge > local|UnitStatusBadgeChrome.status-chrome">
+  <Style Selector=".status-large local|IconBadge">
+    <Setter Property="IconSize" Value="21" />
+  </Style>
+  <Style Selector=".status-large local|IconBadge /template/ local|BadgeChrome">
     <Setter Property="InnerShadowDepth" Value="4" />
     <Setter Property="StrokeThickness" Value="2" />
   </Style>
-  <Style Selector=".status-large Panel.status-badge > local|UnitStatusIconVisual.status-icon">
-    <Setter Property="Width" Value="21" />
-    <Setter Property="Height" Value="21" />
+  <Style Selector=".status-large local|IconBadge /template/ local|BadgeIconVisual">
     <Setter Property="OutlineThickness" Value="1" />
     <Setter Property="EdgeThickness" Value="1.25" />
   </Style>
