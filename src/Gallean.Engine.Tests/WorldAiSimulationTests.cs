@@ -291,6 +291,11 @@ public sealed class WorldAiSimulationTests
                     continue;
                 }
 
+                if (trace.Battle.Estimate.IsWinner)
+                {
+                    continue;
+                }
+
                 AddIssue(issues, new SimulationIssue(
                     SimulationSeverity.Critical,
                     "Lost attack",
@@ -719,8 +724,10 @@ public sealed class WorldAiSimulationTests
         SimulationAnalyzer analyzer = new(MediumCheckOptions);
         List<SimulationIssue> issues = [];
 
+        WorldAiEstimator.BattleEstimate estimate = new(new BattleOutcome(BattleSide.Defender), 4, 0, 335, 0, 215, 120, 0, 0, 0, false);
+
         issues.AddRange(analyzer.AnalyzeTurn("Synthetic", 1, state, new WorldTurnInfo(1, playerId),
-            [BuildBattleTrace(new WorldAiMoveStackCommand(stackId, new WorldPosition(1, 0), AvoidBattles: false), new TestWorldAiRunner.BattleTrace(stackId, LeaderDefinition(), new BattleOutcome(BattleSide.Defender)))]));
+            [BuildBattleTrace(new WorldAiMoveStackCommand(stackId, new WorldPosition(1, 0), AvoidBattles: false), new TestWorldAiRunner.BattleTrace(stackId, LeaderDefinition(), new BattleOutcome(BattleSide.Defender), estimate))]));
 
         Assert.That(GetIssues(new SimulationResult(issues)), Is.EqualTo([
             new SimulationIssue(
@@ -748,9 +755,11 @@ public sealed class WorldAiSimulationTests
             new WorldAiMoveStackCommand(stackId, new WorldPosition(1, 0), AvoidBattles: false),
             new WorldAiMemory(new WorldAiTurnMemory(1, playerId)));
 
+        WorldAiEstimator.BattleEstimate estimate = new(new BattleOutcome(BattleSide.Defender), 4, 0, 335, 0, 215, 120, 0, 0, 0, false);
+
         IReadOnlyList<TestWorldAiRunner.Trace> traces =
         [
-            new(plan, new TestWorldAiRunner.BattleTrace(stackId, LeaderDefinition(), new BattleOutcome(BattleSide.Defender)), new WorldStackOrder.AttackStack(new WorldStackId("Target")))
+            new(plan, new TestWorldAiRunner.BattleTrace(stackId, LeaderDefinition(), new BattleOutcome(BattleSide.Defender), estimate), new WorldStackOrder.AttackStack(new WorldStackId("Target")))
         ];
 
         IEnumerable<SimulationIssue> issues = analyzer.AnalyzeTurn("Synthetic", 1, state, new WorldTurnInfo(1, playerId), traces);
@@ -772,9 +781,11 @@ public sealed class WorldAiSimulationTests
             new WorldAiMoveStackCommand(stackId, new WorldPosition(1, 0), AvoidBattles: false),
             new WorldAiMemory(new WorldAiTurnMemory(1, playerId)));
 
+        WorldAiEstimator.BattleEstimate estimate = new(new BattleOutcome(BattleSide.Defender), 4, 0, 335, 0, 215, 120, 0, 0, 0, false);
+
         IReadOnlyList<TestWorldAiRunner.Trace> traces =
         [
-            new(plan, new TestWorldAiRunner.BattleTrace(stackId, LeaderDefinition(), new BattleOutcome(BattleSide.Defender)), WorldStackOrder.Guard.Instance)
+            new(plan, new TestWorldAiRunner.BattleTrace(stackId, LeaderDefinition(), new BattleOutcome(BattleSide.Defender), estimate), WorldStackOrder.Guard.Instance)
         ];
 
         IEnumerable<SimulationIssue> issues = analyzer.AnalyzeTurn("Synthetic", 1, state, new WorldTurnInfo(1, playerId), traces);
@@ -801,14 +812,34 @@ public sealed class WorldAiSimulationTests
             Category = UnitCategory.Summon
         };
 
+        WorldAiEstimator.BattleEstimate estimate = new(new BattleOutcome(BattleSide.Defender), 4, 0, 335, 0, 215, 120, 0, 0, 0, false);
+
         IReadOnlyList<TestWorldAiRunner.Trace> traces =
         [
-            new(plan, new TestWorldAiRunner.BattleTrace(stackId, summonDefinition, new BattleOutcome(BattleSide.Defender)), null)
+            new(plan, new TestWorldAiRunner.BattleTrace(stackId, summonDefinition, new BattleOutcome(BattleSide.Defender), estimate), null)
         ];
 
         IEnumerable<SimulationIssue> issues = analyzer.AnalyzeTurn("Synthetic", 1, state, new WorldTurnInfo(1, playerId), traces);
 
         Assert.That(GetIssues(new SimulationResult([.. issues])), Is.Empty);
+    }
+
+    [Test]
+    public void EstimatedLostAttackAnalyzerTest()
+    {
+        WorldPlayerId playerId = new(1);
+        WorldStackId stackId = new("Stack1");
+        WorldStack stack = TestHelpers.SimpleStack(stackId, playerId, new WorldPosition(0, 0), UnitGrid<WorldUnit>.Empty, movementPoints: 6);
+        WorldState state = BuildAnalyzerState(playerId, WorldResourceSet.Empty, stack);
+        SimulationAnalyzer analyzer = new(MediumCheckOptions);
+        List<SimulationIssue> issues = [];
+
+        WorldAiEstimator.BattleEstimate estimate = new(new BattleOutcome(BattleSide.Attacker), 4, 3, 335, 181, 215, 0, 0, 0, 132, true);
+
+        issues.AddRange(analyzer.AnalyzeTurn("Synthetic", 1, state, new WorldTurnInfo(1, playerId),
+            [BuildBattleTrace(new WorldAiMoveStackCommand(stackId, new WorldPosition(1, 0), AvoidBattles: false), new TestWorldAiRunner.BattleTrace(stackId, LeaderDefinition(), new BattleOutcome(BattleSide.Defender), estimate))]));
+
+        Assert.That(GetIssues(new SimulationResult(issues)), Is.Empty);
     }
 
     [Test]
@@ -821,8 +852,10 @@ public sealed class WorldAiSimulationTests
         SimulationAnalyzer analyzer = new(MediumCheckOptions);
         List<SimulationIssue> issues = [];
 
+        WorldAiEstimator.BattleEstimate estimate = new(new BattleOutcome(BattleSide.Defender), 4, 0, 335, 0, 215, 120, 0, 0, 0, false);
+
         issues.AddRange(analyzer.AnalyzeTurn("Synthetic", 1, state, new WorldTurnInfo(1, playerId),
-            [BuildBattleTrace(new WorldAiMoveStackCommand(stackId, new WorldPosition(1, 0), AvoidBattles: false), new TestWorldAiRunner.BattleTrace(new WorldStackId("Ambusher"), LeaderDefinition(), new BattleOutcome(BattleSide.Defender)))]));
+            [BuildBattleTrace(new WorldAiMoveStackCommand(stackId, new WorldPosition(1, 0), AvoidBattles: false), new TestWorldAiRunner.BattleTrace(new WorldStackId("Ambusher"), LeaderDefinition(), new BattleOutcome(BattleSide.Defender), estimate))]));
 
         Assert.That(GetIssues(new SimulationResult(issues)), Is.Empty);
     }

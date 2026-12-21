@@ -385,4 +385,38 @@ public sealed class BattleEngineUnitUpgradeTests
             Modifiers = [UnitModifier.Native(knightModifier.Id), UnitModifier.Permanent(potionModifier.Id)]
         }));
     }
+
+    [Test]
+    public void DeadUnitTest()
+    {
+        UnitDefinition squireDefinition = Fighter("squire", maxHitpoints: 10, initiative: 50, damage: 10, experienceNextLevel: 10, experienceKilled: 0);
+        UnitDefinition knightDefinition = Fighter("knight", maxHitpoints: 20, initiative: 60, damage: 15, experienceNextLevel: 10, experienceKilled: 0);
+        UnitDefinition enemyDefinition = Fighter("enemy", maxHitpoints: 100, initiative: 60, damage: 10, experienceNextLevel: 10, experienceKilled: 5);
+
+        BattleUnit squire = new(new BattleUnitId(0), null, squireDefinition.Id, BattleSide.Attacker, 10, 7, 5, 1, [], [], null, [], null, false);
+        BattleUnit enemy = TestHelpers.SimpleBattleUnit(new BattleUnitId(1), null, enemyDefinition.Id, BattleSide.Defender, hitpoints: 100);
+
+        BattleEngine engine = new TestBattleEngineBuilder()
+            .WithDefinition(squireDefinition)
+            .WithDefinition(knightDefinition)
+            .WithDefinition(enemyDefinition)
+            .WithUpgradeResolver(new TestBattleUnitUpgradeResolver().WithUpgrade(squireDefinition.Id, new BattleUnitUpgrade(knightDefinition.Id, 1, 20, 20)))
+            .WithAttacker(squire, GridPosition.FrontBottom)
+            .WithDefender(enemy, GridPosition.FrontBottom)
+            .Build();
+
+        engine.CheckCommand(new BattleAttackCommand(enemy.Id, new BattleAttackUnitTarget(squire.Id)), [
+            new BattleUnitAttackEvent(enemy.Id, new BattleAttackUnitTarget(squire.Id), [new UnitAttackDefinitionId("enemy")]),
+            new BattleUnitAttackedEvent(enemy.Id, squire.Id, new UnitAttackDefinitionId("enemy")),
+            new BattleUnitAttackHitEvent(enemy.Id, squire.Id, new UnitAttackDefinitionId("enemy"), 10),
+            new BattleUnitDiedEvent(squire.Id),
+            new BattleUnitTurnEndingEvent(enemy.Id),
+            new BattleRoundEndedEvent(),
+            new BattleEndedEvent(BattleSide.Defender),
+            new BattleUnitExperienceGainedEvent(squire.Id, 0),
+            new BattleUnitExperienceGainedEvent(enemy.Id, 1)
+        ]);
+
+        Assert.That(engine.State.GetUnit(squire.Id), Is.EqualTo(squire with { Hitpoints = 0, ExperienceGained = 0 }));
+    }
 }

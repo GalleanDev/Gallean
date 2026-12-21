@@ -268,7 +268,7 @@ internal sealed partial class WorldAiEstimator(IEngineContext context)
             }
             else
             {
-                experienceLost += unit.Experience + unit.ExperienceGained;
+                experienceLost += unit.Experience;
             }
         }
 

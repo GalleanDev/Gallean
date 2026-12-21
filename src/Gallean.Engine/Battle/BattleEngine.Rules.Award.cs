@@ -31,6 +31,10 @@ internal partial class BattleEngine
 
                     yield return CreateExperienceGainedEvent(state, unit, unitExperience, experience);
                 }
+                else if (unit.ExperienceGained > 0)
+                {
+                    yield return new BattleUnitExperienceGainedEvent(unit.Id, 0);
+                }
             }
         }
 
