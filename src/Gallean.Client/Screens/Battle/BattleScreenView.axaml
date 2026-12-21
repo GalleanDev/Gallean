@@ -246,6 +246,18 @@
             <Path Grid.Column="2" />
             <Image Grid.Column="2" />
           </Grid>
+          <Canvas Classes="slots" RenderOptions.BitmapInterpolationMode="HighQuality">
+            <Border Classes="backdrop" />
+            <Panel Classes="iron-socket-row">
+              <LayoutTransformControl>
+                <DockPanel>
+                  <Image DockPanel.Dock="Top" Source="avares://Gallean.Client/Theme/Assets/IronSocketColumnTop.webp" />
+                  <Image DockPanel.Dock="Bottom" Source="avares://Gallean.Client/Theme/Assets/IronSocketColumnBottom.webp" />
+                  <Border />
+                </DockPanel>
+              </LayoutTransformControl>
+            </Panel>
+          </Canvas>
           <ContentControl Classes="focus-group"
                           Content="{Binding}"
                           ContentTemplate="{StaticResource ActionButtonsTemplate}"
@@ -298,6 +310,18 @@
             <Path Grid.Column="2" />
             <Image Grid.Column="2" />
           </Grid>
+          <Canvas Classes="slots" RenderOptions.BitmapInterpolationMode="HighQuality">
+            <Border Classes="backdrop" />
+            <Panel Classes="iron-socket-row">
+              <LayoutTransformControl>
+                <DockPanel>
+                  <Image DockPanel.Dock="Top" Source="avares://Gallean.Client/Theme/Assets/IronSocketColumnTop.webp" />
+                  <Image DockPanel.Dock="Bottom" Source="avares://Gallean.Client/Theme/Assets/IronSocketColumnBottom.webp" />
+                  <Border />
+                </DockPanel>
+              </LayoutTransformControl>
+            </Panel>
+          </Canvas>
           <ContentControl Classes="focus-group"
                           Content="{Binding}"
                           ContentTemplate="{StaticResource ActionButtonsTemplate}"

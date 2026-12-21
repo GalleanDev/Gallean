@@ -151,9 +151,8 @@
     <Setter Property="ToolTip.ShowOnDisabled" Value="True" />
   </Style>
   <Style Selector="Button.battle-slot">
-    <Setter Property="Width" Value="51" />
-    <Setter Property="Height" Value="51" />
-    <Setter Property="Margin" Value="-1.15" />
+    <Setter Property="Width" Value="56.19" />
+    <Setter Property="Height" Value="56.19" />
   </Style>
   <Style Selector="Button.battle-plate">
     <Setter Property="Width" Value="54.44" />
