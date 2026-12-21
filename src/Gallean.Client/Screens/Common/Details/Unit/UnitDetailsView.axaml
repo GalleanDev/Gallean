@@ -28,6 +28,7 @@
     </Style>
     <Style Selector=":is(TextBlock).primary-stat-change">
       <Setter Property="Foreground" Value="{StaticResource ParchmentIncreaseBrush}" />
+      <Setter Property="FontWeight" Value="Bold" />
     </Style>
     <Style Selector=":is(TextBlock).primary-stat-change.decrease">
       <Setter Property="Foreground" Value="{StaticResource ParchmentDecreaseBrush}" />
@@ -113,9 +114,14 @@
     </Style>
     <Style Selector="local|UnitAttackLabel Run.detail.increase">
       <Setter Property="Foreground" Value="{StaticResource ParchmentIncreaseBrush}" />
+      <Setter Property="FontWeight" Value="Bold" />
     </Style>
     <Style Selector="local|UnitAttackLabel Run.detail.decrease">
       <Setter Property="Foreground" Value="{StaticResource ParchmentDecreaseBrush}" />
+      <Setter Property="FontWeight" Value="Bold" />
+    </Style>
+    <Style Selector="Border.stat-row StackPanel.stat-value > TextBlock.change">
+      <Setter Property="FontWeight" Value="Bold" />
     </Style>
     <Style Selector="local|UnitAttackLabel local|IconVisual">
       <Setter Property="Width" Value="13" />
