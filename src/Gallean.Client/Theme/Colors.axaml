@@ -211,6 +211,109 @@
   <SolidColorBrush x:Key="ParchmentSealShadowBrush" Color="{x:Static local:Theme+Parchment+Seal.ShadowColor}" />
   <SolidColorBrush x:Key="ParchmentScenarioTextCharacterBrush" Color="{x:Static local:Theme+Parchment+ScenarioText.CharacterColor}" />
   <SolidColorBrush x:Key="ParchmentScenarioTextObjectBrush" Color="{x:Static local:Theme+Parchment+ScenarioText.ObjectColor}" />
+  <SolidColorBrush x:Key="ParchmentPillOuterShadowBrush" Color="{x:Static local:Theme+Parchment+Pill.OuterShadowColor}" />
+  <SolidColorBrush x:Key="ParchmentPillInnerShadowBrush" Color="{x:Static local:Theme+Parchment+Pill.InnerShadowColor}" />
+  <SolidColorBrush x:Key="ParchmentPillFocusGlowBrush" Color="{x:Static local:Theme+Parchment+Pill.FocusGlowColor}" />
+  <SolidColorBrush x:Key="ParchmentPillHoverTextBrush" Color="{x:Static local:Theme+Parchment+Pill.HoverTextColor}" />
+  <SolidColorBrush x:Key="ParchmentPillDisabledTextBrush" Color="{x:Static local:Theme+Parchment+Pill.DisabledTextColor}" />
+  <SolidColorBrush x:Key="ParchmentPillDisabledBorderBrush" Color="{x:Static local:Theme+Parchment+Pill.DisabledBorderColor}" />
+  <SolidColorBrush x:Key="ParchmentPillDisabledStitchBrush" Color="{x:Static local:Theme+Parchment+Pill.DisabledStitchColor}" />
+  <SolidColorBrush x:Key="ParchmentPillFaceTopBrush" Color="{x:Static local:Theme+Parchment+Pill.FaceTopColor}" />
+  <SolidColorBrush x:Key="ParchmentPillFaceMiddleBrush" Color="{x:Static local:Theme+Parchment+Pill.FaceMiddleColor}" />
+  <SolidColorBrush x:Key="ParchmentPillFaceBottomBrush" Color="{x:Static local:Theme+Parchment+Pill.FaceBottomColor}" />
+  <SolidColorBrush x:Key="ParchmentPillHoverFaceTopBrush" Color="{x:Static local:Theme+Parchment+Pill.HoverFaceTopColor}" />
+  <SolidColorBrush x:Key="ParchmentPillHoverFaceMiddleBrush" Color="{x:Static local:Theme+Parchment+Pill.HoverFaceMiddleColor}" />
+  <SolidColorBrush x:Key="ParchmentPillHoverFaceBottomBrush" Color="{x:Static local:Theme+Parchment+Pill.HoverFaceBottomColor}" />
+  <SolidColorBrush x:Key="ParchmentPillDisabledFaceTopBrush" Color="{x:Static local:Theme+Parchment+Pill.DisabledFaceTopColor}" />
+  <SolidColorBrush x:Key="ParchmentPillDisabledFaceMiddleBrush" Color="{x:Static local:Theme+Parchment+Pill.DisabledFaceMiddleColor}" />
+  <SolidColorBrush x:Key="ParchmentPillDisabledFaceBottomBrush" Color="{x:Static local:Theme+Parchment+Pill.DisabledFaceBottomColor}" />
+  <SolidColorBrush x:Key="ParchmentPillPrimaryFaceTopBrush" Color="{x:Static local:Theme+Parchment+Pill.PrimaryFaceTopColor}" />
+  <SolidColorBrush x:Key="ParchmentPillPrimaryFaceMiddleBrush" Color="{x:Static local:Theme+Parchment+Pill.PrimaryFaceMiddleColor}" />
+  <SolidColorBrush x:Key="ParchmentPillPrimaryFaceBottomBrush" Color="{x:Static local:Theme+Parchment+Pill.PrimaryFaceBottomColor}" />
+  <SolidColorBrush x:Key="ParchmentPillPrimaryHoverFaceTopBrush" Color="{x:Static local:Theme+Parchment+Pill.PrimaryHoverFaceTopColor}" />
+  <SolidColorBrush x:Key="ParchmentPillPrimaryHoverFaceMiddleBrush" Color="{x:Static local:Theme+Parchment+Pill.PrimaryHoverFaceMiddleColor}" />
+  <SolidColorBrush x:Key="ParchmentPillPrimaryHoverFaceBottomBrush" Color="{x:Static local:Theme+Parchment+Pill.PrimaryHoverFaceBottomColor}" />
+  <SolidColorBrush x:Key="ParchmentPillPrimaryDisabledFaceTopBrush" Color="{x:Static local:Theme+Parchment+Pill.PrimaryDisabledFaceTopColor}" />
+  <SolidColorBrush x:Key="ParchmentPillPrimaryDisabledFaceMiddleBrush" Color="{x:Static local:Theme+Parchment+Pill.PrimaryDisabledFaceMiddleColor}" />
+  <SolidColorBrush x:Key="ParchmentPillPrimaryDisabledFaceBottomBrush" Color="{x:Static local:Theme+Parchment+Pill.PrimaryDisabledFaceBottomColor}" />
+  <SolidColorBrush x:Key="ParchmentPillDangerFaceTopBrush" Color="{x:Static local:Theme+Parchment+Pill.DangerFaceTopColor}" />
+  <SolidColorBrush x:Key="ParchmentPillDangerFaceMiddleBrush" Color="{x:Static local:Theme+Parchment+Pill.DangerFaceMiddleColor}" />
+  <SolidColorBrush x:Key="ParchmentPillDangerFaceBottomBrush" Color="{x:Static local:Theme+Parchment+Pill.DangerFaceBottomColor}" />
+  <SolidColorBrush x:Key="ParchmentPillDangerHoverFaceTopBrush" Color="{x:Static local:Theme+Parchment+Pill.DangerHoverFaceTopColor}" />
+  <SolidColorBrush x:Key="ParchmentPillDangerHoverFaceMiddleBrush" Color="{x:Static local:Theme+Parchment+Pill.DangerHoverFaceMiddleColor}" />
+  <SolidColorBrush x:Key="ParchmentPillDangerHoverFaceBottomBrush" Color="{x:Static local:Theme+Parchment+Pill.DangerHoverFaceBottomColor}" />
+  <SolidColorBrush x:Key="ParchmentPillDangerDisabledFaceTopBrush" Color="{x:Static local:Theme+Parchment+Pill.DangerDisabledFaceTopColor}" />
+  <SolidColorBrush x:Key="ParchmentPillDangerDisabledFaceMiddleBrush" Color="{x:Static local:Theme+Parchment+Pill.DangerDisabledFaceMiddleColor}" />
+  <SolidColorBrush x:Key="ParchmentPillDangerDisabledFaceBottomBrush" Color="{x:Static local:Theme+Parchment+Pill.DangerDisabledFaceBottomColor}" />
+  <SolidColorBrush x:Key="ParchmentPillSuccessFaceTopBrush" Color="{x:Static local:Theme+Parchment+Pill.SuccessFaceTopColor}" />
+  <SolidColorBrush x:Key="ParchmentPillSuccessFaceMiddleBrush" Color="{x:Static local:Theme+Parchment+Pill.SuccessFaceMiddleColor}" />
+  <SolidColorBrush x:Key="ParchmentPillSuccessFaceBottomBrush" Color="{x:Static local:Theme+Parchment+Pill.SuccessFaceBottomColor}" />
+  <SolidColorBrush x:Key="ParchmentPillSuccessHoverFaceTopBrush" Color="{x:Static local:Theme+Parchment+Pill.SuccessHoverFaceTopColor}" />
+  <SolidColorBrush x:Key="ParchmentPillSuccessHoverFaceMiddleBrush" Color="{x:Static local:Theme+Parchment+Pill.SuccessHoverFaceMiddleColor}" />
+  <SolidColorBrush x:Key="ParchmentPillSuccessHoverFaceBottomBrush" Color="{x:Static local:Theme+Parchment+Pill.SuccessHoverFaceBottomColor}" />
+  <SolidColorBrush x:Key="ParchmentPillSuccessDisabledFaceTopBrush" Color="{x:Static local:Theme+Parchment+Pill.SuccessDisabledFaceTopColor}" />
+  <SolidColorBrush x:Key="ParchmentPillSuccessDisabledFaceMiddleBrush" Color="{x:Static local:Theme+Parchment+Pill.SuccessDisabledFaceMiddleColor}" />
+  <SolidColorBrush x:Key="ParchmentPillSuccessDisabledFaceBottomBrush" Color="{x:Static local:Theme+Parchment+Pill.SuccessDisabledFaceBottomColor}" />
+  <LinearGradientBrush x:Key="ParchmentPillFaceGradientBrush" StartPoint="50%,0%" EndPoint="50%,100%">
+    <GradientStop Offset="0" Color="{x:Static local:Theme+Parchment+Pill.FaceTopColor}" />
+    <GradientStop Offset="0.5" Color="{x:Static local:Theme+Parchment+Pill.FaceMiddleColor}" />
+    <GradientStop Offset="1" Color="{x:Static local:Theme+Parchment+Pill.FaceBottomColor}" />
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="ParchmentPillHoverFaceGradientBrush" StartPoint="50%,0%" EndPoint="50%,100%">
+    <GradientStop Offset="0" Color="{x:Static local:Theme+Parchment+Pill.HoverFaceTopColor}" />
+    <GradientStop Offset="0.5" Color="{x:Static local:Theme+Parchment+Pill.HoverFaceMiddleColor}" />
+    <GradientStop Offset="1" Color="{x:Static local:Theme+Parchment+Pill.HoverFaceBottomColor}" />
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="ParchmentPillDisabledFaceGradientBrush" StartPoint="50%,0%" EndPoint="50%,100%">
+    <GradientStop Offset="0" Color="{x:Static local:Theme+Parchment+Pill.DisabledFaceTopColor}" />
+    <GradientStop Offset="0.5" Color="{x:Static local:Theme+Parchment+Pill.DisabledFaceMiddleColor}" />
+    <GradientStop Offset="1" Color="{x:Static local:Theme+Parchment+Pill.DisabledFaceBottomColor}" />
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="ParchmentPillPrimaryFaceGradientBrush" StartPoint="50%,0%" EndPoint="50%,100%">
+    <GradientStop Offset="0" Color="{x:Static local:Theme+Parchment+Pill.PrimaryFaceTopColor}" />
+    <GradientStop Offset="0.5" Color="{x:Static local:Theme+Parchment+Pill.PrimaryFaceMiddleColor}" />
+    <GradientStop Offset="1" Color="{x:Static local:Theme+Parchment+Pill.PrimaryFaceBottomColor}" />
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="ParchmentPillPrimaryHoverFaceGradientBrush" StartPoint="50%,0%" EndPoint="50%,100%">
+    <GradientStop Offset="0" Color="{x:Static local:Theme+Parchment+Pill.PrimaryHoverFaceTopColor}" />
+    <GradientStop Offset="0.5" Color="{x:Static local:Theme+Parchment+Pill.PrimaryHoverFaceMiddleColor}" />
+    <GradientStop Offset="1" Color="{x:Static local:Theme+Parchment+Pill.PrimaryHoverFaceBottomColor}" />
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="ParchmentPillPrimaryDisabledFaceGradientBrush" StartPoint="50%,0%" EndPoint="50%,100%">
+    <GradientStop Offset="0" Color="{x:Static local:Theme+Parchment+Pill.PrimaryDisabledFaceTopColor}" />
+    <GradientStop Offset="0.5" Color="{x:Static local:Theme+Parchment+Pill.PrimaryDisabledFaceMiddleColor}" />
+    <GradientStop Offset="1" Color="{x:Static local:Theme+Parchment+Pill.PrimaryDisabledFaceBottomColor}" />
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="ParchmentPillDangerFaceGradientBrush" StartPoint="50%,0%" EndPoint="50%,100%">
+    <GradientStop Offset="0" Color="{x:Static local:Theme+Parchment+Pill.DangerFaceTopColor}" />
+    <GradientStop Offset="0.5" Color="{x:Static local:Theme+Parchment+Pill.DangerFaceMiddleColor}" />
+    <GradientStop Offset="1" Color="{x:Static local:Theme+Parchment+Pill.DangerFaceBottomColor}" />
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="ParchmentPillDangerHoverFaceGradientBrush" StartPoint="50%,0%" EndPoint="50%,100%">
+    <GradientStop Offset="0" Color="{x:Static local:Theme+Parchment+Pill.DangerHoverFaceTopColor}" />
+    <GradientStop Offset="0.5" Color="{x:Static local:Theme+Parchment+Pill.DangerHoverFaceMiddleColor}" />
+    <GradientStop Offset="1" Color="{x:Static local:Theme+Parchment+Pill.DangerHoverFaceBottomColor}" />
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="ParchmentPillDangerDisabledFaceGradientBrush" StartPoint="50%,0%" EndPoint="50%,100%">
+    <GradientStop Offset="0" Color="{x:Static local:Theme+Parchment+Pill.DangerDisabledFaceTopColor}" />
+    <GradientStop Offset="0.5" Color="{x:Static local:Theme+Parchment+Pill.DangerDisabledFaceMiddleColor}" />
+    <GradientStop Offset="1" Color="{x:Static local:Theme+Parchment+Pill.DangerDisabledFaceBottomColor}" />
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="ParchmentPillSuccessFaceGradientBrush" StartPoint="50%,0%" EndPoint="50%,100%">
+    <GradientStop Offset="0" Color="{x:Static local:Theme+Parchment+Pill.SuccessFaceTopColor}" />
+    <GradientStop Offset="0.5" Color="{x:Static local:Theme+Parchment+Pill.SuccessFaceMiddleColor}" />
+    <GradientStop Offset="1" Color="{x:Static local:Theme+Parchment+Pill.SuccessFaceBottomColor}" />
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="ParchmentPillSuccessHoverFaceGradientBrush" StartPoint="50%,0%" EndPoint="50%,100%">
+    <GradientStop Offset="0" Color="{x:Static local:Theme+Parchment+Pill.SuccessHoverFaceTopColor}" />
+    <GradientStop Offset="0.5" Color="{x:Static local:Theme+Parchment+Pill.SuccessHoverFaceMiddleColor}" />
+    <GradientStop Offset="1" Color="{x:Static local:Theme+Parchment+Pill.SuccessHoverFaceBottomColor}" />
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="ParchmentPillSuccessDisabledFaceGradientBrush" StartPoint="50%,0%" EndPoint="50%,100%">
+    <GradientStop Offset="0" Color="{x:Static local:Theme+Parchment+Pill.SuccessDisabledFaceTopColor}" />
+    <GradientStop Offset="0.5" Color="{x:Static local:Theme+Parchment+Pill.SuccessDisabledFaceMiddleColor}" />
+    <GradientStop Offset="1" Color="{x:Static local:Theme+Parchment+Pill.SuccessDisabledFaceBottomColor}" />
+  </LinearGradientBrush>
 
   <SolidColorBrush x:Key="StatRowStripeBrush" Color="{x:Static local:Theme+StatRow.StripeColor}" />
   <SolidColorBrush x:Key="StatRowIncreaseBrush" Color="{x:Static local:Theme+StatRow.IncreaseColor}" />

@@ -87,6 +87,53 @@ internal static class Theme
             public static Color ShadowColor { get; } = Color.FromArgb(150, 40, 20, 10);
         }
 
+        public static class Pill
+        {
+            public static Color OuterShadowColor { get; } = Color.FromArgb(120, 40, 20, 10);
+            public static Color InnerShadowColor { get; } = Color.FromArgb(120, 14, 7, 3);
+            public static Color FocusGlowColor { get; } = Color.FromArgb(170, 94, 18, 8);
+            public static Color HoverTextColor { get; } = Color.FromRgb(255, 247, 228);
+            public static Color DisabledTextColor { get; } = Color.FromRgb(150, 134, 112);
+            public static Color DisabledBorderColor { get; } = Color.FromRgb(42, 32, 24);
+            public static Color DisabledStitchColor { get; } = Color.FromArgb(130, 150, 134, 112);
+            public static Color FaceTopColor { get; } = Color.FromRgb(80, 49, 27);
+            public static Color FaceMiddleColor { get; } = Color.FromRgb(65, 39, 21);
+            public static Color FaceBottomColor { get; } = Color.FromRgb(46, 27, 14);
+            public static Color HoverFaceTopColor { get; } = Color.FromRgb(102, 64, 35);
+            public static Color HoverFaceMiddleColor { get; } = Color.FromRgb(84, 52, 28);
+            public static Color HoverFaceBottomColor { get; } = Color.FromRgb(60, 36, 19);
+            public static Color DisabledFaceTopColor { get; } = Color.FromRgb(64, 53, 44);
+            public static Color DisabledFaceMiddleColor { get; } = Color.FromRgb(55, 45, 37);
+            public static Color DisabledFaceBottomColor { get; } = Color.FromRgb(44, 36, 29);
+            public static Color PrimaryFaceTopColor { get; } = Color.FromRgb(33, 52, 88);
+            public static Color PrimaryFaceMiddleColor { get; } = Color.FromRgb(25, 41, 72);
+            public static Color PrimaryFaceBottomColor { get; } = Color.FromRgb(16, 28, 52);
+            public static Color PrimaryHoverFaceTopColor { get; } = Color.FromRgb(44, 68, 110);
+            public static Color PrimaryHoverFaceMiddleColor { get; } = Color.FromRgb(34, 54, 92);
+            public static Color PrimaryHoverFaceBottomColor { get; } = Color.FromRgb(22, 38, 68);
+            public static Color PrimaryDisabledFaceTopColor { get; } = Color.FromRgb(50, 55, 66);
+            public static Color PrimaryDisabledFaceMiddleColor { get; } = Color.FromRgb(42, 47, 57);
+            public static Color PrimaryDisabledFaceBottomColor { get; } = Color.FromRgb(33, 37, 46);
+            public static Color DangerFaceTopColor { get; } = Color.FromRgb(116, 31, 20);
+            public static Color DangerFaceMiddleColor { get; } = Color.FromRgb(96, 23, 14);
+            public static Color DangerFaceBottomColor { get; } = Color.FromRgb(68, 14, 9);
+            public static Color DangerHoverFaceTopColor { get; } = Color.FromRgb(142, 42, 28);
+            public static Color DangerHoverFaceMiddleColor { get; } = Color.FromRgb(120, 31, 20);
+            public static Color DangerHoverFaceBottomColor { get; } = Color.FromRgb(88, 20, 13);
+            public static Color DangerDisabledFaceTopColor { get; } = Color.FromRgb(74, 49, 43);
+            public static Color DangerDisabledFaceMiddleColor { get; } = Color.FromRgb(64, 41, 36);
+            public static Color DangerDisabledFaceBottomColor { get; } = Color.FromRgb(51, 32, 28);
+            public static Color SuccessFaceTopColor { get; } = Color.FromRgb(42, 74, 29);
+            public static Color SuccessFaceMiddleColor { get; } = Color.FromRgb(32, 59, 22);
+            public static Color SuccessFaceBottomColor { get; } = Color.FromRgb(21, 41, 14);
+            public static Color SuccessHoverFaceTopColor { get; } = Color.FromRgb(55, 94, 39);
+            public static Color SuccessHoverFaceMiddleColor { get; } = Color.FromRgb(43, 77, 30);
+            public static Color SuccessHoverFaceBottomColor { get; } = Color.FromRgb(29, 55, 20);
+            public static Color SuccessDisabledFaceTopColor { get; } = Color.FromRgb(51, 60, 44);
+            public static Color SuccessDisabledFaceMiddleColor { get; } = Color.FromRgb(43, 51, 37);
+            public static Color SuccessDisabledFaceBottomColor { get; } = Color.FromRgb(34, 41, 29);
+        }
+
         private static Color LeatherShadowColor { get; } = Color.FromArgb(128, 18, 10, 6);
         private static Color LeatherBevelLightColor { get; } = Color.FromArgb(70, 236, 190, 140);
         private static Color LeatherBevelShadowColor { get; } = Color.FromArgb(150, 12, 6, 3);

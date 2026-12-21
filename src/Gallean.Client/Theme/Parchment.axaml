@@ -62,6 +62,76 @@
       <Setter Property="Foreground" Value="{StaticResource ParchmentPrimaryStatBrush}" />
     </Style>
 
+    <Style Selector="^ Button.pill">
+      <Setter Property="Foreground" Value="{StaticResource ParchmentLeatherTextBrush}" />
+    </Style>
+    <Style Selector="^ Button.pill /template/ local|PlateChrome#PlateChrome">
+      <Setter Property="Fill" Value="{StaticResource ParchmentPillFaceGradientBrush}" />
+      <Setter Property="Stroke" Value="{StaticResource ParchmentLeatherBorderBrush}" />
+      <Setter Property="Trim" Value="Transparent" />
+      <Setter Property="OuterShadow" Value="{StaticResource ParchmentPillOuterShadowBrush}" />
+      <Setter Property="InnerShadow" Value="{StaticResource ParchmentPillInnerShadowBrush}" />
+      <Setter Property="Bevel" Value="{x:Null}" />
+      <Setter Property="Outline" Value="{x:Null}" />
+      <Setter Property="Stitch" Value="{StaticResource ParchmentLeatherOutlineBrush}" />
+      <Setter Property="Texture" Value="{StaticResource PlateTextureBrush}" />
+    </Style>
+    <Style Selector="^ Button.pill:pointerover">
+      <Setter Property="Foreground" Value="{StaticResource ParchmentPillHoverTextBrush}" />
+    </Style>
+    <Style Selector="^ Button.pill:pointerover /template/ local|PlateChrome#PlateChrome">
+      <Setter Property="Fill" Value="{StaticResource ParchmentPillHoverFaceGradientBrush}" />
+    </Style>
+    <Style Selector="^ Button.pill.primary /template/ local|PlateChrome#PlateChrome">
+      <Setter Property="Fill" Value="{StaticResource ParchmentPillPrimaryFaceGradientBrush}" />
+    </Style>
+    <Style Selector="^ Button.pill.primary:pointerover /template/ local|PlateChrome#PlateChrome">
+      <Setter Property="Fill" Value="{StaticResource ParchmentPillPrimaryHoverFaceGradientBrush}" />
+    </Style>
+    <Style Selector="^ Button.pill.danger /template/ local|PlateChrome#PlateChrome">
+      <Setter Property="Fill" Value="{StaticResource ParchmentPillDangerFaceGradientBrush}" />
+    </Style>
+    <Style Selector="^ Button.pill.danger:pointerover /template/ local|PlateChrome#PlateChrome">
+      <Setter Property="Fill" Value="{StaticResource ParchmentPillDangerHoverFaceGradientBrush}" />
+    </Style>
+    <Style Selector="^ Button.pill.success /template/ local|PlateChrome#PlateChrome">
+      <Setter Property="Fill" Value="{StaticResource ParchmentPillSuccessFaceGradientBrush}" />
+    </Style>
+    <Style Selector="^ Button.pill.success:pointerover /template/ local|PlateChrome#PlateChrome">
+      <Setter Property="Fill" Value="{StaticResource ParchmentPillSuccessHoverFaceGradientBrush}" />
+    </Style>
+    <Style Selector="^ Button.pill:focus-visible /template/ local|PlateChrome#PlateChrome">
+      <Setter Property="Glow" Value="{StaticResource ParchmentPillFocusGlowBrush}" />
+    </Style>
+    <Style Selector="^ Button.pill:disabled">
+      <Setter Property="Foreground" Value="{StaticResource ParchmentPillDisabledTextBrush}" />
+    </Style>
+    <Style Selector="^ Button.pill:disabled /template/ local|PlateChrome#PlateChrome">
+      <Setter Property="Fill" Value="{StaticResource ParchmentPillDisabledFaceGradientBrush}" />
+      <Setter Property="Stroke" Value="{StaticResource ParchmentPillDisabledBorderBrush}" />
+      <Setter Property="OuterShadow" Value="{x:Null}" />
+      <Setter Property="InnerShadow" Value="{x:Null}" />
+      <Setter Property="Stitch" Value="{StaticResource ParchmentPillDisabledStitchBrush}" />
+      <Setter Property="Texture" Value="{x:Null}" />
+      <Setter Property="Glow" Value="{x:Null}" />
+    </Style>
+    <Style Selector="^ Button.pill.primary:disabled /template/ local|PlateChrome#PlateChrome">
+      <Setter Property="Fill" Value="{StaticResource ParchmentPillPrimaryDisabledFaceGradientBrush}" />
+    </Style>
+    <Style Selector="^ Button.pill.danger:disabled /template/ local|PlateChrome#PlateChrome">
+      <Setter Property="Fill" Value="{StaticResource ParchmentPillDangerDisabledFaceGradientBrush}" />
+    </Style>
+    <Style Selector="^ Button.pill.success:disabled /template/ local|PlateChrome#PlateChrome">
+      <Setter Property="Fill" Value="{StaticResource ParchmentPillSuccessDisabledFaceGradientBrush}" />
+    </Style>
+
+    <Style Selector="^ StackPanel.pill-group">
+      <Setter Property="Spacing" Value="8" />
+    </Style>
+    <Style Selector="^ Grid.pill-group">
+      <Setter Property="ColumnSpacing" Value="8" />
+    </Style>
+
     <Style Selector="^ ListBox.select-list ListBoxItem Border.row">
       <Setter Property="TextElement.Foreground" Value="{StaticResource ParchmentInkBrush}" />
     </Style>

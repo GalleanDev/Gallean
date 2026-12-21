@@ -14,7 +14,7 @@ internal sealed partial class PlateChrome : Control, ICustomHitTest
 
     private readonly record struct TexturePatch(IBrush Mask, Rect Region);
 
-    private readonly record struct PlateGeometry(Geometry Outline, Geometry Face, TexturePatch[] TexturePatches, Geometry[] Trim, Geometry? Gap);
+    private readonly record struct PlateGeometry(Geometry Outline, Geometry Face, TexturePatch[] TexturePatches, Geometry[] Trim, Geometry? Gap, Geometry? Stitch);
 
     private const double SpikeRatio = 0.3;
     private const double CornerRadius = 6;
@@ -22,6 +22,9 @@ internal sealed partial class PlateChrome : Control, ICustomHitTest
     private const double TickHalfHeight = 0.055;
     private const double PanelTickReach = 4;
     private const double PanelTickHalfHeight = 2.2;
+    private const double StitchInset = 3.5;
+    private const double StitchLength = 2;
+    private const double StitchGap = 3;
     private const double GlowWidth = 6;
     private const double GlowBlur = 4;
     private const double GlowReach = 14;
@@ -42,6 +45,7 @@ internal sealed partial class PlateChrome : Control, ICustomHitTest
             InnerShadowProperty,
             BevelProperty,
             OutlineProperty,
+            StitchProperty,
             InnerShadowDepthProperty,
             GlossProperty,
             FillProperty,
@@ -83,6 +87,9 @@ internal sealed partial class PlateChrome : Control, ICustomHitTest
 
     [GeneratedStyledProperty]
     public partial IBrush? Outline { get; set; }
+
+    [GeneratedStyledProperty]
+    public partial IBrush? Stitch { get; set; }
 
     [GeneratedStyledProperty(DefaultValue = 4.0)]
     public partial double InnerShadowDepth { get; set; }
@@ -193,6 +200,7 @@ internal sealed partial class PlateChrome : Control, ICustomHitTest
             MakeRoundedPlate(faceRect, spike - (thickness * 0.3), CornerRadius * 0.5),
             [new TexturePatch(MakeEndMask(fromLeft: true), leftEnd), new TexturePatch(MakeEndMask(fromLeft: false), rightEnd)],
             [],
+            null,
             null);
     }
 
@@ -203,6 +211,7 @@ internal sealed partial class PlateChrome : Control, ICustomHitTest
             new EllipseGeometry(faceRect),
             [new TexturePatch(MakeEdgeMask(), faceRect)],
             [],
+            null,
             null);
     }
 
@@ -215,6 +224,7 @@ internal sealed partial class PlateChrome : Control, ICustomHitTest
             new RectangleGeometry(faceRect, radius * 0.5, radius * 0.5),
             [new TexturePatch(MakeEdgeMask(), faceRect)],
             [],
+            null,
             null);
     }
 
@@ -242,6 +252,7 @@ internal sealed partial class PlateChrome : Control, ICustomHitTest
             MakeOctagon(faceRect, cut - (thickness * 0.4)),
             [new TexturePatch(MakeEdgeMask(), faceRect)],
             [],
+            null,
             null);
     }
 
@@ -299,7 +310,8 @@ internal sealed partial class PlateChrome : Control, ICustomHitTest
             MakeStadium(faceRect),
             [new TexturePatch(MakeEdgeMask(), faceRect)],
             trim,
-            MakeStadium(faceRect.Deflate(1.5)));
+            MakeStadium(faceRect.Deflate(1.5)),
+            MakeStadium(faceRect.Deflate(StitchInset)));
     }
 
     private static Geometry MakeRhombus(Point center, double reach, double halfHeight)
@@ -333,7 +345,8 @@ internal sealed partial class PlateChrome : Control, ICustomHitTest
             new RectangleGeometry(faceRect, faceRadius, faceRadius),
             [new TexturePatch(MakeEdgeMask(), faceRect)],
             ticks,
-            new RectangleGeometry(faceRect.Deflate(1.5), faceRadius - 1.5, faceRadius - 1.5));
+            new RectangleGeometry(faceRect.Deflate(1.5), faceRadius - 1.5, faceRadius - 1.5),
+            null);
     }
 
     private static Geometry MakeDiagonalTick(Point center, Vector direction, double reach, double halfHeight)
@@ -496,6 +509,13 @@ internal sealed partial class PlateChrome : Control, ICustomHitTest
                     }
                 }
             }
+        }
+
+        IBrush? stitch = Stitch;
+
+        if (stitch is not null && geometry.Stitch is not null)
+        {
+            context.DrawGeometry(null, new Pen(stitch, 1, new DashStyle([StitchLength, StitchGap], 0)), geometry.Stitch);
         }
 
         IBrush? outline = Outline;
