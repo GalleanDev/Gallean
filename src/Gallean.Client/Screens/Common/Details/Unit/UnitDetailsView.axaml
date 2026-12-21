@@ -7,7 +7,8 @@
 
   <UserControl.Resources>
     <DataTemplate x:Key="UnitWardItemTemplate" x:DataType="local:UnitWardItemViewModel">
-      <Grid Classes="ward-item" Classes.active="{Binding IsActive}" ColumnDefinitions="Auto,*">
+      <Grid Classes="ward-item" ColumnDefinitions="Auto,*">
+        <local:ParchmentCircle Grid.Column="0" Grid.ColumnSpan="2" Stroke="{Binding Color, Converter={x:Static local:ColorToParchmentInkBrushConverter.Instance}}" IsVisible="{Binding IsActive}" />
         <Panel Grid.Column="0" Classes="ward-item-icon">
           <local:IconVisual Moniker="{Binding Icon}" Foreground="{Binding Color, Converter={x:Static local:ColorToParchmentInkBrushConverter.Instance}}" IsVisible="{Binding IsActive}" />
           <local:IconVisual Classes="inactive" Moniker="{Binding Icon}" IsVisible="{Binding !IsActive}" />
@@ -71,7 +72,11 @@
       <Setter Property="ClipToBounds" Value="False" />
     </Style>
     <Style Selector="Grid.ward-item">
-      <Setter Property="Margin" Value="0,2,2,2" />
+      <Setter Property="Margin" Value="0,4,2,4" />
+      <Setter Property="HorizontalAlignment" Value="Left" />
+    </Style>
+    <Style Selector="Grid.ward-item > local|ParchmentCircle">
+      <Setter Property="Margin" Value="-6,-4,-6,-4" />
     </Style>
     <Style Selector="Grid.ward-item > Panel.ward-item-icon">
       <Setter Property="Width" Value="14" />
@@ -83,9 +88,6 @@
       <Setter Property="VerticalAlignment" Value="Center" />
       <Setter Property="FontSize" Value="{StaticResource FontSizeXs}" />
       <Setter Property="TextWrapping" Value="Wrap" />
-    </Style>
-    <Style Selector="Grid.ward-item.active > TextBlock">
-      <Setter Property="FontWeight" Value="Bold" />
     </Style>
     <Style Selector="Grid.ward-item local|IconVisual.inactive">
       <Setter Property="Opacity" Value="0.55" />
