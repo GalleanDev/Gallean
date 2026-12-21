@@ -2368,4 +2368,45 @@ public sealed class BattleEngineAiActionTests
             new BattleUnitTurnStartedEvent(new BattleUnitTurn(champion.Id, BattleUnitTurnType.Normal))
         ]);
     }
+
+    [Test]
+    public void KillPriorityTest()
+    {
+        UnitDefinition attackerDefinition = TestHelpers.SimpleUnitDefinition("attacker", maxHitpoints: 100, initiative: 50, damage: 10);
+        UnitDefinition fighterDefinition = TestHelpers.SimpleUnitDefinition("fighter", maxHitpoints: 20, initiative: 40, damage: 1);
+        UnitDefinition healerDefinition = TestHelpers.SimpleUnitDefinition("healer", maxHitpoints: 30, initiative: 30, damage: 0) with
+        {
+            Attack = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("healer"), initiative: 30, damage: 0, accuracy: 100, reach: UnitAttackReach.All) with
+            {
+                Type = UnitAttackType.Heal,
+                Heal = 10
+            }
+        };
+
+        BattleUnit attacker = Unit(0, attackerDefinition.Id, BattleSide.Attacker, hitpoints: 100);
+        BattleUnit fighter = Unit(1, fighterDefinition.Id, BattleSide.Defender, hitpoints: 4) with
+        {
+            StatusEffects = [new BattleFortificationStatusEffect(20), new BattleDefendStatusEffect()]
+        };
+        BattleUnit healer = Unit(2, healerDefinition.Id, BattleSide.Defender, hitpoints: 30);
+
+        BattleEngine engine = new TestBattleEngineBuilder()
+            .WithDefinition(attackerDefinition)
+            .WithDefinition(fighterDefinition)
+            .WithDefinition(healerDefinition)
+            .WithAttacker(attacker, GridPosition.FrontCenter)
+            .WithDefender(fighter, GridPosition.FrontCenter)
+            .WithDefender(healer, GridPosition.BackCenter)
+            .Build();
+
+        engine.CheckCommand(new BattleAiActionCommand(CanUseItems: true), [
+            new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(fighter.Id), [attackerDefinition.Attack.Id]),
+            new BattleUnitAttackedEvent(attacker.Id, fighter.Id, attackerDefinition.Attack.Id),
+            new BattleUnitAttackHitEvent(attacker.Id, fighter.Id, attackerDefinition.Attack.Id, 4),
+            new BattleUnitDiedEvent(fighter.Id),
+            new BattleUnitTurnEndingEvent(attacker.Id),
+            new BattleUnitTurnEndedEvent(attacker.Id),
+            new BattleUnitTurnStartedEvent(new BattleUnitTurn(healer.Id, BattleUnitTurnType.Normal))
+        ]);
+    }
 }

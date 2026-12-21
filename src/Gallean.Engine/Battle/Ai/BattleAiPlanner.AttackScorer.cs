@@ -49,9 +49,9 @@ internal sealed partial class BattleAiPlanner
         {
             return context.Attack.Type switch
             {
-                UnitAttackType.Damage => [Weakness(context, target), Valuable(context, target), Unwarded(context, target), Undefended(target), Permanent(target)],
-                UnitAttackType.DrainLife => [Weakness(context, target), Valuable(context, target), Unwarded(context, target), Undefended(target), Permanent(target)],
-                UnitAttackType.DrainLifeOverflow => [Weakness(context, target), Valuable(context, target), Unwarded(context, target), Undefended(target), Permanent(target)],
+                UnitAttackType.Damage => [Weakness(context, target), Valuable(context, target), Unwarded(context, target), Undefended(context, target), Permanent(target)],
+                UnitAttackType.DrainLife => [Weakness(context, target), Valuable(context, target), Unwarded(context, target), Undefended(context, target), Permanent(target)],
+                UnitAttackType.DrainLifeOverflow => [Weakness(context, target), Valuable(context, target), Unwarded(context, target), Undefended(context, target), Permanent(target)],
                 UnitAttackType.Poison => [Weakness(context, target), Unwarded(context, target), Permanent(target)],
                 UnitAttackType.Frostbite => [Weakness(context, target), Unwarded(context, target), Permanent(target)],
                 UnitAttackType.Blister => [Weakness(context, target), Unwarded(context, target), Permanent(target)],
@@ -94,15 +94,7 @@ internal sealed partial class BattleAiPlanner
 
         private static UtilityScore.Consideration Valuable(Context context, BattleUnit target)
         {
-            UnitAttackStats attackStats = context.EngineContext.UnitStats.GetBattleAttackStats(context.State, context.Unit.Id, context.Attack);
-            UnitWard? ward = BattleUnitWardCalculator.FindBlockingWard(
-                target,
-                context.Attack,
-                attackStats,
-                context.EngineContext.Definitions,
-                context.EngineContext.Globals);
-            int hitpoints = BattleAiStatCalculator.GetEffectiveHitpoints(context.EngineContext, context.State, target);
-            bool isLethal = ward is null && attackStats.Damage >= hitpoints;
+            bool isLethal = IsLethal(context, target);
             UnitAttacks targetAttacks = context.EngineContext.UnitStats.GetBattleUnitAttacks(context.State, target.Id);
             bool isHealer = targetAttacks.HasAnyAttackType(UnitAttackType.Heal, UnitAttackType.Revive);
 
@@ -133,11 +125,26 @@ internal sealed partial class BattleAiPlanner
             }
         }
 
-        private static UtilityScore.Consideration Undefended(BattleUnit target)
+        private static UtilityScore.Consideration Undefended(Context context, BattleUnit target)
         {
             bool isUndefended = !target.HasStatusEffect<BattleDefendStatusEffect>();
+            bool isLethal = IsLethal(context, target);
 
-            return UtilityScore.Flag(isUndefended, MinTargetValue);
+            return UtilityScore.Flag(isUndefended || isLethal, MinTargetValue);
+        }
+
+        private static bool IsLethal(Context context, BattleUnit target)
+        {
+            UnitAttackStats attackStats = context.EngineContext.UnitStats.GetBattleAttackStats(context.State, context.Unit.Id, context.Attack);
+            int hitpoints = BattleAiStatCalculator.GetEffectiveHitpoints(context.EngineContext, context.State, target);
+            UnitWard? ward = BattleUnitWardCalculator.FindBlockingWard(
+                target,
+                context.Attack,
+                attackStats,
+                context.EngineContext.Definitions,
+                context.EngineContext.Globals);
+
+            return ward is null && attackStats.Damage >= hitpoints;
         }
 
         private static UtilityScore.Consideration Permanent(BattleUnit target)
