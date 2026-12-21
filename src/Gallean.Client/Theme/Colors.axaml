@@ -152,6 +152,7 @@
   <SolidColorBrush x:Key="ParchmentDecreaseBrush" Color="{x:Static local:Theme+Parchment.DecreaseColor}" />
   <SolidColorBrush x:Key="ParchmentEffectBrush" Color="{x:Static local:Theme+Parchment.EffectColor}" />
   <SolidColorBrush x:Key="ParchmentWarningBrush" Color="{x:Static local:Theme+Parchment.WarningColor}" />
+  <SolidColorBrush x:Key="ParchmentInfoIconBrush" Color="{x:Static local:Theme+Parchment.InfoIconColor}" />
   <SolidColorBrush x:Key="ParchmentLeatherBorderBrush" Color="{x:Static local:Theme+Parchment.LeatherBorderColor}" />
   <SolidColorBrush x:Key="ParchmentLeatherTextBrush" Color="{x:Static local:Theme+Parchment.LeatherTextColor}" />
   <SolidColorBrush x:Key="ParchmentLeatherOutlineBrush" Color="{x:Static local:Theme+Parchment.LeatherOutlineColor}" />

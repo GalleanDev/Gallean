@@ -53,6 +53,7 @@ internal static class Theme
         public static Color DecreaseColor { get; } = Color.FromRgb(112, 0, 2);
         public static Color EffectColor { get; } = Color.FromRgb(0, 53, 101);
         public static Color WarningColor { get; } = Color.FromRgb(90, 38, 0);
+        public static Color InfoIconColor { get; } = Color.FromRgb(22, 40, 66);
         public static Color LeatherBorderColor { get; } = Color.FromRgb(30, 18, 10);
         public static Color LeatherTextColor { get; } = Color.FromRgb(250, 230, 188);
         public static Color LeatherOutlineColor { get; } = Color.FromRgb(132, 94, 56);

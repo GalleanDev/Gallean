@@ -1936,7 +1936,7 @@
     <Setter Property="HasRod" Value="False" />
   </Style>
   <Style Selector="local|ModalPanel.info /template/ ContentControl#EmblemIcon local|IconVisual">
-    <Setter Property="Foreground" Value="{StaticResource ParchmentEffectBrush}" />
+    <Setter Property="Foreground" Value="{StaticResource ParchmentInfoIconBrush}" />
   </Style>
   <Style Selector="local|ModalPanel.seal /template/ Grid#Emblem">
     <Setter Property="Margin" Value="0,10,0,0" />
