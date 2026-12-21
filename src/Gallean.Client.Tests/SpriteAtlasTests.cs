@@ -73,6 +73,40 @@ public sealed class SpriteAtlasTests
         Assert.That(secondFrame, Is.EqualTo([SKColors.Red, SKColors.Lime]));
     }
 
+    [TestCase(0)]
+    [TestCase(1)]
+    [TestCase(510)]
+    [TestCase(511)]
+    public void DrawRangePreservesCullingAndOrderTest(int gap)
+    {
+        using SKImage red = CreateSprite(SKColors.Red, 4, 4).Image;
+        using SKImage blue = CreateSprite(SKColors.Blue, 4, 4).Image;
+        AtlasTexture.RegionKey redRegion = new(red, 4, 4);
+        AtlasTexture.RegionKey blueRegion = new(blue, 4, 4);
+        SpriteAtlasSource.StaticSprite hidden = new(redRegion, 20, 2, 4);
+        SpriteAtlasSource.Plan plan = SpriteAtlasSource.CreatePlan(
+        [
+            new SpriteAtlasSource.StaticSprite(blueRegion, 0, 2, 4),
+            hidden,
+            new SpriteAtlasSource.StaticSprite(redRegion, 4, 2, 4),
+            .. Enumerable.Repeat(hidden, gap),
+            new SpriteAtlasSource.StaticSprite(blueRegion, 6, 2, 4),
+            hidden,
+            new SpriteAtlasSource.StaticSprite(redRegion, 12, 2, 4)
+        ]);
+        using AtlasTexture texture = AtlasTexture.Build(plan.Regions);
+        SpriteAtlas atlas = SpriteAtlasSource.FromPlan(plan, texture).CreateAtlas();
+        using SKPaint paint = new() { IsAntialias = false };
+        using SKSurface surface = SKSurface.Create(new SKImageInfo(28, 8, SKColorType.Bgra8888, SKAlphaType.Premul));
+        surface.Canvas.Clear(SKColors.Black);
+
+        // Keep the surface wider than the visible area so incorrect culling leaves a mark.
+        atlas.DrawRange(surface.Canvas, paint, new Rect(0, 0, 16, 8), spriteStart: 1, spriteCount: atlas.SpriteCount - 2);
+
+        IReadOnlyList<SKColor> colors = ReadColors(surface, [new(1, 3), new(5, 3), new(7, 3), new(13, 3), new(21, 3)]);
+        Assert.That(colors, Is.EqualTo([SKColors.Black, SKColors.Red, SKColors.Blue, SKColors.Black, SKColors.Black]));
+    }
+
     [Test]
     public void DrawTintedTest()
     {

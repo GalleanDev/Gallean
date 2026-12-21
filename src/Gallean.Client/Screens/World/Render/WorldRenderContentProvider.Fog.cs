@@ -9,13 +9,11 @@ namespace Gallean.Client;
 
 internal sealed partial class WorldRenderContentProvider
 {
+    private const int SamplesPerTile = 4;
+
     private static class Fog
     {
         private const int MapEdgeBand = 8;
-        private const int SamplesPerTile = 4;
-        private const int SearchRadius = 1;
-        private const double ClearRadius = 0.7;
-        private const double FadeDistance = 0.6;
 
         public static FogContent Build(IReadOnlyList<FogTile> fogTiles, WorldMap map)
         {
@@ -121,6 +119,38 @@ internal sealed partial class WorldRenderContentProvider
 
         private static SKImage BuildMask(IReadOnlyList<FogTile> fogTiles, WorldMap map)
         {
+            byte[] pixels = FogMask.BuildPixels(fogTiles, map);
+            int width = map.Width * SamplesPerTile;
+            int height = map.Height * SamplesPerTile;
+            SKImageInfo info = new(width, height, SKColorType.Bgra8888, SKAlphaType.Premul);
+
+            SKImage image = SKImage.FromPixelCopy(info, pixels);
+            SkiaMemoryPressure.TrackImage(image);
+
+            return image;
+        }
+    }
+
+    internal static class FogMask
+    {
+        private const double ClearRadius = 0.7;
+        private const double FadeDistance = 0.6;
+
+        private const int TileRowBytes = SamplesPerTile * 4;
+        private const int TileBytes = SamplesPerTile * TileRowBytes;
+
+        // Only the eight neighbors can be explored around a hidden tile.
+        private static readonly (int X, int Y)[] Neighbors =
+        [
+            (-1, -1), (0, -1), (1, -1),
+            (-1, 0), (1, 0),
+            (-1, 1), (0, 1), (1, 1)
+        ];
+
+        private static readonly byte[] TilePatterns = BuildPatterns();
+
+        public static byte[] BuildPixels(IReadOnlyList<FogTile> fogTiles, WorldMap map)
+        {
             bool[] explored = new bool[map.Width * map.Height];
             Array.Fill(explored, true);
 
@@ -138,31 +168,61 @@ internal sealed partial class WorldRenderContentProvider
                 WriteTile(pixels, map, explored, tile.Position);
             }
 
-            SKImageInfo info = new(width, height, SKColorType.Bgra8888, SKAlphaType.Premul);
-
-            SKImage image = SKImage.FromPixelCopy(info, pixels);
-            SkiaMemoryPressure.TrackImage(image);
-
-            return image;
+            return pixels;
         }
 
         private static void WriteTile(byte[] pixels, WorldMap map, bool[] explored, WorldPosition position)
         {
-            Color color = Theme.World.Tile.HiddenColor;
-            int width = map.Width * SamplesPerTile;
+            int mask = 0;
 
+            for (int i = 0; i < Neighbors.Length; i++)
+            {
+                (int dx, int dy) = Neighbors[i];
+                WorldPosition neighbor = new(position.X + dx, position.Y + dy);
+
+                if (map.IsValidPosition(neighbor) && explored[(neighbor.Y * map.Width) + neighbor.X])
+                {
+                    mask |= 1 << i;
+                }
+            }
+
+            int target = ((position.Y * SamplesPerTile * map.Width) + position.X) * TileRowBytes;
+            int source = mask * TileBytes;
+
+            for (int row = 0; row < SamplesPerTile; row++)
+            {
+                TilePatterns.AsSpan(source, TileRowBytes).CopyTo(pixels.AsSpan(target, TileRowBytes));
+                target += map.Width * TileRowBytes;
+                source += TileRowBytes;
+            }
+        }
+
+        private static byte[] BuildPatterns()
+        {
+            int count = 1 << Neighbors.Length;
+            byte[] patterns = new byte[count * TileBytes];
+            Color color = Theme.World.Tile.HiddenColor;
+
+            for (int mask = 0; mask < count; mask++)
+            {
+                WritePattern(patterns, mask, color);
+            }
+
+            return patterns;
+        }
+
+        private static void WritePattern(byte[] pixels, int mask, Color color)
+        {
             for (int sampleY = 0; sampleY < SamplesPerTile; sampleY++)
             {
-                int pixelY = (position.Y * SamplesPerTile) + sampleY;
-                double y = ((pixelY + 0.5) / SamplesPerTile) - 0.5;
+                double y = ((sampleY + 0.5) / SamplesPerTile) - 0.5;
 
                 for (int sampleX = 0; sampleX < SamplesPerTile; sampleX++)
                 {
-                    int pixelX = (position.X * SamplesPerTile) + sampleX;
-                    double x = ((pixelX + 0.5) / SamplesPerTile) - 0.5;
+                    double x = ((sampleX + 0.5) / SamplesPerTile) - 0.5;
 
-                    byte alpha = (byte)Math.Round(color.A * GetOpacity(map, explored, position, x, y));
-                    int offset = ((pixelY * width) + pixelX) * 4;
+                    byte alpha = (byte)Math.Round(color.A * GetOpacity(mask, x, y));
+                    int offset = (mask * TileBytes) + (sampleY * TileRowBytes) + (sampleX * 4);
 
                     pixels[offset + 0] = (byte)(color.B * alpha / 255);
                     pixels[offset + 1] = (byte)(color.G * alpha / 255);
@@ -172,23 +232,18 @@ internal sealed partial class WorldRenderContentProvider
             }
         }
 
-        private static double GetOpacity(WorldMap map, bool[] explored, WorldPosition position, double x, double y)
+        private static double GetOpacity(int mask, double x, double y)
         {
             double distance = double.MaxValue;
 
-            for (int offsetY = -SearchRadius; offsetY <= SearchRadius; offsetY++)
+            for (int i = 0; i < Neighbors.Length; i++)
             {
-                for (int offsetX = -SearchRadius; offsetX <= SearchRadius; offsetX++)
+                if ((mask & (1 << i)) != 0)
                 {
-                    WorldPosition neighbor = new(position.X + offsetX, position.Y + offsetY);
+                    double deltaX = x - Neighbors[i].X;
+                    double deltaY = y - Neighbors[i].Y;
 
-                    if (map.IsValidPosition(neighbor) && explored[(neighbor.Y * map.Width) + neighbor.X])
-                    {
-                        double deltaX = x - neighbor.X;
-                        double deltaY = y - neighbor.Y;
-
-                        distance = Math.Min(distance, Math.Sqrt((deltaX * deltaX) + (deltaY * deltaY)));
-                    }
+                    distance = Math.Min(distance, Math.Sqrt((deltaX * deltaX) + (deltaY * deltaY)));
                 }
             }
 

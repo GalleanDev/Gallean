@@ -107,6 +107,12 @@ internal sealed partial class UnitGridSlotViewModel(
         return UnitId == other.UnitId && IsAlive == other.IsAlive;
     }
 
+    public void UpdateInteraction(bool selected, bool highlighted)
+    {
+        IsSelected = HasUnit && selected;
+        IsHighlighted = IsVisible && highlighted;
+    }
+
     public void Update(UnitGridSlotViewModel other)
     {
         Row = other.Row;

@@ -78,6 +78,8 @@ internal sealed partial class BattleGridUnitViewModel(
 
     public IDragTargetReference DropReference => Tile;
 
+    internal void UpdateHoverMarker(Color? value) => Marker = value;
+
     public void Update(BattleGridUnitViewModel other)
     {
         Tile = other.Tile;

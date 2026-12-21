@@ -8807,6 +8807,69 @@ public sealed class WorldScreenViewModelTests
         Assert.IsOfType<StackTabViewModel>(screen.SelectedTab);
     }
 
+    [TestCase(MovementSpeed.Normal)]
+    [TestCase(MovementSpeed.VeryFast)]
+    public async Task MoveFromCapitalPlaysExitAtFirstStepBoundaryTest(MovementSpeed speed)
+    {
+        WorldMap map = TestHelpers.SimpleMap(10, 10);
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Human, map);
+        UnitDefinition leader = TestHelpers.SimpleLeaderDefinition(
+            TestHelpers.SimpleUnitDefinition("Leader", maxHitpoints: 100, initiative: 50, damage: 10),
+            movementPoints: 10, leadership: 6);
+        WorldCapital capital = TestHelpers.SimpleCapital(
+            new WorldFortificationId("Capital"), player.Id, new WorldPosition(4, 4), UnitGrid<WorldUnit>.Empty);
+        WorldStack stack = TestHelpers.SimpleStack(
+            new WorldStackId("Stack"), player.Id, capital.Entrance,
+            TestHelpers.SingleUnitGrid(new WorldUnitId("leader"), leader), movementPoints: 10);
+
+        (GameSession session, _) = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(leader)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithCapital(capital)
+            .WithStack(stack)
+            .WithSubrace(TestHelpers.NeutralSubrace)
+            .BuildSession();
+
+        TestAudioPlayer audio = new();
+        GameModel model = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
+        GameViewModel game = new TestGameViewModelBuilder()
+            .WithAudioPlayer(audio)
+            .WithSettings(GameSettings.Default with { MovementSpeed = speed })
+            .Build();
+        WorldScreenViewModel world = new(model, game, new RandomProvider(0));
+        game.ShowScreen(world);
+        world.CompleteGameStart();
+        world.SelectStackItemCommand.Execute(stack.Id);
+        WorldPosition destination = new(7, 4);
+        await world.HandleMapClickAsync(destination, null, 1);
+        await world.HandleMapClickAsync(destination, null, 1);
+
+        WorldAnimationState.StackMove first = Assert.IsOfType<WorldAnimationState.StackMove>(world.RenderRequest.Animation);
+        TimeSpan boundary = first.Steps[^1].Start;
+        Assert.That(world.IsTrackingStack, Is.True);
+        Assert.That(first.Steps, Has.Count.EqualTo(2));
+
+        world.Update(TimeSpan.Zero, boundary, movementReady: false);
+        Assert.That(world.RenderRequest.Animation, Is.SameAs(first));
+        world.Update(TimeSpan.Zero, boundary - TimeSpan.FromTicks(1));
+        WorldAnimationState.StackMove second = Assert.IsOfType<WorldAnimationState.StackMove>(world.RenderRequest.Animation);
+        Assert.That(second.Steps, Has.Count.EqualTo(3));
+        Assert.That(second.Steps[1].Start, Is.EqualTo(boundary));
+        Assert.That(audio.Actions, Does.Not.Contain("Sound:city-exit"));
+
+        world.Update(TimeSpan.Zero, boundary);
+        Assert.That(audio.Actions.Count(action => action == "Sound:city-exit"), Is.EqualTo(1));
+        world.Update(TimeSpan.Zero, second.Steps[^1].Start);
+        world.CompleteAnimation();
+        Assert.That(audio.Actions.Count(action => action == "Sound:city-exit"), Is.EqualTo(1));
+        Assert.That(world.RenderRequest.Animation, Is.Null);
+        Assert.That(world.IsTrackingStack, Is.False);
+        Assert.That(model.World.State.Stacks[stack.Id].Position, Is.EqualTo(destination));
+        Assert.That(world.EndTurnCommand.CanExecute(null), Is.True);
+    }
+
     [Test]
     public async Task MoveAnimationExtendTest()
     {

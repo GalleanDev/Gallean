@@ -6,9 +6,9 @@ namespace Gallean.Engine;
 internal abstract class AbstractEngine<TState, TError, TEvent> where TError : struct
 {
     protected readonly IEngineContext Context;
+    protected readonly IEngineContext DryRunContext;
     private readonly IReadOnlyList<IEventRule<TState, TEvent>> eventRules;
     private readonly Subject<EngineStep<TState, TEvent>> engineEvents;
-    private readonly IEngineContext dryRunContext;
     private readonly IReadOnlyList<IEventRule<TState, TEvent>> dryRunEventRules;
 
     protected AbstractEngine(
@@ -21,8 +21,8 @@ internal abstract class AbstractEngine<TState, TError, TEvent> where TError : st
 
         eventRules = rulesFactory(context);
         engineEvents = new Subject<EngineStep<TState, TEvent>>();
-        dryRunContext = new EngineContext(new FixedRandomProvider(), context.Definitions, context.UnitStats, context.Scenario, context.Globals);
-        dryRunEventRules = rulesFactory(dryRunContext);
+        DryRunContext = new EngineContext(new FixedRandomProvider(), context.Definitions, context.UnitStats, context.Scenario, context.Globals);
+        dryRunEventRules = rulesFactory(DryRunContext);
     }
 
     public TState State { get; private set; }
@@ -32,11 +32,11 @@ internal abstract class AbstractEngine<TState, TError, TEvent> where TError : st
         ICommand<TState, TError, TEvent, TResult> command,
         bool dryRun = false)
     {
-        IEngineContext context = dryRun ? dryRunContext : Context;
+        IEngineContext context = dryRun ? DryRunContext : Context;
         IReadOnlyList<IEventRule<TState, TEvent>> rules = dryRun ? dryRunEventRules : eventRules;
 
         ICommandResult<TError, TEvent, TResult> commandResult = command.Execute(State, context);
-        if (commandResult.Failed)
+        if (commandResult.Failed || commandResult.Events.IsEmpty)
         {
             return commandResult;
         }

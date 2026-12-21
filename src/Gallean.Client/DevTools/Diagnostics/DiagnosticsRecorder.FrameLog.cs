@@ -7,7 +7,7 @@ internal sealed partial class DiagnosticsRecorder
         private const int BudgetSampleMin = 8;
         private const int BudgetPercentileDivisor = 8;
 
-        private static readonly TimeSpan MinBudget = TimeSpan.FromSeconds(1.0 / 165.0);
+        private static readonly TimeSpan MinBudget = TimeSpan.FromSeconds(1.0 / 240.0);
         private static readonly TimeSpan MaxBudget = TimeSpan.FromSeconds(1.0 / 58.0);
 
         private readonly Frame[] frames = new Frame[FrameCapacity];

@@ -145,8 +145,11 @@ internal sealed partial class TestAssetProvider : IAssetProvider, IDisposable
         return sound?.Data;
     }
 
+    public int ImageRevision { get; private set; }
+
     public void SetMaxPixelScale(int maxPixelScale)
     {
+        ImageRevision++;
     }
 
     public void Dispose()

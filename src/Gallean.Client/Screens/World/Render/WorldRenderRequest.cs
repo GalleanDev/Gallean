@@ -13,6 +13,15 @@ internal sealed record WorldRenderRequest(
     bool MapGridEnabled,
     bool ObjectHighlightEnabled)
 {
+    public bool CanReuseBackdrop(WorldRenderRequest? previous)
+    {
+        return Animation is null && !IsPlayingEvent &&
+               previous is { Animation: null, IsPlayingEvent: false } &&
+               ViewPlayerId == previous.ViewPlayerId &&
+               FogEnabled == previous.FogEnabled &&
+               ReferenceEquals(State.Map, previous.State.Map);
+    }
+
     public bool Equals(WorldRenderRequest? other)
     {
         if (other is null)

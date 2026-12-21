@@ -1,17 +1,16 @@
-using System.Diagnostics;
-
 namespace Gallean.Client;
 
-internal sealed partial class DiagnosticsRecorder
+internal sealed partial class DiagnosticsRecorder(TimeProvider? timeProvider = null)
 {
     public readonly record struct Frame(TimeSpan Interval, bool Continuous);
 
-    public const int FrameCapacity = 180;
+    public const int FrameCapacity = 240;
 
     private const double BytesPerMegabyte = 1_000_000;
 
     private static readonly TimeSpan ReportInterval = TimeSpan.FromMilliseconds(500.0);
 
+    private readonly TimeProvider clock = timeProvider ?? TimeProvider.System;
     private readonly Lock locker = new();
     private readonly FrameLog frameLog = new();
     private readonly TimingAccumulator frameTiming = new();
@@ -24,13 +23,14 @@ internal sealed partial class DiagnosticsRecorder
     private TimeSpan budget = DiagnosticsReport.DefaultBudget;
 
     private long loopFrames;
-    private long presentedFrames;
+    private long redrawRequests;
     private long draws;
     private long builds;
     private long pointerMoves;
     private long hoverChanges;
     private int hitTargets;
 
+    private bool windowStarted;
     private long windowTimestamp;
     private long windowAllocatedBytes;
     private int windowGen0;
@@ -39,17 +39,24 @@ internal sealed partial class DiagnosticsRecorder
 
     public bool IsEnabled { get; set; }
 
-    public void AddFrame(TimeSpan interval, bool continuous)
+    public void AddFrame(TimeSpan interval, bool redrawRequested, bool previousRedrawRequested)
     {
         lock (locker)
         {
-            frameLog.Add(new Frame(interval, continuous));
             loopFrames++;
+
+            if (redrawRequested)
+            {
+                redrawRequests++;
+            }
+
+            // Only adjacent requests have a frame interval equal to one loop interval.
+            bool continuous = redrawRequested && previousRedrawRequested;
+            frameLog.Add(new Frame(interval, continuous));
 
             if (continuous)
             {
                 frameTiming.Add(interval);
-                presentedFrames++;
             }
         }
     }
@@ -102,14 +109,14 @@ internal sealed partial class DiagnosticsRecorder
     {
         lock (locker)
         {
-            long now = Stopwatch.GetTimestamp();
+            long now = clock.GetTimestamp();
 
-            if (windowTimestamp == 0)
+            if (!windowStarted)
             {
                 StartWindow(now);
             }
 
-            TimeSpan window = Stopwatch.GetElapsedTime(windowTimestamp, now);
+            TimeSpan window = clock.GetElapsedTime(windowTimestamp, now);
 
             if (window >= ReportInterval)
             {
@@ -130,6 +137,7 @@ internal sealed partial class DiagnosticsRecorder
 
     private void StartWindow(long nowTimestamp)
     {
+        windowStarted = true;
         windowTimestamp = nowTimestamp;
         windowAllocatedBytes = GC.GetTotalAllocatedBytes();
         windowGen0 = GC.CollectionCount(0);
@@ -151,7 +159,7 @@ internal sealed partial class DiagnosticsRecorder
         {
             Budget = budget,
             LoopFramesPerSecond = loopFrames / seconds,
-            PresentedFramesPerSecond = presentedFrames / seconds,
+            RedrawRequestsPerSecond = redrawRequests / seconds,
             Frame = frameTiming.Capture(),
             Draw = drawTiming.Capture(),
             Loop = loopTiming.Capture(),
@@ -177,7 +185,7 @@ internal sealed partial class DiagnosticsRecorder
         buildTiming.Reset();
 
         loopFrames = 0;
-        presentedFrames = 0;
+        redrawRequests = 0;
         draws = 0;
         builds = 0;
         pointerMoves = 0;

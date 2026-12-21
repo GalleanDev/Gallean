@@ -7,8 +7,14 @@ namespace Gallean.Client;
 
 internal abstract class AbstractAnimatedVisual : Control
 {
+    private Action<TimeSpan>? frameCallback;
     private bool frameRequested;
     private bool running;
+
+    // Only procedural effects follow presentation. Sprite and simulation clocks
+    // are independent, and background windows retain their original cadence.
+    protected bool UseDisplayRate => OperatingSystem.IsMacOS() && IsEffectivelyVisible &&
+        TopLevel.GetTopLevel(this) is Window { IsActive: true, WindowState: not WindowState.Minimized };
 
     protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)
     {
@@ -24,6 +30,8 @@ internal abstract class AbstractAnimatedVisual : Control
 
         running = false;
     }
+
+    internal virtual bool NeedsAnimationFrame => true;
 
     protected abstract void OnFrame(TimeSpan frameTime);
 
@@ -49,14 +57,12 @@ internal abstract class AbstractAnimatedVisual : Control
         }
     }
 
-    private void RequestFrame()
+    protected void RequestFrame()
     {
-        TopLevel? topLevel = TopLevel.GetTopLevel(this);
-
-        if (!frameRequested && topLevel is not null)
+        if (running && !frameRequested && NeedsAnimationFrame && TopLevel.GetTopLevel(this) is { } topLevel)
         {
             frameRequested = true;
-            topLevel.RequestAnimationFrame(OnAnimationFrame);
+            topLevel.RequestAnimationFrame(frameCallback ??= OnAnimationFrame);
         }
     }
 

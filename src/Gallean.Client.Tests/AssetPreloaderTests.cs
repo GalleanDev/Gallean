@@ -35,6 +35,86 @@ public sealed class AssetPreloaderTests
     }
 
     [Test]
+    public async Task CancelAfterOneDecodeReleasesTheLeaseAndSkipsTheRest()
+    {
+        using CancellationTokenSource stop = new();
+        AssetSoundKey first = new AssetSoundKey.TurnStart { ModId = null };
+        AssetSoundKey second = new AssetSoundKey.InterfaceOpen { ModId = null };
+        TestAssetProviderBuilder builder = new();
+        AssetSound data = builder.CreateSound(TestSounds.Create(SoundDecoder.MixerSampleRate, SoundDecoder.MixerChannels, 64));
+        int decodes = 0;
+        using TestAssetProvider assets = builder
+            .ResolveSprite(_ => null, 0)
+            .ResolveAnimation(_ => null, 0)
+            .ResolveSound(_ =>
+            {
+                decodes++;
+                stop.Cancel();
+
+                return data;
+            }, 0)
+            .Build();
+        AssetPreloader loader = new(assets);
+
+        try
+        {
+            using IDisposable batch = await loader.PreloadDeferredAsync(
+                [new AssetPreloadItem.Sound(first), new AssetPreloadItem.Sound(second)], stop.Token);
+            Assert.Fail("Cancelled batch completed normally.");
+        }
+        catch (OperationCanceledException) when (stop.IsCancellationRequested)
+        {
+        }
+
+        Assert.That(assets.OptionalAssets, Is.EqualTo(new[] { first }));
+
+        // A zero-size cache evicts immediately once the cancelled lease is gone.
+        using IDisposable again = await loader.PreloadDeferredAsync([new AssetPreloadItem.Sound(first)], CancellationToken.None);
+        Assert.That(decodes, Is.EqualTo(2));
+    }
+
+    [Test]
+    public async Task ForegroundCanRunDuringDeferredLoadAndWaitingBatchCanBeCancelled()
+    {
+        RequestLatch latch = new();
+        using TestAssetProvider assets = new TestAssetProviderBuilder()
+            .ResolveSprite(_ => null, 0)
+            .ResolveAnimation(_ => null, 0)
+            .ResolveSound(_ => null, 0)
+            .OnRequest(latch.BlockOnFirstRequest)
+            .Build();
+        AssetPreloader loader = new(assets);
+        AssetPreloadItem first = new AssetPreloadItem.Sound(new AssetSoundKey.TurnStart { ModId = null });
+        AssetPreloadItem foreground = new AssetPreloadItem.Sound(new AssetSoundKey.InterfaceOpen { ModId = null });
+        using CancellationTokenSource stop = new();
+        Task<IDisposable> started = loader.PreloadDeferredAsync([first], CancellationToken.None);
+
+        try
+        {
+            await latch.WaitUntilStartedAsync().WaitAsync(TimeSpan.FromSeconds(10));
+            Task<IDisposable> waiting = loader.PreloadDeferredAsync([first], stop.Token);
+            stop.Cancel();
+
+            try
+            {
+                using IDisposable cancelled = await waiting.WaitAsync(TimeSpan.FromSeconds(10));
+                Assert.Fail("Queued batch completed normally.");
+            }
+            catch (OperationCanceledException) when (stop.IsCancellationRequested)
+            {
+            }
+
+            using IDisposable ready = await loader.PreloadAsync([foreground]).WaitAsync(TimeSpan.FromSeconds(10));
+            Assert.That(assets.OptionalAssets, Has.Count.EqualTo(2));
+        }
+        finally
+        {
+            latch.Release();
+            using IDisposable batch = await started;
+        }
+    }
+
+    [Test]
     public async Task PreloadInitialTest()
     {
         UnitDefinitionId definitionId = new("ATK");

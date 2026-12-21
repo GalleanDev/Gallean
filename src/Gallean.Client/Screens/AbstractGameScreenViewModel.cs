@@ -27,6 +27,8 @@ internal abstract partial class AbstractGameScreenViewModel : AbstractScreenView
 
     protected virtual bool IsBusy => Snapshot.IsBusy;
 
+    protected virtual bool RefreshOnActivityChange => true;
+
     public sealed override void Dispose()
     {
         GameModel.PropertyChanged -= OnGameModelPropertyChanged;
@@ -77,8 +79,17 @@ internal abstract partial class AbstractGameScreenViewModel : AbstractScreenView
     {
         if (e.PropertyName is nameof(GameModel.Snapshot))
         {
+            GameSnapshot previous = Snapshot;
             Snapshot = GameModel.Snapshot;
-            OnSnapshotChanged(Snapshot);
+
+            if (RefreshOnActivityChange ||
+                !ReferenceEquals(previous.WorldState, Snapshot.WorldState) ||
+                !ReferenceEquals(previous.BattleState, Snapshot.BattleState) ||
+                previous.ViewPlayerId != Snapshot.ViewPlayerId)
+            {
+                OnSnapshotChanged(Snapshot);
+            }
+
             NotifySnapshotGatedCommandsChanged();
         }
         else if (e.PropertyName is nameof(GameModel.Texts))

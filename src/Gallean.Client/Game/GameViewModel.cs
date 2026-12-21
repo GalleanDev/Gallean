@@ -1241,7 +1241,16 @@ internal sealed partial class GameViewModel : ObservableObject, IDisposable
                 return WorldAssetPreloadPlan.BuildWorld(renderState, capitalScene);
             });
 
-            using IDisposable leases = await AssetPreloader.PreloadAsync([.. worldPlan.InitialRequired, .. worldPlan.InitialOptional]);
+            UnitDefinitionId? firstLeader = null;
+
+            if (worldScreen.StackItems.FirstOrDefault() is { } first &&
+                gameModel.Snapshot.WorldState.Stacks.TryGetValue(first.StackId, out WorldStack? stack))
+            {
+                firstLeader = stack.GetLeader(gameModel.Definitions).Unit.DefinitionId;
+            }
+
+            using IDisposable leases = await AssetPreloader.PreloadAsync(
+                [.. worldPlan.InitialRequired, .. worldPlan.InitialOptional, .. WorldAssetPreloadPlan.InitialFeedback(gameModel.ModId, firstLeader)]);
         }
         catch (Exception ex)
         {

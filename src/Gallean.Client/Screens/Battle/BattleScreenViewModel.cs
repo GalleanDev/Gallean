@@ -17,13 +17,14 @@ internal sealed partial class BattleScreenViewModel : AbstractGameScreenViewMode
     private static readonly TimeSpan LoadingRevealDuration = TimeSpan.FromMilliseconds(125);
 
     private readonly IAssetMetadataProvider assets;
-    private readonly IAssetPreloader assetPreloader;
     private readonly IRandomProvider random;
     private readonly AssetSpriteKey.BattleBackground backgroundKey;
     private readonly BattleEnvironment environment;
     private readonly BattleModel battle;
     private readonly MusicQueue musicQueue;
-    private readonly CleanupList assetLeases;
+    private readonly Dictionary<BattleUnitId, BattleUnitCardViewModel> hoverCards = [];
+    private readonly BattleAssetPreloads preloads;
+    private readonly IAssetProvider? sceneAssets;
     private readonly AssetPreloadPlan assetPlan;
     private readonly string? fortificationName;
     private LeaderEquipmentSlot? activeItemSlot;
@@ -35,6 +36,7 @@ internal sealed partial class BattleScreenViewModel : AbstractGameScreenViewMode
     private bool canRetreat;
     private BattleRenderState? renderState;
     private BattleGridTile? hoveredTile;
+    private bool hoverCurrent;
     private BattleGridTile? selectedTile;
     private IReadOnlyDictionary<BattleGridTile, TileAction> attackActions =
         new Dictionary<BattleGridTile, TileAction>();
@@ -55,7 +57,8 @@ internal sealed partial class BattleScreenViewModel : AbstractGameScreenViewMode
     {
         this.battle = battle;
         this.assets = assets;
-        this.assetPreloader = assetPreloader;
+        preloads = new BattleAssetPreloads(assets, assetPreloader);
+        sceneAssets = assetPreloader.SupportsScenePreparation ? assets as IAssetProvider : null;
         this.musicQueue = musicQueue;
         this.random = random;
 
@@ -69,13 +72,12 @@ internal sealed partial class BattleScreenViewModel : AbstractGameScreenViewMode
 
         backgroundKey = new AssetSpriteKey.BattleBackground(location, SelectBackgroundVariant(battle.Position)) { ModId = GameModel.ModId };
         environment = SelectEnvironment(random);
-        assetLeases = new CleanupList();
 
         ResetTarget();
         UpdateState();
 
         BattleAssetPreloadPlanBuilder planBuilder = new(RenderState, battle.State, gameModel.Definitions, assets);
-        assetPlan = planBuilder.Build();
+        assetPlan = planBuilder.Build(prepareFirstTurn: sceneAssets is not null);
 
         RegisterSnapshotGatedCommands(
             DefendCommand,
@@ -181,16 +183,54 @@ internal sealed partial class BattleScreenViewModel : AbstractGameScreenViewMode
     private BattleSide LeftSide => Positions.GetSide(BattlePosition.Left);
     private BattleSide RightSide => Positions.GetSide(BattlePosition.Right);
 
+    internal BattleRenderContentProvider? PreparedContent { get; private set; }
+
     public async Task LoadAsync()
     {
-        await PreloadAssetsAsync([.. assetPlan.InitialRequired, .. assetPlan.InitialOptional]);
+        if (sceneAssets is null)
+        {
+            await preloads.LoadAsync([.. assetPlan.InitialRequired, .. assetPlan.InitialOptional]);
+            return;
+        }
+
+        // Build the scene while combatants and their first-turn effects decode.
+        // Load its own inputs first so two workers never decode the same background.
+        List<AssetPreloadItem> scene = [];
+        List<AssetPreloadItem> actors = [];
+        foreach (AssetPreloadItem item in assetPlan.InitialRequired.Concat(assetPlan.InitialOptional))
+        {
+            if (item is AssetPreloadItem.Sprite { Key: AssetSpriteKey.BattleBackground } or
+                AssetPreloadItem.Animation { Key: AssetAnimationKey.BattleBackgroundOverlay })
+            {
+                scene.Add(item);
+            }
+            else
+            {
+                actors.Add(item);
+            }
+        }
+
+        await Task.WhenAll(PrepareSceneAsync(scene, sceneAssets), preloads.LoadAsync(actors));
+    }
+
+    private async Task PrepareSceneAsync(IReadOnlyList<AssetPreloadItem> scene, IAssetProvider provider)
+    {
+        await preloads.LoadAsync(scene);
+
+        BattleRenderState initial = RenderState;
+        PreparedContent = await Task.Run(() =>
+        {
+            BattleRenderContentProvider content = new();
+            content.Get(initial, provider);
+            return content;
+        });
     }
 
     protected override void OnDispose()
     {
         Game.PropertyChanged -= OnGamePropertyChanged;
         GameModel.DismissBattle(battle);
-        assetLeases.Dispose();
+        preloads.Dispose();
     }
 
     protected override bool TryClose()
@@ -300,11 +340,16 @@ internal sealed partial class BattleScreenViewModel : AbstractGameScreenViewMode
 
     public void Hover(BattleGridTile? tile)
     {
-        hoveredTile = tile;
+        bool busy = IsBusy;
+        if (busy || tile != hoveredTile || !hoverCurrent)
+        {
+            hoveredTile = tile;
+            UpdateCursorType();
+        }
 
-        UpdateCursorType();
+        hoverCurrent = !busy;
 
-        if (IsBusy)
+        if (busy)
         {
             return;
         }
@@ -314,7 +359,7 @@ internal sealed partial class BattleScreenViewModel : AbstractGameScreenViewMode
         if (target != selectedTile)
         {
             selectedTile = target;
-            RefreshView();
+            RefreshView(hoverOnly: true);
         }
     }
 
@@ -382,7 +427,7 @@ internal sealed partial class BattleScreenViewModel : AbstractGameScreenViewMode
             TransitionState = null;
             RefreshView();
 
-            PreloadAssetsAsync(assetPlan.Remaining).FileAndForget();
+            preloads.LoadAsync(assetPlan.Remaining, deferred: true).FileAndForget();
 
             await PlayAiTurnAsync();
         }
@@ -592,6 +637,8 @@ internal sealed partial class BattleScreenViewModel : AbstractGameScreenViewMode
     {
         if (e.PropertyName == nameof(GameViewModel.Settings))
         {
+            hoverCards.Clear();
+            hoverCurrent = false;
             UpdateSidesAsync().FileAndForget();
         }
     }
@@ -627,10 +674,10 @@ internal sealed partial class BattleScreenViewModel : AbstractGameScreenViewMode
         {
             BattleRenderStateBuilder renderBuilder = CreateRenderBuilder(State, positions);
             BattleAssetPreloadPlanBuilder preloadPlanBuilder = new(renderBuilder.BuildState(), State, GameModel.Definitions, assets);
-            AssetPreloadPlan preloadPlan = preloadPlanBuilder.Build();
+            AssetPreloadPlan preloadPlan = preloadPlanBuilder.Build(prepareFirstTurn: sceneAssets is not null);
 
-            await PreloadAssetsAsync([.. preloadPlan.InitialRequired, .. preloadPlan.InitialOptional]);
-            PreloadAssetsAsync(preloadPlan.Remaining).FileAndForget();
+            await preloads.LoadAsync([.. preloadPlan.InitialRequired, .. preloadPlan.InitialOptional]);
+            preloads.LoadAsync(preloadPlan.Remaining, deferred: true).FileAndForget();
         }
         finally
         {
@@ -702,11 +749,6 @@ internal sealed partial class BattleScreenViewModel : AbstractGameScreenViewMode
         UpdateState();
     }
 
-    private async Task PreloadAssetsAsync(IEnumerable<AssetPreloadItem> items)
-    {
-        assetLeases.Add(await assetPreloader.PreloadAsync(items));
-    }
-
     private async Task PlayAnimationAsync(BattleState baseState, IReadOnlyList<BattleEvent> events)
     {
         BattleRenderStateBuilder renderBuilder = CreateRenderBuilder(baseState, Positions);
@@ -736,7 +778,7 @@ internal sealed partial class BattleScreenViewModel : AbstractGameScreenViewMode
                 preloadItems.Add(new AssetPreloadItem.Sound(sound.Key));
             }
 
-            await PreloadAssetsAsync(preloadItems);
+            await preloads.LoadAsync(preloadItems);
 
             TaskCompletionSource<TimeSpan> completionSource = new();
             animationCompletionSource = completionSource;
@@ -858,6 +900,8 @@ internal sealed partial class BattleScreenViewModel : AbstractGameScreenViewMode
 
     private void ResetTarget()
     {
+        hoverCurrent = false;
+        hoverCards.Clear();
         selectedTile = null;
         activeItemSlot = null;
     }
@@ -1135,17 +1179,36 @@ internal sealed partial class BattleScreenViewModel : AbstractGameScreenViewMode
         return !commandResult.Failed;
     }
 
-    private void RefreshView()
+    private void RefreshView(bool hoverOnly = false)
     {
         BattleRenderStateBuilder builder = CreateRenderBuilder(State, Positions);
 
-        RenderState = builder.BuildState();
-        ItemPromptText = activeItemSlot is not null ? Tr("Select a target for the item.") : null;
-        LeftGrid.UpdateUnits(builder.BuildUnits(LeftSide, isFacingRight: true));
+        if (hoverOnly)
+        {
+            RenderState = builder.WithHover(RenderState);
+            builder.UpdateHoverMarkers(LeftGrid);
+            builder.UpdateHoverMarkers(RightGrid);
+        }
+        else
+        {
+            hoverCurrent = false;
+            hoverCards.Clear();
+            RenderState = builder.BuildState();
+            ItemPromptText = activeItemSlot is not null ? Tr("Select a target for the item.") : null;
+            LeftGrid.UpdateUnits(builder.BuildUnits(LeftSide, isFacingRight: true));
+            RightGrid.UpdateUnits(builder.BuildUnits(RightSide, isFacingRight: false));
+        }
+
         LeftGrid.UpdateTiles(builder.BuildTiles(LeftSide, isFacingRight: true));
-        RightGrid.UpdateUnits(builder.BuildUnits(RightSide, isFacingRight: false));
         RightGrid.UpdateTiles(builder.BuildTiles(RightSide, isFacingRight: false));
         UpdateItems(BuildItems());
+
+        if (hoverOnly)
+        {
+            TargetUnit = IsFinished ? null : BuildTargetUnit();
+            return;
+        }
+
         UpdateInspectedUnit();
         UpdateInspectedItem();
         UpdateCursorType();
@@ -1343,14 +1406,19 @@ internal sealed partial class BattleScreenViewModel : AbstractGameScreenViewMode
     {
         BattleUnit? unit = selectedTile is null ? null : FindUnit(selectedTile);
 
-        if (unit is not null)
-        {
-            return BuildUnitCard(unit);
-        }
-        else
+        if (unit is null)
         {
             return null;
         }
+
+        // A full refresh invalidates cards on state, language, item or side changes.
+        if (!hoverCards.TryGetValue(unit.Id, out BattleUnitCardViewModel? card))
+        {
+            card = BuildUnitCard(unit);
+            hoverCards.Add(unit.Id, card);
+        }
+
+        return card;
     }
 
     private BattleUnitCardViewModel? SelectSideUnit(BattleSide side)

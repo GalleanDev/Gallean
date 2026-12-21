@@ -13,8 +13,8 @@ internal sealed partial class AnimationVisual : AbstractAnimatedVisual, ICustomH
 
     static AnimationVisual()
     {
-        AffectsRender<AnimationVisual>(AnimationKeyProperty, StretchProperty, StretchDirectionProperty);
-        AffectsMeasure<AnimationVisual>(AnimationKeyProperty, StretchProperty, StretchDirectionProperty);
+        AffectsRender<AnimationVisual>(AnimationKeyProperty, AssetScope.AssetsProperty, StretchProperty, StretchDirectionProperty);
+        AffectsMeasure<AnimationVisual>(AnimationKeyProperty, AssetScope.AssetsProperty, StretchProperty, StretchDirectionProperty);
     }
 
     public AnimationVisual()
@@ -31,6 +31,8 @@ internal sealed partial class AnimationVisual : AbstractAnimatedVisual, ICustomH
     [GeneratedStyledProperty(DefaultValue = StretchDirection.Both)]
     public partial StretchDirection StretchDirection { get; set; }
 
+    internal override bool NeedsAnimationFrame => animation?.Metadata.FrameCount > 1;
+
     protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs e)
     {
         base.OnPropertyChanged(e);
@@ -38,6 +40,8 @@ internal sealed partial class AnimationVisual : AbstractAnimatedVisual, ICustomH
         if (e.Property == AnimationKeyProperty || e.Property == AssetScope.AssetsProperty)
         {
             RefreshAnimation();
+            // A new key or asset provider can turn a static decoration into a loop.
+            RequestFrame();
         }
     }
 
@@ -77,13 +81,24 @@ internal sealed partial class AnimationVisual : AbstractAnimatedVisual, ICustomH
 
     protected override void OnFrame(TimeSpan frameTime)
     {
-        int frame = AnimationRate.Sprites.GetFrameIndex(frameTime);
-
-        if (frame != frameIndex)
+        if (IsEffectivelyVisible && AdvanceFrame(frameTime))
         {
-            frameIndex = frame;
             InvalidateVisual();
         }
+    }
+
+    internal bool AdvanceFrame(TimeSpan frameTime)
+    {
+        int frame = AnimationRate.Sprites.GetFrameIndex(frameTime);
+
+        if (frame == frameIndex)
+        {
+            return false;
+        }
+
+        // Sample the absolute clock so a resumed layer stays in phase.
+        frameIndex = frame;
+        return NeedsAnimationFrame;
     }
 
     protected override Size MeasureOverride(Size availableSize)
@@ -110,7 +125,7 @@ internal sealed partial class AnimationVisual : AbstractAnimatedVisual, ICustomH
     {
         base.Render(context);
 
-        if (animation is not null && Bounds is { Width: > 0, Height: > 0 })
+        if (animation is { Metadata.FrameCount: > 0 } && Bounds is { Width: > 0, Height: > 0 })
         {
             Sprite frame = animation.FrameByIndex(frameIndex, looping: true);
             Size boxSize = AnimationSize(animation);

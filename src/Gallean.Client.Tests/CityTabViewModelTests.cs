@@ -568,6 +568,10 @@ public sealed class CityTabViewModelTests
             FormatPurchaseOptions(purchase.Options),
             Is.EqualTo(["soldier | name | description | Cost: 50 gold | available"]));
 
+        UnitDetailsViewModel details = purchase.Options[0].Details;
+        Assert.That(details.Hitpoints, Is.EqualTo(soldierDefinition.MaxHitpoints));
+        Assert.That(((IDetailsSource)purchase.Options[0]).DetailsContent, Is.SameAs(details));
+
         WorldCapital capitalBeforePurchase = Assert.IsOfType<WorldCapital>(session.World.State.Fortifications[capital.Id]);
         WorldPlayer playerBeforePurchase = session.World.State.Players[player.Id];
 

@@ -12,6 +12,8 @@ internal sealed partial class BuildingTabViewModel : ManagementTabViewModel
 
     private WorldPlayerBuildingDefinitionId? selectedBuildingId;
     private WorldPlayerBuildingDefinitionId? constructedBuildingId;
+    private bool refreshPending = true;
+    private bool preloadRequested;
 
     private readonly CleanupList assetLeases = new();
 
@@ -22,9 +24,6 @@ internal sealed partial class BuildingTabViewModel : ManagementTabViewModel
 
         Game.PropertyChanged += OnGamePropertyChanged;
         Game.Alert.PropertyChanged += OnAlertPropertyChanged;
-
-        RefreshView();
-        PreloadAssetsAsync().FileAndForget();
     }
 
     public override string TabHeader => Tr("Buildings");
@@ -49,12 +48,30 @@ internal sealed partial class BuildingTabViewModel : ManagementTabViewModel
 
     protected override void OnSnapshotChanged(GameSnapshot current)
     {
-        RefreshView();
+        if (IsSelected)
+        {
+            RefreshView();
+        }
+        else
+        {
+            refreshPending = true;
+        }
     }
 
     protected override void OnSelectionChanged(bool isSelected)
     {
-        if (!isSelected && constructedBuildingId is not null)
+        if (isSelected && refreshPending)
+        {
+            refreshPending = false;
+            RefreshView();
+
+            if (!preloadRequested)
+            {
+                preloadRequested = true;
+                PreloadAssetsAsync().FileAndForget();
+            }
+        }
+        else if (!isSelected && constructedBuildingId is not null)
         {
             constructedBuildingId = null;
             IsUiVisible = true;

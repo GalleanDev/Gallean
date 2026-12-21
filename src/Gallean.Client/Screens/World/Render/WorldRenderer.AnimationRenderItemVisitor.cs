@@ -10,14 +10,7 @@ internal sealed partial class WorldRenderer
     {
         public IReadOnlyList<AnimationRenderItem> Visit(StackMove animation, TimeSpan animationTime)
         {
-            (StackMoveStep from, StackMoveStep to, double offset) = ResolveStackMove(animation, animationTime);
-
-            Point fromPoint = WorldTransform.ToWorldPoint(from.Position);
-            Point toPoint = WorldTransform.ToWorldPoint(to.Position);
-            Point center = new(double.Lerp(fromPoint.X, toPoint.X, offset), double.Lerp(fromPoint.Y, toPoint.Y, offset));
-
-            StackMoveStep step = offset < 0.5 ? from : to;
-            int depth = (int)Math.Floor(from.Depth + ((to.Depth - from.Depth) * offset));
+            (Point center, StackMoveStep step, int depth) = animation.Sample(animationTime);
 
             return
             [
@@ -74,24 +67,6 @@ internal sealed partial class WorldRenderer
         public IReadOnlyList<AnimationRenderItem> Visit(BattleTransition animation, TimeSpan animationTime)
         {
             return [];
-        }
-
-        private static (StackMoveStep From, StackMoveStep To, double Offset) ResolveStackMove(StackMove stackMove, TimeSpan animationTime)
-        {
-            IReadOnlyList<StackMoveStep> steps = stackMove.Steps;
-
-            for (int index = 0; index < steps.Count - 1; index++)
-            {
-                StackMoveStep from = steps[index];
-                StackMoveStep to = steps[index + 1];
-
-                if (animationTime < to.Start)
-                {
-                    return (from, to, animationTime.ToAnimationProgress(from.Start, to.Start - from.Start));
-                }
-            }
-
-            return (steps[^1], steps[^1], 0);
         }
     }
 }

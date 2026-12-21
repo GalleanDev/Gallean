@@ -23,6 +23,9 @@ internal sealed partial class InventoryViewModel(GameModel gameModel, IInventory
         new(InventoryFilterType.Special)
     ];
 
+    private WorldInventory? displayedInventory;
+    private WorldResourceSet displayedResources;
+    private IGameTextProvider? displayedTexts;
     private ImmutableArray<ItemGroup> slots = [];
     private ImmutableArray<(InventoryFilterType Type, InventoryItemViewModel Item)> allItems = [];
 
@@ -35,7 +38,7 @@ internal sealed partial class InventoryViewModel(GameModel gameModel, IInventory
     public IDragTargetReference DropReference => new InventoryReference(this);
 
     [ObservableProperty]
-    public partial bool IsHighlighted { get; private set; }
+    public partial bool IsHighlighted { get; internal set; }
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(SelectedFilter))]
@@ -115,6 +118,11 @@ internal sealed partial class InventoryViewModel(GameModel gameModel, IInventory
     {
         IsHighlighted = isHighlighted;
 
+        if (displayedResources == resources && ReferenceEquals(displayedTexts, gameModel.Texts) && displayedInventory == newInventory)
+        {
+            return;
+        }
+
         slots = ItemGroup.Build(newInventory.Items);
 
         List<(InventoryFilterType Type, InventoryItemViewModel Item)> newItems = [];
@@ -156,10 +164,16 @@ internal sealed partial class InventoryViewModel(GameModel gameModel, IInventory
         }
 
         ShowItems();
+
+        displayedInventory = newInventory;
+        displayedResources = resources;
+        displayedTexts = gameModel.Texts;
     }
 
     public void Reset()
     {
+        displayedInventory = null;
+        displayedTexts = null;
         slots = [];
         allItems = [];
         IsHighlighted = false;

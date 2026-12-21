@@ -265,6 +265,57 @@
       <Style Selector="^.frame /template/ Border#PART_Background, ^.frame /template/ Border#PART_InnerShadow">
         <Setter Property="IsVisible" Value="False" />
       </Style>
+
+      <!-- The world info grid draws its units above six permanent empty slots. -->
+      <Style Selector="^.placeholder:free">
+        <Setter Property="Template">
+          <ControlTemplate>
+            <Panel>
+              <Border x:Name="PART_Frame" BoxShadow="{x:Static local:Theme+UnitPortrait.Shadow}">
+                <Panel>
+                  <Border x:Name="PART_FrameTexture" Background="{StaticResource PlateTextureBrush}" />
+                  <Border x:Name="PART_FrameGloss" Background="{StaticResource UnitPortraitFrameGlossGradientBrush}" />
+                  <Border x:Name="PART_FrameBevel" BorderBrush="{StaticResource UnitPortraitFrameBevelGradientBrush}" BorderThickness="1" />
+                </Panel>
+              </Border>
+              <Border x:Name="PART_Background" Classes="unit-portrait-inner" />
+              <Border x:Name="PART_InnerShadow" Classes="unit-portrait-inner" BoxShadow="{x:Static local:Theme+UnitPortrait.InnerShadow}" />
+            </Panel>
+          </ControlTemplate>
+        </Setter>
+      </Style>
+
+      <Style Selector="^.party-slot:free">
+        <Setter Property="Template">
+          <ControlTemplate>
+            <Panel>
+              <Border x:Name="PART_Glow" Background="{StaticResource UnitPortraitFrameEdgeBrush}" BoxShadow="{x:Static local:Theme+UnitPortrait.Glow}" />
+              <Border x:Name="PART_Frame" BoxShadow="{x:Static local:Theme+UnitPortrait.Shadow}">
+                <Panel>
+                  <Border x:Name="PART_SelectedFrame" Background="{StaticResource UnitPortraitSelectedFrameGradientBrush}" />
+                  <Border x:Name="PART_MarkerFrame" Background="{TemplateBinding Marker}" IsVisible="{TemplateBinding Marker, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                  <Border x:Name="PART_FrameTexture" Background="{StaticResource PlateTextureBrush}" />
+                  <Border x:Name="PART_FrameGloss" Background="{StaticResource UnitPortraitFrameGlossGradientBrush}" />
+                  <Border x:Name="PART_FrameBevel" BorderBrush="{StaticResource UnitPortraitFrameBevelGradientBrush}" BorderThickness="1" />
+                </Panel>
+              </Border>
+              <Border x:Name="PART_Background" Classes="unit-portrait-inner" />
+              <Border x:Name="PART_InnerShadow" Classes="unit-portrait-inner" BoxShadow="{x:Static local:Theme+UnitPortrait.InnerShadow}" />
+              <Border x:Name="PART_Highlight"
+                      Background="{StaticResource UnitPortraitHighlightOverlayBrush}"
+                      BorderBrush="{StaticResource UnitPortraitHighlightRingBrush}"
+                      BorderThickness="2" />
+              <Border x:Name="PART_Content" Classes="unit-portrait-inner">
+                <ContentPresenter x:Name="PART_ContentPresenter"
+                                  Content="{TemplateBinding Content}"
+                                  ContentTemplate="{TemplateBinding ContentTemplate}"
+                                  HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                  VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
+              </Border>
+            </Panel>
+          </ControlTemplate>
+        </Setter>
+      </Style>
     </ControlTheme>
   </Styles.Resources>
 </Styles>

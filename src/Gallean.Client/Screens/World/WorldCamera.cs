@@ -28,6 +28,10 @@ internal sealed class WorldCamera
     private const double SettleSpeedThreshold = 1.0;
     private const double ZoomSettleThreshold = 0.0005;
 
+    private WorldRenderState.StackMove? followingMove;
+    private Vector followOffset;
+    private bool followInterrupted;
+
     private State currentState = new(
         Center: default,
         Target: default,
@@ -73,6 +77,38 @@ internal sealed class WorldCamera
 
     public event Action? Changed;
 
+    public bool Follow(WorldRenderState.StackMove? move, TimeSpan elapsed, bool dragging)
+    {
+        if (move is null)
+        {
+            followingMove = null;
+
+            return false;
+        }
+
+        if (followingMove is null || (!ReferenceEquals(followingMove, move) && !move.Continues(followingMove)))
+        {
+            followOffset = Center - WorldTransform.ToWorldPoint(move.Steps[0].Position);
+            followInterrupted = Zoom != TargetZoom;
+        }
+
+        followingMove = move;
+        followInterrupted |= dragging;
+
+        if (followInterrupted)
+        {
+            return false;
+        }
+
+        // Ease any initial offset away over the first step, then use exactly
+        // the position and playback time of the sprite, including turns.
+        double duration = Math.Clamp(move.Steps[1].Start.TotalMilliseconds, 1, 320);
+        double t = Math.Clamp(elapsed.TotalMilliseconds / duration, 0, 1);
+        double remainder = 1 - (t * t * (3 - (2 * t)));
+
+        return LookAt(move.Sample(elapsed).Center + (followOffset * remainder));
+    }
+
     public bool LookAt(Point point)
     {
         Point center = EnsureWorldBounds(currentState, point);
@@ -88,6 +124,8 @@ internal sealed class WorldCamera
 
     public bool PanTo(Point point)
     {
+        followInterrupted = true;
+
         return SetState(currentState with
         {
             Target = EnsureWorldBounds(currentState, point),
@@ -108,11 +146,15 @@ internal sealed class WorldCamera
 
     public bool Move(Vector delta)
     {
+        followInterrupted = true;
+
         return SetState(Translate(currentState, delta));
     }
 
     public bool PanBy(Vector delta)
     {
+        followInterrupted = true;
+
         return SetState(currentState with
         {
             Target = EnsureWorldBounds(currentState, currentState.Target + delta),
@@ -123,6 +165,8 @@ internal sealed class WorldCamera
 
     public bool ZoomTo(double zoom, Point anchor)
     {
+        followInterrupted = true;
+
         return SetState(currentState with
         {
             TargetZoom = Math.Clamp(zoom, MinZoom, MaxZoom),

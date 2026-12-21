@@ -50,13 +50,16 @@ internal sealed class BattleRenderOperation(
 
         SKCanvas canvas = lease.SkCanvas;
 
+        SKRect sceneBounds = canvas.TotalMatrix.MapRect(bounds.ToSKRect());
         canvas.Save();
         canvas.Concat(in skiaTransform);
 
         bool measure = diagnostics.IsEnabled;
         long renderStartTimestamp = measure ? Stopwatch.GetTimestamp() : 0;
 
-        renderer.Render(canvas, content, state, animation, transition, sideSwitch, assets, loopTime, sequenceTime, transitionTime, sideSwitchTime, renderResolution, lightOverlay, hitboxOverlay);
+        MacSpatial? fx = transition is null && sideSwitch is null ? MacSpatial.Begin(lease, renderResolution, sceneBounds) : null;
+        renderer.Render(fx?.Canvas ?? canvas, content, state, animation, transition, sideSwitch, assets, loopTime, sequenceTime, transitionTime, sideSwitchTime, fx is null ? renderResolution : 1f, lightOverlay, hitboxOverlay);
+        fx?.Present(canvas);
 
         canvas.Restore();
 

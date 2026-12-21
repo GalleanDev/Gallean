@@ -3,7 +3,7 @@ using Gallean.Engine;
 
 namespace Gallean.Client;
 
-internal sealed partial class LeaderPurchaseViewModel : AbstractGameScreenViewModel
+internal sealed partial class LeaderPurchaseViewModel : PurchaseScreenViewModel
 {
     private readonly WorldFortificationId fortificationId;
 
@@ -21,59 +21,49 @@ internal sealed partial class LeaderPurchaseViewModel : AbstractGameScreenViewMo
     [ObservableProperty]
     public partial IReadOnlyList<LeaderPurchaseItemViewModel> Options { get; private set; } = [];
 
-    protected override bool TryClose()
-    {
-        CloseSelf();
-
-        return true;
-    }
-
-    protected override void OnSnapshotChanged(GameSnapshot current)
-    {
-        RefreshView();
-    }
-
-    private void RefreshView()
+    protected override void RefreshView()
     {
         Options = BuildOptions();
     }
 
-    public async Task PurchaseAsync(LeaderPurchaseItemViewModel item)
+    public Task PurchaseAsync(LeaderPurchaseItemViewModel item)
     {
-        if (await TryDispatchWorldActionAsync(new WorldPurchaseLeaderCommand(fortificationId, item.LeaderId)))
-        {
-            CloseSelf();
-        }
+        return PurchaseAsync(new WorldPurchaseLeaderCommand(fortificationId, item.LeaderId));
     }
 
     private IReadOnlyList<LeaderPurchaseItemViewModel> BuildOptions()
     {
         WorldPlayer player = WorldState.Players[ViewPlayerId];
         WorldRaceDefinition race = GameModel.Definitions.GetRace(player.Race);
+        IGameTextProvider texts = GameModel.Texts;
 
         List<LeaderPurchaseItemViewModel> result = [];
 
         foreach (UnitDefinitionId leaderId in race.Leaders)
         {
             UnitDefinition definition = GameModel.Definitions.GetUnit(leaderId);
-            string name = GameModel.Texts.GetGlobalText(definition.NameTextId).Text;
-            string description = GameModel.Texts.GetGlobalText(definition.DescriptionTextId).Text;
+            string name = texts.GetGlobalText(definition.NameTextId).Text;
+            string description = texts.GetGlobalText(definition.DescriptionTextId).Text;
             string? unavailableReason;
 
             WorldPurchaseLeaderCommand command = new(fortificationId, leaderId);
-            WorldCommandResult commandResult = GameModel.World.DryRunCommand(command);
+            WorldCommandError? error = GameModel.World.GetCommandError(command);
 
-            if (commandResult.Failed && commandResult.Error.Value != WorldCommandError.InsufficientResources)
+            if (error is not null and not WorldCommandError.InsufficientResources)
             {
-                unavailableReason = FormatUnavailability(commandResult.Error.Value, definition);
+                unavailableReason = FormatUnavailability(error.Value, definition);
             }
             else
             {
                 unavailableReason = null;
             }
 
-            WorldUnit unit = new(UnitDetailsViewModel.PreviewUnitId, leaderId, definition.MaxHitpoints, Experience: 0, definition.Level, [], null, false);
-            UnitDetailsViewModel details = UnitDetailsViewModel.CreateFromWorld(unit, null, GameModel.Definitions, GameModel.Texts, GameModel.Stats);
+            Lazy<UnitDetailsViewModel> details = new(() =>
+            {
+                WorldUnit unit = new(UnitDetailsViewModel.PreviewUnitId, leaderId, definition.MaxHitpoints, Experience: 0, definition.Level, [], null, false);
+
+                return UnitDetailsViewModel.CreateFromWorld(unit, null, GameModel.Definitions, texts, GameModel.Stats);
+            });
 
             result.Add(new LeaderPurchaseItemViewModel(
                 this,

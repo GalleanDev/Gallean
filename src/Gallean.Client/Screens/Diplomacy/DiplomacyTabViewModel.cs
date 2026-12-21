@@ -17,7 +17,7 @@ internal sealed partial class DiplomacyTabViewModel : ManagementTabViewModel
     {
         Screen = screen;
 
-        RefreshView();
+        RefreshWhenSelected(RefreshView);
     }
 
     public override string TabHeader => Tr("Diplomacy");
@@ -171,7 +171,7 @@ internal sealed partial class DiplomacyTabViewModel : ManagementTabViewModel
 
     protected override void OnSnapshotChanged(GameSnapshot current)
     {
-        RefreshView();
+        RefreshWhenSelected(RefreshView);
     }
 
     private async Task GiveGoldAsync(DiplomacyPlayerViewModel player, int gold)

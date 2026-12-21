@@ -12,6 +12,11 @@ internal sealed partial class AssetProvider : IAssetProvider, IDisposable
     private readonly AssetCache<Sprite> spriteCache;
     private readonly AssetCache<Animation> animationCache;
     private readonly AssetCache<Sound> soundCache;
+    private int imageRevision;
+
+    public int ImageRevision => Volatile.Read(ref imageRevision);
+
+    public Language? AudioLanguage => gameSettingsSource.Current.EffectiveAudioLanguage;
 
     private AssetProvider(
         IAssetSource<SKImage> assetSource,
@@ -110,6 +115,7 @@ internal sealed partial class AssetProvider : IAssetProvider, IDisposable
             imageDecoder.MaxPixelScale = maxPixelScale;
             spriteCache.Clear();
             animationCache.Clear();
+            Interlocked.Increment(ref imageRevision);
         }
     }
 

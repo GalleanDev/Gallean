@@ -5,7 +5,7 @@ namespace Gallean.Client.Tests;
 
 public sealed class BattleRenderContentProviderTests
 {
-    private static SKImage MakeGradientImage(int width, int height, SKColor top, SKColor bottom)
+    internal static SKImage MakeGradientImage(int width, int height, SKColor top, SKColor bottom)
     {
         SKImageInfo info = new(width, height, SKColorType.Bgra8888, SKAlphaType.Premul);
 
@@ -56,7 +56,23 @@ public sealed class BattleRenderContentProviderTests
             SnowConfiguration: null,
             AnimationRate.Sprites);
 
-        BattleGround ground = new BattleRenderContentProvider().Get(state, assets).Ground;
+        BattleRenderContentProvider provider = new();
+        BattleRenderContent content = provider.Get(state, assets);
+        BattleGround ground = content.Ground;
+
+        Assert.That(provider.Get(state, assets), Is.SameAs(content));
+        Assert.That(provider.Get(state with { }, assets), Is.Not.SameAs(content));
+
+        using TestAssetProvider replacement = new TestAssetProviderBuilder()
+            .ResolveSprite(_ => background, long.MaxValue)
+            .ResolveAnimation(_ => null, long.MaxValue)
+            .ResolveSound(_ => null, long.MaxValue)
+            .Build();
+
+        BattleRenderContent changed = provider.Get(state, replacement);
+        Assert.That(changed.Ground, Is.Not.SameAs(ground));
+        replacement.SetMaxPixelScale(2);
+        Assert.That(provider.Get(state, replacement).Ground, Is.Not.SameAs(changed.Ground));
 
         Assert.That(ground.Bounds, Is.EqualTo(new Rect(-245.0, 0.0, 1440.0, 600.0)));
         Assert.That(ground.Columns, Is.EqualTo(360));

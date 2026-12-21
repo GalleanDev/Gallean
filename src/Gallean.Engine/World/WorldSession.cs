@@ -12,6 +12,11 @@ public sealed class WorldSession
     public WorldState State => engine.State;
     public IObservable<EngineStep<WorldState, WorldEvent>> Events => engine.Events;
 
+    public WorldCommandError? GetCommandError<TResult>(IWorldCommand<TResult> command)
+    {
+        return engine.GetCommandError(command);
+    }
+
     public ICommandResult<WorldCommandError, WorldEvent, TResult> DispatchCommand<TResult>(
         IWorldCommand<TResult> command,
         bool dryRun = false)

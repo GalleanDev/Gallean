@@ -549,6 +549,12 @@ public sealed class BattleScreenViewModelTests
 
         BattleUnitCardViewModel target = Assert.NotNull(viewModel.TargetUnit);
 
+        BattleRenderState selected = viewModel.RenderState;
+        viewModel.Hover(null);
+        Assert.That(viewModel.RenderState.HitTargets, Is.SameAs(selected.HitTargets));
+        Assert.That(viewModel.RenderState.LightConfiguration, Is.SameAs(selected.LightConfiguration));
+        viewModel.Hover(new BattleGridTile(BattleSide.Defender, GridPosition.FrontBottom));
+        Assert.That(viewModel.TargetUnit, Is.SameAs(target));
         Assert.That(target.UnitId, Is.EqualTo(enemyId));
         Assert.That(target.Side, Is.EqualTo(BattleSide.Defender));
         Assert.That(target.IconKey, Is.EqualTo(new AssetSpriteKey.UnitPortrait(enemyDefinition.Id) { ModId = null }));
@@ -3635,8 +3641,7 @@ public sealed class BattleScreenViewModelTests
         Assert.That(viewModel.CursorType, Is.EqualTo(AssetAnimationKey.CursorType.BattleDefault));
     }
 
-    [Test]
-    public async Task LoadTest()
+    private static async Task<(GameModel Model, BattleModel Battle)> CreateLoadBattleAsync()
     {
         UnitDefinition attackerDefinition = TestHelpers.SimpleUnitDefinition("attacker", maxHitpoints: 100, initiative: 50, damage: 10);
         UnitDefinition enemyDefinition = TestHelpers.SimpleUnitDefinition("enemy", maxHitpoints: 30, initiative: 30, damage: 5);
@@ -3685,6 +3690,55 @@ public sealed class BattleScreenViewModelTests
         });
         BattleModel battle = Assert.NotNull(gameModel.ActiveBattle);
 
+        return (gameModel, battle);
+    }
+
+    [Test]
+    public async Task PrepareSceneAndActionsBeforeFirstFrame()
+    {
+        (GameModel gameModel, BattleModel battle) = await CreateLoadBattleAsync();
+        TestAssetProviderBuilder builder = new();
+        Sprite sprite = builder.CreateSprite(SKColors.Transparent, 80, 120);
+        Animation pose = builder.CreateAnimation(new AssetAnimationMetadata(
+            FrameCount: 1, Width: 80, Height: 120, OffsetX: 375, OffsetY: 420, TriggerFrame: null, SecondTriggerFrame: null), [sprite]);
+
+        using SKImage depth = BattleRenderContentProviderTests.MakeGradientImage(288, 120, SKColors.White, SKColors.Black);
+        Sprite background = builder.CreateSprite(SKColors.Gray, 288, 120);
+        background = background with
+        {
+            Metadata = new AssetSpriteMetadata(1440, 600, 288, 120, -245, 0, Additive: false),
+            Normal = background.Image,
+            Depth = depth,
+            Albedo = background.Image
+        };
+
+        using TestAssetProvider assets = builder
+            .ResolveSprite(key => key is AssetSpriteKey.BattleBackground ? background : sprite, long.MaxValue)
+            .ResolveAnimation(key => key is AssetAnimationKey.BattleUnit ? pose : null, long.MaxValue)
+            .ResolveSound(_ => null, long.MaxValue)
+            .Build();
+
+        GameViewModel game = new TestGameViewModelBuilder().WithAssets(assets).Build();
+        MusicQueue music = MusicQueue.Create([new AssetSoundKey.BattleMusic(Variant: 0) { ModId = null }], isLooping: true);
+        BattleScreenViewModel screen = new(gameModel, battle, game, assets, new AssetPreloader(assets), music, new RandomProvider(0));
+        await screen.LoadAsync();
+
+        BattleRenderContentProvider prepared = Assert.NotNull(screen.PreparedContent);
+        int reads = assets.RequiredAssets.Count;
+        Assert.That(reads, Is.GreaterThan(0));
+        Assert.That(assets.OptionalAssets.OfType<AssetAnimationKey.Cursor>().Count(), Is.EqualTo(8));
+        Assert.That(assets.OptionalAssets.OfType<AssetSoundKey.BattleUnitAttack>(), Is.Not.Empty);
+        prepared.Get(screen.RenderState, assets);
+        Assert.That(assets.RequiredAssets, Has.Count.EqualTo(reads));
+
+        game.OpenScreen(screen);
+        game.CloseScreen(screen);
+    }
+
+    [Test]
+    public async Task LoadTest()
+    {
+        (GameModel gameModel, BattleModel battle) = await CreateLoadBattleAsync();
         TestAssetProviderBuilder assetBuilder = new();
         Sprite sprite = assetBuilder.CreateSprite(SKColors.Transparent, 80, 120);
         Animation animation = assetBuilder.CreateAnimation(new AssetAnimationMetadata(FrameCount: 1, Width: 80, Height: 120, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null), [sprite]);

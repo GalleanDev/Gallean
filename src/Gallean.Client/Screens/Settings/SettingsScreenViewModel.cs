@@ -46,7 +46,7 @@ internal sealed class SettingsScreenViewModel : AbstractScreenViewModel
     public int MinVolume => GameSettings.MinVolume;
     public int MaxVolume => GameSettings.MaxVolume;
 
-    public IReadOnlyList<int> RenderResolutions { get; } = [50, 75, 100];
+    public IReadOnlyList<int> RenderResolutions { get; } = OperatingSystem.IsMacOS() ? [50, 67, 75, 100] : [50, 75, 100];
     public IReadOnlyList<UiSize> UiSizes => Enum.GetValues<UiSize>();
     public IReadOnlyList<int> AutoSaveIntervals => [1, 3, 5, 10, 0];
     public IReadOnlyList<int> AutoSaveLimits { get; } = [1, 3, 5, 10, 20];

@@ -97,6 +97,71 @@ public sealed class BattleRendererTests
     }
 
     [Test]
+    public void SpriteLightsTest()
+    {
+        TestAssetProviderBuilder builder = new();
+        Sprite background = builder.CreateSprite(SKColors.Gray, 950, 600) with
+        {
+            Normal = builder.CreateSprite(SKColors.Blue, 950, 600).Image,
+            Depth = builder.CreateSprite(SKColors.Black, 950, 600).Image,
+            Albedo = builder.CreateSprite(SKColors.Gray, 950, 600).Image
+        };
+        Sprite effect = builder.CreateSprite(SKColors.Transparent, 20, 20, 0, 10) with
+        {
+            Lights = [new SpriteLight(new Point(10, 10), 30, new Vector3D(1, 0, 0), 1)]
+        };
+        Animation animation = new(new AssetAnimationMetadata(1, 20, 20, 0, 10, null, null), [effect], hitMask: null);
+
+        using TestAssetProvider assets = builder
+            .ResolveSprite(_ => background, long.MaxValue)
+            .ResolveAnimation(_ => animation, long.MaxValue)
+            .ResolveSound(_ => null, long.MaxValue)
+            .Build();
+
+        BattleRenderState state = new(
+            ModId: null,
+            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Capital(WorldRace.Undead), 0) { ModId = null },
+            new BattleMarkerConfiguration(0.5, 0.5),
+            Units: [],
+            Placeholders: [],
+            HitTargets: [],
+            BattleLightConfiguration.MakeMidday([]),
+            FluidConfigurations: [],
+            RainConfiguration: null,
+            SnowConfiguration: null,
+            AnimationRate.Sprites);
+
+        AssetAnimationKey.BattleEffect.Item key = new(AssetAnimationKey.BattleEffect.ItemType.Orb) { ModId = null };
+        TimeSpan duration = TimeSpan.FromSeconds(1);
+        AnimationSequence sequence = new(duration,
+        [
+            new AnimationClip(key, new AnimationPlacement(new Point(90, 80), 1, default), TimeSpan.Zero, duration),
+            new AnimationClip(key, new AnimationPlacement(new Point(790, 80), 1, default), TimeSpan.Zero, duration)
+        ], Sounds: [], Properties: [], Pauses: []);
+        BattleAnimationState playback = new(sequence, Units: [], Effects: [], Animations: [key], Shakes: [], AnimationRate.Sprites);
+        BattleRenderContent content = new BattleRenderContentProvider().Get(state, assets);
+        BattleRenderer renderer = new();
+
+        using SKSurface surface = SKSurface.Create(new SKImageInfo(950, 600, SKColorType.Bgra8888, SKAlphaType.Premul));
+
+        void Draw(TimeSpan time)
+        {
+            renderer.Render(surface.Canvas, content, state, playback, null, null, assets, time, time, TimeSpan.Zero, TimeSpan.Zero,
+                renderResolution: 1.0f, lightOverlay: true, hitboxOverlay: false);
+        }
+
+        Draw(TimeSpan.Zero);
+        using SKPixmap pixels = surface.PeekPixels();
+        Assert.That(pixels.GetPixelColor(100, 100), Is.EqualTo(SKColors.Red));
+        Assert.That(pixels.GetPixelColor(800, 100), Is.EqualTo(SKColors.Red));
+
+        Draw(duration);
+        using SKPixmap expired = surface.PeekPixels();
+        Assert.That(expired.GetPixelColor(100, 100), Is.Not.EqualTo(SKColors.Red));
+        Assert.That(expired.GetPixelColor(800, 100), Is.Not.EqualTo(SKColors.Red));
+    }
+
+    [Test]
     public void SideSwitchTest()
     {
         using SKImage image = MakeImage(288, 120, SKColors.Gray);
@@ -279,5 +344,51 @@ public sealed class BattleRendererTests
 
         Assert.That(CountPixels(pixmap, new SKColor(10, 200, 30)), Is.EqualTo(2501));
         Assert.That(CountPixels(pixmap, SKColors.Red), Is.EqualTo(2646));
+    }
+
+    [Test]
+    public void ReusedSnowSurfaceOverwritesTransparentPixels()
+    {
+        SKImageInfo info = new(127, 71, SKColorType.Bgra8888, SKAlphaType.Premul);
+        using SKSurface reference = SKSurface.Create(info);
+        using SKSurface actual = SKSurface.Create(info);
+        using SKShader flakes = SKShader.CreateLinearGradient(
+            new SKPoint(13, 0), new SKPoint(47, 0),
+            new SKColor[] { SKColors.Transparent, new SKColor(80, 120, 160, 127) },
+            SKShaderTileMode.Clamp);
+        using SKPaint paint = new() { Shader = flakes };
+
+        foreach (SKSurface target in new[] { reference, actual })
+        {
+            target.Canvas.Clear(SKColors.Navy);
+            target.Canvas.ClipRect(new SKRect(3, 5, 120, 61));
+            target.Canvas.Translate(7.5f, 4.75f);
+            target.Canvas.Scale(1.75f);
+        }
+
+        using ScaledSurface fresh = ScaledSurface.Create(reference.Canvas, 0.5f, SKMatrix.Identity);
+        fresh.Canvas.DrawRect(fresh.Canvas.LocalClipBounds, paint);
+        fresh.DrawTo(reference.Canvas);
+
+        using ScaledSurface reused = ScaledSurface.Create(actual.Canvas, 0.5f, SKMatrix.Identity);
+        reused.Canvas.Clear(SKColors.Red);
+        paint.BlendMode = SKBlendMode.Src;
+        reused.Canvas.DrawPaint(paint);
+        reused.DrawTo(actual.Canvas);
+
+        using SKImage expected = reference.Snapshot();
+        using SKImage observed = actual.Snapshot();
+        using SKPixmap left = expected.PeekPixels();
+        using SKPixmap right = observed.PeekPixels();
+        for (int y = 0; y < info.Height; y++)
+        {
+            for (int x = 0; x < info.Width; x++)
+            {
+                if (left.GetPixelColor(x, y) != right.GetPixelColor(x, y))
+                {
+                    Assert.Fail($"Snow pixel differs at ({x}, {y}).");
+                }
+            }
+        }
     }
 }

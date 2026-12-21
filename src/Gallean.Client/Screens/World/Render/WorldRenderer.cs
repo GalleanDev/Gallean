@@ -44,6 +44,12 @@ internal sealed partial class WorldRenderer
         {
             RenderBattleTransition(canvas, content, state, transition, assets, loopTime, animationTime, terrainExpansionTime, renderResolution, hitboxOverlay);
         }
+        else if (OperatingSystem.IsMacOS() && renderResolution < 1 && canvas.Context != null)
+        {
+            using var reduced = ScaledSurface.Create(canvas, renderResolution, SKMatrix.Identity);
+            RenderScene(reduced.Canvas, content, state, assets, loopTime, animationTime, terrainExpansionTime, hitboxOverlay);
+            reduced.DrawTo(canvas);
+        }
         else
         {
             RenderScene(canvas, content, state, assets, loopTime, animationTime, terrainExpansionTime, hitboxOverlay);
@@ -141,8 +147,19 @@ internal sealed partial class WorldRenderer
         int frameIndex = AnimationRate.Sprites.GetFrameIndex(loopTime);
         IReadOnlyList<AnimationRenderItem> animations = BuildAnimationRenderItems(state, loopTime, animationTime, terrainExpansionTime);
 
-        DrawBackdrop(canvas, content, visible);
-        DrawTerrain(canvas, content, frameIndex, loopTime, terrainExpansionTime, visible);
+        // The map is a convex diamond. If even the padded viewport is inside
+        // it, the backdrop and both non-rectangular clips have no visible work.
+        SKPath map = content.MapClip;
+        SKRect box = visible.ToSKRect();
+        bool clipMap = !map.IsConvex || !map.Contains(box.Left, box.Top) ||
+                       !map.Contains(box.Right, box.Top) || !map.Contains(box.Left, box.Bottom) ||
+                       !map.Contains(box.Right, box.Bottom);
+        if (clipMap)
+        {
+            DrawBackdrop(canvas, content, visible);
+        }
+
+        DrawTerrain(canvas, content, frameIndex, loopTime, terrainExpansionTime, visible, clipMap);
         DrawMapGrid(canvas, content);
         DrawReach(canvas, content);
 
@@ -161,7 +178,7 @@ internal sealed partial class WorldRenderer
         DrawStackGhosts(canvas, content, animations, assets, frameIndex, visible);
         DrawHighlights(canvas, content, assets, frameIndex, visible);
 
-        DrawClouds(canvas, content, state, assets, frameIndex, loopTime, visible);
+        DrawClouds(canvas, content, state, assets, frameIndex, loopTime, visible, clipMap);
         DrawFog(canvas, content);
         DrawFogReach(canvas, content);
 
@@ -176,12 +193,15 @@ internal sealed partial class WorldRenderer
         }
     }
 
-    private static void DrawTerrain(SKCanvas canvas, WorldRenderContent content, int frameIndex, TimeSpan loopTime, TimeSpan terrainExpansionTime, Rect visible)
+    private static void DrawTerrain(SKCanvas canvas, WorldRenderContent content, int frameIndex, TimeSpan loopTime, TimeSpan terrainExpansionTime, Rect visible, bool clipMap)
     {
         using SKPaint terrainPaint = SkiaHelpers.MakeImagePaint();
 
         canvas.Save();
-        canvas.ClipPath(content.MapClip);
+        if (clipMap)
+        {
+            canvas.ClipPath(content.MapClip);
+        }
 
         Water.Draw(canvas, content.Water, loopTime, canvas.TotalMatrix.ScaleX, frameIndex);
 
@@ -372,8 +392,6 @@ internal sealed partial class WorldRenderer
         int frameIndex,
         Rect visible)
     {
-        using SKPaint layerPaint = MakeOpacityPaint(StackGhostOpacity);
-
         IReadOnlyList<StackSprite> stacks = content.Stacks;
         int stackCount = stacks.Count;
         int animationCount = animations.Count;
@@ -381,7 +399,38 @@ internal sealed partial class WorldRenderer
         int stackCursor = 0;
         int animationCursor = 0;
 
-        canvas.SaveLayer(layerPaint);
+        // The ghost group must stay composited as a single layer. Restrict its
+        // backing store to visible sources. StackBattle is a DstOut mask only.
+        Rect? ghostBounds = null;
+        for (int i = 0; i < stackCount; i++)
+        {
+            Rect bounds = stacks[i].Bounds;
+            if (visible.Intersects(bounds))
+            {
+                ghostBounds = ghostBounds?.Union(bounds) ?? bounds;
+            }
+        }
+        for (int i = 0; i < animationCount; i++)
+        {
+            if (animations[i] is AnimationRenderItem.StackObject actor)
+            {
+                Rect body = GetStackBodyBounds(assets, actor.Center, actor.AssetKey, actor.BannerKey);
+                if (visible.Intersects(body))
+                {
+                    ghostBounds = ghostBounds?.Union(body) ?? body;
+                }
+            }
+        }
+        if (ghostBounds is not { } region)
+        {
+            return;
+        }
+
+        using SKPaint layerPaint = MakeOpacityPaint(StackGhostOpacity);
+        SKRect clip = region.Inflate(2).ToSKRect();
+        canvas.Save();
+        canvas.ClipRect(clip);
+        canvas.SaveLayer(clip, layerPaint);
 
         while (stackCursor < stackCount || animationCursor < animationCount)
         {
@@ -408,6 +457,7 @@ internal sealed partial class WorldRenderer
         }
 
         canvas.Restore();
+        canvas.Restore();
     }
 
     private static IReadOnlyList<AnimationRenderItem> BuildAnimationRenderItems(
@@ -416,6 +466,11 @@ internal sealed partial class WorldRenderer
         TimeSpan animationTime,
         TimeSpan terrainExpansionTime)
     {
+        if (state.Animation is null && state.TerrainExpansion is null && state.Cursors.Count == 0)
+        {
+            return [];
+        }
+
         List<AnimationRenderItem> items = [];
 
         if (state.Animation is not null)
@@ -443,11 +498,21 @@ internal sealed partial class WorldRenderer
             items.Add(new AnimationRenderItem.Cursor(cursor, loopTime));
         }
 
+        if (items.Count <= 1)
+        {
+            return items;
+        }
+
         return [.. items.OrderBy(item => item.Depth)];
     }
 
     private static void DrawHighlights(SKCanvas canvas, WorldRenderContent content, IAssetProvider assets, int frameIndex, Rect visible)
     {
+        if (content.Highlights.Count == 0)
+        {
+            return;
+        }
+
         Dictionary<Color, List<HighlightLayer>> groups = [];
 
         foreach (HighlightLayer highlight in content.Highlights)
@@ -572,9 +637,14 @@ internal sealed partial class WorldRenderer
 
     private static void DrawMapGrid(SKCanvas canvas, WorldRenderContent content)
     {
+        if (content.MapGrid.Count == 0)
+        {
+            return;
+        }
+
+        using SKPaint paint = SkiaHelpers.MakeImagePaint();
         foreach (MapGridLayer layer in content.MapGrid)
         {
-            using SKPaint paint = SkiaHelpers.MakeImagePaint();
             paint.Shader = layer.Shader;
 
             canvas.DrawVertices(layer.Mesh, SKBlendMode.Modulate, paint);
@@ -690,7 +760,8 @@ internal sealed partial class WorldRenderer
         IAssetProvider assets,
         int frameIndex,
         TimeSpan loopTime,
-        Rect visible)
+        Rect visible,
+        bool clipMap)
     {
         if (state.Clouds.Count <= 0)
         {
@@ -711,7 +782,10 @@ internal sealed partial class WorldRenderer
         double span = maxX - minX;
 
         canvas.Save();
-        canvas.ClipPath(content.MapClip);
+        if (clipMap)
+        {
+            canvas.ClipPath(content.MapClip);
+        }
 
         using SKPaint paint = SkiaHelpers.MakeImagePaint();
 

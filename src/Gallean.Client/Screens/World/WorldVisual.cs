@@ -40,6 +40,7 @@ internal sealed partial class WorldVisual : AbstractAnimatedVisual
     private long lastFrameTimestamp;
     private WorldRenderState? lastWorldState;
     private IAudioPlayback? animationSound;
+    private WorldScreenSnapshot? motionFrame;
 
     static WorldVisual()
     {
@@ -121,6 +122,7 @@ internal sealed partial class WorldVisual : AbstractAnimatedVisual
 
         pressedKeys.Clear();
         scrollHelper.HandleInputReleased();
+        motionFrame = null;
         ambientSoundController.Stop();
     }
 
@@ -283,6 +285,22 @@ internal sealed partial class WorldVisual : AbstractAnimatedVisual
         ViewModel.UpdateAlternatePathing(pressedKeys.Contains(Key.LeftCtrl) || pressedKeys.Contains(Key.RightCtrl));
     }
 
+    private void RequestWorldSnapshot()
+    {
+        WorldRenderRequest request = ViewModel.RenderRequest;
+
+        // A city keeps the world blurred and static. The first frame back
+        // on the map submits the latest state, including all intervening moves.
+        if (!ViewModel.IsActive &&
+            ViewModel.Game.TopScreen is ManagementScreenViewModel { Tabs: [CityTabViewModel, ..] } or UnitPurchaseViewModel or LeaderPurchaseViewModel &&
+            request.CanReuseBackdrop(snapshotWorker.Current?.RenderRequest))
+        {
+            return;
+        }
+
+        snapshotWorker.Request(request);
+    }
+
     private void OnLostFocus(object? sender, RoutedEventArgs e)
     {
         ReleaseInput();
@@ -313,6 +331,11 @@ internal sealed partial class WorldVisual : AbstractAnimatedVisual
 
     private void OnCameraFocusRequested(WorldPosition position, TimeSpan duration)
     {
+        if (ViewModel.IsTrackingStack)
+        {
+            return;
+        }
+
         camera.FocusOn(WorldTransform.ToWorldPoint(position), duration);
         redrawRequested = true;
     }
@@ -481,11 +504,23 @@ internal sealed partial class WorldVisual : AbstractAnimatedVisual
 
             TimeSpan now = playbackClock.Now;
 
-            snapshotWorker.Request(ViewModel.RenderRequest);
-            RegisterAnimation(snapshotWorker.Current, now);
-            ViewModel.Update(delta, animationPlayback.GetElapsed(now));
-
+            RequestWorldSnapshot();
+            // The worker can publish an extended path between OnFrame and
+            // Render. Use one snapshot for both the camera and the sprite.
             WorldScreenSnapshot? snapshot = snapshotWorker.Current;
+            RegisterAnimation(snapshot, now);
+            TimeSpan elapsed = animationPlayback.GetElapsed(now);
+            WorldRenderState.StackMove? move = snapshot?.WorldState.Animation as WorldRenderState.StackMove;
+            WorldAnimationState.StackMove? requested = ViewModel.RenderRequest.Animation as WorldAnimationState.StackMove;
+            motionFrame = move is null && requested is null ? null : snapshot;
+
+            if (ViewModel.IsActive)
+            {
+                bool follow = move is not null && requested?.StackId == move.StackId && ViewModel.IsTrackingStack;
+                redrawRequested |= camera.Follow(follow ? move : null, elapsed, panAnchor is not null);
+            }
+
+            ViewModel.Update(delta, elapsed, movementReady: requested is null || requested == snapshot?.RenderRequest.Animation);
 
             if (snapshot is not null && snapshot.RenderRequest.Animation == ViewModel.RenderRequest.Animation)
             {
@@ -529,7 +564,7 @@ internal sealed partial class WorldVisual : AbstractAnimatedVisual
 
             if (ViewModel.IsActive || ViewModel.Game.TopScreen is AbstractLiveBackgroundScreenViewModel)
             {
-                if (frameIndex != lastFrameIndex)
+                if (frameIndex != lastFrameIndex || (ViewModel.IsActive && worldState is not null && UseDisplayRate))
                 {
                     redraw = true;
                 }
@@ -556,7 +591,7 @@ internal sealed partial class WorldVisual : AbstractAnimatedVisual
             {
                 if (elapsedTime > TimeSpan.Zero)
                 {
-                    Diagnostics.AddFrame(elapsedTime, didRedraw && lastFrameDidRedraw);
+                    Diagnostics.AddFrame(elapsedTime, didRedraw, lastFrameDidRedraw);
                 }
 
                 Diagnostics.AddLoop(Stopwatch.GetElapsedTime(startTimestamp));
@@ -645,7 +680,7 @@ internal sealed partial class WorldVisual : AbstractAnimatedVisual
     {
         base.Render(context);
 
-        WorldScreenSnapshot? snapshot = snapshotWorker.Current;
+        WorldScreenSnapshot? snapshot = motionFrame ?? snapshotWorker.Current;
 
         if (snapshot is null)
         {

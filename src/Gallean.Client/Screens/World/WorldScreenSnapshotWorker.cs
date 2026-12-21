@@ -145,6 +145,23 @@ internal sealed partial class WorldScreenSnapshotWorker(
             diagnostics.AddHoverChange();
         }
 
+        // Reuse the last known scene until the fog mask and minimap are ready.
+        // Retain its request so the UI cannot advance the command queue or
+        // finish the animation on the intermediate frame.
+        if (previous is not null &&
+            previous.RenderRequest.ViewPlayerId == request.ViewPlayerId &&
+            previous.RenderRequest.FogEnabled == request.FogEnabled &&
+            request.State.TurnInfo.CurrentPlayerId == request.ViewPlayerId &&
+            previous.WorldState.Animation is WorldRenderState.StackMove old &&
+            state.Animation is WorldRenderState.StackMove next &&
+            next.Steps.Count > old.Steps.Count && next.Continues(old) &&
+            next.Steps[old.Steps.Count - 1].Start == old.Duration &&
+            request.State.Stacks.TryGetValue(next.StackId, out WorldStack? stack) && stack.OwnerId == request.ViewPlayerId)
+        {
+            await animationLeases.UpdateAsync(next, WorldAssetPreloadPlan.BuildAnimation);
+            current = previous with { WorldState = previous.WorldState with { Animation = next } };
+        }
+
         await mapObjectLeases.UpdateAsync(state.MapObjects, WorldAssetPreloadPlan.BuildObjects);
         await stackLeases.UpdateAsync(state.Stacks, WorldAssetPreloadPlan.BuildObjects);
         await cloudLeases.UpdateAsync(state.Clouds, WorldAssetPreloadPlan.BuildClouds);

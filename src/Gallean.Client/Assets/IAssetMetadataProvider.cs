@@ -2,6 +2,11 @@ namespace Gallean.Client;
 
 internal interface IAssetMetadataProvider
 {
+    // Providers with immutable assets need no invalidation.
+    int ImageRevision => 0;
+
+    Language? AudioLanguage => null;
+
     AssetSpriteMetadata GetRequiredSpriteMetadata(AssetSpriteKey key)
     {
         AssetSpriteMetadata? metadata = GetOptionalSpriteMetadata(key);
