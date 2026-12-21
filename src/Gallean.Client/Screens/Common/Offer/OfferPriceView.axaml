@@ -13,7 +13,7 @@
     </ItemsControl.ItemsPanel>
     <ItemsControl.ItemTemplate>
       <DataTemplate x:DataType="local:OfferPriceItemViewModel">
-        <StackPanel Orientation="Horizontal" Spacing="4" Background="Transparent" ToolTip.Tip="{Binding Resource.Name}">
+        <StackPanel Orientation="Horizontal" Spacing="4">
           <TextBlock Text="{Binding Resource.Value}" Classes.unaffordable="{Binding IsUnaffordable}" VerticalAlignment="Center" />
           <local:IconVisual Moniker="{Binding Resource.Icon}"
                             Width="{Binding #Root.IconSize}"
