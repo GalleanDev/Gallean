@@ -122,7 +122,7 @@
                 ToolTip.ShowDelay="0">
           <ToolTip.Tip>
             <ToolTip MaxWidth="480">
-              <StackPanel Spacing="16">
+              <StackPanel Spacing="24">
                 <StackPanel Spacing="8"
                             Grid.IsSharedSizeScope="True"
                             DataContext="{Binding Status.Income}"
