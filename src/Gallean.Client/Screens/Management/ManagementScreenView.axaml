@@ -12,21 +12,31 @@
     <Style Selector="Border.backdrop.fills-window">
       <Setter Property="Background" Value="{StaticResource WindowTranslucentBackgroundBrush}" />
     </Style>
-    <Style Selector="Border.backdrop > Panel">
+    <Style Selector="Border.backdrop > Grid">
       <Setter Property="MaxWidth" Value="1004" />
       <Setter Property="MaxHeight" Value="880" />
       <Setter Property="Margin" Value="24" />
     </Style>
-    <Style Selector="Border.backdrop.fills-window > Panel">
+    <Style Selector="Border.backdrop.has-sidebar > Grid">
+      <Setter Property="MaxWidth" Value="1328" />
+      <Setter Property="Margin" Value="94,24" />
+    </Style>
+    <Style Selector="Border.backdrop.fills-window > Grid">
       <Setter Property="MaxWidth" Value="Infinity" />
       <Setter Property="MaxHeight" Value="Infinity" />
       <Setter Property="Margin" Value="0" />
     </Style>
-    <Style Selector="Border.backdrop > Panel > Grid">
+    <Style Selector="Border.backdrop > Grid > Panel > Grid">
       <Setter Property="Margin" Value="4" />
     </Style>
-    <Style Selector="Border.backdrop.fills-window > Panel > Grid">
+    <Style Selector="Border.backdrop.fills-window > Grid > Panel > Grid">
       <Setter Property="Margin" Value="0" />
+    </Style>
+
+    <Style Selector="ContentControl.sidebar">
+      <Setter Property="Width" Value="300" />
+      <Setter Property="Margin" Value="0,0,24,0" />
+      <Setter Property="VerticalAlignment" Value="Center" />
     </Style>
 
     <Style Selector="TextBlock.tab">
@@ -92,52 +102,65 @@
   </UserControl.Styles>
 
   <Panel>
-    <Border Classes="backdrop" Classes.fills-window="{Binding Tab.FillsWindow}" local:Backdrop.CloseCommand="{Binding CloseCommand}">
-      <Panel>
-        <local:PlateChrome Classes="panel" Fill="{StaticResource PanelBodyGradientBrush}" IsVisible="{Binding !Tab.FillsWindow}" />
+    <Border Classes="backdrop"
+            Classes.fills-window="{Binding Tab.FillsWindow}"
+            Classes.has-sidebar="{Binding Tab.HasSidebar}"
+            local:Backdrop.CloseCommand="{Binding CloseCommand}">
+      <Grid ColumnDefinitions="Auto,*">
+        <ContentControl Grid.Column="0" Classes="sidebar" Content="{Binding Tab}" IsVisible="{Binding Tab.HasSidebar}">
+          <ContentControl.DataTemplates>
+            <DataTemplate x:DataType="local:QuestTabViewModel">
+              <local:QuestSidebarView />
+            </DataTemplate>
+          </ContentControl.DataTemplates>
+        </ContentControl>
 
-        <Grid RowDefinitions="Auto,*">
-          <Panel Grid.Row="1" Classes="cached" ClipToBounds="True">
-            <local:SpriteVisual Classes="site-image" SpriteKey="{Binding Tab.SiteImageKey}" />
-          </Panel>
+        <Panel Grid.Column="1">
+          <local:PlateChrome Classes="panel" Fill="{StaticResource PanelBodyGradientBrush}" IsVisible="{Binding !Tab.FillsWindow}" />
 
-          <ContentControl Grid.Row="1" Content="{Binding Tab}" />
+          <Grid RowDefinitions="Auto,*">
+            <Panel Grid.Row="1" Classes="cached" ClipToBounds="True">
+              <local:SpriteVisual Classes="site-image" SpriteKey="{Binding Tab.SiteImageKey}" />
+            </Panel>
 
-          <Grid Grid.Row="0" Classes="cached" ZIndex="1">
-            <Border Height="67" Background="{StaticResource TabBarBackgroundGradientBrush}" />
+            <ContentControl Grid.Row="1" Content="{Binding Tab}" />
 
-            <local:OrnamentRule Type="Scroll"
-                                Size="3"
-                                Margin="0,63,0,-20"
-                                VerticalAlignment="Top"
-                                IsHitTestVisible="False"
-                                Stroke="{StaticResource TabBarOrnamentBrush}"
-                                Line="{StaticResource TabBarRuleGradientBrush}"
-                                Pattern="{StaticResource TabBarPatternGradientBrush}">
-              <local:OrnamentRule.Effect>
-                <DropShadowEffect OffsetX="0" OffsetY="1" BlurRadius="4" Opacity="1" Color="{x:Static local:Theme+TabBar.OrnamentShadowColor}" />
-              </local:OrnamentRule.Effect>
-            </local:OrnamentRule>
+            <Grid Grid.Row="0" Classes="cached" ZIndex="1">
+              <Border Height="67" Background="{StaticResource TabBarBackgroundGradientBrush}" />
 
-            <Grid ColumnDefinitions="*,Auto,*" Height="67" VerticalAlignment="Top">
-              <TextBlock Grid.Column="1" Classes="tab" Text="{Binding Tab.TabHeader}" />
+              <local:OrnamentRule Type="Scroll"
+                                  Size="3"
+                                  Margin="0,63,0,-20"
+                                  VerticalAlignment="Top"
+                                  IsHitTestVisible="False"
+                                  Stroke="{StaticResource TabBarOrnamentBrush}"
+                                  Line="{StaticResource TabBarRuleGradientBrush}"
+                                  Pattern="{StaticResource TabBarPatternGradientBrush}">
+                <local:OrnamentRule.Effect>
+                  <DropShadowEffect OffsetX="0" OffsetY="1" BlurRadius="4" Opacity="1" Color="{x:Static local:Theme+TabBar.OrnamentShadowColor}" />
+                </local:OrnamentRule.Effect>
+              </local:OrnamentRule>
 
-              <Grid Grid.Column="2" ColumnDefinitions="*,Auto" Margin="16,0,24,0">
-                <ContentControl Grid.Column="0"
-                                Content="{Binding PlayerResources}"
-                                Classes="player-resources"
-                                IsVisible="{Binding Tab.FillsWindow}"
-                                Margin="0,0,16,4"
-                                HorizontalAlignment="Right"
-                                VerticalAlignment="Center" />
-                <Button Grid.Column="1" Classes="hotkey" Margin="0,20,0,0" VerticalAlignment="Top" Command="{Binding CloseCommand}">
-                  <local:IconVisual Moniker="Close" Width="12" Height="12" Foreground="{Binding $parent[Button].Foreground}" />
-                </Button>
+              <Grid ColumnDefinitions="*,Auto,*" Height="67" VerticalAlignment="Top">
+                <TextBlock Grid.Column="1" Classes="tab" Text="{Binding Tab.TabHeader}" />
+
+                <Grid Grid.Column="2" ColumnDefinitions="*,Auto" Margin="16,0,24,0">
+                  <ContentControl Grid.Column="0"
+                                  Content="{Binding PlayerResources}"
+                                  Classes="player-resources"
+                                  IsVisible="{Binding Tab.FillsWindow}"
+                                  Margin="0,0,16,4"
+                                  HorizontalAlignment="Right"
+                                  VerticalAlignment="Center" />
+                  <Button Grid.Column="1" Classes="hotkey" Margin="0,20,0,0" VerticalAlignment="Top" Command="{Binding CloseCommand}">
+                    <local:IconVisual Moniker="Close" Width="12" Height="12" Foreground="{Binding $parent[Button].Foreground}" />
+                  </Button>
+                </Grid>
               </Grid>
             </Grid>
           </Grid>
-        </Grid>
-      </Panel>
+        </Panel>
+      </Grid>
     </Border>
 
     <Panel IsVisible="{Binding !Tab.FillsWindow}">

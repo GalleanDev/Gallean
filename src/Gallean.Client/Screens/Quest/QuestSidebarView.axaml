@@ -1,0 +1,67 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:Gallean.Client"
+             x:Class="Gallean.Client.QuestSidebarView"
+             x:DataType="local:QuestTabViewModel">
+
+  <UserControl.Styles>
+    <Style Selector="Line.quest-divider">
+      <Setter Property="Margin" Value="12,16,12,14" />
+      <Setter Property="Stretch" Value="Fill" />
+      <Setter Property="StartPoint" Value="0,0" />
+      <Setter Property="EndPoint" Value="1,0" />
+      <Setter Property="Stroke" Value="{StaticResource DividerBrush}" />
+      <Setter Property="StrokeThickness" Value="1" />
+      <Setter Property="StrokeDashArray" Value="4,3" />
+    </Style>
+  </UserControl.Styles>
+
+  <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto" Margin="6,10,6,8">
+    <Border Grid.Row="0"
+            Classes="frame"
+            Width="128"
+            Height="128"
+            CornerRadius="64"
+            BorderThickness="2"
+            HorizontalAlignment="Center"
+            Margin="0,4,0,18">
+      <local:SpriteVisual SpriteKey="{Binding LordPortraitKey}" Stretch="UniformToFill" />
+    </Border>
+
+    <local:OutlinedTextBlock Grid.Row="1"
+                             Text="{Binding Title}"
+                             Classes="h3"
+                             Foreground="{StaticResource HighlightTextBrush}"
+                             TextWrapping="Wrap"
+                             TextAlignment="Center"
+                             HorizontalAlignment="Center" />
+
+    <Line Grid.Row="2" Classes="quest-divider" />
+
+    <TextBlock Grid.Row="3" Text="{local:Text 'Objective'}" Classes="label" HorizontalAlignment="Center" />
+
+    <TextBlock Grid.Row="4"
+               Text="{Binding Objective}"
+               Classes="prose"
+               Foreground="{StaticResource PrimaryTextBrush}"
+               TextAlignment="Center"
+               Margin="4,8,4,0"
+               IsVisible="{Binding Objective, Converter={x:Static ObjectConverters.IsNotNull}}" />
+
+    <TextBlock Grid.Row="4"
+               Text="{local:Text 'No scenario objective'}"
+               Classes="prose"
+               Foreground="{StaticResource SecondaryTextBrush}"
+               TextAlignment="Center"
+               Margin="4,8,4,0"
+               IsVisible="{Binding Objective, Converter={x:Static ObjectConverters.IsNull}}" />
+
+    <TextBlock Grid.Row="5"
+               Text="{Binding TurnText}"
+               Classes="caption"
+               Foreground="{StaticResource SecondaryTextBrush}"
+               HorizontalAlignment="Center"
+               Margin="0,18,0,0" />
+  </Grid>
+
+</UserControl>

@@ -23,16 +23,6 @@
       <Setter Property="VerticalAlignment" Value="Center" />
     </Style>
 
-    <Style Selector="Line.quest-divider">
-      <Setter Property="Margin" Value="12,16,12,14" />
-      <Setter Property="Stretch" Value="Fill" />
-      <Setter Property="StartPoint" Value="0,0" />
-      <Setter Property="EndPoint" Value="1,0" />
-      <Setter Property="Stroke" Value="{StaticResource DividerBrush}" />
-      <Setter Property="StrokeThickness" Value="1" />
-      <Setter Property="StrokeDashArray" Value="4,3" />
-    </Style>
-
     <Style Selector="local|SpriteVisual.event-portrait">
       <Setter Property="Width" Value="186" />
       <Setter Property="Height" Value="240" />
@@ -119,143 +109,87 @@
     </Style>
   </UserControl.Styles>
 
-  <Panel Background="Transparent">
-    <Grid ColumnDefinitions="300,18,*" MaxWidth="1320" Margin="18">
+  <ScrollViewer x:Name="HistoryScroll"
+                Margin="18"
+                Background="Transparent"
+                HorizontalScrollBarVisibility="Disabled"
+                VerticalScrollBarVisibility="Auto"
+                ScrollChanged="OnHistoryScrollChanged">
+    <StackPanel Spacing="12" Margin="10,2">
 
-      <Panel Grid.Column="0" VerticalAlignment="Center">
-        <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto" Margin="6,10,6,8">
-          <Border Grid.Row="0"
-                  Classes="frame"
-                  Width="128"
-                  Height="128"
-                  CornerRadius="64"
-                  BorderThickness="2"
-                  HorizontalAlignment="Center"
-                  Margin="0,4,0,18">
-            <local:SpriteVisual SpriteKey="{Binding LordPortraitKey}" Stretch="UniformToFill" />
-          </Border>
+      <StackPanel Spacing="4" IsVisible="{Binding HasBriefing}">
+        <Grid Classes="history-header" ColumnDefinitions="*,Auto,*">
+          <Rectangle Grid.Column="0" />
+          <TextBlock Grid.Column="1" Text="{local:Text 'Briefing'}" Classes="label" />
+          <Rectangle Grid.Column="2" />
+        </Grid>
+        <Border Classes="dialog-card briefing">
+          <TextBlock local:ScenarioText.Spans="{Binding Briefing}" Classes="prose dialog-text" />
+        </Border>
+      </StackPanel>
 
-          <local:OutlinedTextBlock Grid.Row="1"
-                                   Text="{Binding Title}"
-                                   Classes="h3"
-                                   Foreground="{StaticResource HighlightTextBrush}"
-                                   TextWrapping="Wrap"
-                                   TextAlignment="Center"
-                                   HorizontalAlignment="Center" />
-
-          <Line Grid.Row="2" Classes="quest-divider" />
-
-          <TextBlock Grid.Row="3" Text="{local:Text 'Objective'}" Classes="label" HorizontalAlignment="Center" />
-
-          <TextBlock Grid.Row="4"
-                     Text="{Binding Objective}"
-                     Classes="prose"
-                     Foreground="{StaticResource PrimaryTextBrush}"
-                     TextAlignment="Center"
-                     Margin="4,8,4,0"
-                     IsVisible="{Binding Objective, Converter={x:Static ObjectConverters.IsNotNull}}" />
-
-          <TextBlock Grid.Row="4"
-                     Text="{local:Text 'No scenario objective'}"
-                     Classes="prose"
-                     Foreground="{StaticResource SecondaryTextBrush}"
-                     TextAlignment="Center"
-                     Margin="4,8,4,0"
-                     IsVisible="{Binding Objective, Converter={x:Static ObjectConverters.IsNull}}" />
-
-          <TextBlock Grid.Row="5"
-                     Text="{Binding TurnText}"
+      <ItemsControl ItemsSource="{Binding Dialogs}">
+        <local:Blankslate.Content>
+          <TextBlock Text="{local:Text 'Nothing has been said yet.'}"
                      Classes="caption"
                      Foreground="{StaticResource SecondaryTextBrush}"
                      HorizontalAlignment="Center"
-                     Margin="0,18,0,0" />
-        </Grid>
-      </Panel>
-
-        <Grid Grid.Column="2">
-          <ScrollViewer x:Name="HistoryScroll"
-                        Classes="list"
-                        VerticalScrollBarVisibility="Auto"
-                        ScrollChanged="OnHistoryScrollChanged">
-            <StackPanel Spacing="12" Margin="10,2">
-
-              <StackPanel Spacing="4" IsVisible="{Binding HasBriefing}">
-                <Grid Classes="history-header" ColumnDefinitions="*,Auto,*">
-                  <Rectangle Grid.Column="0" />
-                  <TextBlock Grid.Column="1" Text="{local:Text 'Briefing'}" Classes="label" />
-                  <Rectangle Grid.Column="2" />
-                </Grid>
-                <Border Classes="dialog-card briefing">
-                  <TextBlock local:ScenarioText.Spans="{Binding Briefing}" Classes="prose dialog-text" />
-                </Border>
-              </StackPanel>
-
-              <ItemsControl ItemsSource="{Binding Dialogs}">
-                <local:Blankslate.Content>
-                  <TextBlock Text="{local:Text 'Nothing has been said yet.'}"
-                             Classes="caption"
-                             Foreground="{StaticResource SecondaryTextBrush}"
-                             HorizontalAlignment="Center"
-                             Margin="0,12"
-                             IsVisible="{Binding !HasBriefing}" />
-                </local:Blankslate.Content>
+                     Margin="0,12"
+                     IsVisible="{Binding !HasBriefing}" />
+        </local:Blankslate.Content>
+        <ItemsControl.ItemsPanel>
+          <ItemsPanelTemplate>
+            <StackPanel Spacing="12" />
+          </ItemsPanelTemplate>
+        </ItemsControl.ItemsPanel>
+        <ItemsControl.ItemTemplate>
+          <DataTemplate x:DataType="local:QuestDialogViewModel">
+            <StackPanel Spacing="4">
+              <Grid Classes="history-header" ColumnDefinitions="*,Auto,*">
+                <Rectangle Grid.Column="0" />
+                <TextBlock Grid.Column="1" Text="{Binding TurnText}" Classes="label" />
+                <Rectangle Grid.Column="2" />
+              </Grid>
+              <ItemsControl ItemsSource="{Binding Messages}">
                 <ItemsControl.ItemsPanel>
                   <ItemsPanelTemplate>
-                    <StackPanel Spacing="12" />
+                    <StackPanel Spacing="2" />
                   </ItemsPanelTemplate>
                 </ItemsControl.ItemsPanel>
                 <ItemsControl.ItemTemplate>
-                  <DataTemplate x:DataType="local:QuestDialogViewModel">
-                    <StackPanel Spacing="4">
-                      <Grid Classes="history-header" ColumnDefinitions="*,Auto,*">
-                        <Rectangle Grid.Column="0" />
-                        <TextBlock Grid.Column="1" Text="{Binding TurnText}" Classes="label" />
-                        <Rectangle Grid.Column="2" />
-                      </Grid>
-                      <ItemsControl ItemsSource="{Binding Messages}">
-                        <ItemsControl.ItemsPanel>
-                          <ItemsPanelTemplate>
-                            <StackPanel Spacing="2" />
-                          </ItemsPanelTemplate>
-                        </ItemsControl.ItemsPanel>
-                        <ItemsControl.ItemTemplate>
-                          <DataTemplate x:DataType="local:QuestMessageViewModel">
-                            <Grid Classes="dialog-line"
-                                  Classes.right="{Binding HasRightPortrait}"
-                                  Classes.narration="{Binding IsNarration}"
-                                  local:PortraitScope.IsFacingLeft="{Binding HasRightPortrait}"
-                                  ColumnDefinitions="Auto,*,Auto">
-                              <local:SpriteVisual Grid.Column="0" Classes="event-portrait portrait" SpriteKey="{Binding Message.PortraitKey}" Margin="0,0,12,0" IsVisible="{Binding HasLeftPortrait}" />
-                              <Panel Grid.Column="1" Classes="dialog-bubble">
-                                <Border Classes="dialog-card">
-                                  <StackPanel>
-                                    <TextBlock Classes="caption dialog-speaker"
-                                               Text="{Binding Message.PortraitName}"
-                                               IsVisible="{Binding HasSpeaker}" />
-                                    <TextBlock Classes="prose dialog-emote"
-                                               Text="{Binding Message.Emote}"
-                                               IsVisible="{Binding Message.Emote, Converter={x:Static ObjectConverters.IsNotNull}}" />
-                                    <TextBlock Classes="prose dialog-text"
-                                               local:ScenarioText.Spans="{Binding Message.Spans}" />
-                                  </StackPanel>
-                                </Border>
-                                <Path Classes="dialog-tail" />
-                              </Panel>
-                              <local:SpriteVisual Grid.Column="2" Classes="event-portrait portrait" SpriteKey="{Binding Message.PortraitKey}" Margin="12,0,0,0" IsVisible="{Binding HasRightPortrait}" />
-                            </Grid>
-                          </DataTemplate>
-                        </ItemsControl.ItemTemplate>
-                      </ItemsControl>
-                    </StackPanel>
+                  <DataTemplate x:DataType="local:QuestMessageViewModel">
+                    <Grid Classes="dialog-line"
+                          Classes.right="{Binding HasRightPortrait}"
+                          Classes.narration="{Binding IsNarration}"
+                          local:PortraitScope.IsFacingLeft="{Binding HasRightPortrait}"
+                          ColumnDefinitions="Auto,*,Auto">
+                      <local:SpriteVisual Grid.Column="0" Classes="event-portrait portrait" SpriteKey="{Binding Message.PortraitKey}" Margin="0,0,12,0" IsVisible="{Binding HasLeftPortrait}" />
+                      <Panel Grid.Column="1" Classes="dialog-bubble">
+                        <Border Classes="dialog-card">
+                          <StackPanel>
+                            <TextBlock Classes="caption dialog-speaker"
+                                       Text="{Binding Message.PortraitName}"
+                                       IsVisible="{Binding HasSpeaker}" />
+                            <TextBlock Classes="prose dialog-emote"
+                                       Text="{Binding Message.Emote}"
+                                       IsVisible="{Binding Message.Emote, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                            <TextBlock Classes="prose dialog-text"
+                                       local:ScenarioText.Spans="{Binding Message.Spans}" />
+                          </StackPanel>
+                        </Border>
+                        <Path Classes="dialog-tail" />
+                      </Panel>
+                      <local:SpriteVisual Grid.Column="2" Classes="event-portrait portrait" SpriteKey="{Binding Message.PortraitKey}" Margin="12,0,0,0" IsVisible="{Binding HasRightPortrait}" />
+                    </Grid>
                   </DataTemplate>
                 </ItemsControl.ItemTemplate>
               </ItemsControl>
-
             </StackPanel>
-          </ScrollViewer>
-        </Grid>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
 
-    </Grid>
-  </Panel>
+    </StackPanel>
+  </ScrollViewer>
 
 </UserControl>
