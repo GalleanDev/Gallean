@@ -1034,42 +1034,14 @@
     <Setter Property="RenderTransform" Value="scaleX(-1)" />
   </Style>
   <Style Selector="Panel.iron-panel StackPanel.slots">
-    <Setter Property="Margin" Value="55.51,89,206.71,0" />
+    <Setter Property="Margin" Value="59.26,98.83,210.45,0" />
     <Setter Property="HorizontalAlignment" Value="Left" />
     <Setter Property="VerticalAlignment" Value="Top" />
     <Setter Property="Orientation" Value="Horizontal" />
-    <Setter Property="Spacing" Value="0.65" />
+    <Setter Property="Spacing" Value="8.14" />
   </Style>
   <Style Selector="Panel.iron-panel.mirrored StackPanel.slots">
-    <Setter Property="Margin" Value="206.71,89,55.51,0" />
-  </Style>
-  <Style Selector="Panel.iron-panel > Canvas.slots">
-    <Setter Property="Width" Value="225.82" />
-    <Setter Property="Height" Value="64.59" />
-    <Setter Property="Margin" Value="55.96,89,207.15,0" />
-    <Setter Property="HorizontalAlignment" Value="Left" />
-    <Setter Property="VerticalAlignment" Value="Top" />
-    <Setter Property="ClipToBounds" Value="True" />
-    <Setter Property="IsHitTestVisible" Value="False" />
-  </Style>
-  <Style Selector="Panel.iron-panel.mirrored > Canvas.slots">
-    <Setter Property="Margin" Value="207.15,89,55.96,0" />
-  </Style>
-  <Style Selector="Panel.iron-panel > Canvas.slots > Border.backdrop">
-    <Setter Property="Canvas.Top" Value="7.73" />
-    <Setter Property="Width" Value="225.82" />
-    <Setter Property="Height" Value="52.9" />
-    <Setter Property="CornerRadius" Value="3" />
-    <Setter Property="Background" Value="{StaticResource BattleUnitPanelBackdropBrush}" />
-  </Style>
-  <Style Selector="Panel.iron-panel > Canvas.slots > Panel.iron-socket-row">
-    <Setter Property="Canvas.Left" Value="-21.44" />
-  </Style>
-  <Style Selector="Panel.iron-panel > Canvas.slots > Panel.iron-socket-row > LayoutTransformControl">
-    <Setter Property="LayoutTransform" Value="rotate(90deg) scale(0.9227)" />
-  </Style>
-  <Style Selector="Panel.iron-panel > Canvas.slots > Panel.iron-socket-row > LayoutTransformControl > DockPanel">
-    <Setter Property="Height" Value="291.2" />
+    <Setter Property="Margin" Value="210.45,98.83,59.26,0" />
   </Style>
 
   <Style Selector="local|PlateChrome.pill">
