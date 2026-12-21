@@ -58,6 +58,18 @@
   </LinearGradientBrush>
   <SolidColorBrush x:Key="CloseButtonOutlineBrush" Color="{x:Static local:Theme+CloseButton.OutlineColor}" />
   <SolidColorBrush x:Key="CloseButtonShadowBrush" Color="{x:Static local:Theme+CloseButton.ShadowColor}" />
+  <SolidColorBrush x:Key="CloseButtonBorderLightBrush" Color="{x:Static local:Theme+CloseButton.BorderLightColor}" />
+  <SolidColorBrush x:Key="CloseButtonBorderBrush" Color="{x:Static local:Theme+CloseButton.BorderColor}" />
+  <SolidColorBrush x:Key="CloseButtonBorderDarkBrush" Color="{x:Static local:Theme+CloseButton.BorderDarkColor}" />
+  <SolidColorBrush x:Key="CloseButtonFaceCenterBrush" Color="{x:Static local:Theme+CloseButton.FaceCenterColor}" />
+  <SolidColorBrush x:Key="CloseButtonFaceMiddleBrush" Color="{x:Static local:Theme+CloseButton.FaceMiddleColor}" />
+  <SolidColorBrush x:Key="CloseButtonFaceEdgeBrush" Color="{x:Static local:Theme+CloseButton.FaceEdgeColor}" />
+  <SolidColorBrush x:Key="CloseButtonIconTopBrush" Color="{x:Static local:Theme+CloseButton.IconTopColor}" />
+  <SolidColorBrush x:Key="CloseButtonIconBottomBrush" Color="{x:Static local:Theme+CloseButton.IconBottomColor}" />
+  <SolidColorBrush x:Key="CloseButtonGlowBrush" Color="{x:Static local:Theme+CloseButton.GlowColor}" />
+  <SolidColorBrush x:Key="CloseButtonGlowFadeBrush" Color="{x:Static local:Theme+CloseButton.GlowFadeColor}" />
+  <SolidColorBrush x:Key="CloseButtonHoverOverlayCenterBrush" Color="{x:Static local:Theme+CloseButton.HoverOverlayCenterColor}" />
+  <SolidColorBrush x:Key="CloseButtonHoverOverlayEdgeBrush" Color="{x:Static local:Theme+CloseButton.HoverOverlayEdgeColor}" />
   <LinearGradientBrush x:Key="CloseButtonBorderGradientBrush" StartPoint="15%,0%" EndPoint="85%,100%">
     <GradientStop Offset="0" Color="{x:Static local:Theme+CloseButton.BorderLightColor}" />
     <GradientStop Offset="0.5" Color="{x:Static local:Theme+CloseButton.BorderColor}" />
@@ -374,6 +386,8 @@
   <SolidColorBrush x:Key="AttackSourceAirBrush" Color="{x:Static local:Theme+AttackSource.AirColor}" />
   <SolidColorBrush x:Key="PermanentModifierFaceTopBrush" Color="{x:Static local:Theme+PermanentModifier.FaceTopColor}" />
   <SolidColorBrush x:Key="PermanentModifierFaceBottomBrush" Color="{x:Static local:Theme+PermanentModifier.FaceBottomColor}" />
+  <SolidColorBrush x:Key="PermanentModifierBorderTopBrush" Color="{x:Static local:Theme+PermanentModifier.BorderTopColor}" />
+  <SolidColorBrush x:Key="PermanentModifierBorderBottomBrush" Color="{x:Static local:Theme+PermanentModifier.BorderBottomColor}" />
   <SolidColorBrush x:Key="PermanentModifierIconBrush" Color="{DynamicResource AccentColor}" />
   <LinearGradientBrush x:Key="PermanentModifierFaceGradientBrush" StartPoint="50%,0%" EndPoint="50%,100%">
     <GradientStop Offset="0" Color="{x:Static local:Theme+PermanentModifier.FaceTopColor}" />
@@ -486,7 +500,12 @@
   <SolidColorBrush x:Key="TabBarBackgroundBrush" Color="{x:Static local:Theme+TabBar.BackgroundColor}" />
   <SolidColorBrush x:Key="TabBarBackgroundDarkBrush" Color="{x:Static local:Theme+TabBar.BackgroundDarkColor}" />
   <SolidColorBrush x:Key="TabBarTextBrush" Color="{x:Static local:Theme+TabBar.TextColor}" />
+  <SolidColorBrush x:Key="TabBarSelectedCellTopBrush" Color="{x:Static local:Theme+TabBar.SelectedCellTopColor}" />
+  <SolidColorBrush x:Key="TabBarSelectedCellBottomBrush" Color="{x:Static local:Theme+TabBar.SelectedCellBottomColor}" />
+  <SolidColorBrush x:Key="TabBarSelectedCellBorderBrush" Color="{x:Static local:Theme+TabBar.SelectedCellBorderColor}" />
+  <SolidColorBrush x:Key="TabBarSelectedCellBorderShadowBrush" Color="{x:Static local:Theme+TabBar.SelectedCellBorderShadowColor}" />
   <SolidColorBrush x:Key="TabBarUnderlineBrush" Color="{x:Static local:Theme+TabBar.UnderlineColor}" />
+  <SolidColorBrush x:Key="TabBarUnderlineGlowBrush" Color="{x:Static local:Theme+TabBar.UnderlineGlowColor}" />
   <SolidColorBrush x:Key="TabBarRuleBrush" Color="{x:Static local:Theme+TabBar.RuleColor}" />
   <SolidColorBrush x:Key="TabBarRuleDarkBrush" Color="{x:Static local:Theme+TabBar.RuleDarkColor}" />
   <SolidColorBrush x:Key="TabBarOrnamentBrush" Color="{x:Static local:Theme+TabBar.OrnamentColor}" />
@@ -1553,6 +1572,15 @@
   <SolidColorBrush x:Key="IronSocketBackdropBrush" Color="{x:Static local:Theme+IronSocket.BackdropColor}" />
   <SolidColorBrush x:Key="IronSocketDisabledOverlayBrush" Color="{x:Static local:Theme+IronSocket.DisabledOverlayColor}" />
   <ImageBrush x:Key="IronSocketColumnBrush" Source="avares://Gallean.Client/Theme/Assets/IronSocketColumn.webp" Stretch="Fill" TileMode="Tile" DestinationRect="0,0,70,61.6" />
+  <SolidColorBrush x:Key="IronPlateBorderTopBrush" Color="{x:Static local:Theme+IronPlate.BorderTopColor}" />
+  <SolidColorBrush x:Key="IronPlateBorderMiddleBrush" Color="{x:Static local:Theme+IronPlate.BorderMiddleColor}" />
+  <SolidColorBrush x:Key="IronPlateBorderBottomBrush" Color="{x:Static local:Theme+IronPlate.BorderBottomColor}" />
+  <SolidColorBrush x:Key="IronPlateFaceTopBrush" Color="{x:Static local:Theme+IronPlate.FaceTopColor}" />
+  <SolidColorBrush x:Key="IronPlateFaceMiddleBrush" Color="{x:Static local:Theme+IronPlate.FaceMiddleColor}" />
+  <SolidColorBrush x:Key="IronPlateFaceBottomBrush" Color="{x:Static local:Theme+IronPlate.FaceBottomColor}" />
+  <SolidColorBrush x:Key="IronPlateHoverFaceTopBrush" Color="{x:Static local:Theme+IronPlate.HoverFaceTopColor}" />
+  <SolidColorBrush x:Key="IronPlateHoverFaceMiddleBrush" Color="{x:Static local:Theme+IronPlate.HoverFaceMiddleColor}" />
+  <SolidColorBrush x:Key="IronPlateHoverFaceBottomBrush" Color="{x:Static local:Theme+IronPlate.HoverFaceBottomColor}" />
   <LinearGradientBrush x:Key="IronPlateBorderGradientBrush" StartPoint="50%,0%" EndPoint="50%,100%">
     <GradientStop Offset="0" Color="{x:Static local:Theme+IronPlate.BorderTopColor}" />
     <GradientStop Offset="0.5" Color="{x:Static local:Theme+IronPlate.BorderMiddleColor}" />
@@ -1573,6 +1601,17 @@
   <SolidColorBrush x:Key="IronComboBoxPopupBorderBrush" Color="{x:Static local:Theme+IronComboBox.PopupBorderColor}" />
   <SolidColorBrush x:Key="IronComboBoxItemHoverBackgroundBrush" Color="{x:Static local:Theme+IronComboBox.ItemHoverBackgroundColor}" />
   <SolidColorBrush x:Key="IronComboBoxItemHoverMarkerBrush" Color="{x:Static local:Theme+IronComboBox.ItemHoverMarkerColor}" />
+  <SolidColorBrush x:Key="IronComboBoxBorderTopBrush" Color="{x:Static local:Theme+IronComboBox.BorderTopColor}" />
+  <SolidColorBrush x:Key="IronComboBoxBorderMiddleBrush" Color="{x:Static local:Theme+IronComboBox.BorderMiddleColor}" />
+  <SolidColorBrush x:Key="IronComboBoxBorderBottomBrush" Color="{x:Static local:Theme+IronComboBox.BorderBottomColor}" />
+  <SolidColorBrush x:Key="IronComboBoxFaceTopBrush" Color="{x:Static local:Theme+IronComboBox.FaceTopColor}" />
+  <SolidColorBrush x:Key="IronComboBoxFaceMiddleBrush" Color="{x:Static local:Theme+IronComboBox.FaceMiddleColor}" />
+  <SolidColorBrush x:Key="IronComboBoxFaceBottomBrush" Color="{x:Static local:Theme+IronComboBox.FaceBottomColor}" />
+  <SolidColorBrush x:Key="IronComboBoxHoverFaceTopBrush" Color="{x:Static local:Theme+IronComboBox.HoverFaceTopColor}" />
+  <SolidColorBrush x:Key="IronComboBoxHoverFaceMiddleBrush" Color="{x:Static local:Theme+IronComboBox.HoverFaceMiddleColor}" />
+  <SolidColorBrush x:Key="IronComboBoxHoverFaceBottomBrush" Color="{x:Static local:Theme+IronComboBox.HoverFaceBottomColor}" />
+  <SolidColorBrush x:Key="IronComboBoxItemSelectedFaceTopBrush" Color="{x:Static local:Theme+IronComboBox.ItemSelectedFaceTopColor}" />
+  <SolidColorBrush x:Key="IronComboBoxItemSelectedFaceBottomBrush" Color="{x:Static local:Theme+IronComboBox.ItemSelectedFaceBottomColor}" />
   <LinearGradientBrush x:Key="IronComboBoxBorderGradientBrush" StartPoint="50%,0%" EndPoint="50%,100%">
     <GradientStop Offset="0" Color="{x:Static local:Theme+IronComboBox.BorderTopColor}" />
     <GradientStop Offset="0.5" Color="{x:Static local:Theme+IronComboBox.BorderMiddleColor}" />
@@ -1600,6 +1639,45 @@
   <SolidColorBrush x:Key="IronPillDisabledTextBrush" Color="{x:Static local:Theme+IronPill.DisabledTextColor}" />
   <SolidColorBrush x:Key="IronPillGlowBrush" Color="{x:Static local:Theme+IronPill.GlowColor}" />
   <SolidColorBrush x:Key="IronPillGlowHaloBrush" Color="{x:Static local:Theme+IronPill.GlowHaloColor}" />
+  <SolidColorBrush x:Key="IronPillBorderTopBrush" Color="{x:Static local:Theme+IronPill.BorderTopColor}" />
+  <SolidColorBrush x:Key="IronPillBorderMiddleBrush" Color="{x:Static local:Theme+IronPill.BorderMiddleColor}" />
+  <SolidColorBrush x:Key="IronPillBorderBottomBrush" Color="{x:Static local:Theme+IronPill.BorderBottomColor}" />
+  <SolidColorBrush x:Key="IronPillFaceTopBrush" Color="{x:Static local:Theme+IronPill.FaceTopColor}" />
+  <SolidColorBrush x:Key="IronPillFaceMiddleBrush" Color="{x:Static local:Theme+IronPill.FaceMiddleColor}" />
+  <SolidColorBrush x:Key="IronPillFaceBottomBrush" Color="{x:Static local:Theme+IronPill.FaceBottomColor}" />
+  <SolidColorBrush x:Key="IronPillHoverFaceTopBrush" Color="{x:Static local:Theme+IronPill.HoverFaceTopColor}" />
+  <SolidColorBrush x:Key="IronPillHoverFaceMiddleBrush" Color="{x:Static local:Theme+IronPill.HoverFaceMiddleColor}" />
+  <SolidColorBrush x:Key="IronPillHoverFaceBottomBrush" Color="{x:Static local:Theme+IronPill.HoverFaceBottomColor}" />
+  <SolidColorBrush x:Key="IronPillDisabledFaceTopBrush" Color="{x:Static local:Theme+IronPill.DisabledFaceTopColor}" />
+  <SolidColorBrush x:Key="IronPillDisabledFaceMiddleBrush" Color="{x:Static local:Theme+IronPill.DisabledFaceMiddleColor}" />
+  <SolidColorBrush x:Key="IronPillDisabledFaceBottomBrush" Color="{x:Static local:Theme+IronPill.DisabledFaceBottomColor}" />
+  <SolidColorBrush x:Key="IronPillPrimaryFaceTopBrush" Color="{x:Static local:Theme+IronPill.PrimaryFaceTopColor}" />
+  <SolidColorBrush x:Key="IronPillPrimaryFaceMiddleBrush" Color="{x:Static local:Theme+IronPill.PrimaryFaceMiddleColor}" />
+  <SolidColorBrush x:Key="IronPillPrimaryFaceBottomBrush" Color="{x:Static local:Theme+IronPill.PrimaryFaceBottomColor}" />
+  <SolidColorBrush x:Key="IronPillPrimaryHoverFaceTopBrush" Color="{x:Static local:Theme+IronPill.PrimaryHoverFaceTopColor}" />
+  <SolidColorBrush x:Key="IronPillPrimaryHoverFaceMiddleBrush" Color="{x:Static local:Theme+IronPill.PrimaryHoverFaceMiddleColor}" />
+  <SolidColorBrush x:Key="IronPillPrimaryHoverFaceBottomBrush" Color="{x:Static local:Theme+IronPill.PrimaryHoverFaceBottomColor}" />
+  <SolidColorBrush x:Key="IronPillPrimaryDisabledFaceTopBrush" Color="{x:Static local:Theme+IronPill.PrimaryDisabledFaceTopColor}" />
+  <SolidColorBrush x:Key="IronPillPrimaryDisabledFaceMiddleBrush" Color="{x:Static local:Theme+IronPill.PrimaryDisabledFaceMiddleColor}" />
+  <SolidColorBrush x:Key="IronPillPrimaryDisabledFaceBottomBrush" Color="{x:Static local:Theme+IronPill.PrimaryDisabledFaceBottomColor}" />
+  <SolidColorBrush x:Key="IronPillDangerFaceTopBrush" Color="{x:Static local:Theme+IronPill.DangerFaceTopColor}" />
+  <SolidColorBrush x:Key="IronPillDangerFaceMiddleBrush" Color="{x:Static local:Theme+IronPill.DangerFaceMiddleColor}" />
+  <SolidColorBrush x:Key="IronPillDangerFaceBottomBrush" Color="{x:Static local:Theme+IronPill.DangerFaceBottomColor}" />
+  <SolidColorBrush x:Key="IronPillDangerHoverFaceTopBrush" Color="{x:Static local:Theme+IronPill.DangerHoverFaceTopColor}" />
+  <SolidColorBrush x:Key="IronPillDangerHoverFaceMiddleBrush" Color="{x:Static local:Theme+IronPill.DangerHoverFaceMiddleColor}" />
+  <SolidColorBrush x:Key="IronPillDangerHoverFaceBottomBrush" Color="{x:Static local:Theme+IronPill.DangerHoverFaceBottomColor}" />
+  <SolidColorBrush x:Key="IronPillDangerDisabledFaceTopBrush" Color="{x:Static local:Theme+IronPill.DangerDisabledFaceTopColor}" />
+  <SolidColorBrush x:Key="IronPillDangerDisabledFaceMiddleBrush" Color="{x:Static local:Theme+IronPill.DangerDisabledFaceMiddleColor}" />
+  <SolidColorBrush x:Key="IronPillDangerDisabledFaceBottomBrush" Color="{x:Static local:Theme+IronPill.DangerDisabledFaceBottomColor}" />
+  <SolidColorBrush x:Key="IronPillSuccessFaceTopBrush" Color="{x:Static local:Theme+IronPill.SuccessFaceTopColor}" />
+  <SolidColorBrush x:Key="IronPillSuccessFaceMiddleBrush" Color="{x:Static local:Theme+IronPill.SuccessFaceMiddleColor}" />
+  <SolidColorBrush x:Key="IronPillSuccessFaceBottomBrush" Color="{x:Static local:Theme+IronPill.SuccessFaceBottomColor}" />
+  <SolidColorBrush x:Key="IronPillSuccessHoverFaceTopBrush" Color="{x:Static local:Theme+IronPill.SuccessHoverFaceTopColor}" />
+  <SolidColorBrush x:Key="IronPillSuccessHoverFaceMiddleBrush" Color="{x:Static local:Theme+IronPill.SuccessHoverFaceMiddleColor}" />
+  <SolidColorBrush x:Key="IronPillSuccessHoverFaceBottomBrush" Color="{x:Static local:Theme+IronPill.SuccessHoverFaceBottomColor}" />
+  <SolidColorBrush x:Key="IronPillSuccessDisabledFaceTopBrush" Color="{x:Static local:Theme+IronPill.SuccessDisabledFaceTopColor}" />
+  <SolidColorBrush x:Key="IronPillSuccessDisabledFaceMiddleBrush" Color="{x:Static local:Theme+IronPill.SuccessDisabledFaceMiddleColor}" />
+  <SolidColorBrush x:Key="IronPillSuccessDisabledFaceBottomBrush" Color="{x:Static local:Theme+IronPill.SuccessDisabledFaceBottomColor}" />
   <LinearGradientBrush x:Key="IronPillBorderGradientBrush" StartPoint="50%,0%" EndPoint="50%,100%">
     <GradientStop Offset="0" Color="{x:Static local:Theme+IronPill.BorderTopColor}" />
     <GradientStop Offset="0.5" Color="{x:Static local:Theme+IronPill.BorderMiddleColor}" />
@@ -1685,6 +1763,9 @@
   <SolidColorBrush x:Key="WorldEndTurnSlotHoverOverlayEdgeBrush" Color="{x:Static local:Theme+World+EndTurn.SlotHoverOverlayEdgeColor}" />
   <SolidColorBrush x:Key="WorldEndTurnSlotSelectedEdgeBrush" Color="{x:Static local:Theme+World+EndTurn.SlotSelectedEdgeColor}" />
   <SolidColorBrush x:Key="WorldEndTurnSlotSelectedGlowBrush" Color="{x:Static local:Theme+World+EndTurn.SlotSelectedGlowColor}" />
+  <SolidColorBrush x:Key="WorldEndTurnSlotSelectedEmberCoreBrush" Color="{x:Static local:Theme+World+EndTurn.SlotSelectedEmberCoreColor}" />
+  <SolidColorBrush x:Key="WorldEndTurnSlotSelectedEmberBrush" Color="{x:Static local:Theme+World+EndTurn.SlotSelectedEmberColor}" />
+  <SolidColorBrush x:Key="WorldEndTurnSlotSelectedEmberFadeBrush" Color="{x:Static local:Theme+World+EndTurn.SlotSelectedEmberFadeColor}" />
   <SolidColorBrush x:Key="WorldEndTurnHighlightOverlayCenterBrush" Color="{x:Static local:Theme+World+EndTurn.HighlightOverlayCenterColor}" />
   <SolidColorBrush x:Key="WorldEndTurnHighlightOverlayInnerBrush" Color="{x:Static local:Theme+World+EndTurn.HighlightOverlayInnerColor}" />
   <SolidColorBrush x:Key="WorldEndTurnHighlightOverlayOuterBrush" Color="{x:Static local:Theme+World+EndTurn.HighlightOverlayOuterColor}" />
