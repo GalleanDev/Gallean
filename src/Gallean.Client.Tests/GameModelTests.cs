@@ -82,7 +82,6 @@ public sealed class GameModelTests
         GameSnapshot expectedSnapshot = new(
             expectedWorld,
             expectedBattle,
-            ActiveActions: 0,
             ViewPlayerId: human.Id);
 
         await gameModel.ExecuteAiActionAsync();

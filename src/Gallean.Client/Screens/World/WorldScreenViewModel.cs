@@ -1257,7 +1257,7 @@ internal sealed partial class WorldScreenViewModel :
 
         WorldStack? stack = WorldState.Stacks.GetValueOrDefault(activeMove.StackId);
 
-        return !Snapshot.IsBusy &&
+        return !GameModel.IsBusy &&
                stack is not null &&
                eventQueue.PlayingEntry is Entry.StackMove move &&
                move.StackId == activeMove.StackId &&

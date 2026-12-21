@@ -37,9 +37,11 @@ internal sealed partial class GameModel : ObservableObject, IDisposable
     public ILog Log { get; }
     public WorldModel World { get; }
 
-    [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(IsBusy))]
-    public partial GameSnapshot Snapshot { get; private set; }
+    public GameSnapshot Snapshot
+    {
+        get;
+        private set => SetProperty(ref field, value, ReferenceEqualityComparer.Instance);
+    }
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(ScenarioName))]
@@ -50,7 +52,7 @@ internal sealed partial class GameModel : ObservableObject, IDisposable
     public string ScenarioId => Scenario.Definition.Id.Value;
     public string ScenarioName => Texts.GetScenarioText(Scenario.Definition.InfoTexts.Name);
     public BattleModel? ActiveBattle => activeBattle;
-    public bool IsBusy => Snapshot.IsBusy;
+    public bool IsBusy => activeActions > 0;
 
     internal GameSession Session { get; }
 
@@ -109,7 +111,6 @@ internal sealed partial class GameModel : ObservableObject, IDisposable
     private IDisposable BeginAction()
     {
         Interlocked.Increment(ref activeActions);
-        PublishSnapshot();
 
         return new ActionDisposable(EndAction);
     }
@@ -131,7 +132,7 @@ internal sealed partial class GameModel : ObservableObject, IDisposable
 
         viewPlayerId = ResolveViewPlayerId(state, viewPlayerId);
 
-        return new GameSnapshot(state, activeBattle?.State, activeActions, viewPlayerId);
+        return new GameSnapshot(state, activeBattle?.State, viewPlayerId);
     }
 
     private static WorldPlayerId ResolveViewPlayerId(WorldState state, WorldPlayerId current)

@@ -25,7 +25,7 @@ internal abstract partial class AbstractGameScreenViewModel : AbstractScreenView
     protected WorldState WorldState => Snapshot.WorldState;
     protected WorldPlayerId ViewPlayerId => Snapshot.ViewPlayerId;
 
-    protected virtual bool IsBusy => Snapshot.IsBusy;
+    protected virtual bool IsBusy => GameModel.IsBusy;
 
     public sealed override void Dispose()
     {

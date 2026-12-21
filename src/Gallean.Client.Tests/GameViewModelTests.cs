@@ -486,7 +486,7 @@ public sealed class GameViewModelTests
 
         Assert.That(world.GameModel.ScenarioId, Is.EqualTo("S137SC0000"));
         Assert.That(world.GameModel.Snapshot, Is.EqualTo(
-            new GameSnapshot(savedState, BattleState: null, ActiveActions: 0, ViewPlayerId: new WorldPlayerId(2))));
+            new GameSnapshot(savedState, BattleState: null, ViewPlayerId: new WorldPlayerId(2))));
         Assert.That(
             await saveStore.EnumerateAsync(),
             Is.EqualTo([new GameSaveEntry(new GameSaveId(1), Result<GameSaveMetadata>.FromValue(metadata))]));
@@ -527,7 +527,7 @@ public sealed class GameViewModelTests
         Assert.That(gameEnded.IsVictory, Is.True);
         Assert.That(gameEnded.CanContinueCampaign, Is.True);
         Assert.That(world.GameModel.Snapshot, Is.EqualTo(
-            new GameSnapshot(savedState, BattleState: null, ActiveActions: 0, ViewPlayerId: new WorldPlayerId(2))));
+            new GameSnapshot(savedState, BattleState: null, ViewPlayerId: new WorldPlayerId(2))));
         Assert.That(saved.Metadata.SavedAt, Is.EqualTo(new DateTimeOffset(2026, 1, 2, 3, 4, 5, TimeSpan.Zero)));
         Assert.That(sb.GetTree(), Is.EquivalentTo(["saves/", "saves/save-1.json.gz"]));
     }
@@ -623,7 +623,7 @@ public sealed class GameViewModelTests
         GameSnapshot snapshot = world.GameModel.Snapshot;
         WorldPlayer player = snapshot.WorldState.Players[new WorldPlayerId(2)];
 
-        Assert.That(snapshot, Is.EqualTo(new GameSnapshot(savedState, BattleState: null, ActiveActions: 0, ViewPlayerId: new WorldPlayerId(2))));
+        Assert.That(snapshot, Is.EqualTo(new GameSnapshot(savedState, BattleState: null, ViewPlayerId: new WorldPlayerId(2))));
         Assert.That(snapshot.WorldState.Difficulty, Is.EqualTo(WorldDifficulty.Hard));
         Assert.That(player.LordId, Is.EqualTo(new LordDefinitionId("G000LR0018")));
         Assert.That(player.FaceVariant, Is.EqualTo(new WorldObjectVariant(2)));
@@ -772,7 +772,7 @@ public sealed class GameViewModelTests
 
         Assert.That(gameViewModel.Screens, Is.EqualTo([secondWorld]));
         Assert.That(secondWorld.GameModel.Snapshot, Is.EqualTo(
-            new GameSnapshot(secondState, BattleState: null, ActiveActions: 0, ViewPlayerId: new WorldPlayerId(2))));
+            new GameSnapshot(secondState, BattleState: null, ViewPlayerId: new WorldPlayerId(2))));
     }
 
     [Test]
@@ -921,7 +921,7 @@ public sealed class GameViewModelTests
         WorldScreenViewModel world = Assert.IsOfType<WorldScreenViewModel>(gameViewModel.RootScreen);
 
         Assert.That(world.GameModel.Snapshot, Is.EqualTo(
-            new GameSnapshot(newerState, BattleState: null, ActiveActions: 0, ViewPlayerId: new WorldPlayerId(2))));
+            new GameSnapshot(newerState, BattleState: null, ViewPlayerId: new WorldPlayerId(2))));
     }
 
     [Test]
@@ -967,7 +967,7 @@ public sealed class GameViewModelTests
         WorldScreenViewModel world = Assert.IsOfType<WorldScreenViewModel>(gameViewModel.RootScreen);
 
         Assert.That(world.GameModel.Snapshot, Is.EqualTo(
-            new GameSnapshot(victoryState, BattleState: null, ActiveActions: 0, ViewPlayerId: new WorldPlayerId(2))));
+            new GameSnapshot(victoryState, BattleState: null, ViewPlayerId: new WorldPlayerId(2))));
     }
 
     [Test]
@@ -1555,7 +1555,7 @@ public sealed class GameViewModelTests
                 ai.Id,
                 new WorldAiMemory(new WorldAiTurnMemory(1, ai.Id)))
         };
-        GameSnapshot expectedSnapshot = new(expectedWorld, BattleState: null, ActiveActions: 0, ViewPlayerId: human.Id);
+        GameSnapshot expectedSnapshot = new(expectedWorld, BattleState: null, ViewPlayerId: human.Id);
 
         await gameViewModel.ExecuteAiTurnsAsync(world);
 
@@ -1595,7 +1595,7 @@ public sealed class GameViewModelTests
                 ai.Id,
                 new WorldAiMemory(new WorldAiTurnMemory(session.World.State.TurnInfo.TurnNumber, ai.Id)))
         };
-        GameSnapshot expectedSnapshot = new(expectedWorld, BattleState: null, ActiveActions: 0, ViewPlayerId: human.Id);
+        GameSnapshot expectedSnapshot = new(expectedWorld, BattleState: null, ViewPlayerId: human.Id);
 
         await gameViewModel.ExecuteAiTurnsAsync(world);
 
@@ -2483,7 +2483,7 @@ public sealed class GameViewModelTests
 
         Assert.That(gameViewModel.Screens, Is.EqualTo([quickWorld]));
         Assert.That(quickWorld.GameModel.Snapshot, Is.EqualTo(
-            new GameSnapshot(quickState, BattleState: null, ActiveActions: 0, ViewPlayerId: new WorldPlayerId(2))));
+            new GameSnapshot(quickState, BattleState: null, ViewPlayerId: new WorldPlayerId(2))));
     }
 
     [Test]
@@ -2642,7 +2642,7 @@ public sealed class GameViewModelTests
         Assert.That(world.GameModel.ScenarioId, Is.EqualTo("S900SC0000"));
         Assert.That(world.GameModel.CustomScenarioId, Is.EqualTo(new CustomScenarioId("88b11601e7d7d3088a528cc3127feb1485f0646b879d44d87ff628ebbd0d6809")));
         Assert.That(world.GameModel.Snapshot, Is.EqualTo(
-            new GameSnapshot(savedState, BattleState: null, ActiveActions: 0, ViewPlayerId: new WorldPlayerId(2))));
+            new GameSnapshot(savedState, BattleState: null, ViewPlayerId: new WorldPlayerId(2))));
     }
 
     [Test]
