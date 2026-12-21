@@ -30,7 +30,31 @@ internal sealed class BattleAiEstimator(IEngineContext context)
             context.Definitions,
             context.Globals);
 
-        return GetPower(definition, attacks, attackStats);
+        int power = GetPower(definition, attacks, attackStats);
+
+        if (IsAnyEnemyReachable(state, unit, attackStats.Reach))
+        {
+            return power;
+        }
+        else
+        {
+            return power / 2;
+        }
+    }
+
+    private bool IsAnyEnemyReachable(BattleState state, BattleUnit unit, UnitAttackReach reach)
+    {
+        UnitGrid<BattleUnit> enemies = state.GetGrid(unit.Side.GetOpposite());
+
+        foreach ((BattleUnit enemy, _) in enemies.GetUnits())
+        {
+            if (enemy.IsActive() && ReachCalculator.IsTargetReachable(state, context, unit, enemy, reach))
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     private static int GetPower(UnitDefinition definition, UnitAttacks attacks, UnitAttackStats attackStats)

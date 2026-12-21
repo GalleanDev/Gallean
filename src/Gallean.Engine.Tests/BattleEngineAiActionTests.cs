@@ -2316,4 +2316,56 @@ public sealed class BattleEngineAiActionTests
             new BattleUnitExperienceGainedEvent(enemy.Id, 1)
         ]);
     }
+
+    [Test]
+    public void TransformSelfReachTest()
+    {
+        UnitDefinition doppelgangerDefinition = TestHelpers.SimpleUnitDefinition("doppelganger", maxHitpoints: 60, initiative: 50, damage: 5) with
+        {
+            Attack = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("doppelganger"), initiative: 50, damage: 5, accuracy: 100, reach: UnitAttackReach.Any) with
+            {
+                Type = UnitAttackType.Doppelganger,
+                IsInfinite = true
+            }
+        };
+        UnitDefinition guardDefinition = TestHelpers.SimpleUnitDefinition("guard", maxHitpoints: 100, initiative: 10, damage: 10);
+        UnitDefinition championDefinition = TestHelpers.SimpleUnitDefinition("champion", maxHitpoints: 200, initiative: 40, damage: 60) with
+        {
+            Attack = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("champion"), initiative: 40, damage: 60, accuracy: 100, reach: UnitAttackReach.Adjacent)
+        };
+        UnitDefinition archerDefinition = TestHelpers.SimpleUnitDefinition("archer", maxHitpoints: 50, initiative: 30, damage: 40);
+
+        BattleUnit doppelganger = Unit(0, doppelgangerDefinition.Id, BattleSide.Attacker, hitpoints: 60);
+        BattleUnit guard = Unit(1, guardDefinition.Id, BattleSide.Attacker, hitpoints: 100);
+        BattleUnit champion = Unit(2, championDefinition.Id, BattleSide.Defender, hitpoints: 200);
+        BattleUnit archer = Unit(3, archerDefinition.Id, BattleSide.Defender, hitpoints: 50);
+
+        BattleEngine engine = new TestBattleEngineBuilder()
+            .WithDefinition(doppelgangerDefinition)
+            .WithDefinition(guardDefinition)
+            .WithDefinition(championDefinition)
+            .WithDefinition(archerDefinition)
+            .WithAttacker(doppelganger, GridPosition.BackBottom)
+            .WithAttacker(guard, GridPosition.FrontBottom)
+            .WithDefender(champion, GridPosition.FrontBottom)
+            .WithDefender(archer, GridPosition.BackBottom)
+            .Build();
+
+        engine.CheckCommand(new BattleAiActionCommand(CanUseItems: true), [
+            new BattleUnitAttackEvent(doppelganger.Id, new BattleAttackUnitTarget(archer.Id), [doppelgangerDefinition.Attack.Id]),
+            new BattleUnitTransformAppliedEvent(doppelganger.Id, doppelganger.Id, BattleTransformType.Doppelganger, archerDefinition.Id, 1, 50, 50, null),
+            new BattleUnitTurnEndingEvent(doppelganger.Id),
+            new BattleUnitTurnEndedEvent(doppelganger.Id),
+            new BattleRoundEndedEvent(),
+            new BattleRoundStartedEvent(
+                BattleRound.Normal(1),
+                [
+                    new BattleUnitTurn(champion.Id, BattleUnitTurnType.Normal),
+                    new BattleUnitTurn(doppelganger.Id, BattleUnitTurnType.Normal),
+                    new BattleUnitTurn(archer.Id, BattleUnitTurnType.Normal),
+                    new BattleUnitTurn(guard.Id, BattleUnitTurnType.Normal)
+                ]),
+            new BattleUnitTurnStartedEvent(new BattleUnitTurn(champion.Id, BattleUnitTurnType.Normal))
+        ]);
+    }
 }
