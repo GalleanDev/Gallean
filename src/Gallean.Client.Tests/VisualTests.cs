@@ -2351,7 +2351,7 @@ public sealed class VisualTests
 
         Button card = window.GetVisualDescendants().OfType<Button>().First(button => button.Classes.Contains("selected"));
         Panel item = Assert.IsOfType<Panel>(card.Parent);
-        Button inspect = item.GetVisualDescendants().OfType<Button>().First(button => button.Classes.Contains("card"));
+        Button inspect = item.GetVisualDescendants().OfType<Button>().First(button => button.Name == "InspectButton");
         window.MouseMove(Assert.NotNull(inspect.TranslatePoint(new Point(19, 19), window)));
 
         HotkeyHint inspectHint = Assert.IsOfType<HotkeyHint>(inspect.Parent);
