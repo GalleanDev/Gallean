@@ -70,6 +70,8 @@ internal static class WorldCommandErrorFormatter
             WorldCommandError.NotAiTurn => Tr("It is not the computer player's turn"),
             WorldCommandError.NotPlayerTurn => Tr("Not your turn"),
             WorldCommandError.PathNotFound => Tr("The party cannot reach that location"),
+            WorldCommandError.QuickcastSlotInvalid => Tr("There is no such quick cast slot"),
+            WorldCommandError.QuickcastSpellNotPinned => Tr("This spell is not pinned to a quick cast slot"),
             WorldCommandError.ResourceNodeNotFound => Tr("There is no mine or mana crystal at that location"),
             WorldCommandError.RodAllied => Tr("You cannot destroy an ally's rod"),
             WorldCommandError.RodInvalidLocation => Tr("A rod cannot be planted there"),

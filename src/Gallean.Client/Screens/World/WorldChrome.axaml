@@ -460,6 +460,12 @@
   <Style Selector="Button.world-slot:disabled local|DesaturationOverlay">
     <Setter Property="IsVisible" Value="True" />
   </Style>
+  <Style Selector="Panel.world-end-turn Grid.slots">
+    <Setter Property="Margin" Value="68.15,113.65,242.02,0" />
+    <Setter Property="HorizontalAlignment" Value="Left" />
+    <Setter Property="VerticalAlignment" Value="Top" />
+    <Setter Property="ColumnSpacing" Value="9.36" />
+  </Style>
   <Style Selector="Border.world-empty-slot">
     <Setter Property="Width" Value="56" />
     <Setter Property="Height" Value="56" />
@@ -477,7 +483,7 @@
             </Panel>
             <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center">
               <local:OutlinedTextBlock Text="{local:Text 'Empty slot'}" Classes="object-name row" TextWrapping="Wrap" />
-              <TextBlock Text="{local:Text 'Frequently used spells appear here automatically'}"
+              <TextBlock Text="{local:Text 'Frequently used spells appear here automatically. Drag a spell to a slot in the spellbook to pin it.'}"
                          Classes="caption"
                          Foreground="{StaticResource ParchmentMutedInkBrush}"
                          TextWrapping="Wrap" />

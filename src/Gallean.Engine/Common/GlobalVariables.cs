@@ -233,6 +233,7 @@ public sealed record GlobalVariables
     internal int PoisonCityDamagePercent { get; init; } = 25;
     internal int PoisonStackDamagePercent { get; init; } = 20;
     internal int PotionBoostDurationTurns { get; init; } = 1;
+    internal int QuickcastSlotCount { get; init; } = 5;
     internal int ReduceDamagePercentLevel1 { get; init; } = 50;
     internal int ReduceDamagePercentLevel2 { get; init; } = 33;
     internal int ReduceInitiativePercent { get; init; } = 50;

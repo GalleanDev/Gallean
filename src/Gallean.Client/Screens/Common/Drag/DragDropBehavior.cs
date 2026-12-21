@@ -21,6 +21,7 @@ internal sealed class DragDropBehavior(Control view)
     private static readonly Size ItemImageSize = new(78, 78);
     private static readonly Size BattleItemImageSize = new(65.83, 82.57);
     private static readonly Point BattleItemImageAnchor = new(32.92, 66.42);
+    private static readonly Size SpellImageSize = new(64, 64);
 
     private DragDropViewModel? dragDrop;
     private CursorDragImage? dragImage;
@@ -49,7 +50,8 @@ internal sealed class DragDropBehavior(Control view)
             DragPreviewType.SmallUnit => SmallUnitImageSize,
             DragPreviewType.LargeUnit => LargeUnitImageSize,
             DragPreviewType.Item => ItemImageSize,
-            DragPreviewType.BattleItem => BattleItemImageSize
+            DragPreviewType.BattleItem => BattleItemImageSize,
+            DragPreviewType.Spell => SpellImageSize
         };
     }
 
@@ -60,7 +62,8 @@ internal sealed class DragDropBehavior(Control view)
             DragPreviewType.SmallUnit => new Rect(SmallUnitImageSize).Center,
             DragPreviewType.LargeUnit => new Rect(LargeUnitImageSize).Center,
             DragPreviewType.Item => new Rect(ItemImageSize).Center,
-            DragPreviewType.BattleItem => BattleItemImageAnchor
+            DragPreviewType.BattleItem => BattleItemImageAnchor,
+            DragPreviewType.Spell => new Rect(SpellImageSize).Center
         };
     }
 

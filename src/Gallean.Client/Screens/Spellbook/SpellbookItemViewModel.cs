@@ -2,7 +2,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 
 namespace Gallean.Client;
 
-internal sealed partial class SpellbookItemViewModel : ObservableObject, IDetailsSource
+internal sealed partial class SpellbookItemViewModel : ObservableObject, IDragSource, IDetailsSource
 {
     public SpellbookItemViewModel(
         WorldSpellDefinitionId spellId,
@@ -33,6 +33,15 @@ internal sealed partial class SpellbookItemViewModel : ObservableObject, IDetail
         SpellbookItemType.Researchable => Tr("Research"),
         SpellbookItemType.Locked => null
     };
+
+    public DragPreview? DragPreview => Type switch
+    {
+        SpellbookItemType.Known => new DragPreview(Details.Icon.Key, DragPreviewType.Spell),
+        SpellbookItemType.Researchable => null,
+        SpellbookItemType.Locked => null
+    };
+
+    public IDragSourceReference DragReference => new SpellbookSpellReference(SpellId);
 
     [ObservableProperty]
     public partial bool IsSelected { get; set; }

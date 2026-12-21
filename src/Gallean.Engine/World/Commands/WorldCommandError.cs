@@ -64,6 +64,8 @@ public enum WorldCommandError
     NotAiTurn,
     NotPlayerTurn,
     PathNotFound,
+    QuickcastSlotInvalid,
+    QuickcastSpellNotPinned,
     ResourceNodeNotFound,
     RodAllied,
     RodInvalidLocation,

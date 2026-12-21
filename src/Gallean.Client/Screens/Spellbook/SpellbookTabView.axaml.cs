@@ -9,6 +9,7 @@ internal sealed partial class SpellbookTabView : UserControl
     public SpellbookTabView()
     {
         AvaloniaXamlLoader.Load(this);
+        DragDropBehavior.Attach(this);
     }
 
     private SpellbookTabViewModel ViewModel => (SpellbookTabViewModel)DataContext!;

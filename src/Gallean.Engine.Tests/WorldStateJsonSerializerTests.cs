@@ -464,7 +464,7 @@ public sealed class WorldStateJsonSerializerTests
         WorldState actual = await WorldStateJsonSerializer.DeserializeAsync(stream);
 
         Assert.That(actual, Is.EqualTo(state));
-        Assert.That(json, Does.Contain("\"castCounts\":{\"haste\":3,\"summon\":1}}"));
+        Assert.That(json, Does.Contain("\"castCounts\":{\"haste\":3,\"summon\":1},"));
     }
 
     [Test]
@@ -491,6 +491,68 @@ public sealed class WorldStateJsonSerializerTests
         JsonObject spellbookNode = Assert.IsOfType<JsonObject>(playerNode["spellbook"]);
 
         Assert.That(spellbookNode.Remove("castCounts"), Is.True);
+
+        using MemoryStream legacyStream = new(Encoding.UTF8.GetBytes(root.ToJsonString()));
+        WorldState actual = await WorldStateJsonSerializer.DeserializeAsync(legacyStream);
+
+        Assert.That(actual, Is.EqualTo(state));
+    }
+
+    [Test]
+    public async Task QuickcastPinsRoundTripTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(2, 2);
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Elf, map);
+        (GameSession session, _) = new TestWorldEngineBuilder().WithMap(map).WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior)).WithPlayer(player).BuildSession();
+        WorldState state = session.World.State with
+        {
+            Players = session.World.State.Players.SetItem(player.Id, player with
+            {
+                Spellbook = new WorldPlayerSpellbook([], [new WorldSpellDefinitionId("haste"), new WorldSpellDefinitionId("summon")])
+                {
+                    QuickcastPins = ImmutableSortedDictionary<int, WorldSpellDefinitionId>.Empty
+                        .Add(0, new WorldSpellDefinitionId("summon"))
+                        .Add(3, new WorldSpellDefinitionId("haste"))
+                }
+            })
+        };
+        using MemoryStream stream = new();
+
+        await WorldStateJsonSerializer.SerializeAsync(stream, state);
+
+        string json = Encoding.UTF8.GetString(stream.ToArray());
+
+        stream.Position = 0;
+        WorldState actual = await WorldStateJsonSerializer.DeserializeAsync(stream);
+
+        Assert.That(actual, Is.EqualTo(state));
+        Assert.That(json, Does.Contain("\"quickcastPins\":{\"0\":\"summon\",\"3\":\"haste\"}}"));
+    }
+
+    [Test]
+    public async Task QuickcastPinsEmptyTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(2, 2);
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Elf, map);
+        (GameSession session, _) = new TestWorldEngineBuilder().WithMap(map).WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior)).WithPlayer(player).BuildSession();
+        WorldState state = session.World.State with
+        {
+            Players = session.World.State.Players.SetItem(player.Id, player with
+            {
+                Spellbook = new WorldPlayerSpellbook([], [new WorldSpellDefinitionId("haste")])
+            })
+        };
+        using MemoryStream stream = new();
+
+        await WorldStateJsonSerializer.SerializeAsync(stream, state);
+
+        string json = Encoding.UTF8.GetString(stream.ToArray());
+        JsonNode root = Assert.NotNull(JsonNode.Parse(json));
+        JsonNode playersNode = Assert.NotNull(root["players"]);
+        JsonNode playerNode = Assert.NotNull(playersNode["1"]);
+        JsonObject spellbookNode = Assert.IsOfType<JsonObject>(playerNode["spellbook"]);
+
+        Assert.That(spellbookNode.Remove("quickcastPins"), Is.True);
 
         using MemoryStream legacyStream = new(Encoding.UTF8.GetBytes(root.ToJsonString()));
         WorldState actual = await WorldStateJsonSerializer.DeserializeAsync(legacyStream);

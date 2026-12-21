@@ -586,6 +586,16 @@ internal sealed partial class WorldEventQueue
         return Empty.Value;
     }
 
+    Empty IWorldEventVisitor<EngineStep<WorldState, WorldEvent>, Empty>.Visit(WorldQuickcastSpellPinnedEvent ev, EngineStep<WorldState, WorldEvent> step)
+    {
+        return Empty.Value;
+    }
+
+    Empty IWorldEventVisitor<EngineStep<WorldState, WorldEvent>, Empty>.Visit(WorldQuickcastSpellUnpinnedEvent ev, EngineStep<WorldState, WorldEvent> step)
+    {
+        return Empty.Value;
+    }
+
     Empty IWorldEventVisitor<EngineStep<WorldState, WorldEvent>, Empty>.Visit(WorldSpellsReceivedEvent ev, EngineStep<WorldState, WorldEvent> step)
     {
         queue.Add(new Entry.SpellsReceive(step.NewState, ev.PlayerId, ev.Spells));

@@ -221,11 +221,9 @@ internal sealed partial class WorldVisual : AbstractAnimatedVisual
 
     private void CastQuickcastSlot(int index)
     {
-        if (index < ViewModel.QuickcastSlots.Count)
+        foreach (WorldQuickcastSlotViewModel slot in ViewModel.QuickcastSlots)
         {
-            WorldQuickcastSlotViewModel slot = ViewModel.QuickcastSlots[index];
-
-            if (slot.CastCommand.CanExecute(null))
+            if (slot.Slot == index && slot.CastCommand.CanExecute(null))
             {
                 slot.CastCommand.Execute(null);
             }

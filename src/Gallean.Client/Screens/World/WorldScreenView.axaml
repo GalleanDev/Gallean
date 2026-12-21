@@ -49,6 +49,10 @@
       </Grid>
     </DataTemplate>
 
+    <ControlTheme x:Key="QuickcastSlotContainerTheme" TargetType="ContentPresenter" x:DataType="local:WorldQuickcastSlotViewModel">
+      <Setter Property="Grid.Column" Value="{Binding Slot}" />
+    </ControlTheme>
+
     <DataTemplate x:Key="QuickcastSlotTemplate" x:DataType="local:WorldQuickcastSlotViewModel">
       <local:HotkeyHint Text="{Binding Hotkey}">
         <Button Classes="world-slot" Classes.selected="{Binding IsSelected}" Command="{Binding CastCommand}">
@@ -378,11 +382,12 @@
         </StackPanel>
         <ItemsControl Classes="focus-group cached"
                       ItemsSource="{Binding QuickcastSlots}"
+                      ItemContainerTheme="{StaticResource QuickcastSlotContainerTheme}"
                       ItemTemplate="{StaticResource QuickcastSlotTemplate}"
                       ClipToBounds="False">
           <ItemsControl.ItemsPanel>
             <ItemsPanelTemplate>
-              <StackPanel Classes="slots" />
+              <Grid Classes="slots" ColumnDefinitions="56,56,56,56,56" />
             </ItemsPanelTemplate>
           </ItemsControl.ItemsPanel>
         </ItemsControl>

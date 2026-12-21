@@ -1,3 +1,4 @@
+using System.Collections.Immutable;
 using Gallean.Common;
 using Gallean.Engine;
 using Gallean.Engine.Tests;
@@ -63,6 +64,40 @@ public sealed class SpellbookTabViewModelTests
         {
             return $"{building.BuildingId.Value} | {building.Name} | {FormatPrice(Assert.NotNull(building.Status.Price))} | unavailable: {building.Status.UnavailableReason}";
         }
+    }
+
+    private static List<string> FormatQuickcastSlots(IReadOnlyList<SpellbookQuickcastSlotViewModel> slots)
+    {
+        List<string> rows = [];
+
+        foreach (SpellbookQuickcastSlotViewModel slot in slots)
+        {
+            SpellbookItemViewModel spell = Assert.NotNull(slot.Spell);
+            string pin;
+            string drop;
+
+            if (slot.IsPinned)
+            {
+                pin = "pinned";
+            }
+            else
+            {
+                pin = "frequent";
+            }
+
+            if (slot.IsDropTarget)
+            {
+                drop = "target";
+            }
+            else
+            {
+                drop = "idle";
+            }
+
+            rows.Add($"{slot.Hotkey} | {spell.SpellId.Value} | {pin} | {drop}");
+        }
+
+        return rows;
     }
 
     [Test]
@@ -1311,5 +1346,108 @@ public sealed class SpellbookTabViewModelTests
                 "Level 1 | spell2 | Armor | Protects the stack | Known — 0 gold | available",
                 "Level 1 | spell3 | Haste | Hastens the stack | Known — 0 gold | available"
             ]));
+    }
+
+    [Test]
+    public async Task QuickcastPinTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(1, 1);
+        WorldSpellDefinitionId firstId = new("a");
+        WorldSpellDefinitionId secondId = new("b");
+        WorldSpellDefinitionId thirdId = new("c");
+        WorldSpellDefinitionId fourthId = new("d");
+        WorldSpellDefinitionId fifthId = new("e");
+        WorldSpellDefinitionId sixthId = new("f");
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map) with
+        {
+            Buildings = new WorldPlayerBuildings([], []),
+            Spellbook = new WorldPlayerSpellbook([sixthId], [firstId, secondId, thirdId, fourthId, fifthId])
+        };
+
+        (GameSession session, _) = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithDefinition(TestHelpers.SimpleSpellDefinition(firstId, new WorldRestoreMovementSpellEffect(10)) with { Race = WorldRace.Undead })
+            .WithDefinition(TestHelpers.SimpleSpellDefinition(secondId, new WorldRestoreMovementSpellEffect(10)) with { Race = WorldRace.Undead })
+            .WithDefinition(TestHelpers.SimpleSpellDefinition(thirdId, new WorldRestoreMovementSpellEffect(10)) with { Race = WorldRace.Undead })
+            .WithDefinition(TestHelpers.SimpleSpellDefinition(fourthId, new WorldRestoreMovementSpellEffect(10)) with { Race = WorldRace.Undead })
+            .WithDefinition(TestHelpers.SimpleSpellDefinition(fifthId, new WorldRestoreMovementSpellEffect(10)) with { Race = WorldRace.Undead })
+            .WithDefinition(TestHelpers.SimpleSpellDefinition(sixthId, new WorldRestoreMovementSpellEffect(10)) with { Race = WorldRace.Undead })
+            .WithResearchableSpell(new WorldSpellResearchCost(WorldRace.Undead, sixthId, new WorldResourceSet(100, 0, 0, 0, 0, 0)))
+            .WithSubrace(TestHelpers.NeutralSubrace)
+            .BuildSession();
+
+        session.World.DispatchCommand(new WorldStartGameCommand());
+
+        GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
+        GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
+        ManagementScreenViewModel screen = ManagementScreenViewModel.CreateForSpellbook(gameModel, gameViewModel, null);
+        SpellbookTabViewModel spellbook = Assert.IsOfType<SpellbookTabViewModel>(screen.Tab);
+
+        Assert.That(FormatQuickcastSlots(spellbook.QuickcastSlots), Is.EqualTo([
+            "1 | a | frequent | idle",
+            "2 | b | frequent | idle",
+            "3 | c | frequent | idle",
+            "4 | d | frequent | idle",
+            "5 | e | frequent | idle"
+        ]));
+        Assert.That(spellbook.Levels[0].Spells[5].DragPreview, Is.Null);
+
+        spellbook.DragDrop.BeginDrag(spellbook.Levels[0].Spells[4].DragReference);
+
+        Assert.That(FormatQuickcastSlots(spellbook.QuickcastSlots), Is.EqualTo([
+            "1 | a | frequent | target",
+            "2 | b | frequent | target",
+            "3 | c | frequent | target",
+            "4 | d | frequent | target",
+            "5 | e | frequent | target"
+        ]));
+        Assert.That(spellbook.UnpinZone.IsVisible, Is.False);
+
+        await spellbook.DragDrop.DropAsync(spellbook.QuickcastSlots[0].DropReference);
+
+        Assert.That(FormatQuickcastSlots(spellbook.QuickcastSlots), Is.EqualTo([
+            "1 | e | pinned | idle",
+            "2 | a | frequent | idle",
+            "3 | b | frequent | idle",
+            "4 | c | frequent | idle",
+            "5 | d | frequent | idle"
+        ]));
+
+        spellbook.DragDrop.BeginDrag(spellbook.Levels[0].Spells[2].DragReference);
+        await spellbook.DragDrop.DropAsync(spellbook.QuickcastSlots[2].DropReference);
+        spellbook.DragDrop.BeginDrag(spellbook.Levels[0].Spells[4].DragReference);
+
+        Assert.That(spellbook.UnpinZone.IsVisible, Is.True);
+        Assert.That(spellbook.UnpinZone.Content, Is.EqualTo("Unpin"));
+
+        await spellbook.DragDrop.DropAsync(spellbook.QuickcastSlots[2].DropReference);
+
+        Assert.That(FormatQuickcastSlots(spellbook.QuickcastSlots), Is.EqualTo([
+            "1 | c | pinned | idle",
+            "2 | a | frequent | idle",
+            "3 | e | pinned | idle",
+            "4 | b | frequent | idle",
+            "5 | d | frequent | idle"
+        ]));
+
+        spellbook.DragDrop.BeginDrag(spellbook.Levels[0].Spells[2].DragReference);
+        await spellbook.DragDrop.DropAsync(spellbook.UnpinZone.DropReference);
+
+        Assert.That(FormatQuickcastSlots(spellbook.QuickcastSlots), Is.EqualTo([
+            "1 | a | frequent | idle",
+            "2 | b | frequent | idle",
+            "3 | e | pinned | idle",
+            "4 | c | frequent | idle",
+            "5 | d | frequent | idle"
+        ]));
+        Assert.That(spellbook.UnpinZone.IsVisible, Is.False);
+        Assert.That(session.World.State.Players[player.Id].Spellbook, Is.EqualTo(new WorldPlayerSpellbook([sixthId], [firstId, secondId, thirdId, fourthId, fifthId])
+        {
+            QuickcastPins = ImmutableSortedDictionary<int, WorldSpellDefinitionId>.Empty
+                .Add(2, fifthId)
+        }));
     }
 }

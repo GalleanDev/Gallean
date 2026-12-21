@@ -42,6 +42,9 @@
           </Border>
           <local:BattleItemVisual SpriteKey="{Binding SpriteKey}" />
         </Panel>
+        <local:SpriteVisual SpriteKey="{Binding SpriteKey}"
+                            Stretch="Uniform"
+                            IsVisible="{Binding Type, Converter={x:Static local:EnumEqualsConverter.Instance}, ConverterParameter={x:Static local:DragPreviewType.Spell}}" />
       </Panel>
     </DataTemplate>
 

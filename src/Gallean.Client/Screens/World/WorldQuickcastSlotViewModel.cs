@@ -5,14 +5,15 @@ namespace Gallean.Client;
 
 internal sealed partial class WorldQuickcastSlotViewModel(
     WorldScreenViewModel screen,
+    int slot,
     WorldSpellDefinitionId spellId,
-    string hotkey,
     SpellDetailsViewModel details,
     OfferStatusViewModel status,
     bool isSelected) : ObservableObject, IDetailsSource
 {
+    public int Slot { get; } = slot;
     public WorldSpellDefinitionId SpellId { get; } = spellId;
-    public string Hotkey { get; } = hotkey;
+    public string Hotkey { get; } = QuickcastHotkeyFormatter.Format(slot);
     public SpellDetailsViewModel Details { get; } = details;
     public OfferStatusViewModel Status { get; } = status;
 

@@ -5,7 +5,7 @@ using Gallean.Engine;
 
 namespace Gallean.Client;
 
-internal sealed partial class SpellbookTabViewModel : ManagementTabViewModel
+internal sealed partial class SpellbookTabViewModel : ManagementTabViewModel, IDragDropProvider, IDragDropHost
 {
     private WorldSpellDefinitionId? selectedSpellId;
 
@@ -13,6 +13,7 @@ internal sealed partial class SpellbookTabViewModel : ManagementTabViewModel
         : base(gameModel, gameViewModel)
     {
         Screen = screen;
+        DragDrop = new DragDropViewModel(gameModel, this);
 
         Game.PropertyChanged += OnGamePropertyChanged;
         Game.Alert.PropertyChanged += OnAlertPropertyChanged;
@@ -23,6 +24,8 @@ internal sealed partial class SpellbookTabViewModel : ManagementTabViewModel
     private static string ScenarioLockedText => Tr("Not available in this quest");
 
     public ManagementScreenViewModel Screen { get; }
+    public DragDropViewModel DragDrop { get; }
+    public DropZoneViewModel UnpinZone { get; } = new();
 
     public override string TabHeader => Tr("Spellbook");
     public override bool HasOwnFrame => true;
@@ -31,6 +34,9 @@ internal sealed partial class SpellbookTabViewModel : ManagementTabViewModel
 
     [ObservableProperty]
     public partial IReadOnlyList<SpellbookLevelViewModel> Levels { get; private set; } = [];
+
+    [ObservableProperty]
+    public partial IReadOnlyList<SpellbookQuickcastSlotViewModel> QuickcastSlots { get; private set; } = [];
 
     [ObservableProperty]
     [NotifyCanExecuteChangedFor(nameof(ActivateCommand))]
@@ -49,6 +55,32 @@ internal sealed partial class SpellbookTabViewModel : ManagementTabViewModel
         {
             Game.PlaySound(new AssetSoundKey.BuildingConstruct { ModId = GameModel.ModId });
             Game.ShowInfo(IconMoniker.Buildings, Tr("Building constructed"), building.Name);
+        }
+
+        RefreshView();
+    }
+
+    async Task IDragDropProvider.DropAsync(IDragSourceReference source, IDragTargetReference target)
+    {
+        switch (source, target)
+        {
+            case (SpellbookSpellReference spell, SpellbookQuickcastSlotReference slot):
+                await TryDispatchWorldActionAsync(new WorldPinQuickcastSpellCommand(ViewPlayerId, slot.Slot, spell.SpellId));
+                break;
+
+            case (SpellbookSpellReference spell, DropZoneReference zone) when zone.Zone == UnpinZone:
+                await TryDispatchWorldActionAsync(new WorldUnpinQuickcastSpellCommand(ViewPlayerId, spell.SpellId));
+                break;
+        }
+
+        RefreshView();
+    }
+
+    void IDragDropProvider.OnDragChanged()
+    {
+        if (DragDrop.Dragged is not null)
+        {
+            selectedSpellId = null;
         }
 
         RefreshView();
@@ -185,9 +217,11 @@ internal sealed partial class SpellbookTabViewModel : ManagementTabViewModel
         List<SpellbookItemViewModel> items = [.. BuildKnown(info), .. BuildResearchable(info), .. BuildLocked(info)];
 
         Levels = BuildLevels(items);
+        QuickcastSlots = BuildQuickcastSlots(DragDrop.Dragged);
         RequiredBuilding = BuildRequiredBuilding(info);
         ResearchedCountText = Tr("{0} of {1} spells researched", info.Acquired.Length, items.Count);
 
+        UpdateUnpinZone(DragDrop.Dragged);
         ApplySelection();
     }
 
@@ -307,6 +341,51 @@ internal sealed partial class SpellbookTabViewModel : ManagementTabViewModel
         }
     }
 
+    private List<SpellbookQuickcastSlotViewModel> BuildQuickcastSlots(IDragSourceReference? dragged)
+    {
+        WorldGetQuickcastInfoCommand.Result info = ResolveQuickcastInfo();
+        List<SpellbookQuickcastSlotViewModel> slots = [];
+
+        for (int slot = 0; slot < info.Slots.Length; slot++)
+        {
+            WorldGetQuickcastInfoCommand.Spell? spell = info.Slots[slot];
+
+            slots.Add(new SpellbookQuickcastSlotViewModel(
+                slot,
+                FindItem(spell?.SpellId),
+                spell is not null && spell.IsPinned,
+                dragged is SpellbookSpellReference reference && CanPin(slot, reference.SpellId)));
+        }
+
+        return slots;
+    }
+
+    private bool CanPin(int slot, WorldSpellDefinitionId spellId)
+    {
+        WorldCommandResult commandResult = GameModel.World.DryRunCommand(new WorldPinQuickcastSpellCommand(ViewPlayerId, slot, spellId));
+
+        return !commandResult.Failed;
+    }
+
+    private void UpdateUnpinZone(IDragSourceReference? dragged)
+    {
+        if (dragged is SpellbookSpellReference reference && CanUnpin(reference.SpellId))
+        {
+            UnpinZone.Show(Tr("Unpin"));
+        }
+        else
+        {
+            UnpinZone.Hide();
+        }
+    }
+
+    private bool CanUnpin(WorldSpellDefinitionId spellId)
+    {
+        WorldCommandResult commandResult = GameModel.World.DryRunCommand(new WorldUnpinQuickcastSpellCommand(ViewPlayerId, spellId));
+
+        return !commandResult.Failed;
+    }
+
     private SpellbookItemViewModel BuildItem(
         WorldSpellDefinitionId spellId,
         SpellbookItemType type,
@@ -321,6 +400,21 @@ internal sealed partial class SpellbookTabViewModel : ManagementTabViewModel
             spell.AreaRadius is not null,
             status,
             SpellDetailsViewModel.Create(spellId, GameModel.Definitions, GameModel.Texts));
+    }
+
+    private WorldGetQuickcastInfoCommand.Result ResolveQuickcastInfo()
+    {
+        ICommandResult<WorldCommandError, WorldEvent, WorldGetQuickcastInfoCommand.Result> commandResult =
+            GameModel.World.DryRunCommand(new WorldGetQuickcastInfoCommand(ViewPlayerId));
+
+        if (commandResult.Failed)
+        {
+            return new WorldGetQuickcastInfoCommand.Result([]);
+        }
+        else
+        {
+            return commandResult.Data;
+        }
     }
 
     private WorldGetSpellbookInfoCommand.Result ResolveSpellbookInfo()

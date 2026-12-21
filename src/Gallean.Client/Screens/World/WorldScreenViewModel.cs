@@ -22,8 +22,6 @@ internal sealed partial class WorldScreenViewModel :
 
     private const double BattleMusicShuffleChance = 0.25;
 
-    private const int QuickcastSlotCount = 5;
-
     private static readonly TimeSpan StackIdleDelay = TimeSpan.FromSeconds(20);
     private static readonly TimeSpan StackIdleInterval = TimeSpan.FromSeconds(40);
     private static readonly TimeSpan StackStepThreshold = TimeSpan.FromMilliseconds(100);
@@ -1859,17 +1857,41 @@ internal sealed partial class WorldScreenViewModel :
 
     private void UpdateQuickcast()
     {
-        WorldPlayer player = WorldState.Players[ViewPlayerId];
-        ICommandResult<WorldCommandError, WorldEvent, WorldGetSpellbookInfoCommand.Result> spellbookInfo =
-            GameModel.World.DryRunCommand(new WorldGetSpellbookInfoCommand(ViewPlayerId));
+        WorldResourceSet resources = WorldState.Players[ViewPlayerId].Resources;
+        WorldGetQuickcastInfoCommand.Result info = ResolveQuickcastInfo();
+        List<WorldQuickcastSlotViewModel> slots = [];
 
-        if (spellbookInfo.Failed)
+        for (int slot = 0; slot < info.Slots.Length; slot++)
         {
-            QuickcastSlots = BuildUnavailableQuickcastSlots(player, spellbookInfo.Error.Value);
+            WorldGetQuickcastInfoCommand.Spell? spell = info.Slots[slot];
+
+            if (spell is not null)
+            {
+                slots.Add(new WorldQuickcastSlotViewModel(
+                    this,
+                    slot,
+                    spell.SpellId,
+                    SpellDetailsViewModel.Create(spell.SpellId, GameModel.Definitions, GameModel.Texts),
+                    new OfferStatusViewModel(new OfferPriceViewModel(spell.Cost, resources), FormatQuickcastError(spell.Error)),
+                    IsQuickcastSpellSelected(spell.SpellId)));
+            }
+        }
+
+        QuickcastSlots = slots;
+    }
+
+    private WorldGetQuickcastInfoCommand.Result ResolveQuickcastInfo()
+    {
+        ICommandResult<WorldCommandError, WorldEvent, WorldGetQuickcastInfoCommand.Result> commandResult =
+            GameModel.World.DryRunCommand(new WorldGetQuickcastInfoCommand(ViewPlayerId));
+
+        if (commandResult.Failed)
+        {
+            return new WorldGetQuickcastInfoCommand.Result([]);
         }
         else
         {
-            QuickcastSlots = BuildQuickcastSlots(player, spellbookInfo.Data.Acquired);
+            return commandResult.Data;
         }
     }
 
@@ -1884,113 +1906,6 @@ internal sealed partial class WorldScreenViewModel :
     private bool IsQuickcastSpellSelected(WorldSpellDefinitionId spellId)
     {
         return cursor.Action is WorldCursorAction.CastSpell cast && cast.SpellId == spellId;
-    }
-
-    private List<WorldQuickcastSlotViewModel> BuildQuickcastSlots(WorldPlayer player, ImmutableArray<WorldGetSpellbookInfoCommand.Cast> casts)
-    {
-        List<WorldGetSpellbookInfoCommand.Cast> spells = [.. casts];
-
-        spells.Sort((left, right) => CompareQuickcastSpells(player.Spellbook.CastCounts, left.SpellId, right.SpellId));
-
-        List<WorldQuickcastSlotViewModel> result = [];
-
-        foreach (WorldGetSpellbookInfoCommand.Cast cast in spells.Take(QuickcastSlotCount))
-        {
-            OfferStatusViewModel status = new(new OfferPriceViewModel(cast.Cost, player.Resources), FormatQuickcastError(cast.Error));
-
-            result.Add(new WorldQuickcastSlotViewModel(
-                this,
-                cast.SpellId,
-                FormatQuickcastHotkey(result.Count),
-                SpellDetailsViewModel.Create(cast.SpellId, GameModel.Definitions, GameModel.Texts),
-                status,
-                IsQuickcastSpellSelected(cast.SpellId)));
-        }
-
-        return result;
-    }
-
-    private List<WorldQuickcastSlotViewModel> BuildUnavailableQuickcastSlots(WorldPlayer player, WorldCommandError error)
-    {
-        List<WorldSpellDefinitionId> spells = [.. player.Spellbook.Acquired];
-
-        spells.Sort((left, right) => CompareQuickcastSpells(player.Spellbook.CastCounts, left, right));
-
-        OfferStatusViewModel status = new(WorldCommandErrorFormatter.Format(error));
-        List<WorldQuickcastSlotViewModel> result = [];
-
-        foreach (WorldSpellDefinitionId spellId in spells.Take(QuickcastSlotCount))
-        {
-            result.Add(new WorldQuickcastSlotViewModel(
-                this,
-                spellId,
-                FormatQuickcastHotkey(result.Count),
-                SpellDetailsViewModel.Create(spellId, GameModel.Definitions, GameModel.Texts),
-                status,
-                IsQuickcastSpellSelected(spellId)));
-        }
-
-        return result;
-    }
-
-    private int CompareQuickcastSpells(
-        ImmutableSortedDictionary<WorldSpellDefinitionId, int> castCounts,
-        WorldSpellDefinitionId left,
-        WorldSpellDefinitionId right)
-    {
-        int rv;
-
-        rv = CompareSpellCastCounts(castCounts, right, left);
-        if (rv != 0)
-        {
-            return rv;
-        }
-
-        rv = CompareSpellLevels(left, right);
-        if (rv != 0)
-        {
-            return rv;
-        }
-
-        rv = left.CompareTo(right);
-        if (rv != 0)
-        {
-            return rv;
-        }
-
-        return 0;
-    }
-
-    private static int CompareSpellCastCounts(
-        ImmutableSortedDictionary<WorldSpellDefinitionId, int> castCounts,
-        WorldSpellDefinitionId left,
-        WorldSpellDefinitionId right)
-    {
-        castCounts.TryGetValue(left, out int leftCount);
-        castCounts.TryGetValue(right, out int rightCount);
-
-        return leftCount.CompareTo(rightCount);
-    }
-
-    private int CompareSpellLevels(WorldSpellDefinitionId left, WorldSpellDefinitionId right)
-    {
-        WorldSpellDefinition leftSpell = GameModel.Definitions.GetSpell(left);
-        WorldSpellDefinition rightSpell = GameModel.Definitions.GetSpell(right);
-
-        return leftSpell.Level.CompareTo(rightSpell.Level);
-    }
-
-    private static string FormatQuickcastHotkey(int position)
-    {
-        return position switch
-        {
-            0 => "1",
-            1 => "2",
-            2 => "3",
-            3 => "4",
-            4 => "5",
-            _ => string.Empty
-        };
     }
 
     private static string? FormatQuickcastError(WorldCommandError? error)

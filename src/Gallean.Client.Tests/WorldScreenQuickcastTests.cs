@@ -536,4 +536,84 @@ public sealed class WorldScreenQuickcastTests
             "1 | restore | Not your turn | disabled"
         ]));
     }
+
+    [Test]
+    public async Task PinTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(2, 1);
+
+        WorldSpellDefinition first = TestHelpers.SimpleSpellDefinition(new WorldSpellDefinitionId("a"), new WorldRestoreMovementSpellEffect(10));
+        WorldSpellDefinition second = TestHelpers.SimpleSpellDefinition(new WorldSpellDefinitionId("b"), new WorldRestoreMovementSpellEffect(10));
+        WorldSpellDefinition third = TestHelpers.SimpleSpellDefinition(new WorldSpellDefinitionId("c"), new WorldRestoreMovementSpellEffect(10));
+        WorldSpellDefinition fourth = TestHelpers.SimpleSpellDefinition(new WorldSpellDefinitionId("d"), new WorldRestoreMovementSpellEffect(10));
+
+        UnitDefinition leaderDefinition = TestHelpers.SimpleLeaderDefinition(
+            TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
+            movementPoints: 10, leadership: 3);
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Human, map) with
+        {
+            Buildings = new WorldPlayerBuildings([], []),
+            Spellbook = new WorldPlayerSpellbook([], [first.Id, second.Id, third.Id, fourth.Id])
+        };
+
+        WorldStack stack = TestHelpers.SimpleStack(
+            new WorldStackId("Stack1"),
+            player.Id,
+            new WorldPosition(0, 0),
+            new UnitGrid<WorldUnit>.Builder()
+                .Place(TestHelpers.SimpleUnit(new WorldUnitId("leader"), leaderDefinition), GridPosition.FrontBottom, false)
+                .Build(),
+            movementPoints: 2);
+
+        (GameSession session, _) = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithDefinition(leaderDefinition)
+            .WithDefinition(first)
+            .WithDefinition(second)
+            .WithDefinition(third)
+            .WithDefinition(fourth)
+            .WithStack(stack)
+            .WithSubrace(TestHelpers.NeutralSubrace)
+            .BuildSession();
+
+        session.World.DispatchCommand(new WorldStartGameCommand());
+
+        GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
+
+        using GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
+        WorldScreenViewModel world = new(gameModel, gameViewModel, new RandomProvider(0));
+        gameViewModel.ShowScreen(world);
+        world.CompleteGameStart();
+
+        await gameModel.World.DispatchCommandAsync(new WorldPinQuickcastSpellCommand(player.Id, 3, fourth.Id));
+        await gameModel.World.DispatchCommandAsync(new WorldPinQuickcastSpellCommand(player.Id, 0, third.Id));
+
+        Assert.That(FormatQuickcast(world.QuickcastSlots), Is.EqualTo([
+            "1 | c | 0 gold | enabled",
+            "2 | a | 0 gold | enabled",
+            "3 | b | 0 gold | enabled",
+            "4 | d | 0 gold | enabled"
+        ]));
+
+        await gameModel.World.DispatchCommandAsync(new WorldUnpinQuickcastSpellCommand(player.Id, third.Id));
+
+        Assert.That(FormatQuickcast(world.QuickcastSlots), Is.EqualTo([
+            "1 | a | 0 gold | enabled",
+            "2 | b | 0 gold | enabled",
+            "3 | c | 0 gold | enabled",
+            "4 | d | 0 gold | enabled"
+        ]));
+
+        await gameModel.World.DispatchCommandAsync(new WorldPinQuickcastSpellCommand(player.Id, 4, first.Id));
+
+        Assert.That(FormatQuickcast(world.QuickcastSlots), Is.EqualTo([
+            "1 | b | 0 gold | enabled",
+            "2 | c | 0 gold | enabled",
+            "4 | d | 0 gold | enabled",
+            "5 | a | 0 gold | enabled"
+        ]));
+    }
 }

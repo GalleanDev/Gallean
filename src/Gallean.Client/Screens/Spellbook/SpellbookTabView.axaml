@@ -143,6 +143,79 @@
       <Setter Property="StrokeThickness" Value="1" />
       <Setter Property="StrokeDashArray" Value="4,3" />
     </Style>
+
+    <Style Selector="Border.quickcast-slot">
+      <Setter Property="Width" Value="56" />
+      <Setter Property="Height" Value="56" />
+      <Setter Property="Background" Value="{StaticResource ParchmentStripeBrush}" />
+      <Setter Property="CornerRadius" Value="{StaticResource RadiusMd}" />
+    </Style>
+    <Style Selector="Border.quickcast-slot Border.spell-icon">
+      <Setter Property="Margin" Value="3" />
+      <Setter Property="CornerRadius" Value="{StaticResource RadiusSm}" />
+      <Setter Property="ClipToBounds" Value="True" />
+      <Setter Property="Opacity" Value="0.45" />
+    </Style>
+    <Style Selector="Border.quickcast-slot.pinned Border.spell-icon">
+      <Setter Property="Opacity" Value="1" />
+    </Style>
+    <Style Selector="Border.quickcast-slot Rectangle">
+      <Setter Property="IsHitTestVisible" Value="False" />
+      <Setter Property="RadiusX" Value="4" />
+      <Setter Property="RadiusY" Value="4" />
+      <Setter Property="Stroke" Value="{StaticResource ParchmentRuleBrush}" />
+      <Setter Property="StrokeThickness" Value="2" />
+      <Setter Property="StrokeDashArray" Value="3,2" />
+    </Style>
+    <Style Selector="Border.quickcast-slot.pinned Rectangle">
+      <Setter Property="Stroke" Value="{StaticResource ParchmentFrameBrush}" />
+      <Setter Property="StrokeDashArray" Value="{x:Null}" />
+    </Style>
+    <Style Selector="Border.quickcast-slot.target Rectangle">
+      <Setter Property="Stroke" Value="{StaticResource ParchmentIncreaseBrush}" />
+    </Style>
+    <Style Selector="Border.quickcast-slot.drag-over">
+      <Setter Property="Background" Value="{StaticResource ParchmentRowSelectedBrush}" />
+    </Style>
+    <Style Selector="Border.quickcast-slot.drag-over Rectangle">
+      <Setter Property="StrokeThickness" Value="3" />
+      <Setter Property="StrokeDashArray" Value="{x:Null}" />
+    </Style>
+    <Style Selector="Border.quickcast-slot Border.keycap">
+      <Setter Property="MinWidth" Value="20" />
+      <Setter Property="Margin" Value="0,0,-6,-8" />
+      <Setter Property="HorizontalAlignment" Value="Right" />
+      <Setter Property="VerticalAlignment" Value="Bottom" />
+      <Setter Property="IsHitTestVisible" Value="False" />
+    </Style>
+
+    <Style Selector="Panel.unpin-zone">
+      <Setter Property="Height" Value="56" />
+      <Setter Property="MinWidth" Value="160" />
+      <Setter Property="Background" Value="Transparent" />
+    </Style>
+    <Style Selector="Panel.unpin-zone > Rectangle">
+      <Setter Property="IsHitTestVisible" Value="False" />
+      <Setter Property="RadiusX" Value="4" />
+      <Setter Property="RadiusY" Value="4" />
+      <Setter Property="Stroke" Value="{StaticResource ParchmentDecreaseBrush}" />
+      <Setter Property="StrokeThickness" Value="2" />
+      <Setter Property="StrokeDashArray" Value="3,2" />
+    </Style>
+    <Style Selector="Panel.unpin-zone > TextBlock">
+      <Setter Property="Margin" Value="24,0" />
+      <Setter Property="HorizontalAlignment" Value="Center" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+      <Setter Property="IsHitTestVisible" Value="False" />
+      <Setter Property="Foreground" Value="{StaticResource ParchmentDecreaseBrush}" />
+    </Style>
+    <Style Selector="Panel.unpin-zone.drag-over">
+      <Setter Property="Background" Value="{StaticResource ParchmentRowSelectedBrush}" />
+    </Style>
+    <Style Selector="Panel.unpin-zone.drag-over > Rectangle">
+      <Setter Property="StrokeThickness" Value="3" />
+      <Setter Property="StrokeDashArray" Value="{x:Null}" />
+    </Style>
   </UserControl.Styles>
 
   <UserControl.Resources>
@@ -229,6 +302,36 @@
       </Panel>
     </DataTemplate>
 
+    <DataTemplate x:Key="QuickcastSlotTemplate" x:DataType="local:SpellbookQuickcastSlotViewModel">
+      <Border Classes="quickcast-slot drop-zone"
+              Classes.pinned="{Binding IsPinned}"
+              Classes.target="{Binding IsDropTarget}">
+        <Panel>
+          <ContentControl Content="{Binding Spell}">
+            <ContentControl.ContentTemplate>
+              <DataTemplate x:DataType="local:SpellbookItemViewModel">
+                <Border Classes="spell-icon"
+                        Classes.dark-background="{Binding Details.Icon.Background, Converter={x:Static local:EnumEqualsConverter.Instance}, ConverterParameter={x:Static local:IconViewModel+Spell+BackgroundType.Dark}}">
+                  <local:SpriteVisual SpriteKey="{Binding Details.Icon.Key}" Stretch="UniformToFill" />
+                </Border>
+              </DataTemplate>
+            </ContentControl.ContentTemplate>
+          </ContentControl>
+          <Rectangle />
+          <Border Classes="keycap">
+            <TextBlock Text="{Binding Hotkey}" />
+          </Border>
+        </Panel>
+      </Border>
+    </DataTemplate>
+
+    <DataTemplate x:Key="UnpinZoneTemplate" x:DataType="local:DropZoneViewModel">
+      <Panel Classes="unpin-zone drop-zone">
+        <Rectangle />
+        <TextBlock Text="{Binding Content}" Classes="body" />
+      </Panel>
+    </DataTemplate>
+
     <DataTemplate x:Key="SpellLevelTemplate" x:DataType="local:SpellbookLevelViewModel">
       <StackPanel Spacing="6" Margin="0,0,0,14">
         <Grid ColumnDefinitions="Auto,*">
@@ -275,11 +378,36 @@
 
   <local:ModalPanel Margin="0,28,0,0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
     <local:ModalPanel.Footer>
-      <Button Content="{local:Text 'Close'}"
-              Classes="pill"
-              MinWidth="160"
-              HorizontalAlignment="Right"
-              Command="{Binding Screen.CloseCommand}" />
+      <Grid ColumnDefinitions="Auto,Auto,*,Auto" ColumnSpacing="16">
+        <local:OutlinedTextBlock Grid.Column="0"
+                                 Text="{local:Text 'Quick cast'}"
+                                 Classes="label"
+                                 VerticalAlignment="Center" />
+        <ItemsControl Grid.Column="1"
+                      ItemsSource="{Binding QuickcastSlots}"
+                      ItemTemplate="{StaticResource QuickcastSlotTemplate}"
+                      VerticalAlignment="Center"
+                      ClipToBounds="False">
+          <ItemsControl.ItemsPanel>
+            <ItemsPanelTemplate>
+              <StackPanel Orientation="Horizontal" Spacing="10" />
+            </ItemsPanelTemplate>
+          </ItemsControl.ItemsPanel>
+        </ItemsControl>
+        <ContentControl Grid.Column="2"
+                        Content="{Binding UnpinZone}"
+                        ContentTemplate="{StaticResource UnpinZoneTemplate}"
+                        Margin="8,0,0,0"
+                        HorizontalAlignment="Left"
+                        VerticalAlignment="Center"
+                        IsVisible="{Binding UnpinZone.IsVisible}" />
+        <Button Grid.Column="3"
+                Content="{local:Text 'Close'}"
+                Classes="pill"
+                MinWidth="160"
+                VerticalAlignment="Center"
+                Command="{Binding Screen.CloseCommand}" />
+      </Grid>
     </local:ModalPanel.Footer>
 
     <DockPanel>

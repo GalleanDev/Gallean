@@ -5,5 +5,6 @@ internal enum DragPreviewType
     SmallUnit,
     LargeUnit,
     Item,
-    BattleItem
+    BattleItem,
+    Spell
 }
