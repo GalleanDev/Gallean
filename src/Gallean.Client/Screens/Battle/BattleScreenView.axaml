@@ -369,10 +369,11 @@
         </Panel>
       </local:BattleUnitPanelRevealDecorator>
 
-      <Grid RowDefinitions="7*,10*,8*" Margin="12,0,0,0">
+      <Grid RowDefinitions="7*,10*,8*">
         <Viewbox Grid.Row="1" Classes="cached" Stretch="Uniform" HorizontalAlignment="Left" ClipToBounds="False">
-          <Border Classes="portrait-panel">
+          <Border Classes="portrait-panel left-edge">
             <Grid>
+              <ContentControl Classes="unit-grid-frame left-edge" Margin="-7.8" />
               <Grid RowDefinitions="*,*,*" ColumnDefinitions="*,*">
                 <local:UnitPortrait Grid.Row="0" Grid.Column="0" />
                 <local:UnitPortrait Grid.Row="0" Grid.Column="1" />
@@ -406,10 +407,11 @@
         </Viewbox>
       </Grid>
 
-      <Grid RowDefinitions="7*,10*,8*" Margin="0,0,12,0">
+      <Grid RowDefinitions="7*,10*,8*">
         <Viewbox Grid.Row="1" Classes="cached" Stretch="Uniform" HorizontalAlignment="Right" ClipToBounds="False">
-          <Border Classes="portrait-panel">
+          <Border Classes="portrait-panel right-edge">
             <Grid>
+              <ContentControl Classes="unit-grid-frame right-edge" Margin="-7.8" />
               <Grid RowDefinitions="*,*,*" ColumnDefinitions="*,*">
                 <local:UnitPortrait Grid.Row="0" Grid.Column="0" />
                 <local:UnitPortrait Grid.Row="0" Grid.Column="1" />

@@ -506,27 +506,10 @@ internal static class Theme
 
     public static class UnitPortrait
     {
-        public static Color FrameEdgeColor { get; } = Color.FromRgb(18, 12, 7);
-        public static Color FrameLightColor { get; } = Color.FromRgb(246, 214, 146);
-        public static Color FrameColor { get; } = Color.FromRgb(178, 134, 72);
-        public static Color FrameDarkColor { get; } = Color.FromRgb(104, 70, 34);
-        public static Color FrameBevelLightColor { get; } = Color.FromArgb(200, 255, 236, 186);
-        public static Color FrameBevelDarkColor { get; } = Color.FromArgb(160, 40, 24, 10);
-        public static Color FrameGlossColor { get; } = Color.FromArgb(90, 255, 244, 220);
-        public static Color FrameGlossFadeColor { get; } = Color.FromArgb(0, 255, 244, 220);
-        public static Color SelectedFrameLightColor { get; } = Color.FromRgb(255, 253, 247);
-        public static Color SelectedFrameColor { get; } = Color.FromRgb(228, 224, 216);
-        public static Color SelectedFrameDarkColor { get; } = Color.FromRgb(148, 142, 134);
-        public static Color EmptyFrameLightColor { get; } = Color.FromRgb(66, 60, 62);
-        public static Color EmptyFrameColor { get; } = Color.FromRgb(46, 43, 48);
-        public static Color EmptyFrameDarkColor { get; } = Color.FromRgb(31, 29, 34);
         public static Color BackgroundColor { get; } = Color.FromRgb(26, 25, 28);
-        public static Color EmptyBackgroundColor { get; } = Color.FromRgb(18, 17, 20);
         public static Color ShadowColor { get; } = Color.FromArgb(210, 0, 0, 0);
         public static Color InnerShadowColor { get; } = Color.FromArgb(220, 0, 0, 0);
-        public static Color GlowColor { get; } = Color.FromArgb(200, 243, 217, 147);
-        public static Color GlowHaloColor { get; } = Color.FromArgb(105, 243, 217, 147);
-        public static Color HighlightOverlayColor { get; } = Color.FromArgb(36, 243, 217, 147);
+        public static Color GlowColor { get; } = Color.FromArgb(105, 243, 217, 147);
         public static Color LostHitpointsEdgeColor { get; } = Color.FromArgb(230, 255, 122, 98);
         public static Color LostHitpointsTopColor { get; } = Color.FromArgb(120, 190, 34, 32);
         public static Color LostHitpointsBottomColor { get; } = Color.FromArgb(175, 86, 6, 12);
@@ -570,25 +553,6 @@ internal static class Theme
             IsInset = true
         });
 
-        public static BoxShadows Glow { get; } = new(
-            new BoxShadow
-            {
-                OffsetX = 0,
-                OffsetY = 0,
-                Blur = 6,
-                Spread = 2,
-                Color = GlowColor
-            },
-            [
-                new BoxShadow
-                {
-                    OffsetX = 0,
-                    OffsetY = 0,
-                    Blur = 18,
-                    Spread = 2,
-                    Color = GlowHaloColor
-                }
-            ]);
     }
 
     public static class UnitName
@@ -766,6 +730,24 @@ internal static class Theme
         }
     }
 
+    public static class UnitSlot
+    {
+        public static Color OutlineTopColor { get; } = Color.FromRgb(70, 64, 54);
+        public static Color OutlineBottomColor { get; } = Color.FromRgb(36, 33, 28);
+        public static Color EdgeDarkColor { get; } = Color.FromRgb(8, 7, 6);
+        public static Color FaceTopColor { get; } = Color.FromRgb(68, 63, 54);
+        public static Color FaceBottomColor { get; } = Color.FromRgb(50, 46, 40);
+        public static Color BevelLightColor { get; } = Color.FromRgb(112, 98, 76);
+        public static Color BevelDarkColor { get; } = Color.FromRgb(14, 13, 11);
+        public static Color HighlightColor { get; } = Color.FromRgb(236, 208, 156);
+        public static Color BackgroundColor { get; } = Color.FromRgb(28, 32, 34);
+        public static Color BackgroundDarkColor { get; } = Color.FromRgb(6, 6, 6);
+        public static Color OrnamentLightColor { get; } = Color.FromRgb(134, 116, 86);
+        public static Color OrnamentColor { get; } = Color.FromRgb(45, 42, 36);
+        public static Color OrnamentDarkColor { get; } = Color.FromRgb(14, 12, 10);
+        public static Color OrnamentShadowColor { get; } = Color.FromRgb(0, 0, 0);
+    }
+
     public static class PanelFrame
     {
         public static Color OutlineColor { get; } = Color.FromRgb(10, 9, 8);
@@ -867,12 +849,12 @@ internal static class Theme
 
         public static class GridMarker
         {
-            public static Color EnemyTargetColor { get; } = Color.FromRgb(212, 71, 71);
-            public static Color EnemyReachableColor { get; } = Color.FromRgb(172, 44, 42);
-            public static Color AllyTargetColor { get; } = Color.FromRgb(116, 176, 255);
-            public static Color AllyReachableColor { get; } = Color.FromRgb(62, 116, 196);
-            public static Color SummonTargetColor { get; } = Color.FromArgb(150, 110, 196, 122);
-            public static Color SummonReachableColor { get; } = Color.FromArgb(56, 110, 196, 122);
+            public static Color EnemyTargetColor { get; } = Color.FromRgb(240, 78, 70);
+            public static Color EnemyReachableColor { get; } = Color.FromRgb(136, 36, 34);
+            public static Color AllyTargetColor { get; } = Color.FromRgb(124, 184, 255);
+            public static Color AllyReachableColor { get; } = Color.FromRgb(44, 86, 152);
+            public static Color SummonTargetColor { get; } = Color.FromRgb(140, 224, 150);
+            public static Color SummonReachableColor { get; } = Color.FromRgb(48, 108, 62);
         }
 
         public static class Highlight

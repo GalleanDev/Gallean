@@ -520,28 +520,10 @@
   <SolidColorBrush x:Key="SlotSelectedBorderBrush" Color="{DynamicResource AccentColor}" />
 
   <SolidColorBrush x:Key="UnitIconRingBrush" Color="{DynamicResource AccentSecondaryColor}" Opacity="0.5" />
-  <SolidColorBrush x:Key="UnitPortraitFrameEdgeBrush" Color="{x:Static local:Theme+UnitPortrait.FrameEdgeColor}" />
-  <SolidColorBrush x:Key="UnitPortraitHighlightRingBrush" Color="{DynamicResource AccentLightColor}" />
-  <SolidColorBrush x:Key="UnitPortraitHighlightOverlayBrush" Color="{x:Static local:Theme+UnitPortrait.HighlightOverlayColor}" />
-  <SolidColorBrush x:Key="UnitPortraitFrameLightBrush" Color="{x:Static local:Theme+UnitPortrait.FrameLightColor}" />
-  <SolidColorBrush x:Key="UnitPortraitFrameBrush" Color="{x:Static local:Theme+UnitPortrait.FrameColor}" />
-  <SolidColorBrush x:Key="UnitPortraitFrameDarkBrush" Color="{x:Static local:Theme+UnitPortrait.FrameDarkColor}" />
-  <SolidColorBrush x:Key="UnitPortraitFrameBevelLightBrush" Color="{x:Static local:Theme+UnitPortrait.FrameBevelLightColor}" />
-  <SolidColorBrush x:Key="UnitPortraitFrameBevelDarkBrush" Color="{x:Static local:Theme+UnitPortrait.FrameBevelDarkColor}" />
-  <SolidColorBrush x:Key="UnitPortraitFrameGlossBrush" Color="{x:Static local:Theme+UnitPortrait.FrameGlossColor}" />
-  <SolidColorBrush x:Key="UnitPortraitFrameGlossFadeBrush" Color="{x:Static local:Theme+UnitPortrait.FrameGlossFadeColor}" />
-  <SolidColorBrush x:Key="UnitPortraitSelectedFrameLightBrush" Color="{x:Static local:Theme+UnitPortrait.SelectedFrameLightColor}" />
-  <SolidColorBrush x:Key="UnitPortraitSelectedFrameBrush" Color="{x:Static local:Theme+UnitPortrait.SelectedFrameColor}" />
-  <SolidColorBrush x:Key="UnitPortraitSelectedFrameDarkBrush" Color="{x:Static local:Theme+UnitPortrait.SelectedFrameDarkColor}" />
-  <SolidColorBrush x:Key="UnitPortraitEmptyFrameLightBrush" Color="{x:Static local:Theme+UnitPortrait.EmptyFrameLightColor}" />
-  <SolidColorBrush x:Key="UnitPortraitEmptyFrameBrush" Color="{x:Static local:Theme+UnitPortrait.EmptyFrameColor}" />
-  <SolidColorBrush x:Key="UnitPortraitEmptyFrameDarkBrush" Color="{x:Static local:Theme+UnitPortrait.EmptyFrameDarkColor}" />
   <SolidColorBrush x:Key="UnitPortraitBackgroundBrush" Color="{x:Static local:Theme+UnitPortrait.BackgroundColor}" />
-  <SolidColorBrush x:Key="UnitPortraitEmptyBackgroundBrush" Color="{x:Static local:Theme+UnitPortrait.EmptyBackgroundColor}" />
   <SolidColorBrush x:Key="UnitPortraitShadowBrush" Color="{x:Static local:Theme+UnitPortrait.ShadowColor}" />
   <SolidColorBrush x:Key="UnitPortraitInnerShadowBrush" Color="{x:Static local:Theme+UnitPortrait.InnerShadowColor}" />
   <SolidColorBrush x:Key="UnitPortraitGlowBrush" Color="{x:Static local:Theme+UnitPortrait.GlowColor}" />
-  <SolidColorBrush x:Key="UnitPortraitGlowHaloBrush" Color="{x:Static local:Theme+UnitPortrait.GlowHaloColor}" />
   <SolidColorBrush x:Key="UnitPortraitLostHitpointsEdgeBrush" Color="{x:Static local:Theme+UnitPortrait.LostHitpointsEdgeColor}" />
   <SolidColorBrush x:Key="UnitPortraitLostHitpointsTopBrush" Color="{x:Static local:Theme+UnitPortrait.LostHitpointsTopColor}" />
   <SolidColorBrush x:Key="UnitPortraitLostHitpointsBottomBrush" Color="{x:Static local:Theme+UnitPortrait.LostHitpointsBottomColor}" />
@@ -588,29 +570,6 @@
   <LinearGradientBrush x:Key="UnitPortraitOverlayMaskGradientBrush" StartPoint="50%,0%" EndPoint="50%,100%">
     <GradientStop Offset="0" Color="{x:Static local:Theme+UnitPortrait.OverlayMaskTopColor}" />
     <GradientStop Offset="1" Color="{x:Static local:Theme+UnitPortrait.OverlayMaskBottomColor}" />
-  </LinearGradientBrush>
-  <LinearGradientBrush x:Key="UnitPortraitFrameGradientBrush" StartPoint="0%,0%" EndPoint="100%,100%">
-    <GradientStop Offset="0" Color="{x:Static local:Theme+UnitPortrait.FrameLightColor}" />
-    <GradientStop Offset="0.45" Color="{x:Static local:Theme+UnitPortrait.FrameColor}" />
-    <GradientStop Offset="1" Color="{x:Static local:Theme+UnitPortrait.FrameDarkColor}" />
-  </LinearGradientBrush>
-  <LinearGradientBrush x:Key="UnitPortraitSelectedFrameGradientBrush" StartPoint="0%,0%" EndPoint="100%,100%">
-    <GradientStop Offset="0" Color="{x:Static local:Theme+UnitPortrait.SelectedFrameLightColor}" />
-    <GradientStop Offset="0.45" Color="{x:Static local:Theme+UnitPortrait.SelectedFrameColor}" />
-    <GradientStop Offset="1" Color="{x:Static local:Theme+UnitPortrait.SelectedFrameDarkColor}" />
-  </LinearGradientBrush>
-  <LinearGradientBrush x:Key="UnitPortraitEmptyFrameGradientBrush" StartPoint="0%,0%" EndPoint="100%,100%">
-    <GradientStop Offset="0" Color="{x:Static local:Theme+UnitPortrait.EmptyFrameLightColor}" />
-    <GradientStop Offset="0.45" Color="{x:Static local:Theme+UnitPortrait.EmptyFrameColor}" />
-    <GradientStop Offset="1" Color="{x:Static local:Theme+UnitPortrait.EmptyFrameDarkColor}" />
-  </LinearGradientBrush>
-  <LinearGradientBrush x:Key="UnitPortraitFrameBevelGradientBrush" StartPoint="0%,0%" EndPoint="100%,100%">
-    <GradientStop Offset="0" Color="{x:Static local:Theme+UnitPortrait.FrameBevelLightColor}" />
-    <GradientStop Offset="1" Color="{x:Static local:Theme+UnitPortrait.FrameBevelDarkColor}" />
-  </LinearGradientBrush>
-  <LinearGradientBrush x:Key="UnitPortraitFrameGlossGradientBrush" StartPoint="50%,0%" EndPoint="50%,100%">
-    <GradientStop Offset="0" Color="{x:Static local:Theme+UnitPortrait.FrameGlossColor}" />
-    <GradientStop Offset="1" Color="{x:Static local:Theme+UnitPortrait.FrameGlossFadeColor}" />
   </LinearGradientBrush>
 
   <SolidColorBrush x:Key="BarEdgeBrush" Color="{x:Static local:Theme+Bar.EdgeColor}" />
@@ -993,6 +952,167 @@
       <GeometryDrawing Brush="{StaticResource PanelFrameStudEdgeGradientBrush}" Geometry="M 5.5,0 L 11,5.5 L 5.5,11 L 0,5.5 Z" />
       <GeometryDrawing Brush="{StaticResource PanelFrameOutlineBrush}" Geometry="M 5.5,2.1 L 8.9,5.5 L 5.5,8.9 L 2.1,5.5 Z" />
       <GeometryDrawing Brush="{StaticResource PanelFrameStudGradientBrush}" Geometry="M 5.5,2.6 L 8.4,5.5 L 5.5,8.4 L 2.6,5.5 Z" />
+    </DrawingGroup>
+  </DrawingImage>
+  <SolidColorBrush x:Key="UnitSlotOutlineTopBrush" Color="{x:Static local:Theme+UnitSlot.OutlineTopColor}" />
+  <SolidColorBrush x:Key="UnitSlotOutlineBottomBrush" Color="{x:Static local:Theme+UnitSlot.OutlineBottomColor}" />
+  <SolidColorBrush x:Key="UnitSlotEdgeDarkBrush" Color="{x:Static local:Theme+UnitSlot.EdgeDarkColor}" />
+  <SolidColorBrush x:Key="UnitSlotFaceTopBrush" Color="{x:Static local:Theme+UnitSlot.FaceTopColor}" />
+  <SolidColorBrush x:Key="UnitSlotFaceBottomBrush" Color="{x:Static local:Theme+UnitSlot.FaceBottomColor}" />
+  <SolidColorBrush x:Key="UnitSlotBevelLightBrush" Color="{x:Static local:Theme+UnitSlot.BevelLightColor}" />
+  <SolidColorBrush x:Key="UnitSlotBevelDarkBrush" Color="{x:Static local:Theme+UnitSlot.BevelDarkColor}" />
+  <SolidColorBrush x:Key="UnitSlotHighlightBrush" Color="{x:Static local:Theme+UnitSlot.HighlightColor}" />
+  <SolidColorBrush x:Key="UnitSlotBackgroundBrush" Color="{x:Static local:Theme+UnitSlot.BackgroundColor}" />
+  <SolidColorBrush x:Key="UnitSlotBackgroundDarkBrush" Color="{x:Static local:Theme+UnitSlot.BackgroundDarkColor}" />
+  <SolidColorBrush x:Key="UnitSlotOrnamentLightBrush" Color="{x:Static local:Theme+UnitSlot.OrnamentLightColor}" />
+  <SolidColorBrush x:Key="UnitSlotOrnamentBrush" Color="{x:Static local:Theme+UnitSlot.OrnamentColor}" />
+  <SolidColorBrush x:Key="UnitSlotOrnamentDarkBrush" Color="{x:Static local:Theme+UnitSlot.OrnamentDarkColor}" />
+  <SolidColorBrush x:Key="UnitSlotOrnamentShadowBrush" Color="{x:Static local:Theme+UnitSlot.OrnamentShadowColor}" />
+  <LinearGradientBrush x:Key="UnitSlotOutlineGradientBrush" StartPoint="50%,0%" EndPoint="50%,100%">
+    <GradientStop Offset="0" Color="{x:Static local:Theme+UnitSlot.OutlineTopColor}" />
+    <GradientStop Offset="1" Color="{x:Static local:Theme+UnitSlot.OutlineBottomColor}" />
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="UnitSlotFaceGradientBrush" StartPoint="50%,0%" EndPoint="50%,100%">
+    <GradientStop Offset="0" Color="{x:Static local:Theme+UnitSlot.FaceTopColor}" />
+    <GradientStop Offset="1" Color="{x:Static local:Theme+UnitSlot.FaceBottomColor}" />
+  </LinearGradientBrush>
+  <RadialGradientBrush x:Key="UnitSlotBackgroundGradientBrush" RadiusX="60%" RadiusY="60%">
+    <GradientStop Offset="0" Color="{x:Static local:Theme+UnitSlot.BackgroundColor}" />
+    <GradientStop Offset="1" Color="{x:Static local:Theme+UnitSlot.BackgroundDarkColor}" />
+  </RadialGradientBrush>
+  <DrawingImage x:Key="UnitSlotFaceImage" Viewbox="0,0,69.25,80.5">
+    <DrawingGroup ClipGeometry="M 0,0 H 69.25 V 80.5 H 0 Z">
+      <GeometryDrawing Brush="{StaticResource UnitSlotBackgroundGradientBrush}" Geometry="M 0,0 H 69.25 V 80.5 H 0 Z" />
+      <DrawingGroup Opacity="0.8">
+        <DrawingGroup.Transform>
+          <TranslateTransform X="1" Y="1.15" />
+        </DrawingGroup.Transform>
+        <GeometryDrawing Geometry="M 67.92,41.3 A 33.3,37.2 0 1 1 1.33,41.3 A 33.3,37.2 0 1 1 67.92,41.3 Z">
+          <GeometryDrawing.Pen>
+            <Pen Brush="{StaticResource UnitSlotOrnamentShadowBrush}" Thickness="4.7" LineJoin="Miter" />
+          </GeometryDrawing.Pen>
+        </GeometryDrawing>
+        <GeometryDrawing Geometry="M -1,-1 L 13.01,13.01 M 70.25,-1 L 56.24,13.01 M -1,81.5 L 11.95,68.55 M 70.25,81.5 L 57.3,68.55">
+          <GeometryDrawing.Pen>
+            <Pen Brush="{StaticResource UnitSlotOrnamentShadowBrush}" Thickness="3.7" LineJoin="Miter" />
+          </GeometryDrawing.Pen>
+        </GeometryDrawing>
+      </DrawingGroup>
+      <DrawingGroup>
+        <DrawingGroup.Transform>
+          <TranslateTransform X="0.45" Y="0.5" />
+        </DrawingGroup.Transform>
+        <GeometryDrawing Geometry="M 67.92,41.3 A 33.3,37.2 0 1 1 1.33,41.3 A 33.3,37.2 0 1 1 67.92,41.3 Z">
+          <GeometryDrawing.Pen>
+            <Pen Brush="{StaticResource UnitSlotOrnamentDarkBrush}" Thickness="3.8" LineJoin="Miter" />
+          </GeometryDrawing.Pen>
+        </GeometryDrawing>
+        <GeometryDrawing Geometry="M -1,-1 L 13.01,13.01 M 70.25,-1 L 56.24,13.01 M -1,81.5 L 11.95,68.55 M 70.25,81.5 L 57.3,68.55">
+          <GeometryDrawing.Pen>
+            <Pen Brush="{StaticResource UnitSlotOrnamentDarkBrush}" Thickness="2.8" LineJoin="Miter" />
+          </GeometryDrawing.Pen>
+        </GeometryDrawing>
+      </DrawingGroup>
+      <DrawingGroup>
+        <DrawingGroup.Transform>
+          <TranslateTransform X="-0.4" Y="-0.45" />
+        </DrawingGroup.Transform>
+        <GeometryDrawing Geometry="M 67.92,41.3 A 33.3,37.2 0 1 1 1.33,41.3 A 33.3,37.2 0 1 1 67.92,41.3 Z">
+          <GeometryDrawing.Pen>
+            <Pen Brush="{StaticResource UnitSlotOrnamentLightBrush}" Thickness="3.7" LineJoin="Miter" />
+          </GeometryDrawing.Pen>
+        </GeometryDrawing>
+        <GeometryDrawing Geometry="M -1,-1 L 13.01,13.01 M 70.25,-1 L 56.24,13.01 M -1,81.5 L 11.95,68.55 M 70.25,81.5 L 57.3,68.55">
+          <GeometryDrawing.Pen>
+            <Pen Brush="{StaticResource UnitSlotOrnamentLightBrush}" Thickness="2.7" LineJoin="Miter" />
+          </GeometryDrawing.Pen>
+        </GeometryDrawing>
+      </DrawingGroup>
+      <GeometryDrawing Geometry="M 67.92,41.3 A 33.3,37.2 0 1 1 1.33,41.3 A 33.3,37.2 0 1 1 67.92,41.3 Z">
+        <GeometryDrawing.Pen>
+          <Pen Brush="{StaticResource UnitSlotOrnamentBrush}" Thickness="3.5" LineJoin="Miter" />
+        </GeometryDrawing.Pen>
+      </GeometryDrawing>
+      <GeometryDrawing Geometry="M -1,-1 L 13.01,13.01 M 70.25,-1 L 56.24,13.01 M -1,81.5 L 11.95,68.55 M 70.25,81.5 L 57.3,68.55">
+        <GeometryDrawing.Pen>
+          <Pen Brush="{StaticResource UnitSlotOrnamentBrush}" Thickness="2.5" LineJoin="Miter" />
+        </GeometryDrawing.Pen>
+      </GeometryDrawing>
+      <GeometryDrawing Geometry="M 67.92,41.3 A 33.3,37.2 0 1 1 1.33,41.3 A 33.3,37.2 0 1 1 67.92,41.3 Z">
+        <GeometryDrawing.Pen>
+          <Pen Brush="{StaticResource IronTextureBrush}" Thickness="3.5" LineJoin="Miter" />
+        </GeometryDrawing.Pen>
+      </GeometryDrawing>
+      <GeometryDrawing Geometry="M -1,-1 L 13.01,13.01 M 70.25,-1 L 56.24,13.01 M -1,81.5 L 11.95,68.55 M 70.25,81.5 L 57.3,68.55">
+        <GeometryDrawing.Pen>
+          <Pen Brush="{StaticResource IronTextureBrush}" Thickness="2.5" LineJoin="Miter" />
+        </GeometryDrawing.Pen>
+      </GeometryDrawing>
+      <DrawingGroup Opacity="0.8">
+        <DrawingGroup.Transform>
+          <TranslateTransform X="1" Y="1.15" />
+        </DrawingGroup.Transform>
+        <GeometryDrawing Geometry="M 34.62,0.55 L 68.62,39.75 L 34.62,78.95 L 0.62,39.75 Z M 27.47,8.8 L 34.62,15.95 L 41.78,8.8 M 27.98,71.29 L 34.62,64.65 L 41.27,71.29 M 7.45,31.88 L 15.32,39.75 L 7.45,47.62 M 61.8,31.88 L 53.92,39.75 L 61.8,47.62">
+          <GeometryDrawing.Pen>
+            <Pen Brush="{StaticResource UnitSlotOrnamentShadowBrush}" Thickness="3.9" LineJoin="Miter" />
+          </GeometryDrawing.Pen>
+        </GeometryDrawing>
+        <GeometryDrawing Geometry="M 51.08,40 A 16.45,17.3 0 1 1 18.18,40 A 16.45,17.3 0 1 1 51.08,40 Z">
+          <GeometryDrawing.Pen>
+            <Pen Brush="{StaticResource UnitSlotOrnamentShadowBrush}" Thickness="3.9" LineJoin="Miter" />
+          </GeometryDrawing.Pen>
+        </GeometryDrawing>
+      </DrawingGroup>
+      <DrawingGroup>
+        <DrawingGroup.Transform>
+          <TranslateTransform X="0.45" Y="0.5" />
+        </DrawingGroup.Transform>
+        <GeometryDrawing Geometry="M 34.62,0.55 L 68.62,39.75 L 34.62,78.95 L 0.62,39.75 Z M 27.47,8.8 L 34.62,15.95 L 41.78,8.8 M 27.98,71.29 L 34.62,64.65 L 41.27,71.29 M 7.45,31.88 L 15.32,39.75 L 7.45,47.62 M 61.8,31.88 L 53.92,39.75 L 61.8,47.62">
+          <GeometryDrawing.Pen>
+            <Pen Brush="{StaticResource UnitSlotOrnamentDarkBrush}" Thickness="3" LineJoin="Miter" />
+          </GeometryDrawing.Pen>
+        </GeometryDrawing>
+        <GeometryDrawing Geometry="M 51.08,40 A 16.45,17.3 0 1 1 18.18,40 A 16.45,17.3 0 1 1 51.08,40 Z">
+          <GeometryDrawing.Pen>
+            <Pen Brush="{StaticResource UnitSlotOrnamentDarkBrush}" Thickness="3" LineJoin="Miter" />
+          </GeometryDrawing.Pen>
+        </GeometryDrawing>
+      </DrawingGroup>
+      <DrawingGroup>
+        <DrawingGroup.Transform>
+          <TranslateTransform X="-0.4" Y="-0.45" />
+        </DrawingGroup.Transform>
+        <GeometryDrawing Geometry="M 34.62,0.55 L 68.62,39.75 L 34.62,78.95 L 0.62,39.75 Z M 27.47,8.8 L 34.62,15.95 L 41.78,8.8 M 27.98,71.29 L 34.62,64.65 L 41.27,71.29 M 7.45,31.88 L 15.32,39.75 L 7.45,47.62 M 61.8,31.88 L 53.92,39.75 L 61.8,47.62">
+          <GeometryDrawing.Pen>
+            <Pen Brush="{StaticResource UnitSlotOrnamentLightBrush}" Thickness="2.9" LineJoin="Miter" />
+          </GeometryDrawing.Pen>
+        </GeometryDrawing>
+        <GeometryDrawing Geometry="M 51.08,40 A 16.45,17.3 0 1 1 18.18,40 A 16.45,17.3 0 1 1 51.08,40 Z">
+          <GeometryDrawing.Pen>
+            <Pen Brush="{StaticResource UnitSlotOrnamentLightBrush}" Thickness="2.9" LineJoin="Miter" />
+          </GeometryDrawing.Pen>
+        </GeometryDrawing>
+      </DrawingGroup>
+      <GeometryDrawing Geometry="M 34.62,0.55 L 68.62,39.75 L 34.62,78.95 L 0.62,39.75 Z M 27.47,8.8 L 34.62,15.95 L 41.78,8.8 M 27.98,71.29 L 34.62,64.65 L 41.27,71.29 M 7.45,31.88 L 15.32,39.75 L 7.45,47.62 M 61.8,31.88 L 53.92,39.75 L 61.8,47.62">
+        <GeometryDrawing.Pen>
+          <Pen Brush="{StaticResource UnitSlotOrnamentBrush}" Thickness="2.7" LineJoin="Miter" />
+        </GeometryDrawing.Pen>
+      </GeometryDrawing>
+      <GeometryDrawing Geometry="M 51.08,40 A 16.45,17.3 0 1 1 18.18,40 A 16.45,17.3 0 1 1 51.08,40 Z">
+        <GeometryDrawing.Pen>
+          <Pen Brush="{StaticResource UnitSlotOrnamentBrush}" Thickness="2.7" LineJoin="Miter" />
+        </GeometryDrawing.Pen>
+      </GeometryDrawing>
+      <GeometryDrawing Geometry="M 34.62,0.55 L 68.62,39.75 L 34.62,78.95 L 0.62,39.75 Z M 27.47,8.8 L 34.62,15.95 L 41.78,8.8 M 27.98,71.29 L 34.62,64.65 L 41.27,71.29 M 7.45,31.88 L 15.32,39.75 L 7.45,47.62 M 61.8,31.88 L 53.92,39.75 L 61.8,47.62">
+        <GeometryDrawing.Pen>
+          <Pen Brush="{StaticResource IronTextureBrush}" Thickness="2.7" LineJoin="Miter" />
+        </GeometryDrawing.Pen>
+      </GeometryDrawing>
+      <GeometryDrawing Geometry="M 51.08,40 A 16.45,17.3 0 1 1 18.18,40 A 16.45,17.3 0 1 1 51.08,40 Z">
+        <GeometryDrawing.Pen>
+          <Pen Brush="{StaticResource IronTextureBrush}" Thickness="2.7" LineJoin="Miter" />
+        </GeometryDrawing.Pen>
+      </GeometryDrawing>
     </DrawingGroup>
   </DrawingImage>
   <SolidColorBrush x:Key="InventorySlotHoverFaceTopBrush" Color="{x:Static local:Theme+InventorySlot.HoverFaceTopColor}" />

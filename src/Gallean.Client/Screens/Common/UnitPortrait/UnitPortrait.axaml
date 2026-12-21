@@ -17,7 +17,6 @@
     </DrawingBrush>
 
     <ControlTheme x:Key="{x:Type local:UnitPortrait}" TargetType="local:UnitPortrait">
-      <Setter Property="Margin" Value="2" />
       <Setter Property="HorizontalAlignment" Value="Stretch" />
       <Setter Property="VerticalAlignment" Value="Stretch" />
       <Setter Property="HorizontalContentAlignment" Value="Stretch" />
@@ -26,19 +25,9 @@
       <Setter Property="Template">
         <ControlTemplate>
           <Panel>
-            <Border x:Name="PART_Glow" Background="{StaticResource UnitPortraitFrameEdgeBrush}" BoxShadow="{x:Static local:Theme+UnitPortrait.Glow}" />
-            <Border x:Name="PART_Frame" BoxShadow="{x:Static local:Theme+UnitPortrait.Shadow}">
-              <Panel>
-                <local:TextureFrameVisual x:Name="PART_TextureFrame" />
-                <Border x:Name="PART_SelectedFrame" Background="{StaticResource UnitPortraitSelectedFrameGradientBrush}" />
-                <Border x:Name="PART_MarkerFrame" Background="{TemplateBinding Marker}" IsVisible="{TemplateBinding Marker, Converter={x:Static ObjectConverters.IsNotNull}}" />
-                <Border x:Name="PART_FrameTexture" Background="{StaticResource PlateTextureBrush}" />
-                <Border x:Name="PART_FrameGloss" Background="{StaticResource UnitPortraitFrameGlossGradientBrush}" />
-                <Border x:Name="PART_FrameBevel" BorderBrush="{StaticResource UnitPortraitFrameBevelGradientBrush}" BorderThickness="1" />
-              </Panel>
-            </Border>
             <Border x:Name="PART_Background" Classes="unit-portrait-inner">
               <Panel>
+                <Image x:Name="PART_EmptyFace" Source="{StaticResource UnitSlotFaceImage}" Stretch="Fill" />
                 <Panel x:Name="PART_Portrait">
                   <local:SpriteVisual x:Name="PART_Face" Classes="portrait" SpriteKey="{TemplateBinding FaceKey}" Stretch="UniformToFill" />
                   <local:DesaturationOverlay x:Name="PART_GrayOverlay" />
@@ -72,10 +61,24 @@
               </Panel>
             </Border>
             <Border x:Name="PART_InnerShadow" Classes="unit-portrait-inner" BoxShadow="{x:Static local:Theme+UnitPortrait.InnerShadow}" />
-            <Border x:Name="PART_Highlight"
-                    Background="{StaticResource UnitPortraitHighlightOverlayBrush}"
-                    BorderBrush="{StaticResource UnitPortraitHighlightRingBrush}"
-                    BorderThickness="2" />
+            <Border x:Name="PART_Frame" Classes="unit-portrait-frame" />
+            <local:TextureFrameVisual x:Name="PART_TextureFrame" />
+            <Panel x:Name="PART_SlotFrame">
+              <Border Classes="unit-slot-outline" />
+              <Border Classes="unit-slot-outline-texture" />
+              <Border Classes="unit-slot-edge" />
+              <Border Classes="unit-slot-face" />
+              <Border Classes="unit-slot-face-texture" />
+              <Border Classes="unit-slot-bevel-light outer" />
+              <Border Classes="unit-slot-bevel-dark outer" />
+              <Border Classes="unit-slot-bevel-light inner" />
+              <Border Classes="unit-slot-bevel-dark inner" />
+              <Border x:Name="PART_Highlight" Classes="unit-slot-highlight" />
+              <Border x:Name="PART_MarkerFrame"
+                      Classes="unit-slot-highlight"
+                      BorderBrush="{TemplateBinding Marker}"
+                      IsVisible="{TemplateBinding Marker, Converter={x:Static ObjectConverters.IsNotNull}}" />
+            </Panel>
             <ItemsControl x:Name="PART_Statuses"
                           Classes="status-badges"
                           ItemsSource="{TemplateBinding Statuses}"
@@ -99,48 +102,87 @@
         </ControlTemplate>
       </Setter>
 
-      <Style Selector="^ /template/ Border#PART_Glow, ^ /template/ Border#PART_Highlight">
+      <Style Selector="^ /template/ Border.unit-portrait-frame">
+        <Setter Property="Margin" Value="4.5,5.75,4.75,7.25" />
+        <Setter Property="BorderThickness" Value="1.5" />
         <Setter Property="IsHitTestVisible" Value="False" />
-        <Setter Property="Opacity" Value="0" />
-        <Setter Property="Transitions">
-          <Transitions>
-            <DoubleTransition Property="Opacity" Duration="0:0:0.08" />
-          </Transitions>
-        </Setter>
-      </Style>
-      <Style Selector="^:highlighted /template/ Border#PART_Glow, ^:highlighted /template/ Border#PART_Highlight">
-        <Setter Property="Opacity" Value="1" />
       </Style>
 
-      <Style Selector="^ /template/ Border#PART_SelectedFrame, ^ /template/ Border#PART_FrameGloss">
-        <Setter Property="Opacity" Value="0" />
-        <Setter Property="Transitions">
-          <Transitions>
-            <DoubleTransition Property="Opacity" Duration="0:0:0.15" />
-          </Transitions>
-        </Setter>
-      </Style>
-      <Style Selector="^:selected /template/ Border#PART_SelectedFrame">
-        <Setter Property="Opacity" Value="1" />
-      </Style>
-      <Style Selector="^:pointerover /template/ Border#PART_FrameGloss, ^:highlighted /template/ Border#PART_FrameGloss">
-        <Setter Property="Opacity" Value="1" />
-      </Style>
-
-      <Style Selector="^:marked:not(:free) /template/ Border#PART_FrameTexture, ^:marked:not(:free) /template/ Border#PART_FrameGloss, ^:marked:not(:free) /template/ Border#PART_FrameBevel">
+      <Style Selector="^ /template/ local|TextureFrameVisual#PART_TextureFrame">
+        <Setter Property="IsHitTestVisible" Value="False" />
         <Setter Property="IsVisible" Value="False" />
       </Style>
-
-      <Style Selector="^ /template/ Border#PART_Frame">
-        <Setter Property="Background" Value="{StaticResource UnitPortraitFrameGradientBrush}" />
+      <Style Selector="^ /template/ Panel#PART_SlotFrame">
+        <Setter Property="IsHitTestVisible" Value="False" />
       </Style>
-      <Style Selector="^ /template/ Border#PART_FrameTexture">
-        <Setter Property="Opacity" Value="0.8" />
+      <Style Selector="^ /template/ Border.unit-slot-outline, ^ /template/ Border.unit-slot-outline-texture">
+        <Setter Property="BorderThickness" Value="1.3" />
+      </Style>
+      <Style Selector="^ /template/ Border.unit-slot-outline">
+        <Setter Property="BorderBrush" Value="{StaticResource UnitSlotOutlineGradientBrush}" />
+      </Style>
+      <Style Selector="^ /template/ Border.unit-slot-edge">
+        <Setter Property="Margin" Value="1.3" />
+        <Setter Property="BorderThickness" Value="0.35" />
+        <Setter Property="BorderBrush" Value="{StaticResource UnitSlotEdgeDarkBrush}" />
+      </Style>
+      <Style Selector="^ /template/ Border.unit-slot-face, ^ /template/ Border.unit-slot-face-texture">
+        <Setter Property="Margin" Value="1.65" />
+        <Setter Property="BorderThickness" Value="3.6,4.85,3.85,6.35" />
+      </Style>
+      <Style Selector="^ /template/ Border.unit-slot-face">
+        <Setter Property="BorderBrush" Value="{StaticResource UnitSlotFaceGradientBrush}" />
+      </Style>
+      <Style Selector="^ /template/ Border.unit-slot-outline-texture, ^ /template/ Border.unit-slot-face-texture">
+        <Setter Property="BorderBrush" Value="{StaticResource IronTextureBrush}" />
+      </Style>
+      <Style Selector="^ /template/ Border.unit-slot-bevel-light">
+        <Setter Property="BorderBrush" Value="{StaticResource UnitSlotBevelLightBrush}" />
+      </Style>
+      <Style Selector="^ /template/ Border.unit-slot-bevel-dark">
+        <Setter Property="BorderBrush" Value="{StaticResource UnitSlotBevelDarkBrush}" />
+      </Style>
+      <Style Selector="^ /template/ Border.unit-slot-bevel-light.outer">
+        <Setter Property="Margin" Value="1.65" />
+        <Setter Property="BorderThickness" Value="0.5,0.7,0,0" />
+      </Style>
+      <Style Selector="^ /template/ Border.unit-slot-bevel-dark.outer">
+        <Setter Property="Margin" Value="1.65" />
+        <Setter Property="BorderThickness" Value="0,0,0.5,0.6" />
+      </Style>
+      <Style Selector="^ /template/ Border.unit-slot-bevel-light.inner">
+        <Setter Property="Margin" Value="4.55,5.8,4.8,7.3" />
+        <Setter Property="BorderThickness" Value="0,0,0.5,0.7" />
+      </Style>
+      <Style Selector="^ /template/ Border.unit-slot-bevel-dark.inner">
+        <Setter Property="Margin" Value="4.85,6.1,5.1,7.6" />
+        <Setter Property="BorderThickness" Value="0.4,0.4,0,0" />
+        <Setter Property="Opacity" Value="0.6" />
+      </Style>
+      <Style Selector="^ /template/ Border.unit-slot-highlight">
+        <Setter Property="BorderThickness" Value="1.3" />
+      </Style>
+      <Style Selector="^ /template/ Border#PART_Highlight">
+        <Setter Property="BorderBrush" Value="{StaticResource UnitSlotHighlightBrush}" />
+        <Setter Property="Opacity" Value="0" />
+        <Setter Property="Transitions">
+          <Transitions>
+            <DoubleTransition Property="Opacity" Duration="0:0:0.12" />
+          </Transitions>
+        </Setter>
+      </Style>
+      <Style Selector="^:pointerover /template/ Border#PART_Highlight">
+        <Setter Property="Opacity" Value="0.45" />
+      </Style>
+      <Style Selector="^:highlighted /template/ Border#PART_Highlight">
+        <Setter Property="Opacity" Value="0.7" />
+      </Style>
+      <Style Selector="^:selected /template/ Border#PART_Highlight">
+        <Setter Property="Opacity" Value="1" />
       </Style>
 
       <Style Selector="^ /template/ Border.unit-portrait-inner">
-        <Setter Property="Margin" Value="3" />
-        <Setter Property="CornerRadius" Value="{StaticResource RadiusMd}" />
+        <Setter Property="Margin" Value="5.25,6.5,5.5,8" />
       </Style>
       <Style Selector="^ /template/ Border#PART_Background">
         <Setter Property="Background" Value="{StaticResource UnitPortraitBackgroundBrush}" />
@@ -217,7 +259,7 @@
       </Style>
 
       <Style Selector="^ /template/ ItemsControl#PART_Statuses">
-        <Setter Property="Margin" Value="4,4,4,20" />
+        <Setter Property="Margin" Value="6,6,6,22" />
         <Setter Property="HorizontalAlignment" Value="Left" />
         <Setter Property="VerticalAlignment" Value="Top" />
       </Style>
@@ -225,7 +267,7 @@
       <Style Selector="^ /template/ local|IconVisual#PART_HighLevel">
         <Setter Property="Width" Value="19" />
         <Setter Property="Height" Value="19" />
-        <Setter Property="Margin" Value="0,5,0,0" />
+        <Setter Property="Margin" Value="0,7,0,0" />
         <Setter Property="RenderTransform" Value="rotate(15deg)" />
         <Setter Property="HorizontalAlignment" Value="Center" />
         <Setter Property="VerticalAlignment" Value="Top" />
@@ -250,28 +292,13 @@
         <Setter Property="Foreground" Value="{StaticResource UnitPortraitHighLevel3Brush}" />
       </Style>
 
-      <Style Selector="^:free /template/ Border#PART_Frame, ^:dead /template/ Border#PART_Frame">
-        <Setter Property="Background" Value="{StaticResource UnitPortraitEmptyFrameGradientBrush}" />
+      <Style Selector="^ /template/ Image#PART_EmptyFace">
+        <Setter Property="IsVisible" Value="False" />
       </Style>
-      <Style Selector="^:free /template/ Border#PART_FrameTexture, ^:dead /template/ Border#PART_FrameTexture">
-        <Setter Property="Opacity" Value="0.25" />
+      <Style Selector="^:free /template/ Image#PART_EmptyFace">
+        <Setter Property="IsVisible" Value="True" />
       </Style>
-      <Style Selector="^:free /template/ Border#PART_FrameBevel, ^:dead /template/ Border#PART_FrameBevel">
-        <Setter Property="Opacity" Value="0.3" />
-      </Style>
-      <Style Selector="^:free /template/ Border#PART_Background">
-        <Setter Property="Background" Value="{StaticResource UnitPortraitEmptyBackgroundBrush}" />
-      </Style>
-      <Style Selector="^:free:highlighted /template/ Border#PART_Frame, ^:dead:highlighted /template/ Border#PART_Frame">
-        <Setter Property="Background" Value="{StaticResource UnitPortraitFrameGradientBrush}" />
-      </Style>
-      <Style Selector="^:free:highlighted /template/ Border#PART_FrameTexture, ^:dead:highlighted /template/ Border#PART_FrameTexture">
-        <Setter Property="Opacity" Value="0.8" />
-      </Style>
-      <Style Selector="^:free:highlighted /template/ Border#PART_FrameBevel, ^:dead:highlighted /template/ Border#PART_FrameBevel">
-        <Setter Property="Opacity" Value="1" />
-      </Style>
-      <Style Selector="^:free /template/ Panel#PART_Portrait">
+      <Style Selector="^:free /template/ Panel#PART_Portrait, ^:free /template/ Border#PART_InnerShadow">
         <Setter Property="IsVisible" Value="False" />
       </Style>
 
@@ -282,21 +309,31 @@
   </Styles.Resources>
 
   <Style Selector="local|ParchmentDecorator, local|ModalPanel">
-    <Style Selector="^ local|UnitPortrait /template/ Border#PART_Frame, ^ local|UnitPortrait:dead /template/ Border#PART_Frame">
-      <Setter Property="Background" Value="Transparent" />
+    <Style Selector="^ local|UnitPortrait">
+      <Setter Property="Margin" Value="2" />
+    </Style>
+    <Style Selector="^ local|UnitPortrait /template/ Border#PART_Frame">
+      <Setter Property="Margin" Value="0" />
+      <Setter Property="BoxShadow" Value="{x:Static local:Theme+UnitPortrait.Shadow}" />
     </Style>
     <Style Selector="^ local|UnitPortrait /template/ local|TextureFrameVisual#PART_TextureFrame">
+      <Setter Property="IsVisible" Value="True" />
       <Setter Property="Texture" Value="avares://Gallean.Client/Theme/Assets/UnitPortraitFrame.webp" />
       <Setter Property="FrameThickness" Value="16" />
     </Style>
-    <Style Selector="^ local|UnitPortrait /template/ Border#PART_FrameTexture, ^ local|UnitPortrait /template/ Border#PART_FrameGloss, ^ local|UnitPortrait /template/ Border#PART_FrameBevel">
+    <Style Selector="^ local|UnitPortrait /template/ Panel#PART_SlotFrame, ^ local|UnitPortrait:free /template/ Image#PART_EmptyFace">
       <Setter Property="IsVisible" Value="False" />
     </Style>
     <Style Selector="^ local|UnitPortrait /template/ Border.unit-portrait-inner">
       <Setter Property="Margin" Value="5.5" />
-      <Setter Property="CornerRadius" Value="0" />
     </Style>
-    <Style Selector="^ local|UnitPortrait:free /template/ Border#PART_Frame">
+    <Style Selector="^ local|UnitPortrait /template/ ItemsControl#PART_Statuses">
+      <Setter Property="Margin" Value="4,4,4,20" />
+    </Style>
+    <Style Selector="^ local|UnitPortrait /template/ local|IconVisual#PART_HighLevel">
+      <Setter Property="Margin" Value="0,5,0,0" />
+    </Style>
+    <Style Selector="^ local|UnitPortrait:free /template/ Border#PART_Frame, ^ local|UnitPortrait:free /template/ local|TextureFrameVisual#PART_TextureFrame">
       <Setter Property="IsVisible" Value="False" />
     </Style>
     <Style Selector="^ local|UnitPortrait:free /template/ Border#PART_Background">
@@ -304,6 +341,7 @@
       <Setter Property="Background" Value="{StaticResource ParchmentEmptyFrameBrush}" />
     </Style>
     <Style Selector="^ local|UnitPortrait:free /template/ Border#PART_InnerShadow">
+      <Setter Property="IsVisible" Value="True" />
       <Setter Property="Margin" Value="7.5" />
       <Setter Property="BoxShadow" Value="{x:Static local:Theme+Parchment.EmptyFrameInnerShadow}" />
     </Style>

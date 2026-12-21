@@ -44,7 +44,7 @@
     </Style>
 
     <Style Selector="Viewbox.unit-grid-container">
-      <Setter Property="MaxHeight" Value="350" />
+      <Setter Property="MaxHeight" Value="370" />
     </Style>
   </UserControl.Styles>
 

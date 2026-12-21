@@ -75,7 +75,13 @@
   <Style Selector="Border.portrait-panel">
     <Setter Property="Width" Value="168" />
     <Setter Property="Height" Value="285" />
-    <Setter Property="Margin" Value="0,14" />
+    <Setter Property="Margin" Value="8,14" />
+  </Style>
+  <Style Selector="Border.portrait-panel.left-edge">
+    <Setter Property="Margin" Value="4.8,14,8,14" />
+  </Style>
+  <Style Selector="Border.portrait-panel.right-edge">
+    <Setter Property="Margin" Value="8,14,4.8,14" />
   </Style>
 
   <Style Selector="StackPanel.target-bar">

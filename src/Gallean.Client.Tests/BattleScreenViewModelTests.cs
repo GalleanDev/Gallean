@@ -1553,7 +1553,7 @@ public sealed class BattleScreenViewModelTests
             "unit 2 hitpoints 30 -> 20 at 7 for 12 frames Decelerate"
         ]));
         Assert.That(FormatGrid(viewModel.RightGrid, framesPerSecond), Is.EqualTo([
-            "unit 2 unit-face/enemy at 2,0 span 1 hitpoints 30/30 Alive current False #ffac2c2a",
+            "unit 2 unit-face/enemy at 2,0 span 1 hitpoints 30/30 Alive current False #ff882422",
             "unit 2 feedback Damage -10",
             "unit 2 feedback 0 -> 1 at 7 for 3 frames Smooth",
             "unit 2 feedback 1 -> 0 at 19 for 3 frames Smooth",
@@ -1712,7 +1712,7 @@ public sealed class BattleScreenViewModelTests
         Assert.That(settledCard.HitpointsAnimation, Is.EqualTo(AnimationRange.None));
 
         Assert.That(FormatGrid(viewModel.LeftGrid, framesPerSecond), Is.EqualTo([
-            "unit 1 unit-face/leader at 2,1 span 1 hitpoints 90/100 Alive current False #ffac2c2a"
+            "unit 1 unit-face/leader at 2,1 span 1 hitpoints 90/100 Alive current False #ff882422"
         ]));
     }
 

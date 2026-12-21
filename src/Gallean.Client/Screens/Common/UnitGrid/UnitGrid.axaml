@@ -25,8 +25,8 @@
                             IsHighlighted="{Binding IsHighlighted}"
                             Statuses="{Binding Details.Statuses}"
                             StatusTemplate="{DynamicResource UnitStatusBadgeTemplate}">
-          <Border Classes="rune" Classes.purchase="{Binding ShowsPurchaseHint}" IsVisible="{Binding FaceKey, Converter={x:Static ObjectConverters.IsNull}}">
-            <TextBlock Text="+" HorizontalAlignment="Center" VerticalAlignment="Center" />
+          <Border Classes="rune" IsVisible="{Binding ShowsPurchaseHint}">
+            <Path Data="M 8.2,0 H 11.8 V 8.2 H 20 V 11.8 H 11.8 V 20 H 8.2 V 11.8 H 0 V 8.2 H 8.2 Z" />
           </Border>
         </local:UnitPortrait>
       </Button>
@@ -34,8 +34,8 @@
   </Styles.Resources>
 
   <Style Selector="ItemsControl.unit-grid, ContentControl.unit-grid">
-    <Setter Property="Width" Value="160" />
-    <Setter Property="Height" Value="285" />
+    <Setter Property="Width" Value="176" />
+    <Setter Property="Height" Value="301" />
     <Setter Property="HorizontalAlignment" Value="Center" />
     <Setter Property="VerticalAlignment" Value="Center" />
   </Style>
@@ -55,11 +55,44 @@
         <Grid RowDefinitions="95,95,95" ColumnDefinitions="80,80" />
       </ItemsPanelTemplate>
     </Setter>
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Panel>
+          <ContentControl Classes="unit-grid-frame" />
+          <ItemsPresenter ItemsPanel="{TemplateBinding ItemsPanel}" Margin="8" />
+        </Panel>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+
+  <Style Selector="ContentControl.unit-grid-frame">
+    <Setter Property="IsHitTestVisible" Value="False" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Panel>
+          <Border Classes="panel-frame-outline" />
+          <Border Classes="panel-frame-face" />
+          <Border Classes="panel-frame-texture" />
+          <Border Classes="panel-frame-bevel-light outer" />
+          <Border Classes="panel-frame-bevel-light inner" />
+          <Border Classes="panel-frame-bevel-dark outer" />
+          <Border Classes="panel-frame-bevel-dark inner" />
+          <Image Classes="panel-frame-stud left" HorizontalAlignment="Left" VerticalAlignment="Top" />
+          <Image Classes="panel-frame-stud right" HorizontalAlignment="Right" VerticalAlignment="Top" />
+          <Image Classes="panel-frame-stud left" HorizontalAlignment="Left" VerticalAlignment="Bottom" />
+          <Image Classes="panel-frame-stud right" HorizontalAlignment="Right" VerticalAlignment="Bottom" />
+        </Panel>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+
+  <Style Selector="ContentControl.unit-grid-frame.left-edge /template/ Image.panel-frame-stud.left, ContentControl.unit-grid-frame.right-edge /template/ Image.panel-frame-stud.right">
+    <Setter Property="IsVisible" Value="False" />
   </Style>
 
   <Style Selector="Viewbox.unit-grid-container">
-    <Setter Property="MaxWidth" Value="240" />
-    <Setter Property="MaxHeight" Value="427.5" />
+    <Setter Property="MaxWidth" Value="264" />
+    <Setter Property="MaxHeight" Value="451.5" />
     <Setter Property="ClipToBounds" Value="False" />
   </Style>
 
@@ -81,20 +114,17 @@
     </Setter>
   </Style>
 
-  <Style Selector="Border.rune > TextBlock">
-    <Setter Property="Opacity" Value="0.3" />
-    <Setter Property="Foreground" Value="{StaticResource SecondaryTextBrush}" />
-    <Setter Property="FontSize" Value="24" />
-  </Style>
-  <Style Selector="Border.rune.purchase">
+  <Style Selector="Border.rune">
     <Setter Property="ToolTip.Tip" Value="{local:Text 'Hire a new unit'}" />
-  </Style>
-  <Style Selector="Border.rune.purchase > TextBlock">
+    <Setter Property="Background" Value="Transparent" />
     <Setter Property="Padding" Value="10" />
+    <Setter Property="Margin" Value="0,0,0,0.5" />
+    <Setter Property="HorizontalAlignment" Value="Center" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+  <Style Selector="Border.rune > Path">
     <Setter Property="Opacity" Value="0.85" />
-    <Setter Property="Foreground" Value="{StaticResource AccentBrush}" />
-    <Setter Property="FontSize" Value="44" />
-    <Setter Property="FontWeight" Value="Bold" />
+    <Setter Property="Fill" Value="{StaticResource AccentBrush}" />
     <Setter Property="Transitions">
       <Transitions>
         <DoubleTransition Property="Opacity" Duration="0:0:0.08" />
@@ -104,26 +134,7 @@
       <DropShadowEffect OffsetX="0" OffsetY="0" BlurRadius="10" Opacity="1" Color="{x:Static local:Theme+UnitPortrait.GlowColor}" />
     </Setter>
   </Style>
-  <Style Selector="Button.slot.purchase:pointerover Border.rune.purchase > TextBlock">
-    <Setter Property="Opacity" Value="1" />
-  </Style>
-
-  <Style Selector="Button.slot.purchase local|UnitPortrait:free /template/ Border#PART_Frame">
-    <Setter Property="Opacity" Value="0.7" />
-    <Setter Property="Background" Value="{StaticResource UnitPortraitFrameGradientBrush}" />
-    <Setter Property="Transitions">
-      <Transitions>
-        <DoubleTransition Property="Opacity" Duration="0:0:0.08" />
-      </Transitions>
-    </Setter>
-  </Style>
-  <Style Selector="Button.slot.purchase local|UnitPortrait:free /template/ Border#PART_FrameTexture">
-    <Setter Property="Opacity" Value="0.8" />
-  </Style>
-  <Style Selector="Button.slot.purchase local|UnitPortrait:free /template/ Border#PART_FrameBevel">
-    <Setter Property="Opacity" Value="1" />
-  </Style>
-  <Style Selector="Button.slot.purchase:pointerover local|UnitPortrait:free /template/ Border#PART_Frame">
+  <Style Selector="Button.slot.purchase:pointerover Border.rune > Path">
     <Setter Property="Opacity" Value="1" />
   </Style>
 </Styles>
