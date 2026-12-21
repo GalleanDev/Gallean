@@ -64,21 +64,24 @@
         </ToolTip.Tip>
         <local:IconVisual Moniker="Banner" />
       </Button>
-      <local:HotkeyHint Text="{local:Text 'U'}">
-        <Button Classes="iron-socket" Classes.open="{Binding Game.((local:ManagementScreenViewModel)TopScreen).Type, Converter={x:Static local:EnumEqualsConverter.Instance}, ConverterParameter={x:Static local:ManagementScreenType.Quest}, FallbackValue=False}" Classes.highlighted="{Binding IsQuestHighlighted}" Background="{StaticResource IronSocketGreenBackgroundBrush}" Command="{Binding OpenQuestCommand}">
-          <ToolTip.Tip>
-            <ToolTip Classes="action-caption">
-              <StackPanel Orientation="Horizontal" Spacing="8">
-                <local:OutlinedTextBlock Classes="action-caption" Text="{local:Text 'Quest'}" />
-                <Border Classes="keycap">
-                  <TextBlock Text="{local:Text 'U'}" />
-                </Border>
-              </StackPanel>
-            </ToolTip>
-          </ToolTip.Tip>
-          <local:IconVisual Moniker="Quest" />
-        </Button>
-      </local:HotkeyHint>
+      <Panel>
+        <local:HotkeyHint Text="{local:Text 'U'}">
+          <Button Classes="iron-socket" Classes.open="{Binding Game.((local:ManagementScreenViewModel)TopScreen).Type, Converter={x:Static local:EnumEqualsConverter.Instance}, ConverterParameter={x:Static local:ManagementScreenType.Quest}, FallbackValue=False}" Background="{StaticResource IronSocketGreenBackgroundBrush}" Command="{Binding OpenQuestCommand}">
+            <ToolTip.Tip>
+              <ToolTip Classes="action-caption">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                  <local:OutlinedTextBlock Classes="action-caption" Text="{local:Text 'Quest'}" />
+                  <Border Classes="keycap">
+                    <TextBlock Text="{local:Text 'U'}" />
+                  </Border>
+                </StackPanel>
+              </ToolTip>
+            </ToolTip.Tip>
+            <local:IconVisual Moniker="Quest" />
+          </Button>
+        </local:HotkeyHint>
+        <local:IconVisual Classes="objective-changed" Moniker="Warning" IsVisible="{Binding IsQuestHighlighted}" />
+      </Panel>
       <local:HotkeyHint Text="{local:Text 'B'}">
         <Button Classes="iron-socket" Classes.open="{Binding Game.((local:ManagementScreenViewModel)TopScreen).Type, Converter={x:Static local:EnumEqualsConverter.Instance}, ConverterParameter={x:Static local:ManagementScreenType.Spellbook}, FallbackValue=False}" Background="{StaticResource IronSocketBlueBackgroundBrush}" Foreground="{StaticResource IronSocketBlueIconBrush}" Command="{Binding OpenSpellbookCommand}">
           <ToolTip.Tip>

@@ -248,6 +248,18 @@
     <Setter Property="OutlineThickness" Value="1" />
   </Style>
 
+  <Style Selector="local|IconVisual.objective-changed">
+    <Setter Property="Width" Value="30" />
+    <Setter Property="Height" Value="30" />
+    <Setter Property="Margin" Value="-36,0,0,0" />
+    <Setter Property="HorizontalAlignment" Value="Left" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+    <Setter Property="IsHitTestVisible" Value="False" />
+    <Setter Property="Foreground" Value="{StaticResource AccentBrush}" />
+    <Setter Property="Outline" Value="{StaticResource WorldStackBarTextOutlineBrush}" />
+    <Setter Property="OutlineThickness" Value="1" />
+  </Style>
+
   <Style Selector="StackPanel.world-caption">
     <Setter Property="Margin" Value="0,0,0,6" />
     <Setter Property="Orientation" Value="Horizontal" />
