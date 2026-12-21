@@ -100,9 +100,6 @@
       <Setter Property="Margin" Value="0,0,0,4" />
       <Setter Property="Foreground" Value="{StaticResource ScenarioDialogSpeakerBrush}" />
     </Style>
-    <Style Selector="Grid.dialog-line.right TextBlock.dialog-speaker">
-      <Setter Property="TextAlignment" Value="Right" />
-    </Style>
 
     <Style Selector="TextBlock.dialog-emote">
       <Setter Property="Margin" Value="0,2,0,6" />
