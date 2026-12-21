@@ -10,7 +10,7 @@ internal static class PlayerSpellbookCalculator
     {
         List<WorldSpellDefinitionId> frequent = [.. spellbook.Acquired.Except(spellbook.QuickcastPins.Values)];
 
-        frequent.Sort((left, right) => CompareCastFrequency(spellbook, left, right, context.Definitions));
+        frequent.Sort((left, right) => CompareCastCount(spellbook, left, right, context.Definitions));
 
         ImmutableArray<QuickcastSpell?>.Builder slots = ImmutableArray.CreateBuilder<QuickcastSpell?>(context.Globals.QuickcastSlotCount);
         int frequentIndex = 0;
@@ -48,7 +48,7 @@ internal static class PlayerSpellbookCalculator
         return null;
     }
 
-    private static int CompareCastFrequency(
+    private static int CompareCastCount(
         WorldPlayerSpellbook spellbook,
         WorldSpellDefinitionId left,
         WorldSpellDefinitionId right,
