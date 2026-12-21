@@ -4,6 +4,12 @@
              x:Class="Gallean.Client.UnitPurchaseView"
              x:DataType="local:UnitPurchaseViewModel">
 
+  <UserControl.Styles>
+    <Style Selector="local|OfferPriceView TextBlock.unaffordable">
+      <Setter Property="FontWeight" Value="Bold" />
+    </Style>
+  </UserControl.Styles>
+
   <Border Background="{StaticResource ModalBackdropBrush}" local:Backdrop.CloseCommand="{Binding CloseCommand}">
     <local:ModalPanel Width="480" MaxHeight="720" Title="{local:Text 'Hire unit'}" InitialFocus="{Binding #CloseButton}">
 
