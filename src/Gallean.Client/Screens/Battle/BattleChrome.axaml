@@ -72,37 +72,65 @@
     <Setter Property="Foreground" Value="{StaticResource BattleFeedbackActionTextBrush}" />
   </Style>
 
-  <Style Selector="Border.hud-plate">
-    <Setter Property="Background" Value="{StaticResource HudPlateBrush}" />
-    <Setter Property="BorderBrush" Value="{StaticResource HudPlateBorderBrush}" />
-    <Setter Property="BorderThickness" Value="1" />
-    <Setter Property="CornerRadius" Value="{StaticResource RadiusXl}" />
-    <Setter Property="BoxShadow" Value="{x:Static local:Theme+Hud.PlateShadow}" />
-  </Style>
-
   <Style Selector="Border.portrait-panel">
     <Setter Property="Width" Value="168" />
     <Setter Property="Height" Value="285" />
     <Setter Property="Margin" Value="0,14" />
   </Style>
 
-  <Style Selector="Border.target-plate">
-    <Setter Property="Padding" Value="8,8,16,8" />
+  <Style Selector="StackPanel.target-bar">
+    <Setter Property="HorizontalAlignment" Value="Center" />
+  </Style>
+  <Style Selector="StackPanel.target-bar > ItemsControl.status-badges">
+    <Setter Property="Margin" Value="60,-12,0,0" />
+    <Setter Property="HorizontalAlignment" Value="Center" />
+  </Style>
+  <Style Selector="Panel.target-face">
+    <Setter Property="Width" Value="60" />
+    <Setter Property="Height" Value="60" />
+    <Setter Property="HorizontalAlignment" Value="Left" />
+  </Style>
+  <Style Selector="Panel.target-face > Ellipse.backdrop">
+    <Setter Property="Fill" Value="{StaticResource BattleUnitPanelBackdropBrush}" />
+  </Style>
+  <Style Selector="Panel.target-face > local|UnitIcon">
+    <Setter Property="Width" Value="58" />
+    <Setter Property="Height" Value="58" />
+    <Setter Property="BorderBrush" Value="{StaticResource AccentSecondaryBrush}" />
+  </Style>
+  <Style Selector="local|BarVisual.target-hitpoints">
+    <Setter Property="Width" Value="440" />
+    <Setter Property="Height" Value="28" />
+    <Setter Property="Margin" Value="31,0,0,0" />
+    <Setter Property="HorizontalAlignment" Value="Left" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+  <Style Selector="local|OutlinedTextBlock.target-name">
+    <Setter Property="Margin" Value="31,0,0,0" />
+    <Setter Property="HorizontalAlignment" Value="Center" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+    <Setter Property="Foreground" Value="{StaticResource BattleUnitPanelTextBrush}" />
+    <Setter Property="FontFamily" Value="{StaticResource FontFamilySerif}" />
+    <Setter Property="FontSize" Value="{StaticResource FontSizeMd}" />
+    <Setter Property="FontWeight" Value="Bold" />
+    <Setter Property="Outline" Value="{StaticResource BattleUnitPanelTextShadowBrush}" />
+    <Setter Property="OutlineThickness" Value="1" />
   </Style>
   <Style Selector="Run.target-level">
     <Setter Property="Foreground" Value="{StaticResource SecondaryTextBrush}" />
     <Setter Property="FontFamily" Value="{StaticResource FontFamilySans}" />
     <Setter Property="FontSize" Value="{StaticResource FontSizeSm}" />
+    <Setter Property="FontWeight" Value="Normal" />
   </Style>
-  <Style Selector="local|UnitIcon.target-face">
-    <Setter Property="Width" Value="64" />
-    <Setter Property="Height" Value="64" />
-  </Style>
-
-  <Style Selector="local|BarVisual.target-hitpoints">
-    <Setter Property="Width" Value="284" />
-    <Setter Property="Height" Value="26" />
-    <Setter Property="FontSize" Value="{StaticResource FontSizeMd}" />
+  <Style Selector="local|OutlinedTextBlock.target-hitpoints">
+    <Setter Property="Margin" Value="0,0,22,0" />
+    <Setter Property="HorizontalAlignment" Value="Right" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+    <Setter Property="Foreground" Value="{StaticResource BarTextBrush}" />
+    <Setter Property="FontFamily" Value="{StaticResource FontFamilySans}" />
+    <Setter Property="FontSize" Value="{StaticResource FontSizeSm}" />
+    <Setter Property="Outline" Value="{StaticResource BarTextOutlineBrush}" />
+    <Setter Property="OutlineThickness" Value="1.5" />
   </Style>
 
   <Style Selector="Panel.battle-unit-face">

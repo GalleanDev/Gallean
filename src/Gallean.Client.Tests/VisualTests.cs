@@ -7344,6 +7344,12 @@ public sealed class VisualTests
 
         await CaptureAsync(window);
 
+        viewModel.Hover(new BattleGridTile(BattleSide.Defender, new GridPosition(0, 0)));
+
+        await CaptureAsync(window, "target");
+
+        viewModel.Hover(null);
+
         viewModel.ShowUnitDetails(new BattleUnitId(1));
 
         await CaptureAsync(window, "details");

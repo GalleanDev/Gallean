@@ -508,31 +508,38 @@
                                      VerticalAlignment="Center" />
           </DockPanel>
         </Border>
-        <Border Classes="hud-plate target-plate"
-                IsVisible="{Binding TargetUnit, Converter={x:Static ObjectConverters.IsNotNull}}">
-          <StackPanel Orientation="Horizontal" Spacing="12">
-            <local:UnitIcon Classes="target-face" SpriteKey="{Binding TargetUnit.IconKey}" />
-            <StackPanel Spacing="4" VerticalAlignment="Center">
-              <StackPanel Orientation="Horizontal" Spacing="8" Margin="14,0,0,0">
-                <local:OutlinedTextBlock Classes="object-name row" VerticalAlignment="Center"><Run Text="{Binding TargetUnit.Name}" /><Run Text="  " /><Run Classes="target-level" Text="{Binding TargetUnit.LevelText}" /></local:OutlinedTextBlock>
-                <ItemsControl Classes="status-badges"
-                              ItemsSource="{Binding TargetUnit.Statuses}"
-                              ItemTemplate="{StaticResource UnitStatusBadgeTemplate}"
-                              VerticalAlignment="Center">
-                  <ItemsControl.ItemsPanel>
-                    <ItemsPanelTemplate>
-                      <StackPanel Orientation="Horizontal" Spacing="8" />
-                    </ItemsPanelTemplate>
-                  </ItemsControl.ItemsPanel>
-                </ItemsControl>
-              </StackPanel>
-              <local:BarVisual Classes="hitpoints target-hitpoints"
-                               Current="{Binding TargetUnit.Hitpoints}"
-                               Maximum="{Binding TargetUnit.MaxHitpoints}"
-                               Animation="{Binding TargetUnit.HitpointsAnimation}" />
-            </StackPanel>
-          </StackPanel>
-        </Border>
+        <StackPanel Classes="target-bar"
+                    IsVisible="{Binding TargetUnit, Converter={x:Static ObjectConverters.IsNotNull}}">
+          <Panel>
+            <local:BarVisual Classes="hitpoints target-hitpoints"
+                             Text=""
+                             Current="{Binding TargetUnit.Hitpoints}"
+                             Maximum="{Binding TargetUnit.MaxHitpoints}"
+                             Animation="{Binding TargetUnit.HitpointsAnimation}" />
+            <local:OutlinedTextBlock Classes="target-name"><Run Text="{Binding TargetUnit.Name}" /><Run Text="  " /><Run Classes="target-level" Text="{Binding TargetUnit.LevelText}" /></local:OutlinedTextBlock>
+            <local:OutlinedTextBlock Classes="target-hitpoints">
+              <local:OutlinedTextBlock.Text>
+                <MultiBinding StringFormat="{}{0}/{1}">
+                  <Binding Path="TargetUnit.Hitpoints" />
+                  <Binding Path="TargetUnit.MaxHitpoints" />
+                </MultiBinding>
+              </local:OutlinedTextBlock.Text>
+            </local:OutlinedTextBlock>
+            <Panel Classes="target-face" RenderOptions.BitmapInterpolationMode="HighQuality">
+              <Ellipse Classes="backdrop" />
+              <local:UnitIcon SpriteKey="{Binding TargetUnit.IconKey}" />
+            </Panel>
+          </Panel>
+          <ItemsControl Classes="status-badges"
+                        ItemsSource="{Binding TargetUnit.Statuses}"
+                        ItemTemplate="{StaticResource UnitStatusBadgeTemplate}">
+            <ItemsControl.ItemsPanel>
+              <ItemsPanelTemplate>
+                <StackPanel Orientation="Horizontal" Spacing="8" />
+              </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+          </ItemsControl>
+        </StackPanel>
       </StackPanel>
 
       <Panel Classes="cached"
