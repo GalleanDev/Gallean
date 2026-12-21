@@ -83,6 +83,9 @@
       <Setter Property="FontSize" Value="{StaticResource FontSizeXs}" />
       <Setter Property="TextWrapping" Value="Wrap" />
     </Style>
+    <Style Selector="Grid.ward-item.active > TextBlock">
+      <Setter Property="FontWeight" Value="Bold" />
+    </Style>
     <Style Selector="Grid.ward-item local|IconVisual.inactive">
       <Setter Property="Opacity" Value="0.55" />
       <Setter Property="Foreground" Value="{StaticResource ParchmentMutedInkBrush}" />
