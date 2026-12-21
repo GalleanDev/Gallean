@@ -1819,7 +1819,7 @@
 
   <Style Selector="ToolTip">
     <Setter Property="MaxWidth" Value="300" />
-    <Setter Property="Padding" Value="35,25,35,64" />
+    <Setter Property="Padding" Value="35,25,35,46" />
     <Setter Property="FontSize" Value="{StaticResource FontSizeMd}" />
     <Setter Property="Template">
       <ControlTemplate>
