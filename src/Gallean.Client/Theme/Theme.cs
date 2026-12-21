@@ -39,19 +39,19 @@ internal static class Theme
 
     public static class Parchment
     {
-        public static Color InkColor { get; } = Color.FromRgb(38, 22, 12);
-        public static Color MutedInkColor { get; } = Color.FromRgb(60, 43, 28);
+        public static Color InkColor { get; } = Color.FromRgb(25, 13, 6);
+        public static Color MutedInkColor { get; } = Color.FromRgb(53, 39, 25);
         public static Color EdgeOverlayColor { get; } = Color.FromRgb(190, 112, 45);
         public static Color RuleColor { get; } = Color.FromRgb(92, 54, 13);
         public static Color RuleFadeColor { get; } = Color.FromArgb(0, 92, 54, 13);
         public static Color FrameColor { get; } = Color.FromRgb(78, 30, 10);
         public static Color VineColor { get; } = Color.FromArgb(214, 58, 34, 14);
         public static Color StripeColor { get; } = Color.FromArgb(34, 70, 36, 0);
-        public static Color PrimaryStatColor { get; } = Color.FromRgb(94, 18, 8);
-        public static Color IncreaseColor { get; } = Color.FromRgb(25, 53, 15);
-        public static Color DecreaseColor { get; } = Color.FromRgb(93, 18, 11);
-        public static Color EffectColor { get; } = Color.FromRgb(25, 46, 83);
-        public static Color WarningColor { get; } = Color.FromRgb(78, 35, 4);
+        public static Color PrimaryStatColor { get; } = Color.FromRgb(112, 5, 0);
+        public static Color IncreaseColor { get; } = Color.FromRgb(0, 62, 14);
+        public static Color DecreaseColor { get; } = Color.FromRgb(112, 0, 2);
+        public static Color EffectColor { get; } = Color.FromRgb(0, 53, 101);
+        public static Color WarningColor { get; } = Color.FromRgb(90, 38, 0);
         public static Color LeatherBorderColor { get; } = Color.FromRgb(30, 18, 10);
         public static Color LeatherTextColor { get; } = Color.FromRgb(250, 230, 188);
         public static Color LeatherOutlineColor { get; } = Color.FromRgb(132, 94, 56);
@@ -59,23 +59,23 @@ internal static class Theme
         public static Color LeatherFaceBottomColor { get; } = Color.FromArgb(10, 226, 160, 104);
         public static Color RowSelectedColor { get; } = Color.FromArgb(64, 70, 36, 0);
         public static Color BarTrackColor { get; } = Color.FromArgb(34, 70, 36, 0);
-        public static Color TextBoxSelectionColor { get; } = Color.FromArgb(72, 94, 18, 8);
+        public static Color TextBoxSelectionColor { get; } = Color.FromArgb(72, 112, 5, 0);
 
         public static class GameText
         {
-            public static Color RedColor { get; } = Color.FromRgb(94, 17, 10);
-            public static Color OrangeColor { get; } = Color.FromRgb(76, 36, 4);
-            public static Color YellowColor { get; } = Color.FromRgb(63, 43, 3);
-            public static Color GreenColor { get; } = Color.FromRgb(25, 53, 15);
-            public static Color TealColor { get; } = Color.FromRgb(8, 52, 52);
-            public static Color BlueColor { get; } = Color.FromRgb(25, 46, 83);
-            public static Color PurpleColor { get; } = Color.FromRgb(72, 27, 84);
+            public static Color RedColor { get; } = Color.FromRgb(113, 0, 2);
+            public static Color OrangeColor { get; } = Color.FromRgb(87, 40, 0);
+            public static Color YellowColor { get; } = Color.FromRgb(70, 49, 0);
+            public static Color GreenColor { get; } = Color.FromRgb(0, 62, 14);
+            public static Color TealColor { get; } = Color.FromRgb(0, 61, 63);
+            public static Color BlueColor { get; } = Color.FromRgb(0, 53, 101);
+            public static Color PurpleColor { get; } = Color.FromRgb(88, 1, 114);
         }
 
         public static class ScenarioText
         {
-            public static Color CharacterColor { get; } = Color.FromRgb(94, 18, 8);
-            public static Color ObjectColor { get; } = Color.FromRgb(25, 46, 83);
+            public static Color CharacterColor { get; } = Color.FromRgb(112, 5, 0);
+            public static Color ObjectColor { get; } = Color.FromRgb(0, 53, 101);
         }
 
         public static class Seal
