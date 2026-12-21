@@ -79,6 +79,10 @@ public sealed class WorldEngineSummonSpellTests
                 Players = engine.State.Players.SetItem(player.Id, player with
                 {
                     Resources = new WorldResourceSet(0, 0, 0, 60, 0, 0),
+                    Spellbook = player.Spellbook with
+                    {
+                        CastCounts = ImmutableSortedDictionary<WorldSpellDefinitionId, int>.Empty.Add(SummonSpellId, 1)
+                    },
                     TurnActions = new WorldPlayerTurnActions
                     {
                         SpellCasts = ImmutableSortedDictionary<WorldSpellDefinitionId, int>.Empty.Add(SummonSpellId, 1)

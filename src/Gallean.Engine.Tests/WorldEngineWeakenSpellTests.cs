@@ -83,6 +83,10 @@ public sealed class WorldEngineWeakenSpellTests
             {
                 Players = engine.State.Players.SetItem(player.Id, player with
                 {
+                    Spellbook = player.Spellbook with
+                    {
+                        CastCounts = ImmutableSortedDictionary<WorldSpellDefinitionId, int>.Empty.Add(WeakenSpellId, 1)
+                    },
                     TurnActions = new WorldPlayerTurnActions
                     {
                         SpellCasts = ImmutableSortedDictionary<WorldSpellDefinitionId, int>.Empty.Add(WeakenSpellId, 1)
@@ -196,6 +200,10 @@ public sealed class WorldEngineWeakenSpellTests
             {
                 Players = engine.State.Players.SetItem(player.Id, player with
                 {
+                    Spellbook = player.Spellbook with
+                    {
+                        CastCounts = ImmutableSortedDictionary<WorldSpellDefinitionId, int>.Empty.Add(WeakenSpellId, 1)
+                    },
                     TurnActions = new WorldPlayerTurnActions
                     {
                         SpellCasts = ImmutableSortedDictionary<WorldSpellDefinitionId, int>.Empty.Add(WeakenSpellId, 1)
@@ -283,6 +291,10 @@ public sealed class WorldEngineWeakenSpellTests
             {
                 Players = engine.State.Players.SetItem(player.Id, player with
                 {
+                    Spellbook = player.Spellbook with
+                    {
+                        CastCounts = ImmutableSortedDictionary<WorldSpellDefinitionId, int>.Empty.Add(WeakenSpellId, 1)
+                    },
                     TurnActions = new WorldPlayerTurnActions
                     {
                         SpellCasts = ImmutableSortedDictionary<WorldSpellDefinitionId, int>.Empty.Add(WeakenSpellId, 1)
@@ -349,6 +361,10 @@ public sealed class WorldEngineWeakenSpellTests
             {
                 Players = engine.State.Players.SetItem(player.Id, player with
                 {
+                    Spellbook = player.Spellbook with
+                    {
+                        CastCounts = ImmutableSortedDictionary<WorldSpellDefinitionId, int>.Empty.Add(WeakenSpellId, 1)
+                    },
                     TurnActions = new WorldPlayerTurnActions
                     {
                         SpellCasts = ImmutableSortedDictionary<WorldSpellDefinitionId, int>.Empty.Add(WeakenSpellId, 1)
@@ -429,6 +445,10 @@ public sealed class WorldEngineWeakenSpellTests
             {
                 Players = engine.State.Players.SetItem(player.Id, player with
                 {
+                    Spellbook = player.Spellbook with
+                    {
+                        CastCounts = ImmutableSortedDictionary<WorldSpellDefinitionId, int>.Empty.Add(WeakenSpellId, 1)
+                    },
                     TurnActions = new WorldPlayerTurnActions
                     {
                         SpellCasts = ImmutableSortedDictionary<WorldSpellDefinitionId, int>.Empty.Add(WeakenSpellId, 1)

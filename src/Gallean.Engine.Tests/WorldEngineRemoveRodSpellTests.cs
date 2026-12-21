@@ -58,6 +58,10 @@ public sealed class WorldEngineRemoveRodSpellTests
                 Rods = ImmutableSortedDictionary<WorldRodId, WorldRod>.Empty,
                 Players = engine.State.Players.SetItem(caster.Id, caster with
                 {
+                    Spellbook = caster.Spellbook with
+                    {
+                        CastCounts = ImmutableSortedDictionary<WorldSpellDefinitionId, int>.Empty.Add(RemoveRodSpellId, 1)
+                    },
                     TurnActions = new WorldPlayerTurnActions
                     {
                         SpellCasts = ImmutableSortedDictionary<WorldSpellDefinitionId, int>.Empty.Add(RemoveRodSpellId, 1)
@@ -115,6 +119,10 @@ public sealed class WorldEngineRemoveRodSpellTests
                 Rods = ImmutableSortedDictionary<WorldRodId, WorldRod>.Empty.Add(outside.Id, outside),
                 Players = engine.State.Players.SetItem(caster.Id, caster with
                 {
+                    Spellbook = caster.Spellbook with
+                    {
+                        CastCounts = ImmutableSortedDictionary<WorldSpellDefinitionId, int>.Empty.Add(RemoveRodSpellId, 1)
+                    },
                     TurnActions = new WorldPlayerTurnActions
                     {
                         SpellCasts = ImmutableSortedDictionary<WorldSpellDefinitionId, int>.Empty.Add(RemoveRodSpellId, 1)
@@ -165,6 +173,10 @@ public sealed class WorldEngineRemoveRodSpellTests
                 Rods = ImmutableSortedDictionary<WorldRodId, WorldRod>.Empty,
                 Players = engine.State.Players.SetItem(caster.Id, caster with
                 {
+                    Spellbook = caster.Spellbook with
+                    {
+                        CastCounts = ImmutableSortedDictionary<WorldSpellDefinitionId, int>.Empty.Add(RemoveRodSpellId, 1)
+                    },
                     TurnActions = new WorldPlayerTurnActions
                     {
                         SpellCasts = ImmutableSortedDictionary<WorldSpellDefinitionId, int>.Empty.Add(RemoveRodSpellId, 1)
@@ -213,6 +225,10 @@ public sealed class WorldEngineRemoveRodSpellTests
                 Rods = ImmutableSortedDictionary<WorldRodId, WorldRod>.Empty,
                 Players = engine.State.Players.SetItem(caster.Id, caster with
                 {
+                    Spellbook = caster.Spellbook with
+                    {
+                        CastCounts = ImmutableSortedDictionary<WorldSpellDefinitionId, int>.Empty.Add(RemoveRodSpellId, 1)
+                    },
                     TurnActions = new WorldPlayerTurnActions
                     {
                         SpellCasts = ImmutableSortedDictionary<WorldSpellDefinitionId, int>.Empty.Add(RemoveRodSpellId, 1)
@@ -319,6 +335,10 @@ public sealed class WorldEngineRemoveRodSpellTests
                 Relations = before.Relations.SetItem(relation.Id, relation with { Current = 10 }),
                 Players = before.Players.SetItem(caster.Id, caster with
                 {
+                    Spellbook = caster.Spellbook with
+                    {
+                        CastCounts = ImmutableSortedDictionary<WorldSpellDefinitionId, int>.Empty.Add(RemoveRodSpellId, 1)
+                    },
                     TurnActions = new WorldPlayerTurnActions
                     {
                         SpellCasts = ImmutableSortedDictionary<WorldSpellDefinitionId, int>.Empty.Add(RemoveRodSpellId, 1)

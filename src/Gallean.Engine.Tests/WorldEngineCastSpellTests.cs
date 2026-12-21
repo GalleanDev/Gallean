@@ -68,6 +68,10 @@ public sealed class WorldEngineCastSpellTests
                 Players = engine.State.Players.SetItem(player.Id, player with
                 {
                     Resources = new WorldResourceSet(0, 0, 0, 60, 0, 0),
+                    Spellbook = player.Spellbook with
+                    {
+                        CastCounts = ImmutableSortedDictionary<WorldSpellDefinitionId, int>.Empty.Add(RestoreSpellId, 1)
+                    },
                     TurnActions = new WorldPlayerTurnActions
                     {
                         SpellCasts = ImmutableSortedDictionary<WorldSpellDefinitionId, int>.Empty.Add(RestoreSpellId, 1)
@@ -348,6 +352,12 @@ public sealed class WorldEngineCastSpellTests
             {
                 Players = engine.State.Players.SetItem(player.Id, player with
                 {
+                    Spellbook = player.Spellbook with
+                    {
+                        CastCounts = ImmutableSortedDictionary<WorldSpellDefinitionId, int>.Empty
+                            .Add(RestoreSpellId, 1)
+                            .Add(RestoreSpellId2, 1)
+                    },
                     TurnActions = new WorldPlayerTurnActions
                     {
                         SpellCasts = ImmutableSortedDictionary<WorldSpellDefinitionId, int>.Empty
@@ -455,6 +465,10 @@ public sealed class WorldEngineCastSpellTests
             {
                 Players = engine.State.Players.SetItem(player.Id, player with
                 {
+                    Spellbook = player.Spellbook with
+                    {
+                        CastCounts = ImmutableSortedDictionary<WorldSpellDefinitionId, int>.Empty.Add(RestoreSpellId, 2)
+                    },
                     TurnActions = new WorldPlayerTurnActions
                     {
                         SpellCasts = ImmutableSortedDictionary<WorldSpellDefinitionId, int>.Empty.Add(RestoreSpellId, 2)

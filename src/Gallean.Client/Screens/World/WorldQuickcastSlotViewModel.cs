@@ -1,0 +1,27 @@
+using CommunityToolkit.Mvvm.Input;
+
+namespace Gallean.Client;
+
+internal sealed partial class WorldQuickcastSlotViewModel(
+    WorldScreenViewModel screen,
+    WorldSpellDefinitionId spellId,
+    SpellDetailsViewModel details,
+    OfferStatusViewModel status) : IDetailsSource
+{
+    public WorldSpellDefinitionId SpellId { get; } = spellId;
+    public SpellDetailsViewModel Details { get; } = details;
+    public OfferStatusViewModel Status { get; } = status;
+
+    object? IDetailsSource.DetailsContent => Details;
+
+    [RelayCommand(CanExecute = nameof(CanCast))]
+    private async Task CastAsync()
+    {
+        await screen.CastQuickcastSpellAsync(SpellId);
+    }
+
+    private bool CanCast()
+    {
+        return Status.IsAvailable;
+    }
+}

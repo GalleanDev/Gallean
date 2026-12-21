@@ -5,8 +5,12 @@ namespace Gallean.Engine.Contracts;
 
 public sealed record WorldPlayerSpellbook(
     ImmutableSortedSet<WorldSpellDefinitionId> Available,
-    ImmutableSortedSet<WorldSpellDefinitionId> Acquired)
+    ImmutableSortedSet<WorldSpellDefinitionId> Acquired,
+    ImmutableSortedDictionary<WorldSpellDefinitionId, int>? CastCounts = null)
 {
+    public ImmutableSortedDictionary<WorldSpellDefinitionId, int> CastCounts { get; init; } =
+        CastCounts ?? ImmutableSortedDictionary<WorldSpellDefinitionId, int>.Empty;
+
     public bool Equals(WorldPlayerSpellbook? other)
     {
         if (other is null)
@@ -20,7 +24,8 @@ public sealed record WorldPlayerSpellbook(
         }
 
         return Available.SequenceEqual(other.Available) &&
-               Acquired.SequenceEqual(other.Acquired);
+               Acquired.SequenceEqual(other.Acquired) &&
+               CastCounts.SequenceEqual(other.CastCounts);
     }
 
     public override int GetHashCode()
@@ -29,6 +34,7 @@ public sealed record WorldPlayerSpellbook(
 
         hash.AddSequence(Available);
         hash.AddSequence(Acquired);
+        hash.AddSequence(CastCounts);
 
         return hash.ToHashCode();
     }

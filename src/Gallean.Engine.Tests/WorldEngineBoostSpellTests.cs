@@ -269,6 +269,10 @@ public sealed class WorldEngineBoostSpellTests
             {
                 Players = engine.State.Players.SetItem(player.Id, player with
                 {
+                    Spellbook = player.Spellbook with
+                    {
+                        CastCounts = ImmutableSortedDictionary<WorldSpellDefinitionId, int>.Empty.Add(BoostSpellId, 1)
+                    },
                     TurnActions = new WorldPlayerTurnActions
                     {
                         SpellCasts = ImmutableSortedDictionary<WorldSpellDefinitionId, int>.Empty.Add(BoostSpellId, 1)
@@ -353,6 +357,10 @@ public sealed class WorldEngineBoostSpellTests
             {
                 Players = engine.State.Players.SetItem(player.Id, player with
                 {
+                    Spellbook = player.Spellbook with
+                    {
+                        CastCounts = ImmutableSortedDictionary<WorldSpellDefinitionId, int>.Empty.Add(BoostSpellId, 1)
+                    },
                     TurnActions = new WorldPlayerTurnActions
                     {
                         SpellCasts = ImmutableSortedDictionary<WorldSpellDefinitionId, int>.Empty.Add(BoostSpellId, 1)
@@ -571,6 +579,10 @@ public sealed class WorldEngineBoostSpellTests
             {
                 Players = engine.State.Players.SetItem(player.Id, player with
                 {
+                    Spellbook = player.Spellbook with
+                    {
+                        CastCounts = ImmutableSortedDictionary<WorldSpellDefinitionId, int>.Empty.Add(BoostSpellId, 1)
+                    },
                     TurnActions = new WorldPlayerTurnActions
                     {
                         SpellCasts = ImmutableSortedDictionary<WorldSpellDefinitionId, int>.Empty.Add(BoostSpellId, 1)
@@ -633,6 +645,10 @@ public sealed class WorldEngineBoostSpellTests
             {
                 Players = engine.State.Players.SetItem(player.Id, player with
                 {
+                    Spellbook = player.Spellbook with
+                    {
+                        CastCounts = ImmutableSortedDictionary<WorldSpellDefinitionId, int>.Empty.Add(BoostSpellId, 1)
+                    },
                     TurnActions = new WorldPlayerTurnActions
                     {
                         SpellCasts = ImmutableSortedDictionary<WorldSpellDefinitionId, int>.Empty.Add(BoostSpellId, 1)

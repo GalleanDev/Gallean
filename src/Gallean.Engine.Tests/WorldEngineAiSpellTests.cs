@@ -454,6 +454,10 @@ public sealed class WorldEngineAiSpellTests
         Assert.That(session.World.State.Players[player.Id], Is.EqualTo(player with
         {
             Resources = new WorldResourceSet(0, 951, 1001, 1001, 1001, 0),
+            Spellbook = player.Spellbook with
+            {
+                CastCounts = ImmutableSortedDictionary<WorldSpellDefinitionId, int>.Empty.Add(heal.Id, 1)
+            },
             TurnActions = new WorldPlayerTurnActions
             {
                 SpellCasts = ImmutableSortedDictionary<WorldSpellDefinitionId, int>.Empty.Add(heal.Id, 1)
@@ -643,6 +647,10 @@ public sealed class WorldEngineAiSpellTests
         Assert.That(session.World.State.Players[player.Id], Is.EqualTo(player with
         {
             Resources = new WorldResourceSet(0, 951, 1001, 1001, 1001, 0),
+            Spellbook = player.Spellbook with
+            {
+                CastCounts = ImmutableSortedDictionary<WorldSpellDefinitionId, int>.Empty.Add(invisibility.Id, 1)
+            },
             TurnActions = new WorldPlayerTurnActions
             {
                 SpellCasts = ImmutableSortedDictionary<WorldSpellDefinitionId, int>.Empty.Add(invisibility.Id, 1)
@@ -749,6 +757,10 @@ public sealed class WorldEngineAiSpellTests
         Assert.That(session.World.State.Players[player.Id], Is.EqualTo(player with
         {
             Resources = new WorldResourceSet(0, 951, 1001, 1001, 1001, 0),
+            Spellbook = player.Spellbook with
+            {
+                CastCounts = ImmutableSortedDictionary<WorldSpellDefinitionId, int>.Empty.Add(invisibility.Id, 1)
+            },
             TurnActions = new WorldPlayerTurnActions
             {
                 SpellCasts = ImmutableSortedDictionary<WorldSpellDefinitionId, int>.Empty.Add(invisibility.Id, 1)
@@ -895,6 +907,10 @@ public sealed class WorldEngineAiSpellTests
         Assert.That(session.World.State.Players[player.Id], Is.EqualTo(player with
         {
             Resources = new WorldResourceSet(0, 950, 0, 0, 0, 0),
+            Spellbook = player.Spellbook with
+            {
+                CastCounts = ImmutableSortedDictionary<WorldSpellDefinitionId, int>.Empty.Add(death.Id, 1)
+            },
             TurnActions = new WorldPlayerTurnActions
             {
                 SpellCasts = ImmutableSortedDictionary<WorldSpellDefinitionId, int>.Empty.Add(death.Id, 1)
@@ -1037,6 +1053,10 @@ public sealed class WorldEngineAiSpellTests
         Assert.That(session.World.State.Players[player.Id], Is.EqualTo(player with
         {
             Resources = new WorldResourceSet(0, 50, 0, 0, 0, 0),
+            Spellbook = player.Spellbook with
+            {
+                CastCounts = ImmutableSortedDictionary<WorldSpellDefinitionId, int>.Empty.Add(weaken.Id, 1)
+            },
             TurnActions = new WorldPlayerTurnActions
             {
                 SpellCasts = ImmutableSortedDictionary<WorldSpellDefinitionId, int>.Empty.Add(weaken.Id, 1)
@@ -1139,6 +1159,10 @@ public sealed class WorldEngineAiSpellTests
         Assert.That(session.World.State.Players[player.Id], Is.EqualTo(player with
         {
             Resources = new WorldResourceSet(0, 951, 1001, 1001, 1001, 0),
+            Spellbook = player.Spellbook with
+            {
+                CastCounts = ImmutableSortedDictionary<WorldSpellDefinitionId, int>.Empty.Add(restore.Id, 1)
+            },
             TurnActions = new WorldPlayerTurnActions
             {
                 SpellCasts = ImmutableSortedDictionary<WorldSpellDefinitionId, int>.Empty.Add(restore.Id, 1)
@@ -1195,6 +1219,10 @@ public sealed class WorldEngineAiSpellTests
         Assert.That(session.World.State.Players[player.Id], Is.EqualTo(player with
         {
             Resources = new WorldResourceSet(0, 50, 0, 0, 0, 0),
+            Spellbook = player.Spellbook with
+            {
+                CastCounts = ImmutableSortedDictionary<WorldSpellDefinitionId, int>.Empty.Add(weaken.Id, 1)
+            },
             TurnActions = new WorldPlayerTurnActions
             {
                 SpellCasts = ImmutableSortedDictionary<WorldSpellDefinitionId, int>.Empty.Add(weaken.Id, 1)
@@ -1252,6 +1280,10 @@ public sealed class WorldEngineAiSpellTests
         Assert.That(session.World.State.Players[player.Id], Is.EqualTo(player with
         {
             Resources = new WorldResourceSet(0, 950, 0, 0, 0, 0),
+            Spellbook = player.Spellbook with
+            {
+                CastCounts = ImmutableSortedDictionary<WorldSpellDefinitionId, int>.Empty.Add(attack.Id, 1)
+            },
             TurnActions = new WorldPlayerTurnActions
             {
                 SpellCasts = ImmutableSortedDictionary<WorldSpellDefinitionId, int>.Empty.Add(attack.Id, 1)
@@ -1377,6 +1409,10 @@ public sealed class WorldEngineAiSpellTests
         Assert.That(session.World.State.Players[player.Id], Is.EqualTo(player with
         {
             Resources = new WorldResourceSet(0, 50, 0, 0, 0, 0),
+            Spellbook = player.Spellbook with
+            {
+                CastCounts = ImmutableSortedDictionary<WorldSpellDefinitionId, int>.Empty.Add(summon.Id, 1)
+            },
             TurnActions = new WorldPlayerTurnActions
             {
                 SpellCasts = ImmutableSortedDictionary<WorldSpellDefinitionId, int>.Empty.Add(summon.Id, 1)
@@ -1445,6 +1481,10 @@ public sealed class WorldEngineAiSpellTests
         Assert.That(session.World.State.Players[player.Id], Is.EqualTo(player with
         {
             Resources = new WorldResourceSet(0, 0, 0, 0, 0, 0),
+            Spellbook = player.Spellbook with
+            {
+                CastCounts = ImmutableSortedDictionary<WorldSpellDefinitionId, int>.Empty.Add(summon.Id, 1).Add(weaken.Id, 1)
+            },
             TurnActions = new WorldPlayerTurnActions
             {
                 SpellCasts = ImmutableSortedDictionary<WorldSpellDefinitionId, int>.Empty.Add(summon.Id, 1).Add(weaken.Id, 1)
@@ -1509,6 +1549,10 @@ public sealed class WorldEngineAiSpellTests
         Assert.That(session.World.State.Players[player.Id], Is.EqualTo(player with
         {
             Resources = new WorldResourceSet(0, 50, 0, 0, 0, 0),
+            Spellbook = player.Spellbook with
+            {
+                CastCounts = ImmutableSortedDictionary<WorldSpellDefinitionId, int>.Empty.Add(weaken.Id, 1)
+            },
             TurnActions = new WorldPlayerTurnActions
             {
                 SpellCasts = ImmutableSortedDictionary<WorldSpellDefinitionId, int>.Empty.Add(weaken.Id, 1)
@@ -1682,6 +1726,10 @@ public sealed class WorldEngineAiSpellTests
         Assert.That(session.World.State.Players[player.Id], Is.EqualTo(player with
         {
             Resources = new WorldResourceSet(0, 950, 0, 0, 0, 0),
+            Spellbook = player.Spellbook with
+            {
+                CastCounts = ImmutableSortedDictionary<WorldSpellDefinitionId, int>.Empty.Add(weaken4.Id, 1)
+            },
             TurnActions = new WorldPlayerTurnActions
             {
                 SpellCasts = ImmutableSortedDictionary<WorldSpellDefinitionId, int>.Empty.Add(weaken4.Id, 1)
@@ -1751,6 +1799,10 @@ public sealed class WorldEngineAiSpellTests
         Assert.That(session.World.State.Players[player.Id], Is.EqualTo(player with
         {
             Resources = new WorldResourceSet(0, 950, 0, 0, 0, 0),
+            Spellbook = player.Spellbook with
+            {
+                CastCounts = ImmutableSortedDictionary<WorldSpellDefinitionId, int>.Empty.Add(weaken4.Id, 1)
+            },
             TurnActions = new WorldPlayerTurnActions
             {
                 SpellCasts = ImmutableSortedDictionary<WorldSpellDefinitionId, int>.Empty.Add(weaken4.Id, 1)
@@ -1821,6 +1873,12 @@ public sealed class WorldEngineAiSpellTests
         Assert.That(session.World.State.Players[player.Id], Is.EqualTo(player with
         {
             Resources = new WorldResourceSet(0, 900, 0, 0, 0, 0),
+            Spellbook = player.Spellbook with
+            {
+                CastCounts = ImmutableSortedDictionary<WorldSpellDefinitionId, int>.Empty
+                    .Add(weaken3.Id, 1)
+                    .Add(weaken4.Id, 1)
+            },
             TurnActions = new WorldPlayerTurnActions
             {
                 SpellCasts = ImmutableSortedDictionary<WorldSpellDefinitionId, int>.Empty
@@ -1894,6 +1952,13 @@ public sealed class WorldEngineAiSpellTests
         Assert.That(session.World.State.Players[player.Id], Is.EqualTo(player with
         {
             Resources = new WorldResourceSet(0, 850, 0, 0, 0, 0),
+            Spellbook = player.Spellbook with
+            {
+                CastCounts = ImmutableSortedDictionary<WorldSpellDefinitionId, int>.Empty
+                    .Add(weaken2.Id, 1)
+                    .Add(weaken3.Id, 1)
+                    .Add(weaken4.Id, 1)
+            },
             TurnActions = new WorldPlayerTurnActions
             {
                 SpellCasts = ImmutableSortedDictionary<WorldSpellDefinitionId, int>.Empty

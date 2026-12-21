@@ -13,7 +13,8 @@ internal partial class WorldEngine
             WorldPlayer updatedPlayer = player with
             {
                 Resources = ResourceSetCalculator.Subtract(player.Resources, ev.Cost),
-                TurnActions = RecordCast(player.TurnActions, ev)
+                Spellbook = UpdateSpellbook(player.Spellbook, ev),
+                TurnActions = UpdateTurnActions(player.TurnActions, ev)
             };
 
             return state with { Players = state.Players.SetItem(player.Id, updatedPlayer) };
@@ -24,13 +25,23 @@ internal partial class WorldEngine
         }
     }
 
-    private static WorldPlayerTurnActions RecordCast(WorldPlayerTurnActions actions, WorldSpellCastEvent ev)
+    private static WorldPlayerTurnActions UpdateTurnActions(WorldPlayerTurnActions actions, WorldSpellCastEvent ev)
     {
         return ev.Source switch
         {
             WorldSpellCastSource.Player => actions with { SpellCasts = IncrementSpellCasts(actions.SpellCasts, ev.SpellId) },
             WorldSpellCastSource.Scenario => actions,
             WorldSpellCastSource.Item => actions
+        };
+    }
+
+    private static WorldPlayerSpellbook UpdateSpellbook(WorldPlayerSpellbook spellbook, WorldSpellCastEvent ev)
+    {
+        return ev.Source switch
+        {
+            WorldSpellCastSource.Player => spellbook with { CastCounts = IncrementSpellCasts(spellbook.CastCounts, ev.SpellId) },
+            WorldSpellCastSource.Scenario => spellbook,
+            WorldSpellCastSource.Item => spellbook
         };
     }
 

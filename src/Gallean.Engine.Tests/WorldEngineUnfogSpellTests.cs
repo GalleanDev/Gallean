@@ -60,6 +60,10 @@ public sealed class WorldEngineUnfogSpellTests
                         "...",
                         "..."
                     ]),
+                    Spellbook = player.Spellbook with
+                    {
+                        CastCounts = ImmutableSortedDictionary<WorldSpellDefinitionId, int>.Empty.Add(UnfogSpellId, 1)
+                    },
                     TurnActions = new WorldPlayerTurnActions
                     {
                         SpellCasts = ImmutableSortedDictionary<WorldSpellDefinitionId, int>.Empty.Add(UnfogSpellId, 1)
@@ -123,6 +127,10 @@ public sealed class WorldEngineUnfogSpellTests
                         "...??",
                         "...??"
                     ]),
+                    Spellbook = player.Spellbook with
+                    {
+                        CastCounts = ImmutableSortedDictionary<WorldSpellDefinitionId, int>.Empty.Add(UnfogSpellId, 1)
+                    },
                     TurnActions = new WorldPlayerTurnActions
                     {
                         SpellCasts = ImmutableSortedDictionary<WorldSpellDefinitionId, int>.Empty.Add(UnfogSpellId, 1)

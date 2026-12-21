@@ -49,6 +49,24 @@
       </Grid>
     </DataTemplate>
 
+    <DataTemplate x:Key="QuickcastSlotTemplate" x:DataType="local:WorldQuickcastSlotViewModel">
+      <Button Classes="world-slot" Command="{Binding CastCommand}">
+        <ToolTip.Tip>
+          <StackPanel Spacing="4">
+            <local:OutlinedTextBlock local:TextRuns.Spans="{Binding Details.Name}" Classes="object-name row" />
+            <ContentControl Content="{Binding Status}" Classes="caption" />
+          </StackPanel>
+        </ToolTip.Tip>
+        <Border Classes="spell-icon"
+                Classes.dark-background="{Binding Details.Icon.Background, Converter={x:Static local:EnumEqualsConverter.Instance}, ConverterParameter={x:Static local:IconViewModel+Spell+BackgroundType.Dark}}">
+          <Panel>
+            <local:SpriteVisual SpriteKey="{Binding Details.Icon.Key}" Stretch="UniformToFill" />
+            <local:DesaturationOverlay />
+          </Panel>
+        </Border>
+      </Button>
+    </DataTemplate>
+
     <DataTemplate x:Key="UnitGroupInfoLineTemplate" x:DataType="texts:TextSpans">
       <local:OutlinedTextBlock local:TextRuns.Spans="{Binding}"
                                Classes="body"
@@ -443,6 +461,16 @@
           <Path Grid.Column="2" />
           <Image Grid.Column="2" />
         </Grid>
+        <ItemsControl Classes="focus-group"
+                      ItemsSource="{Binding QuickcastSlots}"
+                      ItemTemplate="{StaticResource QuickcastSlotTemplate}"
+                      ClipToBounds="False">
+          <ItemsControl.ItemsPanel>
+            <ItemsPanelTemplate>
+              <StackPanel Classes="slots" />
+            </ItemsPanelTemplate>
+          </ItemsControl.ItemsPanel>
+        </ItemsControl>
         <Canvas>
           <Button Classes="world-plate"
                   Canvas.Right="273.13"

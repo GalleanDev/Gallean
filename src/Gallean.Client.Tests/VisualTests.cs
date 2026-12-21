@@ -8039,4 +8039,73 @@ public sealed class VisualTests
 
         await CaptureAsync(window);
     }
+
+    [AvaloniaTest]
+    public async Task WorldQuickcastTest()
+    {
+        using Sandbox sb = Sandbox.Create();
+
+        GameModel scenario = LoadScenario(null);
+
+        WorldState state = scenario.World.State;
+        WorldPlayerId playerId = state.TurnInfo.CurrentPlayerId;
+        WorldPlayer player = state.Players[playerId];
+
+        WorldPlayer learned = player with
+        {
+            Resources = player.Resources with { LifeMana = 600 },
+            Spellbook = new WorldPlayerSpellbook(
+                player.Spellbook.Available,
+                [
+                    new WorldSpellDefinitionId("g000ss0002"),
+                    new WorldSpellDefinitionId("g000ss0004"),
+                    new WorldSpellDefinitionId("g000ss0007"),
+                    new WorldSpellDefinitionId("g000ss0008"),
+                    new WorldSpellDefinitionId("g000ss0014")
+                ])
+            {
+                CastCounts = ImmutableSortedDictionary<WorldSpellDefinitionId, int>.Empty
+                    .Add(new WorldSpellDefinitionId("g000ss0004"), 3)
+                    .Add(new WorldSpellDefinitionId("g000ss0014"), 2)
+                    .Add(new WorldSpellDefinitionId("g000ss0008"), 1)
+            }
+        };
+
+        GameModel gameModel = LoadScenario(state with { Players = state.Players.SetItem(playerId, learned) });
+
+        (GameViewModel gameViewModel, GameView window) = Initialize(sb, BaseWidth, BaseHeight);
+
+        await gameModel.World.DispatchCommandAsync(new WorldStartGameCommand());
+
+        WorldScreenViewModel world = new(gameModel, gameViewModel, new RandomProvider(0));
+        gameViewModel.ShowScreen(world);
+
+        WorldScreenView view = await WaitForWorldAsync(window);
+
+        await CaptureAsync(window);
+
+        Button available = view.GetVisualDescendants().OfType<Button>().First(button => button.DataContext == world.QuickcastSlots[0]);
+        window.MouseMove(Assert.NotNull(available.TranslatePoint(new Point(24, 24), window)));
+
+        Assert.That(available.IsEffectivelyEnabled, Is.True);
+        Assert.That(available.IsPointerOver, Is.True);
+        Assert.That(ToolTip.GetIsOpen(available), Is.True);
+
+        await CaptureAsync(window, "available");
+
+        Button unaffordable = view.GetVisualDescendants().OfType<Button>().First(button => button.DataContext == world.QuickcastSlots[1]);
+        window.MouseMove(Assert.NotNull(unaffordable.TranslatePoint(new Point(24, 24), window)));
+
+        Assert.That(unaffordable.IsEffectivelyEnabled, Is.False);
+        Assert.That(ToolTip.GetIsOpen(unaffordable), Is.True);
+
+        await CaptureAsync(window, "unaffordable");
+
+        await world.QuickcastSlots[0].CastCommand.ExecuteAsync(null);
+        window.MouseMove(Assert.NotNull(view.World.TranslatePoint(new Point(683, 300), window)));
+
+        Assert.That(world.ActionPromptText, Is.EqualTo("Select a target for the spell on the map."));
+
+        await CaptureAsync(window, "targeting");
+    }
 }

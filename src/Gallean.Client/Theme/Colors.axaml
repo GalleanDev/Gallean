@@ -1168,6 +1168,8 @@
   <SolidColorBrush x:Key="WorldEndTurnHoverOverlayCenterBrush" Color="{x:Static local:Theme+World+EndTurn.HoverOverlayCenterColor}" />
   <SolidColorBrush x:Key="WorldEndTurnHoverOverlayMiddleBrush" Color="{x:Static local:Theme+World+EndTurn.HoverOverlayMiddleColor}" />
   <SolidColorBrush x:Key="WorldEndTurnHoverOverlayEdgeBrush" Color="{x:Static local:Theme+World+EndTurn.HoverOverlayEdgeColor}" />
+  <SolidColorBrush x:Key="WorldEndTurnSlotHoverOverlayCenterBrush" Color="{x:Static local:Theme+World+EndTurn.SlotHoverOverlayCenterColor}" />
+  <SolidColorBrush x:Key="WorldEndTurnSlotHoverOverlayEdgeBrush" Color="{x:Static local:Theme+World+EndTurn.SlotHoverOverlayEdgeColor}" />
   <SolidColorBrush x:Key="WorldEndTurnHighlightOverlayCenterBrush" Color="{x:Static local:Theme+World+EndTurn.HighlightOverlayCenterColor}" />
   <SolidColorBrush x:Key="WorldEndTurnHighlightOverlayInnerBrush" Color="{x:Static local:Theme+World+EndTurn.HighlightOverlayInnerColor}" />
   <SolidColorBrush x:Key="WorldEndTurnHighlightOverlayOuterBrush" Color="{x:Static local:Theme+World+EndTurn.HighlightOverlayOuterColor}" />
@@ -1193,6 +1195,10 @@
     <GradientStop Offset="0" Color="{x:Static local:Theme+World+EndTurn.HoverOverlayCenterColor}" />
     <GradientStop Offset="0.7" Color="{x:Static local:Theme+World+EndTurn.HoverOverlayMiddleColor}" />
     <GradientStop Offset="1" Color="{x:Static local:Theme+World+EndTurn.HoverOverlayEdgeColor}" />
+  </RadialGradientBrush>
+  <RadialGradientBrush x:Key="WorldEndTurnSlotHoverOverlayGradientBrush" Center="50%,50%" GradientOrigin="50%,50%" RadiusX="60%" RadiusY="60%">
+    <GradientStop Offset="0" Color="{x:Static local:Theme+World+EndTurn.SlotHoverOverlayCenterColor}" />
+    <GradientStop Offset="1" Color="{x:Static local:Theme+World+EndTurn.SlotHoverOverlayEdgeColor}" />
   </RadialGradientBrush>
   <RadialGradientBrush x:Key="WorldEndTurnHighlightOverlayGradientBrush" Center="50%,50%" GradientOrigin="50%,50%" RadiusX="50%" RadiusY="50%">
     <GradientStop Offset="0" Color="{x:Static local:Theme+World+EndTurn.HighlightOverlayCenterColor}" />
