@@ -559,6 +559,7 @@ public sealed class ManagementScreenViewModelTests
         ManagementScreenViewModel screen = ManagementScreenViewModel.CreateForSpellbook(gameModel, gameViewModel);
 
         Assert.That(FormatResources(screen.PlayerResources), Is.EqualTo([
+            "Gold | 350",
             "LifeMana | 55",
             "GroveMana | 5"
         ]));

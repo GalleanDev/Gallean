@@ -170,7 +170,8 @@
     </Border>
 
     <Panel IsVisible="{Binding !Tab.FillsWindow}">
-      <local:WorldResourcesView DataContext="{Binding Game.RootScreen}" />
+      <local:WorldResourcesView DataContext="{Binding Game.RootScreen}"
+                                PlayerResources="{Binding #Screen.((local:ManagementScreenViewModel)DataContext).PlayerResources}" />
     </Panel>
 
     <local:WorldNavView DataContext="{Binding Game.RootScreen}" />

@@ -1,3 +1,4 @@
+using Avalonia;
 using Avalonia.Controls;
 
 namespace Gallean.Client;
@@ -8,4 +9,7 @@ internal sealed partial class WorldResourcesView : UserControl
     {
         InitializeComponent();
     }
+
+    [GeneratedStyledProperty]
+    public partial ResourceSetViewModel? PlayerResources { get; set; }
 }

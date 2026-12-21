@@ -175,7 +175,7 @@
         </Border>
       </StackPanel>
 
-      <local:WorldResourcesView />
+      <local:WorldResourcesView PlayerResources="{Binding Status.Resources}" />
 
       <Canvas x:Name="MinimapFrame" Classes="world-minimap">
         <Path Data="M 105.5,0 L 292.5,0 L 292.5,133.5 L 290.5,134.5 L 284.5,134.5 L 282.5,132.5 L 282.5,104.5 L 278.5,100.5 L 271.5,100.5 L 143.5,181.5 L 139.5,182.5 L 6.5,99.5 L 4.5,97.5 L 11.5,92.5 L 132.5,17.5 L 136.5,13.5 L 133.5,9.5 L 105.5,9.5 L 104.5,8.5 L 104.5,0 Z M 147.5,10.5 L 236.5,10.5 L 238.5,13.5 L 235.5,16.5 L 231.5,26.5 L 231.5,36.5 L 234.5,45.5 L 244.5,56.5 L 253.5,60.5 L 259.5,60.5 L 260.5,61.5 L 268.5,60.5 L 279.5,54.5 L 281.5,56.5 L 281.5,90.5 L 276.5,93.5 L 271.5,93.5 L 148.5,16.5 L 145.5,13.5 Z" />

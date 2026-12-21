@@ -240,7 +240,7 @@ public sealed class MercenaryTabViewModelTests
                 .Build()
         }));
         Assert.That(session.World.State.Players[player.Id].Resources, Is.EqualTo(new WorldResourceSet(50, 0, 0, 0, 0, 0)));
-        Assert.That(management.PlayerResources, Is.EqualTo(new ResourceSetViewModel(new WorldResourceSet(50, 0, 0, 0, 0, 0), new WorldResourceSet(100, 0, 0, 0, 0, 0), ResourceSetProjection.Gold)));
+        Assert.That(management.PlayerResources, Is.EqualTo(new ResourceSetViewModel(new WorldResourceSet(50, 0, 0, 0, 0, 0), new WorldResourceSet(100, 0, 0, 0, 0, 0), ResourceSetProjection.All)));
         Assert.That(FormatMercenaries(screen.Mercenaries), Is.EqualTo([
             "merc | name | description | Level 1 | Cost: 50 gold | available | not selected"
         ]));
