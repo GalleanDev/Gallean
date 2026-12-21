@@ -2264,4 +2264,36 @@ public sealed class WorldEventQueueTests
 
         Assert.That(queue.IsIdle, Is.True);
     }
+
+    [Test]
+    public void BuildingConstructedTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(8, 8);
+        WorldPlayerBuildingDefinitionId towerId = new("G000BB0012");
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Human, map) with { IsAi = true };
+
+        WorldCapital capital = TestHelpers.SimpleCapital(
+            new WorldFortificationId("cap"),
+            player.Id,
+            new WorldPosition(4, 4),
+            UnitGrid<WorldUnit>.Empty);
+
+        (GameSession session, _) = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithCapital(capital)
+            .BuildSession();
+
+        WorldState state = session.World.State;
+        Subject<EngineStep<WorldState, WorldEvent>> events = new();
+        WorldEventQueue queue = new(GameScenarioProvider.Empty, events);
+
+        events.OnNext(new EngineStep<WorldState, WorldEvent>(
+            state,
+            state,
+            new WorldBuildingConstructedEvent(player.Id, towerId)));
+
+        Assert.That(queue.IsIdle, Is.True);
+    }
 }

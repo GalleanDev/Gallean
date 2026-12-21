@@ -105,13 +105,6 @@ internal sealed partial class WorldEventQueue
 
     Empty IWorldEventVisitor<EngineStep<WorldState, WorldEvent>, Empty>.Visit(WorldBuildingConstructedEvent ev, EngineStep<WorldState, WorldEvent> step)
     {
-        WorldPlan plan = WorldPlan.For(step.NewState);
-
-        if (plan.GetCapital(ev.PlayerId) is { } capital)
-        {
-            queue.Add(new Entry.Pause(step.NewState, capital.Entrance, ev.PlayerId, PauseDurationDefault));
-        }
-
         return Empty.Value;
     }
 
