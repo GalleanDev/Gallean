@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Presenters;
@@ -9,6 +10,7 @@ using Avalonia.Interactivity;
 using Avalonia.Layout;
 using Avalonia.LogicalTree;
 using Avalonia.Platform;
+using Avalonia.Utilities;
 using Avalonia.VisualTree;
 using Gallean.Configuration;
 
@@ -261,6 +263,10 @@ internal sealed partial class GameView : Window
                 if (ReadsNamedElement(expression))
                 {
                     continue;
+                }
+                else if (expression is IWeakEventSubscriber<PropertyChangedEventArgs> subscriber)
+                {
+                    subscriber.OnEvent(null, WeakEvents.ThreadSafePropertyChanged, new PropertyChangedEventArgs(string.Empty));
                 }
                 else
                 {
