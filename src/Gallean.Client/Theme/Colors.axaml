@@ -140,7 +140,6 @@
     <GradientStop Offset="1" Color="{x:Static local:Theme+Modal.BodyTopColor}" />
   </LinearGradientBrush>
 
-  <SolidColorBrush x:Key="AssetPackFeaturesMissingBrush" Color="{x:Static local:Theme+AssetPackFeatures.MissingColor}" />
 
   <SolidColorBrush x:Key="ArtworkOverlayBrush" Color="{x:Static local:Theme+Artwork.OverlayColor}" />
   <SolidColorBrush x:Key="ArtworkOverlayFadeBrush" Color="{x:Static local:Theme+Artwork.OverlayFadeColor}" />
@@ -189,7 +188,6 @@
   <SolidColorBrush x:Key="ParchmentLeatherBorderBrush" Color="{x:Static local:Theme+Parchment.LeatherBorderColor}" />
   <SolidColorBrush x:Key="ParchmentLeatherTextBrush" Color="{x:Static local:Theme+Parchment.LeatherTextColor}" />
   <SolidColorBrush x:Key="ParchmentLeatherOutlineBrush" Color="{x:Static local:Theme+Parchment.LeatherOutlineColor}" />
-  <SolidColorBrush x:Key="ParchmentListBrush" Color="{x:Static local:Theme+Parchment.ListColor}" />
   <SolidColorBrush x:Key="ParchmentRowSelectedBrush" Color="{x:Static local:Theme+Parchment.RowSelectedColor}" />
   <SolidColorBrush x:Key="ParchmentBarTrackBrush" Color="{x:Static local:Theme+Parchment.BarTrackColor}" />
   <SolidColorBrush x:Key="ParchmentBarEdgeBrush" Color="{x:Static local:Theme+Parchment.BarEdgeColor}" />

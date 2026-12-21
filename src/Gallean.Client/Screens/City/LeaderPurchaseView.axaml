@@ -26,16 +26,9 @@
                   <local:UnitIcon Grid.Column="0" SpriteKey="{Binding PortraitKey}" Width="64" Height="64" />
                   <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center" Spacing="2">
                     <local:OutlinedTextBlock Text="{Binding Name}" Classes="object-name row" />
-                    <TextBlock Text="{Binding Description}"
-                               Classes="caption"
-                               Foreground="{StaticResource PrimaryTextBrush}"
-                               TextWrapping="Wrap" />
-                    <ContentControl Content="{Binding Status.Price}"
-                                    Classes="caption"
-                                    Foreground="{StaticResource PrimaryTextBrush}" />
-                    <ContentControl Content="{Binding Status}"
-                                    Classes="caption"
-                                    IsVisible="{Binding Status.IsReasonVisible}" />
+                    <TextBlock Text="{Binding Description}" Classes="caption" TextWrapping="Wrap" />
+                    <ContentControl Content="{Binding Status.Price}" Classes="caption" />
+                    <ContentControl Content="{Binding Status}" Classes="caption" IsVisible="{Binding Status.IsReasonVisible}" />
                   </StackPanel>
                 </Grid>
               </Button>

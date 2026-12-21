@@ -27,25 +27,25 @@
             <local:OutlinedTextBlock Text="{Binding Name}" Classes="object-name row" TextWrapping="Wrap" />
             <TextBlock Text="{Binding Description}"
                        Classes="caption"
-                       Foreground="{StaticResource SecondaryTextBrush}"
+                       Foreground="{StaticResource ParchmentMutedInkBrush}"
                        TextWrapping="Wrap" />
             <Grid ColumnDefinitions="Auto,*" IsVisible="{Binding Cost, Converter={x:Static ObjectConverters.IsNotNull}}">
               <TextBlock Grid.Column="0"
                          Text="{local:Text 'Cost:'}"
                          Classes="caption"
-                         Foreground="{StaticResource SecondaryTextBrush}"
+                         Foreground="{StaticResource ParchmentMutedInkBrush}"
                          Margin="0,0,6,0"
                          VerticalAlignment="Top" />
-              <ContentControl Grid.Column="1" Content="{Binding Cost}" Classes="caption" Foreground="{StaticResource PrimaryTextBrush}" />
+              <ContentControl Grid.Column="1" Content="{Binding Cost}" Classes="caption" />
             </Grid>
             <Grid ColumnDefinitions="Auto,*" IsVisible="{Binding CastingCost, Converter={x:Static ObjectConverters.IsNotNull}}">
               <TextBlock Grid.Column="0"
                          Text="{local:Text 'Casting cost:'}"
                          Classes="caption"
-                         Foreground="{StaticResource SecondaryTextBrush}"
+                         Foreground="{StaticResource ParchmentMutedInkBrush}"
                          Margin="0,0,6,0"
                          VerticalAlignment="Top" />
-              <ContentControl Grid.Column="1" Content="{Binding CastingCost}" Classes="caption" Foreground="{StaticResource PrimaryTextBrush}" />
+              <ContentControl Grid.Column="1" Content="{Binding CastingCost}" Classes="caption" />
             </Grid>
             <ContentControl Content="{Binding Status}" Classes="caption" />
           </StackPanel>
@@ -68,7 +68,7 @@
           <local:Blankslate.Content>
             <TextBlock Text="{local:Text 'There is nothing to steal.'}"
                        Classes="body"
-                       Foreground="{StaticResource SecondaryTextBrush}"
+                       Foreground="{StaticResource ParchmentMutedInkBrush}"
                        HorizontalAlignment="Center"
                        Margin="0,10" />
           </local:Blankslate.Content>

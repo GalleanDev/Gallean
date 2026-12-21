@@ -37,14 +37,14 @@
         </Border>
 
         <ScrollViewer Classes="list" Height="260" HorizontalScrollBarVisibility="Disabled">
-          <ListBox Classes="save-list"
+          <ListBox Classes="select-list save-list"
                    ItemsSource="{Binding SaveList.Saves}"
                    SelectedItem="{Binding SaveList.SelectedSave}"
                    DoubleTapped="OnSaveDoubleTapped">
             <local:Blankslate.Content>
               <TextBlock Text="{local:Text 'There are no saved games yet.'}"
                          Classes="body"
-                         Foreground="{StaticResource SecondaryTextBrush}"
+                         Foreground="{StaticResource ParchmentMutedInkBrush}"
                          HorizontalAlignment="Center"
                          VerticalAlignment="Center" />
             </local:Blankslate.Content>

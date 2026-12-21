@@ -50,10 +50,7 @@
                   <ContentControl Grid.Column="0" Content="{Binding Icon}" />
                   <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center">
                     <local:OutlinedTextBlock Text="{Binding Name}" Classes="object-name row" TextWrapping="Wrap" />
-                    <TextBlock Text="{Binding Description}"
-                               Classes="caption"
-                               Foreground="{StaticResource PrimaryTextBrush}"
-                               TextWrapping="Wrap" />
+                    <TextBlock Text="{Binding Description}" Classes="caption" TextWrapping="Wrap" />
                   </StackPanel>
                 </Grid>
               </DataTemplate>

@@ -55,7 +55,6 @@ internal static class Theme
         public static Color LeatherBorderColor { get; } = Color.FromRgb(30, 18, 10);
         public static Color LeatherTextColor { get; } = Color.FromRgb(238, 207, 154);
         public static Color LeatherOutlineColor { get; } = Color.FromRgb(176, 128, 72);
-        public static Color ListColor { get; } = Color.FromArgb(224, 36, 25, 17);
         public static Color RowSelectedColor { get; } = Color.FromArgb(64, 70, 36, 0);
         public static Color BarTrackColor { get; } = Color.FromArgb(34, 70, 36, 0);
         public static Color BarEdgeColor { get; } = Color.FromArgb(72, 70, 36, 0);
@@ -225,11 +224,6 @@ internal static class Theme
         public static Color GlowColor { get; } = Color.FromArgb(70, 86, 58, 120);
         public static Color LocationColor { get; } = Color.FromArgb(140, 8, 6, 12);
         public static Color StepTitleColor { get; } = Color.FromRgb(255, 255, 255);
-    }
-
-    public static class AssetPackFeatures
-    {
-        public static Color MissingColor { get; } = Color.FromRgb(226, 128, 110);
     }
 
     public static class Artwork

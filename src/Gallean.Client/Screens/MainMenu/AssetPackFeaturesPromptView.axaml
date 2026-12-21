@@ -43,16 +43,11 @@
                 <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
                   <local:IconVisual Grid.Column="0"
                                     Moniker="Close"
-                                    Foreground="{StaticResource AssetPackFeaturesMissingBrush}"
+                                    Foreground="{StaticResource ParchmentDecreaseBrush}"
                                     Width="12"
                                     Height="12"
                                     VerticalAlignment="Center" />
-                  <TextBlock Grid.Column="1"
-                             Text="{Binding}"
-                             Classes="body"
-                             Foreground="{StaticResource PrimaryTextBrush}"
-                             TextWrapping="Wrap"
-                             VerticalAlignment="Center" />
+                  <TextBlock Grid.Column="1" Text="{Binding}" Classes="body" TextWrapping="Wrap" VerticalAlignment="Center" />
                 </Grid>
               </DataTemplate>
             </ItemsControl.ItemTemplate>

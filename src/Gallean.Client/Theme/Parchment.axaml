@@ -57,6 +57,9 @@
       <Setter Property="Foreground" Value="{StaticResource ParchmentPrimaryStatBrush}" />
     </Style>
 
+    <Style Selector="^ ListBox.select-list ListBoxItem Border.row">
+      <Setter Property="TextElement.Foreground" Value="{StaticResource ParchmentInkBrush}" />
+    </Style>
     <Style Selector="^ ListBox.select-list ListBoxItem:pointerover Border.row">
       <Setter Property="Background" Value="{StaticResource ParchmentStripeBrush}" />
       <Setter Property="BorderBrush" Value="{StaticResource ParchmentRuleBrush}" />
@@ -80,8 +83,53 @@
     </Style>
 
     <Style Selector="^ ScrollViewer.list">
-      <Setter Property="Background" Value="{StaticResource ParchmentListBrush}" />
+      <Setter Property="Background" Value="{StaticResource ParchmentStripeBrush}" />
+      <Setter Property="BorderBrush" Value="{StaticResource ParchmentRuleBrush}" />
+    </Style>
+
+    <Style Selector="^ ScrollBar:vertical /template/ Border#TrackBackdrop, ^ ScrollBar:horizontal /template/ Border#TrackBackdrop">
+      <Setter Property="Background" Value="{StaticResource ParchmentRowSelectedBrush}" />
+      <Setter Property="BorderBrush" Value="Transparent" />
+    </Style>
+    <Style Selector="^ ScrollBar /template/ Thumb.scroll-thumb /template/ Border#ThumbFace">
+      <Setter Property="Background" Value="{StaticResource ParchmentRuleBrush}" />
       <Setter Property="BorderBrush" Value="{StaticResource ParchmentLeatherBorderBrush}" />
+    </Style>
+    <Style Selector="^ ScrollBar /template/ Thumb.scroll-thumb:pointerover /template/ Border#ThumbFace">
+      <Setter Property="Background" Value="{StaticResource ParchmentFrameBrush}" />
+    </Style>
+    <Style Selector="^ ScrollBar /template/ Thumb.scroll-thumb:pressed /template/ Border#ThumbFace">
+      <Setter Property="Background" Value="{StaticResource ParchmentPrimaryStatBrush}" />
+    </Style>
+
+    <Style Selector="^ Button.row">
+      <Setter Property="Margin" Value="0" />
+      <Setter Property="Padding" Value="12,8" />
+      <Setter Property="Foreground" Value="{StaticResource ParchmentInkBrush}" />
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderThickness" Value="2,0,0,0" />
+      <Setter Property="CornerRadius" Value="0" />
+    </Style>
+    <Style Selector="^ Button.row:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Foreground" Value="{StaticResource ParchmentInkBrush}" />
+      <Setter Property="Background" Value="{StaticResource ParchmentStripeBrush}" />
+      <Setter Property="BorderBrush" Value="{StaticResource ParchmentRuleBrush}" />
+    </Style>
+    <Style Selector="^ Button.row:pressed /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Foreground" Value="{StaticResource ParchmentInkBrush}" />
+      <Setter Property="Background" Value="{StaticResource ParchmentRowSelectedBrush}" />
+      <Setter Property="BorderBrush" Value="{StaticResource ParchmentPrimaryStatBrush}" />
+    </Style>
+    <Style Selector="^ Button.row:disabled /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Foreground" Value="{StaticResource ParchmentInkBrush}" />
+      <Setter Property="Background" Value="Transparent" />
+    </Style>
+    <Style Selector="^ Button.row.selected">
+      <Setter Property="BorderBrush" Value="{StaticResource ParchmentPrimaryStatBrush}" />
+    </Style>
+    <Style Selector="^ Button.row.selected /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{StaticResource ParchmentRowSelectedBrush}" />
+      <Setter Property="BorderBrush" Value="{StaticResource ParchmentPrimaryStatBrush}" />
     </Style>
 
     <Style Selector="^ Run.highlight">
@@ -115,7 +163,7 @@
       <Setter Property="Foreground" Value="{StaticResource ParchmentScenarioTextObjectBrush}" />
     </Style>
 
-    <Style Selector="^ local|UnitPortrait, ^ ScrollViewer.list, ^ Border.status-row, ^ ToolTip">
+    <Style Selector="^ local|UnitPortrait, ^ Border.status-row, ^ ToolTip">
       <Setter Property="TextElement.Foreground" Value="{StaticResource PrimaryTextBrush}" />
 
       <Style Selector="^ local|OutlinedTextBlock, ^ TextBlock.display, ^ TextBlock.h1, ^ TextBlock.h2, ^ TextBlock.h3, ^ TextBlock.h4, ^ TextBlock.label">

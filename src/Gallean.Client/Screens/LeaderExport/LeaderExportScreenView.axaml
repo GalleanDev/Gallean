@@ -8,8 +8,6 @@
     <Style Selector="Border.item-row">
       <Setter Property="Margin" Value="0,1" />
       <Setter Property="Padding" Value="10,8" />
-      <Setter Property="Background" Value="{StaticResource CardBackgroundGradientBrush}" />
-      <Setter Property="CornerRadius" Value="{StaticResource RadiusSm}" />
     </Style>
   </UserControl.Styles>
 
@@ -78,7 +76,7 @@
               <local:Blankslate.Content>
                 <TextBlock Text="{local:Text 'No items can be brought to the next quest.'}"
                            Classes="body"
-                           Foreground="{StaticResource SecondaryTextBrush}"
+                           Foreground="{StaticResource ParchmentMutedInkBrush}"
                            HorizontalAlignment="Center"
                            Margin="0,10" />
               </local:Blankslate.Content>
@@ -93,8 +91,8 @@
                         <local:OutlinedTextBlock Text="{Binding Name}" Classes="object-name row" TextWrapping="Wrap" />
                         <TextBlock local:TextRuns.Spans="{Binding CountText}"
                                    Classes="caption"
-                                   Foreground="{StaticResource SecondaryTextBrush}" />
-                        <ContentControl Content="{Binding Price}" Classes="caption" Foreground="{StaticResource PrimaryTextBrush}" />
+                                   Foreground="{StaticResource ParchmentMutedInkBrush}" />
+                        <ContentControl Content="{Binding Price}" Classes="caption" />
                       </StackPanel>
                       <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
                         <Button Classes="icon-button" Command="{Binding RemoveCommand}">
@@ -102,7 +100,6 @@
                         </Button>
                         <TextBlock Text="{Binding Selected}"
                                    Classes="body"
-                                   Foreground="{StaticResource PrimaryTextBrush}"
                                    MinWidth="20"
                                    TextAlignment="Center"
                                    VerticalAlignment="Center" />
