@@ -921,6 +921,7 @@ internal static class Theme
             public static Color SuggestedEmberCoreColor { get; } = Color.FromArgb(240, 255, 186, 92);
             public static Color SuggestedEmberColor { get; } = Color.FromArgb(190, 232, 112, 36);
             public static Color SuggestedEmberFadeColor { get; } = Color.FromArgb(0, 150, 50, 16);
+            public static Color SelectedItemGlowColor { get; } = Color.FromRgb(255, 190, 92);
         }
 
         public static class Fluid

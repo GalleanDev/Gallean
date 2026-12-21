@@ -245,6 +245,7 @@
     <Setter Property="Template">
       <ControlTemplate>
         <Panel Background="Transparent">
+          <Border x:Name="SelectedEmber" />
           <Border x:Name="HoverOverlay" />
           <Border x:Name="DisabledOverlay" />
           <ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" />
@@ -269,6 +270,23 @@
   <Style Selector="Button.battle-plate:pointerover /template/ Border#HoverOverlay, Button.battle-plate.selected /template/ Border#HoverOverlay">
     <Setter Property="Opacity" Value="1" />
   </Style>
+  <Style Selector="Button.battle-plate /template/ Border#SelectedEmber">
+    <Setter Property="IsVisible" Value="False" />
+    <Setter Property="Background" Value="{StaticResource BattleUnitPanelSuggestedEmberGradientBrush}" />
+  </Style>
+  <Style Selector="Button.battle-plate.selected /template/ Border#SelectedEmber">
+    <Setter Property="IsVisible" Value="True" />
+    <Style.Animations>
+      <Animation Duration="0:0:0.7" IterationCount="Infinite" PlaybackDirection="Alternate" Easing="SineEaseInOut">
+        <KeyFrame Cue="0%">
+          <Setter Property="Opacity" Value="0.7" />
+        </KeyFrame>
+        <KeyFrame Cue="100%">
+          <Setter Property="Opacity" Value="1.0" />
+        </KeyFrame>
+      </Animation>
+    </Style.Animations>
+  </Style>
   <Style Selector="Button.battle-plate /template/ Border#DisabledOverlay">
     <Setter Property="IsVisible" Value="False" />
     <Setter Property="Background" Value="{StaticResource BattleUnitPanelDisabledOverlayBrush}" />
@@ -282,6 +300,22 @@
     <Setter Property="Margin" Value="0,0,0,4.88" />
     <Setter Property="HorizontalAlignment" Value="Center" />
     <Setter Property="VerticalAlignment" Value="Bottom" />
+  </Style>
+  <Style Selector="Button.battle-plate.selected local|BattleItemVisual">
+    <Style.Animations>
+      <Animation Duration="0:0:0.7" IterationCount="Infinite" PlaybackDirection="Alternate" Easing="SineEaseInOut">
+        <KeyFrame Cue="0%">
+          <Setter Property="Effect">
+            <DropShadowEffect OffsetX="0" OffsetY="0" BlurRadius="8" Opacity="0.7" Color="{x:Static local:Theme+Battle+UnitPanel.SelectedItemGlowColor}" />
+          </Setter>
+        </KeyFrame>
+        <KeyFrame Cue="100%">
+          <Setter Property="Effect">
+            <DropShadowEffect OffsetX="0" OffsetY="0" BlurRadius="14" Opacity="1" Color="{x:Static local:Theme+Battle+UnitPanel.SelectedItemGlowColor}" />
+          </Setter>
+        </KeyFrame>
+      </Animation>
+    </Style.Animations>
   </Style>
 
 </Styles>
