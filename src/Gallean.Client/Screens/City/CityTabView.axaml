@@ -309,15 +309,14 @@
 
       <ItemsControl Classes="drop-zones" ItemsSource="{Binding DropZones}" Margin="0,12,0,0" />
 
-      <Border Classes="hud-prompt"
-              HorizontalAlignment="Center"
-              VerticalAlignment="Top"
-              Margin="0,12,0,0"
-              IsVisible="{Binding TargetingPromptText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+      <ContentControl Classes="hud-prompt"
+                      HorizontalAlignment="Center"
+                      VerticalAlignment="Top"
+                      Margin="0,12,0,0"
+                      IsVisible="{Binding TargetingPromptText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
         <DockPanel>
           <Button DockPanel.Dock="Right"
-                  Classes="dismiss"
-                  Margin="12,0,0,0"
+                  Classes="iron-socket"
                   VerticalAlignment="Center"
                   Command="{Binding CancelTargetingCommand}"
                   ToolTip.Tip="{local:Text 'Cancel'}">
@@ -330,7 +329,7 @@
                                    TextAlignment="Center"
                                    VerticalAlignment="Center" />
         </DockPanel>
-      </Border>
+      </ContentControl>
     </Panel>
   </Grid>
 

@@ -104,8 +104,6 @@
   <SolidColorBrush x:Key="HudPlateBrush" Color="{x:Static local:Theme+Hud.PlateColor}" />
   <SolidColorBrush x:Key="HudPlateBorderBrush" Color="{x:Static local:Theme+Hud.PlateBorderColor}" />
   <SolidColorBrush x:Key="HudPanelBrush" Color="{x:Static local:Theme+Hud.PanelColor}" />
-  <SolidColorBrush x:Key="HudInkBrush" Color="{x:Static local:Theme+Hud.InkColor}" />
-  <SolidColorBrush x:Key="HudHoverInkBrush" Color="{DynamicResource AccentColor}" />
   <SolidColorBrush x:Key="HudDisabledInkBrush" Color="{x:Static local:Theme+Hud.DisabledInkColor}" />
   <SolidColorBrush x:Key="KeycapFaceTopBrush" Color="{x:Static local:Theme+Keycap.FaceTopColor}" />
   <SolidColorBrush x:Key="KeycapFaceBottomBrush" Color="{x:Static local:Theme+Keycap.FaceBottomColor}" />

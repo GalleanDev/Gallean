@@ -490,13 +490,12 @@
       </Panel>
 
       <StackPanel Classes="cached" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,14,0,0" Spacing="8">
-        <Border Classes="hud-prompt"
-                HorizontalAlignment="Center"
-                IsVisible="{Binding ItemPromptText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+        <ContentControl Classes="hud-prompt"
+                        HorizontalAlignment="Center"
+                        IsVisible="{Binding ItemPromptText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
           <DockPanel>
             <Button DockPanel.Dock="Right"
-                    Classes="dismiss"
-                    Margin="12,0,0,0"
+                    Classes="iron-socket"
                     VerticalAlignment="Center"
                     Command="{Binding CancelItemCommand}"
                     ToolTip.Tip="{local:Text 'Cancel'}">
@@ -509,7 +508,7 @@
                                      TextAlignment="Center"
                                      VerticalAlignment="Center" />
           </DockPanel>
-        </Border>
+        </ContentControl>
         <StackPanel Classes="target-bar"
                     IsVisible="{Binding TargetUnit, Converter={x:Static ObjectConverters.IsNotNull}}">
           <Panel>

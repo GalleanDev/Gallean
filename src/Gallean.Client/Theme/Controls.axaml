@@ -672,40 +672,38 @@
     <Setter Property="Opacity" Value="0.45" />
   </Style>
 
-  <Style Selector="Border.hud-prompt">
+  <Style Selector="ContentControl.hud-prompt">
     <Setter Property="MaxWidth" Value="560" />
-    <Setter Property="Padding" Value="20,8,8,8" />
-    <Setter Property="Background" Value="{StaticResource HudPanelBrush}" />
-    <Setter Property="BorderBrush" Value="{StaticResource AccentBrush}" />
-    <Setter Property="BorderThickness" Value="2" />
-    <Setter Property="CornerRadius" Value="{StaticResource RadiusXl}" />
-    <Setter Property="BoxShadow" Value="{x:Static local:Theme+Hud.PlateShadow}" />
-  </Style>
-
-  <Style Selector="Button.dismiss">
-    <Setter Property="Width" Value="32" />
-    <Setter Property="Height" Value="32" />
-    <Setter Property="Padding" Value="0" />
+    <Setter Property="Padding" Value="24,0,0,0" />
     <Setter Property="Template">
       <ControlTemplate>
-        <Panel Background="Transparent">
-          <ContentPresenter Content="{TemplateBinding Content}"
-                            HorizontalContentAlignment="Center"
-                            VerticalContentAlignment="Center" />
+        <Panel>
+          <Border Classes="hud-prompt-body" />
+          <local:TextureFrameVisual Classes="iron-socket-frame" />
+          <ContentPresenter x:Name="PART_ContentPresenter"
+                            Content="{TemplateBinding Content}"
+                            ContentTemplate="{TemplateBinding ContentTemplate}"
+                            Padding="{TemplateBinding Padding}" />
         </Panel>
       </ControlTemplate>
     </Setter>
   </Style>
-  <Style Selector="Button.dismiss local|IconVisual">
-    <Setter Property="Width" Value="16" />
-    <Setter Property="Height" Value="16" />
-    <Setter Property="Foreground" Value="{StaticResource HudInkBrush}" />
+  <Style Selector="ContentControl.hud-prompt /template/ Border.hud-prompt-body">
+    <Setter Property="Margin" Value="4" />
+    <Setter Property="CornerRadius" Value="22" />
+    <Setter Property="Background" Value="{StaticResource HudPanelBrush}" />
+    <Setter Property="BoxShadow" Value="{x:Static local:Theme+Hud.PlateShadow}" />
   </Style>
-  <Style Selector="Button.dismiss:pointerover local|IconVisual">
-    <Setter Property="Foreground" Value="{StaticResource HudHoverInkBrush}" />
+  <Style Selector="ContentControl.hud-prompt Button.iron-socket">
+    <Setter Property="Width" Value="52" />
+    <Setter Property="Height" Value="52" />
+    <Setter Property="Margin" Value="8,0,0,0" />
+    <Setter Property="Background" Value="{StaticResource IronSocketNeutralBackgroundBrush}" />
   </Style>
-  <Style Selector="Button.dismiss:pressed">
-    <Setter Property="Opacity" Value="0.9" />
+  <Style Selector="local|TextureFrameVisual.iron-socket-frame">
+    <Setter Property="IsHitTestVisible" Value="False" />
+    <Setter Property="Texture" Value="avares://Gallean.Client/Theme/Assets/IronSocketFrame.webp" />
+    <Setter Property="FrameThickness" Value="26" />
   </Style>
 
   <Style Selector="Button.leader-name">

@@ -285,7 +285,6 @@ internal static class Theme
         public static Color PlateColor { get; } = Color.FromArgb(191, 19, 19, 21);
         public static Color PlateBorderColor { get; } = Color.FromArgb(150, 10, 10, 12);
         public static Color PanelColor { get; } = Color.FromArgb(240, 19, 19, 21);
-        public static Color InkColor { get; } = Color.FromRgb(226, 214, 192);
         public static Color DisabledInkColor { get; } = Color.FromRgb(83, 81, 78);
         public static Color PlateShadowColor { get; } = Color.FromArgb(180, 8, 7, 10);
 
