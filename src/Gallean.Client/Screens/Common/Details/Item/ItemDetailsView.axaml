@@ -42,7 +42,7 @@
     </Style>
   </UserControl.Styles>
 
-  <local:ParchmentDecorator Width="424" Margin="0,60,52,0">
+  <local:ParchmentDecorator Width="424" Margin="40,60,52,0">
     <Grid RowDefinitions="Auto,Auto,Auto,Auto" Margin="0,0,0,16">
 
       <StackPanel Grid.Row="0" Classes="details-header" Margin="22,20,124,0">

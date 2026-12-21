@@ -169,7 +169,7 @@
     </Style>
   </UserControl.Styles>
 
-  <StackPanel Orientation="Horizontal" Spacing="16" Margin="60,76,0,0">
+  <StackPanel Orientation="Horizontal" Spacing="16" Margin="60,76,40,0">
     <local:ParchmentDecorator Classes="vines" Width="728" VerticalAlignment="Top">
       <Grid ColumnDefinitions="Auto,*">
 
