@@ -194,7 +194,7 @@ internal sealed partial class MerchantTabViewModel : ManagementTabViewModel, IDr
         RefreshView();
     }
 
-    private async Task SellAsync(MerchantSellItemReference reference)
+    public async Task SellAsync(MerchantSellItemReference reference)
     {
         WorldGetMerchantInfoCommand.SellItem? sellItem = FindSellItem(ResolveMerchantInfo(), reference);
 
