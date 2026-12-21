@@ -9,6 +9,7 @@ internal sealed class WorldAiSpellcasting(IEngineContext engine)
         WorldPlayer player = state.Players[stack.OwnerId];
         List<WorldSpellDefinition> weakenSpells = [];
         List<WorldSpellDefinition> summonSpells = [];
+        List<WorldSpellDefinition> boostSpells = [];
 
         foreach (WorldSpellDefinitionId spellId in player.Spellbook.Acquired)
         {
@@ -26,11 +27,16 @@ internal sealed class WorldAiSpellcasting(IEngineContext engine)
                 {
                     summonSpells.Add(spell);
                 }
+                else if (type is WorldAiSpellEffectType.Boost)
+                {
+                    boostSpells.Add(spell);
+                }
             }
         }
 
         weakenSpells.Sort(CompareLevel);
         summonSpells.Sort(CompareLevel);
+        boostSpells.Sort(CompareLevel);
 
         WorldPlayer targetOwner = state.Players[target.OwnerId];
         (_, _, UnitDefinition targetLeaderDefinition) = target.GetLeader(engine.Definitions);
@@ -49,6 +55,14 @@ internal sealed class WorldAiSpellcasting(IEngineContext engine)
                 IsCastAllowed(player, WorldAiSpellEffectType.Summon, engine.Globals.AiSummonCastLimit))
             {
                 command = FindSummonCast(state, summonSpells, stack, target);
+            }
+
+            if (command is null &&
+                WorldHelpers.IsRacePlayable(targetOwner.Race) &&
+                !power.AtLeast(BattleSide.Attacker, engine.Globals.AiBoostSpellMaxPowerPercent) &&
+                IsCastAllowed(player, WorldAiSpellEffectType.Boost, engine.Globals.AiBoostSpellCastLimit))
+            {
+                command = FindCast(state, boostSpells, [stack]);
             }
         }
 

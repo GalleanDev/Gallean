@@ -2160,4 +2160,110 @@ public sealed class WorldEngineAiSpellTests
         ]));
         Assert.That(session.World.State.Players[player.Id], Is.EqualTo(player));
     }
+
+    [Test]
+    public void ResearchBoostTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(1, 1);
+
+        WorldSpellDefinition weaken = Spell("weaken", level: 1, new WorldWeakenSpellEffect(new UnitModifierDefinitionId("weakenModifier")));
+        WorldSpellDefinition boost = Spell("boost", level: 1, new WorldBoostSpellEffect(new UnitModifierDefinitionId("boostModifier")));
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map) with
+        {
+            IsAi = true,
+            Resources = new WorldResourceSet(500, 0, 0, 0, 0, 0),
+            Buildings = new WorldPlayerBuildings([MageGuild().Id], [MageGuild().Id]),
+            Spellbook = new WorldPlayerSpellbook([weaken.Id, boost.Id], [])
+        };
+        WorldPlayer enemy = TestHelpers.SimplePlayer(new WorldPlayerId(2), WorldRace.Human, map);
+
+        (GameSession session, IEngineContext engine) = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithTurnInfo(new WorldTurnInfo(5, player.Id))
+            .WithDefinition(MageGuild())
+            .WithDefinition(weaken)
+            .WithDefinition(boost)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithDefinition(TestHelpers.SimpleLord(enemy.LordId, enemy.Race, LordCategory.Warrior))
+            .WithPlayer(enemy)
+            .WithResearchableSpell(new WorldSpellResearchCost(WorldRace.Undead, weaken.Id, new WorldResourceSet(100, 0, 0, 0, 0, 0)))
+            .WithResearchableSpell(new WorldSpellResearchCost(WorldRace.Undead, boost.Id, new WorldResourceSet(100, 0, 0, 0, 0, 0)))
+            .BuildSession();
+
+        TestWorldAiRunner runner = new(session, engine);
+
+        IReadOnlyList<TestWorldAiRunner.Trace> report = runner.PlayTurn();
+
+        Assert.That(TestWorldAiTraceFormatter.Format(report), Is.EqualTo([
+            "[P3 1000] Research boost"
+        ]));
+        Assert.That(session.World.State.Players[player.Id], Is.EqualTo(player with
+        {
+            Resources = new WorldResourceSet(400, 0, 0, 0, 0, 0),
+            Spellbook = player.Spellbook with { Acquired = [boost.Id] },
+            TurnActions = new WorldPlayerTurnActions { SpellResearched = true }
+        }));
+    }
+
+    [Test]
+    public void CastBoostTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(16, 16);
+
+        UnitDefinition leader = TestHelpers.SimpleLeaderDefinition(
+            TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
+            movementPoints: 6, leadership: 6);
+        UnitModifierDefinition modifier = TestHelpers.SimpleModifier("modifier");
+        WorldSpellDefinition boost = Spell("boost", level: 1, new WorldBoostSpellEffect(modifier.Id));
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map) with
+        {
+            IsAi = true,
+            Resources = new WorldResourceSet(0, 100, 0, 0, 0, 0),
+            Spellbook = new WorldPlayerSpellbook([boost.Id], [boost.Id])
+        };
+        WorldPlayer enemy = TestHelpers.SimplePlayer(new WorldPlayerId(2), WorldRace.Human, map);
+
+        WorldStack attacker = UnitStack(new WorldUnitId("attackerLeader"), "Attacker", player.Id, new WorldPosition(2, 2), leader, hitpoints: 100) with { MovementPoints = 6 };
+        WorldStack target = UnitStack(new WorldUnitId("targetLeader"), "Target", enemy.Id, new WorldPosition(6, 6), leader, hitpoints: 100);
+        WorldStack far = UnitStack(new WorldUnitId("farLeader"), "Far", enemy.Id, new WorldPosition(15, 15), leader, hitpoints: 100);
+
+        (GameSession session, IEngineContext engine) = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(leader)
+            .WithDefinition(modifier)
+            .WithDefinition(boost)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithDefinition(TestHelpers.SimpleLord(enemy.LordId, enemy.Race, LordCategory.Warrior))
+            .WithPlayer(enemy)
+            .WithSubrace(TestHelpers.NeutralSubrace)
+            .WithStack(attacker)
+            .WithStack(far)
+            .WithStack(target)
+            .BuildSession();
+
+        TestWorldAiRunner runner = new(session, engine);
+
+        IReadOnlyList<TestWorldAiRunner.Trace> report = runner.PlayTurn();
+
+        Assert.That(TestWorldAiTraceFormatter.Format(report), Is.EqualTo([
+            "[P2 500] Cast boost -> (2, 2)",
+            "[P2 500] Move Attacker -> (6, 6) (Attacker wins)"
+        ]));
+        Assert.That(session.World.State.Players[player.Id], Is.EqualTo(player with
+        {
+            Resources = new WorldResourceSet(0, 50, 0, 0, 0, 0),
+            Spellbook = player.Spellbook with
+            {
+                CastCounts = ImmutableSortedDictionary<WorldSpellDefinitionId, int>.Empty.Add(boost.Id, 1)
+            },
+            TurnActions = new WorldPlayerTurnActions
+            {
+                SpellCasts = ImmutableSortedDictionary<WorldSpellDefinitionId, int>.Empty.Add(boost.Id, 1)
+            }
+        }));
+    }
 }

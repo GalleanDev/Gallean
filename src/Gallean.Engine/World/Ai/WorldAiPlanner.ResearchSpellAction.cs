@@ -15,6 +15,7 @@ internal sealed partial class WorldAiPlanner
             WorldAiSpellEffectType.Summon,
             WorldAiSpellEffectType.Attack,
             WorldAiSpellEffectType.Heal,
+            WorldAiSpellEffectType.Boost,
             WorldAiSpellEffectType.Weaken,
             WorldAiSpellEffectType.RestoreMovement
         ];

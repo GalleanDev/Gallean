@@ -24,6 +24,8 @@ public sealed record GlobalVariables
     internal int AiAutoExperienceTargetLevelPercentHard { get; init; } = 75;
     internal int AiAutoExperienceTargetLevelPercentVeryHard { get; init; } = 100;
     internal int AiBoostPotionMaxPowerPercent { get; init; } = 150;
+    internal int AiBoostSpellCastLimit { get; init; } = 1;
+    internal int AiBoostSpellMaxPowerPercent { get; init; } = 150;
     internal int AiGlobalSpellMinMana { get; init; } = 1000;
     internal int AiGlobalSpellMinStacks { get; init; } = 2;
     internal int AiGlobalSpellMinSuggestedLevel { get; init; } = 10;
