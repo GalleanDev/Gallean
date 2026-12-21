@@ -226,6 +226,23 @@ internal static class Theme
         public static Color BackgroundColor { get; } = Color.FromRgb(26, 25, 28);
     }
 
+    public static class UnitStatus
+    {
+        public static Color OuterShadowColor { get; } = Color.FromArgb(200, 0, 0, 0);
+        public static Color InnerShadowColor { get; } = Color.FromArgb(235, 0, 0, 0);
+        public static Color BackgroundColor { get; } = Color.FromRgb(9, 8, 8);
+        public static Color IconGlossTopColor { get; } = Color.FromArgb(150, 255, 250, 240);
+        public static Color IconGlossMiddleColor { get; } = Color.FromArgb(0, 255, 250, 240);
+        public static Color IconGlossBottomColor { get; } = Color.FromArgb(130, 0, 0, 0);
+        public static Color IconEdgeLightColor { get; } = Color.FromArgb(200, 255, 252, 244);
+        public static Color IconInnerShadowColor { get; } = Color.FromArgb(140, 0, 0, 0);
+        public static Color IconShadowColor { get; } = Color.FromArgb(200, 0, 0, 0);
+        public static Color IconOutlineColor { get; } = Color.FromArgb(220, 0, 0, 0);
+        public static Color CounterBackgroundColor { get; } = Color.FromArgb(245, 12, 10, 9);
+        public static Color CounterBorderColor { get; } = Color.FromRgb(138, 104, 70);
+        public static Color CounterTextColor { get; } = Color.FromRgb(240, 226, 200);
+    }
+
     public static class StatRow
     {
         public static Color StripeColor { get; } = Color.FromArgb(90, 51, 50, 58);
@@ -775,8 +792,6 @@ internal static class Theme
 
         public static class StatusEffect
         {
-            public static Color FaceColor { get; } = Color.FromRgb(26, 25, 28);
-            public static Color CounterTextColor { get; } = Color.FromRgb(240, 226, 200);
             public static Color ParalyzeOverlayColor { get; } = Color.FromArgb(90, 226, 230, 238);
             public static Color PetrifyOverlayColor { get; } = Color.FromArgb(160, 118, 120, 128);
             public static Color PoisonOverlayColor { get; } = Color.FromArgb(100, 92, 196, 64);

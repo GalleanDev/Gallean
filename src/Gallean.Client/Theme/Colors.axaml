@@ -163,6 +163,25 @@
   <SolidColorBrush x:Key="ArtworkPortraitShadowBrush" Color="{x:Static local:Theme+Artwork.PortraitShadowColor}" />
 
   <SolidColorBrush x:Key="BadgeBackgroundBrush" Color="{x:Static local:Theme+Badge.BackgroundColor}" />
+
+  <SolidColorBrush x:Key="UnitStatusOuterShadowBrush" Color="{x:Static local:Theme+UnitStatus.OuterShadowColor}" />
+  <SolidColorBrush x:Key="UnitStatusInnerShadowBrush" Color="{x:Static local:Theme+UnitStatus.InnerShadowColor}" />
+  <SolidColorBrush x:Key="UnitStatusBackgroundBrush" Color="{x:Static local:Theme+UnitStatus.BackgroundColor}" />
+  <SolidColorBrush x:Key="UnitStatusIconGlossTopBrush" Color="{x:Static local:Theme+UnitStatus.IconGlossTopColor}" />
+  <SolidColorBrush x:Key="UnitStatusIconGlossMiddleBrush" Color="{x:Static local:Theme+UnitStatus.IconGlossMiddleColor}" />
+  <SolidColorBrush x:Key="UnitStatusIconGlossBottomBrush" Color="{x:Static local:Theme+UnitStatus.IconGlossBottomColor}" />
+  <SolidColorBrush x:Key="UnitStatusIconEdgeLightBrush" Color="{x:Static local:Theme+UnitStatus.IconEdgeLightColor}" />
+  <SolidColorBrush x:Key="UnitStatusIconInnerShadowBrush" Color="{x:Static local:Theme+UnitStatus.IconInnerShadowColor}" />
+  <SolidColorBrush x:Key="UnitStatusIconShadowBrush" Color="{x:Static local:Theme+UnitStatus.IconShadowColor}" />
+  <SolidColorBrush x:Key="UnitStatusIconOutlineBrush" Color="{x:Static local:Theme+UnitStatus.IconOutlineColor}" />
+  <SolidColorBrush x:Key="UnitStatusCounterBackgroundBrush" Color="{x:Static local:Theme+UnitStatus.CounterBackgroundColor}" />
+  <SolidColorBrush x:Key="UnitStatusCounterBorderBrush" Color="{x:Static local:Theme+UnitStatus.CounterBorderColor}" />
+  <SolidColorBrush x:Key="UnitStatusCounterTextBrush" Color="{x:Static local:Theme+UnitStatus.CounterTextColor}" />
+  <LinearGradientBrush x:Key="UnitStatusIconGlossGradientBrush" StartPoint="15%,0%" EndPoint="85%,100%">
+    <GradientStop Offset="0" Color="{x:Static local:Theme+UnitStatus.IconGlossTopColor}" />
+    <GradientStop Offset="0.45" Color="{x:Static local:Theme+UnitStatus.IconGlossMiddleColor}" />
+    <GradientStop Offset="1" Color="{x:Static local:Theme+UnitStatus.IconGlossBottomColor}" />
+  </LinearGradientBrush>
   <SolidColorBrush x:Key="BadgeBorderBrush" Color="{DynamicResource AccentColor}" />
   <SolidColorBrush x:Key="BadgeTextBrush" Color="{DynamicResource AccentColor}" />
   <SolidColorBrush x:Key="ParchmentInkBrush" Color="{x:Static local:Theme+Parchment.InkColor}" />
@@ -981,8 +1000,6 @@
   <SolidColorBrush x:Key="BattleHighlightSummonTargetBrush" Color="{x:Static local:Theme+Battle+Highlight.SummonTargetColor}" />
   <SolidColorBrush x:Key="BattleHighlightSummonReachableBrush" Color="{x:Static local:Theme+Battle+Highlight.SummonReachableColor}" />
 
-  <SolidColorBrush x:Key="BattleStatusEffectFaceBrush" Color="{x:Static local:Theme+Battle+StatusEffect.FaceColor}" />
-  <SolidColorBrush x:Key="BattleStatusEffectCounterTextBrush" Color="{x:Static local:Theme+Battle+StatusEffect.CounterTextColor}" />
   <SolidColorBrush x:Key="BattleStatusEffectParalyzeOverlayBrush" Color="{x:Static local:Theme+Battle+StatusEffect.ParalyzeOverlayColor}" />
   <SolidColorBrush x:Key="BattleStatusEffectPetrifyOverlayBrush" Color="{x:Static local:Theme+Battle+StatusEffect.PetrifyOverlayColor}" />
   <SolidColorBrush x:Key="BattleStatusEffectPoisonOverlayBrush" Color="{x:Static local:Theme+Battle+StatusEffect.PoisonOverlayColor}" />
