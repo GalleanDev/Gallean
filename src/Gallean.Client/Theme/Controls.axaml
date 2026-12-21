@@ -1750,6 +1750,12 @@
   <Style Selector="local|ModalPanel.error /template/ ContentControl#EmblemIcon local|IconVisual">
     <Setter Property="Foreground" Value="{StaticResource ParchmentGameTextRedBrush}" />
   </Style>
+  <Style Selector="local|ModalPanel.error /template/ local|ParchmentDecorator, local|ModalPanel.info /template/ local|ParchmentDecorator">
+    <Setter Property="HasRod" Value="False" />
+  </Style>
+  <Style Selector="local|ModalPanel.info /template/ ContentControl#EmblemIcon local|IconVisual">
+    <Setter Property="Foreground" Value="{StaticResource ParchmentEffectBrush}" />
+  </Style>
   <Style Selector="local|ModalPanel.seal /template/ Grid#Emblem">
     <Setter Property="Margin" Value="0,10,0,0" />
   </Style>
