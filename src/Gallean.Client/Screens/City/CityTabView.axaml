@@ -71,6 +71,25 @@
       <Setter Property="VerticalAlignment" Value="Center" />
     </Style>
 
+    <Style Selector="Panel.iron-socket-row">
+      <Setter Property="Margin" Value="0,8,0,-12" />
+      <Setter Property="HorizontalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Panel.iron-socket-row > LayoutTransformControl">
+      <Setter Property="LayoutTransform" Value="rotate(90deg)" />
+    </Style>
+    <Style Selector="Panel.iron-socket-row > StackPanel">
+      <Setter Property="VerticalAlignment" Value="Top" />
+    </Style>
+    <Style Selector="Panel.iron-socket-row Button.iron-socket">
+      <Setter Property="ToolTip.Placement" Value="Top" />
+      <Setter Property="ToolTip.VerticalOffset" Value="-8" />
+    </Style>
+    <Style Selector="Panel.iron-socket-row local|HotkeyHint /template/ Panel#PART_Hint">
+      <Setter Property="Margin" Value="0,-12,0,0" />
+      <Setter Property="VerticalAlignment" Value="Top" />
+    </Style>
+
     <Style Selector="Panel.ui-toggle">
       <Setter Property="Margin" Value="16,0,0,12" />
       <Setter Property="HorizontalAlignment" Value="Left" />
@@ -117,97 +136,180 @@
           <ContentControl Margin="6,2" Content="{Binding Leader}" ClipToBounds="False" />
         </ContentControl>
 
-        <Grid Grid.Column="1" RowDefinitions="Auto,*" Margin="12,0" MaxWidth="1136" VerticalAlignment="Bottom">
-          <Grid Grid.Row="0" ColumnDefinitions="*,*">
-            <ContentControl Grid.Column="0" Classes="ornament-panel" Margin="0,0,8,0">
-              <Grid RowDefinitions="Auto,*" Margin="6,2">
-                <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Height="40" IsVisible="{Binding HasStack}">
-                  <local:OutlinedTextBlock Grid.Column="0" Text="{Binding StackGridTitle}" Classes="panel-title" />
-                  <StackPanel Grid.Column="1" Classes="leadership" ToolTip.Tip="{local:Text 'Leadership'}">
-                    <local:OutlinedTextBlock Text="{Binding StackLeadership}" Classes="panel-title" />
-                    <local:IconVisual Moniker="Leadership" />
-                  </StackPanel>
+        <Grid Grid.Column="1" RowDefinitions="*,Auto">
+          <Grid Grid.Row="0" RowDefinitions="Auto,*" Margin="12,0" MaxWidth="1136" VerticalAlignment="Bottom">
+            <Grid Grid.Row="0" ColumnDefinitions="*,*">
+              <ContentControl Grid.Column="0" Classes="ornament-panel" Margin="0,0,8,0">
+                <Grid RowDefinitions="Auto,*" Margin="6,2">
+                  <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Height="40" IsVisible="{Binding HasStack}">
+                    <local:OutlinedTextBlock Grid.Column="0" Text="{Binding StackGridTitle}" Classes="panel-title" />
+                    <StackPanel Grid.Column="1" Classes="leadership" ToolTip.Tip="{local:Text 'Leadership'}">
+                      <local:OutlinedTextBlock Text="{Binding StackLeadership}" Classes="panel-title" />
+                      <local:IconVisual Moniker="Leadership" />
+                    </StackPanel>
+                  </Grid>
+                  <Panel Grid.Row="1" Margin="0,8,0,4">
+                    <Viewbox Classes="unit-grid-container" IsVisible="{Binding HasStack}">
+                      <ItemsControl Classes="unit-grid focus-group"
+                                    ItemsSource="{Binding StackGrid.Slots}"
+                                    ItemTemplate="{StaticResource UnitGridSlotTemplate}"
+                                    ItemContainerTheme="{StaticResource UnitGridSlotContainerTheme}" />
+                    </Viewbox>
+                    <Viewbox Classes="unit-grid-container" IsVisible="{Binding !HasStack}">
+                      <ContentControl Classes="unit-grid" Content="{Binding LeaderBlankslate}" />
+                    </Viewbox>
+                  </Panel>
                 </Grid>
-                <Panel Grid.Row="1" Margin="0,8,0,4">
-                  <Viewbox Classes="unit-grid-container" IsVisible="{Binding HasStack}">
+              </ContentControl>
+
+              <ContentControl Grid.Column="1" Classes="ornament-panel" Margin="8,0,0,0">
+                <Grid RowDefinitions="Auto,*" Margin="6,2">
+                  <Grid Grid.Row="0" ColumnDefinitions="Auto,*" Height="40">
+                    <local:OutlinedTextBlock Grid.Column="0"
+                                             Text="{Binding GarrisonCapacity}"
+                                             Classes="panel-title"
+                                             Margin="0,0,12,0" />
+                    <local:OutlinedTextBlock Grid.Column="1"
+                                             Text="{local:Text 'Garrison'}"
+                                             Classes="panel-title"
+                                             HorizontalAlignment="Right" />
+                  </Grid>
+                  <Viewbox Grid.Row="1" Classes="unit-grid-container" Margin="0,8,0,4">
                     <ItemsControl Classes="unit-grid focus-group"
-                                  ItemsSource="{Binding StackGrid.Slots}"
+                                  ItemsSource="{Binding GarrisonGrid.Slots}"
                                   ItemTemplate="{StaticResource UnitGridSlotTemplate}"
                                   ItemContainerTheme="{StaticResource UnitGridSlotContainerTheme}" />
                   </Viewbox>
-                  <Viewbox Classes="unit-grid-container" IsVisible="{Binding !HasStack}">
-                    <ContentControl Classes="unit-grid" Content="{Binding LeaderBlankslate}" />
-                  </Viewbox>
-                </Panel>
-              </Grid>
-            </ContentControl>
-
-            <ContentControl Grid.Column="1" Classes="ornament-panel" Margin="8,0,0,0">
-              <Grid RowDefinitions="Auto,*" Margin="6,2">
-                <Grid Grid.Row="0" ColumnDefinitions="Auto,*" Height="40">
-                  <local:OutlinedTextBlock Grid.Column="0"
-                                           Text="{Binding GarrisonCapacity}"
-                                           Classes="panel-title"
-                                           Margin="0,0,12,0" />
-                  <local:OutlinedTextBlock Grid.Column="1"
-                                           Text="{local:Text 'Garrison'}"
-                                           Classes="panel-title"
-                                           HorizontalAlignment="Right" />
                 </Grid>
-                <Viewbox Grid.Row="1" Classes="unit-grid-container" Margin="0,8,0,4">
-                  <ItemsControl Classes="unit-grid focus-group"
-                                ItemsSource="{Binding GarrisonGrid.Slots}"
-                                ItemTemplate="{StaticResource UnitGridSlotTemplate}"
-                                ItemContainerTheme="{StaticResource UnitGridSlotContainerTheme}" />
-                </Viewbox>
-              </Grid>
-            </ContentControl>
+              </ContentControl>
+            </Grid>
+
+            <Grid Grid.Row="1" Classes.inactive="{Binding TargetedAction, Converter={x:Static ObjectConverters.IsNotNull}}" ColumnDefinitions="*,*" Margin="0,20,0,0">
+              <ContentControl Grid.Column="0" Classes="ornament-panel" Margin="0,0,8,0" DataContext="{Binding InventoryTransfer.Inventory}" Classes.highlighted="{Binding IsHighlighted}">
+                <Grid RowDefinitions="Auto,*" Margin="6,2" x:DataType="local:InventoryViewModel">
+                  <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Height="34">
+                    <local:OutlinedTextBlock Grid.Column="0" Text="{local:Text 'Party inventory'}" Classes="panel-title" />
+                    <Button Grid.Column="1"
+                            Classes="icon-button transfer-all"
+                            Command="{Binding $parent[local:CityTabView].((local:CityTabViewModel)DataContext).TransferAllCommand}"
+                            CommandParameter="{x:Static local:InventoryTransferDirection.ToOther}"
+                            ToolTip.Tip="{local:Text 'Transfer all items'}">
+                      <local:IconVisual Moniker="ChevronsRight" />
+                    </Button>
+                  </Grid>
+                  <local:PagedItemsControl Grid.Row="1"
+                                           ItemsSource="{Binding Items}"
+                                           Classes="inventory"
+                                           ItemTemplate="{StaticResource InventoryItemTemplate}"
+                                           DoubleTapped="OnInventoryDoubleTapped"
+                                           HorizontalAlignment="Center"
+                                           VerticalAlignment="Center" />
+                </Grid>
+              </ContentControl>
+
+              <ContentControl Grid.Column="1" Classes="ornament-panel" Margin="8,0,0,0" DataContext="{Binding InventoryTransfer.OtherInventory}" Classes.highlighted="{Binding IsHighlighted}">
+                <Grid RowDefinitions="Auto,*" Margin="6,2" x:DataType="local:InventoryViewModel">
+                  <Grid Grid.Row="0" ColumnDefinitions="Auto,*" Height="34">
+                    <Button Grid.Column="0"
+                            Classes="icon-button transfer-all"
+                            Command="{Binding $parent[local:CityTabView].((local:CityTabViewModel)DataContext).TransferAllCommand}"
+                            CommandParameter="{x:Static local:InventoryTransferDirection.FromOther}"
+                            ToolTip.Tip="{local:Text 'Transfer all items'}">
+                      <local:IconVisual Moniker="ChevronsLeft" />
+                    </Button>
+                    <local:OutlinedTextBlock Grid.Column="1" Text="{local:Text 'City inventory'}" Classes="panel-title" HorizontalAlignment="Right" />
+                  </Grid>
+                  <local:PagedItemsControl Grid.Row="1"
+                                           ItemsSource="{Binding Items}"
+                                           Classes="inventory"
+                                           ItemTemplate="{StaticResource InventoryDisplayItemTemplate}"
+                                           HorizontalAlignment="Center"
+                                           VerticalAlignment="Center" />
+                </Grid>
+              </ContentControl>
+            </Grid>
           </Grid>
 
-          <Grid Grid.Row="1" Classes.inactive="{Binding TargetedAction, Converter={x:Static ObjectConverters.IsNotNull}}" ColumnDefinitions="*,*" Margin="0,20,0,0">
-            <ContentControl Grid.Column="0" Classes="ornament-panel" Margin="0,0,8,0" DataContext="{Binding InventoryTransfer.Inventory}" Classes.highlighted="{Binding IsHighlighted}">
-              <Grid RowDefinitions="Auto,*" Margin="6,2" x:DataType="local:InventoryViewModel">
-                <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Height="34">
-                  <local:OutlinedTextBlock Grid.Column="0" Text="{local:Text 'Party inventory'}" Classes="panel-title" />
-                  <Button Grid.Column="1"
-                          Classes="icon-button transfer-all"
-                          Command="{Binding $parent[local:CityTabView].((local:CityTabViewModel)DataContext).TransferAllCommand}"
-                          CommandParameter="{x:Static local:InventoryTransferDirection.ToOther}"
-                          ToolTip.Tip="{local:Text 'Transfer all items'}">
-                    <local:IconVisual Moniker="ChevronsRight" />
-                  </Button>
-                </Grid>
-                <local:PagedItemsControl Grid.Row="1"
-                                         ItemsSource="{Binding Items}"
-                                         Classes="inventory"
-                                         ItemTemplate="{StaticResource InventoryItemTemplate}"
-                                         DoubleTapped="OnInventoryDoubleTapped"
-                                         HorizontalAlignment="Center"
-                                         VerticalAlignment="Center" />
-              </Grid>
-            </ContentControl>
-
-            <ContentControl Grid.Column="1" Classes="ornament-panel" Margin="8,0,0,0" DataContext="{Binding InventoryTransfer.OtherInventory}" Classes.highlighted="{Binding IsHighlighted}">
-              <Grid RowDefinitions="Auto,*" Margin="6,2" x:DataType="local:InventoryViewModel">
-                <Grid Grid.Row="0" ColumnDefinitions="Auto,*" Height="34">
-                  <Button Grid.Column="0"
-                          Classes="icon-button transfer-all"
-                          Command="{Binding $parent[local:CityTabView].((local:CityTabViewModel)DataContext).TransferAllCommand}"
-                          CommandParameter="{x:Static local:InventoryTransferDirection.FromOther}"
-                          ToolTip.Tip="{local:Text 'Transfer all items'}">
-                    <local:IconVisual Moniker="ChevronsLeft" />
-                  </Button>
-                  <local:OutlinedTextBlock Grid.Column="1" Text="{local:Text 'City inventory'}" Classes="panel-title" HorizontalAlignment="Right" />
-                </Grid>
-                <local:PagedItemsControl Grid.Row="1"
-                                         ItemsSource="{Binding Items}"
-                                         Classes="inventory"
-                                         ItemTemplate="{StaticResource InventoryDisplayItemTemplate}"
-                                         HorizontalAlignment="Center"
-                                         VerticalAlignment="Center" />
-              </Grid>
-            </ContentControl>
-          </Grid>
+          <Panel Grid.Row="1" Classes="iron-socket-row focus-group" Classes.inactive="{Binding TargetedAction, Converter={x:Static ObjectConverters.IsNotNull}}">
+            <LayoutTransformControl RenderOptions.BitmapInterpolationMode="HighQuality">
+              <DockPanel>
+                <Image DockPanel.Dock="Top" Source="avares://Gallean.Client/Theme/Assets/IronSocketColumnTop.webp" />
+                <Image DockPanel.Dock="Bottom" Source="avares://Gallean.Client/Theme/Assets/IronSocketColumnBottom.webp" />
+                <Border />
+              </DockPanel>
+            </LayoutTransformControl>
+            <StackPanel>
+              <local:HotkeyHint Text="{local:Text 'H'}">
+                <Button Classes="iron-socket" Background="{StaticResource IronSocketGreenBackgroundBrush}" Command="{Binding HealCommand}">
+                  <ToolTip.Tip>
+                    <ToolTip Classes="action-caption">
+                      <StackPanel Orientation="Horizontal" Spacing="8">
+                        <local:OutlinedTextBlock Classes="action-caption" Text="{local:Text 'Heal unit'}" />
+                        <Border Classes="keycap">
+                          <TextBlock Text="{local:Text 'H'}" />
+                        </Border>
+                      </StackPanel>
+                    </ToolTip>
+                  </ToolTip.Tip>
+                  <local:IconVisual Moniker="Heal" />
+                </Button>
+              </local:HotkeyHint>
+              <local:HotkeyHint Text="{local:Text 'R'}">
+                <Button Classes="iron-socket" Background="{StaticResource IronSocketBlueBackgroundBrush}" Foreground="{StaticResource IronSocketBlueIconBrush}" Command="{Binding ResurrectCommand}">
+                  <ToolTip.Tip>
+                    <ToolTip Classes="action-caption">
+                      <StackPanel Orientation="Horizontal" Spacing="8">
+                        <local:OutlinedTextBlock Classes="action-caption" Text="{local:Text 'Resurrect unit'}" />
+                        <Border Classes="keycap">
+                          <TextBlock Text="{local:Text 'R'}" />
+                        </Border>
+                      </StackPanel>
+                    </ToolTip>
+                  </ToolTip.Tip>
+                  <local:IconVisual Moniker="Resurrect" />
+                </Button>
+              </local:HotkeyHint>
+              <local:HotkeyHint Text="{local:Text 'Del'}">
+                <Button Classes="iron-socket" Background="{StaticResource IronSocketRedBackgroundBrush}" Foreground="{StaticResource IronSocketRedIconBrush}" Command="{Binding DismissCommand}">
+                  <ToolTip.Tip>
+                    <ToolTip Classes="action-caption">
+                      <StackPanel Orientation="Horizontal" Spacing="8">
+                        <local:OutlinedTextBlock Classes="action-caption" Text="{local:Text 'Dismiss unit'}" />
+                        <Border Classes="keycap">
+                          <TextBlock Text="{local:Text 'Del'}" />
+                        </Border>
+                      </StackPanel>
+                    </ToolTip>
+                  </ToolTip.Tip>
+                  <local:IconVisual Moniker="Delete" />
+                </Button>
+              </local:HotkeyHint>
+              <Button Classes="iron-socket" Background="{StaticResource IronSocketSandBackgroundBrush}" Command="{Binding LockTypeCommand}">
+                <ToolTip.Tip>
+                  <ToolTip Classes="action-caption">
+                    <local:OutlinedTextBlock Classes="action-caption" Text="{local:Text 'Lock unit type'}" />
+                  </ToolTip>
+                </ToolTip.Tip>
+                <local:IconVisual Moniker="Locked" />
+              </Button>
+              <Button Classes="iron-socket" Background="{StaticResource IronSocketPurpleBackgroundBrush}" Command="{Binding AutoFitCommand}">
+                <ToolTip.Tip>
+                  <ToolTip Classes="action-caption">
+                    <local:OutlinedTextBlock Classes="action-caption" Text="{local:Text 'Auto-fit party'}" />
+                  </ToolTip>
+                </ToolTip.Tip>
+                <local:IconVisual Moniker="Transform" />
+              </Button>
+              <Button Classes="iron-socket" Background="{StaticResource IronSocketOliveBackgroundBrush}" Command="{Binding ExitStackCommand}">
+                <ToolTip.Tip>
+                  <ToolTip Classes="action-caption">
+                    <local:OutlinedTextBlock Classes="action-caption" Text="{local:Text 'Exit city'}" />
+                  </ToolTip>
+                </ToolTip.Tip>
+                <local:IconVisual Moniker="Exit" />
+              </Button>
+            </StackPanel>
+          </Panel>
         </Grid>
 
         <Grid Grid.Column="2" Classes.inactive="{Binding TargetedAction, Converter={x:Static ObjectConverters.IsNotNull}}" RowDefinitions="Auto,*,Auto">
@@ -258,51 +360,6 @@
                 <TextBlock Grid.Column="1" Text="{Binding UpgradeLabel}" />
               </Grid>
             </local:PriceButton>
-            <local:HotkeyHint Classes="side" Text="{local:Text 'H'}">
-              <Button Classes="pill action" local:PlateChrome.TextureSeed="3" Command="{Binding HealCommand}">
-                <Grid ColumnDefinitions="Auto,*">
-                  <local:IconVisual Grid.Column="0" Moniker="Heal" Foreground="{Binding $parent[Button].Foreground}" />
-                  <local:HotkeyLabel Grid.Column="1" Text="{local:Text 'Heal unit'}" Hotkey="H" />
-                </Grid>
-              </Button>
-            </local:HotkeyHint>
-            <local:HotkeyHint Classes="side" Text="{local:Text 'R'}">
-              <Button Classes="pill action" local:PlateChrome.TextureSeed="4" Command="{Binding ResurrectCommand}">
-                <Grid ColumnDefinitions="Auto,*">
-                  <local:IconVisual Grid.Column="0" Moniker="Resurrect" Foreground="{Binding $parent[Button].Foreground}" />
-                  <local:HotkeyLabel Grid.Column="1" Text="{local:Text 'Resurrect unit'}" Hotkey="R" />
-                </Grid>
-              </Button>
-            </local:HotkeyHint>
-            <local:HotkeyHint Classes="side" Text="{local:Text 'Del'}">
-              <Button Classes="pill action" local:PlateChrome.TextureSeed="5" Command="{Binding DismissCommand}">
-                <Grid ColumnDefinitions="Auto,*">
-                  <local:IconVisual Grid.Column="0" Moniker="Delete" Foreground="{Binding $parent[Button].Foreground}" />
-                  <TextBlock Grid.Column="1" Text="{local:Text 'Dismiss unit'}" />
-                </Grid>
-              </Button>
-            </local:HotkeyHint>
-            <Button Classes="pill action" local:PlateChrome.TextureSeed="6" Command="{Binding LockTypeCommand}">
-              <Grid ColumnDefinitions="Auto,*">
-                <local:IconVisual Grid.Column="0" Moniker="Locked" Foreground="{Binding $parent[Button].Foreground}" />
-                <TextBlock Grid.Column="1" Text="{local:Text 'Lock unit type'}" />
-              </Grid>
-            </Button>
-
-            <local:OrnamentDivider Classes="section" />
-
-            <Button Classes="pill action" local:PlateChrome.TextureSeed="7" Command="{Binding AutoFitCommand}">
-              <Grid ColumnDefinitions="Auto,*">
-                <local:IconVisual Grid.Column="0" Moniker="Transform" Foreground="{Binding $parent[Button].Foreground}" />
-                <TextBlock Grid.Column="1" Text="{local:Text 'Auto-fit party'}" />
-              </Grid>
-            </Button>
-            <Button Classes="pill action" local:PlateChrome.TextureSeed="8" Command="{Binding ExitStackCommand}">
-              <Grid ColumnDefinitions="Auto,*">
-                <local:IconVisual Grid.Column="0" Moniker="Exit" Foreground="{Binding $parent[Button].Foreground}" />
-                <TextBlock Grid.Column="1" Text="{local:Text 'Exit city'}" />
-              </Grid>
-            </Button>
           </StackPanel>
         </Grid>
       </Grid>
