@@ -9,10 +9,10 @@
     <DataTemplate x:Key="UnitWardItemTemplate" x:DataType="local:UnitWardItemViewModel">
       <Grid Classes="ward-item" Classes.active="{Binding IsActive}" ColumnDefinitions="Auto,*">
         <Panel Grid.Column="0" Classes="ward-item-icon">
-          <local:IconVisual Moniker="{Binding Icon}" Foreground="{Binding Color, Converter={x:Static local:ColorToInkBrushConverter.Instance}}" IsVisible="{Binding IsActive}" />
+          <local:IconVisual Moniker="{Binding Icon}" Foreground="{Binding Color, Converter={x:Static local:ColorToParchmentInkBrushConverter.Instance}}" IsVisible="{Binding IsActive}" />
           <local:IconVisual Classes="inactive" Moniker="{Binding Icon}" IsVisible="{Binding !IsActive}" />
         </Panel>
-        <TextBlock Grid.Column="1" Classes="caption" Text="{Binding Text}" Foreground="{Binding Color, Converter={x:Static local:ColorToInkBrushConverter.Instance}}" IsVisible="{Binding IsActive}" />
+        <TextBlock Grid.Column="1" Classes="caption" Text="{Binding Text}" Foreground="{Binding Color, Converter={x:Static local:ColorToParchmentInkBrushConverter.Instance}}" IsVisible="{Binding IsActive}" />
         <TextBlock Grid.Column="1" Classes="caption inactive" Text="{Binding Text}" IsVisible="{Binding !IsActive}" />
       </Grid>
     </DataTemplate>
@@ -257,15 +257,19 @@
               <local:OutlinedTextBlock Classes="h3 separator" Text="/" />
               <local:OutlinedTextBlock Classes="h3"
                                        Text="{Binding DamageOverTime.Damage}"
-                                       Foreground="{Binding DamageOverTime.Status.Color, Converter={x:Static local:ColorToInkBrushConverter.Instance}}" />
+                                       Foreground="{Binding DamageOverTime.Status.Color, Converter={x:Static local:ColorToParchmentInkBrushConverter.Instance}}" />
             </StackPanel>
             <StackPanel Grid.Column="5" Margin="14,0,0,0" VerticalAlignment="Center" Spacing="2">
-              <local:UnitAttackLabel Classes="body" Attack="{Binding Attack}" />
+              <local:UnitAttackLabel Classes="body"
+                                     Attack="{Binding Attack}"
+                                     SourceBrush="{Binding Attack.Source.Color, Converter={x:Static local:ColorToParchmentInkBrushConverter.Instance}}" />
               <local:UnitAttackLabel Classes="caption secondary"
                                      Attack="{Binding SecondaryAttack}"
+                                     SourceBrush="{Binding SecondaryAttack.Source.Color, Converter={x:Static local:ColorToParchmentInkBrushConverter.Instance}}"
                                      IsVisible="{Binding SecondaryAttack, Converter={x:Static ObjectConverters.IsNotNull}}" />
               <local:UnitAttackLabel Classes="caption secondary"
                                      Attack="{Binding AlternativeAttack}"
+                                     SourceBrush="{Binding AlternativeAttack.Source.Color, Converter={x:Static local:ColorToParchmentInkBrushConverter.Instance}}"
                                      IsVisible="{Binding AlternativeAttack, Converter={x:Static ObjectConverters.IsNotNull}}" />
             </StackPanel>
           </Grid>

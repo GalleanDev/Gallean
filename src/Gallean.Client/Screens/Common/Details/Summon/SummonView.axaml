@@ -83,10 +83,10 @@
             <TextBlock Text="(" Classes="caption attack-source open" />
             <local:IconVisual Classes="attack-source"
                               Moniker="{Binding Attack.Attack.Source.Icon}"
-                              Foreground="{Binding Attack.Attack.Source.Color, Converter={x:Static local:ColorToInkBrushConverter.Instance}}" />
+                              Foreground="{Binding Attack.Attack.Source.Color, Converter={x:Static local:ColorToParchmentInkBrushConverter.Instance}}" />
             <TextBlock Text="{Binding Attack.Attack.Source.Text}"
                        Classes="caption attack-source"
-                       Foreground="{Binding Attack.Attack.Source.Color, Converter={x:Static local:ColorToInkBrushConverter.Instance}}" />
+                       Foreground="{Binding Attack.Attack.Source.Color, Converter={x:Static local:ColorToParchmentInkBrushConverter.Instance}}" />
             <TextBlock Text=")" Classes="caption attack-source close" />
           </StackPanel>
         </Grid>

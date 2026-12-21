@@ -2,7 +2,6 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Documents;
 using Avalonia.Media;
-using Avalonia.Media.Immutable;
 
 namespace Gallean.Client;
 
@@ -18,11 +17,14 @@ internal sealed partial class UnitAttackLabel : Decorator
     [GeneratedStyledProperty]
     public partial UnitAttackViewModel? Attack { get; set; }
 
+    [GeneratedStyledProperty]
+    public partial IBrush? SourceBrush { get; set; }
+
     protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs e)
     {
         base.OnPropertyChanged(e);
 
-        if (e.Property == AttackProperty)
+        if (e.Property == AttackProperty || e.Property == SourceBrushProperty)
         {
             UpdateInlines();
         }
@@ -32,7 +34,7 @@ internal sealed partial class UnitAttackLabel : Decorator
     {
         if (Attack is not null)
         {
-            label.Inlines = CreateInlines(Attack);
+            label.Inlines = CreateInlines(Attack, SourceBrush);
         }
         else
         {
@@ -40,10 +42,8 @@ internal sealed partial class UnitAttackLabel : Decorator
         }
     }
 
-    private static InlineCollection CreateInlines(UnitAttackViewModel attack)
+    private static InlineCollection CreateInlines(UnitAttackViewModel attack, IBrush? sourceBrush)
     {
-        IBrush sourceBrush = new ImmutableSolidColorBrush(ColorToInkBrushConverter.ToInk(attack.Source.Color));
-
         InlineCollection inlines =
         [
             new Run(attack.Text),

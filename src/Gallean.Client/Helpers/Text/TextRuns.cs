@@ -9,7 +9,6 @@ internal sealed partial class TextRuns : AvaloniaObject
     static TextRuns()
     {
         SpansProperty.Changed.AddClassHandler<TextBlock>(OnSpansChanged);
-        InkScope.IsActiveProperty.Changed.AddClassHandler<TextBlock>(OnInkScopeChanged);
     }
 
     [GeneratedAttachedProperty]
@@ -21,7 +20,7 @@ internal sealed partial class TextRuns : AvaloniaObject
 
         if (text is not null)
         {
-            textBlock.Inlines = CreateInlines(text, InkScope.GetIsActive(textBlock));
+            textBlock.Inlines = CreateInlines(text);
         }
         else
         {
@@ -29,31 +28,13 @@ internal sealed partial class TextRuns : AvaloniaObject
         }
     }
 
-    private static void OnInkScopeChanged(TextBlock textBlock, AvaloniaPropertyChangedEventArgs e)
-    {
-        if (GetSpans(textBlock) is not null && textBlock.Inlines is not null)
-        {
-            bool isInk = InkScope.GetIsActive(textBlock);
-
-            foreach (Inline inline in textBlock.Inlines)
-            {
-                inline.Classes.Set("ink", isInk);
-            }
-        }
-    }
-
-    private static InlineCollection CreateInlines(TextSpans text, bool isInk)
+    private static InlineCollection CreateInlines(TextSpans text)
     {
         InlineCollection inlines = [];
 
         foreach (TextSpan span in text.Spans)
         {
             Run run = new(span.Text);
-
-            if (isInk)
-            {
-                run.Classes.Add("ink");
-            }
 
             if (span.Style.HasFlag(TextStyle.Highlight))
             {

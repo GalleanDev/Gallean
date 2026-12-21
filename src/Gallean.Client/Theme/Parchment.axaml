@@ -12,7 +12,6 @@
 
   <Style Selector="local|ParchmentDecorator, local|ModalPanel">
     <Setter Property="TextElement.Foreground" Value="{StaticResource ParchmentInkBrush}" />
-    <Setter Property="local:InkScope.IsActive" Value="True" />
 
     <Style Selector="^ local|OutlinedTextBlock">
       <Setter Property="OutlineThickness" Value="0" />
@@ -67,9 +66,39 @@
       <Setter Property="BorderBrush" Value="{StaticResource ParchmentLeatherBorderBrush}" />
     </Style>
 
+    <Style Selector="^ Run.highlight">
+      <Setter Property="Foreground" Value="{StaticResource ParchmentPrimaryStatBrush}" />
+    </Style>
+    <Style Selector="^ Run.red">
+      <Setter Property="Foreground" Value="{StaticResource ParchmentGameTextRedBrush}" />
+    </Style>
+    <Style Selector="^ Run.orange">
+      <Setter Property="Foreground" Value="{StaticResource ParchmentGameTextOrangeBrush}" />
+    </Style>
+    <Style Selector="^ Run.yellow">
+      <Setter Property="Foreground" Value="{StaticResource ParchmentGameTextYellowBrush}" />
+    </Style>
+    <Style Selector="^ Run.green">
+      <Setter Property="Foreground" Value="{StaticResource ParchmentGameTextGreenBrush}" />
+    </Style>
+    <Style Selector="^ Run.teal">
+      <Setter Property="Foreground" Value="{StaticResource ParchmentGameTextTealBrush}" />
+    </Style>
+    <Style Selector="^ Run.blue">
+      <Setter Property="Foreground" Value="{StaticResource ParchmentGameTextBlueBrush}" />
+    </Style>
+    <Style Selector="^ Run.purple">
+      <Setter Property="Foreground" Value="{StaticResource ParchmentGameTextPurpleBrush}" />
+    </Style>
+    <Style Selector="^ Run.character, ^ Run.faction">
+      <Setter Property="Foreground" Value="{StaticResource ParchmentScenarioTextCharacterBrush}" />
+    </Style>
+    <Style Selector="^ Run.place, ^ Run.item">
+      <Setter Property="Foreground" Value="{StaticResource ParchmentScenarioTextObjectBrush}" />
+    </Style>
+
     <Style Selector="^ local|UnitPortrait, ^ ScrollViewer.list, ^ Border.status-row">
       <Setter Property="TextElement.Foreground" Value="{StaticResource PrimaryTextBrush}" />
-      <Setter Property="local:InkScope.IsActive" Value="False" />
 
       <Style Selector="^ local|OutlinedTextBlock">
         <Setter Property="OutlineThickness" Value="1" />
@@ -81,37 +110,36 @@
       <Style Selector="^ :is(Control).label">
         <Setter Property="TextElement.Foreground" Value="{StaticResource LabelTextBrush}" />
       </Style>
+      <Style Selector="^ Run.highlight">
+        <Setter Property="Foreground" Value="{StaticResource HighlightTextBrush}" />
+      </Style>
+      <Style Selector="^ Run.red">
+        <Setter Property="Foreground" Value="{StaticResource GameTextRedBrush}" />
+      </Style>
+      <Style Selector="^ Run.orange">
+        <Setter Property="Foreground" Value="{StaticResource GameTextOrangeBrush}" />
+      </Style>
+      <Style Selector="^ Run.yellow">
+        <Setter Property="Foreground" Value="{StaticResource GameTextYellowBrush}" />
+      </Style>
+      <Style Selector="^ Run.green">
+        <Setter Property="Foreground" Value="{StaticResource GameTextGreenBrush}" />
+      </Style>
+      <Style Selector="^ Run.teal">
+        <Setter Property="Foreground" Value="{StaticResource GameTextTealBrush}" />
+      </Style>
+      <Style Selector="^ Run.blue">
+        <Setter Property="Foreground" Value="{StaticResource GameTextBlueBrush}" />
+      </Style>
+      <Style Selector="^ Run.purple">
+        <Setter Property="Foreground" Value="{StaticResource GameTextPurpleBrush}" />
+      </Style>
+      <Style Selector="^ Run.character, ^ Run.faction">
+        <Setter Property="Foreground" Value="{StaticResource ScenarioTextCharacterBrush}" />
+      </Style>
+      <Style Selector="^ Run.place, ^ Run.item">
+        <Setter Property="Foreground" Value="{StaticResource ScenarioTextObjectBrush}" />
+      </Style>
     </Style>
-  </Style>
-
-  <Style Selector="Run.ink.highlight">
-    <Setter Property="Foreground" Value="{StaticResource ParchmentPrimaryStatBrush}" />
-  </Style>
-  <Style Selector="Run.ink.red">
-    <Setter Property="Foreground" Value="{StaticResource ParchmentGameTextRedBrush}" />
-  </Style>
-  <Style Selector="Run.ink.orange">
-    <Setter Property="Foreground" Value="{StaticResource ParchmentGameTextOrangeBrush}" />
-  </Style>
-  <Style Selector="Run.ink.yellow">
-    <Setter Property="Foreground" Value="{StaticResource ParchmentGameTextYellowBrush}" />
-  </Style>
-  <Style Selector="Run.ink.green">
-    <Setter Property="Foreground" Value="{StaticResource ParchmentGameTextGreenBrush}" />
-  </Style>
-  <Style Selector="Run.ink.teal">
-    <Setter Property="Foreground" Value="{StaticResource ParchmentGameTextTealBrush}" />
-  </Style>
-  <Style Selector="Run.ink.blue">
-    <Setter Property="Foreground" Value="{StaticResource ParchmentGameTextBlueBrush}" />
-  </Style>
-  <Style Selector="Run.ink.purple">
-    <Setter Property="Foreground" Value="{StaticResource ParchmentGameTextPurpleBrush}" />
-  </Style>
-  <Style Selector="Run.ink.character, Run.ink.faction">
-    <Setter Property="Foreground" Value="{StaticResource ParchmentScenarioTextCharacterBrush}" />
-  </Style>
-  <Style Selector="Run.ink.place, Run.ink.item">
-    <Setter Property="Foreground" Value="{StaticResource ParchmentScenarioTextObjectBrush}" />
   </Style>
 </Styles>
