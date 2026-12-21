@@ -53,6 +53,9 @@
     <Style Selector=".locked local|SpriteVisual.spell-symbol">
       <Setter Property="Opacity" Value="0.35" />
     </Style>
+    <Style Selector="Button.spell-tile.known TextBlock.spell-name">
+      <Setter Property="FontWeight" Value="Bold" />
+    </Style>
     <Style Selector="Button.spell-tile.locked TextBlock.spell-name">
       <Setter Property="Opacity" Value="0.7" />
     </Style>
