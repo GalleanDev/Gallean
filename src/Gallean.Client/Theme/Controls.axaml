@@ -939,10 +939,8 @@
   <Style Selector="Button.iron-socket.open /template/ Panel#SocketDisc">
     <Setter Property="RenderTransform" Value="scale(0.94)" />
   </Style>
-  <Style Selector="Button.iron-socket.highlighted">
-    <Setter Property="Foreground" Value="{StaticResource IronSocketHighlightedIconBrush}" />
-  </Style>
   <Style Selector="Button.iron-socket.highlighted local|IconVisual">
+    <Setter Property="Foreground" Value="{StaticResource IronSocketHighlightedIconBrush}" />
     <Setter Property="Effect">
       <DropShadowEffect OffsetX="0" OffsetY="0" BlurRadius="8" Opacity="1" Color="{x:Static local:Theme+IronSocket.HighlightedIconGlowColor}" />
     </Setter>
