@@ -28,9 +28,6 @@
     <Style Selector="Border.backdrop.fills-window > Panel > Grid">
       <Setter Property="Margin" Value="0" />
     </Style>
-    <Style Selector="Border.backdrop.fills-window > Panel > Grid > ContentControl">
-      <Setter Property="Margin" Value="0,0,68,0" />
-    </Style>
 
     <Style Selector="TextBlock.tab">
       <Setter Property="Margin" Value="0,16,0,0" />
