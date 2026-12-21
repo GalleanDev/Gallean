@@ -2275,4 +2275,45 @@ public sealed class BattleEngineAiActionTests
             new BattleUnitTurnStartedEvent(new BattleUnitTurn(immune.Id, BattleUnitTurnType.Normal))
         ]);
     }
+
+    [Test]
+    public void RetreatFearAttackTest()
+    {
+        UnitDefinition leaderDefinition = LeaderDefinition("leader", damage: 0) with
+        {
+            Attack = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("leader"), initiative: 60, damage: 0, accuracy: 100, reach: UnitAttackReach.Any) with
+            {
+                Type = UnitAttackType.Fear,
+                Source = UnitAttackSource.Mind,
+                Level = 1
+            }
+        };
+        UnitDefinition enemyDefinition = TestHelpers.SimpleUnitDefinition("enemy", maxHitpoints: 175, initiative: 40, damage: 65);
+
+        BattleUnit leader = Unit(0, leaderDefinition.Id, BattleSide.Attacker, hitpoints: 100);
+        BattleUnit enemy = Unit(1, enemyDefinition.Id, BattleSide.Defender, hitpoints: 175);
+
+        BattleEngine engine = new TestBattleEngineBuilder()
+            .WithDefinition(leaderDefinition)
+            .WithDefinition(enemyDefinition)
+            .WithAttacker(leader, new GridPosition(0, 0))
+            .WithDefender(enemy, new GridPosition(0, 0))
+            .Build();
+
+        engine.CheckCommand(new BattleAiActionCommand(CanUseItems: true), [
+            new BattleUnitAttackEvent(leader.Id, new BattleAttackUnitTarget(enemy.Id), [leaderDefinition.Attack.Id]),
+            new BattleUnitAttackedEvent(leader.Id, enemy.Id, leaderDefinition.Attack.Id),
+            new BattleUnitAttackHitEvent(leader.Id, enemy.Id, leaderDefinition.Attack.Id, 0),
+            new BattleUnitRetreatingEvent(enemy.Id, 1),
+            new BattleUnitTurnEndingEvent(leader.Id),
+            new BattleUnitTurnEndedEvent(leader.Id),
+            new BattleUnitTurnStartedEvent(new BattleUnitTurn(enemy.Id, BattleUnitTurnType.Normal)),
+            new BattleUnitRetreatedEvent(enemy.Id),
+            new BattleUnitTurnEndingEvent(enemy.Id),
+            new BattleRoundEndedEvent(),
+            new BattleEndedEvent(BattleSide.Attacker),
+            new BattleUnitExperienceGainedEvent(leader.Id, 1),
+            new BattleUnitExperienceGainedEvent(enemy.Id, 1)
+        ]);
+    }
 }
