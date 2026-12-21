@@ -277,7 +277,7 @@
                      PointerCaptureLost="OnUnitFacePointerCaptureLost" />
             <ItemsControl Classes="status-badges status-large"
                           Canvas.Right="63.39"
-                          Canvas.Bottom="112.15"
+                          Canvas.Bottom="105.65"
                           ItemsSource="{Binding LeftUnit.Statuses}"
                           ItemTemplate="{StaticResource UnitStatusBadgeTemplate}">
               <ItemsControl.ItemsPanel>
@@ -349,7 +349,7 @@
                      PointerCaptureLost="OnUnitFacePointerCaptureLost" />
             <ItemsControl Classes="status-badges status-large"
                           Canvas.Left="63.39"
-                          Canvas.Bottom="112.15"
+                          Canvas.Bottom="105.65"
                           ItemsSource="{Binding RightUnit.Statuses}"
                           ItemTemplate="{StaticResource UnitStatusBadgeTemplate}">
               <ItemsControl.ItemsPanel>
