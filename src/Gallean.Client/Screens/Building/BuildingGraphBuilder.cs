@@ -499,7 +499,7 @@ internal sealed class BuildingGraphBuilder(
                 names.Add(texts.GetGlobalText(locked.NameTextId).Text);
             }
 
-            return TrSpans("Permanently locks out {0:i}", names.ToString());
+            return TrSpans("Permanently locks out {0}", names.ToString());
         }
         else
         {

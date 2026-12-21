@@ -319,8 +319,7 @@ public sealed class BuildingTabViewModelTests
         Assert.That(
             screen.Graph.Nodes[4].LockedText,
             Is.EqualTo(new TextSpans([
-                new TextSpan("Permanently locks out ", TextStyle.None),
-                new TextSpan("Fountain of Life", TextStyle.Italic)
+                new TextSpan("Permanently locks out Fountain of Life", TextStyle.None)
             ])));
         Assert.That(screen.Graph.Nodes[4].IsSelected, Is.True);
         Assert.That(screen.ConstructCommand.CanExecute(null), Is.True);
