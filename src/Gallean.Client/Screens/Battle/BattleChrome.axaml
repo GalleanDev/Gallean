@@ -228,8 +228,8 @@
     <Setter Property="IsVisible" Value="True" />
   </Style>
   <Style Selector="Button.battle-plate local|BattleItemVisual">
-    <Setter Property="Width" Value="96.6" />
-    <Setter Property="Height" Value="117.3" />
+    <Setter Property="Width" Value="62.61" />
+    <Setter Property="Height" Value="76.03" />
     <Setter Property="Margin" Value="0,0,0,4.88" />
     <Setter Property="HorizontalAlignment" Value="Center" />
     <Setter Property="VerticalAlignment" Value="Bottom" />

@@ -10,7 +10,7 @@ namespace Gallean.Client;
 
 internal sealed partial class BattleScreenView : UserControl
 {
-    private const double ItemDetailsGap = 12;
+    private const double ItemPopupGap = 12;
     private const double UnitDetailsGap = 16;
 
     public BattleScreenView()
@@ -173,14 +173,17 @@ internal sealed partial class BattleScreenView : UserControl
         }
     }
 
-    private static void PlaceItemDetails(CustomPopupPlacement placement)
+    private static void PlaceAboveItem(CustomPopupPlacement placement)
     {
-        double gap = ItemDetailsGap * UiScaleDecorator.GetFactor(placement.Target);
+        Visual target = placement.Target;
+        BattleItemVisual? item = target.FindDescendantOfType<BattleItemVisual>();
+        Point? itemOrigin = item?.TranslatePoint(new Point(0, 0), target);
+        double itemTop = itemOrigin?.Y ?? 0;
 
         placement.ConstraintAdjustment = PopupPositionerConstraintAdjustment.SlideX;
         placement.Anchor = PopupAnchor.Top;
         placement.Gravity = PopupGravity.Top;
-        placement.Offset = new Point(0, -ItemDetailsGap * UiScaleDecorator.GetFactor(placement.Target));
+        placement.Offset = new Point(0, (itemTop - ItemPopupGap) * UiScaleDecorator.GetFactor(target));
     }
 
     private static void PlaceUnitDetails(CustomPopupPlacement placement)

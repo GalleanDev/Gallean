@@ -125,7 +125,11 @@
                    PointerReleased="OnItemPointerReleased"
                    PointerCaptureLost="OnItemPointerCaptureLost">
               <local:HotkeyHint Text="{Binding Hotkey}">
-                <Button Classes="battle-plate" Classes.selected="{Binding IsActive}" Command="{Binding SelectCommand}">
+                <Button Classes="battle-plate"
+                        Classes.selected="{Binding IsActive}"
+                        Command="{Binding SelectCommand}"
+                        ToolTip.Placement="Custom"
+                        ToolTip.CustomPopupPlacementCallback="PlaceAboveItem">
                   <ToolTip.Tip>
                     <ToolTip Classes="action-caption">
                       <StackPanel Orientation="Horizontal" Spacing="8">
@@ -139,7 +143,7 @@
                   <local:BattleItemVisual SpriteKey="{Binding SpriteKey}" />
                 </Button>
               </local:HotkeyHint>
-              <Popup Placement="Custom" CustomPopupPlacementCallback="PlaceItemDetails" IsLightDismissEnabled="False">
+              <Popup Placement="Custom" CustomPopupPlacementCallback="PlaceAboveItem" IsLightDismissEnabled="False">
                 <ContentControl Classes="cached"
                                 Content="{Binding #Screen.((local:BattleScreenViewModel)DataContext).InspectedItem}"
                                 ClipToBounds="False"
