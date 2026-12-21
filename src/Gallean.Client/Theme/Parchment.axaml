@@ -290,6 +290,7 @@
 
     <Style Selector="^ ListBox.select-list ListBoxItem Border.row">
       <Setter Property="TextElement.Foreground" Value="{StaticResource ParchmentInkBrush}" />
+      <Setter Property="BorderBrush" Value="{StaticResource ParchmentRuleFadeBrush}" />
     </Style>
     <Style Selector="^ ListBox.select-list ListBoxItem:pointerover Border.row">
       <Setter Property="Background" Value="{StaticResource ParchmentStripeBrush}" />
@@ -319,12 +320,15 @@
     </Style>
 
     <Style Selector="^ ScrollBar:vertical /template/ Border#TrackBackdrop, ^ ScrollBar:horizontal /template/ Border#TrackBackdrop">
-      <Setter Property="Background" Value="{StaticResource ParchmentRowSelectedBrush}" />
-      <Setter Property="BorderBrush" Value="Transparent" />
+      <Setter Property="Background" Value="{StaticResource ParchmentStripeBrush}" />
+      <Setter Property="BorderThickness" Value="0" />
     </Style>
     <Style Selector="^ ScrollBar /template/ Thumb.scroll-thumb /template/ Border#ThumbFace">
       <Setter Property="Background" Value="{StaticResource ParchmentRuleBrush}" />
-      <Setter Property="BorderBrush" Value="{StaticResource ParchmentLeatherBorderBrush}" />
+      <Setter Property="BorderThickness" Value="0" />
+    </Style>
+    <Style Selector="^ ScrollBar /template/ Thumb.scroll-thumb /template/ Border#ThumbGloss">
+      <Setter Property="IsVisible" Value="False" />
     </Style>
     <Style Selector="^ ScrollBar /template/ Thumb.scroll-thumb:pointerover /template/ Border#ThumbFace">
       <Setter Property="Background" Value="{StaticResource ParchmentFrameBrush}" />
