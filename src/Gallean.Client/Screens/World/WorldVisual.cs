@@ -179,6 +179,12 @@ internal sealed partial class WorldVisual : AbstractAnimatedVisual
 
                 e.Handled = true;
             }
+            else if (GetHotkeyQuickcastIndex(e.Key, e.KeyModifiers) is { } quickcastIndex)
+            {
+                CastQuickcastSlot(quickcastIndex);
+
+                e.Handled = true;
+            }
             else if (GetHotkeyStackAction(e.Key, e.KeyModifiers) is { } matches)
             {
                 ActivateStackAction(matches);
@@ -209,6 +215,19 @@ internal sealed partial class WorldVisual : AbstractAnimatedVisual
             if (ViewModel.SelectStackItemCommand.CanExecute(stackId))
             {
                 ViewModel.SelectStackItemCommand.Execute(stackId);
+            }
+        }
+    }
+
+    private void CastQuickcastSlot(int index)
+    {
+        if (index < ViewModel.QuickcastSlots.Count)
+        {
+            WorldQuickcastSlotViewModel slot = ViewModel.QuickcastSlots[index];
+
+            if (slot.CastCommand.CanExecute(null))
+            {
+                slot.CastCommand.Execute(null);
             }
         }
     }
@@ -277,6 +296,18 @@ internal sealed partial class WorldVisual : AbstractAnimatedVisual
     }
 
     private static int? GetHotkeyStackIndex(Key key, KeyModifiers modifiers)
+    {
+        return (key, modifiers) switch
+        {
+            (Key.F1, KeyModifiers.None) => 0,
+            (Key.F2, KeyModifiers.None) => 1,
+            (Key.F3, KeyModifiers.None) => 2,
+            (Key.F4, KeyModifiers.None) => 3,
+            _ => null
+        };
+    }
+
+    private static int? GetHotkeyQuickcastIndex(Key key, KeyModifiers modifiers)
     {
         return (key, modifiers) switch
         {

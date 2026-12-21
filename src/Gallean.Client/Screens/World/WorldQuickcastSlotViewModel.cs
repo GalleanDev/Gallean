@@ -5,10 +5,12 @@ namespace Gallean.Client;
 internal sealed partial class WorldQuickcastSlotViewModel(
     WorldScreenViewModel screen,
     WorldSpellDefinitionId spellId,
+    string hotkey,
     SpellDetailsViewModel details,
     OfferStatusViewModel status) : IDetailsSource
 {
     public WorldSpellDefinitionId SpellId { get; } = spellId;
+    public string Hotkey { get; } = hotkey;
     public SpellDetailsViewModel Details { get; } = details;
     public OfferStatusViewModel Status { get; } = status;
 

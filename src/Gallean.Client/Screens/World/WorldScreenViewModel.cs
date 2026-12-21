@@ -1839,11 +1839,10 @@ internal sealed partial class WorldScreenViewModel :
     {
         return position switch
         {
-            0 => "1",
-            1 => "2",
-            2 => "3",
-            3 => "4",
-            4 => "5",
+            0 => "F1",
+            1 => "F2",
+            2 => "F3",
+            3 => "F4",
             _ => string.Empty
         };
     }
@@ -1879,6 +1878,7 @@ internal sealed partial class WorldScreenViewModel :
             result.Add(new WorldQuickcastSlotViewModel(
                 this,
                 cast.SpellId,
+                FormatQuickcastHotkey(result.Count),
                 SpellDetailsViewModel.Create(cast.SpellId, GameModel.Definitions, GameModel.Texts),
                 status));
         }
@@ -1900,6 +1900,7 @@ internal sealed partial class WorldScreenViewModel :
             result.Add(new WorldQuickcastSlotViewModel(
                 this,
                 spellId,
+                FormatQuickcastHotkey(result.Count),
                 SpellDetailsViewModel.Create(spellId, GameModel.Definitions, GameModel.Texts),
                 status));
         }
@@ -1952,6 +1953,19 @@ internal sealed partial class WorldScreenViewModel :
         WorldSpellDefinition rightSpell = GameModel.Definitions.GetSpell(right);
 
         return leftSpell.Level.CompareTo(rightSpell.Level);
+    }
+
+    private static string FormatQuickcastHotkey(int position)
+    {
+        return position switch
+        {
+            0 => "1",
+            1 => "2",
+            2 => "3",
+            3 => "4",
+            4 => "5",
+            _ => string.Empty
+        };
     }
 
     private static string? FormatQuickcastError(WorldCommandError? error)

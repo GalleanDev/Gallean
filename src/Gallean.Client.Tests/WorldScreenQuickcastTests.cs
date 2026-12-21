@@ -16,11 +16,11 @@ public sealed class WorldScreenQuickcastTests
         {
             if (slot.CastCommand.CanExecute(null))
             {
-                rows.Add($"{slot.SpellId.Value} | {FormatStatus(slot.Status)} | enabled");
+                rows.Add($"{slot.Hotkey} | {slot.SpellId.Value} | {FormatStatus(slot.Status)} | enabled");
             }
             else
             {
-                rows.Add($"{slot.SpellId.Value} | {FormatStatus(slot.Status)} | disabled");
+                rows.Add($"{slot.Hotkey} | {slot.SpellId.Value} | {FormatStatus(slot.Status)} | disabled");
             }
         }
 
@@ -153,17 +153,17 @@ public sealed class WorldScreenQuickcastTests
         world.CompleteGameStart();
 
         Assert.That(FormatQuickcast(world.QuickcastSlots), Is.EqualTo([
-            "plague | Not enough resources | disabled",
-            "restore | 0 gold | enabled",
-            "haste | 0 gold | enabled"
+            "1 | plague | Not enough resources | disabled",
+            "2 | restore | 0 gold | enabled",
+            "3 | haste | 0 gold | enabled"
         ]));
 
         await gameModel.World.DispatchCommandAsync(new WorldCastSpellCommand(hasteId, Target: null));
 
         Assert.That(FormatQuickcast(world.QuickcastSlots), Is.EqualTo([
-            "plague | Not enough resources | disabled",
-            "haste | This spell has already been cast this turn | disabled",
-            "restore | 0 gold | enabled"
+            "1 | plague | Not enough resources | disabled",
+            "2 | haste | This spell has already been cast this turn | disabled",
+            "3 | restore | 0 gold | enabled"
         ]));
     }
 
@@ -224,21 +224,21 @@ public sealed class WorldScreenQuickcastTests
         world.CompleteGameStart();
 
         Assert.That(FormatQuickcast(world.QuickcastSlots), Is.EqualTo([
-            "b | 0 gold | enabled",
-            "c | 0 gold | enabled",
-            "e | 0 gold | enabled",
-            "a | 0 gold | enabled",
-            "f | 0 gold | enabled"
+            "1 | b | 0 gold | enabled",
+            "2 | c | 0 gold | enabled",
+            "3 | e | 0 gold | enabled",
+            "4 | a | 0 gold | enabled",
+            "5 | f | 0 gold | enabled"
         ]));
 
         await gameModel.World.DispatchCommandAsync(new WorldCastSpellCommand(fourth.Id, new WorldSpellTarget(new WorldPosition(1, 0), Radius: 0)));
 
         Assert.That(FormatQuickcast(world.QuickcastSlots), Is.EqualTo([
-            "d | This spell has already been cast this turn | disabled",
-            "b | 0 gold | enabled",
-            "c | 0 gold | enabled",
-            "e | 0 gold | enabled",
-            "a | 0 gold | enabled"
+            "1 | d | This spell has already been cast this turn | disabled",
+            "2 | b | 0 gold | enabled",
+            "3 | c | 0 gold | enabled",
+            "4 | e | 0 gold | enabled",
+            "5 | a | 0 gold | enabled"
         ]));
     }
 
@@ -342,9 +342,9 @@ public sealed class WorldScreenQuickcastTests
         Assert.That(session.World.State.Stacks[stack.Id].MovementPoints, Is.EqualTo(9));
         Assert.That(world.Game.Alert.Current, Is.Null);
         Assert.That(FormatQuickcast(world.QuickcastSlots), Is.EqualTo([
-            "restore | This spell has already been cast this turn | disabled",
-            "haste | 0 gold | enabled",
-            "plague | Not enough resources | disabled"
+            "1 | restore | This spell has already been cast this turn | disabled",
+            "2 | haste | 0 gold | enabled",
+            "3 | plague | Not enough resources | disabled"
         ]));
     }
 
@@ -444,9 +444,9 @@ public sealed class WorldScreenQuickcastTests
         Assert.That(session.World.State.Stacks[stack.Id].MovementPoints, Is.EqualTo(9));
         Assert.That(world.Game.Alert.Current, Is.Null);
         Assert.That(FormatQuickcast(world.QuickcastSlots), Is.EqualTo([
-            "haste | This spell has already been cast this turn | disabled",
-            "restore | 0 gold | enabled",
-            "plague | Not enough resources | disabled"
+            "1 | haste | This spell has already been cast this turn | disabled",
+            "2 | restore | 0 gold | enabled",
+            "3 | plague | Not enough resources | disabled"
         ]));
     }
 
@@ -525,13 +525,13 @@ public sealed class WorldScreenQuickcastTests
         await gameModel.World.DispatchCommandAsync(new WorldStartGameCommand());
 
         Assert.That(FormatQuickcast(world.QuickcastSlots), Is.EqualTo([
-            "restore | 0 gold | enabled"
+            "1 | restore | 0 gold | enabled"
         ]));
 
         await gameModel.World.DispatchCommandAsync(new WorldEndTurnCommand());
 
         Assert.That(FormatQuickcast(world.QuickcastSlots), Is.EqualTo([
-            "restore | Not your turn | disabled"
+            "1 | restore | Not your turn | disabled"
         ]));
     }
 }
