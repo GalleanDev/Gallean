@@ -548,7 +548,7 @@
              Margin="0,0,0,40"
              ClipToBounds="False"
              IsVisible="{Binding IsBattleOver}">
-        <local:ModalPanel MinWidth="400" Padding="0" Icon="{Binding OutcomeIcon}">
+        <local:ModalPanel Classes="seal" MinWidth="400" Padding="0" Icon="{Binding OutcomeIcon}">
           <StackPanel Classes="focus-group" Spacing="20" Margin="48,8,48,24">
             <StackPanel Spacing="8">
               <local:OutlinedTextBlock Text="{Binding OutcomeTitle}"

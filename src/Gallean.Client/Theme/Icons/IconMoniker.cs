@@ -40,6 +40,7 @@ internal enum IconMoniker
     Coins,
     Collapse,
     Computer,
+    CrossedSwords,
     Cure,
     Damage,
     Defend,

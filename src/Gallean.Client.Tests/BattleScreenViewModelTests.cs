@@ -1112,7 +1112,7 @@ public sealed class BattleScreenViewModelTests
         Assert.That(viewModel.IsBattleOver, Is.True);
         Assert.That(viewModel.OutcomeTitle, Is.EqualTo("Victory"));
         Assert.That(viewModel.OutcomeText, Is.EqualTo(TextSpans.Empty));
-        Assert.That(viewModel.OutcomeIcon, Is.EqualTo(IconMoniker.Damage));
+        Assert.That(viewModel.OutcomeIcon, Is.EqualTo(IconMoniker.CrossedSwords));
     }
 
     [Test]
@@ -4308,7 +4308,7 @@ public sealed class BattleScreenViewModelTests
         Assert.That(viewModel.IsBattleOver, Is.True);
         Assert.That(viewModel.OutcomeTitle, Is.EqualTo("Victory"));
         Assert.That(viewModel.OutcomeText, Is.EqualTo(new TextSpans([new TextSpan("Uther", TextStyle.Highlight), new TextSpan(" has won the battle.", TextStyle.None)])));
-        Assert.That(viewModel.OutcomeIcon, Is.EqualTo(IconMoniker.Damage));
+        Assert.That(viewModel.OutcomeIcon, Is.EqualTo(IconMoniker.CrossedSwords));
     }
 
     [Test]
@@ -4481,7 +4481,7 @@ public sealed class BattleScreenViewModelTests
         Assert.That(viewModel.IsBattleOver, Is.True);
         Assert.That(viewModel.OutcomeTitle, Is.EqualTo("Victory"));
         Assert.That(viewModel.OutcomeText, Is.EqualTo(new TextSpans([new TextSpan("name", TextStyle.Highlight), new TextSpan(" has won the battle.", TextStyle.None)])));
-        Assert.That(viewModel.OutcomeIcon, Is.EqualTo(IconMoniker.Damage));
+        Assert.That(viewModel.OutcomeIcon, Is.EqualTo(IconMoniker.CrossedSwords));
     }
 
     [Test]

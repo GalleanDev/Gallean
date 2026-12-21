@@ -1392,7 +1392,7 @@ internal sealed partial class BattleScreenViewModel : AbstractGameScreenViewMode
     {
         if (State.Outcome?.WinningSide == BattleSide.Attacker)
         {
-            return (FormatOutcomeTitle(BattleSide.Attacker), FormatOutcome(BattleSide.Attacker), IconMoniker.Damage);
+            return (FormatOutcomeTitle(BattleSide.Attacker), FormatOutcome(BattleSide.Attacker), IconMoniker.CrossedSwords);
         }
         else
         {

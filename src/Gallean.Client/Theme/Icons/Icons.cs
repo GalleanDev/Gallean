@@ -49,6 +49,7 @@ internal static partial class Icons
             IconMoniker.Coins => CoinsIcon,
             IconMoniker.Collapse => CollapseIcon,
             IconMoniker.Computer => ComputerIcon,
+            IconMoniker.CrossedSwords => CrossedSwordsIcon,
             IconMoniker.Cure => CureIcon,
             IconMoniker.Damage => AttackSourceWeaponIcon,
             IconMoniker.Defend => DefendIcon,

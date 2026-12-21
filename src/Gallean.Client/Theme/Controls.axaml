@@ -1614,19 +1614,13 @@
             <Grid RowDefinitions="Auto,Auto,*,Auto">
 
               <Grid Grid.Row="0"
+                    x:Name="Emblem"
                     ColumnDefinitions="*,Auto,*"
                     Width="220"
                     HorizontalAlignment="Center"
-                    Margin="0,22,0,0"
                     IsVisible="{TemplateBinding Icon, Converter={x:Static ObjectConverters.IsNotNull}}">
                 <Rectangle Grid.Column="0" Classes="emblem-rule" RenderTransform="scaleX(-1)" />
-                <ContentControl Grid.Column="1" x:Name="EmblemIcon" Content="{TemplateBinding Icon}">
-                  <ContentControl.ContentTemplate>
-                    <DataTemplate x:DataType="local:IconMoniker">
-                      <local:IconVisual Moniker="{Binding}" />
-                    </DataTemplate>
-                  </ContentControl.ContentTemplate>
-                </ContentControl>
+                <ContentControl Grid.Column="1" x:Name="EmblemIcon" Content="{TemplateBinding Icon}" />
                 <Rectangle Grid.Column="2" Classes="emblem-rule" />
               </Grid>
 
@@ -1684,8 +1678,16 @@
     <Setter Property="VerticalAlignment" Value="Center" />
     <Setter Property="Fill" Value="{StaticResource ParchmentRuleGradientBrush}" />
   </Style>
+  <Style Selector="local|ModalPanel /template/ Grid#Emblem">
+    <Setter Property="Margin" Value="0,22,0,0" />
+  </Style>
   <Style Selector="local|ModalPanel /template/ ContentControl#EmblemIcon">
     <Setter Property="Margin" Value="10,0" />
+    <Setter Property="ContentTemplate">
+      <DataTemplate x:DataType="local:IconMoniker">
+        <local:IconVisual Moniker="{Binding}" />
+      </DataTemplate>
+    </Setter>
   </Style>
   <Style Selector="local|ModalPanel /template/ ContentControl#EmblemIcon local|IconVisual">
     <Setter Property="Width" Value="30" />
@@ -1694,6 +1696,35 @@
   </Style>
   <Style Selector="local|ModalPanel.error /template/ ContentControl#EmblemIcon local|IconVisual">
     <Setter Property="Foreground" Value="{StaticResource ParchmentGameTextRedBrush}" />
+  </Style>
+  <Style Selector="local|ModalPanel.seal /template/ Grid#Emblem">
+    <Setter Property="Margin" Value="0,10,0,0" />
+  </Style>
+  <Style Selector="local|ModalPanel.seal /template/ Rectangle.emblem-rule">
+    <Setter Property="IsVisible" Value="False" />
+  </Style>
+  <Style Selector="local|ModalPanel.seal /template/ ContentControl#EmblemIcon">
+    <Setter Property="Margin" Value="0" />
+    <Setter Property="ContentTemplate">
+      <DataTemplate x:DataType="local:IconMoniker">
+        <Panel Width="66" Height="66">
+          <Panel.Effect>
+            <DropShadowEffect OffsetX="0" OffsetY="2" BlurRadius="5" Color="{x:Static local:Theme+Parchment+Seal.ShadowColor}" />
+          </Panel.Effect>
+          <Image Source="avares://Gallean.Client/Theme/Assets/ParchmentSeal.webp" RenderOptions.BitmapInterpolationMode="HighQuality" />
+          <local:BadgeIconVisual Moniker="{Binding}"
+                                 Width="36"
+                                 Height="36"
+                                 Foreground="{StaticResource ParchmentSealEngravingBrush}"
+                                 Shadow="{StaticResource ParchmentSealEngravingBevelBrush}"
+                                 EdgeLight="{StaticResource ParchmentSealEngravingShadowBrush}"
+                                 InnerShadow="{StaticResource ParchmentSealEngravingLightBrush}"
+                                 EdgeThickness="1"
+                                 HorizontalAlignment="Center"
+                                 VerticalAlignment="Center" />
+        </Panel>
+      </DataTemplate>
+    </Setter>
   </Style>
 
   <Style Selector="local|IconBadge">

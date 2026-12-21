@@ -198,6 +198,11 @@
   <SolidColorBrush x:Key="ParchmentGameTextTealBrush" Color="{x:Static local:Theme+Parchment+GameText.TealColor}" />
   <SolidColorBrush x:Key="ParchmentGameTextBlueBrush" Color="{x:Static local:Theme+Parchment+GameText.BlueColor}" />
   <SolidColorBrush x:Key="ParchmentGameTextPurpleBrush" Color="{x:Static local:Theme+Parchment+GameText.PurpleColor}" />
+  <SolidColorBrush x:Key="ParchmentSealEngravingBrush" Color="{x:Static local:Theme+Parchment+Seal.EngravingColor}" />
+  <SolidColorBrush x:Key="ParchmentSealEngravingShadowBrush" Color="{x:Static local:Theme+Parchment+Seal.EngravingShadowColor}" />
+  <SolidColorBrush x:Key="ParchmentSealEngravingLightBrush" Color="{x:Static local:Theme+Parchment+Seal.EngravingLightColor}" />
+  <SolidColorBrush x:Key="ParchmentSealEngravingBevelBrush" Color="{x:Static local:Theme+Parchment+Seal.EngravingBevelColor}" />
+  <SolidColorBrush x:Key="ParchmentSealShadowBrush" Color="{x:Static local:Theme+Parchment+Seal.ShadowColor}" />
   <SolidColorBrush x:Key="ParchmentScenarioTextCharacterBrush" Color="{x:Static local:Theme+Parchment+ScenarioText.CharacterColor}" />
   <SolidColorBrush x:Key="ParchmentScenarioTextObjectBrush" Color="{x:Static local:Theme+Parchment+ScenarioText.ObjectColor}" />
 

@@ -75,6 +75,15 @@ internal static class Theme
             public static Color ObjectColor { get; } = Color.FromRgb(25, 46, 83);
         }
 
+        public static class Seal
+        {
+            public static Color EngravingColor { get; } = Color.FromArgb(170, 28, 0, 4);
+            public static Color EngravingShadowColor { get; } = Color.FromArgb(230, 16, 0, 2);
+            public static Color EngravingLightColor { get; } = Color.FromArgb(170, 184, 70, 62);
+            public static Color EngravingBevelColor { get; } = Color.FromArgb(120, 196, 86, 76);
+            public static Color ShadowColor { get; } = Color.FromArgb(150, 40, 20, 10);
+        }
+
         private static Color LeatherShadowColor { get; } = Color.FromArgb(128, 18, 10, 6);
         private static Color EmptyFrameInnerShadowColor { get; } = Color.FromArgb(150, 190, 112, 45);
 
