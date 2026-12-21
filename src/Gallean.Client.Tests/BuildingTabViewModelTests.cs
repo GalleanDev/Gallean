@@ -260,7 +260,7 @@ public sealed class BuildingTabViewModelTests
 
         GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
-        ManagementScreenViewModel management = new(gameModel, gameViewModel, ManagementScreenType.Buildings, ScreenMusic.Keep, null, owner => new BuildingTabViewModel(gameModel, gameViewModel, owner));
+        ManagementScreenViewModel management = new(gameModel, gameViewModel, ManagementScreenType.Buildings, null, ScreenMusic.Keep, null, owner => new BuildingTabViewModel(gameModel, gameViewModel, owner));
         BuildingTabViewModel screen = Assert.IsOfType<BuildingTabViewModel>(management.Tab);
 
         Assert.That(
@@ -421,7 +421,7 @@ public sealed class BuildingTabViewModelTests
 
         GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
-        ManagementScreenViewModel management = new(gameModel, gameViewModel, ManagementScreenType.Buildings, ScreenMusic.Keep, null, owner => new BuildingTabViewModel(gameModel, gameViewModel, owner));
+        ManagementScreenViewModel management = new(gameModel, gameViewModel, ManagementScreenType.Buildings, null, ScreenMusic.Keep, null, owner => new BuildingTabViewModel(gameModel, gameViewModel, owner));
         BuildingTabViewModel screen = Assert.IsOfType<BuildingTabViewModel>(management.Tab);
 
         Assert.That(
@@ -487,7 +487,7 @@ public sealed class BuildingTabViewModelTests
 
         GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
-        ManagementScreenViewModel management = new(gameModel, gameViewModel, ManagementScreenType.Buildings, ScreenMusic.Keep, null, owner => new BuildingTabViewModel(gameModel, gameViewModel, owner));
+        ManagementScreenViewModel management = new(gameModel, gameViewModel, ManagementScreenType.Buildings, null, ScreenMusic.Keep, null, owner => new BuildingTabViewModel(gameModel, gameViewModel, owner));
         BuildingTabViewModel screen = Assert.IsOfType<BuildingTabViewModel>(management.Tab);
 
         Assert.That(
@@ -569,8 +569,8 @@ public sealed class BuildingTabViewModelTests
 
         GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
-        ManagementScreenViewModel cityManagement = new(gameModel, gameViewModel, ManagementScreenType.City, ScreenMusic.Keep, null, owner => new CityTabViewModel(gameModel, gameViewModel, owner, capital.Id));
-        ManagementScreenViewModel management = new(gameModel, gameViewModel, ManagementScreenType.Buildings, ScreenMusic.Keep, null, owner => new BuildingTabViewModel(gameModel, gameViewModel, owner));
+        ManagementScreenViewModel cityManagement = new(gameModel, gameViewModel, ManagementScreenType.City, null, ScreenMusic.Keep, null, owner => new CityTabViewModel(gameModel, gameViewModel, owner, capital.Id));
+        ManagementScreenViewModel management = new(gameModel, gameViewModel, ManagementScreenType.Buildings, null, ScreenMusic.Keep, null, owner => new BuildingTabViewModel(gameModel, gameViewModel, owner));
         CityTabViewModel city = Assert.IsOfType<CityTabViewModel>(cityManagement.Tab);
         BuildingTabViewModel screen = Assert.IsOfType<BuildingTabViewModel>(management.Tab);
 
@@ -726,7 +726,7 @@ public sealed class BuildingTabViewModelTests
 
         GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
-        ManagementScreenViewModel management = new(gameModel, gameViewModel, ManagementScreenType.Buildings, ScreenMusic.Keep, null, owner => new BuildingTabViewModel(gameModel, gameViewModel, owner));
+        ManagementScreenViewModel management = new(gameModel, gameViewModel, ManagementScreenType.Buildings, null, ScreenMusic.Keep, null, owner => new BuildingTabViewModel(gameModel, gameViewModel, owner));
         BuildingTabViewModel screen = Assert.IsOfType<BuildingTabViewModel>(management.Tab);
 
         Assert.That(

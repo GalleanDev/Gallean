@@ -880,7 +880,7 @@ internal sealed partial class WorldScreenViewModel :
 
         if (plan.GetCapital(ViewPlayerId) is { } capital)
         {
-            SetManagementScreen(ManagementScreenType.Capital, () => ManagementScreenViewModel.CreateForFortification(GameModel, Game, capital.Id));
+            SetManagementScreen(ManagementScreenType.Capital, _ => ManagementScreenViewModel.CreateForFortification(GameModel, Game, capital.Id));
         }
     }
 
@@ -901,11 +901,11 @@ internal sealed partial class WorldScreenViewModel :
         Game.OpenScreen(ManagementScreenViewModel.CreateForFortification(GameModel, Game, fortification.Id));
     }
 
-    private void SetManagementScreen(ManagementScreenType type, Func<ManagementScreenViewModel> createFunc)
+    private void SetManagementScreen(ManagementScreenType type, Func<WorldFortificationId?, ManagementScreenViewModel> createFunc)
     {
         if (Game.TopScreen is not ManagementScreenViewModel management)
         {
-            Game.OpenScreen(createFunc());
+            Game.OpenScreen(createFunc(null));
         }
         else if (management.Type == type)
         {
@@ -913,7 +913,7 @@ internal sealed partial class WorldScreenViewModel :
         }
         else
         {
-            Game.ReplaceScreen(management, createFunc());
+            Game.ReplaceScreen(management, createFunc(management.FortificationId));
         }
     }
 
@@ -921,7 +921,7 @@ internal sealed partial class WorldScreenViewModel :
     private void OpenSpellbook()
     {
         SelectActionInternal(null);
-        SetManagementScreen(ManagementScreenType.Spellbook, () => ManagementScreenViewModel.CreateForSpellbook(GameModel, Game));
+        SetManagementScreen(ManagementScreenType.Spellbook, fortificationId => ManagementScreenViewModel.CreateForSpellbook(GameModel, Game, fortificationId));
     }
 
     private bool CanOpenSpellbook()
@@ -951,7 +951,7 @@ internal sealed partial class WorldScreenViewModel :
     {
         IsQuestHighlighted = false;
         SelectActionInternal(null);
-        SetManagementScreen(ManagementScreenType.Quest, () => ManagementScreenViewModel.CreateForQuest(GameModel, Game));
+        SetManagementScreen(ManagementScreenType.Quest, fortificationId => ManagementScreenViewModel.CreateForQuest(GameModel, Game, fortificationId));
     }
 
     [RelayCommand(CanExecute = nameof(CanOpenCapital))]
@@ -961,14 +961,14 @@ internal sealed partial class WorldScreenViewModel :
 
         if (plan.GetCapital(ViewPlayerId) is { } capital)
         {
-            SetManagementScreen(ManagementScreenType.Buildings, () => ManagementScreenViewModel.CreateForBuildings(GameModel, Game, capital.Id));
+            SetManagementScreen(ManagementScreenType.Buildings, fortificationId => ManagementScreenViewModel.CreateForBuildings(GameModel, Game, capital.Id, fortificationId));
         }
     }
 
     [RelayCommand(CanExecute = nameof(CanOpenCapital))]
     private void OpenDiplomacy()
     {
-        SetManagementScreen(ManagementScreenType.Diplomacy, () => ManagementScreenViewModel.CreateForDiplomacy(GameModel, Game));
+        SetManagementScreen(ManagementScreenType.Diplomacy, fortificationId => ManagementScreenViewModel.CreateForDiplomacy(GameModel, Game, fortificationId));
     }
 
     [RelayCommand(CanExecute = nameof(CanOpenStack))]
@@ -979,7 +979,7 @@ internal sealed partial class WorldScreenViewModel :
         if (stack is not null)
         {
             SelectActionInternal(null);
-            SetManagementScreen(ManagementScreenType.Stack, () => ManagementScreenViewModel.CreateForStack(GameModel, Game, stack.Id));
+            SetManagementScreen(ManagementScreenType.Stack, _ => ManagementScreenViewModel.CreateForStack(GameModel, Game, stack.Id));
         }
     }
 
@@ -995,13 +995,29 @@ internal sealed partial class WorldScreenViewModel :
 
     private WorldStack? ResolveStackToOpen()
     {
-        if (Game.TopScreen is ManagementScreenViewModel { Tab: CityTabViewModel city })
+        if (Game.TopScreen is ManagementScreenViewModel { FortificationId: { } fortificationId })
         {
-            return city.ResolveVisitingStack();
+            return ResolveVisitingStack(fortificationId);
         }
         else
         {
             return ResolveSelectedStack();
+        }
+    }
+
+    private WorldStack? ResolveVisitingStack(WorldFortificationId fortificationId)
+    {
+        WorldFortification fortification = WorldState.Fortifications[fortificationId];
+        WorldPlan plan = WorldPlan.For(WorldState);
+        WorldStack? stack = plan.GetStackAt(fortification.Entrance);
+
+        if (stack is not null && stack.OwnerId == ViewPlayerId)
+        {
+            return stack;
+        }
+        else
+        {
+            return null;
         }
     }
 

@@ -3453,6 +3453,92 @@ public sealed class WorldScreenViewModelTests
     }
 
     [Test]
+    public async Task OpenStackAfterCapitalTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(8, 8);
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Human, map);
+
+        UnitDefinition leader = TestHelpers.SimpleLeaderDefinition(
+            TestHelpers.SimpleUnitDefinition("Leader", maxHitpoints: 100, initiative: 50, damage: 10),
+            movementPoints: 6, leadership: 6);
+        IGameDefinitionProvider stackDefinitions = new TestGameDefinitionProviderBuilder()
+            .AddUnit(leader)
+            .Build();
+
+        WorldCapital capital = TestHelpers.SimpleCapital(
+            new WorldFortificationId("Capital1"),
+            player.Id,
+            new WorldPosition(4, 4),
+            UnitGrid<WorldUnit>.Empty);
+
+        WorldStack visitingStack = TestHelpers.SimpleStack(
+            new WorldStackId("Visiting"),
+            player.Id,
+            new WorldPosition(4, 4),
+            TestHelpers.StackUnitGrid(
+                stackDefinitions,
+                [(new WorldUnit(new WorldUnitId("visiting"), leader.Id, 100, 0, 1, [], new LiteralUnitName("Ardobert"), false), GridPosition.FrontBottom)]),
+            movementPoints: 6);
+
+        WorldStack fieldStack = TestHelpers.SimpleStack(
+            new WorldStackId("Field"),
+            player.Id,
+            new WorldPosition(7, 7),
+            TestHelpers.StackUnitGrid(
+                stackDefinitions,
+                [(new WorldUnit(new WorldUnitId("field"), leader.Id, 100, 0, 1, [], new LiteralUnitName("Hubert"), false), GridPosition.FrontBottom)]),
+            movementPoints: 6);
+
+        (GameSession session, _) = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(leader)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithCapital(capital)
+            .WithStack(visitingStack)
+            .WithStack(fieldStack)
+            .WithSubrace(TestHelpers.NeutralSubrace)
+            .BuildSession();
+
+        session.World.DispatchCommand(new WorldStartGameCommand());
+
+        GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
+        GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
+        WorldScreenViewModel world = new(gameModel, gameViewModel, new RandomProvider(0));
+        gameViewModel.ShowScreen(world);
+        world.CompleteGameStart();
+        gameViewModel.DevTools.IsFogEnabled = false;
+
+        world.SelectStackItemCommand.Execute(fieldStack.Id);
+        world.OpenCapitalCommand.Execute(null);
+        world.OpenBuildingsCommand.Execute(null);
+        world.OpenStackCommand.Execute(null);
+
+        ManagementScreenViewModel screen = Assert.IsOfType<ManagementScreenViewModel>(gameViewModel.TopScreen);
+        MapStackTabViewModel tab = Assert.IsOfType<MapStackTabViewModel>(screen.Tab);
+
+        Assert.That(tab.StackGridTitle, Is.EqualTo("Ardobert's party"));
+
+        world.OpenCapitalCommand.Execute(null);
+        world.OpenSpellbookCommand.Execute(null);
+        world.OpenStackCommand.Execute(null);
+
+        screen = Assert.IsOfType<ManagementScreenViewModel>(gameViewModel.TopScreen);
+        tab = Assert.IsOfType<MapStackTabViewModel>(screen.Tab);
+
+        Assert.That(tab.StackGridTitle, Is.EqualTo("Ardobert's party"));
+
+        world.OpenStackCommand.Execute(null);
+        world.OpenStackCommand.Execute(null);
+
+        screen = Assert.IsOfType<ManagementScreenViewModel>(gameViewModel.TopScreen);
+        tab = Assert.IsOfType<MapStackTabViewModel>(screen.Tab);
+
+        Assert.That(tab.StackGridTitle, Is.EqualTo("Hubert's party"));
+    }
+
+    [Test]
     public void OpenQuestTest()
     {
         WorldMap map = TestHelpers.SimpleMap(2, 1);

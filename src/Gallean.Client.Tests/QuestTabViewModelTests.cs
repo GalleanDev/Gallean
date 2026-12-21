@@ -106,7 +106,7 @@ public sealed class QuestTabViewModelTests
 
         GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
-        ManagementScreenViewModel screen = ManagementScreenViewModel.CreateForQuest(gameModel, gameViewModel);
+        ManagementScreenViewModel screen = ManagementScreenViewModel.CreateForQuest(gameModel, gameViewModel, null);
         QuestTabViewModel quest = Assert.IsOfType<QuestTabViewModel>(screen.Tab);
 
         Assert.That(quest.TabHeader, Is.EqualTo("Quest"));
@@ -155,7 +155,7 @@ public sealed class QuestTabViewModelTests
 
         GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
-        ManagementScreenViewModel screen = ManagementScreenViewModel.CreateForQuest(gameModel, gameViewModel);
+        ManagementScreenViewModel screen = ManagementScreenViewModel.CreateForQuest(gameModel, gameViewModel, null);
         QuestTabViewModel quest = Assert.IsOfType<QuestTabViewModel>(screen.Tab);
 
         Assert.That(quest.Objective, Is.Null);

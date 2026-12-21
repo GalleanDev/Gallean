@@ -12,12 +12,14 @@ internal sealed partial class ManagementScreenViewModel : AbstractGameScreenView
         GameModel gameModel,
         GameViewModel gameViewModel,
         ManagementScreenType type,
+        WorldFortificationId? fortificationId,
         ScreenMusic music,
         AssetSoundKey? openSound,
         Func<ManagementScreenViewModel, ManagementTabViewModel> createTab)
         : base(gameModel, gameViewModel)
     {
         Type = type;
+        FortificationId = fortificationId;
         Music = music;
         OpenSound = openSound;
         Tab = createTab(this);
@@ -25,6 +27,7 @@ internal sealed partial class ManagementScreenViewModel : AbstractGameScreenView
     }
 
     public ManagementScreenType Type { get; }
+    public WorldFortificationId? FortificationId { get; }
     public ManagementTabViewModel Tab { get; }
 
     public override bool BlurBackdrop => true;
@@ -57,6 +60,7 @@ internal sealed partial class ManagementScreenViewModel : AbstractGameScreenView
             gameModel,
             gameViewModel,
             type,
+            fortificationId,
             music,
             openSound,
             screen => new CityTabViewModel(gameModel, gameViewModel, screen, fortificationId));
@@ -64,10 +68,26 @@ internal sealed partial class ManagementScreenViewModel : AbstractGameScreenView
 
     public static ManagementScreenViewModel CreateForStack(GameModel gameModel, GameViewModel gameViewModel, WorldStackId stackId)
     {
+        WorldState world = gameModel.Snapshot.WorldState;
+        WorldPlan plan = WorldPlan.For(world);
+        WorldStack stack = world.Stacks[stackId];
+        WorldFortification? fortification = plan.GetFortificationAt(stack.Position);
+        WorldFortificationId? fortificationId;
+
+        if (fortification is not null && fortification.Owner == stack.OwnerId)
+        {
+            fortificationId = fortification.Id;
+        }
+        else
+        {
+            fortificationId = null;
+        }
+
         return new ManagementScreenViewModel(
             gameModel,
             gameViewModel,
             ManagementScreenType.Stack,
+            fortificationId,
             ScreenMusic.Keep,
             null,
             screen => new MapStackTabViewModel(gameModel, gameViewModel, screen, stackId));
@@ -81,7 +101,7 @@ internal sealed partial class ManagementScreenViewModel : AbstractGameScreenView
     {
         WorldSite site = gameModel.Snapshot.WorldState.Sites[siteId];
 
-        return new ManagementScreenViewModel(gameModel, gameViewModel, ManagementScreenType.Site, ScreenMusic.Keep, null, screen => site switch
+        return new ManagementScreenViewModel(gameModel, gameViewModel, ManagementScreenType.Site, null, ScreenMusic.Keep, null, screen => site switch
         {
             WorldMerchantSite => new MerchantTabViewModel(gameModel, gameViewModel, screen, siteId, stackId),
             WorldMageSite => new MageTabViewModel(gameModel, gameViewModel, screen, siteId, stackId),
@@ -101,50 +121,59 @@ internal sealed partial class ManagementScreenViewModel : AbstractGameScreenView
             gameModel,
             gameViewModel,
             ManagementScreenType.Exchange,
+            null,
             ScreenMusic.Keep,
             null,
             screen => new ExchangeTabViewModel(gameModel, gameViewModel, screen, stackId, otherStackId));
     }
 
-    public static ManagementScreenViewModel CreateForSpellbook(GameModel gameModel, GameViewModel gameViewModel)
+    public static ManagementScreenViewModel CreateForSpellbook(GameModel gameModel, GameViewModel gameViewModel, WorldFortificationId? fortificationId)
     {
         return new ManagementScreenViewModel(
             gameModel,
             gameViewModel,
             ManagementScreenType.Spellbook,
+            fortificationId,
             ScreenMusic.Keep,
             new AssetSoundKey.BookOpen { ModId = gameModel.ModId },
             screen => new SpellbookTabViewModel(gameModel, gameViewModel, screen));
     }
 
-    public static ManagementScreenViewModel CreateForQuest(GameModel gameModel, GameViewModel gameViewModel)
+    public static ManagementScreenViewModel CreateForQuest(GameModel gameModel, GameViewModel gameViewModel, WorldFortificationId? fortificationId)
     {
         return new ManagementScreenViewModel(
             gameModel,
             gameViewModel,
             ManagementScreenType.Quest,
+            fortificationId,
             ScreenMusic.Keep,
             new AssetSoundKey.BookOpen { ModId = gameModel.ModId },
             screen => new QuestTabViewModel(gameModel, gameViewModel, screen));
     }
 
-    public static ManagementScreenViewModel CreateForBuildings(GameModel gameModel, GameViewModel gameViewModel, WorldFortificationId capitalId)
+    public static ManagementScreenViewModel CreateForBuildings(
+        GameModel gameModel,
+        GameViewModel gameViewModel,
+        WorldFortificationId capitalId,
+        WorldFortificationId? fortificationId)
     {
         return new ManagementScreenViewModel(
             gameModel,
             gameViewModel,
             ManagementScreenType.Buildings,
+            fortificationId,
             ResolveFortificationMusic(gameModel, capitalId),
             null,
             screen => new BuildingTabViewModel(gameModel, gameViewModel, screen));
     }
 
-    public static ManagementScreenViewModel CreateForDiplomacy(GameModel gameModel, GameViewModel gameViewModel)
+    public static ManagementScreenViewModel CreateForDiplomacy(GameModel gameModel, GameViewModel gameViewModel, WorldFortificationId? fortificationId)
     {
         return new ManagementScreenViewModel(
             gameModel,
             gameViewModel,
             ManagementScreenType.Diplomacy,
+            fortificationId,
             ScreenMusic.Keep,
             null,
             screen => new DiplomacyTabViewModel(gameModel, gameViewModel, screen));

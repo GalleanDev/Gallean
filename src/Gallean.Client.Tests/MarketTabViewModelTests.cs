@@ -116,7 +116,7 @@ public sealed class MarketTabViewModelTests
     {
         GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
-        ManagementScreenViewModel management = new(gameModel, gameViewModel, ManagementScreenType.Site, ScreenMusic.Keep, null, owner => new MarketTabViewModel(gameModel, gameViewModel, owner, siteId, stackId));
+        ManagementScreenViewModel management = new(gameModel, gameViewModel, ManagementScreenType.Site, null, ScreenMusic.Keep, null, owner => new MarketTabViewModel(gameModel, gameViewModel, owner, siteId, stackId));
 
         return Assert.IsOfType<MarketTabViewModel>(management.Tab);
     }

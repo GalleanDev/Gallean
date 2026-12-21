@@ -445,7 +445,7 @@ public sealed class ManagementScreenViewModelTests
 
         GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
-        ManagementScreenViewModel screen = ManagementScreenViewModel.CreateForSpellbook(gameModel, gameViewModel);
+        ManagementScreenViewModel screen = ManagementScreenViewModel.CreateForSpellbook(gameModel, gameViewModel, null);
 
         Assert.That(FormatTab(screen.Tab), Is.EqualTo("SpellbookTabViewModel | Spellbook"));
     }
@@ -495,7 +495,7 @@ public sealed class ManagementScreenViewModelTests
 
         GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
-        ManagementScreenViewModel screen = ManagementScreenViewModel.CreateForDiplomacy(gameModel, gameViewModel);
+        ManagementScreenViewModel screen = ManagementScreenViewModel.CreateForDiplomacy(gameModel, gameViewModel, null);
 
         Assert.That(FormatTab(screen.Tab), Is.EqualTo("DiplomacyTabViewModel | Diplomacy"));
     }
@@ -556,7 +556,7 @@ public sealed class ManagementScreenViewModelTests
 
         GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
-        ManagementScreenViewModel screen = ManagementScreenViewModel.CreateForSpellbook(gameModel, gameViewModel);
+        ManagementScreenViewModel screen = ManagementScreenViewModel.CreateForSpellbook(gameModel, gameViewModel, null);
 
         Assert.That(FormatResources(screen.PlayerResources), Is.EqualTo([
             "Gold | 350",
@@ -816,7 +816,7 @@ public sealed class ManagementScreenViewModelTests
 
         GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
-        ManagementScreenViewModel screen = ManagementScreenViewModel.CreateForBuildings(gameModel, gameViewModel, capital.Id);
+        ManagementScreenViewModel screen = ManagementScreenViewModel.CreateForBuildings(gameModel, gameViewModel, capital.Id, null);
 
         Assert.That(FormatResources(screen.PlayerResources), Is.EqualTo([
             "Gold | 250",

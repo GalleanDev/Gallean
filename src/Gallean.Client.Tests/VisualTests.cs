@@ -5194,6 +5194,7 @@ public sealed class VisualTests
             gameModel,
             gameViewModel,
             ManagementScreenType.City,
+            null,
             ScreenMusic.Keep,
             null,
             screen => new CityTabViewModel(gameModel, gameViewModel, screen, new WorldFortificationId("S107FT0000")));
@@ -5235,6 +5236,7 @@ public sealed class VisualTests
             gameModel,
             gameViewModel,
             ManagementScreenType.Capital,
+            null,
             ScreenMusic.Keep,
             null,
             screen => new CityTabViewModel(gameModel, gameViewModel, screen, capital.Id));
@@ -5488,7 +5490,7 @@ public sealed class VisualTests
 
         await WaitForWorldAsync(window);
 
-        gameViewModel.OpenScreen(new ManagementScreenViewModel(gameModel, gameViewModel, ManagementScreenType.Buildings, ScreenMusic.Keep, null, screen => new BuildingTabViewModel(gameModel, gameViewModel, screen)));
+        gameViewModel.OpenScreen(new ManagementScreenViewModel(gameModel, gameViewModel, ManagementScreenType.Buildings, null, ScreenMusic.Keep, null, screen => new BuildingTabViewModel(gameModel, gameViewModel, screen)));
 
         await CaptureAsync(window);
     }
@@ -5553,7 +5555,7 @@ public sealed class VisualTests
 
         await WaitForWorldAsync(window);
 
-        gameViewModel.OpenScreen(new ManagementScreenViewModel(gameModel, gameViewModel, ManagementScreenType.Buildings, ScreenMusic.Keep, null, screen => new BuildingTabViewModel(gameModel, gameViewModel, screen)));
+        gameViewModel.OpenScreen(new ManagementScreenViewModel(gameModel, gameViewModel, ManagementScreenType.Buildings, null, ScreenMusic.Keep, null, screen => new BuildingTabViewModel(gameModel, gameViewModel, screen)));
 
         await CaptureAsync(window);
     }
@@ -5621,7 +5623,7 @@ public sealed class VisualTests
 
         await WaitForWorldAsync(window);
 
-        ManagementScreenViewModel management = new(gameModel, gameViewModel, ManagementScreenType.Buildings, ScreenMusic.Keep, null, screen => new BuildingTabViewModel(gameModel, gameViewModel, screen));
+        ManagementScreenViewModel management = new(gameModel, gameViewModel, ManagementScreenType.Buildings, null, ScreenMusic.Keep, null, screen => new BuildingTabViewModel(gameModel, gameViewModel, screen));
         gameViewModel.OpenScreen(management);
 
         await SkipFramesAsync(5);

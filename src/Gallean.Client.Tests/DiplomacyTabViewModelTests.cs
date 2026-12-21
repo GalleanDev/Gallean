@@ -147,7 +147,7 @@ public sealed class DiplomacyTabViewModelTests
 
         GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
-        ManagementScreenViewModel management = new(gameModel, gameViewModel, ManagementScreenType.Diplomacy, ScreenMusic.Keep, null, owner => new DiplomacyTabViewModel(gameModel, gameViewModel, owner));
+        ManagementScreenViewModel management = new(gameModel, gameViewModel, ManagementScreenType.Diplomacy, null, ScreenMusic.Keep, null, owner => new DiplomacyTabViewModel(gameModel, gameViewModel, owner));
         DiplomacyTabViewModel diplomacy = Assert.IsOfType<DiplomacyTabViewModel>(management.Tab);
 
         Assert.That(diplomacy.TabHeader, Is.EqualTo("Diplomacy"));
@@ -204,7 +204,7 @@ public sealed class DiplomacyTabViewModelTests
 
         GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
-        ManagementScreenViewModel management = new(gameModel, gameViewModel, ManagementScreenType.Diplomacy, ScreenMusic.Keep, null, owner => new DiplomacyTabViewModel(gameModel, gameViewModel, owner));
+        ManagementScreenViewModel management = new(gameModel, gameViewModel, ManagementScreenType.Diplomacy, null, ScreenMusic.Keep, null, owner => new DiplomacyTabViewModel(gameModel, gameViewModel, owner));
         DiplomacyTabViewModel diplomacy = Assert.IsOfType<DiplomacyTabViewModel>(management.Tab);
 
         diplomacy.SelectAction(diplomacy.Actions[1]);
@@ -303,7 +303,7 @@ public sealed class DiplomacyTabViewModelTests
 
         GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
-        ManagementScreenViewModel management = new(gameModel, gameViewModel, ManagementScreenType.Diplomacy, ScreenMusic.Keep, null, owner => new DiplomacyTabViewModel(gameModel, gameViewModel, owner));
+        ManagementScreenViewModel management = new(gameModel, gameViewModel, ManagementScreenType.Diplomacy, null, ScreenMusic.Keep, null, owner => new DiplomacyTabViewModel(gameModel, gameViewModel, owner));
         DiplomacyTabViewModel diplomacy = Assert.IsOfType<DiplomacyTabViewModel>(management.Tab);
 
         diplomacy.SelectAction(diplomacy.Actions[0]);
@@ -378,7 +378,7 @@ public sealed class DiplomacyTabViewModelTests
 
         GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
-        ManagementScreenViewModel management = new(gameModel, gameViewModel, ManagementScreenType.Diplomacy, ScreenMusic.Keep, null, owner => new DiplomacyTabViewModel(gameModel, gameViewModel, owner));
+        ManagementScreenViewModel management = new(gameModel, gameViewModel, ManagementScreenType.Diplomacy, null, ScreenMusic.Keep, null, owner => new DiplomacyTabViewModel(gameModel, gameViewModel, owner));
         DiplomacyTabViewModel diplomacy = Assert.IsOfType<DiplomacyTabViewModel>(management.Tab);
 
         diplomacy.SelectAction(diplomacy.Actions[0]);
@@ -438,7 +438,7 @@ public sealed class DiplomacyTabViewModelTests
 
         GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
-        ManagementScreenViewModel management = new(gameModel, gameViewModel, ManagementScreenType.Diplomacy, ScreenMusic.Keep, null, owner => new DiplomacyTabViewModel(gameModel, gameViewModel, owner));
+        ManagementScreenViewModel management = new(gameModel, gameViewModel, ManagementScreenType.Diplomacy, null, ScreenMusic.Keep, null, owner => new DiplomacyTabViewModel(gameModel, gameViewModel, owner));
         DiplomacyTabViewModel diplomacy = Assert.IsOfType<DiplomacyTabViewModel>(management.Tab);
 
         Assert.That(FormatPlayers(diplomacy.Players), Is.EqualTo([
