@@ -145,6 +145,7 @@
   <SolidColorBrush x:Key="ArtworkFeatherBrush" Color="{x:Static local:Theme+Artwork.FeatherColor}" />
   <SolidColorBrush x:Key="ArtworkFeatherFadeBrush" Color="{x:Static local:Theme+Artwork.FeatherFadeColor}" />
   <SolidColorBrush x:Key="ArtworkPortraitShadowBrush" Color="{x:Static local:Theme+Artwork.PortraitShadowColor}" />
+  <SolidColorBrush x:Key="SiteImageOverlayBrush" Color="{x:Static local:Theme+SiteImage.OverlayColor}" />
 
 
   <SolidColorBrush x:Key="BadgeOuterShadowBrush" Color="{x:Static local:Theme+Badge.OuterShadowColor}" />

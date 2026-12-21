@@ -315,6 +315,11 @@ internal static class Theme
         public static Color PortraitShadowColor { get; } = Color.FromArgb(140, 8, 7, 10);
     }
 
+    public static class SiteImage
+    {
+        public static Color OverlayColor { get; } = Color.FromArgb(140, 8, 7, 10);
+    }
+
     public static class Badge
     {
         public static Color OuterShadowColor { get; } = Color.FromArgb(200, 0, 0, 0);
@@ -484,8 +489,8 @@ internal static class Theme
         public static Color BackgroundDarkColor { get; } = Color.FromArgb(235, 9, 8, 8);
         public static Color HoverBackgroundColor { get; } = Color.FromArgb(235, 48, 43, 38);
         public static Color HoverBackgroundDarkColor { get; } = Color.FromArgb(235, 20, 18, 17);
-        public static Color SelectedFaceTopColor { get; } = Color.FromRgb(98, 89, 78);
-        public static Color SelectedFaceBottomColor { get; } = Color.FromRgb(58, 52, 45);
+        public static Color SelectedFaceTopColor { get; } = Color.FromRgb(60, 54, 47);
+        public static Color SelectedFaceBottomColor { get; } = Color.FromRgb(38, 34, 30);
         public static Color SelectedBorderLightColor { get; } = Color.FromRgb(164, 152, 134);
         public static Color SelectedBorderDarkColor { get; } = Color.FromRgb(30, 26, 23);
     }

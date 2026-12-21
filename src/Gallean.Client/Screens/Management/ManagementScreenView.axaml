@@ -13,6 +13,7 @@
         <Grid RowDefinitions="Auto,*">
           <Panel Grid.Row="1" Classes="cached" ClipToBounds="True">
             <local:SpriteVisual Classes="site-image" SpriteKey="{Binding Tab.SiteImageKey}" />
+            <Border Classes="site-image-overlay" IsVisible="{Binding Tab.SiteImageKey, Converter={x:Static ObjectConverters.IsNotNull}}" />
           </Panel>
 
           <ContentControl Grid.Row="1" Content="{Binding Tab}" />
@@ -133,6 +134,10 @@
       <Setter Property="Stretch" Value="UniformToFill" />
       <Setter Property="IsHitTestVisible" Value="False" />
       <Setter Property="Effect" Value="blur(50)" />
+    </Style>
+    <Style Selector="Border.site-image-overlay">
+      <Setter Property="Background" Value="{StaticResource SiteImageOverlayBrush}" />
+      <Setter Property="IsHitTestVisible" Value="False" />
     </Style>
 
     <Style Selector="Button.hotkey">

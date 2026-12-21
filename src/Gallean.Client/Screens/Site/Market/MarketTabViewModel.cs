@@ -5,11 +5,10 @@ using Gallean.Engine;
 namespace Gallean.Client;
 
 internal sealed partial class MarketTabViewModel
-    : ManagementTabViewModel, IUnitGridSelectionProvider, IDragDropProvider, IDragDropHost
+    : ManagementTabViewModel
 {
     private readonly WorldSiteId siteId;
     private readonly WorldStackId stackId;
-    private readonly UnitGridSelectionViewModel unitSelection;
     private MarketExchangeReference? selectedExchange;
 
     public MarketTabViewModel(GameModel gameModel, GameViewModel gameViewModel, ManagementScreenViewModel screen, WorldSiteId siteId, WorldStackId stackId)
@@ -19,10 +18,6 @@ internal sealed partial class MarketTabViewModel
         this.siteId = siteId;
         this.stackId = stackId;
 
-        unitSelection = new UnitGridSelectionViewModel(gameModel, this);
-        Stack = new SiteStackViewModel(gameModel, unitSelection);
-        DragDrop = new DragDropViewModel(gameModel, this);
-
         RefreshView();
 
         RegisterSnapshotGatedCommands(ExchangeCommand);
@@ -31,9 +26,7 @@ internal sealed partial class MarketTabViewModel
     public ManagementScreenViewModel Screen { get; }
     public override string TabHeader => Tr("Resource market");
     public override ResourceSetProjection ResourceProjection => ResourceSetProjection.All;
-
-    public SiteStackViewModel Stack { get; }
-    public DragDropViewModel DragDrop { get; }
+    public override AssetSpriteKey.SiteImage SiteImageKey => new(AssetAnimationKey.SiteType.Merchant) { ModId = GameModel.ModId };
 
     public string OfferHint => Tr("Select an exchange to trade resources.");
 
@@ -71,47 +64,6 @@ internal sealed partial class MarketTabViewModel
 
         Count = 1;
 
-        RefreshView();
-    }
-
-    async Task<bool> IUnitGridSelectionProvider.MoveUnitAsync(UnitGridSlotReference source, UnitGridSlotReference target)
-    {
-        if (!WorldState.Stacks.TryGetValue(stackId, out WorldStack? stack))
-        {
-            return false;
-        }
-
-        WorldUnit? unit = stack.Units[source.Position];
-
-        if (unit is null)
-        {
-            return false;
-        }
-
-        return await TryDispatchWorldActionAsync(
-            new WorldRepositionUnitCommand(new WorldUnitGroup.Stack(stackId), unit.Id, target.Position));
-    }
-
-    void IUnitGridSelectionProvider.OnUnitSelectionChanged()
-    {
-        RefreshView();
-    }
-
-    void IUnitGridSelectionProvider.OnUnitMoved()
-    {
-        RefreshView();
-    }
-
-    async Task IDragDropProvider.DropAsync(IDragSourceReference source, IDragTargetReference target)
-    {
-        if (source is UnitGridSlotReference sourceSlot && target is UnitGridSlotReference targetSlot)
-        {
-            await unitSelection.DropUnitAsync(sourceSlot, targetSlot);
-        }
-    }
-
-    void IDragDropProvider.OnDragChanged()
-    {
         RefreshView();
     }
 
@@ -195,57 +147,11 @@ internal sealed partial class MarketTabViewModel
 
         SiteTitle = GameModel.Texts.GetScenarioText(site.TitleTextId);
         SiteGreeting = GameModel.Texts.GetScenarioText(site.GreetingTextId);
-        Stack.Update(stack, ResolveStackInfo(), showsPurchaseHints: false, BuildUnitHighlight(stack));
 
         Exchanges = BuildExchanges(site, info);
         Offer = BuildOffer();
 
         ExchangeCommand.NotifyCanExecuteChanged();
-    }
-
-    private IReadOnlySet<GridPosition> BuildUnitHighlight(WorldStack stack)
-    {
-        HashSet<GridPosition> positions = [];
-
-        if (DragDrop.Dragged is not UnitGridSlotReference source)
-        {
-            return positions;
-        }
-
-        WorldUnit? unit = stack.Units[source.Position];
-
-        if (unit is null)
-        {
-            return positions;
-        }
-
-        foreach (GridPosition position in GridPosition.All)
-        {
-            WorldRepositionUnitCommand command = new(new WorldUnitGroup.Stack(stack.Id), unit.Id, position);
-            WorldCommandResult commandResult = GameModel.World.DryRunCommand(command);
-
-            if (position != source.Position && !commandResult.Failed)
-            {
-                positions.Add(position);
-            }
-        }
-
-        return positions;
-    }
-
-    private WorldGetStackInfoCommand.Result ResolveStackInfo()
-    {
-        ICommandResult<WorldCommandError, WorldEvent, WorldGetStackInfoCommand.Result> commandResult =
-            GameModel.World.DryRunCommand(new WorldGetStackInfoCommand(stackId));
-
-        if (commandResult.Failed)
-        {
-            return new WorldGetStackInfoCommand.Result([], OccupiedLeadership: 0, TotalLeadership: 0);
-        }
-        else
-        {
-            return commandResult.Data;
-        }
     }
 
     private WorldGetMarketInfoCommand.Result ResolveMarketInfo(int count)
