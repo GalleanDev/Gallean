@@ -53,7 +53,7 @@
                       </StackPanel>
                       <TextBlock Grid.Column="1" Classes="income-cell body" Text="{Binding CapitalIncomeText}" Foreground="{StaticResource ParchmentMutedInkBrush}" />
                       <TextBlock Grid.Column="2" Classes="income-cell body" Text="{Binding ResourceNodesIncomeText}" Foreground="{StaticResource ParchmentMutedInkBrush}" />
-                      <TextBlock Grid.Column="3" Classes="income-cell body" Text="{Binding IncomeText}" />
+                      <TextBlock Grid.Column="3" Classes="income-cell total body" Text="{Binding IncomeText}" />
                     </Grid>
                   </DataTemplate>
                 </ItemsControl.ItemTemplate>

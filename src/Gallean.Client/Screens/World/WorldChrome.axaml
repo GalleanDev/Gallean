@@ -19,6 +19,9 @@
     <Setter Property="VerticalAlignment" Value="Center" />
     <Setter Property="TextAlignment" Value="Right" />
   </Style>
+  <Style Selector="TextBlock.income-cell.total">
+    <Setter Property="FontWeight" Value="Bold" />
+  </Style>
   <Style Selector="TextBlock.terrain-cell">
     <Setter Property="Foreground" Value="{StaticResource ParchmentMutedInkBrush}" />
   </Style>
