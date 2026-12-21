@@ -4228,6 +4228,22 @@ public sealed class VisualTests
         Assert.IsOfType<UnitDetailsViewModel>(details.Content);
 
         await CaptureAsync(window, "details");
+
+        DetailsView detailsView = window.GetVisualDescendants().OfType<DetailsView>().First();
+        Border modifier = detailsView.GetVisualDescendants().OfType<Border>().First(candidate => candidate.Classes.Contains("permanent-modifier"));
+        Point modifierCenter = Assert.NotNull(modifier.TranslatePoint(new Point(modifier.Bounds.Width / 2.0, modifier.Bounds.Height / 2.0), window));
+
+        window.MouseMove(modifierCenter, RawInputModifiers.RightMouseButton);
+
+        await SkipFramesAsync(5);
+
+        Assert.That(ToolTip.GetIsOpen(modifier), Is.True);
+
+        await CaptureAsync(window, "tooltip");
+
+        window.MouseUp(modifierCenter, MouseButton.Right);
+
+        Assert.That(ToolTip.GetIsOpen(modifier), Is.False);
     }
 
     [AvaloniaTest]
