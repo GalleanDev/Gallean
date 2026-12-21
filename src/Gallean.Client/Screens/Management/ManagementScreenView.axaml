@@ -5,6 +5,62 @@
              x:Name="Screen"
              x:DataType="local:ManagementScreenViewModel">
 
+  <UserControl.Resources>
+    <DataTemplate x:Key="PlateFrameTemplate" x:DataType="local:ManagementScreenViewModel">
+      <Panel>
+        <Border IsVisible="{Binding !Tab.FillsWindow}" />
+
+        <Grid RowDefinitions="Auto,*">
+          <Panel Grid.Row="1" Classes="cached" ClipToBounds="True">
+            <local:SpriteVisual Classes="site-image" SpriteKey="{Binding Tab.SiteImageKey}" />
+          </Panel>
+
+          <ContentControl Grid.Row="1" Content="{Binding Tab}" />
+
+          <Grid Grid.Row="0" Classes="cached" ZIndex="1">
+            <Border Height="67" Background="{StaticResource TabBarBackgroundGradientBrush}" />
+
+            <local:OrnamentRule Type="Scroll"
+                                Size="3"
+                                Margin="0,63,0,-20"
+                                VerticalAlignment="Top"
+                                IsHitTestVisible="False"
+                                Stroke="{StaticResource TabBarOrnamentBrush}"
+                                Line="{StaticResource TabBarRuleGradientBrush}"
+                                Pattern="{StaticResource TabBarPatternGradientBrush}">
+              <local:OrnamentRule.Effect>
+                <DropShadowEffect OffsetX="0" OffsetY="1" BlurRadius="4" Opacity="1" Color="{x:Static local:Theme+TabBar.OrnamentShadowColor}" />
+              </local:OrnamentRule.Effect>
+            </local:OrnamentRule>
+
+            <Grid ColumnDefinitions="*,Auto,*" Height="67" VerticalAlignment="Top">
+              <TextBlock Grid.Column="1" Classes="tab" Text="{Binding Tab.TabHeader}" />
+
+              <Grid Grid.Column="2" ColumnDefinitions="*,Auto" Margin="16,0,24,0">
+                <ContentControl Grid.Column="0"
+                                Content="{Binding PlayerResources}"
+                                Classes="player-resources"
+                                IsVisible="{Binding Tab.FillsWindow}"
+                                Margin="0,0,16,4"
+                                HorizontalAlignment="Right"
+                                VerticalAlignment="Center" />
+                <Button Grid.Column="1" Classes="hotkey" Margin="0,20,0,0" VerticalAlignment="Top" Command="{Binding CloseCommand}">
+                  <local:IconVisual Moniker="Close" Width="12" Height="12" Foreground="{Binding $parent[Button].Foreground}" />
+                </Button>
+              </Grid>
+            </Grid>
+          </Grid>
+        </Grid>
+
+        <local:TextureFrameVisual Classes="iron-frame" IsVisible="{Binding !Tab.FillsWindow}" />
+      </Panel>
+    </DataTemplate>
+
+    <DataTemplate x:Key="OwnFrameTemplate" x:DataType="local:ManagementScreenViewModel">
+      <ContentControl Content="{Binding Tab}" ClipToBounds="False" />
+    </DataTemplate>
+  </UserControl.Resources>
+
   <UserControl.Styles>
     <Style Selector="Border.backdrop">
       <Setter Property="Background" Value="{StaticResource ModalBackdropBrush}" />
@@ -26,14 +82,22 @@
       <Setter Property="MaxHeight" Value="Infinity" />
       <Setter Property="Margin" Value="0" />
     </Style>
-    <Style Selector="Border.backdrop > Grid > Panel > Border">
+
+    <Style Selector="ContentControl.frame">
+      <Setter Property="ClipToBounds" Value="False" />
+      <Setter Property="ContentTemplate" Value="{StaticResource PlateFrameTemplate}" />
+    </Style>
+    <Style Selector="ContentControl.frame.own-frame">
+      <Setter Property="ContentTemplate" Value="{StaticResource OwnFrameTemplate}" />
+    </Style>
+    <Style Selector="ContentControl.frame > Panel > Border">
       <Setter Property="Margin" Value="19" />
       <Setter Property="Background" Value="{StaticResource PanelBodyGradientBrush}" />
     </Style>
-    <Style Selector="Border.backdrop > Grid > Panel > Grid">
+    <Style Selector="ContentControl.frame > Panel > Grid">
       <Setter Property="Margin" Value="20" />
     </Style>
-    <Style Selector="Border.backdrop.fills-window > Grid > Panel > Grid">
+    <Style Selector="Border.backdrop.fills-window ContentControl.frame > Panel > Grid">
       <Setter Property="Margin" Value="0" />
     </Style>
 
@@ -119,53 +183,10 @@
           </ContentControl.DataTemplates>
         </ContentControl>
 
-        <Panel Grid.Column="1">
-          <Border IsVisible="{Binding !Tab.FillsWindow}" />
-
-          <Grid RowDefinitions="Auto,*">
-            <Panel Grid.Row="1" Classes="cached" ClipToBounds="True">
-              <local:SpriteVisual Classes="site-image" SpriteKey="{Binding Tab.SiteImageKey}" />
-            </Panel>
-
-            <ContentControl Grid.Row="1" Content="{Binding Tab}" />
-
-            <Grid Grid.Row="0" Classes="cached" ZIndex="1">
-              <Border Height="67" Background="{StaticResource TabBarBackgroundGradientBrush}" />
-
-              <local:OrnamentRule Type="Scroll"
-                                  Size="3"
-                                  Margin="0,63,0,-20"
-                                  VerticalAlignment="Top"
-                                  IsHitTestVisible="False"
-                                  Stroke="{StaticResource TabBarOrnamentBrush}"
-                                  Line="{StaticResource TabBarRuleGradientBrush}"
-                                  Pattern="{StaticResource TabBarPatternGradientBrush}">
-                <local:OrnamentRule.Effect>
-                  <DropShadowEffect OffsetX="0" OffsetY="1" BlurRadius="4" Opacity="1" Color="{x:Static local:Theme+TabBar.OrnamentShadowColor}" />
-                </local:OrnamentRule.Effect>
-              </local:OrnamentRule>
-
-              <Grid ColumnDefinitions="*,Auto,*" Height="67" VerticalAlignment="Top">
-                <TextBlock Grid.Column="1" Classes="tab" Text="{Binding Tab.TabHeader}" />
-
-                <Grid Grid.Column="2" ColumnDefinitions="*,Auto" Margin="16,0,24,0">
-                  <ContentControl Grid.Column="0"
-                                  Content="{Binding PlayerResources}"
-                                  Classes="player-resources"
-                                  IsVisible="{Binding Tab.FillsWindow}"
-                                  Margin="0,0,16,4"
-                                  HorizontalAlignment="Right"
-                                  VerticalAlignment="Center" />
-                  <Button Grid.Column="1" Classes="hotkey" Margin="0,20,0,0" VerticalAlignment="Top" Command="{Binding CloseCommand}">
-                    <local:IconVisual Moniker="Close" Width="12" Height="12" Foreground="{Binding $parent[Button].Foreground}" />
-                  </Button>
-                </Grid>
-              </Grid>
-            </Grid>
-          </Grid>
-
-          <local:TextureFrameVisual Classes="iron-frame" IsVisible="{Binding !Tab.FillsWindow}" />
-        </Panel>
+        <ContentControl Grid.Column="1"
+                        Classes="frame"
+                        Classes.own-frame="{Binding Tab.HasOwnFrame}"
+                        Content="{Binding}" />
       </Grid>
     </Border>
 

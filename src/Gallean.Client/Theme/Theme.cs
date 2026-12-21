@@ -643,7 +643,6 @@ internal static class Theme
     {
         public static Color IconLightBackgroundColor { get; } = Color.FromRgb(220, 206, 187);
         public static Color IconDarkBackgroundColor { get; } = Color.FromRgb(30, 28, 34);
-        public static Color SelectedBorderColor { get; } = Color.FromRgb(255, 246, 230);
         public static Color TileHoverColor { get; } = Color.FromArgb(28, 243, 217, 147);
         public static Color TileSelectedColor { get; } = Color.FromArgb(46, 243, 217, 147);
         public static Color LockedOverlayColor { get; } = Color.FromArgb(200, 22, 21, 26);

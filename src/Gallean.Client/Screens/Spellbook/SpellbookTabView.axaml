@@ -3,7 +3,8 @@
              xmlns:local="clr-namespace:Gallean.Client"
              x:Class="Gallean.Client.SpellbookTabView"
              x:Name="Screen"
-             x:DataType="local:SpellbookTabViewModel">
+             x:DataType="local:SpellbookTabViewModel"
+             ClipToBounds="False">
 
   <UserControl.KeyBindings>
     <KeyBinding Gesture="B" Command="{Binding Screen.CloseCommand}" />
@@ -23,6 +24,7 @@
       <Setter Property="Padding" Value="4,8,4,6" />
       <Setter Property="VerticalAlignment" Value="Stretch" />
       <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Foreground" Value="{StaticResource ParchmentInkBrush}" />
       <Setter Property="BorderThickness" Value="0" />
       <Setter Property="CornerRadius" Value="{StaticResource RadiusMd}" />
       <Setter Property="Transitions">
@@ -42,10 +44,10 @@
       </Setter>
     </Style>
     <Style Selector="Button.spell-tile:pointerover">
-      <Setter Property="Background" Value="{StaticResource SpellTileHoverBrush}" />
+      <Setter Property="Background" Value="{StaticResource ParchmentStripeBrush}" />
     </Style>
     <Style Selector="Button.spell-tile.selected">
-      <Setter Property="Background" Value="{StaticResource SpellTileSelectedBrush}" />
+      <Setter Property="Background" Value="{StaticResource ParchmentRowSelectedBrush}" />
     </Style>
 
     <Style Selector="Panel.spell-thumbnail">
@@ -68,23 +70,23 @@
     </Style>
     <Style Selector="Border.spell-border">
       <Setter Property="IsHitTestVisible" Value="False" />
-      <Setter Property="BorderBrush" Value="{StaticResource FrameBorderBrush}" />
+      <Setter Property="BorderBrush" Value="{StaticResource ParchmentRuleBrush}" />
       <Setter Property="BorderThickness" Value="1.5" />
       <Setter Property="CornerRadius" Value="{StaticResource RadiusMd}" />
     </Style>
     <Style Selector="Button.spell-tile.known Border.spell-border">
-      <Setter Property="BorderBrush" Value="{StaticResource AccentBrush}" />
+      <Setter Property="BorderBrush" Value="{StaticResource ParchmentLeatherBorderBrush}" />
       <Setter Property="BorderThickness" Value="2.5" />
     </Style>
     <Style Selector="Button.spell-tile.locked Border.spell-border">
       <Setter Property="BorderBrush" Value="{StaticResource SpellLockedInkBrush}" />
     </Style>
     <Style Selector="Button.spell-tile.selected Border.spell-border">
-      <Setter Property="BorderBrush" Value="{StaticResource SpellSelectedBorderBrush}" />
+      <Setter Property="BorderBrush" Value="{StaticResource ParchmentPrimaryStatBrush}" />
       <Setter Property="BorderThickness" Value="3" />
     </Style>
     <Style Selector="Button.spell-tile.locked TextBlock.spell-name">
-      <Setter Property="Foreground" Value="{StaticResource SecondaryTextBrush}" />
+      <Setter Property="Opacity" Value="0.7" />
     </Style>
 
     <Style Selector="local|IconVisual.spell-lock">
@@ -142,10 +144,17 @@
       </Style.Animations>
     </Style>
 
-    <Style Selector="Border.level-divider">
+    <Style Selector="Rectangle.level-rule">
       <Setter Property="Height" Value="1" />
       <Setter Property="VerticalAlignment" Value="Center" />
-      <Setter Property="Background" Value="{StaticResource DividerBrush}" />
+      <Setter Property="Fill" Value="{StaticResource ParchmentRuleGradientBrush}" />
+    </Style>
+
+    <Style Selector="Border.required-building">
+      <Setter Property="Background" Value="{StaticResource ParchmentStripeBrush}" />
+      <Setter Property="BorderBrush" Value="{StaticResource ParchmentRuleBrush}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="{StaticResource RadiusMd}" />
     </Style>
 
     <Style Selector="Border.spell-popup-icon">
@@ -208,14 +217,13 @@
             <TextBlock Grid.Row="1"
                        Classes="caption spell-name"
                        local:TextRuns.Spans="{Binding Details.Name}"
-                       Foreground="{StaticResource PrimaryTextBrush}"
                        TextAlignment="Center"
                        TextWrapping="Wrap" />
             <ContentControl Grid.Row="2"
                             Content="{Binding Status.Price}"
                             Classes="caption spell-price"
                             HorizontalAlignment="Center"
-                            Foreground="{StaticResource SecondaryTextBrush}" />
+                            Foreground="{StaticResource ParchmentMutedInkBrush}" />
           </Grid>
         </Button>
         <Popup Placement="RightEdgeAlignedTop"
@@ -282,7 +290,7 @@
       <StackPanel Spacing="6" Margin="0,0,0,14">
         <Grid ColumnDefinitions="Auto,*">
           <local:OutlinedTextBlock Grid.Column="0" Text="{Binding Title}" Classes="label" VerticalAlignment="Center" />
-          <Border Grid.Column="1" Classes="level-divider" Margin="12,0,0,0" />
+          <Rectangle Grid.Column="1" Classes="level-rule" Margin="12,0,0,0" />
         </Grid>
         <ItemsControl Classes="focus-group" ItemsSource="{Binding Spells}" ItemTemplate="{StaticResource SpellTileTemplate}">
           <ItemsControl.ItemsPanel>
@@ -295,18 +303,17 @@
     </DataTemplate>
 
     <DataTemplate x:Key="RequiredBuildingTemplate" x:DataType="local:SpellbookBuildingViewModel">
-      <Border Classes="card" Margin="0,0,0,14" Padding="16,12">
+      <Border Classes="required-building" Margin="0,0,0,14" Padding="16,12">
         <Grid ColumnDefinitions="Auto,*,Auto">
           <local:IconVisual Grid.Column="0"
                             Moniker="Spellbook"
                             Width="28"
                             Height="28"
                             VerticalAlignment="Center"
-                            Foreground="{StaticResource AccentBrush}" />
+                            Foreground="{StaticResource ParchmentPrimaryStatBrush}" />
           <StackPanel Grid.Column="1" Margin="14,0" Spacing="4" VerticalAlignment="Center">
             <TextBlock Text="{Binding MessageText}"
                        Classes="body"
-                       Foreground="{StaticResource PrimaryTextBrush}"
                        TextWrapping="Wrap" />
             <ContentControl Content="{Binding Status}" Classes="caption" IsVisible="{Binding Status.IsReasonVisible}" />
           </StackPanel>
@@ -323,25 +330,32 @@
     </DataTemplate>
   </UserControl.Resources>
 
-  <Grid RowDefinitions="*,16*,*" Background="Transparent">
-    <Border Grid.Row="1"
-            MaxWidth="900"
-            Margin="18,0"
-            Padding="6,0,0,0"
-            VerticalAlignment="Center"
-            Background="Transparent"
-            PointerPressed="OnContentPointerPressed">
-      <Grid RowDefinitions="Auto,Auto,*">
+  <local:ModalPanel Margin="0,28,0,0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+    <local:ModalPanel.Footer>
+      <Button Content="{local:Text 'Close'}"
+              Classes="pill"
+              MinWidth="160"
+              HorizontalAlignment="Right"
+              Command="{Binding Screen.CloseCommand}" />
+    </local:ModalPanel.Footer>
+
+    <DockPanel>
+      <local:OutlinedTextBlock DockPanel.Dock="Top"
+                               Text="{Binding TabHeader}"
+                               Classes="h3"
+                               Margin="0,4,0,16"
+                               HorizontalAlignment="Center" />
+
+      <Grid RowDefinitions="Auto,Auto,*" Background="Transparent" PointerPressed="OnContentPointerPressed">
         <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Margin="0,0,12,12">
           <TextBlock Grid.Column="0"
                      Text="{Binding ResearchedCountText}"
                      Classes="body"
-                     Foreground="{StaticResource PrimaryTextBrush}"
                      VerticalAlignment="Center" />
           <TextBlock Grid.Column="1"
                      Text="{local:Text 'Tip: double-click a spell to cast it immediately'}"
                      Classes="body"
-                     Foreground="{StaticResource SecondaryTextBrush}"
+                     Foreground="{StaticResource ParchmentMutedInkBrush}"
                      FontStyle="Italic"
                      VerticalAlignment="Center" />
         </Grid>
@@ -356,12 +370,12 @@
             <local:Blankslate.Content>
               <TextBlock Text="{local:Text 'Your race has no spells.'}"
                          Classes="caption"
-                         Foreground="{StaticResource SecondaryTextBrush}" />
+                         Foreground="{StaticResource ParchmentMutedInkBrush}" />
             </local:Blankslate.Content>
           </ItemsControl>
         </ScrollViewer>
       </Grid>
-    </Border>
-  </Grid>
+    </DockPanel>
+  </local:ModalPanel>
 
 </UserControl>
