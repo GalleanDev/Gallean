@@ -10,6 +10,8 @@ namespace Gallean.Client;
 
 internal sealed partial class WorldScreenView : UserControl
 {
+    private const double StackBarWheelStep = 90;
+
     private readonly IGameDefinitionProvider definitions;
     private readonly IGameScenarioProvider scenario;
     private readonly DiagnosticsRecorder diagnostics;
@@ -188,6 +190,22 @@ internal sealed partial class WorldScreenView : UserControl
     private void OnStackCardPointerCaptureLost(object? sender, PointerCaptureLostEventArgs e)
     {
         ViewModel.HidePositionInfo();
+    }
+
+    private void OnStackCardSizeChanged(object? sender, SizeChangedEventArgs e)
+    {
+        if (sender is Button { DataContext: WorldStackItemViewModel { IsSelected: true } } card)
+        {
+            card.BringIntoView();
+        }
+    }
+
+    private void OnStackBarPointerWheelChanged(object? sender, PointerWheelEventArgs e)
+    {
+        Vector offset = StackBarScroll.Offset;
+
+        StackBarScroll.Offset = offset.WithX(offset.X - (e.Delta.Y * StackBarWheelStep));
+        e.Handled = true;
     }
 
     protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)
