@@ -67,9 +67,13 @@ internal static partial class FortificationCalculator
 
     public static bool CanCapture(WorldStack stack, IGameDefinitionProvider definitions)
     {
-        (_, _, UnitDefinition leaderDefinition) = stack.GetLeader(definitions);
+        (WorldUnit leader, _, UnitDefinition leaderDefinition) = stack.GetLeader(definitions);
 
-        if (leaderDefinition.Category is UnitCategory.Summon or UnitCategory.Illusion)
+        if (!leader.IsAlive)
+        {
+            return false;
+        }
+        else if (leaderDefinition.Category is UnitCategory.Summon or UnitCategory.Illusion)
         {
             return false;
         }

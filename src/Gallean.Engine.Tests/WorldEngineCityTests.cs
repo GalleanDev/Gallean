@@ -1263,4 +1263,57 @@ public sealed class WorldEngineCityTests
                 Fortifications = engine.State.Fortifications.SetItem(expectedCity.Id, expectedCity)
             }));
     }
+
+    [Test]
+    public void DeadLeaderCaptureTest()
+    {
+        WorldMap map = TestHelpers.BuildMap([
+            "^^^^^",
+            "^^^^^",
+            "^^^^^",
+            "^^^.."
+        ]);
+
+        WorldPlayer attacker = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map);
+        WorldPlayer defender = TestHelpers.SimplePlayer(new WorldPlayerId(2), WorldRace.Heretic, map);
+        UnitDefinition leader = TestHelpers.SimpleLeaderDefinition(
+            TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
+            movementPoints: 8, leadership: 6);
+        UnitDefinition soldier = TestHelpers.SimpleUnitDefinition("soldier", maxHitpoints: 100, initiative: 50, damage: 10);
+        WorldStack stack = TestHelpers.SimpleStack(
+            new WorldStackId("stack"),
+            attacker.Id,
+            new WorldPosition(4, 3),
+            new UnitGrid<WorldUnit>.Builder()
+                .Place(TestHelpers.SimpleUnit(new WorldUnitId("leader"), leader) with { Hitpoints = 0 }, GridPosition.BackBottom, false)
+                .Place(TestHelpers.SimpleUnit(new WorldUnitId("soldier"), soldier), GridPosition.FrontBottom, false)
+                .Build(),
+            movementPoints: 8);
+        WorldCityDefinition cityDefinition = TestHelpers.SimpleCityDefinition(new WorldCityDefinitionId(WorldRace.Human, 1), WorldResourceSet.Empty);
+        WorldCity city = TestHelpers.SimpleCity(
+            new WorldFortificationId("city"),
+            cityDefinition,
+            defender.Id,
+            new WorldPosition(3, 3),
+            UnitGrid<WorldUnit>.Empty);
+
+        WorldEngine engine = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(leader)
+            .WithDefinition(soldier)
+            .WithDefinition(cityDefinition)
+            .WithDefinition(TestHelpers.SimpleLord(attacker.LordId, attacker.Race, LordCategory.Warrior))
+            .WithPlayer(attacker)
+            .WithDefinition(TestHelpers.SimpleLord(defender.LordId, defender.Race, LordCategory.Warrior))
+            .WithPlayer(defender)
+            .WithStack(stack)
+            .WithCity(city)
+            .Build();
+
+        _ = engine.DispatchCommand(new WorldStartGameCommand());
+
+        engine.CheckCommandError(
+            new WorldMoveStackCommand(stack.Id, city.Entrance, AvoidBattles: false),
+            WorldCommandError.FortificationCaptureForbidden);
+    }
 }
