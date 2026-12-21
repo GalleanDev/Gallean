@@ -316,56 +316,54 @@
           </Panel>
         </Grid>
 
-        <Grid Grid.Column="2" Classes.inactive="{Binding TargetedAction, Converter={x:Static ObjectConverters.IsNotNull}}" RowDefinitions="Auto,*,Auto">
-          <ContentControl Grid.Row="0" Classes="ornament-panel">
-            <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto,Auto" Margin="6,6">
-              <local:OutlinedTextBlock Grid.Column="0"
-                                       Grid.ColumnSpan="2"
-                                       Grid.Row="0"
-                                       Margin="0,0,0,8"
-                                       Text="{Binding CityTitle}"
-                                       Classes="object-name title"
-                                       TextWrapping="Wrap" />
-              <Panel Grid.Column="0" Grid.Row="1" Width="96" Height="96" VerticalAlignment="Top">
-                <local:SpriteVisual SpriteKey="{Binding CityImageKey}" Stretch="UniformToFill">
-                  <local:SpriteVisual.Clip>
-                    <EllipseGeometry Rect="0,0,96,96" />
-                  </local:SpriteVisual.Clip>
-                </local:SpriteVisual>
-                <Ellipse Stroke="{StaticResource AccentSecondaryBrush}" StrokeThickness="1" />
-              </Panel>
-              <StackPanel Grid.Column="1" Grid.Row="1" Margin="14,0,0,0" Spacing="4" VerticalAlignment="Center">
-                <TextBlock local:TextRuns.Spans="{Binding CitySummary}"
-                           Classes="prose"
-                           Foreground="{StaticResource SecondaryTextBrush}" />
-                <TextBlock local:TextRuns.Spans="{Binding GarrisonSummary}"
-                           Classes="prose"
-                           Foreground="{StaticResource SecondaryTextBrush}"
-                           TextWrapping="Wrap" />
-              </StackPanel>
-              <local:OrnamentDivider Grid.Column="0" Grid.ColumnSpan="2" Grid.Row="2" Margin="0,10,0,0" Classes="section" />
-              <ItemsControl Grid.Column="0"
-                            Grid.ColumnSpan="2"
-                            Grid.Row="3"
-                            Margin="0,6,0,0"
-                            Classes="stat-table"
-                            ItemsSource="{Binding CityStats}" />
-            </Grid>
-          </ContentControl>
-
-          <StackPanel Grid.Row="2" Classes="focus-group cached" Spacing="12">
-            <local:PriceButton Classes="pill action"
-                               local:PlateChrome.TextureSeed="2"
-                               Command="{Binding UpgradeCommand}"
-                               Price="{Binding UpgradeCost}"
-                               IsVisible="{Binding UpgradeLabel, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
-              <Grid ColumnDefinitions="Auto,*">
-                <local:IconVisual Grid.Column="0" Moniker="Fortification" Foreground="{Binding $parent[Button].Foreground}" />
-                <TextBlock Grid.Column="1" Text="{Binding UpgradeLabel}" />
-              </Grid>
-            </local:PriceButton>
-          </StackPanel>
-        </Grid>
+        <ContentControl Grid.Column="2" Classes="ornament-panel" Classes.inactive="{Binding TargetedAction, Converter={x:Static ObjectConverters.IsNotNull}}" VerticalAlignment="Top">
+          <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto" Margin="6,6">
+            <local:OutlinedTextBlock Grid.Column="0"
+                                     Grid.ColumnSpan="2"
+                                     Grid.Row="0"
+                                     Margin="0,0,0,8"
+                                     Text="{Binding CityTitle}"
+                                     Classes="object-name title"
+                                     TextWrapping="Wrap" />
+            <Panel Grid.Column="0" Grid.Row="1" Width="96" Height="96" VerticalAlignment="Top">
+              <local:SpriteVisual SpriteKey="{Binding CityImageKey}" Stretch="UniformToFill">
+                <local:SpriteVisual.Clip>
+                  <EllipseGeometry Rect="0,0,96,96" />
+                </local:SpriteVisual.Clip>
+              </local:SpriteVisual>
+              <Ellipse Stroke="{StaticResource AccentSecondaryBrush}" StrokeThickness="1" />
+            </Panel>
+            <StackPanel Grid.Column="1" Grid.Row="1" Margin="14,0,0,0" Spacing="4" VerticalAlignment="Center">
+              <TextBlock local:TextRuns.Spans="{Binding CitySummary}"
+                         Classes="prose"
+                         Foreground="{StaticResource SecondaryTextBrush}" />
+              <TextBlock local:TextRuns.Spans="{Binding GarrisonSummary}"
+                         Classes="prose"
+                         Foreground="{StaticResource SecondaryTextBrush}"
+                         TextWrapping="Wrap" />
+            </StackPanel>
+            <local:OrnamentDivider Grid.Column="0" Grid.ColumnSpan="2" Grid.Row="2" Margin="0,10,0,0" Classes="section" />
+            <ItemsControl Grid.Column="0"
+                          Grid.ColumnSpan="2"
+                          Grid.Row="3"
+                          Margin="0,6,0,0"
+                          Classes="stat-table"
+                          ItemsSource="{Binding CityStats}" />
+            <Panel Grid.Column="0" Grid.ColumnSpan="2" Grid.Row="4" Classes="focus-group cached">
+              <local:PriceButton Classes="pill action"
+                                 local:PlateChrome.TextureSeed="2"
+                                 Margin="0,12,0,0"
+                                 Command="{Binding UpgradeCommand}"
+                                 Price="{Binding UpgradeCost}"
+                                 IsVisible="{Binding UpgradeLabel, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+                <Grid ColumnDefinitions="Auto,*">
+                  <local:IconVisual Grid.Column="0" Moniker="Fortification" Foreground="{Binding $parent[Button].Foreground}" />
+                  <TextBlock Grid.Column="1" Text="{Binding UpgradeLabel}" />
+                </Grid>
+              </local:PriceButton>
+            </Panel>
+          </Grid>
+        </ContentControl>
       </Grid>
 
       <ItemsControl Classes="drop-zones" ItemsSource="{Binding DropZones}" Margin="0,12,0,0" />
