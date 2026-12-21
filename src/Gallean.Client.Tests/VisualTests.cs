@@ -6121,7 +6121,8 @@ public sealed class VisualTests
         UnitDefinition squireDefinition = gameModel.Definitions.GetUnit(new UnitDefinitionId("G000UU0001"));
         WorldUnit squire = new(new WorldUnitId("squire"), squireDefinition.Id, squireDefinition.MaxHitpoints, 70, squireDefinition.Level, [], null, false);
         GameSnapshot snapshot = gameModel.Snapshot;
-        WorldPlayer owner = snapshot.WorldState.Players[snapshot.ViewPlayerId] with { Buildings = new WorldPlayerBuildings([], []) };
+        WorldPlayer player = snapshot.WorldState.Players[snapshot.ViewPlayerId];
+        WorldPlayer owner = player with { Buildings = player.Buildings with { Acquired = [] } };
         UnitDetailsViewModel unitDetails = UnitDetailsViewModel.CreateFromWorld(squire, owner, gameModel.Definitions, gameModel.Texts, gameModel.Stats);
 
         Window window = new()
