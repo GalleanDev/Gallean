@@ -2255,7 +2255,7 @@ public sealed class VisualTests
 
         ItemsControl actions = window.GetVisualDescendants().OfType<ItemsControl>().First(control => control.Classes.Contains("world-stack-card-stack-actions") && control.IsEffectivelyVisible);
         Button socket = actions.GetVisualDescendants().OfType<Button>().Skip(2).First();
-        window.MouseMove(Assert.NotNull(socket.TranslatePoint(new Point(19, 19), window)));
+        window.MouseMove(Assert.NotNull(socket.TranslatePoint(new Point(21, 21), window)));
 
         await CaptureAsync(window, "hover");
     }

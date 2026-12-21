@@ -1048,6 +1048,8 @@ internal static class Theme
         public static Color OliveFaceColor { get; } = Color.FromRgb(95, 95, 74);
         public static Color BlueInkColor { get; } = Color.FromRgb(188, 220, 226);
         public static Color RedInkColor { get; } = Color.FromRgb(221, 202, 189);
+        public static Color HighlightedInkColor { get; } = Color.FromRgb(255, 240, 206);
+        public static Color HighlightedInkGlowColor { get; } = Color.FromRgb(255, 190, 92);
         public static Color BackdropColor { get; } = Color.FromRgb(12, 10, 9);
         public static Color DisabledOverlayColor { get; } = Color.FromArgb(140, 10, 9, 10);
     }

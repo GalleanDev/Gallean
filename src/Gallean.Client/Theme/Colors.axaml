@@ -1148,6 +1148,8 @@
   <SolidColorBrush x:Key="IronSocketOliveFaceBrush" Color="{x:Static local:Theme+IronSocket.OliveFaceColor}" />
   <SolidColorBrush x:Key="IronSocketBlueInkBrush" Color="{x:Static local:Theme+IronSocket.BlueInkColor}" />
   <SolidColorBrush x:Key="IronSocketRedInkBrush" Color="{x:Static local:Theme+IronSocket.RedInkColor}" />
+  <SolidColorBrush x:Key="IronSocketHighlightedInkBrush" Color="{x:Static local:Theme+IronSocket.HighlightedInkColor}" />
+  <SolidColorBrush x:Key="IronSocketHighlightedInkGlowBrush" Color="{x:Static local:Theme+IronSocket.HighlightedInkGlowColor}" />
   <SolidColorBrush x:Key="IronSocketBackdropBrush" Color="{x:Static local:Theme+IronSocket.BackdropColor}" />
   <SolidColorBrush x:Key="IronSocketDisabledOverlayBrush" Color="{x:Static local:Theme+IronSocket.DisabledOverlayColor}" />
   <ImageBrush x:Key="IronSocketColumnBrush" Source="avares://Gallean.Client/Theme/Assets/IronSocketColumn.webp" Stretch="Fill" TileMode="Tile" DestinationRect="0,0,70,61.6" />

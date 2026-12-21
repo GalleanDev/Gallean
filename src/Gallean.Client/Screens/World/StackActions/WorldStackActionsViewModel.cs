@@ -20,8 +20,6 @@ internal sealed record WorldStackActionsViewModel(IReadOnlyList<WorldStackAction
         return Items.SequenceEqual(other.Items);
     }
 
-    public bool HasItems => Items.Count > 0;
-
     public static WorldStackActionsViewModel Create(
         WorldState world,
         WorldStack stack,

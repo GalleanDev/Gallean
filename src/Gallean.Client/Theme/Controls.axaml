@@ -841,18 +841,20 @@
     <Setter Property="FocusAdorner" Value="{x:Null}" />
     <Setter Property="Template">
       <ControlTemplate>
-        <Panel Background="Transparent" RenderOptions.BitmapInterpolationMode="HighQuality">
-          <Ellipse x:Name="SocketBackdrop" />
-          <Panel x:Name="SocketFace" RenderTransformOrigin="50%,50%">
-            <Border Background="{TemplateBinding Background}">
-              <Image Source="avares://Gallean.Client/Theme/Assets/IronSocketFace.webp" RenderOptions.BitmapBlendingMode="Multiply" />
-            </Border>
-            <ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" />
-            <Border x:Name="DisabledOverlay" />
+        <Viewbox>
+          <Panel Width="60.9" Height="60.9" Background="Transparent" RenderOptions.BitmapInterpolationMode="HighQuality">
+            <Ellipse x:Name="SocketBackdrop" />
+            <Panel x:Name="SocketFace" RenderTransformOrigin="50%,50%">
+              <Border Background="{TemplateBinding Background}">
+                <Image Source="avares://Gallean.Client/Theme/Assets/IronSocketFace.webp" RenderOptions.BitmapBlendingMode="Multiply" />
+              </Border>
+              <ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" />
+              <Border x:Name="DisabledOverlay" />
+            </Panel>
+            <Image x:Name="SocketRing" Source="avares://Gallean.Client/Theme/Assets/IronSocket.webp" />
+            <Image x:Name="SocketRingHover" Source="avares://Gallean.Client/Theme/Assets/IronSocketHover.webp" />
           </Panel>
-          <Image x:Name="SocketRing" Source="avares://Gallean.Client/Theme/Assets/IronSocket.webp" />
-          <Image x:Name="SocketRingHover" Source="avares://Gallean.Client/Theme/Assets/IronSocketHover.webp" />
-        </Panel>
+        </Viewbox>
       </ControlTemplate>
     </Setter>
   </Style>
@@ -880,7 +882,7 @@
       </Transitions>
     </Setter>
   </Style>
-  <Style Selector="Button.iron-socket:pointerover /template/ Image#SocketRingHover, Button.iron-socket:focus-visible /template/ Image#SocketRingHover">
+  <Style Selector="Button.iron-socket:pointerover /template/ Image#SocketRingHover, Button.iron-socket:focus-visible /template/ Image#SocketRingHover, Button.iron-socket.highlighted /template/ Image#SocketRingHover">
     <Setter Property="Opacity" Value="1" />
   </Style>
   <Style Selector="Button.iron-socket /template/ Panel#SocketFace Border">
@@ -906,6 +908,14 @@
     <Setter Property="Height" Value="26" />
     <Setter Property="Outline" Value="{StaticResource IronSocketInkOutlineBrush}" />
     <Setter Property="OutlineThickness" Value="0.5" />
+  </Style>
+  <Style Selector="Button.iron-socket.highlighted">
+    <Setter Property="Foreground" Value="{StaticResource IronSocketHighlightedInkBrush}" />
+  </Style>
+  <Style Selector="Button.iron-socket.highlighted local|IconVisual">
+    <Setter Property="Effect">
+      <DropShadowEffect OffsetX="0" OffsetY="0" BlurRadius="8" Opacity="1" Color="{x:Static local:Theme+IronSocket.HighlightedInkGlowColor}" />
+    </Setter>
   </Style>
 
   <Style Selector="Panel.iron-socket-column">

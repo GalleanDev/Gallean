@@ -30,23 +30,6 @@
     <Setter Property="Height" Value="24" />
     <Setter Property="VerticalAlignment" Value="Center" />
   </Style>
-  <Style Selector="Button.socket.world">
-    <Setter Property="Width" Value="54" />
-    <Setter Property="Height" Value="54" />
-    <Setter Property="Padding" Value="0" />
-  </Style>
-  <Style Selector="Button.socket.world local|IconVisual">
-    <Setter Property="Width" Value="26" />
-    <Setter Property="Height" Value="26" />
-    <Setter Property="Foreground" Value="{StaticResource HudInkBrush}" />
-  </Style>
-  <Style Selector="Button.socket.world:pointerover local|IconVisual">
-    <Setter Property="Foreground" Value="{StaticResource HudHoverInkBrush}" />
-  </Style>
-  <Style Selector="Button.socket.world:disabled local|IconVisual">
-    <Setter Property="Foreground" Value="{StaticResource HudDisabledInkBrush}" />
-  </Style>
-
   <Style Selector="Button.world-stack-card">
     <Setter Property="Width" Value="130" />
     <Setter Property="Height" Value="170" />
@@ -201,11 +184,8 @@
     <Style Selector="^ Button.world-stack-card local|OutlinedTextBlock.name">
       <Setter Property="Margin" Value="4,0,4,96" />
     </Style>
-    <Style Selector="^ StackPanel.world-stack-card-actions">
-      <Setter Property="Margin" Value="0,-15,0,0" />
-    </Style>
-    <Style Selector="^ StackPanel.world-stack-card-actions.stack-actions">
-      <Setter Property="Margin" Value="0,-59,0,0" />
+    <Style Selector="^ local|AnchorPanel.world-stack-card-actions-anchor">
+      <Setter Property="Margin" Value="0,25,0,0" />
     </Style>
   </Style>
 
@@ -221,30 +201,25 @@
     <Setter Property="Opacity" Value="1" />
   </Style>
 
-  <Style Selector="StackPanel.world-stack-card-actions">
-    <Setter Property="Margin" Value="0,-24,0,0" />
-    <Setter Property="Spacing" Value="6" />
-    <Setter Property="HorizontalAlignment" Value="Center" />
-    <Setter Property="VerticalAlignment" Value="Top" />
+  <Style Selector="local|AnchorPanel.world-stack-card-actions-anchor">
+    <Setter Property="Margin" Value="0,16,0,0" />
+    <Setter Property="Anchor" Value="50%,0%" />
   </Style>
-  <Style Selector="StackPanel.world-stack-card-actions.stack-actions">
-    <Setter Property="Margin" Value="0,-68,0,0" />
+  <Style Selector="StackPanel.world-stack-card-actions">
+    <Setter Property="Spacing" Value="0" />
   </Style>
   <Style Selector="StackPanel.world-stack-card-action-row">
     <Setter Property="Orientation" Value="Horizontal" />
-    <Setter Property="Spacing" Value="6" />
+    <Setter Property="Spacing" Value="0" />
     <Setter Property="HorizontalAlignment" Value="Center" />
   </Style>
   <Style Selector="ItemsControl.world-stack-card-stack-actions">
     <Setter Property="ClipToBounds" Value="False" />
   </Style>
-  <Style Selector="Button.socket.world.card">
-    <Setter Property="Width" Value="38" />
-    <Setter Property="Height" Value="38" />
-  </Style>
-  <Style Selector="Button.socket.world.card local|IconVisual">
-    <Setter Property="Width" Value="18" />
-    <Setter Property="Height" Value="18" />
+  <Style Selector="StackPanel.world-stack-card-actions Button.iron-socket">
+    <Setter Property="Width" Value="42.63" />
+    <Setter Property="Height" Value="42.63" />
+    <Setter Property="Background" Value="{StaticResource IronSocketNeutralFaceBrush}" />
   </Style>
   <Style Selector="local|AnchorPanel.world-caption-anchor">
     <Setter Property="Anchor" Value="50%,0%" />
