@@ -492,20 +492,6 @@
       </ControlTemplate>
     </Setter>
   </Style>
-  <Style Selector="Button.world-end-turn-button local|EndTurnIconDecorator">
-    <Setter Property="Width" Value="46.32" />
-    <Setter Property="Height" Value="46.32" />
-    <Setter Property="Margin" Value="0,29.99,0,0" />
-    <Setter Property="HorizontalAlignment" Value="Center" />
-    <Setter Property="VerticalAlignment" Value="Top" />
-    <Setter Property="Opacity" Value="0" />
-  </Style>
-  <Style Selector="Button.world-end-turn-button local|EndTurnIconDecorator:spinning">
-    <Setter Property="Opacity" Value="1" />
-  </Style>
-  <Style Selector="Button.world-end-turn-button local|IconVisual">
-    <Setter Property="Foreground" Value="{StaticResource WorldEndTurnTextBrush}" />
-  </Style>
   <Style Selector="Button.world-end-turn-button local|OutlinedTextBlock">
     <Setter Property="Margin" Value="0,99.47,0,0" />
     <Setter Property="HorizontalAlignment" Value="Center" />

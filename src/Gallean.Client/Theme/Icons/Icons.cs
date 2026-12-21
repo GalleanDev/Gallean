@@ -54,7 +54,6 @@ internal static partial class Icons
             IconMoniker.Defend => DefendIcon,
             IconMoniker.Delete => DeleteIcon,
             IconMoniker.DestroyRod => DestroyRodIcon,
-            IconMoniker.EndTurn => EndTurnIcon,
             IconMoniker.Exchange => ExchangeIcon,
             IconMoniker.Exit => ExitIcon,
             IconMoniker.Expand => ExpandIcon,

@@ -381,7 +381,6 @@
           <local:HotkeyHint Canvas.Right="33.21" Canvas.Top="49.24" Text="{local:Text 'E'}">
             <Button x:Name="EndTurnButton" Classes="world-end-turn-button" Command="{Binding EndTurnCommand}">
               <Panel>
-                <local:EndTurnIconDecorator IsSpinning="{Binding !IsViewPlayerTurn}" />
                 <local:OutlinedTextBlock Text="{local:Text 'End turn'}" />
                 <local:OutlinedTextBlock Classes="world-turn" Text="{Binding Status.TurnText}" />
               </Panel>
