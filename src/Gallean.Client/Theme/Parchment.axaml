@@ -124,6 +124,15 @@
     <Style Selector="^ Button.pill.success:disabled /template/ local|PlateChrome#PlateChrome">
       <Setter Property="Fill" Value="{StaticResource ParchmentPillSuccessDisabledFaceGradientBrush}" />
     </Style>
+    <Style Selector="^ Button.pill:long-price /template/ ContentPresenter#PriceSection">
+      <Setter Property="Foreground" Value="{StaticResource ParchmentInkBrush}" />
+    </Style>
+    <Style Selector="^ Button.pill:long-price /template/ ContentPresenter#PriceSection TextBlock">
+      <Setter Property="Effect" Value="{x:Null}" />
+    </Style>
+    <Style Selector="^ Button.pill:long-price /template/ ContentPresenter#PriceSection local|OfferPriceView TextBlock.unaffordable">
+      <Setter Property="Foreground" Value="{StaticResource ParchmentDecreaseBrush}" />
+    </Style>
 
     <Style Selector="^ Button.icon-button /template/ local|PlateChrome#PlateChrome">
       <Setter Property="Shape" Value="Pill" />

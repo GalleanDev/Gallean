@@ -5738,6 +5738,10 @@ public sealed class VisualTests
         spellbook.SelectSpellCommand.Execute(spellbook.Levels[1].Spells[4]);
 
         await CaptureAsync(window, "research-details");
+
+        spellbook.SelectSpellCommand.Execute(spellbook.Levels[4].Spells[0]);
+
+        await CaptureAsync(window, "long-price-details");
     }
 
     [AvaloniaTest]
