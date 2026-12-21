@@ -101,6 +101,7 @@
 
     <Style Selector="ItemsControl.unit-grid Button.slot" x:DataType="local:UnitGridSlotViewModel">
       <Setter Property="ToolTip.Placement" Value="Top" />
+      <Setter Property="ToolTip.VerticalOffset" Value="-6" />
       <Setter Property="ToolTip.ShowDelay" Value="0" />
       <Setter Property="ToolTip.Tip">
         <MultiBinding Converter="{x:Static local:UnitPriceConverter.Instance}">
@@ -108,6 +109,29 @@
           <Binding Path="$parent[local:CityTabView].((local:CityTabViewModel)DataContext).TargetPrices" />
         </MultiBinding>
       </Setter>
+    </Style>
+    <Style Selector="ItemsControl.unit-grid Button.slot ToolTip">
+      <Setter Property="MinHeight" Value="52" />
+      <Setter Property="Padding" Value="22,0" />
+      <Setter Property="Foreground" Value="{StaticResource PrimaryTextBrush}" />
+      <Setter Property="FontSize" Value="{StaticResource FontSizeLg}" />
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Panel>
+            <Border Classes="target-price-body" />
+            <local:TextureFrameVisual Classes="iron-socket-frame" />
+            <ContentPresenter Content="{TemplateBinding Content}"
+                              ContentTemplate="{TemplateBinding ContentTemplate}"
+                              Padding="{TemplateBinding Padding}" />
+          </Panel>
+        </ControlTemplate>
+      </Setter>
+    </Style>
+    <Style Selector="ItemsControl.unit-grid Button.slot ToolTip /template/ Border.target-price-body">
+      <Setter Property="Margin" Value="4" />
+      <Setter Property="CornerRadius" Value="22" />
+      <Setter Property="Background" Value="{StaticResource HudPanelBrush}" />
+      <Setter Property="BoxShadow" Value="{x:Static local:Theme+Hud.PlateShadow}" />
     </Style>
 
     <Style Selector=":is(Control).inactive">
