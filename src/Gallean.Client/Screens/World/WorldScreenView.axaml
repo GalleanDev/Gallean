@@ -51,7 +51,7 @@
 
     <DataTemplate x:Key="QuickcastSlotTemplate" x:DataType="local:WorldQuickcastSlotViewModel">
       <local:HotkeyHint Text="{Binding Hotkey}">
-        <Button Classes="world-slot" Command="{Binding CastCommand}">
+        <Button Classes="world-slot" Classes.selected="{Binding IsSelected}" Command="{Binding CastCommand}">
           <ToolTip.Tip>
             <ToolTip Classes="quickcast-spell">
               <StackPanel Spacing="10">

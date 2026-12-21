@@ -1171,6 +1171,7 @@ internal sealed partial class WorldScreenViewModel :
             ActionPromptText = newCursor.Action?.SelectionText;
             ActionPromptCost = newCursor.Action?.SelectionCost;
             HasSelectedAction = newCursor.Action is not null;
+            UpdateQuickcastSelection();
             RefreshRenderRequest();
             UpdateCursorType();
 
@@ -1863,6 +1864,19 @@ internal sealed partial class WorldScreenViewModel :
         }
     }
 
+    private void UpdateQuickcastSelection()
+    {
+        foreach (WorldQuickcastSlotViewModel slot in QuickcastSlots)
+        {
+            slot.IsSelected = IsQuickcastSpellSelected(slot.SpellId);
+        }
+    }
+
+    private bool IsQuickcastSpellSelected(WorldSpellDefinitionId spellId)
+    {
+        return cursor.Action is WorldCursorAction.CastSpell cast && cast.SpellId == spellId;
+    }
+
     private List<WorldQuickcastSlotViewModel> BuildQuickcastSlots(WorldPlayer player, ImmutableArray<WorldGetSpellbookInfoCommand.Cast> casts)
     {
         List<WorldGetSpellbookInfoCommand.Cast> spells = [.. casts];
@@ -1880,7 +1894,8 @@ internal sealed partial class WorldScreenViewModel :
                 cast.SpellId,
                 FormatQuickcastHotkey(result.Count),
                 SpellDetailsViewModel.Create(cast.SpellId, GameModel.Definitions, GameModel.Texts),
-                status));
+                status,
+                IsQuickcastSpellSelected(cast.SpellId)));
         }
 
         return result;
@@ -1902,7 +1917,8 @@ internal sealed partial class WorldScreenViewModel :
                 spellId,
                 FormatQuickcastHotkey(result.Count),
                 SpellDetailsViewModel.Create(spellId, GameModel.Definitions, GameModel.Texts),
-                status));
+                status,
+                IsQuickcastSpellSelected(spellId)));
         }
 
         return result;

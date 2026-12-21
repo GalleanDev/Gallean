@@ -1144,6 +1144,11 @@ internal static class Theme
             public static Color HoverOverlayEdgeColor { get; } = Color.FromArgb(128, 255, 204, 120);
             public static Color SlotHoverOverlayCenterColor { get; } = Color.FromArgb(56, 255, 204, 120);
             public static Color SlotHoverOverlayEdgeColor { get; } = Color.FromArgb(0, 255, 204, 120);
+            public static Color SlotSelectedEmberCoreColor { get; } = Color.FromArgb(190, 255, 200, 110);
+            public static Color SlotSelectedEmberColor { get; } = Color.FromArgb(120, 255, 160, 56);
+            public static Color SlotSelectedEmberFadeColor { get; } = Color.FromArgb(0, 240, 136, 40);
+            public static Color SlotSelectedEdgeColor { get; } = Color.FromRgb(255, 214, 140);
+            public static Color SlotSelectedGlowColor { get; } = Color.FromRgb(255, 176, 64);
             public static Color HighlightOverlayCenterColor { get; } = Color.FromArgb(0, 255, 200, 100);
             public static Color HighlightOverlayInnerColor { get; } = Color.FromArgb(24, 255, 200, 100);
             public static Color HighlightOverlayOuterColor { get; } = Color.FromArgb(128, 255, 192, 80);

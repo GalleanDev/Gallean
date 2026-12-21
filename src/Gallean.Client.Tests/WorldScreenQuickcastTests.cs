@@ -336,11 +336,13 @@ public sealed class WorldScreenQuickcastTests
         Assert.That(gameViewModel.TopScreen, Is.SameAs(world));
         Assert.That(world.ActionPromptText, Is.EqualTo("Select a target for the spell on the map."));
         Assert.That(session.World.State.Stacks[stack.Id].MovementPoints, Is.EqualTo(8));
+        Assert.That(world.QuickcastSlots.Select(slot => slot.IsSelected), Is.EqualTo([false, true, false]));
 
         await world.HandleMapClickAsync(new WorldPosition(1, 0), null, 1);
 
         Assert.That(session.World.State.Stacks[stack.Id].MovementPoints, Is.EqualTo(9));
         Assert.That(world.Game.Alert.Current, Is.Null);
+        Assert.That(world.QuickcastSlots.Select(slot => slot.IsSelected), Is.EqualTo([false, false, false]));
         Assert.That(FormatQuickcast(world.QuickcastSlots), Is.EqualTo([
             "1 | restore | This spell has already been cast this turn | disabled",
             "2 | haste | 0 gold | enabled",

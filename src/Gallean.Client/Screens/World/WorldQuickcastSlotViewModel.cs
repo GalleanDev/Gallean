@@ -1,3 +1,4 @@
+using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
 namespace Gallean.Client;
@@ -7,12 +8,16 @@ internal sealed partial class WorldQuickcastSlotViewModel(
     WorldSpellDefinitionId spellId,
     string hotkey,
     SpellDetailsViewModel details,
-    OfferStatusViewModel status) : IDetailsSource
+    OfferStatusViewModel status,
+    bool isSelected) : ObservableObject, IDetailsSource
 {
     public WorldSpellDefinitionId SpellId { get; } = spellId;
     public string Hotkey { get; } = hotkey;
     public SpellDetailsViewModel Details { get; } = details;
     public OfferStatusViewModel Status { get; } = status;
+
+    [ObservableProperty]
+    public partial bool IsSelected { get; set; } = isSelected;
 
     object? IDetailsSource.DetailsContent => Details;
 
