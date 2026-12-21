@@ -180,7 +180,7 @@
           <local:MinimapVisual x:Name="Minimap" />
         </Border>
         <Image RenderOptions.BitmapInterpolationMode="HighQuality" Source="avares://Gallean.Client/Theme/Assets/WorldMinimap.webp" />
-        <Button Classes="iron-socket"
+        <Button Classes="iron-socket cached"
                 Canvas.Left="230.1"
                 Canvas.Top="1.37"
                 Background="{StaticResource IronSocketNeutralBackgroundBrush}"
@@ -243,7 +243,7 @@
                     </Panel>
                   </Button>
                   <local:AnchorPanel Classes="world-stack-card-actions-anchor" IsVisible="{Binding IsSelected}">
-                    <StackPanel Classes="world-stack-card-actions">
+                    <StackPanel Classes="world-stack-card-actions cached">
                       <ItemsControl Classes="world-stack-card-stack-actions"
                                     ItemsSource="{Binding #Screen.((local:WorldScreenViewModel)DataContext).StackActions.Items}">
                         <ItemsControl.ItemsPanel>
@@ -357,7 +357,7 @@
             <Ellipse Classes="hover-overlay" IsVisible="{Binding #EndTurnButton.IsPointerOver}" />
           </Panel>
         </Canvas>
-        <Grid ColumnDefinitions="Auto,*,Auto" RenderOptions.BitmapInterpolationMode="HighQuality">
+        <Grid Classes="cached" ColumnDefinitions="Auto,*,Auto" RenderOptions.BitmapInterpolationMode="HighQuality">
           <Path Grid.Column="0" />
           <Image Grid.Column="0" />
           <Border Grid.Column="1" />
@@ -371,7 +371,7 @@
           <Border Classes="world-empty-slot" />
           <Border Classes="world-empty-slot" />
         </StackPanel>
-        <ItemsControl Classes="focus-group"
+        <ItemsControl Classes="focus-group cached"
                       ItemsSource="{Binding QuickcastSlots}"
                       ItemTemplate="{StaticResource QuickcastSlotTemplate}"
                       ClipToBounds="False">
@@ -381,7 +381,7 @@
             </ItemsPanelTemplate>
           </ItemsControl.ItemsPanel>
         </ItemsControl>
-        <Canvas>
+        <Canvas Classes="cached">
           <Button x:Name="PreviousStackButton"
                   Classes="world-plate"
                   Canvas.Right="314.1"

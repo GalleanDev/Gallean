@@ -9,7 +9,7 @@
     <StyleInclude Source="avares://Gallean.Client/Screens/World/WorldChrome.axaml" />
   </UserControl.Styles>
 
-  <Panel Classes="world-resources"
+  <Panel Classes="world-resources cached"
          ToolTip.Placement="BottomEdgeAlignedRight"
          ToolTip.ShowDelay="0">
     <ToolTip.Tip>

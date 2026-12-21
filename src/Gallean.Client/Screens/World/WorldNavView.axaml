@@ -4,7 +4,7 @@
              x:Class="Gallean.Client.WorldNavView"
              x:DataType="local:WorldScreenViewModel">
 
-  <Panel x:Name="Nav" Classes="iron-socket-column" Margin="0,0,-2.5,120" HorizontalAlignment="Right" VerticalAlignment="Center">
+  <Panel x:Name="Nav" Classes="iron-socket-column cached" Margin="0,0,-2.5,120" HorizontalAlignment="Right" VerticalAlignment="Center">
     <DockPanel RenderOptions.BitmapInterpolationMode="HighQuality">
       <Image DockPanel.Dock="Top" Source="avares://Gallean.Client/Theme/Assets/IronSocketColumnTop.webp" />
       <Image DockPanel.Dock="Bottom" Source="avares://Gallean.Client/Theme/Assets/IronSocketColumnBottom.webp" />
