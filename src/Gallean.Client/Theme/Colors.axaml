@@ -1763,9 +1763,6 @@
   <SolidColorBrush x:Key="WorldEndTurnSlotHoverOverlayEdgeBrush" Color="{x:Static local:Theme+World+EndTurn.SlotHoverOverlayEdgeColor}" />
   <SolidColorBrush x:Key="WorldEndTurnSlotSelectedEdgeBrush" Color="{x:Static local:Theme+World+EndTurn.SlotSelectedEdgeColor}" />
   <SolidColorBrush x:Key="WorldEndTurnSlotSelectedGlowBrush" Color="{x:Static local:Theme+World+EndTurn.SlotSelectedGlowColor}" />
-  <SolidColorBrush x:Key="WorldEndTurnSlotSelectedEmberCoreBrush" Color="{x:Static local:Theme+World+EndTurn.SlotSelectedEmberCoreColor}" />
-  <SolidColorBrush x:Key="WorldEndTurnSlotSelectedEmberBrush" Color="{x:Static local:Theme+World+EndTurn.SlotSelectedEmberColor}" />
-  <SolidColorBrush x:Key="WorldEndTurnSlotSelectedEmberFadeBrush" Color="{x:Static local:Theme+World+EndTurn.SlotSelectedEmberFadeColor}" />
   <SolidColorBrush x:Key="WorldEndTurnHighlightOverlayCenterBrush" Color="{x:Static local:Theme+World+EndTurn.HighlightOverlayCenterColor}" />
   <SolidColorBrush x:Key="WorldEndTurnHighlightOverlayInnerBrush" Color="{x:Static local:Theme+World+EndTurn.HighlightOverlayInnerColor}" />
   <SolidColorBrush x:Key="WorldEndTurnHighlightOverlayOuterBrush" Color="{x:Static local:Theme+World+EndTurn.HighlightOverlayOuterColor}" />
