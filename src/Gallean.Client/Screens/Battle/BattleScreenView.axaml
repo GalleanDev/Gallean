@@ -518,7 +518,8 @@
         <StackPanel Classes="target-bar"
                     IsVisible="{Binding TargetUnit, Converter={x:Static ObjectConverters.IsNotNull}}">
           <Panel>
-            <local:BarVisual Classes="hitpoints target-hitpoints"
+            <local:BarVisual x:Name="TargetHitpoints"
+                             Classes="hitpoints target-hitpoints"
                              Text=""
                              Current="{Binding TargetUnit.Hitpoints}"
                              Maximum="{Binding TargetUnit.MaxHitpoints}"
@@ -526,9 +527,9 @@
             <local:OutlinedTextBlock Classes="target-name"><Run Text="{Binding TargetUnit.Name}" /><Run Text="  " /><Run Classes="target-level" Text="{Binding TargetUnit.LevelText}" /></local:OutlinedTextBlock>
             <local:OutlinedTextBlock Classes="target-hitpoints">
               <local:OutlinedTextBlock.Text>
-                <MultiBinding StringFormat="{}{0}/{1}">
-                  <Binding Path="TargetUnit.Hitpoints" />
-                  <Binding Path="TargetUnit.MaxHitpoints" />
+                <MultiBinding StringFormat="{}{0:F0}/{1:F0}">
+                  <Binding Path="#TargetHitpoints.Current" />
+                  <Binding Path="#TargetHitpoints.Maximum" />
                 </MultiBinding>
               </local:OutlinedTextBlock.Text>
             </local:OutlinedTextBlock>
