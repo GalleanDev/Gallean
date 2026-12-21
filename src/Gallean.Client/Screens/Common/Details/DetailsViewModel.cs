@@ -1,6 +1,6 @@
 namespace Gallean.Client;
 
-internal sealed class DetailsViewModel(object content) : AbstractScreenViewModel
+internal sealed class DetailsViewModel(object content) : AbstractLiveBackgroundScreenViewModel
 {
     public object Content { get; } = content;
 
