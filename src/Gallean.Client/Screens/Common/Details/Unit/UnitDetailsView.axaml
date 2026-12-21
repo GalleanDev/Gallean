@@ -371,7 +371,7 @@
           </Line>
 
           <ItemsControl Classes="permanent-modifiers"
-                        ItemsSource="{Binding PermanentModifiers}"
+                        ItemsSource="{Binding PermanentModifierEntries}"
                         IsVisible="{Binding PermanentModifiers.Count, Converter={x:Static local:GreaterThanConverter.Instance}, ConverterParameter=0}" />
         </StackPanel>
 

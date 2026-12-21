@@ -53,6 +53,8 @@ internal sealed record UnitDetailsViewModel(
 
     public string LevelText => Tr("Level {0}", Level);
 
+    public IReadOnlyList<UnitPermanentModifierEntryViewModel> PermanentModifierEntries => UnitPermanentModifierEntryViewModel.CreateAll(PermanentModifiers);
+
     public bool Equals(UnitDetailsViewModel? other)
     {
         if (other is null)

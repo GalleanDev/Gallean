@@ -6759,4 +6759,85 @@ public sealed class StackTabViewModelTests
         Assert.That(tab.GroundDropZone.IsVisible, Is.False);
         Assert.That(tab.InventoryTransfer.OtherInventory.IsHighlighted, Is.False);
     }
+
+    [Test]
+    public void InspectModifierOverflowTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(8, 8);
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Human, map);
+
+        UnitModifierDefinition modifier = TestHelpers.SimpleModifier("modifier") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                Hitpoints = new UnitStatModifier(20, 0, 0),
+                Armor = new UnitStatModifier(15, 0, 0),
+                Initiative = new UnitStatModifier(0, 10, 0),
+                Damage = new UnitStatModifier(0, 50, 0),
+                Accuracy = new UnitStatModifier(-10, 0, 0),
+                Heal = new UnitStatModifier(5, 0, 0),
+                ExperienceKilled = new UnitStatModifier(0, 25, 0),
+                ExperienceNextLevel = new UnitStatModifier(0, -10, 0),
+                Leadership = new UnitStatModifier(1, 0, 0),
+                MaxMovement = new UnitStatModifier(2, 0, 0),
+                VisionRadius = new UnitStatModifier(1, 0, 0),
+                Negotiate = new UnitStatModifier(10, 0, 0)
+            }
+        };
+        UnitDefinition leaderDefinition = TestHelpers.SimpleLeaderDefinition(
+            TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
+            movementPoints: 20, leadership: 3);
+
+        WorldUnit leader = new(new WorldUnitId("leader"), leaderDefinition.Id, 120, 0, leaderDefinition.Level, [UnitModifier.Permanent(modifier.Id)], null, false);
+        IGameDefinitionProvider stackDefinitions = new TestGameDefinitionProviderBuilder()
+            .AddUnit(leaderDefinition)
+            .AddUnitModifier(modifier)
+            .Build();
+
+        WorldStack stack = TestHelpers.SimpleStack(
+            new WorldStackId("Virgile"),
+            player.Id,
+            new WorldPosition(4, 4),
+            TestHelpers.StackUnitGrid(stackDefinitions, [(leader, GridPosition.FrontBottom)]),
+            movementPoints: 20);
+
+        (GameSession session, _) = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithDefinition(leaderDefinition)
+            .WithDefinition(modifier)
+            .WithStack(stack)
+            .WithSubrace(TestHelpers.NeutralSubrace)
+            .BuildSession();
+
+        session.World.DispatchCommand(new WorldStartGameCommand());
+
+        GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
+        GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
+        ManagementScreenViewModel management = new(gameModel, gameViewModel, ManagementScreenType.Stack, ScreenMusic.Keep, null, owner => new MapStackTabViewModel(gameModel, gameViewModel, owner, stack.Id));
+        MapStackTabViewModel screen = Assert.IsOfType<MapStackTabViewModel>(management.Tab);
+
+        UnitDetailsViewModel leaderDetails = Assert.NotNull(FindSlot(screen.UnitGrid, GridPosition.FrontBottom).Details);
+
+        Assert.That(leaderDetails.PermanentModifierEntries, Is.EqualTo(new UnitPermanentModifierEntryViewModel[]
+        {
+            new UnitPermanentModifierViewModel(UnitPermanentModifierType.Common, IconMoniker.Hitpoint, "+20 hit points", "Permanent", null, 1, []),
+            new UnitPermanentModifierViewModel(UnitPermanentModifierType.Common, IconMoniker.Armor, "+15 armor", "Permanent", null, 1, []),
+            new UnitPermanentModifierViewModel(UnitPermanentModifierType.Common, IconMoniker.Damage, "+50% damage", "Permanent", null, 1, []),
+            new UnitPermanentModifierViewModel(UnitPermanentModifierType.Common, IconMoniker.LearnAbility, "-10 accuracy", "Permanent", null, 1, []),
+            new UnitPermanentModifierViewModel(UnitPermanentModifierType.Common, IconMoniker.Heal, "+5 healing", "Permanent", null, 1, []),
+            new UnitPermanentModifierViewModel(UnitPermanentModifierType.Common, IconMoniker.Initiative, "+10% initiative", "Permanent", null, 1, []),
+            new UnitPermanentModifierViewModel(UnitPermanentModifierType.Common, IconMoniker.Experience, "+25% experience for killing this unit", "Permanent", null, 1, []),
+            new UnitPermanentModifierViewModel(UnitPermanentModifierType.Common, IconMoniker.LearnAbility, "-10% experience to the next level", "Permanent", null, 1, []),
+            new UnitPermanentModifierViewModel(UnitPermanentModifierType.Leadership, IconMoniker.Leadership, "+1 leadership", "Permanent", null, 1, []),
+            new UnitPermanentModifierOverflowViewModel(
+            [
+                new UnitPermanentModifierViewModel(UnitPermanentModifierType.Common, IconMoniker.Movement, "+2 movement", "Permanent", null, 1, []),
+                new UnitPermanentModifierViewModel(UnitPermanentModifierType.Common, IconMoniker.Vision, "+1 vision", "Permanent", null, 1, []),
+                new UnitPermanentModifierViewModel(UnitPermanentModifierType.Common, IconMoniker.ThiefSpy, "+10 thief protection", "Permanent", null, 1, [])
+            ])
+        }));
+    }
 }

@@ -9,7 +9,7 @@ internal sealed record UnitPermanentModifierViewModel(
     string? Description,
     string? Effects,
     int Count,
-    IReadOnlyList<UnitPermanentModifierSourceViewModel> Sources)
+    IReadOnlyList<UnitPermanentModifierSourceViewModel> Sources) : UnitPermanentModifierEntryViewModel
 {
     public string CountText => $"×{Count}";
 

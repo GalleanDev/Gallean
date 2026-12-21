@@ -31,7 +31,7 @@
     <ItemsControl Grid.Row="4"
                   Margin="0,14,0,0"
                   Classes="permanent-modifiers"
-                  ItemsSource="{Binding Details.PermanentModifiers}"
+                  ItemsSource="{Binding Details.PermanentModifierEntries}"
                   IsVisible="{Binding Details.PermanentModifiers.Count, Converter={x:Static local:GreaterThanConverter.Instance}, ConverterParameter=0}" />
   </Grid>
 
