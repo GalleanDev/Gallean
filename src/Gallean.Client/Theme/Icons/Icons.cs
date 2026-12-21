@@ -59,6 +59,7 @@ internal static partial class Icons
             IconMoniker.Exit => ExitIcon,
             IconMoniker.Expand => ExpandIcon,
             IconMoniker.Experience => ExperienceIcon,
+            IconMoniker.FastForward => FastForwardIcon,
             IconMoniker.Fortification => FortificationIcon,
             IconMoniker.Frostbite => FrostbiteIcon,
             IconMoniker.Gold => GoldIcon,

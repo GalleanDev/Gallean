@@ -50,6 +50,7 @@ internal enum IconMoniker
     Exit,
     Expand,
     Experience,
+    FastForward,
     Fortification,
     Frostbite,
     Gold,

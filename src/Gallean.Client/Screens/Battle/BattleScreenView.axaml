@@ -479,7 +479,7 @@
                   </StackPanel>
                 </ToolTip>
               </ToolTip.Tip>
-              <local:IconVisual Moniker="ChevronsRight" />
+              <local:IconVisual Moniker="FastForward" />
             </Button>
           </local:HotkeyHint>
           <Button Classes="iron-socket" Background="{StaticResource IronSocketGreenBackgroundBrush}" Command="{Binding OpenLogCommand}">

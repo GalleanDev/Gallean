@@ -297,7 +297,7 @@
                             <Button x:Name="ContinueButton"
                                     Classes="iron-socket"
                                     Command="{Binding #Screen.((local:WorldScreenViewModel)DataContext).ContinuePathCommand}">
-                              <local:IconVisual Moniker="ChevronsRight" />
+                              <local:IconVisual Moniker="FastForward" />
                             </Button>
                           </local:HotkeyHint>
                           <local:AnchorPanel Classes="world-caption-anchor" IsVisible="{Binding #ContinueButton.IsPointerOver}">
@@ -447,7 +447,7 @@
               </Border>
             </StackPanel>
             <StackPanel Classes="world-caption" IsVisible="{Binding IsFastForward}">
-              <local:IconVisual Moniker="ChevronsRight" />
+              <local:IconVisual Moniker="FastForward" />
               <local:OutlinedTextBlock Classes="world-caption" Text="{local:Text 'Fast forward'}" />
             </StackPanel>
           </local:AnchorPanel>

@@ -3,8 +3,8 @@ namespace Gallean.Client;
 internal static partial class Icons
 {
     private static readonly IconGeometry ChevronsRightIcon = Create(
-        viewBox: 100,
+        viewBox: 24,
         offsetX: 0,
         offsetY: 0,
-        path: "F0 M 10 15 L 27 18 L 57 50 L 27 82 L 10 85 L 36 50 Z M 44 15 L 61 18 L 91 50 L 61 82 L 44 85 L 70 50 Z");
+        path: "M 5.8 4.5 L 13.3 12 L 5.8 19.5 L 3.7 17.4 L 9.1 12 L 3.7 6.6 Z M 12.8 4.5 L 20.3 12 L 12.8 19.5 L 10.7 17.4 L 16.1 12 L 10.7 6.6 Z");
 }
