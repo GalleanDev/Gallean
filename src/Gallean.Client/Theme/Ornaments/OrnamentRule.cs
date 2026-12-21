@@ -75,19 +75,23 @@ internal sealed partial class OrnamentRule : Control
         double start = end - ((periods + crest) * period);
         Geometry wave = OrnamentShape.Wave(periods + crest, period, height * 0.4, crest);
         Geometry swash = OrnamentShape.Swash(period, height, Size * 0.8);
+        Rect rect = new(0, top - height, Bounds.Width, height * 3);
 
-        foreach (Matrix side in new[] { Matrix.Identity, OrnamentPlacement.MirrorHorizontally(center.X) })
+        using (context.PushClip(rect))
         {
-            using (context.PushTransform(Matrix.CreateTranslation(start, top + (height * 0.6)) * side))
+            foreach (Matrix side in new[] { Matrix.Identity, OrnamentPlacement.MirrorHorizontally(center.X) })
             {
-                context.DrawGeometry(null, hairline, wave);
-            }
-
-            for (int index = 0; index < periods; index++)
-            {
-                using (context.PushTransform(Matrix.CreateTranslation(start + (index * period), top) * side))
+                using (context.PushTransform(Matrix.CreateTranslation(start, top + (height * 0.6)) * side))
                 {
-                    context.DrawGeometry(brush, null, swash);
+                    context.DrawGeometry(null, hairline, wave);
+                }
+
+                for (int index = 0; index < periods; index++)
+                {
+                    using (context.PushTransform(Matrix.CreateTranslation(start + (index * period), top) * side))
+                    {
+                        context.DrawGeometry(brush, null, swash);
+                    }
                 }
             }
         }
