@@ -103,10 +103,29 @@ public sealed class CursorAnimationTests
         surface.Canvas.Clear(SKColors.Blue);
         using SKImage image = surface.Snapshot();
 
-        using CursorAnimation cursorAnimation = CursorAnimation.Create(arrow, overlay: null, new CursorDragImage(image, new Size(76.0, 91.0)), 1.0);
+        using CursorAnimation cursorAnimation = CursorAnimation.Create(arrow, overlay: null, new CursorDragImage(image, new Size(76.0, 91.0), new Point(38.0, 45.5)), 1.0);
 
         Assert.That(cursorAnimation.FrameCount, Is.EqualTo(1));
         Assert.That(cursorAnimation.Size, Is.EqualTo(new PixelSize(76, 97)));
         Assert.That(cursorAnimation.HotSpot, Is.EqualTo(new PixelPoint(38, 46)));
+    }
+
+    [AvaloniaTest]
+    public void DragImageAnchorTest()
+    {
+        TestAssetProviderBuilder builder = new();
+        Animation arrow = builder.CreateAnimation(
+            new AssetAnimationMetadata(1, 24, 54, -3, -3, TriggerFrame: null, SecondTriggerFrame: null),
+            [builder.CreateSprite(SKColors.Red, 24, 54, -3, -3)]);
+
+        using SKSurface surface = SKSurface.Create(new SKImageInfo(76, 91));
+        surface.Canvas.Clear(SKColors.Blue);
+        using SKImage image = surface.Snapshot();
+
+        using CursorAnimation cursorAnimation = CursorAnimation.Create(arrow, overlay: null, new CursorDragImage(image, new Size(76.0, 91.0), new Point(38.0, 70.0)), 1.0);
+
+        Assert.That(cursorAnimation.FrameCount, Is.EqualTo(1));
+        Assert.That(cursorAnimation.Size, Is.EqualTo(new PixelSize(76, 121)));
+        Assert.That(cursorAnimation.HotSpot, Is.EqualTo(new PixelPoint(38, 70)));
     }
 }

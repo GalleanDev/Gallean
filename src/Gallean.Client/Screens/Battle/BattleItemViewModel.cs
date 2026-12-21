@@ -35,7 +35,7 @@ internal sealed partial class BattleItemViewModel(
         {
             if (CanUse)
             {
-                return new DragPreview(SpriteKey, DragPreviewType.Item);
+                return new DragPreview(SpriteKey, DragPreviewType.BattleItem);
             }
             else
             {

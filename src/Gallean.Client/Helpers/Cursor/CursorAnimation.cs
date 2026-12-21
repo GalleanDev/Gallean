@@ -82,7 +82,7 @@ internal sealed class CursorAnimation : IDisposable
         float width = (float)dragImage.Size.Width;
         float height = (float)dragImage.Size.Height;
 
-        return SKRect.Create(-width / 2.0f, -height / 2.0f, width, height);
+        return SKRect.Create((float)-dragImage.Anchor.X, (float)-dragImage.Anchor.Y, width, height);
     }
 
     private void Add(Sprite arrow, Sprite? overlay, CursorDragImage? dragImage, int left, int top, double scaling)

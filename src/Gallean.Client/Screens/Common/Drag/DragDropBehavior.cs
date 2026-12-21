@@ -19,6 +19,8 @@ internal sealed class DragDropBehavior(Control view)
     private static readonly Size SmallUnitImageSize = new(76, 91);
     private static readonly Size LargeUnitImageSize = new(156, 91);
     private static readonly Size ItemImageSize = new(78, 78);
+    private static readonly Size BattleItemImageSize = new(65.83, 82.57);
+    private static readonly Point BattleItemImageAnchor = new(32.92, 66.42);
 
     private DragDropViewModel? dragDrop;
     private CursorDragImage? dragImage;
@@ -46,7 +48,19 @@ internal sealed class DragDropBehavior(Control view)
         {
             DragPreviewType.SmallUnit => SmallUnitImageSize,
             DragPreviewType.LargeUnit => LargeUnitImageSize,
-            DragPreviewType.Item => ItemImageSize
+            DragPreviewType.Item => ItemImageSize,
+            DragPreviewType.BattleItem => BattleItemImageSize
+        };
+    }
+
+    private static Point GetImageAnchor(DragPreviewType type)
+    {
+        return type switch
+        {
+            DragPreviewType.SmallUnit => new Rect(SmallUnitImageSize).Center,
+            DragPreviewType.LargeUnit => new Rect(LargeUnitImageSize).Center,
+            DragPreviewType.Item => new Rect(ItemImageSize).Center,
+            DragPreviewType.BattleItem => BattleItemImageAnchor
         };
     }
 
@@ -66,6 +80,7 @@ internal sealed class DragDropBehavior(Control view)
     {
         double pixelScale = scale * renderScaling;
         Size size = GetImageSize(preview.Type);
+        Point anchor = GetImageAnchor(preview.Type);
         PixelSize pixelSize = PixelSize.FromSize(size, pixelScale);
         Vector dpi = new(96 * pixelScale, 96 * pixelScale);
 
@@ -94,7 +109,7 @@ internal sealed class DragDropBehavior(Control view)
 
         SKImage image = SKImage.FromBitmap(pixels);
 
-        return new CursorDragImage(image, size * scale);
+        return new CursorDragImage(image, size * scale, anchor * scale);
     }
 
     private Visual? FindElementAt<T>(Point point) where T : class

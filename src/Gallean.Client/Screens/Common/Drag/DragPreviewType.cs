@@ -4,5 +4,6 @@ internal enum DragPreviewType
 {
     SmallUnit,
     LargeUnit,
-    Item
+    Item,
+    BattleItem
 }
