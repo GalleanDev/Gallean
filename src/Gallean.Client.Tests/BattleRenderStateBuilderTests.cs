@@ -2150,7 +2150,7 @@ public sealed class BattleRenderStateBuilderTests
             Units: [],
             Placeholders: [],
             HitTargets: [],
-            BattleLightConfiguration.MakeMidday([]),
+            BattleLightConfiguration.MakeMidday([]) with { ContactShadowOpacity = 0.5 },
             [BattleFluidConfiguration.MakeFog()],
             BattleRainConfiguration.MakeDefault(),
             SnowConfiguration: null,
@@ -2200,7 +2200,7 @@ public sealed class BattleRenderStateBuilderTests
                 BattleLight.MakeLantern(new Point(1089.0, 123.0), range: 122.0, power: 1.90),
                 BattleLight.MakeLantern(new Point(429.0, 91.0), range: 173.0, power: 2.05),
                 BattleLight.MakeLantern(new Point(617.0, 79.0), range: 178.0, power: 1.99)
-            ]),
+            ]) with { ContactShadowOpacity = 0.5 },
             [BattleFluidConfiguration.MakeFog()],
             BattleRainConfiguration.MakeDefault(),
             SnowConfiguration: null,
@@ -2342,7 +2342,7 @@ public sealed class BattleRenderStateBuilderTests
             Units: [],
             Placeholders: [],
             HitTargets: [],
-            BattleLightConfiguration.MakeMidday([]),
+            BattleLightConfiguration.MakeMidday([]) with { ContactShadowOpacity = 0.5 },
             [BattleFluidConfiguration.MakeFog()],
             RainConfiguration: null,
             SnowConfiguration: null,
@@ -2386,7 +2386,7 @@ public sealed class BattleRenderStateBuilderTests
             Units: [],
             Placeholders: [],
             HitTargets: [],
-            BattleLightConfiguration.MakeMidday([]) with { Storm = BattleStormConfiguration.MakeDefault() },
+            BattleLightConfiguration.MakeMidday([]) with { ContactShadowOpacity = 0.5, Storm = BattleStormConfiguration.MakeDefault() },
             [BattleFluidConfiguration.MakeFog()],
             BattleRainConfiguration.MakeDefault(),
             SnowConfiguration: null,
@@ -2430,7 +2430,7 @@ public sealed class BattleRenderStateBuilderTests
             Units: [],
             Placeholders: [],
             HitTargets: [],
-            BattleLightConfiguration.MakeDusk([]),
+            BattleLightConfiguration.MakeDusk([]) with { ContactShadowOpacity = 0.5 },
             [BattleFluidConfiguration.MakeFog()],
             BattleRainConfiguration.MakeDefault(),
             SnowConfiguration: null,
@@ -2835,6 +2835,50 @@ public sealed class BattleRenderStateBuilderTests
             RainConfiguration: null,
             BattleSnowConfiguration.MakeLeftToRight(),
             new AnimationRate(30.0));
+
+        Assert.That(renderState, Is.EqualTo(expected));
+    }
+
+    [Test]
+    public void DarkBackgroundTest()
+    {
+        BattleState state = new(
+            UnitGrid<BattleUnit>.Empty,
+            UnitGrid<BattleUnit>.Empty,
+            new BattleUnitTurn(new BattleUnitId(1), BattleUnitTurnType.Normal),
+            TurnQueue: [],
+            WaitingQueue: [],
+            Items: [],
+            CurrentRound: BattleRound.Normal(1),
+            Outcome: null,
+            Modifiers: BattleModifiers.None,
+            Info: TestHelpers.SimpleBattleInfo());
+
+        IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder().Build();
+        IUnitStatsProvider stats = new UnitStatsProvider(definitions, new GlobalVariables(), GameScenarioProvider.Empty.Definition);
+        IAssetMetadataProvider assetMetadata = new TestMetadataProviderBuilder().Build();
+        AssetSpriteKey.BattleBackground background = new(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 1) { ModId = null };
+
+        BattleRenderState renderState = new BattleRenderStateBuilder(
+            state, state, stats, definitions, TestGameTextProvider.Instance, assetMetadata, background, new BattleEnvironment(BattleTimeOfDay.Midday, Rain: false, Storm: false, Snow: false, BattleWindDirection.RightToLeft),
+            positions: new BattlePositions(Attacker: BattlePosition.Left, Defender: BattlePosition.Right),
+            isAiTurn: false,
+            selectedTarget: null,
+            actionTargets: new Dictionary<BattleGridTile, BattleActionTarget>(),
+            previousState: null).BuildState();
+
+        BattleRenderState expected = new(
+            ModId: null,
+            background,
+            new BattleMarkerConfiguration(0.40, 0.55),
+            Units: [],
+            Placeholders: [],
+            HitTargets: [],
+            BattleLightConfiguration.MakeMidday([]) with { ContactShadowOpacity = 0.6, UnitExposure = 0.75 },
+            [BattleFluidConfiguration.MakeFog()],
+            RainConfiguration: null,
+            SnowConfiguration: null,
+            new AnimationRate(15.0));
 
         Assert.That(renderState, Is.EqualTo(expected));
     }

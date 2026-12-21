@@ -10,6 +10,7 @@ internal sealed partial class BattleRenderContentProvider
     private readonly Part<BattleRenderState, AssetSpriteKey.BattleBackground, IReadOnlyList<BattleFluidShaderProgram>> fluidShaderPart = new(static state => state.Background);
     private readonly Part<BattleRenderState, AssetSpriteKey.BattleBackground, BattleRainShaderProgram> rainShaderPart = new(static state => state.Background);
     private readonly Part<BattleRenderState, (AssetSpriteKey.BattleBackground, BattleSnowConfiguration?), BattleSnowShaderProgram> snowShaderPart = new(static state => (state.Background, state.SnowConfiguration));
+    private readonly Part<BattleRenderState, AssetSpriteKey.BattleBackground, BattleGroundCoverShaderProgram> groundCoverShaderPart = new(static state => state.Background);
     private readonly Part<BattleRenderState, AssetSpriteKey.BattleBackground, SKImage> fluidStillPart = new(static state => state.Background);
     private readonly Part<BattleRenderState, (AssetSpriteKey.BattleBackground, BattleLightConfiguration), BattleShadowShaderProgram> shadowShaderPart = new(static state => (state.Background, state.LightConfiguration));
     private readonly ColorTableShaderProgram colorTableShaderProgram = new();
@@ -26,11 +27,12 @@ internal sealed partial class BattleRenderContentProvider
         BattleUnitShaderProgram unitShaderProgram = unitShaderPart.Resolve(state, current => Unit.BuildShaderProgram(current.Background, fluidStill, assets));
         BattleRainShaderProgram rainShaderProgram = rainShaderPart.Resolve(state, current => Rain.BuildShaderProgram(current.Background, current.RainConfiguration, assets));
         BattleSnowShaderProgram snowShaderProgram = snowShaderPart.Resolve(state, current => Snow.BuildShaderProgram(current.Background, current.SnowConfiguration, assets));
+        BattleGroundCoverShaderProgram groundCoverShaderProgram = groundCoverShaderPart.Resolve(state, current => GroundCover.BuildShaderProgram(current.Background, assets));
 
         BattleShadowShaderProgram shadowShaderProgram = shadowShaderPart.Resolve(state, current => Shadow.BuildShaderProgram(current.LightConfiguration, ground));
         double shadowStrength = Shadow.GetStrength(state.LightConfiguration, ground);
 
-        return new BattleRenderContent(ground, unitShaderProgram, colorTableShaderProgram, backgroundShaderProgram, fluidShaderPrograms, fluidCoverShaderProgram, rainShaderProgram, snowShaderProgram, shadowShaderProgram, transitionShaderProgram, sideSwitchShaderProgram, shadowStrength);
+        return new BattleRenderContent(ground, unitShaderProgram, colorTableShaderProgram, backgroundShaderProgram, fluidShaderPrograms, fluidCoverShaderProgram, groundCoverShaderProgram, rainShaderProgram, snowShaderProgram, shadowShaderProgram, transitionShaderProgram, sideSwitchShaderProgram, shadowStrength);
     }
 
     private static SKShader BuildSceneShader(SKImage image, SKRect scene, SKShaderTileMode tileX, SKShaderTileMode tileY)

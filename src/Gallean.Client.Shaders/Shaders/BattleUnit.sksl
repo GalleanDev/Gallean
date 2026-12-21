@@ -11,6 +11,7 @@ uniform float3 sunDirection;
 uniform float3 sunRadiance;
 uniform float3 sunGrade;
 uniform float3 skyRadiance;
+uniform float exposure;
 uniform float2 ambientSize;
 uniform float2 reflectionSize;
 uniform float2 sceneOffset;
@@ -133,7 +134,7 @@ half4 main(float2 coord) {
     float3 ambientLight = mix(sampleEnvironment(normal, ambientSize, false), skyRadiance, skyWeight);
     float3 reflectedLight = sampleEnvironment(reflect(-View, normal), reflectionSize, true) * reflectance * smoothness * smoothness;
 
-    float3 lit = linearToSrgb(clamp(srgbToLinear(color) * (light + ambientLight) + reflectedLight, 0.0, 1.0));
+    float3 lit = linearToSrgb(clamp((srgbToLinear(color) * (light + ambientLight) + reflectedLight) * exposure, 0.0, 1.0));
     float3 mixed = mix(color, lit, sourceAlpha) + highlight(surfaceNormal) * sourceAlpha;
     return half4(half3(mixed * sourceAlpha), half(sourceAlpha));
 }

@@ -17,7 +17,9 @@ internal sealed record BattleLightConfiguration(
     double ShadowContrast,
     double ShadowRiseLimit,
     double ShadowPenumbraLimit,
+    double ContactShadowOpacity,
     double UnitSkyGain,
+    double UnitExposure,
     double BackgroundAmbient,
     double BackgroundShadingCap,
     double BackgroundRollOffThreshold,
@@ -50,7 +52,9 @@ internal sealed record BattleLightConfiguration(
                ShadowContrast.Equals(other.ShadowContrast) &&
                ShadowRiseLimit.Equals(other.ShadowRiseLimit) &&
                ShadowPenumbraLimit.Equals(other.ShadowPenumbraLimit) &&
+               ContactShadowOpacity.Equals(other.ContactShadowOpacity) &&
                UnitSkyGain.Equals(other.UnitSkyGain) &&
+               UnitExposure.Equals(other.UnitExposure) &&
                BackgroundAmbient.Equals(other.BackgroundAmbient) &&
                BackgroundShadingCap.Equals(other.BackgroundShadingCap) &&
                BackgroundRollOffThreshold.Equals(other.BackgroundRollOffThreshold) &&
@@ -76,7 +80,9 @@ internal sealed record BattleLightConfiguration(
         hash.Add(ShadowContrast);
         hash.Add(ShadowRiseLimit);
         hash.Add(ShadowPenumbraLimit);
+        hash.Add(ContactShadowOpacity);
         hash.Add(UnitSkyGain);
+        hash.Add(UnitExposure);
         hash.Add(BackgroundAmbient);
         hash.Add(BackgroundShadingCap);
         hash.Add(BackgroundRollOffThreshold);
@@ -130,7 +136,9 @@ internal sealed record BattleLightConfiguration(
             ShadowContrast: 2.2,
             ShadowRiseLimit: 0.5,
             ShadowPenumbraLimit: 12.0,
+            ContactShadowOpacity: 0.3,
             UnitSkyGain: 0.2,
+            UnitExposure: 1.0,
             BackgroundAmbient: 0.22,
             BackgroundShadingCap: 0.5,
             BackgroundRollOffThreshold: 0.85,

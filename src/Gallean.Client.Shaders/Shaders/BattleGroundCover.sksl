@@ -1,0 +1,156 @@
+uniform shader background;
+uniform shader normals;
+uniform shader ground;
+uniform shader source;
+
+uniform float3 groundNormal;
+uniform float2 stand;
+uniform float extent;
+
+const float3 LuminanceWeights = float3(0.2126, 0.7152, 0.0722);
+const float GoldenAngle = 2.39996323;
+const int ContrastSampleCount = 8;
+const float ContrastRadius = 2.0;
+const float ContrastBias = 0.005;
+const float ContrastGain = 25.0;
+const int GrowthSampleCount = 5;
+const float GrowthRadius = 5.0;
+const float GrowthFacing = 0.74;
+const float GroundFacing = 0.9;
+const float GrowthHeight = 14.0;
+const int FrontSampleCount = 3;
+const float FrontReach = 4.0;
+const float BaseFraction = 0.3;
+const float EdgeFeather = 2.0;
+const int FootSampleCount = 8;
+const float FootStep = 2.0;
+const float CoverageThreshold = 0.5;
+const int LowerSampleCount = 2;
+const float LowerStep = 3.0;
+const float ExtentFeather = 4.0;
+
+float luminance(float2 coord) {
+    return dot(float3(background.eval(coord).rgb), LuminanceWeights);
+}
+
+float contrast(float2 coord) {
+    float average = 0.0;
+
+    for (int index = 0; index < ContrastSampleCount; index++) {
+        float angle = float(index) * GoldenAngle;
+
+        average += luminance(coord + ContrastRadius * float2(cos(angle), sin(angle)));
+    }
+
+    average /= float(ContrastSampleCount);
+
+    return clamp((luminance(coord) - average + ContrastBias) * ContrastGain, 0.0, 1.0);
+}
+
+float growth(float2 coord) {
+    float3 normal = float3(normals.eval(coord).rgb) * 2.0 - 1.0;
+
+    for (int index = 0; index < GrowthSampleCount; index++) {
+        float angle = float(index) * GoldenAngle;
+
+        normal += float3(normals.eval(coord + GrowthRadius * float2(cos(angle), sin(angle))).rgb) * 2.0 - 1.0;
+    }
+
+    return 1.0 - smoothstep(GrowthFacing, GroundFacing, dot(normalize(normal), groundNormal));
+}
+
+float frontGrowth(float2 coord, float foot) {
+    float front = 1.0;
+
+    for (int index = 1; index <= FrontSampleCount; index++) {
+        float progress = float(index) / float(FrontSampleCount);
+
+        front = min(front, growth(float2(coord.x, mix(coord.y, foot + FrontReach, progress))));
+    }
+
+    return front;
+}
+
+float sampleCoverage(float2 coord) {
+    return float(source.eval(coord).a);
+}
+
+float footAltitude(float2 coord) {
+    float reach = float(FootSampleCount) * FootStep;
+    float altitude = reach;
+
+    for (int index = FootSampleCount; index >= 1; index--) {
+        float drop = float(index) * FootStep;
+
+        if (sampleCoverage(coord + float2(0.0, drop)) < CoverageThreshold) {
+            altitude = drop;
+        }
+    }
+
+    float middle = altitude - FootStep / 2.0;
+
+    if (altitude < reach && sampleCoverage(coord + float2(0.0, middle)) < CoverageThreshold) {
+        altitude = middle;
+    }
+
+    return altitude;
+}
+
+float lowerCoverage(float2 coord, float foot) {
+    float coverage = 0.0;
+
+    for (int index = 1; index <= LowerSampleCount; index++) {
+        float offset = float(index) * LowerStep;
+
+        coverage = max(coverage, sampleCoverage(float2(coord.x - offset, foot + offset)));
+        coverage = max(coverage, sampleCoverage(float2(coord.x + offset, foot + offset)));
+    }
+
+    return coverage;
+}
+
+half4 main(float2 coord) {
+    float reach = float(FootSampleCount) * FootStep;
+    float limit = extent + ExtentFeather;
+
+    if (coord.y <= stand.y - limit - reach || coord.y >= stand.y + limit) {
+        return half4(0.0);
+    }
+
+    if (sampleCoverage(coord) <= 0.0) {
+        return half4(0.0);
+    }
+
+    float backdrop = growth(coord);
+
+    if (backdrop <= 0.0) {
+        return half4(0.0);
+    }
+
+    float altitude = footAltitude(coord);
+
+    if (altitude >= GrowthHeight) {
+        return half4(0.0);
+    }
+
+    float foot = coord.y + altitude;
+    float lower = lowerCoverage(coord, foot);
+    float weight = (1.0 - smoothstep(extent, limit, abs(foot - stand.y))) * (1.0 - smoothstep(0.0, CoverageThreshold, lower));
+
+    if (weight <= 0.0) {
+        return half4(0.0);
+    }
+
+    float density = min(backdrop, frontGrowth(coord, foot));
+
+    if (density <= 0.0) {
+        return half4(0.0);
+    }
+
+    float height = GrowthHeight * density;
+    float base = 1.0 - smoothstep(0.0, BaseFraction * height, altitude);
+    float edge = clamp((contrast(coord) * height - altitude) / EdgeFeather, 0.0, 1.0);
+    float coverage = max(base, edge) * min(density * 2.0, 1.0) * weight;
+
+    return ground.eval(coord) * half(coverage);
+}

@@ -638,7 +638,45 @@ internal sealed class BattleRenderStateBuilder(
             BattleTimeOfDay.Dusk => BattleLightConfiguration.MakeDusk(lights)
         };
 
-        return configuration with { Storm = ResolveStormConfiguration(environment, rainConfiguration) };
+        return configuration with
+        {
+            ContactShadowOpacity = ResolveContactShadowOpacity(background),
+            UnitExposure = ResolveUnitExposure(background),
+            Storm = ResolveStormConfiguration(environment, rainConfiguration)
+        };
+    }
+
+    private static double ResolveContactShadowOpacity(AssetSpriteKey.BattleBackground background)
+    {
+        return (background.Location, background.Variant) switch
+        {
+            (AssetSpriteKey.BattleLocation.Terrain { Value: WorldMapTerrain.Human }, 1) => 0.6,
+            (AssetSpriteKey.BattleLocation.Terrain { Value: WorldMapTerrain.Neutral }, 0 or 1) => 0.5,
+            (AssetSpriteKey.BattleLocation.Terrain { Value: WorldMapTerrain.Undead }, _) => 0.5,
+            (AssetSpriteKey.BattleLocation.Terrain { Value: WorldMapTerrain.Elf }, _) => 0.5,
+            (AssetSpriteKey.BattleLocation.Terrain { Value: WorldMapTerrain.Heretic }, _) => 0.5,
+            (AssetSpriteKey.BattleLocation.Terrain, _) => 0.3,
+            (AssetSpriteKey.BattleLocation.City, 3) => 0.5,
+            (AssetSpriteKey.BattleLocation.City, _) => 0.3,
+            (AssetSpriteKey.BattleLocation.Ruin, _) => 0.3,
+            (AssetSpriteKey.BattleLocation.Capital { Race: WorldRace.Heretic or WorldRace.Undead }, _) => 0.5,
+            (AssetSpriteKey.BattleLocation.Capital, _) => 0.3,
+            (AssetSpriteKey.BattleLocation.Boat, _) => 0.3
+        };
+    }
+
+    private static double ResolveUnitExposure(AssetSpriteKey.BattleBackground background)
+    {
+        return (background.Location, background.Variant) switch
+        {
+            (AssetSpriteKey.BattleLocation.Terrain { Value: WorldMapTerrain.Human }, 1) => 0.75,
+            (AssetSpriteKey.BattleLocation.Terrain { Value: WorldMapTerrain.Neutral }, 0) => 0.85,
+            (AssetSpriteKey.BattleLocation.Terrain, _) => 1.0,
+            (AssetSpriteKey.BattleLocation.City, _) => 1.0,
+            (AssetSpriteKey.BattleLocation.Ruin, _) => 1.0,
+            (AssetSpriteKey.BattleLocation.Capital, _) => 1.0,
+            (AssetSpriteKey.BattleLocation.Boat, _) => 1.0
+        };
     }
 
     private static BattleMarkerConfiguration ResolveMarkerConfiguration(AssetSpriteKey.BattleBackground background)

@@ -125,6 +125,13 @@ internal static class BattleRenderLayout
         return ScaleToBattlefield(GetFoot(footprint));
     }
 
+    public static Point GetStandPoint(BattleGridFootprint footprint)
+    {
+        Rect stand = GetContentBounds(GetUnitPlacement(footprint), new Rect(StandPoint.X, StandPoint.Y, 0, 0));
+
+        return stand.Position;
+    }
+
     public static Vector GetImpactDirection(BattleGridFootprint source, BattleGridFootprint target)
     {
         Vector between = GetFootPoint(target) - GetFootPoint(source);
@@ -212,13 +219,6 @@ internal static class BattleRenderLayout
         {
             return foot;
         }
-    }
-
-    private static Point GetStandPoint(BattleGridFootprint footprint)
-    {
-        Rect stand = GetContentBounds(GetUnitPlacement(footprint), new Rect(StandPoint.X, StandPoint.Y, 0, 0));
-
-        return stand.Position;
     }
 
     private static double GetDepth(BattleGridFootprint footprint)
