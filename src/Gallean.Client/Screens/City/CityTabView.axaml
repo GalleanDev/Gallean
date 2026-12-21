@@ -19,8 +19,8 @@
           <local:PagedStackPanel Overflow="16" FillsAvailableSpace="True" MaxRows="3">
             <local:PagedStackPanel.SlotTemplate>
               <Template>
-                <Panel Classes="inventory-slot empty">
-                  <local:PlateChrome Classes="socket" />
+                <Panel Classes="inventory-slot empty" RenderOptions.BitmapInterpolationMode="HighQuality">
+                  <Image Classes="inventory-slot-face" />
                 </Panel>
               </Template>
             </local:PagedStackPanel.SlotTemplate>
@@ -56,10 +56,6 @@
 
     <Style Selector="ContentControl.ornament-panel">
       <Setter Property="Background" Value="{StaticResource CapitalScenePanelBodyGradientBrush}" />
-    </Style>
-
-    <Style Selector="Panel.inventory-slot.empty">
-      <Setter Property="Opacity" Value="0.55" />
     </Style>
 
     <Style Selector="Button.pill.action">

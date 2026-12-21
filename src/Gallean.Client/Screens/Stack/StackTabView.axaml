@@ -79,8 +79,8 @@
           <local:PagedStackPanel Overflow="16" FillsAvailableSpace="True">
             <local:PagedStackPanel.SlotTemplate>
               <Template>
-                <Panel Classes="inventory-slot empty">
-                  <local:PlateChrome Classes="socket" />
+                <Panel Classes="inventory-slot empty" RenderOptions.BitmapInterpolationMode="HighQuality">
+                  <Image Classes="inventory-slot-face" />
                 </Panel>
               </Template>
             </local:PagedStackPanel.SlotTemplate>
@@ -113,9 +113,6 @@
     <Style Selector="local|PagedItemsControl.inventory /template/ Button.page-arrow local|IconVisual">
       <Setter Property="RenderTransform" Value="rotate(90deg)" />
     </Style>
-    <Style Selector="Panel.inventory-slot.empty">
-      <Setter Property="Opacity" Value="0.55" />
-    </Style>
 
     <Style Selector="local|PagedItemsControl.bag">
       <Setter Property="ItemsPanel">
@@ -123,8 +120,8 @@
           <local:PagedStackPanel Overflow="16" FillsAvailableSpace="True" MaxRows="1">
             <local:PagedStackPanel.SlotTemplate>
               <Template>
-                <Panel Classes="inventory-slot empty">
-                  <local:PlateChrome Classes="socket" />
+                <Panel Classes="inventory-slot empty" RenderOptions.BitmapInterpolationMode="HighQuality">
+                  <Image Classes="inventory-slot-face" />
                 </Panel>
               </Template>
             </local:PagedStackPanel.SlotTemplate>

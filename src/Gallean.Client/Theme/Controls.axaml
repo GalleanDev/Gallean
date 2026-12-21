@@ -1385,21 +1385,17 @@
     <Setter Property="CornerRadius" Value="{StaticResource RadiusMd}" />
   </Style>
 
-  <Style Selector="local|PlateChrome.panel">
-    <Setter Property="Shape" Value="Panel" />
-    <Setter Property="PanelRadius" Value="{StaticResource RadiusPanel}" />
-    <Setter Property="Stroke" Value="{StaticResource PanelOrnamentBorderGradientBrush}" />
-    <Setter Property="StrokeThickness" Value="1.5" />
-    <Setter Property="Trim" Value="{StaticResource PillBorderGradientBrush}" />
-    <Setter Property="OuterShadow" Value="{StaticResource PlateOuterShadowBrush}" />
-    <Setter Property="Outline" Value="{StaticResource PillOutlineBrush}" />
-  </Style>
-
   <Style Selector="local|TextureFrameVisual.iron-frame">
     <Setter Property="Margin" Value="-8" />
     <Setter Property="IsHitTestVisible" Value="False" />
     <Setter Property="Texture" Value="avares://Gallean.Client/Theme/Assets/IronFrame.webp" />
     <Setter Property="FrameThickness" Value="52" />
+  </Style>
+
+  <Style Selector="local|TextureFrameVisual.panel-frame">
+    <Setter Property="IsHitTestVisible" Value="False" />
+    <Setter Property="Texture" Value="avares://Gallean.Client/Theme/Assets/PanelFrame.webp" />
+    <Setter Property="FrameThickness" Value="11" />
   </Style>
 
   <Style Selector="ContentControl.ornament-panel">
@@ -1409,7 +1405,9 @@
     <Setter Property="Template">
       <ControlTemplate>
         <Panel Classes="cached">
-          <local:PlateChrome Classes="panel" Fill="{TemplateBinding Background}" />
+          <Border Margin="5" Background="{TemplateBinding Background}" />
+          <Border x:Name="PanelHighlight" Classes="panel-highlight" />
+          <local:TextureFrameVisual Classes="panel-frame" />
           <ContentPresenter x:Name="PART_ContentPresenter"
                             Margin="3"
                             Content="{TemplateBinding Content}"
@@ -1421,9 +1419,14 @@
       </ControlTemplate>
     </Setter>
   </Style>
-  <Style Selector="ContentControl.ornament-panel.highlighted /template/ local|PlateChrome">
-    <Setter Property="Glow" Value="{StaticResource PlateGlowBrush}" />
-    <Setter Property="GlowHalo" Value="{StaticResource PlateGlowHaloBrush}" />
+  <Style Selector="Border.panel-highlight">
+    <Setter Property="Margin" Value="8" />
+    <Setter Property="BorderThickness" Value="1.5" />
+    <Setter Property="BorderBrush" Value="{StaticResource AccentBrush}" />
+    <Setter Property="IsVisible" Value="False" />
+  </Style>
+  <Style Selector="ContentControl.ornament-panel.highlighted /template/ Border#PanelHighlight">
+    <Setter Property="IsVisible" Value="True" />
   </Style>
   <Style Selector=":is(TextBlock).panel-title">
     <Setter Property="VerticalAlignment" Value="Center" />

@@ -23,8 +23,9 @@
                             IsHitpointsVisible="False"
                             IsVisible="{Binding Type, Converter={x:Static local:EnumNotEqualsConverter.Instance}, ConverterParameter={x:Static local:DragPreviewType.Item}}" />
         <Panel Classes="drag-image-item"
+               RenderOptions.BitmapInterpolationMode="HighQuality"
                IsVisible="{Binding Type, Converter={x:Static local:EnumEqualsConverter.Instance}, ConverterParameter={x:Static local:DragPreviewType.Item}}">
-          <local:PlateChrome Classes="socket" />
+          <Image Classes="inventory-slot-face" />
           <local:SpriteVisual SpriteKey="{Binding SpriteKey}" Stretch="Uniform" />
         </Panel>
       </Panel>
@@ -119,7 +120,7 @@
   <Style Selector="local|UnitPortrait.drag-image-unit">
     <Setter Property="Margin" Value="0" />
   </Style>
-  <Style Selector="Panel.drag-image-item > local|PlateChrome">
+  <Style Selector="Panel.drag-image-item > Image.inventory-slot-face">
     <Setter Property="Margin" Value="3" />
   </Style>
 

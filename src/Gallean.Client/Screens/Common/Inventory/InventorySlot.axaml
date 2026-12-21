@@ -3,7 +3,7 @@
         xmlns:local="clr-namespace:Gallean.Client">
   <Styles.Resources>
     <DataTemplate x:Key="InventoryItemTemplate" x:DataType="local:InventoryItemViewModel">
-      <Button Classes="socket inventory-slot"
+      <Button Classes="inventory-slot"
               Classes.equipment="{Binding Type, Converter={x:Static local:EnumEqualsConverter.Instance}, ConverterParameter={x:Static local:InventoryItemType.Equipment}}"
               Classes.valuable="{Binding Type, Converter={x:Static local:EnumEqualsConverter.Instance}, ConverterParameter={x:Static local:InventoryItemType.Valuable}}"
               Classes.special="{Binding Type, Converter={x:Static local:EnumEqualsConverter.Instance}, ConverterParameter={x:Static local:InventoryItemType.Special}}">
@@ -16,9 +16,10 @@
               </StackPanel>
             </ToolTip.Tip>
           </local:SpriteVisual>
-          <Panel Classes="item-count"
+          <Panel Classes="item-count" RenderOptions.BitmapInterpolationMode="HighQuality"
                  IsVisible="{Binding Count, Converter={x:Static local:GreaterThanConverter.Instance}, ConverterParameter=1}">
-            <local:PlateChrome Classes="socket counter" />
+            <Ellipse />
+            <Image Source="avares://Gallean.Client/Theme/Assets/IronSocket.webp" />
             <local:OutlinedTextBlock Classes="object-name compact" Text="{Binding Count}" />
           </Panel>
         </Panel>
@@ -26,11 +27,12 @@
     </DataTemplate>
 
     <DataTemplate x:Key="InventoryDisplayItemTemplate" x:DataType="local:InventoryItemViewModel">
-      <Panel Classes="inventory-slot"
+      <Panel Classes="inventory-slot" RenderOptions.BitmapInterpolationMode="HighQuality"
              Classes.equipment="{Binding Type, Converter={x:Static local:EnumEqualsConverter.Instance}, ConverterParameter={x:Static local:InventoryItemType.Equipment}}"
              Classes.valuable="{Binding Type, Converter={x:Static local:EnumEqualsConverter.Instance}, ConverterParameter={x:Static local:InventoryItemType.Valuable}}"
              Classes.special="{Binding Type, Converter={x:Static local:EnumEqualsConverter.Instance}, ConverterParameter={x:Static local:InventoryItemType.Special}}">
-        <local:PlateChrome Classes="socket" />
+        <Image Classes="inventory-slot-face" />
+        <Border Classes="inventory-slot-tint" />
         <local:SpriteVisual SpriteKey="{Binding SpriteKey}" Stretch="Uniform">
           <ToolTip.Tip>
             <StackPanel Spacing="4">
@@ -39,9 +41,10 @@
             </StackPanel>
           </ToolTip.Tip>
         </local:SpriteVisual>
-        <Panel Classes="item-count"
+        <Panel Classes="item-count" RenderOptions.BitmapInterpolationMode="HighQuality"
                IsVisible="{Binding Count, Converter={x:Static local:GreaterThanConverter.Instance}, ConverterParameter=1}">
-          <local:PlateChrome Classes="socket counter" />
+          <Ellipse />
+          <Image Source="avares://Gallean.Client/Theme/Assets/IronSocket.webp" />
           <local:OutlinedTextBlock Classes="object-name compact" Text="{Binding Count}" />
         </Panel>
       </Panel>
@@ -70,58 +73,96 @@
     <Setter Property="Height" Value="72" />
     <Setter Property="Margin" Value="6" />
   </Style>
-  <Style Selector="Button.inventory-slot.equipment /template/ local|PlateChrome#PlateChrome, Panel.inventory-slot.equipment > local|PlateChrome.socket">
-    <Setter Property="Fill" Value="{StaticResource InventorySlotEquipmentFaceGradientBrush}" />
-    <Setter Property="Stroke" Value="{StaticResource InventorySlotEquipmentBorderGradientBrush}" />
+  <Style Selector="Image.inventory-slot-face">
+    <Setter Property="Source" Value="avares://Gallean.Client/Theme/Assets/InventorySlot.webp" />
   </Style>
-  <Style Selector="Button.inventory-slot.equipment:pointerover /template/ local|PlateChrome#PlateChrome">
-    <Setter Property="Fill" Value="{StaticResource InventorySlotEquipmentHoverFaceGradientBrush}" />
+  <Style Selector="Border.inventory-slot-tint">
+    <Setter Property="Margin" Value="5" />
+    <Setter Property="IsHitTestVisible" Value="False" />
   </Style>
-  <Style Selector="Button.inventory-slot.valuable /template/ local|PlateChrome#PlateChrome, Panel.inventory-slot.valuable > local|PlateChrome.socket">
-    <Setter Property="Fill" Value="{StaticResource InventorySlotValuableFaceGradientBrush}" />
-    <Setter Property="Stroke" Value="{StaticResource InventorySlotValuableBorderGradientBrush}" />
+  <Style Selector="Border.inventory-slot-mark">
+    <Setter Property="Margin" Value="5" />
+    <Setter Property="BorderThickness" Value="1.5" />
+    <Setter Property="BorderBrush" Value="{StaticResource AccentBrush}" />
+    <Setter Property="IsVisible" Value="False" />
+    <Setter Property="IsHitTestVisible" Value="False" />
   </Style>
-  <Style Selector="Button.inventory-slot.valuable:pointerover /template/ local|PlateChrome#PlateChrome">
-    <Setter Property="Fill" Value="{StaticResource InventorySlotValuableHoverFaceGradientBrush}" />
+  <Style Selector="Button.inventory-slot">
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="ClipToBounds" Value="False" />
+    <Setter Property="FocusAdorner" Value="{x:Null}" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Panel Background="Transparent" RenderOptions.BitmapInterpolationMode="HighQuality">
+          <Image Classes="inventory-slot-face" />
+          <Border x:Name="SlotTint" Classes="inventory-slot-tint" />
+          <Border x:Name="SlotMark" Classes="inventory-slot-mark" />
+          <ContentPresenter x:Name="SlotContent"
+                            Content="{TemplateBinding Content}"
+                            ContentTemplate="{TemplateBinding ContentTemplate}"
+                            Margin="{TemplateBinding Padding}"
+                            HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                            VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
+        </Panel>
+      </ControlTemplate>
+    </Setter>
   </Style>
-  <Style Selector="Button.inventory-slot.special /template/ local|PlateChrome#PlateChrome, Panel.inventory-slot.special > local|PlateChrome.socket">
-    <Setter Property="Fill" Value="{StaticResource InventorySlotSpecialFaceGradientBrush}" />
-    <Setter Property="Stroke" Value="{StaticResource InventorySlotSpecialBorderGradientBrush}" />
+  <Style Selector="Button.inventory-slot:pointerover /template/ Border#SlotTint">
+    <Setter Property="Background" Value="{StaticResource InventorySlotHoverFaceGradientBrush}" />
   </Style>
-  <Style Selector="Button.inventory-slot.special:pointerover /template/ local|PlateChrome#PlateChrome">
-    <Setter Property="Fill" Value="{StaticResource InventorySlotSpecialHoverFaceGradientBrush}" />
+  <Style Selector="Button.inventory-slot:focus-visible /template/ Border#SlotMark, Button.inventory-slot.selected /template/ Border#SlotMark">
+    <Setter Property="IsVisible" Value="True" />
+  </Style>
+  <Style Selector="Button.inventory-slot:pressed">
+    <Setter Property="Opacity" Value="0.9" />
+  </Style>
+  <Style Selector="Button.inventory-slot:disabled">
+    <Setter Property="Opacity" Value="0.45" />
+  </Style>
+  <Style Selector="Button.inventory-slot.equipment /template/ Border#SlotTint, Panel.inventory-slot.equipment > Border.inventory-slot-tint">
+    <Setter Property="Background" Value="{StaticResource InventorySlotEquipmentFaceGradientBrush}" />
+  </Style>
+  <Style Selector="Button.inventory-slot.equipment:pointerover /template/ Border#SlotTint">
+    <Setter Property="Background" Value="{StaticResource InventorySlotEquipmentHoverFaceGradientBrush}" />
+  </Style>
+  <Style Selector="Button.inventory-slot.valuable /template/ Border#SlotTint, Panel.inventory-slot.valuable > Border.inventory-slot-tint">
+    <Setter Property="Background" Value="{StaticResource InventorySlotValuableFaceGradientBrush}" />
+  </Style>
+  <Style Selector="Button.inventory-slot.valuable:pointerover /template/ Border#SlotTint">
+    <Setter Property="Background" Value="{StaticResource InventorySlotValuableHoverFaceGradientBrush}" />
+  </Style>
+  <Style Selector="Button.inventory-slot.special /template/ Border#SlotTint, Panel.inventory-slot.special > Border.inventory-slot-tint">
+    <Setter Property="Background" Value="{StaticResource InventorySlotSpecialFaceGradientBrush}" />
+  </Style>
+  <Style Selector="Button.inventory-slot.special:pointerover /template/ Border#SlotTint">
+    <Setter Property="Background" Value="{StaticResource InventorySlotSpecialHoverFaceGradientBrush}" />
   </Style>
   <Style Selector="local|PagedItemsControl.inventory">
     <Setter Property="MinWidth" Value="376" />
     <Setter Property="MinHeight" Value="84" />
   </Style>
-  <Style Selector="Button.inventory-slot local|SpriteVisual">
-    <Setter Property="Margin" Value="-15" />
-  </Style>
-  <Style Selector="Panel.inventory-slot local|SpriteVisual">
-    <Setter Property="Margin" Value="-4" />
+  <Style Selector="Button.inventory-slot local|SpriteVisual, Panel.inventory-slot local|SpriteVisual">
+    <Setter Property="Margin" Value="-3" />
   </Style>
   <Style Selector="Panel.item-count">
-    <Setter Property="Width" Value="24" />
-    <Setter Property="Height" Value="24" />
+    <Setter Property="Width" Value="28" />
+    <Setter Property="Height" Value="28" />
+    <Setter Property="Margin" Value="0,0,-7,-7" />
     <Setter Property="HorizontalAlignment" Value="Right" />
     <Setter Property="VerticalAlignment" Value="Bottom" />
     <Setter Property="IsHitTestVisible" Value="False" />
   </Style>
-  <Style Selector="Panel.item-count > local|PlateChrome.counter">
-    <Setter Property="StrokeThickness" Value="1.5" />
-    <Setter Property="Texture" Value="{x:Null}" />
+  <Style Selector="Panel.item-count > Ellipse">
+    <Setter Property="Width" Value="17.5" />
+    <Setter Property="Height" Value="17.5" />
+    <Setter Property="Fill" Value="{StaticResource IronSocketBackdropBrush}" />
   </Style>
   <Style Selector="Panel.item-count > local|OutlinedTextBlock">
     <Setter Property="HorizontalAlignment" Value="Center" />
     <Setter Property="VerticalAlignment" Value="Center" />
     <Setter Property="Effect" Value="{x:Null}" />
-  </Style>
-  <Style Selector="Button.inventory-slot Panel.item-count">
-    <Setter Property="Margin" Value="0,0,-13,-13" />
-  </Style>
-  <Style Selector="Panel.inventory-slot Panel.item-count">
-    <Setter Property="Margin" Value="0,0,-1,-1" />
   </Style>
   <Style Selector="Grid.inventory-filter-box">
     <Setter Property="Margin" Value="8,0,0,0" />

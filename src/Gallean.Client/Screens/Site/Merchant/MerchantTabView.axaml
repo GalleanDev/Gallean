@@ -32,9 +32,10 @@
               Classes.unavailable="{Binding !Status.IsAvailable}"
               Command="{Binding SelectCommand}">
         <Grid ColumnDefinitions="64,*">
-          <Border Grid.Column="0" Classes="frame" Width="64" Height="64" BorderThickness="2">
+          <Panel Grid.Column="0" Width="64" Height="64" RenderOptions.BitmapInterpolationMode="HighQuality">
+            <Image Classes="inventory-slot-face" />
             <local:SpriteVisual SpriteKey="{Binding IconKey}" Stretch="Uniform" />
-          </Border>
+          </Panel>
           <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center" Spacing="2">
             <local:OutlinedTextBlock Text="{Binding Name}" Classes="object-name row" TextWrapping="Wrap" />
             <TextBlock Text="{Binding Description}"
@@ -51,7 +52,7 @@
     </DataTemplate>
 
     <DataTemplate x:Key="MerchantSellItemTemplate" x:DataType="local:MerchantSellItemViewModel">
-      <Button Classes="socket inventory-slot"
+      <Button Classes="inventory-slot"
               Classes.selected="{Binding IsSelected}"
               Classes.equipment="{Binding Type, Converter={x:Static local:EnumEqualsConverter.Instance}, ConverterParameter={x:Static local:InventoryItemType.Equipment}}"
               Classes.valuable="{Binding Type, Converter={x:Static local:EnumEqualsConverter.Instance}, ConverterParameter={x:Static local:InventoryItemType.Valuable}}"
@@ -67,9 +68,10 @@
               </StackPanel>
             </ToolTip.Tip>
           </local:SpriteVisual>
-          <Panel Classes="item-count"
+          <Panel Classes="item-count" RenderOptions.BitmapInterpolationMode="HighQuality"
                  IsVisible="{Binding Count, Converter={x:Static local:GreaterThanConverter.Instance}, ConverterParameter=1}">
-            <local:PlateChrome Classes="socket counter" />
+            <Ellipse />
+            <Image Source="avares://Gallean.Client/Theme/Assets/IronSocket.webp" />
             <local:OutlinedTextBlock Classes="object-name compact" Text="{Binding Count}" />
           </Panel>
         </Panel>
