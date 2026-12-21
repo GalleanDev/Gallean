@@ -9,7 +9,7 @@ internal sealed partial class AttackPromptViewModel(
     Func<Task> confirmAction) : AbstractScreenViewModel
 {
     public AssetSpriteKey.UnitEventPortrait? PortraitKey { get; } = portraitKey;
-    public TextSpans Message { get; } = TrSpans("The path to the destination leads into battle with {0:*}.", targetName);
+    public TextSpans Message { get; } = TrSpans("The path to the destination leads into battle with {0:b}.", targetName);
     public bool IsTargetKnown { get; } = isTargetKnown;
 
     protected override bool TryClose()

@@ -44,7 +44,7 @@ internal sealed partial class LeaderPurchaseViewModel : AbstractGameScreenViewMo
 
         Game.OpenScreen(new ConfirmPromptViewModel(
             TrSpans("Hire leader"),
-            TrSpans("Do you wish to hire {0:*}?", item.Name),
+            TrSpans("Do you wish to hire {0:b}?", item.Name),
             Tr("Hire"),
             new ResourceSetViewModel(definition.PurchaseCost, ResourceSetProjection.All),
             ConfirmPromptType.Primary,

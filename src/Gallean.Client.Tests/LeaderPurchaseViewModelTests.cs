@@ -130,7 +130,7 @@ public sealed class LeaderPurchaseViewModelTests
         using (Assert.EnterMultipleScope())
         {
             Assert.That(prompt.Title, Is.EqualTo(new TextSpans([new TextSpan("Hire leader", TextStyle.None)])));
-            Assert.That(prompt.Message, Is.EqualTo(new TextSpans([new TextSpan("Do you wish to hire ", TextStyle.None), new TextSpan("name", TextStyle.Highlight), new TextSpan("?", TextStyle.None)])));
+            Assert.That(prompt.Message, Is.EqualTo(new TextSpans([new TextSpan("Do you wish to hire ", TextStyle.None), new TextSpan("name", TextStyle.Bold), new TextSpan("?", TextStyle.None)])));
             Assert.That(prompt.ConfirmPrice, Is.EqualTo(new ResourceSetViewModel(new WorldResourceSet(100, 0, 0, 0, 0, 0), ResourceSetProjection.All)));
         }
 
@@ -335,7 +335,7 @@ public sealed class LeaderPurchaseViewModelTests
         using (Assert.EnterMultipleScope())
         {
             Assert.That(prompt.Title, Is.EqualTo(new TextSpans([new TextSpan("Hire leader", TextStyle.None)])));
-            Assert.That(prompt.Message, Is.EqualTo(new TextSpans([new TextSpan("Do you wish to hire ", TextStyle.None), new TextSpan("name", TextStyle.Highlight), new TextSpan("?", TextStyle.None)])));
+            Assert.That(prompt.Message, Is.EqualTo(new TextSpans([new TextSpan("Do you wish to hire ", TextStyle.None), new TextSpan("name", TextStyle.Bold), new TextSpan("?", TextStyle.None)])));
             Assert.That(prompt.ConfirmPrice, Is.EqualTo(new ResourceSetViewModel(new WorldResourceSet(100, 0, 0, 0, 0, 0), ResourceSetProjection.All)));
         }
 

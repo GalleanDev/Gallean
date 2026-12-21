@@ -809,7 +809,7 @@ internal sealed partial class StackTabViewModel
             {
                 Game.OpenScreen(new ConfirmPromptViewModel(
                     TrSpans("Lock unit type"),
-                    TrSpans("Lock the type of {0:*}? It will never upgrade to another type and will gain levels instead. This cannot be undone.", UnitNameResolver.Resolve(unit, GameModel.Definitions, GameModel.Texts)),
+                    TrSpans("Lock the type of {0:b}? It will never upgrade to another type and will gain levels instead. This cannot be undone.", UnitNameResolver.Resolve(unit, GameModel.Definitions, GameModel.Texts)),
                     Tr("Lock"),
                     ConfirmPromptType.Danger,
                     () => DispatchLockTypeAsync(command)));
@@ -839,7 +839,7 @@ internal sealed partial class StackTabViewModel
             {
                 Game.OpenScreen(new ConfirmPromptViewModel(
                     TrSpans("Dismiss unit"),
-                    TrSpans("Are you sure you want to dismiss {0:*}?", UnitNameResolver.Resolve(unit, GameModel.Definitions, GameModel.Texts)),
+                    TrSpans("Are you sure you want to dismiss {0:b}?", UnitNameResolver.Resolve(unit, GameModel.Definitions, GameModel.Texts)),
                     Tr("Dismiss"),
                     ConfirmPromptType.Danger,
                     () => DispatchDisbandAsync(command)));

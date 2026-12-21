@@ -2337,7 +2337,7 @@ public sealed class CityTabViewModelTests
         using (Assert.EnterMultipleScope())
         {
             Assert.That(prompt.Title, Is.EqualTo(new TextSpans([new TextSpan("Dismiss unit", TextStyle.None)])));
-            Assert.That(prompt.Message, Is.EqualTo(new TextSpans([new TextSpan("Are you sure you want to dismiss ", TextStyle.None), new TextSpan("name", TextStyle.Highlight), new TextSpan("?", TextStyle.None)])));
+            Assert.That(prompt.Message, Is.EqualTo(new TextSpans([new TextSpan("Are you sure you want to dismiss ", TextStyle.None), new TextSpan("name", TextStyle.Bold), new TextSpan("?", TextStyle.None)])));
             Assert.That(prompt.ConfirmLabel, Is.EqualTo("Dismiss"));
         }
 
@@ -2513,7 +2513,7 @@ public sealed class CityTabViewModelTests
         using (Assert.EnterMultipleScope())
         {
             Assert.That(prompt.Title, Is.EqualTo(new TextSpans([new TextSpan("Dismiss unit", TextStyle.None)])));
-            Assert.That(prompt.Message, Is.EqualTo(new TextSpans([new TextSpan("Are you sure you want to dismiss ", TextStyle.None), new TextSpan("name", TextStyle.Highlight), new TextSpan("?", TextStyle.None)])));
+            Assert.That(prompt.Message, Is.EqualTo(new TextSpans([new TextSpan("Are you sure you want to dismiss ", TextStyle.None), new TextSpan("name", TextStyle.Bold), new TextSpan("?", TextStyle.None)])));
             Assert.That(prompt.ConfirmLabel, Is.EqualTo("Dismiss"));
         }
 
@@ -3164,7 +3164,7 @@ public sealed class CityTabViewModelTests
             Assert.That(prompt.Title, Is.EqualTo(new TextSpans([new TextSpan("Lock unit type", TextStyle.None)])));
             Assert.That(prompt.Message, Is.EqualTo(new TextSpans([
                 new TextSpan("Lock the type of ", TextStyle.None),
-                new TextSpan("name", TextStyle.Highlight),
+                new TextSpan("name", TextStyle.Bold),
                 new TextSpan("? It will never upgrade to another type and will gain levels instead. This cannot be undone.", TextStyle.None)
             ])));
             Assert.That(prompt.ConfirmLabel, Is.EqualTo("Lock"));
