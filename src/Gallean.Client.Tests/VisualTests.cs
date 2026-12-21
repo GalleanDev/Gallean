@@ -2422,6 +2422,40 @@ public sealed class VisualTests
     }
 
     [AvaloniaTest]
+    public async Task WorldStackInfoUnitHoverTest()
+    {
+        using Sandbox sb = Sandbox.Create();
+
+        GameModel gameModel = LoadScenario(null);
+
+        (GameViewModel gameViewModel, GameView window) = Initialize(sb, BaseWidth, BaseHeight);
+
+        await gameModel.World.DispatchCommandAsync(new WorldStartGameCommand());
+
+        WorldPlan plan = WorldPlan.For(gameModel.World.State);
+        WorldStack stack = Assert.NotNull(plan.GetStackAt(new WorldPosition(10, 14)));
+        await gameModel.World.DispatchCommandAsync(new WorldMoveStackCommand(stack.Id, new WorldPosition(11, 14), AvoidBattles: false));
+
+        WorldScreenViewModel viewModel = new(gameModel, gameViewModel, new RandomProvider(0));
+        gameViewModel.ShowScreen(viewModel);
+
+        WorldScreenView view = await WaitForWorldAsync(window);
+
+        ClickMouseButton(window, view, new WorldPosition(11, 14), MouseButton.Right);
+        Assert.IsOfType<WorldStackInfoViewModel>(viewModel.PositionInfo);
+
+        await SkipFramesAsync(2);
+
+        UnitPortrait portrait = view.PositionInfoContent.GetVisualDescendants().OfType<UnitPortrait>().First(unit => unit.DataContext is WorldUnitGroupInfoUnitViewModel);
+        Rect portraitRect = new(portrait.Bounds.Size);
+        window.MouseMove(Assert.NotNull(portrait.TranslatePoint(portraitRect.Center, window)));
+
+        Assert.IsOfType<UnitDetailsViewModel>(viewModel.PositionInfoDetails);
+
+        await CaptureAsync(window);
+    }
+
+    [AvaloniaTest]
     public async Task WorldTileInfoTest()
     {
         using Sandbox sb = Sandbox.Create();

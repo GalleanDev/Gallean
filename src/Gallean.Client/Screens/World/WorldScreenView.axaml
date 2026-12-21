@@ -519,7 +519,7 @@
            PlacementGravity="Right"
            PlacementConstraintAdjustment="FlipX,SlideX,SlideY"
            IsHitTestVisible="False">
-      <ContentControl Classes="cached" Content="{Binding PositionInfo}">
+      <ContentControl x:Name="PositionInfoContent" Classes="cached" Content="{Binding PositionInfo}">
         <ContentControl.DataTemplates>
           <DataTemplate x:DataType="local:WorldStackInfoViewModel">
             <local:ModalFrameDecorator Padding="16" Margin="0,40,0,0">
@@ -654,6 +654,15 @@
           </DataTemplate>
         </ContentControl.DataTemplates>
       </ContentControl>
+    </Popup>
+
+    <Popup x:Name="PositionInfoDetailsPopup"
+           IsOpen="{Binding PositionInfoDetails, Converter={x:Static ObjectConverters.IsNotNull}}"
+           PlacementTarget="{Binding #PositionInfoContent}"
+           Placement="Custom"
+           IsLightDismissEnabled="False"
+           IsHitTestVisible="False">
+      <ContentControl Classes="cached details-host" Content="{Binding PositionInfoDetails}" ClipToBounds="False" />
     </Popup>
   </Grid>
 

@@ -42,7 +42,7 @@ internal sealed record WorldStackInfoViewModel(
                 raceName,
                 [line],
                 Note: null,
-                WorldUnitGroupInfoGridViewModel.Create(stack.Units, isFacingLeft: false, definitions, texts, stats));
+                WorldUnitGroupInfoGridViewModel.Create(stack.Units, isFacingLeft: false, owner, definitions, texts, stats));
         }
         else
         {

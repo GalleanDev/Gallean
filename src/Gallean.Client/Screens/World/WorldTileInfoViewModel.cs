@@ -167,7 +167,7 @@ internal sealed record WorldTileInfoViewModel(
         {
             return new WorldTileInfoViewModel(name, [])
             {
-                Garrison = WorldUnitGroupInfoGridViewModel.Create(ruin.Garrison, isFacingLeft: false, definitions, texts, stats)
+                Garrison = WorldUnitGroupInfoGridViewModel.Create(ruin.Garrison, isFacingLeft: false, owner: null, definitions, texts, stats)
             };
         }
     }

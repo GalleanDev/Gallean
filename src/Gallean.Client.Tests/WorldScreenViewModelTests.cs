@@ -10908,4 +10908,57 @@ public sealed class WorldScreenViewModelTests
 
         Assert.That(BuildWorldState(world), Is.EqualTo(plain));
     }
+
+    [Test]
+    public void InfoUnitHoverTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(5, 3);
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Dwarf, map);
+        UnitDefinition knight = TestHelpers.SimpleLeaderDefinition(
+                TestHelpers.SimpleUnitDefinition("knight", maxHitpoints: 100, initiative: 50, damage: 10),
+                movementPoints: 6, leadership: 6) with
+            {
+                NameTextId = new GlobalTextId("Knight")
+            };
+
+        (GameSession session, _) = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(knight)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithStack(TestHelpers.SimpleStack(new WorldStackId("Knight"), player.Id, new WorldPosition(1, 1), TestHelpers.SingleUnitGrid(new WorldUnitId("knight"), knight), movementPoints: 6))
+            .BuildSession();
+
+        GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
+        GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
+        WorldScreenViewModel world = new(gameModel, gameViewModel, new RandomProvider(0));
+        gameViewModel.ShowScreen(world);
+        world.CompleteGameStart();
+
+        world.HandleMapRightClick(new WorldPosition(1, 1), null);
+
+        WorldStackInfoViewModel info = Assert.IsOfType<WorldStackInfoViewModel>(world.PositionInfo);
+        WorldUnitGroupInfoUnitViewModel unit = info.Grid.Units[0];
+
+        Assert.That(world.PositionInfoDetails, Is.Null);
+
+        world.UpdatePositionInfoHover(unit);
+
+        UnitDetailsViewModel details = Assert.IsOfType<UnitDetailsViewModel>(world.PositionInfoDetails);
+
+        Assert.That(details.Name, Is.EqualTo("Knight"));
+
+        world.UpdatePositionInfoHover(null);
+
+        Assert.That(world.PositionInfoDetails, Is.Null);
+
+        world.UpdatePositionInfoHover(unit);
+        world.HidePositionInfo();
+
+        Assert.That(world.PositionInfoDetails, Is.Null);
+
+        world.UpdatePositionInfoHover(unit);
+
+        Assert.That(world.PositionInfoDetails, Is.Null);
+    }
 }

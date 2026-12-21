@@ -2,9 +2,11 @@ using Avalonia;
 using Avalonia.Animation;
 using Avalonia.Animation.Easings;
 using Avalonia.Controls;
+using Avalonia.Controls.Primitives.PopupPositioning;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Styling;
+using Avalonia.VisualTree;
 using Gallean.Common;
 using Gallean.Engine;
 using AvaloniaAnimation = Avalonia.Animation.Animation;
@@ -27,6 +29,9 @@ internal sealed partial class WorldScreenView : UserControl
         InitializeComponent();
 
         World.AddHandler(PointerPressedEvent, OnWorldPointerPressed, RoutingStrategies.Tunnel);
+        AddHandler(PointerMovedEvent, OnPositionInfoPointerMoved, RoutingStrategies.Bubble, true);
+
+        PositionInfoDetailsPopup.CustomPopupPlacementCallback = PlacePositionInfoDetails;
     }
 
     internal WorldScreenSnapshotWorker? SnapshotWorker { get; private set; }
@@ -43,6 +48,85 @@ internal sealed partial class WorldScreenView : UserControl
         {
             Rect cursor = new(point.Position, new Size(1, 1));
             PositionInfoPopup.PlacementRect = cursor.Inflate(new Thickness(24, 0));
+        }
+    }
+
+    private void OnPositionInfoPointerMoved(object? sender, PointerEventArgs e)
+    {
+        if (ViewModel.PositionInfo is null)
+        {
+            return;
+        }
+
+        Point position = e.GetPosition(PositionInfoContent);
+        IEnumerable<Visual> visuals = PositionInfoContent.GetVisualsAt(position);
+        Visual? unit = visuals.FirstOrDefault(visual => visual.DataContext is IDetailsSource);
+        ItemsControl? grid = unit?.FindAncestorOfType<ItemsControl>();
+
+        if (unit is { DataContext: IDetailsSource source } && grid is not null)
+        {
+            Matrix? transform = grid.TransformToVisual(PositionInfoContent);
+
+            if (transform is not null)
+            {
+                Rect gridRect = new(grid.Bounds.Size);
+
+                PositionInfoDetailsPopup.PlacementRect = gridRect.TransformToAABB(transform.Value);
+            }
+
+            ViewModel.UpdatePositionInfoHover(source);
+        }
+        else
+        {
+            ViewModel.UpdatePositionInfoHover(null);
+        }
+    }
+
+    private void PlacePositionInfoDetails(CustomPopupPlacement placement)
+    {
+        placement.ConstraintAdjustment = PopupPositionerConstraintAdjustment.SlideX | PopupPositionerConstraintAdjustment.SlideY;
+
+        Visual target = placement.Target;
+        TopLevel? topLevel = TopLevel.GetTopLevel(target);
+
+        if (topLevel is not null)
+        {
+            Matrix? transform = target.TransformToVisual(topLevel);
+
+            if (transform is not null)
+            {
+                Rect infoRect = new(target.Bounds.Size);
+                Rect infoBounds = infoRect.TransformToAABB(transform.Value);
+                Rect gridBounds = placement.AnchorRectangle;
+                double gap = 16 * UiScaleDecorator.GetFactor(this);
+                double width = placement.PopupSize.Width + gap;
+                double clientWidth = topLevel.ClientSize.Width;
+
+                if (clientWidth - infoBounds.Right >= width)
+                {
+                    placement.Anchor = PopupAnchor.Right;
+                    placement.Gravity = PopupGravity.Right;
+                    placement.Offset = new Point(infoBounds.Right - gridBounds.Right + gap, 0);
+                }
+                else if (infoBounds.Left >= width)
+                {
+                    placement.Anchor = PopupAnchor.Left;
+                    placement.Gravity = PopupGravity.Left;
+                    placement.Offset = new Point(infoBounds.Left - gridBounds.Left - gap, 0);
+                }
+                else if (clientWidth - gridBounds.Right >= gridBounds.Left)
+                {
+                    placement.Anchor = PopupAnchor.Right;
+                    placement.Gravity = PopupGravity.Right;
+                    placement.Offset = new Point(gap, 0);
+                }
+                else
+                {
+                    placement.Anchor = PopupAnchor.Left;
+                    placement.Gravity = PopupGravity.Left;
+                    placement.Offset = new Point(-gap, 0);
+                }
+            }
         }
     }
 

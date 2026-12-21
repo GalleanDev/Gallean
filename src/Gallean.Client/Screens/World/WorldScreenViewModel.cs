@@ -94,6 +94,9 @@ internal sealed partial class WorldScreenViewModel :
     public partial WorldPositionInfoViewModel? PositionInfo { get; private set; }
 
     [ObservableProperty]
+    public partial object? PositionInfoDetails { get; private set; }
+
+    [ObservableProperty]
     public partial string? ActionPromptText { get; private set; }
 
     [ObservableProperty]
@@ -477,29 +480,49 @@ internal sealed partial class WorldScreenViewModel :
         UpdatePositionInfo();
     }
 
+    public void UpdatePositionInfoHover(IDetailsSource? source)
+    {
+        if (PositionInfo is not null && source is not null)
+        {
+            PositionInfoDetails = source.DetailsContent;
+        }
+        else
+        {
+            PositionInfoDetails = null;
+        }
+    }
+
     private void UpdatePositionInfo()
     {
+        WorldPositionInfoViewModel? info;
+
         if (infoStackId is not null)
         {
-            PositionInfo = CreateStackInfo(infoStackId.Value);
+            info = CreateStackInfo(infoStackId.Value);
         }
         else if (infoTile is not null)
         {
             WorldPlan plan = WorldPlan.For(WorldState);
             WorldVisibility visibility = WorldVisibility.Create(WorldState, ViewPlayerId, FogEnabled);
-            WorldPositionInfoViewModel? info = CreatePositionInfo(infoTile.Value, plan, visibility);
+
+            info = CreatePositionInfo(infoTile.Value, plan, visibility);
 
             if (info is null && infoObject is not null)
             {
                 info = CreatePositionInfo(infoObject.Value, plan, visibility);
             }
-
-            PositionInfo = info;
         }
         else
         {
-            PositionInfo = null;
+            info = null;
         }
+
+        if (info is null)
+        {
+            PositionInfoDetails = null;
+        }
+
+        PositionInfo = info;
     }
 
     private WorldStackInfoViewModel? CreateStackInfo(WorldStackId stackId)

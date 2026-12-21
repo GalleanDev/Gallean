@@ -9,6 +9,7 @@ internal sealed record WorldUnitGroupInfoGridViewModel(IReadOnlyList<WorldUnitGr
     public static WorldUnitGroupInfoGridViewModel Create(
         UnitGrid<WorldUnit> grid,
         bool isFacingLeft,
+        WorldPlayer? owner,
         IGameDefinitionProvider definitions,
         IGameTextProvider texts,
         IUnitStatsProvider stats)
@@ -19,7 +20,7 @@ internal sealed record WorldUnitGroupInfoGridViewModel(IReadOnlyList<WorldUnitGr
         {
             bool isLarge = grid.IsLargeAt(position);
 
-            units.Add(WorldUnitGroupInfoUnitViewModel.Create(unit, position, isLarge, isFacingLeft, definitions, texts, stats));
+            units.Add(WorldUnitGroupInfoUnitViewModel.Create(unit, position, isLarge, isFacingLeft, owner, definitions, texts, stats));
         }
 
         return new WorldUnitGroupInfoGridViewModel(units, isFacingLeft);

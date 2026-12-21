@@ -13,13 +13,18 @@ internal sealed record WorldUnitGroupInfoUnitViewModel(
     int Row,
     int Column,
     int ColumnSpan,
-    IReadOnlyList<UnitStatusViewModel> Statuses)
+    IReadOnlyList<UnitStatusViewModel> Statuses) : IDetailsSource
 {
+    public UnitDetailsViewModel? Details { get; init; }
+
+    object? IDetailsSource.DetailsContent => Details;
+
     public static WorldUnitGroupInfoUnitViewModel Create(
         WorldUnit unit,
         GridPosition position,
         bool isLarge,
         bool isFacingLeft,
+        WorldPlayer? owner,
         IGameDefinitionProvider definitions,
         IGameTextProvider texts,
         IUnitStatsProvider stats)
@@ -57,7 +62,10 @@ internal sealed record WorldUnitGroupInfoUnitViewModel(
             row,
             column,
             columnSpan,
-            statuses);
+            statuses)
+        {
+            Details = UnitDetailsViewModel.CreateFromWorld(unit, owner, definitions, texts, stats)
+        };
     }
 
     public bool Equals(WorldUnitGroupInfoUnitViewModel? other)
