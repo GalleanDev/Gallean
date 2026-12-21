@@ -1040,7 +1040,11 @@ internal sealed partial class WorldScreenViewModel :
 
         WorldSpellDefinition spell = GameModel.Definitions.GetSpell(spellId);
 
-        if (spell.AreaRadius is not null)
+        if (IsQuickcastSpellSelected(spellId))
+        {
+            SelectActionInternal(null);
+        }
+        else if (spell.AreaRadius is not null)
         {
             SelectAction(new WorldCursorAction.CastSpell(spellId));
         }
