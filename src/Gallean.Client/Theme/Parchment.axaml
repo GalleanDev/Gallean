@@ -281,6 +281,36 @@
       <Setter Property="BorderBrush" Value="{StaticResource ParchmentPrimaryStatBrush}" />
     </Style>
 
+    <Style Selector="^ TextBox">
+      <Setter Property="Foreground" Value="{StaticResource ParchmentInkBrush}" />
+      <Setter Property="Background" Value="{StaticResource ParchmentStripeBrush}" />
+      <Setter Property="BorderBrush" Value="{StaticResource ParchmentRuleBrush}" />
+      <Setter Property="CaretBrush" Value="{StaticResource ParchmentPrimaryStatBrush}" />
+      <Setter Property="SelectionBrush" Value="{StaticResource ParchmentTextBoxSelectionBrush}" />
+      <Setter Property="SelectionForegroundBrush" Value="{StaticResource ParchmentInkBrush}" />
+      <Setter Property="PlaceholderForeground" Value="{StaticResource ParchmentMutedInkBrush}" />
+    </Style>
+    <Style Selector="^ TextBox:pointerover, ^ TextBox:focus">
+      <Setter Property="Foreground" Value="{StaticResource ParchmentInkBrush}" />
+    </Style>
+    <Style Selector="^ TextBox:pointerover /template/ Border#PART_BorderElement">
+      <Setter Property="Background" Value="{StaticResource ParchmentRowSelectedBrush}" />
+      <Setter Property="BorderBrush" Value="{StaticResource ParchmentRuleBrush}" />
+    </Style>
+    <Style Selector="^ TextBox:focus /template/ Border#PART_BorderElement">
+      <Setter Property="Background" Value="{StaticResource ParchmentRowSelectedBrush}" />
+      <Setter Property="BorderBrush" Value="{StaticResource ParchmentPrimaryStatBrush}" />
+    </Style>
+    <Style Selector="^ TextBox:disabled">
+      <Setter Property="Foreground" Value="{StaticResource ParchmentInkBrush}" />
+      <Setter Property="Opacity" Value="0.5" />
+    </Style>
+    <Style Selector="^ TextBox:disabled /template/ Border#PART_BorderElement">
+      <Setter Property="Opacity" Value="1" />
+      <Setter Property="Background" Value="{StaticResource ParchmentStripeBrush}" />
+      <Setter Property="BorderBrush" Value="{StaticResource ParchmentRuleBrush}" />
+    </Style>
+
     <Style Selector="^ StackPanel.pill-group">
       <Setter Property="Spacing" Value="8" />
     </Style>
