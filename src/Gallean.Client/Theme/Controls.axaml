@@ -830,7 +830,7 @@
   <Style Selector="Button.icon-button.iron /template/ local|PlateChrome#PlateChrome">
     <Setter Property="Stroke" Value="{StaticResource IronPlateBorderGradientBrush}" />
     <Setter Property="Fill" Value="{StaticResource IronPlateFaceGradientBrush}" />
-    <Setter Property="Texture" Value="{StaticResource IronTextureBrush}" />
+    <Setter Property="Texture" Value="{StaticResource IronPlateTextureBrush}" />
   </Style>
   <Style Selector="Button.icon-button.iron:pointerover /template/ local|PlateChrome#PlateChrome">
     <Setter Property="Fill" Value="{StaticResource IronPlateHoverFaceGradientBrush}" />
@@ -912,7 +912,7 @@
   <Style Selector="Button.socket.iron /template/ local|PlateChrome#PlateChrome">
     <Setter Property="Stroke" Value="{StaticResource IronPlateBorderGradientBrush}" />
     <Setter Property="Fill" Value="{StaticResource IronPlateFaceGradientBrush}" />
-    <Setter Property="Texture" Value="{StaticResource IronTextureBrush}" />
+    <Setter Property="Texture" Value="{StaticResource IronPlateTextureBrush}" />
   </Style>
   <Style Selector="Button.socket.iron:pointerover /template/ local|PlateChrome#PlateChrome">
     <Setter Property="Fill" Value="{StaticResource IronPlateHoverFaceGradientBrush}" />

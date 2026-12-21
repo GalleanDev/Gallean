@@ -823,6 +823,7 @@
     <GradientStop Offset="1" Color="{x:Static local:Theme+InventorySlot.EdgeColor}" />
   </LinearGradientBrush>
   <ImageBrush x:Key="IronTextureBrush" Source="{x:Static local:IronTexture.Bitmap}" TileMode="Tile" DestinationRect="0,0,64,64" />
+  <ImageBrush x:Key="IronPlateTextureBrush" Source="{x:Static local:IronTexture.Bitmap}" TileMode="Tile" DestinationRect="0,0,64,64" Opacity="0.65" />
   <RadialGradientBrush x:Key="InventorySlotBackgroundGradientBrush" RadiusX="70%" RadiusY="70%">
     <GradientStop Offset="0" Color="{x:Static local:Theme+InventorySlot.BackgroundColor}" />
     <GradientStop Offset="1" Color="{x:Static local:Theme+InventorySlot.BackgroundDarkColor}" />
