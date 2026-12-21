@@ -77,8 +77,8 @@
     </DataTemplate>
   </UserControl.Resources>
 
-  <Grid Background="Transparent" local:Backdrop.CloseCommand="{Binding Screen.CloseCommand}">
-    <ContentControl Classes="ornament-panel" MaxWidth="1160" MaxHeight="640" Margin="18" Padding="24">
+  <Grid Background="Transparent">
+    <Border MaxWidth="1160" MaxHeight="640" Margin="18" Padding="6">
       <Grid>
         <StackPanel HorizontalAlignment="Center"
                     VerticalAlignment="Center"
@@ -188,7 +188,7 @@
         </Grid>
 
       </Grid>
-    </ContentControl>
+    </Border>
   </Grid>
 
 </UserControl>

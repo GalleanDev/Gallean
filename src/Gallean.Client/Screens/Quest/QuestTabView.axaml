@@ -119,10 +119,10 @@
     </Style>
   </UserControl.Styles>
 
-  <Panel Background="Transparent" local:Backdrop.CloseCommand="{Binding Screen.CloseCommand}">
+  <Panel Background="Transparent">
     <Grid ColumnDefinitions="300,18,*" MaxWidth="1320" Margin="18">
 
-      <ContentControl Grid.Column="0" Classes="ornament-panel" VerticalAlignment="Center">
+      <Panel Grid.Column="0" VerticalAlignment="Center">
         <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto" Margin="6,10,6,8">
           <Border Grid.Row="0"
                   Classes="frame"
@@ -170,7 +170,7 @@
                      HorizontalAlignment="Center"
                      Margin="0,18,0,0" />
         </Grid>
-      </ContentControl>
+      </Panel>
 
         <Grid Grid.Column="2">
           <ScrollViewer x:Name="HistoryScroll"

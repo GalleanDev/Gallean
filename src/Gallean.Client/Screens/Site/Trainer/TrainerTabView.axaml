@@ -14,10 +14,10 @@
     </Style>
   </UserControl.Styles>
 
-  <Grid Background="Transparent" local:Backdrop.CloseCommand="{Binding Screen.CloseCommand}">
+  <Grid Background="Transparent">
     <Grid ColumnDefinitions="*,24,*" MaxWidth="960" MaxHeight="720" Margin="18">
 
-      <ContentControl Grid.Column="0" Classes="ornament-panel">
+      <Panel Grid.Column="0">
         <Grid RowDefinitions="40,*" Margin="6,2">
           <local:OutlinedTextBlock Grid.Row="0" Text="{local:Text 'Party'}" Classes="panel-title" />
           <Grid Grid.Row="1" RowDefinitions="*,Auto">
@@ -34,9 +34,9 @@
             </StackPanel>
           </Grid>
         </Grid>
-      </ContentControl>
+      </Panel>
 
-      <ContentControl Grid.Column="2" Classes="ornament-panel">
+      <Panel Grid.Column="2">
         <Grid RowDefinitions="40,*" Margin="6,2">
           <local:OutlinedTextBlock Grid.Row="0" Text="{Binding SiteTitle}" Classes="panel-title" />
           <Grid Grid.Row="1" RowDefinitions="Auto,*,Auto,Auto">
@@ -111,7 +111,7 @@
             </Border>
           </Grid>
         </Grid>
-      </ContentControl>
+      </Panel>
 
     </Grid>
   </Grid>
