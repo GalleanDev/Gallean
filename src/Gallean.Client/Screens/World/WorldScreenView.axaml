@@ -604,7 +604,7 @@
             </local:ParchmentDecorator>
           </DataTemplate>
           <DataTemplate x:DataType="local:WorldTileInfoViewModel">
-            <local:ParchmentDecorator Width="334" Padding="37,25,37,62" Margin="40,44,40,0">
+            <local:ParchmentDecorator HasRod="False" Width="334" Padding="37,25,37,62">
               <StackPanel Spacing="8">
                 <local:OutlinedTextBlock Text="{Binding Title}"
                                          Classes="h4"
