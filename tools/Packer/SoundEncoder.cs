@@ -71,7 +71,7 @@ internal static class SoundEncoder
 
         if (samples.WaveFormat.SampleRate != SampleRate)
         {
-            samples = new WdlResamplingSampleProvider(samples, SampleRate);
+            samples = new WdlResamplingSampleProvider(samples, SampleRate, WdlResamplerQuality.Linear);
         }
 
         if (samples.WaveFormat.Channels == 1)

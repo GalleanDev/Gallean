@@ -7,8 +7,8 @@
     <LibTorchCudaVersion>12.8</LibTorchCudaVersion>
     <LibTorchVersion>2.10.0</LibTorchVersion>
     <MagickVersion>15.1.0</MagickVersion>
-    <NAudioVersion>3.3.0</NAudioVersion>
-    <NAudioMacOSVersion>3.3.0-preview.34</NAudioMacOSVersion>
+    <NAudioVersion>3.4.0</NAudioVersion>
+    <NAudioMacOSVersion>3.4.0-preview.38</NAudioMacOSVersion>
     <SkiaSharpVersion>4.157.0</SkiaSharpVersion>
     <TorchSharpVersion>0.107.0</TorchSharpVersion>
   </PropertyGroup>
