@@ -1119,6 +1119,7 @@
   <SolidColorBrush x:Key="BattleStatusEffectShatterArmorBrush" Color="{x:Static local:Theme+Battle+StatusEffect.ShatterArmorColor}" />
   <SolidColorBrush x:Key="BattleStatusEffectCureBrush" Color="{x:Static local:Theme+Battle+StatusEffect.CureColor}" />
   <SolidColorBrush x:Key="BattleStatusEffectTransformBrush" Color="{x:Static local:Theme+Battle+StatusEffect.TransformColor}" />
+  <SolidColorBrush x:Key="BattleStatusEffectBoostModifierBrush" Color="{x:Static local:Theme+Battle+StatusEffect.BoostModifierColor}" />
   <SolidColorBrush x:Key="BattleStatusEffectWeakenModifierBrush" Color="{x:Static local:Theme+Battle+StatusEffect.WeakenModifierColor}" />
 
   <SolidColorBrush x:Key="BattleFeedbackDamageOverlayBrush" Color="{x:Static local:Theme+Battle+Feedback.DamageOverlayColor}" />
