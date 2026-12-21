@@ -10,10 +10,10 @@ internal sealed partial class ParchmentDecorator : Decorator
     private const double VineInset = 31;
     private const double VineTop = 6;
     private const double VineLength = 276;
-    private const double VineCornerHeight = 148;
+    private const double VineCornerHeight = 143;
 
     private static readonly Lazy<Geometry> Vine = new(() => OrnamentDecoration.CreateGlyph(IconMoniker.OrnamentVine));
-    private static readonly Lazy<Geometry> VineCorner = new(() => OrnamentDecoration.CreateGlyph(IconMoniker.OrnamentVineCorner));
+    private static readonly Lazy<Geometry> VineWithCorner = new(CreateVineWithCorner);
 
     private WriteableBitmap? texture;
     private Size textureSize;
@@ -81,11 +81,11 @@ internal sealed partial class ParchmentDecorator : Decorator
     {
         double bottom = Bounds.Height - VineCornerHeight;
 
-        DrawOrnament(context, brush, VineCorner.Value, OrnamentPlacement.At(new Point(VineInset, bottom), VineLength));
-
-        using (context.PushClip(new Rect(0, VineTop, Bounds.Width, bottom - VineTop)))
+        using (context.PushClip(new Rect(0, VineTop, Bounds.Width, Bounds.Height - VineTop)))
         {
-            for (int index = 0; index * VineLength < bottom; index++)
+            DrawOrnament(context, brush, VineWithCorner.Value, OrnamentPlacement.At(new Point(VineInset, bottom), VineLength));
+
+            for (int index = 1; index * VineLength < bottom; index++)
             {
                 double top = bottom - ((index + 1) * VineLength);
                 Matrix placement = OrnamentPlacement.At(new Point(VineInset, top + VineLength), VineLength);
@@ -98,6 +98,19 @@ internal sealed partial class ParchmentDecorator : Decorator
                 DrawOrnament(context, brush, Vine.Value, placement);
             }
         }
+    }
+
+    private static Geometry CreateVineWithCorner()
+    {
+        return new GeometryGroup
+        {
+            FillRule = FillRule.NonZero,
+            Children =
+            {
+                OrnamentDecoration.CreateGlyph(IconMoniker.OrnamentVine),
+                OrnamentDecoration.CreateGlyph(IconMoniker.OrnamentVineCorner)
+            }
+        };
     }
 
     private static void DrawOrnament(
