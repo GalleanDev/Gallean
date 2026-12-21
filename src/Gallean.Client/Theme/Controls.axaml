@@ -836,7 +836,7 @@
     <Setter Property="Width" Value="60.9" />
     <Setter Property="Height" Value="60.9" />
     <Setter Property="Padding" Value="0" />
-    <Setter Property="Foreground" Value="{StaticResource IronSocketInkBrush}" />
+    <Setter Property="Foreground" Value="{StaticResource IronSocketIconBrush}" />
     <Setter Property="ClipToBounds" Value="False" />
     <Setter Property="FocusAdorner" Value="{x:Null}" />
     <Setter Property="Template">
@@ -844,9 +844,9 @@
         <Viewbox>
           <Panel Width="60.9" Height="60.9" Background="Transparent" RenderOptions.BitmapInterpolationMode="HighQuality">
             <Ellipse x:Name="SocketBackdrop" />
-            <Panel x:Name="SocketFace" RenderTransformOrigin="50%,50%">
+            <Panel x:Name="SocketDisc" RenderTransformOrigin="50%,50%">
               <Border Background="{TemplateBinding Background}">
-                <Image Source="avares://Gallean.Client/Theme/Assets/IronSocketFace.webp" RenderOptions.BitmapBlendingMode="Multiply" />
+                <Image Source="avares://Gallean.Client/Theme/Assets/IronSocketTexture.webp" RenderOptions.BitmapBlendingMode="Multiply" />
               </Border>
               <ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" />
               <Border x:Name="DisabledOverlay" />
@@ -863,7 +863,7 @@
     <Setter Property="Height" Value="39.2" />
     <Setter Property="Fill" Value="{StaticResource IronSocketBackdropBrush}" />
   </Style>
-  <Style Selector="Button.iron-socket /template/ Panel#SocketFace">
+  <Style Selector="Button.iron-socket /template/ Panel#SocketDisc">
     <Setter Property="RenderTransform" Value="none" />
     <Setter Property="Transitions">
       <Transitions>
@@ -871,7 +871,7 @@
       </Transitions>
     </Setter>
   </Style>
-  <Style Selector="Button.iron-socket:pressed /template/ Panel#SocketFace">
+  <Style Selector="Button.iron-socket:pressed /template/ Panel#SocketDisc">
     <Setter Property="RenderTransform" Value="scale(0.94)" />
   </Style>
   <Style Selector="Button.iron-socket /template/ Image#SocketRingHover">
@@ -885,7 +885,7 @@
   <Style Selector="Button.iron-socket:pointerover /template/ Image#SocketRingHover, Button.iron-socket:focus-visible /template/ Image#SocketRingHover, Button.iron-socket.highlighted /template/ Image#SocketRingHover">
     <Setter Property="Opacity" Value="1" />
   </Style>
-  <Style Selector="Button.iron-socket /template/ Panel#SocketFace Border">
+  <Style Selector="Button.iron-socket /template/ Panel#SocketDisc Border">
     <Setter Property="Width" Value="36.4" />
     <Setter Property="Height" Value="36.4" />
     <Setter Property="CornerRadius" Value="18.2" />
@@ -906,15 +906,15 @@
   <Style Selector="Button.iron-socket local|IconVisual">
     <Setter Property="Width" Value="26" />
     <Setter Property="Height" Value="26" />
-    <Setter Property="Outline" Value="{StaticResource IronSocketInkOutlineBrush}" />
+    <Setter Property="Outline" Value="{StaticResource IronSocketIconOutlineBrush}" />
     <Setter Property="OutlineThickness" Value="0.5" />
   </Style>
   <Style Selector="Button.iron-socket.highlighted">
-    <Setter Property="Foreground" Value="{StaticResource IronSocketHighlightedInkBrush}" />
+    <Setter Property="Foreground" Value="{StaticResource IronSocketHighlightedIconBrush}" />
   </Style>
   <Style Selector="Button.iron-socket.highlighted local|IconVisual">
     <Setter Property="Effect">
-      <DropShadowEffect OffsetX="0" OffsetY="0" BlurRadius="8" Opacity="1" Color="{x:Static local:Theme+IronSocket.HighlightedInkGlowColor}" />
+      <DropShadowEffect OffsetX="0" OffsetY="0" BlurRadius="8" Opacity="1" Color="{x:Static local:Theme+IronSocket.HighlightedIconGlowColor}" />
     </Setter>
   </Style>
 

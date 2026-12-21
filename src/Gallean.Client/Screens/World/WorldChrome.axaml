@@ -219,7 +219,7 @@
   <Style Selector="StackPanel.world-stack-card-actions Button.iron-socket">
     <Setter Property="Width" Value="42.63" />
     <Setter Property="Height" Value="42.63" />
-    <Setter Property="Background" Value="{StaticResource IronSocketNeutralFaceBrush}" />
+    <Setter Property="Background" Value="{StaticResource IronSocketNeutralBackgroundBrush}" />
   </Style>
   <Style Selector="local|AnchorPanel.world-caption-anchor">
     <Setter Property="Anchor" Value="50%,0%" />

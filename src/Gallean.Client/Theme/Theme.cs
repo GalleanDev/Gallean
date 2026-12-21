@@ -1042,18 +1042,18 @@ internal static class Theme
 
     public static class IronSocket
     {
-        public static Color InkColor { get; } = Color.FromRgb(220, 211, 172);
-        public static Color InkOutlineColor { get; } = Color.FromRgb(14, 11, 7);
-        public static Color NeutralFaceColor { get; } = Color.FromRgb(97, 92, 79);
-        public static Color BlueFaceColor { get; } = Color.FromRgb(57, 84, 110);
-        public static Color RedFaceColor { get; } = Color.FromRgb(104, 65, 62);
-        public static Color GreenFaceColor { get; } = Color.FromRgb(70, 90, 73);
-        public static Color SandFaceColor { get; } = Color.FromRgb(106, 101, 75);
-        public static Color OliveFaceColor { get; } = Color.FromRgb(95, 95, 74);
-        public static Color BlueInkColor { get; } = Color.FromRgb(188, 220, 226);
-        public static Color RedInkColor { get; } = Color.FromRgb(221, 202, 189);
-        public static Color HighlightedInkColor { get; } = Color.FromRgb(255, 240, 206);
-        public static Color HighlightedInkGlowColor { get; } = Color.FromRgb(255, 190, 92);
+        public static Color IconColor { get; } = Color.FromRgb(220, 211, 172);
+        public static Color IconOutlineColor { get; } = Color.FromRgb(14, 11, 7);
+        public static Color NeutralBackgroundColor { get; } = Color.FromRgb(97, 92, 79);
+        public static Color BlueBackgroundColor { get; } = Color.FromRgb(57, 84, 110);
+        public static Color RedBackgroundColor { get; } = Color.FromRgb(104, 65, 62);
+        public static Color GreenBackgroundColor { get; } = Color.FromRgb(70, 90, 73);
+        public static Color SandBackgroundColor { get; } = Color.FromRgb(106, 101, 75);
+        public static Color OliveBackgroundColor { get; } = Color.FromRgb(95, 95, 74);
+        public static Color BlueIconColor { get; } = Color.FromRgb(188, 220, 226);
+        public static Color RedIconColor { get; } = Color.FromRgb(221, 202, 189);
+        public static Color HighlightedIconColor { get; } = Color.FromRgb(255, 240, 206);
+        public static Color HighlightedIconGlowColor { get; } = Color.FromRgb(255, 190, 92);
         public static Color BackdropColor { get; } = Color.FromRgb(12, 10, 9);
         public static Color DisabledOverlayColor { get; } = Color.FromArgb(140, 10, 9, 10);
     }
