@@ -123,7 +123,18 @@ public sealed class LeaderPurchaseViewModelTests
 
         Assert.That(FormatOptions(purchase.Options), Is.EqualTo(["leader | name | description | Cost: 100 gold | enabled"]));
 
-        await purchase.Options[0].PurchaseCommand.ExecuteAsync(null);
+        purchase.Options[0].PurchaseCommand.Execute(null);
+
+        ConfirmPromptViewModel prompt = Assert.IsOfType<ConfirmPromptViewModel>(gameViewModel.TopScreen);
+
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(prompt.Title, Is.EqualTo(new TextSpans([new TextSpan("Hire leader", TextStyle.None)])));
+            Assert.That(prompt.Message, Is.EqualTo(new TextSpans([new TextSpan("Do you wish to hire ", TextStyle.None), new TextSpan("name", TextStyle.Highlight), new TextSpan("?", TextStyle.None)])));
+            Assert.That(prompt.ConfirmPrice, Is.EqualTo(new ResourceSetViewModel(new WorldResourceSet(100, 0, 0, 0, 0, 0), ResourceSetProjection.All)));
+        }
+
+        await prompt.ConfirmCommand.ExecuteAsync(null);
 
         WorldStack purchasedStack = TestHelpers.SimpleStack(
                 new WorldStackId("Stack0001"),
@@ -317,7 +328,18 @@ public sealed class LeaderPurchaseViewModelTests
 
         Assert.That(FormatOptions(purchase.Options), Is.EqualTo(["leader | name | description | Cost: 100 gold | enabled"]));
 
-        await purchase.Options[0].PurchaseCommand.ExecuteAsync(null);
+        purchase.Options[0].PurchaseCommand.Execute(null);
+
+        ConfirmPromptViewModel prompt = Assert.IsOfType<ConfirmPromptViewModel>(gameViewModel.TopScreen);
+
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(prompt.Title, Is.EqualTo(new TextSpans([new TextSpan("Hire leader", TextStyle.None)])));
+            Assert.That(prompt.Message, Is.EqualTo(new TextSpans([new TextSpan("Do you wish to hire ", TextStyle.None), new TextSpan("name", TextStyle.Highlight), new TextSpan("?", TextStyle.None)])));
+            Assert.That(prompt.ConfirmPrice, Is.EqualTo(new ResourceSetViewModel(new WorldResourceSet(100, 0, 0, 0, 0, 0), ResourceSetProjection.All)));
+        }
+
+        await prompt.ConfirmCommand.ExecuteAsync(null);
 
         WorldStack purchasedStack = TestHelpers.SimpleStack(
                 new WorldStackId("Stack0001"),

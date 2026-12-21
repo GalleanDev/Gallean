@@ -38,7 +38,20 @@ internal sealed partial class LeaderPurchaseViewModel : AbstractGameScreenViewMo
         Options = BuildOptions();
     }
 
-    public async Task PurchaseAsync(LeaderPurchaseItemViewModel item)
+    public void ConfirmPurchase(LeaderPurchaseItemViewModel item)
+    {
+        UnitDefinition definition = GameModel.Definitions.GetUnit(item.LeaderId);
+
+        Game.OpenScreen(new ConfirmPromptViewModel(
+            TrSpans("Hire leader"),
+            TrSpans("Do you wish to hire {0:*}?", item.Name),
+            Tr("Hire"),
+            new ResourceSetViewModel(definition.PurchaseCost, ResourceSetProjection.All),
+            ConfirmPromptType.Primary,
+            () => PurchaseAsync(item)));
+    }
+
+    private async Task PurchaseAsync(LeaderPurchaseItemViewModel item)
     {
         if (await TryDispatchWorldActionAsync(new WorldPurchaseLeaderCommand(fortificationId, item.LeaderId)))
         {

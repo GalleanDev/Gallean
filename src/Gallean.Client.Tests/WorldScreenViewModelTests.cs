@@ -2351,7 +2351,9 @@ public sealed class WorldScreenViewModelTests
 
         LeaderPurchaseViewModel purchase = new(gameModel, gameViewModel, capital.Id);
         gameViewModel.OpenScreen(purchase);
-        await purchase.PurchaseAsync(purchase.Options[0]);
+        purchase.ConfirmPurchase(purchase.Options[0]);
+        ConfirmPromptViewModel prompt = Assert.IsOfType<ConfirmPromptViewModel>(gameViewModel.TopScreen);
+        await prompt.ConfirmCommand.ExecuteAsync(null);
 
         Assert.That(gameViewModel.TopScreen, Is.SameAs(management));
         Assert.That(FormatStackItems(world.StackItems), Is.EqualTo(["Stack0001 | unit-event-portrait/leader | Nigosh | level 1 | 6 / 6 | selected | - | fortification"]));
@@ -2425,7 +2427,9 @@ public sealed class WorldScreenViewModelTests
 
         LeaderPurchaseViewModel purchase = new(gameModel, gameViewModel, city.Id);
         gameViewModel.OpenScreen(purchase);
-        await purchase.PurchaseAsync(purchase.Options[0]);
+        purchase.ConfirmPurchase(purchase.Options[0]);
+        ConfirmPromptViewModel prompt = Assert.IsOfType<ConfirmPromptViewModel>(gameViewModel.TopScreen);
+        await prompt.ConfirmCommand.ExecuteAsync(null);
 
         Assert.That(gameViewModel.TopScreen, Is.SameAs(management));
         Assert.That(FormatStackItems(world.StackItems), Is.EqualTo(["Stack0001 | unit-event-portrait/leader | Nigosh | level 1 | 6 / 6 | selected | - | fortification"]));

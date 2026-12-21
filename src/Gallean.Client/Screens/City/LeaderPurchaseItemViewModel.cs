@@ -19,7 +19,7 @@ internal sealed class LeaderPurchaseItemViewModel : IDetailsSource
         Description = description;
         Status = status;
         Details = details;
-        PurchaseCommand = new AsyncRelayCommand(() => owner.PurchaseAsync(this), () => Status.IsAvailable);
+        PurchaseCommand = new RelayCommand(() => owner.ConfirmPurchase(this), () => Status.IsAvailable);
     }
 
     public UnitDefinitionId LeaderId { get; }
@@ -29,7 +29,7 @@ internal sealed class LeaderPurchaseItemViewModel : IDetailsSource
     public OfferStatusViewModel Status { get; }
     public UnitDetailsViewModel Details { get; }
 
-    public IAsyncRelayCommand PurchaseCommand { get; }
+    public IRelayCommand PurchaseCommand { get; }
 
     object? IDetailsSource.DetailsContent => Details;
 }
