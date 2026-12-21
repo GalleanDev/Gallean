@@ -26,14 +26,21 @@
           <local:IconVisual Moniker="Home" />
         </Button>
       </local:HotkeyHint>
-      <Button Classes="iron-socket" Classes.open="{Binding Game.((local:ManagementScreenViewModel)TopScreen).Type, Converter={x:Static local:EnumEqualsConverter.Instance}, ConverterParameter={x:Static local:ManagementScreenType.Buildings}, FallbackValue=False}" Background="{StaticResource IronSocketPurpleBackgroundBrush}" Command="{Binding OpenBuildingsCommand}">
-        <ToolTip.Tip>
-          <ToolTip Classes="action-caption">
-            <local:OutlinedTextBlock Classes="action-caption" Text="{local:Text 'Buildings'}" />
-          </ToolTip>
-        </ToolTip.Tip>
-        <local:IconVisual Moniker="Capital" />
-      </Button>
+      <local:HotkeyHint Text="{local:Text 'K'}">
+        <Button Classes="iron-socket" Classes.open="{Binding Game.((local:ManagementScreenViewModel)TopScreen).Type, Converter={x:Static local:EnumEqualsConverter.Instance}, ConverterParameter={x:Static local:ManagementScreenType.Buildings}, FallbackValue=False}" Background="{StaticResource IronSocketPurpleBackgroundBrush}" Command="{Binding OpenBuildingsCommand}">
+          <ToolTip.Tip>
+            <ToolTip Classes="action-caption">
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <local:OutlinedTextBlock Classes="action-caption" Text="{local:Text 'Buildings'}" />
+                <Border Classes="keycap">
+                  <TextBlock Text="{local:Text 'K'}" />
+                </Border>
+              </StackPanel>
+            </ToolTip>
+          </ToolTip.Tip>
+          <local:IconVisual Moniker="Capital" />
+        </Button>
+      </local:HotkeyHint>
       <local:HotkeyHint Text="{local:Text 'P'}">
         <Button Classes="iron-socket" Classes.open="{Binding Game.((local:ManagementScreenViewModel)TopScreen).Type, Converter={x:Static local:EnumEqualsConverter.Instance}, ConverterParameter={x:Static local:ManagementScreenType.Stack}, FallbackValue=False}" Background="{StaticResource IronSocketRedBackgroundBrush}" Foreground="{StaticResource IronSocketRedIconBrush}" Command="{Binding OpenStackCommand}">
           <ToolTip.Tip>
