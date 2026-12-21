@@ -19,6 +19,7 @@
     </Style>
     <Style Selector="^ local|OutlinedTextBlock.object-name">
       <Setter Property="Foreground" Value="{StaticResource ParchmentInkBrush}" />
+      <Setter Property="FontWeight" Value="Bold" />
       <Setter Property="Effect" Value="{x:Null}" />
     </Style>
     <Style Selector="^ :is(Control).label">
@@ -55,6 +56,7 @@
     </Style>
     <Style Selector="^ ListBox.select-list ListBoxItem TextBlock.row-title">
       <Setter Property="Foreground" Value="{StaticResource ParchmentInkBrush}" />
+      <Setter Property="FontWeight" Value="Bold" />
     </Style>
     <Style Selector="^ ListBox.select-list ListBoxItem:selected TextBlock.row-title">
       <Setter Property="Foreground" Value="{StaticResource ParchmentPrimaryStatBrush}" />
@@ -74,6 +76,7 @@
       </Style>
       <Style Selector="^ local|OutlinedTextBlock.object-name">
         <Setter Property="Foreground" Value="{StaticResource PrimaryTextBrush}" />
+        <Setter Property="FontWeight" Value="Normal" />
       </Style>
       <Style Selector="^ :is(Control).label">
         <Setter Property="TextElement.Foreground" Value="{StaticResource LabelTextBrush}" />

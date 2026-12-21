@@ -74,6 +74,7 @@
 
     <Style Selector=":is(TextBlock).unit-group-info-header">
       <Setter Property="MinHeight" Value="24" />
+      <Setter Property="FontWeight" Value="Bold" />
     </Style>
 
   </UserControl.Styles>
@@ -559,8 +560,7 @@
             <local:ParchmentDecorator Classes="vines" Padding="52,21,52,74" Margin="40,44,40,0">
               <StackPanel Spacing="8">
                 <local:OutlinedTextBlock Text="{Binding Title}"
-                                         Classes="h4"
-                                         Foreground="{StaticResource ParchmentInkBrush}"
+                                         Classes="object-name row"
                                          HorizontalAlignment="Center" />
                 <ItemsControl ItemsSource="{Binding Lines}" ItemTemplate="{StaticResource UnitGroupInfoLineTemplate}" />
                 <Rectangle Classes="details-rule" />
@@ -607,8 +607,7 @@
             <local:ParchmentDecorator HasRod="False" Width="334" Padding="37,25,37,62">
               <StackPanel Spacing="8">
                 <local:OutlinedTextBlock Text="{Binding Title}"
-                                         Classes="h4"
-                                         Foreground="{StaticResource ParchmentInkBrush}"
+                                         Classes="object-name row"
                                          HorizontalAlignment="Center"
                                          TextAlignment="Center"
                                          TextWrapping="Wrap" />
