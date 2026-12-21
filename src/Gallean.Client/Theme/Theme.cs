@@ -149,28 +149,28 @@ internal static class Theme
             {
                 public static Color InkColor { get; } = Color.FromRgb(112, 5, 0);
                 public static Color WashColor { get; } = Color.FromArgb(30, 176, 40, 16);
-                public static Color OutlineColor { get; } = Color.FromArgb(80, 112, 5, 0);
+                public static Color OutlineColor { get; } = Color.FromArgb(140, 112, 5, 0);
             }
 
             public static class Skill
             {
                 public static Color InkColor { get; } = Color.FromRgb(0, 53, 101);
                 public static Color WashColor { get; } = Color.FromArgb(30, 40, 96, 176);
-                public static Color OutlineColor { get; } = Color.FromArgb(80, 0, 53, 101);
+                public static Color OutlineColor { get; } = Color.FromArgb(140, 0, 53, 101);
             }
 
             public static class Leadership
             {
                 public static Color InkColor { get; } = Color.FromRgb(87, 40, 0);
                 public static Color WashColor { get; } = Color.FromArgb(36, 196, 112, 24);
-                public static Color OutlineColor { get; } = Color.FromArgb(80, 87, 40, 0);
+                public static Color OutlineColor { get; } = Color.FromArgb(140, 87, 40, 0);
             }
 
             public static class Protection
             {
                 public static Color InkColor { get; } = Color.FromRgb(88, 1, 114);
                 public static Color WashColor { get; } = Color.FromArgb(28, 128, 40, 160);
-                public static Color OutlineColor { get; } = Color.FromArgb(80, 88, 1, 114);
+                public static Color OutlineColor { get; } = Color.FromArgb(140, 88, 1, 114);
             }
         }
 
