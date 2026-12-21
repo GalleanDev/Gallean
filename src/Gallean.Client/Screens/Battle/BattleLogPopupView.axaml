@@ -53,6 +53,7 @@
                   <TextBlock Grid.Column="1"
                              Text="{Binding Title}"
                              Classes="body"
+                             FontWeight="Bold"
                              Foreground="{StaticResource ParchmentMutedInkBrush}" />
                   <Line Grid.Column="2" Classes="round-divider" />
                 </Grid>
