@@ -1578,6 +1578,12 @@
   <Style Selector="ContentControl.details-value">
     <Setter Property="Foreground" Value="{StaticResource PrimaryTextBrush}" />
   </Style>
+  <Style Selector="local|OfferPriceView TextBlock.unaffordable">
+    <Setter Property="Foreground" Value="{StaticResource OfferStatusUnaffordableResourceBrush}" />
+  </Style>
+  <Style Selector="Grid.warning">
+    <Setter Property="TextElement.Foreground" Value="{StaticResource OfferStatusReasonBrush}" />
+  </Style>
   <Style Selector="local|SpriteVisual.details-icon">
     <Setter Property="Width" Value="88" />
     <Setter Property="Height" Value="88" />

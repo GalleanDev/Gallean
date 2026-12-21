@@ -40,18 +40,18 @@ internal static class Theme
     public static class Parchment
     {
         public static Color InkColor { get; } = Color.FromRgb(38, 22, 12);
-        public static Color MutedInkColor { get; } = Color.FromRgb(92, 66, 42);
+        public static Color MutedInkColor { get; } = Color.FromRgb(60, 43, 28);
         public static Color EdgeOverlayColor { get; } = Color.FromRgb(190, 112, 45);
         public static Color RuleColor { get; } = Color.FromRgb(92, 54, 13);
         public static Color RuleFadeColor { get; } = Color.FromArgb(0, 92, 54, 13);
         public static Color FrameColor { get; } = Color.FromRgb(78, 30, 10);
         public static Color VineColor { get; } = Color.FromArgb(214, 58, 34, 14);
         public static Color StripeColor { get; } = Color.FromArgb(34, 70, 36, 0);
-        public static Color PrimaryStatColor { get; } = Color.FromRgb(116, 22, 10);
-        public static Color IncreaseColor { get; } = Color.FromRgb(40, 86, 24);
-        public static Color DecreaseColor { get; } = Color.FromRgb(152, 30, 18);
-        public static Color EffectColor { get; } = Color.FromRgb(34, 62, 112);
-        public static Color WarningColor { get; } = Color.FromRgb(140, 62, 8);
+        public static Color PrimaryStatColor { get; } = Color.FromRgb(94, 18, 8);
+        public static Color IncreaseColor { get; } = Color.FromRgb(25, 53, 15);
+        public static Color DecreaseColor { get; } = Color.FromRgb(93, 18, 11);
+        public static Color EffectColor { get; } = Color.FromRgb(25, 46, 83);
+        public static Color WarningColor { get; } = Color.FromRgb(78, 35, 4);
         public static Color LeatherBorderColor { get; } = Color.FromRgb(30, 18, 10);
         public static Color LeatherTextColor { get; } = Color.FromRgb(238, 207, 154);
         public static Color LeatherOutlineColor { get; } = Color.FromRgb(176, 128, 72);
@@ -60,19 +60,19 @@ internal static class Theme
 
         public static class GameText
         {
-            public static Color RedColor { get; } = Color.FromRgb(146, 26, 16);
-            public static Color OrangeColor { get; } = Color.FromRgb(150, 70, 8);
-            public static Color YellowColor { get; } = Color.FromRgb(122, 84, 6);
-            public static Color GreenColor { get; } = Color.FromRgb(40, 86, 24);
-            public static Color TealColor { get; } = Color.FromRgb(14, 88, 88);
-            public static Color BlueColor { get; } = Color.FromRgb(34, 62, 112);
-            public static Color PurpleColor { get; } = Color.FromRgb(96, 36, 112);
+            public static Color RedColor { get; } = Color.FromRgb(94, 17, 10);
+            public static Color OrangeColor { get; } = Color.FromRgb(76, 36, 4);
+            public static Color YellowColor { get; } = Color.FromRgb(63, 43, 3);
+            public static Color GreenColor { get; } = Color.FromRgb(25, 53, 15);
+            public static Color TealColor { get; } = Color.FromRgb(8, 52, 52);
+            public static Color BlueColor { get; } = Color.FromRgb(25, 46, 83);
+            public static Color PurpleColor { get; } = Color.FromRgb(72, 27, 84);
         }
 
         public static class ScenarioText
         {
-            public static Color CharacterColor { get; } = Color.FromRgb(116, 22, 10);
-            public static Color ObjectColor { get; } = Color.FromRgb(34, 62, 112);
+            public static Color CharacterColor { get; } = Color.FromRgb(94, 18, 8);
+            public static Color ObjectColor { get; } = Color.FromRgb(25, 46, 83);
         }
 
         private static Color LeatherShadowColor { get; } = Color.FromArgb(128, 18, 10, 6);

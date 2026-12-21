@@ -5,12 +5,6 @@
              x:Name="Root"
              x:DataType="local:OfferPriceViewModel">
 
-  <UserControl.Styles>
-    <Style Selector="TextBlock.unaffordable">
-      <Setter Property="Foreground" Value="{StaticResource OfferStatusUnaffordableResourceBrush}" />
-    </Style>
-  </UserControl.Styles>
-
   <ItemsControl ItemsSource="{Binding Items}" VerticalAlignment="Center">
     <ItemsControl.ItemsPanel>
       <ItemsPanelTemplate>

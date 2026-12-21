@@ -27,6 +27,16 @@
     <Style Selector="^ ContentControl.details-value">
       <Setter Property="Foreground" Value="{StaticResource ParchmentInkBrush}" />
     </Style>
+    <Style Selector="^ local|OfferPriceView TextBlock.unaffordable">
+      <Setter Property="Foreground" Value="{StaticResource ParchmentDecreaseBrush}" />
+    </Style>
+    <Style Selector="^ Button.pill local|OfferPriceView TextBlock.unaffordable">
+      <Setter Property="Foreground" Value="{StaticResource OfferStatusUnaffordableResourceBrush}" />
+    </Style>
+    <Style Selector="^ Grid.warning">
+      <Setter Property="TextElement.Foreground" Value="{StaticResource ParchmentWarningBrush}" />
+      <Setter Property="TextElement.FontWeight" Value="Bold" />
+    </Style>
 
     <Style Selector="^ local|OrnamentDivider">
       <Setter Property="Stroke" Value="{StaticResource ParchmentRuleBrush}" />
@@ -109,6 +119,13 @@
       </Style>
       <Style Selector="^ :is(Control).label">
         <Setter Property="TextElement.Foreground" Value="{StaticResource LabelTextBrush}" />
+      </Style>
+      <Style Selector="^ local|OfferPriceView TextBlock.unaffordable">
+        <Setter Property="Foreground" Value="{StaticResource OfferStatusUnaffordableResourceBrush}" />
+      </Style>
+      <Style Selector="^ Grid.warning">
+        <Setter Property="TextElement.Foreground" Value="{StaticResource OfferStatusReasonBrush}" />
+        <Setter Property="TextElement.FontWeight" Value="Normal" />
       </Style>
       <Style Selector="^ Run.highlight">
         <Setter Property="Foreground" Value="{StaticResource HighlightTextBrush}" />
