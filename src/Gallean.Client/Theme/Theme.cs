@@ -25,6 +25,7 @@ internal static class Theme
         public static Color ModalBackdropColor { get; } = Color.FromArgb(200, 19, 18, 23);
         public static Color PopupBackgroundColor { get; } = Color.FromRgb(41, 40, 45);
         public static Color DividerColor { get; } = Color.FromRgb(54, 52, 58);
+        public static Color SectionDividerColor { get; } = Color.FromRgb(160, 140, 96);
     }
 
     public static class Modal
@@ -371,6 +372,9 @@ internal static class Theme
 
         public static Color FaceTopColor { get; } = Color.FromArgb(220, 52, 44, 40);
         public static Color FaceBottomColor { get; } = Color.FromArgb(220, 30, 27, 31);
+        public static Color BorderTopColor { get; } = Color.FromRgb(160, 140, 96);
+        public static Color BorderBottomColor { get; } = Color.FromRgb(105, 91, 61);
+        public static Color DividerColor { get; } = Color.FromRgb(160, 140, 96);
     }
 
     public static class MainMenu
@@ -448,11 +452,11 @@ internal static class Theme
         public static Color SelectedCellBorderShadowColor { get; } = Color.FromRgb(13, 12, 11);
         public static Color UnderlineColor { get; } = Color.FromRgb(238, 234, 222);
         public static Color UnderlineGlowColor { get; } = Color.FromArgb(150, 255, 244, 222);
-        public static Color RuleColor { get; } = Color.FromRgb(176, 136, 86);
-        public static Color RuleDarkColor { get; } = Color.FromRgb(118, 88, 58);
-        public static Color OrnamentColor { get; } = Color.FromRgb(150, 112, 70);
-        public static Color PatternColor { get; } = Color.FromRgb(170, 130, 82);
-        public static Color PatternDarkColor { get; } = Color.FromRgb(112, 82, 52);
+        public static Color RuleColor { get; } = Color.FromRgb(193, 171, 121);
+        public static Color RuleDarkColor { get; } = Color.FromRgb(105, 91, 61);
+        public static Color OrnamentColor { get; } = Color.FromRgb(160, 140, 96);
+        public static Color PatternColor { get; } = Color.FromRgb(166, 145, 100);
+        public static Color PatternDarkColor { get; } = Color.FromRgb(82, 70, 47);
         public static Color OrnamentShadowColor { get; } = Color.FromArgb(200, 0, 0, 0);
     }
 
@@ -805,9 +809,9 @@ internal static class Theme
         public static Color LevelRingColor { get; } = Color.FromArgb(64, 243, 217, 147);
         public static Color CommonLightColor { get; } = Color.FromRgb(228, 236, 246);
         public static Color CommonDarkColor { get; } = Color.FromRgb(104, 116, 134);
-        public static Color HubLightColor { get; } = Color.FromArgb(205, 240, 218, 160);
-        public static Color HubColor { get; } = Color.FromArgb(205, 204, 162, 94);
-        public static Color HubDarkColor { get; } = Color.FromArgb(205, 150, 108, 56);
+        public static Color HubLightColor { get; } = Color.FromArgb(205, 232, 210, 156);
+        public static Color HubColor { get; } = Color.FromArgb(205, 193, 171, 121);
+        public static Color HubDarkColor { get; } = Color.FromArgb(205, 128, 111, 75);
         public static Color HubShadowColor { get; } = Color.FromArgb(150, 24, 14, 6);
         public static Color HubBevelColor { get; } = Color.FromArgb(170, 255, 242, 204);
         public static Color HighlightRingColor { get; } = Color.FromRgb(255, 246, 230);

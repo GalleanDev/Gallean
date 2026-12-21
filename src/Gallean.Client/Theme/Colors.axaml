@@ -14,6 +14,7 @@
   <SolidColorBrush x:Key="ModalBackdropBrush" Color="{x:Static local:Theme+Common.ModalBackdropColor}" />
   <SolidColorBrush x:Key="PopupBackgroundBrush" Color="{x:Static local:Theme+Common.PopupBackgroundColor}" />
   <SolidColorBrush x:Key="DividerBrush" Color="{x:Static local:Theme+Common.DividerColor}" />
+  <SolidColorBrush x:Key="SectionDividerBrush" Color="{x:Static local:Theme+Common.SectionDividerColor}" />
   <SolidColorBrush x:Key="FocusRingBrush" Color="{DynamicResource AccentColor}" Opacity="0.86" />
 
   <SolidColorBrush x:Key="ModalBodyTopBrush" Color="{x:Static local:Theme+Modal.BodyTopColor}" />
@@ -314,10 +315,10 @@
     <GradientStop Offset="1" Color="{x:Static local:Theme+PermanentModifier.FaceBottomColor}" />
   </LinearGradientBrush>
   <LinearGradientBrush x:Key="PermanentModifierBorderGradientBrush" StartPoint="50%,0%" EndPoint="50%,100%" Opacity="0.75">
-    <GradientStop Offset="0" Color="{DynamicResource AccentSecondaryColor}" />
-    <GradientStop Offset="1" Color="{DynamicResource AccentSecondaryDarkColor}" />
+    <GradientStop Offset="0" Color="{x:Static local:Theme+PermanentModifier.BorderTopColor}" />
+    <GradientStop Offset="1" Color="{x:Static local:Theme+PermanentModifier.BorderBottomColor}" />
   </LinearGradientBrush>
-  <SolidColorBrush x:Key="PermanentModifierDividerBrush" Color="{DynamicResource AccentSecondaryColor}" Opacity="0.6" />
+  <SolidColorBrush x:Key="PermanentModifierDividerBrush" Color="{x:Static local:Theme+PermanentModifier.DividerColor}" Opacity="0.6" />
   <DrawingBrush x:Key="PermanentModifierDividerDashBrush" TileMode="Tile" SourceRect="0,0,1,4" DestinationRect="0,0,1,4">
     <DrawingBrush.Drawing>
       <GeometryDrawing Brush="{StaticResource PermanentModifierDividerBrush}" Geometry="M 0,0 H 1 V 2 H 0 Z" />

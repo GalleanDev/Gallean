@@ -179,7 +179,7 @@
       <Setter Property="Stretch" Value="Fill" />
       <Setter Property="StartPoint" Value="0,0" />
       <Setter Property="EndPoint" Value="0,1" />
-      <Setter Property="Stroke" Value="{StaticResource AccentSecondaryBrush}" />
+      <Setter Property="Stroke" Value="{StaticResource SectionDividerBrush}" />
       <Setter Property="StrokeThickness" Value="1" />
       <Setter Property="StrokeDashArray" Value="4,3" />
     </Style>

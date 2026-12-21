@@ -1630,7 +1630,7 @@
   </Style>
   <Style Selector="local|OrnamentDivider.section">
     <Setter Property="Margin" Value="0,2" />
-    <Setter Property="Stroke" Value="{StaticResource AccentSecondaryBrush}" />
+    <Setter Property="Stroke" Value="{StaticResource SectionDividerBrush}" />
   </Style>
 
   <Style Selector="Border.frame">
