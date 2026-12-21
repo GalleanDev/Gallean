@@ -42,7 +42,7 @@ internal static class Theme
     {
         public static Color InkColor { get; } = Color.FromRgb(25, 13, 6);
         public static Color MutedInkColor { get; } = Color.FromRgb(53, 39, 25);
-        public static Color EdgeOverlayColor { get; } = Color.FromRgb(190, 112, 45);
+        public static Color EdgeOverlayColor { get; } = Color.FromRgb(180, 114, 57);
         public static Color RuleColor { get; } = Color.FromRgb(92, 54, 13);
         public static Color RuleFadeColor { get; } = Color.FromArgb(0, 92, 54, 13);
         public static Color FrameColor { get; } = Color.FromRgb(78, 30, 10);
