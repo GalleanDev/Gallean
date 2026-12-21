@@ -489,7 +489,8 @@ public sealed class WorldTileInfoViewModelTests
 
         UnitDefinition guardDefinition = TestHelpers.SimpleUnitDefinition("guard", maxHitpoints: 100, initiative: 40, damage: 5) with
         {
-            NameTextId = new GlobalTextId("Wyvern")
+            NameTextId = new GlobalTextId("Wyvern"),
+            ExperienceKilled = 30
         };
 
         (GameSession session, IEngineContext engine) = new TestWorldEngineBuilder()
@@ -527,7 +528,7 @@ public sealed class WorldTileInfoViewModelTests
                 Statuses: [])
         ];
 
-        Assert.That(FormatTileInfo(info), Is.EqualTo(["Abandoned Farm"]));
+        Assert.That(FormatTileInfo(info), Is.EqualTo(["Abandoned Farm", "Experience for victory: 30"]));
         Assert.That(Assert.NotNull(info.Garrison).Units, Is.EqualTo(expectedGarrison));
     }
 

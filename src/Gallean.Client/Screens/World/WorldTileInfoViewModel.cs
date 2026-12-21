@@ -165,9 +165,11 @@ internal sealed record WorldTileInfoViewModel(
         }
         else
         {
-            return new WorldTileInfoViewModel(name, [])
+            WorldUnitGroupInfoGridViewModel garrison = WorldUnitGroupInfoGridViewModel.Create(ruin.Garrison, isFacingLeft: false, owner: null, definitions, texts, stats);
+
+            return new WorldTileInfoViewModel(name, [TrSpans("Experience for victory: {0:*}", garrison.ExperienceKilled)])
             {
-                Garrison = WorldUnitGroupInfoGridViewModel.Create(ruin.Garrison, isFacingLeft: false, owner: null, definitions, texts, stats)
+                Garrison = garrison
             };
         }
     }
