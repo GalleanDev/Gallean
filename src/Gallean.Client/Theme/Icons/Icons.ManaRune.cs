@@ -7,103 +7,71 @@ internal static partial class Icons
     private static readonly IconGeometry ManaRuneIcon = CreateColored(
         viewBox: 100,
         CreateManaShapes(),
+        MakeSolidBrush("#ff1c1d21"),
+        MakeSolidBrush("#ff454952"),
         MakeLinearGradientBrush(
-            new Point(34.23, 39.57),
-            new Point(51.55, 74.87),
+            new Point(38.0, 34.0),
+            new Point(62.0, 65.0),
             [
-                MakeGradientStop("#ffe5e5e8", 0.0),
-                MakeGradientStop("#ffcccccf", 0.5),
-                MakeGradientStop("#ffa4a4a7", 1.0)
+                MakeGradientStop("#ffa4a9b3", 0.0),
+                MakeGradientStop("#ffcaced5", 0.38),
+                MakeGradientStop("#ffa4a9b3", 0.72),
+                MakeGradientStop("#ff454952", 1.0)
             ]),
+        MakeSolidBrush("#ff858a94"),
+        MakeSolidBrush("#ffd3d7dd"),
+        MakeRadialGradientBrush(
+            new Point(22.0, 77.0),
+            37.0,
+            37.0,
+            [
+                MakeGradientStop("#ffeaecf0", 0.0),
+                MakeGradientStop("#ffe2e5ea", 0.4),
+                MakeGradientStop("#ffa9aeb7", 0.87),
+                MakeGradientStop("#ff828690", 1.0)
+            ]),
+        MakeSolidBrush("#94757a83"),
+        MakeSolidBrush("#61eef0f3"),
+        MakeSolidBrush("#ffe6e9ed"),
+        MakeSolidBrush("#fff4f5f7"),
+        MakeSolidBrush("#ff737781"),
         MakeLinearGradientBrush(
-            new Point(35.53, 28.74),
-            new Point(53.94, 36.11),
+            new Point(40.0, 34.0),
+            new Point(53.0, 53.0),
             [
-                MakeGradientStop("#fffefeff", 0.0),
-                MakeGradientStop("#fffefeff", 1.0)
+                MakeGradientStop("#ffeaecef", 0.0),
+                MakeGradientStop("#ffe2e5ea", 0.24),
+                MakeGradientStop("#ffbabec6", 0.66),
+                MakeGradientStop("#ffe7eaee", 1.0)
             ]),
-        MakeLinearGradientBrush(
-            new Point(49.82, 15.97),
-            new Point(61.73, 43.69),
+        MakeSolidBrush("#70f1f2f5"),
+        MakeSolidBrush("#91979ca6"),
+        MakeSolidBrush("#ffebedf1"),
+        MakeRadialGradientBrush(
+            new Point(43.0, 47.0),
+            13.0,
+            13.0,
             [
-                MakeGradientStop("#ffdfdfe2", 0.0),
-                MakeGradientStop("#ffbebec1", 0.55),
-                MakeGradientStop("#ff979799", 1.0)
+                MakeGradientStop("#8cf6f7f8", 0.0),
+                MakeGradientStop("#00f2f3f6", 1.0)
             ]),
-        MakeLinearGradientBrush(
-            new Point(64.33, 41.31),
-            new Point(49.82, 83.1),
+        MakeSolidBrush("#ff838892"),
+        MakeRadialGradientBrush(
+            new Point(73.0, 24.0),
+            26.0,
+            26.0,
             [
-                MakeGradientStop("#ff575758", 0.0),
-                MakeGradientStop("#ff353536", 1.0)
+                MakeGradientStop("#ffe8eaee", 0.0),
+                MakeGradientStop("#ffced1d8", 0.55),
+                MakeGradientStop("#ff999ea7", 1.0)
             ]),
-        MakeLinearGradientBrush(
-            new Point(66.71, 36.54),
-            new Point(59.78, 62.1),
-            [
-                MakeGradientStop("#ff8f8f91", 0.0),
-                MakeGradientStop("#ff636365", 1.0)
-            ]),
-        MakeSolidBrush("#6bfefeff"),
-        MakeSolidBrush("#42a6a6a9"),
-        MakeLinearGradientBrush(
-            new Point(29.25, 53.65),
-            new Point(41.16, 83.97),
-            [
-                MakeGradientStop("#ff919193", 0.0),
-                MakeGradientStop("#ff7c7c7e", 1.0)
-            ]),
-        MakeLinearGradientBrush(
-            new Point(8.02, 48.02),
-            new Point(29.25, 53.22),
-            [
-                MakeGradientStop("#fffefeff", 0.0),
-                MakeGradientStop("#fffdfdff", 1.0)
-            ]),
-        MakeLinearGradientBrush(
-            new Point(5.43, 43.04),
-            new Point(15.17, 68.81),
-            [
-                MakeGradientStop("#ffe8e8eb", 0.0),
-                MakeGradientStop("#ffb1b1b4", 1.0)
-            ]),
-        MakeLinearGradientBrush(
-            new Point(16.69, 65.78),
-            new Point(38.99, 83.54),
-            [
-                MakeGradientStop("#ff6f6f70", 0.0),
-                MakeGradientStop("#ff535355", 1.0)
-            ]),
-        MakeSolidBrush("#a6fefeff"),
-        MakeSolidBrush("#80a6a6a9"),
-        MakeLinearGradientBrush(
-            new Point(69.1, 54.08),
-            new Point(59.13, 82.89),
-            [
-                MakeGradientStop("#ffbdbdc0", 0.0),
-                MakeGradientStop("#ff9f9fa2", 1.0)
-            ]),
-        MakeLinearGradientBrush(
-            new Point(69.96, 60.36),
-            new Point(94.0, 42.82),
-            [
-                MakeGradientStop("#fffdfdff", 0.0),
-                MakeGradientStop("#fffefeff", 1.0)
-            ]),
-        MakeLinearGradientBrush(
-            new Point(93.14, 43.69),
-            new Point(82.09, 69.89),
-            [
-                MakeGradientStop("#ffa2a2a5", 0.0),
-                MakeGradientStop("#ff8f8f91", 1.0)
-            ]),
-        MakeLinearGradientBrush(
-            new Point(83.17, 67.08),
-            new Point(60.65, 83.32),
-            [
-                MakeGradientStop("#ff5b5b5d", 0.0),
-                MakeGradientStop("#ff3c3c3d", 1.0)
-            ]),
-        MakeSolidBrush("#9efefeff"),
-        MakeSolidBrush("#75a6a6a9"));
+        MakeSolidBrush("#8ff0f1f4"),
+        MakeSolidBrush("#ffa4a9b3"),
+        MakeSolidBrush("#ffe9ebef"),
+        MakeSolidBrush("#fff6f7f9"),
+        MakeSolidBrush("#fff0f2f4"),
+        MakeSolidBrush("#ffffffff"),
+        MakeSolidBrush("#fffafbfc"),
+        MakeSolidBrush("#fff7f8f9"),
+        MakeSolidBrush("#fff6f7f8"));
 }

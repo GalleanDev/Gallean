@@ -8,196 +8,152 @@ internal static partial class Icons
     private static readonly Geometry[] GoldShapes =
     [
         Geometry.Parse(
-            "F1 M 5.01 52.74 C 5.01 47.89 17.75 44.2 33.49 44.16 C 48.88 44.11 61.46 47.59 62.28 52.46 L 62.5 65.8 C " +
-            "62.11 70.59 49.39 74.57 33.64 74.74 C 18.35 74.88 5.49 70.82 5.16 66.19 Z"),
+            "F1 M 34 41 C 33 32 39 23 48 18 Q 53 15 61 15 L 67 14.7 C 78 16 88 22 91 32 L 92 40 Q 93 52 82 60 C 77 " +
+            "64 68 67 60 66 L 51 64 Q 33 57 34 41 Z"),
         Geometry.Parse(
-            "F1 M 5.08 54.18 C 6.72 56.12 9.93 57.52 13.94 58.64 L 13.92 72.03 C 9.06 70.59 5.44 68.39 5.16 66.19 Z"),
+            "F1 M 37 38 C 39 26 50 18 64 18 Q 79 18 87 31 L 89 39 C 90 53 76 64 61 63 Q 41 61 37 46 Z"),
         Geometry.Parse(
-            "F1 M 13.94 58.64 C 18.76 59.96 24.76 60.69 31.22 60.93 L 31.22 74.7 C 24.78 74.6 18.77 73.65 13.92 72.03 Z"),
+            "F1 M 37 37 Q 39 27 49 21 L 56 18.5 Q 71 15 81 24 C 86 28 89 35 87 42 Q 85 52 73 57 C 62 62 47 58 40 " +
+            "49 Q 36 44 37 37 Z"),
         Geometry.Parse(
-            "F1 M 51.38 58.97 C 57.72 57.22 61.01 55.33 62.29 53.08 L 62.5 65.8 C 62.2 68.5 57.95 70.95 51.38 72.76 Z"),
+            "F1 M 41 35 C 45 23 60 19 70 22 Q 86 27 84 41 C 82 52 67 58 55 54 Q 37 49 41 35 Z"),
         Geometry.Parse(
-            "F1 M 62.29 52.37 C 62.71 57.05 50.13 60.8 34.31 61.01 C 18.53 61.23 5.4 57.65 5.01 52.93 C 4.64 48.21 17.17 " +
-            "44.29 32.99 44.09 C 48.81 43.86 61.9 47.65 62.29 52.37 Z"),
+            "F1 M 42 37 Q 44 27 55 24 L 64 22.8 C 75 23 83 30 83 39 Q 82 49 71 53 C 56 58 40 49 42 37 Z"),
         Geometry.Parse(
-            "F1 M 6 54.46 C 10.04 58.56 22.84 60.91 34.76 60.6 C 46.38 60.48 56.14 58.32 60.13 55.47 C 56.51 58.94 46.16 " +
-            "61.01 34.31 61.01 C 21.55 61.19 9.39 58.73 6 54.46 Z"),
+            "F1 M 38 36 Q 43 19 61 18 L 67 18.5 Q 58 19 54 22 Q 45 24 38 36 Z"),
         Geometry.Parse(
-            "F1 M 11.78 40.69 C 13.57 36.96 23.55 34.52 35.64 34.52 C 48.42 34.52 58.19 37.65 58.49 41.25 L 58.58 51.08 " +
-            "C 57.41 54.96 47.28 57.97 35.56 57.97 C 23.7 57.97 12.54 55.24 11.82 51.34 Z"),
+            "F1 M 46 33 Q 51 23 65 24 L 71 26 Q 61 25 57 30 L 52 30 Z"),
         Geometry.Parse(
-            "F1 M 11.98 46.32 L 14.47 47.74 L 14.5 54.2 C 12.92 53.36 11.97 52.46 11.82 51.34 Z"),
+            "F1 M 58 32 Q 64 25 73 32 L 76 37 Q 70 29 63 32 L 59 35 Z"),
         Geometry.Parse(
-            "F1 M 14.56 47.71 L 21.39 49.66 L 21.39 56.4 C 18.74 55.86 16.29 55.11 14.5 54.2 Z"),
+            "F1 M 62 35 Q 69 31 73 37 Q 68 34 65 38 Z"),
         Geometry.Parse(
-            "F1 M 49.89 48.08 L 56.34 45.95 L 57.72 52.48 C 55.97 54.09 53.42 55.15 49.91 56.19 Z"),
+            "F1 M 73 47 Q 80 41 79 34 Q 83 44 73 47 Z"),
         Geometry.Parse(
-            "F1 M 11.82 44.93 C 19.09 49.27 27 49.38 35.82 49.05 C 43.72 48.77 50.77 46.96 56.01 44.4 L 56.57 46.9 C " +
-            "50.41 50 42.48 51.36 34.28 51.38 C 24.5 51.38 16.22 49.94 11.82 47.24 Z"),
+            "F1 M 82 27 Q 89 34 86 42 L 85 35 Z"),
         Geometry.Parse(
-            "F1 M 9.43 32.41 L 9.49 42.28 C 9.84 46.9 21.83 50 36.18 49.48 C 49.83 48.99 60.32 45.37 60.91 40.95 L 61.12 " +
-            "29 Z"),
+            "F1 M 79 54 L 85 48 L 83 53 L 78 57 Z"),
         Geometry.Parse(
-            "F1 M 49.29 35.58 L 54.5 33.57 L 54.39 45.34 C 52.89 46.06 51.03 46.75 49.27 47.22 Z"),
+            "F1 M 39 33 Q 53 27 65 39 Q 73 47 72 61 L 65 62 L 43 47 Z"),
         Geometry.Parse(
-            "F1 M 61.1 28.77 C 61.49 32.88 50.49 37.18 36.22 38.36 C 21.96 39.52 9.91 37.15 9.43 32.84 C 8.94 28.49 " +
-            "20.14 24.28 34.35 23.21 C 48.6 22.15 60.69 24.48 61.1 28.77 Z"),
+            "F1 M 8 59 Q 8 47 18 39 L 23 36 C 28 32 40 31 47 33 Q 61 36 66 48 L 68 55 Q 70 69 59 78 L 52 82 C 43 " +
+            "87 29 86 20 81 L 14 76 Q 8 70 8 59 Z"),
         Geometry.Parse(
-            "F1 M 57.05 28.7 C 57.35 31.85 48.19 35.08 36.46 36.03 C 24.95 36.98 15.27 34.89 14.97 31.83 C 14.65 28.62 " +
-            "23.74 25.32 35.36 24.35 C 47.02 23.36 56.75 25.49 57.05 28.7 Z"),
+            "F1 M 11 56 Q 16 36 38 36 C 55 36 65 46 65 59 L 64 65 Q 62 73 50 79 C 42 83 30 83 22 78 Q 10 71 11 56 " +
+            "Z"),
         Geometry.Parse(
-            "F1 M 56.75 29.31 C 55.8 32.32 47.26 35.17 36.46 36.03 C 25.88 36.9 17 35.24 15.27 32.5 C 15.81 29.63 24.76 " +
-            "26.16 35.9 25.21 C 46.33 24.35 55 26.14 56.75 29.31 Z"),
+            "F1 M 14 67 Q 21 78 35 80 L 31 81 Q 18 78 14 67 Z"),
         Geometry.Parse(
-            "F1 M 9.54 33.32 C 11.63 36.94 22.92 39.05 36.2 38.01 C 47.41 37.13 56.79 34.14 60.07 30.86 C 57.56 34.5 " +
-            "47.69 37.41 36.22 38.36 C 22.71 39.46 11.18 37.35 9.54 33.32 Z"),
+            "F1 M 11 56 Q 12 46 23 39 L 31 36 Q 46 33 57 43 L 61 48 Q 67 59 58 69 C 51 77 38 80 27 76 L 20 73 Q 10 " +
+            "66 11 56 Z"),
         Geometry.Parse(
-            "F1 M 64.14 27.63 L 57.39 32.73 C 50.71 37.59 52.48 48.26 59.2 60.02 C 66.08 72.05 76.6 79.62 82.16 75.87 L " +
-            "92.14 69.59 Z"),
+            "F1 M 15 56 C 17 43 31 38 41 39 Q 58 41 60 55 C 61 65 49 74 38 74 C 24 74 14 66 15 56 Z"),
         Geometry.Parse(
-            "F1 M 57.39 32.73 L 64.14 27.63 L 63.1 38.53 L 53.94 45.08 C 52.39 39.59 53.62 35.52 57.39 32.73 Z"),
+            "F1 M 16 57 Q 17 47 30 42 L 37 41 C 50 40 60 49 59 58 Q 58 69 42 73 L 33 73 Q 16 70 16 57 Z"),
         Geometry.Parse(
-            "F1 M 68.23 70.72 L 76.17 64.27 L 83.9 71 L 77.48 76.95 C 74.27 76.25 71.21 73.9 68.23 70.72 Z"),
+            "F1 M 12 55 Q 14 44 27 38 L 35 36 Q 28 39 25 42 L 21 43 Z"),
         Geometry.Parse(
-            "F1 M 77.48 76.95 L 83.9 71 L 92.14 69.59 L 82.16 75.87 C 80.84 76.77 79.53 77.25 77.48 76.95 Z"),
+            "F1 M 18 55 Q 22 44 36 42 L 43 43 Q 35 44 31 48 L 25 49 Z"),
         Geometry.Parse(
-            "F1 M 64.22 27.65 C 70.13 24.41 80.74 31.46 88.09 43.28 C 95.24 54.79 97.16 67.01 91.97 70.67 C 86.64 74.34 " +
-            "76.06 67.39 68.47 55.63 C 60.73 43.69 58.81 30.62 64.22 27.65 Z"),
+            "F1 M 20 61 Q 23 52 39 47 L 45 48 Q 38 49 34 54 L 27 55 Z"),
         Geometry.Parse(
-            "F1 M 67.93 31.42 C 72.18 28.62 80.69 34.35 86.88 44.14 C 93.07 53.94 94.16 63.79 89.88 66.28 C 85.59 68.78 " +
-            "77.27 63.11 71.27 53.58 C 65.17 43.92 64.18 33.96 67.93 31.42 Z"),
+            "F1 M 23 59 Q 23 51 34 48 L 36 49 Q 28 52 26 59 L 27 63 Z"),
         Geometry.Parse(
-            "F1 M 66.51 33.55 C 70.58 30.36 78.78 36.29 85.05 45.91 C 90.67 54.55 92.03 62.67 89.88 66.28 C 85.59 68.78 " +
-            "77.27 63.11 71.27 53.58 C 66.49 46.03 64.81 38.14 66.51 33.55 Z"),
+            "F1 M 40 48 Q 52 48 52 57 L 50 60 Q 51 53 43 51 Z"),
         Geometry.Parse(
-            "F1 M 64.22 27.65 C 59.48 31.22 61.68 43.73 69.07 55.24 C 76.45 66.68 86.66 73.69 91.97 70.67 C 87.01 74.62 " +
-            "76.02 67.94 68.1 55.39 C 60.5 43.4 58.84 30.69 64.22 27.65 Z"),
+            "F1 M 31 58 Q 34 51 44 53 L 46 56 Q 38 53 31 58 Z"),
         Geometry.Parse(
-            "F1 M 70.67 27.82 C 76.32 30.13 82.8 35.86 87.7 43.69 C 94.21 54.14 96.66 65.45 92.7 69.89 C 97.23 65.5 " +
-            "94.73 54.09 88.09 43.28 C 82.89 34.95 76.27 29.31 70.67 27.82 Z")
+            "F1 M 29 61 Q 36 66 46 60 Q 39 69 29 61 Z"),
+        Geometry.Parse(
+            "F1 M 29 66 Q 40 70 51 61 Q 44 72 32 69 Z"),
+        Geometry.Parse(
+            "F1 M 15 62 Q 19 72 35 75 L 28 75 Q 17 72 15 62 Z"),
+        Geometry.Parse(
+            "F1 M 49 73 Q 58 67 60 61 L 59 66 Q 55 72 49 73 Z")
     ];
 
     private static readonly IconGeometry GoldIcon = CreateColored(
         viewBox: 100,
         GoldShapes,
+        MakeSolidBrush("#ff2e1a08"),
         MakeLinearGradientBrush(
-            new Point(5.23, 62.48),
-            new Point(62.31, 62.48),
+            new Point(36.0, 36.0),
+            new Point(89.0, 49.0),
             [
-                MakeGradientStop("#ffef9b00", 0.0),
-                MakeGradientStop("#ffffd82c", 0.17),
-                MakeGradientStop("#ffffc71c", 0.4),
-                MakeGradientStop("#ffdc8000", 0.7),
-                MakeGradientStop("#ff914000", 1.0)
-            ]),
-        MakeSolidBrush("#57cb800e"),
-        MakeSolidBrush("#40ffd957"),
-        MakeSolidBrush("#4f8c4508"),
-        MakeLinearGradientBrush(
-            new Point(10.27, 58.56),
-            new Point(55.6, 46.81),
-            [
-                MakeGradientStop("#fffff58b", 0.0),
-                MakeGradientStop("#ffffff8b", 0.34),
-                MakeGradientStop("#ffffcf29", 0.65),
-                MakeGradientStop("#ffd18000", 1.0)
-            ]),
-        MakeSolidBrush("#bffff0a1"),
-        MakeLinearGradientBrush(
-            new Point(11.76, 51.1),
-            new Point(57.46, 51.1),
-            [
-                MakeGradientStop("#ffa95500", 0.0),
-                MakeGradientStop("#fff0a000", 0.12),
-                MakeGradientStop("#ffffc32a", 0.32),
-                MakeGradientStop("#ffefa20a", 0.58),
-                MakeGradientStop("#ffc26c00", 0.83),
-                MakeGradientStop("#ff843500", 1.0)
-            ]),
-        MakeSolidBrush("#5e8c4508"),
-        MakeSolidBrush("#59ffd957"),
-        MakeSolidBrush("#5c8c4508"),
-        MakeSolidBrush("#cc8c4508"),
-        MakeLinearGradientBrush(
-            new Point(9.52, 42.15),
-            new Point(61.01, 41.21),
-            [
-                MakeGradientStop("#ffffbd0f", 0.0),
-                MakeGradientStop("#ffffd32b", 0.13),
-                MakeGradientStop("#ffffed65", 0.13),
-                MakeGradientStop("#ffffcb21", 0.36),
-                MakeGradientStop("#ffe59400", 0.63),
-                MakeGradientStop("#ffb76200", 0.78),
-                MakeGradientStop("#ff914100", 1.0)
-            ]),
-        MakeSolidBrush("#6b8c4508"),
-        MakeLinearGradientBrush(
-            new Point(15.31, 36.92),
-            new Point(55.41, 23.49),
-            [
-                MakeGradientStop("#ffffff98", 0.0),
-                MakeGradientStop("#fffff46b", 0.29),
-                MakeGradientStop("#ffffd342", 0.61),
-                MakeGradientStop("#ffe89409", 1.0)
+                MakeGradientStop("#ff573210", 0.0),
+                MakeGradientStop("#ff6b4518", 0.62),
+                MakeGradientStop("#ffac7c3b", 0.84),
+                MakeGradientStop("#ff593414", 1.0)
             ]),
         MakeLinearGradientBrush(
-            new Point(15.12, 29.09),
-            new Point(57.09, 29.09),
+            new Point(50.0, 18.0),
+            new Point(74.0, 59.0),
             [
-                MakeGradientStop("#ffed9700", 0.0),
-                MakeGradientStop("#ffefa016", 0.4),
-                MakeGradientStop("#ffbf6a00", 1.0)
+                MakeGradientStop("#fff1dfae", 0.0),
+                MakeGradientStop("#ffc9a25e", 0.28),
+                MakeGradientStop("#ff93652d", 0.68),
+                MakeGradientStop("#ffc09956", 1.0)
             ]),
+        MakeSolidBrush("#ff785023"),
+        MakeRadialGradientBrush(
+            new Point(55.0, 28.0),
+            32.0,
+            32.0,
+            [
+                MakeGradientStop("#ffe9d29b", 0.0),
+                MakeGradientStop("#ffc9a25e", 0.43),
+                MakeGradientStop("#ffa97c3a", 0.81),
+                MakeGradientStop("#ff80511e", 1.0)
+            ]),
+        MakeSolidBrush("#fff1dfae"),
+        MakeSolidBrush("#9ef1dfae"),
+        MakeSolidBrush("#576b4518"),
+        MakeSolidBrush("#73f1dfae"),
+        MakeSolidBrush("#6174491c"),
+        MakeSolidBrush("#94edd49c"),
+        MakeSolidBrush("#7ae0b878"),
+        MakeSolidBrush("#8c4a290e"),
+        MakeSolidBrush("#ff2e1a08"),
         MakeLinearGradientBrush(
-            new Point(19.04, 35.06),
-            new Point(55.6, 26.29),
+            new Point(11.0, 69.0),
+            new Point(63.0, 71.0),
             [
-                MakeGradientStop("#fffff468", 0.0),
-                MakeGradientStop("#ffffcf36", 0.35),
-                MakeGradientStop("#fff2a414", 0.72),
-                MakeGradientStop("#ffcc7a03", 1.0)
+                MakeGradientStop("#ff805022", 0.0),
+                MakeGradientStop("#ffc09855", 0.24),
+                MakeGradientStop("#ff91622c", 0.48),
+                MakeGradientStop("#ff6b4518", 0.88),
+                MakeGradientStop("#ff492a0d", 1.0)
             ]),
-        MakeSolidBrush("#fffff0a1"),
+        MakeSolidBrush("#8fe5be78"),
         MakeLinearGradientBrush(
-            new Point(55.78, 41.21),
-            new Point(85.07, 74.42),
+            new Point(26.0, 36.0),
+            new Point(47.0, 79.0),
             [
-                MakeGradientStop("#fff7b80d", 0.0),
-                MakeGradientStop("#ffffda36", 0.24),
-                MakeGradientStop("#ffeaa006", 0.49),
-                MakeGradientStop("#ffb05b00", 0.76),
-                MakeGradientStop("#ff9a4600", 1.0)
+                MakeGradientStop("#ffdac084", 0.0),
+                MakeGradientStop("#fff1dfae", 0.19),
+                MakeGradientStop("#ffc9a25e", 0.44),
+                MakeGradientStop("#ff97662d", 0.8),
+                MakeGradientStop("#ffc39855", 1.0)
             ]),
-        MakeSolidBrush("#57cb800e"),
-        MakeSolidBrush("#668c4508"),
-        MakeSolidBrush("#6ecb800e"),
-        MakeLinearGradientBrush(
-            new Point(63.81, 50.73),
-            new Point(83.21, 42.89),
+        MakeSolidBrush("#ff815626"),
+        MakeRadialGradientBrush(
+            new Point(30.0, 46.0),
+            37.0,
+            37.0,
             [
-                MakeGradientStop("#ffffff91", 0.0),
-                MakeGradientStop("#ffffe34a", 0.35),
-                MakeGradientStop("#ffffc52c", 0.72),
-                MakeGradientStop("#fff6ae1b", 1.0)
+                MakeGradientStop("#ffedd59c", 0.0),
+                MakeGradientStop("#ffd1ac67", 0.42),
+                MakeGradientStop("#ffb2803e", 0.76),
+                MakeGradientStop("#ff855322", 1.0)
             ]),
-        MakeLinearGradientBrush(
-            new Point(67.35, 31.89),
-            new Point(92.53, 65.09),
-            [
-                MakeGradientStop("#ffd78a02", 0.0),
-                MakeGradientStop("#ffb96300", 0.36),
-                MakeGradientStop("#ffc87500", 0.7),
-                MakeGradientStop("#ffea9b09", 1.0)
-            ]),
-        MakeLinearGradientBrush(
-            new Point(67.35, 45.32),
-            new Point(89.73, 51.85),
-            [
-                MakeGradientStop("#ffffdf39", 0.0),
-                MakeGradientStop("#ffffca20", 0.32),
-                MakeGradientStop("#fff4a300", 0.7),
-                MakeGradientStop("#ffdf8900", 1.0)
-            ]),
-        MakeSolidBrush("#fffff0a1"),
-        MakeSolidBrush("#d9ffd957"));
+        MakeSolidBrush("#fff1dfae"),
+        MakeSolidBrush("#b0f1dfae"),
+        MakeSolidBrush("#52f5deb1"),
+        MakeSolidBrush("#5275451b"),
+        MakeSolidBrush("#5985531e"),
+        MakeSolidBrush("#6ef1dfae"),
+        MakeSolidBrush("#5987521d"),
+        MakeSolidBrush("#63e3bc78"),
+        MakeSolidBrush("#75f1dfae"),
+        MakeSolidBrush("#96eac887"));
 }
