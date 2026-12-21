@@ -23,9 +23,12 @@ internal sealed class BattleRenderStateBuilder(
     IReadOnlyDictionary<BattleGridTile, BattleActionTarget> actionTargets,
     BattleRenderState? previousState)
 {
+    public BattleUnitId? PreviewUnitId { get; init; }
+
     private enum HighlightType
     {
         None,
+        Preview,
         Current,
         AllyTarget,
         EnemyTarget,
@@ -458,6 +461,7 @@ internal sealed class BattleRenderStateBuilder(
         return highlightType switch
         {
             HighlightType.None => null,
+            HighlightType.Preview => Theme.Battle.GroundMarker.OverlayColor,
             HighlightType.Current => null,
             HighlightType.AllyTarget => Theme.Battle.GridMarker.AllyTargetColor,
             HighlightType.EnemyTarget => Theme.Battle.GridMarker.EnemyTargetColor,
@@ -474,6 +478,7 @@ internal sealed class BattleRenderStateBuilder(
         return highlightType switch
         {
             HighlightType.None => null,
+            HighlightType.Preview => Theme.Battle.GroundMarker.OverlayColor,
             HighlightType.Current => Theme.Battle.GroundMarker.CurrentColor,
             HighlightType.AllyTarget => Theme.Battle.GroundMarker.AllyTargetColor,
             HighlightType.EnemyTarget => Theme.Battle.GroundMarker.EnemyTargetColor,
@@ -490,6 +495,7 @@ internal sealed class BattleRenderStateBuilder(
         return highlightType switch
         {
             HighlightType.None => null,
+            HighlightType.Preview => Color.FromArgb(110, 231, 236, 250),
             HighlightType.Current => Theme.Battle.Highlight.CurrentColor,
             HighlightType.AllyTarget => Theme.Battle.Highlight.AllyTargetColor,
             HighlightType.EnemyTarget => Theme.Battle.Highlight.EnemyTargetColor,
@@ -530,6 +536,11 @@ internal sealed class BattleRenderStateBuilder(
         UnitGrid<BattleUnit> grid = baseState.GetGrid(tile.Side);
         BattleUnit? tileUnit = grid[tile.Position];
         BattleUnit currentUnit = baseState.GetUnit(baseState.CurrentUnitId);
+        if (PreviewUnitId is { } preview && tileUnit?.Id == preview)
+        {
+            return HighlightType.Preview;
+        }
+
         bool isAlly = tile.Side == currentUnit.Side;
         bool isTarget = tileUnit is not null && selectedTarget is BattleActionTarget.Unit unit && unit.Units.Contains(tileUnit.Id);
 
