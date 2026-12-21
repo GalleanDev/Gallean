@@ -355,6 +355,13 @@
           <Path Grid.Column="2" />
           <Image Grid.Column="2" />
         </Grid>
+        <StackPanel Classes="slots">
+          <Border Classes="world-empty-slot" />
+          <Border Classes="world-empty-slot" />
+          <Border Classes="world-empty-slot" />
+          <Border Classes="world-empty-slot" />
+          <Border Classes="world-empty-slot" />
+        </StackPanel>
         <ItemsControl Classes="focus-group"
                       ItemsSource="{Binding QuickcastSlots}"
                       ItemTemplate="{StaticResource QuickcastSlotTemplate}"
