@@ -1303,4 +1303,43 @@ public sealed class BattleEngineDoppelgangerAttackTests
             new BattleUnitTurnStartedEvent(new BattleUnitTurn(doppelganger.Id, BattleUnitTurnType.Normal))
         ]);
     }
+
+    [Test]
+    public void TransformSelfTest()
+    {
+        UnitDefinition doppelgangerDefinition = DoppelgangerDefinition();
+        UnitDefinition wolfDefinition = TestHelpers.SimpleUnitDefinition("wolf", maxHitpoints: 90, initiative: 60, damage: 30);
+        UnitDefinition werewolfDefinition = TestHelpers.SimpleUnitDefinition("werewolf", maxHitpoints: 70, initiative: 40, damage: 0) with
+        {
+            Level = 2,
+            Attack = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("werewolf-transform"), initiative: 40, damage: 0, accuracy: 100, reach: UnitAttackReach.Any) with
+            {
+                Type = UnitAttackType.TransformSelf,
+                Source = UnitAttackSource.Mind,
+                IsInfinite = true,
+                TransformUnitIds = [wolfDefinition.Id]
+            }
+        };
+        UnitDefinition enemyDefinition = TestHelpers.SimpleUnitDefinition("enemy", maxHitpoints: 100, initiative: 20, damage: 5);
+
+        BattleUnit doppelganger = new(new BattleUnitId(0), null, doppelgangerDefinition.Id, BattleSide.Attacker, 60, 0, 0, 3, [], [], null, [], null, false);
+        BattleUnit werewolf = new(new BattleUnitId(1), null, werewolfDefinition.Id, BattleSide.Attacker, 70, 0, 0, 2, [], [], null, [], null, false);
+        BattleUnit enemy = TestHelpers.SimpleBattleUnit(new BattleUnitId(2), null, enemyDefinition.Id, BattleSide.Defender, hitpoints: 100);
+
+        BattleEngine engine = new TestBattleEngineBuilder()
+            .WithDefinition(doppelgangerDefinition)
+            .WithDefinition(wolfDefinition)
+            .WithDefinition(werewolfDefinition)
+            .WithDefinition(enemyDefinition)
+            .WithAttacker(doppelganger, GridPosition.FrontBottom)
+            .WithAttacker(werewolf, GridPosition.FrontCenter)
+            .WithDefender(enemy, GridPosition.FrontBottom)
+            .Build();
+
+        _ = engine.DispatchCommand(new BattleAttackCommand(doppelganger.Id, new BattleAttackUnitTarget(werewolf.Id)));
+
+        engine.CheckCommandError(
+            new BattleAttackCommand(doppelganger.Id, new BattleAttackUnitTarget(doppelganger.Id)),
+            BattleCommandError.TargetIncorrect);
+    }
 }

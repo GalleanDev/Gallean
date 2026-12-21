@@ -33,6 +33,13 @@ internal sealed class TransformSelfAttackResolver : IBattleAttackResolver, IStat
             return BattleAttackResult.Fail(BattleCommandError.TargetDead);
         }
 
+        BattleTransformStatusEffect? transformEffect = BattleTransformationCalculator.GetTransformEffect(attacker);
+
+        if (transformEffect is not null && transformEffect.Type == BattleTransformType.Doppelganger)
+        {
+            return BattleAttackResult.Fail(BattleCommandError.TargetIncorrect);
+        }
+
         ImmutableArray<UnitDefinition> forms = BattleTransformationCalculator.GetForms(context, attacker, attack);
 
         if (forms.IsEmpty)
