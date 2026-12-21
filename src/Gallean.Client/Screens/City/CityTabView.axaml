@@ -91,6 +91,12 @@
       <Setter Property="HorizontalAlignment" Value="Left" />
       <Setter Property="VerticalAlignment" Value="Bottom" />
     </Style>
+    <Style Selector="Panel.ui-toggle Button.iron-socket">
+      <Setter Property="ToolTip.Placement" Value="Right" />
+      <Setter Property="ToolTip.HorizontalOffset" Value="8" />
+      <Setter Property="ToolTip.VerticalOffset" Value="0" />
+      <Setter Property="ToolTip.ShowDelay" Value="0" />
+    </Style>
 
     <Style Selector="ItemsControl.unit-grid Button.slot" x:DataType="local:UnitGridSlotViewModel">
       <Setter Property="ToolTip.Placement" Value="Top" />
@@ -115,10 +121,20 @@
     <Border Background="{StaticResource CapitalSceneFootOverlayGradientBrush}" IsHitTestVisible="False" IsVisible="{Binding IsUiVisible}" />
 
     <Panel Classes="ui-toggle" IsVisible="{Binding CapitalScene, Converter={x:Static ObjectConverters.IsNotNull}}">
-      <Button Classes="icon-button" Command="{Binding ToggleUiCommand}" IsVisible="{Binding IsUiVisible}" ToolTip.Tip="{local:Text 'Hide interface'}">
+      <Button Classes="iron-socket" Background="{StaticResource IronSocketNeutralBackgroundBrush}" Command="{Binding ToggleUiCommand}" IsVisible="{Binding IsUiVisible}">
+        <ToolTip.Tip>
+          <ToolTip Classes="action-caption">
+            <local:OutlinedTextBlock Classes="action-caption" Text="{local:Text 'Hide interface'}" />
+          </ToolTip>
+        </ToolTip.Tip>
         <local:IconVisual Moniker="Vision" />
       </Button>
-      <Button Classes="icon-button" Command="{Binding ToggleUiCommand}" IsVisible="{Binding !IsUiVisible}" ToolTip.Tip="{local:Text 'Show interface'}">
+      <Button Classes="iron-socket" Background="{StaticResource IronSocketNeutralBackgroundBrush}" Command="{Binding ToggleUiCommand}" IsVisible="{Binding !IsUiVisible}">
+        <ToolTip.Tip>
+          <ToolTip Classes="action-caption">
+            <local:OutlinedTextBlock Classes="action-caption" Text="{local:Text 'Show interface'}" />
+          </ToolTip>
+        </ToolTip.Tip>
         <local:IconVisual Moniker="Vision" />
       </Button>
     </Panel>
