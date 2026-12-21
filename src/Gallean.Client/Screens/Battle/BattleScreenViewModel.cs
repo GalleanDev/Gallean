@@ -206,7 +206,7 @@ internal sealed partial class BattleScreenViewModel : AbstractGameScreenViewMode
         }
         else
         {
-            Game.OpenScreen(new GameMenuViewModel(GameModel, Game));
+            OpenGameMenu();
 
             return true;
         }
@@ -508,6 +508,12 @@ internal sealed partial class BattleScreenViewModel : AbstractGameScreenViewMode
         BattleLogFormatter logFormatter = new(GameModel.Definitions, GameModel.Texts);
 
         Game.OpenScreen(new BattleLogPopupViewModel(logFormatter.Format(battle.History.Steps)));
+    }
+
+    [RelayCommand]
+    private void OpenGameMenu()
+    {
+        Game.OpenScreen(new GameMenuViewModel(GameModel, Game));
     }
 
     [RelayCommand]

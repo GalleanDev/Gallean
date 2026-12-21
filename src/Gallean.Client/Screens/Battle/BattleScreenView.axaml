@@ -484,6 +484,14 @@
             </ToolTip.Tip>
             <local:IconVisual Moniker="Exchange" />
           </Button>
+          <Button Classes="iron-socket" Background="{StaticResource IronSocketNeutralBackgroundBrush}" Command="{Binding OpenGameMenuCommand}">
+            <ToolTip.Tip>
+              <ToolTip Classes="action-caption">
+                <local:OutlinedTextBlock Classes="action-caption" Text="{local:Text 'Game menu'}" />
+              </ToolTip>
+            </ToolTip.Tip>
+            <local:IconVisual Moniker="Menu" />
+          </Button>
         </StackPanel>
       </Panel>
 
