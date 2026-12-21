@@ -59,7 +59,6 @@ internal static class Theme
         public static Color LeatherFaceBottomColor { get; } = Color.FromArgb(10, 226, 160, 104);
         public static Color RowSelectedColor { get; } = Color.FromArgb(64, 70, 36, 0);
         public static Color BarTrackColor { get; } = Color.FromArgb(34, 70, 36, 0);
-        public static Color BarEdgeColor { get; } = Color.FromArgb(72, 70, 36, 0);
 
         public static class GameText
         {
