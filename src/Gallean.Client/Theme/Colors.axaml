@@ -25,7 +25,6 @@
   <SolidColorBrush x:Key="ModalPortraitFrameBrush" Color="{x:Static local:Theme+Modal.PortraitFrameColor}" />
   <SolidColorBrush x:Key="ModalOrnamentBrush" Color="{DynamicResource AccentColor}" Opacity="0.59" />
   <SolidColorBrush x:Key="ModalTitleBrush" Color="{x:Static local:Theme+Modal.TitleColor}" />
-  <SolidColorBrush x:Key="ModalIconGlowBrush" Color="{DynamicResource AccentColor}" Opacity="0.22" />
   <SolidColorBrush x:Key="ModalRuleBrush" Color="{DynamicResource AccentSecondaryColor}" Opacity="0.67" />
   <SolidColorBrush x:Key="ModalRuleFadeBrush" Color="{DynamicResource AccentSecondaryFadeColor}" />
   <LinearGradientBrush x:Key="ModalRuleGradientBrush" StartPoint="0%,50%" EndPoint="100%,50%" Opacity="0.67">
@@ -137,19 +136,7 @@
   <SolidColorBrush x:Key="AssetPackErrorLocationBrush" Color="{x:Static local:Theme+AssetPackError.LocationColor}" />
   <SolidColorBrush x:Key="AssetPackErrorStepTitleBrush" Color="{x:Static local:Theme+AssetPackError.StepTitleColor}" />
 
-  <SolidColorBrush x:Key="ModalIconInfoInkBrush" Color="{DynamicResource AccentColor}" />
   <SolidColorBrush x:Key="ModalIconErrorInkBrush" Color="{x:Static local:Theme+ModalIcon.ErrorInkColor}" />
-  <SolidColorBrush x:Key="ModalIconErrorRingLightBrush" Color="{x:Static local:Theme+ModalIcon.ErrorRingLightColor}" />
-  <SolidColorBrush x:Key="ModalIconErrorRingDarkBrush" Color="{x:Static local:Theme+ModalIcon.ErrorRingDarkColor}" />
-  <SolidColorBrush x:Key="ModalIconInkShadowBrush" Color="{x:Static local:Theme+ModalIcon.InkShadowColor}" />
-  <LinearGradientBrush x:Key="ModalIconInfoRingGradientBrush" StartPoint="0%,0%" EndPoint="100%,100%">
-    <GradientStop Offset="0" Color="{DynamicResource AccentSecondaryColor}" />
-    <GradientStop Offset="1" Color="{DynamicResource AccentSecondaryDarkColor}" />
-  </LinearGradientBrush>
-  <LinearGradientBrush x:Key="ModalIconErrorRingGradientBrush" StartPoint="0%,0%" EndPoint="100%,100%">
-    <GradientStop Offset="0" Color="{x:Static local:Theme+ModalIcon.ErrorRingLightColor}" />
-    <GradientStop Offset="1" Color="{x:Static local:Theme+ModalIcon.ErrorRingDarkColor}" />
-  </LinearGradientBrush>
   <LinearGradientBrush x:Key="ModalIconGradientBrush" StartPoint="50%,0%" EndPoint="50%,100%">
     <GradientStop Offset="0" Color="{x:Static local:Theme+Modal.BodyBottomColor}" />
     <GradientStop Offset="1" Color="{x:Static local:Theme+Modal.BodyTopColor}" />

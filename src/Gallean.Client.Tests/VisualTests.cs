@@ -6349,9 +6349,12 @@ public sealed class VisualTests
         await gameModel.World.DispatchCommandAsync(new WorldStartGameCommand());
 
         gameViewModel.OpenScreen(ManagementScreenViewModel.CreateForFortification(gameModel, gameViewModel, new WorldFortificationId("S107FT0000")));
+
+        await WaitUntilAsync(() => HasStableState(window));
+
         gameViewModel.ShowError("The party does not have enough leadership");
 
-        await SkipFramesAsync(40);
+        await SkipFramesAsync(5);
 
         await CaptureAsync(window);
     }
@@ -6368,9 +6371,12 @@ public sealed class VisualTests
         await gameModel.World.DispatchCommandAsync(new WorldStartGameCommand());
 
         gameViewModel.OpenScreen(ManagementScreenViewModel.CreateForFortification(gameModel, gameViewModel, new WorldFortificationId("S107FT0000")));
+
+        await WaitUntilAsync(() => HasStableState(window));
+
         gameViewModel.ShowInfo(IconMoniker.Spellbook, "Item used", "Scroll of Healing");
 
-        await SkipFramesAsync(40);
+        await SkipFramesAsync(5);
 
         await CaptureAsync(window);
     }

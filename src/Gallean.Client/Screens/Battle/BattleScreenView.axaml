@@ -541,8 +541,8 @@
              Margin="0,0,0,40"
              ClipToBounds="False"
              IsVisible="{Binding IsBattleOver}">
-        <local:ModalPanel MinWidth="400" Padding="0">
-          <StackPanel Classes="focus-group" Spacing="20" Margin="48,32,48,24">
+        <local:ModalPanel MinWidth="400" Padding="0" Icon="{Binding OutcomeIcon}">
+          <StackPanel Classes="focus-group" Spacing="20" Margin="48,8,48,24">
             <StackPanel Spacing="8">
               <local:OutlinedTextBlock Text="{Binding OutcomeTitle}"
                                        Classes="h1"
@@ -562,7 +562,6 @@
                     Command="{Binding ExitBattleCommand}" />
           </StackPanel>
         </local:ModalPanel>
-        <local:ModalIcon Icon="{Binding OutcomeIcon}" Margin="0,-21,0,0" />
       </Panel>
     </Panel>
   </Panel>

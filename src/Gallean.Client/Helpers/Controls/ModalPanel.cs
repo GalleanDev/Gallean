@@ -9,6 +9,9 @@ namespace Gallean.Client;
 internal sealed partial class ModalPanel : ContentControl
 {
     [GeneratedStyledProperty]
+    public partial IconMoniker? Icon { get; set; }
+
+    [GeneratedStyledProperty]
     public partial TextSpans? Title { get; set; }
 
     [GeneratedStyledProperty]

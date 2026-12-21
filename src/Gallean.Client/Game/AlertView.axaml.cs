@@ -104,7 +104,7 @@ internal sealed partial class AlertView : UserControl
 
         Plate.DataContext = alert;
 
-        AlertIcon.Classes.Replace([
+        AlertPanel.Classes.Replace([
             alert.Type switch
             {
                 AlertType.Error => "error",

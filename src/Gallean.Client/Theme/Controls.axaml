@@ -1605,9 +1605,26 @@
       <ControlTemplate>
         <Panel Classes="cached">
           <local:ParchmentDecorator>
-            <Grid RowDefinitions="Auto,*,Auto">
+            <Grid RowDefinitions="Auto,Auto,*,Auto">
 
-              <DockPanel Grid.Row="0"
+              <Grid Grid.Row="0"
+                    ColumnDefinitions="*,Auto,*"
+                    Width="220"
+                    HorizontalAlignment="Center"
+                    Margin="0,22,0,0"
+                    IsVisible="{TemplateBinding Icon, Converter={x:Static ObjectConverters.IsNotNull}}">
+                <Rectangle Grid.Column="0" Classes="emblem-rule" RenderTransform="scaleX(-1)" />
+                <ContentControl Grid.Column="1" x:Name="EmblemIcon" Content="{TemplateBinding Icon}">
+                  <ContentControl.ContentTemplate>
+                    <DataTemplate x:DataType="local:IconMoniker">
+                      <local:IconVisual Moniker="{Binding}" />
+                    </DataTemplate>
+                  </ContentControl.ContentTemplate>
+                </ContentControl>
+                <Rectangle Grid.Column="2" Classes="emblem-rule" />
+              </Grid>
+
+              <DockPanel Grid.Row="1"
                          HorizontalAlignment="Center"
                          Margin="20,20,20,0"
                          IsVisible="{TemplateBinding Title, Converter={x:Static ObjectConverters.IsNotNull}}">
@@ -1633,13 +1650,13 @@
                                          TextTrimming="CharacterEllipsis" />
               </DockPanel>
 
-              <ContentPresenter Grid.Row="1"
+              <ContentPresenter Grid.Row="2"
                                 x:Name="PART_ContentPresenter"
                                 Content="{TemplateBinding Content}"
                                 ContentTemplate="{TemplateBinding ContentTemplate}"
                                 Padding="{TemplateBinding Padding}" />
 
-              <Grid Grid.Row="2" ColumnDefinitions="Auto,*,Auto">
+              <Grid Grid.Row="3" ColumnDefinitions="Auto,*,Auto">
                 <Border Grid.Column="0" Width="{Binding Padding.Left, RelativeSource={RelativeSource TemplatedParent}}" />
                 <ContentPresenter Grid.Column="1"
                                   Classes="focus-group"
@@ -1656,36 +1673,21 @@
     </Setter>
   </Style>
 
-  <Style Selector="local|ModalIcon">
-    <Setter Property="Width" Value="44" />
-    <Setter Property="Height" Value="44" />
-    <Setter Property="HorizontalAlignment" Value="Center" />
-    <Setter Property="VerticalAlignment" Value="Top" />
-    <Setter Property="Foreground" Value="{StaticResource ModalIconInfoInkBrush}" />
-    <Setter Property="BorderBrush" Value="{StaticResource ModalIconInfoRingGradientBrush}" />
-    <Setter Property="Template">
-      <ControlTemplate>
-        <Panel>
-          <Ellipse Fill="{StaticResource ModalBorderOutlineBrush}" />
-          <Ellipse Fill="{StaticResource ModalIconGradientBrush}" Stroke="{TemplateBinding BorderBrush}" StrokeThickness="2" Margin="1" />
-          <Ellipse Stroke="{StaticResource ModalBorderOutlineBrush}" StrokeThickness="1" Margin="3" />
-          <local:IconVisual Moniker="{TemplateBinding Icon}"
-                            Foreground="{TemplateBinding Foreground}"
-                            Width="22"
-                            Height="22"
-                            HorizontalAlignment="Center"
-                            VerticalAlignment="Center">
-            <local:IconVisual.Effect>
-              <DropShadowEffect OffsetX="0" OffsetY="1" BlurRadius="4" Opacity="1" Color="{x:Static local:Theme+ModalIcon.InkShadowColor}" />
-            </local:IconVisual.Effect>
-          </local:IconVisual>
-        </Panel>
-      </ControlTemplate>
-    </Setter>
+  <Style Selector="local|ModalPanel /template/ Rectangle.emblem-rule">
+    <Setter Property="Height" Value="1" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+    <Setter Property="Fill" Value="{StaticResource ParchmentRuleGradientBrush}" />
   </Style>
-  <Style Selector="local|ModalIcon.error">
-    <Setter Property="Foreground" Value="{StaticResource ModalIconErrorInkBrush}" />
-    <Setter Property="BorderBrush" Value="{StaticResource ModalIconErrorRingGradientBrush}" />
+  <Style Selector="local|ModalPanel /template/ ContentControl#EmblemIcon">
+    <Setter Property="Margin" Value="10,0" />
+  </Style>
+  <Style Selector="local|ModalPanel /template/ ContentControl#EmblemIcon local|IconVisual">
+    <Setter Property="Width" Value="30" />
+    <Setter Property="Height" Value="30" />
+    <Setter Property="Foreground" Value="{StaticResource ParchmentInkBrush}" />
+  </Style>
+  <Style Selector="local|ModalPanel.error /template/ ContentControl#EmblemIcon local|IconVisual">
+    <Setter Property="Foreground" Value="{StaticResource ParchmentGameTextRedBrush}" />
   </Style>
 
   <Style Selector="local|IconBadge">

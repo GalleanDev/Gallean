@@ -219,9 +219,6 @@ internal static class Theme
     public static class ModalIcon
     {
         public static Color ErrorInkColor { get; } = Color.FromRgb(226, 128, 110);
-        public static Color ErrorRingLightColor { get; } = Color.FromRgb(146, 82, 66);
-        public static Color ErrorRingDarkColor { get; } = Color.FromRgb(108, 56, 46);
-        public static Color InkShadowColor { get; } = Color.FromArgb(200, 8, 7, 10);
     }
 
     public static class Artwork
