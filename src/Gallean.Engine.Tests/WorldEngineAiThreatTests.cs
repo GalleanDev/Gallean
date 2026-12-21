@@ -480,4 +480,74 @@ public sealed class WorldEngineAiThreatTests
 
         Assert.That(TestWorldAiTraceFormatter.Format(runner.PlayTurn()), Is.Empty);
     }
+
+    [Test]
+    public void GuardTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(12, 3);
+
+        UnitDefinition own = Leader("own", hitpoints: 10, damage: 5);
+        UnitDefinition foe = Leader("foe", hitpoints: 100, damage: 50);
+
+        WorldPlayer player1 = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map) with { IsAi = true };
+        WorldPlayer player2 = TestHelpers.SimplePlayer(new WorldPlayerId(2), WorldRace.Neutral, map) with { IsAi = true };
+
+        WorldStack ownStack = LeaderStack(new WorldUnitId("ownLeader"), "Own", player1.Id, new WorldPosition(0, 2), own, hitpoints: 10);
+        WorldStack foeStack = LeaderStack(new WorldUnitId("foeLeader"), "Foe", player2.Id, new WorldPosition(5, 0), foe, hitpoints: 100) with { Order = WorldStackOrder.Guard.Instance };
+        WorldBag bag = Bag(new WorldPosition(3, 2));
+
+        (GameSession session, IEngineContext engine) = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(own)
+            .WithDefinition(foe)
+            .WithDefinition(TestHelpers.SimpleItemDefinition(new ItemDefinitionId("item"), ItemCategory.Valuable))
+            .WithDefinition(TestHelpers.SimpleLord(player1.LordId, player1.Race, LordCategory.Warrior))
+            .WithPlayer(player1)
+            .WithDefinition(TestHelpers.SimpleLord(player2.LordId, player2.Race, LordCategory.Warrior))
+            .WithPlayer(player2)
+            .WithSubrace(TestHelpers.NeutralSubrace)
+            .WithStack(ownStack)
+            .WithStack(foeStack)
+            .WithBag(bag)
+            .BuildSession();
+
+        TestWorldAiRunner runner = new(session, engine);
+
+        Assert.That(TestWorldAiTraceFormatter.Format(runner.PlayTurn()), Is.Empty);
+    }
+
+    [Test]
+    public void StandTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(12, 3);
+
+        UnitDefinition own = Leader("own", hitpoints: 10, damage: 5);
+        UnitDefinition foe = Leader("foe", hitpoints: 100, damage: 50);
+
+        WorldPlayer player1 = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map) with { IsAi = true };
+        WorldPlayer player2 = TestHelpers.SimplePlayer(new WorldPlayerId(2), WorldRace.Neutral, map) with { IsAi = true };
+
+        WorldStack ownStack = LeaderStack(new WorldUnitId("ownLeader"), "Own", player1.Id, new WorldPosition(0, 2), own, hitpoints: 10);
+        WorldStack foeStack = LeaderStack(new WorldUnitId("foeLeader"), "Foe", player2.Id, new WorldPosition(5, 0), foe, hitpoints: 100) with { Order = WorldStackOrder.Stand.Instance };
+        WorldBag bag = Bag(new WorldPosition(3, 2));
+
+        (GameSession session, IEngineContext engine) = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(own)
+            .WithDefinition(foe)
+            .WithDefinition(TestHelpers.SimpleItemDefinition(new ItemDefinitionId("item"), ItemCategory.Valuable))
+            .WithDefinition(TestHelpers.SimpleLord(player1.LordId, player1.Race, LordCategory.Warrior))
+            .WithPlayer(player1)
+            .WithDefinition(TestHelpers.SimpleLord(player2.LordId, player2.Race, LordCategory.Warrior))
+            .WithPlayer(player2)
+            .WithSubrace(TestHelpers.NeutralSubrace)
+            .WithStack(ownStack)
+            .WithStack(foeStack)
+            .WithBag(bag)
+            .BuildSession();
+
+        TestWorldAiRunner runner = new(session, engine);
+
+        Assert.That(TestWorldAiTraceFormatter.Format(runner.PlayTurn()), Is.EqualTo(["[P2 760] Move Own -> (3, 2)"]));
+    }
 }

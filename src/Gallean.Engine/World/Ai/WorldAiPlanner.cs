@@ -19,7 +19,7 @@ internal sealed partial class WorldAiPlanner(WorldAiContext context)
             WorldAiAttackPowerPercent attackPowerPercent = GetAttackPowerPercent(state.Difficulty, context.Engine.Globals);
 
             stackOrder = memory.GetStackMemory(stack).Order;
-            threat = new(() => context.Estimator.EstimateThreat(state, stack, attackPowerPercent.HumanTarget));
+            threat = new(() => context.Estimator.EstimateThreat(state, stack, attackPowerPercent));
         }
         else
         {

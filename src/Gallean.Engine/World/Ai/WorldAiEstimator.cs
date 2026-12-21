@@ -19,30 +19,30 @@ internal sealed partial class WorldAiEstimator(IEngineContext context)
         return new PowerEstimate(attackerPower, defenderPower);
     }
 
-    public ThreatEstimate EstimateThreat(WorldState state, WorldStack stack, int powerPercent)
+    public ThreatEstimate EstimateThreat(WorldState state, WorldStack stack, WorldAiAttackPowerPercent powerPercent)
     {
-        ImmutableBitmap.Builder? cells = null;
+        ImmutableBitmap.Builder? result = null;
 
         foreach (WorldStack other in state.Stacks.Values)
         {
-            if (!other.Concealed &&
-                StackCalculator.IsHostile(stack, other, state) &&
-                IsHumanStack(state, other) &&
-                IsOutmatched(state, stack, other, powerPercent))
+            if (!other.Concealed && StackCalculator.IsHostile(stack, other, state))
             {
-                cells ??= ImmutableBitmap.Create(state.Map.Width, state.Map.Height).ToBuilder();
+                IEnumerable<WorldPosition>? threatCells = GetThreatCells(state, stack, other);
+                int requiredPowerPercent = IsHumanStack(state, other) ? powerPercent.HumanTarget : powerPercent.OtherTarget;
 
-                foreach (WorldPosition position in EnumerateReach(state, other))
+                if (threatCells is not null && IsOutmatched(state, stack, other, requiredPowerPercent))
                 {
-                    foreach (WorldPosition cell in ScenarioLocationCalculator.EnumerateTiles(position, 1, state.Map))
+                    result ??= ImmutableBitmap.Create(state.Map.Width, state.Map.Height).ToBuilder();
+
+                    foreach (WorldPosition cell in threatCells)
                     {
-                        cells.Set(cell.X, cell.Y);
+                        result.Set(cell.X, cell.Y);
                     }
                 }
             }
         }
 
-        return new ThreatEstimate(cells?.ToImmutable());
+        return new ThreatEstimate(result?.ToImmutable());
     }
 
     public WorldState? EstimateCommand(WorldState state, IWorldCommand<Empty> command)
@@ -110,6 +110,58 @@ internal sealed partial class WorldAiEstimator(IEngineContext context)
         PowerEstimate power = EstimatePower(battle);
 
         return !power.AtLeast(BattleSide.Attacker, powerPercent);
+    }
+
+    private IEnumerable<WorldPosition>? GetThreatCells(WorldState state, WorldStack stack, WorldStack other)
+    {
+        if (IsHumanStack(state, other))
+        {
+            return EnumerateAttackCells(state, other);
+        }
+        else
+        {
+            return other.Order switch
+            {
+                WorldStackOrder.Guard => ScenarioLocationCalculator.EnumerateTiles(other.Position, context.Globals.AiStackGuardRange / 2, state.Map),
+                WorldStackOrder.DefendLocation order => ScenarioLocationCalculator.EnumerateTiles(order.TargetPosition, order.Radius, state.Map),
+                WorldStackOrder.DefendStack order => GetDefendedCells(state, order),
+                WorldStackOrder.Roam => EnumerateAttackCells(state, other),
+                WorldStackOrder.Berserk => EnumerateAttackCells(state, other),
+                WorldStackOrder.AttackStack order when order.TargetId == stack.Id => EnumerateAttackCells(state, other),
+                WorldStackOrder.AttackStack => null,
+                WorldStackOrder.Normal => null,
+                WorldStackOrder.Stand => null,
+                WorldStackOrder.SecureCity => null,
+                WorldStackOrder.Explore => null,
+                WorldStackOrder.MoveToLocation => null,
+                WorldStackOrder.Assist => null,
+                WorldStackOrder.Steal => null,
+                WorldStackOrder.DefendCity => null
+            };
+        }
+    }
+
+    private IEnumerable<WorldPosition>? GetDefendedCells(WorldState state, WorldStackOrder.DefendStack order)
+    {
+        if (state.Stacks.TryGetValue(order.TargetId, out WorldStack? defended))
+        {
+            return ScenarioLocationCalculator.EnumerateTiles(defended.Position, context.Globals.AiStackDefendRange / 2, state.Map);
+        }
+        else
+        {
+            return null;
+        }
+    }
+
+    private IEnumerable<WorldPosition> EnumerateAttackCells(WorldState state, WorldStack stack)
+    {
+        foreach (WorldPosition position in EnumerateReach(state, stack))
+        {
+            foreach (WorldPosition cell in ScenarioLocationCalculator.EnumerateTiles(position, 1, state.Map))
+            {
+                yield return cell;
+            }
+        }
     }
 
     private IEnumerable<WorldPosition> EnumerateReach(WorldState state, WorldStack stack)
