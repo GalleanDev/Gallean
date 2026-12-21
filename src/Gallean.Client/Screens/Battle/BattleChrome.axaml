@@ -151,17 +151,9 @@
     <Setter Property="ToolTip.ShowOnDisabled" Value="True" />
   </Style>
   <Style Selector="Button.battle-slot">
-    <Setter Property="Width" Value="48.7" />
-    <Setter Property="Height" Value="48.7" />
-    <Setter Property="Template">
-      <ControlTemplate>
-        <Panel Background="Transparent">
-          <Border x:Name="HoverOverlay" />
-          <ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" />
-          <Border x:Name="DisabledOverlay" />
-        </Panel>
-      </ControlTemplate>
-    </Setter>
+    <Setter Property="Width" Value="51" />
+    <Setter Property="Height" Value="51" />
+    <Setter Property="Margin" Value="-1.15" />
   </Style>
   <Style Selector="Button.battle-plate">
     <Setter Property="Width" Value="54.44" />
@@ -177,12 +169,12 @@
       </ControlTemplate>
     </Setter>
   </Style>
-  <Style Selector="Button.battle-slot /template/ Border, Button.battle-plate /template/ Border">
+  <Style Selector="Button.battle-plate /template/ Border">
     <Setter Property="Margin" Value="2.12" />
     <Setter Property="CornerRadius" Value="2.54" />
     <Setter Property="IsHitTestVisible" Value="False" />
   </Style>
-  <Style Selector="Button.battle-slot /template/ Border#HoverOverlay, Button.battle-plate /template/ Border#HoverOverlay">
+  <Style Selector="Button.battle-plate /template/ Border#HoverOverlay">
     <Setter Property="Opacity" Value="0" />
     <Setter Property="Background" Value="{StaticResource BattleUnitPanelHoverOverlayGradientBrush}" />
     <Setter Property="Transitions">
@@ -191,33 +183,15 @@
       </Transitions>
     </Setter>
   </Style>
-  <Style Selector="Button.battle-slot:pointerover /template/ Border#HoverOverlay, Button.battle-slot.highlighted /template/ Border#HoverOverlay, Button.battle-plate:pointerover /template/ Border#HoverOverlay, Button.battle-plate.selected /template/ Border#HoverOverlay">
+  <Style Selector="Button.battle-plate:pointerover /template/ Border#HoverOverlay, Button.battle-plate.selected /template/ Border#HoverOverlay">
     <Setter Property="Opacity" Value="1" />
   </Style>
-  <Style Selector="Button.battle-slot /template/ Border#DisabledOverlay, Button.battle-plate /template/ Border#DisabledOverlay">
+  <Style Selector="Button.battle-plate /template/ Border#DisabledOverlay">
     <Setter Property="IsVisible" Value="False" />
     <Setter Property="Background" Value="{StaticResource BattleUnitPanelDisabledOverlayBrush}" />
   </Style>
-  <Style Selector="Button.battle-slot:disabled /template/ Border#DisabledOverlay, Button.battle-plate:disabled /template/ Border#DisabledOverlay">
+  <Style Selector="Button.battle-plate:disabled /template/ Border#DisabledOverlay">
     <Setter Property="IsVisible" Value="True" />
-  </Style>
-  <Style Selector="Button.battle-slot local|IconVisual">
-    <Setter Property="Width" Value="27.56" />
-    <Setter Property="Height" Value="27.56" />
-    <Setter Property="Foreground" Value="{StaticResource BattleUnitPanelTextBrush}" />
-    <Setter Property="Outline" Value="{StaticResource BattleUnitPanelTextShadowBrush}" />
-    <Setter Property="OutlineThickness" Value="0.5" />
-  </Style>
-  <Style Selector="Button.battle-slot:pointerover local|IconVisual, Button.battle-slot.highlighted local|IconVisual">
-    <Setter Property="Foreground" Value="{StaticResource BattleUnitPanelHighlightedIconBrush}" />
-    <Setter Property="Effect">
-      <DropShadowEffect OffsetX="0" OffsetY="0" BlurRadius="8" Opacity="1" Color="{x:Static local:Theme+Battle+UnitPanel.HighlightedIconGlowColor}" />
-    </Setter>
-  </Style>
-  <Style Selector="Button.battle-slot:pressed local|IconVisual">
-    <Setter Property="Effect">
-      <DropShadowEffect OffsetX="0" OffsetY="0" BlurRadius="3" Opacity="1" Color="{x:Static local:Theme+Battle+UnitPanel.HighlightedIconGlowColor}" />
-    </Setter>
   </Style>
   <Style Selector="Button.battle-plate local|BattleItemVisual">
     <Setter Property="Width" Value="84" />

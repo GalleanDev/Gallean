@@ -859,8 +859,6 @@ internal static class Theme
             public static Color HoverOverlayCenterColor { get; } = Color.FromArgb(56, 255, 204, 120);
             public static Color HoverOverlayEdgeColor { get; } = Color.FromArgb(0, 255, 204, 120);
             public static Color DisabledOverlayColor { get; } = Color.FromArgb(140, 10, 9, 10);
-            public static Color HighlightedIconColor { get; } = Color.FromRgb(255, 240, 206);
-            public static Color HighlightedIconGlowColor { get; } = Color.FromRgb(255, 190, 92);
         }
 
         public static class Fluid

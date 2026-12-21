@@ -49,7 +49,7 @@
     <DataTemplate x:Key="ActionButtonsTemplate" x:DataType="local:BattleScreenViewModel">
       <StackPanel Classes="slots">
         <local:HotkeyHint Text="{local:Text 'D'}">
-          <Button Classes="battle-slot" Classes.highlighted="{Binding !HasTargets}" Command="{Binding DefendCommand}">
+          <Button Classes="iron-socket battle-slot" Classes.highlighted="{Binding !HasTargets}" Background="{StaticResource IronSocketGreenBackgroundBrush}" Command="{Binding DefendCommand}">
             <ToolTip.Tip>
               <ToolTip Classes="action-caption">
                 <StackPanel Orientation="Horizontal" Spacing="8">
@@ -64,7 +64,7 @@
           </Button>
         </local:HotkeyHint>
         <local:HotkeyHint Text="{local:Text 'W'}">
-          <Button Classes="battle-slot" Classes.highlighted="{Binding !HasTargets}" Command="{Binding WaitCommand}">
+          <Button Classes="iron-socket battle-slot" Classes.highlighted="{Binding !HasTargets}" Background="{StaticResource IronSocketBlueBackgroundBrush}" Foreground="{StaticResource IronSocketBlueIconBrush}" Command="{Binding WaitCommand}">
             <ToolTip.Tip>
               <ToolTip Classes="action-caption">
                 <StackPanel Orientation="Horizontal" Spacing="8">
@@ -79,7 +79,7 @@
           </Button>
         </local:HotkeyHint>
         <local:HotkeyHint Text="{local:Text 'S'}">
-          <Button Classes="battle-slot" Command="{Binding SkipCommand}">
+          <Button Classes="iron-socket battle-slot" Background="{StaticResource IronSocketSandBackgroundBrush}" Command="{Binding SkipCommand}">
             <ToolTip.Tip>
               <ToolTip Classes="action-caption">
                 <StackPanel Orientation="Horizontal" Spacing="8">
@@ -94,7 +94,7 @@
           </Button>
         </local:HotkeyHint>
         <local:HotkeyHint Text="{local:Text 'R'}">
-          <Button Classes="battle-slot" Command="{Binding RetreatCommand}">
+          <Button Classes="iron-socket battle-slot" Background="{StaticResource IronSocketRedBackgroundBrush}" Foreground="{StaticResource IronSocketRedIconBrush}" Command="{Binding RetreatCommand}">
             <ToolTip.Tip>
               <ToolTip Classes="action-caption">
                 <StackPanel Orientation="Horizontal" Spacing="8">
