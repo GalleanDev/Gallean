@@ -62,12 +62,12 @@
                     <local:SpriteVisual SpriteKey="{Binding Details.Icon.Key}" Stretch="UniformToFill" />
                   </Border>
                   <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center">
-                    <DockPanel LastChildFill="False">
-                      <local:OutlinedTextBlock DockPanel.Dock="Left" local:TextRuns.Spans="{Binding Details.Name}" Classes="object-name row" TextWrapping="Wrap" />
-                      <Border DockPanel.Dock="Left" Classes="keycap" Margin="8,2,0,-2">
+                    <Grid ColumnDefinitions="*,Auto" HorizontalAlignment="Left">
+                      <local:OutlinedTextBlock Grid.Column="0" local:TextRuns.Spans="{Binding Details.Name}" Classes="object-name row" TextWrapping="Wrap" />
+                      <Border Grid.Column="1" Classes="keycap" Margin="8,2,0,-2">
                         <TextBlock Text="{Binding Hotkey}" />
                       </Border>
-                    </DockPanel>
+                    </Grid>
                     <TextBlock Text="{Binding Details.LevelText}" Classes="caption" Foreground="{StaticResource ParchmentMutedInkBrush}" />
                   </StackPanel>
                 </Grid>
