@@ -53,7 +53,6 @@ internal sealed class BuildingGraphBuilder(
         double hubSize = commons.Count == HubEntries.Count ? HubSize : 0.0;
         List<BuildingNodeViewModel> nodes = [.. ProcessCommons(commons, hubSize)];
         List<BuildingLink> links = [];
-        List<BuildingBranchViewModel> legend = [];
 
         foreach (BuildingBranchType type in Enum.GetValues<BuildingBranchType>())
         {
@@ -66,7 +65,6 @@ internal sealed class BuildingGraphBuilder(
 
                 nodes.AddRange(branchNodes);
                 links.AddRange(branchLinks);
-                legend.Add(branch);
             }
         }
 
@@ -85,7 +83,6 @@ internal sealed class BuildingGraphBuilder(
             nodes,
             links,
             rings,
-            legend,
             hubRadiusX,
             HubRadiusY,
             hubSize,

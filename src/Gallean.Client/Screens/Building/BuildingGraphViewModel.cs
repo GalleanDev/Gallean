@@ -4,7 +4,6 @@ internal sealed record BuildingGraphViewModel(
     IReadOnlyList<BuildingNodeViewModel> Nodes,
     IReadOnlyList<BuildingLink> Links,
     IReadOnlyList<BuildingRingViewModel> Rings,
-    IReadOnlyList<BuildingBranchViewModel> Branches,
     double HubRadiusX,
     double HubRadiusY,
     double HubSize,
@@ -12,7 +11,7 @@ internal sealed record BuildingGraphViewModel(
     double ExtentX,
     double ExtentY)
 {
-    public static BuildingGraphViewModel Empty { get; } = new([], [], [], [], 0.0, 0.0, 0.0, 1.0, 0.0, 0.0);
+    public static BuildingGraphViewModel Empty { get; } = new([], [], [], 0.0, 0.0, 0.0, 1.0, 0.0, 0.0);
 
     public bool IsEmpty => Nodes.Count == 0;
 

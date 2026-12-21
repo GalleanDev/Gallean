@@ -399,20 +399,6 @@
         </Border>
       </Panel>
     </DataTemplate>
-
-    <DataTemplate x:Key="BuildingBranchTemplate" x:DataType="local:BuildingBranchViewModel">
-      <StackPanel Orientation="Horizontal" Spacing="10">
-        <local:IconVisual Moniker="{Binding Icon}"
-                          Width="18"
-                          Height="18"
-                          VerticalAlignment="Center"
-                          Foreground="{Binding Color, Converter={x:Static local:ColorToBrushConverter.Instance}}" />
-        <TextBlock Text="{Binding Title}"
-                   Classes="body"
-                   VerticalAlignment="Center"
-                   Foreground="{StaticResource PrimaryTextBrush}" />
-      </StackPanel>
-    </DataTemplate>
   </UserControl.Resources>
 
   <Grid Background="Transparent" local:Backdrop.CloseCommand="{Binding Screen.CloseCommand}">
@@ -487,21 +473,6 @@
           </ItemsControl>
         </Grid>
       </Viewbox>
-
-      <ContentControl HorizontalAlignment="Left"
-                      VerticalAlignment="Center"
-                      Margin="24,0,0,0"
-                      Classes="ornament-panel"
-                      Background="{StaticResource CapitalScenePanelBodyGradientBrush}"
-                      IsVisible="{Binding Graph.Branches.Count, Converter={x:Static local:GreaterThanConverter.Instance}, ConverterParameter=0}">
-        <ItemsControl Margin="14,12,22,12" ItemsSource="{Binding Graph.Branches}" ItemTemplate="{StaticResource BuildingBranchTemplate}">
-          <ItemsControl.ItemsPanel>
-            <ItemsPanelTemplate>
-              <StackPanel Spacing="8" />
-            </ItemsPanelTemplate>
-          </ItemsControl.ItemsPanel>
-        </ItemsControl>
-      </ContentControl>
 
       <TextBlock Text="{local:Text 'No buildings are available in your capital.'}"
                  IsVisible="{Binding Graph.IsEmpty}"

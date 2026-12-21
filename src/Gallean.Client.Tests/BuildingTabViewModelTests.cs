@@ -35,11 +35,6 @@ public sealed class BuildingTabViewModelTests
         BuildingGraphViewModel graph = screen.Graph;
         List<string> rows = [$"hub {graph.HubRadiusX:F2}x{graph.HubRadiusY:F2} size {graph.HubSize:F2} projection {graph.ProjectionY:F2} | extent {graph.ExtentX:F2}x{graph.ExtentY:F2}"];
 
-        foreach (BuildingBranchViewModel branch in graph.Branches)
-        {
-            rows.Add($"legend {branch.Type}: {branch.Title} {branch.Icon}");
-        }
-
         foreach (BuildingRingViewModel ring in graph.Rings)
         {
             rows.Add($"ring {ring.Title} {ring.Radius:F2}");
@@ -274,8 +269,6 @@ public sealed class BuildingTabViewModelTests
             FormatGraph(screen),
             Is.EqualTo([
                 "hub 1.70x1.90 size 0.00 projection 0.80 | extent 9.50x7.72",
-                "legend Fighter: Fighters Damage",
-                "legend Mage: Mages Spellbook",
                 "ring Tier 1 2.65",
                 "ring Tier 2 3.90",
                 "ring Tier 3 5.15",
@@ -443,7 +436,6 @@ public sealed class BuildingTabViewModelTests
             FormatGraph(screen),
             Is.EqualTo([
                 "hub 1.70x1.90 size 0.00 projection 0.80 | extent 5.75x4.72",
-                "legend Fighter: Fighters Damage",
                 "ring Tier 1 2.65",
                 "ring Tier 2 3.90",
                 "ring Tier 3 5.15",
@@ -467,7 +459,6 @@ public sealed class BuildingTabViewModelTests
             FormatGraph(screen),
             Is.EqualTo([
                 "hub 1.70x1.90 size 0.00 projection 0.80 | extent 5.75x4.72",
-                "legend Fighter: Fighters Damage",
                 "ring Tier 1 2.65",
                 "ring Tier 2 3.90",
                 "ring Tier 3 5.15",
@@ -803,7 +794,6 @@ public sealed class BuildingTabViewModelTests
             FormatGraph(screen),
             Is.EqualTo([
                 "hub 1.70x1.90 size 0.00 projection 0.80 | extent 4.50x3.72",
-                "legend Mage: Mages Spellbook",
                 "ring Tier 1 2.65",
                 "ring Tier 2 3.90",
                 "Common (0.00, 0.00): Training Ground | constructible |  | 100 gold",
