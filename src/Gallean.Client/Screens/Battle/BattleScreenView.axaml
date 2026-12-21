@@ -227,8 +227,7 @@
     </Popup>
 
     <Panel Classes="hud" Classes.shown="{Binding TransitionState, Converter={x:Static ObjectConverters.IsNull}}">
-      <local:BattleUnitPanelRevealDecorator UnitId="{Binding LeftUnit.UnitId}"
-                                            HorizontalAlignment="Left"
+      <local:BattleUnitPanelRevealDecorator HorizontalAlignment="Left"
                                             VerticalAlignment="Bottom"
                                             IsVisible="{Binding LeftUnit, Converter={x:Static ObjectConverters.IsNotNull}}">
         <Panel Classes="iron-panel mirrored">
@@ -237,7 +236,9 @@
               <Ellipse Classes="backdrop" />
               <Border Classes="battle-unit-portrait">
                 <Panel>
-                  <local:SpriteVisual Classes="portrait" SpriteKey="{Binding LeftUnit.IconKey}" />
+                  <local:BattlePortraitRevealDecorator UnitId="{Binding LeftUnit.UnitId}">
+                    <local:SpriteVisual Classes="portrait" SpriteKey="{Binding LeftUnit.IconKey}" />
+                  </local:BattlePortraitRevealDecorator>
                   <Border Classes="overlay" />
                 </Panel>
               </Border>
@@ -291,8 +292,7 @@
         </Panel>
       </local:BattleUnitPanelRevealDecorator>
 
-      <local:BattleUnitPanelRevealDecorator UnitId="{Binding RightUnit.UnitId}"
-                                            HorizontalAlignment="Right"
+      <local:BattleUnitPanelRevealDecorator HorizontalAlignment="Right"
                                             VerticalAlignment="Bottom"
                                             IsVisible="{Binding RightUnit, Converter={x:Static ObjectConverters.IsNotNull}}">
         <Panel Classes="iron-panel" local:PortraitScope.IsFacingLeft="True">
@@ -301,7 +301,9 @@
               <Ellipse Classes="backdrop" />
               <Border Classes="battle-unit-portrait">
                 <Panel>
-                  <local:SpriteVisual Classes="portrait" SpriteKey="{Binding RightUnit.IconKey}" />
+                  <local:BattlePortraitRevealDecorator UnitId="{Binding RightUnit.UnitId}">
+                    <local:SpriteVisual Classes="portrait" SpriteKey="{Binding RightUnit.IconKey}" />
+                  </local:BattlePortraitRevealDecorator>
                   <Border Classes="overlay" />
                 </Panel>
               </Border>

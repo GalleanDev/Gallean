@@ -4,8 +4,10 @@ using Avalonia.Media;
 
 namespace Gallean.Client;
 
-internal sealed partial class BattleUnitPanelRevealDecorator : Decorator
+internal sealed class BattleUnitPanelRevealDecorator : Decorator
 {
+    private const double Offset = 16;
+
     private static readonly TimeSpan Duration = TimeSpan.FromSeconds(0.35);
 
     private readonly TranslateTransform transform = new();
@@ -20,14 +22,11 @@ internal sealed partial class BattleUnitPanelRevealDecorator : Decorator
         RenderTransform = transform;
     }
 
-    [GeneratedStyledProperty]
-    public partial BattleUnitId? UnitId { get; set; }
-
     protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs e)
     {
         base.OnPropertyChanged(e);
 
-        if (e.Property == UnitIdProperty && UnitId is not null)
+        if (e.Property == IsVisibleProperty && IsVisible)
         {
             Reveal();
         }
@@ -97,6 +96,6 @@ internal sealed partial class BattleUnitPanelRevealDecorator : Decorator
         double eased = AnimationEasing.Decelerate.Ease(progress);
 
         Opacity = eased;
-        transform.Y = Bounds.Height * (1 - eased);
+        transform.Y = Offset * (1 - eased);
     }
 }
