@@ -37,6 +37,11 @@
       <Setter Property="TextElement.Foreground" Value="{StaticResource ParchmentWarningBrush}" />
       <Setter Property="TextElement.FontWeight" Value="Bold" />
     </Style>
+    <Style Selector="^ ContentControl.warning">
+      <Setter Property="Foreground" Value="{StaticResource ParchmentWarningBrush}" />
+      <Setter Property="BorderBrush" Value="{StaticResource ParchmentWarningBrush}" />
+      <Setter Property="Padding" Value="8,5" />
+    </Style>
 
     <Style Selector="^ local|BarVisual.experience">
       <Setter Property="Track" Value="{StaticResource ParchmentBarTrackBrush}" />

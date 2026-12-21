@@ -1584,6 +1584,28 @@
   <Style Selector="Grid.warning">
     <Setter Property="TextElement.Foreground" Value="{StaticResource OfferStatusReasonBrush}" />
   </Style>
+  <Style Selector="ContentControl.warning">
+    <Setter Property="Foreground" Value="{StaticResource OfferStatusReasonBrush}" />
+    <Setter Property="BorderBrush" Value="{x:Null}" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Panel>
+          <Rectangle Stroke="{TemplateBinding BorderBrush}"
+                     StrokeThickness="1"
+                     StrokeDashArray="4,3"
+                     RadiusX="4"
+                     RadiusY="4"
+                     Margin="0.5"
+                     IsHitTestVisible="False" />
+          <ContentPresenter x:Name="PART_ContentPresenter"
+                            Content="{TemplateBinding Content}"
+                            ContentTemplate="{TemplateBinding ContentTemplate}"
+                            Padding="{TemplateBinding Padding}" />
+        </Panel>
+      </ControlTemplate>
+    </Setter>
+  </Style>
   <Style Selector="local|SpriteVisual.details-icon">
     <Setter Property="Width" Value="88" />
     <Setter Property="Height" Value="88" />
