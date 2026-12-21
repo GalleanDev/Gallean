@@ -410,6 +410,31 @@
   <Style Selector="Button.world-slot:disabled local|DesaturationOverlay">
     <Setter Property="IsVisible" Value="True" />
   </Style>
+  <Style Selector="ToolTip.quickcast-spell">
+    <Setter Property="MaxWidth" Value="400" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <ContentPresenter Content="{TemplateBinding Content}" />
+      </ControlTemplate>
+    </Setter>
+  </Style>
+  <Style Selector="Border.quickcast-spell-icon">
+    <Setter Property="Width" Value="64" />
+    <Setter Property="Height" Value="64" />
+    <Setter Property="BorderBrush" Value="{StaticResource AccentBrush}" />
+    <Setter Property="BorderThickness" Value="2" />
+    <Setter Property="CornerRadius" Value="{StaticResource RadiusMd}" />
+    <Setter Property="ClipToBounds" Value="True" />
+  </Style>
+  <Style Selector="Line.quickcast-spell-divider">
+    <Setter Property="Margin" Value="0,6" />
+    <Setter Property="Stretch" Value="Fill" />
+    <Setter Property="StartPoint" Value="0,0" />
+    <Setter Property="EndPoint" Value="1,0" />
+    <Setter Property="Stroke" Value="{StaticResource ParchmentRuleBrush}" />
+    <Setter Property="StrokeThickness" Value="1" />
+    <Setter Property="StrokeDashArray" Value="4,3" />
+  </Style>
 
   <Style Selector="Panel.world-end-turn-face">
     <Setter Property="Width" Value="126.14" />

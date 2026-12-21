@@ -8058,6 +8058,13 @@ public sealed class VisualTests
 
         await CaptureAsync(window, "unaffordable");
 
+        Button summon = view.GetVisualDescendants().OfType<Button>().First(button => button.DataContext == world.QuickcastSlots[2]);
+        window.MouseMove(Assert.NotNull(summon.TranslatePoint(new Point(24, 24), window)));
+
+        Assert.That(ToolTip.GetIsOpen(summon), Is.True);
+
+        await CaptureAsync(window, "summon");
+
         await world.QuickcastSlots[0].CastCommand.ExecuteAsync(null);
         window.MouseMove(Assert.NotNull(view.World.TranslatePoint(new Point(683, 300), window)));
 

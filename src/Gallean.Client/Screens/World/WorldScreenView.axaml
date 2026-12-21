@@ -52,10 +52,56 @@
     <DataTemplate x:Key="QuickcastSlotTemplate" x:DataType="local:WorldQuickcastSlotViewModel">
       <Button Classes="world-slot" Command="{Binding CastCommand}">
         <ToolTip.Tip>
-          <StackPanel Spacing="4">
-            <local:OutlinedTextBlock local:TextRuns.Spans="{Binding Details.Name}" Classes="object-name row" />
-            <ContentControl Content="{Binding Status}" Classes="caption" />
-          </StackPanel>
+          <ToolTip Classes="quickcast-spell">
+            <local:ParchmentDecorator HasRod="False" Width="364">
+              <StackPanel Margin="18,16,18,18" Spacing="10">
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14">
+                  <Border Grid.Column="0"
+                          Classes="spell-icon quickcast-spell-icon"
+                          Classes.dark-background="{Binding Details.Icon.Background, Converter={x:Static local:EnumEqualsConverter.Instance}, ConverterParameter={x:Static local:IconViewModel+Spell+BackgroundType.Dark}}">
+                    <local:SpriteVisual SpriteKey="{Binding Details.Icon.Key}" Stretch="UniformToFill" />
+                  </Border>
+                  <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center">
+                    <local:OutlinedTextBlock local:TextRuns.Spans="{Binding Details.Name}" Classes="object-name row" TextWrapping="Wrap" />
+                    <TextBlock Text="{Binding Details.LevelText}" Classes="caption" Foreground="{StaticResource ParchmentMutedInkBrush}" />
+                  </StackPanel>
+                </Grid>
+
+                <TextBlock local:TextRuns.Spans="{Binding Details.Description}"
+                           Classes="body"
+                           Foreground="{StaticResource ParchmentInkBrush}"
+                           TextWrapping="Wrap" />
+                <TextBlock local:TextRuns.Spans="{Binding Details.EffectText}"
+                           Classes="body"
+                           Foreground="{StaticResource ParchmentEffectBrush}"
+                           TextWrapping="Wrap"
+                           IsVisible="{Binding Details.EffectText.Text, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+
+                <Line Classes="quickcast-spell-divider" />
+
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
+                  <TextBlock Grid.Column="0"
+                             Text="{local:Text 'Casting cost:'}"
+                             Classes="body"
+                             Foreground="{StaticResource ParchmentInkBrush}" />
+                  <ContentControl Grid.Column="1" Content="{Binding Details.CastingCost}" Classes="body details-value" />
+                </Grid>
+                <Grid ColumnDefinitions="Auto,*" Classes="caption" IsVisible="{Binding Status.IsReasonVisible}">
+                  <local:IconVisual Grid.Column="0"
+                                    Moniker="Locked"
+                                    Width="14"
+                                    Height="14"
+                                    Margin="0,1,6,0"
+                                    VerticalAlignment="Top"
+                                    Foreground="{StaticResource ParchmentWarningBrush}" />
+                  <TextBlock Grid.Column="1"
+                             Text="{Binding Status.UnavailableReason}"
+                             TextWrapping="Wrap"
+                             Foreground="{StaticResource ParchmentWarningBrush}" />
+                </Grid>
+              </StackPanel>
+            </local:ParchmentDecorator>
+          </ToolTip>
         </ToolTip.Tip>
         <Border Classes="spell-icon"
                 Classes.dark-background="{Binding Details.Icon.Background, Converter={x:Static local:EnumEqualsConverter.Instance}, ConverterParameter={x:Static local:IconViewModel+Spell+BackgroundType.Dark}}">
