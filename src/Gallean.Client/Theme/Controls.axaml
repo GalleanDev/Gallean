@@ -1577,6 +1577,8 @@
       <ControlTemplate>
         <Panel Classes="cached">
           <Border Margin="5" Background="{TemplateBinding Background}" />
+          <Border Classes="panel-texture" />
+          <Border Classes="panel-vignette" />
           <Border x:Name="PanelHighlight" Classes="panel-highlight" />
           <Border Classes="panel-frame-outline" />
           <Border Classes="panel-frame-face" />
@@ -1599,6 +1601,14 @@
         </Panel>
       </ControlTemplate>
     </Setter>
+  </Style>
+  <Style Selector="Border.panel-texture">
+    <Setter Property="Margin" Value="5" />
+    <Setter Property="Background" Value="{StaticResource PanelSlateTextureBrush}" />
+  </Style>
+  <Style Selector="Border.panel-vignette">
+    <Setter Property="Margin" Value="5" />
+    <Setter Property="Background" Value="{StaticResource PanelVignetteGradientBrush}" />
   </Style>
   <Style Selector="Border.panel-highlight">
     <Setter Property="Margin" Value="8" />

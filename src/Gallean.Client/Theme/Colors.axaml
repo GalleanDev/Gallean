@@ -463,6 +463,13 @@
     <GradientStop Offset="0" Color="{x:Static local:Theme+Panel.BodyTopColor}" />
     <GradientStop Offset="1" Color="{x:Static local:Theme+Panel.BodyBottomColor}" />
   </LinearGradientBrush>
+  <SolidColorBrush x:Key="PanelVignetteBrush" Color="{x:Static local:Theme+Panel.VignetteColor}" />
+  <SolidColorBrush x:Key="PanelVignetteFadeBrush" Color="{x:Static local:Theme+Panel.VignetteFadeColor}" />
+  <ImageBrush x:Key="PanelSlateTextureBrush" Source="{x:Static local:SlateTexture.Bitmap}" TileMode="Tile" DestinationRect="0,0,512,512" />
+  <RadialGradientBrush x:Key="PanelVignetteGradientBrush" Center="50%,50%" GradientOrigin="50%,50%" RadiusX="72%" RadiusY="72%">
+    <GradientStop Offset="0.45" Color="{x:Static local:Theme+Panel.VignetteFadeColor}" />
+    <GradientStop Offset="1" Color="{x:Static local:Theme+Panel.VignetteColor}" />
+  </RadialGradientBrush>
 
   <SolidColorBrush x:Key="CardBackgroundBrush" Color="{x:Static local:Theme+Card.BackgroundColor}" />
   <SolidColorBrush x:Key="CardBackgroundDarkBrush" Color="{x:Static local:Theme+Card.BackgroundDarkColor}" />

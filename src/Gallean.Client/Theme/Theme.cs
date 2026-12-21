@@ -467,6 +467,8 @@ internal static class Theme
         public static Color BorderColor { get; } = Color.FromRgb(54, 52, 58);
         public static Color BodyTopColor { get; } = Color.FromRgb(24, 27, 32);
         public static Color BodyBottomColor { get; } = Color.FromRgb(21, 33, 40);
+        public static Color VignetteColor { get; } = Color.FromArgb(150, 2, 4, 8);
+        public static Color VignetteFadeColor { get; } = Color.FromArgb(0, 2, 4, 8);
     }
 
     public static class Card
