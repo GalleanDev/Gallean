@@ -1367,10 +1367,12 @@
     <Setter Property="Foreground" Value="{StaticResource PrimaryTextBrush}" />
   </Style>
   <Style Selector="local|SpriteVisual.details-icon">
+    <Setter Property="Width" Value="88" />
+    <Setter Property="Height" Value="88" />
+    <Setter Property="Margin" Value="0,20,22,0" />
+    <Setter Property="HorizontalAlignment" Value="Right" />
+    <Setter Property="VerticalAlignment" Value="Top" />
     <Setter Property="IsHitTestVisible" Value="False" />
-    <Setter Property="Effect">
-      <DropShadowEffect OffsetX="0" OffsetY="6" BlurRadius="16" Color="{x:Static local:Theme+Artwork.PortraitShadowColor}" />
-    </Setter>
   </Style>
   <Style Selector=":is(Visual).cached.details-host">
     <Setter Property="local:BitmapCacheBounds.Outset" Value="112" />

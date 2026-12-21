@@ -45,22 +45,14 @@
   <local:ParchmentDecorator Width="424" Margin="40,60,52,0">
     <Grid RowDefinitions="Auto,Auto,Auto,Auto" Margin="0,0,0,16">
 
-      <StackPanel Grid.Row="0" Classes="details-header" Margin="22,20,124,0">
+      <StackPanel Grid.Row="0" Classes="details-header" Margin="22,20,120,0">
         <local:OutlinedTextBlock local:TextRuns.Spans="{Binding Name}" Classes="object-name title" />
         <local:OutlinedTextBlock Text="{Binding CategoryText}" Classes="label details-category" />
       </StackPanel>
 
-      <Panel Grid.Row="0"
-             Grid.RowSpan="2"
-             Width="156"
-             Height="156"
-             Margin="0,-52,-44,0"
-             HorizontalAlignment="Right"
-             VerticalAlignment="Top">
-        <local:SpriteVisual Classes="details-icon" SpriteKey="{Binding IconKey}" />
-      </Panel>
+      <local:SpriteVisual Grid.Row="0" Grid.RowSpan="2" Classes="details-icon" SpriteKey="{Binding IconKey}" />
 
-      <Grid Grid.Row="1" ColumnDefinitions="Auto,*" Margin="22,14,124,0">
+      <Grid Grid.Row="1" ColumnDefinitions="Auto,*" Margin="22,14,120,0">
         <local:IconVisual Grid.Column="0" Classes="details-ornament" Moniker="OrnamentFinialSmall" />
         <TextBlock Grid.Column="1" local:TextRuns.Spans="{Binding Description}" Classes="body details-flavor" />
       </Grid>
