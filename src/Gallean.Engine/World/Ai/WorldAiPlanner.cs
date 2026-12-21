@@ -179,7 +179,8 @@ internal sealed partial class WorldAiPlanner(WorldAiContext context)
             new ResearchSpellAction(context, Priority: 3),
             new PurchaseLeaderAction(context, Priority: 2),
             new ConstructBuildingAction(context, Priority: 1),
-            new PurchaseUnitAction(context, Priority: 0)
+            new PurchaseUnitAction(context, Priority: 0),
+            new UpgradeCityAction(context, Priority: -1)
         ];
     }
 }

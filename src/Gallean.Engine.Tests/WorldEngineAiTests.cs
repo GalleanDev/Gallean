@@ -1021,7 +1021,7 @@ public sealed class WorldEngineAiTests
             new WorldPosition(4, 4),
             TestHelpers.SingleUnitGrid(new WorldUnitId("guard"), soldierDefinition));
 
-        WorldCityDefinition cityDefinition = TestHelpers.SimpleCityDefinition(new WorldCityDefinitionId(WorldRace.Neutral, 1), WorldResourceSet.Empty);
+        WorldCityDefinition cityDefinition = TestHelpers.SimpleCityDefinition(new WorldCityDefinitionId(WorldRace.Undead, 1), WorldResourceSet.Empty);
         WorldCity city = TestHelpers.SimpleCity(
             new WorldFortificationId("city"),
             cityDefinition,
@@ -5290,7 +5290,7 @@ public sealed class WorldEngineAiTests
                 AiIgnore = true
             };
 
-        WorldCityDefinition cityDefinition = TestHelpers.SimpleCityDefinition(new WorldCityDefinitionId(WorldRace.Neutral, 1), WorldResourceSet.Empty);
+        WorldCityDefinition cityDefinition = TestHelpers.SimpleCityDefinition(new WorldCityDefinitionId(WorldRace.Undead, 1), WorldResourceSet.Empty);
         WorldCity city = TestHelpers.SimpleCity(
             new WorldFortificationId("city"),
             cityDefinition,
@@ -5654,5 +5654,66 @@ public sealed class WorldEngineAiTests
         Assert.That(session.World.State.Rods.Values, Is.EqualTo([
             new WorldRod(new WorldRodId("Rod0001"), player.Id, new WorldPosition(2, 5))
         ]));
+    }
+
+    [Test]
+    public void UpgradeCityTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(8, 8);
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map) with
+        {
+            Resources = new WorldResourceSet(600, 0, 0, 0, 0, 0)
+        };
+
+        WorldCityDefinition level1 = TestHelpers.SimpleCityDefinition(
+            new WorldCityDefinitionId(WorldRace.Undead, 1),
+            new WorldResourceSet(150, 0, 0, 0, 0, 0));
+
+        WorldCityDefinition level2 = TestHelpers.SimpleCityDefinition(
+            new WorldCityDefinitionId(WorldRace.Undead, 2),
+            new WorldResourceSet(250, 0, 0, 0, 0, 0));
+
+        WorldCityDefinition level3 = TestHelpers.SimpleCityDefinition(
+            new WorldCityDefinitionId(WorldRace.Undead, 3),
+            new WorldResourceSet(500, 0, 0, 0, 0, 0));
+
+        WorldCity village = TestHelpers.SimpleCity(
+            new WorldFortificationId("village"),
+            level1,
+            player.Id,
+            new WorldPosition(3, 3),
+            UnitGrid<WorldUnit>.Empty);
+
+        WorldCity town = TestHelpers.SimpleCity(
+            new WorldFortificationId("town"),
+            level2,
+            player.Id,
+            new WorldPosition(7, 7),
+            UnitGrid<WorldUnit>.Empty);
+
+        (GameSession session, IEngineContext engine) = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(level1)
+            .WithDefinition(level2)
+            .WithDefinition(level3)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithCity(village)
+            .WithCity(town)
+            .BuildSession();
+
+        TestWorldAiRunner runner = new(session, engine);
+
+        Assert.That(TestWorldAiTraceFormatter.Format(runner.PlayTurn()), Is.EqualTo([
+            "[P-1 750] Upgrade village"
+        ]));
+        Assert.That(session.World.State.Fortifications[village.Id], Is.EqualTo(village with
+        {
+            DefinitionId = level2.Id,
+            GrowthTurn = 1
+        }));
+        Assert.That(session.World.State.Fortifications[town.Id], Is.EqualTo(town));
+        Assert.That(session.World.State.Players[player.Id].Resources, Is.EqualTo(new WorldResourceSet(550, 25, 0, 0, 0, 0)));
     }
 }

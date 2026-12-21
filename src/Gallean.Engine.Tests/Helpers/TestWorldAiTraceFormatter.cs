@@ -26,6 +26,7 @@ internal static class TestWorldAiTraceFormatter
             WorldPurchaseUnitCommand c => $"Purchase {c.UnitDefinitionId.Value} -> {c.FortificationId.Value} ({c.Position.Line}, {c.Position.Flank})",
             WorldPurchaseLeaderCommand c => $"Leader {c.LeaderId.Value} -> {c.FortificationId.Value}",
             WorldConstructBuildingCommand c => $"Build {c.BuildingId.Value}",
+            WorldUpgradeCityCommand c => $"Upgrade {c.CityId.Value}",
             WorldChangeStackOrderCommand c => $"Order {c.StackId.Value} -> {c.Order.GetType().Name}",
             WorldResearchSpellCommand c => $"Research {c.SpellId.Value}",
             WorldCastSpellCommand { Target: { } target } c => $"Cast {c.SpellId.Value} -> ({target.Center.X}, {target.Center.Y})",
