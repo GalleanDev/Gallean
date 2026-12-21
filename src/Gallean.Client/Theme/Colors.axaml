@@ -1166,6 +1166,7 @@
   <SolidColorBrush x:Key="BattleUnitPanelSuggestedEmberCoreBrush" Color="{x:Static local:Theme+Battle+UnitPanel.SuggestedEmberCoreColor}" />
   <SolidColorBrush x:Key="BattleUnitPanelSuggestedEmberBrush" Color="{x:Static local:Theme+Battle+UnitPanel.SuggestedEmberColor}" />
   <SolidColorBrush x:Key="BattleUnitPanelSuggestedEmberFadeBrush" Color="{x:Static local:Theme+Battle+UnitPanel.SuggestedEmberFadeColor}" />
+  <SolidColorBrush x:Key="BattleUnitPanelSelectedItemGlowBrush" Color="{x:Static local:Theme+Battle+UnitPanel.SelectedItemGlowColor}" />
   <RadialGradientBrush x:Key="BattleUnitPanelHoverOverlayGradientBrush" Center="50%,50%" GradientOrigin="50%,50%" RadiusX="60%" RadiusY="60%">
     <GradientStop Offset="0" Color="{x:Static local:Theme+Battle+UnitPanel.HoverOverlayCenterColor}" />
     <GradientStop Offset="1" Color="{x:Static local:Theme+Battle+UnitPanel.HoverOverlayEdgeColor}" />
