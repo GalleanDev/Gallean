@@ -84,9 +84,7 @@
                 <DataTemplate x:DataType="local:LeaderExportItemViewModel">
                   <Border Classes="item-row">
                     <Grid ColumnDefinitions="64,*,Auto">
-                      <Border Grid.Column="0" Classes="frame" Width="64" Height="64" BorderThickness="2">
-                        <local:SpriteVisual SpriteKey="{Binding IconKey}" Stretch="Uniform" />
-                      </Border>
+                      <local:SpriteVisual Grid.Column="0" SpriteKey="{Binding IconKey}" Width="64" Height="64" Stretch="Uniform" />
                       <StackPanel Grid.Column="1" Margin="12,0,12,0" VerticalAlignment="Center" Spacing="2">
                         <local:OutlinedTextBlock Text="{Binding Name}" Classes="object-name row" TextWrapping="Wrap" />
                         <TextBlock local:TextRuns.Spans="{Binding CountText}"

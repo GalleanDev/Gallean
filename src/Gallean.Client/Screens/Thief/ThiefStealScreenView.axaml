@@ -6,9 +6,7 @@
 
   <UserControl.DataTemplates>
     <DataTemplate x:DataType="local:IconViewModel+Item">
-      <Border Classes="frame" Width="64" Height="64" BorderThickness="2">
-        <local:SpriteVisual SpriteKey="{Binding Key}" Stretch="Uniform" />
-      </Border>
+      <local:SpriteVisual SpriteKey="{Binding Key}" Width="64" Height="64" Stretch="Uniform" />
     </DataTemplate>
 
     <DataTemplate x:DataType="local:IconViewModel+Spell">
