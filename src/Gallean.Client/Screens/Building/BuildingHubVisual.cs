@@ -16,7 +16,13 @@ internal sealed partial class BuildingHubVisual : Control
 
     static BuildingHubVisual()
     {
-        AffectsRender<BuildingHubVisual>(GraphProperty, UnitSizeProperty, FillProperty, TextureProperty, ShadowProperty, BevelProperty);
+        AffectsRender<BuildingHubVisual>(
+            GraphProperty,
+            UnitSizeProperty,
+            FillProperty,
+            TextureProperty,
+            ShadowProperty,
+            BevelProperty);
     }
 
     public BuildingHubVisual()

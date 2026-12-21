@@ -11,7 +11,9 @@ internal sealed partial class TextureFrameVisual : Control
 
     static TextureFrameVisual()
     {
-        AffectsRender<TextureFrameVisual>(TextureProperty, FrameThicknessProperty);
+        AffectsRender<TextureFrameVisual>(
+            TextureProperty,
+            FrameThicknessProperty);
     }
 
     [GeneratedStyledProperty]

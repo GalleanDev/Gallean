@@ -18,7 +18,10 @@ internal sealed partial class ModalFrameDecorator : Decorator
 
     static ModalFrameDecorator()
     {
-        AffectsRender<ModalFrameDecorator>(BackgroundProperty, BorderBrushProperty, OutlineBrushProperty);
+        AffectsRender<ModalFrameDecorator>(
+            BackgroundProperty,
+            BorderBrushProperty,
+            OutlineBrushProperty);
 
         Thickness padding = new(FrameThickness + SpikeOutset, FrameThickness + SpikeOutset, FrameThickness + SpikeOutset, FrameThickness);
         PaddingProperty.OverrideDefaultValue<ModalFrameDecorator>(padding);

@@ -13,7 +13,9 @@ internal partial class OutlinedTextBlock : TextBlock
     static OutlinedTextBlock()
     {
         ClipToBoundsProperty.OverrideDefaultValue<OutlinedTextBlock>(false);
-        AffectsRender<OutlinedTextBlock>(OutlineProperty, OutlineThicknessProperty);
+        AffectsRender<OutlinedTextBlock>(
+            OutlineProperty,
+            OutlineThicknessProperty);
     }
 
     [GeneratedStyledProperty]

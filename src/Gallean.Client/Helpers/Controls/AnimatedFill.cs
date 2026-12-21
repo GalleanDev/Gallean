@@ -15,7 +15,10 @@ internal sealed partial class AnimatedFill : Control
 
     static AnimatedFill()
     {
-        AffectsRender<AnimatedFill>(CurrentProperty, MaximumProperty, FillProperty);
+        AffectsRender<AnimatedFill>(
+            CurrentProperty,
+            MaximumProperty,
+            FillProperty);
     }
 
     public AnimatedFill()

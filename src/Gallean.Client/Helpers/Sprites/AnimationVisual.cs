@@ -13,7 +13,10 @@ internal sealed partial class AnimationVisual : AbstractAnimatedVisual, ICustomH
 
     static AnimationVisual()
     {
-        AffectsRender<AnimationVisual>(AnimationKeyProperty, StretchProperty, StretchDirectionProperty);
+        AffectsRender<AnimationVisual>(
+            AnimationKeyProperty,
+            StretchProperty,
+            StretchDirectionProperty);
         AffectsMeasure<AnimationVisual>(AnimationKeyProperty, StretchProperty, StretchDirectionProperty);
     }
 

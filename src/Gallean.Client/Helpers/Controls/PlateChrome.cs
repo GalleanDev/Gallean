@@ -30,7 +30,27 @@ internal sealed partial class PlateChrome : Control, ICustomHitTest
 
     static PlateChrome()
     {
-        AffectsRender<PlateChrome>(ShapeProperty, StrokeProperty, StrokeThicknessProperty, PanelRadiusProperty, TrimProperty, OuterShadowProperty, GlowProperty, GlowHaloProperty, InnerShadowProperty, BevelProperty, OutlineProperty, InnerShadowDepthProperty, GlossProperty, FillProperty, TextureProperty, TrailingSectionWidthProperty, TrailingSectionOverlayProperty, TrailingSectionDividerProperty, TextureSeedProperty, LightingProperty);
+        AffectsRender<PlateChrome>(
+            ShapeProperty,
+            StrokeProperty,
+            StrokeThicknessProperty,
+            PanelRadiusProperty,
+            TrimProperty,
+            OuterShadowProperty,
+            GlowProperty,
+            GlowHaloProperty,
+            InnerShadowProperty,
+            BevelProperty,
+            OutlineProperty,
+            InnerShadowDepthProperty,
+            GlossProperty,
+            FillProperty,
+            TextureProperty,
+            TrailingSectionWidthProperty,
+            TrailingSectionOverlayProperty,
+            TrailingSectionDividerProperty,
+            TextureSeedProperty,
+            LightingProperty);
         ClipToBoundsProperty.OverrideDefaultValue<PlateChrome>(false);
     }
 

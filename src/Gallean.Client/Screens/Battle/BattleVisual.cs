@@ -26,7 +26,9 @@ internal sealed partial class BattleVisual : AbstractAnimatedVisual, IDropTarget
 
     static BattleVisual()
     {
-        AffectsRender<BattleVisual>(IsLightOverlayVisibleProperty, IsHitboxOverlayVisibleProperty);
+        AffectsRender<BattleVisual>(
+            IsLightOverlayVisibleProperty,
+            IsHitboxOverlayVisibleProperty);
     }
 
     public BattleVisual()

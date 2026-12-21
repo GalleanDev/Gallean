@@ -12,7 +12,11 @@ internal sealed partial class SpriteVisual : Control
 
     static SpriteVisual()
     {
-        AffectsRender<SpriteVisual>(SpriteKeyProperty, StretchProperty, StretchDirectionProperty, CanvasSizeProperty);
+        AffectsRender<SpriteVisual>(
+            SpriteKeyProperty,
+            StretchProperty,
+            StretchDirectionProperty,
+            CanvasSizeProperty);
         AffectsMeasure<SpriteVisual>(SpriteKeyProperty, StretchProperty, StretchDirectionProperty, CanvasSizeProperty);
     }
 

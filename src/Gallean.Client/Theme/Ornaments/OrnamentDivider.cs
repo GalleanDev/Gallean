@@ -8,7 +8,9 @@ internal sealed partial class OrnamentDivider : Control
 {
     static OrnamentDivider()
     {
-        AffectsRender<OrnamentDivider>(StrokeProperty, CurlRadiusProperty);
+        AffectsRender<OrnamentDivider>(
+            StrokeProperty,
+            CurlRadiusProperty);
     }
 
     [GeneratedStyledProperty]

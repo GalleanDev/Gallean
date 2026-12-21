@@ -23,7 +23,9 @@ internal sealed partial class MinimapVisual : AbstractAnimatedVisual
 
     static MinimapVisual()
     {
-        AffectsRender<MinimapVisual>(MapScaleProperty, MapAspectRatioProperty);
+        AffectsRender<MinimapVisual>(
+            MapScaleProperty,
+            MapAspectRatioProperty);
     }
 
     [GeneratedStyledProperty(DefaultValue = 1.0)]

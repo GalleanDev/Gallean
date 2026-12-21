@@ -14,7 +14,9 @@ internal sealed partial class CapitalBackdropVisual : Control
 
     static CapitalBackdropVisual()
     {
-        AffectsRender<CapitalBackdropVisual>(SpriteKeyProperty, CanvasSizeProperty);
+        AffectsRender<CapitalBackdropVisual>(
+            SpriteKeyProperty,
+            CanvasSizeProperty);
     }
 
     public CapitalBackdropVisual()

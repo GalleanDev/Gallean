@@ -20,7 +20,9 @@ internal sealed partial class ParchmentDecorator : Decorator
 
     static ParchmentDecorator()
     {
-        AffectsRender<ParchmentDecorator>(HasRodProperty, VineBrushProperty);
+        AffectsRender<ParchmentDecorator>(
+            HasRodProperty,
+            VineBrushProperty);
         ClipToBoundsProperty.OverrideDefaultValue<ParchmentDecorator>(false);
     }
 

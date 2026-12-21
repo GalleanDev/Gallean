@@ -18,7 +18,13 @@ internal sealed partial class UnitStatusBadgeChrome : Control
 
     static UnitStatusBadgeChrome()
     {
-        AffectsRender<UnitStatusBadgeChrome>(ColorProperty, BackgroundColorProperty, StrokeThicknessProperty, OuterShadowProperty, InnerShadowProperty, InnerShadowDepthProperty);
+        AffectsRender<UnitStatusBadgeChrome>(
+            ColorProperty,
+            BackgroundColorProperty,
+            StrokeThicknessProperty,
+            OuterShadowProperty,
+            InnerShadowProperty,
+            InnerShadowDepthProperty);
     }
 
     [GeneratedStyledProperty]

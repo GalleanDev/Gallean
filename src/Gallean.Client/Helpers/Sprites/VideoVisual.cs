@@ -14,7 +14,10 @@ internal sealed partial class VideoVisual : AbstractAnimatedVisual
 
     static VideoVisual()
     {
-        AffectsRender<VideoVisual>(AnimationKeyProperty, StretchProperty, GrainProperty);
+        AffectsRender<VideoVisual>(
+            AnimationKeyProperty,
+            StretchProperty,
+            GrainProperty);
         AffectsMeasure<VideoVisual>(AnimationKeyProperty, StretchProperty);
     }
 

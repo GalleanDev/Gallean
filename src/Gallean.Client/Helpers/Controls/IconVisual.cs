@@ -9,7 +9,11 @@ internal sealed partial class IconVisual : Control
 {
     static IconVisual()
     {
-        AffectsRender<IconVisual>(MonikerProperty, ForegroundProperty, OutlineProperty, OutlineThicknessProperty);
+        AffectsRender<IconVisual>(
+            MonikerProperty,
+            ForegroundProperty,
+            OutlineProperty,
+            OutlineThicknessProperty);
     }
 
     [GeneratedStyledProperty]

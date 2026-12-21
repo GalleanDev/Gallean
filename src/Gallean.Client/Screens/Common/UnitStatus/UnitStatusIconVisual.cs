@@ -9,7 +9,16 @@ internal sealed partial class UnitStatusIconVisual : Control
 {
     static UnitStatusIconVisual()
     {
-        AffectsRender<UnitStatusIconVisual>(MonikerProperty, ForegroundProperty, OutlineProperty, OutlineThicknessProperty, ShadowProperty, GlossProperty, EdgeLightProperty, InnerShadowProperty, EdgeThicknessProperty);
+        AffectsRender<UnitStatusIconVisual>(
+            MonikerProperty,
+            ForegroundProperty,
+            OutlineProperty,
+            OutlineThicknessProperty,
+            ShadowProperty,
+            GlossProperty,
+            EdgeLightProperty,
+            InnerShadowProperty,
+            EdgeThicknessProperty);
     }
 
     [GeneratedStyledProperty]

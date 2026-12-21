@@ -8,7 +8,12 @@ internal sealed partial class OrnamentRule : Control
 {
     static OrnamentRule()
     {
-        AffectsRender<OrnamentRule>(StrokeProperty, LineProperty, PatternProperty, TypeProperty, SizeProperty);
+        AffectsRender<OrnamentRule>(
+            StrokeProperty,
+            LineProperty,
+            PatternProperty,
+            TypeProperty,
+            SizeProperty);
         AffectsMeasure<OrnamentRule>(TypeProperty, SizeProperty);
         ClipToBoundsProperty.OverrideDefaultValue<OrnamentRule>(false);
     }
