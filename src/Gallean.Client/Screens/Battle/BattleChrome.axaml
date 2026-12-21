@@ -141,6 +141,11 @@
   <Style Selector="Panel.battle-unit-face Ellipse.backdrop">
     <Setter Property="Fill" Value="{StaticResource BattleUnitPanelBackdropBrush}" />
   </Style>
+  <Style Selector="Ellipse.battle-unit-face-target">
+    <Setter Property="Width" Value="145.06" />
+    <Setter Property="Height" Value="145.06" />
+    <Setter Property="Fill" Value="Transparent" />
+  </Style>
   <Style Selector="Border.battle-unit-portrait">
     <Setter Property="CornerRadius" Value="72.53" />
     <Setter Property="ClipToBounds" Value="True" />

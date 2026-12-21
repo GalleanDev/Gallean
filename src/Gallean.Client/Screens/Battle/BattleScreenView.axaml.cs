@@ -48,6 +48,37 @@ internal sealed partial class BattleScreenView : UserControl
         BattlefieldUnitDetails.IsOpen = false;
     }
 
+    private void OnUnitFacePointerPressed(object? sender, PointerPressedEventArgs e)
+    {
+        if (sender is Control { DataContext: BattleUnitCardViewModel unit } control)
+        {
+            PointerPoint point = e.GetCurrentPoint(this);
+
+            if (point.Properties.IsRightButtonPressed)
+            {
+                ViewModel.ShowUnitDetails(unit.UnitId);
+                BattlefieldUnitDetails.IsOpen = true;
+                e.Pointer.Capture(control);
+                e.Handled = true;
+            }
+        }
+    }
+
+    private void OnUnitFacePointerReleased(object? sender, PointerReleasedEventArgs e)
+    {
+        if (e.InitialPressMouseButton == MouseButton.Right)
+        {
+            ViewModel.HideUnitDetails();
+            BattlefieldUnitDetails.IsOpen = false;
+        }
+    }
+
+    private void OnUnitFacePointerCaptureLost(object? sender, PointerCaptureLostEventArgs e)
+    {
+        ViewModel.HideUnitDetails();
+        BattlefieldUnitDetails.IsOpen = false;
+    }
+
     private void OnGridUnitPointerPressed(object? sender, PointerPressedEventArgs e)
     {
         if (sender is Control { DataContext: BattleGridUnitViewModel unit } control)

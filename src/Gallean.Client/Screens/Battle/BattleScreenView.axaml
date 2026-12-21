@@ -268,6 +268,13 @@
                           IsVisible="{Binding IsPlayerTurn}" />
           <Canvas Classes="cached">
             <local:OutlinedTextBlock Classes="battle-unit-name" Canvas.Left="33.22" Canvas.Top="49.24" Text="{Binding LeftUnit.Name}" />
+            <Ellipse Classes="battle-unit-face-target"
+                     Canvas.Left="33.22"
+                     Canvas.Top="49.24"
+                     DataContext="{Binding LeftUnit}"
+                     PointerPressed="OnUnitFacePointerPressed"
+                     PointerReleased="OnUnitFacePointerReleased"
+                     PointerCaptureLost="OnUnitFacePointerCaptureLost" />
             <ItemsControl Classes="status-badges status-large"
                           Canvas.Right="63.39"
                           Canvas.Bottom="112.15"
@@ -333,6 +340,13 @@
                           IsVisible="{Binding IsPlayerTurn}" />
           <Canvas Classes="cached">
             <local:OutlinedTextBlock Classes="battle-unit-name" Canvas.Right="33.22" Canvas.Top="49.24" Text="{Binding RightUnit.Name}" />
+            <Ellipse Classes="battle-unit-face-target"
+                     Canvas.Right="33.22"
+                     Canvas.Top="49.24"
+                     DataContext="{Binding RightUnit}"
+                     PointerPressed="OnUnitFacePointerPressed"
+                     PointerReleased="OnUnitFacePointerReleased"
+                     PointerCaptureLost="OnUnitFacePointerCaptureLost" />
             <ItemsControl Classes="status-badges status-large"
                           Canvas.Left="63.39"
                           Canvas.Bottom="112.15"
