@@ -1155,6 +1155,88 @@ internal static class Theme
         public static Color DisabledOverlayColor { get; } = Color.FromArgb(140, 10, 9, 10);
     }
 
+    public static class IronPlate
+    {
+        public static Color BorderTopColor { get; } = Color.FromRgb(104, 100, 92);
+        public static Color BorderMiddleColor { get; } = Color.FromRgb(52, 50, 46);
+        public static Color BorderBottomColor { get; } = Color.FromRgb(22, 21, 20);
+        public static Color FaceTopColor { get; } = Color.FromArgb(236, 22, 21, 20);
+        public static Color FaceMiddleColor { get; } = Color.FromArgb(236, 38, 37, 34);
+        public static Color FaceBottomColor { get; } = Color.FromArgb(236, 17, 16, 15);
+        public static Color HoverFaceTopColor { get; } = Color.FromArgb(236, 34, 33, 30);
+        public static Color HoverFaceMiddleColor { get; } = Color.FromArgb(236, 56, 54, 49);
+        public static Color HoverFaceBottomColor { get; } = Color.FromArgb(236, 27, 26, 24);
+    }
+
+    public static class IronComboBox
+    {
+        public static Color BorderTopColor { get; } = Color.FromRgb(104, 100, 92);
+        public static Color BorderMiddleColor { get; } = Color.FromRgb(52, 50, 46);
+        public static Color BorderBottomColor { get; } = Color.FromRgb(22, 21, 20);
+        public static Color OpenBorderColor { get; } = Color.FromRgb(150, 144, 130);
+        public static Color FaceTopColor { get; } = Color.FromRgb(15, 14, 13);
+        public static Color FaceMiddleColor { get; } = Color.FromRgb(23, 22, 20);
+        public static Color FaceBottomColor { get; } = Color.FromRgb(35, 33, 30);
+        public static Color HoverFaceTopColor { get; } = Color.FromRgb(25, 24, 22);
+        public static Color HoverFaceMiddleColor { get; } = Color.FromRgb(37, 35, 32);
+        public static Color HoverFaceBottomColor { get; } = Color.FromRgb(53, 50, 45);
+        public static Color PopupBackgroundColor { get; } = Color.FromArgb(246, 18, 17, 16);
+        public static Color PopupBorderColor { get; } = Color.FromRgb(66, 63, 58);
+        public static Color ItemHoverBackgroundColor { get; } = Color.FromRgb(34, 32, 29);
+        public static Color ItemHoverMarkerColor { get; } = Color.FromRgb(92, 88, 80);
+        public static Color ItemSelectedFaceTopColor { get; } = Color.FromRgb(50, 48, 43);
+        public static Color ItemSelectedFaceBottomColor { get; } = Color.FromRgb(32, 31, 28);
+    }
+
+    public static class IronPill
+    {
+        public static Color OutlineColor { get; } = Color.FromRgb(8, 7, 6);
+        public static Color BorderTopColor { get; } = Color.FromRgb(104, 100, 92);
+        public static Color BorderMiddleColor { get; } = Color.FromRgb(52, 50, 46);
+        public static Color BorderBottomColor { get; } = Color.FromRgb(22, 21, 20);
+        public static Color BevelColor { get; } = Color.FromRgb(112, 108, 98);
+        public static Color PriceDividerColor { get; } = Color.FromArgb(200, 112, 108, 98);
+        public static Color DisabledTextColor { get; } = Color.FromRgb(104, 99, 87);
+        public static Color GlowColor { get; } = Color.FromArgb(140, 255, 190, 92);
+        public static Color GlowHaloColor { get; } = Color.FromArgb(100, 255, 190, 92);
+        public static Color FaceTopColor { get; } = Color.FromRgb(52, 50, 46);
+        public static Color FaceMiddleColor { get; } = Color.FromRgb(42, 40, 37);
+        public static Color FaceBottomColor { get; } = Color.FromRgb(30, 29, 27);
+        public static Color HoverFaceTopColor { get; } = Color.FromRgb(66, 63, 57);
+        public static Color HoverFaceMiddleColor { get; } = Color.FromRgb(54, 51, 46);
+        public static Color HoverFaceBottomColor { get; } = Color.FromRgb(38, 36, 33);
+        public static Color DisabledFaceTopColor { get; } = Color.FromRgb(30, 29, 27);
+        public static Color DisabledFaceMiddleColor { get; } = Color.FromRgb(35, 34, 31);
+        public static Color DisabledFaceBottomColor { get; } = Color.FromRgb(25, 24, 22);
+        public static Color PrimaryFaceTopColor { get; } = Color.FromRgb(40, 56, 72);
+        public static Color PrimaryFaceMiddleColor { get; } = Color.FromRgb(32, 46, 60);
+        public static Color PrimaryFaceBottomColor { get; } = Color.FromRgb(22, 32, 42);
+        public static Color PrimaryHoverFaceTopColor { get; } = Color.FromRgb(50, 70, 90);
+        public static Color PrimaryHoverFaceMiddleColor { get; } = Color.FromRgb(41, 58, 75);
+        public static Color PrimaryHoverFaceBottomColor { get; } = Color.FromRgb(28, 40, 52);
+        public static Color PrimaryDisabledFaceTopColor { get; } = Color.FromRgb(30, 35, 40);
+        public static Color PrimaryDisabledFaceMiddleColor { get; } = Color.FromRgb(36, 41, 47);
+        public static Color PrimaryDisabledFaceBottomColor { get; } = Color.FromRgb(25, 29, 33);
+        public static Color DangerFaceTopColor { get; } = Color.FromRgb(72, 44, 41);
+        public static Color DangerFaceMiddleColor { get; } = Color.FromRgb(60, 36, 34);
+        public static Color DangerFaceBottomColor { get; } = Color.FromRgb(42, 25, 23);
+        public static Color DangerHoverFaceTopColor { get; } = Color.FromRgb(90, 55, 51);
+        public static Color DangerHoverFaceMiddleColor { get; } = Color.FromRgb(76, 46, 43);
+        public static Color DangerHoverFaceBottomColor { get; } = Color.FromRgb(54, 32, 30);
+        public static Color DangerDisabledFaceTopColor { get; } = Color.FromRgb(38, 31, 30);
+        public static Color DangerDisabledFaceMiddleColor { get; } = Color.FromRgb(45, 37, 36);
+        public static Color DangerDisabledFaceBottomColor { get; } = Color.FromRgb(31, 26, 25);
+        public static Color SuccessFaceTopColor { get; } = Color.FromRgb(48, 62, 50);
+        public static Color SuccessFaceMiddleColor { get; } = Color.FromRgb(40, 52, 42);
+        public static Color SuccessFaceBottomColor { get; } = Color.FromRgb(28, 37, 30);
+        public static Color SuccessHoverFaceTopColor { get; } = Color.FromRgb(60, 78, 63);
+        public static Color SuccessHoverFaceMiddleColor { get; } = Color.FromRgb(50, 65, 52);
+        public static Color SuccessHoverFaceBottomColor { get; } = Color.FromRgb(35, 46, 37);
+        public static Color SuccessDisabledFaceTopColor { get; } = Color.FromRgb(31, 35, 32);
+        public static Color SuccessDisabledFaceMiddleColor { get; } = Color.FromRgb(37, 42, 38);
+        public static Color SuccessDisabledFaceBottomColor { get; } = Color.FromRgb(26, 29, 27);
+    }
+
     public static class Minimap
     {
         public static Color ViewportColor { get; } = Color.FromRgb(243, 217, 147);

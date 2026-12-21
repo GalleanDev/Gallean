@@ -8,8 +8,6 @@
           <local:PlateChrome x:Name="PlateChrome"
                              Classes="pill"
                              TrailingSectionWidth="{Binding #PriceSection.Bounds.Width}"
-                             TrailingSectionOverlay="{StaticResource PlatePriceOverlayBrush}"
-                             TrailingSectionDivider="{StaticResource PlatePriceDividerBrush}"
                              TextureSeed="{TemplateBinding (local:PlateChrome.TextureSeed)}" />
           <Grid ColumnDefinitions="*,Auto">
             <ContentPresenter x:Name="PlateContent"
@@ -29,6 +27,13 @@
         </Panel>
       </ControlTemplate>
     </Setter>
+  </Style>
+  <Style Selector="Button.pill:has-price /template/ local|PlateChrome#PlateChrome">
+    <Setter Property="TrailingSectionOverlay" Value="{StaticResource PlatePriceOverlayBrush}" />
+    <Setter Property="TrailingSectionDivider" Value="{StaticResource PlatePriceDividerBrush}" />
+  </Style>
+  <Style Selector="Button.pill.iron:has-price /template/ local|PlateChrome#PlateChrome">
+    <Setter Property="TrailingSectionDivider" Value="{StaticResource IronPillPriceDividerBrush}" />
   </Style>
   <Style Selector="Button.pill:has-price:long-price">
     <Setter Property="Height" Value="NaN" />

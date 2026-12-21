@@ -1479,6 +1479,118 @@
   <SolidColorBrush x:Key="IronSocketBackdropBrush" Color="{x:Static local:Theme+IronSocket.BackdropColor}" />
   <SolidColorBrush x:Key="IronSocketDisabledOverlayBrush" Color="{x:Static local:Theme+IronSocket.DisabledOverlayColor}" />
   <ImageBrush x:Key="IronSocketColumnBrush" Source="avares://Gallean.Client/Theme/Assets/IronSocketColumn.webp" Stretch="Fill" TileMode="Tile" DestinationRect="0,0,70,61.6" />
+  <LinearGradientBrush x:Key="IronPlateBorderGradientBrush" StartPoint="50%,0%" EndPoint="50%,100%">
+    <GradientStop Offset="0" Color="{x:Static local:Theme+IronPlate.BorderTopColor}" />
+    <GradientStop Offset="0.5" Color="{x:Static local:Theme+IronPlate.BorderMiddleColor}" />
+    <GradientStop Offset="1" Color="{x:Static local:Theme+IronPlate.BorderBottomColor}" />
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="IronPlateFaceGradientBrush" StartPoint="50%,0%" EndPoint="50%,100%">
+    <GradientStop Offset="0" Color="{x:Static local:Theme+IronPlate.FaceTopColor}" />
+    <GradientStop Offset="0.5" Color="{x:Static local:Theme+IronPlate.FaceMiddleColor}" />
+    <GradientStop Offset="1" Color="{x:Static local:Theme+IronPlate.FaceBottomColor}" />
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="IronPlateHoverFaceGradientBrush" StartPoint="50%,0%" EndPoint="50%,100%">
+    <GradientStop Offset="0" Color="{x:Static local:Theme+IronPlate.HoverFaceTopColor}" />
+    <GradientStop Offset="0.5" Color="{x:Static local:Theme+IronPlate.HoverFaceMiddleColor}" />
+    <GradientStop Offset="1" Color="{x:Static local:Theme+IronPlate.HoverFaceBottomColor}" />
+  </LinearGradientBrush>
+  <SolidColorBrush x:Key="IronComboBoxOpenBorderBrush" Color="{x:Static local:Theme+IronComboBox.OpenBorderColor}" />
+  <SolidColorBrush x:Key="IronComboBoxPopupBackgroundBrush" Color="{x:Static local:Theme+IronComboBox.PopupBackgroundColor}" />
+  <SolidColorBrush x:Key="IronComboBoxPopupBorderBrush" Color="{x:Static local:Theme+IronComboBox.PopupBorderColor}" />
+  <SolidColorBrush x:Key="IronComboBoxItemHoverBackgroundBrush" Color="{x:Static local:Theme+IronComboBox.ItemHoverBackgroundColor}" />
+  <SolidColorBrush x:Key="IronComboBoxItemHoverMarkerBrush" Color="{x:Static local:Theme+IronComboBox.ItemHoverMarkerColor}" />
+  <LinearGradientBrush x:Key="IronComboBoxBorderGradientBrush" StartPoint="50%,0%" EndPoint="50%,100%">
+    <GradientStop Offset="0" Color="{x:Static local:Theme+IronComboBox.BorderTopColor}" />
+    <GradientStop Offset="0.5" Color="{x:Static local:Theme+IronComboBox.BorderMiddleColor}" />
+    <GradientStop Offset="1" Color="{x:Static local:Theme+IronComboBox.BorderBottomColor}" />
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="IronComboBoxFaceGradientBrush" StartPoint="50%,0%" EndPoint="50%,100%">
+    <GradientStop Offset="0" Color="{x:Static local:Theme+IronComboBox.FaceTopColor}" />
+    <GradientStop Offset="0.45" Color="{x:Static local:Theme+IronComboBox.FaceMiddleColor}" />
+    <GradientStop Offset="0.85" Color="{x:Static local:Theme+IronComboBox.FaceBottomColor}" />
+    <GradientStop Offset="1" Color="{x:Static local:Theme+IronComboBox.FaceMiddleColor}" />
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="IronComboBoxHoverFaceGradientBrush" StartPoint="50%,0%" EndPoint="50%,100%">
+    <GradientStop Offset="0" Color="{x:Static local:Theme+IronComboBox.HoverFaceTopColor}" />
+    <GradientStop Offset="0.45" Color="{x:Static local:Theme+IronComboBox.HoverFaceMiddleColor}" />
+    <GradientStop Offset="0.85" Color="{x:Static local:Theme+IronComboBox.HoverFaceBottomColor}" />
+    <GradientStop Offset="1" Color="{x:Static local:Theme+IronComboBox.HoverFaceMiddleColor}" />
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="IronComboBoxItemSelectedFaceGradientBrush" StartPoint="50%,0%" EndPoint="50%,100%">
+    <GradientStop Offset="0" Color="{x:Static local:Theme+IronComboBox.ItemSelectedFaceTopColor}" />
+    <GradientStop Offset="1" Color="{x:Static local:Theme+IronComboBox.ItemSelectedFaceBottomColor}" />
+  </LinearGradientBrush>
+  <SolidColorBrush x:Key="IronPillOutlineBrush" Color="{x:Static local:Theme+IronPill.OutlineColor}" />
+  <SolidColorBrush x:Key="IronPillBevelBrush" Color="{x:Static local:Theme+IronPill.BevelColor}" />
+  <SolidColorBrush x:Key="IronPillPriceDividerBrush" Color="{x:Static local:Theme+IronPill.PriceDividerColor}" />
+  <SolidColorBrush x:Key="IronPillDisabledTextBrush" Color="{x:Static local:Theme+IronPill.DisabledTextColor}" />
+  <SolidColorBrush x:Key="IronPillGlowBrush" Color="{x:Static local:Theme+IronPill.GlowColor}" />
+  <SolidColorBrush x:Key="IronPillGlowHaloBrush" Color="{x:Static local:Theme+IronPill.GlowHaloColor}" />
+  <LinearGradientBrush x:Key="IronPillBorderGradientBrush" StartPoint="50%,0%" EndPoint="50%,100%">
+    <GradientStop Offset="0" Color="{x:Static local:Theme+IronPill.BorderTopColor}" />
+    <GradientStop Offset="0.5" Color="{x:Static local:Theme+IronPill.BorderMiddleColor}" />
+    <GradientStop Offset="1" Color="{x:Static local:Theme+IronPill.BorderBottomColor}" />
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="IronPillFaceGradientBrush" StartPoint="50%,0%" EndPoint="50%,100%">
+    <GradientStop Offset="0" Color="{x:Static local:Theme+IronPill.FaceTopColor}" />
+    <GradientStop Offset="0.5" Color="{x:Static local:Theme+IronPill.FaceMiddleColor}" />
+    <GradientStop Offset="1" Color="{x:Static local:Theme+IronPill.FaceBottomColor}" />
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="IronPillHoverFaceGradientBrush" StartPoint="50%,0%" EndPoint="50%,100%">
+    <GradientStop Offset="0" Color="{x:Static local:Theme+IronPill.HoverFaceTopColor}" />
+    <GradientStop Offset="0.5" Color="{x:Static local:Theme+IronPill.HoverFaceMiddleColor}" />
+    <GradientStop Offset="1" Color="{x:Static local:Theme+IronPill.HoverFaceBottomColor}" />
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="IronPillDisabledFaceGradientBrush" StartPoint="50%,0%" EndPoint="50%,100%">
+    <GradientStop Offset="0" Color="{x:Static local:Theme+IronPill.DisabledFaceTopColor}" />
+    <GradientStop Offset="0.5" Color="{x:Static local:Theme+IronPill.DisabledFaceMiddleColor}" />
+    <GradientStop Offset="1" Color="{x:Static local:Theme+IronPill.DisabledFaceBottomColor}" />
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="IronPillPrimaryFaceGradientBrush" StartPoint="50%,0%" EndPoint="50%,100%">
+    <GradientStop Offset="0" Color="{x:Static local:Theme+IronPill.PrimaryFaceTopColor}" />
+    <GradientStop Offset="0.5" Color="{x:Static local:Theme+IronPill.PrimaryFaceMiddleColor}" />
+    <GradientStop Offset="1" Color="{x:Static local:Theme+IronPill.PrimaryFaceBottomColor}" />
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="IronPillPrimaryHoverFaceGradientBrush" StartPoint="50%,0%" EndPoint="50%,100%">
+    <GradientStop Offset="0" Color="{x:Static local:Theme+IronPill.PrimaryHoverFaceTopColor}" />
+    <GradientStop Offset="0.5" Color="{x:Static local:Theme+IronPill.PrimaryHoverFaceMiddleColor}" />
+    <GradientStop Offset="1" Color="{x:Static local:Theme+IronPill.PrimaryHoverFaceBottomColor}" />
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="IronPillPrimaryDisabledFaceGradientBrush" StartPoint="50%,0%" EndPoint="50%,100%">
+    <GradientStop Offset="0" Color="{x:Static local:Theme+IronPill.PrimaryDisabledFaceTopColor}" />
+    <GradientStop Offset="0.5" Color="{x:Static local:Theme+IronPill.PrimaryDisabledFaceMiddleColor}" />
+    <GradientStop Offset="1" Color="{x:Static local:Theme+IronPill.PrimaryDisabledFaceBottomColor}" />
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="IronPillDangerFaceGradientBrush" StartPoint="50%,0%" EndPoint="50%,100%">
+    <GradientStop Offset="0" Color="{x:Static local:Theme+IronPill.DangerFaceTopColor}" />
+    <GradientStop Offset="0.5" Color="{x:Static local:Theme+IronPill.DangerFaceMiddleColor}" />
+    <GradientStop Offset="1" Color="{x:Static local:Theme+IronPill.DangerFaceBottomColor}" />
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="IronPillDangerHoverFaceGradientBrush" StartPoint="50%,0%" EndPoint="50%,100%">
+    <GradientStop Offset="0" Color="{x:Static local:Theme+IronPill.DangerHoverFaceTopColor}" />
+    <GradientStop Offset="0.5" Color="{x:Static local:Theme+IronPill.DangerHoverFaceMiddleColor}" />
+    <GradientStop Offset="1" Color="{x:Static local:Theme+IronPill.DangerHoverFaceBottomColor}" />
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="IronPillDangerDisabledFaceGradientBrush" StartPoint="50%,0%" EndPoint="50%,100%">
+    <GradientStop Offset="0" Color="{x:Static local:Theme+IronPill.DangerDisabledFaceTopColor}" />
+    <GradientStop Offset="0.5" Color="{x:Static local:Theme+IronPill.DangerDisabledFaceMiddleColor}" />
+    <GradientStop Offset="1" Color="{x:Static local:Theme+IronPill.DangerDisabledFaceBottomColor}" />
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="IronPillSuccessFaceGradientBrush" StartPoint="50%,0%" EndPoint="50%,100%">
+    <GradientStop Offset="0" Color="{x:Static local:Theme+IronPill.SuccessFaceTopColor}" />
+    <GradientStop Offset="0.5" Color="{x:Static local:Theme+IronPill.SuccessFaceMiddleColor}" />
+    <GradientStop Offset="1" Color="{x:Static local:Theme+IronPill.SuccessFaceBottomColor}" />
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="IronPillSuccessHoverFaceGradientBrush" StartPoint="50%,0%" EndPoint="50%,100%">
+    <GradientStop Offset="0" Color="{x:Static local:Theme+IronPill.SuccessHoverFaceTopColor}" />
+    <GradientStop Offset="0.5" Color="{x:Static local:Theme+IronPill.SuccessHoverFaceMiddleColor}" />
+    <GradientStop Offset="1" Color="{x:Static local:Theme+IronPill.SuccessHoverFaceBottomColor}" />
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="IronPillSuccessDisabledFaceGradientBrush" StartPoint="50%,0%" EndPoint="50%,100%">
+    <GradientStop Offset="0" Color="{x:Static local:Theme+IronPill.SuccessDisabledFaceTopColor}" />
+    <GradientStop Offset="0.5" Color="{x:Static local:Theme+IronPill.SuccessDisabledFaceMiddleColor}" />
+    <GradientStop Offset="1" Color="{x:Static local:Theme+IronPill.SuccessDisabledFaceBottomColor}" />
+  </LinearGradientBrush>
   <ImageBrush x:Key="IronPanelBrush" Source="avares://Gallean.Client/Theme/Assets/IronPanel.webp" Stretch="Fill" TileMode="Tile" DestinationRect="0,0,65.52,106.97" />
 
   <SolidColorBrush x:Key="WorldEndTurnTextBrush" Color="{x:Static local:Theme+World+EndTurn.TextColor}" />

@@ -23,7 +23,7 @@
       <Setter Property="Template">
         <ControlTemplate>
           <Grid ColumnDefinitions="Auto,*,Auto">
-            <Button x:Name="PART_PreviousButton" Grid.Column="0" Classes="icon-button page-arrow">
+            <Button x:Name="PART_PreviousButton" Grid.Column="0" Classes="icon-button iron page-arrow">
               <local:IconVisual Moniker="ChevronLeft" />
             </Button>
             <ItemsPresenter x:Name="PART_ItemsPresenter"
@@ -31,7 +31,7 @@
                             HorizontalAlignment="Center"
                             VerticalAlignment="Center"
                             ItemsPanel="{TemplateBinding ItemsPanel}" />
-            <Button x:Name="PART_NextButton" Grid.Column="2" Classes="icon-button page-arrow">
+            <Button x:Name="PART_NextButton" Grid.Column="2" Classes="icon-button iron page-arrow">
               <local:IconVisual Moniker="ChevronRight" />
             </Button>
           </Grid>
@@ -101,7 +101,7 @@
                 <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Height="34">
                   <local:OutlinedTextBlock Grid.Column="0" Text="{local:Text 'Party inventory'}" Classes="panel-title" />
                   <Button Grid.Column="1"
-                          Classes="icon-button transfer-all"
+                          Classes="icon-button iron transfer-all"
                           Command="{Binding $parent[local:ExchangeTabView].((local:ExchangeTabViewModel)DataContext).TransferAllCommand}"
                           CommandParameter="{x:Static local:InventoryTransferDirection.ToOther}"
                           ToolTip.Tip="{local:Text 'Transfer all items'}">
@@ -120,7 +120,7 @@
               <Grid RowDefinitions="Auto,*" Margin="6,2" x:DataType="local:InventoryViewModel">
                 <Grid Grid.Row="0" ColumnDefinitions="Auto,*" Height="34">
                   <Button Grid.Column="0"
-                          Classes="icon-button transfer-all"
+                          Classes="icon-button iron transfer-all"
                           Command="{Binding $parent[local:ExchangeTabView].((local:ExchangeTabViewModel)DataContext).TransferAllCommand}"
                           CommandParameter="{x:Static local:InventoryTransferDirection.FromOther}"
                           ToolTip.Tip="{local:Text 'Transfer all items'}">

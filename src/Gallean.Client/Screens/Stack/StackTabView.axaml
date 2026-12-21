@@ -34,7 +34,7 @@
   <UserControl.Resources>
     <DataTemplate x:Key="EquipmentSlotTemplate" x:DataType="local:LeaderEquipmentSlotViewModel">
       <StackPanel Classes="equipment-cell">
-        <Button Classes="socket equipment-slot" Classes.highlighted="{Binding IsHighlighted}">
+        <Button Classes="socket iron equipment-slot" Classes.highlighted="{Binding IsHighlighted}">
           <Panel>
             <local:SpriteVisual SpriteKey="{Binding SpriteKey}" Stretch="Uniform" IsVisible="{Binding ItemId, Converter={x:Static ObjectConverters.IsNotNull}}" />
             <local:IconVisual Moniker="{Binding Icon}" IsVisible="{Binding ItemId, Converter={x:Static ObjectConverters.IsNull}}" />
@@ -68,7 +68,7 @@
     <Style Selector="Button.equipment-slot local|IconVisual">
       <Setter Property="Width" Value="36" />
       <Setter Property="Height" Value="36" />
-      <Setter Property="Opacity" Value="0.4" />
+      <Setter Property="Opacity" Value="0.5" />
       <Setter Property="Foreground" Value="{StaticResource SecondaryTextBrush}" />
     </Style>
 
@@ -96,10 +96,10 @@
                             VerticalAlignment="Top"
                             ItemsPanel="{TemplateBinding ItemsPanel}" />
             <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Center" Spacing="16" Margin="0,8,0,4">
-              <Button x:Name="PART_PreviousButton" Classes="icon-button page-arrow">
+              <Button x:Name="PART_PreviousButton" Classes="icon-button iron page-arrow">
                 <local:IconVisual Moniker="ChevronLeft" />
               </Button>
-              <Button x:Name="PART_NextButton" Classes="icon-button page-arrow">
+              <Button x:Name="PART_NextButton" Classes="icon-button iron page-arrow">
                 <local:IconVisual Moniker="ChevronRight" />
               </Button>
             </StackPanel>
@@ -321,7 +321,7 @@
               <local:OutlinedTextBlock Grid.Row="0" Grid.Column="0" Text="{local:Text 'Party inventory'}" Classes="panel-title" Height="40" />
               <Grid Grid.Row="0" Grid.Column="1" Classes="inventory-filter-box" RowDefinitions="Auto,0">
                 <ComboBox Grid.Row="0"
-                          Classes="inventory-filter"
+                          Classes="inventory-filter iron"
                           ItemsSource="{Binding Filters}"
                           SelectedItem="{Binding SelectedFilter}"
                           ItemTemplate="{StaticResource InventoryFilterTemplate}"
@@ -356,7 +356,7 @@
             <Grid RowDefinitions="Auto,Auto" ColumnDefinitions="*,Auto" Margin="6,2" x:DataType="local:InventoryViewModel">
               <local:OutlinedTextBlock Grid.Row="0" Grid.Column="0" Text="{local:Text 'Items to drop'}" Classes="panel-title" Height="40" />
               <local:HotkeyHint Grid.Row="0" Grid.Column="1" Text="{local:Text 'D'}">
-                <Button Classes="pill drop-bag"
+                <Button Classes="pill iron drop-bag"
                         Command="{Binding $parent[local:StackTabView].((local:StackTabViewModel)DataContext).DropBagCommand}">
                   <local:HotkeyLabel Text="{local:Text 'Drop'}" Hotkey="D" />
                 </Button>

@@ -538,6 +538,50 @@
     <Setter Property="Foreground" Value="{StaticResource PlateDisabledTextBrush}" />
   </Style>
 
+  <Style Selector="ComboBox.iron /template/ Border#Field">
+    <Setter Property="Background" Value="{StaticResource IronComboBoxFaceGradientBrush}" />
+    <Setter Property="BorderBrush" Value="{StaticResource IronComboBoxBorderGradientBrush}" />
+  </Style>
+  <Style Selector="ComboBox.iron /template/ Border#DropDownRing">
+    <Setter Property="BorderBrush" Value="{StaticResource IronComboBoxBorderGradientBrush}" />
+  </Style>
+  <Style Selector="ComboBox.iron /template/ local|IconVisual#DropDownGlyph">
+    <Setter Property="Foreground" Value="{StaticResource IronSocketIconBrush}" />
+  </Style>
+  <Style Selector="ComboBox.iron /template/ Border#PopupBorder">
+    <Setter Property="Background" Value="{StaticResource IronComboBoxPopupBackgroundBrush}" />
+    <Setter Property="BorderBrush" Value="{StaticResource IronComboBoxPopupBorderBrush}" />
+  </Style>
+  <Style Selector="ComboBox.iron:pointerover">
+    <Setter Property="Foreground" Value="{StaticResource IronSocketHighlightedIconBrush}" />
+  </Style>
+  <Style Selector="ComboBox.iron:pointerover /template/ Border#Field, ComboBox.iron:dropdownopen /template/ Border#Field">
+    <Setter Property="Background" Value="{StaticResource IronComboBoxHoverFaceGradientBrush}" />
+  </Style>
+  <Style Selector="ComboBox.iron:pointerover /template/ local|IconVisual#DropDownGlyph">
+    <Setter Property="Foreground" Value="{StaticResource IronSocketHighlightedIconBrush}" />
+  </Style>
+  <Style Selector="ComboBox.iron:dropdownopen /template/ Border#DropDownRing">
+    <Setter Property="BorderBrush" Value="{StaticResource IronComboBoxOpenBorderBrush}" />
+  </Style>
+  <Style Selector="ComboBox.iron:disabled /template/ local|IconVisual#DropDownGlyph">
+    <Setter Property="Foreground" Value="{StaticResource FieldDisabledTextBrush}" />
+  </Style>
+  <Style Selector="ComboBox.iron ComboBoxItem:pointerover /template/ Border#Row">
+    <Setter Property="Background" Value="{StaticResource IronComboBoxItemHoverBackgroundBrush}" />
+    <Setter Property="BorderBrush" Value="{StaticResource IronComboBoxItemHoverMarkerBrush}" />
+  </Style>
+  <Style Selector="ComboBox.iron ComboBoxItem:selected /template/ Border#Row">
+    <Setter Property="Background" Value="{StaticResource IronComboBoxItemSelectedFaceGradientBrush}" />
+    <Setter Property="BorderBrush" Value="{StaticResource IronSocketIconBrush}" />
+  </Style>
+  <Style Selector="ComboBox.iron ComboBoxItem:selected /template/ ContentPresenter#ItemContent">
+    <Setter Property="Foreground" Value="{StaticResource IronSocketIconBrush}" />
+  </Style>
+  <Style Selector="ComboBox.iron ComboBoxItem:selected:pointerover /template/ ContentPresenter#ItemContent, ComboBox.iron ComboBoxItem:selected:pressed /template/ ContentPresenter#ItemContent">
+    <Setter Property="Foreground" Value="{StaticResource IronSocketHighlightedIconBrush}" />
+  </Style>
+
   <Style Selector="ScrollViewer">
     <Setter Property="AllowAutoHide" Value="False" />
   </Style>
@@ -783,6 +827,21 @@
     <Setter Property="Opacity" Value="0.4" />
   </Style>
 
+  <Style Selector="Button.icon-button.iron /template/ local|PlateChrome#PlateChrome">
+    <Setter Property="Stroke" Value="{StaticResource IronPlateBorderGradientBrush}" />
+    <Setter Property="Fill" Value="{StaticResource IronPlateFaceGradientBrush}" />
+    <Setter Property="Texture" Value="{StaticResource IronTextureBrush}" />
+  </Style>
+  <Style Selector="Button.icon-button.iron:pointerover /template/ local|PlateChrome#PlateChrome">
+    <Setter Property="Fill" Value="{StaticResource IronPlateHoverFaceGradientBrush}" />
+  </Style>
+  <Style Selector="Button.icon-button.iron local|IconVisual">
+    <Setter Property="Foreground" Value="{StaticResource IronSocketIconBrush}" />
+  </Style>
+  <Style Selector="Button.icon-button.iron:pointerover local|IconVisual">
+    <Setter Property="Foreground" Value="{StaticResource IronSocketHighlightedIconBrush}" />
+  </Style>
+
   <Style Selector="Border.pager">
     <Setter Property="Height" Value="26" />
     <Setter Property="Margin" Value="12,0" />
@@ -849,6 +908,20 @@
     <Setter Property="Opacity" Value="0.45" />
     <Setter Property="Glow" Value="{x:Null}" />
     <Setter Property="GlowHalo" Value="{x:Null}" />
+  </Style>
+  <Style Selector="Button.socket.iron /template/ local|PlateChrome#PlateChrome">
+    <Setter Property="Stroke" Value="{StaticResource IronPlateBorderGradientBrush}" />
+    <Setter Property="Fill" Value="{StaticResource IronPlateFaceGradientBrush}" />
+    <Setter Property="Texture" Value="{StaticResource IronTextureBrush}" />
+  </Style>
+  <Style Selector="Button.socket.iron:pointerover /template/ local|PlateChrome#PlateChrome">
+    <Setter Property="Fill" Value="{StaticResource IronPlateHoverFaceGradientBrush}" />
+  </Style>
+  <Style Selector="Button.socket.iron.selected /template/ local|PlateChrome#PlateChrome">
+    <Setter Property="Fill" Value="{StaticResource IronPillPrimaryFaceGradientBrush}" />
+  </Style>
+  <Style Selector="Button.socket.iron.selected:pointerover /template/ local|PlateChrome#PlateChrome">
+    <Setter Property="Fill" Value="{StaticResource IronPillPrimaryHoverFaceGradientBrush}" />
   </Style>
 
   <Style Selector="Button.iron-socket">
@@ -1243,6 +1316,62 @@
   </Style>
   <Style Selector="Button.pill.success:disabled /template/ local|PlateChrome#PlateChrome">
     <Setter Property="Fill" Value="{StaticResource PillSuccessDisabledFaceGradientBrush}" />
+  </Style>
+  <Style Selector="Button.pill.iron">
+    <Setter Property="Foreground" Value="{StaticResource IronSocketIconBrush}" />
+  </Style>
+  <Style Selector="Button.pill.iron /template/ local|PlateChrome#PlateChrome">
+    <Setter Property="Fill" Value="{StaticResource IronPillFaceGradientBrush}" />
+    <Setter Property="Stroke" Value="{StaticResource IronPillBorderGradientBrush}" />
+    <Setter Property="Bevel" Value="{StaticResource IronPillBevelBrush}" />
+    <Setter Property="Outline" Value="{StaticResource IronPillOutlineBrush}" />
+  </Style>
+  <Style Selector="Button.pill.iron:pointerover, Button.pill.iron.selected">
+    <Setter Property="Foreground" Value="{StaticResource IronSocketHighlightedIconBrush}" />
+  </Style>
+  <Style Selector="Button.pill.iron:pointerover /template/ local|PlateChrome#PlateChrome">
+    <Setter Property="Fill" Value="{StaticResource IronPillHoverFaceGradientBrush}" />
+  </Style>
+  <Style Selector="Button.pill.iron.primary /template/ local|PlateChrome#PlateChrome">
+    <Setter Property="Fill" Value="{StaticResource IronPillPrimaryFaceGradientBrush}" />
+  </Style>
+  <Style Selector="Button.pill.iron.primary:pointerover /template/ local|PlateChrome#PlateChrome">
+    <Setter Property="Fill" Value="{StaticResource IronPillPrimaryHoverFaceGradientBrush}" />
+  </Style>
+  <Style Selector="Button.pill.iron.danger /template/ local|PlateChrome#PlateChrome">
+    <Setter Property="Fill" Value="{StaticResource IronPillDangerFaceGradientBrush}" />
+  </Style>
+  <Style Selector="Button.pill.iron.danger:pointerover /template/ local|PlateChrome#PlateChrome">
+    <Setter Property="Fill" Value="{StaticResource IronPillDangerHoverFaceGradientBrush}" />
+  </Style>
+  <Style Selector="Button.pill.iron.success /template/ local|PlateChrome#PlateChrome">
+    <Setter Property="Fill" Value="{StaticResource IronPillSuccessFaceGradientBrush}" />
+  </Style>
+  <Style Selector="Button.pill.iron.success:pointerover /template/ local|PlateChrome#PlateChrome">
+    <Setter Property="Fill" Value="{StaticResource IronPillSuccessHoverFaceGradientBrush}" />
+  </Style>
+  <Style Selector="Button.pill.iron.selected /template/ local|PlateChrome#PlateChrome">
+    <Setter Property="Fill" Value="{StaticResource IronPillPrimaryFaceGradientBrush}" />
+    <Setter Property="Glow" Value="{StaticResource IronPillGlowBrush}" />
+    <Setter Property="GlowHalo" Value="{StaticResource IronPillGlowHaloBrush}" />
+  </Style>
+  <Style Selector="Button.pill.iron.selected:pointerover /template/ local|PlateChrome#PlateChrome">
+    <Setter Property="Fill" Value="{StaticResource IronPillPrimaryHoverFaceGradientBrush}" />
+  </Style>
+  <Style Selector="Button.pill.iron:disabled">
+    <Setter Property="Foreground" Value="{StaticResource IronPillDisabledTextBrush}" />
+  </Style>
+  <Style Selector="Button.pill.iron:disabled /template/ local|PlateChrome#PlateChrome">
+    <Setter Property="Fill" Value="{StaticResource IronPillDisabledFaceGradientBrush}" />
+  </Style>
+  <Style Selector="Button.pill.iron.primary:disabled /template/ local|PlateChrome#PlateChrome">
+    <Setter Property="Fill" Value="{StaticResource IronPillPrimaryDisabledFaceGradientBrush}" />
+  </Style>
+  <Style Selector="Button.pill.iron.danger:disabled /template/ local|PlateChrome#PlateChrome">
+    <Setter Property="Fill" Value="{StaticResource IronPillDangerDisabledFaceGradientBrush}" />
+  </Style>
+  <Style Selector="Button.pill.iron.success:disabled /template/ local|PlateChrome#PlateChrome">
+    <Setter Property="Fill" Value="{StaticResource IronPillSuccessDisabledFaceGradientBrush}" />
   </Style>
   <Style Selector="StackPanel.pill-group">
     <Setter Property="Spacing" Value="5" />
