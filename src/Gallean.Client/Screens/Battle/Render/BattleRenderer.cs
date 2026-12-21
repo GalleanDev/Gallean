@@ -1220,7 +1220,7 @@ internal sealed partial class BattleRenderer
         }
         else if (body.Presence == Presence.Dead)
         {
-            DrawDeadBody(canvas, content, state, assets, frame.Unit, body.Opacity, hazes, loopTime);
+            DrawDeadBody(canvas, content, state, assets, frame.Unit, body.Opacity, ground, hazes, loopTime);
         }
     }
 
@@ -1280,6 +1280,7 @@ internal sealed partial class BattleRenderer
         IAssetProvider assets,
         Unit unit,
         double opacity,
+        SKShader ground,
         IReadOnlyList<SKShader?> hazes,
         TimeSpan loopTime)
     {
@@ -1294,8 +1295,13 @@ internal sealed partial class BattleRenderer
         if (normal is not null)
         {
             Point foot = BattleRenderLayout.GetFootPoint(unit.Footprint);
+            Point stand = BattleRenderLayout.GetStandPoint(unit.Footprint);
+            Rect marker = BattleRenderLayout.GetMarkerBounds(state.MarkerConfiguration, unit.Footprint);
 
-            using SKShader cover = MakeFluidCover(content, state, assets, sprite.Image, bounds, foot, hazes, loopTime);
+            using SKShader source = MakeUnitImageShader(sprite.Image, bounds.ToSKRect());
+            using SKShader groundCover = BuildGroundCoverShader(content, ground, source, stand, marker.Height / 2.0);
+            using SKShader fluidCover = MakeFluidCover(content, state, assets, sprite.Image, bounds, foot, hazes, loopTime);
+            using SKShader cover = SKShader.CreateBlend(SKBlendMode.SrcOver, groundCover, fluidCover);
 
             DrawUnitImage(canvas, content, default, sprite.Image, normal, sprite.ColorTable, bounds, opacity, highlight: null, TimeSpan.Zero, cover);
         }
