@@ -974,7 +974,7 @@ internal sealed partial class WorldScreenViewModel :
     [RelayCommand(CanExecute = nameof(CanOpenStack))]
     private void OpenStack()
     {
-        WorldStack? stack = ResolveSelectedStack();
+        WorldStack? stack = ResolveStackToOpen();
 
         if (stack is not null)
         {
@@ -990,7 +990,19 @@ internal sealed partial class WorldScreenViewModel :
             return false;
         }
 
-        return ResolveSelectedStack() is not null;
+        return ResolveStackToOpen() is not null;
+    }
+
+    private WorldStack? ResolveStackToOpen()
+    {
+        if (Game.TopScreen is ManagementScreenViewModel { Tab: CityTabViewModel city })
+        {
+            return city.ResolveVisitingStack();
+        }
+        else
+        {
+            return ResolveSelectedStack();
+        }
     }
 
     public void SelectAction(WorldCursorAction action)
@@ -1109,6 +1121,7 @@ internal sealed partial class WorldScreenViewModel :
         {
             OnPropertyChanged(nameof(IsActive));
             FastForwardCommand.NotifyCanExecuteChanged();
+            OpenStackCommand.NotifyCanExecuteChanged();
             RefreshRenderRequest();
 
             AbstractScreenViewModel? activeScreen = eventActionPlayer.ActiveScreen;

@@ -1087,6 +1087,18 @@ internal sealed partial class CityTabViewModel
         }
     }
 
+    public WorldStack? ResolveVisitingStack()
+    {
+        WorldFortification? resolved = ResolveFortification();
+
+        if (resolved is null)
+        {
+            return null;
+        }
+
+        return ResolveVisitingStack(resolved);
+    }
+
     private WorldStack? ResolveVisitingStack(WorldFortification fortification)
     {
         WorldPlan plan = WorldPlan.For(WorldState);
