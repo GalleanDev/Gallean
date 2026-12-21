@@ -22,6 +22,28 @@ internal sealed partial class BattleItemVisual : Control, ICustomHitTest
     [GeneratedStyledProperty]
     public partial AssetSpriteKey? SpriteKey { get; set; }
 
+    public Rect ContentDestination
+    {
+        get
+        {
+            if (sprite is not null && Bounds is { Width: > 0, Height: > 0 })
+            {
+                Rect destination = GetDestination(sprite);
+                Vector scale = new(destination.Width / sprite.Metadata.Width, destination.Height / sprite.Metadata.Height);
+
+                return new Rect(
+                    destination.X + (contentBounds.X * scale.X),
+                    destination.Y + (contentBounds.Y * scale.Y),
+                    contentBounds.Width * scale.X,
+                    contentBounds.Height * scale.Y);
+            }
+            else
+            {
+                return default;
+            }
+        }
+    }
+
     protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs e)
     {
         base.OnPropertyChanged(e);
@@ -50,22 +72,9 @@ internal sealed partial class BattleItemVisual : Control, ICustomHitTest
 
     public bool HitTest(Point point)
     {
-        if (sprite is not null && Bounds is { Width: > 0, Height: > 0 })
-        {
-            Rect destination = GetDestination(sprite);
-            Vector scale = new(destination.Width / sprite.Metadata.Width, destination.Height / sprite.Metadata.Height);
-            Rect content = new(
-                destination.X + (contentBounds.X * scale.X),
-                destination.Y + (contentBounds.Y * scale.Y),
-                contentBounds.Width * scale.X,
-                contentBounds.Height * scale.Y);
+        Rect content = ContentDestination;
 
-            return content.Contains(point);
-        }
-        else
-        {
-            return false;
-        }
+        return content.ContainsExclusive(point);
     }
 
     public override void Render(DrawingContext context)

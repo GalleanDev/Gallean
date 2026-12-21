@@ -177,7 +177,7 @@ internal sealed partial class BattleScreenView : UserControl
     {
         Visual target = placement.Target;
         BattleItemVisual? item = target.FindDescendantOfType<BattleItemVisual>();
-        Point? itemOrigin = item?.TranslatePoint(new Point(0, 0), target);
+        Point? itemOrigin = item?.TranslatePoint(item.ContentDestination.TopLeft, target);
         double itemTop = itemOrigin?.Y ?? 0;
 
         placement.ConstraintAdjustment = PopupPositionerConstraintAdjustment.SlideX;
