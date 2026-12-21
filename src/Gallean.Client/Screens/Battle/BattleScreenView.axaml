@@ -241,10 +241,10 @@
           </Canvas>
           <Grid ColumnDefinitions="Auto,*,Auto" RenderOptions.BitmapInterpolationMode="HighQuality">
             <Path Grid.Column="0" />
-            <Image Grid.Column="0" Source="avares://Gallean.Client/Theme/Assets/IronPanelLeft.webp" />
+            <Image Grid.Column="0" />
             <Border Grid.Column="1" />
             <Path Grid.Column="2" />
-            <Image Grid.Column="2" Source="avares://Gallean.Client/Theme/Assets/IronPanelRight.webp" />
+            <Image Grid.Column="2" />
           </Grid>
           <ContentControl Classes="focus-group"
                           Content="{Binding}"
@@ -293,10 +293,10 @@
           </Canvas>
           <Grid ColumnDefinitions="Auto,*,Auto" RenderOptions.BitmapInterpolationMode="HighQuality">
             <Path Grid.Column="0" />
-            <Image Grid.Column="0" Source="avares://Gallean.Client/Theme/Assets/IronPanelLeft.webp" />
+            <Image Grid.Column="0" />
             <Border Grid.Column="1" />
             <Path Grid.Column="2" />
-            <Image Grid.Column="2" Source="avares://Gallean.Client/Theme/Assets/IronPanelRight.webp" />
+            <Image Grid.Column="2" />
           </Grid>
           <ContentControl Classes="focus-group"
                           Content="{Binding}"

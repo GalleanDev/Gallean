@@ -1,6 +1,7 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:local="clr-namespace:Gallean.Client"
+             xmlns:contracts="clr-namespace:Gallean.Engine.Contracts;assembly=Gallean.Engine.Contracts"
              xmlns:texts="clr-namespace:Gallean.Client.Texts;assembly=Gallean.Client.Texts"
              x:Class="Gallean.Client.WorldScreenView"
              x:Name="Screen"
@@ -416,7 +417,12 @@
         </StackPanel>
       </Panel>
 
-      <Panel x:Name="EndTurn" Classes="iron-panel world-end-turn">
+      <Panel x:Name="EndTurn"
+             Classes="iron-panel world-end-turn"
+             Classes.undead="{Binding ViewPlayerRace, Converter={x:Static local:EnumEqualsConverter.Instance}, ConverterParameter={x:Static contracts:WorldRace.Undead}}"
+             Classes.heretic="{Binding ViewPlayerRace, Converter={x:Static local:EnumEqualsConverter.Instance}, ConverterParameter={x:Static contracts:WorldRace.Heretic}}"
+             Classes.dwarf="{Binding ViewPlayerRace, Converter={x:Static local:EnumEqualsConverter.Instance}, ConverterParameter={x:Static contracts:WorldRace.Dwarf}}"
+             Classes.elf="{Binding ViewPlayerRace, Converter={x:Static local:EnumEqualsConverter.Instance}, ConverterParameter={x:Static contracts:WorldRace.Elf}}">
         <Canvas>
           <Panel Classes="world-end-turn-face" Canvas.Right="28.88" Canvas.Top="42.82">
             <Ellipse Classes="backdrop" />
@@ -432,10 +438,10 @@
         </Canvas>
         <Grid ColumnDefinitions="Auto,*,Auto" RenderOptions.BitmapInterpolationMode="HighQuality">
           <Path Grid.Column="0" />
-          <Image Grid.Column="0" Source="avares://Gallean.Client/Theme/Assets/IronPanelLeft.webp" />
+          <Image Grid.Column="0" />
           <Border Grid.Column="1" />
           <Path Grid.Column="2" />
-          <Image Grid.Column="2" Source="avares://Gallean.Client/Theme/Assets/IronPanelRight.webp" />
+          <Image Grid.Column="2" />
         </Grid>
         <Canvas>
           <Button Classes="world-plate"

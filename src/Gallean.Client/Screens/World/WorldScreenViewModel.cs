@@ -114,6 +114,9 @@ internal sealed partial class WorldScreenViewModel :
     [ObservableProperty]
     public partial AssetSpriteKey.LordFace? CurrentPlayerPortraitKey { get; private set; }
 
+    [ObservableProperty]
+    public partial WorldRace ViewPlayerRace { get; private set; }
+
     public ObservableCollection<WorldStackItemViewModel> StackItems { get; } = [];
 
     [ObservableProperty]
@@ -2376,6 +2379,7 @@ internal sealed partial class WorldScreenViewModel :
             IsInBattle = request.Animation is WorldAnimationState.BattleStart;
             IsViewPlayerTurn = request.State.TurnInfo.CurrentPlayerId == ViewPlayerId;
             CurrentPlayerPortraitKey = ResolveCurrentPlayerPortraitKey(request.State);
+            ViewPlayerRace = request.State.Players[ViewPlayerId].Race;
             FastForwardCommand.NotifyCanExecuteChanged();
 
             if (IsViewPlayerTurn)
