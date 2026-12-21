@@ -11,52 +11,6 @@
       <Border />
     </DockPanel>
     <StackPanel>
-      <local:HotkeyHint Text="{local:Text 'B'}">
-        <Button Classes="iron-socket" Classes.open="{Binding Game.((local:ManagementScreenViewModel)TopScreen).Type, Converter={x:Static local:EnumEqualsConverter.Instance}, ConverterParameter={x:Static local:ManagementScreenType.Spellbook}, FallbackValue=False}" Background="{StaticResource IronSocketBlueBackgroundBrush}" Foreground="{StaticResource IronSocketBlueIconBrush}" Command="{Binding OpenSpellbookCommand}">
-          <ToolTip.Tip>
-            <ToolTip Classes="action-caption">
-              <StackPanel Orientation="Horizontal" Spacing="8">
-                <local:OutlinedTextBlock Classes="action-caption" Text="{local:Text 'Spellbook'}" />
-                <Border Classes="keycap">
-                  <TextBlock Text="{local:Text 'B'}" />
-                </Border>
-              </StackPanel>
-            </ToolTip>
-          </ToolTip.Tip>
-          <local:IconVisual Moniker="Spellbook" />
-        </Button>
-      </local:HotkeyHint>
-      <Button Classes="iron-socket" Classes.open="{Binding Game.((local:ManagementScreenViewModel)TopScreen).Type, Converter={x:Static local:EnumEqualsConverter.Instance}, ConverterParameter={x:Static local:ManagementScreenType.Diplomacy}, FallbackValue=False}" Background="{StaticResource IronSocketRedBackgroundBrush}" Foreground="{StaticResource IronSocketRedIconBrush}" Command="{Binding OpenDiplomacyCommand}">
-        <ToolTip.Tip>
-          <ToolTip Classes="action-caption">
-            <local:OutlinedTextBlock Classes="action-caption" Text="{local:Text 'Diplomacy'}" />
-          </ToolTip>
-        </ToolTip.Tip>
-        <local:IconVisual Moniker="Banner" />
-      </Button>
-      <local:HotkeyHint Text="{local:Text 'U'}">
-        <Button Classes="iron-socket" Classes.open="{Binding Game.((local:ManagementScreenViewModel)TopScreen).Type, Converter={x:Static local:EnumEqualsConverter.Instance}, ConverterParameter={x:Static local:ManagementScreenType.Quest}, FallbackValue=False}" Background="{StaticResource IronSocketGreenBackgroundBrush}" Command="{Binding OpenQuestCommand}">
-          <ToolTip.Tip>
-            <ToolTip Classes="action-caption">
-              <StackPanel Orientation="Horizontal" Spacing="8">
-                <local:OutlinedTextBlock Classes="action-caption" Text="{local:Text 'Quest'}" />
-                <Border Classes="keycap">
-                  <TextBlock Text="{local:Text 'U'}" />
-                </Border>
-              </StackPanel>
-            </ToolTip>
-          </ToolTip.Tip>
-          <local:IconVisual Moniker="Quest" />
-        </Button>
-      </local:HotkeyHint>
-      <Button Classes="iron-socket" Classes.open="{Binding Game.((local:ManagementScreenViewModel)TopScreen).Type, Converter={x:Static local:EnumEqualsConverter.Instance}, ConverterParameter={x:Static local:ManagementScreenType.Buildings}, FallbackValue=False}" Background="{StaticResource IronSocketSandBackgroundBrush}" Command="{Binding OpenBuildingsCommand}">
-        <ToolTip.Tip>
-          <ToolTip Classes="action-caption">
-            <local:OutlinedTextBlock Classes="action-caption" Text="{local:Text 'Buildings'}" />
-          </ToolTip>
-        </ToolTip.Tip>
-        <local:IconVisual Moniker="Capital" />
-      </Button>
       <local:HotkeyHint Text="{local:Text 'C'}">
         <Button Classes="iron-socket" Classes.open="{Binding Game.((local:ManagementScreenViewModel)TopScreen).Type, Converter={x:Static local:EnumEqualsConverter.Instance}, ConverterParameter={x:Static local:ManagementScreenType.Capital}, FallbackValue=False}" Background="{StaticResource IronSocketOliveBackgroundBrush}" Command="{Binding OpenCapitalCommand}">
           <ToolTip.Tip>
@@ -72,8 +26,16 @@
           <local:IconVisual Moniker="Home" />
         </Button>
       </local:HotkeyHint>
+      <Button Classes="iron-socket" Classes.open="{Binding Game.((local:ManagementScreenViewModel)TopScreen).Type, Converter={x:Static local:EnumEqualsConverter.Instance}, ConverterParameter={x:Static local:ManagementScreenType.Buildings}, FallbackValue=False}" Background="{StaticResource IronSocketPurpleBackgroundBrush}" Command="{Binding OpenBuildingsCommand}">
+        <ToolTip.Tip>
+          <ToolTip Classes="action-caption">
+            <local:OutlinedTextBlock Classes="action-caption" Text="{local:Text 'Buildings'}" />
+          </ToolTip>
+        </ToolTip.Tip>
+        <local:IconVisual Moniker="Capital" />
+      </Button>
       <local:HotkeyHint Text="{local:Text 'P'}">
-        <Button Classes="iron-socket" Classes.open="{Binding Game.((local:ManagementScreenViewModel)TopScreen).Type, Converter={x:Static local:EnumEqualsConverter.Instance}, ConverterParameter={x:Static local:ManagementScreenType.Stack}, FallbackValue=False}" Background="{StaticResource IronSocketPurpleBackgroundBrush}" Command="{Binding OpenStackCommand}">
+        <Button Classes="iron-socket" Classes.open="{Binding Game.((local:ManagementScreenViewModel)TopScreen).Type, Converter={x:Static local:EnumEqualsConverter.Instance}, ConverterParameter={x:Static local:ManagementScreenType.Stack}, FallbackValue=False}" Background="{StaticResource IronSocketRedBackgroundBrush}" Foreground="{StaticResource IronSocketRedIconBrush}" Command="{Binding OpenStackCommand}">
           <ToolTip.Tip>
             <ToolTip Classes="action-caption">
               <StackPanel Orientation="Horizontal" Spacing="8">
@@ -85,6 +47,44 @@
             </ToolTip>
           </ToolTip.Tip>
           <local:IconVisual Moniker="Stack" />
+        </Button>
+      </local:HotkeyHint>
+      <local:HotkeyHint Text="{local:Text 'U'}">
+        <Button Classes="iron-socket" Classes.open="{Binding Game.((local:ManagementScreenViewModel)TopScreen).Type, Converter={x:Static local:EnumEqualsConverter.Instance}, ConverterParameter={x:Static local:ManagementScreenType.Quest}, FallbackValue=False}" Background="{StaticResource IronSocketGreenBackgroundBrush}" Command="{Binding OpenQuestCommand}">
+          <ToolTip.Tip>
+            <ToolTip Classes="action-caption">
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <local:OutlinedTextBlock Classes="action-caption" Text="{local:Text 'Quest'}" />
+                <Border Classes="keycap">
+                  <TextBlock Text="{local:Text 'U'}" />
+                </Border>
+              </StackPanel>
+            </ToolTip>
+          </ToolTip.Tip>
+          <local:IconVisual Moniker="Quest" />
+        </Button>
+      </local:HotkeyHint>
+      <Button Classes="iron-socket" Classes.open="{Binding Game.((local:ManagementScreenViewModel)TopScreen).Type, Converter={x:Static local:EnumEqualsConverter.Instance}, ConverterParameter={x:Static local:ManagementScreenType.Diplomacy}, FallbackValue=False}" Background="{StaticResource IronSocketSandBackgroundBrush}" Command="{Binding OpenDiplomacyCommand}">
+        <ToolTip.Tip>
+          <ToolTip Classes="action-caption">
+            <local:OutlinedTextBlock Classes="action-caption" Text="{local:Text 'Diplomacy'}" />
+          </ToolTip>
+        </ToolTip.Tip>
+        <local:IconVisual Moniker="Banner" />
+      </Button>
+      <local:HotkeyHint Text="{local:Text 'B'}">
+        <Button Classes="iron-socket" Classes.open="{Binding Game.((local:ManagementScreenViewModel)TopScreen).Type, Converter={x:Static local:EnumEqualsConverter.Instance}, ConverterParameter={x:Static local:ManagementScreenType.Spellbook}, FallbackValue=False}" Background="{StaticResource IronSocketBlueBackgroundBrush}" Foreground="{StaticResource IronSocketBlueIconBrush}" Command="{Binding OpenSpellbookCommand}">
+          <ToolTip.Tip>
+            <ToolTip Classes="action-caption">
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <local:OutlinedTextBlock Classes="action-caption" Text="{local:Text 'Spellbook'}" />
+                <Border Classes="keycap">
+                  <TextBlock Text="{local:Text 'B'}" />
+                </Border>
+              </StackPanel>
+            </ToolTip>
+          </ToolTip.Tip>
+          <local:IconVisual Moniker="Spellbook" />
         </Button>
       </local:HotkeyHint>
     </StackPanel>
