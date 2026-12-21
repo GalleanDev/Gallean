@@ -23,6 +23,7 @@ internal static class GlobalVariablesLoader
             CriticalHitIgnoresDamageModifiers = globals.CriticalHitIgnoresDamageModifiers ?? original.CriticalHitIgnoresDamageModifiers,
             DoppelgangerDefinitionLevelCategories = LoadDoppelgangerDefinitionLevelCategories(globals.DoppelgangerDefinitionLevelCategories, original.DoppelgangerDefinitionLevelCategories),
             DoppelgangerLevelInheritance = LoadLevelInheritance(globals.DoppelgangerLevelInheritance, original.DoppelgangerLevelInheritance),
+            EnableDoppelgangerImmunity = globals.EnableDoppelgangerImmunity ?? original.EnableDoppelgangerImmunity,
             EnableDrainCriticalHit = globals.EnableDrainCriticalHit ?? original.EnableDrainCriticalHit,
             EnableGiveAdditionalAttackToRetreating = globals.EnableGiveAdditionalAttackToRetreating ?? original.EnableGiveAdditionalAttackToRetreating,
             EnableScenarioBuildings = globals.EnableScenarioBuildings ?? original.EnableScenarioBuildings,

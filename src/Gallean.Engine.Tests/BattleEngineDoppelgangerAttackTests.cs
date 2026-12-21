@@ -451,34 +451,31 @@ public sealed class BattleEngineDoppelgangerAttackTests
     public void ImmuneTargetTest()
     {
         UnitDefinition doppelgangerDefinition = DoppelgangerDefinition();
-        UnitDefinition classWardDefinition = TestHelpers.SimpleUnitDefinition("class-warded", maxHitpoints: 100, initiative: 40, damage: 10) with
+        UnitDefinition immuneDefinition = TestHelpers.SimpleUnitDefinition("immune", maxHitpoints: 100, initiative: 40, damage: 10) with
         {
-            Wards = [new UnitAttackClassWard(UnitAttackType.Doppelganger, UnitWardCategory.Always)]
-        };
-        UnitDefinition sourceWardDefinition = TestHelpers.SimpleUnitDefinition("source-warded", maxHitpoints: 110, initiative: 30, damage: 10) with
-        {
-            Wards = [new UnitAttackSourceWard(UnitAttackSource.Weapon, UnitWardCategory.Always)]
+            Wards = [new UnitAttackClassWard(UnitAttackType.Doppelganger, UnitWardCategory.Always), new UnitAttackSourceWard(UnitAttackSource.Weapon, UnitWardCategory.Always)]
         };
 
         BattleUnit doppelganger = new(new BattleUnitId(0), null, doppelgangerDefinition.Id, BattleSide.Attacker, 60, 0, 0, 3, [], [], null, [], null, false);
-        BattleUnit classWarded = TestHelpers.SimpleBattleUnit(new BattleUnitId(1), null, classWardDefinition.Id, BattleSide.Defender, hitpoints: 100);
-        BattleUnit sourceWarded = TestHelpers.SimpleBattleUnit(new BattleUnitId(2), null, sourceWardDefinition.Id, BattleSide.Defender, hitpoints: 110);
+        BattleUnit immune = TestHelpers.SimpleBattleUnit(new BattleUnitId(1), null, immuneDefinition.Id, BattleSide.Defender, hitpoints: 100);
 
         BattleEngine engine = new TestBattleEngineBuilder()
             .WithDefinition(doppelgangerDefinition)
-            .WithDefinition(classWardDefinition)
-            .WithDefinition(sourceWardDefinition)
+            .WithDefinition(immuneDefinition)
             .WithAttacker(doppelganger, GridPosition.FrontBottom)
-            .WithDefender(classWarded, GridPosition.FrontBottom)
-            .WithDefender(sourceWarded, GridPosition.FrontTop)
+            .WithDefender(immune, GridPosition.FrontBottom)
             .Build();
 
-        engine.CheckCommandError(
-            new BattleAttackCommand(doppelganger.Id, new BattleAttackUnitTarget(classWarded.Id)),
-            BattleCommandError.DoppelgangerTargetInvalid);
-        engine.CheckCommandError(
-            new BattleAttackCommand(doppelganger.Id, new BattleAttackUnitTarget(sourceWarded.Id)),
-            BattleCommandError.DoppelgangerTargetInvalid);
+        engine.CheckCommand(new BattleAttackCommand(doppelganger.Id, new BattleAttackUnitTarget(immune.Id)),
+        [
+            new BattleUnitAttackEvent(doppelganger.Id, new BattleAttackUnitTarget(immune.Id), [doppelgangerDefinition.Attack.Id]),
+            new BattleUnitTransformAppliedEvent(doppelganger.Id, doppelganger.Id, BattleTransformType.Doppelganger, immuneDefinition.Id, 1, 100, 100, null),
+            new BattleUnitTurnEndingEvent(doppelganger.Id),
+            new BattleUnitTurnEndedEvent(doppelganger.Id),
+            new BattleRoundEndedEvent(),
+            new BattleRoundStartedEvent(BattleRound.Normal(1), [new BattleUnitTurn(doppelganger.Id, BattleUnitTurnType.Normal), new BattleUnitTurn(immune.Id, BattleUnitTurnType.Normal)]),
+            new BattleUnitTurnStartedEvent(new BattleUnitTurn(doppelganger.Id, BattleUnitTurnType.Normal))
+        ]);
     }
 
     [Test]
@@ -983,36 +980,59 @@ public sealed class BattleEngineDoppelgangerAttackTests
     }
 
     [Test]
-    public void WardedTargetTest()
+    public void WardedAllyTest()
     {
         UnitDefinition doppelgangerDefinition = DoppelgangerDefinition();
         UnitDefinition wardedDefinition = TestHelpers.SimpleUnitDefinition("warded", maxHitpoints: 110, initiative: 30, damage: 10) with
         {
             Wards = [new UnitAttackSourceWard(UnitAttackSource.Weapon, UnitWardCategory.Once)]
         };
+        UnitDefinition enemyDefinition = TestHelpers.SimpleUnitDefinition("enemy", maxHitpoints: 100, initiative: 20, damage: 5);
 
         BattleUnit doppelganger = new(new BattleUnitId(0), null, doppelgangerDefinition.Id, BattleSide.Attacker, 60, 0, 0, 3, [], [], null, [], null, false);
-        BattleUnit warded = TestHelpers.SimpleBattleUnit(new BattleUnitId(1), null, wardedDefinition.Id, BattleSide.Defender, hitpoints: 110);
+        BattleUnit warded = TestHelpers.SimpleBattleUnit(new BattleUnitId(1), null, wardedDefinition.Id, BattleSide.Attacker, hitpoints: 110);
+        BattleUnit enemy = TestHelpers.SimpleBattleUnit(new BattleUnitId(2), null, enemyDefinition.Id, BattleSide.Defender, hitpoints: 100);
 
         BattleEngine engine = new TestBattleEngineBuilder()
             .WithDefinition(doppelgangerDefinition)
             .WithDefinition(wardedDefinition)
+            .WithDefinition(enemyDefinition)
             .WithAttacker(doppelganger, GridPosition.FrontBottom)
-            .WithDefender(warded, GridPosition.FrontBottom)
+            .WithAttacker(warded, GridPosition.BackBottom)
+            .WithDefender(enemy, GridPosition.FrontBottom)
             .Build();
 
         engine.CheckCommand(new BattleAttackCommand(doppelganger.Id, new BattleAttackUnitTarget(warded.Id)),
         [
             new BattleUnitAttackEvent(doppelganger.Id, new BattleAttackUnitTarget(warded.Id), [doppelgangerDefinition.Attack.Id]),
-            new BattleUnitAttackedEvent(doppelganger.Id, warded.Id, doppelgangerDefinition.Attack.Id),
-            new BattleUnitAttackBlockedEvent(doppelganger.Id, warded.Id, doppelgangerDefinition.Attack.Id, new UnitAttackSourceWard(UnitAttackSource.Weapon, UnitWardCategory.Once)),
-            new BattleUnitWardConsumedEvent(warded.Id, new UnitAttackSourceWard(UnitAttackSource.Weapon, UnitWardCategory.Once)),
+            new BattleUnitTransformAppliedEvent(doppelganger.Id, doppelganger.Id, BattleTransformType.Doppelganger, wardedDefinition.Id, 1, 110, 110, null),
             new BattleUnitTurnEndingEvent(doppelganger.Id),
             new BattleUnitTurnEndedEvent(doppelganger.Id),
             new BattleRoundEndedEvent(),
-            new BattleRoundStartedEvent(BattleRound.Normal(1), [new BattleUnitTurn(doppelganger.Id, BattleUnitTurnType.Normal), new BattleUnitTurn(warded.Id, BattleUnitTurnType.Normal)]),
+            new BattleRoundStartedEvent(BattleRound.Normal(1), [new BattleUnitTurn(doppelganger.Id, BattleUnitTurnType.Normal), new BattleUnitTurn(warded.Id, BattleUnitTurnType.Normal), new BattleUnitTurn(enemy.Id, BattleUnitTurnType.Normal)]),
             new BattleUnitTurnStartedEvent(new BattleUnitTurn(doppelganger.Id, BattleUnitTurnType.Normal))
         ]);
+
+        BattleUnit transformed = doppelganger with
+        {
+            DefinitionId = wardedDefinition.Id,
+            Hitpoints = 110,
+            Level = 1,
+            StatusEffects = [new BattleTransformStatusEffect(BattleTransformType.Doppelganger, doppelgangerDefinition.Id, 3, null)]
+        };
+
+        Assert.That(engine.State, Is.EqualTo(
+            engine.State with
+            {
+                AttackerGrid = new UnitGrid<BattleUnit>.Builder()
+                    .Place(transformed, GridPosition.FrontBottom, false)
+                    .Place(warded, GridPosition.BackBottom, false)
+                    .Build(),
+                DefenderGrid = new UnitGrid<BattleUnit>.Builder()
+                    .Place(enemy, GridPosition.FrontBottom, false)
+                    .Build(),
+                CurrentUnitTurn = new BattleUnitTurn(doppelganger.Id, BattleUnitTurnType.Normal)
+            }));
     }
 
     [Test]
@@ -1203,5 +1223,84 @@ public sealed class BattleEngineDoppelgangerAttackTests
                     .Build(),
                 CurrentUnitTurn = new BattleUnitTurn(doppelganger.Id, BattleUnitTurnType.Normal)
             }));
+    }
+
+    [Test]
+    public void EnabledImmunityTest()
+    {
+        UnitDefinition doppelgangerDefinition = DoppelgangerDefinition();
+        UnitDefinition classWardDefinition = TestHelpers.SimpleUnitDefinition("class-warded", maxHitpoints: 100, initiative: 40, damage: 10) with
+        {
+            Wards = [new UnitAttackClassWard(UnitAttackType.Doppelganger, UnitWardCategory.Always)]
+        };
+        UnitDefinition sourceWardDefinition = TestHelpers.SimpleUnitDefinition("source-warded", maxHitpoints: 110, initiative: 30, damage: 10) with
+        {
+            Wards = [new UnitAttackSourceWard(UnitAttackSource.Weapon, UnitWardCategory.Always)]
+        };
+
+        BattleUnit doppelganger = new(new BattleUnitId(0), null, doppelgangerDefinition.Id, BattleSide.Attacker, 60, 0, 0, 3, [], [], null, [], null, false);
+        BattleUnit classWarded = TestHelpers.SimpleBattleUnit(new BattleUnitId(1), null, classWardDefinition.Id, BattleSide.Defender, hitpoints: 100);
+        BattleUnit sourceWarded = TestHelpers.SimpleBattleUnit(new BattleUnitId(2), null, sourceWardDefinition.Id, BattleSide.Defender, hitpoints: 110);
+
+        BattleEngine engine = new TestBattleEngineBuilder()
+            .WithGlobals(new GlobalVariables
+            {
+                BattleInitiativeVariance = 0,
+                BattleDamageVariance = 0,
+                EnableDoppelgangerImmunity = true
+            })
+            .WithDefinition(doppelgangerDefinition)
+            .WithDefinition(classWardDefinition)
+            .WithDefinition(sourceWardDefinition)
+            .WithAttacker(doppelganger, GridPosition.FrontBottom)
+            .WithDefender(classWarded, GridPosition.FrontBottom)
+            .WithDefender(sourceWarded, GridPosition.FrontTop)
+            .Build();
+
+        engine.CheckCommandError(
+            new BattleAttackCommand(doppelganger.Id, new BattleAttackUnitTarget(classWarded.Id)),
+            BattleCommandError.DoppelgangerTargetInvalid);
+        engine.CheckCommandError(
+            new BattleAttackCommand(doppelganger.Id, new BattleAttackUnitTarget(sourceWarded.Id)),
+            BattleCommandError.DoppelgangerTargetInvalid);
+    }
+
+    [Test]
+    public void EnabledWardTest()
+    {
+        UnitDefinition doppelgangerDefinition = DoppelgangerDefinition();
+        UnitDefinition wardedDefinition = TestHelpers.SimpleUnitDefinition("warded", maxHitpoints: 110, initiative: 30, damage: 10) with
+        {
+            Wards = [new UnitAttackSourceWard(UnitAttackSource.Weapon, UnitWardCategory.Once)]
+        };
+
+        BattleUnit doppelganger = new(new BattleUnitId(0), null, doppelgangerDefinition.Id, BattleSide.Attacker, 60, 0, 0, 3, [], [], null, [], null, false);
+        BattleUnit warded = TestHelpers.SimpleBattleUnit(new BattleUnitId(1), null, wardedDefinition.Id, BattleSide.Defender, hitpoints: 110);
+
+        BattleEngine engine = new TestBattleEngineBuilder()
+            .WithGlobals(new GlobalVariables
+            {
+                BattleInitiativeVariance = 0,
+                BattleDamageVariance = 0,
+                EnableDoppelgangerImmunity = true
+            })
+            .WithDefinition(doppelgangerDefinition)
+            .WithDefinition(wardedDefinition)
+            .WithAttacker(doppelganger, GridPosition.FrontBottom)
+            .WithDefender(warded, GridPosition.FrontBottom)
+            .Build();
+
+        engine.CheckCommand(new BattleAttackCommand(doppelganger.Id, new BattleAttackUnitTarget(warded.Id)),
+        [
+            new BattleUnitAttackEvent(doppelganger.Id, new BattleAttackUnitTarget(warded.Id), [doppelgangerDefinition.Attack.Id]),
+            new BattleUnitAttackedEvent(doppelganger.Id, warded.Id, doppelgangerDefinition.Attack.Id),
+            new BattleUnitAttackBlockedEvent(doppelganger.Id, warded.Id, doppelgangerDefinition.Attack.Id, new UnitAttackSourceWard(UnitAttackSource.Weapon, UnitWardCategory.Once)),
+            new BattleUnitWardConsumedEvent(warded.Id, new UnitAttackSourceWard(UnitAttackSource.Weapon, UnitWardCategory.Once)),
+            new BattleUnitTurnEndingEvent(doppelganger.Id),
+            new BattleUnitTurnEndedEvent(doppelganger.Id),
+            new BattleRoundEndedEvent(),
+            new BattleRoundStartedEvent(BattleRound.Normal(1), [new BattleUnitTurn(doppelganger.Id, BattleUnitTurnType.Normal), new BattleUnitTurn(warded.Id, BattleUnitTurnType.Normal)]),
+            new BattleUnitTurnStartedEvent(new BattleUnitTurn(doppelganger.Id, BattleUnitTurnType.Normal))
+        ]);
     }
 }

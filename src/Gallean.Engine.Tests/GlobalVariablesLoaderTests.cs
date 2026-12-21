@@ -57,6 +57,7 @@ public sealed class GlobalVariablesLoaderTests
                 Db.UnitCategoryType.Guardian
             ],
             DoppelgangerLevelInheritance: new Db.GlobalsLevelInheritance.Experience(Percent: 42, MaxLevel: 43),
+            EnableDoppelgangerImmunity: true,
             EnableDrainCriticalHit: true,
             EnableGiveAdditionalAttackToRetreating: true,
             EnableScenarioBuildings: true,
@@ -160,6 +161,7 @@ public sealed class GlobalVariablesLoaderTests
             CriticalHitDamagePercent = 6,
             CriticalHitIgnoresDamageModifiers = true,
             DoppelgangerLevelInheritance = new BattleUnitLevelInheritance.Experience(Percent: 42, MaxLevel: 43),
+            EnableDoppelgangerImmunity = true,
             EnableDrainCriticalHit = true,
             EnableGiveAdditionalAttackToRetreating = true,
             EnableScenarioBuildings = true,

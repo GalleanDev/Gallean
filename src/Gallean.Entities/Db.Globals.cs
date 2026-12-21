@@ -18,6 +18,7 @@ public static partial class Db
         bool? CriticalHitIgnoresDamageModifiers = null,
         ImmutableArray<UnitCategoryType>? DoppelgangerDefinitionLevelCategories = null,
         GlobalsLevelInheritance? DoppelgangerLevelInheritance = null,
+        bool? EnableDoppelgangerImmunity = null,
         bool? EnableDrainCriticalHit = null,
         bool? EnableGiveAdditionalAttackToRetreating = null,
         bool? EnableScenarioBuildings = null,

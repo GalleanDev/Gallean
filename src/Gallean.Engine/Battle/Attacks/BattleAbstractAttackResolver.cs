@@ -44,16 +44,7 @@ internal abstract class BattleAbstractAttackResolver : IBattleAttackResolver
 
         if (!CanMiss(info, context.Globals) || HitCalculator.RollHit(attackStats.Accuracy, context.Random))
         {
-            UnitWard? ward;
-
-            if (info.IsWardable)
-            {
-                ward = BattleUnitWardCalculator.FindBlockingWard(targetUnit, attack, attackStats, context.Definitions, context.Globals);
-            }
-            else
-            {
-                ward = null;
-            }
+            UnitWard? ward = BattleUnitWardCalculator.FindBlockingWard(targetUnit, attack, attackStats, context.Definitions, context.Globals);
 
             if (ward is not null)
             {

@@ -122,6 +122,7 @@ public sealed record GlobalVariables
     internal BattleUnitLevelInheritance DoppelgangerLevelInheritance { get; init; } = new BattleUnitLevelInheritance.None();
     internal int DrainHealPercent { get; init; } = 50;
     internal int DrainOverflowHealPercent { get; init; } = 50;
+    internal bool EnableDoppelgangerImmunity { get; init; } = false;
     internal bool EnableDrainCriticalHit { get; init; } = false;
     internal bool EnableGiveAdditionalAttackToRetreating { get; init; } = false;
     internal bool EnableScenarioBuildings { get; init; } = false;

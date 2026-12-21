@@ -46,22 +46,29 @@ internal static class BattleUnitWardCalculator
         IGameDefinitionProvider definitions,
         GlobalVariables globals)
     {
-        ImmutableArray<UnitWard> wards = GetWards(target, definitions, globals);
-        UnitWard? ward;
-
-        ward = FindWardByCategory(wards, attack, attackStats, UnitWardCategory.Always);
-        if (ward is not null)
+        if (IsAttackWardable(attack.Type, globals))
         {
-            return ward;
-        }
+            ImmutableArray<UnitWard> wards = GetWards(target, definitions, globals);
+            UnitWard? ward;
 
-        ward = FindWardByCategory(wards, attack, attackStats, UnitWardCategory.Once);
-        if (ward is not null)
+            ward = FindWardByCategory(wards, attack, attackStats, UnitWardCategory.Always);
+            if (ward is not null)
+            {
+                return ward;
+            }
+
+            ward = FindWardByCategory(wards, attack, attackStats, UnitWardCategory.Once);
+            if (ward is not null)
+            {
+                return ward;
+            }
+
+            return null;
+        }
+        else
         {
-            return ward;
+            return null;
         }
-
-        return null;
     }
 
     private static UnitWard? FindGrantableWard(ImmutableArray<UnitWard> wards, UnitModifierDefinition modifier, IReadOnlyList<BattleUnitWardModifier> grants)
@@ -99,6 +106,20 @@ internal static class BattleUnitWardCalculator
                modifier.Effects.Hitpoints == default &&
                modifier.Effects.RegenerationPercent == 0 &&
                modifier.Effects.Armor == default;
+    }
+
+    private static bool IsAttackWardable(UnitAttackType type, GlobalVariables globals)
+    {
+        if (type is UnitAttackType.Doppelganger)
+        {
+            return globals.EnableDoppelgangerImmunity;
+        }
+        else
+        {
+            UnitAttackTypeInfo info = type.GetInfo();
+
+            return info.IsWardable;
+        }
     }
 
     private static UnitWard? FindWardByCategory(
