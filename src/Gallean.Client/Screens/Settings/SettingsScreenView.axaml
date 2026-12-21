@@ -51,6 +51,9 @@
         </ControlTemplate>
       </Setter>
     </Style>
+    <Style Selector="HeaderedContentControl.group /template/ local|OutlinedTextBlock.label">
+      <Setter Property="FontWeight" Value="Bold" />
+    </Style>
   </UserControl.Styles>
 
   <Border Background="{StaticResource ModalBackdropBrush}" local:Backdrop.CloseCommand="{Binding CloseCommand}">

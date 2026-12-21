@@ -16,6 +16,9 @@
     <Style Selector="^ local|OutlinedTextBlock">
       <Setter Property="OutlineThickness" Value="0" />
     </Style>
+    <Style Selector="^ TextBlock.display, ^ TextBlock.h1, ^ TextBlock.h2, ^ TextBlock.h3, ^ TextBlock.h4, ^ TextBlock.label">
+      <Setter Property="local:OutlinedTextBlock.OutlineThickness" Value="0" />
+    </Style>
     <Style Selector="^ local|OutlinedTextBlock.object-name">
       <Setter Property="Foreground" Value="{StaticResource ParchmentInkBrush}" />
       <Setter Property="FontWeight" Value="Bold" />
@@ -97,11 +100,14 @@
       <Setter Property="Foreground" Value="{StaticResource ParchmentScenarioTextObjectBrush}" />
     </Style>
 
-    <Style Selector="^ local|UnitPortrait, ^ ScrollViewer.list, ^ Border.status-row">
+    <Style Selector="^ local|UnitPortrait, ^ ScrollViewer.list, ^ Border.status-row, ^ ToolTip">
       <Setter Property="TextElement.Foreground" Value="{StaticResource PrimaryTextBrush}" />
 
       <Style Selector="^ local|OutlinedTextBlock">
         <Setter Property="OutlineThickness" Value="1" />
+      </Style>
+      <Style Selector="^ TextBlock.display, ^ TextBlock.h1, ^ TextBlock.h2, ^ TextBlock.h3, ^ TextBlock.h4, ^ TextBlock.label">
+        <Setter Property="local:OutlinedTextBlock.OutlineThickness" Value="1" />
       </Style>
       <Style Selector="^ local|OutlinedTextBlock.object-name">
         <Setter Property="Foreground" Value="{StaticResource PrimaryTextBrush}" />
