@@ -187,6 +187,7 @@
   <SolidColorBrush x:Key="ParchmentRuleBrush" Color="{x:Static local:Theme+Parchment.RuleColor}" />
   <SolidColorBrush x:Key="ParchmentVineBrush" Color="{x:Static local:Theme+Parchment.VineColor}" />
   <SolidColorBrush x:Key="ParchmentRuleFadeBrush" Color="{x:Static local:Theme+Parchment.RuleFadeColor}" />
+  <SolidColorBrush x:Key="ParchmentFrameBrush" Color="{x:Static local:Theme+Parchment.FrameColor}" />
   <LinearGradientBrush x:Key="ParchmentRuleGradientBrush" StartPoint="0%,50%" EndPoint="100%,50%">
     <GradientStop Offset="0" Color="{x:Static local:Theme+Parchment.RuleColor}" />
     <GradientStop Offset="0.7" Color="{x:Static local:Theme+Parchment.RuleColor}" />

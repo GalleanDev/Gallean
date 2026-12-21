@@ -44,6 +44,7 @@ internal static class Theme
         public static Color EdgeOverlayColor { get; } = Color.FromRgb(190, 112, 45);
         public static Color RuleColor { get; } = Color.FromRgb(92, 54, 13);
         public static Color RuleFadeColor { get; } = Color.FromArgb(0, 92, 54, 13);
+        public static Color FrameColor { get; } = Color.FromRgb(78, 30, 10);
         public static Color VineColor { get; } = Color.FromArgb(214, 58, 34, 14);
         public static Color StripeColor { get; } = Color.FromArgb(34, 70, 36, 0);
         public static Color PrimaryStatColor { get; } = Color.FromRgb(116, 22, 10);
@@ -75,6 +76,7 @@ internal static class Theme
         }
 
         private static Color LeatherShadowColor { get; } = Color.FromArgb(128, 18, 10, 6);
+        private static Color EmptyFrameInnerShadowColor { get; } = Color.FromArgb(150, 190, 112, 45);
 
         public static BoxShadows LeatherShadow { get; } = new(
             new BoxShadow
@@ -85,6 +87,16 @@ internal static class Theme
                 Spread = 0,
                 Color = LeatherShadowColor
             });
+
+        public static BoxShadows EmptyFrameInnerShadow { get; } = new(new BoxShadow
+        {
+            OffsetX = 0,
+            OffsetY = 0,
+            Blur = 14,
+            Spread = 0,
+            Color = EmptyFrameInnerShadowColor,
+            IsInset = true
+        });
     }
 
     public static class Pager
