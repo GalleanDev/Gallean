@@ -65,6 +65,7 @@ half4 main(float2 coord) {
 
     float front = depth / weight;
     float backdrop = float(thickness.eval(coord).r) * density(altitude);
+    float edge = max(backdrop, front);
 
-    return half4(half(mix(backdrop, front, interior(coord))));
+    return half4(half(mix(edge, front, interior(coord))));
 }
