@@ -1042,14 +1042,17 @@
   <SolidColorBrush x:Key="BattleFluidFogBodyBrush" Color="{x:Static local:Theme+Battle+Fluid.FogBodyColor}" />
   <SolidColorBrush x:Key="BattleFluidFogPeakBrush" Color="{x:Static local:Theme+Battle+Fluid.FogPeakColor}" />
   <SolidColorBrush x:Key="BattleFluidFogScatterBrush" Color="{x:Static local:Theme+Battle+Fluid.FogScatterColor}" />
+  <SolidColorBrush x:Key="BattleFluidFogHazeBrush" Color="{x:Static local:Theme+Battle+Fluid.FogHazeColor}" />
   <SolidColorBrush x:Key="BattleFluidMiasmaDeepBrush" Color="{x:Static local:Theme+Battle+Fluid.MiasmaDeepColor}" />
   <SolidColorBrush x:Key="BattleFluidMiasmaBodyBrush" Color="{x:Static local:Theme+Battle+Fluid.MiasmaBodyColor}" />
   <SolidColorBrush x:Key="BattleFluidMiasmaPeakBrush" Color="{x:Static local:Theme+Battle+Fluid.MiasmaPeakColor}" />
   <SolidColorBrush x:Key="BattleFluidMiasmaScatterBrush" Color="{x:Static local:Theme+Battle+Fluid.MiasmaScatterColor}" />
+  <SolidColorBrush x:Key="BattleFluidMiasmaHazeBrush" Color="{x:Static local:Theme+Battle+Fluid.MiasmaHazeColor}" />
   <SolidColorBrush x:Key="BattleFluidDustDeepBrush" Color="{x:Static local:Theme+Battle+Fluid.DustDeepColor}" />
   <SolidColorBrush x:Key="BattleFluidDustBodyBrush" Color="{x:Static local:Theme+Battle+Fluid.DustBodyColor}" />
   <SolidColorBrush x:Key="BattleFluidDustPeakBrush" Color="{x:Static local:Theme+Battle+Fluid.DustPeakColor}" />
   <SolidColorBrush x:Key="BattleFluidDustScatterBrush" Color="{x:Static local:Theme+Battle+Fluid.DustScatterColor}" />
+  <SolidColorBrush x:Key="BattleFluidDustHazeBrush" Color="{x:Static local:Theme+Battle+Fluid.DustHazeColor}" />
   <SolidColorBrush x:Key="BattleFluidLavaDeepBrush" Color="{x:Static local:Theme+Battle+Fluid.LavaDeepColor}" />
   <SolidColorBrush x:Key="BattleFluidLavaBodyBrush" Color="{x:Static local:Theme+Battle+Fluid.LavaBodyColor}" />
   <SolidColorBrush x:Key="BattleFluidLavaPeakBrush" Color="{x:Static local:Theme+Battle+Fluid.LavaPeakColor}" />
@@ -1058,6 +1061,7 @@
   <SolidColorBrush x:Key="BattleFluidVaporBodyBrush" Color="{x:Static local:Theme+Battle+Fluid.VaporBodyColor}" />
   <SolidColorBrush x:Key="BattleFluidVaporPeakBrush" Color="{x:Static local:Theme+Battle+Fluid.VaporPeakColor}" />
   <SolidColorBrush x:Key="BattleFluidVaporScatterBrush" Color="{x:Static local:Theme+Battle+Fluid.VaporScatterColor}" />
+  <SolidColorBrush x:Key="BattleFluidVaporHazeBrush" Color="{x:Static local:Theme+Battle+Fluid.VaporHazeColor}" />
   <SolidColorBrush x:Key="BattleFluidWaterDeepBrush" Color="{x:Static local:Theme+Battle+Fluid.WaterDeepColor}" />
   <SolidColorBrush x:Key="BattleFluidWaterBodyBrush" Color="{x:Static local:Theme+Battle+Fluid.WaterBodyColor}" />
   <SolidColorBrush x:Key="BattleFluidWaterPeakBrush" Color="{x:Static local:Theme+Battle+Fluid.WaterPeakColor}" />
