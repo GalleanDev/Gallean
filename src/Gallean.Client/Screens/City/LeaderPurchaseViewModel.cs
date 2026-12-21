@@ -42,6 +42,15 @@ internal sealed partial class LeaderPurchaseViewModel : AbstractGameScreenViewMo
     {
         if (await TryDispatchWorldActionAsync(new WorldPurchaseLeaderCommand(fortificationId, item.LeaderId)))
         {
+            WorldFortification fortification = WorldState.Fortifications[fortificationId];
+            WorldPlan plan = WorldPlan.For(WorldState);
+            WorldStack? stack = plan.GetStackAt(fortification.Entrance);
+
+            if (stack is not null && Game.RootScreen is WorldScreenViewModel world)
+            {
+                world.SelectStack(stack.Id);
+            }
+
             CloseSelf();
         }
     }

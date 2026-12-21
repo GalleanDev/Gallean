@@ -2291,6 +2291,148 @@ public sealed class WorldScreenViewModelTests
     }
 
     [Test]
+    public async Task CapitalStackPurchaseSelectTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(6, 6);
+
+        UnitDefinition leader = TestHelpers.SimpleLeaderDefinition(
+                TestHelpers.SimpleUnitDefinition("Leader", maxHitpoints: 100, initiative: 50, damage: 10),
+                movementPoints: 6, leadership: 6) with
+            {
+                Race = WorldRace.Undead,
+                PurchaseCost = new WorldResourceSet(100, 0, 0, 0, 0, 0)
+            };
+
+        WorldRaceDefinition race = new(
+            Race: WorldRace.Undead,
+            NameTextId: new GlobalTextId("Undead"),
+            Income: WorldResourceSet.Empty,
+            NativeTerrain: WorldMapTerrain.Undead,
+            IsPlayable: true,
+            CapitalRegeneration: 35,
+            CapitalProtectionModifierId: null,
+            Cities: [],
+            Leaders: [leader.Id],
+            Units: [],
+            MaleLeaderNameCount: 1,
+            FemaleLeaderNameCount: 1);
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map) with
+        {
+            Resources = new WorldResourceSet(150, 0, 0, 0, 0, 0)
+        };
+
+        WorldCapital capital = TestHelpers.SimpleCapital(
+            new WorldFortificationId("Capital1"),
+            player.Id,
+            new WorldPosition(4, 4),
+            UnitGrid<WorldUnit>.Empty);
+
+        (GameSession session, _) = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(leader)
+            .WithRace(race)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithCapital(capital)
+            .WithSubrace(TestHelpers.NeutralSubrace)
+            .BuildSession();
+
+        GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
+        GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
+        WorldScreenViewModel world = new(gameModel, gameViewModel, new RandomProvider(0));
+        gameViewModel.ShowScreen(world);
+        world.CompleteGameStart();
+
+        await gameModel.World.DispatchCommandAsync(new WorldStartGameCommand());
+
+        world.OpenCapitalCommand.Execute(null);
+        ManagementScreenViewModel management = Assert.IsOfType<ManagementScreenViewModel>(gameViewModel.TopScreen);
+
+        LeaderPurchaseViewModel purchase = new(gameModel, gameViewModel, capital.Id);
+        gameViewModel.OpenScreen(purchase);
+        await purchase.PurchaseAsync(purchase.Options[0]);
+
+        Assert.That(gameViewModel.TopScreen, Is.SameAs(management));
+        Assert.That(FormatStackItems(world.StackItems), Is.EqualTo(["Stack0001 | unit-event-portrait/leader | Nigosh | level 1 | 6 / 6 | selected | - | fortification"]));
+        Assert.That(world.OpenStackCommand.CanExecute(null), Is.True);
+    }
+
+    [Test]
+    public async Task CityStackPurchaseSelectTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(8, 8);
+
+        UnitDefinition leader = TestHelpers.SimpleLeaderDefinition(
+                TestHelpers.SimpleUnitDefinition("Leader", maxHitpoints: 100, initiative: 50, damage: 10),
+                movementPoints: 6, leadership: 6) with
+            {
+                Race = WorldRace.Undead,
+                PurchaseCost = new WorldResourceSet(100, 0, 0, 0, 0, 0)
+            };
+
+        WorldRaceDefinition race = new(
+            Race: WorldRace.Undead,
+            NameTextId: new GlobalTextId("Undead"),
+            Income: WorldResourceSet.Empty,
+            NativeTerrain: WorldMapTerrain.Undead,
+            IsPlayable: true,
+            CapitalRegeneration: 35,
+            CapitalProtectionModifierId: null,
+            Cities: [],
+            Leaders: [leader.Id],
+            Units: [],
+            MaleLeaderNameCount: 1,
+            FemaleLeaderNameCount: 1);
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map) with
+        {
+            Resources = new WorldResourceSet(150, 0, 0, 0, 0, 0)
+        };
+
+        WorldCityDefinition cityDefinition = TestHelpers.SimpleCityDefinition(
+            new WorldCityDefinitionId(WorldRace.Undead, 3),
+            WorldResourceSet.Empty);
+
+        WorldCity city = TestHelpers.SimpleCity(
+            new WorldFortificationId("City1"),
+            cityDefinition,
+            player.Id,
+            new WorldPosition(4, 4),
+            UnitGrid<WorldUnit>.Empty);
+
+        (GameSession session, _) = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(leader)
+            .WithDefinition(cityDefinition)
+            .WithRace(race)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithCity(city)
+            .WithSubrace(TestHelpers.NeutralSubrace)
+            .BuildSession();
+
+        GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
+        GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
+        WorldScreenViewModel world = new(gameModel, gameViewModel, new RandomProvider(0));
+        gameViewModel.ShowScreen(world);
+        world.CompleteGameStart();
+
+        await gameModel.World.DispatchCommandAsync(new WorldStartGameCommand());
+
+        ManagementScreenViewModel management = ManagementScreenViewModel.CreateForFortification(gameModel, gameViewModel, city.Id);
+        gameViewModel.OpenScreen(management);
+
+        LeaderPurchaseViewModel purchase = new(gameModel, gameViewModel, city.Id);
+        gameViewModel.OpenScreen(purchase);
+        await purchase.PurchaseAsync(purchase.Options[0]);
+
+        Assert.That(gameViewModel.TopScreen, Is.SameAs(management));
+        Assert.That(FormatStackItems(world.StackItems), Is.EqualTo(["Stack0001 | unit-event-portrait/leader | Nigosh | level 1 | 6 / 6 | selected | - | fortification"]));
+        Assert.That(world.OpenStackCommand.CanExecute(null), Is.True);
+    }
+
+    [Test]
     public async Task AiStackMoveAnimationTest()
     {
         WorldMap map = TestHelpers.SimpleMap(4, 1);

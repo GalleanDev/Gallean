@@ -205,7 +205,7 @@ internal sealed partial class WorldScreenViewModel :
         {
             if (PositionInfo is not (WorldStackInfoViewModel or WorldFortificationInfoViewModel))
             {
-                ClearSelectedAction();
+                SelectActionInternal(null);
             }
         }
     }
@@ -443,7 +443,7 @@ internal sealed partial class WorldScreenViewModel :
         }
         else
         {
-            SelectStack(null);
+            SelectStackInternal(null);
         }
     }
 
@@ -770,7 +770,7 @@ internal sealed partial class WorldScreenViewModel :
 
         if (stack is not null)
         {
-            ClearSelectedAction();
+            SelectActionInternal(null);
             Game.OpenScreen(ManagementScreenViewModel.CreateForStack(GameModel, Game, stack.Id));
         }
     }
@@ -795,7 +795,7 @@ internal sealed partial class WorldScreenViewModel :
             return;
         }
 
-        ClearSelectedAction();
+        SelectActionInternal(null);
         finishedStacks.Add(stack.Id);
         UpdateStackActions();
         UpdateEndTurnHighlighted();
@@ -808,7 +808,7 @@ internal sealed partial class WorldScreenViewModel :
         }
         else
         {
-            SelectStack(null);
+            SelectStackInternal(null);
         }
     }
 
@@ -917,7 +917,7 @@ internal sealed partial class WorldScreenViewModel :
     [RelayCommand(CanExecute = nameof(CanOpenSpellbook))]
     private void OpenSpellbook()
     {
-        ClearSelectedAction();
+        SelectActionInternal(null);
         SetManagementScreen(ManagementScreenType.Spellbook, () => ManagementScreenViewModel.CreateForSpellbook(GameModel, Game));
     }
 
@@ -946,7 +946,7 @@ internal sealed partial class WorldScreenViewModel :
     [RelayCommand(CanExecute = nameof(CanDispatchCommand))]
     private void OpenQuest()
     {
-        ClearSelectedAction();
+        SelectActionInternal(null);
         SetManagementScreen(ManagementScreenType.Quest, () => ManagementScreenViewModel.CreateForQuest(GameModel, Game));
     }
 
@@ -974,7 +974,7 @@ internal sealed partial class WorldScreenViewModel :
 
         if (stack is not null)
         {
-            ClearSelectedAction();
+            SelectActionInternal(null);
             SetManagementScreen(ManagementScreenType.Stack, () => ManagementScreenViewModel.CreateForStack(GameModel, Game, stack.Id));
         }
     }
@@ -991,12 +991,12 @@ internal sealed partial class WorldScreenViewModel :
 
     public void SelectAction(WorldCursorAction action)
     {
-        SetCursor(cursor.SelectStack(action.SelectedStackId) with
-        {
-            Action = action,
-            HoverArea = ResolveHoverArea(action, cursor.HoverTile)
-        });
-        UpdateReachablePositions();
+        SelectActionInternal(action);
+    }
+
+    public void SelectStack(WorldStackId stackId)
+    {
+        SelectStackInternal(stackId);
     }
 
     public async Task CastQuickcastSpellAsync(WorldSpellDefinitionId spellId)
@@ -1014,7 +1014,7 @@ internal sealed partial class WorldScreenViewModel :
         }
         else
         {
-            ClearSelectedAction();
+            SelectActionInternal(null);
 
             await TryDispatchWorldActionAsync(new WorldCastSpellCommand(spellId, Target: null));
         }
@@ -1025,7 +1025,7 @@ internal sealed partial class WorldScreenViewModel :
     {
         if (cursor.Action is not null)
         {
-            ClearSelectedAction();
+            SelectActionInternal(null);
         }
     }
 
@@ -1037,11 +1037,11 @@ internal sealed partial class WorldScreenViewModel :
         }
         else if (cursor.Action is not null)
         {
-            ClearSelectedAction();
+            SelectActionInternal(null);
         }
         else if (cursor.StackId is not null)
         {
-            SelectStack(null);
+            SelectStackInternal(null);
         }
         else
         {
@@ -1051,23 +1051,35 @@ internal sealed partial class WorldScreenViewModel :
         return true;
     }
 
-    private void ClearSelectedAction()
+    private void SelectActionInternal(WorldCursorAction? action)
     {
-        SetCursor(cursor with { Action = null, HoverArea = [] });
+        if (action is not null)
+        {
+            SetCursor(cursor.SelectStack(action.SelectedStackId) with
+            {
+                Action = action,
+                HoverArea = ResolveHoverArea(action, cursor.HoverTile)
+            });
+            UpdateReachablePositions();
+        }
+        else
+        {
+            SetCursor(cursor with { Action = null, HoverArea = [] });
+        }
     }
 
     private async Task DispatchSelectedActionAsync(WorldCursorAction action, WorldPosition position)
     {
         if (await TryDispatchWorldActionAsync(action.CreateCommand(position)))
         {
-            ClearSelectedAction();
+            SelectActionInternal(null);
         }
     }
 
     [RelayCommand(CanExecute = nameof(CanDispatchCommand))]
     private async Task EndTurnAsync()
     {
-        ClearSelectedAction();
+        SelectActionInternal(null);
         ClearHover();
 
         if (!await TryDispatchWorldActionAsync(new WorldEndTurnCommand()))
@@ -1141,7 +1153,7 @@ internal sealed partial class WorldScreenViewModel :
         }
     }
 
-    private void SelectStack(WorldStackId? stackId)
+    private void SelectStackInternal(WorldStackId? stackId)
     {
         SetCursor(cursor.SelectStack(stackId));
         UpdateReachablePositions();
@@ -1919,7 +1931,7 @@ internal sealed partial class WorldScreenViewModel :
     [RelayCommand(CanExecute = nameof(CanActivateStackAction))]
     private async Task ActivateStackActionAsync(WorldStackAction action)
     {
-        ClearSelectedAction();
+        SelectActionInternal(null);
 
         await action.Accept(this);
     }

@@ -856,7 +856,7 @@ internal sealed partial class WorldEventQueue
         {
             WorldPlan plan = WorldPlan.For(step.NewState);
 
-            if (plan.GetFortificationAt(stack.Position) is not WorldCapital)
+            if (plan.GetFortificationAt(stack.Position) is not (WorldCity or WorldCapital))
             {
                 queue.Add(new Entry.StackCreate(step.NewState, stack));
             }
