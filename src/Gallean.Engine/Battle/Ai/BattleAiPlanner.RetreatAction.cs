@@ -25,15 +25,7 @@ internal sealed partial class BattleAiPlanner
                 return null;
             }
 
-            int score = UtilityScore.Combine(
-            [
-                NotNeutral(state, unit.Side),
-                Leader(unit),
-                AliveAllies(state, unit),
-                Safe(state, unit),
-                MaxHitpoints(state, unit),
-                PowerRatio(state, unit.Side)
-            ]);
+            int score = ScoreRetreat(state, unit);
 
             if (score > 0)
             {
@@ -42,6 +34,30 @@ internal sealed partial class BattleAiPlanner
             else
             {
                 return null;
+            }
+        }
+
+        private int ScoreRetreat(BattleState state, BattleUnit unit)
+        {
+            if (CanDamage(state, unit.Side))
+            {
+                return UtilityScore.Combine(
+                [
+                    NotNeutral(state, unit.Side),
+                    Leader(unit),
+                    AliveAllies(state, unit),
+                    Safe(state, unit),
+                    MaxHitpoints(state, unit),
+                    PowerRatio(state, unit.Side)
+                ]);
+            }
+            else
+            {
+                return UtilityScore.Combine(
+                [
+                    NotNeutral(state, unit.Side),
+                    Leader(unit)
+                ]);
             }
         }
 
@@ -96,7 +112,7 @@ internal sealed partial class BattleAiPlanner
         private UtilityScore.Consideration PowerRatio(BattleState state, BattleSide side)
         {
             WorldAiEstimator.PowerEstimate estimate = Estimator.EstimatePower(state);
-            int power = CanDamage(state, side) ? estimate.GetPower(side) : 0;
+            int power = estimate.GetPower(side);
             int enemyPower = estimate.GetPower(side.GetOpposite());
 
             return UtilityScore.Ratio(enemyPower, power + enemyPower, PowerRatioCurve);
