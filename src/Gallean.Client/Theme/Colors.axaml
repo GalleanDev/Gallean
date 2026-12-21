@@ -1796,11 +1796,6 @@
     <GradientStop Offset="0" Color="{x:Static local:Theme+World+EndTurn.SlotHoverOverlayCenterColor}" />
     <GradientStop Offset="1" Color="{x:Static local:Theme+World+EndTurn.SlotHoverOverlayEdgeColor}" />
   </RadialGradientBrush>
-  <RadialGradientBrush x:Key="WorldEndTurnSlotSelectedEmberGradientBrush" Center="50%,100%" GradientOrigin="50%,100%" RadiusX="95%" RadiusY="95%">
-    <GradientStop Offset="0" Color="{x:Static local:Theme+World+EndTurn.SlotSelectedEmberCoreColor}" />
-    <GradientStop Offset="0.4" Color="{x:Static local:Theme+World+EndTurn.SlotSelectedEmberColor}" />
-    <GradientStop Offset="1" Color="{x:Static local:Theme+World+EndTurn.SlotSelectedEmberFadeColor}" />
-  </RadialGradientBrush>
   <RadialGradientBrush x:Key="WorldEndTurnHighlightOverlayGradientBrush" Center="50%,50%" GradientOrigin="50%,50%" RadiusX="50%" RadiusY="50%">
     <GradientStop Offset="0" Color="{x:Static local:Theme+World+EndTurn.HighlightOverlayCenterColor}" />
     <GradientStop Offset="0.62" Color="{x:Static local:Theme+World+EndTurn.HighlightOverlayInnerColor}" />

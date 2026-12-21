@@ -390,7 +390,7 @@
         <Panel Background="Transparent">
           <Border x:Name="SelectedGlow" />
           <ContentPresenter x:Name="SlotContent" Content="{TemplateBinding Content}" />
-          <Border x:Name="SelectedEmber" />
+          <Border x:Name="SelectedEdge" />
           <Border x:Name="HoverOverlay" />
           <Border x:Name="DisabledOverlay" />
         </Panel>
@@ -421,33 +421,20 @@
   </Style>
   <Style Selector="Button.world-slot /template/ Border#SelectedGlow">
     <Setter Property="IsVisible" Value="False" />
-    <Setter Property="Margin" Value="0" />
     <Setter Property="Background" Value="{StaticResource WorldEndTurnSlotSelectedGlowBrush}" />
   </Style>
   <Style Selector="Button.world-slot.selected /template/ Border#SelectedGlow">
     <Setter Property="IsVisible" Value="True" />
-    <Style.Animations>
-      <Animation Duration="0:0:0.7" IterationCount="Infinite" PlaybackDirection="Alternate" Easing="SineEaseInOut">
-        <KeyFrame Cue="0%">
-          <Setter Property="Effect">
-            <DropShadowEffect OffsetX="0" OffsetY="0" BlurRadius="18" Opacity="0.8" Color="{x:Static local:Theme+World+EndTurn.SlotSelectedGlowColor}" />
-          </Setter>
-        </KeyFrame>
-        <KeyFrame Cue="100%">
-          <Setter Property="Effect">
-            <DropShadowEffect OffsetX="0" OffsetY="0" BlurRadius="30" Opacity="1" Color="{x:Static local:Theme+World+EndTurn.SlotSelectedGlowColor}" />
-          </Setter>
-        </KeyFrame>
-      </Animation>
-    </Style.Animations>
+    <Setter Property="Effect">
+      <DropShadowEffect OffsetX="0" OffsetY="0" BlurRadius="22" Opacity="1" Color="{x:Static local:Theme+World+EndTurn.SlotSelectedGlowColor}" />
+    </Setter>
   </Style>
-  <Style Selector="Button.world-slot /template/ Border#SelectedEmber">
+  <Style Selector="Button.world-slot /template/ Border#SelectedEdge">
     <Setter Property="IsVisible" Value="False" />
-    <Setter Property="Background" Value="{StaticResource WorldEndTurnSlotSelectedEmberGradientBrush}" />
     <Setter Property="BorderBrush" Value="{StaticResource WorldEndTurnSlotSelectedEdgeBrush}" />
-    <Setter Property="BorderThickness" Value="2" />
+    <Setter Property="BorderThickness" Value="1.5" />
   </Style>
-  <Style Selector="Button.world-slot.selected /template/ Border#SelectedEmber">
+  <Style Selector="Button.world-slot.selected /template/ Border#SelectedEdge">
     <Setter Property="IsVisible" Value="True" />
     <Style.Animations>
       <Animation Duration="0:0:0.7" IterationCount="Infinite" PlaybackDirection="Alternate" Easing="SineEaseInOut">
