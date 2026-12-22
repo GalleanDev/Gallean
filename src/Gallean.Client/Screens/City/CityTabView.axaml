@@ -110,7 +110,7 @@
         </MultiBinding>
       </Setter>
     </Style>
-    <Style Selector="ItemsControl.unit-grid Button.slot ToolTip">
+    <Style Selector="ItemsControl.unit-grid Button.slot > Popup > ToolTip">
       <Setter Property="MinHeight" Value="52" />
       <Setter Property="Padding" Value="22,0" />
       <Setter Property="Foreground" Value="{StaticResource PrimaryTextBrush}" />
@@ -127,7 +127,7 @@
         </ControlTemplate>
       </Setter>
     </Style>
-    <Style Selector="ItemsControl.unit-grid Button.slot ToolTip /template/ Border.target-price-body">
+    <Style Selector="ItemsControl.unit-grid Button.slot > Popup > ToolTip /template/ Border.target-price-body">
       <Setter Property="Margin" Value="4" />
       <Setter Property="CornerRadius" Value="22" />
       <Setter Property="Background" Value="{StaticResource HudPanelBrush}" />
