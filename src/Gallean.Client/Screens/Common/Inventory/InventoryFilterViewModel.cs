@@ -6,19 +6,7 @@ internal sealed partial class InventoryFilterViewModel(InventoryFilterType type)
 {
     public InventoryFilterType Type => type;
 
-    public IconMoniker Icon => type switch
-    {
-        InventoryFilterType.All => IconMoniker.Tiles,
-        InventoryFilterType.Artifact => IconMoniker.Artifact,
-        InventoryFilterType.Tome => IconMoniker.Tome,
-        InventoryFilterType.Banner => IconMoniker.Banner,
-        InventoryFilterType.Boots => IconMoniker.Boot,
-        InventoryFilterType.Potion => IconMoniker.Potion,
-        InventoryFilterType.BattleItem => IconMoniker.AbilityOrbUse,
-        InventoryFilterType.SpellItem => IconMoniker.Magic,
-        InventoryFilterType.Valuable => IconMoniker.Coins,
-        InventoryFilterType.Special => IconMoniker.Quest
-    };
+    public IconMoniker Icon => InventoryFilterIconResolver.Resolve(type);
 
     public string Name => InventoryFilterFormatter.FormatName(type);
 

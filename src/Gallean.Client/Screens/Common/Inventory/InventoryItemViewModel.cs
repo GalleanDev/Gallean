@@ -7,6 +7,7 @@ internal sealed record InventoryItemViewModel : IGroupDragSource, IDropTarget, I
         WorldItemId itemId,
         int count,
         InventoryItemType type,
+        IconMoniker badge,
         AssetSpriteKey.ItemIcon? spriteKey,
         string name,
         string description,
@@ -19,6 +20,7 @@ internal sealed record InventoryItemViewModel : IGroupDragSource, IDropTarget, I
         ItemId = itemId;
         Count = count;
         Type = type;
+        Badge = badge;
         SpriteKey = spriteKey;
         Name = name;
         Description = description;
@@ -30,6 +32,7 @@ internal sealed record InventoryItemViewModel : IGroupDragSource, IDropTarget, I
     public WorldItemId ItemId { get; }
     public int Count { get; }
     public InventoryItemType Type { get; }
+    public IconMoniker Badge { get; }
 
     public InventorySlotReference Reference => new(Inventory, Index, 1);
     public InventorySlotReference GroupReference => new(Inventory, Index, Count);
@@ -84,6 +87,7 @@ internal sealed record InventoryItemViewModel : IGroupDragSource, IDropTarget, I
                ItemId == other.ItemId &&
                Count == other.Count &&
                Type == other.Type &&
+               Badge == other.Badge &&
                SpriteKey == other.SpriteKey &&
                Name == other.Name &&
                Description == other.Description &&
@@ -99,6 +103,7 @@ internal sealed record InventoryItemViewModel : IGroupDragSource, IDropTarget, I
         hash.Add(ItemId);
         hash.Add(Count);
         hash.Add(Type);
+        hash.Add(Badge);
         hash.Add(SpriteKey);
         hash.Add(Name);
         hash.Add(Description);
