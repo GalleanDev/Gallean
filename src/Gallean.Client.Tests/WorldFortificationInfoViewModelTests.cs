@@ -56,10 +56,10 @@ public sealed class WorldFortificationInfoViewModelTests
         {
             Assert.That(info.Title, Is.EqualTo("Trent"));
             Assert.That(FormatLines(info.Lines), Is.EqualTo(["City level: Capital", "Owner: Empire", "Hit point regeneration per turn: 35%"]));
-            Assert.That(info.VisitingStackTitle, Is.Null);
-            Assert.That(info.VisitingStack.Units, Is.Empty);
+            Assert.That(info.StackTitle, Is.Null);
+            Assert.That(info.Stack.Units, Is.Empty);
             Assert.That(info.Note, Is.Null);
-            Assert.That(info.Defenses.Units, Is.Empty);
+            Assert.That(info.Garrison.Units, Is.Empty);
         }
     }
 
@@ -112,10 +112,10 @@ public sealed class WorldFortificationInfoViewModelTests
         {
             Assert.That(info.Title, Is.EqualTo("Hemwyk Court"));
             Assert.That(FormatLines(info.Lines), Is.EqualTo(["City level: 2", "Owner: Mountain Clans", "Hit point regeneration per turn: 15%"]));
-            Assert.That(info.VisitingStackTitle, Is.Null);
-            Assert.That(info.VisitingStack.Units, Is.Empty);
+            Assert.That(info.StackTitle, Is.Null);
+            Assert.That(info.Stack.Units, Is.Empty);
             Assert.That(info.Note, Is.Null);
-            Assert.That(info.Defenses.Units, Is.EqualTo(new List<WorldUnitGroupInfoUnitViewModel>
+            Assert.That(info.Garrison.Units, Is.EqualTo(new List<WorldUnitGroupInfoUnitViewModel>
             {
                 new(
                     new AssetSpriteKey.UnitFace(soldierDefinition.Id) { ModId = null },
@@ -129,7 +129,7 @@ public sealed class WorldFortificationInfoViewModelTests
                     ColumnSpan: 1,
                     Statuses: [])
             }));
-            Assert.That(info.Defenses.IsFacingLeft, Is.True);
+            Assert.That(info.Garrison.IsFacingLeft, Is.True);
         }
     }
 
@@ -174,10 +174,10 @@ public sealed class WorldFortificationInfoViewModelTests
         {
             Assert.That(info.Title, Is.EqualTo("Hemwyk Court (RIOT)"));
             Assert.That(FormatLines(info.Lines), Is.EqualTo(["City level: 2", "Owner: Mountain Clans", "Hit point regeneration per turn: 15%"]));
-            Assert.That(info.VisitingStackTitle, Is.Null);
-            Assert.That(info.VisitingStack.Units, Is.Empty);
+            Assert.That(info.StackTitle, Is.Null);
+            Assert.That(info.Stack.Units, Is.Empty);
             Assert.That(info.Note, Is.Null);
-            Assert.That(info.Defenses.Units, Is.Empty);
+            Assert.That(info.Garrison.Units, Is.Empty);
         }
     }
 
@@ -231,10 +231,10 @@ public sealed class WorldFortificationInfoViewModelTests
         {
             Assert.That(info.Title, Is.EqualTo("Hemwyk Court"));
             Assert.That(FormatLines(info.Lines), Is.EqualTo(["City level: 1", "Owner: Mountain Clans", "Hit point regeneration per turn: 10%"]));
-            Assert.That(info.VisitingStackTitle, Is.Null);
-            Assert.That(info.VisitingStack.Units, Is.Empty);
+            Assert.That(info.StackTitle, Is.Null);
+            Assert.That(info.Stack.Units, Is.Empty);
             Assert.That(info.Note, Is.EqualTo("A thief must spy on this city to gain information about it."));
-            Assert.That(info.Defenses.Units, Is.Empty);
+            Assert.That(info.Garrison.Units, Is.Empty);
         }
     }
 
@@ -291,12 +291,12 @@ public sealed class WorldFortificationInfoViewModelTests
         {
             Assert.That(info.Title, Is.EqualTo("Hemwyk Court"));
             Assert.That(FormatLines(info.Lines), Is.EqualTo(["City level: 1", "Owner: Mountain Clans", "Hit point regeneration per turn: 10%"]));
-            Assert.That(info.VisitingStackTitle, Is.Null);
-            Assert.That(info.VisitingStack.Units, Is.Empty);
-            Assert.That(info.VisitingStackExperienceLine, Is.Null);
-            Assert.That(info.DefensesExperienceLine, Is.Null);
+            Assert.That(info.StackTitle, Is.Null);
+            Assert.That(info.Stack.Units, Is.Empty);
+            Assert.That(info.StackExperienceLine, Is.Null);
+            Assert.That(info.GarrisonExperienceLine, Is.Null);
             Assert.That(info.Note, Is.Null);
-            Assert.That(info.Defenses.Units, Is.EqualTo(new List<WorldUnitGroupInfoUnitViewModel>
+            Assert.That(info.Garrison.Units, Is.EqualTo(new List<WorldUnitGroupInfoUnitViewModel>
             {
                 new(
                     new AssetSpriteKey.UnitFace(soldierDefinition.Id) { ModId = null },
@@ -357,7 +357,7 @@ public sealed class WorldFortificationInfoViewModelTests
             RiotTurns: 0,
             GrowthTurn: 0);
 
-        WorldStack visitingStack = TestHelpers.SimpleStack(
+        WorldStack stack = TestHelpers.SimpleStack(
             new WorldStackId("Stack1"),
             neutral.Id,
             city.Entrance,
@@ -375,14 +375,14 @@ public sealed class WorldFortificationInfoViewModelTests
             .WithDefinition(TestHelpers.SimpleCityDefinition(new WorldCityDefinitionId(WorldRace.Neutral, 1), WorldResourceSet.Empty))
             .WithSubrace(TestHelpers.NeutralSubrace)
             .WithCity(city)
-            .WithStack(visitingStack)
+            .WithStack(stack)
             .BuildSession();
 
         WorldFortificationInfoViewModel info = WorldFortificationInfoViewModel.CreateCity(
             session.World.State,
             player.Id,
             city,
-            visitingStack,
+            stack,
             engine.Definitions,
             TestGameTextProvider.Instance,
             engine.UnitStats);
@@ -391,9 +391,9 @@ public sealed class WorldFortificationInfoViewModelTests
         {
             Assert.That(info.Title, Is.EqualTo("Hemwyk Court"));
             Assert.That(FormatLines(info.Lines), Is.EqualTo(["City level: 1", "Owner: Neutral", "Hit point regeneration per turn: 10%"]));
-            Assert.That(info.VisitingStackTitle, Is.EqualTo("Ogre's party"));
-            Assert.That(Assert.NotNull(info.VisitingStackExperienceLine).Text, Is.EqualTo("Experience for victory: 40"));
-            Assert.That(Assert.NotNull(info.DefensesExperienceLine).Text, Is.EqualTo("Experience for victory: 25"));
+            Assert.That(info.StackTitle, Is.EqualTo("Ogre's party"));
+            Assert.That(Assert.NotNull(info.StackExperienceLine).Text, Is.EqualTo("Experience for victory: 40"));
+            Assert.That(Assert.NotNull(info.GarrisonExperienceLine).Text, Is.EqualTo("Experience for victory: 25"));
             Assert.That(info.Note, Is.Null);
         }
     }

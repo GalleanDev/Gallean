@@ -533,7 +533,7 @@
                       IsVisible="{Binding Note, Converter={x:Static ObjectConverters.IsNull}}">
                   <local:OutlinedTextBlock Grid.Column="0"
                                            Grid.Row="0"
-                                           Text="{Binding VisitingStackTitle}"
+                                           Text="{Binding StackTitle}"
                                            Classes="body unit-group-info-header"
                                            Foreground="{StaticResource ParchmentInkBrush}"
                                            HorizontalAlignment="Center"
@@ -545,21 +545,21 @@
                                            Foreground="{StaticResource ParchmentInkBrush}"
                                            HorizontalAlignment="Center" />
                   <StackPanel Grid.Column="0" Grid.Row="1" Spacing="8" ClipToBounds="False">
-                    <ContentControl Content="{Binding VisitingStack}"
+                    <ContentControl Content="{Binding Stack}"
                                     ContentTemplate="{StaticResource UnitGroupInfoGridTemplate}"
                                     ClipToBounds="False" />
-                    <ContentControl Content="{Binding VisitingStackExperienceLine}"
+                    <ContentControl Content="{Binding StackExperienceLine}"
                                     ContentTemplate="{StaticResource UnitGroupInfoLineTemplate}"
-                                    IsVisible="{Binding VisitingStackExperienceLine, Converter={x:Static ObjectConverters.IsNotNull}}"
+                                    IsVisible="{Binding StackExperienceLine, Converter={x:Static ObjectConverters.IsNotNull}}"
                                     HorizontalAlignment="Center" />
                   </StackPanel>
                   <StackPanel Grid.Column="1" Grid.Row="1" Spacing="8" ClipToBounds="False">
-                    <ContentControl Content="{Binding Defenses}"
+                    <ContentControl Content="{Binding Garrison}"
                                     ContentTemplate="{StaticResource UnitGroupInfoGridTemplate}"
                                     ClipToBounds="False" />
-                    <ContentControl Content="{Binding DefensesExperienceLine}"
+                    <ContentControl Content="{Binding GarrisonExperienceLine}"
                                     ContentTemplate="{StaticResource UnitGroupInfoLineTemplate}"
-                                    IsVisible="{Binding DefensesExperienceLine, Converter={x:Static ObjectConverters.IsNotNull}}"
+                                    IsVisible="{Binding GarrisonExperienceLine, Converter={x:Static ObjectConverters.IsNotNull}}"
                                     HorizontalAlignment="Center" />
                   </StackPanel>
                 </Grid>

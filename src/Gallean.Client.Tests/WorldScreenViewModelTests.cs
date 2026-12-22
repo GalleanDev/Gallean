@@ -5808,9 +5808,9 @@ public sealed class WorldScreenViewModelTests
             Assert.That(info.Title, Is.EqualTo("Hemwyk Court"));
             Assert.That(FormatLines(info.Lines), Is.EqualTo(["City level: 1", "Owner: Mountain Clans", "Hit point regeneration per turn: 10%"]));
             Assert.That(info.Note, Is.Null);
-            Assert.That(info.VisitingStackTitle, Is.Null);
-            Assert.That(info.VisitingStack.Units, Is.Empty);
-            Assert.That(info.Defenses.Units, Is.Empty);
+            Assert.That(info.StackTitle, Is.Null);
+            Assert.That(info.Stack.Units, Is.Empty);
+            Assert.That(info.Garrison.Units, Is.Empty);
         }
     }
 
@@ -5898,7 +5898,7 @@ public sealed class WorldScreenViewModelTests
     }
 
     [Test]
-    public void CityVisitingStackInfoTest()
+    public void CityStackInfoTest()
     {
         WorldMap map = TestHelpers.SimpleMap(5, 4);
         WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Dwarf, map);
@@ -5950,17 +5950,17 @@ public sealed class WorldScreenViewModelTests
             Assert.That(info.Title, Is.EqualTo("Hemwyk Court"));
             Assert.That(FormatLines(info.Lines), Is.EqualTo(["City level: 2", "Owner: Mountain Clans", "Hit point regeneration per turn: 15%"]));
             Assert.That(info.Note, Is.Null);
-            Assert.That(info.VisitingStackTitle, Is.EqualTo("name's party"));
-            Assert.That(info.VisitingStack.Units, Is.EqualTo(new WorldUnitGroupInfoUnitViewModel[]
+            Assert.That(info.StackTitle, Is.EqualTo("name's party"));
+            Assert.That(info.Stack.Units, Is.EqualTo(new WorldUnitGroupInfoUnitViewModel[]
             {
                 new(new AssetSpriteKey.UnitFace(leader.Id) { ModId = null }, "name", 100, 100, IsAlive: true, HighLevelRank: 0, Row: 2, Column: 1, ColumnSpan: 1, Statuses: [])
             }));
-            Assert.That(info.VisitingStack.IsFacingLeft, Is.False);
-            Assert.That(info.Defenses.Units, Is.EqualTo(new WorldUnitGroupInfoUnitViewModel[]
+            Assert.That(info.Stack.IsFacingLeft, Is.False);
+            Assert.That(info.Garrison.Units, Is.EqualTo(new WorldUnitGroupInfoUnitViewModel[]
             {
                 new(new AssetSpriteKey.UnitFace(guard.Id) { ModId = null }, "name", 50, 50, IsAlive: true, HighLevelRank: 0, Row: 2, Column: 0, ColumnSpan: 1, Statuses: [])
             }));
-            Assert.That(info.Defenses.IsFacingLeft, Is.True);
+            Assert.That(info.Garrison.IsFacingLeft, Is.True);
         }
     }
 

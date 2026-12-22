@@ -6,17 +6,17 @@ internal sealed record WorldFortificationInfoViewModel(
     string Title,
     IReadOnlyList<TextSpans> Lines,
     string? Note,
-    string? VisitingStackTitle,
-    WorldUnitGroupInfoGridViewModel VisitingStack,
-    TextSpans? VisitingStackExperienceLine,
-    WorldUnitGroupInfoGridViewModel Defenses,
-    TextSpans? DefensesExperienceLine) : WorldPositionInfoViewModel
+    string? StackTitle,
+    WorldUnitGroupInfoGridViewModel Stack,
+    TextSpans? StackExperienceLine,
+    WorldUnitGroupInfoGridViewModel Garrison,
+    TextSpans? GarrisonExperienceLine) : WorldPositionInfoViewModel
 {
     public static WorldFortificationInfoViewModel CreateCapital(
         WorldState world,
         WorldPlayerId viewPlayerId,
         WorldCapital capital,
-        WorldStack? visitingStack,
+        WorldStack? stack,
         IGameDefinitionProvider definitions,
         IGameTextProvider texts,
         IUnitStatsProvider stats)
@@ -32,7 +32,7 @@ internal sealed record WorldFortificationInfoViewModel(
             race.CapitalRegeneration,
             capital,
             owner,
-            visitingStack,
+            stack,
             world,
             viewPlayerId,
             definitions,
@@ -44,7 +44,7 @@ internal sealed record WorldFortificationInfoViewModel(
         WorldState world,
         WorldPlayerId viewPlayerId,
         WorldCity city,
-        WorldStack? visitingStack,
+        WorldStack? stack,
         IGameDefinitionProvider definitions,
         IGameTextProvider texts,
         IUnitStatsProvider stats)
@@ -60,7 +60,7 @@ internal sealed record WorldFortificationInfoViewModel(
             definition.Regeneration,
             city,
             owner,
-            visitingStack,
+            stack,
             world,
             viewPlayerId,
             definitions,
@@ -74,7 +74,7 @@ internal sealed record WorldFortificationInfoViewModel(
         int regeneration,
         WorldFortification fortification,
         WorldPlayer owner,
-        WorldStack? visitingStack,
+        WorldStack? stack,
         WorldState world,
         WorldPlayerId viewPlayerId,
         IGameDefinitionProvider definitions,
@@ -84,22 +84,22 @@ internal sealed record WorldFortificationInfoViewModel(
         string raceName = WorldPlayerFormatter.FormatRaceName(definitions, texts, owner);
         TextSpans ownerLine = TrSpans("Owner: {0:*}", raceName);
         TextSpans regenerationLine = TrSpans("Hit point regeneration per turn: {0:*}", Tr("{0}%", regeneration));
-        string? visitingStackTitle = FormatVisitingStackTitle(visitingStack, definitions, texts);
+        string? stackTitle = FormatStackTitle(stack, definitions, texts);
 
         if (WorldVisibility.KnowsPlayerContents(world, viewPlayerId, owner.Id))
         {
-            WorldUnitGroupInfoGridViewModel visitingStackGrid = CreateVisitingStack(visitingStack, world, viewPlayerId, definitions, texts, stats);
-            WorldUnitGroupInfoGridViewModel defensesGrid = WorldUnitGroupInfoGridViewModel.Create(fortification.Garrison, isFacingLeft: true, owner, definitions, texts, stats);
+            WorldUnitGroupInfoGridViewModel stackGrid = CreateStackGrid(stack, world, viewPlayerId, definitions, texts, stats);
+            WorldUnitGroupInfoGridViewModel garrisonGrid = WorldUnitGroupInfoGridViewModel.Create(fortification.Garrison, isFacingLeft: true, owner, definitions, texts, stats);
 
             return new WorldFortificationInfoViewModel(
                 title,
                 [levelLine, ownerLine, regenerationLine],
                 null,
-                visitingStackTitle,
-                visitingStackGrid,
-                FormatExperienceLine(owner, visitingStackGrid),
-                defensesGrid,
-                FormatExperienceLine(owner, defensesGrid));
+                stackTitle,
+                stackGrid,
+                FormatExperienceLine(owner, stackGrid),
+                garrisonGrid,
+                FormatExperienceLine(owner, garrisonGrid));
         }
         else
         {
@@ -107,7 +107,7 @@ internal sealed record WorldFortificationInfoViewModel(
                 title,
                 [levelLine, ownerLine, regenerationLine],
                 Tr("A thief must spy on this city to gain information about it."),
-                visitingStackTitle,
+                stackTitle,
                 WorldUnitGroupInfoGridViewModel.Empty,
                 null,
                 WorldUnitGroupInfoGridViewModel.Empty,
@@ -115,19 +115,19 @@ internal sealed record WorldFortificationInfoViewModel(
         }
     }
 
-    private static WorldUnitGroupInfoGridViewModel CreateVisitingStack(
-        WorldStack? visitingStack,
+    private static WorldUnitGroupInfoGridViewModel CreateStackGrid(
+        WorldStack? stack,
         WorldState world,
         WorldPlayerId viewPlayerId,
         IGameDefinitionProvider definitions,
         IGameTextProvider texts,
         IUnitStatsProvider stats)
     {
-        if (visitingStack is not null && WorldVisibility.KnowsPlayerContents(world, viewPlayerId, visitingStack.OwnerId))
+        if (stack is not null && WorldVisibility.KnowsPlayerContents(world, viewPlayerId, stack.OwnerId))
         {
-            WorldPlayer owner = world.Players[visitingStack.OwnerId];
+            WorldPlayer owner = world.Players[stack.OwnerId];
 
-            return WorldUnitGroupInfoGridViewModel.Create(visitingStack.Units, isFacingLeft: false, owner, definitions, texts, stats);
+            return WorldUnitGroupInfoGridViewModel.Create(stack.Units, isFacingLeft: false, owner, definitions, texts, stats);
         }
         else
         {
@@ -147,11 +147,11 @@ internal sealed record WorldFortificationInfoViewModel(
         }
     }
 
-    private static string? FormatVisitingStackTitle(WorldStack? visitingStack, IGameDefinitionProvider definitions, IGameTextProvider texts)
+    private static string? FormatStackTitle(WorldStack? stack, IGameDefinitionProvider definitions, IGameTextProvider texts)
     {
-        if (visitingStack is not null)
+        if (stack is not null)
         {
-            (WorldUnit leader, GridPosition _, UnitDefinition _) = visitingStack.GetLeader(definitions);
+            (WorldUnit leader, GridPosition _, UnitDefinition _) = stack.GetLeader(definitions);
             string leaderName = UnitNameResolver.Resolve(leader, definitions, texts);
 
             return Tr("{0}'s party", leaderName);
