@@ -272,6 +272,7 @@
   <Style Selector="Canvas.world-minimap">
     <Setter Property="Width" Value="292.5" />
     <Setter Property="Height" Value="189" />
+    <Setter Property="Margin" Value="0,0,-1,0" />
     <Setter Property="HorizontalAlignment" Value="Right" />
     <Setter Property="VerticalAlignment" Value="Top" />
   </Style>
@@ -297,6 +298,7 @@
 
   <Style Selector="Panel.world-end-turn">
     <Setter Property="Width" Value="627.78" />
+    <Setter Property="Margin" Value="0,0,-1,-1" />
     <Setter Property="HorizontalAlignment" Value="Right" />
     <Setter Property="VerticalAlignment" Value="Bottom" />
   </Style>
