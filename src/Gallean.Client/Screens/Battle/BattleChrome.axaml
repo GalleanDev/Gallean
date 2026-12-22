@@ -210,15 +210,15 @@
     <Setter Property="IsVisible" Value="False" />
   </Style>
   <Style Selector="Panel.iron-panel StackPanel.slots">
-    <Setter Property="Margin" Value="69.17,119.51,0,0" />
-    <Setter Property="Spacing" Value="0.87" />
+    <Setter Property="Margin" Value="62.82,119.51,0,0" />
+    <Setter Property="Spacing" Value="4.68" />
   </Style>
   <Style Selector="Panel.iron-panel.mirrored StackPanel.slots">
-    <Setter Property="Margin" Value="234.35,119.51,0,0" />
+    <Setter Property="Margin" Value="228,119.51,0,0" />
   </Style>
   <Style Selector="Panel.iron-panel > Canvas.slots">
     <Setter Property="Width" Value="246.71" />
-    <Setter Property="Height" Value="65.77" />
+    <Setter Property="Height" Value="63.3" />
     <Setter Property="Margin" Value="61.13,119.4,0,0" />
     <Setter Property="HorizontalAlignment" Value="Left" />
     <Setter Property="VerticalAlignment" Value="Top" />
@@ -229,20 +229,20 @@
     <Setter Property="Margin" Value="226.31,119.4,0,0" />
   </Style>
   <Style Selector="Panel.iron-panel > Canvas.slots > Border.backdrop">
-    <Setter Property="Canvas.Top" Value="2.38" />
+    <Setter Property="Canvas.Top" Value="1.38" />
     <Setter Property="Width" Value="246.71" />
-    <Setter Property="Height" Value="57.79" />
+    <Setter Property="Height" Value="58.79" />
     <Setter Property="CornerRadius" Value="3.28" />
     <Setter Property="Background" Value="{StaticResource BattleUnitPanelBackdropBrush}" />
   </Style>
   <Style Selector="Panel.iron-panel > Canvas.slots > Panel.iron-socket-row">
-    <Setter Property="Canvas.Left" Value="-13.45" />
+    <Setter Property="Canvas.Left" Value="-30.84" />
   </Style>
   <Style Selector="Panel.iron-panel > Canvas.slots > Panel.iron-socket-row > LayoutTransformControl">
     <Setter Property="LayoutTransform" Value="rotate(90deg) scale(0.9395)" />
   </Style>
   <Style Selector="Panel.iron-panel > Canvas.slots > Panel.iron-socket-row > LayoutTransformControl > DockPanel">
-    <Setter Property="Height" Value="291.2" />
+    <Setter Property="Height" Value="328.25" />
   </Style>
   <Style Selector="Button.battle-plate">
     <Setter Property="Width" Value="59.48" />

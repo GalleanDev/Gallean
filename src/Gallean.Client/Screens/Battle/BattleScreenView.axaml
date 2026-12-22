@@ -258,8 +258,6 @@
             <Panel Classes="iron-socket-row cached">
               <LayoutTransformControl>
                 <DockPanel>
-                  <Image DockPanel.Dock="Top" Source="avares://Gallean.Client/Theme/Assets/IronSocketColumnTop.webp" />
-                  <Image DockPanel.Dock="Bottom" Source="avares://Gallean.Client/Theme/Assets/IronSocketColumnBottom.webp" />
                   <local:TextureColumnVisual />
                 </DockPanel>
               </LayoutTransformControl>
@@ -335,8 +333,6 @@
             <Panel Classes="iron-socket-row cached">
               <LayoutTransformControl>
                 <DockPanel>
-                  <Image DockPanel.Dock="Top" Source="avares://Gallean.Client/Theme/Assets/IronSocketColumnTop.webp" />
-                  <Image DockPanel.Dock="Bottom" Source="avares://Gallean.Client/Theme/Assets/IronSocketColumnBottom.webp" />
                   <local:TextureColumnVisual />
                 </DockPanel>
               </LayoutTransformControl>
