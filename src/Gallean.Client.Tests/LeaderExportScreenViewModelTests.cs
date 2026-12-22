@@ -147,6 +147,67 @@ public sealed class LeaderExportScreenViewModelTests
     }
 
     [Test]
+    public void EquippedItemsTest()
+    {
+        ItemDefinitionId bannerId = new("G000IG1001");
+        WorldItem firstBanner = new(new WorldItemId("S107IM9001"), bannerId, Charges: null);
+        WorldItem secondBanner = new(new WorldItemId("S107IM9002"), bannerId, Charges: null);
+        WorldItem spareBanner = new(new WorldItemId("S107IM9003"), bannerId, Charges: null);
+
+        GameLoader gameLoader = new(new RandomProvider(0), GameDataCommon.Path, mod: null);
+        (GameSession startSession, _) = gameLoader.LoadScenario("S107SC0000", customScenario: null, worldState: null, Language.English);
+        WorldState state = startSession.World.State;
+        WorldStack stack = state.Stacks[new WorldStackId("S107KC0000")];
+        (WorldUnit leader, _, _) = stack.GetLeader(startSession.EngineContext.Definitions);
+
+        WorldStack first = stack with
+        {
+            Equipment = LeaderEquipment.Empty.With(LeaderEquipmentSlot.Banner, firstBanner),
+            Inventory = new WorldInventory([spareBanner]),
+            BattlesWon = 2
+        };
+        WorldStack second = stack with
+        {
+            Id = new WorldStackId("S107KC9999"),
+            Position = new WorldPosition(stack.Position.X + 1, stack.Position.Y),
+            Units = new UnitGrid<WorldUnit>.Builder()
+                .Place(leader with { Id = new WorldUnitId("S107UN9999") }, GridPosition.FrontCenter, false)
+                .Build(),
+            Equipment = LeaderEquipment.Empty.With(LeaderEquipmentSlot.Banner, secondBanner),
+            Inventory = new WorldInventory([]),
+            BattlesWon = 1
+        };
+
+        (GameSession session, IGameTextProvider texts) = gameLoader.LoadScenario(
+            "S107SC0000",
+            customScenario: null,
+            state with { Stacks = state.Stacks.SetItem(first.Id, first).SetItem(second.Id, second) },
+            Language.English);
+        GameModel gameModel = new(session, texts, NullLog.Instance, SynchronousTaskScheduler.Instance);
+        using GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
+
+        LeaderExportScreenViewModel screen = new(gameModel, gameViewModel);
+
+        Assert.That(screen.Leaders.Select(row => row.StackId), Is.EqualTo([first.Id, second.Id]));
+        Assert.That(screen.Items[0].IsEquipped, Is.True);
+        Assert.That(screen.Items[0].Items, Is.EqualTo([firstBanner]));
+        Assert.That(screen.Items.Skip(1).Any(row => row.IsEquipped), Is.False);
+        Assert.That(screen.Items.Skip(1).SelectMany(row => row.Items), Is.SupersetOf([secondBanner, spareBanner]));
+
+        screen.Items[0].AddCommand.Execute(null);
+
+        Assert.That(screen.Items[0].Selected, Is.EqualTo(1));
+
+        screen.SelectedLeader = screen.Leaders[1];
+
+        Assert.That(screen.Items[0].IsEquipped, Is.True);
+        Assert.That(screen.Items[0].Items, Is.EqualTo([secondBanner]));
+        Assert.That(screen.Items[0].Selected, Is.EqualTo(0));
+        Assert.That(screen.Items.Skip(1).Any(row => row.IsEquipped), Is.False);
+        Assert.That(screen.ItemsTitle, Is.EqualTo("Items (1 / 5)"));
+    }
+
+    [Test]
     public async Task ExportAllItemsTest()
     {
         GameLoader gameLoader = new(new RandomProvider(0), GameDataCommon.Path, mod: null);

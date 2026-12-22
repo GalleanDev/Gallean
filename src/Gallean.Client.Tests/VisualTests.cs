@@ -5331,7 +5331,19 @@ public sealed class VisualTests
     {
         using Sandbox sb = Sandbox.Create();
 
-        GameModel gameModel = LoadScenario(null);
+        GameModel scenario = LoadScenario(null);
+
+        WorldState state = scenario.World.State;
+        WorldStack stack = state.Stacks[new WorldStackId("S107KC0000")];
+
+        WorldStack equipped = stack with
+        {
+            Equipment = LeaderEquipment.Empty.With(
+                LeaderEquipmentSlot.Banner,
+                new WorldItem(new WorldItemId("S107IM9001"), new ItemDefinitionId("G000IG1001"), Charges: null))
+        };
+
+        GameModel gameModel = LoadScenario(state with { Stacks = state.Stacks.SetItem(stack.Id, equipped) });
 
         (GameViewModel gameViewModel, GameView window) = Initialize(sb, BaseWidth, BaseHeight);
 
@@ -5343,8 +5355,8 @@ public sealed class VisualTests
         await WaitForWorldAsync(window);
 
         LeaderExportScreenViewModel screen = new(gameModel, gameViewModel);
-        screen.Items[1].AddCommand.Execute(null);
-        screen.Items[1].AddCommand.Execute(null);
+        screen.Items[2].AddCommand.Execute(null);
+        screen.Items[2].AddCommand.Execute(null);
         gameViewModel.OpenScreen(screen);
 
         await CaptureAsync(window);

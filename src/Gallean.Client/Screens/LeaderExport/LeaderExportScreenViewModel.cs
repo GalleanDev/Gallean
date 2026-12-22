@@ -59,6 +59,11 @@ internal sealed partial class LeaderExportScreenViewModel : AbstractGameScreenVi
     {
     }
 
+    partial void OnSelectedLeaderChanged(LeaderExportLeaderViewModel? value)
+    {
+        RefreshItems();
+    }
+
     public void AddItem(LeaderExportItemViewModel row)
     {
         foreach (WorldItem item in row.Items)
@@ -184,8 +189,33 @@ internal sealed partial class LeaderExportScreenViewModel : AbstractGameScreenVi
     private IReadOnlyList<LeaderExportItemViewModel> BuildItems()
     {
         ImmutableArray<WorldItem> exportableItems = ScenarioExporter.GetExportableItems(WorldState, ViewPlayerId);
+        LeaderEquipment equipment = GetSelectedLeaderEquipment();
+        ImmutableArray<WorldItem> equippedItems = [.. exportableItems.Where(item => equipment.Items.ContainsValue(item))];
+        ImmutableArray<WorldItem> otherItems = [.. exportableItems.Where(item => !equipment.Items.ContainsValue(item))];
+
+        return
+        [
+            .. BuildItemRows(equippedItems, isEquipped: true),
+            .. BuildItemRows(otherItems, isEquipped: false)
+        ];
+    }
+
+    private LeaderEquipment GetSelectedLeaderEquipment()
+    {
+        if (SelectedLeader is not null)
+        {
+            return WorldState.Stacks[SelectedLeader.StackId].Equipment;
+        }
+        else
+        {
+            return LeaderEquipment.Empty;
+        }
+    }
+
+    private IReadOnlyList<LeaderExportItemViewModel> BuildItemRows(ImmutableArray<WorldItem> items, bool isEquipped)
+    {
         WorldResourceSet resources = WorldState.Players[ViewPlayerId].Resources;
-        ImmutableArray<ItemGroup> groups = ItemGroup.Build(exportableItems);
+        ImmutableArray<ItemGroup> groups = ItemGroup.Build(items);
         bool limitReached = selectedItems.Count >= scenarioExporter.ItemLimit;
         List<LeaderExportItemViewModel> result = [];
 
@@ -216,6 +246,7 @@ internal sealed partial class LeaderExportScreenViewModel : AbstractGameScreenVi
                 ItemFormatter.FormatName(GameModel.Definitions, GameModel.Texts, group.DefinitionId, group.Charges),
                 new OfferPriceViewModel(definition.Value),
                 selected,
+                isEquipped,
                 canAdd: selected < group.Items.Length && !limitReached,
                 details));
         }
