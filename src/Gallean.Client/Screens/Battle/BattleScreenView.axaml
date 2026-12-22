@@ -111,10 +111,10 @@
     </DataTemplate>
 
     <DataTemplate x:Key="ItemButtonsTemplate" x:DataType="local:BattleScreenViewModel">
-      <ItemsControl Width="134.52" ItemsSource="{Binding Items}" ClipToBounds="False">
+      <ItemsControl Width="127.79" ItemsSource="{Binding Items}" ClipToBounds="False">
         <ItemsControl.ItemsPanel>
           <ItemsPanelTemplate>
-            <StackPanel Orientation="Horizontal" Spacing="9.3" />
+            <StackPanel Orientation="Horizontal" Spacing="8.84" />
           </ItemsPanelTemplate>
         </ItemsControl.ItemsPanel>
         <ItemsControl.ItemTemplate>
@@ -234,7 +234,7 @@
                Classes.dwarf="{Binding LeftUnit.Race, Converter={x:Static local:EnumEqualsConverter.Instance}, ConverterParameter={x:Static contracts:WorldRace.Dwarf}}"
                Classes.elf="{Binding LeftUnit.Race, Converter={x:Static local:EnumEqualsConverter.Instance}, ConverterParameter={x:Static contracts:WorldRace.Elf}}">
           <Canvas>
-            <Panel Classes="battle-unit-face" Canvas.Left="33.22" Canvas.Top="49.24">
+            <Panel Classes="battle-unit-face" Canvas.Left="31.56" Canvas.Top="46.78">
               <Ellipse Classes="backdrop" />
               <Border Classes="battle-unit-portrait">
                 <Panel>
@@ -271,17 +271,17 @@
                           ClipToBounds="False"
                           IsVisible="{Binding IsPlayerTurn}" />
           <Canvas Classes="cached">
-            <local:OutlinedTextBlock Classes="battle-unit-name" Canvas.Left="33.22" Canvas.Top="49.24" Text="{Binding LeftUnit.Name}" />
+            <local:OutlinedTextBlock Classes="battle-unit-name" Canvas.Left="31.56" Canvas.Top="46.78" Text="{Binding LeftUnit.Name}" />
             <Ellipse Classes="battle-unit-face-target"
-                     Canvas.Left="33.22"
-                     Canvas.Top="49.24"
+                     Canvas.Left="31.56"
+                     Canvas.Top="46.78"
                      DataContext="{Binding LeftUnit}"
                      PointerPressed="OnUnitFacePointerPressed"
                      PointerReleased="OnUnitFacePointerReleased"
                      PointerCaptureLost="OnUnitFacePointerCaptureLost" />
             <ItemsControl Classes="status-badges status-large"
-                          Canvas.Left="423"
-                          Canvas.Bottom="105.65"
+                          Canvas.Left="401.85"
+                          Canvas.Bottom="84.27"
                           ItemsSource="{Binding LeftUnit.Statuses}"
                           ItemTemplate="{StaticResource UnitStatusBadgeTemplate}">
               <ItemsControl.ItemsPanel>
@@ -291,8 +291,8 @@
               </ItemsControl.ItemsPanel>
             </ItemsControl>
             <ContentControl Classes="focus-group"
-                            Canvas.Left="242.2"
-                            Canvas.Top="71.51"
+                            Canvas.Left="230.09"
+                            Canvas.Top="84.03"
                             Content="{Binding}"
                             ContentTemplate="{StaticResource ItemButtonsTemplate}"
                             ClipToBounds="False"
@@ -311,7 +311,7 @@
                Classes.dwarf="{Binding RightUnit.Race, Converter={x:Static local:EnumEqualsConverter.Instance}, ConverterParameter={x:Static contracts:WorldRace.Dwarf}}"
                Classes.elf="{Binding RightUnit.Race, Converter={x:Static local:EnumEqualsConverter.Instance}, ConverterParameter={x:Static contracts:WorldRace.Elf}}">
           <Canvas>
-            <Panel Classes="battle-unit-face" Canvas.Right="33.22" Canvas.Top="49.24">
+            <Panel Classes="battle-unit-face" Canvas.Right="31.56" Canvas.Top="46.78">
               <Ellipse Classes="backdrop" />
               <Border Classes="battle-unit-portrait">
                 <Panel>
@@ -348,17 +348,17 @@
                           ClipToBounds="False"
                           IsVisible="{Binding IsPlayerTurn}" />
           <Canvas Classes="cached">
-            <local:OutlinedTextBlock Classes="battle-unit-name" Canvas.Right="33.22" Canvas.Top="49.24" Text="{Binding RightUnit.Name}" />
+            <local:OutlinedTextBlock Classes="battle-unit-name" Canvas.Right="31.56" Canvas.Top="46.78" Text="{Binding RightUnit.Name}" />
             <Ellipse Classes="battle-unit-face-target"
-                     Canvas.Right="33.22"
-                     Canvas.Top="49.24"
+                     Canvas.Right="31.56"
+                     Canvas.Top="46.78"
                      DataContext="{Binding RightUnit}"
                      PointerPressed="OnUnitFacePointerPressed"
                      PointerReleased="OnUnitFacePointerReleased"
                      PointerCaptureLost="OnUnitFacePointerCaptureLost" />
             <ItemsControl Classes="status-badges status-large"
-                          Canvas.Right="423"
-                          Canvas.Bottom="105.65"
+                          Canvas.Right="401.85"
+                          Canvas.Bottom="84.27"
                           ItemsSource="{Binding RightUnit.Statuses}"
                           ItemTemplate="{StaticResource UnitStatusBadgeTemplate}">
               <ItemsControl.ItemsPanel>
@@ -368,8 +368,8 @@
               </ItemsControl.ItemsPanel>
             </ItemsControl>
             <ContentControl Classes="focus-group"
-                            Canvas.Right="242.2"
-                            Canvas.Top="71.51"
+                            Canvas.Right="230.09"
+                            Canvas.Top="84.03"
                             Content="{Binding}"
                             ContentTemplate="{StaticResource ItemButtonsTemplate}"
                             ClipToBounds="False"

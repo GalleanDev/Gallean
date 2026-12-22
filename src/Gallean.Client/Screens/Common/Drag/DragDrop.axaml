@@ -141,7 +141,7 @@
     <Setter Property="Margin" Value="3" />
   </Style>
   <Style Selector="Panel.drag-image-battle-item > Border">
-    <Setter Property="Height" Value="32.3" />
+    <Setter Property="Height" Value="30.68" />
     <Setter Property="VerticalAlignment" Value="Bottom" />
     <Setter Property="CornerRadius" Value="2.5" />
     <Setter Property="ClipToBounds" Value="True" />
@@ -149,12 +149,12 @@
   <Style Selector="Panel.drag-image-battle-item > Border > Image">
     <Setter Property="Stretch" Value="Fill" />
     <Setter Property="Source">
-      <CroppedBitmap Source="avares://Gallean.Client/Theme/Assets/IronPanelRight.webp" SourceRect="201,257,216,106" />
+      <CroppedBitmap Source="avares://Gallean.Client/Theme/Assets/IronPanelRight.webp" SourceRect="201,313,216,106" />
     </Setter>
   </Style>
   <Style Selector="Panel.drag-image-battle-item > local|BattleItemVisual">
-    <Setter Property="Width" Value="62.61" />
-    <Setter Property="Height" Value="76.03" />
+    <Setter Property="Width" Value="59.48" />
+    <Setter Property="Height" Value="72.23" />
     <Setter Property="HorizontalAlignment" Value="Center" />
     <Setter Property="VerticalAlignment" Value="Top" />
   </Style>

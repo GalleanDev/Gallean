@@ -19,8 +19,8 @@ internal sealed class DragDropBehavior(Control view)
     private static readonly Size SmallUnitImageSize = new(76, 91);
     private static readonly Size LargeUnitImageSize = new(156, 91);
     private static readonly Size ItemImageSize = new(78, 78);
-    private static readonly Size BattleItemImageSize = new(65.83, 82.57);
-    private static readonly Point BattleItemImageAnchor = new(32.92, 66.42);
+    private static readonly Size BattleItemImageSize = new(62.54, 78.44);
+    private static readonly Point BattleItemImageAnchor = new(31.27, 63.1);
     private static readonly Size SpellImageSize = new(64, 64);
 
     private DragDropViewModel? dragDrop;

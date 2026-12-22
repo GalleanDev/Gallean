@@ -1120,7 +1120,7 @@
   </Style>
 
   <Style Selector="Panel.iron-panel">
-    <Setter Property="Height" Value="206.62" />
+    <Setter Property="Height" Value="196.29" />
   </Style>
   <Style Selector="Panel.iron-panel > Grid">
     <Setter Property="UseLayoutRounding" Value="False" />
@@ -1129,10 +1129,10 @@
     <Setter Property="Fill" Value="Transparent" />
   </Style>
   <Style Selector="Panel.iron-panel > Grid > Path[(Grid.Column)=0]">
-    <Setter Property="Data" Value="M 0,206.62 L 12.19,199.92 L 24.38,164.56 L 36.57,131.65 L 48.76,111.54 L 60.95,104.83 L 124.95,104.55 L 124.95,206.62 Z" />
+    <Setter Property="Data" Value="M 14.94,196.29 L 23.16,172.43 L 34.74,141.16 L 46.32,122.06 L 57.9,115.68 L 118.7,115.42 L 118.7,196.29 Z" />
   </Style>
   <Style Selector="Panel.iron-panel > Grid > Path[(Grid.Column)=2]">
-    <Setter Property="Data" Value="M 0,206.62 L 0,104.26 L 7.01,104.22 L 16.77,95.69 L 28.96,79.23 L 41.15,64.61 L 53.34,62.17 L 197.18,62.17 L 202.05,56.07 L 211.81,41.45 L 224,36.57 L 236.19,24.38 L 248.38,18.29 L 263,18.29 L 284.95,12.19 L 297.14,7.31 L 321.52,3.66 L 345.9,4.27 L 370.28,14.02 L 394.66,25.6 L 419.04,51.2 L 431.23,78.02 L 436.1,170.66 L 437.32,206.62 Z" />
+    <Setter Property="Data" Value="M 0,196.29 L 0,115.14 L 6.66,115.11 L 15.93,107 L 27.51,91.36 L 39.09,77.48 L 50.67,75.16 L 190.21,75.16 L 187.32,59.06 L 191.95,53.27 L 201.22,39.38 L 212.8,34.74 L 224.38,23.16 L 235.96,17.38 L 249.85,17.38 L 270.7,11.58 L 282.28,6.94 L 305.44,3.48 L 328.6,4.06 L 351.77,13.32 L 374.93,24.32 L 398.09,48.64 L 409.67,74.12 L 414.3,162.13 L 415.45,196.29 Z" />
   </Style>
   <Style Selector="Panel.iron-panel > Grid > Image">
     <Setter Property="VerticalAlignment" Value="Bottom" />
@@ -1141,15 +1141,15 @@
   </Style>
   <Style Selector="Panel.iron-panel > Grid > Image[(Grid.Column)=0]">
     <Setter Property="Source" Value="avares://Gallean.Client/Theme/Assets/IronPanelLeft.webp" />
-    <Setter Property="Width" Value="127.39" />
-    <Setter Property="Height" Value="106.97" />
-    <Setter Property="Margin" Value="0,0,-2.44,0" />
+    <Setter Property="Width" Value="121.02" />
+    <Setter Property="Height" Value="85.7" />
+    <Setter Property="Margin" Value="0,0,-2.32,0" />
   </Style>
   <Style Selector="Panel.iron-panel > Grid > Image[(Grid.Column)=2]">
     <Setter Property="Source" Value="avares://Gallean.Client/Theme/Assets/IronPanelRight.webp" />
-    <Setter Property="Width" Value="439.75" />
-    <Setter Property="Height" Value="215.15" />
-    <Setter Property="Margin" Value="-2.44,0,0,0" />
+    <Setter Property="Width" Value="417.76" />
+    <Setter Property="Height" Value="204.39" />
+    <Setter Property="Margin" Value="-2.32,0,0,0" />
   </Style>
   <Style Selector="Panel.iron-panel.undead > Grid > Image[(Grid.Column)=2]">
     <Setter Property="Source" Value="avares://Gallean.Client/Theme/Assets/IronPanelRightUndead.webp" />
@@ -1164,7 +1164,7 @@
     <Setter Property="Source" Value="avares://Gallean.Client/Theme/Assets/IronPanelRightElf.webp" />
   </Style>
   <Style Selector="Panel.iron-panel > Grid > Border">
-    <Setter Property="Height" Value="106.97" />
+    <Setter Property="Height" Value="85.7" />
     <Setter Property="VerticalAlignment" Value="Bottom" />
     <Setter Property="Background" Value="{StaticResource IronPanelBrush}" />
   </Style>
@@ -1172,14 +1172,14 @@
     <Setter Property="RenderTransform" Value="scaleX(-1)" />
   </Style>
   <Style Selector="Panel.iron-panel StackPanel.slots">
-    <Setter Property="Margin" Value="68.15,113.65,242.02,0" />
+    <Setter Property="Margin" Value="64.84,124.79,229.59,0" />
     <Setter Property="HorizontalAlignment" Value="Left" />
     <Setter Property="VerticalAlignment" Value="Top" />
     <Setter Property="Orientation" Value="Horizontal" />
-    <Setter Property="Spacing" Value="9.36" />
+    <Setter Property="Spacing" Value="9.24" />
   </Style>
   <Style Selector="Panel.iron-panel.mirrored StackPanel.slots">
-    <Setter Property="Margin" Value="242.02,113.65,68.15,0" />
+    <Setter Property="Margin" Value="229.59,124.79,64.84,0" />
   </Style>
 
   <Style Selector="local|PlateChrome.pill">

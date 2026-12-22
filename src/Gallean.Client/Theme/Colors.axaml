@@ -1742,7 +1742,7 @@
     <GradientStop Offset="0.5" Color="{x:Static local:Theme+IronPill.SuccessDisabledFaceMiddleColor}" />
     <GradientStop Offset="1" Color="{x:Static local:Theme+IronPill.SuccessDisabledFaceBottomColor}" />
   </LinearGradientBrush>
-  <ImageBrush x:Key="IronPanelBrush" Source="avares://Gallean.Client/Theme/Assets/IronPanel.webp" Stretch="Fill" TileMode="Tile" DestinationRect="0,0,65.52,106.97" />
+  <ImageBrush x:Key="IronPanelBrush" Source="avares://Gallean.Client/Theme/Assets/IronPanel.webp" Stretch="Fill" TileMode="Tile" DestinationRect="0,0,62.24,85.7" />
 
   <SolidColorBrush x:Key="WorldEndTurnTextBrush" Color="{x:Static local:Theme+World+EndTurn.TextColor}" />
   <SolidColorBrush x:Key="WorldEndTurnSecondaryTextBrush" Color="{x:Static local:Theme+World+EndTurn.SecondaryTextColor}" />

@@ -297,16 +297,16 @@
   </Style>
 
   <Style Selector="Panel.world-end-turn">
-    <Setter Property="Width" Value="627.78" />
+    <Setter Property="Width" Value="596.39" />
     <Setter Property="Margin" Value="0,0,-1,-1" />
     <Setter Property="HorizontalAlignment" Value="Right" />
     <Setter Property="VerticalAlignment" Value="Bottom" />
   </Style>
   <Style Selector="Panel.world-end-turn > Canvas > local|AnchorPanel.world-caption-anchor">
-    <Setter Property="Width" Value="145.06" />
+    <Setter Property="Width" Value="137.81" />
   </Style>
   <Style Selector="Panel.world-end-turn > Canvas > local|AnchorPanel.world-caption-anchor.plate">
-    <Setter Property="Width" Value="62.61" />
+    <Setter Property="Width" Value="59.48" />
   </Style>
 
   <Style Selector="Panel.world-resources">
@@ -329,8 +329,8 @@
   </Style>
 
   <Style Selector="Button.world-plate">
-    <Setter Property="Width" Value="62.61" />
-    <Setter Property="Height" Value="28.92" />
+    <Setter Property="Width" Value="59.48" />
+    <Setter Property="Height" Value="27.47" />
     <Setter Property="Padding" Value="0" />
     <Setter Property="FocusAdorner" Value="{x:Null}" />
     <Setter Property="Template">
@@ -345,15 +345,15 @@
   <Style Selector="Button.world-plate /template/ Border#DisabledOverlay">
     <Setter Property="IsVisible" Value="False" />
     <Setter Property="IsHitTestVisible" Value="False" />
-    <Setter Property="CornerRadius" Value="2.92" />
+    <Setter Property="CornerRadius" Value="2.77" />
     <Setter Property="Background" Value="{StaticResource WorldEndTurnDisabledOverlayBrush}" />
   </Style>
   <Style Selector="Button.world-plate:disabled /template/ Border#DisabledOverlay">
     <Setter Property="IsVisible" Value="True" />
   </Style>
   <Style Selector="Button.world-plate local|IconVisual">
-    <Setter Property="Width" Value="24.68" />
-    <Setter Property="Height" Value="24.68" />
+    <Setter Property="Width" Value="23.45" />
+    <Setter Property="Height" Value="23.45" />
     <Setter Property="Foreground" Value="{StaticResource WorldEndTurnPlateIconBrush}" />
     <Setter Property="Transitions">
       <Transitions>
@@ -374,8 +374,8 @@
   </Style>
 
   <Style Selector="Button.world-slot">
-    <Setter Property="Width" Value="56" />
-    <Setter Property="Height" Value="56" />
+    <Setter Property="Width" Value="53" />
+    <Setter Property="Height" Value="53" />
     <Setter Property="ClipToBounds" Value="False" />
     <Setter Property="Padding" Value="0" />
     <Setter Property="FocusAdorner" Value="{x:Null}" />
@@ -396,13 +396,13 @@
     </Setter>
   </Style>
   <Style Selector="Button.world-slot /template/ ContentPresenter#SlotContent">
-    <Setter Property="Margin" Value="2.44" />
-    <Setter Property="CornerRadius" Value="2.92" />
+    <Setter Property="Margin" Value="2.32" />
+    <Setter Property="CornerRadius" Value="2.77" />
     <Setter Property="ClipToBounds" Value="True" />
   </Style>
   <Style Selector="Button.world-slot /template/ Border">
-    <Setter Property="Margin" Value="2.44" />
-    <Setter Property="CornerRadius" Value="2.92" />
+    <Setter Property="Margin" Value="2.32" />
+    <Setter Property="CornerRadius" Value="2.77" />
     <Setter Property="IsHitTestVisible" Value="False" />
   </Style>
   <Style Selector="Button.world-slot /template/ Border#HoverOverlay">
@@ -460,14 +460,14 @@
     <Setter Property="IsVisible" Value="True" />
   </Style>
   <Style Selector="Panel.world-end-turn Grid.slots">
-    <Setter Property="Margin" Value="68.15,113.65,242.02,0" />
+    <Setter Property="Margin" Value="64.84,124.79,229.59,0" />
     <Setter Property="HorizontalAlignment" Value="Left" />
     <Setter Property="VerticalAlignment" Value="Top" />
-    <Setter Property="ColumnSpacing" Value="9.36" />
+    <Setter Property="ColumnSpacing" Value="9.24" />
   </Style>
   <Style Selector="Border.world-empty-slot">
-    <Setter Property="Width" Value="56" />
-    <Setter Property="Height" Value="56" />
+    <Setter Property="Width" Value="53" />
+    <Setter Property="Height" Value="53" />
     <Setter Property="Background" Value="Transparent" />
     <Setter Property="ToolTip.Placement" Value="Top" />
     <Setter Property="ToolTip.VerticalOffset" Value="-8" />
@@ -531,8 +531,8 @@
   </Style>
 
   <Style Selector="Panel.world-end-turn-face">
-    <Setter Property="Width" Value="145.06" />
-    <Setter Property="Height" Value="145.06" />
+    <Setter Property="Width" Value="137.81" />
+    <Setter Property="Height" Value="137.81" />
     <Setter Property="IsHitTestVisible" Value="False" />
   </Style>
   <Style Selector="Panel.world-end-turn-face Ellipse.backdrop">
@@ -558,11 +558,11 @@
     </Style.Animations>
   </Style>
   <Style Selector="Border.current-player-portrait">
-    <Setter Property="CornerRadius" Value="72.53" />
+    <Setter Property="CornerRadius" Value="68.9" />
     <Setter Property="ClipToBounds" Value="True" />
   </Style>
   <Style Selector="Border.current-player-portrait local|SpriteVisual">
-    <Setter Property="Margin" Value="0,-34.13,0,0" />
+    <Setter Property="Margin" Value="0,-32.42,0,0" />
     <Setter Property="Stretch" Value="UniformToFill" />
   </Style>
   <Style Selector="Border.current-player-portrait Border.overlay">
@@ -573,8 +573,8 @@
   </Style>
 
   <Style Selector="Button.world-end-turn-button">
-    <Setter Property="Width" Value="145.06" />
-    <Setter Property="Height" Value="145.06" />
+    <Setter Property="Width" Value="137.81" />
+    <Setter Property="Height" Value="137.81" />
     <Setter Property="Padding" Value="0" />
     <Setter Property="FocusAdorner" Value="{x:Null}" />
     <Setter Property="Template">
@@ -587,12 +587,12 @@
     </Setter>
   </Style>
   <Style Selector="Button.world-end-turn-button local|OutlinedTextBlock">
-    <Setter Property="Margin" Value="0,99.47,0,0" />
+    <Setter Property="Margin" Value="0,94.5,0,0" />
     <Setter Property="HorizontalAlignment" Value="Center" />
     <Setter Property="VerticalAlignment" Value="Top" />
     <Setter Property="Foreground" Value="{StaticResource WorldEndTurnTextBrush}" />
     <Setter Property="FontFamily" Value="{StaticResource FontFamilySerif}" />
-    <Setter Property="FontSize" Value="17.07" />
+    <Setter Property="FontSize" Value="16.22" />
     <Setter Property="FontWeight" Value="Bold" />
     <Setter Property="Outline" Value="{StaticResource WorldEndTurnTextShadowBrush}" />
     <Setter Property="OutlineThickness" Value="1" />
@@ -601,9 +601,9 @@
     </Setter>
   </Style>
   <Style Selector="Button.world-end-turn-button local|OutlinedTextBlock.world-turn">
-    <Setter Property="Margin" Value="0,118.37,0,0" />
+    <Setter Property="Margin" Value="0,112.45,0,0" />
     <Setter Property="Foreground" Value="{StaticResource WorldEndTurnSecondaryTextBrush}" />
-    <Setter Property="FontSize" Value="13.41" />
+    <Setter Property="FontSize" Value="12.74" />
     <Setter Property="FontWeight" Value="Normal" />
   </Style>
 </Styles>

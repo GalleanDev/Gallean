@@ -354,7 +354,7 @@
              Classes.dwarf="{Binding ViewPlayerRace, Converter={x:Static local:EnumEqualsConverter.Instance}, ConverterParameter={x:Static contracts:WorldRace.Dwarf}}"
              Classes.elf="{Binding ViewPlayerRace, Converter={x:Static local:EnumEqualsConverter.Instance}, ConverterParameter={x:Static contracts:WorldRace.Elf}}">
         <Canvas>
-          <Panel Classes="world-end-turn-face" Canvas.Right="33.21" Canvas.Top="49.24">
+          <Panel Classes="world-end-turn-face" Canvas.Right="31.55" Canvas.Top="46.78">
             <Ellipse Classes="backdrop" />
             <Border Classes="current-player-portrait">
               <Panel>
@@ -387,26 +387,26 @@
                       ClipToBounds="False">
           <ItemsControl.ItemsPanel>
             <ItemsPanelTemplate>
-              <Grid Classes="slots" ColumnDefinitions="56,56,56,56,56" />
+              <Grid Classes="slots" ColumnDefinitions="53,53,53,53,53" />
             </ItemsPanelTemplate>
           </ItemsControl.ItemsPanel>
         </ItemsControl>
         <Canvas Classes="cached">
           <Button x:Name="PreviousStackButton"
                   Classes="world-plate"
-                  Canvas.Right="314.1"
-                  Canvas.Top="71.51"
+                  Canvas.Right="298.39"
+                  Canvas.Top="84.03"
                   Command="{Binding SelectPreviousStackCommand}">
             <local:IconVisual Moniker="ChevronsLeft" />
           </Button>
-          <local:HotkeyHint Canvas.Right="242.19" Canvas.Top="71.51" Text="{local:Text 'N'}">
+          <local:HotkeyHint Canvas.Right="230.08" Canvas.Top="84.03" Text="{local:Text 'N'}">
             <Button x:Name="NextStackButton" Classes="world-plate" Command="{Binding SelectNextStackCommand}">
               <local:IconVisual Moniker="ChevronsRight" />
             </Button>
           </local:HotkeyHint>
           <local:AnchorPanel Classes="world-caption-anchor plate"
-                             Canvas.Right="314.1"
-                             Canvas.Top="61.51"
+                             Canvas.Right="298.39"
+                             Canvas.Top="74.53"
                              IsVisible="{Binding #PreviousStackButton.IsPointerOver}">
             <StackPanel Classes="world-caption">
               <local:OutlinedTextBlock Classes="world-caption" Text="{local:Text 'Previous party'}" />
@@ -416,8 +416,8 @@
             </StackPanel>
           </local:AnchorPanel>
           <local:AnchorPanel Classes="world-caption-anchor plate"
-                             Canvas.Right="242.19"
-                             Canvas.Top="61.51"
+                             Canvas.Right="230.08"
+                             Canvas.Top="74.53"
                              IsVisible="{Binding #NextStackButton.IsPointerOver}">
             <StackPanel Classes="world-caption">
               <local:OutlinedTextBlock Classes="world-caption" Text="{local:Text 'Next party'}" />
@@ -427,7 +427,7 @@
             </StackPanel>
           </local:AnchorPanel>
 
-          <local:HotkeyHint Canvas.Right="33.21" Canvas.Top="49.24" Text="{local:Text 'E'}">
+          <local:HotkeyHint Canvas.Right="31.55" Canvas.Top="46.78" Text="{local:Text 'E'}">
             <Button x:Name="EndTurnButton" Classes="world-end-turn-button" Command="{Binding EndTurnCommand}">
               <Panel>
                 <local:OutlinedTextBlock Text="{local:Text 'End turn'}" />
@@ -435,7 +435,7 @@
               </Panel>
             </Button>
           </local:HotkeyHint>
-          <local:AnchorPanel Classes="world-caption-anchor" Canvas.Right="33.21" IsVisible="{Binding #EndTurnButton.IsPointerOver}">
+          <local:AnchorPanel Classes="world-caption-anchor" Canvas.Right="31.55" IsVisible="{Binding #EndTurnButton.IsPointerOver}">
             <StackPanel Classes="world-caption">
               <Border Classes="keycap">
                 <TextBlock Text="{local:Text 'E'}" />
@@ -447,7 +447,7 @@
             </StackPanel>
           </local:AnchorPanel>
           <local:AnchorPanel Classes="world-caption-anchor delayed"
-                             Canvas.Right="33.21"
+                             Canvas.Right="31.55"
                              Classes.shown="{Binding !IsViewPlayerTurn}"
                              IsVisible="{Binding !IsViewPlayerTurn}">
             <StackPanel Classes="world-caption" IsVisible="{Binding !IsFastForward}">
