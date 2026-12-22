@@ -422,7 +422,7 @@ internal sealed partial class CityTabViewModel
                 UnitActionType.LockType => Tr("No units can have their type locked")
             };
 
-            string? details = null;
+            string? reason = null;
 
             foreach (WorldUnitActionInfo unit in stackInfo.Units.Concat(garrisonInfo.Units))
             {
@@ -430,13 +430,20 @@ internal sealed partial class CityTabViewModel
 
                 if (unitError is WorldCommandError.InsufficientResources or WorldCommandError.LeaderDead)
                 {
-                    details = WorldCommandErrorFormatter.Format(unitError.Value);
+                    reason = WorldCommandErrorFormatter.Format(unitError.Value);
 
                     break;
                 }
             }
 
-            Game.ShowInfo(icon, caption, details);
+            if (reason is not null)
+            {
+                Game.ShowInfo(icon, reason, caption);
+            }
+            else
+            {
+                Game.ShowInfo(icon, caption, null);
+            }
         }
         else
         {

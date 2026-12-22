@@ -2637,7 +2637,7 @@ public sealed class CityTabViewModelTests
                 "woundedSoldier | purchase hint",
                 "purchase hint | purchase hint"
             ]));
-            Assert.That(screen.Game.Alert.Current, Is.EqualTo(new Alert(AlertType.Info, IconMoniker.Heal, "No units can be healed", Details: "Not enough resources")));
+            Assert.That(screen.Game.Alert.Current, Is.EqualTo(new Alert(AlertType.Info, IconMoniker.Heal, "Not enough resources", Details: "No units can be healed")));
         }
 
         UnitGridSlotViewModel slot = FindSlot(screen.GarrisonGrid, GridPosition.FrontCenter);
