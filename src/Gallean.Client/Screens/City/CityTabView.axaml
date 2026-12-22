@@ -273,7 +273,7 @@
               <DockPanel>
                 <Image DockPanel.Dock="Top" Source="avares://Gallean.Client/Theme/Assets/IronSocketColumnTop.webp" />
                 <Image DockPanel.Dock="Bottom" Source="avares://Gallean.Client/Theme/Assets/IronSocketColumnBottom.webp" />
-                <Border />
+                <local:TextureColumnVisual />
               </DockPanel>
             </LayoutTransformControl>
             <StackPanel>

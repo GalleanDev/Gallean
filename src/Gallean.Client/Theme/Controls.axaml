@@ -1076,8 +1076,8 @@
     <Setter Property="Height" Value="55.3" />
     <Setter Property="Margin" Value="0,-1.4,0,0" />
   </Style>
-  <Style Selector="Panel.iron-socket-column > DockPanel > Border, Panel.iron-socket-row > LayoutTransformControl > DockPanel > Border">
-    <Setter Property="Background" Value="{StaticResource IronSocketColumnBrush}" />
+  <Style Selector="Panel.iron-socket-column > DockPanel > local|TextureColumnVisual, Panel.iron-socket-row > LayoutTransformControl > DockPanel > local|TextureColumnVisual">
+    <Setter Property="Texture" Value="avares://Gallean.Client/Theme/Assets/IronSocketColumn.webp" />
   </Style>
   <Style Selector="Panel.iron-socket-column > StackPanel">
     <Setter Property="Margin" Value="0,22.75,0,22.75" />

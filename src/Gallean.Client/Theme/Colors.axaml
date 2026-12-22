@@ -1571,7 +1571,6 @@
   <SolidColorBrush x:Key="IronSocketHighlightedIconGlowBrush" Color="{x:Static local:Theme+IronSocket.HighlightedIconGlowColor}" />
   <SolidColorBrush x:Key="IronSocketBackdropBrush" Color="{x:Static local:Theme+IronSocket.BackdropColor}" />
   <SolidColorBrush x:Key="IronSocketDisabledOverlayBrush" Color="{x:Static local:Theme+IronSocket.DisabledOverlayColor}" />
-  <ImageBrush x:Key="IronSocketColumnBrush" Source="avares://Gallean.Client/Theme/Assets/IronSocketColumn.webp" Stretch="Fill" TileMode="Tile" DestinationRect="0,0,70,61.6" />
   <SolidColorBrush x:Key="IronPlateBorderTopBrush" Color="{x:Static local:Theme+IronPlate.BorderTopColor}" />
   <SolidColorBrush x:Key="IronPlateBorderMiddleBrush" Color="{x:Static local:Theme+IronPlate.BorderMiddleColor}" />
   <SolidColorBrush x:Key="IronPlateBorderBottomBrush" Color="{x:Static local:Theme+IronPlate.BorderBottomColor}" />
