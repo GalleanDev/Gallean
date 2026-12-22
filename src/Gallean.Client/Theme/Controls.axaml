@@ -1672,9 +1672,11 @@
     <Setter Property="VerticalAlignment" Value="Center" />
     <Setter Property="Foreground" Value="{StaticResource SecondaryTextBrush}" />
   </Style>
+  <Style Selector="local|OrnamentDivider">
+    <Setter Property="Stroke" Value="{StaticResource SectionDividerBrush}" />
+  </Style>
   <Style Selector="local|OrnamentDivider.section">
     <Setter Property="Margin" Value="0,2" />
-    <Setter Property="Stroke" Value="{StaticResource SectionDividerBrush}" />
   </Style>
 
   <Style Selector="Border.frame">
