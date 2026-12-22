@@ -289,9 +289,6 @@
     <Setter Property="Height" Value="160" />
     <Setter Property="Clip" Value="M 0,80 L 128,0 L 256,80 L 128,160 Z" />
     <Setter Property="Background" Value="{StaticResource MinimapBackdropBrush}" />
-    <Setter Property="BackdropEffect">
-      <BlurEffect Radius="30" />
-    </Setter>
   </Style>
   <Style Selector="Canvas.world-minimap local|MinimapVisual">
     <Setter Property="MapScale" Value="0.96" />
