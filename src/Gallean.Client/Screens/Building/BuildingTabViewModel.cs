@@ -29,6 +29,7 @@ internal sealed partial class BuildingTabViewModel : ManagementTabViewModel
 
     public override string TabHeader => Tr("Buildings");
     public override bool FillsWindow => true;
+    public override bool HasNavGutter => true;
     public override ResourceSetProjection ResourceProjection => ResourceSetProjection.All;
     public ManagementScreenViewModel Screen { get; }
     public bool IsInForeground => ReferenceEquals(Game.TopScreen, Screen) && Game.Alert.Current is null;

@@ -46,6 +46,7 @@ internal sealed partial class StackTabViewModel
 
     public override string TabHeader => Tr("Party");
     public override bool FillsWindow => true;
+    public override bool HasNavGutter => true;
     public override ResourceSetProjection ResourceProjection => ResourceSetProjection.All;
 
     public UnitGridViewModel UnitGrid { get; }
