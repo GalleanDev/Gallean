@@ -52,7 +52,7 @@
                   <local:OutlinedTextBlock Text="{Binding Name}" Classes="object-name row" TextTrimming="CharacterEllipsis" Foreground="{StaticResource ParchmentGameTextRedBrush}" />
                   <TextBlock Text="{Binding ScenarioName}" Classes="body" TextAlignment="Left" Foreground="{StaticResource ParchmentMutedInkBrush}" />
                   <Grid ColumnDefinitions="Auto,*,Auto" Margin="0,6,0,0">
-                    <TextBlock Grid.Column="0" Text="{Binding Turn}" Classes="caption" />
+                    <TextBlock Grid.Column="0" Text="{Binding Turn}" Classes="caption" FontWeight="Bold" />
                     <TextBlock Grid.Column="2" Text="{Binding SavedAt}" Classes="caption" Foreground="{StaticResource ParchmentMutedInkBrush}" />
                   </Grid>
                 </StackPanel>
