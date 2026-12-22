@@ -1156,6 +1156,8 @@ internal static class Theme
         }
 
         public static Color BackdropColor { get; } = Color.FromRgb(18, 17, 21);
+        public static Color BackdropLightColor { get; } = Color.FromRgb(26, 25, 32);
+        public static Color BackdropShadowColor { get; } = Color.FromRgb(12, 11, 14);
         public static Color HoverCursorInnerColor { get; } = Color.FromArgb(250, 255, 252, 190);
         public static Color HoverCursorOuterColor { get; } = Color.FromArgb(240, 222, 212, 72);
         public static Color SpellCursorInnerColor { get; } = Color.FromArgb(230, 222, 206, 255);

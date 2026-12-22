@@ -27,6 +27,7 @@ public sealed class ShaderLibraryTests
             new ShaderKey("PlateLight", "PlateLight.sksl"),
             new ShaderKey("VideoGrain", "VideoGrain.sksl"),
             new ShaderKey("Water", "Water.sksl"),
+            new ShaderKey("WorldBackdrop", "WorldBackdrop.sksl"),
             new ShaderKey("WorldBattleTransition", "WorldBattleTransition.sksl"),
             new ShaderKey("WorldHighlight", "WorldHighlight.sksl"),
             new ShaderKey("WorldMountainCloud", "WorldMountainCloud.sksl"),

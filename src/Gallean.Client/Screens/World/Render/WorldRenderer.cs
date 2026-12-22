@@ -141,7 +141,9 @@ internal sealed partial class WorldRenderer
         int frameIndex = AnimationRate.Sprites.GetFrameIndex(loopTime);
         IReadOnlyList<AnimationRenderItem> animations = BuildAnimationRenderItems(state, loopTime, animationTime, terrainExpansionTime);
 
-        DrawBackdrop(canvas, content, visible);
+        using SKShader backdrop = WorldRenderContentProvider.Backdrop.BuildShader(content.BackdropShaderProgram, loopTime);
+
+        DrawBackdrop(canvas, content, backdrop, visible);
         DrawTerrain(canvas, content, frameIndex, loopTime, terrainExpansionTime, visible);
         DrawMapGrid(canvas, content);
         DrawReach(canvas, content);
@@ -162,7 +164,7 @@ internal sealed partial class WorldRenderer
         DrawHighlights(canvas, content, assets, frameIndex, visible);
 
         DrawClouds(canvas, content, state, assets, frameIndex, loopTime, visible);
-        DrawFog(canvas, content);
+        DrawFog(canvas, content, backdrop);
         DrawFogReach(canvas, content);
 
         if (state.SelectedPath is not null)
@@ -632,7 +634,7 @@ internal sealed partial class WorldRenderer
         return editor.Build();
     }
 
-    private static void DrawFog(SKCanvas canvas, WorldRenderContent content)
+    private static void DrawFog(SKCanvas canvas, WorldRenderContent content, SKShader backdrop)
     {
         if (content.Fog is not null)
         {
@@ -643,11 +645,9 @@ internal sealed partial class WorldRenderer
 
             if (content.Fog.MapEdgeMesh is not null)
             {
-                using SKColorFilter backdropFilter = SKColorFilter.CreateBlendMode(
-                    Theme.World.BackdropColor.ToSKColor(),
-                    SKBlendMode.SrcIn);
+                using SKShader backdropOnFog = SKShader.CreateBlend(SKBlendMode.SrcIn, content.Fog.Shader, backdrop);
 
-                fogPaint.ColorFilter = backdropFilter;
+                fogPaint.Shader = backdropOnFog;
 
                 canvas.DrawVertices(content.Fog.MapEdgeMesh, SKBlendMode.Modulate, fogPaint);
             }
@@ -665,10 +665,12 @@ internal sealed partial class WorldRenderer
             clip.Height + 2 * CullMargin);
     }
 
-    private static void DrawBackdrop(SKCanvas canvas, WorldRenderContent content, Rect visible)
+    private static void DrawBackdrop(SKCanvas canvas, WorldRenderContent content, SKShader backdrop, Rect visible)
     {
         using SKPath path = BuildBackdropPath(content.MapClip, visible);
-        using SKPaint paint = SkiaHelpers.MakeFillPaint(Theme.World.BackdropColor);
+        using SKPaint paint = SkiaHelpers.MakeImagePaint();
+        paint.Shader = backdrop;
+        paint.IsDither = true;
 
         canvas.DrawPath(path, paint);
     }

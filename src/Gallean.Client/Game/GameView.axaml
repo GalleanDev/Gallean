@@ -33,6 +33,7 @@
         <local:BattleSnowShaderPrecompileVisual />
         <local:BattleUnitShaderPrecompileVisual />
         <local:BattleWorldTransitionShaderPrecompileVisual />
+        <local:WorldBackdropShaderPrecompileVisual />
         <local:WorldBattleTransitionShaderPrecompileVisual />
         <local:WorldHighlightShaderPrecompileVisual />
         <local:WorldMountainCloudShaderPrecompileVisual />

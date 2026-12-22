@@ -360,10 +360,8 @@ public sealed class WorldObjectRenderTests
         renderer.Render(surface.Canvas, content, state, assets, TimeSpan.FromSeconds(0.1), TimeSpan.Zero, TimeSpan.Zero, renderResolution: 1.0f, hitboxOverlay: false);
         IReadOnlyList<SKColor> secondFrame = ReadColors(surface, samplePoints);
 
-        SKColor backdrop = Theme.World.BackdropColor.ToSKColor();
-
-        Assert.That(firstFrame, Is.EqualTo([SKColors.Blue, backdrop]));
-        Assert.That(secondFrame, Is.EqualTo([backdrop, SKColors.Lime]));
+        Assert.That(firstFrame, Is.EqualTo([SKColors.Blue, new SKColor(20, 19, 24)]));
+        Assert.That(secondFrame, Is.EqualTo([new SKColor(20, 19, 24), SKColors.Lime]));
     }
 
     [Test]
@@ -963,7 +961,7 @@ public sealed class WorldObjectRenderTests
         exploredSurface.Canvas.Translate(64, 64);
         renderer.Render(exploredSurface.Canvas, new WorldRenderContentProvider().Get(exploredState, assets), exploredState, assets, TimeSpan.Zero, TimeSpan.Zero, TimeSpan.Zero, renderResolution: 1.0f, hitboxOverlay: false);
 
-        Assert.That(ReadColors(foggedSurface, [new SKPointI(64, 40), new SKPointI(64, 64)]), Is.EqualTo([Theme.World.BackdropColor.ToSKColor(), SKColors.Black]));
+        Assert.That(ReadColors(foggedSurface, [new SKPointI(64, 40), new SKPointI(64, 64)]), Is.EqualTo([new SKColor(20, 19, 24), SKColors.Black]));
         Assert.That(ReadColors(exploredSurface, [new SKPointI(64, 40), new SKPointI(64, 64)]), Is.EqualTo([SKColors.Red, SKColors.Red]));
     }
 
@@ -1035,7 +1033,7 @@ public sealed class WorldObjectRenderTests
         surface.Canvas.Translate(64, 64);
         renderer.Render(surface.Canvas, new WorldRenderContentProvider().Get(state, assets), state, assets, TimeSpan.Zero, TimeSpan.Zero, TimeSpan.Zero, renderResolution: 1.0f, hitboxOverlay: false);
 
-        Assert.That(ReadColors(surface, [new SKPointI(64, 40)]), Is.EqualTo([Theme.World.BackdropColor.ToSKColor()]));
+        Assert.That(ReadColors(surface, [new SKPointI(64, 40)]), Is.EqualTo([new SKColor(20, 19, 24)]));
     }
 
     [Test]

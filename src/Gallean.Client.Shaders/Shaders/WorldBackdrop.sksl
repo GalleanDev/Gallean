@@ -1,0 +1,36 @@
+uniform shader noise;
+
+uniform float time;
+uniform float noiseScale;
+uniform float4 fillColor;
+uniform float4 lightColor;
+uniform float4 shadowColor;
+
+const float2 Wind = float2(0.94, -0.34);
+const float DriftSpeed = 10.0;
+const float WarpStrength = 30.0;
+const float2 Stretch = float2(1.0, 2.0);
+const float ContrastGain = 2.4;
+const float2x2 Rotate1 = float2x2(0.7986, 0.6018, -0.6018, 0.7986);
+const float2x2 Rotate2 = float2x2(0.2924, 0.9563, -0.9563, 0.2924);
+
+half4 main(float2 coord) {
+    float2 point = coord * noiseScale * Stretch;
+    float2 drift = Wind * time * DriftSpeed * noiseScale;
+    half4 warpSample = noise.eval(point * 0.55 + drift * 0.6 + 31.0);
+    float2 warp = (float2(warpSample.g, warpSample.b) - 0.5) * WarpStrength;
+
+    point += warp;
+
+    float broad = float(noise.eval(point + drift).r);
+    float medium = float(noise.eval(Rotate1 * point * 2.3 + drift * 1.6 + 71.0).g);
+    float fine = float(noise.eval(Rotate2 * point * 5.1 + drift * 2.4 + 113.0).b);
+    float detail = float(noise.eval(Rotate1 * point * 11.7 + drift * 3.6 + 157.0).r);
+    float density = broad * 0.39 + medium * 0.27 + fine * 0.2 + detail * 0.14;
+    float contrast = clamp((density - 0.5) * ContrastGain, -1.0, 1.0);
+    float3 color = mix(fillColor.rgb, lightColor.rgb, max(contrast, 0.0));
+
+    color = mix(color, shadowColor.rgb, max(-contrast, 0.0));
+
+    return half4(half3(color), 1.0);
+}

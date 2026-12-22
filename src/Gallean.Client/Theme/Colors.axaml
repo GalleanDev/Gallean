@@ -1501,6 +1501,8 @@
   <SolidColorBrush x:Key="BattleBackdropBrush" Color="{x:Static local:Theme+Battle.BackdropColor}" />
 
   <SolidColorBrush x:Key="WorldBackdropBrush" Color="{x:Static local:Theme+World.BackdropColor}" />
+  <SolidColorBrush x:Key="WorldBackdropLightBrush" Color="{x:Static local:Theme+World.BackdropLightColor}" />
+  <SolidColorBrush x:Key="WorldBackdropShadowBrush" Color="{x:Static local:Theme+World.BackdropShadowColor}" />
   <SolidColorBrush x:Key="WorldHoverCursorInnerBrush" Color="{x:Static local:Theme+World.HoverCursorInnerColor}" />
   <SolidColorBrush x:Key="WorldHoverCursorOuterBrush" Color="{x:Static local:Theme+World.HoverCursorOuterColor}" />
   <SolidColorBrush x:Key="WorldSpellCursorInnerBrush" Color="{x:Static local:Theme+World.SpellCursorInnerColor}" />

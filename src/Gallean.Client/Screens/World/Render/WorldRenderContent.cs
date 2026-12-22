@@ -27,7 +27,8 @@ internal sealed record WorldRenderContent(
     WorldReachShaderProgram ReachShaderProgram,
     WorldHighlightShaderProgram HighlightShaderProgram,
     WorldMountainCloudShaderProgram MountainCloudShaderProgram,
-    WorldBattleTransitionShaderProgram BattleTransitionShaderProgram)
+    WorldBattleTransitionShaderProgram BattleTransitionShaderProgram,
+    WorldBackdropShaderProgram BackdropShaderProgram)
 {
     public sealed record GroundLayer(SKVertices Mesh, SKShader TerrainShader);
 

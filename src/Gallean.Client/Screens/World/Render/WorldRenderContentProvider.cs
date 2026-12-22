@@ -77,6 +77,7 @@ internal sealed partial class WorldRenderContentProvider
     private readonly WorldHighlightShaderProgram highlightShaderProgram = new();
     private readonly WorldMountainCloudShaderProgram mountainCloudShaderProgram = MountainClouds.BuildProgram();
     private readonly WorldBattleTransitionShaderProgram battleTransitionShaderProgram = new();
+    private readonly WorldBackdropShaderProgram backdropShaderProgram = Backdrop.BuildProgram();
 
     public WorldRenderContent Get(WorldRenderState state, IAssetProvider assets)
     {
@@ -124,7 +125,8 @@ internal sealed partial class WorldRenderContentProvider
             reachShaderProgram,
             highlightShaderProgram,
             mountainCloudShaderProgram,
-            battleTransitionShaderProgram);
+            battleTransitionShaderProgram,
+            backdropShaderProgram);
     }
 
     private static Dictionary<WorldMapTerrain, TerrainTexture> BuildTerrainTextures(Terrains terrains, IAssetProvider assets)
