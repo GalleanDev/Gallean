@@ -6,6 +6,7 @@ internal abstract class ManagementTabViewModel(GameModel gameModel, GameViewMode
     public abstract string TabHeader { get; }
     public virtual AssetSpriteKey.SiteImage? SiteImageKey => null;
     public virtual ResourceSetProjection ResourceProjection => ResourceSetProjection.All;
+    public virtual bool HasPlayerResources => true;
     public virtual bool FillsWindow => false;
     public virtual bool HasOwnFrame => false;
     public virtual bool HasSidebar => false;

@@ -110,6 +110,7 @@ public sealed class QuestTabViewModelTests
         QuestTabViewModel quest = Assert.IsOfType<QuestTabViewModel>(screen.Tab);
 
         Assert.That(quest.TabHeader, Is.EqualTo("Quest"));
+        Assert.That(quest.HasPlayerResources, Is.False);
         Assert.That(quest.Title, Is.EqualTo("quest-1:NAME:0"));
         Assert.That(quest.Objective, Is.EqualTo("Hold the pass until the thaw."));
         Assert.That(quest.TurnText, Is.EqualTo("Turn 4"));

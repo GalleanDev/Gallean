@@ -237,6 +237,7 @@
 
     <Panel IsVisible="{Binding !Tab.FillsWindow}">
       <local:WorldResourcesView DataContext="{Binding Game.RootScreen}"
+                                IsVisible="{Binding #Screen.((local:ManagementScreenViewModel)DataContext).Tab.HasPlayerResources}"
                                 PlayerResources="{Binding #Screen.((local:ManagementScreenViewModel)DataContext).PlayerResources}" />
     </Panel>
 

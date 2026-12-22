@@ -19,6 +19,7 @@ internal sealed partial class QuestTabViewModel : ManagementTabViewModel
 
     public override string TabHeader => Tr("Quest");
     public override AssetSoundKey CloseSound => new AssetSoundKey.BookClose { ModId = GameModel.ModId };
+    public override bool HasPlayerResources => false;
     public override bool HasOwnFrame => true;
     public override bool HasSidebar => true;
 
