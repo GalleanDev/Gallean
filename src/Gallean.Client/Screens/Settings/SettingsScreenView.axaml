@@ -13,15 +13,7 @@
         <local:IconVisual Moniker="{Binding Converter={x:Static local:LanguageIconConverter.Instance}}"
                           Width="18"
                           Height="18"
-                          VerticalAlignment="Center">
-          <local:IconVisual.Effect>
-            <DropShadowEffect OffsetX="0"
-                              OffsetY="1"
-                              BlurRadius="1"
-                              Opacity="0.35"
-                              Color="{x:Static local:Theme+Field.TextShadowColor}" />
-          </local:IconVisual.Effect>
-        </local:IconVisual>
+                          VerticalAlignment="Center" />
         <TextBlock Classes="body"
                    VerticalAlignment="Center"
                    Text="{Binding Converter={x:Static local:LanguageConverter.Instance}}" />

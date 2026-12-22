@@ -172,6 +172,22 @@ internal static partial class Icons
         return new IconGeometry(layers, viewBox, GetCenter(viewBox));
     }
 
+    private static IconGeometry WithShadow(IconGeometry icon, Vector offset, IImmutableBrush brush)
+    {
+        GeometryGroup shadow = new()
+        {
+            FillRule = FillRule.NonZero,
+            Transform = new TranslateTransform(offset.X, offset.Y)
+        };
+
+        foreach (IconLayer layer in icon.Layers)
+        {
+            shadow.Children.Add(layer.Geometry);
+        }
+
+        return icon with { Layers = [new IconLayer(shadow, brush), .. icon.Layers] };
+    }
+
     private static IconGeometry Create(double viewBox, double offsetX, double offsetY, string path)
     {
         Geometry geometry = Geometry.Parse(path);
