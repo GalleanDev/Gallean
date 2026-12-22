@@ -14,7 +14,7 @@ internal sealed partial class UpdatePromptViewModel(
     private readonly CancellationTokenSource cts = new();
 
     [ObservableProperty]
-    public partial TextSpans Message { get; private set; } = TrSpans("New version {0:*} is available. You are playing version {1:*}.", update.Version.Version, currentVersion.Version);
+    public partial TextSpans Message { get; private set; } = TrSpans("New version {0:b} is available. You are playing version {1:b}.", update.Version.Version, currentVersion.Version);
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(CloseText))]
@@ -81,7 +81,7 @@ internal sealed partial class UpdatePromptViewModel(
             string packagePath = await updateClient.DownloadPackageAsync(update, progress, cancellationToken);
 
             CanClose = false;
-            Message = TrSpans("Installing version {0}…", update.Version.Version);
+            Message = TrSpans("Installing version {0:b}…", update.Version.Version);
 
             await Task.Run(() => updateInstaller.Install(packagePath), cancellationToken);
             File.Delete(packagePath);
@@ -97,7 +97,7 @@ internal sealed partial class UpdatePromptViewModel(
             IsInstalling = false;
             CanClose = true;
             CanInstall = false;
-            Message = TrSpans("Version {0:*} could not be installed automatically. Download it from the website.", update.Version.Version);
+            Message = TrSpans("Version {0:b} could not be installed automatically. Download it from the website.", update.Version.Version);
 
             return;
         }
@@ -110,7 +110,7 @@ internal sealed partial class UpdatePromptViewModel(
         if (IsInstalling && CanClose)
         {
             DownloadProgress = progress;
-            Message = TrSpans("Downloading version {0}: {1:*}", update.Version.Version, Tr("{0}%", (int)(progress * 100)));
+            Message = TrSpans("Downloading version {0:b}: {1:*}", update.Version.Version, Tr("{0}%", (int)(progress * 100)));
         }
     }
 }
