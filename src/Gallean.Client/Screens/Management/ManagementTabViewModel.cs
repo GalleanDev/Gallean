@@ -9,6 +9,7 @@ internal abstract class ManagementTabViewModel(GameModel gameModel, GameViewMode
     public virtual bool FillsWindow => false;
     public virtual bool HasOwnFrame => false;
     public virtual bool HasSidebar => false;
+    public virtual bool HasNavGutter => false;
 
     public virtual bool TryCancel()
     {

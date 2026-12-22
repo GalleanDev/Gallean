@@ -39,6 +39,7 @@ internal sealed partial class ExchangeTabViewModel
     public ManagementScreenViewModel Screen { get; }
 
     public override bool FillsWindow => true;
+    public override bool HasNavGutter => true;
     public override ResourceSetProjection ResourceProjection => ResourceSetProjection.Gold;
 
     public override string TabHeader => Tr("Exchange");

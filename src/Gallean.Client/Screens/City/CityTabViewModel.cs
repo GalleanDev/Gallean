@@ -50,6 +50,7 @@ internal sealed partial class CityTabViewModel
 
     public override string TabHeader => IsCapital ? Tr("Capital") : Tr("City");
     public override bool FillsWindow => true;
+    public override bool HasNavGutter => true;
     public override ResourceSetProjection ResourceProjection => IsCapital ? ResourceSetProjection.All : ResourceSetProjection.Gold;
 
     public bool IsCapital { get; }

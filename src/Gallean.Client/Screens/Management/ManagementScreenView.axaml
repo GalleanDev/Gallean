@@ -21,9 +21,9 @@
           <Grid Grid.Row="0" Classes="cached" ZIndex="1">
             <Border Height="67" Background="{StaticResource TabBarBackgroundGradientBrush}" />
 
-            <local:OrnamentRule Type="Scroll"
+            <local:OrnamentRule Classes="tab"
+                                Type="Scroll"
                                 Size="3"
-                                Margin="0,63,0,-20"
                                 VerticalAlignment="Top"
                                 IsHitTestVisible="False"
                                 Stroke="{StaticResource TabBarOrnamentBrush}"
@@ -35,7 +35,7 @@
             </local:OrnamentRule>
 
             <Grid ColumnDefinitions="*,Auto,*" Height="67" VerticalAlignment="Top">
-              <Grid Grid.Column="1">
+              <Grid Grid.Column="1" Classes="tab">
                 <Border Margin="0,0,0,5"
                         IsHitTestVisible="False"
                         BorderThickness="1,0"
@@ -129,8 +129,17 @@
       <Setter Property="Margin" Value="0" />
     </Style>
 
-    <Style Selector="Border.backdrop.fills-window Panel.interface">
+    <Style Selector="Border.backdrop.has-nav-gutter Panel.interface">
       <Setter Property="Margin" Value="0,0,68,0" />
+    </Style>
+    <Style Selector="Border.backdrop.has-nav-gutter Grid.tab">
+      <Setter Property="Margin" Value="0,0,68,0" />
+    </Style>
+    <Style Selector="local|OrnamentRule.tab">
+      <Setter Property="Margin" Value="0,63,0,-20" />
+    </Style>
+    <Style Selector="Border.backdrop.has-nav-gutter local|OrnamentRule.tab">
+      <Setter Property="Margin" Value="-68,63,0,-20" />
     </Style>
 
     <Style Selector="ContentControl.sidebar">
@@ -208,6 +217,7 @@
     <Border Classes="backdrop"
             Classes.fills-window="{Binding Tab.FillsWindow}"
             Classes.has-sidebar="{Binding Tab.HasSidebar}"
+            Classes.has-nav-gutter="{Binding Tab.HasNavGutter}"
             local:Backdrop.CloseCommand="{Binding CloseCommand}">
       <Grid ColumnDefinitions="Auto,*">
         <ContentControl Grid.Column="0" Classes="sidebar" Content="{Binding Tab}" IsVisible="{Binding Tab.HasSidebar}">
