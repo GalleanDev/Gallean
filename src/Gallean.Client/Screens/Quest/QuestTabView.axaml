@@ -141,6 +141,7 @@
                                HorizontalAlignment="Center" />
 
       <ScrollViewer x:Name="HistoryScroll"
+                    Classes="fade"
                     Background="Transparent"
                     HorizontalScrollBarVisibility="Disabled"
                     VerticalScrollBarVisibility="Auto"

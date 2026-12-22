@@ -55,7 +55,7 @@
         <Button x:Name="CloseButton" Margin="0,24,28,0" HorizontalAlignment="Right" Content="{local:Text 'Close'}" Classes="pill" Command="{Binding CloseCommand}" MinWidth="150" />
       </local:ModalPanel.Footer>
 
-      <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+      <ScrollViewer Classes="fade" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
         <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,*" ColumnSpacing="16" RowSpacing="16" Margin="28,0">
           <HeaderedContentControl Grid.Row="0" Grid.Column="0" Classes="group" Header="{local:Text 'Sound and music'}">
             <Grid RowDefinitions="Auto,Auto" ColumnSpacing="16" RowSpacing="12">

@@ -146,16 +146,11 @@
           <Grid Width="600" Height="260" RowDefinitions="*,Auto">
 
             <ScrollViewer x:Name="MessagesScroll"
+                          Classes="fade"
                           Grid.Row="0"
                           HorizontalScrollBarVisibility="Disabled"
                           VerticalScrollBarVisibility="Auto"
                           ScrollChanged="OnMessagesScrollChanged">
-              <ScrollViewer.OpacityMask>
-                <LinearGradientBrush StartPoint="0,0" EndPoint="0,28">
-                  <GradientStop Offset="0" Color="Transparent" />
-                  <GradientStop Offset="1" Color="Black" />
-                </LinearGradientBrush>
-              </ScrollViewer.OpacityMask>
               <ItemsControl x:Name="MessageLines" Classes="dialog-lines" ItemsSource="{Binding Messages}" VerticalAlignment="Bottom" Margin="0,0,12,0" ClipToBounds="False">
                 <ItemsControl.ItemTemplate>
                   <DataTemplate x:DataType="local:ScenarioEventPopupMessageViewModel">

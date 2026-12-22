@@ -29,7 +29,7 @@
         </Grid>
       </local:ModalPanel.Footer>
 
-      <ScrollViewer x:Name="EntriesScrollViewer" Classes="battle-log" VerticalScrollBarVisibility="Auto">
+      <ScrollViewer x:Name="EntriesScrollViewer" Classes="battle-log fade" VerticalScrollBarVisibility="Auto">
         <StackPanel>
           <ItemsControl ItemsSource="{Binding Entries}">
             <local:Blankslate.Content>

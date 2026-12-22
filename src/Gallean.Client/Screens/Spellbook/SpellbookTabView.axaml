@@ -436,7 +436,7 @@
                         Content="{Binding RequiredBuilding}"
                         ContentTemplate="{StaticResource RequiredBuildingTemplate}" />
 
-        <ScrollViewer Grid.Row="2" Background="Transparent" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+        <ScrollViewer Grid.Row="2" Classes="fade" Background="Transparent" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
           <ItemsControl Margin="0,0,12,0" ItemsSource="{Binding Levels}" ItemTemplate="{StaticResource SpellLevelTemplate}">
             <local:Blankslate.Content>
               <TextBlock Text="{local:Text 'Your race has no spells.'}"

@@ -218,7 +218,7 @@
         </Grid>
       </local:ModalPanel.Footer>
 
-      <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+      <ScrollViewer Classes="fade" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
         <ItemsControl Margin="0,0,12,0" ItemsSource="{Binding Groups}" ItemTemplate="{StaticResource SpellItemGroupTemplate}" />
       </ScrollViewer>
 

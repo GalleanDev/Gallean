@@ -585,6 +585,15 @@
   <Style Selector="ScrollViewer">
     <Setter Property="AllowAutoHide" Value="False" />
   </Style>
+  <Style Selector="ScrollViewer.fade">
+    <Setter Property="OpacityMask">
+      <MultiBinding Converter="{x:Static local:ScrollFadeConverter.Instance}">
+        <Binding Path="Offset" RelativeSource="{RelativeSource Self}" />
+        <Binding Path="Extent" RelativeSource="{RelativeSource Self}" />
+        <Binding Path="Viewport" RelativeSource="{RelativeSource Self}" />
+      </MultiBinding>
+    </Setter>
+  </Style>
   <Style Selector="ScrollViewer.list">
     <Setter Property="Padding" Value="8" />
     <Setter Property="Background" Value="{StaticResource ListBackgroundBrush}" />
