@@ -8,7 +8,9 @@ internal sealed record WorldFortificationInfoViewModel(
     string? Note,
     string? VisitingStackTitle,
     WorldUnitGroupInfoGridViewModel VisitingStack,
-    WorldUnitGroupInfoGridViewModel Defenses) : WorldPositionInfoViewModel
+    TextSpans? VisitingStackExperienceLine,
+    WorldUnitGroupInfoGridViewModel Defenses,
+    TextSpans? DefensesExperienceLine) : WorldPositionInfoViewModel
 {
     public static WorldFortificationInfoViewModel CreateCapital(
         WorldState world,
@@ -86,13 +88,18 @@ internal sealed record WorldFortificationInfoViewModel(
 
         if (WorldVisibility.KnowsPlayerContents(world, viewPlayerId, owner.Id))
         {
+            WorldUnitGroupInfoGridViewModel visitingStackGrid = CreateVisitingStack(visitingStack, world, viewPlayerId, definitions, texts, stats);
+            WorldUnitGroupInfoGridViewModel defensesGrid = WorldUnitGroupInfoGridViewModel.Create(fortification.Garrison, isFacingLeft: true, owner, definitions, texts, stats);
+
             return new WorldFortificationInfoViewModel(
                 title,
                 [levelLine, ownerLine, regenerationLine],
                 null,
                 visitingStackTitle,
-                CreateVisitingStack(visitingStack, world, viewPlayerId, definitions, texts, stats),
-                WorldUnitGroupInfoGridViewModel.Create(fortification.Garrison, isFacingLeft: true, owner, definitions, texts, stats));
+                visitingStackGrid,
+                FormatExperienceLine(owner, visitingStackGrid),
+                defensesGrid,
+                FormatExperienceLine(owner, defensesGrid));
         }
         else
         {
@@ -102,7 +109,9 @@ internal sealed record WorldFortificationInfoViewModel(
                 Tr("A thief must spy on this city to gain information about it."),
                 visitingStackTitle,
                 WorldUnitGroupInfoGridViewModel.Empty,
-                WorldUnitGroupInfoGridViewModel.Empty);
+                null,
+                WorldUnitGroupInfoGridViewModel.Empty,
+                null);
         }
     }
 
@@ -123,6 +132,18 @@ internal sealed record WorldFortificationInfoViewModel(
         else
         {
             return WorldUnitGroupInfoGridViewModel.Empty;
+        }
+    }
+
+    private static TextSpans? FormatExperienceLine(WorldPlayer owner, WorldUnitGroupInfoGridViewModel grid)
+    {
+        if (owner.Race == WorldRace.Neutral && grid.ExperienceKilled > 0)
+        {
+            return TrSpans("Experience for victory: {0:*}", grid.ExperienceKilled);
+        }
+        else
+        {
+            return null;
         }
     }
 

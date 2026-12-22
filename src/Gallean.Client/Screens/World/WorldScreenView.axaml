@@ -544,16 +544,24 @@
                                            Classes="body unit-group-info-header"
                                            Foreground="{StaticResource ParchmentInkBrush}"
                                            HorizontalAlignment="Center" />
-                  <ContentControl Grid.Column="0"
-                                  Grid.Row="1"
-                                  Content="{Binding VisitingStack}"
-                                  ContentTemplate="{StaticResource UnitGroupInfoGridTemplate}"
-                                  ClipToBounds="False" />
-                  <ContentControl Grid.Column="1"
-                                  Grid.Row="1"
-                                  Content="{Binding Defenses}"
-                                  ContentTemplate="{StaticResource UnitGroupInfoGridTemplate}"
-                                  ClipToBounds="False" />
+                  <StackPanel Grid.Column="0" Grid.Row="1" Spacing="8" ClipToBounds="False">
+                    <ContentControl Content="{Binding VisitingStack}"
+                                    ContentTemplate="{StaticResource UnitGroupInfoGridTemplate}"
+                                    ClipToBounds="False" />
+                    <ContentControl Content="{Binding VisitingStackExperienceLine}"
+                                    ContentTemplate="{StaticResource UnitGroupInfoLineTemplate}"
+                                    IsVisible="{Binding VisitingStackExperienceLine, Converter={x:Static ObjectConverters.IsNotNull}}"
+                                    HorizontalAlignment="Center" />
+                  </StackPanel>
+                  <StackPanel Grid.Column="1" Grid.Row="1" Spacing="8" ClipToBounds="False">
+                    <ContentControl Content="{Binding Defenses}"
+                                    ContentTemplate="{StaticResource UnitGroupInfoGridTemplate}"
+                                    ClipToBounds="False" />
+                    <ContentControl Content="{Binding DefensesExperienceLine}"
+                                    ContentTemplate="{StaticResource UnitGroupInfoLineTemplate}"
+                                    IsVisible="{Binding DefensesExperienceLine, Converter={x:Static ObjectConverters.IsNotNull}}"
+                                    HorizontalAlignment="Center" />
+                  </StackPanel>
                 </Grid>
               </StackPanel>
             </local:ParchmentDecorator>

@@ -1,6 +1,7 @@
 using Gallean.Common;
 using Gallean.Engine;
 using Gallean.Engine.Tests;
+using Gallean.Tests.Common;
 
 namespace Gallean.Client.Tests;
 
@@ -292,6 +293,8 @@ public sealed class WorldFortificationInfoViewModelTests
             Assert.That(FormatLines(info.Lines), Is.EqualTo(["City level: 1", "Owner: Mountain Clans", "Hit point regeneration per turn: 10%"]));
             Assert.That(info.VisitingStackTitle, Is.Null);
             Assert.That(info.VisitingStack.Units, Is.Empty);
+            Assert.That(info.VisitingStackExperienceLine, Is.Null);
+            Assert.That(info.DefensesExperienceLine, Is.Null);
             Assert.That(info.Note, Is.Null);
             Assert.That(info.Defenses.Units, Is.EqualTo(new List<WorldUnitGroupInfoUnitViewModel>
             {
@@ -307,6 +310,91 @@ public sealed class WorldFortificationInfoViewModelTests
                     ColumnSpan: 1,
                     Statuses: [])
             }));
+        }
+    }
+
+    [Test]
+    public void NeutralCityTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(5, 4);
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Human, map);
+        WorldPlayer neutral = TestHelpers.SimplePlayer(new WorldPlayerId(2), WorldRace.Neutral, map);
+
+        UnitDefinition leaderDefinition = TestHelpers.SimpleLeaderDefinition(
+                TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
+                movementPoints: 20, leadership: 3) with
+            {
+                NameTextId = new GlobalTextId("Ogre"),
+                ExperienceKilled = 40
+            };
+        UnitDefinition soldierDefinition = TestHelpers.SimpleUnitDefinition("soldier", maxHitpoints: 35, initiative: 50, damage: 10) with
+        {
+            NameTextId = new GlobalTextId("Goblin"),
+            ExperienceKilled = 25
+        };
+
+        WorldUnit leader = new(new WorldUnitId("leader"), leaderDefinition.Id, 100, 0, leaderDefinition.Level, [], null, false);
+        WorldUnit soldier = new(new WorldUnitId("soldier"), soldierDefinition.Id, 35, 0, soldierDefinition.Level, [], null, false);
+        WorldUnit deadSoldier = new(new WorldUnitId("dead"), soldierDefinition.Id, 0, 0, soldierDefinition.Level, [], null, false);
+        IGameDefinitionProvider stackDefinitions = new TestGameDefinitionProviderBuilder()
+            .AddUnit(leaderDefinition)
+            .Build();
+
+        WorldCity city = new(
+            Id: new WorldFortificationId("city"),
+            NameTextId: new ScenarioTextId("Hemwyk Court"),
+            DefinitionId: new WorldCityDefinitionId(WorldRace.Neutral, 1),
+            OwnerId: neutral.Id,
+            SubraceId: TestHelpers.NeutralSubrace.Id,
+            Footprint: new WorldFootprint(new WorldPosition(0, 0), 4, 4),
+            Garrison: new UnitGrid<WorldUnit>.Builder()
+                .Place(soldier, GridPosition.FrontCenter, isLarge: false)
+                .Place(deadSoldier, GridPosition.FrontTop, isLarge: false)
+                .Build(),
+            Inventory: WorldInventory.Empty,
+            AiPriority: 1,
+            RiotTurns: 0,
+            GrowthTurn: 0);
+
+        WorldStack visitingStack = TestHelpers.SimpleStack(
+            new WorldStackId("Stack1"),
+            neutral.Id,
+            city.Entrance,
+            TestHelpers.StackUnitGrid(stackDefinitions, [(leader, GridPosition.FrontBottom)]),
+            movementPoints: 20);
+
+        (GameSession session, IEngineContext engine) = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithDefinition(TestHelpers.SimpleLord(neutral.LordId, neutral.Race, LordCategory.Warrior))
+            .WithPlayer(neutral)
+            .WithDefinition(leaderDefinition)
+            .WithDefinition(soldierDefinition)
+            .WithDefinition(TestHelpers.SimpleCityDefinition(new WorldCityDefinitionId(WorldRace.Neutral, 1), WorldResourceSet.Empty))
+            .WithSubrace(TestHelpers.NeutralSubrace)
+            .WithCity(city)
+            .WithStack(visitingStack)
+            .BuildSession();
+
+        WorldFortificationInfoViewModel info = WorldFortificationInfoViewModel.CreateCity(
+            session.World.State,
+            player.Id,
+            city,
+            visitingStack,
+            engine.Definitions,
+            TestGameTextProvider.Instance,
+            engine.UnitStats);
+
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(info.Title, Is.EqualTo("Hemwyk Court"));
+            Assert.That(FormatLines(info.Lines), Is.EqualTo(["City level: 1", "Owner: Neutral", "Hit point regeneration per turn: 10%"]));
+            Assert.That(info.VisitingStackTitle, Is.EqualTo("Ogre's party"));
+            Assert.That(Assert.NotNull(info.VisitingStackExperienceLine).Text, Is.EqualTo("Experience for victory: 40"));
+            Assert.That(Assert.NotNull(info.DefensesExperienceLine).Text, Is.EqualTo("Experience for victory: 25"));
+            Assert.That(info.Note, Is.Null);
         }
     }
 }
