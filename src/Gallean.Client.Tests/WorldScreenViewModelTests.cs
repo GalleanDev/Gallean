@@ -11255,8 +11255,6 @@ public sealed class WorldScreenViewModelTests
         gameViewModel.ShowScreen(world);
         world.CompleteGameStart();
 
-        Assert.That(world.IsQuestHighlighted, Is.False);
-
         await gameModel.World.DispatchCommandAsync(new WorldStartGameCommand());
 
         ScenarioEventPopupViewModel popup = Assert.IsOfType<ScenarioEventPopupViewModel>(gameViewModel.TopScreen);
@@ -11267,18 +11265,15 @@ public sealed class WorldScreenViewModelTests
             {
                 new(new ScenarioEventPopupMessage([new ScenarioTextSpan("The city has fallen.", ScenarioTextSpanType.Text)], Emote: null, "", PortraitKey: null, IsPortraitLeft: true, Voice: new AssetSoundKey.ScenarioEventVoice(new ScenarioId("test-scenario"), new ScenarioTextId("The city has fallen.")) { ModId = null }))
             }));
-        Assert.That(world.IsQuestHighlighted, Is.False);
+
+        gameViewModel.EscapeCommand.Execute(null);
+
+        ObjectiveChangeScreenViewModel objectiveChange = Assert.IsOfType<ObjectiveChangeScreenViewModel>(gameViewModel.TopScreen);
+
+        Assert.That(objectiveChange.Objective, Is.EqualTo("Capture the city."));
 
         gameViewModel.EscapeCommand.Execute(null);
 
         Assert.That(gameViewModel.TopScreen, Is.SameAs(world));
-        Assert.That(world.IsQuestHighlighted, Is.True);
-
-        world.OpenQuestCommand.Execute(null);
-
-        ManagementScreenViewModel quest = Assert.IsOfType<ManagementScreenViewModel>(gameViewModel.TopScreen);
-
-        Assert.That(quest.Type, Is.EqualTo(ManagementScreenType.Quest));
-        Assert.That(world.IsQuestHighlighted, Is.False);
     }
 }

@@ -268,7 +268,9 @@ internal sealed class WorldEventActionBuilder(
 
     private WorldEventAction BuildObjectiveChange(Entry.ObjectiveChange objectiveChange)
     {
-        return new WorldEventAction.ObjectiveChange([], objectiveChange.TextId);
+        string text = texts.GetScenarioText(objectiveChange.TextId);
+
+        return new WorldEventAction.ObjectiveChange([], FocusPosition: null, ScenarioFormatter.FormatObjective(text));
     }
 
     private WorldEventAction BuildStackIdle(Entry.StackIdle stackIdle)

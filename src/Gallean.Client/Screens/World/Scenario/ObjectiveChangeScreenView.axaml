@@ -1,0 +1,49 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:Gallean.Client"
+             x:Class="Gallean.Client.ObjectiveChangeScreenView"
+             x:DataType="local:ObjectiveChangeScreenViewModel">
+
+  <Panel Background="Transparent">
+    <local:ModalPanel Classes="seal vines"
+                      Width="728"
+                      Padding="0"
+                      Icon="Quest"
+                      VerticalAlignment="Bottom"
+                      Margin="0,0,0,20"
+                      InitialFocus="{Binding #ContinueButton}">
+
+      <StackPanel Classes="focus-group" Margin="35,2,35,0">
+        <local:AnimatedTextBlock Text="{local:Text 'New objective'}"
+                                 Classes="h2"
+                                 Foreground="{StaticResource ParchmentPrimaryStatBrush}"
+                                 TextAlignment="Center"
+                                 Reveal="{x:Static local:AnimatedTextReveal.FadeWords}"
+                                 GlowColor="{x:Static local:Theme+Parchment+ScenarioDialog.GlowColor}"
+                                 SmokeColor="{x:Static local:Theme+Parchment+ScenarioDialog.SmokeColor}" />
+
+        <local:OrnamentDivider Width="320" HorizontalAlignment="Center" Margin="0,8,0,14" />
+
+        <local:AnimatedTextBlock Text="{Binding Objective}"
+                                 Classes="prose"
+                                 FontSize="{StaticResource FontSizeXl}"
+                                 Foreground="{StaticResource ParchmentInkBrush}"
+                                 TextAlignment="Center"
+                                 Reveal="{x:Static local:AnimatedTextReveal.FadeWords}"
+                                 RevealDelay="0:0:0.1"
+                                 GlowColor="{x:Static local:Theme+Parchment+ScenarioDialog.GlowColor}"
+                                 SmokeColor="{x:Static local:Theme+Parchment+ScenarioDialog.SmokeColor}" />
+
+        <Button x:Name="ContinueButton"
+                Content="{local:Text 'Continue'}"
+                Classes="pill"
+                Command="{Binding CloseCommand}"
+                HorizontalAlignment="Center"
+                Margin="0,24,0,0"
+                MinWidth="180" />
+      </StackPanel>
+
+    </local:ModalPanel>
+  </Panel>
+
+</UserControl>

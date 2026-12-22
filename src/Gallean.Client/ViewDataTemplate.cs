@@ -48,6 +48,7 @@ internal sealed class ViewDataTemplate : IDataTemplate
             ManagementScreenViewModel => new ManagementScreenView(),
             MercenaryTabViewModel => new MercenaryTabView(),
             MerchantTabViewModel => new MerchantTabView(),
+            ObjectiveChangeScreenViewModel => new ObjectiveChangeScreenView(),
             OfferPriceViewModel => new OfferPriceView(),
             OfferStatusViewModel => new OfferStatusView(),
             QuestTabViewModel => new QuestTabView(),

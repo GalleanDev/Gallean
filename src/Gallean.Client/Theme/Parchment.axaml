@@ -5,7 +5,7 @@
     <Setter Property="Padding" Value="17,9,17,46" />
   </Style>
 
-  <Style Selector="local|ParchmentDecorator.vines">
+  <Style Selector="local|ParchmentDecorator.vines, local|ModalPanel.vines /template/ local|ParchmentDecorator">
     <Setter Property="VineBrush" Value="{StaticResource ParchmentVineBrush}" />
     <Setter Property="Padding" Value="29,9,29,62" />
   </Style>

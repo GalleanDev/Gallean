@@ -35,13 +35,6 @@ internal sealed partial class WorldScreenViewModel
             return Empty.Value;
         }
 
-        Empty IWorldEventActionVisitor<Empty>.Visit(WorldEventAction.ObjectiveChange action)
-        {
-            parent.OnActionObjectiveChange();
-
-            return Empty.Value;
-        }
-
         Empty IWorldEventActionVisitor<Empty>.Visit(WorldEventAction.FortificationExit action)
         {
             parent.OnActionFortificationExit(action);
@@ -129,6 +122,7 @@ internal sealed partial class WorldScreenViewModel
                 WorldEventAction.Loading => new LoadingScreenViewModel(Tr("Loading world…"), TimeSpan.Zero, TimeSpan.Zero),
                 WorldEventAction.HotseatTurn hotseatTurn => new HotseatTurnScreenViewModel(parent.GameModel, hotseatTurn.PlayerId, hotseatTurn.LordName, hotseatTurn.RaceName, hotseatTurn.PortraitKey),
                 WorldEventAction.ScenarioPopup popup => new ScenarioEventPopupViewModel(popup.Messages, parent.GameModel.ModId),
+                WorldEventAction.ObjectiveChange change => new ObjectiveChangeScreenViewModel(change.Objective, parent.GameModel.ModId),
                 WorldEventAction.RuinLoot loot => LootScreenViewModel.CreateForRuin(parent.GameModel, loot.Resources, loot.Item),
                 WorldEventAction.ItemsReceive items => LootScreenViewModel.CreateForItems(parent.GameModel, items.Items),
                 WorldEventAction.SpellsReceive spells => LootScreenViewModel.CreateForSpells(parent.GameModel, spells.Spells),

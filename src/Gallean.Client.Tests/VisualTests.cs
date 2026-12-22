@@ -1532,6 +1532,34 @@ public sealed class VisualTests
     }
 
     [AvaloniaTest]
+    public async Task WorldObjectiveChangeTest()
+    {
+        using Sandbox sb = Sandbox.Create();
+
+        GameModel gameModel = LoadScenario(null);
+
+        (GameViewModel gameViewModel, GameView window) = Initialize(sb, BaseWidth, BaseHeight);
+
+        await gameModel.World.DispatchCommandAsync(new WorldStartGameCommand());
+        WorldScreenViewModel world = new(gameModel, gameViewModel, new RandomProvider(0));
+        gameViewModel.ShowScreen(world);
+
+        await WaitForWorldAsync(window);
+
+        ObjectiveChangeScreenViewModel objectiveChange = new(
+            "Take control of all Trading ports and defend them from the Empire.\n\nDefeat the Empire's fleet tender.\n\nDo not let the Empire gain control of all ports.",
+            modId: null);
+
+        gameViewModel.OpenScreen(objectiveChange);
+
+        await SkipFramesAsync(5);
+        window.KeyPress(Key.Pause, RawInputModifiers.None, PhysicalKey.Pause, null);
+        window.KeyRelease(Key.Pause, RawInputModifiers.None, PhysicalKey.Pause, null);
+
+        await CaptureAsync(window);
+    }
+
+    [AvaloniaTest]
     public async Task WorldRuinLootTest()
     {
         using Sandbox sb = Sandbox.Create();

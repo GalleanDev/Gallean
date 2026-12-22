@@ -4,20 +4,6 @@
              x:Class="Gallean.Client.WorldNavView"
              x:DataType="local:WorldScreenViewModel">
 
-  <UserControl.Styles>
-    <Style Selector="local|IconVisual.objective-changed">
-      <Setter Property="Width" Value="30" />
-      <Setter Property="Height" Value="30" />
-      <Setter Property="Margin" Value="-36,0,0,0" />
-      <Setter Property="HorizontalAlignment" Value="Left" />
-      <Setter Property="VerticalAlignment" Value="Center" />
-      <Setter Property="IsHitTestVisible" Value="False" />
-      <Setter Property="Foreground" Value="{StaticResource AccentBrush}" />
-      <Setter Property="Outline" Value="{StaticResource WorldStackBarTextOutlineBrush}" />
-      <Setter Property="OutlineThickness" Value="1" />
-    </Style>
-  </UserControl.Styles>
-
   <Panel x:Name="Nav" Classes="iron-socket-column cached" Margin="0,0,-2.5,120" HorizontalAlignment="Right" VerticalAlignment="Center">
     <DockPanel RenderOptions.BitmapInterpolationMode="HighQuality">
       <Image DockPanel.Dock="Top" Source="avares://Gallean.Client/Theme/Assets/IronSocketColumnTop.webp" />
@@ -78,24 +64,21 @@
         </ToolTip.Tip>
         <local:IconVisual Moniker="Banner" />
       </Button>
-      <Panel>
-        <local:HotkeyHint Text="{local:Text 'U'}">
-          <Button Classes="iron-socket" Classes.open="{Binding Game.((local:ManagementScreenViewModel)TopScreen).Type, Converter={x:Static local:EnumEqualsConverter.Instance}, ConverterParameter={x:Static local:ManagementScreenType.Quest}, FallbackValue=False}" Background="{StaticResource IronSocketGreenBackgroundBrush}" Command="{Binding OpenQuestCommand}">
-            <ToolTip.Tip>
-              <ToolTip Classes="action-caption">
-                <StackPanel Orientation="Horizontal" Spacing="8">
-                  <local:OutlinedTextBlock Classes="action-caption" Text="{local:Text 'Quest'}" />
-                  <Border Classes="keycap">
-                    <TextBlock Text="{local:Text 'U'}" />
-                  </Border>
-                </StackPanel>
-              </ToolTip>
-            </ToolTip.Tip>
-            <local:IconVisual Moniker="Quest" />
-          </Button>
-        </local:HotkeyHint>
-        <local:IconVisual Classes="objective-changed" Moniker="Warning" IsVisible="{Binding IsQuestHighlighted, FallbackValue=False}" />
-      </Panel>
+      <local:HotkeyHint Text="{local:Text 'U'}">
+        <Button Classes="iron-socket" Classes.open="{Binding Game.((local:ManagementScreenViewModel)TopScreen).Type, Converter={x:Static local:EnumEqualsConverter.Instance}, ConverterParameter={x:Static local:ManagementScreenType.Quest}, FallbackValue=False}" Background="{StaticResource IronSocketGreenBackgroundBrush}" Command="{Binding OpenQuestCommand}">
+          <ToolTip.Tip>
+            <ToolTip Classes="action-caption">
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <local:OutlinedTextBlock Classes="action-caption" Text="{local:Text 'Quest'}" />
+                <Border Classes="keycap">
+                  <TextBlock Text="{local:Text 'U'}" />
+                </Border>
+              </StackPanel>
+            </ToolTip>
+          </ToolTip.Tip>
+          <local:IconVisual Moniker="Quest" />
+        </Button>
+      </local:HotkeyHint>
       <local:HotkeyHint Text="{local:Text 'B'}">
         <Button Classes="iron-socket" Classes.open="{Binding Game.((local:ManagementScreenViewModel)TopScreen).Type, Converter={x:Static local:EnumEqualsConverter.Instance}, ConverterParameter={x:Static local:ManagementScreenType.Spellbook}, FallbackValue=False}" Background="{StaticResource IronSocketBlueBackgroundBrush}" Foreground="{StaticResource IronSocketBlueIconBrush}" Command="{Binding OpenSpellbookCommand}">
           <ToolTip.Tip>
