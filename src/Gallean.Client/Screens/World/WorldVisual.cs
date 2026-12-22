@@ -659,7 +659,7 @@ internal sealed partial class WorldVisual : AbstractAnimatedVisual
 
         bool moved = false;
 
-        if (direction is not { X: 0, Y: 0 })
+        if (panAnchor is null && direction is not { X: 0, Y: 0 })
         {
             Vector normalized = direction.Normalize();
             moved = camera.PanBy(normalized * (CameraSpeed * delta.TotalSeconds / camera.Zoom));
