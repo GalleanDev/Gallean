@@ -10,7 +10,7 @@ namespace Gallean.Client;
 
 internal sealed partial class WorldRenderContentProvider
 {
-    private sealed record MinimapContent(SKImage TerrainImage, ObjectLayer Objects, MinimapState Minimap);
+    private sealed record MinimapContent(SKImage TerrainImage, ObjectLayer Objects, FogLayer? Fog, MinimapState Minimap);
 
     private sealed record ObjectLayer(SpriteAtlas Atlas, int[] SpriteDepths, IReadOnlyList<DirectSprite> DirectSprites);
 
@@ -99,7 +99,7 @@ internal sealed partial class WorldRenderContentProvider
         IReadOnlyList<HighlightLayer> highlights = highlightsPart.Resolve(state, source => Highlights.Build(source.Highlights, assets));
         SKPath mapClip = mapClipPart.Resolve(state.Terrain, terrain => BuildMapClip(terrain.Map));
         SKImage minimapTerrainImage = minimapTerrainPart.Resolve(state.Terrain, terrain => BuildMinimapTerrainImage(terrain, groundLayers, water.Layer, coastAtlas, borderAtlas, roadAtlas));
-        SKImage minimapImage = minimapImagePart.Resolve(new MinimapContent(minimapTerrainImage, objectLayer, state.Minimap), content => BuildMinimapImage(content, assets));
+        SKImage minimapImage = minimapImagePart.Resolve(new MinimapContent(minimapTerrainImage, objectLayer, fog.Layer, state.Minimap), content => BuildMinimapImage(content, assets));
         IReadOnlyList<HitTarget> hitTargets = hitTargetsPart.Resolve(state.Stacks, objects => BuildHitTargets(objects, assets));
 
         return new WorldRenderContent(
@@ -875,6 +875,12 @@ internal sealed partial class WorldRenderContentProvider
             using (SKPaint paint = new() { IsAntialias = false })
             {
                 DrawMinimapObjects(canvas, paint, content.Objects, assets, GetMinimapBounds(content.Minimap.MapWidth, content.Minimap.MapHeight));
+            }
+
+            if (content.Fog?.MapEdgeMesh is not null)
+            {
+                using SKPaint paint = new() { Color = SKColors.Black, BlendMode = SKBlendMode.DstOut };
+                canvas.DrawVertices(content.Fog.MapEdgeMesh, SKBlendMode.Modulate, paint);
             }
 
             canvas.Restore();
