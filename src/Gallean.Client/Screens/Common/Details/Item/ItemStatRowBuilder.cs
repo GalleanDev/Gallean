@@ -62,6 +62,29 @@ internal static partial class ItemStatRowBuilder
 
     private static IEnumerable<StatRowViewModel> BuildModifierRows(UnitModifierDefinition modifier, IGameDefinitionProvider definitions, IGameTextProvider texts)
     {
+        UnitModifierBuilder builder = new();
+        builder.Add(modifier);
+
+        foreach (UnitModifierConditionalEffects conditionalEffects in modifier.ConditionalEffects)
+        {
+            if (conditionalEffects.Conditions.IsEmpty && !conditionalEffects.IsSecondaryAttack && !conditionalEffects.IsWoundScaled)
+            {
+                builder.Add(modifier with { Effects = conditionalEffects.Effects });
+            }
+        }
+
+        if (builder.TryBuild(out UnitModifierDefinition? unconditional))
+        {
+            return BuildEffectRows(unconditional, definitions, texts);
+        }
+        else
+        {
+            return [];
+        }
+    }
+
+    private static IEnumerable<StatRowViewModel> BuildEffectRows(UnitModifierDefinition modifier, IGameDefinitionProvider definitions, IGameTextProvider texts)
+    {
         foreach (string value in UnitModifierFormatter.FormatValues(modifier.Effects.Hitpoints))
         {
             yield return CreateRow(IconMoniker.Hitpoint, Tr("Hit points"), value);
@@ -165,6 +188,11 @@ internal static partial class ItemStatRowBuilder
             UnitAttackSourceViewModel source = UnitAttackSourceViewModel.Create(modifier.Effects.AttackSource.Value, definitions, texts);
 
             yield return CreateRow(source.Icon, Tr("Attack source: {0}", source.Text));
+        }
+
+        if (modifier.Effects.AttackConversion is not null)
+        {
+            yield return CreateRow(IconMoniker.Damage, UnitModifierFormatter.FormatAttackConversion(modifier.Effects.AttackConversion.Value));
         }
 
         if (modifier.Effects.AttackReach is not null)

@@ -257,6 +257,18 @@ internal static class UnitModifierFormatter
         }
     }
 
+    public static string FormatAttackConversion(UnitAttackConversionType conversion)
+    {
+        return conversion switch
+        {
+            UnitAttackConversionType.Damage => Tr("Attack type: {0}", UnitAttackFormatter.FormatType(UnitAttackType.Damage)),
+            UnitAttackConversionType.DrainLife => Tr("Attack type: {0}", UnitAttackFormatter.FormatType(UnitAttackType.DrainLife)),
+            UnitAttackConversionType.DrainLifeOverflow => Tr("Attack type: {0}", UnitAttackFormatter.FormatType(UnitAttackType.DrainLifeOverflow)),
+            UnitAttackConversionType.Heal => Tr("Attack type: {0}", UnitAttackFormatter.FormatType(UnitAttackType.Heal)),
+            UnitAttackConversionType.Curse => Tr("Attack type: {0}", Tr("Curse"))
+        };
+    }
+
     public static string FormatAttackIsInfinite(bool isInfinite)
     {
         if (isInfinite)

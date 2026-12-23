@@ -1,6 +1,7 @@
 using Gallean.Common;
 using Gallean.Engine;
 using Gallean.Engine.Tests;
+using Gallean.Entities.GameData;
 
 namespace Gallean.Client.Tests;
 
@@ -34,6 +35,99 @@ public sealed class ItemDetailsViewModelTests
             Attack: null,
             Summons: [],
             [],
+            SpellEffect: null,
+            CastingCost: null,
+            new ResourceSetViewModel(WorldResourceSet.Empty with { Gold = 300 }, ResourceSetProjection.All))));
+    }
+
+    [Test]
+    public void OriginalItemTest()
+    {
+        (_, IGameTextProvider texts, IGameDefinitionProvider definitions, _) = new GameLoader(new RandomProvider(0), GameDataCommon.Path, mod: null).LoadCampaigns(Language.English);
+
+        ItemDetailsViewModel details = ItemDetailsViewModel.Create(new ItemDefinitionId("G000IG3017"), charges: null, WorldResourceSet.Empty, definitions, texts);
+
+        Assert.That(details, Is.EqualTo(new ItemDetailsViewModel(
+            new AssetSpriteKey.ItemIcon(new AssetSpriteKey.ItemIconSource.Item(new ItemDefinitionId("G000IG3017"))) { ModId = null },
+            TextSpans.FromText("Unholy Dagger (Artifact)"),
+            "Weapon",
+            TextSpans.FromText("The leader equipped with this item will drain the life of his enemies in battle"),
+            Attack: null,
+            Summons: [],
+            [
+                new StatRowViewModel(IconMoniker.Hitpoint, "Drain life 25%", new StatValueViewModel(TextSpans.Empty, 0), null, null)
+            ],
+            SpellEffect: null,
+            CastingCost: null,
+            new ResourceSetViewModel(WorldResourceSet.Empty with { Gold = 1500 }, ResourceSetProjection.All))));
+    }
+
+    [Test]
+    public void UnconditionalEffectsTest()
+    {
+        UnitModifierDefinition modifier = TestHelpers.SimpleModifier("modifier") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(5, 0, 0) },
+            ConditionalEffects =
+            [
+                new UnitModifierConditionalEffects(
+                    [],
+                    TestHelpers.SimpleModifierEffects() with { Damage = new UnitStatModifier(0, 10, 0) },
+                    IsSecondaryAttack: false,
+                    IsWoundScaled: false),
+                new UnitModifierConditionalEffects(
+                    [],
+                    TestHelpers.SimpleModifierEffects() with { Damage = new UnitStatModifier(0, 10, 0) },
+                    IsSecondaryAttack: true,
+                    IsWoundScaled: false),
+                new UnitModifierConditionalEffects(
+                    [],
+                    TestHelpers.SimpleModifierEffects() with { AttackConversion = UnitAttackConversionType.Heal },
+                    IsSecondaryAttack: false,
+                    IsWoundScaled: false),
+                new UnitModifierConditionalEffects(
+                    [],
+                    TestHelpers.SimpleModifierEffects() with { Initiative = new UnitStatModifier(0, 30, 0) },
+                    IsSecondaryAttack: false,
+                    IsWoundScaled: true),
+                new UnitModifierConditionalEffects(
+                    [new UnitModifierCondition.Size(true)],
+                    TestHelpers.SimpleModifierEffects() with { Hitpoints = new UnitStatModifier(0, -15, 0) },
+                    IsSecondaryAttack: false,
+                    IsWoundScaled: false)
+            ]
+        };
+
+        ItemDefinition banner = new(
+            new ItemDefinitionId("banner"),
+            new GlobalTextId("Banner of Might"),
+            new GlobalTextId("Large units lose health."),
+            ItemCategory.Banner,
+            WorldResourceSet.Empty with { Gold = 300 },
+            EquipmentModifierId: modifier.Id,
+            EquipmentAttackId: null,
+            Effect: null,
+            AnimationUnitId: null);
+
+        IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()
+            .AddUnitModifier(modifier)
+            .AddItem(banner)
+            .Build();
+
+        ItemDetailsViewModel details = ItemDetailsViewModel.Create(banner.Id, charges: null, WorldResourceSet.Empty, definitions, TestGameTextProvider.Instance);
+
+        Assert.That(details, Is.EqualTo(new ItemDetailsViewModel(
+            new AssetSpriteKey.ItemIcon(new AssetSpriteKey.ItemIconSource.Item(banner.Id)) { ModId = null },
+            TextSpans.FromText("Banner of Might"),
+            "Banner",
+            TextSpans.FromText("Large units lose health."),
+            Attack: null,
+            Summons: [],
+            [
+                new StatRowViewModel(IconMoniker.Armor, "Armor", new StatValueViewModel(TextSpans.FromText("+5"), 0), null, null),
+                new StatRowViewModel(IconMoniker.Damage, "Damage", new StatValueViewModel(TextSpans.FromText("+10%"), 0), null, null),
+                new StatRowViewModel(IconMoniker.Damage, "Attack type: Heal", new StatValueViewModel(TextSpans.Empty, 0), null, null)
+            ],
             SpellEffect: null,
             CastingCost: null,
             new ResourceSetViewModel(WorldResourceSet.Empty with { Gold = 300 }, ResourceSetProjection.All))));
