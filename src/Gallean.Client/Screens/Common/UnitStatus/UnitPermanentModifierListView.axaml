@@ -1,0 +1,12 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:Gallean.Client"
+             x:Class="Gallean.Client.UnitPermanentModifierListView"
+             x:DataType="local:UnitPermanentModifierListViewModel"
+             ClipToBounds="False">
+
+  <ItemsControl Classes="permanent-modifier-rows"
+                Classes.two-columns="{Binding Count, Converter={x:Static local:GreaterThanConverter.Instance}, ConverterParameter=6}"
+                ItemsSource="{Binding Modifiers}" />
+
+</UserControl>

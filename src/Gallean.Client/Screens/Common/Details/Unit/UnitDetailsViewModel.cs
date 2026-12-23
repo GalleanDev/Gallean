@@ -28,11 +28,15 @@ internal sealed record UnitDetailsViewModel(
     UnitWardGridViewModel? Wards,
     StatRowViewModel? Leadership,
     IReadOnlyList<UnitStatusViewModel> Statuses,
-    IReadOnlyList<UnitPermanentModifierViewModel> PermanentModifiers,
+    UnitPermanentModifierListViewModel PermanentModifiers,
     UnitSummonsViewModel? Summons,
     UnitWardGridViewModel? GrantedWards,
     IReadOnlyList<UnitBattleItemViewModel> BattleItems)
 {
+    private const int MaxVisiblePermanentModifierCount = 4;
+    private const int MinVisiblePermanentModifierCount = 2;
+    private const int PermanentModifierOverflowIconLimit = 4;
+
     private sealed record AttackDetails(UnitAttackDefinition Attack, UnitAttackStats BaseStats, UnitAttackStats Stats);
 
     private static readonly ImmutableArray<Func<UnitWardCategory, UnitWard>> WardTypes =
@@ -52,8 +56,12 @@ internal sealed record UnitDetailsViewModel(
     public static WorldUnitId PreviewUnitId { get; } = new("preview");
 
     public string LevelText => Tr("Level {0}", Level);
+    public IReadOnlyList<UnitPermanentModifierViewModel> VisiblePermanentModifiers => PermanentModifiers.GetRange(0, PermanentModifierVisibleLimit);
+    public IReadOnlyList<UnitPermanentModifierViewModel> PermanentModifierOverflowIcons => PermanentModifiers.GetRange(PermanentModifierVisibleLimit, PermanentModifierOverflowIconLimit);
+    public int PermanentModifierOverflowCount => PermanentModifiers.Count - VisiblePermanentModifiers.Count;
+    public string PermanentModifierOverflowText => Tr("Hover to see {0} more", PermanentModifierOverflowCount);
 
-    public IReadOnlyList<UnitPermanentModifierEntryViewModel> PermanentModifierEntries => UnitPermanentModifierEntryViewModel.CreateAll(PermanentModifiers);
+    private int PermanentModifierVisibleLimit => Math.Max(MaxVisiblePermanentModifierCount - Statuses.Count, MinVisiblePermanentModifierCount);
 
     public bool Equals(UnitDetailsViewModel? other)
     {
@@ -90,7 +98,7 @@ internal sealed record UnitDetailsViewModel(
                Wards == other.Wards &&
                Leadership == other.Leadership &&
                Statuses.SequenceEqual(other.Statuses) &&
-               PermanentModifiers.SequenceEqual(other.PermanentModifiers) &&
+               PermanentModifiers == other.PermanentModifiers &&
                Summons == other.Summons &&
                GrantedWards == other.GrantedWards &&
                BattleItems.SequenceEqual(other.BattleItems);
@@ -135,7 +143,7 @@ internal sealed record UnitDetailsViewModel(
             UnitModifierViewModel.CreateAll(unit, definitions, texts);
         IReadOnlyList<UnitStatusViewModel> statuses =
             UnitStatusViewModel.CreateAll(BattleUnitState.StatusEffect.CreateAll(unit.StatusEffects), modifiers);
-        IReadOnlyList<UnitPermanentModifierViewModel> permanentModifiers = UnitPermanentModifierBuilder.Build(
+        UnitPermanentModifierListViewModel permanentModifiers = UnitPermanentModifierBuilder.Build(
             stats.GetWorldUnitAbilities(baseUnit),
             definition.MoveAbility,
             unit.Modifiers,
@@ -216,7 +224,7 @@ internal sealed record UnitDetailsViewModel(
         UnitExperience experience = stats.GetWorldUnitExperience(unit);
         bool isUpgradeBlocked = CheckUpgradeBlocked(unit.DefinitionId, unit.IsTypeLocked, experience, owner, stats);
         IReadOnlyList<UnitStatusViewModel> statuses = UnitStatusViewModel.CreateAll([], modifiers);
-        IReadOnlyList<UnitPermanentModifierViewModel> permanentModifiers = UnitPermanentModifierBuilder.Build(
+        UnitPermanentModifierListViewModel permanentModifiers = UnitPermanentModifierBuilder.Build(
             stats.GetWorldUnitAbilities(baseUnit),
             definition.MoveAbility,
             unit.Modifiers,
@@ -311,7 +319,7 @@ internal sealed record UnitDetailsViewModel(
         ImmutableArray<UnitWard> wards,
         int leadership,
         IReadOnlyList<UnitStatusViewModel> statuses,
-        IReadOnlyList<UnitPermanentModifierViewModel> permanentModifiers,
+        UnitPermanentModifierListViewModel permanentModifiers,
         IReadOnlyList<UnitBattleItemViewModel> battleItems)
     {
         StatValueViewModel damage;
@@ -683,7 +691,7 @@ internal sealed record UnitDetailsViewModel(
         hash.Add(Wards);
         hash.Add(Leadership);
         hash.AddSequence(Statuses);
-        hash.AddSequence(PermanentModifiers);
+        hash.Add(PermanentModifiers);
         hash.Add(Summons);
         hash.Add(GrantedWards);
         hash.AddSequence(BattleItems);

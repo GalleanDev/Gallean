@@ -703,7 +703,7 @@ public sealed class MercenaryTabViewModelTests
             null,
             null,
             [],
-            [],
+            new UnitPermanentModifierListViewModel([]),
             Summons: null,
             GrantedWards: null,
             BattleItems: [])));

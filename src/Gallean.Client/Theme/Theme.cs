@@ -163,37 +163,6 @@ internal static class Theme
             public static Color SmokeColor { get; } = Color.FromArgb(150, 58, 34, 14);
         }
 
-        public static class PermanentModifier
-        {
-            public static class Common
-            {
-                public static Color InkColor { get; } = Color.FromRgb(112, 5, 0);
-                public static Color WashColor { get; } = Color.FromArgb(30, 176, 40, 16);
-                public static Color OutlineColor { get; } = Color.FromArgb(140, 112, 5, 0);
-            }
-
-            public static class Skill
-            {
-                public static Color InkColor { get; } = Color.FromRgb(0, 53, 101);
-                public static Color WashColor { get; } = Color.FromArgb(30, 40, 96, 176);
-                public static Color OutlineColor { get; } = Color.FromArgb(140, 0, 53, 101);
-            }
-
-            public static class Leadership
-            {
-                public static Color InkColor { get; } = Color.FromRgb(87, 40, 0);
-                public static Color WashColor { get; } = Color.FromArgb(36, 196, 112, 24);
-                public static Color OutlineColor { get; } = Color.FromArgb(140, 87, 40, 0);
-            }
-
-            public static class Protection
-            {
-                public static Color InkColor { get; } = Color.FromRgb(88, 1, 114);
-                public static Color WashColor { get; } = Color.FromArgb(28, 128, 40, 160);
-                public static Color OutlineColor { get; } = Color.FromArgb(140, 88, 1, 114);
-            }
-        }
-
         private static Color EmptyFrameInnerShadowColor { get; } = Color.FromArgb(150, 190, 112, 45);
 
         public static BoxShadows EmptyFrameInnerShadow { get; } = new(new BoxShadow
@@ -363,37 +332,25 @@ internal static class Theme
         public static Color AirColor { get; } = Color.FromRgb(140, 226, 236);
     }
 
+    public static class UnitModifier
+    {
+        public static Color HitpointColor { get; } = Color.FromRgb(236, 88, 76);
+        public static Color DamageColor { get; } = Color.FromRgb(246, 148, 62);
+        public static Color ArmorColor { get; } = Color.FromRgb(112, 170, 236);
+        public static Color WardColor { get; } = Color.FromRgb(188, 132, 244);
+        public static Color LeadershipColor { get; } = Color.FromRgb(246, 204, 92);
+        public static Color HealColor { get; } = Color.FromRgb(118, 212, 116);
+        public static Color MovementColor { get; } = Color.FromRgb(92, 214, 214);
+        public static Color AccuracyColor { get; } = Color.FromRgb(240, 228, 160);
+        public static Color SkillColor { get; } = Color.FromRgb(236, 128, 188);
+    }
+
     public static class PermanentModifier
     {
-        public static class Common
-        {
-            public static Color CapTopColor { get; } = Color.FromArgb(64, 0, 0, 0);
-            public static Color CapBottomColor { get; } = Color.FromArgb(28, 0, 0, 0);
-        }
-
-        public static class Skill
-        {
-            public static Color CapTopColor { get; } = Color.FromArgb(90, 96, 140, 214);
-            public static Color CapBottomColor { get; } = Color.FromArgb(40, 96, 140, 214);
-        }
-
-        public static class Leadership
-        {
-            public static Color CapTopColor { get; } = Color.FromArgb(100, 222, 136, 60);
-            public static Color CapBottomColor { get; } = Color.FromArgb(44, 222, 136, 60);
-        }
-
-        public static class Protection
-        {
-            public static Color CapTopColor { get; } = Color.FromArgb(90, 160, 124, 196);
-            public static Color CapBottomColor { get; } = Color.FromArgb(40, 160, 124, 196);
-        }
-
         public static Color FaceTopColor { get; } = Color.FromArgb(220, 52, 44, 40);
         public static Color FaceBottomColor { get; } = Color.FromArgb(220, 30, 27, 31);
         public static Color BorderTopColor { get; } = Color.FromRgb(160, 140, 96);
         public static Color BorderBottomColor { get; } = Color.FromRgb(105, 91, 61);
-        public static Color DividerColor { get; } = Color.FromRgb(160, 140, 96);
     }
 
     public static class MainMenu

@@ -512,7 +512,7 @@ public sealed class ExchangeTabViewModelTests
                 null,
                 new StatRowViewModel(IconMoniker.Leadership, "Leadership", new StatValueViewModel(TextSpans.FromText("3"), 0), null, null),
                 [],
-                [],
+                new UnitPermanentModifierListViewModel([]),
                 Summons: null,
                 GrantedWards: null,
                 BattleItems: []))));
@@ -555,7 +555,7 @@ public sealed class ExchangeTabViewModelTests
                 null,
                 new StatRowViewModel(IconMoniker.Leadership, "Leadership", new StatValueViewModel(TextSpans.FromText("3"), 0), null, null),
                 [],
-                [],
+                new UnitPermanentModifierListViewModel([]),
                 Summons: null,
                 GrantedWards: null,
                 BattleItems: []))));

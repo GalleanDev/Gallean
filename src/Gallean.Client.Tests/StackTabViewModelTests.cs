@@ -917,7 +917,7 @@ public sealed class StackTabViewModelTests
                     null,
                     new StatRowViewModel(IconMoniker.Leadership, "Leadership", new StatValueViewModel(TextSpans.FromText("3"), 0), null, null),
                     [],
-                    [],
+                    new UnitPermanentModifierListViewModel([]),
                     Summons: null,
                     GrantedWards: null,
                     BattleItems: []))));
@@ -1030,12 +1030,13 @@ public sealed class StackTabViewModelTests
                 null,
                 new StatRowViewModel(IconMoniker.Leadership, "Leadership", new StatValueViewModel(TextSpans.FromText("3"), 0), null, null),
                 [],
-                [
-                    new UnitPermanentModifierViewModel(UnitPermanentModifierType.Skill, IconMoniker.AbilityWeaponArmorUse, "X000TGA001", "X000TGA101", "Innate", 1, []),
-                    new UnitPermanentModifierViewModel(UnitPermanentModifierType.Skill, IconMoniker.AbilityOrbUse, "X000TGA005", "X000TGA105", "Innate", 1, []),
-                    new UnitPermanentModifierViewModel(UnitPermanentModifierType.Skill, IconMoniker.AbilityBannerUse, "X000TGA003", "Permanent", null, 1, []),
-                    new UnitPermanentModifierViewModel(UnitPermanentModifierType.Common, IconMoniker.Armor, "+10 armor", "Permanent", null, 1, [])
-                ],
+                new UnitPermanentModifierListViewModel(
+                    [
+                        new UnitPermanentModifierViewModel(IconMoniker.AbilityWeaponArmorUse, "X000TGA001", "X000TGA101", "Innate", null, 1),
+                        new UnitPermanentModifierViewModel(IconMoniker.AbilityOrbUse, "X000TGA005", "X000TGA105", "Innate", null, 1),
+                        new UnitPermanentModifierViewModel(IconMoniker.AbilityBannerUse, "description", null, "Permanent", "X000TGA003", 1),
+                        new UnitPermanentModifierViewModel(IconMoniker.Armor, "+10 armor", null, "Permanent", null, 1)
+                    ]),
                 Summons: null,
                 GrantedWards: null,
                 BattleItems: []))));
@@ -1188,7 +1189,7 @@ public sealed class StackTabViewModelTests
                 null,
                 new StatRowViewModel(IconMoniker.Leadership, "Leadership", new StatValueViewModel(TextSpans.FromText("3"), 0), null, null),
                 [],
-                [],
+                new UnitPermanentModifierListViewModel([]),
                 Summons: null,
                 GrantedWards: null,
                 BattleItems: [])));
@@ -1221,7 +1222,7 @@ public sealed class StackTabViewModelTests
                 null,
                 null,
                 [],
-                [],
+                new UnitPermanentModifierListViewModel([]),
                 Summons: null,
                 GrantedWards: null,
                 BattleItems: [])));
@@ -2296,7 +2297,7 @@ public sealed class StackTabViewModelTests
             null,
             null,
             [],
-            [],
+            new UnitPermanentModifierListViewModel([]),
             Summons: null,
             GrantedWards: null,
             BattleItems: [])));
@@ -2385,13 +2386,14 @@ public sealed class StackTabViewModelTests
             null,
             new StatRowViewModel(IconMoniker.Leadership, "Leadership", new StatValueViewModel(TextSpans.FromText("3"), 0), null, null),
             [],
-            [
-                new UnitPermanentModifierViewModel(UnitPermanentModifierType.Common, IconMoniker.Hitpoint, "+20 hit points", "Permanent", null, 1, []),
-                new UnitPermanentModifierViewModel(UnitPermanentModifierType.Common, IconMoniker.Armor, "+15 armor", "Permanent", null, 1, []),
-                new UnitPermanentModifierViewModel(UnitPermanentModifierType.Common, IconMoniker.Damage, "+50% damage", "Permanent", null, 1, []),
-                new UnitPermanentModifierViewModel(UnitPermanentModifierType.Common, IconMoniker.LearnAbility, "-10 accuracy", "Permanent", null, 1, []),
-                new UnitPermanentModifierViewModel(UnitPermanentModifierType.Common, IconMoniker.Initiative, "+10% initiative", "Permanent", null, 1, [])
-            ],
+            new UnitPermanentModifierListViewModel(
+                [
+                    new UnitPermanentModifierViewModel(IconMoniker.Hitpoint, "+20 hit points", null, "Permanent", null, 1),
+                    new UnitPermanentModifierViewModel(IconMoniker.Armor, "+15 armor", null, "Permanent", null, 1),
+                    new UnitPermanentModifierViewModel(IconMoniker.Damage, "+50% damage", null, "Permanent", null, 1),
+                    new UnitPermanentModifierViewModel(IconMoniker.Accuracy, "-10 accuracy", null, "Permanent", null, 1),
+                    new UnitPermanentModifierViewModel(IconMoniker.Initiative, "+10% initiative", null, "Permanent", null, 1)
+                ]),
             Summons: null,
             GrantedWards: null,
             BattleItems: [])));
@@ -2477,7 +2479,7 @@ public sealed class StackTabViewModelTests
             null,
             new StatRowViewModel(IconMoniker.Leadership, "Leadership", new StatValueViewModel(TextSpans.FromText("3"), 0), null, null),
             [],
-            [new UnitPermanentModifierViewModel(UnitPermanentModifierType.Common, IconMoniker.LearnAbility, "-10 accuracy", "Permanent", null, 1, [])],
+            new UnitPermanentModifierListViewModel([new UnitPermanentModifierViewModel(IconMoniker.Accuracy, "-10 accuracy", null, "Permanent", null, 1)]),
             Summons: null,
             GrantedWards: null,
             BattleItems: [])));
@@ -2555,7 +2557,7 @@ public sealed class StackTabViewModelTests
             null,
             new StatRowViewModel(IconMoniker.Leadership, "Leadership", new StatValueViewModel(TextSpans.FromText("3"), 0), null, null),
             [],
-            [],
+            new UnitPermanentModifierListViewModel([]),
             Summons: null,
             GrantedWards: null,
             BattleItems: [])));
@@ -2637,7 +2639,7 @@ public sealed class StackTabViewModelTests
             null,
             new StatRowViewModel(IconMoniker.Leadership, "Leadership", new StatValueViewModel(TextSpans.FromText("3"), 0), null, null),
             [],
-            [],
+            new UnitPermanentModifierListViewModel([]),
             Summons: null,
             GrantedWards: null,
             BattleItems: [])));
@@ -2719,7 +2721,7 @@ public sealed class StackTabViewModelTests
             null,
             new StatRowViewModel(IconMoniker.Leadership, "Leadership", new StatValueViewModel(TextSpans.FromText("3"), 0), null, null),
             [],
-            [],
+            new UnitPermanentModifierListViewModel([]),
             Summons: null,
             GrantedWards: null,
             BattleItems: [])));
@@ -2804,7 +2806,7 @@ public sealed class StackTabViewModelTests
             null,
             new StatRowViewModel(IconMoniker.Leadership, "Leadership", new StatValueViewModel(TextSpans.FromText("3"), 0), null, null),
             [],
-            [],
+            new UnitPermanentModifierListViewModel([]),
             Summons: null,
             GrantedWards: null,
             BattleItems: [])));
@@ -2937,11 +2939,12 @@ public sealed class StackTabViewModelTests
             null,
             new StatRowViewModel(IconMoniker.Leadership, "Leadership", new StatValueViewModel(TextSpans.FromText("5"), 0), null, null),
             [new UnitModifierStatusViewModel(UnitModifierCategory.Magic, UnitModifierType.Boost, [new UnitModifierViewModel("+20% initiative", TrSpans("Turns left: {0:*}", 1), UnitModifierCategory.Magic, UnitModifierType.Boost)])],
-            [
-                new UnitPermanentModifierViewModel(UnitPermanentModifierType.Leadership, IconMoniker.Leadership, "leadership-name", "leadership-description", "+2 leadership", 2, []),
-                new UnitPermanentModifierViewModel(UnitPermanentModifierType.Common, IconMoniker.Movement, "pathfinding-name", "pathfinding-description", "+20% movement", 1, []),
-                new UnitPermanentModifierViewModel(UnitPermanentModifierType.Common, IconMoniker.Armor, "+25 armor", null, null, 1, [new UnitPermanentModifierSourceViewModel("Permanent", "+10"), new UnitPermanentModifierSourceViewModel("From equipment", "+15")])
-            ],
+            new UnitPermanentModifierListViewModel(
+                [
+                    new UnitPermanentModifierViewModel(IconMoniker.Leadership, "leadership-name", "leadership-description", "Permanent", "+2 leadership", 2),
+                    new UnitPermanentModifierViewModel(IconMoniker.Movement, "pathfinding-name", "pathfinding-description", "Permanent", "+20% movement", 1),
+                    new UnitPermanentModifierViewModel(IconMoniker.Armor, "+25 armor", null, "Permanent +10, From equipment +15", null, 1)
+                ]),
             Summons: null,
             GrantedWards: null,
             BattleItems: [])));
@@ -3486,7 +3489,7 @@ public sealed class StackTabViewModelTests
             null,
             new StatRowViewModel(IconMoniker.Leadership, "Leadership", new StatValueViewModel(TextSpans.FromText("3"), 0), null, null),
             [],
-            [],
+            new UnitPermanentModifierListViewModel([]),
             Summons: null,
             GrantedWards: null,
             BattleItems: [])));
@@ -3585,7 +3588,7 @@ public sealed class StackTabViewModelTests
             null,
             null,
             [],
-            [],
+            new UnitPermanentModifierListViewModel([]),
             new UnitSummonsViewModel(
                 "Summons",
                 [
@@ -3699,7 +3702,7 @@ public sealed class StackTabViewModelTests
             null,
             null,
             [],
-            [],
+            new UnitPermanentModifierListViewModel([]),
             new UnitSummonsViewModel(
                 "Transforms into",
                 [
@@ -3818,7 +3821,7 @@ public sealed class StackTabViewModelTests
             null,
             null,
             [],
-            [],
+            new UnitPermanentModifierListViewModel([]),
             new UnitSummonsViewModel(
                 "Transforms enemies into",
                 [
@@ -3953,7 +3956,7 @@ public sealed class StackTabViewModelTests
                 null,
                 null,
                 [],
-                [],
+                new UnitPermanentModifierListViewModel([]),
                 Summons: null,
                 GrantedWards: null,
                 BattleItems: [])));
@@ -4143,7 +4146,7 @@ public sealed class StackTabViewModelTests
             ]),
             null,
             [],
-            [],
+            new UnitPermanentModifierListViewModel([]),
             Summons: null,
             GrantedWards: null,
             BattleItems: [])));
@@ -4303,7 +4306,7 @@ public sealed class StackTabViewModelTests
                 null,
                 new StatRowViewModel(IconMoniker.Leadership, "Leadership", new StatValueViewModel(TextSpans.FromText("3"), 0), null, null),
                 [],
-                [new UnitPermanentModifierViewModel(UnitPermanentModifierType.Skill, IconMoniker.MoveAbilityFlying, "Flight", "The leader will suffer no move penalty in forests or on water, but moves no faster on roads", "Innate", 1, [])],
+                new UnitPermanentModifierListViewModel([new UnitPermanentModifierViewModel(IconMoniker.MoveAbilityFlying, "Flight", "The leader will suffer no move penalty in forests or on water, but moves no faster on roads", "Innate", null, 1)]),
                 Summons: null,
                 GrantedWards: null,
                 BattleItems: []))));
@@ -4794,7 +4797,7 @@ public sealed class StackTabViewModelTests
             null,
             null,
             [],
-            [],
+            new UnitPermanentModifierListViewModel([]),
             Summons: null,
             GrantedWards: null,
             BattleItems: [])));
@@ -4880,7 +4883,7 @@ public sealed class StackTabViewModelTests
             null,
             new StatRowViewModel(IconMoniker.Leadership, "Leadership", new StatValueViewModel(TextSpans.FromText("3"), 0), null, null),
             [],
-            [],
+            new UnitPermanentModifierListViewModel([]),
             Summons: null,
             GrantedWards: new UnitWardGridViewModel(
             [
@@ -4982,7 +4985,7 @@ public sealed class StackTabViewModelTests
             null,
             null,
             [],
-            [],
+            new UnitPermanentModifierListViewModel([]),
             Summons: null,
             GrantedWards: null,
             BattleItems: [])));
@@ -5385,7 +5388,7 @@ public sealed class StackTabViewModelTests
                 null,
                 new StatRowViewModel(IconMoniker.Leadership, "Leadership", new StatValueViewModel(TextSpans.FromText("3"), 0), null, null),
                 [],
-                [],
+                new UnitPermanentModifierListViewModel([]),
                 Summons: null,
                 GrantedWards: null,
                 BattleItems: []))));
@@ -6024,7 +6027,7 @@ public sealed class StackTabViewModelTests
             null,
             null,
             [],
-            [],
+            new UnitPermanentModifierListViewModel([]),
             Summons: null,
             GrantedWards: null,
             BattleItems: [])));
@@ -6110,7 +6113,7 @@ public sealed class StackTabViewModelTests
             null,
             new StatRowViewModel(IconMoniker.Leadership, "Leadership", new StatValueViewModel(TextSpans.FromText("3"), 0), null, null),
             [],
-            [],
+            new UnitPermanentModifierListViewModel([]),
             Summons: null,
             GrantedWards: null,
             BattleItems: [])));
@@ -6200,7 +6203,7 @@ public sealed class StackTabViewModelTests
             null,
             new StatRowViewModel(IconMoniker.Leadership, "Leadership", new StatValueViewModel(TextSpans.FromText("3"), 0), null, null),
             [],
-            [],
+            new UnitPermanentModifierListViewModel([]),
             Summons: null,
             GrantedWards: null,
             BattleItems: [])));
@@ -6817,23 +6820,20 @@ public sealed class StackTabViewModelTests
 
         UnitDetailsViewModel leaderDetails = Assert.NotNull(FindSlot(screen.UnitGrid, GridPosition.FrontBottom).Details);
 
-        Assert.That(leaderDetails.PermanentModifierEntries, Is.EqualTo(new UnitPermanentModifierEntryViewModel[]
-        {
-            new UnitPermanentModifierViewModel(UnitPermanentModifierType.Common, IconMoniker.Hitpoint, "+20 hit points", "Permanent", null, 1, []),
-            new UnitPermanentModifierViewModel(UnitPermanentModifierType.Common, IconMoniker.Armor, "+15 armor", "Permanent", null, 1, []),
-            new UnitPermanentModifierViewModel(UnitPermanentModifierType.Common, IconMoniker.Damage, "+50% damage", "Permanent", null, 1, []),
-            new UnitPermanentModifierViewModel(UnitPermanentModifierType.Common, IconMoniker.LearnAbility, "-10 accuracy", "Permanent", null, 1, []),
-            new UnitPermanentModifierViewModel(UnitPermanentModifierType.Common, IconMoniker.Heal, "+5 healing", "Permanent", null, 1, []),
-            new UnitPermanentModifierViewModel(UnitPermanentModifierType.Common, IconMoniker.Initiative, "+10% initiative", "Permanent", null, 1, []),
-            new UnitPermanentModifierViewModel(UnitPermanentModifierType.Common, IconMoniker.Experience, "+25% experience for killing this unit", "Permanent", null, 1, []),
-            new UnitPermanentModifierViewModel(UnitPermanentModifierType.Common, IconMoniker.LearnAbility, "-10% experience to the next level", "Permanent", null, 1, []),
-            new UnitPermanentModifierViewModel(UnitPermanentModifierType.Leadership, IconMoniker.Leadership, "+1 leadership", "Permanent", null, 1, []),
-            new UnitPermanentModifierOverflowViewModel(
+        Assert.That(leaderDetails.PermanentModifiers, Is.EqualTo(new UnitPermanentModifierListViewModel(
             [
-                new UnitPermanentModifierViewModel(UnitPermanentModifierType.Common, IconMoniker.Movement, "+2 movement", "Permanent", null, 1, []),
-                new UnitPermanentModifierViewModel(UnitPermanentModifierType.Common, IconMoniker.Vision, "+1 vision", "Permanent", null, 1, []),
-                new UnitPermanentModifierViewModel(UnitPermanentModifierType.Common, IconMoniker.ThiefSpy, "+10 thief protection", "Permanent", null, 1, [])
-            ])
-        }));
+                new UnitPermanentModifierViewModel(IconMoniker.Hitpoint, "+20 hit points", null, "Permanent", null, 1),
+                new UnitPermanentModifierViewModel(IconMoniker.Armor, "+15 armor", null, "Permanent", null, 1),
+                new UnitPermanentModifierViewModel(IconMoniker.Damage, "+50% damage", null, "Permanent", null, 1),
+                new UnitPermanentModifierViewModel(IconMoniker.Accuracy, "-10 accuracy", null, "Permanent", null, 1),
+                new UnitPermanentModifierViewModel(IconMoniker.Heal, "+5 healing", null, "Permanent", null, 1),
+                new UnitPermanentModifierViewModel(IconMoniker.Initiative, "+10% initiative", null, "Permanent", null, 1),
+                new UnitPermanentModifierViewModel(IconMoniker.Experience, "+25% experience for killing this unit", null, "Permanent", null, 1),
+                new UnitPermanentModifierViewModel(IconMoniker.Experience, "-10% experience to the next level", null, "Permanent", null, 1),
+                new UnitPermanentModifierViewModel(IconMoniker.Leadership, "+1 leadership", null, "Permanent", null, 1),
+                new UnitPermanentModifierViewModel(IconMoniker.Movement, "+2 movement", null, "Permanent", null, 1),
+                new UnitPermanentModifierViewModel(IconMoniker.Vision, "+1 vision", null, "Permanent", null, 1),
+                new UnitPermanentModifierViewModel(IconMoniker.ThiefSpy, "+10 thief protection", null, "Permanent", null, 1)
+            ])));
     }
 }

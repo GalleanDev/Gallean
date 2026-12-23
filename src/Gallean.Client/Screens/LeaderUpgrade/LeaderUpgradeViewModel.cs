@@ -160,7 +160,7 @@ internal sealed partial class LeaderUpgradeViewModel : AbstractGameScreenViewMod
             result.Add(new LeaderUpgradeItemViewModel(
                 this,
                 definition.ModifierId,
-                UnitModifierIconResolver.Resolve(GameModel.Definitions.GetUnitModifier(definition.ModifierId)),
+                UnitModifierIconResolver.Resolve(GameModel.Definitions.GetUnitModifier(definition.ModifierId), GameModel.Definitions),
                 GlobalTextFormatter.Format(name),
                 GlobalTextFormatter.Format(description),
                 definition == recommendedUpgrade,

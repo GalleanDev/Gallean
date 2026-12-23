@@ -232,18 +232,6 @@
   <SolidColorBrush x:Key="ParchmentLeatherBorderBrush" Color="{x:Static local:Theme+Parchment.LeatherBorderColor}" />
   <SolidColorBrush x:Key="ParchmentLeatherTextBrush" Color="{x:Static local:Theme+Parchment.LeatherTextColor}" />
   <SolidColorBrush x:Key="ParchmentLeatherOutlineBrush" Color="{x:Static local:Theme+Parchment.LeatherOutlineColor}" />
-  <SolidColorBrush x:Key="ParchmentPermanentModifierCommonInkBrush" Color="{x:Static local:Theme+Parchment+PermanentModifier+Common.InkColor}" />
-  <SolidColorBrush x:Key="ParchmentPermanentModifierCommonWashBrush" Color="{x:Static local:Theme+Parchment+PermanentModifier+Common.WashColor}" />
-  <SolidColorBrush x:Key="ParchmentPermanentModifierCommonOutlineBrush" Color="{x:Static local:Theme+Parchment+PermanentModifier+Common.OutlineColor}" />
-  <SolidColorBrush x:Key="ParchmentPermanentModifierSkillInkBrush" Color="{x:Static local:Theme+Parchment+PermanentModifier+Skill.InkColor}" />
-  <SolidColorBrush x:Key="ParchmentPermanentModifierSkillWashBrush" Color="{x:Static local:Theme+Parchment+PermanentModifier+Skill.WashColor}" />
-  <SolidColorBrush x:Key="ParchmentPermanentModifierSkillOutlineBrush" Color="{x:Static local:Theme+Parchment+PermanentModifier+Skill.OutlineColor}" />
-  <SolidColorBrush x:Key="ParchmentPermanentModifierLeadershipInkBrush" Color="{x:Static local:Theme+Parchment+PermanentModifier+Leadership.InkColor}" />
-  <SolidColorBrush x:Key="ParchmentPermanentModifierLeadershipWashBrush" Color="{x:Static local:Theme+Parchment+PermanentModifier+Leadership.WashColor}" />
-  <SolidColorBrush x:Key="ParchmentPermanentModifierLeadershipOutlineBrush" Color="{x:Static local:Theme+Parchment+PermanentModifier+Leadership.OutlineColor}" />
-  <SolidColorBrush x:Key="ParchmentPermanentModifierProtectionInkBrush" Color="{x:Static local:Theme+Parchment+PermanentModifier+Protection.InkColor}" />
-  <SolidColorBrush x:Key="ParchmentPermanentModifierProtectionWashBrush" Color="{x:Static local:Theme+Parchment+PermanentModifier+Protection.WashColor}" />
-  <SolidColorBrush x:Key="ParchmentPermanentModifierProtectionOutlineBrush" Color="{x:Static local:Theme+Parchment+PermanentModifier+Protection.OutlineColor}" />
   <SolidColorBrush x:Key="ParchmentRowSelectedBrush" Color="{x:Static local:Theme+Parchment.RowSelectedColor}" />
   <SolidColorBrush x:Key="ParchmentBarTrackBrush" Color="{x:Static local:Theme+Parchment.BarTrackColor}" />
   <SolidColorBrush x:Key="ParchmentBarHitpointsFillBrush" Color="{x:Static local:Theme+Parchment.BarHitpointsFillColor}" />
@@ -384,11 +372,19 @@
   <SolidColorBrush x:Key="AttackSourceWaterBrush" Color="{x:Static local:Theme+AttackSource.WaterColor}" />
   <SolidColorBrush x:Key="AttackSourceEarthBrush" Color="{x:Static local:Theme+AttackSource.EarthColor}" />
   <SolidColorBrush x:Key="AttackSourceAirBrush" Color="{x:Static local:Theme+AttackSource.AirColor}" />
+  <SolidColorBrush x:Key="UnitModifierHitpointBrush" Color="{x:Static local:Theme+UnitModifier.HitpointColor}" />
+  <SolidColorBrush x:Key="UnitModifierDamageBrush" Color="{x:Static local:Theme+UnitModifier.DamageColor}" />
+  <SolidColorBrush x:Key="UnitModifierArmorBrush" Color="{x:Static local:Theme+UnitModifier.ArmorColor}" />
+  <SolidColorBrush x:Key="UnitModifierWardBrush" Color="{x:Static local:Theme+UnitModifier.WardColor}" />
+  <SolidColorBrush x:Key="UnitModifierLeadershipBrush" Color="{x:Static local:Theme+UnitModifier.LeadershipColor}" />
+  <SolidColorBrush x:Key="UnitModifierHealBrush" Color="{x:Static local:Theme+UnitModifier.HealColor}" />
+  <SolidColorBrush x:Key="UnitModifierMovementBrush" Color="{x:Static local:Theme+UnitModifier.MovementColor}" />
+  <SolidColorBrush x:Key="UnitModifierAccuracyBrush" Color="{x:Static local:Theme+UnitModifier.AccuracyColor}" />
+  <SolidColorBrush x:Key="UnitModifierSkillBrush" Color="{x:Static local:Theme+UnitModifier.SkillColor}" />
   <SolidColorBrush x:Key="PermanentModifierFaceTopBrush" Color="{x:Static local:Theme+PermanentModifier.FaceTopColor}" />
   <SolidColorBrush x:Key="PermanentModifierFaceBottomBrush" Color="{x:Static local:Theme+PermanentModifier.FaceBottomColor}" />
   <SolidColorBrush x:Key="PermanentModifierBorderTopBrush" Color="{x:Static local:Theme+PermanentModifier.BorderTopColor}" />
   <SolidColorBrush x:Key="PermanentModifierBorderBottomBrush" Color="{x:Static local:Theme+PermanentModifier.BorderBottomColor}" />
-  <SolidColorBrush x:Key="PermanentModifierIconBrush" Color="{DynamicResource AccentColor}" />
   <LinearGradientBrush x:Key="PermanentModifierFaceGradientBrush" StartPoint="50%,0%" EndPoint="50%,100%">
     <GradientStop Offset="0" Color="{x:Static local:Theme+PermanentModifier.FaceTopColor}" />
     <GradientStop Offset="1" Color="{x:Static local:Theme+PermanentModifier.FaceBottomColor}" />
@@ -396,36 +392,6 @@
   <LinearGradientBrush x:Key="PermanentModifierBorderGradientBrush" StartPoint="50%,0%" EndPoint="50%,100%" Opacity="0.75">
     <GradientStop Offset="0" Color="{x:Static local:Theme+PermanentModifier.BorderTopColor}" />
     <GradientStop Offset="1" Color="{x:Static local:Theme+PermanentModifier.BorderBottomColor}" />
-  </LinearGradientBrush>
-  <SolidColorBrush x:Key="PermanentModifierDividerBrush" Color="{x:Static local:Theme+PermanentModifier.DividerColor}" Opacity="0.6" />
-  <DrawingBrush x:Key="PermanentModifierDividerDashBrush" TileMode="Tile" SourceRect="0,0,1,4" DestinationRect="0,0,1,4">
-    <DrawingBrush.Drawing>
-      <GeometryDrawing Brush="{StaticResource PermanentModifierDividerBrush}" Geometry="M 0,0 H 1 V 2 H 0 Z" />
-    </DrawingBrush.Drawing>
-  </DrawingBrush>
-  <SolidColorBrush x:Key="PermanentModifierCommonCapTopBrush" Color="{x:Static local:Theme+PermanentModifier+Common.CapTopColor}" />
-  <SolidColorBrush x:Key="PermanentModifierCommonCapBottomBrush" Color="{x:Static local:Theme+PermanentModifier+Common.CapBottomColor}" />
-  <LinearGradientBrush x:Key="PermanentModifierCommonCapGradientBrush" StartPoint="50%,0%" EndPoint="50%,100%">
-    <GradientStop Offset="0" Color="{x:Static local:Theme+PermanentModifier+Common.CapTopColor}" />
-    <GradientStop Offset="1" Color="{x:Static local:Theme+PermanentModifier+Common.CapBottomColor}" />
-  </LinearGradientBrush>
-  <SolidColorBrush x:Key="PermanentModifierSkillCapTopBrush" Color="{x:Static local:Theme+PermanentModifier+Skill.CapTopColor}" />
-  <SolidColorBrush x:Key="PermanentModifierSkillCapBottomBrush" Color="{x:Static local:Theme+PermanentModifier+Skill.CapBottomColor}" />
-  <LinearGradientBrush x:Key="PermanentModifierSkillCapGradientBrush" StartPoint="50%,0%" EndPoint="50%,100%">
-    <GradientStop Offset="0" Color="{x:Static local:Theme+PermanentModifier+Skill.CapTopColor}" />
-    <GradientStop Offset="1" Color="{x:Static local:Theme+PermanentModifier+Skill.CapBottomColor}" />
-  </LinearGradientBrush>
-  <SolidColorBrush x:Key="PermanentModifierLeadershipCapTopBrush" Color="{x:Static local:Theme+PermanentModifier+Leadership.CapTopColor}" />
-  <SolidColorBrush x:Key="PermanentModifierLeadershipCapBottomBrush" Color="{x:Static local:Theme+PermanentModifier+Leadership.CapBottomColor}" />
-  <LinearGradientBrush x:Key="PermanentModifierLeadershipCapGradientBrush" StartPoint="50%,0%" EndPoint="50%,100%">
-    <GradientStop Offset="0" Color="{x:Static local:Theme+PermanentModifier+Leadership.CapTopColor}" />
-    <GradientStop Offset="1" Color="{x:Static local:Theme+PermanentModifier+Leadership.CapBottomColor}" />
-  </LinearGradientBrush>
-  <SolidColorBrush x:Key="PermanentModifierProtectionCapTopBrush" Color="{x:Static local:Theme+PermanentModifier+Protection.CapTopColor}" />
-  <SolidColorBrush x:Key="PermanentModifierProtectionCapBottomBrush" Color="{x:Static local:Theme+PermanentModifier+Protection.CapBottomColor}" />
-  <LinearGradientBrush x:Key="PermanentModifierProtectionCapGradientBrush" StartPoint="50%,0%" EndPoint="50%,100%">
-    <GradientStop Offset="0" Color="{x:Static local:Theme+PermanentModifier+Protection.CapTopColor}" />
-    <GradientStop Offset="1" Color="{x:Static local:Theme+PermanentModifier+Protection.CapBottomColor}" />
   </LinearGradientBrush>
 
   <SolidColorBrush x:Key="MainMenuBackdropBrush" Color="{x:Static local:Theme+MainMenu.BackdropColor}" />

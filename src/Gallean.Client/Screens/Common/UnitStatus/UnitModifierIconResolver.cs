@@ -4,151 +4,209 @@ namespace Gallean.Client;
 
 internal static class UnitModifierIconResolver
 {
-    public static IconMoniker Resolve(UnitModifierDefinition modifier)
+    public static IconMoniker Resolve(UnitModifierDefinition modifier, IGameDefinitionProvider definitions)
     {
-        LeaderAbility? ability = FindFirstAbility(modifier.Effects.LeaderAbilities);
+        foreach (UnitModifierEffects effects in GetAllEffects(modifier, definitions))
+        {
+            IconMoniker? icon = FindIcon(effects);
+
+            if (icon is not null)
+            {
+                return icon.Value;
+            }
+        }
+
+        return IconMoniker.LearnAbility;
+    }
+
+    private static IReadOnlyList<UnitModifierEffects> GetAllEffects(UnitModifierDefinition modifier, IGameDefinitionProvider definitions)
+    {
+        List<UnitModifierEffects> result = [];
+
+        result.AddRange(GetGroupEffects(modifier, definitions));
+
+        foreach (UnitWorldModifier worldModifier in modifier.WorldModifiers)
+        {
+            UnitModifierDefinition definition = definitions.GetUnitModifier(worldModifier.ModifierId);
+
+            result.AddRange(GetGroupEffects(definition, definitions));
+            result.AddRange(GetEffects(definition));
+        }
+
+        result.AddRange(GetEffects(modifier));
+
+        return result;
+    }
+
+    private static IReadOnlyList<UnitModifierEffects> GetGroupEffects(UnitModifierDefinition modifier, IGameDefinitionProvider definitions)
+    {
+        List<UnitModifierEffects> result = [];
+
+        foreach (UnitGroupModifier groupModifier in modifier.GroupModifiers)
+        {
+            result.AddRange(GetEffects(definitions.GetUnitModifier(groupModifier.ModifierId)));
+        }
+
+        return result;
+    }
+
+    private static IReadOnlyList<UnitModifierEffects> GetEffects(UnitModifierDefinition modifier)
+    {
+        List<UnitModifierEffects> result = [modifier.Effects];
+
+        foreach (UnitModifierConditionalEffects conditionalEffects in modifier.ConditionalEffects)
+        {
+            result.Add(conditionalEffects.Effects);
+        }
+
+        return result;
+    }
+
+    private static IconMoniker? FindIcon(UnitModifierEffects effects)
+    {
+        LeaderAbility? ability = FindFirstAbility(effects.LeaderAbilities);
 
         if (ability is not null)
         {
             return LeaderAbilityIconResolver.Resolve(ability.Value);
         }
-        else if (modifier.Effects.Wards.Any(ward => ward.Category is UnitWardCategory.Always))
+        else if (effects.Wards.Any(ward => ward.Category is UnitWardCategory.Always))
         {
             return IconMoniker.Immunity;
         }
-        else if (modifier.Effects.Wards.Length > 0)
+        else if (effects.Wards.Length > 0)
         {
             return IconMoniker.Ward;
         }
-        else if (modifier.Effects.MoveAbility != UnitMoveAbility.None)
+        else if (effects.MoveAbility != UnitMoveAbility.None)
         {
-            return UnitMoveAbilityIconResolver.Resolve(modifier.Effects.MoveAbility);
+            return UnitMoveAbilityIconResolver.Resolve(effects.MoveAbility);
         }
-        else if (HasValue(modifier.Effects.Leadership))
+        else if (HasValue(effects.Leadership))
         {
             return IconMoniker.Leadership;
         }
-        else if (HasValue(modifier.Effects.MaxMovement))
+        else if (HasValue(effects.MaxMovement))
         {
             return IconMoniker.Movement;
         }
-        else if (HasValue(modifier.Effects.VisionRadius))
+        else if (HasValue(effects.VisionRadius))
         {
             return IconMoniker.Vision;
         }
-        else if (HasValue(modifier.Effects.Negotiate))
+        else if (HasValue(effects.Negotiate))
         {
             return IconMoniker.ThiefSpy;
         }
-        else if (HasValue(modifier.Effects.Hitpoints) || modifier.Effects.DrainPercent > 0)
+        else if (HasValue(effects.Hitpoints) || effects.DrainPercent > 0)
         {
             return IconMoniker.Hitpoint;
         }
-        else if (modifier.Effects.RegenerationPercent > 0)
+        else if (effects.RegenerationPercent > 0)
         {
             return IconMoniker.Heal;
         }
-        else if (HasValue(modifier.Effects.Armor))
+        else if (HasValue(effects.Armor))
         {
             return IconMoniker.Armor;
         }
-        else if (HasValue(modifier.Effects.Damage))
+        else if (HasValue(effects.Damage))
         {
             return IconMoniker.Damage;
         }
-        else if (HasValue(modifier.Effects.Accuracy))
+        else if (HasValue(effects.Accuracy))
         {
             return IconMoniker.Accuracy;
         }
-        else if (HasValue(modifier.Effects.Heal))
+        else if (HasValue(effects.Heal))
         {
             return IconMoniker.Heal;
         }
-        else if (HasCriticalHit(modifier.Effects))
+        else if (HasCriticalHit(effects))
         {
             return IconMoniker.AbilityCriticalHit;
         }
-        else if (HasReduceLevel(modifier.Effects))
+        else if (HasReduceLevel(effects))
         {
             return IconMoniker.ReduceLevel;
         }
-        else if (modifier.Effects.AttackSource is not null)
+        else if (effects.AttackSource is not null)
         {
             return IconMoniker.Damage;
         }
-        else if (modifier.Effects.AttackReach is not null)
+        else if (effects.AttackReach is not null)
         {
             return IconMoniker.Target;
         }
-        else if (modifier.Effects.AttackDamageRatioPercent is not null ||
-                 modifier.Effects.AttackDamageRatioBonus != 0 ||
-                 modifier.Effects.RepeatAttackDamageRatio)
+        else if (effects.AttackDamageRatioPercent is not null ||
+                 effects.AttackDamageRatioBonus != 0 ||
+                 effects.RepeatAttackDamageRatio)
         {
             return IconMoniker.Damage;
         }
-        else if (modifier.Effects.AttackIsInfinite is not null ||
-                 modifier.Effects.AttackInfiniteChancePercent != 0 ||
-                 modifier.Effects.AttackLevelBonus != 0 ||
-                 modifier.Effects.AttacksTwice is not null)
+        else if (effects.AttackIsInfinite is not null ||
+                 effects.AttackInfiniteChancePercent != 0 ||
+                 effects.AttackLevelBonus != 0 ||
+                 effects.AttacksTwice is not null)
         {
             return IconMoniker.Damage;
         }
-        else if (modifier.Effects.AttackProtectionPercent != 0)
+        else if (effects.AttackProtectionPercent != 0)
         {
             return IconMoniker.Armor;
         }
-        else if (modifier.Effects.IgnoreAttackProtection)
+        else if (effects.IgnoreAttackProtection)
         {
             return IconMoniker.Target;
         }
-        else if (modifier.Effects.CanBeIntimidated)
+        else if (effects.CanBeIntimidated)
         {
             return IconMoniker.Target;
         }
-        else if (!modifier.Effects.AttackStatusUnits.IsEmpty ||
-                 !modifier.Effects.ModifierChances.IsEmpty ||
-                 !modifier.Effects.PickModifierIds.IsEmpty ||
-                 modifier.Effects.AttackChancePickPercent != 0 ||
-                 modifier.Effects.AttackWoundChancePickPercent != 0)
+        else if (!effects.AttackStatusUnits.IsEmpty ||
+                 !effects.ModifierChances.IsEmpty ||
+                 !effects.PickModifierIds.IsEmpty ||
+                 effects.AttackChancePickPercent != 0 ||
+                 effects.AttackWoundChancePickPercent != 0)
         {
             return IconMoniker.Target;
         }
-        else if (modifier.Effects.SummonLevelBonus != 0 ||
-                 modifier.Effects.DoppelgangerLevelBonus != 0 ||
-                 modifier.Effects.TransformSelfLevelBonus != 0 ||
-                 modifier.Effects.SummonExperiencePercent != 0 ||
-                 modifier.Effects.DoppelgangerExperiencePercent != 0 ||
-                 modifier.Effects.TransformSelfExperiencePercent != 0)
+        else if (effects.SummonLevelBonus != 0 ||
+                 effects.DoppelgangerLevelBonus != 0 ||
+                 effects.TransformSelfLevelBonus != 0 ||
+                 effects.SummonExperiencePercent != 0 ||
+                 effects.DoppelgangerExperiencePercent != 0 ||
+                 effects.TransformSelfExperiencePercent != 0)
         {
             return IconMoniker.Experience;
         }
-        else if (modifier.Effects.WeakenSpellResistancePercent != 0)
+        else if (effects.WeakenSpellResistancePercent != 0)
         {
             return IconMoniker.Ward;
         }
-        else if (!modifier.Effects.AttackWardModifierIds.IsEmpty)
+        else if (!effects.AttackWardModifierIds.IsEmpty)
         {
             return IconMoniker.Ward;
         }
-        else if (HasValue(modifier.Effects.Initiative))
+        else if (HasValue(effects.Initiative))
         {
             return IconMoniker.Initiative;
         }
-        else if (HasValue(modifier.Effects.ExperienceKilled) || HasValue(modifier.Effects.ExperienceNextLevel))
+        else if (HasValue(effects.ExperienceKilled) || HasValue(effects.ExperienceNextLevel))
         {
             return IconMoniker.Experience;
         }
-        else if (modifier.Effects.FastRetreat)
+        else if (effects.FastRetreat)
         {
             return IconMoniker.Retreat;
         }
-        else if (modifier.Effects.PurchaseDiscountPercent > 0)
+        else if (effects.PurchaseDiscountPercent > 0)
         {
             return IconMoniker.Coins;
         }
         else
         {
-            return IconMoniker.LearnAbility;
+            return null;
         }
     }
 
@@ -167,7 +225,7 @@ internal static class UnitModifierIconResolver
 
     private static bool HasValue(UnitStatModifier stat)
     {
-        return stat.Flat > 0 || stat.Percent > 0 || stat.CompoundPercent > 0;
+        return stat != default;
     }
 
     private static bool HasCriticalHit(UnitModifierEffects effects)

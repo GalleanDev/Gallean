@@ -4258,7 +4258,7 @@ public sealed class VisualTests
         await CaptureAsync(window, "details");
 
         DetailsView detailsView = window.GetVisualDescendants().OfType<DetailsView>().First();
-        Border modifier = detailsView.GetVisualDescendants().OfType<Border>().First(candidate => candidate.Classes.Contains("permanent-modifier"));
+        Grid modifier = detailsView.GetVisualDescendants().OfType<Grid>().First(candidate => candidate.Classes.Contains("permanent-modifier-row"));
         Point modifierCenter = Assert.NotNull(modifier.TranslatePoint(new Point(modifier.Bounds.Width / 2.0, modifier.Bounds.Height / 2.0), window));
 
         window.MouseMove(modifierCenter, RawInputModifiers.RightMouseButton);

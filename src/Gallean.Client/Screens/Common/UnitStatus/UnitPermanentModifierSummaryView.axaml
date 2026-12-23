@@ -1,0 +1,55 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:Gallean.Client"
+             x:Class="Gallean.Client.UnitPermanentModifierSummaryView"
+             x:DataType="local:UnitPermanentModifierListViewModel"
+             ClipToBounds="False">
+
+  <UserControl.Styles>
+    <Style Selector="StackPanel.permanent-modifier-summary">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Orientation" Value="Horizontal" />
+      <Setter Property="Spacing" Value="6" />
+      <Setter Property="HorizontalAlignment" Value="Center" />
+      <Setter Property="ToolTip.ShowDelay" Value="0" />
+      <Setter Property="ToolTip.Placement" Value="Right" />
+    </Style>
+    <Style Selector="StackPanel.permanent-modifier-summary local|IconBadge">
+      <Setter Property="Width" Value="28" />
+      <Setter Property="Height" Value="28" />
+      <Setter Property="IconSize" Value="19" />
+    </Style>
+  </UserControl.Styles>
+
+  <StackPanel Classes="permanent-modifier-summary"
+              IsVisible="{Binding Count, Converter={x:Static local:GreaterThanConverter.Instance}, ConverterParameter=0}">
+    <ToolTip.Tip>
+      <ToolTip Classes="permanent-modifier-list">
+        <local:UnitPermanentModifierListView />
+      </ToolTip>
+    </ToolTip.Tip>
+    <ItemsControl ItemsSource="{Binding SummaryModifiers}" ClipToBounds="False">
+      <ItemsControl.ItemsPanel>
+        <ItemsPanelTemplate>
+          <StackPanel Orientation="Horizontal" Spacing="6" />
+        </ItemsPanelTemplate>
+      </ItemsControl.ItemsPanel>
+      <ItemsControl.ItemTemplate>
+        <DataTemplate x:DataType="local:UnitPermanentModifierViewModel">
+          <Panel Classes="permanent-modifier-icon">
+            <local:IconBadge Icon="{Binding Icon}" Color="{Binding Color}" />
+            <Border Classes="status-counter"
+                    IsVisible="{Binding Count, Converter={x:Static local:GreaterThanConverter.Instance}, ConverterParameter=1}">
+              <TextBlock Text="{Binding CountText}" />
+            </Border>
+          </Panel>
+        </DataTemplate>
+      </ItemsControl.ItemTemplate>
+    </ItemsControl>
+    <TextBlock Classes="body"
+               Text="{Binding SummaryOverflowText}"
+               VerticalAlignment="Center"
+               IsVisible="{Binding SummaryOverflowCount, Converter={x:Static local:GreaterThanConverter.Instance}, ConverterParameter=0}" />
+  </StackPanel>
+
+</UserControl>

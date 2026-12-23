@@ -687,7 +687,7 @@ public sealed class BattleScreenViewModelTests
             [
                 new BattleStatusEffectViewModel(new BattleUnitState.StatusEffect(BattleUnitState.StatusEffectType.Poison))
             ],
-            [],
+            new UnitPermanentModifierListViewModel([]),
             Summons: null,
             GrantedWards: null,
             BattleItems: [])));
@@ -796,7 +796,7 @@ public sealed class BattleScreenViewModelTests
             [
                 new BattleStatusEffectViewModel(new BattleUnitState.StatusEffect(BattleUnitState.StatusEffectType.IncreaseDamage))
             ],
-            [],
+            new UnitPermanentModifierListViewModel([]),
             Summons: null,
             GrantedWards: null,
             BattleItems: [])));
@@ -915,7 +915,7 @@ public sealed class BattleScreenViewModelTests
             null,
             null,
             [],
-            [],
+            new UnitPermanentModifierListViewModel([]),
             Summons: null,
             GrantedWards: null,
             BattleItems: [])));
@@ -4060,7 +4060,7 @@ public sealed class BattleScreenViewModelTests
                     new UnitModifierViewModel("+10 hit points", null, UnitModifierCategory.Potion, UnitModifierType.Boost)
                 ])
             ],
-            [new UnitPermanentModifierViewModel(UnitPermanentModifierType.Common, IconMoniker.Armor, "+10 armor", "From equipment", null, 1, [])],
+            new UnitPermanentModifierListViewModel([new UnitPermanentModifierViewModel(IconMoniker.Armor, "+10 armor", null, "From equipment", null, 1)]),
             Summons: null,
             GrantedWards: null,
             BattleItems: [])));
@@ -4684,7 +4684,7 @@ public sealed class BattleScreenViewModelTests
             [
                 new UnitModifierStatusViewModel(UnitModifierCategory.Magic, UnitModifierType.Weaken, [new UnitModifierViewModel("-10% accuracy", null, UnitModifierCategory.Magic, UnitModifierType.Weaken)])
             ],
-            [],
+            new UnitPermanentModifierListViewModel([]),
             Summons: null,
             GrantedWards: null,
             BattleItems: [])));
@@ -5756,7 +5756,7 @@ public sealed class BattleScreenViewModelTests
             null,
             new StatRowViewModel(IconMoniker.Leadership, "Leadership", new StatValueViewModel(TextSpans.FromText("1"), 0), null, null),
             [],
-            [],
+            new UnitPermanentModifierListViewModel([]),
             Summons: null,
             GrantedWards: null,
             BattleItems:
