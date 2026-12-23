@@ -464,6 +464,15 @@
     <GradientStop Offset="1" Color="{DynamicResource AccentFadeColor}" />
   </LinearGradientBrush>
   <SolidColorBrush x:Key="ScenarioSelectAccentBrush" Color="{DynamicResource AccentColor}" />
+  <SolidColorBrush x:Key="ScenarioSelectSelectedEmberCoreBrush" Color="{x:Static local:Theme+ScenarioSelect.SelectedEmberCoreColor}" />
+  <SolidColorBrush x:Key="ScenarioSelectSelectedEmberBrush" Color="{x:Static local:Theme+ScenarioSelect.SelectedEmberColor}" />
+  <SolidColorBrush x:Key="ScenarioSelectSelectedEmberFadeBrush" Color="{x:Static local:Theme+ScenarioSelect.SelectedEmberFadeColor}" />
+  <SolidColorBrush x:Key="ScenarioSelectSelectedPortraitGlowBrush" Color="{x:Static local:Theme+ScenarioSelect.SelectedPortraitGlowColor}" />
+  <RadialGradientBrush x:Key="ScenarioSelectSelectedEmberGradientBrush" Center="11%,50%" GradientOrigin="11%,50%" RadiusX="85%" RadiusY="260%">
+    <GradientStop Offset="0" Color="{x:Static local:Theme+ScenarioSelect.SelectedEmberCoreColor}" />
+    <GradientStop Offset="0.4" Color="{x:Static local:Theme+ScenarioSelect.SelectedEmberColor}" />
+    <GradientStop Offset="1" Color="{x:Static local:Theme+ScenarioSelect.SelectedEmberFadeColor}" />
+  </RadialGradientBrush>
 
   <SolidColorBrush x:Key="HotseatTurnBackdropBrush" Color="{x:Static local:Theme+HotseatTurn.BackdropColor}" />
   <SolidColorBrush x:Key="LeaderUpgradeGlowBrush" Color="{x:Static local:Theme+LeaderUpgrade.GlowColor}" />

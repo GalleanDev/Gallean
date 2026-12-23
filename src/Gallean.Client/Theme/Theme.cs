@@ -432,6 +432,10 @@ internal static class Theme
     {
         public static Color BackdropColor { get; } = Color.FromRgb(0, 0, 0);
         public static Color SmokeColor { get; } = Color.FromArgb(160, 200, 196, 206);
+        public static Color SelectedEmberCoreColor { get; } = Color.FromArgb(150, 214, 104, 34);
+        public static Color SelectedEmberColor { get; } = Color.FromArgb(105, 190, 82, 26);
+        public static Color SelectedEmberFadeColor { get; } = Color.FromArgb(0, 150, 50, 16);
+        public static Color SelectedPortraitGlowColor { get; } = Color.FromRgb(255, 190, 92);
     }
 
     public static class HotseatTurn

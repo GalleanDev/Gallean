@@ -6,15 +6,18 @@
 
   <UserControl.Resources>
     <DataTemplate x:Key="CampaignRowTemplate" x:DataType="local:CampaignSelectItemViewModel">
-      <Border Classes="row campaign">
-        <Grid ColumnDefinitions="Auto,*">
-          <local:UnitIcon Grid.Column="0" Classes="campaign-leader" SpriteKey="{Binding PortraitKey}" />
-          <StackPanel Grid.Column="1" VerticalAlignment="Center">
-            <TextBlock Text="{Binding RaceName}" Classes="h4 campaign-name" TextTrimming="CharacterEllipsis" />
-            <TextBlock Text="{Binding Subtitle}" Classes="caption campaign-subtitle" TextTrimming="CharacterEllipsis" />
-          </StackPanel>
-        </Grid>
-      </Border>
+      <Panel>
+        <Border Classes="campaign-ember" />
+        <Border Classes="row campaign">
+          <Grid ColumnDefinitions="Auto,*">
+            <local:UnitIcon Grid.Column="0" Classes="campaign-leader" SpriteKey="{Binding PortraitKey}" />
+            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+              <TextBlock Text="{Binding RaceName}" Classes="h4 campaign-name" TextTrimming="CharacterEllipsis" />
+              <TextBlock Text="{Binding Subtitle}" Classes="caption campaign-subtitle" TextTrimming="CharacterEllipsis" />
+            </StackPanel>
+          </Grid>
+        </Border>
+      </Panel>
     </DataTemplate>
   </UserControl.Resources>
 
@@ -63,6 +66,24 @@
     <Style Selector="ListBox.select-list ListBoxItem Border.row.campaign">
       <Setter Property="Padding" Value="16,2" />
     </Style>
+    <Style Selector="Border.campaign-ember">
+      <Setter Property="IsVisible" Value="False" />
+      <Setter Property="IsHitTestVisible" Value="False" />
+      <Setter Property="Background" Value="{StaticResource ScenarioSelectSelectedEmberGradientBrush}" />
+    </Style>
+    <Style Selector="ListBox.select-list ListBoxItem:selected Border.campaign-ember">
+      <Setter Property="IsVisible" Value="True" />
+      <Style.Animations>
+        <Animation Duration="0:0:0.7" IterationCount="Infinite" PlaybackDirection="Alternate" Easing="SineEaseInOut">
+          <KeyFrame Cue="0%">
+            <Setter Property="Opacity" Value="0.7" />
+          </KeyFrame>
+          <KeyFrame Cue="100%">
+            <Setter Property="Opacity" Value="1.0" />
+          </KeyFrame>
+        </Animation>
+      </Style.Animations>
+    </Style>
     <Style Selector="ContentControl.group">
       <Setter Property="Padding" Value="6,12,6,8" />
       <Setter Property="Template">
@@ -92,11 +113,32 @@
     <Style Selector="TextBlock.campaign-subtitle">
       <Setter Property="Foreground" Value="{StaticResource SecondaryTextBrush}" />
     </Style>
+    <Style Selector="ListBox.select-list ListBoxItem:selected TextBlock.campaign-subtitle">
+      <Setter Property="Foreground" Value="{StaticResource PrimaryTextBrush}" />
+    </Style>
     <Style Selector="local|UnitIcon.campaign-leader">
       <Setter Property="Width" Value="38" />
       <Setter Property="Height" Value="38" />
       <Setter Property="Margin" Value="0,0,12,0" />
       <Setter Property="VerticalAlignment" Value="Center" />
+      <Setter Property="ClipToBounds" Value="False" />
+    </Style>
+    <Style Selector="ListBox.select-list ListBoxItem:selected local|UnitIcon.campaign-leader">
+      <Setter Property="BorderBrush" Value="{StaticResource ScenarioSelectAccentBrush}" />
+      <Style.Animations>
+        <Animation Duration="0:0:0.7" IterationCount="Infinite" PlaybackDirection="Alternate" Easing="SineEaseInOut">
+          <KeyFrame Cue="0%">
+            <Setter Property="Effect">
+              <DropShadowEffect OffsetX="0" OffsetY="0" BlurRadius="8" Opacity="0.7" Color="{x:Static local:Theme+ScenarioSelect.SelectedPortraitGlowColor}" />
+            </Setter>
+          </KeyFrame>
+          <KeyFrame Cue="100%">
+            <Setter Property="Effect">
+              <DropShadowEffect OffsetX="0" OffsetY="0" BlurRadius="14" Opacity="1" Color="{x:Static local:Theme+ScenarioSelect.SelectedPortraitGlowColor}" />
+            </Setter>
+          </KeyFrame>
+        </Animation>
+      </Style.Animations>
     </Style>
     <Style Selector="ListBox.select-list ListBoxItem :is(TextBlock).campaign-name">
       <Setter Property="Foreground" Value="{StaticResource PrimaryTextBrush}" />
