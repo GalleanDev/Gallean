@@ -128,7 +128,7 @@ internal static class UnitPermanentModifierBuilder
             if (ability != LeaderAbility.None && abilities.HasFlag(ability))
             {
                 yield return new UnitPermanentModifierViewModel(
-                    LeaderAbilityIconResolver.Resolve(ability),
+                    UnitModifierIconResolver.Resolve(ability),
                     LeaderAbilityFormatter.FormatName(ability, texts),
                     LeaderAbilityFormatter.FormatDescription(ability, texts),
                     Tr("Innate"),
@@ -146,7 +146,7 @@ internal static class UnitPermanentModifierBuilder
         if (name is not null && description is not null)
         {
             yield return new UnitPermanentModifierViewModel(
-                UnitMoveAbilityIconResolver.Resolve(ability),
+                UnitModifierIconResolver.Resolve(ability),
                 name,
                 description,
                 Tr("Innate"),

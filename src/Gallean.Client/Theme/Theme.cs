@@ -332,19 +332,6 @@ internal static class Theme
         public static Color AirColor { get; } = Color.FromRgb(140, 226, 236);
     }
 
-    public static class UnitModifier
-    {
-        public static Color HitpointColor { get; } = Color.FromRgb(236, 88, 76);
-        public static Color DamageColor { get; } = Color.FromRgb(246, 148, 62);
-        public static Color ArmorColor { get; } = Color.FromRgb(112, 170, 236);
-        public static Color WardColor { get; } = Color.FromRgb(188, 132, 244);
-        public static Color LeadershipColor { get; } = Color.FromRgb(246, 204, 92);
-        public static Color HealColor { get; } = Color.FromRgb(118, 212, 116);
-        public static Color MovementColor { get; } = Color.FromRgb(92, 214, 214);
-        public static Color AccuracyColor { get; } = Color.FromRgb(240, 228, 160);
-        public static Color SkillColor { get; } = Color.FromRgb(236, 128, 188);
-    }
-
     public static class PermanentModifier
     {
         public static Color FaceTopColor { get; } = Color.FromArgb(220, 52, 44, 40);

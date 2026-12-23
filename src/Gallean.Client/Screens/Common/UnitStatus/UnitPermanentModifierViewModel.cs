@@ -1,5 +1,3 @@
-using Avalonia.Media;
-
 namespace Gallean.Client;
 
 internal sealed record UnitPermanentModifierViewModel(
@@ -10,6 +8,5 @@ internal sealed record UnitPermanentModifierViewModel(
     string? Effects,
     int Count)
 {
-    public Color Color => UnitModifierColorResolver.Resolve(Icon);
     public string CountText => $"×{Count}";
 }

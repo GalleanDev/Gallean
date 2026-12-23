@@ -76,8 +76,7 @@
                                       Width="24"
                                       Height="24"
                                       Margin="0,3,12,0"
-                                      VerticalAlignment="Top"
-                                      Foreground="{StaticResource ParchmentPrimaryStatBrush}" />
+                                      VerticalAlignment="Top" />
                     <StackPanel Grid.Column="1" Spacing="2">
                       <Grid ColumnDefinitions="*,Auto">
                         <local:OutlinedTextBlock Grid.Column="0" local:TextRuns.Spans="{Binding Name}" Classes="h4" TextWrapping="Wrap" />

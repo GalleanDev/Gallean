@@ -971,7 +971,7 @@ public sealed class CityTabViewModelTests
                     null,
                     new StatRowViewModel(IconMoniker.Leadership, "Leadership", new StatValueViewModel(TextSpans.FromText("3"), 0), null, null),
                     [],
-                    new UnitPermanentModifierListViewModel([new UnitPermanentModifierViewModel(IconMoniker.Armor, "+20 armor", null, "From city", null, 1)]),
+                    new UnitPermanentModifierListViewModel([new UnitPermanentModifierViewModel(IconMoniker.ModifierArmor, "+20 armor", null, "From city", null, 1)]),
                     Summons: null,
                     GrantedWards: null,
                     BattleItems: []))));
@@ -1012,7 +1012,7 @@ public sealed class CityTabViewModelTests
             null,
             null,
             [],
-            new UnitPermanentModifierListViewModel([new UnitPermanentModifierViewModel(IconMoniker.Armor, "+20 armor", null, "From city", null, 1)]),
+            new UnitPermanentModifierListViewModel([new UnitPermanentModifierViewModel(IconMoniker.ModifierArmor, "+20 armor", null, "From city", null, 1)]),
             Summons: null,
             GrantedWards: null,
             BattleItems: [])));
@@ -1058,7 +1058,7 @@ public sealed class CityTabViewModelTests
                 null,
                 new StatRowViewModel(IconMoniker.Leadership, "Leadership", new StatValueViewModel(TextSpans.FromText("3"), 0), null, null),
                 [],
-                new UnitPermanentModifierListViewModel([new UnitPermanentModifierViewModel(IconMoniker.Armor, "+20 armor", null, "From city", null, 1)]),
+                new UnitPermanentModifierListViewModel([new UnitPermanentModifierViewModel(IconMoniker.ModifierArmor, "+20 armor", null, "From city", null, 1)]),
                 Summons: null,
                 GrantedWards: null,
                 BattleItems: []))));

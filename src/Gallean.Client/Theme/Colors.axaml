@@ -372,15 +372,6 @@
   <SolidColorBrush x:Key="AttackSourceWaterBrush" Color="{x:Static local:Theme+AttackSource.WaterColor}" />
   <SolidColorBrush x:Key="AttackSourceEarthBrush" Color="{x:Static local:Theme+AttackSource.EarthColor}" />
   <SolidColorBrush x:Key="AttackSourceAirBrush" Color="{x:Static local:Theme+AttackSource.AirColor}" />
-  <SolidColorBrush x:Key="UnitModifierHitpointBrush" Color="{x:Static local:Theme+UnitModifier.HitpointColor}" />
-  <SolidColorBrush x:Key="UnitModifierDamageBrush" Color="{x:Static local:Theme+UnitModifier.DamageColor}" />
-  <SolidColorBrush x:Key="UnitModifierArmorBrush" Color="{x:Static local:Theme+UnitModifier.ArmorColor}" />
-  <SolidColorBrush x:Key="UnitModifierWardBrush" Color="{x:Static local:Theme+UnitModifier.WardColor}" />
-  <SolidColorBrush x:Key="UnitModifierLeadershipBrush" Color="{x:Static local:Theme+UnitModifier.LeadershipColor}" />
-  <SolidColorBrush x:Key="UnitModifierHealBrush" Color="{x:Static local:Theme+UnitModifier.HealColor}" />
-  <SolidColorBrush x:Key="UnitModifierMovementBrush" Color="{x:Static local:Theme+UnitModifier.MovementColor}" />
-  <SolidColorBrush x:Key="UnitModifierAccuracyBrush" Color="{x:Static local:Theme+UnitModifier.AccuracyColor}" />
-  <SolidColorBrush x:Key="UnitModifierSkillBrush" Color="{x:Static local:Theme+UnitModifier.SkillColor}" />
   <SolidColorBrush x:Key="PermanentModifierFaceTopBrush" Color="{x:Static local:Theme+PermanentModifier.FaceTopColor}" />
   <SolidColorBrush x:Key="PermanentModifierFaceBottomBrush" Color="{x:Static local:Theme+PermanentModifier.FaceBottomColor}" />
   <SolidColorBrush x:Key="PermanentModifierBorderTopBrush" Color="{x:Static local:Theme+PermanentModifier.BorderTopColor}" />

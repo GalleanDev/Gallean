@@ -390,7 +390,7 @@
                     </ItemsControl.ItemsPanel>
                     <ItemsControl.ItemTemplate>
                       <DataTemplate x:DataType="local:UnitPermanentModifierViewModel">
-                        <local:IconBadge Icon="{Binding Icon}" Color="{Binding Color}" />
+                        <local:IconVisual Moniker="{Binding Icon}" />
                       </DataTemplate>
                     </ItemsControl.ItemTemplate>
                   </ItemsControl>

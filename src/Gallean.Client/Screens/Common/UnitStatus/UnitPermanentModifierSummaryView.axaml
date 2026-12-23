@@ -14,10 +14,9 @@
       <Setter Property="ToolTip.ShowDelay" Value="0" />
       <Setter Property="ToolTip.Placement" Value="Right" />
     </Style>
-    <Style Selector="StackPanel.permanent-modifier-summary > ItemsControl local|IconBadge">
+    <Style Selector="StackPanel.permanent-modifier-summary > ItemsControl local|IconVisual">
       <Setter Property="Width" Value="28" />
       <Setter Property="Height" Value="28" />
-      <Setter Property="IconSize" Value="19" />
     </Style>
   </UserControl.Styles>
 
@@ -37,7 +36,7 @@
       <ItemsControl.ItemTemplate>
         <DataTemplate x:DataType="local:UnitPermanentModifierViewModel">
           <Panel Classes="permanent-modifier-icon">
-            <local:IconBadge Icon="{Binding Icon}" Color="{Binding Color}" />
+            <local:IconVisual Moniker="{Binding Icon}" />
             <Border Classes="status-counter"
                     IsVisible="{Binding Count, Converter={x:Static local:GreaterThanConverter.Instance}, ConverterParameter=1}">
               <TextBlock Text="{Binding CountText}" />
