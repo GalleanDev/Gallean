@@ -1,3 +1,4 @@
+using System.Collections.Immutable;
 using Gallean.Common;
 using Gallean.Engine;
 using Gallean.Engine.Tests;
@@ -190,5 +191,33 @@ public sealed class UnitDetailsViewModelTests
                 new UnitWardItemViewModel(IconMoniker.ShatterArmor, "Shatter", Theme.Battle.StatusEffect.ShatterArmorColor, false)
             ], [])));
         Assert.That(details.GrantedWards, Is.Null);
+    }
+
+    [Test]
+    public void PermanentModifierHintTest()
+    {
+        GameLoader loader = new(new RandomProvider(0), GameDataCommon.Path, mod: null);
+        (_, IGameTextProvider texts, IGameDefinitionProvider definitions, IUnitStatsProvider stats) = loader.LoadCampaigns(Language.English);
+        UnitDefinition definition = definitions.GetUnit(new UnitDefinitionId("G000UU0019"));
+        ImmutableArray<UnitModifier> modifiers =
+        [
+            UnitModifier.Permanent(new UnitModifierDefinitionId("g000um4006")),
+            UnitModifier.Permanent(new UnitModifierDefinitionId("g000um0001")),
+            UnitModifier.Permanent(new UnitModifierDefinitionId("g000um0012")),
+            UnitModifier.Permanent(new UnitModifierDefinitionId("g000um0002")),
+            UnitModifier.Permanent(new UnitModifierDefinitionId("g000um0003")),
+            UnitModifier.Permanent(new UnitModifierDefinitionId("g000um2002"))
+        ];
+        WorldUnit unit = new(new WorldUnitId("unit"), definition.Id, definition.MaxHitpoints, 0, definition.Level, [modifiers[0]], null, false);
+
+        UnitDetailsViewModel details = UnitDetailsViewModel.CreateFromWorld(unit, null, definitions, texts, stats);
+        UnitDetailsViewModel overflowDetails = UnitDetailsViewModel.CreateFromWorld(unit with { Modifiers = modifiers }, null, definitions, texts, stats);
+        UnitDetailsViewModel hoverDetails = details with { CanHover = false };
+        UnitDetailsViewModel hoverOverflowDetails = overflowDetails with { CanHover = false };
+
+        Assert.That(details.PermanentModifierOverflowText, Is.EqualTo("Hover to see details"));
+        Assert.That(overflowDetails.PermanentModifierOverflowText, Is.EqualTo("Hover to see 3 more"));
+        Assert.That(hoverDetails.PermanentModifierOverflowText, Is.Null);
+        Assert.That(hoverOverflowDetails.PermanentModifierOverflowText, Is.EqualTo("3 more"));
     }
 }

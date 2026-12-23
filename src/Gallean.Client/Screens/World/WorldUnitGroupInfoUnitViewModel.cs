@@ -64,7 +64,7 @@ internal sealed record WorldUnitGroupInfoUnitViewModel(
             columnSpan,
             statuses)
         {
-            Details = UnitDetailsViewModel.CreateFromWorld(unit, owner, definitions, texts, stats)
+            Details = UnitDetailsViewModel.CreateFromWorld(unit, owner, definitions, texts, stats) with { CanHover = false }
         };
     }
 

@@ -55,22 +55,34 @@ internal sealed record UnitDetailsViewModel(
 
     public static WorldUnitId PreviewUnitId { get; } = new("preview");
 
+    public bool CanHover { get; init; } = true;
     public string LevelText => Tr("Level {0}", Level);
     public IReadOnlyList<UnitPermanentModifierViewModel> VisiblePermanentModifiers => PermanentModifiers.GetRange(0, PermanentModifierVisibleLimit);
     public IReadOnlyList<UnitPermanentModifierViewModel> PermanentModifierOverflowIcons => PermanentModifiers.GetRange(PermanentModifierVisibleLimit, PermanentModifierOverflowIconLimit);
     public int PermanentModifierOverflowCount => PermanentModifiers.Count - VisiblePermanentModifiers.Count;
 
-    public string PermanentModifierOverflowText
+    public string? PermanentModifierOverflowText
     {
         get
         {
             if (PermanentModifierOverflowCount > 0)
             {
-                return Tr("Hover to see {0} more", PermanentModifierOverflowCount);
+                if (CanHover)
+                {
+                    return Tr("Hover to see {0} more", PermanentModifierOverflowCount);
+                }
+                else
+                {
+                    return Tr("{0} more", PermanentModifierOverflowCount);
+                }
+            }
+            else if (CanHover)
+            {
+                return Tr("Hover to see details");
             }
             else
             {
-                return Tr("Hover to see details");
+                return null;
             }
         }
     }
@@ -115,7 +127,8 @@ internal sealed record UnitDetailsViewModel(
                PermanentModifiers == other.PermanentModifiers &&
                Summons == other.Summons &&
                GrantedWards == other.GrantedWards &&
-               BattleItems.SequenceEqual(other.BattleItems);
+               BattleItems.SequenceEqual(other.BattleItems) &&
+               CanHover == other.CanHover;
     }
 
     public static UnitDetailsViewModel CreateFromBattle(
@@ -790,6 +803,7 @@ internal sealed record UnitDetailsViewModel(
         hash.Add(Summons);
         hash.Add(GrantedWards);
         hash.AddSequence(BattleItems);
+        hash.Add(CanHover);
 
         return hash.ToHashCode();
     }
