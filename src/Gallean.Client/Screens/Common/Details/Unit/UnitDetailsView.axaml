@@ -17,6 +17,24 @@
         <TextBlock Grid.Column="1" Classes="caption inactive" Text="{Binding Text}" IsVisible="{Binding !IsActive}" />
       </Grid>
     </DataTemplate>
+    <DataTemplate x:Key="UnitWardGridTemplate" x:DataType="local:UnitWardGridViewModel">
+      <StackPanel>
+        <ItemsControl ItemsSource="{Binding CommonWards}" ItemTemplate="{StaticResource UnitWardItemTemplate}" ClipToBounds="False">
+          <ItemsControl.ItemsPanel>
+            <ItemsPanelTemplate>
+              <UniformGrid Columns="5" />
+            </ItemsPanelTemplate>
+          </ItemsControl.ItemsPanel>
+        </ItemsControl>
+        <ItemsControl ItemsSource="{Binding ExtraWards}" ItemTemplate="{StaticResource UnitWardItemTemplate}" ClipToBounds="False">
+          <ItemsControl.ItemsPanel>
+            <ItemsPanelTemplate>
+              <UniformGrid Columns="3" />
+            </ItemsPanelTemplate>
+          </ItemsControl.ItemsPanel>
+        </ItemsControl>
+      </StackPanel>
+    </DataTemplate>
   </UserControl.Resources>
 
   <UserControl.Styles>
@@ -67,7 +85,7 @@
       <Setter Property="VerticalAlignment" Value="Center" />
       <Setter Property="Foreground" Value="{StaticResource ParchmentMutedInkBrush}" />
     </Style>
-    <Style Selector="Border.ward-block ItemsControl.ward-grid">
+    <Style Selector="Border.ward-block ContentControl.ward-grid">
       <Setter Property="Margin" Value="16,4,0,0" />
       <Setter Property="ClipToBounds" Value="False" />
     </Style>
@@ -306,13 +324,7 @@
                     <local:IconVisual Moniker="Immunity" />
                     <TextBlock Classes="body" Text="{local:Text 'Immunities'}" />
                   </StackPanel>
-                  <ItemsControl Classes="ward-grid" ItemsSource="{Binding Immunities.Items}" ItemTemplate="{StaticResource UnitWardItemTemplate}">
-                    <ItemsControl.ItemsPanel>
-                      <ItemsPanelTemplate>
-                        <UniformGrid Columns="5" />
-                      </ItemsPanelTemplate>
-                    </ItemsControl.ItemsPanel>
-                  </ItemsControl>
+                  <ContentControl Classes="ward-grid" Content="{Binding Immunities}" ContentTemplate="{StaticResource UnitWardGridTemplate}" />
                 </StackPanel>
               </Border>
 
@@ -332,13 +344,7 @@
                     <local:IconVisual Moniker="Ward" />
                     <TextBlock Classes="body" Text="{local:Text 'Wards'}" />
                   </StackPanel>
-                  <ItemsControl Classes="ward-grid" ItemsSource="{Binding Wards.Items}" ItemTemplate="{StaticResource UnitWardItemTemplate}">
-                    <ItemsControl.ItemsPanel>
-                      <ItemsPanelTemplate>
-                        <UniformGrid Columns="5" />
-                      </ItemsPanelTemplate>
-                    </ItemsControl.ItemsPanel>
-                  </ItemsControl>
+                  <ContentControl Classes="ward-grid" Content="{Binding Wards}" ContentTemplate="{StaticResource UnitWardGridTemplate}" />
                 </StackPanel>
               </Border>
 
@@ -417,13 +423,7 @@
                                 IsVisible="{Binding GrantedWards, Converter={x:Static ObjectConverters.IsNotNull}}">
         <StackPanel Margin="22,20,22,22" Spacing="14">
           <local:OutlinedTextBlock Text="{local:Text 'Grants wards'}" Classes="label details-category" />
-          <ItemsControl ItemsSource="{Binding GrantedWards.Items}" ItemTemplate="{StaticResource UnitWardItemTemplate}" ClipToBounds="False">
-            <ItemsControl.ItemsPanel>
-              <ItemsPanelTemplate>
-                <UniformGrid Columns="5" />
-              </ItemsPanelTemplate>
-            </ItemsControl.ItemsPanel>
-          </ItemsControl>
+          <ContentControl Content="{Binding GrantedWards}" ContentTemplate="{StaticResource UnitWardGridTemplate}" ClipToBounds="False" />
         </StackPanel>
       </local:ParchmentDecorator>
 

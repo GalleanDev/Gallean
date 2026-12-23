@@ -4049,7 +4049,7 @@ public sealed class BattleScreenViewModelTests
                 new UnitWardItemViewModel(IconMoniker.AttackSourceAir, "Air", Theme.AttackSource.AirColor, false),
                 new UnitWardItemViewModel(IconMoniker.Poison, "Poison", Theme.Battle.StatusEffect.PoisonColor, false),
                 new UnitWardItemViewModel(IconMoniker.ShatterArmor, "Shatter", Theme.Battle.StatusEffect.ShatterArmorColor, false)
-            ]),
+            ], []),
             null,
             [
                 new UnitModifierStatusViewModel(UnitModifierCategory.Magic, UnitModifierType.Weaken, [new UnitModifierViewModel("-20% initiative", null, UnitModifierCategory.Magic, UnitModifierType.Weaken)]),

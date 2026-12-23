@@ -2,7 +2,7 @@ using Gallean.Common;
 
 namespace Gallean.Client;
 
-internal sealed record UnitWardGridViewModel(IReadOnlyList<UnitWardItemViewModel> Items)
+internal sealed record UnitWardGridViewModel(IReadOnlyList<UnitWardItemViewModel> CommonWards, IReadOnlyList<UnitWardItemViewModel> ExtraWards)
 {
     public bool Equals(UnitWardGridViewModel? other)
     {
@@ -16,14 +16,16 @@ internal sealed record UnitWardGridViewModel(IReadOnlyList<UnitWardItemViewModel
             return true;
         }
 
-        return Items.SequenceEqual(other.Items);
+        return CommonWards.SequenceEqual(other.CommonWards) &&
+               ExtraWards.SequenceEqual(other.ExtraWards);
     }
 
     public override int GetHashCode()
     {
         HashCode hash = new();
 
-        hash.AddSequence(Items);
+        hash.AddSequence(CommonWards);
+        hash.AddSequence(ExtraWards);
 
         return hash.ToHashCode();
     }

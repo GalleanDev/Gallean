@@ -39,7 +39,7 @@ internal sealed record UnitDetailsViewModel(
 
     private sealed record AttackDetails(UnitAttackDefinition Attack, UnitAttackStats BaseStats, UnitAttackStats Stats);
 
-    private static readonly ImmutableArray<Func<UnitWardCategory, UnitWard>> WardTypes =
+    private static readonly ImmutableArray<Func<UnitWardCategory, UnitWard>> CommonWardTypes =
     [
         category => new UnitAttackSourceWard(UnitAttackSource.Weapon, category),
         category => new UnitAttackSourceWard(UnitAttackSource.Mind, category),
@@ -535,15 +535,16 @@ internal sealed record UnitDetailsViewModel(
         IGameDefinitionProvider definitions,
         IGameTextProvider texts)
     {
-        List<UnitWardItemViewModel> items = [];
+        List<UnitWardItemViewModel> commonItems = [];
+        List<UnitWardItemViewModel> extraItems = [];
         bool hasActive = false;
 
-        foreach (Func<UnitWardCategory, UnitWard> type in WardTypes)
+        foreach (Func<UnitWardCategory, UnitWard> type in CommonWardTypes)
         {
             UnitWard ward = type(category);
             bool isActive = wards.Contains(ward);
 
-            items.Add(UnitWardItemBuilder.Build(ward, isActive, definitions, texts));
+            commonItems.Add(UnitWardItemBuilder.Build(ward, isActive, definitions, texts));
 
             if (isActive)
             {
@@ -551,14 +552,58 @@ internal sealed record UnitDetailsViewModel(
             }
         }
 
+        foreach (UnitWard ward in GetExtraWards(wards, category))
+        {
+            extraItems.Add(UnitWardItemBuilder.Build(ward, isActive: true, definitions, texts));
+            hasActive = true;
+        }
+
         if (hasActive)
         {
-            return new UnitWardGridViewModel(items);
+            return new UnitWardGridViewModel(commonItems, extraItems);
         }
         else
         {
             return null;
         }
+    }
+
+    private static IReadOnlyList<UnitWard> GetExtraWards(ImmutableArray<UnitWard> wards, UnitWardCategory category)
+    {
+        List<UnitWard> result = [];
+
+        foreach (UnitWard ward in wards)
+        {
+            if (ward is UnitAttackSourceWard && ward.Category == category && !IsCommonWard(ward) && !result.Contains(ward))
+            {
+                result.Add(ward);
+            }
+        }
+
+        foreach (UnitAttackType type in Enum.GetValues<UnitAttackType>())
+        {
+            UnitWard ward = new UnitAttackClassWard(type, category);
+
+            if (wards.Contains(ward) && !IsCommonWard(ward))
+            {
+                result.Add(ward);
+            }
+        }
+
+        return result;
+    }
+
+    private static bool IsCommonWard(UnitWard ward)
+    {
+        foreach (Func<UnitWardCategory, UnitWard> type in CommonWardTypes)
+        {
+            if (type(ward.Category) == ward)
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     private static bool CheckUpgradeBlocked(
