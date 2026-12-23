@@ -58,7 +58,7 @@
             <TextBlock Text="{Binding Effects}"
                        Foreground="{StaticResource ParchmentEffectBrush}"
                        IsVisible="{Binding Effects, Converter={x:Static ObjectConverters.IsNotNull}}" />
-            <TextBlock Text="{Binding Source}" Foreground="{StaticResource ParchmentMutedInkBrush}" />
+            <TextBlock Text="{Binding Source}" FontStyle="Italic" Foreground="{StaticResource ParchmentMutedInkBrush}" />
           </StackPanel>
         </ToolTip.Tip>
         <Panel Grid.Column="0" Classes="permanent-modifier-icon">
@@ -78,7 +78,7 @@
                        Text="{Binding Effects}"
                        Foreground="{StaticResource ParchmentEffectBrush}"
                        IsVisible="{Binding Effects, Converter={x:Static ObjectConverters.IsNotNull}}" />
-            <TextBlock Classes="body" Text="{Binding Source}" Foreground="{StaticResource ParchmentMutedInkBrush}" />
+            <TextBlock Classes="body" Text="{Binding Source}" FontStyle="Italic" Foreground="{StaticResource ParchmentMutedInkBrush}" />
           </StackPanel>
         </StackPanel>
       </Grid>
