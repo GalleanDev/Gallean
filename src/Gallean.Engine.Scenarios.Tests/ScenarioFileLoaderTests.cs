@@ -2542,13 +2542,20 @@ public sealed class ScenarioFileLoaderTests
     public void LoadCustomResourceMarketTest()
     {
         byte[] data = File.ReadAllBytes(TestScenarios.GreywaterCrossingPath);
+        byte[] code = "CODE_LEN\u0009\0\0\0CODE\u000a\0\0\0return {}\0"u8.ToArray();
         data[55477] = 1;
 
-        using MemoryStream stream = new(data, writable: false);
+        using MemoryStream stream = new([.. data[..55478], .. code, .. data[55478..]], writable: false);
 
-        Assert.That(
-            () => ScenarioFileLoader.Load(stream, TestScenarios.Encoding),
-            Throws.TypeOf<InvalidDataException>().With.Message.EqualTo("Site 'S417SI0004' is not supported."));
+        ScenarioFile file = ScenarioFileLoader.Load(stream, TestScenarios.Encoding);
+
+        Assert.That(file.Tables.ScenarioSites.Select(site => $"{site.SiteId} {site.Bank} {site.Infinite}"), Is.EqualTo([
+            "S417SI0000  ",
+            "S417SI0001  ",
+            "S417SI0002  ",
+            "S417SI0003  ",
+            "S417SI0004 G0500:R0000:Y0000:E0000:W0100:B0000 2"
+        ]));
     }
 
     [Test]

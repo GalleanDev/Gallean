@@ -1032,7 +1032,8 @@ internal sealed class ScenarioFileParser(ScenarioRecordReader reader, ScenarioFi
 
         if (custom)
         {
-            throw new InvalidDataException($"Site '{site.SiteId}' is not supported.");
+            reader.ReadInt("CODE_LEN");
+            reader.ReadString("CODE");
         }
 
         string bank = reader.ReadString("BANK");
