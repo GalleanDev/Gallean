@@ -43,7 +43,7 @@ public static class TestCampaignArchiveBuilder
         for (int i = 0; i < files.Count; i++)
         {
             byte[] name = new byte[FileNameLength];
-            Encoding.ASCII.GetBytes(files[i].Name).CopyTo(name, 0);
+            Encoding.Latin1.GetBytes(files[i].Name).CopyTo(name, 0);
             fileTable.Write(name);
             fileTable.Write(BitConverter.GetBytes(FileTableRecordId + 1 + i));
         }
@@ -84,7 +84,7 @@ public static class TestCampaignArchiveBuilder
 
         foreach (string fileName in fileNames)
         {
-            result.Write(Encoding.ASCII.GetBytes(fileName));
+            result.Write(Encoding.Latin1.GetBytes(fileName));
             result.WriteByte(0);
         }
 

@@ -15,15 +15,21 @@ public static class CampaignFileLoader
 
     public static ScenarioTextEncoding DetectEncoding(Stream stream)
     {
-        CampaignFile campaign = Load(stream, ScenarioTextEncodingDetector.DetectionEncoding);
-        CampaignFileHeader header = campaign.Header;
+        ScenarioTextEncoding encoding = ScenarioTextEncodingDetector.DetectionEncoding;
+        MqdbArchive archive = MqdbArchive.Load(stream, encoding);
+        CampaignFileHeader header = ReadHeader(archive, encoding);
         List<string> texts = [header.Name, header.Author];
 
-        foreach (CampaignFileScenario scenario in campaign.Scenarios)
+        foreach (string fileName in archive.FileNames)
         {
-            ScenarioFile file = scenario.Scenario;
+            if (fileName.EndsWith(ScenarioFileExtension, StringComparison.OrdinalIgnoreCase))
+            {
+                using MemoryStream entryStream = new(archive.Read(fileName), writable: false);
 
-            texts.AddRange(ScenarioTextEncodingDetector.GetTexts(file.Tables));
+                ScenarioFile file = ScenarioFileLoader.Load(entryStream, encoding);
+
+                texts.AddRange(ScenarioTextEncodingDetector.GetTexts(file.Tables));
+            }
         }
 
         return ScenarioTextEncodingDetector.Detect(texts);
