@@ -106,10 +106,10 @@
       <Setter Property="IsVisible" Value="True" />
     </Style>
 
-    <Style Selector="Ellipse.node-ring" x:DataType="local:BuildingNodeViewModel">
+    <Style Selector="Ellipse.node-ring">
       <Setter Property="IsHitTestVisible" Value="False" />
       <Setter Property="StrokeThickness" Value="2.5" />
-      <Setter Property="Stroke" Value="{Binding BranchColor, Converter={x:Static local:ColorToBrushConverter.Instance}}" />
+      <Setter Property="Stroke" Value="{Binding $parent[Button].((local:BuildingNodeViewModel)DataContext).BranchColor, Converter={x:Static local:ColorToBrushConverter.Instance}}" />
       <Setter Property="Transitions">
         <Transitions>
           <DoubleTransition Property="Opacity" Duration="0:0:0.12" />
@@ -142,6 +142,29 @@
     </Style>
     <Style Selector="Button.node.selected Ellipse.node-ring">
       <Setter Property="StrokeThickness" Value="3" />
+    </Style>
+
+    <Style Selector="Panel.node-secondary">
+      <Setter Property="Width" Value="28" />
+      <Setter Property="Height" Value="28" />
+      <Setter Property="Margin" Value="-2,0,0,-2" />
+      <Setter Property="HorizontalAlignment" Value="Left" />
+      <Setter Property="VerticalAlignment" Value="Bottom" />
+      <Setter Property="ClipToBounds" Value="False" />
+    </Style>
+    <Style Selector="Panel.node-body.common Panel.node-secondary">
+      <Setter Property="Width" Value="36" />
+      <Setter Property="Height" Value="36" />
+    </Style>
+    <Style Selector="Panel.node-body Panel.node-secondary Border.node-background">
+      <Setter Property="Margin" Value="1" />
+      <Setter Property="CornerRadius" Value="17" />
+    </Style>
+    <Style Selector="Panel.node-body Panel.node-secondary local|SpriteVisual.node-portrait">
+      <Setter Property="Margin" Value="-2" />
+    </Style>
+    <Style Selector="Button.node Panel.node-secondary Ellipse.node-ring">
+      <Setter Property="StrokeThickness" Value="2" />
     </Style>
 
     <Style Selector="Border.node-badge">
@@ -291,6 +314,18 @@
               </Panel>
             </Border>
             <Ellipse Classes="node-ring" />
+            <Panel Classes="node-secondary" IsVisible="{Binding SecondaryUnit, Converter={x:Static ObjectConverters.IsNotNull}}">
+              <Panel DataContext="{Binding SecondaryUnit}">
+                <Border Classes="node-background">
+                  <Panel>
+                    <local:SpriteVisual Classes="node-portrait" SpriteKey="{Binding FaceKey}" />
+                    <local:DesaturationOverlay Classes="desaturate" />
+                    <Border Classes="node-lock-overlay" />
+                  </Panel>
+                </Border>
+                <Ellipse Classes="node-ring" />
+              </Panel>
+            </Panel>
             <Border Classes="node-badge" IsVisible="{Binding IsBuilt}">
               <local:IconVisual Moniker="Check" />
             </Border>

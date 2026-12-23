@@ -88,19 +88,26 @@ public sealed class BuildingTabViewModelTests
             rows.Add($"selection-locked: {selectionLocked}");
         }
 
-        IDetailsSource detailsSource = selected;
+        rows.Add($"details: {FormatDetailsSource(selected)}");
 
-        switch (detailsSource.DetailsContent)
+        if (selected.SecondaryUnit is not null)
         {
-            case UnitDetailsViewModel unit:
-                rows.Add($"details: {unit.Name}");
-                break;
-            case BuildingDetailsViewModel building:
-                rows.Add($"details: {building.Name} | {building.IconKey} | {building.Description.Text}");
-                break;
+            rows.Add($"secondary: {selected.SecondaryUnit.FaceKey} | details: {FormatDetailsSource(selected.SecondaryUnit)}");
         }
 
         return rows;
+    }
+
+    private static string FormatDetailsSource(IDetailsSource source)
+    {
+        if (source.DetailsContent is BuildingDetailsViewModel building)
+        {
+            return $"{building.Name} | {building.IconKey} | {building.Description.Text}";
+        }
+        else
+        {
+            return Assert.IsOfType<UnitDetailsViewModel>(source.DetailsContent).Name;
+        }
     }
 
     private static string FormatOffer(OfferStatusViewModel offer)
@@ -741,6 +748,134 @@ public sealed class BuildingTabViewModelTests
                 "Mage (-3.41, 1.51): Old Temple | constructible | Titan | 100 gold",
                 "Apprentice -> Library | Upgrade",
                 "Apprentice -> Old Temple | Requirement"
+            ]));
+    }
+
+    [Test]
+    public void SecondaryUnitTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(1, 1);
+        WorldResourceSet cost = new(100, 0, 0, 0, 0, 0);
+        WorldPlayerBuildingDefinitionId stableId = new("bb01");
+        WorldPlayerBuildingDefinitionId imperialStableId = new("bb02");
+        WorldPlayerBuildingDefinitionId shrineId = new("bb03");
+
+        UnitDefinition squire = TestHelpers.SimpleUnitDefinition("Squire", maxHitpoints: 100, initiative: 50, damage: 25) with
+        {
+            NameTextId = new GlobalTextId("Squire")
+        };
+
+        UnitDefinition knight = TestHelpers.SimpleUnitDefinition("Knight", maxHitpoints: 150, initiative: 50, damage: 40) with
+        {
+            NameTextId = new GlobalTextId("Knight"),
+            PreviousUnitId = squire.Id
+        };
+
+        UnitDefinition imperialKnight = TestHelpers.SimpleUnitDefinition("ImperialKnight", maxHitpoints: 200, initiative: 50, damage: 55) with
+        {
+            NameTextId = new GlobalTextId("Imperial Knight"),
+            PreviousUnitId = knight.Id
+        };
+
+        UnitDefinition adherent = TestHelpers.SimpleUnitDefinition("Adherent", maxHitpoints: 180, initiative: 50, damage: 60) with
+        {
+            NameTextId = new GlobalTextId("Adherent"),
+            PreviousUnitId = knight.Id
+        };
+
+        UnitDefinition paladin = TestHelpers.SimpleUnitDefinition("Paladin", maxHitpoints: 250, initiative: 50, damage: 75) with
+        {
+            NameTextId = new GlobalTextId("Paladin"),
+            PreviousUnitId = imperialKnight.Id
+        };
+
+        UnitDefinition defender = TestHelpers.SimpleUnitDefinition("Defender", maxHitpoints: 275, initiative: 50, damage: 70) with
+        {
+            NameTextId = new GlobalTextId("Defender"),
+            PreviousUnitId = adherent.Id
+        };
+
+        UnitDefinition angel = TestHelpers.SimpleUnitDefinition("Angel", maxHitpoints: 225, initiative: 50, damage: 125) with
+        {
+            NameTextId = new GlobalTextId("Angel"),
+            PreviousUnitId = adherent.Id
+        };
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Human, map) with
+        {
+            Resources = new WorldResourceSet(500, 0, 0, 0, 0, 0),
+            Buildings = new WorldPlayerBuildings([stableId, imperialStableId, shrineId], [stableId])
+        };
+
+        (GameSession session, _) = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithDefinition(BuildingDefinition(stableId, "Stable", null, UnitBranch.Fighter, 2, cost, [knight.Id]))
+            .WithDefinition(BuildingDefinition(imperialStableId, "Imperial Stable", stableId, UnitBranch.Fighter, 3, cost, [imperialKnight.Id, adherent.Id]))
+            .WithDefinition(BuildingDefinition(shrineId, "Shrine", imperialStableId, UnitBranch.Fighter, 4, cost, [paladin.Id, defender.Id, angel.Id]))
+            .WithDefinition(squire)
+            .WithDefinition(knight)
+            .WithDefinition(imperialKnight)
+            .WithDefinition(adherent)
+            .WithDefinition(paladin)
+            .WithDefinition(defender)
+            .WithDefinition(angel)
+            .BuildSession();
+
+        session.World.DispatchCommand(new WorldStartGameCommand());
+
+        GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
+        GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
+        ManagementScreenViewModel management = new(gameModel, gameViewModel, ManagementScreenType.Buildings, null, ScreenMusic.Keep, null, owner => new BuildingTabViewModel(gameModel, gameViewModel, owner));
+        BuildingTabViewModel screen = Assert.IsOfType<BuildingTabViewModel>(management.Tab);
+
+        Assert.That(
+            FormatGraph(screen),
+            Is.EqualTo([
+                "hub 1.70x1.90 size 0.00 projection 0.80 | extent 7.00x5.72",
+                "ring Tier 1 2.65",
+                "ring Tier 2 3.90",
+                "ring Tier 3 5.15",
+                "ring Tier 4 6.40",
+                "Fighter root (-1.77, -1.58): Squire | built | Squire | 0 gold",
+                "Fighter (-2.61, -2.32): Stable | built | Knight | 100 gold",
+                "Fighter (-3.45, -3.06): Imperial Stable | constructible | Imperial Knight, Adherent | 100 gold",
+                "Fighter (-4.28, -3.80): Shrine | missing: Requires Imperial Stable | Paladin, Defender, Angel | 100 gold",
+                "Squire -> Stable | Upgrade",
+                "Stable -> Imperial Stable | Upgrade",
+                "Imperial Stable -> Shrine | Upgrade"
+            ]));
+
+        screen.SelectBuildingCommand.Execute(screen.Graph.Nodes[1]);
+
+        Assert.That(
+            FormatDetails(screen),
+            Is.EqualTo([
+                "Stable | built | Knight | Tier 2 | 100 gold | affordable | unit-face/knight",
+                "details: Knight"
+            ]));
+
+        Assert.That(screen.Graph.Nodes[1].SecondaryUnit, Is.Null);
+
+        screen.SelectBuildingCommand.Execute(screen.Graph.Nodes[2]);
+
+        Assert.That(
+            FormatDetails(screen),
+            Is.EqualTo([
+                "Imperial Stable | constructible | Imperial Knight, Adherent | Tier 3 | 100 gold | affordable | unit-face/imperialknight",
+                "details: Imperial Knight",
+                "secondary: unit-face/adherent | details: Adherent"
+            ]));
+
+        screen.SelectBuildingCommand.Execute(screen.Graph.Nodes[3]);
+
+        Assert.That(
+            FormatDetails(screen),
+            Is.EqualTo([
+                "Shrine | missing: Requires Imperial Stable | Paladin, Defender, Angel | Tier 4 | 100 gold | reason: Requires Imperial Stable | unit-face/paladin",
+                "details: Paladin",
+                "secondary: unit-face/defender | details: Defender"
             ]));
     }
 }

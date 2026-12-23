@@ -39,6 +39,7 @@ internal sealed partial class BuildingNodeViewModel : ObservableObject, Building
         LockedText = lockedText;
         LockedIds = lockedIds;
         PortraitKey = ResolvePortraitKey(units, IconKey);
+        SecondaryUnit = units.Count > 1 ? units[1] : null;
     }
 
     private static string BuiltText => Tr("Built");
@@ -48,6 +49,7 @@ internal sealed partial class BuildingNodeViewModel : ObservableObject, Building
     public WorldPlayerBuildingDefinitionId? BuildingId { get; }
     public AssetSpriteKey.BuildingIcon? IconKey { get; }
     public AssetSpriteKey? PortraitKey { get; }
+    public BuildingUnitViewModel? SecondaryUnit { get; }
     public string Name { get; }
     public TextSpans Description { get; }
     public string LevelText { get; }
