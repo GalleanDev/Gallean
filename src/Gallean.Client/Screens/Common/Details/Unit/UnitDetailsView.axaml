@@ -380,15 +380,16 @@
             <StackPanel Spacing="10" IsVisible="{Binding PermanentModifiers.Count, Converter={x:Static local:GreaterThanConverter.Instance}, ConverterParameter=0}">
               <ItemsControl Classes="permanent-modifier-rows"
                             ItemsSource="{Binding VisiblePermanentModifiers}" />
-              <Border Classes="permanent-modifier-overflow"
-                      IsVisible="{Binding PermanentModifierOverflowCount, Converter={x:Static local:GreaterThanConverter.Instance}, ConverterParameter=0}">
+              <Border Classes="permanent-modifier-overflow">
                 <ToolTip.Tip>
                   <ToolTip Classes="permanent-modifier-list">
                     <local:UnitPermanentModifierListView DataContext="{Binding PermanentModifiers}" />
                   </ToolTip>
                 </ToolTip.Tip>
                 <StackPanel Orientation="Horizontal" Spacing="10">
-                  <ItemsControl ItemsSource="{Binding PermanentModifierOverflowIcons}" ClipToBounds="False">
+                  <ItemsControl ItemsSource="{Binding PermanentModifierOverflowIcons}"
+                                ClipToBounds="False"
+                                IsVisible="{Binding PermanentModifierOverflowCount, Converter={x:Static local:GreaterThanConverter.Instance}, ConverterParameter=0}">
                     <ItemsControl.ItemsPanel>
                       <ItemsPanelTemplate>
                         <StackPanel Orientation="Horizontal" Spacing="4" />

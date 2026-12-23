@@ -59,7 +59,21 @@ internal sealed record UnitDetailsViewModel(
     public IReadOnlyList<UnitPermanentModifierViewModel> VisiblePermanentModifiers => PermanentModifiers.GetRange(0, PermanentModifierVisibleLimit);
     public IReadOnlyList<UnitPermanentModifierViewModel> PermanentModifierOverflowIcons => PermanentModifiers.GetRange(PermanentModifierVisibleLimit, PermanentModifierOverflowIconLimit);
     public int PermanentModifierOverflowCount => PermanentModifiers.Count - VisiblePermanentModifiers.Count;
-    public string PermanentModifierOverflowText => Tr("Hover to see {0} more", PermanentModifierOverflowCount);
+
+    public string PermanentModifierOverflowText
+    {
+        get
+        {
+            if (PermanentModifierOverflowCount > 0)
+            {
+                return Tr("Hover to see {0} more", PermanentModifierOverflowCount);
+            }
+            else
+            {
+                return Tr("Hover to see details");
+            }
+        }
+    }
 
     private int PermanentModifierVisibleLimit => Math.Max(MaxVisiblePermanentModifierCount - Statuses.Count, MinVisiblePermanentModifierCount);
 
