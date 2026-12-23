@@ -16,5 +16,7 @@ public interface IAssetSource<TPixels> : IDisposable
     AssetSound? TryGetSound(AssetSoundKey key);
     AssetSoundMetadata? TryGetSoundMetadata(AssetSoundKey key);
 
+    AssetIcon? TryGetIcon(AssetIconKey key);
+
     AssetStream? TryGetStream(AssetKey key);
 }

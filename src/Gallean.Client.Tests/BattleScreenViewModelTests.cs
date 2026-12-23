@@ -4060,7 +4060,7 @@ public sealed class BattleScreenViewModelTests
                     new UnitModifierViewModel("+10 hit points", null, UnitModifierCategory.Potion, UnitModifierType.Boost)
                 ])
             ],
-            new UnitPermanentModifierListViewModel([new UnitPermanentModifierViewModel(IconMoniker.ModifierArmor, "+10 armor", null, "From equipment", null, 1)]),
+            new UnitPermanentModifierListViewModel([new UnitPermanentModifierViewModel(IconMoniker.ModifierArmor, null, "+10 armor", null, "From equipment", null, 1)]),
             Summons: null,
             GrantedWards: null,
             BattleItems: [])));

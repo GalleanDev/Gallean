@@ -10,6 +10,7 @@ internal sealed class TestAssetProviderBuilder
     private TestAssetProvider.Source<Sprite>? sprites;
     private TestAssetProvider.Source<Animation>? animations;
     private TestAssetProvider.Source<AssetSound>? sounds;
+    private TestAssetProvider.Source<AssetIcon> icons = new(_ => null, CacheSizeLimit: 0);
 
     public TestAssetProviderBuilder ResolveSprite(Func<AssetKey, Sprite?> resolver, long cacheSizeLimit)
     {
@@ -26,6 +27,12 @@ internal sealed class TestAssetProviderBuilder
     public TestAssetProviderBuilder ResolveSound(Func<AssetKey, AssetSound?> resolver, long cacheSizeLimit)
     {
         sounds = new TestAssetProvider.Source<AssetSound>(resolver, cacheSizeLimit);
+        return this;
+    }
+
+    public TestAssetProviderBuilder ResolveIcon(Func<AssetKey, AssetIcon?> resolver)
+    {
+        icons = new TestAssetProvider.Source<AssetIcon>(resolver, CacheSizeLimit: 0);
         return this;
     }
 
@@ -70,6 +77,7 @@ internal sealed class TestAssetProviderBuilder
             sprites ?? throw new InvalidOperationException("A sprite resolver is required."),
             animations ?? throw new InvalidOperationException("An animation resolver is required."),
             sounds ?? throw new InvalidOperationException("A sound resolver is required."),
+            icons,
             onRequest,
             cleanup);
     }

@@ -89,6 +89,11 @@ internal sealed partial class AssetProvider : IAssetProvider, IDisposable
         return soundCache.Acquire(localizedKey);
     }
 
+    public AssetIcon? GetOptionalIcon(AssetIconKey key)
+    {
+        return assetSource.TryGetIcon(key);
+    }
+
     public AssetStream? GetOptionalStream(AssetKey key)
     {
         if (key is AssetSoundKey soundKey)

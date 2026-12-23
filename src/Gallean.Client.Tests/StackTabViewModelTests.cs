@@ -1032,10 +1032,10 @@ public sealed class StackTabViewModelTests
                 [],
                 new UnitPermanentModifierListViewModel(
                     [
-                        new UnitPermanentModifierViewModel(IconMoniker.ModifierAbilityWeaponArmorUse, "X000TGA001", "X000TGA101", "Innate", null, 1),
-                        new UnitPermanentModifierViewModel(IconMoniker.ModifierAbilityOrbUse, "X000TGA005", "X000TGA105", "Innate", null, 1),
-                        new UnitPermanentModifierViewModel(IconMoniker.ModifierAbilityBannerUse, "description", null, "Permanent", "X000TGA003", 1),
-                        new UnitPermanentModifierViewModel(IconMoniker.ModifierArmor, "+10 armor", null, "Permanent", null, 1)
+                        new UnitPermanentModifierViewModel(IconMoniker.ModifierAbilityWeaponArmorUse, null, "X000TGA001", "X000TGA101", "Innate", null, 1),
+                        new UnitPermanentModifierViewModel(IconMoniker.ModifierAbilityOrbUse, null, "X000TGA005", "X000TGA105", "Innate", null, 1),
+                        new UnitPermanentModifierViewModel(IconMoniker.ModifierAbilityBannerUse, new AssetIconKey.Modifier(banner.Id) { ModId = null }, "description", null, "Permanent", "X000TGA003", 1),
+                        new UnitPermanentModifierViewModel(IconMoniker.ModifierArmor, null, "+10 armor", null, "Permanent", null, 1)
                     ]),
                 Summons: null,
                 GrantedWards: null,
@@ -2388,11 +2388,11 @@ public sealed class StackTabViewModelTests
             [],
             new UnitPermanentModifierListViewModel(
                 [
-                    new UnitPermanentModifierViewModel(IconMoniker.ModifierHitpoint, "+20 hit points", null, "Permanent", null, 1),
-                    new UnitPermanentModifierViewModel(IconMoniker.ModifierArmor, "+15 armor", null, "Permanent", null, 1),
-                    new UnitPermanentModifierViewModel(IconMoniker.ModifierDamage, "+50% damage", null, "Permanent", null, 1),
-                    new UnitPermanentModifierViewModel(IconMoniker.ModifierAccuracy, "-10 accuracy", null, "Permanent", null, 1),
-                    new UnitPermanentModifierViewModel(IconMoniker.ModifierInitiative, "+10% initiative", null, "Permanent", null, 1)
+                    new UnitPermanentModifierViewModel(IconMoniker.ModifierHitpoint, null, "+20 hit points", null, "Permanent", null, 1),
+                    new UnitPermanentModifierViewModel(IconMoniker.ModifierArmor, null, "+15 armor", null, "Permanent", null, 1),
+                    new UnitPermanentModifierViewModel(IconMoniker.ModifierDamage, null, "+50% damage", null, "Permanent", null, 1),
+                    new UnitPermanentModifierViewModel(IconMoniker.ModifierAccuracy, null, "-10 accuracy", null, "Permanent", null, 1),
+                    new UnitPermanentModifierViewModel(IconMoniker.ModifierInitiative, null, "+10% initiative", null, "Permanent", null, 1)
                 ]),
             Summons: null,
             GrantedWards: null,
@@ -2479,7 +2479,7 @@ public sealed class StackTabViewModelTests
             null,
             new StatRowViewModel(IconMoniker.Leadership, "Leadership", new StatValueViewModel(TextSpans.FromText("3"), 0), null, null),
             [],
-            new UnitPermanentModifierListViewModel([new UnitPermanentModifierViewModel(IconMoniker.ModifierAccuracy, "-10 accuracy", null, "Permanent", null, 1)]),
+            new UnitPermanentModifierListViewModel([new UnitPermanentModifierViewModel(IconMoniker.ModifierAccuracy, null, "-10 accuracy", null, "Permanent", null, 1)]),
             Summons: null,
             GrantedWards: null,
             BattleItems: [])));
@@ -2941,9 +2941,9 @@ public sealed class StackTabViewModelTests
             [new UnitModifierStatusViewModel(UnitModifierCategory.Magic, UnitModifierType.Boost, [new UnitModifierViewModel("+20% initiative", TrSpans("Turns left: {0:*}", 1), UnitModifierCategory.Magic, UnitModifierType.Boost)])],
             new UnitPermanentModifierListViewModel(
                 [
-                    new UnitPermanentModifierViewModel(IconMoniker.ModifierLeadership, "leadership-name", "leadership-description", "Permanent", "+2 leadership", 2),
-                    new UnitPermanentModifierViewModel(IconMoniker.ModifierMovement, "pathfinding-name", "pathfinding-description", "Permanent", "+20% movement", 1),
-                    new UnitPermanentModifierViewModel(IconMoniker.ModifierArmor, "+25 armor", null, "Permanent +10, From equipment +15", null, 1)
+                    new UnitPermanentModifierViewModel(IconMoniker.ModifierLeadership, new AssetIconKey.Modifier(leadership.Id) { ModId = null }, "leadership-name", "leadership-description", "Permanent", "+2 leadership", 2),
+                    new UnitPermanentModifierViewModel(IconMoniker.ModifierMovement, new AssetIconKey.Modifier(pathfinding.Id) { ModId = null }, "pathfinding-name", "pathfinding-description", "Permanent", "+20% movement", 1),
+                    new UnitPermanentModifierViewModel(IconMoniker.ModifierArmor, null, "+25 armor", null, "Permanent +10, From equipment +15", null, 1)
                 ]),
             Summons: null,
             GrantedWards: null,
@@ -4306,7 +4306,7 @@ public sealed class StackTabViewModelTests
                 null,
                 new StatRowViewModel(IconMoniker.Leadership, "Leadership", new StatValueViewModel(TextSpans.FromText("3"), 0), null, null),
                 [],
-                new UnitPermanentModifierListViewModel([new UnitPermanentModifierViewModel(IconMoniker.ModifierMoveAbilityFlying, "Flight", "The leader will suffer no move penalty in forests or on water, but moves no faster on roads", "Innate", null, 1)]),
+                new UnitPermanentModifierListViewModel([new UnitPermanentModifierViewModel(IconMoniker.ModifierMoveAbilityFlying, null, "Flight", "The leader will suffer no move penalty in forests or on water, but moves no faster on roads", "Innate", null, 1)]),
                 Summons: null,
                 GrantedWards: null,
                 BattleItems: []))));
@@ -6822,18 +6822,18 @@ public sealed class StackTabViewModelTests
 
         Assert.That(leaderDetails.PermanentModifiers, Is.EqualTo(new UnitPermanentModifierListViewModel(
             [
-                new UnitPermanentModifierViewModel(IconMoniker.ModifierHitpoint, "+20 hit points", null, "Permanent", null, 1),
-                new UnitPermanentModifierViewModel(IconMoniker.ModifierArmor, "+15 armor", null, "Permanent", null, 1),
-                new UnitPermanentModifierViewModel(IconMoniker.ModifierDamage, "+50% damage", null, "Permanent", null, 1),
-                new UnitPermanentModifierViewModel(IconMoniker.ModifierAccuracy, "-10 accuracy", null, "Permanent", null, 1),
-                new UnitPermanentModifierViewModel(IconMoniker.ModifierHeal, "+5 healing", null, "Permanent", null, 1),
-                new UnitPermanentModifierViewModel(IconMoniker.ModifierInitiative, "+10% initiative", null, "Permanent", null, 1),
-                new UnitPermanentModifierViewModel(IconMoniker.ModifierExperience, "+25% experience for killing this unit", null, "Permanent", null, 1),
-                new UnitPermanentModifierViewModel(IconMoniker.ModifierExperience, "-10% experience to the next level", null, "Permanent", null, 1),
-                new UnitPermanentModifierViewModel(IconMoniker.ModifierLeadership, "+1 leadership", null, "Permanent", null, 1),
-                new UnitPermanentModifierViewModel(IconMoniker.ModifierMovement, "+2 movement", null, "Permanent", null, 1),
-                new UnitPermanentModifierViewModel(IconMoniker.ModifierVision, "+1 vision", null, "Permanent", null, 1),
-                new UnitPermanentModifierViewModel(IconMoniker.ModifierThiefSpy, "+10 thief protection", null, "Permanent", null, 1)
+                new UnitPermanentModifierViewModel(IconMoniker.ModifierHitpoint, null, "+20 hit points", null, "Permanent", null, 1),
+                new UnitPermanentModifierViewModel(IconMoniker.ModifierArmor, null, "+15 armor", null, "Permanent", null, 1),
+                new UnitPermanentModifierViewModel(IconMoniker.ModifierDamage, null, "+50% damage", null, "Permanent", null, 1),
+                new UnitPermanentModifierViewModel(IconMoniker.ModifierAccuracy, null, "-10 accuracy", null, "Permanent", null, 1),
+                new UnitPermanentModifierViewModel(IconMoniker.ModifierHeal, null, "+5 healing", null, "Permanent", null, 1),
+                new UnitPermanentModifierViewModel(IconMoniker.ModifierInitiative, null, "+10% initiative", null, "Permanent", null, 1),
+                new UnitPermanentModifierViewModel(IconMoniker.ModifierExperience, null, "+25% experience for killing this unit", null, "Permanent", null, 1),
+                new UnitPermanentModifierViewModel(IconMoniker.ModifierExperience, null, "-10% experience to the next level", null, "Permanent", null, 1),
+                new UnitPermanentModifierViewModel(IconMoniker.ModifierLeadership, null, "+1 leadership", null, "Permanent", null, 1),
+                new UnitPermanentModifierViewModel(IconMoniker.ModifierMovement, null, "+2 movement", null, "Permanent", null, 1),
+                new UnitPermanentModifierViewModel(IconMoniker.ModifierVision, null, "+1 vision", null, "Permanent", null, 1),
+                new UnitPermanentModifierViewModel(IconMoniker.ModifierThiefSpy, null, "+10 thief protection", null, "Permanent", null, 1)
             ])));
     }
 
@@ -6927,11 +6927,11 @@ public sealed class StackTabViewModelTests
 
         Assert.That(leaderDetails.PermanentModifiers, Is.EqualTo(new UnitPermanentModifierListViewModel(
             [
-                new UnitPermanentModifierViewModel(IconMoniker.ModifierArmor, "natural-armor-name", "natural-armor-description", "Permanent", "+20 armor", 1),
-                new UnitPermanentModifierViewModel(IconMoniker.ModifierHeal, "+15% regeneration", null, "From equipment", null, 1),
-                new UnitPermanentModifierViewModel(IconMoniker.ModifierHitpoint, "Drain life 25%", null, "From equipment", null, 1),
-                new UnitPermanentModifierViewModel(IconMoniker.ModifierDamage, "Attack source: Life", null, "From equipment", null, 1),
-                new UnitPermanentModifierViewModel(IconMoniker.ModifierDamage, "+20% damage", null, "From equipment", null, 1)
+                new UnitPermanentModifierViewModel(IconMoniker.ModifierArmor, new AssetIconKey.Modifier(naturalArmor.Id) { ModId = null }, "natural-armor-name", "natural-armor-description", "Permanent", "+20 armor", 1),
+                new UnitPermanentModifierViewModel(IconMoniker.ModifierHeal, new AssetIconKey.Modifier(sword.Id) { ModId = null }, "+15% regeneration", null, "From equipment", null, 1),
+                new UnitPermanentModifierViewModel(IconMoniker.ModifierHitpoint, new AssetIconKey.Modifier(sword.Id) { ModId = null }, "Drain life 25%", null, "From equipment", null, 1),
+                new UnitPermanentModifierViewModel(IconMoniker.ModifierDamage, new AssetIconKey.Modifier(orb.Id) { ModId = null }, "Attack source: Life", null, "From equipment", null, 1),
+                new UnitPermanentModifierViewModel(IconMoniker.ModifierDamage, null, "+20% damage", null, "From equipment", null, 1)
             ])));
     }
 }

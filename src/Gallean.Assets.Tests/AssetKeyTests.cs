@@ -431,6 +431,7 @@ public sealed class AssetKeyTests
             Assert.That(AssetSpriteKey.Categories, Is.EquivalentTo(GetDeclaredCategories(typeof(AssetSpriteKey))));
             Assert.That(AssetAnimationKey.Categories, Is.EquivalentTo(GetDeclaredCategories(typeof(AssetAnimationKey))));
             Assert.That(AssetSoundKey.Categories, Is.EquivalentTo(GetDeclaredCategories(typeof(AssetSoundKey))));
+            Assert.That(AssetIconKey.Categories, Is.EquivalentTo(GetDeclaredCategories(typeof(AssetIconKey))));
         }
     }
 
@@ -443,6 +444,20 @@ public sealed class AssetKeyTests
             Assert.That(AssetKey.Parse("battle-corpse/large/1", null), Is.EqualTo(new BattleCorpse(IsLarge: true, 1) { ModId = null }));
             Assert.That(AssetKey.Parse("menu-music", null), Is.EqualTo(new MenuMusic { ModId = null }));
             Assert.That(AssetKey.TryParse("menu-musik", null, out _), Is.False);
+        }
+    }
+
+    [Test]
+    public void ParseIconTest()
+    {
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(AssetIconKey.Parse("modifier-icon/g040um0317", null), Is.EqualTo(new AssetIconKey.Modifier(new UnitModifierDefinitionId("G040UM0317")) { ModId = null }));
+            Assert.That(AssetIconKey.Parse("modifier-icon/g040um0317#mns", null), Is.EqualTo(new AssetIconKey.Modifier(new UnitModifierDefinitionId("G040UM0317")) { ModId = new ModId("mns") }));
+            Assert.That(AssetKey.Parse("modifier-icon/g040um0317#nevendaar", null), Is.EqualTo(new AssetIconKey.Modifier(new UnitModifierDefinitionId("G040UM0317")) { ModId = new ModId("nevendaar") }));
+            Assert.That(AssetIconKey.TryParse("modifier-icon", null, out _), Is.False);
+            Assert.That(AssetIconKey.TryParse("modifier-icon/G040UM0317", null, out _), Is.False);
+            Assert.That(AssetIconKey.TryParse("spell-icon/g000ss0001", null, out _), Is.False);
         }
     }
 

@@ -9,6 +9,7 @@ internal sealed partial class LeaderUpgradeItemViewModel : ObservableObject
         LeaderUpgradeViewModel owner,
         UnitModifierDefinitionId modifierId,
         IconMoniker icon,
+        AssetIconKey iconKey,
         TextSpans name,
         TextSpans description,
         bool isRecommended,
@@ -16,6 +17,7 @@ internal sealed partial class LeaderUpgradeItemViewModel : ObservableObject
     {
         ModifierId = modifierId;
         Icon = icon;
+        IconKey = iconKey;
         Name = name;
         Description = description;
         IsRecommended = isRecommended;
@@ -25,6 +27,7 @@ internal sealed partial class LeaderUpgradeItemViewModel : ObservableObject
 
     public UnitModifierDefinitionId ModifierId { get; }
     public IconMoniker Icon { get; }
+    public AssetIconKey IconKey { get; }
     public TextSpans Name { get; }
     public TextSpans Description { get; }
     public bool IsRecommended { get; }

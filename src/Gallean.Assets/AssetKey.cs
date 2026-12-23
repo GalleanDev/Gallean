@@ -61,6 +61,12 @@ public closed record AssetKey : IFormattable, IParsable<AssetKey>
             return true;
         }
 
+        if (AssetIconKey.TryParse(s, provider, out AssetIconKey? iconKey))
+        {
+            result = iconKey;
+            return true;
+        }
+
         result = null;
         return false;
     }
@@ -132,6 +138,11 @@ public closed record AssetKey : IFormattable, IParsable<AssetKey>
     protected static string Token(LordDefinitionId lordId)
     {
         return lordId.Value.ToLowerInvariant();
+    }
+
+    protected static string Token(UnitModifierDefinitionId modifierId)
+    {
+        return modifierId.Value.ToLowerInvariant();
     }
 
     protected static string Token<TEnum>(TEnum value) where TEnum : struct, Enum

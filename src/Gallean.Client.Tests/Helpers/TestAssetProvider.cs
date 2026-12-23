@@ -13,17 +13,20 @@ internal sealed partial class TestAssetProvider : IAssetProvider, IDisposable
     private readonly AssetCache<Animation> animationCache;
     private readonly AssetCache<Sound> soundCache;
     private readonly Source<AssetSound> sounds;
+    private readonly Source<AssetIcon> icons;
 
     internal TestAssetProvider(
         Source<Sprite> sprites,
         Source<Animation> animations,
         Source<AssetSound> sounds,
+        Source<AssetIcon> icons,
         Action<AssetKey>? onRequest,
         CleanupList cleanup)
     {
         this.sprites = sprites;
         this.animations = animations;
         this.sounds = sounds;
+        this.icons = icons;
         this.onRequest = onRequest;
         this.cleanup = cleanup;
 
@@ -134,6 +137,13 @@ internal sealed partial class TestAssetProvider : IAssetProvider, IDisposable
         Request(key, OptionalAssets);
 
         return soundCache.Acquire(key);
+    }
+
+    public AssetIcon? GetOptionalIcon(AssetIconKey key)
+    {
+        Request(key, OptionalAssets);
+
+        return icons.Resolve(key);
     }
 
     public AssetStream? GetOptionalStream(AssetKey key)

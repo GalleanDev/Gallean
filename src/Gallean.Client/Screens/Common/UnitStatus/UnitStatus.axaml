@@ -54,7 +54,7 @@
     <DataTemplate x:Key="UnitPermanentModifierRowTemplate" x:DataType="local:UnitPermanentModifierViewModel">
       <Grid Classes="permanent-modifier-row" ColumnDefinitions="Auto,*" ToolTip.Tip="{Binding Effects}">
         <Panel Grid.Column="0" Classes="permanent-modifier-icon">
-          <local:IconVisual Moniker="{Binding Icon}" />
+          <local:IconVisual Moniker="{Binding Icon}" IconKey="{Binding IconKey}" />
           <Border Classes="status-counter"
                   IsVisible="{Binding Count, Converter={x:Static local:GreaterThanConverter.Instance}, ConverterParameter=1}">
             <TextBlock Text="{Binding CountText}" />

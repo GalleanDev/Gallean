@@ -396,7 +396,7 @@
                     </ItemsControl.ItemsPanel>
                     <ItemsControl.ItemTemplate>
                       <DataTemplate x:DataType="local:UnitPermanentModifierViewModel">
-                        <local:IconVisual Moniker="{Binding Icon}" />
+                        <local:IconVisual Moniker="{Binding Icon}" IconKey="{Binding IconKey}" />
                       </DataTemplate>
                     </ItemsControl.ItemTemplate>
                   </ItemsControl>

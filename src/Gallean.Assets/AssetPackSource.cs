@@ -8,6 +8,7 @@ public sealed class AssetPackSource<TPixels> : IAssetSource<TPixels>
     private readonly IAssetDecoder<TPixels> decoder;
     private readonly IReadOnlyList<AssetPack> packs;
     private readonly IReadOnlyDictionary<string, (AssetPack Pack, AssetManifestAnimation Animation)> animations;
+    private readonly IReadOnlyDictionary<string, AssetIcon> icons;
     private readonly IReadOnlyDictionary<string, (AssetPack Pack, AssetManifestSound Sound)> sounds;
     private readonly IReadOnlyDictionary<string, (AssetPack Pack, AssetManifestSprite Sprite)> sprites;
 
@@ -19,6 +20,7 @@ public sealed class AssetPackSource<TPixels> : IAssetSource<TPixels>
         Dictionary<string, (AssetPack, AssetManifestSprite)> spriteLookup = [];
         Dictionary<string, (AssetPack, AssetManifestAnimation)> animationLookup = [];
         Dictionary<string, (AssetPack, AssetManifestSound)> soundLookup = [];
+        Dictionary<string, AssetIcon> iconLookup = [];
 
         foreach (AssetPack pack in packs)
         {
@@ -35,6 +37,11 @@ public sealed class AssetPackSource<TPixels> : IAssetSource<TPixels>
             foreach (AssetManifestSound sound in pack.Manifest.Sounds)
             {
                 soundLookup[sound.Id] = (pack, sound);
+            }
+
+            foreach (AssetManifestIcon icon in pack.Manifest.Icons)
+            {
+                iconLookup[icon.Id] = icon.Icon;
             }
         }
 
@@ -54,6 +61,7 @@ public sealed class AssetPackSource<TPixels> : IAssetSource<TPixels>
         sprites = spriteLookup;
         animations = animationLookup;
         sounds = soundLookup;
+        icons = iconLookup;
     }
 
     public AssetSprite<TPixels>? TryGetSprite(AssetSpriteKey key)
@@ -230,6 +238,18 @@ public sealed class AssetPackSource<TPixels> : IAssetSource<TPixels>
         if (TryGetBaseSound(key, out (AssetPack Pack, AssetManifestSound Sound) found))
         {
             return found.Sound.Metadata;
+        }
+        else
+        {
+            return null;
+        }
+    }
+
+    public AssetIcon? TryGetIcon(AssetIconKey key)
+    {
+        if (TryGetEntry(icons, key, out AssetIcon? icon))
+        {
+            return icon;
         }
         else
         {

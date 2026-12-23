@@ -208,6 +208,13 @@ public sealed class AssetPackTests
         return new AssetSound(new AssetSoundMetadata(), AssetStream.FromBytes(data));
     }
 
+    private static string FormatIcon(AssetIcon icon)
+    {
+        IEnumerable<string> paths = icon.Paths.Select(path => $"{path.Color} {path.FillRule} {path.Data}");
+
+        return $"{icon.ViewBox} - [{string.Join(", ", paths)}]";
+    }
+
     [Test]
     public void RoundTripTest()
     {
@@ -1147,5 +1154,58 @@ public sealed class AssetPackTests
         Assert.That(ReadAll(Assert.NotNull(source.TryGetSound(music with { Language = Language.German })).Data), Is.EqualTo(new byte[] { 3, 3 }));
         Assert.That(ReadAll(Assert.NotNull(source.TryGetSound(attack)).Data), Is.EqualTo(new byte[] { 4, 4 }));
         Assert.That(source.TryGetSoundMetadata(attack), Is.EqualTo(new AssetSoundMetadata(AnimationFrame: 3, StartTime: TimeSpan.FromMilliseconds(20.0))));
+    }
+
+    [Test]
+    public void IconTest()
+    {
+        using Sandbox sb = Sandbox.Create();
+
+        AssetIconKey leadership = new AssetIconKey.Modifier(new UnitModifierDefinitionId("G000UM4006")) { ModId = null };
+        AssetIconKey vampirism = new AssetIconKey.Modifier(new UnitModifierDefinitionId("G040UM0237")) { ModId = null };
+
+        using (AssetPack.Writer writer = AssetPack.Writer.Create(sb.GetPath("test.galleanpack"), sparse: true, new DateTimeOffset(2026, 1, 2, 3, 4, 5, TimeSpan.Zero), "0.1.0+2d40300"))
+        {
+            writer.AddIcon("modifier-icon/g000um4006", new AssetIcon(24.0, [new AssetIconPath("M2 2H22V22Z", AssetIconFillRule.NonZero, "#c0a040")]));
+            writer.AddIcon("modifier-icon/g000um4006#mns", new AssetIcon(100.0, [new AssetIconPath("M5 5H95V95Z", AssetIconFillRule.NonZero, "#802020")]));
+            writer.AddIcon(
+                "modifier-icon/g040um0237#mns",
+                new AssetIcon(
+                    38.4,
+                    [
+                        new AssetIconPath("M0 0H8V8Z", AssetIconFillRule.EvenOdd, "#6a5a7a"),
+                        new AssetIconPath("M1 1h2v2z", AssetIconFillRule.NonZero, "#1e140e")
+                    ]));
+
+            writer.Complete();
+        }
+
+        using AssetPackSource<ReadOnlyMemory<byte>> source = new([AssetPack.Read(sb.GetPath("test.galleanpack"))], NullDecoder.Instance);
+
+        Assert.That(FormatIcon(Assert.NotNull(source.TryGetIcon(leadership))), Is.EqualTo("24 - [#c0a040 NonZero M2 2H22V22Z]"));
+        Assert.That(FormatIcon(Assert.NotNull(source.TryGetIcon(leadership with { ModId = new ModId("mns") }))), Is.EqualTo("100 - [#802020 NonZero M5 5H95V95Z]"));
+        Assert.That(FormatIcon(Assert.NotNull(source.TryGetIcon(leadership with { ModId = new ModId("nevendaar") }))), Is.EqualTo("24 - [#c0a040 NonZero M2 2H22V22Z]"));
+        Assert.That(source.TryGetIcon(vampirism), Is.Null);
+        Assert.That(FormatIcon(Assert.NotNull(source.TryGetIcon(vampirism with { ModId = new ModId("mns") }))), Is.EqualTo("38.4 - [#6a5a7a EvenOdd M0 0H8V8Z, #1e140e NonZero M1 1h2v2z]"));
+    }
+
+    [Test]
+    public void ManifestWithoutIconsTest()
+    {
+        using Sandbox sb = Sandbox.Create();
+
+        byte[] manifest = "{\"CreatedAt\":\"2026-01-02T03:04:05+00:00\",\"CreatedBy\":\"0.1.0+2d40300\",\"Sparse\":false,\"Sprites\":[],\"Animations\":[],\"Sounds\":[]}"u8.ToArray();
+        byte[] header = new byte[32];
+        "GALLEANPACK"u8.CopyTo(header);
+        BinaryPrimitives.WriteInt32LittleEndian(header.AsSpan(12), AssetPack.CurrentFormat);
+        BinaryPrimitives.WriteInt64LittleEndian(header.AsSpan(16), 32);
+        BinaryPrimitives.WriteInt64LittleEndian(header.AsSpan(24), manifest.Length);
+
+        string path = sb.GetPath("test.galleanpack");
+        File.WriteAllBytes(path, [.. header, .. manifest]);
+
+        using AssetPack pack = AssetPack.Read(path);
+
+        Assert.That(pack.Manifest.Icons, Is.Empty);
     }
 }

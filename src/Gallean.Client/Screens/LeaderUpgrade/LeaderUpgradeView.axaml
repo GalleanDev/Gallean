@@ -73,6 +73,7 @@
                   <Grid ColumnDefinitions="Auto,*">
                     <local:IconVisual Grid.Column="0"
                                       Moniker="{Binding Icon}"
+                                      IconKey="{Binding IconKey}"
                                       Width="24"
                                       Height="24"
                                       Margin="0,3,12,0"

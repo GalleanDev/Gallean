@@ -46,6 +46,8 @@ internal interface IAssetProvider : IAssetMetadataProvider
 
     AssetCache<Sound>.Lease? GetOptionalSound(AssetSoundKey key);
 
+    AssetIcon? GetOptionalIcon(AssetIconKey key);
+
     AssetStream? GetOptionalStream(AssetKey key);
 
     void SetMaxPixelScale(int maxPixelScale);

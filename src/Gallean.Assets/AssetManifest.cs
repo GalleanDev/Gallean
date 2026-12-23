@@ -6,4 +6,7 @@ public sealed record AssetManifest(
     bool Sparse,
     IReadOnlyList<AssetManifestSprite> Sprites,
     IReadOnlyList<AssetManifestAnimation> Animations,
-    IReadOnlyList<AssetManifestSound> Sounds);
+    IReadOnlyList<AssetManifestSound> Sounds)
+{
+    public IReadOnlyList<AssetManifestIcon> Icons { get; init; } = [];
+}

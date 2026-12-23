@@ -155,6 +155,11 @@ public sealed class GameAssetSource : IAssetSource<ReadOnlyMemory<byte>>, IGameA
         return TryGetSound(key)?.Metadata;
     }
 
+    public AssetIcon? TryGetIcon(AssetIconKey key)
+    {
+        return null;
+    }
+
     public AssetStream? TryGetStream(AssetKey key)
     {
         if (key is AssetSoundKey soundKey)

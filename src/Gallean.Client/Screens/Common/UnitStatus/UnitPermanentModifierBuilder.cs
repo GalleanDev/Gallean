@@ -112,6 +112,7 @@ internal static class UnitPermanentModifierBuilder
 
                 yield return new UnitPermanentModifierViewModel(
                     UnitModifierIconResolver.Resolve(definition, definitions),
+                    new AssetIconKey.Modifier(definition.Id) { ModId = definitions.ModId },
                     group.Key,
                     null,
                     FormatSources(group),
@@ -129,6 +130,7 @@ internal static class UnitPermanentModifierBuilder
             {
                 yield return new UnitPermanentModifierViewModel(
                     UnitModifierIconResolver.Resolve(ability),
+                    null,
                     LeaderAbilityFormatter.FormatName(ability, texts),
                     LeaderAbilityFormatter.FormatDescription(ability, texts),
                     Tr("Innate"),
@@ -147,6 +149,7 @@ internal static class UnitPermanentModifierBuilder
         {
             yield return new UnitPermanentModifierViewModel(
                 UnitModifierIconResolver.Resolve(ability),
+                null,
                 name,
                 description,
                 Tr("Innate"),
@@ -182,6 +185,7 @@ internal static class UnitPermanentModifierBuilder
 
                 yield return new UnitPermanentModifierViewModel(
                     UnitModifierIconResolver.Resolve(definition, definitions),
+                    new AssetIconKey.Modifier(definition.Id) { ModId = definitions.ModId },
                     group.Key.Name,
                     group.Key.Description,
                     FormatSource(UnitModifierSource.Unit),
@@ -208,6 +212,7 @@ internal static class UnitPermanentModifierBuilder
             {
                 yield return new UnitPermanentModifierViewModel(
                     UnitModifierIconResolver.Resolve(definition, definitions),
+                    new AssetIconKey.Modifier(definition.Id) { ModId = definitions.ModId },
                     FormatEffects(definition, definitions, texts),
                     null,
                     FormatSource(group.Key.Source),
@@ -238,6 +243,7 @@ internal static class UnitPermanentModifierBuilder
 
             yield return new UnitPermanentModifierViewModel(
                 UnitModifierIconResolver.Resolve(definition, definitions),
+                new AssetIconKey.Modifier(definition.Id) { ModId = definitions.ModId },
                 FormatEffects(definition, definitions, texts),
                 null,
                 FormatSource(last.Source),
@@ -264,6 +270,7 @@ internal static class UnitPermanentModifierBuilder
             {
                 yield return new UnitPermanentModifierViewModel(
                     UnitModifierIconResolver.Resolve(total, definitions),
+                    null,
                     FormatEffects(total, definitions, texts),
                     null,
                     FormatStatSources(stat, modifiers),

@@ -7,6 +7,8 @@ namespace Gallean.Client;
 
 internal sealed partial class IconVisual : Control
 {
+    private IconGeometry? icon;
+
     static IconVisual()
     {
         AffectsRender<IconVisual>(
@@ -19,6 +21,9 @@ internal sealed partial class IconVisual : Control
     [GeneratedStyledProperty]
     public partial IconMoniker Moniker { get; set; }
 
+    [GeneratedStyledProperty]
+    public partial AssetIconKey? IconKey { get; set; }
+
     [GeneratedStyledProperty(AddOwnerFrom = typeof(TextElement))]
     public partial IBrush? Foreground { get; set; }
 
@@ -28,13 +33,45 @@ internal sealed partial class IconVisual : Control
     [GeneratedStyledProperty]
     public partial double OutlineThickness { get; set; }
 
+    protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs e)
+    {
+        base.OnPropertyChanged(e);
+
+        if (e.Property == IconKeyProperty || e.Property == AssetScope.AssetsProperty)
+        {
+            RefreshIcon();
+        }
+    }
+
+    private void RefreshIcon()
+    {
+        IAssetProvider? assets = AssetScope.GetAssets(this);
+        AssetIcon? assetIcon = null;
+
+        if (IconKey is not null && assets is not null)
+        {
+            assetIcon = assets.GetOptionalIcon(IconKey);
+        }
+
+        if (assetIcon is not null)
+        {
+            icon = Icons.Create(assetIcon);
+        }
+        else
+        {
+            icon = null;
+        }
+
+        InvalidateVisual();
+    }
+
     public override void Render(DrawingContext context)
     {
-        IconGeometry icon = Icons.Get(Moniker);
-        double scale = Math.Min(Bounds.Width, Bounds.Height) / icon.ViewBox;
+        IconGeometry geometry = icon ?? Icons.Get(Moniker);
+        double scale = Math.Min(Bounds.Width, Bounds.Height) / geometry.ViewBox;
         if (scale > 0)
         {
-            double drawnSize = icon.ViewBox * scale;
+            double drawnSize = geometry.ViewBox * scale;
             double offsetX = (Bounds.Width - drawnSize) / 2.0;
             double offsetY = (Bounds.Height - drawnSize) / 2.0;
 
@@ -44,13 +81,13 @@ internal sealed partial class IconVisual : Control
                 {
                     Pen pen = new(Outline, OutlineThickness * 2 / scale, lineJoin: PenLineJoin.Round);
 
-                    foreach (IconLayer layer in icon.Layers)
+                    foreach (IconLayer layer in geometry.Layers)
                     {
                         context.DrawGeometry(null, pen, layer.Geometry);
                     }
                 }
 
-                foreach (IconLayer layer in icon.Layers)
+                foreach (IconLayer layer in geometry.Layers)
                 {
                     IBrush? brush = layer.Brush ?? Foreground;
 

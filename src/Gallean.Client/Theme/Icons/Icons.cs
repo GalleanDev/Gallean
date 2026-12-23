@@ -7,6 +7,24 @@ namespace Gallean.Client;
 
 internal static partial class Icons
 {
+    public static IconGeometry Create(AssetIcon icon)
+    {
+        List<IconLayer> layers = [];
+
+        foreach (AssetIconPath path in icon.Paths)
+        {
+            string fillRule = path.FillRule switch
+            {
+                AssetIconFillRule.NonZero => "F1",
+                AssetIconFillRule.EvenOdd => "F0"
+            };
+
+            layers.Add(new IconLayer(Geometry.Parse($"{fillRule} {path.Data}"), MakeSolidBrush(path.Color)));
+        }
+
+        return new IconGeometry(layers, icon.ViewBox, GetCenter(icon.ViewBox));
+    }
+
     public static IconGeometry Get(IconMoniker moniker)
     {
         return moniker switch

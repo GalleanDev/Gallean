@@ -11,6 +11,7 @@ public sealed partial class AssetPack
     {
         private readonly List<AssetManifestAnimation> animations = [];
         private readonly Dictionary<string, (long Offset, int Length)> deduplicated = [];
+        private readonly List<AssetManifestIcon> icons = [];
         private readonly List<AssetManifestSound> sounds = [];
         private readonly List<AssetManifestSprite> sprites = [];
 
@@ -119,6 +120,11 @@ public sealed partial class AssetPack
             sounds.Add(new AssetManifestSound(id, default, 0, 0) { BaseId = baseId });
         }
 
+        public void AddIcon(string id, AssetIcon icon)
+        {
+            icons.Add(new AssetManifestIcon(id, icon));
+        }
+
         private IReadOnlyList<AssetManifestSpriteLayer> WriteSpriteLayers(string id, EncodedFrame frame)
         {
             List<AssetManifestSpriteLayer> layers = [];
@@ -182,7 +188,7 @@ public sealed partial class AssetPack
 
         public void Complete()
         {
-            AssetManifest manifest = new(createdAt, createdBy, sparse, sprites, animations, sounds);
+            AssetManifest manifest = new(createdAt, createdBy, sparse, sprites, animations, sounds) { Icons = icons };
             byte[] manifestBytes = JsonSerializer.SerializeToUtf8Bytes(manifest, AssetPackJsonContext.Default.AssetManifest);
 
             if (manifestBytes.Length > MaxManifestLength)
