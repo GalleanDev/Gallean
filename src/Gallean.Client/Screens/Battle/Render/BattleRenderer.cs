@@ -1303,7 +1303,19 @@ internal sealed partial class BattleRenderer
             using SKShader fluidCover = MakeFluidCover(content, state, assets, sprite.Image, bounds, foot, hazes, loopTime);
             using SKShader cover = SKShader.CreateBlend(SKBlendMode.SrcOver, groundCover, fluidCover);
 
-            DrawUnitImage(canvas, content, default, sprite.Image, normal, sprite.ColorTable, bounds, opacity, highlight: null, TimeSpan.Zero, cover);
+            DrawUnitImage(
+                canvas,
+                content,
+                default,
+                sprite.Image,
+                normal,
+                sprite.ColorTable,
+                sprite.Metadata.Additive,
+                bounds,
+                opacity,
+                highlight: null,
+                TimeSpan.Zero,
+                cover);
         }
         else
         {
@@ -1440,7 +1452,19 @@ internal sealed partial class BattleRenderer
 
         if (normal is not null)
         {
-            DrawUnitImage(canvas, content, motion, sprite.Image, normal, sprite.ColorTable, bounds, frame.Opacity, frame.Highlight, idleTime, cover);
+            DrawUnitImage(
+                canvas,
+                content,
+                motion,
+                sprite.Image,
+                normal,
+                sprite.ColorTable,
+                sprite.Metadata.Additive,
+                bounds,
+                frame.Opacity,
+                frame.Highlight,
+                idleTime,
+                cover);
         }
         else
         {
@@ -1492,7 +1516,7 @@ internal sealed partial class BattleRenderer
 
         if (colorTable is not null)
         {
-            DrawColorTableImage(canvas, content, sprite.Image, colorTable, bounds, opacity);
+            DrawColorTableImage(canvas, content, sprite.Image, colorTable, sprite.Metadata.Additive, bounds, opacity);
         }
         else
         {
@@ -1516,13 +1540,14 @@ internal sealed partial class BattleRenderer
         BattleRenderContent content,
         SKImage image,
         SKImage colorTable,
+        bool additive,
         Rect bounds,
         double opacity)
     {
         if (bounds is { Width: > 0, Height: > 0 })
         {
             SKRect destination = bounds.ToSKRect();
-            using SKShader shader = MakeUnitBodyShader(content, image, colorTable, destination);
+            using SKShader shader = MakeUnitBodyShader(content, image, colorTable, additive, destination);
             using SKPaint paint = SkiaHelpers.MakeImagePaint();
 
             paint.Shader = shader;
@@ -1794,6 +1819,7 @@ internal sealed partial class BattleRenderer
         SKImage image,
         SKImage normal,
         SKImage? colorTable,
+        bool additive,
         Rect bounds,
         double opacity,
         Color? highlight,
@@ -1803,7 +1829,7 @@ internal sealed partial class BattleRenderer
         if (bounds is { Width: > 0, Height: > 0 })
         {
             SKRect destination = bounds.ToSKRect();
-            using SKShader imageShader = MakeUnitBodyShader(content, image, colorTable, destination);
+            using SKShader imageShader = MakeUnitBodyShader(content, image, colorTable, additive, destination);
             using SKShader normalShader = MakeUnitImageShader(normal, destination);
             using SKShader unit = BuildUnitShader(content, imageShader, normalShader, motion, highlight, highlightTime);
             using SKShader localCover = cover.WithLocalMatrix(SKMatrix.CreateTranslation(-(float)motion.X, -(float)motion.Y));
@@ -1845,7 +1871,12 @@ internal sealed partial class BattleRenderer
         return editor.Build();
     }
 
-    private static SKShader MakeUnitBodyShader(BattleRenderContent content, SKImage image, SKImage? colorTable, SKRect destination)
+    private static SKShader MakeUnitBodyShader(
+        BattleRenderContent content,
+        SKImage image,
+        SKImage? colorTable,
+        bool additive,
+        SKRect destination)
     {
         if (colorTable is not null)
         {
@@ -1856,6 +1887,7 @@ internal sealed partial class BattleRenderer
             editor.SetSource(source);
             editor.SetTable(table);
             editor.SetSize(colorTable.Height);
+            editor.SetAdditive(additive ? 1 : 0);
 
             return editor.Build();
         }

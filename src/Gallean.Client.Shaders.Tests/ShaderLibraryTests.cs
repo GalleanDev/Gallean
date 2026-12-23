@@ -349,6 +349,7 @@ public sealed class ShaderLibraryTests
             editor.SetSource(source);
             editor.SetTable(table);
             editor.SetSize(2.0f);
+            editor.SetAdditive(0.0f);
 
             using SKShader shader = editor.Build();
             using SKPaint paint = new() { Shader = shader, BlendMode = SKBlendMode.Src };
@@ -364,6 +365,53 @@ public sealed class ShaderLibraryTests
             160, 170, 180, 255,
             35, 40, 45, 128,
             115, 125, 135, 255
+        }));
+    }
+
+    [Test]
+    public void AdditiveColorTableTest()
+    {
+        ColorTableShaderProgram program = new();
+
+        byte[] corners =
+        [
+            0, 0, 0, 255, 40, 50, 60, 255, 70, 80, 90, 255, 100, 110, 120, 255,
+            130, 140, 150, 255, 160, 170, 180, 255, 190, 200, 210, 255, 220, 230, 240, 255
+        ];
+
+        byte[] pixels =
+        [
+            255, 0, 0, 0,
+            0, 255, 255, 0,
+            128, 128, 128, 0,
+            0, 0, 0, 0
+        ];
+
+        using SKImage tableImage = SKImage.FromPixelCopy(new SKImageInfo(4, 2, SKColorType.Rgba8888, SKAlphaType.Premul), corners);
+        using SKImage sourceImage = SKImage.FromPixelCopy(new SKImageInfo(4, 1, SKColorType.Rgba8888, SKAlphaType.Premul), pixels);
+        using SKShader table = tableImage.ToShader(SKShaderTileMode.Clamp, SKShaderTileMode.Clamp, new SKSamplingOptions(SKFilterMode.Linear));
+        using SKShader source = sourceImage.ToShader(SKShaderTileMode.Clamp, SKShaderTileMode.Clamp, new SKSamplingOptions(SKFilterMode.Nearest));
+        using SKSurface surface = SKSurface.Create(new SKImageInfo(4, 1, SKColorType.Rgba8888, SKAlphaType.Premul));
+        using ColorTableShaderProgram.Editor editor = program.Edit();
+
+        editor.SetSource(source);
+        editor.SetTable(table);
+        editor.SetSize(2.0f);
+        editor.SetAdditive(1.0f);
+
+        using SKShader shader = editor.Build();
+        using SKPaint paint = new() { Shader = shader, BlendMode = SKBlendMode.Src };
+
+        surface.Canvas.DrawRect(SKRect.Create(0, 0, 4, 1), paint);
+
+        using SKPixmap pixmap = surface.PeekPixels();
+
+        Assert.That(pixmap.GetPixelSpan().ToArray(), Is.EqualTo(new byte[]
+        {
+            70, 80, 90, 0,
+            160, 170, 180, 0,
+            114, 123, 132, 0,
+            0, 0, 0, 0
         }));
     }
 }
