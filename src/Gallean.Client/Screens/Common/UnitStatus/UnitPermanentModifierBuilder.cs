@@ -189,7 +189,7 @@ internal static class UnitPermanentModifierBuilder
                     group.Key.Name,
                     group.Key.Description,
                     FormatSource(UnitModifierSource.Unit),
-                    effects != group.Key.Name ? effects : null,
+                    effects.Length > 0 && effects != group.Key.Name ? effects : null,
                     group.Count());
             }
         }
