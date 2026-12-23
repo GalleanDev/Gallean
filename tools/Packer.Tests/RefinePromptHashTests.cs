@@ -44,6 +44,20 @@ public sealed class RefinePromptHashTests
     public void AttackEffectTest()
     {
         AssetAnimationKey key = new AssetAnimationKey.BattleEffect.Attack(new UnitDefinitionId("g000uu0161"), AssetAnimationKey.BattleEffect.AttackType.Touch, AssetAnimationKey.BattleLayer.Body, AssetAnimationKey.BattleEffect.AttackSide.Both, 0) { ModId = null };
+    }
+
+    [Test]
+    public void PotionEffectTest()
+    {
+        AssetAnimationKey key = new AssetAnimationKey.BattleEffect.Item(AssetAnimationKey.BattleEffect.ItemType.Potion) { ModId = null };
+
+        Assert.That(RefinePromptHash.Get(key).ToString(), Is.EqualTo("f99f031c225e96ebd416fb0f"));
+    }
+
+    [Test]
+    public void OrbEffectTest()
+    {
+        AssetAnimationKey key = new AssetAnimationKey.BattleEffect.Item(AssetAnimationKey.BattleEffect.ItemType.Orb) { ModId = null };
 
         Assert.That(RefinePromptHash.Get(key).ToString(), Is.EqualTo("e3b0c44298fc1c149afbf4c8"));
     }

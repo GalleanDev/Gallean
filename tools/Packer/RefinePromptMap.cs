@@ -10,6 +10,11 @@ internal static class RefinePromptMap
         new(new UnitDefinitionId("g000uu0150"), AssetAnimationKey.BattleEffect.AttackType.Touch, AssetAnimationKey.BattleLayer.Body, AssetAnimationKey.BattleEffect.AttackSide.Both, 0) { ModId = null }
     ];
 
+    private static readonly FrozenSet<AssetAnimationKey.BattleEffect.Item> BattleEffectItems =
+    [
+        new(AssetAnimationKey.BattleEffect.ItemType.Potion) { ModId = null }
+    ];
+
     private static readonly FrozenSet<AssetAnimationKey.BattleUnitAura> BattleUnitAuras =
     [
         new(new UnitDefinitionId("g000uu8004"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker) { ModId = null },
@@ -40,6 +45,7 @@ internal static class RefinePromptMap
             AssetAnimationKey.BattleEffect.Blister => null,
             AssetAnimationKey.BattleEffect.Death => null,
             AssetAnimationKey.BattleEffect.Heal => null,
+            AssetAnimationKey.BattleEffect.Item item when BattleEffectItems.Contains(item) => new RefinePrompt(new RefinePromptId(item.CanonicalId), []),
             AssetAnimationKey.BattleEffect.Item => null,
             AssetAnimationKey.BattleEffect.LevelUp => null,
             AssetAnimationKey.BattleEffect.Status => null,
