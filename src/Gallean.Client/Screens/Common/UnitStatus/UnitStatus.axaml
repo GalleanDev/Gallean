@@ -52,15 +52,7 @@
     </DataTemplate>
 
     <DataTemplate x:Key="UnitPermanentModifierRowTemplate" x:DataType="local:UnitPermanentModifierViewModel">
-      <Grid Classes="permanent-modifier-row" ColumnDefinitions="Auto,*">
-        <ToolTip.Tip>
-          <StackPanel Classes="status-tooltip">
-            <TextBlock Text="{Binding Effects}"
-                       Foreground="{StaticResource ParchmentEffectBrush}"
-                       IsVisible="{Binding Effects, Converter={x:Static ObjectConverters.IsNotNull}}" />
-            <TextBlock Text="{Binding Source}" FontStyle="Italic" Foreground="{StaticResource ParchmentMutedInkBrush}" />
-          </StackPanel>
-        </ToolTip.Tip>
+      <Grid Classes="permanent-modifier-row" ColumnDefinitions="Auto,*" ToolTip.Tip="{Binding Effects}">
         <Panel Grid.Column="0" Classes="permanent-modifier-icon">
           <local:IconBadge Icon="{Binding Icon}" Color="{Binding Color}" />
           <Border Classes="status-counter"
