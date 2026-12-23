@@ -12,7 +12,8 @@ internal static class RefinePromptMap
 
     private static readonly FrozenSet<AssetAnimationKey.BattleUnitAura> BattleUnitAuras =
     [
-        new(new UnitDefinitionId("g000uu8004"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker) { ModId = null }
+        new(new UnitDefinitionId("g000uu8004"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker) { ModId = null },
+        new(new UnitDefinitionId("g000uu8104"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker) { ModId = null }
     ];
 
     private static readonly FrozenSet<AssetAnimationKey.CapitalBuilding> CapitalBuildings =
