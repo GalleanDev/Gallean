@@ -25,11 +25,11 @@ internal sealed partial class ModSelectPromptViewModel : AbstractScreenViewModel
 
     private static IReadOnlyList<ModSelectItemViewModel> BuildItems(IReadOnlyList<ModInfo> mods)
     {
-        List<ModSelectItemViewModel> items = [new(ModId: null, Tr("Original game"), Version: null)];
+        List<ModSelectItemViewModel> items = [new(ModId: null, Tr("Original game"), Version: null, Enum.GetValues<Language>())];
 
         foreach (ModInfo mod in mods)
         {
-            items.Add(new ModSelectItemViewModel(mod.Id, mod.Name, mod.Version));
+            items.Add(new ModSelectItemViewModel(mod.Id, mod.Name, mod.Version, mod.Languages));
         }
 
         return items;

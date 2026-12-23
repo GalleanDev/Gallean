@@ -144,7 +144,7 @@ public sealed class GameLoaderTests
         ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"));
 
         GameLoader gameLoader = new(new RandomProvider(0), GameDataCommon.Path, mod: null);
-        GameLoader modGameLoader = new(new RandomProvider(0), sb.GetPath("Data.galleandata"), new ModInfo(new ModId("nevendaar"), "Nevendaar", "1.2"));
+        GameLoader modGameLoader = new(new RandomProvider(0), sb.GetPath("Data.galleandata"), new ModInfo(new ModId("nevendaar"), "Nevendaar", "1.2", [Language.Polish]));
 
         (IReadOnlyList<GameCampaign> campaigns, _, _, _) = gameLoader.LoadCampaigns(Language.English);
         (IReadOnlyList<GameCampaign> modCampaigns, _, _, _) = modGameLoader.LoadCampaigns(Language.English);
@@ -152,7 +152,7 @@ public sealed class GameLoaderTests
         (GameSession modSession, _) = modGameLoader.LoadScenario("S095SC0000", customScenario: null, worldState: null, Language.English);
 
         Assert.That(gameLoader.Mod, Is.Null);
-        Assert.That(modGameLoader.Mod, Is.EqualTo(new ModInfo(new ModId("nevendaar"), "Nevendaar", "1.2")));
+        Assert.That(modGameLoader.Mod, Is.EqualTo(new ModInfo(new ModId("nevendaar"), "Nevendaar", "1.2", [Language.Polish])));
         Assert.That(FindScenario(campaigns, "S095SC0000").ModId, Is.Null);
         Assert.That(FindScenario(modCampaigns, "S095SC0000").ModId, Is.EqualTo(new ModId("nevendaar")));
         Assert.That(modSession.World.State, Is.EqualTo(session.World.State));

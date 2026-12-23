@@ -33,5 +33,18 @@ public static class LanguageExtensions
 
             return Language.English;
         }
+
+        public static Language FromCode(string code)
+        {
+            foreach (Language language in Enum.GetValues<Language>())
+            {
+                if (language.Code == code)
+                {
+                    return language;
+                }
+            }
+
+            throw new KeyNotFoundException($"Language '{code}' was not found.");
+        }
     }
 }

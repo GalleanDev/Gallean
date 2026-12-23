@@ -20,8 +20,8 @@ public sealed class ModSelectPromptViewModelTests
         ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"));
 
         GameLoader gameLoader = new(new RandomProvider(0), GameDataCommon.Path, mod: null);
-        GameLoader allianceGameLoader = new(new RandomProvider(0), sb.GetPath("Data.galleandata"), new ModInfo(new ModId("alliance"), "Alliance", "0.9"));
-        GameLoader nevendaarGameLoader = new(new RandomProvider(0), sb.GetPath("Data.galleandata"), new ModInfo(new ModId("nevendaar"), "Nevendaar", "1.2"));
+        GameLoader allianceGameLoader = new(new RandomProvider(0), sb.GetPath("Data.galleandata"), new ModInfo(new ModId("alliance"), "Alliance", "0.9", [Language.English, Language.Polish]));
+        GameLoader nevendaarGameLoader = new(new RandomProvider(0), sb.GetPath("Data.galleandata"), new ModInfo(new ModId("nevendaar"), "Nevendaar", "1.2", [Language.Polish]));
         using GameViewModel gameViewModel = new TestGameViewModelBuilder()
             .WithGameLoaders([gameLoader, allianceGameLoader, nevendaarGameLoader])
             .WithCustomScenarioStore(new CustomScenarioStore(sb.GetPath("scenarios")))
@@ -38,11 +38,11 @@ public sealed class ModSelectPromptViewModelTests
         ModSelectPromptViewModel prompt = Assert.IsOfType<ModSelectPromptViewModel>(gameViewModel.TopScreen);
 
         Assert.That(prompt.Items, Is.EqualTo([
-            new ModSelectItemViewModel(ModId: null, "Original game", Version: null),
-            new ModSelectItemViewModel(new ModId("alliance"), "Alliance", "0.9"),
-            new ModSelectItemViewModel(new ModId("nevendaar"), "Nevendaar", "1.2")
+            new ModSelectItemViewModel(ModId: null, "Original game", Version: null, [Language.English, Language.Czech, Language.French, Language.German, Language.Italian, Language.Polish, Language.Russian, Language.Spanish]),
+            new ModSelectItemViewModel(new ModId("alliance"), "Alliance", "0.9", [Language.English, Language.Polish]),
+            new ModSelectItemViewModel(new ModId("nevendaar"), "Nevendaar", "1.2", [Language.Polish])
         ]));
-        Assert.That(prompt.SelectedItem, Is.EqualTo(new ModSelectItemViewModel(ModId: null, "Original game", Version: null)));
+        Assert.That(prompt.SelectedItem, Is.EqualTo(new ModSelectItemViewModel(ModId: null, "Original game", Version: null, [Language.English, Language.Czech, Language.French, Language.German, Language.Italian, Language.Polish, Language.Russian, Language.Spanish])));
 
         prompt.SelectedItem = prompt.Items[2];
         await prompt.SelectCommand.ExecuteAsync(null);
@@ -50,7 +50,7 @@ public sealed class ModSelectPromptViewModelTests
         CampaignSelectScreenViewModel modScreen = Assert.IsOfType<CampaignSelectScreenViewModel>(gameViewModel.TopScreen);
         CampaignSelectItemViewModel campaign = Assert.NotNull(modScreen.SelectedCampaign);
 
-        Assert.That(modScreen.Mod, Is.EqualTo(new ModInfo(new ModId("nevendaar"), "Nevendaar", "1.2")));
+        Assert.That(modScreen.Mod, Is.EqualTo(new ModInfo(new ModId("nevendaar"), "Nevendaar", "1.2", [Language.Polish])));
         Assert.That(campaign.Campaign.Scenarios[0].ModId, Is.EqualTo(new ModId("nevendaar")));
         Assert.That(gameViewModel.Screens, Is.EqualTo([modScreen]));
         Assert.That(screen.IsOpen, Is.False);
@@ -59,7 +59,7 @@ public sealed class ModSelectPromptViewModelTests
 
         ModSelectPromptViewModel modPrompt = Assert.IsOfType<ModSelectPromptViewModel>(gameViewModel.TopScreen);
 
-        Assert.That(modPrompt.SelectedItem, Is.EqualTo(new ModSelectItemViewModel(new ModId("nevendaar"), "Nevendaar", "1.2")));
+        Assert.That(modPrompt.SelectedItem, Is.EqualTo(new ModSelectItemViewModel(new ModId("nevendaar"), "Nevendaar", "1.2", [Language.Polish])));
 
         modPrompt.SelectedItem = modPrompt.Items[0];
         await modPrompt.SelectCommand.ExecuteAsync(null);
@@ -81,7 +81,7 @@ public sealed class ModSelectPromptViewModelTests
         ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"));
 
         GameLoader gameLoader = new(new RandomProvider(0), GameDataCommon.Path, mod: null);
-        GameLoader modGameLoader = new(new RandomProvider(0), sb.GetPath("Data.galleandata"), new ModInfo(new ModId("nevendaar"), "Nevendaar", "1.2"));
+        GameLoader modGameLoader = new(new RandomProvider(0), sb.GetPath("Data.galleandata"), new ModInfo(new ModId("nevendaar"), "Nevendaar", "1.2", [Language.Polish]));
         using GameViewModel gameViewModel = new TestGameViewModelBuilder()
             .WithGameLoaders([gameLoader, modGameLoader])
             .WithCustomScenarioStore(new CustomScenarioStore(sb.GetPath("scenarios")))
@@ -110,7 +110,7 @@ public sealed class ModSelectPromptViewModelTests
         ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"));
 
         GameLoader gameLoader = new(new RandomProvider(0), GameDataCommon.Path, mod: null);
-        GameLoader modGameLoader = new(new RandomProvider(0), sb.GetPath("Data.galleandata"), new ModInfo(new ModId("nevendaar"), "Nevendaar", "1.2"));
+        GameLoader modGameLoader = new(new RandomProvider(0), sb.GetPath("Data.galleandata"), new ModInfo(new ModId("nevendaar"), "Nevendaar", "1.2", [Language.Polish]));
         using GameViewModel gameViewModel = new TestGameViewModelBuilder()
             .WithGameLoaders([gameLoader, modGameLoader])
             .WithCustomScenarioStore(new CustomScenarioStore(sb.GetPath("scenarios")))

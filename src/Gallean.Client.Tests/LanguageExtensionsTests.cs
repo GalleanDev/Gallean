@@ -15,4 +15,14 @@ public sealed class LanguageExtensionsTests
         Assert.That(Language.FromCulture(new CultureInfo("ja-JP")), Is.EqualTo(Language.English));
         Assert.That(Language.FromCulture(CultureInfo.InvariantCulture), Is.EqualTo(Language.English));
     }
+
+    [Test]
+    public void FromCodeTest()
+    {
+        Assert.That(Language.FromCode("en"), Is.EqualTo(Language.English));
+        Assert.That(Language.FromCode("pl"), Is.EqualTo(Language.Polish));
+        Assert.That(
+            () => Language.FromCode("ja"),
+            Throws.TypeOf<KeyNotFoundException>().With.Message.EqualTo("Language 'ja' was not found."));
+    }
 }

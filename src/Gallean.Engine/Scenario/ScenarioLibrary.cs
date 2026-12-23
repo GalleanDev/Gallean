@@ -19,8 +19,9 @@ public sealed class ScenarioLibrary(IRandomProvider random, string gameDataPath,
         foreach (Db.ModId modId in ModLoader.LoadModIds(gameDataPath))
         {
             Db.ModManifest manifest = ModLoader.LoadManifest(gameDataPath, modId);
+            List<Language> languages = [.. manifest.Languages.Select(Language.FromCode)];
 
-            mods.Add(new ModInfo(new ModId(modId.Value), manifest.Name, manifest.Version));
+            mods.Add(new ModInfo(new ModId(modId.Value), manifest.Name, manifest.Version, languages));
         }
 
         return mods;

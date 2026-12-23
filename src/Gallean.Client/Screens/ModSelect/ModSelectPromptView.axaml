@@ -1,5 +1,6 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:contracts="clr-namespace:Gallean.Engine.Contracts;assembly=Gallean.Engine.Contracts"
              xmlns:local="clr-namespace:Gallean.Client"
              x:Class="Gallean.Client.ModSelectPromptView"
              x:DataType="local:ModSelectPromptViewModel">
@@ -27,19 +28,43 @@
 
       <ListBox Classes="select-list"
                MinHeight="160"
+               Grid.IsSharedSizeScope="True"
                ItemsSource="{Binding Items}"
                SelectedItem="{Binding SelectedItem}"
                DoubleTapped="OnItemDoubleTapped">
         <ListBox.ItemTemplate>
           <DataTemplate x:DataType="local:ModSelectItemViewModel">
             <Border Classes="row">
-              <Grid ColumnDefinitions="*,Auto">
+              <Grid>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="Auto" />
+                  <ColumnDefinition Width="Auto" SharedSizeGroup="Version" />
+                </Grid.ColumnDefinitions>
                 <TextBlock Grid.Column="0"
                            Text="{Binding Name}"
                            Classes="body row-title"
                            TextTrimming="CharacterEllipsis"
                            VerticalAlignment="Center" />
-                <TextBlock Grid.Column="1"
+                <ItemsControl Grid.Column="1"
+                              ItemsSource="{Binding Languages}"
+                              Margin="16,0,0,0"
+                              VerticalAlignment="Center">
+                  <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                      <StackPanel Orientation="Horizontal" Spacing="4" />
+                    </ItemsPanelTemplate>
+                  </ItemsControl.ItemsPanel>
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="contracts:Language">
+                      <local:IconVisual Moniker="{Binding Converter={x:Static local:LanguageIconConverter.Instance}}"
+                                        Width="18"
+                                        Height="18"
+                                        ToolTip.Tip="{Binding Converter={x:Static local:LanguageConverter.Instance}}" />
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <TextBlock Grid.Column="2"
                            Text="{Binding Version}"
                            Classes="row-author"
                            FontSize="{StaticResource FontSizeMd}"
