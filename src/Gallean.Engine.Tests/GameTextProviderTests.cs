@@ -62,6 +62,20 @@ public sealed class GameTextProviderTests
     }
 
     [Test]
+    public void TryGetGlobalTextTest()
+    {
+        ScenarioDatabase scenarioDb = LoadScenarioDatabase();
+        GameTextProvider provider = GameTextProvider.CreateScenario(LoadGlobalDatabase(), scenarioDb, LanguageDatabase.Empty);
+
+        Assert.That(provider.TryGetGlobalText(new GlobalTextId("X100TA0075")), Is.EqualTo(new GlobalText(
+            new GlobalTextId("X100TA0075"),
+            [new GameTextRun("Tome", GameTextFont.Normal, new GameTextColor(0, 0, 0))],
+            false,
+            null)));
+        Assert.That(provider.TryGetGlobalText(new GlobalTextId("X100TA1000")), Is.Null);
+    }
+
+    [Test]
     public void EmptyTextTest()
     {
         ScenarioDatabase scenarioDb = LoadScenarioDatabase();

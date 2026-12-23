@@ -12,6 +12,11 @@ internal sealed class TestGameTextProvider : IGameTextProvider, IStaticInstance<
         return new GlobalText(id, GameTextMarkupDecoder.Decode(id.Value), IsVerified: true, Context: null);
     }
 
+    public GlobalText? TryGetGlobalText(GlobalTextId id)
+    {
+        return null;
+    }
+
     public string GetScenarioText(ScenarioTextId id)
     {
         return id.Value;

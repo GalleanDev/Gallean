@@ -54,6 +54,11 @@ public sealed class GameTextProvider : IGameTextProvider
         return text;
     }
 
+    public GlobalText? TryGetGlobalText(GlobalTextId id)
+    {
+        return globalTexts.GetValueOrDefault(id);
+    }
+
     public string GetScenarioText(ScenarioTextId id)
     {
         if (!scenarioTexts.TryGetValue(id, out string? text))

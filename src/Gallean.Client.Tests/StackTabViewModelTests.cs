@@ -1,7 +1,10 @@
 using System.Collections.Specialized;
+using System.IO.Compression;
 using Gallean.Common;
+using Gallean.Configuration;
 using Gallean.Engine;
 using Gallean.Engine.Tests;
+using Gallean.Entities.GameData;
 using Gallean.Tests.Common;
 
 namespace Gallean.Client.Tests;
@@ -6933,5 +6936,135 @@ public sealed class StackTabViewModelTests
                 new UnitPermanentModifierViewModel(IconMoniker.ModifierDamage, new AssetIconKey.Modifier(orb.Id) { ModId = null }, "Attack source: Life", null, "From equipment", null, 1),
                 new UnitPermanentModifierViewModel(IconMoniker.ModifierDamage, null, "+20% damage", null, "From equipment", null, 1)
             ])));
+    }
+
+    [Test]
+    public void ModEquipmentNamesTest()
+    {
+        using Sandbox sb = Sandbox.Create();
+
+        ZipFile.ExtractToDirectory(GameDataCommon.Path, sb.GetPath("Data"));
+        sb.CreateDirectory("Data/Mods/nevendaar/Globals");
+        sb.CreateDirectory("Data/Mods/nevendaar/Interf");
+        sb.CreateDirectory("Data/Mods/nevendaar/Languages/ru/Globals");
+        File.Copy(sb.GetPath("Data/Globals/Tglobal.json"), sb.GetPath("Data/Mods/nevendaar/Globals/Tglobal.json"));
+        sb.WriteTextFile("Data/Mods/nevendaar/Interf/TApp.json", """
+            {
+              "formatVersion": 1,
+              "rows": [
+                { "TXT_ID": "X100TA1000", "TEXT": "Relic", "VERIFIED": false, "CONTEXT": null },
+                { "TXT_ID": "X100TA1001", "TEXT": "Relics", "VERIFIED": false, "CONTEXT": null }
+              ]
+            }
+            """);
+        sb.WriteTextFile("Data/Mods/nevendaar/Languages/ru/Globals/Tglobal.json", """
+            {
+              "formatVersion": 1,
+              "rows": [
+                { "TXT_ID": "X100TA1000", "TEXT": "Реликвия", "VERIFIED": false, "CONTEXT": null },
+                { "TXT_ID": "X100TA1001", "TEXT": "Реликвии", "VERIFIED": false, "CONTEXT": null },
+                { "TXT_ID": "X100TA1002", "TEXT": "Оружие I", "VERIFIED": false, "CONTEXT": null },
+                { "TXT_ID": "X100TA1003", "TEXT": "Оружие II", "VERIFIED": false, "CONTEXT": null },
+                { "TXT_ID": "X100TA1004", "TEXT": "Стяг", "VERIFIED": false, "CONTEXT": null },
+                { "TXT_ID": "X100TA1005", "TEXT": "Доспех I", "VERIFIED": false, "CONTEXT": null },
+                { "TXT_ID": "X100TA1006", "TEXT": "Доспех II", "VERIFIED": false, "CONTEXT": null },
+                { "TXT_ID": "X100TA1007", "TEXT": "Обувь", "VERIFIED": false, "CONTEXT": null },
+                { "TXT_ID": "X100TA1008", "TEXT": "Все вещи", "VERIFIED": false, "CONTEXT": null },
+                { "TXT_ID": "X100TA1009", "TEXT": "Доспехи", "VERIFIED": false, "CONTEXT": null },
+                { "TXT_ID": "X100TA1010", "TEXT": "Стяги", "VERIFIED": false, "CONTEXT": null },
+                { "TXT_ID": "X100TA1011", "TEXT": "Вся обувь", "VERIFIED": false, "CONTEXT": null },
+                { "TXT_ID": "X100TA1012", "TEXT": "Зелья", "VERIFIED": false, "CONTEXT": null },
+                { "TXT_ID": "X100TA1013", "TEXT": "Всё оружие", "VERIFIED": false, "CONTEXT": null },
+                { "TXT_ID": "X100TA1014", "TEXT": "Свитки", "VERIFIED": false, "CONTEXT": null },
+                { "TXT_ID": "X100TA1015", "TEXT": "Сокровища", "VERIFIED": false, "CONTEXT": null },
+                { "TXT_ID": "X100TA1016", "TEXT": "Прочее", "VERIFIED": false, "CONTEXT": null }
+              ]
+            }
+            """);
+        ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"), CompressionLevel.NoCompression, includeBaseDirectory: false);
+
+        GameLoader gameLoader = new(new RandomProvider(0), GameDataCommon.Path, mod: null);
+        GameLoader modGameLoader = new(new RandomProvider(0), sb.GetPath("Data.galleandata"), new ModInfo(new ModId("nevendaar"), "Nevendaar", "1.2", [Language.English, Language.Russian]));
+
+        (GameSession session, IGameTextProvider originalTexts) = gameLoader.LoadScenario(GameLoader.TutorialScenarioId, customScenario: null, worldState: null, Language.English);
+        IGameTextProvider englishTexts = modGameLoader.LoadTexts(GameLoader.TutorialScenarioId, customScenario: null, Language.English);
+        IGameTextProvider russianTexts = modGameLoader.LoadTexts(GameLoader.TutorialScenarioId, customScenario: null, Language.Russian);
+
+        session.World.DispatchCommand(new WorldStartGameCommand());
+
+        GameModel gameModel = new(session, originalTexts, NullLog.Instance, SynchronousTaskScheduler.Instance);
+        GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
+        ManagementScreenViewModel management = new(gameModel, gameViewModel, ManagementScreenType.Stack, null, ScreenMusic.Keep, null, owner => new StackTabViewModel(gameModel, gameViewModel, owner, new WorldStackId("S253KC0000")));
+        StackTabViewModel screen = Assert.IsOfType<StackTabViewModel>(management.Tab);
+
+        Assert.That(screen.Equipment.Slots.Select(slot => slot.Label), Is.EqualTo([
+            "Banner",
+            "Tome",
+            "Battle item I",
+            "Battle item II",
+            "Artifact I",
+            "Artifact II",
+            "Boots"
+        ]));
+        Assert.That(screen.InventoryTransfer.Inventory.AllFilters.Select(filter => filter.Name), Is.EqualTo([
+            "All items",
+            "Artifacts",
+            "Tomes",
+            "Banners",
+            "Boots",
+            "Potions",
+            "Orbs & talismans",
+            "Scrolls & staffs",
+            "Valuables",
+            "Special items"
+        ]));
+
+        gameModel.Texts = englishTexts;
+
+        Assert.That(screen.Equipment.Slots.Select(slot => slot.Label), Is.EqualTo([
+            "Banner",
+            "Relic",
+            "Battle item I",
+            "Battle item II",
+            "Artifact I",
+            "Artifact II",
+            "Boots"
+        ]));
+        Assert.That(screen.InventoryTransfer.Inventory.AllFilters.Select(filter => filter.Name), Is.EqualTo([
+            "All items",
+            "Artifacts",
+            "Relics",
+            "Banners",
+            "Boots",
+            "Potions",
+            "Orbs & talismans",
+            "Scrolls & staffs",
+            "Valuables",
+            "Special items"
+        ]));
+
+        gameModel.Texts = russianTexts;
+
+        Assert.That(screen.Equipment.Slots.Select(slot => slot.Label), Is.EqualTo([
+            "Стяг",
+            "Реликвия",
+            "Оружие I",
+            "Оружие II",
+            "Доспех I",
+            "Доспех II",
+            "Обувь"
+        ]));
+        Assert.That(screen.InventoryTransfer.Inventory.AllFilters.Select(filter => filter.Name), Is.EqualTo([
+            "Все вещи",
+            "Доспехи",
+            "Реликвии",
+            "Стяги",
+            "Вся обувь",
+            "Зелья",
+            "Всё оружие",
+            "Свитки",
+            "Сокровища",
+            "Прочее"
+        ]));
     }
 }

@@ -11,16 +11,16 @@ internal sealed partial class InventoryViewModel(GameModel gameModel, IInventory
 {
     private readonly ImmutableArray<InventoryFilterViewModel> allFilters =
     [
-        new(InventoryFilterType.All),
-        new(InventoryFilterType.Artifact),
-        new(InventoryFilterType.Tome),
-        new(InventoryFilterType.Banner),
-        new(InventoryFilterType.Boots),
-        new(InventoryFilterType.Potion),
-        new(InventoryFilterType.BattleItem),
-        new(InventoryFilterType.SpellItem),
-        new(InventoryFilterType.Valuable),
-        new(InventoryFilterType.Special)
+        new(gameModel, InventoryFilterType.All),
+        new(gameModel, InventoryFilterType.Artifact),
+        new(gameModel, InventoryFilterType.Tome),
+        new(gameModel, InventoryFilterType.Banner),
+        new(gameModel, InventoryFilterType.Boots),
+        new(gameModel, InventoryFilterType.Potion),
+        new(gameModel, InventoryFilterType.BattleItem),
+        new(gameModel, InventoryFilterType.SpellItem),
+        new(gameModel, InventoryFilterType.Valuable),
+        new(gameModel, InventoryFilterType.Special)
     ];
 
     private ImmutableArray<ItemGroup> slots = [];

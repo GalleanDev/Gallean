@@ -24,7 +24,7 @@ internal sealed class LeaderEquipmentViewModel(GameModel gameModel)
 
         foreach (LeaderEquipmentSlot slot in SlotLayout)
         {
-            newItems.Add(BuildSlot(stack, slot, LeaderEquipmentSlotFormatter.FormatName(slot), resources, highlight));
+            newItems.Add(BuildSlot(stack, slot, LeaderEquipmentSlotFormatter.FormatName(slot, gameModel.Texts), resources, highlight));
         }
 
         int index = 0;

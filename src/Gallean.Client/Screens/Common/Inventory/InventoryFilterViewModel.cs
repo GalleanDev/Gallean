@@ -2,7 +2,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 
 namespace Gallean.Client;
 
-internal sealed partial class InventoryFilterViewModel(InventoryFilterType type) : ObservableObject
+internal sealed partial class InventoryFilterViewModel(GameModel gameModel, InventoryFilterType type) : ObservableObject
 {
     public InventoryFilterType Type => type;
 
@@ -20,7 +20,7 @@ internal sealed partial class InventoryFilterViewModel(InventoryFilterType type)
         InventoryFilterType.Special => IconMoniker.Quest
     };
 
-    public string Name => InventoryFilterFormatter.FormatName(type);
+    public string Name => InventoryFilterFormatter.FormatName(type, gameModel.Texts);
 
     public string Hotkey => type switch
     {
