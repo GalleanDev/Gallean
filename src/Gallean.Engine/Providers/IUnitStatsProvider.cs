@@ -24,6 +24,7 @@ public interface IUnitStatsProvider
     ImmutableArray<UnitWard> GetWorldUnitWards(WorldUnit unit);
     UnitExperience GetWorldUnitExperience(WorldUnit unit);
 
+    UnitModifierEffects GetModifierEffects(UnitModifier modifier);
     UnitUpgrade GetUnitUpgrade(UnitDefinitionId unitDefinitionId, bool isTypeLocked, WorldPlayerBuildings buildings);
     UnitCosts GetUnitCosts(UnitDefinitionId unitDefinitionId, int level);
 }

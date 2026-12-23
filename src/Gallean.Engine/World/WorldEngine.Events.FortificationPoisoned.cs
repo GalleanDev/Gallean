@@ -9,7 +9,7 @@ internal partial class WorldEngine
 
         state = state with { Fortifications = state.Fortifications.SetItem(ev.FortificationId, updatedFortification) };
 
-        state = UnitWorldModifierCalculator.UpdateUnitModifiers(state, Context.Definitions);
+        state = UnitWorldModifierCalculator.UpdateUnitModifiers(state, Context.Definitions, Context.Scenario, Context.Globals);
 
         return UnitGroupModifierCalculator.UpdateUnitModifiers(state, Context.Definitions);
     }

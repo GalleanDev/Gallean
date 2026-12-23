@@ -13,7 +13,7 @@ internal partial class WorldEngine
 
         WorldState updatedState = state with { Stacks = state.Stacks.SetItem(ev.StackId, updatedStack) };
 
-        updatedState = UnitWorldModifierCalculator.UpdateUnitModifiers(updatedState, Context.Definitions);
+        updatedState = UnitWorldModifierCalculator.UpdateUnitModifiers(updatedState, Context.Definitions, Context.Scenario, Context.Globals);
         updatedState = UnitGroupModifierCalculator.UpdateUnitModifiers(updatedState, Context.Definitions);
         updatedState = FortificationCalculator.UpdateUnitModifiers(updatedState, Context.Definitions);
 

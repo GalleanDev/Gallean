@@ -1160,7 +1160,14 @@ public sealed class DatabaseTests
                 { "BELONGS_TO": "g000um0002", "TYPE": "Ruin", "MODIF_ID": "g000um0003" },
                 { "BELONGS_TO": "g000um0002", "TYPE": "NearbyRuin", "RADIUS": 1, "MODIF_ID": "g000um0005" },
                 { "BELONGS_TO": "g000um0002", "TYPE": "NearbyFortification", "RADIUS": 2, "MODIF_ID": "g000um0001" },
-                { "BELONGS_TO": "g000um0002", "TYPE": "NearbyResourceNode", "RADIUS": 3, "MODIF_ID": "g000um0003" }
+                { "BELONGS_TO": "g000um0002", "TYPE": "NearbyResourceNode", "RADIUS": 3, "MODIF_ID": "g000um0003" },
+                {
+                  "BELONGS_TO": "g000um0002",
+                  "TYPE": "ScenarioVariable",
+                  "VARIABLE": "ARMOR_FLAT",
+                  "IGNORED_BY": ["g000um0001", "g000um0005"],
+                  "MODIF_ID": "g000um0003"
+                }
               ]
             }
             """);
@@ -1182,8 +1189,14 @@ public sealed class DatabaseTests
             new Db.UnitWorldModifier(new Db.Id("g000um0002"), Db.UnitWorldModifierConditionType.Ruin, new Db.Id("g000um0003")),
             new Db.UnitWorldModifier(new Db.Id("g000um0002"), Db.UnitWorldModifierConditionType.NearbyRuin, new Db.Id("g000um0005"), Radius: 1),
             new Db.UnitWorldModifier(new Db.Id("g000um0002"), Db.UnitWorldModifierConditionType.NearbyFortification, new Db.Id("g000um0001"), Radius: 2),
-            new Db.UnitWorldModifier(new Db.Id("g000um0002"), Db.UnitWorldModifierConditionType.NearbyResourceNode, new Db.Id("g000um0003"), Radius: 3)
-        ]));
+            new Db.UnitWorldModifier(new Db.Id("g000um0002"), Db.UnitWorldModifierConditionType.NearbyResourceNode, new Db.Id("g000um0003"), Radius: 3),
+            new Db.UnitWorldModifier(
+                new Db.Id("g000um0002"),
+                Db.UnitWorldModifierConditionType.ScenarioVariable,
+                new Db.Id("g000um0003"),
+                VariableName: "ARMOR_FLAT",
+                IgnoredByModifierIds: [new Db.Id("g000um0001"), new Db.Id("g000um0005")])
+        ]).UsingPropertiesComparer());
     }
 
     [Test]

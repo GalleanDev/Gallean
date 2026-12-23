@@ -18,6 +18,7 @@ public static partial class Db
         EquipmentItem,
         EquipmentOccupied,
         EquipmentEmpty,
-        Pick
+        Pick,
+        ScenarioVariable
     }
 }

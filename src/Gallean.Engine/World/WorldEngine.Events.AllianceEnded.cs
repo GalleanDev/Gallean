@@ -9,7 +9,7 @@ internal partial class WorldEngine
 
         state = state with { Relations = state.Relations.SetItem(relation.Id, updatedRelation) };
 
-        state = UnitWorldModifierCalculator.UpdateUnitModifiers(state, Context.Definitions);
+        state = UnitWorldModifierCalculator.UpdateUnitModifiers(state, Context.Definitions, Context.Scenario, Context.Globals);
         state = UnitGroupModifierCalculator.UpdateUnitModifiers(state, Context.Definitions);
 
         return state;

@@ -520,7 +520,8 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
                 ConvertLeaderEquipmentSlot(RequiredField(worldModifier.Slot))),
             Db.UnitWorldModifierConditionType.EquipmentEmpty => new UnitWorldModifierCondition.EquipmentEmpty(
                 ConvertLeaderEquipmentSlot(RequiredField(worldModifier.Slot))),
-            Db.UnitWorldModifierConditionType.Pick => new UnitWorldModifierCondition.Pick(pickIndex, pickCount)
+            Db.UnitWorldModifierConditionType.Pick => new UnitWorldModifierCondition.Pick(pickIndex, pickCount),
+            Db.UnitWorldModifierConditionType.ScenarioVariable => CreateScenarioVariableCondition(globalDb, worldModifier)
         };
 
         return new UnitWorldModifier(condition, new UnitModifierDefinitionId(worldModifier.ModifierId));
@@ -552,6 +553,23 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
         }
 
         return new UnitWorldModifierCondition.EquipmentItem(slot, new ItemDefinitionId(itemId));
+    }
+
+    private static UnitWorldModifierCondition CreateScenarioVariableCondition(GlobalDatabase globalDb, Db.UnitWorldModifier worldModifier)
+    {
+        ImmutableArray<UnitModifierDefinitionId>.Builder ignoredByModifierIds = ImmutableArray.CreateBuilder<UnitModifierDefinitionId>();
+
+        foreach (Db.Id modifierId in worldModifier.IgnoredByModifierIds ?? [])
+        {
+            if (!globalDb.UnitModifiers.ContainsKey(modifierId))
+            {
+                throw new InvalidDataException($"Ignoring unit modifier '{modifierId}' was not found.");
+            }
+
+            ignoredByModifierIds.Add(new UnitModifierDefinitionId(modifierId));
+        }
+
+        return new UnitWorldModifierCondition.ScenarioVariable(RequiredField(worldModifier.VariableName), ignoredByModifierIds.ToImmutable());
     }
 
     private static LeaderEquipmentSlot ConvertLeaderEquipmentSlot(Db.LeaderEquipmentSlotType slot)
@@ -2367,6 +2385,16 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
         if (field is not null)
         {
             return field.Value;
+        }
+
+        throw new InvalidDataException("Required game data field is missing.");
+    }
+
+    private static string RequiredField(string? field)
+    {
+        if (field is not null)
+        {
+            return field;
         }
 
         throw new InvalidDataException("Required game data field is missing.");

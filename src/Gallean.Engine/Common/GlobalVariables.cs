@@ -304,6 +304,21 @@ public sealed record GlobalVariables
         new ScenarioStackReference.Stack(new WorldStackId("S142KC0013")),
         new ScenarioStackReference.Template(new ScenarioStackTemplateId("S142TM0000"))
     ];
+    internal ScenarioVariableNames ScenarioVariableNames { get; init; } = new(
+        CapitalIncome: "TIER_0_CITY_INCOME",
+        CityIncomeLevel1: "TIER_1_CITY_INCOME",
+        CityIncomeLevel2: "TIER_2_CITY_INCOME",
+        CityIncomeLevel3: "TIER_3_CITY_INCOME",
+        CityIncomeLevel4: "TIER_4_CITY_INCOME",
+        CityIncomeLevel5: "TIER_5_CITY_INCOME",
+        IgnoreMode: "IGNORANCE_MODE",
+        MaxPurchasableUnitLevel: "UNIT_HIRE_TIER_MAX",
+        HumanPrefix: "EMPIRE_",
+        UndeadPrefix: "HORDES_",
+        HereticPrefix: "LEGIONS_",
+        DwarfPrefix: "CLANS_",
+        NeutralPrefix: "NEUTRALS_",
+        ElfPrefix: "ELVES_");
     internal int SellItemPercent { get; init; } = 20;
     internal int ShatterArmorPerHitLimit { get; init; } = 100;
     internal int ShatterArmorTotalLimit { get; init; } = 100;

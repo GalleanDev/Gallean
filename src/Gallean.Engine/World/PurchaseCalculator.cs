@@ -8,10 +8,16 @@ internal static class PurchaseCalculator
     {
         (WorldUnit leader, GridPosition _, UnitDefinition _) = stack.GetLeader(context.Definitions);
 
-        ImmutableArray<UnitModifierDefinition> modifierDefinitions = [.. leader.Modifiers.Select(modifier => context.Definitions.GetUnitModifier(modifier.DefinitionId))];
-        ImmutableArray<int> discountModifiers = [.. modifierDefinitions.Select(modifierDefinition => modifierDefinition.Effects.PurchaseDiscountPercent)];
+        ImmutableArray<int>.Builder discountModifiers = ImmutableArray.CreateBuilder<int>(leader.Modifiers.Length);
 
-        int discountPercent = UnitStatModifierCalculator.ApplyRate(discountModifiers, 0, context.Globals.ModifierStacking.PurchaseDiscountPercent);
+        foreach (UnitModifier modifier in leader.Modifiers)
+        {
+            UnitModifierEffects effects = UnitModifierCalculator.GetUnconditionalEffects(modifier, context.Definitions);
+
+            discountModifiers.Add(effects.PurchaseDiscountPercent);
+        }
+
+        int discountPercent = UnitStatModifierCalculator.ApplyRate(discountModifiers.MoveToImmutable(), 0, context.Globals.ModifierStacking.PurchaseDiscountPercent);
         discountPercent = Math.Clamp(discountPercent, 0, context.Globals.MaxPurchaseDiscountPercent);
 
         return new WorldResourceSet(

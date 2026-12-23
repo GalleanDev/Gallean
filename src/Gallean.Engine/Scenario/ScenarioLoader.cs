@@ -200,7 +200,8 @@ public static class ScenarioLoader
             playerDefinitions,
             stackTemplates,
             variableDefinitions,
-            scenarioDefinition);
+            scenarioDefinition,
+            globals);
 
         if (configuration is not null)
         {
@@ -210,7 +211,7 @@ public static class ScenarioLoader
         ValidateMapPositions(state);
 
         state = UnitNativeModifierCalculator.UpdateUnitModifiers(state, definitions);
-        state = UnitWorldModifierCalculator.UpdateUnitModifiers(state, definitions);
+        state = UnitWorldModifierCalculator.UpdateUnitModifiers(state, definitions, scenarioProvider, globals);
         state = UnitGroupModifierCalculator.UpdateUnitModifiers(state, definitions);
         state = FortificationCalculator.UpdateUnitModifiers(state, definitions);
 

@@ -19,7 +19,7 @@ internal partial class WorldEngine
             Players = state.Players.SetItem(updatedPlayer.Id, updatedPlayer)
         };
 
-        state = UnitWorldModifierCalculator.UpdateUnitModifiers(state, Context.Definitions);
+        state = UnitWorldModifierCalculator.UpdateUnitModifiers(state, Context.Definitions, Context.Scenario, Context.Globals);
 
         return UnitGroupModifierCalculator.UpdateUnitModifiers(state, Context.Definitions);
     }

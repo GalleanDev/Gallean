@@ -14,6 +14,30 @@ internal static class ScenarioVariableCalculator
         }
     }
 
+    public static int? FindValue(string name, WorldState state, IGameScenarioProvider scenario)
+    {
+        if (scenario.TryGetVariable(name, out ScenarioVariableDefinition? variable))
+        {
+            return GetValue(variable.Id, state, scenario);
+        }
+        else
+        {
+            return null;
+        }
+    }
+
+    public static int? FindRaceValue(WorldRace race, string name, WorldState state, IGameScenarioProvider scenario)
+    {
+        if (scenario.TryGetRaceVariable(race, name, out ScenarioVariableDefinition? variable))
+        {
+            return GetValue(variable.Id, state, scenario);
+        }
+        else
+        {
+            return null;
+        }
+    }
+
     public static bool IsInRange(
         ScenarioEventVariableInRangeCondition condition,
         WorldState state,

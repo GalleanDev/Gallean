@@ -3725,7 +3725,9 @@ public sealed class WorldScreenViewModelTests
             new WorldIncomeViewModel(new WorldGetPlayerInfoCommand.Result(
                 TotalIncome: new WorldResourceSet(100, 25, 0, 0, 0, 0),
                 CapitalIncome: new WorldResourceSet(100, 25, 0, 0, 0, 0),
-                ResourceNodesIncome: WorldResourceSet.Empty)),
+                CitiesIncome: WorldResourceSet.Empty,
+                ResourceNodesIncome: WorldResourceSet.Empty,
+                PurchasableUnitIds: [])),
             new WorldTerrainViewModel([
                 new WorldTerrainRowViewModel(new AssetSpriteKey.CityShield(WorldRace.Undead, IsCapital: true) { ModId = null }, "Undead Hordes", 0, IsViewPlayer: true),
                 new WorldTerrainRowViewModel(new AssetSpriteKey.CityShield(WorldRace.Heretic, IsCapital: true) { ModId = null }, "Legions of the Damned", 0, IsViewPlayer: false)

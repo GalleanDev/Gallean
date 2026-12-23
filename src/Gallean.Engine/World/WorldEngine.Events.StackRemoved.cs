@@ -6,7 +6,7 @@ internal partial class WorldEngine
     {
         state = WorldCommandHelpers.RemoveStack(state, ev.StackId, destroyer: null, destroyerPlayerId: null, Context.Globals);
 
-        state = UnitWorldModifierCalculator.UpdateUnitModifiers(state, Context.Definitions);
+        state = UnitWorldModifierCalculator.UpdateUnitModifiers(state, Context.Definitions, Context.Scenario, Context.Globals);
         state = UnitGroupModifierCalculator.UpdateUnitModifiers(state, Context.Definitions);
 
         return state;

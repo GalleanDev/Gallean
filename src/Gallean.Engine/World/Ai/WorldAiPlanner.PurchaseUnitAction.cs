@@ -1,3 +1,5 @@
+using System.Collections.Immutable;
+
 namespace Gallean.Engine;
 
 internal sealed partial class WorldAiPlanner
@@ -15,7 +17,7 @@ internal sealed partial class WorldAiPlanner
 
             WorldPlan plan = WorldPlan.For(state);
             WorldPlayer player = state.Players[playerId];
-            WorldRaceDefinition race = Context.Engine.Definitions.GetRace(player.Race);
+            ImmutableArray<UnitDefinitionId> purchasableUnitIds = PlayerUnitsCalculator.GetPurchasable(player, state, Context.Engine);
             WorldPurchaseUnitCommand? bestCommand = null;
             int bestScore = 0;
 
@@ -28,7 +30,7 @@ internal sealed partial class WorldAiPlanner
                     int capacity = GarrisonCalculator.GetTotalCapacity(fortification, Context.Engine.Globals);
                     WorldStack? visitingStack = plan.GetStackAt(fortification.Entrance);
 
-                    foreach (UnitDefinitionId unitId in race.Units)
+                    foreach (UnitDefinitionId unitId in purchasableUnitIds)
                     {
                         UnitDefinition unit = Context.Engine.Definitions.GetUnit(unitId);
                         GridPosition? position = FindFreePosition(fortification.Garrison, unit.IsLarge);

@@ -6,8 +6,11 @@ namespace Gallean.Engine;
 internal static class UnitWorldModifierCalculator
 {
     private const int IdNumberLength = 4;
+    private const int PercentMax = 100;
+    private const int IgnoreModeInverted = 1;
+    private const int IgnoreModeDisabled = 2;
 
-    public static WorldState UpdateUnitModifiers(WorldState state, IGameDefinitionProvider definitions)
+    public static WorldState UpdateUnitModifiers(WorldState state, IGameDefinitionProvider definitions, IGameScenarioProvider scenario, GlobalVariables globals)
     {
         WorldPlan plan = WorldPlan.For(state);
         WorldState result = state;
@@ -17,7 +20,7 @@ internal static class UnitWorldModifierCalculator
             WorldMapCell cell = state.Map.GetCellAt(stack.Position);
             WorldFortification? fortification = plan.GetFortificationAt(stack.Position);
             WorldFootprint footprint = GetFootprint(stack, plan);
-            UnitGrid<WorldUnit> units = UpdateUnitModifiers(stack.Units, stack.OwnerId, cell, fortification, footprint, stack.Equipment, state, definitions);
+            UnitGrid<WorldUnit> units = UpdateUnitModifiers(stack.Units, stack.OwnerId, cell, fortification, footprint, stack.Equipment, state, definitions, scenario, globals);
 
             if (!ReferenceEquals(units, stack.Units))
             {
@@ -28,7 +31,7 @@ internal static class UnitWorldModifierCalculator
         foreach (WorldFortification fortification in state.Fortifications.Values)
         {
             WorldPlayerId? ownerId = FortificationCalculator.GetOwner(fortification);
-            UnitGrid<WorldUnit> garrison = UpdateUnitModifiers(fortification.Garrison, ownerId, cell: null, fortification, fortification.Footprint, LeaderEquipment.Empty, state, definitions);
+            UnitGrid<WorldUnit> garrison = UpdateUnitModifiers(fortification.Garrison, ownerId, cell: null, fortification, fortification.Footprint, LeaderEquipment.Empty, state, definitions, scenario, globals);
 
             if (!ReferenceEquals(garrison, fortification.Garrison))
             {
@@ -47,7 +50,9 @@ internal static class UnitWorldModifierCalculator
         WorldFootprint footprint,
         LeaderEquipment equipment,
         WorldState state,
-        IGameDefinitionProvider definitions)
+        IGameDefinitionProvider definitions,
+        IGameScenarioProvider scenario,
+        GlobalVariables globals)
     {
         UnitGrid<WorldUnit> result = units;
 
@@ -63,11 +68,15 @@ internal static class UnitWorldModifierCalculator
 
                     foreach (UnitWorldModifier worldModifier in definition.WorldModifiers)
                     {
-                        int count = GetCount(worldModifier.Condition, unit, position, ownerId, cell, fortification, footprint, equipment, units, state, definitions);
+                        int count = GetCount(worldModifier.Condition, unit, position, ownerId, cell, fortification, footprint, equipment, units, state, definitions, scenario, globals);
+                        UnitModifier unitModifier = UnitModifier.FromWorld(worldModifier.ModifierId) with
+                        {
+                            Multiplier = GetMultiplier(worldModifier.Condition, ownerId, state, scenario)
+                        };
 
                         for (int index = 0; index < count; index++)
                         {
-                            worldModifiers = worldModifiers.Add(UnitModifier.FromWorld(worldModifier.ModifierId));
+                            worldModifiers = worldModifiers.Add(unitModifier);
                         }
                     }
                 }
@@ -93,7 +102,9 @@ internal static class UnitWorldModifierCalculator
         LeaderEquipment equipment,
         UnitGrid<WorldUnit> units,
         WorldState state,
-        IGameDefinitionProvider definitions)
+        IGameDefinitionProvider definitions,
+        IGameScenarioProvider scenario,
+        GlobalVariables globals)
     {
         return condition switch
         {
@@ -111,7 +122,8 @@ internal static class UnitWorldModifierCalculator
             UnitWorldModifierCondition.EquipmentItem data => Count(HasEquipmentItem(equipment, data)),
             UnitWorldModifierCondition.EquipmentOccupied data => Count(equipment[data.Slot] is not null),
             UnitWorldModifierCondition.EquipmentEmpty data => Count(equipment[data.Slot] is null && CanUseEquipment(units, data.Slot, definitions)),
-            UnitWorldModifierCondition.Pick data => Count(GetIdNumber(unit.Id) % data.Count == data.Index)
+            UnitWorldModifierCondition.Pick data => Count(GetIdNumber(unit.Id) % data.Count == data.Index),
+            UnitWorldModifierCondition.ScenarioVariable data => Count(GetBonus(data, ownerId, state, scenario) != 0 && !IsIgnored(data, unit, ownerId, state, scenario, globals))
         };
 
         static int Count(bool value)
@@ -144,6 +156,76 @@ internal static class UnitWorldModifierCalculator
             {
                 return 0;
             }
+        }
+    }
+
+    private static int? GetMultiplier(
+        UnitWorldModifierCondition condition,
+        WorldPlayerId? ownerId,
+        WorldState state,
+        IGameScenarioProvider scenario)
+    {
+        if (condition is UnitWorldModifierCondition.ScenarioVariable data)
+        {
+            return GetBonus(data, ownerId, state, scenario);
+        }
+        else
+        {
+            return null;
+        }
+    }
+
+    private static int GetBonus(
+        UnitWorldModifierCondition.ScenarioVariable condition,
+        WorldPlayerId? ownerId,
+        WorldState state,
+        IGameScenarioProvider scenario)
+    {
+        int value = ScenarioVariableCalculator.FindRaceValue(GetRace(ownerId, state), condition.Name, state, scenario) ?? PercentMax;
+
+        return value - PercentMax;
+    }
+
+    private static bool IsIgnored(
+        UnitWorldModifierCondition.ScenarioVariable condition,
+        WorldUnit unit,
+        WorldPlayerId? ownerId,
+        WorldState state,
+        IGameScenarioProvider scenario,
+        GlobalVariables globals)
+    {
+        bool isIgnored = HasAnyModifier(unit, condition.IgnoredByModifierIds);
+
+        return ScenarioVariableCalculator.FindRaceValue(GetRace(ownerId, state), globals.ScenarioVariableNames.IgnoreMode, state, scenario) switch
+        {
+            IgnoreModeInverted => !isIgnored,
+            IgnoreModeDisabled => false,
+            _ => isIgnored
+        };
+    }
+
+    private static bool HasAnyModifier(WorldUnit unit, ImmutableArray<UnitModifierDefinitionId> modifierIds)
+    {
+        foreach (UnitModifier modifier in unit.Modifiers)
+        {
+            if (modifierIds.Contains(modifier.DefinitionId))
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private static WorldRace GetRace(WorldPlayerId? ownerId, WorldState state)
+    {
+        if (ownerId is not null)
+        {
+            return state.Players[ownerId.Value].Race;
+        }
+        else
+        {
+            return WorldRace.Neutral;
         }
     }
 
@@ -329,7 +411,13 @@ internal static class UnitWorldModifierCalculator
         {
             if (unit.IsAlive)
             {
-                count += unit.Modifiers.Count(modifier => modifier.DefinitionId == modifierId);
+                foreach (UnitModifier modifier in unit.Modifiers)
+                {
+                    if (modifier.DefinitionId == modifierId)
+                    {
+                        count++;
+                    }
+                }
             }
         }
 

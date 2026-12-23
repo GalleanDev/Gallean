@@ -6,6 +6,8 @@ internal sealed record WorldIncomeViewModel(WorldGetPlayerInfoCommand.Result Inf
 {
     public IReadOnlyList<WorldIncomeRowViewModel> Rows => GetRows();
 
+    public bool ShowCitiesIncome => Info.CitiesIncome != WorldResourceSet.Empty;
+
     private IReadOnlyList<WorldIncomeRowViewModel> GetRows()
     {
         List<WorldIncomeRowViewModel> rows = [];
@@ -16,7 +18,13 @@ internal sealed record WorldIncomeViewModel(WorldGetPlayerInfoCommand.Result Inf
 
             if (income > 0)
             {
-                rows.Add(new WorldIncomeRowViewModel(type, GetValue(Info.CapitalIncome, type), GetValue(Info.ResourceNodesIncome, type), income));
+                rows.Add(new WorldIncomeRowViewModel(
+                    type,
+                    GetValue(Info.CapitalIncome, type),
+                    GetValue(Info.CitiesIncome, type),
+                    ShowCitiesIncome,
+                    GetValue(Info.ResourceNodesIncome, type),
+                    income));
             }
         }
 

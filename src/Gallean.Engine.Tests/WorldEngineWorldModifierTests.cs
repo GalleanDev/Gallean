@@ -958,4 +958,147 @@ public sealed class WorldEngineWorldModifierTests
             .Place(leader with { Modifiers = [UnitModifier.Permanent(amulet.Id), UnitModifier.FromWorld(vein.Id)] }, GridPosition.FrontBottom, false)
             .Build()));
     }
+
+    [Test]
+    public void ScenarioVariableTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(3, 1);
+
+        UnitDefinition leaderDefinition = TestHelpers.SimpleLeaderDefinition(
+            TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
+            movementPoints: 20, leadership: 6);
+
+        UnitModifierDefinition ignoreArmor = TestHelpers.SimpleModifier("ignoreArmor");
+        UnitModifierDefinition ignoreInitiative = TestHelpers.SimpleModifier("ignoreInitiative");
+        UnitModifierDefinition ignoreAll = TestHelpers.SimpleModifier("ignoreAll");
+        UnitModifierDefinition armor = TestHelpers.SimpleModifier("armor") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(1, 0, 0) }
+        };
+        UnitModifierDefinition initiative = TestHelpers.SimpleModifier("initiative") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with { Initiative = new UnitStatModifier(0, 0, 1) }
+        };
+        UnitModifierDefinition common = TestHelpers.SimpleModifier("common") with
+        {
+            WorldModifiers =
+            [
+                new UnitWorldModifier(new UnitWorldModifierCondition.ScenarioVariable("ARMOR_FLAT", [ignoreArmor.Id, ignoreAll.Id]), armor.Id),
+                new UnitWorldModifier(new UnitWorldModifierCondition.ScenarioVariable("INITIATIVE_MULTI", [ignoreInitiative.Id, ignoreAll.Id]), initiative.Id)
+            ]
+        };
+
+        WorldPlayer human = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Human, map);
+        WorldPlayer undead = TestHelpers.SimplePlayer(new WorldPlayerId(2), WorldRace.Undead, map);
+        WorldPlayer elf = TestHelpers.SimplePlayer(new WorldPlayerId(3), WorldRace.Elf, map);
+
+        WorldUnit humanLeader = TestHelpers.SimpleUnit(new WorldUnitId("humanLeader"), leaderDefinition) with { Modifiers = [UnitModifier.Permanent(common.Id)] };
+        WorldUnit undeadLeader = TestHelpers.SimpleUnit(new WorldUnitId("undeadLeader"), leaderDefinition) with
+        {
+            Modifiers = [UnitModifier.Permanent(common.Id), UnitModifier.Permanent(ignoreArmor.Id)]
+        };
+        WorldUnit elfLeader = TestHelpers.SimpleUnit(new WorldUnitId("elfLeader"), leaderDefinition) with
+        {
+            Modifiers = [UnitModifier.Permanent(common.Id), UnitModifier.Permanent(ignoreArmor.Id)]
+        };
+
+        WorldStack humanStack = TestHelpers.SimpleStack(
+            new WorldStackId("human"),
+            human.Id,
+            new WorldPosition(0, 0),
+            new UnitGrid<WorldUnit>.Builder().Place(humanLeader, GridPosition.FrontBottom, false).Build(),
+            movementPoints: 20);
+        WorldStack undeadStack = TestHelpers.SimpleStack(
+            new WorldStackId("undead"),
+            undead.Id,
+            new WorldPosition(1, 0),
+            new UnitGrid<WorldUnit>.Builder().Place(undeadLeader, GridPosition.FrontBottom, false).Build(),
+            movementPoints: 20);
+        WorldStack elfStack = TestHelpers.SimpleStack(
+            new WorldStackId("elf"),
+            elf.Id,
+            new WorldPosition(2, 0),
+            new UnitGrid<WorldUnit>.Builder().Place(elfLeader, GridPosition.FrontBottom, false).Build(),
+            movementPoints: 20);
+
+        ScenarioEventDefinition scenarioEvent = new(
+            new ScenarioEventId("Event1"),
+            [WorldRace.Human],
+            [WorldRace.Human],
+            [new ScenarioEventFrequencyCondition(1)],
+            [new ScenarioEventModifyVariableEffect(new ScenarioVariableId(1), ScenarioVariableOperation.Subtract, 50)],
+            Enabled: true,
+            OccurOnce: true,
+            Chance: 100,
+            Order: 0);
+
+        (WorldEngine engine, IEngineContext context) = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(leaderDefinition)
+            .WithDefinition(ignoreArmor)
+            .WithDefinition(ignoreInitiative)
+            .WithDefinition(ignoreAll)
+            .WithDefinition(armor)
+            .WithDefinition(initiative)
+            .WithDefinition(common)
+            .WithDefinition(TestHelpers.SimpleLord(human.LordId, human.Race, LordCategory.Warrior))
+            .WithDefinition(TestHelpers.SimpleLord(undead.LordId, undead.Race, LordCategory.Warrior))
+            .WithDefinition(TestHelpers.SimpleLord(elf.LordId, elf.Race, LordCategory.Warrior))
+            .WithPlayer(human)
+            .WithPlayer(undead)
+            .WithPlayer(elf)
+            .WithStack(humanStack)
+            .WithStack(undeadStack)
+            .WithStack(elfStack)
+            .WithScenarioVariable(new ScenarioVariableDefinition(new ScenarioVariableId(1), "EMPIRE_INITIATIVE_MULTI", 120))
+            .WithScenarioVariable(new ScenarioVariableDefinition(new ScenarioVariableId(2), "HORDES_ARMOR_FLAT", 125))
+            .WithScenarioVariable(new ScenarioVariableDefinition(new ScenarioVariableId(3), "HORDES_INITIATIVE_MULTI", 110))
+            .WithScenarioVariable(new ScenarioVariableDefinition(new ScenarioVariableId(4), "ELVES_ARMOR_FLAT", 105))
+            .WithScenarioVariable(new ScenarioVariableDefinition(new ScenarioVariableId(5), "ELVES_INITIATIVE_MULTI", 110))
+            .WithScenarioVariable(new ScenarioVariableDefinition(new ScenarioVariableId(6), "ELVES_IGNORANCE_MODE", 1))
+            .WithScenarioEvent(scenarioEvent)
+            .BuildEngineWithContext();
+
+        _ = engine.DispatchCommand(new WorldStartGameCommand());
+
+        WorldUnit slowHumanLeader = humanLeader with
+        {
+            Modifiers = [UnitModifier.Permanent(common.Id), UnitModifier.FromWorld(initiative.Id) with { Multiplier = -30 }]
+        };
+        WorldUnit fastUndeadLeader = undeadLeader with
+        {
+            Modifiers = [UnitModifier.Permanent(common.Id), UnitModifier.Permanent(ignoreArmor.Id), UnitModifier.FromWorld(initiative.Id) with { Multiplier = 10 }]
+        };
+        WorldUnit armoredElfLeader = elfLeader with
+        {
+            Modifiers = [UnitModifier.Permanent(common.Id), UnitModifier.Permanent(ignoreArmor.Id), UnitModifier.FromWorld(armor.Id) with { Multiplier = 5 }]
+        };
+
+        Assert.That(engine.State.Stacks[humanStack.Id].Units, Is.EqualTo(new UnitGrid<WorldUnit>.Builder()
+            .Place(slowHumanLeader, GridPosition.FrontBottom, false)
+            .Build()));
+        Assert.That(engine.State.Stacks[undeadStack.Id].Units, Is.EqualTo(new UnitGrid<WorldUnit>.Builder()
+            .Place(fastUndeadLeader, GridPosition.FrontBottom, false)
+            .Build()));
+        Assert.That(engine.State.Stacks[elfStack.Id].Units, Is.EqualTo(new UnitGrid<WorldUnit>.Builder()
+            .Place(armoredElfLeader, GridPosition.FrontBottom, false)
+            .Build()));
+
+        Assert.That(context.UnitStats.GetWorldUnitStats(slowHumanLeader), Is.EqualTo(new UnitStats(
+            MaxHitpoints: 100,
+            Armor: 0,
+            Regeneration: 5,
+            Initiative: 35,
+            ExperienceKilled: 0,
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
+        Assert.That(context.UnitStats.GetWorldUnitStats(armoredElfLeader), Is.EqualTo(new UnitStats(
+            MaxHitpoints: 100,
+            Armor: 5,
+            Regeneration: 5,
+            Initiative: 50,
+            ExperienceKilled: 0,
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
+    }
 }

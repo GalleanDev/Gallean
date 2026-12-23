@@ -1,3 +1,4 @@
+using System.Collections.Immutable;
 using Gallean.Common;
 
 namespace Gallean.Engine;
@@ -26,9 +27,9 @@ public sealed record WorldPurchaseUnitCommand(
             return WorldCommandResult.Fail(WorldCommandError.CityRioting);
         }
 
-        WorldRaceDefinition raceDefinition = context.Definitions.GetRace(player.Race);
+        ImmutableArray<UnitDefinitionId> purchasableUnitIds = PlayerUnitsCalculator.GetPurchasable(player, state, context);
 
-        if (!raceDefinition.Units.Contains(UnitDefinitionId))
+        if (!purchasableUnitIds.Contains(UnitDefinitionId))
         {
             return WorldCommandResult.Fail(WorldCommandError.UnitNotAvailable);
         }

@@ -9,6 +9,8 @@ public sealed record UnitModifier(UnitModifierDefinitionId DefinitionId, int? Re
 
     public WorldPlayerId? CasterId { get; init; }
 
+    public int? Multiplier { get; init; }
+
     public static UnitModifier Permanent(UnitModifierDefinitionId definitionId)
     {
         return new UnitModifier(definitionId, RemainingTurns: null);

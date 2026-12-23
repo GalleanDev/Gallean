@@ -135,7 +135,7 @@ internal sealed class TestBattleEngineBuilder
         BattleState state = stateBuilder.Build(modifiers, info) with { CurrentRound = BattleRound.Normal(roundNumber) };
         ScenarioDefinition scenarioDefinition = GameScenarioProvider.Empty.Definition with { MaxLeaderLevel = maxLeaderLevel };
         BattleEngine engine = new(
-            new EngineContext(random, definitions, new UnitStatsProvider(definitions, globals, scenarioDefinition), new GameScenarioProvider([], [], [], [], [], scenarioDefinition), globals),
+            new EngineContext(random, definitions, new UnitStatsProvider(definitions, globals, scenarioDefinition), new GameScenarioProvider([], [], [], [], [], scenarioDefinition, globals), globals),
             state,
             upgradeResolver);
 

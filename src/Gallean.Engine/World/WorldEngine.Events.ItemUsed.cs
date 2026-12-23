@@ -7,7 +7,7 @@ internal partial class WorldEngine
         if (ev.Consumed)
         {
             state = RemoveItem(state, ev.Group, ev.Item);
-            state = UnitWorldModifierCalculator.UpdateUnitModifiers(state, Context.Definitions);
+            state = UnitWorldModifierCalculator.UpdateUnitModifiers(state, Context.Definitions, Context.Scenario, Context.Globals);
             state = UnitGroupModifierCalculator.UpdateUnitModifiers(state, Context.Definitions);
 
             return state;

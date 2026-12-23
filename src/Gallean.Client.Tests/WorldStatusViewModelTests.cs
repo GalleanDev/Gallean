@@ -37,7 +37,9 @@ public sealed class WorldStatusViewModelTests
         WorldGetPlayerInfoCommand.Result playerInfo = new(
             TotalIncome: new WorldResourceSet(150, 0, 0, 50, 0, 0),
             CapitalIncome: new WorldResourceSet(100, 0, 0, 50, 0, 0),
-            ResourceNodesIncome: new WorldResourceSet(50, 0, 0, 0, 0, 0));
+            CitiesIncome: WorldResourceSet.Empty,
+            ResourceNodesIncome: new WorldResourceSet(50, 0, 0, 0, 0, 0),
+            PurchasableUnitIds: []);
 
         WorldGetTerrainInfoCommand.Result terrainInfo = new([
             new WorldGetTerrainInfoCommand.PlayerTerrain(undead.Id, WorldRace.Undead, 12),

@@ -220,4 +220,20 @@ public sealed class UnitDetailsViewModelTests
         Assert.That(hoverDetails.PermanentModifierOverflowText, Is.Null);
         Assert.That(hoverOverflowDetails.PermanentModifierOverflowText, Is.EqualTo("3 more"));
     }
+
+    [Test]
+    public void ModifierMultiplierTest()
+    {
+        GameLoader loader = new(new RandomProvider(0), GameDataCommon.Path, mod: null);
+        (_, IGameTextProvider texts, IGameDefinitionProvider definitions, IUnitStatsProvider stats) = loader.LoadCampaigns(Language.English);
+        UnitDefinition definition = definitions.GetUnit(new UnitDefinitionId("G000UU0001"));
+        UnitModifier modifier = UnitModifier.FromWorld(new UnitModifierDefinitionId("g000um0012")) with { Multiplier = -2 };
+        WorldUnit unit = new(new WorldUnitId("unit"), definition.Id, definition.MaxHitpoints, 0, definition.Level, [modifier], null, false);
+
+        UnitDetailsViewModel details = UnitDetailsViewModel.CreateFromWorld(unit, null, definitions, texts, stats);
+
+        Assert.That(details.PermanentModifiers.Modifiers, Is.EqualTo([
+            new UnitPermanentModifierViewModel(IconMoniker.ModifierArmor, null, "-40 armor", null, "Conditional", null, 1)
+        ]));
+    }
 }

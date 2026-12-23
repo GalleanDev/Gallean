@@ -18,7 +18,7 @@ internal partial class WorldEngine
         WorldState updatedState = WorldUnitGroupCalculator.WithUnits(state, ev.Group, updatedUnits);
 
         updatedState = UnitNativeModifierCalculator.UpdateUnitModifiers(updatedState, Context.Definitions);
-        updatedState = UnitWorldModifierCalculator.UpdateUnitModifiers(updatedState, Context.Definitions);
+        updatedState = UnitWorldModifierCalculator.UpdateUnitModifiers(updatedState, Context.Definitions, Context.Scenario, Context.Globals);
         updatedState = UnitGroupModifierCalculator.UpdateUnitModifiers(updatedState, Context.Definitions);
 
         return updatedState;

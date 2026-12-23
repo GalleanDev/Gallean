@@ -762,4 +762,68 @@ public sealed class WorldEnginePurchaseDiscountTests
                 })
             }));
     }
+
+    [Test]
+    public void ModifierMultiplierTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(7, 7);
+
+        UnitDefinition leaderDefinition = TestHelpers.SimpleLeaderDefinition(
+            TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
+            movementPoints: 6, leadership: 4);
+        UnitModifierDefinition discount = DiscountModifier("discount", 1);
+        ItemDefinition itemDefinition = Item("potion", new WorldResourceSet(50, 0, 0, 0, 0, 0));
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map) with
+        {
+            Resources = new WorldResourceSet(100, 0, 0, 0, 0, 0)
+        };
+
+        WorldUnit leader = TestHelpers.SimpleUnit(new WorldUnitId("leaderUnit"), leaderDefinition) with
+        {
+            Modifiers = [UnitModifier.FromWorld(discount.Id) with { Multiplier = 20 }]
+        };
+        WorldStack stack = TestHelpers.SimpleStack(
+            new WorldStackId("stack"),
+            player.Id,
+            new WorldPosition(4, 4),
+            new UnitGrid<WorldUnit>.Builder().Place(leader, GridPosition.FrontBottom, false).Build(),
+            movementPoints: 6);
+
+        WorldMerchantSite site = new(
+            new WorldSiteId("site"),
+            new WorldFootprint(new WorldPosition(2, 2), 3, 3),
+            Variant: new WorldObjectVariant(0),
+            TitleTextId: new ScenarioTextId("Title"),
+            GreetingTextId: new ScenarioTextId("Greeting"),
+            [new WorldMerchantItem(itemDefinition.Id, 2)],
+            VisitorIds: [],
+            AiPriority: 3);
+
+        WorldEngine engine = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(leaderDefinition)
+            .WithDefinition(discount)
+            .WithDefinition(itemDefinition)
+            .WithRace(TestHelpers.SimpleRace(WorldRace.Undead, new GlobalTextId("Undead Hordes"), WorldMapTerrain.Undead))
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithSubrace(TestHelpers.NeutralSubrace)
+            .WithStack(stack)
+            .WithSite(site)
+            .Build();
+
+        _ = engine.DispatchCommand(new WorldStartGameCommand());
+
+        engine.CheckCommand(
+            new WorldPurchaseItemCommand(stack.Id, site.Id, itemDefinition.Id),
+            [
+                new WorldItemPurchasedEvent(
+                    site.Id,
+                    stack.Id,
+                    new WorldItem(new WorldItemId("Item0001"), itemDefinition.Id, Charges: null),
+                    new WorldResourceSet(40, 0, 0, 0, 0, 0))
+            ]
+        );
+    }
 }

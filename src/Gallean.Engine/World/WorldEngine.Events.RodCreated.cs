@@ -26,7 +26,7 @@ internal partial class WorldEngine
             Map = ExpansionCalculator.ExpandRodTerrain(plantedState, Context, rod, terrain)
         };
 
-        expandedState = UnitWorldModifierCalculator.UpdateUnitModifiers(expandedState, Context.Definitions);
+        expandedState = UnitWorldModifierCalculator.UpdateUnitModifiers(expandedState, Context.Definitions, Context.Scenario, Context.Globals);
         expandedState = UnitGroupModifierCalculator.UpdateUnitModifiers(expandedState, Context.Definitions);
 
         return expandedState;

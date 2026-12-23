@@ -45,7 +45,10 @@ public sealed class WorldStateJsonSerializerTests
             Hitpoints: 77,
             Experience: 88,
             Level: 3,
-            [UnitModifier.FromPotion(new UnitModifierDefinitionId("modifier"), 6)],
+            [
+                UnitModifier.FromPotion(new UnitModifierDefinitionId("modifier"), 6),
+                UnitModifier.FromWorld(new UnitModifierDefinitionId("multiplied")) with { Multiplier = -10 }
+            ],
             Name: new LiteralUnitName("Ardobert"),
             IsTypeLocked: false);
         UnitGrid<WorldUnit> garrison = new UnitGrid<WorldUnit>.Builder()

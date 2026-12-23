@@ -1,6 +1,12 @@
 namespace Gallean.Client;
 
-internal sealed record WorldIncomeRowViewModel(WorldResourceType Type, int CapitalIncome, int ResourceNodesIncome, int Income)
+internal sealed record WorldIncomeRowViewModel(
+    WorldResourceType Type,
+    int CapitalIncome,
+    int CitiesIncome,
+    bool ShowCitiesIncome,
+    int ResourceNodesIncome,
+    int Income)
 {
     public string Name => Type switch
     {
@@ -23,6 +29,8 @@ internal sealed record WorldIncomeRowViewModel(WorldResourceType Type, int Capit
     };
 
     public string CapitalIncomeText => CapitalIncome.ToString();
+
+    public string CitiesIncomeText => CitiesIncome.ToString();
 
     public string ResourceNodesIncomeText => ResourceNodesIncome.ToString();
 

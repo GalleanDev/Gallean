@@ -1,4 +1,5 @@
 using System.Collections.Immutable;
+using System.Diagnostics.CodeAnalysis;
 
 namespace Gallean.Engine;
 
@@ -9,6 +10,8 @@ internal sealed class GameScenarioProvider : IGameScenarioProvider
     private readonly ImmutableDictionary<WorldPlayerId, ScenarioPlayerDefinition> playersById;
     private readonly ImmutableDictionary<ScenarioStackTemplateId, ScenarioStackTemplateDefinition> stackTemplatesById;
     private readonly ImmutableDictionary<ScenarioVariableId, ScenarioVariableDefinition> variablesById;
+    private readonly Dictionary<string, ScenarioVariableDefinition> variablesByName = [];
+    private readonly Dictionary<(WorldRace Race, string Name), ScenarioVariableDefinition> raceVariables = [];
 
     public GameScenarioProvider(
         IEnumerable<ScenarioEventDefinition> events,
@@ -16,7 +19,8 @@ internal sealed class GameScenarioProvider : IGameScenarioProvider
         IEnumerable<ScenarioPlayerDefinition> players,
         IEnumerable<ScenarioStackTemplateDefinition> stackTemplates,
         IEnumerable<ScenarioVariableDefinition> variables,
-        ScenarioDefinition definition)
+        ScenarioDefinition definition,
+        GlobalVariables globals)
     {
         ImmutableArray<ScenarioEventDefinition> allEvents = [.. events.OrderBy(e => e.Order).ThenBy(e => e.Id)];
         Events = allEvents;
@@ -38,6 +42,21 @@ internal sealed class GameScenarioProvider : IGameScenarioProvider
         Variables = allVariables;
         variablesById = allVariables.ToImmutableDictionary(v => v.Id);
 
+        foreach (ScenarioVariableDefinition variable in allVariables)
+        {
+            _ = variablesByName.TryAdd(variable.Name, variable);
+
+            foreach (WorldRace race in Enum.GetValues<WorldRace>())
+            {
+                string prefix = GetVariablePrefix(race, globals.ScenarioVariableNames);
+
+                if (variable.Name.StartsWith(prefix, StringComparison.Ordinal))
+                {
+                    _ = raceVariables.TryAdd((race, variable.Name[prefix.Length..]), variable);
+                }
+            }
+        }
+
         Definition = definition;
     }
 
@@ -47,7 +66,8 @@ internal sealed class GameScenarioProvider : IGameScenarioProvider
         [],
         [],
         [],
-        ScenarioDefinition.Empty);
+        ScenarioDefinition.Empty,
+        new GlobalVariables());
 
     public IReadOnlyList<ScenarioEventDefinition> Events { get; }
     public IReadOnlyList<ScenarioLocationDefinition> Locations { get; }
@@ -104,5 +124,28 @@ internal sealed class GameScenarioProvider : IGameScenarioProvider
         }
 
         throw new KeyNotFoundException($"Scenario variable '{id}' was not found.");
+    }
+
+    public bool TryGetVariable(string name, [NotNullWhen(true)] out ScenarioVariableDefinition? variable)
+    {
+        return variablesByName.TryGetValue(name, out variable);
+    }
+
+    public bool TryGetRaceVariable(WorldRace race, string name, [NotNullWhen(true)] out ScenarioVariableDefinition? variable)
+    {
+        return raceVariables.TryGetValue((race, name), out variable);
+    }
+
+    private static string GetVariablePrefix(WorldRace race, ScenarioVariableNames names)
+    {
+        return race switch
+        {
+            WorldRace.Human => names.HumanPrefix,
+            WorldRace.Undead => names.UndeadPrefix,
+            WorldRace.Heretic => names.HereticPrefix,
+            WorldRace.Dwarf => names.DwarfPrefix,
+            WorldRace.Neutral => names.NeutralPrefix,
+            WorldRace.Elf => names.ElfPrefix
+        };
     }
 }

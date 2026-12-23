@@ -34,7 +34,7 @@ internal partial class WorldEngine
             Fortifications = state.Fortifications.SetItem(ruin.Id, ruin with { LooterId = stack.OwnerId })
         };
 
-        state = UnitWorldModifierCalculator.UpdateUnitModifiers(state, Context.Definitions);
+        state = UnitWorldModifierCalculator.UpdateUnitModifiers(state, Context.Definitions, Context.Scenario, Context.Globals);
         state = UnitGroupModifierCalculator.UpdateUnitModifiers(state, Context.Definitions);
 
         return state;

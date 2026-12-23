@@ -318,6 +318,11 @@ public sealed class UnitStatsProvider(
         return new StackStats(0, 0, 0, 0);
     }
 
+    public UnitModifierEffects GetModifierEffects(UnitModifier modifier)
+    {
+        return UnitModifierCalculator.GetUnconditionalEffects(modifier, definitions);
+    }
+
     public UnitUpgrade GetUnitUpgrade(UnitDefinitionId unitDefinitionId, bool isTypeLocked, WorldPlayerBuildings buildings)
     {
         return UnitUpgradeCalculator.GetUpgrade(unitDefinitionId, isTypeLocked, buildings, definitions);

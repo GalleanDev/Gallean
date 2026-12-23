@@ -940,4 +940,90 @@ public sealed class WorldEnginePurchaseUnitTests
                 })
             }));
     }
+
+    [Test]
+    public void ScenarioMaxLevelTest()
+    {
+        WorldMap map = TestHelpers.BuildMap([
+            "^^^^^^^",
+            "^^^^^^^",
+            "^^^^^^^",
+            "^^^^^^^",
+            "^^^^..."
+        ]);
+
+        WorldPlayerBuildingDefinitionId building2Id = new("building2");
+        WorldPlayerBuildingDefinitionId building3Id = new("building3");
+        WorldPlayerBuildingDefinitionId otherBuilding2Id = new("otherBuilding2");
+
+        UnitDefinition unit1 = TestHelpers.SimpleUnitDefinition("unit1", maxHitpoints: 100, initiative: 50, damage: 10) with { Race = WorldRace.Undead };
+        UnitDefinition unit2 = TestHelpers.SimpleUnitDefinition("unit2", maxHitpoints: 100, initiative: 50, damage: 10) with { Race = WorldRace.Undead };
+        UnitDefinition unit3 = TestHelpers.SimpleUnitDefinition("unit3", maxHitpoints: 100, initiative: 50, damage: 10) with { Race = WorldRace.Undead };
+        UnitDefinition otherUnit2 = TestHelpers.SimpleUnitDefinition("otherUnit2", maxHitpoints: 100, initiative: 50, damage: 10) with { Race = WorldRace.Undead };
+
+        WorldPlayerBuildingDefinition building2 = TestHelpers.SimpleBuildingDefinition(building2Id, WorldPlayerBuildingCategory.Unit) with { Level = 2, UnitIds = [unit2.Id] };
+        WorldPlayerBuildingDefinition building3 = TestHelpers.SimpleBuildingDefinition(building3Id, WorldPlayerBuildingCategory.Unit) with { Level = 3, UnitIds = [unit3.Id] };
+        WorldPlayerBuildingDefinition otherBuilding2 = TestHelpers.SimpleBuildingDefinition(otherBuilding2Id, WorldPlayerBuildingCategory.Unit) with { Level = 2, UnitIds = [otherUnit2.Id] };
+
+        WorldRaceDefinition raceDefinition = new(
+            Race: WorldRace.Undead,
+            NameTextId: new GlobalTextId("Undead"),
+            Income: WorldResourceSet.Empty,
+            NativeTerrain: WorldMapTerrain.Undead,
+            IsPlayable: true,
+            CapitalRegeneration: 35,
+            CapitalProtectionModifierId: null,
+            Cities: [],
+            Leaders: [],
+            Units: [unit1.Id],
+            MaleLeaderNameCount: 0,
+            FemaleLeaderNameCount: 0);
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map) with
+        {
+            Resources = new WorldResourceSet(100, 0, 0, 0, 0, 0),
+            Buildings = new WorldPlayerBuildings([building2Id, building3Id, otherBuilding2Id], [building2Id, building3Id])
+        };
+
+        WorldCapital capital = TestHelpers.SimpleCapital(
+            new WorldFortificationId("cap"),
+            player.Id,
+            new WorldPosition(4, 4),
+            UnitGrid<WorldUnit>.Empty);
+
+        WorldEngine engine = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(unit1)
+            .WithDefinition(unit2)
+            .WithDefinition(unit3)
+            .WithDefinition(otherUnit2)
+            .WithDefinition(building2)
+            .WithDefinition(building3)
+            .WithDefinition(otherBuilding2)
+            .WithRace(raceDefinition)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithCapital(capital)
+            .WithScenarioVariable(new ScenarioVariableDefinition(new ScenarioVariableId(1), "UNIT_HIRE_TIER_MAX", 2))
+            .Build();
+
+        _ = engine.DispatchCommand(new WorldStartGameCommand());
+
+        WorldGetPlayerInfoCommand.Result playerInfo = engine.CheckCommand(new WorldGetPlayerInfoCommand(player.Id), []);
+
+        Assert.That(playerInfo, Is.EqualTo(new WorldGetPlayerInfoCommand.Result(
+            TotalIncome: WorldResourceSet.Empty,
+            CapitalIncome: WorldResourceSet.Empty,
+            CitiesIncome: WorldResourceSet.Empty,
+            ResourceNodesIncome: WorldResourceSet.Empty,
+            PurchasableUnitIds: [unit1.Id, unit2.Id])));
+
+        engine.CheckCommand(
+            new WorldPurchaseUnitCommand(capital.Id, unit2.Id, GridPosition.FrontBottom),
+            [
+                new WorldUnitPurchasedEvent(capital.Id, TestHelpers.SimpleUnit(new WorldUnitId("Unit0001"), unit2), GridPosition.FrontBottom, new WorldResourceSet(50, 0, 0, 0, 0, 0))
+            ]);
+        engine.CheckCommandError(new WorldPurchaseUnitCommand(capital.Id, unit3.Id, GridPosition.FrontTop), WorldCommandError.UnitNotAvailable);
+        engine.CheckCommandError(new WorldPurchaseUnitCommand(capital.Id, otherUnit2.Id, GridPosition.FrontTop), WorldCommandError.UnitNotAvailable);
+    }
 }

@@ -324,8 +324,8 @@ internal static class UnitModifierIconResolver
     private static bool HasCriticalHit(UnitModifierEffects effects)
     {
         return effects.CriticalHit is not null ||
-            effects.CriticalHitDamagePercent > 0 ||
-            effects.CriticalHitAccuracy > 0 ||
+            effects.CriticalHitDamagePercent != 0 ||
+            effects.CriticalHitAccuracy != 0 ||
             effects.MaxCriticalHitDamagePercent > 0;
     }
 

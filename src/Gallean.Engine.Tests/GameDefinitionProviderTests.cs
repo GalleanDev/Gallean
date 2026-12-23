@@ -4117,7 +4117,13 @@ public sealed class GameDefinitionProviderTests
             new Db.UnitWorldModifier(new Db.Id("g000um0001"), Db.UnitWorldModifierConditionType.Ruin, new Db.Id("g000um0003")),
             new Db.UnitWorldModifier(new Db.Id("g000um0001"), Db.UnitWorldModifierConditionType.NearbyRuin, new Db.Id("g000um0005"), Radius: 1),
             new Db.UnitWorldModifier(new Db.Id("g000um0001"), Db.UnitWorldModifierConditionType.NearbyFortification, new Db.Id("g000um0002"), Radius: 2),
-            new Db.UnitWorldModifier(new Db.Id("g000um0001"), Db.UnitWorldModifierConditionType.NearbyResourceNode, new Db.Id("g000um0003"), Radius: 3)
+            new Db.UnitWorldModifier(new Db.Id("g000um0001"), Db.UnitWorldModifierConditionType.NearbyResourceNode, new Db.Id("g000um0003"), Radius: 3),
+            new Db.UnitWorldModifier(
+                new Db.Id("g000um0001"),
+                Db.UnitWorldModifierConditionType.ScenarioVariable,
+                new Db.Id("g000um0003"),
+                VariableName: "ARMOR_FLAT",
+                IgnoredByModifierIds: [new Db.Id("g000um0002"), new Db.Id("g000um0005")])
         ];
 
         GlobalDatabase globalDb = commonDb with
@@ -4148,7 +4154,12 @@ public sealed class GameDefinitionProviderTests
             new UnitWorldModifier(new UnitWorldModifierCondition.Ruin(), new UnitModifierDefinitionId("g000um0003")),
             new UnitWorldModifier(new UnitWorldModifierCondition.NearbyRuin(1), new UnitModifierDefinitionId("g000um0005")),
             new UnitWorldModifier(new UnitWorldModifierCondition.NearbyFortification(2), new UnitModifierDefinitionId("g000um0002")),
-            new UnitWorldModifier(new UnitWorldModifierCondition.NearbyResourceNode(3), new UnitModifierDefinitionId("g000um0003"))
+            new UnitWorldModifier(new UnitWorldModifierCondition.NearbyResourceNode(3), new UnitModifierDefinitionId("g000um0003")),
+            new UnitWorldModifier(
+                new UnitWorldModifierCondition.ScenarioVariable(
+                    "ARMOR_FLAT",
+                    [new UnitModifierDefinitionId("g000um0002"), new UnitModifierDefinitionId("g000um0005")]),
+                new UnitModifierDefinitionId("g000um0003"))
         ]));
         Assert.That(otherModifier.WorldModifiers, Is.Empty);
     }
@@ -5654,5 +5665,30 @@ public sealed class GameDefinitionProviderTests
         Assert.That(
             () => new GameDefinitionProvider(globalDb, modId: null),
             Throws.InstanceOf<InvalidOperationException>());
+    }
+
+    [Test]
+    public void ScenarioVariableWithoutVariableTest()
+    {
+        GlobalDatabase commonDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
+
+        List<Db.UnitWorldModifier> worldModifiers =
+        [
+            new Db.UnitWorldModifier(
+                new Db.Id("g000um0001"),
+                Db.UnitWorldModifierConditionType.ScenarioVariable,
+                new Db.Id("g000um0005"),
+                IgnoredByModifierIds: [new Db.Id("g000um0002"), new Db.Id("g000um0003")])
+        ];
+
+        GlobalDatabase globalDb = commonDb with
+        {
+            UnitWorldModifiers = worldModifiers,
+            UnitWorldModifiersByBelongsToId = worldModifiers.ToLookup(entry => entry.BelongsToId)
+        };
+
+        Assert.That(
+            () => new GameDefinitionProvider(globalDb, modId: null),
+            Throws.TypeOf<InvalidDataException>().With.Message.EqualTo("Required game data field is missing."));
     }
 }

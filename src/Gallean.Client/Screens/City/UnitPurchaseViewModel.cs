@@ -1,3 +1,4 @@
+using System.Collections.Immutable;
 using CommunityToolkit.Mvvm.ComponentModel;
 using Gallean.Engine;
 
@@ -52,11 +53,11 @@ internal sealed partial class UnitPurchaseViewModel : AbstractGameScreenViewMode
     private IReadOnlyList<UnitPurchaseItemViewModel> BuildOptions()
     {
         WorldPlayer player = WorldState.Players[ViewPlayerId];
-        WorldRaceDefinition race = GameModel.Definitions.GetRace(player.Race);
+        ImmutableArray<UnitDefinitionId> purchasableUnitIds = ResolvePurchasableUnits();
 
         List<UnitPurchaseItemViewModel> result = [];
 
-        foreach (UnitDefinitionId unitDefinitionId in race.Units)
+        foreach (UnitDefinitionId unitDefinitionId in purchasableUnitIds)
         {
             UnitDefinition definition = GameModel.Definitions.GetUnit(unitDefinitionId);
             string name = GameModel.Texts.GetGlobalText(definition.NameTextId).Text;
@@ -89,6 +90,21 @@ internal sealed partial class UnitPurchaseViewModel : AbstractGameScreenViewMode
         }
 
         return result;
+    }
+
+    private ImmutableArray<UnitDefinitionId> ResolvePurchasableUnits()
+    {
+        ICommandResult<WorldCommandError, WorldEvent, WorldGetPlayerInfoCommand.Result> commandResult =
+            GameModel.World.DryRunCommand(new WorldGetPlayerInfoCommand(ViewPlayerId));
+
+        if (commandResult.Failed)
+        {
+            return [];
+        }
+        else
+        {
+            return commandResult.Data.PurchasableUnitIds;
+        }
     }
 
     private string FormatUnavailability(WorldCommandError error, UnitDefinition definition)

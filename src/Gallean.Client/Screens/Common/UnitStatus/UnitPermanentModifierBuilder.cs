@@ -34,7 +34,8 @@ internal static class UnitPermanentModifierBuilder
         ImmutableArray<UnitModifier> modifiers,
         ImmutableArray<LeaderUpgradeDefinition> leaderUpgrades,
         IGameDefinitionProvider definitions,
-        IGameTextProvider texts)
+        IGameTextProvider texts,
+        IUnitStatsProvider stats)
     {
         List<(LeaderUpgradeDefinition Upgrade, UnitModifier Modifier)> upgradeModifiers = [];
         List<(string Description, UnitModifier Modifier)> describedModifiers = [];
@@ -53,7 +54,10 @@ internal static class UnitPermanentModifierBuilder
                 }
                 else
                 {
-                    UnitModifierDefinition definition = definitions.GetUnitModifier(modifier.DefinitionId);
+                    UnitModifierDefinition definition = definitions.GetUnitModifier(modifier.DefinitionId) with
+                    {
+                        Effects = stats.GetModifierEffects(modifier)
+                    };
                     string? description = UnitModifierFormatter.FormatDescription(definition, texts);
 
                     if (description is not null && !HasOnlyStats(definition))
@@ -80,7 +84,7 @@ internal static class UnitPermanentModifierBuilder
         result.AddRange(BuildLeaderUpgrades(upgradeModifiers, definitions, texts));
         result.AddRange(BuildAbilities(baseAbilities, texts));
         result.AddRange(BuildMoveAbility(baseMoveAbility, texts));
-        result.AddRange(BuildDescriptions(describedModifiers, definitions, texts));
+        result.AddRange(BuildDescriptions(describedModifiers, definitions, texts, stats));
         result.AddRange(BuildEffects(undescribedModifiers, definitions, texts));
         result.AddRange(BuildAttackSource(undescribedModifiers, definitions, texts));
         result.AddRange(BuildStats(otherModifiers, definitions, texts));
@@ -91,7 +95,8 @@ internal static class UnitPermanentModifierBuilder
     private static IEnumerable<UnitPermanentModifierViewModel> BuildDescriptions(
         IReadOnlyList<(string Description, UnitModifier Modifier)> modifiers,
         IGameDefinitionProvider definitions,
-        IGameTextProvider texts)
+        IGameTextProvider texts,
+        IUnitStatsProvider stats)
     {
         ILookup<string, UnitModifier> groups = modifiers.ToLookup(entry => entry.Description, entry => entry.Modifier);
 
@@ -101,7 +106,7 @@ internal static class UnitPermanentModifierBuilder
 
             foreach (UnitModifier modifier in group)
             {
-                builder.Add(definitions.GetUnitModifier(modifier.DefinitionId));
+                builder.Add(definitions.GetUnitModifier(modifier.DefinitionId) with { Effects = stats.GetModifierEffects(modifier) });
             }
 
             if (builder.TryBuild(out UnitModifierDefinition? definition))

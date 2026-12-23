@@ -177,7 +177,8 @@ internal sealed record UnitDetailsViewModel(
             unit.Modifiers,
             GetLeaderUpgrades(owner, definitions),
             definitions,
-            texts);
+            texts,
+            stats);
         bool isUpgradeBlocked = CheckUpgradeBlocked(unit.DefinitionId, unit.IsTypeLocked, experience, owner, stats);
 
         AttackDetails? secondaryAttackDetails;
@@ -262,7 +263,8 @@ internal sealed record UnitDetailsViewModel(
             unit.Modifiers,
             GetLeaderUpgrades(owner, definitions),
             definitions,
-            texts);
+            texts,
+            stats);
 
         AttackDetails? secondaryAttackDetails;
         if (attacks.SecondaryAttack is not null)

@@ -5,6 +5,7 @@ internal static class PlayerIncomeCalculator
     public sealed record IncomeInfo(
         WorldResourceSet Total,
         WorldResourceSet Capital,
+        WorldResourceSet Cities,
         WorldResourceSet ResourceNodes);
 
     private const int PercentMax = 100;
@@ -29,12 +30,16 @@ internal static class PlayerIncomeCalculator
             WorldResourceSet income = Scale(ResourceSetCalculator.Add(raceIncome, nodesIncome), player, state, context);
             WorldResourceSet paidRaceIncome = Scale(raceIncome, player, state, context);
             WorldResourceSet paidNodesIncome = ResourceSetCalculator.Subtract(income, paidRaceIncome);
+            WorldResourceSet scenarioIncome = GetScenarioIncome(player, context.Globals.ScenarioVariableNames.CapitalIncome, state, context);
+            WorldResourceSet capitalIncome = ResourceSetCalculator.Add(paidRaceIncome, scenarioIncome);
+            WorldResourceSet citiesIncome = GetCitiesIncome(player, state, context);
+            WorldResourceSet total = ResourceSetCalculator.Add(ResourceSetCalculator.Add(capitalIncome, citiesIncome), paidNodesIncome);
 
-            return new IncomeInfo(income, paidRaceIncome, paidNodesIncome);
+            return new IncomeInfo(total with { Gold = Math.Max(0, total.Gold) }, capitalIncome, citiesIncome, paidNodesIncome);
         }
         else
         {
-            return new IncomeInfo(WorldResourceSet.Empty, WorldResourceSet.Empty, WorldResourceSet.Empty);
+            return new IncomeInfo(WorldResourceSet.Empty, WorldResourceSet.Empty, WorldResourceSet.Empty, WorldResourceSet.Empty);
         }
     }
 
@@ -43,6 +48,44 @@ internal static class PlayerIncomeCalculator
         WorldResourceSet income = ResourceNodeCalculator.GetIncome(node, context.Globals);
 
         return Scale(income, player, state, context);
+    }
+
+    private static WorldResourceSet GetCitiesIncome(WorldPlayer player, WorldState state, IEngineContext context)
+    {
+        WorldResourceSet income = WorldResourceSet.Empty;
+
+        foreach (WorldFortification fortification in state.Fortifications.Values)
+        {
+            if (fortification is WorldCity city && city.OwnerId == player.Id)
+            {
+                income = ResourceSetCalculator.Add(income, GetCityIncome(player, city.DefinitionId.Level, state, context));
+            }
+        }
+
+        return income;
+    }
+
+    private static WorldResourceSet GetCityIncome(WorldPlayer player, int cityLevel, WorldState state, IEngineContext context)
+    {
+        ScenarioVariableNames names = context.Globals.ScenarioVariableNames;
+
+        return cityLevel switch
+        {
+            1 => GetScenarioIncome(player, names.CityIncomeLevel1, state, context),
+            2 => GetScenarioIncome(player, names.CityIncomeLevel2, state, context),
+            3 => GetScenarioIncome(player, names.CityIncomeLevel3, state, context),
+            4 => GetScenarioIncome(player, names.CityIncomeLevel4, state, context),
+            5 => GetScenarioIncome(player, names.CityIncomeLevel5, state, context),
+            _ => WorldResourceSet.Empty
+        };
+    }
+
+    private static WorldResourceSet GetScenarioIncome(WorldPlayer player, string name, WorldState state, IEngineContext context)
+    {
+        int commonGold = ScenarioVariableCalculator.FindValue(name, state, context.Scenario) ?? 0;
+        int raceGold = ScenarioVariableCalculator.FindRaceValue(player.Race, name, state, context.Scenario) ?? 0;
+
+        return WorldResourceSet.Empty with { Gold = commonGold + raceGold };
     }
 
     private static WorldResourceSet Scale(WorldResourceSet income, WorldPlayer player, WorldState state, IEngineContext context)

@@ -62,7 +62,7 @@ internal partial class WorldEngine
             Map = ExpansionCalculator.ExpandFortificationTerrain(state, Context, updatedCity, terrain, growth)
         };
 
-        state = UnitWorldModifierCalculator.UpdateUnitModifiers(state, Context.Definitions);
+        state = UnitWorldModifierCalculator.UpdateUnitModifiers(state, Context.Definitions, Context.Scenario, Context.Globals);
         state = UnitGroupModifierCalculator.UpdateUnitModifiers(state, Context.Definitions);
 
         return state;

@@ -39,6 +39,13 @@ internal static class UnitModifierCalculator
         return GetEffectsInternal(modifiers, definition, level, hitpoints, definitions, globals, true);
     }
 
+    public static UnitModifierEffects GetUnconditionalEffects(UnitModifier modifier, IGameDefinitionProvider definitions)
+    {
+        UnitModifierDefinition modifierDefinition = definitions.GetUnitModifier(modifier.DefinitionId);
+
+        return ApplyMultiplier(modifier, modifierDefinition.Effects);
+    }
+
     public static bool Compare(int value, int other, UnitModifierCondition.ComparisonType type)
     {
         return type switch
@@ -193,14 +200,16 @@ internal static class UnitModifierCalculator
         {
             if (!isSecondaryAttack)
             {
-                effects.Add(ApplyWeakenSpellResistance(modifier, modifierDefinition.Effects, resistancePercent));
+                effects.Add(ApplyWeakenSpellResistance(modifier, ApplyMultiplier(modifier, modifierDefinition.Effects), resistancePercent));
             }
 
             foreach (UnitModifierConditionalEffects conditionalEffects in modifierDefinition.ConditionalEffects)
             {
                 if (conditionalEffects.IsSecondaryAttack == isSecondaryAttack && conditionalEffects.Conditions.All(conditionFunc))
                 {
-                    effects.Add(ApplyWeakenSpellResistance(modifier, ApplyWounds(conditionalEffects, woundPercent), resistancePercent));
+                    UnitModifierEffects woundEffects = ApplyWounds(conditionalEffects, woundPercent);
+
+                    effects.Add(ApplyWeakenSpellResistance(modifier, ApplyMultiplier(modifier, woundEffects), resistancePercent));
                 }
             }
         }
@@ -224,6 +233,18 @@ internal static class UnitModifierCalculator
         else
         {
             return conditionalEffects.Effects;
+        }
+    }
+
+    private static UnitModifierEffects ApplyMultiplier(UnitModifier modifier, UnitModifierEffects effects)
+    {
+        if (modifier.Multiplier is not null)
+        {
+            return Scale(effects, modifier.Multiplier.Value * PercentMax);
+        }
+        else
+        {
+            return effects;
         }
     }
 
