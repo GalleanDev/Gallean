@@ -153,6 +153,11 @@ internal sealed class TestGameDefinitionProvider : IGameDefinitionProvider
         throw new KeyNotFoundException($"Item definition '{id}' was not found.");
     }
 
+    public ItemDefinition? TryGetItem(ItemDefinitionId id)
+    {
+        return items.GetValueOrDefault(id);
+    }
+
     public WorldPlayerBuildingDefinition GetPlayerBuilding(WorldPlayerBuildingDefinitionId id)
     {
         if (techBuildings.TryGetValue(id, out WorldPlayerBuildingDefinition? building))

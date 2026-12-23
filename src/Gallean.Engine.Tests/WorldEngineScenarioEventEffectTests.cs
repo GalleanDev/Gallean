@@ -2904,6 +2904,66 @@ public sealed class WorldEngineScenarioEventEffectTests
     }
 
     [Test]
+    public void GiveUnknownItemEffectTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(5, 5);
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Human, map);
+        WorldCapital capital = TestHelpers.SimpleCapital(
+            new WorldFortificationId("Capital"),
+            player.Id,
+            new WorldPosition(4, 4),
+            UnitGrid<WorldUnit>.Empty);
+        ItemDefinition itemDefinition = TestHelpers.SimpleItemDefinition(new ItemDefinitionId("Item"), ItemCategory.Valuable);
+        ScenarioEventDefinition scenarioEvent = new(
+            new ScenarioEventId("Event1"),
+            [WorldRace.Human],
+            [WorldRace.Human],
+            [new ScenarioEventFrequencyCondition(1)],
+            [
+                new ScenarioEventGiveItemEffect(new ItemDefinitionId("Unknown"), ScenarioEventGiveItemTarget.TriggererCapital),
+                new ScenarioEventGiveItemEffect(itemDefinition.Id, ScenarioEventGiveItemTarget.TriggererCapital)
+            ],
+            Enabled: true,
+            OccurOnce: true,
+            Chance: 100,
+            Order: 0);
+
+        WorldEngine engine = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(itemDefinition)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithCapital(capital)
+            .WithScenarioEvent(scenarioEvent)
+            .Build();
+
+        engine.CheckCommand(new WorldStartGameCommand(), [
+            new WorldTurnStartingEvent(player.Id),
+            new WorldTurnStartedEvent(player.Id),
+            new WorldTurnResourcesGeneratedEvent(player.Id, new WorldResourceSet(100, 0, 0, 25, 0, 0)),
+            new WorldScenarioEventTriggeringEvent(scenarioEvent.Id, player.Id, new ScenarioEventTurnStartedTrigger(player.Id)),
+            new WorldItemsReceivedEvent(
+                player.Id,
+                new WorldUnitGroup.Fortification(capital.Id),
+                [new WorldItem(new WorldItemId("Item0001"), itemDefinition.Id, Charges: null)]),
+            new WorldScenarioEventTriggeredEvent(scenarioEvent.Id, player.Id, new ScenarioEventTurnStartedTrigger(player.Id))
+        ]);
+
+        Assert.That(engine.State, Is.EqualTo(
+            engine.State with
+            {
+                Fortifications = engine.State.Fortifications.SetItem(
+                    capital.Id,
+                    capital with { Inventory = new WorldInventory([new WorldItem(new WorldItemId("Item0001"), itemDefinition.Id, Charges: null)]) }),
+                ScenarioState = WorldScenarioState.Empty with
+                {
+                    EventStates = ImmutableSortedDictionary<ScenarioEventId, bool>.Empty.Add(scenarioEvent.Id, false)
+                }
+            }));
+    }
+
+    [Test]
     public void GiveItemToTriggererEffectTest()
     {
         WorldMap map = TestHelpers.SimpleMap(10, 10);

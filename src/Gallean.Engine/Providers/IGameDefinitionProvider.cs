@@ -16,6 +16,7 @@ public interface IGameDefinitionProvider
     ImmutableArray<LeaderUpgradeDefinition> GetLeaderUpgrades(LordDefinitionId id);
     UnitModifierDefinition GetUnitModifier(UnitModifierDefinitionId id);
     ItemDefinition GetItem(ItemDefinitionId id);
+    ItemDefinition? TryGetItem(ItemDefinitionId id);
     WorldCityDefinition GetCity(WorldCityDefinitionId id);
     WorldLandmarkDefinition GetLandmark(WorldLandmarkDefinitionId id);
     WorldPlayerBuildingDefinition GetPlayerBuilding(WorldPlayerBuildingDefinitionId id);

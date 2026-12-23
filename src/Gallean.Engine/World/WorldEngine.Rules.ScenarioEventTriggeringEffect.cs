@@ -409,15 +409,16 @@ internal partial class WorldEngine
                 ScenarioEventGiveItemTarget.Triggerer => GetTriggererStack() ?? GetTriggererCapital(),
                 ScenarioEventGiveItemTarget.TriggererCapital => GetTriggererCapital()
             };
+            ItemDefinition? definition = Context.Definitions.TryGetItem(effect.Item);
 
-            if (target is null)
+            if (target is null || definition is null)
             {
                 return Empty(context.State);
             }
 
             WorldItem item = WorldItemFactory.Create(
                 WorldCommandHelpers.GenerateItemId(context.State),
-                Context.Definitions.GetItem(effect.Item),
+                definition,
                 Context.Globals);
             WorldItemsReceivedEvent receivedEvent = new(context.TriggeredEvent.TriggererId, target, [item]);
             WorldInventory inventory = WorldUnitGroupCalculator.GetInventory(context.State, target);

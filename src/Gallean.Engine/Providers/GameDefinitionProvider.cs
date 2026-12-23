@@ -147,6 +147,11 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
         throw new GameDefinitionNotFoundException(id.ToString(), $"Item definition '{id}' was not found.");
     }
 
+    public ItemDefinition? TryGetItem(ItemDefinitionId id)
+    {
+        return items.GetValueOrDefault(id);
+    }
+
     public WorldLandmarkDefinition GetLandmark(WorldLandmarkDefinitionId id)
     {
         if (landmarks.TryGetValue(id, out WorldLandmarkDefinition? definition))
