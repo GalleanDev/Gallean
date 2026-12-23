@@ -85,10 +85,10 @@ public sealed class UnitDetailsViewModelTests
             null,
             null,
             [
-                new StatRowViewModel(IconMoniker.Target, "Targets", new StatValueViewModel(new TextSpans([new TextSpan("1", TextStyle.Bold), new TextSpan(" ", TextStyle.None), new TextSpan("(Melee)", TextStyle.Italic)]), 0), null, null),
-                new StatRowViewModel(IconMoniker.Armor, "Armor", new StatValueViewModel(TextSpans.FromText("0"), 0), null, null),
-                new StatRowViewModel(IconMoniker.Accuracy, "Accuracy", new StatValueViewModel(TextSpans.FromText("100%"), 0), null, null),
-                new StatRowViewModel(IconMoniker.Initiative, "Initiative", new StatValueViewModel(TextSpans.FromText("50"), 0), null, null)
+                new StatRowViewModel(IconMoniker.Target, "Targets", new StatValueViewModel(new TextSpans([new TextSpan("1", TextStyle.Bold), new TextSpan(" ", TextStyle.None), new TextSpan("(Melee)", TextStyle.Italic)]), 0), null, null, new AttackReachViewModel([new AttackReachDiagram(BattleSide.Attacker, GridPosition.BackCenter, BattleSide.Attacker, GridPosition.FrontCenter, [new AttackReachTile(GridPosition.FrontBottom, AttackReachTileFill.None, AttackReachTileOutline.Solid), new AttackReachTile(GridPosition.FrontCenter, AttackReachTileFill.Solid, AttackReachTileOutline.Solid), new AttackReachTile(GridPosition.FrontTop, AttackReachTileFill.None, AttackReachTileOutline.Solid), new AttackReachTile(GridPosition.BackBottom, AttackReachTileFill.None, AttackReachTileOutline.Solid), new AttackReachTile(GridPosition.BackCenter, AttackReachTileFill.None, AttackReachTileOutline.Solid), new AttackReachTile(GridPosition.BackTop, AttackReachTileFill.None, AttackReachTileOutline.Solid)], Theme.Parchment.IncreaseColor, 0.0, 0, [], null)])),
+                new StatRowViewModel(IconMoniker.Armor, "Armor", new StatValueViewModel(TextSpans.FromText("0"), 0), null, null, null),
+                new StatRowViewModel(IconMoniker.Accuracy, "Accuracy", new StatValueViewModel(TextSpans.FromText("100%"), 0), null, null, null),
+                new StatRowViewModel(IconMoniker.Initiative, "Initiative", new StatValueViewModel(TextSpans.FromText("50"), 0), null, null, null)
             ],
             new UnitWardGridViewModel(
             [

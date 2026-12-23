@@ -55,7 +55,7 @@ public sealed class ItemDetailsViewModelTests
             Attack: null,
             Summons: [],
             [
-                new StatRowViewModel(IconMoniker.Hitpoint, "Drain life 25%", new StatValueViewModel(TextSpans.Empty, 0), null, null)
+                new StatRowViewModel(IconMoniker.Hitpoint, "Drain life 25%", new StatValueViewModel(TextSpans.Empty, 0), null, null, null)
             ],
             SpellEffect: null,
             CastingCost: null,
@@ -124,9 +124,9 @@ public sealed class ItemDetailsViewModelTests
             Attack: null,
             Summons: [],
             [
-                new StatRowViewModel(IconMoniker.Armor, "Armor", new StatValueViewModel(TextSpans.FromText("+5"), 0), null, null),
-                new StatRowViewModel(IconMoniker.Damage, "Damage", new StatValueViewModel(TextSpans.FromText("+10%"), 0), null, null),
-                new StatRowViewModel(IconMoniker.Damage, "Attack type: Heal", new StatValueViewModel(TextSpans.Empty, 0), null, null)
+                new StatRowViewModel(IconMoniker.Armor, "Armor", new StatValueViewModel(TextSpans.FromText("+5"), 0), null, null, null),
+                new StatRowViewModel(IconMoniker.Damage, "Damage", new StatValueViewModel(TextSpans.FromText("+10%"), 0), null, null, null),
+                new StatRowViewModel(IconMoniker.Damage, "Attack type: Heal", new StatValueViewModel(TextSpans.Empty, 0), null, null, null)
             ],
             SpellEffect: null,
             CastingCost: null,
