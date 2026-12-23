@@ -26,6 +26,8 @@ internal static class UnitPermanentModifierBuilder
         ];
     }
 
+    private sealed record Entry(UnitModifierSource Source, UnitModifierDefinition Definition);
+
     private static readonly GlobalTextId MissingDescriptionTextId = new("x000tg6000");
 
     public static UnitPermanentModifierListViewModel Build(
@@ -38,8 +40,8 @@ internal static class UnitPermanentModifierBuilder
     {
         List<(LeaderUpgradeDefinition Upgrade, UnitModifier Modifier)> upgradeModifiers = [];
         List<(string Description, UnitModifier Modifier)> describedModifiers = [];
-        List<UnitModifier> undescribedModifiers = [];
-        List<UnitModifier> otherModifiers = [];
+        List<Entry> undescribedModifiers = [];
+        List<Entry> otherModifiers = [];
 
         foreach (UnitModifier modifier in modifiers)
         {
@@ -59,13 +61,18 @@ internal static class UnitPermanentModifierBuilder
                     if (description is not null && !HasOnlyStats(definition))
                     {
                         describedModifiers.Add((description, modifier));
+                        otherModifiers.Add(new Entry(modifier.Source, definition));
                     }
                     else
                     {
-                        undescribedModifiers.Add(modifier);
-                    }
+                        foreach (UnitModifierEffects effects in GetUnconditionalEffects(definition))
+                        {
+                            Entry entry = new(modifier.Source, definition with { Effects = effects });
 
-                    otherModifiers.Add(modifier);
+                            undescribedModifiers.Add(entry);
+                            otherModifiers.Add(entry);
+                        }
+                    }
                 }
             }
         }
@@ -77,6 +84,7 @@ internal static class UnitPermanentModifierBuilder
         result.AddRange(BuildMoveAbility(baseMoveAbility, texts));
         result.AddRange(BuildDescriptions(describedModifiers, definitions, texts));
         result.AddRange(BuildEffects(undescribedModifiers, definitions, texts));
+        result.AddRange(BuildAttackSource(undescribedModifiers, definitions, texts));
         result.AddRange(BuildStats(otherModifiers, definitions, texts));
 
         return new UnitPermanentModifierListViewModel(result);
@@ -158,7 +166,15 @@ internal static class UnitPermanentModifierBuilder
 
         foreach (IGrouping<(string Name, string Description), UnitModifierDefinition> group in groups)
         {
-            UnitModifierBuilder builder = new UnitModifierBuilder().AddRange(group);
+            UnitModifierBuilder builder = new();
+
+            foreach (UnitModifierDefinition modifier in group)
+            {
+                foreach (UnitModifierEffects modifierEffects in GetUnconditionalEffects(modifier))
+                {
+                    builder.Add(modifier with { Effects = modifierEffects });
+                }
+            }
 
             if (builder.TryBuild(out UnitModifierDefinition? definition))
             {
@@ -176,13 +192,13 @@ internal static class UnitPermanentModifierBuilder
     }
 
     private static IEnumerable<UnitPermanentModifierViewModel> BuildEffects(
-        IReadOnlyList<UnitModifier> modifiers,
+        IReadOnlyList<Entry> modifiers,
         IGameDefinitionProvider definitions,
         IGameTextProvider texts)
     {
         ILookup<(string Effects, UnitModifierSource Source), UnitModifierDefinition> groups = modifiers.ToLookup(
-            modifier => (FormatEffects(WithoutStats(definitions.GetUnitModifier(modifier.DefinitionId)), definitions, texts), modifier.Source),
-            modifier => WithoutStats(definitions.GetUnitModifier(modifier.DefinitionId)));
+            modifier => (FormatEffects(WithoutAttackSource(WithoutStats(modifier.Definition)), definitions, texts), modifier.Source),
+            modifier => WithoutAttackSource(WithoutStats(modifier.Definition)));
 
         foreach (IGrouping<(string Effects, UnitModifierSource Source), UnitModifierDefinition> group in groups)
         {
@@ -201,8 +217,37 @@ internal static class UnitPermanentModifierBuilder
         }
     }
 
+    private static IEnumerable<UnitPermanentModifierViewModel> BuildAttackSource(
+        IReadOnlyList<Entry> modifiers,
+        IGameDefinitionProvider definitions,
+        IGameTextProvider texts)
+    {
+        Entry? last = null;
+
+        foreach (Entry modifier in modifiers)
+        {
+            if (modifier.Definition.Effects.AttackSource is not null)
+            {
+                last = modifier;
+            }
+        }
+
+        if (last is not null)
+        {
+            UnitModifierDefinition definition = WithOnlyAttackSource(last.Definition);
+
+            yield return new UnitPermanentModifierViewModel(
+                UnitModifierIconResolver.Resolve(definition, definitions),
+                FormatEffects(definition, definitions, texts),
+                null,
+                FormatSource(last.Source),
+                null,
+                1);
+        }
+    }
+
     private static IEnumerable<UnitPermanentModifierViewModel> BuildStats(
-        IReadOnlyList<UnitModifier> modifiers,
+        IReadOnlyList<Entry> modifiers,
         IGameDefinitionProvider definitions,
         IGameTextProvider texts)
     {
@@ -210,11 +255,9 @@ internal static class UnitPermanentModifierBuilder
         {
             UnitModifierBuilder builder = new();
 
-            foreach (UnitModifier modifier in modifiers)
+            foreach (Entry modifier in modifiers)
             {
-                UnitModifierDefinition definition = definitions.GetUnitModifier(modifier.DefinitionId);
-
-                builder.Add(WithOnlyStat(definition, stat));
+                builder.Add(WithOnlyStat(modifier.Definition, stat));
             }
 
             if (builder.TryBuild(out UnitModifierDefinition? total) && stat.Get(total) != default)
@@ -223,7 +266,7 @@ internal static class UnitPermanentModifierBuilder
                     UnitModifierIconResolver.Resolve(total, definitions),
                     FormatEffects(total, definitions, texts),
                     null,
-                    FormatStatSources(stat, modifiers, definitions),
+                    FormatStatSources(stat, modifiers),
                     null,
                     1);
             }
@@ -253,6 +296,35 @@ internal static class UnitPermanentModifierBuilder
                modifier.ConditionalEffects.IsEmpty &&
                modifier.GroupModifiers.IsEmpty &&
                modifier.WorldModifiers.IsEmpty;
+    }
+
+    private static IReadOnlyList<UnitModifierEffects> GetUnconditionalEffects(UnitModifierDefinition modifier)
+    {
+        List<UnitModifierEffects> result = [modifier.Effects];
+
+        foreach (UnitModifierConditionalEffects conditionalEffects in modifier.ConditionalEffects)
+        {
+            if (conditionalEffects.Conditions.IsEmpty &&
+                !conditionalEffects.IsWoundScaled &&
+                !result.Contains(conditionalEffects.Effects))
+            {
+                result.Add(conditionalEffects.Effects);
+            }
+        }
+
+        return result;
+    }
+
+    private static UnitModifierDefinition WithOnlyAttackSource(UnitModifierDefinition modifier)
+    {
+        UnitModifierDefinition withoutEffects = WithoutEffects(modifier);
+
+        return withoutEffects with { Effects = withoutEffects.Effects with { AttackSource = modifier.Effects.AttackSource } };
+    }
+
+    private static UnitModifierDefinition WithoutAttackSource(UnitModifierDefinition modifier)
+    {
+        return modifier with { Effects = modifier.Effects with { AttackSource = null } };
     }
 
     private static UnitModifierDefinition WithOnlyStat(UnitModifierDefinition modifier, Stat stat)
@@ -395,7 +467,7 @@ internal static class UnitPermanentModifierBuilder
         return string.Join(", ", sources);
     }
 
-    private static string FormatStatSources(Stat stat, IReadOnlyList<UnitModifier> modifiers, IGameDefinitionProvider definitions)
+    private static string FormatStatSources(Stat stat, IReadOnlyList<Entry> modifiers)
     {
         List<string> sources = [];
         List<string> sourcesWithValues = [];
@@ -404,11 +476,11 @@ internal static class UnitPermanentModifierBuilder
         {
             UnitModifierBuilder builder = new();
 
-            foreach (UnitModifier modifier in modifiers)
+            foreach (Entry modifier in modifiers)
             {
                 if (modifier.Source == source)
                 {
-                    builder.Add(WithOnlyStat(definitions.GetUnitModifier(modifier.DefinitionId), stat));
+                    builder.Add(WithOnlyStat(modifier.Definition, stat));
                 }
             }
 

@@ -6836,4 +6836,102 @@ public sealed class StackTabViewModelTests
                 new UnitPermanentModifierViewModel(IconMoniker.ThiefSpy, "+10 thief protection", null, "Permanent", null, 1)
             ])));
     }
+
+    [Test]
+    public void InspectUnconditionalModifierEffectsTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(8, 8);
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Human, map);
+
+        UnitModifierDefinition sword = TestHelpers.SimpleModifier("sword") with
+        {
+            DescriptionTextId = new GlobalTextId("x000tg6000"),
+            Effects = TestHelpers.SimpleModifierEffects() with { RegenerationPercent = 15 },
+            ConditionalEffects =
+            [
+                new UnitModifierConditionalEffects([], TestHelpers.SimpleModifierEffects() with { Damage = new UnitStatModifier(0, 20, 0) }, IsSecondaryAttack: false, IsWoundScaled: false),
+                new UnitModifierConditionalEffects([], TestHelpers.SimpleModifierEffects() with { Damage = new UnitStatModifier(0, 20, 0) }, IsSecondaryAttack: true, IsWoundScaled: false),
+                new UnitModifierConditionalEffects([], TestHelpers.SimpleModifierEffects() with { RegenerationPercent = 15 }, IsSecondaryAttack: true, IsWoundScaled: false),
+                new UnitModifierConditionalEffects([], TestHelpers.SimpleModifierEffects() with { AttackSource = UnitAttackSource.Fire }, IsSecondaryAttack: false, IsWoundScaled: false),
+                new UnitModifierConditionalEffects([], TestHelpers.SimpleModifierEffects() with { DrainPercent = 25 }, IsSecondaryAttack: true, IsWoundScaled: false),
+                new UnitModifierConditionalEffects(
+                    [new UnitModifierCondition.HitpointsPercent(UnitModifierCondition.ComparisonType.GreaterOrEqual, 100)],
+                    TestHelpers.SimpleModifierEffects() with { Accuracy = new UnitStatModifier(10, 0, 0) },
+                    IsSecondaryAttack: false,
+                    IsWoundScaled: false)
+            ]
+        };
+        UnitModifierDefinition orb = TestHelpers.SimpleModifier("orb") with
+        {
+            DescriptionTextId = new GlobalTextId("x000tg6000"),
+            ConditionalEffects =
+            [
+                new UnitModifierConditionalEffects([], TestHelpers.SimpleModifierEffects() with { AttackSource = UnitAttackSource.Life }, IsSecondaryAttack: false, IsWoundScaled: false)
+            ]
+        };
+        UnitModifierDefinition naturalArmor = TestHelpers.SimpleModifier("natural-armor") with
+        {
+            ConditionalEffects =
+            [
+                new UnitModifierConditionalEffects([], TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(20, 0, 0) }, IsSecondaryAttack: false, IsWoundScaled: false)
+            ]
+        };
+        UnitDefinition leaderDefinition = TestHelpers.SimpleLeaderDefinition(
+            TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
+            movementPoints: 20, leadership: 3);
+
+        WorldUnit leader = new(new WorldUnitId("leader"), leaderDefinition.Id, 100, 0, leaderDefinition.Level, [UnitModifier.FromEquipment(sword.Id), UnitModifier.FromEquipment(orb.Id), UnitModifier.Permanent(naturalArmor.Id)], null, false);
+        IGameDefinitionProvider stackDefinitions = new TestGameDefinitionProviderBuilder()
+            .AddUnit(leaderDefinition)
+            .AddUnitModifier(sword)
+            .AddUnitModifier(orb)
+            .AddUnitModifier(naturalArmor)
+            .Build();
+
+        WorldStack stack = TestHelpers.SimpleStack(
+            new WorldStackId("Virgile"),
+            player.Id,
+            new WorldPosition(4, 4),
+            TestHelpers.StackUnitGrid(stackDefinitions, [(leader, GridPosition.FrontBottom)]),
+            movementPoints: 20);
+
+        (GameSession session, _) = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithDefinition(leaderDefinition)
+            .WithDefinition(sword)
+            .WithDefinition(orb)
+            .WithDefinition(naturalArmor)
+            .WithLeaderUpgrade(new LeaderUpgradeDefinition(
+                player.LordId,
+                naturalArmor.Id,
+                MinLevel: 3,
+                LeaderCategory: null,
+                Priority: 99,
+                new GlobalTextId("natural-armor-name"),
+                new GlobalTextId("natural-armor-description")))
+            .WithStack(stack)
+            .WithSubrace(TestHelpers.NeutralSubrace)
+            .BuildSession();
+
+        session.World.DispatchCommand(new WorldStartGameCommand());
+
+        GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
+        GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
+        ManagementScreenViewModel management = new(gameModel, gameViewModel, ManagementScreenType.Stack, null, ScreenMusic.Keep, null, owner => new StackTabViewModel(gameModel, gameViewModel, owner, stack.Id));
+        StackTabViewModel screen = Assert.IsOfType<StackTabViewModel>(management.Tab);
+
+        UnitDetailsViewModel leaderDetails = Assert.NotNull(FindSlot(screen.UnitGrid, GridPosition.FrontBottom).Details);
+
+        Assert.That(leaderDetails.PermanentModifiers, Is.EqualTo(new UnitPermanentModifierListViewModel(
+            [
+                new UnitPermanentModifierViewModel(IconMoniker.Armor, "natural-armor-name", "natural-armor-description", "Permanent", "+20 armor", 1),
+                new UnitPermanentModifierViewModel(IconMoniker.Heal, "+15% regeneration", null, "From equipment", null, 1),
+                new UnitPermanentModifierViewModel(IconMoniker.Hitpoint, "Drain life 25%", null, "From equipment", null, 1),
+                new UnitPermanentModifierViewModel(IconMoniker.Damage, "Attack source: Life", null, "From equipment", null, 1),
+                new UnitPermanentModifierViewModel(IconMoniker.Damage, "+20% damage", null, "From equipment", null, 1)
+            ])));
+    }
 }
