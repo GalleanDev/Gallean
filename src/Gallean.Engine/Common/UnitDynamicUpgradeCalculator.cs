@@ -28,7 +28,8 @@ internal static class UnitDynamicUpgradeCalculator
     {
         if (IsSameAttack(attack, definition.Attack) ||
             attack.Id == definition.Attack.AlternativeAttackId ||
-            IsSameAttack(attack, definition.SecondaryAttack))
+            IsSameAttack(attack, definition.SecondaryAttack) ||
+            attack.Id == definition.SecondaryAttack?.AlternativeAttackId)
         {
             return Calculate(definition, level, definitions);
         }

@@ -58,18 +58,8 @@ internal static partial class BattleAttackCalculator
 
         UnitAttacks attackerAttacks = context.UnitStats.GetBattleUnitAttacks(state, attackerId);
         UnitAttackDefinition attack = attackerAttacks.Attack;
-        UnitAttackDefinition? alternativeAttack;
-
-        if (attack.AlternativeAttackId is { } alternativeAttackId)
-        {
-            alternativeAttack = context.Definitions.GetAttack(alternativeAttackId);
-        }
-        else
-        {
-            alternativeAttack = null;
-        }
-
-        ImmutableArray<UnitAttackDefinition> attacks = GetAttacks(context, attacker, attackerAttacks, attack);
+        UnitAttackDefinition? alternativeAttack = GetAlternativeAttack(context, attack);
+        ImmutableArray<UnitAttackDefinition> attacks = GetAttacks(state, context, attacker, attackerAttacks, attack);
         AttackInfo info = GetAttackInfo(state, context, attackerId, target, attacks);
 
         if (info.Error is null)
@@ -79,7 +69,7 @@ internal static partial class BattleAttackCalculator
 
         if (alternativeAttack is not null && CanUseAlternativeAttack(state, context, attackerId, attack))
         {
-            ImmutableArray<UnitAttackDefinition> alternativeAttacks = GetAttacks(context, attacker, attackerAttacks, alternativeAttack);
+            ImmutableArray<UnitAttackDefinition> alternativeAttacks = GetAttacks(state, context, attacker, attackerAttacks, alternativeAttack);
             AttackInfo alternativeInfo = GetAttackInfo(state, context, attackerId, target, alternativeAttacks);
 
             if (alternativeInfo.Error is null)
@@ -361,7 +351,20 @@ internal static partial class BattleAttackCalculator
         }
     }
 
+    private static UnitAttackDefinition? GetAlternativeAttack(IEngineContext context, UnitAttackDefinition attack)
+    {
+        if (attack.AlternativeAttackId is { } alternativeAttackId)
+        {
+            return context.Definitions.GetAttack(alternativeAttackId);
+        }
+        else
+        {
+            return null;
+        }
+    }
+
     private static ImmutableArray<UnitAttackDefinition> GetAttacks(
+        BattleState state,
         IEngineContext context,
         BattleUnit attacker,
         UnitAttacks attackerAttacks,
@@ -372,10 +375,22 @@ internal static partial class BattleAttackCalculator
 
         attacks.Add(attack);
 
-        if (attackerAttacks.SecondaryAttack is not null &&
-            attackerAttacks.SecondaryAttack.Type.GetInfo().TargetType == targetType)
+        if (attackerAttacks.SecondaryAttack is not null)
         {
-            attacks.Add(attackerAttacks.SecondaryAttack);
+            UnitAttackDefinition secondaryAttack = attackerAttacks.SecondaryAttack;
+            UnitAttackDefinition alternativeAttack = GetAlternativeAttack(context, secondaryAttack) ?? secondaryAttack;
+
+            if (alternativeAttack.Type.GetInfo().TargetType == targetType)
+            {
+                if (CanUseAlternativeAttack(state, context, attacker.Id, secondaryAttack))
+                {
+                    attacks.Add(alternativeAttack);
+                }
+                else
+                {
+                    attacks.Add(secondaryAttack);
+                }
+            }
         }
 
         foreach (UnitAttackDefinitionId equipmentAttackId in attacker.EquipmentAttackIds)

@@ -1342,4 +1342,585 @@ public sealed class BattleEngineDoppelgangerAttackTests
             new BattleAttackCommand(doppelganger.Id, new BattleAttackUnitTarget(doppelganger.Id)),
             BattleCommandError.TargetIncorrect);
     }
+
+    [Test]
+    public void SecondaryAfterDamageTest()
+    {
+        UnitAttackDefinition slashAttack = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("slash"), initiative: 50, damage: 30, accuracy: 100, reach: UnitAttackReach.Any);
+        UnitAttackDefinition doppelgangerAttack = DoppelgangerDefinition().Attack with
+        {
+            AlternativeAttackId = slashAttack.Id
+        };
+        UnitDefinition shapeshifterDefinition = TestHelpers.SimpleUnitDefinition("shapeshifter", maxHitpoints: 60, initiative: 50, damage: 20) with
+        {
+            Level = 3,
+            SecondaryAttack = doppelgangerAttack
+        };
+        UnitDefinition knightDefinition = TestHelpers.SimpleUnitDefinition("knight", maxHitpoints: 120, initiative: 40, damage: 25) with
+        {
+            Level = 2
+        };
+
+        BattleUnit shapeshifter = new(new BattleUnitId(0), null, shapeshifterDefinition.Id, BattleSide.Attacker, 30, 0, 0, 3, [], [], null, [], null, false);
+        BattleUnit knight = new(new BattleUnitId(1), null, knightDefinition.Id, BattleSide.Defender, 120, 0, 0, 2, [], [], null, [], null, false);
+
+        BattleEngine engine = new TestBattleEngineBuilder()
+            .WithDefinition(shapeshifterDefinition)
+            .WithDefinition(knightDefinition)
+            .WithDefinition(slashAttack)
+            .WithAttacker(shapeshifter, GridPosition.FrontBottom)
+            .WithDefender(knight, GridPosition.FrontBottom)
+            .Build();
+
+        engine.CheckCommand(new BattleAttackCommand(shapeshifter.Id, new BattleAttackUnitTarget(knight.Id)),
+        [
+            new BattleUnitAttackEvent(shapeshifter.Id, new BattleAttackUnitTarget(knight.Id), [shapeshifterDefinition.Attack.Id, doppelgangerAttack.Id]),
+            new BattleUnitAttackedEvent(shapeshifter.Id, knight.Id, shapeshifterDefinition.Attack.Id),
+            new BattleUnitAttackHitEvent(shapeshifter.Id, knight.Id, shapeshifterDefinition.Attack.Id, 20),
+            new BattleUnitTransformAppliedEvent(shapeshifter.Id, shapeshifter.Id, BattleTransformType.Doppelganger, knightDefinition.Id, 2, 60, 120, null),
+            new BattleUnitTurnEndingEvent(shapeshifter.Id),
+            new BattleUnitTurnEndedEvent(shapeshifter.Id),
+            new BattleUnitTurnStartedEvent(new BattleUnitTurn(knight.Id, BattleUnitTurnType.Normal))
+        ]);
+
+        BattleUnit transformed = shapeshifter with
+        {
+            DefinitionId = knightDefinition.Id,
+            Hitpoints = 60,
+            Level = 2,
+            StatusEffects = [new BattleTransformStatusEffect(BattleTransformType.Doppelganger, shapeshifterDefinition.Id, 3, null)]
+        };
+
+        Assert.That(engine.State, Is.EqualTo(
+            engine.State with
+            {
+                AttackerGrid = new UnitGrid<BattleUnit>.Builder()
+                    .Place(transformed, GridPosition.FrontBottom, false)
+                    .Build(),
+                DefenderGrid = new UnitGrid<BattleUnit>.Builder()
+                    .Place(knight with { Hitpoints = 100 }, GridPosition.FrontBottom, false)
+                    .Build(),
+                CurrentUnitTurn = new BattleUnitTurn(knight.Id, BattleUnitTurnType.Normal),
+                CurrentRound = BattleRound.Normal(1)
+            }));
+    }
+
+    [Test]
+    public void SecondaryAfterFearTest()
+    {
+        UnitAttackDefinition slashAttack = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("slash"), initiative: 50, damage: 30, accuracy: 100, reach: UnitAttackReach.Any);
+        UnitAttackDefinition doppelgangerAttack = DoppelgangerDefinition().Attack with
+        {
+            AlternativeAttackId = slashAttack.Id
+        };
+        UnitDefinition baronessDefinition = TestHelpers.SimpleUnitDefinition("baroness", maxHitpoints: 60, initiative: 50, damage: 0) with
+        {
+            Level = 3,
+            Attack = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("baroness"), initiative: 50, damage: 0, accuracy: 100, reach: UnitAttackReach.Any) with
+            {
+                Type = UnitAttackType.Fear,
+                Source = UnitAttackSource.Mind
+            },
+            SecondaryAttack = doppelgangerAttack
+        };
+        UnitDefinition knightDefinition = TestHelpers.SimpleUnitDefinition("knight", maxHitpoints: 120, initiative: 40, damage: 25) with
+        {
+            Level = 2
+        };
+
+        BattleUnit baroness = new(new BattleUnitId(0), null, baronessDefinition.Id, BattleSide.Attacker, 60, 0, 0, 3, [], [], null, [], null, false);
+        BattleUnit knight = new(new BattleUnitId(1), null, knightDefinition.Id, BattleSide.Defender, 120, 0, 0, 2, [], [], null, [], null, false);
+        BattleUnit squire = new(new BattleUnitId(2), null, knightDefinition.Id, BattleSide.Defender, 120, 0, 0, 2, [], [], null, [], null, false);
+
+        BattleEngine engine = new TestBattleEngineBuilder()
+            .WithDefinition(baronessDefinition)
+            .WithDefinition(knightDefinition)
+            .WithDefinition(slashAttack)
+            .WithAttacker(baroness, GridPosition.FrontBottom)
+            .WithDefender(knight, GridPosition.FrontBottom)
+            .WithDefender(squire, GridPosition.FrontTop)
+            .Build();
+
+        engine.CheckCommand(new BattleAttackCommand(baroness.Id, new BattleAttackUnitTarget(squire.Id)),
+        [
+            new BattleUnitAttackEvent(baroness.Id, new BattleAttackUnitTarget(squire.Id), [baronessDefinition.Attack.Id, doppelgangerAttack.Id]),
+            new BattleUnitAttackedEvent(baroness.Id, squire.Id, baronessDefinition.Attack.Id),
+            new BattleUnitAttackHitEvent(baroness.Id, squire.Id, baronessDefinition.Attack.Id, 0),
+            new BattleUnitRetreatingEvent(squire.Id, 1),
+            new BattleUnitTransformAppliedEvent(baroness.Id, baroness.Id, BattleTransformType.Doppelganger, knightDefinition.Id, 2, 120, 120, null),
+            new BattleUnitTurnEndingEvent(baroness.Id),
+            new BattleUnitTurnEndedEvent(baroness.Id),
+            new BattleUnitTurnStartedEvent(new BattleUnitTurn(knight.Id, BattleUnitTurnType.Normal))
+        ]);
+    }
+
+    [Test]
+    public void SecondaryAfterBlisterAttacksTwiceTest()
+    {
+        UnitAttackDefinition slashAttack = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("slash"), initiative: 50, damage: 30, accuracy: 100, reach: UnitAttackReach.Any);
+        UnitAttackDefinition doppelgangerAttack = DoppelgangerDefinition().Attack with
+        {
+            AlternativeAttackId = slashAttack.Id
+        };
+        UnitDefinition minionDefinition = TestHelpers.SimpleUnitDefinition("minion", maxHitpoints: 60, initiative: 50, damage: 15) with
+        {
+            Level = 3,
+            Attack = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("minion"), initiative: 50, damage: 15, accuracy: 100, reach: UnitAttackReach.Any) with
+            {
+                Type = UnitAttackType.Blister,
+                Source = UnitAttackSource.Fire
+            },
+            AttacksTwice = true,
+            SecondaryAttack = doppelgangerAttack
+        };
+        UnitDefinition knightDefinition = TestHelpers.SimpleUnitDefinition("knight", maxHitpoints: 120, initiative: 40, damage: 25) with
+        {
+            Level = 2
+        };
+
+        BattleUnit minion = new(new BattleUnitId(0), null, minionDefinition.Id, BattleSide.Attacker, 60, 0, 0, 3, [], [], null, [], null, false);
+        BattleUnit knight = new(new BattleUnitId(1), null, knightDefinition.Id, BattleSide.Defender, 120, 0, 0, 2, [], [], null, [], null, false);
+
+        BattleEngine engine = new TestBattleEngineBuilder()
+            .WithDefinition(minionDefinition)
+            .WithDefinition(knightDefinition)
+            .WithDefinition(slashAttack)
+            .WithAttacker(minion, GridPosition.FrontBottom)
+            .WithDefender(knight, GridPosition.FrontBottom)
+            .Build();
+
+        engine.CheckCommand(new BattleAttackCommand(minion.Id, new BattleAttackUnitTarget(knight.Id)),
+        [
+            new BattleUnitAttackEvent(minion.Id, new BattleAttackUnitTarget(knight.Id), [minionDefinition.Attack.Id, doppelgangerAttack.Id]),
+            new BattleUnitAttackedEvent(minion.Id, knight.Id, minionDefinition.Attack.Id),
+            new BattleUnitAttackHitEvent(minion.Id, knight.Id, minionDefinition.Attack.Id, 0),
+            new BattleUnitEffectAppliedEvent(minion.Id, knight.Id, new BattleBlisterStatusEffect(1, 15)),
+            new BattleUnitTransformAppliedEvent(minion.Id, minion.Id, BattleTransformType.Doppelganger, knightDefinition.Id, 2, 120, 120, null),
+            new BattleUnitTurnEndingEvent(minion.Id),
+            new BattleUnitTurnEndedEvent(minion.Id),
+            new BattleUnitTurnStartedEvent(new BattleUnitTurn(minion.Id, BattleUnitTurnType.SecondAttack))
+        ]);
+
+        engine.CheckCommand(new BattleAttackCommand(minion.Id, new BattleAttackUnitTarget(knight.Id)),
+        [
+            new BattleUnitAttackEvent(minion.Id, new BattleAttackUnitTarget(knight.Id), [knightDefinition.Attack.Id]),
+            new BattleUnitAttackedEvent(minion.Id, knight.Id, knightDefinition.Attack.Id),
+            new BattleUnitAttackHitEvent(minion.Id, knight.Id, knightDefinition.Attack.Id, 25),
+            new BattleUnitTurnEndingEvent(minion.Id),
+            new BattleUnitTurnEndedEvent(minion.Id),
+            new BattleUnitTurnStartedEvent(new BattleUnitTurn(knight.Id, BattleUnitTurnType.Normal)),
+            new BattleUnitDamagedByEffectEvent(knight.Id, new BattleBlisterStatusEffect(1, 15), 15, 80),
+            new BattleUnitEffectDurationDecreasedEvent(knight.Id),
+            new BattleUnitEffectExpiredEvent(knight.Id, new BattleBlisterStatusEffect(0, 15))
+        ]);
+    }
+
+    [Test]
+    public void SecondaryAfterMissTest()
+    {
+        UnitAttackDefinition slashAttack = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("slash"), initiative: 50, damage: 30, accuracy: 100, reach: UnitAttackReach.Any);
+        UnitAttackDefinition doppelgangerAttack = DoppelgangerDefinition().Attack with
+        {
+            AlternativeAttackId = slashAttack.Id
+        };
+        UnitDefinition shapeshifterDefinition = TestHelpers.SimpleUnitDefinition("shapeshifter", maxHitpoints: 60, initiative: 50, damage: 20) with
+        {
+            Level = 3,
+            Attack = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("shapeshifter"), initiative: 50, damage: 20, accuracy: 10, reach: UnitAttackReach.Any),
+            SecondaryAttack = doppelgangerAttack
+        };
+        UnitDefinition knightDefinition = TestHelpers.SimpleUnitDefinition("knight", maxHitpoints: 120, initiative: 40, damage: 25) with
+        {
+            Level = 2
+        };
+
+        BattleUnit shapeshifter = new(new BattleUnitId(0), null, shapeshifterDefinition.Id, BattleSide.Attacker, 60, 0, 0, 3, [], [], null, [], null, false);
+        BattleUnit knight = new(new BattleUnitId(1), null, knightDefinition.Id, BattleSide.Defender, 120, 0, 0, 2, [], [], null, [], null, false);
+
+        BattleEngine engine = new TestBattleEngineBuilder()
+            .WithDefinition(shapeshifterDefinition)
+            .WithDefinition(knightDefinition)
+            .WithDefinition(slashAttack)
+            .WithAttacker(shapeshifter, GridPosition.FrontBottom)
+            .WithDefender(knight, GridPosition.FrontBottom)
+            .WithRandom(new TestSequenceRandomProvider(1, 1, 1, 99, 99))
+            .Build();
+
+        engine.CheckCommand(new BattleAttackCommand(shapeshifter.Id, new BattleAttackUnitTarget(knight.Id)),
+        [
+            new BattleUnitAttackEvent(shapeshifter.Id, new BattleAttackUnitTarget(knight.Id), [shapeshifterDefinition.Attack.Id, doppelgangerAttack.Id]),
+            new BattleUnitAttackedEvent(shapeshifter.Id, knight.Id, shapeshifterDefinition.Attack.Id),
+            new BattleUnitAttackMissedEvent(shapeshifter.Id, knight.Id, shapeshifterDefinition.Attack.Id),
+            new BattleUnitTurnEndingEvent(shapeshifter.Id),
+            new BattleUnitTurnEndedEvent(shapeshifter.Id),
+            new BattleUnitTurnStartedEvent(new BattleUnitTurn(knight.Id, BattleUnitTurnType.Normal))
+        ]);
+    }
+
+    [Test]
+    public void SecondaryInvalidTargetTest()
+    {
+        UnitAttackDefinition slashAttack = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("slash"), initiative: 50, damage: 30, accuracy: 100, reach: UnitAttackReach.Any);
+        UnitAttackDefinition doppelgangerAttack = DoppelgangerDefinition().Attack with
+        {
+            AlternativeAttackId = slashAttack.Id
+        };
+        UnitDefinition shapeshifterDefinition = TestHelpers.SimpleUnitDefinition("shapeshifter", maxHitpoints: 60, initiative: 50, damage: 20) with
+        {
+            Level = 3,
+            SecondaryAttack = doppelgangerAttack
+        };
+        UnitDefinition knightDefinition = TestHelpers.SimpleUnitDefinition("knight", maxHitpoints: 120, initiative: 40, damage: 25) with
+        {
+            Level = 2
+        };
+        UnitDefinition giantDefinition = TestHelpers.SimpleUnitDefinition("giant", maxHitpoints: 300, initiative: 30, damage: 40) with
+        {
+            IsLarge = true
+        };
+
+        BattleUnit shapeshifter = new(new BattleUnitId(0), null, shapeshifterDefinition.Id, BattleSide.Attacker, 60, 0, 0, 3, [], [], null, [], null, false);
+        BattleUnit knight = new(new BattleUnitId(1), null, knightDefinition.Id, BattleSide.Attacker, 120, 0, 0, 2, [], [], null, [], null, false);
+        BattleUnit giant = TestHelpers.SimpleBattleUnit(new BattleUnitId(2), null, giantDefinition.Id, BattleSide.Defender, hitpoints: 300);
+
+        BattleEngine engine = new TestBattleEngineBuilder()
+            .WithDefinition(shapeshifterDefinition)
+            .WithDefinition(knightDefinition)
+            .WithDefinition(giantDefinition)
+            .WithDefinition(slashAttack)
+            .WithAttacker(shapeshifter, GridPosition.FrontBottom)
+            .WithAttacker(knight, GridPosition.FrontTop)
+            .WithDefender(giant, GridPosition.FrontTop)
+            .Build();
+
+        engine.CheckCommandError(
+            new BattleAttackCommand(shapeshifter.Id, new BattleAttackUnitTarget(knight.Id)),
+            BattleCommandError.TargetIncorrect);
+
+        engine.CheckCommand(new BattleAttackCommand(shapeshifter.Id, new BattleAttackUnitTarget(giant.Id)),
+        [
+            new BattleUnitAttackEvent(shapeshifter.Id, new BattleAttackUnitTarget(giant.Id), [shapeshifterDefinition.Attack.Id, doppelgangerAttack.Id]),
+            new BattleUnitAttackedEvent(shapeshifter.Id, giant.Id, shapeshifterDefinition.Attack.Id),
+            new BattleUnitAttackHitEvent(shapeshifter.Id, giant.Id, shapeshifterDefinition.Attack.Id, 20),
+            new BattleUnitTurnEndingEvent(shapeshifter.Id),
+            new BattleUnitTurnEndedEvent(shapeshifter.Id),
+            new BattleUnitTurnStartedEvent(new BattleUnitTurn(knight.Id, BattleUnitTurnType.Normal))
+        ]);
+    }
+
+    [Test]
+    public void SecondaryAlternativeAttackTest()
+    {
+        UnitAttackDefinition slashAttack = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("slash"), initiative: 50, damage: 30, accuracy: 100, reach: UnitAttackReach.Any);
+        UnitAttackDefinition doppelgangerAttack = DoppelgangerDefinition().Attack with
+        {
+            AlternativeAttackId = slashAttack.Id
+        };
+        UnitDefinition shapeshifterDefinition = TestHelpers.SimpleUnitDefinition("shapeshifter", maxHitpoints: 60, initiative: 50, damage: 20) with
+        {
+            Level = 3,
+            Wards = [new UnitAttackClassWard(UnitAttackType.Doppelganger, UnitWardCategory.Always)],
+            SecondaryAttack = doppelgangerAttack
+        };
+        UnitDefinition giantDefinition = TestHelpers.SimpleUnitDefinition("giant", maxHitpoints: 300, initiative: 30, damage: 40) with
+        {
+            IsLarge = true
+        };
+
+        UnitModifierDefinition weaponModifier = TestHelpers.SimpleModifier("weapon") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                Damage = new UnitStatModifier(0, 50, 0)
+            }
+        };
+
+        BattleUnit shapeshifter = new(new BattleUnitId(0), null, shapeshifterDefinition.Id, BattleSide.Attacker, 60, 0, 0, 3, [UnitModifier.Permanent(weaponModifier.Id)], [], null, [], null, false);
+        BattleUnit giant = TestHelpers.SimpleBattleUnit(new BattleUnitId(1), null, giantDefinition.Id, BattleSide.Defender, hitpoints: 300);
+
+        BattleEngine engine = new TestBattleEngineBuilder()
+            .WithGlobals(new GlobalVariables
+            {
+                BattleInitiativeVariance = 0,
+                BattleDamageVariance = 0,
+                EnableDoppelgangerImmunity = true
+            })
+            .WithDefinition(shapeshifterDefinition)
+            .WithDefinition(giantDefinition)
+            .WithDefinition(weaponModifier)
+            .WithDefinition(slashAttack)
+            .WithAttacker(shapeshifter, GridPosition.FrontBottom)
+            .WithDefender(giant, GridPosition.FrontTop)
+            .Build();
+
+        engine.CheckCommand(new BattleAttackCommand(shapeshifter.Id, new BattleAttackUnitTarget(giant.Id)),
+        [
+            new BattleUnitAttackEvent(shapeshifter.Id, new BattleAttackUnitTarget(giant.Id), [shapeshifterDefinition.Attack.Id, slashAttack.Id]),
+            new BattleUnitAttackedEvent(shapeshifter.Id, giant.Id, shapeshifterDefinition.Attack.Id),
+            new BattleUnitAttackHitEvent(shapeshifter.Id, giant.Id, shapeshifterDefinition.Attack.Id, 30),
+            new BattleUnitAttackedEvent(shapeshifter.Id, giant.Id, slashAttack.Id),
+            new BattleUnitAttackHitEvent(shapeshifter.Id, giant.Id, slashAttack.Id, 30),
+            new BattleUnitTurnEndingEvent(shapeshifter.Id),
+            new BattleUnitTurnEndedEvent(shapeshifter.Id),
+            new BattleUnitTurnStartedEvent(new BattleUnitTurn(giant.Id, BattleUnitTurnType.Normal))
+        ]);
+    }
+
+    [Test]
+    public void SecondaryKilledTargetTest()
+    {
+        UnitAttackDefinition slashAttack = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("slash"), initiative: 50, damage: 30, accuracy: 100, reach: UnitAttackReach.Any);
+        UnitAttackDefinition doppelgangerAttack = DoppelgangerDefinition().Attack with
+        {
+            AlternativeAttackId = slashAttack.Id
+        };
+        UnitDefinition shapeshifterDefinition = TestHelpers.SimpleUnitDefinition("shapeshifter", maxHitpoints: 60, initiative: 50, damage: 20) with
+        {
+            Level = 3,
+            SecondaryAttack = doppelgangerAttack
+        };
+        UnitDefinition knightDefinition = TestHelpers.SimpleUnitDefinition("knight", maxHitpoints: 120, initiative: 40, damage: 25) with
+        {
+            Level = 2
+        };
+
+        BattleUnit shapeshifter = new(new BattleUnitId(0), null, shapeshifterDefinition.Id, BattleSide.Attacker, 60, 0, 0, 3, [], [], null, [], null, false);
+        BattleUnit knight = new(new BattleUnitId(1), null, knightDefinition.Id, BattleSide.Defender, 10, 0, 0, 2, [], [], null, [], null, false);
+        BattleUnit squire = new(new BattleUnitId(2), null, knightDefinition.Id, BattleSide.Defender, 120, 0, 0, 2, [], [], null, [], null, false);
+
+        BattleEngine engine = new TestBattleEngineBuilder()
+            .WithDefinition(shapeshifterDefinition)
+            .WithDefinition(knightDefinition)
+            .WithDefinition(slashAttack)
+            .WithAttacker(shapeshifter, GridPosition.FrontBottom)
+            .WithDefender(knight, GridPosition.FrontBottom)
+            .WithDefender(squire, GridPosition.FrontTop)
+            .Build();
+
+        engine.CheckCommand(new BattleAttackCommand(shapeshifter.Id, new BattleAttackUnitTarget(knight.Id)),
+        [
+            new BattleUnitAttackEvent(shapeshifter.Id, new BattleAttackUnitTarget(knight.Id), [shapeshifterDefinition.Attack.Id, doppelgangerAttack.Id]),
+            new BattleUnitAttackedEvent(shapeshifter.Id, knight.Id, shapeshifterDefinition.Attack.Id),
+            new BattleUnitAttackHitEvent(shapeshifter.Id, knight.Id, shapeshifterDefinition.Attack.Id, 20),
+            new BattleUnitDiedEvent(knight.Id),
+            new BattleUnitTurnEndingEvent(shapeshifter.Id),
+            new BattleUnitTurnEndedEvent(shapeshifter.Id),
+            new BattleUnitTurnStartedEvent(new BattleUnitTurn(squire.Id, BattleUnitTurnType.Normal))
+        ]);
+    }
+
+    [Test]
+    public void SecondaryEnabledWardTest()
+    {
+        UnitWard ward = new UnitAttackClassWard(UnitAttackType.Doppelganger, UnitWardCategory.Once);
+        UnitAttackDefinition slashAttack = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("slash"), initiative: 50, damage: 30, accuracy: 100, reach: UnitAttackReach.Any);
+        UnitAttackDefinition doppelgangerAttack = DoppelgangerDefinition().Attack with
+        {
+            AlternativeAttackId = slashAttack.Id
+        };
+        UnitDefinition shapeshifterDefinition = TestHelpers.SimpleUnitDefinition("shapeshifter", maxHitpoints: 60, initiative: 50, damage: 20) with
+        {
+            Level = 3,
+            SecondaryAttack = doppelgangerAttack
+        };
+        UnitDefinition knightDefinition = TestHelpers.SimpleUnitDefinition("knight", maxHitpoints: 120, initiative: 40, damage: 25) with
+        {
+            Level = 2,
+            Wards = [ward]
+        };
+
+        BattleUnit shapeshifter = new(new BattleUnitId(0), null, shapeshifterDefinition.Id, BattleSide.Attacker, 60, 0, 0, 3, [], [], null, [], null, false);
+        BattleUnit knight = new(new BattleUnitId(1), null, knightDefinition.Id, BattleSide.Defender, 120, 0, 0, 2, [], [], null, [], null, false);
+
+        BattleEngine engine = new TestBattleEngineBuilder()
+            .WithGlobals(new GlobalVariables
+            {
+                BattleInitiativeVariance = 0,
+                BattleDamageVariance = 0,
+                EnableDoppelgangerImmunity = true
+            })
+            .WithDefinition(shapeshifterDefinition)
+            .WithDefinition(knightDefinition)
+            .WithDefinition(slashAttack)
+            .WithAttacker(shapeshifter, GridPosition.FrontBottom)
+            .WithDefender(knight, GridPosition.FrontBottom)
+            .Build();
+
+        engine.CheckCommand(new BattleAttackCommand(shapeshifter.Id, new BattleAttackUnitTarget(knight.Id)),
+        [
+            new BattleUnitAttackEvent(shapeshifter.Id, new BattleAttackUnitTarget(knight.Id), [shapeshifterDefinition.Attack.Id, doppelgangerAttack.Id]),
+            new BattleUnitAttackedEvent(shapeshifter.Id, knight.Id, shapeshifterDefinition.Attack.Id),
+            new BattleUnitAttackHitEvent(shapeshifter.Id, knight.Id, shapeshifterDefinition.Attack.Id, 20),
+            new BattleUnitAttackedEvent(shapeshifter.Id, knight.Id, doppelgangerAttack.Id),
+            new BattleUnitAttackBlockedEvent(shapeshifter.Id, knight.Id, doppelgangerAttack.Id, ward),
+            new BattleUnitWardConsumedEvent(knight.Id, ward),
+            new BattleUnitTurnEndingEvent(shapeshifter.Id),
+            new BattleUnitTurnEndedEvent(shapeshifter.Id),
+            new BattleUnitTurnStartedEvent(new BattleUnitTurn(knight.Id, BattleUnitTurnType.Normal))
+        ]);
+    }
+
+    [Test]
+    public void SecondaryTransformedAttackerTest()
+    {
+        UnitAttackDefinition slashAttack = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("slash"), initiative: 50, damage: 30, accuracy: 100, reach: UnitAttackReach.Any);
+        UnitAttackDefinition doppelgangerAttack = DoppelgangerDefinition().Attack with
+        {
+            AlternativeAttackId = slashAttack.Id
+        };
+        UnitDefinition shapeshifterDefinition = TestHelpers.SimpleUnitDefinition("shapeshifter", maxHitpoints: 60, initiative: 50, damage: 20) with
+        {
+            Level = 3,
+            SecondaryAttack = doppelgangerAttack
+        };
+        UnitDefinition mimicDefinition = TestHelpers.SimpleUnitDefinition("mimic", maxHitpoints: 120, initiative: 40, damage: 25) with
+        {
+            Level = 2,
+            SecondaryAttack = doppelgangerAttack
+        };
+        UnitDefinition archerDefinition = TestHelpers.SimpleUnitDefinition("archer", maxHitpoints: 30, initiative: 20, damage: 35);
+
+        BattleUnit shapeshifter = new(new BattleUnitId(0), null, mimicDefinition.Id, BattleSide.Attacker, 120, 0, 0, 2, [], [new BattleTransformStatusEffect(BattleTransformType.Doppelganger, shapeshifterDefinition.Id, 3, null)], null, [], null, false);
+        BattleUnit archer = TestHelpers.SimpleBattleUnit(new BattleUnitId(1), null, archerDefinition.Id, BattleSide.Defender, hitpoints: 30);
+
+        BattleEngine engine = new TestBattleEngineBuilder()
+            .WithDefinition(shapeshifterDefinition)
+            .WithDefinition(mimicDefinition)
+            .WithDefinition(archerDefinition)
+            .WithDefinition(slashAttack)
+            .WithAttacker(shapeshifter, GridPosition.FrontBottom)
+            .WithDefender(archer, GridPosition.FrontBottom)
+            .Build();
+
+        engine.CheckCommand(new BattleAttackCommand(shapeshifter.Id, new BattleAttackUnitTarget(archer.Id)),
+        [
+            new BattleUnitAttackEvent(shapeshifter.Id, new BattleAttackUnitTarget(archer.Id), [mimicDefinition.Attack.Id, doppelgangerAttack.Id]),
+            new BattleUnitAttackedEvent(shapeshifter.Id, archer.Id, mimicDefinition.Attack.Id),
+            new BattleUnitAttackHitEvent(shapeshifter.Id, archer.Id, mimicDefinition.Attack.Id, 25),
+            new BattleUnitTransformAppliedEvent(shapeshifter.Id, shapeshifter.Id, BattleTransformType.Doppelganger, archerDefinition.Id, 1, 30, 30, null),
+            new BattleUnitTurnEndingEvent(shapeshifter.Id),
+            new BattleUnitTurnEndedEvent(shapeshifter.Id),
+            new BattleUnitTurnStartedEvent(new BattleUnitTurn(archer.Id, BattleUnitTurnType.Normal))
+        ]);
+
+        BattleUnit transformed = shapeshifter with
+        {
+            DefinitionId = archerDefinition.Id,
+            Hitpoints = 30,
+            Level = 1,
+            StatusEffects = [new BattleTransformStatusEffect(BattleTransformType.Doppelganger, shapeshifterDefinition.Id, 3, null)]
+        };
+
+        Assert.That(engine.State, Is.EqualTo(
+            engine.State with
+            {
+                AttackerGrid = new UnitGrid<BattleUnit>.Builder()
+                    .Place(transformed, GridPosition.FrontBottom, false)
+                    .Build(),
+                DefenderGrid = new UnitGrid<BattleUnit>.Builder()
+                    .Place(archer with { Hitpoints = 5 }, GridPosition.FrontBottom, false)
+                    .Build(),
+                CurrentUnitTurn = new BattleUnitTurn(archer.Id, BattleUnitTurnType.Normal),
+                CurrentRound = BattleRound.Normal(1)
+            }));
+    }
+
+    [Test]
+    public void SecondaryBattleEndTest()
+    {
+        UnitAttackDefinition slashAttack = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("slash"), initiative: 50, damage: 30, accuracy: 100, reach: UnitAttackReach.Any);
+        UnitAttackDefinition doppelgangerAttack = DoppelgangerDefinition().Attack with
+        {
+            AlternativeAttackId = slashAttack.Id
+        };
+        UnitDefinition shapeshifterDefinition = TestHelpers.SimpleUnitDefinition("shapeshifter", maxHitpoints: 60, initiative: 50, damage: 20) with
+        {
+            Level = 3,
+            SecondaryAttack = doppelgangerAttack
+        };
+        UnitDefinition knightDefinition = TestHelpers.SimpleUnitDefinition("knight", maxHitpoints: 120, initiative: 40, damage: 25) with
+        {
+            Level = 2
+        };
+
+        BattleUnit shapeshifter = new(new BattleUnitId(0), null, shapeshifterDefinition.Id, BattleSide.Attacker, 60, 0, 0, 3, [], [], null, [], null, false);
+        BattleUnit knight = new(new BattleUnitId(1), null, knightDefinition.Id, BattleSide.Defender, 40, 0, 0, 2, [], [], null, [], null, false);
+
+        BattleEngine engine = new TestBattleEngineBuilder()
+            .WithDefinition(shapeshifterDefinition)
+            .WithDefinition(knightDefinition)
+            .WithDefinition(slashAttack)
+            .WithAttacker(shapeshifter, GridPosition.FrontBottom)
+            .WithDefender(knight, GridPosition.FrontBottom)
+            .Build();
+
+        _ = engine.DispatchCommand(new BattleAttackCommand(shapeshifter.Id, new BattleAttackUnitTarget(knight.Id)));
+        _ = engine.DispatchCommand(new BattleSkipCommand(knight.Id));
+
+        engine.CheckCommand(new BattleAttackCommand(shapeshifter.Id, new BattleAttackUnitTarget(knight.Id)),
+        [
+            new BattleUnitAttackEvent(shapeshifter.Id, new BattleAttackUnitTarget(knight.Id), [knightDefinition.Attack.Id]),
+            new BattleUnitAttackedEvent(shapeshifter.Id, knight.Id, knightDefinition.Attack.Id),
+            new BattleUnitAttackHitEvent(shapeshifter.Id, knight.Id, knightDefinition.Attack.Id, 25),
+            new BattleUnitDiedEvent(knight.Id),
+            new BattleUnitTurnEndingEvent(shapeshifter.Id),
+            new BattleRoundEndedEvent(),
+            new BattleUnitTransformRestoredEvent(shapeshifter.Id, BattleTransformType.Doppelganger, shapeshifterDefinition.Id, 60, 60),
+            new BattleEndedEvent(BattleSide.Attacker),
+            new BattleUnitExperienceGainedEvent(shapeshifter.Id, 1)
+        ]);
+
+        Assert.That(engine.State, Is.EqualTo(
+            engine.State with
+            {
+                AttackerGrid = new UnitGrid<BattleUnit>.Builder()
+                    .Place(shapeshifter with { ExperienceGained = 1 }, GridPosition.FrontBottom, false)
+                    .Build(),
+                DefenderGrid = new UnitGrid<BattleUnit>.Builder()
+                    .Place(knight with { Hitpoints = 0 }, GridPosition.FrontBottom, false)
+                    .Build(),
+                Outcome = new BattleOutcome(BattleSide.Attacker)
+            }));
+    }
+
+    [Test]
+    public void SecondaryAiActionTest()
+    {
+        UnitAttackDefinition slashAttack = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("slash"), initiative: 50, damage: 30, accuracy: 100, reach: UnitAttackReach.Any);
+        UnitAttackDefinition doppelgangerAttack = DoppelgangerDefinition().Attack with
+        {
+            AlternativeAttackId = slashAttack.Id
+        };
+        UnitDefinition shapeshifterDefinition = TestHelpers.SimpleUnitDefinition("shapeshifter", maxHitpoints: 60, initiative: 50, damage: 20) with
+        {
+            Level = 3,
+            SecondaryAttack = doppelgangerAttack
+        };
+        UnitDefinition knightDefinition = TestHelpers.SimpleUnitDefinition("knight", maxHitpoints: 120, initiative: 40, damage: 25) with
+        {
+            Level = 2
+        };
+
+        BattleUnit shapeshifter = new(new BattleUnitId(0), null, shapeshifterDefinition.Id, BattleSide.Attacker, 60, 0, 0, 3, [], [], null, [], null, false);
+        BattleUnit knight = new(new BattleUnitId(1), null, knightDefinition.Id, BattleSide.Defender, 120, 0, 0, 2, [], [], null, [], null, false);
+
+        BattleEngine engine = new TestBattleEngineBuilder()
+            .WithDefinition(shapeshifterDefinition)
+            .WithDefinition(knightDefinition)
+            .WithDefinition(slashAttack)
+            .WithAttacker(shapeshifter, GridPosition.FrontBottom)
+            .WithDefender(knight, GridPosition.FrontBottom)
+            .Build();
+
+        engine.CheckCommand(new BattleAiActionCommand(CanUseItems: true),
+        [
+            new BattleUnitAttackEvent(shapeshifter.Id, new BattleAttackUnitTarget(knight.Id), [shapeshifterDefinition.Attack.Id, doppelgangerAttack.Id]),
+            new BattleUnitAttackedEvent(shapeshifter.Id, knight.Id, shapeshifterDefinition.Attack.Id),
+            new BattleUnitAttackHitEvent(shapeshifter.Id, knight.Id, shapeshifterDefinition.Attack.Id, 20),
+            new BattleUnitTransformAppliedEvent(shapeshifter.Id, shapeshifter.Id, BattleTransformType.Doppelganger, knightDefinition.Id, 2, 120, 120, null),
+            new BattleUnitTurnEndingEvent(shapeshifter.Id),
+            new BattleUnitTurnEndedEvent(shapeshifter.Id),
+            new BattleUnitTurnStartedEvent(new BattleUnitTurn(knight.Id, BattleUnitTurnType.Normal))
+        ]);
+    }
 }

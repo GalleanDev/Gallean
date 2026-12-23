@@ -638,6 +638,11 @@ internal sealed partial class BattleAnimationStateBuilder(
     {
         if (timelines.TryGetValue(ev.TargetId, out UnitTimeline? timeline) && currentAttack is { } attack)
         {
+            if (ev.Type is BattleTransformType.Doppelganger && attack.Definition is { Type: not UnitAttackType.Doppelganger })
+            {
+                attack = BeginSecondaryAttack(timeline, definition: null);
+            }
+
             AddStrike(timeline);
             AddTransform(
                 timeline,
@@ -921,7 +926,7 @@ internal sealed partial class BattleAnimationStateBuilder(
         return (frame, metadata.SecondTriggerFrame.Value);
     }
 
-    private Attack BeginSecondaryAttack(UnitTimeline attacker, UnitAttackDefinition definition)
+    private Attack BeginSecondaryAttack(UnitTimeline attacker, UnitAttackDefinition? definition)
     {
         Step step = EnsureStep(TimeSpan.Zero);
         TimeSpan start = step.End;

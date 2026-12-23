@@ -2721,6 +2721,112 @@ public sealed class BattleAnimationStateBuilderTests
     }
 
     [Test]
+    public void DoppelgangerSecondaryAttackTest()
+    {
+        BattleRenderState.Unit attacker = new(
+            Id: new BattleUnitId(1),
+            DefinitionId: new UnitDefinitionId("ATK"),
+            Race: WorldRace.Human,
+            DeathAnimation: UnitDeathAnimation.Human,
+            Footprint: new BattleGridFootprint(BattlePosition.Left, GridPosition.FrontCenter, IsLarge: false),
+            Facing: BattleSide.Attacker,
+            IdleOffset: TimeSpan.Zero,
+            CorpseVariant: 1,
+            Hitpoints: 60,
+            MaxHitpoints: 60,
+            Presence: BattleUnitState.Presence.Alive,
+            Marker: null,
+            Highlight: null,
+            Auras: BattleUnitState.Auras.None,
+            Frozen: false);
+
+        BattleRenderState.Unit defender = new(
+            Id: new BattleUnitId(2),
+            DefinitionId: new UnitDefinitionId("DEF"),
+            Race: WorldRace.Human,
+            DeathAnimation: UnitDeathAnimation.Human,
+            Footprint: new BattleGridFootprint(BattlePosition.Right, GridPosition.FrontCenter, IsLarge: false),
+            Facing: BattleSide.Defender,
+            IdleOffset: TimeSpan.Zero,
+            CorpseVariant: 0,
+            Hitpoints: 40,
+            MaxHitpoints: 40,
+            Presence: BattleUnitState.Presence.Alive,
+            Marker: null,
+            Highlight: null,
+            Auras: BattleUnitState.Auras.None,
+            Frozen: false);
+
+        BattleRenderState baseState = new(
+            ModId: null,
+            new AssetSpriteKey.BattleBackground(new AssetSpriteKey.BattleLocation.Terrain(WorldMapTerrain.Human), 0) { ModId = null },
+            new BattleMarkerConfiguration(0.5, 0.5),
+            [attacker, defender],
+            Placeholders: [],
+            HitTargets: [],
+            BattleLightConfiguration.MakeMidday([]),
+            FluidConfigurations: [],
+            RainConfiguration: null,
+            SnowConfiguration: null,
+            AnimationRate.Sprites);
+
+        IAssetMetadataProvider assets = new TestMetadataProviderBuilder()
+            .WithAnimation(
+                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("ATK"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker) { ModId = null },
+                new AssetAnimationMetadata(FrameCount: 16, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: 7, SecondTriggerFrame: 0))
+            .WithAnimation(
+                new AssetAnimationKey.BattleUnit(new UnitDefinitionId("DEF"), AssetAnimationKey.BattleUnitPose.Hit, BattleSide.Defender) { ModId = null },
+                new AssetAnimationMetadata(FrameCount: 9, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null))
+            .WithAnimation(
+                new AssetAnimationKey.BattleEffect.Status(AssetAnimationKey.BattleEffect.StatusType.Doppelganger, IsLarge: false) { ModId = null },
+                new AssetAnimationMetadata(FrameCount: 20, Width: 4, Height: 4, OffsetX: 0, OffsetY: 0, TriggerFrame: null, SecondTriggerFrame: null))
+            .Build();
+
+        IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()
+            .AddAttack(Attack("DMG", UnitAttackType.Damage, UnitAttackReach.Any))
+            .AddAttack(Attack("DOP", UnitAttackType.Doppelganger, UnitAttackReach.Any))
+            .Build();
+
+        BattleAnimationStateBuilder builder = new(assets, definitions, new RandomProvider(0), BattleViewerSide.Defender, new BattlePositions(Attacker: BattlePosition.Left, Defender: BattlePosition.Right), 1);
+        BattleAnimationState? animation = builder.Build(
+            baseState,
+            [
+                new BattleUnitAttackEvent(
+                    new BattleUnitId(1),
+                    new BattleAttackUnitTarget(new BattleUnitId(2)),
+                    [new UnitAttackDefinitionId("DMG"), new UnitAttackDefinitionId("DOP")]),
+                new BattleUnitAttackedEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("DMG")),
+                new BattleUnitAttackHitEvent(new BattleUnitId(1), new BattleUnitId(2), new UnitAttackDefinitionId("DMG"), 10),
+                new BattleUnitTransformAppliedEvent(
+                    new BattleUnitId(1),
+                    new BattleUnitId(1),
+                    BattleTransformType.Doppelganger,
+                    new UnitDefinitionId("DEF"),
+                    1,
+                    30,
+                    60,
+                    null),
+                new BattleUnitTurnStartedEvent(new BattleUnitTurn(new BattleUnitId(2), BattleUnitTurnType.Normal))
+            ]);
+        Assert.That(FormatAnimation(Assert.NotNull(animation)), Is.EqualTo([
+            "sequence 48 frames",
+            "@0 unit 1 body Attack Alive for 16 frames",
+            "@0 sound battle-unit-attack/atk/4",
+            "@7 unit 2 body Hit Alive for 9 frames",
+            "@7 unit 2 feedback +15 Damage -10",
+            "@7 unit 2 hitpoints 40 -> 30 over 12 frames Decelerate",
+            "@7 sound battle-unit-touch/atk/4",
+            "@16 unit 1 body Idle Alive",
+            "@16 unit 2 body Idle Alive",
+            "@26 unit 1 feedback +15 Effect Transformed",
+            "@26 clip battle-effect-status/doppelganger/small for 20 frames at left front-center small",
+            "@26 sound battle-effect-sound-status/transform",
+            "@36 unit 1 form DEF facing Attacker",
+            "@36 unit 1 hitpoints 60 -> 30 over 12 frames Decelerate"
+        ]));
+    }
+
+    [Test]
     public void DamageSecondaryAttackTest()
     {
         BattleRenderState.Unit attacker = new(

@@ -196,7 +196,7 @@ public sealed class UnitStatsProvider(
         {
             return UnitAttackStatsCalculator.CalculateForUnit(definition, attack, level, hitpoints, modifiers, abilities, definitions, globals);
         }
-        else if (attack.Id == attacks.SecondaryAttack?.Id)
+        else if (attack.Id == attacks.SecondaryAttack?.Id || attack.Id == attacks.SecondaryAttack?.AlternativeAttackId)
         {
             return UnitAttackStatsCalculator.CalculateForUnitSecondaryAttack(definition, attack, level, hitpoints, modifiers, abilities, definitions, globals);
         }
