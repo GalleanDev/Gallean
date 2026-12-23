@@ -59,11 +59,6 @@ internal sealed partial class LeaderExportScreenViewModel : AbstractGameScreenVi
     {
     }
 
-    partial void OnSelectedLeaderChanged(LeaderExportLeaderViewModel? value)
-    {
-        RefreshItems();
-    }
-
     public void AddItem(LeaderExportItemViewModel row)
     {
         foreach (WorldItem item in row.Items)
@@ -193,7 +188,7 @@ internal sealed partial class LeaderExportScreenViewModel : AbstractGameScreenVi
 
         IEnumerable<WorldStack> stacks = WorldState.Stacks.Values
             .Where(stack => stack.OwnerId == ViewPlayerId)
-            .OrderByDescending(stack => stack.Id == SelectedLeader?.StackId)
+            .OrderByDescending(stack => Leaders.Any(row => row.StackId == stack.Id))
             .ThenByDescending(stack => stack.BattlesWon);
 
         foreach (WorldStack stack in stacks)

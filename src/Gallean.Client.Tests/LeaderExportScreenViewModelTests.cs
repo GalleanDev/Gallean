@@ -206,8 +206,8 @@ public sealed class LeaderExportScreenViewModelTests
         screen.SelectedLeader = screen.Leaders[1];
 
         Assert.That(FormatItems(screen.Items), Is.EqualTo([
-            "G000IG1001 Banner of Protection | Available: 1 | 1000 gold | selected=0 add=True remove=False | equipped by Roland G000UU0020",
             "G000IG1001 Banner of Protection | Available: 1 | 1000 gold | selected=1 add=False remove=True | equipped by Hatton G000UU0019",
+            "G000IG1001 Banner of Protection | Available: 1 | 1000 gold | selected=0 add=True remove=False | equipped by Roland G000UU0020",
             "G000IG1001 Banner of Protection | Available: 1 | 1000 gold | selected=0 add=True remove=False",
             "G000IG0001 Life Potion | Available: 1 | 400 gold | selected=0 add=True remove=False",
             "G000IG0006 Potion of Restoration | Available: 3 | 300 gold | selected=0 add=True remove=False"
