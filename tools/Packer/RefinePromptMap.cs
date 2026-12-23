@@ -5,6 +5,11 @@ namespace Packer;
 
 internal static class RefinePromptMap
 {
+    private static readonly FrozenSet<AssetAnimationKey.BattleEffect.Attack> BattleEffectAttacks =
+    [
+        new(new UnitDefinitionId("g000uu0150"), AssetAnimationKey.BattleEffect.AttackType.Touch, AssetAnimationKey.BattleLayer.Body, AssetAnimationKey.BattleEffect.AttackSide.Both, 0) { ModId = null }
+    ];
+
     private static readonly FrozenSet<AssetAnimationKey.BattleUnitAura> BattleUnitAuras =
     [
         new(new UnitDefinitionId("g000uu8004"), AssetAnimationKey.BattleUnitPose.Attack, BattleSide.Attacker) { ModId = null }
@@ -29,6 +34,7 @@ internal static class RefinePromptMap
         {
             AssetAnimationKey.BattleUnit unit => new RefinePrompt(new RefinePromptId($"battle-unit/{unit.DefinitionId.Value}/{unit.Side}".ToLowerInvariant()), []),
             AssetAnimationKey.BattleBackgroundOverlay => null,
+            AssetAnimationKey.BattleEffect.Attack attack when BattleEffectAttacks.Contains(attack) => new RefinePrompt(new RefinePromptId(attack.CanonicalId), []),
             AssetAnimationKey.BattleEffect.Attack => null,
             AssetAnimationKey.BattleEffect.Blister => null,
             AssetAnimationKey.BattleEffect.Death => null,

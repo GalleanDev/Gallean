@@ -31,4 +31,20 @@ public sealed class RefinePromptHashTests
 
         Assert.That(RefinePromptHash.Get(key).ToString(), Is.EqualTo("e3b0c44298fc1c149afbf4c8"));
     }
+
+    [Test]
+    public void SpiritEffectTest()
+    {
+        AssetAnimationKey key = new AssetAnimationKey.BattleEffect.Attack(new UnitDefinitionId("g000uu0150"), AssetAnimationKey.BattleEffect.AttackType.Touch, AssetAnimationKey.BattleLayer.Body, AssetAnimationKey.BattleEffect.AttackSide.Both, 0) { ModId = null };
+
+        Assert.That(RefinePromptHash.Get(key).ToString(), Is.EqualTo("58fed781e114621c3f949559"));
+    }
+
+    [Test]
+    public void AttackEffectTest()
+    {
+        AssetAnimationKey key = new AssetAnimationKey.BattleEffect.Attack(new UnitDefinitionId("g000uu0161"), AssetAnimationKey.BattleEffect.AttackType.Touch, AssetAnimationKey.BattleLayer.Body, AssetAnimationKey.BattleEffect.AttackSide.Both, 0) { ModId = null };
+
+        Assert.That(RefinePromptHash.Get(key).ToString(), Is.EqualTo("e3b0c44298fc1c149afbf4c8"));
+    }
 }
