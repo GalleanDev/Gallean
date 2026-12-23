@@ -245,6 +245,14 @@
       </ItemsPanelTemplate>
     </Setter>
   </Style>
+  <Style Selector="local|UnitPermanentModifierListView ItemsControl.permanent-modifier-rows.three-columns">
+    <Setter Property="Width" Value="936" />
+    <Setter Property="ItemsPanel">
+      <ItemsPanelTemplate>
+        <WrapPanel ItemWidth="296" ItemSpacing="24" LineSpacing="10" />
+      </ItemsPanelTemplate>
+    </Setter>
+  </Style>
 
   <Style Selector="Border.permanent-modifier-overflow">
     <Setter Property="Padding" Value="12,3,12,4" />
@@ -256,7 +264,7 @@
   <Style Selector="Border.permanent-modifier-overflow > StackPanel">
     <Setter Property="HorizontalAlignment" Value="Center" />
   </Style>
-  <Style Selector="Border.permanent-modifier-overflow local|IconBadge">
+  <Style Selector="Border.permanent-modifier-overflow > StackPanel local|IconBadge">
     <Setter Property="Width" Value="22" />
     <Setter Property="Height" Value="22" />
     <Setter Property="IconSize" Value="15" />
