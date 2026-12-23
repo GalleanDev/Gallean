@@ -1,3 +1,7 @@
+using Gallean.Common;
+using Gallean.Engine;
+using Gallean.Engine.Tests;
+
 namespace Gallean.Client.Tests;
 
 public sealed class UnitStatusViewModelTests
@@ -83,5 +87,119 @@ public sealed class UnitStatusViewModelTests
         Assert.That(status.Category, Is.EqualTo(UnitStatusCategory.Buff));
         Assert.That(status.Icon, Is.EqualTo(IconMoniker.Potion));
         Assert.That(status.Color, Is.EqualTo(Theme.Battle.StatusEffect.BoostModifierColor));
+    }
+
+    [Test]
+    public void WardModifiersTest()
+    {
+        UnitModifierDefinition fullHealthArmor = TestHelpers.SimpleModifier("full-health-armor") with
+        {
+            DescriptionTextId = new GlobalTextId(@"\fNormal;+20 armor at full HP"),
+            ConditionalEffects =
+            [
+                new UnitModifierConditionalEffects(
+                    [new UnitModifierCondition.HitpointsPercent(UnitModifierCondition.ComparisonType.GreaterOrEqual, 100)],
+                    TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(20, 0, 0) },
+                    IsSecondaryAttack: false,
+                    IsWoundScaled: false)
+            ]
+        };
+        UnitModifierDefinition lastingAttack = TestHelpers.SimpleModifier("lasting-attack") with
+        {
+            DescriptionTextId = new GlobalTextId("x000tg6000"),
+            ConditionalEffects =
+            [
+                new UnitModifierConditionalEffects(
+                    [new UnitModifierCondition.AttackClass(UnitAttackType.Paralyze)],
+                    TestHelpers.SimpleModifierEffects() with { AttackIsInfinite = true },
+                    IsSecondaryAttack: false,
+                    IsWoundScaled: false)
+            ]
+        };
+        UnitModifierDefinition fireWard = TestHelpers.SimpleModifier("fire-ward") with
+        {
+            DescriptionTextId = new GlobalTextId("Protects from fire"),
+            Effects = TestHelpers.SimpleModifierEffects() with { Wards = [new UnitAttackSourceWard(UnitAttackSource.Fire, UnitWardCategory.Once)] }
+        };
+
+        IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()
+            .AddUnitModifier(fullHealthArmor)
+            .AddUnitModifier(lastingAttack)
+            .AddUnitModifier(fireWard)
+            .Build();
+
+        BattleUnitId casterId = new(2);
+        BattleUnit unit = TestHelpers.SimpleBattleUnit(new BattleUnitId(1), null, new UnitDefinitionId("unit"), BattleSide.Attacker, hitpoints: 100) with
+        {
+            WardModifiers =
+            [
+                new BattleUnitWardModifier(casterId, fullHealthArmor.Id, null),
+                new BattleUnitWardModifier(casterId, lastingAttack.Id, null),
+                new BattleUnitWardModifier(casterId, fireWard.Id, new UnitAttackSourceWard(UnitAttackSource.Fire, UnitWardCategory.Once))
+            ]
+        };
+
+        UnitModifierStatusViewModel status = new(
+            UnitModifierCategory.Magic,
+            UnitModifierType.Boost,
+            UnitModifierViewModel.CreateAll(unit, definitions, TestGameTextProvider.Instance));
+
+        Assert.That(status.Description, Is.EqualTo(new TextSpans(
+        [
+            new TextSpan("+20 armor at full HP", TextStyle.None),
+            new TextSpan(" – ", TextStyle.None),
+            new TextSpan("Until the caster's next turn", TextStyle.None),
+            new TextSpan("\n", TextStyle.None),
+            new TextSpan("Special effect", TextStyle.None),
+            new TextSpan(" – ", TextStyle.None),
+            new TextSpan("Until the caster's next turn", TextStyle.None),
+            new TextSpan("\n", TextStyle.None),
+            new TextSpan("Ward against Fire", TextStyle.None),
+            new TextSpan(" – ", TextStyle.None),
+            new TextSpan("Until the caster's next turn", TextStyle.None)
+        ])));
+    }
+
+    [Test]
+    public void TemporaryModifiersTest()
+    {
+        UnitModifierDefinition weakness = TestHelpers.SimpleModifier("weakness") with
+        {
+            DescriptionTextId = new GlobalTextId("x000tg6000"),
+            ConditionalEffects =
+            [
+                new UnitModifierConditionalEffects([], TestHelpers.SimpleModifierEffects() with { Accuracy = new UnitStatModifier(0, -10, 0) }, IsSecondaryAttack: false, IsWoundScaled: false),
+                new UnitModifierConditionalEffects([], TestHelpers.SimpleModifierEffects() with { Accuracy = new UnitStatModifier(0, -10, 0) }, IsSecondaryAttack: true, IsWoundScaled: false)
+            ]
+        };
+        UnitModifierDefinition mercy = TestHelpers.SimpleModifier("mercy") with
+        {
+            DescriptionTextId = new GlobalTextId("x000tg6000"),
+            ConditionalEffects =
+            [
+                new UnitModifierConditionalEffects([], TestHelpers.SimpleModifierEffects() with { AttackConversion = UnitAttackConversionType.Heal }, IsSecondaryAttack: false, IsWoundScaled: false)
+            ]
+        };
+
+        IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()
+            .AddUnitModifier(weakness)
+            .AddUnitModifier(mercy)
+            .Build();
+
+        WorldUnit unit = new(
+            new WorldUnitId("unit"),
+            new UnitDefinitionId("unit"),
+            100,
+            0,
+            1,
+            [UnitModifier.FromWeakenSpell(weakness.Id, 1, casterId: null), UnitModifier.FromPotion(mercy.Id, 2)],
+            null,
+            false);
+
+        Assert.That(UnitModifierViewModel.CreateAll(unit, definitions, TestGameTextProvider.Instance), Is.EqualTo(new UnitModifierViewModel[]
+        {
+            new("-10% accuracy", TrSpans("Turns left: {0:*}", 1), UnitModifierCategory.Magic, UnitModifierType.Weaken),
+            new("Attack type: Heal", TrSpans("Turns left: {0:*}", 2), UnitModifierCategory.Potion, UnitModifierType.Boost)
+        }));
     }
 }

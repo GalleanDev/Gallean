@@ -28,8 +28,6 @@ internal static class UnitPermanentModifierBuilder
 
     private sealed record Entry(UnitModifierSource Source, UnitModifierDefinition Definition);
 
-    private static readonly GlobalTextId MissingDescriptionTextId = new("x000tg6000");
-
     public static UnitPermanentModifierListViewModel Build(
         LeaderAbility baseAbilities,
         UnitMoveAbility baseMoveAbility,
@@ -56,7 +54,7 @@ internal static class UnitPermanentModifierBuilder
                 else
                 {
                     UnitModifierDefinition definition = definitions.GetUnitModifier(modifier.DefinitionId);
-                    string? description = FormatDescription(definition, texts);
+                    string? description = UnitModifierFormatter.FormatDescription(definition, texts);
 
                     if (description is not null && !HasOnlyStats(definition))
                     {
@@ -65,7 +63,7 @@ internal static class UnitPermanentModifierBuilder
                     }
                     else
                     {
-                        foreach (UnitModifierEffects effects in GetUnconditionalEffects(definition))
+                        foreach (UnitModifierEffects effects in UnitModifierBuilder.GetUnconditionalEffects(definition))
                         {
                             Entry entry = new(modifier.Source, definition with { Effects = effects });
 
@@ -173,10 +171,7 @@ internal static class UnitPermanentModifierBuilder
 
             foreach (UnitModifierDefinition modifier in group)
             {
-                foreach (UnitModifierEffects modifierEffects in GetUnconditionalEffects(modifier))
-                {
-                    builder.Add(modifier with { Effects = modifierEffects });
-                }
+                builder.AddUnconditional(modifier);
             }
 
             if (builder.TryBuild(out UnitModifierDefinition? definition))
@@ -305,23 +300,6 @@ internal static class UnitPermanentModifierBuilder
                modifier.WorldModifiers.IsEmpty;
     }
 
-    private static IReadOnlyList<UnitModifierEffects> GetUnconditionalEffects(UnitModifierDefinition modifier)
-    {
-        List<UnitModifierEffects> result = [modifier.Effects];
-
-        foreach (UnitModifierConditionalEffects conditionalEffects in modifier.ConditionalEffects)
-        {
-            if (conditionalEffects.Conditions.IsEmpty &&
-                !conditionalEffects.IsWoundScaled &&
-                !result.Contains(conditionalEffects.Effects))
-            {
-                result.Add(conditionalEffects.Effects);
-            }
-        }
-
-        return result;
-    }
-
     private static UnitModifierDefinition WithOnlyAttackSource(UnitModifierDefinition modifier)
     {
         UnitModifierDefinition withoutEffects = WithoutEffects(modifier);
@@ -429,19 +407,6 @@ internal static class UnitPermanentModifierBuilder
         }
 
         return Math.Max(ownCount, Math.Max(groupCount, worldCount));
-    }
-
-    private static string? FormatDescription(UnitModifierDefinition modifier, IGameTextProvider texts)
-    {
-        if (modifier.DescriptionTextId == MissingDescriptionTextId)
-        {
-            return null;
-        }
-
-        GlobalText description = texts.GetGlobalText(modifier.DescriptionTextId);
-        string text = description.Text.Trim();
-
-        return text.Length > 0 ? text : null;
     }
 
     private static (string Name, string Description) FormatLeaderUpgrade(LeaderUpgradeDefinition upgrade, IGameTextProvider texts)

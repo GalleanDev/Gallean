@@ -4,6 +4,22 @@ namespace Gallean.Client;
 
 internal static class UnitModifierFormatter
 {
+    private static readonly GlobalTextId MissingDescriptionTextId = new("x000tg6000");
+
+    public static string? FormatDescription(UnitModifierDefinition modifier, IGameTextProvider texts)
+    {
+        if (modifier.DescriptionTextId != MissingDescriptionTextId)
+        {
+            GlobalText description = texts.GetGlobalText(modifier.DescriptionTextId);
+            string text = description.Text.Trim();
+            return text.Length > 0 ? text : null;
+        }
+        else
+        {
+            return null;
+        }
+    }
+
     public static IEnumerable<string> FormatEffects(UnitModifierDefinition modifier, IGameDefinitionProvider definitions, IGameTextProvider texts)
     {
         foreach (string value in FormatValues(modifier.Effects.Hitpoints))
@@ -103,6 +119,11 @@ internal static class UnitModifierFormatter
             string source = UnitAttackFormatter.FormatSource(modifier.Effects.AttackSource.Value, definitions, texts);
 
             yield return Tr("Attack source: {0}", source);
+        }
+
+        if (modifier.Effects.AttackConversion is not null)
+        {
+            yield return FormatAttackConversion(modifier.Effects.AttackConversion.Value);
         }
 
         if (modifier.Effects.AttackReach is not null)

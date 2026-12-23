@@ -94,11 +94,49 @@ internal sealed class UnitModifierBuilder
         return this;
     }
 
+    public UnitModifierBuilder AddUnconditional(UnitModifierDefinition modifier)
+    {
+        foreach (UnitModifierEffects effects in GetUnconditionalEffects(modifier))
+        {
+            Add(modifier with { Effects = effects });
+        }
+
+        return this;
+    }
+
+    public UnitModifierDefinition Build()
+    {
+        if (result is null)
+        {
+            throw new InvalidOperationException();
+        }
+
+        return result;
+    }
+
     public bool TryBuild([NotNullWhen(true)] out UnitModifierDefinition? modifier)
     {
         modifier = result;
 
         return modifier is not null;
+    }
+
+    public static IReadOnlyList<UnitModifierEffects> GetUnconditionalEffects(UnitModifierDefinition modifier)
+    {
+        List<UnitModifierEffects> result = [modifier.Effects];
+
+        foreach (UnitModifierConditionalEffects conditionalEffects in modifier.ConditionalEffects)
+        {
+            if (conditionalEffects.Conditions.IsEmpty && !conditionalEffects.IsWoundScaled)
+            {
+                if (!result.Contains(conditionalEffects.Effects))
+                {
+                    result.Add(conditionalEffects.Effects);
+                }
+            }
+        }
+
+        return result;
     }
 
     private static UnitStatModifier Add(UnitStatModifier stat, UnitStatModifier other)
