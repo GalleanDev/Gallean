@@ -777,6 +777,7 @@ public sealed class MerchantTabViewModelTests
 
         MerchantTabViewModel screen = BuildScreen(session, engine, site.Id, stack.Id);
 
+        Assert.That(screen.SellItems.Select(item => item.Badge), Is.EqualTo([IconMoniker.Coins, IconMoniker.Potion]));
         Assert.That(screen.SellAllCommand.CanExecute(null), Is.True);
         Assert.That(screen.SellValuablesCommand.CanExecute(null), Is.True);
 
