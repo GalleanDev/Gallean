@@ -6,7 +6,7 @@
 
   <UserControl.Styles>
     <Style Selector="Border.menu-overlay.wide">
-      <Setter Property="Width" Value="1180" />
+      <Setter Property="Width" Value="1240" />
       <Setter Property="Background">
         <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,0%">
           <GradientStop Offset="0" Color="{x:Static local:Theme+Artwork.OverlayColor}" />
@@ -48,7 +48,7 @@
           Margin="56,32,0,32"
           HorizontalAlignment="Left"
           VerticalAlignment="Center"
-          ColumnDefinitions="440,56,440"
+          ColumnDefinitions="500,56,440"
           RowDefinitions="Auto,Auto,Auto,*,Auto">
 
       <local:AnimatedTextBlock Grid.Row="0"
@@ -89,9 +89,15 @@
                Grid.Column="0"
                Classes="select-list"
                Padding="0,0,0,72"
+               Grid.IsSharedSizeScope="True"
                ItemsSource="{Binding Scenarios}"
                SelectedItem="{Binding SelectedScenario}"
                DoubleTapped="OnScenarioDoubleTapped">
+        <ListBox.ItemsPanel>
+          <ItemsPanelTemplate>
+            <StackPanel />
+          </ItemsPanelTemplate>
+        </ListBox.ItemsPanel>
         <ListBox.OpacityMask>
           <LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
             <GradientStop Offset="0.9" Color="{x:Static local:Theme+Artwork.FeatherColor}" />
@@ -99,15 +105,36 @@
           </LinearGradientBrush>
         </ListBox.OpacityMask>
         <ListBox.ItemTemplate>
-          <DataTemplate x:DataType="local:GameScenario">
+          <DataTemplate x:DataType="local:ScenarioSelectItemViewModel">
             <Border Classes="row">
-              <Grid ColumnDefinitions="*,Auto">
-                <TextBlock Grid.Column="0" Classes="row-title" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"><Run Text="{Binding Name}" /><InlineUIContainer BaselineAlignment="Baseline"><Border Classes="row-tag" IsVisible="{Binding CustomScenarioId, Converter={x:Static ObjectConverters.IsNotNull}}"><TextBlock Text="{local:Text 'Custom'}" /></Border></InlineUIContainer></TextBlock>
+              <Grid>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="Auto" />
+                  <ColumnDefinition Width="Auto" SharedSizeGroup="ModTag" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="0" Classes="row-title" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"><Run Text="{Binding Scenario.Name}" /><InlineUIContainer BaselineAlignment="Baseline"><Border Classes="row-tag" IsVisible="{Binding Scenario.CustomScenarioId, Converter={x:Static ObjectConverters.IsNotNull}}"><TextBlock Text="{local:Text 'Custom'}" /></Border></InlineUIContainer></TextBlock>
                 <TextBlock Grid.Column="1"
-                           Text="{Binding Creator}"
+                           Text="{Binding Scenario.Creator}"
                            Classes="row-author"
                            Margin="16,0,16,0"
                            VerticalAlignment="Center" />
+                <ContentControl Grid.Column="2" Content="{Binding ModTag}" HorizontalAlignment="Left" VerticalAlignment="Center">
+                  <ContentControl.ContentTemplate>
+                    <DataTemplate x:DataType="local:ScenarioSelectModTagViewModel">
+                      <Border Classes="row-tag" Margin="0,0,16,0">
+                        <Border.BorderBrush>
+                          <SolidColorBrush Color="{Binding Color}" Opacity="0.55" />
+                        </Border.BorderBrush>
+                        <TextBlock Text="{Binding Name}">
+                          <TextBlock.Foreground>
+                            <SolidColorBrush Color="{Binding Color}" />
+                          </TextBlock.Foreground>
+                        </TextBlock>
+                      </Border>
+                    </DataTemplate>
+                  </ContentControl.ContentTemplate>
+                </ContentControl>
               </Grid>
             </Border>
           </DataTemplate>

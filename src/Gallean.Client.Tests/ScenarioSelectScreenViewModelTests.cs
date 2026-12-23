@@ -40,15 +40,49 @@ public sealed class ScenarioSelectScreenViewModelTests
         return rows;
     }
 
-    private static IReadOnlyList<string> FormatCustomScenarios(IReadOnlyList<GameScenario> scenarios)
+    private static IReadOnlyList<string> FormatCustomScenarios(IReadOnlyList<ScenarioSelectItemViewModel> scenarios)
     {
         List<string> rows = [];
 
-        foreach (GameScenario scenario in scenarios)
+        foreach (ScenarioSelectItemViewModel item in scenarios)
         {
-            if (scenario.CustomScenarioId is not null)
+            if (item.Scenario.CustomScenarioId is not null)
             {
-                rows.Add($"{scenario.Name} | {scenario.Id} | {scenario.Creator} | {scenario.CustomScenarioId}");
+                rows.Add($"{item.Scenario.Name} | {item.Scenario.Id} | {item.Scenario.Creator} | {item.Scenario.CustomScenarioId}");
+            }
+        }
+
+        return rows;
+    }
+
+    private static IReadOnlyList<string> FormatScenarios(IReadOnlyList<ScenarioSelectItemViewModel> scenarios)
+    {
+        List<string> rows = [];
+
+        foreach (ScenarioSelectItemViewModel item in scenarios)
+        {
+            if (item.Source.Mod is not null)
+            {
+                rows.Add($"{item.Scenario.Id}#{item.Source.Mod.Id}");
+            }
+            else
+            {
+                rows.Add(item.Scenario.Id);
+            }
+        }
+
+        return rows;
+    }
+
+    private static IReadOnlyList<string> FormatModTags(IReadOnlyList<ScenarioSelectItemViewModel> scenarios)
+    {
+        List<string> rows = [];
+
+        foreach (ScenarioSelectItemViewModel item in scenarios)
+        {
+            if (item.ModTag is not null)
+            {
+                rows.Add($"{item.Scenario.Id} {item.ModTag.Name} {item.ModTag.Color}");
             }
         }
 
@@ -64,7 +98,7 @@ public sealed class ScenarioSelectScreenViewModelTests
 
         ScenarioSelectScreenViewModel viewModel = Assert.IsOfType<ScenarioSelectScreenViewModel>(gameViewModel.RootScreen);
 
-        Assert.That(viewModel.Scenarios.Select(scenario => scenario.Id), Is.EqualTo([
+        Assert.That(viewModel.Scenarios.Select(scenario => scenario.Scenario.Id), Is.EqualTo([
             "S200SC0000",
             "S201SC0000",
             "S202SC0000",
@@ -231,7 +265,7 @@ public sealed class ScenarioSelectScreenViewModelTests
             new("Greywater Crossing.sg", File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory, "TestScenarios", "GreywaterCrossing.sg")))
         ]);
 
-        GameScenario selected = Assert.NotNull(viewModel.SelectedScenario);
+        ScenarioSelectItemViewModel selected = Assert.NotNull(viewModel.SelectedScenario);
 
         Assert.That(FormatCustomScenarios(viewModel.Scenarios), Is.EqualTo([
             "Greywater Crossing | S900SC0000 | Gallean Contributors | 88b11601e7d7d3088a528cc3127feb1485f0646b879d44d87ff628ebbd0d6809"
@@ -340,7 +374,7 @@ public sealed class ScenarioSelectScreenViewModelTests
 
         Assert.That(viewModel.DeleteCommand.CanExecute(null), Is.False);
 
-        viewModel.SelectedScenario = viewModel.Scenarios.First(scenario => scenario.CustomScenarioId is not null);
+        viewModel.SelectedScenario = viewModel.Scenarios.First(scenario => scenario.Scenario.CustomScenarioId is not null);
         viewModel.DeleteCommand.Execute(null);
 
         ConfirmPromptViewModel prompt = Assert.IsOfType<ConfirmPromptViewModel>(gameViewModel.TopScreen);
@@ -351,6 +385,139 @@ public sealed class ScenarioSelectScreenViewModelTests
         Assert.That(viewModel.SelectedScenario, Is.SameAs(viewModel.Scenarios[0]));
         Assert.That(gameViewModel.Screens, Is.EqualTo([viewModel]));
         Assert.That(sb.GetTree(), Is.EqualTo(["scenarios/"]));
+    }
+
+    [Test]
+    public async Task ModsTest()
+    {
+        using Sandbox sb = Sandbox.Create();
+
+        ZipFile.ExtractToDirectory(GameDataCommon.Path, sb.GetPath("Data"));
+        sb.CreateDirectory("Data/Mods/alliance/Scens");
+        sb.WriteTextFile("Data/Mods/alliance/Scens/Sinfo.json", """{"formatVersion":1,"rows":[{"NO_SCEN":"S200SC0000","INFO_ID":"S200IF0000","CUR_TURN":0,"MAP_SEED":20955203,"MAP_SIZE":48,"QTY_CITIES":4,"CREATOR":"Emanuel Wall","SOURCE_M":false,"DIFFGAME":1,"DIFFSCEN":3,"CAMPAIGN":"C000CC0001","MAX_UNIT":5,"MAX_LEADER":10,"MAX_CITY":5,"MAX_SPELL":5,"PLAYER_1":4,"PLAYER_2":1,"PLAYER_3":5,"PLAYER_4":99,"PLAYER_5":99,"PLAYER_6":99,"PLAYER_7":99,"PLAYER_8":99,"PLAYER_9":99,"PLAYER_10":99,"PLAYER_11":99,"PLAYER_12":99,"PLAYER_13":99,"NAME":"5th Column","DESC":null,"BRIEFING":"Defeat every rival.","BRIEFLONG1":null,"BRIEFLONG2":null,"BRIEFLONG3":null,"BRIEFLONG4":null,"BRIEFLONG5":null,"DEBUNKW":"You have won.","DEBUNKW2":null,"DEBUNKW3":null,"DEBUNKW4":null,"DEBUNKW5":null,"DEBUNKL":"You have been defeated.","SUGG_LVL":5,"O":false}]}""");
+        sb.CreateDirectory("Data/Mods/nevendaar/Scens");
+        sb.WriteTextFile("Data/Mods/nevendaar/Scens/Sinfo.json", """{"formatVersion":1,"rows":[{"NO_SCEN":"S201SC0000","INFO_ID":"S201IF0000","CUR_TURN":0,"MAP_SEED":20655586,"MAP_SIZE":120,"QTY_CITIES":21,"CREATOR":"Emanuel Wall","SOURCE_M":false,"DIFFGAME":1,"DIFFSCEN":3,"CAMPAIGN":"C000CC0001","MAX_UNIT":5,"MAX_LEADER":40,"MAX_CITY":5,"MAX_SPELL":5,"PLAYER_1":4,"PLAYER_2":0,"PLAYER_3":3,"PLAYER_4":2,"PLAYER_5":5,"PLAYER_6":99,"PLAYER_7":99,"PLAYER_8":99,"PLAYER_9":99,"PLAYER_10":99,"PLAYER_11":99,"PLAYER_12":99,"PLAYER_13":99,"NAME":"A Pact With The Devil ","DESC":null,"BRIEFING":"Defeat every rival.","BRIEFLONG1":null,"BRIEFLONG2":null,"BRIEFLONG3":null,"BRIEFLONG4":null,"BRIEFLONG5":null,"DEBUNKW":"You have won.","DEBUNKW2":null,"DEBUNKW3":null,"DEBUNKW4":null,"DEBUNKW5":null,"DEBUNKL":"You have been defeated.","SUGG_LVL":10,"O":false},{"NO_SCEN":"S202SC0000","INFO_ID":"S202IF0000","CUR_TURN":0,"MAP_SEED":5765462,"MAP_SIZE":48,"QTY_CITIES":5,"CREATOR":"E Protopapas","SOURCE_M":true,"DIFFGAME":0,"DIFFSCEN":3,"CAMPAIGN":"C000CC0001","MAX_UNIT":5,"MAX_LEADER":99,"MAX_CITY":5,"MAX_SPELL":5,"PLAYER_1":4,"PLAYER_2":0,"PLAYER_3":2,"PLAYER_4":99,"PLAYER_5":99,"PLAYER_6":99,"PLAYER_7":99,"PLAYER_8":99,"PLAYER_9":99,"PLAYER_10":99,"PLAYER_11":99,"PLAYER_12":99,"PLAYER_13":99,"NAME":"A Return To Simpler Times","DESC":null,"BRIEFING":"Defeat every rival.","BRIEFLONG1":null,"BRIEFLONG2":null,"BRIEFLONG3":null,"BRIEFLONG4":null,"BRIEFLONG5":null,"DEBUNKW":"You have won.","DEBUNKW2":null,"DEBUNKW3":null,"DEBUNKW4":null,"DEBUNKW5":null,"DEBUNKL":"You have been defeated.","SUGG_LVL":1,"O":false}]}""");
+        ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"));
+
+        GameLoader gameLoader = new(new RandomProvider(0), GameDataCommon.Path, mod: null);
+        GameLoader allianceGameLoader = new(new RandomProvider(0), sb.GetPath("Data.galleandata"), new ModInfo(new ModId("alliance"), "Alliance", "0.9"));
+        GameLoader nevendaarGameLoader = new(new RandomProvider(0), sb.GetPath("Data.galleandata"), new ModInfo(new ModId("nevendaar"), "Nevendaar", "1.2"));
+        using GameViewModel gameViewModel = new TestGameViewModelBuilder()
+            .WithGameLoaders([gameLoader, allianceGameLoader, nevendaarGameLoader])
+            .WithCustomScenarioStore(new CustomScenarioStore(sb.GetPath("scenarios")))
+            .Build();
+
+        await gameViewModel.ShowScenarioSelectCommand.ExecuteAsync(null);
+
+        ScenarioSelectScreenViewModel viewModel = Assert.IsOfType<ScenarioSelectScreenViewModel>(gameViewModel.RootScreen);
+
+        Assert.That(FormatScenarios(viewModel.Scenarios), Is.EqualTo([
+            "S200SC0000",
+            "S200SC0000#alliance",
+            "S201SC0000",
+            "S201SC0000#nevendaar",
+            "S202SC0000",
+            "S202SC0000#nevendaar",
+            "S203SC0000",
+            "S204SC0000",
+            "S205SC0000",
+            "S206SC0000",
+            "S207SC0000",
+            "S208SC0000",
+            "S209SC0000",
+            "S210SC0000",
+            "S211SC0000",
+            "S212SC0000",
+            "S213SC0000",
+            "S214SC0000",
+            "S215SC0000",
+            "S216SC0000",
+            "S217SC0000",
+            "S218SC0000",
+            "S219SC0000",
+            "S220SC0000",
+            "S221SC0000",
+            "S222SC0000",
+            "S223SC0000",
+            "S224SC0000",
+            "S225SC0000",
+            "S226SC0000",
+            "S227SC0000",
+            "S228SC0000",
+            "S229SC0000",
+            "S230SC0000",
+            "S231SC0000",
+            "S232SC0000",
+            "S233SC0000",
+            "S234SC0000",
+            "S235SC0000",
+            "S236SC0000",
+            "S237SC0000",
+            "S238SC0000",
+            "S239SC0000",
+            "S240SC0000",
+            "S241SC0000",
+            "S242SC0000",
+            "S243SC0000",
+            "S244SC0000",
+            "S245SC0000",
+            "S246SC0000",
+            "S247SC0000",
+            "S248SC0000",
+            "S249SC0000",
+            "S250SC0000",
+            "S251SC0000",
+            "S252SC0000",
+            "S253SC0000",
+            "S254SC0000",
+            "S255SC0000",
+            "S256SC0000",
+            "S257SC0000",
+            "S258SC0000",
+            "S259SC0000"
+        ]));
+        Assert.That(FormatModTags(viewModel.Scenarios), Is.EqualTo([
+            "S200SC0000 Alliance #ff8ab0ec",
+            "S201SC0000 Nevendaar #ffeca460",
+            "S202SC0000 Nevendaar #ffeca460"
+        ]));
+        Assert.That(gameViewModel.Screens, Is.EqualTo([viewModel]));
+    }
+
+    [Test]
+    public async Task StartGameModTest()
+    {
+        using Sandbox sb = Sandbox.Create();
+
+        ZipFile.ExtractToDirectory(GameDataCommon.Path, sb.GetPath("Data"));
+        sb.CreateDirectory("Data/Mods/nevendaar/Scens");
+        sb.WriteTextFile("Data/Mods/nevendaar/Scens/Sinfo.json", """{"formatVersion":1,"rows":[{"NO_SCEN":"S201SC0000","INFO_ID":"S201IF0000","CUR_TURN":0,"MAP_SEED":20655586,"MAP_SIZE":120,"QTY_CITIES":21,"CREATOR":"Emanuel Wall","SOURCE_M":false,"DIFFGAME":1,"DIFFSCEN":3,"CAMPAIGN":"C000CC0001","MAX_UNIT":5,"MAX_LEADER":40,"MAX_CITY":5,"MAX_SPELL":5,"PLAYER_1":4,"PLAYER_2":0,"PLAYER_3":3,"PLAYER_4":2,"PLAYER_5":5,"PLAYER_6":99,"PLAYER_7":99,"PLAYER_8":99,"PLAYER_9":99,"PLAYER_10":99,"PLAYER_11":99,"PLAYER_12":99,"PLAYER_13":99,"NAME":"A Pact With The Devil ","DESC":null,"BRIEFING":"Defeat every rival.","BRIEFLONG1":null,"BRIEFLONG2":null,"BRIEFLONG3":null,"BRIEFLONG4":null,"BRIEFLONG5":null,"DEBUNKW":"You have won.","DEBUNKW2":null,"DEBUNKW3":null,"DEBUNKW4":null,"DEBUNKW5":null,"DEBUNKL":"You have been defeated.","SUGG_LVL":10,"O":false}]}""");
+        ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"));
+
+        GameLoader gameLoader = new(new RandomProvider(0), GameDataCommon.Path, mod: null);
+        GameLoader modGameLoader = new(new RandomProvider(0), sb.GetPath("Data.galleandata"), new ModInfo(new ModId("nevendaar"), "Nevendaar", "1.2"));
+        using GameViewModel gameViewModel = new TestGameViewModelBuilder()
+            .WithGameLoaders([gameLoader, modGameLoader])
+            .WithCustomScenarioStore(new CustomScenarioStore(sb.GetPath("scenarios")))
+            .Build();
+
+        await gameViewModel.ShowScenarioSelectCommand.ExecuteAsync(null);
+
+        ScenarioSelectScreenViewModel scenarioSelect = Assert.IsOfType<ScenarioSelectScreenViewModel>(gameViewModel.RootScreen);
+
+        scenarioSelect.SelectedScenario = scenarioSelect.Scenarios.First(scenario => scenario.Source.Mod is not null);
+        scenarioSelect.StartCommand.Execute(null);
+
+        RaceSelectScreenViewModel raceSelect = Assert.IsOfType<RaceSelectScreenViewModel>(gameViewModel.TopScreen);
+
+        raceSelect.NextCommand.Execute(null);
+
+        ScenarioConfigurationScreenViewModel scenarioConfiguration = Assert.IsOfType<ScenarioConfigurationScreenViewModel>(gameViewModel.TopScreen);
+
+        Assert.That(scenarioSelect.SelectedScenarioName, Is.EqualTo("A Pact With The Devil"));
+        Assert.That(scenarioSelect.SelectedScenarioRaces, Is.EqualTo("Empire, Mountain Clans, Legions of the Damned, Elven Alliance"));
+        Assert.That(scenarioConfiguration.GameConfiguration.ScenarioId, Is.EqualTo("S201SC0000"));
+        Assert.That(scenarioConfiguration.GameConfiguration.ModId, Is.EqualTo(new ModId("nevendaar")));
     }
 
     [Test]
@@ -368,35 +535,91 @@ public sealed class ScenarioSelectScreenViewModelTests
         using GameViewModel gameViewModel = new TestGameViewModelBuilder()
             .WithGameLoaders([gameLoader, modGameLoader])
             .WithCustomScenarioStore(customScenarioStore)
-            .WithSaveStore(new GameSaveStore(sb.GetPath("saves"), 10))
             .Build();
-        await gameViewModel.ShowMainMenuCommand.ExecuteAsync(null);
 
         await gameViewModel.ShowScenarioSelectCommand.ExecuteAsync(null);
 
+        ScenarioSelectScreenViewModel viewModel = Assert.IsOfType<ScenarioSelectScreenViewModel>(gameViewModel.RootScreen);
+
+        await viewModel.ImportCommand.ExecuteAsync([
+            new("Greywater Crossing.sg", File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory, "TestScenarios", "GreywaterCrossing.sg")))
+        ]);
+
         ModSelectPromptViewModel modPrompt = Assert.IsOfType<ModSelectPromptViewModel>(gameViewModel.TopScreen);
+
+        Assert.That(modPrompt.Items, Is.EqualTo([
+            new ModSelectItemViewModel(ModId: null, "Original game", Version: null),
+            new ModSelectItemViewModel(new ModId("nevendaar"), "Nevendaar", "1.2")
+        ]));
+        Assert.That(modPrompt.SelectedItem, Is.EqualTo(new ModSelectItemViewModel(ModId: null, "Original game", Version: null)));
 
         modPrompt.SelectedItem = modPrompt.Items[1];
         await modPrompt.SelectCommand.ExecuteAsync(null);
 
-        ScenarioSelectScreenViewModel modViewModel = Assert.IsOfType<ScenarioSelectScreenViewModel>(gameViewModel.RootScreen);
+        ScenarioSelectItemViewModel modSelected = Assert.NotNull(viewModel.SelectedScenario);
 
-        await modViewModel.ImportCommand.ExecuteAsync([
+        Assert.That(FormatScenarios([modSelected]), Is.EqualTo(["S900SC0000#nevendaar"]));
+        Assert.That(gameViewModel.Screens, Is.EqualTo([viewModel]));
+
+        await viewModel.ImportCommand.ExecuteAsync([
             new("Greywater Crossing.sg", File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory, "TestScenarios", "GreywaterCrossing.sg")))
         ]);
-        await gameViewModel.ShowScenarioSelectCommand.ExecuteAsync(null);
 
         ModSelectPromptViewModel prompt = Assert.IsOfType<ModSelectPromptViewModel>(gameViewModel.TopScreen);
 
-        prompt.SelectedItem = prompt.Items[0];
         await prompt.SelectCommand.ExecuteAsync(null);
+
+        ScenarioSelectItemViewModel selected = Assert.NotNull(viewModel.SelectedScenario);
+
+        Assert.That(FormatScenarios([selected]), Is.EqualTo(["S900SC0000"]));
+        Assert.That(FormatCustomScenarios(viewModel.Scenarios), Is.EqualTo([
+            "Greywater Crossing | S900SC0000 | Gallean Contributors | 88b11601e7d7d3088a528cc3127feb1485f0646b879d44d87ff628ebbd0d6809",
+            "Greywater Crossing | S900SC0000 | Gallean Contributors | 88b11601e7d7d3088a528cc3127feb1485f0646b879d44d87ff628ebbd0d6809"
+        ]));
+        Assert.That(File.Exists(sb.GetPath("scenarios/88b11601e7d7d3088a528cc3127feb1485f0646b879d44d87ff628ebbd0d6809.sg")), Is.True);
+        Assert.That(File.Exists(sb.GetPath("scenarios/88b11601e7d7d3088a528cc3127feb1485f0646b879d44d87ff628ebbd0d6809#nevendaar.sg")), Is.True);
+    }
+
+    [Test]
+    public async Task DeleteModTest()
+    {
+        using Sandbox sb = Sandbox.Create();
+
+        ZipFile.ExtractToDirectory(GameDataCommon.Path, sb.GetPath("Data"));
+        sb.CreateDirectory("Data/Mods/nevendaar");
+        ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"));
+
+        GameLoader gameLoader = new(new RandomProvider(0), GameDataCommon.Path, mod: null);
+        GameLoader modGameLoader = new(new RandomProvider(0), sb.GetPath("Data.galleandata"), new ModInfo(new ModId("nevendaar"), "Nevendaar", "1.2"));
+        CustomScenarioStore customScenarioStore = new(sb.GetPath("scenarios"));
+
+        await customScenarioStore.SaveAsync(CustomScenarioFile.Create(
+            modId: null, CustomScenarioType.Scenario,
+            File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory, "TestScenarios", "GreywaterCrossing.sg"))));
+        await customScenarioStore.SaveAsync(CustomScenarioFile.Create(
+            new ModId("nevendaar"), CustomScenarioType.Scenario,
+            File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory, "TestScenarios", "GreywaterCrossing.sg"))));
+
+        using GameViewModel gameViewModel = new TestGameViewModelBuilder()
+            .WithGameLoaders([gameLoader, modGameLoader])
+            .WithCustomScenarioStore(customScenarioStore)
+            .Build();
+
+        await gameViewModel.ShowScenarioSelectCommand.ExecuteAsync(null);
 
         ScenarioSelectScreenViewModel viewModel = Assert.IsOfType<ScenarioSelectScreenViewModel>(gameViewModel.RootScreen);
 
-        Assert.That(FormatCustomScenarios(modViewModel.Scenarios), Is.EqualTo([
+        viewModel.SelectedScenario = viewModel.Scenarios.First(scenario => scenario.Scenario.CustomScenarioId is not null && scenario.Source.Mod is not null);
+        viewModel.DeleteCommand.Execute(null);
+
+        ConfirmPromptViewModel prompt = Assert.IsOfType<ConfirmPromptViewModel>(gameViewModel.TopScreen);
+
+        await prompt.ConfirmCommand.ExecuteAsync(null);
+
+        Assert.That(FormatCustomScenarios(viewModel.Scenarios), Is.EqualTo([
             "Greywater Crossing | S900SC0000 | Gallean Contributors | 88b11601e7d7d3088a528cc3127feb1485f0646b879d44d87ff628ebbd0d6809"
         ]));
-        Assert.That(FormatCustomScenarios(viewModel.Scenarios), Is.Empty);
-        Assert.That(File.Exists(sb.GetPath("scenarios/88b11601e7d7d3088a528cc3127feb1485f0646b879d44d87ff628ebbd0d6809#nevendaar.sg")), Is.True);
+        Assert.That(File.Exists(sb.GetPath("scenarios/88b11601e7d7d3088a528cc3127feb1485f0646b879d44d87ff628ebbd0d6809.sg")), Is.True);
+        Assert.That(File.Exists(sb.GetPath("scenarios/88b11601e7d7d3088a528cc3127feb1485f0646b879d44d87ff628ebbd0d6809#nevendaar.sg")), Is.False);
     }
 }

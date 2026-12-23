@@ -837,6 +837,93 @@ public sealed class VisualTests
     }
 
     [AvaloniaTest]
+    public async Task CampaignSelectModTest()
+    {
+        using Sandbox sb = Sandbox.Create();
+
+        ZipFile.ExtractToDirectory(GameDataCommon.Path, sb.GetPath("Data"));
+        sb.CreateDirectory("Data/Mods/alliance");
+        sb.CreateDirectory("Data/Mods/nevendaar");
+        ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"));
+
+        GameLoader gameLoader = new(new RandomProvider(0), GameDataCommon.Path, mod: null);
+        GameLoader allianceGameLoader = new(new RandomProvider(0), sb.GetPath("Data.galleandata"), new ModInfo(new ModId("alliance"), "Alliance", "0.9"));
+        GameLoader nevendaarGameLoader = new(new RandomProvider(0), sb.GetPath("Data.galleandata"), new ModInfo(new ModId("nevendaar"), "Nevendaar", "1.2"));
+        NullAudioPlayer audioPlayer = new();
+        GameViewModel gameViewModel = new TestGameViewModelBuilder()
+            .WithAssets(assets)
+            .WithAudioPlayer(audioPlayer)
+            .WithGameLoaders([gameLoader, allianceGameLoader, nevendaarGameLoader])
+            .WithSaveStore(new GameSaveStore(sb.GetPath("saves"), 10))
+            .WithLeaderStore(new LeaderStore(sb.GetPath("leaders")))
+            .WithSettingsStore(new GameSettingsStore(sb.GetPath("config")))
+            .Build();
+        GameView window = new()
+        {
+            DataContext = gameViewModel,
+            WindowState = WindowState.Normal,
+            SizeToContent = SizeToContent.Manual,
+            Width = BaseWidth,
+            Height = BaseHeight
+        };
+
+        AssetScope.SetAssets(window, assets);
+        AudioScope.SetAudio(window, audioPlayer);
+        RegisterWindow(window);
+        cleanupList.Add(gameViewModel);
+        window.Show();
+
+        await gameViewModel.ShowCampaignSelectCommand.ExecuteAsync(null);
+
+        await CaptureAsync(window);
+
+        CampaignSelectScreenViewModel screen = Assert.IsOfType<CampaignSelectScreenViewModel>(gameViewModel.RootScreen);
+
+        screen.SelectModCommand.Execute(null);
+
+        await CaptureAsync(window, "prompt");
+
+        ModSelectPromptViewModel prompt = Assert.IsOfType<ModSelectPromptViewModel>(gameViewModel.TopScreen);
+
+        prompt.SelectedItem = prompt.Items[2];
+        await prompt.SelectCommand.ExecuteAsync(null);
+
+        await CaptureAsync(window, "selected");
+    }
+
+    [AvaloniaTest]
+    public async Task ScenarioSelectModTest()
+    {
+        using Sandbox sb = Sandbox.Create();
+
+        ZipFile.ExtractToDirectory(GameDataCommon.Path, sb.GetPath("Data"));
+        sb.CreateDirectory("Data/Mods/alliance/Scens");
+        sb.WriteTextFile("Data/Mods/alliance/Scens/Sinfo.json", """{"formatVersion":1,"rows":[{"NO_SCEN":"S200SC0000","INFO_ID":"S200IF0000","CUR_TURN":0,"MAP_SEED":20955203,"MAP_SIZE":48,"QTY_CITIES":4,"CREATOR":"Emanuel Wall","SOURCE_M":false,"DIFFGAME":1,"DIFFSCEN":3,"CAMPAIGN":"C000CC0001","MAX_UNIT":5,"MAX_LEADER":10,"MAX_CITY":5,"MAX_SPELL":5,"PLAYER_1":4,"PLAYER_2":1,"PLAYER_3":5,"PLAYER_4":99,"PLAYER_5":99,"PLAYER_6":99,"PLAYER_7":99,"PLAYER_8":99,"PLAYER_9":99,"PLAYER_10":99,"PLAYER_11":99,"PLAYER_12":99,"PLAYER_13":99,"NAME":"5th Column","DESC":null,"BRIEFING":"Defeat every rival.","BRIEFLONG1":null,"BRIEFLONG2":null,"BRIEFLONG3":null,"BRIEFLONG4":null,"BRIEFLONG5":null,"DEBUNKW":"You have won.","DEBUNKW2":null,"DEBUNKW3":null,"DEBUNKW4":null,"DEBUNKW5":null,"DEBUNKL":"You have been defeated.","SUGG_LVL":5,"O":false},{"NO_SCEN":"S203SC0000","INFO_ID":"S203IF0000","CUR_TURN":0,"MAP_SEED":23901052,"MAP_SIZE":48,"QTY_CITIES":7,"CREATOR":"Emanuel Wall","SOURCE_M":false,"DIFFGAME":1,"DIFFSCEN":3,"CAMPAIGN":"C000CC0001","MAX_UNIT":5,"MAX_LEADER":10,"MAX_CITY":5,"MAX_SPELL":5,"PLAYER_1":4,"PLAYER_2":3,"PLAYER_3":5,"PLAYER_4":99,"PLAYER_5":99,"PLAYER_6":99,"PLAYER_7":99,"PLAYER_8":99,"PLAYER_9":99,"PLAYER_10":99,"PLAYER_11":99,"PLAYER_12":99,"PLAYER_13":99,"NAME":"Alliance-Mountain War ","DESC":null,"BRIEFING":"Defeat every rival.","BRIEFLONG1":null,"BRIEFLONG2":null,"BRIEFLONG3":null,"BRIEFLONG4":null,"BRIEFLONG5":null,"DEBUNKW":"You have won.","DEBUNKW2":null,"DEBUNKW3":null,"DEBUNKW4":null,"DEBUNKW5":null,"DEBUNKL":"You have been defeated.","SUGG_LVL":1,"O":false},{"NO_SCEN":"S207SC0000","INFO_ID":"S207IF0000","CUR_TURN":0,"MAP_SEED":5625766,"MAP_SIZE":72,"QTY_CITIES":7,"CREATOR":"Emanuel Protopapas","SOURCE_M":true,"DIFFGAME":0,"DIFFSCEN":3,"CAMPAIGN":"C000CC0001","MAX_UNIT":5,"MAX_LEADER":99,"MAX_CITY":5,"MAX_SPELL":5,"PLAYER_1":4,"PLAYER_2":3,"PLAYER_3":2,"PLAYER_4":1,"PLAYER_5":99,"PLAYER_6":99,"PLAYER_7":99,"PLAYER_8":99,"PLAYER_9":99,"PLAYER_10":99,"PLAYER_11":99,"PLAYER_12":99,"PLAYER_13":99,"NAME":"City Of The Lost Tribe","DESC":null,"BRIEFING":"Defeat every rival.","BRIEFLONG1":null,"BRIEFLONG2":null,"BRIEFLONG3":null,"BRIEFLONG4":null,"BRIEFLONG5":null,"DEBUNKW":"You have won.","DEBUNKW2":null,"DEBUNKW3":null,"DEBUNKW4":null,"DEBUNKW5":null,"DEBUNKL":"You have been defeated.","SUGG_LVL":1,"O":false}]}""");
+        sb.CreateDirectory("Data/Mods/nevendaar/Scens");
+        sb.WriteTextFile("Data/Mods/nevendaar/Scens/Sinfo.json", """{"formatVersion":1,"rows":[{"NO_SCEN":"S201SC0000","INFO_ID":"S201IF0000","CUR_TURN":0,"MAP_SEED":20655586,"MAP_SIZE":120,"QTY_CITIES":21,"CREATOR":"Emanuel Wall","SOURCE_M":false,"DIFFGAME":1,"DIFFSCEN":3,"CAMPAIGN":"C000CC0001","MAX_UNIT":5,"MAX_LEADER":40,"MAX_CITY":5,"MAX_SPELL":5,"PLAYER_1":4,"PLAYER_2":0,"PLAYER_3":3,"PLAYER_4":2,"PLAYER_5":5,"PLAYER_6":99,"PLAYER_7":99,"PLAYER_8":99,"PLAYER_9":99,"PLAYER_10":99,"PLAYER_11":99,"PLAYER_12":99,"PLAYER_13":99,"NAME":"A Pact With The Devil ","DESC":null,"BRIEFING":"Defeat every rival.","BRIEFLONG1":null,"BRIEFLONG2":null,"BRIEFLONG3":null,"BRIEFLONG4":null,"BRIEFLONG5":null,"DEBUNKW":"You have won.","DEBUNKW2":null,"DEBUNKW3":null,"DEBUNKW4":null,"DEBUNKW5":null,"DEBUNKL":"You have been defeated.","SUGG_LVL":10,"O":false},{"NO_SCEN":"S204SC0000","INFO_ID":"S204IF0000","CUR_TURN":0,"MAP_SEED":21821908,"MAP_SIZE":72,"QTY_CITIES":8,"CREATOR":"Strategy First","SOURCE_M":true,"DIFFGAME":1,"DIFFSCEN":3,"CAMPAIGN":"C000CC0001","MAX_UNIT":5,"MAX_LEADER":99,"MAX_CITY":5,"MAX_SPELL":5,"PLAYER_1":4,"PLAYER_2":0,"PLAYER_3":2,"PLAYER_4":5,"PLAYER_5":99,"PLAYER_6":99,"PLAYER_7":99,"PLAYER_8":99,"PLAYER_9":99,"PLAYER_10":99,"PLAYER_11":99,"PLAYER_12":99,"PLAYER_13":99,"NAME":"Arrival of the Pilgrims","DESC":null,"BRIEFING":"Defeat every rival.","BRIEFLONG1":null,"BRIEFLONG2":null,"BRIEFLONG3":null,"BRIEFLONG4":null,"BRIEFLONG5":null,"DEBUNKW":"You have won.","DEBUNKW2":null,"DEBUNKW3":null,"DEBUNKW4":null,"DEBUNKW5":null,"DEBUNKL":"You have been defeated.","SUGG_LVL":1,"O":false},{"NO_SCEN":"S205SC0000","INFO_ID":"S205IF0000","CUR_TURN":0,"MAP_SEED":5625766,"MAP_SIZE":72,"QTY_CITIES":10,"CREATOR":"Emanuel Wall","SOURCE_M":false,"DIFFGAME":0,"DIFFSCEN":3,"CAMPAIGN":"C000CC0001","MAX_UNIT":5,"MAX_LEADER":99,"MAX_CITY":5,"MAX_SPELL":5,"PLAYER_1":4,"PLAYER_2":3,"PLAYER_3":2,"PLAYER_4":1,"PLAYER_5":5,"PLAYER_6":99,"PLAYER_7":99,"PLAYER_8":99,"PLAYER_9":99,"PLAYER_10":99,"PLAYER_11":99,"PLAYER_12":99,"PLAYER_13":99,"NAME":"Barbarians Rage ","DESC":null,"BRIEFING":"Defeat every rival.","BRIEFLONG1":null,"BRIEFLONG2":null,"BRIEFLONG3":null,"BRIEFLONG4":null,"BRIEFLONG5":null,"DEBUNKW":"You have won.","DEBUNKW2":null,"DEBUNKW3":null,"DEBUNKW4":null,"DEBUNKW5":null,"DEBUNKL":"You have been defeated.","SUGG_LVL":1,"O":false},{"NO_SCEN":"S209SC0000","INFO_ID":"S209IF0000","CUR_TURN":0,"MAP_SEED":10777431,"MAP_SIZE":72,"QTY_CITIES":9,"CREATOR":"Ethan Petty","SOURCE_M":true,"DIFFGAME":0,"DIFFSCEN":3,"CAMPAIGN":"C000CC0001","MAX_UNIT":5,"MAX_LEADER":15,"MAX_CITY":5,"MAX_SPELL":5,"PLAYER_1":4,"PLAYER_2":2,"PLAYER_3":3,"PLAYER_4":99,"PLAYER_5":99,"PLAYER_6":99,"PLAYER_7":99,"PLAYER_8":99,"PLAYER_9":99,"PLAYER_10":99,"PLAYER_11":99,"PLAYER_12":99,"PLAYER_13":99,"NAME":"Cornered Beast","DESC":null,"BRIEFING":"Defeat every rival.","BRIEFLONG1":null,"BRIEFLONG2":null,"BRIEFLONG3":null,"BRIEFLONG4":null,"BRIEFLONG5":null,"DEBUNKW":"You have won.","DEBUNKW2":null,"DEBUNKW3":null,"DEBUNKW4":null,"DEBUNKW5":null,"DEBUNKL":"You have been defeated.","SUGG_LVL":1,"O":false}]}""");
+        ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"));
+
+        ModInfo alliance = new(new ModId("alliance"), "Alliance", "0.9");
+        ModInfo nevendaar = new(new ModId("nevendaar"), "Nevendaar", "1.2");
+        (IReadOnlyList<GameCampaign> campaigns, IGameTextProvider texts, IGameDefinitionProvider definitions, IUnitStatsProvider stats) = new GameLoader(new RandomProvider(0), GameDataCommon.Path, mod: null).LoadCampaigns(Language.English);
+        (IReadOnlyList<GameCampaign> allianceCampaigns, IGameTextProvider allianceTexts, IGameDefinitionProvider allianceDefinitions, IUnitStatsProvider allianceStats) = new GameLoader(new RandomProvider(0), sb.GetPath("Data.galleandata"), alliance).LoadCampaigns(Language.English);
+        (IReadOnlyList<GameCampaign> nevendaarCampaigns, IGameTextProvider nevendaarTexts, IGameDefinitionProvider nevendaarDefinitions, IUnitStatsProvider nevendaarStats) = new GameLoader(new RandomProvider(0), sb.GetPath("Data.galleandata"), nevendaar).LoadCampaigns(Language.English);
+
+        (GameViewModel gameViewModel, GameView window) = Initialize(sb, BaseWidth, BaseHeight);
+
+        gameViewModel.ShowScreen(new ScenarioSelectScreenViewModel(
+            gameViewModel,
+            NullAssetPreloader.Instance,
+            [
+                new ScenarioSelectSource(Mod: null, texts, definitions, stats, campaigns, CustomScenarios: []),
+                new ScenarioSelectSource(alliance, allianceTexts, allianceDefinitions, allianceStats, allianceCampaigns, CustomScenarios: []),
+                new ScenarioSelectSource(nevendaar, nevendaarTexts, nevendaarDefinitions, nevendaarStats, nevendaarCampaigns, CustomScenarios: [])
+            ]));
+
+        await CaptureAsync(window);
+    }
+
+    [AvaloniaTest]
     public async Task ScenarioSelectRussianTest()
     {
         using Sandbox sb = Sandbox.Create();
@@ -846,7 +933,7 @@ public sealed class VisualTests
         (GameViewModel gameViewModel, GameView window) = Initialize(sb, BaseWidth, BaseHeight);
 
         gameViewModel.UpdateSettings(GameSettings.Create(100, 100, false, 100, 5, 10, BattleSpeed.Normal, UiSize.Normal, true, MovementSpeed.Normal, Language.Russian, null, BattlePosition.Left, true, true, false));
-        gameViewModel.ShowScreen(new ScenarioSelectScreenViewModel(gameViewModel, NullAssetPreloader.Instance, texts, definitions, stats, campaigns, customScenarios: []));
+        gameViewModel.ShowScreen(new ScenarioSelectScreenViewModel(gameViewModel, NullAssetPreloader.Instance, [new ScenarioSelectSource(Mod: null, texts, definitions, stats, campaigns, CustomScenarios: [])]));
 
         await CaptureAsync(window);
 
@@ -862,7 +949,7 @@ public sealed class VisualTests
 
         (GameViewModel gameViewModel, GameView window) = Initialize(sb, BaseWidth, BaseHeight);
 
-        gameViewModel.ShowScreen(new ScenarioSelectScreenViewModel(gameViewModel, NullAssetPreloader.Instance, texts, definitions, stats, campaigns, customScenarios: []));
+        gameViewModel.ShowScreen(new ScenarioSelectScreenViewModel(gameViewModel, NullAssetPreloader.Instance, [new ScenarioSelectSource(Mod: null, texts, definitions, stats, campaigns, CustomScenarios: [])]));
 
         await CaptureAsync(window);
     }
@@ -8055,6 +8142,7 @@ public sealed class VisualTests
                 new ModInfo(new ModId("alliance"), "Alliance", "0.9"),
                 new ModInfo(new ModId("nevendaar"), "Nevendaar", "1.2")
             ],
+            selectedModId: null,
             async _ => { }));
 
         await CaptureAsync(window);

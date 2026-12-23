@@ -10,7 +10,7 @@ namespace Gallean.Client.Tests;
 public sealed class ModSelectPromptViewModelTests
 {
     [Test]
-    public async Task ScenarioSelectTest()
+    public async Task SelectTest()
     {
         using Sandbox sb = Sandbox.Create();
 
@@ -24,13 +24,16 @@ public sealed class ModSelectPromptViewModelTests
         GameLoader nevendaarGameLoader = new(new RandomProvider(0), sb.GetPath("Data.galleandata"), new ModInfo(new ModId("nevendaar"), "Nevendaar", "1.2"));
         using GameViewModel gameViewModel = new TestGameViewModelBuilder()
             .WithGameLoaders([gameLoader, allianceGameLoader, nevendaarGameLoader])
-            .WithSaveStore(new GameSaveStore(sb.GetPath("saves"), 10))
+            .WithCustomScenarioStore(new CustomScenarioStore(sb.GetPath("scenarios")))
             .Build();
-        await gameViewModel.ShowMainMenuCommand.ExecuteAsync(null);
 
-        await gameViewModel.ShowScenarioSelectCommand.ExecuteAsync(null);
+        await gameViewModel.ShowCampaignSelectCommand.ExecuteAsync(null);
 
-        Assert.That(gameViewModel.RootScreen, Is.InstanceOf<MainMenuScreenViewModel>());
+        CampaignSelectScreenViewModel screen = Assert.IsOfType<CampaignSelectScreenViewModel>(gameViewModel.TopScreen);
+
+        Assert.That(screen.Mod, Is.Null);
+
+        screen.SelectModCommand.Execute(null);
 
         ModSelectPromptViewModel prompt = Assert.IsOfType<ModSelectPromptViewModel>(gameViewModel.TopScreen);
 
@@ -44,14 +47,32 @@ public sealed class ModSelectPromptViewModelTests
         prompt.SelectedItem = prompt.Items[2];
         await prompt.SelectCommand.ExecuteAsync(null);
 
-        ScenarioSelectScreenViewModel screen = Assert.IsOfType<ScenarioSelectScreenViewModel>(gameViewModel.TopScreen);
-        GameScenario scenario = Assert.NotNull(screen.SelectedScenario);
+        CampaignSelectScreenViewModel modScreen = Assert.IsOfType<CampaignSelectScreenViewModel>(gameViewModel.TopScreen);
+        CampaignSelectItemViewModel campaign = Assert.NotNull(modScreen.SelectedCampaign);
 
-        Assert.That(scenario.ModId, Is.EqualTo(new ModId("nevendaar")));
+        Assert.That(modScreen.Mod, Is.EqualTo(new ModInfo(new ModId("nevendaar"), "Nevendaar", "1.2")));
+        Assert.That(campaign.Campaign.Scenarios[0].ModId, Is.EqualTo(new ModId("nevendaar")));
+        Assert.That(gameViewModel.Screens, Is.EqualTo([modScreen]));
+        Assert.That(screen.IsOpen, Is.False);
+
+        modScreen.SelectModCommand.Execute(null);
+
+        ModSelectPromptViewModel modPrompt = Assert.IsOfType<ModSelectPromptViewModel>(gameViewModel.TopScreen);
+
+        Assert.That(modPrompt.SelectedItem, Is.EqualTo(new ModSelectItemViewModel(new ModId("nevendaar"), "Nevendaar", "1.2")));
+
+        modPrompt.SelectedItem = modPrompt.Items[0];
+        await modPrompt.SelectCommand.ExecuteAsync(null);
+
+        CampaignSelectScreenViewModel originalScreen = Assert.IsOfType<CampaignSelectScreenViewModel>(gameViewModel.TopScreen);
+        CampaignSelectItemViewModel originalCampaign = Assert.NotNull(originalScreen.SelectedCampaign);
+
+        Assert.That(originalScreen.Mod, Is.Null);
+        Assert.That(originalCampaign.Campaign.Scenarios[0].ModId, Is.Null);
     }
 
     [Test]
-    public async Task CampaignSelectTest()
+    public async Task SelectSameTest()
     {
         using Sandbox sb = Sandbox.Create();
 
@@ -63,21 +84,20 @@ public sealed class ModSelectPromptViewModelTests
         GameLoader modGameLoader = new(new RandomProvider(0), sb.GetPath("Data.galleandata"), new ModInfo(new ModId("nevendaar"), "Nevendaar", "1.2"));
         using GameViewModel gameViewModel = new TestGameViewModelBuilder()
             .WithGameLoaders([gameLoader, modGameLoader])
-            .WithSaveStore(new GameSaveStore(sb.GetPath("saves"), 10))
+            .WithCustomScenarioStore(new CustomScenarioStore(sb.GetPath("scenarios")))
             .Build();
-        await gameViewModel.ShowMainMenuCommand.ExecuteAsync(null);
 
         await gameViewModel.ShowCampaignSelectCommand.ExecuteAsync(null);
 
+        CampaignSelectScreenViewModel screen = Assert.IsOfType<CampaignSelectScreenViewModel>(gameViewModel.TopScreen);
+
+        screen.SelectModCommand.Execute(null);
+
         ModSelectPromptViewModel prompt = Assert.IsOfType<ModSelectPromptViewModel>(gameViewModel.TopScreen);
 
-        prompt.SelectedItem = prompt.Items[0];
         await prompt.SelectCommand.ExecuteAsync(null);
 
-        CampaignSelectScreenViewModel screen = Assert.IsOfType<CampaignSelectScreenViewModel>(gameViewModel.TopScreen);
-        CampaignSelectItemViewModel campaign = Assert.NotNull(screen.SelectedCampaign);
-
-        Assert.That(campaign.Campaign.Scenarios[0].ModId, Is.Null);
+        Assert.That(gameViewModel.Screens, Is.EqualTo([screen]));
     }
 
     [Test]
@@ -93,16 +113,19 @@ public sealed class ModSelectPromptViewModelTests
         GameLoader modGameLoader = new(new RandomProvider(0), sb.GetPath("Data.galleandata"), new ModInfo(new ModId("nevendaar"), "Nevendaar", "1.2"));
         using GameViewModel gameViewModel = new TestGameViewModelBuilder()
             .WithGameLoaders([gameLoader, modGameLoader])
-            .WithSaveStore(new GameSaveStore(sb.GetPath("saves"), 10))
+            .WithCustomScenarioStore(new CustomScenarioStore(sb.GetPath("scenarios")))
             .Build();
-        await gameViewModel.ShowMainMenuCommand.ExecuteAsync(null);
 
-        await gameViewModel.ShowScenarioSelectCommand.ExecuteAsync(null);
+        await gameViewModel.ShowCampaignSelectCommand.ExecuteAsync(null);
+
+        CampaignSelectScreenViewModel screen = Assert.IsOfType<CampaignSelectScreenViewModel>(gameViewModel.TopScreen);
+
+        screen.SelectModCommand.Execute(null);
 
         ModSelectPromptViewModel prompt = Assert.IsOfType<ModSelectPromptViewModel>(gameViewModel.TopScreen);
 
         prompt.CloseCommand.Execute(null);
 
-        Assert.That(gameViewModel.TopScreen, Is.InstanceOf<MainMenuScreenViewModel>());
+        Assert.That(gameViewModel.Screens, Is.EqualTo([screen]));
     }
 }

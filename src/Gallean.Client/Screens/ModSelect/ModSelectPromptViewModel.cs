@@ -9,12 +9,12 @@ internal sealed partial class ModSelectPromptViewModel : AbstractScreenViewModel
 {
     private readonly Func<ModId?, Task> select;
 
-    public ModSelectPromptViewModel(IReadOnlyList<ModInfo> mods, Func<ModId?, Task> select)
+    public ModSelectPromptViewModel(IReadOnlyList<ModInfo> mods, ModId? selectedModId, Func<ModId?, Task> select)
     {
         this.select = select;
 
         Items = BuildItems(mods);
-        SelectedItem = Items[0];
+        SelectedItem = Items.FirstOrDefault(item => item.ModId == selectedModId);
     }
 
     public IReadOnlyList<ModSelectItemViewModel> Items { get; }

@@ -1,3 +1,4 @@
+using Avalonia.Media;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Gallean.Configuration;
@@ -7,36 +8,54 @@ namespace Gallean.Client;
 
 internal sealed partial class ScenarioSelectScreenViewModel : AbstractScreenViewModel
 {
-    private readonly IAssetPreloader assetPreloader;
-    private readonly IGameTextProvider texts;
-    private readonly IGameDefinitionProvider definitions;
-    private readonly IUnitStatsProvider stats;
-    private readonly MusicQueue musicQueue;
+    private static readonly IReadOnlyList<Color> ModColors =
+    [
+        Theme.ScenarioSelect.Mod.AzureColor,
+        Theme.ScenarioSelect.Mod.AmberColor,
+        Theme.ScenarioSelect.Mod.VioletColor,
+        Theme.ScenarioSelect.Mod.JadeColor,
+        Theme.ScenarioSelect.Mod.RoseColor,
+        Theme.ScenarioSelect.Mod.TealColor
+    ];
 
-    public ScenarioSelectScreenViewModel(
-        GameViewModel gameViewModel,
-        IAssetPreloader assetPreloader,
-        IGameTextProvider texts,
-        IGameDefinitionProvider definitions,
-        IUnitStatsProvider stats,
-        IReadOnlyList<GameCampaign> campaigns,
-        IReadOnlyList<GameScenario> customScenarios)
+    private readonly IAssetPreloader assetPreloader;
+    private readonly IReadOnlyList<ScenarioSelectSource> sources;
+    private readonly List<ModInfo> mods = [];
+    private readonly MusicQueue musicQueue = MusicQueue.Create([new AssetSoundKey.MenuMusic { ModId = null }], isLooping: true);
+
+    public ScenarioSelectScreenViewModel(GameViewModel gameViewModel, IAssetPreloader assetPreloader, IReadOnlyList<ScenarioSelectSource> sources)
     {
         this.assetPreloader = assetPreloader;
-        this.texts = texts;
-        this.definitions = definitions;
-        this.stats = stats;
-        musicQueue = MusicQueue.Create([new AssetSoundKey.MenuMusic { ModId = definitions.ModId }], isLooping: true);
+        this.sources = sources;
 
         Game = gameViewModel;
 
-        List<GameScenario> scenarios = [.. customScenarios];
-
-        foreach (GameCampaign campaign in campaigns)
+        foreach (ScenarioSelectSource source in sources)
         {
-            if (campaign.IsSkirmish)
+            if (source.Mod is not null)
             {
-                scenarios.AddRange(campaign.Scenarios);
+                mods.Add(source.Mod);
+            }
+        }
+
+        List<ScenarioSelectItemViewModel> scenarios = [];
+
+        foreach (ScenarioSelectSource source in sources)
+        {
+            foreach (GameScenario scenario in source.CustomScenarios)
+            {
+                scenarios.Add(CreateItem(scenario, source));
+            }
+
+            foreach (GameCampaign campaign in source.Campaigns)
+            {
+                if (campaign.IsSkirmish)
+                {
+                    foreach (GameScenario scenario in campaign.Scenarios)
+                    {
+                        scenarios.Add(CreateItem(scenario, source));
+                    }
+                }
             }
         }
 
@@ -46,7 +65,7 @@ internal sealed partial class ScenarioSelectScreenViewModel : AbstractScreenView
     }
 
     [ObservableProperty]
-    public partial IReadOnlyList<GameScenario> Scenarios { get; private set; }
+    public partial IReadOnlyList<ScenarioSelectItemViewModel> Scenarios { get; private set; }
 
     [ObservableProperty]
     [NotifyCanExecuteChangedFor(nameof(StartCommand))]
@@ -60,50 +79,56 @@ internal sealed partial class ScenarioSelectScreenViewModel : AbstractScreenView
     [NotifyPropertyChangedFor(nameof(SelectedScenarioCityCount))]
     [NotifyPropertyChangedFor(nameof(SelectedScenarioRaces))]
     [NotifyPropertyChangedFor(nameof(SelectedScenarioCreator))]
-    public partial GameScenario? SelectedScenario { get; set; }
+    public partial ScenarioSelectItemViewModel? SelectedScenario { get; set; }
 
     public GameViewModel Game { get; }
     public MainMenuBackgroundViewModel Background { get; }
 
-    public bool IsCustomScenarioSelected => SelectedScenario?.CustomScenarioId is not null;
-    public string? SelectedScenarioName => SelectedScenario?.Name;
-    public string? SelectedScenarioDescription => SelectedScenario?.Description;
-    public string? SelectedScenarioObjective => FormatObjective(SelectedScenario);
-    public string? SelectedScenarioLevel => SelectedScenario?.SuggestedLevel.ToString();
-    public string? SelectedScenarioMapSize => FormatMapSize(SelectedScenario);
-    public string? SelectedScenarioCityCount => SelectedScenario?.CityCount.ToString();
-    public string? SelectedScenarioRaces => FormatRaces(SelectedScenario, texts);
-    public string? SelectedScenarioCreator => SelectedScenario?.Creator;
+    public bool IsCustomScenarioSelected => SelectedScenario?.Scenario.CustomScenarioId is not null;
+    public string? SelectedScenarioName => SelectedScenario?.Scenario.Name;
+    public string? SelectedScenarioDescription => SelectedScenario?.Scenario.Description;
+    public string? SelectedScenarioObjective => FormatObjective(SelectedScenario?.Scenario);
+    public string? SelectedScenarioLevel => SelectedScenario?.Scenario.SuggestedLevel.ToString();
+    public string? SelectedScenarioMapSize => FormatMapSize(SelectedScenario?.Scenario);
+    public string? SelectedScenarioCityCount => SelectedScenario?.Scenario.CityCount.ToString();
+    public string? SelectedScenarioRaces => FormatRaces(SelectedScenario);
+    public string? SelectedScenarioCreator => SelectedScenario?.Scenario.Creator;
 
     public override ScreenMusic Music => ScreenMusic.Tracks(musicQueue);
-    public override AssetSoundKey OpenSound => new AssetSoundKey.InterfaceOpen { ModId = definitions.ModId };
+    public override AssetSoundKey OpenSound => new AssetSoundKey.InterfaceOpen { ModId = null };
 
-    private static IReadOnlyList<GameScenario> OrderScenarios(IEnumerable<GameScenario> scenarios)
+    private static IReadOnlyList<ScenarioSelectItemViewModel> OrderScenarios(IEnumerable<ScenarioSelectItemViewModel> scenarios)
     {
-        List<GameScenario> result = [.. scenarios];
+        List<ScenarioSelectItemViewModel> result = [.. scenarios];
 
         result.Sort(CompareScenarios);
 
         return result;
     }
 
-    private static int CompareScenarios(GameScenario left, GameScenario right)
+    private static int CompareScenarios(ScenarioSelectItemViewModel left, ScenarioSelectItemViewModel right)
     {
         int rv;
 
-        rv = string.Compare(left.Name, right.Name, StringComparison.OrdinalIgnoreCase);
+        rv = string.Compare(left.Scenario.Name, right.Scenario.Name, StringComparison.OrdinalIgnoreCase);
         if (rv != 0)
         {
             return rv;
         }
 
-        rv = string.Compare(left.Id, right.Id, StringComparison.OrdinalIgnoreCase);
+        rv = string.Compare(left.Scenario.Id, right.Scenario.Id, StringComparison.OrdinalIgnoreCase);
         if (rv != 0)
         {
             return rv;
         }
 
-        rv = string.CompareOrdinal(left.CustomScenarioId?.Value, right.CustomScenarioId?.Value);
+        rv = string.CompareOrdinal(left.Scenario.CustomScenarioId?.Value, right.Scenario.CustomScenarioId?.Value);
+        if (rv != 0)
+        {
+            return rv;
+        }
+
+        rv = string.CompareOrdinal(left.Scenario.ModId?.Value, right.Scenario.ModId?.Value);
         if (rv != 0)
         {
             return rv;
@@ -112,15 +137,15 @@ internal sealed partial class ScenarioSelectScreenViewModel : AbstractScreenView
         return 0;
     }
 
-    private static string? FormatRaces(GameScenario? scenario, IGameTextProvider texts)
+    private static string? FormatRaces(ScenarioSelectItemViewModel? item)
     {
-        if (scenario is not null)
+        if (item is not null)
         {
             List<string> names = [];
 
-            foreach (ScenarioRace race in scenario.PlayableRaces)
+            foreach (ScenarioRace race in item.Scenario.PlayableRaces)
             {
-                GlobalText name = texts.GetGlobalText(race.NameTextId);
+                GlobalText name = item.Source.Texts.GetGlobalText(race.NameTextId);
 
                 names.Add(name.Text);
             }
@@ -157,6 +182,20 @@ internal sealed partial class ScenarioSelectScreenViewModel : AbstractScreenView
         }
     }
 
+    private ScenarioSelectItemViewModel CreateItem(GameScenario scenario, ScenarioSelectSource source)
+    {
+        if (source.Mod is not null)
+        {
+            Color color = ModColors[mods.IndexOf(source.Mod) % ModColors.Count];
+
+            return new ScenarioSelectItemViewModel(scenario, source, new ScenarioSelectModTagViewModel(source.Mod.Name, color));
+        }
+        else
+        {
+            return new ScenarioSelectItemViewModel(scenario, source, ModTag: null);
+        }
+    }
+
     [RelayCommand(CanExecute = nameof(CanStart))]
     private void Start()
     {
@@ -165,7 +204,9 @@ internal sealed partial class ScenarioSelectScreenViewModel : AbstractScreenView
             return;
         }
 
-        Game.OpenScreen(new RaceSelectScreenViewModel(Game, assetPreloader, texts, definitions, stats, SelectedScenario));
+        ScenarioSelectSource source = SelectedScenario.Source;
+
+        Game.OpenScreen(new RaceSelectScreenViewModel(Game, assetPreloader, source.Texts, source.Definitions, source.Stats, SelectedScenario.Scenario));
     }
 
     private bool CanStart()
@@ -178,61 +219,81 @@ internal sealed partial class ScenarioSelectScreenViewModel : AbstractScreenView
     {
         if (files is not null && files.Count > 0)
         {
-            IReadOnlyList<GameScenario> scenarios = await Game.ImportCustomScenariosAsync(definitions.ModId, files);
-
-            if (scenarios.Count > 0)
+            if (sources.Count > 1)
             {
-                HashSet<CustomScenarioId?> importedIds = [];
-                List<GameScenario> importedScenarios = [];
-
-                foreach (GameScenario scenario in scenarios)
-                {
-                    if (importedIds.Add(scenario.CustomScenarioId))
-                    {
-                        importedScenarios.Add(scenario);
-                    }
-                }
-
-                foreach (GameScenario scenario in Scenarios)
-                {
-                    if (!importedIds.Contains(scenario.CustomScenarioId))
-                    {
-                        importedScenarios.Add(scenario);
-                    }
-                }
-
-                Scenarios = OrderScenarios(importedScenarios);
-                SelectedScenario = FindFirstScenario(importedIds);
+                Game.OpenScreen(new ModSelectPromptViewModel(mods, selectedModId: null, modId => ImportAsync(FindSource(modId), files)));
+            }
+            else
+            {
+                await ImportAsync(sources[0], files);
             }
         }
     }
 
-    private GameScenario? FindFirstScenario(HashSet<CustomScenarioId?> ids)
+    private ScenarioSelectSource FindSource(ModId? modId)
     {
-        foreach (GameScenario scenario in Scenarios)
+        foreach (ScenarioSelectSource source in sources)
         {
-            if (ids.Contains(scenario.CustomScenarioId))
+            if (source.Mod?.Id == modId)
             {
-                return scenario;
+                return source;
             }
         }
 
-        return null;
+        throw new InvalidOperationException($"The mod '{modId}' is not loaded.");
+    }
+
+    private async Task ImportAsync(ScenarioSelectSource source, IReadOnlyList<ScenarioImportFile> files)
+    {
+        IReadOnlyList<GameScenario> scenarios = await Game.ImportCustomScenariosAsync(source.Mod?.Id, files);
+
+        if (scenarios.Count > 0)
+        {
+            HashSet<CustomScenarioId?> importedIds = [];
+            List<ScenarioSelectItemViewModel> importedItems = [];
+            List<ScenarioSelectItemViewModel> items = [];
+
+            foreach (GameScenario scenario in scenarios)
+            {
+                if (importedIds.Add(scenario.CustomScenarioId))
+                {
+                    importedItems.Add(CreateItem(scenario, source));
+                }
+            }
+
+            items.AddRange(importedItems);
+
+            foreach (ScenarioSelectItemViewModel item in Scenarios)
+            {
+                if (item.Source != source)
+                {
+                    items.Add(item);
+                }
+                else if (!importedIds.Contains(item.Scenario.CustomScenarioId))
+                {
+                    items.Add(item);
+                }
+            }
+
+            Scenarios = OrderScenarios(items);
+            SelectedScenario = Scenarios.FirstOrDefault(importedItems.Contains);
+        }
     }
 
     [RelayCommand(CanExecute = nameof(CanDelete))]
     private void Delete()
     {
-        if (SelectedScenario is not null && SelectedScenario.CustomScenarioId is not null)
+        if (SelectedScenario is not null && SelectedScenario.Scenario.CustomScenarioId is not null)
         {
-            CustomScenarioId id = SelectedScenario.CustomScenarioId.Value;
+            ScenarioSelectItemViewModel item = SelectedScenario;
+            CustomScenarioId id = SelectedScenario.Scenario.CustomScenarioId.Value;
 
             Game.OpenScreen(new ConfirmPromptViewModel(
                 TrSpans("Delete custom quest"),
-                TrSpans("Delete \"{0}\" permanently?", SelectedScenario.Name),
+                TrSpans("Delete \"{0}\" permanently?", SelectedScenario.Scenario.Name),
                 Tr("Delete"),
                 ConfirmPromptType.Danger,
-                () => DeleteAsync(id)));
+                () => DeleteAsync(item, id)));
         }
     }
 
@@ -241,11 +302,11 @@ internal sealed partial class ScenarioSelectScreenViewModel : AbstractScreenView
         return IsCustomScenarioSelected;
     }
 
-    private async Task DeleteAsync(CustomScenarioId id)
+    private async Task DeleteAsync(ScenarioSelectItemViewModel item, CustomScenarioId id)
     {
-        if (await Game.TryDeleteCustomScenarioAsync(definitions.ModId, id))
+        if (await Game.TryDeleteCustomScenarioAsync(item.Source.Mod?.Id, id))
         {
-            Scenarios = [.. Scenarios.Where(scenario => scenario.CustomScenarioId != id)];
+            Scenarios = [.. Scenarios.Where(scenario => scenario != item)];
             SelectedScenario = Scenarios.Count > 0 ? Scenarios[0] : null;
         }
     }

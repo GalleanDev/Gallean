@@ -338,17 +338,10 @@ internal sealed partial class GameViewModel : ObservableObject, IDisposable
     [RelayCommand]
     private async Task ShowCampaignSelectAsync()
     {
-        if (Mods.Count > 0)
-        {
-            OpenScreen(new ModSelectPromptViewModel(Mods, ShowModCampaignSelectAsync));
-        }
-        else
-        {
-            await ShowModCampaignSelectAsync(modId: null);
-        }
+        await ShowModCampaignSelectAsync(modId: null);
     }
 
-    private async Task ShowModCampaignSelectAsync(ModId? modId)
+    public async Task ShowModCampaignSelectAsync(ModId? modId)
     {
         (IReadOnlyList<GameCampaign> Campaigns, IGameTextProvider Texts, IGameDefinitionProvider Definitions, IUnitStatsProvider Stats)? data = await TryLoadCampaignsAsync(modId);
 
@@ -365,27 +358,11 @@ internal sealed partial class GameViewModel : ObservableObject, IDisposable
     [RelayCommand]
     private async Task ShowScenarioSelectAsync()
     {
-        if (Mods.Count > 0)
+        IReadOnlyList<ScenarioSelectSource>? sources = await TryLoadScenarioSelectSourcesAsync();
+
+        if (sources is not null)
         {
-            OpenScreen(new ModSelectPromptViewModel(Mods, ShowModScenarioSelectAsync));
-        }
-        else
-        {
-            await ShowModScenarioSelectAsync(modId: null);
-        }
-    }
-
-    private async Task ShowModScenarioSelectAsync(ModId? modId)
-    {
-        (IReadOnlyList<GameCampaign> Campaigns, IGameTextProvider Texts, IGameDefinitionProvider Definitions, IUnitStatsProvider Stats)? data = await TryLoadCampaignsAsync(modId);
-
-        if (data is not null)
-        {
-            (IReadOnlyList<GameCampaign> campaigns, IGameTextProvider texts, IGameDefinitionProvider definitions, IUnitStatsProvider stats) = data.Value;
-
-            IReadOnlyList<GameScenario> customScenarios = await LoadCustomScenariosAsync(modId);
-
-            ShowScreen(new ScenarioSelectScreenViewModel(this, AssetPreloader, texts, definitions, stats, campaigns, customScenarios));
+            ShowScreen(new ScenarioSelectScreenViewModel(this, AssetPreloader, sources));
         }
     }
 
@@ -1214,6 +1191,33 @@ internal sealed partial class GameViewModel : ObservableObject, IDisposable
             GameLoader gameLoader = GetGameLoader(modId);
 
             return await RunAsync(() => gameLoader.LoadCampaigns(Settings.EffectiveInterfaceLanguage));
+        }
+        catch (Exception ex)
+        {
+            log.Error("Failed to load scenarios.", ex);
+            ShowScreen(new ErrorScreenViewModel(Tr("Failed to load quests.\n{0}", ex.Message), Tr("Exit"), Exit));
+
+            return null;
+        }
+    }
+
+    private async Task<IReadOnlyList<ScenarioSelectSource>?> TryLoadScenarioSelectSourcesAsync()
+    {
+        OpenScreen(new LoadingScreenViewModel(Tr("Loading data…")));
+
+        try
+        {
+            List<ScenarioSelectSource> sources = [];
+
+            foreach (GameLoader gameLoader in gameLoaders)
+            {
+                (IReadOnlyList<GameCampaign> campaigns, IGameTextProvider texts, IGameDefinitionProvider definitions, IUnitStatsProvider stats) = await RunAsync(() => gameLoader.LoadCampaigns(Settings.EffectiveInterfaceLanguage));
+                IReadOnlyList<GameScenario> customScenarios = await LoadCustomScenariosAsync(gameLoader.Mod?.Id);
+
+                sources.Add(new ScenarioSelectSource(gameLoader.Mod, texts, definitions, stats, campaigns, customScenarios));
+            }
+
+            return sources;
         }
         catch (Exception ex)
         {

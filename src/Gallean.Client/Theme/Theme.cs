@@ -387,6 +387,16 @@ internal static class Theme
 
     public static class ScenarioSelect
     {
+        public static class Mod
+        {
+            public static Color AzureColor { get; } = Color.FromRgb(138, 176, 236);
+            public static Color AmberColor { get; } = Color.FromRgb(236, 164, 96);
+            public static Color VioletColor { get; } = Color.FromRgb(190, 160, 226);
+            public static Color JadeColor { get; } = Color.FromRgb(140, 200, 140);
+            public static Color RoseColor { get; } = Color.FromRgb(232, 140, 150);
+            public static Color TealColor { get; } = Color.FromRgb(120, 200, 200);
+        }
+
         public static Color BackdropColor { get; } = Color.FromRgb(0, 0, 0);
         public static Color SmokeColor { get; } = Color.FromArgb(160, 200, 196, 206);
         public static Color SelectedGlowCoreColor { get; } = Color.FromArgb(150, 214, 104, 34);

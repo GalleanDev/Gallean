@@ -192,6 +192,50 @@
                                IsSkippable="False"
                                RevealDelay="0:0:0.2" />
 
+      <Button Grid.Row="0"
+              Grid.Column="4"
+              Classes="pill entrance-late"
+              local:PlateChrome.TextureSeed="3"
+              Content="{local:Text 'Play with mods'}"
+              Command="{Binding SelectModCommand}"
+              HorizontalAlignment="Right"
+              VerticalAlignment="Bottom"
+              Height="30"
+              Padding="18,0"
+              FontSize="{StaticResource FontSizeMd}">
+        <Button.IsVisible>
+          <MultiBinding Converter="{x:Static BoolConverters.And}">
+            <Binding Path="!!Game.Mods.Count" />
+            <Binding Path="Mod" Converter="{x:Static ObjectConverters.IsNull}" />
+          </MultiBinding>
+        </Button.IsVisible>
+      </Button>
+
+      <ContentControl Grid.Row="0"
+                      Grid.Column="2"
+                      Grid.ColumnSpan="3"
+                      Classes="group entrance-late"
+                      Padding="18,8,14,8"
+                      HorizontalAlignment="Right"
+                      VerticalAlignment="Bottom"
+                      IsVisible="{Binding Mod, Converter={x:Static ObjectConverters.IsNotNull}}">
+        <StackPanel Orientation="Horizontal" Spacing="20">
+          <TextBlock Classes="h4" Foreground="{StaticResource PrimaryTextBrush}" VerticalAlignment="Center">
+            <TextBlock.Text>
+              <MultiBinding StringFormat="{}{0} v{1}">
+                <Binding Path="Mod.Name" />
+                <Binding Path="Mod.Version" />
+              </MultiBinding>
+            </TextBlock.Text>
+          </TextBlock>
+          <Button Classes="link"
+                  Content="{local:Text 'Change mod'}"
+                  Command="{Binding SelectModCommand}"
+                  VerticalAlignment="Center"
+                  Margin="0,4,0,0" />
+        </StackPanel>
+      </ContentControl>
+
       <Border Grid.Row="1"
               Classes="entrance-divider"
               Width="72"

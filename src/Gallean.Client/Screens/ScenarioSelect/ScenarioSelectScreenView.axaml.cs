@@ -33,7 +33,7 @@ internal sealed partial class ScenarioSelectScreenView : UserControl
 
     private void OnScenarioDoubleTapped(object? sender, TappedEventArgs e)
     {
-        if (e.Source is Control { DataContext: GameScenario } &&
+        if (e.Source is Control { DataContext: ScenarioSelectItemViewModel } &&
             ViewModel.StartCommand.CanExecute(null))
         {
             ViewModel.StartCommand.Execute(null);

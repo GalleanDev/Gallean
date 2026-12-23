@@ -36,6 +36,7 @@ internal sealed partial class CampaignSelectScreenViewModel : AbstractScreenView
         musicQueue = MusicQueue.Create([new AssetSoundKey.MenuMusic { ModId = definitions.ModId }], isLooping: true);
 
         Game = gameViewModel;
+        Mod = gameViewModel.Mods.FirstOrDefault(mod => mod.Id == definitions.ModId);
         (MainCampaigns, ExpansionCampaigns) = BuildItems();
         CustomCampaigns = BuildCustomItems();
         SelectedCampaign = FindFirstItem();
@@ -67,6 +68,7 @@ internal sealed partial class CampaignSelectScreenViewModel : AbstractScreenView
     public IReadOnlyList<CampaignSelectItemViewModel> MainCampaigns { get; }
     public IReadOnlyList<CampaignSelectItemViewModel> ExpansionCampaigns { get; }
     public GameViewModel Game { get; }
+    public ModInfo? Mod { get; }
     public bool IsCustomCampaignSelected => SelectedCampaign?.Campaign.CustomScenarioId is not null;
 
     public GameScenario? FirstScenario
@@ -420,6 +422,20 @@ internal sealed partial class CampaignSelectScreenViewModel : AbstractScreenView
             customCampaigns = [.. customCampaigns.Where(campaign => campaign.CustomScenarioId != id)];
             CustomCampaigns = BuildCustomItems();
             SelectedCampaign = FindFirstItem();
+        }
+    }
+
+    [RelayCommand]
+    private void SelectMod()
+    {
+        Game.OpenScreen(new ModSelectPromptViewModel(Game.Mods, definitions.ModId, SelectModAsync));
+    }
+
+    private async Task SelectModAsync(ModId? modId)
+    {
+        if (modId != definitions.ModId)
+        {
+            await Game.ShowModCampaignSelectAsync(modId);
         }
     }
 
