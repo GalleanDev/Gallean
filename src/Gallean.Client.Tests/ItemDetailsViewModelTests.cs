@@ -32,6 +32,44 @@ public sealed class ItemDetailsViewModelTests
             new TextSpans([new TextSpan("Ruby ", TextStyle.None), new TextSpan("[Fine]", TextStyle.Green)]),
             "Valuable",
             new TextSpans([new TextSpan("Cut in the north.", TextStyle.Bold), new TextSpan("\nMerchants pay well for it.", TextStyle.None)]),
+            Effects: [],
+            Attack: null,
+            Summons: [],
+            [],
+            SpellEffect: null,
+            CastingCost: null,
+            new ResourceSetViewModel(WorldResourceSet.Empty with { Gold = 300 }, ResourceSetProjection.All))));
+    }
+
+    [Test]
+    public void EffectsTest()
+    {
+        ItemDefinition ruby = new(
+            new ItemDefinitionId("ruby"),
+            new GlobalTextId("Ruby"),
+            new GlobalTextId(@"Cut in the north.\n\n\fMedBold;+10\fNormal; armor\nWith any banner, +5 armor"),
+            ItemCategory.Valuable,
+            WorldResourceSet.Empty with { Gold = 300 },
+            EquipmentModifierId: null,
+            EquipmentAttackId: null,
+            Effect: null,
+            AnimationUnitId: null);
+
+        IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()
+            .AddItem(ruby)
+            .Build();
+
+        ItemDetailsViewModel details = ItemDetailsViewModel.Create(ruby.Id, charges: null, WorldResourceSet.Empty, definitions, TestGameTextProvider.Instance);
+
+        Assert.That(details, Is.EqualTo(new ItemDetailsViewModel(
+            new AssetSpriteKey.ItemIcon(new AssetSpriteKey.ItemIconSource.Item(ruby.Id)) { ModId = null },
+            TextSpans.FromText("Ruby"),
+            "Valuable",
+            TextSpans.FromText("Cut in the north."),
+            [
+                new TextSpans([new TextSpan("+10", TextStyle.Bold), new TextSpan(" armor", TextStyle.None)]),
+                TextSpans.FromText("With any banner, +5 armor")
+            ],
             Attack: null,
             Summons: [],
             [],
@@ -52,6 +90,7 @@ public sealed class ItemDetailsViewModelTests
             TextSpans.FromText("Unholy Dagger (Artifact)"),
             "Weapon",
             TextSpans.FromText("The leader equipped with this item will drain the life of his enemies in battle"),
+            Effects: [],
             Attack: null,
             Summons: [],
             [
@@ -121,6 +160,7 @@ public sealed class ItemDetailsViewModelTests
             TextSpans.FromText("Banner of Might"),
             "Banner",
             TextSpans.FromText("Large units lose health."),
+            Effects: [],
             Attack: null,
             Summons: [],
             [

@@ -3106,6 +3106,7 @@ public sealed class StackTabViewModelTests
                 TextSpans.FromText("name"),
                 "Weapon",
                 TextSpans.FromText("desc"),
+                Effects: [],
                 Attack: null,
                 Summons: [],
                 [new StatRowViewModel(IconMoniker.Damage, "Damage", new StatValueViewModel(TextSpans.FromText("+20"), 0), null, null, null)],
@@ -3117,6 +3118,7 @@ public sealed class StackTabViewModelTests
                 new TextSpans([new TextSpan("Talisman of Fire", TextStyle.None), new TextSpan(" (2)", TextStyle.None)]),
                 "Talisman",
                 TextSpans.FromText("desc"),
+                Effects: [],
                 new ItemAttackViewModel("25", new UnitAttackViewModel("Damage", new UnitAttackSourceViewModel(IconMoniker.AttackSourceFire, "Fire", Theme.AttackSource.FireColor), false, null, null)),
                 Summons: [],
                 [
@@ -3204,6 +3206,7 @@ public sealed class StackTabViewModelTests
                 TextSpans.FromText("Staff of Thunder"),
                 "Staff",
                 TextSpans.FromText("desc"),
+                Effects: [],
                 Attack: null,
                 Summons: [],
                 [],
@@ -3293,6 +3296,7 @@ public sealed class StackTabViewModelTests
             TextSpans.FromText("Squire Orb"),
             "Orb",
             TextSpans.FromText("desc"),
+            Effects: [],
             Attack: null,
             [
                 new SummonViewModel(
@@ -3388,6 +3392,7 @@ public sealed class StackTabViewModelTests
             TextSpans.FromText("Hound Scroll"),
             "Scroll",
             TextSpans.FromText("desc"),
+            Effects: [],
             Attack: null,
             [
                 new SummonViewModel(
@@ -5462,6 +5467,7 @@ public sealed class StackTabViewModelTests
             TextSpans.FromText("Soul Crystal"),
             "Weapon",
             TextSpans.FromText("desc"),
+            Effects: [],
             new ItemAttackViewModel(null, new UnitAttackViewModel("Paralyze", new UnitAttackSourceViewModel(IconMoniker.AttackSourceMind, "Mind", Theme.AttackSource.MindColor), false, null, null)),
             Summons: [],
             [

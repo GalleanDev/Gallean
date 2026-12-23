@@ -1,6 +1,7 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:local="clr-namespace:Gallean.Client"
+             xmlns:texts="clr-namespace:Gallean.Client.Texts;assembly=Gallean.Client.Texts"
              x:Class="Gallean.Client.SpellItemsView"
              x:Name="Screen"
              x:DataType="local:SpellItemsViewModel">
@@ -163,6 +164,17 @@
                          Classes="body"
                          Foreground="{StaticResource ParchmentInkBrush}"
                          TextWrapping="Wrap" />
+              <ItemsControl ItemsSource="{Binding Details.Effects}"
+                            IsVisible="{Binding Details.Effects.Count, Converter={x:Static local:GreaterThanConverter.Instance}, ConverterParameter=0}">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="texts:TextSpans">
+                    <TextBlock local:TextRuns.Spans="{Binding}"
+                               Classes="body"
+                               Foreground="{StaticResource ParchmentEffectBrush}"
+                               TextWrapping="Wrap" />
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
               <TextBlock Text="{Binding Details.SpellEffect}"
                          Classes="body"
                          Foreground="{StaticResource ParchmentEffectBrush}"

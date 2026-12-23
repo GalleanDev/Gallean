@@ -1,3 +1,4 @@
+using System.Collections.Immutable;
 using Gallean.Common;
 using Gallean.Engine;
 
@@ -8,6 +9,7 @@ internal sealed record ItemDetailsViewModel(
     TextSpans Name,
     string CategoryText,
     TextSpans Description,
+    IReadOnlyList<TextSpans> Effects,
     ItemAttackViewModel? Attack,
     IReadOnlyList<SummonViewModel> Summons,
     IReadOnlyList<StatRowViewModel> Stats,
@@ -31,6 +33,7 @@ internal sealed record ItemDetailsViewModel(
                Name == other.Name &&
                CategoryText == other.CategoryText &&
                Description == other.Description &&
+               Effects.SequenceEqual(other.Effects) &&
                Attack == other.Attack &&
                Summons.SequenceEqual(other.Summons) &&
                Stats.SequenceEqual(other.Stats) &&
@@ -51,6 +54,14 @@ internal sealed record ItemDetailsViewModel(
         IReadOnlyList<StatRowViewModel> stats = [.. ItemStatRowBuilder.Build(definition, definitions, texts)];
         GlobalText name = texts.GetGlobalText(definition.NameTextId);
         GlobalText description = texts.GetGlobalText(definition.DescriptionTextId);
+        TextSpans descriptionSpans = GlobalTextFormatter.Format(description);
+        ImmutableArray<TextSpans> paragraphs = descriptionSpans.Split("\n\n");
+        List<TextSpans> effects = [];
+
+        for (int i = 1; i < paragraphs.Length; i++)
+        {
+            effects.AddRange(paragraphs[i].Split("\n"));
+        }
 
         WorldResourceSet? castingCost = GetCastingCost(definition);
         OfferPriceViewModel? castingCostViewModel;
@@ -79,7 +90,8 @@ internal sealed record ItemDetailsViewModel(
             ItemIconResolver.Resolve(definitions, definitionId),
             FormatName(name, charges),
             ItemFormatter.FormatCategory(definition.Category),
-            GlobalTextFormatter.Format(description),
+            paragraphs[0],
+            effects,
             CreateAttack(attack, definitions, texts),
             CreateSummons(definition, attack, definitions, texts),
             stats,
@@ -96,6 +108,7 @@ internal sealed record ItemDetailsViewModel(
         hash.Add(Name);
         hash.Add(CategoryText);
         hash.Add(Description);
+        hash.AddSequence(Effects);
         hash.Add(Attack);
         hash.AddSequence(Summons);
         hash.AddSequence(Stats);
