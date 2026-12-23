@@ -219,14 +219,9 @@ internal sealed partial class ScenarioSelectScreenViewModel : AbstractScreenView
     {
         if (files is not null && files.Count > 0)
         {
-            if (sources.Count > 1)
-            {
-                Game.OpenScreen(new ModSelectPromptViewModel(mods, selectedModId: null, modId => ImportAsync(FindSource(modId), files)));
-            }
-            else
-            {
-                await ImportAsync(sources[0], files);
-            }
+            IReadOnlyList<GameScenario> scenarios = await Game.ImportCustomScenariosAsync(files);
+
+            AddScenarios(scenarios);
         }
     }
 
@@ -243,21 +238,19 @@ internal sealed partial class ScenarioSelectScreenViewModel : AbstractScreenView
         throw new InvalidOperationException($"The mod '{modId}' is not loaded.");
     }
 
-    private async Task ImportAsync(ScenarioSelectSource source, IReadOnlyList<ScenarioImportFile> files)
+    private void AddScenarios(IReadOnlyList<GameScenario> scenarios)
     {
-        IReadOnlyList<GameScenario> scenarios = await Game.ImportCustomScenariosAsync(source.Mod?.Id, files);
-
         if (scenarios.Count > 0)
         {
-            HashSet<CustomScenarioId?> importedIds = [];
+            HashSet<(ModId? ModId, CustomScenarioId? Id)> importedIds = [];
             List<ScenarioSelectItemViewModel> importedItems = [];
             List<ScenarioSelectItemViewModel> items = [];
 
             foreach (GameScenario scenario in scenarios)
             {
-                if (importedIds.Add(scenario.CustomScenarioId))
+                if (importedIds.Add((scenario.ModId, scenario.CustomScenarioId)))
                 {
-                    importedItems.Add(CreateItem(scenario, source));
+                    importedItems.Add(CreateItem(scenario, FindSource(scenario.ModId)));
                 }
             }
 
@@ -265,11 +258,7 @@ internal sealed partial class ScenarioSelectScreenViewModel : AbstractScreenView
 
             foreach (ScenarioSelectItemViewModel item in Scenarios)
             {
-                if (item.Source != source)
-                {
-                    items.Add(item);
-                }
-                else if (!importedIds.Contains(item.Scenario.CustomScenarioId))
+                if (!importedIds.Contains((item.Scenario.ModId, item.Scenario.CustomScenarioId)))
                 {
                     items.Add(item);
                 }

@@ -526,10 +526,15 @@ public sealed class ScenarioSelectScreenViewModelTests
         using Sandbox sb = Sandbox.Create();
 
         ZipFile.ExtractToDirectory(GameDataCommon.Path, sb.GetPath("Data"));
-        sb.CreateDirectory("Data/Mods/nevendaar");
+
+        string landmarks = File.ReadAllText(sb.GetPath("Data/Globals/GLmark.json"));
+
+        sb.WriteTextFile("Data/Globals/GLmark.json", landmarks.Replace("g000mg0004", "g001mg0004"));
+        sb.CreateDirectory("Data/Mods/nevendaar/Globals");
+        sb.WriteTextFile("Data/Mods/nevendaar/Globals/GLmark.json", landmarks);
         ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"));
 
-        GameLoader gameLoader = new(new RandomProvider(0), GameDataCommon.Path, mod: null);
+        GameLoader gameLoader = new(new RandomProvider(0), sb.GetPath("Data.galleandata"), mod: null);
         GameLoader modGameLoader = new(new RandomProvider(0), sb.GetPath("Data.galleandata"), new ModInfo(new ModId("nevendaar"), "Nevendaar", "1.2", [Language.Polish]));
         CustomScenarioStore customScenarioStore = new(sb.GetPath("scenarios"));
         using GameViewModel gameViewModel = new TestGameViewModelBuilder()
@@ -545,39 +550,85 @@ public sealed class ScenarioSelectScreenViewModelTests
             new("Greywater Crossing.sg", File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory, "TestScenarios", "GreywaterCrossing.sg")))
         ]);
 
-        ModSelectPromptViewModel modPrompt = Assert.IsOfType<ModSelectPromptViewModel>(gameViewModel.TopScreen);
+        ScenarioSelectItemViewModel selected = Assert.NotNull(viewModel.SelectedScenario);
 
-        Assert.That(modPrompt.Items, Is.EqualTo([
-            new ModSelectItemViewModel(ModId: null, "Original game", Version: null, [Language.English, Language.Czech, Language.French, Language.German, Language.Italian, Language.Polish, Language.Russian, Language.Spanish]),
-            new ModSelectItemViewModel(new ModId("nevendaar"), "Nevendaar", "1.2", [Language.Polish])
+        Assert.That(FormatScenarios([selected]), Is.EqualTo(["S900SC0000#nevendaar"]));
+        Assert.That(FormatCustomScenarios(viewModel.Scenarios), Is.EqualTo([
+            "Greywater Crossing | S900SC0000 | Gallean Contributors | 88b11601e7d7d3088a528cc3127feb1485f0646b879d44d87ff628ebbd0d6809"
         ]));
-        Assert.That(modPrompt.SelectedItem, Is.EqualTo(new ModSelectItemViewModel(ModId: null, "Original game", Version: null, [Language.English, Language.Czech, Language.French, Language.German, Language.Italian, Language.Polish, Language.Russian, Language.Spanish])));
-
-        modPrompt.SelectedItem = modPrompt.Items[1];
-        await modPrompt.SelectCommand.ExecuteAsync(null);
-
-        ScenarioSelectItemViewModel modSelected = Assert.NotNull(viewModel.SelectedScenario);
-
-        Assert.That(FormatScenarios([modSelected]), Is.EqualTo(["S900SC0000#nevendaar"]));
         Assert.That(gameViewModel.Screens, Is.EqualTo([viewModel]));
+        Assert.That(File.Exists(sb.GetPath("scenarios/88b11601e7d7d3088a528cc3127feb1485f0646b879d44d87ff628ebbd0d6809#nevendaar.sg")), Is.True);
+    }
+
+    [Test]
+    public async Task ImportOriginalGameTest()
+    {
+        using Sandbox sb = Sandbox.Create();
+
+        ZipFile.ExtractToDirectory(GameDataCommon.Path, sb.GetPath("Data"));
+        sb.CreateDirectory("Data/Mods/nevendaar");
+        ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"));
+
+        GameLoader gameLoader = new(new RandomProvider(0), sb.GetPath("Data.galleandata"), mod: null);
+        GameLoader modGameLoader = new(new RandomProvider(0), sb.GetPath("Data.galleandata"), new ModInfo(new ModId("nevendaar"), "Nevendaar", "1.2", [Language.Polish]));
+        CustomScenarioStore customScenarioStore = new(sb.GetPath("scenarios"));
+        using GameViewModel gameViewModel = new TestGameViewModelBuilder()
+            .WithGameLoaders([gameLoader, modGameLoader])
+            .WithCustomScenarioStore(customScenarioStore)
+            .Build();
+
+        await gameViewModel.ShowScenarioSelectCommand.ExecuteAsync(null);
+
+        ScenarioSelectScreenViewModel viewModel = Assert.IsOfType<ScenarioSelectScreenViewModel>(gameViewModel.RootScreen);
 
         await viewModel.ImportCommand.ExecuteAsync([
             new("Greywater Crossing.sg", File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory, "TestScenarios", "GreywaterCrossing.sg")))
         ]);
 
-        ModSelectPromptViewModel prompt = Assert.IsOfType<ModSelectPromptViewModel>(gameViewModel.TopScreen);
-
-        await prompt.SelectCommand.ExecuteAsync(null);
-
         ScenarioSelectItemViewModel selected = Assert.NotNull(viewModel.SelectedScenario);
 
         Assert.That(FormatScenarios([selected]), Is.EqualTo(["S900SC0000"]));
         Assert.That(FormatCustomScenarios(viewModel.Scenarios), Is.EqualTo([
-            "Greywater Crossing | S900SC0000 | Gallean Contributors | 88b11601e7d7d3088a528cc3127feb1485f0646b879d44d87ff628ebbd0d6809",
             "Greywater Crossing | S900SC0000 | Gallean Contributors | 88b11601e7d7d3088a528cc3127feb1485f0646b879d44d87ff628ebbd0d6809"
         ]));
+        Assert.That(gameViewModel.Screens, Is.EqualTo([viewModel]));
         Assert.That(File.Exists(sb.GetPath("scenarios/88b11601e7d7d3088a528cc3127feb1485f0646b879d44d87ff628ebbd0d6809.sg")), Is.True);
-        Assert.That(File.Exists(sb.GetPath("scenarios/88b11601e7d7d3088a528cc3127feb1485f0646b879d44d87ff628ebbd0d6809#nevendaar.sg")), Is.True);
+    }
+
+    [Test]
+    public async Task ImportMissingModTest()
+    {
+        using Sandbox sb = Sandbox.Create();
+
+        ZipFile.ExtractToDirectory(GameDataCommon.Path, sb.GetPath("Data"));
+
+        string landmarks = File.ReadAllText(sb.GetPath("Data/Globals/GLmark.json"));
+
+        sb.WriteTextFile("Data/Globals/GLmark.json", landmarks.Replace("g000mg0004", "g001mg0004"));
+        sb.CreateDirectory("Data/Mods/nevendaar");
+        ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"));
+
+        GameLoader gameLoader = new(new RandomProvider(0), sb.GetPath("Data.galleandata"), mod: null);
+        GameLoader modGameLoader = new(new RandomProvider(0), sb.GetPath("Data.galleandata"), new ModInfo(new ModId("nevendaar"), "Nevendaar", "1.2", [Language.Polish]));
+        CustomScenarioStore customScenarioStore = new(sb.GetPath("scenarios"));
+        using GameViewModel gameViewModel = new TestGameViewModelBuilder()
+            .WithGameLoaders([gameLoader, modGameLoader])
+            .WithCustomScenarioStore(customScenarioStore)
+            .Build();
+
+        await gameViewModel.ShowScenarioSelectCommand.ExecuteAsync(null);
+
+        ScenarioSelectScreenViewModel viewModel = Assert.IsOfType<ScenarioSelectScreenViewModel>(gameViewModel.RootScreen);
+
+        await viewModel.ImportCommand.ExecuteAsync([
+            new("Greywater Crossing.sg", File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory, "TestScenarios", "GreywaterCrossing.sg")))
+        ]);
+
+        ErrorScreenViewModel error = Assert.IsOfType<ErrorScreenViewModel>(gameViewModel.TopScreen);
+
+        Assert.That(error.Message, Is.EqualTo("Failed to import Greywater Crossing.sg.\nThis quest uses objects that are neither in the base game nor in an installed mod (G000MG0004)."));
+        Assert.That(FormatCustomScenarios(viewModel.Scenarios), Is.Empty);
+        Assert.That(Directory.Exists(sb.GetPath("scenarios")), Is.False);
     }
 
     [Test]

@@ -508,11 +508,9 @@ internal sealed partial class GameViewModel : ObservableObject, IDisposable
         }
     }
 
-    public async Task<IReadOnlyList<GameScenario>> ImportCustomScenariosAsync(ModId? modId, IReadOnlyList<ScenarioImportFile> files)
+    public async Task<IReadOnlyList<GameScenario>> ImportCustomScenariosAsync(IReadOnlyList<ScenarioImportFile> files)
     {
-        GameLoader gameLoader = GetGameLoader(modId);
         LoadingScreenViewModel loadingScreen = new(Tr("Importing quests…"));
-        Language language = Settings.EffectiveInterfaceLanguage;
         List<GameScenario> scenarios = [];
         string? error = null;
 
@@ -524,17 +522,18 @@ internal sealed partial class GameViewModel : ObservableObject, IDisposable
 
             try
             {
-                CustomScenarioFile customScenario = CustomScenarioFile.Create(modId, CustomScenarioType.Scenario, file.Data);
-                GameScenario scenario = await RunAsync(() => gameLoader.LoadCustomScenario(customScenario, language));
+                (GameScenario? scenario, string? missingId) = await LoadImportedScenarioAsync(file);
 
-                await RunAsync(() => gameLoader.LoadScenario(scenario.Id, customScenario, worldState: null, language));
-                await customScenarioStore.SaveAsync(customScenario);
-                scenarios.Add(scenario);
-            }
-            catch (GameDefinitionNotFoundException ex)
-            {
-                log.Error($"Failed to import '{file.Name}'.", ex);
-                error = Tr("Failed to import {0}.\n{1}", file.Name, Tr("This quest uses objects that are not in the base game ({0}).", ex.Id));
+                if (scenario is not null)
+                {
+                    await customScenarioStore.SaveAsync(CustomScenarioFile.Create(scenario.ModId, CustomScenarioType.Scenario, file.Data));
+                    scenarios.Add(scenario);
+                }
+                else
+                {
+                    log.Write($"Failed to import '{file.Name}'. Object '{missingId}' was not found.");
+                    error = Tr("Failed to import {0}.\n{1}", file.Name, Tr("This quest uses objects that are neither in the base game nor in an installed mod ({0}).", missingId));
+                }
             }
             catch (Exception ex)
             {
@@ -551,6 +550,34 @@ internal sealed partial class GameViewModel : ObservableObject, IDisposable
         }
 
         return scenarios;
+    }
+
+    private async Task<(GameScenario? Scenario, string? MissingId)> LoadImportedScenarioAsync(ScenarioImportFile file)
+    {
+        Language language = Settings.EffectiveInterfaceLanguage;
+        GameScenario? result = null;
+        string? missingId = null;
+
+        foreach (GameLoader gameLoader in gameLoaders)
+        {
+            if (result is null)
+            {
+                CustomScenarioFile customScenario = CustomScenarioFile.Create(gameLoader.Mod?.Id, CustomScenarioType.Scenario, file.Data);
+
+                try
+                {
+                    GameScenario scenario = await RunAsync(() => gameLoader.LoadCustomScenario(customScenario, language));
+                    await RunAsync(() => gameLoader.LoadScenario(scenario.Id, customScenario, worldState: null, language));
+                    result = scenario;
+                }
+                catch (GameDefinitionNotFoundException ex)
+                {
+                    missingId = ex.Id;
+                }
+            }
+        }
+
+        return (result, missingId);
     }
 
     public async Task<IReadOnlyList<GameCampaign>> ImportCustomCampaignsAsync(ModId? modId, IReadOnlyList<ScenarioImportFile> files)
