@@ -222,7 +222,7 @@
         <StackPanel Orientation="Horizontal" Spacing="20">
           <TextBlock Classes="h4" Foreground="{StaticResource PrimaryTextBrush}" VerticalAlignment="Center">
             <TextBlock.Text>
-              <MultiBinding StringFormat="{}{0} v{1}">
+              <MultiBinding StringFormat="{}{0} {1}">
                 <Binding Path="Mod.Name" />
                 <Binding Path="Mod.Version" />
               </MultiBinding>
