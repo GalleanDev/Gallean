@@ -42,6 +42,7 @@
                 <TextBlock Grid.Column="1"
                            Text="{Binding Version}"
                            Classes="row-author"
+                           FontSize="{StaticResource FontSizeMd}"
                            Margin="16,0,0,0"
                            VerticalAlignment="Center" />
               </Grid>
