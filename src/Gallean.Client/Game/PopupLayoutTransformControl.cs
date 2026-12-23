@@ -6,6 +6,11 @@ namespace Gallean.Client;
 
 internal sealed partial class PopupLayoutTransformControl : LayoutTransformControl
 {
+    static PopupLayoutTransformControl()
+    {
+        ClipToBoundsProperty.OverrideDefaultValue<PopupLayoutTransformControl>(false);
+    }
+
     public PopupLayoutTransformControl()
     {
         UpdateLayoutTransform();

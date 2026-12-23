@@ -328,6 +328,7 @@
   </Style>
 
   <Style Selector="OverlayPopupHost">
+    <Setter Property="ClipToBounds" Value="False" />
     <Setter Property="Template">
       <ControlTemplate>
         <local:PopupLayoutTransformControl Transform="{TemplateBinding Transform}">
@@ -2075,6 +2076,7 @@
     <Setter Property="Effect" Value="{x:Null}" />
   </Style>
   <Style Selector="ToolTip.action-caption">
+    <Setter Property="ClipToBounds" Value="False" />
     <Setter Property="Template">
       <ControlTemplate>
         <ContentPresenter Content="{TemplateBinding Content}" />
