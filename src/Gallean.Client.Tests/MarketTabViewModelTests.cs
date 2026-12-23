@@ -36,6 +36,18 @@ public sealed class MarketTabViewModelTests
             AiPriority: 3);
     }
 
+    private static IReadOnlyList<string> FormatResources(IReadOnlyList<MarketResourceItemViewModel> resources)
+    {
+        List<string> rows = [];
+
+        foreach (MarketResourceItemViewModel resource in resources)
+        {
+            rows.Add($"{resource.Resource.Value} {resource.Resource.Name.ToLowerInvariant()} | {FormatSelection(resource.IsSelected)}");
+        }
+
+        return rows;
+    }
+
     private static IReadOnlyList<string> FormatExchanges(IReadOnlyList<MarketExchangeItemViewModel> exchanges)
     {
         List<string> rows = [];
@@ -165,9 +177,12 @@ public sealed class MarketTabViewModelTests
 
         Assert.That(screen.SiteTitle, Is.EqualTo("Crossroads Market"));
         Assert.That(screen.SiteGreeting, Is.EqualTo("Everything has its price, traveller."));
+        Assert.That(FormatResources(screen.Resources), Is.EqualTo([
+            "300 gold | selected",
+            "0 life mana | not selected"
+        ]));
         Assert.That(FormatExchanges(screen.Exchanges), Is.EqualTo([
-            "75 gold -> 25 life mana | In stock: 100 | available | not selected",
-            "30 life mana (unaffordable) -> 20 gold | In stock: 500 | unavailable | not selected"
+            "75 gold -> 25 life mana | In stock: 100 | available | not selected"
         ]));
         Assert.That(screen.Offer, Is.Null);
 
@@ -177,8 +192,7 @@ public sealed class MarketTabViewModelTests
         Assert.That(FormatOffer(Assert.NotNull(screen.Offer)), Is.EqualTo("75 gold -> 25 life mana | available"));
         Assert.That(FormatEnabled(screen.ExchangeCommand.CanExecute(null)), Is.EqualTo("enabled"));
         Assert.That(FormatExchanges(screen.Exchanges), Is.EqualTo([
-            "75 gold -> 25 life mana | In stock: 100 | available | selected",
-            "30 life mana (unaffordable) -> 20 gold | In stock: 500 | unavailable | not selected"
+            "75 gold -> 25 life mana | In stock: 100 | available | selected"
         ]));
 
         screen.IncreaseCountCommand.Execute(null);
@@ -196,9 +210,12 @@ public sealed class MarketTabViewModelTests
         Assert.That(screen.Count, Is.EqualTo(2));
         Assert.That(FormatOffer(Assert.NotNull(screen.Offer)), Is.EqualTo("150 gold -> 50 life mana | available"));
         Assert.That(FormatEnabled(screen.ExchangeCommand.CanExecute(null)), Is.EqualTo("enabled"));
+        Assert.That(FormatResources(screen.Resources), Is.EqualTo([
+            "150 gold | selected",
+            "50 life mana | not selected"
+        ]));
         Assert.That(FormatExchanges(screen.Exchanges), Is.EqualTo([
-            "75 gold -> 25 life mana | In stock: 50 | available | selected",
-            "30 life mana -> 20 gold | In stock: 650 | available | not selected"
+            "75 gold -> 25 life mana | In stock: 50 | available | selected"
         ]));
     }
 
@@ -255,22 +272,34 @@ public sealed class MarketTabViewModelTests
         Assert.That(screen.Count, Is.EqualTo(2));
         Assert.That(FormatOffer(Assert.NotNull(screen.Offer)), Is.EqualTo("150 gold -> 50 life mana | available"));
 
-        screen.Exchanges[1].SelectCommand.Execute(null);
+        screen.Resources[1].SelectCommand.Execute(null);
+
+        Assert.That(screen.Count, Is.EqualTo(1));
+        Assert.That(screen.Offer, Is.Null);
+        Assert.That(FormatEnabled(screen.ExchangeCommand.CanExecute(null)), Is.EqualTo("disabled"));
+        Assert.That(FormatResources(screen.Resources), Is.EqualTo([
+            "300 gold | not selected",
+            "90 life mana | selected"
+        ]));
+        Assert.That(FormatExchanges(screen.Exchanges), Is.EqualTo([
+            "30 life mana -> 20 gold | In stock: 500 | available | not selected"
+        ]));
+
+        screen.Exchanges[0].SelectCommand.Execute(null);
+        screen.Resources[1].SelectCommand.Execute(null);
 
         Assert.That(screen.Count, Is.EqualTo(1));
         Assert.That(FormatOffer(Assert.NotNull(screen.Offer)), Is.EqualTo("30 life mana -> 20 gold | available"));
         Assert.That(FormatEnabled(screen.DecreaseCountCommand.CanExecute(null)), Is.EqualTo("disabled"));
         Assert.That(FormatExchanges(screen.Exchanges), Is.EqualTo([
-            "75 gold -> 25 life mana | In stock: 100 | available | not selected",
             "30 life mana -> 20 gold | In stock: 500 | available | selected"
         ]));
 
-        screen.Exchanges[1].SelectCommand.Execute(null);
+        screen.Exchanges[0].SelectCommand.Execute(null);
 
         Assert.That(screen.Offer, Is.Null);
         Assert.That(FormatEnabled(screen.ExchangeCommand.CanExecute(null)), Is.EqualTo("disabled"));
         Assert.That(FormatExchanges(screen.Exchanges), Is.EqualTo([
-            "75 gold -> 25 life mana | In stock: 100 | available | not selected",
             "30 life mana -> 20 gold | In stock: 500 | available | not selected"
         ]));
     }
@@ -541,7 +570,60 @@ public sealed class MarketTabViewModelTests
 
         MarketTabViewModel screen = BuildScreen(session, engine, site.Id, stack.Id);
 
+        Assert.That(FormatResources(screen.Resources), Is.Empty);
         Assert.That(FormatExchanges(screen.Exchanges), Is.Empty);
+        Assert.That(screen.ExchangesHint, Is.EqualTo("The market offers no exchanges."));
+        Assert.That(screen.Offer, Is.Null);
+        Assert.That(FormatEnabled(screen.ExchangeCommand.CanExecute(null)), Is.EqualTo("disabled"));
+    }
+
+    [Test]
+    public void SabotagedTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(8, 8);
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Human, map) with
+        {
+            Resources = new WorldResourceSet(300, 0, 0, 0, 0, 0)
+        };
+
+        UnitDefinition leaderDefinition = TestHelpers.SimpleLeaderDefinition(
+            TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
+            movementPoints: 20, leadership: 4);
+
+        WorldStack stack = Stack(new WorldUnitId("leader"), player.Id, new WorldPosition(4, 4), leaderDefinition);
+        WorldMarketSite site = Site(
+            new WorldResourceSet(500, 0, 0, 100, 0, 0),
+            infiniteResources: []) with
+        {
+            SabotageTurns = 2
+        };
+
+        (GameSession session, IEngineContext engine) = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithGlobals(new GlobalVariables
+            {
+                MarketExchangeRates =
+                [
+                    new WorldResourceExchangeRate(WorldResourceType.Gold, 75, WorldResourceType.LifeMana, 25)
+                ]
+            })
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithRace(TestHelpers.SimpleRace(WorldRace.Human, new GlobalTextId("Empire"), WorldMapTerrain.Human))
+            .WithDefinition(leaderDefinition)
+            .WithStack(stack)
+            .WithSite(site)
+            .WithSubrace(TestHelpers.NeutralSubrace)
+            .BuildSession();
+
+        session.World.DispatchCommand(new WorldStartGameCommand());
+
+        MarketTabViewModel screen = BuildScreen(session, engine, site.Id, stack.Id);
+
+        Assert.That(FormatResources(screen.Resources), Is.Empty);
+        Assert.That(FormatExchanges(screen.Exchanges), Is.Empty);
+        Assert.That(screen.ExchangesHint, Is.EqualTo("The market is closed due to sabotage"));
         Assert.That(screen.Offer, Is.Null);
         Assert.That(FormatEnabled(screen.ExchangeCommand.CanExecute(null)), Is.EqualTo("disabled"));
     }

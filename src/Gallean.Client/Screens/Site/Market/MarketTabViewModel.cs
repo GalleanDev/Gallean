@@ -9,6 +9,7 @@ internal sealed partial class MarketTabViewModel
 {
     private readonly WorldSiteId siteId;
     private readonly WorldStackId stackId;
+    private WorldResourceType? selectedResource;
     private MarketExchangeReference? selectedExchange;
 
     public MarketTabViewModel(GameModel gameModel, GameViewModel gameViewModel, ManagementScreenViewModel screen, WorldSiteId siteId, WorldStackId stackId)
@@ -29,6 +30,7 @@ internal sealed partial class MarketTabViewModel
     public override AssetSpriteKey.SiteImage SiteImageKey => new(AssetAnimationKey.SiteType.Merchant) { ModId = GameModel.ModId };
 
     public string OfferHint => Tr("Select an exchange to trade resources.");
+    public bool IsOfferHintVisible => Offer is null && Exchanges.Count > 0;
 
     [ObservableProperty]
     public partial string SiteTitle { get; private set; } = string.Empty;
@@ -37,14 +39,39 @@ internal sealed partial class MarketTabViewModel
     public partial string SiteGreeting { get; private set; } = string.Empty;
 
     [ObservableProperty]
+    public partial IReadOnlyList<MarketResourceItemViewModel> Resources { get; private set; } = [];
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsOfferHintVisible))]
     public partial IReadOnlyList<MarketExchangeItemViewModel> Exchanges { get; private set; } = [];
 
     [ObservableProperty]
+    public partial string ExchangesHint { get; private set; } = string.Empty;
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsOfferHintVisible))]
     public partial MarketOfferViewModel? Offer { get; private set; }
 
     [ObservableProperty]
     [NotifyCanExecuteChangedFor(nameof(DecreaseCountCommand))]
     public partial int Count { get; set; } = 1;
+
+    public void SelectResource(MarketResourceItemViewModel resource)
+    {
+        if (IsBusy)
+        {
+            return;
+        }
+
+        if (selectedResource != resource.Resource.Type)
+        {
+            selectedResource = resource.Resource.Type;
+            selectedExchange = null;
+            Count = 1;
+
+            RefreshView();
+        }
+    }
 
     public void SelectExchange(MarketExchangeItemViewModel exchange)
     {
@@ -138,16 +165,39 @@ internal sealed partial class MarketTabViewModel
             return;
         }
 
-        WorldGetMarketInfoCommand.Result info = ResolveMarketInfo(1);
+        WorldGetMarketInfoCommand.Result info;
+
+        if (site.SabotageTurns > 0)
+        {
+            info = new WorldGetMarketInfoCommand.Result([]);
+            ExchangesHint = WorldCommandErrorFormatter.Format(WorldCommandError.MarketSabotaged);
+        }
+        else
+        {
+            info = ResolveMarketInfo(1);
+            ExchangesHint = Tr("The market offers no exchanges.");
+        }
 
         if (selectedExchange is { } reference && FindExchange(info, reference) is null)
         {
             selectedExchange = null;
         }
 
+        IReadOnlyList<WorldResourceType> playerResources = GetPlayerResources(info);
+
+        if (playerResources.Count == 0)
+        {
+            selectedResource = null;
+        }
+        else if (selectedResource is null || !playerResources.Contains(selectedResource.Value))
+        {
+            selectedResource = playerResources[0];
+        }
+
         SiteTitle = GameModel.Texts.GetScenarioText(site.TitleTextId);
         SiteGreeting = GameModel.Texts.GetScenarioText(site.GreetingTextId);
 
+        Resources = BuildResources(playerResources);
         Exchanges = BuildExchanges(site, info);
         Offer = BuildOffer();
 
@@ -167,6 +217,21 @@ internal sealed partial class MarketTabViewModel
         {
             return commandResult.Data;
         }
+    }
+
+    private static IReadOnlyList<WorldResourceType> GetPlayerResources(WorldGetMarketInfoCommand.Result info)
+    {
+        List<WorldResourceType> result = [];
+
+        foreach (WorldGetMarketInfoCommand.Exchange exchange in info.Exchanges)
+        {
+            if (!result.Contains(exchange.PlayerResource))
+            {
+                result.Add(exchange.PlayerResource);
+            }
+        }
+
+        return result;
     }
 
     private static WorldGetMarketInfoCommand.Exchange? FindExchange(
@@ -221,6 +286,26 @@ internal sealed partial class MarketTabViewModel
         };
     }
 
+    private IReadOnlyList<MarketResourceItemViewModel> BuildResources(IReadOnlyList<WorldResourceType> playerResources)
+    {
+        WorldResourceSet resources = WorldState.Players[ViewPlayerId].Resources;
+        List<MarketResourceItemViewModel> result = [];
+
+        foreach (WorldResourceType type in playerResources)
+        {
+            int amount = GetAmount(resources, type);
+
+            MarketResourceItemViewModel item = new(this, new ResourceSetItemViewModel(type, amount, amount))
+            {
+                IsSelected = selectedResource == type
+            };
+
+            result.Add(item);
+        }
+
+        return result;
+    }
+
     private IReadOnlyList<MarketExchangeItemViewModel> BuildExchanges(WorldMarketSite site, WorldGetMarketInfoCommand.Result info)
     {
         WorldResourceSet resources = WorldState.Players[ViewPlayerId].Resources;
@@ -228,29 +313,33 @@ internal sealed partial class MarketTabViewModel
 
         foreach (WorldGetMarketInfoCommand.Exchange exchange in info.Exchanges)
         {
-            MarketExchangeReference reference = new(exchange.PlayerResource, exchange.MarketResource);
-            string? unavailableReason;
-
-            if (exchange.Error is { } error && error != WorldCommandError.InsufficientResources)
+            if (exchange.PlayerResource == selectedResource)
             {
-                unavailableReason = WorldCommandErrorFormatter.Format(error);
+                MarketExchangeReference reference = new(exchange.PlayerResource, exchange.MarketResource);
+                string? unavailableReason;
+
+                if (exchange.Error is { } error && error != WorldCommandError.InsufficientResources)
+                {
+                    unavailableReason = WorldCommandErrorFormatter.Format(error);
+                }
+                else
+                {
+                    unavailableReason = null;
+                }
+
+                MarketExchangeItemViewModel item = new(
+                    this,
+                    reference,
+                    new OfferPriceViewModel(exchange.Resources),
+                    FormatStock(site, exchange.MarketResource),
+                    exchange.Error == WorldCommandError.MarketInsufficientResources,
+                    new OfferStatusViewModel(new OfferPriceViewModel(exchange.Cost, resources), unavailableReason))
+                {
+                    IsSelected = selectedExchange == reference
+                };
+
+                result.Add(item);
             }
-            else
-            {
-                unavailableReason = null;
-            }
-
-            MarketExchangeItemViewModel item = new(
-                this,
-                reference,
-                new OfferPriceViewModel(exchange.Resources),
-                FormatStock(site, exchange.MarketResource),
-                new OfferStatusViewModel(new OfferPriceViewModel(exchange.Cost, resources), unavailableReason))
-            {
-                IsSelected = selectedExchange == reference
-            };
-
-            result.Add(item);
         }
 
         return result;

@@ -4,61 +4,142 @@
              x:Class="Gallean.Client.MarketTabView"
              x:DataType="local:MarketTabViewModel">
 
+  <UserControl.Styles>
+    <Style Selector="Border.site-offer.market-offer">
+      <Setter Property="MinHeight" Value="56" />
+    </Style>
+    <Style Selector="TextBlock.out-of-stock Run.highlight">
+      <Setter Property="Foreground" Value="{StaticResource OfferStatusUnaffordableResourceBrush}" />
+    </Style>
+  </UserControl.Styles>
+
   <UserControl.Resources>
-    <DataTemplate x:Key="MarketExchangeItemTemplate" x:DataType="local:MarketExchangeItemViewModel">
-      <Button Classes="row"
+    <DataTemplate x:Key="MarketResourceItemTemplate" x:DataType="local:MarketResourceItemViewModel">
+      <Button Classes="pill iron"
               Classes.selected="{Binding IsSelected}"
-              Classes.unavailable="{Binding !Status.IsAvailable}"
+              Padding="8,0"
+              ToolTip.Tip="{Binding Resource.Name}"
               Command="{Binding SelectCommand}">
-        <StackPanel Margin="4,2" Spacing="4">
-          <Grid ColumnDefinitions="*,Auto,*" RowDefinitions="Auto,Auto" RowSpacing="4">
+        <StackPanel Orientation="Horizontal" Spacing="6">
+          <TextBlock Text="{Binding Resource.Value}" Classes="body" />
+          <local:IconVisual Moniker="{Binding Resource.Icon}" />
+        </StackPanel>
+      </Button>
+    </DataTemplate>
+
+    <DataTemplate x:Key="MarketExchangeItemTemplate" x:DataType="local:MarketExchangeItemViewModel">
+      <Panel>
+        <Button Classes="row"
+                Classes.selected="{Binding IsSelected}"
+                Classes.unavailable="{Binding !Status.IsAvailable}"
+                Command="{Binding SelectCommand}">
+          <Grid Margin="4,6">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="Auto" />
+              <ColumnDefinition Width="Auto" />
+              <ColumnDefinition Width="Auto" />
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="Auto" SharedSizeGroup="ExchangeCount" />
+              <ColumnDefinition Width="Auto" SharedSizeGroup="ExchangeStock" />
+            </Grid.ColumnDefinitions>
             <ContentControl Grid.Column="0"
-                            Grid.Row="0"
                             Content="{Binding Status.Price}"
                             Classes="body"
                             Foreground="{StaticResource PrimaryTextBrush}"
+                            MinWidth="64"
                             VerticalAlignment="Center" />
             <local:IconVisual Grid.Column="1"
-                              Grid.Row="0"
                               Moniker="ChevronRight"
                               Width="16"
                               Height="16"
-                              Margin="12,0"
+                              Margin="8,0,12,0"
                               VerticalAlignment="Center"
                               Foreground="{StaticResource SecondaryTextBrush}" />
             <ContentControl Grid.Column="2"
-                            Grid.Row="0"
                             Content="{Binding Resources}"
                             Classes="body"
                             Foreground="{StaticResource PrimaryTextBrush}"
+                            MinWidth="64"
                             VerticalAlignment="Center" />
-            <TextBlock Grid.Column="2"
-                       Grid.Row="1"
+            <TextBlock Grid.Column="3"
+                       Text="{Binding ResourceName}"
+                       Classes="body"
+                       Foreground="{StaticResource PrimaryTextBrush}"
+                       TextTrimming="CharacterEllipsis"
+                       VerticalAlignment="Center" />
+            <TextBlock Grid.Column="5"
                        local:TextRuns.Spans="{Binding StockText}"
                        Classes="caption"
-                       Foreground="{StaticResource SecondaryTextBrush}" />
+                       Classes.out-of-stock="{Binding IsOutOfStock}"
+                       Foreground="{StaticResource SecondaryTextBrush}"
+                       Margin="12,0,0,0"
+                       HorizontalAlignment="Right"
+                       VerticalAlignment="Center" />
           </Grid>
-          <ContentControl Content="{Binding Status}" Classes="caption" IsVisible="{Binding Status.IsReasonVisible}" />
-        </StackPanel>
-      </Button>
+        </Button>
+        <Grid Margin="14,0" IsVisible="{Binding IsSelected}">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" SharedSizeGroup="ExchangeCount" />
+            <ColumnDefinition Width="Auto" SharedSizeGroup="ExchangeStock" />
+          </Grid.ColumnDefinitions>
+          <Border Grid.Column="1" Background="Transparent" Padding="12,0,0,0">
+            <StackPanel Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
+              <Button Classes="icon-button" local:PlateChrome.TextureSeed="2" Command="{Binding $parent[local:MarketTabView].((local:MarketTabViewModel)DataContext).DecreaseCountCommand}" VerticalAlignment="Center">
+                <local:IconVisual Moniker="Minus" />
+              </Button>
+              <TextBox Text="{Binding $parent[local:MarketTabView].((local:MarketTabViewModel)DataContext).Count}" Width="52" Padding="4,6" HorizontalContentAlignment="Center" VerticalAlignment="Center" />
+              <Button Classes="icon-button" local:PlateChrome.TextureSeed="3" Command="{Binding $parent[local:MarketTabView].((local:MarketTabViewModel)DataContext).IncreaseCountCommand}" VerticalAlignment="Center">
+                <local:IconVisual Moniker="Plus" />
+              </Button>
+            </StackPanel>
+          </Border>
+        </Grid>
+      </Panel>
     </DataTemplate>
   </UserControl.Resources>
 
   <Grid Background="Transparent">
-    <Grid MaxWidth="600" MaxHeight="720" Margin="18">
+    <Grid MaxWidth="680" MaxHeight="720" Margin="18">
 
       <Panel>
         <Grid RowDefinitions="40,*" Margin="6,2">
           <local:OutlinedTextBlock Grid.Row="0" Text="{Binding SiteTitle}" Classes="panel-title" />
-          <Grid Grid.Row="1" RowDefinitions="Auto,*,Auto">
+          <Grid Grid.Row="1" RowDefinitions="Auto,Auto,*,Auto">
             <TextBlock Grid.Row="0" Classes="body site-greeting" Text="{Binding SiteGreeting}" />
 
-            <ScrollViewer Classes="list" Grid.Row="1">
+            <Grid Grid.Row="1"
+                  ColumnDefinitions="Auto,*"
+                  Margin="4,0,0,12"
+                  IsVisible="{Binding Resources.Count, Converter={x:Static local:GreaterThanConverter.Instance}, ConverterParameter=1}">
+              <TextBlock Grid.Column="0"
+                         Text="{local:Text 'You give:'}"
+                         Classes="body"
+                         Foreground="{StaticResource SecondaryTextBrush}"
+                         Margin="0,0,12,0"
+                         VerticalAlignment="Center" />
+              <ItemsControl Grid.Column="1"
+                            Classes="focus-group"
+                            ItemsSource="{Binding Resources}"
+                            ItemTemplate="{StaticResource MarketResourceItemTemplate}"
+                            HorizontalAlignment="Left"
+                            ClipToBounds="False">
+                <ItemsControl.ItemsPanel>
+                  <ItemsPanelTemplate>
+                    <UniformGrid Rows="1" ColumnSpacing="5" ClipToBounds="False" />
+                  </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+              </ItemsControl>
+            </Grid>
+
+            <ScrollViewer Classes="list" Grid.Row="2">
               <ItemsControl Classes="focus-group"
+                            Grid.IsSharedSizeScope="True"
+                            KeyboardNavigation.TabNavigation="Continue"
                             ItemsSource="{Binding Exchanges}"
                             ItemTemplate="{StaticResource MarketExchangeItemTemplate}">
                 <local:Blankslate.Content>
-                  <TextBlock Text="{local:Text 'The market offers no exchanges.'}"
+                  <TextBlock Text="{Binding ExchangesHint}"
                              Classes="body"
                              Foreground="{StaticResource SecondaryTextBrush}"
                              TextWrapping="Wrap"
@@ -69,50 +150,28 @@
               </ItemsControl>
             </ScrollViewer>
 
-            <Border Grid.Row="2" Classes="site-offer">
+            <Border Grid.Row="3" Classes="site-offer market-offer">
               <Panel>
-                <Grid ColumnDefinitions="Auto,*,Auto"
-                      RowDefinitions="Auto,Auto"
-                      RowSpacing="8"
+                <Grid ColumnDefinitions="*,Auto"
+                      ColumnSpacing="16"
                       IsVisible="{Binding Offer, Converter={x:Static ObjectConverters.IsNotNull}}">
-                  <StackPanel Grid.Column="0" Grid.Row="0" Orientation="Horizontal" Spacing="8">
-                    <Button Classes="icon-button" local:PlateChrome.TextureSeed="2" Command="{Binding DecreaseCountCommand}" VerticalAlignment="Center">
-                      <local:IconVisual Moniker="Minus" />
-                    </Button>
-                    <TextBox Text="{Binding Count}" Width="72" HorizontalContentAlignment="Center" VerticalAlignment="Center" />
-                    <Button Classes="icon-button" local:PlateChrome.TextureSeed="3" Command="{Binding IncreaseCountCommand}" VerticalAlignment="Center">
-                      <local:IconVisual Moniker="Plus" />
-                    </Button>
+                  <StackPanel Grid.Column="0" Spacing="6" VerticalAlignment="Center">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                      <TextBlock Text="{local:Text 'You receive:'}"
+                                 Classes="body"
+                                 Foreground="{StaticResource SecondaryTextBrush}"
+                                 VerticalAlignment="Center" />
+                      <ContentControl Content="{Binding Offer.Resources, FallbackValue={x:Null}}"
+                                      Classes="body"
+                                      Foreground="{StaticResource PrimaryTextBrush}"
+                                      VerticalAlignment="Center" />
+                    </StackPanel>
+                    <ContentControl Content="{Binding Offer.Status, FallbackValue={x:Null}}"
+                                    Classes="caption"
+                                    IsVisible="{Binding Offer.Status.IsReasonVisible, FallbackValue=False}" />
                   </StackPanel>
 
-                  <StackPanel Grid.Column="1"
-                              Grid.ColumnSpan="2"
-                              Grid.Row="0"
-                              Orientation="Horizontal"
-                              Spacing="8"
-                              HorizontalAlignment="Right"
-                              VerticalAlignment="Center">
-                    <TextBlock Text="{local:Text 'You receive:'}"
-                               Classes="body"
-                               Foreground="{StaticResource SecondaryTextBrush}"
-                               VerticalAlignment="Center" />
-                    <ContentControl Content="{Binding Offer.Resources, FallbackValue={x:Null}}"
-                                    Classes="body"
-                                    Foreground="{StaticResource PrimaryTextBrush}"
-                                    VerticalAlignment="Center" />
-                  </StackPanel>
-
-                  <ContentControl Grid.Column="0"
-                                  Grid.ColumnSpan="2"
-                                  Grid.Row="1"
-                                  Content="{Binding Offer.Status, FallbackValue={x:Null}}"
-                                  Classes="caption"
-                                  IsVisible="{Binding Offer.Status.IsReasonVisible, FallbackValue=False}"
-                                  Margin="0,0,16,0"
-                                  VerticalAlignment="Center" />
-
-                  <local:PriceButton Grid.Column="2"
-                                     Grid.Row="1"
+                  <local:PriceButton Grid.Column="1"
                                      Classes="pill"
                                      Content="{local:Text 'Exchange'}"
                                      Status="{Binding Offer.Status, FallbackValue={x:Null}}"
@@ -123,7 +182,7 @@
                 </Grid>
                 <TextBlock Classes="body site-offer-hint"
                            Text="{Binding OfferHint}"
-                           IsVisible="{Binding Offer, Converter={x:Static ObjectConverters.IsNull}}" />
+                           IsVisible="{Binding IsOfferHintVisible}" />
               </Panel>
             </Border>
           </Grid>
