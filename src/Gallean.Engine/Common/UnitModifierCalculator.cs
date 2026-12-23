@@ -141,7 +141,9 @@ internal static class UnitModifierCalculator
                 UnitModifierCondition.Unit => false,
                 UnitModifierCondition.HasModifier => false,
                 UnitModifierCondition.NoModifier => false,
-                UnitModifierCondition.Level => false
+                UnitModifierCondition.Level => false,
+                UnitModifierCondition.BehindFrontLine => false,
+                UnitModifierCondition.Transformed => false
             };
         }
 
@@ -171,6 +173,8 @@ internal static class UnitModifierCalculator
                 UnitModifierCondition.HasModifier => false,
                 UnitModifierCondition.NoModifier => false,
                 UnitModifierCondition.Level => false,
+                UnitModifierCondition.BehindFrontLine => false,
+                UnitModifierCondition.Transformed => false
             };
         }
     }
@@ -313,7 +317,9 @@ internal static class UnitModifierCalculator
             UnitModifierCondition.AttackReach attackReach => attackStats.Reach == attackReach.Reach,
             UnitModifierCondition.AttackSource attackSource => attackStats.Source == attackSource.Source,
             UnitModifierCondition.SecondaryAttackClass secondaryAttackClass => attacks.SecondaryAttack?.Type == secondaryAttackClass.Type,
-            UnitModifierCondition.NoSecondaryAttack => attacks.SecondaryAttack is null
+            UnitModifierCondition.NoSecondaryAttack => attacks.SecondaryAttack is null,
+            UnitModifierCondition.BehindFrontLine => false,
+            UnitModifierCondition.Transformed => false
         };
     }
 
@@ -343,7 +349,9 @@ internal static class UnitModifierCalculator
             UnitModifierCondition.AttackReach => false,
             UnitModifierCondition.AttackSource => false,
             UnitModifierCondition.SecondaryAttackClass => false,
-            UnitModifierCondition.NoSecondaryAttack => false
+            UnitModifierCondition.NoSecondaryAttack => false,
+            UnitModifierCondition.BehindFrontLine => false,
+            UnitModifierCondition.Transformed => false
         };
     }
 
@@ -371,7 +379,9 @@ internal static class UnitModifierCalculator
             UnitModifierCondition.AttackReach => false,
             UnitModifierCondition.AttackSource => false,
             UnitModifierCondition.SecondaryAttackClass => false,
-            UnitModifierCondition.NoSecondaryAttack => false
+            UnitModifierCondition.NoSecondaryAttack => false,
+            UnitModifierCondition.BehindFrontLine => false,
+            UnitModifierCondition.Transformed => false
         };
     }
 }

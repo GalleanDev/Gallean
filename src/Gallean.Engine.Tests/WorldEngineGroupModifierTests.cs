@@ -872,4 +872,90 @@ public sealed class WorldEngineGroupModifierTests
             .Place(aiBard with { Level = 5, Experience = 0, Modifiers = [UnitModifier.Native(aura.Id), UnitModifier.FromGroup(ballad.Id)] }, GridPosition.FrontTop, false)
             .Build()));
     }
+
+    [Test]
+    public void SelfBehindFrontLineTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(2, 2);
+
+        UnitModifierDefinition penalty = TestHelpers.SimpleModifier("penalty") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with { Initiative = new UnitStatModifier(0, -50, 0) }
+        };
+        UnitModifierDefinition shy = TestHelpers.SimpleModifier("shy") with { GroupModifiers = [new UnitGroupModifier(UnitGroupModifierType.Self, penalty.Id, [new UnitModifierCondition.BehindFrontLine()])] };
+
+        UnitDefinition leaderDefinition = TestHelpers.SimpleLeaderDefinition(
+            TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
+            movementPoints: 10, leadership: 6);
+        UnitDefinition archerDefinition = TestHelpers.SimpleUnitDefinition("archer", maxHitpoints: 100, initiative: 40, damage: 5) with
+        {
+            NativeModifierIds = [shy.Id]
+        };
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map);
+
+        WorldUnit leader = TestHelpers.SimpleUnit(new WorldUnitId("leader"), leaderDefinition);
+        WorldUnit archer = TestHelpers.SimpleUnit(new WorldUnitId("archer"), archerDefinition) with { Modifiers = [UnitModifier.Native(shy.Id)] };
+
+        WorldStack stack = TestHelpers.SimpleStack(
+            new WorldStackId("Stack1"),
+            player.Id,
+            new WorldPosition(0, 0),
+            new UnitGrid<WorldUnit>.Builder()
+                .Place(leader, GridPosition.FrontBottom, false)
+                .Place(archer, GridPosition.FrontCenter, false)
+                .Build(),
+            movementPoints: 10);
+
+        (WorldEngine engine, IEngineContext context) = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(leaderDefinition)
+            .WithDefinition(archerDefinition)
+            .WithDefinition(penalty)
+            .WithDefinition(shy)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithStack(stack)
+            .BuildEngineWithContext();
+
+        _ = engine.DispatchCommand(new WorldStartGameCommand());
+
+        engine.CheckCommand(
+            new WorldRepositionUnitCommand(new WorldUnitGroup.Stack(stack.Id), archer.Id, GridPosition.BackTop),
+            [new WorldUnitRepositionedEvent(new WorldUnitGroup.Stack(stack.Id), archer.Id, GridPosition.BackTop)]);
+
+        WorldUnit slowArcher = archer with { Modifiers = [UnitModifier.Native(shy.Id), UnitModifier.FromGroup(penalty.Id)] };
+
+        Assert.That(engine.State.Stacks[stack.Id].Units, Is.EqualTo(new UnitGrid<WorldUnit>.Builder()
+            .Place(leader, GridPosition.FrontBottom, false)
+            .Place(slowArcher, GridPosition.BackTop, false)
+            .Build()));
+
+        Assert.That(context.UnitStats.GetWorldUnitStats(slowArcher), Is.EqualTo(new UnitStats(
+            MaxHitpoints: 100,
+            Armor: 0,
+            Regeneration: 5,
+            Initiative: 20,
+            ExperienceKilled: 0,
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
+
+        engine.CheckCommand(
+            new WorldRepositionUnitCommand(new WorldUnitGroup.Stack(stack.Id), leader.Id, GridPosition.BackBottom),
+            [new WorldUnitRepositionedEvent(new WorldUnitGroup.Stack(stack.Id), leader.Id, GridPosition.BackBottom)]);
+
+        Assert.That(engine.State.Stacks[stack.Id].Units, Is.EqualTo(new UnitGrid<WorldUnit>.Builder()
+            .Place(leader, GridPosition.BackBottom, false)
+            .Place(archer, GridPosition.BackTop, false)
+            .Build()));
+
+        engine.CheckCommand(
+            new WorldRepositionUnitCommand(new WorldUnitGroup.Stack(stack.Id), archer.Id, GridPosition.FrontTop),
+            [new WorldUnitRepositionedEvent(new WorldUnitGroup.Stack(stack.Id), archer.Id, GridPosition.FrontTop)]);
+
+        Assert.That(engine.State.Stacks[stack.Id].Units, Is.EqualTo(new UnitGrid<WorldUnit>.Builder()
+            .Place(leader, GridPosition.BackBottom, false)
+            .Place(archer, GridPosition.FrontTop, false)
+            .Build()));
+    }
 }

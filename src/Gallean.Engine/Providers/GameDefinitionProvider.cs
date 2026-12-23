@@ -596,7 +596,8 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
         {
             Db.UnitGroupModifierType.All => UnitGroupModifierType.All,
             Db.UnitGroupModifierType.Behind => UnitGroupModifierType.Behind,
-            Db.UnitGroupModifierType.LineNeighbor => UnitGroupModifierType.LineNeighbor
+            Db.UnitGroupModifierType.LineNeighbor => UnitGroupModifierType.LineNeighbor,
+            Db.UnitGroupModifierType.Self => UnitGroupModifierType.Self
         };
 
         return new UnitGroupModifier(
@@ -615,6 +616,8 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
             Db.UnitModifierConditionType.Large => true,
             Db.UnitModifierConditionType.LeaderCategory => true,
             Db.UnitModifierConditionType.Unit => true,
+            Db.UnitModifierConditionType.BehindFrontLine => true,
+            Db.UnitModifierConditionType.Transformed => true,
             Db.UnitModifierConditionType.HitpointsPercent => false,
             Db.UnitModifierConditionType.HasModifier => false,
             Db.UnitModifierConditionType.NoModifier => false,
@@ -630,11 +633,46 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
         };
     }
 
+    private static bool IsUnitModifierConditionalEffectCondition(Db.UnitModifierConditionType type)
+    {
+        return type switch
+        {
+            Db.UnitModifierConditionType.HitpointsPercent => true,
+            Db.UnitModifierConditionType.Level => true,
+            Db.UnitModifierConditionType.Hitpoints => true,
+            Db.UnitModifierConditionType.Small => true,
+            Db.UnitModifierConditionType.Large => true,
+            Db.UnitModifierConditionType.LeaderCategory => true,
+            Db.UnitModifierConditionType.Unit => true,
+            Db.UnitModifierConditionType.HasModifier => true,
+            Db.UnitModifierConditionType.Armor => true,
+            Db.UnitModifierConditionType.Initiative => true,
+            Db.UnitModifierConditionType.QuantityDamage => true,
+            Db.UnitModifierConditionType.Power => true,
+            Db.UnitModifierConditionType.NoModifier => true,
+            Db.UnitModifierConditionType.AttackClass => true,
+            Db.UnitModifierConditionType.AttackReach => true,
+            Db.UnitModifierConditionType.AttackSource => true,
+            Db.UnitModifierConditionType.SecondaryAttackClass => true,
+            Db.UnitModifierConditionType.NoSecondaryAttack => true,
+            Db.UnitModifierConditionType.BehindFrontLine => false,
+            Db.UnitModifierConditionType.Transformed => false
+        };
+    }
+
     private static UnitModifierConditionalEffects CreateUnitModifierConditionalEffects(
         GlobalDatabase globalDb,
         Db.UnitModifierConditionalEffects conditionalEffects,
         GlobalTextId descriptionTextId)
     {
+        foreach (Db.UnitModifierCondition condition in conditionalEffects.Conditions)
+        {
+            if (!IsUnitModifierConditionalEffectCondition(condition.Type))
+            {
+                throw new InvalidDataException($"Unit modifier condition '{condition.Type}' is not supported.");
+            }
+        }
+
         ImmutableArray<UnitModifierCondition> conditions = [.. conditionalEffects.Conditions.Select(condition => ConvertUnitModifierCondition(globalDb, condition))];
         List<Db.UnitModifierItem> items = [];
 
@@ -717,7 +755,9 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
             UnitModifierCondition.LeaderCategory => false,
             UnitModifierCondition.Unit => false,
             UnitModifierCondition.HasModifier => false,
-            UnitModifierCondition.NoModifier => false
+            UnitModifierCondition.NoModifier => false,
+            UnitModifierCondition.BehindFrontLine => false,
+            UnitModifierCondition.Transformed => false
         };
     }
 
@@ -955,7 +995,9 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
             Db.UnitModifierConditionType.AttackSource => ConvertUnitModifierAttackSourceCondition(globalDb, RequiredField(condition.AttackSource)),
             Db.UnitModifierConditionType.SecondaryAttackClass => new UnitModifierCondition.SecondaryAttackClass(
                 ConvertAttackType(RequiredField(condition.AttackClass))),
-            Db.UnitModifierConditionType.NoSecondaryAttack => new UnitModifierCondition.NoSecondaryAttack()
+            Db.UnitModifierConditionType.NoSecondaryAttack => new UnitModifierCondition.NoSecondaryAttack(),
+            Db.UnitModifierConditionType.BehindFrontLine => new UnitModifierCondition.BehindFrontLine(),
+            Db.UnitModifierConditionType.Transformed => new UnitModifierCondition.Transformed()
         };
     }
 

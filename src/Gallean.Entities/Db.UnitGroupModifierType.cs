@@ -6,6 +6,7 @@ public static partial class Db
     {
         All,
         Behind,
-        LineNeighbor
+        LineNeighbor,
+        Self
     }
 }

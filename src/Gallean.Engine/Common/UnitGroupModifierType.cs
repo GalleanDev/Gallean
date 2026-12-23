@@ -4,5 +4,6 @@ public enum UnitGroupModifierType
 {
     All,
     Behind,
-    LineNeighbor
+    LineNeighbor,
+    Self
 }

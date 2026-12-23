@@ -21,6 +21,8 @@ public static partial class Db
         AttackReach,
         AttackSource,
         SecondaryAttackClass,
-        NoSecondaryAttack
+        NoSecondaryAttack,
+        BehindFrontLine,
+        Transformed
     }
 }

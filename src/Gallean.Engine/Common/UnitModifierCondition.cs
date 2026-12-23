@@ -43,4 +43,8 @@ public closed record UnitModifierCondition
     public sealed record SecondaryAttackClass(UnitAttackType Type) : UnitModifierCondition;
 
     public sealed record NoSecondaryAttack : UnitModifierCondition;
+
+    public sealed record BehindFrontLine : UnitModifierCondition;
+
+    public sealed record Transformed : UnitModifierCondition;
 }

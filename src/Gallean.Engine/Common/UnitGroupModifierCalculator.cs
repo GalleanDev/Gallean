@@ -35,8 +35,8 @@ internal static class UnitGroupModifierCalculator
     {
         return state with
         {
-            AttackerGrid = UpdateUnitModifiers(state.AttackerGrid, definitions),
-            DefenderGrid = UpdateUnitModifiers(state.DefenderGrid, definitions)
+            AttackerGrid = UpdateUnitModifiers(state, state.AttackerGrid, definitions),
+            DefenderGrid = UpdateUnitModifiers(state, state.DefenderGrid, definitions)
         };
     }
 
@@ -52,7 +52,7 @@ internal static class UnitGroupModifierCalculator
             {
                 foreach ((WorldUnit unit, GridPosition position) in units.GetUnits())
                 {
-                    foreach (UnitGroupModifier groupModifier in GetGroupModifiers(unit.Modifiers, unit.DefinitionId, unit.Level, unit.Hitpoints, definitions))
+                    foreach (UnitGroupModifier groupModifier in GetGroupModifiers(units, unit, position, definitions))
                     {
                         if (IsTarget(groupModifier.Type, units, position, targetPosition))
                         {
@@ -71,7 +71,7 @@ internal static class UnitGroupModifierCalculator
         return result;
     }
 
-    private static UnitGrid<BattleUnit> UpdateUnitModifiers(UnitGrid<BattleUnit> units, IGameDefinitionProvider definitions)
+    private static UnitGrid<BattleUnit> UpdateUnitModifiers(BattleState state, UnitGrid<BattleUnit> units, IGameDefinitionProvider definitions)
     {
         UnitGrid<BattleUnit> result = units;
 
@@ -85,7 +85,7 @@ internal static class UnitGroupModifierCalculator
                 {
                     if (unit.IsActive() || !unit.IsAlive)
                     {
-                        foreach (UnitGroupModifier groupModifier in GetGroupModifiers(unit.Modifiers, unit.DefinitionId, unit.Level, unit.Hitpoints, definitions))
+                        foreach (UnitGroupModifier groupModifier in GetGroupModifiers(state, unit, definitions))
                         {
                             if (IsTarget(groupModifier.Type, units, position, targetPosition))
                             {
@@ -106,10 +106,67 @@ internal static class UnitGroupModifierCalculator
     }
 
     private static ImmutableArray<UnitGroupModifier> GetGroupModifiers(
+        UnitGrid<WorldUnit> units,
+        WorldUnit unit,
+        GridPosition position,
+        IGameDefinitionProvider definitions)
+    {
+        return GetGroupModifiers(
+            unit.Modifiers,
+            unit.DefinitionId,
+            unit.Level,
+            unit.Hitpoints,
+            IsBehindFrontLine(units, position),
+            isTransformed: false,
+            definitions);
+    }
+
+    private static ImmutableArray<UnitGroupModifier> GetGroupModifiers(BattleState state, BattleUnit unit, IGameDefinitionProvider definitions)
+    {
+        bool inNearestLine = ReachCalculator.IsInNearestLine(state, unit);
+
+        ImmutableArray<UnitGroupModifier> result = GetGroupModifiers(
+            unit.Modifiers,
+            unit.DefinitionId,
+            unit.Level,
+            unit.Hitpoints,
+            isBehindFrontLine: !inNearestLine,
+            isTransformed: false,
+            definitions);
+
+        BattleTransformStatusEffect? transform = BattleTransformationCalculator.GetTransformEffect(unit);
+
+        if (transform is not null)
+        {
+            UnitDefinition originalDefinition = definitions.GetUnit(transform.RestoreDefinitionId);
+
+            ImmutableArray<UnitGroupModifier> originalModifiers = GetGroupModifiers(
+                UnitNativeModifierCalculator.GetModifiers(originalDefinition, unit.Modifiers),
+                originalDefinition.Id,
+                transform.RestoreLevel,
+                unit.Hitpoints,
+                isBehindFrontLine: !inNearestLine,
+                isTransformed: true,
+                definitions);
+
+            result = result.AddRange(originalModifiers.Where(RequiresTransformation));
+        }
+
+        return result;
+
+        static bool RequiresTransformation(UnitGroupModifier groupModifier)
+        {
+            return groupModifier.Conditions.Any(condition => condition is UnitModifierCondition.Transformed);
+        }
+    }
+
+    private static ImmutableArray<UnitGroupModifier> GetGroupModifiers(
         ImmutableArray<UnitModifier> modifiers,
         UnitDefinitionId unitDefinitionId,
         int level,
         int hitpoints,
+        bool isBehindFrontLine,
+        bool isTransformed,
         IGameDefinitionProvider definitions)
     {
         UnitDefinition unitDefinition = definitions.GetUnit(unitDefinitionId);
@@ -123,7 +180,7 @@ internal static class UnitGroupModifierCalculator
 
                 foreach (UnitGroupModifier groupModifier in definition.GroupModifiers)
                 {
-                    if (groupModifier.Conditions.All(condition => Check(condition, unitDefinition, level, hitpoints)))
+                    if (groupModifier.Conditions.All(condition => Check(condition, unitDefinition, level, hitpoints, isBehindFrontLine, isTransformed)))
                     {
                         result = result.Add(groupModifier);
                     }
@@ -154,7 +211,13 @@ internal static class UnitGroupModifierCalculator
         };
     }
 
-    private static bool Check(UnitModifierCondition condition, UnitDefinition unitDefinition, int level, int hitpoints)
+    private static bool Check(
+        UnitModifierCondition condition,
+        UnitDefinition unitDefinition,
+        int level,
+        int hitpoints,
+        bool isBehindFrontLine,
+        bool isTransformed)
     {
         return condition switch
         {
@@ -163,6 +226,8 @@ internal static class UnitGroupModifierCalculator
             UnitModifierCondition.Size size => unitDefinition.IsLarge == size.IsLarge,
             UnitModifierCondition.LeaderCategory leaderCategory => unitDefinition.LeaderCategory == leaderCategory.Category,
             UnitModifierCondition.Unit unit => unitDefinition.Id == unit.UnitId,
+            UnitModifierCondition.BehindFrontLine => isBehindFrontLine,
+            UnitModifierCondition.Transformed => isTransformed,
             UnitModifierCondition.HitpointsPercent => false,
             UnitModifierCondition.HasModifier => false,
             UnitModifierCondition.NoModifier => false,
@@ -188,7 +253,8 @@ internal static class UnitGroupModifierCalculator
         {
             UnitGroupModifierType.All => true,
             UnitGroupModifierType.Behind => IsBehind(position, targetPosition),
-            UnitGroupModifierType.LineNeighbor => IsLineNeighbor(units, position, targetPosition)
+            UnitGroupModifierType.LineNeighbor => IsLineNeighbor(units, position, targetPosition),
+            UnitGroupModifierType.Self => position == targetPosition
         };
     }
 
@@ -197,6 +263,24 @@ internal static class UnitGroupModifierCalculator
         return position.IsFrontLine &&
                targetPosition.IsBackLine &&
                targetPosition.Flank == position.Flank;
+    }
+
+    private static bool IsBehindFrontLine(UnitGrid<WorldUnit> units, GridPosition targetPosition)
+    {
+        if (targetPosition.IsFrontLine)
+        {
+            return false;
+        }
+
+        foreach ((WorldUnit unit, GridPosition position) in units.GetUnits())
+        {
+            if (unit.IsAlive && position.IsFrontLine)
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     private static bool IsLineNeighbor<T>(UnitGrid<T> units, GridPosition position, GridPosition targetPosition) where T : class

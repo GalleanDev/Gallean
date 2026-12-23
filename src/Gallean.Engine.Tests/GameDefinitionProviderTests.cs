@@ -3572,7 +3572,8 @@ public sealed class GameDefinitionProviderTests
             new Db.UnitGroupModifier(new Db.Id("g000um0003"), new Db.Id("g000um0005"), []),
             new Db.UnitGroupModifier(new Db.Id("g000um0001"), new Db.Id("g000um0003"), [new Db.UnitModifierCondition(Db.UnitModifierConditionType.Hitpoints, Db.UnitModifierComparisonType.LessOrEqual, 0)]),
             new Db.UnitGroupModifier(new Db.Id("g000um0001"), new Db.Id("g000um0003"), [new Db.UnitModifierCondition(Db.UnitModifierConditionType.Hitpoints, Db.UnitModifierComparisonType.Greater, 0)], Db.UnitGroupModifierType.Behind),
-            new Db.UnitGroupModifier(new Db.Id("g000um0001"), new Db.Id("g000um0005"), [new Db.UnitModifierCondition(Db.UnitModifierConditionType.Level, Db.UnitModifierComparisonType.GreaterOrEqual, 3), new Db.UnitModifierCondition(Db.UnitModifierConditionType.Level, Db.UnitModifierComparisonType.Less, 4)], Db.UnitGroupModifierType.LineNeighbor)
+            new Db.UnitGroupModifier(new Db.Id("g000um0001"), new Db.Id("g000um0005"), [new Db.UnitModifierCondition(Db.UnitModifierConditionType.Level, Db.UnitModifierComparisonType.GreaterOrEqual, 3), new Db.UnitModifierCondition(Db.UnitModifierConditionType.Level, Db.UnitModifierComparisonType.Less, 4)], Db.UnitGroupModifierType.LineNeighbor),
+            new Db.UnitGroupModifier(new Db.Id("g000um0001"), new Db.Id("g000um0005"), [], Db.UnitGroupModifierType.Self)
         ];
 
         GlobalDatabase globalDb = commonDb with
@@ -3590,9 +3591,43 @@ public sealed class GameDefinitionProviderTests
             new UnitGroupModifier(UnitGroupModifierType.All, new UnitModifierDefinitionId("g000um0002"), []),
             new UnitGroupModifier(UnitGroupModifierType.All, new UnitModifierDefinitionId("g000um0003"), [new UnitModifierCondition.Hitpoints(UnitModifierCondition.ComparisonType.LessOrEqual, 0)]),
             new UnitGroupModifier(UnitGroupModifierType.Behind, new UnitModifierDefinitionId("g000um0003"), [new UnitModifierCondition.Hitpoints(UnitModifierCondition.ComparisonType.Greater, 0)]),
-            new UnitGroupModifier(UnitGroupModifierType.LineNeighbor, new UnitModifierDefinitionId("g000um0005"), [new UnitModifierCondition.Level(UnitModifierCondition.ComparisonType.GreaterOrEqual, 3), new UnitModifierCondition.Level(UnitModifierCondition.ComparisonType.Less, 4)])
+            new UnitGroupModifier(UnitGroupModifierType.LineNeighbor, new UnitModifierDefinitionId("g000um0005"), [new UnitModifierCondition.Level(UnitModifierCondition.ComparisonType.GreaterOrEqual, 3), new UnitModifierCondition.Level(UnitModifierCondition.ComparisonType.Less, 4)]),
+            new UnitGroupModifier(UnitGroupModifierType.Self, new UnitModifierDefinitionId("g000um0005"), [])
         ]).UsingPropertiesComparer());
         Assert.That(otherModifier.GroupModifiers, Is.Empty);
+    }
+
+    [Test]
+    public void GroupModifierConditionsTest()
+    {
+        GlobalDatabase commonDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
+
+        List<Db.UnitGroupModifier> groupModifiers =
+        [
+            new Db.UnitGroupModifier(
+                new Db.Id("g000um0001"),
+                new Db.Id("g000um0002"),
+                [
+                    new Db.UnitModifierCondition(Db.UnitModifierConditionType.BehindFrontLine),
+                    new Db.UnitModifierCondition(Db.UnitModifierConditionType.Transformed)
+                ],
+                Db.UnitGroupModifierType.Self)
+        ];
+
+        GlobalDatabase globalDb = commonDb with
+        {
+            UnitGroupModifiers = groupModifiers,
+            UnitGroupModifiersByBelongsToId = groupModifiers.ToLookup(entry => entry.BelongsToId)
+        };
+
+        GameDefinitionProvider provider = new(globalDb, modId: null);
+        UnitModifierDefinition modifier = provider.GetUnitModifier(new UnitModifierDefinitionId("g000um0001"));
+
+        Assert.That(modifier.GroupModifiers.SelectMany(entry => entry.Conditions), Is.EqualTo(new UnitModifierCondition[]
+        {
+            new UnitModifierCondition.BehindFrontLine(),
+            new UnitModifierCondition.Transformed()
+        }));
     }
 
     [Test]
@@ -5092,6 +5127,31 @@ public sealed class GameDefinitionProviderTests
             new UnitModifierCondition.SecondaryAttackClass(UnitAttackType.Poison),
             new UnitModifierCondition.NoSecondaryAttack()
         }));
+    }
+
+    [TestCase(Db.UnitModifierConditionType.BehindFrontLine)]
+    [TestCase(Db.UnitModifierConditionType.Transformed)]
+    public void UnsupportedUnitModifierConditionTest(Db.UnitModifierConditionType type)
+    {
+        GlobalDatabase commonDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
+
+        List<Db.UnitModifierConditionalEffects> conditionalEffects =
+        [
+            new(
+                new Db.Id("G000UM9036"),
+                [new Db.UnitModifierCondition(type)],
+                [new Db.UnitModifierConditionalEffect(Db.UnitModifierItemType.Armor, Number: 10)])
+        ];
+
+        GlobalDatabase globalDb = commonDb with
+        {
+            UnitModifierConditionalEffects = conditionalEffects,
+            UnitModifierConditionalEffectsByBelongsToId = conditionalEffects.ToLookup(entry => entry.BelongsToId)
+        };
+
+        Assert.That(
+            () => new GameDefinitionProvider(globalDb, modId: null),
+            Throws.TypeOf<InvalidDataException>().With.Message.EqualTo($"Unit modifier condition '{type}' is not supported."));
     }
 
     [Test]
