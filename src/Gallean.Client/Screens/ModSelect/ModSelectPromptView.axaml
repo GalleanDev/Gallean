@@ -6,7 +6,7 @@
              x:DataType="local:ModSelectPromptViewModel">
 
   <Border Background="{StaticResource ModalBackdropBrush}">
-    <local:ModalPanel Width="480" MaxHeight="640" Padding="20,16,20,24" Title="{local:Text 'Choose a mod'}" InitialFocus="{Binding #SelectButton}">
+    <local:ModalPanel Width="560" MaxHeight="640" Padding="20,16,20,24" Title="{local:Text 'Choose a mod'}" InitialFocus="{Binding #SelectButton}">
 
       <local:ModalPanel.Footer>
         <Grid Classes="pill-group" ColumnDefinitions="*,Auto,Auto,*">
