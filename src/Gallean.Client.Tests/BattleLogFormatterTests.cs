@@ -110,6 +110,69 @@ public sealed class BattleLogFormatterTests
     }
 
     [Test]
+    public void FormatModifierEventsTest()
+    {
+        UnitDefinition warriorDefinition = TestHelpers.SimpleUnitDefinition("warrior", maxHitpoints: 20, initiative: 50, damage: 5) with
+        {
+            NameTextId = new GlobalTextId("Warrior")
+        };
+
+        UnitModifierDefinition potion = TestHelpers.SimpleModifier("potion") with
+        {
+            DescriptionTextId = new GlobalTextId("x000tg6000"),
+            Effects = TestHelpers.SimpleModifierEffects() with { Damage = new UnitStatModifier(0, 30, 0) }
+        };
+        UnitModifierDefinition fullHealthArmor = TestHelpers.SimpleModifier("full-health-armor") with
+        {
+            DescriptionTextId = new GlobalTextId("+20 armor at full HP"),
+            ConditionalEffects =
+            [
+                new UnitModifierConditionalEffects(
+                    [new UnitModifierCondition.HitpointsPercent(UnitModifierCondition.ComparisonType.GreaterOrEqual, 100)],
+                    TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(20, 0, 0) },
+                    IsSecondaryAttack: false,
+                    IsWoundScaled: false)
+            ]
+        };
+
+        BattleUnit warrior = TestHelpers.SimpleBattleUnit(new BattleUnitId(1), null, warriorDefinition.Id, BattleSide.Attacker, hitpoints: warriorDefinition.MaxHitpoints);
+
+        IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()
+            .AddUnit(warriorDefinition)
+            .AddUnitModifier(potion)
+            .AddUnitModifier(fullHealthArmor)
+            .Build();
+
+        BattleState state = new BattleStateBuilder(definitions)
+            .Add(warrior)
+            .Build(BattleModifiers.None, TestHelpers.SimpleBattleInfo());
+
+        BattleLogFormatter formatter = new(definitions, TestGameTextProvider.Instance);
+
+        Assert.That(formatter.Format(
+                new BattleUnitModifierAppliedEvent(warrior.Id, UnitModifier.FromPotion(potion.Id, 1)),
+                state),
+            Is.EqualTo(new BattleLogEventEntry(new TextSpans(
+            [
+                new TextSpan("Warrior", TextStyle.Highlight),
+                new TextSpan(" received ", TextStyle.None),
+                new TextSpan("+30% damage", TextStyle.Italic),
+                new TextSpan(".", TextStyle.None)
+            ]))));
+
+        Assert.That(formatter.Format(
+                new BattleUnitWardGrantedEvent(warrior.Id, new BattleUnitWardModifier(warrior.Id, fullHealthArmor.Id, null)),
+                state),
+            Is.EqualTo(new BattleLogEventEntry(new TextSpans(
+            [
+                new TextSpan("Warrior", TextStyle.Highlight),
+                new TextSpan(" received ", TextStyle.None),
+                new TextSpan("+20 armor at full HP", TextStyle.Italic),
+                new TextSpan(".", TextStyle.None)
+            ]))));
+    }
+
+    [Test]
     public void FormatSummonedUnitEventsTest()
     {
         UnitDefinition warriorDefinition = TestHelpers.SimpleUnitDefinition("warrior", maxHitpoints: 20, initiative: 50, damage: 5) with

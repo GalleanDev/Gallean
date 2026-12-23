@@ -6,6 +6,21 @@ internal static class UnitModifierFormatter
 {
     private static readonly GlobalTextId MissingDescriptionTextId = new("x000tg6000");
 
+    public static string Format(UnitModifierDefinition modifier, IGameDefinitionProvider definitions, IGameTextProvider texts)
+    {
+        UnitModifierDefinition unconditional = new UnitModifierBuilder().AddUnconditional(modifier).Build();
+        string effects = string.Join(", ", FormatEffects(unconditional, definitions, texts));
+
+        if (effects.Length > 0)
+        {
+            return effects;
+        }
+        else
+        {
+            return FormatDescription(modifier, texts) ?? Tr("Special effect");
+        }
+    }
+
     public static string? FormatDescription(UnitModifierDefinition modifier, IGameTextProvider texts)
     {
         if (modifier.DescriptionTextId != MissingDescriptionTextId)

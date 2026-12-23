@@ -61,24 +61,10 @@ internal sealed record UnitModifierViewModel(string Effects, TextSpans? Duration
         UnitModifierDefinition unconditional = new UnitModifierBuilder().AddUnconditional(definition).Build();
 
         return new UnitModifierViewModel(
-            FormatEffects(unconditional, definitions, texts),
+            UnitModifierFormatter.Format(definition, definitions, texts),
             duration,
             category,
             ResolveType(unconditional));
-    }
-
-    private static string FormatEffects(UnitModifierDefinition definition, IGameDefinitionProvider definitions, IGameTextProvider texts)
-    {
-        string effects = string.Join(", ", UnitModifierFormatter.FormatEffects(definition, definitions, texts));
-
-        if (effects.Length > 0)
-        {
-            return effects;
-        }
-        else
-        {
-            return UnitModifierFormatter.FormatDescription(definition, texts) ?? Tr("Special effect");
-        }
     }
 
     private static UnitModifierCategory ResolveCategory(UnitModifier modifier)

@@ -311,7 +311,7 @@ internal sealed class BattleLogFormatter(IGameDefinitionProvider definitions, IG
     {
         UnitModifierDefinition modifier = definitions.GetUnitModifier(id);
 
-        return Text(modifier.DescriptionTextId);
+        return UnitModifierFormatter.Format(modifier, definitions, texts);
     }
 
     private string Text(GlobalTextId id)
