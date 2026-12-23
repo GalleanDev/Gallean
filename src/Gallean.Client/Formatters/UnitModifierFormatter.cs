@@ -77,6 +77,11 @@ internal static class UnitModifierFormatter
             yield return Tr("{0} experience to the next level", value);
         }
 
+        if (modifier.Effects.ExperienceGainedPercent != 0)
+        {
+            yield return Tr("{0}% to experience gained", $"{modifier.Effects.ExperienceGainedPercent:+0;-0}");
+        }
+
         if (modifier.Effects.RegenerationPercent != 0)
         {
             yield return Tr("{0} regeneration", $"{modifier.Effects.RegenerationPercent:+0;-0}%");

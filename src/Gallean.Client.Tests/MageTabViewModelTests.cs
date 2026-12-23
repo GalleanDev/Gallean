@@ -260,6 +260,7 @@ public sealed class MageTabViewModelTests
                 Initiative: default,
                 ExperienceKilled: default,
                 ExperienceNextLevel: default,
+                ExperienceGainedPercent: 0,
                 Damage: default,
                 Accuracy: default,
                 Heal: default,

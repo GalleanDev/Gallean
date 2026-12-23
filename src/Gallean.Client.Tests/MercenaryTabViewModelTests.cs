@@ -453,6 +453,7 @@ public sealed class MercenaryTabViewModelTests
                 Initiative: default,
                 ExperienceKilled: default,
                 ExperienceNextLevel: default,
+                ExperienceGainedPercent: 0,
                 Damage: default,
                 Accuracy: default,
                 Heal: default,

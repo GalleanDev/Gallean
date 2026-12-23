@@ -285,7 +285,7 @@ internal static class UnitModifierIconResolver
         {
             return IconMoniker.ModifierInitiative;
         }
-        else if (HasValue(effects.ExperienceKilled) || HasValue(effects.ExperienceNextLevel))
+        else if (HasValue(effects.ExperienceKilled) || HasValue(effects.ExperienceNextLevel) || effects.ExperienceGainedPercent != 0)
         {
             return IconMoniker.ModifierExperience;
         }

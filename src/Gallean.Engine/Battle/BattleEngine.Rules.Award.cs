@@ -1,3 +1,5 @@
+using System.Collections.Immutable;
+
 namespace Gallean.Engine;
 
 internal partial class BattleEngine
@@ -38,9 +40,19 @@ internal partial class BattleEngine
             }
         }
 
-        private static int GetExperienceGained(BattleUnit unit, int leaderBonusPercent, int sideBonusPercent)
+        private int GetExperienceGained(BattleUnit unit, int leaderBonusPercent, int sideBonusPercent)
         {
+            UnitDefinition definition = Context.Definitions.GetUnit(unit.DefinitionId);
+            ImmutableArray<UnitModifierEffects> effects = UnitModifierCalculator.GetEffects(
+                unit.Modifiers,
+                definition,
+                unit.Level,
+                unit.Hitpoints,
+                Context.Definitions,
+                Context.Globals);
+
             int experience = unit.ExperienceGained;
+            experience += experience * effects.Sum(modifierEffects => modifierEffects.ExperienceGainedPercent) / 100;
             experience += experience * leaderBonusPercent / 100;
             experience += experience * sideBonusPercent / 100;
 

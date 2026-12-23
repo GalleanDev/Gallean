@@ -327,6 +327,7 @@ internal static class UnitPermanentModifierBuilder
             {
                 MoveAbility = UnitMoveAbility.None,
                 RegenerationPercent = 0,
+                ExperienceGainedPercent = 0,
                 DrainPercent = 0,
                 CriticalHit = null,
                 CriticalHitDamagePercent = 0,

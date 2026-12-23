@@ -670,4 +670,43 @@ public sealed class BattleEngineExperienceTests
             BattleModifiers.None,
             TestHelpers.SimpleBattleInfo())));
     }
+
+    [Test]
+    public void ExperienceGainedPercentTest()
+    {
+        UnitDefinition attackerDefinition = Fighter("attacker", maxHitpoints: 100, initiative: 50, damage: 10, experienceNextLevel: 1000, experienceKilled: 0);
+        UnitDefinition defenderDefinition = Fighter("defender", maxHitpoints: 10, initiative: 40, damage: 1, experienceNextLevel: 10, experienceKilled: 100);
+        UnitModifierDefinition modifier = TestHelpers.SimpleModifier("modifier") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with { ExperienceGainedPercent = -20 }
+        };
+
+        BattleUnit attacker = TestHelpers.SimpleBattleUnit(new BattleUnitId(0), null, attackerDefinition.Id, BattleSide.Attacker, hitpoints: 100) with
+        {
+            Modifiers = [UnitModifier.Permanent(modifier.Id)]
+        };
+        BattleUnit defender = TestHelpers.SimpleBattleUnit(new BattleUnitId(1), null, defenderDefinition.Id, BattleSide.Defender, hitpoints: 10);
+
+        BattleEngine engine = new TestBattleEngineBuilder()
+            .WithDefinition(attackerDefinition)
+            .WithDefinition(defenderDefinition)
+            .WithDefinition(modifier)
+            .WithAttacker(attacker, GridPosition.FrontBottom)
+            .WithDefender(defender, GridPosition.FrontBottom)
+            .Build();
+
+        engine.CheckCommand(new BattleAttackCommand(attacker.Id, new BattleAttackUnitTarget(defender.Id)), [
+            new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(defender.Id), [new UnitAttackDefinitionId("attacker")]),
+            new BattleUnitAttackedEvent(attacker.Id, defender.Id, new UnitAttackDefinitionId("attacker")),
+            new BattleUnitAttackHitEvent(attacker.Id, defender.Id, new UnitAttackDefinitionId("attacker"), 10),
+            new BattleUnitDiedEvent(defender.Id),
+            new BattleUnitExperienceGainedEvent(attacker.Id, 100),
+            new BattleUnitTurnEndingEvent(attacker.Id),
+            new BattleRoundEndedEvent(),
+            new BattleEndedEvent(BattleSide.Attacker),
+            new BattleUnitExperienceGainedEvent(attacker.Id, 80)
+        ]);
+
+        Assert.That(engine.State.GetUnit(attacker.Id), Is.EqualTo(attacker with { ExperienceGained = 80 }));
+    }
 }

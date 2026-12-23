@@ -253,6 +253,7 @@ internal static class UnitModifierCalculator
             Initiative = ScaleStat(effects.Initiative, percent),
             ExperienceKilled = ScaleStat(effects.ExperienceKilled, percent),
             ExperienceNextLevel = ScaleStat(effects.ExperienceNextLevel, percent),
+            ExperienceGainedPercent = ScaleValue(effects.ExperienceGainedPercent, percent),
             Damage = ScaleStat(effects.Damage, percent),
             Accuracy = ScaleStat(effects.Accuracy, percent),
             Heal = ScaleStat(effects.Heal, percent),

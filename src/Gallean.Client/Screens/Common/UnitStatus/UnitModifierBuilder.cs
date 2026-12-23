@@ -33,6 +33,7 @@ internal sealed class UnitModifierBuilder
                     Initiative = Add(effects.Initiative, other.Initiative),
                     ExperienceKilled = Add(effects.ExperienceKilled, other.ExperienceKilled),
                     ExperienceNextLevel = Add(effects.ExperienceNextLevel, other.ExperienceNextLevel),
+                    ExperienceGainedPercent = effects.ExperienceGainedPercent + other.ExperienceGainedPercent,
                     Damage = Add(effects.Damage, other.Damage),
                     Accuracy = Add(effects.Accuracy, other.Accuracy),
                     Heal = Add(effects.Heal, other.Heal),

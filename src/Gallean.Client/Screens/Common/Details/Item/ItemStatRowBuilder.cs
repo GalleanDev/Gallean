@@ -284,6 +284,11 @@ internal static partial class ItemStatRowBuilder
                 Tr("{0}% chance of a random extra target per 1% of hit points lost", $"{modifier.Effects.AttackWoundChancePickPercent:+0;-0}"));
         }
 
+        if (modifier.Effects.ExperienceGainedPercent != 0)
+        {
+            yield return CreateRow(IconMoniker.Experience, Tr("{0}% to experience gained", $"{modifier.Effects.ExperienceGainedPercent:+0;-0}"));
+        }
+
         if (modifier.Effects.SummonLevelBonus != 0)
         {
             yield return CreateRow(IconMoniker.Experience, Tr("{0} to summon level", $"{modifier.Effects.SummonLevelBonus:+0;-0}"));

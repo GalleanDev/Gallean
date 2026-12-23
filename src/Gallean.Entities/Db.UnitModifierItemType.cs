@@ -60,6 +60,7 @@ public static partial class Db
         AttackClass = 54,
         ModifierPick = 55,
         AttackDamageRatioBonus = 56,
-        AttackDamageRatioRepeat = 57
+        AttackDamageRatioRepeat = 57,
+        ExperienceGained = 58
     }
 }
