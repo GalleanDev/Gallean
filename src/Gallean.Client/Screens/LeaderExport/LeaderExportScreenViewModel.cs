@@ -188,31 +188,37 @@ internal sealed partial class LeaderExportScreenViewModel : AbstractGameScreenVi
 
     private IReadOnlyList<LeaderExportItemViewModel> BuildItems()
     {
-        ImmutableArray<WorldItem> exportableItems = ScenarioExporter.GetExportableItems(WorldState, ViewPlayerId);
-        LeaderEquipment equipment = GetSelectedLeaderEquipment();
-        ImmutableArray<WorldItem> equippedItems = [.. exportableItems.Where(item => equipment.Items.ContainsValue(item))];
-        ImmutableArray<WorldItem> otherItems = [.. exportableItems.Where(item => !equipment.Items.ContainsValue(item))];
+        List<WorldItem> remainingItems = [.. ScenarioExporter.GetExportableItems(WorldState, ViewPlayerId)];
+        List<LeaderExportItemViewModel> result = [];
 
-        return
-        [
-            .. BuildItemRows(equippedItems, isEquipped: true),
-            .. BuildItemRows(otherItems, isEquipped: false)
-        ];
+        IEnumerable<WorldStack> stacks = WorldState.Stacks.Values
+            .Where(stack => stack.OwnerId == ViewPlayerId)
+            .OrderByDescending(stack => stack.Id == SelectedLeader?.StackId)
+            .ThenByDescending(stack => stack.BattlesWon);
+
+        foreach (WorldStack stack in stacks)
+        {
+            ImmutableArray<WorldItem> equippedItems = [.. remainingItems.Where(item => stack.Equipment.Items.ContainsValue(item))];
+
+            remainingItems.RemoveAll(equippedItems.Contains);
+            result.AddRange(BuildItemRows(equippedItems, BuildWearer(stack)));
+        }
+
+        result.AddRange(BuildItemRows([.. remainingItems], wearer: null));
+
+        return result;
     }
 
-    private LeaderEquipment GetSelectedLeaderEquipment()
+    private LeaderExportWearerViewModel BuildWearer(WorldStack stack)
     {
-        if (SelectedLeader is not null)
-        {
-            return WorldState.Stacks[SelectedLeader.StackId].Equipment;
-        }
-        else
-        {
-            return LeaderEquipment.Empty;
-        }
+        (WorldUnit leader, _, _) = stack.GetLeader(GameModel.Definitions);
+
+        return new LeaderExportWearerViewModel(
+            new AssetSpriteKey.UnitPortrait(leader.DefinitionId) { ModId = GameModel.ModId },
+            UnitNameResolver.Resolve(leader, GameModel.Definitions, GameModel.Texts));
     }
 
-    private IReadOnlyList<LeaderExportItemViewModel> BuildItemRows(ImmutableArray<WorldItem> items, bool isEquipped)
+    private IReadOnlyList<LeaderExportItemViewModel> BuildItemRows(ImmutableArray<WorldItem> items, LeaderExportWearerViewModel? wearer)
     {
         WorldResourceSet resources = WorldState.Players[ViewPlayerId].Resources;
         ImmutableArray<ItemGroup> groups = ItemGroup.Build(items);
@@ -246,7 +252,7 @@ internal sealed partial class LeaderExportScreenViewModel : AbstractGameScreenVi
                 ItemFormatter.FormatName(GameModel.Definitions, GameModel.Texts, group.DefinitionId, group.Charges),
                 new OfferPriceViewModel(definition.Value),
                 selected,
-                isEquipped,
+                wearer,
                 canAdd: selected < group.Items.Length && !limitReached,
                 details));
         }

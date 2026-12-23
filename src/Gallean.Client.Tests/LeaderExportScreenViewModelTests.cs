@@ -25,10 +25,15 @@ public sealed class LeaderExportScreenViewModelTests
 
         foreach (LeaderExportItemViewModel item in items)
         {
-            rows.Add($"{item.Items[0].DefinitionId} {item.Name} | {item.CountText.Text} | {FormatPrice(item.Price)} | selected={item.Selected} add={item.AddCommand.CanExecute(null)} remove={item.RemoveCommand.CanExecute(null)}");
+            rows.Add($"{item.Items[0].DefinitionId} {item.Name} | {item.CountText.Text} | {FormatPrice(item.Price)} | selected={item.Selected} add={item.AddCommand.CanExecute(null)} remove={item.RemoveCommand.CanExecute(null)}{FormatWearer(item.Wearer)}");
         }
 
         return rows;
+    }
+
+    private static string FormatWearer(LeaderExportWearerViewModel? wearer)
+    {
+        return wearer is not null ? $" | equipped by {wearer.Name} {wearer.PortraitKey.DefinitionId}" : "";
     }
 
     private static string FormatPrice(OfferPriceViewModel price)
@@ -171,7 +176,7 @@ public sealed class LeaderExportScreenViewModelTests
             Id = new WorldStackId("S107KC9999"),
             Position = new WorldPosition(stack.Position.X + 1, stack.Position.Y),
             Units = new UnitGrid<WorldUnit>.Builder()
-                .Place(leader with { Id = new WorldUnitId("S107UN9999") }, GridPosition.FrontCenter, false)
+                .Place(leader with { Id = new WorldUnitId("S107UN9999"), DefinitionId = new UnitDefinitionId("G000UU0020"), Name = new LiteralUnitName("Roland") }, GridPosition.FrontCenter, false)
                 .Build(),
             Equipment = LeaderEquipment.Empty.With(LeaderEquipmentSlot.Banner, secondBanner),
             Inventory = new WorldInventory([]),
@@ -189,21 +194,24 @@ public sealed class LeaderExportScreenViewModelTests
         LeaderExportScreenViewModel screen = new(gameModel, gameViewModel);
 
         Assert.That(screen.Leaders.Select(row => row.StackId), Is.EqualTo([first.Id, second.Id]));
-        Assert.That(screen.Items[0].IsEquipped, Is.True);
-        Assert.That(screen.Items[0].Items, Is.EqualTo([firstBanner]));
-        Assert.That(screen.Items.Skip(1).Any(row => row.IsEquipped), Is.False);
-        Assert.That(screen.Items.Skip(1).SelectMany(row => row.Items), Is.SupersetOf([secondBanner, spareBanner]));
+        Assert.That(FormatItems(screen.Items), Is.EqualTo([
+            "G000IG1001 Banner of Protection | Available: 1 | 1000 gold | selected=0 add=True remove=False | equipped by Hatton G000UU0019",
+            "G000IG1001 Banner of Protection | Available: 1 | 1000 gold | selected=0 add=True remove=False | equipped by Roland G000UU0020",
+            "G000IG1001 Banner of Protection | Available: 1 | 1000 gold | selected=0 add=True remove=False",
+            "G000IG0001 Life Potion | Available: 1 | 400 gold | selected=0 add=True remove=False",
+            "G000IG0006 Potion of Restoration | Available: 3 | 300 gold | selected=0 add=True remove=False"
+        ]));
 
         screen.Items[0].AddCommand.Execute(null);
-
-        Assert.That(screen.Items[0].Selected, Is.EqualTo(1));
-
         screen.SelectedLeader = screen.Leaders[1];
 
-        Assert.That(screen.Items[0].IsEquipped, Is.True);
-        Assert.That(screen.Items[0].Items, Is.EqualTo([secondBanner]));
-        Assert.That(screen.Items[0].Selected, Is.EqualTo(0));
-        Assert.That(screen.Items.Skip(1).Any(row => row.IsEquipped), Is.False);
+        Assert.That(FormatItems(screen.Items), Is.EqualTo([
+            "G000IG1001 Banner of Protection | Available: 1 | 1000 gold | selected=0 add=True remove=False | equipped by Roland G000UU0020",
+            "G000IG1001 Banner of Protection | Available: 1 | 1000 gold | selected=1 add=False remove=True | equipped by Hatton G000UU0019",
+            "G000IG1001 Banner of Protection | Available: 1 | 1000 gold | selected=0 add=True remove=False",
+            "G000IG0001 Life Potion | Available: 1 | 400 gold | selected=0 add=True remove=False",
+            "G000IG0006 Potion of Restoration | Available: 3 | 300 gold | selected=0 add=True remove=False"
+        ]));
         Assert.That(screen.ItemsTitle, Is.EqualTo("Items (1 / 5)"));
     }
 

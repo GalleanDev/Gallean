@@ -86,7 +86,13 @@
                     <Grid ColumnDefinitions="64,*,Auto">
                       <Panel Grid.Column="0">
                         <local:SpriteVisual SpriteKey="{Binding IconKey}" Width="64" Height="64" Stretch="Uniform" />
-                        <local:IconBadge Icon="AbilityWeaponArmorUse" HorizontalAlignment="Right" VerticalAlignment="Top" IsVisible="{Binding IsEquipped}" />
+                        <local:UnitIcon SpriteKey="{Binding Wearer.PortraitKey}"
+                                        Width="28"
+                                        Height="28"
+                                        HorizontalAlignment="Right"
+                                        VerticalAlignment="Bottom"
+                                        ToolTip.Tip="{Binding Wearer.Name}"
+                                        IsVisible="{Binding Wearer, Converter={x:Static ObjectConverters.IsNotNull}}" />
                       </Panel>
                       <StackPanel Grid.Column="1" Margin="12,0,12,0" VerticalAlignment="Center" Spacing="2">
                         <local:OutlinedTextBlock Text="{Binding Name}" Classes="object-name row" TextWrapping="Wrap" />

@@ -11,7 +11,7 @@ internal sealed class LeaderExportItemViewModel : IDetailsSource
         string name,
         OfferPriceViewModel price,
         int selected,
-        bool isEquipped,
+        LeaderExportWearerViewModel? wearer,
         bool canAdd,
         ItemDetailsViewModel details)
     {
@@ -21,7 +21,7 @@ internal sealed class LeaderExportItemViewModel : IDetailsSource
         CountText = TrSpans("Available: {0:*}", items.Count);
         Price = price;
         Selected = selected;
-        IsEquipped = isEquipped;
+        Wearer = wearer;
         Details = details;
         AddCommand = new RelayCommand(() => owner.AddItem(this), () => canAdd);
         RemoveCommand = new RelayCommand(() => owner.RemoveItem(this), () => IsSelected);
@@ -33,7 +33,7 @@ internal sealed class LeaderExportItemViewModel : IDetailsSource
     public TextSpans CountText { get; }
     public OfferPriceViewModel Price { get; }
     public int Selected { get; }
-    public bool IsEquipped { get; }
+    public LeaderExportWearerViewModel? Wearer { get; }
     public ItemDetailsViewModel Details { get; }
 
     public bool IsSelected => Selected > 0;

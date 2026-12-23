@@ -5336,14 +5336,29 @@ public sealed class VisualTests
         WorldState state = scenario.World.State;
         WorldStack stack = state.Stacks[new WorldStackId("S107KC0000")];
 
+        (WorldUnit leader, _, _) = stack.GetLeader(scenario.Definitions);
+
         WorldStack equipped = stack with
         {
             Equipment = LeaderEquipment.Empty.With(
                 LeaderEquipmentSlot.Banner,
-                new WorldItem(new WorldItemId("S107IM9001"), new ItemDefinitionId("G000IG1001"), Charges: null))
+                new WorldItem(new WorldItemId("S107IM9001"), new ItemDefinitionId("G000IG1001"), Charges: null)),
+            BattlesWon = 1
+        };
+        WorldStack other = stack with
+        {
+            Id = new WorldStackId("S107KC9999"),
+            Position = new WorldPosition(stack.Position.X + 1, stack.Position.Y),
+            Units = new UnitGrid<WorldUnit>.Builder()
+                .Place(leader with { Id = new WorldUnitId("S107UN9999"), DefinitionId = new UnitDefinitionId("G000UU0020") }, GridPosition.FrontCenter, false)
+                .Build(),
+            Equipment = LeaderEquipment.Empty.With(
+                LeaderEquipmentSlot.Banner,
+                new WorldItem(new WorldItemId("S107IM9002"), new ItemDefinitionId("G000IG1001"), Charges: null)),
+            Inventory = new WorldInventory([])
         };
 
-        GameModel gameModel = LoadScenario(state with { Stacks = state.Stacks.SetItem(stack.Id, equipped) });
+        GameModel gameModel = LoadScenario(state with { Stacks = state.Stacks.SetItem(equipped.Id, equipped).SetItem(other.Id, other) });
 
         (GameViewModel gameViewModel, GameView window) = Initialize(sb, BaseWidth, BaseHeight);
 
@@ -5355,8 +5370,8 @@ public sealed class VisualTests
         await WaitForWorldAsync(window);
 
         LeaderExportScreenViewModel screen = new(gameModel, gameViewModel);
-        screen.Items[2].AddCommand.Execute(null);
-        screen.Items[2].AddCommand.Execute(null);
+        screen.Items[3].AddCommand.Execute(null);
+        screen.Items[3].AddCommand.Execute(null);
         gameViewModel.OpenScreen(screen);
 
         await CaptureAsync(window);
