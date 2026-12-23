@@ -1,0 +1,943 @@
+{
+  "formatVersion": 1,
+  "rows": [
+    {
+      "RACE_TYPE": 0,
+      "LAYER": 0,
+      "BUILD_ID": null,
+      "IMAGE": "BG_UNDEAD",
+      "ANIMATED": false
+    },
+    {
+      "RACE_TYPE": 0,
+      "LAYER": 1,
+      "BUILD_ID": null,
+      "IMAGE": "EMP_MAIN",
+      "ANIMATED": false
+    },
+    {
+      "RACE_TYPE": 0,
+      "LAYER": 2,
+      "BUILD_ID": null,
+      "IMAGE": "EMP_ANIME",
+      "ANIMATED": true
+    },
+    {
+      "RACE_TYPE": 0,
+      "LAYER": 10,
+      "BUILD_ID": "G000BB0012",
+      "IMAGE": "EMP_LIBRARY",
+      "ANIMATED": false
+    },
+    {
+      "RACE_TYPE": 0,
+      "LAYER": 11,
+      "BUILD_ID": "G000BB0015",
+      "IMAGE": "EMP_ELEMENTAL",
+      "ANIMATED": false
+    },
+    {
+      "RACE_TYPE": 0,
+      "LAYER": 14,
+      "BUILD_ID": "G000BB0022",
+      "IMAGE": "EMP_RUINE",
+      "ANIMATED": false
+    },
+    {
+      "RACE_TYPE": 0,
+      "LAYER": 15,
+      "BUILD_ID": "G000BB0014",
+      "IMAGE": "EMP_ARCANE",
+      "ANIMATED": false
+    },
+    {
+      "RACE_TYPE": 0,
+      "LAYER": 20,
+      "BUILD_ID": "G000BB0016",
+      "IMAGE": "EMP_MONASTERY",
+      "ANIMATED": false
+    },
+    {
+      "RACE_TYPE": 0,
+      "LAYER": 21,
+      "BUILD_ID": "G000BB0017",
+      "IMAGE": "EMP_SANCTUARY",
+      "ANIMATED": false
+    },
+    {
+      "RACE_TYPE": 0,
+      "LAYER": 22,
+      "BUILD_ID": "G000BB0018",
+      "IMAGE": "EMP_HOUSE",
+      "ANIMATED": false
+    },
+    {
+      "RACE_TYPE": 0,
+      "LAYER": 30,
+      "BUILD_ID": "G000BB0019",
+      "IMAGE": "EMP_CHURCH",
+      "ANIMATED": false
+    },
+    {
+      "RACE_TYPE": 0,
+      "LAYER": 31,
+      "BUILD_ID": "G000BB0020",
+      "IMAGE": "EMP_CATHEDRAL",
+      "ANIMATED": false
+    },
+    {
+      "RACE_TYPE": 0,
+      "LAYER": 32,
+      "BUILD_ID": "G000BB0021",
+      "IMAGE": "EMP_BASILICA",
+      "ANIMATED": false
+    },
+    {
+      "RACE_TYPE": 0,
+      "LAYER": 60,
+      "BUILD_ID": "G000BB0024",
+      "IMAGE": "EMP_MAGSHOP",
+      "ANIMATED": false
+    },
+    {
+      "RACE_TYPE": 0,
+      "LAYER": 70,
+      "BUILD_ID": "G000BB0025",
+      "IMAGE": "EMP_GUILD",
+      "ANIMATED": false
+    },
+    {
+      "RACE_TYPE": 0,
+      "LAYER": 148,
+      "BUILD_ID": "G000BB0005",
+      "IMAGE": "EMP_CHAPEL",
+      "ANIMATED": false
+    },
+    {
+      "RACE_TYPE": 0,
+      "LAYER": 149,
+      "BUILD_ID": "G000BB0004",
+      "IMAGE": "EMP_STATUE",
+      "ANIMATED": false
+    },
+    {
+      "RACE_TYPE": 0,
+      "LAYER": 150,
+      "BUILD_ID": null,
+      "IMAGE": "EMP_PLAN1",
+      "ANIMATED": false
+    },
+    {
+      "RACE_TYPE": 0,
+      "LAYER": 151,
+      "BUILD_ID": "G000BB0009",
+      "IMAGE": "EMP_MAGISTRATE",
+      "ANIMATED": false
+    },
+    {
+      "RACE_TYPE": 0,
+      "LAYER": 152,
+      "BUILD_ID": "G000BB0008",
+      "IMAGE": "EMP_TORTURE",
+      "ANIMATED": false
+    },
+    {
+      "RACE_TYPE": 0,
+      "LAYER": 153,
+      "BUILD_ID": "G000BB0003",
+      "IMAGE": "EMP_SHRINE",
+      "ANIMATED": false
+    },
+    {
+      "RACE_TYPE": 0,
+      "LAYER": 155,
+      "BUILD_ID": "G000BB0006",
+      "IMAGE": "EMP_FOUNTAIN",
+      "ANIMATED": false
+    },
+    {
+      "RACE_TYPE": 0,
+      "LAYER": 159,
+      "BUILD_ID": "G000BB0007",
+      "IMAGE": "EMP_DUNGEON",
+      "ANIMATED": false
+    },
+    {
+      "RACE_TYPE": 0,
+      "LAYER": 160,
+      "BUILD_ID": "G000BB0001",
+      "IMAGE": "EMP_STABLE",
+      "ANIMATED": false
+    },
+    {
+      "RACE_TYPE": 0,
+      "LAYER": 169,
+      "BUILD_ID": "G000BB0011",
+      "IMAGE": "EMP_IMPGUILD",
+      "ANIMATED": false
+    },
+    {
+      "RACE_TYPE": 0,
+      "LAYER": 170,
+      "BUILD_ID": "G000BB0010",
+      "IMAGE": "EMP_RANGE",
+      "ANIMATED": false
+    },
+    {
+      "RACE_TYPE": 0,
+      "LAYER": 300,
+      "BUILD_ID": "G000BB0002",
+      "IMAGE": "EMP_IMP",
+      "ANIMATED": false
+    },
+    {
+      "RACE_TYPE": 0,
+      "LAYER": 400,
+      "BUILD_ID": "G000BB0013",
+      "IMAGE": "EMP_TOWER",
+      "ANIMATED": false
+    },
+    {
+      "RACE_TYPE": 0,
+      "LAYER": 500,
+      "BUILD_ID": null,
+      "IMAGE": "EMP_ANIME2",
+      "ANIMATED": true
+    },
+    {
+      "RACE_TYPE": 0,
+      "LAYER": 800,
+      "BUILD_ID": "G000BB0023",
+      "IMAGE": "EMP_TEMPLE",
+      "ANIMATED": false
+    },
+    {
+      "RACE_TYPE": 1,
+      "LAYER": 0,
+      "BUILD_ID": null,
+      "IMAGE": "BG_UNDEAD",
+      "ANIMATED": false
+    },
+    {
+      "RACE_TYPE": 1,
+      "LAYER": 1,
+      "BUILD_ID": "G000BB0082",
+      "IMAGE": "UN_CATACOMB",
+      "ANIMATED": false
+    },
+    {
+      "RACE_TYPE": 1,
+      "LAYER": 2,
+      "BUILD_ID": "G000BB0081",
+      "IMAGE": "UN_SEPULCHRE",
+      "ANIMATED": false
+    },
+    {
+      "RACE_TYPE": 1,
+      "LAYER": 3,
+      "BUILD_ID": null,
+      "IMAGE": "UN_ANIME",
+      "ANIMATED": true
+    },
+    {
+      "RACE_TYPE": 1,
+      "LAYER": 4,
+      "BUILD_ID": "G000BB0076",
+      "IMAGE": "UN_GRAVEYARD",
+      "ANIMATED": false
+    },
+    {
+      "RACE_TYPE": 1,
+      "LAYER": 6,
+      "BUILD_ID": "G000BB0078",
+      "IMAGE": "UN_CREMATORIUM",
+      "ANIMATED": false
+    },
+    {
+      "RACE_TYPE": 1,
+      "LAYER": 7,
+      "BUILD_ID": "G000BB0080",
+      "IMAGE": "UN_IDOL",
+      "ANIMATED": false
+    },
+    {
+      "RACE_TYPE": 1,
+      "LAYER": 10,
+      "BUILD_ID": "G000BB0077",
+      "IMAGE": "UN_VAULT",
+      "ANIMATED": false
+    },
+    {
+      "RACE_TYPE": 1,
+      "LAYER": 14,
+      "BUILD_ID": "G000BB0089",
+      "IMAGE": "UN_STYX",
+      "ANIMATED": false
+    },
+    {
+      "RACE_TYPE": 1,
+      "LAYER": 15,
+      "BUILD_ID": "G000BB0090",
+      "IMAGE": "UN_MORTIS",
+      "ANIMATED": false
+    },
+    {
+      "RACE_TYPE": 1,
+      "LAYER": 16,
+      "BUILD_ID": "G000BB0088",
+      "IMAGE": "UN_SORCERY",
+      "ANIMATED": false
+    },
+    {
+      "RACE_TYPE": 1,
+      "LAYER": 17,
+      "BUILD_ID": "G000BB0087",
+      "IMAGE": "UN_DARKTOWER",
+      "ANIMATED": false
+    },
+    {
+      "RACE_TYPE": 1,
+      "LAYER": 18,
+      "BUILD_ID": "G000BB0086",
+      "IMAGE": "UN_STRONGHOLD",
+      "ANIMATED": false
+    },
+    {
+      "RACE_TYPE": 1,
+      "LAYER": 19,
+      "BUILD_ID": "G000BB0085",
+      "IMAGE": "UN_CRYPT",
+      "ANIMATED": false
+    },
+    {
+      "RACE_TYPE": 1,
+      "LAYER": 20,
+      "BUILD_ID": "G000BB0083",
+      "IMAGE": "UN_DARKTEMPLE",
+      "ANIMATED": false
+    },
+    {
+      "RACE_TYPE": 1,
+      "LAYER": 21,
+      "BUILD_ID": "G000BB0084",
+      "IMAGE": "UN_OCCULT",
+      "ANIMATED": false
+    },
+    {
+      "RACE_TYPE": 1,
+      "LAYER": 23,
+      "BUILD_ID": "G000BB0091",
+      "IMAGE": "UN_SOULPIT",
+      "ANIMATED": false
+    },
+    {
+      "RACE_TYPE": 1,
+      "LAYER": 29,
+      "BUILD_ID": "G000BB0097",
+      "IMAGE": "UN_TEMPLE",
+      "ANIMATED": false
+    },
+    {
+      "RACE_TYPE": 1,
+      "LAYER": 30,
+      "BUILD_ID": "G000BB0096",
+      "IMAGE": "UN_DEN",
+      "ANIMATED": false
+    },
+    {
+      "RACE_TYPE": 1,
+      "LAYER": 39,
+      "BUILD_ID": "G000BB0094",
+      "IMAGE": "UN_CURSED",
+      "ANIMATED": false
+    },
+    {
+      "RACE_TYPE": 1,
+      "LAYER": 40,
+      "BUILD_ID": "G000BB0092",
+      "IMAGE": "UN_CAVERN",
+      "ANIMATED": false
+    },
+    {
+      "RACE_TYPE": 1,
+      "LAYER": 41,
+      "BUILD_ID": "G000BB0093",
+      "IMAGE": "UN_BONEYARD",
+      "ANIMATED": false
+    },
+    {
+      "RACE_TYPE": 1,
+      "LAYER": 50,
+      "BUILD_ID": "G000BB0075",
+      "IMAGE": "UN_GROUND",
+      "ANIMATED": false
+    },
+    {
+      "RACE_TYPE": 1,
+      "LAYER": 150,
+      "BUILD_ID": "G000BB0099",
+      "IMAGE": "UN_GUILD",
+      "ANIMATED": false
+    },
+    {
+      "RACE_TYPE": 1,
+      "LAYER": 200,
+      "BUILD_ID": "G000BB0098",
+      "IMAGE": "UN_MAGICSHOP",
+      "ANIMATED": false
+    },
+    {
+      "RACE_TYPE": 1,
+      "LAYER": 500,
+      "BUILD_ID": "G000BB0095",
+      "IMAGE": "UN_DRAGON",
+      "ANIMATED": false
+    },
+    {
+      "RACE_TYPE": 1,
+      "LAYER": 600,
+      "BUILD_ID": "G000BB0079",
+      "IMAGE": "UN_MONASTERY",
+      "ANIMATED": false
+    },
+    {
+      "RACE_TYPE": 2,
+      "LAYER": 0,
+      "BUILD_ID": null,
+      "IMAGE": "BG_HERETIC",
+      "ANIMATED": false
+    },
+    {
+      "RACE_TYPE": 2,
+      "LAYER": 1,
+      "BUILD_ID": null,
+      "IMAGE": "HE_ANIME",
+      "ANIMATED": true
+    },
+    {
+      "RACE_TYPE": 2,
+      "LAYER": 5,
+      "BUILD_ID": "G000BB0052",
+      "IMAGE": "HE_IDOL",
+      "ANIMATED": false
+    },
+    {
+      "RACE_TYPE": 2,
+      "LAYER": 8,
+      "BUILD_ID": "G000BB0051",
+      "IMAGE": "HE_UNHOLY",
+      "ANIMATED": false
+    },
+    {
+      "RACE_TYPE": 2,
+      "LAYER": 10,
+      "BUILD_ID": "G000BB0050",
+      "IMAGE": "HE_PORTAL",
+      "ANIMATED": false
+    },
+    {
+      "RACE_TYPE": 2,
+      "LAYER": 30,
+      "BUILD_ID": "G000BB0055",
+      "IMAGE": "HE_RITUAL",
+      "ANIMATED": false
+    },
+    {
+      "RACE_TYPE": 2,
+      "LAYER": 31,
+      "BUILD_ID": "G000BB0056",
+      "IMAGE": "HE_SANCTUARY",
+      "ANIMATED": false
+    },
+    {
+      "RACE_TYPE": 2,
+      "LAYER": 32,
+      "BUILD_ID": "G000BB0057",
+      "IMAGE": "HE_ALTAR",
+      "ANIMATED": false
+    },
+    {
+      "RACE_TYPE": 2,
+      "LAYER": 33,
+      "BUILD_ID": "G000BB0058",
+      "IMAGE": "HE_SHRINE",
+      "ANIMATED": false
+    },
+    {
+      "RACE_TYPE": 2,
+      "LAYER": 34,
+      "BUILD_ID": "G000BB0059",
+      "IMAGE": "HE_SOULKEEP",
+      "ANIMATED": false
+    },
+    {
+      "RACE_TYPE": 2,
+      "LAYER": 35,
+      "BUILD_ID": "G000BB0060",
+      "IMAGE": "HE_DECEIT",
+      "ANIMATED": false
+    },
+    {
+      "RACE_TYPE": 2,
+      "LAYER": 40,
+      "BUILD_ID": "G000BB0061",
+      "IMAGE": "HE_WOODS",
+      "ANIMATED": false
+    },
+    {
+      "RACE_TYPE": 2,
+      "LAYER": 41,
+      "BUILD_ID": "G000BB0062",
+      "IMAGE": "HE_HUT",
+      "ANIMATED": false
+    },
+    {
+      "RACE_TYPE": 2,
+      "LAYER": 42,
+      "BUILD_ID": "G000BB0063",
+      "IMAGE": "HE_HIGHTTEMPLE",
+      "ANIMATED": false
+    },
+    {
+      "RACE_TYPE": 2,
+      "LAYER": 50,
+      "BUILD_ID": "G000BB0064",
+      "IMAGE": "HE_PIT",
+      "ANIMATED": false
+    },
+    {
+      "RACE_TYPE": 2,
+      "LAYER": 51,
+      "BUILD_ID": "G000BB0065",
+      "IMAGE": "HE_TORMENT",
+      "ANIMATED": false
+    },
+    {
+      "RACE_TYPE": 2,
+      "LAYER": 52,
+      "BUILD_ID": "G000BB0066",
+      "IMAGE": "HE_POOL",
+      "ANIMATED": false
+    },
+    {
+      "RACE_TYPE": 2,
+      "LAYER": 53,
+      "BUILD_ID": "G000BB0067",
+      "IMAGE": "HE_ABYSS",
+      "ANIMATED": false
+    },
+    {
+      "RACE_TYPE": 2,
+      "LAYER": 54,
+      "BUILD_ID": "G000BB0068",
+      "IMAGE": "HE_HELLGATE",
+      "ANIMATED": false
+    },
+    {
+      "RACE_TYPE": 2,
+      "LAYER": 55,
+      "BUILD_ID": "G000BB0069",
+      "IMAGE": "HE_RIFT",
+      "ANIMATED": false
+    },
+    {
+      "RACE_TYPE": 2,
+      "LAYER": 56,
+      "BUILD_ID": "G000BB0070",
+      "IMAGE": "HE_MANSION",
+      "ANIMATED": false
+    },
+    {
+      "RACE_TYPE": 2,
+      "LAYER": 60,
+      "BUILD_ID": "G000BB0072",
+      "IMAGE": "HE_TEMPLE",
+      "ANIMATED": false
+    },
+    {
+      "RACE_TYPE": 2,
+      "LAYER": 70,
+      "BUILD_ID": "G000BB0073",
+      "IMAGE": "HE_MAGICSHOP",
+      "ANIMATED": false
+    },
+    {
+      "RACE_TYPE": 2,
+      "LAYER": 95,
+      "BUILD_ID": "G000BB0054",
+      "IMAGE": "HE_ONYX",
+      "ANIMATED": false
+    },
+    {
+      "RACE_TYPE": 2,
+      "LAYER": 100,
+      "BUILD_ID": "G000BB0053",
+      "IMAGE": "HE_SPIRE",
+      "ANIMATED": false
+    },
+    {
+      "RACE_TYPE": 2,
+      "LAYER": 200,
+      "BUILD_ID": "G000BB0074",
+      "IMAGE": "HE_GUILD",
+      "ANIMATED": false
+    },
+    {
+      "RACE_TYPE": 2,
+      "LAYER": 400,
+      "BUILD_ID": "G000BB0071",
+      "IMAGE": "HE_LABYRINTH",
+      "ANIMATED": false
+    },
+    {
+      "RACE_TYPE": 3,
+      "LAYER": 1,
+      "BUILD_ID": null,
+      "IMAGE": "BG_DWARF",
+      "ANIMATED": false
+    },
+    {
+      "RACE_TYPE": 3,
+      "LAYER": 2,
+      "BUILD_ID": "G000BB0044",
+      "IMAGE": "DW_ICE",
+      "ANIMATED": false
+    },
+    {
+      "RACE_TYPE": 3,
+      "LAYER": 3,
+      "BUILD_ID": "G000BB0048",
+      "IMAGE": "DW_MAGICSHOP",
+      "ANIMATED": false
+    },
+    {
+      "RACE_TYPE": 3,
+      "LAYER": 5,
+      "BUILD_ID": "G000BB0047",
+      "IMAGE": "DW_TEMPLE",
+      "ANIMATED": false
+    },
+    {
+      "RACE_TYPE": 3,
+      "LAYER": 9,
+      "BUILD_ID": "G000BB0041",
+      "IMAGE": "DW_PEAK",
+      "ANIMATED": false
+    },
+    {
+      "RACE_TYPE": 3,
+      "LAYER": 10,
+      "BUILD_ID": "G000BB0042",
+      "IMAGE": "DW_CLOUD",
+      "ANIMATED": false
+    },
+    {
+      "RACE_TYPE": 3,
+      "LAYER": 11,
+      "BUILD_ID": "G000BB0043",
+      "IMAGE": "DW_BIFROST",
+      "ANIMATED": false
+    },
+    {
+      "RACE_TYPE": 3,
+      "LAYER": 20,
+      "BUILD_ID": "G000BB0032",
+      "IMAGE": "DW_DEN",
+      "ANIMATED": false
+    },
+    {
+      "RACE_TYPE": 3,
+      "LAYER": 28,
+      "BUILD_ID": "G000BB0028",
+      "IMAGE": "DW_SHRINE",
+      "ANIMATED": false
+    },
+    {
+      "RACE_TYPE": 3,
+      "LAYER": 29,
+      "BUILD_ID": "G000BB0027",
+      "IMAGE": "DW_ARMORY",
+      "ANIMATED": false
+    },
+    {
+      "RACE_TYPE": 3,
+      "LAYER": 31,
+      "BUILD_ID": "G000BB0029",
+      "IMAGE": "DW_KINGHALL",
+      "ANIMATED": false
+    },
+    {
+      "RACE_TYPE": 3,
+      "LAYER": 32,
+      "BUILD_ID": "G000BB0033",
+      "IMAGE": "DW_FENRIR",
+      "ANIMATED": false
+    },
+    {
+      "RACE_TYPE": 3,
+      "LAYER": 35,
+      "BUILD_ID": "G000BB0030",
+      "IMAGE": "DW_RUNEHALL",
+      "ANIMATED": false
+    },
+    {
+      "RACE_TYPE": 3,
+      "LAYER": 39,
+      "BUILD_ID": "G000BB0031",
+      "IMAGE": "DW_OUTPOST",
+      "ANIMATED": false
+    },
+    {
+      "RACE_TYPE": 3,
+      "LAYER": 40,
+      "BUILD_ID": "G000BB0026",
+      "IMAGE": "DW_BREWERY",
+      "ANIMATED": false
+    },
+    {
+      "RACE_TYPE": 3,
+      "LAYER": 52,
+      "BUILD_ID": null,
+      "IMAGE": "DW_ANIME",
+      "ANIMATED": true
+    },
+    {
+      "RACE_TYPE": 3,
+      "LAYER": 60,
+      "BUILD_ID": "G000BB0049",
+      "IMAGE": "DW_GUILD",
+      "ANIMATED": false
+    },
+    {
+      "RACE_TYPE": 3,
+      "LAYER": 100,
+      "BUILD_ID": "G000BB0046",
+      "IMAGE": "DW_LAIR",
+      "ANIMATED": false
+    },
+    {
+      "RACE_TYPE": 3,
+      "LAYER": 115,
+      "BUILD_ID": "G000BB0040",
+      "IMAGE": "DW_ALCHEMIST",
+      "ANIMATED": false
+    },
+    {
+      "RACE_TYPE": 3,
+      "LAYER": 120,
+      "BUILD_ID": "G000BB0037",
+      "IMAGE": "DW_COTTAGE",
+      "ANIMATED": false
+    },
+    {
+      "RACE_TYPE": 3,
+      "LAYER": 130,
+      "BUILD_ID": "G000BB0039",
+      "IMAGE": "DW_ELDERTREE",
+      "ANIMATED": false
+    },
+    {
+      "RACE_TYPE": 3,
+      "LAYER": 240,
+      "BUILD_ID": "G000BB0035",
+      "IMAGE": "DW_FORGE",
+      "ANIMATED": false
+    },
+    {
+      "RACE_TYPE": 3,
+      "LAYER": 245,
+      "BUILD_ID": "G000BB0036",
+      "IMAGE": "DW_ENGINEER",
+      "ANIMATED": false
+    },
+    {
+      "RACE_TYPE": 3,
+      "LAYER": 250,
+      "BUILD_ID": "G000BB0034",
+      "IMAGE": "DW_SHOOTING",
+      "ANIMATED": false
+    },
+    {
+      "RACE_TYPE": 3,
+      "LAYER": 300,
+      "BUILD_ID": "G000BB0038",
+      "IMAGE": "DW_GARDEN",
+      "ANIMATED": false
+    },
+    {
+      "RACE_TYPE": 3,
+      "LAYER": 500,
+      "BUILD_ID": "G000BB0045",
+      "IMAGE": "DW_ICECAVES",
+      "ANIMATED": false
+    },
+    {
+      "RACE_TYPE": 5,
+      "LAYER": 1,
+      "BUILD_ID": null,
+      "IMAGE": "EL_BG",
+      "ANIMATED": false
+    },
+    {
+      "RACE_TYPE": 5,
+      "LAYER": 76,
+      "BUILD_ID": "G000BB0113",
+      "IMAGE": "EL_THICKET",
+      "ANIMATED": true
+    },
+    {
+      "RACE_TYPE": 5,
+      "LAYER": 77,
+      "BUILD_ID": "G000BB0116",
+      "IMAGE": "EL_AVIARY",
+      "ANIMATED": true
+    },
+    {
+      "RACE_TYPE": 5,
+      "LAYER": 78,
+      "BUILD_ID": "G000BB0117",
+      "IMAGE": "EL_VOLARY",
+      "ANIMATED": true
+    },
+    {
+      "RACE_TYPE": 5,
+      "LAYER": 82,
+      "BUILD_ID": "G000BB0114",
+      "IMAGE": "EL_FIREGRND",
+      "ANIMATED": true
+    },
+    {
+      "RACE_TYPE": 5,
+      "LAYER": 83,
+      "BUILD_ID": "G000BB0105",
+      "IMAGE": "EL_LODGE",
+      "ANIMATED": true
+    },
+    {
+      "RACE_TYPE": 5,
+      "LAYER": 89,
+      "BUILD_ID": "G000BB0120",
+      "IMAGE": "EL_GUILD",
+      "ANIMATED": true
+    },
+    {
+      "RACE_TYPE": 5,
+      "LAYER": 90,
+      "BUILD_ID": "G000BB0119",
+      "IMAGE": "EL_TOWER",
+      "ANIMATED": true
+    },
+    {
+      "RACE_TYPE": 5,
+      "LAYER": 91,
+      "BUILD_ID": "G000BB0118",
+      "IMAGE": "EL_TEMPLE",
+      "ANIMATED": true
+    },
+    {
+      "RACE_TYPE": 5,
+      "LAYER": 92,
+      "BUILD_ID": "G000BB0111",
+      "IMAGE": "EL_HI_COUNCIL",
+      "ANIMATED": true
+    },
+    {
+      "RACE_TYPE": 5,
+      "LAYER": 93,
+      "BUILD_ID": "G000BB0110",
+      "IMAGE": "EL_WINDMILL",
+      "ANIMATED": true
+    },
+    {
+      "RACE_TYPE": 5,
+      "LAYER": 94,
+      "BUILD_ID": "G000BB0112",
+      "IMAGE": "EL_SPRIGGAN",
+      "ANIMATED": true
+    },
+    {
+      "RACE_TYPE": 5,
+      "LAYER": 95,
+      "BUILD_ID": "G000BB0109",
+      "IMAGE": "EL_CUPOLA",
+      "ANIMATED": true
+    },
+    {
+      "RACE_TYPE": 5,
+      "LAYER": 96,
+      "BUILD_ID": "G000BB0107",
+      "IMAGE": "EL_PYRO",
+      "ANIMATED": true
+    },
+    {
+      "RACE_TYPE": 5,
+      "LAYER": 98,
+      "BUILD_ID": "G000BB0108",
+      "IMAGE": "EL_WATERFALL",
+      "ANIMATED": true
+    },
+    {
+      "RACE_TYPE": 5,
+      "LAYER": 99,
+      "BUILD_ID": "G000BB0100",
+      "IMAGE": "EL_CENTORHOLE",
+      "ANIMATED": true
+    },
+    {
+      "RACE_TYPE": 5,
+      "LAYER": 100,
+      "BUILD_ID": "G000BB0103",
+      "IMAGE": "EL_SKINNER",
+      "ANIMATED": true
+    },
+    {
+      "RACE_TYPE": 5,
+      "LAYER": 101,
+      "BUILD_ID": "G000BB0101",
+      "IMAGE": "EL_TRIBEGROUND",
+      "ANIMATED": true
+    },
+    {
+      "RACE_TYPE": 5,
+      "LAYER": 102,
+      "BUILD_ID": "G000BB0106",
+      "IMAGE": "EL_LOOKOUT",
+      "ANIMATED": true
+    },
+    {
+      "RACE_TYPE": 5,
+      "LAYER": 103,
+      "BUILD_ID": "G000BB0122",
+      "IMAGE": "EL_HARBOUR",
+      "ANIMATED": true
+    },
+    {
+      "RACE_TYPE": 5,
+      "LAYER": 104,
+      "BUILD_ID": "G000BB0121",
+      "IMAGE": "EL_HIDEOUT",
+      "ANIMATED": true
+    },
+    {
+      "RACE_TYPE": 5,
+      "LAYER": 106,
+      "BUILD_ID": "G000BB0104",
+      "IMAGE": "EL_HOVEL",
+      "ANIMATED": true
+    },
+    {
+      "RACE_TYPE": 5,
+      "LAYER": 107,
+      "BUILD_ID": "G000BB0102",
+      "IMAGE": "EL_STABLE",
+      "ANIMATED": true
+    },
+    {
+      "RACE_TYPE": 5,
+      "LAYER": 111,
+      "BUILD_ID": "G000BB0115",
+      "IMAGE": "EL_GALLEAN",
+      "ANIMATED": true
+    }
+  ]
+}

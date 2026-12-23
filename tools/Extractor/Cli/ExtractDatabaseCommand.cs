@@ -113,6 +113,8 @@ internal class ExtractDatabaseCommand : Command
             }
         }
 
+        WriteCapitalLayers(gamePath, outputPath);
+
         Console.WriteLine($"Database extraction completed -> {outputPath}");
     }
 
@@ -167,6 +169,43 @@ internal class ExtractDatabaseCommand : Command
             {
                 return value;
             }
+        }
+    }
+
+    private static void WriteCapitalLayers(string gamePath, string outputPath)
+    {
+        GameFiles gameFiles = new(gamePath);
+        string scenesPath = Path.Combine(gameFiles.ImagesRoot, "capital.dat");
+
+        if (File.Exists(scenesPath))
+        {
+            Console.WriteLine($"Processing '{Path.GetRelativePath(gamePath, scenesPath)}'...");
+
+            CapitalSceneExtractor scenes = CapitalSceneExtractor.Load(scenesPath);
+            ImagesExtractor images = ImagesExtractor.Load(Path.Combine(gameFiles.ImagesRoot, "Capital.ff"));
+            List<Dictionary<string, object?>> records = [];
+
+            foreach (KeyValuePair<string, CapitalScene> scene in scenes.GetAllCapitalScenes())
+            {
+                Db.RaceType race = Enum.Parse<Db.RaceType>(scene.Key, ignoreCase: true);
+
+                foreach (CapitalSceneLayer layer in scene.Value.Layers)
+                {
+                    records.Add(new Dictionary<string, object?>
+                    {
+                        ["RACE_TYPE"] = (int)race,
+                        ["LAYER"] = layer.Order,
+                        ["BUILD_ID"] = layer.BuildingId?.ToString(),
+                        ["IMAGE"] = layer.ImageName,
+                        ["ANIMATED"] = images.IsAnimationExists(layer.ImageName)
+                    });
+                }
+            }
+
+            string directory = Path.Combine(outputPath, "Globals");
+            Directory.CreateDirectory(directory);
+
+            WriteRecordsFile(Path.Combine(directory, "GCapital.json"), records);
         }
     }
 

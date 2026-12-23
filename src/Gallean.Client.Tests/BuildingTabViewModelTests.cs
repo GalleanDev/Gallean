@@ -551,6 +551,18 @@ public sealed class BuildingTabViewModelTests
             MaleLeaderNameCount: 0,
             FemaleLeaderNameCount: 0);
 
+        WorldCapitalSceneDefinition capitalScene = new(
+            WorldRace.Human,
+            [
+                new WorldCapitalSceneLayer.Background(0),
+                new WorldCapitalSceneLayer.Background(1),
+                new WorldCapitalSceneLayer.Animation(0),
+                new WorldCapitalSceneLayer.Building(new WorldPlayerBuildingDefinitionId("G000BB0012")),
+                new WorldCapitalSceneLayer.Background(2),
+                new WorldCapitalSceneLayer.Animation(1),
+                new WorldCapitalSceneLayer.Building(new WorldPlayerBuildingDefinitionId("G000BB0023"))
+            ]);
+
         WorldCapital capital = TestHelpers.SimpleCapital(
             new WorldFortificationId("cap"),
             player.Id,
@@ -567,6 +579,7 @@ public sealed class BuildingTabViewModelTests
             .WithDefinition(BuildingDefinition(hallId, "Hall", null, null, 1, cost, []))
             .WithDefinition(leaderDefinition)
             .WithDefinition(soldierDefinition)
+            .WithDefinition(capitalScene)
             .WithRace(raceDefinition)
             .WithCapital(capital)
             .WithSubrace(TestHelpers.NeutralSubrace)

@@ -320,6 +320,13 @@ internal sealed class TestWorldEngineBuilder
         return this;
     }
 
+    public TestWorldEngineBuilder WithDefinition(WorldCapitalSceneDefinition definition)
+    {
+        definitionsBuilder.AddCapitalScene(definition);
+
+        return this;
+    }
+
     public TestWorldEngineBuilder WithDefinition(ScenarioScriptModuleDefinition definition)
     {
         definitionsBuilder.AddScenarioScriptModule(definition);

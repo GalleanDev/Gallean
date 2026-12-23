@@ -1,4 +1,5 @@
 using Gallean.Entities.GameData;
+using Gallean.Tests.Common;
 
 namespace Gallean.Engine.Tests;
 
@@ -5465,6 +5466,47 @@ public sealed class GameDefinitionProviderTests
             new GlobalTextId("X005TA1103"));
 
         Assert.That(provider.GetAttack(new UnitAttackDefinitionId("g000aa9140")).Reach, Is.EqualTo(expected));
+    }
+
+    [Test]
+    public void CapitalSceneTest()
+    {
+        GlobalDatabase commonDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
+
+        Db.CapitalLayer[] layers =
+        [
+            new Db.CapitalLayer(Db.RaceType.Elf, 500, BuildingId: null, "EL_ANIME2", IsAnimated: true),
+            new Db.CapitalLayer(Db.RaceType.Elf, 30, new Db.Id("G000BB0195"), "EL_NEW", IsAnimated: false),
+            new Db.CapitalLayer(Db.RaceType.Dwarf, 1, BuildingId: null, "BG_DWARF", IsAnimated: false),
+            new Db.CapitalLayer(Db.RaceType.Elf, 150, BuildingId: null, "EL_PLAN1", IsAnimated: false),
+            new Db.CapitalLayer(Db.RaceType.Elf, 2, BuildingId: null, "EL_ANIME", IsAnimated: true),
+            new Db.CapitalLayer(Db.RaceType.Elf, 1, BuildingId: null, "EL_BG", IsAnimated: false)
+        ];
+
+        GlobalDatabase globalDb = commonDb with
+        {
+            CapitalLayers = layers,
+            CapitalLayersByRaceType = layers.ToLookup(layer => layer.RaceType)
+        };
+
+        GameDefinitionProvider provider = new(globalDb, modId: null);
+
+        WorldCapitalSceneDefinition elfScene = Assert.NotNull(provider.TryGetCapitalScene(WorldRace.Elf));
+        WorldCapitalSceneDefinition dwarfScene = Assert.NotNull(provider.TryGetCapitalScene(WorldRace.Dwarf));
+
+        Assert.That(elfScene.Layers, Is.EqualTo(new WorldCapitalSceneLayer[]
+        {
+            new WorldCapitalSceneLayer.Background(0),
+            new WorldCapitalSceneLayer.Animation(0),
+            new WorldCapitalSceneLayer.Building(new WorldPlayerBuildingDefinitionId("G000BB0195")),
+            new WorldCapitalSceneLayer.Background(1),
+            new WorldCapitalSceneLayer.Animation(1)
+        }));
+        Assert.That(dwarfScene.Layers, Is.EqualTo(new WorldCapitalSceneLayer[]
+        {
+            new WorldCapitalSceneLayer.Background(0)
+        }));
+        Assert.That(provider.TryGetCapitalScene(WorldRace.Neutral), Is.Null);
     }
 
     [Test]

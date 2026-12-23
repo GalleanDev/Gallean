@@ -10,6 +10,7 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
     private readonly FrozenDictionary<WorldAiAttitudeType, WorldAiAttitudeDefinition> aiAttitudes;
     private readonly FrozenDictionary<UnitAttackDefinitionId, UnitAttackDefinition> attacks;
     private readonly FrozenDictionary<UnitAttackSource, UnitAttackSourceDefinition> attackSources;
+    private readonly FrozenDictionary<WorldRace, WorldCapitalSceneDefinition> capitalScenes;
     private readonly FrozenDictionary<WorldCityDefinitionId, WorldCityDefinition> cities;
     private readonly FrozenDictionary<UnitDefinitionId, UnitDynamicUpgradeDefinition> dynamicUpgrades;
     private readonly FrozenDictionary<ItemDefinitionId, ItemDefinition> items;
@@ -39,6 +40,7 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
         aiAttitudes = LoadAiAttitudes(globalDb).ToFrozenDictionary(a => a.Type);
         attacks = LoadAttacks(globalDb).ToFrozenDictionary(attack => attack.Id);
         attackSources = LoadAttackSources(globalDb).ToFrozenDictionary(source => source.Source);
+        capitalScenes = LoadCapitalScenes(globalDb).ToFrozenDictionary(scene => scene.Race);
         cities = cityDefinitions.ToFrozenDictionary(c => c.Id);
         dynamicUpgrades = LoadDynamicUpgrades(globalDb).ToFrozenDictionary(upgrade => upgrade.UnitDefinitionId);
         items = LoadItems(globalDb).ToFrozenDictionary(item => item.Id);
@@ -274,6 +276,11 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
     public WorldThiefActionDefinition? TryGetThiefAction(WorldThiefActionType type)
     {
         return thiefActions.GetValueOrDefault(type);
+    }
+
+    public WorldCapitalSceneDefinition? TryGetCapitalScene(WorldRace race)
+    {
+        return capitalScenes.GetValueOrDefault(race);
     }
 
     public ScenarioScriptModuleDefinition? TryGetScenarioScriptModule(string name)
@@ -1439,6 +1446,38 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
                 ConvertEquipmentAttackId(globalItem),
                 ConvertItemEffect(globalItem),
                 ConvertOptionalId(globalItem.UnitId, static id => new UnitDefinitionId(id)));
+        }
+    }
+
+    private static IEnumerable<WorldCapitalSceneDefinition> LoadCapitalScenes(GlobalDatabase globalDb)
+    {
+        foreach (IGrouping<Db.RaceType, Db.CapitalLayer> scene in globalDb.CapitalLayersByRaceType)
+        {
+            ImmutableArray<WorldCapitalSceneLayer>.Builder layers = ImmutableArray.CreateBuilder<WorldCapitalSceneLayer>();
+            int animationIndex = 0;
+            int backgroundIndex = 0;
+
+            foreach (Db.CapitalLayer layer in scene.OrderBy(layer => layer.Layer))
+            {
+                if (layer.BuildingId is not null)
+                {
+                    layers.Add(new WorldCapitalSceneLayer.Building(new WorldPlayerBuildingDefinitionId(layer.BuildingId.Value)));
+                }
+                else if (layer.IsAnimated)
+                {
+                    layers.Add(new WorldCapitalSceneLayer.Animation(animationIndex));
+
+                    animationIndex++;
+                }
+                else
+                {
+                    layers.Add(new WorldCapitalSceneLayer.Background(backgroundIndex));
+
+                    backgroundIndex++;
+                }
+            }
+
+            yield return new WorldCapitalSceneDefinition(ConvertRace(scene.Key), layers.ToImmutable());
         }
     }
 

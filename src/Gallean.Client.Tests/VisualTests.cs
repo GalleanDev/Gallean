@@ -5475,6 +5475,41 @@ public sealed class VisualTests
             MaleLeaderNameCount: 0,
             FemaleLeaderNameCount: 0);
 
+        WorldCapitalSceneDefinition capitalScene = new(
+            WorldRace.Human,
+            [
+                new WorldCapitalSceneLayer.Background(0),
+                new WorldCapitalSceneLayer.Background(1),
+                new WorldCapitalSceneLayer.Animation(0),
+                new WorldCapitalSceneLayer.Building(new WorldPlayerBuildingDefinitionId("G000BB0012")),
+                new WorldCapitalSceneLayer.Building(new WorldPlayerBuildingDefinitionId("G000BB0015")),
+                new WorldCapitalSceneLayer.Building(new WorldPlayerBuildingDefinitionId("G000BB0022")),
+                new WorldCapitalSceneLayer.Building(new WorldPlayerBuildingDefinitionId("G000BB0014")),
+                new WorldCapitalSceneLayer.Building(new WorldPlayerBuildingDefinitionId("G000BB0016")),
+                new WorldCapitalSceneLayer.Building(new WorldPlayerBuildingDefinitionId("G000BB0017")),
+                new WorldCapitalSceneLayer.Building(new WorldPlayerBuildingDefinitionId("G000BB0018")),
+                new WorldCapitalSceneLayer.Building(new WorldPlayerBuildingDefinitionId("G000BB0019")),
+                new WorldCapitalSceneLayer.Building(new WorldPlayerBuildingDefinitionId("G000BB0020")),
+                new WorldCapitalSceneLayer.Building(new WorldPlayerBuildingDefinitionId("G000BB0021")),
+                new WorldCapitalSceneLayer.Building(new WorldPlayerBuildingDefinitionId("G000BB0024")),
+                new WorldCapitalSceneLayer.Building(new WorldPlayerBuildingDefinitionId("G000BB0025")),
+                new WorldCapitalSceneLayer.Building(new WorldPlayerBuildingDefinitionId("G000BB0005")),
+                new WorldCapitalSceneLayer.Building(new WorldPlayerBuildingDefinitionId("G000BB0004")),
+                new WorldCapitalSceneLayer.Background(2),
+                new WorldCapitalSceneLayer.Building(new WorldPlayerBuildingDefinitionId("G000BB0009")),
+                new WorldCapitalSceneLayer.Building(new WorldPlayerBuildingDefinitionId("G000BB0008")),
+                new WorldCapitalSceneLayer.Building(new WorldPlayerBuildingDefinitionId("G000BB0003")),
+                new WorldCapitalSceneLayer.Building(new WorldPlayerBuildingDefinitionId("G000BB0006")),
+                new WorldCapitalSceneLayer.Building(new WorldPlayerBuildingDefinitionId("G000BB0007")),
+                new WorldCapitalSceneLayer.Building(new WorldPlayerBuildingDefinitionId("G000BB0001")),
+                new WorldCapitalSceneLayer.Building(new WorldPlayerBuildingDefinitionId("G000BB0011")),
+                new WorldCapitalSceneLayer.Building(new WorldPlayerBuildingDefinitionId("G000BB0010")),
+                new WorldCapitalSceneLayer.Building(new WorldPlayerBuildingDefinitionId("G000BB0002")),
+                new WorldCapitalSceneLayer.Building(new WorldPlayerBuildingDefinitionId("G000BB0013")),
+                new WorldCapitalSceneLayer.Animation(1),
+                new WorldCapitalSceneLayer.Building(new WorldPlayerBuildingDefinitionId("G000BB0023"))
+            ]);
+
         WorldCapital capital = TestHelpers.SimpleCapital(
             new WorldFortificationId("capital"),
             player.Id,
@@ -5485,6 +5520,7 @@ public sealed class VisualTests
             .WithMap(map)
             .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
             .WithPlayer(player)
+            .WithDefinition(capitalScene)
             .WithRace(raceDefinition)
             .WithCapital(capital)
             .WithSubrace(TestHelpers.NeutralSubrace);

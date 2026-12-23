@@ -15,38 +15,38 @@ internal sealed record CapitalSceneViewModel(
         IGameDefinitionProvider definitions,
         IGameTextProvider texts)
     {
-        CapitalSceneDefinition? definition = CapitalSceneDefinition.GetOptional(race);
+        WorldCapitalSceneDefinition? definition = definitions.TryGetCapitalScene(race);
 
         if (definition is not null)
         {
             List<CapitalSceneLayerViewModel> layers = [];
 
-            foreach (CapitalSceneLayerDefinition layer in definition.Layers)
+            foreach (WorldCapitalSceneLayer layer in definition.Layers)
             {
                 switch (layer)
                 {
-                    case CapitalSceneLayerDefinition.Background background:
+                    case WorldCapitalSceneLayer.Background background:
                         layers.Add(new CapitalSceneLayerViewModel(
                             CapitalBackgroundResolver.Resolve(assets, race, background.Index, definitions.ModId),
                             AnimationKey: null,
                             Building: null,
                             IsConstructed: false));
                         break;
-                    case CapitalSceneLayerDefinition.Animation animation:
+                    case WorldCapitalSceneLayer.Animation animation:
                         layers.Add(new CapitalSceneLayerViewModel(
                             SpriteKey: null,
                             AnimationKey: new AssetAnimationKey.CapitalBackgroundOverlay(race, animation.Index) { ModId = definitions.ModId },
                             Building: null,
                             IsConstructed: false));
                         break;
-                    case CapitalSceneLayerDefinition.Building building when acquiredBuildings.Contains(building.BuildingId):
+                    case WorldCapitalSceneLayer.Building building when acquiredBuildings.Contains(building.BuildingId):
                         layers.Add(new CapitalSceneLayerViewModel(
                             SpriteKey: null,
                             AnimationKey: new AssetAnimationKey.CapitalBuilding(building.BuildingId) { ModId = definitions.ModId },
                             CapitalBuildingViewModel.Create(building.BuildingId, definitions, texts),
                             IsConstructed: building.BuildingId == constructedBuildingId));
                         break;
-                    case CapitalSceneLayerDefinition.Building:
+                    case WorldCapitalSceneLayer.Building:
                         break;
                 }
             }

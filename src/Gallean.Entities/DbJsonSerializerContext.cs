@@ -25,6 +25,7 @@ namespace Gallean.Entities;
 [JsonSerializable(typeof(List<Db.BuildingList>), TypeInfoPropertyName = "BuildingListListInfo")]
 [JsonSerializable(typeof(List<Db.Campaign>), TypeInfoPropertyName = "CampaignListInfo")]
 [JsonSerializable(typeof(List<Db.CampaignScenario>), TypeInfoPropertyName = "CampaignScenarioListInfo")]
+[JsonSerializable(typeof(List<Db.CapitalLayer>), TypeInfoPropertyName = "CapitalLayerListInfo")]
 [JsonSerializable(typeof(List<Db.CityInfo>), TypeInfoPropertyName = "CityInfoListInfo")]
 [JsonSerializable(typeof(Db.Globals), TypeInfoPropertyName = "GlobalsInfo")]
 [JsonSerializable(typeof(List<Db.GlobalVariables>), TypeInfoPropertyName = "GlobalVariablesListInfo")]

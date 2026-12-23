@@ -6,6 +6,7 @@ internal sealed class TestGameDefinitionProvider : IGameDefinitionProvider
 {
     private readonly ImmutableDictionary<UnitAttackDefinitionId, UnitAttackDefinition> attacks;
     private readonly ImmutableDictionary<UnitAttackSource, UnitAttackSourceDefinition> attackSources;
+    private readonly ImmutableDictionary<WorldRace, WorldCapitalSceneDefinition> capitalScenes;
     private readonly ImmutableDictionary<WorldCityDefinitionId, WorldCityDefinition> cities;
     private readonly ImmutableDictionary<ItemDefinitionId, ItemDefinition> items;
     private readonly ImmutableDictionary<WorldLandmarkDefinitionId, WorldLandmarkDefinition> landmarks;
@@ -41,7 +42,8 @@ internal sealed class TestGameDefinitionProvider : IGameDefinitionProvider
         IEnumerable<WorldSpellResearchCost> researchableSpells,
         IEnumerable<WorldThiefActionDefinition> thiefActions,
         IEnumerable<WorldAiAttitudeDefinition> aiAttitudes,
-        IEnumerable<ScenarioScriptModuleDefinition> scenarioScriptModules)
+        IEnumerable<ScenarioScriptModuleDefinition> scenarioScriptModules,
+        IEnumerable<WorldCapitalSceneDefinition> capitalScenes)
     {
         this.units = units.ToImmutableDictionary(u => u.Id);
         this.attacks = attacks.ToImmutableDictionary(a => a.Id);
@@ -62,9 +64,10 @@ internal sealed class TestGameDefinitionProvider : IGameDefinitionProvider
         this.thiefActions = thiefActions.ToImmutableDictionary(a => a.Type);
         this.aiAttitudes = aiAttitudes.ToImmutableDictionary(a => a.Type);
         this.scenarioScriptModules = scenarioScriptModules.ToImmutableDictionary(m => m.Name);
+        this.capitalScenes = capitalScenes.ToImmutableDictionary(s => s.Race);
     }
 
-    public static IGameDefinitionProvider Empty { get; } = new TestGameDefinitionProvider([], [], [], [], [], [], [], [], [], [], [], [], CreateDefaultRaces(), [], [], [], CreateDefaultAiAttitudes(), []);
+    public static IGameDefinitionProvider Empty { get; } = new TestGameDefinitionProvider([], [], [], [], [], [], [], [], [], [], [], [], CreateDefaultRaces(), [], [], [], CreateDefaultAiAttitudes(), [], []);
 
     public ModId? ModId => null;
 
@@ -231,6 +234,11 @@ internal sealed class TestGameDefinitionProvider : IGameDefinitionProvider
     public WorldThiefActionDefinition? TryGetThiefAction(WorldThiefActionType type)
     {
         return thiefActions.GetValueOrDefault(type);
+    }
+
+    public WorldCapitalSceneDefinition? TryGetCapitalScene(WorldRace race)
+    {
+        return capitalScenes.GetValueOrDefault(race);
     }
 
     public ScenarioScriptModuleDefinition? TryGetScenarioScriptModule(string name)

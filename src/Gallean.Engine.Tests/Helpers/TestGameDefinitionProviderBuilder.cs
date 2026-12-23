@@ -4,6 +4,7 @@ internal sealed class TestGameDefinitionProviderBuilder
 {
     private readonly Dictionary<UnitAttackDefinitionId, UnitAttackDefinition> attacks = [];
     private readonly Dictionary<UnitAttackSource, UnitAttackSourceDefinition> attackSources = [];
+    private readonly Dictionary<WorldRace, WorldCapitalSceneDefinition> capitalScenes = [];
     private readonly Dictionary<WorldCityDefinitionId, WorldCityDefinition> cities = [];
     private readonly Dictionary<ItemDefinitionId, ItemDefinition> items = [];
     private readonly Dictionary<WorldLandmarkDefinitionId, WorldLandmarkDefinition> landmarks = [];
@@ -130,6 +131,12 @@ internal sealed class TestGameDefinitionProviderBuilder
         return this;
     }
 
+    public TestGameDefinitionProviderBuilder AddCapitalScene(WorldCapitalSceneDefinition capitalScene)
+    {
+        capitalScenes[capitalScene.Race] = capitalScene;
+        return this;
+    }
+
     public IGameDefinitionProvider Build()
     {
         return new TestGameDefinitionProvider(
@@ -150,6 +157,7 @@ internal sealed class TestGameDefinitionProviderBuilder
             researchableSpells,
             thiefActions.Values,
             TestGameDefinitionProvider.CreateDefaultAiAttitudes(),
-            scenarioScriptModules.Values);
+            scenarioScriptModules.Values,
+            capitalScenes.Values);
     }
 }
