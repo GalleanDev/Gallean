@@ -130,7 +130,7 @@ public sealed class UnitDetailsViewModelTests
             ]),
             null,
             [],
-            new UnitPermanentModifierListViewModel([new UnitPermanentModifierViewModel(IconMoniker.ModifierImmunity, "description", null, "From equipment", "Ward against Blister, Immune to Fear, Ward against Frostbite", 1)]),
+            new UnitPermanentModifierListViewModel([new UnitPermanentModifierViewModel(IconMoniker.ModifierImmunity, new AssetIconKey.Modifier(shield.Id) { ModId = null }, "description", null, "From equipment", "Ward against Blister, Immune to Fear, Ward against Frostbite", 1)]),
             Summons: null,
             GrantedWards: new UnitWardGridViewModel(
             [
