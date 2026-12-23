@@ -24,7 +24,7 @@ internal sealed record MainMenuBackgroundLighting(double DepthScale, IReadOnlyLi
                 new MainMenuBackgroundLight(new Point(300.0, 395.0), new Vector(22.0, 8.0), TimeSpan.FromSeconds(12.0), 2.8, 6.0, 24.0, 1.5, Theme.MainMenu.Light.WispGreenColor, 3.0, 0.45, 1.0),
                 new MainMenuBackgroundLight(new Point(380.0, 500.0), new Vector(26.0, 9.0), TimeSpan.FromSeconds(16.0), 3.9, 4.6, 14.0, 0.9, Theme.MainMenu.Light.WispColor, 2.1, 0.4, 1.3),
                 new MainMenuBackgroundLight(new Point(490.0, 580.0), new Vector(24.0, 8.0), TimeSpan.FromSeconds(14.0), 1.5, 6.8, 31.0, 1.95, Theme.MainMenu.Light.WispGoldColor, 3.6, 0.4, 0.8),
-                new MainMenuBackgroundLight(new Point(585.0, 512.0), new Vector(4.0, 2.0), TimeSpan.FromSeconds(4.8), 0.0, 10.0, 60.0, 3.5, Theme.MainMenu.Light.EmberColor, 5.5, 0.45, 2.2)
+                new MainMenuBackgroundLight(new Point(585.0, 512.0), new Vector(4.0, 2.0), TimeSpan.FromSeconds(4.8), 0.0, 10.0, 60.0, 3.5, Theme.MainMenu.Light.FireColor, 5.5, 0.45, 2.2)
             ]);
     }
 }

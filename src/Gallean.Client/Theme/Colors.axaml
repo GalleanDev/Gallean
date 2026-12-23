@@ -438,7 +438,7 @@
   <SolidColorBrush x:Key="MainMenuLightWispGoldBrush" Color="{x:Static local:Theme+MainMenu+Light.WispGoldColor}" />
   <SolidColorBrush x:Key="MainMenuLightWispGreenBrush" Color="{x:Static local:Theme+MainMenu+Light.WispGreenColor}" />
   <SolidColorBrush x:Key="MainMenuLightWispPaleBrush" Color="{x:Static local:Theme+MainMenu+Light.WispPaleColor}" />
-  <SolidColorBrush x:Key="MainMenuLightEmberBrush" Color="{x:Static local:Theme+MainMenu+Light.EmberColor}" />
+  <SolidColorBrush x:Key="MainMenuLightFireBrush" Color="{x:Static local:Theme+MainMenu+Light.FireColor}" />
 
   <SolidColorBrush x:Key="GameMenuOverlayBrush" Color="{x:Static local:Theme+GameMenu.OverlayColor}" />
   <SolidColorBrush x:Key="GameMenuVignetteBrush" Color="{x:Static local:Theme+GameMenu.VignetteColor}" />
@@ -464,21 +464,21 @@
     <GradientStop Offset="1" Color="{DynamicResource AccentFadeColor}" />
   </LinearGradientBrush>
   <SolidColorBrush x:Key="ScenarioSelectAccentBrush" Color="{DynamicResource AccentColor}" />
-  <SolidColorBrush x:Key="ScenarioSelectSelectedEmberCoreBrush" Color="{x:Static local:Theme+ScenarioSelect.SelectedEmberCoreColor}" />
-  <SolidColorBrush x:Key="ScenarioSelectSelectedEmberBrush" Color="{x:Static local:Theme+ScenarioSelect.SelectedEmberColor}" />
-  <SolidColorBrush x:Key="ScenarioSelectSelectedEmberFadeBrush" Color="{x:Static local:Theme+ScenarioSelect.SelectedEmberFadeColor}" />
+  <SolidColorBrush x:Key="ScenarioSelectSelectedGlowCoreBrush" Color="{x:Static local:Theme+ScenarioSelect.SelectedGlowCoreColor}" />
+  <SolidColorBrush x:Key="ScenarioSelectSelectedGlowBrush" Color="{x:Static local:Theme+ScenarioSelect.SelectedGlowColor}" />
+  <SolidColorBrush x:Key="ScenarioSelectSelectedGlowFadeBrush" Color="{x:Static local:Theme+ScenarioSelect.SelectedGlowFadeColor}" />
   <SolidColorBrush x:Key="ScenarioSelectSelectedPortraitGlowBrush" Color="{x:Static local:Theme+ScenarioSelect.SelectedPortraitGlowColor}" />
-  <RadialGradientBrush x:Key="ScenarioSelectSelectedEmberGradientBrush" Center="11%,50%" GradientOrigin="11%,50%" RadiusX="85%" RadiusY="260%">
-    <GradientStop Offset="0" Color="{x:Static local:Theme+ScenarioSelect.SelectedEmberCoreColor}" />
-    <GradientStop Offset="0.4" Color="{x:Static local:Theme+ScenarioSelect.SelectedEmberColor}" />
-    <GradientStop Offset="1" Color="{x:Static local:Theme+ScenarioSelect.SelectedEmberFadeColor}" />
+  <RadialGradientBrush x:Key="ScenarioSelectSelectedGlowGradientBrush" Center="11%,50%" GradientOrigin="11%,50%" RadiusX="85%" RadiusY="260%">
+    <GradientStop Offset="0" Color="{x:Static local:Theme+ScenarioSelect.SelectedGlowCoreColor}" />
+    <GradientStop Offset="0.4" Color="{x:Static local:Theme+ScenarioSelect.SelectedGlowColor}" />
+    <GradientStop Offset="1" Color="{x:Static local:Theme+ScenarioSelect.SelectedGlowFadeColor}" />
   </RadialGradientBrush>
 
   <SolidColorBrush x:Key="HotseatTurnBackdropBrush" Color="{x:Static local:Theme+HotseatTurn.BackdropColor}" />
   <SolidColorBrush x:Key="LeaderUpgradeGlowBrush" Color="{x:Static local:Theme+LeaderUpgrade.GlowColor}" />
   <SolidColorBrush x:Key="LeaderUpgradeSmokeBrush" Color="{x:Static local:Theme+LeaderUpgrade.SmokeColor}" />
 
-  <SolidColorBrush x:Key="BriefingEmberBrush" Color="{x:Static local:Theme+Briefing.EmberColor}" />
+  <SolidColorBrush x:Key="BriefingGlowBrush" Color="{x:Static local:Theme+Briefing.GlowColor}" />
   <SolidColorBrush x:Key="BriefingSmokeBrush" Color="{x:Static local:Theme+Briefing.SmokeColor}" />
   <SolidColorBrush x:Key="BriefingRuleBrush" Color="{DynamicResource AccentColor}" Opacity="0.55" />
   <SolidColorBrush x:Key="BriefingRuleFadeBrush" Color="{DynamicResource AccentFadeColor}" />
@@ -1379,18 +1379,18 @@
   <SolidColorBrush x:Key="BattleUnitPanelHoverOverlayCenterBrush" Color="{x:Static local:Theme+Battle+UnitPanel.HoverOverlayCenterColor}" />
   <SolidColorBrush x:Key="BattleUnitPanelHoverOverlayEdgeBrush" Color="{x:Static local:Theme+Battle+UnitPanel.HoverOverlayEdgeColor}" />
   <SolidColorBrush x:Key="BattleUnitPanelDisabledOverlayBrush" Color="{x:Static local:Theme+Battle+UnitPanel.DisabledOverlayColor}" />
-  <SolidColorBrush x:Key="BattleUnitPanelSuggestedEmberCoreBrush" Color="{x:Static local:Theme+Battle+UnitPanel.SuggestedEmberCoreColor}" />
-  <SolidColorBrush x:Key="BattleUnitPanelSuggestedEmberBrush" Color="{x:Static local:Theme+Battle+UnitPanel.SuggestedEmberColor}" />
-  <SolidColorBrush x:Key="BattleUnitPanelSuggestedEmberFadeBrush" Color="{x:Static local:Theme+Battle+UnitPanel.SuggestedEmberFadeColor}" />
+  <SolidColorBrush x:Key="BattleUnitPanelSuggestedGlowCoreBrush" Color="{x:Static local:Theme+Battle+UnitPanel.SuggestedGlowCoreColor}" />
+  <SolidColorBrush x:Key="BattleUnitPanelSuggestedGlowBrush" Color="{x:Static local:Theme+Battle+UnitPanel.SuggestedGlowColor}" />
+  <SolidColorBrush x:Key="BattleUnitPanelSuggestedGlowFadeBrush" Color="{x:Static local:Theme+Battle+UnitPanel.SuggestedGlowFadeColor}" />
   <SolidColorBrush x:Key="BattleUnitPanelSelectedItemGlowBrush" Color="{x:Static local:Theme+Battle+UnitPanel.SelectedItemGlowColor}" />
   <RadialGradientBrush x:Key="BattleUnitPanelHoverOverlayGradientBrush" Center="50%,50%" GradientOrigin="50%,50%" RadiusX="60%" RadiusY="60%">
     <GradientStop Offset="0" Color="{x:Static local:Theme+Battle+UnitPanel.HoverOverlayCenterColor}" />
     <GradientStop Offset="1" Color="{x:Static local:Theme+Battle+UnitPanel.HoverOverlayEdgeColor}" />
   </RadialGradientBrush>
-  <RadialGradientBrush x:Key="BattleUnitPanelSuggestedEmberGradientBrush" Center="50%,100%" GradientOrigin="50%,100%" RadiusX="95%" RadiusY="95%">
-    <GradientStop Offset="0" Color="{x:Static local:Theme+Battle+UnitPanel.SuggestedEmberCoreColor}" />
-    <GradientStop Offset="0.4" Color="{x:Static local:Theme+Battle+UnitPanel.SuggestedEmberColor}" />
-    <GradientStop Offset="1" Color="{x:Static local:Theme+Battle+UnitPanel.SuggestedEmberFadeColor}" />
+  <RadialGradientBrush x:Key="BattleUnitPanelSuggestedGlowGradientBrush" Center="50%,100%" GradientOrigin="50%,100%" RadiusX="95%" RadiusY="95%">
+    <GradientStop Offset="0" Color="{x:Static local:Theme+Battle+UnitPanel.SuggestedGlowCoreColor}" />
+    <GradientStop Offset="0.4" Color="{x:Static local:Theme+Battle+UnitPanel.SuggestedGlowColor}" />
+    <GradientStop Offset="1" Color="{x:Static local:Theme+Battle+UnitPanel.SuggestedGlowFadeColor}" />
   </RadialGradientBrush>
   <LinearGradientBrush x:Key="BattleUnitPanelPortraitOverlayGradientBrush" StartPoint="0%,0%" EndPoint="0%,100%">
     <GradientStop Offset="0" Color="{x:Static local:Theme+Battle+UnitPanel.PortraitOverlayTopColor}" />

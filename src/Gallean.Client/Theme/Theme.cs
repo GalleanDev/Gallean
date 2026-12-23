@@ -404,7 +404,7 @@ internal static class Theme
             public static Color WispGoldColor { get; } = Color.FromRgb(240, 222, 128);
             public static Color WispGreenColor { get; } = Color.FromRgb(172, 236, 150);
             public static Color WispPaleColor { get; } = Color.FromRgb(226, 246, 200);
-            public static Color EmberColor { get; } = Color.FromRgb(255, 140, 46);
+            public static Color FireColor { get; } = Color.FromRgb(255, 140, 46);
         }
 
         public static Color BackdropColor { get; } = Color.FromRgb(0, 0, 0);
@@ -432,9 +432,9 @@ internal static class Theme
     {
         public static Color BackdropColor { get; } = Color.FromRgb(0, 0, 0);
         public static Color SmokeColor { get; } = Color.FromArgb(160, 200, 196, 206);
-        public static Color SelectedEmberCoreColor { get; } = Color.FromArgb(150, 214, 104, 34);
-        public static Color SelectedEmberColor { get; } = Color.FromArgb(105, 190, 82, 26);
-        public static Color SelectedEmberFadeColor { get; } = Color.FromArgb(0, 150, 50, 16);
+        public static Color SelectedGlowCoreColor { get; } = Color.FromArgb(150, 214, 104, 34);
+        public static Color SelectedGlowColor { get; } = Color.FromArgb(105, 190, 82, 26);
+        public static Color SelectedGlowFadeColor { get; } = Color.FromArgb(0, 150, 50, 16);
         public static Color SelectedPortraitGlowColor { get; } = Color.FromRgb(255, 190, 92);
     }
 
@@ -451,7 +451,7 @@ internal static class Theme
 
     public static class Briefing
     {
-        public static Color EmberColor { get; } = Color.FromRgb(170, 110, 52);
+        public static Color GlowColor { get; } = Color.FromRgb(170, 110, 52);
         public static Color SmokeColor { get; } = Color.FromArgb(160, 200, 196, 206);
         public static Color BackdropColor { get; } = Color.FromArgb(150, 0, 0, 0);
         public static Color BackdropFadeColor { get; } = Color.FromArgb(0, 0, 0, 0);
@@ -975,9 +975,9 @@ internal static class Theme
             public static Color HoverOverlayCenterColor { get; } = Color.FromArgb(56, 255, 204, 120);
             public static Color HoverOverlayEdgeColor { get; } = Color.FromArgb(0, 255, 204, 120);
             public static Color DisabledOverlayColor { get; } = Color.FromArgb(140, 10, 9, 10);
-            public static Color SuggestedEmberCoreColor { get; } = Color.FromArgb(240, 255, 186, 92);
-            public static Color SuggestedEmberColor { get; } = Color.FromArgb(190, 232, 112, 36);
-            public static Color SuggestedEmberFadeColor { get; } = Color.FromArgb(0, 150, 50, 16);
+            public static Color SuggestedGlowCoreColor { get; } = Color.FromArgb(240, 255, 186, 92);
+            public static Color SuggestedGlowColor { get; } = Color.FromArgb(190, 232, 112, 36);
+            public static Color SuggestedGlowFadeColor { get; } = Color.FromArgb(0, 150, 50, 16);
             public static Color SelectedItemGlowColor { get; } = Color.FromRgb(255, 190, 92);
         }
 

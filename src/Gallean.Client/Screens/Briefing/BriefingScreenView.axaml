@@ -78,7 +78,7 @@
                                  Reveal="{x:Static local:AnimatedTextReveal.SmokeGlyphs}"
                                  SmokeColor="{x:Static local:Theme+Briefing.SmokeColor}"
                                  RevealDelay="0:0:0.1"
-                                 GlowColor="{x:Static local:Theme+Briefing.EmberColor}" />
+                                 GlowColor="{x:Static local:Theme+Briefing.GlowColor}" />
 
         <local:OrnamentDivider Grid.Row="2"
                                Width="300"
@@ -107,7 +107,7 @@
                                    Reveal="{x:Static local:AnimatedTextReveal.SmokeWords}"
                                    SmokeColor="{x:Static local:Theme+Briefing.SmokeColor}"
                                    RevealDelay="0:0:0.7"
-                                   GlowColor="{x:Static local:Theme+Briefing.EmberColor}" />
+                                   GlowColor="{x:Static local:Theme+Briefing.GlowColor}" />
         </ScrollViewer>
 
         <Grid Grid.Row="4" Margin="0,28,0,0" HorizontalAlignment="Center">
@@ -144,7 +144,7 @@
                                      Reveal="{x:Static local:AnimatedTextReveal.SmokeGlyphs}"
                                      SmokeColor="{x:Static local:Theme+Briefing.SmokeColor}"
                                      RevealDelay="{Binding #BriefingText.RevealEnd}"
-                                     GlowColor="{x:Static local:Theme+Briefing.EmberColor}">
+                                     GlowColor="{x:Static local:Theme+Briefing.GlowColor}">
               <local:AnimatedTextBlock.Effect>
                 <DropShadowEffect OffsetX="0"
                                   OffsetY="0"

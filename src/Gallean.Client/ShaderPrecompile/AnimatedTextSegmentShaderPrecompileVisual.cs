@@ -37,7 +37,7 @@ internal sealed class AnimatedTextSegmentShaderPrecompileVisual : AbstractShader
         AnimatedTextRenderOperation operation = new(
             [blurred, sharp],
             smokeFrame: null,
-            Client.Theme.Briefing.EmberColor,
+            Client.Theme.Briefing.GlowColor,
             Client.Theme.Briefing.SmokeColor,
             Client.Theme.Common.TextOutlineColor,
             outlineThickness: 1.0,

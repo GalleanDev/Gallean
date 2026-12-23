@@ -7,7 +7,7 @@
   <UserControl.Resources>
     <DataTemplate x:Key="CampaignRowTemplate" x:DataType="local:CampaignSelectItemViewModel">
       <Panel>
-        <Border Classes="campaign-ember" />
+        <Border Classes="campaign-glow" />
         <Border Classes="row campaign">
           <Grid ColumnDefinitions="Auto,*">
             <local:UnitIcon Grid.Column="0" Classes="campaign-leader" SpriteKey="{Binding PortraitKey}" />
@@ -66,12 +66,12 @@
     <Style Selector="ListBox.select-list ListBoxItem Border.row.campaign">
       <Setter Property="Padding" Value="16,2" />
     </Style>
-    <Style Selector="Border.campaign-ember">
+    <Style Selector="Border.campaign-glow">
       <Setter Property="IsVisible" Value="False" />
       <Setter Property="IsHitTestVisible" Value="False" />
-      <Setter Property="Background" Value="{StaticResource ScenarioSelectSelectedEmberGradientBrush}" />
+      <Setter Property="Background" Value="{StaticResource ScenarioSelectSelectedGlowGradientBrush}" />
     </Style>
-    <Style Selector="ListBox.select-list ListBoxItem:selected Border.campaign-ember">
+    <Style Selector="ListBox.select-list ListBoxItem:selected Border.campaign-glow">
       <Setter Property="IsVisible" Value="True" />
       <Style.Animations>
         <Animation Duration="0:0:0.7" IterationCount="Infinite" PlaybackDirection="Alternate" Easing="SineEaseInOut">

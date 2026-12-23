@@ -193,8 +193,8 @@
     <Setter Property="Width" Value="57" />
     <Setter Property="Height" Value="57" />
   </Style>
-  <Style Selector="Button.battle-slot.highlighted /template/ Ellipse#SocketEmber">
-    <Setter Property="Fill" Value="{StaticResource BattleUnitPanelSuggestedEmberGradientBrush}" />
+  <Style Selector="Button.battle-slot.highlighted /template/ Ellipse#SocketGlow">
+    <Setter Property="Fill" Value="{StaticResource BattleUnitPanelSuggestedGlowGradientBrush}" />
     <Style.Animations>
       <Animation Duration="0:0:0.7" IterationCount="Infinite" PlaybackDirection="Alternate" Easing="SineEaseInOut">
         <KeyFrame Cue="0%">
@@ -206,7 +206,7 @@
       </Animation>
     </Style.Animations>
   </Style>
-  <Style Selector="Button.battle-slot:disabled /template/ Ellipse#SocketEmber">
+  <Style Selector="Button.battle-slot:disabled /template/ Ellipse#SocketGlow">
     <Setter Property="IsVisible" Value="False" />
   </Style>
   <Style Selector="Panel.iron-panel StackPanel.slots">
@@ -251,7 +251,7 @@
     <Setter Property="Template">
       <ControlTemplate>
         <Panel Background="Transparent">
-          <Border x:Name="SelectedEmber" />
+          <Border x:Name="SelectedGlow" />
           <Border x:Name="HoverOverlay" />
           <Border x:Name="DisabledOverlay" />
           <ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" />
@@ -276,11 +276,11 @@
   <Style Selector="Button.battle-plate:pointerover /template/ Border#HoverOverlay, Button.battle-plate.selected /template/ Border#HoverOverlay">
     <Setter Property="Opacity" Value="1" />
   </Style>
-  <Style Selector="Button.battle-plate /template/ Border#SelectedEmber">
+  <Style Selector="Button.battle-plate /template/ Border#SelectedGlow">
     <Setter Property="IsVisible" Value="False" />
-    <Setter Property="Background" Value="{StaticResource BattleUnitPanelSuggestedEmberGradientBrush}" />
+    <Setter Property="Background" Value="{StaticResource BattleUnitPanelSuggestedGlowGradientBrush}" />
   </Style>
-  <Style Selector="Button.battle-plate.selected /template/ Border#SelectedEmber">
+  <Style Selector="Button.battle-plate.selected /template/ Border#SelectedGlow">
     <Setter Property="IsVisible" Value="True" />
     <Style.Animations>
       <Animation Duration="0:0:0.7" IterationCount="Infinite" PlaybackDirection="Alternate" Easing="SineEaseInOut">

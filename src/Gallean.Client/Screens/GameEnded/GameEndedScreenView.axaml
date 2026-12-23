@@ -46,7 +46,7 @@
                                Margin="0,10,0,0"
                                Reveal="{x:Static local:AnimatedTextReveal.SmokeGlyphs}"
                                SmokeColor="{x:Static local:Theme+Briefing.SmokeColor}"
-                               GlowColor="{x:Static local:Theme+Briefing.EmberColor}" />
+                               GlowColor="{x:Static local:Theme+Briefing.GlowColor}" />
 
       <local:OrnamentDivider Grid.Row="2"
                              Width="300"
@@ -71,7 +71,7 @@
                                  Reveal="{x:Static local:AnimatedTextReveal.SmokeWords}"
                                  SmokeColor="{x:Static local:Theme+Briefing.SmokeColor}"
                                  RevealDelay="{Binding #TitleText.RevealEnd}"
-                                 GlowColor="{x:Static local:Theme+Briefing.EmberColor}" />
+                                 GlowColor="{x:Static local:Theme+Briefing.GlowColor}" />
       </ScrollViewer>
 
       <StackPanel Grid.Row="4" Classes="focus-group" HorizontalAlignment="Center" Spacing="12" Margin="0,32,0,0">

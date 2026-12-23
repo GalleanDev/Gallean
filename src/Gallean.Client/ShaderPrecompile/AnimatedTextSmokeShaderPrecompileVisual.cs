@@ -24,7 +24,7 @@ internal sealed class AnimatedTextSmokeShaderPrecompileVisual : AbstractShaderPr
         AnimatedTextRenderOperation operation = new(
             [],
             smoke,
-            Client.Theme.Briefing.EmberColor,
+            Client.Theme.Briefing.GlowColor,
             Client.Theme.Briefing.SmokeColor,
             Colors.Transparent,
             outlineThickness: 0.0,
