@@ -633,8 +633,8 @@ public sealed class DatabaseTests
             {
               "formatVersion": 1,
               "rows": [
-                { "BELONGS_TO": "g000um0001", "MODIF_ID": "g000um0002" },
-                { "BELONGS_TO": "g000um0001", "MODIF_ID": "g000um0003", "TYPE": "Behind", "ON_DEATH": true }
+                { "BELONGS_TO": "g000um0001", "MODIF_ID": "g000um0002", "CONDITIONS": [] },
+                { "BELONGS_TO": "g000um0001", "MODIF_ID": "g000um0003", "TYPE": "Behind", "CONDITIONS": [{ "TYPE": "Hitpoints", "COMPARE": "Greater", "VALUE": 0 }, { "TYPE": "Level", "COMPARE": "Less", "VALUE": 2 }] }
               ]
             }
             """);
@@ -645,9 +645,9 @@ public sealed class DatabaseTests
 
         Assert.That(db.UnitGroupModifiers, Is.Empty);
         Assert.That(modDb.UnitGroupModifiers, Is.EqualTo([
-            new Db.UnitGroupModifier(new Db.Id("g000um0001"), new Db.Id("g000um0002")),
-            new Db.UnitGroupModifier(new Db.Id("g000um0001"), new Db.Id("g000um0003"), Db.UnitGroupModifierType.Behind, true)
-        ]));
+            new Db.UnitGroupModifier(new Db.Id("g000um0001"), new Db.Id("g000um0002"), []),
+            new Db.UnitGroupModifier(new Db.Id("g000um0001"), new Db.Id("g000um0003"), [new Db.UnitModifierCondition(Db.UnitModifierConditionType.Hitpoints, Db.UnitModifierComparisonType.Greater, 0), new Db.UnitModifierCondition(Db.UnitModifierConditionType.Level, Db.UnitModifierComparisonType.Less, 2)], Db.UnitGroupModifierType.Behind)
+        ]).UsingPropertiesComparer());
     }
 
     [Test]

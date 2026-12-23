@@ -13,7 +13,7 @@ public sealed class BattleEngineGroupModifierTests
         {
             Effects = TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(10, 0, 0) }
         };
-        UnitModifierDefinition aura = TestHelpers.SimpleModifier("aura") with { GroupModifiers = [new UnitGroupModifier(UnitGroupModifierType.All, shield.Id, false)] };
+        UnitModifierDefinition aura = TestHelpers.SimpleModifier("aura") with { GroupModifiers = [new UnitGroupModifier(UnitGroupModifierType.All, shield.Id, [new UnitModifierCondition.Hitpoints(UnitModifierCondition.ComparisonType.Greater, 0)])] };
 
         BattleUnit attacker = TestHelpers.SimpleBattleUnit(new BattleUnitId(0), null, attackerDefinition.Id, BattleSide.Attacker, hitpoints: 100);
         BattleUnit giant = new(new BattleUnitId(1), null, giantDefinition.Id, BattleSide.Defender, 10, 0, 0, 1, [UnitModifier.Permanent(aura.Id)], [], null, [], null, false);
@@ -58,7 +58,7 @@ public sealed class BattleEngineGroupModifierTests
         {
             Effects = TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(10, 0, 0) }
         };
-        UnitModifierDefinition aura = TestHelpers.SimpleModifier("aura") with { GroupModifiers = [new UnitGroupModifier(UnitGroupModifierType.All, shield.Id, false)] };
+        UnitModifierDefinition aura = TestHelpers.SimpleModifier("aura") with { GroupModifiers = [new UnitGroupModifier(UnitGroupModifierType.All, shield.Id, [new UnitModifierCondition.Hitpoints(UnitModifierCondition.ComparisonType.Greater, 0)])] };
 
         UnitDefinition impDefinition = TestHelpers.SimpleUnitDefinition("imp", maxHitpoints: 20, initiative: 35, damage: 8);
         UnitDefinition summonerDefinition = TestHelpers.SimpleUnitDefinition("summoner", maxHitpoints: 30, initiative: 50, damage: 5) with
@@ -134,9 +134,9 @@ public sealed class BattleEngineGroupModifierTests
         {
             GroupModifiers =
             [
-                new UnitGroupModifier(UnitGroupModifierType.Behind, cover.Id, false),
-                new UnitGroupModifier(UnitGroupModifierType.LineNeighbor, flank.Id, false),
-                new UnitGroupModifier(UnitGroupModifierType.All, revenge.Id, true)
+                new UnitGroupModifier(UnitGroupModifierType.Behind, cover.Id, [new UnitModifierCondition.Hitpoints(UnitModifierCondition.ComparisonType.Greater, 0)]),
+                new UnitGroupModifier(UnitGroupModifierType.LineNeighbor, flank.Id, [new UnitModifierCondition.Hitpoints(UnitModifierCondition.ComparisonType.Greater, 0)]),
+                new UnitGroupModifier(UnitGroupModifierType.All, revenge.Id, [new UnitModifierCondition.Hitpoints(UnitModifierCondition.ComparisonType.LessOrEqual, 0)])
             ]
         };
 
@@ -197,7 +197,7 @@ public sealed class BattleEngineGroupModifierTests
         {
             Effects = TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(10, 0, 0) }
         };
-        UnitModifierDefinition frontLine = TestHelpers.SimpleModifier("frontLine") with { GroupModifiers = [new UnitGroupModifier(UnitGroupModifierType.All, shield.Id, false)] };
+        UnitModifierDefinition frontLine = TestHelpers.SimpleModifier("frontLine") with { GroupModifiers = [new UnitGroupModifier(UnitGroupModifierType.All, shield.Id, [new UnitModifierCondition.Hitpoints(UnitModifierCondition.ComparisonType.Greater, 0)])] };
 
         BattleUnit attacker = TestHelpers.SimpleBattleUnit(new BattleUnitId(0), null, attackerDefinition.Id, BattleSide.Attacker, hitpoints: 100);
         BattleUnit giant = new(new BattleUnitId(1), null, giantDefinition.Id, BattleSide.Defender, 10, 0, 0, 1, [UnitModifier.FromWorld(frontLine.Id)], [], null, [], null, false);
@@ -232,6 +232,154 @@ public sealed class BattleEngineGroupModifierTests
         Assert.That(engine.State.DefenderGrid, Is.EqualTo(new UnitGrid<BattleUnit>.Builder()
             .Place(giant with { Hitpoints = 0 }, GridPosition.FrontBottom, false)
             .Place(guard, GridPosition.FrontCenter, false)
+            .Build()));
+    }
+
+    [Test]
+    public void LevelGainedTest()
+    {
+        UnitModifierDefinition hymn = TestHelpers.SimpleModifier("hymn") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with { Initiative = new UnitStatModifier(5, 0, 0) }
+        };
+        UnitModifierDefinition ballad = TestHelpers.SimpleModifier("ballad") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with { Initiative = new UnitStatModifier(8, 0, 0) }
+        };
+        UnitModifierDefinition anthem = TestHelpers.SimpleModifier("anthem") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with { Initiative = new UnitStatModifier(15, 0, 0) }
+        };
+        UnitModifierDefinition aura = TestHelpers.SimpleModifier("aura") with
+        {
+            GroupModifiers =
+            [
+                new UnitGroupModifier(UnitGroupModifierType.All, hymn.Id, [new UnitModifierCondition.Hitpoints(UnitModifierCondition.ComparisonType.Greater, 0), new UnitModifierCondition.Level(UnitModifierCondition.ComparisonType.Less, 5)]),
+                new UnitGroupModifier(UnitGroupModifierType.All, ballad.Id, [new UnitModifierCondition.Hitpoints(UnitModifierCondition.ComparisonType.Greater, 0), new UnitModifierCondition.Level(UnitModifierCondition.ComparisonType.GreaterOrEqual, 5), new UnitModifierCondition.Level(UnitModifierCondition.ComparisonType.Less, 12)]),
+                new UnitGroupModifier(UnitGroupModifierType.All, anthem.Id, [new UnitModifierCondition.Hitpoints(UnitModifierCondition.ComparisonType.Greater, 0), new UnitModifierCondition.Level(UnitModifierCondition.ComparisonType.GreaterOrEqual, 12)])
+            ]
+        };
+
+        UnitDefinition bardDefinition = TestHelpers.SimpleUnitDefinition("bard", maxHitpoints: 50, initiative: 60, damage: 20) with { ExperienceNextLevel = 10 };
+        UnitDefinition guardDefinition = TestHelpers.SimpleUnitDefinition("guard", maxHitpoints: 100, initiative: 30, damage: 5);
+        UnitDefinition defenderDefinition = TestHelpers.SimpleUnitDefinition("defender", maxHitpoints: 10, initiative: 40, damage: 5) with { ExperienceKilled = 10 };
+
+        BattleUnit bard = new(new BattleUnitId(0), null, bardDefinition.Id, BattleSide.Attacker, 50, 5, 0, 4, [UnitModifier.Permanent(aura.Id)], [], null, [], null, false);
+        BattleUnit guard = TestHelpers.SimpleBattleUnit(new BattleUnitId(1), null, guardDefinition.Id, BattleSide.Attacker, hitpoints: 100);
+        BattleUnit defender = TestHelpers.SimpleBattleUnit(new BattleUnitId(2), null, defenderDefinition.Id, BattleSide.Defender, hitpoints: 10);
+
+        BattleEngine engine = new TestBattleEngineBuilder()
+            .WithDefinition(bardDefinition)
+            .WithDefinition(guardDefinition)
+            .WithDefinition(defenderDefinition)
+            .WithDefinition(new UnitDynamicUpgradeDefinition(bardDefinition.Id, UpgradeChangeLevel: 10, UnitDynamicUpgrade.Empty, UnitDynamicUpgrade.Empty))
+            .WithDefinition(hymn)
+            .WithDefinition(ballad)
+            .WithDefinition(anthem)
+            .WithDefinition(aura)
+            .WithUpgradeResolver(new TestBattleUnitUpgradeResolver().WithUpgrade(bardDefinition.Id, new BattleUnitUpgrade(bardDefinition.Id, 5, 50, 50)))
+            .WithAttacker(bard, GridPosition.FrontBottom)
+            .WithAttacker(guard, GridPosition.FrontCenter)
+            .WithDefender(defender, GridPosition.FrontBottom)
+            .Build();
+
+        engine.CheckCommand(new BattleAttackCommand(bard.Id, new BattleAttackUnitTarget(defender.Id)), [
+            new BattleUnitAttackEvent(bard.Id, new BattleAttackUnitTarget(defender.Id), [new UnitAttackDefinitionId("bard")]),
+            new BattleUnitAttackedEvent(bard.Id, defender.Id, new UnitAttackDefinitionId("bard")),
+            new BattleUnitAttackHitEvent(bard.Id, defender.Id, new UnitAttackDefinitionId("bard"), 20),
+            new BattleUnitDiedEvent(defender.Id),
+            new BattleUnitExperienceGainedEvent(bard.Id, 5),
+            new BattleUnitExperienceGainedEvent(guard.Id, 5),
+            new BattleUnitTurnEndingEvent(bard.Id),
+            new BattleRoundEndedEvent(),
+            new BattleEndedEvent(BattleSide.Attacker),
+            new BattleUnitUpgradedEvent(bard.Id, bardDefinition.Id, bardDefinition.Id, 5, 50, 50, 0),
+            new BattleUnitExperienceGainedEvent(guard.Id, 5)
+        ]);
+
+        Assert.That(engine.State.AttackerGrid, Is.EqualTo(new UnitGrid<BattleUnit>.Builder()
+            .Place(bard with { Level = 5, Experience = 0, Modifiers = [UnitModifier.Permanent(aura.Id), UnitModifier.FromGroup(ballad.Id)] }, GridPosition.FrontBottom, false)
+            .Place(guard with { ExperienceGained = 5, Modifiers = [UnitModifier.FromGroup(ballad.Id)] }, GridPosition.FrontCenter, false)
+            .Build()));
+    }
+
+    [Test]
+    public void LevelDrainTest()
+    {
+        UnitModifierDefinition hymn = TestHelpers.SimpleModifier("hymn") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with { Initiative = new UnitStatModifier(5, 0, 0) }
+        };
+        UnitModifierDefinition ballad = TestHelpers.SimpleModifier("ballad") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with { Initiative = new UnitStatModifier(8, 0, 0) }
+        };
+        UnitModifierDefinition anthem = TestHelpers.SimpleModifier("anthem") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with { Initiative = new UnitStatModifier(15, 0, 0) }
+        };
+        UnitModifierDefinition aura = TestHelpers.SimpleModifier("aura") with
+        {
+            GroupModifiers =
+            [
+                new UnitGroupModifier(UnitGroupModifierType.All, hymn.Id, [new UnitModifierCondition.Hitpoints(UnitModifierCondition.ComparisonType.Greater, 0), new UnitModifierCondition.Level(UnitModifierCondition.ComparisonType.Less, 5)]),
+                new UnitGroupModifier(UnitGroupModifierType.All, ballad.Id, [new UnitModifierCondition.Hitpoints(UnitModifierCondition.ComparisonType.Greater, 0), new UnitModifierCondition.Level(UnitModifierCondition.ComparisonType.GreaterOrEqual, 5), new UnitModifierCondition.Level(UnitModifierCondition.ComparisonType.Less, 12)]),
+                new UnitGroupModifier(UnitGroupModifierType.All, anthem.Id, [new UnitModifierCondition.Hitpoints(UnitModifierCondition.ComparisonType.Greater, 0), new UnitModifierCondition.Level(UnitModifierCondition.ComparisonType.GreaterOrEqual, 12)])
+            ]
+        };
+
+        UnitDefinition attackerDefinition = TestHelpers.SimpleUnitDefinition("attacker", maxHitpoints: 100, initiative: 60, damage: 0) with
+        {
+            Attack = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("attacker"), initiative: 60, damage: 0, accuracy: 100, reach: UnitAttackReach.Any) with
+            {
+                Type = UnitAttackType.ReduceLevel,
+                IsInfinite = true
+            }
+        };
+        UnitDefinition bardDefinition = TestHelpers.SimpleUnitDefinition("bard", maxHitpoints: 50, initiative: 40, damage: 5);
+        UnitDefinition guardDefinition = TestHelpers.SimpleUnitDefinition("guard", maxHitpoints: 100, initiative: 30, damage: 5);
+
+        BattleUnit attacker = TestHelpers.SimpleBattleUnit(new BattleUnitId(0), null, attackerDefinition.Id, BattleSide.Attacker, hitpoints: 100);
+        BattleUnit bard = new(new BattleUnitId(1), null, bardDefinition.Id, BattleSide.Defender, 50, 0, 0, 5, [UnitModifier.Permanent(aura.Id)], [], null, [], null, false);
+        BattleUnit guard = TestHelpers.SimpleBattleUnit(new BattleUnitId(2), null, guardDefinition.Id, BattleSide.Defender, hitpoints: 100);
+
+        BattleEngine engine = new TestBattleEngineBuilder()
+            .WithDefinition(attackerDefinition)
+            .WithDefinition(bardDefinition)
+            .WithDefinition(guardDefinition)
+            .WithDefinition(new UnitDynamicUpgradeDefinition(bardDefinition.Id, UpgradeChangeLevel: 10, UnitDynamicUpgrade.Empty, UnitDynamicUpgrade.Empty))
+            .WithDefinition(hymn)
+            .WithDefinition(ballad)
+            .WithDefinition(anthem)
+            .WithDefinition(aura)
+            .WithAttacker(attacker, GridPosition.FrontBottom)
+            .WithDefender(bard, GridPosition.FrontBottom)
+            .WithDefender(guard, GridPosition.FrontCenter)
+            .Build();
+
+        Assert.That(engine.State.DefenderGrid, Is.EqualTo(new UnitGrid<BattleUnit>.Builder()
+            .Place(bard with { Modifiers = [UnitModifier.Permanent(aura.Id), UnitModifier.FromGroup(ballad.Id)] }, GridPosition.FrontBottom, false)
+            .Place(guard with { Modifiers = [UnitModifier.FromGroup(ballad.Id)] }, GridPosition.FrontCenter, false)
+            .Build()));
+
+        engine.CheckCommand(new BattleAttackCommand(attacker.Id, new BattleAttackUnitTarget(bard.Id)), [
+            new BattleUnitAttackEvent(attacker.Id, new BattleAttackUnitTarget(bard.Id), [new UnitAttackDefinitionId("attacker")]),
+            new BattleUnitAttackedEvent(attacker.Id, bard.Id, new UnitAttackDefinitionId("attacker")),
+            new BattleUnitAttackHitEvent(attacker.Id, bard.Id, new UnitAttackDefinitionId("attacker"), 0),
+            new BattleUnitTransformAppliedEvent(attacker.Id, bard.Id, BattleTransformType.LevelDrain, bardDefinition.Id, 4, 50, 50, null),
+            new BattleUnitTurnEndingEvent(attacker.Id),
+            new BattleUnitTurnEndedEvent(attacker.Id),
+            new BattleUnitTurnStartedEvent(new BattleUnitTurn(bard.Id, BattleUnitTurnType.Normal))
+        ]);
+
+        Assert.That(engine.State.DefenderGrid, Is.EqualTo(new UnitGrid<BattleUnit>.Builder()
+            .Place(bard with
+            {
+                Level = 4,
+                Modifiers = [UnitModifier.Permanent(aura.Id), UnitModifier.FromGroup(hymn.Id)],
+                StatusEffects = [new BattleTransformStatusEffect(BattleTransformType.LevelDrain, bardDefinition.Id, 5, null)]
+            }, GridPosition.FrontBottom, false)
+            .Place(guard with { Modifiers = [UnitModifier.FromGroup(hymn.Id)] }, GridPosition.FrontCenter, false)
             .Build()));
     }
 }

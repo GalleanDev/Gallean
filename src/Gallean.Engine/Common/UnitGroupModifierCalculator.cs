@@ -52,10 +52,13 @@ internal static class UnitGroupModifierCalculator
             {
                 foreach ((WorldUnit unit, GridPosition position) in units.GetUnits())
                 {
-                    bool isBehind = IsBehind(position, targetPosition);
-                    bool isLineNeighbor = IsLineNeighbor(units, position, targetPosition);
-
-                    groupModifiers = groupModifiers.AddRange(GetGroupModifiers(unit.Modifiers, unit.IsAlive, isBehind, isLineNeighbor, definitions));
+                    foreach (UnitGroupModifier groupModifier in GetGroupModifiers(unit.Modifiers, unit.DefinitionId, unit.Level, unit.Hitpoints, definitions))
+                    {
+                        if (IsTarget(groupModifier.Type, units, position, targetPosition))
+                        {
+                            groupModifiers = groupModifiers.Add(UnitModifier.FromGroup(groupModifier.ModifierId));
+                        }
+                    }
                 }
             }
 
@@ -82,10 +85,13 @@ internal static class UnitGroupModifierCalculator
                 {
                     if (unit.IsActive() || !unit.IsAlive)
                     {
-                        bool isBehind = IsBehind(position, targetPosition);
-                        bool isLineNeighbor = IsLineNeighbor(units, position, targetPosition);
-
-                        groupModifiers = groupModifiers.AddRange(GetGroupModifiers(unit.Modifiers, unit.IsAlive, isBehind, isLineNeighbor, definitions));
+                        foreach (UnitGroupModifier groupModifier in GetGroupModifiers(unit.Modifiers, unit.DefinitionId, unit.Level, unit.Hitpoints, definitions))
+                        {
+                            if (IsTarget(groupModifier.Type, units, position, targetPosition))
+                            {
+                                groupModifiers = groupModifiers.Add(UnitModifier.FromGroup(groupModifier.ModifierId));
+                            }
+                        }
                     }
                 }
             }
@@ -99,14 +105,15 @@ internal static class UnitGroupModifierCalculator
         return result;
     }
 
-    private static ImmutableArray<UnitModifier> GetGroupModifiers(
+    private static ImmutableArray<UnitGroupModifier> GetGroupModifiers(
         ImmutableArray<UnitModifier> modifiers,
-        bool isAlive,
-        bool isBehind,
-        bool isLineNeighbor,
+        UnitDefinitionId unitDefinitionId,
+        int level,
+        int hitpoints,
         IGameDefinitionProvider definitions)
     {
-        ImmutableArray<UnitModifier> result = [];
+        UnitDefinition unitDefinition = definitions.GetUnit(unitDefinitionId);
+        ImmutableArray<UnitGroupModifier> result = [];
 
         foreach (UnitModifier modifier in modifiers)
         {
@@ -116,9 +123,9 @@ internal static class UnitGroupModifierCalculator
 
                 foreach (UnitGroupModifier groupModifier in definition.GroupModifiers)
                 {
-                    if (Check(groupModifier, isAlive, isBehind, isLineNeighbor))
+                    if (groupModifier.Conditions.All(condition => Check(condition, unitDefinition, level, hitpoints)))
                     {
-                        result = result.Add(UnitModifier.FromGroup(groupModifier.ModifierId));
+                        result = result.Add(groupModifier);
                     }
                 }
             }
@@ -147,16 +154,42 @@ internal static class UnitGroupModifierCalculator
         };
     }
 
-    private static bool Check(UnitGroupModifier groupModifier, bool isAlive, bool isBehind, bool isLineNeighbor)
+    private static bool Check(UnitModifierCondition condition, UnitDefinition unitDefinition, int level, int hitpoints)
     {
-        bool isTarget = groupModifier.Type switch
+        return condition switch
+        {
+            UnitModifierCondition.Hitpoints hitpointsCondition => UnitModifierCalculator.Compare(hitpoints, hitpointsCondition.Value, hitpointsCondition.Comparison),
+            UnitModifierCondition.Level levelCondition => UnitModifierCalculator.Compare(level, levelCondition.Value, levelCondition.Comparison),
+            UnitModifierCondition.Size size => unitDefinition.IsLarge == size.IsLarge,
+            UnitModifierCondition.LeaderCategory leaderCategory => unitDefinition.LeaderCategory == leaderCategory.Category,
+            UnitModifierCondition.Unit unit => unitDefinition.Id == unit.UnitId,
+            UnitModifierCondition.HitpointsPercent => false,
+            UnitModifierCondition.HasModifier => false,
+            UnitModifierCondition.NoModifier => false,
+            UnitModifierCondition.Armor => false,
+            UnitModifierCondition.Initiative => false,
+            UnitModifierCondition.Damage => false,
+            UnitModifierCondition.Accuracy => false,
+            UnitModifierCondition.AttackClass => false,
+            UnitModifierCondition.AttackReach => false,
+            UnitModifierCondition.AttackSource => false,
+            UnitModifierCondition.SecondaryAttackClass => false,
+            UnitModifierCondition.NoSecondaryAttack => false
+        };
+    }
+
+    private static bool IsTarget<T>(
+        UnitGroupModifierType type,
+        UnitGrid<T> units,
+        GridPosition position,
+        GridPosition targetPosition) where T : class
+    {
+        return type switch
         {
             UnitGroupModifierType.All => true,
-            UnitGroupModifierType.Behind => isBehind,
-            UnitGroupModifierType.LineNeighbor => isLineNeighbor
+            UnitGroupModifierType.Behind => IsBehind(position, targetPosition),
+            UnitGroupModifierType.LineNeighbor => IsLineNeighbor(units, position, targetPosition)
         };
-
-        return isTarget && groupModifier.OnDeath != isAlive;
     }
 
     private static bool IsBehind(GridPosition position, GridPosition targetPosition)

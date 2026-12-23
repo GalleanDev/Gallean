@@ -39,6 +39,17 @@ internal static class UnitModifierCalculator
         return GetEffectsInternal(modifiers, definition, level, hitpoints, definitions, globals, true);
     }
 
+    public static bool Compare(int value, int other, UnitModifierCondition.ComparisonType type)
+    {
+        return type switch
+        {
+            UnitModifierCondition.ComparisonType.Less => value < other,
+            UnitModifierCondition.ComparisonType.LessOrEqual => value <= other,
+            UnitModifierCondition.ComparisonType.Greater => value > other,
+            UnitModifierCondition.ComparisonType.GreaterOrEqual => value >= other
+        };
+    }
+
     private static ImmutableArray<UnitModifierEffects> GetEffectsInternal(
         ImmutableArray<UnitModifier> modifiers,
         UnitDefinition definition,
@@ -361,17 +372,6 @@ internal static class UnitModifierCalculator
             UnitModifierCondition.AttackSource => false,
             UnitModifierCondition.SecondaryAttackClass => false,
             UnitModifierCondition.NoSecondaryAttack => false
-        };
-    }
-
-    private static bool Compare(int value, int other, UnitModifierCondition.ComparisonType type)
-    {
-        return type switch
-        {
-            UnitModifierCondition.ComparisonType.Less => value < other,
-            UnitModifierCondition.ComparisonType.LessOrEqual => value <= other,
-            UnitModifierCondition.ComparisonType.Greater => value > other,
-            UnitModifierCondition.ComparisonType.GreaterOrEqual => value >= other
         };
     }
 }

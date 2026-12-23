@@ -23,7 +23,7 @@ public sealed class WorldEngineGroupModifierTests
         UnitModifierDefinition aura = TestHelpers.SimpleModifier("aura") with
         {
             Effects = TestHelpers.SimpleModifierEffects() with { Initiative = new UnitStatModifier(5, 0, 0) },
-            GroupModifiers = [new UnitGroupModifier(UnitGroupModifierType.All, shield.Id, false)]
+            GroupModifiers = [new UnitGroupModifier(UnitGroupModifierType.All, shield.Id, [new UnitModifierCondition.Hitpoints(UnitModifierCondition.ComparisonType.Greater, 0)])]
         };
 
         ItemDefinition armor = new(
@@ -134,7 +134,7 @@ public sealed class WorldEngineGroupModifierTests
         {
             Effects = TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(5, 0, 0) }
         };
-        UnitModifierDefinition aura = TestHelpers.SimpleModifier("aura") with { GroupModifiers = [new UnitGroupModifier(UnitGroupModifierType.All, shield.Id, false)] };
+        UnitModifierDefinition aura = TestHelpers.SimpleModifier("aura") with { GroupModifiers = [new UnitGroupModifier(UnitGroupModifierType.All, shield.Id, [new UnitModifierCondition.Hitpoints(UnitModifierCondition.ComparisonType.Greater, 0)])] };
         UnitModifierDefinition staleModifier = TestHelpers.SimpleModifier("stale");
 
         UnitDefinition leader = TestHelpers.SimpleLeaderDefinition(
@@ -243,7 +243,7 @@ public sealed class WorldEngineGroupModifierTests
         {
             Effects = TestHelpers.SimpleModifierEffects() with { Armor = new UnitStatModifier(5, 0, 0) }
         };
-        UnitModifierDefinition aura = TestHelpers.SimpleModifier("aura") with { GroupModifiers = [new UnitGroupModifier(UnitGroupModifierType.All, shield.Id, false)] };
+        UnitModifierDefinition aura = TestHelpers.SimpleModifier("aura") with { GroupModifiers = [new UnitGroupModifier(UnitGroupModifierType.All, shield.Id, [new UnitModifierCondition.Hitpoints(UnitModifierCondition.ComparisonType.Greater, 0)])] };
 
         UnitDefinition leader = TestHelpers.SimpleLeaderDefinition(
             TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
@@ -325,8 +325,8 @@ public sealed class WorldEngineGroupModifierTests
         {
             GroupModifiers =
             [
-                new UnitGroupModifier(UnitGroupModifierType.Behind, cover.Id, false),
-                new UnitGroupModifier(UnitGroupModifierType.LineNeighbor, flank.Id, false)
+                new UnitGroupModifier(UnitGroupModifierType.Behind, cover.Id, [new UnitModifierCondition.Hitpoints(UnitModifierCondition.ComparisonType.Greater, 0)]),
+                new UnitGroupModifier(UnitGroupModifierType.LineNeighbor, flank.Id, [new UnitModifierCondition.Hitpoints(UnitModifierCondition.ComparisonType.Greater, 0)])
             ]
         };
 
@@ -401,7 +401,7 @@ public sealed class WorldEngineGroupModifierTests
         };
         UnitModifierDefinition frontLine = TestHelpers.SimpleModifier("frontLine") with
         {
-            GroupModifiers = [new UnitGroupModifier(UnitGroupModifierType.All, courage.Id, false)]
+            GroupModifiers = [new UnitGroupModifier(UnitGroupModifierType.All, courage.Id, [new UnitModifierCondition.Hitpoints(UnitModifierCondition.ComparisonType.Greater, 0)])]
         };
         UnitModifierDefinition banner = TestHelpers.SimpleModifier("banner") with
         {
@@ -483,7 +483,7 @@ public sealed class WorldEngineGroupModifierTests
         };
         UnitModifierDefinition undeadGround = TestHelpers.SimpleModifier("undeadGround") with
         {
-            GroupModifiers = [new UnitGroupModifier(UnitGroupModifierType.All, dread.Id, false)]
+            GroupModifiers = [new UnitGroupModifier(UnitGroupModifierType.All, dread.Id, [new UnitModifierCondition.Hitpoints(UnitModifierCondition.ComparisonType.Greater, 0)])]
         };
         UnitModifierDefinition necromancer = TestHelpers.SimpleModifier("necromancer") with
         {
@@ -535,6 +535,341 @@ public sealed class WorldEngineGroupModifierTests
         Assert.That(engine.State.Stacks[stack.Id].Units, Is.EqualTo(new UnitGrid<WorldUnit>.Builder()
             .Place(leader, GridPosition.FrontBottom, false)
             .Place(soldier, GridPosition.FrontCenter, false)
+            .Build()));
+    }
+
+    [Test]
+    public void UnitLevelTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(5, 1);
+
+        UnitModifierDefinition hymn = TestHelpers.SimpleModifier("hymn") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with { RegenerationPercent = 5 }
+        };
+        UnitModifierDefinition ballad = TestHelpers.SimpleModifier("ballad") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with { RegenerationPercent = 8 }
+        };
+        UnitModifierDefinition anthem = TestHelpers.SimpleModifier("anthem") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with { RegenerationPercent = 15 }
+        };
+        UnitModifierDefinition aura = TestHelpers.SimpleModifier("aura") with
+        {
+            GroupModifiers =
+            [
+                new UnitGroupModifier(UnitGroupModifierType.All, hymn.Id, [new UnitModifierCondition.Hitpoints(UnitModifierCondition.ComparisonType.Greater, 0), new UnitModifierCondition.Level(UnitModifierCondition.ComparisonType.Less, 5)]),
+                new UnitGroupModifier(UnitGroupModifierType.All, ballad.Id, [new UnitModifierCondition.Hitpoints(UnitModifierCondition.ComparisonType.Greater, 0), new UnitModifierCondition.Level(UnitModifierCondition.ComparisonType.GreaterOrEqual, 5), new UnitModifierCondition.Level(UnitModifierCondition.ComparisonType.Less, 12)]),
+                new UnitGroupModifier(UnitGroupModifierType.All, anthem.Id, [new UnitModifierCondition.Hitpoints(UnitModifierCondition.ComparisonType.Greater, 0), new UnitModifierCondition.Level(UnitModifierCondition.ComparisonType.GreaterOrEqual, 12)])
+            ]
+        };
+
+        UnitDefinition leader = TestHelpers.SimpleLeaderDefinition(
+            TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
+            movementPoints: 4, leadership: 6);
+        UnitDefinition bard = TestHelpers.SimpleUnitDefinition("bard", maxHitpoints: 50, initiative: 40, damage: 5) with
+        {
+            Level = 2,
+            NativeModifierIds = [aura.Id]
+        };
+
+        GlobalVariables globals = new();
+        globals = globals with { ModifierStacking = globals.ModifierStacking with { RegenerationPercent = UnitModifierStackingType.Sum } };
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map);
+
+        WorldUnit noviceLeader = TestHelpers.SimpleUnit(new WorldUnitId("noviceLeader"), leader);
+        WorldUnit noviceBard = TestHelpers.SimpleUnit(new WorldUnitId("noviceBard"), bard) with { Level = 2 };
+        WorldStack noviceStack = TestHelpers.SimpleStack(
+            new WorldStackId("novice"),
+            player.Id,
+            new WorldPosition(0, 0),
+            new UnitGrid<WorldUnit>.Builder()
+                .Place(noviceLeader, GridPosition.FrontBottom, false)
+                .Place(noviceBard, GridPosition.FrontCenter, false)
+                .Build(),
+            movementPoints: 4);
+
+        WorldUnit veteranLeader = TestHelpers.SimpleUnit(new WorldUnitId("veteranLeader"), leader);
+        WorldUnit veteranBard = TestHelpers.SimpleUnit(new WorldUnitId("veteranBard"), bard) with { Level = 5 };
+        WorldStack veteranStack = TestHelpers.SimpleStack(
+            new WorldStackId("veteran"),
+            player.Id,
+            new WorldPosition(1, 0),
+            new UnitGrid<WorldUnit>.Builder()
+                .Place(veteranLeader, GridPosition.FrontBottom, false)
+                .Place(veteranBard, GridPosition.FrontCenter, false)
+                .Build(),
+            movementPoints: 4);
+
+        WorldUnit masterLeader = TestHelpers.SimpleUnit(new WorldUnitId("masterLeader"), leader);
+        WorldUnit masterBard = TestHelpers.SimpleUnit(new WorldUnitId("masterBard"), bard) with { Level = 15 };
+        WorldStack masterStack = TestHelpers.SimpleStack(
+            new WorldStackId("master"),
+            player.Id,
+            new WorldPosition(2, 0),
+            new UnitGrid<WorldUnit>.Builder()
+                .Place(masterLeader, GridPosition.FrontBottom, false)
+                .Place(masterBard, GridPosition.FrontCenter, false)
+                .Build(),
+            movementPoints: 4);
+
+        WorldUnit pairLeader = TestHelpers.SimpleUnit(new WorldUnitId("pairLeader"), leader);
+        WorldUnit pairFirstBard = TestHelpers.SimpleUnit(new WorldUnitId("pairFirstBard"), bard) with { Level = 2 };
+        WorldUnit pairSecondBard = TestHelpers.SimpleUnit(new WorldUnitId("pairSecondBard"), bard) with { Level = 5 };
+        WorldStack pairStack = TestHelpers.SimpleStack(
+            new WorldStackId("pair"),
+            player.Id,
+            new WorldPosition(3, 0),
+            new UnitGrid<WorldUnit>.Builder()
+                .Place(pairLeader, GridPosition.FrontBottom, false)
+                .Place(pairFirstBard, GridPosition.FrontCenter, false)
+                .Place(pairSecondBard, GridPosition.FrontTop, false)
+                .Build(),
+            movementPoints: 4);
+
+        WorldUnit fallenLeader = TestHelpers.SimpleUnit(new WorldUnitId("fallenLeader"), leader);
+        WorldUnit fallenBard = TestHelpers.SimpleUnit(new WorldUnitId("fallenBard"), bard) with { Level = 5, Hitpoints = 0 };
+        WorldStack fallenStack = TestHelpers.SimpleStack(
+            new WorldStackId("fallen"),
+            player.Id,
+            new WorldPosition(4, 0),
+            new UnitGrid<WorldUnit>.Builder()
+                .Place(fallenLeader, GridPosition.FrontBottom, false)
+                .Place(fallenBard, GridPosition.FrontCenter, false)
+                .Build(),
+            movementPoints: 4);
+
+        (WorldEngine engine, IEngineContext context) = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithGlobals(globals)
+            .WithDefinition(leader)
+            .WithDefinition(bard)
+            .WithDefinition(hymn)
+            .WithDefinition(ballad)
+            .WithDefinition(anthem)
+            .WithDefinition(aura)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithStack(noviceStack)
+            .WithStack(veteranStack)
+            .WithStack(masterStack)
+            .WithStack(pairStack)
+            .WithStack(fallenStack)
+            .BuildEngineWithContext();
+
+        WorldState initialState = engine.State;
+
+        engine.CheckCommand(new WorldResumeGameCommand(), [
+            new WorldGameResumedEvent(player.Id)
+        ]);
+
+        WorldUnit blessedNoviceLeader = noviceLeader with { Modifiers = [UnitModifier.FromGroup(hymn.Id)] };
+        WorldUnit blessedNoviceBard = noviceBard with { Modifiers = [UnitModifier.Native(aura.Id), UnitModifier.FromGroup(hymn.Id)] };
+
+        WorldUnit blessedVeteranLeader = veteranLeader with { Modifiers = [UnitModifier.FromGroup(ballad.Id)] };
+        WorldUnit blessedVeteranBard = veteranBard with { Modifiers = [UnitModifier.Native(aura.Id), UnitModifier.FromGroup(ballad.Id)] };
+
+        WorldUnit blessedMasterLeader = masterLeader with { Modifiers = [UnitModifier.FromGroup(anthem.Id)] };
+        WorldUnit blessedMasterBard = masterBard with { Modifiers = [UnitModifier.Native(aura.Id), UnitModifier.FromGroup(anthem.Id)] };
+
+        WorldUnit blessedPairLeader = pairLeader with { Modifiers = [UnitModifier.FromGroup(hymn.Id), UnitModifier.FromGroup(ballad.Id)] };
+        WorldUnit blessedPairFirstBard = pairFirstBard with { Modifiers = [UnitModifier.Native(aura.Id), UnitModifier.FromGroup(hymn.Id), UnitModifier.FromGroup(ballad.Id)] };
+        WorldUnit blessedPairSecondBard = pairSecondBard with { Modifiers = [UnitModifier.Native(aura.Id), UnitModifier.FromGroup(hymn.Id), UnitModifier.FromGroup(ballad.Id)] };
+
+        Assert.That(engine.State, Is.EqualTo(initialState with
+        {
+            Stacks = initialState.Stacks
+                .SetItem(noviceStack.Id, noviceStack with
+                {
+                    Units = new UnitGrid<WorldUnit>.Builder()
+                        .Place(blessedNoviceLeader, GridPosition.FrontBottom, false)
+                        .Place(blessedNoviceBard, GridPosition.FrontCenter, false)
+                        .Build()
+                })
+                .SetItem(veteranStack.Id, veteranStack with
+                {
+                    Units = new UnitGrid<WorldUnit>.Builder()
+                        .Place(blessedVeteranLeader, GridPosition.FrontBottom, false)
+                        .Place(blessedVeteranBard, GridPosition.FrontCenter, false)
+                        .Build()
+                })
+                .SetItem(masterStack.Id, masterStack with
+                {
+                    Units = new UnitGrid<WorldUnit>.Builder()
+                        .Place(blessedMasterLeader, GridPosition.FrontBottom, false)
+                        .Place(blessedMasterBard, GridPosition.FrontCenter, false)
+                        .Build()
+                })
+                .SetItem(pairStack.Id, pairStack with
+                {
+                    Units = new UnitGrid<WorldUnit>.Builder()
+                        .Place(blessedPairLeader, GridPosition.FrontBottom, false)
+                        .Place(blessedPairFirstBard, GridPosition.FrontCenter, false)
+                        .Place(blessedPairSecondBard, GridPosition.FrontTop, false)
+                        .Build()
+                })
+                .SetItem(fallenStack.Id, fallenStack with
+                {
+                    Units = new UnitGrid<WorldUnit>.Builder()
+                        .Place(fallenLeader, GridPosition.FrontBottom, false)
+                        .Place(fallenBard with { Modifiers = [UnitModifier.Native(aura.Id)] }, GridPosition.FrontCenter, false)
+                        .Build()
+                })
+        }));
+
+        Assert.That(context.UnitStats.GetWorldUnitStats(blessedNoviceLeader), Is.EqualTo(new UnitStats(
+            MaxHitpoints: 100,
+            Armor: 0,
+            Regeneration: 10,
+            Initiative: 50,
+            ExperienceKilled: 0,
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
+
+        Assert.That(context.UnitStats.GetWorldUnitStats(blessedVeteranLeader), Is.EqualTo(new UnitStats(
+            MaxHitpoints: 100,
+            Armor: 0,
+            Regeneration: 13,
+            Initiative: 50,
+            ExperienceKilled: 0,
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
+
+        Assert.That(context.UnitStats.GetWorldUnitStats(blessedMasterLeader), Is.EqualTo(new UnitStats(
+            MaxHitpoints: 100,
+            Armor: 0,
+            Regeneration: 20,
+            Initiative: 50,
+            ExperienceKilled: 0,
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
+
+        Assert.That(context.UnitStats.GetWorldUnitStats(blessedPairLeader), Is.EqualTo(new UnitStats(
+            MaxHitpoints: 100,
+            Armor: 0,
+            Regeneration: 18,
+            Initiative: 50,
+            ExperienceKilled: 0,
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
+
+        Assert.That(context.UnitStats.GetWorldUnitStats(fallenLeader), Is.EqualTo(new UnitStats(
+            MaxHitpoints: 100,
+            Armor: 0,
+            Regeneration: 5,
+            Initiative: 50,
+            ExperienceKilled: 0,
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
+    }
+
+    [Test]
+    public void LevelGainedTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(8, 1);
+
+        UnitModifierDefinition hymn = TestHelpers.SimpleModifier("hymn") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with { RegenerationPercent = 5 }
+        };
+        UnitModifierDefinition ballad = TestHelpers.SimpleModifier("ballad") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with { RegenerationPercent = 8 }
+        };
+        UnitModifierDefinition anthem = TestHelpers.SimpleModifier("anthem") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with { RegenerationPercent = 15 }
+        };
+        UnitModifierDefinition aura = TestHelpers.SimpleModifier("aura") with
+        {
+            GroupModifiers =
+            [
+                new UnitGroupModifier(UnitGroupModifierType.All, hymn.Id, [new UnitModifierCondition.Hitpoints(UnitModifierCondition.ComparisonType.Greater, 0), new UnitModifierCondition.Level(UnitModifierCondition.ComparisonType.Less, 5)]),
+                new UnitGroupModifier(UnitGroupModifierType.All, ballad.Id, [new UnitModifierCondition.Hitpoints(UnitModifierCondition.ComparisonType.Greater, 0), new UnitModifierCondition.Level(UnitModifierCondition.ComparisonType.GreaterOrEqual, 5), new UnitModifierCondition.Level(UnitModifierCondition.ComparisonType.Less, 12)]),
+                new UnitGroupModifier(UnitGroupModifierType.All, anthem.Id, [new UnitModifierCondition.Hitpoints(UnitModifierCondition.ComparisonType.Greater, 0), new UnitModifierCondition.Level(UnitModifierCondition.ComparisonType.GreaterOrEqual, 12)])
+            ]
+        };
+
+        UnitDefinition leader = TestHelpers.SimpleLeaderDefinition(
+            TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
+            movementPoints: 4, leadership: 6);
+        UnitDefinition bard = TestHelpers.SimpleUnitDefinition("bard", maxHitpoints: 50, initiative: 40, damage: 5) with
+        {
+            Level = 2,
+            NativeModifierIds = [aura.Id]
+        };
+
+        WorldPlayer human = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map) with
+        {
+            FogOfWar = TestHelpers.BuildFogOfWar(["......??"])
+        };
+        WorldPlayer ai = TestHelpers.SimplePlayer(new WorldPlayerId(2), WorldRace.Heretic, map) with
+        {
+            IsAi = true
+        };
+
+        WorldUnit aiLeader = TestHelpers.SimpleUnit(new WorldUnitId("leader"), leader);
+        WorldUnit aiBard = TestHelpers.SimpleUnit(new WorldUnitId("bard"), bard) with { Level = 4, Experience = 990 };
+
+        WorldStack humanStack = TestHelpers.SimpleStack(
+            new WorldStackId("Human"),
+            human.Id,
+            new WorldPosition(0, 0),
+            new UnitGrid<WorldUnit>.Builder()
+                .Place(TestHelpers.SimpleUnit(new WorldUnitId("humanLeader"), leader), GridPosition.FrontBottom, false)
+                .Place(TestHelpers.SimpleUnit(new WorldUnitId("humanBard"), bard) with { Level = 8 }, GridPosition.FrontTop, false)
+                .Build(),
+            movementPoints: 4);
+        WorldStack aiStack = TestHelpers.SimpleStack(
+            new WorldStackId("Ai"),
+            ai.Id,
+            new WorldPosition(7, 0),
+            new UnitGrid<WorldUnit>.Builder()
+                .Place(aiLeader, GridPosition.FrontBottom, false)
+                .Place(aiBard, GridPosition.FrontTop, false)
+                .Build(),
+            movementPoints: 4);
+
+        WorldEngine engine = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDifficulty(WorldDifficulty.Average)
+            .WithDefinition(leader)
+            .WithDefinition(bard)
+            .WithUnitDynamicUpgrade(new UnitDynamicUpgradeDefinition(bard.Id, UpgradeChangeLevel: 10, UnitDynamicUpgrade.Empty, UnitDynamicUpgrade.Empty))
+            .WithDefinition(hymn)
+            .WithDefinition(ballad)
+            .WithDefinition(anthem)
+            .WithDefinition(aura)
+            .WithDefinition(TestHelpers.SimpleLord(human.LordId, human.Race, LordCategory.Warrior))
+            .WithPlayer(human)
+            .WithDefinition(TestHelpers.SimpleLord(ai.LordId, ai.Race, LordCategory.Warrior))
+            .WithPlayer(ai)
+            .WithStack(humanStack)
+            .WithStack(aiStack)
+            .Build();
+
+        _ = engine.DispatchCommand(new WorldResumeGameCommand());
+
+        Assert.That(engine.State.Stacks[aiStack.Id].Units, Is.EqualTo(new UnitGrid<WorldUnit>.Builder()
+            .Place(aiLeader with { Modifiers = [UnitModifier.FromGroup(hymn.Id)] }, GridPosition.FrontBottom, false)
+            .Place(aiBard with { Modifiers = [UnitModifier.Native(aura.Id), UnitModifier.FromGroup(hymn.Id)] }, GridPosition.FrontTop, false)
+            .Build()));
+
+        engine.CheckCommand(new WorldEndTurnCommand(), [
+            new WorldTurnEndedEvent(human.Id),
+            new WorldTurnStartingEvent(ai.Id),
+            new WorldTurnStartedEvent(ai.Id),
+            new WorldStackMovementRestoredEvent(aiStack.Id, 4),
+            new WorldTurnResourcesGeneratedEvent(ai.Id, new WorldResourceSet(100, 0, 0, 0, 25, 0)),
+            new WorldUnitExperienceGainedEvent(new WorldUnitGroup.Stack(aiStack.Id), aiLeader.Id, 20),
+            new WorldUnitUpgradedEvent(new WorldUnitGroup.Stack(aiStack.Id), aiBard.Id, bard.Id, 5, 50)
+        ]);
+
+        Assert.That(engine.State.Stacks[aiStack.Id].Units, Is.EqualTo(new UnitGrid<WorldUnit>.Builder()
+            .Place(aiLeader with { Experience = 20, Modifiers = [UnitModifier.FromGroup(ballad.Id)] }, GridPosition.FrontBottom, false)
+            .Place(aiBard with { Level = 5, Experience = 0, Modifiers = [UnitModifier.Native(aura.Id), UnitModifier.FromGroup(ballad.Id)] }, GridPosition.FrontTop, false)
             .Build()));
     }
 }

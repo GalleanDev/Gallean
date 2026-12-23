@@ -584,6 +584,14 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
             throw new InvalidDataException($"Group unit modifier '{groupModifier.ModifierId}' was not found.");
         }
 
+        foreach (Db.UnitModifierCondition condition in groupModifier.Conditions)
+        {
+            if (!IsUnitGroupModifierCondition(condition.Type))
+            {
+                throw new InvalidDataException($"Group unit modifier condition '{condition.Type}' is not supported.");
+            }
+        }
+
         UnitGroupModifierType type = groupModifier.Type switch
         {
             Db.UnitGroupModifierType.All => UnitGroupModifierType.All,
@@ -591,7 +599,35 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
             Db.UnitGroupModifierType.LineNeighbor => UnitGroupModifierType.LineNeighbor
         };
 
-        return new UnitGroupModifier(type, new UnitModifierDefinitionId(groupModifier.ModifierId), groupModifier.OnDeath);
+        return new UnitGroupModifier(
+            type,
+            new UnitModifierDefinitionId(groupModifier.ModifierId),
+            [.. groupModifier.Conditions.Select(condition => ConvertUnitModifierCondition(globalDb, condition))]);
+    }
+
+    private static bool IsUnitGroupModifierCondition(Db.UnitModifierConditionType type)
+    {
+        return type switch
+        {
+            Db.UnitModifierConditionType.Hitpoints => true,
+            Db.UnitModifierConditionType.Level => true,
+            Db.UnitModifierConditionType.Small => true,
+            Db.UnitModifierConditionType.Large => true,
+            Db.UnitModifierConditionType.LeaderCategory => true,
+            Db.UnitModifierConditionType.Unit => true,
+            Db.UnitModifierConditionType.HitpointsPercent => false,
+            Db.UnitModifierConditionType.HasModifier => false,
+            Db.UnitModifierConditionType.NoModifier => false,
+            Db.UnitModifierConditionType.Armor => false,
+            Db.UnitModifierConditionType.Initiative => false,
+            Db.UnitModifierConditionType.QuantityDamage => false,
+            Db.UnitModifierConditionType.Power => false,
+            Db.UnitModifierConditionType.AttackClass => false,
+            Db.UnitModifierConditionType.AttackReach => false,
+            Db.UnitModifierConditionType.AttackSource => false,
+            Db.UnitModifierConditionType.SecondaryAttackClass => false,
+            Db.UnitModifierConditionType.NoSecondaryAttack => false
+        };
     }
 
     private static UnitModifierConditionalEffects CreateUnitModifierConditionalEffects(

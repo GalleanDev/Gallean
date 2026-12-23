@@ -9,7 +9,7 @@ public static partial class Db
     public record UnitGroupModifier(
         [property: DataLookupKey, JsonPropertyName("BELONGS_TO")] Id BelongsToId,
         [property: JsonPropertyName("MODIF_ID")] Id ModifierId,
-        [property: JsonPropertyName("TYPE")] UnitGroupModifierType Type = UnitGroupModifierType.All,
-        [property: JsonPropertyName("ON_DEATH")] bool OnDeath = false
+        [property: JsonPropertyName("CONDITIONS")] IReadOnlyList<UnitModifierCondition> Conditions,
+        [property: JsonPropertyName("TYPE")] UnitGroupModifierType Type = UnitGroupModifierType.All
     );
 }
