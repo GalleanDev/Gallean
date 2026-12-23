@@ -1691,6 +1691,91 @@ public sealed class WorldEngineScenarioEventEffectTests
     }
 
     [Test]
+    public void CreateStackEffectOversizedStackTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(1, 1);
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Human, map);
+        UnitDefinition leader = TestHelpers.SimpleLeaderDefinition(
+            TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
+            movementPoints: 6, leadership: 2);
+        UnitDefinition soldier = TestHelpers.SimpleUnitDefinition("soldier", maxHitpoints: 80, initiative: 40, damage: 10);
+        UnitDefinition beast = TestHelpers.SimpleUnitDefinition("beast", maxHitpoints: 200, initiative: 30, damage: 30) with { IsLarge = true };
+        ScenarioStackTemplateId templateId = new("Template1");
+
+        ScenarioStackTemplateDefinition template = new(
+            templateId,
+            player.Id,
+            TestHelpers.NeutralSubrace.Id,
+            new UnitGrid<ScenarioStackTemplateUnit>.Builder()
+                .Place(new ScenarioStackTemplateUnit(leader.Id, 100, 1, [], null), GridPosition.FrontTop, false)
+                .Place(new ScenarioStackTemplateUnit(soldier.Id, 80, 1, [], null), GridPosition.BackTop, false)
+                .Place(new ScenarioStackTemplateUnit(beast.Id, 200, 1, [], null), GridPosition.FrontBottom, true)
+                .Build(),
+            WorldStackOrder.Normal.Instance,
+            Direction: null,
+            AiPriority: 3);
+
+        ScenarioLocationDefinition location = new(new ScenarioLocationId("Camp"), new ScenarioTextId("Camp"), new WorldPosition(0, 0), 0);
+
+        ScenarioEventDefinition scenarioEvent = new(
+            new ScenarioEventId("Event1"),
+            [WorldRace.Human],
+            [WorldRace.Human],
+            [new ScenarioEventFrequencyCondition(1)],
+            [new ScenarioEventCreateStackEffect(templateId, location.Id)],
+            Enabled: true,
+            OccurOnce: true,
+            Chance: 100,
+            Order: 0);
+
+        WorldEngine engine = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(leader)
+            .WithDefinition(soldier)
+            .WithDefinition(beast)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithScenarioLocation(location)
+            .WithScenarioStackTemplate(template)
+            .WithScenarioEvent(scenarioEvent)
+            .Build();
+
+        WorldStack created = TestHelpers.SimpleStack(
+                new WorldStackId("Stack0001"),
+                player.Id,
+                new WorldPosition(0, 0),
+                new UnitGrid<WorldUnit>.Builder()
+                    .Place(TestHelpers.SimpleUnit(new WorldUnitId("Unit0001"), beast), GridPosition.FrontBottom, true)
+                    .Place(TestHelpers.SimpleUnit(new WorldUnitId("Unit0002"), leader) with { Name = new LeaderUnitName(new LeaderNameId(WorldRace.Human, true, 0)) }, GridPosition.FrontTop, false)
+                    .Place(TestHelpers.SimpleUnit(new WorldUnitId("Unit0003"), soldier), GridPosition.BackTop, false)
+                    .Build(),
+                movementPoints: 6) with
+            {
+                SourceTemplateId = templateId
+            };
+
+        engine.CheckCommand(new WorldStartGameCommand(), [
+            new WorldTurnStartingEvent(player.Id),
+            new WorldTurnStartedEvent(player.Id),
+            new WorldTurnResourcesGeneratedEvent(player.Id, new WorldResourceSet(100, 0, 0, 25, 0, 0)),
+            new WorldScenarioEventTriggeringEvent(scenarioEvent.Id, player.Id, new ScenarioEventTurnStartedTrigger(player.Id)),
+            new WorldStackCreatedEvent(created, WorldResourceSet.Empty),
+            new WorldScenarioEventTriggeredEvent(scenarioEvent.Id, player.Id, new ScenarioEventTurnStartedTrigger(player.Id))
+        ]);
+
+        Assert.That(engine.State, Is.EqualTo(
+            engine.State with
+            {
+                Stacks = engine.State.Stacks.SetItem(created.Id, created),
+                ScenarioState = WorldScenarioState.Empty with
+                {
+                    EventStates = ImmutableSortedDictionary<ScenarioEventId, bool>.Empty.Add(scenarioEvent.Id, false)
+                }
+            }));
+    }
+
+    [Test]
     public void CreateStackEffectOccupiedCenterTest()
     {
         WorldMap map = TestHelpers.SimpleMap(3, 1);

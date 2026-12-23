@@ -587,4 +587,137 @@ public sealed class WorldEngineAutoFitStackTests
             WorldCommandError.LeaderDead
         );
     }
+
+    [Test]
+    public void OversizedStackTest()
+    {
+        WorldMap map = TestHelpers.BuildMap([
+            "^^^^^^",
+            "^^^^^^",
+            "^^^^^^",
+            "^^^..."
+        ]);
+        UnitDefinition leaderDefinition = TestHelpers.SimpleLeaderDefinition(
+            TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
+            movementPoints: 20, leadership: 2);
+        UnitDefinition unitDefinition = TestHelpers.SimpleUnitDefinition("unit", maxHitpoints: 100, initiative: 50, damage: 10);
+        WorldUnit leader = TestHelpers.SimpleUnit(new WorldUnitId("leader"), leaderDefinition);
+        WorldUnit unit1 = TestHelpers.SimpleUnit(new WorldUnitId("unit1"), unitDefinition);
+        WorldUnit unit2 = TestHelpers.SimpleUnit(new WorldUnitId("unit2"), unitDefinition);
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map);
+        WorldCityDefinition cityDefinition = TestHelpers.SimpleCityDefinition(
+            new WorldCityDefinitionId(WorldRace.Undead, 1),
+            WorldResourceSet.Empty);
+        WorldCity city = TestHelpers.SimpleCity(
+            new WorldFortificationId("city"),
+            cityDefinition,
+            player.Id,
+            new WorldPosition(3, 3),
+            UnitGrid<WorldUnit>.Empty);
+        WorldStack stack = TestHelpers.SimpleStack(
+            new WorldStackId("stack"),
+            player.Id,
+            city.Entrance,
+            new UnitGrid<WorldUnit>.Builder()
+                .Place(leader, GridPosition.FrontBottom, false)
+                .Place(unit1, GridPosition.FrontCenter, false)
+                .Place(unit2, GridPosition.FrontTop, false)
+                .Build(),
+            movementPoints: 20);
+
+        WorldEngine engine = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(leaderDefinition)
+            .WithDefinition(unitDefinition)
+            .WithDefinition(cityDefinition)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithCity(city)
+            .WithStack(stack)
+            .Build();
+
+        _ = engine.DispatchCommand(new WorldStartGameCommand());
+
+        UnitGrid<WorldUnit> expectedStack = new UnitGrid<WorldUnit>.Builder()
+            .Place(leader, GridPosition.BackCenter, false)
+            .Place(unit1, GridPosition.BackBottom, false)
+            .Build();
+        UnitGrid<WorldUnit> expectedGarrison = new UnitGrid<WorldUnit>.Builder()
+            .Place(unit2, GridPosition.BackCenter, false)
+            .Build();
+
+        engine.CheckCommand(
+            new WorldAutoFitStackCommand(stack.Id),
+            [new WorldStackAutoFittedEvent(stack.Id, expectedStack, expectedGarrison, WorldInventory.Empty, WorldInventory.Empty, LeaderEquipment.Empty)]
+        );
+
+        Assert.That(engine.State, Is.EqualTo(
+            engine.State with
+            {
+                Fortifications = engine.State.Fortifications.SetItem(city.Id, city with { Garrison = expectedGarrison }),
+                Stacks = engine.State.Stacks.SetItem(stack.Id, stack with { Units = expectedStack })
+            }));
+    }
+
+    [Test]
+    public void OversizedStackSmallCityTest()
+    {
+        WorldMap map = TestHelpers.BuildMap([
+            "^^^^^^",
+            "^^^^^^",
+            "^^^^^^",
+            "^^^..."
+        ]);
+        UnitDefinition leaderDefinition = TestHelpers.SimpleLeaderDefinition(
+            TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
+            movementPoints: 20, leadership: 2);
+        UnitDefinition unitDefinition = TestHelpers.SimpleUnitDefinition("unit", maxHitpoints: 100, initiative: 50, damage: 10);
+        WorldUnit leader = TestHelpers.SimpleUnit(new WorldUnitId("leader"), leaderDefinition);
+        WorldUnit unit1 = TestHelpers.SimpleUnit(new WorldUnitId("unit1"), unitDefinition);
+        WorldUnit unit2 = TestHelpers.SimpleUnit(new WorldUnitId("unit2"), unitDefinition);
+        WorldUnit unit3 = TestHelpers.SimpleUnit(new WorldUnitId("unit3"), unitDefinition);
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map);
+        WorldCityDefinition cityDefinition = TestHelpers.SimpleCityDefinition(
+            new WorldCityDefinitionId(WorldRace.Undead, 1),
+            WorldResourceSet.Empty);
+        WorldCity city = TestHelpers.SimpleCity(
+            new WorldFortificationId("city"),
+            cityDefinition,
+            player.Id,
+            new WorldPosition(3, 3),
+            UnitGrid<WorldUnit>.Empty);
+        WorldStack stack = TestHelpers.SimpleStack(
+            new WorldStackId("stack"),
+            player.Id,
+            city.Entrance,
+            new UnitGrid<WorldUnit>.Builder()
+                .Place(leader, GridPosition.FrontBottom, false)
+                .Place(unit1, GridPosition.FrontCenter, false)
+                .Place(unit2, GridPosition.FrontTop, false)
+                .Place(unit3, GridPosition.BackBottom, false)
+                .Build(),
+            movementPoints: 20);
+
+        WorldEngine engine = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(leaderDefinition)
+            .WithDefinition(unitDefinition)
+            .WithDefinition(cityDefinition)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithCity(city)
+            .WithStack(stack)
+            .Build();
+
+        _ = engine.DispatchCommand(new WorldStartGameCommand());
+
+        engine.CheckCommand(new WorldAutoFitStackCommand(stack.Id), []);
+
+        Assert.That(engine.State, Is.EqualTo(
+            engine.State with
+            {
+                Fortifications = engine.State.Fortifications.SetItem(city.Id, city),
+                Stacks = engine.State.Stacks.SetItem(stack.Id, stack)
+            }));
+    }
 }

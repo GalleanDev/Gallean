@@ -2022,18 +2022,19 @@ public static class ScenarioLoader
         GlobalVariables globals)
     {
         (WorldUnit placeholder, _, _) = stack.GetLeader(definitions);
+        UnitDefinition scenarioLeaderDefinition = definitions.GetUnit(scenarioLeader.Unit.DefinitionId);
 
-        WorldStackBuilder builder = new(definitions);
+        UnitGrid<WorldUnit>.Builder builder = new();
 
         foreach ((WorldUnit unit, GridPosition position) in stack.Units.GetUnits())
         {
             if (ReferenceEquals(unit, placeholder))
             {
-                builder.PlaceUnit(scenarioLeader.Unit with { Id = placeholder.Id }, position);
+                builder.Place(scenarioLeader.Unit with { Id = placeholder.Id }, position, scenarioLeaderDefinition.IsLarge);
             }
             else
             {
-                builder.PlaceUnit(unit, position);
+                builder.Place(unit, position, stack.Units.IsLargeAt(position));
             }
         }
 

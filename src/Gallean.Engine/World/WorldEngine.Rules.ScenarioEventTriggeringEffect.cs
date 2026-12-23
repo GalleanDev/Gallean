@@ -701,7 +701,7 @@ internal partial class WorldEngine
 
         private static UnitGrid<WorldUnit> CreateUnits(UnitGrid<ScenarioStackTemplateUnit> templateUnits, WorldState state, IEngineContext context)
         {
-            WorldStackBuilder builder = new(context.Definitions);
+            UnitGrid<WorldUnit>.Builder builder = new();
             IEnumerable<WorldUnitId> ids = WorldCommandHelpers.GenerateUnitIds(state);
 
             foreach (((ScenarioStackTemplateUnit unit, GridPosition position), WorldUnitId id) in templateUnits.GetUnits().Zip(ids))
@@ -709,7 +709,7 @@ internal partial class WorldEngine
                 UnitDefinition definition = context.Definitions.GetUnit(unit.DefinitionId);
                 UnitName? name = unit.Name ?? LeaderNameCalculator.TryGetName(definition, context.Definitions, context.Random);
 
-                builder.PlaceUnit(new WorldUnit(id, unit.DefinitionId, unit.Hitpoints, Experience: 0, unit.Level, unit.Modifiers, name, IsTypeLocked: false), position);
+                builder.Place(new WorldUnit(id, unit.DefinitionId, unit.Hitpoints, Experience: 0, unit.Level, unit.Modifiers, name, IsTypeLocked: false), position, definition.IsLarge);
             }
 
             return builder.Build();

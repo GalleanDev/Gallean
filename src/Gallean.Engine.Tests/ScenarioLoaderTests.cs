@@ -4165,6 +4165,141 @@ public sealed class ScenarioLoaderTests
     }
 
     [Test]
+    public void StartingLeaderOversizedStackTest()
+    {
+        ScenarioId scenarioId = new("S201SC0000");
+        Db.ScenarioId dbScenarioId = new("S201SC0000");
+
+        List<Db.ScenarioUnit> units =
+        [
+            .. scenarioDb.ScenarioUnitsByScenarioAndUnitId[dbScenarioId].Values,
+            new(dbScenarioId, new Db.Id("S201UN9001"), Hp: 100, Xp: 0, Creation: 0, new Db.Id("G000UU0001"), Level: 1, Transf: false, DynLevel: false),
+            new(dbScenarioId, new Db.Id("S201UN9002"), Hp: 100, Xp: 0, Creation: 0, new Db.Id("G000UU0001"), Level: 1, Transf: false, DynLevel: false),
+            new(dbScenarioId, new Db.Id("S201UN9003"), Hp: 100, Xp: 0, Creation: 0, new Db.Id("G000UU0001"), Level: 1, Transf: false, DynLevel: false),
+            new(dbScenarioId, new Db.Id("S201UN9004"), Hp: 100, Xp: 0, Creation: 0, new Db.Id("G000UU0001"), Level: 1, Transf: false, DynLevel: false)
+        ];
+
+        Db.Id capitalStackId = new("S201KC0000");
+        Dictionary<Db.Id, Db.ScenarioUnitGroup> unitGroups = new(scenarioDb.ScenarioUnitGroupsByScenarioAndGroupId[dbScenarioId])
+        {
+            [capitalStackId] = new Db.ScenarioUnitGroup(
+                dbScenarioId,
+                capitalStackId,
+                new Db.Id("S201UN0001"),
+                new Db.Id("S201UN9001"),
+                new Db.Id("S201UN9002"),
+                new Db.Id("S201UN9003"),
+                new Db.Id("S201UN9004"),
+                Unit5Id: null,
+                Pos0: 1,
+                Pos1: 2,
+                Pos2: 0,
+                Pos3: 3,
+                Pos4: 4,
+                Pos5: -1)
+        };
+
+        ScenarioDatabase partyDb = scenarioDb with
+        {
+            ScenarioUnitsByScenarioAndUnitId = new Dictionary<Db.ScenarioId, IReadOnlyDictionary<Db.Id, Db.ScenarioUnit>>(
+                scenarioDb.ScenarioUnitsByScenarioAndUnitId)
+            {
+                [dbScenarioId] = units.ToDictionary(row => row.UnitId)
+            },
+            ScenarioUnitGroupsByScenarioAndGroupId = new Dictionary<Db.ScenarioId, IReadOnlyDictionary<Db.Id, Db.ScenarioUnitGroup>>(
+                scenarioDb.ScenarioUnitGroupsByScenarioAndGroupId)
+            {
+                [dbScenarioId] = unitGroups
+            }
+        };
+
+        ScenarioConfiguration configuration = new([new ScenarioPlayerConfiguration(WorldRace.Human, LordCategory.Warrior, new WorldObjectVariant(0), new UnitDefinitionId("G000UU0019"), LeaderName: "")], WorldDifficulty.Average, Leader: null);
+        Scenario scenario = ScenarioLoader.Create(globalDb, partyDb, campaignDb, scenarioId, definitions, globals, configuration);
+
+        UnitGrid<WorldUnit> expectedUnits = new UnitGrid<WorldUnit>.Builder()
+            .Place(
+                new WorldUnit(
+                    new WorldUnitId("S201UN0001"),
+                    new UnitDefinitionId("G000UU0019"),
+                    Hitpoints: 285,
+                    Experience: 0,
+                    Level: 10,
+                    [UnitModifier.FromFortification(new UnitModifierDefinitionId("G000UM6001"))],
+                    Name: new ScenarioUnitName(new ScenarioTextId("S201UN0001:NAME_TXT:0")),
+                    IsTypeLocked: false),
+                GridPosition.FrontCenter,
+                false)
+            .Place(
+                new WorldUnit(
+                    new WorldUnitId("S201UN9001"),
+                    new UnitDefinitionId("G000UU0001"),
+                    Hitpoints: 100,
+                    Experience: 0,
+                    Level: 1,
+                    [UnitModifier.FromFortification(new UnitModifierDefinitionId("G000UM6001"))],
+                    Name: null,
+                    IsTypeLocked: false),
+                GridPosition.FrontTop,
+                false)
+            .Place(
+                new WorldUnit(
+                    new WorldUnitId("S201UN9002"),
+                    new UnitDefinitionId("G000UU0001"),
+                    Hitpoints: 100,
+                    Experience: 0,
+                    Level: 1,
+                    [UnitModifier.FromFortification(new UnitModifierDefinitionId("G000UM6001"))],
+                    Name: null,
+                    IsTypeLocked: false),
+                GridPosition.BackTop,
+                false)
+            .Place(
+                new WorldUnit(
+                    new WorldUnitId("S201UN9003"),
+                    new UnitDefinitionId("G000UU0001"),
+                    Hitpoints: 100,
+                    Experience: 0,
+                    Level: 1,
+                    [UnitModifier.FromFortification(new UnitModifierDefinitionId("G000UM6001"))],
+                    Name: null,
+                    IsTypeLocked: false),
+                GridPosition.BackCenter,
+                false)
+            .Place(
+                new WorldUnit(
+                    new WorldUnitId("S201UN9004"),
+                    new UnitDefinitionId("G000UU0001"),
+                    Hitpoints: 100,
+                    Experience: 0,
+                    Level: 1,
+                    [UnitModifier.FromFortification(new UnitModifierDefinitionId("G000UM6001"))],
+                    Name: null,
+                    IsTypeLocked: false),
+                GridPosition.FrontBottom,
+                false)
+            .Build();
+
+        Assert.That(scenario.State.Stacks[new WorldStackId("S201KC0000")], Is.EqualTo(new WorldStack(
+            new WorldStackId("S201KC0000"),
+            new WorldPlayerId(2),
+            new WorldPosition(109, 31),
+            WorldStackDirection.SouthWest,
+            expectedUnits,
+            MovementPoints: 29,
+            WorldInventory.Empty,
+            LeaderEquipment.Empty,
+            new WorldSubraceId("S201SR0001"),
+            AiPriority: 3,
+            AiIgnore: false,
+            Concealed: false,
+            WorldStackOrder.Normal.Instance,
+            ExpirationTurn: null,
+            PendingLeaderUpgrades: 9,
+            BattlesWon: 0,
+            SourceTemplateId: null)));
+    }
+
+    [Test]
     public void LeaderNameTest()
     {
         ScenarioConfiguration configuration = new([new ScenarioPlayerConfiguration(WorldRace.Human, LordCategory.Warrior, new WorldObjectVariant(0), new UnitDefinitionId("G000UU0019"), "  Aldric ")], WorldDifficulty.Average, Leader: null);
