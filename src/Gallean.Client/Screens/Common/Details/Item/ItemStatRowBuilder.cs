@@ -40,12 +40,12 @@ internal static partial class ItemStatRowBuilder
 
     private static StatRowViewModel CreateRow(IconMoniker icon, string label)
     {
-        return new StatRowViewModel(icon, label, new StatValueViewModel(TextSpans.Empty, 0), null, null);
+        return new StatRowViewModel(icon, label, new StatValueViewModel(TextSpans.Empty, 0), null, null, null);
     }
 
     private static StatRowViewModel CreateRow(IconMoniker icon, string label, string value)
     {
-        return new StatRowViewModel(icon, label, new StatValueViewModel(TextSpans.FromText(value), 0), null, null);
+        return new StatRowViewModel(icon, label, new StatValueViewModel(TextSpans.FromText(value), 0), null, null, null);
     }
 
     private static IEnumerable<StatRowViewModel> BuildAttackRows(UnitAttackDefinition attack, string? accuracyNote, IGameTextProvider texts)
@@ -55,8 +55,8 @@ internal static partial class ItemStatRowBuilder
             StatValueViewModel targets = new(UnitAttackFormatter.FormatTargets(attack.Reach, texts), 0);
             string? reachName = UnitAttackFormatter.FormatReachName(attack.Reach, texts);
 
-            yield return new StatRowViewModel(IconMoniker.Target, Tr("Targets"), targets, null, reachName);
-            yield return new StatRowViewModel(IconMoniker.Accuracy, Tr("Accuracy"), new StatValueViewModel(TextSpans.FromText($"{attack.Accuracy}%"), 0), null, accuracyNote);
+            yield return new StatRowViewModel(IconMoniker.Target, Tr("Targets"), targets, null, reachName, null);
+            yield return new StatRowViewModel(IconMoniker.Accuracy, Tr("Accuracy"), new StatValueViewModel(TextSpans.FromText($"{attack.Accuracy}%"), 0), null, accuracyNote, null);
         }
     }
 

@@ -160,6 +160,15 @@ public sealed class UnitStatsProvider(
         return stats with { Damage = Math.Min(stats.Damage + damageChange, stats.MaxDamage) };
     }
 
+    public ImmutableArray<UnitAttackReachPreview> GetBattleAttackReachPreviews(BattleState state, BattleUnitId unitId, UnitAttackDefinition attack)
+    {
+        BattleUnit unit = state.GetUnit(unitId);
+        UnitDefinition definition = definitions.GetUnit(unit.DefinitionId);
+        UnitAttackStats stats = GetBattleAttackStats(state, unitId, attack);
+
+        return UnitAttackReachCalculator.GetPreviews(stats.Reach, attack.Type, unit.Level - definition.Level);
+    }
+
     private static int GetDamageChange(BattleAbstractStatusEffect effect, int damage)
     {
         return effect switch
@@ -258,6 +267,14 @@ public sealed class UnitStatsProvider(
     public UnitAttackStats GetWorldAttackStats(WorldUnit unit, UnitAttackDefinition attack)
     {
         return GetAttackStats(definitions.GetUnit(unit.DefinitionId), unit.Level, unit.Hitpoints, unit.Modifiers, attack);
+    }
+
+    public ImmutableArray<UnitAttackReachPreview> GetWorldAttackReachPreviews(WorldUnit unit, UnitAttackDefinition attack)
+    {
+        UnitDefinition definition = definitions.GetUnit(unit.DefinitionId);
+        UnitAttackStats stats = GetWorldAttackStats(unit, attack);
+
+        return UnitAttackReachCalculator.GetPreviews(stats.Reach, attack.Type, unit.Level - definition.Level);
     }
 
     public LeaderAbility GetWorldUnitAbilities(WorldUnit unit)

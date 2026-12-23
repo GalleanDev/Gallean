@@ -5,4 +5,5 @@ internal sealed record StatRowViewModel(
     string Label,
     StatValueViewModel Value,
     StatValueViewModel? SecondaryValue,
-    string? Note);
+    string? Note,
+    AttackReachViewModel? Reach);

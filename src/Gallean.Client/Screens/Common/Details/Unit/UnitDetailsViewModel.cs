@@ -37,7 +37,7 @@ internal sealed record UnitDetailsViewModel(
     private const int MinVisiblePermanentModifierCount = 2;
     private const int PermanentModifierOverflowIconLimit = 4;
 
-    private sealed record AttackDetails(UnitAttackDefinition Attack, UnitAttackStats BaseStats, UnitAttackStats Stats);
+    private sealed record AttackDetails(UnitAttackDefinition Attack, UnitAttackStats BaseStats, UnitAttackStats Stats, ImmutableArray<UnitAttackReachPreview> ReachPreviews);
 
     private static readonly ImmutableArray<Func<UnitWardCategory, UnitWard>> CommonWardTypes =
     [
@@ -131,7 +131,8 @@ internal sealed record UnitDetailsViewModel(
         AttackDetails attackDetails = new(
             attacks.Attack,
             stats.GetWorldAttackStats(baseUnit, attacks.Attack),
-            stats.GetBattleAttackStats(state, unitId, attacks.Attack));
+            stats.GetBattleAttackStats(state, unitId, attacks.Attack),
+            stats.GetBattleAttackReachPreviews(state, unitId, attacks.Attack));
         UnitExperience experience = stats.GetBattleUnitExperience(state, unitId);
 
         if (state.Outcome is not null)
@@ -158,7 +159,8 @@ internal sealed record UnitDetailsViewModel(
             secondaryAttackDetails = new AttackDetails(
                 attacks.SecondaryAttack,
                 stats.GetWorldAttackStats(baseUnit, attacks.SecondaryAttack),
-                stats.GetBattleAttackStats(state, unitId, attacks.SecondaryAttack));
+                stats.GetBattleAttackStats(state, unitId, attacks.SecondaryAttack),
+                stats.GetBattleAttackReachPreviews(state, unitId, attacks.SecondaryAttack));
         }
         else
         {
@@ -173,7 +175,8 @@ internal sealed record UnitDetailsViewModel(
             alternativeAttackDetails = new AttackDetails(
                 alternativeAttack,
                 stats.GetWorldAttackStats(baseUnit, alternativeAttack),
-                stats.GetBattleAttackStats(state, unitId, alternativeAttack));
+                stats.GetBattleAttackStats(state, unitId, alternativeAttack),
+                stats.GetBattleAttackReachPreviews(state, unitId, alternativeAttack));
         }
         else
         {
@@ -189,6 +192,7 @@ internal sealed record UnitDetailsViewModel(
             attackDetails,
             secondaryAttackDetails,
             alternativeAttackDetails,
+            unit.Side,
             unit.Hitpoints,
             unit.Level,
             experience,
@@ -219,7 +223,8 @@ internal sealed record UnitDetailsViewModel(
         AttackDetails attackDetails = new(
             attacks.Attack,
             stats.GetWorldAttackStats(baseUnit, attacks.Attack),
-            stats.GetWorldAttackStats(unit, attacks.Attack));
+            stats.GetWorldAttackStats(unit, attacks.Attack),
+            stats.GetWorldAttackReachPreviews(unit, attacks.Attack));
         IReadOnlyList<UnitModifierViewModel> modifiers = UnitModifierViewModel.CreateAll(unit, definitions, texts);
         UnitExperience experience = stats.GetWorldUnitExperience(unit);
         bool isUpgradeBlocked = CheckUpgradeBlocked(unit.DefinitionId, unit.IsTypeLocked, experience, owner, stats);
@@ -238,7 +243,8 @@ internal sealed record UnitDetailsViewModel(
             secondaryAttackDetails = new AttackDetails(
                 attacks.SecondaryAttack,
                 stats.GetWorldAttackStats(baseUnit, attacks.SecondaryAttack),
-                stats.GetWorldAttackStats(unit, attacks.SecondaryAttack));
+                stats.GetWorldAttackStats(unit, attacks.SecondaryAttack),
+                stats.GetWorldAttackReachPreviews(unit, attacks.SecondaryAttack));
         }
         else
         {
@@ -253,7 +259,8 @@ internal sealed record UnitDetailsViewModel(
             alternativeAttackDetails = new AttackDetails(
                 alternativeAttack,
                 stats.GetWorldAttackStats(baseUnit, alternativeAttack),
-                stats.GetWorldAttackStats(unit, alternativeAttack));
+                stats.GetWorldAttackStats(unit, alternativeAttack),
+                stats.GetWorldAttackReachPreviews(unit, alternativeAttack));
         }
         else
         {
@@ -269,6 +276,7 @@ internal sealed record UnitDetailsViewModel(
             attackDetails,
             secondaryAttackDetails,
             alternativeAttackDetails,
+            BattleSide.Attacker,
             unit.Hitpoints,
             unit.Level,
             experience,
@@ -309,6 +317,7 @@ internal sealed record UnitDetailsViewModel(
         AttackDetails attackDetails,
         AttackDetails? secondaryAttackDetails,
         AttackDetails? alternativeAttackDetails,
+        BattleSide side,
         int hitpoints,
         int level,
         UnitExperience experience,
@@ -436,16 +445,16 @@ internal sealed record UnitDetailsViewModel(
 
         List<StatRowViewModel> rows =
         [
-            new(IconMoniker.Target, Tr("Targets"), targets, alternativeTargets, targetsNote),
-            new(IconMoniker.Armor, Tr("Armor"), new StatValueViewModel(TextSpans.FromText(baseStats.Armor.ToString()), unitStats.Armor - baseStats.Armor), null, null),
-            new(IconMoniker.Accuracy, Tr("Accuracy"), CreateAccuracy(attackDetails), secondaryAccuracy ?? alternativeAccuracy, accuracyNote),
-            new(IconMoniker.Initiative, Tr("Initiative"), new StatValueViewModel(TextSpans.FromText(baseStats.Initiative.ToString()), unitStats.Initiative - baseStats.Initiative), null, null)
+            new(IconMoniker.Target, Tr("Targets"), targets, alternativeTargets, targetsNote, CreateReach(attackDetails, alternativeAttackDetails, side)),
+            new(IconMoniker.Armor, Tr("Armor"), new StatValueViewModel(TextSpans.FromText(baseStats.Armor.ToString()), unitStats.Armor - baseStats.Armor), null, null, null),
+            new(IconMoniker.Accuracy, Tr("Accuracy"), CreateAccuracy(attackDetails), secondaryAccuracy ?? alternativeAccuracy, accuracyNote, null),
+            new(IconMoniker.Initiative, Tr("Initiative"), new StatValueViewModel(TextSpans.FromText(baseStats.Initiative.ToString()), unitStats.Initiative - baseStats.Initiative), null, null, null)
         ];
 
         StatRowViewModel? leadershipRow;
         if (definition.LeaderCategory is not null)
         {
-            leadershipRow = new StatRowViewModel(IconMoniker.Leadership, Tr("Leadership"), new StatValueViewModel(TextSpans.FromText(leadership.ToString()), 0), null, null);
+            leadershipRow = new StatRowViewModel(IconMoniker.Leadership, Tr("Leadership"), new StatValueViewModel(TextSpans.FromText(leadership.ToString()), 0), null, null, null);
         }
         else
         {
@@ -681,6 +690,33 @@ internal sealed record UnitDetailsViewModel(
         else
         {
             return UnitAttackFormatter.FormatType(attackDetails.Attack.Type);
+        }
+    }
+
+    private static AttackReachViewModel? CreateReach(AttackDetails attackDetails, AttackDetails? alternativeAttackDetails, BattleSide side)
+    {
+        List<AttackReachDiagram> diagrams = [];
+
+        foreach (UnitAttackReachPreview preview in attackDetails.ReachPreviews)
+        {
+            diagrams.Add(AttackReachDiagramBuilder.Build(preview, side));
+        }
+
+        if (alternativeAttackDetails is not null)
+        {
+            foreach (UnitAttackReachPreview preview in alternativeAttackDetails.ReachPreviews)
+            {
+                diagrams.Add(AttackReachDiagramBuilder.Build(preview, side));
+            }
+        }
+
+        if (diagrams.Count > 0)
+        {
+            return new AttackReachViewModel(diagrams);
+        }
+        else
+        {
+            return null;
         }
     }
 

@@ -55,6 +55,57 @@ internal static class AttackAreaCalculator
         return positions;
     }
 
+    public static IReadOnlyList<IReadOnlyList<GridPosition>> GetRandomPickPositions(
+        GridPosition fromPosition,
+        bool isLarge,
+        UnitAttackPickType type)
+    {
+        List<GridPosition> positions = [];
+
+        for (int flank = 0; flank < GridPosition.FlankCount; flank++)
+        {
+            for (int line = 0; line < GridPosition.LineCount; line++)
+            {
+                positions.Add(new GridPosition(line, flank));
+            }
+        }
+
+        return type switch
+        {
+            UnitAttackPickType.LineNeighbor =>
+                [[.. positions.Where(position => IsWithinOneFlank(position) && position.Line == fromPosition.Line)]],
+            UnitAttackPickType.LineNeighborBothLines when isLarge =>
+                [[.. positions.Where(position => IsWithinOneFlank(position) && position.Line == fromPosition.Line)], [.. positions.Where(IsWithinOneFlank)]],
+            UnitAttackPickType.LineNeighborBothLines =>
+                [[.. positions.Where(position => IsWithinOneFlank(position) && position.Line == fromPosition.Line)]],
+            UnitAttackPickType.Neighbor =>
+                [[.. positions.Where(IsWithinOneFlank)]],
+            UnitAttackPickType.Any =>
+                [positions],
+            UnitAttackPickType.AnyExceptAttacker =>
+                [positions],
+            UnitAttackPickType.BackLineFirst =>
+                [[.. positions.Where(position => position.IsBackLine)], [.. positions.Where(position => position.IsFrontLine)]]
+        };
+
+        bool IsWithinOneFlank(GridPosition position)
+        {
+            return Math.Abs(position.Flank - fromPosition.Flank) <= 1;
+        }
+    }
+
+    public static int GetRandomPickCount(UnitAttackArea.RandomPick pick, int levelDifference)
+    {
+        if (pick.LevelsPerCount is null)
+        {
+            return pick.Count;
+        }
+        else
+        {
+            return pick.Count * (levelDifference / pick.LevelsPerCount.Value);
+        }
+    }
+
     private static int GetBlockFlank(UnitAttackArea.Block block, GridPosition targetPosition, GridPosition attackerPosition)
     {
         int centerFlank = GridPosition.FrontCenter.Flank;

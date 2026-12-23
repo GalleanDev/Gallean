@@ -428,7 +428,8 @@ internal static partial class BattleAttackCalculator
         {
             List<BattleUnitId> result = [];
             BattleUnit fromUnit = targetUnit;
-            int count = GetRandomPickCount(pick, context);
+            UnitDefinition definition = context.Engine.Definitions.GetUnit(context.Attacker.DefinitionId);
+            int count = AttackAreaCalculator.GetRandomPickCount(pick, context.Attacker.Level - definition.Level);
             bool hasPool = true;
 
             for (int index = 0; index < count && hasPool; index++)
@@ -455,21 +456,6 @@ internal static partial class BattleAttackCalculator
             return [.. result];
         }
 
-        private static int GetRandomPickCount(UnitAttackArea.RandomPick pick, Context context)
-        {
-            if (pick.LevelsPerCount is null)
-            {
-                return pick.Count;
-            }
-            else
-            {
-                UnitDefinition definition = context.Engine.Definitions.GetUnit(context.Attacker.DefinitionId);
-                int levelDifference = context.Attacker.Level - definition.Level;
-
-                return pick.Count * (levelDifference / pick.LevelsPerCount.Value);
-            }
-        }
-
         private static IReadOnlyList<BattleUnit> GetRandomPickPool(
             BattleUnit fromUnit,
             UnitAttackArea.RandomPick pick,
@@ -479,7 +465,7 @@ internal static partial class BattleAttackCalculator
             GridPosition fromPosition = context.State.GetUnitPosition(fromUnit.Id);
             bool isLarge = IsLarge(fromUnit, context);
 
-            foreach (IReadOnlyList<GridPosition> positions in GetRandomPickPositions(fromPosition, isLarge, pick.Type))
+            foreach (IReadOnlyList<GridPosition> positions in AttackAreaCalculator.GetRandomPickPositions(fromPosition, isLarge, pick.Type))
             {
                 List<BattleUnit> pool = [];
 
@@ -503,45 +489,6 @@ internal static partial class BattleAttackCalculator
             }
 
             return [];
-        }
-
-        private static IReadOnlyList<IReadOnlyList<GridPosition>> GetRandomPickPositions(
-            GridPosition fromPosition,
-            bool isLarge,
-            UnitAttackPickType type)
-        {
-            List<GridPosition> positions = [];
-
-            for (int flank = 0; flank < GridPosition.FlankCount; flank++)
-            {
-                for (int line = 0; line < GridPosition.LineCount; line++)
-                {
-                    positions.Add(new GridPosition(line, flank));
-                }
-            }
-
-            return type switch
-            {
-                UnitAttackPickType.LineNeighbor =>
-                    [[.. positions.Where(position => IsWithinOneFlank(position) && position.Line == fromPosition.Line)]],
-                UnitAttackPickType.LineNeighborBothLines when isLarge =>
-                    [[.. positions.Where(position => IsWithinOneFlank(position) && position.Line == fromPosition.Line)], [.. positions.Where(IsWithinOneFlank)]],
-                UnitAttackPickType.LineNeighborBothLines =>
-                    [[.. positions.Where(position => IsWithinOneFlank(position) && position.Line == fromPosition.Line)]],
-                UnitAttackPickType.Neighbor =>
-                    [[.. positions.Where(IsWithinOneFlank)]],
-                UnitAttackPickType.Any =>
-                    [positions],
-                UnitAttackPickType.AnyExceptAttacker =>
-                    [positions],
-                UnitAttackPickType.BackLineFirst =>
-                    [[.. positions.Where(position => position.IsBackLine)], [.. positions.Where(position => position.IsFrontLine)]]
-            };
-
-            bool IsWithinOneFlank(GridPosition position)
-            {
-                return Math.Abs(position.Flank - fromPosition.Flank) <= 1;
-            }
         }
 
         private static bool CanPick(BattleUnit unit, UnitAttackArea.RandomPick pick, Context context)

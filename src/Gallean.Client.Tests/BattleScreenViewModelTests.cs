@@ -676,10 +676,10 @@ public sealed class BattleScreenViewModelTests
             null,
             null,
             [
-                new StatRowViewModel(IconMoniker.Target, "Targets", new StatValueViewModel(new TextSpans([new TextSpan("1", TextStyle.Bold), new TextSpan(" ", TextStyle.None), new TextSpan("(Ranged)", TextStyle.Italic)]), 0), null, null),
-                new StatRowViewModel(IconMoniker.Armor, "Armor", new StatValueViewModel(TextSpans.FromText("0"), 0), null, null),
-                new StatRowViewModel(IconMoniker.Accuracy, "Accuracy", new StatValueViewModel(TextSpans.FromText("100%"), 0), null, null),
-                new StatRowViewModel(IconMoniker.Initiative, "Initiative", new StatValueViewModel(TextSpans.FromText("30"), 0), null, null)
+                new StatRowViewModel(IconMoniker.Target, "Targets", new StatValueViewModel(new TextSpans([new TextSpan("1", TextStyle.Bold), new TextSpan(" ", TextStyle.None), new TextSpan("(Ranged)", TextStyle.Italic)]), 0), null, null, new AttackReachViewModel([new AttackReachDiagram(BattleSide.Defender, GridPosition.BackBottom, BattleSide.Attacker, GridPosition.FrontBottom, [new AttackReachTile(GridPosition.FrontBottom, AttackReachTileFill.Solid, AttackReachTileOutline.Solid), new AttackReachTile(GridPosition.FrontCenter, AttackReachTileFill.None, AttackReachTileOutline.Solid), new AttackReachTile(GridPosition.FrontTop, AttackReachTileFill.None, AttackReachTileOutline.Solid), new AttackReachTile(GridPosition.BackBottom, AttackReachTileFill.None, AttackReachTileOutline.Solid), new AttackReachTile(GridPosition.BackCenter, AttackReachTileFill.None, AttackReachTileOutline.Solid), new AttackReachTile(GridPosition.BackTop, AttackReachTileFill.None, AttackReachTileOutline.Solid)], Theme.Parchment.BarHitpointsFillColor, 0.0, 0, [], null)])),
+                new StatRowViewModel(IconMoniker.Armor, "Armor", new StatValueViewModel(TextSpans.FromText("0"), 0), null, null, null),
+                new StatRowViewModel(IconMoniker.Accuracy, "Accuracy", new StatValueViewModel(TextSpans.FromText("100%"), 0), null, null, null),
+                new StatRowViewModel(IconMoniker.Initiative, "Initiative", new StatValueViewModel(TextSpans.FromText("30"), 0), null, null, null)
             ],
             null,
             null,
@@ -785,10 +785,10 @@ public sealed class BattleScreenViewModelTests
             null,
             null,
             [
-                new StatRowViewModel(IconMoniker.Target, "Targets", new StatValueViewModel(new TextSpans([new TextSpan("1", TextStyle.Bold), new TextSpan(" ", TextStyle.None), new TextSpan("(Ranged)", TextStyle.Italic)]), 0), null, null),
-                new StatRowViewModel(IconMoniker.Armor, "Armor", new StatValueViewModel(TextSpans.FromText("0"), 0), null, null),
-                new StatRowViewModel(IconMoniker.Accuracy, "Accuracy", new StatValueViewModel(TextSpans.FromText("100%"), 0), null, null),
-                new StatRowViewModel(IconMoniker.Initiative, "Initiative", new StatValueViewModel(TextSpans.FromText("50"), 0), null, null)
+                new StatRowViewModel(IconMoniker.Target, "Targets", new StatValueViewModel(new TextSpans([new TextSpan("1", TextStyle.Bold), new TextSpan(" ", TextStyle.None), new TextSpan("(Ranged)", TextStyle.Italic)]), 0), null, null, new AttackReachViewModel([new AttackReachDiagram(BattleSide.Attacker, GridPosition.BackBottom, BattleSide.Defender, GridPosition.FrontBottom, [new AttackReachTile(GridPosition.FrontBottom, AttackReachTileFill.Solid, AttackReachTileOutline.Solid), new AttackReachTile(GridPosition.FrontCenter, AttackReachTileFill.None, AttackReachTileOutline.Solid), new AttackReachTile(GridPosition.FrontTop, AttackReachTileFill.None, AttackReachTileOutline.Solid), new AttackReachTile(GridPosition.BackBottom, AttackReachTileFill.None, AttackReachTileOutline.Solid), new AttackReachTile(GridPosition.BackCenter, AttackReachTileFill.None, AttackReachTileOutline.Solid), new AttackReachTile(GridPosition.BackTop, AttackReachTileFill.None, AttackReachTileOutline.Solid)], Theme.Parchment.BarHitpointsFillColor, 0.0, 0, [], null)])),
+                new StatRowViewModel(IconMoniker.Armor, "Armor", new StatValueViewModel(TextSpans.FromText("0"), 0), null, null, null),
+                new StatRowViewModel(IconMoniker.Accuracy, "Accuracy", new StatValueViewModel(TextSpans.FromText("100%"), 0), null, null, null),
+                new StatRowViewModel(IconMoniker.Initiative, "Initiative", new StatValueViewModel(TextSpans.FromText("50"), 0), null, null, null)
             ],
             null,
             null,
@@ -906,10 +906,10 @@ public sealed class BattleScreenViewModelTests
             null,
             null,
             [
-                new StatRowViewModel(IconMoniker.Target, "Targets", new StatValueViewModel(new TextSpans([new TextSpan("1", TextStyle.Bold), new TextSpan(" ", TextStyle.None), new TextSpan("(Ranged)", TextStyle.Italic)]), 0), null, null),
-                new StatRowViewModel(IconMoniker.Armor, "Armor", new StatValueViewModel(TextSpans.FromText("0"), 0), null, null),
-                new StatRowViewModel(IconMoniker.Accuracy, "Accuracy", new StatValueViewModel(TextSpans.FromText("100%"), 0), null, null),
-                new StatRowViewModel(IconMoniker.Initiative, "Initiative", new StatValueViewModel(TextSpans.FromText("50"), 0), null, null)
+                new StatRowViewModel(IconMoniker.Target, "Targets", new StatValueViewModel(new TextSpans([new TextSpan("1", TextStyle.Bold), new TextSpan(" ", TextStyle.None), new TextSpan("(Ranged)", TextStyle.Italic)]), 0), null, null, new AttackReachViewModel([new AttackReachDiagram(BattleSide.Attacker, GridPosition.BackBottom, BattleSide.Defender, GridPosition.FrontBottom, [new AttackReachTile(GridPosition.FrontBottom, AttackReachTileFill.Solid, AttackReachTileOutline.Solid), new AttackReachTile(GridPosition.FrontCenter, AttackReachTileFill.None, AttackReachTileOutline.Solid), new AttackReachTile(GridPosition.FrontTop, AttackReachTileFill.None, AttackReachTileOutline.Solid), new AttackReachTile(GridPosition.BackBottom, AttackReachTileFill.None, AttackReachTileOutline.Solid), new AttackReachTile(GridPosition.BackCenter, AttackReachTileFill.None, AttackReachTileOutline.Solid), new AttackReachTile(GridPosition.BackTop, AttackReachTileFill.None, AttackReachTileOutline.Solid)], Theme.Parchment.BarHitpointsFillColor, 0.0, 0, [], null)])),
+                new StatRowViewModel(IconMoniker.Armor, "Armor", new StatValueViewModel(TextSpans.FromText("0"), 0), null, null, null),
+                new StatRowViewModel(IconMoniker.Accuracy, "Accuracy", new StatValueViewModel(TextSpans.FromText("100%"), 0), null, null, null),
+                new StatRowViewModel(IconMoniker.Initiative, "Initiative", new StatValueViewModel(TextSpans.FromText("50"), 0), null, null, null)
             ],
             null,
             null,
@@ -4031,10 +4031,10 @@ public sealed class BattleScreenViewModelTests
             null,
             null,
             [
-                new StatRowViewModel(IconMoniker.Target, "Targets", new StatValueViewModel(new TextSpans([new TextSpan("1", TextStyle.Bold), new TextSpan(" ", TextStyle.None), new TextSpan("(Ranged)", TextStyle.Italic)]), 0), null, null),
-                new StatRowViewModel(IconMoniker.Armor, "Armor", new StatValueViewModel(TextSpans.FromText("0"), 10), null, null),
-                new StatRowViewModel(IconMoniker.Accuracy, "Accuracy", new StatValueViewModel(TextSpans.FromText("100%"), 0), null, null),
-                new StatRowViewModel(IconMoniker.Initiative, "Initiative", new StatValueViewModel(TextSpans.FromText("50"), -10), null, null)
+                new StatRowViewModel(IconMoniker.Target, "Targets", new StatValueViewModel(new TextSpans([new TextSpan("1", TextStyle.Bold), new TextSpan(" ", TextStyle.None), new TextSpan("(Ranged)", TextStyle.Italic)]), 0), null, null, new AttackReachViewModel([new AttackReachDiagram(BattleSide.Attacker, GridPosition.BackBottom, BattleSide.Defender, GridPosition.FrontBottom, [new AttackReachTile(GridPosition.FrontBottom, AttackReachTileFill.Solid, AttackReachTileOutline.Solid), new AttackReachTile(GridPosition.FrontCenter, AttackReachTileFill.None, AttackReachTileOutline.Solid), new AttackReachTile(GridPosition.FrontTop, AttackReachTileFill.None, AttackReachTileOutline.Solid), new AttackReachTile(GridPosition.BackBottom, AttackReachTileFill.None, AttackReachTileOutline.Solid), new AttackReachTile(GridPosition.BackCenter, AttackReachTileFill.None, AttackReachTileOutline.Solid), new AttackReachTile(GridPosition.BackTop, AttackReachTileFill.None, AttackReachTileOutline.Solid)], Theme.Parchment.BarHitpointsFillColor, 0.0, 0, [], null)])),
+                new StatRowViewModel(IconMoniker.Armor, "Armor", new StatValueViewModel(TextSpans.FromText("0"), 10), null, null, null),
+                new StatRowViewModel(IconMoniker.Accuracy, "Accuracy", new StatValueViewModel(TextSpans.FromText("100%"), 0), null, null, null),
+                new StatRowViewModel(IconMoniker.Initiative, "Initiative", new StatValueViewModel(TextSpans.FromText("50"), -10), null, null, null)
             ],
             null,
             new UnitWardGridViewModel(
@@ -4673,10 +4673,10 @@ public sealed class BattleScreenViewModelTests
             null,
             null,
             [
-                new StatRowViewModel(IconMoniker.Target, "Targets", new StatValueViewModel(new TextSpans([new TextSpan("1", TextStyle.Bold), new TextSpan(" ", TextStyle.None), new TextSpan("(Ranged)", TextStyle.Italic)]), 0), null, null),
-                new StatRowViewModel(IconMoniker.Armor, "Armor", new StatValueViewModel(TextSpans.FromText("0"), 0), null, null),
-                new StatRowViewModel(IconMoniker.Accuracy, "Accuracy", new StatValueViewModel(TextSpans.FromText("80%"), -8), null, null),
-                new StatRowViewModel(IconMoniker.Initiative, "Initiative", new StatValueViewModel(TextSpans.FromText("30"), 0), null, null)
+                new StatRowViewModel(IconMoniker.Target, "Targets", new StatValueViewModel(new TextSpans([new TextSpan("1", TextStyle.Bold), new TextSpan(" ", TextStyle.None), new TextSpan("(Ranged)", TextStyle.Italic)]), 0), null, null, new AttackReachViewModel([new AttackReachDiagram(BattleSide.Defender, GridPosition.BackBottom, BattleSide.Attacker, GridPosition.FrontBottom, [new AttackReachTile(GridPosition.FrontBottom, AttackReachTileFill.Solid, AttackReachTileOutline.Solid), new AttackReachTile(GridPosition.FrontCenter, AttackReachTileFill.None, AttackReachTileOutline.Solid), new AttackReachTile(GridPosition.FrontTop, AttackReachTileFill.None, AttackReachTileOutline.Solid), new AttackReachTile(GridPosition.BackBottom, AttackReachTileFill.None, AttackReachTileOutline.Solid), new AttackReachTile(GridPosition.BackCenter, AttackReachTileFill.None, AttackReachTileOutline.Solid), new AttackReachTile(GridPosition.BackTop, AttackReachTileFill.None, AttackReachTileOutline.Solid)], Theme.Parchment.BarHitpointsFillColor, 0.0, 0, [], null)])),
+                new StatRowViewModel(IconMoniker.Armor, "Armor", new StatValueViewModel(TextSpans.FromText("0"), 0), null, null, null),
+                new StatRowViewModel(IconMoniker.Accuracy, "Accuracy", new StatValueViewModel(TextSpans.FromText("80%"), -8), null, null, null),
+                new StatRowViewModel(IconMoniker.Initiative, "Initiative", new StatValueViewModel(TextSpans.FromText("30"), 0), null, null, null)
             ],
             null,
             null,
@@ -5747,14 +5747,14 @@ public sealed class BattleScreenViewModelTests
             null,
             null,
             [
-                new StatRowViewModel(IconMoniker.Target, "Targets", new StatValueViewModel(new TextSpans([new TextSpan("1", TextStyle.Bold), new TextSpan(" ", TextStyle.None), new TextSpan("(Ranged)", TextStyle.Italic)]), 0), null, null),
-                new StatRowViewModel(IconMoniker.Armor, "Armor", new StatValueViewModel(TextSpans.FromText("0"), 0), null, null),
-                new StatRowViewModel(IconMoniker.Accuracy, "Accuracy", new StatValueViewModel(TextSpans.FromText("100%"), 0), null, null),
-                new StatRowViewModel(IconMoniker.Initiative, "Initiative", new StatValueViewModel(TextSpans.FromText("30"), 0), null, null)
+                new StatRowViewModel(IconMoniker.Target, "Targets", new StatValueViewModel(new TextSpans([new TextSpan("1", TextStyle.Bold), new TextSpan(" ", TextStyle.None), new TextSpan("(Ranged)", TextStyle.Italic)]), 0), null, null, new AttackReachViewModel([new AttackReachDiagram(BattleSide.Defender, GridPosition.BackBottom, BattleSide.Attacker, GridPosition.FrontBottom, [new AttackReachTile(GridPosition.FrontBottom, AttackReachTileFill.Solid, AttackReachTileOutline.Solid), new AttackReachTile(GridPosition.FrontCenter, AttackReachTileFill.None, AttackReachTileOutline.Solid), new AttackReachTile(GridPosition.FrontTop, AttackReachTileFill.None, AttackReachTileOutline.Solid), new AttackReachTile(GridPosition.BackBottom, AttackReachTileFill.None, AttackReachTileOutline.Solid), new AttackReachTile(GridPosition.BackCenter, AttackReachTileFill.None, AttackReachTileOutline.Solid), new AttackReachTile(GridPosition.BackTop, AttackReachTileFill.None, AttackReachTileOutline.Solid)], Theme.Parchment.BarHitpointsFillColor, 0.0, 0, [], null)])),
+                new StatRowViewModel(IconMoniker.Armor, "Armor", new StatValueViewModel(TextSpans.FromText("0"), 0), null, null, null),
+                new StatRowViewModel(IconMoniker.Accuracy, "Accuracy", new StatValueViewModel(TextSpans.FromText("100%"), 0), null, null, null),
+                new StatRowViewModel(IconMoniker.Initiative, "Initiative", new StatValueViewModel(TextSpans.FromText("30"), 0), null, null, null)
             ],
             null,
             null,
-            new StatRowViewModel(IconMoniker.Leadership, "Leadership", new StatValueViewModel(TextSpans.FromText("1"), 0), null, null),
+            new StatRowViewModel(IconMoniker.Leadership, "Leadership", new StatValueViewModel(TextSpans.FromText("1"), 0), null, null, null),
             [],
             new UnitPermanentModifierListViewModel([]),
             Summons: null,

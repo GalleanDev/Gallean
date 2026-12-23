@@ -22,7 +22,21 @@
               <TextBlock Classes="body change" Classes.decrease="{Binding SecondaryValue.Change, Converter={x:Static local:LessThanConverter.Instance}, ConverterParameter=0}" Text="{Binding SecondaryValue.ChangeText}" IsVisible="{Binding SecondaryValue, Converter={x:Static ObjectConverters.IsNotNull}}" />
             </StackPanel>
           </Grid>
-          <TextBlock Classes="caption stat-note" Text="{Binding Note}" IsVisible="{Binding Note, Converter={x:Static ObjectConverters.IsNotNull}}" />
+          <Grid ColumnDefinitions="*,Auto">
+            <TextBlock Grid.Column="0" Classes="caption stat-note" Text="{Binding Note}" IsVisible="{Binding Note, Converter={x:Static ObjectConverters.IsNotNull}}" />
+            <ItemsControl Grid.Column="1" Margin="16,2,0,2" ItemsSource="{Binding Reach.Diagrams}" IsVisible="{Binding Reach, Converter={x:Static ObjectConverters.IsNotNull}}">
+              <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                  <StackPanel Orientation="Horizontal" Spacing="12" />
+                </ItemsPanelTemplate>
+              </ItemsControl.ItemsPanel>
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="local:AttackReachDiagram">
+                  <local:AttackReachVisual Diagram="{Binding}" VerticalAlignment="Top" />
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </Grid>
         </StackPanel>
       </Border>
     </DataTemplate>
