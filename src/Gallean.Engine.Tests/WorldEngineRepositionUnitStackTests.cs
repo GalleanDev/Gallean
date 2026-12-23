@@ -650,4 +650,65 @@ public sealed class WorldEngineRepositionUnitStackTests
                 })
             }));
     }
+
+    [Test]
+    public void OversizedStackTest()
+    {
+        WorldMap map = TestHelpers.BuildMap([
+            "^^^^^^",
+            "^^^^^^",
+            "^^^^^^",
+            "^^^..."
+        ]);
+
+        UnitDefinition leaderDefinition = TestHelpers.SimpleLeaderDefinition(
+            TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
+            movementPoints: 20, leadership: 2);
+        UnitDefinition soldierDefinition = TestHelpers.SimpleUnitDefinition("soldier", maxHitpoints: 50, initiative: 40, damage: 5);
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map);
+
+        WorldStack stack = TestHelpers.SimpleStack(
+            new WorldStackId("stack1"),
+            player.Id,
+            new WorldPosition(3, 3),
+            new UnitGrid<WorldUnit>.Builder()
+                .Place(TestHelpers.SimpleUnit(new WorldUnitId("leader"), leaderDefinition), GridPosition.FrontBottom, false)
+                .Place(TestHelpers.SimpleUnit(new WorldUnitId("soldier1"), soldierDefinition), GridPosition.FrontCenter, false)
+                .Place(TestHelpers.SimpleUnit(new WorldUnitId("soldier2"), soldierDefinition), GridPosition.FrontTop, false)
+                .Place(TestHelpers.SimpleUnit(new WorldUnitId("soldier3"), soldierDefinition), GridPosition.BackTop, false)
+                .Build(),
+            movementPoints: 20);
+
+        WorldEngine engine = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(leaderDefinition)
+            .WithDefinition(soldierDefinition)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithStack(stack)
+            .Build();
+
+        _ = engine.DispatchCommand(new WorldStartGameCommand());
+
+        engine.CheckCommand(
+            new WorldRepositionUnitCommand(new WorldUnitGroup.Stack(stack.Id), new WorldUnitId("soldier1"), GridPosition.BackCenter),
+            [
+                new WorldUnitRepositionedEvent(new WorldUnitGroup.Stack(stack.Id), new WorldUnitId("soldier1"), GridPosition.BackCenter)
+            ]);
+
+        Assert.That(engine.State, Is.EqualTo(
+            engine.State with
+            {
+                Stacks = engine.State.Stacks.SetItem(stack.Id, stack with
+                {
+                    Units = new UnitGrid<WorldUnit>.Builder()
+                        .Place(TestHelpers.SimpleUnit(new WorldUnitId("leader"), leaderDefinition), GridPosition.FrontBottom, false)
+                        .Place(TestHelpers.SimpleUnit(new WorldUnitId("soldier1"), soldierDefinition), GridPosition.BackCenter, false)
+                        .Place(TestHelpers.SimpleUnit(new WorldUnitId("soldier2"), soldierDefinition), GridPosition.FrontTop, false)
+                        .Place(TestHelpers.SimpleUnit(new WorldUnitId("soldier3"), soldierDefinition), GridPosition.BackTop, false)
+                        .Build()
+                })
+            }));
+    }
 }

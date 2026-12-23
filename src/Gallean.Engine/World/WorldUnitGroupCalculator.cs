@@ -413,70 +413,91 @@ internal static class WorldUnitGroupCalculator
         [NotNullWhen(true)] out UnitGrid<WorldUnit>? newUnits,
         [NotNullWhen(false)] out WorldCommandError? error)
     {
-        if (group is WorldUnitGroup.Stack)
+        if (!TryPlaceUnits(context.Definitions, group, units, placements, out UnitGrid<WorldUnit>? placedUnits))
+        {
+            newUnits = null;
+            error = WorldCommandError.TargetOccupied;
+            return false;
+        }
+
+        if (group is WorldUnitGroup.Fortification)
+        {
+            WorldGarrisonBuilder builder = CreateGarrisonBuilder(state, context, group, units);
+
+            foreach ((WorldUnit unit, GridPosition position) in placedUnits.GetUnits())
+            {
+                builder.PlaceUnit(unit, position);
+            }
+
+            return builder.TryBuild(out newUnits, out error);
+        }
+        else if (HasNewUnits(group, units, placements))
         {
             WorldStackBuilder builder = new(context.Definitions);
 
-            foreach ((WorldUnit unit, GridPosition unitPosition) in units.GetUnits())
+            foreach ((WorldUnit unit, GridPosition position) in placedUnits.GetUnits())
             {
-                if (!FindUnit(placements, unit))
-                {
-                    if (!builder.TryPlaceUnit(unit, unitPosition))
-                    {
-                        newUnits = null;
-                        error = WorldCommandError.TargetOccupied;
-                        return false;
-                    }
-                }
-            }
-
-            foreach (UnitPlacement placement in placements)
-            {
-                if (placement.Group == group)
-                {
-                    if (!builder.TryPlaceUnit(placement.Unit, placement.Position))
-                    {
-                        newUnits = null;
-                        error = WorldCommandError.TargetOccupied;
-                        return false;
-                    }
-                }
+                builder.PlaceUnit(unit, position);
             }
 
             return builder.TryBuild(out newUnits, out error);
         }
         else
         {
-            WorldGarrisonBuilder builder = CreateGarrisonBuilder(state, context, group, units);
-
-            foreach ((WorldUnit unit, GridPosition unitPosition) in units.GetUnits())
-            {
-                if (!FindUnit(placements, unit))
-                {
-                    if (!builder.TryPlaceUnit(unit, unitPosition))
-                    {
-                        newUnits = null;
-                        error = WorldCommandError.TargetOccupied;
-                        return false;
-                    }
-                }
-            }
-
-            foreach (UnitPlacement placement in placements)
-            {
-                if (placement.Group == group)
-                {
-                    if (!builder.TryPlaceUnit(placement.Unit, placement.Position))
-                    {
-                        newUnits = null;
-                        error = WorldCommandError.TargetOccupied;
-                        return false;
-                    }
-                }
-            }
-
-            return builder.TryBuild(out newUnits, out error);
+            newUnits = placedUnits;
+            error = null;
+            return true;
         }
+    }
+
+    private static bool TryPlaceUnits(
+        IGameDefinitionProvider definitions,
+        WorldUnitGroup group,
+        UnitGrid<WorldUnit> units,
+        ImmutableArray<UnitPlacement> placements,
+        [NotNullWhen(true)] out UnitGrid<WorldUnit>? result)
+    {
+        UnitGrid<WorldUnit>.Builder builder = new();
+
+        foreach ((WorldUnit unit, GridPosition position) in units.GetUnits())
+        {
+            if (!FindUnit(placements, unit))
+            {
+                if (!builder.TryPlace(unit, position, definitions.GetUnit(unit.DefinitionId).IsLarge))
+                {
+                    result = null;
+                    return false;
+                }
+            }
+        }
+
+        foreach (UnitPlacement placement in placements)
+        {
+            if (placement.Group == group)
+            {
+                if (!builder.TryPlace(placement.Unit, placement.Position, definitions.GetUnit(placement.Unit.DefinitionId).IsLarge))
+                {
+                    result = null;
+                    return false;
+                }
+            }
+        }
+
+        result = builder.Build();
+        return true;
+    }
+
+    private static bool HasNewUnits(WorldUnitGroup group, UnitGrid<WorldUnit> units, ImmutableArray<UnitPlacement> placements)
+    {
+        foreach (UnitPlacement placement in placements)
+        {
+            if (placement.Group == group && !units.TryGetUnit(placement.Unit.Id, out _))
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     private static WorldGarrisonBuilder CreateGarrisonBuilder(
