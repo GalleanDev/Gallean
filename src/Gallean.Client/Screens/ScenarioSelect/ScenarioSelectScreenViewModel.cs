@@ -205,8 +205,16 @@ internal sealed partial class ScenarioSelectScreenViewModel : AbstractScreenView
         }
 
         ScenarioSelectSource source = SelectedScenario.Source;
+        GameScenario scenario = SelectedScenario.Scenario;
 
-        Game.OpenScreen(new RaceSelectScreenViewModel(Game, assetPreloader, source.Texts, source.Definitions, source.Stats, SelectedScenario.Scenario));
+        if (scenario.PlayableRaces.Count == 1)
+        {
+            Game.OpenScreen(new ScenarioConfigurationScreenViewModel(Game, source.Texts, source.Definitions, source.Stats, scenario, [scenario.PlayableRaces[0]]));
+        }
+        else
+        {
+            Game.OpenScreen(new RaceSelectScreenViewModel(Game, assetPreloader, source.Texts, source.Definitions, source.Stats, scenario));
+        }
     }
 
     private bool CanStart()

@@ -673,4 +673,46 @@ public sealed class ScenarioSelectScreenViewModelTests
         Assert.That(File.Exists(sb.GetPath("scenarios/88b11601e7d7d3088a528cc3127feb1485f0646b879d44d87ff628ebbd0d6809.sg")), Is.True);
         Assert.That(File.Exists(sb.GetPath("scenarios/88b11601e7d7d3088a528cc3127feb1485f0646b879d44d87ff628ebbd0d6809#nevendaar.sg")), Is.False);
     }
+
+    [Test]
+    public void SinglePlayableRaceTest()
+    {
+        GameScenario scenario = new(
+            ModId: null,
+            CustomScenarioId: null,
+            "S217SC0000",
+            "Fardale's Web",
+            Description: null,
+            Objective: null,
+            SuggestedLevel: 1,
+            MapSize: 48,
+            CityCount: 4,
+            Creator: null,
+            IsSkirmish: true,
+            CanImportLeader: true,
+            [
+                new ScenarioRace(WorldRace.Elf, new GlobalTextId("X000TG0013"))
+            ],
+            EmptyCapitalRaces: []);
+        (_, IGameTextProvider texts, IGameDefinitionProvider definitions, IUnitStatsProvider stats) = new GameLoader(new RandomProvider(0), GameDataCommon.Path, mod: null).LoadCampaigns(Language.English);
+        using GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
+        ScenarioSelectScreenViewModel scenarioSelect = new(gameViewModel, NullAssetPreloader.Instance, [new ScenarioSelectSource(Mod: null, texts, definitions, stats, Campaigns: [], [scenario])]);
+
+        gameViewModel.ShowScreen(scenarioSelect);
+        scenarioSelect.StartCommand.Execute(null);
+
+        ScenarioConfigurationScreenViewModel scenarioConfiguration = Assert.IsOfType<ScenarioConfigurationScreenViewModel>(gameViewModel.TopScreen);
+
+        Assert.That(gameViewModel.Screens, Is.EqualTo(new AbstractScreenViewModel[] { scenarioSelect, scenarioConfiguration }));
+        Assert.That(scenarioConfiguration.PlayerCaption, Is.EqualTo("Elven Alliance"));
+        Assert.That(scenarioConfiguration.IsLastPlayer, Is.True);
+        Assert.That(scenarioConfiguration.CanImportLeader, Is.True);
+        Assert.That(
+            scenarioConfiguration.GameConfiguration,
+            Is.EqualTo(new GameConfiguration("S217SC0000", new ScenarioConfiguration([new ScenarioPlayerConfiguration(WorldRace.Elf, LordCategory.Warrior, new WorldObjectVariant(0), new UnitDefinitionId("G000UU8009"), LeaderName: "")], WorldDifficulty.Average, Leader: null), CustomScenarioId: null, ModId: null)));
+
+        gameViewModel.EscapeCommand.Execute(null);
+
+        Assert.That(gameViewModel.Screens, Is.EqualTo([scenarioSelect]));
+    }
 }
