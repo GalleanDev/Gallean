@@ -209,6 +209,12 @@
   <Style Selector="Button.battle-slot:disabled /template/ Ellipse#SocketGlow">
     <Setter Property="IsVisible" Value="False" />
   </Style>
+  <Style Selector="Panel.iron-panel">
+    <Setter Property="Margin" Value="0,0,-1,-1" />
+  </Style>
+  <Style Selector="Panel.iron-panel.mirrored">
+    <Setter Property="Margin" Value="-1,0,0,-1" />
+  </Style>
   <Style Selector="Panel.iron-panel StackPanel.slots">
     <Setter Property="Margin" Value="62.82,119.51,0,0" />
     <Setter Property="Spacing" Value="4.68" />
