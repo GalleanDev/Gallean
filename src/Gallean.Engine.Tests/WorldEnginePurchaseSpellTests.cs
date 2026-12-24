@@ -62,7 +62,7 @@ public sealed class WorldEnginePurchaseSpellTests
             .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
             .WithPlayer(player)
             .WithSubrace(TestHelpers.NeutralSubrace)
-            .WithResearchableSpell(new WorldSpellResearchCost(WorldRace.Undead, spell.Id, new WorldResourceSet(0, 0, 0, 200, 0, 0)))
+            .WithResearchableSpell(new WorldSpellResearchCost(player.LordId, spell.Id, new WorldResourceSet(0, 0, 0, 200, 0, 0)))
             .WithStack(stack)
             .WithSite(site)
             .Build();

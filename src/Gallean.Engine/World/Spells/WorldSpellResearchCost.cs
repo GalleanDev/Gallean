@@ -1,6 +1,6 @@
 namespace Gallean.Engine;
 
 public sealed record WorldSpellResearchCost(
-    WorldRace Race,
+    LordDefinitionId LordId,
     WorldSpellDefinitionId SpellId,
     WorldResourceSet Cost);

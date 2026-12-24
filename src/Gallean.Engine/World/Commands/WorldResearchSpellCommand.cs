@@ -44,7 +44,7 @@ public sealed record WorldResearchSpellCommand(
         }
 
         IReadOnlyDictionary<WorldSpellDefinitionId, WorldResourceSet> researchCosts =
-            context.Definitions.GetSpellResearchCosts(player.Race);
+            context.Definitions.GetSpellResearchCosts(player.LordId);
 
         if (!researchCosts.TryGetValue(SpellId, out WorldResourceSet researchCost))
         {

@@ -4,31 +4,31 @@ namespace Gallean.Engine;
 
 internal sealed class WorldSpellResearchCosts
 {
-    private readonly FrozenDictionary<WorldRace, FrozenDictionary<WorldSpellDefinitionId, WorldResourceSet>> costsByRace;
+    private readonly FrozenDictionary<LordDefinitionId, FrozenDictionary<WorldSpellDefinitionId, WorldResourceSet>> costsByLord;
 
     public WorldSpellResearchCosts(IEnumerable<WorldSpellResearchCost> research)
     {
-        Dictionary<WorldRace, Dictionary<WorldSpellDefinitionId, WorldResourceSet>> builder = [];
+        Dictionary<LordDefinitionId, Dictionary<WorldSpellDefinitionId, WorldResourceSet>> builder = [];
 
         foreach (WorldSpellResearchCost entry in research)
         {
-            if (!builder.TryGetValue(entry.Race, out Dictionary<WorldSpellDefinitionId, WorldResourceSet>? costs))
+            if (!builder.TryGetValue(entry.LordId, out Dictionary<WorldSpellDefinitionId, WorldResourceSet>? costs))
             {
                 costs = [];
-                builder[entry.Race] = costs;
+                builder[entry.LordId] = costs;
             }
 
             costs[entry.SpellId] = entry.Cost;
         }
 
-        costsByRace = builder.ToFrozenDictionary(
+        costsByLord = builder.ToFrozenDictionary(
             entry => entry.Key,
             entry => entry.Value.ToFrozenDictionary());
     }
 
-    public IReadOnlyDictionary<WorldSpellDefinitionId, WorldResourceSet> GetSpellResearchCosts(WorldRace race)
+    public IReadOnlyDictionary<WorldSpellDefinitionId, WorldResourceSet> GetSpellResearchCosts(LordDefinitionId id)
     {
-        if (costsByRace.TryGetValue(race, out FrozenDictionary<WorldSpellDefinitionId, WorldResourceSet>? costs))
+        if (costsByLord.TryGetValue(id, out FrozenDictionary<WorldSpellDefinitionId, WorldResourceSet>? costs))
         {
             return costs;
         }

@@ -174,8 +174,8 @@ public sealed class SpellbookTabViewModelTests
             .WithDefinition(mageGuild)
             .WithDefinition(restore)
             .WithDefinition(haste)
-            .WithResearchableSpell(new WorldSpellResearchCost(WorldRace.Undead, restoreId, new WorldResourceSet(200, 0, 0, 0, 0, 0)))
-            .WithResearchableSpell(new WorldSpellResearchCost(WorldRace.Undead, hasteId, new WorldResourceSet(100, 0, 0, 0, 0, 0)))
+            .WithResearchableSpell(new WorldSpellResearchCost(player.LordId, restoreId, new WorldResourceSet(200, 0, 0, 0, 0, 0)))
+            .WithResearchableSpell(new WorldSpellResearchCost(player.LordId, hasteId, new WorldResourceSet(100, 0, 0, 0, 0, 0)))
             .WithStack(stack)
             .WithSubrace(TestHelpers.NeutralSubrace)
             .BuildSession();
@@ -242,7 +242,7 @@ public sealed class SpellbookTabViewModelTests
             .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
             .WithPlayer(player)
             .WithDefinition(restore)
-            .WithResearchableSpell(new WorldSpellResearchCost(WorldRace.Undead, restoreId, new WorldResourceSet(200, 0, 0, 0, 0, 0)))
+            .WithResearchableSpell(new WorldSpellResearchCost(player.LordId, restoreId, new WorldResourceSet(200, 0, 0, 0, 0, 0)))
             .BuildSession();
 
         session.World.DispatchCommand(new WorldStartGameCommand());
@@ -302,7 +302,7 @@ public sealed class SpellbookTabViewModelTests
             .WithPlayer(player)
             .WithDefinition(mageGuild)
             .WithDefinition(restore)
-            .WithResearchableSpell(new WorldSpellResearchCost(WorldRace.Undead, restoreId, new WorldResourceSet(100, 0, 0, 0, 0, 0)))
+            .WithResearchableSpell(new WorldSpellResearchCost(player.LordId, restoreId, new WorldResourceSet(100, 0, 0, 0, 0, 0)))
             .BuildSession();
 
         session.World.DispatchCommand(new WorldStartGameCommand());
@@ -948,7 +948,7 @@ public sealed class SpellbookTabViewModelTests
             .WithPlayer(player)
             .WithDefinition(mageGuild)
             .WithDefinition(restore)
-            .WithResearchableSpell(new WorldSpellResearchCost(WorldRace.Undead, restoreId, new WorldResourceSet(200, 100, 0, 0, 0, 0)))
+            .WithResearchableSpell(new WorldSpellResearchCost(player.LordId, restoreId, new WorldResourceSet(200, 100, 0, 0, 0, 0)))
             .BuildSession();
 
         session.World.DispatchCommand(new WorldStartGameCommand());
@@ -1019,7 +1019,7 @@ public sealed class SpellbookTabViewModelTests
             .WithPlayer(player)
             .WithDefinition(mageGuild)
             .WithDefinition(restore)
-            .WithResearchableSpell(new WorldSpellResearchCost(WorldRace.Undead, restoreId, new WorldResourceSet(200, 100, 0, 0, 0, 0)))
+            .WithResearchableSpell(new WorldSpellResearchCost(player.LordId, restoreId, new WorldResourceSet(200, 100, 0, 0, 0, 0)))
             .BuildSession();
 
         session.World.DispatchCommand(new WorldStartGameCommand());
@@ -1216,8 +1216,8 @@ public sealed class SpellbookTabViewModelTests
             .WithDefinition(mageGuild)
             .WithDefinition(restore)
             .WithDefinition(haste)
-            .WithResearchableSpell(new WorldSpellResearchCost(WorldRace.Undead, restoreId, new WorldResourceSet(200, 0, 0, 0, 0, 0)))
-            .WithResearchableSpell(new WorldSpellResearchCost(WorldRace.Undead, hasteId, new WorldResourceSet(900, 0, 0, 0, 0, 0)))
+            .WithResearchableSpell(new WorldSpellResearchCost(player.LordId, restoreId, new WorldResourceSet(200, 0, 0, 0, 0, 0)))
+            .WithResearchableSpell(new WorldSpellResearchCost(player.LordId, hasteId, new WorldResourceSet(900, 0, 0, 0, 0, 0)))
             .BuildSession();
 
         session.World.DispatchCommand(new WorldStartGameCommand());
@@ -1375,7 +1375,7 @@ public sealed class SpellbookTabViewModelTests
             .WithDefinition(TestHelpers.SimpleSpellDefinition(fourthId, new WorldRestoreMovementSpellEffect(10)) with { Race = WorldRace.Undead })
             .WithDefinition(TestHelpers.SimpleSpellDefinition(fifthId, new WorldRestoreMovementSpellEffect(10)) with { Race = WorldRace.Undead })
             .WithDefinition(TestHelpers.SimpleSpellDefinition(sixthId, new WorldRestoreMovementSpellEffect(10)) with { Race = WorldRace.Undead })
-            .WithResearchableSpell(new WorldSpellResearchCost(WorldRace.Undead, sixthId, new WorldResourceSet(100, 0, 0, 0, 0, 0)))
+            .WithResearchableSpell(new WorldSpellResearchCost(player.LordId, sixthId, new WorldResourceSet(100, 0, 0, 0, 0, 0)))
             .WithSubrace(TestHelpers.NeutralSubrace)
             .BuildSession();
 

@@ -4744,7 +4744,7 @@ public sealed class VisualTests
 
         List<KeyValuePair<WorldSpellDefinitionId, WorldResourceSet>> siteSpells =
         [
-            .. scenarioModel.Definitions.GetSpellResearchCosts(WorldRace.Human)
+            .. scenarioModel.Definitions.GetSpellResearchCosts(new LordDefinitionId("g000LR0001"))
                 .OrderBy(pair => pair.Key.Value)
                 .Take(3)
         ];
@@ -4789,7 +4789,7 @@ public sealed class VisualTests
         foreach ((WorldSpellDefinitionId spellId, WorldResourceSet cost) in siteSpells)
         {
             builder.WithDefinition(scenarioModel.Definitions.GetSpell(spellId));
-            builder.WithResearchableSpell(new WorldSpellResearchCost(WorldRace.Human, spellId, cost));
+            builder.WithResearchableSpell(new WorldSpellResearchCost(player.LordId, spellId, cost));
         }
 
         (GameSession session, _) = builder.BuildSession();
@@ -5206,7 +5206,7 @@ public sealed class VisualTests
 
         List<KeyValuePair<WorldSpellDefinitionId, WorldResourceSet>> siteSpells =
         [
-            .. scenarioModel.Definitions.GetSpellResearchCosts(WorldRace.Human)
+            .. scenarioModel.Definitions.GetSpellResearchCosts(new LordDefinitionId("g000LR0001"))
                 .OrderBy(pair => pair.Key.Value)
                 .Take(3)
         ];
@@ -5248,7 +5248,7 @@ public sealed class VisualTests
         foreach ((WorldSpellDefinitionId spellId, WorldResourceSet cost) in siteSpells)
         {
             builder.WithDefinition(scenarioModel.Definitions.GetSpell(spellId));
-            builder.WithResearchableSpell(new WorldSpellResearchCost(WorldRace.Human, spellId, cost));
+            builder.WithResearchableSpell(new WorldSpellResearchCost(player.LordId, spellId, cost));
         }
 
         foreach (WorldThiefActionType type in Enum.GetValues<WorldThiefActionType>())

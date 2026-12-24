@@ -235,15 +235,15 @@ public sealed class WorldEngineGetSpellbookInfoTests
             .WithDefinition(haste)
             .WithDefinition(daylight)
             .WithResearchableSpell(new WorldSpellResearchCost(
-                WorldRace.Undead,
+                player.LordId,
                 RestoreSpellId,
                 new WorldResourceSet(Gold: 100, DeathMana: 0, RuneMana: 0, LifeMana: 0, InfernalMana: 0, GroveMana: 0)))
             .WithResearchableSpell(new WorldSpellResearchCost(
-                WorldRace.Undead,
+                player.LordId,
                 HasteSpellId,
                 new WorldResourceSet(Gold: 100, DeathMana: 0, RuneMana: 0, LifeMana: 0, InfernalMana: 0, GroveMana: 0)))
             .WithResearchableSpell(new WorldSpellResearchCost(
-                WorldRace.Undead,
+                player.LordId,
                 DaylightSpellId,
                 new WorldResourceSet(Gold: 100, DeathMana: 0, RuneMana: 0, LifeMana: 0, InfernalMana: 0, GroveMana: 0)))
             .WithPlayer(player)
@@ -262,6 +262,85 @@ public sealed class WorldEngineGetSpellbookInfoTests
                     Error: null)
             ],
             [DaylightSpellId],
+            RequiredBuildingId: null,
+            RequiredBuildingError: null)));
+    }
+
+    [Test]
+    public void ResearchCostPerLordTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(1, 1);
+        WorldPlayerBuildingDefinitionId mageGuildId = new("MageGuild");
+        WorldSpellDefinition restore = SpellDefinition(RestoreSpellId, WorldResourceSet.Empty);
+
+        WorldPlayer warrior = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map) with
+        {
+            Resources = new WorldResourceSet(Gold: 500, DeathMana: 500, RuneMana: 0, LifeMana: 0, InfernalMana: 0, GroveMana: 0),
+            Buildings = new WorldPlayerBuildings([mageGuildId], [mageGuildId]),
+            Spellbook = new WorldPlayerSpellbook([RestoreSpellId], [])
+        };
+
+        WorldPlayer mage = TestHelpers.SimplePlayer(new WorldPlayerId(2), WorldRace.Undead, map) with
+        {
+            Resources = new WorldResourceSet(Gold: 500, DeathMana: 500, RuneMana: 0, LifeMana: 0, InfernalMana: 0, GroveMana: 0),
+            Buildings = new WorldPlayerBuildings([mageGuildId], [mageGuildId]),
+            Spellbook = new WorldPlayerSpellbook([RestoreSpellId], [])
+        };
+
+        TestWorldEngineBuilder builder = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(TestHelpers.SimpleLord(warrior.LordId, warrior.Race, LordCategory.Warrior))
+            .WithDefinition(TestHelpers.SimpleLord(mage.LordId, mage.Race, LordCategory.Mage))
+            .WithDefinition(MageGuildDefinition(mageGuildId))
+            .WithDefinition(restore)
+            .WithResearchableSpell(new WorldSpellResearchCost(
+                warrior.LordId,
+                RestoreSpellId,
+                new WorldResourceSet(Gold: 100, DeathMana: 200, RuneMana: 0, LifeMana: 0, InfernalMana: 0, GroveMana: 0)))
+            .WithResearchableSpell(new WorldSpellResearchCost(
+                mage.LordId,
+                RestoreSpellId,
+                new WorldResourceSet(Gold: 100, DeathMana: 0, RuneMana: 0, LifeMana: 0, InfernalMana: 0, GroveMana: 0)))
+            .WithPlayer(warrior)
+            .WithPlayer(mage);
+
+        WorldEngine warriorEngine = builder
+            .WithTurnInfo(new WorldTurnInfo(1, warrior.Id))
+            .Build();
+
+        WorldGetSpellbookInfoCommand.Result warriorResult = warriorEngine.CheckCommand(
+            new WorldGetSpellbookInfoCommand(warrior.Id),
+            []);
+
+        Assert.That(warriorResult, Is.EqualTo(new WorldGetSpellbookInfoCommand.Result(
+            [],
+            [
+                new WorldGetSpellbookInfoCommand.Research(
+                    RestoreSpellId,
+                    new WorldResourceSet(Gold: 100, DeathMana: 200, RuneMana: 0, LifeMana: 0, InfernalMana: 0, GroveMana: 0),
+                    Error: null)
+            ],
+            [],
+            RequiredBuildingId: null,
+            RequiredBuildingError: null)));
+
+        WorldEngine mageEngine = builder
+            .WithTurnInfo(new WorldTurnInfo(1, mage.Id))
+            .Build();
+
+        WorldGetSpellbookInfoCommand.Result mageResult = mageEngine.CheckCommand(
+            new WorldGetSpellbookInfoCommand(mage.Id),
+            []);
+
+        Assert.That(mageResult, Is.EqualTo(new WorldGetSpellbookInfoCommand.Result(
+            [],
+            [
+                new WorldGetSpellbookInfoCommand.Research(
+                    RestoreSpellId,
+                    new WorldResourceSet(Gold: 50, DeathMana: 0, RuneMana: 0, LifeMana: 0, InfernalMana: 0, GroveMana: 0),
+                    Error: null)
+            ],
+            [],
             RequiredBuildingId: null,
             RequiredBuildingError: null)));
     }

@@ -53,8 +53,8 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
         playerBuildings = LoadPlayerBuildings(globalDb).ToFrozenDictionary(building => building.Id);
         races = LoadRaces(globalDb, cityDefinitions).ToFrozenDictionary(r => r.Race);
         scenarioScriptModules = LoadScenarioScriptModules(globalDb).ToFrozenDictionary(module => module.Name);
-        spellResearchCosts = new WorldSpellResearchCosts(LoadSpellResearchCosts(globalDb));
-        spells = LoadSpells(globalDb).ToFrozenDictionary(spell => spell.Id);
+        spellResearchCosts = new WorldSpellResearchCosts(LoadSpellResearchCosts(globalDb, lords));
+        spells = LoadSpells(globalDb, lords).ToFrozenDictionary(spell => spell.Id);
         thiefActions = LoadThiefActions(globalDb).ToFrozenDictionary(action => action.Type);
         unitModifiers = LoadUnitModifiers(globalDb).ToFrozenDictionary(modifier => modifier.Id);
         unitUpgrades = LoadUnitUpgrades(globalDb);
@@ -288,9 +288,9 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
         return scenarioScriptModules.GetValueOrDefault(name);
     }
 
-    public IReadOnlyDictionary<WorldSpellDefinitionId, WorldResourceSet> GetSpellResearchCosts(WorldRace race)
+    public IReadOnlyDictionary<WorldSpellDefinitionId, WorldResourceSet> GetSpellResearchCosts(LordDefinitionId id)
     {
-        return spellResearchCosts.GetSpellResearchCosts(race);
+        return spellResearchCosts.GetSpellResearchCosts(id);
     }
 
     private IEnumerable<UnitDefinition> LoadUnits(GlobalDatabase globalDb)
@@ -1562,13 +1562,15 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
         }
     }
 
-    private static IEnumerable<WorldSpellDefinition> LoadSpells(GlobalDatabase globalDb)
+    private static IEnumerable<WorldSpellDefinition> LoadSpells(GlobalDatabase globalDb, FrozenDictionary<LordDefinitionId, LordDefinition> lords)
     {
         Dictionary<WorldSpellDefinitionId, WorldRace> spellRaces = [];
 
-        foreach (WorldSpellResearchCost research in LoadSpellResearchCosts(globalDb))
+        foreach (WorldSpellResearchCost research in LoadSpellResearchCosts(globalDb, lords))
         {
-            spellRaces.TryAdd(research.SpellId, research.Race);
+            LordDefinition lord = lords[research.LordId];
+
+            spellRaces.TryAdd(research.SpellId, lord.Race);
         }
 
         foreach (Db.Spell spell in globalDb.Spells.Values)
@@ -2103,24 +2105,21 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
         }
     }
 
-    private static IEnumerable<WorldSpellResearchCost> LoadSpellResearchCosts(GlobalDatabase globalDb)
+    private static IEnumerable<WorldSpellResearchCost> LoadSpellResearchCosts(
+        GlobalDatabase globalDb,
+        FrozenDictionary<LordDefinitionId, LordDefinition> lords)
     {
         foreach (Db.SpellResearch research in globalDb.SpellResearches)
         {
-            if (!globalDb.Lords.TryGetValue(research.LordId, out Db.Lord? lord))
+            LordDefinitionId lordId = new(research.LordId);
+
+            if (!lords.ContainsKey(lordId))
             {
                 throw new InvalidDataException($"Lord identifier '{research.LordId}' for spell '{research.SpellId}' was not found.");
             }
 
-            if (!globalDb.Races.TryGetValue(lord.RaceId, out Db.Race? raceInfo))
-            {
-                throw new InvalidDataException($"Race identifier '{lord.RaceId}' for lord '{lord.LordId}' was not found.");
-            }
-
-            WorldRace race = ConvertRace(raceInfo.RaceType);
-
             yield return new WorldSpellResearchCost(
-                race,
+                lordId,
                 new WorldSpellDefinitionId(research.SpellId),
                 ConvertResourceSet(research.Research));
         }

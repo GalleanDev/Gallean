@@ -67,7 +67,7 @@ public sealed record WorldGetSpellbookInfoCommand(WorldPlayerId PlayerId) : IWor
 
         LordDefinition lord = context.Definitions.GetLord(player.LordId);
         IReadOnlyDictionary<WorldSpellDefinitionId, WorldResourceSet> researchCosts =
-            context.Definitions.GetSpellResearchCosts(player.Race);
+            context.Definitions.GetSpellResearchCosts(player.LordId);
 
         ImmutableArray<Cast>.Builder acquired = ImmutableArray.CreateBuilder<Cast>();
 

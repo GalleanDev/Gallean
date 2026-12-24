@@ -2336,7 +2336,7 @@ public sealed class GameDefinitionProviderTests
     {
         GameDefinitionProvider provider = CreateProvider();
 
-        IReadOnlyDictionary<WorldSpellDefinitionId, WorldResourceSet> researchable = provider.GetSpellResearchCosts(WorldRace.Human);
+        IReadOnlyDictionary<WorldSpellDefinitionId, WorldResourceSet> researchable = provider.GetSpellResearchCosts(new LordDefinitionId("g000LR0001"));
 
         Assert.That(FormatSpellResearchCosts(researchable), Is.EqualTo([
             "g000ss0001 G0:DM0:RM0:LM200:IM0:GM0",
@@ -2367,11 +2367,57 @@ public sealed class GameDefinitionProviderTests
     }
 
     [Test]
-    public void GetSpellResearchCostsUnknownRaceTest()
+    public void GetSpellResearchCostsPerLordTest()
+    {
+        GlobalDatabase commonDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
+
+        GlobalDatabase globalDb = commonDb with
+        {
+            SpellResearches =
+            [
+                new Db.SpellResearch(new Db.Id("g000LR0001"), new Db.Id("g000ss0011"), new Db.ResourceSet(0, 0, 150, 150, 0, 0)),
+                new Db.SpellResearch(new Db.Id("g000LR0002"), new Db.Id("g000ss0011"), new Db.ResourceSet(0, 0, 140, 120, 0, 0)),
+                new Db.SpellResearch(new Db.Id("g000LR0003"), new Db.Id("g000ss0011"), new Db.ResourceSet(0, 0, 150, 0, 0, 0))
+            ]
+        };
+
+        GameDefinitionProvider provider = new(globalDb, modId: null);
+
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(
+                FormatSpellResearchCosts(provider.GetSpellResearchCosts(new LordDefinitionId("g000LR0001"))),
+                Is.EqualTo(["g000ss0011 G0:DM0:RM150:LM150:IM0:GM0"]));
+            Assert.That(
+                FormatSpellResearchCosts(provider.GetSpellResearchCosts(new LordDefinitionId("g000LR0002"))),
+                Is.EqualTo(["g000ss0011 G0:DM0:RM140:LM120:IM0:GM0"]));
+            Assert.That(
+                FormatSpellResearchCosts(provider.GetSpellResearchCosts(new LordDefinitionId("g000LR0003"))),
+                Is.EqualTo(["g000ss0011 G0:DM0:RM150:LM0:IM0:GM0"]));
+        }
+    }
+
+    [Test]
+    public void GetSpellResearchCostsUnknownLordTest()
     {
         GameDefinitionProvider provider = CreateProvider();
 
-        Assert.That(provider.GetSpellResearchCosts((WorldRace)99), Is.Empty);
+        Assert.That(provider.GetSpellResearchCosts(new LordDefinitionId("g000LR9999")), Is.Empty);
+    }
+
+    [Test]
+    public void UnknownSpellResearchLordTest()
+    {
+        GlobalDatabase commonDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
+
+        GlobalDatabase globalDb = commonDb with
+        {
+            SpellResearches = [new Db.SpellResearch(new Db.Id("g000LR9999"), new Db.Id("g000ss0011"), new Db.ResourceSet(0, 0, 150, 150, 0, 0))]
+        };
+
+        Assert.That(
+            () => new GameDefinitionProvider(globalDb, modId: null),
+            Throws.TypeOf<InvalidDataException>().With.Message.EqualTo("Lord identifier 'g000LR9999' for spell 'g000ss0011' was not found."));
     }
 
     [Test]

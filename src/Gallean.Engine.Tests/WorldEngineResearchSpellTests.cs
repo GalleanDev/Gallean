@@ -37,7 +37,7 @@ public sealed class WorldEngineResearchSpellTests
             .WithDefinition(Spell(spellId, level: 1))
             .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
             .WithPlayer(player)
-            .WithResearchableSpell(new WorldSpellResearchCost(WorldRace.Undead, spellId, new WorldResourceSet(200, 0, 0, 0, 0, 0)))
+            .WithResearchableSpell(new WorldSpellResearchCost(player.LordId, spellId, new WorldResourceSet(200, 0, 0, 0, 0, 0)))
             .Build();
 
         engine.CheckCommand(
@@ -88,7 +88,7 @@ public sealed class WorldEngineResearchSpellTests
             .WithPlayer(current)
             .WithDefinition(TestHelpers.SimpleLord(other.LordId, other.Race, LordCategory.Warrior))
             .WithPlayer(other)
-            .WithResearchableSpell(new WorldSpellResearchCost(WorldRace.Undead, spellId, WorldResourceSet.Empty))
+            .WithResearchableSpell(new WorldSpellResearchCost(other.LordId, spellId, WorldResourceSet.Empty))
             .Build();
 
         engine.CheckCommandError(
@@ -120,7 +120,7 @@ public sealed class WorldEngineResearchSpellTests
             .WithDefinition(mageGuild)
             .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
             .WithPlayer(player)
-            .WithResearchableSpell(new WorldSpellResearchCost(WorldRace.Undead, spellId, WorldResourceSet.Empty))
+            .WithResearchableSpell(new WorldSpellResearchCost(player.LordId, spellId, WorldResourceSet.Empty))
             .Build();
 
         engine.CheckCommandError(
@@ -145,7 +145,7 @@ public sealed class WorldEngineResearchSpellTests
             .WithMap(map)
             .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
             .WithPlayer(player)
-            .WithResearchableSpell(new WorldSpellResearchCost(WorldRace.Undead, spellId, WorldResourceSet.Empty))
+            .WithResearchableSpell(new WorldSpellResearchCost(player.LordId, spellId, WorldResourceSet.Empty))
             .Build();
 
         engine.CheckCommandError(
@@ -177,7 +177,7 @@ public sealed class WorldEngineResearchSpellTests
             .WithDefinition(mageGuild)
             .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
             .WithPlayer(player)
-            .WithResearchableSpell(new WorldSpellResearchCost(WorldRace.Undead, spellId, WorldResourceSet.Empty))
+            .WithResearchableSpell(new WorldSpellResearchCost(player.LordId, spellId, WorldResourceSet.Empty))
             .Build();
 
         engine.CheckCommandError(
@@ -210,7 +210,7 @@ public sealed class WorldEngineResearchSpellTests
             .WithDefinition(Spell(spellId, level: 1))
             .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
             .WithPlayer(player)
-            .WithResearchableSpell(new WorldSpellResearchCost(WorldRace.Undead, spellId, new WorldResourceSet(200, 0, 0, 0, 0, 0)))
+            .WithResearchableSpell(new WorldSpellResearchCost(player.LordId, spellId, new WorldResourceSet(200, 0, 0, 0, 0, 0)))
             .Build();
 
         engine.CheckCommandError(
@@ -243,7 +243,7 @@ public sealed class WorldEngineResearchSpellTests
             .WithDefinition(mageGuild)
             .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
             .WithPlayer(player)
-            .WithResearchableSpell(new WorldSpellResearchCost(WorldRace.Undead, spellId, WorldResourceSet.Empty))
+            .WithResearchableSpell(new WorldSpellResearchCost(player.LordId, spellId, WorldResourceSet.Empty))
             .Build();
 
         engine.CheckCommandError(
@@ -278,8 +278,8 @@ public sealed class WorldEngineResearchSpellTests
             .WithDefinition(Spell(secondSpellId, level: 1))
             .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
             .WithPlayer(player)
-            .WithResearchableSpell(new WorldSpellResearchCost(WorldRace.Undead, firstSpellId, WorldResourceSet.Empty))
-            .WithResearchableSpell(new WorldSpellResearchCost(WorldRace.Undead, secondSpellId, WorldResourceSet.Empty))
+            .WithResearchableSpell(new WorldSpellResearchCost(player.LordId, firstSpellId, WorldResourceSet.Empty))
+            .WithResearchableSpell(new WorldSpellResearchCost(player.LordId, secondSpellId, WorldResourceSet.Empty))
             .Build();
 
         engine.CheckCommand(
@@ -340,7 +340,7 @@ public sealed class WorldEngineResearchSpellTests
             .WithDefinition(Spell(spellId, level: 5))
             .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
             .WithPlayer(player)
-            .WithResearchableSpell(new WorldSpellResearchCost(WorldRace.Undead, spellId, WorldResourceSet.Empty))
+            .WithResearchableSpell(new WorldSpellResearchCost(player.LordId, spellId, WorldResourceSet.Empty))
             .Build();
 
         engine.CheckCommandError(
@@ -373,7 +373,7 @@ public sealed class WorldEngineResearchSpellTests
             .WithDefinition(Spell(spellId, level: 5))
             .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Guildmaster))
             .WithPlayer(player)
-            .WithResearchableSpell(new WorldSpellResearchCost(WorldRace.Undead, spellId, WorldResourceSet.Empty))
+            .WithResearchableSpell(new WorldSpellResearchCost(player.LordId, spellId, WorldResourceSet.Empty))
             .Build();
 
         engine.CheckCommandError(
@@ -406,7 +406,7 @@ public sealed class WorldEngineResearchSpellTests
             .WithDefinition(Spell(spellId, level: 4))
             .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
             .WithPlayer(player)
-            .WithResearchableSpell(new WorldSpellResearchCost(WorldRace.Undead, spellId, WorldResourceSet.Empty))
+            .WithResearchableSpell(new WorldSpellResearchCost(player.LordId, spellId, WorldResourceSet.Empty))
             .Build();
 
         engine.CheckCommand(
@@ -439,7 +439,7 @@ public sealed class WorldEngineResearchSpellTests
             .WithDefinition(Spell(spellId, level: 4))
             .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Guildmaster))
             .WithPlayer(player)
-            .WithResearchableSpell(new WorldSpellResearchCost(WorldRace.Undead, spellId, WorldResourceSet.Empty))
+            .WithResearchableSpell(new WorldSpellResearchCost(player.LordId, spellId, WorldResourceSet.Empty))
             .Build();
 
         engine.CheckCommand(
@@ -472,7 +472,7 @@ public sealed class WorldEngineResearchSpellTests
             .WithDefinition(Spell(spellId, level: 5))
             .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Mage))
             .WithPlayer(player)
-            .WithResearchableSpell(new WorldSpellResearchCost(WorldRace.Undead, spellId, new WorldResourceSet(200, 0, 0, 0, 0, 0)))
+            .WithResearchableSpell(new WorldSpellResearchCost(player.LordId, spellId, new WorldResourceSet(200, 0, 0, 0, 0, 0)))
             .Build();
 
         engine.CheckCommand(
@@ -517,7 +517,7 @@ public sealed class WorldEngineResearchSpellTests
             .WithDefinition(Spell(spellId, level: 1))
             .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Mage))
             .WithPlayer(player)
-            .WithResearchableSpell(new WorldSpellResearchCost(WorldRace.Undead, spellId, new WorldResourceSet(200, 100, 0, 25, 0, 0)))
+            .WithResearchableSpell(new WorldSpellResearchCost(player.LordId, spellId, new WorldResourceSet(200, 100, 0, 25, 0, 0)))
             .Build();
 
         engine.CheckCommand(
@@ -562,7 +562,7 @@ public sealed class WorldEngineResearchSpellTests
             .WithDefinition(Spell(spellId, level: 1))
             .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
             .WithPlayer(player)
-            .WithResearchableSpell(new WorldSpellResearchCost(WorldRace.Undead, spellId, new WorldResourceSet(200, 100, 0, 25, 0, 0)))
+            .WithResearchableSpell(new WorldSpellResearchCost(player.LordId, spellId, new WorldResourceSet(200, 100, 0, 25, 0, 0)))
             .Build();
 
         engine.CheckCommand(
@@ -607,7 +607,7 @@ public sealed class WorldEngineResearchSpellTests
             .WithDefinition(Spell(spellId, level: 1))
             .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Guildmaster))
             .WithPlayer(player)
-            .WithResearchableSpell(new WorldSpellResearchCost(WorldRace.Undead, spellId, new WorldResourceSet(200, 100, 0, 25, 0, 0)))
+            .WithResearchableSpell(new WorldSpellResearchCost(player.LordId, spellId, new WorldResourceSet(200, 100, 0, 25, 0, 0)))
             .Build();
 
         engine.CheckCommand(
@@ -652,7 +652,7 @@ public sealed class WorldEngineResearchSpellTests
             .WithDefinition(Spell(spellId, level: 1))
             .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Mage))
             .WithPlayer(player)
-            .WithResearchableSpell(new WorldSpellResearchCost(WorldRace.Undead, spellId, new WorldResourceSet(200, 0, 0, 0, 0, 0)))
+            .WithResearchableSpell(new WorldSpellResearchCost(player.LordId, spellId, new WorldResourceSet(200, 0, 0, 0, 0, 0)))
             .Build();
 
         engine.CheckCommand(
@@ -669,6 +669,108 @@ public sealed class WorldEngineResearchSpellTests
         Assert.That(engine.State, Is.EqualTo(engine.State with
         {
             Players = engine.State.Players.SetItem(player.Id, expected)
+        }));
+    }
+
+    [Test]
+    public void CostPerLordTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(1, 1);
+        WorldSpellDefinitionId spellId = new("spell");
+        WorldPlayerBuildingDefinitionId mageGuildId = new("MageGuild");
+
+        WorldPlayerBuildingDefinition mageGuild = TestHelpers.SimpleBuildingDefinition(mageGuildId, WorldPlayerBuildingCategory.Spell) with
+        {
+            Level = 2
+        };
+
+        WorldPlayer warrior = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Human, map) with
+        {
+            Resources = new WorldResourceSet(0, 0, 500, 500, 0, 0),
+            Buildings = new WorldPlayerBuildings([mageGuildId], [mageGuildId]),
+            Spellbook = new WorldPlayerSpellbook([spellId], [])
+        };
+
+        WorldPlayer mage = TestHelpers.SimplePlayer(new WorldPlayerId(2), WorldRace.Human, map) with
+        {
+            Resources = new WorldResourceSet(0, 0, 500, 500, 0, 0),
+            Buildings = new WorldPlayerBuildings([mageGuildId], [mageGuildId]),
+            Spellbook = new WorldPlayerSpellbook([spellId], [])
+        };
+
+        WorldPlayer guildmaster = TestHelpers.SimplePlayer(new WorldPlayerId(3), WorldRace.Human, map) with
+        {
+            Resources = new WorldResourceSet(0, 0, 500, 500, 0, 0),
+            Buildings = new WorldPlayerBuildings([mageGuildId], [mageGuildId]),
+            Spellbook = new WorldPlayerSpellbook([spellId], [])
+        };
+
+        TestWorldEngineBuilder builder = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(mageGuild)
+            .WithDefinition(Spell(spellId, level: 3))
+            .WithDefinition(TestHelpers.SimpleLord(warrior.LordId, warrior.Race, LordCategory.Warrior))
+            .WithDefinition(TestHelpers.SimpleLord(mage.LordId, mage.Race, LordCategory.Mage))
+            .WithDefinition(TestHelpers.SimpleLord(guildmaster.LordId, guildmaster.Race, LordCategory.Guildmaster))
+            .WithPlayer(warrior)
+            .WithPlayer(mage)
+            .WithPlayer(guildmaster)
+            .WithResearchableSpell(new WorldSpellResearchCost(warrior.LordId, spellId, new WorldResourceSet(0, 0, 150, 150, 0, 0)))
+            .WithResearchableSpell(new WorldSpellResearchCost(guildmaster.LordId, spellId, new WorldResourceSet(0, 0, 140, 120, 0, 0)))
+            .WithResearchableSpell(new WorldSpellResearchCost(mage.LordId, spellId, new WorldResourceSet(0, 0, 150, 0, 0, 0)));
+
+        WorldEngine warriorEngine = builder
+            .WithTurnInfo(new WorldTurnInfo(1, warrior.Id))
+            .Build();
+
+        warriorEngine.CheckCommand(
+            new WorldResearchSpellCommand(warrior.Id, spellId),
+            [new WorldSpellResearchedEvent(warrior.Id, spellId, new WorldResourceSet(0, 0, 150, 150, 0, 0))]);
+
+        Assert.That(warriorEngine.State, Is.EqualTo(warriorEngine.State with
+        {
+            Players = warriorEngine.State.Players.SetItem(warrior.Id, warrior with
+            {
+                Resources = new WorldResourceSet(0, 0, 350, 350, 0, 0),
+                Spellbook = warrior.Spellbook with { Acquired = [spellId] },
+                TurnActions = new WorldPlayerTurnActions { SpellResearched = true }
+            })
+        }));
+
+        WorldEngine mageEngine = builder
+            .WithTurnInfo(new WorldTurnInfo(1, mage.Id))
+            .Build();
+
+        mageEngine.CheckCommand(
+            new WorldResearchSpellCommand(mage.Id, spellId),
+            [new WorldSpellResearchedEvent(mage.Id, spellId, new WorldResourceSet(0, 0, 75, 0, 0, 0))]);
+
+        Assert.That(mageEngine.State, Is.EqualTo(mageEngine.State with
+        {
+            Players = mageEngine.State.Players.SetItem(mage.Id, mage with
+            {
+                Resources = new WorldResourceSet(0, 0, 425, 500, 0, 0),
+                Spellbook = mage.Spellbook with { Acquired = [spellId] },
+                TurnActions = new WorldPlayerTurnActions { SpellResearched = true }
+            })
+        }));
+
+        WorldEngine guildmasterEngine = builder
+            .WithTurnInfo(new WorldTurnInfo(1, guildmaster.Id))
+            .Build();
+
+        guildmasterEngine.CheckCommand(
+            new WorldResearchSpellCommand(guildmaster.Id, spellId),
+            [new WorldSpellResearchedEvent(guildmaster.Id, spellId, new WorldResourceSet(0, 0, 140, 120, 0, 0))]);
+
+        Assert.That(guildmasterEngine.State, Is.EqualTo(guildmasterEngine.State with
+        {
+            Players = guildmasterEngine.State.Players.SetItem(guildmaster.Id, guildmaster with
+            {
+                Resources = new WorldResourceSet(0, 0, 360, 380, 0, 0),
+                Spellbook = guildmaster.Spellbook with { Acquired = [spellId] },
+                TurnActions = new WorldPlayerTurnActions { SpellResearched = true }
+            })
         }));
     }
 }

@@ -71,10 +71,10 @@ public sealed class WorldEngineAiSpellTests
             .WithPlayer(player)
             .WithDefinition(TestHelpers.SimpleLord(enemy.LordId, enemy.Race, LordCategory.Warrior))
             .WithPlayer(enemy)
-            .WithResearchableSpell(new WorldSpellResearchCost(WorldRace.Undead, heal.Id, new WorldResourceSet(100, 0, 0, 0, 0, 0)))
-            .WithResearchableSpell(new WorldSpellResearchCost(WorldRace.Undead, boost.Id, new WorldResourceSet(100, 0, 0, 0, 0, 0)))
-            .WithResearchableSpell(new WorldSpellResearchCost(WorldRace.Undead, attack.Id, new WorldResourceSet(100, 0, 0, 0, 0, 0)))
-            .WithResearchableSpell(new WorldSpellResearchCost(WorldRace.Undead, strongAttack.Id, new WorldResourceSet(100, 0, 0, 0, 0, 0)))
+            .WithResearchableSpell(new WorldSpellResearchCost(player.LordId, heal.Id, new WorldResourceSet(100, 0, 0, 0, 0, 0)))
+            .WithResearchableSpell(new WorldSpellResearchCost(player.LordId, boost.Id, new WorldResourceSet(100, 0, 0, 0, 0, 0)))
+            .WithResearchableSpell(new WorldSpellResearchCost(player.LordId, attack.Id, new WorldResourceSet(100, 0, 0, 0, 0, 0)))
+            .WithResearchableSpell(new WorldSpellResearchCost(player.LordId, strongAttack.Id, new WorldResourceSet(100, 0, 0, 0, 0, 0)))
             .BuildSession();
 
         TestWorldAiRunner runner = new(session, engine);
@@ -117,7 +117,7 @@ public sealed class WorldEngineAiSpellTests
             .WithPlayer(player)
             .WithDefinition(TestHelpers.SimpleLord(enemy.LordId, enemy.Race, LordCategory.Warrior))
             .WithPlayer(enemy)
-            .WithResearchableSpell(new WorldSpellResearchCost(WorldRace.Undead, attack.Id, new WorldResourceSet(100, 0, 0, 0, 0, 0)))
+            .WithResearchableSpell(new WorldSpellResearchCost(player.LordId, attack.Id, new WorldResourceSet(100, 0, 0, 0, 0, 0)))
             .BuildSession();
 
         TestWorldAiRunner runner = new(session, engine);
@@ -393,8 +393,8 @@ public sealed class WorldEngineAiSpellTests
             .WithPlayer(player)
             .WithDefinition(TestHelpers.SimpleLord(enemy.LordId, enemy.Race, LordCategory.Warrior))
             .WithPlayer(enemy)
-            .WithResearchableSpell(new WorldSpellResearchCost(WorldRace.Undead, illusion.Id, new WorldResourceSet(100, 0, 0, 0, 0, 0)))
-            .WithResearchableSpell(new WorldSpellResearchCost(WorldRace.Undead, summon.Id, new WorldResourceSet(100, 0, 0, 0, 0, 0)))
+            .WithResearchableSpell(new WorldSpellResearchCost(player.LordId, illusion.Id, new WorldResourceSet(100, 0, 0, 0, 0, 0)))
+            .WithResearchableSpell(new WorldSpellResearchCost(player.LordId, summon.Id, new WorldResourceSet(100, 0, 0, 0, 0, 0)))
             .BuildSession();
 
         TestWorldAiRunner runner = new(session, engine);
@@ -2188,8 +2188,8 @@ public sealed class WorldEngineAiSpellTests
             .WithPlayer(player)
             .WithDefinition(TestHelpers.SimpleLord(enemy.LordId, enemy.Race, LordCategory.Warrior))
             .WithPlayer(enemy)
-            .WithResearchableSpell(new WorldSpellResearchCost(WorldRace.Undead, weaken.Id, new WorldResourceSet(100, 0, 0, 0, 0, 0)))
-            .WithResearchableSpell(new WorldSpellResearchCost(WorldRace.Undead, boost.Id, new WorldResourceSet(100, 0, 0, 0, 0, 0)))
+            .WithResearchableSpell(new WorldSpellResearchCost(player.LordId, weaken.Id, new WorldResourceSet(100, 0, 0, 0, 0, 0)))
+            .WithResearchableSpell(new WorldSpellResearchCost(player.LordId, boost.Id, new WorldResourceSet(100, 0, 0, 0, 0, 0)))
             .BuildSession();
 
         TestWorldAiRunner runner = new(session, engine);
@@ -2316,7 +2316,7 @@ public sealed class WorldEngineAiSpellTests
             .WithPlayer(player)
             .WithDefinition(TestHelpers.SimpleLord(enemy.LordId, enemy.Race, LordCategory.Warrior))
             .WithPlayer(enemy)
-            .WithResearchableSpell(new WorldSpellResearchCost(WorldRace.Undead, attack.Id, new WorldResourceSet(100, 0, 0, 0, 0, 0)))
+            .WithResearchableSpell(new WorldSpellResearchCost(player.LordId, attack.Id, new WorldResourceSet(100, 0, 0, 0, 0, 0)))
             .BuildSession();
 
         TestWorldAiRunner runner = new(session, engine);
@@ -2383,7 +2383,7 @@ public sealed class WorldEngineAiSpellTests
             .WithPlayer(player)
             .WithDefinition(TestHelpers.SimpleLord(enemy.LordId, enemy.Race, LordCategory.Warrior))
             .WithPlayer(enemy)
-            .WithResearchableSpell(new WorldSpellResearchCost(WorldRace.Undead, attack.Id, new WorldResourceSet(100, 0, 0, 0, 0, 0)))
+            .WithResearchableSpell(new WorldSpellResearchCost(player.LordId, attack.Id, new WorldResourceSet(100, 0, 0, 0, 0, 0)))
             .BuildSession();
 
         TestWorldAiRunner runner = new(session, engine);

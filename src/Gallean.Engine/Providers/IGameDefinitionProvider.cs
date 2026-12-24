@@ -27,5 +27,5 @@ public interface IGameDefinitionProvider
     WorldThiefActionDefinition? TryGetThiefAction(WorldThiefActionType type);
     WorldCapitalSceneDefinition? TryGetCapitalScene(WorldRace race);
     ScenarioScriptModuleDefinition? TryGetScenarioScriptModule(string name);
-    IReadOnlyDictionary<WorldSpellDefinitionId, WorldResourceSet> GetSpellResearchCosts(WorldRace race);
+    IReadOnlyDictionary<WorldSpellDefinitionId, WorldResourceSet> GetSpellResearchCosts(LordDefinitionId id);
 }

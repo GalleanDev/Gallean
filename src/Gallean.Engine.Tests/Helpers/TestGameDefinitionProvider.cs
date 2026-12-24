@@ -246,9 +246,9 @@ internal sealed class TestGameDefinitionProvider : IGameDefinitionProvider
         return scenarioScriptModules.GetValueOrDefault(name);
     }
 
-    public IReadOnlyDictionary<WorldSpellDefinitionId, WorldResourceSet> GetSpellResearchCosts(WorldRace race)
+    public IReadOnlyDictionary<WorldSpellDefinitionId, WorldResourceSet> GetSpellResearchCosts(LordDefinitionId id)
     {
-        return researchableSpells.GetSpellResearchCosts(race);
+        return researchableSpells.GetSpellResearchCosts(id);
     }
 
     internal static IReadOnlyList<WorldAiAttitudeDefinition> CreateDefaultAiAttitudes()
