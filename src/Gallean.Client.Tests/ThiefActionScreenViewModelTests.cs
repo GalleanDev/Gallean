@@ -750,7 +750,7 @@ public sealed class ThiefActionScreenViewModelTests
         Assert.That(FormatActions(screen.Actions), Is.EqualTo([
             "StealMarket-name | StealMarket-description | Chance of success: 70% | available"
         ]));
-        Assert.That(screen.Actions[0].Icon, Is.EqualTo(IconMoniker.ThiefStealGold));
+        Assert.That(screen.Actions[0].Icon, Is.EqualTo(IconMoniker.ThiefActionStealMarket));
 
         await screen.Actions[0].SelectCommand.ExecuteAsync(null);
 

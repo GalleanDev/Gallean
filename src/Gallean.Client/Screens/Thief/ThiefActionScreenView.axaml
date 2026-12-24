@@ -4,19 +4,27 @@
              x:Class="Gallean.Client.ThiefActionScreenView"
              x:DataType="local:ThiefActionScreenViewModel">
 
+  <UserControl.Styles>
+    <Style Selector="local|OutlinedTextBlock.available">
+      <Setter Property="FontWeight" Value="Bold" />
+    </Style>
+  </UserControl.Styles>
+
   <UserControl.Resources>
     <DataTemplate x:Key="ThiefActionTemplate" x:DataType="local:ThiefActionItemViewModel">
       <Button Classes="row" Command="{Binding SelectCommand}" IsEnabled="{Binding Status.IsAvailable}">
         <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
           <local:IconVisual Grid.Column="0"
                             Moniker="{Binding Icon}"
-                            Width="28"
-                            Height="28"
-                            Foreground="{StaticResource ParchmentPrimaryStatBrush}"
+                            Width="32"
+                            Height="32"
                             VerticalAlignment="Top"
                             Margin="0,2,0,0" />
           <StackPanel Grid.Column="1" Spacing="2">
-            <local:OutlinedTextBlock Text="{Binding Name}" Classes="h4" TextWrapping="Wrap" />
+            <local:OutlinedTextBlock Text="{Binding Name}"
+                                     Classes="h4"
+                                     Classes.available="{Binding Status.IsAvailable}"
+                                     TextWrapping="Wrap" />
             <TextBlock Text="{Binding Description}"
                        Classes="caption"
                        Foreground="{StaticResource ParchmentMutedInkBrush}"

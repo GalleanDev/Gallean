@@ -6,22 +6,22 @@ internal static class ThiefActionIconResolver
     {
         return type switch
         {
-            WorldThiefActionType.PoisonStack => IconMoniker.ThiefPoisonStack,
-            WorldThiefActionType.Spy => IconMoniker.ThiefSpy,
-            WorldThiefActionType.StealItem => IconMoniker.ThiefStealItem,
-            WorldThiefActionType.Assassinate => IconMoniker.ThiefAssassinate,
-            WorldThiefActionType.CounterfeitOrders => IconMoniker.ThiefCounterfeitOrders,
-            WorldThiefActionType.Duel => IconMoniker.ThiefDuel,
-            WorldThiefActionType.PoisonCity => IconMoniker.ThiefPoisonCity,
-            WorldThiefActionType.StealSpell => IconMoniker.ThiefStealSpell,
-            WorldThiefActionType.Bribe => IconMoniker.ThiefBribe,
-            WorldThiefActionType.StealGold => IconMoniker.ThiefStealGold,
-            WorldThiefActionType.StealMerchant => IconMoniker.ThiefStealMerchant,
-            WorldThiefActionType.StealMage => IconMoniker.ThiefStealMage,
-            WorldThiefActionType.SpyRuin => IconMoniker.ThiefSpyRuin,
-            WorldThiefActionType.RiotCity => IconMoniker.ThiefRiotCity,
-            WorldThiefActionType.StealMarket => IconMoniker.ThiefStealGold,
-            WorldThiefActionType.SabotageMarket => IconMoniker.ThiefRiotCity
+            WorldThiefActionType.PoisonStack => IconMoniker.ThiefActionPoisonStack,
+            WorldThiefActionType.Spy => IconMoniker.ThiefActionSpy,
+            WorldThiefActionType.StealItem => IconMoniker.ThiefActionStealItem,
+            WorldThiefActionType.Assassinate => IconMoniker.ThiefActionAssassinate,
+            WorldThiefActionType.CounterfeitOrders => IconMoniker.ThiefActionCounterfeitOrders,
+            WorldThiefActionType.Duel => IconMoniker.ThiefActionDuel,
+            WorldThiefActionType.PoisonCity => IconMoniker.ThiefActionPoisonCity,
+            WorldThiefActionType.StealSpell => IconMoniker.ThiefActionStealSpell,
+            WorldThiefActionType.Bribe => IconMoniker.ThiefActionBribe,
+            WorldThiefActionType.StealGold => IconMoniker.ThiefActionStealGold,
+            WorldThiefActionType.StealMerchant => IconMoniker.ThiefActionStealMerchant,
+            WorldThiefActionType.StealMage => IconMoniker.ThiefActionStealMage,
+            WorldThiefActionType.SpyRuin => IconMoniker.ThiefActionSpyRuin,
+            WorldThiefActionType.RiotCity => IconMoniker.ThiefActionRiotCity,
+            WorldThiefActionType.StealMarket => IconMoniker.ThiefActionStealMarket,
+            WorldThiefActionType.SabotageMarket => IconMoniker.ThiefActionSabotageMarket
         };
     }
 }

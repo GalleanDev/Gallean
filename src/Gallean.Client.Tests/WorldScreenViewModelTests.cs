@@ -6705,7 +6705,7 @@ public sealed class WorldScreenViewModelTests
         Assert.That(result.Title, Is.EqualTo(new TextSpans([new TextSpan("Success!", TextStyle.None)])));
         Assert.That(result.Text, Is.EqualTo("Your spy has infiltrated the enemy ranks. Right-click enemy parties and cities to reveal information about them!"));
         Assert.That(result.ActionName, Is.EqualTo("Spy-name"));
-        Assert.That(result.ActionIcon, Is.EqualTo(IconMoniker.ThiefSpy));
+        Assert.That(result.ActionIcon, Is.EqualTo(IconMoniker.ThiefActionSpy));
         Assert.That(result.IsSuccess, Is.True);
         Assert.That(result.ImageKey, Is.EqualTo(new AssetSpriteKey.ThiefActionImage(WorldThiefActionType.Spy, IsLarge: true) { ModId = null }));
 
@@ -6781,7 +6781,7 @@ public sealed class WorldScreenViewModelTests
         Assert.That(result.Title, Is.EqualTo(new TextSpans([new TextSpan("Failure!", TextStyle.None)])));
         Assert.That(result.Text, Is.EqualTo("Your thief has been captured and executed!"));
         Assert.That(result.ActionName, Is.EqualTo("PoisonStack-name"));
-        Assert.That(result.ActionIcon, Is.EqualTo(IconMoniker.ThiefPoisonStack));
+        Assert.That(result.ActionIcon, Is.EqualTo(IconMoniker.ThiefActionPoisonStack));
         Assert.That(result.IsSuccess, Is.False);
         Assert.That(result.ImageKey, Is.EqualTo(new AssetSpriteKey.ThiefActionImage(WorldThiefActionType.PoisonStack, IsLarge: true) { ModId = null }));
 
@@ -6847,7 +6847,7 @@ public sealed class WorldScreenViewModelTests
         Assert.That(result.Title, Is.EqualTo(new TextSpans([new TextSpan("Thief actions", TextStyle.None)])));
         Assert.That(result.Text, Is.EqualTo("Player2 has poisoned your party."));
         Assert.That(result.ActionName, Is.EqualTo("PoisonStack-name"));
-        Assert.That(result.ActionIcon, Is.EqualTo(IconMoniker.ThiefPoisonStack));
+        Assert.That(result.ActionIcon, Is.EqualTo(IconMoniker.ThiefActionPoisonStack));
         Assert.That(result.ImageKey, Is.EqualTo(new AssetSpriteKey.ThiefActionImage(WorldThiefActionType.PoisonStack, IsLarge: true) { ModId = null }));
 
         gameViewModel.EscapeCommand.Execute(null);
@@ -6909,7 +6909,7 @@ public sealed class WorldScreenViewModelTests
         Assert.That(result.Title, Is.EqualTo(new TextSpans([new TextSpan("Thief actions", TextStyle.None)])));
         Assert.That(result.Text, Is.EqualTo("Player2, Lord of the Legions of the Damned, has discovered the spy you infiltrated in their army. The spy has been captured and executed!"));
         Assert.That(result.ActionName, Is.EqualTo("Spy-name"));
-        Assert.That(result.ActionIcon, Is.EqualTo(IconMoniker.ThiefSpy));
+        Assert.That(result.ActionIcon, Is.EqualTo(IconMoniker.ThiefActionSpy));
         Assert.That(result.IsSuccess, Is.False);
 
         gameViewModel.EscapeCommand.Execute(null);
@@ -6971,7 +6971,7 @@ public sealed class WorldScreenViewModelTests
         Assert.That(result.Title, Is.EqualTo(new TextSpans([new TextSpan("Thief actions", TextStyle.None)])));
         Assert.That(result.Text, Is.EqualTo("Player2, Lord of the Legions of the Damned, had infiltrated a spy in your army. The spy has been captured and executed!"));
         Assert.That(result.ActionName, Is.EqualTo("Spy-name"));
-        Assert.That(result.ActionIcon, Is.EqualTo(IconMoniker.ThiefSpy));
+        Assert.That(result.ActionIcon, Is.EqualTo(IconMoniker.ThiefActionSpy));
         Assert.That(result.IsSuccess, Is.False);
 
         gameViewModel.EscapeCommand.Execute(null);
@@ -10925,7 +10925,7 @@ public sealed class WorldScreenViewModelTests
         Assert.That(result.Title, Is.EqualTo(new TextSpans([new TextSpan("Success!", TextStyle.None)])));
         Assert.That(result.Text, Is.EqualTo("Resources have been stolen from the market!"));
         Assert.That(result.ActionName, Is.EqualTo("StealMarket-name"));
-        Assert.That(result.ActionIcon, Is.EqualTo(IconMoniker.ThiefStealGold));
+        Assert.That(result.ActionIcon, Is.EqualTo(IconMoniker.ThiefActionStealMarket));
         Assert.That(result.IsSuccess, Is.True);
         Assert.That(result.ImageKey, Is.EqualTo(new AssetSpriteKey.ThiefActionImage(WorldThiefActionType.StealGold, IsLarge: true) { ModId = null }));
         Assert.That(gameModel.Snapshot.WorldState.Players[player1.Id].Resources, Is.EqualTo(new WorldResourceSet(0, 0, 0, 42, 0, 0)));
