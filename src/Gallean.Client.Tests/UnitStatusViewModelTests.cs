@@ -9,10 +9,10 @@ public sealed class UnitStatusViewModelTests
     [Test]
     public void CreateAllTest()
     {
-        UnitModifierViewModel strength = new("+30% damage", TrSpans("Turns left: {0:*}", 3), UnitModifierCategory.Potion, UnitModifierType.Boost);
-        UnitModifierViewModel swiftness = new("+15% initiative", TrSpans("Turns left: {0:*}", 2), UnitModifierCategory.Magic, UnitModifierType.Boost);
-        UnitModifierViewModel protection = new("Ward against Fire", TrSpans("Until the caster's next turn"), UnitModifierCategory.Magic, UnitModifierType.Boost);
-        UnitModifierViewModel curse = new("-20% hit points", TrSpans("Turns left: {0:*}", 1), UnitModifierCategory.Magic, UnitModifierType.Weaken);
+        UnitModifierViewModel strength = new("+30% damage", TrSpans("turns left: {0:*}", 3), UnitModifierCategory.Potion, UnitModifierType.Boost);
+        UnitModifierViewModel swiftness = new("+15% initiative", TrSpans("turns left: {0:*}", 2), UnitModifierCategory.Magic, UnitModifierType.Boost);
+        UnitModifierViewModel protection = new("Ward against Fire", TrSpans("until the caster's next turn"), UnitModifierCategory.Magic, UnitModifierType.Boost);
+        UnitModifierViewModel curse = new("-20% hit points", TrSpans("turns left: {0:*}", 1), UnitModifierCategory.Magic, UnitModifierType.Weaken);
 
         IReadOnlyList<UnitStatusViewModel> statuses = UnitStatusViewModel.CreateAll(
             [
@@ -24,14 +24,14 @@ public sealed class UnitStatusViewModelTests
         Assert.That(statuses, Is.EqualTo(new UnitStatusViewModel[]
         {
             new BattleStatusEffectViewModel(new BattleUnitState.StatusEffect(BattleUnitState.StatusEffectType.Poison)),
-            new UnitModifierStatusViewModel(UnitModifierCategory.Magic, UnitModifierType.Weaken, [new UnitModifierViewModel("-20% hit points", TrSpans("Turns left: {0:*}", 1), UnitModifierCategory.Magic, UnitModifierType.Weaken)]),
+            new UnitModifierStatusViewModel(UnitModifierCategory.Magic, UnitModifierType.Weaken, [new UnitModifierViewModel("-20% hit points", TrSpans("turns left: {0:*}", 1), UnitModifierCategory.Magic, UnitModifierType.Weaken)]),
             new BattleStatusEffectViewModel(new BattleUnitState.StatusEffect(BattleUnitState.StatusEffectType.Defend)),
             new UnitModifierStatusViewModel(UnitModifierCategory.Magic, UnitModifierType.Boost,
             [
-                new UnitModifierViewModel("+15% initiative", TrSpans("Turns left: {0:*}", 2), UnitModifierCategory.Magic, UnitModifierType.Boost),
-                new UnitModifierViewModel("Ward against Fire", TrSpans("Until the caster's next turn"), UnitModifierCategory.Magic, UnitModifierType.Boost)
+                new UnitModifierViewModel("+15% initiative", TrSpans("turns left: {0:*}", 2), UnitModifierCategory.Magic, UnitModifierType.Boost),
+                new UnitModifierViewModel("Ward against Fire", TrSpans("until the caster's next turn"), UnitModifierCategory.Magic, UnitModifierType.Boost)
             ]),
-            new UnitModifierStatusViewModel(UnitModifierCategory.Potion, UnitModifierType.Boost, [new UnitModifierViewModel("+30% damage", TrSpans("Turns left: {0:*}", 3), UnitModifierCategory.Potion, UnitModifierType.Boost)])
+            new UnitModifierStatusViewModel(UnitModifierCategory.Potion, UnitModifierType.Boost, [new UnitModifierViewModel("+30% damage", TrSpans("turns left: {0:*}", 3), UnitModifierCategory.Potion, UnitModifierType.Boost)])
         }));
     }
 
@@ -40,24 +40,26 @@ public sealed class UnitStatusViewModelTests
     {
         UnitModifierStatusViewModel status = new(UnitModifierCategory.Magic, UnitModifierType.Boost,
         [
-            new UnitModifierViewModel("+30% damage", TrSpans("Turns left: {0:*}", 3), UnitModifierCategory.Magic, UnitModifierType.Boost),
+            new UnitModifierViewModel("+30% damage", TrSpans("turns left: {0:*}", 3), UnitModifierCategory.Magic, UnitModifierType.Boost),
             new UnitModifierViewModel("+15% initiative", null, UnitModifierCategory.Magic, UnitModifierType.Boost),
-            new UnitModifierViewModel("Ward against Fire", TrSpans("Until the caster's next turn"), UnitModifierCategory.Magic, UnitModifierType.Boost)
+            new UnitModifierViewModel("Ward against Fire", TrSpans("until the caster's next turn"), UnitModifierCategory.Magic, UnitModifierType.Boost)
         ]);
 
         Assert.That(status.Name, Is.EqualTo("Boosted"));
         Assert.That(status.Description, Is.EqualTo(new TextSpans(
         [
             new TextSpan("+30% damage", TextStyle.None),
-            new TextSpan(" – ", TextStyle.None),
-            new TextSpan("Turns left: ", TextStyle.None),
-            new TextSpan("3", TextStyle.Highlight),
+            new TextSpan(" (", TextStyle.Italic),
+            new TextSpan("turns left: ", TextStyle.Italic),
+            new TextSpan("3", TextStyle.Highlight | TextStyle.Italic),
+            new TextSpan(")", TextStyle.Italic),
             new TextSpan("\n", TextStyle.None),
             new TextSpan("+15% initiative", TextStyle.None),
             new TextSpan("\n", TextStyle.None),
             new TextSpan("Ward against Fire", TextStyle.None),
-            new TextSpan(" – ", TextStyle.None),
-            new TextSpan("Until the caster's next turn", TextStyle.None)
+            new TextSpan(" (", TextStyle.Italic),
+            new TextSpan("until the caster's next turn", TextStyle.Italic),
+            new TextSpan(")", TextStyle.Italic)
         ])));
         Assert.That(status.Count, Is.EqualTo(3));
         Assert.That(status.Category, Is.EqualTo(UnitStatusCategory.Buff));
@@ -68,7 +70,7 @@ public sealed class UnitStatusViewModelTests
     [Test]
     public void WeakenStatusTest()
     {
-        UnitModifierStatusViewModel status = new(UnitModifierCategory.Magic, UnitModifierType.Weaken, [new UnitModifierViewModel("-20% hit points", TrSpans("Turns left: {0:*}", 1), UnitModifierCategory.Magic, UnitModifierType.Weaken)]);
+        UnitModifierStatusViewModel status = new(UnitModifierCategory.Magic, UnitModifierType.Weaken, [new UnitModifierViewModel("-20% hit points", TrSpans("turns left: {0:*}", 1), UnitModifierCategory.Magic, UnitModifierType.Weaken)]);
 
         Assert.That(status.Name, Is.EqualTo("Weakened"));
         Assert.That(status.Count, Is.EqualTo(1));
@@ -80,7 +82,7 @@ public sealed class UnitStatusViewModelTests
     [Test]
     public void PotionStatusTest()
     {
-        UnitModifierStatusViewModel status = new(UnitModifierCategory.Potion, UnitModifierType.Boost, [new UnitModifierViewModel("+30% damage", TrSpans("Turns left: {0:*}", 3), UnitModifierCategory.Potion, UnitModifierType.Boost)]);
+        UnitModifierStatusViewModel status = new(UnitModifierCategory.Potion, UnitModifierType.Boost, [new UnitModifierViewModel("+30% damage", TrSpans("turns left: {0:*}", 3), UnitModifierCategory.Potion, UnitModifierType.Boost)]);
 
         Assert.That(status.Name, Is.EqualTo("Potion"));
         Assert.That(status.Count, Is.EqualTo(1));
@@ -147,16 +149,19 @@ public sealed class UnitStatusViewModelTests
         Assert.That(status.Description, Is.EqualTo(new TextSpans(
         [
             new TextSpan("+20 armor at full HP", TextStyle.None),
-            new TextSpan(" – ", TextStyle.None),
-            new TextSpan("Until the caster's next turn", TextStyle.None),
+            new TextSpan(" (", TextStyle.Italic),
+            new TextSpan("until the caster's next turn", TextStyle.Italic),
+            new TextSpan(")", TextStyle.Italic),
             new TextSpan("\n", TextStyle.None),
             new TextSpan("Special effect", TextStyle.None),
-            new TextSpan(" – ", TextStyle.None),
-            new TextSpan("Until the caster's next turn", TextStyle.None),
+            new TextSpan(" (", TextStyle.Italic),
+            new TextSpan("until the caster's next turn", TextStyle.Italic),
+            new TextSpan(")", TextStyle.Italic),
             new TextSpan("\n", TextStyle.None),
             new TextSpan("Ward against Fire", TextStyle.None),
-            new TextSpan(" – ", TextStyle.None),
-            new TextSpan("Until the caster's next turn", TextStyle.None)
+            new TextSpan(" (", TextStyle.Italic),
+            new TextSpan("until the caster's next turn", TextStyle.Italic),
+            new TextSpan(")", TextStyle.Italic)
         ])));
     }
 
@@ -198,8 +203,8 @@ public sealed class UnitStatusViewModelTests
 
         Assert.That(UnitModifierViewModel.CreateAll(unit, definitions, TestGameTextProvider.Instance), Is.EqualTo(new UnitModifierViewModel[]
         {
-            new("-10% accuracy", TrSpans("Turns left: {0:*}", 1), UnitModifierCategory.Magic, UnitModifierType.Weaken),
-            new("Attack type: Heal", TrSpans("Turns left: {0:*}", 2), UnitModifierCategory.Potion, UnitModifierType.Boost)
+            new("-10% accuracy", TrSpans("turns left: {0:*}", 1), UnitModifierCategory.Magic, UnitModifierType.Weaken),
+            new("Attack type: Heal", TrSpans("turns left: {0:*}", 2), UnitModifierCategory.Potion, UnitModifierType.Boost)
         }));
     }
 
@@ -228,7 +233,7 @@ public sealed class UnitStatusViewModelTests
 
         Assert.That(UnitModifierViewModel.CreateAll(unit, definitions, TestGameTextProvider.Instance), Is.EqualTo(new UnitModifierViewModel[]
         {
-            new("Reduced ward against Fire", TrSpans("Turns left: {0:*}", 1), UnitModifierCategory.Magic, UnitModifierType.Weaken)
+            new("Reduced ward against Fire", TrSpans("turns left: {0:*}", 1), UnitModifierCategory.Magic, UnitModifierType.Weaken)
         }));
     }
 }

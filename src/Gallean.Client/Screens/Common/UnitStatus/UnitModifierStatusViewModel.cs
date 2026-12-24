@@ -33,8 +33,14 @@ internal sealed record UnitModifierStatusViewModel(
 
                 if (modifier.Duration is not null)
                 {
-                    spans.Add(new TextSpan(" – ", TextStyle.None));
-                    spans.AddRange(modifier.Duration.Spans);
+                    spans.Add(new TextSpan(" (", TextStyle.Italic));
+
+                    foreach (TextSpan span in modifier.Duration.Spans)
+                    {
+                        spans.Add(span with { Style = span.Style | TextStyle.Italic });
+                    }
+
+                    spans.Add(new TextSpan(")", TextStyle.Italic));
                 }
             }
 

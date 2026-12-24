@@ -2947,7 +2947,7 @@ public sealed class StackTabViewModelTests
             null,
             null,
             new StatRowViewModel(IconMoniker.Leadership, "Leadership", new StatValueViewModel(TextSpans.FromText("5"), 0), null, null, null),
-            [new UnitModifierStatusViewModel(UnitModifierCategory.Magic, UnitModifierType.Boost, [new UnitModifierViewModel("+20% initiative", TrSpans("Turns left: {0:*}", 1), UnitModifierCategory.Magic, UnitModifierType.Boost)])],
+            [new UnitModifierStatusViewModel(UnitModifierCategory.Magic, UnitModifierType.Boost, [new UnitModifierViewModel("+20% initiative", TrSpans("turns left: {0:*}", 1), UnitModifierCategory.Magic, UnitModifierType.Boost)])],
             new UnitPermanentModifierListViewModel(
                 [
                     new UnitPermanentModifierViewModel(IconMoniker.ModifierLeadership, new AssetIconKey.Modifier(leadership.Id) { ModId = null }, "leadership-name", "leadership-description", "Permanent", "+2 leadership", 2),

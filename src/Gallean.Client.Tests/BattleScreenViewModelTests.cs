@@ -3999,7 +3999,7 @@ public sealed class BattleScreenViewModelTests
                 statuses:
                 [
                     new UnitModifierStatusViewModel(UnitModifierCategory.Magic, UnitModifierType.Weaken, [new UnitModifierViewModel("-20% initiative", null, UnitModifierCategory.Magic, UnitModifierType.Weaken)]),
-                    new UnitModifierStatusViewModel(UnitModifierCategory.Magic, UnitModifierType.Boost, [new UnitModifierViewModel("Ward against Fire", TrSpans("Until the caster's next turn"), UnitModifierCategory.Magic, UnitModifierType.Boost)]),
+                    new UnitModifierStatusViewModel(UnitModifierCategory.Magic, UnitModifierType.Boost, [new UnitModifierViewModel("Ward against Fire", TrSpans("until the caster's next turn"), UnitModifierCategory.Magic, UnitModifierType.Boost)]),
                     new UnitModifierStatusViewModel(UnitModifierCategory.Potion, UnitModifierType.Boost,
                     [
                         new UnitModifierViewModel("+30% damage", null, UnitModifierCategory.Potion, UnitModifierType.Boost),
@@ -4053,7 +4053,7 @@ public sealed class BattleScreenViewModelTests
             null,
             [
                 new UnitModifierStatusViewModel(UnitModifierCategory.Magic, UnitModifierType.Weaken, [new UnitModifierViewModel("-20% initiative", null, UnitModifierCategory.Magic, UnitModifierType.Weaken)]),
-                new UnitModifierStatusViewModel(UnitModifierCategory.Magic, UnitModifierType.Boost, [new UnitModifierViewModel("Ward against Fire", TrSpans("Until the caster's next turn"), UnitModifierCategory.Magic, UnitModifierType.Boost)]),
+                new UnitModifierStatusViewModel(UnitModifierCategory.Magic, UnitModifierType.Boost, [new UnitModifierViewModel("Ward against Fire", TrSpans("until the caster's next turn"), UnitModifierCategory.Magic, UnitModifierType.Boost)]),
                 new UnitModifierStatusViewModel(UnitModifierCategory.Potion, UnitModifierType.Boost,
                 [
                     new UnitModifierViewModel("+30% damage", null, UnitModifierCategory.Potion, UnitModifierType.Boost),

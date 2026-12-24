@@ -21,7 +21,7 @@ internal sealed record UnitModifierViewModel(string Effects, TextSpans? Duration
             {
                 result.Add(Create(
                     definitions.GetUnitModifier(modifier.DefinitionId),
-                    TrSpans("Turns left: {0:*}", remainingTurns),
+                    TrSpans("turns left: {0:*}", remainingTurns),
                     ResolveCategory(modifier),
                     definitions,
                     texts));
@@ -45,7 +45,7 @@ internal sealed record UnitModifierViewModel(string Effects, TextSpans? Duration
 
         foreach (BattleUnitWardModifier wardModifier in unit.WardModifiers)
         {
-            result.Add(Create(definitions.GetUnitModifier(wardModifier.ModifierId), TrSpans("Until the caster's next turn"), UnitModifierCategory.Magic, definitions, texts));
+            result.Add(Create(definitions.GetUnitModifier(wardModifier.ModifierId), TrSpans("until the caster's next turn"), UnitModifierCategory.Magic, definitions, texts));
         }
 
         return result;

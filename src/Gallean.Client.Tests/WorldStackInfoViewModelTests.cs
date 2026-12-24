@@ -310,9 +310,9 @@ public sealed class WorldStackInfoViewModelTests
                 Statuses:
                 [
                     new UnitModifierStatusViewModel(UnitModifierCategory.Magic, UnitModifierType.Weaken,
-                        [new UnitModifierViewModel("-20% damage", TrSpans("Turns left: {0:*}", 1), UnitModifierCategory.Magic, UnitModifierType.Weaken)]),
+                        [new UnitModifierViewModel("-20% damage", TrSpans("turns left: {0:*}", 1), UnitModifierCategory.Magic, UnitModifierType.Weaken)]),
                     new UnitModifierStatusViewModel(UnitModifierCategory.Potion, UnitModifierType.Boost,
-                        [new UnitModifierViewModel("+20% initiative", TrSpans("Turns left: {0:*}", 2), UnitModifierCategory.Potion, UnitModifierType.Boost)])
+                        [new UnitModifierViewModel("+20% initiative", TrSpans("turns left: {0:*}", 2), UnitModifierCategory.Potion, UnitModifierType.Boost)])
                 ])
         }));
     }
