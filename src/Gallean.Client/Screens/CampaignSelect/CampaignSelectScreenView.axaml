@@ -206,7 +206,7 @@
               FontSize="{StaticResource FontSizeMd}">
         <Button.IsVisible>
           <MultiBinding Converter="{x:Static BoolConverters.And}">
-            <Binding Path="!!Game.Mods.Count" />
+            <Binding Path="Game.Mods.Count" Converter="{x:Static local:GreaterThanConverter.Instance}" ConverterParameter="0" />
             <Binding Path="Mod" Converter="{x:Static ObjectConverters.IsNull}" />
           </MultiBinding>
         </Button.IsVisible>
@@ -250,7 +250,7 @@
                       Classes="group entrance-late"
                       Width="340"
                       Margin="0,0,16,0"
-                      IsVisible="{Binding !!MainCampaigns.Count}">
+                      IsVisible="{Binding MainCampaigns.Count, Converter={x:Static local:GreaterThanConverter.Instance}, ConverterParameter=0}">
         <Grid RowDefinitions="Auto,Auto,*">
           <local:OutlinedTextBlock Grid.Row="0" Text="{local:Text 'Sagas'}" Classes="label section-title" />
           <TextBlock Grid.Row="1" Text="{local:Text 'The main story of each race.'}" Classes="caption section-description" />
@@ -268,7 +268,7 @@
                       Classes="group entrance-late"
                       Width="340"
                       Margin="0,0,16,0"
-                      IsVisible="{Binding !!ExpansionCampaigns.Count}">
+                      IsVisible="{Binding ExpansionCampaigns.Count, Converter={x:Static local:GreaterThanConverter.Instance}, ConverterParameter=0}">
         <Grid RowDefinitions="Auto,Auto,*">
           <local:OutlinedTextBlock Grid.Row="0" Text="{local:Text 'Expansions'}" Classes="label section-title" />
           <TextBlock Grid.Row="1" Text="{local:Text 'High-level sagas that continue the story.'}" Classes="caption section-description" />
