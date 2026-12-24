@@ -171,11 +171,12 @@
     <Border Classes="menu-overlay" Width="1700" />
 
     <Grid Classes="entrance"
+          MinWidth="696"
           MaxHeight="820"
           Margin="56,32,0,32"
           HorizontalAlignment="Left"
           VerticalAlignment="Center"
-          ColumnDefinitions="340,16,Auto,340"
+          ColumnDefinitions="Auto,Auto,340,*"
           RowDefinitions="Auto,Auto,*,Auto">
       <Grid.RenderTransform>
         <TranslateTransform />
@@ -193,7 +194,7 @@
                                RevealDelay="0:0:0.2" />
 
       <Button Grid.Row="0"
-              Grid.Column="3"
+              Grid.ColumnSpan="4"
               Classes="pill entrance-late"
               local:PlateChrome.TextureSeed="3"
               Content="{local:Text 'Play with mods'}"
@@ -236,6 +237,7 @@
       </ContentControl>
 
       <Border Grid.Row="1"
+              Grid.ColumnSpan="4"
               Classes="entrance-divider"
               Width="72"
               Height="1"
@@ -243,7 +245,12 @@
               Background="{StaticResource ScenarioSelectDividerBrush}"
               Margin="0,10,0,16" />
 
-      <ContentControl Grid.Row="2" Grid.Column="0" Classes="group entrance-late">
+      <ContentControl Grid.Row="2"
+                      Grid.Column="0"
+                      Classes="group entrance-late"
+                      Width="340"
+                      Margin="0,0,16,0"
+                      IsVisible="{Binding !!MainCampaigns.Count}">
         <Grid RowDefinitions="Auto,Auto,*">
           <local:OutlinedTextBlock Grid.Row="0" Text="{local:Text 'Sagas'}" Classes="label section-title" />
           <TextBlock Grid.Row="1" Text="{local:Text 'The main story of each race.'}" Classes="caption section-description" />
@@ -257,7 +264,7 @@
       </ContentControl>
 
       <ContentControl Grid.Row="2"
-                      Grid.Column="2"
+                      Grid.Column="1"
                       Classes="group entrance-late"
                       Width="340"
                       Margin="0,0,16,0"
@@ -274,7 +281,7 @@
         </Grid>
       </ContentControl>
 
-      <ContentControl Grid.Row="2" Grid.Column="3" Classes="group entrance-late">
+      <ContentControl Grid.Row="2" Grid.Column="2" Classes="group entrance-late">
         <Grid RowDefinitions="Auto,Auto,*,Auto">
           <local:OutlinedTextBlock Grid.Row="0" Text="{local:Text 'Custom'}" Classes="label section-title" />
           <TextBlock Grid.Row="1" Text="{local:Text 'Player-made custom sagas.'}" Classes="caption section-description" />
@@ -298,7 +305,13 @@
         </Grid>
       </ContentControl>
 
-      <Grid Grid.Row="3" Grid.Column="0" Classes="focus-group entrance-late pill-group" ColumnDefinitions="*,*" Margin="0,20,0,0">
+      <Grid Grid.Row="3"
+            Grid.ColumnSpan="4"
+            Classes="focus-group entrance-late pill-group"
+            ColumnDefinitions="*,*"
+            Width="340"
+            HorizontalAlignment="Left"
+            Margin="0,20,0,0">
         <Button Grid.Column="0"
                 Classes="pill"
                 local:PlateChrome.TextureSeed="1"
