@@ -74,6 +74,7 @@ internal sealed class UnitModifierBuilder
                     DoppelgangerExperiencePercent = effects.DoppelgangerExperiencePercent + other.DoppelgangerExperiencePercent,
                     TransformSelfExperiencePercent = effects.TransformSelfExperiencePercent + other.TransformSelfExperiencePercent,
                     WeakenSpellResistancePercent = effects.WeakenSpellResistancePercent + other.WeakenSpellResistancePercent,
+                    BoostSpellStrengthPercent = effects.BoostSpellStrengthPercent + other.BoostSpellStrengthPercent,
                     FastRetreat = effects.FastRetreat || other.FastRetreat,
                     PurchaseDiscountPercent = effects.PurchaseDiscountPercent + other.PurchaseDiscountPercent,
                     LeaderAbilities = effects.LeaderAbilities | other.LeaderAbilities,

@@ -219,15 +219,16 @@ internal static class UnitStatsCalculator
 
     public static LeaderAbility GetLeaderAbilities(
         UnitDefinition definition,
+        int level,
         ImmutableArray<UnitModifier> modifiers,
         IGameDefinitionProvider definitions)
     {
+        ImmutableArray<UnitModifierEffects> effects = UnitModifierCalculator.GetEffectsAtAnyHitpoints(modifiers, definition, level, definitions);
         LeaderAbility abilities = definition.LeaderAbilities;
 
-        foreach (UnitModifier modifier in modifiers)
+        foreach (UnitModifierEffects modifierEffects in effects)
         {
-            UnitModifierDefinition modifierDefinition = definitions.GetUnitModifier(modifier.DefinitionId);
-            abilities |= modifierDefinition.Effects.LeaderAbilities;
+            abilities |= modifierEffects.LeaderAbilities;
         }
 
         return abilities;

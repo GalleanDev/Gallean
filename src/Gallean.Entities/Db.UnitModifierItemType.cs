@@ -61,6 +61,7 @@ public static partial class Db
         ModifierPick = 55,
         AttackDamageRatioBonus = 56,
         AttackDamageRatioRepeat = 57,
-        ExperienceGained = 58
+        ExperienceGained = 58,
+        BoostSpellStrength = 59
     }
 }

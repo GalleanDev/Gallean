@@ -301,6 +301,7 @@ public sealed class MageTabViewModelTests
                 DoppelgangerExperiencePercent: 0,
                 TransformSelfExperiencePercent: 0,
                 WeakenSpellResistancePercent: 0,
+                BoostSpellStrengthPercent: 0,
                 FastRetreat: false,
                 PurchaseDiscountPercent: 10,
                 LeaderAbilities: LeaderAbility.None,

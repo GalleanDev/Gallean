@@ -730,4 +730,75 @@ public sealed class WorldEngineBoostSpellTests
 
         Assert.That(engine.State.Stacks[stack.Id], Is.EqualTo(stack with { MovementPoints = 20 }));
     }
+
+    [Test]
+    public void WeakerFlatHitpointsTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(2, 2);
+
+        UnitDefinition leader = TestHelpers.SimpleLeaderDefinition(
+            TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
+            movementPoints: 6, leadership: 6);
+        WorldSpellDefinition spell = BoostSpell(areaRadius: 0);
+        UnitModifierDefinition weaker = TestHelpers.SimpleModifier("weaker") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with { BoostSpellStrengthPercent = -60 }
+        };
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map) with
+        {
+            Spellbook = new WorldPlayerSpellbook([], [BoostSpellId])
+        };
+
+        WorldStack stack = TestHelpers.SimpleStack(
+            new WorldStackId("Stack1"),
+            player.Id,
+            new WorldPosition(0, 0),
+            new UnitGrid<WorldUnit>.Builder()
+                .Place(TestHelpers.SimpleUnit(new WorldUnitId("leader"), leader) with { Hitpoints = 60, Modifiers = [UnitModifier.Permanent(weaker.Id)] }, GridPosition.BackBottom, false)
+                .Build(),
+            movementPoints: 6);
+
+        WorldEngine engine = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(leader)
+            .WithDefinition(spell)
+            .WithDefinition(weaker)
+            .WithDefinition(TestHelpers.SimpleModifier("modifier") with { Effects = TestHelpers.SimpleModifierEffects() with { Hitpoints = new UnitStatModifier(Flat: 50, Percent: 0, 0) } })
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithStack(stack)
+            .Build();
+
+        engine.DispatchCommand(new WorldCastSpellCommand(BoostSpellId, new WorldSpellTarget(new WorldPosition(0, 0), Radius: 0)));
+
+        Assert.That(engine.State, Is.EqualTo(
+            engine.State with
+            {
+                Players = engine.State.Players.SetItem(player.Id, player with
+                {
+                    Spellbook = player.Spellbook with
+                    {
+                        CastCounts = ImmutableSortedDictionary<WorldSpellDefinitionId, int>.Empty.Add(BoostSpellId, 1)
+                    },
+                    TurnActions = new WorldPlayerTurnActions
+                    {
+                        SpellCasts = ImmutableSortedDictionary<WorldSpellDefinitionId, int>.Empty.Add(BoostSpellId, 1)
+                    }
+                }),
+                Stacks = engine.State.Stacks.SetItem(stack.Id, stack with
+                {
+                    Units = new UnitGrid<WorldUnit>.Builder()
+                        .Place(
+                            TestHelpers.SimpleUnit(new WorldUnitId("leader"), leader) with
+                            {
+                                Hitpoints = 80,
+                                Modifiers = [UnitModifier.Permanent(weaker.Id), UnitModifier.FromSpell(ModifierId, 1, player.Id)]
+                            },
+                            GridPosition.BackBottom,
+                            false)
+                        .Build()
+                })
+            }));
+    }
 }

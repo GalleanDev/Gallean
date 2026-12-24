@@ -277,6 +277,10 @@ internal static class UnitModifierIconResolver
         {
             return IconMoniker.ModifierWard;
         }
+        else if (effects.BoostSpellStrengthPercent != 0)
+        {
+            return IconMoniker.ModifierAbilityWandScrollUse;
+        }
         else if (!effects.AttackWardModifierIds.IsEmpty)
         {
             return IconMoniker.ModifierWard;

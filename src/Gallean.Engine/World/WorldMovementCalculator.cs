@@ -1,3 +1,5 @@
+using System.Collections.Immutable;
+
 namespace Gallean.Engine;
 
 internal static class WorldMovementCalculator
@@ -13,15 +15,14 @@ internal static class WorldMovementCalculator
     public static MovementProfile GetMovementProfile(WorldStack stack, IGameDefinitionProvider definitions)
     {
         (WorldUnit leader, GridPosition _, UnitDefinition leaderDefinition) = stack.GetLeader(definitions);
-        LeaderAbility leaderAbilities = UnitStatsCalculator.GetLeaderAbilities(leaderDefinition, leader.Modifiers, definitions);
+        LeaderAbility leaderAbilities = UnitStatsCalculator.GetLeaderAbilities(leaderDefinition, leader.Level, leader.Modifiers, definitions);
+        ImmutableArray<UnitModifierEffects> effects = UnitModifierCalculator.GetEffectsAtAnyHitpoints(leader.Modifiers, leaderDefinition, leader.Level, definitions);
 
         UnitMoveAbility moveAbility = leaderDefinition.MoveAbility;
 
-        foreach (UnitModifier modifier in leader.Modifiers)
+        foreach (UnitModifierEffects modifierEffects in effects)
         {
-            UnitModifierDefinition modifierDefinition = definitions.GetUnitModifier(modifier.DefinitionId);
-
-            moveAbility |= modifierDefinition.Effects.MoveAbility;
+            moveAbility |= modifierEffects.MoveAbility;
         }
 
         bool isWaterOnly = leaderDefinition.IsWaterOnly;

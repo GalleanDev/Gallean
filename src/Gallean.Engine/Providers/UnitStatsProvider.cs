@@ -198,7 +198,7 @@ public sealed class UnitStatsProvider(
         ImmutableArray<UnitModifier> modifiers,
         UnitAttackDefinition attack)
     {
-        LeaderAbility abilities = UnitStatsCalculator.GetLeaderAbilities(definition, modifiers, definitions);
+        LeaderAbility abilities = UnitStatsCalculator.GetLeaderAbilities(definition, level, modifiers, definitions);
         UnitAttacks attacks = UnitStatsCalculator.GetAttacks(definition, level, hitpoints, modifiers, definitions, globals);
 
         if (attack.Id == attacks.Attack.Id || attack.Id == attacks.Attack.AlternativeAttackId)
@@ -219,7 +219,7 @@ public sealed class UnitStatsProvider(
     {
         BattleUnit unit = state.GetUnit(unitId);
 
-        return UnitStatsCalculator.GetLeaderAbilities(definitions.GetUnit(unit.DefinitionId), unit.Modifiers, definitions);
+        return UnitStatsCalculator.GetLeaderAbilities(definitions.GetUnit(unit.DefinitionId), unit.Level, unit.Modifiers, definitions);
     }
 
     public int GetBattleUnitLeadership(BattleState state, BattleUnitId unitId)
@@ -279,7 +279,7 @@ public sealed class UnitStatsProvider(
 
     public LeaderAbility GetWorldUnitAbilities(WorldUnit unit)
     {
-        return UnitStatsCalculator.GetLeaderAbilities(definitions.GetUnit(unit.DefinitionId), unit.Modifiers, definitions);
+        return UnitStatsCalculator.GetLeaderAbilities(definitions.GetUnit(unit.DefinitionId), unit.Level, unit.Modifiers, definitions);
     }
 
     public int GetWorldUnitLeadership(WorldUnit unit)

@@ -555,4 +555,57 @@ public sealed class WorldMovementCalculatorTests
             Assert.That(WorldMovementCalculator.GetMovementCost(map, new WorldPosition(4, 0), profile, globals), Is.EqualTo(13));
         }
     }
+
+    [Test]
+    public void BoostSpellStrengthTest()
+    {
+        UnitDefinition leaderDefinition = TestHelpers.SimpleLeaderDefinition(
+            TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
+            movementPoints: 6, leadership: 6);
+        UnitModifierDefinition blessing = TestHelpers.SimpleModifier("blessing") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                MoveAbility = UnitMoveAbility.Forest,
+                LeaderAbilities = LeaderAbility.Rod
+            }
+        };
+        UnitModifierDefinition weaker = TestHelpers.SimpleModifier("weaker") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with { BoostSpellStrengthPercent = -60 }
+        };
+
+        IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()
+            .AddUnit(leaderDefinition)
+            .AddUnitModifier(blessing)
+            .AddUnitModifier(weaker)
+            .Build();
+
+        WorldStack stack = BuildStack(TestHelpers.SimpleUnit(new WorldUnitId("leader"), leaderDefinition) with
+        {
+            Modifiers = [UnitModifier.FromSpell(blessing.Id, 2, null), UnitModifier.Permanent(weaker.Id)]
+        });
+        WorldStack weakestStack = BuildStack(TestHelpers.SimpleUnit(new WorldUnitId("leader"), leaderDefinition) with
+        {
+            Modifiers = [UnitModifier.FromSpell(blessing.Id, 2, null), UnitModifier.Permanent(weaker.Id), UnitModifier.Permanent(weaker.Id)]
+        });
+
+        WorldMovementCalculator.MovementProfile profile = WorldMovementCalculator.GetMovementProfile(stack, definitions);
+        WorldMovementCalculator.MovementProfile weakestProfile = WorldMovementCalculator.GetMovementProfile(weakestStack, definitions);
+
+        Assert.That(profile, Is.EqualTo(new WorldMovementCalculator.MovementProfile(
+            MoveAbility: UnitMoveAbility.Forest,
+            IsWaterOnly: false,
+            IsLeaderDead: false,
+            IsThief: false,
+            IsIllusion: false,
+            IsRodPlanter: true)));
+        Assert.That(weakestProfile, Is.EqualTo(new WorldMovementCalculator.MovementProfile(
+            MoveAbility: UnitMoveAbility.None,
+            IsWaterOnly: false,
+            IsLeaderDead: false,
+            IsThief: false,
+            IsIllusion: false,
+            IsRodPlanter: false)));
+    }
 }

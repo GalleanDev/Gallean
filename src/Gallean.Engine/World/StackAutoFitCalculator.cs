@@ -193,7 +193,7 @@ internal static partial class StackAutoFitCalculator
 
             if (definition.Leadership is > 0)
             {
-                return UnitStatsCalculator.GetLeaderAbilities(definition, unit.Modifiers, definitions);
+                return UnitStatsCalculator.GetLeaderAbilities(definition, unit.Level, unit.Modifiers, definitions);
             }
         }
 

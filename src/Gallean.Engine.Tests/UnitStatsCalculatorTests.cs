@@ -1,3 +1,5 @@
+using System.Collections.Immutable;
+
 namespace Gallean.Engine.Tests;
 
 public sealed class UnitStatsCalculatorTests
@@ -3887,5 +3889,591 @@ public sealed class UnitStatsCalculatorTests
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
             DamageShare: 1.0,
             WardModifierIds: [])));
+    }
+
+    [Test]
+    public void BoostSpellStrengthTest()
+    {
+        UnitDefinition definition = BaseUnit();
+
+        UnitModifierDefinition blessing = TestHelpers.SimpleModifier("blessing") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                Armor = new UnitStatModifier(20, 0, 0),
+                Initiative = new UnitStatModifier(0, 20, 0)
+            }
+        };
+        UnitModifierDefinition weaker = TestHelpers.SimpleModifier("weaker") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with { BoostSpellStrengthPercent = -60 }
+        };
+        UnitModifierDefinition stronger = TestHelpers.SimpleModifier("stronger") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with { BoostSpellStrengthPercent = 30 }
+        };
+
+        IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()
+            .AddUnit(definition)
+            .AddUnitModifier(blessing)
+            .AddUnitModifier(weaker)
+            .AddUnitModifier(stronger)
+            .Build();
+
+        UnitStats stats = UnitStatsCalculator.GetStats(
+            definition,
+            definition.Level,
+            definition.MaxHitpoints,
+            [UnitModifier.FromSpell(blessing.Id, 2, null)],
+            definitions,
+            new GlobalVariables());
+        UnitStats weakerStats = UnitStatsCalculator.GetStats(
+            definition,
+            definition.Level,
+            definition.MaxHitpoints,
+            [UnitModifier.FromSpell(blessing.Id, 2, null), UnitModifier.Permanent(weaker.Id)],
+            definitions,
+            new GlobalVariables());
+        UnitStats strongerStats = UnitStatsCalculator.GetStats(
+            definition,
+            definition.Level,
+            definition.MaxHitpoints,
+            [UnitModifier.FromSpell(blessing.Id, 2, null), UnitModifier.Permanent(stronger.Id)],
+            definitions,
+            new GlobalVariables());
+        UnitStats combinedStats = UnitStatsCalculator.GetStats(
+            definition,
+            definition.Level,
+            definition.MaxHitpoints,
+            [UnitModifier.FromSpell(blessing.Id, 2, null), UnitModifier.Permanent(weaker.Id), UnitModifier.Permanent(stronger.Id)],
+            definitions,
+            new GlobalVariables());
+
+        Assert.That(stats, Is.EqualTo(new UnitStats(
+            MaxHitpoints: 100,
+            Armor: 30,
+            Regeneration: 5,
+            Initiative: 60,
+            ExperienceKilled: 0,
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
+        Assert.That(weakerStats, Is.EqualTo(new UnitStats(
+            MaxHitpoints: 100,
+            Armor: 18,
+            Regeneration: 5,
+            Initiative: 54,
+            ExperienceKilled: 0,
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
+        Assert.That(strongerStats, Is.EqualTo(new UnitStats(
+            MaxHitpoints: 100,
+            Armor: 36,
+            Regeneration: 5,
+            Initiative: 63,
+            ExperienceKilled: 0,
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
+        Assert.That(combinedStats, Is.EqualTo(new UnitStats(
+            MaxHitpoints: 100,
+            Armor: 24,
+            Regeneration: 5,
+            Initiative: 57,
+            ExperienceKilled: 0,
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
+    }
+
+    [Test]
+    public void BoostSpellStrengthLimitTest()
+    {
+        UnitDefinition definition = BaseUnit();
+
+        UnitModifierDefinition blessing = TestHelpers.SimpleModifier("blessing") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                Armor = new UnitStatModifier(20, 0, 0),
+                Initiative = new UnitStatModifier(0, 20, 0)
+            }
+        };
+        UnitModifierDefinition weaker = TestHelpers.SimpleModifier("weaker") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with { BoostSpellStrengthPercent = -60 }
+        };
+        UnitModifierDefinition stronger = TestHelpers.SimpleModifier("stronger") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with { BoostSpellStrengthPercent = 70 }
+        };
+
+        IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()
+            .AddUnit(definition)
+            .AddUnitModifier(blessing)
+            .AddUnitModifier(weaker)
+            .AddUnitModifier(stronger)
+            .Build();
+
+        UnitStats weakestStats = UnitStatsCalculator.GetStats(
+            definition,
+            definition.Level,
+            definition.MaxHitpoints,
+            [UnitModifier.FromSpell(blessing.Id, 2, null), UnitModifier.Permanent(weaker.Id), UnitModifier.Permanent(weaker.Id)],
+            definitions,
+            new GlobalVariables());
+        UnitStats strongestStats = UnitStatsCalculator.GetStats(
+            definition,
+            definition.Level,
+            definition.MaxHitpoints,
+            [UnitModifier.FromSpell(blessing.Id, 2, null), UnitModifier.Permanent(stronger.Id), UnitModifier.Permanent(stronger.Id)],
+            definitions,
+            new GlobalVariables());
+
+        Assert.That(weakestStats, Is.EqualTo(new UnitStats(
+            MaxHitpoints: 100,
+            Armor: 10,
+            Regeneration: 5,
+            Initiative: 50,
+            ExperienceKilled: 0,
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
+        Assert.That(strongestStats, Is.EqualTo(new UnitStats(
+            MaxHitpoints: 100,
+            Armor: 50,
+            Regeneration: 5,
+            Initiative: 70,
+            ExperienceKilled: 0,
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
+    }
+
+    [Test]
+    public void BoostSpellStrengthResistanceTest()
+    {
+        UnitDefinition definition = BaseUnit();
+
+        UnitModifierDefinition blessing = TestHelpers.SimpleModifier("blessing") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                Armor = new UnitStatModifier(20, 0, 0),
+                Initiative = new UnitStatModifier(0, 20, 0)
+            }
+        };
+        UnitModifierDefinition weaker = TestHelpers.SimpleModifier("weaker") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with { BoostSpellStrengthPercent = -60 }
+        };
+        UnitModifierDefinition resistance = TestHelpers.SimpleModifier("resistance") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with { WeakenSpellResistancePercent = 50 }
+        };
+
+        IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()
+            .AddUnit(definition)
+            .AddUnitModifier(blessing)
+            .AddUnitModifier(weaker)
+            .AddUnitModifier(resistance)
+            .Build();
+
+        UnitStats stats = UnitStatsCalculator.GetStats(
+            definition,
+            definition.Level,
+            definition.MaxHitpoints,
+            [UnitModifier.FromSpell(blessing.Id, 2, null), UnitModifier.FromWeakenSpell(weaker.Id, 2, null)],
+            definitions,
+            new GlobalVariables());
+        UnitStats resistantStats = UnitStatsCalculator.GetStats(
+            definition,
+            definition.Level,
+            definition.MaxHitpoints,
+            [UnitModifier.FromSpell(blessing.Id, 2, null), UnitModifier.FromWeakenSpell(weaker.Id, 2, null), UnitModifier.Permanent(resistance.Id)],
+            definitions,
+            new GlobalVariables());
+        UnitStats permanentStats = UnitStatsCalculator.GetStats(
+            definition,
+            definition.Level,
+            definition.MaxHitpoints,
+            [UnitModifier.FromSpell(blessing.Id, 2, null), UnitModifier.Permanent(weaker.Id), UnitModifier.Permanent(resistance.Id)],
+            definitions,
+            new GlobalVariables());
+
+        Assert.That(stats, Is.EqualTo(new UnitStats(
+            MaxHitpoints: 100,
+            Armor: 18,
+            Regeneration: 5,
+            Initiative: 54,
+            ExperienceKilled: 0,
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
+        Assert.That(resistantStats, Is.EqualTo(new UnitStats(
+            MaxHitpoints: 100,
+            Armor: 24,
+            Regeneration: 5,
+            Initiative: 57,
+            ExperienceKilled: 0,
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
+        Assert.That(permanentStats, Is.EqualTo(new UnitStats(
+            MaxHitpoints: 100,
+            Armor: 18,
+            Regeneration: 5,
+            Initiative: 54,
+            ExperienceKilled: 0,
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
+    }
+
+    [Test]
+    public void BoostSpellStrengthOtherSourcesTest()
+    {
+        UnitDefinition definition = BaseUnit();
+
+        UnitModifierDefinition blessing = TestHelpers.SimpleModifier("blessing") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                Armor = new UnitStatModifier(20, 0, 0),
+                Initiative = new UnitStatModifier(0, 20, 0)
+            }
+        };
+        UnitModifierDefinition weaker = TestHelpers.SimpleModifier("weaker") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with { BoostSpellStrengthPercent = -60 }
+        };
+
+        IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()
+            .AddUnit(definition)
+            .AddUnitModifier(blessing)
+            .AddUnitModifier(weaker)
+            .Build();
+
+        UnitStats unitStats = UnitStatsCalculator.GetStats(
+            definition,
+            definition.Level,
+            definition.MaxHitpoints,
+            [UnitModifier.Permanent(blessing.Id), UnitModifier.Permanent(weaker.Id)],
+            definitions,
+            new GlobalVariables());
+        UnitStats equipmentStats = UnitStatsCalculator.GetStats(
+            definition,
+            definition.Level,
+            definition.MaxHitpoints,
+            [UnitModifier.FromEquipment(blessing.Id), UnitModifier.Permanent(weaker.Id)],
+            definitions,
+            new GlobalVariables());
+        UnitStats scenarioStats = UnitStatsCalculator.GetStats(
+            definition,
+            definition.Level,
+            definition.MaxHitpoints,
+            [UnitModifier.FromScenario(blessing.Id), UnitModifier.Permanent(weaker.Id)],
+            definitions,
+            new GlobalVariables());
+        UnitStats fortificationStats = UnitStatsCalculator.GetStats(
+            definition,
+            definition.Level,
+            definition.MaxHitpoints,
+            [UnitModifier.FromFortification(blessing.Id), UnitModifier.Permanent(weaker.Id)],
+            definitions,
+            new GlobalVariables());
+        UnitStats potionStats = UnitStatsCalculator.GetStats(
+            definition,
+            definition.Level,
+            definition.MaxHitpoints,
+            [UnitModifier.FromPotion(blessing.Id, 2), UnitModifier.Permanent(weaker.Id)],
+            definitions,
+            new GlobalVariables());
+        UnitStats nativeStats = UnitStatsCalculator.GetStats(
+            definition,
+            definition.Level,
+            definition.MaxHitpoints,
+            [UnitModifier.Native(blessing.Id), UnitModifier.Permanent(weaker.Id)],
+            definitions,
+            new GlobalVariables());
+        UnitStats attackStats = UnitStatsCalculator.GetStats(
+            definition,
+            definition.Level,
+            definition.MaxHitpoints,
+            [UnitModifier.FromAttack(blessing.Id), UnitModifier.Permanent(weaker.Id)],
+            definitions,
+            new GlobalVariables());
+        UnitStats groupStats = UnitStatsCalculator.GetStats(
+            definition,
+            definition.Level,
+            definition.MaxHitpoints,
+            [UnitModifier.FromGroup(blessing.Id), UnitModifier.Permanent(weaker.Id)],
+            definitions,
+            new GlobalVariables());
+        UnitStats worldStats = UnitStatsCalculator.GetStats(
+            definition,
+            definition.Level,
+            definition.MaxHitpoints,
+            [UnitModifier.FromWorld(blessing.Id), UnitModifier.Permanent(weaker.Id)],
+            definitions,
+            new GlobalVariables());
+        UnitStats weakenSpellStats = UnitStatsCalculator.GetStats(
+            definition,
+            definition.Level,
+            definition.MaxHitpoints,
+            [UnitModifier.FromWeakenSpell(blessing.Id, 2, null), UnitModifier.Permanent(weaker.Id)],
+            definitions,
+            new GlobalVariables());
+
+        Assert.That(unitStats, Is.EqualTo(new UnitStats(
+            MaxHitpoints: 100,
+            Armor: 30,
+            Regeneration: 5,
+            Initiative: 60,
+            ExperienceKilled: 0,
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
+        Assert.That(equipmentStats, Is.EqualTo(new UnitStats(
+            MaxHitpoints: 100,
+            Armor: 30,
+            Regeneration: 5,
+            Initiative: 60,
+            ExperienceKilled: 0,
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
+        Assert.That(scenarioStats, Is.EqualTo(new UnitStats(
+            MaxHitpoints: 100,
+            Armor: 30,
+            Regeneration: 5,
+            Initiative: 60,
+            ExperienceKilled: 0,
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
+        Assert.That(fortificationStats, Is.EqualTo(new UnitStats(
+            MaxHitpoints: 100,
+            Armor: 30,
+            Regeneration: 5,
+            Initiative: 60,
+            ExperienceKilled: 0,
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
+        Assert.That(potionStats, Is.EqualTo(new UnitStats(
+            MaxHitpoints: 100,
+            Armor: 30,
+            Regeneration: 5,
+            Initiative: 60,
+            ExperienceKilled: 0,
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
+        Assert.That(nativeStats, Is.EqualTo(new UnitStats(
+            MaxHitpoints: 100,
+            Armor: 30,
+            Regeneration: 5,
+            Initiative: 60,
+            ExperienceKilled: 0,
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
+        Assert.That(attackStats, Is.EqualTo(new UnitStats(
+            MaxHitpoints: 100,
+            Armor: 30,
+            Regeneration: 5,
+            Initiative: 60,
+            ExperienceKilled: 0,
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
+        Assert.That(groupStats, Is.EqualTo(new UnitStats(
+            MaxHitpoints: 100,
+            Armor: 30,
+            Regeneration: 5,
+            Initiative: 60,
+            ExperienceKilled: 0,
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
+        Assert.That(worldStats, Is.EqualTo(new UnitStats(
+            MaxHitpoints: 100,
+            Armor: 30,
+            Regeneration: 5,
+            Initiative: 60,
+            ExperienceKilled: 0,
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
+        Assert.That(weakenSpellStats, Is.EqualTo(new UnitStats(
+            MaxHitpoints: 100,
+            Armor: 30,
+            Regeneration: 5,
+            Initiative: 60,
+            ExperienceKilled: 0,
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
+    }
+
+    [Test]
+    public void BoostSpellStrengthFromPartyTest()
+    {
+        UnitDefinition definition = BaseUnit();
+
+        UnitModifierDefinition blessing = TestHelpers.SimpleModifier("blessing") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                Armor = new UnitStatModifier(20, 0, 0),
+                Initiative = new UnitStatModifier(0, 20, 0)
+            }
+        };
+        UnitModifierDefinition stronger = TestHelpers.SimpleModifier("stronger") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with { BoostSpellStrengthPercent = 10 }
+        };
+
+        IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()
+            .AddUnit(definition)
+            .AddUnitModifier(blessing)
+            .AddUnitModifier(stronger)
+            .Build();
+
+        UnitStats stats = UnitStatsCalculator.GetStats(
+            definition,
+            definition.Level,
+            definition.MaxHitpoints,
+            [UnitModifier.FromSpell(blessing.Id, 2, null), UnitModifier.FromGroup(stronger.Id)],
+            definitions,
+            new GlobalVariables());
+
+        Assert.That(stats, Is.EqualTo(new UnitStats(
+            MaxHitpoints: 100,
+            Armor: 32,
+            Regeneration: 5,
+            Initiative: 61,
+            ExperienceKilled: 0,
+            ExperienceNextLevel: 1000,
+            AttacksTwice: false)));
+    }
+
+    [Test]
+    public void BoostSpellStrengthAttackTest()
+    {
+        UnitDefinition definition = BaseUnit();
+
+        UnitModifierDefinition blessing = TestHelpers.SimpleModifier("blessing") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with { DrainPercent = 25 },
+            ConditionalEffects =
+            [
+                new UnitModifierConditionalEffects(
+                    Conditions: [],
+                    TestHelpers.SimpleModifierEffects() with
+                    {
+                        Damage = new UnitStatModifier(0, 50, 0),
+                        CriticalHit = new UnitCriticalHit(null, null),
+                        CriticalHitDamagePercent = 20
+                    },
+                    IsSecondaryAttack: false,
+                    IsWoundScaled: false)
+            ]
+        };
+        UnitModifierDefinition weaker = TestHelpers.SimpleModifier("weaker") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with { BoostSpellStrengthPercent = -60 }
+        };
+
+        IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()
+            .AddUnit(definition)
+            .AddUnitModifier(blessing)
+            .AddUnitModifier(weaker)
+            .Build();
+
+        UnitAttackStats attackStats = UnitAttackStatsCalculator.CalculateForUnit(
+            definition,
+            definition.Attack,
+            definition.Level,
+            definition.MaxHitpoints,
+            [UnitModifier.FromSpell(blessing.Id, 2, null), UnitModifier.Permanent(weaker.Id)],
+            LeaderAbility.None,
+            definitions,
+            new GlobalVariables());
+        UnitAttackStats weakestAttackStats = UnitAttackStatsCalculator.CalculateForUnit(
+            definition,
+            definition.Attack,
+            definition.Level,
+            definition.MaxHitpoints,
+            [UnitModifier.FromSpell(blessing.Id, 2, null), UnitModifier.Permanent(weaker.Id), UnitModifier.Permanent(weaker.Id)],
+            LeaderAbility.None,
+            definitions,
+            new GlobalVariables());
+
+        Assert.That(attackStats, Is.EqualTo(new UnitAttackStats(
+            Source: UnitAttackSource.Weapon,
+            Reach: UnitAttackReach.Any,
+            IsInfinite: false,
+            InfiniteChancePercent: 0,
+            Accuracy: 100,
+            AccuracyReductionPerTarget: 0,
+            Damage: 48,
+            MaxDamage: 300,
+            Heal: 0,
+            DrainPercent: 10,
+            IncreaseDamagePercent: 0,
+            ReduceDamagePercent: 0,
+            ReduceInitiativePercent: 0,
+            CriticalHitDamagePercent: 13,
+            CriticalHitAccuracy: 100,
+            CriticalHitDamage: 6,
+            DamageRatio: new UnitAttackDamageRatio.Additional(100),
+            DamageShare: 1.0,
+            WardModifierIds: [])));
+        Assert.That(weakestAttackStats, Is.EqualTo(new UnitAttackStats(
+            Source: UnitAttackSource.Weapon,
+            Reach: UnitAttackReach.Any,
+            IsInfinite: false,
+            InfiniteChancePercent: 0,
+            Accuracy: 100,
+            AccuracyReductionPerTarget: 0,
+            Damage: 40,
+            MaxDamage: 300,
+            Heal: 0,
+            DrainPercent: 0,
+            IncreaseDamagePercent: 0,
+            ReduceDamagePercent: 0,
+            ReduceInitiativePercent: 0,
+            CriticalHitDamagePercent: 0,
+            CriticalHitAccuracy: 0,
+            CriticalHitDamage: 0,
+            DamageRatio: new UnitAttackDamageRatio.Additional(100),
+            DamageShare: 1.0,
+            WardModifierIds: [])));
+    }
+
+    [Test]
+    public void BoostSpellStrengthWardTest()
+    {
+        UnitDefinition definition = BaseUnit();
+
+        UnitModifierDefinition blessing = TestHelpers.SimpleModifier("blessing") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                Wards = [new UnitAttackSourceWard(UnitAttackSource.Weapon, UnitWardCategory.Once)]
+            }
+        };
+        UnitModifierDefinition weaker = TestHelpers.SimpleModifier("weaker") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with { BoostSpellStrengthPercent = -60 }
+        };
+
+        IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()
+            .AddUnit(definition)
+            .AddUnitModifier(blessing)
+            .AddUnitModifier(weaker)
+            .Build();
+
+        ImmutableArray<UnitWard> wards = UnitStatsCalculator.GetWards(
+            definition,
+            definition.Level,
+            definition.MaxHitpoints,
+            [UnitModifier.FromSpell(blessing.Id, 2, null), UnitModifier.Permanent(weaker.Id)],
+            definitions,
+            new GlobalVariables());
+        ImmutableArray<UnitWard> weakestWards = UnitStatsCalculator.GetWards(
+            definition,
+            definition.Level,
+            definition.MaxHitpoints,
+            [UnitModifier.FromSpell(blessing.Id, 2, null), UnitModifier.Permanent(weaker.Id), UnitModifier.Permanent(weaker.Id)],
+            definitions,
+            new GlobalVariables());
+
+        Assert.That(wards, Is.EqualTo([new UnitAttackSourceWard(UnitAttackSource.Weapon, UnitWardCategory.Once)]));
+        Assert.That(weakestWards, Is.Empty);
     }
 }

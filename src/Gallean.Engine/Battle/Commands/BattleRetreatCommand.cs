@@ -1,3 +1,4 @@
+using System.Collections.Immutable;
 using Gallean.Common;
 
 namespace Gallean.Engine;
@@ -85,13 +86,12 @@ public sealed record BattleRetreatCommand(BattleUnitId UnitId) : IBattleCommand<
     private static bool HasFastRetreat(BattleState state, BattleUnit unit, IEngineContext context)
     {
         UnitDefinition definition = context.Definitions.GetUnit(unit.DefinitionId);
+        ImmutableArray<UnitModifierEffects> effects = UnitModifierCalculator.GetEffectsAtAnyHitpoints(unit.Modifiers, definition, unit.Level, context.Definitions);
 
         bool isGranted = false;
-        foreach (UnitModifier modifier in unit.Modifiers)
+        foreach (UnitModifierEffects modifierEffects in effects)
         {
-            UnitModifierDefinition modifierDefinition = context.Definitions.GetUnitModifier(modifier.DefinitionId);
-
-            if (modifierDefinition.Effects.FastRetreat)
+            if (modifierEffects.FastRetreat)
             {
                 isGranted = true;
             }

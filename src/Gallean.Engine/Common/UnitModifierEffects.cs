@@ -55,6 +55,7 @@ public sealed record UnitModifierEffects(
     int DoppelgangerExperiencePercent,
     int TransformSelfExperiencePercent,
     int WeakenSpellResistancePercent,
+    int BoostSpellStrengthPercent,
     bool FastRetreat,
     int PurchaseDiscountPercent,
     LeaderAbility LeaderAbilities,

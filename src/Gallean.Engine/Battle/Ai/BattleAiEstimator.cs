@@ -18,7 +18,7 @@ internal sealed class BattleAiEstimator(IEngineContext context)
         UnitDefinition definition = context.Definitions.GetUnit(target.DefinitionId);
         int level = BattleTransformationCalculator.GetDoppelgangerLevel(state, context, unit.Id, target.Id);
         ImmutableArray<UnitModifier> modifiers = UnitNativeModifierCalculator.GetModifiers(definition, unit.Modifiers);
-        LeaderAbility abilities = UnitStatsCalculator.GetLeaderAbilities(definition, modifiers, context.Definitions);
+        LeaderAbility abilities = UnitStatsCalculator.GetLeaderAbilities(definition, level, modifiers, context.Definitions);
         UnitAttacks attacks = UnitStatsCalculator.GetAttacks(definition, level, unit.Hitpoints, modifiers, context.Definitions, context.Globals);
         UnitAttackStats attackStats = UnitAttackStatsCalculator.CalculateForUnit(
             definition,

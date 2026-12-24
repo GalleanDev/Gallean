@@ -119,6 +119,7 @@ internal static class TestHelpers
             DoppelgangerExperiencePercent: 0,
             TransformSelfExperiencePercent: 0,
             WeakenSpellResistancePercent: 0,
+            BoostSpellStrengthPercent: 0,
             FastRetreat: false,
             PurchaseDiscountPercent: 0,
             LeaderAbilities: LeaderAbility.None,

@@ -546,4 +546,102 @@ public sealed class WorldEngineWeakenSpellTests
 
         Assert.That(engine.State.Stacks[theirs.Id], Is.EqualTo(theirs));
     }
+
+    [Test]
+    public void WeakerBoostSpellHitpointsTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(2, 2);
+
+        UnitDefinition leader = TestHelpers.SimpleLeaderDefinition(
+            TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
+            movementPoints: 6, leadership: 6);
+        WorldSpellDefinition spell = WeakenSpell(areaRadius: 0);
+        UnitModifierDefinition modifier = TestHelpers.SimpleModifier("modifier") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with { BoostSpellStrengthPercent = -60 }
+        };
+        UnitModifierDefinition blessing = TestHelpers.SimpleModifier("blessing") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with { Hitpoints = new UnitStatModifier(50, 0, 0) }
+        };
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map) with
+        {
+            Spellbook = new WorldPlayerSpellbook([], [WeakenSpellId])
+        };
+
+        WorldPlayer enemy = TestHelpers.SimplePlayer(new WorldPlayerId(2), WorldRace.Human, map);
+        WorldStack theirs = TestHelpers.SimpleStack(
+            new WorldStackId("Theirs"),
+            enemy.Id,
+            new WorldPosition(0, 0),
+            new UnitGrid<WorldUnit>.Builder()
+                .Place(
+                    TestHelpers.SimpleUnit(new WorldUnitId("theirsLeader"), leader) with
+                    {
+                        Hitpoints = 150,
+                        Modifiers = [UnitModifier.FromSpell(blessing.Id, 1, enemy.Id)]
+                    },
+                    GridPosition.BackBottom,
+                    false)
+                .Build(),
+            movementPoints: 6);
+
+        WorldEngine engine = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(leader)
+            .WithDefinition(spell)
+            .WithDefinition(modifier)
+            .WithDefinition(blessing)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithDefinition(TestHelpers.SimpleLord(enemy.LordId, enemy.Race, LordCategory.Warrior))
+            .WithPlayer(enemy)
+            .WithStack(theirs)
+            .Build();
+
+        engine.CheckCommand(
+            new WorldCastSpellCommand(WeakenSpellId, new WorldSpellTarget(new WorldPosition(0, 0), Radius: 0)),
+            [
+                new WorldSpellCastEvent(
+                    player.Id,
+                    WeakenSpellId,
+                    new WorldSpellTarget(new WorldPosition(0, 0), Radius: 0),
+                    WorldResourceSet.Empty,
+                    WorldSpellCastSource.Player),
+                new WorldUnitModifierAppliedEvent(
+                    new WorldUnitGroup.Stack(theirs.Id),
+                    new WorldUnitId("theirsLeader"),
+                    UnitModifier.FromWeakenSpell(ModifierId, 1, player.Id))
+            ]);
+
+        Assert.That(engine.State, Is.EqualTo(
+            engine.State with
+            {
+                Players = engine.State.Players.SetItem(player.Id, player with
+                {
+                    Spellbook = player.Spellbook with
+                    {
+                        CastCounts = ImmutableSortedDictionary<WorldSpellDefinitionId, int>.Empty.Add(WeakenSpellId, 1)
+                    },
+                    TurnActions = new WorldPlayerTurnActions
+                    {
+                        SpellCasts = ImmutableSortedDictionary<WorldSpellDefinitionId, int>.Empty.Add(WeakenSpellId, 1)
+                    }
+                }),
+                Stacks = engine.State.Stacks.SetItem(theirs.Id, theirs with
+                {
+                    Units = new UnitGrid<WorldUnit>.Builder()
+                        .Place(
+                            TestHelpers.SimpleUnit(new WorldUnitId("theirsLeader"), leader) with
+                            {
+                                Hitpoints = 120,
+                                Modifiers = [UnitModifier.FromSpell(blessing.Id, 1, enemy.Id), UnitModifier.FromWeakenSpell(ModifierId, 1, player.Id)]
+                            },
+                            GridPosition.BackBottom,
+                            false)
+                        .Build()
+                })
+            }));
+    }
 }

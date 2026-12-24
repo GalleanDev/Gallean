@@ -39,7 +39,7 @@ internal static class LeaderUpgradeCalculator
     {
         UnitDefinition leaderDefinition = definitions.GetUnit(leader.DefinitionId);
         ImmutableArray<UnitModifier> permanentModifiers = [.. leader.Modifiers.Where(IsPermanent)];
-        LeaderAbility abilities = UnitStatsCalculator.GetLeaderAbilities(leaderDefinition, permanentModifiers, definitions);
+        LeaderAbility abilities = UnitStatsCalculator.GetLeaderAbilities(leaderDefinition, leader.Level, permanentModifiers, definitions);
         UnitMoveAbility moveAbilities = GetMoveAbilities(leaderDefinition, permanentModifiers, definitions);
         int leadership = stats.GetWorldUnitLeadership(leader);
         ImmutableArray<LeaderUpgradeDefinition> upgrades = definitions.GetLeaderUpgrades(player.LordId);

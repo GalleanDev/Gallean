@@ -117,7 +117,8 @@ internal sealed record UnitModifierViewModel(string Effects, TextSpans? Duration
             definition.Effects.MaxCriticalHitDamagePercent < 0 ||
             definition.Effects.ReduceLevelExperience < 0 ||
             definition.Effects.ReduceLevelCount < 0 ||
-            definition.Effects.ReduceLevelResistancePercent < 0)
+            definition.Effects.ReduceLevelResistancePercent < 0 ||
+            definition.Effects.BoostSpellStrengthPercent < 0)
         {
             return UnitModifierType.Weaken;
         }

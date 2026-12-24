@@ -76,7 +76,7 @@ internal static class UnitModifierCalculator
             ImmutableArray<UnitModifier> otherModifiers = [.. modifiers.Where(modifier => !HasStatCondition(modifier))];
             UnitStats stats = UnitStatsCalculator.GetStats(definition, level, hitpoints, otherModifiers, definitions, globals);
             UnitAttacks attacks = UnitStatsCalculator.GetAttacks(definition, level, hitpoints, otherModifiers, definitions, globals);
-            LeaderAbility abilities = UnitStatsCalculator.GetLeaderAbilities(definition, otherModifiers, definitions);
+            LeaderAbility abilities = UnitStatsCalculator.GetLeaderAbilities(definition, level, otherModifiers, definitions);
             UnitAttackStats attackStats = UnitAttackStatsCalculator.CalculateForUnit(
                 definition,
                 attacks.Attack,
@@ -194,22 +194,26 @@ internal static class UnitModifierCalculator
         bool isSecondaryAttack)
     {
         int resistancePercent = GetWeakenSpellResistancePercent(modifierDefinitions);
+        int strengthPercent = GetBoostSpellStrengthPercent(modifiers, modifierDefinitions, resistancePercent);
         ImmutableArray<UnitModifierEffects>.Builder effects = ImmutableArray.CreateBuilder<UnitModifierEffects>();
 
         foreach ((UnitModifier modifier, UnitModifierDefinition modifierDefinition) in modifiers.Zip(modifierDefinitions))
         {
-            if (!isSecondaryAttack)
+            if (modifier.Source != UnitModifierSource.Spell || strengthPercent > -PercentMax)
             {
-                effects.Add(ApplyWeakenSpellResistance(modifier, ApplyMultiplier(modifier, modifierDefinition.Effects), resistancePercent));
-            }
-
-            foreach (UnitModifierConditionalEffects conditionalEffects in modifierDefinition.ConditionalEffects)
-            {
-                if (conditionalEffects.IsSecondaryAttack == isSecondaryAttack && conditionalEffects.Conditions.All(conditionFunc))
+                if (!isSecondaryAttack)
                 {
-                    UnitModifierEffects woundEffects = ApplyWounds(conditionalEffects, woundPercent);
+                    effects.Add(ApplyModifier(modifier, modifierDefinition.Effects, resistancePercent, strengthPercent));
+                }
 
-                    effects.Add(ApplyWeakenSpellResistance(modifier, ApplyMultiplier(modifier, woundEffects), resistancePercent));
+                foreach (UnitModifierConditionalEffects conditionalEffects in modifierDefinition.ConditionalEffects)
+                {
+                    if (conditionalEffects.IsSecondaryAttack == isSecondaryAttack && conditionalEffects.Conditions.All(conditionFunc))
+                    {
+                        UnitModifierEffects woundEffects = ApplyWounds(conditionalEffects, woundPercent);
+
+                        effects.Add(ApplyModifier(modifier, woundEffects, resistancePercent, strengthPercent));
+                    }
                 }
             }
         }
@@ -222,6 +226,32 @@ internal static class UnitModifierCalculator
         int resistancePercent = modifierDefinitions.Sum(modifierDefinition => modifierDefinition.Effects.WeakenSpellResistancePercent);
 
         return Math.Clamp(resistancePercent, 0, PercentMax);
+    }
+
+    private static int GetBoostSpellStrengthPercent(
+        ImmutableArray<UnitModifier> modifiers,
+        ImmutableArray<UnitModifierDefinition> modifierDefinitions,
+        int resistancePercent)
+    {
+        int strengthPercent = 0;
+
+        foreach ((UnitModifier modifier, UnitModifierDefinition modifierDefinition) in modifiers.Zip(modifierDefinitions))
+        {
+            UnitModifierEffects effects = ApplyWeakenSpellResistance(modifier, ApplyMultiplier(modifier, modifierDefinition.Effects), resistancePercent);
+
+            strengthPercent += effects.BoostSpellStrengthPercent;
+        }
+
+        return Math.Clamp(strengthPercent, -PercentMax, PercentMax);
+    }
+
+    private static UnitModifierEffects ApplyModifier(UnitModifier modifier, UnitModifierEffects effects, int resistancePercent, int strengthPercent)
+    {
+        UnitModifierEffects result = ApplyMultiplier(modifier, effects);
+        result = ApplyWeakenSpellResistance(modifier, result, resistancePercent);
+        result = ApplyBoostSpellStrength(modifier, result, strengthPercent);
+
+        return result;
     }
 
     private static UnitModifierEffects ApplyWounds(UnitModifierConditionalEffects conditionalEffects, int woundPercent)
@@ -260,6 +290,18 @@ internal static class UnitModifierCalculator
         }
     }
 
+    private static UnitModifierEffects ApplyBoostSpellStrength(UnitModifier modifier, UnitModifierEffects effects, int strengthPercent)
+    {
+        if (modifier.Source == UnitModifierSource.Spell && strengthPercent != 0)
+        {
+            return Scale(effects, PercentMax + strengthPercent);
+        }
+        else
+        {
+            return effects;
+        }
+    }
+
     private static UnitModifierEffects Scale(UnitModifierEffects effects, int percent)
     {
         return effects with
@@ -291,6 +333,7 @@ internal static class UnitModifierCalculator
             SummonExperiencePercent = ScaleValue(effects.SummonExperiencePercent, percent),
             DoppelgangerExperiencePercent = ScaleValue(effects.DoppelgangerExperiencePercent, percent),
             TransformSelfExperiencePercent = ScaleValue(effects.TransformSelfExperiencePercent, percent),
+            BoostSpellStrengthPercent = ScaleValue(effects.BoostSpellStrengthPercent, percent),
             PurchaseDiscountPercent = ScaleValue(effects.PurchaseDiscountPercent, percent)
         };
     }

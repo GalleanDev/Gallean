@@ -1,3 +1,5 @@
+using System.Collections.Immutable;
+
 namespace Gallean.Engine;
 
 internal partial class WorldEngine
@@ -6,14 +8,14 @@ internal partial class WorldEngine
     {
         UnitGrid<WorldUnit> units = WorldUnitGroupCalculator.GetUnits(state, ev.Group);
         WorldUnit target = units.GetUnit(ev.UnitId);
-        UnitModifierDefinition definition = Context.Definitions.GetUnitModifier(ev.Modifier.DefinitionId);
 
         WorldUnit modified = target with
         {
             Modifiers = target.Modifiers.Add(ev.Modifier)
         };
 
-        UnitGrid<WorldUnit> updatedUnits = units.Replace(target, IncreaseHitpoints(modified, definition.Effects.Hitpoints.Flat));
+        int addedHitpoints = GetFlatHitpoints(modified) - GetFlatHitpoints(target);
+        UnitGrid<WorldUnit> updatedUnits = units.Replace(target, UpdateHitpoints(modified, addedHitpoints));
 
         state = WorldUnitGroupCalculator.WithUnits(state, ev.Group, updatedUnits);
 
@@ -23,17 +25,24 @@ internal partial class WorldEngine
         return state;
     }
 
-    private WorldUnit IncreaseHitpoints(WorldUnit unit, int flatHitpoints)
+    private int GetFlatHitpoints(WorldUnit unit)
     {
-        if (flatHitpoints > 0)
-        {
-            UnitStats stats = Context.UnitStats.GetWorldUnitStats(unit);
+        UnitDefinition definition = Context.Definitions.GetUnit(unit.DefinitionId);
+        ImmutableArray<UnitModifierEffects> effects = UnitModifierCalculator.GetEffectsAtAnyHitpoints(unit.Modifiers, definition, unit.Level, Context.Definitions);
+        int flatHitpoints = 0;
 
-            return unit with { Hitpoints = Math.Min(unit.Hitpoints + flatHitpoints, stats.MaxHitpoints) };
-        }
-        else
+        foreach (UnitModifierEffects modifierEffects in effects)
         {
-            return unit;
+            flatHitpoints += modifierEffects.Hitpoints.Flat;
         }
+
+        return flatHitpoints;
+    }
+
+    private WorldUnit UpdateHitpoints(WorldUnit unit, int addedHitpoints)
+    {
+        UnitStats stats = Context.UnitStats.GetWorldUnitStats(unit);
+
+        return unit with { Hitpoints = Math.Min(unit.Hitpoints + Math.Max(0, addedHitpoints), stats.MaxHitpoints) };
     }
 }

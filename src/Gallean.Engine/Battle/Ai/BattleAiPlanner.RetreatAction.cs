@@ -1,3 +1,5 @@
+using System.Collections.Immutable;
+
 namespace Gallean.Engine;
 
 internal sealed partial class BattleAiPlanner
@@ -164,11 +166,12 @@ internal sealed partial class BattleAiPlanner
 
         private bool HasFastRetreat(BattleUnit unit)
         {
-            foreach (UnitModifier modifier in unit.Modifiers)
-            {
-                UnitModifierDefinition modifierDefinition = Context.Definitions.GetUnitModifier(modifier.DefinitionId);
+            UnitDefinition definition = Context.Definitions.GetUnit(unit.DefinitionId);
+            ImmutableArray<UnitModifierEffects> effects = UnitModifierCalculator.GetEffectsAtAnyHitpoints(unit.Modifiers, definition, unit.Level, Context.Definitions);
 
-                if (modifierDefinition.Effects.FastRetreat)
+            foreach (UnitModifierEffects modifierEffects in effects)
+            {
+                if (modifierEffects.FastRetreat)
                 {
                     return true;
                 }

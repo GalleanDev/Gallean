@@ -245,7 +245,7 @@ internal static class UnitWorldModifierCalculator
             if (definition.Leadership is > 0)
             {
                 ImmutableArray<UnitModifier> modifiers = unit.Modifiers.RemoveAll(modifier => modifier.Source is UnitModifierSource.World);
-                LeaderAbility abilities = UnitStatsCalculator.GetLeaderAbilities(definition, modifiers, definitions);
+                LeaderAbility abilities = UnitStatsCalculator.GetLeaderAbilities(definition, unit.Level, modifiers, definitions);
 
                 if (LeaderEquipmentCalculator.CanUse(slot, abilities))
                 {
