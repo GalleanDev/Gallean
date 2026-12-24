@@ -194,6 +194,8 @@ public sealed class WorldEngineDiplomacyProposeAllianceTests
                 Players = before.Players.SetItem(player2.Id, player2 with { IncomingDiplomacyProposals = [proposal] })
             }));
 
+        _ = engine.DispatchCommand(new WorldEndTurnCommand());
+
         engine.CheckCommand(
             new WorldAnswerDiplomacyProposalCommand(proposal, Accepted: true),
             [
@@ -206,9 +208,14 @@ public sealed class WorldEngineDiplomacyProposeAllianceTests
         Assert.That(engine.State, Is.EqualTo(
             before with
             {
+                TurnInfo = new WorldTurnInfo(1, player2.Id),
                 Players = before.Players
                     .SetItem(player1.Id, player1 with { SpiedPlayers = [player2.Id] })
-                    .SetItem(player2.Id, player2 with { SpiedPlayers = [player1.Id] }),
+                    .SetItem(player2.Id, player2 with
+                    {
+                        Resources = new WorldResourceSet(100, 0, 0, 0, 25, 0),
+                        SpiedPlayers = [player1.Id]
+                    }),
                 Relations = before.Relations.SetItem(relation.Id, relation with { Alliance = true, AllianceTurn = 1 })
             }));
     }
@@ -246,11 +253,20 @@ public sealed class WorldEngineDiplomacyProposeAllianceTests
             new WorldDiplomacyActionCommand(player2.Id, new WorldDiplomacyProposeAllianceAction()),
             [new WorldDiplomacyProposalSentEvent(proposal)]);
 
+        _ = engine.DispatchCommand(new WorldEndTurnCommand());
+
         engine.CheckCommand(
             new WorldAnswerDiplomacyProposalCommand(proposal, Accepted: false),
             [new WorldDiplomacyProposalAnsweredEvent(proposal, Accepted: false)]);
 
-        Assert.That(engine.State, Is.EqualTo(before));
+        Assert.That(engine.State, Is.EqualTo(
+            before with
+            {
+                TurnInfo = new WorldTurnInfo(1, player2.Id),
+                Players = before.Players.SetItem(
+                    player2.Id,
+                    player2 with { Resources = new WorldResourceSet(100, 0, 0, 0, 25, 0) })
+            }));
     }
 
     [Test]
@@ -375,6 +391,8 @@ public sealed class WorldEngineDiplomacyProposeAllianceTests
                 Players = before.Players.SetItem(player2.Id, player2 with { IncomingDiplomacyProposals = [proposal] })
             }));
 
+        _ = engine.DispatchCommand(new WorldEndTurnCommand());
+
         engine.CheckCommand(
             new WorldAnswerDiplomacyProposalCommand(proposal, Accepted: true),
             [
@@ -388,9 +406,14 @@ public sealed class WorldEngineDiplomacyProposeAllianceTests
         Assert.That(engine.State, Is.EqualTo(
             before with
             {
+                TurnInfo = new WorldTurnInfo(1, player2.Id),
                 Players = before.Players
                     .SetItem(player1.Id, player1 with { SpiedPlayers = [player2.Id] })
-                    .SetItem(player2.Id, player2 with { SpiedPlayers = [player1.Id] }),
+                    .SetItem(player2.Id, player2 with
+                    {
+                        Resources = new WorldResourceSet(100, 0, 0, 0, 25, 0),
+                        SpiedPlayers = [player1.Id]
+                    }),
                 Relations = before.Relations.SetItem(
                     relation.Id,
                     relation with { Current = 67, Alliance = true, AllianceTurn = 1 })
@@ -495,6 +518,7 @@ public sealed class WorldEngineDiplomacyProposeAllianceTests
 
         WorldEngine engine = new TestWorldEngineBuilder()
             .WithMap(map)
+            .WithTurnInfo(new WorldTurnInfo(1, player2.Id))
             .WithDefinition(TestHelpers.SimpleLord(player1.LordId, player1.Race, LordCategory.Warrior))
             .WithPlayer(player1)
             .WithDefinition(TestHelpers.SimpleLord(player2.LordId, player2.Race, LordCategory.Warrior))
@@ -510,5 +534,42 @@ public sealed class WorldEngineDiplomacyProposeAllianceTests
             WorldCommandError.DiplomacyProposalNotFound);
 
         Assert.That(engine.State, Is.EqualTo(before));
+    }
+
+    [Test]
+    public void NotPlayerTurnTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(6, 6);
+
+        WorldPlayer player1 = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map);
+        WorldPlayer player2 = TestHelpers.SimplePlayer(new WorldPlayerId(2), WorldRace.Heretic, map);
+
+        WorldRelation relation = new(
+            new WorldRelationId(WorldRace.Undead, WorldRace.Heretic),
+            Current: 80,
+            Previous: 80,
+            Alliance: false,
+            AllianceTurn: 0,
+            PermanentWar: false,
+            PermanentAlliance: false);
+
+        WorldEngine engine = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(TestHelpers.SimpleLord(player1.LordId, player1.Race, LordCategory.Warrior))
+            .WithPlayer(player1)
+            .WithDefinition(TestHelpers.SimpleLord(player2.LordId, player2.Race, LordCategory.Warrior))
+            .WithPlayer(player2)
+            .WithRelation(relation)
+            .Build();
+
+        WorldDiplomacyProposal proposal = new(player1.Id, player2.Id, new WorldDiplomacyProposeAllianceAction());
+
+        engine.CheckCommand(
+            new WorldDiplomacyActionCommand(player2.Id, new WorldDiplomacyProposeAllianceAction()),
+            [new WorldDiplomacyProposalSentEvent(proposal)]);
+
+        engine.CheckCommandError(
+            new WorldAnswerDiplomacyProposalCommand(proposal, Accepted: true),
+            WorldCommandError.NotPlayerTurn);
     }
 }

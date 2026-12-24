@@ -8,10 +8,12 @@ public sealed record WorldAnswerDiplomacyProposalCommand(
 {
     public WorldCommandResult Execute(WorldState state, IEngineContext context)
     {
-        if (!state.Players.TryGetValue(Proposal.TargetPlayerId, out WorldPlayer? targetPlayer))
+        if (Proposal.TargetPlayerId != state.TurnInfo.CurrentPlayerId)
         {
-            return WorldCommandResult.Fail(WorldCommandError.DiplomacyProposalNotFound);
+            return WorldCommandResult.Fail(WorldCommandError.NotPlayerTurn);
         }
+
+        WorldPlayer targetPlayer = state.CurrentPlayer;
 
         if (!targetPlayer.IncomingDiplomacyProposals.Contains(Proposal))
         {

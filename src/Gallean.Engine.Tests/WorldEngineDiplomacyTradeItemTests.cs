@@ -392,6 +392,8 @@ public sealed class WorldEngineDiplomacyTradeItemTests
             new WorldDiplomacyActionCommand(player2.Id, action),
             [new WorldDiplomacyProposalSentEvent(proposal)]);
 
+        _ = engine.DispatchCommand(new WorldEndTurnCommand());
+
         engine.CheckCommand(
             new WorldAnswerDiplomacyProposalCommand(proposal, Accepted: true),
             [
@@ -403,9 +405,10 @@ public sealed class WorldEngineDiplomacyTradeItemTests
         Assert.That(engine.State, Is.EqualTo(
             before with
             {
+                TurnInfo = new WorldTurnInfo(1, player2.Id),
                 Players = before.Players
                     .SetItem(player1.Id, player1 with { Resources = new WorldResourceSet(100, 0, 0, 0, 0, 0) })
-                    .SetItem(player2.Id, player2 with { Resources = new WorldResourceSet(400, 0, 0, 0, 0, 0) }),
+                    .SetItem(player2.Id, player2 with { Resources = new WorldResourceSet(500, 0, 0, 0, 25, 0) }),
                 Fortifications = before.Fortifications
                     .SetItem(city.Id, before.Fortifications[city.Id] with { Inventory = WorldInventory.Empty })
                     .SetItem(capital.Id, before.Fortifications[capital.Id] with
@@ -477,12 +480,14 @@ public sealed class WorldEngineDiplomacyTradeItemTests
             .WithCapital(capital)
             .Build();
 
-        WorldDiplomacyTradeItemAction action = new(city.Id, swordItem.DefinitionId, Price: 100);
+        WorldDiplomacyTradeItemAction action = new(city.Id, swordItem.DefinitionId, Price: 500);
         WorldDiplomacyProposal proposal = new(player1.Id, player2.Id, action);
 
         engine.CheckCommand(
             new WorldDiplomacyActionCommand(player2.Id, action),
             [new WorldDiplomacyProposalSentEvent(proposal)]);
+
+        _ = engine.DispatchCommand(new WorldEndTurnCommand());
 
         WorldState before = engine.State;
 

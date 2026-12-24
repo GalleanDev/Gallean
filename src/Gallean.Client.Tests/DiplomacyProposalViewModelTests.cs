@@ -38,6 +38,7 @@ public sealed class DiplomacyProposalViewModelTests
         WorldDiplomacyProposal proposal = new(player2.Id, player1.Id, new WorldDiplomacyProposeAllianceAction());
 
         session.World.DispatchCommand(new WorldDiplomacyActionCommand(player1.Id, new WorldDiplomacyProposeAllianceAction()));
+        session.World.DispatchCommand(new WorldEndTurnCommand());
 
         GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
@@ -85,6 +86,7 @@ public sealed class DiplomacyProposalViewModelTests
         WorldDiplomacyProposal proposal = new(player2.Id, player1.Id, new WorldDiplomacyExchangeMapAction());
 
         session.World.DispatchCommand(new WorldDiplomacyActionCommand(player1.Id, new WorldDiplomacyExchangeMapAction()));
+        session.World.DispatchCommand(new WorldEndTurnCommand());
 
         GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
