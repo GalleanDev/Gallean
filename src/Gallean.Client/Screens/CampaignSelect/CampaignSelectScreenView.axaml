@@ -175,14 +175,14 @@
           Margin="56,32,0,32"
           HorizontalAlignment="Left"
           VerticalAlignment="Center"
-          ColumnDefinitions="340,16,340,16,340"
+          ColumnDefinitions="340,16,Auto,340"
           RowDefinitions="Auto,Auto,*,Auto">
       <Grid.RenderTransform>
         <TranslateTransform />
       </Grid.RenderTransform>
 
       <local:AnimatedTextBlock Grid.Row="0"
-                               Grid.ColumnSpan="5"
+                               Grid.ColumnSpan="4"
                                Text="{local:Text 'New saga'}"
                                Classes="h1"
                                Foreground="{StaticResource ScenarioSelectAccentBrush}"
@@ -193,7 +193,7 @@
                                RevealDelay="0:0:0.2" />
 
       <Button Grid.Row="0"
-              Grid.Column="4"
+              Grid.Column="3"
               Classes="pill entrance-late"
               local:PlateChrome.TextureSeed="3"
               Content="{local:Text 'Play with mods'}"
@@ -212,8 +212,7 @@
       </Button>
 
       <ContentControl Grid.Row="0"
-                      Grid.Column="2"
-                      Grid.ColumnSpan="3"
+                      Grid.ColumnSpan="4"
                       Classes="group entrance-late"
                       Padding="18,8,14,8"
                       HorizontalAlignment="Right"
@@ -257,7 +256,12 @@
         </Grid>
       </ContentControl>
 
-      <ContentControl Grid.Row="2" Grid.Column="2" Classes="group entrance-late">
+      <ContentControl Grid.Row="2"
+                      Grid.Column="2"
+                      Classes="group entrance-late"
+                      Width="340"
+                      Margin="0,0,16,0"
+                      IsVisible="{Binding !!ExpansionCampaigns.Count}">
         <Grid RowDefinitions="Auto,Auto,*">
           <local:OutlinedTextBlock Grid.Row="0" Text="{local:Text 'Expansions'}" Classes="label section-title" />
           <TextBlock Grid.Row="1" Text="{local:Text 'High-level sagas that continue the story.'}" Classes="caption section-description" />
@@ -270,7 +274,7 @@
         </Grid>
       </ContentControl>
 
-      <ContentControl Grid.Row="2" Grid.Column="4" Classes="group entrance-late">
+      <ContentControl Grid.Row="2" Grid.Column="3" Classes="group entrance-late">
         <Grid RowDefinitions="Auto,Auto,*,Auto">
           <local:OutlinedTextBlock Grid.Row="0" Text="{local:Text 'Custom'}" Classes="label section-title" />
           <TextBlock Grid.Row="1" Text="{local:Text 'Player-made custom sagas.'}" Classes="caption section-description" />
