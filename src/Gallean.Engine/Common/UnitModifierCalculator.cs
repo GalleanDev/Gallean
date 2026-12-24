@@ -334,7 +334,8 @@ internal static class UnitModifierCalculator
             DoppelgangerExperiencePercent = ScaleValue(effects.DoppelgangerExperiencePercent, percent),
             TransformSelfExperiencePercent = ScaleValue(effects.TransformSelfExperiencePercent, percent),
             BoostSpellStrengthPercent = ScaleValue(effects.BoostSpellStrengthPercent, percent),
-            PurchaseDiscountPercent = ScaleValue(effects.PurchaseDiscountPercent, percent)
+            PurchaseDiscountPercent = ScaleValue(effects.PurchaseDiscountPercent, percent),
+            DowngradedWardSources = percent > 0 ? effects.DowngradedWardSources : []
         };
     }
 

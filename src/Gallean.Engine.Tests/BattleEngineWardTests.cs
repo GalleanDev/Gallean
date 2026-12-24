@@ -551,4 +551,261 @@ public sealed class BattleEngineWardTests
                 CurrentRound = BattleRound.Normal(1)
             }));
     }
+
+    [Test]
+    public void DowngradedWardTest()
+    {
+        UnitModifierDefinition downgrade = TestHelpers.SimpleModifier("downgrade") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with { DowngradedWardSources = [UnitAttackSource.Fire] }
+        };
+        UnitDefinition attackerDefinition = TestHelpers.SimpleUnitDefinition("attacker", maxHitpoints: 10, initiative: 50, damage: 5) with
+        {
+            Attack = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("fire"), initiative: 50, damage: 5, accuracy: 100, reach: UnitAttackReach.Any) with
+            {
+                Source = UnitAttackSource.Fire
+            }
+        };
+        UnitDefinition defenderDefinition = TestHelpers.SimpleUnitDefinition("defender", maxHitpoints: 10, initiative: 40, damage: 5) with
+        {
+            Wards = [new UnitAttackSourceWard(UnitAttackSource.Fire, UnitWardCategory.Once)]
+        };
+
+        BattleUnit attacker = TestHelpers.SimpleBattleUnit(new BattleUnitId(0), null, attackerDefinition.Id, BattleSide.Attacker, hitpoints: 10);
+
+        BattleUnit defender = TestHelpers.SimpleBattleUnit(new BattleUnitId(1), null, defenderDefinition.Id, BattleSide.Defender, hitpoints: 10) with
+        {
+            Modifiers = [UnitModifier.FromWeakenSpell(downgrade.Id, 1, casterId: null)]
+        };
+
+        BattleEngine engine = new TestBattleEngineBuilder()
+            .WithDefinition(attackerDefinition)
+            .WithDefinition(defenderDefinition)
+            .WithDefinition(downgrade)
+            .WithAttacker(attacker, new GridPosition(0, 0))
+            .WithDefender(defender, new GridPosition(0, 0))
+            .Build();
+
+        engine.CheckCommand(
+            new BattleAttackCommand(new BattleUnitId(0), new BattleAttackUnitTarget(new BattleUnitId(1))),
+            [
+                new BattleUnitAttackEvent(new BattleUnitId(0), new BattleAttackUnitTarget(new BattleUnitId(1)), [new UnitAttackDefinitionId("fire")]),
+                new BattleUnitAttackedEvent(new BattleUnitId(0), new BattleUnitId(1), new UnitAttackDefinitionId("fire")),
+                new BattleUnitAttackHitEvent(new BattleUnitId(0), new BattleUnitId(1), new UnitAttackDefinitionId("fire"), 5),
+                new BattleUnitTurnEndingEvent(new BattleUnitId(0)),
+                new BattleUnitTurnEndedEvent(new BattleUnitId(0)),
+                new BattleUnitTurnStartedEvent(new BattleUnitTurn(new BattleUnitId(1), BattleUnitTurnType.Normal))
+            ]);
+
+        UnitGrid<BattleUnit> expectedAttackerGrid = new UnitGrid<BattleUnit>.Builder()
+            .Place(attacker, new GridPosition(0, 0), false)
+            .Build();
+
+        UnitGrid<BattleUnit> expectedDefenderGrid = new UnitGrid<BattleUnit>.Builder()
+            .Place(defender with { Hitpoints = 5 }, new GridPosition(0, 0), false)
+            .Build();
+
+        Assert.That(engine.State, Is.EqualTo(
+            engine.State with
+            {
+                AttackerGrid = expectedAttackerGrid,
+                DefenderGrid = expectedDefenderGrid,
+                CurrentUnitTurn = new BattleUnitTurn(new BattleUnitId(1), BattleUnitTurnType.Normal),
+                CurrentRound = BattleRound.Normal(1)
+            }));
+    }
+
+    [Test]
+    public void DowngradedImmunityTest()
+    {
+        UnitWard ward = new UnitAttackSourceWard(UnitAttackSource.Fire, UnitWardCategory.Once);
+        UnitModifierDefinition downgrade = TestHelpers.SimpleModifier("downgrade") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with { DowngradedWardSources = [UnitAttackSource.Fire] }
+        };
+        UnitDefinition attackerDefinition = TestHelpers.SimpleUnitDefinition("attacker", maxHitpoints: 10, initiative: 50, damage: 5) with
+        {
+            Attack = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("fire"), initiative: 50, damage: 5, accuracy: 100, reach: UnitAttackReach.Any) with
+            {
+                Source = UnitAttackSource.Fire
+            }
+        };
+        UnitDefinition defenderDefinition = TestHelpers.SimpleUnitDefinition("defender", maxHitpoints: 10, initiative: 40, damage: 5) with
+        {
+            Wards = [new UnitAttackSourceWard(UnitAttackSource.Fire, UnitWardCategory.Always)]
+        };
+
+        BattleUnit attacker = TestHelpers.SimpleBattleUnit(new BattleUnitId(0), null, attackerDefinition.Id, BattleSide.Attacker, hitpoints: 10);
+
+        BattleUnit defender = TestHelpers.SimpleBattleUnit(new BattleUnitId(1), null, defenderDefinition.Id, BattleSide.Defender, hitpoints: 10) with
+        {
+            Modifiers = [UnitModifier.FromWeakenSpell(downgrade.Id, 1, casterId: null)]
+        };
+
+        BattleEngine engine = new TestBattleEngineBuilder()
+            .WithDefinition(attackerDefinition)
+            .WithDefinition(defenderDefinition)
+            .WithDefinition(downgrade)
+            .WithAttacker(attacker, new GridPosition(0, 0))
+            .WithDefender(defender, new GridPosition(0, 0))
+            .Build();
+
+        engine.CheckCommand(
+            new BattleAttackCommand(new BattleUnitId(0), new BattleAttackUnitTarget(new BattleUnitId(1))),
+            [
+                new BattleUnitAttackEvent(new BattleUnitId(0), new BattleAttackUnitTarget(new BattleUnitId(1)), [new UnitAttackDefinitionId("fire")]),
+                new BattleUnitAttackedEvent(new BattleUnitId(0), new BattleUnitId(1), new UnitAttackDefinitionId("fire")),
+                new BattleUnitAttackBlockedEvent(new BattleUnitId(0), new BattleUnitId(1), new UnitAttackDefinitionId("fire"), ward),
+                new BattleUnitWardConsumedEvent(new BattleUnitId(1), ward),
+                new BattleUnitTurnEndingEvent(new BattleUnitId(0)),
+                new BattleUnitTurnEndedEvent(new BattleUnitId(0)),
+                new BattleUnitTurnStartedEvent(new BattleUnitTurn(new BattleUnitId(1), BattleUnitTurnType.Normal))
+            ]);
+
+        UnitGrid<BattleUnit> expectedAttackerGrid = new UnitGrid<BattleUnit>.Builder()
+            .Place(attacker, new GridPosition(0, 0), false)
+            .Build();
+
+        UnitGrid<BattleUnit> expectedDefenderGrid = new UnitGrid<BattleUnit>.Builder()
+            .Place(defender with { ConsumedWards = [ward] }, new GridPosition(0, 0), false)
+            .Build();
+
+        Assert.That(engine.State, Is.EqualTo(
+            engine.State with
+            {
+                AttackerGrid = expectedAttackerGrid,
+                DefenderGrid = expectedDefenderGrid,
+                CurrentUnitTurn = new BattleUnitTurn(new BattleUnitId(1), BattleUnitTurnType.Normal),
+                CurrentRound = BattleRound.Normal(1)
+            }));
+    }
+
+    [Test]
+    public void DowngradedMissingWardTest()
+    {
+        UnitModifierDefinition downgrade = TestHelpers.SimpleModifier("downgrade") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with { DowngradedWardSources = [UnitAttackSource.Fire] }
+        };
+        UnitDefinition attackerDefinition = TestHelpers.SimpleUnitDefinition("attacker", maxHitpoints: 10, initiative: 50, damage: 5) with
+        {
+            Attack = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("fire"), initiative: 50, damage: 5, accuracy: 100, reach: UnitAttackReach.Any) with
+            {
+                Source = UnitAttackSource.Fire
+            }
+        };
+        UnitDefinition defenderDefinition = TestHelpers.SimpleUnitDefinition("defender", maxHitpoints: 10, initiative: 40, damage: 5);
+
+        BattleUnit attacker = TestHelpers.SimpleBattleUnit(new BattleUnitId(0), null, attackerDefinition.Id, BattleSide.Attacker, hitpoints: 10);
+
+        BattleUnit defender = TestHelpers.SimpleBattleUnit(new BattleUnitId(1), null, defenderDefinition.Id, BattleSide.Defender, hitpoints: 10) with
+        {
+            Modifiers = [UnitModifier.FromWeakenSpell(downgrade.Id, 1, casterId: null)]
+        };
+
+        BattleEngine engine = new TestBattleEngineBuilder()
+            .WithDefinition(attackerDefinition)
+            .WithDefinition(defenderDefinition)
+            .WithDefinition(downgrade)
+            .WithAttacker(attacker, new GridPosition(0, 0))
+            .WithDefender(defender, new GridPosition(0, 0))
+            .Build();
+
+        engine.CheckCommand(
+            new BattleAttackCommand(new BattleUnitId(0), new BattleAttackUnitTarget(new BattleUnitId(1))),
+            [
+                new BattleUnitAttackEvent(new BattleUnitId(0), new BattleAttackUnitTarget(new BattleUnitId(1)), [new UnitAttackDefinitionId("fire")]),
+                new BattleUnitAttackedEvent(new BattleUnitId(0), new BattleUnitId(1), new UnitAttackDefinitionId("fire")),
+                new BattleUnitAttackHitEvent(new BattleUnitId(0), new BattleUnitId(1), new UnitAttackDefinitionId("fire"), 5),
+                new BattleUnitTurnEndingEvent(new BattleUnitId(0)),
+                new BattleUnitTurnEndedEvent(new BattleUnitId(0)),
+                new BattleUnitTurnStartedEvent(new BattleUnitTurn(new BattleUnitId(1), BattleUnitTurnType.Normal))
+            ]);
+
+        UnitGrid<BattleUnit> expectedAttackerGrid = new UnitGrid<BattleUnit>.Builder()
+            .Place(attacker, new GridPosition(0, 0), false)
+            .Build();
+
+        UnitGrid<BattleUnit> expectedDefenderGrid = new UnitGrid<BattleUnit>.Builder()
+            .Place(defender with { Hitpoints = 5 }, new GridPosition(0, 0), false)
+            .Build();
+
+        Assert.That(engine.State, Is.EqualTo(
+            engine.State with
+            {
+                AttackerGrid = expectedAttackerGrid,
+                DefenderGrid = expectedDefenderGrid,
+                CurrentUnitTurn = new BattleUnitTurn(new BattleUnitId(1), BattleUnitTurnType.Normal),
+                CurrentRound = BattleRound.Normal(1)
+            }));
+    }
+
+    [Test]
+    public void ResistedWardDowngradeTest()
+    {
+        UnitWard ward = new UnitAttackSourceWard(UnitAttackSource.Fire, UnitWardCategory.Always);
+        UnitModifierDefinition downgrade = TestHelpers.SimpleModifier("downgrade") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with { DowngradedWardSources = [UnitAttackSource.Fire] }
+        };
+        UnitModifierDefinition resistance = TestHelpers.SimpleModifier("resistance") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with { WeakenSpellResistancePercent = 100 }
+        };
+        UnitDefinition attackerDefinition = TestHelpers.SimpleUnitDefinition("attacker", maxHitpoints: 10, initiative: 50, damage: 5) with
+        {
+            Attack = TestHelpers.SimpleAttack(new UnitAttackDefinitionId("fire"), initiative: 50, damage: 5, accuracy: 100, reach: UnitAttackReach.Any) with
+            {
+                Source = UnitAttackSource.Fire
+            }
+        };
+        UnitDefinition defenderDefinition = TestHelpers.SimpleUnitDefinition("defender", maxHitpoints: 10, initiative: 40, damage: 5) with
+        {
+            Wards = [ward]
+        };
+
+        BattleUnit attacker = TestHelpers.SimpleBattleUnit(new BattleUnitId(0), null, attackerDefinition.Id, BattleSide.Attacker, hitpoints: 10);
+
+        BattleUnit defender = TestHelpers.SimpleBattleUnit(new BattleUnitId(1), null, defenderDefinition.Id, BattleSide.Defender, hitpoints: 10) with
+        {
+            Modifiers = [UnitModifier.FromWeakenSpell(downgrade.Id, 1, casterId: null), UnitModifier.Permanent(resistance.Id)]
+        };
+
+        BattleEngine engine = new TestBattleEngineBuilder()
+            .WithDefinition(attackerDefinition)
+            .WithDefinition(defenderDefinition)
+            .WithDefinition(downgrade)
+            .WithDefinition(resistance)
+            .WithAttacker(attacker, new GridPosition(0, 0))
+            .WithDefender(defender, new GridPosition(0, 0))
+            .Build();
+
+        engine.CheckCommand(
+            new BattleAttackCommand(new BattleUnitId(0), new BattleAttackUnitTarget(new BattleUnitId(1))),
+            [
+                new BattleUnitAttackEvent(new BattleUnitId(0), new BattleAttackUnitTarget(new BattleUnitId(1)), [new UnitAttackDefinitionId("fire")]),
+                new BattleUnitAttackedEvent(new BattleUnitId(0), new BattleUnitId(1), new UnitAttackDefinitionId("fire")),
+                new BattleUnitAttackBlockedEvent(new BattleUnitId(0), new BattleUnitId(1), new UnitAttackDefinitionId("fire"), ward),
+                new BattleUnitTurnEndingEvent(new BattleUnitId(0)),
+                new BattleUnitTurnEndedEvent(new BattleUnitId(0)),
+                new BattleUnitTurnStartedEvent(new BattleUnitTurn(new BattleUnitId(1), BattleUnitTurnType.Normal))
+            ]);
+
+        UnitGrid<BattleUnit> expectedAttackerGrid = new UnitGrid<BattleUnit>.Builder()
+            .Place(attacker, new GridPosition(0, 0), false)
+            .Build();
+
+        UnitGrid<BattleUnit> expectedDefenderGrid = new UnitGrid<BattleUnit>.Builder()
+            .Place(defender, new GridPosition(0, 0), false)
+            .Build();
+
+        Assert.That(engine.State, Is.EqualTo(
+            engine.State with
+            {
+                AttackerGrid = expectedAttackerGrid,
+                DefenderGrid = expectedDefenderGrid,
+                CurrentUnitTurn = new BattleUnitTurn(new BattleUnitId(1), BattleUnitTurnType.Normal),
+                CurrentRound = BattleRound.Normal(1)
+            }));
+    }
 }

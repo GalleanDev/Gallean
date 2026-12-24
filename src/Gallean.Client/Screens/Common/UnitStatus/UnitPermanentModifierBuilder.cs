@@ -374,6 +374,7 @@ internal static class UnitPermanentModifierBuilder
                 FastRetreat = false,
                 PurchaseDiscountPercent = 0,
                 LeaderAbilities = LeaderAbility.None,
+                DowngradedWardSources = [],
                 Wards = []
             }
         };

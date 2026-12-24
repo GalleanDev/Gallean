@@ -78,6 +78,7 @@ internal sealed class UnitModifierBuilder
                     FastRetreat = effects.FastRetreat || other.FastRetreat,
                     PurchaseDiscountPercent = effects.PurchaseDiscountPercent + other.PurchaseDiscountPercent,
                     LeaderAbilities = effects.LeaderAbilities | other.LeaderAbilities,
+                    DowngradedWardSources = [.. effects.DowngradedWardSources.Union(other.DowngradedWardSources)],
                     Wards = [.. effects.Wards.Union(other.Wards)]
                 }
             };

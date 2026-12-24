@@ -1,3 +1,5 @@
+using System.Collections.Immutable;
+
 namespace Gallean.Engine;
 
 internal partial class BattleEngine
@@ -7,11 +9,10 @@ internal partial class BattleEngine
         BattleUnit unit = state.GetUnit(ev.UnitId);
         UnitModifierDefinition modifier = Context.Definitions.GetUnitModifier(ev.Modifier.DefinitionId);
 
-        state = state.WithUnit(unit with
-        {
-            Modifiers = unit.Modifiers.Add(ev.Modifier),
-            ConsumedWards = unit.ConsumedWards.RemoveRange(modifier.Effects.Wards)
-        });
+        BattleUnit modifiedUnit = unit with { Modifiers = unit.Modifiers.Add(ev.Modifier) };
+        ImmutableArray<UnitWard> wards = BattleUnitWardCalculator.GetModifierWards(modifiedUnit, modifier, Context.Definitions, Context.Globals);
+
+        state = state.WithUnit(modifiedUnit with { ConsumedWards = modifiedUnit.ConsumedWards.RemoveRange(wards) });
 
         return UnitGroupModifierCalculator.UpdateUnitModifiers(state, Context.Definitions);
     }

@@ -123,6 +123,7 @@ internal static class TestHelpers
             FastRetreat: false,
             PurchaseDiscountPercent: 0,
             LeaderAbilities: LeaderAbility.None,
+            DowngradedWardSources: [],
             Wards: []);
     }
 

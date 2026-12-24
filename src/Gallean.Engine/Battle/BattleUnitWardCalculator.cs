@@ -12,6 +12,17 @@ internal static class BattleUnitWardCalculator
         return wards.RemoveAll(ward => unit.ConsumedWards.Contains(ward));
     }
 
+    public static ImmutableArray<UnitWard> GetModifierWards(
+        BattleUnit unit,
+        UnitModifierDefinition modifier,
+        IGameDefinitionProvider definitions,
+        GlobalVariables globals)
+    {
+        UnitDefinition definition = definitions.GetUnit(unit.DefinitionId);
+
+        return UnitStatsCalculator.GetModifierWards(definition, unit.Level, unit.Hitpoints, unit.Modifiers, modifier, definitions, globals);
+    }
+
     public static IReadOnlyList<BattleUnitWardModifier> GetGrantableModifiers(
         BattleUnit unit,
         BattleUnitId casterId,
@@ -27,7 +38,8 @@ internal static class BattleUnitWardCalculator
             if (unit.WardModifiers.All(existing => existing.ModifierId != modifierId))
             {
                 UnitModifierDefinition modifier = definitions.GetUnitModifier(modifierId);
-                UnitWard? ward = FindGrantableWard(wards, modifier, grants);
+                ImmutableArray<UnitWard> modifierWards = GetModifierWards(unit, modifier, definitions, globals);
+                UnitWard? ward = FindGrantableWard(wards, modifierWards, grants);
 
                 if (ward is not null || !RequiresWard(modifier))
                 {
@@ -71,9 +83,12 @@ internal static class BattleUnitWardCalculator
         }
     }
 
-    private static UnitWard? FindGrantableWard(ImmutableArray<UnitWard> wards, UnitModifierDefinition modifier, IReadOnlyList<BattleUnitWardModifier> grants)
+    private static UnitWard? FindGrantableWard(
+        ImmutableArray<UnitWard> wards,
+        ImmutableArray<UnitWard> modifierWards,
+        IReadOnlyList<BattleUnitWardModifier> grants)
     {
-        foreach (UnitWard ward in modifier.Effects.Wards)
+        foreach (UnitWard ward in modifierWards)
         {
             if (!HasWard(wards, ward) && grants.All(grant => grant.Ward != ward))
             {

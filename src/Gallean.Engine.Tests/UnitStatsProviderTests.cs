@@ -1,3 +1,5 @@
+using System.Collections.Immutable;
+
 namespace Gallean.Engine.Tests;
 
 public sealed class UnitStatsProviderTests
@@ -2603,5 +2605,137 @@ public sealed class UnitStatsProviderTests
             DamageRatio: new UnitAttackDamageRatio.Additional(100),
             DamageShare: 1.0,
             WardModifierIds: [])));
+    }
+
+    [Test]
+    public void DowngradedWardsTest()
+    {
+        UnitDefinition definition = TestHelpers.SimpleUnitDefinition("unit", maxHitpoints: 100, initiative: 50, damage: 25) with
+        {
+            Wards =
+            [
+                new UnitAttackSourceWard(UnitAttackSource.Fire, UnitWardCategory.Always),
+                new UnitAttackSourceWard(UnitAttackSource.Water, UnitWardCategory.Once),
+                new UnitAttackSourceWard(UnitAttackSource.Earth, UnitWardCategory.Always),
+                new UnitAttackClassWard(UnitAttackType.Poison, UnitWardCategory.Always)
+            ]
+        };
+        UnitModifierDefinition blessing = TestHelpers.SimpleModifier("blessing") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                Wards =
+                [
+                    new UnitAttackSourceWard(UnitAttackSource.Water, UnitWardCategory.Always),
+                    new UnitAttackSourceWard(UnitAttackSource.Air, UnitWardCategory.Once)
+                ]
+            }
+        };
+        UnitModifierDefinition downgrade = TestHelpers.SimpleModifier("downgrade") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                DowngradedWardSources = [UnitAttackSource.Fire, UnitAttackSource.Water, UnitAttackSource.Air, UnitAttackSource.Death]
+            }
+        };
+        UnitModifierDefinition otherDowngrade = TestHelpers.SimpleModifier("otherdowngrade") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with { DowngradedWardSources = [UnitAttackSource.Fire] }
+        };
+        IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()
+            .AddUnit(definition)
+            .AddUnitModifier(blessing)
+            .AddUnitModifier(downgrade)
+            .AddUnitModifier(otherDowngrade)
+            .Build();
+        ImmutableArray<UnitModifier> modifiers =
+        [
+            UnitModifier.FromWeakenSpell(downgrade.Id, 1, casterId: null),
+            UnitModifier.FromWeakenSpell(otherDowngrade.Id, 1, casterId: null),
+            UnitModifier.FromSpell(blessing.Id, 1, casterId: null)
+        ];
+
+        WorldUnit worldUnit = TestHelpers.SimpleUnit(new WorldUnitId("unit"), definition) with { Modifiers = modifiers };
+        BattleUnit battleUnit = TestHelpers.SimpleBattleUnit(new BattleUnitId(0), null, definition.Id, BattleSide.Defender, hitpoints: 100) with
+        {
+            Modifiers = modifiers
+        };
+        BattleUnit spent = TestHelpers.SimpleBattleUnit(new BattleUnitId(1), null, definition.Id, BattleSide.Defender, hitpoints: 100) with
+        {
+            Modifiers = modifiers,
+            ConsumedWards = [new UnitAttackSourceWard(UnitAttackSource.Fire, UnitWardCategory.Once)]
+        };
+        BattleState state = new BattleStateBuilder(definitions)
+            .Add(battleUnit, GridPosition.FrontBottom)
+            .Add(spent, GridPosition.FrontCenter)
+            .Build(BattleModifiers.None, TestHelpers.SimpleBattleInfo());
+
+        UnitStatsProvider provider = new(definitions, new GlobalVariables(), GameScenarioProvider.Empty.Definition);
+
+        Assert.That(provider.GetWorldUnitWards(worldUnit), Is.EqualTo(new UnitWard[]
+        {
+            new UnitAttackSourceWard(UnitAttackSource.Fire, UnitWardCategory.Once),
+            new UnitAttackSourceWard(UnitAttackSource.Earth, UnitWardCategory.Always),
+            new UnitAttackClassWard(UnitAttackType.Poison, UnitWardCategory.Always),
+            new UnitAttackSourceWard(UnitAttackSource.Water, UnitWardCategory.Once)
+        }));
+        Assert.That(provider.GetBattleUnitWards(state, battleUnit.Id), Is.EqualTo(new UnitWard[]
+        {
+            new UnitAttackSourceWard(UnitAttackSource.Fire, UnitWardCategory.Once),
+            new UnitAttackSourceWard(UnitAttackSource.Earth, UnitWardCategory.Always),
+            new UnitAttackClassWard(UnitAttackType.Poison, UnitWardCategory.Always),
+            new UnitAttackSourceWard(UnitAttackSource.Water, UnitWardCategory.Once)
+        }));
+        Assert.That(provider.GetBattleUnitWards(state, spent.Id), Is.EqualTo(new UnitWard[]
+        {
+            new UnitAttackSourceWard(UnitAttackSource.Earth, UnitWardCategory.Always),
+            new UnitAttackClassWard(UnitAttackType.Poison, UnitWardCategory.Always),
+            new UnitAttackSourceWard(UnitAttackSource.Water, UnitWardCategory.Once)
+        }));
+    }
+
+    [Test]
+    public void NoModifierDowngradedWardsTest()
+    {
+        UnitDefinition definition = TestHelpers.SimpleUnitDefinition("unit", maxHitpoints: 100, initiative: 50, damage: 25) with
+        {
+            Wards = [new UnitAttackSourceWard(UnitAttackSource.Fire, UnitWardCategory.Always)]
+        };
+        UnitModifierDefinition immunity = TestHelpers.SimpleModifier("immunity");
+        UnitModifierDefinition downgrade = TestHelpers.SimpleModifier("downgrade") with
+        {
+            ConditionalEffects =
+            [
+                new UnitModifierConditionalEffects(
+                    [new UnitModifierCondition.NoModifier(immunity.Id)],
+                    TestHelpers.SimpleModifierEffects() with { DowngradedWardSources = [UnitAttackSource.Fire] },
+                    IsSecondaryAttack: false,
+                    IsWoundScaled: false)
+            ]
+        };
+        IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()
+            .AddUnit(definition)
+            .AddUnitModifier(immunity)
+            .AddUnitModifier(downgrade)
+            .Build();
+
+        WorldUnit downgraded = TestHelpers.SimpleUnit(new WorldUnitId("downgraded"), definition) with
+        {
+            Modifiers = [UnitModifier.FromWeakenSpell(downgrade.Id, 1, casterId: null)]
+        };
+        WorldUnit immune = TestHelpers.SimpleUnit(new WorldUnitId("immune"), definition) with
+        {
+            Modifiers = [UnitModifier.FromWeakenSpell(downgrade.Id, 1, casterId: null), UnitModifier.Permanent(immunity.Id)]
+        };
+        UnitStatsProvider provider = new(definitions, new GlobalVariables(), GameScenarioProvider.Empty.Definition);
+
+        Assert.That(provider.GetWorldUnitWards(downgraded), Is.EqualTo(new UnitWard[]
+        {
+            new UnitAttackSourceWard(UnitAttackSource.Fire, UnitWardCategory.Once)
+        }));
+        Assert.That(provider.GetWorldUnitWards(immune), Is.EqualTo(new UnitWard[]
+        {
+            new UnitAttackSourceWard(UnitAttackSource.Fire, UnitWardCategory.Always)
+        }));
     }
 }

@@ -202,4 +202,33 @@ public sealed class UnitStatusViewModelTests
             new("Attack type: Heal", TrSpans("Turns left: {0:*}", 2), UnitModifierCategory.Potion, UnitModifierType.Boost)
         }));
     }
+
+    [Test]
+    public void DowngradedWardModifierTest()
+    {
+        UnitModifierDefinition downgrade = TestHelpers.SimpleModifier("downgrade") with
+        {
+            DescriptionTextId = new GlobalTextId("x000tg6000"),
+            Effects = TestHelpers.SimpleModifierEffects() with { DowngradedWardSources = [UnitAttackSource.Fire] }
+        };
+
+        IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()
+            .AddUnitModifier(downgrade)
+            .Build();
+
+        WorldUnit unit = new(
+            new WorldUnitId("unit"),
+            new UnitDefinitionId("unit"),
+            100,
+            0,
+            1,
+            [UnitModifier.FromWeakenSpell(downgrade.Id, 1, casterId: null)],
+            null,
+            false);
+
+        Assert.That(UnitModifierViewModel.CreateAll(unit, definitions, TestGameTextProvider.Instance), Is.EqualTo(new UnitModifierViewModel[]
+        {
+            new("Reduced ward against Fire", TrSpans("Turns left: {0:*}", 1), UnitModifierCategory.Magic, UnitModifierType.Weaken)
+        }));
+    }
 }

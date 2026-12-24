@@ -498,6 +498,7 @@ public sealed class MercenaryTabViewModelTests
                 FastRetreat: false,
                 PurchaseDiscountPercent: 10,
                 LeaderAbilities: LeaderAbility.None,
+                DowngradedWardSources: [],
                 Wards: []),
             ConditionalEffects: [],
             GroupModifiers: [],

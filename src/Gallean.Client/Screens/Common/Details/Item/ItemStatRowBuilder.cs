@@ -168,6 +168,11 @@ internal static partial class ItemStatRowBuilder
             };
         }
 
+        foreach (UnitAttackSource source in modifier.Effects.DowngradedWardSources)
+        {
+            yield return CreateRow(IconMoniker.Ward, Tr("Reduced ward against {0}", UnitAttackFormatter.FormatSource(source, definitions, texts)));
+        }
+
         if (modifier.Effects.DrainPercent != 0)
         {
             yield return CreateRow(IconMoniker.Hitpoint, Tr("Drain life {0}%", modifier.Effects.DrainPercent));

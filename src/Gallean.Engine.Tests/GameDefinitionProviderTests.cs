@@ -531,6 +531,7 @@ public sealed class GameDefinitionProviderTests
                 FastRetreat: false,
                 PurchaseDiscountPercent: 0,
                 LeaderAbilities: LeaderAbility.None,
+                DowngradedWardSources: [],
                 Wards: []),
             ConditionalEffects: [],
             GroupModifiers: [],
@@ -596,6 +597,7 @@ public sealed class GameDefinitionProviderTests
                 FastRetreat: false,
                 PurchaseDiscountPercent: 0,
                 LeaderAbilities: LeaderAbility.None,
+                DowngradedWardSources: [],
                 Wards: []),
             ConditionalEffects: [],
             GroupModifiers: [],
@@ -661,6 +663,7 @@ public sealed class GameDefinitionProviderTests
                 FastRetreat: false,
                 PurchaseDiscountPercent: 0,
                 LeaderAbilities: LeaderAbility.None,
+                DowngradedWardSources: [],
                 Wards: []),
             ConditionalEffects: [],
             GroupModifiers: [],
@@ -732,6 +735,7 @@ public sealed class GameDefinitionProviderTests
                 FastRetreat: false,
                 PurchaseDiscountPercent: 0,
                 LeaderAbilities: LeaderAbility.None,
+                DowngradedWardSources: [],
                 Wards: []),
             ConditionalEffects: [],
             GroupModifiers: [],
@@ -797,6 +801,7 @@ public sealed class GameDefinitionProviderTests
                 FastRetreat: false,
                 PurchaseDiscountPercent: 0,
                 LeaderAbilities: LeaderAbility.None,
+                DowngradedWardSources: [],
                 Wards: []),
             ConditionalEffects: [],
             GroupModifiers: [],
@@ -862,6 +867,7 @@ public sealed class GameDefinitionProviderTests
                 FastRetreat: false,
                 PurchaseDiscountPercent: 0,
                 LeaderAbilities: LeaderAbility.None,
+                DowngradedWardSources: [],
                 Wards: []),
             ConditionalEffects: [],
             GroupModifiers: [],
@@ -927,6 +933,7 @@ public sealed class GameDefinitionProviderTests
                 FastRetreat: false,
                 PurchaseDiscountPercent: 0,
                 LeaderAbilities: LeaderAbility.None,
+                DowngradedWardSources: [],
                 Wards: []),
             ConditionalEffects: [],
             GroupModifiers: [],
@@ -992,6 +999,7 @@ public sealed class GameDefinitionProviderTests
                 FastRetreat: false,
                 PurchaseDiscountPercent: 0,
                 LeaderAbilities: LeaderAbility.None,
+                DowngradedWardSources: [],
                 Wards: []),
             ConditionalEffects: [],
             GroupModifiers: [],
@@ -1057,6 +1065,7 @@ public sealed class GameDefinitionProviderTests
                 FastRetreat: false,
                 PurchaseDiscountPercent: 0,
                 LeaderAbilities: LeaderAbility.None,
+                DowngradedWardSources: [],
                 Wards: []),
             ConditionalEffects: [],
             GroupModifiers: [],
@@ -1122,6 +1131,7 @@ public sealed class GameDefinitionProviderTests
                 FastRetreat: true,
                 PurchaseDiscountPercent: 0,
                 LeaderAbilities: LeaderAbility.None,
+                DowngradedWardSources: [],
                 Wards: []),
             ConditionalEffects: [],
             GroupModifiers: [],
@@ -1187,6 +1197,7 @@ public sealed class GameDefinitionProviderTests
                 FastRetreat: false,
                 PurchaseDiscountPercent: 10,
                 LeaderAbilities: LeaderAbility.None,
+                DowngradedWardSources: [],
                 Wards: []),
             ConditionalEffects: [],
             GroupModifiers: [],
@@ -1252,6 +1263,7 @@ public sealed class GameDefinitionProviderTests
                 FastRetreat: false,
                 PurchaseDiscountPercent: 0,
                 LeaderAbilities: LeaderAbility.None,
+                DowngradedWardSources: [],
                 Wards: []),
             ConditionalEffects: [],
             GroupModifiers: [],
@@ -1317,6 +1329,7 @@ public sealed class GameDefinitionProviderTests
                 FastRetreat: false,
                 PurchaseDiscountPercent: 0,
                 LeaderAbilities: LeaderAbility.None,
+                DowngradedWardSources: [],
                 Wards: []),
             ConditionalEffects: [],
             GroupModifiers: [],
@@ -1382,6 +1395,7 @@ public sealed class GameDefinitionProviderTests
                 FastRetreat: false,
                 PurchaseDiscountPercent: 0,
                 LeaderAbilities: LeaderAbility.None,
+                DowngradedWardSources: [],
                 Wards: []),
             ConditionalEffects: [],
             GroupModifiers: [],
@@ -1453,6 +1467,7 @@ public sealed class GameDefinitionProviderTests
                 FastRetreat: false,
                 PurchaseDiscountPercent: 0,
                 LeaderAbilities: LeaderAbility.None,
+                DowngradedWardSources: [],
                 Wards: []),
             ConditionalEffects: [],
             GroupModifiers: [],
@@ -1524,6 +1539,7 @@ public sealed class GameDefinitionProviderTests
                 FastRetreat: false,
                 PurchaseDiscountPercent: 0,
                 LeaderAbilities: LeaderAbility.None,
+                DowngradedWardSources: [],
                 Wards: []),
             ConditionalEffects: [],
             GroupModifiers: [],
@@ -1595,6 +1611,7 @@ public sealed class GameDefinitionProviderTests
                 FastRetreat: false,
                 PurchaseDiscountPercent: 0,
                 LeaderAbilities: LeaderAbility.None,
+                DowngradedWardSources: [],
                 Wards: []),
             ConditionalEffects: [],
             GroupModifiers: [],
@@ -1660,6 +1677,7 @@ public sealed class GameDefinitionProviderTests
                 FastRetreat: false,
                 PurchaseDiscountPercent: 0,
                 LeaderAbilities: LeaderAbility.None,
+                DowngradedWardSources: [],
                 Wards: []),
             ConditionalEffects: [],
             GroupModifiers: [],
@@ -1725,6 +1743,7 @@ public sealed class GameDefinitionProviderTests
                 FastRetreat: false,
                 PurchaseDiscountPercent: 0,
                 LeaderAbilities: LeaderAbility.None,
+                DowngradedWardSources: [],
                 Wards: []),
             ConditionalEffects: [],
             GroupModifiers: [],
@@ -2504,6 +2523,7 @@ public sealed class GameDefinitionProviderTests
                 FastRetreat: false,
                 PurchaseDiscountPercent: 0,
                 LeaderAbilities: LeaderAbility.WeaponArmorUse,
+                DowngradedWardSources: [],
                 Wards: []),
             ConditionalEffects: [],
             GroupModifiers: [],
@@ -3394,6 +3414,7 @@ public sealed class GameDefinitionProviderTests
                 FastRetreat: false,
                 PurchaseDiscountPercent: 0,
                 LeaderAbilities: LeaderAbility.None,
+                DowngradedWardSources: [],
                 Wards: []),
             new(
                 MoveAbility: UnitMoveAbility.None,
@@ -3452,6 +3473,7 @@ public sealed class GameDefinitionProviderTests
                 FastRetreat: false,
                 PurchaseDiscountPercent: 0,
                 LeaderAbilities: LeaderAbility.None,
+                DowngradedWardSources: [],
                 Wards: [])
         }));
         Assert.That(modifier with { ConditionalEffects = [] }, Is.EqualTo(new UnitModifierDefinition(
@@ -3514,6 +3536,7 @@ public sealed class GameDefinitionProviderTests
                 FastRetreat: false,
                 PurchaseDiscountPercent: 0,
                 LeaderAbilities: LeaderAbility.None,
+                DowngradedWardSources: [],
                 Wards: []),
             ConditionalEffects: [],
             GroupModifiers: [],
@@ -4357,6 +4380,7 @@ public sealed class GameDefinitionProviderTests
                 FastRetreat: false,
                 PurchaseDiscountPercent: 0,
                 LeaderAbilities: LeaderAbility.None,
+                DowngradedWardSources: [],
                 Wards: []),
             ConditionalEffects: [],
             GroupModifiers: [],
@@ -4654,6 +4678,7 @@ public sealed class GameDefinitionProviderTests
                 FastRetreat: false,
                 PurchaseDiscountPercent: 0,
                 LeaderAbilities: LeaderAbility.None,
+                DowngradedWardSources: [],
                 Wards: []),
             ConditionalEffects: [],
             GroupModifiers: [],
@@ -5713,6 +5738,7 @@ public sealed class GameDefinitionProviderTests
                 FastRetreat: false,
                 PurchaseDiscountPercent: 0,
                 LeaderAbilities: LeaderAbility.None,
+                DowngradedWardSources: [],
                 Wards: []),
             ConditionalEffects: [],
             GroupModifiers: [],
@@ -5844,9 +5870,73 @@ public sealed class GameDefinitionProviderTests
                 FastRetreat: false,
                 PurchaseDiscountPercent: 0,
                 LeaderAbilities: LeaderAbility.None,
+                DowngradedWardSources: [],
                 Wards: []),
             ConditionalEffects: [],
             GroupModifiers: [],
             WorldModifiers: [])));
+    }
+
+    [Test]
+    public void UnitModifierImmunityDowngradeTest()
+    {
+        GlobalDatabase commonDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
+
+        List<Db.UnitModifierItem> items =
+        [
+            .. commonDb.UnitModifierItems,
+            new(new Db.Id("g000um2015"), "x000tg6000", Db.UnitModifierItemType.ImmunityDowngrade, Percent: null, Number: null, Ability: null, Immunity: 4, ImmunityType: null, Move: null),
+            new(new Db.Id("g000um2015"), "x000tg6000", Db.UnitModifierItemType.ImmunityDowngrade, Percent: null, Number: null, Ability: null, Immunity: 8, ImmunityType: null, Move: null)
+        ];
+        List<Db.UnitModifierConditionalEffects> conditionalEffects =
+        [
+            new(
+                new Db.Id("g000um2015"),
+                [new Db.UnitModifierCondition(Db.UnitModifierConditionType.NoModifier, ModifierId: new Db.Id("g000um2016"))],
+                [new Db.UnitModifierConditionalEffect(Db.UnitModifierItemType.ImmunityDowngrade, Immunity: 5)])
+        ];
+
+        GlobalDatabase globalDb = commonDb with
+        {
+            AttackSources = new Dictionary<int, Db.AttackSource>(commonDb.AttackSources)
+            {
+                [8] = new(8, "L_MAGIC", new Db.Id("X150TA0622"))
+            },
+            UnitModifierItems = items,
+            UnitModifierItemsByBelongsToId = items.ToLookup(item => item.BelongsToId),
+            UnitModifierConditionalEffects = conditionalEffects,
+            UnitModifierConditionalEffectsByBelongsToId = conditionalEffects.ToLookup(entry => entry.BelongsToId)
+        };
+
+        GameDefinitionProvider provider = new(globalDb, modId: null);
+        UnitModifierDefinition modifier = provider.GetUnitModifier(new UnitModifierDefinitionId("g000um2015"));
+
+        Assert.That(modifier.Effects.DowngradedWardSources, Is.EqualTo(new UnitAttackSource[] { UnitAttackSource.Fire, new(8) }));
+        Assert.That(modifier.ConditionalEffects.Select(entry => entry.Effects.DowngradedWardSources), Is.EqualTo(new UnitAttackSource[][]
+        {
+            [UnitAttackSource.Water]
+        }));
+    }
+
+    [Test]
+    public void IncompleteUnitModifierImmunityDowngradeTest()
+    {
+        GlobalDatabase commonDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
+
+        List<Db.UnitModifierItem> items =
+        [
+            .. commonDb.UnitModifierItems,
+            new(new Db.Id("g000um2015"), "x000tg6000", Db.UnitModifierItemType.ImmunityDowngrade, Percent: null, Number: null, Ability: null, Immunity: null, ImmunityType: null, Move: null)
+        ];
+
+        GlobalDatabase globalDb = commonDb with
+        {
+            UnitModifierItems = items,
+            UnitModifierItemsByBelongsToId = items.ToLookup(item => item.BelongsToId)
+        };
+
+        Assert.That(
+            () => new GameDefinitionProvider(globalDb, modId: null),
+            Throws.InstanceOf<InvalidDataException>().With.Message.EqualTo("Unit modifier immunity downgrade source is missing."));
     }
 }

@@ -298,7 +298,77 @@ internal static class UnitStatsCalculator
             wards.AddRange(modifierEffects.Wards);
         }
 
-        return wards.ToImmutable();
+        return DowngradeWards(wards.ToImmutable(), effects);
+    }
+
+    public static ImmutableArray<UnitWard> GetModifierWards(
+        UnitDefinition definition,
+        int level,
+        int hitpoints,
+        ImmutableArray<UnitModifier> modifiers,
+        UnitModifierDefinition modifierDefinition,
+        IGameDefinitionProvider definitions,
+        GlobalVariables globals)
+    {
+        ImmutableArray<UnitModifierEffects> effects = UnitModifierCalculator.GetEffects(modifiers, definition, level, hitpoints, definitions, globals);
+
+        return DowngradeWards(modifierDefinition.Effects.Wards, effects);
+    }
+
+    private static ImmutableArray<UnitWard> DowngradeWards(ImmutableArray<UnitWard> wards, ImmutableArray<UnitModifierEffects> effects)
+    {
+        ImmutableArray<UnitWard>.Builder result = ImmutableArray.CreateBuilder<UnitWard>();
+
+        foreach (UnitWard ward in wards)
+        {
+            UnitWard? resultWard;
+            if (IsWardDowngraded(ward, effects))
+            {
+                resultWard = DowngradeWard(ward);
+            }
+            else
+            {
+                resultWard = ward;
+            }
+
+            if (resultWard is not null)
+            {
+                result.Add(resultWard);
+            }
+        }
+
+        return result.ToImmutable();
+    }
+
+    private static bool IsWardDowngraded(UnitWard ward, ImmutableArray<UnitModifierEffects> effects)
+    {
+        return ward switch
+        {
+            UnitAttackClassWard => false,
+            UnitAttackSourceWard sourceWard => IsSourceDowngraded(sourceWard.Source, effects)
+        };
+    }
+
+    private static bool IsSourceDowngraded(UnitAttackSource source, ImmutableArray<UnitModifierEffects> effects)
+    {
+        foreach (UnitModifierEffects modifierEffects in effects)
+        {
+            if (modifierEffects.DowngradedWardSources.Contains(source))
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private static UnitWard? DowngradeWard(UnitWard ward)
+    {
+        return ward.Category switch
+        {
+            UnitWardCategory.Once => null,
+            UnitWardCategory.Always => ward with { Category = UnitWardCategory.Once }
+        };
     }
 
     private static UnitStats ApplyModifiers(UnitStats stats, ImmutableArray<UnitModifierEffects> effects, GlobalVariables globals)

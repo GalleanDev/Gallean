@@ -119,6 +119,11 @@ internal static class UnitModifierFormatter
             yield return FormatWard(ward, definitions, texts);
         }
 
+        foreach (UnitAttackSource source in modifier.Effects.DowngradedWardSources)
+        {
+            yield return Tr("Reduced ward against {0}", UnitAttackFormatter.FormatSource(source, definitions, texts));
+        }
+
         if (modifier.Effects.DrainPercent != 0)
         {
             yield return Tr("Drain life {0}%", modifier.Effects.DrainPercent);

@@ -281,7 +281,7 @@ internal static class UnitModifierIconResolver
         {
             return IconMoniker.ModifierAbilityWandScrollUse;
         }
-        else if (!effects.AttackWardModifierIds.IsEmpty)
+        else if (!effects.AttackWardModifierIds.IsEmpty || !effects.DowngradedWardSources.IsEmpty)
         {
             return IconMoniker.ModifierWard;
         }

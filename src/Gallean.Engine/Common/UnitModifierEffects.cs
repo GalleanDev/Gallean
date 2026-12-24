@@ -59,4 +59,5 @@ public sealed record UnitModifierEffects(
     bool FastRetreat,
     int PurchaseDiscountPercent,
     LeaderAbility LeaderAbilities,
+    ImmutableArray<UnitAttackSource> DowngradedWardSources,
     ImmutableArray<UnitWard> Wards);

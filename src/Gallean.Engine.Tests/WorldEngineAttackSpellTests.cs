@@ -677,4 +677,72 @@ public sealed class WorldEngineAttackSpellTests
             new WorldCastSpellCommand(AttackSpellId, new WorldSpellTarget(new WorldPosition(5, 5), Radius: 0)),
             WorldCommandError.SpellTargetInCity);
     }
+
+    [Test]
+    public void DowngradedImmunityTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(2, 2);
+
+        UnitDefinition leader = TestHelpers.SimpleLeaderDefinition(
+                TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
+                movementPoints: 6, leadership: 6) with
+            {
+                Wards = [new UnitAttackSourceWard(UnitAttackSource.Fire, UnitWardCategory.Always)]
+            };
+
+        UnitDefinition soldier = TestHelpers.SimpleUnitDefinition("soldier", maxHitpoints: 100, initiative: 50, damage: 10) with
+        {
+            Wards = [new UnitAttackSourceWard(UnitAttackSource.Fire, UnitWardCategory.Always)]
+        };
+        UnitModifierDefinition downgrade = TestHelpers.SimpleModifier("downgrade") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with { DowngradedWardSources = [UnitAttackSource.Fire] }
+        };
+        WorldSpellDefinition spell = AttackSpell(damage: 40, areaRadius: 0);
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map) with
+        {
+            Spellbook = new WorldPlayerSpellbook([], [AttackSpellId])
+        };
+
+        WorldPlayer enemy = TestHelpers.SimplePlayer(new WorldPlayerId(2), WorldRace.Human, map);
+
+        WorldStack theirs = TestHelpers.SimpleStack(
+            new WorldStackId("Theirs"),
+            enemy.Id,
+            new WorldPosition(0, 0),
+            new UnitGrid<WorldUnit>.Builder()
+                .Place(TestHelpers.SimpleUnit(new WorldUnitId("leader"), leader), GridPosition.BackBottom, false)
+                .Place(
+                    TestHelpers.SimpleUnit(new WorldUnitId("soldier"), soldier) with { Modifiers = [UnitModifier.FromWeakenSpell(downgrade.Id, 1, player.Id)] },
+                    GridPosition.FrontBottom,
+                    false)
+                .Build(),
+            movementPoints: 6);
+
+        WorldEngine engine = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(leader)
+            .WithDefinition(soldier)
+            .WithDefinition(downgrade)
+            .WithDefinition(spell)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithDefinition(TestHelpers.SimpleLord(enemy.LordId, enemy.Race, LordCategory.Warrior))
+            .WithPlayer(enemy)
+            .WithStack(theirs)
+            .Build();
+
+        engine.CheckCommand(
+            new WorldCastSpellCommand(AttackSpellId, new WorldSpellTarget(new WorldPosition(0, 0), Radius: 0)),
+            [
+                new WorldSpellCastEvent(
+                    player.Id,
+                    AttackSpellId,
+                    new WorldSpellTarget(new WorldPosition(0, 0), Radius: 0),
+                    WorldResourceSet.Empty,
+                    WorldSpellCastSource.Player),
+                new WorldUnitDamagedEvent(new WorldUnitGroup.Stack(theirs.Id), new WorldUnitId("soldier"), 60, player.Id)
+            ]);
+    }
 }

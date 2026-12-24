@@ -810,6 +810,7 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
             Db.UnitModifierItemType.LeaderAbility => false,
             Db.UnitModifierItemType.Immunity => true,
             Db.UnitModifierItemType.ImmunityClass => true,
+            Db.UnitModifierItemType.ImmunityDowngrade => true,
             Db.UnitModifierItemType.FastRetreat => false,
             Db.UnitModifierItemType.LowerCost => false,
             Db.UnitModifierItemType.QuantityHeal => true,
@@ -876,6 +877,7 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
             Db.UnitModifierItemType.LeaderAbility => false,
             Db.UnitModifierItemType.Immunity => false,
             Db.UnitModifierItemType.ImmunityClass => false,
+            Db.UnitModifierItemType.ImmunityDowngrade => false,
             Db.UnitModifierItemType.FastRetreat => false,
             Db.UnitModifierItemType.LowerCost => false,
             Db.UnitModifierItemType.QuantityHeal => true,
@@ -942,6 +944,7 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
             Db.UnitModifierItemType.LeaderAbility => false,
             Db.UnitModifierItemType.Immunity => false,
             Db.UnitModifierItemType.ImmunityClass => false,
+            Db.UnitModifierItemType.ImmunityDowngrade => false,
             Db.UnitModifierItemType.FastRetreat => false,
             Db.UnitModifierItemType.LowerCost => false,
             Db.UnitModifierItemType.QuantityHeal => true,
@@ -1114,6 +1117,7 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
             FastRetreat: false,
             PurchaseDiscountPercent: 0,
             LeaderAbilities: LeaderAbility.None,
+            DowngradedWardSources: [],
             Wards: []);
 
         foreach (Db.UnitModifierItem item in items)
@@ -1135,6 +1139,7 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
                 Db.UnitModifierItemType.Immunity => AddSourceWard(globalDb, effects, item),
                 Db.UnitModifierItemType.Regeneration => effects with { RegenerationPercent = GetWholePercent(item) },
                 Db.UnitModifierItemType.ImmunityClass => AddClassWard(effects, item),
+                Db.UnitModifierItemType.ImmunityDowngrade => AddDowngradedWardSource(globalDb, effects, item),
                 Db.UnitModifierItemType.AttackDrain => effects with { DrainPercent = effects.DrainPercent + GetWholePercent(item) },
                 Db.UnitModifierItemType.FastRetreat => effects with { FastRetreat = true },
                 Db.UnitModifierItemType.LowerCost => AddPurchaseDiscount(effects, item),
@@ -1444,6 +1449,18 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
                 ConvertWardCategory(item.ImmunityClassType.Value));
 
             return effects with { Wards = effects.Wards.Add(ward) };
+        }
+
+        static UnitModifierEffects AddDowngradedWardSource(GlobalDatabase globalDb, UnitModifierEffects effects, Db.UnitModifierItem item)
+        {
+            if (item.Immunity is null)
+            {
+                throw new InvalidDataException("Unit modifier immunity downgrade source is missing.");
+            }
+
+            Db.AttackSource source = globalDb.AttackSources[item.Immunity.Value];
+
+            return effects with { DowngradedWardSources = effects.DowngradedWardSources.Add(new UnitAttackSource(source.Id)) };
         }
 
         static UnitModifierEffects AddPurchaseDiscount(UnitModifierEffects effects, Db.UnitModifierItem item)

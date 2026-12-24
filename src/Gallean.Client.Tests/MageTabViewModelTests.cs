@@ -305,6 +305,7 @@ public sealed class MageTabViewModelTests
                 FastRetreat: false,
                 PurchaseDiscountPercent: 10,
                 LeaderAbilities: LeaderAbility.None,
+                DowngradedWardSources: [],
                 Wards: []),
             ConditionalEffects: [],
             GroupModifiers: [],
