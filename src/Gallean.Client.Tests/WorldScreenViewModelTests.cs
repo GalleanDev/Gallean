@@ -8472,6 +8472,23 @@ public sealed class WorldScreenViewModelTests
             "Bravo | unit-event-portrait/leader | name | level 1 | 6 / 6 | selected | - | -"
         ]));
         Assert.That(cameraFocusRequests, Is.EqualTo([new WorldPosition(1, 0), new WorldPosition(4, 0)]));
+
+        Assert.That(world.SelectPreviousStackCommand.CanExecute(null), Is.False);
+        Assert.That(world.SelectNextStackCommand.CanExecute(null), Is.False);
+
+        gameViewModel.UpdateSettings(gameViewModel.Settings with { CycleAllStacks = true });
+
+        Assert.That(world.SelectPreviousStackCommand.CanExecute(null), Is.True);
+        Assert.That(world.SelectNextStackCommand.CanExecute(null), Is.True);
+        world.SelectPreviousStackCommand.Execute(null);
+        Assert.That(cameraFocusRequests[^1], Is.EqualTo(new WorldPosition(1, 0)));
+        world.SelectNextStackCommand.Execute(null);
+        Assert.That(cameraFocusRequests[^1], Is.EqualTo(new WorldPosition(4, 0)));
+
+        gameViewModel.UpdateSettings(gameViewModel.Settings with { CycleAllStacks = false });
+
+        Assert.That(world.SelectPreviousStackCommand.CanExecute(null), Is.False);
+        Assert.That(world.SelectNextStackCommand.CanExecute(null), Is.False);
     }
 
     [Test]

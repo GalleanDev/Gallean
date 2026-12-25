@@ -6,14 +6,17 @@ namespace Gallean.Client;
 internal sealed partial class LeaderPurchaseViewModel : AbstractGameScreenViewModel
 {
     private readonly WorldFortificationId fortificationId;
+    private readonly Action? onPurchased;
 
     public LeaderPurchaseViewModel(
         GameModel gameModel,
         GameViewModel gameViewModel,
-        WorldFortificationId fortificationId)
+        WorldFortificationId fortificationId,
+        Action? onPurchased = null)
         : base(gameModel, gameViewModel)
     {
         this.fortificationId = fortificationId;
+        this.onPurchased = onPurchased;
 
         RefreshView();
     }
@@ -65,6 +68,7 @@ internal sealed partial class LeaderPurchaseViewModel : AbstractGameScreenViewMo
             }
 
             CloseSelf();
+            onPurchased?.Invoke();
         }
     }
 

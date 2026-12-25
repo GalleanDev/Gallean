@@ -6,86 +6,49 @@
              x:DataType="local:ManagementScreenViewModel">
 
   <UserControl.Resources>
-    <DataTemplate x:Key="PlateFrameTemplate" x:DataType="local:ManagementScreenViewModel">
-      <Panel>
-        <Border IsVisible="{Binding !Tab.FillsWindow}" />
-
-        <Grid RowDefinitions="Auto,*">
-          <Panel Grid.Row="1" Classes="cached" ClipToBounds="True">
-            <local:SpriteVisual Classes="site-image" SpriteKey="{Binding Tab.SiteImageKey}" />
-            <Border Classes="site-image-overlay" IsVisible="{Binding Tab.SiteImageKey, Converter={x:Static ObjectConverters.IsNotNull}}" />
-          </Panel>
-
-          <ContentControl Grid.Row="1" Content="{Binding Tab}" />
-
-          <Grid Grid.Row="0" Classes="cached" ZIndex="1">
-            <Border Height="67" Background="{StaticResource TabBarBackgroundGradientBrush}" />
-
-            <local:OrnamentRule Classes="tab"
-                                Type="Scroll"
-                                Size="3"
-                                VerticalAlignment="Top"
-                                IsHitTestVisible="False"
-                                Stroke="{StaticResource TabBarOrnamentBrush}"
-                                Line="{StaticResource TabBarRuleGradientBrush}"
-                                Pattern="{StaticResource TabBarPatternGradientBrush}">
-              <local:OrnamentRule.Effect>
-                <DropShadowEffect OffsetX="0" OffsetY="1" BlurRadius="4" Opacity="1" Color="{x:Static local:Theme+TabBar.OrnamentShadowColor}" />
-              </local:OrnamentRule.Effect>
-            </local:OrnamentRule>
-
-            <Grid ColumnDefinitions="*,Auto,*" Height="67" VerticalAlignment="Top">
-              <Grid Grid.Column="1" Classes="tab">
-                <Border Margin="0,0,0,5"
-                        IsHitTestVisible="False"
-                        BorderThickness="1,0"
-                        BorderBrush="{StaticResource TabBarSelectedCellBorderShadowGradientBrush}">
-                  <Border BorderThickness="1,0"
-                          BorderBrush="{StaticResource TabBarSelectedCellBorderGradientBrush}"
-                          Background="{StaticResource TabBarSelectedCellGradientBrush}" />
-                </Border>
-                <Grid Height="10" Margin="0,54,0,0" VerticalAlignment="Top" IsHitTestVisible="False">
-                  <Grid.Effect>
-                    <DropShadowEffect OffsetX="0" OffsetY="0" BlurRadius="10" Opacity="1" Color="{x:Static local:Theme+TabBar.UnderlineGlowColor}" />
-                  </Grid.Effect>
-                  <Path Height="3"
-                        Margin="0,0,0,1"
-                        VerticalAlignment="Bottom"
-                        Stretch="Fill"
-                        Data="M 0,1.5 L 1,0 L 2,1.5 L 1,3 Z"
-                        Fill="{StaticResource TabBarUnderlineBrush}" />
-                  <Path Width="16"
-                        Height="7"
-                        Margin="0,0,0,2.5"
-                        HorizontalAlignment="Center"
-                        VerticalAlignment="Bottom"
-                        Stretch="Fill"
-                        Data="M 0,7 L 8,0 L 16,7 Z"
-                        Fill="{StaticResource TabBarUnderlineBrush}" />
-                </Grid>
-                <TextBlock Classes="tab" Text="{Binding Tab.TabHeader}" />
-              </Grid>
-
-              <Grid Grid.Column="2" ColumnDefinitions="*,Auto" Margin="16,0,24,0">
-                <ContentControl Grid.Column="0"
-                                Content="{Binding PlayerResources}"
-                                Classes="player-resources"
-                                IsVisible="{Binding Tab.FillsWindow}"
-                                Margin="0,0,16,4"
-                                HorizontalAlignment="Right"
-                                VerticalAlignment="Center" />
-                <Button Grid.Column="1" Classes="close" Margin="0,0,0,4" VerticalAlignment="Center" Command="{Binding CloseCommand}" />
-              </Grid>
-            </Grid>
-          </Grid>
+    <DataTemplate x:Key="ManagementTabTemplate" x:DataType="local:ManagementTabViewModel">
+      <Grid>
+        <Border Margin="0,0,0,5"
+                IsHitTestVisible="False"
+                IsVisible="{Binding IsSelected}"
+                BorderThickness="1,0"
+                BorderBrush="{StaticResource TabBarSelectedCellBorderShadowGradientBrush}">
+          <Border BorderThickness="1,0"
+                  BorderBrush="{StaticResource TabBarSelectedCellBorderGradientBrush}"
+                  Background="{StaticResource TabBarSelectedCellGradientBrush}" />
+        </Border>
+        <Grid Height="10" Margin="0,54,0,0" VerticalAlignment="Top" IsHitTestVisible="False" IsVisible="{Binding IsSelected}">
+          <Grid.Effect>
+            <DropShadowEffect OffsetX="0" OffsetY="0" BlurRadius="10" Opacity="1" Color="{x:Static local:Theme+TabBar.UnderlineGlowColor}" />
+          </Grid.Effect>
+          <Path Height="3"
+                Margin="0,0,0,1"
+                VerticalAlignment="Bottom"
+                Stretch="Fill"
+                Data="M 0,1.5 L 1,0 L 2,1.5 L 1,3 Z"
+                Fill="{StaticResource TabBarUnderlineBrush}" />
+          <Path Width="16"
+                Height="7"
+                Margin="0,0,0,2.5"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Bottom"
+                Stretch="Fill"
+                Data="M 0,7 L 8,0 L 16,7 Z"
+                Fill="{StaticResource TabBarUnderlineBrush}" />
         </Grid>
-
-        <local:TextureFrameVisual Classes="iron-frame" IsVisible="{Binding !Tab.FillsWindow}" />
-      </Panel>
-    </DataTemplate>
-
-    <DataTemplate x:Key="OwnFrameTemplate" x:DataType="local:ManagementScreenViewModel">
-      <ContentControl Content="{Binding Tab}" ClipToBounds="False" />
+        <Grid Classes="tab-highlight" Height="10" Margin="0,54,0,0" VerticalAlignment="Top" IsHitTestVisible="False" IsVisible="{Binding IsHighlighted}">
+          <Grid.Effect>
+            <DropShadowEffect OffsetX="0" OffsetY="0" BlurRadius="10" Opacity="1" Color="{x:Static local:Theme+TabBar.UnderlineGlowColor}" />
+          </Grid.Effect>
+          <Path Height="3"
+                Margin="0,0,0,1"
+                VerticalAlignment="Bottom"
+                Stretch="Fill"
+                Data="M 0,1.5 L 1,0 L 2,1.5 L 1,3 Z"
+                Fill="{StaticResource TabBarUnderlineBrush}" />
+        </Grid>
+        <TextBlock Classes="tab" Text="{Binding TabHeader}" />
+      </Grid>
     </DataTemplate>
   </UserControl.Resources>
 
@@ -111,41 +74,34 @@
       <Setter Property="Margin" Value="0" />
     </Style>
 
-    <Style Selector="ContentControl.frame">
-      <Setter Property="ClipToBounds" Value="False" />
-      <Setter Property="ContentTemplate" Value="{StaticResource PlateFrameTemplate}" />
-    </Style>
-    <Style Selector="ContentControl.frame.own-frame">
-      <Setter Property="ContentTemplate" Value="{StaticResource OwnFrameTemplate}" />
-    </Style>
-    <Style Selector="ContentControl.frame > Panel > Border">
-      <Setter Property="Margin" Value="19" />
-      <Setter Property="Background" Value="{StaticResource PanelBodyGradientBrush}" />
-    </Style>
-    <Style Selector="ContentControl.frame > Panel > Grid">
-      <Setter Property="Margin" Value="20" />
-    </Style>
-    <Style Selector="Border.backdrop.fills-window ContentControl.frame > Panel > Grid">
-      <Setter Property="Margin" Value="0" />
-    </Style>
-
-    <Style Selector="Border.backdrop.has-nav-gutter Panel.interface">
-      <Setter Property="Margin" Value="0,0,68,0" />
-    </Style>
-    <Style Selector="Border.backdrop.has-nav-gutter Grid.tab">
-      <Setter Property="Margin" Value="0,0,68,0" />
-    </Style>
-    <Style Selector="local|OrnamentRule.tab">
-      <Setter Property="Margin" Value="0,63,0,-20" />
-    </Style>
-    <Style Selector="Border.backdrop.has-nav-gutter local|OrnamentRule.tab">
-      <Setter Property="Margin" Value="-68,63,0,-20" />
-    </Style>
-
     <Style Selector="ContentControl.sidebar">
       <Setter Property="Width" Value="300" />
       <Setter Property="Margin" Value="0,0,24,0" />
       <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+
+    <Style Selector="Panel.frame > Border.frame-background">
+      <Setter Property="Margin" Value="19" />
+      <Setter Property="Background" Value="{StaticResource PanelBodyGradientBrush}" />
+    </Style>
+    <Style Selector="Panel.frame > Grid.frame-content">
+      <Setter Property="Margin" Value="20" />
+    </Style>
+    <Style Selector="Border.backdrop.fills-window Grid.frame-content, Panel.frame.own-frame > Grid.frame-content">
+      <Setter Property="Margin" Value="0" />
+    </Style>
+    <Style Selector="Border.backdrop.has-nav-gutter Panel.interface">
+      <Setter Property="Margin" Value="0,0,68,0" />
+    </Style>
+    <Style Selector="Border.backdrop.fills-window Panel.frame > Border.frame-background, Border.backdrop.fills-window Panel.frame > local|TextureFrameVisual.iron-frame, Panel.frame.own-frame > Border.frame-background, Panel.frame.own-frame > local|TextureFrameVisual.iron-frame">
+      <Setter Property="IsVisible" Value="False" />
+    </Style>
+
+    <Style Selector="Border.backdrop.has-nav-gutter Grid.tab-bar">
+      <Setter Property="Margin" Value="0,0,68,0" />
+    </Style>
+    <Style Selector="Border.backdrop.has-nav-gutter local|OrnamentRule.tab">
+      <Setter Property="Margin" Value="-68,63,0,-20" />
     </Style>
 
     <Style Selector="TextBlock.tab">
@@ -180,6 +136,8 @@
     </Style>
 
     <Style Selector="Button.hotkey">
+      <Setter Property="Focusable" Value="False" />
+      <Setter Property="IsTabStop" Value="False" />
       <Setter Property="Width" Value="32" />
       <Setter Property="Height" Value="28" />
       <Setter Property="Padding" Value="0" />
@@ -211,6 +169,19 @@
       <Setter Property="Margin" Value="0,2,0,0" />
       <Setter Property="BorderThickness" Value="1" />
     </Style>
+    <Style Selector="Button.hotkey.gamepad /template/ Border#Keycap">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderBrush" Value="Transparent" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="BoxShadow" Value="none" />
+    </Style>
+    <Style Selector="Button.hotkey.gamepad:pointerover /template/ Border#Keycap">
+      <Setter Property="Background" Value="Transparent" />
+    </Style>
+    <Style Selector="Button.hotkey.gamepad:pressed /template/ Border#Keycap">
+      <Setter Property="Margin" Value="0,2,0,0" />
+      <Setter Property="BorderThickness" Value="0" />
+    </Style>
   </UserControl.Styles>
 
   <Panel>
@@ -221,17 +192,122 @@
             local:Backdrop.CloseCommand="{Binding CloseCommand}">
       <Grid ColumnDefinitions="Auto,*">
         <ContentControl Grid.Column="0" Classes="sidebar" Content="{Binding Tab}" IsVisible="{Binding Tab.HasSidebar}">
-          <ContentControl.DataTemplates>
+          <ContentControl.ContentTemplate>
             <DataTemplate x:DataType="local:QuestTabViewModel">
               <local:QuestSidebarView />
             </DataTemplate>
-          </ContentControl.DataTemplates>
+          </ContentControl.ContentTemplate>
         </ContentControl>
 
-        <ContentControl Grid.Column="1"
-                        Classes="frame"
-                        Classes.own-frame="{Binding Tab.HasOwnFrame}"
-                        Content="{Binding}" />
+        <Panel Grid.Column="1" Classes="frame" Classes.own-frame="{Binding Tab.HasOwnFrame}" ClipToBounds="False">
+          <Border Classes="frame-background" />
+          <Grid Classes="frame-content" RowDefinitions="Auto,*">
+            <Panel Grid.Row="1" Classes="cached" ClipToBounds="True" IsVisible="{Binding !Tab.HasOwnFrame}">
+              <local:SpriteVisual Classes="site-image" SpriteKey="{Binding Tab.SiteImageKey}" />
+              <Border Classes="site-image-overlay" IsVisible="{Binding Tab.SiteImageKey, Converter={x:Static ObjectConverters.IsNotNull}}" />
+            </Panel>
+            <ContentControl Grid.Row="1" Content="{Binding SelectedTab}" ClipToBounds="False" />
+
+            <Grid Grid.Row="0" Classes="cached" ZIndex="1" IsVisible="{Binding !Tab.HasOwnFrame}" XYFocus.NavigationModes="Disabled">
+              <Border Height="67" Background="{StaticResource TabBarBackgroundGradientBrush}" />
+
+              <local:OrnamentRule Classes="tab" Type="Scroll"
+                                  Size="3"
+                                  Margin="0,63,0,-20"
+                                  VerticalAlignment="Top"
+                                  IsHitTestVisible="False"
+                                  Stroke="{StaticResource TabBarOrnamentBrush}"
+                                  Line="{StaticResource TabBarRuleGradientBrush}"
+                                  Pattern="{StaticResource TabBarPatternGradientBrush}">
+                <local:OrnamentRule.Effect>
+                  <DropShadowEffect OffsetX="0" OffsetY="1" BlurRadius="4" Opacity="1" Color="{x:Static local:Theme+TabBar.OrnamentShadowColor}" />
+                </local:OrnamentRule.Effect>
+              </local:OrnamentRule>
+
+              <Grid Classes="tab-bar" ColumnDefinitions="*,Auto,*" Height="67" VerticalAlignment="Top">
+                <StackPanel Grid.Column="1" Orientation="Horizontal">
+                  <Button x:Name="PreviousTabButton"
+                          Classes="hotkey"
+                          IsVisible="{Binding $self.IsEffectivelyEnabled}"
+                          Margin="0,20,24,0"
+                          Command="{Binding SelectPreviousTabCommand}"
+                          ToolTip.ShowDelay="0">
+                    <ToolTip.Tip>
+                      <StackPanel Orientation="Horizontal">
+                        <Border Classes="keycap">
+                          <TextBlock Text="{local:Text 'Q'}" />
+                        </Border>
+                      </StackPanel>
+                    </ToolTip.Tip>
+                    <Panel>
+                      <local:IconVisual x:Name="PreviousTabIcon"
+                                        Moniker="ChevronLeft"
+                                        Width="12"
+                                        Height="12"
+                                        VerticalAlignment="Center"
+                                        Foreground="{Binding $parent[Button].Foreground}" />
+                      <local:GamepadHint x:Name="PreviousTabGamepadHint"
+                                         Button="LeftShoulder"
+                                         IconSize="28"
+                                         LeadingSpacing="0"
+                                         HorizontalAlignment="Center" />
+                    </Panel>
+                  </Button>
+                  <ItemsControl x:Name="TabStrip"
+                                ClipToBounds="False"
+                                ItemsSource="{Binding Tabs}"
+                                ItemTemplate="{StaticResource ManagementTabTemplate}">
+                    <ItemsControl.ItemsPanel>
+                      <ItemsPanelTemplate>
+                        <StackPanel Orientation="Horizontal" />
+                      </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                  </ItemsControl>
+                  <Button x:Name="NextTabButton"
+                          Classes="hotkey"
+                          IsVisible="{Binding $self.IsEffectivelyEnabled}"
+                          Margin="24,20,0,0"
+                          Command="{Binding SelectNextTabCommand}"
+                          ToolTip.ShowDelay="0">
+                    <ToolTip.Tip>
+                      <StackPanel Orientation="Horizontal">
+                        <Border Classes="keycap">
+                          <TextBlock Text="{local:Text 'E'}" />
+                        </Border>
+                      </StackPanel>
+                    </ToolTip.Tip>
+                    <Panel>
+                      <local:IconVisual x:Name="NextTabIcon"
+                                        Moniker="ChevronRight"
+                                        Width="12"
+                                        Height="12"
+                                        VerticalAlignment="Center"
+                                        Foreground="{Binding $parent[Button].Foreground}" />
+                      <local:GamepadHint x:Name="NextTabGamepadHint"
+                                         Button="RightShoulder"
+                                         IconSize="28"
+                                         LeadingSpacing="0"
+                                         HorizontalAlignment="Center" />
+                    </Panel>
+                  </Button>
+                </StackPanel>
+
+                <Grid Grid.Column="2" ColumnDefinitions="*,Auto" Margin="16,0,24,0">
+                  <ContentControl Grid.Column="0"
+                                  Content="{Binding PlayerResources}"
+                                  Classes="body player-resources"
+                                  IsVisible="{Binding Tab.FillsWindow}"
+                                  Margin="0,0,16,4"
+                                  HorizontalAlignment="Right"
+                                  VerticalAlignment="Center"
+                                  Foreground="{StaticResource PrimaryTextBrush}" />
+                  <Button Grid.Column="1" Classes="close" Margin="0,0,0,4" VerticalAlignment="Center" Command="{Binding CloseCommand}" />
+                </Grid>
+              </Grid>
+            </Grid>
+          </Grid>
+          <local:TextureFrameVisual Classes="iron-frame" />
+        </Panel>
       </Grid>
     </Border>
 
@@ -241,7 +317,8 @@
                                 PlayerResources="{Binding #Screen.((local:ManagementScreenViewModel)DataContext).PlayerResources}" />
     </Panel>
 
-    <local:WorldNavView DataContext="{Binding Game.RootScreen}" />
+    <local:WorldNavView x:Name="Navigation" DataContext="{Binding Game.RootScreen}"
+                        IsVisible="{Binding !$self.(local:GamepadScope.IsGamepadInput)}" />
   </Panel>
 
 </UserControl>

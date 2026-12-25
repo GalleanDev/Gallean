@@ -11,7 +11,8 @@ internal sealed record InventoryItemViewModel : IGroupDragSource, IDropTarget, I
         string name,
         string description,
         ItemDetailsViewModel details,
-        InventoryViewModel inventory)
+        InventoryViewModel inventory,
+        bool isSelected = false)
     {
         Inventory = inventory;
 
@@ -23,6 +24,7 @@ internal sealed record InventoryItemViewModel : IGroupDragSource, IDropTarget, I
         Name = name;
         Description = description;
         Details = details;
+        IsSelected = isSelected;
     }
 
     public InventoryViewModel Inventory { get; }
@@ -38,6 +40,7 @@ internal sealed record InventoryItemViewModel : IGroupDragSource, IDropTarget, I
     public string Name { get; }
     public string Description { get; }
     public ItemDetailsViewModel Details { get; }
+    public bool IsSelected { get; }
 
     public DragPreview? DragPreview
     {
@@ -87,7 +90,8 @@ internal sealed record InventoryItemViewModel : IGroupDragSource, IDropTarget, I
                SpriteKey == other.SpriteKey &&
                Name == other.Name &&
                Description == other.Description &&
-               Details == other.Details;
+               Details == other.Details &&
+               IsSelected == other.IsSelected;
     }
 
     public override int GetHashCode()
@@ -103,6 +107,7 @@ internal sealed record InventoryItemViewModel : IGroupDragSource, IDropTarget, I
         hash.Add(Name);
         hash.Add(Description);
         hash.Add(Details);
+        hash.Add(IsSelected);
 
         return hash.ToHashCode();
     }

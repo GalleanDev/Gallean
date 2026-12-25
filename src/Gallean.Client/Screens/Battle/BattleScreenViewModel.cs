@@ -1,6 +1,7 @@
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Diagnostics;
+using Avalonia.Input;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Gallean.Common;
@@ -33,8 +34,10 @@ internal sealed partial class BattleScreenViewModel : AbstractGameScreenViewMode
     private bool isActing;
     private bool canWait;
     private bool canRetreat;
+    private bool isGamepadConnected;
     private BattleRenderState? renderState;
     private BattleGridTile? hoveredTile;
+    private BattleGridTile? gamepadSelectedTile;
     private BattleGridTile? selectedTile;
     private IReadOnlyDictionary<BattleGridTile, TileAction> attackActions =
         new Dictionary<BattleGridTile, TileAction>();
@@ -119,6 +122,9 @@ internal sealed partial class BattleScreenViewModel : AbstractGameScreenViewMode
     public partial bool IsBattleOver { get; private set; }
 
     [ObservableProperty]
+    public partial string StatusText { get; private set; } = string.Empty;
+
+    [ObservableProperty]
     public partial string OutcomeTitle { get; private set; } = string.Empty;
 
     [ObservableProperty]
@@ -167,6 +173,8 @@ internal sealed partial class BattleScreenViewModel : AbstractGameScreenViewMode
         }
         private set => SetProperty(ref renderState, value);
     }
+
+    public BattleGridTile? SelectedTargetTile => selectedTile;
 
     private BattleState State => battle.State;
 
@@ -290,9 +298,137 @@ internal sealed partial class BattleScreenViewModel : AbstractGameScreenViewMode
     private void SetActiveItemSlot(LeaderEquipmentSlot? itemSlot)
     {
         activeItemSlot = itemSlot;
+        gamepadSelectedTile = null;
         tileActions = ComputeTileActions();
         selectedTile = ResolveSelectedTile();
         RefreshView();
+    }
+
+    public void SetGamepadConnected(bool connected)
+    {
+        if (isGamepadConnected == connected)
+        {
+            return;
+        }
+
+        isGamepadConnected = connected;
+
+        if (!connected)
+        {
+            gamepadSelectedTile = null;
+        }
+
+        BattleGridTile? target = ResolveSelectedTile();
+
+        if (target != selectedTile)
+        {
+            selectedTile = target;
+            RefreshView();
+        }
+    }
+
+    public void MoveGamepadTarget(Key direction)
+    {
+        if (!CanTakeTurn())
+        {
+            return;
+        }
+
+        List<BattleGridTile> candidates = GetOrderedGamepadTargets();
+
+        if (candidates.Count == 0)
+        {
+            return;
+        }
+
+        BattleGridTile? current = selectedTile is { } active && candidates.Contains(active)
+            ? active
+            : null;
+
+        if (current is null && selectedTile is { } selected && FindUnit(selected) is { } selectedUnit)
+        {
+            current = candidates.FirstOrDefault(tile => FindUnit(tile)?.Id == selectedUnit.Id);
+        }
+
+        BattleGridTile next;
+
+        if (current is null)
+        {
+            next = candidates[0];
+        }
+        else
+        {
+            (int dx, int dy) = direction switch
+            {
+                Key.Left => (-1, 0),
+                Key.Right => (1, 0),
+                Key.Up => (0, -1),
+                Key.Down => (0, 1),
+                _ => (0, 0)
+            };
+
+            if (dx == 0 && dy == 0)
+            {
+                return;
+            }
+
+            (int curCol, int curRow) = GetVisualCoordinates(current);
+            BattleGridTile? best = null;
+            int bestScore = int.MaxValue;
+
+            foreach (BattleGridTile candidate in candidates)
+            {
+                if (candidate == current)
+                {
+                    continue;
+                }
+
+                (int col, int row) = GetVisualCoordinates(candidate);
+                int deltaX = col - curCol;
+                int deltaY = row - curRow;
+                int primary = deltaX * dx + deltaY * dy;
+
+                if (primary <= 0)
+                {
+                    continue;
+                }
+
+                int secondary = Math.Abs(deltaX * dy + deltaY * dx);
+                int score = secondary * 10 + primary;
+
+                if (score < bestScore)
+                {
+                    bestScore = score;
+                    best = candidate;
+                }
+            }
+
+            next = best ?? current;
+        }
+
+        hoveredTile = null;
+        gamepadSelectedTile = next;
+
+        if (selectedTile != next)
+        {
+            selectedTile = next;
+            RefreshView();
+        }
+    }
+
+    public async Task InvokeGamepadTargetAsync()
+    {
+        if (!CanTakeTurn())
+        {
+            return;
+        }
+
+        BattleGridTile? tile = selectedTile ?? ResolveSelectedTile();
+
+        if (tile is not null && tileActions.ContainsKey(tile))
+        {
+            await ClickAsync(tile);
+        }
     }
 
     public void Hover(BattleGridTile? tile)
@@ -382,6 +518,7 @@ internal sealed partial class BattleScreenViewModel : AbstractGameScreenViewMode
         if (TransitionState.Type == BattleTransitionType.In)
         {
             TransitionState = null;
+            selectedTile = ResolveSelectedTile();
             RefreshView();
 
             PreloadAssetsAsync(assetPlan.Remaining).FileAndForget();
@@ -397,6 +534,7 @@ internal sealed partial class BattleScreenViewModel : AbstractGameScreenViewMode
     public async Task CompleteSideSwitchAsync()
     {
         SideSwitchState = null;
+        selectedTile = ResolveSelectedTile();
         RefreshView();
 
         await PlayAiTurnAsync();
@@ -476,6 +614,19 @@ internal sealed partial class BattleScreenViewModel : AbstractGameScreenViewMode
                 item.SelectCommand.Execute(null);
             }
         }
+    }
+
+    internal BattleItem? FindCurrentBattleItem(LeaderEquipmentSlot slot)
+    {
+        foreach (BattleItem item in State.Items)
+        {
+            if (item.Side == State.CurrentUnit.Side && item.Slot == slot)
+            {
+                return item;
+            }
+        }
+
+        return null;
     }
 
     [RelayCommand(CanExecute = nameof(CanToggleAutoBattle), AllowConcurrentExecutions = true)]
@@ -867,6 +1018,7 @@ internal sealed partial class BattleScreenViewModel : AbstractGameScreenViewMode
     private void ResetTarget()
     {
         selectedTile = null;
+        gamepadSelectedTile = null;
         activeItemSlot = null;
     }
 
@@ -1096,10 +1248,69 @@ internal sealed partial class BattleScreenViewModel : AbstractGameScreenViewMode
         {
             return hoveredTile;
         }
-        else
+
+        if (!isGamepadConnected || IsBusy || IsFinished || IsAiTurn)
         {
             return null;
         }
+
+        if (gamepadSelectedTile is not null && tileActions.ContainsKey(gamepadSelectedTile))
+        {
+            return gamepadSelectedTile;
+        }
+
+        List<BattleGridTile> targets = GetOrderedGamepadTargets();
+        gamepadSelectedTile = targets.Count > 0 ? targets[0] : null;
+        return gamepadSelectedTile;
+    }
+
+    private List<BattleGridTile> GetOrderedGamepadTargets()
+    {
+        Dictionary<BattleUnitId, BattleGridTile> unitTiles = [];
+        List<BattleGridTile> emptyTiles = [];
+
+        foreach (BattleGridTile tile in tileActions.Keys)
+        {
+            if (FindUnit(tile) is { } unit)
+            {
+                if (!unitTiles.TryGetValue(unit.Id, out BattleGridTile? existing) ||
+                    (existing.Position.IsBackLine && !tile.Position.IsBackLine))
+                {
+                    unitTiles[unit.Id] = tile;
+                }
+            }
+            else
+            {
+                emptyTiles.Add(tile);
+            }
+        }
+
+        List<BattleGridTile> result = [.. unitTiles.Values, .. emptyTiles];
+        result.Sort((a, b) =>
+        {
+            int lineCompare = (a.Position.IsBackLine ? 1 : 0).CompareTo(b.Position.IsBackLine ? 1 : 0);
+            if (lineCompare != 0)
+            {
+                return lineCompare;
+            }
+
+            (int colA, int rowA) = GetVisualCoordinates(a);
+            (int colB, int rowB) = GetVisualCoordinates(b);
+            int rowCompare = rowA.CompareTo(rowB);
+            return rowCompare != 0 ? rowCompare : colA.CompareTo(colB);
+        });
+
+        return result;
+    }
+
+    private (int Column, int Row) GetVisualCoordinates(BattleGridTile tile)
+    {
+        int row = GridPosition.FlankCount - 1 - tile.Position.Flank;
+        int column = tile.Side == LeftSide
+            ? (tile.Position.IsBackLine ? 0 : 1)
+            : (tile.Position.IsBackLine ? 3 : 2);
+
+        return (column, row);
     }
 
     private BattleActionTarget? ResolveSelectedTarget()
@@ -1117,6 +1328,7 @@ internal sealed partial class BattleScreenViewModel : AbstractGameScreenViewMode
     private void UpdateState()
     {
         activeItemSlot = null;
+        gamepadSelectedTile = null;
         attackActions = ComputeAttackActions();
         itemActions = ComputeItemActions();
         tileActions = ComputeTileActions();
@@ -1334,6 +1546,7 @@ internal sealed partial class BattleScreenViewModel : AbstractGameScreenViewMode
         TargetUnit = null;
         IsBattleOver = true;
         IsPlayerTurn = false;
+        StatusText = string.Empty;
         (OutcomeTitle, OutcomeText, OutcomeIcon) = GetOutcome();
     }
 
@@ -1343,6 +1556,7 @@ internal sealed partial class BattleScreenViewModel : AbstractGameScreenViewMode
         TargetUnit = BuildTargetUnit();
         IsBattleOver = false;
         IsPlayerTurn = !IsAiTurn;
+        StatusText = Tr("Round {0}", State.RoundNumber);
     }
 
     private BattleUnitCardViewModel? BuildTargetUnit()

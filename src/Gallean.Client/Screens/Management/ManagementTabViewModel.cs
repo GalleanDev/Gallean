@@ -1,6 +1,8 @@
+using CommunityToolkit.Mvvm.ComponentModel;
+
 namespace Gallean.Client;
 
-internal abstract class ManagementTabViewModel(GameModel gameModel, GameViewModel gameViewModel)
+internal abstract partial class ManagementTabViewModel(GameModel gameModel, GameViewModel gameViewModel)
     : AbstractGameScreenViewModel(gameModel, gameViewModel)
 {
     public abstract string TabHeader { get; }
@@ -15,5 +17,20 @@ internal abstract class ManagementTabViewModel(GameModel gameModel, GameViewMode
     public virtual bool TryCancel()
     {
         return false;
+    }
+
+    [ObservableProperty]
+    public partial bool IsSelected { get; set; }
+
+    [ObservableProperty]
+    public partial bool IsHighlighted { get; set; }
+
+    protected virtual void OnSelectionChanged(bool isSelected)
+    {
+    }
+
+    partial void OnIsSelectedChanged(bool value)
+    {
+        OnSelectionChanged(value);
     }
 }

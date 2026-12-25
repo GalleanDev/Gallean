@@ -37,7 +37,13 @@ internal sealed record WorldStackActionsViewModel(IReadOnlyList<WorldStackAction
 
         if (exchangeStacks.Count > 0)
         {
-            items.Add(new WorldStackActionItemViewModel(Tr("Exchange"), IconMoniker.Exchange, Tr("X"), IsAvailable: true, IsHighlighted: true, new WorldStackAction.Exchange(stack.Id)));
+            items.Add(new WorldStackActionItemViewModel(
+                Tr("Exchange"),
+                IconMoniker.Exchange,
+                Tr("X"),
+                IsAvailable: true,
+                IsHighlighted: true,
+                new WorldStackAction.Exchange(stack.Id)));
         }
 
         if (stack.PendingLeaderUpgrades > 0)

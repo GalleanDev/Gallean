@@ -69,6 +69,7 @@ internal sealed partial class WorldScreenViewModel :
         RegisterSnapshotGatedCommands(
             SelectStackItemCommand,
             EndTurnCommand,
+            RequestEndTurnCommand,
             ActivateStackActionCommand,
             InspectStackCommand,
             ContinuePathCommand,
@@ -121,6 +122,8 @@ internal sealed partial class WorldScreenViewModel :
 
     [ObservableProperty]
     public partial IReadOnlyList<WorldQuickcastSlotViewModel> QuickcastSlots { get; private set; } = [];
+
+    internal int QuickcastSlotCount { get; private set; }
 
     [ObservableProperty]
     [NotifyCanExecuteChangedFor(nameof(FastForwardCommand))]
@@ -709,7 +712,7 @@ internal sealed partial class WorldScreenViewModel :
     [RelayCommand(CanExecute = nameof(CanSelectPreviousStack))]
     private void SelectPreviousStack()
     {
-        WorldStackItemViewModel? previous = FindNextAvailableStackItem([.. StackItems.Reverse()], cursor.StackId);
+        WorldStackItemViewModel? previous = FindNextAvailableStackItem([.. StackItems.Reverse()], cursor.StackId, Game.Settings.CycleAllStacks);
 
         if (previous is not null)
         {
@@ -724,13 +727,13 @@ internal sealed partial class WorldScreenViewModel :
             return false;
         }
 
-        return FindNextAvailableStackItem([.. StackItems.Reverse()], cursor.StackId) is not null;
+        return FindNextAvailableStackItem([.. StackItems.Reverse()], cursor.StackId, Game.Settings.CycleAllStacks) is not null;
     }
 
     [RelayCommand(CanExecute = nameof(CanSelectNextStack))]
     private void SelectNextStack()
     {
-        WorldStackItemViewModel? next = FindNextAvailableStackItem(StackItems, cursor.StackId);
+        WorldStackItemViewModel? next = FindNextAvailableStackItem(StackItems, cursor.StackId, Game.Settings.CycleAllStacks);
 
         if (next is not null)
         {
@@ -745,7 +748,7 @@ internal sealed partial class WorldScreenViewModel :
             return false;
         }
 
-        return FindNextAvailableStackItem(StackItems, cursor.StackId) is not null;
+        return FindNextAvailableStackItem(StackItems, cursor.StackId, Game.Settings.CycleAllStacks) is not null;
     }
 
     private static int FindStackItemIndex(IReadOnlyList<WorldStackItemViewModel> items, WorldStackId? stackId)
@@ -846,7 +849,7 @@ internal sealed partial class WorldScreenViewModel :
         return stack is not null && stack.MovementPoints > 0 && cursor.Path is not null;
     }
 
-    private static WorldStackItemViewModel? FindNextAvailableStackItem(IReadOnlyList<WorldStackItemViewModel> items, WorldStackId? stackId)
+    private static WorldStackItemViewModel? FindNextAvailableStackItem(IReadOnlyList<WorldStackItemViewModel> items, WorldStackId? stackId, bool includeUnavailable = false)
     {
         int index = FindStackItemIndex(items, stackId);
 
@@ -854,7 +857,7 @@ internal sealed partial class WorldScreenViewModel :
         {
             WorldStackItemViewModel item = items[(index + offset).Mod(items.Count)];
 
-            if (item.StackId != stackId && item is { MovementPoints: > 0, IsFinished: false })
+            if (item.StackId != stackId && (includeUnavailable || item is { MovementPoints: > 0, IsFinished: false }))
             {
                 return item;
             }
@@ -1107,6 +1110,30 @@ internal sealed partial class WorldScreenViewModel :
     }
 
     [RelayCommand(CanExecute = nameof(CanDispatchCommand))]
+    private Task RequestEndTurnAsync()
+    {
+        if (Game.Settings.ConfirmEndTurn)
+        {
+            Game.OpenScreen(new ConfirmPromptViewModel(
+                TrSpans("End turn"),
+                TrSpans("Do you want to end the current turn?"),
+                Tr("End turn"),
+                ConfirmPromptType.Primary,
+                async () =>
+                {
+                    if (EndTurnCommand.CanExecute(null))
+                    {
+                        await EndTurnCommand.ExecuteAsync(null);
+                    }
+                }));
+
+            return Task.CompletedTask;
+        }
+
+        return EndTurnAsync();
+    }
+
+    [RelayCommand(CanExecute = nameof(CanDispatchCommand))]
     private async Task EndTurnAsync()
     {
         SelectActionInternal(null);
@@ -1124,6 +1151,8 @@ internal sealed partial class WorldScreenViewModel :
     {
         if (e.PropertyName is nameof(GameViewModel.Settings))
         {
+            SelectPreviousStackCommand.NotifyCanExecuteChanged();
+            SelectNextStackCommand.NotifyCanExecuteChanged();
             UpdateReachablePositions();
             RefreshRenderRequest();
         }
@@ -1850,6 +1879,7 @@ internal sealed partial class WorldScreenViewModel :
     {
         WorldResourceSet resources = WorldState.Players[ViewPlayerId].Resources;
         WorldGetQuickcastInfoCommand.Result info = ResolveQuickcastInfo();
+        QuickcastSlotCount = info.Slots.Length;
         List<WorldQuickcastSlotViewModel> slots = [];
 
         for (int slot = 0; slot < info.Slots.Length; slot++)

@@ -69,9 +69,10 @@ internal sealed class InventoryTransferViewModel(
         WorldInventory inventory,
         WorldInventory otherInventory,
         WorldResourceSet resources,
-        InventoryTransferDirection? highlight)
+        InventoryTransferDirection? highlight,
+        WorldItemId? selectedItemId = null)
     {
-        Inventory.Update(inventory, resources, highlight == InventoryTransferDirection.FromOther);
+        Inventory.Update(inventory, resources, highlight == InventoryTransferDirection.FromOther, selectedItemId);
         OtherInventory.Update(otherInventory, resources, highlight == InventoryTransferDirection.ToOther);
     }
 }

@@ -12,6 +12,8 @@ internal abstract partial class AbstractScreenViewModel : ObservableObject, IDis
     [ObservableProperty]
     public partial AssetAnimationKey.CursorType CursorType { get; protected set; } = AssetAnimationKey.CursorType.Default;
 
+    public virtual bool HideCursorInGamepadMode => false;
+
     public virtual ScreenMusic Music => ScreenMusic.Keep;
     public virtual AssetSoundKey? OpenSound => null;
     public virtual AssetSoundKey? CloseSound => null;

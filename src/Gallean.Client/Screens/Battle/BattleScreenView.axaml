@@ -229,6 +229,7 @@
                                             VerticalAlignment="Bottom"
                                             IsVisible="{Binding LeftUnit, Converter={x:Static ObjectConverters.IsNotNull}}">
         <Panel Classes="iron-panel mirrored"
+               Classes.portrait-only="{Binding $self.(local:GamepadScope.IsGamepadInput)}"
                Classes.undead="{Binding LeftUnit.Race, Converter={x:Static local:EnumEqualsConverter.Instance}, ConverterParameter={x:Static contracts:WorldRace.Undead}}"
                Classes.heretic="{Binding LeftUnit.Race, Converter={x:Static local:EnumEqualsConverter.Instance}, ConverterParameter={x:Static contracts:WorldRace.Heretic}}"
                Classes.dwarf="{Binding LeftUnit.Race, Converter={x:Static local:EnumEqualsConverter.Instance}, ConverterParameter={x:Static contracts:WorldRace.Dwarf}}"
@@ -266,8 +267,14 @@
           <ContentControl Classes="focus-group cached"
                           Content="{Binding}"
                           ContentTemplate="{StaticResource ActionButtonsTemplate}"
-                          ClipToBounds="False"
-                          IsVisible="{Binding IsPlayerTurn}" />
+                          ClipToBounds="False">
+            <ContentControl.IsVisible>
+              <MultiBinding Converter="{x:Static BoolConverters.And}">
+                <Binding Path="IsPlayerTurn" />
+                <Binding Path="!$self.(local:GamepadScope.IsGamepadInput)" />
+              </MultiBinding>
+            </ContentControl.IsVisible>
+          </ContentControl>
           <Canvas Classes="cached">
             <local:OutlinedTextBlock Classes="battle-unit-name" Canvas.Left="31.56" Canvas.Top="46.78" Text="{Binding LeftUnit.Name}" />
             <Ellipse Classes="battle-unit-face-target"
@@ -293,8 +300,14 @@
                             Canvas.Top="84.03"
                             Content="{Binding}"
                             ContentTemplate="{StaticResource ItemButtonsTemplate}"
-                            ClipToBounds="False"
-                            IsVisible="{Binding IsPlayerTurn}" />
+                            ClipToBounds="False">
+              <ContentControl.IsVisible>
+                <MultiBinding Converter="{x:Static BoolConverters.And}">
+                  <Binding Path="IsPlayerTurn" />
+                  <Binding Path="!$self.(local:GamepadScope.IsGamepadInput)" />
+                </MultiBinding>
+              </ContentControl.IsVisible>
+            </ContentControl>
           </Canvas>
         </Panel>
       </local:BattleUnitPanelRevealDecorator>
@@ -303,6 +316,7 @@
                                             VerticalAlignment="Bottom"
                                             IsVisible="{Binding RightUnit, Converter={x:Static ObjectConverters.IsNotNull}}">
         <Panel Classes="iron-panel"
+               Classes.portrait-only="{Binding $self.(local:GamepadScope.IsGamepadInput)}"
                local:PortraitScope.IsFacingLeft="True"
                Classes.undead="{Binding RightUnit.Race, Converter={x:Static local:EnumEqualsConverter.Instance}, ConverterParameter={x:Static contracts:WorldRace.Undead}}"
                Classes.heretic="{Binding RightUnit.Race, Converter={x:Static local:EnumEqualsConverter.Instance}, ConverterParameter={x:Static contracts:WorldRace.Heretic}}"
@@ -341,8 +355,14 @@
           <ContentControl Classes="focus-group cached"
                           Content="{Binding}"
                           ContentTemplate="{StaticResource ActionButtonsTemplate}"
-                          ClipToBounds="False"
-                          IsVisible="{Binding IsPlayerTurn}" />
+                          ClipToBounds="False">
+            <ContentControl.IsVisible>
+              <MultiBinding Converter="{x:Static BoolConverters.And}">
+                <Binding Path="IsPlayerTurn" />
+                <Binding Path="!$self.(local:GamepadScope.IsGamepadInput)" />
+              </MultiBinding>
+            </ContentControl.IsVisible>
+          </ContentControl>
           <Canvas Classes="cached">
             <local:OutlinedTextBlock Classes="battle-unit-name" Canvas.Right="31.56" Canvas.Top="46.78" Text="{Binding RightUnit.Name}" />
             <Ellipse Classes="battle-unit-face-target"
@@ -368,8 +388,14 @@
                             Canvas.Top="84.03"
                             Content="{Binding}"
                             ContentTemplate="{StaticResource ItemButtonsTemplate}"
-                            ClipToBounds="False"
-                            IsVisible="{Binding IsPlayerTurn}" />
+                            ClipToBounds="False">
+              <ContentControl.IsVisible>
+                <MultiBinding Converter="{x:Static BoolConverters.And}">
+                  <Binding Path="IsPlayerTurn" />
+                  <Binding Path="!$self.(local:GamepadScope.IsGamepadInput)" />
+                </MultiBinding>
+              </ContentControl.IsVisible>
+            </ContentControl>
           </Canvas>
         </Panel>
       </local:BattleUnitPanelRevealDecorator>
@@ -450,7 +476,13 @@
         </Viewbox>
       </Grid>
 
-      <Panel Classes="iron-socket-row cached" Margin="0,-2.5,0,0" HorizontalAlignment="Right" VerticalAlignment="Top" IsVisible="{Binding !IsBattleOver}">
+      <Panel Classes="iron-socket-row cached" Margin="0,-2.5,0,0" HorizontalAlignment="Right" VerticalAlignment="Top">
+        <Panel.IsVisible>
+          <MultiBinding Converter="{x:Static BoolConverters.And}">
+            <Binding Path="!IsBattleOver" />
+            <Binding Path="!$self.(local:GamepadScope.IsGamepadInput)" />
+          </MultiBinding>
+        </Panel.IsVisible>
         <LayoutTransformControl RenderOptions.BitmapInterpolationMode="HighQuality">
           <DockPanel>
             <Image DockPanel.Dock="Top" Source="avares://Gallean.Client/Theme/Assets/IronSocketColumnTop.webp" />
@@ -486,7 +518,10 @@
                   </StackPanel>
                 </ToolTip>
               </ToolTip.Tip>
-              <local:IconVisual Moniker="FastForward" />
+              <Panel>
+                <local:IconVisual Moniker="FastForward" />
+                <local:GamepadHint Button="Y" IconSize="18" LeadingSpacing="0" IsVisible="{Binding $self.(local:GamepadScope.IsGamepadInput)}" />
+              </Panel>
             </Button>
           </local:HotkeyHint>
           <Button Classes="iron-socket" Background="{StaticResource IronSocketGreenBackgroundBrush}" Command="{Binding OpenLogCommand}">
@@ -569,6 +604,9 @@
         </StackPanel>
       </StackPanel>
 
+      <local:RadialMenu x:Name="RadialMenu" IsVisible="False" ZIndex="2"
+                        HorizontalAlignment="Center" VerticalAlignment="Center" />
+
       <Panel Classes="cached"
              HorizontalAlignment="Center"
              VerticalAlignment="Bottom"
@@ -590,10 +628,17 @@
                                        IsVisible="{Binding OutcomeText.Text, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
             </StackPanel>
             <Button Classes="pill success"
-                    Content="{local:Text 'Continue'}"
                     Width="260"
                     HorizontalAlignment="Center"
-                    Command="{Binding ExitBattleCommand}" />
+                    Command="{Binding ExitBattleCommand}">
+              <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Center">
+                <TextBlock Text="{local:Text 'Continue'}" VerticalAlignment="Center" />
+                <local:GamepadHint Button="A"
+                                   IconSize="18"
+                                   LeadingSpacing="0"
+                                   IsVisible="{Binding $self.(local:GamepadScope.IsGamepadInput)}" />
+              </StackPanel>
+            </Button>
           </StackPanel>
         </local:ModalPanel>
       </Panel>

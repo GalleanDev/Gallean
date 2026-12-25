@@ -14,6 +14,9 @@ internal sealed partial class WorldStackItemViewModel(WorldStackId stackId) : Ob
     public partial AssetSpriteKey.UnitEventPortrait? PortraitKey { get; private set; }
 
     [ObservableProperty]
+    public partial AssetSpriteKey.UnitPortrait? AvatarKey { get; private set; }
+
+    [ObservableProperty]
     public partial string LeaderName { get; private set; } = string.Empty;
 
     [ObservableProperty]
@@ -52,6 +55,7 @@ internal sealed partial class WorldStackItemViewModel(WorldStackId stackId) : Ob
 
         Position = stack.Position;
         PortraitKey = new AssetSpriteKey.UnitEventPortrait(ScenarioEventPortraitId.Unit(leader.DefinitionId)) { ModId = definitions.ModId };
+        AvatarKey = new AssetSpriteKey.UnitPortrait(leader.DefinitionId) { ModId = definitions.ModId };
         LeaderName = UnitNameResolver.Resolve(leader, definitions, texts);
         Level = leader.Level;
         MovementPoints = stack.MovementPoints;

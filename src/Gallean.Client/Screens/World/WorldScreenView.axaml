@@ -140,7 +140,7 @@
       <Setter Property="TextWrapping" Value="Wrap" />
     </Style>
 
-    <Style Selector="Panel.hud.inactive StackPanel#TopCenter, Panel.hud.inactive Canvas#MinimapFrame, Panel.hud.inactive Panel#Nav, Panel.hud.inactive Panel#EndTurn, Panel.hud.inactive Panel.world-resources">
+    <Style Selector="Panel.hud.inactive StackPanel#TopCenter, Panel.hud.inactive Canvas#MinimapFrame, Panel.hud.inactive local|WorldNavView, Panel.hud.inactive Panel#EndTurn, Panel.hud.inactive Panel.world-resources">
       <Setter Property="IsHitTestVisible" Value="False" />
     </Style>
 
@@ -251,7 +251,13 @@
                       <local:OutlinedTextBlock Classes="object-name compact name" Text="{Binding LeaderName}" />
                     </Panel>
                   </Button>
-                  <local:AnchorPanel Classes="world-stack-card-actions-anchor" IsVisible="{Binding IsSelected}">
+                  <local:AnchorPanel Classes="world-stack-card-actions-anchor">
+                    <local:AnchorPanel.IsVisible>
+                      <MultiBinding Converter="{x:Static BoolConverters.And}">
+                        <Binding Path="IsSelected" />
+                        <Binding Path="!$self.(local:GamepadScope.IsGamepadInput)" />
+                      </MultiBinding>
+                    </local:AnchorPanel.IsVisible>
                     <StackPanel Classes="world-stack-card-actions">
                       <ItemsControl Classes="world-stack-card-stack-actions"
                                     ItemsSource="{Binding #Screen.((local:WorldScreenViewModel)DataContext).StackActions.Items}">
@@ -345,9 +351,10 @@
         </ScrollViewer>
       </Grid>
 
-      <local:WorldNavView />
+      <local:WorldNavView x:Name="Navigation" IsVisible="{Binding !$self.(local:GamepadScope.IsGamepadInput)}" />
 
       <Panel x:Name="EndTurn"
+             IsVisible="{Binding !$self.(local:GamepadScope.IsGamepadInput)}"
              Classes="iron-panel world-end-turn"
              Classes.undead="{Binding ViewPlayerRace, Converter={x:Static local:EnumEqualsConverter.Instance}, ConverterParameter={x:Static contracts:WorldRace.Undead}}"
              Classes.heretic="{Binding ViewPlayerRace, Converter={x:Static local:EnumEqualsConverter.Instance}, ConverterParameter={x:Static contracts:WorldRace.Heretic}}"
@@ -380,7 +387,8 @@
           <Border Classes="world-empty-slot" />
           <Border Classes="world-empty-slot" />
         </StackPanel>
-        <ItemsControl Classes="focus-group cached"
+        <ItemsControl x:Name="QuickcastBar"
+                      Classes="focus-group cached"
                       ItemsSource="{Binding QuickcastSlots}"
                       ItemContainerTheme="{StaticResource QuickcastSlotContainerTheme}"
                       ItemTemplate="{StaticResource QuickcastSlotTemplate}"
@@ -459,6 +467,16 @@
             <StackPanel Classes="world-caption" IsVisible="{Binding IsFastForward}">
               <local:IconVisual Moniker="FastForward" />
               <local:OutlinedTextBlock Classes="world-caption" Text="{local:Text 'Fast forward'}" />
+            </StackPanel>
+          </local:AnchorPanel>
+          <local:AnchorPanel Classes="world-caption-anchor delayed"
+                             Canvas.Right="31.55"
+                             Canvas.Top="-10"
+                             Classes.shown="{Binding IsViewPlayerTurn}"
+                             IsVisible="{Binding IsViewPlayerTurn}">
+            <StackPanel Classes="world-caption">
+              <local:OutlinedTextBlock Classes="world-caption" Text="{local:Text 'End turn'}" />
+              <local:GamepadHint Button="Select" IconSize="18" LeadingSpacing="0" />
             </StackPanel>
           </local:AnchorPanel>
         </Canvas>
@@ -624,6 +642,10 @@
            IsHitTestVisible="False">
       <ContentControl Classes="cached details-host" Content="{Binding PositionInfoDetails}" ClipToBounds="False" />
     </Popup>
+    <Grid IsVisible="{Binding IsActive}" IsHitTestVisible="False">
+      <local:RadialMenu x:Name="RadialMenu" IsVisible="False"
+                             HorizontalAlignment="Center" VerticalAlignment="Center" />
+    </Grid>
   </Grid>
 
 </UserControl>

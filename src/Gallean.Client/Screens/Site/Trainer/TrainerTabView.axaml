@@ -99,7 +99,17 @@
                                            Status="{Binding Status}"
                                            Command="{Binding ActCommand}"
                                            MinWidth="140"
-                                           VerticalAlignment="Center" />
+                                           VerticalAlignment="Center">
+                          <local:PriceButton.Content>
+                            <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                              <local:GamepadHint Button="A"
+                                                 IconSize="18"
+                                                 LeadingSpacing="0"
+                                                 IsVisible="{Binding $self.(local:GamepadScope.IsGamepadInput)}" />
+                              <TextBlock Text="{Binding ActionText}" VerticalAlignment="Center" />
+                            </StackPanel>
+                          </local:PriceButton.Content>
+                        </local:PriceButton>
                       </Grid>
                     </DataTemplate>
                   </ContentControl.ContentTemplate>
