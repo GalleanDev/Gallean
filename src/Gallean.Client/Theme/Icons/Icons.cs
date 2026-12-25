@@ -19,7 +19,9 @@ internal static partial class Icons
                 AssetIconFillRule.EvenOdd => "F0"
             };
 
-            layers.Add(new IconLayer(Geometry.Parse($"{fillRule} {path.Data}"), MakeSolidBrush(path.Color)));
+            IImmutableBrush? brush = path.Color is not null ? MakeSolidBrush(path.Color) : null;
+
+            layers.Add(new IconLayer(Geometry.Parse($"{fillRule} {path.Data}"), brush));
         }
 
         return new IconGeometry(layers, icon.ViewBox, GetCenter(icon.ViewBox));

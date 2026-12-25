@@ -6057,7 +6057,7 @@ public sealed class StackTabViewModelTests
 
         WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Human, map);
 
-        UnitAttackSourceDefinition source = new(new UnitAttackSource(8), new GlobalTextId("magic"));
+        UnitAttackSourceDefinition source = new(new UnitAttackSource(8), new GlobalTextId("magic"), null, null);
         UnitAttackReach reach = new(
             true,
             UnitAttackRange.Adjacent,

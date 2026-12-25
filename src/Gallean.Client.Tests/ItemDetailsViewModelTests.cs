@@ -272,7 +272,7 @@ public sealed class ItemDetailsViewModelTests
             AnimationUnitId: null);
 
         IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()
-            .AddAttackSource(new UnitAttackSourceDefinition(magic, new GlobalTextId("Magic")))
+            .AddAttackSource(new UnitAttackSourceDefinition(magic, new GlobalTextId("Magic"), null, null))
             .AddUnitModifier(modifier)
             .AddItem(orb)
             .Build();

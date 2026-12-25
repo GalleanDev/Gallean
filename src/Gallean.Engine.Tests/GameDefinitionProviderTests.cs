@@ -2946,7 +2946,7 @@ public sealed class GameDefinitionProviderTests
         {
             AttackSources = new Dictionary<int, Db.AttackSource>(commonDb.AttackSources)
             {
-                [8] = new(8, "L_MAGIC", new Db.Id("X150TA0622"))
+                [8] = new(8, "L_MAGIC", new Db.Id("X150TA0622"), new Db.Color(192, 140, 240), new Db.Color(60, 10, 100))
             },
             Attacks = new Dictionary<Db.Id, Db.Attack>(commonDb.Attacks)
             {
@@ -2957,7 +2957,11 @@ public sealed class GameDefinitionProviderTests
         GameDefinitionProvider provider = new(globalDb, modId: null);
 
         Assert.That(provider.GetAttack(new UnitAttackDefinitionId("g000aa9140")).Source, Is.EqualTo(new UnitAttackSource(8)));
-        Assert.That(provider.GetAttackSource(new UnitAttackSource(8)), Is.EqualTo(new UnitAttackSourceDefinition(new UnitAttackSource(8), new GlobalTextId("X150TA0622"))));
+        Assert.That(provider.GetAttackSource(new UnitAttackSource(8)), Is.EqualTo(new UnitAttackSourceDefinition(
+            new UnitAttackSource(8),
+            new GlobalTextId("X150TA0622"),
+            new GameTextColor(192, 140, 240),
+            new GameTextColor(60, 10, 100))));
     }
 
     [Test]
@@ -3073,7 +3077,7 @@ public sealed class GameDefinitionProviderTests
     {
         GameDefinitionProvider provider = new(GlobalDatabaseLoader.Load(GameDataCommon.Path), modId: null);
 
-        Assert.That(provider.GetAttackSource(UnitAttackSource.Fire), Is.EqualTo(new UnitAttackSourceDefinition(UnitAttackSource.Fire, null)));
+        Assert.That(provider.GetAttackSource(UnitAttackSource.Fire), Is.EqualTo(new UnitAttackSourceDefinition(UnitAttackSource.Fire, null, null, null)));
     }
 
     [Test]

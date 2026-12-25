@@ -1,4 +1,5 @@
 using System.Collections.Immutable;
+using Avalonia.Media;
 using Gallean.Common;
 using Gallean.Engine;
 using Gallean.Engine.Tests;
@@ -56,7 +57,7 @@ public sealed class UnitDetailsViewModelTests
         };
 
         IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()
-            .AddAttackSource(new UnitAttackSourceDefinition(new UnitAttackSource(8), new GlobalTextId("Magic")))
+            .AddAttackSource(new UnitAttackSourceDefinition(new UnitAttackSource(8), new GlobalTextId("Magic"), new GameTextColor(192, 140, 240), new GameTextColor(60, 10, 100)))
             .AddUnitModifier(shield)
             .AddUnitModifier(blessing)
             .AddUnit(definition)
@@ -105,7 +106,7 @@ public sealed class UnitDetailsViewModelTests
                 new UnitWardItemViewModel(IconMoniker.ShatterArmor, null, "Shatter", Theme.Battle.StatusEffect.ShatterArmorColor, false)
             ],
             [
-                new UnitWardItemViewModel(IconMoniker.Damage, new AssetIconKey.AttackSource(new UnitAttackSource(8)) { ModId = null }, "Magic", Theme.AttackSource.WeaponColor, true),
+                new UnitWardItemViewModel(IconMoniker.Damage, new AssetIconKey.AttackSource(new UnitAttackSource(8)) { ModId = null }, "Magic", Color.FromRgb(60, 10, 100), true),
                 new UnitWardItemViewModel(IconMoniker.Retreat, null, "Fear", Theme.Battle.StatusEffect.RetreatColor, true),
                 new UnitWardItemViewModel(IconMoniker.Transform, null, "Doppelganger", Theme.Battle.StatusEffect.TransformColor, true),
                 new UnitWardItemViewModel(IconMoniker.Transform, null, "Transform enemy", Theme.Battle.StatusEffect.TransformColor, true)
@@ -147,7 +148,7 @@ public sealed class UnitDetailsViewModelTests
                 new UnitWardItemViewModel(IconMoniker.ShatterArmor, null, "Shatter", Theme.Battle.StatusEffect.ShatterArmorColor, false)
             ],
             [
-                new UnitWardItemViewModel(IconMoniker.Damage, new AssetIconKey.AttackSource(new UnitAttackSource(8)) { ModId = null }, "Magic", Theme.AttackSource.WeaponColor, true),
+                new UnitWardItemViewModel(IconMoniker.Damage, new AssetIconKey.AttackSource(new UnitAttackSource(8)) { ModId = null }, "Magic", Color.FromRgb(60, 10, 100), true),
                 new UnitWardItemViewModel(IconMoniker.Paralyze, null, "Paralyze", Theme.Battle.StatusEffect.ParalyzeColor, true),
                 new UnitWardItemViewModel(IconMoniker.Petrify, null, "Petrify", Theme.Battle.StatusEffect.PetrifyColor, true)
             ]),

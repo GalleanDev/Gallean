@@ -1165,6 +1165,7 @@ public sealed class AssetPackTests
         AssetIconKey vampirism = new AssetIconKey.Modifier(new UnitModifierDefinitionId("G040UM0237")) { ModId = null };
         AssetIconKey fire = new AssetIconKey.AttackSource(UnitAttackSource.Fire) { ModId = null };
         AssetIconKey magic = new AssetIconKey.AttackSource(new UnitAttackSource(8)) { ModId = null };
+        AssetIconKey sound = new AssetIconKey.AttackSource(new UnitAttackSource(10)) { ModId = null };
 
         using (AssetPack.Writer writer = AssetPack.Writer.Create(sb.GetPath("test.galleanpack"), sparse: true, new DateTimeOffset(2026, 1, 2, 3, 4, 5, TimeSpan.Zero), "0.1.0+2d40300"))
         {
@@ -1181,6 +1182,7 @@ public sealed class AssetPackTests
             writer.AddIcon("attack-source-icon/4", new AssetIcon(24.0, [new AssetIconPath("M3 3H21V21Z", AssetIconFillRule.NonZero, "#c04010")]));
             writer.AddIcon("attack-source-icon/4#mns", new AssetIcon(100.0, [new AssetIconPath("M7 7H93V93Z", AssetIconFillRule.NonZero, "#a02000")]));
             writer.AddIcon("attack-source-icon/8#mns", new AssetIcon(48.0, [new AssetIconPath("M4 4H44V44Z", AssetIconFillRule.EvenOdd, "#5040a0")]));
+            writer.AddIcon("attack-source-icon/10", new AssetIcon(24.0, [new AssetIconPath("M6 6H18V18Z", AssetIconFillRule.NonZero, null)]));
 
             writer.Complete();
         }
@@ -1198,6 +1200,7 @@ public sealed class AssetPackTests
         Assert.That(source.TryGetIcon(magic), Is.Null);
         Assert.That(FormatIcon(Assert.NotNull(source.TryGetIcon(magic with { ModId = new ModId("mns") }))), Is.EqualTo("48 - [#5040a0 EvenOdd M4 4H44V44Z]"));
         Assert.That(source.TryGetIcon(magic with { ModId = new ModId("renegades") }), Is.Null);
+        Assert.That(Assert.NotNull(source.TryGetIcon(sound)).Paths, Is.EqualTo([new AssetIconPath("M6 6H18V18Z", AssetIconFillRule.NonZero, null)]));
     }
 
     [Test]

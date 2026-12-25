@@ -44,7 +44,21 @@ internal sealed record UnitAttackSourceViewModel(IconMoniker Icon, AssetIconKey 
         }
         else
         {
-            return new UnitAttackSourceViewModel(IconMoniker.Damage, iconKey, text, Theme.AttackSource.WeaponColor);
+            return new UnitAttackSourceViewModel(IconMoniker.Damage, iconKey, text, GetCustomColor(source, definitions));
+        }
+    }
+
+    private static Color GetCustomColor(UnitAttackSource source, IGameDefinitionProvider definitions)
+    {
+        UnitAttackSourceDefinition definition = definitions.GetAttackSource(source);
+
+        if (definition.DarkColor is { } color)
+        {
+            return Color.FromRgb(color.Red, color.Green, color.Blue);
+        }
+        else
+        {
+            return Theme.AttackSource.WeaponColor;
         }
     }
 }

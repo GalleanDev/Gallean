@@ -383,7 +383,9 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
         {
             yield return new UnitAttackSourceDefinition(
                 new UnitAttackSource(source.Id),
-                ConvertOptionalId(source.NameText, static id => new GlobalTextId(id)));
+                ConvertOptionalId(source.NameText, static id => new GlobalTextId(id)),
+                ConvertOptionalColor(source.LightColor),
+                ConvertOptionalColor(source.DarkColor));
         }
     }
 
@@ -2442,6 +2444,18 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
         else
         {
             return createFunc(id.Value);
+        }
+    }
+
+    private static GameTextColor? ConvertOptionalColor(Db.Color? color)
+    {
+        if (color is null)
+        {
+            return null;
+        }
+        else
+        {
+            return new GameTextColor(color.Value.Red, color.Value.Green, color.Value.Blue);
         }
     }
 
