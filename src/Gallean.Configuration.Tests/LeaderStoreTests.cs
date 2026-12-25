@@ -200,12 +200,12 @@ public sealed class LeaderStoreTests
         LeaderStore store = new(sb.RootPath);
 
         await store.SaveAsync(modId: null, Uther, new DateTimeOffset(2001, 2, 3, 4, 5, 6, TimeSpan.Zero), "1.2.3+4567");
-        await store.SaveAsync(new ModId("nevendaar"), Elena, new DateTimeOffset(2001, 2, 3, 4, 5, 6, TimeSpan.Zero), "1.2.3+4567");
+        await store.SaveAsync(new ModId("renegades"), Elena, new DateTimeOffset(2001, 2, 3, 4, 5, 6, TimeSpan.Zero), "1.2.3+4567");
 
         Assert.That(await store.EnumerateAsync(modId: null), Is.EqualTo([
             new LeaderEntry(new LeaderId(1), Uther)
         ]));
-        Assert.That(await store.EnumerateAsync(new ModId("nevendaar")), Is.EqualTo([
+        Assert.That(await store.EnumerateAsync(new ModId("renegades")), Is.EqualTo([
             new LeaderEntry(new LeaderId(2), Elena)
         ]));
         Assert.That(await store.EnumerateAsync(new ModId("alliance")), Is.Empty);
@@ -232,7 +232,7 @@ public sealed class LeaderStoreTests
             "  },",
             "  \"savedAt\": \"2001-02-03T04:05:06+00:00\",",
             "  \"savedBy\": \"1.2.3\\u002B4567\",",
-            "  \"modId\": \"nevendaar\"",
+            "  \"modId\": \"renegades\"",
             "}"
         ]));
     }

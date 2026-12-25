@@ -265,11 +265,11 @@ public sealed class GameViewModelTests
         using Sandbox sb = Sandbox.Create();
 
         ZipFile.ExtractToDirectory(GameDataCommon.Path, sb.GetPath("Data"));
-        sb.CreateDirectory("Data/Mods/nevendaar");
+        sb.CreateDirectory("Data/Mods/renegades");
         ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"));
 
         GameLoader gameLoader = new(new RandomProvider(0), GameDataCommon.Path, mod: null);
-        GameLoader modGameLoader = new(new RandomProvider(0), sb.GetPath("Data.galleandata"), new ModInfo(new ModId("nevendaar"), "Nevendaar", "1.2", "Ethan Petty", ImmutableSortedDictionary<Language, string>.Empty, [Language.Polish]));
+        GameLoader modGameLoader = new(new RandomProvider(0), sb.GetPath("Data.galleandata"), new ModInfo(new ModId("renegades"), "Renegades", "1.2", "Ethan Petty", ImmutableSortedDictionary<Language, string>.Empty, [Language.Polish]));
         (GameSession session, IGameTextProvider texts) = modGameLoader.LoadScenario("S095SC0000", customScenario: null, worldState: null, Language.English);
         GameModel gameModel = new(session, texts, NullLog.Instance, SynchronousTaskScheduler.Instance);
         GameSaveStore saveStore = new(sb.GetPath("saves"), 10);
@@ -287,7 +287,7 @@ public sealed class GameViewModelTests
 
         Assert.That(
             $"{saved.Metadata.ModId} | {saved.Metadata.ModVersion}",
-            Is.EqualTo("nevendaar | 1.2"));
+            Is.EqualTo("renegades | 1.2"));
     }
 
     [Test]
@@ -296,13 +296,13 @@ public sealed class GameViewModelTests
         using Sandbox sb = Sandbox.Create();
 
         ZipFile.ExtractToDirectory(GameDataCommon.Path, sb.GetPath("Data"));
-        sb.CreateDirectory("Data/Mods/nevendaar");
+        sb.CreateDirectory("Data/Mods/renegades");
         ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"));
 
         GameLoader gameLoader = new(new RandomProvider(0), GameDataCommon.Path, mod: null);
-        GameLoader modGameLoader = new(new RandomProvider(0), sb.GetPath("Data.galleandata"), new ModInfo(new ModId("nevendaar"), "Nevendaar", "1.2", "Ethan Petty", ImmutableSortedDictionary<Language, string>.Empty, [Language.Polish]));
+        GameLoader modGameLoader = new(new RandomProvider(0), sb.GetPath("Data.galleandata"), new ModInfo(new ModId("renegades"), "Renegades", "1.2", "Ethan Petty", ImmutableSortedDictionary<Language, string>.Empty, [Language.Polish]));
         (GameSession session, _) = modGameLoader.LoadScenario("S095SC0000", customScenario: null, worldState: null, Language.English);
-        GameSaveMetadata metadata = new("Saved game", GameSaveType.Manual, "S095SC0000", "Antagonists", 1, new DateTimeOffset(2026, 1, 2, 3, 4, 5, TimeSpan.Zero), "0.1.0+2d40300", ModId: "nevendaar");
+        GameSaveMetadata metadata = new("Saved game", GameSaveType.Manual, "S095SC0000", "Antagonists", 1, new DateTimeOffset(2026, 1, 2, 3, 4, 5, TimeSpan.Zero), "0.1.0+2d40300", ModId: "renegades");
         GameSaveStore saveStore = new(sb.GetPath("saves"), 10);
 
         await saveStore.SaveAsync(new GameSaveId(1), metadata, session.World.State);
@@ -322,7 +322,7 @@ public sealed class GameViewModelTests
 
         WorldScreenViewModel world = Assert.IsOfType<WorldScreenViewModel>(gameViewModel.RootScreen);
 
-        Assert.That(world.GameModel.ModId, Is.EqualTo(new ModId("nevendaar")));
+        Assert.That(world.GameModel.ModId, Is.EqualTo(new ModId("renegades")));
         Assert.That(world.GameModel.ScenarioName, Is.EqualTo("Antagonists"));
     }
 
@@ -333,7 +333,7 @@ public sealed class GameViewModelTests
 
         GameLoader gameLoader = new(new RandomProvider(0), GameDataCommon.Path, mod: null);
         (GameSession session, _) = gameLoader.LoadScenario("S095SC0000", customScenario: null, worldState: null, Language.English);
-        GameSaveMetadata metadata = new("Saved game", GameSaveType.Manual, "S095SC0000", "Antagonists", 1, new DateTimeOffset(2026, 1, 2, 3, 4, 5, TimeSpan.Zero), "0.1.0+2d40300", ModId: "nevendaar");
+        GameSaveMetadata metadata = new("Saved game", GameSaveType.Manual, "S095SC0000", "Antagonists", 1, new DateTimeOffset(2026, 1, 2, 3, 4, 5, TimeSpan.Zero), "0.1.0+2d40300", ModId: "renegades");
         GameSaveStore saveStore = new(sb.GetPath("saves"), 10);
 
         await saveStore.SaveAsync(new GameSaveId(1), metadata, session.World.State);
@@ -349,7 +349,7 @@ public sealed class GameViewModelTests
 
         ErrorScreenViewModel error = Assert.IsOfType<ErrorScreenViewModel>(gameViewModel.TopScreen);
 
-        Assert.That(error.Message, Is.EqualTo("The saved game needs the mod nevendaar."));
+        Assert.That(error.Message, Is.EqualTo("The saved game needs the mod renegades."));
     }
 
     [Test]

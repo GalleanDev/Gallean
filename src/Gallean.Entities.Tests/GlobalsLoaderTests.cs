@@ -19,11 +19,11 @@ public sealed class GlobalsLoaderTests
     {
         using Sandbox sb = Sandbox.Create();
 
-        sb.CreateDirectory("Data/Mods/nevendaar");
-        sb.WriteTextFile("Data/Mods/nevendaar/Globals.json", """{"MaxArmor":95,"MaxLeaderAbilities":20}""");
+        sb.CreateDirectory("Data/Mods/renegades");
+        sb.WriteTextFile("Data/Mods/renegades/Globals.json", """{"MaxArmor":95,"MaxLeaderAbilities":20}""");
         ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"));
 
-        Db.Globals globals = GlobalsLoader.Load(sb.GetPath("Data.galleandata"), new Db.ModId("nevendaar"));
+        Db.Globals globals = GlobalsLoader.Load(sb.GetPath("Data.galleandata"), new Db.ModId("renegades"));
 
         Assert.That(globals, Is.EqualTo(new Db.Globals(MaxArmor: 95, MaxLeaderAbilities: 20)));
     }
@@ -33,9 +33,9 @@ public sealed class GlobalsLoaderTests
     {
         using Sandbox sb = Sandbox.Create();
 
-        sb.CreateDirectory("Data/Mods/nevendaar");
+        sb.CreateDirectory("Data/Mods/renegades");
         sb.WriteTextFile(
-            "Data/Mods/nevendaar/Globals.json",
+            "Data/Mods/renegades/Globals.json",
             """
             {
               "MarketExchangeRates": [
@@ -46,7 +46,7 @@ public sealed class GlobalsLoaderTests
             """);
         ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"));
 
-        Db.Globals globals = GlobalsLoader.Load(sb.GetPath("Data.galleandata"), new Db.ModId("nevendaar"));
+        Db.Globals globals = GlobalsLoader.Load(sb.GetPath("Data.galleandata"), new Db.ModId("renegades"));
 
         Assert.That(Assert.NotNull(globals.MarketExchangeRates), Is.EqualTo([
             new Db.GlobalsResourceExchangeRate(Db.ResourceType.Gold, 75, Db.ResourceType.Yellow, 25),
@@ -59,8 +59,8 @@ public sealed class GlobalsLoaderTests
     {
         using Sandbox sb = Sandbox.Create();
 
-        sb.CreateDirectory("Data/Mods/nevendaar");
-        sb.WriteTextFile("Data/Mods/nevendaar/Globals.json", """
+        sb.CreateDirectory("Data/Mods/renegades");
+        sb.WriteTextFile("Data/Mods/renegades/Globals.json", """
             {
               "LeaderUpgradeLimit": {
                 "Modifiers": ["g200um0001", "g200um0004"],
@@ -70,7 +70,7 @@ public sealed class GlobalsLoaderTests
             """);
         ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"));
 
-        Db.Globals globals = GlobalsLoader.Load(sb.GetPath("Data.galleandata"), new Db.ModId("nevendaar"));
+        Db.Globals globals = GlobalsLoader.Load(sb.GetPath("Data.galleandata"), new Db.ModId("renegades"));
 
         Db.GlobalsLeaderUpgradeLimit leaderUpgradeLimit = Assert.NotNull(globals.LeaderUpgradeLimit);
 

@@ -260,7 +260,7 @@ public sealed class DatabaseTests
         using Sandbox sb = Sandbox.Create();
 
         sb.CreateDirectory("Data/Campaign");
-        sb.CreateDirectory("Data/Mods/nevendaar/Campaign");
+        sb.CreateDirectory("Data/Mods/renegades/Campaign");
         sb.WriteTextFile("Data/Campaign/CCamp.json", """
             {
               "formatVersion": 1,
@@ -300,7 +300,7 @@ public sealed class DatabaseTests
               ]
             }
             """);
-        sb.WriteTextFile("Data/Mods/nevendaar/Campaign/CCamp.json", """
+        sb.WriteTextFile("Data/Mods/renegades/Campaign/CCamp.json", """
             {
               "formatVersion": 1,
               "rows": [
@@ -318,7 +318,7 @@ public sealed class DatabaseTests
         ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"));
 
         CampaignDatabase db = CampaignDatabaseLoader.Load(sb.GetPath("Data.galleandata"));
-        CampaignDatabase modDb = CampaignDatabaseLoader.Load(sb.GetPath("Data.galleandata"), new Db.ModId("nevendaar"));
+        CampaignDatabase modDb = CampaignDatabaseLoader.Load(sb.GetPath("Data.galleandata"), new Db.ModId("renegades"));
 
         Assert.That(db.Campaigns.Values, Is.EqualTo([
             new Db.Campaign(new Db.Id("C000CC0001"), Db.RaceType.Neutral, null, "X000TAE000", true, true),
@@ -336,8 +336,8 @@ public sealed class DatabaseTests
 
         sb.CreateDirectory("Data/Scens/S001SC0000");
         sb.CreateDirectory("Data/Scens/S002SC0000");
-        sb.CreateDirectory("Data/Mods/nevendaar/Scens/S002SC0000");
-        sb.CreateDirectory("Data/Mods/nevendaar/Scens/S003SC0000");
+        sb.CreateDirectory("Data/Mods/renegades/Scens/S002SC0000");
+        sb.CreateDirectory("Data/Mods/renegades/Scens/S003SC0000");
         sb.WriteTextFile("Data/Scens/Sinfo.json", """{"formatVersion":1,"rows":[]}""");
         sb.WriteTextFile("Data/Scens/S001SC0000/SVars.json", """
             {
@@ -363,7 +363,7 @@ public sealed class DatabaseTests
               ]
             }
             """);
-        sb.WriteTextFile("Data/Mods/nevendaar/Scens/S002SC0000/SVars.json", """
+        sb.WriteTextFile("Data/Mods/renegades/Scens/S002SC0000/SVars.json", """
             {
               "formatVersion": 1,
               "rows": [
@@ -371,7 +371,7 @@ public sealed class DatabaseTests
               ]
             }
             """);
-        sb.WriteTextFile("Data/Mods/nevendaar/Scens/S003SC0000/SVars.json", """
+        sb.WriteTextFile("Data/Mods/renegades/Scens/S003SC0000/SVars.json", """
             {
               "formatVersion": 1,
               "rows": [
@@ -382,8 +382,8 @@ public sealed class DatabaseTests
         ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"));
 
         ScenarioDatabase db = ScenarioDatabaseLoader.Load(sb.GetPath("Data.galleandata"));
-        ScenarioDatabase modDb = ScenarioDatabaseLoader.Load(sb.GetPath("Data.galleandata"), new Db.ModId("nevendaar"));
-        ScenarioDatabase modScenarioDb = ScenarioDatabaseLoader.Load(sb.GetPath("Data.galleandata"), new Db.ModId("nevendaar"), new Db.ScenarioId("S002SC0000"));
+        ScenarioDatabase modDb = ScenarioDatabaseLoader.Load(sb.GetPath("Data.galleandata"), new Db.ModId("renegades"));
+        ScenarioDatabase modScenarioDb = ScenarioDatabaseLoader.Load(sb.GetPath("Data.galleandata"), new Db.ModId("renegades"), new Db.ScenarioId("S002SC0000"));
 
         Assert.That(db.ScenarioVariables, Is.EqualTo([
             new Db.ScenarioVariable("S001SC0000", 0, "GATES", 1),
@@ -407,7 +407,7 @@ public sealed class DatabaseTests
 
         sb.CreateDirectory("Data/Globals");
         sb.CreateDirectory("Data/Interf");
-        sb.CreateDirectory("Data/Mods/nevendaar/Interf");
+        sb.CreateDirectory("Data/Mods/renegades/Interf");
         sb.WriteTextFile("Data/Globals/Gunits.json", """{"formatVersion":1,"rows":[]}""");
         sb.WriteTextFile("Data/Globals/GItem.json", """{"formatVersion":1,"rows":[]}""");
         sb.WriteTextFile("Data/Globals/Grace.json", """{"formatVersion":1,"rows":[]}""");
@@ -422,7 +422,7 @@ public sealed class DatabaseTests
               ]
             }
             """);
-        sb.WriteTextFile("Data/Mods/nevendaar/Interf/TApp.json", """
+        sb.WriteTextFile("Data/Mods/renegades/Interf/TApp.json", """
             {
               "formatVersion": 1,
               "rows": [
@@ -434,7 +434,7 @@ public sealed class DatabaseTests
         ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"));
 
         GlobalDatabaseIndex index = GlobalDatabaseLoader.LoadIndex(sb.GetPath("Data.galleandata"));
-        GlobalDatabaseIndex modIndex = GlobalDatabaseLoader.LoadIndex(sb.GetPath("Data.galleandata"), new Db.ModId("nevendaar"));
+        GlobalDatabaseIndex modIndex = GlobalDatabaseLoader.LoadIndex(sb.GetPath("Data.galleandata"), new Db.ModId("renegades"));
 
         Assert.That(index.TextInterfaces.Values, Is.EqualTo([
             new Db.TextInterface(new Db.Id("X005TA0145"), "Weapon", true, null),
@@ -449,10 +449,10 @@ public sealed class DatabaseTests
     [Test]
     public void NoModTest()
     {
-        string path = Path.Combine(GameDataCommon.Path, "Mods", "nevendaar");
+        string path = Path.Combine(GameDataCommon.Path, "Mods", "renegades");
 
         Assert.That(
-            () => GlobalDatabaseLoader.Load(GameDataCommon.Path, new Db.ModId("nevendaar")),
+            () => GlobalDatabaseLoader.Load(GameDataCommon.Path, new Db.ModId("renegades")),
             Throws.TypeOf<DirectoryNotFoundException>()
                 .With.Message.EqualTo($"The data directory '{path}' was not found."));
     }
@@ -463,8 +463,8 @@ public sealed class DatabaseTests
         using Sandbox sb = Sandbox.Create();
 
         ZipFile.ExtractToDirectory(GameDataCommon.Path, sb.GetPath("Data"));
-        sb.CreateDirectory("Data/Mods/nevendaar/Globals");
-        sb.WriteTextFile("Data/Mods/nevendaar/Globals/GmodifA.json", """
+        sb.CreateDirectory("Data/Mods/renegades/Globals");
+        sb.WriteTextFile("Data/Mods/renegades/Globals/GmodifA.json", """
             {
               "formatVersion": 1,
               "rows": [
@@ -527,7 +527,7 @@ public sealed class DatabaseTests
         ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"));
 
         GlobalDatabase db = GlobalDatabaseLoader.Load(sb.GetPath("Data.galleandata"));
-        GlobalDatabase modDb = GlobalDatabaseLoader.Load(sb.GetPath("Data.galleandata"), new Db.ModId("nevendaar"));
+        GlobalDatabase modDb = GlobalDatabaseLoader.Load(sb.GetPath("Data.galleandata"), new Db.ModId("renegades"));
 
         Assert.That(db.UnitModifierConditionalEffects, Is.Empty);
         Assert.That(modDb.UnitModifierConditionalEffects.Select(entry => entry.BelongsToId), Is.EqualTo([new Db.Id("G000UM9036"), new Db.Id("G000UM9037")]));
@@ -592,8 +592,8 @@ public sealed class DatabaseTests
         using Sandbox sb = Sandbox.Create();
 
         ZipFile.ExtractToDirectory(GameDataCommon.Path, sb.GetPath("Data"));
-        sb.CreateDirectory("Data/Mods/nevendaar/Globals");
-        sb.WriteTextFile("Data/Mods/nevendaar/Globals/GUmodif.json", """
+        sb.CreateDirectory("Data/Mods/renegades/Globals");
+        sb.WriteTextFile("Data/Mods/renegades/Globals/GUmodif.json", """
             {
               "formatVersion": 1,
               "rows": [
@@ -613,7 +613,7 @@ public sealed class DatabaseTests
         ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"));
 
         GlobalDatabase db = GlobalDatabaseLoader.Load(sb.GetPath("Data.galleandata"));
-        GlobalDatabase modDb = GlobalDatabaseLoader.Load(sb.GetPath("Data.galleandata"), new Db.ModId("nevendaar"));
+        GlobalDatabase modDb = GlobalDatabaseLoader.Load(sb.GetPath("Data.galleandata"), new Db.ModId("renegades"));
 
         Assert.That(db.UnitNativeModifiers, Is.Empty);
         Assert.That(modDb.UnitNativeModifiers, Is.EqualTo([
@@ -628,8 +628,8 @@ public sealed class DatabaseTests
         using Sandbox sb = Sandbox.Create();
 
         ZipFile.ExtractToDirectory(GameDataCommon.Path, sb.GetPath("Data"));
-        sb.CreateDirectory("Data/Mods/nevendaar/Globals");
-        sb.WriteTextFile("Data/Mods/nevendaar/Globals/GmodifG.json", """
+        sb.CreateDirectory("Data/Mods/renegades/Globals");
+        sb.WriteTextFile("Data/Mods/renegades/Globals/GmodifG.json", """
             {
               "formatVersion": 1,
               "rows": [
@@ -641,7 +641,7 @@ public sealed class DatabaseTests
         ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"));
 
         GlobalDatabase db = GlobalDatabaseLoader.Load(sb.GetPath("Data.galleandata"));
-        GlobalDatabase modDb = GlobalDatabaseLoader.Load(sb.GetPath("Data.galleandata"), new Db.ModId("nevendaar"));
+        GlobalDatabase modDb = GlobalDatabaseLoader.Load(sb.GetPath("Data.galleandata"), new Db.ModId("renegades"));
 
         Assert.That(db.UnitGroupModifiers, Is.Empty);
         Assert.That(modDb.UnitGroupModifiers, Is.EqualTo([
@@ -656,8 +656,8 @@ public sealed class DatabaseTests
         using Sandbox sb = Sandbox.Create();
 
         ZipFile.ExtractToDirectory(GameDataCommon.Path, sb.GetPath("Data"));
-        sb.CreateDirectory("Data/Mods/nevendaar/Globals");
-        sb.WriteTextFile("Data/Mods/nevendaar/Globals/GUmodif.json", """
+        sb.CreateDirectory("Data/Mods/renegades/Globals");
+        sb.WriteTextFile("Data/Mods/renegades/Globals/GUmodif.json", """
             {
               "formatVersion": 1,
               "rows": [
@@ -668,7 +668,7 @@ public sealed class DatabaseTests
         ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"));
 
         Assert.That(
-            () => GlobalDatabaseLoader.Load(sb.GetPath("Data.galleandata"), new Db.ModId("nevendaar")),
+            () => GlobalDatabaseLoader.Load(sb.GetPath("Data.galleandata"), new Db.ModId("renegades")),
             Throws.TypeOf<JsonException>().With.Message.EqualTo("The JSON property 'MODIF_7' could not be mapped to any .NET member contained in type 'Gallean.Entities.Db+UnitNativeModifier'."));
     }
 
@@ -1096,8 +1096,8 @@ public sealed class DatabaseTests
         using Sandbox sb = Sandbox.Create();
 
         ZipFile.ExtractToDirectory(GameDataCommon.Path, sb.GetPath("Data"));
-        sb.CreateDirectory("Data/Mods/nevendaar/Globals");
-        sb.WriteTextFile("Data/Mods/nevendaar/Globals/GleaUpg.json", """
+        sb.CreateDirectory("Data/Mods/renegades/Globals");
+        sb.WriteTextFile("Data/Mods/renegades/Globals/GleaUpg.json", """
             {
               "formatVersion": 1,
               "rows": [
@@ -1123,7 +1123,7 @@ public sealed class DatabaseTests
             """);
         ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"));
 
-        GlobalDatabase modDb = GlobalDatabaseLoader.Load(sb.GetPath("Data.galleandata"), new Db.ModId("nevendaar"));
+        GlobalDatabase modDb = GlobalDatabaseLoader.Load(sb.GetPath("Data.galleandata"), new Db.ModId("renegades"));
 
         Assert.That(modDb.LeaderUpgrades, Is.EqualTo([
             new Db.LeaderUpgrade(new Db.Id("g000LR0001"), new Db.Id("g000um4008"), 4, "x000tga008", "x000tga108", 80),
@@ -1137,8 +1137,8 @@ public sealed class DatabaseTests
         using Sandbox sb = Sandbox.Create();
 
         ZipFile.ExtractToDirectory(GameDataCommon.Path, sb.GetPath("Data"));
-        sb.CreateDirectory("Data/Mods/nevendaar/Globals");
-        sb.WriteTextFile("Data/Mods/nevendaar/Globals/GmodifW.json", """
+        sb.CreateDirectory("Data/Mods/renegades/Globals");
+        sb.WriteTextFile("Data/Mods/renegades/Globals/GmodifW.json", """
             {
               "formatVersion": 1,
               "rows": [
@@ -1174,7 +1174,7 @@ public sealed class DatabaseTests
         ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"));
 
         GlobalDatabase db = GlobalDatabaseLoader.Load(sb.GetPath("Data.galleandata"));
-        GlobalDatabase modDb = GlobalDatabaseLoader.Load(sb.GetPath("Data.galleandata"), new Db.ModId("nevendaar"));
+        GlobalDatabase modDb = GlobalDatabaseLoader.Load(sb.GetPath("Data.galleandata"), new Db.ModId("renegades"));
 
         Assert.That(db.UnitWorldModifiers, Is.Empty);
         Assert.That(modDb.UnitWorldModifiers, Is.EqualTo([
@@ -1205,8 +1205,8 @@ public sealed class DatabaseTests
         using Sandbox sb = Sandbox.Create();
 
         ZipFile.ExtractToDirectory(GameDataCommon.Path, sb.GetPath("Data"));
-        sb.CreateDirectory("Data/Mods/nevendaar/Globals");
-        sb.WriteTextFile("Data/Mods/nevendaar/Globals/GScript.json", """
+        sb.CreateDirectory("Data/Mods/renegades/Globals");
+        sb.WriteTextFile("Data/Mods/renegades/Globals/GScript.json", """
             {
               "formatVersion": 1,
               "rows": [
@@ -1218,7 +1218,7 @@ public sealed class DatabaseTests
         ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"));
 
         GlobalDatabase db = GlobalDatabaseLoader.Load(sb.GetPath("Data.galleandata"));
-        GlobalDatabase modDb = GlobalDatabaseLoader.Load(sb.GetPath("Data.galleandata"), new Db.ModId("nevendaar"));
+        GlobalDatabase modDb = GlobalDatabaseLoader.Load(sb.GetPath("Data.galleandata"), new Db.ModId("renegades"));
 
         Assert.That(db.ScriptModules, Is.Empty);
         Assert.That(modDb.ScriptModules, Is.EquivalentTo(new Dictionary<string, Db.ScriptModule>

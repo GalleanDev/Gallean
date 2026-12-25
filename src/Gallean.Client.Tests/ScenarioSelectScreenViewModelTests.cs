@@ -396,15 +396,15 @@ public sealed class ScenarioSelectScreenViewModelTests
         ZipFile.ExtractToDirectory(GameDataCommon.Path, sb.GetPath("Data"));
         sb.CreateDirectory("Data/Mods/alliance/Scens");
         sb.WriteTextFile("Data/Mods/alliance/Scens/Sinfo.json", """{"formatVersion":1,"rows":[{"NO_SCEN":"S200SC0000","INFO_ID":"S200IF0000","CUR_TURN":0,"MAP_SEED":20955203,"MAP_SIZE":48,"QTY_CITIES":4,"CREATOR":"Emanuel Wall","SOURCE_M":false,"DIFFGAME":1,"DIFFSCEN":3,"CAMPAIGN":"C000CC0001","MAX_UNIT":5,"MAX_LEADER":10,"MAX_CITY":5,"MAX_SPELL":5,"PLAYER_1":4,"PLAYER_2":1,"PLAYER_3":5,"PLAYER_4":99,"PLAYER_5":99,"PLAYER_6":99,"PLAYER_7":99,"PLAYER_8":99,"PLAYER_9":99,"PLAYER_10":99,"PLAYER_11":99,"PLAYER_12":99,"PLAYER_13":99,"NAME":"5th Column","DESC":null,"BRIEFING":"Defeat every rival.","BRIEFLONG1":null,"BRIEFLONG2":null,"BRIEFLONG3":null,"BRIEFLONG4":null,"BRIEFLONG5":null,"DEBUNKW":"You have won.","DEBUNKW2":null,"DEBUNKW3":null,"DEBUNKW4":null,"DEBUNKW5":null,"DEBUNKL":"You have been defeated.","SUGG_LVL":5,"O":false}]}""");
-        sb.CreateDirectory("Data/Mods/nevendaar/Scens");
-        sb.WriteTextFile("Data/Mods/nevendaar/Scens/Sinfo.json", """{"formatVersion":1,"rows":[{"NO_SCEN":"S201SC0000","INFO_ID":"S201IF0000","CUR_TURN":0,"MAP_SEED":20655586,"MAP_SIZE":120,"QTY_CITIES":21,"CREATOR":"Emanuel Wall","SOURCE_M":false,"DIFFGAME":1,"DIFFSCEN":3,"CAMPAIGN":"C000CC0001","MAX_UNIT":5,"MAX_LEADER":40,"MAX_CITY":5,"MAX_SPELL":5,"PLAYER_1":4,"PLAYER_2":0,"PLAYER_3":3,"PLAYER_4":2,"PLAYER_5":5,"PLAYER_6":99,"PLAYER_7":99,"PLAYER_8":99,"PLAYER_9":99,"PLAYER_10":99,"PLAYER_11":99,"PLAYER_12":99,"PLAYER_13":99,"NAME":"A Pact With The Devil ","DESC":null,"BRIEFING":"Defeat every rival.","BRIEFLONG1":null,"BRIEFLONG2":null,"BRIEFLONG3":null,"BRIEFLONG4":null,"BRIEFLONG5":null,"DEBUNKW":"You have won.","DEBUNKW2":null,"DEBUNKW3":null,"DEBUNKW4":null,"DEBUNKW5":null,"DEBUNKL":"You have been defeated.","SUGG_LVL":10,"O":false},{"NO_SCEN":"S202SC0000","INFO_ID":"S202IF0000","CUR_TURN":0,"MAP_SEED":5765462,"MAP_SIZE":48,"QTY_CITIES":5,"CREATOR":"E Protopapas","SOURCE_M":true,"DIFFGAME":0,"DIFFSCEN":3,"CAMPAIGN":"C000CC0001","MAX_UNIT":5,"MAX_LEADER":99,"MAX_CITY":5,"MAX_SPELL":5,"PLAYER_1":4,"PLAYER_2":0,"PLAYER_3":2,"PLAYER_4":99,"PLAYER_5":99,"PLAYER_6":99,"PLAYER_7":99,"PLAYER_8":99,"PLAYER_9":99,"PLAYER_10":99,"PLAYER_11":99,"PLAYER_12":99,"PLAYER_13":99,"NAME":"A Return To Simpler Times","DESC":null,"BRIEFING":"Defeat every rival.","BRIEFLONG1":null,"BRIEFLONG2":null,"BRIEFLONG3":null,"BRIEFLONG4":null,"BRIEFLONG5":null,"DEBUNKW":"You have won.","DEBUNKW2":null,"DEBUNKW3":null,"DEBUNKW4":null,"DEBUNKW5":null,"DEBUNKL":"You have been defeated.","SUGG_LVL":1,"O":false}]}""");
+        sb.CreateDirectory("Data/Mods/renegades/Scens");
+        sb.WriteTextFile("Data/Mods/renegades/Scens/Sinfo.json", """{"formatVersion":1,"rows":[{"NO_SCEN":"S201SC0000","INFO_ID":"S201IF0000","CUR_TURN":0,"MAP_SEED":20655586,"MAP_SIZE":120,"QTY_CITIES":21,"CREATOR":"Emanuel Wall","SOURCE_M":false,"DIFFGAME":1,"DIFFSCEN":3,"CAMPAIGN":"C000CC0001","MAX_UNIT":5,"MAX_LEADER":40,"MAX_CITY":5,"MAX_SPELL":5,"PLAYER_1":4,"PLAYER_2":0,"PLAYER_3":3,"PLAYER_4":2,"PLAYER_5":5,"PLAYER_6":99,"PLAYER_7":99,"PLAYER_8":99,"PLAYER_9":99,"PLAYER_10":99,"PLAYER_11":99,"PLAYER_12":99,"PLAYER_13":99,"NAME":"A Pact With The Devil ","DESC":null,"BRIEFING":"Defeat every rival.","BRIEFLONG1":null,"BRIEFLONG2":null,"BRIEFLONG3":null,"BRIEFLONG4":null,"BRIEFLONG5":null,"DEBUNKW":"You have won.","DEBUNKW2":null,"DEBUNKW3":null,"DEBUNKW4":null,"DEBUNKW5":null,"DEBUNKL":"You have been defeated.","SUGG_LVL":10,"O":false},{"NO_SCEN":"S202SC0000","INFO_ID":"S202IF0000","CUR_TURN":0,"MAP_SEED":5765462,"MAP_SIZE":48,"QTY_CITIES":5,"CREATOR":"E Protopapas","SOURCE_M":true,"DIFFGAME":0,"DIFFSCEN":3,"CAMPAIGN":"C000CC0001","MAX_UNIT":5,"MAX_LEADER":99,"MAX_CITY":5,"MAX_SPELL":5,"PLAYER_1":4,"PLAYER_2":0,"PLAYER_3":2,"PLAYER_4":99,"PLAYER_5":99,"PLAYER_6":99,"PLAYER_7":99,"PLAYER_8":99,"PLAYER_9":99,"PLAYER_10":99,"PLAYER_11":99,"PLAYER_12":99,"PLAYER_13":99,"NAME":"A Return To Simpler Times","DESC":null,"BRIEFING":"Defeat every rival.","BRIEFLONG1":null,"BRIEFLONG2":null,"BRIEFLONG3":null,"BRIEFLONG4":null,"BRIEFLONG5":null,"DEBUNKW":"You have won.","DEBUNKW2":null,"DEBUNKW3":null,"DEBUNKW4":null,"DEBUNKW5":null,"DEBUNKL":"You have been defeated.","SUGG_LVL":1,"O":false}]}""");
         ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"));
 
         GameLoader gameLoader = new(new RandomProvider(0), GameDataCommon.Path, mod: null);
         GameLoader allianceGameLoader = new(new RandomProvider(0), sb.GetPath("Data.galleandata"), new ModInfo(new ModId("alliance"), "Alliance", "0.9", "Emanuel Wall", ImmutableSortedDictionary<Language, string>.Empty, [Language.English, Language.Polish]));
-        GameLoader nevendaarGameLoader = new(new RandomProvider(0), sb.GetPath("Data.galleandata"), new ModInfo(new ModId("nevendaar"), "Nevendaar", "1.2", "Ethan Petty", ImmutableSortedDictionary<Language, string>.Empty, [Language.Polish]));
+        GameLoader renegadesGameLoader = new(new RandomProvider(0), sb.GetPath("Data.galleandata"), new ModInfo(new ModId("renegades"), "Renegades", "1.2", "Ethan Petty", ImmutableSortedDictionary<Language, string>.Empty, [Language.Polish]));
         using GameViewModel gameViewModel = new TestGameViewModelBuilder()
-            .WithGameLoaders([gameLoader, allianceGameLoader, nevendaarGameLoader])
+            .WithGameLoaders([gameLoader, allianceGameLoader, renegadesGameLoader])
             .WithCustomScenarioStore(new CustomScenarioStore(sb.GetPath("scenarios")))
             .Build();
 
@@ -416,9 +416,9 @@ public sealed class ScenarioSelectScreenViewModelTests
             "S200SC0000",
             "S200SC0000#alliance",
             "S201SC0000",
-            "S201SC0000#nevendaar",
+            "S201SC0000#renegades",
             "S202SC0000",
-            "S202SC0000#nevendaar",
+            "S202SC0000#renegades",
             "S203SC0000",
             "S204SC0000",
             "S205SC0000",
@@ -479,8 +479,8 @@ public sealed class ScenarioSelectScreenViewModelTests
         ]));
         Assert.That(FormatModTags(viewModel.Scenarios), Is.EqualTo([
             "S200SC0000 Alliance #ff8ab0ec",
-            "S201SC0000 Nevendaar #ffeca460",
-            "S202SC0000 Nevendaar #ffeca460"
+            "S201SC0000 Renegades #ffeca460",
+            "S202SC0000 Renegades #ffeca460"
         ]));
         Assert.That(gameViewModel.Screens, Is.EqualTo([viewModel]));
     }
@@ -491,12 +491,12 @@ public sealed class ScenarioSelectScreenViewModelTests
         using Sandbox sb = Sandbox.Create();
 
         ZipFile.ExtractToDirectory(GameDataCommon.Path, sb.GetPath("Data"));
-        sb.CreateDirectory("Data/Mods/nevendaar/Scens");
-        sb.WriteTextFile("Data/Mods/nevendaar/Scens/Sinfo.json", """{"formatVersion":1,"rows":[{"NO_SCEN":"S201SC0000","INFO_ID":"S201IF0000","CUR_TURN":0,"MAP_SEED":20655586,"MAP_SIZE":120,"QTY_CITIES":21,"CREATOR":"Emanuel Wall","SOURCE_M":false,"DIFFGAME":1,"DIFFSCEN":3,"CAMPAIGN":"C000CC0001","MAX_UNIT":5,"MAX_LEADER":40,"MAX_CITY":5,"MAX_SPELL":5,"PLAYER_1":4,"PLAYER_2":0,"PLAYER_3":3,"PLAYER_4":2,"PLAYER_5":5,"PLAYER_6":99,"PLAYER_7":99,"PLAYER_8":99,"PLAYER_9":99,"PLAYER_10":99,"PLAYER_11":99,"PLAYER_12":99,"PLAYER_13":99,"NAME":"A Pact With The Devil ","DESC":null,"BRIEFING":"Defeat every rival.","BRIEFLONG1":null,"BRIEFLONG2":null,"BRIEFLONG3":null,"BRIEFLONG4":null,"BRIEFLONG5":null,"DEBUNKW":"You have won.","DEBUNKW2":null,"DEBUNKW3":null,"DEBUNKW4":null,"DEBUNKW5":null,"DEBUNKL":"You have been defeated.","SUGG_LVL":10,"O":false}]}""");
+        sb.CreateDirectory("Data/Mods/renegades/Scens");
+        sb.WriteTextFile("Data/Mods/renegades/Scens/Sinfo.json", """{"formatVersion":1,"rows":[{"NO_SCEN":"S201SC0000","INFO_ID":"S201IF0000","CUR_TURN":0,"MAP_SEED":20655586,"MAP_SIZE":120,"QTY_CITIES":21,"CREATOR":"Emanuel Wall","SOURCE_M":false,"DIFFGAME":1,"DIFFSCEN":3,"CAMPAIGN":"C000CC0001","MAX_UNIT":5,"MAX_LEADER":40,"MAX_CITY":5,"MAX_SPELL":5,"PLAYER_1":4,"PLAYER_2":0,"PLAYER_3":3,"PLAYER_4":2,"PLAYER_5":5,"PLAYER_6":99,"PLAYER_7":99,"PLAYER_8":99,"PLAYER_9":99,"PLAYER_10":99,"PLAYER_11":99,"PLAYER_12":99,"PLAYER_13":99,"NAME":"A Pact With The Devil ","DESC":null,"BRIEFING":"Defeat every rival.","BRIEFLONG1":null,"BRIEFLONG2":null,"BRIEFLONG3":null,"BRIEFLONG4":null,"BRIEFLONG5":null,"DEBUNKW":"You have won.","DEBUNKW2":null,"DEBUNKW3":null,"DEBUNKW4":null,"DEBUNKW5":null,"DEBUNKL":"You have been defeated.","SUGG_LVL":10,"O":false}]}""");
         ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"));
 
         GameLoader gameLoader = new(new RandomProvider(0), GameDataCommon.Path, mod: null);
-        GameLoader modGameLoader = new(new RandomProvider(0), sb.GetPath("Data.galleandata"), new ModInfo(new ModId("nevendaar"), "Nevendaar", "1.2", "Ethan Petty", ImmutableSortedDictionary<Language, string>.Empty, [Language.Polish]));
+        GameLoader modGameLoader = new(new RandomProvider(0), sb.GetPath("Data.galleandata"), new ModInfo(new ModId("renegades"), "Renegades", "1.2", "Ethan Petty", ImmutableSortedDictionary<Language, string>.Empty, [Language.Polish]));
         using GameViewModel gameViewModel = new TestGameViewModelBuilder()
             .WithGameLoaders([gameLoader, modGameLoader])
             .WithCustomScenarioStore(new CustomScenarioStore(sb.GetPath("scenarios")))
@@ -518,7 +518,7 @@ public sealed class ScenarioSelectScreenViewModelTests
         Assert.That(scenarioSelect.SelectedScenarioName, Is.EqualTo("A Pact With The Devil"));
         Assert.That(scenarioSelect.SelectedScenarioRaces, Is.EqualTo("Empire, Mountain Clans, Legions of the Damned, Elven Alliance"));
         Assert.That(scenarioConfiguration.GameConfiguration.ScenarioId, Is.EqualTo("S201SC0000"));
-        Assert.That(scenarioConfiguration.GameConfiguration.ModId, Is.EqualTo(new ModId("nevendaar")));
+        Assert.That(scenarioConfiguration.GameConfiguration.ModId, Is.EqualTo(new ModId("renegades")));
     }
 
     [Test]
@@ -531,12 +531,12 @@ public sealed class ScenarioSelectScreenViewModelTests
         string landmarks = File.ReadAllText(sb.GetPath("Data/Globals/GLmark.json"));
 
         sb.WriteTextFile("Data/Globals/GLmark.json", landmarks.Replace("g000mg0004", "g001mg0004"));
-        sb.CreateDirectory("Data/Mods/nevendaar/Globals");
-        sb.WriteTextFile("Data/Mods/nevendaar/Globals/GLmark.json", landmarks);
+        sb.CreateDirectory("Data/Mods/renegades/Globals");
+        sb.WriteTextFile("Data/Mods/renegades/Globals/GLmark.json", landmarks);
         ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"));
 
         GameLoader gameLoader = new(new RandomProvider(0), sb.GetPath("Data.galleandata"), mod: null);
-        GameLoader modGameLoader = new(new RandomProvider(0), sb.GetPath("Data.galleandata"), new ModInfo(new ModId("nevendaar"), "Nevendaar", "1.2", "Ethan Petty", ImmutableSortedDictionary<Language, string>.Empty, [Language.Polish]));
+        GameLoader modGameLoader = new(new RandomProvider(0), sb.GetPath("Data.galleandata"), new ModInfo(new ModId("renegades"), "Renegades", "1.2", "Ethan Petty", ImmutableSortedDictionary<Language, string>.Empty, [Language.Polish]));
         CustomScenarioStore customScenarioStore = new(sb.GetPath("scenarios"));
         using GameViewModel gameViewModel = new TestGameViewModelBuilder()
             .WithGameLoaders([gameLoader, modGameLoader])
@@ -553,12 +553,12 @@ public sealed class ScenarioSelectScreenViewModelTests
 
         ScenarioSelectItemViewModel selected = Assert.NotNull(viewModel.SelectedScenario);
 
-        Assert.That(FormatScenarios([selected]), Is.EqualTo(["S900SC0000#nevendaar"]));
+        Assert.That(FormatScenarios([selected]), Is.EqualTo(["S900SC0000#renegades"]));
         Assert.That(FormatCustomScenarios(viewModel.Scenarios), Is.EqualTo([
             "Greywater Crossing | S900SC0000 | Gallean Contributors | 88b11601e7d7d3088a528cc3127feb1485f0646b879d44d87ff628ebbd0d6809"
         ]));
         Assert.That(gameViewModel.Screens, Is.EqualTo([viewModel]));
-        Assert.That(File.Exists(sb.GetPath("scenarios/88b11601e7d7d3088a528cc3127feb1485f0646b879d44d87ff628ebbd0d6809#nevendaar.sg")), Is.True);
+        Assert.That(File.Exists(sb.GetPath("scenarios/88b11601e7d7d3088a528cc3127feb1485f0646b879d44d87ff628ebbd0d6809#renegades.sg")), Is.True);
     }
 
     [Test]
@@ -567,11 +567,11 @@ public sealed class ScenarioSelectScreenViewModelTests
         using Sandbox sb = Sandbox.Create();
 
         ZipFile.ExtractToDirectory(GameDataCommon.Path, sb.GetPath("Data"));
-        sb.CreateDirectory("Data/Mods/nevendaar");
+        sb.CreateDirectory("Data/Mods/renegades");
         ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"));
 
         GameLoader gameLoader = new(new RandomProvider(0), sb.GetPath("Data.galleandata"), mod: null);
-        GameLoader modGameLoader = new(new RandomProvider(0), sb.GetPath("Data.galleandata"), new ModInfo(new ModId("nevendaar"), "Nevendaar", "1.2", "Ethan Petty", ImmutableSortedDictionary<Language, string>.Empty, [Language.Polish]));
+        GameLoader modGameLoader = new(new RandomProvider(0), sb.GetPath("Data.galleandata"), new ModInfo(new ModId("renegades"), "Renegades", "1.2", "Ethan Petty", ImmutableSortedDictionary<Language, string>.Empty, [Language.Polish]));
         CustomScenarioStore customScenarioStore = new(sb.GetPath("scenarios"));
         using GameViewModel gameViewModel = new TestGameViewModelBuilder()
             .WithGameLoaders([gameLoader, modGameLoader])
@@ -606,11 +606,11 @@ public sealed class ScenarioSelectScreenViewModelTests
         string landmarks = File.ReadAllText(sb.GetPath("Data/Globals/GLmark.json"));
 
         sb.WriteTextFile("Data/Globals/GLmark.json", landmarks.Replace("g000mg0004", "g001mg0004"));
-        sb.CreateDirectory("Data/Mods/nevendaar");
+        sb.CreateDirectory("Data/Mods/renegades");
         ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"));
 
         GameLoader gameLoader = new(new RandomProvider(0), sb.GetPath("Data.galleandata"), mod: null);
-        GameLoader modGameLoader = new(new RandomProvider(0), sb.GetPath("Data.galleandata"), new ModInfo(new ModId("nevendaar"), "Nevendaar", "1.2", "Ethan Petty", ImmutableSortedDictionary<Language, string>.Empty, [Language.Polish]));
+        GameLoader modGameLoader = new(new RandomProvider(0), sb.GetPath("Data.galleandata"), new ModInfo(new ModId("renegades"), "Renegades", "1.2", "Ethan Petty", ImmutableSortedDictionary<Language, string>.Empty, [Language.Polish]));
         CustomScenarioStore customScenarioStore = new(sb.GetPath("scenarios"));
         using GameViewModel gameViewModel = new TestGameViewModelBuilder()
             .WithGameLoaders([gameLoader, modGameLoader])
@@ -638,18 +638,18 @@ public sealed class ScenarioSelectScreenViewModelTests
         using Sandbox sb = Sandbox.Create();
 
         ZipFile.ExtractToDirectory(GameDataCommon.Path, sb.GetPath("Data"));
-        sb.CreateDirectory("Data/Mods/nevendaar");
+        sb.CreateDirectory("Data/Mods/renegades");
         ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"));
 
         GameLoader gameLoader = new(new RandomProvider(0), GameDataCommon.Path, mod: null);
-        GameLoader modGameLoader = new(new RandomProvider(0), sb.GetPath("Data.galleandata"), new ModInfo(new ModId("nevendaar"), "Nevendaar", "1.2", "Ethan Petty", ImmutableSortedDictionary<Language, string>.Empty, [Language.Polish]));
+        GameLoader modGameLoader = new(new RandomProvider(0), sb.GetPath("Data.galleandata"), new ModInfo(new ModId("renegades"), "Renegades", "1.2", "Ethan Petty", ImmutableSortedDictionary<Language, string>.Empty, [Language.Polish]));
         CustomScenarioStore customScenarioStore = new(sb.GetPath("scenarios"));
 
         await customScenarioStore.SaveAsync(CustomScenarioFile.Create(
             modId: null, CustomScenarioType.Scenario,
             File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory, "TestScenarios", "GreywaterCrossing.sg"))));
         await customScenarioStore.SaveAsync(CustomScenarioFile.Create(
-            new ModId("nevendaar"), CustomScenarioType.Scenario,
+            new ModId("renegades"), CustomScenarioType.Scenario,
             File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory, "TestScenarios", "GreywaterCrossing.sg"))));
 
         using GameViewModel gameViewModel = new TestGameViewModelBuilder()
@@ -672,7 +672,7 @@ public sealed class ScenarioSelectScreenViewModelTests
             "Greywater Crossing | S900SC0000 | Gallean Contributors | 88b11601e7d7d3088a528cc3127feb1485f0646b879d44d87ff628ebbd0d6809"
         ]));
         Assert.That(File.Exists(sb.GetPath("scenarios/88b11601e7d7d3088a528cc3127feb1485f0646b879d44d87ff628ebbd0d6809.sg")), Is.True);
-        Assert.That(File.Exists(sb.GetPath("scenarios/88b11601e7d7d3088a528cc3127feb1485f0646b879d44d87ff628ebbd0d6809#nevendaar.sg")), Is.False);
+        Assert.That(File.Exists(sb.GetPath("scenarios/88b11601e7d7d3088a528cc3127feb1485f0646b879d44d87ff628ebbd0d6809#renegades.sg")), Is.False);
     }
 
     [Test]

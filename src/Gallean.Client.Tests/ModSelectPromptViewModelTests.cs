@@ -17,14 +17,14 @@ public sealed class ModSelectPromptViewModelTests
 
         ZipFile.ExtractToDirectory(GameDataCommon.Path, sb.GetPath("Data"));
         sb.CreateDirectory("Data/Mods/alliance");
-        sb.CreateDirectory("Data/Mods/nevendaar");
+        sb.CreateDirectory("Data/Mods/renegades");
         ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"));
 
         GameLoader gameLoader = new(new RandomProvider(0), GameDataCommon.Path, mod: null);
         GameLoader allianceGameLoader = new(new RandomProvider(0), sb.GetPath("Data.galleandata"), new ModInfo(new ModId("alliance"), "Alliance", "0.9", "Emanuel Wall", ImmutableSortedDictionary<Language, string>.Empty, [Language.English, Language.Polish]));
-        GameLoader nevendaarGameLoader = new(new RandomProvider(0), sb.GetPath("Data.galleandata"), new ModInfo(new ModId("nevendaar"), "Nevendaar", "1.2", "Ethan Petty", ImmutableSortedDictionary<Language, string>.Empty, [Language.Polish]));
+        GameLoader renegadesGameLoader = new(new RandomProvider(0), sb.GetPath("Data.galleandata"), new ModInfo(new ModId("renegades"), "Renegades", "1.2", "Ethan Petty", ImmutableSortedDictionary<Language, string>.Empty, [Language.Polish]));
         using GameViewModel gameViewModel = new TestGameViewModelBuilder()
-            .WithGameLoaders([gameLoader, allianceGameLoader, nevendaarGameLoader])
+            .WithGameLoaders([gameLoader, allianceGameLoader, renegadesGameLoader])
             .WithCustomScenarioStore(new CustomScenarioStore(sb.GetPath("scenarios")))
             .Build();
 
@@ -41,7 +41,7 @@ public sealed class ModSelectPromptViewModelTests
         Assert.That(prompt.Items, Is.EqualTo([
             new ModSelectItemViewModel(ModId: null, "Original game", Version: null, Author: null, Description: null, [Language.English, Language.Czech, Language.French, Language.German, Language.Italian, Language.Polish, Language.Russian, Language.Spanish]),
             new ModSelectItemViewModel(new ModId("alliance"), "Alliance", "0.9", "Emanuel Wall", Description: null, [Language.English, Language.Polish]),
-            new ModSelectItemViewModel(new ModId("nevendaar"), "Nevendaar", "1.2", "Ethan Petty", Description: null, [Language.Polish])
+            new ModSelectItemViewModel(new ModId("renegades"), "Renegades", "1.2", "Ethan Petty", Description: null, [Language.Polish])
         ]));
         Assert.That(prompt.SelectedItem, Is.EqualTo(new ModSelectItemViewModel(ModId: null, "Original game", Version: null, Author: null, Description: null, [Language.English, Language.Czech, Language.French, Language.German, Language.Italian, Language.Polish, Language.Russian, Language.Spanish])));
 
@@ -51,8 +51,8 @@ public sealed class ModSelectPromptViewModelTests
         CampaignSelectScreenViewModel modScreen = Assert.IsOfType<CampaignSelectScreenViewModel>(gameViewModel.TopScreen);
         CampaignSelectItemViewModel campaign = Assert.NotNull(modScreen.SelectedCampaign);
 
-        Assert.That(modScreen.Mod, Is.EqualTo(new ModInfo(new ModId("nevendaar"), "Nevendaar", "1.2", "Ethan Petty", ImmutableSortedDictionary<Language, string>.Empty, [Language.Polish])));
-        Assert.That(campaign.Campaign.Scenarios[0].ModId, Is.EqualTo(new ModId("nevendaar")));
+        Assert.That(modScreen.Mod, Is.EqualTo(new ModInfo(new ModId("renegades"), "Renegades", "1.2", "Ethan Petty", ImmutableSortedDictionary<Language, string>.Empty, [Language.Polish])));
+        Assert.That(campaign.Campaign.Scenarios[0].ModId, Is.EqualTo(new ModId("renegades")));
         Assert.That(gameViewModel.Screens, Is.EqualTo([modScreen]));
         Assert.That(screen.IsOpen, Is.False);
 
@@ -60,7 +60,7 @@ public sealed class ModSelectPromptViewModelTests
 
         ModSelectPromptViewModel modPrompt = Assert.IsOfType<ModSelectPromptViewModel>(gameViewModel.TopScreen);
 
-        Assert.That(modPrompt.SelectedItem, Is.EqualTo(new ModSelectItemViewModel(new ModId("nevendaar"), "Nevendaar", "1.2", "Ethan Petty", Description: null, [Language.Polish])));
+        Assert.That(modPrompt.SelectedItem, Is.EqualTo(new ModSelectItemViewModel(new ModId("renegades"), "Renegades", "1.2", "Ethan Petty", Description: null, [Language.Polish])));
 
         modPrompt.SelectedItem = modPrompt.Items[0];
         await modPrompt.SelectCommand.ExecuteAsync(null);
@@ -78,11 +78,11 @@ public sealed class ModSelectPromptViewModelTests
         using Sandbox sb = Sandbox.Create();
 
         ZipFile.ExtractToDirectory(GameDataCommon.Path, sb.GetPath("Data"));
-        sb.CreateDirectory("Data/Mods/nevendaar");
+        sb.CreateDirectory("Data/Mods/renegades");
         ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"));
 
         GameLoader gameLoader = new(new RandomProvider(0), GameDataCommon.Path, mod: null);
-        GameLoader modGameLoader = new(new RandomProvider(0), sb.GetPath("Data.galleandata"), new ModInfo(new ModId("nevendaar"), "Nevendaar", "1.2", "Ethan Petty", ImmutableSortedDictionary<Language, string>.Empty, [Language.Polish]));
+        GameLoader modGameLoader = new(new RandomProvider(0), sb.GetPath("Data.galleandata"), new ModInfo(new ModId("renegades"), "Renegades", "1.2", "Ethan Petty", ImmutableSortedDictionary<Language, string>.Empty, [Language.Polish]));
         using GameViewModel gameViewModel = new TestGameViewModelBuilder()
             .WithGameLoaders([gameLoader, modGameLoader])
             .WithCustomScenarioStore(new CustomScenarioStore(sb.GetPath("scenarios")))
@@ -107,11 +107,11 @@ public sealed class ModSelectPromptViewModelTests
         using Sandbox sb = Sandbox.Create();
 
         ZipFile.ExtractToDirectory(GameDataCommon.Path, sb.GetPath("Data"));
-        sb.CreateDirectory("Data/Mods/nevendaar");
+        sb.CreateDirectory("Data/Mods/renegades");
         ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"));
 
         GameLoader gameLoader = new(new RandomProvider(0), GameDataCommon.Path, mod: null);
-        GameLoader modGameLoader = new(new RandomProvider(0), sb.GetPath("Data.galleandata"), new ModInfo(new ModId("nevendaar"), "Nevendaar", "1.2", "Ethan Petty", ImmutableSortedDictionary<Language, string>.Empty, [Language.Polish]));
+        GameLoader modGameLoader = new(new RandomProvider(0), sb.GetPath("Data.galleandata"), new ModInfo(new ModId("renegades"), "Renegades", "1.2", "Ethan Petty", ImmutableSortedDictionary<Language, string>.Empty, [Language.Polish]));
         using GameViewModel gameViewModel = new TestGameViewModelBuilder()
             .WithGameLoaders([gameLoader, modGameLoader])
             .WithCustomScenarioStore(new CustomScenarioStore(sb.GetPath("scenarios")))
@@ -150,8 +150,8 @@ public sealed class ModSelectPromptViewModelTests
                 new Dictionary<Language, string> { [Language.Polish] = "Nowe klany.", [Language.English] = "New clans." }.ToImmutableSortedDictionary(),
                 [Language.English, Language.Polish]),
             new(
-                new ModId("nevendaar"),
-                "Nevendaar",
+                new ModId("renegades"),
+                "Renegades",
                 "1.2",
                 "Ethan Petty",
                 new Dictionary<Language, string> { [Language.Polish] = "Nowe jednostki." }.ToImmutableSortedDictionary(),
@@ -165,7 +165,7 @@ public sealed class ModSelectPromptViewModelTests
             new ModSelectItemViewModel(ModId: null, "Original game", Version: null, Author: null, Description: null, [Language.English, Language.Czech, Language.French, Language.German, Language.Italian, Language.Polish, Language.Russian, Language.Spanish]),
             new ModSelectItemViewModel(new ModId("alliance"), "Alliance", "0.9", "Emanuel Wall", "Новая сага.", [Language.English, Language.Polish]),
             new ModSelectItemViewModel(new ModId("clans"), "Clans", "1.0", Author: null, "New clans.", [Language.English, Language.Polish]),
-            new ModSelectItemViewModel(new ModId("nevendaar"), "Nevendaar", "1.2", "Ethan Petty", "Nowe jednostki.", [Language.Polish]),
+            new ModSelectItemViewModel(new ModId("renegades"), "Renegades", "1.2", "Ethan Petty", "Nowe jednostki.", [Language.Polish]),
             new ModSelectItemViewModel(new ModId("undead"), "Undead", "2.0", Author: null, Description: null, [Language.Russian])
         ]));
     }

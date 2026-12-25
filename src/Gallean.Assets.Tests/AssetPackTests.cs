@@ -939,24 +939,24 @@ public sealed class AssetPackTests
         AssetSpriteKey keptKey = new AssetSpriteKey.Ground(WorldMapTerrain.Elf) { ModId = null };
         AssetAnimationKey addedKey = new AssetAnimationKey.Water { ModId = null };
         AssetSoundKey voice = new AssetSoundKey.BriefingVoice(new ScenarioId("S108SC0000")) { ModId = null };
-        AssetSpriteKey modReplacedKey = new AssetSpriteKey.Ground(WorldMapTerrain.Human) { ModId = new ModId("nevendaar") };
-        AssetSpriteKey modKeptKey = new AssetSpriteKey.Ground(WorldMapTerrain.Elf) { ModId = new ModId("nevendaar") };
-        AssetAnimationKey modAddedKey = new AssetAnimationKey.Water { ModId = new ModId("nevendaar") };
-        AssetSoundKey modVoice = new AssetSoundKey.BriefingVoice(new ScenarioId("S108SC0000")) { ModId = new ModId("nevendaar") };
+        AssetSpriteKey modReplacedKey = new AssetSpriteKey.Ground(WorldMapTerrain.Human) { ModId = new ModId("renegades") };
+        AssetSpriteKey modKeptKey = new AssetSpriteKey.Ground(WorldMapTerrain.Elf) { ModId = new ModId("renegades") };
+        AssetAnimationKey modAddedKey = new AssetAnimationKey.Water { ModId = new ModId("renegades") };
+        AssetSoundKey modVoice = new AssetSoundKey.BriefingVoice(new ScenarioId("S108SC0000")) { ModId = new ModId("renegades") };
         AssetSpriteMetadata metadata = new(10, 12, PixelWidth: 0, PixelHeight: 0, 0, 0, Additive: false);
 
         using (AssetPack.Writer writer = AssetPack.Writer.Create(sb.GetPath("test.galleanpack"), sparse: false, new DateTimeOffset(2026, 1, 2, 3, 4, 5, TimeSpan.Zero), "0.1.0+2d40300"))
         {
-            writer.AddSprite("ground/human#nevendaar", MakeFrame(metadata, MakeImage(20, 24, [4])), []);
+            writer.AddSprite("ground/human#renegades", MakeFrame(metadata, MakeImage(20, 24, [4])), []);
             writer.AddSprite("ground/human#alliance", MakeFrame(metadata, MakeImage(30, 36, [6])), []);
             writer.AddSprite("ground/human", MakeFrame(metadata, MakeImage(10, 12, [1])), []);
             writer.AddSprite("ground/elf", MakeFrame(metadata, MakeImage(10, 12, [3])), []);
             writer.AddAnimation(
-                "water#nevendaar",
+                "water#renegades",
                 new AssetAnimationMetadata(1, 10, 12, 0, 0, null, null),
                 [MakeFrame(metadata, MakeImage(10, 12, [5]))],
                 []);
-            writer.AddSound("briefing-voice/s108sc0000#nevendaar", MakeSound([8, 8]));
+            writer.AddSound("briefing-voice/s108sc0000#renegades", MakeSound([8, 8]));
             writer.AddSound("briefing-voice/s108sc0000", MakeSound([1, 1]));
             writer.AddSound("briefing-voice/s108sc0000@de", MakeSound([2, 2]));
 
@@ -1189,15 +1189,15 @@ public sealed class AssetPackTests
 
         Assert.That(FormatIcon(Assert.NotNull(source.TryGetIcon(leadership))), Is.EqualTo("24 - [#c0a040 NonZero M2 2H22V22Z]"));
         Assert.That(FormatIcon(Assert.NotNull(source.TryGetIcon(leadership with { ModId = new ModId("mns") }))), Is.EqualTo("100 - [#802020 NonZero M5 5H95V95Z]"));
-        Assert.That(FormatIcon(Assert.NotNull(source.TryGetIcon(leadership with { ModId = new ModId("nevendaar") }))), Is.EqualTo("24 - [#c0a040 NonZero M2 2H22V22Z]"));
+        Assert.That(FormatIcon(Assert.NotNull(source.TryGetIcon(leadership with { ModId = new ModId("renegades") }))), Is.EqualTo("24 - [#c0a040 NonZero M2 2H22V22Z]"));
         Assert.That(source.TryGetIcon(vampirism), Is.Null);
         Assert.That(FormatIcon(Assert.NotNull(source.TryGetIcon(vampirism with { ModId = new ModId("mns") }))), Is.EqualTo("38.4 - [#6a5a7a EvenOdd M0 0H8V8Z, #1e140e NonZero M1 1h2v2z]"));
         Assert.That(FormatIcon(Assert.NotNull(source.TryGetIcon(fire))), Is.EqualTo("24 - [#c04010 NonZero M3 3H21V21Z]"));
         Assert.That(FormatIcon(Assert.NotNull(source.TryGetIcon(fire with { ModId = new ModId("mns") }))), Is.EqualTo("100 - [#a02000 NonZero M7 7H93V93Z]"));
-        Assert.That(FormatIcon(Assert.NotNull(source.TryGetIcon(fire with { ModId = new ModId("nevendaar") }))), Is.EqualTo("24 - [#c04010 NonZero M3 3H21V21Z]"));
+        Assert.That(FormatIcon(Assert.NotNull(source.TryGetIcon(fire with { ModId = new ModId("renegades") }))), Is.EqualTo("24 - [#c04010 NonZero M3 3H21V21Z]"));
         Assert.That(source.TryGetIcon(magic), Is.Null);
         Assert.That(FormatIcon(Assert.NotNull(source.TryGetIcon(magic with { ModId = new ModId("mns") }))), Is.EqualTo("48 - [#5040a0 EvenOdd M4 4H44V44Z]"));
-        Assert.That(source.TryGetIcon(magic with { ModId = new ModId("nevendaar") }), Is.Null);
+        Assert.That(source.TryGetIcon(magic with { ModId = new ModId("renegades") }), Is.Null);
     }
 
     [Test]

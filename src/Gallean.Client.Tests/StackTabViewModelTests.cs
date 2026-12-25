@@ -7052,11 +7052,11 @@ public sealed class StackTabViewModelTests
         using Sandbox sb = Sandbox.Create();
 
         ZipFile.ExtractToDirectory(GameDataCommon.Path, sb.GetPath("Data"));
-        sb.CreateDirectory("Data/Mods/nevendaar/Globals");
-        sb.CreateDirectory("Data/Mods/nevendaar/Interf");
-        sb.CreateDirectory("Data/Mods/nevendaar/Languages/ru/Globals");
-        File.Copy(sb.GetPath("Data/Globals/Tglobal.json"), sb.GetPath("Data/Mods/nevendaar/Globals/Tglobal.json"));
-        sb.WriteTextFile("Data/Mods/nevendaar/Interf/TApp.json", """
+        sb.CreateDirectory("Data/Mods/renegades/Globals");
+        sb.CreateDirectory("Data/Mods/renegades/Interf");
+        sb.CreateDirectory("Data/Mods/renegades/Languages/ru/Globals");
+        File.Copy(sb.GetPath("Data/Globals/Tglobal.json"), sb.GetPath("Data/Mods/renegades/Globals/Tglobal.json"));
+        sb.WriteTextFile("Data/Mods/renegades/Interf/TApp.json", """
             {
               "formatVersion": 1,
               "rows": [
@@ -7065,7 +7065,7 @@ public sealed class StackTabViewModelTests
               ]
             }
             """);
-        sb.WriteTextFile("Data/Mods/nevendaar/Languages/ru/Globals/Tglobal.json", """
+        sb.WriteTextFile("Data/Mods/renegades/Languages/ru/Globals/Tglobal.json", """
             {
               "formatVersion": 1,
               "rows": [
@@ -7092,7 +7092,7 @@ public sealed class StackTabViewModelTests
         ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"), CompressionLevel.NoCompression, includeBaseDirectory: false);
 
         GameLoader gameLoader = new(new RandomProvider(0), GameDataCommon.Path, mod: null);
-        GameLoader modGameLoader = new(new RandomProvider(0), sb.GetPath("Data.galleandata"), new ModInfo(new ModId("nevendaar"), "Nevendaar", "1.2", "Ethan Petty", ImmutableSortedDictionary<Language, string>.Empty, [Language.English, Language.Russian]));
+        GameLoader modGameLoader = new(new RandomProvider(0), sb.GetPath("Data.galleandata"), new ModInfo(new ModId("renegades"), "Renegades", "1.2", "Ethan Petty", ImmutableSortedDictionary<Language, string>.Empty, [Language.English, Language.Russian]));
 
         (GameSession session, IGameTextProvider originalTexts) = gameLoader.LoadScenario(GameLoader.TutorialScenarioId, customScenario: null, worldState: null, Language.English);
         IGameTextProvider englishTexts = modGameLoader.LoadTexts(GameLoader.TutorialScenarioId, customScenario: null, Language.English);

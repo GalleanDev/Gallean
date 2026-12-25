@@ -454,13 +454,13 @@ public sealed class AssetKeyTests
         {
             Assert.That(AssetIconKey.Parse("attack-source-icon/8", null), Is.EqualTo(new AssetIconKey.AttackSource(new UnitAttackSource(8)) { ModId = null }));
             Assert.That(AssetIconKey.Parse("attack-source-icon/8#mns", null), Is.EqualTo(new AssetIconKey.AttackSource(new UnitAttackSource(8)) { ModId = new ModId("mns") }));
-            Assert.That(AssetKey.Parse("attack-source-icon/31#nevendaar", null), Is.EqualTo(new AssetIconKey.AttackSource(new UnitAttackSource(31)) { ModId = new ModId("nevendaar") }));
+            Assert.That(AssetKey.Parse("attack-source-icon/31#renegades", null), Is.EqualTo(new AssetIconKey.AttackSource(new UnitAttackSource(31)) { ModId = new ModId("renegades") }));
             Assert.That(AssetIconKey.TryParse("attack-source-icon", null, out _), Is.False);
             Assert.That(AssetIconKey.TryParse("attack-source-icon/fire", null, out _), Is.False);
             Assert.That(AssetIconKey.TryParse("attack-source-icon/08", null, out _), Is.False);
             Assert.That(AssetIconKey.Parse("modifier-icon/g040um0317", null), Is.EqualTo(new AssetIconKey.Modifier(new UnitModifierDefinitionId("G040UM0317")) { ModId = null }));
             Assert.That(AssetIconKey.Parse("modifier-icon/g040um0317#mns", null), Is.EqualTo(new AssetIconKey.Modifier(new UnitModifierDefinitionId("G040UM0317")) { ModId = new ModId("mns") }));
-            Assert.That(AssetKey.Parse("modifier-icon/g040um0317#nevendaar", null), Is.EqualTo(new AssetIconKey.Modifier(new UnitModifierDefinitionId("G040UM0317")) { ModId = new ModId("nevendaar") }));
+            Assert.That(AssetKey.Parse("modifier-icon/g040um0317#renegades", null), Is.EqualTo(new AssetIconKey.Modifier(new UnitModifierDefinitionId("G040UM0317")) { ModId = new ModId("renegades") }));
             Assert.That(AssetIconKey.TryParse("modifier-icon", null, out _), Is.False);
             Assert.That(AssetIconKey.TryParse("modifier-icon/G040UM0317", null, out _), Is.False);
             Assert.That(AssetIconKey.TryParse("spell-icon/g000ss0001", null, out _), Is.False);
@@ -569,28 +569,28 @@ public sealed class AssetKeyTests
     [Test]
     public void ModTest()
     {
-        AssetKey ground = new Ground(WorldMapTerrain.Human) { ModId = new ModId("nevendaar") };
-        AssetKey water = new Water { ModId = new ModId("nevendaar") };
-        AssetKey voice = new BriefingVoice(new ScenarioId("S108SC0000")) { ModId = new ModId("nevendaar"), Language = Language.German };
-        Cursor cursor = new(CursorType.Visit) { ModId = new ModId("nevendaar") };
-        AssetKey startupVideo = new StartupVideo { ModId = new ModId("nevendaar") };
-        AssetKey startupMusic = new StartupMusic { ModId = new ModId("nevendaar") };
+        AssetKey ground = new Ground(WorldMapTerrain.Human) { ModId = new ModId("renegades") };
+        AssetKey water = new Water { ModId = new ModId("renegades") };
+        AssetKey voice = new BriefingVoice(new ScenarioId("S108SC0000")) { ModId = new ModId("renegades"), Language = Language.German };
+        Cursor cursor = new(CursorType.Visit) { ModId = new ModId("renegades") };
+        AssetKey startupVideo = new StartupVideo { ModId = new ModId("renegades") };
+        AssetKey startupMusic = new StartupMusic { ModId = new ModId("renegades") };
 
         using (Assert.EnterMultipleScope())
         {
-            Assert.That(ground.CanonicalId, Is.EqualTo("ground/human#nevendaar"));
-            Assert.That(water.CanonicalId, Is.EqualTo("water#nevendaar"));
-            Assert.That(voice.CanonicalId, Is.EqualTo("briefing-voice/s108sc0000#nevendaar@de"));
-            Assert.That(cursor.Arrow.CanonicalId, Is.EqualTo("cursor/default#nevendaar"));
-            Assert.That(startupVideo.CanonicalId, Is.EqualTo("startup-video#nevendaar"));
-            Assert.That(startupMusic.CanonicalId, Is.EqualTo("startup-music#nevendaar"));
-            Assert.That(AssetKey.Parse("ground/human#nevendaar", null), Is.EqualTo(ground));
-            Assert.That(AssetKey.Parse("water#nevendaar", null), Is.EqualTo(water));
-            Assert.That(AssetKey.Parse("briefing-voice/s108sc0000#nevendaar@de", null), Is.EqualTo(voice));
-            Assert.That(AssetKey.Parse("startup-video#nevendaar", null), Is.EqualTo(startupVideo));
-            Assert.That(AssetKey.Parse("startup-music#nevendaar", null), Is.EqualTo(startupMusic));
+            Assert.That(ground.CanonicalId, Is.EqualTo("ground/human#renegades"));
+            Assert.That(water.CanonicalId, Is.EqualTo("water#renegades"));
+            Assert.That(voice.CanonicalId, Is.EqualTo("briefing-voice/s108sc0000#renegades@de"));
+            Assert.That(cursor.Arrow.CanonicalId, Is.EqualTo("cursor/default#renegades"));
+            Assert.That(startupVideo.CanonicalId, Is.EqualTo("startup-video#renegades"));
+            Assert.That(startupMusic.CanonicalId, Is.EqualTo("startup-music#renegades"));
+            Assert.That(AssetKey.Parse("ground/human#renegades", null), Is.EqualTo(ground));
+            Assert.That(AssetKey.Parse("water#renegades", null), Is.EqualTo(water));
+            Assert.That(AssetKey.Parse("briefing-voice/s108sc0000#renegades@de", null), Is.EqualTo(voice));
+            Assert.That(AssetKey.Parse("startup-video#renegades", null), Is.EqualTo(startupVideo));
+            Assert.That(AssetKey.Parse("startup-music#renegades", null), Is.EqualTo(startupMusic));
             Assert.That(AssetKey.Parse("ground/human", null), Is.EqualTo(new Ground(WorldMapTerrain.Human) { ModId = null }));
-            Assert.That(AssetKey.TryParse("briefing-voice/s108sc0000@de#nevendaar", null, out _), Is.False);
+            Assert.That(AssetKey.TryParse("briefing-voice/s108sc0000@de#renegades", null, out _), Is.False);
         }
     }
 }
