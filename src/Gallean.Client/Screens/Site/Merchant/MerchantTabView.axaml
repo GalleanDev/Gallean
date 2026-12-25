@@ -108,12 +108,12 @@
                       Orientation="Horizontal"
                       HorizontalAlignment="Center"
                       Margin="0,12,0,8">
-            <Button Classes="pill"
+            <Button Classes="pill iron"
                     Content="{local:Text 'Sell all'}"
                     Command="{Binding SellAllCommand}"
                     local:PlateChrome.TextureSeed="1"
                     MinWidth="140" />
-            <Button Classes="pill"
+            <Button Classes="pill iron"
                     Content="{local:Text 'Sell valuables'}"
                     Command="{Binding SellValuablesCommand}"
                     local:PlateChrome.TextureSeed="2"

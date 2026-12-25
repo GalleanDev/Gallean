@@ -45,7 +45,7 @@
 
         <local:PriceButton Grid.Column="2"
                            Grid.Row="1"
-                           Classes="pill"
+                           Classes="pill iron primary"
                            Content="{Binding ActionText}"
                            Status="{Binding Status}"
                            Command="{Binding ActCommand}"

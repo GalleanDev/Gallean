@@ -1801,6 +1801,23 @@
     <Setter Property="BorderBrush" Value="{StaticResource FieldBorderGradientBrush}" />
   </Style>
 
+  <Style Selector="TextBox.iron">
+    <Setter Property="Background" Value="{StaticResource IronComboBoxFaceGradientBrush}" />
+    <Setter Property="BorderBrush" Value="{StaticResource IronComboBoxBorderGradientBrush}" />
+  </Style>
+  <Style Selector="TextBox.iron:pointerover /template/ Border#PART_BorderElement">
+    <Setter Property="Background" Value="{StaticResource IronComboBoxHoverFaceGradientBrush}" />
+    <Setter Property="BorderBrush" Value="{StaticResource IronComboBoxBorderGradientBrush}" />
+  </Style>
+  <Style Selector="TextBox.iron:focus /template/ Border#PART_BorderElement">
+    <Setter Property="Background" Value="{StaticResource IronComboBoxHoverFaceGradientBrush}" />
+    <Setter Property="BorderBrush" Value="{StaticResource IronComboBoxOpenBorderBrush}" />
+  </Style>
+  <Style Selector="TextBox.iron:disabled /template/ Border#PART_BorderElement">
+    <Setter Property="Background" Value="{StaticResource IronComboBoxFaceGradientBrush}" />
+    <Setter Property="BorderBrush" Value="{StaticResource IronComboBoxBorderGradientBrush}" />
+  </Style>
+
   <Style Selector="local|ModalFrameDecorator">
     <Setter Property="Background" Value="{StaticResource ModalBodyGradientBrush}" />
     <Setter Property="OutlineBrush" Value="{StaticResource ModalBorderOutlineBrush}" />

@@ -94,7 +94,7 @@
                                         Margin="0,0,16,0"
                                         VerticalAlignment="Center" />
                         <local:PriceButton Grid.Column="1"
-                                           Classes="pill"
+                                           Classes="pill iron primary"
                                            Content="{Binding ActionText}"
                                            Status="{Binding Status}"
                                            Command="{Binding ActCommand}"
