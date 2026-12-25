@@ -122,11 +122,11 @@
                 <ContentControl Grid.Column="2" Content="{Binding ModTag}" HorizontalAlignment="Left" VerticalAlignment="Center">
                   <ContentControl.ContentTemplate>
                     <DataTemplate x:DataType="local:ScenarioSelectModTagViewModel">
-                      <Border Classes="row-tag" Margin="0,0,16,0">
+                      <Border Classes="row-tag" MaxWidth="104" Margin="0,0,16,0">
                         <Border.BorderBrush>
                           <SolidColorBrush Color="{Binding Color}" Opacity="0.55" />
                         </Border.BorderBrush>
-                        <TextBlock Text="{Binding Name}">
+                        <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis">
                           <TextBlock.Foreground>
                             <SolidColorBrush Color="{Binding Color}" />
                           </TextBlock.Foreground>
