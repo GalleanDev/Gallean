@@ -891,4 +891,101 @@ public sealed class BuildingTabViewModelTests
                 "secondary: unit-face/defender | details: Defender"
             ]));
     }
+
+    [Test]
+    public void CommonBuildingUnitTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(1, 1);
+        WorldResourceSet cost = new(100, 0, 0, 0, 0, 0);
+        WorldPlayerBuildingDefinitionId templeId = new("bb01");
+        WorldPlayerBuildingDefinitionId magicTowerId = new("bb02");
+        WorldPlayerBuildingDefinitionId trainingGroundId = new("bb03");
+
+        UnitDefinition acolyte = TestHelpers.SimpleUnitDefinition("Acolyte", maxHitpoints: 50, initiative: 10, damage: 20) with
+        {
+            NameTextId = new GlobalTextId("Acolyte")
+        };
+
+        UnitDefinition priest = TestHelpers.SimpleUnitDefinition("Priest", maxHitpoints: 75, initiative: 10, damage: 40) with
+        {
+            NameTextId = new GlobalTextId("Priest"),
+            PreviousUnitId = acolyte.Id
+        };
+
+        UnitDefinition cleric = TestHelpers.SimpleUnitDefinition("Cleric", maxHitpoints: 70, initiative: 10, damage: 20) with
+        {
+            NameTextId = new GlobalTextId("Cleric"),
+            PreviousUnitId = acolyte.Id
+        };
+
+        UnitDefinition spearman = TestHelpers.SimpleUnitDefinition("Spearman", maxHitpoints: 100, initiative: 50, damage: 25) with
+        {
+            NameTextId = new GlobalTextId("Spearman"),
+            RequiredBuildingId = trainingGroundId
+        };
+
+        UnitDefinition militia = TestHelpers.SimpleUnitDefinition("Militia", maxHitpoints: 90, initiative: 50, damage: 20) with
+        {
+            NameTextId = new GlobalTextId("Militia"),
+            RequiredBuildingId = trainingGroundId
+        };
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Human, map) with
+        {
+            Resources = new WorldResourceSet(500, 0, 0, 0, 0, 0),
+            Buildings = new WorldPlayerBuildings([templeId, magicTowerId, trainingGroundId], [])
+        };
+
+        (GameSession session, _) = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithDefinition(BuildingDefinition(templeId, "Temple", null, null, 1, cost, [priest.Id, cleric.Id]) with { Category = WorldPlayerBuildingCategory.Heal })
+            .WithDefinition(BuildingDefinition(magicTowerId, "Magic Tower", null, null, 1, cost, []) with { Category = WorldPlayerBuildingCategory.Spell })
+            .WithDefinition(BuildingDefinition(trainingGroundId, "Training Ground", null, null, 1, cost, [spearman.Id, militia.Id]))
+            .WithDefinition(acolyte)
+            .WithDefinition(priest)
+            .WithDefinition(cleric)
+            .WithDefinition(spearman)
+            .WithDefinition(militia)
+            .BuildSession();
+
+        session.World.DispatchCommand(new WorldStartGameCommand());
+
+        GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
+        GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
+        ManagementScreenViewModel management = new(gameModel, gameViewModel, ManagementScreenType.Buildings, null, ScreenMusic.Keep, null, owner => new BuildingTabViewModel(gameModel, gameViewModel, owner));
+        BuildingTabViewModel screen = Assert.IsOfType<BuildingTabViewModel>(management.Tab);
+
+        screen.SelectBuildingCommand.Execute(screen.Graph.Nodes[0]);
+
+        Assert.That(
+            FormatDetails(screen),
+            Is.EqualTo([
+                "Temple | constructible | Priest, Cleric | Building | 100 gold | affordable | building-icon/bb01",
+                "details: Temple | building-icon/bb01 | description",
+                "secondary: unit-face/priest | details: Priest"
+            ]));
+
+        screen.SelectBuildingCommand.Execute(screen.Graph.Nodes[1]);
+
+        Assert.That(
+            FormatDetails(screen),
+            Is.EqualTo([
+                "Magic Tower | constructible |  | Building | 100 gold | affordable | building-icon/bb02",
+                "details: Magic Tower | building-icon/bb02 | description"
+            ]));
+
+        Assert.That(screen.Graph.Nodes[1].SecondaryUnit, Is.Null);
+
+        screen.SelectBuildingCommand.Execute(screen.Graph.Nodes[2]);
+
+        Assert.That(
+            FormatDetails(screen),
+            Is.EqualTo([
+                "Training Ground | constructible | Spearman, Militia | Building | 100 gold | affordable | unit-face/spearman",
+                "details: Spearman",
+                "secondary: unit-face/militia | details: Militia"
+            ]));
+    }
 }

@@ -1,5 +1,6 @@
 using Avalonia.Media;
 using CommunityToolkit.Mvvm.ComponentModel;
+using Gallean.Engine;
 
 namespace Gallean.Client;
 
@@ -10,6 +11,7 @@ internal sealed partial class BuildingNodeViewModel : ObservableObject, Building
         ModId? modId,
         string name,
         TextSpans description,
+        WorldPlayerBuildingCategory category,
         string levelText,
         WorldResourceSet cost,
         WorldResourceSet resources,
@@ -38,8 +40,19 @@ internal sealed partial class BuildingNodeViewModel : ObservableObject, Building
         Y = y;
         LockedText = lockedText;
         LockedIds = lockedIds;
-        PortraitKey = ResolvePortraitKey(units, IconKey);
-        SecondaryUnit = units.Count > 1 ? units[1] : null;
+
+        if (category == WorldPlayerBuildingCategory.Unit)
+        {
+            PrimaryUnit = units.Count > 0 ? units[0] : null;
+            SecondaryUnit = units.Count > 1 ? units[1] : null;
+        }
+        else
+        {
+            PrimaryUnit = null;
+            SecondaryUnit = units.Count > 0 ? units[0] : null;
+        }
+
+        PortraitKey = ResolvePortraitKey(PrimaryUnit, IconKey);
     }
 
     private static string BuiltText => Tr("Built");
@@ -49,6 +62,7 @@ internal sealed partial class BuildingNodeViewModel : ObservableObject, Building
     public WorldPlayerBuildingDefinitionId? BuildingId { get; }
     public AssetSpriteKey.BuildingIcon? IconKey { get; }
     public AssetSpriteKey? PortraitKey { get; }
+    public BuildingUnitViewModel? PrimaryUnit { get; }
     public BuildingUnitViewModel? SecondaryUnit { get; }
     public string Name { get; }
     public TextSpans Description { get; }
@@ -80,9 +94,9 @@ internal sealed partial class BuildingNodeViewModel : ObservableObject, Building
     {
         get
         {
-            if (Units.Count > 0)
+            if (PrimaryUnit is not null)
             {
-                return Units[0].Details;
+                return PrimaryUnit.Details;
             }
             else if (IconKey is not null)
             {
@@ -104,11 +118,11 @@ internal sealed partial class BuildingNodeViewModel : ObservableObject, Building
     [ObservableProperty]
     public partial bool IsSelectionLocked { get; set; }
 
-    private static AssetSpriteKey? ResolvePortraitKey(IReadOnlyList<BuildingUnitViewModel> units, AssetSpriteKey.BuildingIcon? iconKey)
+    private static AssetSpriteKey? ResolvePortraitKey(BuildingUnitViewModel? primaryUnit, AssetSpriteKey.BuildingIcon? iconKey)
     {
-        if (units.Count > 0)
+        if (primaryUnit is not null)
         {
-            return units[0].FaceKey;
+            return primaryUnit.FaceKey;
         }
         else
         {
