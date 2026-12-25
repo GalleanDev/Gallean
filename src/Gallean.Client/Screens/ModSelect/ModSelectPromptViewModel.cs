@@ -7,11 +7,11 @@ namespace Gallean.Client;
 
 internal sealed partial class ModSelectPromptViewModel : AbstractScreenViewModel
 {
-    private readonly Func<ModId?, Task> select;
+    private readonly Func<ModId?, Task> selectFunc;
 
-    public ModSelectPromptViewModel(IReadOnlyList<ModInfo> mods, ModId? selectedModId, Func<ModId?, Task> select)
+    public ModSelectPromptViewModel(IReadOnlyList<ModInfo> mods, ModId? selectedModId, Func<ModId?, Task> selectFunc)
     {
-        this.select = select;
+        this.selectFunc = selectFunc;
 
         Items = BuildItems(mods);
         SelectedItem = Items.FirstOrDefault(item => item.ModId == selectedModId);
@@ -54,7 +54,7 @@ internal sealed partial class ModSelectPromptViewModel : AbstractScreenViewModel
 
         CloseSelf();
 
-        await select(item.ModId);
+        await selectFunc(item.ModId);
     }
 
     private bool HasSelectedItem()
