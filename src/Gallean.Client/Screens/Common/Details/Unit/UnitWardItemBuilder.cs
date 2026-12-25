@@ -19,7 +19,7 @@ internal static class UnitWardItemBuilder
         (IconMoniker icon, Color color) = ward.AttackType switch
         {
             UnitAttackType.Damage => (IconMoniker.Damage, Theme.Common.PrimaryTextColor),
-            UnitAttackType.DrainLife => (IconMoniker.Hitpoint, Theme.Common.PrimaryTextColor),
+            UnitAttackType.DrainLife => (IconMoniker.DrainLife, Theme.Common.PrimaryTextColor),
             UnitAttackType.Paralyze => (IconMoniker.Paralyze, Theme.Battle.StatusEffect.ParalyzeColor),
             UnitAttackType.Heal => (IconMoniker.Heal, Theme.Battle.StatusEffect.CureColor),
             UnitAttackType.Fear => (IconMoniker.Retreat, Theme.Battle.StatusEffect.RetreatColor),
@@ -30,7 +30,7 @@ internal static class UnitWardItemBuilder
             UnitAttackType.Poison => (IconMoniker.Poison, Theme.Battle.StatusEffect.PoisonColor),
             UnitAttackType.Frostbite => (IconMoniker.Frostbite, Theme.Battle.StatusEffect.FrostbiteColor),
             UnitAttackType.Revive => (IconMoniker.Resurrect, Theme.Battle.StatusEffect.CureColor),
-            UnitAttackType.DrainLifeOverflow => (IconMoniker.Hitpoint, Theme.Common.PrimaryTextColor),
+            UnitAttackType.DrainLifeOverflow => (IconMoniker.DrainLifeOverflow, Theme.Common.PrimaryTextColor),
             UnitAttackType.Cure => (IconMoniker.Cure, Theme.Battle.StatusEffect.CureColor),
             UnitAttackType.Summon => (IconMoniker.Human, Theme.Common.PrimaryTextColor),
             UnitAttackType.ReduceLevel => (IconMoniker.ReduceLevel, Theme.Battle.StatusEffect.ReduceLevelColor),

@@ -46,6 +46,8 @@ internal enum IconMoniker
     Defend,
     Delete,
     DestroyRod,
+    DrainLife,
+    DrainLifeOverflow,
     Exchange,
     Exit,
     Expand,

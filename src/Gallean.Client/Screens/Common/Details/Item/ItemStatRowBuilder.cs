@@ -175,7 +175,7 @@ internal static partial class ItemStatRowBuilder
 
         if (modifier.Effects.DrainPercent != 0)
         {
-            yield return CreateRow(IconMoniker.Hitpoint, Tr("Drain life {0}%", modifier.Effects.DrainPercent));
+            yield return CreateRow(IconMoniker.DrainLife, Tr("Drain life {0}%", modifier.Effects.DrainPercent));
         }
 
         foreach (string criticalHit in UnitModifierFormatter.FormatCriticalHit(modifier.Effects))
@@ -197,7 +197,9 @@ internal static partial class ItemStatRowBuilder
 
         if (modifier.Effects.AttackConversion is not null)
         {
-            yield return CreateRow(IconMoniker.Damage, UnitModifierFormatter.FormatAttackConversion(modifier.Effects.AttackConversion.Value));
+            IconMoniker icon = GetAttackConversionIcon(modifier.Effects.AttackConversion.Value);
+
+            yield return CreateRow(icon, UnitModifierFormatter.FormatAttackConversion(modifier.Effects.AttackConversion.Value));
         }
 
         if (modifier.Effects.AttackReach is not null)
@@ -351,5 +353,17 @@ internal static partial class ItemStatRowBuilder
                 yield return CreateRow(LeaderAbilityIconResolver.Resolve(ability), LeaderAbilityFormatter.FormatName(ability, texts));
             }
         }
+    }
+
+    private static IconMoniker GetAttackConversionIcon(UnitAttackConversionType type)
+    {
+        return type switch
+        {
+            UnitAttackConversionType.Damage => IconMoniker.Damage,
+            UnitAttackConversionType.DrainLife => IconMoniker.DrainLife,
+            UnitAttackConversionType.DrainLifeOverflow => IconMoniker.DrainLifeOverflow,
+            UnitAttackConversionType.Heal => IconMoniker.Damage,
+            UnitAttackConversionType.Curse => IconMoniker.Damage
+        };
     }
 }

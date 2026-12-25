@@ -124,9 +124,9 @@ public sealed class UnitDetailsViewModelTests
                 new UnitWardItemViewModel(IconMoniker.ShatterArmor, "Shatter", Theme.Battle.StatusEffect.ShatterArmorColor, false)
             ],
             [
-                new UnitWardItemViewModel(IconMoniker.Hitpoint, "Drain life", Theme.Common.PrimaryTextColor, true),
+                new UnitWardItemViewModel(IconMoniker.DrainLife, "Drain life", Theme.Common.PrimaryTextColor, true),
                 new UnitWardItemViewModel(IconMoniker.Frostbite, "Frostbite", Theme.Battle.StatusEffect.FrostbiteColor, true),
-                new UnitWardItemViewModel(IconMoniker.Hitpoint, "Drain overflow", Theme.Common.PrimaryTextColor, true),
+                new UnitWardItemViewModel(IconMoniker.DrainLifeOverflow, "Drain overflow", Theme.Common.PrimaryTextColor, true),
                 new UnitWardItemViewModel(IconMoniker.Blister, "Blister", Theme.Battle.StatusEffect.BlisterColor, true)
             ]),
             null,

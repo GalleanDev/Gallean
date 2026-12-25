@@ -94,7 +94,7 @@ public sealed class ItemDetailsViewModelTests
             Attack: null,
             Summons: [],
             [
-                new StatRowViewModel(IconMoniker.Hitpoint, "Drain life 25%", new StatValueViewModel(TextSpans.Empty, 0), null, null, null)
+                new StatRowViewModel(IconMoniker.DrainLife, "Drain life 25%", new StatValueViewModel(TextSpans.Empty, 0), null, null, null)
             ],
             SpellEffect: null,
             CastingCost: null,
@@ -171,5 +171,73 @@ public sealed class ItemDetailsViewModelTests
             SpellEffect: null,
             CastingCost: null,
             new ResourceSetViewModel(WorldResourceSet.Empty with { Gold = 300 }, ResourceSetProjection.All))));
+    }
+
+    [Test]
+    public void DrainEffectsTest()
+    {
+        UnitModifierDefinition modifier = TestHelpers.SimpleModifier("modifier") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                Hitpoints = new UnitStatModifier(20, 0, 0),
+                Wards =
+                [
+                    new UnitAttackClassWard(UnitAttackType.DrainLife, UnitWardCategory.Once),
+                    new UnitAttackClassWard(UnitAttackType.DrainLifeOverflow, UnitWardCategory.Always)
+                ],
+                DrainPercent = 25
+            },
+            ConditionalEffects =
+            [
+                new UnitModifierConditionalEffects(
+                    [],
+                    TestHelpers.SimpleModifierEffects() with { AttackConversion = UnitAttackConversionType.DrainLife },
+                    IsSecondaryAttack: false,
+                    IsWoundScaled: false)
+            ]
+        };
+        UnitModifierDefinition overflowModifier = TestHelpers.SimpleModifier("overflow-modifier") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with { AttackConversion = UnitAttackConversionType.DrainLifeOverflow }
+        };
+
+        ItemDefinition shield = new(
+            new ItemDefinitionId("shield"),
+            new GlobalTextId("Blood Shield"),
+            new GlobalTextId("Drinks blood."),
+            ItemCategory.Armor,
+            WorldResourceSet.Empty with { Gold = 300 },
+            EquipmentModifierId: modifier.Id,
+            EquipmentAttackId: null,
+            Effect: null,
+            AnimationUnitId: null);
+        ItemDefinition chalice = shield with { Id = new ItemDefinitionId("chalice"), EquipmentModifierId = overflowModifier.Id };
+
+        IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()
+            .AddUnitModifier(modifier)
+            .AddUnitModifier(overflowModifier)
+            .AddItem(shield)
+            .AddItem(chalice)
+            .Build();
+
+        ItemDetailsViewModel shieldDetails = ItemDetailsViewModel.Create(shield.Id, charges: null, WorldResourceSet.Empty, definitions, TestGameTextProvider.Instance);
+        ItemDetailsViewModel chaliceDetails = ItemDetailsViewModel.Create(chalice.Id, charges: null, WorldResourceSet.Empty, definitions, TestGameTextProvider.Instance);
+
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(shieldDetails.Stats, Is.EqualTo(
+            [
+                new StatRowViewModel(IconMoniker.Hitpoint, "Hit points", new StatValueViewModel(TextSpans.FromText("+20"), 0), null, null, null),
+                new StatRowViewModel(IconMoniker.DrainLife, "Ward against Drain life", new StatValueViewModel(TextSpans.Empty, 0), null, null, null),
+                new StatRowViewModel(IconMoniker.DrainLifeOverflow, "Immune to Drain overflow", new StatValueViewModel(TextSpans.Empty, 0), null, null, null),
+                new StatRowViewModel(IconMoniker.DrainLife, "Drain life 25%", new StatValueViewModel(TextSpans.Empty, 0), null, null, null),
+                new StatRowViewModel(IconMoniker.DrainLife, "Attack type: Drain life", new StatValueViewModel(TextSpans.Empty, 0), null, null, null)
+            ]));
+            Assert.That(chaliceDetails.Stats, Is.EqualTo(
+            [
+                new StatRowViewModel(IconMoniker.DrainLifeOverflow, "Attack type: Drain overflow", new StatValueViewModel(TextSpans.Empty, 0), null, null, null)
+            ]));
+        }
     }
 }
