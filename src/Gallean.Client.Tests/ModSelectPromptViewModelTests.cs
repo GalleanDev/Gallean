@@ -169,4 +169,26 @@ public sealed class ModSelectPromptViewModelTests
             new ModSelectItemViewModel(new ModId("undead"), "Undead", "2.0", Author: null, Description: null, [Language.Russian])
         ]));
     }
+
+    [Test]
+    public void OrderTest()
+    {
+        ModInfo[] mods =
+        [
+            new(new ModId("alliance"), "Renegades", "1.2", "Ethan Petty", ImmutableSortedDictionary<Language, string>.Empty, [Language.Polish]),
+            new(new ModId("clans-2"), "Clans", "2.0", Author: null, ImmutableSortedDictionary<Language, string>.Empty, [Language.English]),
+            new(new ModId("clans-1"), "Clans", "1.0", Author: null, ImmutableSortedDictionary<Language, string>.Empty, [Language.English]),
+            new(new ModId("renegades"), "alliance", "0.9", "Emanuel Wall", ImmutableSortedDictionary<Language, string>.Empty, [Language.English, Language.Polish])
+        ];
+
+        ModSelectPromptViewModel prompt = new(mods, selectedModId: null, Language.English, async _ => { });
+
+        Assert.That(prompt.Items, Is.EqualTo([
+            new ModSelectItemViewModel(ModId: null, "Original game", Version: null, Author: null, Description: null, [Language.English, Language.Czech, Language.French, Language.German, Language.Italian, Language.Polish, Language.Russian, Language.Spanish]),
+            new ModSelectItemViewModel(new ModId("renegades"), "alliance", "0.9", "Emanuel Wall", Description: null, [Language.English, Language.Polish]),
+            new ModSelectItemViewModel(new ModId("clans-1"), "Clans", "1.0", Author: null, Description: null, [Language.English]),
+            new ModSelectItemViewModel(new ModId("clans-2"), "Clans", "2.0", Author: null, Description: null, [Language.English]),
+            new ModSelectItemViewModel(new ModId("alliance"), "Renegades", "1.2", "Ethan Petty", Description: null, [Language.Polish])
+        ]));
+    }
 }

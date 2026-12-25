@@ -31,7 +31,11 @@ internal sealed partial class ModSelectPromptViewModel : AbstractScreenViewModel
     {
         List<ModSelectItemViewModel> items = [new(ModId: null, Tr("Original game"), Version: null, Author: null, Description: null, Enum.GetValues<Language>())];
 
-        foreach (ModInfo mod in mods)
+        List<ModInfo> orderedMods = [.. mods];
+
+        orderedMods.Sort(CompareMods);
+
+        foreach (ModInfo mod in orderedMods)
         {
             string? description =
                 mod.Description.GetValueOrDefault(language) ??
@@ -42,6 +46,25 @@ internal sealed partial class ModSelectPromptViewModel : AbstractScreenViewModel
         }
 
         return items;
+    }
+
+    private static int CompareMods(ModInfo left, ModInfo right)
+    {
+        int rv;
+
+        rv = string.Compare(left.Name, right.Name, StringComparison.OrdinalIgnoreCase);
+        if (rv != 0)
+        {
+            return rv;
+        }
+
+        rv = string.CompareOrdinal(left.Id.Value, right.Id.Value);
+        if (rv != 0)
+        {
+            return rv;
+        }
+
+        return 0;
     }
 
     protected override bool TryClose()
