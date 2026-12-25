@@ -8,10 +8,8 @@ namespace Gallean.Client;
 
 internal sealed class MainMenuBackgroundRenderOperation(
     Rect destination,
-    Sprite sprite,
-    SKImage normal,
-    SKImage depth,
-    SKImage albedo,
+    IAssetProvider assets,
+    AssetSpriteKey key,
     MainMenuBackgroundLighting lighting,
     TimeSpan time) : ICustomDrawOperation
 {
@@ -40,11 +38,16 @@ internal sealed class MainMenuBackgroundRenderOperation(
 
     public void Render(ImmediateDrawingContext context)
     {
-        using ISkiaSharpApiLease lease = context.GetSkiaApiLease();
-        using SKShader shader = BuildShader();
-        using SKPaint paint = new() { Shader = shader, Color = new SKColor(byte.MaxValue, byte.MaxValue, byte.MaxValue, ToAlpha(lease.CurrentOpacity)) };
+        using AssetCache<Sprite>.Lease? sprite = assets.GetOptionalSprite(key);
 
-        lease.SkCanvas.DrawRect(destination.ToSKRect(), paint);
+        if (sprite is not null)
+        {
+            using ISkiaSharpApiLease lease = context.GetSkiaApiLease();
+            using SKShader shader = BuildShader(sprite.Value);
+            using SKPaint paint = new() { Shader = shader, Color = new SKColor(byte.MaxValue, byte.MaxValue, byte.MaxValue, ToAlpha(lease.CurrentOpacity)) };
+
+            lease.SkCanvas.DrawRect(destination.ToSKRect(), paint);
+        }
     }
 
     private static byte ToAlpha(double opacity)
@@ -80,7 +83,25 @@ internal sealed class MainMenuBackgroundRenderOperation(
         return image.ToShader(SKShaderTileMode.Clamp, SKShaderTileMode.Clamp, RenderSamplingOptions.Linear, imageToDestination);
     }
 
-    private SKShader BuildShader()
+    private SKShader BuildShader(Sprite sprite)
+    {
+        if (sprite.Normal is not null &&
+            sprite.Depth is not null &&
+            sprite.Albedo is not null)
+        {
+            return BuildLitShader(sprite, sprite.Normal, sprite.Depth, sprite.Albedo);
+        }
+        else
+        {
+            return BuildImageShader(sprite.Image);
+        }
+    }
+
+    private SKShader BuildLitShader(
+        Sprite sprite,
+        SKImage normal,
+        SKImage depth,
+        SKImage albedo)
     {
         double scaleX = destination.Width / sprite.Metadata.Width;
         double scaleY = destination.Height / sprite.Metadata.Height;

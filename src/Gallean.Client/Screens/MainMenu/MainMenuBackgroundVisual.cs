@@ -82,20 +82,14 @@ internal sealed partial class MainMenuBackgroundVisual : AbstractAnimatedVisual
     {
         base.Render(context);
 
-        if (sprite is not null && Bounds is { Width: > 0, Height: > 0 })
-        {
-            Rect destination = new(Bounds.Size);
+        IAssetProvider? assets = AssetScope.GetAssets(this);
 
-            if (sprite.Normal is not null &&
-                sprite.Depth is not null &&
-                sprite.Albedo is not null)
-            {
-                context.Custom(new MainMenuBackgroundRenderOperation(destination, sprite, sprite.Normal, sprite.Depth, sprite.Albedo, Lighting, lightTime));
-            }
-            else
-            {
-                context.Custom(new SpriteRenderOperation(destination, new Rect(0, 0, sprite.Image.Width, sprite.Image.Height), sprite, RenderSamplingOptions.Linear));
-            }
+        if (sprite is not null &&
+            assets is not null &&
+            SpriteKey is not null &&
+            Bounds is { Width: > 0, Height: > 0 })
+        {
+            context.Custom(new MainMenuBackgroundRenderOperation(new Rect(Bounds.Size), assets, SpriteKey, Lighting, lightTime));
         }
     }
 
@@ -107,6 +101,8 @@ internal sealed partial class MainMenuBackgroundVisual : AbstractAnimatedVisual
     private void RefreshSprite()
     {
         lease?.Dispose();
+        lease = null;
+        sprite = null;
 
         IAssetProvider? assets = AssetScope.GetAssets(this);
 
@@ -114,11 +110,6 @@ internal sealed partial class MainMenuBackgroundVisual : AbstractAnimatedVisual
         {
             lease = assets.GetOptionalSprite(SpriteKey);
             sprite = lease?.Value;
-        }
-        else
-        {
-            lease = null;
-            sprite = null;
         }
     }
 }

@@ -59,6 +59,8 @@ internal sealed partial class CapitalBackdropVisual : Control
     private void RefreshSprite()
     {
         lease?.Dispose();
+        lease = null;
+        sprite = null;
 
         IAssetProvider? assets = AssetScope.GetAssets(this);
 
@@ -67,18 +69,18 @@ internal sealed partial class CapitalBackdropVisual : Control
             lease = assets.GetOptionalSprite(SpriteKey);
             sprite = lease?.Value;
         }
-        else
-        {
-            lease = null;
-            sprite = null;
-        }
     }
 
     public override void Render(DrawingContext context)
     {
         base.Render(context);
 
-        if (sprite is not null && Bounds is { Width: > 0, Height: > 0 })
+        IAssetProvider? assets = AssetScope.GetAssets(this);
+
+        if (sprite is not null &&
+            assets is not null &&
+            SpriteKey is not null &&
+            Bounds is { Width: > 0, Height: > 0 })
         {
             Rect bounds = new(Bounds.Size);
             Vector scale = Stretch.Uniform.CalculateScaling(Bounds.Size, CanvasSize);
@@ -90,7 +92,7 @@ internal sealed partial class CapitalBackdropVisual : Control
                 sprite.Metadata.Width * scale.X,
                 sprite.Metadata.Height * scale.Y);
 
-            context.Custom(new CapitalBackdropRenderOperation(bounds, viewport, sprite, BlurStrength, EdgeFadeWidth));
+            context.Custom(new CapitalBackdropRenderOperation(bounds, viewport, assets, SpriteKey, BlurStrength, EdgeFadeWidth));
         }
     }
 }

@@ -6,7 +6,12 @@ using SkiaSharp;
 
 namespace Gallean.Client;
 
-internal sealed class SpriteRenderOperation(Rect destination, Rect source, Sprite sprite, SKSamplingOptions sampling) : ICustomDrawOperation
+internal sealed class SpriteRenderOperation(
+    Rect destination,
+    Rect source,
+    IAssetProvider assets,
+    AssetSpriteKey key,
+    SKSamplingOptions sampling) : ICustomDrawOperation
 {
     public Rect Bounds => destination;
 
@@ -26,14 +31,32 @@ internal sealed class SpriteRenderOperation(Rect destination, Rect source, Sprit
 
     public void Render(ImmediateDrawingContext context)
     {
-        using ISkiaSharpApiLease lease = context.GetSkiaApiLease();
+        using AssetCache<Sprite>.Lease? sprite = assets.GetOptionalSprite(key);
 
-        SKRect destinationRect = destination.ToSKRect();
-        SKRect sourceRect = source.ToSKRect();
+        if (sprite is not null)
+        {
+            using ISkiaSharpApiLease lease = context.GetSkiaApiLease();
 
-        using SKPaint? paint = CreateOpacityPaint(lease.CurrentOpacity);
+            Rect pixelSource = ToPixelSpace(source, sprite.Value);
+            SKRect destinationRect = destination.ToSKRect();
+            SKRect sourceRect = pixelSource.ToSKRect();
 
-        lease.SkCanvas.DrawImage(sprite.Image, sourceRect, destinationRect, sampling, paint);
+            using SKPaint? paint = CreateOpacityPaint(lease.CurrentOpacity);
+
+            lease.SkCanvas.DrawImage(sprite.Value.Image, sourceRect, destinationRect, sampling, paint);
+        }
+    }
+
+    private static Rect ToPixelSpace(Rect logicalSource, Sprite sprite)
+    {
+        double scaleX = sprite.Image.Width / (double)sprite.Metadata.Width;
+        double scaleY = sprite.Image.Height / (double)sprite.Metadata.Height;
+
+        return new Rect(
+            logicalSource.X * scaleX,
+            logicalSource.Y * scaleY,
+            logicalSource.Width * scaleX,
+            logicalSource.Height * scaleY);
     }
 
     private static SKPaint? CreateOpacityPaint(double opacity)

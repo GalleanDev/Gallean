@@ -81,12 +81,17 @@ internal sealed partial class BattleItemVisual : Control, ICustomHitTest
     {
         base.Render(context);
 
-        if (sprite is not null && Bounds is { Width: > 0, Height: > 0 })
+        IAssetProvider? assets = AssetScope.GetAssets(this);
+
+        if (sprite is not null &&
+            assets is not null &&
+            SpriteKey is not null &&
+            Bounds is { Width: > 0, Height: > 0 })
         {
             Rect destination = GetDestination(sprite);
-            Rect source = new(0, 0, sprite.Image.Width, sprite.Image.Height);
+            Rect source = new(0, 0, sprite.Metadata.Width, sprite.Metadata.Height);
 
-            context.Custom(new SpriteRenderOperation(destination, source, sprite, RenderSamplingOptions.Linear));
+            context.Custom(new SpriteRenderOperation(destination, source, assets, SpriteKey, RenderSamplingOptions.Linear));
         }
     }
 
@@ -104,6 +109,8 @@ internal sealed partial class BattleItemVisual : Control, ICustomHitTest
     private void RefreshSprite()
     {
         lease?.Dispose();
+        lease = null;
+        sprite = null;
 
         IAssetProvider? assets = AssetScope.GetAssets(this);
 
@@ -111,11 +118,6 @@ internal sealed partial class BattleItemVisual : Control, ICustomHitTest
         {
             lease = assets.GetOptionalSprite(SpriteKey);
             sprite = lease?.Value;
-        }
-        else
-        {
-            lease = null;
-            sprite = null;
         }
 
         if (sprite is not null)

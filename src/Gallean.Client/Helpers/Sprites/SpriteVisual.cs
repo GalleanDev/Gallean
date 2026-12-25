@@ -66,6 +66,8 @@ internal sealed partial class SpriteVisual : Control
     private void RefreshSprite()
     {
         lease?.Dispose();
+        lease = null;
+        sprite = null;
 
         IAssetProvider? assets = AssetScope.GetAssets(this);
 
@@ -73,11 +75,6 @@ internal sealed partial class SpriteVisual : Control
         {
             lease = assets.GetOptionalSprite(SpriteKey);
             sprite = lease?.Value;
-        }
-        else
-        {
-            lease = null;
-            sprite = null;
         }
     }
 
@@ -105,7 +102,12 @@ internal sealed partial class SpriteVisual : Control
     {
         base.Render(context);
 
-        if (sprite is not null && Bounds is { Width: > 0, Height: > 0 })
+        IAssetProvider? assets = AssetScope.GetAssets(this);
+
+        if (sprite is not null &&
+            assets is not null &&
+            SpriteKey is not null &&
+            Bounds is { Width: > 0, Height: > 0 })
         {
             if (CanvasSize is not null)
             {
@@ -143,7 +145,7 @@ internal sealed partial class SpriteVisual : Control
 
                     Rect source = new(spanLeft - sprite.Metadata.OffsetX, 0, spanRight - spanLeft, sprite.Metadata.Height);
 
-                    context.Custom(new SpriteRenderOperation(destination, ToPixelSpace(source, sprite), sprite, sampling));
+                    context.Custom(new SpriteRenderOperation(destination, source, assets, SpriteKey, sampling));
                 }
             }
             else
@@ -154,10 +156,9 @@ internal sealed partial class SpriteVisual : Control
                 Size scaledSize = sourceSize * scale;
                 Rect centered = viewport.CenterRect(new Rect(scaledSize));
                 Rect destination = centered.Intersect(viewport);
-                Rect logicalSource = new Rect(sourceSize).CenterRect(new Rect(destination.Size / scale));
-                Rect source = ToPixelSpace(logicalSource, sprite);
+                Rect source = new Rect(sourceSize).CenterRect(new Rect(destination.Size / scale));
 
-                context.Custom(new SpriteRenderOperation(destination, source, sprite, RenderSamplingOptions.Linear));
+                context.Custom(new SpriteRenderOperation(destination, source, assets, SpriteKey, RenderSamplingOptions.Linear));
             }
         }
     }
@@ -165,17 +166,5 @@ internal sealed partial class SpriteVisual : Control
     private static Size SpriteSize(Sprite sprite)
     {
         return new Size(sprite.Metadata.Width, sprite.Metadata.Height);
-    }
-
-    private static Rect ToPixelSpace(Rect logicalSource, Sprite sprite)
-    {
-        double scaleX = sprite.Image.Width / (double)sprite.Metadata.Width;
-        double scaleY = sprite.Image.Height / (double)sprite.Metadata.Height;
-
-        return new Rect(
-            logicalSource.X * scaleX,
-            logicalSource.Y * scaleY,
-            logicalSource.Width * scaleX,
-            logicalSource.Height * scaleY);
     }
 }

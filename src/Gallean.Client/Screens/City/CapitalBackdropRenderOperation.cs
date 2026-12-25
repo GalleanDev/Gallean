@@ -9,7 +9,8 @@ namespace Gallean.Client;
 internal sealed class CapitalBackdropRenderOperation(
     Rect bounds,
     Rect viewport,
-    Sprite sprite,
+    IAssetProvider assets,
+    AssetSpriteKey key,
     double blurStrength,
     double edgeFadeWidth) : ICustomDrawOperation
 {
@@ -31,42 +32,48 @@ internal sealed class CapitalBackdropRenderOperation(
 
     public void Render(ImmediateDrawingContext context)
     {
-        using ISkiaSharpApiLease lease = context.GetSkiaApiLease();
+        using AssetCache<Sprite>.Lease? sprite = assets.GetOptionalSprite(key);
 
-        SKCanvas canvas = lease.SkCanvas;
-
-        SKMatrix transform = SKMatrix.CreateScaleTranslation(
-            (float)(viewport.Width / sprite.Image.Width),
-            (float)(viewport.Height / sprite.Image.Height),
-            (float)viewport.X,
-            (float)viewport.Y);
-
-        byte alpha = (byte)Math.Clamp(Math.Round(lease.CurrentOpacity * byte.MaxValue), byte.MinValue, byte.MaxValue);
-
-        using SKPaint layerPaint = new()
+        if (sprite is not null)
         {
-            Color = new SKColor(byte.MaxValue, byte.MaxValue, byte.MaxValue, alpha)
-        };
+            using ISkiaSharpApiLease lease = context.GetSkiaApiLease();
 
-        using SKShader shader = sprite.Image.ToShader(SKShaderTileMode.Mirror, SKShaderTileMode.Mirror, RenderSamplingOptions.Linear, transform);
-        using SKImageFilter blur = SKImageFilter.CreateBlur((float)blurStrength, (float)blurStrength, SKShaderTileMode.Clamp);
-        using SKPaint paint = new()
-        {
-            Shader = shader,
-            ImageFilter = blur
-        };
+            SKCanvas canvas = lease.SkCanvas;
+            SKImage image = sprite.Value.Image;
 
-        using SKShader edgeFadeShader = CreateEdgeFadeShader();
-        using SKPaint edgeFadePaint = new()
-        {
-            Shader = edgeFadeShader,
-            BlendMode = SKBlendMode.DstOut
-        };
+            SKMatrix transform = SKMatrix.CreateScaleTranslation(
+                (float)(viewport.Width / image.Width),
+                (float)(viewport.Height / image.Height),
+                (float)viewport.X,
+                (float)viewport.Y);
 
-        canvas.SaveLayer(bounds.ToSKRect(), layerPaint);
-        canvas.DrawRect(bounds.ToSKRect(), paint);
-        canvas.DrawRect(viewport.ToSKRect(), edgeFadePaint);
-        canvas.Restore();
+            byte alpha = (byte)Math.Clamp(Math.Round(lease.CurrentOpacity * byte.MaxValue), byte.MinValue, byte.MaxValue);
+
+            using SKPaint layerPaint = new()
+            {
+                Color = new SKColor(byte.MaxValue, byte.MaxValue, byte.MaxValue, alpha)
+            };
+
+            using SKShader shader = image.ToShader(SKShaderTileMode.Mirror, SKShaderTileMode.Mirror, RenderSamplingOptions.Linear, transform);
+            using SKImageFilter blur = SKImageFilter.CreateBlur((float)blurStrength, (float)blurStrength, SKShaderTileMode.Clamp);
+            using SKPaint paint = new()
+            {
+                Shader = shader,
+                ImageFilter = blur
+            };
+
+            using SKShader edgeFadeShader = CreateEdgeFadeShader();
+            using SKPaint edgeFadePaint = new()
+            {
+                Shader = edgeFadeShader,
+                BlendMode = SKBlendMode.DstOut
+            };
+
+            canvas.SaveLayer(bounds.ToSKRect(), layerPaint);
+            canvas.DrawRect(bounds.ToSKRect(), paint);
+            canvas.DrawRect(viewport.ToSKRect(), edgeFadePaint);
+            canvas.Restore();
+        }
     }
 
     private SKShader CreateEdgeFadeShader()

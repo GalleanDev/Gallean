@@ -63,6 +63,8 @@ internal sealed partial class AnimationVisual : AbstractAnimatedVisual, ICustomH
     private void RefreshAnimation()
     {
         lease?.Dispose();
+        lease = null;
+        animation = null;
 
         IAssetProvider? assets = AssetScope.GetAssets(this);
 
@@ -70,11 +72,6 @@ internal sealed partial class AnimationVisual : AbstractAnimatedVisual, ICustomH
         {
             lease = assets.GetOptionalAnimation(AnimationKey);
             animation = lease?.Value;
-        }
-        else
-        {
-            lease = null;
-            animation = null;
         }
     }
 
@@ -113,7 +110,12 @@ internal sealed partial class AnimationVisual : AbstractAnimatedVisual, ICustomH
     {
         base.Render(context);
 
-        if (animation is not null && Bounds is { Width: > 0, Height: > 0 })
+        IAssetProvider? assets = AssetScope.GetAssets(this);
+
+        if (animation is not null &&
+            assets is not null &&
+            AnimationKey is not null &&
+            Bounds is { Width: > 0, Height: > 0 })
         {
             Sprite frame = animation.FrameByIndex(frameIndex, looping: true);
             Size boxSize = AnimationSize(animation);
@@ -131,13 +133,13 @@ internal sealed partial class AnimationVisual : AbstractAnimatedVisual, ICustomH
 
             if (destination is { Width: > 0, Height: > 0 })
             {
-                Rect logicalSource = new(
+                Rect source = new(
                     (destination.X - frameDestination.X) / scale.X,
                     (destination.Y - frameDestination.Y) / scale.Y,
                     destination.Width / scale.X,
                     destination.Height / scale.Y);
 
-                context.Custom(new SpriteRenderOperation(destination, ToPixelSpace(logicalSource, frame), frame, RenderSamplingOptions.Linear));
+                context.Custom(new AnimationFrameRenderOperation(destination, source, assets, AnimationKey, frameIndex));
             }
         }
     }
@@ -166,17 +168,5 @@ internal sealed partial class AnimationVisual : AbstractAnimatedVisual, ICustomH
     private static Size AnimationSize(Animation animation)
     {
         return new Size(animation.Metadata.Width, animation.Metadata.Height);
-    }
-
-    private static Rect ToPixelSpace(Rect logicalSource, Sprite sprite)
-    {
-        double scaleX = sprite.Image.Width / (double)sprite.Metadata.Width;
-        double scaleY = sprite.Image.Height / (double)sprite.Metadata.Height;
-
-        return new Rect(
-            logicalSource.X * scaleX,
-            logicalSource.Y * scaleY,
-            logicalSource.Width * scaleX,
-            logicalSource.Height * scaleY);
     }
 }
