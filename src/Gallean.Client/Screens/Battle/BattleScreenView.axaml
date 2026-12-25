@@ -143,7 +143,7 @@
                 </Button>
               </local:HotkeyHint>
               <Popup Placement="Custom" CustomPopupPlacementCallback="PlaceAboveItem" IsLightDismissEnabled="False">
-                <ContentControl Classes="cached"
+                <ContentControl Classes="cached details-host"
                                 Content="{Binding #Screen.((local:BattleScreenViewModel)DataContext).InspectedItem}"
                                 ClipToBounds="False"
                                 IsHitTestVisible="False" />

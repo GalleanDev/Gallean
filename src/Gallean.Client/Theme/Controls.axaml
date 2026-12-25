@@ -595,6 +595,10 @@
       </MultiBinding>
     </Setter>
   </Style>
+  <Style Selector="ScrollViewer.details">
+    <Setter Property="HorizontalScrollBarVisibility" Value="Disabled" />
+    <Setter Property="VerticalScrollBarVisibility" Value="Hidden" />
+  </Style>
   <Style Selector="ScrollViewer.list">
     <Setter Property="Padding" Value="8" />
     <Setter Property="Background" Value="{StaticResource ListBackgroundBrush}" />
@@ -1902,6 +1906,22 @@
   </Style>
   <Style Selector=":is(Visual).cached.details-host">
     <Setter Property="local:BitmapCacheBounds.Outset" Value="112" />
+  </Style>
+  <Style Selector="ContentControl.details-host">
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Viewbox StretchDirection="DownOnly" ClipToBounds="False">
+          <ScrollViewer Classes="details" MaxHeight="1080" ClipToBounds="False">
+            <ContentPresenter x:Name="PART_ContentPresenter"
+                              Content="{TemplateBinding Content}"
+                              ContentTemplate="{TemplateBinding ContentTemplate}" />
+          </ScrollViewer>
+        </Viewbox>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+  <Style Selector="ContentControl.details-host /template/ ScrollViewer /template/ ScrollContentPresenter">
+    <Setter Property="ClipToBounds" Value="False" />
   </Style>
   <Style Selector="Decorator.details-portrait">
     <Setter Property="IsHitTestVisible" Value="False" />

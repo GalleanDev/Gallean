@@ -5,9 +5,11 @@
              x:DataType="local:UnitPermanentModifierListViewModel"
              ClipToBounds="False">
 
-  <ItemsControl Classes="permanent-modifier-rows"
-                Classes.two-columns="{Binding Count, Converter={x:Static local:GreaterThanConverter.Instance}, ConverterParameter=6}"
-                Classes.three-columns="{Binding Count, Converter={x:Static local:GreaterThanConverter.Instance}, ConverterParameter=12}"
-                ItemsSource="{Binding Modifiers}" />
+  <ScrollViewer Classes="fade details">
+    <ItemsControl Classes="permanent-modifier-rows"
+                  Classes.two-columns="{Binding Count, Converter={x:Static local:GreaterThanConverter.Instance}, ConverterParameter=6}"
+                  Classes.three-columns="{Binding Count, Converter={x:Static local:GreaterThanConverter.Instance}, ConverterParameter=12}"
+                  ItemsSource="{Binding Modifiers}" />
+  </ScrollViewer>
 
 </UserControl>

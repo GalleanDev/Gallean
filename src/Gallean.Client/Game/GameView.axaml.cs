@@ -20,6 +20,8 @@ internal sealed partial class GameView : Window
 {
     private const int MinAssetPixelScale = 3;
     private const double SceneHeight = 600.0;
+    private const double DetailsWheelStep = 90;
+    private const string DetailsScrollClass = "details";
 
     private readonly Size minSize;
     private Task? exitSaveTask;
@@ -40,6 +42,7 @@ internal sealed partial class GameView : Window
         AddHandler(PointerPressedEvent, OnDetailsPointerPressed, RoutingStrategies.Tunnel, true);
         AddHandler(PointerReleasedEvent, OnDetailsPointerReleased, RoutingStrategies.Tunnel, true);
         AddHandler(PointerCaptureLostEvent, OnDetailsPointerCaptureLost, RoutingStrategies.Tunnel, true);
+        AddHandler(PointerWheelChangedEvent, OnDetailsPointerWheelChanged, RoutingStrategies.Tunnel);
     }
 
     private GameViewModel? ViewModel => (GameViewModel?)DataContext;
@@ -416,6 +419,29 @@ internal sealed partial class GameView : Window
     private void OnDetailsPointerCaptureLost(object? sender, PointerCaptureLostEventArgs e)
     {
         ViewModel?.HideDetails();
+    }
+
+    private void OnDetailsPointerWheelChanged(object? sender, PointerWheelEventArgs e)
+    {
+        ScrollViewer? details = null;
+
+        foreach (Visual visual in this.GetVisualDescendants())
+        {
+            if (visual is ScrollViewer viewer &&
+                viewer.Classes.Contains(DetailsScrollClass) &&
+                viewer.Extent.Height > viewer.Viewport.Height)
+            {
+                details = viewer;
+            }
+        }
+
+        if (details is not null)
+        {
+            Vector offset = details.Offset;
+
+            details.Offset = offset.WithY(offset.Y - (e.Delta.Y * DetailsWheelStep));
+            e.Handled = true;
+        }
     }
 
     private object? GetDetailsContentAt(PointerEventArgs e)

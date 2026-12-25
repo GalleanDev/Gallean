@@ -211,7 +211,7 @@ internal sealed partial class BattleScreenView : UserControl
         Point? itemOrigin = item?.TranslatePoint(item.ContentDestination.TopLeft, target);
         double itemTop = itemOrigin?.Y ?? 0;
 
-        placement.ConstraintAdjustment = PopupPositionerConstraintAdjustment.SlideX;
+        placement.ConstraintAdjustment = PopupPositionerConstraintAdjustment.SlideX | PopupPositionerConstraintAdjustment.SlideY;
         placement.Anchor = PopupAnchor.Top;
         placement.Gravity = PopupGravity.Top;
         placement.Offset = new Point(0, (itemTop - ItemPopupGap) * UiScaleDecorator.GetFactor(target));
