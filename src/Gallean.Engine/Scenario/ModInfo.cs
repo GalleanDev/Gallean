@@ -6,6 +6,7 @@ public sealed record ModInfo(
     ModId Id,
     string Name,
     string Version,
+    string? Author,
     IReadOnlyList<Language> Languages)
 {
     public bool Equals(ModInfo? other)
@@ -23,6 +24,7 @@ public sealed record ModInfo(
         return Id == other.Id &&
                Name == other.Name &&
                Version == other.Version &&
+               Author == other.Author &&
                Languages.SequenceEqual(other.Languages);
     }
 
@@ -33,6 +35,7 @@ public sealed record ModInfo(
         hash.Add(Id);
         hash.Add(Name);
         hash.Add(Version);
+        hash.Add(Author);
         hash.AddSequence(Languages);
 
         return hash.ToHashCode();

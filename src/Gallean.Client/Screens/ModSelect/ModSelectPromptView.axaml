@@ -6,18 +6,18 @@
              x:DataType="local:ModSelectPromptViewModel">
 
   <Border Background="{StaticResource ModalBackdropBrush}">
-    <local:ModalPanel Width="560" MaxHeight="640" Padding="20,16,20,24" Title="{local:Text 'Choose a mod'}" InitialFocus="{Binding #SelectButton}">
+    <local:ModalPanel Width="860" Padding="0,24" Title="{local:Text 'Choose a mod'}" InitialFocus="{Binding #SelectButton}">
 
       <local:ModalPanel.Footer>
-        <Grid Classes="pill-group" ColumnDefinitions="*,Auto,Auto,*">
+        <Grid Classes="pill-group" ColumnDefinitions="Auto,Auto" HorizontalAlignment="Right" Margin="0,24,28,0">
           <Button x:Name="SelectButton"
-                  Grid.Column="1"
+                  Grid.Column="0"
                   Content="{local:Text 'Select'}"
                   Classes="pill success default"
                   local:PlateChrome.TextureSeed="1"
                   Command="{Binding SelectCommand}"
                   MinWidth="150" />
-          <Button Grid.Column="2"
+          <Button Grid.Column="1"
                   Content="{local:Text 'Cancel'}"
                   Classes="pill"
                   local:PlateChrome.TextureSeed="2"
@@ -26,55 +26,78 @@
         </Grid>
       </local:ModalPanel.Footer>
 
-      <ListBox Classes="select-list"
-               MinHeight="160"
-               Grid.IsSharedSizeScope="True"
-               ItemsSource="{Binding Items}"
-               SelectedItem="{Binding SelectedItem}"
-               DoubleTapped="OnItemDoubleTapped">
-        <ListBox.ItemTemplate>
-          <DataTemplate x:DataType="local:ModSelectItemViewModel">
-            <Border Classes="row">
-              <Grid>
-                <Grid.ColumnDefinitions>
-                  <ColumnDefinition Width="*" />
-                  <ColumnDefinition Width="Auto" />
-                  <ColumnDefinition Width="Auto" SharedSizeGroup="Version" />
-                </Grid.ColumnDefinitions>
-                <TextBlock Grid.Column="0"
-                           Text="{Binding Name}"
-                           Classes="body row-title"
-                           TextTrimming="CharacterEllipsis"
-                           VerticalAlignment="Center" />
-                <ItemsControl Grid.Column="1"
-                              ItemsSource="{Binding Languages}"
-                              Margin="16,0,0,0"
-                              VerticalAlignment="Center">
-                  <ItemsControl.ItemsPanel>
-                    <ItemsPanelTemplate>
-                      <StackPanel Orientation="Horizontal" Spacing="4" />
-                    </ItemsPanelTemplate>
-                  </ItemsControl.ItemsPanel>
-                  <ItemsControl.ItemTemplate>
-                    <DataTemplate x:DataType="contracts:Language">
+      <Grid ColumnDefinitions="340,*" ColumnSpacing="16" MinHeight="260" MaxHeight="400" Margin="28,0">
+        <ListBox Grid.Column="0"
+                 Classes="select-list"
+                 ItemsSource="{Binding Items}"
+                 SelectedItem="{Binding SelectedItem}"
+                 DoubleTapped="OnItemDoubleTapped">
+          <ListBox.ItemTemplate>
+            <DataTemplate x:DataType="local:ModSelectItemViewModel">
+              <Border Classes="row" Padding="14,10">
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="16">
+                  <TextBlock Grid.Column="0"
+                             Text="{Binding Name}"
+                             Classes="h4 row-title"
+                             TextTrimming="CharacterEllipsis"
+                             VerticalAlignment="Center" />
+                  <TextBlock Grid.Column="1"
+                             Text="{Binding Version}"
+                             Classes="row-author"
+                             FontSize="{StaticResource FontSizeMd}"
+                             VerticalAlignment="Center" />
+                </Grid>
+              </Border>
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+
+        <HeaderedContentControl Grid.Column="1"
+                                Classes="group"
+                                Header="{Binding SelectedItem.Name}"
+                                IsVisible="{Binding SelectedItem, Converter={x:Static ObjectConverters.IsNotNull}}">
+          <StackPanel>
+            <UniformGrid Columns="2" ColumnSpacing="16">
+              <StackPanel Spacing="2" Margin="0,0,0,14" IsVisible="{Binding SelectedItem.Author, Converter={x:Static ObjectConverters.IsNotNull}}">
+                <TextBlock Text="{local:Text 'Author'}" Classes="caption" Foreground="{StaticResource ParchmentMutedInkBrush}" />
+                <TextBlock Text="{Binding SelectedItem.Author}"
+                           Classes="body"
+                           Foreground="{StaticResource ParchmentInkBrush}"
+                           TextWrapping="Wrap" />
+              </StackPanel>
+              <StackPanel Spacing="2" Margin="0,0,0,14" IsVisible="{Binding SelectedItem.Version, Converter={x:Static ObjectConverters.IsNotNull}}">
+                <TextBlock Text="{local:Text 'Version'}" Classes="caption" Foreground="{StaticResource ParchmentMutedInkBrush}" />
+                <TextBlock Text="{Binding SelectedItem.Version}" Classes="body" Foreground="{StaticResource ParchmentInkBrush}" />
+              </StackPanel>
+            </UniformGrid>
+
+            <StackPanel Spacing="4">
+              <TextBlock Text="{local:Text 'Languages'}" Classes="caption" Foreground="{StaticResource ParchmentMutedInkBrush}" />
+              <ItemsControl ItemsSource="{Binding SelectedItem.Languages}">
+                <ItemsControl.ItemsPanel>
+                  <ItemsPanelTemplate>
+                    <UniformGrid Columns="2" ColumnSpacing="16" RowSpacing="6" />
+                  </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="contracts:Language">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
                       <local:IconVisual Moniker="{Binding Converter={x:Static local:LanguageIconConverter.Instance}}"
                                         Width="18"
                                         Height="18"
-                                        ToolTip.Tip="{Binding Converter={x:Static local:LanguageConverter.Instance}}" />
-                    </DataTemplate>
-                  </ItemsControl.ItemTemplate>
-                </ItemsControl>
-                <TextBlock Grid.Column="2"
-                           Text="{Binding Version}"
-                           Classes="row-author"
-                           FontSize="{StaticResource FontSizeMd}"
-                           Margin="16,0,0,0"
-                           VerticalAlignment="Center" />
-              </Grid>
-            </Border>
-          </DataTemplate>
-        </ListBox.ItemTemplate>
-      </ListBox>
+                                        VerticalAlignment="Center" />
+                      <TextBlock Text="{Binding Converter={x:Static local:LanguageConverter.Instance}}"
+                                 Classes="body"
+                                 Foreground="{StaticResource ParchmentInkBrush}"
+                                 VerticalAlignment="Center" />
+                    </StackPanel>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </StackPanel>
+          </StackPanel>
+        </HeaderedContentControl>
+      </Grid>
 
     </local:ModalPanel>
   </Border>

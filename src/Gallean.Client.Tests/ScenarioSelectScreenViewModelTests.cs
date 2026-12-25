@@ -400,8 +400,8 @@ public sealed class ScenarioSelectScreenViewModelTests
         ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"));
 
         GameLoader gameLoader = new(new RandomProvider(0), GameDataCommon.Path, mod: null);
-        GameLoader allianceGameLoader = new(new RandomProvider(0), sb.GetPath("Data.galleandata"), new ModInfo(new ModId("alliance"), "Alliance", "0.9", [Language.English, Language.Polish]));
-        GameLoader nevendaarGameLoader = new(new RandomProvider(0), sb.GetPath("Data.galleandata"), new ModInfo(new ModId("nevendaar"), "Nevendaar", "1.2", [Language.Polish]));
+        GameLoader allianceGameLoader = new(new RandomProvider(0), sb.GetPath("Data.galleandata"), new ModInfo(new ModId("alliance"), "Alliance", "0.9", "Emanuel Wall", [Language.English, Language.Polish]));
+        GameLoader nevendaarGameLoader = new(new RandomProvider(0), sb.GetPath("Data.galleandata"), new ModInfo(new ModId("nevendaar"), "Nevendaar", "1.2", "Ethan Petty", [Language.Polish]));
         using GameViewModel gameViewModel = new TestGameViewModelBuilder()
             .WithGameLoaders([gameLoader, allianceGameLoader, nevendaarGameLoader])
             .WithCustomScenarioStore(new CustomScenarioStore(sb.GetPath("scenarios")))
@@ -495,7 +495,7 @@ public sealed class ScenarioSelectScreenViewModelTests
         ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"));
 
         GameLoader gameLoader = new(new RandomProvider(0), GameDataCommon.Path, mod: null);
-        GameLoader modGameLoader = new(new RandomProvider(0), sb.GetPath("Data.galleandata"), new ModInfo(new ModId("nevendaar"), "Nevendaar", "1.2", [Language.Polish]));
+        GameLoader modGameLoader = new(new RandomProvider(0), sb.GetPath("Data.galleandata"), new ModInfo(new ModId("nevendaar"), "Nevendaar", "1.2", "Ethan Petty", [Language.Polish]));
         using GameViewModel gameViewModel = new TestGameViewModelBuilder()
             .WithGameLoaders([gameLoader, modGameLoader])
             .WithCustomScenarioStore(new CustomScenarioStore(sb.GetPath("scenarios")))
@@ -535,7 +535,7 @@ public sealed class ScenarioSelectScreenViewModelTests
         ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"));
 
         GameLoader gameLoader = new(new RandomProvider(0), sb.GetPath("Data.galleandata"), mod: null);
-        GameLoader modGameLoader = new(new RandomProvider(0), sb.GetPath("Data.galleandata"), new ModInfo(new ModId("nevendaar"), "Nevendaar", "1.2", [Language.Polish]));
+        GameLoader modGameLoader = new(new RandomProvider(0), sb.GetPath("Data.galleandata"), new ModInfo(new ModId("nevendaar"), "Nevendaar", "1.2", "Ethan Petty", [Language.Polish]));
         CustomScenarioStore customScenarioStore = new(sb.GetPath("scenarios"));
         using GameViewModel gameViewModel = new TestGameViewModelBuilder()
             .WithGameLoaders([gameLoader, modGameLoader])
@@ -570,7 +570,7 @@ public sealed class ScenarioSelectScreenViewModelTests
         ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"));
 
         GameLoader gameLoader = new(new RandomProvider(0), sb.GetPath("Data.galleandata"), mod: null);
-        GameLoader modGameLoader = new(new RandomProvider(0), sb.GetPath("Data.galleandata"), new ModInfo(new ModId("nevendaar"), "Nevendaar", "1.2", [Language.Polish]));
+        GameLoader modGameLoader = new(new RandomProvider(0), sb.GetPath("Data.galleandata"), new ModInfo(new ModId("nevendaar"), "Nevendaar", "1.2", "Ethan Petty", [Language.Polish]));
         CustomScenarioStore customScenarioStore = new(sb.GetPath("scenarios"));
         using GameViewModel gameViewModel = new TestGameViewModelBuilder()
             .WithGameLoaders([gameLoader, modGameLoader])
@@ -609,7 +609,7 @@ public sealed class ScenarioSelectScreenViewModelTests
         ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"));
 
         GameLoader gameLoader = new(new RandomProvider(0), sb.GetPath("Data.galleandata"), mod: null);
-        GameLoader modGameLoader = new(new RandomProvider(0), sb.GetPath("Data.galleandata"), new ModInfo(new ModId("nevendaar"), "Nevendaar", "1.2", [Language.Polish]));
+        GameLoader modGameLoader = new(new RandomProvider(0), sb.GetPath("Data.galleandata"), new ModInfo(new ModId("nevendaar"), "Nevendaar", "1.2", "Ethan Petty", [Language.Polish]));
         CustomScenarioStore customScenarioStore = new(sb.GetPath("scenarios"));
         using GameViewModel gameViewModel = new TestGameViewModelBuilder()
             .WithGameLoaders([gameLoader, modGameLoader])
@@ -641,7 +641,7 @@ public sealed class ScenarioSelectScreenViewModelTests
         ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"));
 
         GameLoader gameLoader = new(new RandomProvider(0), GameDataCommon.Path, mod: null);
-        GameLoader modGameLoader = new(new RandomProvider(0), sb.GetPath("Data.galleandata"), new ModInfo(new ModId("nevendaar"), "Nevendaar", "1.2", [Language.Polish]));
+        GameLoader modGameLoader = new(new RandomProvider(0), sb.GetPath("Data.galleandata"), new ModInfo(new ModId("nevendaar"), "Nevendaar", "1.2", "Ethan Petty", [Language.Polish]));
         CustomScenarioStore customScenarioStore = new(sb.GetPath("scenarios"));
 
         await customScenarioStore.SaveAsync(CustomScenarioFile.Create(

@@ -393,6 +393,31 @@
       <Setter Property="ColumnSpacing" Value="8" />
     </Style>
 
+    <Style Selector="^ HeaderedContentControl.group">
+      <Setter Property="Padding" Value="20,14,20,18" />
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Panel>
+            <Border Background="{StaticResource ParchmentStripeBrush}" CornerRadius="{StaticResource RadiusLg}" />
+            <Rectangle Stroke="{StaticResource ParchmentRuleBrush}"
+                       StrokeThickness="1"
+                       StrokeDashArray="4,3"
+                       RadiusX="6"
+                       RadiusY="6"
+                       Margin="0.5"
+                       IsHitTestVisible="False" />
+            <StackPanel Margin="{TemplateBinding Padding}" Spacing="14">
+              <local:OutlinedTextBlock Text="{TemplateBinding Header}" Classes="label" TextTrimming="CharacterEllipsis" />
+              <ContentPresenter x:Name="PART_ContentPresenter" Content="{TemplateBinding Content}" />
+            </StackPanel>
+          </Panel>
+        </ControlTemplate>
+      </Setter>
+    </Style>
+    <Style Selector="^ HeaderedContentControl.group /template/ local|OutlinedTextBlock.label">
+      <Setter Property="FontWeight" Value="Bold" />
+    </Style>
+
     <Style Selector="^ ListBox.select-list ListBoxItem Border.row">
       <Setter Property="TextElement.Foreground" Value="{StaticResource ParchmentInkBrush}" />
       <Setter Property="BorderBrush" Value="{StaticResource ParchmentRuleFadeBrush}" />

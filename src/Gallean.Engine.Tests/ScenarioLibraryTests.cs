@@ -230,15 +230,15 @@ public sealed class ScenarioLibraryTests
 
         sb.CreateDirectory("Data/Mods/alliance");
         sb.CreateDirectory("Data/Mods/nevendaar");
-        sb.WriteTextFile("Data/Mods/alliance/Mod.json", """{"Name":"Alliance","Version":"0.9","Languages":["en","pl"]}""");
+        sb.WriteTextFile("Data/Mods/alliance/Mod.json", """{"Name":"Alliance","Version":"0.9","Author":"Emanuel Wall","Languages":["en","pl"]}""");
         sb.WriteTextFile("Data/Mods/nevendaar/Mod.json", """{"Name":"Nevendaar","Version":"1.2","Languages":["pl"]}""");
         ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"));
 
         IReadOnlyList<ModInfo> mods = ScenarioLibrary.LoadMods(sb.GetPath("Data.galleandata"));
 
         Assert.That(mods, Is.EqualTo([
-            new ModInfo(new ModId("alliance"), "Alliance", "0.9", [Language.English, Language.Polish]),
-            new ModInfo(new ModId("nevendaar"), "Nevendaar", "1.2", [Language.Polish])
+            new ModInfo(new ModId("alliance"), "Alliance", "0.9", "Emanuel Wall", [Language.English, Language.Polish]),
+            new ModInfo(new ModId("nevendaar"), "Nevendaar", "1.2", Author: null, [Language.Polish])
         ]));
     }
 

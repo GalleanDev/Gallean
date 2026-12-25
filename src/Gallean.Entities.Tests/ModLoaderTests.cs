@@ -52,12 +52,12 @@ public sealed class ModLoaderTests
         using Sandbox sb = Sandbox.Create();
 
         sb.CreateDirectory("Data/Mods/nevendaar");
-        sb.WriteTextFile("Data/Mods/nevendaar/Mod.json", """{"Name":"Nevendaar","Version":"1.2","Languages":["en","pl"]}""");
+        sb.WriteTextFile("Data/Mods/nevendaar/Mod.json", """{"Name":"Nevendaar","Version":"1.2","Author":"Ethan Petty","Languages":["en","pl"]}""");
         ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"));
 
         Db.ModManifest manifest = ModLoader.LoadManifest(sb.GetPath("Data.galleandata"), new Db.ModId("nevendaar"));
 
-        Assert.That(manifest, Is.EqualTo(new Db.ModManifest("Nevendaar", "1.2", ["en", "pl"])).UsingPropertiesComparer());
+        Assert.That(manifest, Is.EqualTo(new Db.ModManifest("Nevendaar", "1.2", ["en", "pl"], "Ethan Petty")).UsingPropertiesComparer());
     }
 
     [Test]

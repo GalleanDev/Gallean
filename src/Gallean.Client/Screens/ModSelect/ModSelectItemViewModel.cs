@@ -7,6 +7,7 @@ internal sealed record ModSelectItemViewModel(
     ModId? ModId,
     string Name,
     string? Version,
+    string? Author,
     IReadOnlyList<Language> Languages)
 {
     public bool Equals(ModSelectItemViewModel? other)
@@ -24,6 +25,7 @@ internal sealed record ModSelectItemViewModel(
         return ModId == other.ModId &&
                Name == other.Name &&
                Version == other.Version &&
+               Author == other.Author &&
                Languages.SequenceEqual(other.Languages);
     }
 
@@ -34,6 +36,7 @@ internal sealed record ModSelectItemViewModel(
         hash.Add(ModId);
         hash.Add(Name);
         hash.Add(Version);
+        hash.Add(Author);
         hash.AddSequence(Languages);
 
         return hash.ToHashCode();
