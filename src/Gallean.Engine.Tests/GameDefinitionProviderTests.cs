@@ -473,6 +473,7 @@ public sealed class GameDefinitionProviderTests
 
         Assert.That(provider.GetUnitModifier(new UnitModifierDefinitionId("G000UM9036")), Is.EqualTo(new UnitModifierDefinition(
             new UnitModifierDefinitionId("G000UM9036"),
+            NameTextId: null,
             DescriptionTextId: new GlobalTextId("x000tg6036"),
             new UnitModifierEffects(
                 MoveAbility: UnitMoveAbility.Forest,
@@ -539,6 +540,7 @@ public sealed class GameDefinitionProviderTests
 
         Assert.That(provider.GetUnitModifier(new UnitModifierDefinitionId("G000UM9037")), Is.EqualTo(new UnitModifierDefinition(
             new UnitModifierDefinitionId("G000UM9037"),
+            NameTextId: null,
             DescriptionTextId: new GlobalTextId("x000tg6037"),
             new UnitModifierEffects(
                 MoveAbility: UnitMoveAbility.Water,
@@ -605,6 +607,7 @@ public sealed class GameDefinitionProviderTests
 
         Assert.That(provider.GetUnitModifier(new UnitModifierDefinitionId("G000UM9032")), Is.EqualTo(new UnitModifierDefinition(
             new UnitModifierDefinitionId("G000UM9032"),
+            NameTextId: null,
             DescriptionTextId: new GlobalTextId("x000tg6032"),
             new UnitModifierEffects(
                 MoveAbility: UnitMoveAbility.None,
@@ -677,6 +680,7 @@ public sealed class GameDefinitionProviderTests
 
         Assert.That(provider.GetUnitModifier(new UnitModifierDefinitionId("G000UM0012")), Is.EqualTo(new UnitModifierDefinition(
             new UnitModifierDefinitionId("G000UM0012"),
+            NameTextId: null,
             DescriptionTextId: new GlobalTextId("x000tgc012"),
             new UnitModifierEffects(
                 MoveAbility: UnitMoveAbility.None,
@@ -743,6 +747,7 @@ public sealed class GameDefinitionProviderTests
 
         Assert.That(provider.GetUnitModifier(new UnitModifierDefinitionId("G000UM2007")), Is.EqualTo(new UnitModifierDefinition(
             new UnitModifierDefinitionId("G000UM2007"),
+            NameTextId: null,
             DescriptionTextId: new GlobalTextId("x000tg6000"),
             new UnitModifierEffects(
                 MoveAbility: UnitMoveAbility.None,
@@ -809,6 +814,7 @@ public sealed class GameDefinitionProviderTests
 
         Assert.That(provider.GetUnitModifier(new UnitModifierDefinitionId("G000UM0003")), Is.EqualTo(new UnitModifierDefinition(
             new UnitModifierDefinitionId("G000UM0003"),
+            NameTextId: null,
             DescriptionTextId: new GlobalTextId("x000tgc003"),
             new UnitModifierEffects(
                 MoveAbility: UnitMoveAbility.None,
@@ -875,6 +881,7 @@ public sealed class GameDefinitionProviderTests
 
         Assert.That(provider.GetUnitModifier(new UnitModifierDefinitionId("G000UM0002")), Is.EqualTo(new UnitModifierDefinition(
             new UnitModifierDefinitionId("G000UM0002"),
+            NameTextId: null,
             DescriptionTextId: new GlobalTextId("x000tgc002"),
             new UnitModifierEffects(
                 MoveAbility: UnitMoveAbility.None,
@@ -941,6 +948,7 @@ public sealed class GameDefinitionProviderTests
 
         Assert.That(provider.GetUnitModifier(new UnitModifierDefinitionId("G000UM0036")), Is.EqualTo(new UnitModifierDefinition(
             new UnitModifierDefinitionId("G000UM0036"),
+            NameTextId: null,
             DescriptionTextId: new GlobalTextId("x000tgc036"),
             new UnitModifierEffects(
                 MoveAbility: UnitMoveAbility.None,
@@ -1007,6 +1015,7 @@ public sealed class GameDefinitionProviderTests
 
         Assert.That(provider.GetUnitModifier(new UnitModifierDefinitionId("G000UM2503")), Is.EqualTo(new UnitModifierDefinition(
             new UnitModifierDefinitionId("G000UM2503"),
+            NameTextId: null,
             DescriptionTextId: new GlobalTextId("x000tg6000"),
             new UnitModifierEffects(
                 MoveAbility: UnitMoveAbility.None,
@@ -1073,6 +1082,7 @@ public sealed class GameDefinitionProviderTests
 
         Assert.That(provider.GetUnitModifier(new UnitModifierDefinitionId("G000UM7546")), Is.EqualTo(new UnitModifierDefinition(
             new UnitModifierDefinitionId("G000UM7546"),
+            NameTextId: null,
             DescriptionTextId: new GlobalTextId("x160tgc474"),
             new UnitModifierEffects(
                 MoveAbility: UnitMoveAbility.None,
@@ -1139,6 +1149,7 @@ public sealed class GameDefinitionProviderTests
 
         Assert.That(provider.GetUnitModifier(new UnitModifierDefinitionId("G000UM7548")), Is.EqualTo(new UnitModifierDefinition(
             new UnitModifierDefinitionId("G000UM7548"),
+            NameTextId: null,
             DescriptionTextId: new GlobalTextId("x160tgc488"),
             new UnitModifierEffects(
                 MoveAbility: UnitMoveAbility.None,
@@ -1205,6 +1216,7 @@ public sealed class GameDefinitionProviderTests
 
         Assert.That(provider.GetUnitModifier(new UnitModifierDefinitionId("G000UM9031")), Is.EqualTo(new UnitModifierDefinition(
             new UnitModifierDefinitionId("G000UM9031"),
+            NameTextId: null,
             DescriptionTextId: new GlobalTextId("x000tg6031"),
             new UnitModifierEffects(
                 MoveAbility: UnitMoveAbility.None,
@@ -1271,6 +1283,7 @@ public sealed class GameDefinitionProviderTests
 
         Assert.That(provider.GetUnitModifier(new UnitModifierDefinitionId("G000UM4015")), Is.EqualTo(new UnitModifierDefinition(
             new UnitModifierDefinitionId("G000UM4015"),
+            NameTextId: null,
             DescriptionTextId: new GlobalTextId("x000tg6000"),
             new UnitModifierEffects(
                 MoveAbility: UnitMoveAbility.None,
@@ -1337,6 +1350,7 @@ public sealed class GameDefinitionProviderTests
 
         Assert.That(provider.GetUnitModifier(new UnitModifierDefinitionId("G000UM9035")), Is.EqualTo(new UnitModifierDefinition(
             new UnitModifierDefinitionId("G000UM9035"),
+            NameTextId: null,
             DescriptionTextId: new GlobalTextId("x000tg6035"),
             new UnitModifierEffects(
                 MoveAbility: UnitMoveAbility.None,
@@ -1409,6 +1423,7 @@ public sealed class GameDefinitionProviderTests
 
         Assert.That(provider.GetUnitModifier(new UnitModifierDefinitionId("G000UM2317")), Is.EqualTo(new UnitModifierDefinition(
             new UnitModifierDefinitionId("G000UM2317"),
+            NameTextId: null,
             DescriptionTextId: new GlobalTextId("x000tg8817"),
             new UnitModifierEffects(
                 MoveAbility: UnitMoveAbility.None,
@@ -1481,6 +1496,7 @@ public sealed class GameDefinitionProviderTests
 
         Assert.That(provider.GetUnitModifier(new UnitModifierDefinitionId("G000UM2306")), Is.EqualTo(new UnitModifierDefinition(
             new UnitModifierDefinitionId("G000UM2306"),
+            NameTextId: null,
             DescriptionTextId: new GlobalTextId("x000tg6000"),
             new UnitModifierEffects(
                 MoveAbility: UnitMoveAbility.None,
@@ -1553,6 +1569,7 @@ public sealed class GameDefinitionProviderTests
 
         Assert.That(provider.GetUnitModifier(new UnitModifierDefinitionId("G000UM9001")), Is.EqualTo(new UnitModifierDefinition(
             new UnitModifierDefinitionId("G000UM9001"),
+            NameTextId: null,
             DescriptionTextId: new GlobalTextId("x000tg6001"),
             new UnitModifierEffects(
                 MoveAbility: UnitMoveAbility.None,
@@ -1619,6 +1636,7 @@ public sealed class GameDefinitionProviderTests
 
         Assert.That(provider.GetUnitModifier(new UnitModifierDefinitionId("G000UM9002")), Is.EqualTo(new UnitModifierDefinition(
             new UnitModifierDefinitionId("G000UM9002"),
+            NameTextId: null,
             DescriptionTextId: new GlobalTextId("x000tg6002"),
             new UnitModifierEffects(
                 MoveAbility: UnitMoveAbility.None,
@@ -1685,6 +1703,7 @@ public sealed class GameDefinitionProviderTests
 
         Assert.That(provider.GetUnitModifier(new UnitModifierDefinitionId("G000UM7545")), Is.EqualTo(new UnitModifierDefinition(
             new UnitModifierDefinitionId("G000UM7545"),
+            NameTextId: null,
             DescriptionTextId: new GlobalTextId("x160tgc216"),
             new UnitModifierEffects(
                 MoveAbility: UnitMoveAbility.None,
@@ -2465,6 +2484,7 @@ public sealed class GameDefinitionProviderTests
 
         Assert.That(provider.GetUnitModifier(new UnitModifierDefinitionId("G000UM4001")), Is.EqualTo(new UnitModifierDefinition(
             new UnitModifierDefinitionId("G000UM4001"),
+            NameTextId: null,
             DescriptionTextId: new GlobalTextId("x000tg6000"),
             new UnitModifierEffects(
                 MoveAbility: UnitMoveAbility.None,
@@ -3478,6 +3498,7 @@ public sealed class GameDefinitionProviderTests
         }));
         Assert.That(modifier with { ConditionalEffects = [] }, Is.EqualTo(new UnitModifierDefinition(
             new UnitModifierDefinitionId("G000UM9036"),
+            NameTextId: null,
             DescriptionTextId: new GlobalTextId("x000tg6036"),
             new UnitModifierEffects(
                 MoveAbility: UnitMoveAbility.Forest,
@@ -4322,6 +4343,7 @@ public sealed class GameDefinitionProviderTests
 
         Assert.That(provider.GetUnitModifier(new UnitModifierDefinitionId("g000um2015")), Is.EqualTo(new UnitModifierDefinition(
             new UnitModifierDefinitionId("g000um2015"),
+            NameTextId: null,
             DescriptionTextId: new GlobalTextId("x000tg6000"),
             new UnitModifierEffects(
                 MoveAbility: UnitMoveAbility.None,
@@ -4620,6 +4642,7 @@ public sealed class GameDefinitionProviderTests
 
         Assert.That(provider.GetUnitModifier(new UnitModifierDefinitionId("g000um2015")), Is.EqualTo(new UnitModifierDefinition(
             new UnitModifierDefinitionId("g000um2015"),
+            NameTextId: null,
             DescriptionTextId: new GlobalTextId("x000tg6000"),
             new UnitModifierEffects(
                 MoveAbility: UnitMoveAbility.None,
@@ -5680,6 +5703,92 @@ public sealed class GameDefinitionProviderTests
 
         Assert.That(provider.GetUnitModifier(new UnitModifierDefinitionId("G000UM9900")), Is.EqualTo(new UnitModifierDefinition(
             new UnitModifierDefinitionId("G000UM9900"),
+            NameTextId: null,
+            DescriptionTextId: new GlobalTextId("x000tg6036"),
+            new UnitModifierEffects(
+                MoveAbility: default,
+                MaxMovement: default,
+                Leadership: default,
+                VisionRadius: default,
+                Negotiate: default,
+                Hitpoints: default,
+                RegenerationPercent: 0,
+                Armor: default,
+                Initiative: default,
+                ExperienceKilled: default,
+                ExperienceNextLevel: default,
+                ExperienceGainedPercent: 0,
+                Damage: default,
+                Accuracy: default,
+                Heal: default,
+                DrainPercent: 0,
+                CriticalHit: null,
+                CriticalHitDamagePercent: 0,
+                CriticalHitAccuracy: 0,
+                MaxCriticalHitDamagePercent: 0,
+                ReduceLevelExperience: 0,
+                ReduceLevelCount: 0,
+                ReduceLevelResistancePercent: 0,
+                AttackId: null,
+                RemoveSecondaryAttack: false,
+                AttackType: null,
+                AttackConversion: null,
+                AttackSource: null,
+                AttackReach: null,
+                AttackDamageRatioPercent: null,
+                AttackDamageRatioBonus: 0,
+                RepeatAttackDamageRatio: false,
+                AttackIsInfinite: null,
+                AttackInfiniteChancePercent: 0,
+                AttackLevelBonus: 0,
+                AttacksTwice: null,
+                AttackProtectionPercent: 0,
+                IgnoreAttackProtection: false,
+                CanBeIntimidated: false,
+                AttackStatusUnits: [],
+                AttackWardModifierIds: [],
+                ModifierChances: [],
+                PickModifierIds: [],
+                AttackChancePickPercent: 0,
+                AttackWoundChancePickPercent: 0,
+                SummonLevelBonus: 0,
+                DoppelgangerLevelBonus: 0,
+                TransformSelfLevelBonus: 0,
+                SummonExperiencePercent: 0,
+                DoppelgangerExperiencePercent: 0,
+                TransformSelfExperiencePercent: 0,
+                WeakenSpellResistancePercent: 0,
+                BoostSpellStrengthPercent: 0,
+                FastRetreat: false,
+                PurchaseDiscountPercent: 0,
+                LeaderAbilities: LeaderAbility.None,
+                DowngradedWardSources: [],
+                Wards: []),
+            ConditionalEffects: [],
+            GroupModifiers: [],
+            WorldModifiers: [])));
+    }
+
+    [Test]
+    public void UnitModifierNameTest()
+    {
+        GlobalDatabase commonDb = GlobalDatabaseLoader.Load(GameDataCommon.Path);
+
+        Db.Id modifierId = new("G000UM9900");
+
+        GlobalDatabase globalDb = commonDb with
+        {
+            UnitModifiers = new Dictionary<Db.Id, Db.UnitModifier>(commonDb.UnitModifiers)
+            {
+                [modifierId] = new(modifierId, Db.UnitModifierType.Unit, null, "x000tg6036", "x000tg6037")
+            }
+        };
+
+        GameDefinitionProvider provider = new(globalDb, modId: null);
+
+        Assert.That(provider.GetUnitModifier(new UnitModifierDefinitionId("G000UM9900")), Is.EqualTo(new UnitModifierDefinition(
+            new UnitModifierDefinitionId("G000UM9900"),
+            NameTextId: new GlobalTextId("x000tg6037"),
             DescriptionTextId: new GlobalTextId("x000tg6036"),
             new UnitModifierEffects(
                 MoveAbility: default,
@@ -5812,6 +5921,7 @@ public sealed class GameDefinitionProviderTests
 
         Assert.That(provider.GetUnitModifier(new UnitModifierDefinitionId("g000um2015")), Is.EqualTo(new UnitModifierDefinition(
             new UnitModifierDefinitionId("g000um2015"),
+            NameTextId: null,
             DescriptionTextId: new GlobalTextId("x000tg6000"),
             new UnitModifierEffects(
                 MoveAbility: UnitMoveAbility.None,

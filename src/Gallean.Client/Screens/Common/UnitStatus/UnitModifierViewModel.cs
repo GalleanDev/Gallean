@@ -61,7 +61,7 @@ internal sealed record UnitModifierViewModel(string Effects, TextSpans? Duration
         UnitModifierDefinition unconditional = new UnitModifierBuilder().AddUnconditional(definition).Build();
 
         return new UnitModifierViewModel(
-            UnitModifierFormatter.Format(definition, definitions, texts),
+            UnitModifierFormatter.FormatSummary(definition, definitions, texts),
             duration,
             category,
             ResolveType(unconditional));

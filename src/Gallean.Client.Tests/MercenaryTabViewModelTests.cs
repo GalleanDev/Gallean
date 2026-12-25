@@ -440,6 +440,7 @@ public sealed class MercenaryTabViewModelTests
             movementPoints: 20, leadership: 4);
         UnitModifierDefinition discount = new(
             new UnitModifierDefinitionId("discount"),
+            NameTextId: null,
             DescriptionTextId: new GlobalTextId("description"),
             new UnitModifierEffects(
                 MoveAbility: UnitMoveAbility.None,

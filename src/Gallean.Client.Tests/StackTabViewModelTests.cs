@@ -1248,6 +1248,7 @@ public sealed class StackTabViewModelTests
 
         UnitModifierDefinition bannerModifier = new(
             new UnitModifierDefinitionId("banner-mod"),
+            NameTextId: null,
             DescriptionTextId: new GlobalTextId("description"),
             new UnitModifierEffects(
                 MoveAbility: UnitMoveAbility.None,
@@ -1314,6 +1315,7 @@ public sealed class StackTabViewModelTests
 
         UnitModifierDefinition orbModifier = new(
             new UnitModifierDefinitionId("orb-mod"),
+            NameTextId: null,
             DescriptionTextId: new GlobalTextId("description"),
             new UnitModifierEffects(
                 MoveAbility: UnitMoveAbility.None,
@@ -6948,6 +6950,100 @@ public sealed class StackTabViewModelTests
                 new UnitPermanentModifierViewModel(IconMoniker.ModifierHitpoint, new AssetIconKey.Modifier(sword.Id) { ModId = null }, "Drain life 25%", null, "From equipment", null, 1),
                 new UnitPermanentModifierViewModel(IconMoniker.ModifierDamage, new AssetIconKey.Modifier(orb.Id) { ModId = null }, "Attack source: Life", null, "From equipment", null, 1),
                 new UnitPermanentModifierViewModel(IconMoniker.ModifierDamage, null, "+20% damage", null, "From equipment", null, 1)
+            ])));
+    }
+
+    [Test]
+    public void InspectNamedModifiersTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(8, 8);
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Human, map);
+
+        UnitModifierDefinition rage = TestHelpers.SimpleModifier("rage") with
+        {
+            NameTextId = new GlobalTextId("Wild Rage"),
+            DescriptionTextId = new GlobalTextId("Below 50% HP, drain life 25%"),
+            ConditionalEffects =
+            [
+                new UnitModifierConditionalEffects(
+                    [new UnitModifierCondition.HitpointsPercent(UnitModifierCondition.ComparisonType.LessOrEqual, 50)],
+                    TestHelpers.SimpleModifierEffects() with { DrainPercent = 25 },
+                    IsSecondaryAttack: false,
+                    IsWoundScaled: false)
+            ]
+        };
+        UnitModifierDefinition hunger = TestHelpers.SimpleModifier("hunger") with
+        {
+            NameTextId = new GlobalTextId("Hunger"),
+            DescriptionTextId = new GlobalTextId("Below 50% HP, drain life 25%"),
+            ConditionalEffects =
+            [
+                new UnitModifierConditionalEffects(
+                    [new UnitModifierCondition.HitpointsPercent(UnitModifierCondition.ComparisonType.LessOrEqual, 50)],
+                    TestHelpers.SimpleModifierEffects() with { DrainPercent = 25 },
+                    IsSecondaryAttack: false,
+                    IsWoundScaled: false)
+            ]
+        };
+        UnitModifierDefinition unnamed = TestHelpers.SimpleModifier("unnamed") with
+        {
+            NameTextId = null,
+            DescriptionTextId = new GlobalTextId("Below 50% HP, drain life 25%"),
+            ConditionalEffects =
+            [
+                new UnitModifierConditionalEffects(
+                    [new UnitModifierCondition.HitpointsPercent(UnitModifierCondition.ComparisonType.LessOrEqual, 50)],
+                    TestHelpers.SimpleModifierEffects() with { DrainPercent = 25 },
+                    IsSecondaryAttack: false,
+                    IsWoundScaled: false)
+            ]
+        };
+        UnitDefinition leaderDefinition = TestHelpers.SimpleLeaderDefinition(
+            TestHelpers.SimpleUnitDefinition("leader", maxHitpoints: 100, initiative: 50, damage: 10),
+            movementPoints: 20, leadership: 3);
+
+        WorldUnit leader = new(new WorldUnitId("leader"), leaderDefinition.Id, 100, 0, leaderDefinition.Level, [UnitModifier.Permanent(rage.Id), UnitModifier.Permanent(rage.Id), UnitModifier.Permanent(hunger.Id), UnitModifier.Permanent(unnamed.Id)], null, false);
+        IGameDefinitionProvider stackDefinitions = new TestGameDefinitionProviderBuilder()
+            .AddUnit(leaderDefinition)
+            .AddUnitModifier(rage)
+            .AddUnitModifier(hunger)
+            .AddUnitModifier(unnamed)
+            .Build();
+
+        WorldStack stack = TestHelpers.SimpleStack(
+            new WorldStackId("Virgile"),
+            player.Id,
+            new WorldPosition(4, 4),
+            TestHelpers.StackUnitGrid(stackDefinitions, [(leader, GridPosition.FrontBottom)]),
+            movementPoints: 20);
+
+        (GameSession session, _) = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithDefinition(leaderDefinition)
+            .WithDefinition(rage)
+            .WithDefinition(hunger)
+            .WithDefinition(unnamed)
+            .WithStack(stack)
+            .WithSubrace(TestHelpers.NeutralSubrace)
+            .BuildSession();
+
+        session.World.DispatchCommand(new WorldStartGameCommand());
+
+        GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
+        GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
+        ManagementScreenViewModel management = new(gameModel, gameViewModel, ManagementScreenType.Stack, null, ScreenMusic.Keep, null, owner => new StackTabViewModel(gameModel, gameViewModel, owner, stack.Id));
+        StackTabViewModel screen = Assert.IsOfType<StackTabViewModel>(management.Tab);
+
+        UnitDetailsViewModel leaderDetails = Assert.NotNull(FindSlot(screen.UnitGrid, GridPosition.FrontBottom).Details);
+
+        Assert.That(leaderDetails.PermanentModifiers, Is.EqualTo(new UnitPermanentModifierListViewModel(
+            [
+                new UnitPermanentModifierViewModel(IconMoniker.ModifierHitpoint, new AssetIconKey.Modifier(rage.Id) { ModId = null }, "Wild Rage", "Below 50% HP, drain life 25%", "Permanent", null, 2),
+                new UnitPermanentModifierViewModel(IconMoniker.ModifierHitpoint, new AssetIconKey.Modifier(hunger.Id) { ModId = null }, "Hunger", "Below 50% HP, drain life 25%", "Permanent", null, 1),
+                new UnitPermanentModifierViewModel(IconMoniker.ModifierHitpoint, new AssetIconKey.Modifier(unnamed.Id) { ModId = null }, "Below 50% HP, drain life 25%", null, "Permanent", null, 1)
             ])));
     }
 

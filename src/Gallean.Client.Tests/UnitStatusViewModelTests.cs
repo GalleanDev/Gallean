@@ -236,4 +236,41 @@ public sealed class UnitStatusViewModelTests
             new("Reduced ward against Fire", TrSpans("turns left: {0:*}", 1), UnitModifierCategory.Magic, UnitModifierType.Weaken)
         }));
     }
+
+    [Test]
+    public void NamedModifierTest()
+    {
+        UnitModifierDefinition rage = TestHelpers.SimpleModifier("rage") with
+        {
+            NameTextId = new GlobalTextId("Wild Rage"),
+            DescriptionTextId = new GlobalTextId("Below 50% HP, damage +10%"),
+            ConditionalEffects =
+            [
+                new UnitModifierConditionalEffects(
+                    [new UnitModifierCondition.HitpointsPercent(UnitModifierCondition.ComparisonType.LessOrEqual, 50)],
+                    TestHelpers.SimpleModifierEffects() with { Damage = new UnitStatModifier(0, 10, 0) },
+                    IsSecondaryAttack: false,
+                    IsWoundScaled: false)
+            ]
+        };
+
+        IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()
+            .AddUnitModifier(rage)
+            .Build();
+
+        WorldUnit unit = new(
+            new WorldUnitId("unit"),
+            new UnitDefinitionId("unit"),
+            100,
+            0,
+            1,
+            [UnitModifier.FromPotion(rage.Id, 1)],
+            null,
+            false);
+
+        Assert.That(UnitModifierViewModel.CreateAll(unit, definitions, TestGameTextProvider.Instance), Is.EqualTo(new UnitModifierViewModel[]
+        {
+            new("Wild Rage: Below 50% HP, damage +10%", TrSpans("turns left: {0:*}", 1), UnitModifierCategory.Potion, UnitModifierType.Boost)
+        }));
+    }
 }

@@ -255,6 +255,7 @@ public sealed class ItemDefinitionTests
         UnitModifierDefinition boostModifier = definitions.GetUnitModifier(new UnitModifierDefinitionId("g000um2015"));
         Assert.That(boostModifier, Is.EqualTo(new UnitModifierDefinition(
             new UnitModifierDefinitionId("g000um2015"),
+            NameTextId: null,
             DescriptionTextId: new GlobalTextId("x000tg6000"),
             new UnitModifierEffects(
                 MoveAbility: UnitMoveAbility.None,
@@ -334,6 +335,7 @@ public sealed class ItemDefinitionTests
         UnitModifierDefinition permanentModifier = definitions.GetUnitModifier(new UnitModifierDefinitionId("g000um2016"));
         Assert.That(permanentModifier, Is.EqualTo(new UnitModifierDefinition(
             new UnitModifierDefinitionId("g000um2016"),
+            NameTextId: null,
             DescriptionTextId: new GlobalTextId("x000tg6000"),
             new UnitModifierEffects(
                 MoveAbility: UnitMoveAbility.None,
@@ -414,6 +416,7 @@ public sealed class ItemDefinitionTests
         Assert.That(wardingModifier.Effects.Wards, Is.EqualTo(new UnitWard[] { new UnitAttackSourceWard(UnitAttackSource.Fire, UnitWardCategory.Once) }));
         Assert.That(wardingModifier with { Effects = wardingModifier.Effects with { Wards = [] } }, Is.EqualTo(new UnitModifierDefinition(
             new UnitModifierDefinitionId("g000um2024"),
+            NameTextId: null,
             DescriptionTextId: new GlobalTextId("x000tg6000"),
             new UnitModifierEffects(
                 MoveAbility: UnitMoveAbility.None,

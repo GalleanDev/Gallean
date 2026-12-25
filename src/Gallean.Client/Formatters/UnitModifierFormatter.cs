@@ -6,7 +6,7 @@ internal static class UnitModifierFormatter
 {
     private static readonly GlobalTextId MissingDescriptionTextId = new("x000tg6000");
 
-    public static string Format(UnitModifierDefinition modifier, IGameDefinitionProvider definitions, IGameTextProvider texts)
+    public static string FormatSummary(UnitModifierDefinition modifier, IGameDefinitionProvider definitions, IGameTextProvider texts)
     {
         UnitModifierDefinition unconditional = new UnitModifierBuilder().AddUnconditional(modifier).Build();
         string effects = string.Join(", ", FormatEffects(unconditional, definitions, texts));
@@ -17,7 +17,24 @@ internal static class UnitModifierFormatter
         }
         else
         {
-            return FormatDescription(modifier, texts) ?? Tr("Special effect");
+            string? name = FormatName(modifier, texts);
+            string description = FormatDescription(modifier, texts) ?? Tr("Special effect");
+
+            return name is not null ? $"{name}: {description}" : description;
+        }
+    }
+
+    public static string? FormatName(UnitModifierDefinition modifier, IGameTextProvider texts)
+    {
+        if (modifier.NameTextId is { } nameTextId)
+        {
+            GlobalText name = texts.GetGlobalText(nameTextId);
+
+            return name.Text;
+        }
+        else
+        {
+            return null;
         }
     }
 

@@ -38,7 +38,7 @@ internal static class UnitPermanentModifierBuilder
         IUnitStatsProvider stats)
     {
         List<(LeaderUpgradeDefinition Upgrade, UnitModifier Modifier)> upgradeModifiers = [];
-        List<(string Description, UnitModifier Modifier)> describedModifiers = [];
+        List<(string? Name, string Description, UnitModifier Modifier)> describedModifiers = [];
         List<Entry> undescribedModifiers = [];
         List<Entry> otherModifiers = [];
 
@@ -62,7 +62,7 @@ internal static class UnitPermanentModifierBuilder
 
                     if (description is not null && !HasOnlyStats(definition))
                     {
-                        describedModifiers.Add((description, modifier));
+                        describedModifiers.Add((UnitModifierFormatter.FormatName(definition, texts), description, modifier));
                         otherModifiers.Add(new Entry(modifier.Source, definition));
                     }
                     else
@@ -93,14 +93,16 @@ internal static class UnitPermanentModifierBuilder
     }
 
     private static IEnumerable<UnitPermanentModifierViewModel> BuildDescriptions(
-        IReadOnlyList<(string Description, UnitModifier Modifier)> modifiers,
+        IReadOnlyList<(string? Name, string Description, UnitModifier Modifier)> modifiers,
         IGameDefinitionProvider definitions,
         IGameTextProvider texts,
         IUnitStatsProvider stats)
     {
-        ILookup<string, UnitModifier> groups = modifiers.ToLookup(entry => entry.Description, entry => entry.Modifier);
+        ILookup<(string? Name, string Description), UnitModifier> groups = modifiers.ToLookup(
+            entry => (entry.Name, entry.Description),
+            entry => entry.Modifier);
 
-        foreach (IGrouping<string, UnitModifier> group in groups)
+        foreach (IGrouping<(string? Name, string Description), UnitModifier> group in groups)
         {
             UnitModifierBuilder builder = new();
 
@@ -112,12 +114,25 @@ internal static class UnitPermanentModifierBuilder
             if (builder.TryBuild(out UnitModifierDefinition? definition))
             {
                 string effects = FormatEffects(WithoutStats(definition), definitions, texts);
+                string name;
+                string? description;
+
+                if (group.Key.Name is not null)
+                {
+                    name = group.Key.Name;
+                    description = group.Key.Description;
+                }
+                else
+                {
+                    name = group.Key.Description;
+                    description = null;
+                }
 
                 yield return new UnitPermanentModifierViewModel(
                     UnitModifierIconResolver.Resolve(definition, definitions),
                     new AssetIconKey.Modifier(definition.Id) { ModId = definitions.ModId },
-                    group.Key,
-                    null,
+                    name,
+                    description,
                     FormatSources(group),
                     effects.Length > 0 ? effects : null,
                     GetCount(group));

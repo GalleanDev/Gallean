@@ -473,8 +473,20 @@ public sealed class GameDefinitionProvider : IGameDefinitionProvider
             }
         }
 
+        GlobalTextId? nameTextId;
+
+        if (unitModifier.NameText is not null)
+        {
+            nameTextId = new GlobalTextId(unitModifier.NameText);
+        }
+        else
+        {
+            nameTextId = null;
+        }
+
         return new UnitModifierDefinition(
             id,
+            nameTextId,
             descriptionTextId,
             effects,
             conditionalEffects.ToImmutable(),
