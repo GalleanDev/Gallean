@@ -1,7 +1,6 @@
 using System.Collections.Immutable;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using Gallean.Configuration;
 using Gallean.Engine;
 
 namespace Gallean.Client;

@@ -1,5 +1,4 @@
 using Avalonia;
-using Avalonia.Skia;
 using Gallean.Common;
 using Gallean.Tests.Common;
 using SkiaSharp;

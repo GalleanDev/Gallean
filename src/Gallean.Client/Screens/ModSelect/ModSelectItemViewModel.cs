@@ -1,5 +1,4 @@
 using Gallean.Common;
-using Gallean.Configuration;
 
 namespace Gallean.Client;
 

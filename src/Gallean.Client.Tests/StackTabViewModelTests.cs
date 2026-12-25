@@ -2,7 +2,6 @@ using System.Collections.Immutable;
 using System.Collections.Specialized;
 using System.IO.Compression;
 using Gallean.Common;
-using Gallean.Configuration;
 using Gallean.Engine;
 using Gallean.Engine.Tests;
 using Gallean.Entities.GameData;

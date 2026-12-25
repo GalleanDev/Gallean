@@ -1,5 +1,4 @@
 using System.Collections.Immutable;
-using Gallean.Common;
 
 namespace Gallean.Engine;
 

@@ -1,5 +1,4 @@
 using Avalonia;
-using Avalonia.Skia;
 using SkiaSharp;
 
 namespace Gallean.Client;
