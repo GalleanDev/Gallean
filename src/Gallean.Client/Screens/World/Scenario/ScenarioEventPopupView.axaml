@@ -28,20 +28,16 @@
 
   <UserControl.Styles>
     <Style Selector="local|PointerTiltDecorator.event-portrait">
-      <Setter Property="Grid.Row" Value="0" />
-      <Setter Property="Grid.RowSpan" Value="2" />
-      <Setter Property="Width" Value="342" />
-      <Setter Property="VerticalAlignment" Value="Top" />
+      <Setter Property="Width" Value="311" />
+      <Setter Property="Height" Value="400" />
     </Style>
 
     <Style Selector="local|PointerTiltDecorator.event-portrait > ContentControl">
-      <Setter Property="Height" Value="440" />
-      <Setter Property="HorizontalAlignment" Value="Center" />
-      <Setter Property="RenderTransform" Value="translateY(0px)" />
+      <Setter Property="Height" Value="400" />
+      <Setter Property="VerticalAlignment" Value="Bottom" />
       <Setter Property="Transitions">
         <Transitions>
           <DoubleTransition Property="Height" Duration="0:0:0.28" Easing="CubicEaseOut" />
-          <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.28" Easing="CubicEaseOut" />
         </Transitions>
       </Setter>
     </Style>
@@ -60,8 +56,7 @@
     </Style>
 
     <Style Selector="local|PointerTiltDecorator.event-portrait.inactive > ContentControl">
-      <Setter Property="Height" Value="370" />
-      <Setter Property="RenderTransform" Value="translateY(70px)" />
+      <Setter Property="Height" Value="340" />
     </Style>
 
     <Style Selector="local|OrnamentDivider.dialog-divider">
@@ -139,9 +134,28 @@
   </UserControl.Styles>
 
   <Panel Background="Transparent" PointerPressed="OnPointerPressed">
-    <Grid HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,20" RowDefinitions="168,Auto" ColumnDefinitions="247,Auto,247">
+    <Grid HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,20" ColumnDefinitions="270,Auto,270">
 
-      <Panel Grid.Row="1" Grid.Column="1" Classes="cached">
+      <local:PointerTiltDecorator Grid.Column="0"
+                                  Grid.ColumnSpan="2"
+                                  Classes="event-portrait"
+                                  Classes.inactive="{Binding !LeftPortrait.IsActive}"
+                                  HorizontalAlignment="Left"
+                                  IsVisible="{Binding LeftPortrait.PortraitKey, Converter={x:Static ObjectConverters.IsNotNull}}">
+        <ContentControl Content="{Binding LeftPortrait.PortraitKey}" HorizontalAlignment="Right" />
+      </local:PointerTiltDecorator>
+
+      <local:PointerTiltDecorator Grid.Column="1"
+                                  Grid.ColumnSpan="2"
+                                  Classes="event-portrait"
+                                  Classes.inactive="{Binding !RightPortrait.IsActive}"
+                                  HorizontalAlignment="Right"
+                                  local:PortraitScope.IsFacingLeft="True"
+                                  IsVisible="{Binding RightPortrait.PortraitKey, Converter={x:Static ObjectConverters.IsNotNull}}">
+        <ContentControl Content="{Binding RightPortrait.PortraitKey}" HorizontalAlignment="Left" />
+      </local:PointerTiltDecorator>
+
+      <Panel Grid.Column="1" Classes="cached" VerticalAlignment="Bottom">
         <local:ParchmentDecorator Classes="vines" Padding="64,24,64,62">
           <Grid Width="600" Height="260" RowDefinitions="*,Auto">
 
@@ -194,25 +208,6 @@
           </Grid>
         </local:ParchmentDecorator>
       </Panel>
-
-      <local:PointerTiltDecorator Grid.Column="0"
-                                  Grid.ColumnSpan="2"
-                                  Classes="event-portrait"
-                                  Classes.inactive="{Binding !LeftPortrait.IsActive}"
-                                  HorizontalAlignment="Left"
-                                  IsVisible="{Binding LeftPortrait.PortraitKey, Converter={x:Static ObjectConverters.IsNotNull}}">
-        <ContentControl Content="{Binding LeftPortrait.PortraitKey}" />
-      </local:PointerTiltDecorator>
-
-      <local:PointerTiltDecorator Grid.Column="1"
-                                  Grid.ColumnSpan="2"
-                                  Classes="event-portrait"
-                                  Classes.inactive="{Binding !RightPortrait.IsActive}"
-                                  HorizontalAlignment="Right"
-                                  local:PortraitScope.IsFacingLeft="True"
-                                  IsVisible="{Binding RightPortrait.PortraitKey, Converter={x:Static ObjectConverters.IsNotNull}}">
-        <ContentControl Content="{Binding RightPortrait.PortraitKey}" />
-      </local:PointerTiltDecorator>
 
     </Grid>
   </Panel>
