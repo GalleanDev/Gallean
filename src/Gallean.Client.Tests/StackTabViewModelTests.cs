@@ -1,3 +1,4 @@
+using System.Collections.Immutable;
 using System.Collections.Specialized;
 using System.IO.Compression;
 using Gallean.Common;
@@ -6996,7 +6997,7 @@ public sealed class StackTabViewModelTests
         ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"), CompressionLevel.NoCompression, includeBaseDirectory: false);
 
         GameLoader gameLoader = new(new RandomProvider(0), GameDataCommon.Path, mod: null);
-        GameLoader modGameLoader = new(new RandomProvider(0), sb.GetPath("Data.galleandata"), new ModInfo(new ModId("nevendaar"), "Nevendaar", "1.2", "Ethan Petty", [Language.English, Language.Russian]));
+        GameLoader modGameLoader = new(new RandomProvider(0), sb.GetPath("Data.galleandata"), new ModInfo(new ModId("nevendaar"), "Nevendaar", "1.2", "Ethan Petty", ImmutableSortedDictionary<Language, string>.Empty, [Language.English, Language.Russian]));
 
         (GameSession session, IGameTextProvider originalTexts) = gameLoader.LoadScenario(GameLoader.TutorialScenarioId, customScenario: null, worldState: null, Language.English);
         IGameTextProvider englishTexts = modGameLoader.LoadTexts(GameLoader.TutorialScenarioId, customScenario: null, Language.English);

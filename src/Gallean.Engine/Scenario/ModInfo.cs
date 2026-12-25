@@ -1,3 +1,4 @@
+using System.Collections.Immutable;
 using Gallean.Common;
 
 namespace Gallean.Engine;
@@ -7,6 +8,7 @@ public sealed record ModInfo(
     string Name,
     string Version,
     string? Author,
+    ImmutableSortedDictionary<Language, string> Description,
     IReadOnlyList<Language> Languages)
 {
     public bool Equals(ModInfo? other)
@@ -25,6 +27,7 @@ public sealed record ModInfo(
                Name == other.Name &&
                Version == other.Version &&
                Author == other.Author &&
+               Description.SequenceEqual(other.Description) &&
                Languages.SequenceEqual(other.Languages);
     }
 
@@ -36,6 +39,7 @@ public sealed record ModInfo(
         hash.Add(Name);
         hash.Add(Version);
         hash.Add(Author);
+        hash.AddSequence(Description);
         hash.AddSequence(Languages);
 
         return hash.ToHashCode();

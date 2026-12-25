@@ -1,3 +1,4 @@
+using System.Collections.Immutable;
 using Gallean.Common;
 using Gallean.Engine.Scenarios;
 
@@ -20,8 +21,14 @@ public sealed class ScenarioLibrary(IRandomProvider random, string gameDataPath,
         {
             Db.ModManifest manifest = ModLoader.LoadManifest(gameDataPath, modId);
             List<Language> languages = [.. manifest.Languages.Select(Language.FromCode)];
+            ImmutableSortedDictionary<Language, string> description = ImmutableSortedDictionary<Language, string>.Empty;
 
-            mods.Add(new ModInfo(new ModId(modId.Value), manifest.Name, manifest.Version, manifest.Author, languages));
+            if (manifest.Description is not null)
+            {
+                description = manifest.Description.ToImmutableSortedDictionary(entry => Language.FromCode(entry.Key), entry => entry.Value);
+            }
+
+            mods.Add(new ModInfo(new ModId(modId.Value), manifest.Name, manifest.Version, manifest.Author, description, languages));
         }
 
         return mods;

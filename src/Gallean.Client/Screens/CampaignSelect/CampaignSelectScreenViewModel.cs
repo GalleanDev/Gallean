@@ -428,7 +428,7 @@ internal sealed partial class CampaignSelectScreenViewModel : AbstractScreenView
     [RelayCommand]
     private void SelectMod()
     {
-        Game.OpenScreen(new ModSelectPromptViewModel(Game.Mods, definitions.ModId, SelectModAsync));
+        Game.OpenScreen(new ModSelectPromptViewModel(Game.Mods, definitions.ModId, Game.Language, SelectModAsync));
     }
 
     private async Task SelectModAsync(ModId? modId)

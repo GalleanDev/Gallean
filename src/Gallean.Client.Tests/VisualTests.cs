@@ -847,8 +847,8 @@ public sealed class VisualTests
         ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"));
 
         GameLoader gameLoader = new(new RandomProvider(0), GameDataCommon.Path, mod: null);
-        GameLoader allianceGameLoader = new(new RandomProvider(0), sb.GetPath("Data.galleandata"), new ModInfo(new ModId("alliance"), "Alliance", "0.9", "Emanuel Wall", [Language.English, Language.Polish]));
-        GameLoader nevendaarGameLoader = new(new RandomProvider(0), sb.GetPath("Data.galleandata"), new ModInfo(new ModId("nevendaar"), "Nevendaar", "1.2", "Ethan Petty", [Language.Polish]));
+        GameLoader allianceGameLoader = new(new RandomProvider(0), sb.GetPath("Data.galleandata"), new ModInfo(new ModId("alliance"), "Alliance", "0.9", "Emanuel Wall", ImmutableSortedDictionary<Language, string>.Empty, [Language.English, Language.Polish]));
+        GameLoader nevendaarGameLoader = new(new RandomProvider(0), sb.GetPath("Data.galleandata"), new ModInfo(new ModId("nevendaar"), "Nevendaar", "1.2", "Ethan Petty", ImmutableSortedDictionary<Language, string>.Empty, [Language.Polish]));
         NullAudioPlayer audioPlayer = new();
         GameViewModel gameViewModel = new TestGameViewModelBuilder()
             .WithAssets(assets)
@@ -903,8 +903,8 @@ public sealed class VisualTests
         sb.WriteTextFile("Data/Mods/nevendaar/Scens/Sinfo.json", """{"formatVersion":1,"rows":[{"NO_SCEN":"S201SC0000","INFO_ID":"S201IF0000","CUR_TURN":0,"MAP_SEED":20655586,"MAP_SIZE":120,"QTY_CITIES":21,"CREATOR":"Emanuel Wall","SOURCE_M":false,"DIFFGAME":1,"DIFFSCEN":3,"CAMPAIGN":"C000CC0001","MAX_UNIT":5,"MAX_LEADER":40,"MAX_CITY":5,"MAX_SPELL":5,"PLAYER_1":4,"PLAYER_2":0,"PLAYER_3":3,"PLAYER_4":2,"PLAYER_5":5,"PLAYER_6":99,"PLAYER_7":99,"PLAYER_8":99,"PLAYER_9":99,"PLAYER_10":99,"PLAYER_11":99,"PLAYER_12":99,"PLAYER_13":99,"NAME":"A Pact With The Devil ","DESC":null,"BRIEFING":"Defeat every rival.","BRIEFLONG1":null,"BRIEFLONG2":null,"BRIEFLONG3":null,"BRIEFLONG4":null,"BRIEFLONG5":null,"DEBUNKW":"You have won.","DEBUNKW2":null,"DEBUNKW3":null,"DEBUNKW4":null,"DEBUNKW5":null,"DEBUNKL":"You have been defeated.","SUGG_LVL":10,"O":false},{"NO_SCEN":"S204SC0000","INFO_ID":"S204IF0000","CUR_TURN":0,"MAP_SEED":21821908,"MAP_SIZE":72,"QTY_CITIES":8,"CREATOR":"Strategy First","SOURCE_M":true,"DIFFGAME":1,"DIFFSCEN":3,"CAMPAIGN":"C000CC0001","MAX_UNIT":5,"MAX_LEADER":99,"MAX_CITY":5,"MAX_SPELL":5,"PLAYER_1":4,"PLAYER_2":0,"PLAYER_3":2,"PLAYER_4":5,"PLAYER_5":99,"PLAYER_6":99,"PLAYER_7":99,"PLAYER_8":99,"PLAYER_9":99,"PLAYER_10":99,"PLAYER_11":99,"PLAYER_12":99,"PLAYER_13":99,"NAME":"Arrival of the Pilgrims","DESC":null,"BRIEFING":"Defeat every rival.","BRIEFLONG1":null,"BRIEFLONG2":null,"BRIEFLONG3":null,"BRIEFLONG4":null,"BRIEFLONG5":null,"DEBUNKW":"You have won.","DEBUNKW2":null,"DEBUNKW3":null,"DEBUNKW4":null,"DEBUNKW5":null,"DEBUNKL":"You have been defeated.","SUGG_LVL":1,"O":false},{"NO_SCEN":"S205SC0000","INFO_ID":"S205IF0000","CUR_TURN":0,"MAP_SEED":5625766,"MAP_SIZE":72,"QTY_CITIES":10,"CREATOR":"Emanuel Wall","SOURCE_M":false,"DIFFGAME":0,"DIFFSCEN":3,"CAMPAIGN":"C000CC0001","MAX_UNIT":5,"MAX_LEADER":99,"MAX_CITY":5,"MAX_SPELL":5,"PLAYER_1":4,"PLAYER_2":3,"PLAYER_3":2,"PLAYER_4":1,"PLAYER_5":5,"PLAYER_6":99,"PLAYER_7":99,"PLAYER_8":99,"PLAYER_9":99,"PLAYER_10":99,"PLAYER_11":99,"PLAYER_12":99,"PLAYER_13":99,"NAME":"Barbarians Rage ","DESC":null,"BRIEFING":"Defeat every rival.","BRIEFLONG1":null,"BRIEFLONG2":null,"BRIEFLONG3":null,"BRIEFLONG4":null,"BRIEFLONG5":null,"DEBUNKW":"You have won.","DEBUNKW2":null,"DEBUNKW3":null,"DEBUNKW4":null,"DEBUNKW5":null,"DEBUNKL":"You have been defeated.","SUGG_LVL":1,"O":false},{"NO_SCEN":"S209SC0000","INFO_ID":"S209IF0000","CUR_TURN":0,"MAP_SEED":10777431,"MAP_SIZE":72,"QTY_CITIES":9,"CREATOR":"Ethan Petty","SOURCE_M":true,"DIFFGAME":0,"DIFFSCEN":3,"CAMPAIGN":"C000CC0001","MAX_UNIT":5,"MAX_LEADER":15,"MAX_CITY":5,"MAX_SPELL":5,"PLAYER_1":4,"PLAYER_2":2,"PLAYER_3":3,"PLAYER_4":99,"PLAYER_5":99,"PLAYER_6":99,"PLAYER_7":99,"PLAYER_8":99,"PLAYER_9":99,"PLAYER_10":99,"PLAYER_11":99,"PLAYER_12":99,"PLAYER_13":99,"NAME":"Cornered Beast","DESC":null,"BRIEFING":"Defeat every rival.","BRIEFLONG1":null,"BRIEFLONG2":null,"BRIEFLONG3":null,"BRIEFLONG4":null,"BRIEFLONG5":null,"DEBUNKW":"You have won.","DEBUNKW2":null,"DEBUNKW3":null,"DEBUNKW4":null,"DEBUNKW5":null,"DEBUNKL":"You have been defeated.","SUGG_LVL":1,"O":false}]}""");
         ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"));
 
-        ModInfo alliance = new(new ModId("alliance"), "Alliance", "0.9", "Emanuel Wall", [Language.English, Language.Polish]);
-        ModInfo nevendaar = new(new ModId("nevendaar"), "Nevendaar", "1.2", "Ethan Petty", [Language.Polish]);
+        ModInfo alliance = new(new ModId("alliance"), "Alliance", "0.9", "Emanuel Wall", ImmutableSortedDictionary<Language, string>.Empty, [Language.English, Language.Polish]);
+        ModInfo nevendaar = new(new ModId("nevendaar"), "Nevendaar", "1.2", "Ethan Petty", ImmutableSortedDictionary<Language, string>.Empty, [Language.Polish]);
         (IReadOnlyList<GameCampaign> campaigns, IGameTextProvider texts, IGameDefinitionProvider definitions, IUnitStatsProvider stats) = new GameLoader(new RandomProvider(0), GameDataCommon.Path, mod: null).LoadCampaigns(Language.English);
         (IReadOnlyList<GameCampaign> allianceCampaigns, IGameTextProvider allianceTexts, IGameDefinitionProvider allianceDefinitions, IUnitStatsProvider allianceStats) = new GameLoader(new RandomProvider(0), sb.GetPath("Data.galleandata"), alliance).LoadCampaigns(Language.English);
         (IReadOnlyList<GameCampaign> nevendaarCampaigns, IGameTextProvider nevendaarTexts, IGameDefinitionProvider nevendaarDefinitions, IUnitStatsProvider nevendaarStats) = new GameLoader(new RandomProvider(0), sb.GetPath("Data.galleandata"), nevendaar).LoadCampaigns(Language.English);
@@ -8159,10 +8159,11 @@ public sealed class VisualTests
         gameViewModel.ShowScreen(new MainMenuScreenViewModel(gameViewModel, saves: []));
         gameViewModel.OpenScreen(new ModSelectPromptViewModel(
             [
-                new ModInfo(new ModId("alliance"), "Alliance", "0.9", "Emanuel Wall", [Language.English, Language.Polish]),
-                new ModInfo(new ModId("nevendaar"), "Nevendaar", "1.2", "Ethan Petty", [Language.Polish])
+                new ModInfo(new ModId("alliance"), "Alliance", "0.9", "Emanuel Wall", new Dictionary<Language, string> { [Language.English] = "A saga of four quests about the last alliance of the Empire and the Mountain Clans, with new units, spells and artifacts." }.ToImmutableSortedDictionary(), [Language.English, Language.Polish]),
+                new ModInfo(new ModId("nevendaar"), "Nevendaar", "1.2", "Ethan Petty", ImmutableSortedDictionary<Language, string>.Empty, [Language.Polish])
             ],
-            selectedModId: null,
+            selectedModId: new ModId("alliance"),
+            Language.English,
             async _ => { }));
 
         await CaptureAsync(window);
