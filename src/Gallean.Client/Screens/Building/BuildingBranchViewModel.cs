@@ -9,6 +9,7 @@ internal sealed record BuildingBranchViewModel(BuildingBranchType Type)
         BuildingBranchType.Fighter => Theme.BuildingGraph.FighterColor,
         BuildingBranchType.Ranger => Theme.BuildingGraph.RangerColor,
         BuildingBranchType.Mage => Theme.BuildingGraph.MageColor,
-        BuildingBranchType.Special => Theme.BuildingGraph.SpecialColor
+        BuildingBranchType.Special => Theme.BuildingGraph.SpecialColor,
+        BuildingBranchType.Custom => Theme.BuildingGraph.CommonColor
     };
 }

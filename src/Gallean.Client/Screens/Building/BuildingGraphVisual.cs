@@ -143,10 +143,10 @@ internal sealed partial class BuildingGraphVisual : Control, BuildingStatus.IVis
         }
     }
 
-    private static StreamGeometry BuildCurve(Point origin, Point start, Point end)
+    private static StreamGeometry BuildCurve(Point origin, Point start, Vector startDirection, Point end)
     {
         double distance = Delta(start, end).Length;
-        Point control1 = start + Direction(origin, start) * (distance * CurveTension);
+        Point control1 = start + startDirection * (distance * CurveTension);
         Point control2 = end - Direction(origin, end) * (distance * CurveTension);
         StreamGeometry geometry = new();
 
@@ -162,6 +162,7 @@ internal sealed partial class BuildingGraphVisual : Control, BuildingStatus.IVis
         DrawingContext context,
         Point origin,
         Point start,
+        Vector startDirection,
         Point end,
         Color color,
         LinkStyle style)
@@ -169,7 +170,7 @@ internal sealed partial class BuildingGraphVisual : Control, BuildingStatus.IVis
         ImmutableSolidColorBrush brush = new(WithOpacity(color, style.Opacity));
         Pen pen = new(brush, style.Thickness, style.Dash, PenLineCap.Round);
 
-        context.DrawGeometry(null, pen, BuildCurve(origin, start, end));
+        context.DrawGeometry(null, pen, BuildCurve(origin, start, startDirection, end));
     }
 
     private Point ToPoint(Point origin, double x, double y)
@@ -372,7 +373,9 @@ internal sealed partial class BuildingGraphVisual : Control, BuildingStatus.IVis
         {
             if (node.IsBranchRoot)
             {
-                DrawConnection(context, origin, HubEdgeTowards(graph, origin, node.X, node.Y), node, ResolveStyle(node));
+                Point start = HubEdgeTowards(graph, origin, node.X, node.Y);
+
+                DrawConnection(context, origin, start, Direction(origin, start), node, ResolveStyle(node));
             }
         }
     }
@@ -381,7 +384,19 @@ internal sealed partial class BuildingGraphVisual : Control, BuildingStatus.IVis
     {
         foreach (BuildingLink link in graph.Links)
         {
-            DrawConnection(context, origin, ToPoint(origin, link.From.X, link.From.Y), link.To, ResolveStyle(link));
+            Point start = ToPoint(origin, link.From.X, link.From.Y);
+            Vector startDirection;
+
+            if (link.From.IsCommon)
+            {
+                startDirection = Direction(start, ToPoint(origin, link.To.X, link.To.Y));
+            }
+            else
+            {
+                startDirection = Direction(origin, start);
+            }
+
+            DrawConnection(context, origin, start, startDirection, link.To, ResolveStyle(link));
         }
     }
 
@@ -412,11 +427,12 @@ internal sealed partial class BuildingGraphVisual : Control, BuildingStatus.IVis
         DrawingContext context,
         Point origin,
         Point start,
+        Vector startDirection,
         BuildingNodeViewModel target,
         LinkStyle style)
     {
         Point end = ToPoint(origin, target.X, target.Y);
 
-        DrawCurve(context, origin, start, end, target.BranchColor, style);
+        DrawCurve(context, origin, start, startDirection, end, target.BranchColor, style);
     }
 }

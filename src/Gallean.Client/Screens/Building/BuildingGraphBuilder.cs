@@ -20,7 +20,8 @@ internal sealed class BuildingGraphBuilder(
     private const double ExtentMargin = 0.6;
     private const double LevelStep = 1.25;
     private const double ProjectionY = 0.8;
-    private const double SectorHalfSpanDegrees = 38.0;
+    private const double UnitSectorHalfSpanDegrees = 38.0;
+    private const double CustomSectorHalfSpanDegrees = 10.0;
 
     private const double HubRadiusX = 1.7;
     private const double HubRadiusY = 1.9;
@@ -51,7 +52,8 @@ internal sealed class BuildingGraphBuilder(
 
         double hubRadiusX = Math.Max(HubRadiusX, (commons.Count - 1) / 2.0 * CommonSpacing + HubRowPadding);
         double hubSize = commons.Count == HubEntries.Count ? HubSize : 0.0;
-        List<BuildingNodeViewModel> nodes = [.. ProcessCommons(commons, hubSize)];
+        List<BuildingNodeViewModel> commonNodes = ProcessCommons(commons, hubSize);
+        List<BuildingNodeViewModel> nodes = [.. commonNodes];
         List<BuildingLink> links = [];
 
         foreach (BuildingBranchType type in Enum.GetValues<BuildingBranchType>())
@@ -61,7 +63,7 @@ internal sealed class BuildingGraphBuilder(
             if (members.Count > 0)
             {
                 BuildingBranchViewModel branch = new(type);
-                (List<BuildingNodeViewModel> branchNodes, List<BuildingLink> branchLinks) = ProcessBranch(branch, members, levels);
+                (List<BuildingNodeViewModel> branchNodes, List<BuildingLink> branchLinks) = ProcessBranch(branch, members, commonNodes, branches, levels);
 
                 nodes.AddRange(branchNodes);
                 links.AddRange(branchLinks);
@@ -77,7 +79,7 @@ internal sealed class BuildingGraphBuilder(
             rings.Add(new BuildingRingViewModel(radius, Tr("Tier {0}", levels[index])));
         }
 
-        double outerRadius = levels.Count == 0 ? 0.0 : GetRingRadius(levels.Count - 1);
+        double outerRadius = ResolveOuterRadius(branches, levels);
 
         return new BuildingGraphViewModel(
             nodes,
@@ -141,7 +143,20 @@ internal sealed class BuildingGraphBuilder(
             BuildingBranchType.Fighter => 228.0,
             BuildingBranchType.Ranger => 312.0,
             BuildingBranchType.Mage => 132.0,
-            BuildingBranchType.Special => 48.0
+            BuildingBranchType.Special => 48.0,
+            BuildingBranchType.Custom => 0.0
+        };
+    }
+
+    private static double GetSectorHalfSpanDegrees(BuildingBranchType branch)
+    {
+        return branch switch
+        {
+            BuildingBranchType.Fighter => UnitSectorHalfSpanDegrees,
+            BuildingBranchType.Ranger => UnitSectorHalfSpanDegrees,
+            BuildingBranchType.Mage => UnitSectorHalfSpanDegrees,
+            BuildingBranchType.Special => UnitSectorHalfSpanDegrees,
+            BuildingBranchType.Custom => CustomSectorHalfSpanDegrees
         };
     }
 
@@ -196,9 +211,35 @@ internal sealed class BuildingGraphBuilder(
         return false;
     }
 
-    private static BuildingBranchType? ConvertBranch(UnitBranch? branch)
+    private static bool ContainsUnit(BuildingNodeViewModel node, UnitDefinitionId? id)
     {
-        return branch switch
+        foreach (BuildingUnitViewModel unit in node.Units)
+        {
+            if (unit.UnitId == id)
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private static BuildingNodeViewModel? FindNode(IReadOnlyList<BuildingNodeViewModel> nodes, WorldPlayerBuildingDefinitionId? id)
+    {
+        foreach (BuildingNodeViewModel node in nodes)
+        {
+            if (node.BuildingId == id)
+            {
+                return node;
+            }
+        }
+
+        return null;
+    }
+
+    private static BuildingBranchType? ConvertBranch(WorldPlayerBuildingDefinition building)
+    {
+        return building.UnitBranch switch
         {
             UnitBranch.Fighter => BuildingBranchType.Fighter,
             UnitBranch.Ranger => BuildingBranchType.Ranger,
@@ -206,7 +247,7 @@ internal sealed class BuildingGraphBuilder(
             UnitBranch.Special => BuildingBranchType.Special,
             UnitBranch.Sideshow => null,
             UnitBranch.Leader => null,
-            null => null
+            null => building.IsSideshow ? BuildingBranchType.Custom : null
         };
     }
 
@@ -216,7 +257,7 @@ internal sealed class BuildingGraphBuilder(
 
         foreach (WorldPlayerBuildingDefinition building in available)
         {
-            branches.Add(building.Id, ConvertBranch(building.UnitBranch));
+            branches.Add(building.Id, ConvertBranch(building));
         }
 
         return branches;
@@ -238,7 +279,7 @@ internal sealed class BuildingGraphBuilder(
         {
             IReadOnlyList<WorldPlayerBuildingDefinition> members = CollectMembers(type, branches);
 
-            if (members.Count > 0)
+            if (type != BuildingBranchType.Custom && members.Count > 0)
             {
                 UnitDefinition baseUnit = FindBaseUnit(members);
 
@@ -252,6 +293,42 @@ internal sealed class BuildingGraphBuilder(
         levels.Sort();
 
         return levels;
+    }
+
+    private int ResolveRingIndex(
+        WorldPlayerBuildingDefinition building,
+        IReadOnlyDictionary<WorldPlayerBuildingDefinitionId, BuildingBranchType?> branches,
+        List<int> levels)
+    {
+        int ringIndex = levels.IndexOf(building.Level);
+
+        if (building.RequiredId is not null &&
+            branches.TryGetValue(building.RequiredId.Value, out BuildingBranchType? requiredBranch) &&
+            requiredBranch is not null)
+        {
+            WorldPlayerBuildingDefinition required = definitions.GetPlayerBuilding(building.RequiredId.Value);
+
+            return Math.Max(ringIndex, ResolveRingIndex(required, branches, levels) + 1);
+        }
+        else
+        {
+            return ringIndex;
+        }
+    }
+
+    private double ResolveOuterRadius(IReadOnlyDictionary<WorldPlayerBuildingDefinitionId, BuildingBranchType?> branches, List<int> levels)
+    {
+        double outerRadius = 0;
+
+        foreach (WorldPlayerBuildingDefinition building in available)
+        {
+            if (branches[building.Id] is not null)
+            {
+                outerRadius = Math.Max(outerRadius, GetRingRadius(ResolveRingIndex(building, branches, levels)));
+            }
+        }
+
+        return outerRadius;
     }
 
     private IReadOnlyList<WorldPlayerBuildingDefinition> CollectMembers(
@@ -304,6 +381,8 @@ internal sealed class BuildingGraphBuilder(
     private (List<BuildingNodeViewModel> Nodes, List<BuildingLink> Links) ProcessBranch(
         BuildingBranchViewModel branch,
         IReadOnlyList<WorldPlayerBuildingDefinition> members,
+        IReadOnlyList<BuildingNodeViewModel> commonNodes,
+        IReadOnlyDictionary<WorldPlayerBuildingDefinitionId, BuildingBranchType?> branches,
         List<int> levels)
     {
         List<WorldPlayerBuildingDefinition> roots = [];
@@ -318,25 +397,40 @@ internal sealed class BuildingGraphBuilder(
             }
         }
 
-        double slotDegrees = 2.0 * SectorHalfSpanDegrees / totalLeaves;
-        double startDegrees = GetSectorCenterDegrees(branch.Type) - SectorHalfSpanDegrees;
-        UnitDefinition baseUnit = FindBaseUnit(members);
-        double angle = double.DegreesToRadians(GetSectorCenterDegrees(branch.Type));
-        double radius = GetRingRadius(levels.IndexOf(baseUnit.Level));
-        double x = Math.Round(Math.Cos(angle) * radius, 2);
-        double y = Math.Round(Math.Sin(angle) * radius * ProjectionY, 2);
-
-        BuildingNodeViewModel node = BuildBaseNode(baseUnit, branch, x, y);
-        List<BuildingNodeViewModel> nodes = [node];
+        double centerDegrees = GetSectorCenterDegrees(branch.Type);
+        double halfSpanDegrees = GetSectorHalfSpanDegrees(branch.Type);
+        double slotDegrees = 2.0 * halfSpanDegrees / totalLeaves;
+        double startDegrees = centerDegrees - halfSpanDegrees;
+        BuildingNodeViewModel? baseNode = null;
+        List<BuildingNodeViewModel> nodes = [];
         List<BuildingLink> links = [];
+
+        if (branch.Type != BuildingBranchType.Custom)
+        {
+            UnitDefinition baseUnit = FindBaseUnit(members);
+            double angle = double.DegreesToRadians(centerDegrees);
+            double radius = GetRingRadius(levels.IndexOf(baseUnit.Level));
+            double x = Math.Round(Math.Cos(angle) * radius, 2);
+            double y = Math.Round(Math.Sin(angle) * radius * ProjectionY, 2);
+
+            baseNode = BuildBaseNode(baseUnit, branch, x, y);
+            nodes.Add(baseNode);
+        }
+
         int firstLeaf = 0;
 
         foreach (WorldPlayerBuildingDefinition root in roots)
         {
             (List<BuildingNodeViewModel> subtreeNodes, List<BuildingLink> subtreeLinks) =
-                ProcessSubtree(root, branch, firstLeaf, members, levels, startDegrees, slotDegrees);
+                ProcessSubtree(root, branch, firstLeaf, members, branches, levels, startDegrees, slotDegrees);
 
-            links.Add(new BuildingLink(node, subtreeNodes[0], ResolveLinkType(root)));
+            BuildingNodeViewModel? source = FindNode(commonNodes, root.RequiredId) ?? baseNode;
+
+            if (source is not null)
+            {
+                links.Add(new BuildingLink(source, subtreeNodes[0], ResolveLinkType(source, root)));
+            }
+
             nodes.AddRange(subtreeNodes);
             links.AddRange(subtreeLinks);
             firstLeaf += CountLeaves(root, members);
@@ -350,6 +444,7 @@ internal sealed class BuildingGraphBuilder(
         BuildingBranchViewModel branch,
         int firstLeaf,
         IReadOnlyList<WorldPlayerBuildingDefinition> members,
+        IReadOnlyDictionary<WorldPlayerBuildingDefinitionId, BuildingBranchType?> branches,
         List<int> levels,
         double startDegrees,
         double slotDegrees)
@@ -357,7 +452,7 @@ internal sealed class BuildingGraphBuilder(
         List<WorldPlayerBuildingDefinition> children = CollectChildren(building, members);
         int leaves = CountLeaves(building, members);
         double angle = double.DegreesToRadians(startDegrees + slotDegrees * (firstLeaf + leaves / 2.0));
-        double radius = GetRingRadius(levels.IndexOf(building.Level));
+        double radius = GetRingRadius(ResolveRingIndex(building, branches, levels));
         double x = Math.Round(Math.Cos(angle) * radius, 2);
         double y = Math.Round(Math.Sin(angle) * radius * ProjectionY, 2);
 
@@ -369,9 +464,9 @@ internal sealed class BuildingGraphBuilder(
         foreach (WorldPlayerBuildingDefinition child in children)
         {
             (List<BuildingNodeViewModel> childNodes, List<BuildingLink> childLinks) =
-                ProcessSubtree(child, branch, childFirstLeaf, members, levels, startDegrees, slotDegrees);
+                ProcessSubtree(child, branch, childFirstLeaf, members, branches, levels, startDegrees, slotDegrees);
 
-            links.Add(new BuildingLink(node, childNodes[0], ResolveLinkType(child)));
+            links.Add(new BuildingLink(node, childNodes[0], ResolveLinkType(node, child)));
             nodes.AddRange(childNodes);
             links.AddRange(childLinks);
             childFirstLeaf += CountLeaves(child, members);
@@ -380,19 +475,31 @@ internal sealed class BuildingGraphBuilder(
         return (nodes, links);
     }
 
-    private BuildingLinkType ResolveLinkType(WorldPlayerBuildingDefinition building)
+    private BuildingLinkType ResolveLinkType(BuildingNodeViewModel source, WorldPlayerBuildingDefinition building)
+    {
+        if (building.IsSideshow && !UpgradesUnit(source, building))
+        {
+            return BuildingLinkType.Requirement;
+        }
+        else
+        {
+            return BuildingLinkType.Upgrade;
+        }
+    }
+
+    private bool UpgradesUnit(BuildingNodeViewModel source, WorldPlayerBuildingDefinition building)
     {
         foreach (UnitDefinitionId unitId in building.UnitIds)
         {
             UnitDefinition? unitDefinition = definitions.TryGetUnit(unitId);
 
-            if (unitDefinition is not null && unitDefinition.RequiredBuildingId == building.Id)
+            if (unitDefinition is not null && ContainsUnit(source, unitDefinition.PreviousUnitId))
             {
-                return BuildingLinkType.Requirement;
+                return true;
             }
         }
 
-        return BuildingLinkType.Upgrade;
+        return false;
     }
 
     private BuildingNodeViewModel BuildNode(
@@ -566,6 +673,7 @@ internal sealed class BuildingGraphBuilder(
         WorldUnit unit = new(UnitDetailsViewModel.PreviewUnitId, unitDefinition.Id, unitDefinition.MaxHitpoints, Experience: 0, unitDefinition.Level, [], null, false);
 
         return new BuildingUnitViewModel(
+            unitDefinition.Id,
             new AssetSpriteKey.UnitFace(unitDefinition.Id) { ModId = definitions.ModId },
             new AssetSpriteKey.UnitPortrait(unitDefinition.Id) { ModId = definitions.ModId },
             texts.GetGlobalText(unitDefinition.NameTextId).Text,

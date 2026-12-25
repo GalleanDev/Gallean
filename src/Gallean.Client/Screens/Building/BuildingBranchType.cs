@@ -5,5 +5,6 @@ internal enum BuildingBranchType
     Fighter,
     Ranger,
     Mage,
-    Special
+    Special,
+    Custom
 }

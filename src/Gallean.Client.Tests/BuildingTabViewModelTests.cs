@@ -755,10 +755,10 @@ public sealed class BuildingTabViewModelTests
                 "hub 1.70x1.90 size 0.00 projection 0.80 | extent 4.50x3.72",
                 "ring Tier 1 2.65",
                 "ring Tier 2 3.90",
-                "Common (0.00, 0.00): Training Ground | constructible |  | 100 gold",
                 "Mage root (-1.77, 1.58): Apprentice | built | Apprentice | 0 gold",
                 "Mage (-1.52, 2.87): Library | constructible | Mage | 100 gold",
                 "Mage (-3.41, 1.51): Old Temple | constructible | Titan | 100 gold",
+                "Custom (3.90, 0.00): Training Ground | constructible |  | 100 gold",
                 "Apprentice -> Library | Upgrade",
                 "Apprentice -> Old Temple | Requirement"
             ]));
@@ -889,6 +889,124 @@ public sealed class BuildingTabViewModelTests
                 "Shrine | missing: Requires Imperial Stable | Paladin, Defender, Angel | Tier 4 | 100 gold | reason: Requires Imperial Stable | unit-face/paladin",
                 "details: Paladin",
                 "secondary: unit-face/defender | details: Defender"
+            ]));
+    }
+
+    [Test]
+    public void SideshowPrerequisiteTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(1, 1);
+        WorldResourceSet cost = new(100, 0, 0, 0, 0, 0);
+        WorldPlayerBuildingDefinitionId portalId = new("bb50");
+        WorldPlayerBuildingDefinitionId towerId = new("bb51");
+        WorldPlayerBuildingDefinitionId templeId = new("bb72");
+        WorldPlayerBuildingDefinitionId magicTowerId = new("bb73");
+        WorldPlayerBuildingDefinitionId guildId = new("bb74");
+        WorldPlayerBuildingDefinitionId barrowId = new("bb80");
+        WorldPlayerBuildingDefinitionId furySigilId = new("bb82");
+        WorldPlayerBuildingDefinitionId sinSigilId = new("bb84");
+        WorldPlayerBuildingDefinitionId gatesId = new("bb92");
+
+        UnitDefinition possessed = TestHelpers.SimpleUnitDefinition("Possessed", maxHitpoints: 120, initiative: 50, damage: 25) with
+        {
+            NameTextId = new GlobalTextId("Possessed")
+        };
+
+        UnitDefinition berserker = TestHelpers.SimpleUnitDefinition("Berserker", maxHitpoints: 170, initiative: 50, damage: 50) with
+        {
+            NameTextId = new GlobalTextId("Berserker"),
+            PreviousUnitId = possessed.Id
+        };
+
+        UnitDefinition antiPaladin = TestHelpers.SimpleUnitDefinition("AntiPaladin", maxHitpoints: 220, initiative: 50, damage: 75) with
+        {
+            NameTextId = new GlobalTextId("Anti-Paladin"),
+            PreviousUnitId = berserker.Id
+        };
+
+        UnitDefinition legionnaire = TestHelpers.SimpleUnitDefinition("Legionnaire", maxHitpoints: 270, initiative: 50, damage: 100) with
+        {
+            NameTextId = new GlobalTextId("Legionnaire"),
+            PreviousUnitId = antiPaladin.Id
+        };
+
+        UnitDefinition maiden = TestHelpers.SimpleUnitDefinition("Maiden", maxHitpoints: 140, initiative: 40, damage: 60) with
+        {
+            NameTextId = new GlobalTextId("Maiden")
+        };
+
+        UnitDefinition keymaster = TestHelpers.SimpleUnitDefinition("Keymaster", maxHitpoints: 90, initiative: 40, damage: 30) with
+        {
+            NameTextId = new GlobalTextId("Keymaster")
+        };
+
+        UnitDefinition gatekeeper = TestHelpers.SimpleUnitDefinition("Gatekeeper", maxHitpoints: 130, initiative: 40, damage: 45) with
+        {
+            NameTextId = new GlobalTextId("Gatekeeper"),
+            PreviousUnitId = keymaster.Id
+        };
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Heretic, map) with
+        {
+            Resources = new WorldResourceSet(5000, 0, 0, 0, 0, 0),
+            Buildings = new WorldPlayerBuildings([portalId, towerId, templeId, magicTowerId, guildId, barrowId, furySigilId, sinSigilId, gatesId], [])
+        };
+
+        (GameSession session, _) = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior) with
+            {
+                BuildingIds = [portalId, towerId, templeId, magicTowerId, guildId, barrowId, furySigilId, sinSigilId, gatesId]
+            })
+            .WithPlayer(player)
+            .WithDefinition(BuildingDefinition(portalId, "Portal", null, UnitBranch.Fighter, 2, cost, [berserker.Id]))
+            .WithDefinition(BuildingDefinition(towerId, "Tower", portalId, UnitBranch.Fighter, 3, cost, [antiPaladin.Id]))
+            .WithDefinition(BuildingDefinition(templeId, "Temple", null, null, 2, cost, [keymaster.Id]))
+            .WithDefinition(BuildingDefinition(magicTowerId, "Magic Tower", null, null, 2, cost, []))
+            .WithDefinition(BuildingDefinition(guildId, "Guild", null, null, 2, cost, []))
+            .WithDefinition(BuildingDefinition(barrowId, "Barrow", null, UnitBranch.Fighter, 3, cost, []) with { IsSideshow = true })
+            .WithDefinition(BuildingDefinition(furySigilId, "Sigil of Fury", barrowId, UnitBranch.Fighter, 1, cost, [legionnaire.Id]) with { IsSideshow = true })
+            .WithDefinition(BuildingDefinition(sinSigilId, "Sigil of Sin", barrowId, UnitBranch.Fighter, 1, cost, [maiden.Id]) with { IsSideshow = true })
+            .WithDefinition(BuildingDefinition(gatesId, "Gates", templeId, null, 3, cost, [gatekeeper.Id]) with { IsSideshow = true })
+            .WithDefinition(possessed)
+            .WithDefinition(berserker)
+            .WithDefinition(antiPaladin)
+            .WithDefinition(legionnaire)
+            .WithDefinition(maiden)
+            .WithDefinition(keymaster)
+            .WithDefinition(gatekeeper)
+            .BuildSession();
+
+        session.World.DispatchCommand(new WorldStartGameCommand());
+
+        GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
+        GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
+        ManagementScreenViewModel management = new(gameModel, gameViewModel, ManagementScreenType.Buildings, null, ScreenMusic.Keep, null, owner => new BuildingTabViewModel(gameModel, gameViewModel, owner));
+        BuildingTabViewModel screen = Assert.IsOfType<BuildingTabViewModel>(management.Tab);
+
+        Assert.That(
+            FormatGraph(screen),
+            Is.EqualTo([
+                "hub 2.70x1.90 size 5.81 projection 0.80 | extent 7.00x5.72",
+                "ring Tier 1 2.65",
+                "ring Tier 2 3.90",
+                "ring Tier 3 5.15",
+                "Common (0.00, -0.74): Temple | constructible | Keymaster | 100 gold",
+                "Common (-1.01, 0.37): Magic Tower | constructible |  | 100 gold",
+                "Common (1.01, 0.37): Guild | constructible |  | 100 gold",
+                "Fighter root (-1.77, -1.58): Possessed | built | Possessed | 0 gold",
+                "Fighter (-3.60, -1.20): Portal | constructible | Berserker | 100 gold",
+                "Fighter (-4.75, -1.59): Tower | missing: Requires Portal | Anti-Paladin | 100 gold",
+                "Fighter (-2.52, -3.59): Barrow | constructible |  | 100 gold",
+                "Fighter (-4.28, -3.80): Sigil of Fury | missing: Requires Barrow | Legionnaire | 100 gold",
+                "Fighter (-1.84, -4.90): Sigil of Sin | missing: Requires Barrow | Maiden | 100 gold",
+                "Custom (5.15, 0.00): Gates | missing: Requires Temple | Gatekeeper | 100 gold",
+                "Possessed -> Portal | Upgrade",
+                "Portal -> Tower | Upgrade",
+                "Possessed -> Barrow | Requirement",
+                "Barrow -> Sigil of Fury | Requirement",
+                "Barrow -> Sigil of Sin | Requirement",
+                "Temple -> Gates | Upgrade"
             ]));
     }
 
