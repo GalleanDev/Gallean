@@ -52,10 +52,36 @@ internal sealed partial class BattleRenderContentProvider
             return programs;
         }
 
+        public static IReadOnlyList<SKImage?> BuildThicknesses(
+            AssetSpriteKey.BattleBackground background,
+            IReadOnlyList<BattleFluidConfiguration> configurations,
+            IAssetProvider assets)
+        {
+            List<SKImage?> thicknesses = [];
+
+            for (int layer = 0; layer < configurations.Count; layer++)
+            {
+                AssetAnimationKey.BattleBackgroundOverlay overlayKey = new(background.Location, background.Variant, layer) { ModId = background.ModId };
+                using AssetCache<Animation>.Lease? overlay = assets.GetOptionalAnimation(overlayKey);
+
+                if (overlay is not null)
+                {
+                    thicknesses.Add(BuildThickness(overlay));
+                }
+                else
+                {
+                    thicknesses.Add(null);
+                }
+            }
+
+            return thicknesses;
+        }
+
         public static SKImage BuildStill(
             AssetSpriteKey.BattleBackground background,
             IReadOnlyList<BattleFluidConfiguration> configurations,
             IReadOnlyList<BattleFluidShaderProgram> programs,
+            IReadOnlyList<SKImage?> thicknesses,
             IAssetProvider assets)
         {
             SKImageInfo info = new(StillWidth, StillHeight, SKColorType.RgbaF16, SKAlphaType.Premul);
@@ -68,10 +94,11 @@ internal sealed partial class BattleRenderContentProvider
             {
                 AssetAnimationKey.BattleBackgroundOverlay overlayKey = new(background.Location, background.Variant, layer) { ModId = background.ModId };
                 using AssetCache<Animation>.Lease? overlay = assets.GetOptionalAnimation(overlayKey);
+                SKImage? thickness = thicknesses[layer];
 
-                if (overlay is not null)
+                if (overlay is not null && thickness is not null)
                 {
-                    DrawStill(surface.Canvas, programs[layer], overlay);
+                    DrawStill(surface.Canvas, programs[layer], overlay, thickness);
                 }
             }
 
@@ -81,6 +108,7 @@ internal sealed partial class BattleRenderContentProvider
         public static IReadOnlyList<BattleFluidHazeShaderProgram?> BuildHazeShaderPrograms(
             AssetSpriteKey.BattleBackground background,
             IReadOnlyList<BattleFluidConfiguration> configurations,
+            IReadOnlyList<SKImage?> thicknesses,
             IAssetProvider assets)
         {
             List<BattleFluidHazeShaderProgram?> programs = [];
@@ -100,13 +128,14 @@ internal sealed partial class BattleRenderContentProvider
                 BattleFluidHazeConfiguration? haze = configuration.Haze;
                 AssetAnimationKey.BattleBackgroundOverlay overlayKey = new(background.Location, background.Variant, layer) { ModId = background.ModId };
                 using AssetCache<Animation>.Lease? overlay = assets.GetOptionalAnimation(overlayKey);
+                SKImage? thickness = thicknesses[layer];
 
-                if (haze is not null && overlay is not null)
+                if (haze is not null && overlay is not null && thickness is not null)
                 {
                     Animation animation = overlay;
                     AssetAnimationMetadata overlayMetadata = animation.Metadata;
                     SKRect overlayScene = SKRect.Create(overlayMetadata.OffsetX, overlayMetadata.OffsetY, overlayMetadata.Width, overlayMetadata.Height);
-                    using SKImage envelope = BuildHazeEnvelope(animation, haze.Reach);
+                    using SKImage envelope = BuildHazeEnvelope(thickness, overlayMetadata, haze.Reach);
 
                     BattleFluidHazeShaderProgram program = new();
 
@@ -142,7 +171,7 @@ internal sealed partial class BattleRenderContentProvider
             return programs;
         }
 
-        private static void DrawStill(SKCanvas canvas, BattleFluidShaderProgram program, Animation animation)
+        private static void DrawStill(SKCanvas canvas, BattleFluidShaderProgram program, Animation animation, SKImage thickness)
         {
             AssetAnimationMetadata metadata = animation.Metadata;
             SKRect scene = SKRect.Create(metadata.OffsetX, metadata.OffsetY, metadata.Width, metadata.Height);
@@ -152,8 +181,7 @@ internal sealed partial class BattleRenderContentProvider
             canvas.Scale(StillWidth / (float)metadata.Width, StillHeight / (float)metadata.Height);
             canvas.Translate(-metadata.OffsetX, -metadata.OffsetY);
 
-            using SKImage thicknessImage = BuildThickness(animation);
-            using SKShader thicknessShader = BuildSceneShader(thicknessImage, scene, SKShaderTileMode.Clamp, SKShaderTileMode.Clamp);
+            using SKShader thicknessShader = BuildSceneShader(thickness, scene, SKShaderTileMode.Clamp, SKShaderTileMode.Clamp);
             using BattleFluidShaderProgram.Editor editor = program.Edit();
 
             editor.SetThickness(thicknessShader);
@@ -202,11 +230,9 @@ internal sealed partial class BattleRenderContentProvider
             return blurSurface.CreateRasterImage();
         }
 
-        private static SKImage BuildHazeEnvelope(Animation animation, double reach)
+        private static SKImage BuildHazeEnvelope(SKImage thickness, AssetAnimationMetadata metadata, double reach)
         {
-            using SKImage thickness = BuildThickness(animation);
-
-            float blur = (float)(reach * thickness.Width / animation.Metadata.Width);
+            float blur = (float)(reach * thickness.Width / metadata.Width);
             SKImageInfo info = new(thickness.Width, thickness.Height, SKColorType.RgbaF16, SKAlphaType.Premul);
             SKRect bounds = SKRect.Create(thickness.Width, thickness.Height);
 

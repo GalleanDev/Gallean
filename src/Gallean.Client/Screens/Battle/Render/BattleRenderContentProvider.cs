@@ -8,6 +8,7 @@ internal sealed partial class BattleRenderContentProvider
     private readonly Part<BattleRenderState, AssetSpriteKey.BattleBackground, BattleUnitShaderProgram> unitShaderPart = new(static state => state.Background);
     private readonly Part<BattleRenderState, AssetSpriteKey.BattleBackground, BattleBackgroundShaderProgram> backgroundShaderPart = new(static state => state.Background);
     private readonly Part<BattleRenderState, AssetSpriteKey.BattleBackground, IReadOnlyList<BattleFluidShaderProgram>> fluidShaderPart = new(static state => state.Background);
+    private readonly Part<BattleRenderState, AssetSpriteKey.BattleBackground, IReadOnlyList<SKImage?>> fluidThicknessPart = new(static state => state.Background);
     private readonly Part<BattleRenderState, AssetSpriteKey.BattleBackground, IReadOnlyList<BattleFluidHazeShaderProgram?>> fluidHazeShaderPart = new(static state => state.Background);
     private readonly Part<BattleRenderState, AssetSpriteKey.BattleBackground, BattleRainShaderProgram> rainShaderPart = new(static state => state.Background);
     private readonly Part<BattleRenderState, (AssetSpriteKey.BattleBackground, BattleSnowConfiguration?), BattleSnowShaderProgram> snowShaderPart = new(static state => (state.Background, state.SnowConfiguration));
@@ -24,8 +25,9 @@ internal sealed partial class BattleRenderContentProvider
         BattleGround ground = groundPart.Resolve(state, current => Ground.Build(current.Background, assets));
         BattleBackgroundShaderProgram backgroundShaderProgram = backgroundShaderPart.Resolve(state, current => Background.BuildShaderProgram(current.Background, assets));
         IReadOnlyList<BattleFluidShaderProgram> fluidShaderPrograms = fluidShaderPart.Resolve(state, current => Fluid.BuildShaderPrograms(current.Background, current.FluidConfigurations, assets));
-        IReadOnlyList<BattleFluidHazeShaderProgram?> fluidHazeShaderPrograms = fluidHazeShaderPart.Resolve(state, current => Fluid.BuildHazeShaderPrograms(current.Background, current.FluidConfigurations, assets));
-        SKImage fluidStill = fluidStillPart.Resolve(state, current => Fluid.BuildStill(current.Background, current.FluidConfigurations, fluidShaderPrograms, assets));
+        IReadOnlyList<SKImage?> fluidThicknesses = fluidThicknessPart.Resolve(state, current => Fluid.BuildThicknesses(current.Background, current.FluidConfigurations, assets));
+        IReadOnlyList<BattleFluidHazeShaderProgram?> fluidHazeShaderPrograms = fluidHazeShaderPart.Resolve(state, current => Fluid.BuildHazeShaderPrograms(current.Background, current.FluidConfigurations, fluidThicknesses, assets));
+        SKImage fluidStill = fluidStillPart.Resolve(state, current => Fluid.BuildStill(current.Background, current.FluidConfigurations, fluidShaderPrograms, fluidThicknesses, assets));
         BattleUnitShaderProgram unitShaderProgram = unitShaderPart.Resolve(state, current => Unit.BuildShaderProgram(current.Background, fluidStill, assets));
         BattleRainShaderProgram rainShaderProgram = rainShaderPart.Resolve(state, current => Rain.BuildShaderProgram(current.Background, current.RainConfiguration, assets));
         BattleSnowShaderProgram snowShaderProgram = snowShaderPart.Resolve(state, current => Snow.BuildShaderProgram(current.Background, current.SnowConfiguration, assets));
