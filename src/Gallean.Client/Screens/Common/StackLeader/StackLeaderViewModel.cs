@@ -48,9 +48,9 @@ internal sealed record StackLeaderViewModel(
 
         IReadOnlyList<StatRowViewModel> rows =
         [
-            new(IconMoniker.Hitpoint, Tr("Hit points"), new StatValueViewModel(TextSpans.FromText($"{leader.Leader.Hitpoints} / {leaderStats.MaxHitpoints}"), 0), null, null, null),
-            new(IconMoniker.Movement, Tr("Movement"), new StatValueViewModel(TextSpans.FromText($"{stack.MovementPoints} / {stackStats.MaxMovementPoints}"), 0), null, null, null),
-            new(IconMoniker.Stack, Tr("Units"), new StatValueViewModel(TextSpans.FromText($"{stackInfo.OccupiedLeadership} / {stackInfo.TotalLeadership}"), 0), null, null, null)
+            new(IconMoniker.Hitpoint, null, Tr("Hit points"), new StatValueViewModel(TextSpans.FromText($"{leader.Leader.Hitpoints} / {leaderStats.MaxHitpoints}"), 0), null, null, null),
+            new(IconMoniker.Movement, null, Tr("Movement"), new StatValueViewModel(TextSpans.FromText($"{stack.MovementPoints} / {stackStats.MaxMovementPoints}"), 0), null, null, null),
+            new(IconMoniker.Stack, null, Tr("Units"), new StatValueViewModel(TextSpans.FromText($"{stackInfo.OccupiedLeadership} / {stackInfo.TotalLeadership}"), 0), null, null, null)
         ];
 
         return new StackLeaderViewModel(

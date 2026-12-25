@@ -43,7 +43,7 @@ internal static class UnitWardItemBuilder
             UnitAttackType.ReduceArmor => (IconMoniker.ShatterArmor, Theme.Battle.StatusEffect.ShatterArmorColor)
         };
 
-        return new UnitWardItemViewModel(icon, UnitAttackFormatter.FormatType(ward.AttackType), color, isActive);
+        return new UnitWardItemViewModel(icon, null, UnitAttackFormatter.FormatType(ward.AttackType), color, isActive);
     }
 
     private static UnitWardItemViewModel BuildSourceWard(
@@ -54,6 +54,6 @@ internal static class UnitWardItemBuilder
     {
         UnitAttackSourceViewModel source = UnitAttackSourceViewModel.Create(ward.Source, definitions, texts);
 
-        return new UnitWardItemViewModel(source.Icon, source.Text, source.Color, isActive);
+        return new UnitWardItemViewModel(source.Icon, source.IconKey, source.Text, source.Color, isActive);
     }
 }

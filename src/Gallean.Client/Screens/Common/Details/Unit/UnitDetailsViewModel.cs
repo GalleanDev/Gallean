@@ -474,16 +474,16 @@ internal sealed record UnitDetailsViewModel(
 
         List<StatRowViewModel> rows =
         [
-            new(IconMoniker.Target, Tr("Targets"), targets, alternativeTargets, targetsNote, CreateReach(attackDetails, alternativeAttackDetails, side)),
-            new(IconMoniker.Armor, Tr("Armor"), new StatValueViewModel(TextSpans.FromText(baseStats.Armor.ToString()), unitStats.Armor - baseStats.Armor), null, null, null),
-            new(IconMoniker.Accuracy, Tr("Accuracy"), CreateAccuracy(attackDetails), secondaryAccuracy ?? alternativeAccuracy, accuracyNote, null),
-            new(IconMoniker.Initiative, Tr("Initiative"), new StatValueViewModel(TextSpans.FromText(baseStats.Initiative.ToString()), unitStats.Initiative - baseStats.Initiative), null, null, null)
+            new(IconMoniker.Target, null, Tr("Targets"), targets, alternativeTargets, targetsNote, CreateReach(attackDetails, alternativeAttackDetails, side)),
+            new(IconMoniker.Armor, null, Tr("Armor"), new StatValueViewModel(TextSpans.FromText(baseStats.Armor.ToString()), unitStats.Armor - baseStats.Armor), null, null, null),
+            new(IconMoniker.Accuracy, null, Tr("Accuracy"), CreateAccuracy(attackDetails), secondaryAccuracy ?? alternativeAccuracy, accuracyNote, null),
+            new(IconMoniker.Initiative, null, Tr("Initiative"), new StatValueViewModel(TextSpans.FromText(baseStats.Initiative.ToString()), unitStats.Initiative - baseStats.Initiative), null, null, null)
         ];
 
         StatRowViewModel? leadershipRow;
         if (definition.LeaderCategory is not null)
         {
-            leadershipRow = new StatRowViewModel(IconMoniker.Leadership, Tr("Leadership"), new StatValueViewModel(TextSpans.FromText(leadership.ToString()), 0), null, null, null);
+            leadershipRow = new StatRowViewModel(IconMoniker.Leadership, null, Tr("Leadership"), new StatValueViewModel(TextSpans.FromText(leadership.ToString()), 0), null, null, null);
         }
         else
         {

@@ -49,7 +49,7 @@ internal sealed partial class UnitAttackLabel : Decorator
             new Run(attack.Text),
             new Run(" "),
             new Run("(") { Classes = { "detail" } },
-            new InlineUIContainer(new IconVisual { Moniker = attack.Source.Icon, Foreground = sourceBrush }),
+            new InlineUIContainer(new IconVisual { Moniker = attack.Source.Icon, IconKey = attack.Source.IconKey, Foreground = sourceBrush }),
             new Run(attack.Source.Text) { Classes = { "detail" }, Foreground = sourceBrush }
         ];
 

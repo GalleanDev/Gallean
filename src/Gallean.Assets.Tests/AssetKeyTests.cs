@@ -452,6 +452,12 @@ public sealed class AssetKeyTests
     {
         using (Assert.EnterMultipleScope())
         {
+            Assert.That(AssetIconKey.Parse("attack-source-icon/8", null), Is.EqualTo(new AssetIconKey.AttackSource(new UnitAttackSource(8)) { ModId = null }));
+            Assert.That(AssetIconKey.Parse("attack-source-icon/8#mns", null), Is.EqualTo(new AssetIconKey.AttackSource(new UnitAttackSource(8)) { ModId = new ModId("mns") }));
+            Assert.That(AssetKey.Parse("attack-source-icon/31#nevendaar", null), Is.EqualTo(new AssetIconKey.AttackSource(new UnitAttackSource(31)) { ModId = new ModId("nevendaar") }));
+            Assert.That(AssetIconKey.TryParse("attack-source-icon", null, out _), Is.False);
+            Assert.That(AssetIconKey.TryParse("attack-source-icon/fire", null, out _), Is.False);
+            Assert.That(AssetIconKey.TryParse("attack-source-icon/08", null, out _), Is.False);
             Assert.That(AssetIconKey.Parse("modifier-icon/g040um0317", null), Is.EqualTo(new AssetIconKey.Modifier(new UnitModifierDefinitionId("G040UM0317")) { ModId = null }));
             Assert.That(AssetIconKey.Parse("modifier-icon/g040um0317#mns", null), Is.EqualTo(new AssetIconKey.Modifier(new UnitModifierDefinitionId("G040UM0317")) { ModId = new ModId("mns") }));
             Assert.That(AssetKey.Parse("modifier-icon/g040um0317#nevendaar", null), Is.EqualTo(new AssetIconKey.Modifier(new UnitModifierDefinitionId("G040UM0317")) { ModId = new ModId("nevendaar") }));

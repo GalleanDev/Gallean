@@ -6,6 +6,22 @@ namespace Gallean.Assets;
 
 public closed record AssetIconKey : AssetKey, IParsable<AssetIconKey>
 {
+    public sealed record AttackSource(UnitAttackSource Source) : AssetIconKey
+    {
+        internal const string Category = "attack-source-icon";
+
+        protected override string NeutralId => $"{Category}/{Source.Value}";
+
+        internal static AttackSource? Parse(IReadOnlyList<string> tokens)
+        {
+            return tokens switch
+            {
+                [string source] => new AttackSource(new UnitAttackSource(ParseInt(source))) { ModId = null },
+                _ => null
+            };
+        }
+    }
+
     public sealed record Modifier(UnitModifierDefinitionId ModifierId) : AssetIconKey
     {
         internal const string Category = "modifier-icon";
@@ -25,6 +41,7 @@ public closed record AssetIconKey : AssetKey, IParsable<AssetIconKey>
     private static readonly FrozenDictionary<string, Func<IReadOnlyList<string>, AssetIconKey?>> Parsers =
         new Dictionary<string, Func<IReadOnlyList<string>, AssetIconKey?>>(StringComparer.Ordinal)
         {
+            [AttackSource.Category] = AttackSource.Parse,
             [Modifier.Category] = Modifier.Parse
         }.ToFrozenDictionary(StringComparer.Ordinal);
 

@@ -667,7 +667,7 @@ public sealed class MerchantTabViewModelTests
             Effects: [],
             Attack: null,
             Summons: [],
-            [new StatRowViewModel(IconMoniker.Hitpoint, "Hit points", new StatValueViewModel(TextSpans.FromText("+50"), 0), null, null, null)],
+            [new StatRowViewModel(IconMoniker.Hitpoint, null, "Hit points", new StatValueViewModel(TextSpans.FromText("+50"), 0), null, null, null)],
             SpellEffect: null,
             CastingCost: null,
             new ResourceSetViewModel(new WorldResourceSet(50, 0, 0, 0, 0, 0), ResourceSetProjection.All))));
@@ -679,7 +679,7 @@ public sealed class MerchantTabViewModelTests
             Effects: [],
             Attack: null,
             Summons: [],
-            [new StatRowViewModel(IconMoniker.Hitpoint, "Hit points", new StatValueViewModel(TextSpans.FromText("+50"), 0), null, null, null)],
+            [new StatRowViewModel(IconMoniker.Hitpoint, null, "Hit points", new StatValueViewModel(TextSpans.FromText("+50"), 0), null, null, null)],
             SpellEffect: null,
             CastingCost: null,
             new ResourceSetViewModel(new WorldResourceSet(80, 0, 0, 0, 0, 0), ResourceSetProjection.All))));

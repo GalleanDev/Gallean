@@ -44,11 +44,11 @@ internal sealed record SummonViewModel(
             definition.Level,
             ItemAttackViewModel.Create(attack, definition.AttacksTwice, definitions, texts),
             [
-                new StatRowViewModel(IconMoniker.Hitpoint, Tr("Hit points"), CreateValue(definition.MaxHitpoints.ToString()), null, null, null),
-                new StatRowViewModel(IconMoniker.Armor, Tr("Armor"), CreateValue(definition.Armor.ToString()), null, null, null),
-                new StatRowViewModel(IconMoniker.Target, Tr("Targets"), targets, null, reachName, null),
-                new StatRowViewModel(IconMoniker.Accuracy, Tr("Accuracy"), CreateValue($"{attack.Accuracy}%"), null, null, null),
-                new StatRowViewModel(IconMoniker.Initiative, Tr("Initiative"), CreateValue(attack.Initiative.ToString()), null, null, null)
+                new StatRowViewModel(IconMoniker.Hitpoint, null, Tr("Hit points"), CreateValue(definition.MaxHitpoints.ToString()), null, null, null),
+                new StatRowViewModel(IconMoniker.Armor, null, Tr("Armor"), CreateValue(definition.Armor.ToString()), null, null, null),
+                new StatRowViewModel(IconMoniker.Target, null, Tr("Targets"), targets, null, reachName, null),
+                new StatRowViewModel(IconMoniker.Accuracy, null, Tr("Accuracy"), CreateValue($"{attack.Accuracy}%"), null, null, null),
+                new StatRowViewModel(IconMoniker.Initiative, null, Tr("Initiative"), CreateValue(attack.Initiative.ToString()), null, null, null)
             ]);
     }
 

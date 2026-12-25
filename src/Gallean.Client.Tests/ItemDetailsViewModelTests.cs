@@ -94,7 +94,7 @@ public sealed class ItemDetailsViewModelTests
             Attack: null,
             Summons: [],
             [
-                new StatRowViewModel(IconMoniker.DrainLife, "Drain life 25%", new StatValueViewModel(TextSpans.Empty, 0), null, null, null)
+                new StatRowViewModel(IconMoniker.DrainLife, null, "Drain life 25%", new StatValueViewModel(TextSpans.Empty, 0), null, null, null)
             ],
             SpellEffect: null,
             CastingCost: null,
@@ -164,9 +164,9 @@ public sealed class ItemDetailsViewModelTests
             Attack: null,
             Summons: [],
             [
-                new StatRowViewModel(IconMoniker.Armor, "Armor", new StatValueViewModel(TextSpans.FromText("+5"), 0), null, null, null),
-                new StatRowViewModel(IconMoniker.Damage, "Damage", new StatValueViewModel(TextSpans.FromText("+10%"), 0), null, null, null),
-                new StatRowViewModel(IconMoniker.Damage, "Attack type: Heal", new StatValueViewModel(TextSpans.Empty, 0), null, null, null)
+                new StatRowViewModel(IconMoniker.Armor, null, "Armor", new StatValueViewModel(TextSpans.FromText("+5"), 0), null, null, null),
+                new StatRowViewModel(IconMoniker.Damage, null, "Damage", new StatValueViewModel(TextSpans.FromText("+10%"), 0), null, null, null),
+                new StatRowViewModel(IconMoniker.Damage, null, "Attack type: Heal", new StatValueViewModel(TextSpans.Empty, 0), null, null, null)
             ],
             SpellEffect: null,
             CastingCost: null,
@@ -228,16 +228,74 @@ public sealed class ItemDetailsViewModelTests
         {
             Assert.That(shieldDetails.Stats, Is.EqualTo(
             [
-                new StatRowViewModel(IconMoniker.Hitpoint, "Hit points", new StatValueViewModel(TextSpans.FromText("+20"), 0), null, null, null),
-                new StatRowViewModel(IconMoniker.DrainLife, "Ward against Drain life", new StatValueViewModel(TextSpans.Empty, 0), null, null, null),
-                new StatRowViewModel(IconMoniker.DrainLifeOverflow, "Immune to Drain overflow", new StatValueViewModel(TextSpans.Empty, 0), null, null, null),
-                new StatRowViewModel(IconMoniker.DrainLife, "Drain life 25%", new StatValueViewModel(TextSpans.Empty, 0), null, null, null),
-                new StatRowViewModel(IconMoniker.DrainLife, "Attack type: Drain life", new StatValueViewModel(TextSpans.Empty, 0), null, null, null)
+                new StatRowViewModel(IconMoniker.Hitpoint, null, "Hit points", new StatValueViewModel(TextSpans.FromText("+20"), 0), null, null, null),
+                new StatRowViewModel(IconMoniker.DrainLife, null, "Ward against Drain life", new StatValueViewModel(TextSpans.Empty, 0), null, null, null),
+                new StatRowViewModel(IconMoniker.DrainLifeOverflow, null, "Immune to Drain overflow", new StatValueViewModel(TextSpans.Empty, 0), null, null, null),
+                new StatRowViewModel(IconMoniker.DrainLife, null, "Drain life 25%", new StatValueViewModel(TextSpans.Empty, 0), null, null, null),
+                new StatRowViewModel(IconMoniker.DrainLife, null, "Attack type: Drain life", new StatValueViewModel(TextSpans.Empty, 0), null, null, null)
             ]));
             Assert.That(chaliceDetails.Stats, Is.EqualTo(
             [
-                new StatRowViewModel(IconMoniker.DrainLifeOverflow, "Attack type: Drain overflow", new StatValueViewModel(TextSpans.Empty, 0), null, null, null)
+                new StatRowViewModel(IconMoniker.DrainLifeOverflow, null, "Attack type: Drain overflow", new StatValueViewModel(TextSpans.Empty, 0), null, null, null)
             ]));
         }
+    }
+
+    [Test]
+    public void AttackSourceTest()
+    {
+        UnitAttackSource magic = new(8);
+        UnitModifierDefinition modifier = TestHelpers.SimpleModifier("modifier") with
+        {
+            Effects = TestHelpers.SimpleModifierEffects() with
+            {
+                Wards =
+                [
+                    new UnitAttackSourceWard(magic, UnitWardCategory.Once),
+                    new UnitAttackSourceWard(UnitAttackSource.Fire, UnitWardCategory.Always),
+                    new UnitAttackClassWard(UnitAttackType.Poison, UnitWardCategory.Once)
+                ],
+                DowngradedWardSources = [magic],
+                AttackSource = magic
+            }
+        };
+
+        ItemDefinition orb = new(
+            new ItemDefinitionId("orb"),
+            new GlobalTextId("Orb"),
+            new GlobalTextId("It hums."),
+            ItemCategory.Valuable,
+            WorldResourceSet.Empty with { Gold = 300 },
+            EquipmentModifierId: modifier.Id,
+            EquipmentAttackId: null,
+            Effect: null,
+            AnimationUnitId: null);
+
+        IGameDefinitionProvider definitions = new TestGameDefinitionProviderBuilder()
+            .AddAttackSource(new UnitAttackSourceDefinition(magic, new GlobalTextId("Magic")))
+            .AddUnitModifier(modifier)
+            .AddItem(orb)
+            .Build();
+
+        ItemDetailsViewModel details = ItemDetailsViewModel.Create(orb.Id, charges: null, WorldResourceSet.Empty, definitions, TestGameTextProvider.Instance);
+
+        Assert.That(details, Is.EqualTo(new ItemDetailsViewModel(
+            new AssetSpriteKey.ItemIcon(new AssetSpriteKey.ItemIconSource.Item(orb.Id)) { ModId = null },
+            TextSpans.FromText("Orb"),
+            "Valuable",
+            TextSpans.FromText("It hums."),
+            Effects: [],
+            Attack: null,
+            Summons: [],
+            [
+                new StatRowViewModel(IconMoniker.Damage, new AssetIconKey.AttackSource(magic) { ModId = null }, "Ward against Magic", new StatValueViewModel(TextSpans.Empty, 0), null, null, null),
+                new StatRowViewModel(IconMoniker.AttackSourceFire, new AssetIconKey.AttackSource(UnitAttackSource.Fire) { ModId = null }, "Immune to Fire", new StatValueViewModel(TextSpans.Empty, 0), null, null, null),
+                new StatRowViewModel(IconMoniker.Poison, null, "Ward against Poison", new StatValueViewModel(TextSpans.Empty, 0), null, null, null),
+                new StatRowViewModel(IconMoniker.Ward, null, "Reduced ward against Magic", new StatValueViewModel(TextSpans.Empty, 0), null, null, null),
+                new StatRowViewModel(IconMoniker.Damage, new AssetIconKey.AttackSource(magic) { ModId = null }, "Attack source: Magic", new StatValueViewModel(TextSpans.Empty, 0), null, null, null)
+            ],
+            SpellEffect: null,
+            CastingCost: null,
+            new ResourceSetViewModel(WorldResourceSet.Empty with { Gold = 300 }, ResourceSetProjection.All))));
     }
 }

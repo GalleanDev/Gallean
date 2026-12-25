@@ -40,12 +40,17 @@ internal static partial class ItemStatRowBuilder
 
     private static StatRowViewModel CreateRow(IconMoniker icon, string label)
     {
-        return new StatRowViewModel(icon, label, new StatValueViewModel(TextSpans.Empty, 0), null, null, null);
+        return new StatRowViewModel(icon, null, label, new StatValueViewModel(TextSpans.Empty, 0), null, null, null);
+    }
+
+    private static StatRowViewModel CreateRow(IconMoniker icon, AssetIconKey? iconKey, string label)
+    {
+        return new StatRowViewModel(icon, iconKey, label, new StatValueViewModel(TextSpans.Empty, 0), null, null, null);
     }
 
     private static StatRowViewModel CreateRow(IconMoniker icon, string label, string value)
     {
-        return new StatRowViewModel(icon, label, new StatValueViewModel(TextSpans.FromText(value), 0), null, null, null);
+        return new StatRowViewModel(icon, null, label, new StatValueViewModel(TextSpans.FromText(value), 0), null, null, null);
     }
 
     private static IEnumerable<StatRowViewModel> BuildAttackRows(UnitAttackDefinition attack, string? accuracyNote, IGameTextProvider texts)
@@ -55,8 +60,8 @@ internal static partial class ItemStatRowBuilder
             StatValueViewModel targets = new(UnitAttackFormatter.FormatTargets(attack.Reach, texts), 0);
             string? reachName = UnitAttackFormatter.FormatReachName(attack.Reach, texts);
 
-            yield return new StatRowViewModel(IconMoniker.Target, Tr("Targets"), targets, null, reachName, null);
-            yield return new StatRowViewModel(IconMoniker.Accuracy, Tr("Accuracy"), new StatValueViewModel(TextSpans.FromText($"{attack.Accuracy}%"), 0), null, accuracyNote, null);
+            yield return new StatRowViewModel(IconMoniker.Target, null, Tr("Targets"), targets, null, reachName, null);
+            yield return new StatRowViewModel(IconMoniker.Accuracy, null, Tr("Accuracy"), new StatValueViewModel(TextSpans.FromText($"{attack.Accuracy}%"), 0), null, accuracyNote, null);
         }
     }
 
@@ -163,8 +168,8 @@ internal static partial class ItemStatRowBuilder
 
             yield return ward.Category switch
             {
-                UnitWardCategory.Once => CreateRow(item.Icon, Tr("Ward against {0}", item.Text)),
-                UnitWardCategory.Always => CreateRow(item.Icon, Tr("Immune to {0}", item.Text))
+                UnitWardCategory.Once => CreateRow(item.Icon, item.IconKey, Tr("Ward against {0}", item.Text)),
+                UnitWardCategory.Always => CreateRow(item.Icon, item.IconKey, Tr("Immune to {0}", item.Text))
             };
         }
 
@@ -192,7 +197,7 @@ internal static partial class ItemStatRowBuilder
         {
             UnitAttackSourceViewModel source = UnitAttackSourceViewModel.Create(modifier.Effects.AttackSource.Value, definitions, texts);
 
-            yield return CreateRow(source.Icon, Tr("Attack source: {0}", source.Text));
+            yield return CreateRow(source.Icon, source.IconKey, Tr("Attack source: {0}", source.Text));
         }
 
         if (modifier.Effects.AttackConversion is not null)

@@ -79,55 +79,55 @@ public sealed class UnitDetailsViewModelTests
             false,
             false,
             false,
-            new UnitAttackViewModel("attack", new UnitAttackSourceViewModel(IconMoniker.AttackSourceWeapon, "Weapon", Theme.AttackSource.WeaponColor), false, null, null),
+            new UnitAttackViewModel("attack", new UnitAttackSourceViewModel(IconMoniker.AttackSourceWeapon, new AssetIconKey.AttackSource(UnitAttackSource.Weapon) { ModId = null }, "Weapon", Theme.AttackSource.WeaponColor), false, null, null),
             new StatValueViewModel(TextSpans.FromText("—"), 0),
             false,
             null,
             null,
             null,
             [
-                new StatRowViewModel(IconMoniker.Target, "Targets", new StatValueViewModel(new TextSpans([new TextSpan("1", TextStyle.Bold), new TextSpan(" ", TextStyle.None), new TextSpan("(Melee)", TextStyle.Italic)]), 0), null, null, new AttackReachViewModel([new AttackReachDiagram(BattleSide.Attacker, GridPosition.BackCenter, BattleSide.Attacker, GridPosition.FrontCenter, [new AttackReachTile(GridPosition.FrontBottom, AttackReachTileFill.None, AttackReachTileOutline.Solid), new AttackReachTile(GridPosition.FrontCenter, AttackReachTileFill.Solid, AttackReachTileOutline.Solid), new AttackReachTile(GridPosition.FrontTop, AttackReachTileFill.None, AttackReachTileOutline.Solid), new AttackReachTile(GridPosition.BackBottom, AttackReachTileFill.None, AttackReachTileOutline.Solid), new AttackReachTile(GridPosition.BackCenter, AttackReachTileFill.None, AttackReachTileOutline.Solid), new AttackReachTile(GridPosition.BackTop, AttackReachTileFill.None, AttackReachTileOutline.Solid)], Theme.Parchment.IncreaseColor, 0.0, 0, [], null)])),
-                new StatRowViewModel(IconMoniker.Armor, "Armor", new StatValueViewModel(TextSpans.FromText("0"), 0), null, null, null),
-                new StatRowViewModel(IconMoniker.Accuracy, "Accuracy", new StatValueViewModel(TextSpans.FromText("100%"), 0), null, null, null),
-                new StatRowViewModel(IconMoniker.Initiative, "Initiative", new StatValueViewModel(TextSpans.FromText("50"), 0), null, null, null)
+                new StatRowViewModel(IconMoniker.Target, null, "Targets", new StatValueViewModel(new TextSpans([new TextSpan("1", TextStyle.Bold), new TextSpan(" ", TextStyle.None), new TextSpan("(Melee)", TextStyle.Italic)]), 0), null, null, new AttackReachViewModel([new AttackReachDiagram(BattleSide.Attacker, GridPosition.BackCenter, BattleSide.Attacker, GridPosition.FrontCenter, [new AttackReachTile(GridPosition.FrontBottom, AttackReachTileFill.None, AttackReachTileOutline.Solid), new AttackReachTile(GridPosition.FrontCenter, AttackReachTileFill.Solid, AttackReachTileOutline.Solid), new AttackReachTile(GridPosition.FrontTop, AttackReachTileFill.None, AttackReachTileOutline.Solid), new AttackReachTile(GridPosition.BackBottom, AttackReachTileFill.None, AttackReachTileOutline.Solid), new AttackReachTile(GridPosition.BackCenter, AttackReachTileFill.None, AttackReachTileOutline.Solid), new AttackReachTile(GridPosition.BackTop, AttackReachTileFill.None, AttackReachTileOutline.Solid)], Theme.Parchment.IncreaseColor, 0.0, 0, [], null)])),
+                new StatRowViewModel(IconMoniker.Armor, null, "Armor", new StatValueViewModel(TextSpans.FromText("0"), 0), null, null, null),
+                new StatRowViewModel(IconMoniker.Accuracy, null, "Accuracy", new StatValueViewModel(TextSpans.FromText("100%"), 0), null, null, null),
+                new StatRowViewModel(IconMoniker.Initiative, null, "Initiative", new StatValueViewModel(TextSpans.FromText("50"), 0), null, null, null)
             ],
             new UnitWardGridViewModel(
             [
-                new UnitWardItemViewModel(IconMoniker.AttackSourceWeapon, "Weapon", Theme.AttackSource.WeaponColor, false),
-                new UnitWardItemViewModel(IconMoniker.AttackSourceMind, "Mind", Theme.AttackSource.MindColor, false),
-                new UnitWardItemViewModel(IconMoniker.AttackSourceLife, "Life", Theme.AttackSource.LifeColor, false),
-                new UnitWardItemViewModel(IconMoniker.AttackSourceDeath, "Death", Theme.AttackSource.DeathColor, false),
-                new UnitWardItemViewModel(IconMoniker.AttackSourceFire, "Fire", Theme.AttackSource.FireColor, false),
-                new UnitWardItemViewModel(IconMoniker.AttackSourceWater, "Water", Theme.AttackSource.WaterColor, false),
-                new UnitWardItemViewModel(IconMoniker.AttackSourceEarth, "Earth", Theme.AttackSource.EarthColor, false),
-                new UnitWardItemViewModel(IconMoniker.AttackSourceAir, "Air", Theme.AttackSource.AirColor, false),
-                new UnitWardItemViewModel(IconMoniker.Poison, "Poison", Theme.Battle.StatusEffect.PoisonColor, false),
-                new UnitWardItemViewModel(IconMoniker.ShatterArmor, "Shatter", Theme.Battle.StatusEffect.ShatterArmorColor, false)
+                new UnitWardItemViewModel(IconMoniker.AttackSourceWeapon, new AssetIconKey.AttackSource(UnitAttackSource.Weapon) { ModId = null }, "Weapon", Theme.AttackSource.WeaponColor, false),
+                new UnitWardItemViewModel(IconMoniker.AttackSourceMind, new AssetIconKey.AttackSource(UnitAttackSource.Mind) { ModId = null }, "Mind", Theme.AttackSource.MindColor, false),
+                new UnitWardItemViewModel(IconMoniker.AttackSourceLife, new AssetIconKey.AttackSource(UnitAttackSource.Life) { ModId = null }, "Life", Theme.AttackSource.LifeColor, false),
+                new UnitWardItemViewModel(IconMoniker.AttackSourceDeath, new AssetIconKey.AttackSource(UnitAttackSource.Death) { ModId = null }, "Death", Theme.AttackSource.DeathColor, false),
+                new UnitWardItemViewModel(IconMoniker.AttackSourceFire, new AssetIconKey.AttackSource(UnitAttackSource.Fire) { ModId = null }, "Fire", Theme.AttackSource.FireColor, false),
+                new UnitWardItemViewModel(IconMoniker.AttackSourceWater, new AssetIconKey.AttackSource(UnitAttackSource.Water) { ModId = null }, "Water", Theme.AttackSource.WaterColor, false),
+                new UnitWardItemViewModel(IconMoniker.AttackSourceEarth, new AssetIconKey.AttackSource(UnitAttackSource.Earth) { ModId = null }, "Earth", Theme.AttackSource.EarthColor, false),
+                new UnitWardItemViewModel(IconMoniker.AttackSourceAir, new AssetIconKey.AttackSource(UnitAttackSource.Air) { ModId = null }, "Air", Theme.AttackSource.AirColor, false),
+                new UnitWardItemViewModel(IconMoniker.Poison, null, "Poison", Theme.Battle.StatusEffect.PoisonColor, false),
+                new UnitWardItemViewModel(IconMoniker.ShatterArmor, null, "Shatter", Theme.Battle.StatusEffect.ShatterArmorColor, false)
             ],
             [
-                new UnitWardItemViewModel(IconMoniker.Damage, "Magic", Theme.AttackSource.WeaponColor, true),
-                new UnitWardItemViewModel(IconMoniker.Retreat, "Fear", Theme.Battle.StatusEffect.RetreatColor, true),
-                new UnitWardItemViewModel(IconMoniker.Transform, "Doppelganger", Theme.Battle.StatusEffect.TransformColor, true),
-                new UnitWardItemViewModel(IconMoniker.Transform, "Transform enemy", Theme.Battle.StatusEffect.TransformColor, true)
+                new UnitWardItemViewModel(IconMoniker.Damage, new AssetIconKey.AttackSource(new UnitAttackSource(8)) { ModId = null }, "Magic", Theme.AttackSource.WeaponColor, true),
+                new UnitWardItemViewModel(IconMoniker.Retreat, null, "Fear", Theme.Battle.StatusEffect.RetreatColor, true),
+                new UnitWardItemViewModel(IconMoniker.Transform, null, "Doppelganger", Theme.Battle.StatusEffect.TransformColor, true),
+                new UnitWardItemViewModel(IconMoniker.Transform, null, "Transform enemy", Theme.Battle.StatusEffect.TransformColor, true)
             ]),
             new UnitWardGridViewModel(
             [
-                new UnitWardItemViewModel(IconMoniker.AttackSourceWeapon, "Weapon", Theme.AttackSource.WeaponColor, false),
-                new UnitWardItemViewModel(IconMoniker.AttackSourceMind, "Mind", Theme.AttackSource.MindColor, false),
-                new UnitWardItemViewModel(IconMoniker.AttackSourceLife, "Life", Theme.AttackSource.LifeColor, false),
-                new UnitWardItemViewModel(IconMoniker.AttackSourceDeath, "Death", Theme.AttackSource.DeathColor, false),
-                new UnitWardItemViewModel(IconMoniker.AttackSourceFire, "Fire", Theme.AttackSource.FireColor, false),
-                new UnitWardItemViewModel(IconMoniker.AttackSourceWater, "Water", Theme.AttackSource.WaterColor, false),
-                new UnitWardItemViewModel(IconMoniker.AttackSourceEarth, "Earth", Theme.AttackSource.EarthColor, false),
-                new UnitWardItemViewModel(IconMoniker.AttackSourceAir, "Air", Theme.AttackSource.AirColor, false),
-                new UnitWardItemViewModel(IconMoniker.Poison, "Poison", Theme.Battle.StatusEffect.PoisonColor, true),
-                new UnitWardItemViewModel(IconMoniker.ShatterArmor, "Shatter", Theme.Battle.StatusEffect.ShatterArmorColor, false)
+                new UnitWardItemViewModel(IconMoniker.AttackSourceWeapon, new AssetIconKey.AttackSource(UnitAttackSource.Weapon) { ModId = null }, "Weapon", Theme.AttackSource.WeaponColor, false),
+                new UnitWardItemViewModel(IconMoniker.AttackSourceMind, new AssetIconKey.AttackSource(UnitAttackSource.Mind) { ModId = null }, "Mind", Theme.AttackSource.MindColor, false),
+                new UnitWardItemViewModel(IconMoniker.AttackSourceLife, new AssetIconKey.AttackSource(UnitAttackSource.Life) { ModId = null }, "Life", Theme.AttackSource.LifeColor, false),
+                new UnitWardItemViewModel(IconMoniker.AttackSourceDeath, new AssetIconKey.AttackSource(UnitAttackSource.Death) { ModId = null }, "Death", Theme.AttackSource.DeathColor, false),
+                new UnitWardItemViewModel(IconMoniker.AttackSourceFire, new AssetIconKey.AttackSource(UnitAttackSource.Fire) { ModId = null }, "Fire", Theme.AttackSource.FireColor, false),
+                new UnitWardItemViewModel(IconMoniker.AttackSourceWater, new AssetIconKey.AttackSource(UnitAttackSource.Water) { ModId = null }, "Water", Theme.AttackSource.WaterColor, false),
+                new UnitWardItemViewModel(IconMoniker.AttackSourceEarth, new AssetIconKey.AttackSource(UnitAttackSource.Earth) { ModId = null }, "Earth", Theme.AttackSource.EarthColor, false),
+                new UnitWardItemViewModel(IconMoniker.AttackSourceAir, new AssetIconKey.AttackSource(UnitAttackSource.Air) { ModId = null }, "Air", Theme.AttackSource.AirColor, false),
+                new UnitWardItemViewModel(IconMoniker.Poison, null, "Poison", Theme.Battle.StatusEffect.PoisonColor, true),
+                new UnitWardItemViewModel(IconMoniker.ShatterArmor, null, "Shatter", Theme.Battle.StatusEffect.ShatterArmorColor, false)
             ],
             [
-                new UnitWardItemViewModel(IconMoniker.DrainLife, "Drain life", Theme.Common.PrimaryTextColor, true),
-                new UnitWardItemViewModel(IconMoniker.Frostbite, "Frostbite", Theme.Battle.StatusEffect.FrostbiteColor, true),
-                new UnitWardItemViewModel(IconMoniker.DrainLifeOverflow, "Drain overflow", Theme.Common.PrimaryTextColor, true),
-                new UnitWardItemViewModel(IconMoniker.Blister, "Blister", Theme.Battle.StatusEffect.BlisterColor, true)
+                new UnitWardItemViewModel(IconMoniker.DrainLife, null, "Drain life", Theme.Common.PrimaryTextColor, true),
+                new UnitWardItemViewModel(IconMoniker.Frostbite, null, "Frostbite", Theme.Battle.StatusEffect.FrostbiteColor, true),
+                new UnitWardItemViewModel(IconMoniker.DrainLifeOverflow, null, "Drain overflow", Theme.Common.PrimaryTextColor, true),
+                new UnitWardItemViewModel(IconMoniker.Blister, null, "Blister", Theme.Battle.StatusEffect.BlisterColor, true)
             ]),
             null,
             [],
@@ -135,21 +135,21 @@ public sealed class UnitDetailsViewModelTests
             Summons: null,
             GrantedWards: new UnitWardGridViewModel(
             [
-                new UnitWardItemViewModel(IconMoniker.AttackSourceWeapon, "Weapon", Theme.AttackSource.WeaponColor, false),
-                new UnitWardItemViewModel(IconMoniker.AttackSourceMind, "Mind", Theme.AttackSource.MindColor, false),
-                new UnitWardItemViewModel(IconMoniker.AttackSourceLife, "Life", Theme.AttackSource.LifeColor, false),
-                new UnitWardItemViewModel(IconMoniker.AttackSourceDeath, "Death", Theme.AttackSource.DeathColor, false),
-                new UnitWardItemViewModel(IconMoniker.AttackSourceFire, "Fire", Theme.AttackSource.FireColor, true),
-                new UnitWardItemViewModel(IconMoniker.AttackSourceWater, "Water", Theme.AttackSource.WaterColor, false),
-                new UnitWardItemViewModel(IconMoniker.AttackSourceEarth, "Earth", Theme.AttackSource.EarthColor, false),
-                new UnitWardItemViewModel(IconMoniker.AttackSourceAir, "Air", Theme.AttackSource.AirColor, false),
-                new UnitWardItemViewModel(IconMoniker.Poison, "Poison", Theme.Battle.StatusEffect.PoisonColor, false),
-                new UnitWardItemViewModel(IconMoniker.ShatterArmor, "Shatter", Theme.Battle.StatusEffect.ShatterArmorColor, false)
+                new UnitWardItemViewModel(IconMoniker.AttackSourceWeapon, new AssetIconKey.AttackSource(UnitAttackSource.Weapon) { ModId = null }, "Weapon", Theme.AttackSource.WeaponColor, false),
+                new UnitWardItemViewModel(IconMoniker.AttackSourceMind, new AssetIconKey.AttackSource(UnitAttackSource.Mind) { ModId = null }, "Mind", Theme.AttackSource.MindColor, false),
+                new UnitWardItemViewModel(IconMoniker.AttackSourceLife, new AssetIconKey.AttackSource(UnitAttackSource.Life) { ModId = null }, "Life", Theme.AttackSource.LifeColor, false),
+                new UnitWardItemViewModel(IconMoniker.AttackSourceDeath, new AssetIconKey.AttackSource(UnitAttackSource.Death) { ModId = null }, "Death", Theme.AttackSource.DeathColor, false),
+                new UnitWardItemViewModel(IconMoniker.AttackSourceFire, new AssetIconKey.AttackSource(UnitAttackSource.Fire) { ModId = null }, "Fire", Theme.AttackSource.FireColor, true),
+                new UnitWardItemViewModel(IconMoniker.AttackSourceWater, new AssetIconKey.AttackSource(UnitAttackSource.Water) { ModId = null }, "Water", Theme.AttackSource.WaterColor, false),
+                new UnitWardItemViewModel(IconMoniker.AttackSourceEarth, new AssetIconKey.AttackSource(UnitAttackSource.Earth) { ModId = null }, "Earth", Theme.AttackSource.EarthColor, false),
+                new UnitWardItemViewModel(IconMoniker.AttackSourceAir, new AssetIconKey.AttackSource(UnitAttackSource.Air) { ModId = null }, "Air", Theme.AttackSource.AirColor, false),
+                new UnitWardItemViewModel(IconMoniker.Poison, null, "Poison", Theme.Battle.StatusEffect.PoisonColor, false),
+                new UnitWardItemViewModel(IconMoniker.ShatterArmor, null, "Shatter", Theme.Battle.StatusEffect.ShatterArmorColor, false)
             ],
             [
-                new UnitWardItemViewModel(IconMoniker.Damage, "Magic", Theme.AttackSource.WeaponColor, true),
-                new UnitWardItemViewModel(IconMoniker.Paralyze, "Paralyze", Theme.Battle.StatusEffect.ParalyzeColor, true),
-                new UnitWardItemViewModel(IconMoniker.Petrify, "Petrify", Theme.Battle.StatusEffect.PetrifyColor, true)
+                new UnitWardItemViewModel(IconMoniker.Damage, new AssetIconKey.AttackSource(new UnitAttackSource(8)) { ModId = null }, "Magic", Theme.AttackSource.WeaponColor, true),
+                new UnitWardItemViewModel(IconMoniker.Paralyze, null, "Paralyze", Theme.Battle.StatusEffect.ParalyzeColor, true),
+                new UnitWardItemViewModel(IconMoniker.Petrify, null, "Petrify", Theme.Battle.StatusEffect.PetrifyColor, true)
             ]),
             BattleItems: [])));
     }
@@ -166,29 +166,29 @@ public sealed class UnitDetailsViewModelTests
 
         Assert.That(details.Immunities, Is.EqualTo(new UnitWardGridViewModel(
             [
-                new UnitWardItemViewModel(IconMoniker.AttackSourceWeapon, "Weapon", Theme.AttackSource.WeaponColor, false),
-                new UnitWardItemViewModel(IconMoniker.AttackSourceMind, "Mind", Theme.AttackSource.MindColor, false),
-                new UnitWardItemViewModel(IconMoniker.AttackSourceLife, "Life", Theme.AttackSource.LifeColor, false),
-                new UnitWardItemViewModel(IconMoniker.AttackSourceDeath, "Death", Theme.AttackSource.DeathColor, false),
-                new UnitWardItemViewModel(IconMoniker.AttackSourceFire, "Fire", Theme.AttackSource.FireColor, false),
-                new UnitWardItemViewModel(IconMoniker.AttackSourceWater, "Water", Theme.AttackSource.WaterColor, false),
-                new UnitWardItemViewModel(IconMoniker.AttackSourceEarth, "Earth", Theme.AttackSource.EarthColor, false),
-                new UnitWardItemViewModel(IconMoniker.AttackSourceAir, "Air", Theme.AttackSource.AirColor, false),
-                new UnitWardItemViewModel(IconMoniker.Poison, "Poison", Theme.Battle.StatusEffect.PoisonColor, true),
-                new UnitWardItemViewModel(IconMoniker.ShatterArmor, "Shatter", Theme.Battle.StatusEffect.ShatterArmorColor, false)
+                new UnitWardItemViewModel(IconMoniker.AttackSourceWeapon, new AssetIconKey.AttackSource(UnitAttackSource.Weapon) { ModId = null }, "Weapon", Theme.AttackSource.WeaponColor, false),
+                new UnitWardItemViewModel(IconMoniker.AttackSourceMind, new AssetIconKey.AttackSource(UnitAttackSource.Mind) { ModId = null }, "Mind", Theme.AttackSource.MindColor, false),
+                new UnitWardItemViewModel(IconMoniker.AttackSourceLife, new AssetIconKey.AttackSource(UnitAttackSource.Life) { ModId = null }, "Life", Theme.AttackSource.LifeColor, false),
+                new UnitWardItemViewModel(IconMoniker.AttackSourceDeath, new AssetIconKey.AttackSource(UnitAttackSource.Death) { ModId = null }, "Death", Theme.AttackSource.DeathColor, false),
+                new UnitWardItemViewModel(IconMoniker.AttackSourceFire, new AssetIconKey.AttackSource(UnitAttackSource.Fire) { ModId = null }, "Fire", Theme.AttackSource.FireColor, false),
+                new UnitWardItemViewModel(IconMoniker.AttackSourceWater, new AssetIconKey.AttackSource(UnitAttackSource.Water) { ModId = null }, "Water", Theme.AttackSource.WaterColor, false),
+                new UnitWardItemViewModel(IconMoniker.AttackSourceEarth, new AssetIconKey.AttackSource(UnitAttackSource.Earth) { ModId = null }, "Earth", Theme.AttackSource.EarthColor, false),
+                new UnitWardItemViewModel(IconMoniker.AttackSourceAir, new AssetIconKey.AttackSource(UnitAttackSource.Air) { ModId = null }, "Air", Theme.AttackSource.AirColor, false),
+                new UnitWardItemViewModel(IconMoniker.Poison, null, "Poison", Theme.Battle.StatusEffect.PoisonColor, true),
+                new UnitWardItemViewModel(IconMoniker.ShatterArmor, null, "Shatter", Theme.Battle.StatusEffect.ShatterArmorColor, false)
             ], [])));
         Assert.That(details.Wards, Is.EqualTo(new UnitWardGridViewModel(
             [
-                new UnitWardItemViewModel(IconMoniker.AttackSourceWeapon, "Weapon", Theme.AttackSource.WeaponColor, false),
-                new UnitWardItemViewModel(IconMoniker.AttackSourceMind, "Mind", Theme.AttackSource.MindColor, true),
-                new UnitWardItemViewModel(IconMoniker.AttackSourceLife, "Life", Theme.AttackSource.LifeColor, false),
-                new UnitWardItemViewModel(IconMoniker.AttackSourceDeath, "Death", Theme.AttackSource.DeathColor, false),
-                new UnitWardItemViewModel(IconMoniker.AttackSourceFire, "Fire", Theme.AttackSource.FireColor, false),
-                new UnitWardItemViewModel(IconMoniker.AttackSourceWater, "Water", Theme.AttackSource.WaterColor, false),
-                new UnitWardItemViewModel(IconMoniker.AttackSourceEarth, "Earth", Theme.AttackSource.EarthColor, false),
-                new UnitWardItemViewModel(IconMoniker.AttackSourceAir, "Air", Theme.AttackSource.AirColor, false),
-                new UnitWardItemViewModel(IconMoniker.Poison, "Poison", Theme.Battle.StatusEffect.PoisonColor, false),
-                new UnitWardItemViewModel(IconMoniker.ShatterArmor, "Shatter", Theme.Battle.StatusEffect.ShatterArmorColor, false)
+                new UnitWardItemViewModel(IconMoniker.AttackSourceWeapon, new AssetIconKey.AttackSource(UnitAttackSource.Weapon) { ModId = null }, "Weapon", Theme.AttackSource.WeaponColor, false),
+                new UnitWardItemViewModel(IconMoniker.AttackSourceMind, new AssetIconKey.AttackSource(UnitAttackSource.Mind) { ModId = null }, "Mind", Theme.AttackSource.MindColor, true),
+                new UnitWardItemViewModel(IconMoniker.AttackSourceLife, new AssetIconKey.AttackSource(UnitAttackSource.Life) { ModId = null }, "Life", Theme.AttackSource.LifeColor, false),
+                new UnitWardItemViewModel(IconMoniker.AttackSourceDeath, new AssetIconKey.AttackSource(UnitAttackSource.Death) { ModId = null }, "Death", Theme.AttackSource.DeathColor, false),
+                new UnitWardItemViewModel(IconMoniker.AttackSourceFire, new AssetIconKey.AttackSource(UnitAttackSource.Fire) { ModId = null }, "Fire", Theme.AttackSource.FireColor, false),
+                new UnitWardItemViewModel(IconMoniker.AttackSourceWater, new AssetIconKey.AttackSource(UnitAttackSource.Water) { ModId = null }, "Water", Theme.AttackSource.WaterColor, false),
+                new UnitWardItemViewModel(IconMoniker.AttackSourceEarth, new AssetIconKey.AttackSource(UnitAttackSource.Earth) { ModId = null }, "Earth", Theme.AttackSource.EarthColor, false),
+                new UnitWardItemViewModel(IconMoniker.AttackSourceAir, new AssetIconKey.AttackSource(UnitAttackSource.Air) { ModId = null }, "Air", Theme.AttackSource.AirColor, false),
+                new UnitWardItemViewModel(IconMoniker.Poison, null, "Poison", Theme.Battle.StatusEffect.PoisonColor, false),
+                new UnitWardItemViewModel(IconMoniker.ShatterArmor, null, "Shatter", Theme.Battle.StatusEffect.ShatterArmorColor, false)
             ], [])));
         Assert.That(details.GrantedWards, Is.Null);
     }

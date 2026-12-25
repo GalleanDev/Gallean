@@ -6,12 +6,8 @@
       <Border Classes="stat-row">
         <StackPanel>
           <Grid ColumnDefinitions="Auto,Auto,*">
-            <ContentControl Grid.Column="0" Classes="stat-icon" Content="{Binding Icon}">
-              <ContentControl.ContentTemplate>
-                <DataTemplate x:DataType="local:IconMoniker">
-                  <local:IconVisual Moniker="{Binding}" />
-                </DataTemplate>
-              </ContentControl.ContentTemplate>
+            <ContentControl Grid.Column="0" Classes="stat-icon">
+              <local:IconVisual Moniker="{Binding Icon}" IconKey="{Binding IconKey}" />
             </ContentControl>
             <TextBlock Grid.Column="1" Classes="body stat-label" Text="{Binding Label}" />
             <StackPanel Grid.Column="2" Classes="stat-value">

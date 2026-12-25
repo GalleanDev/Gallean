@@ -10,8 +10,8 @@
       <Grid Classes="ward-item" ColumnDefinitions="Auto,*">
         <local:ParchmentCircle Grid.Column="0" Grid.ColumnSpan="2" Stroke="{Binding Color, Converter={x:Static local:ColorToParchmentInkBrushConverter.Instance}}" IsVisible="{Binding IsActive}" />
         <Panel Grid.Column="0" Classes="ward-item-icon">
-          <local:IconVisual Moniker="{Binding Icon}" Foreground="{Binding Color, Converter={x:Static local:ColorToParchmentInkBrushConverter.Instance}}" IsVisible="{Binding IsActive}" />
-          <local:IconVisual Classes="inactive" Moniker="{Binding Icon}" IsVisible="{Binding !IsActive}" />
+          <local:IconVisual Moniker="{Binding Icon}" IconKey="{Binding IconKey}" Foreground="{Binding Color, Converter={x:Static local:ColorToParchmentInkBrushConverter.Instance}}" IsVisible="{Binding IsActive}" />
+          <local:IconVisual Classes="inactive" Moniker="{Binding Icon}" IconKey="{Binding IconKey}" IsVisible="{Binding !IsActive}" />
         </Panel>
         <TextBlock Grid.Column="1" Classes="caption" Text="{Binding Text}" Foreground="{Binding Color, Converter={x:Static local:ColorToParchmentInkBrushConverter.Instance}}" IsVisible="{Binding IsActive}" />
         <TextBlock Grid.Column="1" Classes="caption inactive" Text="{Binding Text}" IsVisible="{Binding !IsActive}" />
