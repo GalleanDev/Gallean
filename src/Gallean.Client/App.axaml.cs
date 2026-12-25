@@ -8,7 +8,6 @@ using Avalonia.Threading;
 using Gallean.Common;
 using Gallean.Configuration;
 using Gallean.Engine;
-using Gallean.Entities.GameData;
 
 namespace Gallean.Client;
 
@@ -82,12 +81,7 @@ internal sealed class App(ILog log, GCMemoryInfo memoryInfo) : Application
         }
 
         FreeThreadedRandomProvider random = new();
-        List<GameLoader> gameLoaders = [new(random, GameDataCommon.Path, mod: null)];
-
-        foreach (ModInfo mod in ScenarioLibrary.LoadMods(GameDataCommon.Path))
-        {
-            gameLoaders.Add(new GameLoader(random, GameDataCommon.Path, mod));
-        }
+        IReadOnlyList<GameLoader> gameLoaders = GameLoader.LoadDefault(random, log);
 
         GameSaveStore gameSaveStore = new(AppDirectories.Saves, gameSettings.AutoSaveLimit);
         LeaderStore leaderStore = new(AppDirectories.Leaders);

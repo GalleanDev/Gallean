@@ -109,7 +109,7 @@ public sealed class CampaignSelectScreenViewModelTests
             new ScenarioRace(WorldRace.Neutral, new GlobalTextId("X000TG0004")),
             IsSkirmish: true,
             [firstScenario]);
-        (_, IGameTextProvider texts, IGameDefinitionProvider definitions, IUnitStatsProvider stats) = new GameLoader(new RandomProvider(0), GameDataCommon.Path, mod: null).LoadCampaigns(Language.English);
+        (_, IGameTextProvider texts, IGameDefinitionProvider definitions, IUnitStatsProvider stats) = new GameLoader(new RandomProvider(0), GameDataCommon.Path, modDataPaths: [], mod: null).LoadCampaigns(Language.English);
         GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
         CampaignSelectScreenViewModel viewModel = new(gameViewModel, NullAssetPreloader.Instance, texts, definitions, stats, [expansionCampaign, elvenCampaign, skirmish, campaign], customCampaigns: []);
 

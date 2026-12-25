@@ -9,7 +9,7 @@ public sealed class LeaderAbilityFormatterTests
     [Test]
     public void OriginalNamesTest()
     {
-        GameLoader gameLoader = new(new RandomProvider(0), GameDataCommon.Path, mod: null);
+        GameLoader gameLoader = new(new RandomProvider(0), GameDataCommon.Path, modDataPaths: [], mod: null);
         (_, IGameTextProvider texts, _, _) = gameLoader.LoadCampaigns(Language.English);
 
         LeaderAbility abilities =

@@ -7,9 +7,9 @@ public static class ModLoader
     private const string ModsDirectoryName = "Mods";
     private const string ManifestFileName = "Mod.json";
 
-    public static IReadOnlyList<Db.ModId> LoadModIds(string archivePath)
+    public static IReadOnlyList<Db.ModId> LoadModIds(string archivePath, IReadOnlyList<string> modArchivePaths)
     {
-        using DbArchive archive = DbArchive.Open(archivePath);
+        using DbArchive archive = DbArchive.Open(archivePath, modArchivePaths);
 
         DbArchive.Directory modsDirectory = archive.Root.GetDirectory(ModsDirectoryName);
         List<string> names = [];
@@ -39,9 +39,9 @@ public static class ModLoader
         return modIds;
     }
 
-    public static Db.ModManifest LoadManifest(string archivePath, Db.ModId modId)
+    public static Db.ModManifest LoadManifest(string archivePath, IReadOnlyList<string> modArchivePaths, Db.ModId modId)
     {
-        using DbArchive archive = DbArchive.Open(archivePath);
+        using DbArchive archive = DbArchive.Open(archivePath, modArchivePaths);
 
         DbArchive.File file = archive.GetModDirectory(modId).GetFile(ManifestFileName);
 

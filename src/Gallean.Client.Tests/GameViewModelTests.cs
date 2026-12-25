@@ -166,7 +166,7 @@ public sealed class GameViewModelTests
     {
         using Sandbox sb = Sandbox.Create();
 
-        GameLoader gameLoader = new(new RandomProvider(0), GameDataCommon.Path, mod: null);
+        GameLoader gameLoader = new(new RandomProvider(0), GameDataCommon.Path, modDataPaths: [], mod: null);
         (GameSession session, _) = gameLoader.LoadScenario("S095SC0000", customScenario: null, worldState: null, Language.English);
         GameSaveMetadata metadata = new("Saved game", GameSaveType.Manual, "S095SC0000", "Antagonists", 1, new DateTimeOffset(2026, 1, 2, 3, 4, 5, TimeSpan.Zero), "0.1.0+2d40300");
         GameSaveStore saveStore = new(sb.GetPath("saves"), 10);
@@ -268,8 +268,8 @@ public sealed class GameViewModelTests
         sb.CreateDirectory("Data/Mods/renegades");
         ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"));
 
-        GameLoader gameLoader = new(new RandomProvider(0), GameDataCommon.Path, mod: null);
-        GameLoader modGameLoader = new(new RandomProvider(0), sb.GetPath("Data.galleandata"), new ModInfo(new ModId("renegades"), "Renegades", "1.2", "Ethan Petty", ImmutableSortedDictionary<Language, string>.Empty, [Language.Polish]));
+        GameLoader gameLoader = new(new RandomProvider(0), GameDataCommon.Path, modDataPaths: [], mod: null);
+        GameLoader modGameLoader = new(new RandomProvider(0), sb.GetPath("Data.galleandata"), modDataPaths: [], new ModInfo(new ModId("renegades"), "Renegades", "1.2", "Ethan Petty", ImmutableSortedDictionary<Language, string>.Empty, [Language.Polish]));
         (GameSession session, IGameTextProvider texts) = modGameLoader.LoadScenario("S095SC0000", customScenario: null, worldState: null, Language.English);
         GameModel gameModel = new(session, texts, NullLog.Instance, SynchronousTaskScheduler.Instance);
         GameSaveStore saveStore = new(sb.GetPath("saves"), 10);
@@ -299,8 +299,8 @@ public sealed class GameViewModelTests
         sb.CreateDirectory("Data/Mods/renegades");
         ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"));
 
-        GameLoader gameLoader = new(new RandomProvider(0), GameDataCommon.Path, mod: null);
-        GameLoader modGameLoader = new(new RandomProvider(0), sb.GetPath("Data.galleandata"), new ModInfo(new ModId("renegades"), "Renegades", "1.2", "Ethan Petty", ImmutableSortedDictionary<Language, string>.Empty, [Language.Polish]));
+        GameLoader gameLoader = new(new RandomProvider(0), GameDataCommon.Path, modDataPaths: [], mod: null);
+        GameLoader modGameLoader = new(new RandomProvider(0), sb.GetPath("Data.galleandata"), modDataPaths: [], new ModInfo(new ModId("renegades"), "Renegades", "1.2", "Ethan Petty", ImmutableSortedDictionary<Language, string>.Empty, [Language.Polish]));
         (GameSession session, _) = modGameLoader.LoadScenario("S095SC0000", customScenario: null, worldState: null, Language.English);
         GameSaveMetadata metadata = new("Saved game", GameSaveType.Manual, "S095SC0000", "Antagonists", 1, new DateTimeOffset(2026, 1, 2, 3, 4, 5, TimeSpan.Zero), "0.1.0+2d40300", ModId: "renegades");
         GameSaveStore saveStore = new(sb.GetPath("saves"), 10);
@@ -331,7 +331,7 @@ public sealed class GameViewModelTests
     {
         using Sandbox sb = Sandbox.Create();
 
-        GameLoader gameLoader = new(new RandomProvider(0), GameDataCommon.Path, mod: null);
+        GameLoader gameLoader = new(new RandomProvider(0), GameDataCommon.Path, modDataPaths: [], mod: null);
         (GameSession session, _) = gameLoader.LoadScenario("S095SC0000", customScenario: null, worldState: null, Language.English);
         GameSaveMetadata metadata = new("Saved game", GameSaveType.Manual, "S095SC0000", "Antagonists", 1, new DateTimeOffset(2026, 1, 2, 3, 4, 5, TimeSpan.Zero), "0.1.0+2d40300", ModId: "renegades");
         GameSaveStore saveStore = new(sb.GetPath("saves"), 10);
@@ -459,7 +459,7 @@ public sealed class GameViewModelTests
     {
         using Sandbox sb = Sandbox.Create();
 
-        GameLoader gameLoader = new(new RandomProvider(0), GameDataCommon.Path, mod: null);
+        GameLoader gameLoader = new(new RandomProvider(0), GameDataCommon.Path, modDataPaths: [], mod: null);
         (GameSession session, _) = gameLoader.LoadScenario("S137SC0000", customScenario: null, worldState: null, Language.English);
         WorldState savedState = session.World.State with
         {
@@ -497,7 +497,7 @@ public sealed class GameViewModelTests
     {
         using Sandbox sb = Sandbox.Create();
 
-        GameLoader gameLoader = new(new RandomProvider(0), GameDataCommon.Path, mod: null);
+        GameLoader gameLoader = new(new RandomProvider(0), GameDataCommon.Path, modDataPaths: [], mod: null);
         (GameSession session, _) = gameLoader.LoadScenario("S137SC0000", customScenario: null, worldState: null, Language.English);
         WorldState savedState = session.World.State with
         {
@@ -537,7 +537,7 @@ public sealed class GameViewModelTests
     {
         using Sandbox sb = Sandbox.Create();
 
-        GameLoader gameLoader = new(new RandomProvider(0), GameDataCommon.Path, mod: null);
+        GameLoader gameLoader = new(new RandomProvider(0), GameDataCommon.Path, modDataPaths: [], mod: null);
         (GameSession session, _) = gameLoader.LoadScenario("S137SC0000", customScenario: null, worldState: null, Language.English);
         ImmutableSortedDictionary<WorldStackId, WorldStack>.Builder stacks = session.World.State.Stacks.ToBuilder();
 
@@ -598,7 +598,7 @@ public sealed class GameViewModelTests
     {
         using Sandbox sb = Sandbox.Create();
 
-        GameLoader gameLoader = new(new RandomProvider(0), GameDataCommon.Path, mod: null);
+        GameLoader gameLoader = new(new RandomProvider(0), GameDataCommon.Path, modDataPaths: [], mod: null);
         ScenarioConfiguration configuration = new([new ScenarioPlayerConfiguration(WorldRace.Elf, LordCategory.Mage, new WorldObjectVariant(2), null, LeaderName: "")], WorldDifficulty.Hard, Leader: null);
         (GameSession session, _) = gameLoader.CreateScenario("S137SC0000", customScenario: null, configuration, Language.English);
         WorldState savedState = session.World.State with
@@ -635,7 +635,7 @@ public sealed class GameViewModelTests
     {
         using Sandbox sb = Sandbox.Create();
 
-        GameLoader gameLoader = new(new RandomProvider(0), GameDataCommon.Path, mod: null);
+        GameLoader gameLoader = new(new RandomProvider(0), GameDataCommon.Path, modDataPaths: [], mod: null);
         (GameSession session, _) = gameLoader.LoadScenario("S137SC0000", customScenario: null, worldState: null, Language.English);
         WorldState savedState = session.World.State with
         {
@@ -665,7 +665,7 @@ public sealed class GameViewModelTests
     {
         using Sandbox sb = Sandbox.Create();
 
-        GameLoader gameLoader = new(new RandomProvider(0), GameDataCommon.Path, mod: null);
+        GameLoader gameLoader = new(new RandomProvider(0), GameDataCommon.Path, modDataPaths: [], mod: null);
         (GameSession session, _) = gameLoader.LoadScenario("S137SC0000", customScenario: null, worldState: null, Language.English);
         WorldState initialState = session.World.State;
         WorldStack stack = initialState.Stacks[new WorldStackId("S137KC0000")];
@@ -710,7 +710,7 @@ public sealed class GameViewModelTests
     {
         using Sandbox sb = Sandbox.Create();
 
-        GameLoader gameLoader = new(new RandomProvider(0), GameDataCommon.Path, mod: null);
+        GameLoader gameLoader = new(new RandomProvider(0), GameDataCommon.Path, modDataPaths: [], mod: null);
         (GameSession session, _) = gameLoader.LoadScenario("S137SC0000", customScenario: null, worldState: null, Language.English);
         WorldState firstState = session.World.State with
         {
@@ -780,7 +780,7 @@ public sealed class GameViewModelTests
     {
         using Sandbox sb = Sandbox.Create();
 
-        GameLoader gameLoader = new(new RandomProvider(0), GameDataCommon.Path, mod: null);
+        GameLoader gameLoader = new(new RandomProvider(0), GameDataCommon.Path, modDataPaths: [], mod: null);
         (GameSession session, _) = gameLoader.LoadScenario("S137SC0000", customScenario: null, worldState: null, Language.English);
         WorldState state = session.World.State with
         {
@@ -831,7 +831,7 @@ public sealed class GameViewModelTests
     {
         using Sandbox sb = Sandbox.Create();
 
-        GameLoader gameLoader = new(new RandomProvider(0), GameDataCommon.Path, mod: null);
+        GameLoader gameLoader = new(new RandomProvider(0), GameDataCommon.Path, modDataPaths: [], mod: null);
         (GameSession session, _) = gameLoader.LoadScenario("S137SC0000", customScenario: null, worldState: null, Language.English);
         WorldState state = session.World.State with
         {
@@ -884,7 +884,7 @@ public sealed class GameViewModelTests
     {
         using Sandbox sb = Sandbox.Create();
 
-        GameLoader gameLoader = new(new RandomProvider(0), GameDataCommon.Path, mod: null);
+        GameLoader gameLoader = new(new RandomProvider(0), GameDataCommon.Path, modDataPaths: [], mod: null);
         (GameSession session, _) = gameLoader.LoadScenario("S137SC0000", customScenario: null, worldState: null, Language.English);
         WorldState olderState = session.World.State with
         {
@@ -929,7 +929,7 @@ public sealed class GameViewModelTests
     {
         using Sandbox sb = Sandbox.Create();
 
-        GameLoader gameLoader = new(new RandomProvider(0), GameDataCommon.Path, mod: null);
+        GameLoader gameLoader = new(new RandomProvider(0), GameDataCommon.Path, modDataPaths: [], mod: null);
         (GameSession session, _) = gameLoader.LoadScenario("S137SC0000", customScenario: null, worldState: null, Language.English);
         WorldState olderState = session.World.State with
         {
@@ -2379,7 +2379,7 @@ public sealed class GameViewModelTests
     {
         using Sandbox sb = Sandbox.Create();
 
-        GameLoader gameLoader = new(new RandomProvider(0), GameDataCommon.Path, mod: null);
+        GameLoader gameLoader = new(new RandomProvider(0), GameDataCommon.Path, modDataPaths: [], mod: null);
         (GameSession session, _) = gameLoader.LoadScenario("S137SC0000", customScenario: null, worldState: null, Language.English);
         WorldState state = session.World.State with
         {
@@ -2438,7 +2438,7 @@ public sealed class GameViewModelTests
     {
         using Sandbox sb = Sandbox.Create();
 
-        GameLoader gameLoader = new(new RandomProvider(0), GameDataCommon.Path, mod: null);
+        GameLoader gameLoader = new(new RandomProvider(0), GameDataCommon.Path, modDataPaths: [], mod: null);
         (GameSession session, _) = gameLoader.LoadScenario("S137SC0000", customScenario: null, worldState: null, Language.English);
         WorldState firstState = session.World.State with
         {
@@ -2491,7 +2491,7 @@ public sealed class GameViewModelTests
     {
         using Sandbox sb = Sandbox.Create();
 
-        GameLoader gameLoader = new(new RandomProvider(0), GameDataCommon.Path, mod: null);
+        GameLoader gameLoader = new(new RandomProvider(0), GameDataCommon.Path, modDataPaths: [], mod: null);
         (GameSession session, _) = gameLoader.LoadScenario("S137SC0000", customScenario: null, worldState: null, Language.English);
         TestAudioPlayer audioPlayer = new();
         GameSaveStore saveStore = new(sb.GetPath("saves"), 10);
@@ -2517,7 +2517,7 @@ public sealed class GameViewModelTests
     {
         using Sandbox sb = Sandbox.Create();
 
-        GameLoader gameLoader = new(new RandomProvider(0), GameDataCommon.Path, mod: null);
+        GameLoader gameLoader = new(new RandomProvider(0), GameDataCommon.Path, modDataPaths: [], mod: null);
         (GameSession session, _) = gameLoader.LoadScenario("S137SC0000", customScenario: null, worldState: null, Language.English);
         GameSaveStore saveStore = new(sb.GetPath("saves"), 10);
 
@@ -2604,7 +2604,7 @@ public sealed class GameViewModelTests
         CustomScenarioFile customScenario = CustomScenarioFile.Create(
             modId: null, CustomScenarioType.Scenario,
             File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory, "TestScenarios", "GreywaterCrossing.sg")));
-        GameLoader gameLoader = new(new RandomProvider(0), GameDataCommon.Path, mod: null);
+        GameLoader gameLoader = new(new RandomProvider(0), GameDataCommon.Path, modDataPaths: [], mod: null);
         (GameSession session, _) = gameLoader.LoadScenario("S900SC0000", customScenario, worldState: null, Language.English);
         WorldState savedState = session.World.State with
         {
@@ -2654,7 +2654,7 @@ public sealed class GameViewModelTests
         CustomScenarioFile customScenario = CustomScenarioFile.Create(
             modId: null, CustomScenarioType.Scenario,
             File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory, "TestScenarios", "GreywaterCrossing.sg")));
-        GameLoader gameLoader = new(new RandomProvider(0), GameDataCommon.Path, mod: null);
+        GameLoader gameLoader = new(new RandomProvider(0), GameDataCommon.Path, modDataPaths: [], mod: null);
         (GameSession session, _) = gameLoader.LoadScenario("S900SC0000", customScenario, worldState: null, Language.English);
         GameSaveMetadata metadata = new(
             "Saved game",
@@ -2695,7 +2695,7 @@ public sealed class GameViewModelTests
         CustomScenarioFile customScenario = CustomScenarioFile.Create(
             modId: null, CustomScenarioType.Scenario,
             File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory, "TestScenarios", "GreywaterCrossing.sg")));
-        GameLoader gameLoader = new(new RandomProvider(0), GameDataCommon.Path, mod: null);
+        GameLoader gameLoader = new(new RandomProvider(0), GameDataCommon.Path, modDataPaths: [], mod: null);
         (GameSession session, _) = gameLoader.LoadScenario("S900SC0000", customScenario, worldState: null, Language.English);
         GameSaveMetadata metadata = new(
             "Saved game",
@@ -2739,7 +2739,7 @@ public sealed class GameViewModelTests
         CustomScenarioFile customScenario = CustomScenarioFile.Create(
             modId: null, CustomScenarioType.Campaign,
             File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory, "TestScenarios", "GreywaterChronicle.csg")));
-        GameLoader gameLoader = new(new RandomProvider(0), GameDataCommon.Path, mod: null);
+        GameLoader gameLoader = new(new RandomProvider(0), GameDataCommon.Path, modDataPaths: [], mod: null);
         (GameSession session, _) = gameLoader.LoadScenario("S900SC0000", customScenario, worldState: null, Language.English);
         ImmutableSortedDictionary<WorldStackId, WorldStack>.Builder stacks = session.World.State.Stacks.ToBuilder();
 

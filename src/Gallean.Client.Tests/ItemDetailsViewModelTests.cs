@@ -81,7 +81,7 @@ public sealed class ItemDetailsViewModelTests
     [Test]
     public void OriginalItemTest()
     {
-        (_, IGameTextProvider texts, IGameDefinitionProvider definitions, _) = new GameLoader(new RandomProvider(0), GameDataCommon.Path, mod: null).LoadCampaigns(Language.English);
+        (_, IGameTextProvider texts, IGameDefinitionProvider definitions, _) = new GameLoader(new RandomProvider(0), GameDataCommon.Path, modDataPaths: [], mod: null).LoadCampaigns(Language.English);
 
         ItemDetailsViewModel details = ItemDetailsViewModel.Create(new ItemDefinitionId("G000IG3017"), charges: null, WorldResourceSet.Empty, definitions, texts);
 

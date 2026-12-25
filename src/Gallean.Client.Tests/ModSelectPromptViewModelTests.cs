@@ -20,9 +20,9 @@ public sealed class ModSelectPromptViewModelTests
         sb.CreateDirectory("Data/Mods/renegades");
         ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"));
 
-        GameLoader gameLoader = new(new RandomProvider(0), GameDataCommon.Path, mod: null);
-        GameLoader allianceGameLoader = new(new RandomProvider(0), sb.GetPath("Data.galleandata"), new ModInfo(new ModId("alliance"), "Alliance", "0.9", "Emanuel Wall", ImmutableSortedDictionary<Language, string>.Empty, [Language.English, Language.Polish]));
-        GameLoader renegadesGameLoader = new(new RandomProvider(0), sb.GetPath("Data.galleandata"), new ModInfo(new ModId("renegades"), "Renegades", "1.2", "Ethan Petty", ImmutableSortedDictionary<Language, string>.Empty, [Language.Polish]));
+        GameLoader gameLoader = new(new RandomProvider(0), GameDataCommon.Path, modDataPaths: [], mod: null);
+        GameLoader allianceGameLoader = new(new RandomProvider(0), sb.GetPath("Data.galleandata"), modDataPaths: [], new ModInfo(new ModId("alliance"), "Alliance", "0.9", "Emanuel Wall", ImmutableSortedDictionary<Language, string>.Empty, [Language.English, Language.Polish]));
+        GameLoader renegadesGameLoader = new(new RandomProvider(0), sb.GetPath("Data.galleandata"), modDataPaths: [], new ModInfo(new ModId("renegades"), "Renegades", "1.2", "Ethan Petty", ImmutableSortedDictionary<Language, string>.Empty, [Language.Polish]));
         using GameViewModel gameViewModel = new TestGameViewModelBuilder()
             .WithGameLoaders([gameLoader, allianceGameLoader, renegadesGameLoader])
             .WithCustomScenarioStore(new CustomScenarioStore(sb.GetPath("scenarios")))
@@ -81,8 +81,8 @@ public sealed class ModSelectPromptViewModelTests
         sb.CreateDirectory("Data/Mods/renegades");
         ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"));
 
-        GameLoader gameLoader = new(new RandomProvider(0), GameDataCommon.Path, mod: null);
-        GameLoader modGameLoader = new(new RandomProvider(0), sb.GetPath("Data.galleandata"), new ModInfo(new ModId("renegades"), "Renegades", "1.2", "Ethan Petty", ImmutableSortedDictionary<Language, string>.Empty, [Language.Polish]));
+        GameLoader gameLoader = new(new RandomProvider(0), GameDataCommon.Path, modDataPaths: [], mod: null);
+        GameLoader modGameLoader = new(new RandomProvider(0), sb.GetPath("Data.galleandata"), modDataPaths: [], new ModInfo(new ModId("renegades"), "Renegades", "1.2", "Ethan Petty", ImmutableSortedDictionary<Language, string>.Empty, [Language.Polish]));
         using GameViewModel gameViewModel = new TestGameViewModelBuilder()
             .WithGameLoaders([gameLoader, modGameLoader])
             .WithCustomScenarioStore(new CustomScenarioStore(sb.GetPath("scenarios")))
@@ -110,8 +110,8 @@ public sealed class ModSelectPromptViewModelTests
         sb.CreateDirectory("Data/Mods/renegades");
         ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"));
 
-        GameLoader gameLoader = new(new RandomProvider(0), GameDataCommon.Path, mod: null);
-        GameLoader modGameLoader = new(new RandomProvider(0), sb.GetPath("Data.galleandata"), new ModInfo(new ModId("renegades"), "Renegades", "1.2", "Ethan Petty", ImmutableSortedDictionary<Language, string>.Empty, [Language.Polish]));
+        GameLoader gameLoader = new(new RandomProvider(0), GameDataCommon.Path, modDataPaths: [], mod: null);
+        GameLoader modGameLoader = new(new RandomProvider(0), sb.GetPath("Data.galleandata"), modDataPaths: [], new ModInfo(new ModId("renegades"), "Renegades", "1.2", "Ethan Petty", ImmutableSortedDictionary<Language, string>.Empty, [Language.Polish]));
         using GameViewModel gameViewModel = new TestGameViewModelBuilder()
             .WithGameLoaders([gameLoader, modGameLoader])
             .WithCustomScenarioStore(new CustomScenarioStore(sb.GetPath("scenarios")))

@@ -9,20 +9,25 @@ public static class LanguageDatabaseLoader
 
     private static readonly DbJsonSerializerContext Context = CreateContext();
 
-    public static LanguageDatabase LoadIndex(string archivePath, Db.ModId? modId, string languageCode)
+    public static LanguageDatabase LoadIndex(
+        string archivePath,
+        IReadOnlyList<string> modArchivePaths,
+        Db.ModId? modId,
+        string languageCode)
     {
-        using DbArchive archive = DbArchive.Open(archivePath);
+        using DbArchive archive = DbArchive.Open(archivePath, modArchivePaths);
 
         return LoadIndex(archive.GetDataDirectories(modId), languageCode);
     }
 
     public static LanguageDatabase Load(
         string archivePath,
+        IReadOnlyList<string> modArchivePaths,
         Db.ModId? modId,
         string languageCode,
         Db.ScenarioId scenarioId)
     {
-        using DbArchive archive = DbArchive.Open(archivePath);
+        using DbArchive archive = DbArchive.Open(archivePath, modArchivePaths);
 
         IReadOnlyList<DbArchive.Directory> dataDirectories = archive.GetDataDirectories(modId);
         DbArchive.Directory scenarioDataDirectory = GetScenarioDataDirectory(dataDirectories, scenarioId);
@@ -36,10 +41,11 @@ public static class LanguageDatabaseLoader
 
     public static IReadOnlyList<IReadOnlyList<Db.TextLeader>> LoadTextLeaders(
         string archivePath,
+        IReadOnlyList<string> modArchivePaths,
         Db.ModId? modId,
         IReadOnlyList<string> languageCodes)
     {
-        using DbArchive archive = DbArchive.Open(archivePath);
+        using DbArchive archive = DbArchive.Open(archivePath, modArchivePaths);
 
         IReadOnlyList<DbArchive.Directory> dataDirectories = archive.GetDataDirectories(modId);
         List<IReadOnlyList<Db.TextLeader>> result = [];

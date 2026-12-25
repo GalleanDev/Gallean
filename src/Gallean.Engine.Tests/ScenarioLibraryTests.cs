@@ -13,7 +13,7 @@ public sealed class ScenarioLibraryTests
     [SetUp]
     public void SetUp()
     {
-        library = new ScenarioLibrary(new RandomProvider(0), GameDataCommon.Path, modId: null);
+        library = new ScenarioLibrary(new RandomProvider(0), GameDataCommon.Path, modDataPaths: [], modId: null);
     }
 
     private static IReadOnlyList<string> FormatCampaign(ScenarioCampaign campaign, IGameTextProvider texts)
@@ -235,7 +235,7 @@ public sealed class ScenarioLibraryTests
         sb.WriteTextFile("Data/Mods/renegades/Mod.json", """{"Name":"Renegades","Version":"1.2","Languages":["pl"]}""");
         ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"));
 
-        IReadOnlyList<ModInfo> mods = ScenarioLibrary.LoadMods(sb.GetPath("Data.galleandata"));
+        IReadOnlyList<ModInfo> mods = ScenarioLibrary.LoadMods(sb.GetPath("Data.galleandata"), modDataPaths: []);
 
         Assert.That(mods, Is.EqualTo([
             new ModInfo(new ModId("alliance"), "Alliance", "0.9", "Emanuel Wall", new Dictionary<Language, string> { [Language.English] = "A new saga.", [Language.Polish] = "Nowa saga." }.ToImmutableSortedDictionary(), [Language.English, Language.Polish]),
@@ -246,7 +246,7 @@ public sealed class ScenarioLibraryTests
     [Test]
     public void LoadModsEmptyTest()
     {
-        IReadOnlyList<ModInfo> mods = ScenarioLibrary.LoadMods(GameDataCommon.Path);
+        IReadOnlyList<ModInfo> mods = ScenarioLibrary.LoadMods(GameDataCommon.Path, modDataPaths: []);
 
         Assert.That(mods, Is.Empty);
     }

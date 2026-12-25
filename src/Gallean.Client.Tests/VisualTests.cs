@@ -99,7 +99,7 @@ public sealed class VisualTests
 
     private GameModel LoadScenario(WorldState? worldState)
     {
-        GameLoader loader = new(new RandomProvider(0), GameDataCommon.Path, mod: null);
+        GameLoader loader = new(new RandomProvider(0), GameDataCommon.Path, modDataPaths: [], mod: null);
         (GameSession session, IGameTextProvider texts) = loader.LoadScenario("S107SC0000", customScenario: null, worldState, Language.English);
 
         return cleanupList.Add(new GameModel(session, texts, NullLog.Instance, SynchronousTaskScheduler.Instance));
@@ -752,7 +752,7 @@ public sealed class VisualTests
     {
         using Sandbox sb = Sandbox.Create();
 
-        (IReadOnlyList<GameCampaign> campaigns, IGameTextProvider texts, IGameDefinitionProvider definitions, IUnitStatsProvider stats) = new GameLoader(new RandomProvider(0), GameDataCommon.Path, mod: null).LoadCampaigns(Language.English);
+        (IReadOnlyList<GameCampaign> campaigns, IGameTextProvider texts, IGameDefinitionProvider definitions, IUnitStatsProvider stats) = new GameLoader(new RandomProvider(0), GameDataCommon.Path, modDataPaths: [], mod: null).LoadCampaigns(Language.English);
 
         (GameViewModel gameViewModel, GameView window) = Initialize(sb, BaseWidth, BaseHeight);
 
@@ -766,7 +766,7 @@ public sealed class VisualTests
     {
         using Sandbox sb = Sandbox.Create();
 
-        (IReadOnlyList<GameCampaign> campaigns, IGameTextProvider texts, IGameDefinitionProvider definitions, IUnitStatsProvider stats) = new GameLoader(new RandomProvider(0), GameDataCommon.Path, mod: null).LoadCampaigns(Language.English);
+        (IReadOnlyList<GameCampaign> campaigns, IGameTextProvider texts, IGameDefinitionProvider definitions, IUnitStatsProvider stats) = new GameLoader(new RandomProvider(0), GameDataCommon.Path, modDataPaths: [], mod: null).LoadCampaigns(Language.English);
 
         (GameViewModel gameViewModel, GameView window) = Initialize(sb, 1600, 900);
 
@@ -780,7 +780,7 @@ public sealed class VisualTests
     {
         using Sandbox sb = Sandbox.Create();
 
-        (IReadOnlyList<GameCampaign> campaigns, IGameTextProvider texts, IGameDefinitionProvider definitions, IUnitStatsProvider stats) = new GameLoader(new RandomProvider(0), GameDataCommon.Path, mod: null).LoadCampaigns(Language.English);
+        (IReadOnlyList<GameCampaign> campaigns, IGameTextProvider texts, IGameDefinitionProvider definitions, IUnitStatsProvider stats) = new GameLoader(new RandomProvider(0), GameDataCommon.Path, modDataPaths: [], mod: null).LoadCampaigns(Language.English);
 
         (GameViewModel gameViewModel, GameView window) = Initialize(sb, 1720, 720);
 
@@ -794,7 +794,7 @@ public sealed class VisualTests
     {
         using Sandbox sb = Sandbox.Create();
 
-        (IReadOnlyList<GameCampaign> campaigns, IGameTextProvider texts, IGameDefinitionProvider definitions, IUnitStatsProvider stats) = new GameLoader(new RandomProvider(0), GameDataCommon.Path, mod: null).LoadCampaigns(Language.English);
+        (IReadOnlyList<GameCampaign> campaigns, IGameTextProvider texts, IGameDefinitionProvider definitions, IUnitStatsProvider stats) = new GameLoader(new RandomProvider(0), GameDataCommon.Path, modDataPaths: [], mod: null).LoadCampaigns(Language.English);
 
         (GameViewModel gameViewModel, GameView window) = Initialize(sb, 1920, 1080);
 
@@ -808,7 +808,7 @@ public sealed class VisualTests
     {
         using Sandbox sb = Sandbox.Create();
 
-        (IReadOnlyList<GameCampaign> campaigns, IGameTextProvider texts, IGameDefinitionProvider definitions, IUnitStatsProvider stats) = new GameLoader(new RandomProvider(0), GameDataCommon.Path, mod: null).LoadCampaigns(Language.English);
+        (IReadOnlyList<GameCampaign> campaigns, IGameTextProvider texts, IGameDefinitionProvider definitions, IUnitStatsProvider stats) = new GameLoader(new RandomProvider(0), GameDataCommon.Path, modDataPaths: [], mod: null).LoadCampaigns(Language.English);
 
         (GameViewModel gameViewModel, GameView window) = Initialize(sb, BaseWidth, BaseHeight);
 
@@ -824,7 +824,7 @@ public sealed class VisualTests
     {
         using Sandbox sb = Sandbox.Create();
 
-        (IReadOnlyList<GameCampaign> campaigns, IGameTextProvider texts, IGameDefinitionProvider definitions, IUnitStatsProvider stats) = new GameLoader(new RandomProvider(0), GameDataCommon.Path, mod: null).LoadCampaigns(Language.English);
+        (IReadOnlyList<GameCampaign> campaigns, IGameTextProvider texts, IGameDefinitionProvider definitions, IUnitStatsProvider stats) = new GameLoader(new RandomProvider(0), GameDataCommon.Path, modDataPaths: [], mod: null).LoadCampaigns(Language.English);
 
         (GameViewModel gameViewModel, GameView window) = Initialize(sb, BaseWidth, BaseHeight);
 
@@ -845,9 +845,9 @@ public sealed class VisualTests
         sb.CreateDirectory("Data/Mods/renegades");
         ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"));
 
-        GameLoader gameLoader = new(new RandomProvider(0), GameDataCommon.Path, mod: null);
-        GameLoader allianceGameLoader = new(new RandomProvider(0), sb.GetPath("Data.galleandata"), new ModInfo(new ModId("alliance"), "Alliance", "0.9", "Emanuel Wall", ImmutableSortedDictionary<Language, string>.Empty, [Language.English, Language.Polish]));
-        GameLoader renegadesGameLoader = new(new RandomProvider(0), sb.GetPath("Data.galleandata"), new ModInfo(new ModId("renegades"), "Renegades", "1.2", "Ethan Petty", ImmutableSortedDictionary<Language, string>.Empty, [Language.Polish]));
+        GameLoader gameLoader = new(new RandomProvider(0), GameDataCommon.Path, modDataPaths: [], mod: null);
+        GameLoader allianceGameLoader = new(new RandomProvider(0), sb.GetPath("Data.galleandata"), modDataPaths: [], new ModInfo(new ModId("alliance"), "Alliance", "0.9", "Emanuel Wall", ImmutableSortedDictionary<Language, string>.Empty, [Language.English, Language.Polish]));
+        GameLoader renegadesGameLoader = new(new RandomProvider(0), sb.GetPath("Data.galleandata"), modDataPaths: [], new ModInfo(new ModId("renegades"), "Renegades", "1.2", "Ethan Petty", ImmutableSortedDictionary<Language, string>.Empty, [Language.Polish]));
         NullAudioPlayer audioPlayer = new();
         GameViewModel gameViewModel = new TestGameViewModelBuilder()
             .WithAssets(assets)
@@ -904,9 +904,9 @@ public sealed class VisualTests
 
         ModInfo alliance = new(new ModId("alliance"), "Alliance", "0.9", "Emanuel Wall", ImmutableSortedDictionary<Language, string>.Empty, [Language.English, Language.Polish]);
         ModInfo renegades = new(new ModId("renegades"), "Renegades", "1.2", "Ethan Petty", ImmutableSortedDictionary<Language, string>.Empty, [Language.Polish]);
-        (IReadOnlyList<GameCampaign> campaigns, IGameTextProvider texts, IGameDefinitionProvider definitions, IUnitStatsProvider stats) = new GameLoader(new RandomProvider(0), GameDataCommon.Path, mod: null).LoadCampaigns(Language.English);
-        (IReadOnlyList<GameCampaign> allianceCampaigns, IGameTextProvider allianceTexts, IGameDefinitionProvider allianceDefinitions, IUnitStatsProvider allianceStats) = new GameLoader(new RandomProvider(0), sb.GetPath("Data.galleandata"), alliance).LoadCampaigns(Language.English);
-        (IReadOnlyList<GameCampaign> renegadesCampaigns, IGameTextProvider renegadesTexts, IGameDefinitionProvider renegadesDefinitions, IUnitStatsProvider renegadesStats) = new GameLoader(new RandomProvider(0), sb.GetPath("Data.galleandata"), renegades).LoadCampaigns(Language.English);
+        (IReadOnlyList<GameCampaign> campaigns, IGameTextProvider texts, IGameDefinitionProvider definitions, IUnitStatsProvider stats) = new GameLoader(new RandomProvider(0), GameDataCommon.Path, modDataPaths: [], mod: null).LoadCampaigns(Language.English);
+        (IReadOnlyList<GameCampaign> allianceCampaigns, IGameTextProvider allianceTexts, IGameDefinitionProvider allianceDefinitions, IUnitStatsProvider allianceStats) = new GameLoader(new RandomProvider(0), sb.GetPath("Data.galleandata"), modDataPaths: [], alliance).LoadCampaigns(Language.English);
+        (IReadOnlyList<GameCampaign> renegadesCampaigns, IGameTextProvider renegadesTexts, IGameDefinitionProvider renegadesDefinitions, IUnitStatsProvider renegadesStats) = new GameLoader(new RandomProvider(0), sb.GetPath("Data.galleandata"), modDataPaths: [], renegades).LoadCampaigns(Language.English);
 
         (GameViewModel gameViewModel, GameView window) = Initialize(sb, BaseWidth, BaseHeight);
 
@@ -927,7 +927,7 @@ public sealed class VisualTests
     {
         using Sandbox sb = Sandbox.Create();
 
-        (IReadOnlyList<GameCampaign> campaigns, IGameTextProvider texts, IGameDefinitionProvider definitions, IUnitStatsProvider stats) = new GameLoader(new RandomProvider(0), GameDataCommon.Path, mod: null).LoadCampaigns(Language.Russian);
+        (IReadOnlyList<GameCampaign> campaigns, IGameTextProvider texts, IGameDefinitionProvider definitions, IUnitStatsProvider stats) = new GameLoader(new RandomProvider(0), GameDataCommon.Path, modDataPaths: [], mod: null).LoadCampaigns(Language.Russian);
 
         (GameViewModel gameViewModel, GameView window) = Initialize(sb, BaseWidth, BaseHeight);
 
@@ -944,7 +944,7 @@ public sealed class VisualTests
     {
         using Sandbox sb = Sandbox.Create();
 
-        (IReadOnlyList<GameCampaign> campaigns, IGameTextProvider texts, IGameDefinitionProvider definitions, IUnitStatsProvider stats) = new GameLoader(new RandomProvider(0), GameDataCommon.Path, mod: null).LoadCampaigns(Language.English);
+        (IReadOnlyList<GameCampaign> campaigns, IGameTextProvider texts, IGameDefinitionProvider definitions, IUnitStatsProvider stats) = new GameLoader(new RandomProvider(0), GameDataCommon.Path, modDataPaths: [], mod: null).LoadCampaigns(Language.English);
 
         (GameViewModel gameViewModel, GameView window) = Initialize(sb, BaseWidth, BaseHeight);
 
@@ -958,7 +958,7 @@ public sealed class VisualTests
     {
         using Sandbox sb = Sandbox.Create();
 
-        (IReadOnlyList<GameCampaign> campaigns, IGameTextProvider texts, IGameDefinitionProvider definitions, IUnitStatsProvider stats) = new GameLoader(new RandomProvider(0), GameDataCommon.Path, mod: null).LoadCampaigns(Language.English);
+        (IReadOnlyList<GameCampaign> campaigns, IGameTextProvider texts, IGameDefinitionProvider definitions, IUnitStatsProvider stats) = new GameLoader(new RandomProvider(0), GameDataCommon.Path, modDataPaths: [], mod: null).LoadCampaigns(Language.English);
         GameScenario scenario = campaigns[0].Scenarios[1];
 
         (GameViewModel gameViewModel, GameView window) = Initialize(sb, BaseWidth, BaseHeight);
@@ -973,7 +973,7 @@ public sealed class VisualTests
     {
         using Sandbox sb = Sandbox.Create();
 
-        (IReadOnlyList<GameCampaign> campaigns, IGameTextProvider texts, IGameDefinitionProvider definitions, IUnitStatsProvider stats) = new GameLoader(new RandomProvider(0), GameDataCommon.Path, mod: null).LoadCampaigns(Language.English);
+        (IReadOnlyList<GameCampaign> campaigns, IGameTextProvider texts, IGameDefinitionProvider definitions, IUnitStatsProvider stats) = new GameLoader(new RandomProvider(0), GameDataCommon.Path, modDataPaths: [], mod: null).LoadCampaigns(Language.English);
         GameCampaign campaign = campaigns[2];
 
         (GameViewModel gameViewModel, GameView window) = Initialize(sb, BaseWidth, BaseHeight);
@@ -988,7 +988,7 @@ public sealed class VisualTests
     {
         using Sandbox sb = Sandbox.Create();
 
-        (IReadOnlyList<GameCampaign> campaigns, IGameTextProvider texts, IGameDefinitionProvider definitions, IUnitStatsProvider stats) = new GameLoader(new RandomProvider(0), GameDataCommon.Path, mod: null).LoadCampaigns(Language.English);
+        (IReadOnlyList<GameCampaign> campaigns, IGameTextProvider texts, IGameDefinitionProvider definitions, IUnitStatsProvider stats) = new GameLoader(new RandomProvider(0), GameDataCommon.Path, modDataPaths: [], mod: null).LoadCampaigns(Language.English);
         GameCampaign campaign = campaigns[2];
 
         (GameViewModel gameViewModel, GameView window) = Initialize(sb, BaseWidth, BaseHeight);
@@ -1010,7 +1010,7 @@ public sealed class VisualTests
     {
         using Sandbox sb = Sandbox.Create();
 
-        (IReadOnlyList<GameCampaign> campaigns, IGameTextProvider texts, IGameDefinitionProvider definitions, IUnitStatsProvider stats) = new GameLoader(new RandomProvider(0), GameDataCommon.Path, mod: null).LoadCampaigns(Language.English);
+        (IReadOnlyList<GameCampaign> campaigns, IGameTextProvider texts, IGameDefinitionProvider definitions, IUnitStatsProvider stats) = new GameLoader(new RandomProvider(0), GameDataCommon.Path, modDataPaths: [], mod: null).LoadCampaigns(Language.English);
         GameScenario scenario = campaigns[0].Scenarios[2];
         ScenarioRace race = scenario.PlayableRaces[0];
         UnitDefinitionId leaderId = definitions.GetRace(race.Race).Leaders[0];
@@ -1036,7 +1036,7 @@ public sealed class VisualTests
     {
         using Sandbox sb = Sandbox.Create();
 
-        (IReadOnlyList<GameCampaign> campaigns, IGameTextProvider texts, IGameDefinitionProvider definitions, IUnitStatsProvider stats) = new GameLoader(new RandomProvider(0), GameDataCommon.Path, mod: null).LoadCampaigns(Language.English);
+        (IReadOnlyList<GameCampaign> campaigns, IGameTextProvider texts, IGameDefinitionProvider definitions, IUnitStatsProvider stats) = new GameLoader(new RandomProvider(0), GameDataCommon.Path, modDataPaths: [], mod: null).LoadCampaigns(Language.English);
         GameScenario scenario = campaigns[0].Scenarios[2];
         ScenarioRace race = scenario.PlayableRaces[0];
         UnitDefinitionId leaderId = definitions.GetRace(race.Race).Leaders[0];
@@ -1074,7 +1074,7 @@ public sealed class VisualTests
     {
         using Sandbox sb = Sandbox.Create();
 
-        (IReadOnlyList<GameCampaign> campaigns, IGameTextProvider texts, IGameDefinitionProvider definitions, IUnitStatsProvider stats) = new GameLoader(new RandomProvider(0), GameDataCommon.Path, mod: null).LoadCampaigns(Language.English);
+        (IReadOnlyList<GameCampaign> campaigns, IGameTextProvider texts, IGameDefinitionProvider definitions, IUnitStatsProvider stats) = new GameLoader(new RandomProvider(0), GameDataCommon.Path, modDataPaths: [], mod: null).LoadCampaigns(Language.English);
         GameScenario scenario = campaigns[0].Scenarios[2];
         ScenarioRace race = scenario.PlayableRaces[0];
 
@@ -1480,7 +1480,7 @@ public sealed class VisualTests
     {
         using Sandbox sb = Sandbox.Create();
 
-        (GameSession session, IGameTextProvider texts) = new GameLoader(new RandomProvider(0), GameDataCommon.Path, mod: null).LoadScenario(GameLoader.TutorialScenarioId, customScenario: null, null, Language.English);
+        (GameSession session, IGameTextProvider texts) = new GameLoader(new RandomProvider(0), GameDataCommon.Path, modDataPaths: [], mod: null).LoadScenario(GameLoader.TutorialScenarioId, customScenario: null, null, Language.English);
         GameModel gameModel = new(session, texts, NullLog.Instance, SynchronousTaskScheduler.Instance);
 
         (GameViewModel gameViewModel, GameView window) = Initialize(sb, BaseWidth, BaseHeight);
@@ -6114,7 +6114,7 @@ public sealed class VisualTests
     [AvaloniaTest]
     public async Task DetailsStatReductionRussianTest()
     {
-        GameLoader loader = new(new RandomProvider(0), GameDataCommon.Path, mod: null);
+        GameLoader loader = new(new RandomProvider(0), GameDataCommon.Path, modDataPaths: [], mod: null);
         (GameSession session, IGameTextProvider texts) = loader.LoadScenario("S107SC0000", customScenario: null, worldState: null, Language.Russian);
         GameModel gameModel = cleanupList.Add(new GameModel(session, texts, NullLog.Instance, SynchronousTaskScheduler.Instance));
 

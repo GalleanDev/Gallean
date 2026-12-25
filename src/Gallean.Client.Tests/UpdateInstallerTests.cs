@@ -15,6 +15,9 @@ public sealed class UpdateInstallerTests
         sb.WriteTextFile("game/Common/GAI.json", "ai 1");
         sb.WriteTextFile("game/Common/Gone.json", "gone 1");
         sb.WriteTextFile("game/base.galleanpack", "pack");
+        sb.WriteTextFile("game/Renegades.galleandata", "mod");
+        sb.CreateDirectory("game/Mods");
+        sb.WriteTextFile("game/Mods/Alliance.galleandata", "mod");
 
         sb.CreateDirectory("package/Gallean-2-test/Common");
         sb.WriteTextFile("package/Gallean-2-test/Gallean", "client 2");
@@ -33,6 +36,9 @@ public sealed class UpdateInstallerTests
             "game/Common/",
             "game/Common/GAI.json",
             "game/base.galleanpack",
+            "game/Renegades.galleandata",
+            "game/Mods/",
+            "game/Mods/Alliance.galleandata",
             "package/",
             "package/Gallean-2-test/",
             "package/Gallean-2-test/Gallean",

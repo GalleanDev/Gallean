@@ -13,6 +13,7 @@ public static class AppDirectories
     public static string Leaders { get; } = Path.Combine(Root, "Leaders");
     public static string Libraries { get; } = Path.Combine(Root, "Libraries");
     public static string Logs { get; } = Path.Combine(Root, "Logs");
+    public static string Mods { get; } = Path.Combine(Root, "Mods");
     public static string OriginalAssets { get; } = Path.Combine(Root, "OriginalAssets");
     public static string Saves { get; } = Path.Combine(Root, "Saves");
     public static string Scenarios { get; } = Path.Combine(Root, "Scenarios");

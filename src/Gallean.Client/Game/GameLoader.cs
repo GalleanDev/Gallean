@@ -1,16 +1,111 @@
 using Gallean.Common;
 using Gallean.Configuration;
 using Gallean.Engine;
+using Gallean.Entities.GameData;
 
 namespace Gallean.Client;
 
-internal sealed class GameLoader(IRandomProvider random, string gameDataPath, ModInfo? mod)
+internal sealed class GameLoader(
+    IRandomProvider random,
+    string gameDataPath,
+    IReadOnlyList<string> modDataPaths,
+    ModInfo? mod)
 {
     public const string TutorialScenarioId = "S253SC0000";
 
-    private readonly ScenarioLibrary library = new(random, gameDataPath, mod?.Id);
+    private readonly ScenarioLibrary library = new(random, gameDataPath, modDataPaths, mod?.Id);
 
     public ModInfo? Mod => mod;
+
+    public static IReadOnlyList<GameLoader> LoadDefault(IRandomProvider random, ILog log)
+    {
+        return Load(
+            random,
+            GameDataCommon.Path,
+            [Path.Combine(AppContext.BaseDirectory, "Mods"), AppContext.BaseDirectory, AppDirectories.Mods],
+            log);
+    }
+
+    public static IReadOnlyList<GameLoader> Load(
+        IRandomProvider random,
+        string gameDataPath,
+        IReadOnlyList<string> modDirectories,
+        ILog log)
+    {
+        List<string> modDataPaths = [];
+
+        for (int index = 0; index < modDirectories.Count && modDataPaths.Count == 0; index++)
+        {
+            modDataPaths = SelectModDataPaths(modDirectories[index], gameDataPath, log);
+        }
+
+        List<GameLoader> gameLoaders = [new(random, gameDataPath, modDataPaths: [], mod: null)];
+
+        foreach (ModInfo mod in ScenarioLibrary.LoadMods(gameDataPath, modDataPaths))
+        {
+            gameLoaders.Add(new GameLoader(random, gameDataPath, modDataPaths, mod));
+        }
+
+        return gameLoaders;
+    }
+
+    private static List<string> SelectModDataPaths(string directory, string gameDataPath, ILog log)
+    {
+        List<string> paths = [];
+
+        foreach (string path in EnumerateModDataPaths(directory))
+        {
+            if (path != gameDataPath && IsValidModData(path, log))
+            {
+                paths.Add(path);
+            }
+        }
+
+        return paths;
+    }
+
+    private static List<string> EnumerateModDataPaths(string directory)
+    {
+        List<string> paths = [];
+
+        if (Directory.Exists(directory))
+        {
+            paths.AddRange(Directory.EnumerateFiles(directory, "*.galleandata"));
+            paths.Sort(CompareModDataPaths);
+        }
+
+        return paths;
+    }
+
+    private static int CompareModDataPaths(string left, string right)
+    {
+        return string.CompareOrdinal(Path.GetFileNameWithoutExtension(left), Path.GetFileNameWithoutExtension(right));
+    }
+
+    private static bool IsValidModData(string path, ILog log)
+    {
+        try
+        {
+            IReadOnlyList<ModInfo> mods = ScenarioLibrary.LoadMods(path, modDataPaths: []);
+
+            if (mods.Count > 0)
+            {
+                return true;
+            }
+            else
+            {
+                log.Write($"Skipped the mod file '{path}'. It has no mods.");
+
+                return false;
+            }
+        }
+        catch (Exception ex)
+        {
+            log.Error($"Skipped the mod file '{path}'.", ex);
+
+            return false;
+        }
+    }
 
     public (IReadOnlyList<GameCampaign> Campaigns, IGameTextProvider Texts, IGameDefinitionProvider Definitions, IUnitStatsProvider Stats) LoadCampaigns(Language language)
     {

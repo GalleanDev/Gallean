@@ -158,7 +158,7 @@ public sealed class UnitDetailsViewModelTests
     [Test]
     public void OriginalUnitTest()
     {
-        GameLoader loader = new(new RandomProvider(0), GameDataCommon.Path, mod: null);
+        GameLoader loader = new(new RandomProvider(0), GameDataCommon.Path, modDataPaths: [], mod: null);
         (_, IGameTextProvider texts, IGameDefinitionProvider definitions, IUnitStatsProvider stats) = loader.LoadCampaigns(Language.English);
         UnitDefinition definition = definitions.GetUnit(new UnitDefinitionId("G000UU0055"));
         WorldUnit unit = new(new WorldUnitId("unit"), definition.Id, definition.MaxHitpoints, 0, definition.Level, [], null, false);
@@ -197,7 +197,7 @@ public sealed class UnitDetailsViewModelTests
     [Test]
     public void PermanentModifierHintTest()
     {
-        GameLoader loader = new(new RandomProvider(0), GameDataCommon.Path, mod: null);
+        GameLoader loader = new(new RandomProvider(0), GameDataCommon.Path, modDataPaths: [], mod: null);
         (_, IGameTextProvider texts, IGameDefinitionProvider definitions, IUnitStatsProvider stats) = loader.LoadCampaigns(Language.English);
         UnitDefinition definition = definitions.GetUnit(new UnitDefinitionId("G000UU0019"));
         ImmutableArray<UnitModifier> modifiers =
@@ -225,7 +225,7 @@ public sealed class UnitDetailsViewModelTests
     [Test]
     public void ModifierMultiplierTest()
     {
-        GameLoader loader = new(new RandomProvider(0), GameDataCommon.Path, mod: null);
+        GameLoader loader = new(new RandomProvider(0), GameDataCommon.Path, modDataPaths: [], mod: null);
         (_, IGameTextProvider texts, IGameDefinitionProvider definitions, IUnitStatsProvider stats) = loader.LoadCampaigns(Language.English);
         UnitDefinition definition = definitions.GetUnit(new UnitDefinitionId("G000UU0001"));
         UnitModifier modifier = UnitModifier.FromWorld(new UnitModifierDefinitionId("g000um0012")) with { Multiplier = -2 };

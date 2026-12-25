@@ -4,22 +4,26 @@ using Gallean.Engine.Scenarios;
 
 namespace Gallean.Engine;
 
-public sealed class ScenarioLibrary(IRandomProvider random, string gameDataPath, ModId? modId)
+public sealed class ScenarioLibrary(
+    IRandomProvider random,
+    string gameDataPath,
+    IReadOnlyList<string> modDataPaths,
+    ModId? modId)
 {
-    private readonly Lazy<CampaignDatabase> campaignDatabase = new(() => CampaignDatabaseLoader.Load(gameDataPath, ConvertModId(modId)));
-    private readonly Lazy<GlobalDatabase> globalDatabase = new(() => GlobalDatabaseLoader.Load(gameDataPath, ConvertModId(modId)));
-    private readonly Lazy<GlobalDatabaseIndex> globalDatabaseIndex = new(() => GlobalDatabaseLoader.LoadIndex(gameDataPath, ConvertModId(modId)));
-    private readonly Lazy<GlobalVariables> globalVariables = new(() => LoadGlobalVariables(gameDataPath, modId));
-    private readonly Lazy<IReadOnlyList<IReadOnlyList<Db.TextLeader>>> languageLeaderNames = new(() => LoadLanguageLeaderNames(gameDataPath, modId));
-    private readonly Lazy<ScenarioDatabaseIndex> scenarioDatabaseIndex = new(() => ScenarioDatabaseLoader.LoadIndex(gameDataPath, ConvertModId(modId)));
+    private readonly Lazy<CampaignDatabase> campaignDatabase = new(() => CampaignDatabaseLoader.Load(gameDataPath, modDataPaths, ConvertModId(modId)));
+    private readonly Lazy<GlobalDatabase> globalDatabase = new(() => GlobalDatabaseLoader.Load(gameDataPath, modDataPaths, ConvertModId(modId)));
+    private readonly Lazy<GlobalDatabaseIndex> globalDatabaseIndex = new(() => GlobalDatabaseLoader.LoadIndex(gameDataPath, modDataPaths, ConvertModId(modId)));
+    private readonly Lazy<GlobalVariables> globalVariables = new(() => LoadGlobalVariables(gameDataPath, modDataPaths, modId));
+    private readonly Lazy<IReadOnlyList<IReadOnlyList<Db.TextLeader>>> languageLeaderNames = new(() => LoadLanguageLeaderNames(gameDataPath, modDataPaths, modId));
+    private readonly Lazy<ScenarioDatabaseIndex> scenarioDatabaseIndex = new(() => ScenarioDatabaseLoader.LoadIndex(gameDataPath, modDataPaths, ConvertModId(modId)));
 
-    public static IReadOnlyList<ModInfo> LoadMods(string gameDataPath)
+    public static IReadOnlyList<ModInfo> LoadMods(string gameDataPath, IReadOnlyList<string> modDataPaths)
     {
         List<ModInfo> mods = [];
 
-        foreach (Db.ModId modId in ModLoader.LoadModIds(gameDataPath))
+        foreach (Db.ModId modId in ModLoader.LoadModIds(gameDataPath, modDataPaths))
         {
-            Db.ModManifest manifest = ModLoader.LoadManifest(gameDataPath, modId);
+            Db.ModManifest manifest = ModLoader.LoadManifest(gameDataPath, modDataPaths, modId);
             List<Language> languages = [.. manifest.Languages.Select(Language.FromCode)];
             ImmutableSortedDictionary<Language, string> description = ImmutableSortedDictionary<Language, string>.Empty;
 
@@ -137,18 +141,21 @@ public sealed class ScenarioLibrary(IRandomProvider random, string gameDataPath,
         return CreateScenarioTextProvider(scenarioDatabase, scenarioId, language);
     }
 
-    private static GlobalVariables LoadGlobalVariables(string gameDataPath, ModId? modId)
+    private static GlobalVariables LoadGlobalVariables(string gameDataPath, IReadOnlyList<string> modDataPaths, ModId? modId)
     {
-        Db.Globals globals = GlobalsLoader.Load(gameDataPath, ConvertModId(modId));
+        Db.Globals globals = GlobalsLoader.Load(gameDataPath, modDataPaths, ConvertModId(modId));
 
         return GlobalVariablesLoader.Load(globals);
     }
 
-    private static IReadOnlyList<IReadOnlyList<Db.TextLeader>> LoadLanguageLeaderNames(string gameDataPath, ModId? modId)
+    private static IReadOnlyList<IReadOnlyList<Db.TextLeader>> LoadLanguageLeaderNames(
+        string gameDataPath,
+        IReadOnlyList<string> modDataPaths,
+        ModId? modId)
     {
         List<string> languageCodes = [.. Enum.GetValues<Language>().Select(language => language.Code)];
 
-        return LanguageDatabaseLoader.LoadTextLeaders(gameDataPath, ConvertModId(modId), languageCodes);
+        return LanguageDatabaseLoader.LoadTextLeaders(gameDataPath, modDataPaths, ConvertModId(modId), languageCodes);
     }
 
     private static Db.ModId? ConvertModId(ModId? modId)
@@ -185,7 +192,7 @@ public sealed class ScenarioLibrary(IRandomProvider random, string gameDataPath,
         }
         else
         {
-            ScenarioDatabase scenarioDatabase = ScenarioDatabaseLoader.Load(gameDataPath, ConvertModId(modId), scenarioId.Value);
+            ScenarioDatabase scenarioDatabase = ScenarioDatabaseLoader.Load(gameDataPath, modDataPaths, ConvertModId(modId), scenarioId.Value);
 
             return (scenarioDatabase, campaignDatabase.Value);
         }
@@ -193,14 +200,14 @@ public sealed class ScenarioLibrary(IRandomProvider random, string gameDataPath,
 
     private IGameTextProvider CreateCatalogTextProvider(IScenarioDatabaseIndex scenarioDatabase, Language language)
     {
-        LanguageDatabase languageDatabase = LanguageDatabaseLoader.LoadIndex(gameDataPath, ConvertModId(modId), language.Code);
+        LanguageDatabase languageDatabase = LanguageDatabaseLoader.LoadIndex(gameDataPath, modDataPaths, ConvertModId(modId), language.Code);
 
         return GameTextProvider.CreateCatalog(globalDatabaseIndex.Value, scenarioDatabase, languageDatabase);
     }
 
     private IGameTextProvider CreateScenarioTextProvider(ScenarioDatabase scenarioDatabase, ScenarioId scenarioId, Language language)
     {
-        LanguageDatabase languageDatabase = LanguageDatabaseLoader.Load(gameDataPath, ConvertModId(modId), language.Code, scenarioId.Value);
+        LanguageDatabase languageDatabase = LanguageDatabaseLoader.Load(gameDataPath, modDataPaths, ConvertModId(modId), language.Code, scenarioId.Value);
         IReadOnlyList<Db.TextScenario> leaderNameTexts = TranslateLeaderNames(scenarioDatabase, languageDatabase);
         LanguageDatabase scenarioLanguageDatabase = languageDatabase with { TextScenarios = [.. leaderNameTexts, .. languageDatabase.TextScenarios] };
 

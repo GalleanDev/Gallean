@@ -318,7 +318,7 @@ public sealed class DatabaseTests
         ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"));
 
         CampaignDatabase db = CampaignDatabaseLoader.Load(sb.GetPath("Data.galleandata"));
-        CampaignDatabase modDb = CampaignDatabaseLoader.Load(sb.GetPath("Data.galleandata"), new Db.ModId("renegades"));
+        CampaignDatabase modDb = CampaignDatabaseLoader.Load(sb.GetPath("Data.galleandata"), modArchivePaths: [], new Db.ModId("renegades"));
 
         Assert.That(db.Campaigns.Values, Is.EqualTo([
             new Db.Campaign(new Db.Id("C000CC0001"), Db.RaceType.Neutral, null, "X000TAE000", true, true),
@@ -382,8 +382,8 @@ public sealed class DatabaseTests
         ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"));
 
         ScenarioDatabase db = ScenarioDatabaseLoader.Load(sb.GetPath("Data.galleandata"));
-        ScenarioDatabase modDb = ScenarioDatabaseLoader.Load(sb.GetPath("Data.galleandata"), new Db.ModId("renegades"));
-        ScenarioDatabase modScenarioDb = ScenarioDatabaseLoader.Load(sb.GetPath("Data.galleandata"), new Db.ModId("renegades"), new Db.ScenarioId("S002SC0000"));
+        ScenarioDatabase modDb = ScenarioDatabaseLoader.Load(sb.GetPath("Data.galleandata"), modArchivePaths: [], new Db.ModId("renegades"));
+        ScenarioDatabase modScenarioDb = ScenarioDatabaseLoader.Load(sb.GetPath("Data.galleandata"), modArchivePaths: [], new Db.ModId("renegades"), new Db.ScenarioId("S002SC0000"));
 
         Assert.That(db.ScenarioVariables, Is.EqualTo([
             new Db.ScenarioVariable("S001SC0000", 0, "GATES", 1),
@@ -434,7 +434,7 @@ public sealed class DatabaseTests
         ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"));
 
         GlobalDatabaseIndex index = GlobalDatabaseLoader.LoadIndex(sb.GetPath("Data.galleandata"));
-        GlobalDatabaseIndex modIndex = GlobalDatabaseLoader.LoadIndex(sb.GetPath("Data.galleandata"), new Db.ModId("renegades"));
+        GlobalDatabaseIndex modIndex = GlobalDatabaseLoader.LoadIndex(sb.GetPath("Data.galleandata"), modArchivePaths: [], new Db.ModId("renegades"));
 
         Assert.That(index.TextInterfaces.Values, Is.EqualTo([
             new Db.TextInterface(new Db.Id("X005TA0145"), "Weapon", true, null),
@@ -452,7 +452,7 @@ public sealed class DatabaseTests
         string path = Path.Combine(GameDataCommon.Path, "Mods", "renegades");
 
         Assert.That(
-            () => GlobalDatabaseLoader.Load(GameDataCommon.Path, new Db.ModId("renegades")),
+            () => GlobalDatabaseLoader.Load(GameDataCommon.Path, modArchivePaths: [], new Db.ModId("renegades")),
             Throws.TypeOf<DirectoryNotFoundException>()
                 .With.Message.EqualTo($"The data directory '{path}' was not found."));
     }
@@ -527,7 +527,7 @@ public sealed class DatabaseTests
         ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"));
 
         GlobalDatabase db = GlobalDatabaseLoader.Load(sb.GetPath("Data.galleandata"));
-        GlobalDatabase modDb = GlobalDatabaseLoader.Load(sb.GetPath("Data.galleandata"), new Db.ModId("renegades"));
+        GlobalDatabase modDb = GlobalDatabaseLoader.Load(sb.GetPath("Data.galleandata"), modArchivePaths: [], new Db.ModId("renegades"));
 
         Assert.That(db.UnitModifierConditionalEffects, Is.Empty);
         Assert.That(modDb.UnitModifierConditionalEffects.Select(entry => entry.BelongsToId), Is.EqualTo([new Db.Id("G000UM9036"), new Db.Id("G000UM9037")]));
@@ -613,7 +613,7 @@ public sealed class DatabaseTests
         ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"));
 
         GlobalDatabase db = GlobalDatabaseLoader.Load(sb.GetPath("Data.galleandata"));
-        GlobalDatabase modDb = GlobalDatabaseLoader.Load(sb.GetPath("Data.galleandata"), new Db.ModId("renegades"));
+        GlobalDatabase modDb = GlobalDatabaseLoader.Load(sb.GetPath("Data.galleandata"), modArchivePaths: [], new Db.ModId("renegades"));
 
         Assert.That(db.UnitNativeModifiers, Is.Empty);
         Assert.That(modDb.UnitNativeModifiers, Is.EqualTo([
@@ -641,7 +641,7 @@ public sealed class DatabaseTests
         ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"));
 
         GlobalDatabase db = GlobalDatabaseLoader.Load(sb.GetPath("Data.galleandata"));
-        GlobalDatabase modDb = GlobalDatabaseLoader.Load(sb.GetPath("Data.galleandata"), new Db.ModId("renegades"));
+        GlobalDatabase modDb = GlobalDatabaseLoader.Load(sb.GetPath("Data.galleandata"), modArchivePaths: [], new Db.ModId("renegades"));
 
         Assert.That(db.UnitGroupModifiers, Is.Empty);
         Assert.That(modDb.UnitGroupModifiers, Is.EqualTo([
@@ -668,7 +668,7 @@ public sealed class DatabaseTests
         ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"));
 
         Assert.That(
-            () => GlobalDatabaseLoader.Load(sb.GetPath("Data.galleandata"), new Db.ModId("renegades")),
+            () => GlobalDatabaseLoader.Load(sb.GetPath("Data.galleandata"), modArchivePaths: [], new Db.ModId("renegades")),
             Throws.TypeOf<JsonException>().With.Message.EqualTo("The JSON property 'MODIF_7' could not be mapped to any .NET member contained in type 'Gallean.Entities.Db+UnitNativeModifier'."));
     }
 
@@ -1123,7 +1123,7 @@ public sealed class DatabaseTests
             """);
         ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"));
 
-        GlobalDatabase modDb = GlobalDatabaseLoader.Load(sb.GetPath("Data.galleandata"), new Db.ModId("renegades"));
+        GlobalDatabase modDb = GlobalDatabaseLoader.Load(sb.GetPath("Data.galleandata"), modArchivePaths: [], new Db.ModId("renegades"));
 
         Assert.That(modDb.LeaderUpgrades, Is.EqualTo([
             new Db.LeaderUpgrade(new Db.Id("g000LR0001"), new Db.Id("g000um4008"), 4, "x000tga008", "x000tga108", 80),
@@ -1174,7 +1174,7 @@ public sealed class DatabaseTests
         ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"));
 
         GlobalDatabase db = GlobalDatabaseLoader.Load(sb.GetPath("Data.galleandata"));
-        GlobalDatabase modDb = GlobalDatabaseLoader.Load(sb.GetPath("Data.galleandata"), new Db.ModId("renegades"));
+        GlobalDatabase modDb = GlobalDatabaseLoader.Load(sb.GetPath("Data.galleandata"), modArchivePaths: [], new Db.ModId("renegades"));
 
         Assert.That(db.UnitWorldModifiers, Is.Empty);
         Assert.That(modDb.UnitWorldModifiers, Is.EqualTo([
@@ -1218,7 +1218,7 @@ public sealed class DatabaseTests
         ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"));
 
         GlobalDatabase db = GlobalDatabaseLoader.Load(sb.GetPath("Data.galleandata"));
-        GlobalDatabase modDb = GlobalDatabaseLoader.Load(sb.GetPath("Data.galleandata"), new Db.ModId("renegades"));
+        GlobalDatabase modDb = GlobalDatabaseLoader.Load(sb.GetPath("Data.galleandata"), modArchivePaths: [], new Db.ModId("renegades"));
 
         Assert.That(db.ScriptModules, Is.Empty);
         Assert.That(modDb.ScriptModules, Is.EquivalentTo(new Dictionary<string, Db.ScriptModule>
@@ -1226,5 +1226,110 @@ public sealed class DatabaseTests
             ["Camp_Scripts"] = new Db.ScriptModule("Camp_Scripts", "function isCamp()\n    return true\nend"),
             ["Empty"] = new Db.ScriptModule("Empty", "")
         }));
+    }
+
+    [Test]
+    public void ModFileTest()
+    {
+        using Sandbox sb = Sandbox.Create();
+
+        sb.CreateDirectory("Data/Campaign");
+        sb.CreateDirectory("Renegades/Mods/renegades/Campaign");
+        sb.WriteTextFile("Data/Campaign/CCamp.json", """
+            {
+              "formatVersion": 1,
+              "rows": [
+                {
+                  "CAMP_ID": "C000CC0002",
+                  "PLAY_RACE": 0,
+                  "CONCLUSION": "ConcHu",
+                  "NAME_ID": "X000TAE001",
+                  "SKIRMISH": false,
+                  "CANIMPORT": false
+                }
+              ]
+            }
+            """);
+        sb.WriteTextFile("Data/Campaign/CScen.json", """
+            {
+              "formatVersion": 1,
+              "rows": [
+                {
+                  "CAMP_ID": "C000CC0002",
+                  "SCEN_NO": 1,
+                  "SCEN_ID": "S107SC0000",
+                  "SMK_BRIEF": "BRIEFH01",
+                  "SMK_WIN": "DEFWIN",
+                  "SMK_LOSE": "DEFLOSE",
+                  "WAV_WIN": "WINH01"
+                }
+              ]
+            }
+            """);
+        sb.WriteTextFile("Renegades/Mods/renegades/Campaign/CCamp.json", """
+            {
+              "formatVersion": 1,
+              "rows": [
+                {
+                  "CAMP_ID": "C000CC0009",
+                  "PLAY_RACE": 5,
+                  "CONCLUSION": null,
+                  "NAME_ID": "X000TAE009",
+                  "SKIRMISH": false,
+                  "CANIMPORT": true
+                }
+              ]
+            }
+            """);
+        ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"));
+        ZipFile.CreateFromDirectory(sb.GetPath("Renegades"), sb.GetPath("Renegades.galleandata"));
+
+        CampaignDatabase db = CampaignDatabaseLoader.Load(sb.GetPath("Data.galleandata"));
+        CampaignDatabase modDb = CampaignDatabaseLoader.Load(sb.GetPath("Data.galleandata"), [sb.GetPath("Renegades.galleandata")], new Db.ModId("renegades"));
+
+        Assert.That(db.Campaigns.Values, Is.EqualTo([new Db.Campaign(new Db.Id("C000CC0002"), Db.RaceType.Human, "ConcHu", "X000TAE001", false, false)]));
+        Assert.That(db.CampaignScenarios, Is.EqualTo([new Db.CampaignScenario(new Db.Id("C000CC0002"), 1, "S107SC0000", "BRIEFH01", "DEFWIN", "DEFLOSE", "WINH01")]));
+        Assert.That(modDb.Campaigns.Values, Is.EqualTo([new Db.Campaign(new Db.Id("C000CC0009"), Db.RaceType.Elf, null, "X000TAE009", false, true)]));
+        Assert.That(modDb.CampaignScenarios, Is.EqualTo([new Db.CampaignScenario(new Db.Id("C000CC0002"), 1, "S107SC0000", "BRIEFH01", "DEFWIN", "DEFLOSE", "WINH01")]));
+    }
+
+    [Test]
+    public void ModFilesTest()
+    {
+        using Sandbox sb = Sandbox.Create();
+
+        sb.CreateDirectory("Data/Campaign");
+        sb.CreateDirectory("Data/Mods/renegades/Campaign");
+        sb.CreateDirectory("First/Campaign");
+        sb.CreateDirectory("First/Mods/renegades/Campaign");
+        sb.CreateDirectory("Second/Mods/renegades/Campaign");
+        sb.WriteTextFile("Data/Campaign/CCamp.json", """{"formatVersion":1,"rows":[{"CAMP_ID":"C000CC0002","PLAY_RACE":0,"CONCLUSION":"ConcHu","NAME_ID":"X000TAE001","SKIRMISH":false,"CANIMPORT":false}]}""");
+        sb.WriteTextFile("Data/Campaign/CScen.json", """{"formatVersion":1,"rows":[{"CAMP_ID":"C000CC0002","SCEN_NO":1,"SCEN_ID":"S107SC0000","SMK_BRIEF":"BRIEFH01","SMK_WIN":"DEFWIN","SMK_LOSE":"DEFLOSE","WAV_WIN":"WINH01"}]}""");
+        sb.WriteTextFile("Data/Mods/renegades/Campaign/CCamp.json", """{"formatVersion":1,"rows":[{"CAMP_ID":"C000CC0007","PLAY_RACE":5,"CONCLUSION":null,"NAME_ID":"X000TAE007","SKIRMISH":false,"CANIMPORT":true}]}""");
+        sb.WriteTextFile("First/Campaign/CCamp.json", """{"formatVersion":1,"rows":[{"CAMP_ID":"C000CC0001","PLAY_RACE":4,"CONCLUSION":null,"NAME_ID":"X000TAE000","SKIRMISH":true,"CANIMPORT":true}]}""");
+        sb.WriteTextFile("First/Mods/renegades/Campaign/CCamp.json", """{"formatVersion":1,"rows":[{"CAMP_ID":"C000CC0008","PLAY_RACE":5,"CONCLUSION":null,"NAME_ID":"X000TAE008","SKIRMISH":false,"CANIMPORT":true}]}""");
+        sb.WriteTextFile("First/Mods/renegades/Campaign/CScen.json", """{"formatVersion":1,"rows":[{"CAMP_ID":"C000CC0009","SCEN_NO":1,"SCEN_ID":"S201SC0000","SMK_BRIEF":"BRIEFE01","SMK_WIN":"DEFWIN","SMK_LOSE":"DEFLOSE","WAV_WIN":"WINE01"}]}""");
+        sb.WriteTextFile("Second/Mods/renegades/Campaign/CCamp.json", """{"formatVersion":1,"rows":[{"CAMP_ID":"C000CC0009","PLAY_RACE":5,"CONCLUSION":null,"NAME_ID":"X000TAE009","SKIRMISH":false,"CANIMPORT":true}]}""");
+        ZipFile.CreateFromDirectory(sb.GetPath("Data"), sb.GetPath("Data.galleandata"));
+        ZipFile.CreateFromDirectory(sb.GetPath("First"), sb.GetPath("First.galleandata"));
+        ZipFile.CreateFromDirectory(sb.GetPath("Second"), sb.GetPath("Second.galleandata"));
+
+        CampaignDatabase db = CampaignDatabaseLoader.Load(sb.GetPath("Data.galleandata"), [sb.GetPath("First.galleandata"), sb.GetPath("Second.galleandata")], modId: null);
+        CampaignDatabase modDb = CampaignDatabaseLoader.Load(sb.GetPath("Data.galleandata"), [sb.GetPath("First.galleandata"), sb.GetPath("Second.galleandata")], new Db.ModId("renegades"));
+
+        Assert.That(db.Campaigns.Values, Is.EqualTo([new Db.Campaign(new Db.Id("C000CC0002"), Db.RaceType.Human, "ConcHu", "X000TAE001", false, false)]));
+        Assert.That(db.CampaignScenarios, Is.EqualTo([new Db.CampaignScenario(new Db.Id("C000CC0002"), 1, "S107SC0000", "BRIEFH01", "DEFWIN", "DEFLOSE", "WINH01")]));
+        Assert.That(modDb.Campaigns.Values, Is.EqualTo([new Db.Campaign(new Db.Id("C000CC0009"), Db.RaceType.Elf, null, "X000TAE009", false, true)]));
+        Assert.That(modDb.CampaignScenarios, Is.EqualTo([new Db.CampaignScenario(new Db.Id("C000CC0009"), 1, "S201SC0000", "BRIEFE01", "DEFWIN", "DEFLOSE", "WINE01")]));
+    }
+
+    [Test]
+    public void NoModFileTest()
+    {
+        using Sandbox sb = Sandbox.Create();
+
+        Assert.That(
+            () => GlobalDatabaseLoader.Load(GameDataCommon.Path, [sb.GetPath("Renegades.galleandata")], new Db.ModId("renegades")),
+            Throws.TypeOf<FileNotFoundException>());
     }
 }

@@ -6,9 +6,9 @@ public static class GlobalsLoader
 {
     private const string FileName = "Globals.json";
 
-    public static Db.Globals Load(string archivePath, Db.ModId? modId)
+    public static Db.Globals Load(string archivePath, IReadOnlyList<string> modArchivePaths, Db.ModId? modId)
     {
-        using DbArchive archive = DbArchive.Open(archivePath);
+        using DbArchive archive = DbArchive.Open(archivePath, modArchivePaths);
 
         DbArchive.Directory rootDirectory = GetRootDirectory(archive, modId);
         DbArchive.File file = rootDirectory.GetFile(FileName);

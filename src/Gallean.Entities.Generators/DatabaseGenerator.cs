@@ -425,13 +425,13 @@ public class DatabaseGenerator : IIncrementalGenerator
 
                 using (cw.Block($"public static {className} Load(string archivePath)"))
                 {
-                    cw.AppendLine("return Load(archivePath, modId: null);");
+                    cw.AppendLine("return Load(archivePath, modArchivePaths: [], modId: null);");
                 }
                 cw.AppendLine();
 
-                using (cw.Block($"public static {className} Load(string archivePath, Db.ModId? modId)"))
+                using (cw.Block($"public static {className} Load(string archivePath, IReadOnlyList<string> modArchivePaths, Db.ModId? modId)"))
                 {
-                    cw.AppendLine("using DbArchive archive = DbArchive.Open(archivePath);");
+                    cw.AppendLine("using DbArchive archive = DbArchive.Open(archivePath, modArchivePaths);");
                     cw.AppendLine();
                     cw.AppendLine("IReadOnlyList<DbArchive.Directory> dataDirectories = archive.GetDataDirectories(modId);");
                     cw.AppendLine();
@@ -441,13 +441,13 @@ public class DatabaseGenerator : IIncrementalGenerator
 
                 using (cw.Block($"public static {className} Load(string archivePath, Db.ScenarioId scenarioId)"))
                 {
-                    cw.AppendLine("return Load(archivePath, modId: null, scenarioId);");
+                    cw.AppendLine("return Load(archivePath, modArchivePaths: [], modId: null, scenarioId);");
                 }
                 cw.AppendLine();
 
-                using (cw.Block($"public static {className} Load(string archivePath, Db.ModId? modId, Db.ScenarioId scenarioId)"))
+                using (cw.Block($"public static {className} Load(string archivePath, IReadOnlyList<string> modArchivePaths, Db.ModId? modId, Db.ScenarioId scenarioId)"))
                 {
-                    cw.AppendLine("using DbArchive archive = DbArchive.Open(archivePath);");
+                    cw.AppendLine("using DbArchive archive = DbArchive.Open(archivePath, modArchivePaths);");
                     cw.AppendLine();
                     cw.AppendLine("IReadOnlyList<DbArchive.Directory> dataDirectories = archive.GetDataDirectories(modId);");
                     cw.AppendLine();
@@ -464,13 +464,13 @@ public class DatabaseGenerator : IIncrementalGenerator
             {
                 using (cw.Block($"public static {className} Load(string archivePath)"))
                 {
-                    cw.AppendLine("return Load(archivePath, modId: null);");
+                    cw.AppendLine("return Load(archivePath, modArchivePaths: [], modId: null);");
                 }
                 cw.AppendLine();
 
-                using (cw.Block($"public static {className} Load(string archivePath, Db.ModId? modId)"))
+                using (cw.Block($"public static {className} Load(string archivePath, IReadOnlyList<string> modArchivePaths, Db.ModId? modId)"))
                 {
-                    cw.AppendLine("using DbArchive archive = DbArchive.Open(archivePath);");
+                    cw.AppendLine("using DbArchive archive = DbArchive.Open(archivePath, modArchivePaths);");
                     cw.AppendLine();
                     cw.AppendLine("IReadOnlyList<DbArchive.Directory> dataDirectories = archive.GetDataDirectories(modId);");
                     cw.AppendLine();
@@ -492,13 +492,13 @@ public class DatabaseGenerator : IIncrementalGenerator
 
                 using (cw.Block($"public static {indexClassName} LoadIndex(string archivePath)"))
                 {
-                    cw.AppendLine("return LoadIndex(archivePath, modId: null);");
+                    cw.AppendLine("return LoadIndex(archivePath, modArchivePaths: [], modId: null);");
                 }
                 cw.AppendLine();
 
-                using (cw.Block($"public static {indexClassName} LoadIndex(string archivePath, Db.ModId? modId)"))
+                using (cw.Block($"public static {indexClassName} LoadIndex(string archivePath, IReadOnlyList<string> modArchivePaths, Db.ModId? modId)"))
                 {
-                    cw.AppendLine("using DbArchive archive = DbArchive.Open(archivePath);");
+                    cw.AppendLine("using DbArchive archive = DbArchive.Open(archivePath, modArchivePaths);");
                     cw.AppendLine();
                     cw.AppendLine("IReadOnlyList<DbArchive.Directory> dataDirectories = archive.GetDataDirectories(modId);");
 

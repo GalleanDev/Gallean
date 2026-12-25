@@ -81,7 +81,7 @@ public sealed class GameMenuViewModelTests
     {
         using Sandbox sb = Sandbox.Create();
 
-        GameModel gameModel = LoadSeasonedHero(new GameLoader(new RandomProvider(0), GameDataCommon.Path, mod: null));
+        GameModel gameModel = LoadSeasonedHero(new GameLoader(new RandomProvider(0), GameDataCommon.Path, modDataPaths: [], mod: null));
         LeaderStore store = new(sb.GetPath("leaders"));
         using GameViewModel gameViewModel = new TestGameViewModelBuilder().WithLeaderStore(store).Build();
 
@@ -121,7 +121,7 @@ public sealed class GameMenuViewModelTests
     [Test]
     public void NoLeadersTest()
     {
-        GameModel gameModel = LoadWithoutLeaders(new GameLoader(new RandomProvider(0), GameDataCommon.Path, mod: null));
+        GameModel gameModel = LoadWithoutLeaders(new GameLoader(new RandomProvider(0), GameDataCommon.Path, modDataPaths: [], mod: null));
         using GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
 
         LeaderExportSelectScreenViewModel picker = OpenExport(gameModel, gameViewModel);
@@ -137,7 +137,7 @@ public sealed class GameMenuViewModelTests
     {
         using Sandbox sb = Sandbox.Create();
 
-        GameModel gameModel = LoadSeasonedHero(new GameLoader(new RandomProvider(0), GameDataCommon.Path, mod: null));
+        GameModel gameModel = LoadSeasonedHero(new GameLoader(new RandomProvider(0), GameDataCommon.Path, modDataPaths: [], mod: null));
         LeaderStore store = new(sb.WriteTextFile("blocked", "a file where the directory belongs"));
         using GameViewModel gameViewModel = new TestGameViewModelBuilder().WithLeaderStore(store).Build();
 
@@ -154,7 +154,7 @@ public sealed class GameMenuViewModelTests
     {
         using Sandbox sb = Sandbox.Create();
 
-        GameLoader gameLoader = new(new RandomProvider(0), GameDataCommon.Path, mod: null);
+        GameLoader gameLoader = new(new RandomProvider(0), GameDataCommon.Path, modDataPaths: [], mod: null);
         GameModel gameModel = LoadSeasonedHero(gameLoader);
         LeaderStore store = new(sb.GetPath("leaders"));
         using GameViewModel gameViewModel = new TestGameViewModelBuilder().WithLeaderStore(store).Build();
