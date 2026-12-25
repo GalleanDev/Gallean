@@ -393,4 +393,80 @@ public sealed class WorldEngineAiVitalStackTests
 
         Assert.That(TestWorldAiTraceFormatter.Format(runner.PlayTurn()), Is.EqualTo(["[P2 500] Move Vital -> (6, 4) (Attacker wins)"]));
     }
+
+    [Test]
+    public void UnsafeNearestTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(24, 1);
+
+        UnitDefinition main = Leader("main", hitpoints: 100, damage: 50);
+        UnitDefinition rival = Leader("rival", hitpoints: 100, damage: 50);
+        UnitDefinition weak = Leader("weak", hitpoints: 10, damage: 5);
+
+        WorldPlayer player1 = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map);
+        WorldPlayer player2 = TestHelpers.SimplePlayer(new WorldPlayerId(2), WorldRace.Heretic, map);
+
+        WorldStack vitalStack = LeaderStack(new WorldUnitId("vitalLeader"), "Vital", player1.Id, new WorldPosition(12, 0), main, WorldStackOrder.Normal.Instance);
+        WorldStack rivalStack = LeaderStack(new WorldUnitId("rivalLeader"), "Rival", player2.Id, new WorldPosition(4, 0), rival, WorldStackOrder.Stand.Instance);
+        WorldStack weakStack = LeaderStack(new WorldUnitId("weakLeader"), "Weak", player2.Id, new WorldPosition(23, 0), weak, WorldStackOrder.Stand.Instance);
+
+        (GameSession session, IEngineContext engine) = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(main)
+            .WithDefinition(rival)
+            .WithDefinition(weak)
+            .WithDefinition(TestHelpers.SimpleLord(player1.LordId, player1.Race, LordCategory.Warrior))
+            .WithPlayer(player1)
+            .WithDefinition(TestHelpers.SimpleLord(player2.LordId, player2.Race, LordCategory.Warrior))
+            .WithPlayer(player2)
+            .WithSubrace(TestHelpers.NeutralSubrace)
+            .WithStack(vitalStack)
+            .WithStack(rivalStack)
+            .WithStack(weakStack)
+            .WithScenarioEvent(DefeatEvent(vitalStack.Id, player2.Id, enabled: true))
+            .BuildSession();
+
+        TestWorldAiRunner runner = new(session, engine);
+
+        Assert.That(TestWorldAiTraceFormatter.Format(runner.PlayTurn()), Is.EqualTo(["[P1 1000] Move Vital -> (15, 0)"]));
+    }
+
+    [Test]
+    public void ThreatNearTargetTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(24, 3);
+
+        UnitDefinition main = Leader("main", hitpoints: 100, damage: 50);
+        UnitDefinition rival = Leader("rival", hitpoints: 100, damage: 50);
+        UnitDefinition weak = Leader("weak", hitpoints: 10, damage: 5);
+
+        WorldPlayer player1 = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map);
+        WorldPlayer player2 = TestHelpers.SimplePlayer(new WorldPlayerId(2), WorldRace.Heretic, map);
+
+        WorldStack vitalStack = LeaderStack(new WorldUnitId("vitalLeader"), "Vital", player1.Id, new WorldPosition(8, 1), main, WorldStackOrder.Normal.Instance);
+        WorldStack nearStack = LeaderStack(new WorldUnitId("nearLeader"), "Near", player2.Id, new WorldPosition(2, 1), weak, WorldStackOrder.Stand.Instance);
+        WorldStack rivalStack = LeaderStack(new WorldUnitId("rivalLeader"), "Rival", player2.Id, new WorldPosition(4, 0), rival, WorldStackOrder.Stand.Instance);
+        WorldStack farStack = LeaderStack(new WorldUnitId("farLeader"), "Far", player2.Id, new WorldPosition(23, 1), weak, WorldStackOrder.Stand.Instance);
+
+        (GameSession session, IEngineContext engine) = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(main)
+            .WithDefinition(rival)
+            .WithDefinition(weak)
+            .WithDefinition(TestHelpers.SimpleLord(player1.LordId, player1.Race, LordCategory.Warrior))
+            .WithPlayer(player1)
+            .WithDefinition(TestHelpers.SimpleLord(player2.LordId, player2.Race, LordCategory.Warrior))
+            .WithPlayer(player2)
+            .WithSubrace(TestHelpers.NeutralSubrace)
+            .WithStack(vitalStack)
+            .WithStack(nearStack)
+            .WithStack(rivalStack)
+            .WithStack(farStack)
+            .WithScenarioEvent(DefeatEvent(vitalStack.Id, player2.Id, enabled: true))
+            .BuildSession();
+
+        TestWorldAiRunner runner = new(session, engine);
+
+        Assert.That(TestWorldAiTraceFormatter.Format(runner.PlayTurn()), Is.EqualTo(["[P1 1000] Move Vital -> (11, 1)"]));
+    }
 }

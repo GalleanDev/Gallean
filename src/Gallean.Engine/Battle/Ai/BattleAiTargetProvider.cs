@@ -36,6 +36,14 @@ internal sealed class BattleAiTargetProvider(IEngineContext context)
         return targets;
     }
 
+    public bool HasUnitTarget(BattleState state, BattleUnit unit, BattleUnitId targetId)
+    {
+        BattleAttackUnitTarget target = new(targetId);
+        BattleAttackCalculator.AttackInfo info = BattleAttackCalculator.GetUnitAttackInfo(state, engineContext, unit.Id, target);
+
+        return !info.Failed;
+    }
+
     public IReadOnlyList<(BattleAttackTarget Target, BattleItem Item)> GetItemTargets(BattleState state, BattleUnit unit)
     {
         List<(BattleAttackTarget Target, BattleItem Item)> targets = [];

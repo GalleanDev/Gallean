@@ -185,10 +185,11 @@ internal sealed partial class WorldAiPlanner
             IEnumerable<WorldAiTarget> targets = Enumerate(state, stack, targetType, area: null, Context.Engine.Definitions);
 
             IReadOnlyList<WorldAiPathfinding.TargetPath> paths = ScoreTargets(context, pathMap, targets, ScoringType.Default);
+            (bool hasTarget, WorldAiActionPlan? plan) = PlanScoredMove(context, pathMap, paths, ScoringType.Default);
 
-            if (paths.Count > 0)
+            if (hasTarget)
             {
-                return PlanScoredMove(context, pathMap, paths, ScoringType.Default);
+                return plan;
             }
             else
             {
@@ -236,34 +237,70 @@ internal sealed partial class WorldAiPlanner
                 return null;
             }
 
-            return PlanScoredMove(context, pathMap, ScoreTargets(context, pathMap, targets, scoring), scoring);
+            IReadOnlyList<WorldAiPathfinding.TargetPath> paths = ScoreTargets(context, pathMap, targets, scoring);
+            (_, WorldAiActionPlan? plan) = PlanScoredMove(context, pathMap, paths, scoring);
+
+            return plan;
         }
 
-        private WorldAiActionPlan? PlanScoredMove(
+        private (bool HasTarget, WorldAiActionPlan? Plan) PlanScoredMove(
             ActionContext context,
             WorldPathMap pathMap,
             IReadOnlyList<WorldAiPathfinding.TargetPath> paths,
             ScoringType scoring)
         {
             WorldStack stack = context.Stack;
+            bool hasTarget = false;
 
             foreach (WorldAiPathfinding.TargetPath path in paths)
             {
-                WorldAiMemory memory = RememberTarget(context, path.Target, scoring);
-                WorldAiActionPlan? plan = PlanMoveToward(context, pathMap, path.Position, memory);
+                int outcomeScore = ScoreTargetOutcome(context, pathMap, path, scoring);
 
-                if (plan is not null)
+                if (outcomeScore > 0)
                 {
-                    return plan;
-                }
+                    hasTarget = true;
 
-                if (stack.Position.GetDistance(path.Position) <= HoldDistance)
-                {
-                    return null;
+                    WorldAiMemory memory = RememberTarget(context, path.Target, scoring);
+                    WorldAiActionPlan? plan = PlanMoveToward(context, pathMap, path.Position, memory);
+
+                    if (plan is not null)
+                    {
+                        return (hasTarget, plan);
+                    }
+
+                    if (stack.Position.GetDistance(path.Position) <= HoldDistance)
+                    {
+                        return (hasTarget, null);
+                    }
                 }
             }
 
-            return null;
+            return (hasTarget, null);
+        }
+
+        private int ScoreTargetOutcome(
+            ActionContext context,
+            WorldPathMap pathMap,
+            WorldAiPathfinding.TargetPath targetPath,
+            ScoringType scoring)
+        {
+            return scoring switch
+            {
+                ScoringType.Default => UtilityScore.Combine(EnumerateConsiderations()),
+                ScoringType.Ordered => MaxScore,
+                ScoringType.Committed => UtilityScore.Combine(EnumerateConsiderations())
+            };
+
+            IEnumerable<UtilityScore.Consideration> EnumerateConsiderations()
+            {
+                PathTraversalCalculator.TraversalInfo traversal = Context.Pathfinding.GetTraversalInfo(context.State, context.Stack, targetPath.Path);
+                BattleInfo? battleInfo = GetBattleInfo(
+                    Context, context.State, context.Stack, targetPath.Target, targetPath.Position, traversal.Encounter);
+
+                yield return Considerations.TargetBattleOutcome(Context.Estimator, battleInfo);
+                yield return Considerations.TargetSurvival(Context.Estimator, context, battleInfo);
+                yield return Considerations.VitalStackSurvival(Context, context, pathMap, targetPath);
+            }
         }
 
         private WorldAiActionPlan? PlanExploreMove(ActionContext context, WorldPathMap pathMap)
@@ -425,7 +462,7 @@ internal sealed partial class WorldAiPlanner
             {
                 ScoringType.Default =>
                 [
-                    .. EnumerateScoredTargets(context, pathMap, targetPaths)
+                    .. EnumerateScoredTargets(context, targetPaths)
                         .OrderByDescending(entry => entry.Score)
                         .Select(entry => entry.TargetPath)
                 ],
@@ -437,7 +474,7 @@ internal sealed partial class WorldAiPlanner
                 ],
                 ScoringType.Committed =>
                 [
-                    .. EnumerateScoredTargets(context, pathMap, targetPaths)
+                    .. EnumerateScoredTargets(context, targetPaths)
                         .OrderByDescending(entry => entry.TargetPath.Target == stackMemory.Target)
                         .ThenByDescending(entry => entry.Score)
                         .Select(entry => entry.TargetPath)
@@ -447,7 +484,6 @@ internal sealed partial class WorldAiPlanner
 
         private IEnumerable<(WorldAiPathfinding.TargetPath TargetPath, int Score)> EnumerateScoredTargets(
             ActionContext context,
-            WorldPathMap pathMap,
             IReadOnlyList<WorldAiPathfinding.TargetPath> targetPaths)
         {
             WorldPlayer player = context.State.Players[context.Stack.OwnerId];
@@ -473,9 +509,6 @@ internal sealed partial class WorldAiPlanner
                     Considerations.TargetMoveCost(targetPath.Path.Cost, stackStats.MaxMovementPoints * MoveTurnLimit),
                     Considerations.RouteSafety(context, targetPath.Path),
                     Considerations.PowerPrefilter(battleInfo),
-                    Considerations.TargetBattleOutcome(Context.Estimator, battleInfo),
-                    Considerations.TargetSurvival(Context.Estimator, context, battleInfo),
-                    Considerations.VitalStackSurvival(Context, context, pathMap, targetPath),
                     Considerations.ScenarioObjectiveTarget(context, targetPath.Target),
                     Considerations.ScenarioBlockedTarget(context, targetPath.Target)
                 ];

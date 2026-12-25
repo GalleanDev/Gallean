@@ -166,7 +166,12 @@ internal sealed partial class WorldAiPlanner
                 {
                     if (best is null || score > best.Value.Score)
                     {
-                        best = (score, battle);
+                        int outcomeScore = ScoreBattleOutcome(context, battle, battle.ScoringType);
+
+                        if (outcomeScore > 0)
+                        {
+                            best = (score, battle);
+                        }
                     }
                 }
             }
@@ -191,7 +196,12 @@ internal sealed partial class WorldAiPlanner
                 {
                     if (best is null || score > best.Value.Score)
                     {
-                        best = (score, battle);
+                        int outcomeScore = ScoreBattleOutcome(context, battle, scoring);
+
+                        if (outcomeScore > 0)
+                        {
+                            best = (score, battle);
+                        }
                     }
                 }
             }
@@ -315,12 +325,9 @@ internal sealed partial class WorldAiPlanner
 
         private int ScoreOrderedBattle(ActionContext context, BattleInfo battle)
         {
-            WorldAiEstimator.BattleEstimate estimate = Context.Estimator.EstimateBattle(battle.BattleState);
-
             return UtilityScore.Combine(
             [
                 Considerations.PowerRatio(battle.Power),
-                Considerations.Progress(estimate),
                 Considerations.ScenarioObjective(context, battle.Target),
                 Considerations.ScenarioBlockedTarget(context, battle.BattleTarget)
             ]);
@@ -349,17 +356,14 @@ internal sealed partial class WorldAiPlanner
             WorldAiTargetInterestVisitor interestVisitor = new(attitude);
             int interest = battle.Target.Accept(interestVisitor, new WorldAiTargetInterestVisitor.Context(state, context.Stack.OwnerId));
             int distance = context.Stack.Position.GetDistance(battle.TargetPosition);
-            WorldAiEstimator.BattleEstimate estimate = Context.Estimator.EstimateBattle(battle.BattleState);
 
             return UtilityScore.Combine(
             [
                 Considerations.PowerFilter(battle.Power),
                 Considerations.PowerRatio(battle.Power),
-                Considerations.Progress(estimate),
                 Considerations.Proximity(interest, distance),
                 Considerations.ScenarioObjective(context, battle.Target),
-                Considerations.ScenarioBlockedTarget(context, battle.BattleTarget),
-                Considerations.Survival(Context.Estimator, context, battle)
+                Considerations.ScenarioBlockedTarget(context, battle.BattleTarget)
             ]);
         }
 
@@ -419,6 +423,33 @@ internal sealed partial class WorldAiPlanner
                 Context.Trace.SkipStackBattle(context.Stack, battle.TargetPosition, battle.BattlePosition, battle.Power);
 
                 return 0;
+            }
+        }
+
+        private int ScoreBattleOutcome(ActionContext context, BattleInfo battle, BattleScoringType scoring)
+        {
+            return scoring switch
+            {
+                BattleScoringType.Ordered => UtilityScore.Combine(EnumerateOrderedConsiderations()),
+                BattleScoringType.Roaming => UtilityScore.Combine(EnumerateRoamingConsiderations()),
+                BattleScoringType.Prefiltered => MaxScore,
+                BattleScoringType.Simulated => MaxScore,
+                BattleScoringType.Summon => MaxScore
+            };
+
+            IEnumerable<UtilityScore.Consideration> EnumerateOrderedConsiderations()
+            {
+                WorldAiEstimator.BattleEstimate estimate = Context.Estimator.EstimateBattle(battle.BattleState);
+
+                yield return Considerations.Progress(estimate);
+            }
+
+            IEnumerable<UtilityScore.Consideration> EnumerateRoamingConsiderations()
+            {
+                WorldAiEstimator.BattleEstimate estimate = Context.Estimator.EstimateBattle(battle.BattleState);
+
+                yield return Considerations.Progress(estimate);
+                yield return Considerations.Survival(Context.Estimator, context, battle);
             }
         }
 

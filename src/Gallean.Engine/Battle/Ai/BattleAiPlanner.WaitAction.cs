@@ -25,7 +25,7 @@ internal sealed partial class BattleAiPlanner
             }
 
             BattleAiActionPlan? attackPlan = Attack.Plan(state, unit);
-            int score = ScoreWait(state, unit, attackPlan);
+            int score = UtilityScore.Combine(EnumerateConsiderations(state, unit, attackPlan));
 
             if (score > 0)
             {
@@ -37,32 +37,26 @@ internal sealed partial class BattleAiPlanner
             }
         }
 
-        private int ScoreWait(BattleState state, BattleUnit unit, BattleAiActionPlan? attackPlan)
+        private IEnumerable<UtilityScore.Consideration> EnumerateConsiderations(BattleState state, BattleUnit unit, BattleAiActionPlan? attackPlan)
         {
             if (attackPlan is null)
             {
-                return UtilityScore.Combine(
-                [
-                    Wounded(state, unit),
-                    Safe(state, unit)
-                ]);
+                yield return Wounded(state, unit);
+                yield return Safe(state, unit);
             }
             else if (attackPlan.Value.Command is BattleAttackCommand { Target: BattleAttackUnitTarget attackTarget })
             {
                 BattleUnit target = state.GetUnit(attackTarget.UnitId);
 
-                return UtilityScore.Combine(
-                [
-                    Weakness(state, target),
-                    Surviving(state, unit, target),
-                    Killable(state, unit, target),
-                    Healed(state, unit, target),
-                    Safe(state, unit)
-                ]);
+                yield return Weakness(state, target);
+                yield return Surviving(state, unit, target);
+                yield return Killable(state, unit, target);
+                yield return Healed(state, unit, target);
+                yield return Safe(state, unit);
             }
             else
             {
-                return 0;
+                yield return UtilityScore.None;
             }
         }
 
@@ -182,7 +176,7 @@ internal sealed partial class BattleAiPlanner
                     unit.IsActive() &&
                     !unit.IsDisabled() &&
                     !unit.IsRetreating() &&
-                    CanAttack(state, unit, target))
+                    TargetProvider.HasUnitTarget(state, unit, target.Id))
                 {
                     damage += GetUnitDamage(state, unit, target);
                 }
@@ -235,19 +229,6 @@ internal sealed partial class BattleAiPlanner
             {
                 return 0;
             }
-        }
-
-        private bool CanAttack(BattleState state, BattleUnit unit, BattleUnit target)
-        {
-            foreach ((BattleAttackTarget attackTarget, _) in TargetProvider.GetUnitTargets(state, unit))
-            {
-                if (attackTarget is BattleAttackUnitTarget unitTarget && unitTarget.UnitId == target.Id)
-                {
-                    return true;
-                }
-            }
-
-            return false;
         }
     }
 }

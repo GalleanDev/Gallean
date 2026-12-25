@@ -5716,4 +5716,140 @@ public sealed class WorldEngineAiTests
         Assert.That(session.World.State.Fortifications[town.Id], Is.EqualTo(town));
         Assert.That(session.World.State.Players[player.Id].Resources, Is.EqualTo(new WorldResourceSet(550, 25, 0, 0, 0, 0)));
     }
+
+    [Test]
+    public void RoamThreeTargetsTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(5, 3);
+
+        UnitDefinition main = Leader("main", damage: 50, movementPoints: 6);
+        UnitDefinition enemy = Leader("enemy", damage: 10, movementPoints: 6);
+
+        WorldPlayer player1 = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map);
+        WorldPlayer player2 = TestHelpers.SimplePlayer(new WorldPlayerId(2), WorldRace.Heretic, map);
+
+        WorldStack leftStack = EnemyStack(new WorldUnitId("leftUnit"), "Left", player2.Id, new WorldPosition(1, 1), enemy, 80);
+        WorldStack middleStack = EnemyStack(new WorldUnitId("middleUnit"), "Middle", player2.Id, new WorldPosition(2, 0), enemy, 20);
+        WorldStack rightStack = EnemyStack(new WorldUnitId("rightUnit"), "Right", player2.Id, new WorldPosition(3, 1), enemy, 50);
+        WorldStack mainStack = MyStack(new WorldUnitId("mainLeader"), "Main", player1.Id, new WorldPosition(2, 1), main, 100, 6, WorldStackOrder.Roam.Instance);
+
+        (GameSession session, IEngineContext engine) = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(main)
+            .WithDefinition(enemy)
+            .WithDefinition(TestHelpers.SimpleLord(player1.LordId, player1.Race, LordCategory.Warrior))
+            .WithPlayer(player1)
+            .WithDefinition(TestHelpers.SimpleLord(player2.LordId, player2.Race, LordCategory.Warrior))
+            .WithPlayer(player2)
+            .WithSubrace(TestHelpers.NeutralSubrace)
+            .WithStack(mainStack)
+            .WithStack(leftStack)
+            .WithStack(middleStack)
+            .WithStack(rightStack)
+            .BuildSession();
+
+        TestWorldAiRunner runner = new(session, engine);
+
+        Assert.That(TestWorldAiTraceFormatter.Format(runner.PlayTurn()), Is.EqualTo([
+            "[P2 782] Move Main -> (2, 0) (Attacker wins)",
+            "[P2 714] Move Main -> (3, 1) (Attacker wins)"
+        ]));
+    }
+
+    [Test]
+    public void RoamStalemateTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(5, 3);
+
+        UnitWard weaponWard = new UnitAttackSourceWard(UnitAttackSource.Weapon, UnitWardCategory.Always);
+        UnitDefinition main = Leader("main", damage: 50, movementPoints: 6) with
+        {
+            Wards = [weaponWard]
+        };
+        UnitDefinition warded = Leader("warded", damage: 10, movementPoints: 6) with
+        {
+            Wards = [weaponWard]
+        };
+        UnitDefinition enemy = Leader("enemy", damage: 10, movementPoints: 6);
+
+        WorldPlayer player1 = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map);
+        WorldPlayer player2 = TestHelpers.SimplePlayer(new WorldPlayerId(2), WorldRace.Heretic, map);
+
+        WorldStack leftStack = EnemyStack(new WorldUnitId("leftUnit"), "Left", player2.Id, new WorldPosition(1, 1), enemy, 80);
+        WorldStack middleStack = EnemyStack(new WorldUnitId("middleUnit"), "Middle", player2.Id, new WorldPosition(2, 0), warded, 20);
+        WorldStack rightStack = EnemyStack(new WorldUnitId("rightUnit"), "Right", player2.Id, new WorldPosition(3, 1), enemy, 50);
+        WorldStack mainStack = MyStack(new WorldUnitId("mainLeader"), "Main", player1.Id, new WorldPosition(2, 1), main, 100, 6, WorldStackOrder.Roam.Instance);
+
+        (GameSession session, IEngineContext engine) = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDefinition(main)
+            .WithDefinition(warded)
+            .WithDefinition(enemy)
+            .WithDefinition(TestHelpers.SimpleLord(player1.LordId, player1.Race, LordCategory.Warrior))
+            .WithPlayer(player1)
+            .WithDefinition(TestHelpers.SimpleLord(player2.LordId, player2.Race, LordCategory.Warrior))
+            .WithPlayer(player2)
+            .WithSubrace(TestHelpers.NeutralSubrace)
+            .WithStack(mainStack)
+            .WithStack(leftStack)
+            .WithStack(middleStack)
+            .WithStack(rightStack)
+            .BuildSession();
+
+        TestWorldAiRunner runner = new(session, engine);
+
+        Assert.That(TestWorldAiTraceFormatter.Format(runner.PlayTurn()), Is.EqualTo([
+            "[P2 714] Move Main -> (3, 1) (Attacker wins)",
+            "[P2 671] Move Main -> (1, 1) (Attacker wins)"
+        ]));
+    }
+
+    [Test]
+    public void BerserkUnwinnableNearestTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(24, 1);
+
+        UnitDefinition main = Leader("main", damage: 5, movementPoints: 6);
+        UnitDefinition strong = TestHelpers.SimpleLeaderDefinition(
+            TestHelpers.SimpleUnitDefinition("strong", maxHitpoints: 60, initiative: 60, damage: 10),
+            movementPoints: 6, leadership: 6);
+        UnitDefinition weak = TestHelpers.SimpleLeaderDefinition(
+            TestHelpers.SimpleUnitDefinition("weak", maxHitpoints: 10, initiative: 10, damage: 1),
+            movementPoints: 6, leadership: 6);
+
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Undead, map);
+        WorldPlayer neutral = TestHelpers.SimplePlayer(new WorldPlayerId(2), WorldRace.Neutral, map);
+
+        WorldStack mainStack = MyStack(new WorldUnitId("mainLeader"), "Main", player.Id, new WorldPosition(10, 0), main, 100, 6, WorldStackOrder.Berserk.Instance);
+        WorldStack nearStack = EnemyStack(new WorldUnitId("nearUnit"), "Near", neutral.Id, new WorldPosition(3, 0), strong, 60) with { Order = WorldStackOrder.Stand.Instance };
+        WorldStack farStack = EnemyStack(new WorldUnitId("farUnit"), "Far", neutral.Id, new WorldPosition(23, 0), weak, 10) with { Order = WorldStackOrder.Stand.Instance };
+
+        (GameSession session, IEngineContext engine) = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithDifficulty(WorldDifficulty.Hard)
+            .WithDefinition(main)
+            .WithDefinition(strong)
+            .WithDefinition(weak)
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithDefinition(TestHelpers.SimpleLord(neutral.LordId, neutral.Race, LordCategory.Warrior))
+            .WithPlayer(neutral)
+            .WithSubrace(TestHelpers.NeutralSubrace)
+            .WithStack(mainStack)
+            .WithStack(nearStack)
+            .WithStack(farStack)
+            .BuildSession();
+
+        _ = session.World.DispatchCommand(new WorldStartGameCommand());
+
+        TestWorldAiRunner runner = new(session, engine);
+
+        Assert.That(TestWorldAiTraceFormatter.Format(runner.PlayTurn()), Is.EqualTo(["[P1 1000] Move Main -> (13, 0)"]));
+        Assert.That(session.World.State.Stacks[mainStack.Id], Is.EqualTo(mainStack with
+        {
+            Position = new WorldPosition(13, 0),
+            Direction = WorldStackDirection.SouthEast,
+            MovementPoints = 0
+        }));
+    }
 }

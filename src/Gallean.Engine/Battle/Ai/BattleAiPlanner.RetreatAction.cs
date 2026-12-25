@@ -27,7 +27,7 @@ internal sealed partial class BattleAiPlanner
                 return null;
             }
 
-            int score = ScoreRetreat(state, unit);
+            int score = UtilityScore.Combine(EnumerateConsiderations(state, unit));
 
             if (score > 0)
             {
@@ -39,27 +39,17 @@ internal sealed partial class BattleAiPlanner
             }
         }
 
-        private int ScoreRetreat(BattleState state, BattleUnit unit)
+        private IEnumerable<UtilityScore.Consideration> EnumerateConsiderations(BattleState state, BattleUnit unit)
         {
+            yield return NotNeutral(state, unit.Side);
+            yield return Leader(unit);
+
             if (CanDamage(state, unit.Side))
             {
-                return UtilityScore.Combine(
-                [
-                    NotNeutral(state, unit.Side),
-                    Leader(unit),
-                    AliveAllies(state, unit),
-                    Safe(state, unit),
-                    MaxHitpoints(state, unit),
-                    PowerRatio(state, unit.Side)
-                ]);
-            }
-            else
-            {
-                return UtilityScore.Combine(
-                [
-                    NotNeutral(state, unit.Side),
-                    Leader(unit)
-                ]);
+                yield return AliveAllies(state, unit);
+                yield return Safe(state, unit);
+                yield return MaxHitpoints(state, unit);
+                yield return PowerRatio(state, unit.Side);
             }
         }
 
@@ -131,7 +121,7 @@ internal sealed partial class BattleAiPlanner
                 if (enemy.IsActive() &&
                     !enemy.IsDisabled() &&
                     !enemy.IsRetreating() &&
-                    CanAttack(state, enemy, target))
+                    TargetProvider.HasUnitTarget(state, enemy, target.Id))
                 {
                     damage += GetUnitDamage(state, enemy, target);
                 }
@@ -172,19 +162,6 @@ internal sealed partial class BattleAiPlanner
             foreach (UnitModifierEffects modifierEffects in effects)
             {
                 if (modifierEffects.FastRetreat)
-                {
-                    return true;
-                }
-            }
-
-            return false;
-        }
-
-        private bool CanAttack(BattleState state, BattleUnit unit, BattleUnit target)
-        {
-            foreach ((BattleAttackTarget attackTarget, _) in TargetProvider.GetUnitTargets(state, unit))
-            {
-                if (attackTarget is BattleAttackUnitTarget unitTarget && unitTarget.UnitId == target.Id)
                 {
                     return true;
                 }
