@@ -69,7 +69,7 @@
 
             <UniformGrid Columns="2" ColumnSpacing="16">
               <StackPanel Spacing="2" Margin="0,0,0,14" IsVisible="{Binding SelectedItem.Author, Converter={x:Static ObjectConverters.IsNotNull}}">
-                <TextBlock Text="{local:Text 'Author'}" Classes="caption" Foreground="{StaticResource ParchmentMutedInkBrush}" />
+                <TextBlock Text="{local:Text 'Authors'}" Classes="caption" Foreground="{StaticResource ParchmentMutedInkBrush}" />
                 <TextBlock Text="{Binding SelectedItem.Author}"
                            Classes="body"
                            Foreground="{StaticResource ParchmentInkBrush}"
