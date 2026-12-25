@@ -14,7 +14,7 @@ internal sealed partial class BriefingScreenViewModel(
     AssetSoundKey? voice,
     ModId? modId,
     IAudioPlayer audioPlayer,
-    Func<Task> continueAction) : AbstractScreenViewModel
+    Func<BriefingScreenViewModel, Task> continueAction) : AbstractScreenViewModel
 {
     private readonly MusicQueue musicQueue = MusicQueue.Create([new AssetSoundKey.BriefingMusic { ModId = modId }], isLooping: true);
     private IAudioPlayback? voicePlayback;
@@ -60,7 +60,7 @@ internal sealed partial class BriefingScreenViewModel(
     [RelayCommand]
     private async Task ContinueAsync()
     {
-        await continueAction();
+        await continueAction(this);
     }
 
     [RelayCommand]

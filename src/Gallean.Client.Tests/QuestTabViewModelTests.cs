@@ -171,4 +171,74 @@ public sealed class QuestTabViewModelTests
             "  narration |  | The road south is open."
         ]));
     }
+
+    [Test]
+    public async Task ReplayBriefingTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(2, 1);
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Human, map);
+
+        (GameSession session, _) = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithScenarioId(new ScenarioId("quest-1"))
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithScenarioState(WorldScenarioState.Empty with { ObjectiveTextId = new ScenarioTextId("Objective: Hold the pass until the thaw.") })
+            .BuildSession();
+
+        GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
+        GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
+        ManagementScreenViewModel screen = ManagementScreenViewModel.CreateForQuest(gameModel, gameViewModel, null);
+        QuestTabViewModel quest = Assert.IsOfType<QuestTabViewModel>(screen.Tab);
+
+        gameViewModel.ShowScreen(screen);
+        quest.ReplayBriefingCommand.Execute(null);
+
+        BriefingScreenViewModel briefing = Assert.IsOfType<BriefingScreenViewModel>(gameViewModel.TopScreen);
+
+        Assert.That(gameViewModel.Screens, Is.EqualTo(new AbstractScreenViewModel[] { screen, briefing }));
+        Assert.That(briefing.Title, Is.EqualTo("quest-1:NAME:0"));
+        Assert.That(briefing.Briefing, Is.EqualTo([new ScenarioTextSpan("quest-1:BRIEFLONG:0", ScenarioTextSpanType.Text)]));
+        Assert.That(briefing.Objective, Is.EqualTo("quest-1:BRIEFING:0"));
+
+        await briefing.ContinueCommand.ExecuteAsync(null);
+
+        Assert.That(gameViewModel.Screens, Is.EqualTo([screen]));
+        Assert.That(briefing.IsOpen, Is.False);
+    }
+
+    [Test]
+    public void CloseReplayedBriefingTest()
+    {
+        WorldMap map = TestHelpers.SimpleMap(2, 1);
+        WorldPlayer player = TestHelpers.SimplePlayer(new WorldPlayerId(1), WorldRace.Human, map);
+
+        (GameSession session, _) = new TestWorldEngineBuilder()
+            .WithMap(map)
+            .WithScenarioId(new ScenarioId("quest-1"))
+            .WithDefinition(TestHelpers.SimpleLord(player.LordId, player.Race, LordCategory.Warrior))
+            .WithPlayer(player)
+            .WithScenarioState(WorldScenarioState.Empty with { ObjectiveTextId = new ScenarioTextId("Objective: Hold the pass until the thaw.") })
+            .BuildSession();
+
+        GameModel gameModel = new(session, TestGameTextProvider.Instance, NullLog.Instance, SynchronousTaskScheduler.Instance);
+        GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
+        ManagementScreenViewModel screen = ManagementScreenViewModel.CreateForQuest(gameModel, gameViewModel, null);
+        QuestTabViewModel quest = Assert.IsOfType<QuestTabViewModel>(screen.Tab);
+
+        gameViewModel.ShowScreen(screen);
+        quest.ReplayBriefingCommand.Execute(null);
+
+        BriefingScreenViewModel briefing = Assert.IsOfType<BriefingScreenViewModel>(gameViewModel.TopScreen);
+
+        Assert.That(gameViewModel.Screens, Is.EqualTo(new AbstractScreenViewModel[] { screen, briefing }));
+        Assert.That(briefing.Title, Is.EqualTo("quest-1:NAME:0"));
+        Assert.That(briefing.Briefing, Is.EqualTo([new ScenarioTextSpan("quest-1:BRIEFLONG:0", ScenarioTextSpanType.Text)]));
+        Assert.That(briefing.Objective, Is.EqualTo("quest-1:BRIEFING:0"));
+
+        gameViewModel.EscapeCommand.Execute(null);
+
+        Assert.That(gameViewModel.Screens, Is.EqualTo([screen]));
+        Assert.That(briefing.IsOpen, Is.False);
+    }
 }

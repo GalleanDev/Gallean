@@ -1112,7 +1112,7 @@ public sealed class VisualTests
             new AssetSoundKey.BriefingVoice(new ScenarioId("S095SC0000")) { ModId = null },
             modId: null,
             new NullAudioPlayer(),
-            async () => { }));
+            async _ => { }));
 
         await SkipFramesAsync(5);
         window.MouseDown(new Point(8, 8), MouseButton.Left);

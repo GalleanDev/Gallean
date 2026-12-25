@@ -126,11 +126,20 @@
 
   <local:ModalPanel Margin="0,28,0,0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
     <local:ModalPanel.Footer>
-      <Button Content="{local:Text 'Close'}"
-              Classes="pill"
-              MinWidth="160"
-              HorizontalAlignment="Right"
-              Command="{Binding Screen.CloseCommand}" />
+      <Grid Classes="pill-group" ColumnDefinitions="Auto,*,Auto">
+        <Button Grid.Column="0"
+                Content="{local:Text 'Replay briefing'}"
+                Classes="pill"
+                local:PlateChrome.TextureSeed="1"
+                MinWidth="160"
+                Command="{Binding ReplayBriefingCommand}"
+                IsVisible="{Binding HasBriefing}" />
+        <Button Grid.Column="2"
+                Content="{local:Text 'Close'}"
+                Classes="pill"
+                MinWidth="160"
+                Command="{Binding Screen.CloseCommand}" />
+      </Grid>
     </local:ModalPanel.Footer>
 
     <DockPanel>

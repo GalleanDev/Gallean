@@ -402,36 +402,11 @@ internal sealed partial class GameViewModel : ObservableObject, IDisposable
         }
 
         WorldScreenViewModel worldScreen = StartGame(gameModel);
-        (ScenarioTextId nameId, _, ScenarioTextId objectiveId, ScenarioTextId? briefingId, _, _, _) = gameModel.Scenario.Definition.InfoTexts;
+        ScenarioTextId? briefingId = gameModel.Scenario.Definition.InfoTexts.Briefing;
 
         if (briefingId is not null)
         {
-            AssetAnimationKey? video = TryGetBriefingVideo(gameModel);
-            AssetSoundKey? voice = TryGetBriefingVoice(gameModel);
-            MenuBackgroundViewModel? background;
-
-            if (video is null)
-            {
-                background = MenuBackgroundViewModel.TryCreateRaceSelection(GetViewPlayerRace(gameModel), gameModel.ModId);
-            }
-            else
-            {
-                background = null;
-            }
-
-            BriefingScreenViewModel briefingViewModel = new(
-                gameModel.Texts.GetScenarioText(nameId),
-                gameModel.Texts.GetScenarioText(briefingId.Value),
-                new ScenarioTextFormatter(gameModel.Texts.Names),
-                gameModel.Texts.GetScenarioText(objectiveId),
-                background,
-                video,
-                voice,
-                gameModel.ModId,
-                audioPlayer,
-                () => BeginGameAsync(gameModel, worldScreen));
-
-            ShowScreen(briefingViewModel);
+            ShowScreen(CreateBriefingScreen(gameModel, briefingId.Value, _ => BeginGameAsync(gameModel, worldScreen)));
         }
         else
         {
@@ -816,6 +791,48 @@ internal sealed partial class GameViewModel : ObservableObject, IDisposable
             scenarioLeader);
 
         await StartGameCommand.ExecuteAsync(new GameConfiguration(scenarioId.Value, configuration, gameModel.CustomScenarioId, gameModel.ModId));
+    }
+
+    public void OpenBriefingScreen(GameModel gameModel)
+    {
+        ScenarioTextId? briefingId = gameModel.Scenario.Definition.InfoTexts.Briefing;
+
+        if (briefingId is not null)
+        {
+            OpenScreen(CreateBriefingScreen(gameModel, briefingId.Value, async briefing => CloseScreen(briefing)));
+        }
+    }
+
+    private BriefingScreenViewModel CreateBriefingScreen(
+        GameModel gameModel,
+        ScenarioTextId briefingId,
+        Func<BriefingScreenViewModel, Task> continueAction)
+    {
+        ScenarioInfoTexts infoTexts = gameModel.Scenario.Definition.InfoTexts;
+        AssetAnimationKey? video = TryGetBriefingVideo(gameModel);
+        AssetSoundKey? voice = TryGetBriefingVoice(gameModel);
+        MenuBackgroundViewModel? background;
+
+        if (video is null)
+        {
+            background = MenuBackgroundViewModel.TryCreateRaceSelection(GetViewPlayerRace(gameModel), gameModel.ModId);
+        }
+        else
+        {
+            background = null;
+        }
+
+        return new BriefingScreenViewModel(
+            gameModel.Texts.GetScenarioText(infoTexts.Name),
+            gameModel.Texts.GetScenarioText(briefingId),
+            new ScenarioTextFormatter(gameModel.Texts.Names),
+            gameModel.Texts.GetScenarioText(infoTexts.Objective),
+            background,
+            video,
+            voice,
+            gameModel.ModId,
+            audioPlayer,
+            continueAction);
     }
 
     private AssetAnimationKey? TryGetBriefingVideo(GameModel gameModel)

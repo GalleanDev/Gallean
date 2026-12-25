@@ -1,5 +1,6 @@
 using System.Collections.Immutable;
 using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
 using Gallean.Engine;
 
 namespace Gallean.Client;
@@ -46,6 +47,12 @@ internal sealed partial class QuestTabViewModel : ManagementTabViewModel
     protected override void OnSnapshotChanged(GameSnapshot current)
     {
         RefreshView();
+    }
+
+    [RelayCommand]
+    private void ReplayBriefing()
+    {
+        Game.OpenBriefingScreen(GameModel);
     }
 
     private static bool IsSameDialog(WorldScenarioMessage left, WorldScenarioMessage right)
