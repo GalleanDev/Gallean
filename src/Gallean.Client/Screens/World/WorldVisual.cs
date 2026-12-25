@@ -582,7 +582,7 @@ internal sealed partial class WorldVisual : AbstractAnimatedVisual
                 redraw = true;
             }
 
-            if (ViewModel.IsActive || ViewModel.Game.TopScreen is AbstractLiveBackgroundScreenViewModel)
+            if (ReferenceEquals(ViewModel.Game.LiveScreen, ViewModel))
             {
                 if (frameIndex != lastFrameIndex)
                 {

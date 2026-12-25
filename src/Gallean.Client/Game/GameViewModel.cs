@@ -86,6 +86,7 @@ internal sealed partial class GameViewModel : ObservableObject, IDisposable
     public IReadOnlyList<AbstractScreenViewModel> Screens => screens.Screens;
     public AbstractScreenViewModel? RootScreen => screens.Root;
     public AbstractScreenViewModel? TopScreen => screens.Top;
+    public AbstractScreenViewModel? LiveScreen => screens.Live;
     public bool PaintsOwnBackground => screens.PaintsOwnBackground;
 
     public AlertViewModel Alert { get; }
@@ -1321,6 +1322,7 @@ internal sealed partial class GameViewModel : ObservableObject, IDisposable
     {
         OnPropertyChanged(nameof(RootScreen));
         OnPropertyChanged(nameof(TopScreen));
+        OnPropertyChanged(nameof(LiveScreen));
         OnPropertyChanged(nameof(PaintsOwnBackground));
     }
 

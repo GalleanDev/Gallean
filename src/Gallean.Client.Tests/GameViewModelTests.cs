@@ -1712,7 +1712,7 @@ public sealed class GameViewModelTests
         screen.Cover();
 
         Assert.That(gameViewModel.PaintsOwnBackground, Is.True);
-        Assert.That(changes, Is.EqualTo([nameof(GameViewModel.RootScreen), nameof(GameViewModel.TopScreen), nameof(GameViewModel.PaintsOwnBackground)]));
+        Assert.That(changes, Is.EqualTo([nameof(GameViewModel.RootScreen), nameof(GameViewModel.TopScreen), nameof(GameViewModel.LiveScreen), nameof(GameViewModel.PaintsOwnBackground)]));
     }
 
     [Test]
@@ -2949,5 +2949,27 @@ public sealed class GameViewModelTests
                 "Voice:scenario-event-voice/s108sc0000/s108ev0001:popup_txt:2",
                 "Stop:scenario-event-voice/s108sc0000/s108ev0001:popup_txt:2"
             ]));
+    }
+
+    [Test]
+    public void LiveScreenTest()
+    {
+        GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
+        OpenSoundScreen world = new(null);
+        OpenSoundScreen city = new(null);
+
+        gameViewModel.ShowScreen(world);
+
+        Assert.That(gameViewModel.LiveScreen, Is.SameAs(world));
+
+        gameViewModel.ShowDetails("World details");
+
+        Assert.That(gameViewModel.LiveScreen, Is.SameAs(world));
+
+        gameViewModel.HideDetails();
+        gameViewModel.OpenScreen(city);
+        gameViewModel.ShowDetails("City details");
+
+        Assert.That(gameViewModel.LiveScreen, Is.SameAs(city));
     }
 }

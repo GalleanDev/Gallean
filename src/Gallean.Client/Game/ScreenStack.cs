@@ -15,6 +15,7 @@ internal sealed class ScreenStack(IAudioPlayer audioPlayer) : IDisposable
     public IReadOnlyList<AbstractScreenViewModel> Screens => screens;
     public AbstractScreenViewModel? Root => screens.FirstOrDefault();
     public AbstractScreenViewModel? Top => screens.LastOrDefault();
+    public AbstractScreenViewModel? Live => screens.LastOrDefault(screen => screen is not AbstractLiveBackgroundScreenViewModel);
 
     public bool PaintsOwnBackground
     {
