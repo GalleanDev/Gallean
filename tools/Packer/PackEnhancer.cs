@@ -247,20 +247,20 @@ internal sealed partial class PackEnhancer(AssetPack pack, Action<PackEnhancerPr
         EnhancementCache cache)
     {
         IReadOnlyList<AssetSpriteMetadata> metadata = entry.Entry.FrameMetadata;
-        Dictionary<UmbraSpriteHash, AssetSprite> resolved = [];
+        Dictionary<UmbraSpriteHash, EnhancementCache.Image> images = [];
         List<AssetSprite> frames = [];
 
         for (int index = 0; index < metadata.Count; index++)
         {
             UmbraSpriteHash hash = entry.FrameHashes[index];
 
-            if (!resolved.TryGetValue(hash, out AssetSprite? sprite))
+            if (!images.TryGetValue(hash, out EnhancementCache.Image? image))
             {
-                sprite = ResolveSprite(cache, enhancements, entry.Upscaler, hash, metadata[index], GetPromptHash(entry, enhancements));
-                resolved[hash] = sprite;
+                image = cache.Read(new EnhancementCache.Key(enhancements, entry.Upscaler, hash, null, GetPromptHash(entry, enhancements)));
+                images[hash] = image;
             }
 
-            frames.Add(sprite);
+            frames.Add(CreateSprite(metadata[index], image));
         }
 
         return frames;
@@ -276,6 +276,11 @@ internal sealed partial class PackEnhancer(AssetPack pack, Action<PackEnhancerPr
     {
         EnhancementCache.Image image = cache.Read(new EnhancementCache.Key(enhancements, upscaler, hash, null, promptHash));
 
+        return CreateSprite(metadata, image);
+    }
+
+    private static AssetSprite CreateSprite(AssetSpriteMetadata metadata, EnhancementCache.Image image)
+    {
         return new AssetSprite(metadata with { PixelWidth = image.PixelWidth, PixelHeight = image.PixelHeight }, image.Pixels);
     }
 
