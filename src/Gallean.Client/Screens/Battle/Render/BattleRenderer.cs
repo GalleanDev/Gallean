@@ -64,7 +64,7 @@ internal sealed partial class BattleRenderer
     private const double SunTint = 0.5;
     private const double SunExposure = 0.6;
     private const double SunExposurePivot = 1.77;
-    private const float FluidHazeResolution = 0.5f;
+    private const float FluidHazeResolution = 0.25f;
 
     private static readonly TimeSpan TransitionInDelay = TimeSpan.FromSeconds(0.45);
 
