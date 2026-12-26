@@ -84,7 +84,20 @@
                 <DataTemplate x:DataType="local:LeaderExportItemViewModel">
                   <Border Classes="item-row">
                     <Grid ColumnDefinitions="64,*,Auto">
-                      <local:SpriteVisual Grid.Column="0" SpriteKey="{Binding IconKey}" Width="64" Height="64" Stretch="Uniform" />
+                      <Panel Grid.Column="0">
+                        <local:SpriteVisual SpriteKey="{Binding IconKey}" Width="64" Height="64" Stretch="Uniform" />
+                        <Panel Width="32"
+                               Height="32"
+                               HorizontalAlignment="Right"
+                               VerticalAlignment="Bottom"
+                               ToolTip.Tip="{Binding Wearer.Name}"
+                               IsVisible="{Binding Wearer, Converter={x:Static ObjectConverters.IsNotNull}}">
+                          <local:BadgeChrome Color="{DynamicResource AccentColor}"
+                                             BackgroundColor="{x:Static local:Theme+Badge.BackgroundColor}"
+                                             OuterShadow="{StaticResource BadgeOuterShadowBrush}" />
+                          <local:UnitIcon SpriteKey="{Binding Wearer.PortraitKey}" BorderBrush="Transparent" Margin="2" />
+                        </Panel>
+                      </Panel>
                       <StackPanel Grid.Column="1" Margin="12,0,12,0" VerticalAlignment="Center" Spacing="2">
                         <local:OutlinedTextBlock Text="{Binding Name}" Classes="object-name row" TextWrapping="Wrap" />
                         <TextBlock local:TextRuns.Spans="{Binding CountText}"

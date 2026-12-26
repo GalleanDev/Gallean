@@ -25,10 +25,15 @@ public sealed class LeaderExportScreenViewModelTests
 
         foreach (LeaderExportItemViewModel item in items)
         {
-            rows.Add($"{item.Items[0].DefinitionId} {item.Name} | {item.CountText.Text} | {FormatPrice(item.Price)} | selected={item.Selected} add={item.AddCommand.CanExecute(null)} remove={item.RemoveCommand.CanExecute(null)}");
+            rows.Add($"{item.Items[0].DefinitionId} {item.Name} | {item.CountText.Text} | {FormatPrice(item.Price)} | selected={item.Selected} add={item.AddCommand.CanExecute(null)} remove={item.RemoveCommand.CanExecute(null)}{FormatWearer(item.Wearer)}");
         }
 
         return rows;
+    }
+
+    private static string FormatWearer(LeaderExportWearerViewModel? wearer)
+    {
+        return wearer is not null ? $" | equipped by {wearer.Name} {wearer.PortraitKey.DefinitionId}" : "";
     }
 
     private static string FormatPrice(OfferPriceViewModel price)
@@ -144,6 +149,70 @@ public sealed class LeaderExportScreenViewModelTests
         gameViewModel.EscapeCommand.Execute(null);
 
         Assert.That(gameViewModel.TopScreen, Is.SameAs(mainMenu));
+    }
+
+    [Test]
+    public void EquippedItemsTest()
+    {
+        ItemDefinitionId bannerId = new("G000IG1001");
+        WorldItem firstBanner = new(new WorldItemId("S107IM9001"), bannerId, Charges: null);
+        WorldItem secondBanner = new(new WorldItemId("S107IM9002"), bannerId, Charges: null);
+        WorldItem spareBanner = new(new WorldItemId("S107IM9003"), bannerId, Charges: null);
+
+        GameLoader gameLoader = new(new RandomProvider(0), GameDataCommon.Path, mod: null);
+        (GameSession startSession, _) = gameLoader.LoadScenario("S107SC0000", customScenario: null, worldState: null, Language.English);
+        WorldState state = startSession.World.State;
+        WorldStack stack = state.Stacks[new WorldStackId("S107KC0000")];
+        (WorldUnit leader, _, _) = stack.GetLeader(startSession.EngineContext.Definitions);
+
+        WorldStack first = stack with
+        {
+            Equipment = LeaderEquipment.Empty.With(LeaderEquipmentSlot.Banner, firstBanner),
+            Inventory = new WorldInventory([spareBanner]),
+            BattlesWon = 2
+        };
+        WorldStack second = stack with
+        {
+            Id = new WorldStackId("S107KC9999"),
+            Position = new WorldPosition(stack.Position.X + 1, stack.Position.Y),
+            Units = new UnitGrid<WorldUnit>.Builder()
+                .Place(leader with { Id = new WorldUnitId("S107UN9999"), DefinitionId = new UnitDefinitionId("G000UU0020"), Name = new LiteralUnitName("Roland") }, GridPosition.FrontCenter, false)
+                .Build(),
+            Equipment = LeaderEquipment.Empty.With(LeaderEquipmentSlot.Banner, secondBanner),
+            Inventory = new WorldInventory([]),
+            BattlesWon = 1
+        };
+
+        (GameSession session, IGameTextProvider texts) = gameLoader.LoadScenario(
+            "S107SC0000",
+            customScenario: null,
+            state with { Stacks = state.Stacks.SetItem(first.Id, first).SetItem(second.Id, second) },
+            Language.English);
+        GameModel gameModel = new(session, texts, NullLog.Instance, SynchronousTaskScheduler.Instance);
+        using GameViewModel gameViewModel = new TestGameViewModelBuilder().Build();
+
+        LeaderExportScreenViewModel screen = new(gameModel, gameViewModel);
+
+        Assert.That(screen.Leaders.Select(row => row.StackId), Is.EqualTo([first.Id, second.Id]));
+        Assert.That(FormatItems(screen.Items), Is.EqualTo([
+            "G000IG1001 Banner of Protection | Available: 1 | 1000 gold | selected=0 add=True remove=False | equipped by Hatton G000UU0019",
+            "G000IG1001 Banner of Protection | Available: 1 | 1000 gold | selected=0 add=True remove=False | equipped by Roland G000UU0020",
+            "G000IG1001 Banner of Protection | Available: 1 | 1000 gold | selected=0 add=True remove=False",
+            "G000IG0001 Life Potion | Available: 1 | 400 gold | selected=0 add=True remove=False",
+            "G000IG0006 Potion of Restoration | Available: 3 | 300 gold | selected=0 add=True remove=False"
+        ]));
+
+        screen.Items[0].AddCommand.Execute(null);
+        screen.SelectedLeader = screen.Leaders[1];
+
+        Assert.That(FormatItems(screen.Items), Is.EqualTo([
+            "G000IG1001 Banner of Protection | Available: 1 | 1000 gold | selected=1 add=False remove=True | equipped by Hatton G000UU0019",
+            "G000IG1001 Banner of Protection | Available: 1 | 1000 gold | selected=0 add=True remove=False | equipped by Roland G000UU0020",
+            "G000IG1001 Banner of Protection | Available: 1 | 1000 gold | selected=0 add=True remove=False",
+            "G000IG0001 Life Potion | Available: 1 | 400 gold | selected=0 add=True remove=False",
+            "G000IG0006 Potion of Restoration | Available: 3 | 300 gold | selected=0 add=True remove=False"
+        ]));
+        Assert.That(screen.ItemsTitle, Is.EqualTo("Items (1 / 5)"));
     }
 
     [Test]
