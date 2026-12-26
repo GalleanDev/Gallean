@@ -5769,6 +5769,12 @@ public sealed class StackTabViewModelTests
             "2: Scroll x1",
             "3: Ruby x1"
         ]));
+        Assert.That(screen.InventoryTransfer.Inventory.Items.Select(item => item.Badge), Is.EqualTo([
+            IconMoniker.Artifact,
+            IconMoniker.Potion,
+            IconMoniker.Magic,
+            IconMoniker.Coins
+        ]));
 
         screen.InventoryTransfer.Inventory.SelectedFilter = FindInventoryFilter(screen.InventoryTransfer.Inventory, InventoryFilterType.Potion);
 

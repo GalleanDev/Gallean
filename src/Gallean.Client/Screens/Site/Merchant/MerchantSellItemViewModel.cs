@@ -11,6 +11,7 @@ internal sealed partial class MerchantSellItemViewModel : ObservableObject, IDra
         int? charges,
         int count,
         InventoryItemType type,
+        IconMoniker badge,
         AssetSpriteKey.ItemIcon iconKey,
         string name,
         string description,
@@ -22,6 +23,7 @@ internal sealed partial class MerchantSellItemViewModel : ObservableObject, IDra
         Charges = charges;
         Count = count;
         Type = type;
+        Badge = badge;
         IconKey = iconKey;
         Name = name;
         Description = description;
@@ -35,6 +37,7 @@ internal sealed partial class MerchantSellItemViewModel : ObservableObject, IDra
     public int? Charges { get; }
     public int Count { get; }
     public InventoryItemType Type { get; }
+    public IconMoniker Badge { get; }
     public AssetSpriteKey.ItemIcon IconKey { get; }
     public string Name { get; }
     public string Description { get; }

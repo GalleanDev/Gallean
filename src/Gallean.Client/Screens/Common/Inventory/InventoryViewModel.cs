@@ -124,6 +124,7 @@ internal sealed partial class InventoryViewModel(GameModel gameModel, IInventory
             ItemGroup slot = slots[slotIndex];
             WorldItem item = slot.Items[^1];
             ItemDefinition definition = gameModel.Definitions.GetItem(item.DefinitionId);
+            InventoryFilterType filterType = InventoryFilterTypeResolver.Resolve(definition.Category);
 
             ItemDetailsViewModel details = ItemDetailsViewModel.Create(
                 item.DefinitionId,
@@ -137,13 +138,14 @@ internal sealed partial class InventoryViewModel(GameModel gameModel, IInventory
                 item.Id,
                 slot.Items.Length,
                 InventoryItemTypeResolver.Resolve(definition.Category),
+                InventoryFilterIconResolver.Resolve(filterType),
                 ItemIconResolver.Resolve(gameModel.Definitions, item.DefinitionId),
                 ItemFormatter.FormatName(gameModel.Definitions, gameModel.Texts, item.DefinitionId, item.Charges),
                 ItemFormatter.FormatDescription(gameModel.Definitions, gameModel.Texts, item.DefinitionId),
                 details,
                 this);
 
-            newItems.Add((InventoryFilterTypeResolver.Resolve(definition.Category), itemViewModel));
+            newItems.Add((filterType, itemViewModel));
         }
 
         allItems = [.. newItems];
