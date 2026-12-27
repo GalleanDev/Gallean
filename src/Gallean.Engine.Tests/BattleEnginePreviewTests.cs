@@ -90,7 +90,8 @@ public sealed class BattleEnginePreviewTests
             {
                 DefenderGrid = new UnitGrid<BattleUnit>.Builder()
                     .Place(defender with { Hitpoints = 85 }, GridPosition.FrontBottom, false)
-                    .Build()
+                    .Build(),
+                Items = [new BattleItem(BattleSide.Attacker, LeaderEquipmentSlot.Battle1, talisman.Id, Charges: 5, Used: true)]
             }));
     }
 }
