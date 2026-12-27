@@ -726,17 +726,11 @@ internal sealed record UnitDetailsViewModel(
     {
         List<AttackReachDiagram> diagrams = [];
 
-        foreach (UnitAttackReachPreview preview in attackDetails.ReachPreviews)
-        {
-            diagrams.Add(AttackReachDiagramBuilder.Build(preview, side));
-        }
+        diagrams.AddRange(CreateReachDiagrams(attackDetails, side));
 
         if (alternativeAttackDetails is not null)
         {
-            foreach (UnitAttackReachPreview preview in alternativeAttackDetails.ReachPreviews)
-            {
-                diagrams.Add(AttackReachDiagramBuilder.Build(preview, side));
-            }
+            diagrams.AddRange(CreateReachDiagrams(alternativeAttackDetails, side));
         }
 
         if (diagrams.Count > 0)
@@ -746,6 +740,29 @@ internal sealed record UnitDetailsViewModel(
         else
         {
             return null;
+        }
+    }
+
+    private static IReadOnlyList<AttackReachDiagram> CreateReachDiagrams(AttackDetails attackDetails, BattleSide side)
+    {
+        UnitAttackReach reach = attackDetails.Stats.Reach;
+
+        if (reach == UnitAttackReach.All ||
+            reach == UnitAttackReach.Any ||
+            reach == UnitAttackReach.Adjacent)
+        {
+            return [];
+        }
+        else
+        {
+            List<AttackReachDiagram> result = [];
+
+            foreach (UnitAttackReachPreview preview in attackDetails.ReachPreviews)
+            {
+                result.Add(AttackReachDiagramBuilder.Build(preview, side));
+            }
+
+            return result;
         }
     }
 
