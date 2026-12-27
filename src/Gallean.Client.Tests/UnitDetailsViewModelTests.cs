@@ -237,4 +237,24 @@ public sealed class UnitDetailsViewModelTests
             new UnitPermanentModifierViewModel(IconMoniker.ModifierArmor, null, "-40 armor", null, "Conditional", null, 1)
         ]));
     }
+
+    [Test]
+    public void CityArmorTest()
+    {
+        GameLoader loader = new(new RandomProvider(0), GameDataCommon.Path, modDataPaths: [], mod: null);
+        (_, IGameTextProvider texts, IGameDefinitionProvider definitions, IUnitStatsProvider stats) = loader.LoadCampaigns(Language.English);
+        UnitDefinition definition = definitions.GetUnit(new UnitDefinitionId("G000UU0001"));
+        ImmutableArray<UnitModifier> modifiers =
+        [
+            UnitModifier.FromFortification(new UnitModifierDefinitionId("g000um6001")),
+            UnitModifier.FromEquipment(new UnitModifierDefinitionId("g000um0012"))
+        ];
+        WorldUnit unit = new(new WorldUnitId("unit"), definition.Id, definition.MaxHitpoints, 0, definition.Level, modifiers, null, false);
+
+        UnitDetailsViewModel details = UnitDetailsViewModel.CreateFromWorld(unit, null, definitions, texts, stats);
+
+        Assert.That(details.PermanentModifiers.Modifiers, Is.EqualTo([
+            new UnitPermanentModifierViewModel(IconMoniker.ModifierArmor, null, "+70 armor", "City walls increase this unit's armor.", "From equipment +20, From city +50", null, 1)
+        ]));
+    }
 }

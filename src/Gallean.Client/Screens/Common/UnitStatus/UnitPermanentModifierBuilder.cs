@@ -287,7 +287,7 @@ internal static class UnitPermanentModifierBuilder
                     UnitModifierIconResolver.Resolve(total, definitions),
                     null,
                     FormatEffects(total, definitions, texts),
-                    null,
+                    FormatStatDescription(stat, modifiers),
                     FormatStatSources(stat, modifiers),
                     null,
                     1);
@@ -460,6 +460,21 @@ internal static class UnitPermanentModifierBuilder
         }
 
         return string.Join(", ", sources);
+    }
+
+    private static string? FormatStatDescription(Stat stat, IReadOnlyList<Entry> modifiers)
+    {
+        foreach (Entry modifier in modifiers)
+        {
+            UnitModifierDefinition definition = WithOnlyStat(modifier.Definition, stat);
+
+            if (modifier.Source is UnitModifierSource.Fortification && definition.Effects.Armor != default)
+            {
+                return Tr("City walls increase this unit's armor.");
+            }
+        }
+
+        return null;
     }
 
     private static string FormatStatSources(Stat stat, IReadOnlyList<Entry> modifiers)
