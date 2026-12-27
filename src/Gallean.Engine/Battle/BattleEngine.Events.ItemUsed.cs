@@ -21,15 +21,24 @@ internal partial class BattleEngine
         state = state with { Items = items.ToImmutable() };
 
         ItemDefinition itemDefinition = Context.Definitions.GetItem(ev.ItemId);
-        ItemEffect? effect = itemDefinition.Effect;
 
-        if (effect is not null && BattleItemCalculator.EndsTurn(effect, Context.Definitions))
+        if (itemDefinition.Effect is AttackItemEffect effect)
         {
-            return SpendAttack(state, ev.UnitId);
+            UnitAttackDefinition attack = Context.Definitions.GetAttack(effect.AttackId);
+            IBattleAttackResolver resolver = BattleAttackResolverFactory.Create(attack.Type);
+
+            if (resolver.EndsTurn)
+            {
+                return SpendAttack(state, ev.UnitId);
+            }
+            else
+            {
+                return state;
+            }
         }
         else
         {
-            return state;
+            return SpendAttack(state, ev.UnitId);
         }
     }
 }

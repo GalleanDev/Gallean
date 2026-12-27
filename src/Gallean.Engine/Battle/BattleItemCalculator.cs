@@ -233,7 +233,7 @@ internal static partial class BattleItemCalculator
         };
     }
 
-    public static bool EndsTurn(ItemEffect effect, IGameDefinitionProvider definitions)
+    private static bool EndsTurn(ItemEffect effect, IGameDefinitionProvider definitions)
     {
         return effect switch
         {
