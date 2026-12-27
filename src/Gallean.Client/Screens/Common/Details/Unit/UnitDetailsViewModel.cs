@@ -174,7 +174,7 @@ internal sealed record UnitDetailsViewModel(
         UnitPermanentModifierListViewModel permanentModifiers = UnitPermanentModifierBuilder.Build(
             stats.GetWorldUnitAbilities(baseUnit),
             definition.MoveAbility,
-            unit.Modifiers,
+            unit.Modifiers.RemoveAll(modifier => modifier.Source is UnitModifierSource.Fortification),
             GetLeaderUpgrades(owner, definitions),
             definitions,
             texts,
