@@ -2209,7 +2209,7 @@
     <Setter Property="Margin" Value="4" />
     <Setter Property="HorizontalAlignment" Value="Right" />
     <Setter Property="VerticalAlignment" Value="Top" />
-    <Setter Property="ToolTip.Tip" Value="{local:Text 'Upgrades after its next battle'}" />
+    <Setter Property="ToolTip.Tip" Value="{local:Text 'Levels up after its next battle'}" />
   </Style>
 
   <Style Selector="local|BarVisual">

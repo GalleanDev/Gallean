@@ -221,7 +221,7 @@
                                Current="{Binding Experience}"
                                Maximum="{Binding NextLevelExperience}" />
             </StackPanel>
-            <TextBlock Text="{local:Text 'Upgrades after its next battle'}"
+            <TextBlock Text="{local:Text 'Levels up after its next battle'}"
                        Classes="caption"
                        TextWrapping="Wrap"
                        Foreground="{StaticResource ParchmentPrimaryStatBrush}"
