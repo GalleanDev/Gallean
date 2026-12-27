@@ -2323,6 +2323,9 @@ public sealed class GameViewModelTests
         world.CompleteAnimation();
 
         BattleScreenViewModel battleScreen = Assert.IsOfType<BattleScreenViewModel>(gameViewModel.TopScreen);
+
+        battleScreen.StartTransition();
+
         Assert.That(world.RenderRequest.Animation, Is.EqualTo(new WorldAnimationState.BattleStart(new WorldPosition(0, 0))));
 
         await battleScreen.CompleteTransitionAsync();

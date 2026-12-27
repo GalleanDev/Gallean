@@ -380,6 +380,8 @@ public sealed class WorldScreenViewModelTests
 
         BattleScreenViewModel battle = Assert.IsOfType<BattleScreenViewModel>(gameViewModel.TopScreen);
 
+        battle.StartTransition();
+
         Assert.That(preloader.Actions, Is.EqualTo(["Preload"]));
         Assert.That(world.RenderRequest.Animation, Is.EqualTo(new WorldAnimationState.BattleStart(new WorldPosition(2, 0))));
         Assert.That(world.IsInBattle, Is.True);
@@ -493,6 +495,8 @@ public sealed class WorldScreenViewModelTests
         world.CompleteAnimation();
 
         BattleScreenViewModel battle = Assert.IsOfType<BattleScreenViewModel>(gameViewModel.TopScreen);
+
+        battle.StartTransition();
 
         Assert.That(world.RenderRequest.Animation, Is.EqualTo(new WorldAnimationState.BattleStart(new WorldPosition(2, 0))));
 
@@ -628,6 +632,8 @@ public sealed class WorldScreenViewModelTests
         world.CompleteAnimation();
 
         BattleScreenViewModel battle = Assert.IsOfType<BattleScreenViewModel>(gameViewModel.TopScreen);
+
+        battle.StartTransition();
 
         await battle.CompleteTransitionAsync();
         battle.AutoResolveCommand.Execute(null);
@@ -5501,6 +5507,8 @@ public sealed class WorldScreenViewModelTests
 
         BattleScreenViewModel battle = Assert.IsOfType<BattleScreenViewModel>(gameViewModel.TopScreen);
 
+        battle.StartTransition();
+
         await battle.CompleteTransitionAsync();
         battle.AutoResolveCommand.Execute(null);
 
@@ -6529,6 +6537,8 @@ public sealed class WorldScreenViewModelTests
         world.CompleteAnimation();
 
         BattleScreenViewModel battle = Assert.IsOfType<BattleScreenViewModel>(gameViewModel.TopScreen);
+
+        battle.StartTransition();
 
         await battle.CompleteTransitionAsync();
         battle.AutoResolveCommand.Execute(null);
@@ -10493,6 +10503,8 @@ public sealed class WorldScreenViewModelTests
 
         BattleScreenViewModel battleScreen = Assert.IsOfType<BattleScreenViewModel>(gameViewModel.TopScreen);
 
+        battleScreen.StartTransition();
+
         Assert.That(gameModel.Snapshot.ViewPlayerId, Is.EqualTo(first.Id));
 
         await battleScreen.CompleteTransitionAsync();
@@ -10592,6 +10604,8 @@ public sealed class WorldScreenViewModelTests
         Task endTurn = world.EndTurnCommand.ExecuteAsync(null);
 
         BattleScreenViewModel battleScreen = Assert.IsOfType<BattleScreenViewModel>(gameViewModel.TopScreen);
+
+        battleScreen.StartTransition();
 
         Assert.That(gameModel.Snapshot.ViewPlayerId, Is.EqualTo(second.Id));
 
